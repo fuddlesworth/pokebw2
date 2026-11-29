@@ -20,16 +20,16 @@ extern const FunfestMissionAnswers FunfestMissionPeople_Answers[];
 // The festival's archive of the missions' data
 ArcTool *LinkFestival_GetArchive(LinkFestival *festival);
 // The highest three bits of a zone's encounter id: which of the game's 6 stages the zone is in
-int GetZoneEncIDHighest3Bits(u16 zoneId);
+int GetZoneEncounterIDHighest3Bits(u16 zoneId);
 
 // On entering a zone: picks the places of the mission's people, then creates them
-void FunfestMissionPeople_OnZoneEnter(FesMissionWork *work, GameSystem *gsys, LinkFestival *festival,
+void FunfestMissionPeople_OnZoneEnter(FunfestMissionWork *work, GameSystem *gsys, LinkFestival *festival,
                                       FestMissionConfig *mission, u16 zoneId);
 // Reads the species the mission's quiz or people use from the festival's archive into the work
-void FunfestMissionPeople_LoadSpecies(FesGimmick *gimmick, FesMissionWork *work);
+void FunfestMissionPeople_LoadSpecies(FesGimmick *gimmick, FunfestMissionWork *work);
 // Overlay 25's mission functions: the object code of the people, whether the items are on sale, and a zone's entry
 u8 FunfestMissionPeople_IsOnSale(FestMissionConfig *mission);
-u16 FunfestMissionPeople_GetObjCode(FesMissionWork *work, FestMissionConfig *mission);
-FesMissionZone *FunfestMissionPeople_GetZone(FesMissionWork *work, u16 zoneId);
+u16 FunfestMissionPeople_GetObjCode(FunfestMissionWork *work, FestMissionConfig *mission);
+FesMissionZone *FunfestMissionPeople_GetZone(FunfestMissionWork *work, u16 zoneId);
 
 #endif // POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_PEOPLE_H

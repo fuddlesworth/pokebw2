@@ -100,7 +100,7 @@ struct GSyncDisp {
     u32 subBgChars;
     u32 mainBgChars;
     u32 unk8;
-    CellActorUnit *clUnit;
+    CellActorUnit *cellUnit;
     TCB *vblankTask;
     TCB *hblankTask;
     NNSG2dPaletteData *bgPalette;
@@ -143,7 +143,7 @@ static void GameSyncDisplay_UploadItemFloat(GSyncDisp *disp, int index, CellActo
 static void GameSyncDisplay_CreatePokemonFloatActor(GSyncDisp *disp);
 static void GameSyncDisplay_CreateItemFloatActor(GSyncDisp *disp);
 
-static BGSysVRAMConfig sGameSyncDisplayVRAMConfig = {
+static BGSystemVRAMConfig sGameSyncDisplayVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -155,31 +155,31 @@ static GameSyncDisplayActorPosition sActorPositions[] = {
     { 128, 160, 1 }, { 128, 160, 5 }, { 128, 160, 5 }, { 128, 30, 0 },
 };
 
-static BGSysLCDConfig sGameSyncDisplayLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static BGSystemLCDConfig sGameSyncDisplayLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
 GSyncDisp *GameSyncDisplay_Create(HeapID heapId) {
     GSyncDisp *disp = GFL_HeapAllocate(heapId, sizeof(GSyncDisp), TRUE, "gsync_disp.c", 257);
 
     disp->heapId = heapId;
     GFL_OvlLoad(OVERLAY_APP_UI);
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
-    GFL_BGSysSetDisplayLayout(1);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
+    GFL_BGSystemSetDisplayLayout(1);
     GXS_DispOn();
     GX_DispOn();
-    GFL_BGSysCreate(disp->heapId);
-    ClActSys_Create(&gClActSysSetupJoinedScreens, &sGameSyncDisplayVRAMConfig, disp->heapId);
-    disp->clUnit = ClActUnit_Create(40, 0, disp->heapId);
-    GFL_BGSysSetVRAMBanks(&sGameSyncDisplayVRAMConfig);
-    GFL_BGSysSetLCDConfig(&sGameSyncDisplayLCDConfig);
+    GFL_BGSystemCreate(disp->heapId);
+    CellActorSystem_Create(&gCellActorSystemSetupJoinedScreens, &sGameSyncDisplayVRAMConfig, disp->heapId);
+    disp->cellUnit = CellActorUnit_Create(40, 0, disp->heapId);
+    GFL_BGSystemSetVRAMBanks(&sGameSyncDisplayVRAMConfig);
+    GFL_BGSystemSetLCDConfig(&sGameSyncDisplayLCDConfig);
     GameSyncDisplay_CreateBGs(disp);
     GameSyncDisplay_LoadGraphics(disp);
     GameSyncDisplay_CreatePokemonFloatActor(disp);
     GameSyncDisplay_CreateItemFloatActor(disp);
     disp->vblankTask = GFL_VBlankTCBAdd(GameSyncDisplay_VBlank, disp, 0);
     disp->progressLine = 200;
-    GFL_BGSysSetEnabledBGsB(GX_PLANEMASK_ALL);
-    GFL_BGSysSetEnabledBGsA(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
+    GFL_BGSystemSetEnabledBGsB(GX_PLANEMASK_ALL);
+    GFL_BGSystemSetEnabledBGsA(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     return disp;
 }
 
@@ -188,7 +188,7 @@ void GameSyncDisplay_Main(GSyncDisp *disp) {
     if (disp->waveLine >= 192) {
         disp->waveLine = 0;
     }
-    ClActSys_Draw();
+    CellActorSystem_Draw();
     GameSyncDisplay_UpdateFade(disp);
     GameSyncDisplay_UpdateFloats(disp);
 }
@@ -198,41 +198,41 @@ void GameSyncDisplay_Free(GSyncDisp *disp) {
 
     GameSyncDisplay_DeleteActors(disp);
     GFL_HeapFree(disp->bgPaletteFile);
-    ClActor_Delete(disp->floatPokemonActor);
-    ClActor_Delete(disp->floatItemActor);
+    CellActor_Delete(disp->floatPokemonActor);
+    CellActor_Delete(disp->floatItemActor);
     for (i = 0; i < GAME_SYNC_DISPLAY_RESOURCE_CHAR_ACTORS; i++) {
         if (disp->res[i] != 0) {
-            ClActSys_FreePltt(disp->res[i]);
+            CellActorSystem_FreePltt(disp->res[i]);
         }
     }
     for (; i < GAME_SYNC_DISPLAY_RESOURCE_CELL_ACTORS; i++) {
         if (disp->res[i] != 0) {
-            ClActSys_FreeChars(disp->res[i]);
+            CellActorSystem_FreeChars(disp->res[i]);
         }
     }
     for (; i < GAME_SYNC_DISPLAY_RESOURCE_COUNT; i++) {
         if (disp->res[i] != 0) {
-            ClActSys_FreeCellAnims(disp->res[i]);
+            CellActorSystem_FreeCellAnims(disp->res[i]);
         }
     }
     if (disp->hblankTask != NULL) {
         GFL_TCBRemove(disp->hblankTask);
     }
     GFL_TCBRemove(disp->vblankTask);
-    ClActUnit_Delete(disp->clUnit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(disp->cellUnit);
+    CellActorSystem_Delete();
     // BUG: BG 5's filled character is freed from BG 1, which has none, so BG 5's stays allocated until
-    // GFL_BGSysFree
+    // GFL_BGSystemFree
 #ifdef BUGFIX
-    GFL_BGSysFreeFilledChar(5, 1, 0);
+    GFL_BGSystemFreeFilledChar(5, 1, 0);
 #else
-    GFL_BGSysFreeFilledChar(1, 1, 0);
+    GFL_BGSystemFreeFilledChar(1, 1, 0);
 #endif
-    GFL_BGSysFreeFilledChar(6, 1, 0);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(4);
-    GFL_BGSysSetBGEnabled(5, FALSE);
-    GFL_BGSysFree();
+    GFL_BGSystemFreeFilledChar(6, 1, 0);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(4);
+    GFL_BGSystemSetBGEnabled(5, FALSE);
+    GFL_BGSystemFree();
     GFL_HeapFree(disp);
     GFL_OvlUnload(OVERLAY_APP_UI);
 }
@@ -254,9 +254,9 @@ static void GameSyncDisplay_CreateBGs(GSyncDisp *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(0, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(0, TRUE);
-        GFL_BGSysLoadScr(0);
+        GFL_BGSystemCreateBG(0, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(0, TRUE);
+        GFL_BGSystemLoadScript(0);
     }
     {
         BGSetup setup = {
@@ -274,9 +274,9 @@ static void GameSyncDisplay_CreateBGs(GSyncDisp *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(1, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(1, TRUE);
-        GFL_BGSysLoadScr(1);
+        GFL_BGSystemCreateBG(1, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(1, TRUE);
+        GFL_BGSystemLoadScript(1);
     }
     {
         BGSetup setup = {
@@ -294,9 +294,9 @@ static void GameSyncDisplay_CreateBGs(GSyncDisp *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(3, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(3, TRUE);
-        GFL_BGSysLoadScr(3);
+        GFL_BGSystemCreateBG(3, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(3, TRUE);
+        GFL_BGSystemLoadScript(3);
     }
     {
         BGSetup setup = {
@@ -314,9 +314,9 @@ static void GameSyncDisplay_CreateBGs(GSyncDisp *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(4, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(4, TRUE);
-        GFL_BGSysLoadScr(4);
+        GFL_BGSystemCreateBG(4, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(4, TRUE);
+        GFL_BGSystemLoadScript(4);
     }
     {
         BGSetup setup = {
@@ -334,11 +334,11 @@ static void GameSyncDisplay_CreateBGs(GSyncDisp *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(5, &setup, BGMODE_TEXT);
-        GFL_BGSysFillChar(5, 0, 1, 0);
-        GFL_BGSysFillScrArea(5, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
-        GFL_BGSysSetBGEnabled(5, TRUE);
-        GFL_BGSysLoadScr(5);
+        GFL_BGSystemCreateBG(5, &setup, BGMODE_TEXT);
+        GFL_BGSystemFillChar(5, 0, 1, 0);
+        GFL_BGSystemFillScriptArea(5, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemSetBGEnabled(5, TRUE);
+        GFL_BGSystemLoadScript(5);
     }
     {
         BGSetup setup = {
@@ -356,11 +356,11 @@ static void GameSyncDisplay_CreateBGs(GSyncDisp *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(6, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(6, TRUE);
-        GFL_BGSysFillChar(6, 0, 1, 0);
-        GFL_BGSysFillScrArea(6, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
-        GFL_BGSysLoadScr(6);
+        GFL_BGSystemCreateBG(6, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(6, TRUE);
+        GFL_BGSystemFillChar(6, 0, 1, 0);
+        GFL_BGSystemFillScriptArea(6, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemLoadScript(6);
     }
     {
         BGSetup setup = {
@@ -378,9 +378,9 @@ static void GameSyncDisplay_CreateBGs(GSyncDisp *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(7, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(7, TRUE);
-        GFL_BGSysLoadScr(7);
+        GFL_BGSystemCreateBG(7, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(7, TRUE);
+        GFL_BGSystemLoadScript(7);
     }
 }
 
@@ -389,7 +389,7 @@ static void GameSyncDisplay_VBlank(TCB *task, void *work) {
     GSyncDisp *disp = work;
     int timer;
 
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
     timer = ++disp->paletteTimer;
     if (timer % 10 == 1) {
         u8 *palette = disp->bgPalette->pRawData;
@@ -403,32 +403,33 @@ static void GameSyncDisplay_VBlank(TCB *task, void *work) {
 }
 
 static void GameSyncDisplay_LoadGraphics(GSyncDisp *disp) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_GSYNC, disp->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_GSYNC, disp->heapId);
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 2, PALTYPE_SUB_BG, 0, 0, disp->heapId);
-    disp->subBgChars = GFL_BGSysLoadArcNCGRDynamic(arc, 8, 4, 0, FALSE, disp->heapId);
-    GFL_G2DIOLoadNSCRSync(arc, 21, 4, 0, CHAR_POS(disp->subBgChars), 0, FALSE, disp->heapId);
+    disp->subBgChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 8, 4, 0, FALSE, disp->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 21, 4, 0, CHAR_POSITION(disp->subBgChars), 0, FALSE, disp->heapId);
     // BUG: BG 7 is on the sub screen and shares BG 4's characters, but its screen is offset by the main BGs'
     // characters, which aren't loaded yet. Both offsets are 0, so it works
 #ifdef BUGFIX
-    GFL_G2DIOLoadNSCRSync(arc, 24, 7, 0, CHAR_POS(disp->subBgChars), 0, FALSE, disp->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 24, 7, 0, CHAR_POSITION(disp->subBgChars), 0, FALSE, disp->heapId);
 #else
-    GFL_G2DIOLoadNSCRSync(arc, 24, 7, 0, CHAR_POS(disp->mainBgChars), 0, FALSE, disp->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 24, 7, 0, CHAR_POSITION(disp->mainBgChars), 0, FALSE, disp->heapId);
 #endif
     disp->bgPaletteFile = GFL_G2DIOReadNCLRArc(arc, 2, &disp->bgPalette, disp->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 2, PALTYPE_MAIN_BG, 0, 0, disp->heapId);
-    disp->mainBgChars = GFL_BGSysLoadArcNCGRDynamic(arc, 8, 0, 0, FALSE, disp->heapId);
-    GFL_G2DIOLoadNSCRSync(arc, 23, 0, 0, CHAR_POS(disp->mainBgChars), 0, FALSE, disp->heapId);
-    GFL_G2DIOLoadNSCRSync(arc, 24, 1, 0, CHAR_POS(disp->mainBgChars), 0, FALSE, disp->heapId);
+    disp->mainBgChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 8, 0, 0, FALSE, disp->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 23, 0, 0, CHAR_POSITION(disp->mainBgChars), 0, FALSE, disp->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 24, 1, 0, CHAR_POSITION(disp->mainBgChars), 0, FALSE, disp->heapId);
     disp->res[GAME_SYNC_DISPLAY_RESOURCE_CHAR_ACTORS] =
-        ClActSys_LoadChars(arc, 9, FALSE, CLACT_VRAM_BOTH, disp->heapId);
+        CellActorSystem_LoadChars(arc, 9, FALSE, CELL_ACTOR_VRAM_BOTH, disp->heapId);
     disp->res[GAME_SYNC_DISPLAY_RESOURCE_PLTT_ACTORS] =
-        ClActSys_LoadPlttRange(arc, 3, CLACT_VRAM_BOTH, 3 * 0x20, 0, 4, disp->heapId);
-    disp->res[GAME_SYNC_DISPLAY_RESOURCE_CELL_ACTORS] = ClActSys_LoadCellAnims(arc, 12, 25, disp->heapId);
-    disp->res[GAME_SYNC_DISPLAY_RESOURCE_CHAR_SUB] = ClActSys_LoadChars(arc, 10, FALSE, CLACT_VRAM_BOTH, disp->heapId);
+        CellActorSystem_LoadPlttRange(arc, 3, CELL_ACTOR_VRAM_BOTH, 3 * 0x20, 0, 4, disp->heapId);
+    disp->res[GAME_SYNC_DISPLAY_RESOURCE_CELL_ACTORS] = CellActorSystem_LoadCellAnims(arc, 12, 25, disp->heapId);
+    disp->res[GAME_SYNC_DISPLAY_RESOURCE_CHAR_SUB] =
+        CellActorSystem_LoadChars(arc, 10, FALSE, CELL_ACTOR_VRAM_BOTH, disp->heapId);
     disp->res[GAME_SYNC_DISPLAY_RESOURCE_PLTT_SUB] =
-        ClActSys_LoadPlttRange(arc, 4, CLACT_VRAM_BOTH, 7 * 0x20, 0, 0, disp->heapId);
-    disp->res[GAME_SYNC_DISPLAY_RESOURCE_CELL_SUB] = ClActSys_LoadCellAnims(arc, 13, 26, disp->heapId);
+        CellActorSystem_LoadPlttRange(arc, 4, CELL_ACTOR_VRAM_BOTH, 7 * 0x20, 0, 0, disp->heapId);
+    disp->res[GAME_SYNC_DISPLAY_RESOURCE_CELL_SUB] = CellActorSystem_LoadCellAnims(arc, 13, 26, disp->heapId);
     GameSyncDisplay_LoadPokemonIconResource(disp);
     GFL_ArcToolFree(arc);
 }
@@ -442,61 +443,61 @@ void GameSyncDisplay_CreateActor(GSyncDisp *disp, int index) {
 }
 
 void GameSyncDisplay_SetActorSequence(GSyncDisp *disp, int index, int sequence) {
-    ClActor_SetSequence(disp->actors[index], sequence);
+    CellActor_SetSequence(disp->actors[index], sequence);
 }
 
-void GameSyncDisplay_SetActorCallback(GSyncDisp *disp, int index, const ClActorCallback *callback) {
-    ClActor_SetAnimCallback(disp->actors[index], callback);
+void GameSyncDisplay_SetActorCallback(GSyncDisp *disp, int index, const CellActorCallback *callback) {
+    CellActor_SetAnimCallback(disp->actors[index], callback);
 }
 
 void GameSyncDisplay_DeleteActor(GSyncDisp *disp, int index) {
     if (disp->actors[index] != NULL) {
-        ClActor_Delete(disp->actors[index]);
+        CellActor_Delete(disp->actors[index]);
         disp->actors[index] = NULL;
     }
 }
 
 static void GameSyncDisplay_CreateSubActorAt(GSyncDisp *disp, s16 x, s16 y) {
     if (disp->actors[GAME_SYNC_DISPLAY_ACTOR_SUB] == NULL) {
-        ClActorSetup setup;
+        CellActorSetup setup;
 
         setup.x = x;
         setup.y = y;
         setup.sequence = 0;
         setup.priority = 0;
         setup.bgPriority = 1;
-        disp->actors[GAME_SYNC_DISPLAY_ACTOR_SUB] =
-            ClActor_Create(disp->clUnit, disp->res[GAME_SYNC_DISPLAY_RESOURCE_CHAR_SUB],
-                           disp->res[GAME_SYNC_DISPLAY_RESOURCE_PLTT_SUB],
-                           disp->res[GAME_SYNC_DISPLAY_RESOURCE_CELL_SUB], &setup, CLACT_SURFACE_SUB, disp->heapId);
-        ClActor_SetAutoAnim(disp->actors[GAME_SYNC_DISPLAY_ACTOR_SUB], TRUE);
-        ClActor_SetVisible(disp->actors[GAME_SYNC_DISPLAY_ACTOR_SUB], TRUE);
+        disp->actors[GAME_SYNC_DISPLAY_ACTOR_SUB] = CellActor_Create(
+            disp->cellUnit, disp->res[GAME_SYNC_DISPLAY_RESOURCE_CHAR_SUB],
+            disp->res[GAME_SYNC_DISPLAY_RESOURCE_PLTT_SUB], disp->res[GAME_SYNC_DISPLAY_RESOURCE_CELL_SUB], &setup,
+            CELL_ACTOR_SURFACE_SUB, disp->heapId);
+        CellActor_SetAutoAnim(disp->actors[GAME_SYNC_DISPLAY_ACTOR_SUB], TRUE);
+        CellActor_SetVisible(disp->actors[GAME_SYNC_DISPLAY_ACTOR_SUB], TRUE);
     }
 }
 
 static void GameSyncDisplay_InitActor(GSyncDisp *disp, int index) {
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     if (disp->actors[index] != NULL) {
-        ClActor_Delete(disp->actors[index]);
+        CellActor_Delete(disp->actors[index]);
     }
     setup.x = sActorPositions[index].x;
     setup.y = sActorPositions[index].y;
     setup.sequence = index;
     setup.priority = sActorPositions[index].priority;
     setup.bgPriority = 1;
-    disp->actors[index] =
-        ClActor_Create(disp->clUnit, disp->res[GAME_SYNC_DISPLAY_RESOURCE_CHAR_ACTORS],
-                       disp->res[GAME_SYNC_DISPLAY_RESOURCE_PLTT_ACTORS],
-                       disp->res[GAME_SYNC_DISPLAY_RESOURCE_CELL_ACTORS], &setup, CLACT_SURFACE_MAIN, disp->heapId);
-    ClActor_SetAnimTime(disp->actors[index], 0);
-    ClActor_SetAutoAnim(disp->actors[index], TRUE);
-    ClActor_SetVisible(disp->actors[index], TRUE);
-    ClActor_SetAffineMode(disp->actors[index], 2);
+    disp->actors[index] = CellActor_Create(disp->cellUnit, disp->res[GAME_SYNC_DISPLAY_RESOURCE_CHAR_ACTORS],
+                                           disp->res[GAME_SYNC_DISPLAY_RESOURCE_PLTT_ACTORS],
+                                           disp->res[GAME_SYNC_DISPLAY_RESOURCE_CELL_ACTORS], &setup,
+                                           CELL_ACTOR_SURFACE_MAIN, disp->heapId);
+    CellActor_SetAnimTime(disp->actors[index], 0);
+    CellActor_SetAutoAnim(disp->actors[index], TRUE);
+    CellActor_SetVisible(disp->actors[index], TRUE);
+    CellActor_SetAffineMode(disp->actors[index], 2);
 }
 
 void GameSyncDisplay_PokemonIconSequence2(GSyncDisp *disp) {
-    ClActor_SetSequence(disp->actors[GAME_SYNC_DISPLAY_ACTOR_POKEMON_ICON], 2);
+    CellActor_SetSequence(disp->actors[GAME_SYNC_DISPLAY_ACTOR_POKEMON_ICON], 2);
 }
 
 static void GameSyncDisplay_DeleteActors(GSyncDisp *disp) {
@@ -504,32 +505,32 @@ static void GameSyncDisplay_DeleteActors(GSyncDisp *disp) {
 
     for (i = 0; i < GAME_SYNC_DISPLAY_ACTOR_COUNT; i++) {
         if (disp->actors[i] != NULL) {
-            ClActor_Delete(disp->actors[i]);
+            CellActor_Delete(disp->actors[i]);
             disp->actors[i] = NULL;
         }
     }
 }
 
 static void GameSyncDisplay_LoadPokemonIconResource(GSyncDisp *disp) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, disp->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, disp->heapId);
 
     disp->res[GAME_SYNC_DISPLAY_RESOURCE_PLTT_POKEMON_ICON] =
-        ClActSys_LoadPlttEx(arc, PokeIcon_GetPaletteFile(), CLACT_VRAM_BOTH, 0, disp->heapId);
+        CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetPaletteFile(), CELL_ACTOR_VRAM_BOTH, 0, disp->heapId);
     GFL_ArcToolFree(arc);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_GSYNC, disp->heapId);
-    disp->res[GAME_SYNC_DISPLAY_RESOURCE_CELL_POKEMON_ICON] = ClActSys_LoadCellAnims(arc, 14, 27, disp->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_GSYNC, disp->heapId);
+    disp->res[GAME_SYNC_DISPLAY_RESOURCE_CELL_POKEMON_ICON] = CellActorSystem_LoadCellAnims(arc, 14, 27, disp->heapId);
     GFL_ArcToolFree(arc);
 }
 
 void GameSyncDisplay_CreatePokemonIcon(GSyncDisp *disp, BoxPkm *pkm, u32 surface) {
     const s32 x[] = { 133, 129 };
     const s32 y[] = { 128, 132 };
-    ClActorSetup setup;
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, disp->heapId);
+    CellActorSetup setup;
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, disp->heapId);
 
     disp->res[GAME_SYNC_DISPLAY_RESOURCE_CHAR_POKEMON_ICON] =
-        ClActSys_LoadChars(arc, PokeIcon_GetFileOfPkm(pkm), FALSE, CLACT_VRAM_BOTH, disp->heapId);
-    if (surface == CLACT_SURFACE_MAIN) {
+        CellActorSystem_LoadChars(arc, PokemonIcon_GetFileOfPkm(pkm), FALSE, CELL_ACTOR_VRAM_BOTH, disp->heapId);
+    if (surface == CELL_ACTOR_SURFACE_MAIN) {
         setup.x = x[1];
         setup.y = y[1];
     } else {
@@ -540,22 +541,22 @@ void GameSyncDisplay_CreatePokemonIcon(GSyncDisp *disp, BoxPkm *pkm, u32 surface
     setup.priority = 3;
     setup.bgPriority = 1;
     disp->actors[GAME_SYNC_DISPLAY_ACTOR_POKEMON_ICON] =
-        ClActor_Create(disp->clUnit, disp->res[GAME_SYNC_DISPLAY_RESOURCE_CHAR_POKEMON_ICON],
-                       disp->res[GAME_SYNC_DISPLAY_RESOURCE_PLTT_POKEMON_ICON],
-                       disp->res[GAME_SYNC_DISPLAY_RESOURCE_CELL_POKEMON_ICON], &setup, surface, disp->heapId);
-    ClActor_SetAutoAnim(disp->actors[GAME_SYNC_DISPLAY_ACTOR_POKEMON_ICON], FALSE);
-    ClActor_SetVisible(disp->actors[GAME_SYNC_DISPLAY_ACTOR_POKEMON_ICON], TRUE);
-    ClActor_SetPalette(disp->actors[GAME_SYNC_DISPLAY_ACTOR_POKEMON_ICON], PokeIcon_GetPaletteOfPkm(pkm), 1);
+        CellActor_Create(disp->cellUnit, disp->res[GAME_SYNC_DISPLAY_RESOURCE_CHAR_POKEMON_ICON],
+                         disp->res[GAME_SYNC_DISPLAY_RESOURCE_PLTT_POKEMON_ICON],
+                         disp->res[GAME_SYNC_DISPLAY_RESOURCE_CELL_POKEMON_ICON], &setup, surface, disp->heapId);
+    CellActor_SetAutoAnim(disp->actors[GAME_SYNC_DISPLAY_ACTOR_POKEMON_ICON], FALSE);
+    CellActor_SetVisible(disp->actors[GAME_SYNC_DISPLAY_ACTOR_POKEMON_ICON], TRUE);
+    CellActor_SetPalette(disp->actors[GAME_SYNC_DISPLAY_ACTOR_POKEMON_ICON], PokemonIcon_GetPaletteOfPkm(pkm), 1);
     GFL_ArcToolFree(arc);
 }
 
 void GameSyncDisplay_StartPokemonIcon(GSyncDisp *disp) {
-    ClActor_SetAutoAnim(disp->actors[GAME_SYNC_DISPLAY_ACTOR_POKEMON_ICON], TRUE);
+    CellActor_SetAutoAnim(disp->actors[GAME_SYNC_DISPLAY_ACTOR_POKEMON_ICON], TRUE);
 }
 
 void GameSyncDisplay_PokemonIconSequence1(GSyncDisp *disp) {
-    ClActor_SetSequence(disp->actors[GAME_SYNC_DISPLAY_ACTOR_POKEMON_ICON], 1);
-    ClActor_SetAutoAnim(disp->actors[GAME_SYNC_DISPLAY_ACTOR_POKEMON_ICON], TRUE);
+    CellActor_SetSequence(disp->actors[GAME_SYNC_DISPLAY_ACTOR_POKEMON_ICON], 1);
+    CellActor_SetAutoAnim(disp->actors[GAME_SYNC_DISPLAY_ACTOR_POKEMON_ICON], TRUE);
 }
 
 // The progress gauge's colors, the line where it is filled and the lines below it, then white
@@ -593,12 +594,12 @@ static void GameSyncDisplay_HBlank(TCB *task, void *work) {
 }
 
 void GameSyncDisplay_StartWave(GSyncDisp *disp) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_GSYNC, disp->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_GSYNC, disp->heapId);
 
-    GFL_G2DIOLoadNSCRSync(arc, 22, 3, 0, CHAR_POS(disp->mainBgChars), 0, FALSE, disp->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 22, 3, 0, CHAR_POSITION(disp->mainBgChars), 0, FALSE, disp->heapId);
     GFL_ArcToolFree(arc);
     disp->hblankTask = GFL_HBlankTCBAdd(GameSyncDisplay_HBlank, disp, 0);
-    SinWaveTable_Make(disp->waveTable, 192, 0x5b0, 0x1800);
+    SineWaveTable_Make(disp->waveTable, 192, 0x5b0, 0x1800);
 }
 
 void GameSyncDisplay_StartFade(GSyncDisp *disp, BOOL fadeIn) {
@@ -623,12 +624,12 @@ static void GameSyncDisplay_UpdateFade(GSyncDisp *disp) {
     if (disp->fadeStep != 0) {
         disp->fade += disp->fadeStep << 10;
         alpha = disp->fade >> FX32_SHIFT;
-        GFL_BGSysSetBGEnabled(3, TRUE);
+        GFL_BGSystemSetBGEnabled(3, TRUE);
         if (alpha > 10) {
             disp->fadeStep = 0;
         } else if (alpha < 0) {
             alpha = 0;
-            GFL_BGSysSetBGEnabled(3, FALSE);
+            GFL_BGSystemSetBGEnabled(3, FALSE);
             // The fade ends, with the clamped alpha's 0
             disp->fadeStep = alpha;
         } else {
@@ -658,22 +659,22 @@ static void GameSyncDisplay_StartPokemonFloat(GSyncDisp *disp, int index) {
     GameSyncDisplay_UploadPokemonFloat(disp, index, disp->floatPokemonActor);
     {
         CellActor *actor = disp->floatPokemonActor;
-        ClActorPos pos = { 128, 0 };
-        ClActorScale scale = { FX32_ONE, FX32_ONE };
+        CellActorPosition pos = { 128, 0 };
+        CellActorScale scale = { FX32_ONE, FX32_ONE };
 
-        ClActor_SetSurfacePos(actor, &pos, CLACT_SURFACE_MAIN);
-        ClActor_SetScale(actor, &scale);
-        ClActor_SetAutoAnim(actor, FALSE);
-        ClActor_SetVisible(actor, FALSE);
-        ClActor_SetObjMode(actor, 1);
-        ClActor_SetAffineMode(actor, 2);
+        CellActor_SetSurfacePosition(actor, &pos, CELL_ACTOR_SURFACE_MAIN);
+        CellActor_SetScale(actor, &scale);
+        CellActor_SetAutoAnim(actor, FALSE);
+        CellActor_SetVisible(actor, FALSE);
+        CellActor_SetObjMode(actor, 1);
+        CellActor_SetAffineMode(actor, 2);
         disp->floats[index].actor = actor;
     }
 }
 
 static void GameSyncDisplay_HideFloat(GameSyncDisplayFloat *fl) {
     if (fl->actor != NULL) {
-        ClActor_SetVisible(fl->actor, FALSE);
+        CellActor_SetVisible(fl->actor, FALSE);
     }
     fl->actor = NULL;
 }
@@ -682,23 +683,23 @@ static void GameSyncDisplay_StartItemFloat(GSyncDisp *disp, int index) {
     GameSyncDisplay_UploadItemFloat(disp, index, disp->floatItemActor);
     {
         CellActor *actor = disp->floatItemActor;
-        ClActorPos pos = { 156, 28 };
-        ClActorScale scale = { FX32_ONE, FX32_ONE };
+        CellActorPosition pos = { 156, 28 };
+        CellActorScale scale = { FX32_ONE, FX32_ONE };
 
-        ClActor_SetSurfacePos(actor, &pos, CLACT_SURFACE_MAIN);
-        ClActor_SetScale(actor, &scale);
-        ClActor_SetAutoAnim(actor, FALSE);
-        ClActor_SetVisible(actor, FALSE);
-        ClActor_SetObjMode(actor, 1);
-        ClActor_SetAffineMode(actor, 2);
+        CellActor_SetSurfacePosition(actor, &pos, CELL_ACTOR_SURFACE_MAIN);
+        CellActor_SetScale(actor, &scale);
+        CellActor_SetAutoAnim(actor, FALSE);
+        CellActor_SetVisible(actor, FALSE);
+        CellActor_SetObjMode(actor, 1);
+        CellActor_SetAffineMode(actor, 2);
         disp->floats[index].actor = actor;
     }
 }
 
 // Moves a float down from the top of the screen, swaying, and shrinks it until it vanishes
 static void GameSyncDisplay_UpdateFloat(GameSyncDisplayFloat *fl) {
-    ClActorPos pos;
-    ClActorScale scale;
+    CellActorPosition pos;
+    CellActorScale scale;
     s16 swayX;
     s16 swayY;
 
@@ -708,7 +709,7 @@ static void GameSyncDisplay_UpdateFloat(GameSyncDisplayFloat *fl) {
     swayX = (s16)(FX_SinIdx(fl->angleX) * 4) >> FX32_SHIFT;
     swayY = (s16)(FX_SinIdx(fl->angleY) * 3) >> FX32_SHIFT;
     if (fl->actor != NULL) {
-        ClActor_GetSurfacePos(fl->actor, &pos, CLACT_SURFACE_MAIN);
+        CellActor_GetSurfacePosition(fl->actor, &pos, CELL_ACTOR_SURFACE_MAIN);
         u16 x = fl->x;
 
         pos.x = x + swayX + swayY;
@@ -720,17 +721,17 @@ static void GameSyncDisplay_UpdateFloat(GameSyncDisplayFloat *fl) {
                 fl->x = x + 1;
             }
         }
-        ClActor_SetSurfacePos(fl->actor, &pos, CLACT_SURFACE_MAIN);
-        ClActor_SetVisible(fl->actor, TRUE);
+        CellActor_SetSurfacePosition(fl->actor, &pos, CELL_ACTOR_SURFACE_MAIN);
+        CellActor_SetVisible(fl->actor, TRUE);
         fl->timer++;
         if (pos.y > 25) {
-            ClActor_GetScale(fl->actor, &scale);
+            CellActor_GetScale(fl->actor, &scale);
             scale.x -= 16;
             scale.y -= 16;
             if (scale.x < 0 || scale.y < 0) {
                 GameSyncDisplay_HideFloat(fl);
             } else {
-                ClActor_SetScale(fl->actor, &scale);
+                CellActor_SetScale(fl->actor, &scale);
             }
         }
         if (pos.y > 50) {
@@ -795,10 +796,10 @@ void GameSyncDisplay_UpdateFloats(GSyncDisp *disp) {
 
 // Sets a float's Pokémon, if it is one with an overworld model
 void GameSyncDisplay_SetFloatPokemon(GSyncDisp *disp, int index, int species, int form, int sex) {
-    TPokeData *data = LoadTPokeData(disp->heapId);
+    TPokeData *data = LoadWalkingPokemonData(disp->heapId);
 
     if (species != SPECIES_NONE && species <= SPECIES_GENESECT) {
-        if (GetFieldPokemonActorLUTIndex_(data, species, sex, form) != TPOKE_INDEX_NONE) {
+        if (GetFieldPokemonActorLUTIndex_(data, species, sex, form) != WALKING_POKEMON_INDEX_NONE) {
             disp->floats[index].id = species;
             disp->floats[index].form = form;
             if (sex > GENDER_UNKNOWN) {
@@ -807,7 +808,7 @@ void GameSyncDisplay_SetFloatPokemon(GSyncDisp *disp, int index, int species, in
             disp->floats[index].sex = sex;
         }
     }
-    FreeTPokeData(data);
+    FreeWalkingPokemonData(data);
 }
 
 void GameSyncDisplay_SetFloatItem(GSyncDisp *disp, int index, u16 item) {
@@ -822,16 +823,16 @@ void GameSyncDisplay_LoadFloatGraphics(GSyncDisp *disp) {
     void *file;
     int i;
 
-    itemArc = GFL_ArcSysCreateFileHandle(ARCID_ITEMGRA, disp->heapId);
+    itemArc = GFL_ArcSystemCreateFileHandle(ARCID_ITEMGRA, disp->heapId);
     for (i = 0; i < GAME_SYNC_DISPLAY_FLOAT_ITEM_COUNT; i++) {
         int item = disp->floats[i].id;
 
         if (item != ITEM_NONE) {
-            file = GFL_ArcToolReadHeapNew(itemArc, GetItemGraphicsDatID(item, ITEM_FILE_ICON_PLTT), disp->heapId);
+            file = GFL_ArcToolReadHeapNew(itemArc, GetItemGraphicsDataID(item, ITEM_FILE_ICON_PLTT), disp->heapId);
             NNS_G2dGetUnpackedPaletteData(file, &palette);
             MI_CpuCopy8(palette->pRawData, disp->floatGraphics[i].palette, sizeof(disp->floatGraphics[i].palette));
             GFL_HeapFree(file);
-            file = GFL_ArcToolReadHeapNew(itemArc, GetItemGraphicsDatID(item, ITEM_FILE_ICON_CHAR), disp->heapId);
+            file = GFL_ArcToolReadHeapNew(itemArc, GetItemGraphicsDataID(item, ITEM_FILE_ICON_CHAR), disp->heapId);
             NNS_G2dGetUnpackedBGCharacterData(file, &chars);
             MI_CpuCopy8(chars->pRawData, disp->floatGraphics[i].chars, sizeof(disp->floatGraphics[i].chars));
             GFL_HeapFree(file);
@@ -839,7 +840,7 @@ void GameSyncDisplay_LoadFloatGraphics(GSyncDisp *disp) {
     }
     GFL_ArcToolFree(itemArc);
 
-    iconArc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, disp->heapId);
+    iconArc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, disp->heapId);
     for (i = 0; i < GAME_SYNC_DISPLAY_FLOAT_POKEMON_COUNT; i++) {
         int index = i + GAME_SYNC_DISPLAY_FLOAT_ITEM_COUNT;
         int species = disp->floats[index].id;
@@ -847,8 +848,8 @@ void GameSyncDisplay_LoadFloatGraphics(GSyncDisp *disp) {
         if (species != SPECIES_NONE) {
             int sex = disp->floats[index].sex;
             u32 form = PML_PkmSanitizeForme(species, disp->floats[index].form);
-            u32 paletteNum = PokeIcon_GetPalette(species, form, sex, FALSE);
-            u16 icon = PokeParty_GetIconIndex(species, form, sex, FALSE);
+            u32 paletteNum = PokemonIcon_GetPalette(species, form, sex, FALSE);
+            u16 icon = PokemonParty_GetIconIndex(species, form, sex, FALSE);
 
             file = GFL_ArcToolReadHeapNew(iconArc, icon, disp->heapId);
             NNS_G2dGetUnpackedBGCharacterData(file, &chars);
@@ -863,17 +864,17 @@ void GameSyncDisplay_LoadFloatGraphics(GSyncDisp *disp) {
 static void GameSyncDisplay_UploadPokemonFloat(GSyncDisp *disp, int index, CellActor *actor) {
     NNSG2dImageProxy proxy;
 
-    ClActor_GetImageProxy(actor, &proxy);
+    CellActor_GetImageProxy(actor, &proxy);
     MI_CpuCopy8(disp->floatGraphics[index].chars,
                 (void *)(HW_OBJ_VRAM + proxy.vramLocation.baseAddrOfVram[NNS_G2D_VRAM_TYPE_2DMAIN]),
                 sizeof(disp->floatGraphics[index].chars));
-    ClActor_SetPalette(actor, (u8)disp->floatGraphics[index].paletteNum, 1);
+    CellActor_SetPalette(actor, (u8)disp->floatGraphics[index].paletteNum, 1);
 }
 
 static void GameSyncDisplay_UploadItemFloat(GSyncDisp *disp, int index, CellActor *actor) {
     NNSG2dImageProxy proxy;
 
-    ClActor_GetImageProxy(actor, &proxy);
+    CellActor_GetImageProxy(actor, &proxy);
     MI_CpuCopy8(disp->floatGraphics[index].chars,
                 (void *)(HW_OBJ_VRAM + proxy.vramLocation.baseAddrOfVram[NNS_G2D_VRAM_TYPE_2DMAIN]),
                 sizeof(disp->floatGraphics[index].chars));
@@ -883,46 +884,47 @@ static void GameSyncDisplay_UploadItemFloat(GSyncDisp *disp, int index, CellActo
 
 // The actor the floating Pokémon are drawn with, by turns
 static void GameSyncDisplay_CreatePokemonFloatActor(GSyncDisp *disp) {
-    ClActorSetup setup;
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, disp->heapId);
-    u16 icon = PokeParty_GetIconIndex(SPECIES_BULBASAUR, 0, 0, FALSE);
+    CellActorSetup setup;
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, disp->heapId);
+    u16 icon = PokemonParty_GetIconIndex(SPECIES_BULBASAUR, 0, 0, FALSE);
 
     disp->res[GAME_SYNC_DISPLAY_RESOURCE_CHAR_FLOAT_POKEMON] =
-        ClActSys_LoadChars(arc, icon, FALSE, CLACT_VRAM_MAIN, disp->heapId);
+        CellActorSystem_LoadChars(arc, icon, FALSE, CELL_ACTOR_VRAM_MAIN, disp->heapId);
     setup.x = 133;
     setup.y = 128;
     setup.sequence = 0;
     setup.priority = 3;
     setup.bgPriority = 2;
-    disp->floatPokemonActor = ClActor_Create(disp->clUnit, disp->res[GAME_SYNC_DISPLAY_RESOURCE_CHAR_FLOAT_POKEMON],
-                                             disp->res[GAME_SYNC_DISPLAY_RESOURCE_PLTT_POKEMON_ICON],
-                                             disp->res[GAME_SYNC_DISPLAY_RESOURCE_CELL_POKEMON_ICON], &setup,
-                                             CLACT_SURFACE_MAIN, disp->heapId);
-    ClActor_SetAutoAnim(disp->floatPokemonActor, FALSE);
-    ClActor_SetVisible(disp->floatPokemonActor, FALSE);
+    disp->floatPokemonActor = CellActor_Create(disp->cellUnit, disp->res[GAME_SYNC_DISPLAY_RESOURCE_CHAR_FLOAT_POKEMON],
+                                               disp->res[GAME_SYNC_DISPLAY_RESOURCE_PLTT_POKEMON_ICON],
+                                               disp->res[GAME_SYNC_DISPLAY_RESOURCE_CELL_POKEMON_ICON], &setup,
+                                               CELL_ACTOR_SURFACE_MAIN, disp->heapId);
+    CellActor_SetAutoAnim(disp->floatPokemonActor, FALSE);
+    CellActor_SetVisible(disp->floatPokemonActor, FALSE);
     GFL_ArcToolFree(arc);
 }
 
 // The actor the floating items are drawn with, by turns
 static void GameSyncDisplay_CreateItemFloatActor(GSyncDisp *disp) {
-    ClActorSetup setup;
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_ITEMGRA, disp->heapId);
+    CellActorSetup setup;
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_ITEMGRA, disp->heapId);
 
     disp->res[GAME_SYNC_DISPLAY_RESOURCE_PLTT_ITEM] =
-        ClActSys_LoadPlttRange(arc, GetItemGraphicsDatID(ITEM_MASTER_BALL, ITEM_FILE_ICON_PLTT), CLACT_VRAM_MAIN,
-                               8 * 0x20, 0, 1, disp->heapId);
-    disp->res[GAME_SYNC_DISPLAY_RESOURCE_CHAR_ITEM] = ClActSys_LoadChars(
-        arc, GetItemGraphicsDatID(ITEM_MASTER_BALL, ITEM_FILE_ICON_CHAR), FALSE, CLACT_VRAM_MAIN, disp->heapId);
-    disp->res[GAME_SYNC_DISPLAY_RESOURCE_CELL_ITEM] = ClActSys_LoadCellAnims(arc, 1, 0, disp->heapId);
+        CellActorSystem_LoadPlttRange(arc, GetItemGraphicsDataID(ITEM_MASTER_BALL, ITEM_FILE_ICON_PLTT),
+                                      CELL_ACTOR_VRAM_MAIN, 8 * 0x20, 0, 1, disp->heapId);
+    disp->res[GAME_SYNC_DISPLAY_RESOURCE_CHAR_ITEM] = CellActorSystem_LoadChars(
+        arc, GetItemGraphicsDataID(ITEM_MASTER_BALL, ITEM_FILE_ICON_CHAR), FALSE, CELL_ACTOR_VRAM_MAIN, disp->heapId);
+    disp->res[GAME_SYNC_DISPLAY_RESOURCE_CELL_ITEM] = CellActorSystem_LoadCellAnims(arc, 1, 0, disp->heapId);
     GFL_ArcToolFree(arc);
     setup.x = 156;
     setup.y = 28;
     setup.sequence = 0;
     setup.priority = 0;
     setup.bgPriority = 2;
-    disp->floatItemActor = ClActor_Create(
-        disp->clUnit, disp->res[GAME_SYNC_DISPLAY_RESOURCE_CHAR_ITEM], disp->res[GAME_SYNC_DISPLAY_RESOURCE_PLTT_ITEM],
-        disp->res[GAME_SYNC_DISPLAY_RESOURCE_CELL_ITEM], &setup, CLACT_SURFACE_MAIN, disp->heapId);
-    ClActor_SetAutoAnim(disp->floatItemActor, FALSE);
-    ClActor_SetVisible(disp->floatItemActor, FALSE);
+    disp->floatItemActor = CellActor_Create(disp->cellUnit, disp->res[GAME_SYNC_DISPLAY_RESOURCE_CHAR_ITEM],
+                                            disp->res[GAME_SYNC_DISPLAY_RESOURCE_PLTT_ITEM],
+                                            disp->res[GAME_SYNC_DISPLAY_RESOURCE_CELL_ITEM], &setup,
+                                            CELL_ACTOR_SURFACE_MAIN, disp->heapId);
+    CellActor_SetAutoAnim(disp->floatItemActor, FALSE);
+    CellActor_SetVisible(disp->floatItemActor, FALSE);
 }

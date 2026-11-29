@@ -70,7 +70,7 @@ UnityTowerFloorSelectG3dSystem_Init kind:function(thumb,size=0x6c) addr:0x0219e3
 UnityTowerFloorSelectG3dSystem_Free kind:function(thumb,size=0xe) addr:0x0219e424
 sUnityTowerFloorSelectListCallbacks kind:data(any) addr:0x0219e438
 sUnityTowerFloorSelectSteps kind:data(any) addr:0x0219e444
-UN_SELECT_PROC_FUNCTIONS kind:data(any) addr:0x0219e480
+UNITY_TOWER_FLOOR_SELECT_PROC_FUNCTIONS kind:data(any) addr:0x0219e480
 data_ov311_0219e44c kind:data(any) addr:0x0219e48c
 data_ov311_0219e464 kind:data(any) addr:0x0219e4a4
 data_ov311_0219e47c kind:data(any) addr:0x0219e4bc

@@ -68,13 +68,13 @@ WordSet *GFL_WordSetSystemCreate(u32 count, u32 length, HeapID heapId) {
     if (wordSet != NULL) {
         wordSet->count = count;
         wordSet->heapId = heapId;
-        wordSet->tmp = GFL_StrBufCreate(length, heapId);
+        wordSet->tmp = GFL_StringBufCreate(length, heapId);
         if (wordSet->tmp != NULL) {
             wordSet->bufs = GFL_HeapAllocate(heapId, sizeof(WordSetBuf) * count, FALSE, "wordset.c", 198);
             if (wordSet->bufs != NULL) {
                 for (i = 0; i < count; i++) {
                     GFL_WordSetClearBufFlags(&wordSet->bufs[i].attr);
-                    wordSet->bufs[i].stringBuffer = GFL_StrBufCreate(length, heapId);
+                    wordSet->bufs[i].stringBuffer = GFL_StringBufCreate(length, heapId);
                     if (wordSet->bufs[i].stringBuffer == NULL) {
                         break;
                     }
@@ -96,12 +96,12 @@ void GFL_WordSetSystemFree(WordSet *wordSet) {
             if (wordSet->bufs[i].stringBuffer == NULL) {
                 break;
             }
-            GFL_StrBufFree(wordSet->bufs[i].stringBuffer);
+            GFL_StringBufFree(wordSet->bufs[i].stringBuffer);
         }
         GFL_HeapFree(wordSet->bufs);
     }
     if (wordSet->tmp != NULL) {
-        GFL_StrBufFree(wordSet->tmp);
+        GFL_StringBufFree(wordSet->tmp);
     }
     wordSet->count = 0;
     GFL_HeapFree(wordSet);
@@ -114,7 +114,7 @@ static void GFL_WordSetClearBufFlags(WordSetAttribute *attr) {
 
 static void GFL_WordSetClearBuf(WordSet *wordSet, u32 index) {
     GFL_WordSetClearBufFlags(&wordSet->bufs[index].attr);
-    GFL_StrBufClear(wordSet->bufs[index].stringBuffer);
+    GFL_StringBufClear(wordSet->bufs[index].stringBuffer);
 }
 
 static void GFL_WordSetCopyStringBuffer(WordSet *wordSet, u32 index, const StrBuf *stringBuffer,
@@ -125,22 +125,22 @@ static void GFL_WordSetCopyStringBuffer(WordSet *wordSet, u32 index, const StrBu
         } else {
             GFL_WordSetClearBufFlags(&wordSet->bufs[index].attr);
         }
-        GFL_StrBufCopy(wordSet->bufs[index].stringBuffer, stringBuffer);
+        GFL_StringBufCopy(wordSet->bufs[index].stringBuffer, stringBuffer);
     }
 }
 
 static void GFL_WordSetLoadMessage(WordSet *wordSet, u32 index, u32 fileId, u32 messageId) {
-    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, (u16)fileId, wordSet->heapId);
+    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, (u16)fileId, wordSet->heapId);
 
     if (msgData != NULL) {
-        GFL_MsgDataLoadStrbuf(msgData, messageId, wordSet->tmp);
+        GFL_MessageDataLoadStringBuffer(msgData, messageId, wordSet->tmp);
         GFL_WordSetCopyStringBuffer(wordSet, index, wordSet->tmp, NULL);
-        GFL_MsgDataFree(msgData);
+        GFL_MessageDataFree(msgData);
     }
 }
 
-void GFL_WordSetSetStrbuf(WordSet *wordSet, u32 index, const StrBuf *stringBuffer, u32 gender, u32 singular,
-                          u32 language) {
+void GFL_WordSetSetStringBuffer(WordSet *wordSet, u32 index, const StrBuf *stringBuffer, u32 gender, u32 singular,
+                                u32 language) {
     WordSetAttribute attr;
 
     GFL_WordSetClearBufFlags(&attr);
@@ -150,67 +150,67 @@ void GFL_WordSetSetStrbuf(WordSet *wordSet, u32 index, const StrBuf *stringBuffe
 }
 
 void WordSet_LoadSpeciesName(WordSet *wordSet, u32 index, u32 species) {
-    GFL_MsgDataLoadStrbuf(g_PMLSpeciesNamesResident, species, wordSet->tmp);
+    GFL_MessageDataLoadStringBuffer(g_PMLSpeciesNamesResident, species, wordSet->tmp);
     GFL_WordSetCopyStringBuffer(wordSet, index, wordSet->tmp, NULL);
 }
 
-void setPartyPokemonSpeciesNameToStrbuf(WordSet *wordSet, u32 index, PartyPkm *pkm) {
-    WordSet_LoadSpeciesName(wordSet, index, (u16)PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL));
+void setPartyPokemonSpeciesNameToStringBuffer(WordSet *wordSet, u32 index, PartyPkm *pkm) {
+    WordSet_LoadSpeciesName(wordSet, index, (u16)PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL));
 }
 
-void setBoxPokemonSpeciesNameToStrbuf(WordSet *wordSet, u32 index, BoxPkm *pkm) {
+void setBoxPokemonSpeciesNameToStringBuffer(WordSet *wordSet, u32 index, BoxPkm *pkm) {
     WordSet_LoadSpeciesName(wordSet, index, (u16)PML_PkmGetParam(pkm, 5, NULL));
 }
 
-void loadPokemonTextNameToStrbuf(WordSet *wordSet, u32 index, u32 species) {
+void loadPokemonTextNameToStringBuffer(WordSet *wordSet, u32 index, u32 species) {
     GFL_WordSetLoadMessage(wordSet, index, TEXT_BANK_SPECIES_NAMES_WITH_ARTICLE, species);
 }
 
-void loadPokemonSpeciesTextNameToStrbuf(WordSet *wordSet, u32 index, PartyPkm *pkm) {
-    loadPokemonTextNameToStrbuf(wordSet, index, (u16)PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL));
+void loadPokemonSpeciesTextNameToStringBuffer(WordSet *wordSet, u32 index, PartyPkm *pkm) {
+    loadPokemonTextNameToStringBuffer(wordSet, index, (u16)PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL));
 }
 
-void loadPokemonNicknameToStrbuf(WordSet *wordSet, u32 index, PartyPkm *pkm) {
-    PokeParty_GetParam(pkm, PKM_PARAM_NICKNAME, wordSet->tmp);
+void loadPokemonNicknameToStringBuffer(WordSet *wordSet, u32 index, PartyPkm *pkm) {
+    PokemonParty_GetParam(pkm, PKM_PARAM_NICKNAME, wordSet->tmp);
     GFL_WordSetCopyStringBuffer(wordSet, index, wordSet->tmp, NULL);
 }
 
-void loadBoxPokemonNameToStrbuf(WordSet *wordSet, u32 index, BoxPkm *pkm) {
+void loadBoxPokemonNameToStringBuffer(WordSet *wordSet, u32 index, BoxPkm *pkm) {
     PML_PkmGetParam(pkm, PKM_PARAM_NICKNAME, wordSet->tmp);
     GFL_WordSetCopyStringBuffer(wordSet, index, wordSet->tmp, NULL);
 }
 
-void loadMoveNameToStrbuf(WordSet *wordSet, u32 index, u32 move) {
+void loadMoveNameToStringBuffer(WordSet *wordSet, u32 index, u32 move) {
     GFL_WordSetLoadMessage(wordSet, index, TEXT_BANK_MOVE_NAMES, move);
 }
 
-void loadItemNameToStrbuf(WordSet *wordSet, u32 index, u32 item) {
+void loadItemNameToStringBuffer(WordSet *wordSet, u32 index, u32 item) {
     GFL_WordSetLoadMessage(wordSet, index, TEXT_BANK_ITEM_NAMES, item);
 }
 
-void loadItemTextNameToStrbuf(WordSet *wordSet, u32 index, u32 item) {
+void loadItemTextNameToStringBuffer(WordSet *wordSet, u32 index, u32 item) {
     GFL_WordSetLoadMessage(wordSet, index, TEXT_BANK_ITEM_NAMES_WITH_ARTICLE, item);
 }
 
-void loadItemsNameToStrbuf(WordSet *wordSet, u32 index, u32 item) {
+void loadItemsNameToStringBuffer(WordSet *wordSet, u32 index, u32 item) {
     GFL_WordSetLoadMessage(wordSet, index, TEXT_BANK_ITEM_NAMES_PLURAL, item);
 }
 
 void loadItemText(WordSet *wordSet, u32 index, u32 item, BOOL plural, BOOL withArticle) {
     if (plural) {
-        loadItemsNameToStrbuf(wordSet, index, item);
+        loadItemsNameToStringBuffer(wordSet, index, item);
     } else if (withArticle) {
-        loadItemTextNameToStrbuf(wordSet, index, item);
+        loadItemTextNameToStringBuffer(wordSet, index, item);
     } else {
-        loadItemNameToStrbuf(wordSet, index, item);
+        loadItemNameToStringBuffer(wordSet, index, item);
     }
 }
 
-void loadAbilityNameToStrbuf(WordSet *wordSet, u32 index, u32 ability) {
+void loadAbilityNameToStringBuffer(WordSet *wordSet, u32 index, u32 ability) {
     GFL_WordSetLoadMessage(wordSet, index, TEXT_BANK_ABILITY_NAMES, ability);
 }
 
-void loadNatureToStrbuf(WordSet *wordSet, u32 index, u32 nature) {
+void loadNatureToStringBuffer(WordSet *wordSet, u32 index, u32 nature) {
     GFL_WordSetLoadMessage(wordSet, index, TEXT_BANK_NATURES, nature);
 }
 
@@ -236,7 +236,7 @@ void WordSet_SetSlotMarkerFlag(WordSet *wordSet, u32 index, u32 value) {
     }
 }
 
-void loadTypeTextToStrbuf(WordSet *wordSet, u32 index, u32 type) {
+void loadTypeTextToStringBuffer(WordSet *wordSet, u32 index, u32 type) {
     GFL_WordSetLoadMessage(wordSet, index, TEXT_BANK_TYPE_NAMES, type);
 }
 
@@ -245,39 +245,39 @@ void copyVarForText(WordSet *wordSet, u32 index, PlayerInfo *playerInfo) {
     GFL_WordSetCopyStringBuffer(wordSet, index, wordSet->tmp, NULL);
 }
 
-void GFL_WordSetLoadStr(WordSet *wordSet, u32 index, const u16 *str) {
-    GFL_StrBufLoadString(wordSet->tmp, str);
+void GFL_WordSetLoadString(WordSet *wordSet, u32 index, const u16 *str) {
+    GFL_StringBufLoadString(wordSet->tmp, str);
     GFL_WordSetCopyStringBuffer(wordSet, index, wordSet->tmp, NULL);
 }
 
-void loadCountryToStrbuf(WordSet *wordSet, u32 index, u32 country) {
-    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_COUNTRY_NAMES, wordSet->heapId);
+void loadCountryToStringBuffer(WordSet *wordSet, u32 index, u32 country) {
+    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_COUNTRY_NAMES, wordSet->heapId);
 
     if (msgData != NULL) {
-        if (country < GFL_MsgDataGetLineCount(msgData)) {
-            GFL_MsgDataLoadStrbuf(msgData, country, wordSet->tmp);
+        if (country < GFL_MessageDataGetLineCount(msgData)) {
+            GFL_MessageDataLoadStringBuffer(msgData, country, wordSet->tmp);
             GFL_WordSetCopyStringBuffer(wordSet, index, wordSet->tmp, NULL);
         } else {
             GFL_WordSetClearBuf(wordSet, index);
         }
-        GFL_MsgDataFree(msgData);
+        GFL_MessageDataFree(msgData);
     }
 }
 
-void loadCountryAreaToStrbuf(WordSet *wordSet, u32 index, u32 country, u32 area) {
-    u32 fileId = fetchFileNumOfDividedCountry(country);
+void loadCountryAreaToStringBuffer(WordSet *wordSet, u32 index, u32 country, u32 area) {
+    u32 fileId = fetchFileNumberOfDividedCountry(country);
 
     if (fileId != 0 && area != 0) {
-        MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, (u16)fileId, wordSet->heapId);
+        MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, (u16)fileId, wordSet->heapId);
 
         if (msgData != NULL) {
-            if (area < GFL_MsgDataGetLineCount(msgData)) {
-                GFL_MsgDataLoadStrbuf(msgData, area, wordSet->tmp);
+            if (area < GFL_MessageDataGetLineCount(msgData)) {
+                GFL_MessageDataLoadStringBuffer(msgData, area, wordSet->tmp);
                 GFL_WordSetCopyStringBuffer(wordSet, index, wordSet->tmp, NULL);
-                GFL_MsgDataFree(msgData);
+                GFL_MessageDataFree(msgData);
                 return;
             }
-            GFL_MsgDataFree(msgData);
+            GFL_MessageDataFree(msgData);
         }
     }
     GFL_WordSetClearBuf(wordSet, index);
@@ -287,43 +287,43 @@ void loadTrainerTypeText(WordSet *wordSet, u32 index, u8 trainerType) {
     GFL_WordSetLoadMessage(wordSet, index, TEXT_BANK_TRAINER_CLASS_NAMES, trainerType);
 }
 
-void loadTrainerTypeToStrbuf(WordSet *wordSet, u32 index, u32 trainerId) {
+void loadTrainerTypeToStringBuffer(WordSet *wordSet, u32 index, u32 trainerId) {
     loadTrainerTypeText(wordSet, index, TrainerData_GetParam(trainerId, TRAINER_PARAM_CLASS));
 }
 
-void loadTrainerTypeWithArticleToStrbuf(WordSet *wordSet, u32 index, u8 trainerType) {
+void loadTrainerTypeWithArticleToStringBuffer(WordSet *wordSet, u32 index, u8 trainerType) {
     GFL_WordSetLoadMessage(wordSet, index, TEXT_BANK_TRAINER_CLASS_NAMES_WITH_ARTICLE, trainerType);
 }
 
-void loadTrainerNamesToStrbuf(WordSet *wordSet, u32 index, u32 trainerId) {
+void loadTrainerNamesToStringBuffer(WordSet *wordSet, u32 index, u32 trainerId) {
     GFL_WordSetLoadMessage(wordSet, index, TEXT_BANK_TRAINER_NAMES, trainerId);
 }
 
-void loadStatNameToStrbuf(WordSet *wordSet, u32 index, u8 stat) {
+void loadStatNameToStringBuffer(WordSet *wordSet, u32 index, u8 stat) {
     GFL_WordSetLoadMessage(wordSet, index, TEXT_BANK_STAT_NAMES, stat);
 }
 
-void loadBagPocketNameToStrbuf(WordSet *wordSet, u32 index, u32 pocket) {
+void loadBagPocketNameToStringBuffer(WordSet *wordSet, u32 index, u32 pocket) {
     GFL_WordSetLoadMessage(wordSet, index, TEXT_BANK_BAG_POCKETS, pocket);
 }
 
-void loadLocationNameToStrbuf(WordSet *wordSet, u32 index, u32 placeNameId) {
+void loadLocationNameToStringBuffer(WordSet *wordSet, u32 index, u32 placeNameId) {
     GFL_WordSetLoadMessage(wordSet, index, TEXT_BANK_PLACE_NAMES, placeNameId);
 }
 
 void loadBoxNameForDisplay(WordSet *wordSet, u32 index, BoxSaveAccessor *boxData, u32 box) {
-    loadBoxNameToStrbuf(boxData, box, wordSet->tmp);
+    loadBoxNameToStringBuffer(boxData, box, wordSet->tmp);
     GFL_WordSetCopyStringBuffer(wordSet, index, wordSet->tmp, NULL);
 }
 
-void loadPassPowerToStrbuf(WordSet *wordSet, u32 index, u32 passPower) {
+void loadPassPowerToStringBuffer(WordSet *wordSet, u32 index, u32 passPower) {
     if (!PassPower_IsIDValid(passPower)) {
         passPower = 0;
     }
     GFL_WordSetLoadMessage(wordSet, index, TEXT_BANK_PASS_POWERS, passPower);
 }
 
-void loadHobbyNameToStrbuf(WordSet *wordSet, u32 index, u8 hobby) {
+void loadHobbyNameToStringBuffer(WordSet *wordSet, u32 index, u8 hobby) {
     if (hobby > 8) {
         GFL_WordSetClearBuf(wordSet, index);
         return;
@@ -331,7 +331,7 @@ void loadHobbyNameToStrbuf(WordSet *wordSet, u32 index, u8 hobby) {
     GFL_WordSetLoadMessage(wordSet, index, TEXT_BANK_HOBBIES, hobby);
 }
 
-void loadQuestionnaireAnswerToStrbuf(WordSet *wordSet, u32 index, u8 answer) {
+void loadQuestionnaireAnswerToStringBuffer(WordSet *wordSet, u32 index, u8 answer) {
     if (answer > 0x91) {
         GFL_WordSetClearBuf(wordSet, index);
         return;
@@ -339,7 +339,7 @@ void loadQuestionnaireAnswerToStrbuf(WordSet *wordSet, u32 index, u8 answer) {
     GFL_WordSetLoadMessage(wordSet, index, 0, answer);
 }
 
-void loadJobAnswerToStrbuf(WordSet *wordSet, u32 index, u8 job) {
+void loadJobAnswerToStringBuffer(WordSet *wordSet, u32 index, u8 job) {
     if (job > 8) {
         GFL_WordSetClearBuf(wordSet, index);
         return;
@@ -348,27 +348,28 @@ void loadJobAnswerToStrbuf(WordSet *wordSet, u32 index, u8 job) {
 }
 
 void loadBattleInstituteMessageForDisplay(WordSet *wordSet, u32 index, u32 rank) {
-    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10440, wordSet->heapId);
+    MsgData *msgData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10440, wordSet->heapId);
 
     GFL_WordSetClearBuf(wordSet, index);
     // BUG: the message data is not freed when the rank is out of range
     if (rank <= 6 && msgData != NULL) {
-        GFL_MsgDataLoadStrbuf(msgData, rank + 0x2b, wordSet->tmp);
+        GFL_MessageDataLoadStringBuffer(msgData, rank + 0x2b, wordSet->tmp);
         GFL_WordSetCopyStringBuffer(wordSet, index, wordSet->tmp, NULL);
-        GFL_MsgDataFree(msgData);
+        GFL_MessageDataFree(msgData);
     }
 #ifdef BUGFIX
     else if (msgData != NULL) {
-        GFL_MsgDataFree(msgData);
+        GFL_MessageDataFree(msgData);
     }
 #endif
 }
 
-void loadMedalNameToStrbuf(WordSet *wordSet, u32 index, u8 medal) {
+void loadMedalNameToStringBuffer(WordSet *wordSet, u32 index, u8 medal) {
     GFL_WordSetLoadMessage(wordSet, index, TEXT_BANK_MEDAL_NAMES, medal);
 }
 
-void loadMedalRankToStrbuf(WordSet *wordSet, u32 index, u8 rank, u32 medalType) {
+void loadMedalRankToStringBuffer(WordSet *wordSet, u32 index, u8 rank, u32 medalType) {
     if (rank == 4 && medalType == 0x16) {
         rank++;
     }
@@ -379,7 +380,7 @@ void loadFromEmptyFile(WordSet *wordSet, u32 index, u8 messageId) {
     GFL_WordSetLoadMessage(wordSet, index, TEXT_BANK_EMPTY, messageId);
 }
 
-void loadPokewoodLineToStrbuf(WordSet *wordSet, u32 index, u32 line) {
+void loadPokestarLineToStringBuffer(WordSet *wordSet, u32 index, u32 line) {
     if (line >= 0x29) {
         GFL_WordSetClearBuf(wordSet, index);
         return;
@@ -408,15 +409,15 @@ void WordSet_LoadFestivalMission(WordSet *wordSet, u32 index, u8 mission, s32 le
         level = 0;
     }
     buffer = allocateForFunfestMission(HEAPID_TAIL((HeapID)wordSet->heapId));
-    text = getTextFileForFestMissions(HEAPID_TAIL((HeapID)wordSet->heapId));
-    FestMission_Load(text->archive, mission, level, buffer);
-    FestMission_GetMessage(text, wordSet->tmp, buffer, HEAPID_TAIL((HeapID)wordSet->heapId));
+    text = getTextFileForFunfestMissions(HEAPID_TAIL((HeapID)wordSet->heapId));
+    FunfestMission_Load(text->archive, mission, level, buffer);
+    FunfestMission_GetMessage(text, wordSet->tmp, buffer, HEAPID_TAIL((HeapID)wordSet->heapId));
     GFL_WordSetCopyStringBuffer(wordSet, index, wordSet->tmp, NULL);
     FestivalText_Free(text);
     GFL_HeapFree(buffer);
 }
 
-void loadMonthToStrbuf(WordSet *wordSet, u32 index, u32 month) {
+void loadMonthToStringBuffer(WordSet *wordSet, u32 index, u32 month) {
     if (month < 1) {
         month = 1;
     } else if (month > 12) {
@@ -425,37 +426,37 @@ void loadMonthToStrbuf(WordSet *wordSet, u32 index, u32 month) {
     GFL_WordSetLoadMessage(wordSet, index, TEXT_BANK_MONTHS, month - 1);
 }
 
-void GFL_WordSetFormatStrbuf(WordSet *wordSet, StrBuf *dest, const StrBuf *src) {
-    const u16 *str = GFL_StrBufGetStringPtr(src);
+void GFL_WordSetFormatStringBuffer(WordSet *wordSet, StrBuf *dest, const StrBuf *src) {
+    const u16 *str = GFL_StringBufGetStringPtr(src);
     u32 eom;
     u32 commandChar;
 
-    GFL_StrBufClear(dest);
-    eom = GFL_StrBufGetTerminator();
-    commandChar = GFL_StrCmdGetIdentChar();
+    GFL_StringBufClear(dest);
+    eom = GFL_StringBufGetTerminator();
+    commandChar = GFL_StringCommandGetIdentChar();
     while (*str != eom) {
         if (*str == commandChar) {
-            if (GFL_StrCmdIsWordSet(str)) {
+            if (GFL_StringCommandIsWordSet(str)) {
                 u32 i = GFL_WordSetGetCommandParameter(str, 0);
                 WordSetBuf *buf = &wordSet->bufs[i];
 
                 if (buf->attr.addLayoutCommand) {
                     u16 param = 0x54;
 
-                    GFL_StrCmdBuild(buf->stringBuffer, STRCMD_CATEGORY_LAYOUT, STRCMD_LAYOUT_MOVE_X, 1, &param);
+                    GFL_StringCommandBuild(buf->stringBuffer, STRCMD_CATEGORY_LAYOUT, STRCMD_LAYOUT_MOVE_X, 1, &param);
                 }
-                GFL_StrBufUncompress(dest, wordSet->bufs[i].stringBuffer);
-                str = GFL_StrCmdSkipCommand(str);
+                GFL_StringBufUncompress(dest, wordSet->bufs[i].stringBuffer);
+                str = GFL_StringCommandSkipCommand(str);
             } else {
                 const u16 *cmd = str;
 
-                str = GFL_StrCmdSkipCommand(str);
+                str = GFL_StringCommandSkipCommand(str);
                 while (cmd < str) {
-                    GFL_StrBufAppend(dest, *cmd++);
+                    GFL_StringBufAppend(dest, *cmd++);
                 }
             }
         } else {
-            GFL_StrBufAppend(dest, *str++);
+            GFL_StringBufAppend(dest, *str++);
         }
     }
 }
@@ -464,6 +465,6 @@ void GFL_WordSetClearAll(WordSet *wordSet) {
     u32 i;
 
     for (i = 0; i < wordSet->count; i++) {
-        GFL_StrBufClear(wordSet->bufs[i].stringBuffer);
+        GFL_StringBufClear(wordSet->bufs[i].stringBuffer);
     }
 }

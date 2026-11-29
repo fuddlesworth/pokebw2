@@ -81,7 +81,7 @@ struct ReportWork {
     // Set once the player has continued a paused message
     u32 continued;
     AppTaskMenuItem items[2];
-    AppTaskMenuRes *menuRes;
+    AppTaskMenuRes *menuResource;
     AppTaskMenu *menu;
     WaitIcon *waitIcon;
     FieldSaveAnime *effect;
@@ -114,7 +114,7 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
 
     switch (*state) {
     case REPORT_STATE_OPEN_SUBSCREEN:
-        FieldSubscreen_ReqChange(Field_GetSubscreen(work->field), FLD_SUBSCREEN_ID_SAVE_REPORT);
+        FieldSubscreen_RequestChange(Field_GetSubscreen(work->field), FIELD_SUBSCREEN_ID_SAVE_REPORT);
         *state = REPORT_STATE_SETUP;
         break;
     case REPORT_STATE_SETUP:
@@ -122,9 +122,9 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
             FieldSubscreen_Report_IsReady(Field_GetSubscreen(work->field)) == TRUE) {
             work->report = GFL_HeapAllocate(work->heapId, sizeof(ReportWork), FALSE, "report_event.c", 159);
             work->report->msgData =
-                GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, work->heapId);
-            work->report->stringBuffer = GFL_StrBufCreate(0x200, work->heapId);
-            work->report->tcbManager = GFL_TCBExMgrCreate(work->heapId, work->heapId, 1, 4);
+                GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, work->heapId);
+            work->report->stringBuffer = GFL_StringBufCreate(0x200, work->heapId);
+            work->report->tcbManager = GFL_TCBExManagerCreate(work->heapId, work->heapId, 1, 4);
             work->report->cursor = KeyCursor_Create(0xf, 1, 1, work->heapId);
             work->report->printQueue = PrintQueue_CreateDefault(work->heapId);
             work->report->timer = 0;
@@ -150,7 +150,7 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
                 Report_PrintMessage(work, Global10520_Text_ThereAlreadySavedGame);
                 *state = REPORT_STATE_WAIT_MESSAGE;
             } else {
-                BmpWin_ClearFrame(work->report->window.window, WINFRAME_TRANSFER_VBLANK);
+                BmpWindow_ClearFrame(work->report->window.window, WINFRAME_TRANSFER_VBLANK);
                 *state = REPORT_STATE_START_SAVE;
             }
             break;
@@ -183,7 +183,7 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
     case REPORT_STATE_SAVE:
         if (Report_IsAvatarReady(work)) {
             work->report->waitIcon =
-                WaitIcon_Create(GFL_VBlankGetTCBMgr(), work->report->window.window, 0xf, 0x10, work->heapId);
+                WaitIcon_Create(GFL_VBlankGetTCBManager(), work->report->window.window, 0xf, 0x10, work->heapId);
             FieldSubscreen_Report_StartBar(Field_GetSubscreen(work->field));
             Report_StartSaveIcon(work);
             GameData_StartSave(GSYS_GetGameData(work->gameSystem));
@@ -210,14 +210,14 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
         break;
     case REPORT_STATE_SAVED:
         if (FieldSubscreen_Report_IsBarFull(Field_GetSubscreen(work->field)) == TRUE) {
-            GFL_SndSEPlay(SEQ_SE_SAVE);
+            GFL_SoundSEPlay(SEQ_SE_SAVE);
             Report_EndSaveIcon(work);
             Report_EndPlayerSaveSequence(work);
             wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-            str = GFL_MsgDataLoadStrbufNew(work->report->msgData, Global10520_Text_SavedGame);
+            str = GFL_MessageDataLoadStringBufferNew(work->report->msgData, Global10520_Text_SavedGame);
             copyVarForText(wordSet, 0, GetGameDataPlayerInfo(GSYS_GetGameData(work->gameSystem)));
-            GFL_WordSetFormatStrbuf(wordSet, work->report->stringBuffer, str);
-            GFL_StrBufFree(str);
+            GFL_WordSetFormatStringBuffer(wordSet, work->report->stringBuffer, str);
+            GFL_StringBufFree(str);
             GFL_WordSetSystemFree(wordSet);
             Report_StartStream(work);
             WaitIcon_Free(work->report->waitIcon);
@@ -231,7 +231,7 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
         }
         break;
     case REPORT_STATE_WAIT_SAVE_SE:
-        if (!GFL_SndIsPlaying(SEQ_SE_SAVE)) {
+        if (!GFL_SoundIsPlaying(SEQ_SE_SAVE)) {
             *state = REPORT_STATE_WAIT_KEY_OR_TIMER;
         }
         break;
@@ -263,18 +263,18 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
         break;
     case REPORT_STATE_BACK:
         Report_Exit(work);
-        FieldSubscreen_ReqChange(Field_GetSubscreen(work->field), FLD_SUBSCREEN_ID_FIELD_MENU);
+        FieldSubscreen_RequestChange(Field_GetSubscreen(work->field), FIELD_SUBSCREEN_ID_FIELD_MENU);
         *state = REPORT_STATE_BACK_END;
         break;
     case REPORT_STATE_BACK_END:
         return EVENT_SAVE_RESULT_BACK;
     case REPORT_STATE_EXIT:
         Report_Exit(work);
-        if (work->screenId == FLD_SUBSCREEN_ID_FUNFEST || work->screenId == FLD_SUBSCREEN_ID_ENTRALINK) {
+        if (work->screenId == FIELD_SUBSCREEN_ID_FUNFEST || work->screenId == FIELD_SUBSCREEN_ID_ENTRALINK) {
             FieldSubscreen *subscreen = Field_GetSubscreen(work->field);
-            FieldSubscreen_ReqChange(subscreen, work->screenId);
+            FieldSubscreen_RequestChange(subscreen, work->screenId);
         } else {
-            FieldSubscreen_ReqChange(Field_GetSubscreen(work->field), FLD_SUBSCREEN_ID_DEFAULT);
+            FieldSubscreen_RequestChange(Field_GetSubscreen(work->field), FIELD_SUBSCREEN_ID_DEFAULT);
         }
         *state = REPORT_STATE_END;
         break;
@@ -290,24 +290,24 @@ static void Report_Exit(EventSaveWork *work) {
     Report_FreeWindow(work);
     PrintQueue_Free(work->report->printQueue);
     KeyCursor_Free(work->report->cursor);
-    GFL_TCBExMgrFree(work->report->tcbManager);
-    GFL_StrBufFree(work->report->stringBuffer);
-    GFL_MsgDataFree(work->report->msgData);
+    GFL_TCBExManagerFree(work->report->tcbManager);
+    GFL_StringBufFree(work->report->stringBuffer);
+    GFL_MessageDataFree(work->report->msgData);
     GFL_HeapFree(work->report);
 }
 
 static void Report_CreateWindow(EventSaveWork *work) {
-    work->report->window.window = BmpWin_CreateDynamic(6, 1, 1, 30, 4, 12, 1);
-    LoadSysMsgBox(6, 1, 13, 0, work->heapId);
-    GFL_BGSysLoadNCLRDefault(0x17, 5, 4, 0x180, 0x20, work->heapId);
+    work->report->window.window = BmpWindow_CreateDynamic(6, 1, 1, 30, 4, 12, 1);
+    LoadSystemMessageBox(6, 1, 13, 0, work->heapId);
+    GFL_BGSystemLoadNCLRDefault(0x17, 5, 4, 0x180, 0x20, work->heapId);
 }
 
 static void Report_FreeWindow(EventSaveWork *work) {
-    BmpWin_Free(work->report->window.window);
+    BmpWindow_Free(work->report->window.window);
 }
 
 static void Report_PrintMessage(EventSaveWork *work, u32 messageId) {
-    GFL_MsgDataLoadStrbuf(work->report->msgData, messageId, work->report->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->report->msgData, messageId, work->report->stringBuffer);
     Report_StartStream(work);
 }
 
@@ -315,15 +315,15 @@ static void Report_StartStream(EventSaveWork *work) {
     ReportWork *report;
     BmpWin *window;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(work->report->window.window), 15);
-    BmpWin_DrawFrame(work->report->window.window, 2, 1, 13);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->report->window.window), 15);
+    BmpWindow_DrawFrame(work->report->window.window, 2, 1, 13);
     report = work->report;
-    work->report->stream =
-        PrintStream_Create(report->window.window, 0, 0, report->stringBuffer, MsgBGPrinter_GetFont(work->msgBgSys),
-                           TextSpeed_GetCurrentWait(), report->tcbManager, 10, work->heapId, 15);
+    work->report->stream = PrintStream_Create(report->window.window, 0, 0, report->stringBuffer,
+                                              MessageBGPrinter_GetFont(work->messageBgSystem),
+                                              TextSpeed_GetCurrentWait(), report->tcbManager, 10, work->heapId, 15);
     work->report->continued = FALSE;
     window = work->report->window.window;
-    BmpWin_Transfer(window);
+    BmpWindow_Transfer(window);
 }
 
 static BOOL Report_UpdateStream(EventSaveWork *work) {
@@ -337,7 +337,7 @@ static BOOL Report_UpdateStream(EventSaveWork *work) {
     case PRINT_STREAM_PAUSED:
         if (work->report->continued == FALSE &&
             (GFL_HIDIsTouchPressed() == TRUE || (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)))) {
-            GFL_SndSEPlay(SEQ_SE_MESSAGE);
+            GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             PrintStream_Continue(work->report->stream);
             work->report->continued = TRUE;
         }
@@ -352,12 +352,12 @@ static BOOL Report_UpdateStream(EventSaveWork *work) {
 
 // Prints at twice the speed
 static BOOL Report_UpdateMessage(EventSaveWork *work) {
-    GFL_TCBExMgrUpdate(work->report->tcbManager);
+    GFL_TCBExManagerUpdate(work->report->tcbManager);
     KeyCursor_Update(work->report->cursor, work->report->stream, work->report->window.window);
     if (Report_UpdateStream(work) == FALSE) {
         return FALSE;
     }
-    GFL_TCBExMgrUpdate(work->report->tcbManager);
+    GFL_TCBExManagerUpdate(work->report->tcbManager);
     KeyCursor_Update(work->report->cursor, work->report->stream, work->report->window.window);
     return Report_UpdateStream(work);
 }
@@ -369,17 +369,17 @@ static void Report_PrintMessageInstant(EventSaveWork *work, u32 messageId) {
     Font *font;
     BmpWin *window;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(work->report->window.window), 15);
-    BmpWin_DrawFrame(work->report->window.window, 2, 1, 13);
-    str = GFL_MsgDataLoadStrbufNew(work->report->msgData, messageId);
-    font = MsgBGPrinter_GetFont(work->msgBgSys);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->report->window.window), 15);
+    BmpWindow_DrawFrame(work->report->window.window, 2, 1, 13);
+    str = GFL_MessageDataLoadStringBufferNew(work->report->msgData, messageId);
+    font = MessageBGPrinter_GetFont(work->messageBgSystem);
     reportWindow = &work->report->window;
     queue = work->report->printQueue;
-    PrintQueue_Print(queue, BmpWin_GetBitmap(reportWindow->window), 0, 0, str, font);
+    PrintQueue_Print(queue, BmpWindow_GetBitmap(reportWindow->window), 0, 0, str, font);
     reportWindow->printing = TRUE;
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
     window = work->report->window.window;
-    BmpWin_Transfer(window);
+    BmpWindow_Transfer(window);
 }
 
 static BOOL Report_UpdatePrintQueue(EventSaveWork *work) {
@@ -389,31 +389,32 @@ static BOOL Report_UpdatePrintQueue(EventSaveWork *work) {
     PrintQueue_Main(work->report->printQueue);
     queue = work->report->printQueue;
     reportWindow = &work->report->window;
-    if (reportWindow->printing && !PrintQueue_IsBitmapPending(queue, BmpWin_GetBitmap(reportWindow->window))) {
-        BmpWin_FlushChar(reportWindow->window);
+    if (reportWindow->printing && !PrintQueue_IsBitmapPending(queue, BmpWindow_GetBitmap(reportWindow->window))) {
+        BmpWindow_FlushChar(reportWindow->window);
         reportWindow->printing = FALSE;
     }
     return PrintQueue_IsEmpty(work->report->printQueue);
 }
 
 static void Report_CreateYesNoResource(EventSaveWork *work) {
-    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_REPORT, work->heapId);
+    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_REPORT, work->heapId);
 
-    work->report->items[0].str = GFL_MsgDataLoadStrbufNew(msgData, Report_Text_Yes);
+    work->report->items[0].str = GFL_MessageDataLoadStringBufferNew(msgData, Report_Text_Yes);
     work->report->items[0].color = 0x39e3;
     work->report->items[0].type = 0;
-    work->report->items[1].str = GFL_MsgDataLoadStrbufNew(msgData, Report_Text_No);
+    work->report->items[1].str = GFL_MessageDataLoadStringBufferNew(msgData, Report_Text_No);
     work->report->items[1].color = 0x39e3;
     work->report->items[1].type = 0;
-    GFL_MsgDataFree(msgData);
-    work->report->menuRes = AppTaskMenuRes_Create(6, 14, MsgBGPrinter_GetFont(work->msgBgSys),
-                                                  MsgBGPrinter_GetPrintQue(work->msgBgSys), work->heapId);
+    GFL_MessageDataFree(msgData);
+    work->report->menuResource =
+        AppTaskMenuResource_Create(6, 14, MessageBGPrinter_GetFont(work->messageBgSystem),
+                                   MessageBGPrinter_GetPrintQue(work->messageBgSystem), work->heapId);
 }
 
 static void Report_FreeYesNoResource(EventSaveWork *work) {
-    AppTaskMenuRes_Free(work->report->menuRes);
-    GFL_StrBufFree(work->report->items[1].str);
-    GFL_StrBufFree(work->report->items[0].str);
+    AppTaskMenuResource_Free(work->report->menuResource);
+    GFL_StringBufFree(work->report->items[1].str);
+    GFL_StringBufFree(work->report->items[0].str);
 }
 
 static void Report_OpenYesNoMenu(EventSaveWork *work) {
@@ -422,12 +423,12 @@ static void Report_OpenYesNoMenu(EventSaveWork *work) {
     init.heapId = work->heapId;
     init.itemCount = 2;
     init.items = work->report->items;
-    init.posType = APP_TASKMENU_POS_BOTTOM_RIGHT;
+    init.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
     init.x = 32;
     init.y = 12;
     init.width = 8;
     init.height = 3;
-    work->report->menu = AppTaskMenu_CreateFastFlash(&init, work->report->menuRes);
+    work->report->menu = AppTaskMenu_CreateFastFlash(&init, work->report->menuResource);
 }
 
 // 0 for yes, 1 for no, and -1 until one is picked
@@ -436,7 +437,7 @@ static int Report_UpdateYesNoMenu(EventSaveWork *work) {
 
     AppTaskMenu_Update(work->report->menu);
     if (AppTaskMenu_IsFlashFinished(work->report->menu) == TRUE) {
-        pos = AppTaskMenu_GetCursorPos(work->report->menu);
+        pos = AppTaskMenu_GetCursorPosition(work->report->menu);
         AppTaskMenu_Free(work->report->menu);
         if (pos == 0) {
             return 0;
@@ -452,7 +453,7 @@ static void Report_StartPlayerSaveSequence(EventSaveWork *work) {
 
     if (FieldPlayer_CheckNotWaterForm(player) == TRUE) {
         actor = FieldPlayer_GetActor(player);
-        FieldPlayer_SetSpecialSeq(player, 0x20);
+        FieldPlayer_SetSpecialSequence(player, 0x20);
         EnableActorMovement(actor);
         ClearActorFlag(actor, 0x10);
         FieldPlayer_StepFormChange(player);
@@ -463,7 +464,7 @@ static void Report_EndPlayerSaveSequence(EventSaveWork *work) {
     FieldPlayer *player = Field_GetPlayer(work->field);
 
     if (FieldPlayer_CheckNotWaterForm(player) == TRUE) {
-        FieldPlayer_SetSpecialSeq(player, 8);
+        FieldPlayer_SetSpecialSequence(player, 8);
         FieldPlayer_StepFormChange(player);
     }
 }
@@ -484,7 +485,7 @@ static BOOL Report_IsAvatarReady(EventSaveWork *work) {
     FieldPlayer *player = Field_GetPlayer(work->field);
 
     if (FieldPlayer_CheckNotWaterForm(player) == TRUE) {
-        return FieldPlayer_CheckAnimePaused(player);
+        return FieldPlayer_CheckAnimPaused(player);
     }
     return TRUE;
 }

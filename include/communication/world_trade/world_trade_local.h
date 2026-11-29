@@ -331,7 +331,7 @@ struct WorldTradeWork {
     StrBuf *infoString[10];
     u8 paddingBB8[0x8];
     CellActorUnit *clactUnit;
-    u32 clactRes[WT_CELL_ACTOR_RESOURCE_SETS][WT_CELL_ACTOR_RESOURCE_KINDS];
+    u32 cellActorResource[WT_CELL_ACTOR_RESOURCE_SETS][WT_CELL_ACTOR_RESOURCE_KINDS];
     CellActor *cursorAct;
     CellActor *subCursorActor;
     // The finger that points at the Quit button
@@ -456,7 +456,7 @@ u32 WorldTrade_TouchSwMain(WorldTradeWork *wk);
 void WorldTrade_SelectBoxInit(WorldTradeWork *wk, u8 frame, int count, int y);
 int WorldTrade_SelectBoxMain(WorldTradeWork *wk);
 void WorldTrade_SelectBoxEnd(WorldTradeWork *wk);
-void WorldTrade_SetNextSequence(WorldTradeWork *wk, int toSequence, int nextSeq);
+void WorldTrade_SetNextSequence(WorldTradeWork *wk, int toSequence, int nextSequence);
 void WorldTrade_ActorPosition(CellActor *act, int x, int y);
 void WorldTrade_SubProcessChange(WorldTradeWork *wk, int subProcess, int mode);
 void WorldTrade_SubProcessUpdate(WorldTradeWork *wk);
@@ -534,8 +534,8 @@ extern const u32 WorldTrade_SexStringTable[];
 int WorldTrade_Enter_Init(WorldTradeWork *wk, int seq);
 int WorldTrade_Enter_Main(WorldTradeWork *wk, int seq);
 int WorldTrade_Enter_End(WorldTradeWork *wk, int seq);
-void Enter_MessagePrint(WorldTradeWork *wk, MsgData *messageManager, int msgNo, int wait, u16 dat);
-void Enter_MessagePrintNoStream(WorldTradeWork *wk, MsgData *messageManager, int msgNo, int wait, u16 dat);
+void Enter_MessagePrint(WorldTradeWork *wk, MsgData *messageManager, int messageNumber, int wait, u16 dat);
+void Enter_MessagePrintNoStream(WorldTradeWork *wk, MsgData *messageManager, int messageNumber, int wait, u16 dat);
 // Print a string at x, or centered for flag 1 or right-aligned for flag 2
 void WorldTrade_SystemPrint(BmpWin *win, StrBuf *str, int x, int y, int flag, u16 color, WorldTradePrint *print);
 void WorldTrade_TouchPrint(BmpWin *win, StrBuf *str, int x, int y, int flag, u16 color, WorldTradePrint *print);
@@ -619,7 +619,7 @@ void WorldTrade_CopyPartyPkm(PartyPkm *src, PartyPkm *dest);
 // Clears a window from the screen, now or at the next VBlank
 void WorldTrade_ClearWindow(BmpWin *win, int mode);
 // A message with the word set's words put in
-StrBuf *WorldTrade_ExpandMessage(WordSet *wordSet, MsgData *msgData, u32 msgNo, HeapID heapId);
+StrBuf *WorldTrade_ExpandMessage(WordSet *wordSet, MsgData *msgData, u32 messageNumber, HeapID heapId);
 void WorldTrade_BoxPkmToPartyPkm(BoxPkm *pkm, PartyPkm *dest);
 BoxPkm *WorldTrade_GetBoxPkm(PartyPkm *pkm);
 // The width of a string in the print's font

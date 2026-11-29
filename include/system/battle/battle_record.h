@@ -13,7 +13,7 @@
 
 // battle_rec.c: the battle video that is loaded, which the battle recorder plays and the extra save data keeps
 
-// Indices of sBattleRecordModes, returned for BATTLE_REC_HEADER_MODE; not the encoded header.mode bits.
+// Indices of sBattleRecordModes, returned for BATTLE_RECORD_HEADER_MODE; not the encoded header.mode bits.
 enum {
     BATTLE_RECORD_MODE_COLOSSEUM_SINGLE_NO_RESTRICTIONS = 0,
     BATTLE_RECORD_MODE_COLOSSEUM_SINGLE_FLAT = 1,
@@ -31,13 +31,13 @@ enum {
     BATTLE_RECORD_MODE_COLOSSEUM_ROTATION_FLAT = 13,
     BATTLE_RECORD_MODE_COLOSSEUM_ROTATION_NO_RESTRICTIONS_LAUNCHER = 14,
     BATTLE_RECORD_MODE_COLOSSEUM_ROTATION_FLAT_LAUNCHER = 15,
-    BATTLE_REC_MODE_COLOSSEUM_MULTI_NO_RESTRICTIONS = 16,
-    BATTLE_REC_MODE_COLOSSEUM_MULTI_FLAT = 17,
-    BATTLE_REC_MODE_COLOSSEUM_MULTI_NO_RESTRICTIONS_LAUNCHER = 18,
-    BATTLE_REC_MODE_COLOSSEUM_MULTI_FLAT_LAUNCHER = 19,
-    BATTLE_REC_MODE_BATTLE_SUBWAY_SINGLE = 20,
-    BATTLE_REC_MODE_BATTLE_SUBWAY_DOUBLE = 21,
-    BATTLE_REC_MODE_BATTLE_SUBWAY_MULTI = 22,
+    BATTLE_RECORD_MODE_COLOSSEUM_MULTI_NO_RESTRICTIONS = 16,
+    BATTLE_RECORD_MODE_COLOSSEUM_MULTI_FLAT = 17,
+    BATTLE_RECORD_MODE_COLOSSEUM_MULTI_NO_RESTRICTIONS_LAUNCHER = 18,
+    BATTLE_RECORD_MODE_COLOSSEUM_MULTI_FLAT_LAUNCHER = 19,
+    BATTLE_RECORD_MODE_BATTLE_SUBWAY_SINGLE = 20,
+    BATTLE_RECORD_MODE_BATTLE_SUBWAY_DOUBLE = 21,
+    BATTLE_RECORD_MODE_BATTLE_SUBWAY_MULTI = 22,
     BATTLE_RECORD_MODE_RANDOM_MATCHUP_FREE_SINGLE = 23,
     BATTLE_RECORD_MODE_RANDOM_MATCHUP_FREE_DOUBLE = 24,
     BATTLE_RECORD_MODE_RANDOM_MATCHUP_FREE_TRIPLE = 25,
@@ -61,7 +61,7 @@ enum {
 // Slot-load outputs: distinct from the extra-save loader inputs and from save-write results.
 enum {
     BATTLE_RECORD_LOAD_RESULT_EMPTY = 0,
-    BATTLE_REC_LOAD_RESULT_VALID = 1,
+    BATTLE_RECORD_LOAD_RESULT_VALID = 1,
     BATTLE_RECORD_LOAD_RESULT_INVALID = 2,
     BATTLE_RECORD_LOAD_RESULT_LOAD_FAILED = 3,
 };
@@ -73,7 +73,7 @@ typedef struct {
     u16 boxDecrypted : 1;
     u16 badEgg : 1;
     u16 nature : 8;
-    u16 nPoke : 1;
+    u16 nPokemon : 1;
     u16 species;
     u16 item;
     u32 id;
@@ -114,14 +114,14 @@ typedef struct {
     u16 spe;
     u16 spa;
     u16 spd;
-} BattleRecPkm;
+} BattleRecordPkm;
 
 // A party as a recording keeps it
 typedef struct {
     u16 capacity;
     u16 count;
-    BattleRecPkm pkm[6];
-} BattleRecParty;
+    BattleRecordPkm pkm[6];
+} BattleRecordParty;
 
 // A BtlSetupTrainer as a recording keeps it, with the name as characters
 typedef struct {
@@ -130,14 +130,14 @@ typedef struct {
     u16 trainerClass;
     u16 items[4];
     u16 name[16];
-    PMSData winWords;
+    PMSData windowWords;
     PMSData loseWords;
-} BattleRecTrainer;
+} BattleRecordTrainer;
 
 enum {
-    BATTLE_REC_CLIENT_NONE,
-    BATTLE_REC_CLIENT_PLAYER,
-    BATTLE_REC_CLIENT_TRAINER,
+    BATTLE_RECORD_CLIENT_NONE,
+    BATTLE_RECORD_CLIENT_PLAYER,
+    BATTLE_RECORD_CLIENT_TRAINER,
 };
 
 // A client of the battle: a player, whose info the setup has, or a trainer, BATTLE_REC_CLIENT_*
@@ -147,18 +147,18 @@ typedef struct {
     u16 chatterEffect;
     union {
         PlayerInfo player;
-        BattleRecTrainer trainer;
+        BattleRecordTrainer trainer;
     } info;
-} BattleRecClient;
+} BattleRecordClient;
 
 // The setup's parameters, which both forms keep at their start
 typedef struct {
     MATHRandContext32 rand;
-    BtlFieldEnv env;
+    BattleFieldEnv env;
     u8 config[4];
     u16 bgm;
     // The music that plays when the battle is won
-    u16 winBgm;
+    u16 windowBgm;
     // The still-opaque BtlSetup.resultCount value, separate from the trainer's win words. The recorder copies it to
     // and from that field, and a link battle's sync data carries it, but no code gives either a value.
     u16 unk30;
@@ -167,24 +167,24 @@ typedef struct {
     u8 battleStyle : 4;
     u8 multiMode : 3;
     u8 launcherEnabled : 1;
-} BattleRecSetup;
+} BattleRecordSetup;
 
 // The magic number of a video's header and body
-#define BATTLE_REC_MAGIC 0xe281
+#define BATTLE_RECORD_MAGIC 0xe281
 // The size of the extra save block that holds a video, which is larger than the video
 #define BATTLE_RECORD_BLOCK_SIZE 0x1a00
 // The version that a video's header carries
-#define BATTLE_REC_VERSION 100
+#define BATTLE_RECORD_VERSION 100
 // The battle modes that a header's mode can be, the size of sBattleRecordModes
 #define BATTLE_RECORD_MODE_MAX 41
 // The Pokémon that a header lists
-#define BATTLE_REC_HEADER_PKM_MAX 12
+#define BATTLE_RECORD_HEADER_PKM_MAX 12
 
 // The header of a battle video, which is what a list of videos shows
 struct BattleRecHeader {
-    u16 species[BATTLE_REC_HEADER_PKM_MAX];
+    u16 species[BATTLE_RECORD_HEADER_PKM_MAX];
     // The form in the low 7 bits and the gender in the top one
-    u8 formGender[BATTLE_REC_HEADER_PKM_MAX];
+    u8 formGender[BATTLE_RECORD_HEADER_PKM_MAX];
     u16 counter;
     u16 mode;
     u16 magic;
@@ -202,84 +202,84 @@ struct BattleRecHeader {
 };
 
 // The size that the header's CRC covers
-#define BATTLE_REC_HEADER_CRC_SIZE offsetof(BattleRecHeader, dataNumber)
+#define BATTLE_RECORD_HEADER_CRC_SIZE offsetof(BattleRecHeader, dataNumber)
 
 // The body of a battle video, after its profile and header
 typedef struct {
-    BattleRecSetup setup;
+    BattleRecordSetup setup;
     u32 dataSize;
     u8 data[0xc00];
-    BattleRecParty parties[4];
-    BattleRecClient clients[4];
+    BattleRecordParty parties[4];
+    BattleRecordClient clients[4];
     u16 magic;
     u16 padding;
     // getCRC16 of everything before it, and the key that the body is encrypted with
     u16 crc;
     u16 padding2;
-} BattleRecBody;
+} BattleRecordBody;
 
 // The size that the body's CRC covers, and that is encrypted
-#define BATTLE_REC_BODY_CRC_SIZE offsetof(BattleRecBody, crc)
+#define BATTLE_RECORD_BODY_CRC_SIZE offsetof(BattleRecordBody, crc)
 
-// The battle video that is loaded, gBattleRecVideo (battle_rec.c).
+// The battle video that is loaded, gBattleRecordVideo (battle_rec.c).
 typedef struct {
     u8 profile[0x80];
     BattleRecHeader header;
-    BattleRecBody body;
+    BattleRecordBody body;
 } BattleRecVideo;
 
-extern BattleRecVideo *gBattleRecVideo;
+extern BattleRecVideo *gBattleRecordVideo;
 
-// The values of a header that BattleRec_GetHeaderValue gives
+// The values of a header that BattleRecord_GetHeaderValue gives
 enum {
-    BATTLE_REC_HEADER_SPECIES,
-    BATTLE_REC_HEADER_FORM,
-    BATTLE_REC_HEADER_COUNTER,
-    BATTLE_REC_HEADER_MODE,
-    BATTLE_REC_HEADER_DATA_NUMBER,
-    BATTLE_REC_HEADER_SECURE,
-    BATTLE_REC_HEADER_GENDER,
+    BATTLE_RECORD_HEADER_SPECIES,
+    BATTLE_RECORD_HEADER_FORM,
+    BATTLE_RECORD_HEADER_COUNTER,
+    BATTLE_RECORD_HEADER_MODE,
+    BATTLE_RECORD_HEADER_DATA_NUMBER,
+    BATTLE_RECORD_HEADER_SECURE,
+    BATTLE_RECORD_HEADER_GENDER,
     BATTLE_RECORD_HEADER_VERSION,
 };
 
 // Allocates the loaded video, freeing the one there is, and frees it
-void BattleRec_Init(HeapID heapId);
+void BattleRecord_Init(HeapID heapId);
 void freeVSPlayerBlkClearPtr(void);
-// Frees a video of BattleRec_LoadVideo
-void BattleRec_FreeVideo(BattleRecVideo *video);
+// Frees a video of BattleRecord_LoadVideo
+void BattleRecord_FreeVideo(BattleRecVideo *video);
 u32 getSizeOfVSPlayer(void);
 void clearVSPlayerBlk(BattleRecVideo *video);
 // Whether the loaded video's body has anything in it
-BOOL BattleRec_HasVideo(void);
+BOOL BattleRecord_HasVideo(void);
 // Decrypt and encrypt the loaded video's body
-void BattleRec_DecryptBody(void);
-void BattleRec_EncryptBody(void);
+void BattleRecord_DecryptBody(void);
+void BattleRecord_EncryptBody(void);
 // Loads the saved video of a slot (0 is the player's own, 1 to 3 the downloaded ones). result is 1 if it loaded,
 // 0 if there is none, 2 if its CRCs are wrong and 3 if the load failed
-void BattleRec_LoadToCurrent(SaveControl *save, HeapID heapId, u32 *result, u32 slot);
-// The same into a video of its own, which BattleRec_FreeVideo frees
-BattleRecVideo *BattleRec_LoadVideo(SaveControl *save, HeapID heapId, u32 *result, u32 slot);
+void BattleRecord_LoadToCurrent(SaveControl *save, HeapID heapId, u32 *result, u32 slot);
+// The same into a video of its own, which BattleRecord_FreeVideo frees
+BattleRecVideo *BattleRecord_LoadVideo(SaveControl *save, HeapID heapId, u32 *result, u32 slot);
 // Saves the loaded video to a slot as it is, a step each call: 0 while it runs, then the save's result (2 or 3)
-u32 BattleRec_SaveSlot(GameData *gameData, BattleRecVideo *video, u32 slot, u16 *seq, HeapID heapId);
+u32 BattleRecord_SaveSlot(GameData *gameData, BattleRecVideo *video, u32 slot, u16 *seq, HeapID heapId);
 // The clients of a battle mode and the Pokémon of each
-void BattleRec_GetModeCounts(u16 mode, s32 *clientCount, s32 *pkmCount);
+void BattleRecord_GetModeCounts(u16 mode, s32 *clientCount, s32 *pkmCount);
 // decryptData, which encrypts as well
 void decryptVSPlayer(void *data, u32 size, u32 seed);
 // The profile of the player who recorded the loaded video. The name is swan's
 GdsProfile *getVSPlayerAllocation(void);
 // The body and the header of the loaded video
-BattleRecBody *BattleRec_GetBody(void);
-BattleRecHeader *BattleRec_GetHeader(void);
+BattleRecordBody *BattleRecord_GetBody(void);
+BattleRecHeader *BattleRecord_GetHeader(void);
 // The header of a video
-BattleRecHeader *BattleRec_GetVideoHeader(BattleRecVideo *video);
+BattleRecHeader *BattleRecord_GetVideoHeader(BattleRecVideo *video);
 // Makes the loaded video of a received profile, header and body, and decrypts its body
-void BattleRec_StoreDownloaded(const GdsProfile *profile, const BattleRecHeader *header, const BattleRecBody *body,
-                               SaveControl *save);
+void BattleRecord_StoreDownloaded(const GdsProfile *profile, const BattleRecHeader *header,
+                                  const BattleRecordBody *body, SaveControl *save);
 // A value from the header, BATTLE_REC_HEADER_*, such as the video's number
-u64 BattleRec_GetHeaderValue(BattleRecHeader *header, u32 id, u32 index);
+u64 BattleRecord_GetHeaderValue(BattleRecHeader *header, u32 id, u32 index);
 // Sets the CRC of a body
-void BattleRec_UpdateBodyCRC(BattleRecBody *body);
-// BattleRec_IsSlotValid, BattleRec_FinishAndSaveSlot, BattleRec_IsVersionSupported, BattleRec_LoadToolOverlay and
-// BattleRec_UnloadToolOverlay of this file are declared in save/save_control.h
+void BattleRecord_UpdateBodyCRC(BattleRecordBody *body);
+// BattleRecord_IsSlotValid, BattleRecord_FinishAndSaveSlot, BattleRecord_IsVersionSupported,
+// BattleRecord_LoadToolOverlay and BattleRecord_UnloadToolOverlay of this file are declared in save/save_control.h
 
 #endif // POKEBW2_SYSTEM_BATTLE_BATTLE_RECORD_H

@@ -82,10 +82,10 @@ static BOOL WifiLogoutProc_Init(GameProc *proc, u32 *state, void *param, void *w
     wk->disp = WifiLoginDisplay_Create(wk->heapId, logoutParam->displayStyle, logoutParam->messageStyle);
     wk->msg = WifiLoginMessage_Create(wk->heapId, TEXT_BANK_WIFI_ERROR, logoutParam->messageStyle);
     WifiLogout_ChangeState(wk, WifiLogout_StateStartFadeIn, 173);
-    if (logoutParam->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC) {
+    if (logoutParam->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
         WifiLoginMessage_PrintTitle(wk->msg, WifiError_Text_DisconnectFromNintendoWfc);
         if (logoutParam->keepBgm == 0) {
-            GFL_SndBGMPlay(SEQ_BGM_WIFI_ACCESS, SND_CHANNEL_MASK_ALL);
+            GFL_SoundBGMPlay(SEQ_BGM_WIFI_ACCESS, SND_CHANNEL_MASK_ALL);
         }
     }
     if (logoutParam->messageStyle == WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT) {
@@ -100,7 +100,7 @@ static BOOL WifiLogoutProc_Exit(GameProc *proc, u32 *state, void *param, void *w
     WifiLogoutParam *logoutParam = param;
     WifiLogoutWork *wk = work;
 
-    if (logoutParam->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC) {
+    if (logoutParam->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
         WifiLoginMessage_ClearTitle(wk->msg);
     }
     WifiLoginMessage_Free(wk->msg);
@@ -204,7 +204,7 @@ static void WifiLogout_StateStartFadeOut(WifiLogoutWork *work) {
     u32 color = (work->param->wipeFlags & 0x10) ? WIPE_COLOR_WHITE : WIPE_COLOR_BLACK;
 
     if (work->param->keepBgm == 0) {
-        GFL_SndBGMFadeOut(6);
+        GFL_SoundBGMFadeOut(6);
     }
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, color, 6, 1, work->heapId);
     WifiLogout_ChangeState(work, WifiLogout_StateWaitFadeOut, 536);

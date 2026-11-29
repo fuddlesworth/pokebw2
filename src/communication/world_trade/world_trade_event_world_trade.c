@@ -46,8 +46,8 @@ GameEvent *EventWorldTrade_Create(GameSystem *gsys, Field *field, u32 unused) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventWorldTrade_Callback, sizeof(EventWorldTrade));
     EventWorldTrade *wk;
 
-    if (GameCommSys_BootCheck(GSYS_GetGameCommSystem(gsys))) {
-        GameCommSys_ExitReq(GSYS_GetGameCommSystem(gsys));
+    if (GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
+        GameCommSystem_ExitRequest(GSYS_GetGameCommSystem(gsys));
     }
 
     wk = GameEvent_GetData(event);
@@ -57,7 +57,7 @@ GameEvent *EventWorldTrade_Create(GameSystem *gsys, Field *field, u32 unused) {
     wk->param.savedata = GameData_GetSaveControl(gameData);
     wk->param.worldtrade_data = SaveControl_GetWorldTradeData(wk->param.savedata);
     wk->param.systemdata = getSaveAdventureDataBlk(wk->param.savedata);
-    wk->param.myparty = SaveControl_GetPokePartySave(wk->param.savedata);
+    wk->param.myparty = SaveControl_GetPokemonPartySave(wk->param.savedata);
     wk->param.mybox = GameData_GetBoxSaveAccessor(gameData);
     wk->param.pokedex = GameData_GetPokedex(gameData);
     wk->param.wifilist = GameData_GetWifiList(gameData);
@@ -67,7 +67,7 @@ GameEvent *EventWorldTrade_Create(GameSystem *gsys, Field *field, u32 unused) {
     wk->param.record = getTrainerCardInfoBlkAddress(wk->param.savedata);
     wk->param.bag = GameData_GetBag(gameData);
     wk->param.gsys = gsys;
-    wk->param.isNationalDex = PokeDex_IsNationalObtained(wk->param.pokedex);
+    wk->param.isNationalDex = PokemonDex_IsNationalObtained(wk->param.pokedex);
     wk->param.profileId = WifiList_GetMyGSID(wk->param.wifilist);
     wk->param.unk34 = 0;
     wk->param.unk38 = 0;
@@ -80,7 +80,7 @@ GameEventReturnCode EventWorldTrade_Callback(GameEvent *event, u32 *state, void 
     switch (*state) {
     case STEP_WAIT_COMM_EXIT:
         // Wait for the comm system to shut down
-        if (!GameCommSys_BootCheck(GSYS_GetGameCommSystem(wk->gsys))) {
+        if (!GameCommSystem_BootCheck(GSYS_GetGameCommSystem(wk->gsys))) {
             *state = STEP_FADE_OUT;
         }
         break;
@@ -89,8 +89,8 @@ GameEventReturnCode EventWorldTrade_Callback(GameEvent *event, u32 *state, void 
             GameEvent_ChainNext(
                 event, CallFieldMapEntranceOutTransitionDefault(wk->gsys, wk->field, FIELD_TRANSITION_FADE_BLACK, 0));
         }
-        wk->bgm = GFL_SndBGMGetID();
-        GFL_SndBGMFadeOut(6);
+        wk->bgm = GFL_SoundBGMGetID();
+        GFL_SoundBGMFadeOut(6);
         *state = STEP_CLOSE_FIELD;
         break;
     case STEP_CLOSE_FIELD:
@@ -102,9 +102,9 @@ GameEventReturnCode EventWorldTrade_Callback(GameEvent *event, u32 *state, void 
         *state = STEP_WAIT_PROC;
         break;
     case STEP_WAIT_PROC:
-        if (!GSYS_GetProcMgrState(wk->gsys)) {
-            GFL_SndBGMPlay(wk->bgm, SND_CHANNEL_MASK_ALL);
-            GFL_SndBGMFadeIn(60);
+        if (!GSYS_GetProcManagerState(wk->gsys)) {
+            GFL_SoundBGMPlay(wk->bgm, SND_CHANNEL_MASK_ALL);
+            GFL_SoundBGMFadeIn(60);
             GameEvent_ChainNext(event, EventFieldOpen_CreateHeadless(wk->gsys));
             *state = STEP_FADE_IN;
         }

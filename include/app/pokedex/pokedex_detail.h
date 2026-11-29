@@ -80,7 +80,7 @@ typedef struct {
 struct PokedexDetailProcSystem {
     const PokedexDetailProcFuncs *funcs;
     int seq;
-    int subSeq;
+    int subSequence;
     void *param;
     void *work;
 };
@@ -207,7 +207,7 @@ typedef struct {
     u32 enabled;
 } PokedexDetailBGSetup;
 
-// A window to create, as BmpWin_CreateDynamic takes it, in the pages' tables
+// A window to create, as BmpWindow_CreateDynamic takes it, in the pages' tables
 typedef struct {
     u8 bg;
     u8 x;
@@ -253,7 +253,7 @@ enum {
 
 typedef struct {
     int icon;
-    ClActorPos pos;
+    CellActorPosition pos;
     u16 width;
     // For a POKEDEX_DETAIL_TOUCH_BAR_ICON_CUSTOM icon, its resources and animations, its key and its sound
     u16 chars;
@@ -296,7 +296,7 @@ void PokedexDetailTouchBar_SetKey(PokedexDetailTouchBar *tbar, int icon, u32 key
 void PokedexDetailTouchBar_SetFlip(PokedexDetailTouchBar *tbar, int icon, BOOL flip);
 BOOL PokedexDetailTouchBar_GetFlip(PokedexDetailTouchBar *tbar, int icon);
 CellActor *PokedexDetailTouchBar_GetActor(PokedexDetailTouchBar *tbar, int icon);
-void PokedexDetailTouchBar_SetPosition(PokedexDetailTouchBar *tbar, int icon, const ClActorPos *pos);
+void PokedexDetailTouchBar_SetPosition(PokedexDetailTouchBar *tbar, int icon, const CellActorPosition *pos);
 // Acts as if the icon were touched
 void PokedexDetailTouchBar_Push(PokedexDetailTouchBar *tbar, int icon);
 BOOL PokedexDetailTouchBar_IsTriggered(PokedexDetailTouchBar *tbar, int icon);
@@ -358,7 +358,7 @@ enum {
     POKEDEX_DETAIL_TOUCHBAR_DISAPPEARING,
 };
 
-// showFormTab is a setting of the Pokédex's save (PokeDex_IsGiven), and mode the screen's PokedexDetailParam mode,
+// showFormTab is a setting of the Pokédex's save (PokemonDex_IsGiven), and mode the screen's PokedexDetailParam mode,
 // which hides the map's tab and the check box
 PokedexDetailTouchbar *PokedexDetailTouchbar_Create(HeapID heapId, BOOL showFormTab, u32 mode);
 void PokedexDetailTouchbar_Free(PokedexDetailTouchbar *touchbar);

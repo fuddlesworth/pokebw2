@@ -25,7 +25,8 @@ static const VecFx32 sCellScale = { FX32_ONE, FX32_ONE, FX32_ONE };
 
 // mode picks the fade at the end: to white, or to black
 GameEvent *EncounterEffectGrid_CreateEvent(GameSystem *gsys, const EncEffGridParam *param, u32 mode) {
-    EncEffGrid *grid = EncounterEffect_AllocWorkArea(Field_GetEncEff(GSYS_GetField(gsys)), sizeof(EncEffGrid), 0x50);
+    EncEffGrid *grid =
+        EncounterEffect_AllocWorkArea(Field_GetEncounterEffect(GSYS_GetField(gsys)), sizeof(EncEffGrid), 0x50);
     GameEvent *event = GameEvent_Create(gsys, NULL, EncounterEffectGrid_EventCallback, 0);
     s32 cellWidth = param->cellWidth;
     s32 cellHeight = param->cellHeight;
@@ -69,7 +70,8 @@ GameEvent *EncounterEffectGrid_CreateEvent(GameSystem *gsys, const EncEffGridPar
 }
 
 static GameEventReturnCode EncounterEffectGrid_EventCallback(GameEvent *event, u32 *state, void *data) {
-    EncEffGrid *grid = EncounterEffect_GetWorkArea(Field_GetEncEff(GSYS_GetField(GameEvent_GetGameSystem(event))));
+    EncEffGrid *grid =
+        EncounterEffect_GetWorkArea(Field_GetEncounterEffect(GSYS_GetField(GameEvent_GetGameSystem(event))));
 
     switch (*state) {
     case STEP_UPDATE_GRID:

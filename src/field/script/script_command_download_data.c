@@ -57,11 +57,11 @@ BOOL ScriptCommand_DownloadData_WordSetMemoryLinkPlayerName(VM *vm, FieldScriptE
     u16 bufIndex = ScriptReadAny(vm, env);
     u8 value = MemoryLinkSave_GetPlayerGender(data, index);
     const u16 *name = MemoryLinkSave_GetPlayerName(data, index);
-    StrBuf *stringBuffer = GFL_StrBufCreate(64, HEAPID_TAIL(heapId));
+    StrBuf *stringBuffer = GFL_StringBufCreate(64, HEAPID_TAIL(heapId));
 
-    GFL_StrBufLoadFixedString(stringBuffer, name, 8);
-    GFL_WordSetSetStrbuf(wordSet, bufIndex, stringBuffer, value, 1, 2);
-    GFL_StrBufFree(stringBuffer);
+    GFL_StringBufLoadFixedString(stringBuffer, name, 8);
+    GFL_WordSetSetStringBuffer(wordSet, bufIndex, stringBuffer, value, 1, 2);
+    GFL_StringBufFree(stringBuffer);
     return FALSE;
 }
 

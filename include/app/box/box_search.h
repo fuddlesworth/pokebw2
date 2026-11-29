@@ -56,7 +56,7 @@ typedef struct {
     // How many rows of the list show, and how many items it has
     u16 listRows;
     u16 listCount;
-    UIObjRes objRes[3];
+    UIObjResource objResource[3];
     CellActor *actors[BOX_SEARCH_ACTOR_COUNT];
     CursorMove *cursorMove;
     // The group of species or abilities chosen by first letter, from 1, and the group within it
@@ -65,10 +65,10 @@ typedef struct {
     // Whether an item of the list was chosen
     BOOL chosen;
     int seq;
-    int nextSeq;
+    int nextSequence;
     // Where the main menu's cursor is
     u32 menuPosition;
-    // The button whose animation plays before nextSeq, or -1 for the touch bar's
+    // The button whose animation plays before nextSequence, or -1 for the touch bar's
     int btnActor;
     int buttonAnimSequence;
     u32 caughtCounts[BOX_SEARCH_GROUP_COUNT];

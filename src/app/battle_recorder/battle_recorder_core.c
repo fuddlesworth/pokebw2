@@ -111,8 +111,8 @@ static BOOL BattleRecorderCore_ProcInit(GameProc *proc, u32 *state, void *param,
     wk->param = coreParam;
     coreParam->mainParam->result = BATTLE_RECORDER_RESULT_EXIT;
 
-    wk->graphic =
-        BattleRecorderGraphic_Init(wk->param->mainParam->mode == BR_MODE_GLOBAL_MUSICAL, 1, HEAPID_BATTLE_RECORDER);
+    wk->graphic = BattleRecorderGraphic_Init(wk->param->mainParam->mode == BATTLE_RECORDER_MODE_GLOBAL_MUSICAL, 1,
+                                             HEAPID_BATTLE_RECORDER);
     color = TrainerCard_GetBattleRecorderColor(getTrainerCardDataBlkAddress(wk->param->mainParam->gameData));
     wk->res = BattleRecorderResource_Init(color, wk->param->mainParam->mode == BATTLE_RECORDER_MODE_BROWSE,
                                           HEAPID_BATTLE_RECORDER);
@@ -144,10 +144,10 @@ static BOOL BattleRecorderCore_ProcInit(GameProc *proc, u32 *state, void *param,
 
     if (wk->param->mainParam->mode == BATTLE_RECORDER_MODE_BROWSE) {
         if (wk->param->mode != BATTLE_RECORDER_CORE_MODE_RETURN) {
-            FieldSnd_SetPlayerVolumeFade(GameData_GetFieldSoundSystem(wk->param->mainParam->gameData), 64, 0);
+            FieldSound_SetPlayerVolumeFade(GameData_GetFieldSoundSystem(wk->param->mainParam->gameData), 64, 0);
         }
     } else {
-        GFL_SndBGMPlay(0x484, 0xffff);
+        GFL_SoundBGMPlay(0x484, 0xffff);
     }
 
     if (wk->param->mode == BATTLE_RECORDER_CORE_MODE_RETURN) {
@@ -155,7 +155,8 @@ static BOOL BattleRecorderCore_ProcInit(GameProc *proc, u32 *state, void *param,
         BattleRecorderSidebar_StartBound(wk->sidebar);
         BattleRecorderFade_SetAlpha(wk->fade, BATTLE_RECORDER_FADE_DISPLAY_BOTH, 0);
     }
-    if (wk->param->mainParam->mode == BR_MODE_GLOBAL_BV && wk->param->mode == BATTLE_RECORDER_CORE_MODE_INIT) {
+    if (wk->param->mainParam->mode == BATTLE_RECORDER_MODE_GLOBAL_BATTLE_VIDEO &&
+        wk->param->mode == BATTLE_RECORDER_CORE_MODE_INIT) {
         JoinAvenue_RecordActivity(0x13);
     }
     return TRUE;
@@ -165,12 +166,12 @@ static BOOL BattleRecorderCore_ProcExit(GameProc *proc, u32 *state, void *param,
     BattleRecorderCoreWork *wk = work;
 
     if (wk->param->mainParam->mode == BATTLE_RECORDER_MODE_BROWSE) {
-        FieldSnd_SetPlayerVolumeFade(GameData_GetFieldSoundSystem(wk->param->mainParam->gameData), 127, 0);
+        FieldSound_SetPlayerVolumeFade(GameData_GetFieldSoundSystem(wk->param->mainParam->gameData), 127, 0);
     }
 
     if (wk->net != NULL) {
         if (BattleRecorderNet_IsFailed(wk->net)) {
-            wk->param->mainParam->result = BR_RESULT_NETWORK_FAILED;
+            wk->param->mainParam->result = BATTLE_RECORDER_RESULT_NETWORK_FAILED;
         }
         BattleRecorderNet_Exit(wk->net);
         wk->net = NULL;
@@ -282,10 +283,10 @@ static void BattleRecorderCore_MenuBefore(void *param, void *work, const void *p
         case BATTLE_RECORDER_MODE_BROWSE:
             p->menuID = BATTLE_RECORDER_MENUID_BROWSE_RECORD;
             break;
-        case BR_MODE_GLOBAL_BV:
+        case BATTLE_RECORDER_MODE_GLOBAL_BATTLE_VIDEO:
             p->menuID = BATTLE_RECORDER_MENUID_GBV_LIST;
             break;
-        case BR_MODE_GLOBAL_MUSICAL:
+        case BATTLE_RECORDER_MODE_GLOBAL_MUSICAL:
             p->menuID = BATTLE_RECORDER_MENUID_MUSICAL_TOP;
             break;
         }
@@ -335,10 +336,10 @@ static void BattleRecorderCore_MenuBefore(void *param, void *work, const void *p
             case BATTLE_RECORDER_MODE_BROWSE:
                 p->menuID = BATTLE_RECORDER_MENUID_BROWSE_TOP;
                 break;
-            case BR_MODE_GLOBAL_BV:
+            case BATTLE_RECORDER_MODE_GLOBAL_BATTLE_VIDEO:
                 p->menuID = BATTLE_RECORDER_MENUID_GBV_TOP;
                 break;
-            case BR_MODE_GLOBAL_MUSICAL:
+            case BATTLE_RECORDER_MODE_GLOBAL_MUSICAL:
                 p->menuID = BATTLE_RECORDER_MENUID_MUSICAL_TOP;
                 break;
             }
@@ -376,7 +377,7 @@ static void BattleRecorderCore_RecordBefore(void *param, void *work, const void 
     p->downloadedVideoNumberLowWord = &wk->param->data->downloadedVideoNumberLowWord;
     p->isRecovery = FALSE;
     p->recordInfo = &wk->param->data->recordInfo;
-    p->recReadComplete = &wk->param->data->recReadComplete;
+    p->recordReadComplete = &wk->param->data->recordReadComplete;
 
     switch (preID) {
     case BATTLE_RECORDER_PROCID_MENU: {
@@ -387,8 +388,8 @@ static void BattleRecorderCore_RecordBefore(void *param, void *work, const void 
         p->outline = NULL;
         wk->param->data->recordMode = menuParam->nextMode;
         gameData = wk->param->mainParam->gameData;
-        BattleRec_LoadToCurrent(GameData_GetSaveControl(gameData), HEAPID_BATTLE_RECORDER_SYS, &result, p->mode);
-        if (result == BATTLE_REC_LOAD_RESULT_VALID) {
+        BattleRecord_LoadToCurrent(GameData_GetSaveControl(gameData), HEAPID_BATTLE_RECORDER_SYSTEM, &result, p->mode);
+        if (result == BATTLE_RECORD_LOAD_RESULT_VALID) {
             if (p->mode == BATTLE_RECORDER_RECORD_MODE_MINE) {
                 GdsProfile_SetFromGameData(getVSPlayerAllocation(), gameData);
             }
@@ -448,7 +449,7 @@ static void BattleRecorderCore_BattleSubwayBefore(void *param, void *work, const
     p->fade = wk->fade;
     p->procSystem = wk->procSystem;
     p->unit = BattleRecorderGraphic_GetClunit(wk->graphic);
-    p->score = SaveControl_GetBlockPtr(save, SAVE_BLOCK_BSUBWAY_SCORE);
+    p->score = SaveControl_GetBlockPtr(save, SAVE_BLOCK_BATTLE_SUBWAY_SCORE);
     p->gameData = wk->param->mainParam->gameData;
 }
 
@@ -476,20 +477,20 @@ static void BattleRecorderCore_BattleVideoRankBefore(void *param, void *work, co
     BattleRecorderCoreWork *wk = work;
 
     p->p_outline = &wk->param->data->outline;
-    p->listPos = &wk->param->data->battleVideoRankListPosition;
+    p->listPosition = &wk->param->data->battleVideoRankListPosition;
     if (preID == BATTLE_RECORDER_PROCID_MENU) {
         const BattleRecorderMenuProcParam *menuParam = preParam;
 
         p->mode = menuParam->nextMode;
         wk->param->data->battleVideoRankMode = menuParam->nextMode;
-        MI_CpuFill8(p->listPos, 0, sizeof(BattleRecorderListPosition));
+        MI_CpuFill8(p->listPosition, 0, sizeof(BattleRecorderListPosition));
     } else if (preID == BATTLE_RECORDER_PROCID_BATTLE_VIDEO_SEARCH) {
         const BattleRecorderBattleVideoSearchProcParam *searchParam = preParam;
 
         p->mode = BATTLE_RECORDER_BATTLE_VIDEO_RANK_MODE_SEARCH;
         p->search = searchParam->search;
         wk->param->data->battleVideoRankMode = BATTLE_RECORDER_BATTLE_VIDEO_RANK_MODE_SEARCH;
-        MI_CpuFill8(p->listPos, 0, sizeof(BattleRecorderListPosition));
+        MI_CpuFill8(p->listPosition, 0, sizeof(BattleRecorderListPosition));
     } else if (preID == BATTLE_RECORDER_PROCID_RECORD) {
         p->mode = wk->param->data->battleVideoRankMode;
         p->isReturn = TRUE;
@@ -604,8 +605,8 @@ static void BattleRecorderCore_BattleVideoSaveAfter(void *param, void *work) {
     if (p->isSave) {
         BattleRecorderCore_LoadRecordInfo(&wk->param->data->recordInfo, FALSE, wk->param->mainParam->gameData,
                                           HEAPID_BATTLE_RECORDER);
-        BattleRec_LoadToCurrent(GameData_GetSaveControl(wk->param->mainParam->gameData),
-                                HEAPID_TAIL(HEAPID_BATTLE_RECORDER), &result, p->saveSlot);
+        BattleRecord_LoadToCurrent(GameData_GetSaveControl(wk->param->mainParam->gameData),
+                                   HEAPID_TAIL(HEAPID_BATTLE_RECORDER), &result, p->saveSlot);
     }
 }
 
@@ -656,7 +657,7 @@ static void BattleRecorderCore_LoadRecordInfo(BrRecordInfo *info, BOOL keepLoade
         if (info->isInit) {
             for (i = 0; i < BATTLE_RECORDER_RECORD_NUMBER; i++) {
                 if (info->name[i] != NULL) {
-                    GFL_StrBufFree(info->name[i]);
+                    GFL_StringBufFree(info->name[i]);
                     info->name[i] = NULL;
                 }
             }
@@ -664,18 +665,18 @@ static void BattleRecorderCore_LoadRecordInfo(BrRecordInfo *info, BOOL keepLoade
         MI_CpuFill8(info, 0, sizeof(BrRecordInfo));
 
         for (i = 0; i < BATTLE_RECORDER_RECORD_NUMBER; i++) {
-            BattleRec_LoadToCurrent(save, HEAPID_TAIL(heapId), &result, i);
-            if (result == BATTLE_REC_LOAD_RESULT_VALID) {
+            BattleRecord_LoadToCurrent(save, HEAPID_TAIL(heapId), &result, i);
+            if (result == BATTLE_RECORD_LOAD_RESULT_VALID) {
                 GdsProfile *profile = getVSPlayerAllocation();
 
                 if (i == 0) {
                     GdsProfile_SetFromGameData(profile, gameData);
                 }
                 info->isValid[i] = TRUE;
-                info->name[i] = GdsProfile_CreateNameStrBuf(profile, HEAPID_BATTLE_RECORDER_SYS);
+                info->name[i] = GdsProfile_CreateNameStringBuf(profile, HEAPID_BATTLE_RECORDER_SYSTEM);
                 info->sex[i] = GdsProfile_GetSex(profile);
                 info->videoNumber[i] =
-                    BattleRec_GetHeaderValue(BattleRec_GetHeader(), BATTLE_REC_HEADER_DATA_NUMBER, 0);
+                    BattleRecord_GetHeaderValue(BattleRecord_GetHeader(), BATTLE_RECORD_HEADER_DATA_NUMBER, 0);
             }
         }
         info->hasMusicalShot = MusicalSave_HasShot(getAddressOfMusicalDataInfo(GameData_GetSaveControl(gameData)));

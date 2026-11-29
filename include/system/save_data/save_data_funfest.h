@@ -15,7 +15,7 @@
 
 // A mission's record
 typedef struct {
-    // The two values that FestRecords_GetMissionCount and FestRecords_GetMissionBest give, which only grow
+    // The two values that FunfestRecords_GetMissionCount and FunfestRecords_GetMissionBest give, which only grow
     u32 count : 14;
     u32 best : 14;
     // The highest level cleared, up to FUNFEST_MISSION_LEVEL_MAX - 1
@@ -44,18 +44,18 @@ struct FunfestSave {
 u32 FunfestRecords_GetSize(void);
 void FunfestRecords_Init(FunfestSave *save);
 // Count one more mission completed, up to 9999
-void FestRecords_AddCompleted(FunfestSave *save);
+void FunfestRecords_AddCompleted(FunfestSave *save);
 // Keeps the most participants, up to 100
-void FestRecords_UpdateMostParticipants(FunfestSave *save, u32 count);
+void FunfestRecords_UpdateMostParticipants(FunfestSave *save, u32 count);
 // Counts one more top score in a mission with other players, up to 9999
-void FestRecords_AddTopScore(FunfestSave *save);
+void FunfestRecords_AddTopScore(FunfestSave *save);
 // Keep a mission's count and best value, up to 9999, if they are more than the record's: TRUE when they were kept
-BOOL FestRecords_UpdateMissionCount(FunfestSave *save, u32 mission, u32 count);
-BOOL FestRecords_UpdateMissionBest(FunfestSave *save, u32 mission, u32 best);
+BOOL FunfestRecords_UpdateMissionCount(FunfestSave *save, u32 mission, u32 count);
+BOOL FunfestRecords_UpdateMissionBest(FunfestSave *save, u32 mission, u32 best);
 // Keeps the level cleared of a mission if it is higher than the record's
-void FestRecords_UpdateMissionLevel(FunfestSave *save, u32 mission, int level);
+void FunfestRecords_UpdateMissionLevel(FunfestSave *save, u32 mission, int level);
 // The points left over toward the next White (0) and Black (1) pass power level, up to 99
-u8 FestRecords_GetLevelPoints(FunfestSave *save, int index);
-void FestRecords_SetLevelPoints(FunfestSave *save, int index, u32 value);
+u8 FunfestRecords_GetLevelPoints(FunfestSave *save, int index);
+void FunfestRecords_SetLevelPoints(FunfestSave *save, int index, u32 value);
 
 #endif // POKEBW2_SYSTEM_SAVE_DATA_SAVE_DATA_FUNFEST_H

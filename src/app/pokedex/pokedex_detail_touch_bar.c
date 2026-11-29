@@ -62,7 +62,7 @@ enum {
 
 typedef struct {
     int icon;
-    ClActorPos pos;
+    CellActorPosition pos;
     u16 width;
     // The commands of the icon once its animation has played, and as it is touched
     int trigger;
@@ -135,12 +135,12 @@ static const u8 sPokedexDetailTouchbarWaits[2] = { 0, 0 };
 static const u32 sPokedexDetailTouchbarSpeeds[2] = { 3, 3 };
 
 // Where the general icons go when the bar is in the other mode, and when the forms' tab is hidden
-static const ClActorPos sPokedexDetailTouchbarNoFormPositions[ITEM_MAX] = {
+static const CellActorPosition sPokedexDetailTouchbarNoFormPositions[ITEM_MAX] = {
     { 232, 168 }, { 208, 168 }, { 184, 172 }, { 168, 168 }, { 136, 168 },
     { 96, 168 },  { 56, 168 },  { 24, 168 },  { 0, 168 },
 };
 
-static const ClActorPos sPokedexDetailTouchbarModePositions[ITEM_MAX] = {
+static const CellActorPosition sPokedexDetailTouchbarModePositions[ITEM_MAX] = {
     { 232, 168 }, { 208, 168 }, { 184, 172 }, { 136, 168 }, { 96, 168 },
     { 96, 168 },  { 56, 168 },  { 24, 168 },  { 0, 168 },
 };
@@ -227,12 +227,12 @@ PokedexDetailTouchbar *PokedexDetailTouchbar_Create(HeapID heapId, BOOL showForm
     touchbar->page = POKEDEX_DETAIL_PAGE_INFO - 1;
     touchbar->selectedPage = POKEDEX_DETAIL_PAGE_INFO - 1;
     touchbar->speed = 0;
-    GFL_BGSysMoveBG(1, BG_MOVE_SET_Y, -HIDDEN_Y);
-    GFL_BGSysSetBGPriority(1, 0);
+    GFL_BGSystemMoveBG(1, BG_MOVE_SET_Y, -HIDDEN_Y);
+    GFL_BGSystemSetBGPriority(1, 0);
     touchbar->bgPriority = 0;
     touchbar->bgPriorityChanged = FALSE;
-    touchbar->unit = ClActUnit_Create(16, 0, touchbar->heapId);
-    ClActUnit_UseSystemRenderer(touchbar->unit);
+    touchbar->unit = CellActorUnit_Create(16, 0, touchbar->heapId);
+    CellActorUnit_UseSystemRenderer(touchbar->unit);
     touchbar->tbar = NULL;
     PokedexDetailTouchbar_CreateType(touchbar);
     PokedexDetailTouchBar_SetActiveAll(touchbar->tbar, FALSE);
@@ -245,7 +245,7 @@ PokedexDetailTouchbar *PokedexDetailTouchbar_Create(HeapID heapId, BOOL showForm
 void PokedexDetailTouchbar_Free(PokedexDetailTouchbar *touchbar) {
     GFL_TCBRemove(touchbar->vblankTcb);
     PokedexDetailTouchbar_FreeType(touchbar);
-    ClActUnit_Delete(touchbar->unit);
+    CellActorUnit_Delete(touchbar->unit);
     GFL_HeapFree(touchbar);
 }
 
@@ -256,8 +256,8 @@ void PokedexDetailTouchbar_Update(PokedexDetailTouchbar *touchbar) {
         break;
     case POKEDEX_DETAIL_TOUCHBAR_APPEARING:
         if (touchbar->wait == 0) {
-            if (GFL_BGSysGetBGOffsetY(1) >= 0) {
-                GFL_BGSysMoveBGReq(1, BG_MOVE_SET_Y, 0);
+            if (GFL_BGSystemGetBGOffsetY(1) >= 0) {
+                GFL_BGSystemMoveBGRequest(1, BG_MOVE_SET_Y, 0);
                 touchbar->scrollY = 0;
                 PokedexDetailTouchbar_SetItemsY(touchbar, touchbar->scrollY);
                 touchbar->state = POKEDEX_DETAIL_TOUCHBAR_SHOWN;
@@ -265,7 +265,7 @@ void PokedexDetailTouchbar_Update(PokedexDetailTouchbar *touchbar) {
                     PokedexDetailTouchBar_SetActiveAll(touchbar->tbar, TRUE);
                 }
             } else {
-                GFL_BGSysMoveBGReq(1, BG_MOVE_DOWN, sPokedexDetailTouchbarSpeeds[touchbar->speed]);
+                GFL_BGSystemMoveBGRequest(1, BG_MOVE_DOWN, sPokedexDetailTouchbarSpeeds[touchbar->speed]);
                 touchbar->scrollY = touchbar->scrollY - (s16)sPokedexDetailTouchbarSpeeds[touchbar->speed];
                 PokedexDetailTouchbar_SetItemsY(touchbar, touchbar->scrollY);
                 touchbar->wait = sPokedexDetailTouchbarWaits[touchbar->speed];
@@ -276,13 +276,13 @@ void PokedexDetailTouchbar_Update(PokedexDetailTouchbar *touchbar) {
         break;
     case POKEDEX_DETAIL_TOUCHBAR_DISAPPEARING:
         if (touchbar->wait == 0) {
-            if (GFL_BGSysGetBGOffsetY(1) <= -HIDDEN_Y) {
-                GFL_BGSysMoveBGReq(1, BG_MOVE_SET_Y, -HIDDEN_Y);
+            if (GFL_BGSystemGetBGOffsetY(1) <= -HIDDEN_Y) {
+                GFL_BGSystemMoveBGRequest(1, BG_MOVE_SET_Y, -HIDDEN_Y);
                 touchbar->scrollY = HIDDEN_Y;
                 PokedexDetailTouchbar_SetItemsY(touchbar, touchbar->scrollY);
                 touchbar->state = POKEDEX_DETAIL_TOUCHBAR_HIDDEN;
             } else {
-                GFL_BGSysMoveBGReq(1, BG_MOVE_UP, sPokedexDetailTouchbarSpeeds[touchbar->speed]);
+                GFL_BGSystemMoveBGRequest(1, BG_MOVE_UP, sPokedexDetailTouchbarSpeeds[touchbar->speed]);
                 touchbar->scrollY = touchbar->scrollY + (s16)sPokedexDetailTouchbarSpeeds[touchbar->speed];
                 PokedexDetailTouchbar_SetItemsY(touchbar, touchbar->scrollY);
                 touchbar->wait = sPokedexDetailTouchbarWaits[touchbar->speed];
@@ -460,7 +460,7 @@ void PokedexDetailTouchbar_SetBGPriority(PokedexDetailTouchbar *touchbar, u8 pri
     touchbar->bgPriority = priority;
     touchbar->bgPriorityChanged = TRUE;
     for (i = 0; i < touchbar->itemCount; i++) {
-        ClActor_SetBgPriority(touchbar->items[i].actor, priority);
+        CellActor_SetBgPriority(touchbar->items[i].actor, priority);
     }
 }
 
@@ -468,7 +468,7 @@ static void PokedexDetailTouchbar_VBlank(TCB *tcb, void *data) {
     PokedexDetailTouchbar *touchbar = data;
 
     if (touchbar->bgPriorityChanged) {
-        GFL_BGSysSetBGPriority(1, touchbar->bgPriority);
+        GFL_BGSystemSetBGPriority(1, touchbar->bgPriority);
         touchbar->bgPriorityChanged = FALSE;
     }
 }
@@ -505,13 +505,13 @@ static void PokedexDetailTouchbar_FreeType(PokedexDetailTouchbar *touchbar) {
 // Moves the icons with the bar's BG
 static void PokedexDetailTouchbar_SetItemsY(PokedexDetailTouchbar *touchbar, s16 offset) {
     u8 i;
-    ClActorPos pos;
+    CellActorPosition pos;
 
     for (i = 0; i < touchbar->itemCount; i++) {
-        ClActor_GetPos(touchbar->items[i].actor, &pos);
+        CellActor_GetPosition(touchbar->items[i].actor, &pos);
         pos.y = touchbar->items[i].icon->pos.y;
         pos.y += offset;
-        ClActor_SetPos(touchbar->items[i].actor, &pos);
+        CellActor_SetPosition(touchbar->items[i].actor, &pos);
     }
 }
 
@@ -521,12 +521,13 @@ static void PokedexDetailTouchbar_CreateGeneral(PokedexDetailTouchbar *touchbar)
     ArcTool *arc;
     u8 i;
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, touchbar->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, touchbar->heapId);
     touchbar->res[POKEDEX_DETAIL_TOUCHBAR_GENERAL].palette =
-        ClActSys_LoadPlttRange(arc, 3, CLACT_VRAM_MAIN, 11 * 32, 0, 3, touchbar->heapId);
+        CellActorSystem_LoadPlttRange(arc, 3, CELL_ACTOR_VRAM_MAIN, 11 * 32, 0, 3, touchbar->heapId);
     touchbar->res[POKEDEX_DETAIL_TOUCHBAR_GENERAL].chars =
-        ClActSys_LoadChars(arc, 13, FALSE, CLACT_VRAM_MAIN, touchbar->heapId);
-    touchbar->res[POKEDEX_DETAIL_TOUCHBAR_GENERAL].cellAnims = ClActSys_LoadCellAnims(arc, 28, 45, touchbar->heapId);
+        CellActorSystem_LoadChars(arc, 13, FALSE, CELL_ACTOR_VRAM_MAIN, touchbar->heapId);
+    touchbar->res[POKEDEX_DETAIL_TOUCHBAR_GENERAL].cellAnims =
+        CellActorSystem_LoadCellAnims(arc, 28, 45, touchbar->heapId);
     GFL_ArcToolFree(arc);
 
     touchbar->itemCount = NELEMS(sPokedexDetailTouchbarGeneralIcons);
@@ -618,9 +619,9 @@ static void PokedexDetailTouchbar_FreeGeneral(PokedexDetailTouchbar *touchbar) {
         PokedexDetailTouchbar_StopGlow(touchbar);
         PokedexDetailTouchbar_FreeGlow(touchbar);
         PokedexDetailTouchBar_Free(touchbar->tbar);
-        ClActSys_FreePltt(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_GENERAL].palette);
-        ClActSys_FreeChars(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_GENERAL].chars);
-        ClActSys_FreeCellAnims(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_GENERAL].cellAnims);
+        CellActorSystem_FreePltt(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_GENERAL].palette);
+        CellActorSystem_FreeChars(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_GENERAL].chars);
+        CellActorSystem_FreeCellAnims(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_GENERAL].cellAnims);
     }
     touchbar->tbar = NULL;
 }
@@ -753,7 +754,7 @@ static void PokedexDetailTouchbar_StartGlow(PokedexDetailTouchbar *touchbar) {
         break;
     }
     if (item != ITEM_NONE) {
-        ClActor_SetPalette(PokedexDetailTouchBar_GetActor(touchbar->tbar, touchbar->items[item].icon->icon), 2, 0);
+        CellActor_SetPalette(PokedexDetailTouchBar_GetActor(touchbar->tbar, touchbar->items[item].icon->icon), 2, 0);
     }
 }
 
@@ -775,7 +776,7 @@ static void PokedexDetailTouchbar_StopGlow(PokedexDetailTouchbar *touchbar) {
         break;
     }
     if (item != ITEM_NONE) {
-        ClActor_SetPalette(PokedexDetailTouchBar_GetActor(touchbar->tbar, touchbar->items[item].icon->icon), 0, 0);
+        CellActor_SetPalette(PokedexDetailTouchBar_GetActor(touchbar->tbar, touchbar->items[item].icon->icon), 0, 0);
         touchbar->selectedPage = POKEDEX_DETAIL_PAGE_FORM;
     }
 }
@@ -867,12 +868,12 @@ static void PokedexDetailTouchbar_CreateMap(PokedexDetailTouchbar *touchbar) {
     u8 i;
     PokedexDetailTouchBarIcon *icon;
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, touchbar->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, touchbar->heapId);
     touchbar->res[POKEDEX_DETAIL_TOUCHBAR_MAP].palette =
-        ClActSys_LoadPlttRange(arc, 6, CLACT_VRAM_MAIN, 11 * 32, 0, 3, touchbar->heapId);
+        CellActorSystem_LoadPlttRange(arc, 6, CELL_ACTOR_VRAM_MAIN, 11 * 32, 0, 3, touchbar->heapId);
     touchbar->res[POKEDEX_DETAIL_TOUCHBAR_MAP].chars =
-        ClActSys_LoadChars(arc, 16, FALSE, CLACT_VRAM_MAIN, touchbar->heapId);
-    touchbar->res[POKEDEX_DETAIL_TOUCHBAR_MAP].cellAnims = ClActSys_LoadCellAnims(arc, 30, 47, touchbar->heapId);
+        CellActorSystem_LoadChars(arc, 16, FALSE, CELL_ACTOR_VRAM_MAIN, touchbar->heapId);
+    touchbar->res[POKEDEX_DETAIL_TOUCHBAR_MAP].cellAnims = CellActorSystem_LoadCellAnims(arc, 30, 47, touchbar->heapId);
     GFL_ArcToolFree(arc);
 
     touchbar->itemCount = NELEMS(sPokedexDetailTouchbarMapIcons);
@@ -912,9 +913,9 @@ static void PokedexDetailTouchbar_CreateMap(PokedexDetailTouchbar *touchbar) {
 static void PokedexDetailTouchbar_FreeMap(PokedexDetailTouchbar *touchbar) {
     if (touchbar->tbar != NULL) {
         PokedexDetailTouchBar_Free(touchbar->tbar);
-        ClActSys_FreePltt(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_MAP].palette);
-        ClActSys_FreeChars(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_MAP].chars);
-        ClActSys_FreeCellAnims(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_MAP].cellAnims);
+        CellActorSystem_FreePltt(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_MAP].palette);
+        CellActorSystem_FreeChars(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_MAP].chars);
+        CellActorSystem_FreeCellAnims(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_MAP].cellAnims);
     }
     touchbar->tbar = NULL;
 }
@@ -926,12 +927,13 @@ static void PokedexDetailTouchbar_CreateForm(PokedexDetailTouchbar *touchbar) {
     u8 i;
     PokedexDetailTouchBarIcon *icon;
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, touchbar->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, touchbar->heapId);
     touchbar->res[POKEDEX_DETAIL_TOUCHBAR_FORM].palette =
-        ClActSys_LoadPlttRange(arc, 3, CLACT_VRAM_MAIN, 11 * 32, 0, 3, touchbar->heapId);
+        CellActorSystem_LoadPlttRange(arc, 3, CELL_ACTOR_VRAM_MAIN, 11 * 32, 0, 3, touchbar->heapId);
     touchbar->res[POKEDEX_DETAIL_TOUCHBAR_FORM].chars =
-        ClActSys_LoadChars(arc, 13, FALSE, CLACT_VRAM_MAIN, touchbar->heapId);
-    touchbar->res[POKEDEX_DETAIL_TOUCHBAR_FORM].cellAnims = ClActSys_LoadCellAnims(arc, 28, 45, touchbar->heapId);
+        CellActorSystem_LoadChars(arc, 13, FALSE, CELL_ACTOR_VRAM_MAIN, touchbar->heapId);
+    touchbar->res[POKEDEX_DETAIL_TOUCHBAR_FORM].cellAnims =
+        CellActorSystem_LoadCellAnims(arc, 28, 45, touchbar->heapId);
     GFL_ArcToolFree(arc);
 
     touchbar->itemCount = NELEMS(sPokedexDetailTouchbarFormIcons);
@@ -976,9 +978,9 @@ static void PokedexDetailTouchbar_CreateForm(PokedexDetailTouchbar *touchbar) {
 static void PokedexDetailTouchbar_FreeForm(PokedexDetailTouchbar *touchbar) {
     if (touchbar->tbar != NULL) {
         PokedexDetailTouchBar_Free(touchbar->tbar);
-        ClActSys_FreePltt(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_FORM].palette);
-        ClActSys_FreeChars(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_FORM].chars);
-        ClActSys_FreeCellAnims(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_FORM].cellAnims);
+        CellActorSystem_FreePltt(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_FORM].palette);
+        CellActorSystem_FreeChars(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_FORM].chars);
+        CellActorSystem_FreeCellAnims(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_FORM].cellAnims);
     }
     touchbar->tbar = NULL;
 }

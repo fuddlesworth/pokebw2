@@ -36,8 +36,8 @@ struct ScriptWork {
     u32 reducedFeatureLevel;
     u32 featureLevel;
     WordSet *wordSet;
-    StrBuf *mainStrBuf;
-    StrBuf *altStrBuf;
+    StrBuf *mainStringBuf;
+    StrBuf *altStringBuf;
     // The font of a sign written in another font, which closing the sign frees
     Font *signFont;
     void *userHeap;
@@ -161,8 +161,8 @@ void FreeListMenuWork(ScriptListMenu *menu);
 BOOL FieldScriptEnv_UpdateListMenu(FieldScriptEnv *env);
 BOOL FieldScriptEnv_UpdateListMenuEx(FieldScriptEnv *env);
 void ListMenu_ShowDescription(BmpMenuList *list, s32 value, u8 init);
-FieldMsgBG *FieldScriptEnv_GetMsgBGSys(FieldScriptEnv *env);
-MsgData *GetFieldScriptMsgData(FieldScriptEnv *env);
+FieldMsgBG *FieldScriptEnv_GetMessageBGSystem(FieldScriptEnv *env);
+MsgData *GetFieldScriptMessageData(FieldScriptEnv *env);
 u16 GetFieldScriptMessageFileNumber(FieldScriptEnv *env);
 // The script's open message window, a FieldMsgWin, InfoMsgWin, SignMsgWin, CheckerMsgWin or ActorMsgWin
 void setMapDisplayInfoPtr(FieldScriptEnv *env, void *info);
@@ -416,8 +416,8 @@ u8 FieldScriptEnv_GetVMIndex(FieldScriptEnv *env);
 void FieldScriptEnv_AddActionCommandTask(FieldScriptEnv *env, FieldAcmdTCB *task);
 BOOL FieldScriptEnv_CheckActionCommandQueueRunning(FieldScriptEnv *env);
 GameSystem *ScriptWork_GetGameSystem(ScriptWork *work);
-StrBuf *ScriptWork_GetMainStrBuf(ScriptWork *work);
-StrBuf *ScriptWork_GetAltStrBuf(ScriptWork *work);
+StrBuf *ScriptWork_GetMainStringBuf(ScriptWork *work);
+StrBuf *ScriptWork_GetAltStringBuf(ScriptWork *work);
 void ScriptWork_SetSignFont(ScriptWork *work, Font *font);
 Font *ScriptWork_GetSignFont(ScriptWork *work);
 FieldActor *ScriptWork_GetParentActor(ScriptWork *work);

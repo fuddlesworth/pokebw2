@@ -95,17 +95,17 @@ static void BattleRecorderBattleVideoRank_SequenceMain(BrSeq *p_seqwk, u32 *p_se
 static void BattleRecorderBattleVideoRank_SequenceDownload(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
 static void BattleRecorderBattleVideoRank_SequenceConnect(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
 static void BattleRecorderBattleVideoRank_SequenceDownloadEnd(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBattleVideoRankList_Init(BattleRecorderBattleVideoRankList *p_wk,
+static void BattleRecorderBattleVideoRankList_Init(BattleRecorderBattleVideoRankList *p_work,
                                                    BattleRecorderOutlineData *p_outline, BrRes *res,
                                                    CellActorUnit *unit, BrBallEffect *ballMain, BrBallEffect *ballSub,
                                                    BattleRecorderListPosition *pos, HeapID heapId);
-static void BattleRecorderBattleVideoRankList_Exit(BattleRecorderBattleVideoRankList *p_wk);
-static void BattleRecorderBattleVideoRankList_Main(BattleRecorderBattleVideoRankList *p_wk, HeapID heapId);
+static void BattleRecorderBattleVideoRankList_Exit(BattleRecorderBattleVideoRankList *p_work);
+static void BattleRecorderBattleVideoRankList_Main(BattleRecorderBattleVideoRankList *p_work, HeapID heapId);
 static u32 BattleRecorderBattleVideoRankList_GetSelect(const BattleRecorderBattleVideoRankList *cp_work);
-static void BattleRecorderBattleVideoRankList_CreateIcons(BattleRecorderBattleVideoRankList *p_wk, CellActorUnit *unit,
-                                                          HeapID heapId);
-static void BattleRecorderBattleVideoRankList_DeleteIcons(BattleRecorderBattleVideoRankList *p_wk);
-static void BattleRecorderBattleVideoRankList_ScrollIcons(BattleRecorderBattleVideoRankList *p_wk, u32 list, s8 slide,
+static void BattleRecorderBattleVideoRankList_CreateIcons(BattleRecorderBattleVideoRankList *p_work,
+                                                          CellActorUnit *unit, HeapID heapId);
+static void BattleRecorderBattleVideoRankList_DeleteIcons(BattleRecorderBattleVideoRankList *p_work);
+static void BattleRecorderBattleVideoRankList_ScrollIcons(BattleRecorderBattleVideoRankList *p_work, u32 list, s8 slide,
                                                           HeapID heapId);
 static void BattleRecorderBattleVideoRank_GetPokemonData(BattleRecorderOutline *outline,
                                                          BattleRecorderBattleVideoRankPokemonData *poke);
@@ -124,165 +124,166 @@ static const BattleRecorderListParam sBattleRecorderBattleVideoRankListParam = {
 
 static BOOL BattleRecorderBattleVideoRank_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
     BattleRecorderBattleVideoRankProcParam *p_param = param;
-    BattleRecorderBattleVideoRankWork *p_wk;
+    BattleRecorderBattleVideoRankWork *p_work;
     int i;
 
-    p_wk = GFL_ProcInitSubsystem(proc, sizeof(BattleRecorderBattleVideoRankWork),
-                                 BattleRecorderProcSystem_GetHeapID(p_param->procSystem));
-    MI_CpuFill8(p_wk, 0, sizeof(BattleRecorderBattleVideoRankWork));
-    p_wk->p_param = p_param;
-    p_wk->heapId = BattleRecorderProcSystem_GetHeapID(p_param->procSystem);
+    p_work = GFL_ProcInitSubsystem(proc, sizeof(BattleRecorderBattleVideoRankWork),
+                                   BattleRecorderProcSystem_GetHeapID(p_param->procSystem));
+    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderBattleVideoRankWork));
+    p_work->p_param = p_param;
+    p_work->heapId = BattleRecorderProcSystem_GetHeapID(p_param->procSystem);
 
-    p_wk->bmpoam = BmpOam_Init(p_wk->heapId, p_param->unit);
-    p_wk->que = PrintQueue_CreateDefault(p_wk->heapId);
+    p_work->bmpoam = BmpOam_Init(p_work->heapId, p_param->unit);
+    p_work->que = PrintQueue_CreateDefault(p_work->heapId);
     for (i = 0; i < 2; i++) {
-        p_wk->ballEffect[i] = BattleRecorderBallEffect_Init(p_param->unit, p_param->res, i, p_wk->heapId);
+        p_work->ballEffect[i] = BattleRecorderBallEffect_Init(p_param->unit, p_param->res, i, p_work->heapId);
     }
 
-    p_wk->seq = BattleRecorderSequence_Init(p_wk, BattleRecorderBattleVideoRank_SequenceConnect, p_wk->heapId);
-    if (p_wk->p_param->isReturn) {
+    p_work->seq = BattleRecorderSequence_Init(p_work, BattleRecorderBattleVideoRank_SequenceConnect, p_work->heapId);
+    if (p_work->p_param->isReturn) {
         // The list is still there after a video of it was shown
-        BattleRecorderSequence_SetNext(p_wk->seq, BattleRecorderBattleVideoRank_SequenceCreate);
+        BattleRecorderSequence_SetNext(p_work->seq, BattleRecorderBattleVideoRank_SequenceCreate);
     } else {
-        BattleRecorderSequence_SetNext(p_wk->seq, BattleRecorderBattleVideoRank_SequenceConnect);
+        BattleRecorderSequence_SetNext(p_work->seq, BattleRecorderBattleVideoRank_SequenceConnect);
     }
     return TRUE;
 }
 
 static BOOL BattleRecorderBattleVideoRank_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
     BattleRecorderBattleVideoRankProcParam *p_param = param;
-    BattleRecorderBattleVideoRankWork *p_wk = work;
+    BattleRecorderBattleVideoRankWork *p_work = work;
     int i;
 
-    if (p_wk->isListCreated) {
-        BattleRecorderBattleVideoRankList_Exit(&p_wk->list);
-        p_wk->isListCreated = FALSE;
+    if (p_work->isListCreated) {
+        BattleRecorderBattleVideoRankList_Exit(&p_work->list);
+        p_work->isListCreated = FALSE;
     }
-    if (p_wk->titleWin != NULL) {
-        BattleRecorderMessageWindow_Exit(p_wk->titleWin);
-        p_wk->titleWin = NULL;
+    if (p_work->titleWin != NULL) {
+        BattleRecorderMessageWindow_Exit(p_work->titleWin);
+        p_work->titleWin = NULL;
     }
-    if (p_wk->captionWindow != NULL) {
-        BattleRecorderMessageWindow_Exit(p_wk->captionWindow);
-        p_wk->captionWindow = NULL;
+    if (p_work->captionWindow != NULL) {
+        BattleRecorderMessageWindow_Exit(p_work->captionWindow);
+        p_work->captionWindow = NULL;
     }
-    if (p_wk->btn != NULL) {
-        BattleRecorderButton_Exit(p_wk->btn);
-        p_wk->btn = NULL;
+    if (p_work->btn != NULL) {
+        BattleRecorderButton_Exit(p_work->btn);
+        p_work->btn = NULL;
     }
-    if (p_wk->isResourceLoaded) {
-        BattleRecorderResource_UnloadOBJ(p_wk->p_param->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S);
-        BattleRecorderResource_UnloadBG(p_wk->p_param->res, BATTLE_RECORDER_RESOURCE_BG_BATTLE_VIDEO_LIST);
-        p_wk->isResourceLoaded = FALSE;
+    if (p_work->isResourceLoaded) {
+        BattleRecorderResource_UnloadOBJ(p_work->p_param->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S);
+        BattleRecorderResource_UnloadBG(p_work->p_param->res, BATTLE_RECORDER_RESOURCE_BG_BATTLE_VIDEO_LIST);
+        p_work->isResourceLoaded = FALSE;
     }
-    BattleRecorderSequence_Exit(p_wk->seq);
-    if (p_wk->text != NULL) {
-        BattleRecorderText_Exit(p_wk->text, p_param->res);
-        p_wk->text = NULL;
+    BattleRecorderSequence_Exit(p_work->seq);
+    if (p_work->text != NULL) {
+        BattleRecorderText_Exit(p_work->text, p_param->res);
+        p_work->text = NULL;
     }
     for (i = 0; i < 2; i++) {
-        BattleRecorderBallEffect_Exit(p_wk->ballEffect[i]);
+        BattleRecorderBallEffect_Exit(p_work->ballEffect[i]);
     }
-    BmpOam_Exit(p_wk->bmpoam);
-    PrintQueue_Free(p_wk->que);
+    BmpOam_Exit(p_work->bmpoam);
+    PrintQueue_Free(p_work->que);
     GFL_ProcReleaseSubsystem(proc);
     return TRUE;
 }
 
 static BOOL BattleRecorderBattleVideoRank_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    BattleRecorderBattleVideoRankWork *p_wk = work;
+    BattleRecorderBattleVideoRankWork *p_work = work;
     int i;
 
-    if (BattleRecorderNet_CheckError(p_wk->p_param->net) == BATTLE_RECORDER_NET_ERROR_FAILED) {
-        BattleRecorderProcSystem_Abort(p_wk->p_param->procSystem);
+    if (BattleRecorderNet_CheckError(p_work->p_param->net) == BATTLE_RECORDER_NET_ERROR_FAILED) {
+        BattleRecorderProcSystem_Abort(p_work->p_param->procSystem);
         return TRUE;
     }
 
-    BattleRecorderSequence_Main(p_wk->seq);
-    if (BattleRecorderSequence_IsEnd(p_wk->seq)) {
+    BattleRecorderSequence_Main(p_work->seq);
+    if (BattleRecorderSequence_IsEnd(p_work->seq)) {
         return TRUE;
     }
 
     for (i = 0; i < 2; i++) {
-        BattleRecorderBallEffect_Main(p_wk->ballEffect[i]);
+        BattleRecorderBallEffect_Main(p_work->ballEffect[i]);
     }
-    PrintQueue_Main(p_wk->que);
-    if (p_wk->captionWindow != NULL) {
-        BattleRecorderMessageWindow_Main(p_wk->captionWindow);
+    PrintQueue_Main(p_work->que);
+    if (p_work->captionWindow != NULL) {
+        BattleRecorderMessageWindow_Main(p_work->captionWindow);
     }
-    if (p_wk->titleWin != NULL) {
-        BattleRecorderMessageWindow_Main(p_wk->titleWin);
+    if (p_work->titleWin != NULL) {
+        BattleRecorderMessageWindow_Main(p_work->titleWin);
     }
-    if (p_wk->text != NULL) {
-        BattleRecorderText_Main(p_wk->text);
+    if (p_work->text != NULL) {
+        BattleRecorderText_Main(p_work->text);
     }
     return FALSE;
 }
 
 // Makes the list, the return button and the windows
 static void BattleRecorderBattleVideoRank_SequenceCreate(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BattleRecorderBattleVideoRankWork *p_wk = p_work_adrs;
+    BattleRecorderBattleVideoRankWork *p_work = p_work_adrs;
     Font *font;
     MsgData *msg;
-    ClActorSetup setup;
+    CellActorSetup setup;
     BattleRecorderResourceObjData obj;
     BOOL ret;
 
-    font = BattleRecorderResource_GetFont(p_wk->p_param->res);
-    msg = BattleRecorderResource_GetMessageData(p_wk->p_param->res);
-    if (p_wk->text != NULL) {
-        BattleRecorderText_Exit(p_wk->text, p_wk->p_param->res);
-        p_wk->text = NULL;
+    font = BattleRecorderResource_GetFont(p_work->p_param->res);
+    msg = BattleRecorderResource_GetMessageData(p_work->p_param->res);
+    if (p_work->text != NULL) {
+        BattleRecorderText_Exit(p_work->text, p_work->p_param->res);
+        p_work->text = NULL;
     }
-    BattleRecorderResource_LoadBG(p_wk->p_param->res, BATTLE_RECORDER_RESOURCE_BG_BATTLE_VIDEO_LIST, p_wk->heapId);
-    BattleRecorderResource_LoadOBJ(p_wk->p_param->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S, p_wk->heapId);
-    p_wk->isResourceLoaded = TRUE;
+    BattleRecorderResource_LoadBG(p_work->p_param->res, BATTLE_RECORDER_RESOURCE_BG_BATTLE_VIDEO_LIST, p_work->heapId);
+    BattleRecorderResource_LoadOBJ(p_work->p_param->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S, p_work->heapId);
+    p_work->isResourceLoaded = TRUE;
 
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     setup.x = 80;
     setup.y = 168;
     setup.sequence = 0;
     setup.priority = 1;
-    ret = BattleRecorderResource_GetObjData(p_wk->p_param->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S, &obj);
+    ret = BattleRecorderResource_GetObjData(p_work->p_param->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S, &obj);
     GFL_ASSERT(ret);
-    p_wk->btn = BattleRecorderButton_InitEx(&setup, 4, 96, CLACT_SURFACE_SUB, p_wk->p_param->unit, p_wk->bmpoam, font,
-                                            msg, &obj, p_wk->heapId);
+    p_work->btn = BattleRecorderButton_InitEx(&setup, 4, 96, CELL_ACTOR_SURFACE_SUB, p_work->p_param->unit,
+                                              p_work->bmpoam, font, msg, &obj, p_work->heapId);
 
-    p_wk->captionWindow = BattleRecorderMessageWindow_Init(4, 11, 6, 10, 4, 14, p_wk->que, p_wk->heapId);
-    BattleRecorderMessageWindow_Print(p_wk->captionWindow, msg, 0x55, font,
+    p_work->captionWindow = BattleRecorderMessageWindow_Init(4, 11, 6, 10, 4, 14, p_work->que, p_work->heapId);
+    BattleRecorderMessageWindow_Print(p_work->captionWindow, msg, 0x55, font,
                                       BATTLE_RECORDER_BATTLE_VIDEO_RANK_PRINT_COLOR);
 
-    p_wk->titleWin = BattleRecorderMessageWindow_Init(1, 3, 3, 26, 4, 14, p_wk->que, p_wk->heapId);
-    BattleRecorderMessageWindow_SetPosition(p_wk->titleWin, 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
-    BattleRecorderMessageWindow_Print(p_wk->titleWin, msg, 0x57 + p_wk->p_param->mode, font,
+    p_work->titleWin = BattleRecorderMessageWindow_Init(1, 3, 3, 26, 4, 14, p_work->que, p_work->heapId);
+    BattleRecorderMessageWindow_SetPosition(p_work->titleWin, 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+    BattleRecorderMessageWindow_Print(p_work->titleWin, msg, 0x57 + p_work->p_param->mode, font,
                                       BATTLE_RECORDER_BATTLE_VIDEO_RANK_PRINT_COLOR);
 
-    BattleRecorderBattleVideoRankList_Init(&p_wk->list, p_wk->p_param->p_outline, p_wk->p_param->res,
-                                           p_wk->p_param->unit, p_wk->ballEffect[CLACT_SURFACE_MAIN],
-                                           p_wk->ballEffect[CLACT_SURFACE_SUB], p_wk->p_param->listPos, p_wk->heapId);
-    p_wk->isListCreated = TRUE;
+    BattleRecorderBattleVideoRankList_Init(&p_work->list, p_work->p_param->p_outline, p_work->p_param->res,
+                                           p_work->p_param->unit, p_work->ballEffect[CELL_ACTOR_SURFACE_MAIN],
+                                           p_work->ballEffect[CELL_ACTOR_SURFACE_SUB], p_work->p_param->listPosition,
+                                           p_work->heapId);
+    p_work->isListCreated = TRUE;
 
     BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderBattleVideoRank_SequenceFadeIn);
 }
 
 static void BattleRecorderBattleVideoRank_SequenceDelete(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BattleRecorderBattleVideoRankWork *p_wk = p_work_adrs;
+    BattleRecorderBattleVideoRankWork *p_work = p_work_adrs;
 
-    BattleRecorderBattleVideoRankList_Exit(&p_wk->list);
-    p_wk->isListCreated = FALSE;
+    BattleRecorderBattleVideoRankList_Exit(&p_work->list);
+    p_work->isListCreated = FALSE;
 
-    BattleRecorderMessageWindow_Exit(p_wk->titleWin);
-    p_wk->titleWin = NULL;
-    BattleRecorderMessageWindow_Exit(p_wk->captionWindow);
-    p_wk->captionWindow = NULL;
-    GFL_BGSysLoadScr(4);
-    GFL_BGSysLoadScr(1);
+    BattleRecorderMessageWindow_Exit(p_work->titleWin);
+    p_work->titleWin = NULL;
+    BattleRecorderMessageWindow_Exit(p_work->captionWindow);
+    p_work->captionWindow = NULL;
+    GFL_BGSystemLoadScript(4);
+    GFL_BGSystemLoadScript(1);
 
-    BattleRecorderButton_Exit(p_wk->btn);
-    p_wk->btn = NULL;
-    BattleRecorderResource_UnloadOBJ(p_wk->p_param->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S);
-    BattleRecorderResource_UnloadBG(p_wk->p_param->res, BATTLE_RECORDER_RESOURCE_BG_BATTLE_VIDEO_LIST);
-    p_wk->isResourceLoaded = FALSE;
+    BattleRecorderButton_Exit(p_work->btn);
+    p_work->btn = NULL;
+    BattleRecorderResource_UnloadOBJ(p_work->p_param->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S);
+    BattleRecorderResource_UnloadBG(p_work->p_param->res, BATTLE_RECORDER_RESOURCE_BG_BATTLE_VIDEO_LIST);
+    p_work->isResourceLoaded = FALSE;
 
     BattleRecorderSequence_End(p_seqwk);
 }
@@ -293,16 +294,16 @@ static void BattleRecorderBattleVideoRank_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_
         SEQUENCE_FADEIN_WAIT,
         SEQUENCE_FADEIN_END,
     };
-    BattleRecorderBattleVideoRankWork *p_wk = p_work_adrs;
+    BattleRecorderBattleVideoRankWork *p_work = p_work_adrs;
 
     switch (*p_sequence) {
     case SEQUENCE_FADEIN_START:
-        BattleRecorderFade_StartFade(p_wk->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_IN);
         *p_sequence = SEQUENCE_FADEIN_WAIT;
         break;
     case SEQUENCE_FADEIN_WAIT:
-        if (BattleRecorderFade_IsEnd(p_wk->p_param->fade)) {
+        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
             *p_sequence = SEQUENCE_FADEIN_END;
         }
         break;
@@ -318,16 +319,16 @@ static void BattleRecorderBattleVideoRank_SequenceFadeOut(BrSeq *p_seqwk, u32 *p
         SEQUENCE_FADEOUT_WAIT,
         SEQUENCE_FADEOUT_END,
     };
-    BattleRecorderBattleVideoRankWork *p_wk = p_work_adrs;
+    BattleRecorderBattleVideoRankWork *p_work = p_work_adrs;
 
     switch (*p_sequence) {
     case SEQUENCE_FADEOUT_START:
-        BattleRecorderFade_StartFade(p_wk->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         *p_sequence = SEQUENCE_FADEOUT_WAIT;
         break;
     case SEQUENCE_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(p_wk->p_param->fade)) {
+        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
             *p_sequence = SEQUENCE_FADEOUT_END;
         }
         break;
@@ -338,36 +339,39 @@ static void BattleRecorderBattleVideoRank_SequenceFadeOut(BrSeq *p_seqwk, u32 *p
 }
 
 static void BattleRecorderBattleVideoRank_SequenceMain(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BattleRecorderBattleVideoRankWork *p_wk = p_work_adrs;
+    BattleRecorderBattleVideoRankWork *p_work = p_work_adrs;
     u32 x;
     u32 y;
 
-    BattleRecorderBattleVideoRankList_Main(&p_wk->list, p_wk->heapId);
+    BattleRecorderBattleVideoRankList_Main(&p_work->list, p_work->heapId);
 
     if (GFL_HIDGetTouchPressedPoint(&x, &y)) {
-        if (BattleRecorderButton_GetTrg(p_wk->btn, x, y)) {
+        if (BattleRecorderButton_GetTrg(p_work->btn, x, y)) {
             BattleRecorderPoint pos;
 
             pos.x = x;
             pos.y = y;
-            BattleRecorderBallEffect_Start(p_wk->ballEffect[CLACT_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
-                                           &pos);
-            BattleRecorderProcSystem_Pop(p_wk->p_param->procSystem);
+            BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_SUB],
+                                           BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
+            BattleRecorderProcSystem_Pop(p_work->p_param->procSystem);
             BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderBattleVideoRank_SequenceFadeOut);
         }
         if (BattleRecorderBattleVideoRank_GetTrgList(x, y)) {
-            u32 select = BattleRecorderBattleVideoRankList_GetSelect(&p_wk->list);
+            u32 select = BattleRecorderBattleVideoRankList_GetSelect(&p_work->list);
             BattleRecorderPoint pos;
 
-            GFL_ASSERT(select < p_wk->p_param->p_outline->data_num);
-            p_wk->p_param->p_outline->select = select;
-            BattleRecorderProcSystem_Push(p_wk->p_param->procSystem, BATTLE_RECORDER_PROCID_RECORD);
+            // GFL_ASSERT written out: the game prints the names this code had before, for p_work (p_wk)
+            if (!(select < p_work->p_param->p_outline->data_num)) {
+                GFL_DebugAssertFail("", 0, "select < p_wk->p_param->p_outline->data_num");
+            }
+            p_work->p_param->p_outline->select = select;
+            BattleRecorderProcSystem_Push(p_work->p_param->procSystem, BATTLE_RECORDER_PROCID_RECORD);
             BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderBattleVideoRank_SequenceFadeOut);
 
             pos.x = x;
             pos.y = y;
-            BattleRecorderBallEffect_Start(p_wk->ballEffect[CLACT_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
-                                           &pos);
+            BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_SUB],
+                                           BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
         }
     }
 }
@@ -380,9 +384,9 @@ static void BattleRecorderBattleVideoRank_SequenceDownload(BrSeq *p_seqwk, u32 *
         SEQUENCE_DOWNLOAD_END,
         SEQUENCE_MESSAGE_WAIT,
         SEQUENCE_FADEOUT_WAIT,
-        SEQ_END,
+        SEQUENCE_END,
     };
-    BattleRecorderBattleVideoRankWork *p_wk = p_work_adrs;
+    BattleRecorderBattleVideoRankWork *p_work = p_work_adrs;
     BOOL ret;
     int i;
 
@@ -392,7 +396,7 @@ static void BattleRecorderBattleVideoRank_SequenceDownload(BrSeq *p_seqwk, u32 *
         int type;
 
         MI_CpuFill8(&req, 0, sizeof(BattleRecorderNetRequestParam));
-        switch (p_wk->p_param->mode) {
+        switch (p_work->p_param->mode) {
         case BATTLE_RECORDER_BATTLE_VIDEO_RANK_MODE_LIST1:
             type = BATTLE_RECORDER_NET_REQUEST_DOWNLOAD_VIDEO_LIST1;
             break;
@@ -404,49 +408,49 @@ static void BattleRecorderBattleVideoRank_SequenceDownload(BrSeq *p_seqwk, u32 *
             break;
         case BATTLE_RECORDER_BATTLE_VIDEO_RANK_MODE_SEARCH:
             type = BATTLE_RECORDER_NET_REQUEST_SEARCH_VIDEO;
-            req.search = p_wk->p_param->search;
+            req.search = p_work->p_param->search;
             break;
         default:
             GFL_ASSERT(0);
             break;
         }
-        MI_CpuFill8(p_wk->p_param->p_outline, 0, sizeof(BattleRecorderOutlineData));
-        p_wk->cnt = 0;
-        BattleRecorderNet_StartRequest(p_wk->p_param->net, type, &req);
+        MI_CpuFill8(p_work->p_param->p_outline, 0, sizeof(BattleRecorderOutlineData));
+        p_work->cnt = 0;
+        BattleRecorderNet_StartRequest(p_work->p_param->net, type, &req);
         *p_sequence = SEQUENCE_DOWNLOAD_WAIT;
         break;
     }
     case SEQUENCE_DOWNLOAD_WAIT:
-        p_wk->cnt++;
-        if (BattleRecorderNet_IsRequestEnd(p_wk->p_param->net) &&
-            p_wk->cnt > BATTLE_RECORDER_BATTLE_VIDEO_RANK_DOWNLOAD_WAIT) {
-            BattleRecorderBallEffect_Start(p_wk->ballEffect[CLACT_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_NONE,
-                                           NULL);
+        p_work->cnt++;
+        if (BattleRecorderNet_IsRequestEnd(p_work->p_param->net) &&
+            p_work->cnt > BATTLE_RECORDER_BATTLE_VIDEO_RANK_DOWNLOAD_WAIT) {
+            BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_MAIN],
+                                           BATTLE_RECORDER_BALL_EFFECT_NONE, NULL);
             *p_sequence = SEQUENCE_DOWNLOAD_END;
         }
         break;
     case SEQUENCE_DOWNLOAD_END: {
-        BattleRecorderOutlineData *p_outline = p_wk->p_param->p_outline;
+        BattleRecorderOutlineData *p_outline = p_work->p_param->p_outline;
         int *p_number = &p_outline->data_num;
         u32 messageID;
 
-        if (!BattleRecorderNet_GetResultMessage(p_wk->p_param->net, &messageID)) {
-            switch (p_wk->p_param->mode) {
+        if (!BattleRecorderNet_GetResultMessage(p_work->p_param->net, &messageID)) {
+            switch (p_work->p_param->mode) {
             case BATTLE_RECORDER_BATTLE_VIDEO_RANK_MODE_LIST1:
-                ret = BattleRecorderNet_GetDownloadVideoListB(p_wk->p_param->net, p_outline,
+                ret = BattleRecorderNet_GetDownloadVideoListB(p_work->p_param->net, p_outline,
                                                               BATTLE_RECORDER_OUTLINE_RECV_MAX, p_number);
                 break;
             case BATTLE_RECORDER_BATTLE_VIDEO_RANK_MODE_LIST3:
                 // The same call as for the first list
-                ret = BattleRecorderNet_GetDownloadVideoListB(p_wk->p_param->net, p_outline,
+                ret = BattleRecorderNet_GetDownloadVideoListB(p_work->p_param->net, p_outline,
                                                               BATTLE_RECORDER_OUTLINE_RECV_MAX, p_number);
                 break;
             case BATTLE_RECORDER_BATTLE_VIDEO_RANK_MODE_LIST2:
-                ret = BattleRecorderNet_GetDownloadVideoListC(p_wk->p_param->net, p_outline,
+                ret = BattleRecorderNet_GetDownloadVideoListC(p_work->p_param->net, p_outline,
                                                               BATTLE_RECORDER_OUTLINE_RECV_MAX, p_number);
                 break;
             case BATTLE_RECORDER_BATTLE_VIDEO_RANK_MODE_SEARCH:
-                ret = BattleRecorderNet_GetDownloadVideoListA(p_wk->p_param->net, p_outline,
+                ret = BattleRecorderNet_GetDownloadVideoListA(p_work->p_param->net, p_outline,
                                                               BATTLE_RECORDER_OUTLINE_RECV_MAX, p_number);
                 break;
             default:
@@ -454,22 +458,22 @@ static void BattleRecorderBattleVideoRank_SequenceDownload(BrSeq *p_seqwk, u32 *
                 break;
             }
             if (ret) {
-                for (i = 0; i < p_wk->p_param->p_outline->data_num; i++) {
-                    p_wk->p_param->p_outline->isSecure[i] = BattleRec_GetHeaderValue(
-                        &p_wk->p_param->p_outline->data[i].header, BATTLE_REC_HEADER_SECURE, 0);
+                for (i = 0; i < p_work->p_param->p_outline->data_num; i++) {
+                    p_work->p_param->p_outline->isSecure[i] = BattleRecord_GetHeaderValue(
+                        &p_work->p_param->p_outline->data[i].header, BATTLE_RECORD_HEADER_SECURE, 0);
                 }
                 BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderBattleVideoRank_SequenceDownloadEnd);
             } else {
                 // No videos
-                if (p_wk->p_param->mode == BATTLE_RECORDER_BATTLE_VIDEO_RANK_MODE_SEARCH) {
-                    BattleRecorderText_Print(p_wk->text, p_wk->p_param->res, 0x114);
+                if (p_work->p_param->mode == BATTLE_RECORDER_BATTLE_VIDEO_RANK_MODE_SEARCH) {
+                    BattleRecorderText_Print(p_work->text, p_work->p_param->res, 0x114);
                 } else {
-                    BattleRecorderText_Print(p_wk->text, p_wk->p_param->res, 0x153);
+                    BattleRecorderText_Print(p_work->text, p_work->p_param->res, 0x153);
                 }
                 *p_sequence = SEQUENCE_MESSAGE_WAIT;
             }
         } else {
-            BattleRecorderText_Print(p_wk->text, p_wk->p_param->res, messageID);
+            BattleRecorderText_Print(p_work->text, p_work->p_param->res, messageID);
             *p_sequence = SEQUENCE_MESSAGE_WAIT;
         }
         break;
@@ -483,21 +487,21 @@ static void BattleRecorderBattleVideoRank_SequenceDownload(BrSeq *p_seqwk, u32 *
             GFL_HIDGetTouchPressedPoint(&x, &y);
             pos.x = x;
             pos.y = y;
-            BattleRecorderBallEffect_Start(p_wk->ballEffect[CLACT_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
-                                           &pos);
-            GFL_SndSEPlay(SEQ_SE_BREC_06);
-            BattleRecorderFade_StartFade(p_wk->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+            BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_SUB],
+                                           BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
+            GFL_SoundSEPlay(SEQ_SE_BREC_06);
+            BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                          BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
             *p_sequence = SEQUENCE_FADEOUT_WAIT;
         }
         break;
     case SEQUENCE_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(p_wk->p_param->fade)) {
-            *p_sequence = SEQ_END;
+        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
+            *p_sequence = SEQUENCE_END;
         }
         break;
-    case SEQ_END:
-        BattleRecorderProcSystem_Pop(p_wk->p_param->procSystem);
+    case SEQUENCE_END:
+        BattleRecorderProcSystem_Pop(p_work->p_param->procSystem);
         BattleRecorderSequence_End(p_seqwk);
         break;
     }
@@ -506,42 +510,43 @@ static void BattleRecorderBattleVideoRank_SequenceDownload(BrSeq *p_seqwk, u32 *
 // Shows the message of the download
 static void BattleRecorderBattleVideoRank_SequenceConnect(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
     enum {
-        SEQ_INIT,
+        SEQUENCE_INIT,
         SEQUENCE_FADEIN_START,
         SEQUENCE_FADEIN_WAIT,
-        SEQ_END,
+        SEQUENCE_END,
     };
-    BattleRecorderBattleVideoRankWork *p_wk = p_work_adrs;
+    BattleRecorderBattleVideoRankWork *p_work = p_work_adrs;
 
     switch (*p_sequence) {
-    case SEQ_INIT: {
+    case SEQUENCE_INIT: {
         BattleRecorderPoint pos;
 
-        if (p_wk->text == NULL) {
-            p_wk->text = BattleRecorderText_Init(p_wk->p_param->res, p_wk->que, p_wk->heapId);
+        if (p_work->text == NULL) {
+            p_work->text = BattleRecorderText_Init(p_work->p_param->res, p_work->que, p_work->heapId);
         }
-        if (p_wk->p_param->mode == BATTLE_RECORDER_BATTLE_VIDEO_RANK_MODE_SEARCH) {
-            BattleRecorderText_Print(p_wk->text, p_wk->p_param->res, 0x14b);
+        if (p_work->p_param->mode == BATTLE_RECORDER_BATTLE_VIDEO_RANK_MODE_SEARCH) {
+            BattleRecorderText_Print(p_work->text, p_work->p_param->res, 0x14b);
         } else {
-            BattleRecorderText_Print(p_wk->text, p_wk->p_param->res, 0x13e);
+            BattleRecorderText_Print(p_work->text, p_work->p_param->res, 0x13e);
         }
         pos.x = 128;
         pos.y = 96;
-        BattleRecorderBallEffect_Start(p_wk->ballEffect[CLACT_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_ROT, &pos);
+        BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_ROT,
+                                       &pos);
         *p_sequence = SEQUENCE_FADEIN_START;
         break;
     }
     case SEQUENCE_FADEIN_START:
-        BattleRecorderFade_StartFade(p_wk->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_IN);
         *p_sequence = SEQUENCE_FADEIN_WAIT;
         break;
     case SEQUENCE_FADEIN_WAIT:
-        if (BattleRecorderFade_IsEnd(p_wk->p_param->fade)) {
-            *p_sequence = SEQ_END;
+        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
+            *p_sequence = SEQUENCE_END;
         }
         break;
-    case SEQ_END:
+    case SEQUENCE_END:
         BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderBattleVideoRank_SequenceDownload);
         break;
     }
@@ -554,16 +559,16 @@ static void BattleRecorderBattleVideoRank_SequenceDownloadEnd(BrSeq *p_seqwk, u3
         SEQUENCE_FADEOUT_WAIT,
         SEQUENCE_FADEOUT_END,
     };
-    BattleRecorderBattleVideoRankWork *p_wk = p_work_adrs;
+    BattleRecorderBattleVideoRankWork *p_work = p_work_adrs;
 
     switch (*p_sequence) {
     case SEQUENCE_FADEOUT_START:
-        BattleRecorderFade_StartFade(p_wk->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         *p_sequence = SEQUENCE_FADEOUT_WAIT;
         break;
     case SEQUENCE_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(p_wk->p_param->fade)) {
+        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
             *p_sequence = SEQUENCE_FADEOUT_END;
         }
         break;
@@ -574,7 +579,7 @@ static void BattleRecorderBattleVideoRank_SequenceDownloadEnd(BrSeq *p_seqwk, u3
 }
 
 // Makes the list, an item for each video with its place and its player's name, and the icons of the first videos
-static void BattleRecorderBattleVideoRankList_Init(BattleRecorderBattleVideoRankList *p_wk,
+static void BattleRecorderBattleVideoRankList_Init(BattleRecorderBattleVideoRankList *p_work,
                                                    BattleRecorderOutlineData *p_outline, BrRes *res,
                                                    CellActorUnit *unit, BrBallEffect *ballMain, BrBallEffect *ballSub,
                                                    BattleRecorderListPosition *pos, HeapID heapId) {
@@ -585,15 +590,15 @@ static void BattleRecorderBattleVideoRankList_Init(BattleRecorderBattleVideoRank
     font = BattleRecorderResource_GetFont(res);
     msg = BattleRecorderResource_GetMessageData(res);
 
-    MI_CpuFill8(p_wk, 0, sizeof(BattleRecorderBattleVideoRankList));
-    p_wk->p_outline = p_outline;
-    p_wk->p_word = GFL_WordSetSystemCreateDefault(heapId);
-    p_wk->ballMain = ballMain;
-    p_wk->ballSub = ballSub;
+    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderBattleVideoRankList));
+    p_work->p_outline = p_outline;
+    p_work->p_word = GFL_WordSetSystemCreateDefault(heapId);
+    p_work->ballMain = ballMain;
+    p_work->ballSub = ballSub;
 
-    p_wk->p_list_data = ListMenuCore_CreateOptionList(p_outline->data_num, heapId);
+    p_work->p_list_data = ListMenuCore_CreateOptionList(p_outline->data_num, heapId);
     for (i = 0; i < p_outline->data_num; i++) {
-        p_wk->p_list_data[i].value = i;
+        p_work->p_list_data[i].value = i;
     }
 
     {
@@ -602,68 +607,68 @@ static void BattleRecorderBattleVideoRankList_Init(BattleRecorderBattleVideoRank
         StrBuf *src;
         StrBuf *name;
 
-        param.cp_list = (const BattleRecorderListItem *)p_wk->p_list_data;
+        param.cp_list = (const BattleRecorderListItem *)p_work->p_list_data;
         param.list_max = p_outline->data_num;
         param.res = res;
         param.unit = unit;
-        param.ballCursor = p_wk->ballMain;
-        param.ballDecide = p_wk->ballSub;
+        param.ballCursor = p_work->ballMain;
+        param.ballDecide = p_work->ballSub;
         param.pos = pos;
-        p_wk->p_list = BattleRecorderList_Init(&param, heapId);
+        p_work->p_list = BattleRecorderList_Init(&param, heapId);
 
-        rank = GFL_StrBufCreate(0xff, heapId);
-        src = GFL_MsgDataLoadStrbufNew(msg, 0x7a);
-        name = GFL_StrBufCreate(0xff, heapId);
+        rank = GFL_StringBufCreate(0xff, heapId);
+        src = GFL_MessageDataLoadStringBufferNew(msg, 0x7a);
+        name = GFL_StringBufCreate(0xff, heapId);
         for (i = 0; i < p_outline->data_num; i++) {
             GFLBitmap *bmp = GFL_BitmapCreate(param.w, param.string_line, 0x20, heapId);
 
             GFL_BitmapFill(bmp, 0);
-            WordSetNumber(p_wk->p_word, 0, i + 1, 2, 0, TRUE);
-            GFL_WordSetFormatStrbuf(p_wk->p_word, rank, src);
-            GFL_StrBufLoadString(name, p_outline->data[i].profile.name);
+            WordSetNumber(p_work->p_word, 0, i + 1, 2, 0, TRUE);
+            GFL_WordSetFormatStringBuffer(p_work->p_word, rank, src);
+            GFL_StringBufLoadString(name, p_outline->data[i].profile.name);
             GFL_TextRendererDrawToBitmapEx(bmp, 16 - GFL_FontGetBlockWidth(rank, font, 0), 4, rank, font,
                                            BATTLE_RECORDER_BATTLE_VIDEO_RANK_PRINT_COLOR);
             GFL_TextRendererDrawToBitmapEx(bmp, 20, 4, name, font, BATTLE_RECORDER_BATTLE_VIDEO_RANK_PRINT_COLOR);
-            BattleRecorderList_SetBmp(p_wk->p_list, (u16)i, bmp);
+            BattleRecorderList_SetBmp(p_work->p_list, (u16)i, bmp);
         }
-        GFL_StrBufFree(name);
-        GFL_StrBufFree(rank);
-        GFL_StrBufFree(src);
-        BattleRecorderList_Write(p_wk->p_list);
+        GFL_StringBufFree(name);
+        GFL_StringBufFree(rank);
+        GFL_StringBufFree(src);
+        BattleRecorderList_Write(p_work->p_list);
     }
 
-    BattleRecorderBattleVideoRankList_CreateIcons(p_wk, unit, heapId);
+    BattleRecorderBattleVideoRankList_CreateIcons(p_work, unit, heapId);
     // Scroll the icons to where the list was
     for (i = 0; i < pos->list; i++) {
-        BattleRecorderBattleVideoRankList_ScrollIcons(p_wk, i + 1, 1, heapId);
+        BattleRecorderBattleVideoRankList_ScrollIcons(p_work, i + 1, 1, heapId);
     }
 }
 
-static void BattleRecorderBattleVideoRankList_Exit(BattleRecorderBattleVideoRankList *p_wk) {
+static void BattleRecorderBattleVideoRankList_Exit(BattleRecorderBattleVideoRankList *p_work) {
     int i;
 
-    BattleRecorderBattleVideoRankList_DeleteIcons(p_wk);
-    for (i = 0; i < BattleRecorderList_GetParam(p_wk->p_list, BATTLE_RECORDER_LIST_PARAM_LISTMAX); i++) {
-        GFL_BitmapFree(BattleRecorderList_GetBmp(p_wk->p_list, (u16)i));
+    BattleRecorderBattleVideoRankList_DeleteIcons(p_work);
+    for (i = 0; i < BattleRecorderList_GetParam(p_work->p_list, BATTLE_RECORDER_LIST_PARAM_LISTMAX); i++) {
+        GFL_BitmapFree(BattleRecorderList_GetBmp(p_work->p_list, (u16)i));
     }
-    GFL_WordSetSystemFree(p_wk->p_word);
-    BattleRecorderList_Exit(p_wk->p_list);
-    ListMenuCore_FreeOptionList(p_wk->p_list_data);
-    MI_CpuFill8(p_wk, 0, sizeof(BattleRecorderBattleVideoRankList));
+    GFL_WordSetSystemFree(p_work->p_word);
+    BattleRecorderList_Exit(p_work->p_list);
+    ListMenuCore_FreeOptionList(p_work->p_list_data);
+    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderBattleVideoRankList));
 }
 
 // Runs the list, and scrolls the icons when it has scrolled
-static void BattleRecorderBattleVideoRankList_Main(BattleRecorderBattleVideoRankList *p_wk, HeapID heapId) {
+static void BattleRecorderBattleVideoRankList_Main(BattleRecorderBattleVideoRankList *p_work, HeapID heapId) {
     u32 pre_list;
     u32 now_list;
     s8 slide;
 
-    pre_list = BattleRecorderList_GetParam(p_wk->p_list, BATTLE_RECORDER_LIST_PARAM_LIST);
-    BattleRecorderList_Main(p_wk->p_list);
-    now_list = BattleRecorderList_GetParam(p_wk->p_list, BATTLE_RECORDER_LIST_PARAM_LIST);
-    slide = BattleRecorderList_GetParam(p_wk->p_list, BATTLE_RECORDER_LIST_PARAM_SLIDE);
+    pre_list = BattleRecorderList_GetParam(p_work->p_list, BATTLE_RECORDER_LIST_PARAM_LIST);
+    BattleRecorderList_Main(p_work->p_list);
+    now_list = BattleRecorderList_GetParam(p_work->p_list, BATTLE_RECORDER_LIST_PARAM_LIST);
+    slide = BattleRecorderList_GetParam(p_work->p_list, BATTLE_RECORDER_LIST_PARAM_SLIDE);
     if (slide != 0 && pre_list != now_list) {
-        BattleRecorderBattleVideoRankList_ScrollIcons(p_wk, now_list, slide, heapId);
+        BattleRecorderBattleVideoRankList_ScrollIcons(p_work, now_list, slide, heapId);
     }
 }
 
@@ -672,25 +677,26 @@ static u32 BattleRecorderBattleVideoRankList_GetSelect(const BattleRecorderBattl
 }
 
 // Makes the icons of the Pokémon of the first videos
-static void BattleRecorderBattleVideoRankList_CreateIcons(BattleRecorderBattleVideoRankList *p_wk, CellActorUnit *unit,
-                                                          HeapID heapId) {
+static void BattleRecorderBattleVideoRankList_CreateIcons(BattleRecorderBattleVideoRankList *p_work,
+                                                          CellActorUnit *unit, HeapID heapId) {
     int i;
     ArcTool *handle;
-    ClActorSetup setup;
+    CellActorSetup setup;
     int j;
     int num;
 
-    if (p_wk->p_outline->data_num < BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_ROW_MAX) {
-        num = p_wk->p_outline->data_num;
+    if (p_work->p_outline->data_num < BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_ROW_MAX) {
+        num = p_work->p_outline->data_num;
     } else {
         num = BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_ROW_MAX;
     }
 
-    handle = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, HEAPID_TAIL(heapId));
-    p_wk->plt = ClActSys_LoadPlttEx(handle, PokeIcon_GetPaletteFile(), CLACT_VRAM_MAIN, 0x80, heapId);
-    p_wk->cel = ClActSys_LoadCellAnims(handle, PokeIcon_GetCellFile_Main(), getOBJTileMapping_MainEng(), heapId);
+    handle = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, HEAPID_TAIL(heapId));
+    p_work->plt = CellActorSystem_LoadPlttEx(handle, PokemonIcon_GetPaletteFile(), CELL_ACTOR_VRAM_MAIN, 0x80, heapId);
+    p_work->cel =
+        CellActorSystem_LoadCellAnims(handle, PokemonIcon_GetCellFile_Main(), getOBJTileMapping_MainEng(), heapId);
 
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     setup.sequence = 1;
     setup.priority = 0;
     setup.bgPriority = 0;
@@ -698,7 +704,7 @@ static void BattleRecorderBattleVideoRankList_CreateIcons(BattleRecorderBattleVi
     for (i = 0; i < num; i++) {
         BattleRecorderBattleVideoRankPokemonData poke;
 
-        BattleRecorderBattleVideoRank_GetPokemonData(&p_wk->p_outline->data[i], &poke);
+        BattleRecorderBattleVideoRank_GetPokemonData(&p_work->p_outline->data[i], &poke);
         for (j = 0; j < BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_COL_MAX; j++) {
             u32 species = poke.species[j];
 
@@ -706,20 +712,21 @@ static void BattleRecorderBattleVideoRankList_CreateIcons(BattleRecorderBattleVi
             if (species == 0) {
                 species = 1;
             }
-            p_wk->chr[i][j] =
-                ClActSys_LoadChars(handle, PokeParty_GetIconIndex(species, poke.form[j], poke.gender[j], FALSE), FALSE,
-                                   CLACT_VRAM_MAIN, heapId);
+            p_work->chr[i][j] = CellActorSystem_LoadChars(
+                handle, PokemonParty_GetIconIndex(species, poke.form[j], poke.gender[j], FALSE), FALSE,
+                CELL_ACTOR_VRAM_MAIN, heapId);
             setup.x = j * 24 + 110;
             setup.y = i * 24 + 72;
             setup.priority = BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_COL_MAX - j;
-            p_wk->icon[i][j] =
-                ClActor_Create(unit, p_wk->chr[i][j], p_wk->plt, p_wk->cel, &setup, CLACT_SURFACE_MAIN, heapId);
-            ClActor_SetPalette(p_wk->icon[i][j], PokeIcon_GetPalette(species, poke.form[j], poke.gender[j], FALSE), 0);
-            ClActor_SetObjMode(p_wk->icon[i][j], 1);
+            p_work->icon[i][j] = CellActor_Create(unit, p_work->chr[i][j], p_work->plt, p_work->cel, &setup,
+                                                  CELL_ACTOR_SURFACE_MAIN, heapId);
+            CellActor_SetPalette(p_work->icon[i][j],
+                                 PokemonIcon_GetPalette(species, poke.form[j], poke.gender[j], FALSE), 0);
+            CellActor_SetObjMode(p_work->icon[i][j], 1);
             if (poke.species[j] == 0) {
-                ClActor_SetVisible(p_wk->icon[i][j], FALSE);
+                CellActor_SetVisible(p_work->icon[i][j], FALSE);
             } else {
-                ClActor_SetVisible(p_wk->icon[i][j], TRUE);
+                CellActor_SetVisible(p_work->icon[i][j], TRUE);
             }
         }
     }
@@ -727,18 +734,18 @@ static void BattleRecorderBattleVideoRankList_CreateIcons(BattleRecorderBattleVi
     GFL_ArcToolFree(handle);
 }
 
-static void BattleRecorderBattleVideoRankList_DeleteIcons(BattleRecorderBattleVideoRankList *p_wk) {
+static void BattleRecorderBattleVideoRankList_DeleteIcons(BattleRecorderBattleVideoRankList *p_work) {
     int i;
     int j;
 
-    ClActSys_FreeCellAnims(p_wk->cel);
-    ClActSys_FreePltt(p_wk->plt);
+    CellActorSystem_FreeCellAnims(p_work->cel);
+    CellActorSystem_FreePltt(p_work->plt);
     for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_ROW_MAX; i++) {
         for (j = 0; j < BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_COL_MAX; j++) {
-            if (p_wk->icon[i][j] != NULL) {
-                ClActSys_FreeChars(p_wk->chr[i][j]);
-                ClActor_Delete(p_wk->icon[i][j]);
-                p_wk->icon[i][j] = NULL;
+            if (p_work->icon[i][j] != NULL) {
+                CellActorSystem_FreeChars(p_work->chr[i][j]);
+                CellActor_Delete(p_work->icon[i][j]);
+                p_work->icon[i][j] = NULL;
             }
         }
     }
@@ -746,7 +753,7 @@ static void BattleRecorderBattleVideoRankList_DeleteIcons(BattleRecorderBattleVi
 
 // Scrolls the icons by a video, down if slide is 1 and up if -1, to show the five videos from list on: the icons
 // take the graphics of the row after them, and the row that comes into view gets the graphics that went out of view
-static void BattleRecorderBattleVideoRankList_ScrollIcons(BattleRecorderBattleVideoRankList *p_wk, u32 list, s8 slide,
+static void BattleRecorderBattleVideoRankList_ScrollIcons(BattleRecorderBattleVideoRankList *p_work, u32 list, s8 slide,
                                                           HeapID heapId) {
     ArcTool *handle;
     int row;
@@ -755,47 +762,47 @@ static void BattleRecorderBattleVideoRankList_ScrollIcons(BattleRecorderBattleVi
     for (row = 0; row < BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_ROW_MAX; row++) {
         for (col = 0; col < BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_COL_MAX; col++) {
             if (slide == 1 && row != BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_ROW_MAX - 1) {
-                CellActor *src = p_wk->icon[row + 1][col];
-                CellActor *dst = p_wk->icon[row][col];
+                CellActor *src = p_work->icon[row + 1][col];
+                CellActor *dst = p_work->icon[row][col];
 
-                if (ClActor_IsVisible(src)) {
+                if (CellActor_IsVisible(src)) {
                     NNSG2dImageProxy proxy;
                     u8 plt;
 
-                    ClActor_GetImageProxy(src, &proxy);
-                    plt = ClActor_GetPalette(src);
-                    ClActor_SetImageProxy(dst, &proxy);
-                    ClActor_SetPalette(dst, plt, 0);
-                    ClActor_SetVisible(dst, TRUE);
+                    CellActor_GetImageProxy(src, &proxy);
+                    plt = CellActor_GetPalette(src);
+                    CellActor_SetImageProxy(dst, &proxy);
+                    CellActor_SetPalette(dst, plt, 0);
+                    CellActor_SetVisible(dst, TRUE);
                 } else {
-                    ClActor_SetVisible(dst, FALSE);
+                    CellActor_SetVisible(dst, FALSE);
                 }
             } else if (slide == -1 && row != BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_ROW_MAX - 1) {
-                CellActor *src = p_wk->icon[BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_ROW_MAX - 2 - row][col];
-                CellActor *dst = p_wk->icon[BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_ROW_MAX - 1 - row][col];
+                CellActor *src = p_work->icon[BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_ROW_MAX - 2 - row][col];
+                CellActor *dst = p_work->icon[BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_ROW_MAX - 1 - row][col];
 
-                if (ClActor_IsVisible(src)) {
+                if (CellActor_IsVisible(src)) {
                     NNSG2dImageProxy proxy;
                     u8 plt;
 
-                    ClActor_GetImageProxy(src, &proxy);
-                    plt = ClActor_GetPalette(src);
-                    ClActor_SetImageProxy(dst, &proxy);
-                    ClActor_SetPalette(dst, plt, 0);
-                    ClActor_SetVisible(dst, TRUE);
+                    CellActor_GetImageProxy(src, &proxy);
+                    plt = CellActor_GetPalette(src);
+                    CellActor_SetImageProxy(dst, &proxy);
+                    CellActor_SetPalette(dst, plt, 0);
+                    CellActor_SetVisible(dst, TRUE);
                 } else {
-                    ClActor_SetVisible(dst, FALSE);
+                    CellActor_SetVisible(dst, FALSE);
                 }
             }
         }
     }
 
-    handle = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, HEAPID_TAIL(heapId));
+    handle = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, HEAPID_TAIL(heapId));
 
     if (slide == -1) {
-        p_wk->characterTop--;
-        if (p_wk->characterTop < 0) {
-            p_wk->characterTop = BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_ROW_MAX - 1;
+        p_work->characterTop--;
+        if (p_work->characterTop < 0) {
+            p_work->characterTop = BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_ROW_MAX - 1;
         }
     }
 
@@ -807,31 +814,31 @@ static void BattleRecorderBattleVideoRankList_ScrollIcons(BattleRecorderBattleVi
         } else if (slide == -1) {
             row = 0;
         }
-        BattleRecorderBattleVideoRank_GetPokemonData(&p_wk->p_outline->data[row + list], &poke);
+        BattleRecorderBattleVideoRank_GetPokemonData(&p_work->p_outline->data[row + list], &poke);
         if (poke.species[col] != 0) {
             NNSG2dCharacterData *chr;
             NNSG2dImageProxy proxy;
             void *buf;
 
             buf = GFL_G2DIOReadOBJNCGRArc(
-                handle, PokeParty_GetIconIndex(poke.species[col], poke.form[col], poke.gender[col], FALSE), FALSE, &chr,
-                HEAPID_TAIL(heapId));
-            ClActSys_ReplaceCharData(p_wk->chr[p_wk->characterTop][col], chr);
-            ClActSys_GetCharProxy(p_wk->chr[p_wk->characterTop][col], &proxy);
-            ClActor_SetImageProxy(p_wk->icon[row][col], &proxy);
-            ClActor_SetPalette(p_wk->icon[row][col],
-                               PokeIcon_GetPalette(poke.species[col], poke.form[col], poke.gender[col], FALSE), 0);
+                handle, PokemonParty_GetIconIndex(poke.species[col], poke.form[col], poke.gender[col], FALSE), FALSE,
+                &chr, HEAPID_TAIL(heapId));
+            CellActorSystem_ReplaceCharData(p_work->chr[p_work->characterTop][col], chr);
+            CellActorSystem_GetCharProxy(p_work->chr[p_work->characterTop][col], &proxy);
+            CellActor_SetImageProxy(p_work->icon[row][col], &proxy);
+            CellActor_SetPalette(p_work->icon[row][col],
+                                 PokemonIcon_GetPalette(poke.species[col], poke.form[col], poke.gender[col], FALSE), 0);
             GFL_HeapFree(buf);
-            ClActor_SetVisible(p_wk->icon[row][col], TRUE);
+            CellActor_SetVisible(p_work->icon[row][col], TRUE);
         } else {
-            ClActor_SetVisible(p_wk->icon[row][col], FALSE);
+            CellActor_SetVisible(p_work->icon[row][col], FALSE);
         }
     }
 
     if (slide == 1) {
-        p_wk->characterTop++;
-        if (p_wk->characterTop > BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_ROW_MAX - 1) {
-            p_wk->characterTop = 0;
+        p_work->characterTop++;
+        if (p_work->characterTop > BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_ROW_MAX - 1) {
+            p_work->characterTop = 0;
         }
     }
 
@@ -851,13 +858,13 @@ static void BattleRecorderBattleVideoRank_GetPokemonData(BattleRecorderOutline *
 
     MI_CpuFill8(poke, 0, sizeof(BattleRecorderBattleVideoRankPokemonData));
     header = &outline->header;
-    modeIndex = BattleRec_GetHeaderValue(header, BATTLE_REC_HEADER_MODE, 0);
+    modeIndex = BattleRecord_GetHeaderValue(header, BATTLE_RECORD_HEADER_MODE, 0);
     switch (modeIndex) {
-    case BATTLE_REC_MODE_COLOSSEUM_MULTI_NO_RESTRICTIONS:
-    case BATTLE_REC_MODE_COLOSSEUM_MULTI_FLAT:
-    case BATTLE_REC_MODE_COLOSSEUM_MULTI_NO_RESTRICTIONS_LAUNCHER:
-    case BATTLE_REC_MODE_COLOSSEUM_MULTI_FLAT_LAUNCHER:
-    case BATTLE_REC_MODE_BATTLE_SUBWAY_MULTI:
+    case BATTLE_RECORD_MODE_COLOSSEUM_MULTI_NO_RESTRICTIONS:
+    case BATTLE_RECORD_MODE_COLOSSEUM_MULTI_FLAT:
+    case BATTLE_RECORD_MODE_COLOSSEUM_MULTI_NO_RESTRICTIONS_LAUNCHER:
+    case BATTLE_RECORD_MODE_COLOSSEUM_MULTI_FLAT_LAUNCHER:
+    case BATTLE_RECORD_MODE_BATTLE_SUBWAY_MULTI:
         isMultiMode = TRUE;
         max = 9;
         break;
@@ -874,9 +881,9 @@ static void BattleRecorderBattleVideoRank_GetPokemonData(BattleRecorderOutline *
         if (isMultiMode && 3 <= i && i <= 5) {
             continue;
         }
-        species = BattleRec_GetHeaderValue(header, BATTLE_REC_HEADER_SPECIES, i);
-        form = BattleRec_GetHeaderValue(header, BATTLE_REC_HEADER_FORM, i);
-        gender = BattleRec_GetHeaderValue(header, BATTLE_REC_HEADER_GENDER, i);
+        species = BattleRecord_GetHeaderValue(header, BATTLE_RECORD_HEADER_SPECIES, i);
+        form = BattleRecord_GetHeaderValue(header, BATTLE_RECORD_HEADER_FORM, i);
+        gender = BattleRecord_GetHeaderValue(header, BATTLE_RECORD_HEADER_GENDER, i);
         if (species >= BATTLE_RECORDER_BATTLE_VIDEO_RANK_SPECIES_END) {
             species = 0;
         }
@@ -894,7 +901,7 @@ static BOOL BattleRecorderBattleVideoRank_GetTrgList(u32 x, u32 y) {
     BOOL ret = ((u32)(x - 80) <= 88) & ((u32)(y - 32) <= 56);
 
     if (ret) {
-        GFL_SndSEPlay(SEQ_SE_BREC_06);
+        GFL_SoundSEPlay(SEQ_SE_BREC_06);
     }
     return ret;
 }

@@ -524,7 +524,7 @@ u16 FieldScript_GetSceneChangeSCRID(GameData *gameData, const u8 *script, u32 mo
             return 0xffff;
         }
         value = script[2] + (script[3] << 8);
-        if (*EventWork_GetWkPtr(eventWork, workId) == value) {
+        if (*EventWork_GetWorkPtr(eventWork, workId) == value) {
             return script[4] + (script[5] << 8);
         }
         script += 6;
@@ -595,7 +595,7 @@ u32 FieldScript_ResolveSCRID(u32 zoneId, u16 scriptId, u16 *fileId, u16 *message
     table = GLOBAL_SCRIPT_TABLE;
     for (i = 0; i < NELEMS(GLOBAL_SCRIPT_TABLE); i++) {
         if (scriptId >= table[i].start) {
-            GFL_ASSERT_MSG(scriptId <= table[i].end, "id=%d end=%d", scriptId, table[i].end);
+            GFL_ASSERT_MESSAGE(scriptId <= table[i].end, "id=%d end=%d", scriptId, table[i].end);
             *fileId = table[i].fileId;
             *messageArcId = table[i].messageArcId;
             *messageFileNumber = table[i].messageFileNumber;
@@ -603,8 +603,8 @@ u32 FieldScript_ResolveSCRID(u32 zoneId, u16 scriptId, u16 *fileId, u16 *message
         }
     }
     if (scriptId >= 1) {
-        zoneScriptFile = ZoneData_GetScriptDatID(zoneId);
-        zoneTextFile = ZoneData_GetTextDatID(zoneId);
+        zoneScriptFile = ZoneData_GetScriptDataID(zoneId);
+        zoneTextFile = ZoneData_GetTextDataID(zoneId);
         *fileId = zoneScriptFile;
         *messageArcId = ARCID_SCRIPT_MESSAGE;
         *messageFileNumber = zoneTextFile;
@@ -628,7 +628,7 @@ void *FieldScript_LoadData(u16 fileId, HeapID heapId) {
     void *data = NULL;
 
     if (source == SCRIPT_SOURCE_ARCHIVE) {
-        data = GFL_ArcSysReadHeapNewLZ(ARCID_EVENT_SCRIPT, fileId, FALSE, heapId);
+        data = GFL_ArcSystemReadHeapNewLZ(ARCID_EVENT_SCRIPT, fileId, FALSE, heapId);
     }
     return data;
 }

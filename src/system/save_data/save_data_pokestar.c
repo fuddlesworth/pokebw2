@@ -23,15 +23,15 @@ void PokestarSave_Init(PokewoodSave *save) {
     int i;
 
     MI_CpuFill8(save, 0, sizeof(PokewoodSave));
-    for (i = 0; i < POKEWOOD_MOVIE_COUNT; i++) {
+    for (i = 0; i < POKESTAR_MOVIE_COUNT; i++) {
         save->records[i].score = POKESTAR_SCORE_NONE;
     }
     PokestarSave_UnlockMovie(save, 0);
-    PokewoodSave_SetFlag(save, POKEWOOD_FLAG_LIST_ANNOUNCED, 0);
-    PokewoodSave_SetLevelBit(save, 0, 1);
+    PokestarSave_SetFlag(save, POKESTAR_FLAG_LIST_ANNOUNCED, 0);
+    PokestarSave_SetLevelBit(save, 0, 1);
 }
 
-PokewoodSave *PokewoodSave_Get(GameData *gameData) {
+PokewoodSave *PokestarSave_Get(GameData *gameData) {
     return SaveControl_GetBlockPtr(GameData_GetSaveControl(gameData), SAVE_BLOCK_POKESTAR);
 }
 
@@ -42,25 +42,25 @@ static void getFlagPosition(int movie, int *word, int *bit) {
 
 static u32 *getFlagList(PokewoodSave *save, u32 list) {
     switch (list) {
-    case POKEWOOD_FLAG_LIST_UNLOCKED:
+    case POKESTAR_FLAG_LIST_UNLOCKED:
         return save->unlockedMovies;
-    case POKEWOOD_FLAG_LIST_FILMED:
+    case POKESTAR_FLAG_LIST_FILMED:
         return save->filmedMovies;
-    case POKEWOOD_FLAG_LIST_HIT_ENDING:
+    case POKESTAR_FLAG_LIST_HIT_ENDING:
         return save->hitEndings;
-    case POKEWOOD_FLAG_LIST_ANNOUNCED:
+    case POKESTAR_FLAG_LIST_ANNOUNCED:
         return save->announcedMovies;
-    case POKEWOOD_FLAG_LIST_STRANGE_ENDING:
+    case POKESTAR_FLAG_LIST_STRANGE_ENDING:
         return save->strangeEndings;
-    case POKEWOOD_FLAG_LIST_WATCHED:
+    case POKESTAR_FLAG_LIST_WATCHED:
         return save->watchedMovies;
-    case POKEWOOD_FLAG_LIST_FLOP_ENDING:
+    case POKESTAR_FLAG_LIST_FLOP_ENDING:
         return save->flopEndings;
     }
     return NULL;
 }
 
-BOOL PokewoodSave_CheckFlag(PokewoodSave *save, u32 list, u32 movie) {
+BOOL PokestarSave_CheckFlag(PokewoodSave *save, u32 list, u32 movie) {
     u32 *flags = getFlagList(save, list);
     int word;
     int bit;
@@ -69,7 +69,7 @@ BOOL PokewoodSave_CheckFlag(PokewoodSave *save, u32 list, u32 movie) {
     return (flags[word] >> bit) & 1;
 }
 
-void PokewoodSave_SetFlag(PokewoodSave *save, u32 list, u32 movie) {
+void PokestarSave_SetFlag(PokewoodSave *save, u32 list, u32 movie) {
     u32 *flags = getFlagList(save, list);
     int word;
     int bit;
@@ -78,23 +78,23 @@ void PokewoodSave_SetFlag(PokewoodSave *save, u32 list, u32 movie) {
     flags[word] |= 1 << bit;
 }
 
-BOOL PokewoodSave_IsMovieUnlocked(PokewoodSave *save, u32 movie) {
-    return PokewoodSave_CheckFlag(save, POKEWOOD_FLAG_LIST_UNLOCKED, movie);
+BOOL PokestarSave_IsMovieUnlocked(PokewoodSave *save, u32 movie) {
+    return PokestarSave_CheckFlag(save, POKESTAR_FLAG_LIST_UNLOCKED, movie);
 }
 
 static void PokestarSave_UnlockMovie(PokewoodSave *save, u32 movie) {
-    PokewoodSave_SetFlag(save, POKEWOOD_FLAG_LIST_UNLOCKED, movie);
+    PokestarSave_SetFlag(save, POKESTAR_FLAG_LIST_UNLOCKED, movie);
 }
 
-BOOL PokewoodSave_IsMovieFilmed(PokewoodSave *save, u32 movie) {
-    return PokewoodSave_CheckFlag(save, POKEWOOD_FLAG_LIST_FILMED, movie);
+BOOL PokestarSave_IsMovieFilmed(PokewoodSave *save, u32 movie) {
+    return PokestarSave_CheckFlag(save, POKESTAR_FLAG_LIST_FILMED, movie);
 }
 
-void PokewoodSave_SetMovieFilmed(PokewoodSave *save, u32 movie) {
-    PokewoodSave_SetFlag(save, POKEWOOD_FLAG_LIST_FILMED, movie);
+void PokestarSave_SetMovieFilmed(PokewoodSave *save, u32 movie) {
+    PokestarSave_SetFlag(save, POKESTAR_FLAG_LIST_FILMED, movie);
 }
 
-void PokewoodSave_UpdateRecord(PokewoodSave *save, u32 movie, const PokewoodRecord *record) {
+void PokestarSave_UpdateRecord(PokewoodSave *save, u32 movie, const PokestarRecord *record) {
     if (record->score >= save->records[movie].score) {
         if (!save->records[movie].hasRecord) {
             save->records[movie] = *record;
@@ -106,38 +106,38 @@ void PokewoodSave_UpdateRecord(PokewoodSave *save, u32 movie, const PokewoodReco
     }
 }
 
-void PokewoodSave_MarkRecordSeen(PokewoodSave *save, u32 movie) {
+void PokestarSave_MarkRecordSeen(PokewoodSave *save, u32 movie) {
     save->records[movie].hasRecord = TRUE;
     save->records[movie].isNewRecord = FALSE;
 }
 
-PokewoodRecord *PokewoodSave_GetRecord(PokewoodSave *save, u32 movie) {
+PokestarRecord *PokestarSave_GetRecord(PokewoodSave *save, u32 movie) {
     return &save->records[movie];
 }
 
-u8 PokewoodSave_IsSlotWatched(PokewoodSave *save, u32 slot) {
+u8 PokestarSave_IsSlotWatched(PokewoodSave *save, u32 slot) {
     return save->slotWatched[slot];
 }
 
-void PokewoodSave_SetSlotWatched(PokewoodSave *save, u32 slot, u8 value) {
+void PokestarSave_SetSlotWatched(PokewoodSave *save, u32 slot, u8 value) {
     save->slotWatched[slot] = value;
 }
 
-s16 PokewoodSave_GetLevelPoints(PokewoodSave *save) {
+s16 PokestarSave_GetLevelPoints(PokewoodSave *save) {
     if (save->levelPoints > POKESTAR_LEVEL_POINTS_MAX || save->levelPoints < 0) {
         save->levelPoints = 0;
     }
     return save->levelPoints;
 }
 
-void PokewoodSave_AddLevelPoints(PokewoodSave *save, int amount) {
+void PokestarSave_AddLevelPoints(PokewoodSave *save, int amount) {
     save->levelPoints += (s16)amount;
     if (save->levelPoints > POKESTAR_LEVEL_POINTS_MAX) {
         save->levelPoints = POKESTAR_LEVEL_POINTS_MAX;
     }
 }
 
-int PokewoodSave_GetLevelOfPoints(int value) {
+int PokestarSave_GetLevelOfPoints(int value) {
     if (value >= 0 && value < 20) {
         return 0;
     }
@@ -156,20 +156,20 @@ int PokewoodSave_GetLevelOfPoints(int value) {
     return 0;
 }
 
-BOOL PokewoodSave_GetLevelBit(PokewoodSave *save, u32 bit) {
+BOOL PokestarSave_GetLevelBit(PokewoodSave *save, u32 bit) {
     return (save->levelBits >> bit) & 1;
 }
 
-void PokewoodSave_SetLevelBit(PokewoodSave *save, u32 bit, u32 value) {
+void PokestarSave_SetLevelBit(PokewoodSave *save, u32 bit, u32 value) {
     save->levelBits &= 0xffff ^ (1 << bit);
     save->levelBits |= value << bit;
 }
 
-u8 PokewoodSave_GetLastSeries(PokewoodSave *save, u32 index) {
+u8 PokestarSave_GetLastSeries(PokewoodSave *save, u32 index) {
     return save->lastSeries[index];
 }
 
-void PokewoodSave_PushLastSeries(PokewoodSave *save, u32 slot, u32 series, u8 *slotSeries) {
+void PokestarSave_PushLastSeries(PokewoodSave *save, u32 slot, u32 series, u8 *slotSeries) {
     int i;
     int j;
     int count;
@@ -192,12 +192,12 @@ void PokewoodSave_PushLastSeries(PokewoodSave *save, u32 slot, u32 series, u8 *s
     }
 }
 
-u32 PokewoodSave_CountFlags(PokewoodSave *save, u32 list) {
+u32 PokestarSave_CountFlags(PokewoodSave *save, u32 list) {
     int i;
     u32 count = 0;
 
-    for (i = 0; i < POKEWOOD_MOVIE_COUNT; i++) {
-        if (PokewoodSave_CheckFlag(save, list, i)) {
+    for (i = 0; i < POKESTAR_MOVIE_COUNT; i++) {
+        if (PokestarSave_CheckFlag(save, list, i)) {
             count++;
         }
     }

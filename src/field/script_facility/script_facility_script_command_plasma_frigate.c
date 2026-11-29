@@ -179,15 +179,15 @@ static void PlasmaFrigate_CheckPassword(PlasmaFrigatePassword *wk, NameEntryPara
         *wk->result = FALSE;
         return;
     }
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLASMA_FRIGATE, wk->heapId);
-    password = GFL_MsgDataLoadStrbufNew(msgData, PlasmaFrigate_GetPasswordIndex(wk->playerInfo));
-    if (GFL_StrBufCmpIgnoreAccents(nameEntry->name, password) == TRUE) {
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLASMA_FRIGATE, wk->heapId);
+    password = GFL_MessageDataLoadStringBufferNew(msgData, PlasmaFrigate_GetPasswordIndex(wk->playerInfo));
+    if (GFL_StringBufCmpIgnoreAccents(nameEntry->name, password) == TRUE) {
         *wk->result = TRUE;
     } else {
         *wk->result = FALSE;
     }
-    GFL_StrBufFree(password);
-    GFL_MsgDataFree(msgData);
+    GFL_StringBufFree(password);
+    GFL_MessageDataFree(msgData);
 }
 
 static u8 PlasmaFrigate_GetPasswordIndex(PlayerInfo *playerInfo) {

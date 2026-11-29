@@ -39,7 +39,7 @@ static const FieldEffectScriptEntry FIELD_EFFECT_SCRIPT_ENTRIES[31] = {
 FieldFlashG3D *FieldFlashG3D_Create(HeapID heapId) {
     FieldFlashG3D *flash = GFL_HeapAllocate(heapId, sizeof(FieldFlashG3D), TRUE, "fld_wipe_3dobj.c", 36);
 
-    flash->resource = GFL_G3DSysReadArcSysResource(ARCID_FIELD_WIPE_3DOBJ, 0);
+    flash->resource = GFL_G3DSystemReadArcSystemResource(ARCID_FIELD_WIPE_3DOBJ, 0);
     flash->actor = GFL_G3DActorCreate(GFL_G3DMdlCreate(flash->resource, 0, NULL), NULL, 0);
     return flash;
 }
@@ -47,7 +47,7 @@ FieldFlashG3D *FieldFlashG3D_Create(HeapID heapId) {
 void FieldFlashG3D_Free(FieldFlashG3D *flash) {
     GFL_G3DMdlFree(GFL_G3DActorGetMdl(flash->actor));
     GFL_G3DActorFree(flash->actor);
-    GFL_G3DResFree(flash->resource);
+    GFL_G3DResourceFree(flash->resource);
     GFL_HeapFree(flash);
 }
 
@@ -59,7 +59,7 @@ void FieldFlashG3D_Draw(FieldFlashG3D *flash, fx32 scale, u32 alpha) {
     fx32 height;
 
     if (scale != 0) {
-        GFL_G3DSysMtxGetViewLookAt(&lookAt);
+        GFL_G3DSystemMtxGetViewLookAt(&lookAt);
         transform.translation = lookAt.position;
         VEC_Subtract(&lookAt.target, &lookAt.position, &dir);
         VEC_Normalize(&dir, &dir);
@@ -74,7 +74,7 @@ void FieldFlashG3D_Draw(FieldFlashG3D *flash, fx32 scale, u32 alpha) {
         NNS_G3dMdlSetMdlCullMode(mdl, 0, GX_CULL_BACK);
         NNS_G3dMdlSetMdlAlpha(mdl, 0, alpha);
         NNS_G3dMdlSetMdlPolygonMode(mdl, 0, GX_POLYGONMODE_MODULATE);
-        GFL_G3DSysDrawObj(flash->actor, &transform);
+        GFL_G3DSystemDrawObj(flash->actor, &transform);
     }
 }
 

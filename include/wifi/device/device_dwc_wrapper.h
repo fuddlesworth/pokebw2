@@ -33,7 +33,7 @@ enum {
 // Starts the connection with the player's user data and friend list, returning DWCRAP_INIT_*
 int DWCRap_Init(DWCUserData *userData, DWCFriendData *friendList);
 // Sets the functions that machines' data goes to: the one called on the parent, and the one on the children
-void DWCRap_SetRecvFuncs(GFLNetRecvFunc parentFunction, GFLNetRecvFunc childFunction);
+void DWCRap_SetRecvFuncs(GFLNetRecvFunction parentFunction, GFLNetRecvFunction childFunction);
 // Sets the function asked whether to take a machine in
 void DWCRap_SetRequestFunc(DWCRapRequestFunc func);
 // Starts matching with whoever has the same key, as numEntry machines; useQuery also adds the "key = 'value'"

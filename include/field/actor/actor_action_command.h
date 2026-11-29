@@ -19,7 +19,7 @@
 // and the walks on the spot as long (swan's ACMD_WALK*_TABLE and ACMD_TURN*_TABLE); the jumps go 1 and 2 tiles. Our
 // names
 enum {
-    ACMD_FACE = 0x00,
+    ACTION_COMMAND_FACE = 0x00,
     ACTION_COMMAND_WALK_32F = 0x04,
     ACTION_COMMAND_WALK_16F = 0x08,
     ACTION_COMMAND_WALK_8F = 0x0c,

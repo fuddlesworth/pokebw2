@@ -73,7 +73,7 @@ struct GtsNegotiationDisplay {
     u32 mainChars;
     u32 barChars;
     TouchBar *touchBar;
-    CellActorUnit *clUnit;
+    CellActorUnit *cellUnit;
     TCB *vblankTask;
     u32 res[GTS_NEGOTIATION_RESOURCE_COUNT];
     CellActor *arrows[GTS_NEGOTIATION_ARROW_COUNT];
@@ -131,18 +131,18 @@ static void GtsNegotiationDisplay_CreateSearchActors(GtsNegotiationDisplay *disp
 static void GtsNegotiationDisplay_FreeSearchActors(GtsNegotiationDisplay *disp);
 static void GtsNegotiationDisplay_UpdateTopScroll(GtsNegotiationDisplay *disp);
 
-static const ClActSysSetup sGtsNegotiationDisplayCellActorSetup = { 0, 0,   0,   512, 4,   124, 4, 124,
-                                                                    0, 100, 100, 100, 100, 16,  16 };
+static const CellActorSystemSetup sGtsNegotiationDisplayCellActorSetup = { 0, 0,   0,   512, 4,   124, 4, 124,
+                                                                           0, 100, 100, 100, 100, 16,  16 };
 
 // The sub screen's OBJ extended palettes are in bank I (the SDK's GX_VRAM_SUB_OBJEXTPLTT_0_I)
-static BGSysVRAMConfig sGtsNegotiationDisplayVRAMConfig = {
+static BGSystemVRAMConfig sGtsNegotiationDisplayVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_I,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
 };
 
-static BGSysLCDConfig sGtsNegotiationDisplayLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
-                                                          GX_BG0_AS_2D };
+static BGSystemLCDConfig sGtsNegotiationDisplayLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                             GX_BG0_AS_2D };
 
 GtsNegotiationDisplay *GtsNegotiationDisplay_Create(HeapID heapId, GameData *gameData) {
     GtsNegotiationDisplay *disp = GFL_HeapAllocate(heapId, sizeof(GtsNegotiationDisplay), TRUE, "gtsnego_disp.c", 258);
@@ -150,16 +150,16 @@ GtsNegotiationDisplay *GtsNegotiationDisplay_Create(HeapID heapId, GameData *gam
     disp->heapId = heapId;
     disp->gameData = gameData;
     GFL_OvlLoad(OVERLAY_APP_UI);
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
-    GFL_BGSysSetDisplayLayout(1);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
+    GFL_BGSystemSetDisplayLayout(1);
     GXS_DispOn();
     GX_DispOn();
-    GFL_BGSysCreate(disp->heapId);
-    ClActSys_Create(&sGtsNegotiationDisplayCellActorSetup, &sGtsNegotiationDisplayVRAMConfig, disp->heapId);
-    disp->clUnit = ClActUnit_Create(64, 0, disp->heapId);
-    GFL_BGSysSetVRAMBanks(&sGtsNegotiationDisplayVRAMConfig);
-    GFL_BGSysSetLCDConfig(&sGtsNegotiationDisplayLCDConfig);
+    GFL_BGSystemCreate(disp->heapId);
+    CellActorSystem_Create(&sGtsNegotiationDisplayCellActorSetup, &sGtsNegotiationDisplayVRAMConfig, disp->heapId);
+    disp->cellUnit = CellActorUnit_Create(64, 0, disp->heapId);
+    GFL_BGSystemSetVRAMBanks(&sGtsNegotiationDisplayVRAMConfig);
+    GFL_BGSystemSetLCDConfig(&sGtsNegotiationDisplayLCDConfig);
     GtsNegotiationDisplay_CreateBGs(disp);
     GtsNegotiationDisplay_LoadGraphics(disp);
     disp->vblankTask = GFL_VBlankTCBAdd(GtsNegotiationDisplay_VBlank, disp, 0);
@@ -167,18 +167,18 @@ GtsNegotiationDisplay *GtsNegotiationDisplay_Create(HeapID heapId, GameData *gam
     disp->bgPalette = GFL_HeapAllocate(disp->heapId, 0x200, FALSE, "gtsnego_disp.c", 281);
     GtsNegotiationDisplay_CreateCursor(disp);
     GtsNegotiationDisplay_CreateTouchBar(disp, 0);
-    GFL_BGSysSetEnabledBGsB(GX_PLANEMASK_ALL);
-    GFL_BGSysSetEnabledBGsA(GX_PLANEMASK_ALL);
+    GFL_BGSystemSetEnabledBGsB(GX_PLANEMASK_ALL);
+    GFL_BGSystemSetEnabledBGsA(GX_PLANEMASK_ALL);
     return disp;
 }
 
 void GtsNegotiationDisplay_Main(GtsNegotiationDisplay *disp) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
     if (disp->blinkMain != NULL) {
-        BlinkPalAnm_Main(disp->blinkMain);
+        BlinkPaletteAnim_Main(disp->blinkMain);
     }
     if (disp->blinkSub != NULL) {
-        BlinkPalAnm_Main(disp->blinkSub);
+        BlinkPaletteAnim_Main(disp->blinkSub);
     }
     GtsNegotiationDisplay_UpdateTopScroll(disp);
 }
@@ -186,49 +186,49 @@ void GtsNegotiationDisplay_Main(GtsNegotiationDisplay *disp) {
 void GtsNegotiationDisplay_Free(GtsNegotiationDisplay *disp) {
     int i;
 
-    ClActor_Delete(disp->cursor);
+    CellActor_Delete(disp->cursor);
     GtsNegotiationDisplay_FreeTouchBar(disp);
     GtsNegotiationDisplay_FreeListFooter(disp);
     GtsNegotiationDisplay_FreeListScreen(disp);
     GFL_HeapFree(disp->objPalette);
     GFL_HeapFree(disp->bgPalette);
     GtsNegotiationDisplay_FreeArrows(disp);
-    ClActSys_FreePltt(disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_SUB]);
-    ClActSys_FreePltt(disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_MAIN]);
-    ClActSys_FreeChars(disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_SUB]);
-    ClActSys_FreeChars(disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_MAIN]);
-    ClActSys_FreeCellAnims(disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_SUB]);
-    ClActSys_FreeCellAnims(disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_MAIN]);
-    ClActSys_FreePltt(disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_FOOTER]);
-    ClActSys_FreeChars(disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_FOOTER]);
-    ClActSys_FreeCellAnims(disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_FOOTER]);
-    ClActSys_FreePltt(disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_AVATAR]);
+    CellActorSystem_FreePltt(disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_SUB]);
+    CellActorSystem_FreePltt(disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_MAIN]);
+    CellActorSystem_FreeChars(disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_SUB]);
+    CellActorSystem_FreeChars(disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_MAIN]);
+    CellActorSystem_FreeCellAnims(disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_SUB]);
+    CellActorSystem_FreeCellAnims(disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_MAIN]);
+    CellActorSystem_FreePltt(disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_FOOTER]);
+    CellActorSystem_FreeChars(disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_FOOTER]);
+    CellActorSystem_FreeCellAnims(disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_FOOTER]);
+    CellActorSystem_FreePltt(disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_AVATAR]);
     for (i = 0; i < GTS_NEGOTIATION_AVATAR_COUNT; i++) {
-        ClActSys_FreeChars(disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_AVATAR + i]);
-        ClActSys_FreeCellAnims(disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_AVATAR + i]);
+        CellActorSystem_FreeChars(disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_AVATAR + i]);
+        CellActorSystem_FreeCellAnims(disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_AVATAR + i]);
     }
     GFL_TCBRemove(disp->vblankTask);
-    ClActUnit_Delete(disp->clUnit);
-    ClActSys_Delete();
-    BlinkPalAnm_Free(disp->blinkMain);
-    BlinkPalAnm_Free(disp->blinkSub);
-    GFL_BGSysFreeCharMemory(7, CHAR_POS(disp->barChars), CHAR_SIZE(disp->barChars));
-    GFL_BGSysFreeCharMemory(4, CHAR_POS(disp->subChars), CHAR_SIZE(disp->subChars));
-    GFL_BGSysFreeCharMemory(0, CHAR_POS(disp->mainChars), CHAR_SIZE(disp->mainChars));
-    GFL_BGSysFreeFilledChar(1, 1, 0);
-    GFL_BGSysFreeFilledChar(5, 1, 0);
-    GFL_BGSysFreeFilledChar(6, 1, 0);
-    GFL_BGSysSetBGEnabled(5, FALSE);
+    CellActorUnit_Delete(disp->cellUnit);
+    CellActorSystem_Delete();
+    BlinkPaletteAnim_Free(disp->blinkMain);
+    BlinkPaletteAnim_Free(disp->blinkSub);
+    GFL_BGSystemFreeCharMemory(7, CHAR_POSITION(disp->barChars), CHAR_SIZE(disp->barChars));
+    GFL_BGSystemFreeCharMemory(4, CHAR_POSITION(disp->subChars), CHAR_SIZE(disp->subChars));
+    GFL_BGSystemFreeCharMemory(0, CHAR_POSITION(disp->mainChars), CHAR_SIZE(disp->mainChars));
+    GFL_BGSystemFreeFilledChar(1, 1, 0);
+    GFL_BGSystemFreeFilledChar(5, 1, 0);
+    GFL_BGSystemFreeFilledChar(6, 1, 0);
+    GFL_BGSystemSetBGEnabled(5, FALSE);
     for (i = 0; i <= 7; i++) {
-        GFL_BGSysReleaseBG(i);
+        GFL_BGSystemReleaseBG(i);
     }
-    GFL_BGSysFree();
+    GFL_BGSystemFree();
     GFL_HeapFree(disp);
     GFL_OvlUnload(OVERLAY_APP_UI);
 }
 
 CellActorUnit *GtsNegotiationDisplay_GetCellActorUnit(GtsNegotiationDisplay *disp) {
-    return disp->clUnit;
+    return disp->cellUnit;
 }
 
 static void GtsNegotiationDisplay_CreateBGs(GtsNegotiationDisplay *disp) {
@@ -248,10 +248,10 @@ static void GtsNegotiationDisplay_CreateBGs(GtsNegotiationDisplay *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(0, &setup, BGMODE_TEXT);
-        GFL_BGSysClearBG(0);
-        GFL_BGSysLoadScr(0);
-        GFL_BGSysSetBGEnabled(0, TRUE);
+        GFL_BGSystemCreateBG(0, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearBG(0);
+        GFL_BGSystemLoadScript(0);
+        GFL_BGSystemSetBGEnabled(0, TRUE);
     }
     {
         BGSetup setup = {
@@ -269,11 +269,11 @@ static void GtsNegotiationDisplay_CreateBGs(GtsNegotiationDisplay *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(1, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(1, TRUE);
-        GFL_BGSysFillChar(1, 0, 1, 0);
-        GFL_BGSysFillScrArea(1, 0, 0, 0, 32, 32, 17);
-        GFL_BGSysLoadScr(1);
+        GFL_BGSystemCreateBG(1, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(1, TRUE);
+        GFL_BGSystemFillChar(1, 0, 1, 0);
+        GFL_BGSystemFillScriptArea(1, 0, 0, 0, 32, 32, 17);
+        GFL_BGSystemLoadScript(1);
     }
     {
         BGSetup setup = {
@@ -291,10 +291,10 @@ static void GtsNegotiationDisplay_CreateBGs(GtsNegotiationDisplay *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(2, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(2, TRUE);
-        GFL_BGSysFillScrArea(2, 0, 0, 0, 32, 32, 17);
-        GFL_BGSysLoadScr(2);
+        GFL_BGSystemCreateBG(2, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(2, TRUE);
+        GFL_BGSystemFillScriptArea(2, 0, 0, 0, 32, 32, 17);
+        GFL_BGSystemLoadScript(2);
     }
     {
         BGSetup setup = {
@@ -312,10 +312,10 @@ static void GtsNegotiationDisplay_CreateBGs(GtsNegotiationDisplay *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(3, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(3, TRUE);
-        GFL_BGSysFillScrArea(3, 0, 0, 0, 32, 32, 17);
-        GFL_BGSysLoadScr(3);
+        GFL_BGSystemCreateBG(3, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(3, TRUE);
+        GFL_BGSystemFillScriptArea(3, 0, 0, 0, 32, 32, 17);
+        GFL_BGSystemLoadScript(3);
     }
     {
         BGSetup setup = {
@@ -333,9 +333,9 @@ static void GtsNegotiationDisplay_CreateBGs(GtsNegotiationDisplay *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(4, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(4, TRUE);
-        GFL_BGSysLoadScr(4);
+        GFL_BGSystemCreateBG(4, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(4, TRUE);
+        GFL_BGSystemLoadScript(4);
     }
     {
         BGSetup setup = {
@@ -353,11 +353,11 @@ static void GtsNegotiationDisplay_CreateBGs(GtsNegotiationDisplay *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(5, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(5, TRUE);
-        GFL_BGSysFillChar(5, 0, 1, 0);
-        GFL_BGSysFillScrArea(5, 0, 0, 0, 32, 32, 17);
-        GFL_BGSysLoadScr(5);
+        GFL_BGSystemCreateBG(5, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(5, TRUE);
+        GFL_BGSystemFillChar(5, 0, 1, 0);
+        GFL_BGSystemFillScriptArea(5, 0, 0, 0, 32, 32, 17);
+        GFL_BGSystemLoadScript(5);
     }
     {
         BGSetup setup = {
@@ -375,11 +375,11 @@ static void GtsNegotiationDisplay_CreateBGs(GtsNegotiationDisplay *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(6, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(6, TRUE);
-        GFL_BGSysFillChar(6, 0, 1, 0);
-        GFL_BGSysFillScrArea(6, 0, 0, 0, 32, 32, 17);
-        GFL_BGSysLoadScr(6);
+        GFL_BGSystemCreateBG(6, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(6, TRUE);
+        GFL_BGSystemFillChar(6, 0, 1, 0);
+        GFL_BGSystemFillScriptArea(6, 0, 0, 0, 32, 32, 17);
+        GFL_BGSystemLoadScript(6);
     }
     {
         BGSetup setup = {
@@ -397,9 +397,9 @@ static void GtsNegotiationDisplay_CreateBGs(GtsNegotiationDisplay *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(7, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(7, TRUE);
-        GFL_BGSysLoadScr(7);
+        GFL_BGSystemCreateBG(7, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(7, TRUE);
+        GFL_BGSystemLoadScript(7);
     }
 }
 
@@ -527,53 +527,56 @@ void GtsNegotiationDisplay_SetDim(GtsNegotiationDisplay *disp, BOOL dim, u32 typ
 static void GtsNegotiationDisplay_VBlank(TCB *tcb, void *work) {
     GtsNegotiationDisplay *disp = work;
 
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
     if (disp->scrollPending) {
-        GFL_BGSysMoveBG(4, BG_MOVE_SET_Y, disp->listScroll + 72);
-        GFL_BGSysMoveBG(6, BG_MOVE_SET_Y, disp->listScroll + 72);
+        GFL_BGSystemMoveBG(4, BG_MOVE_SET_Y, disp->listScroll + 72);
+        GFL_BGSystemMoveBG(6, BG_MOVE_SET_Y, disp->listScroll + 72);
         disp->scrollPending = FALSE;
     }
 }
 
 static void GtsNegotiationDisplay_LoadGraphics(GtsNegotiationDisplay *disp) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
     int i = 0;
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 3, PALTYPE_SUB_BG, 0, 0xc0, disp->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, PALTYPE_SUB_BG, 0, 0x40, disp->heapId);
-    disp->barChars = GFL_BGSysLoadArcNCGRDynamic(arc, 6, 7, 0, FALSE, disp->heapId);
-    GFL_G2DIOLoadNSCRSync(arc, 17, 7, 0, CHAR_POS(disp->barChars), 0, FALSE, disp->heapId);
-    disp->subChars = GFL_BGSysLoadArcNCGRDynamic(arc, 8, 4, 0, FALSE, disp->heapId);
-    GFL_G2DIOLoadNSCRSync(arc, 18, 4, 0, CHAR_POS(disp->subChars), 0, FALSE, disp->heapId);
+    disp->barChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 6, 7, 0, FALSE, disp->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 17, 7, 0, CHAR_POSITION(disp->barChars), 0, FALSE, disp->heapId);
+    disp->subChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 8, 4, 0, FALSE, disp->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 18, 4, 0, CHAR_POSITION(disp->subChars), 0, FALSE, disp->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, PALTYPE_MAIN_BG, 0, 0, disp->heapId);
-    disp->mainChars = GFL_BGSysLoadArcNCGRDynamic(arc, 6, 0, 0, FALSE, disp->heapId);
-    GFL_G2DIOLoadNSCRSync(arc, 12, 0, 0, CHAR_POS(disp->mainChars), 0, FALSE, disp->heapId);
-    disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_FOOTER] = ClActSys_LoadChars(arc, 5, FALSE, CLACT_VRAM_SUB, disp->heapId);
+    disp->mainChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 6, 0, 0, FALSE, disp->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 12, 0, 0, CHAR_POSITION(disp->mainChars), 0, FALSE, disp->heapId);
+    disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_FOOTER] =
+        CellActorSystem_LoadChars(arc, 5, FALSE, CELL_ACTOR_VRAM_SUB, disp->heapId);
     disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_FOOTER] =
-        ClActSys_LoadPlttRange(arc, 0, CLACT_VRAM_SUB, 0x140, 0, 1, disp->heapId);
-    disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_FOOTER] = ClActSys_LoadCellAnims(arc, 10, 22, disp->heapId);
-    disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_SUB] = ClActSys_LoadChars(arc, 7, FALSE, CLACT_VRAM_SUB, disp->heapId);
+        CellActorSystem_LoadPlttRange(arc, 0, CELL_ACTOR_VRAM_SUB, 0x140, 0, 1, disp->heapId);
+    disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_FOOTER] = CellActorSystem_LoadCellAnims(arc, 10, 22, disp->heapId);
+    disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_SUB] =
+        CellActorSystem_LoadChars(arc, 7, FALSE, CELL_ACTOR_VRAM_SUB, disp->heapId);
     disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_SUB] =
-        ClActSys_LoadPlttRange(arc, 2, CLACT_VRAM_SUB, 0x100, 0, 8, disp->heapId);
-    disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_SUB] = ClActSys_LoadCellAnims(arc, 11, 23, disp->heapId);
-    disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_MAIN] = ClActSys_LoadChars(arc, 7, FALSE, CLACT_VRAM_MAIN, disp->heapId);
+        CellActorSystem_LoadPlttRange(arc, 2, CELL_ACTOR_VRAM_SUB, 0x100, 0, 8, disp->heapId);
+    disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_SUB] = CellActorSystem_LoadCellAnims(arc, 11, 23, disp->heapId);
+    disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_MAIN] =
+        CellActorSystem_LoadChars(arc, 7, FALSE, CELL_ACTOR_VRAM_MAIN, disp->heapId);
     disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_MAIN] =
-        ClActSys_LoadPlttRange(arc, 2, CLACT_VRAM_MAIN, 0, 0, 8, disp->heapId);
-    disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_MAIN] = ClActSys_LoadCellAnims(arc, 11, 23, disp->heapId);
-    disp->blinkMain = BlinkPalAnm_Create(0, 16, 0, disp->heapId);
-    BlinkPalAnm_SetPalBufferArcTool(disp->blinkMain, arc, 1, 0, 16);
-    disp->blinkSub = BlinkPalAnm_Create(0, 16, 7, disp->heapId);
-    BlinkPalAnm_SetPalBufferArcTool(disp->blinkSub, arc, 1, 0, 16);
+        CellActorSystem_LoadPlttRange(arc, 2, CELL_ACTOR_VRAM_MAIN, 0, 0, 8, disp->heapId);
+    disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_MAIN] = CellActorSystem_LoadCellAnims(arc, 11, 23, disp->heapId);
+    disp->blinkMain = BlinkPaletteAnim_Create(0, 16, 0, disp->heapId);
+    BlinkPaletteAnim_SetPaletteBufferArcTool(disp->blinkMain, arc, 1, 0, 16);
+    disp->blinkSub = BlinkPaletteAnim_Create(0, 16, 7, disp->heapId);
+    BlinkPaletteAnim_SetPaletteBufferArcTool(disp->blinkSub, arc, 1, 0, 16);
     GFL_ArcToolFree(arc);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_WIFI_UNIONCHAR, disp->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_WIFI_UNIONCHAR, disp->heapId);
     for (; i < GTS_NEGOTIATION_AVATAR_COUNT; i++) {
         disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_AVATAR + i] =
-            ClActSys_LoadChars(arc, 1 + i, FALSE, CLACT_VRAM_SUB, disp->heapId);
+            CellActorSystem_LoadChars(arc, 1 + i, FALSE, CELL_ACTOR_VRAM_SUB, disp->heapId);
         disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_AVATAR + i] =
-            ClActSys_LoadCellAnims(arc, 17 + i * 2, 18 + i * 2, disp->heapId);
+            CellActorSystem_LoadCellAnims(arc, 17 + i * 2, 18 + i * 2, disp->heapId);
     }
     disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_AVATAR] =
-        ClActSys_LoadPlttRange(arc, 0, CLACT_VRAM_SUB, 0, 0, 8, disp->heapId);
+        CellActorSystem_LoadPlttRange(arc, 0, CELL_ACTOR_VRAM_SUB, 0, 0, 8, disp->heapId);
     GFL_ArcToolFree(arc);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2,
                        GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ, 15, 9);
@@ -586,9 +589,9 @@ void GtsNegotiationDisplay_ShowSearchMenu(GtsNegotiationDisplay *disp) {
     ArcTool *arc;
 
     GtsNegotiationDisplay_Dummy(disp, FALSE);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
-    GFL_G2DIOLoadNSCRSync(arc, 19, 4, 0, CHAR_POS(disp->subChars), 0, FALSE, disp->heapId);
-    GFL_G2DIOLoadNSCRSync(arc, 20, 4, 0, CHAR_POS(disp->subChars), 0xc0, FALSE, disp->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 19, 4, 0, CHAR_POSITION(disp->subChars), 0, FALSE, disp->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 20, 4, 0, CHAR_POSITION(disp->subChars), 0xc0, FALSE, disp->heapId);
     GFL_ArcToolFree(arc);
     GtsNegotiationDisplay_AddArrow(disp, 96, 56, FALSE);
     GtsNegotiationDisplay_AddArrow(disp, 240, 56, TRUE);
@@ -599,13 +602,13 @@ void GtsNegotiationDisplay_ShowSearchMenu(GtsNegotiationDisplay *disp) {
 }
 
 void GtsNegotiationDisplay_HideSearchMenu(GtsNegotiationDisplay *disp) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
 
     GtsNegotiationDisplay_FreeArrows(disp);
-    GFL_BGSysFillScrArea(6, 0, 0, 0, 32, 32, 17);
-    GFL_BGSysQueueScrLoad(6);
-    GFL_G2DIOLoadNSCRSync(arc, 18, 4, 0, CHAR_POS(disp->subChars), 0, FALSE, disp->heapId);
-    GFL_BGSysQueueScrLoad(4);
+    GFL_BGSystemFillScriptArea(6, 0, 0, 0, 32, 32, 17);
+    GFL_BGSystemQueueScriptLoad(6);
+    GFL_G2DIOLoadNSCRSync(arc, 18, 4, 0, CHAR_POSITION(disp->subChars), 0, FALSE, disp->heapId);
+    GFL_BGSystemQueueScriptLoad(4);
     GFL_ArcToolFree(arc);
 }
 
@@ -619,10 +622,10 @@ void GtsNegotiationDisplay_CreateTouchBar(GtsNegotiationDisplay *disp, u32 objPa
     MI_CpuFill8(&setup, 0, sizeof(TouchBarSetup));
     setup.items = items;
     setup.count = NELEMS(items);
-    setup.unit = disp->clUnit;
+    setup.unit = disp->cellUnit;
     setup.bg = 7;
     setup.bgPalette = 15;
-    setup.vramType = CLACT_VRAM_BOTH;
+    setup.vramType = CELL_ACTOR_VRAM_BOTH;
     setup.noBg = FALSE;
     setup.objPalette = objPalette;
     disp->touchBar = TouchBar_Create(&setup, disp->heapId);
@@ -640,19 +643,19 @@ void GtsNegotiationDisplay_FreeTouchBar(GtsNegotiationDisplay *disp) {
 }
 
 static void GtsNegotiationDisplay_CreateCursor(GtsNegotiationDisplay *disp) {
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     setup.x = 0;
     setup.y = 0;
     setup.sequence = 0;
     setup.priority = 0;
     setup.bgPriority = 2;
-    disp->cursor = ClActor_Create(disp->clUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_SUB],
-                                  disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_SUB],
-                                  disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_SUB], &setup, 1, disp->heapId);
-    ClActor_SetAutoAnim(disp->cursor, TRUE);
-    ClActor_SetVisible(disp->cursor, FALSE);
-    ClActor_SetObjMode(disp->cursor, GX_OAM_MODE_XLU);
+    disp->cursor = CellActor_Create(disp->cellUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_SUB],
+                                    disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_SUB],
+                                    disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_SUB], &setup, 1, disp->heapId);
+    CellActor_SetAutoAnim(disp->cursor, TRUE);
+    CellActor_SetVisible(disp->cursor, FALSE);
+    CellActor_SetObjMode(disp->cursor, GX_OAM_MODE_XLU);
 }
 
 static GtsNegotiationCursorPosition sGtsNegotiationDisplayCursors[] = {
@@ -669,16 +672,16 @@ static GtsNegotiationCursorPosition sGtsNegotiationDisplayCursors[] = {
 };
 
 void GtsNegotiationDisplay_SetCursor(GtsNegotiationDisplay *disp, AppTaskMenuWin *button, int cursor) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
     switch (cursor) {
     case GTS_NEGOTIATION_CURSOR_NONE:
-        ClActor_SetVisible(disp->cursor, FALSE);
+        CellActor_SetVisible(disp->cursor, FALSE);
         return;
     case GTS_NEGOTIATION_CURSOR_SEARCH:
-        ClActor_SetVisible(disp->cursor, FALSE);
+        CellActor_SetVisible(disp->cursor, FALSE);
         if (button != NULL) {
-            AppTaskMenuWin_SetActive(button, TRUE);
+            AppTaskMenuWindow_SetActive(button, TRUE);
         }
         return;
     case GTS_NEGOTIATION_CURSOR_LEVEL:
@@ -688,22 +691,22 @@ void GtsNegotiationDisplay_SetCursor(GtsNegotiationDisplay *disp, AppTaskMenuWin
     case GTS_NEGOTIATION_CURSOR_FRIEND_2:
     case GTS_NEGOTIATION_CURSOR_FRIEND_3:
         if (button != NULL) {
-            AppTaskMenuWin_SetActive(button, FALSE);
+            AppTaskMenuWindow_SetActive(button, FALSE);
         }
         break;
     }
     pos.x = sGtsNegotiationDisplayCursors[cursor].x;
     pos.y = sGtsNegotiationDisplayCursors[cursor].y;
-    ClActor_SetSurfacePos(disp->cursor, &pos, 1);
-    ClActor_SetSequence(disp->cursor, sGtsNegotiationDisplayCursors[cursor].anim);
-    ClActor_SetVisible(disp->cursor, TRUE);
+    CellActor_SetSurfacePosition(disp->cursor, &pos, 1);
+    CellActor_SetSequence(disp->cursor, sGtsNegotiationDisplayCursors[cursor].anim);
+    CellActor_SetVisible(disp->cursor, TRUE);
 }
 
 BOOL GtsNegotiationDisplay_PressCursor(GtsNegotiationDisplay *disp, int cursor) {
     if (disp->cursor == NULL) {
         return FALSE;
     }
-    ClActor_SetSequence(disp->cursor, sGtsNegotiationDisplayCursors[cursor].pressAnim);
+    CellActor_SetSequence(disp->cursor, sGtsNegotiationDisplayCursors[cursor].pressAnim);
     return TRUE;
 }
 
@@ -711,8 +714,8 @@ BOOL GtsNegotiationDisplay_IsCursorPressDone(GtsNegotiationDisplay *disp) {
     if (disp->cursor == NULL) {
         return FALSE;
     }
-    if (ClActor_GetSequence(disp->cursor) >= 29) {
-        if (!ClActor_IsAnimActive(disp->cursor)) {
+    if (CellActor_GetSequence(disp->cursor) >= 29) {
+        if (!CellActor_IsAnimActive(disp->cursor)) {
             return TRUE;
         }
         return FALSE;
@@ -726,18 +729,18 @@ static void GtsNegotiationDisplay_AddArrow(GtsNegotiationDisplay *disp, int x, i
 
     for (i = 0; i < GTS_NEGOTIATION_ARROW_COUNT; i++) {
         if (disp->arrows[i] == NULL) {
-            ClActorSetup setup;
+            CellActorSetup setup;
 
             setup.x = x;
             setup.y = y;
             setup.sequence = right ? 2 : 0;
             setup.priority = 0;
             setup.bgPriority = 1;
-            disp->arrows[i] = ClActor_Create(disp->clUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_SUB],
-                                             disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_SUB],
-                                             disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_SUB], &setup, 1, disp->heapId);
-            ClActor_SetAutoAnim(disp->arrows[i], TRUE);
-            ClActor_SetVisible(disp->arrows[i], TRUE);
+            disp->arrows[i] = CellActor_Create(disp->cellUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_SUB],
+                                               disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_SUB],
+                                               disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_SUB], &setup, 1, disp->heapId);
+            CellActor_SetAutoAnim(disp->arrows[i], TRUE);
+            CellActor_SetVisible(disp->arrows[i], TRUE);
             return;
         }
     }
@@ -748,7 +751,7 @@ void GtsNegotiationDisplay_FreeArrows(GtsNegotiationDisplay *disp) {
 
     for (i = 0; i < GTS_NEGOTIATION_ARROW_COUNT; i++) {
         if (disp->arrows[i] != NULL) {
-            ClActor_Delete(disp->arrows[i]);
+            CellActor_Delete(disp->arrows[i]);
             disp->arrows[i] = NULL;
         }
     }
@@ -756,14 +759,14 @@ void GtsNegotiationDisplay_FreeArrows(GtsNegotiationDisplay *disp) {
 
 // Plays an arrow's animation of a press: the one after its own
 void GtsNegotiationDisplay_PressArrow(GtsNegotiationDisplay *disp, int arrow) {
-    int sequence = ClActor_GetSequence(disp->arrows[arrow]);
+    int sequence = CellActor_GetSequence(disp->arrows[arrow]);
     int pressed = 1;
 
     if (sequence >= 2) {
         pressed = 3;
     }
-    ClActor_SetSequence(disp->arrows[arrow], pressed);
-    ClActor_SetAutoAnim(disp->arrows[arrow], TRUE);
+    CellActor_SetSequence(disp->arrows[arrow], pressed);
+    CellActor_SetAutoAnim(disp->arrows[arrow], TRUE);
 }
 
 void GtsNegotiationDisplay_ShowFriendList(GtsNegotiationDisplay *disp, BOOL scrollable) {
@@ -772,11 +775,11 @@ void GtsNegotiationDisplay_ShowFriendList(GtsNegotiationDisplay *disp, BOOL scro
     GtsNegotiationDisplay_FreeTouchBar(disp);
     GtsNegotiationDisplay_CreateTouchBar(disp, 8);
     GtsNegotiationDisplay_Dummy(disp, TRUE);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
     disp->listScreenFile = GFL_G2DIOReadNSCRArc(arc, 21, FALSE, &disp->listScreen, disp->heapId);
     GFL_G2DIOLoadArcNCLR(arc, 0, PALTYPE_SUB_OBJ, 0, 0x140, 0x20, disp->heapId);
     GFL_ArcToolFree(arc);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_WIFI_UNIONCHAR, disp->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_WIFI_UNIONCHAR, disp->heapId);
     GFL_G2DIOLoadArcNCLR(arc, 0, PALTYPE_SUB_OBJ, 0, 0, 0x100, disp->heapId);
     GFL_ArcToolFree(arc);
     GtsNegotiationDisplay_CreateListFooter(disp);
@@ -794,14 +797,14 @@ void GtsNegotiationDisplay_FreeListScreen(GtsNegotiationDisplay *disp) {
 // Draws a row of the list of people on BG 4
 static void GtsNegotiationDisplay_DrawListRow(GtsNegotiationDisplay *disp, int row) {
     u16 *tiles = (u16 *)disp->listScreen->rawData;
-    u16 base = CHAR_POS(disp->subChars);
+    u16 base = CHAR_POSITION(disp->subChars);
     int i = 0;
     int x;
     int y;
 
     for (y = 0; y < GTS_NEGOTIATION_LIST_ROW_HEIGHT; y++) {
         for (x = 0; x < 32; x++) {
-            GFL_BGSysSetScrTile(4, x, y + row * GTS_NEGOTIATION_LIST_ROW_HEIGHT, base + tiles[i]);
+            GFL_BGSystemSetScriptTile(4, x, y + row * GTS_NEGOTIATION_LIST_ROW_HEIGHT, base + tiles[i]);
             i++;
         }
     }
@@ -810,13 +813,13 @@ static void GtsNegotiationDisplay_DrawListRow(GtsNegotiationDisplay *disp, int r
 // Clears a row of the list, with the tile at the row's top right corner
 static void GtsNegotiationDisplay_ClearListRow(GtsNegotiationDisplay *disp, int row) {
     u16 *tiles = (u16 *)disp->listScreen->rawData;
-    u16 base = CHAR_POS(disp->subChars);
+    u16 base = CHAR_POSITION(disp->subChars);
     int x;
     int y;
 
     for (y = 0; y < GTS_NEGOTIATION_LIST_ROW_HEIGHT; y++) {
         for (x = 0; x < 32; x++) {
-            GFL_BGSysSetScrTile(4, x, y + row * GTS_NEGOTIATION_LIST_ROW_HEIGHT, tiles[31] + base);
+            GFL_BGSystemSetScriptTile(4, x, y + row * GTS_NEGOTIATION_LIST_ROW_HEIGHT, tiles[31] + base);
         }
     }
 }
@@ -832,16 +835,16 @@ void GtsNegotiationDisplay_DrawListRows(GtsNegotiationDisplay *disp, GameData *g
             GtsNegotiationDisplay_ClearListRow(disp, i);
         }
     }
-    GFL_BGSysQueueScrLoad(4);
+    GFL_BGSystemQueueScriptLoad(4);
 }
 
 void GtsNegotiationDisplay_LeaveFriendList(GtsNegotiationDisplay *disp) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
     int i;
 
     for (i = 0; i < GTS_NEGOTIATION_LIST_ROWS; i++) {
         if (disp->friendIcons[i] != NULL) {
-            ClActor_Delete(disp->friendIcons[i]);
+            CellActor_Delete(disp->friendIcons[i]);
             disp->friendIcons[i] = NULL;
         }
     }
@@ -852,15 +855,15 @@ void GtsNegotiationDisplay_LeaveFriendList(GtsNegotiationDisplay *disp) {
 }
 
 void GtsNegotiationDisplay_HideFriendList(GtsNegotiationDisplay *disp) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
 
     GtsNegotiationDisplay_FreeListScreen(disp);
     GtsNegotiationDisplay_FreeListActors(disp);
-    GFL_BGSysFillScrArea(6, 0, 0, 0, 32, 32, 17);
-    GFL_BGSysQueueScrLoad(6);
+    GFL_BGSystemFillScriptArea(6, 0, 0, 0, 32, 32, 17);
+    GFL_BGSystemQueueScriptLoad(6);
     GFL_G2DIOLoadArcNCLR(arc, 2, PALTYPE_SUB_OBJ, 0, 0x100, 0x100, disp->heapId);
-    GFL_G2DIOLoadNSCRSync(arc, 18, 4, 0, CHAR_POS(disp->subChars), 0, FALSE, disp->heapId);
-    GFL_BGSysQueueScrLoad(4);
+    GFL_G2DIOLoadNSCRSync(arc, 18, 4, 0, CHAR_POSITION(disp->subChars), 0, FALSE, disp->heapId);
+    GFL_BGSystemQueueScriptLoad(4);
     GFL_ArcToolFree(arc);
 }
 
@@ -903,30 +906,30 @@ void GtsNegotiationDisplay_SetScrollCursor(GtsNegotiationDisplay *disp, GtsNegot
 }
 
 static void GtsNegotiationDisplay_CreateListFooter(GtsNegotiationDisplay *disp) {
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     setup.x = 128;
     setup.y = 200;
     setup.sequence = 0;
     setup.priority = 1;
     setup.bgPriority = 1;
-    disp->listFooter = ClActor_Create(disp->clUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_FOOTER],
-                                      disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_FOOTER],
-                                      disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_FOOTER], &setup, 1, disp->heapId);
-    ClActor_SetAutoAnim(disp->listFooter, TRUE);
-    ClActor_SetVisible(disp->listFooter, TRUE);
+    disp->listFooter = CellActor_Create(disp->cellUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_FOOTER],
+                                        disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_FOOTER],
+                                        disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_FOOTER], &setup, 1, disp->heapId);
+    CellActor_SetAutoAnim(disp->listFooter, TRUE);
+    CellActor_SetVisible(disp->listFooter, TRUE);
 }
 
 void GtsNegotiationDisplay_FreeListFooter(GtsNegotiationDisplay *disp) {
     if (disp->listFooter != NULL) {
-        ClActor_Delete(disp->listFooter);
+        CellActor_Delete(disp->listFooter);
     }
     disp->listFooter = NULL;
 }
 
 // The list's actors, without the knob when the list does not scroll
 static void GtsNegotiationDisplay_CreateListActors(GtsNegotiationDisplay *disp, BOOL scrollable) {
-    ClActorSetup setup;
+    CellActorSetup setup;
     u16 xs[] = { 250, 250, 128 };
     u16 ys[] = { 96, 96, 16 };
     u16 sequences[] = { 4, 10, 9 };
@@ -942,11 +945,11 @@ static void GtsNegotiationDisplay_CreateListActors(GtsNegotiationDisplay *disp, 
         setup.sequence = sequences[i];
         setup.priority = i;
         setup.bgPriority = bgPriorities[i];
-        disp->listActors[i] = ClActor_Create(disp->clUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_SUB],
-                                             disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_SUB],
-                                             disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_SUB], &setup, 1, disp->heapId);
-        ClActor_SetAutoAnim(disp->listActors[i], TRUE);
-        ClActor_SetVisible(disp->listActors[i], TRUE);
+        disp->listActors[i] = CellActor_Create(disp->cellUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_SUB],
+                                               disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_SUB],
+                                               disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_SUB], &setup, 1, disp->heapId);
+        CellActor_SetAutoAnim(disp->listActors[i], TRUE);
+        CellActor_SetVisible(disp->listActors[i], TRUE);
     }
 }
 
@@ -955,7 +958,7 @@ void GtsNegotiationDisplay_FreeListActors(GtsNegotiationDisplay *disp) {
 
     for (i = 0; i < GTS_NEGOTIATION_LIST_ACTOR_COUNT; i++) {
         if (disp->listActors[i] != NULL) {
-            ClActor_Delete(disp->listActors[i]);
+            CellActor_Delete(disp->listActors[i]);
             disp->listActors[i] = NULL;
         }
     }
@@ -963,8 +966,8 @@ void GtsNegotiationDisplay_FreeListActors(GtsNegotiationDisplay *disp) {
 
 void GtsNegotiationDisplay_SetKnobAnimating(GtsNegotiationDisplay *disp, BOOL animating) {
     if (disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB] != NULL) {
-        ClActor_RestartAnim(disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB]);
-        ClActor_SetAutoAnim(disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB], animating);
+        CellActor_RestartAnim(disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB]);
+        CellActor_SetAutoAnim(disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB], animating);
     }
 }
 
@@ -1026,18 +1029,18 @@ void GtsNegotiationDisplay_MoveFriendIcons(GtsNegotiationDisplay *disp, BOOL up)
 }
 
 void GtsNegotiationDisplay_ResetList(GtsNegotiationDisplay *disp) {
-    GFL_BGSysMoveBG(4, BG_MOVE_SET_Y, 0);
-    GFL_BGSysMoveBG(6, BG_MOVE_SET_Y, 0);
-    GFL_BGSysFillScrArea(1, 0, 0, 0, 32, 32, 17);
-    GFL_BGSysLoadScr(1);
+    GFL_BGSystemMoveBG(4, BG_MOVE_SET_Y, 0);
+    GFL_BGSystemMoveBG(6, BG_MOVE_SET_Y, 0);
+    GFL_BGSystemFillScriptArea(1, 0, 0, 0, 32, 32, 17);
+    GFL_BGSystemLoadScript(1);
 }
 
 // Creates the icon of a row of the list, hidden, with a trainer's look
 void GtsNegotiationDisplay_CreateFriendIcon(GtsNegotiationDisplay *disp, int row, int avatar) {
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     if (disp->friendIcons[row] != NULL) {
-        ClActor_Delete(disp->friendIcons[row]);
+        CellActor_Delete(disp->friendIcons[row]);
     }
     setup.x = 0;
     setup.y = 0;
@@ -1045,21 +1048,21 @@ void GtsNegotiationDisplay_CreateFriendIcon(GtsNegotiationDisplay *disp, int row
     setup.priority = 10;
     setup.bgPriority = 2;
     disp->friendIcons[row] =
-        ClActor_Create(disp->clUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_AVATAR + avatar],
-                       disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_AVATAR],
-                       disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_AVATAR + avatar], &setup, 1, disp->heapId);
-    ClActor_SetAutoAnim(disp->friendIcons[row], TRUE);
-    ClActor_SetVisible(disp->friendIcons[row], FALSE);
+        CellActor_Create(disp->cellUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_AVATAR + avatar],
+                         disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_AVATAR],
+                         disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_AVATAR + avatar], &setup, 1, disp->heapId);
+    CellActor_SetAutoAnim(disp->friendIcons[row], TRUE);
+    CellActor_SetVisible(disp->friendIcons[row], FALSE);
 }
 
 void GtsNegotiationDisplay_ShowFriendIcon(GtsNegotiationDisplay *disp, int row, int x, int y) {
     if (row < GTS_NEGOTIATION_LIST_ROWS) {
-        ClActorPos pos;
+        CellActorPosition pos;
 
         pos.x = x;
         pos.y = y;
-        ClActor_SetSurfacePos(disp->friendIcons[row], &pos, 1);
-        ClActor_SetVisible(disp->friendIcons[row], TRUE);
+        CellActor_SetSurfacePosition(disp->friendIcons[row], &pos, 1);
+        CellActor_SetVisible(disp->friendIcons[row], TRUE);
     }
 }
 
@@ -1073,11 +1076,11 @@ void GtsNegotiationDisplay_SetFriendIcon(GtsNegotiationDisplay *disp, PlayerInfo
 
 void GtsNegotiationDisplay_MoveFriendIcon(GtsNegotiationDisplay *disp, int row, int y) {
     if (disp->friendIcons[row] != NULL) {
-        ClActorPos pos;
+        CellActorPosition pos;
 
-        ClActor_GetSurfacePos(disp->friendIcons[row], &pos, 1);
+        CellActor_GetSurfacePosition(disp->friendIcons[row], &pos, 1);
         pos.y += y;
-        ClActor_SetSurfacePos(disp->friendIcons[row], &pos, 1);
+        CellActor_SetSurfacePosition(disp->friendIcons[row], &pos, 1);
     }
 }
 
@@ -1086,7 +1089,7 @@ void GtsNegotiationDisplay_ShiftFriendIconsUp(GtsNegotiationDisplay *disp, Playe
         int i;
 
         if (disp->friendIcons[0] != NULL) {
-            ClActor_Delete(disp->friendIcons[0]);
+            CellActor_Delete(disp->friendIcons[0]);
         }
         for (i = 0; i < GTS_NEGOTIATION_LIST_ROWS - 1; i++) {
             disp->friendIcons[i] = disp->friendIcons[i + 1];
@@ -1101,7 +1104,7 @@ void GtsNegotiationDisplay_ShiftFriendIconsDown(GtsNegotiationDisplay *disp, Pla
         int i;
 
         if (disp->friendIcons[GTS_NEGOTIATION_LIST_ROWS - 1] != NULL) {
-            ClActor_Delete(disp->friendIcons[GTS_NEGOTIATION_LIST_ROWS - 1]);
+            CellActor_Delete(disp->friendIcons[GTS_NEGOTIATION_LIST_ROWS - 1]);
         }
         for (i = GTS_NEGOTIATION_LIST_ROWS - 1; i > 0; i--) {
             disp->friendIcons[i] = disp->friendIcons[i - 1];
@@ -1153,11 +1156,11 @@ static int GtsNegotiationDisplay_GetKnobPosition(GtsNegotiationDisplay *disp, in
 
 void GtsNegotiationDisplay_SetKnob(GtsNegotiationDisplay *disp, int pos, int count) {
     if (disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB] != NULL) {
-        ClActorPos knob;
+        CellActorPosition knob;
 
-        ClActor_GetSurfacePos(disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB], &knob, 1);
+        CellActor_GetSurfacePosition(disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB], &knob, 1);
         knob.y = GtsNegotiationDisplay_GetKnobY(disp, pos, count) + GTS_NEGOTIATION_KNOB_TOP;
-        ClActor_SetSurfacePos(disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB], &knob, 1);
+        CellActor_SetSurfacePosition(disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB], &knob, 1);
     }
 }
 
@@ -1165,11 +1168,11 @@ int GtsNegotiationDisplay_DragKnob(GtsNegotiationDisplay *disp, int y, int count
     int pos = 0;
 
     if (disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB] != NULL) {
-        ClActorPos knob;
+        CellActorPosition knob;
 
-        ClActor_GetSurfacePos(disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB], &knob, 1);
+        CellActor_GetSurfacePosition(disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB], &knob, 1);
         knob.y = y;
-        ClActor_SetSurfacePos(disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB], &knob, 1);
+        CellActor_SetSurfacePosition(disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB], &knob, 1);
         pos = GtsNegotiationDisplay_GetKnobPosition(disp, y, count);
     }
     return pos;
@@ -1178,83 +1181,83 @@ int GtsNegotiationDisplay_DragKnob(GtsNegotiationDisplay *disp, int y, int count
 // The search's trainer cycles through the looks, a sequence each
 static void GtsNegotiationDisplay_OnSearchAnimEnd(u32 param, fx32 frame) {
     GtsNegotiationDisplay *disp = (GtsNegotiationDisplay *)param;
-    u16 sequence = ClActor_GetSequence(disp->searchActors[1]) + 1;
+    u16 sequence = CellActor_GetSequence(disp->searchActors[1]) + 1;
 
     if (sequence > 26) {
         sequence = 11;
     }
-    ClActor_SetSequence(disp->searchActors[1], sequence);
+    CellActor_SetSequence(disp->searchActors[1], sequence);
 }
 
 static void GtsNegotiationDisplay_CreateSearchActors(GtsNegotiationDisplay *disp) {
-    ClActorSetup setup;
-    ClActorCallback callback;
+    CellActorSetup setup;
+    CellActorCallback callback;
 
     setup.x = 128;
     setup.y = 52;
     setup.sequence = 27;
     setup.priority = 2;
     setup.bgPriority = 1;
-    disp->searchActors[0] = ClActor_Create(disp->clUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_MAIN],
-                                           disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_MAIN],
-                                           disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_MAIN], &setup, 0, disp->heapId);
-    ClActor_SetAutoAnim(disp->searchActors[0], TRUE);
-    ClActor_SetVisible(disp->searchActors[0], TRUE);
+    disp->searchActors[0] = CellActor_Create(disp->cellUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_MAIN],
+                                             disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_MAIN],
+                                             disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_MAIN], &setup, 0, disp->heapId);
+    CellActor_SetAutoAnim(disp->searchActors[0], TRUE);
+    CellActor_SetVisible(disp->searchActors[0], TRUE);
     setup.sequence = 11;
     setup.priority = 1;
-    disp->searchActors[1] = ClActor_Create(disp->clUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_MAIN],
-                                           disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_MAIN],
-                                           disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_MAIN], &setup, 0, disp->heapId);
-    ClActor_SetAutoAnim(disp->searchActors[1], TRUE);
-    ClActor_SetVisible(disp->searchActors[1], TRUE);
-    callback.type = CLACT_CALLBACK_LAST_FRAME;
+    disp->searchActors[1] = CellActor_Create(disp->cellUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_MAIN],
+                                             disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_MAIN],
+                                             disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_MAIN], &setup, 0, disp->heapId);
+    CellActor_SetAutoAnim(disp->searchActors[1], TRUE);
+    CellActor_SetVisible(disp->searchActors[1], TRUE);
+    callback.type = CELL_ACTOR_CALLBACK_LAST_FRAME;
     callback.param = (u32)disp;
     callback.func = GtsNegotiationDisplay_OnSearchAnimEnd;
-    ClActor_SetAnimCallback(disp->searchActors[1], &callback);
-    GFL_BGSysSetEnabledBGsA(GX_PLANEMASK_ALL);
+    CellActor_SetAnimCallback(disp->searchActors[1], &callback);
+    GFL_BGSystemSetEnabledBGsA(GX_PLANEMASK_ALL);
 }
 
 static void GtsNegotiationDisplay_FreeSearchActors(GtsNegotiationDisplay *disp) {
-    ClActor_SetVisible(disp->searchActors[0], FALSE);
-    ClActor_Delete(disp->searchActors[0]);
-    ClActor_SetVisible(disp->searchActors[1], FALSE);
-    ClActor_Delete(disp->searchActors[1]);
+    CellActor_SetVisible(disp->searchActors[0], FALSE);
+    CellActor_Delete(disp->searchActors[0]);
+    CellActor_SetVisible(disp->searchActors[1], FALSE);
+    CellActor_Delete(disp->searchActors[1]);
 }
 
 // Stops the search's trainer on the partner's look
 void GtsNegotiationDisplay_ShowPartner(GtsNegotiationDisplay *disp, int avatar) {
     int sequences[GTS_NEGOTIATION_AVATAR_COUNT] = { 0, 6, 8, 12, 14, 3, 4, 10, 11, 1, 13, 5, 7, 9, 15, 2 };
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
 
-    GFL_G2DIOLoadNSCRSync(arc, 15, 0, 0, CHAR_POS(disp->mainChars), 0, FALSE, disp->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 15, 0, 0, CHAR_POSITION(disp->mainChars), 0, FALSE, disp->heapId);
     GFL_ArcToolFree(arc);
-    ClActor_SetAutoAnim(disp->searchActors[1], FALSE);
-    ClActor_SetSequence(disp->searchActors[1], sequences[avatar] + 11);
-    ClActor_SetAnimFrame(disp->searchActors[1], 4);
-    ClActor_SetSequence(disp->searchActors[0], 28);
-    GFL_BGSysQueueScrLoad(0);
+    CellActor_SetAutoAnim(disp->searchActors[1], FALSE);
+    CellActor_SetSequence(disp->searchActors[1], sequences[avatar] + 11);
+    CellActor_SetAnimFrame(disp->searchActors[1], 4);
+    CellActor_SetSequence(disp->searchActors[0], 28);
+    GFL_BGSystemQueueScriptLoad(0);
     disp->topScroll = 0;
     disp->topScrolling = FALSE;
 }
 
 void GtsNegotiationDisplay_ShowSearching(GtsNegotiationDisplay *disp) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
 
-    GFL_G2DIOLoadNSCRSync(arc, 14, 2, 0, CHAR_POS(disp->mainChars), 0, FALSE, disp->heapId);
-    GFL_G2DIOLoadNSCRSync(arc, 13, 0, 0, CHAR_POS(disp->mainChars), 0, FALSE, disp->heapId);
-    GFL_G2DIOLoadNSCRSync(arc, 16, 3, 0, CHAR_POS(disp->mainChars), 0, FALSE, disp->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 14, 2, 0, CHAR_POSITION(disp->mainChars), 0, FALSE, disp->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 13, 0, 0, CHAR_POSITION(disp->mainChars), 0, FALSE, disp->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 16, 3, 0, CHAR_POSITION(disp->mainChars), 0, FALSE, disp->heapId);
     GFL_ArcToolFree(arc);
     GtsNegotiationDisplay_CreateSearchActors(disp);
-    GFL_BGSysQueueScrLoad(2);
-    GFL_BGSysQueueScrLoad(0);
-    GFL_BGSysQueueScrLoad(3);
+    GFL_BGSystemQueueScriptLoad(2);
+    GFL_BGSystemQueueScriptLoad(0);
+    GFL_BGSystemQueueScriptLoad(3);
     disp->topScroll = 0;
     disp->topScrolling = TRUE;
 }
 
 static void GtsNegotiationDisplay_UpdateTopScroll(GtsNegotiationDisplay *disp) {
     if (disp->topScrolling) {
-        GFL_BGSysMoveBG(2, BG_MOVE_SET_Y, disp->topScroll);
+        GFL_BGSystemMoveBG(2, BG_MOVE_SET_Y, disp->topScroll);
         disp->topScroll++;
     }
 }
@@ -1265,8 +1268,8 @@ void GtsNegotiationDisplay_Reset(GtsNegotiationDisplay *disp) {
 
     for (i = 0; i < GTS_NEGOTIATION_LIST_ROWS; i++) {
         if (disp->friendIcons[i] != NULL) {
-            ClActor_SetVisible(disp->friendIcons[i], FALSE);
-            ClActor_Delete(disp->friendIcons[i]);
+            CellActor_SetVisible(disp->friendIcons[i], FALSE);
+            CellActor_Delete(disp->friendIcons[i]);
             disp->friendIcons[i] = NULL;
         }
     }
@@ -1275,16 +1278,16 @@ void GtsNegotiationDisplay_Reset(GtsNegotiationDisplay *disp) {
     GtsNegotiationDisplay_FreeSearchActors(disp);
     GtsNegotiationDisplay_FreeListActors(disp);
     GtsNegotiationDisplay_FreeArrows(disp);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
-    GFL_G2DIOLoadNSCRSync(arc, 12, 0, 0, CHAR_POS(disp->mainChars), 0, FALSE, disp->heapId);
-    GFL_G2DIOLoadNSCRSync(arc, 18, 4, 0, CHAR_POS(disp->subChars), 0, FALSE, disp->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 12, 0, 0, CHAR_POSITION(disp->mainChars), 0, FALSE, disp->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 18, 4, 0, CHAR_POSITION(disp->subChars), 0, FALSE, disp->heapId);
     GFL_G2DIOLoadArcNCLR(arc, 2, PALTYPE_SUB_OBJ, 0, 0x100, 0x100, disp->heapId);
     GFL_ArcToolFree(arc);
     GtsNegotiationDisplay_FreeTouchBar(disp);
     GtsNegotiationDisplay_CreateTouchBar(disp, 0);
-    GFL_BGSysSetBGEnabled(2, FALSE);
-    GFL_BGSysQueueScrLoad(0);
-    GFL_BGSysSetBGEnabled(3, FALSE);
+    GFL_BGSystemSetBGEnabled(2, FALSE);
+    GFL_BGSystemQueueScriptLoad(0);
+    GFL_BGSystemSetBGEnabled(3, FALSE);
     disp->topScroll = 0;
     disp->topScrolling = FALSE;
 }

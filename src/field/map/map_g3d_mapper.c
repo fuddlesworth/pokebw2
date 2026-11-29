@@ -163,7 +163,7 @@ void FieldG3DMapper_CallAllLoaderUpdate(FieldG3DMapper *mapper) {
 }
 
 void FieldG3D_RenderFieldMap(FieldG3DMapper *mapper, G3DCamera *camera, u32 pass) {
-    VecFx32 savedPos;
+    VecFx32 savedPosition;
     VecFx32 pos;
     u32 index;
     int i;
@@ -174,13 +174,13 @@ void FieldG3D_RenderFieldMap(FieldG3DMapper *mapper, G3DCamera *camera, u32 pass
     }
     for (i = 0; i < mapper->chunkCapacity; i++) {
         if (FieldG3DMapper_CheckChunkDraw(mapper, i, pass, &index)) {
-            FieldChunk_GetWorldPosition(mapper->chunkHandles[index].chunk, &savedPos);
-            pos.x = savedPos.x + mapper->chunkBasePosition.x;
-            pos.y = savedPos.y + mapper->chunkBasePosition.y;
-            pos.z = savedPos.z + mapper->chunkBasePosition.z;
+            FieldChunk_GetWorldPosition(mapper->chunkHandles[index].chunk, &savedPosition);
+            pos.x = savedPosition.x + mapper->chunkBasePosition.x;
+            pos.y = savedPosition.y + mapper->chunkBasePosition.y;
+            pos.z = savedPosition.z + mapper->chunkBasePosition.z;
             FieldChunk_SetWorldPosition(mapper->chunkHandles[index].chunk, &pos);
             drawn = FieldChunk_Draw(mapper->chunkHandles[index].chunk, camera);
-            FieldChunk_SetWorldPosition(mapper->chunkHandles[index].chunk, &savedPos);
+            FieldChunk_SetWorldPosition(mapper->chunkHandles[index].chunk, &savedPosition);
             if (drawn && mapper->nowDrawnCount < mapper->chunkCapacity) {
                 mapper->nowDrawnCount++;
             }
@@ -292,11 +292,11 @@ void FieldG3DMapper_LoadMapTextures(FieldG3DMapper *mapper, const FieldG3DMapper
     case TRUE: {
         const FieldG3DMapperTextureFile *textures = &config->textures;
 
-        mapper->mapTextures = GFL_G3DSysReadArcSysResource(textures->arcId, textures->fileId);
+        mapper->mapTextures = GFL_G3DSystemReadArcSystemResource(textures->arcId, textures->fileId);
         if (colorPostFx != NULL) {
             FieldColorPostFX_Apply(colorPostFx, mapper->mapTextures);
         }
-        GFL_G3DResUploadAndReleaseTexData(mapper->mapTextures);
+        GFL_G3DResourceUploadAndReleaseTexData(mapper->mapTextures);
         break;
     }
     case FALSE:
@@ -307,8 +307,8 @@ void FieldG3DMapper_LoadMapTextures(FieldG3DMapper *mapper, const FieldG3DMapper
 
 void FieldG3DMapper_FreeMapTextures(FieldG3DMapper *mapper) {
     if (mapper->mapTextures != NULL) {
-        GFL_G3DResFreeTexData(mapper->mapTextures);
-        GFL_G3DResFree(mapper->mapTextures);
+        GFL_G3DResourceFreeTexData(mapper->mapTextures);
+        GFL_G3DResourceFree(mapper->mapTextures);
         mapper->mapTextures = NULL;
     }
 }
@@ -785,19 +785,19 @@ ResortMapCreateWork *FieldG3DMapper_GetJoinAvenueMap(FieldG3DMapper *mapper) {
 }
 
 FieldTerrainAnimator *FieldG3DMapper_CreateTerrainAnimator(u16 chunkCapacity, G3DResource *mapTextures,
-                                                           const FieldTerrainAnimInfo *anmInfo, u32 heapId) {
+                                                           const FieldTerrainAnimInfo *animInfo, u32 heapId) {
     GND_ANIM_WORK.chunkCapacity = chunkCapacity;
-    if (anmInfo->srtAnimeId == FIELD_TERRAIN_ANIM_NONE) {
+    if (animInfo->srtAnimeId == FIELD_TERRAIN_ANIM_NONE) {
         GND_ANIM_WORK.hasSRT = FALSE;
     } else {
         GND_ANIM_WORK.hasSRT = TRUE;
-        GND_ANIM_WORK.idSRT = anmInfo->srtAnimeId;
+        GND_ANIM_WORK.idSRT = animInfo->srtAnimeId;
     }
-    if (anmInfo->patAnimeId == FIELD_TERRAIN_ANIM_NONE) {
+    if (animInfo->patAnimeId == FIELD_TERRAIN_ANIM_NONE) {
         GND_ANIM_WORK.hasPat = FALSE;
     } else {
         GND_ANIM_WORK.hasPat = TRUE;
-        GND_ANIM_WORK.idPat = anmInfo->patAnimeId;
+        GND_ANIM_WORK.idPat = animInfo->patAnimeId;
     }
     return FieldTerrainAnimator_Create(&GND_ANIM_WORK, mapTextures, heapId);
 }

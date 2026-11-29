@@ -5,7 +5,7 @@ writes it from the ROM once, and pack builds the archive from it, which the buil
     pwt_trainer_data.py dump extract/b2_us/files res/trainers/facilities/pwt_trainers.json
     pwt_trainer_data.py pack res/trainers/facilities/pwt_trainers.json ARCHIVE
 
-The archive's one file is a WorldTournamentTrainer (field/wbt.h) for each Trainer, which WbtTrainers_Load reads: the tournaments
+The archive's one file is a WorldTournamentTrainer (field/wbt.h) for each Trainer, which WorldTournamentTrainers_Load reads: the tournaments
 the Trainer enters, the type the Type Expert Tournament picks them for, their trainer class and the music of their
 battle, by constants, and the values that wbt_makematch.c passes to the Trainer's entrant.
 
@@ -43,7 +43,7 @@ def trainer_bytes(entry: dict, where: str) -> bytes:
 def dump(files: Path, output: Path):
     (data,) = read_narc((files / "a/2/4/7").read_bytes())
     if len(data) % TRAINER.size:
-        raise ValueError("the Trainers aren't whole WbtTrainers")
+        raise ValueError("the Trainers aren't whole WorldTournamentTrainers")
     trainers = [trainer_json(TRAINER.unpack_from(data, offset)) for offset in range(0, len(data), TRAINER.size)]
     write(output, {"$schema": "pwt_trainers.schema.json", "trainers": trainers})
     print(f"wrote {len(trainers)} Trainers to {output}")

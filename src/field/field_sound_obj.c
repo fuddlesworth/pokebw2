@@ -30,7 +30,8 @@ static void FieldSoundEmitter_ApplyCurveRotation(FieldSoundEmitter *emitter);
 FieldSoundEmitter *FieldSoundEmitter_CreateAndSet(Field *field, SRTMatrix *matrix,
                                                   InteractiveSound3DSoundUnitIndex unit, fx32 range, s32 volume) {
     HeapID heapId = Field_GetHeapID(field);
-    ISS3DSoundSys *soundSystem = ISS_Get3DSoundSys(GameSystem_GetISS(Field_GetGameSystem(field)));
+    ISS3DSoundSys *soundSystem =
+        InteractiveSound_Get3DSoundSystem(GameSystem_GetInteractiveSound(Field_GetGameSystem(field)));
     FieldSoundEmitter *emitter = GFL_HeapAllocate(heapId, sizeof(FieldSoundEmitter), FALSE, "sound_obj.c", 60);
 
     emitter->heapId = heapId;
@@ -39,8 +40,8 @@ FieldSoundEmitter *FieldSoundEmitter_CreateAndSet(Field *field, SRTMatrix *matri
     emitter->unit = unit;
     emitter->curve = NULL;
     emitter->matrix = matrix;
-    if (!ISS3DSoundSys_IsUnitEnabled(soundSystem, unit)) {
-        ISS3DSoundSys_EnableUnit(soundSystem, unit, range, volume);
+    if (!InteractiveSound3DSoundSystem_IsUnitEnabled(soundSystem, unit)) {
+        InteractiveSound3DSoundSystem_EnableUnit(soundSystem, unit, range, volume);
     }
     return emitter;
 }
@@ -103,7 +104,7 @@ static void FieldSoundEmitter_ApplyCurveLocation(FieldSoundEmitter *emitter) {
     if (emitter->curve != NULL && GFL_G3DCurveGetNowTranslation(emitter->curve, &pos) == TRUE) {
         VEC_Set(&emitter->matrix->translation, pos.x, pos.y, pos.z);
         if (emitter->soundSystem != NULL) {
-            ISS3DSoundSys_SetUnitLocation(emitter->soundSystem, emitter->unit, &pos);
+            InteractiveSound3DSoundSystem_SetUnitLocation(emitter->soundSystem, emitter->unit, &pos);
         }
     }
 }

@@ -3069,7 +3069,7 @@
    ]
   },
   "368": {
-   "handler": "Scrcmd_Funfest_HasPassPower",
+   "handler": "ScriptCommand_Funfest_HasPassPower",
    "overlay": 33,
    "args": [
     "var"
@@ -3077,7 +3077,7 @@
    "area": "HighLink"
   },
   "370": {
-   "handler": "Scrcmd_Funfest_IsFestMissionAvailable",
+   "handler": "ScriptCommand_Funfest_IsFunfestMissionAvailable",
    "overlay": 33,
    "args": [
     "var"
@@ -3476,7 +3476,7 @@
    ]
   },
   "462": {
-   "handler": "Scrcmd_UnityTower_UnityTowerGetTrainerClass",
+   "handler": "ScriptCommand_UnityTower_UnityTowerGetTrainerClass",
    "overlay": 12,
    "args": [
     "u16",
@@ -3484,7 +3484,7 @@
    ]
   },
   "463": {
-   "handler": "Scrcmd_UnityTower_UnityTowerGetStateParam",
+   "handler": "ScriptCommand_UnityTower_UnityTowerGetStateParam",
    "overlay": 12,
    "args": [
     "any",
@@ -3492,7 +3492,7 @@
    ]
   },
   "464": {
-   "handler": "Scrcmd_UnityTower_UnityTowerCallFloorSelect",
+   "handler": "ScriptCommand_UnityTower_UnityTowerCallFloorSelect",
    "overlay": 12,
    "args": [
     "any",
@@ -3594,7 +3594,7 @@
    ]
   },
   "475": {
-   "handler": "Scrcmd_PdwPostman_MysteryGifts",
+   "handler": "ScriptCommand_PdwPostman_MysteryGifts",
    "overlay": 33,
    "args": [
     "any",
@@ -3862,7 +3862,7 @@
    ]
   },
   "509": {
-   "handler": "Scrcmd_Survey_SurveyStart",
+   "handler": "ScriptCommand_Survey_SurveyStart",
    "overlay": 27,
    "args": [
     "any",
@@ -3873,20 +3873,20 @@
    "area": "TrainerGameInfo"
   },
   "510": {
-   "handler": "Scrcmd_Survey_SurveyClear",
+   "handler": "ScriptCommand_Survey_SurveyClear",
    "overlay": 27,
    "args": [],
    "area": "TrainerGameInfo"
   },
   "511": {
-   "handler": "Scrcmd_Survey_SurveyGetCurrentQuestionID",
+   "handler": "ScriptCommand_Survey_SurveyGetCurrentQuestionID",
    "overlay": 27,
    "args": [
     "var"
    ]
   },
   "512": {
-   "handler": "Scrcmd_Survey_SurveyGetCurrentAnswerIDs",
+   "handler": "ScriptCommand_Survey_SurveyGetCurrentAnswerIDs",
    "overlay": 27,
    "args": [
     "var",
@@ -3895,7 +3895,7 @@
    ]
   },
   "513": {
-   "handler": "Scrcmd_Survey_SurveyGetPopularOptionMsgID",
+   "handler": "ScriptCommand_Survey_SurveyGetPopularOptionMessageID",
    "overlay": 27,
    "args": [
     "any",
@@ -3903,7 +3903,7 @@
    ]
   },
   "514": {
-   "handler": "Scrcmd_Survey_SurveyGetQuestionState",
+   "handler": "ScriptCommand_Survey_SurveyGetQuestionState",
    "overlay": 27,
    "args": [
     "any",
@@ -3912,7 +3912,7 @@
    "area": "TrainerCard"
   },
   "515": {
-   "handler": "Scrcmd_Survey_SurveyGetCurrentRemaining",
+   "handler": "ScriptCommand_Survey_SurveyGetCurrentRemaining",
    "overlay": 27,
    "args": [
     "var"
@@ -3920,7 +3920,7 @@
    "area": "TrainerCard"
   },
   "516": {
-   "handler": "Scrcmd_Survey_SurveyGetTime",
+   "handler": "ScriptCommand_Survey_SurveyGetTime",
    "overlay": 27,
    "args": [
     "var"
@@ -3957,7 +3957,7 @@
    "area": "TrainerGameInfo"
   },
   "521": {
-   "handler": "Scrcmd_Survey_SurveyWriteOwnAnswer",
+   "handler": "ScriptCommand_Survey_SurveyWriteOwnAnswer",
    "overlay": 27,
    "args": [
     "any",
@@ -3965,12 +3965,12 @@
    ]
   },
   "522": {
-   "handler": "Scrcmd_Survey_SurveyShowRankMessage",
+   "handler": "ScriptCommand_Survey_SurveyShowRankMessage",
    "overlay": 27,
    "args": []
   },
   "523": {
-   "handler": "Scrcmd_Survey_SurveyGetRank",
+   "handler": "ScriptCommand_Survey_SurveyGetRank",
    "overlay": 27,
    "args": [
     "var"
@@ -3978,7 +3978,7 @@
    "area": "TrainerGameInfo"
   },
   "524": {
-   "handler": "Scrcmd_Survey_SurveyRaiseRank",
+   "handler": "ScriptCommand_Survey_SurveyRaiseRank",
    "overlay": 27,
    "args": [],
    "area": "TrainerGameInfo"
@@ -4666,7 +4666,7 @@
    ]
   },
   "628": {
-   "handler": "Scrcmd_Funfest_FunfestMissionStart",
+   "handler": "ScriptCommand_Funfest_FunfestMissionStart",
    "overlay": 33,
    "args": []
   },
@@ -4680,7 +4680,7 @@
    ]
   },
   "630": {
-   "handler": "Scrcmd_Funfest_FunfestMissionBroadcast",
+   "handler": "ScriptCommand_Funfest_FunfestMissionBroadcast",
    "overlay": 33,
    "args": [
     "any",
@@ -4688,7 +4688,7 @@
    ]
   },
   "631": {
-   "handler": "Scrcmd_Funfest_FunfestActorDelete",
+   "handler": "ScriptCommand_Funfest_FunfestActorDelete",
    "overlay": 33,
    "args": []
   },
@@ -4705,12 +4705,12 @@
    ]
   },
   "633": {
-   "handler": "Scrcmd_Funfest_FunfestBGMReturn",
+   "handler": "ScriptCommand_Funfest_FunfestBGMReturn",
    "overlay": 33,
    "args": []
   },
   "634": {
-   "handler": "Scrcmd_Funfest_FunfestGetGenericInfo",
+   "handler": "ScriptCommand_Funfest_FunfestGetGenericInfo",
    "overlay": 33,
    "args": [
     "any",
@@ -4718,7 +4718,7 @@
    ]
   },
   "635": {
-   "handler": "Scrcmd_Funfest_FunfestGetItemExchangeInfo",
+   "handler": "ScriptCommand_Funfest_FunfestGetItemExchangeInfo",
    "overlay": 33,
    "args": [
     "any",
@@ -4728,7 +4728,7 @@
    ]
   },
   "636": {
-   "handler": "Scrcmd_Funfest_FunfestGetItemSaleInfo",
+   "handler": "ScriptCommand_Funfest_FunfestGetItemSaleInfo",
    "overlay": 33,
    "args": [
     "var",
@@ -4736,7 +4736,7 @@
    ]
   },
   "637": {
-   "handler": "Scrcmd_Funfest_FunfestGetPokemonQuizInfo",
+   "handler": "ScriptCommand_Funfest_FunfestGetPokemonQuizInfo",
    "overlay": 33,
    "args": [
     "var",
@@ -4745,7 +4745,7 @@
    ]
   },
   "638": {
-   "handler": "Scrcmd_Funfest_FunfestGetPokemonQuizSpecies",
+   "handler": "ScriptCommand_Funfest_FunfestGetPokemonQuizSpecies",
    "overlay": 33,
    "args": [
     "any",
@@ -4753,7 +4753,7 @@
    ]
   },
   "639": {
-   "handler": "Scrcmd_Funfest_FunfestGetPokemonQuizBogusSpecies",
+   "handler": "ScriptCommand_Funfest_FunfestGetPokemonQuizBogusSpecies",
    "overlay": 33,
    "args": [
     "any",
@@ -4790,7 +4790,7 @@
    ]
   },
   "651": {
-   "handler": "Scrcmd_Funfest_CallEntralinkWarpOut",
+   "handler": "ScriptCommand_Funfest_CallEntralinkWarpOut",
    "overlay": 33,
    "args": []
   },
@@ -5132,7 +5132,7 @@
    "area": "HollowRival"
   },
   "708": {
-   "handler": "Scrcmd_HiddenHollow_HiddenHollowSetPeriod",
+   "handler": "ScriptCommand_HiddenHollow_HiddenHollowSetPeriod",
    "overlay": 12,
    "args": []
   },
@@ -5743,7 +5743,7 @@
      "args": []
     },
     "1006": {
-     "handler": "Scrcmd_WbtEntrance_IsTournamentAvailable",
+     "handler": "ScriptCommand_WorldTournamentEntrance_IsTournamentAvailable",
      "overlay": 56,
      "args": [
       "any",
@@ -5751,7 +5751,7 @@
      ]
     },
     "1007": {
-     "handler": "Scrcmd_WbtEntrance_WouldOpenTournament",
+     "handler": "ScriptCommand_WorldTournamentEntrance_WouldOpenTournament",
      "overlay": 56,
      "args": [
       "any",
@@ -5759,7 +5759,7 @@
      ]
     },
     "1008": {
-     "handler": "Scrcmd_WbtEntrance_CheckRegulation",
+     "handler": "ScriptCommand_WorldTournamentEntrance_CheckRegulation",
      "overlay": 56,
      "args": [
       "var"
@@ -5836,14 +5836,14 @@
      ]
     },
     "1020": {
-     "handler": "Scrcmd_WbtEntrance_AwardBattlePoints",
+     "handler": "ScriptCommand_WorldTournamentEntrance_AwardBattlePoints",
      "overlay": 56,
      "args": [
       "var"
      ]
     },
     "1022": {
-     "handler": "Scrcmd_WbtEntrance_GetSlot",
+     "handler": "ScriptCommand_WorldTournamentEntrance_GetSlot",
      "overlay": 56,
      "args": [
       "any",
@@ -5851,7 +5851,7 @@
      ]
     },
     "1023": {
-     "handler": "Scrcmd_WbtEntrance_GetSlotTrainerObjCodes",
+     "handler": "ScriptCommand_WorldTournamentEntrance_GetSlotTrainerObjCodes",
      "overlay": 56,
      "args": [
       "var",
@@ -5867,35 +5867,35 @@
      ]
     },
     "1025": {
-     "handler": "Scrcmd_WbtEntrance_CountDownloads",
+     "handler": "ScriptCommand_WorldTournamentEntrance_CountDownloads",
      "overlay": 56,
      "args": [
       "var"
      ]
     },
     "1026": {
-     "handler": "Scrcmd_WbtEntrance_SetDownloadSlot",
+     "handler": "ScriptCommand_WorldTournamentEntrance_SetDownloadSlot",
      "overlay": 56,
      "args": [
       "any"
      ]
     },
     "1027": {
-     "handler": "Scrcmd_WbtEntrance_GetDownloadSlot",
+     "handler": "ScriptCommand_WorldTournamentEntrance_GetDownloadSlot",
      "overlay": 56,
      "args": [
       "var"
      ]
     },
     "1028": {
-     "handler": "Scrcmd_WbtEntrance_SetUseBattleBox",
+     "handler": "ScriptCommand_WorldTournamentEntrance_SetUseBattleBox",
      "overlay": 56,
      "args": [
       "any"
      ]
     },
     "1031": {
-     "handler": "Scrcmd_WbtEntrance_GetSlotTrainerObjCodes",
+     "handler": "ScriptCommand_WorldTournamentEntrance_GetSlotTrainerObjCodes",
      "overlay": 56,
      "args": [
       "var",
@@ -5904,7 +5904,7 @@
      ]
     },
     "1038": {
-     "handler": "Scrcmd_WbtEntrance_MakeRentalParty",
+     "handler": "ScriptCommand_WorldTournamentEntrance_MakeRentalParty",
      "overlay": 56,
      "args": [
       "any"
@@ -5919,7 +5919,7 @@
      ]
     },
     "1046": {
-     "handler": "Scrcmd_WbtEntrance_CallEntryPartySelect",
+     "handler": "ScriptCommand_WorldTournamentEntrance_CallEntryPartySelect",
      "overlay": 56,
      "args": [
       "var"
@@ -5933,14 +5933,14 @@
      ]
     },
     "1048": {
-     "handler": "Scrcmd_WbtEntrance_CallPokeSelect",
+     "handler": "ScriptCommand_WorldTournamentEntrance_CallPokemonSelect",
      "overlay": 56,
      "args": [
       "var"
      ]
     },
     "1049": {
-     "handler": "Scrcmd_WbtEntrance_ShowDownloads",
+     "handler": "ScriptCommand_WorldTournamentEntrance_ShowDownloads",
      "overlay": 56,
      "args": [
       "var",
@@ -5948,14 +5948,14 @@
      ]
     },
     "1050": {
-     "handler": "Scrcmd_WbtEntrance_ShowWinRecord",
+     "handler": "ScriptCommand_WorldTournamentEntrance_ShowWinRecord",
      "overlay": 56,
      "args": [
       "var"
      ]
     },
     "1051": {
-     "handler": "Scrcmd_WbtEntrance_Download",
+     "handler": "ScriptCommand_WorldTournamentEntrance_Download",
      "overlay": 56,
      "args": [
       "any",
@@ -5963,21 +5963,21 @@
      ]
     },
     "1057": {
-     "handler": "Scrcmd_WbtEntrance_GetRegulationId",
+     "handler": "ScriptCommand_WorldTournamentEntrance_GetRegulationId",
      "overlay": 56,
      "args": [
       "var"
      ]
     },
     "1058": {
-     "handler": "Scrcmd_WbtEntrance_GetCantEnterMessage",
+     "handler": "ScriptCommand_WorldTournamentEntrance_GetCantEnterMessage",
      "overlay": 56,
      "args": [
       "var"
      ]
     },
     "1059": {
-     "handler": "Scrcmd_WbtEntrance_CheckEntryParties",
+     "handler": "ScriptCommand_WorldTournamentEntrance_CheckEntryParties",
      "overlay": 56,
      "args": [
       "var"
@@ -6101,14 +6101,14 @@
      ]
     },
     "1019": {
-     "handler": "Scrcmd_WbtStadium_GetRoundRemaining",
+     "handler": "ScriptCommand_WorldTournamentStadium_GetRoundRemaining",
      "overlay": 57,
      "args": [
       "var"
      ]
     },
     "1023": {
-     "handler": "Scrcmd_WbtStadium_ResetPicks",
+     "handler": "ScriptCommand_WorldTournamentStadium_ResetPicks",
      "overlay": 57,
      "args": []
     },
@@ -6120,29 +6120,29 @@
      ]
     },
     "1029": {
-     "handler": "Scrcmd_WbtStadium_ShowPartyList",
+     "handler": "ScriptCommand_WorldTournamentStadium_ShowPartyList",
      "overlay": 57,
      "args": []
     },
     "1030": {
-     "handler": "Scrcmd_WbtStadium_ClosePartyList",
+     "handler": "ScriptCommand_WorldTournamentStadium_ClosePartyList",
      "overlay": 57,
      "args": []
     },
     "1031": {
-     "handler": "Scrcmd_WbtStadium_ResetPicks",
+     "handler": "ScriptCommand_WorldTournamentStadium_ResetPicks",
      "overlay": 57,
      "args": []
     },
     "1032": {
-     "handler": "Scrcmd_WbtStadium_RandomPick",
+     "handler": "ScriptCommand_WorldTournamentStadium_RandomPick",
      "overlay": 57,
      "args": [
       "any"
      ]
     },
     "1033": {
-     "handler": "Scrcmd_WbtStadium_SetPick",
+     "handler": "ScriptCommand_WorldTournamentStadium_SetPick",
      "overlay": 57,
      "args": [
       "any",
@@ -6150,7 +6150,7 @@
      ]
     },
     "1034": {
-     "handler": "Scrcmd_WbtStadium_WordSetPickSpecies",
+     "handler": "ScriptCommand_WorldTournamentStadium_WordSetPickSpecies",
      "overlay": 57,
      "args": [
       "u8",
@@ -6158,34 +6158,34 @@
      ]
     },
     "1035": {
-     "handler": "Scrcmd_WbtStadium_ListPartyPokemon",
+     "handler": "ScriptCommand_WorldTournamentStadium_ListPartyPokemon",
      "overlay": 57,
      "args": []
     },
     "1036": {
-     "handler": "Scrcmd_WbtStadium_Dummy",
+     "handler": "ScriptCommand_WorldTournamentStadium_Dummy",
      "overlay": 57,
      "args": []
     },
     "1037": {
-     "handler": "Scrcmd_WbtStadium_SwapPickedPokemon",
+     "handler": "ScriptCommand_WorldTournamentStadium_SwapPickedPokemon",
      "overlay": 57,
      "args": []
     },
     "1039": {
-     "handler": "Scrcmd_WbtStadium_MakeOpponentParty",
+     "handler": "ScriptCommand_WorldTournamentStadium_MakeOpponentParty",
      "overlay": 57,
      "args": []
     },
     "1040": {
-     "handler": "Scrcmd_WbtStadium_GetOpponentObjCode",
+     "handler": "ScriptCommand_WorldTournamentStadium_GetOpponentObjCode",
      "overlay": 57,
      "args": [
       "var"
      ]
     },
     "1041": {
-     "handler": "Scrcmd_WbtStadium_ShowOpponentLine",
+     "handler": "ScriptCommand_WorldTournamentStadium_ShowOpponentLine",
      "overlay": 57,
      "args": [
       "any",
@@ -6196,14 +6196,14 @@
      ]
     },
     "1042": {
-     "handler": "Scrcmd_WbtStadium_CallBattle",
+     "handler": "ScriptCommand_WorldTournamentStadium_CallBattle",
      "overlay": 57,
      "args": [
       "var"
      ]
     },
     "1043": {
-     "handler": "Scrcmd_WbtStadium_ShowOpponentLine7",
+     "handler": "ScriptCommand_WorldTournamentStadium_ShowOpponentLine7",
      "overlay": 57,
      "args": [
       "any"
@@ -6221,7 +6221,7 @@
      ]
     },
     "1045": {
-     "handler": "Scrcmd_WbtStadium_WordSetOpponentName",
+     "handler": "ScriptCommand_WorldTournamentStadium_WordSetOpponentName",
      "overlay": 57,
      "args": [
       "u8"
@@ -6235,14 +6235,14 @@
      ]
     },
     "1052": {
-     "handler": "Scrcmd_WbtStadium_ShowPortraits",
+     "handler": "ScriptCommand_WorldTournamentStadium_ShowPortraits",
      "overlay": 57,
      "args": [
       "any"
      ]
     },
     "1053": {
-     "handler": "Scrcmd_WbtStadium_LoadPortraitScene",
+     "handler": "ScriptCommand_WorldTournamentStadium_LoadPortraitScene",
      "overlay": 57,
      "args": [
       "any",
@@ -6250,12 +6250,12 @@
      ]
     },
     "1054": {
-     "handler": "Scrcmd_WbtStadium_PlayStadiumIntro",
+     "handler": "ScriptCommand_WorldTournamentStadium_PlayStadiumIntro",
      "overlay": 57,
      "args": []
     },
     "1055": {
-     "handler": "Scrcmd_WbtStadium_SwitchLights",
+     "handler": "ScriptCommand_WorldTournamentStadium_SwitchLights",
      "overlay": 57,
      "args": [
       "any",
@@ -6263,14 +6263,14 @@
      ]
     },
     "1056": {
-     "handler": "Scrcmd_WbtStadium_PlayCrowd",
+     "handler": "ScriptCommand_WorldTournamentStadium_PlayCrowd",
      "overlay": 57,
      "args": [
       "any"
      ]
     },
     "1060": {
-     "handler": "Scrcmd_WbtStadium_SetNamePlates",
+     "handler": "ScriptCommand_WorldTournamentStadium_SetNamePlates",
      "overlay": 57,
      "args": [
       "any"

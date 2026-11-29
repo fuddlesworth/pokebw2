@@ -30,8 +30,8 @@ void FieldG3DObjSystem_FreeObj(FieldG3DObjSystem *sys, u16 objIdx);
 SRTMatrix *FieldG3DObjSystem_GetObjTransform(FieldG3DObjSystem *sys, u16 objIdx);
 void FieldG3DObjSystem_SetObjPosition(FieldG3DObjSystem *sys, u16 objIdx, const VecFx32 *pos);
 // The frame of one of the object's animations
-void FieldG3DObjSystem_SetAnimFrame(FieldG3DObjSystem *sys, u16 objIdx, int anmIdx, fx32 frame);
-fx32 FieldG3DObjSystem_GetAnimFrame(FieldG3DObjSystem *sys, u16 objIdx, u32 anmIdx);
+void FieldG3DObjSystem_SetAnimFrame(FieldG3DObjSystem *sys, u16 objIdx, int animIdx, fx32 frame);
+fx32 FieldG3DObjSystem_GetAnimFrame(FieldG3DObjSystem *sys, u16 objIdx, u32 animIdx);
 // Hide the object, or not
 void FieldG3DObjSystem_SetObjectHidden(FieldG3DObjSystem *sys, u16 objIdx, BOOL hidden);
 // TRUE until the object's animation ends

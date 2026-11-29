@@ -185,9 +185,9 @@ static void StageAudience_UpdateMember(StaActAudience *sys, StageAudienceMember 
             StageActing_GetScrollOffset(sys->stage);
             memberX = (member->x * 32 - 64) * 4 / 3;
             if (member->target != STAGE_AUDIENCE_NONE) {
-                StaActPokeSys *pokeSys = StageActing_GetPokemonSystem(sys->stage);
+                StaActPokeSys *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
 
-                StagePokemon_GetPosition(pokeSys, StageActing_GetPokemon(sys->stage, member->target), &pos);
+                StagePokemon_GetPosition(pokemonSystem, StageActing_GetPokemon(sys->stage, member->target), &pos);
             } else {
                 StaActLightSys *lightSystem = StageActing_GetLightSystem(sys->stage);
 
@@ -238,12 +238,12 @@ static void StageAudience_DrawMember(StaActAudience *sys, StageAudienceMember *m
             } else {
                 col = x + member->x * 4;
             }
-            GFL_BGSysFillScrArea(4, base + x + y * 32, col, y + member->y * 4 + 2, 1, 1, 0);
-            GFL_BGSysFillScrArea(6, base + x + y * 32, col, y + member->y * 4 + 5, 1, 1, 0);
+            GFL_BGSystemFillScriptArea(4, base + x + y * 32, col, y + member->y * 4 + 2, 1, 1, 0);
+            GFL_BGSystemFillScriptArea(6, base + x + y * 32, col, y + member->y * 4 + 5, 1, 1, 0);
         }
     }
-    GFL_BGSysQueueScrLoad(4);
-    GFL_BGSysQueueScrLoad(6);
+    GFL_BGSystemQueueScriptLoad(4);
+    GFL_BGSystemQueueScriptLoad(6);
 }
 
 static void StageAudience_SetCheerTargets(StaActAudience *sys) {
@@ -289,7 +289,7 @@ void StageAudience_SetLookLight(StaActAudience *sys, u8 light) {
 void StageAudience_SetScrollOffset(StaActAudience *sys, int scroll) {
     u16 bgX = scroll * 128 / 256 + 64;
 
-    GFL_BGSysMoveBG(4, BG_MOVE_SET_X, bgX);
-    GFL_BGSysMoveBG(6, BG_MOVE_SET_X, bgX);
-    GFL_BGSysMoveBG(5, BG_MOVE_SET_X, bgX);
+    GFL_BGSystemMoveBG(4, BG_MOVE_SET_X, bgX);
+    GFL_BGSystemMoveBG(6, BG_MOVE_SET_X, bgX);
+    GFL_BGSystemMoveBG(5, BG_MOVE_SET_X, bgX);
 }

@@ -30,7 +30,7 @@ enum {
     // The musical, started by script command 18 with an argument of 0 or not
     IRCBATTLEMATCH_MODE_MUSICAL_ARG0 = 9,
     IRCBATTLEMATCH_MODE_MUSICAL_ARG1,
-    IRCBATTLEMATCH_MODE_BSUBWAY,
+    IRCBATTLEMATCH_MODE_BATTLE_SUBWAY,
 };
 
 // What it leaves in IrcBattleMatchParam.result when it ends, other than the mode that was chosen: the players

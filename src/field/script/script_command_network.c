@@ -14,15 +14,15 @@ BOOL ScriptNative_WaitGameCommDisconnect(VM *vm, void *arg) {
     FieldScriptEnv *env = arg;
     GameSystem *gsys;
     ScriptWork *work;
-    GameCommSys *commSys;
+    GameCommSys *commSystem;
     void *data;
 
     gsys = FieldScriptEnv_GetGameSystem(env);
     work = FieldScriptEnv_GetScriptWork(env);
-    commSys = GSYS_GetGameCommSystem(gsys);
+    commSystem = GSYS_GetGameCommSystem(gsys);
     GSYS_GetField(gsys);
     data = *ScriptWork_GetUserHeapPtr(work);
-    switch (Field_CheckCommExit(commSys)) {
+    switch (Field_CheckCommExit(commSystem)) {
     case 0:
         return FALSE;
     case 1:
@@ -69,11 +69,11 @@ BOOL ScriptCommand_Network_GameCommTryBoot(VM *vm, FieldScriptEnv *env) {
 
 BOOL ScriptCommand_Network_GameCommPause(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
-    GameCommSys *commSys;
+    GameCommSys *commSystem;
 
     gsys = FieldScriptEnv_GetGameSystem(env);
-    commSys = GSYS_GetGameCommSystem(gsys);
-    switch (GameCommSys_BootCheck(commSys)) {
+    commSystem = GSYS_GetGameCommSystem(gsys);
+    switch (GameCommSystem_BootCheck(commSystem)) {
     case GAME_COMM_NO_NULL:
     case GAME_COMM_NO_UNION:
     case GAME_COMM_NO_MUSICAL:
@@ -81,7 +81,7 @@ BOOL ScriptCommand_Network_GameCommPause(VM *vm, FieldScriptEnv *env) {
     case GAME_COMM_NO_BEACON_SEARCH:
     case GAME_COMM_NO_INTRUDE:
     case GAME_COMM_NO_UNK5:
-        GameCommSys_ExitReq(commSys);
+        GameCommSystem_ExitRequest(commSystem);
         break;
     }
     GSYS_SetGameCommPaused(gsys, 1);

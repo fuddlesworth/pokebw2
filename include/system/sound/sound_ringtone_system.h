@@ -16,6 +16,6 @@ void RingtoneSystem_Update(RingtoneSys *sys);
 void RingtoneSystem_Ring(RingtoneSys *sys);
 void RingtoneSystem_Stop(RingtoneSys *sys);
 // Sets the lid callbacks back to the ringtone's, after something else replaced them
-void RingtoneSys_RestoreLidCallbacks(void);
+void RingtoneSystem_RestoreLidCallbacks(void);
 
 #endif // POKEBW2_SYSTEM_SOUND_SOUND_RINGTONE_SYSTEM_H

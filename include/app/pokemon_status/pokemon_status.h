@@ -11,7 +11,7 @@
 
 #define OVERLAY_PSTATUS OVERLAY_ID(207)
 
-// What PStatusParam.party points to
+// What PokemonStatusParam.party points to
 enum {
     PSTATUS_DATA_PARTY_PKM,
     PSTATUS_DATA_PARTY,
@@ -24,7 +24,7 @@ enum {
     PSTATUS_MODE_NORMAL,
     // Set by the Global Trade Station and the debug start; the summary screen treats it as PSTATUS_MODE_NORMAL
     PSTATUS_MODE_1,
-    // Pick a move to forget for PStatusParam.move
+    // Pick a move to forget for PokemonStatusParam.move
     PSTATUS_MODE_FORGET_MOVE,
     // The same, where HMs can be forgotten too
     PSTATUS_MODE_FORGET_HM,
@@ -72,7 +72,7 @@ typedef struct {
     BOOL fromFieldMenu;
     // Leave the screen at once
     BOOL forceExit;
-} PStatusParam;
+} PokemonStatusParam;
 
 extern GameProcFunctions PSTATUS_PROC_FUNCTIONS;
 

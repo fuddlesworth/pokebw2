@@ -49,7 +49,7 @@ static void IntroBG_Free(IntroBG *bg);
 static void IntroBG_Update(IntroBG *bg);
 static void IntroBG_VBlank(IntroBG *bg);
 static void IntroBG_InitNamed(IntroBG *bg, HeapID heapId);
-static void IntroCellActor_Init(IntroCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void IntroCellActor_Init(IntroCellActor *cellActor, const BGSystemVRAMConfig *vramConfig, HeapID heapId);
 static void IntroCellActor_Free(IntroCellActor *cellActor);
 static void IntroCellActor_Update(IntroCellActor *cellActor);
 static void IntroCellActor_VBlank(IntroCellActor *cellActor);
@@ -61,7 +61,7 @@ static void IntroG3dSystem_Begin(IntroG3dSystem *g3d);
 static void IntroG3dSystem_End(IntroG3dSystem *g3d);
 
 // clang-format off
-static const BGSysVRAMConfig sVRAMConfig = {
+static const BGSystemVRAMConfig sVRAMConfig = {
     GX_VRAM_BG_16_F,       GX_VRAM_BGEXTPLTT_NONE,     GX_VRAM_SUB_BG_32_H,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_16_G,      GX_VRAM_OBJEXTPLTT_NONE,    GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_0123_ABCD, GX_VRAM_TEXPLTT_0123_E,     GX_OBJVRAMMODE_CHAR_1D_32K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -70,7 +70,7 @@ static const BGSysVRAMConfig sVRAMConfig = {
 // clang-format on
 
 // clang-format off
-static const BGSysVRAMConfig sVRAMConfigNamed = {
+static const BGSystemVRAMConfig sVRAMConfigNamed = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,      GX_VRAM_SUB_BG_32_H,         GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE,     GX_VRAM_SUB_OBJ_16_I,        GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_01_CD, GX_VRAM_TEXPLTT_0123_E,      GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -111,14 +111,14 @@ static const IntroBGSetup sBGSetups[] = {
 
 // clang-format on
 
-static const BGSysLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
-static const ClActSysSetup sClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const BGSystemLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
+static const CellActorSystemSetup sCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
 
 // The 3D system calls this once it is set up
 static void IntroGraphic_G3DInit(void) {
     u32 i;
 
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
     G2_SetBG0Priority(1);
     G3X_SetShading(GX_SHADING_HIGHLIGHT);
     G3X_AntiAlias(FALSE);
@@ -129,9 +129,9 @@ static void IntroGraphic_G3DInit(void) {
     G3X_SetClearColor(GX_RGB(0, 0, 0), 0, 0x7fff, 63, FALSE);
     G3_ViewPort(0, 0, 255, 191);
     for (i = 0; i < NELEMS(sLights); i++) {
-        GFL_G3DSysLightSet(i, &sLights[i]);
+        GFL_G3DSystemLightSet(i, &sLights[i]);
     }
-    GFL_G3DSysSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_Z);
+    GFL_G3DSystemSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_Z);
 }
 
 IntroGraphic *IntroGraphic_Create(u32 layout, u32 mode, HeapID heapId) {
@@ -142,18 +142,18 @@ IntroGraphic *IntroGraphic_Create(u32 layout, u32 mode, HeapID heapId) {
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetDisplayLayout(layout);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetDisplayLayout(layout);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     if (mode == INTRO_MODE_PLAYER_NAMED || mode == INTRO_MODE_RIVAL_NAMED) {
-        GFL_BGSysSetVRAMBanks(&sVRAMConfigNamed);
+        GFL_BGSystemSetVRAMBanks(&sVRAMConfigNamed);
         IntroBG_InitNamed(&graphic->bg, heapId);
         IntroCellActor_Init(&graphic->cellActor, &sVRAMConfig, heapId);
         IntroG3dSystem_InitNamed(&graphic->g3d, heapId);
     } else {
-        GFL_BGSysSetVRAMBanks(&sVRAMConfig);
+        GFL_BGSystemSetVRAMBanks(&sVRAMConfig);
         IntroBG_Init(&graphic->bg, heapId);
         IntroCellActor_Init(&graphic->cellActor, &sVRAMConfig, heapId);
         IntroG3dSystem_Init(&graphic->g3d, heapId);
@@ -205,38 +205,38 @@ static void IntroBG_Init(IntroBG *bg, HeapID heapId) {
     u32 i;
 
     MI_CpuFill8(bg, 0, sizeof(IntroBG));
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sLCDConfig);
     for (i = 0; i < NELEMS(sBGSetups); i++) {
-        GFL_BGSysCreateBG(sBGSetups[i].bg, &sBGSetups[i].setup, sBGSetups[i].mode);
-        GFL_BGSysClearBG(sBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sBGSetups[i].bg, sBGSetups[i].enabled);
+        GFL_BGSystemCreateBG(sBGSetups[i].bg, &sBGSetups[i].setup, sBGSetups[i].mode);
+        GFL_BGSystemClearBG(sBGSetups[i].bg);
+        GFL_BGSystemSetBGEnabled(sBGSetups[i].bg, sBGSetups[i].enabled);
     }
 }
 
 static void IntroBG_Free(IntroBG *bg) {
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     MI_CpuFill8(bg, 0, sizeof(IntroBG));
 }
 
 // Scrolls BG 2 to the right, one pixel each frame
 static void IntroBG_Update(IntroBG *bg) {
-    if (GFL_BGSysGetEnabledBGsA() & GX_PLANEMASK_BG2) {
-        GFL_BGSysMoveBGReq(2, BG_MOVE_RIGHT, 1);
+    if (GFL_BGSystemGetEnabledBGsA() & GX_PLANEMASK_BG2) {
+        GFL_BGSystemMoveBGRequest(2, BG_MOVE_RIGHT, 1);
     }
 }
 
 static void IntroBG_VBlank(IntroBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
 static void IntroBG_InitNamed(IntroBG *bg, HeapID heapId) {
     MI_CpuFill8(bg, 0, sizeof(IntroBG));
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sLCDConfig);
     {
         BGSetup setup = { 0,
                           0,
@@ -251,7 +251,7 @@ static void IntroBG_InitNamed(IntroBG *bg, HeapID heapId) {
                           0,
                           GX_BG_AREAOVER_XLU,
                           FALSE };
-        GFL_BGSysCreateBG(1, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(1, &setup, BGMODE_TEXT);
     }
     {
         BGSetup setup = { 0,
@@ -267,7 +267,7 @@ static void IntroBG_InitNamed(IntroBG *bg, HeapID heapId) {
                           2,
                           GX_BG_AREAOVER_XLU,
                           FALSE };
-        GFL_BGSysCreateBG(2, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(2, &setup, BGMODE_TEXT);
     }
     {
         BGSetup setup = { 0,
@@ -283,7 +283,7 @@ static void IntroBG_InitNamed(IntroBG *bg, HeapID heapId) {
                           3,
                           GX_BG_AREAOVER_XLU,
                           FALSE };
-        GFL_BGSysCreateBG(3, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(3, &setup, BGMODE_TEXT);
     }
     {
         BGSetup setup = { 0,
@@ -299,7 +299,7 @@ static void IntroBG_InitNamed(IntroBG *bg, HeapID heapId) {
                           0,
                           GX_BG_AREAOVER_XLU,
                           FALSE };
-        GFL_BGSysCreateBG(4, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(4, &setup, BGMODE_TEXT);
     }
     {
         BGSetup setup = { 0,
@@ -315,35 +315,35 @@ static void IntroBG_InitNamed(IntroBG *bg, HeapID heapId) {
                           2,
                           GX_BG_AREAOVER_XLU,
                           FALSE };
-        GFL_BGSysCreateBG(6, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(6, &setup, BGMODE_TEXT);
     }
-    GFL_BGSysSetBGEnabled(1, TRUE);
-    GFL_BGSysSetBGEnabled(3, TRUE);
-    GFL_BGSysSetBGEnabled(4, TRUE);
-    GFL_BGSysSetBGEnabled(6, TRUE);
+    GFL_BGSystemSetBGEnabled(1, TRUE);
+    GFL_BGSystemSetBGEnabled(3, TRUE);
+    GFL_BGSystemSetBGEnabled(4, TRUE);
+    GFL_BGSystemSetBGEnabled(6, TRUE);
 }
 
-static void IntroCellActor_Init(IntroCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+static void IntroCellActor_Init(IntroCellActor *cellActor, const BGSystemVRAMConfig *vramConfig, HeapID heapId) {
     MI_CpuFill8(cellActor, 0, sizeof(IntroCellActor));
-    ClActSys_Create(&sClActSetup, vramConfig, heapId);
-    cellActor->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(cellActor->unit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&sCellActorSetup, vramConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(128, 0, heapId);
+    CellActorUnit_UseSystemRenderer(cellActor->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void IntroCellActor_Free(IntroCellActor *cellActor) {
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(IntroCellActor));
 }
 
 static void IntroCellActor_Update(IntroCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void IntroCellActor_VBlank(IntroCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static CellActorUnit *IntroCellActor_GetUnit(IntroCellActor *cellActor) {
@@ -374,7 +374,7 @@ static void IntroG3dSystem_Init(IntroG3dSystem *g3d, HeapID heapId) {
     fx32 far;
     fx32 near;
 
-    GFL_G3DSysCreate(FALSE, 4, 0, 2, 0, heapId, IntroGraphic_G3DInit);
+    GFL_G3DSystemCreate(FALSE, 4, 0, 2, 0, heapId, IntroGraphic_G3DInit);
     // A 40 degree field of view
     g3d->camera = GFL_G3DCameraCreate(G3DCAM_PROJECTION_PERSPECTIVE, FX_SinIdx(DEG_TO_IDX(20)),
                                       FX_CosIdx(DEG_TO_IDX(20)), FX32_CONST(4.0 / 3.0), 0, FX32_ONE, FX32_CONST(1024),
@@ -391,7 +391,7 @@ static void IntroG3dSystem_InitNamed(IntroG3dSystem *g3d, HeapID heapId) {
     fx32 far;
     fx32 near;
 
-    GFL_G3DSysCreate(FALSE, 2, 0, 2, 0, heapId, IntroGraphic_G3DInit);
+    GFL_G3DSystemCreate(FALSE, 2, 0, 2, 0, heapId, IntroGraphic_G3DInit);
     g3d->camera = GFL_G3DCameraCreate(G3DCAM_PROJECTION_PERSPECTIVE, FX_SinIdx(DEG_TO_IDX(20)),
                                       FX_CosIdx(DEG_TO_IDX(20)), FX32_CONST(4.0 / 3.0), 0, FX32_ONE, FX32_CONST(1024),
                                       0, &sCameraPosition, &sCameraUpVector, &sCameraTarget, heapId);
@@ -406,15 +406,15 @@ static void IntroG3dSystem_InitNamed(IntroG3dSystem *g3d, HeapID heapId) {
 static void IntroG3dSystem_Free(IntroG3dSystem *g3d) {
     GFL_G3DLightFree(g3d->light);
     GFL_G3DCameraFree(g3d->camera);
-    GFL_G3DSysFree();
+    GFL_G3DSystemFree();
 }
 
 static void IntroG3dSystem_Begin(IntroG3dSystem *g3d) {
     GFL_G3DCameraFlush(g3d->camera);
-    GFL_G3DSysReset();
-    GFL_G3DSysMtxViewFlush();
+    GFL_G3DSystemReset();
+    GFL_G3DSystemMtxViewFlush();
 }
 
 static void IntroG3dSystem_End(IntroG3dSystem *g3d) {
-    GFL_G3DSysReqSwapBuffers();
+    GFL_G3DSystemRequestSwapBuffers();
 }

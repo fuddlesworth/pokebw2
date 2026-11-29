@@ -50,7 +50,7 @@ typedef struct {
 } CursorMoveData;
 
 // Called with the caller's work, the cursor's position and its previous position (or -1)
-typedef void (*CursorMoveCallback)(void *work, int pos, int prevPos);
+typedef void (*CursorMoveCallback)(void *work, int pos, int previousPosition);
 
 typedef struct {
     CursorMoveCallback cursorOn;
@@ -70,13 +70,13 @@ void CursorMove_SetBOnlyShowsCursor(CursorMove *cursor);
 // repeats too
 int CursorMove_UpdatePressed(CursorMove *cursor);
 u32 CursorMove_Update(CursorMove *cursor);
-u8 CursorMove_GetPos(CursorMove *cursor);
-void CursorMove_SetPos(CursorMove *cursor, u8 pos);
+u8 CursorMove_GetPosition(CursorMove *cursor);
+void CursorMove_SetPosition(CursorMove *cursor, u8 pos);
 BOOL CursorMove_IsCursorVisible(CursorMove *cursor);
 void CursorMove_SetCursorVisible(CursorMove *cursor, BOOL visible);
 // Disabled positions are skipped and can't be touched
-void CursorMove_DisablePos(CursorMove *cursor, u32 pos);
-void CursorMove_EnablePos(CursorMove *cursor, u32 pos);
+void CursorMove_DisablePosition(CursorMove *cursor, u32 pos);
+void CursorMove_EnablePosition(CursorMove *cursor, u32 pos);
 const CursorMoveData *CursorMove_GetData(CursorMove *cursor, u32 pos);
 
 #endif // POKEBW2_SYSTEM_UI_UI_CURSOR_MOVE_H

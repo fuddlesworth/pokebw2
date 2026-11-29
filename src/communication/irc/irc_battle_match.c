@@ -173,7 +173,7 @@ struct IrcBattleMatch {
     s32 linkChangeFrames;
     s32 scrollY;
     BOOL connectDone;
-    ButtonMan *buttonMan;
+    ButtonMan *buttonManager;
     u32 paddingCA8;
     s32 counter;
     u32 currentMessageId;
@@ -182,7 +182,7 @@ struct IrcBattleMatch {
     // Whether the menu has only the Back button
     BOOL backOnly;
     AppTaskMenu *menu;
-    AppTaskMenuRes *menuRes;
+    AppTaskMenuRes *menuResource;
     AppTaskMenuItem menuItems[2];
     AppTaskMenuWin *taskWindow0;
     AppTaskMenuWin *taskWindow1;
@@ -400,16 +400,16 @@ static void IrcBattleMatch_StartWipeOut(IrcBattleMatch *work) {
 }
 
 static void IrcBattleMatch_LoadActorResources(IrcBattleMatch *work) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_IRCBATTLE, work->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_IRCBATTLE, work->heapId);
 
-    work->actorChars = ClActSys_LoadChars(arc, 7, FALSE, CLACT_VRAM_MAIN, work->heapId);
-    work->actorPalette = ClActSys_LoadPlttRange(arc, 3, CLACT_VRAM_MAIN, 0, 0, 3, work->heapId);
-    work->actorCells = ClActSys_LoadCellAnims(arc, 9, 15, work->heapId);
+    work->actorChars = CellActorSystem_LoadChars(arc, 7, FALSE, CELL_ACTOR_VRAM_MAIN, work->heapId);
+    work->actorPalette = CellActorSystem_LoadPlttRange(arc, 3, CELL_ACTOR_VRAM_MAIN, 0, 0, 3, work->heapId);
+    work->actorCells = CellActorSystem_LoadCellAnims(arc, 9, 15, work->heapId);
     GFL_ArcToolFree(arc);
 }
 
 static void IrcBattleMatch_CreateActor(IrcBattleMatch *work, s16 x, s16 y, int slot, int sequence) {
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     if (work->actors[slot] == NULL) {
         setup.x = x;
@@ -417,32 +417,32 @@ static void IrcBattleMatch_CreateActor(IrcBattleMatch *work, s16 x, s16 y, int s
         setup.sequence = sequence;
         setup.priority = slot;
         setup.bgPriority = 2;
-        work->actors[slot] = ClActor_Create(work->actUnit, work->actorChars, work->actorPalette, work->actorCells,
-                                            &setup, CLACT_SURFACE_MAIN, work->heapId);
-        ClActor_SetAutoAnim(work->actors[slot], TRUE);
-        ClActor_SetVisible(work->actors[slot], TRUE);
-        ClActor_SetAffineMode(work->actors[slot], 2);
+        work->actors[slot] = CellActor_Create(work->actUnit, work->actorChars, work->actorPalette, work->actorCells,
+                                              &setup, CELL_ACTOR_SURFACE_MAIN, work->heapId);
+        CellActor_SetAutoAnim(work->actors[slot], TRUE);
+        CellActor_SetVisible(work->actors[slot], TRUE);
+        CellActor_SetAffineMode(work->actors[slot], 2);
     }
 }
 
 static void IrcBattleMatch_MoveActor(IrcBattleMatch *work, int dx, int dy, int slot) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
     if (work->actors[slot] != NULL) {
-        ClActor_GetSurfacePos(work->actors[slot], &pos, CLACT_SURFACE_MAIN);
+        CellActor_GetSurfacePosition(work->actors[slot], &pos, CELL_ACTOR_SURFACE_MAIN);
         pos.x += (s16)dx;
         pos.y += (s16)dy;
-        ClActor_SetSurfacePos(work->actors[slot], &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(work->actors[slot], &pos, CELL_ACTOR_SURFACE_MAIN);
     }
 }
 
 static void IrcBattleMatch_SetActorPosition(IrcBattleMatch *work, s16 x, s16 y, int slot) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
     if (work->actors[slot] != NULL) {
         pos.x = x;
         pos.y = y;
-        ClActor_SetSurfacePos(work->actors[slot], &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(work->actors[slot], &pos, CELL_ACTOR_SURFACE_MAIN);
     }
 }
 
@@ -576,7 +576,7 @@ static void IrcBattleMatch_StateWaitBack(IrcBattleMatch *work) {
 
 static void IrcBattleMatch_StateWaitJingle(IrcBattleMatch *work) {
     work->counter++;
-    if (!GFL_SndPlayerIsActiveAny() && work->counter > 60) {
+    if (!GFL_SoundPlayerIsActiveAny() && work->counter > 60) {
         IrcBattleMatch_CreateBackMenu(work, FALSE);
         GFL_NetExit(NULL);
         IrcBattleMatch_SetState(work, IrcBattleMatch_StateWaitBack);
@@ -607,7 +607,7 @@ static void IrcBattleMatch_StateShowFriendResult(IrcBattleMatch *work) {
     }
     IrcBattleMatch_ShowMessage(msg, work);
     IrcBattleMatch_ShowFriendCount(IRCMATCH_MESSAGE_FRIEND_COUNT, work);
-    GFL_SndSEPlay(SEQ_SE_FLD_124);
+    GFL_SoundSEPlay(SEQ_SE_FLD_124);
     NetHandle_SendTimingPair(NetHandle_GetOwn(), IRCMATCH_TIMING_RESULT, IRCMATCH_TIMING_GROUP);
     IrcBattleMatch_SetState(work, IrcBattleMatch_StateWaitResultSync);
 }
@@ -633,8 +633,8 @@ static void IrcBattleMatch_StateWaitPartySync(IrcBattleMatch *work) {
         case IRCBATTLEMATCH_MODE_DOUBLE:
         case IRCBATTLEMATCH_MODE_TRIPLE:
         case IRCBATTLEMATCH_MODE_ROTATION:
-            PokeParty_RecoverAll(work->param->parties[0]);
-            PokeParty_RecoverAll(work->param->parties[1]);
+            PokemonParty_RecoverAll(work->param->parties[0]);
+            PokemonParty_RecoverAll(work->param->parties[1]);
             switch (IrcBattleMatch_GetUsablePartySize(work)) {
             case 0:
                 break;
@@ -658,7 +658,7 @@ static void IrcBattleMatch_StateSendParty(IrcBattleMatch *work) {
     if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), IRCMATCH_TIMING_ORDER, IRCMATCH_TIMING_GROUP)) {
         NetHandle *handle = NetHandle_GetOwn();
 
-        if (GFL_NetSendCommandToMachine(handle, 0xff, IRCMATCH_COMMAND_PARTY, PokeParty_GetSaveDataSize(),
+        if (GFL_NetSendCommandToMachine(handle, 0xff, IRCMATCH_COMMAND_PARTY, PokemonParty_GetSaveDataSize(),
                                         work->param->party, 0, FALSE, TRUE)) {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), IRCMATCH_TIMING_PARTY, IRCMATCH_TIMING_GROUP);
             IrcBattleMatch_SetState(work, IrcBattleMatch_StateWaitPartySync);
@@ -688,7 +688,7 @@ static void IrcBattleMatch_StateSendMac(IrcBattleMatch *work) {
         switch (work->mode) {
         case IRCBATTLEMATCH_MODE_MUSICAL_ARG0:
         case IRCBATTLEMATCH_MODE_MUSICAL_ARG1:
-        case IRCBATTLEMATCH_MODE_BSUBWAY:
+        case IRCBATTLEMATCH_MODE_BATTLE_SUBWAY:
             IrcBattleMatch_SetState(work, IrcBattleMatch_StartWipeOut);
             return;
         }
@@ -793,11 +793,11 @@ static void IrcBattleMatch_StateReshowMessage(IrcBattleMatch *work) {
 
 static void IrcBattleMatch_StateQuitPromptAnswer(IrcBattleMatch *work) {
     if (AppTaskMenu_IsFlashFinished(work->menu)) {
-        u8 pos = AppTaskMenu_GetCursorPos(work->menu);
+        u8 pos = AppTaskMenu_GetCursorPosition(work->menu);
 
         AppTaskMenu_Free(work->menu);
         work->menu = NULL;
-        GFL_BGSysQueueScrLoad(6);
+        GFL_BGSystemQueueScriptLoad(6);
         if (pos == 0) {
             IrcBattleMatch_FreeWindows(work);
             IrcBattleMatch_Abort(work);
@@ -813,7 +813,7 @@ static void IrcBattleMatch_StateShowQuitPrompt(IrcBattleMatch *work) {
     IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_QUIT_CONFIRM };
     u32 currentMessageId = work->currentMessageId;
 
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x180, 0x20, work->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x180, 0x20, work->heapId);
     IrcBattleMatch_ShowMessage(&msg, work);
     work->currentMessageId = currentMessageId;
     IrcBattleMatch_CreateYesNoMenu(work);
@@ -839,10 +839,10 @@ static void IrcBattleMatch_StateWaitJoinAvenueSync(IrcBattleMatch *work) {
 static void IrcBattleMatch_StateWaitStart(IrcBattleMatch *work) {
     if (work->menu != NULL) {
         if (AppTaskMenu_IsFlashFinished(work->menu)) {
-            AppTaskMenu_GetCursorPos(work->menu);
+            AppTaskMenu_GetCursorPosition(work->menu);
             AppTaskMenu_Free(work->menu);
             work->menu = NULL;
-            GFL_BGSysQueueScrLoad(6);
+            GFL_BGSystemQueueScriptLoad(6);
             IrcBattleMatch_SetState(work, IrcBattleMatch_StateShowQuitPrompt);
             return;
         }
@@ -892,73 +892,74 @@ static void IrcBattleMatch_OnLinkChanged(void *work_, BOOL linked) {
     }
 }
 
-static const BGSysVRAMConfig sIrcBattleMatchVRAMConfig = {
+static const BGSystemVRAMConfig sIrcBattleMatchVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
 };
 
-static const BGSysLCDConfig sIrcBattleMatchLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static const BGSystemLCDConfig sIrcBattleMatchLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                            GX_BG0_AS_2D };
 
 // clang-format off
 static void IrcBattleMatch_SetupBGs(IrcBattleMatch *work) {
-    GFL_BGSysSetVRAMBanks(&sIrcBattleMatchVRAMConfig);
-    GFL_BGSysSetLCDConfig(&sIrcBattleMatchLCDConfig);
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetVRAMBanks(&sIrcBattleMatchVRAMConfig);
+    GFL_BGSystemSetLCDConfig(&sIrcBattleMatchLCDConfig);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     {
         BGSetup setup = { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE(0xd000),
                           GX_BG_CHARBASE(0x10000), 0x8000, GX_BG_EXTPLTT_01, 3, GX_BG_AREAOVER_XLU, FALSE };
 
-        GFL_BGSysCreateBG(0, &setup, BGMODE_TEXT);
-        GFL_BGSysFillScrArea(0, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
-        GFL_BGSysLoadScr(0);
+        GFL_BGSystemCreateBG(0, &setup, BGMODE_TEXT);
+        GFL_BGSystemFillScriptArea(0, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemLoadScript(0);
     }
     {
         BGSetup setup = { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE(0xd800),
                           GX_BG_CHARBASE(0x10000), 0x8000, GX_BG_EXTPLTT_01, 2, GX_BG_AREAOVER_XLU, FALSE };
 
-        GFL_BGSysCreateBG(1, &setup, BGMODE_TEXT);
-        GFL_BGSysFillScrArea(1, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
-        GFL_BGSysLoadScr(1);
+        GFL_BGSystemCreateBG(1, &setup, BGMODE_TEXT);
+        GFL_BGSystemFillScriptArea(1, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemLoadScript(1);
     }
     {
         BGSetup setup = { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE(0xe000),
                           GX_BG_CHARBASE(0x0), 0x8000, GX_BG_EXTPLTT_01, 3, GX_BG_AREAOVER_XLU, FALSE };
 
-        GFL_BGSysCreateBG(4, &setup, BGMODE_TEXT);
-        GFL_BGSysFillScrArea(4, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemCreateBG(4, &setup, BGMODE_TEXT);
+        GFL_BGSystemFillScriptArea(4, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
     }
     {
         BGSetup setup = { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE(0xe800),
                           GX_BG_CHARBASE(0x8000), 0x8000, GX_BG_EXTPLTT_01, 2, GX_BG_AREAOVER_XLU, FALSE };
 
-        GFL_BGSysCreateBG(5, &setup, BGMODE_TEXT);
-        GFL_BGSysFillScrArea(5, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
-        GFL_BGSysLoadScr(5);
+        GFL_BGSystemCreateBG(5, &setup, BGMODE_TEXT);
+        GFL_BGSystemFillScriptArea(5, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemLoadScript(5);
     }
     {
         BGSetup setup = { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE(0xf000),
                           GX_BG_CHARBASE(0x8000), 0x8000, GX_BG_EXTPLTT_01, 0, GX_BG_AREAOVER_XLU, FALSE };
 
-        GFL_BGSysCreateBG(6, &setup, BGMODE_TEXT);
-        GFL_BGSysFillChar(6, 0, 1, 0);
-        GFL_BGSysFillScrArea(6, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
-        GFL_BGSysLoadScr(6);
+        GFL_BGSystemCreateBG(6, &setup, BGMODE_TEXT);
+        GFL_BGSystemFillChar(6, 0, 1, 0);
+        GFL_BGSystemFillScriptArea(6, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemLoadScript(6);
     }
     {
         BGSetup setup = { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE(0xf800),
                           GX_BG_CHARBASE(0x10000), 0x8000, GX_BG_EXTPLTT_01, 0, GX_BG_AREAOVER_XLU, FALSE };
 
-        GFL_BGSysCreateBG(7, &setup, BGMODE_TEXT);
-        GFL_BGSysFillScrArea(7, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
-        GFL_BGSysLoadScr(7);
+        GFL_BGSystemCreateBG(7, &setup, BGMODE_TEXT);
+        GFL_BGSystemFillScriptArea(7, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemLoadScript(7);
     }
 }
 // clang-format on
 
 static void IrcBattleMatch_VBlank(TCB *tcb, void *data) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 // A Yes and No menu
@@ -968,26 +969,26 @@ static void IrcBattleMatch_CreateYesNoMenu(IrcBattleMatch *work) {
     init.heapId = work->heapId;
     init.itemCount = 2;
     init.items = work->menuItems;
-    init.posType = APP_TASKMENU_POS_BOTTOM_RIGHT;
+    init.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
     init.x = 32;
     init.y = 13;
     init.width = 13;
     init.height = 3;
-    work->menuItems[0].str = GFL_StrBufCreate(100, work->heapId);
-    GFL_MsgDataLoadStrbuf(work->msgData, IRCMATCH_MESSAGE_YES, work->menuItems[0].str);
+    work->menuItems[0].str = GFL_StringBufCreate(100, work->heapId);
+    GFL_MessageDataLoadStringBuffer(work->msgData, IRCMATCH_MESSAGE_YES, work->menuItems[0].str);
     work->menuItems[0].color = 0x39e3;
-    work->menuItems[1].str = GFL_StrBufCreate(100, work->heapId);
-    GFL_MsgDataLoadStrbuf(work->msgData, IRCMATCH_MESSAGE_NUMBER, work->menuItems[1].str);
+    work->menuItems[1].str = GFL_StringBufCreate(100, work->heapId);
+    GFL_MessageDataLoadStringBuffer(work->msgData, IRCMATCH_MESSAGE_NUMBER, work->menuItems[1].str);
     work->menuItems[1].color = 0x39e3;
     work->menuItems[0].type = 0;
     work->menuItems[1].type = 0;
-    work->menu = AppTaskMenu_Create(&init, work->menuRes);
+    work->menu = AppTaskMenu_Create(&init, work->menuResource);
     if (work->mode != IRCBATTLEMATCH_MODE_MUSICAL_ARG0 && work->mode != IRCBATTLEMATCH_MODE_MUSICAL_ARG1 &&
-        work->mode != IRCBATTLEMATCH_MODE_BSUBWAY) {
+        work->mode != IRCBATTLEMATCH_MODE_BATTLE_SUBWAY) {
         AppTaskMenu_SetLocked(work->menu, TRUE);
     }
-    GFL_StrBufFree(work->menuItems[0].str);
-    GFL_StrBufFree(work->menuItems[1].str);
+    GFL_StringBufFree(work->menuItems[0].str);
+    GFL_StringBufFree(work->menuItems[1].str);
     IrcBattleMatch_DimBackground(work, TRUE);
 }
 
@@ -996,7 +997,7 @@ static void IrcBattleMatch_CreateBackMenu(IrcBattleMatch *work, BOOL withConfirm
     AppTaskMenuInit init;
 
     init.heapId = work->heapId;
-    init.posType = APP_TASKMENU_POS_BOTTOM_RIGHT;
+    init.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
     init.x = 32;
     init.y = 24;
     init.width = 13;
@@ -1004,48 +1005,49 @@ static void IrcBattleMatch_CreateBackMenu(IrcBattleMatch *work, BOOL withConfirm
     if (withConfirm) {
         init.itemCount = 2;
         init.items = work->menuItems;
-        work->menuItems[0].str = GFL_StrBufCreate(100, work->heapId);
-        GFL_MsgDataLoadStrbuf(work->msgData, IRCMATCH_MESSAGE_CONFIRM, work->menuItems[0].str);
+        work->menuItems[0].str = GFL_StringBufCreate(100, work->heapId);
+        GFL_MessageDataLoadStringBuffer(work->msgData, IRCMATCH_MESSAGE_CONFIRM, work->menuItems[0].str);
         work->menuItems[0].color = 0x39e3;
         work->menuItems[0].type = 0;
-        work->menuItems[1].str = GFL_StrBufCreate(100, work->heapId);
-        GFL_MsgDataLoadStrbuf(work->msgData, IRCMATCH_MESSAGE_BACK, work->menuItems[1].str);
+        work->menuItems[1].str = GFL_StringBufCreate(100, work->heapId);
+        GFL_MessageDataLoadStringBuffer(work->msgData, IRCMATCH_MESSAGE_BACK, work->menuItems[1].str);
         work->menuItems[1].color = 0x39e3;
         work->menuItems[1].type = APP_TASKMENU_ITEM_RETURN;
-        work->menu = AppTaskMenu_Create(&init, work->menuRes);
-        GFL_StrBufFree(work->menuItems[0].str);
-        GFL_StrBufFree(work->menuItems[1].str);
+        work->menu = AppTaskMenu_Create(&init, work->menuResource);
+        GFL_StringBufFree(work->menuItems[0].str);
+        GFL_StringBufFree(work->menuItems[1].str);
         work->backOnly = FALSE;
     } else {
         init.itemCount = 1;
         init.items = work->menuItems;
-        work->menuItems[0].str = GFL_StrBufCreate(100, work->heapId);
-        GFL_MsgDataLoadStrbuf(work->msgData, IRCMATCH_MESSAGE_BACK, work->menuItems[0].str);
+        work->menuItems[0].str = GFL_StringBufCreate(100, work->heapId);
+        GFL_MessageDataLoadStringBuffer(work->msgData, IRCMATCH_MESSAGE_BACK, work->menuItems[0].str);
         work->menuItems[0].color = 0x39e3;
         work->menuItems[0].type = APP_TASKMENU_ITEM_RETURN;
-        work->menu = AppTaskMenu_Create(&init, work->menuRes);
-        GFL_StrBufFree(work->menuItems[0].str);
+        work->menu = AppTaskMenu_Create(&init, work->menuResource);
+        GFL_StringBufFree(work->menuItems[0].str);
         work->backOnly = TRUE;
     }
     if (work->mode != IRCBATTLEMATCH_MODE_MUSICAL_ARG0 && work->mode != IRCBATTLEMATCH_MODE_MUSICAL_ARG1 &&
-        work->mode != IRCBATTLEMATCH_MODE_BSUBWAY) {
+        work->mode != IRCBATTLEMATCH_MODE_BATTLE_SUBWAY) {
         AppTaskMenu_SetLocked(work->menu, TRUE);
     }
 }
 
 // Shows a message in the window at the top, which it makes if it has none
 static void IrcBattleMatch_ShowMessage(IrcBattleMatchMessage *msg, IrcBattleMatch *work) {
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1a0, 0x20, work->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1a0, 0x20, work->heapId);
     if (work->messageWindow == NULL) {
-        work->messageWindow = BmpWin_CreateDynamic(5, 1, 1, 30, 5, 13, 0);
-        BmpWin_FlushMap(work->messageWindow);
-        BmpWin_DrawFrame(work->messageWindow, 0, CHAR_POS(work->windowFrameChars), 14);
+        work->messageWindow = BmpWindow_CreateDynamic(5, 1, 1, 30, 5, 13, 0);
+        BmpWindow_FlushMap(work->messageWindow);
+        BmpWindow_DrawFrame(work->messageWindow, 0, CHAR_POSITION(work->windowFrameChars), 14);
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(work->messageWindow), 0xff);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 0xff);
     work->currentMessageId = msg->msgId;
-    GFL_MsgDataLoadStrbuf(work->msgData, msg->msgId, work->stringBufferFormatted);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(work->messageWindow), 4, 4, work->stringBufferFormatted, work->font);
-    BmpWin_FlushChar(work->messageWindow);
+    GFL_MessageDataLoadStringBuffer(work->msgData, msg->msgId, work->stringBufferFormatted);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(work->messageWindow), 4, 4, work->stringBufferFormatted,
+                                 work->font);
+    BmpWindow_FlushChar(work->messageWindow);
 }
 
 // Shows how many friends the Friend Roster holds in the window below the message
@@ -1053,61 +1055,61 @@ static void IrcBattleMatch_ShowFriendCount(u32 msgId, IrcBattleMatch *work) {
     int count;
 
     if (work->countWindow == NULL) {
-        work->countWindow = BmpWin_CreateDynamic(5, 1, 8, 18, 4, 13, 0);
-        BmpWin_FlushMap(work->countWindow);
-        BmpWin_DrawFrame(work->countWindow, 0, CHAR_POS(work->windowFrameChars), 14);
+        work->countWindow = BmpWindow_CreateDynamic(5, 1, 8, 18, 4, 13, 0);
+        BmpWindow_FlushMap(work->countWindow);
+        BmpWindow_DrawFrame(work->countWindow, 0, CHAR_POSITION(work->windowFrameChars), 14);
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(work->countWindow), 0xff);
-    GFL_MsgDataLoadStrbuf(work->msgData, msgId, work->stringBuffer);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->countWindow), 0xff);
+    GFL_MessageDataLoadStringBuffer(work->msgData, msgId, work->stringBuffer);
     count = WifiList_CountFriends(GameData_GetWifiList(work->param->gameData));
     WordSetNumber(work->wordSet, 0, count, 2, 1, TRUE);
     WordSetNumber(work->wordSet, 1, 32, 2, 1, TRUE);
-    GFL_WordSetFormatStrbuf(work->wordSet, work->stringBufferFormatted, work->stringBuffer);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(work->countWindow), 0, 2, work->stringBufferFormatted, work->font);
-    BmpWin_FlushChar(work->countWindow);
+    GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBufferFormatted, work->stringBuffer);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(work->countWindow), 0, 2, work->stringBufferFormatted, work->font);
+    BmpWindow_FlushChar(work->countWindow);
 }
 
 // Shows how many players have joined
 static void IrcBattleMatch_ShowMemberCount(u32 msgId, IrcBattleMatch *work) {
     if (work->countWindow == NULL) {
-        work->countWindow = BmpWin_CreateDynamic(5, 1, 8, 23, 4, 13, 0);
+        work->countWindow = BmpWindow_CreateDynamic(5, 1, 8, 23, 4, 13, 0);
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(work->countWindow), 0xff);
-    BmpWin_FlushMap(work->countWindow);
-    BmpWin_FlushChar(work->countWindow);
-    BmpWin_DrawFrame(work->countWindow, 0, CHAR_POS(work->windowFrameChars), 14);
-    GFL_MsgDataLoadStrbuf(work->msgData, msgId, work->stringBuffer);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->countWindow), 0xff);
+    BmpWindow_FlushMap(work->countWindow);
+    BmpWindow_FlushChar(work->countWindow);
+    BmpWindow_DrawFrame(work->countWindow, 0, CHAR_POSITION(work->windowFrameChars), 14);
+    GFL_MessageDataLoadStringBuffer(work->msgData, msgId, work->stringBuffer);
     WordSetNumber(work->wordSet, 0, GFL_NetIwGetLinkedCount(), 1, 0, TRUE);
-    GFL_WordSetFormatStrbuf(work->wordSet, work->stringBufferFormatted, work->stringBuffer);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(work->countWindow), 0, 2, work->stringBufferFormatted, work->font);
-    BmpWin_FlushChar(work->countWindow);
+    GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBufferFormatted, work->stringBuffer);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(work->countWindow), 0, 2, work->stringBufferFormatted, work->font);
+    BmpWindow_FlushChar(work->countWindow);
 }
 
 static void IrcBattleMatch_FreeWindows(IrcBattleMatch *work) {
     if (work->messageWindow != NULL) {
-        BmpWin_Free(work->messageWindow);
+        BmpWindow_Free(work->messageWindow);
     }
     if (work->countWindow != NULL) {
-        BmpWin_Free(work->countWindow);
+        BmpWindow_Free(work->countWindow);
     }
     work->messageWindow = NULL;
     work->countWindow = NULL;
 }
 
 static void IrcBattleMatch_InitGraphics(IrcBattleMatch *work) {
-    GFL_BGSysCreate(work->heapId);
-    BmpWin_InitAllocator(work->heapId);
+    GFL_BGSystemCreate(work->heapId);
+    BmpWindow_InitAllocator(work->heapId);
     GFL_TextRndInitColorIndexLUT();
 }
 
 static void IrcBattleMatch_FreeGraphics(IrcBattleMatch *work) {
-    GFL_BGSysFree();
-    BmpWin_FreeAllocator();
+    GFL_BGSystemFree();
+    BmpWindow_FreeAllocator();
 }
 
 static void IrcBattleMatch_FreeActor(IrcBattleMatch *work, int slot) {
     if (work->actors[slot] != NULL) {
-        ClActor_Delete(work->actors[slot]);
+        CellActor_Delete(work->actors[slot]);
         work->actors[slot] = NULL;
     }
 }
@@ -1146,7 +1148,7 @@ static void IrcBattleMatch_ShowConnectMessage(IrcBattleMatch *work) {
         IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_CONNECT_SHOW_LEADER };
 
         IrcBattleMatch_ShowMessage(&msg, work);
-    } else if (work->mode == IRCBATTLEMATCH_MODE_BSUBWAY) {
+    } else if (work->mode == IRCBATTLEMATCH_MODE_BATTLE_SUBWAY) {
         IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_CONNECT_PLAY_FRIEND };
 
         IrcBattleMatch_ShowMessage(&msg, work);
@@ -1167,33 +1169,33 @@ static void IrcBattleMatch_InitScreen(IrcBattleMatch *work) {
     work->wordSet = GFL_WordSetSystemCreate(11, 200, work->heapId);
     IrcBattleMatch_InitGraphics(work);
     IrcBattleMatch_SetupBGs(work);
-    work->stringBufferFormatted = GFL_StrBufCreate(200, work->heapId);
-    work->stringBuffer = GFL_StrBufCreate(200, work->heapId);
+    work->stringBufferFormatted = GFL_StringBufCreate(200, work->heapId);
+    work->stringBuffer = GFL_StringBufCreate(200, work->heapId);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
-    work->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_BATTLE_MENU, work->heapId);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_IRCBATTLE, work->heapId);
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_BATTLE_MENU, work->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_IRCBATTLE, work->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, 0, 0, 0, work->heapId);
-    work->bgChars = GFL_BGSysLoadArcNCGRDynamic(arc, 6, 0, 0, FALSE, work->heapId);
+    work->bgChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 6, 0, 0, FALSE, work->heapId);
     if (work->mode != IRCBATTLEMATCH_MODE_MULTI) {
-        GFL_G2DIOLoadNSCRSync(arc, 13, 1, 0, CHAR_POS(work->bgChars), 0, FALSE, work->heapId);
+        GFL_G2DIOLoadNSCRSync(arc, 13, 1, 0, CHAR_POSITION(work->bgChars), 0, FALSE, work->heapId);
     } else {
-        GFL_G2DIOLoadNSCRSync(arc, 13, 0, 0, CHAR_POS(work->bgChars), 0, FALSE, work->heapId);
-        GFL_G2DIOLoadNSCRSync(arc, 14, 1, 0, CHAR_POS(work->bgChars), 0, FALSE, work->heapId);
+        GFL_G2DIOLoadNSCRSync(arc, 13, 0, 0, CHAR_POSITION(work->bgChars), 0, FALSE, work->heapId);
+        GFL_G2DIOLoadNSCRSync(arc, 14, 1, 0, CHAR_POSITION(work->bgChars), 0, FALSE, work->heapId);
     }
     GFL_ArcToolFree(arc);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_GSYNC_MENU, work->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_GSYNC_MENU, work->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, 4, 0, 0, work->heapId);
-    work->menuBgChars = GFL_BGSysLoadArcNCGRDynamic(arc, 4, 4, 0, FALSE, work->heapId);
-    GFL_G2DIOLoadNSCRSync(arc, 9, 4, 0, CHAR_POS(work->menuBgChars), 0, FALSE, work->heapId);
+    work->menuBgChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 4, 4, 0, FALSE, work->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 9, 4, 0, CHAR_POSITION(work->menuBgChars), 0, FALSE, work->heapId);
     GFL_ArcToolFree(arc);
     work->windowFrameChars = LoadCursorImageEndOfHeap(5, 14, 0, work->heapId);
     GFL_FadeSet(3, 16, 0, 2);
     IrcBattleMatch_ShowConnectMessage(work);
-    ClActSys_Create(&gClActSysSetupSplitScreens, &sIrcBattleMatchVRAMConfig, work->heapId);
-    work->actUnit = ClActUnit_Create(40, 0, work->heapId);
+    CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, &sIrcBattleMatchVRAMConfig, work->heapId);
+    work->actUnit = CellActorUnit_Create(40, 0, work->heapId);
     work->vblankTcb = GFL_VBlankTCBAdd(IrcBattleMatch_VBlank, work, 0);
     work->printQueue = PrintQueue_CreateDefault(work->heapId);
-    work->menuRes = AppTaskMenuRes_Create(6, 9, work->font, work->printQueue, work->heapId);
+    work->menuResource = AppTaskMenuResource_Create(6, 9, work->font, work->printQueue, work->heapId);
     IrcBattleMatch_LoadActorResources(work);
     if (work->mode != IRCBATTLEMATCH_MODE_MULTI) {
         IrcBattleMatch_CreateActor(work, 57, 154, 2, 10);
@@ -1210,10 +1212,10 @@ static void IrcBattleMatch_InitScreen(IrcBattleMatch *work) {
         IrcBattleMatch_CreateActor(work, 152, 46, 4, 0);
         IrcBattleMatch_CreateActor(work, 103, 46, 5, 1);
     }
-    GFL_BGSysSetEnabledBGsA(0x13);
-    GFL_BGSysSetEnabledBGsB(0x17);
+    GFL_BGSystemSetEnabledBGsA(0x13);
+    GFL_BGSystemSetEnabledBGsB(0x17);
     work->paletteHeapId = work->heapId;
-    arc = GFL_ArcSysCreateFileHandle(ARCID_IRCBATTLE, work->paletteHeapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_IRCBATTLE, work->paletteHeapId);
     paletteFile = GFL_G2DIOReadNCLRArc(arc, 2, &palette, work->paletteHeapId);
     MI_CpuCopy8(palette->pRawData, work->palettes, 0x120);
     for (i = 0; i < 9; i++) {
@@ -1264,7 +1266,7 @@ static void IrcBattleMatch_StateStartNet(IrcBattleMatch *work) {
         break;
     case IRCBATTLEMATCH_MODE_MULTI:
         init.gameCommandBase = 0x26;
-        init.maxConnectNum = 4;
+        init.maxConnectNumber = 4;
         break;
     case IRCBATTLEMATCH_MODE_FRIEND:
         init.gameCommandBase = 0x1d;
@@ -1272,14 +1274,14 @@ static void IrcBattleMatch_StateStartNet(IrcBattleMatch *work) {
     case IRCBATTLEMATCH_MODE_TRADE:
         init.gameCommandBase = 0x1c;
         break;
-    case IRCBATTLEMATCH_MODE_BSUBWAY:
+    case IRCBATTLEMATCH_MODE_BATTLE_SUBWAY:
         init.gameCommandBase = 0x2c;
         break;
     case IRCBATTLEMATCH_MODE_MUSICAL_ARG0:
         init.negotiationCommandBase = 0x11;
         init.gameCommandBase = COMMAND_BASE_MUSICAL_ARG0;
         init.bMPMode = TRUE;
-        init.maxConnectNum = work->param->musicalNetInit->maxConnectNum;
+        init.maxConnectNumber = work->param->musicalNetInit->maxConnectNumber;
         init.maxSendSize = work->param->musicalNetInit->maxSendSize;
         init.parentPacketSize = work->param->musicalNetInit->parentPacketSize;
         work->shownCount = -1;
@@ -1288,7 +1290,7 @@ static void IrcBattleMatch_StateStartNet(IrcBattleMatch *work) {
         init.negotiationCommandBase = 0x11;
         init.gameCommandBase = COMMAND_BASE_MUSICAL_ARG1;
         init.bMPMode = TRUE;
-        init.maxConnectNum = work->param->musicalNetInit->maxConnectNum;
+        init.maxConnectNumber = work->param->musicalNetInit->maxConnectNumber;
         init.maxSendSize = work->param->musicalNetInit->maxSendSize;
         init.parentPacketSize = work->param->musicalNetInit->parentPacketSize;
         work->shownCount = -1;
@@ -1317,15 +1319,15 @@ static void IrcBattleMatch_StateStartNet(IrcBattleMatch *work) {
 static void IrcBattleMatch_FreeScreen(IrcBattleMatch *work) {
     GFL_TextRndResetColorIndexLUT();
     IrcBattleMatch_FreeWindows(work);
-    GFL_BGSysFreeFilledChar(5, 1, 0);
-    GFL_BGSysFreeCharMemory(5, CHAR_POS(work->windowFrameChars), CHAR_SIZE(work->windowFrameChars));
-    GFL_BGSysReleaseBG(5);
-    GFL_MsgDataFree(work->msgData);
+    GFL_BGSystemFreeFilledChar(5, 1, 0);
+    GFL_BGSystemFreeCharMemory(5, CHAR_POSITION(work->windowFrameChars), CHAR_SIZE(work->windowFrameChars));
+    GFL_BGSystemReleaseBG(5);
+    GFL_MessageDataFree(work->msgData);
     GFL_FontFree(work->font);
-    GFL_StrBufFree(work->stringBuffer);
-    GFL_StrBufFree(work->stringBufferFormatted);
-    GFL_BGSysSetBGEnabled(5, FALSE);
-    AppTaskMenuRes_Free(work->menuRes);
+    GFL_StringBufFree(work->stringBuffer);
+    GFL_StringBufFree(work->stringBufferFormatted);
+    GFL_BGSystemSetBGEnabled(5, FALSE);
+    AppTaskMenuResource_Free(work->menuResource);
     IrcBattleMatch_FreeGraphics(work);
 }
 
@@ -1361,11 +1363,11 @@ static void IrcBattleMatch_StateRestoreConnect(IrcBattleMatch *work) {
 
 static void IrcBattleMatch_StateQuitAnswerConnect(IrcBattleMatch *work) {
     if (AppTaskMenu_IsFlashFinished(work->menu)) {
-        u8 pos = AppTaskMenu_GetCursorPos(work->menu);
+        u8 pos = AppTaskMenu_GetCursorPosition(work->menu);
 
         AppTaskMenu_Free(work->menu);
         work->menu = NULL;
-        GFL_BGSysQueueScrLoad(6);
+        GFL_BGSystemQueueScriptLoad(6);
         if (pos == 0) {
             IrcBattleMatch_FreeWindows(work);
             IrcBattleMatch_Abort(work);
@@ -1379,10 +1381,10 @@ static void IrcBattleMatch_StateQuitAnswerConnect(IrcBattleMatch *work) {
 
 static void IrcBattleMatch_StateWaitBackWaiting(IrcBattleMatch *work) {
     if (AppTaskMenu_IsFlashFinished(work->menu)) {
-        AppTaskMenu_GetCursorPos(work->menu);
+        AppTaskMenu_GetCursorPosition(work->menu);
         AppTaskMenu_Free(work->menu);
         work->menu = NULL;
-        GFL_BGSysQueueScrLoad(6);
+        GFL_BGSystemQueueScriptLoad(6);
         IrcBattleMatch_SetState(work, IrcBattleMatch_StateShowQuitPromptWaiting);
     }
 }
@@ -1393,10 +1395,10 @@ static void IrcBattleMatch_StateWaitMembers(IrcBattleMatch *work) {
         return;
     }
     if (AppTaskMenu_IsFlashFinished(work->menu)) {
-        AppTaskMenu_GetCursorPos(work->menu);
+        AppTaskMenu_GetCursorPosition(work->menu);
         AppTaskMenu_Free(work->menu);
         work->menu = NULL;
-        GFL_BGSysQueueScrLoad(6);
+        GFL_BGSystemQueueScriptLoad(6);
         IrcBattleMatch_SetState(work, IrcBattleMatch_StateShowQuitPromptWaiting);
     }
 }
@@ -1420,13 +1422,13 @@ static void IrcBattleMatch_StateRestoreAfterConfirm(IrcBattleMatch *work) {
 
 static void IrcBattleMatch_StateConfirmAnswer(IrcBattleMatch *work) {
     if (AppTaskMenu_IsFlashFinished(work->menu)) {
-        u8 pos = AppTaskMenu_GetCursorPos(work->menu);
+        u8 pos = AppTaskMenu_GetCursorPosition(work->menu);
 
         AppTaskMenu_Free(work->menu);
         work->menu = NULL;
         if (pos == 0) {
             IrcBattleMatch_FreeWindows(work);
-            GFL_BGSysQueueScrLoad(6);
+            GFL_BGSystemQueueScriptLoad(6);
             IrcBattleMatch_SetState(work, IrcBattleMatch_StateShowWaitMenu);
         } else {
             IrcBattleMatch_FreeWindows(work);
@@ -1448,15 +1450,15 @@ static void IrcBattleMatch_StateShowQuitPromptConnect(IrcBattleMatch *work) {
     IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_QUIT_CONFIRM };
     u32 currentMessageId = work->currentMessageId;
 
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x180, 0x20, work->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x180, 0x20, work->heapId);
     IrcBattleMatch_ShowMessage(&msg, work);
     work->currentMessageId = currentMessageId;
     IrcBattleMatch_CreateYesNoMenu(work);
     GFL_TextRndResetColorIndexLUT();
-    if (work->buttonMan != NULL) {
-        GFL_BMN_Delete(work->buttonMan);
+    if (work->buttonManager != NULL) {
+        GFL_BMN_Delete(work->buttonManager);
     }
-    work->buttonMan = NULL;
+    work->buttonManager = NULL;
     IrcBattleMatch_SetState(work, IrcBattleMatch_StateQuitAnswerConnect);
 }
 
@@ -1464,7 +1466,7 @@ static void IrcBattleMatch_StateShowConfirmPrompt(IrcBattleMatch *work) {
     IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_MEMBERS_OK };
     u32 currentMessageId = work->currentMessageId;
 
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x180, 0x20, work->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x180, 0x20, work->heapId);
     IrcBattleMatch_ShowMessage(&msg, work);
     work->currentMessageId = currentMessageId;
     IrcBattleMatch_CreateYesNoMenu(work);
@@ -1493,11 +1495,11 @@ static void IrcBattleMatch_StateShowWaitMessage(IrcBattleMatch *work) {
 
 static void IrcBattleMatch_StateQuitAnswerWaiting(IrcBattleMatch *work) {
     if (AppTaskMenu_IsFlashFinished(work->menu)) {
-        u8 pos = AppTaskMenu_GetCursorPos(work->menu);
+        u8 pos = AppTaskMenu_GetCursorPosition(work->menu);
 
         AppTaskMenu_Free(work->menu);
         work->menu = NULL;
-        GFL_BGSysQueueScrLoad(6);
+        GFL_BGSystemQueueScriptLoad(6);
         if (pos == 0) {
             IrcBattleMatch_FreeWindows(work);
             IrcBattleMatch_Abort(work);
@@ -1513,50 +1515,50 @@ static void IrcBattleMatch_StateShowQuitPromptWaiting(IrcBattleMatch *work) {
     IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_QUIT_CONFIRM };
     u32 currentMessageId = work->currentMessageId;
 
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x180, 0x20, work->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x180, 0x20, work->heapId);
     IrcBattleMatch_ShowMessage(&msg, work);
     work->currentMessageId = currentMessageId;
     IrcBattleMatch_CreateYesNoMenu(work);
     GFL_TextRndResetColorIndexLUT();
-    if (work->buttonMan != NULL) {
-        GFL_BMN_Delete(work->buttonMan);
+    if (work->buttonManager != NULL) {
+        GFL_BMN_Delete(work->buttonManager);
     }
-    work->buttonMan = NULL;
+    work->buttonManager = NULL;
     IrcBattleMatch_SetState(work, IrcBattleMatch_StateQuitAnswerWaiting);
 }
 
 static void IrcBattleMatch_OnLeaderAnimEnd(u32 param, fx32 frame) {
     IrcBattleMatch *work = (IrcBattleMatch *)param;
-    u16 sequence = ClActor_GetSequence(work->actors[0]);
+    u16 sequence = CellActor_GetSequence(work->actors[0]);
 
     switch (sequence) {
     case 8:
-        ClActor_SetSequence(work->actors[0], 11);
+        CellActor_SetSequence(work->actors[0], 11);
         IrcBattleMatch_SetActorPosition(work, 200, 38, 0);
         IrcBattleMatch_CreateActor(work, 128, 113, 4, 2);
         break;
     case 11:
         break;
     default:
-        ClActor_SetSequence(work->actors[0], 8);
+        CellActor_SetSequence(work->actors[0], 8);
         break;
     }
 }
 
 static void IrcBattleMatch_OnPartnerAnimEnd(u32 param, fx32 frame) {
     IrcBattleMatch *work = (IrcBattleMatch *)param;
-    u16 sequence = ClActor_GetSequence(work->actors[2]);
+    u16 sequence = CellActor_GetSequence(work->actors[2]);
 
     switch (sequence) {
     case 9:
-        ClActor_SetSequence(work->actors[2], 10);
+        CellActor_SetSequence(work->actors[2], 10);
         IrcBattleMatch_SetActorPosition(work, 57, 154, 2);
         IrcBattleMatch_CreateActor(work, 128, 77, 5, 3);
         break;
     case 10:
         break;
     default:
-        ClActor_SetSequence(work->actors[2], 9);
+        CellActor_SetSequence(work->actors[2], 9);
         break;
     }
 }
@@ -1571,7 +1573,7 @@ static void IrcBattleMatch_StateShowMismatch(IrcBattleMatch *work) {
 
 // Updates the infrared multi battle's screen when the link goes up or down
 static void IrcBattleMatch_UpdateLinkChange(IrcBattleMatch *work) {
-    ClActorCallback callback;
+    CellActorCallback callback;
 
     IrcBattleMatch_FreeWindows(work);
     if (work->linkChanged == TRUE) {
@@ -1593,19 +1595,19 @@ static void IrcBattleMatch_UpdateLinkChange(IrcBattleMatch *work) {
         IrcBattleMatch_FreeActor(work, 1);
         IrcBattleMatch_FreeActor(work, 3);
         if (work->linked != 0) {
-            callback.type = CLACT_CALLBACK_LAST_FRAME;
+            callback.type = CELL_ACTOR_CALLBACK_LAST_FRAME;
             callback.param = (u32)work;
             callback.func = IrcBattleMatch_OnLeaderAnimEnd;
-            ClActor_SetAnimCallback(work->actors[0], &callback);
+            CellActor_SetAnimCallback(work->actors[0], &callback);
             callback.func = IrcBattleMatch_OnPartnerAnimEnd;
-            ClActor_SetAnimCallback(work->actors[2], &callback);
+            CellActor_SetAnimCallback(work->actors[2], &callback);
         }
         work->linkChanged = FALSE;
     }
     work->linkChangeFrames++;
     if (work->linkChangeFrames > 8 && work->palettePulse != 0) {
         work->linkChangePending = FALSE;
-        GFL_BGSysSetBGEnabled(1, FALSE);
+        GFL_BGSystemSetBGEnabled(1, FALSE);
     }
 }
 
@@ -1641,8 +1643,8 @@ static void IrcBattleMatch_StateConnectLoop(IrcBattleMatch *work) {
             IrcBattleMatch_FreeActor(work, 5);
             work->messagePending = FALSE;
             if (work->actors[0] != NULL) {
-                ClActor_SetAutoAnim(work->actors[0], FALSE);
-                ClActor_SetAutoAnim(work->actors[2], FALSE);
+                CellActor_SetAutoAnim(work->actors[0], FALSE);
+                CellActor_SetAutoAnim(work->actors[2], FALSE);
             }
         }
         IrcBattleMatch_MoveActor(work, 0, -2, 0);
@@ -1650,8 +1652,8 @@ static void IrcBattleMatch_StateConnectLoop(IrcBattleMatch *work) {
         work->bannerFrames++;
         if (work->bannerFrames > 30) {
             if (work->actors[0] != NULL) {
-                ClActor_SetVisible(work->actors[0], FALSE);
-                ClActor_SetVisible(work->actors[2], FALSE);
+                CellActor_SetVisible(work->actors[0], FALSE);
+                CellActor_SetVisible(work->actors[2], FALSE);
             }
             work->bannerActive = FALSE;
         }
@@ -1661,11 +1663,11 @@ static void IrcBattleMatch_StateConnectLoop(IrcBattleMatch *work) {
         return;
     }
     if (AppTaskMenu_IsFlashFinished(work->menu)) {
-        u8 pos = AppTaskMenu_GetCursorPos(work->menu);
+        u8 pos = AppTaskMenu_GetCursorPosition(work->menu);
 
         AppTaskMenu_Free(work->menu);
         work->menu = NULL;
-        GFL_BGSysQueueScrLoad(6);
+        GFL_BGSystemQueueScriptLoad(6);
         if (work->backOnly) {
             IrcBattleMatch_SetState(work, IrcBattleMatch_StateShowQuitPromptConnect);
         } else if (pos == 0) {
@@ -1733,14 +1735,14 @@ static BOOL IrcBattleMatch_Main(GameProc *proc, u32 *state, void *param, void *w
         AppTaskMenu_Update(work->menu);
     }
     if (work->taskWindow0 != NULL) {
-        AppTaskMenuWin_Update(work->taskWindow0);
+        AppTaskMenuWindow_Update(work->taskWindow0);
     }
     if (work->taskWindow1 != NULL) {
-        AppTaskMenuWin_Update(work->taskWindow1);
+        AppTaskMenuWindow_Update(work->taskWindow1);
     }
-    GFL_BGSysMoveBG(4, BG_MOVE_SET_Y, work->scrollY);
+    GFL_BGSystemMoveBG(4, BG_MOVE_SET_Y, work->scrollY);
     work->scrollY--;
-    ClActSys_Draw();
+    CellActorSystem_Draw();
     PrintQueue_Main(work->printQueue);
     if (GFL_NetErrCheck()) {
         GFL_NetErrMarkShown();
@@ -1766,21 +1768,21 @@ static BOOL IrcBattleMatch_Exit(GameProc *proc, u32 *state, void *param, void *w
         AppTaskMenu_Free(work->menu);
     }
     if (work->taskWindow0 != NULL) {
-        AppTaskMenuWin_Free(work->taskWindow0);
+        AppTaskMenuWindow_Free(work->taskWindow0);
     }
     if (work->taskWindow1 != NULL) {
-        AppTaskMenuWin_Free(work->taskWindow1);
+        AppTaskMenuWindow_Free(work->taskWindow1);
     }
-    if (work->buttonMan != NULL) {
-        GFL_BMN_Delete(work->buttonMan);
+    if (work->buttonManager != NULL) {
+        GFL_BMN_Delete(work->buttonManager);
     }
     GFL_HeapFree(work->paletteBackup);
-    work->buttonMan = NULL;
+    work->buttonManager = NULL;
     GFL_WordSetSystemFree(work->wordSet);
     IrcBattleMatch_FreeScreen(work);
     GFL_TCBRemove(work->vblankTcb);
-    ClActUnit_Delete(work->actUnit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(work->actUnit);
+    CellActorSystem_Delete();
     PrintQueue_Clear(work->printQueue);
     PrintQueue_Free(work->printQueue);
     if (work->extraTask != NULL) {

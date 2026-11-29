@@ -164,7 +164,7 @@ typedef struct {
 // The icons of a Pokémon's six markings in the summary, then of its rare and Pokérus flags, all made from one set of
 // overlay 139's resources
 typedef struct {
-    UIObjRes res;
+    UIObjResource res;
     BOOL loaded;
     CellActor *icons[8];
 } TradeMarkIcons;
@@ -185,9 +185,9 @@ typedef struct {
     u8 party[6];
 } TradeBoxColors;
 
-// The OBJ resources of the work's objRes: the palettes, the characters, then the cells with their animations, of the
-// Pokémon icons, the lower screen's sprites (the touch bar's and the icons' cursors), the upper screen's, the common
-// UI's, the trade demo's and the negotiation's icons
+// The OBJ resources of the work's objResource: the palettes, the characters, then the cells with their animations, of
+// the Pokémon icons, the lower screen's sprites (the touch bar's and the icons' cursors), the upper screen's, the
+// common UI's, the trade demo's and the negotiation's icons
 enum {
     TRADE_OBJRES_PLTT_ICON,
     TRADE_OBJRES_PLTT_SUB,
@@ -210,7 +210,7 @@ enum {
     TRADE_OBJRES_COUNT,
 };
 
-// The first of each kind of resource in objRes
+// The first of each kind of resource in objResource
 #define TRADE_OBJRES_PLTT TRADE_OBJRES_PLTT_ICON
 #define TRADE_OBJRES_CHAR TRADE_OBJRES_CHAR_SUB
 #define TRADE_OBJRES_CELL TRADE_OBJRES_CELL_ICON
@@ -257,7 +257,7 @@ struct PokemonTradeWork {
     AppTaskMenu *menu;
     // The items of the menu, built for each menu
     AppTaskMenuItem menuItems[8];
-    AppTaskMenuRes *taskMenuRes;
+    AppTaskMenuRes *taskMenuResource;
     // The window of a Pokémon's summary
     BmpWin *summaryWindow;
     // The windows of the boxes' names over the strip, and the party's
@@ -298,19 +298,19 @@ struct PokemonTradeWork {
     // The scene's camera
     G3DCamera *sceneCamera;
     MultiCellSpriteSystem *mcssSys;
-    MULTI_CELL_SPRITE *mcss[4];
+    MULTI_CELL_SPRITE *multiCellSprite[4];
     // Set once the demo's first sprite has finished its animation, which the wait-demo states wait for
     u32 demoAnimDone;
     u32 unk858;
     // The moves of the demo's sprites
     TradeMcssMove *multiCellSpriteMoves[4];
-    // The BG characters of frames 2, 5 and 7, as GFL_BGSysLoadArcNCGRDynamic returns them
+    // The BG characters of frames 2, 5 and 7, as GFL_BGSystemLoadArcNCGRDynamic returns them
     u32 bg2Chars;
     u32 bg5Chars;
     u32 bg7Chars;
     u8 padding878[0x4];
     // The OBJ resources, indexed by TRADE_OBJRES_*
-    u32 objRes[18];
+    u32 objResource[18];
     // The Poké Ball icons of the summary and of the two sides
     PokemonTradeSprite ballIcons[3];
     // The type icons: two pages of two, the page turning in the summary
@@ -334,7 +334,7 @@ struct PokemonTradeWork {
     u8 iconSexes[12][5];
     u8 iconColumns[12][5];
     // Where each marked icon is, and whether it is marked, matching the box the partner looks at
-    ClActorPos iconPosition[12][5];
+    CellActorPosition iconPosition[12][5];
     u8 iconMarked[12][5];
     // The save between the two machines
     NetSave *netSave;
@@ -353,11 +353,11 @@ struct PokemonTradeWork {
     u32 heldMoved;
     // The Pokémon icon held by the stylus, where it was picked up and the stylus's offset from it
     CellActor *heldIcon;
-    ClActorPos heldPos;
+    CellActorPosition heldPosition;
     s16 heldOffsetX;
     s16 heldOffsetY;
     // Where the held icon was the frame before, which gives the motion it is let go with
-    ClActorPos heldPreviousPosition;
+    CellActorPosition heldPreviousPosition;
     // Whether the held icon is still only tapped, not dragged away
     u32 heldTap;
     // The cursor of the keys in the strip
@@ -445,7 +445,7 @@ struct PokemonTradeWork {
     // The curve the carried icon flies along when it is let go, and the frames left of its flight
     TradeCurve curve;
     // The wait on the message being printed
-    AppPrintsysCommon printWait;
+    AppPrintSystemCommon printWait;
     s16 curveTimer;
     // How far the panels of a negotiation have slid off
     s16 panelSlide;

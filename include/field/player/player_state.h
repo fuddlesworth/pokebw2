@@ -11,8 +11,8 @@
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 typedef enum {
     FIELD_PLAYER_EXSTATE_NONE = 0x0,
-    FLD_PLAYER_EXSTATE_CYCLING = 0x1,
-    FLD_PLAYER_EXSTATE_SURF = 0x2,
+    FIELD_PLAYER_EXSTATE_CYCLING = 0x1,
+    FIELD_PLAYER_EXSTATE_SURF = 0x2,
     FIELD_PLAYER_EXSTATE_DIVE = 0x3,
 } PlayerExState;
 
@@ -33,18 +33,18 @@ struct PlayerState {
 u32 FieldPlayerState_GetExState(PlayerState *playerState);
 u16 FieldPlayerState_GetObjCode(PlayerState *playerState);
 void FieldPlayerState_SetObjCode(PlayerState *playerState, u16 objCode);
-u16 PlayerState_CalcDirection(PlayerState *playerState);
-VecFx32 *PlayerState_GetWPos(PlayerState *playerState);
-RailPosition *PlayerState_GetRailPos(PlayerState *playerState);
+u16 PlayerState_CalculationDirection(PlayerState *playerState);
+VecFx32 *PlayerState_GetWPosition(PlayerState *playerState);
+RailPosition *PlayerState_GetRailPosition(PlayerState *playerState);
 // Whether the player is on a rail, which PlayerState_SetIsRail sets
 u8 PlayerState_IsRail(PlayerState *playerState);
 u16 PlayerState_GetZoneID(PlayerState *playerState);
 void PlayerState_SetIsRail(PlayerState *playerState, BOOL isRail);
-void PlayerState_SetRailPos(PlayerState *playerState, const RailPosition *pos);
+void PlayerState_SetRailPosition(PlayerState *playerState, const RailPosition *pos);
 void PlayerState_SetRotation(PlayerState *playerState, u16 angle);
 u16 PlayerState_GetRotation(PlayerState *playerState); // the rotation that PlayerState_SetRotation sets
-void PlayerState_SetRotationByDir(PlayerState *playerState, u16 dir);
-void PlayerState_SetWPos(PlayerState *playerState, VecFx32 *pos);
+void PlayerState_SetRotationByDirection(PlayerState *playerState, u16 dir);
+void PlayerState_SetWPosition(PlayerState *playerState, VecFx32 *pos);
 void PlayerState_SetZoneID(PlayerState *playerState, u16 zoneId);
 void SetPlayerSpecialState(PlayerState *playerState, u32 state);
 

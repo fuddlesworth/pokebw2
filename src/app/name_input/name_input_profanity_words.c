@@ -18,7 +18,7 @@ ProfWordLists *ProfWord_LoadLists(HeapID heapId) {
     ProfWordLists *lists = GFL_HeapAllocate(heapId, sizeof(ProfWordLists), TRUE, "prof_word.c", 56);
 
     for (i = 0; i < PROF_WORD_LIST_COUNT; i++) {
-        lists->lists[i] = GFL_ArcSysReadHeapNewLZGetLen(ARCID_PROF_WORD, i, FALSE, heapId, &lists->sizes[i]);
+        lists->lists[i] = GFL_ArcSystemReadHeapNewLZGetLen(ARCID_PROF_WORD, i, FALSE, heapId, &lists->sizes[i]);
         _decryptData(lists->lists[i], lists->sizes[i], PROF_WORD_SEED);
     }
     return lists;
@@ -59,7 +59,7 @@ BOOL ProfWord_Check(ProfWordLists *lists, const u16 *name, HeapID heapId) {
 
     for (i = 0; i < PROF_WORD_LIST_COUNT; i++) {
         if (lists == NULL) {
-            list = GFL_ArcSysReadHeapNewLZGetLen(ARCID_PROF_WORD, i, FALSE, heapId, &size);
+            list = GFL_ArcSystemReadHeapNewLZGetLen(ARCID_PROF_WORD, i, FALSE, heapId, &size);
             _decryptData(list, size, PROF_WORD_SEED);
         } else {
             list = lists->lists[i];
@@ -97,7 +97,7 @@ static BOOL ProfWord_Compare(const u16 *name, const u16 *word) {
         if (name[i] != word[i]) {
             return FALSE;
         }
-        if (name[i] == GFL_StrBufGetTerminator() && word[i] == GFL_StrBufGetTerminator()) {
+        if (name[i] == GFL_StringBufGetTerminator() && word[i] == GFL_StringBufGetTerminator()) {
             return TRUE;
         }
     }

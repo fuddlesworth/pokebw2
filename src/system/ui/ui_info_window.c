@@ -91,7 +91,7 @@ static inline const u16 *InfoWindow_GetSignalColors(u8 on) {
     return sSignalColors[on];
 }
 
-void InfoWin_Init(u8 bg, u8 palette, GameData *gameData, HeapID heapId) {
+void InfoWindow_Init(u8 bg, u8 palette, GameData *gameData, HeapID heapId) {
     sInfoWindow = GFL_HeapAllocate(heapId, sizeof(InfoWindow), FALSE, "infowin.c", 259);
     MI_CpuFill8(sInfoWindow, 0, sizeof(InfoWindow));
     sInfoWindow->bg = bg;
@@ -108,13 +108,13 @@ void InfoWin_Init(u8 bg, u8 palette, GameData *gameData, HeapID heapId) {
         sInfoWindow->showBeacons = FALSE;
     }
     sInfoWindow->blinkFrame = 0;
-    InfoWin_Update();
+    InfoWindow_Update();
     sInfoWindow->flags = INFOWIN_DRAW_ALL;
 }
 
-void InfoWin_Update(void) {
+void InfoWindow_Update(void) {
     BOOL connected = FALSE;
-    u8 connectNum = 0;
+    u8 connectNumber = 0;
     GFLNetInitData *netInit = NULL;
     u32 status;
     int beacon;
@@ -135,16 +135,16 @@ void InfoWin_Update(void) {
     }
     if (GFL_NetIsInitialized() == TRUE) {
         netInit = GFL_NetGetInitData();
-        connectNum = GFL_NetGetNegotiatedCount();
+        connectNumber = GFL_NetGetNegotiatedCount();
         if (GFL_NetIsWifi() == TRUE) {
             connected = TRUE;
         }
     }
 
-    if (connectNum < 2 && connected == FALSE) {
-        status = WihDwc_GetStatus(sInfoWindow->wifiList);
+    if (connectNumber < 2 && connected == FALSE) {
+        status = WirelessScanDwc_GetStatus(sInfoWindow->wifiList);
         beacon = 0;
-        if (sInfoWindow->showBeacons == TRUE && GameBeaconSys_GetNextNew(&beacon) != 30) {
+        if (sInfoWindow->showBeacons == TRUE && GameBeaconSystem_GetNextNew(&beacon) != 30) {
             sInfoWindow->flags = sInfoWindow->flags | INFOWIN_DRAW_SIGNAL;
             sInfoWindow->flags = sInfoWindow->flags | INFOWIN_BEACON_FOUND;
         } else {
@@ -223,10 +223,10 @@ void InfoWin_Update(void) {
     }
 }
 
-void InfoWin_Exit(void) {
+void InfoWindow_Exit(void) {
     if (sInfoWindow != NULL) {
         GFL_TCBRemove(sInfoWindow->vblankTask);
-        GFL_BGSysFreeCharMemory(sInfoWindow->bg, sInfoWindow->charBase, INFOWIN_CHAR_SIZE);
+        GFL_BGSystemFreeCharMemory(sInfoWindow->bg, sInfoWindow->charBase, INFOWIN_CHAR_SIZE);
         GFL_HeapFree(sInfoWindow);
         sInfoWindow = NULL;
     }
@@ -258,7 +258,7 @@ static void InfoWindow_VBlankTask(TCB *tcb, void *data) {
         clock[7] = sInfoWindow->charBase + ((sInfoWindow->palette << 12) + (sInfoWindow->colon ? 0x1b : 0x1f));
         clock[8] = clock[3] + 0x10;
         clock[9] = clock[4] + 0x10;
-        GFL_BGSysLoadScrArea(sInfoWindow->bg, 1, 0, 5, 2, clock, 0, 0, 5, 2);
+        GFL_BGSystemLoadScriptArea(sInfoWindow->bg, 1, 0, 5, 2, clock, 0, 0, 5, 2);
         redraw = TRUE;
         sInfoWindow->flags -= INFOWIN_DRAW_CLOCK;
     }
@@ -326,13 +326,13 @@ static void InfoWindow_VBlankTask(TCB *tcb, void *data) {
         battery[2] = battery[0] + 0x10;
         battery[1] = battery[0] + 0x400;
         battery[3] = battery[2] + 0x400;
-        GFL_BGSysLoadScrArea(sInfoWindow->bg, 28, 0, 2, 2, battery, 0, 0, 2, 2);
+        GFL_BGSystemLoadScriptArea(sInfoWindow->bg, 28, 0, 2, 2, battery, 0, 0, 2, 2);
         InfoWindow_LoadPalette(13, sBatteryColor, 1);
         redraw = TRUE;
         sInfoWindow->flags -= INFOWIN_DRAW_BATTERY;
     }
     if (redraw == TRUE) {
-        GFL_BGSysLoadScr(sInfoWindow->bg);
+        GFL_BGSystemLoadScript(sInfoWindow->bg);
     }
 }
 
@@ -345,14 +345,14 @@ static void InfoWindow_LoadScreen(u16 tile, u8 palette, u8 x, u8 y, u8 width, u8
             screen[i + j * width] = sInfoWindow->charBase + (tile + (palette << 12) + i + j * 16);
         }
     }
-    GFL_BGSysLoadScrArea(sInfoWindow->bg, x, y, width, height, screen, 0, 0, width, height);
+    GFL_BGSystemLoadScriptArea(sInfoWindow->bg, x, y, width, height, screen, 0, 0, width, height);
 }
 
 static void InfoWindow_LoadPalette(u16 color, const u16 *colors, u16 count) {
     u16 size = count * sizeof(u16);
     u16 offset = (color + sInfoWindow->palette * 16) * sizeof(u16);
 
-    GFL_BGSysUploadStdPalette(sInfoWindow->bg, colors, size, offset);
+    GFL_BGSystemUploadStdPalette(sInfoWindow->bg, colors, size, offset);
 }
 
 static void InfoWindow_LoadGraphics(u8 bg, u8 palette, HeapID heapId) {
@@ -363,14 +363,14 @@ static void InfoWindow_LoadGraphics(u8 bg, u8 palette, HeapID heapId) {
     if (bg > 3) {
         paletteType = PALTYPE_SUB_BG;
     }
-    arc = GFL_ArcSysCreateFileHandle(ARCID_INFOWIN, heapId);
-    sInfoWindow->charBase = GFL_BGSysAllocChar(bg, INFOWIN_CHAR_SIZE, TRUE);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_INFOWIN, heapId);
+    sInfoWindow->charBase = GFL_BGSystemAllocChar(bg, INFOWIN_CHAR_SIZE, TRUE);
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, paletteType, palette * 32, 32, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 1, bg, sInfoWindow->charBase, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 1, bg, sInfoWindow->charBase, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
-    GFL_BGSysFillScrArea(bg, sInfoWindow->charBase + 0xf, 0, 0, 32, 1, palette);
-    GFL_BGSysFillScrArea(bg, sInfoWindow->charBase + 0x1f, 0, 1, 32, 1, palette);
-    GFL_BGSysLoadScr(bg);
+    GFL_BGSystemFillScriptArea(bg, sInfoWindow->charBase + 0xf, 0, 0, 32, 1, palette);
+    GFL_BGSystemFillScriptArea(bg, sInfoWindow->charBase + 0x1f, 0, 1, 32, 1, palette);
+    GFL_BGSystemLoadScript(bg);
 }
 
 static void InfoWindow_UpdateClock(void) {

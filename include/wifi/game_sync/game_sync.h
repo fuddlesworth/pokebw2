@@ -11,7 +11,7 @@
 
 // Game Sync and the Dream World account, overlay 199. Game Sync's event (field/event_gsync.h) runs the menu,
 // then Game Sync itself, and the start menu's Game Sync settings run the account screens
-#define OVERLAY_GSYNC OVERLAY_ID(199)
+#define OVERLAY_GAME_SYNC OVERLAY_ID(199)
 
 // Results of the Game Sync procs
 enum {
@@ -81,7 +81,7 @@ typedef struct {
     BOOL fromWifiSettings;
 } EventGameSync;
 
-// PDWACC_PROC_FUNCTIONS's parameter, from the start menu's Game Sync settings
+// PDW_ACCOUNT_PROC_FUNCTIONS's parameter, from the start menu's Game Sync settings
 typedef struct {
     GameData *gameData;
     void *loginBuffer;
@@ -94,8 +94,8 @@ typedef struct {
 
 // Whether the account screens create the account or only show the Game Sync ID
 enum {
-    PDWACC_MODE_CREATE,
-    PDWACC_MODE_SHOW_ID,
+    PDW_ACCOUNT_MODE_CREATE,
+    PDW_ACCOUNT_MODE_SHOW_ID,
 };
 
 // The Game Sync menu (gsync_menu.c): Game Sync, the Wi-Fi settings or back
@@ -105,6 +105,6 @@ extern const GameProcFunctions GAME_SYNC_SETTINGS_PROC_FUNCTIONS;
 // Game Sync itself (gsync_state.c)
 extern const GameProcFunctions GAME_SYNC_PROC_FUNCTIONS;
 // The Dream World account screens (pdwacc_state.c), which the Game Sync settings start
-extern const GameProcFunctions PDWACC_PROC_FUNCTIONS;
+extern const GameProcFunctions PDW_ACCOUNT_PROC_FUNCTIONS;
 
 #endif // POKEBW2_WIFI_GAME_SYNC_GAME_SYNC_H

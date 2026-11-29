@@ -81,12 +81,12 @@ BOOL HallOfFamePCSequence_Main(HallOfFamePCWork *wk) {
 static u32 HallOfFamePCSequence_Init(HallOfFamePCWork *wk) {
     GFL_OvlLoad(OVERLAY_ID(139));
 
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     G2_BlendNone();
     G2S_BlendNone();
     // The main engine drives the touch screen
-    GFL_BGSysSetDisplayLayout(GX_DISP_SELECT_SUB_MAIN);
+    GFL_BGSystemSetDisplayLayout(GX_DISP_SELECT_SUB_MAIN);
     GX_SetMasterBrightness(-16);
     GXS_SetMasterBrightness(-16);
 
@@ -119,8 +119,8 @@ static u32 HallOfFamePCSequence_Release(HallOfFamePCWork *wk) {
     GXS_SetMasterBrightness(-16);
     G2_BlendNone();
     G2S_BlendNone();
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
 
     GFL_OvlUnload(OVERLAY_ID(139));
     return HALL_OF_FAME_PC_SEQUENCE_END;
@@ -151,28 +151,28 @@ static u32 HallOfFamePCSequence_PageMain(HallOfFamePCWork *wk) {
     switch (ret) {
     case HALL_OF_FAME_PC_UI_LEFT:
         if (HallOfFamePCSequence_MovePage(wk, -1) == TRUE) {
-            GFL_SndSEPlay(SEQ_SE_SELECT4);
+            GFL_SoundSEPlay(SEQ_SE_SELECT4);
             return HallOfFamePCSequence_SetButtonAnim(wk, HALL_OF_FAME_PC_OBJ_ARROW_LEFT, 12,
                                                       HALL_OF_FAME_PC_SEQUENCE_PAGE_CHANGE);
         }
         break;
     case HALL_OF_FAME_PC_UI_RIGHT:
         if (HallOfFamePCSequence_MovePage(wk, 1) == TRUE) {
-            GFL_SndSEPlay(SEQ_SE_SELECT4);
+            GFL_SoundSEPlay(SEQ_SE_SELECT4);
             return HallOfFamePCSequence_SetButtonAnim(wk, HALL_OF_FAME_PC_OBJ_ARROW_RIGHT, 13,
                                                       HALL_OF_FAME_PC_SEQUENCE_PAGE_CHANGE);
         }
         break;
     case HALL_OF_FAME_PC_UI_CLOSE:
-        GFL_SndSEPlay(SEQ_SE_CLOSE1);
+        GFL_SoundSEPlay(SEQ_SE_CLOSE1);
         wk->param->result = HALL_OF_FAME_PC_RESULT_CLOSE;
         return HallOfFamePCSequence_SetButtonAnim(wk, HALL_OF_FAME_PC_OBJ_CLOSE, 8, HALL_OF_FAME_PC_SEQUENCE_END_SET);
     case HALL_OF_FAME_PC_UI_RETURN:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         wk->param->result = HALL_OF_FAME_PC_RESULT_RETURN;
         return HallOfFamePCSequence_SetButtonAnim(wk, HALL_OF_FAME_PC_OBJ_RETURN, 9, HALL_OF_FAME_PC_SEQUENCE_END_SET);
     case HALL_OF_FAME_PC_UI_DECIDE:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         wk->pokemonNext = wk->pokemonPosition;
         return HALL_OF_FAME_PC_SEQUENCE_POKEMON_IN;
     case HALL_OF_FAME_PC_UI_POKEMON:
@@ -182,7 +182,7 @@ static u32 HallOfFamePCSequence_PageMain(HallOfFamePCWork *wk) {
     case HALL_OF_FAME_PC_UI_POKEMON + 4:
     case HALL_OF_FAME_PC_UI_POKEMON + 5:
         wk->pokemonNext = ret - HALL_OF_FAME_PC_UI_POKEMON;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return HALL_OF_FAME_PC_SEQUENCE_POKEMON_IN;
     }
     return HALL_OF_FAME_PC_SEQUENCE_PAGE_MAIN;
@@ -205,19 +205,19 @@ enum {
 static u32 HallOfFamePCSequence_PokemonIn(HallOfFamePCWork *wk) {
     s8 pos;
 
-    switch (wk->subSeq) {
+    switch (wk->subSequence) {
     case HALL_OF_FAME_PC_SUBSEQ_START_FADE:
         HallOfFamePCObj_SetAnim(wk, HALL_OF_FAME_PC_OBJ_ARROW_LEFT, 18);
         HallOfFamePCObj_SetAnim(wk, HALL_OF_FAME_PC_OBJ_ARROW_RIGHT, 19);
         HallOfFamePCObj_SetAnim(wk, HALL_OF_FAME_PC_OBJ_CLOSE, 14);
-        GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG1, TRUE);
+        GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1, TRUE);
         HallOfFamePCObj_SetPokemonFade(wk, TRUE);
         HallOfFamePCMain_BlendPokemonPalettes(wk);
-        wk->subSeq++;
+        wk->subSequence++;
         break;
     case HALL_OF_FAME_PC_SUBSEQ_WAIT_FADE:
         if (HallOfFamePCMain_IsPaletteFading(wk) == FALSE) {
-            wk->subSeq = HALL_OF_FAME_PC_SUBSEQ_START_FADE;
+            wk->subSequence = HALL_OF_FAME_PC_SUBSEQ_START_FADE;
             pos = wk->pokemonPosition;
             if (wk->pokemonNext == pos) {
                 wk->pokemonPosition = wk->pokemonNext;
@@ -232,7 +232,7 @@ static u32 HallOfFamePCSequence_PokemonIn(HallOfFamePCWork *wk) {
                 wk->speed = sHallOfFamePCSequenceTurnSpeed[wk->teams[wk->page].count - 1];
                 HallOfFamePCSequence_SetTurn(wk, HallOfFamePCSequence_CountTurnSteps(wk, pos, wk->pokemonNext, -1));
             }
-            GFL_SndSEPlay(SEQ_SE_TRIPLE_S);
+            GFL_SoundSEPlay(SEQ_SE_TRIPLE_S);
             return HALL_OF_FAME_PC_SEQUENCE_POKEMON_TURN;
         }
         break;
@@ -254,7 +254,7 @@ static u32 HallOfFamePCSequence_PokemonMain(HallOfFamePCWork *wk) {
         if (HallOfFamePCSequence_MovePokemon(wk, 1) == TRUE) {
             wk->speed = -sHallOfFamePCSequenceTurnSpeed[wk->teams[wk->page].count - 1];
             HallOfFamePCSequence_SetTurn(wk, -1);
-            GFL_SndSEPlay(SEQ_SE_TRIPLE_S);
+            GFL_SoundSEPlay(SEQ_SE_TRIPLE_S);
             return HALL_OF_FAME_PC_SEQUENCE_POKEMON_TURN;
         }
         break;
@@ -262,12 +262,12 @@ static u32 HallOfFamePCSequence_PokemonMain(HallOfFamePCWork *wk) {
         if (HallOfFamePCSequence_MovePokemon(wk, -1) == TRUE) {
             wk->speed = sHallOfFamePCSequenceTurnSpeed[wk->teams[wk->page].count - 1];
             HallOfFamePCSequence_SetTurn(wk, 1);
-            GFL_SndSEPlay(SEQ_SE_TRIPLE_S);
+            GFL_SoundSEPlay(SEQ_SE_TRIPLE_S);
             return HALL_OF_FAME_PC_SEQUENCE_POKEMON_TURN;
         }
         break;
     case HALL_OF_FAME_PC_UI_RETURN:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return HallOfFamePCSequence_SetButtonAnim(wk, HALL_OF_FAME_PC_OBJ_RETURN, 9,
                                                   HALL_OF_FAME_PC_SEQUENCE_POKEMON_OUT);
     case HALL_OF_FAME_PC_UI_POKEMON:
@@ -288,7 +288,7 @@ static u32 HallOfFamePCSequence_PokemonMain(HallOfFamePCWork *wk) {
                 HallOfFamePCSequence_SetTurn(
                     wk, HallOfFamePCSequence_CountTurnSteps(wk, pos, ret - HALL_OF_FAME_PC_UI_POKEMON, -1));
             }
-            GFL_SndSEPlay(SEQ_SE_TRIPLE_S);
+            GFL_SoundSEPlay(SEQ_SE_TRIPLE_S);
             return HALL_OF_FAME_PC_SEQUENCE_POKEMON_TURN;
         }
         break;
@@ -300,12 +300,12 @@ static u32 HallOfFamePCSequence_PokemonMain(HallOfFamePCWork *wk) {
 }
 
 static u32 HallOfFamePCSequence_PokemonOut(HallOfFamePCWork *wk) {
-    switch (wk->subSeq) {
+    switch (wk->subSequence) {
     case HALL_OF_FAME_PC_SUBSEQ_START_FADE:
         HallOfFamePCObj_SetPokemonFade(wk, FALSE);
         HallOfFamePCMain_BlendPokemonPalettes(wk);
-        GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG1, FALSE);
-        wk->subSeq++;
+        GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1, FALSE);
+        wk->subSequence++;
         break;
     case HALL_OF_FAME_PC_SUBSEQ_WAIT_FADE:
         if (HallOfFamePCMain_IsPaletteFading(wk) == FALSE) {
@@ -313,7 +313,7 @@ static u32 HallOfFamePCSequence_PokemonOut(HallOfFamePCWork *wk) {
             HallOfFamePCObj_SetAnim(wk, HALL_OF_FAME_PC_OBJ_ARROW_RIGHT, 5);
             HallOfFamePCObj_SetAnim(wk, HALL_OF_FAME_PC_OBJ_CLOSE, 0);
             HallOfFamePCBmp_ClearPokemonInfo(wk);
-            wk->subSeq = HALL_OF_FAME_PC_SUBSEQ_START_FADE;
+            wk->subSequence = HALL_OF_FAME_PC_SUBSEQ_START_FADE;
             return HALL_OF_FAME_PC_SEQUENCE_PAGE_MAIN;
         }
         break;

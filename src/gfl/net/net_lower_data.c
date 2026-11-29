@@ -273,7 +273,7 @@ void NetLdata_RecvHeader(int netId, int size, const void *data, void *work, NetH
     switch (header->type) {
     case NET_LDATA_HEADER_START:
         // clang-format off
-        GFL_ASSERT_MSG(header->size <= netLdataWork->postWork[netId]->bufferSize, "BufferSize is not enough!![%x][%x]\n",
+        GFL_ASSERT_MESSAGE(header->size <= netLdataWork->postWork[netId]->bufferSize, "BufferSize is not enough!![%x][%x]\n",
                        netLdataWork->postWork[netId]->bufferSize, header->size);
         // clang-format on
         netLdataWork->postWork[netId]->size = header->size;

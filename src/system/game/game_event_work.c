@@ -69,13 +69,13 @@ static u8 *EventWork_GetFlagBytePtr(EventWork *eventWork, u16 flag) {
     return &sTempFlags[(flag - EVENT_FLAG_TEMP_0) / 8];
 }
 
-u16 *EventWork_GetWkPtr(EventWork *eventWork, u16 work) {
+u16 *EventWork_GetWorkPtr(EventWork *eventWork, u16 work) {
     return &eventWork->works[work - EVENT_WORK_0x4000];
 }
 
 // Clears the work values from first up to, but not including, last
 void EventWork_WorkResetRange(EventWork *eventWork, u16 first, u16 last) {
-    MI_CpuFill8(EventWork_GetWkPtr(eventWork, first), 0, (last - first) * sizeof(u16));
+    MI_CpuFill8(EventWork_GetWorkPtr(eventWork, first), 0, (last - first) * sizeof(u16));
 }
 
 void EventWork_ResetDailyFlags(EventWork *eventWork) {

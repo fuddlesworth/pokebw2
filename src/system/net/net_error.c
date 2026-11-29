@@ -198,8 +198,8 @@ static void GFL_NetErrDisplayMessage(u32 fatal, BOOL disconnecting);
 static void GFL_NetErrGameUpdate(void);
 
 static const ErrorWindowGraphics FATAL_ERROR_G2D_RESIDS[ERROR_WINDOW_COUNT] = {
-    { ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRA_CHAR, ERROR_WINDOW_GRA_SCRN, ERROR_WINDOW_GRA_PLTT },
-    { ARCID_ASSERT_WINDOW_GRA, ERROR_WINDOW_GRA_CHAR, ERROR_WINDOW_GRA_SCRN, ERROR_WINDOW_GRA_PLTT },
+    { ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRAPHIC_CHAR, ERROR_WINDOW_GRAPHIC_SCRN, ERROR_WINDOW_GRAPHIC_PLTT },
+    { ARCID_ASSERT_WINDOW_GRA, ERROR_WINDOW_GRAPHIC_CHAR, ERROR_WINDOW_GRAPHIC_SCRN, ERROR_WINDOW_GRAPHIC_PLTT },
 };
 
 // The message of each Wi-Fi error on a DS, and on a DSi, whose messages name the system's own settings
@@ -348,7 +348,7 @@ void GFL_NetErrShowScreen(void) {
     if (!GFL_NetErrIsReady()) {
         return;
     }
-    GFL_SndStop();
+    GFL_SoundStop();
     GFL_NetErrDisplayInit(FALSE, FALSE);
     GX_VBlankIntr(TRUE);
     WmIcon_Show();
@@ -449,7 +449,7 @@ void GFL_NetErrRecordWifi(u32 message) {
     }
 }
 
-void AssertFailErrorDisp(void) {
+void AssertFailErrorDisplay(void) {
     GFLNetErrWork *work = &g_GflNetErr;
 
     GFL_HeapFree(work->charBuf);
@@ -577,8 +577,8 @@ static void GFL_NetErrDisplayInit(u32 fatal, BOOL disconnecting) {
 #endif
     G2_BlendNone();
     G2S_BlendNone();
-    work->subEnabledBGs = GFL_BGSysGetEnabledBGsB();
-    GFL_BGSysSetEnabledBGsB(0);
+    work->subEnabledBGs = GFL_BGSystemGetEnabledBGsB();
+    GFL_BGSystemSetEnabledBGsB(0);
     work->subBackdrop = *(u16 *)HW_DB_BG_PLTT;
     *(u16 *)HW_DB_BG_PLTT = GX_RGB(10, 23, 31);
     if (g_GflNetErr.netType == NET_ERR_TYPE_ASSERT) {
@@ -603,7 +603,7 @@ static void GFL_NetErrRestore(BOOL keepDark) {
     GX_SetMasterBrightness(-16);
     GXS_SetMasterBrightness(-16);
     *(u16 *)HW_DB_BG_PLTT = work->subBackdrop;
-    GFL_BGSysSetEnabledBGsB(work->subEnabledBGs);
+    GFL_BGSystemSetEnabledBGsB(work->subEnabledBGs);
     reg_G2_BLDCNT = work->blend;
     reg_G2S_DB_BLDCNT = work->subBlend;
     MI_CpuCopy16(work->charBuf, G2_GetBG1CharPtr(), SAVED_CHAR_SIZE);
@@ -650,21 +650,21 @@ static void loadErrorBackground(int window) {
     MIi_CpuClear32(0, G2_GetBG1CharPtr(), SAVED_CHAR_SIZE);
 
     arcId = FATAL_ERROR_G2D_RESIDS[window].arcId;
-    file = GFL_ArcSysReadHeapNewLZ(arcId, FATAL_ERROR_G2D_RESIDS[window].charId, FALSE, HEAPID_USER);
+    file = GFL_ArcSystemReadHeapNewLZ(arcId, FATAL_ERROR_G2D_RESIDS[window].charId, FALSE, HEAPID_USER);
     if (NNS_G2dGetUnpackedBGCharacterData(file, &chars)) {
         DC_FlushRange(chars->pRawData, chars->szByte);
         MI_CpuCopy16(chars->pRawData, G2_GetBG1CharPtr(), chars->szByte);
     }
     GFL_HeapFree(file);
 
-    file = GFL_ArcSysReadHeapNewLZ(arcId, FATAL_ERROR_G2D_RESIDS[window].screenId, FALSE, HEAPID_USER);
+    file = GFL_ArcSystemReadHeapNewLZ(arcId, FATAL_ERROR_G2D_RESIDS[window].screenId, FALSE, HEAPID_USER);
     if (NNS_G2dGetUnpackedScreenData(file, &screen)) {
         DC_FlushRange(screen->rawData, screen->szByte);
         MI_CpuCopy16(screen->rawData, G2_GetBG1ScrPtr(), screen->szByte);
     }
     GFL_HeapFree(file);
 
-    file = GFL_ArcSysReadHeapNewLZ(arcId, FATAL_ERROR_G2D_RESIDS[window].plttId, FALSE, HEAPID_USER);
+    file = GFL_ArcSystemReadHeapNewLZ(arcId, FATAL_ERROR_G2D_RESIDS[window].plttId, FALSE, HEAPID_USER);
     NNS_G2dGetUnpackedPaletteCompressInfo(file, &compressInfo);
     if (NNS_G2dGetUnpackedPaletteData(file, &palette)) {
         DC_FlushRange(palette->pRawData, SAVED_PLTT_SIZE);
@@ -732,12 +732,12 @@ static void GFL_NetErrDisplayMessage(u32 fatal, BOOL disconnecting) {
     wordSet = GFL_WordSetSystemCreateDefault(HEAPID_USER);
     font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_USER);
     if (disconnecting == TRUE) {
-        msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, HEAPID_USER);
+        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, HEAPID_USER);
         message = WifiError_Text_CommunicationErrorDisconnectingFrom;
     } else if (work->netType == GFL_NET_TYPE_WIFI || work->netType == GFL_NET_TYPE_WIFI_LOBBY ||
                work->netType == GFL_NET_TYPE_WIFI_GTS) {
         WordSetNumber(wordSet, 0, work->info.code, 5, 2, TRUE);
-        msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, HEAPID_USER);
+        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, HEAPID_USER);
         if (work->messageGiven) {
             message = work->message;
             work->messageGiven = FALSE;
@@ -746,20 +746,20 @@ static void GFL_NetErrDisplayMessage(u32 fatal, BOOL disconnecting) {
         }
     } else {
         WordSetNumber(wordSet, 0, work->stateError, 5, 2, TRUE);
-        msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NET_ERROR, HEAPID_USER);
+        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NET_ERROR, HEAPID_USER);
         if (fatal == TRUE) {
             message = NetError_Text_CommunicationErrorPleaseTurn;
         } else {
             message = NetError_Text_CommunicationError;
         }
     }
-    src = GFL_MsgDataLoadStrbufNew(msgData, message);
-    str = GFL_StrBufCreate(0x189, HEAPID_USER);
-    GFL_WordSetFormatStrbuf(wordSet, str, src);
+    src = GFL_MessageDataLoadStringBufferNew(msgData, message);
+    str = GFL_StringBufCreate(0x189, HEAPID_USER);
+    GFL_WordSetFormatStringBuffer(wordSet, str, src);
     GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, str, font, PRINT_COLOR(4, 11, TEXT_BACKGROUND));
-    GFL_StrBufFree(str);
-    GFL_StrBufFree(src);
-    GFL_MsgDataFree(msgData);
+    GFL_StringBufFree(str);
+    GFL_StringBufFree(src);
+    GFL_MessageDataFree(msgData);
     GFL_FontFree(font);
     GFL_WordSetSystemFree(wordSet);
     GFL_BitmapFree(bitmap);
@@ -770,5 +770,5 @@ static void GFL_NetErrGameUpdate(void) {
     Machine_ProcessExitRequest();
     GCTX_HIDUpdate();
     GFL_SoundUpdate();
-    PokeVoice_Update();
+    PokemonVoice_Update();
 }

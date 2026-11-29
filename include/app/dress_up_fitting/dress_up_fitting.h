@@ -12,9 +12,9 @@
 // The dressing room's work, whose layout only dup_fitting.c needs
 typedef struct DressUpFittingWork DressUpFittingWork;
 
-DressUpFittingWork *DupFitting_Create(MusicalDressUpParam *param, HeapID heapId);
-void DupFitting_Free(DressUpFittingWork *work);
+DressUpFittingWork *DressUpFitting_Create(MusicalDressUpParam *param, HeapID heapId);
+void DressUpFitting_Free(DressUpFittingWork *work);
 // Runs a frame, and returns 2 once the player is done, else 0
-u32 DupFitting_Main(DressUpFittingWork *work);
+u32 DressUpFitting_Main(DressUpFittingWork *work);
 
 #endif // POKEBW2_APP_DRESS_UP_FITTING_DRESS_UP_FITTING_H

@@ -233,7 +233,7 @@ static void GFL_G3DCurveLoadHeader(G3DCurve *curve, u32 arcId, u32 fileId, HeapI
     u8 hasTranslation;
 
     curve->heapId = heapId;
-    curve->arc = GFL_ArcSysCreateFileHandle(arcId, heapId);
+    curve->arc = GFL_ArcSystemCreateFileHandle(arcId, heapId);
     curve->fileId = fileId;
     GFL_ArcToolReadRange(curve->arc, fileId, CURVE_FILE_FRAME_COUNT, sizeof(u32), &curve->frameCount);
     GFL_ArcToolReadRange(curve->arc, curve->fileId, CURVE_FILE_HAS_SCALE, sizeof(u8), &hasScale);
@@ -384,16 +384,16 @@ void GFL_G3DCurveApplyCamera(G3DCamera *camera, G3DCurve *curve) {
     MTX_MultVec33(&up, &matrix, &upVector);
     GFL_G3DCurveGetNowTranslation(curve, &position);
     VEC_Add(&position, &direction, &target);
-    GFL_G3DCameraSetLookatPos(camera, &position);
+    GFL_G3DCameraSetLookatPosition(camera, &position);
     GFL_G3DCameraSetLookatTarget(camera, &target);
     GFL_G3DCameraSetLookatUpVector(camera, &upVector);
 }
 
-void GFL_G3DCurveApplyCameraPosTranslation(G3DCamera *camera, G3DCurve *curve) {
+void GFL_G3DCurveApplyCameraPositionTranslation(G3DCamera *camera, G3DCurve *curve) {
     VecFx32 translation;
 
     GFL_G3DCurveGetNowTranslation(curve, &translation);
-    GFL_G3DCameraSetLookatPos(camera, &translation);
+    GFL_G3DCameraSetLookatPosition(camera, &translation);
 }
 
 void GFL_G3DCurveApplyCameraTgtTranslation(G3DCamera *camera, G3DCurve *curve) {

@@ -121,21 +121,22 @@ u8 UnityTowerVisitor_GetCountry(PlayerInfo *playerInfo);
 // moves to the end of the list, 2 for a new one, who takes the place of the first from the same country once five
 // are listed, or of the first visitor once the list is full
 u32 UnityTowerSurvey_RegisterTrade(UnityTowerSurveySave *save, UnityTowerVisitor *visitor);
-void Scrcmd_FillPartnerCandidates(GameSystem *gsys, s32 floor, u32 value);
-void Scrcmd_CollectPartnersByLanguage(UnityTowerSurveySave *save, UnityTowerFloor *output, s32 floor, u32 value);
+void ScriptCommand_FillPartnerCandidates(GameSystem *gsys, s32 floor, u32 value);
+void ScriptCommand_CollectPartnersByLanguage(UnityTowerSurveySave *save, UnityTowerFloor *output, s32 floor, u32 value);
 // The survey's index of the floor's candidate, or UNITY_TOWER_HISTORY_INDEX_NONE when there is none
 #define UNITY_TOWER_HISTORY_INDEX_NONE 0xff
-u32 Scrcmd_GetPartnerCandidateHistoryIndex(UnityTowerFloor *output, u32 index);
-u32 Scrcmd_CalcPartnerGreetingIndex(u32 gender, u32 id, u32 ratingLevel, u32 useBaseGreeting, u32 hasProvince);
+u32 ScriptCommand_GetPartnerCandidateHistoryIndex(UnityTowerFloor *output, u32 index);
+u32 ScriptCommand_CalculationPartnerGreetingIndex(u32 gender, u32 id, u32 ratingLevel, u32 useBaseGreeting,
+                                                  u32 hasProvince);
 void UnityTowerSave_Init(UnityTowerFloor *save);
-u32 Scrcmd_GetPartnerGreetingMessage(WordSet *wordSet, GameSystem *gsys, UnityTowerFloor *save, s32 index,
-                                     u32 useBaseGreeting);
+u32 ScriptCommand_GetPartnerGreetingMessage(WordSet *wordSet, GameSystem *gsys, UnityTowerFloor *save, s32 index,
+                                            u32 useBaseGreeting);
 
 void LoadUnityTowerVisitorWordSet(WordSet *wordSet, GameData *gameData, u32 index);
 
 // Overlay 12's scrcmd_unity_tower.c
-BOOL Scrcmd_UnityTower_UnityTowerGetTrainerClass(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_UnityTower_UnityTowerGetStateParam(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_UnityTower_UnityTowerCallFloorSelect(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_UnityTower_UnityTowerGetTrainerClass(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_UnityTower_UnityTowerGetStateParam(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_UnityTower_UnityTowerCallFloorSelect(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_SYSTEM_SAVE_DATA_SAVE_DATA_UNITY_TOWER_H

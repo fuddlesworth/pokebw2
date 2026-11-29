@@ -62,7 +62,7 @@ enum {
 #define BG_HEAP HEAPID_TAIL(HEAPID_VS_MULTI_LIST)
 
 typedef struct {
-    ClActorSetup setup;
+    CellActorSetup setup;
     u32 charIndex;
     u32 palIndex;
     u32 cellIndex;
@@ -78,9 +78,9 @@ typedef struct {
     WordSet *wordSet;
     PrintQueue *printQueue;
     PrintWindow printWindows[POKEMON_COUNT];
-    CellActorUnit *clUnit;
+    CellActorUnit *cellUnit;
     CellActor *actors[ACTOR_COUNT];
-    u32 charRes[CHAR_RESOURCE_COUNT];
+    u32 charResource[CHAR_RESOURCE_COUNT];
     u32 palRes[PLTT_RESOURCE_COUNT];
     u32 cellRes[CELL_RESOURCE_COUNT];
     PartyPkm *pkm[POKEMON_COUNT];
@@ -144,7 +144,7 @@ static int (*const sVsMultiListStateFuncs[])(VsMultiListWork *wk) = {
     VsMultiList_StateWaitFrames, VsMultiList_StateSlide,
 };
 
-static const BGSysVRAMConfig sVsMultiListVRAMConfig = {
+static const BGSystemVRAMConfig sVsMultiListVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -179,9 +179,9 @@ static BOOL VsMultiList_Main(GameProc *proc, u32 *state, void *param, void *work
     if (*state == STATE_DONE) {
         return TRUE;
     }
-    BGWinFrame_UpdateMoves(wk->frames);
+    BGWindowFrame_UpdateMoves(wk->frames);
     VsMultiList_FlushText(wk);
-    ClActSys_Draw();
+    CellActorSystem_Draw();
     return FALSE;
 }
 
@@ -192,11 +192,11 @@ static BOOL VsMultiList_Exit(GameProc *proc, u32 *state, void *param, void *work
 }
 
 static int VsMultiList_StateSetup(VsMultiListWork *wk) {
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     reg_G2_BLDCNT = 0;
     reg_G2S_DB_BLDCNT = 0;
-    GFL_BGSysSetDisplayLayout(GX_DISP_SELECT_MAIN_SUB);
+    GFL_BGSystemSetDisplayLayout(GX_DISP_SELECT_MAIN_SUB);
     VsMultiList_InitParties(wk);
     VsMultiList_InitVRAM();
     VsMultiList_InitBG();
@@ -206,14 +206,14 @@ static int VsMultiList_StateSetup(VsMultiListWork *wk) {
     VsMultiList_CreateObjs(wk);
     VsMultiList_CreateFrames(wk);
     GFL_NetSetIconScreen(TRUE, HEAPID_VS_MULTI_LIST);
-    GFL_BGSysSetBGEnabledA(0x17, TRUE);
+    GFL_BGSystemSetBGEnabledA(0x17, TRUE);
     VsMultiList_AddVBlankTask(wk);
     return VsMultiList_StartWipeIn(wk, VsMultiList_StartWait(wk, 128, STATE_SLIDE));
 }
 
 static int VsMultiList_StateTeardown(VsMultiListWork *wk) {
     VsMultiList_RemoveVBlankTask(wk);
-    GFL_BGSysSetBGEnabledA(0x17, FALSE);
+    GFL_BGSystemSetBGEnabledA(0x17, FALSE);
     VsMultiList_FreeFrames(wk);
     VsMultiList_FreeObjs(wk);
     VsMultiList_FreeWindows(wk);
@@ -248,30 +248,30 @@ static int VsMultiList_StateSlide(VsMultiListWork *wk) {
         }
         if (wk->param->flipped == 0) {
             for (i = 0; i < BOARD_POKEMON_COUNT; i++) {
-                BGWinFrame_StartMove(wk->frames, i + 3, -1, 0, 16);
-                BGWinFrame_StartMove(wk->frames, i + 9, -1, 0, 16);
+                BGWindowFrame_StartMove(wk->frames, i + 3, -1, 0, 16);
+                BGWindowFrame_StartMove(wk->frames, i + 9, -1, 0, 16);
             }
         } else {
             for (i = 0; i < BOARD_POKEMON_COUNT; i++) {
-                BGWinFrame_StartMove(wk->frames, i, 1, 0, 16);
-                BGWinFrame_StartMove(wk->frames, i + 6, 1, 0, 16);
+                BGWindowFrame_StartMove(wk->frames, i, 1, 0, 16);
+                BGWindowFrame_StartMove(wk->frames, i + 6, 1, 0, 16);
             }
         }
-        GFL_SndSEPlay(SEQ_SE_SYS_03);
+        GFL_SoundSEPlay(SEQ_SE_SYS_03);
         wk->slideStep++;
         // fall through
     case SLIDE_MOVE:
         if (wk->param->flipped == 0) {
-            if (!BGWinFrame_IsMoving(wk->frames, 3)) {
+            if (!BGWindowFrame_IsMoving(wk->frames, 3)) {
                 wk->slideStep++;
-                GFL_SndSEPlay(SEQ_SE_ROTATION_B);
+                GFL_SoundSEPlay(SEQ_SE_ROTATION_B);
                 return VsMultiList_StartWait(wk, 128, STATE_SLIDE);
             }
             VsMultiList_MoveActors(wk, 3, -8);
         } else {
-            if (!BGWinFrame_IsMoving(wk->frames, 0)) {
+            if (!BGWindowFrame_IsMoving(wk->frames, 0)) {
                 wk->slideStep++;
-                GFL_SndSEPlay(SEQ_SE_ROTATION_B);
+                GFL_SoundSEPlay(SEQ_SE_ROTATION_B);
                 return VsMultiList_StartWait(wk, 128, STATE_SLIDE);
             }
             VsMultiList_MoveActors(wk, 0, 8);
@@ -302,15 +302,15 @@ static int VsMultiList_StartWait(VsMultiListWork *wk, int frames, int next) {
 }
 
 static void VsMultiList_InitVRAM(void) {
-    GFL_BGSysSetVRAMBanks(&sVsMultiListVRAMConfig);
+    GFL_BGSystemSetVRAMBanks(&sVsMultiListVRAMConfig);
 }
 
 static void VsMultiList_InitBG(void) {
-    GFL_BGSysCreate(HEAPID_VS_MULTI_LIST);
+    GFL_BGSystemCreate(HEAPID_VS_MULTI_LIST);
     {
-        BGSysLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+        BGSystemLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
-        GFL_BGSysSetLCDConfig(&lcdConfig);
+        GFL_BGSystemSetLCDConfig(&lcdConfig);
     }
     {
         BGSetup setup = {
@@ -329,9 +329,9 @@ static void VsMultiList_InitBG(void) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(0, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(0);
-        GFL_BGSysClearCharCore(0, BGSYS_TILE_SIZE_16, 0, HEAPID_VS_MULTI_LIST);
+        GFL_BGSystemCreateBG(0, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(0);
+        GFL_BGSystemClearCharCore(0, BGSYS_TILE_SIZE_16, 0, HEAPID_VS_MULTI_LIST);
     }
     {
         BGSetup setup = {
@@ -350,7 +350,7 @@ static void VsMultiList_InitBG(void) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(1, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(1, &setup, BGMODE_TEXT);
     }
     {
         BGSetup setup = {
@@ -369,35 +369,36 @@ static void VsMultiList_InitBG(void) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(2, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(2, &setup, BGMODE_TEXT);
     }
 }
 
 static void VsMultiList_FreeBG(void) {
-    GFL_BGSysReleaseBG(2);
-    GFL_BGSysReleaseBG(1);
-    GFL_BGSysReleaseBG(0);
-    GFL_BGSysFree();
+    GFL_BGSystemReleaseBG(2);
+    GFL_BGSystemReleaseBG(1);
+    GFL_BGSystemReleaseBG(0);
+    GFL_BGSystemFree();
 }
 
 static void VsMultiList_LoadBG(VsMultiListWork *wk) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_B_PLIST, BG_HEAP);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_B_PLIST, BG_HEAP);
 
-    GFL_BGSysLoadArcNCGRStatic(arc, 18, 2, 0, 0, TRUE, BG_HEAP);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 0, 2, 0, 0, TRUE, BG_HEAP);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 18, 2, 0, 0, TRUE, BG_HEAP);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 0, 2, 0, 0, TRUE, BG_HEAP);
     // The palette is file 20 of the archive in Black 2 and file 19 in White 2
 #ifdef BLACK2
     GFL_G2DIOLoadArcNCLRDefault(arc, 20, 0, 0, 0, BG_HEAP);
 #else
     GFL_G2DIOLoadArcNCLRDefault(arc, 19, 0, 0, 0, BG_HEAP);
 #endif
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 16, 1, 0, 0x800, TRUE, BG_HEAP);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 16, 1, 0, 0x800, TRUE, BG_HEAP);
     GFL_ArcToolFree(arc);
-    GFL_BGSysResetStdPalette(4, 0);
+    GFL_BGSystemResetStdPalette(4, 0);
 }
 
 static void VsMultiList_InitText(VsMultiListWork *wk) {
-    wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_PARTY_LIST, HEAPID_VS_MULTI_LIST);
+    wk->msgData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_PARTY_LIST, HEAPID_VS_MULTI_LIST);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_VS_MULTI_LIST);
     wk->smallFont = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, HEAPID_VS_MULTI_LIST);
     wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_VS_MULTI_LIST);
@@ -405,7 +406,7 @@ static void VsMultiList_InitText(VsMultiListWork *wk) {
 }
 
 static void VsMultiList_FreeText(VsMultiListWork *wk) {
-    GFL_MsgDataFree(wk->msgData);
+    GFL_MessageDataFree(wk->msgData);
     GFL_FontFree(wk->font);
     GFL_FontFree(wk->smallFont);
     GFL_WordSetSystemFree(wk->wordSet);
@@ -421,8 +422,8 @@ static void VsMultiList_RemoveVBlankTask(VsMultiListWork *wk) {
 }
 
 static void VsMultiList_VBlank(TCB *tcb, void *data) {
-    GFL_BGSysUpdate();
-    ClActSys_VBlank();
+    GFL_BGSystemUpdate();
+    CellActorSystem_VBlank();
     OS_SetIrqCheckFlag(OS_IE_V_BLANK);
 }
 
@@ -440,13 +441,13 @@ static void VsMultiList_InitParties(VsMultiListWork *wk) {
         party1 = wk->param->party0;
     }
     for (i = 0; i < BOARD_POKEMON_COUNT; i++) {
-        if (PokeParty_GetPkmCount(party0) > i) {
-            wk->pkm[i] = PokeParty_GetPkm(party0, i);
+        if (PokemonParty_GetPkmCount(party0) > i) {
+            wk->pkm[i] = PokemonParty_GetPkm(party0, i);
         } else {
             wk->pkm[i] = NULL;
         }
-        if (PokeParty_GetPkmCount(party1) > i) {
-            wk->pkm[i + BOARD_POKEMON_COUNT] = PokeParty_GetPkm(party1, i);
+        if (PokemonParty_GetPkmCount(party1) > i) {
+            wk->pkm[i + BOARD_POKEMON_COUNT] = PokemonParty_GetPkm(party1, i);
         } else {
             wk->pkm[i + BOARD_POKEMON_COUNT] = NULL;
         }
@@ -456,19 +457,19 @@ static void VsMultiList_InitParties(VsMultiListWork *wk) {
 static void VsMultiList_CreateWindows(VsMultiListWork *wk) {
     u32 i;
 
-    BmpWin_InitAllocator(HEAPID_VS_MULTI_LIST);
+    BmpWindow_InitAllocator(HEAPID_VS_MULTI_LIST);
     for (i = 0; i < POKEMON_COUNT; i++) {
-        wk->printWindows[i].window = BmpWin_CreateDynamic(0, 0, 0, 15, 5, 9, TRUE);
+        wk->printWindows[i].window = BmpWindow_CreateDynamic(0, 0, 0, 15, 5, 9, TRUE);
     }
     for (i = 0; i < POKEMON_COUNT; i++) {
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->printWindows[i].window), 0);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->printWindows[i].window), 0);
         if (wk->pkm[i] != NULL) {
             VsMultiList_DrawName(wk, i);
             VsMultiList_DrawLevel(wk, i);
             VsMultiList_DrawHP(wk, i);
             VsMultiList_DrawHPBar(wk, i);
         } else {
-            BmpWin_FlushChar(wk->printWindows[i].window);
+            BmpWindow_FlushChar(wk->printWindows[i].window);
         }
     }
 }
@@ -477,9 +478,9 @@ static void VsMultiList_FreeWindows(VsMultiListWork *wk) {
     u32 i;
 
     for (i = 0; i < POKEMON_COUNT; i++) {
-        BmpWin_Free(wk->printWindows[i].window);
+        BmpWindow_Free(wk->printWindows[i].window);
     }
-    BmpWin_FreeAllocator();
+    BmpWindow_FreeAllocator();
 }
 
 static void VsMultiList_FlushText(VsMultiListWork *wk) {
@@ -494,76 +495,76 @@ static void VsMultiList_FlushText(VsMultiListWork *wk) {
 // Prints the Pokémon's nickname and, unless it is an egg, its sex
 static void VsMultiList_DrawName(VsMultiListWork *wk, u32 index) {
     BmpWin *window = wk->printWindows[index].window;
-    StrBuf *name = GFL_StrBufCreate(12, BG_HEAP);
-    StrBuf *template = GFL_MsgDataLoadStrbufNew(wk->msgData, BattlePartyList_Text_Empty);
+    StrBuf *name = GFL_StringBufCreate(12, BG_HEAP);
+    StrBuf *template = GFL_MessageDataLoadStringBufferNew(wk->msgData, BattlePartyList_Text_Empty);
 
-    loadPokemonNicknameToStrbuf(wk->wordSet, 0, wk->pkm[index]);
-    GFL_WordSetFormatStrbuf(wk->wordSet, name, template);
+    loadPokemonNicknameToStringBuffer(wk->wordSet, 0, wk->pkm[index]);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, name, template);
     PrintWindow_Print(&wk->printWindows[index], wk->printQueue, 32, 7, name, wk->font, PRINT_COLOR(15, 14, 0));
-    GFL_StrBufFree(template);
-    GFL_StrBufFree(name);
-    if (PokeParty_GetParam(wk->pkm[index], PKM_PARAM_SHOW_SEX, NULL) == 1 &&
-        PokeParty_GetParam(wk->pkm[index], PKM_PARAM_IS_EGG, NULL) == 0) {
-        u32 sex = PokeParty_GetSex(wk->pkm[index]);
+    GFL_StringBufFree(template);
+    GFL_StringBufFree(name);
+    if (PokemonParty_GetParam(wk->pkm[index], PKM_PARAM_SHOW_SEX, NULL) == 1 &&
+        PokemonParty_GetParam(wk->pkm[index], PKM_PARAM_IS_EGG, NULL) == 0) {
+        u32 sex = PokemonParty_GetSex(wk->pkm[index]);
 
         if (sex == GENDER_MALE) {
-            StrBuf *symbol = GFL_MsgDataLoadStrbufNew(wk->msgData, BattlePartyList_Text_Empty_16);
+            StrBuf *symbol = GFL_MessageDataLoadStringBufferNew(wk->msgData, BattlePartyList_Text_Empty_16);
 
             PrintWindow_Print(&wk->printWindows[index], wk->printQueue,
-                              BmpWin_GetSizeX(window) * 8 - GFL_FontGetBlockWidth(symbol, wk->font, 0), 7, symbol,
+                              BmpWindow_GetSizeX(window) * 8 - GFL_FontGetBlockWidth(symbol, wk->font, 0), 7, symbol,
                               wk->font, PRINT_COLOR(10, 11, 0));
-            GFL_StrBufFree(symbol);
+            GFL_StringBufFree(symbol);
         } else if (sex == GENDER_FEMALE) {
-            StrBuf *symbol = GFL_MsgDataLoadStrbufNew(wk->msgData, BattlePartyList_Text_Empty_17);
+            StrBuf *symbol = GFL_MessageDataLoadStringBufferNew(wk->msgData, BattlePartyList_Text_Empty_17);
 
             PrintWindow_Print(&wk->printWindows[index], wk->printQueue,
-                              BmpWin_GetSizeX(window) * 8 - GFL_FontGetBlockWidth(symbol, wk->font, 0), 7, symbol,
+                              BmpWindow_GetSizeX(window) * 8 - GFL_FontGetBlockWidth(symbol, wk->font, 0), 7, symbol,
                               wk->font, PRINT_COLOR(12, 13, 0));
-            GFL_StrBufFree(symbol);
+            GFL_StringBufFree(symbol);
         }
     }
 }
 
 static void VsMultiList_DrawLevel(VsMultiListWork *wk, u32 index) {
-    StrBuf *text = GFL_StrBufCreate(32, BG_HEAP);
-    StrBuf *template = GFL_MsgDataLoadStrbufNew(wk->msgData, BattlePartyList_Text_L);
+    StrBuf *text = GFL_StringBufCreate(32, BG_HEAP);
+    StrBuf *template = GFL_MessageDataLoadStringBufferNew(wk->msgData, BattlePartyList_Text_L);
 
-    WordSetNumber(wk->wordSet, 0, PokeParty_GetParam(wk->pkm[index], PKM_PARAM_LEVEL, NULL), 3, 0, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, text, template);
+    WordSetNumber(wk->wordSet, 0, PokemonParty_GetParam(wk->pkm[index], PKM_PARAM_LEVEL, NULL), 3, 0, TRUE);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, text, template);
     PrintWindow_Print(&wk->printWindows[index], wk->printQueue, 8, 32, text, wk->smallFont, PRINT_COLOR(15, 14, 0));
-    GFL_StrBufFree(template);
-    GFL_StrBufFree(text);
+    GFL_StringBufFree(template);
+    GFL_StringBufFree(text);
 }
 
 // Prints the Pokémon's HP, a slash and its maximum HP, around the middle of the window
 static void VsMultiList_DrawHP(VsMultiListWork *wk, u32 index) {
-    StrBuf *text = GFL_StrBufCreate(32, BG_HEAP);
-    StrBuf *slash = GFL_MsgDataLoadStrbufNew(wk->msgData, BattlePartyList_Text_Empty_8);
+    StrBuf *text = GFL_StringBufCreate(32, BG_HEAP);
+    StrBuf *slash = GFL_MessageDataLoadStringBufferNew(wk->msgData, BattlePartyList_Text_Empty_8);
     u8 slashWidth = GFL_FontGetBlockWidth(slash, wk->smallFont, 0);
     u8 x = 92 - slashWidth / 2;
     StrBuf *number;
 
     PrintWindow_Print(&wk->printWindows[index], wk->printQueue, x, 32, slash, wk->smallFont, PRINT_COLOR(15, 14, 0));
-    GFL_StrBufFree(slash);
-    number = GFL_MsgDataLoadStrbufNew(wk->msgData, BattlePartyList_Text_Empty_9);
-    WordSetNumber(wk->wordSet, 0, PokeParty_GetParam(wk->pkm[index], PKM_PARAM_HP, NULL), 3, 0, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, text, number);
+    GFL_StringBufFree(slash);
+    number = GFL_MessageDataLoadStringBufferNew(wk->msgData, BattlePartyList_Text_Empty_9);
+    WordSetNumber(wk->wordSet, 0, PokemonParty_GetParam(wk->pkm[index], PKM_PARAM_HP, NULL), 3, 0, TRUE);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, text, number);
     PrintWindow_Print(&wk->printWindows[index], wk->printQueue, x - GFL_FontGetBlockWidth(text, wk->smallFont, 0), 32,
                       text, wk->smallFont, PRINT_COLOR(15, 14, 0));
-    GFL_StrBufFree(number);
-    number = GFL_MsgDataLoadStrbufNew(wk->msgData, BattlePartyList_Text_Empty_9);
-    WordSetNumber(wk->wordSet, 0, PokeParty_GetParam(wk->pkm[index], PKM_PARAM_MAX_HP, NULL), 3, 0, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, text, number);
+    GFL_StringBufFree(number);
+    number = GFL_MessageDataLoadStringBufferNew(wk->msgData, BattlePartyList_Text_Empty_9);
+    WordSetNumber(wk->wordSet, 0, PokemonParty_GetParam(wk->pkm[index], PKM_PARAM_MAX_HP, NULL), 3, 0, TRUE);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, text, number);
     PrintWindow_Print(&wk->printWindows[index], wk->printQueue, x + slashWidth, 32, text, wk->smallFont,
                       PRINT_COLOR(15, 14, 0));
-    GFL_StrBufFree(number);
-    GFL_StrBufFree(text);
+    GFL_StringBufFree(number);
+    GFL_StringBufFree(text);
 }
 
 // Draws the bar that the HP is shown in, two lines of pixels
 static void VsMultiList_DrawHPBar(VsMultiListWork *wk, u32 index) {
-    GFL_BitmapFillArea(BmpWin_GetBitmap(wk->printWindows[index].window), 64, 27, 48, 1, 1);
-    GFL_BitmapFillArea(BmpWin_GetBitmap(wk->printWindows[index].window), 64, 28, 48, 1, 2);
+    GFL_BitmapFillArea(BmpWindow_GetBitmap(wk->printWindows[index].window), 64, 27, 48, 1, 1);
+    GFL_BitmapFillArea(BmpWindow_GetBitmap(wk->printWindows[index].window), 64, 28, 48, 1, 2);
 }
 
 static void VsMultiList_CreateObjs(VsMultiListWork *wk) {
@@ -579,48 +580,49 @@ static void VsMultiList_FreeObjs(VsMultiListWork *wk) {
 }
 
 static void VsMultiList_InitCellActorSystem(VsMultiListWork *wk) {
-    ClActSysSetup setup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 9, 4, 4, 0, 16, 16 };
+    CellActorSystemSetup setup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 9, 4, 4, 0, 16, 16 };
 
-    ClActSys_Create(&setup, &sVsMultiListVRAMConfig, HEAPID_VS_MULTI_LIST);
+    CellActorSystem_Create(&setup, &sVsMultiListVRAMConfig, HEAPID_VS_MULTI_LIST);
 }
 
 static void VsMultiList_FreeCellActorSystem(void) {
-    ClActSys_Delete();
+    CellActorSystem_Delete();
 }
 
 static void VsMultiList_LoadObjResource(VsMultiListWork *wk) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, BG_HEAP);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, BG_HEAP);
     ArcTool *uiArc;
-    u32 *charRes = wk->charRes;
+    u32 *charResource = wk->charResource;
     u16 i;
 
     for (i = 0; i < POKEMON_COUNT; i++) {
         u16 icon;
 
         if (wk->pkm[i] != NULL) {
-            icon = PokeIcon_GetFileOfPkm(PokeParty_ToBoxPkm(wk->pkm[i]));
+            icon = PokemonIcon_GetFileOfPkm(PokemonParty_ToBoxPkm(wk->pkm[i]));
         } else {
-            icon = PokeParty_GetIconIndex(0, 0, 0, FALSE);
+            icon = PokemonParty_GetIconIndex(0, 0, 0, FALSE);
         }
-        charRes[i] = ClActSys_LoadChars(arc, icon, FALSE, CLACT_VRAM_MAIN, HEAPID_VS_MULTI_LIST);
+        charResource[i] = CellActorSystem_LoadChars(arc, icon, FALSE, CELL_ACTOR_VRAM_MAIN, HEAPID_VS_MULTI_LIST);
     }
-    wk->palRes[0] = ClActSys_LoadPlttEx(arc, PokeIcon_GetPaletteFile(), CLACT_VRAM_MAIN, 0, HEAPID_VS_MULTI_LIST);
-    wk->cellRes[0] =
-        ClActSys_LoadCellAnims(arc, PokeIcon_GetCellFile_Sub(), getOBJTileMapping_SubEng(), HEAPID_VS_MULTI_LIST);
+    wk->palRes[0] =
+        CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetPaletteFile(), CELL_ACTOR_VRAM_MAIN, 0, HEAPID_VS_MULTI_LIST);
+    wk->cellRes[0] = CellActorSystem_LoadCellAnims(arc, PokemonIcon_GetCellFile_Sub(), getOBJTileMapping_SubEng(),
+                                                   HEAPID_VS_MULTI_LIST);
     GFL_ArcToolFree(arc);
-    uiArc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), BG_HEAP);
-    wk->charRes[7] = ClActSys_LoadChars(uiArc, 12, FALSE, CLACT_VRAM_MAIN, HEAPID_VS_MULTI_LIST);
-    wk->palRes[2] = ClActSys_LoadPltt(uiArc, 11, CLACT_VRAM_MAIN, 96, HEAPID_VS_MULTI_LIST);
-    wk->cellRes[2] = ClActSys_LoadCellAnims(uiArc, 15, 18, HEAPID_VS_MULTI_LIST);
-    wk->charRes[6] = ClActSys_LoadChars(uiArc, 65, FALSE, CLACT_VRAM_MAIN, HEAPID_VS_MULTI_LIST);
-    wk->palRes[1] = ClActSys_LoadPltt(uiArc, 66, CLACT_VRAM_MAIN, 128, HEAPID_VS_MULTI_LIST);
-    wk->cellRes[1] = ClActSys_LoadCellAnims(uiArc, 69, 72, HEAPID_VS_MULTI_LIST);
-    wk->charRes[8] =
-        ClActSys_LoadChars(uiArc, AppMenuCommon_GetHpBarCharFile(2), FALSE, CLACT_VRAM_MAIN, HEAPID_VS_MULTI_LIST);
-    wk->palRes[3] =
-        ClActSys_LoadPltt(uiArc, AppMenuCommon_GetHpBarPaletteFile(), CLACT_VRAM_MAIN, 160, HEAPID_VS_MULTI_LIST);
-    wk->cellRes[3] = ClActSys_LoadCellAnims(uiArc, AppMenuCommon_GetHpBarCellFile(2), AppMenuCommon_GetHpBarAnimFile(2),
-                                            HEAPID_VS_MULTI_LIST);
+    uiArc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), BG_HEAP);
+    wk->charResource[7] = CellActorSystem_LoadChars(uiArc, 12, FALSE, CELL_ACTOR_VRAM_MAIN, HEAPID_VS_MULTI_LIST);
+    wk->palRes[2] = CellActorSystem_LoadPltt(uiArc, 11, CELL_ACTOR_VRAM_MAIN, 96, HEAPID_VS_MULTI_LIST);
+    wk->cellRes[2] = CellActorSystem_LoadCellAnims(uiArc, 15, 18, HEAPID_VS_MULTI_LIST);
+    wk->charResource[6] = CellActorSystem_LoadChars(uiArc, 65, FALSE, CELL_ACTOR_VRAM_MAIN, HEAPID_VS_MULTI_LIST);
+    wk->palRes[1] = CellActorSystem_LoadPltt(uiArc, 66, CELL_ACTOR_VRAM_MAIN, 128, HEAPID_VS_MULTI_LIST);
+    wk->cellRes[1] = CellActorSystem_LoadCellAnims(uiArc, 69, 72, HEAPID_VS_MULTI_LIST);
+    wk->charResource[8] = CellActorSystem_LoadChars(uiArc, AppMenuCommon_GetHpBarCharFile(2), FALSE,
+                                                    CELL_ACTOR_VRAM_MAIN, HEAPID_VS_MULTI_LIST);
+    wk->palRes[3] = CellActorSystem_LoadPltt(uiArc, AppMenuCommon_GetHpBarPaletteFile(), CELL_ACTOR_VRAM_MAIN, 160,
+                                             HEAPID_VS_MULTI_LIST);
+    wk->cellRes[3] = CellActorSystem_LoadCellAnims(uiArc, AppMenuCommon_GetHpBarCellFile(2),
+                                                   AppMenuCommon_GetHpBarAnimFile(2), HEAPID_VS_MULTI_LIST);
     GFL_ArcToolFree(uiArc);
 }
 
@@ -628,48 +630,48 @@ static void VsMultiList_FreeObjResource(VsMultiListWork *wk) {
     u32 i;
 
     for (i = 0; i < CHAR_RESOURCE_COUNT; i++) {
-        ClActSys_FreeChars(wk->charRes[i]);
+        CellActorSystem_FreeChars(wk->charResource[i]);
     }
     for (i = 0; i < PLTT_RESOURCE_COUNT; i++) {
-        ClActSys_FreePltt(wk->palRes[i]);
+        CellActorSystem_FreePltt(wk->palRes[i]);
     }
     for (i = 0; i < CELL_RESOURCE_COUNT; i++) {
-        ClActSys_FreeCellAnims(wk->cellRes[i]);
+        CellActorSystem_FreeCellAnims(wk->cellRes[i]);
     }
 }
 
 static void VsMultiList_CreateActors(VsMultiListWork *wk) {
     u32 i;
 
-    wk->clUnit = ClActUnit_Create(ACTOR_COUNT, 0, HEAPID_VS_MULTI_LIST);
+    wk->cellUnit = CellActorUnit_Create(ACTOR_COUNT, 0, HEAPID_VS_MULTI_LIST);
     for (i = 0; i < ACTOR_COUNT; i++) {
         const VsMultiListActor *def = &sVsMultiListActors[i];
 
-        wk->actors[i] = ClActor_Create(wk->clUnit, wk->charRes[def->charIndex], wk->palRes[def->palIndex],
-                                       wk->cellRes[def->cellIndex], &def->setup, 0, HEAPID_VS_MULTI_LIST);
+        wk->actors[i] = CellActor_Create(wk->cellUnit, wk->charResource[def->charIndex], wk->palRes[def->palIndex],
+                                         wk->cellRes[def->cellIndex], &def->setup, 0, HEAPID_VS_MULTI_LIST);
     }
     for (i = 0; i < POKEMON_COUNT; i++) {
         if (wk->pkm[i] == NULL) {
-            ClActor_SetVisible(wk->actors[i], FALSE);
-            ClActor_SetVisible(wk->actors[i + 6], FALSE);
-            ClActor_SetVisible(wk->actors[i + 18], FALSE);
+            CellActor_SetVisible(wk->actors[i], FALSE);
+            CellActor_SetVisible(wk->actors[i + 6], FALSE);
+            CellActor_SetVisible(wk->actors[i + 18], FALSE);
         } else {
             u16 item;
 
-            ClActor_SetAutoAnim(wk->actors[i], TRUE);
-            ClActor_SetPalette(wk->actors[i], PokeIcon_GetPaletteOfPkm(PokeParty_ToBoxPkm(wk->pkm[i])), TRUE);
-            item = PokeParty_GetParam(wk->pkm[i], PKM_PARAM_ITEM, NULL);
+            CellActor_SetAutoAnim(wk->actors[i], TRUE);
+            CellActor_SetPalette(wk->actors[i], PokemonIcon_GetPaletteOfPkm(PokemonParty_ToBoxPkm(wk->pkm[i])), TRUE);
+            item = PokemonParty_GetParam(wk->pkm[i], PKM_PARAM_ITEM, NULL);
             if (item == 0) {
-                ClActor_SetVisible(wk->actors[i + 6], FALSE);
+                CellActor_SetVisible(wk->actors[i + 6], FALSE);
             } else if (PML_ItemIsMail(item) == TRUE) {
-                ClActor_SetAnimTime(wk->actors[i + 6], 0);
-                ClActor_SetSequence(wk->actors[i + 6], 1);
+                CellActor_SetAnimTime(wk->actors[i + 6], 0);
+                CellActor_SetSequence(wk->actors[i + 6], 1);
             } else {
-                ClActor_SetAnimTime(wk->actors[i + 6], 0);
-                ClActor_SetSequence(wk->actors[i + 6], 0);
+                CellActor_SetAnimTime(wk->actors[i + 6], 0);
+                CellActor_SetSequence(wk->actors[i + 6], 0);
             }
         }
-        ClActor_SetVisible(wk->actors[i + 12], FALSE);
+        CellActor_SetVisible(wk->actors[i + 12], FALSE);
     }
     if (wk->param->flipped == 0) {
         for (i = 0; i < BOARD_POKEMON_COUNT; i++) {
@@ -692,17 +694,17 @@ static void VsMultiList_FreeActors(VsMultiListWork *wk) {
     u32 i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
-        ClActor_Delete(wk->actors[i]);
+        CellActor_Delete(wk->actors[i]);
     }
-    ClActUnit_Delete(wk->clUnit);
+    CellActorUnit_Delete(wk->cellUnit);
 }
 
 static void VsMultiList_MoveActor(VsMultiListWork *wk, u32 index, s16 dx) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
-    ClActor_GetSurfacePos(wk->actors[index], &pos, 0);
+    CellActor_GetSurfacePosition(wk->actors[index], &pos, 0);
     pos.x += dx;
-    ClActor_SetSurfacePos(wk->actors[index], &pos, 0);
+    CellActor_SetSurfacePosition(wk->actors[index], &pos, 0);
 }
 
 // Moves the three Pokémon's four actors each, starting at the one given
@@ -722,20 +724,20 @@ static void VsMultiList_CreateFrames(VsMultiListWork *wk) {
     u16 *screen;
     u16 *buffer;
 
-    wk->frames = BGWinFrame_Create(BGWINFRAME_TRANSFER_VBLANK, FRAME_COUNT, HEAPID_VS_MULTI_LIST);
+    wk->frames = BGWindowFrame_Create(BGWINFRAME_TRANSFER_VBLANK, FRAME_COUNT, HEAPID_VS_MULTI_LIST);
     for (i = 0; i < POKEMON_COUNT; i++) {
-        BGWinFrame_InitFrame(wk->frames, i, 1, 16, 6);
-        BGWinFrame_InitFrame(wk->frames, i + 6, 0, 16, 6);
-        BGWinFrame_WriteBmpWin(wk->frames, i + 6, wk->printWindows[i].window);
+        BGWindowFrame_InitFrame(wk->frames, i, 1, 16, 6);
+        BGWindowFrame_InitFrame(wk->frames, i + 6, 0, 16, 6);
+        BGWindowFrame_WriteBmpWindow(wk->frames, i + 6, wk->printWindows[i].window);
     }
-    screen = GFL_BGSysIsScrHeapExists(1);
+    screen = GFL_BGSystemIsScriptHeapExists(1);
     buffer = GFL_HeapAllocate(BG_HEAP, 0xc0, FALSE, "vs_multi_list.c", 1552);
     for (i = 0; i < POKEMON_COUNT; i++) {
         MIi_CpuCopy16(screen + i * 0x20, buffer + i * 0x10, 0x20);
     }
     for (i = 0; i < POKEMON_COUNT; i++) {
         if (wk->pkm[i] != NULL) {
-            BGWinFrame_SetScreen(wk->frames, i, buffer);
+            BGWindowFrame_SetScreen(wk->frames, i, buffer);
         }
     }
     for (i = 0; i < POKEMON_COUNT; i++) {
@@ -743,53 +745,53 @@ static void VsMultiList_CreateFrames(VsMultiListWork *wk) {
     }
     for (i = 0; i < POKEMON_COUNT; i++) {
         if (wk->pkm[i] == NULL) {
-            BGWinFrame_SetScreen(wk->frames, i, buffer);
+            BGWindowFrame_SetScreen(wk->frames, i, buffer);
         }
     }
     GFL_HeapFree(buffer);
-    GFL_BGSysClearScr(1);
+    GFL_BGSystemClearScript(1);
     if (wk->param->flipped == 0) {
         for (i = 3; i < POKEMON_COUNT; i++) {
             if (wk->pkm[i] != NULL) {
-                BGWinFrame_SetPalette(wk->frames, i, 0, 0, 16, 6, 5);
+                BGWindowFrame_SetPalette(wk->frames, i, 0, 0, 16, 6, 5);
             }
         }
     } else {
         for (i = 0; i < BOARD_POKEMON_COUNT; i++) {
             if (wk->pkm[i] != NULL) {
-                BGWinFrame_SetPalette(wk->frames, i, 0, 0, 16, 6, 5);
+                BGWindowFrame_SetPalette(wk->frames, i, 0, 0, 16, 6, 5);
             }
         }
     }
     if (wk->param->flipped == 0) {
-        BGWinFrame_Put(wk->frames, 0, 0, 0);
-        BGWinFrame_Put(wk->frames, 1, 0, 6);
-        BGWinFrame_Put(wk->frames, 2, 0, 12);
-        BGWinFrame_Put(wk->frames, 6, 0, 0);
-        BGWinFrame_Put(wk->frames, 7, 0, 6);
-        BGWinFrame_Put(wk->frames, 8, 0, 12);
-        BGWinFrame_Put(wk->frames, 3, 32, 1);
-        BGWinFrame_Put(wk->frames, 4, 32, 7);
-        BGWinFrame_Put(wk->frames, 5, 32, 13);
-        BGWinFrame_Put(wk->frames, 9, 32, 1);
-        BGWinFrame_Put(wk->frames, 10, 32, 7);
-        BGWinFrame_Put(wk->frames, 11, 32, 13);
+        BGWindowFrame_Put(wk->frames, 0, 0, 0);
+        BGWindowFrame_Put(wk->frames, 1, 0, 6);
+        BGWindowFrame_Put(wk->frames, 2, 0, 12);
+        BGWindowFrame_Put(wk->frames, 6, 0, 0);
+        BGWindowFrame_Put(wk->frames, 7, 0, 6);
+        BGWindowFrame_Put(wk->frames, 8, 0, 12);
+        BGWindowFrame_Put(wk->frames, 3, 32, 1);
+        BGWindowFrame_Put(wk->frames, 4, 32, 7);
+        BGWindowFrame_Put(wk->frames, 5, 32, 13);
+        BGWindowFrame_Put(wk->frames, 9, 32, 1);
+        BGWindowFrame_Put(wk->frames, 10, 32, 7);
+        BGWindowFrame_Put(wk->frames, 11, 32, 13);
     } else {
-        BGWinFrame_Put(wk->frames, 0, -16, 0);
-        BGWinFrame_Put(wk->frames, 1, -16, 6);
-        BGWinFrame_Put(wk->frames, 2, -16, 12);
-        BGWinFrame_Put(wk->frames, 6, -16, 0);
-        BGWinFrame_Put(wk->frames, 7, -16, 6);
-        BGWinFrame_Put(wk->frames, 8, -16, 12);
-        BGWinFrame_Put(wk->frames, 3, 16, 1);
-        BGWinFrame_Put(wk->frames, 4, 16, 7);
-        BGWinFrame_Put(wk->frames, 5, 16, 13);
-        BGWinFrame_Put(wk->frames, 9, 16, 1);
-        BGWinFrame_Put(wk->frames, 10, 16, 7);
-        BGWinFrame_Put(wk->frames, 11, 16, 13);
+        BGWindowFrame_Put(wk->frames, 0, -16, 0);
+        BGWindowFrame_Put(wk->frames, 1, -16, 6);
+        BGWindowFrame_Put(wk->frames, 2, -16, 12);
+        BGWindowFrame_Put(wk->frames, 6, -16, 0);
+        BGWindowFrame_Put(wk->frames, 7, -16, 6);
+        BGWindowFrame_Put(wk->frames, 8, -16, 12);
+        BGWindowFrame_Put(wk->frames, 3, 16, 1);
+        BGWindowFrame_Put(wk->frames, 4, 16, 7);
+        BGWindowFrame_Put(wk->frames, 5, 16, 13);
+        BGWindowFrame_Put(wk->frames, 9, 16, 1);
+        BGWindowFrame_Put(wk->frames, 10, 16, 7);
+        BGWindowFrame_Put(wk->frames, 11, 16, 13);
     }
 }
 
 static void VsMultiList_FreeFrames(VsMultiListWork *wk) {
-    BGWinFrame_Delete(wk->frames);
+    BGWindowFrame_Delete(wk->frames);
 }

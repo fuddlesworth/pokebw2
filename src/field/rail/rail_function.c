@@ -96,7 +96,7 @@ void RailMath_RailToWorldSlerpXZ(RailUnit *unit, VecFx32 *out) {
     RailPoint *point0;
     RailPoint *point1;
     VecFx32 *position0;
-    VecFx32 *pos1;
+    VecFx32 *position1;
     RailCurve *curve;
     VecFx32 center;
     VecFx32 a;
@@ -115,11 +115,11 @@ void RailMath_RailToWorldSlerpXZ(RailUnit *unit, VecFx32 *out) {
     point0 = GetCurrentRailLinePoint1(unit);
     point1 = GetCurrentRailLinePoint2(unit);
     position0 = &point0->pos;
-    pos1 = &point1->pos;
+    position1 = &point1->pos;
     progress.position = GetCurrentLinePositionV(unit);
     progress.length = GetCurrentLineLength(unit);
     t = RailLineProgress_GetRatio(&progress);
-    out->y = pos1->y - position0->y;
+    out->y = position1->y - position0->y;
     out->y = FX_Div(FX_Mul(out->y, progress.position << FX32_SHIFT), progress.length << FX32_SHIFT);
     out->y += position0->y;
     curve = RailUnit_GetCurve(unit);
@@ -127,7 +127,7 @@ void RailMath_RailToWorldSlerpXZ(RailUnit *unit, VecFx32 *out) {
     center.y = out->y;
     center.z = curve->center.z;
     VEC_Subtract(position0, &center, &a);
-    VEC_Subtract(pos1, &center, &b);
+    VEC_Subtract(position1, &center, &b);
     a.y = 0;
     b.y = 0;
     VEC_Subtract(&b, &a, &dir);
@@ -151,7 +151,7 @@ void RailMath_RailToWorldSlerpXYZ(RailUnit *unit, VecFx32 *out) {
     RailPoint *p0;
     RailPoint *p1;
     VecFx32 *position0;
-    VecFx32 *pos1;
+    VecFx32 *position1;
     RailCurve *curve;
     VecFx32 center;
     VecFx32 a;
@@ -170,7 +170,7 @@ void RailMath_RailToWorldSlerpXYZ(RailUnit *unit, VecFx32 *out) {
     p0 = GetCurrentRailLinePoint1(unit);
     p1 = GetCurrentRailLinePoint2(unit);
     position0 = &p0->pos;
-    pos1 = &p1->pos;
+    position1 = &p1->pos;
     progress.position = GetCurrentLinePositionV(unit);
     progress.length = GetCurrentLineLength(unit);
     t = RailLineProgress_GetRatio(&progress);
@@ -179,7 +179,7 @@ void RailMath_RailToWorldSlerpXYZ(RailUnit *unit, VecFx32 *out) {
     center.y = curve->center.y;
     center.z = curve->center.z;
     VEC_Subtract(position0, &center, &a);
-    VEC_Subtract(pos1, &center, &b);
+    VEC_Subtract(position1, &center, &b);
     VEC_Subtract(&b, &a, &dir);
     VEC_Normalize(&dir, &dir);
     InterpolateRailPointsGlobal(&interp, &a, &b, t);
@@ -192,7 +192,7 @@ void RailMath_RailToWorldSlerpXYZ(RailUnit *unit, VecFx32 *out) {
     } else {
         VecFx32 up = { 0, FX32_ONE, 0 };
 
-        VEC_Subtract(pos1, position0, &interp);
+        VEC_Subtract(position1, position0, &interp);
         VEC_CrossProduct(&interp, &up, &interp);
     }
     VEC_Normalize(&interp, &side);
@@ -204,7 +204,7 @@ void RailMath_RailToWorldSlerpXYZ(RailUnit *unit, VecFx32 *out) {
     }
 }
 
-BOOL RailMath_WorldToRailNoCurve(u32 lineId, FieldRailSystem *rail, const VecFx32 *pos, RailPosition *outPos,
+BOOL RailMath_WorldToRailNoCurve(u32 lineId, FieldRailSystem *rail, const VecFx32 *pos, RailPosition *outPosition,
                                  VecFx32 *outWorld) {
     RailLine *line = FieldRailSystem_GetLine(rail, lineId);
     RailPoint *p0 = FieldRailSystem_GetPoint(rail, line->pointA);
@@ -243,18 +243,18 @@ BOOL RailMath_WorldToRailNoCurve(u32 lineId, FieldRailSystem *rail, const VecFx3
         }
     }
     if (front <= w0 + (u32)(base * (w1 - w0)) / (u32)length + 0x10) {
-        outPos->componentIsLine = 1;
-        outPos->componentId = lineId;
-        outPos->railDirection = RAIL_DIR_DOWN;
+        outPosition->componentIsLine = 1;
+        outPosition->componentId = lineId;
+        outPosition->railDirection = RAIL_DIRECTION_DOWN;
         if (cross.y >= 0) {
-            outPos->posSide = FieldRailSystem_RoundToGrid(front);
+            outPosition->positionSide = FieldRailSystem_RoundToGrid(front);
         } else {
-            outPos->posSide = -FieldRailSystem_RoundToGrid(front);
+            outPosition->positionSide = -FieldRailSystem_RoundToGrid(front);
         }
-        outPos->posFront = FieldRailSystem_RoundToGrid(base);
-        FieldRailSystem_ClampLocation(rail, outPos, &check);
-        FieldRailSystem_GetLocationPos(rail, &check, outWorld);
-        if (GFL_STD_MemCmp(outPos, &check, sizeof(RailPosition)) == 0) {
+        outPosition->positionFront = FieldRailSystem_RoundToGrid(base);
+        FieldRailSystem_ClampLocation(rail, outPosition, &check);
+        FieldRailSystem_GetLocationPosition(rail, &check, outWorld);
+        if (GFL_STD_MemCmp(outPosition, &check, sizeof(RailPosition)) == 0) {
             return TRUE;
         }
         return FALSE;
@@ -262,7 +262,7 @@ BOOL RailMath_WorldToRailNoCurve(u32 lineId, FieldRailSystem *rail, const VecFx3
     return FALSE;
 }
 
-BOOL RailMath_WorldToRailSlerp(u32 lineId, FieldRailSystem *rail, const VecFx32 *pos, RailPosition *outPos,
+BOOL RailMath_WorldToRailSlerp(u32 lineId, FieldRailSystem *rail, const VecFx32 *pos, RailPosition *outPosition,
                                VecFx32 *outWorld) {
     RailLine *line = FieldRailSystem_GetLine(rail, lineId);
     RailPoint *p0 = FieldRailSystem_GetPoint(rail, line->pointA);
@@ -289,13 +289,13 @@ BOOL RailMath_WorldToRailSlerp(u32 lineId, FieldRailSystem *rail, const VecFx32 
         return FALSE;
     }
     step = 1;
-    outPos->componentIsLine = 1;
-    outPos->railDirection = RAIL_DIR_DOWN;
-    outPos->componentId = lineId;
-    outPos->posSide = 0;
-    outPos->posFront = 0;
+    outPosition->componentIsLine = 1;
+    outPosition->railDirection = RAIL_DIRECTION_DOWN;
+    outPosition->componentId = lineId;
+    outPosition->positionSide = 0;
+    outPosition->positionFront = 0;
     unit = FieldRailSystem_GetProbeWork(rail);
-    RailUnit_SetRailPosition(unit, outPos);
+    RailUnit_SetRailPosition(unit, outPosition);
     length = (u32)GetCurrentLineLength(unit) >> 4;
     RailUnit_GetCalculationPosition(unit, &cur);
     prev.x = cur.x;
@@ -309,8 +309,8 @@ BOOL RailMath_WorldToRailSlerp(u32 lineId, FieldRailSystem *rail, const VecFx32 
             fx32 ratio;
             fx32 dot;
 
-            outPos->posFront = step;
-            RailUnit_SetRailPosition(unit, outPos);
+            outPosition->positionFront = step;
+            RailUnit_SetRailPosition(unit, outPosition);
             RailUnit_GetCalculationPosition(unit, &cur);
             width = RailUnit_GetWidthLimit(unit);
             VEC_Subtract(&prev, &cur, &d);
@@ -342,13 +342,13 @@ BOOL RailMath_WorldToRailSlerp(u32 lineId, FieldRailSystem *rail, const VecFx32 
                 u32 front = FX_Div(VEC_Distance(&b, &a), tileWidth) >> 12;
                 if (width + 0x10 >= front) {
                     if (cross.y >= 0) {
-                        outPos->posSide = FieldRailSystem_RoundToGrid(front);
+                        outPosition->positionSide = FieldRailSystem_RoundToGrid(front);
                     } else {
-                        outPos->posSide = -FieldRailSystem_RoundToGrid(front);
+                        outPosition->positionSide = -FieldRailSystem_RoundToGrid(front);
                     }
-                    FieldRailSystem_ClampLocation(rail, outPos, &check);
-                    FieldRailSystem_GetLocationPos(rail, outPos, outWorld);
-                    if (GFL_STD_MemCmp(outPos, &check, sizeof(RailPosition)) == 0) {
+                    FieldRailSystem_ClampLocation(rail, outPosition, &check);
+                    FieldRailSystem_GetLocationPosition(rail, outPosition, outWorld);
+                    if (GFL_STD_MemCmp(outPosition, &check, sizeof(RailPosition)) == 0) {
                         return TRUE;
                     }
                     return FALSE;
@@ -819,7 +819,7 @@ void FieldRailCamera_BlendAnglesShift(FieldRailSystem *rail) {
 static BOOL RailMath_TryProjectWorldPointToSegment(RailPoint *p0, RailPoint *p1, const VecFx32 *pos, VecFx32 *out,
                                                    fx32 *along, VecFx32 *cross) {
     VecFx32 lineDirection;
-    VecFx32 toPos;
+    VecFx32 toPosition;
     VecFx32 ndir;
     VecFx32 a;
     VecFx32 b;
@@ -831,17 +831,17 @@ static BOOL RailMath_TryProjectWorldPointToSegment(RailPoint *p0, RailPoint *p1,
     fx32 mult;
 
     VEC_Subtract(&p0->pos, &p1->pos, &lineDirection);
-    VEC_Subtract(pos, &p1->pos, &toPos);
+    VEC_Subtract(pos, &p1->pos, &toPosition);
     VEC_Normalize(&lineDirection, &ndir);
     len = VEC_Mag(&lineDirection);
     lineDirection = ndir;
-    mag = VEC_Mag(&toPos);
-    VEC_Normalize(&toPos, &toPos);
+    mag = VEC_Mag(&toPosition);
+    VEC_Normalize(&toPosition, &toPosition);
     ratio = FX_Div(mag, len);
-    toPos.x = FX_Mul(toPos.x, ratio);
-    toPos.y = FX_Mul(toPos.y, ratio);
-    toPos.z = FX_Mul(toPos.z, ratio);
-    dot = VEC_DotProduct(&lineDirection, &toPos);
+    toPosition.x = FX_Mul(toPosition.x, ratio);
+    toPosition.y = FX_Mul(toPosition.y, ratio);
+    toPosition.z = FX_Mul(toPosition.z, ratio);
+    dot = VEC_DotProduct(&lineDirection, &toPosition);
     *along = dot;
     if (dot > 0x1000) {
         return FALSE;
@@ -851,7 +851,7 @@ static BOOL RailMath_TryProjectWorldPointToSegment(RailPoint *p0, RailPoint *p1,
     }
     *along = FX_Mul(dot, len);
     VEC_Normalize(&lineDirection, &a);
-    VEC_Normalize(&toPos, &b);
+    VEC_Normalize(&toPosition, &b);
     VEC_CrossProduct(&a, &b, cross);
     mult = *along;
     VEC_Set(out, FX_Mul(ndir.x, mult), FX_Mul(ndir.y, mult), FX_Mul(ndir.z, mult));

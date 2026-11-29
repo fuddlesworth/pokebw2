@@ -58,7 +58,7 @@ u32 FieldMapControlHybrid_GetActiveTypeID(FieldMapControlHybrid *controller) {
 
 // Moves the player to the other kind of movement where it stands, if it can
 void FieldMapControlHybrid_ReplacePlayer(FieldMapControlHybrid *controller, Field *field) {
-    u16 dir = GetActorFaceDir(FieldPlayer_GetActor(controller->player));
+    u16 dir = GetActorFaceDirection(FieldPlayer_GetActor(controller->player));
     RailPosition railPos;
     VecFx32 pos;
 
@@ -95,14 +95,14 @@ void FieldMapControlHybrid_Create(Field *field, VecFx32 *pos, u16 dir) {
         FieldPlayer_SetDirection(controller->player, dir);
         FieldMapControlHybrid_SetMode(field, controller, isRail, pos, dir, anim, step);
     } else {
-        railPos = PlayerState_GetRailPos(playerState);
+        railPos = PlayerState_GetRailPosition(playerState);
         FieldPlayer_CreateNoGrid(controller->player, heapId);
         FieldPlayer_InitGrid(controller->player, heapId);
         FieldPlayer_SetDirection(controller->player, dir);
         FieldMapControlHybrid_SetMode(field, controller, isRail, railPos, dir, anim, step);
     }
     Field_SetPlayerPositionPtr(field, GetMModelWPositionPtr(actor));
-    FieldPlayer_GetWPos(controller->player, pos);
+    FieldPlayer_GetWPosition(controller->player, pos);
 }
 
 void FieldMapControlHybrid_Free(Field *field) {
@@ -113,7 +113,7 @@ void FieldMapControlHybrid_Update(Field *field, VecFx32 *pos) {
     FieldMapControlHybrid *controller = Field_GetController(field);
 
     sUpdateFuncs[controller->activeType](field, controller);
-    FieldPlayer_GetWPos(controller->player, pos);
+    FieldPlayer_GetWPosition(controller->player, pos);
 }
 
 VecFx32 *FieldMapControlHybrid_GetPosition(Field *field) {
@@ -131,7 +131,7 @@ void FieldMapControlHybrid_UpdateGrid(Field *field, FieldMapControlHybrid *contr
     u32 tileAhead;
     RailPosition railPos;
 
-    if ((IsAllActorAcmdFinished(actor) == TRUE || FieldPlayer_CheckMoveBusy(controller->player) == TRUE) &&
+    if ((IsAllActorActionCommandFinished(actor) == TRUE || FieldPlayer_CheckMoveBusy(controller->player) == TRUE) &&
         dir != MOVE_DIRECTION_NONE) {
         tileUnder = FieldPlayer_GetTileTypeUnder(controller->player);
         tileAhead = FieldPlayer_GetTileTypeInDirection(controller->player, dir);
@@ -165,7 +165,7 @@ void FieldMapControlHybrid_UpdateNoGrid(Field *field, FieldMapControlHybrid *con
         dir = GetActorMotionDirection(actor);
         keyDirection = FALSE;
     }
-    if ((IsAllActorAcmdFinished(actor) == TRUE || FieldPlayer_CheckMoveBusy(controller->player) == TRUE) &&
+    if ((IsAllActorActionCommandFinished(actor) == TRUE || FieldPlayer_CheckMoveBusy(controller->player) == TRUE) &&
         dir != MOVE_DIRECTION_NONE) {
         tileUnder = FieldPlayer_GetTileTypeUnder(controller->player);
         tileAhead = FieldPlayer_GetTileTypeInDirection(controller->player, dir);
@@ -189,7 +189,7 @@ void FieldMapControlHybrid_SwitchToNoGrid(Field *field, FieldMapControlHybrid *c
     RailActorAnim_GetBillboardActorAnim(actor, &anim, &step);
     FieldPlayer_UpdateGridMovement(controller->player, 0, 0, 0);
     if (!keyDirection) {
-        dir = GetActorFaceDir(actor);
+        dir = GetActorFaceDirection(actor);
     }
     FieldMapControlHybrid_SetMode(field, controller, HYBRID_RAIL, railPos, dir, anim, step);
     FieldPlayer_UpdateRailMovement(controller->player, pressedKeys, heldKeys);
@@ -205,7 +205,7 @@ void FieldMapControlHybrid_SwitchToGrid(Field *field, FieldMapControlHybrid *con
     RailActorAnim_GetBillboardActorAnim(actor, &anim, &step);
     FieldPlayer_UpdateRailMovement(controller->player, 0, 0);
     if (!keyDirection) {
-        dir = GetActorFaceDir(actor);
+        dir = GetActorFaceDirection(actor);
     }
     FieldMapControlHybrid_SetMode(field, controller, HYBRID_GRID, pos, dir, anim, step);
     if (FieldPlayer_CheckRunningShoesFlag(controller->player) == TRUE) {
@@ -219,7 +219,7 @@ BOOL FieldMapControlHybrid_FindGridPosition(Field *field, FieldMapControlHybrid 
     FieldG3DMapper *mapper = Field_GetG3DMapper(field);
     VecFx32 ahead;
 
-    FieldPlayer_GetWPos(controller->player, pos);
+    FieldPlayer_GetWPosition(controller->player, pos);
     ahead = *pos;
     ExpandVecInGridDirection(dir, &ahead, FX32_CONST(16));
     if (!MapTile_BlocksCollision(GetTileTypeAtPosition(mapper, &ahead))) {
@@ -239,14 +239,14 @@ BOOL FieldMapControlHybrid_FindRailLocation(Field *field, FieldMapControlHybrid 
     RailPosition next;
     BOOL result;
 
-    FieldPlayer_GetWPos(controller->player, &pos);
+    FieldPlayer_GetWPosition(controller->player, &pos);
     top.x = pos.x;
     top.y = pos.y + FX32_CONST(4);
     top.z = pos.z;
     pos.y -= FX32_CONST(4);
     result = CalculateRailCurves(rail, &pos, &top, &found, &hit);
     if (result) {
-        result = FieldRailSystem_TryStepLocation(rail, &found, ConvDirToRailDir(dir), &next);
+        result = FieldRailSystem_TryStepLocation(rail, &found, ConvDirectionToRailDirection(dir), &next);
     }
     *railPos = found;
     return result;
@@ -271,11 +271,11 @@ void FieldMapControlHybrid_SetMode(Field *field, FieldMapControlHybrid *controll
     if (type == HYBRID_GRID) {
         vec = pos;
         position = *vec;
-        sGridPlayer.modelId = FldAct_GetObjCode(actor);
+        sGridPlayer.modelId = FieldActor_GetObjCode(actor);
         FieldPlayer_ResetNoGrid(controller->player);
         FieldActor_Transplant(actor, &sGridPlayer);
         SetActorGPosition(actor, FX_Whole(position.x) / 16, FX_Whole(position.y) / 16, FX_Whole(position.z) / 16, dir);
-        CopyActorWPos(actor, &position);
+        CopyActorWPosition(actor, &position);
         FieldPlayer_SetWPosition(controller->player, &position);
         FieldNoGridMapper_ClearCameraParent(mapper);
         FieldCamera_ChangeTransformType(camera, 0);

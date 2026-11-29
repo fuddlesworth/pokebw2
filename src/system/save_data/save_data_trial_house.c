@@ -12,7 +12,7 @@ u32 TrialHouseSave_GetSize(void) {
 
 void TrialHouseSave_Init(TrialHouseSave *save) {
     MI_CpuFill8(save, 0, sizeof(TrialHouseSave));
-    WorldTournamentSave_Init(&save->wbt);
+    WorldTournamentSave_Init(&save->worldTournament);
 }
 
 TrialHouseSave *TrialHouseSave_Get(SaveControl *save) {

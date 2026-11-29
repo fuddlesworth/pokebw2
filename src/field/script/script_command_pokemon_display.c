@@ -103,43 +103,44 @@ BOOL ScriptCommand_PokemonDisplay_CallPokemonPreview(VM *vm, FieldScriptEnv *env
 }
 
 static void EventFieldPokemonDisplay_InitBmpWindow(EventFieldPokemonDisplay *data) {
-    data->window = BmpWin_CreateDynamic(1, 10, 3, 12, 12, 10, 1);
-    GFL_BitmapFill(BmpWin_GetBitmap(data->window), 0x11);
-    BmpWin_FlushChar(data->window);
-    BmpWin_FlushMap(data->window);
-    BmpWin_DrawFrame(data->window, 1, 1, 10);
+    data->window = BmpWindow_CreateDynamic(1, 10, 3, 12, 12, 10, 1);
+    GFL_BitmapFill(BmpWindow_GetBitmap(data->window), 0x11);
+    BmpWindow_FlushChar(data->window);
+    BmpWindow_FlushMap(data->window);
+    BmpWindow_DrawFrame(data->window, 1, 1, 10);
 }
 
 static void EventFieldPokemonDisplay_UpdateBmpWindow(EventFieldPokemonDisplay *data) {
-    BmpWin_ClearFrame(data->window, 1);
+    BmpWindow_ClearFrame(data->window, 1);
 }
 
 static void EventFieldPokemonDisplay_InitCellActor(EventFieldPokemonDisplay *data, u32 species, u32 form, u32 sex,
                                                    u32 rare, u32 personality) {
     ArcTool *arc;
 
-    data->unit = ClActUnit_Create(1, 0, HEAPID_TAIL(HEAPID_FIELDMAP));
-    arc = MakePokeGraArcHandle(HEAPID_TAIL(HEAPID_FIELDMAP));
-    data->chars =
-        PokeGra_LoadClActChars(arc, species, form, sex, rare, 0, 0, personality, 0, HEAPID_TAIL(HEAPID_FIELDMAP));
-    data->palette =
-        PokeGra_LoadClActPalette(arc, species, form, sex, rare, 0, 0, 0, 0xc0, HEAPID_TAIL(HEAPID_FIELDMAP));
+    data->unit = CellActorUnit_Create(1, 0, HEAPID_TAIL(HEAPID_FIELD_MAP));
+    arc = MakePokemonGraphicArcHandle(HEAPID_TAIL(HEAPID_FIELD_MAP));
+    data->chars = PokemonGraphic_LoadCellActorChars(arc, species, form, sex, rare, 0, 0, personality, 0,
+                                                    HEAPID_TAIL(HEAPID_FIELD_MAP));
+    data->palette = PokemonGraphic_LoadCellActorPalette(arc, species, form, sex, rare, 0, 0, 0, 0xc0,
+                                                        HEAPID_TAIL(HEAPID_FIELD_MAP));
     GFL_ArcToolFree(arc);
-    data->cellAnims = PokeGra_LoadClActCellAnims(species, form, sex, rare, 0, 0, 1, 0, HEAPID_TAIL(HEAPID_FIELDMAP));
+    data->cellAnims =
+        PokemonGraphic_LoadCellActorCellAnims(species, form, sex, rare, 0, 0, 1, 0, HEAPID_TAIL(HEAPID_FIELD_MAP));
     {
-        ClActorSetup setup = { 0x80, 0x48, 0, 0, 0 };
+        CellActorSetup setup = { 0x80, 0x48, 0, 0, 0 };
 
-        data->actor = ClActor_Create(data->unit, data->chars, data->palette, data->cellAnims, &setup, 0,
-                                     HEAPID_TAIL(HEAPID_FIELDMAP));
+        data->actor = CellActor_Create(data->unit, data->chars, data->palette, data->cellAnims, &setup, 0,
+                                       HEAPID_TAIL(HEAPID_FIELD_MAP));
     }
 }
 
 static void EventFieldPokemonDisplay_UpdateCellActor(EventFieldPokemonDisplay *data) {
-    ClActor_Delete(data->actor);
-    ClActSys_FreeChars(data->chars);
-    ClActSys_FreePltt(data->palette);
-    ClActSys_FreeCellAnims(data->cellAnims);
-    ClActUnit_Delete(data->unit);
+    CellActor_Delete(data->actor);
+    CellActorSystem_FreeChars(data->chars);
+    CellActorSystem_FreePltt(data->palette);
+    CellActorSystem_FreeCellAnims(data->cellAnims);
+    CellActorUnit_Delete(data->unit);
 }
 
 static GameEventReturnCode EventFieldPokemonDisplay_Callback(GameEvent *event, u32 *state, void *data) {
@@ -160,7 +161,7 @@ static GameEventReturnCode EventFieldPokemonDisplay_Callback(GameEvent *event, u
         }
         break;
     case POKEMON_DISPLAY_STATE_END:
-        BmpWin_Free(disp->window);
+        BmpWindow_Free(disp->window);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -179,29 +180,30 @@ BOOL ScriptCommand_PokemonDisplay_IsOneShotDRObtained(VM *vm, FieldScriptEnv *en
 BOOL ScriptCommand_PokemonDisplay_CGearControlWarning(VM *vm, FieldScriptEnv *env) {
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(FieldScriptEnv_GetScriptWork(env));
     HeapID heapId = Field_GetHeapID(fieldWork->field);
-    FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(fieldWork->field);
+    FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(fieldWork->field);
 
     if (VM_Read16(vm)) {
-        MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_C_GEAR_POWER_WARNING, heapId);
-        BmpWin *window = BmpWin_CreateStatic(2, 1, 1, 30, 10, 14, 0x40);
+        MsgData *msgData =
+            GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_C_GEAR_POWER_WARNING, heapId);
+        BmpWin *window = BmpWindow_CreateStatic(2, 1, 1, 30, 10, 14, 0x40);
         StrBuf *stringBuffer;
 
-        GFL_BitmapFill(BmpWin_GetBitmap(window), 0xf);
-        BmpWin_FlushChar(window);
-        BmpWin_FlushMap(window);
-        BmpWin_DrawFrame(window, 0, 1, 13);
-        stringBuffer = GFL_StrBufCreate(180, heapId);
-        GFL_MsgDataLoadStrbuf(msgData, CGearPowerWarning_Text_WarningPleaseTurnC, stringBuffer);
-        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, stringBuffer,
-                                     MsgBGPrinter_GetFont(messageBGSystem));
-        BmpWin_FlushChar(window);
-        GFL_BGSysQueueScrLoad(2);
-        GFL_StrBufFree(stringBuffer);
-        GFL_MsgDataFree(msgData);
-        BmpWin_Free(window);
+        GFL_BitmapFill(BmpWindow_GetBitmap(window), 0xf);
+        BmpWindow_FlushChar(window);
+        BmpWindow_FlushMap(window);
+        BmpWindow_DrawFrame(window, 0, 1, 13);
+        stringBuffer = GFL_StringBufCreate(180, heapId);
+        GFL_MessageDataLoadStringBuffer(msgData, CGearPowerWarning_Text_WarningPleaseTurnC, stringBuffer);
+        GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 0, stringBuffer,
+                                     MessageBGPrinter_GetFont(messageBGSystem));
+        BmpWindow_FlushChar(window);
+        GFL_BGSystemQueueScriptLoad(2);
+        GFL_StringBufFree(stringBuffer);
+        GFL_MessageDataFree(msgData);
+        BmpWindow_Free(window);
     } else {
-        GFL_BGSysFillScrArea(2, 0, 0, 0, 32, 12, 0x11);
-        GFL_BGSysQueueScrLoad(2);
+        GFL_BGSystemFillScriptArea(2, 0, 0, 0, 32, 12, 0x11);
+        GFL_BGSystemQueueScriptLoad(2);
     }
     return FALSE;
 }
@@ -246,12 +248,12 @@ BOOL ScriptCommand_PokemonDisplay_TVGenProgramMessageID(VM *vm, FieldScriptEnv *
     copyVarForText(wordSet, 0, playerInfo);
     i = 0;
     party = GameData_GetParty(gameData);
-    count = PokeParty_GetPkmCount(party);
+    count = PokemonParty_GetPkmCount(party);
     for (; i < count; i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-        if (PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == 0) {
-            WordSet_LoadSpeciesName(wordSet, 3, (u16)PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL));
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == 0) {
+            WordSet_LoadSpeciesName(wordSet, 3, (u16)PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL));
             break;
         }
     }
@@ -387,7 +389,7 @@ BOOL ScriptCommand_PokemonDisplay_StartSwapNpcEvent(VM *vm, FieldScriptEnv *env)
     GSYS_GetField(gsys);
     actorId = ScriptReadAny(vm, env);
     uid = ScriptReadAny(vm, env);
-    CopyActorWPos(FindFieldActor(GetScriptEnvActorSystem(env), actorId), &pos);
+    CopyActorWPosition(FindFieldActor(GetScriptEnvActorSystem(env), actorId), &pos);
     event = SpecialPokemonEvent_CreateAppear(gsys, &pos, actorId, uid);
     if (event == NULL) {
         return TRUE;

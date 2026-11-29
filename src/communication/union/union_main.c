@@ -46,21 +46,25 @@ void UnionMain_Boot(GameSystem *gsys) {
     GameData *gameData = GSYS_GetGameData(gsys);
     UnionBootParam *param;
 
-    GFL_ASSERT(GameCommSys_BootCheck(game_comm) == GAME_COMM_NO_NULL);
+    // GFL_ASSERT written out: the game prints the names this code had before, for GameCommSystem_BootCheck
+    // (GameCommSys_BootCheck)
+    if (!(GameCommSystem_BootCheck(game_comm) == GAME_COMM_NO_NULL)) {
+        GFL_DebugAssertFail("", 0, "GameCommSys_BootCheck(game_comm) == GAME_COMM_NO_NULL");
+    }
     param = GFL_HeapAllocate(5, sizeof(UnionBootParam), TRUE, "union_main.c", 55);
     param->playerInfo = GetGameDataPlayerInfo(gameData);
     param->comm = game_comm;
     param->gameData = gameData;
     param->gsys = gsys;
-    GameCommSys_Boot(game_comm, GAME_COMM_NO_UNION, param);
+    GameCommSystem_Boot(game_comm, GAME_COMM_NO_UNION, param);
 }
 
 void UnionMain_Update(GameCommSys *comm, Field *field) {
     UnionSystem *unisys;
     u8 activity;
 
-    if (GameCommSys_BootCheck(comm) == GAME_COMM_NO_UNION) {
-        unisys = GameCommSys_GetWork(comm);
+    if (GameCommSystem_BootCheck(comm) == GAME_COMM_NO_UNION) {
+        unisys = GameCommSystem_GetWork(comm);
         GFL_ASSERT(unisys != NULL);
         if (GSYS_IsNetErrorPending(Field_GetGameSystem(field)) == TRUE) {
             return;
@@ -106,7 +110,7 @@ void UnionMain_OnFieldIn(void *param, void *work, Field *field) {
 
     unisys->fieldActive = TRUE;
     if (unisys->updateDisabled == TRUE) {
-        FieldmapCtrlGrid_SetUpdateDisable(field, TRUE);
+        FieldMapControlGrid_SetUpdateDisable(field, TRUE);
     }
     if (GetZoneIsUnionRoom(Field_GetPlayerStateZoneID(field)) == TRUE) {
         UnionOneself_UpdateMarks(unisys, GSYS_GetGameData(unisys->param->gsys), field);
@@ -148,7 +152,7 @@ u8 UnionMain_GetWantedKind(UnionSystem *unisys) {
 }
 
 BOOL UnionMain_IsIdle(GameSystem *gsys) {
-    UnionSystem *unisys = GameCommSys_GetWork(GSYS_GetGameCommSystem(gsys));
+    UnionSystem *unisys = GameCommSystem_GetWork(GSYS_GetGameCommSystem(gsys));
 
     if (unisys == NULL) {
         return FALSE;

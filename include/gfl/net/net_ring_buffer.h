@@ -14,7 +14,7 @@ typedef struct {
     // Where reading and writing continue
     s16 startPos;
     // volatile: the original reloads it at each use; the receive path advances it while the main loop reads the buffer
-    volatile s16 endPos;
+    volatile s16 endPosition;
 } NetRingBuff;
 
 void NetRingBuff_Init(NetRingBuff *ring, u8 *pDataArea, int size);

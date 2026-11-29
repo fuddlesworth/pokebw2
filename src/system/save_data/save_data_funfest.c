@@ -23,70 +23,70 @@ void FunfestRecords_Init(FunfestSave *save) {
     }
 }
 
-FunfestSave *FestRecords_GetFromSave(SaveControl *save) {
+FunfestSave *FunfestRecords_GetFromSave(SaveControl *save) {
     return SaveControl_GetBlockPtr(save, SAVE_BLOCK_FUNFEST);
 }
 
-u16 FestRecords_GetHosted(FunfestSave *save) {
+u16 FunfestRecords_GetHosted(FunfestSave *save) {
     return save->hosted;
 }
 
-u16 FestRecords_AddHosted(FunfestSave *save) {
+u16 FunfestRecords_AddHosted(FunfestSave *save) {
     if (save->hosted < FUNFEST_COUNT_MAX) {
         save->hosted++;
     }
     return save->hosted;
 }
 
-u16 FestRecords_GetJoined(FunfestSave *save) {
+u16 FunfestRecords_GetJoined(FunfestSave *save) {
     return save->joined;
 }
 
-u16 FestRecords_AddJoined(FunfestSave *save) {
+u16 FunfestRecords_AddJoined(FunfestSave *save) {
     if (save->joined < FUNFEST_COUNT_MAX) {
         save->joined++;
     }
     return save->joined;
 }
 
-u16 FestRecords_GetCompleted(FunfestSave *save) {
+u16 FunfestRecords_GetCompleted(FunfestSave *save) {
     return save->completed;
 }
 
-void FestRecords_AddCompleted(FunfestSave *save) {
+void FunfestRecords_AddCompleted(FunfestSave *save) {
     if (save->completed < FUNFEST_COUNT_MAX) {
         save->completed++;
     }
 }
 
-u8 FestRecords_GetMostParticipants(FunfestSave *save) {
+u8 FunfestRecords_GetMostParticipants(FunfestSave *save) {
     return save->mostParticipants;
 }
 
-void FestRecords_UpdateMostParticipants(FunfestSave *save, u32 count) {
+void FunfestRecords_UpdateMostParticipants(FunfestSave *save, u32 count) {
     if (count <= FUNFEST_PARTICIPANTS_MAX && save->mostParticipants < count) {
         save->mostParticipants = count;
     }
 }
 
-u16 FestRecords_GetTopScores(FunfestSave *save) {
+u16 FunfestRecords_GetTopScores(FunfestSave *save) {
     return save->topScores;
 }
 
-void FestRecords_AddTopScore(FunfestSave *save) {
+void FunfestRecords_AddTopScore(FunfestSave *save) {
     if (save->topScores + 1 <= FUNFEST_COUNT_MAX) {
         save->topScores++;
     }
 }
 
-u16 FestRecords_GetMissionCount(FunfestSave *save, u8 mission) {
+u16 FunfestRecords_GetMissionCount(FunfestSave *save, u8 mission) {
     if (mission >= FUNFEST_MISSION_COUNT) {
         return 0;
     }
     return save->missions[mission].count;
 }
 
-BOOL FestRecords_UpdateMissionCount(FunfestSave *save, u32 mission, u32 count) {
+BOOL FunfestRecords_UpdateMissionCount(FunfestSave *save, u32 mission, u32 count) {
     if (mission >= FUNFEST_MISSION_COUNT || count > FUNFEST_COUNT_MAX) {
         return FALSE;
     }
@@ -97,14 +97,14 @@ BOOL FestRecords_UpdateMissionCount(FunfestSave *save, u32 mission, u32 count) {
     return FALSE;
 }
 
-u16 FestRecords_GetMissionBest(FunfestSave *save, u8 mission) {
+u16 FunfestRecords_GetMissionBest(FunfestSave *save, u8 mission) {
     if (mission >= FUNFEST_MISSION_COUNT) {
         return 0;
     }
     return save->missions[mission].best;
 }
 
-BOOL FestRecords_UpdateMissionBest(FunfestSave *save, u32 mission, u32 best) {
+BOOL FunfestRecords_UpdateMissionBest(FunfestSave *save, u32 mission, u32 best) {
     if (mission >= FUNFEST_MISSION_COUNT || best > FUNFEST_COUNT_MAX) {
         return FALSE;
     }
@@ -115,14 +115,14 @@ BOOL FestRecords_UpdateMissionBest(FunfestSave *save, u32 mission, u32 best) {
     return FALSE;
 }
 
-u32 FestRecords_GetMissionLevel(FunfestSave *save, u8 mission) {
+u32 FunfestRecords_GetMissionLevel(FunfestSave *save, u8 mission) {
     if (mission >= FUNFEST_MISSION_COUNT) {
         return 0;
     }
     return save->missions[mission].level;
 }
 
-void FestRecords_UpdateMissionLevel(FunfestSave *save, u32 mission, int level) {
+void FunfestRecords_UpdateMissionLevel(FunfestSave *save, u32 mission, int level) {
     if (mission < FUNFEST_MISSION_COUNT && level < FUNFEST_MISSION_LEVEL_COUNT) {
         if (level > save->missions[mission].level && level < FUNFEST_MISSION_LEVEL_MAX) {
             save->missions[mission].level = level;
@@ -130,27 +130,27 @@ void FestRecords_UpdateMissionLevel(FunfestSave *save, u32 mission, int level) {
     }
 }
 
-BOOL FestRecords_IsMissionNew(FunfestSave *save, u8 mission) {
+BOOL FunfestRecords_IsMissionNew(FunfestSave *save, u8 mission) {
     if (mission >= FUNFEST_MISSION_COUNT) {
         return FALSE;
     }
     return save->missions[mission].isNew;
 }
 
-void FestRecords_ClearMissionNew(FunfestSave *save, u8 mission) {
+void FunfestRecords_ClearMissionNew(FunfestSave *save, u8 mission) {
     if (mission < FUNFEST_MISSION_COUNT) {
         save->missions[mission].isNew = FALSE;
     }
 }
 
-u8 FestRecords_GetLevelPoints(FunfestSave *save, int index) {
+u8 FunfestRecords_GetLevelPoints(FunfestSave *save, int index) {
     if (index >= FUNFEST_LEVEL_POINTS_COUNT) {
         return 0;
     }
     return save->levelPoints[index];
 }
 
-void FestRecords_SetLevelPoints(FunfestSave *save, int index, u32 value) {
+void FunfestRecords_SetLevelPoints(FunfestSave *save, int index, u32 value) {
     if (index < FUNFEST_LEVEL_POINTS_COUNT && value < FUNFEST_LEVEL_POINTS_MAX) {
         save->levelPoints[index] = value;
     }

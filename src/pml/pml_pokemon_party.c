@@ -15,22 +15,22 @@ static BOOL PML_PkmIsBattleReady(PartyPkm *pkm);
 static BOOL PML_PkmIsEgg(PartyPkm *pkm);
 static int PokemonParty_FindMemberCore(PokeParty *party, PokemonPartyMemberFunction func);
 
-u32 PokeParty_GetSaveDataSize(void) {
+u32 PokemonParty_GetSaveDataSize(void) {
     return sizeof(PokeParty);
 }
 
-PokeParty *PokeParty_Create(HeapID heapId) {
+PokeParty *PokemonParty_Create(HeapID heapId) {
     PokeParty *party = GFL_HeapAllocate(heapId, sizeof(PokeParty), FALSE, "pokeparty.c", 65);
 
-    PokeParty_Init(party);
+    PokemonParty_Init(party);
     return party;
 }
 
-void PokeParty_Init(PokeParty *party) {
-    PokeParty_InitCore(party, PARTY_SIZE);
+void PokemonParty_Init(PokeParty *party) {
+    PokemonParty_InitCore(party, PARTY_SIZE);
 }
 
-void PokeParty_InitCore(PokeParty *party, u32 capacity) {
+void PokemonParty_InitCore(PokeParty *party, u32 capacity) {
     int i;
 
     MIi_CpuClearFast(0, party, sizeof(PokeParty));
@@ -38,48 +38,48 @@ void PokeParty_InitCore(PokeParty *party, u32 capacity) {
     party->count = 0;
     party->slotExists = 0;
     for (i = 0; i < PARTY_SIZE; i++) {
-        PokeParty_ClearPkm(&party->pkms[i]);
+        PokemonParty_ClearPkm(&party->pkms[i]);
     }
 }
 
-BOOL PokeParty_AddPkm(PokeParty *party, PartyPkm *pkm) {
+BOOL PokemonParty_AddPkm(PokeParty *party, PartyPkm *pkm) {
     if (party->count >= party->capacity) {
         return FALSE;
     }
     party->pkms[party->count] = *pkm;
-    PokeParty_SetSlotExists(party, party->count, TRUE);
+    PokemonParty_SetSlotExists(party, party->count, TRUE);
     party->count++;
     return TRUE;
 }
 
-BOOL PokeParty_RemovePkm(PokeParty *party, u32 index) {
+BOOL PokemonParty_RemovePkm(PokeParty *party, u32 index) {
     int i;
 
     for (i = index; i < party->count - 1; i++) {
         party->pkms[i] = party->pkms[i + 1];
     }
-    PokeParty_ClearPkm(&party->pkms[i]);
+    PokemonParty_ClearPkm(&party->pkms[i]);
     party->count--;
     return TRUE;
 }
 
-int PokeParty_GetCapacity(PokeParty *party) {
+int PokemonParty_GetCapacity(PokeParty *party) {
     return party->capacity;
 }
 
-int PokeParty_GetPkmCount(PokeParty *party) {
+int PokemonParty_GetPkmCount(PokeParty *party) {
     return party->count;
 }
 
 int howManyPartyPokesAreNotEggs(PokeParty *party) {
     int i;
     int result = 0;
-    int count = PokeParty_GetPkmCount(party);
+    int count = PokemonParty_GetPkmCount(party);
 
     for (i = 0; i < count; i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-        if (PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) != TRUE) {
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) != TRUE) {
             result++;
         }
     }
@@ -89,12 +89,12 @@ int howManyPartyPokesAreNotEggs(PokeParty *party) {
 int howManyPokesAreAbleToFight(PokeParty *party) {
     int i;
     int result = 0;
-    int count = PokeParty_GetPkmCount(party);
+    int count = PokemonParty_GetPkmCount(party);
 
     for (i = 0; i < count; i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-        pkm = PokeParty_GetPkm(party, i);
+        pkm = PokemonParty_GetPkm(party, i);
         if (PML_PkmIsBattleReady(pkm)) {
             result++;
         }
@@ -106,12 +106,12 @@ int howManyPokesAreAbleToFight(PokeParty *party) {
 int countAllEggsInParty(PokeParty *party) {
     int i;
     int result = 0;
-    int count = PokeParty_GetPkmCount(party);
+    int count = PokemonParty_GetPkmCount(party);
 
     for (i = 0; i < count; i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
-        u32 isEgg = PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL);
-        u32 badEgg = PokeParty_GetParam(pkm, PKM_PARAM_BAD_EGG, NULL);
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
+        u32 isEgg = PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL);
+        u32 badEgg = PokemonParty_GetParam(pkm, PKM_PARAM_BAD_EGG, NULL);
 
         if (isEgg == TRUE && badEgg == FALSE) {
             result++;
@@ -124,12 +124,12 @@ int countAllEggsInParty(PokeParty *party) {
 int countSanityEggsInParty(PokeParty *party) {
     int i;
     int result = 0;
-    int count = PokeParty_GetPkmCount(party);
+    int count = PokemonParty_GetPkmCount(party);
 
     for (i = 0; i < count; i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-        if (PokeParty_GetParam(pkm, PKM_PARAM_BAD_EGG, NULL) == TRUE) {
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_BAD_EGG, NULL) == TRUE) {
             result++;
         }
     }
@@ -137,7 +137,7 @@ int countSanityEggsInParty(PokeParty *party) {
 }
 
 // The first Pokémon that can battle, or the party's count if none can
-u32 PokeParty_GetFirstBattleReady(PokeParty *party) {
+u32 PokemonParty_GetFirstBattleReady(PokeParty *party) {
     return PokemonParty_FindMemberCore(party, PML_PkmIsBattleReady);
 }
 
@@ -146,21 +146,21 @@ u32 isEggInParty(PokeParty *party) {
     return PokemonParty_FindMemberCore(party, PML_PkmIsEgg);
 }
 
-PartyPkm *PokeParty_GetPkm(PokeParty *party, u32 index) {
+PartyPkm *PokemonParty_GetPkm(PokeParty *party, u32 index) {
     return &party->pkms[index];
 }
 
 // Replaces the Pokémon of a slot. The count changes by the slot's validity less the new Pokémon's, which is nothing
 // when one Pokémon replaces another
 void copyPkmIntoPartyBlk(PokeParty *party, u32 index, PartyPkm *pkm) {
-    int change = PokeParty_GetParam(&party->pkms[index], PKM_PARAM_SPECIES_VALID, NULL) -
-                 PokeParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL);
+    int change = PokemonParty_GetParam(&party->pkms[index], PKM_PARAM_SPECIES_VALID, NULL) -
+                 PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL);
 
     party->pkms[index] = *pkm;
     party->count += change;
 }
 
-BOOL PokeParty_SwapPkms(PokeParty *party, u32 indexA, u32 indexB, HeapID heapId) {
+BOOL PokemonParty_SwapPkms(PokeParty *party, u32 indexA, u32 indexB, HeapID heapId) {
     PartyPkm *temp = GFL_HeapAllocate(heapId, sizeof(PartyPkm), FALSE, "pokeparty.c", 382);
     BOOL existsA;
     BOOL existsB;
@@ -169,15 +169,15 @@ BOOL PokeParty_SwapPkms(PokeParty *party, u32 indexA, u32 indexB, HeapID heapId)
     party->pkms[indexA] = party->pkms[indexB];
     party->pkms[indexB] = *temp;
     GFL_HeapFree(temp);
-    existsA = PokeParty_GetSlotExists(party, indexA);
-    existsB = PokeParty_GetSlotExists(party, indexB);
-    PokeParty_SetSlotExists(party, indexA, existsB);
-    PokeParty_SetSlotExists(party, indexB, existsA);
+    existsA = PokemonParty_GetSlotExists(party, indexA);
+    existsB = PokemonParty_GetSlotExists(party, indexB);
+    PokemonParty_SetSlotExists(party, indexA, existsB);
+    PokemonParty_SetSlotExists(party, indexB, existsA);
     return FALSE;
 }
 
 // Reorders the party: order[i] is the slot of the Pokémon that goes to slot i. Does nothing to a full party
-void PokeParty_Reorder(PokeParty *party, u32 *order, HeapID heapId) {
+void PokemonParty_Reorder(PokeParty *party, u32 *order, HeapID heapId) {
     PartyPkm *pkms[PARTY_SIZE];
     BOOL exists[PARTY_SIZE];
     u32 i;
@@ -186,18 +186,18 @@ void PokeParty_Reorder(PokeParty *party, u32 *order, HeapID heapId) {
         for (i = 0; i < party->count; i++) {
             pkms[i] = GFL_HeapAllocate(heapId, sizeof(PartyPkm), FALSE, "pokeparty.c", 420);
             *pkms[i] = party->pkms[i];
-            exists[i] = PokeParty_GetSlotExists(party, i);
+            exists[i] = PokemonParty_GetSlotExists(party, i);
         }
         for (i = 0; i < party->count; i++) {
             copyPkmIntoPartyBlk(party, i, pkms[order[i]]);
-            PokeParty_SetSlotExists(party, i, exists[order[i]]);
+            PokemonParty_SetSlotExists(party, i, exists[order[i]]);
             MI_CpuFill8(pkms[order[i]], 0xff, sizeof(PartyPkm));
             GFL_HeapFree(pkms[order[i]]);
         }
     }
 }
 
-void PokeParty_Copy(const PokeParty *src, PokeParty *dest) {
+void PokemonParty_Copy(const PokeParty *src, PokeParty *dest) {
     *dest = *src;
 }
 
@@ -205,7 +205,7 @@ BOOL CheckSpeciesInParty(PokeParty *party, u32 species) {
     int i;
 
     for (i = 0; i < party->count; i++) {
-        if (species == PokeParty_GetParam(&party->pkms[i], PKM_PARAM_SPECIES, NULL)) {
+        if (species == PokemonParty_GetParam(&party->pkms[i], PKM_PARAM_SPECIES, NULL)) {
             break;
         }
     }
@@ -217,25 +217,25 @@ BOOL CheckSpeciesInParty(PokeParty *party, u32 species) {
 
 int countActivePkms(PokeParty *party) {
     int i;
-    int count = PokeParty_GetPkmCount(party);
+    int count = PokemonParty_GetPkmCount(party);
     int result = 0;
 
     for (i = 0; i < count; i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-        if (PokeParty_GetParam(pkm, PKM_PARAM_HP, NULL) != 0 &&
-            PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == FALSE) {
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_HP, NULL) != 0 &&
+            PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == FALSE) {
             result++;
         }
     }
     return result;
 }
 
-BOOL PokeParty_GetSlotExists(PokeParty *party, u32 slot) {
+BOOL PokemonParty_GetSlotExists(PokeParty *party, u32 slot) {
     return (party->slotExists & (1 << slot)) != 0;
 }
 
-void PokeParty_SetSlotExists(PokeParty *party, u32 slot, BOOL exists) {
+void PokemonParty_SetSlotExists(PokeParty *party, u32 slot, BOOL exists) {
     if (exists == TRUE) {
         party->slotExists = party->slotExists | (1 << slot);
     } else {
@@ -243,13 +243,13 @@ void PokeParty_SetSlotExists(PokeParty *party, u32 slot, BOOL exists) {
     }
 }
 
-PokeParty *SaveControl_GetPokePartySave(SaveControl *save) {
+PokeParty *SaveControl_GetPokemonPartySave(SaveControl *save) {
     return SaveControl_GetBlockPtr(save, 26);
 }
 
 static BOOL PML_PkmIsBattleReady(PartyPkm *pkm) {
-    u32 isEgg = PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL);
-    u32 hp = PokeParty_GetParam(pkm, PKM_PARAM_HP, NULL);
+    u32 isEgg = PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL);
+    u32 hp = PokemonParty_GetParam(pkm, PKM_PARAM_HP, NULL);
 
     if (isEgg != TRUE && hp != 0) {
         return TRUE;
@@ -261,7 +261,7 @@ static BOOL PML_PkmIsBattleReady(PartyPkm *pkm) {
 static BOOL PML_PkmIsEgg(PartyPkm *pkm) {
     BOOL result = FALSE;
 
-    if (PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) != TRUE) {
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) != TRUE) {
         result = TRUE;
     }
     return result;
@@ -270,10 +270,10 @@ static BOOL PML_PkmIsEgg(PartyPkm *pkm) {
 // The first Pokémon for which func returns TRUE, or the party's count
 static int PokemonParty_FindMemberCore(PokeParty *party, PokemonPartyMemberFunction func) {
     int i;
-    int count = PokeParty_GetPkmCount(party);
+    int count = PokemonParty_GetPkmCount(party);
 
     for (i = 0; i < count; i++) {
-        if (func(PokeParty_GetPkm(party, i))) {
+        if (func(PokemonParty_GetPkm(party, i))) {
             return i;
         }
     }

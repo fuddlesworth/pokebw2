@@ -54,7 +54,7 @@ typedef struct {
     u32 palette;
     u32 cellAnims;
     u32 vramType;
-} UIObjRes;
+} UIObjResource;
 
 typedef struct {
     u32 vramType;
@@ -68,11 +68,11 @@ typedef struct {
     u8 paletteOffset;
     u8 paletteStart;
     u8 paletteCount;
-} UIObjResSetup;
+} UIObjResourceSetup;
 
-void UIObjRes_Load(UIObjRes *res, UIObjResSetup *setup, CellActorUnit *unit, HeapID heapId);
-void UIObjRes_Free(UIObjRes *res);
+void UIObjResource_Load(UIObjResource *res, UIObjResourceSetup *setup, CellActorUnit *unit, HeapID heapId);
+void UIObjResource_Free(UIObjResource *res);
 // Creates an actor of the resources at (x, y), playing an animation
-CellActor *UIObjRes_CreateActor(UIObjRes *res, CellActorUnit *unit, u8 x, u8 y, u8 anim, HeapID heapId);
+CellActor *UIObjResource_CreateActor(UIObjResource *res, CellActorUnit *unit, u8 x, u8 y, u8 anim, HeapID heapId);
 
 #endif // POKEBW2_APP_UI_UI_SCENE_H

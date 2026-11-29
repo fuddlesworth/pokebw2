@@ -157,7 +157,7 @@ static BOOL Arrow_IsAllShown(Arrow *arrow) {
 static void Arrow_ShowPiece(Arrow *arrow, u8 index) {
     ArrowPiece *piece = &arrow->pieces[index];
     CellActor *actor = piece->actor;
-    ClActorPos pos;
+    CellActorPosition pos;
     u16 sequence;
 
     pos.x = piece->x;
@@ -177,18 +177,18 @@ static void Arrow_ShowPiece(Arrow *arrow, u8 index) {
         sequence = arrow->resources.sequences[PIECE_HEAD];
         break;
     }
-    ClActor_SetSurfacePos(actor, &pos, arrow->resources.surface);
-    ClActor_SetSequence(actor, sequence);
-    ClActor_SetAnimTime(actor, 0);
-    ClActor_SetPlayMode(actor, 1);
-    ClActor_SetAutoAnim(actor, TRUE);
-    ClActor_SetAutoAnimSpeed(actor, FX32_CONST(18));
-    ClActor_StartAnim(actor);
-    ClActor_SetVisible(actor, TRUE);
+    CellActor_SetSurfacePosition(actor, &pos, arrow->resources.surface);
+    CellActor_SetSequence(actor, sequence);
+    CellActor_SetAnimTime(actor, 0);
+    CellActor_SetPlayMode(actor, 1);
+    CellActor_SetAutoAnim(actor, TRUE);
+    CellActor_SetAutoAnimSpeed(actor, FX32_CONST(18));
+    CellActor_StartAnim(actor);
+    CellActor_SetVisible(actor, TRUE);
 }
 
 static void Arrow_StopPiece(Arrow *arrow, u8 index) {
-    ClActor_StopAnim(arrow->pieces[index].actor);
+    CellActor_StopAnim(arrow->pieces[index].actor);
 }
 
 static void Arrow_HideAll(Arrow *arrow) {
@@ -196,7 +196,7 @@ static void Arrow_HideAll(Arrow *arrow) {
     int count = arrow->pieceCount;
 
     for (i = 0; i < count; i++) {
-        ClActor_SetVisible(arrow->pieces[i].actor, FALSE);
+        CellActor_SetVisible(arrow->pieces[i].actor, FALSE);
     }
 }
 
@@ -306,15 +306,15 @@ static void Arrow_Free(Arrow *arrow) {
 }
 
 static void Arrow_CreateUnit(Arrow *arrow) {
-    arrow->unit = ClActUnit_Create(PIECE_MAX, 0, arrow->heapId);
+    arrow->unit = CellActorUnit_Create(PIECE_MAX, 0, arrow->heapId);
 }
 
 static void Arrow_DeleteUnit(Arrow *arrow) {
-    ClActUnit_Delete(arrow->unit);
+    CellActorUnit_Delete(arrow->unit);
 }
 
 static void Arrow_CreateActors(Arrow *arrow) {
-    ClActorSetup setup;
+    CellActorSetup setup;
     ArrowResources *resources = &arrow->resources;
     int i;
 
@@ -324,8 +324,8 @@ static void Arrow_CreateActors(Arrow *arrow) {
     setup.priority = 0;
     setup.bgPriority = 0;
     for (i = 0; i < PIECE_MAX; i++) {
-        arrow->pieces[i].actor = ClActor_Create(arrow->unit, resources->chars, resources->palette, resources->cellAnims,
-                                                &setup, resources->surface, arrow->heapId);
+        arrow->pieces[i].actor = CellActor_Create(arrow->unit, resources->chars, resources->palette,
+                                                  resources->cellAnims, &setup, resources->surface, arrow->heapId);
     }
 }
 
@@ -333,7 +333,7 @@ static void Arrow_DeleteActors(Arrow *arrow) {
     int i;
 
     for (i = 0; i < PIECE_MAX; i++) {
-        ClActor_Delete(arrow->pieces[i].actor);
+        CellActor_Delete(arrow->pieces[i].actor);
     }
 }
 

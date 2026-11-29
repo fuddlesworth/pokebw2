@@ -68,7 +68,7 @@ void BattleViewLowerScreen_ShowRotationScreen(BtlvScd *lowerScreen, BattleViewIn
 BOOL BattleViewLowerScreen_PollRotationInput(BtlvScd *lowerScreen, u8 *button);
 void BattleViewLowerScreen_HideRotationScreen(BtlvScd *lowerScreen);
 
-// The yes/no screen of a BtlvInputYesNoParam, and its answer once it is given
+// The yes/no screen of a BattleViewInputYesNoParam, and its answer once it is given
 void BattleViewLowerScreen_ShowYesNumber(BtlvScd *lowerScreen, void *param);
 BOOL BattleViewLowerScreen_PollYesNumber(BtlvScd *lowerScreen, u32 *answer);
 

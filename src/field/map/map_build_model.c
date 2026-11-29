@@ -141,14 +141,14 @@ FieldPropResInfo *FieldPropSystem_GetResourceInfo(FieldPropSystem *system, u32 i
     return FieldPropResourceBundle_GetResourceInfo(system->resourceBundle, index);
 }
 
-BOOL FieldPropSystem_CheckCreateDoorRequest(FieldPropSystem *system, u32 resId, VecFx32 *position, u32 *resIndex) {
+BOOL FieldPropSystem_CheckCreateDoorRequest(FieldPropSystem *system, u32 resId, VecFx32 *position, u32 *resourceIndex) {
     FieldPropResInfo *info;
 
     info = FieldPropSystem_FindResourceInfo(system, resId);
     if (info->doorResourceId == FIELD_PROP_DOOR_NONE) {
         return FALSE;
     }
-    *resIndex = FieldPropSystem_ConvResourceIDToIndex(system, info->doorResourceId);
+    *resourceIndex = FieldPropSystem_ConvResourceIDToIndex(system, info->doorResourceId);
     VEC_Set(position, info->doorX << FX32_SHIFT, info->doorY << FX32_SHIFT, info->doorZ << FX32_SHIFT);
     return TRUE;
 }
@@ -165,7 +165,8 @@ s32 FieldPropSystem_InstantiateProps(FieldPropSystem *system, FieldChunk *chunk,
     while (i < count) {
         FieldPropSystem_InstantiateFromInfo(system, chunk, &infos[i], n);
         resId = infos[i].lowResourceId + (infos[i].highResourceId << 8);
-        if (FieldPropSystem_CheckCreateDoorRequest(system, resId, &instance.pos.position, &instance.resIndex) == TRUE) {
+        if (FieldPropSystem_CheckCreateDoorRequest(system, resId, &instance.pos.position, &instance.resourceIndex) ==
+            TRUE) {
             instance.pos.rotationY = infos[i].rotationY;
             n++;
             instance.pos.position.x += infos[i].x;
@@ -189,7 +190,7 @@ void FieldPropSystem_InstantiateFromInfo(FieldPropSystem *system, FieldChunk *ch
     u16 resId;
 
     resId = info->lowResourceId + (info->highResourceId << 8);
-    instance.resIndex = FieldPropSystem_ConvResourceIDToIndex(system, resId);
+    instance.resourceIndex = FieldPropSystem_ConvResourceIDToIndex(system, resId);
     VEC_Set(&instance.pos.position, info->x, info->y, -info->z);
     instance.pos.rotationY = info->rotationY;
     FieldPropSystem_LinkPropToChunk(system, chunk, &instance, propIndex);
@@ -254,7 +255,7 @@ void FieldPropSystem_LoadResourceBundle(FieldPropSystem *system, u16 arcId, u32 
     ArcTool *arc;
     u32 count;
 
-    arc = GFL_ArcSysCreateFileHandle(arcId, HEAPID_TAIL(system->heapId));
+    arc = GFL_ArcSystemCreateFileHandle(arcId, HEAPID_TAIL(system->heapId));
     if (GFL_ArcToolGetDataMax(arc) <= fileId) {
         fileId = 0;
     }
@@ -320,19 +321,19 @@ void *FieldPropResourceAnimHeader_GetAnimData(FieldPropResAnmHeader *header, u32
 }
 
 void FieldPropSystem_LoadTextures(FieldPropSystem *system, u16 arcId, u32 fileId, FieldColorPostFX *postFx) {
-    system->textureResource = GFL_G3DSysReadArcSysResource(arcId, fileId);
+    system->textureResource = GFL_G3DSystemReadArcSystemResource(arcId, fileId);
     if (postFx != NULL) {
         FieldColorPostFX_Apply(postFx, system->textureResource);
     }
-    if (!GFL_G3DResUploadAndReleaseTexData(system->textureResource)) {
+    if (!GFL_G3DResourceUploadAndReleaseTexData(system->textureResource)) {
         return;
     }
 }
 
 void FieldPropSystem_FreeTextures(FieldPropSystem *system) {
     if (system->textureResource != NULL) {
-        GFL_G3DResFreeTexData(system->textureResource);
-        GFL_G3DResFree(system->textureResource);
+        GFL_G3DResourceFreeTexData(system->textureResource);
+        GFL_G3DResourceFree(system->textureResource);
         system->textureResource = NULL;
     }
 }
@@ -460,15 +461,15 @@ void FieldPropSystem_InitResource(FieldPropSystem *system, FieldPropResource *re
     s32 i;
 
     resource->info = FieldPropSystem_GetResourceInfo(system, index);
-    resource->model = GFL_HeapAllocate(system->heapId, GFL_G3DResGetAllocSize(), TRUE, "field_buildmodel.c", 1213);
-    GFL_G3DResSetup(resource->model, FieldPropResourceBundle_GetModelData(system->resourceBundle, index));
+    resource->model = GFL_HeapAllocate(system->heapId, GFL_G3DResourceGetAllocSize(), TRUE, "field_buildmodel.c", 1213);
+    GFL_G3DResourceSetup(resource->model, FieldPropResourceBundle_GetModelData(system->resourceBundle, index));
     header = FieldPropResourceInfo_GetAnimHeader(resource->info);
     count = FieldPropResourceAnimHeader_GetAnimCount(header);
     for (i = 0; i < 4; i++) {
         if (i < count) {
             resource->animations[i] =
-                GFL_HeapAllocate(system->heapId, GFL_G3DResGetAllocSize(), TRUE, "field_buildmodel.c", 1224);
-            GFL_G3DResSetup(resource->animations[i], FieldPropResourceAnimHeader_GetAnimData(header, i));
+                GFL_HeapAllocate(system->heapId, GFL_G3DResourceGetAllocSize(), TRUE, "field_buildmodel.c", 1224);
+            GFL_G3DResourceSetup(resource->animations[i], FieldPropResourceAnimHeader_GetAnimData(header, i));
         } else {
             resource->animations[i] = NULL;
         }
@@ -500,7 +501,7 @@ void FieldPropResourceInstance_Init(FieldPropSystem *system, FieldPropResInstanc
 
     for (i = 0; i < 4; i++) {
         if (resource->animations[i] != NULL) {
-            animations[i] = GFL_G3DAnmCreate(model, resource->animations[i], 0);
+            animations[i] = GFL_G3DAnimCreate(model, resource->animations[i], 0);
         } else {
             animations[i] = NULL;
         }
@@ -527,8 +528,8 @@ void FieldPropAnimController_Ambient_Init(FieldPropSystem *system, FieldPropResI
     header = FieldPropResourceInfo_GetAnimHeader(instance->resource->info);
     count = header->ambientAnimationCount;
     for (i = 0; i < 4 && i < count; i++) {
-        GFL_G3DActorBindAnm(instance->actor, i);
-        GFL_G3DActorResetAnmFrame(instance->actor, i);
+        GFL_G3DActorBindAnim(instance->actor, i);
+        GFL_G3DActorResetAnimFrame(instance->actor, i);
         instance->animationState[i] = FIELD_PROP_ANIM_STATE_LOOP;
     }
     for (; i < 4; i++) {
@@ -546,8 +547,8 @@ void FieldPropAnimController_RTC_Init(FieldPropSystem *system, FieldPropResInsta
         if (i != animation) {
             instance->animationState[i] = FIELD_PROP_ANIM_STATE_STOPPED;
         } else {
-            GFL_G3DActorBindAnm(instance->actor, i);
-            GFL_G3DActorResetAnmFrame(instance->actor, i);
+            GFL_G3DActorBindAnim(instance->actor, i);
+            GFL_G3DActorResetAnimFrame(instance->actor, i);
             instance->animationState[i] = FIELD_PROP_ANIM_STATE_LOOP;
         }
     }
@@ -560,11 +561,11 @@ void FieldPropResourceInstance_Free(FieldPropResInstance *instance) {
     s32 i;
 
     if (instance->actor != NULL) {
-        count = GFL_G3DActorGetAnmCount(instance->actor);
+        count = GFL_G3DActorGetAnimCount(instance->actor);
         for (i = 0; i < count; i++) {
-            animation = GFL_G3DActorGetAnm(instance->actor, i);
+            animation = GFL_G3DActorGetAnim(instance->actor, i);
             if (animation != NULL) {
-                GFL_G3DAnmFree(animation);
+                GFL_G3DAnimFree(animation);
             }
         }
         model = GFL_G3DActorGetMdl(instance->actor);
@@ -595,11 +596,11 @@ void FieldPropAnimController_RTC_Update(FieldPropSystem *system, FieldPropResIns
     animation = FieldPropRTCState_GetPlayAnimIndex(&system->rtcState);
     if (FieldPropRTCState_HasDayPartChanged(&system->rtcState)) {
         FieldPropResourceInstance_AnimStopAll(instance);
-        GFL_G3DActorBindAnm(instance->actor, animation);
-        GFL_G3DActorResetAnmFrame(instance->actor, animation);
+        GFL_G3DActorBindAnim(instance->actor, animation);
+        GFL_G3DActorResetAnimFrame(instance->actor, animation);
         instance->animationState[animation] = FIELD_PROP_ANIM_STATE_LOOP;
     } else {
-        GFL_G3DActorStepAnmFrameLoop(instance->actor, animation, FX32_ONE);
+        GFL_G3DActorStepAnimFrameLoop(instance->actor, animation, FX32_ONE);
     }
 }
 
@@ -607,7 +608,7 @@ void FieldPropAnimController_Ambient_Update(FieldPropSystem *system, FieldPropRe
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        GFL_G3DActorStepAnmFrameLoop(instance->actor, i, FX32_ONE);
+        GFL_G3DActorStepAnimFrameLoop(instance->actor, i, FX32_ONE);
     }
 }
 
@@ -623,24 +624,24 @@ void FieldPropAnimController_Dynamic_Update(FieldPropSystem *system, FieldPropRe
         case FIELD_PROP_ANIM_STATE_PAUSED:
             break;
         case FIELD_PROP_ANIM_STATE_PLAY:
-            if (!GFL_G3DActorStepAnmFrame(instance->actor, i, step)) {
+            if (!GFL_G3DActorStepAnimFrame(instance->actor, i, step)) {
                 instance->animationState[i] = FIELD_PROP_ANIM_STATE_PAUSED;
             }
             break;
         case FIELD_PROP_ANIM_STATE_PLAY_INV:
-            if (!GFL_G3DActorStepAnmFrame(instance->actor, i, -step)) {
+            if (!GFL_G3DActorStepAnimFrame(instance->actor, i, -step)) {
                 // BUG: The frame setter dereferences its frame pointer.
 #ifdef BUGFIX
                 fx32 frame = 0;
-                GFL_G3DActorSetAnmFrame(instance->actor, i, &frame);
+                GFL_G3DActorSetAnimFrame(instance->actor, i, &frame);
 #else
-                GFL_G3DActorSetAnmFrame(instance->actor, i, NULL);
+                GFL_G3DActorSetAnimFrame(instance->actor, i, NULL);
 #endif
                 instance->animationState[i] = FIELD_PROP_ANIM_STATE_PAUSED;
             }
             break;
         case FIELD_PROP_ANIM_STATE_LOOP:
-            GFL_G3DActorStepAnmFrameLoop(instance->actor, i, step);
+            GFL_G3DActorStepAnimFrameLoop(instance->actor, i, step);
             break;
         }
     }
@@ -658,8 +659,8 @@ void FieldPropResourceInstance_AnimSetPlay(FieldPropResInstance *instance, u32 a
     offset = count * animation;
     for (i = 0; i < header->ambientAnimationCount; i++) {
         index = offset + i;
-        GFL_G3DActorBindAnm(instance->actor, index);
-        GFL_G3DActorResetAnmFrame(instance->actor, index);
+        GFL_G3DActorBindAnim(instance->actor, index);
+        GFL_G3DActorResetAnimFrame(instance->actor, index);
         instance->animationState[offset + i] = FIELD_PROP_ANIM_STATE_PLAY;
     }
 }
@@ -676,8 +677,8 @@ void FieldPropResourceInstance_AnimSetPlayLoop(FieldPropResInstance *instance, u
     offset = count * animation;
     for (i = 0; i < header->ambientAnimationCount; i++) {
         index = offset + i;
-        GFL_G3DActorBindAnm(instance->actor, index);
-        GFL_G3DActorResetAnmFrame(instance->actor, index);
+        GFL_G3DActorBindAnim(instance->actor, index);
+        GFL_G3DActorResetAnimFrame(instance->actor, index);
         instance->animationState[offset + i] = FIELD_PROP_ANIM_STATE_LOOP;
     }
 }
@@ -697,11 +698,11 @@ void FieldPropResourceInstance_AnimSetPlayInv(FieldPropResInstance *instance, u3
     offset = count * animation;
     for (i = 0; i < header->ambientAnimationCount; i++) {
         index = offset + i;
-        GFL_G3DActorBindAnm(instance->actor, index);
-        animationObj = GFL_G3DActorGetAnm(instance->actor, index);
-        renderObj = GFL_G3DAnmGetRenderObj(animationObj);
+        GFL_G3DActorBindAnim(instance->actor, index);
+        animationObj = GFL_G3DActorGetAnim(instance->actor, index);
+        renderObj = GFL_G3DAnimGetRenderObj(animationObj);
         frame = NNS_G3dAnmObjGetNumFrame(renderObj);
-        GFL_G3DActorSetAnmFrame(instance->actor, index, &frame);
+        GFL_G3DActorSetAnimFrame(instance->actor, index, &frame);
         instance->animationState[offset + i] = FIELD_PROP_ANIM_STATE_PLAY_INV;
     }
 }
@@ -727,7 +728,7 @@ void FieldPropResourceInstance_AnimStopAll(FieldPropResInstance *instance) {
 
     for (i = 0; i < 4; i++) {
         if (instance->animationState[i] != FIELD_PROP_ANIM_STATE_STOPPED) {
-            GFL_G3DActorUnbindAnm(instance->actor, i);
+            GFL_G3DActorUnbindAnim(instance->actor, i);
             instance->animationState[i] = FIELD_PROP_ANIM_STATE_STOPPED;
         }
     }
@@ -844,26 +845,26 @@ void FieldPropSystem_ReleaseChunkPropHolder(FieldPropSystem *system, FieldChunkP
 }
 
 u8 FieldChunkPropHolder_GetResourceIndex(FieldChunkPropHolder *holder) {
-    if (holder->instance->resIndex == FIELD_PROP_RESOURCE_INDEX_NONE) {
+    if (holder->instance->resourceIndex == FIELD_PROP_RESOURCE_INDEX_NONE) {
         return holder->savedResourceIndex;
     }
-    return holder->instance->resIndex;
+    return holder->instance->resourceIndex;
 }
 
 void FieldChunkPropHolder_SetVisible(FieldChunkPropHolder *holder, BOOL visible) {
     if (visible) {
-        holder->instance->resIndex = holder->savedResourceIndex;
+        holder->instance->resourceIndex = holder->savedResourceIndex;
         holder->savedResourceIndex = 0xffffffff;
         holder->visible = 1;
     } else {
-        holder->savedResourceIndex = holder->instance->resIndex;
-        holder->instance->resIndex = FIELD_PROP_RESOURCE_INDEX_NONE;
+        holder->savedResourceIndex = holder->instance->resourceIndex;
+        holder->instance->resourceIndex = FIELD_PROP_RESOURCE_INDEX_NONE;
         holder->visible = 0;
     }
 }
 
 void FieldChunkPropHolder_ChangeResourceID(FieldPropSystem *system, FieldChunkPropHolder *holder, u32 resId) {
-    holder->instance->resIndex = FieldPropSystem_ConvResourceIDToIndex(system, resId);
+    holder->instance->resourceIndex = FieldPropSystem_ConvResourceIDToIndex(system, resId);
 }
 
 static inline BOOL FieldPropAreaBounds_Contains(const FieldPropAreaBounds *bounds, fx32 x, fx32 z) {
@@ -958,7 +959,7 @@ FieldPropHandle *FieldPropSystem_CreateHandleFromExisting(FieldPropSystem *syste
     handle->transform.scale.x = FX32_ONE;
     handle->transform.scale.y = FX32_ONE;
     handle->transform.scale.z = FX32_ONE;
-    FieldPropResourceInstance_Init(system, &handle->instance, &system->resources[instance->resIndex]);
+    FieldPropResourceInstance_Init(system, &handle->instance, &system->resources[instance->resourceIndex]);
     FieldPropSystem_RegistHandle(system, handle);
     FieldChunkPropHolder_SetVisible(handle->holder, FALSE);
     return handle;
@@ -1047,7 +1048,7 @@ u16 FieldPropHandle_GetPropType(FieldPropHandle *handle) {
 
 void FieldPropHandle_Draw(FieldPropHandle *handle) {
     if (handle != NULL) {
-        GFL_G3DSysDrawObjBBoxCull(handle->instance.actor, &handle->transform);
+        GFL_G3DSystemDrawObjBBoxCull(handle->instance.actor, &handle->transform);
     }
 }
 
@@ -1085,7 +1086,7 @@ BOOL FieldPropHandle_IsAnimSoundFinished(FieldPropHandle *handle) {
     if (FieldPropHandle_GetAnimSoundID(handle, &soundId) == FALSE) {
         return FALSE;
     }
-    return GFL_SndPlayerIsActive(GFL_SndSeqGetPlayerIndex(soundId));
+    return GFL_SoundPlayerIsActive(GFL_SoundSequenceGetPlayerIndex(soundId));
 }
 
 void FieldPropSearchArea_Set(FieldPropAreaBounds *bounds, const VecFx32 *position) {

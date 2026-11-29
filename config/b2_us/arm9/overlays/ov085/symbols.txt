@@ -1,8 +1,8 @@
-FMissionView_Create kind:function(thumb,size=0x2a) addr:0x021eae60
-FMissionView_Free kind:function(thumb,size=0x8) addr:0x021eae8c
-FMissionView_Update kind:function(thumb,size=0xb8) addr:0x021eae94
-FMissionView_IsPrinting kind:function(thumb,size=0xc) addr:0x021eaf4c
-FMissionView_CheckEvent kind:function(thumb,size=0x8) addr:0x021eaf58
+FunfestMissionView_Create kind:function(thumb,size=0x2a) addr:0x021eae60
+FunfestMissionView_Free kind:function(thumb,size=0x8) addr:0x021eae8c
+FunfestMissionView_Update kind:function(thumb,size=0xb8) addr:0x021eae94
+FunfestMissionView_IsPrinting kind:function(thumb,size=0xc) addr:0x021eaf4c
+FunfestMissionView_CheckEvent kind:function(thumb,size=0x8) addr:0x021eaf58
 FMissionView_SequenceMain kind:function(thumb,size=0x60) addr:0x021eaf60
 FMissionView_SequenceNewEntry kind:function(thumb,size=0x22) addr:0x021eafc0
 FMissionView_SequenceWaitTasks kind:function(thumb,size=0x1c) addr:0x021eafe4

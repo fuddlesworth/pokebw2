@@ -13,5 +13,5 @@ MsgData *g_PMLSpeciesNamesResident = NULL;
 #pragma explicit_zero_data reset
 
 void PML_SpeciesNamesResidentInit(HeapID heapId) {
-    g_PMLSpeciesNamesResident = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPECIES_NAMES, heapId);
+    g_PMLSpeciesNamesResident = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPECIES_NAMES, heapId);
 }

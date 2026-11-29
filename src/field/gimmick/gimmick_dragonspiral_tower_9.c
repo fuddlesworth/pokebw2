@@ -93,16 +93,16 @@ void GimmickDT9_Setup(Field *field) {
     FieldExpObj_SetActorHidden(expObj, 0, MODEL_RELEASE, TRUE);
     FieldExpObj_SetActorHidden(expObj, 0, MODEL_THROWN, TRUE);
     for (i = 0; i < 4; i++) {
-        anm = FieldExpObj_GetAnmInfo(expObj, 0, MODEL_RELEASE, i);
-        FieldExpObjAnm_SetLooped(anm, FALSE);
-        FieldExpObjAnm_SetPaused(anm, TRUE);
-        FieldExpObj_SetAnm(expObj, 0, MODEL_RELEASE, i, FALSE);
+        anm = FieldExpObj_GetAnimInfo(expObj, 0, MODEL_RELEASE, i);
+        FieldExpObjAnim_SetLooped(anm, FALSE);
+        FieldExpObjAnim_SetPaused(anm, TRUE);
+        FieldExpObj_SetAnim(expObj, 0, MODEL_RELEASE, i, FALSE);
     }
     for (i = 0; i < 3; i++) {
-        anm = FieldExpObj_GetAnmInfo(expObj, 0, MODEL_THROWN, i);
-        FieldExpObjAnm_SetLooped(anm, FALSE);
-        FieldExpObjAnm_SetPaused(anm, TRUE);
-        FieldExpObj_SetAnm(expObj, 0, MODEL_THROWN, i, FALSE);
+        anm = FieldExpObj_GetAnimInfo(expObj, 0, MODEL_THROWN, i);
+        FieldExpObjAnim_SetLooped(anm, FALSE);
+        FieldExpObjAnim_SetPaused(anm, TRUE);
+        FieldExpObj_SetAnim(expObj, 0, MODEL_THROWN, i, FALSE);
     }
 }
 
@@ -124,14 +124,14 @@ GameEvent *GimmickDT9_CreateReleaseEvent(GameSystem *gsys) {
     Field *field = GSYS_GetField(gsys);
     FieldExpObjSystem *expObj = Field_GetExpObjSystem(field);
 
-    FieldPlayer_GetWPos(Field_GetPlayer(field), &pos);
+    FieldPlayer_GetWPosition(Field_GetPlayer(field), &pos);
     FieldExpObj_GetActorMatrixPtr(expObj, 0, MODEL_RELEASE)->translation = pos;
     FieldExpObj_SetActorHidden(expObj, 0, MODEL_RELEASE, FALSE);
     for (i = 0; i < 4; i++) {
-        anm = FieldExpObj_GetAnmInfo(expObj, 0, MODEL_RELEASE, i);
-        FieldExpObjAnm_SetPaused(anm, FALSE);
-        FieldExpObj_SetAnm(expObj, 0, MODEL_RELEASE, i, TRUE);
-        FieldExpObj_SetAnmFrame(expObj, 0, MODEL_RELEASE, i, 0);
+        anm = FieldExpObj_GetAnimInfo(expObj, 0, MODEL_RELEASE, i);
+        FieldExpObjAnim_SetPaused(anm, FALSE);
+        FieldExpObj_SetAnim(expObj, 0, MODEL_RELEASE, i, TRUE);
+        FieldExpObj_SetAnimFrame(expObj, 0, MODEL_RELEASE, i, 0);
     }
     return GameEvent_Create(gsys, NULL, GimmickDT9_ReleaseEvent, 0);
 }
@@ -142,23 +142,23 @@ static GameEventReturnCode GimmickDT9_ReleaseEvent(GameEvent *event, u32 *state,
     FieldExpObjSystem *expObj = Field_GetExpObjSystem(field);
     DT9GimmickWork *work = Field_GetGimmickWorkBlock(field, GIMMICK_WORK_ID);
     fx32 frame = FieldExpObj_GetAnimFrame(expObj, 0, MODEL_RELEASE, 0);
-    fx32 lastFrame = FieldExpObjAnim_GetLastFrame(FieldExpObj_GetAnmInfo(expObj, 0, MODEL_RELEASE, 0));
+    fx32 lastFrame = FieldExpObjAnim_GetLastFrame(FieldExpObj_GetAnimInfo(expObj, 0, MODEL_RELEASE, 0));
 
     if (frame >= 0 && work->played[0] == FALSE) {
-        GFL_SndStop();
-        GFL_SndSEPlay(SEQ_SE_FLD_165);
+        GFL_SoundStop();
+        GFL_SoundSEPlay(SEQ_SE_FLD_165);
         work->played[0] = TRUE;
     } else if (frame >= FX32_CONST(131) && work->played[1] == FALSE) {
-        GFL_SndStop();
-        GFL_SndSEPlay(SEQ_SE_FLD_162);
+        GFL_SoundStop();
+        GFL_SoundSEPlay(SEQ_SE_FLD_162);
         work->played[1] = TRUE;
     } else if (frame >= FX32_CONST(108) && work->played[2] == FALSE) {
-        GFL_SndStop();
-        GFL_SndSEPlay(SEQ_SE_FLD_163);
+        GFL_SoundStop();
+        GFL_SoundSEPlay(SEQ_SE_FLD_163);
         work->played[2] = TRUE;
     } else if (frame >= FX32_CONST(250) && work->played[3] == FALSE) {
-        GFL_SndStop();
-        GFL_SndSEPlay(SEQ_SE_FLD_175);
+        GFL_SoundStop();
+        GFL_SoundSEPlay(SEQ_SE_FLD_175);
         work->played[3] = TRUE;
     }
 
@@ -197,14 +197,14 @@ GameEvent *GimmickDT9_CreateThrowEvent(GameSystem *gsys, const VecFx32 *from, co
     DT9GimmickWork *work = Field_GetGimmickWorkBlock(field, GIMMICK_WORK_ID);
     FieldExpObjSystem *expObj = Field_GetExpObjSystem(field);
 
-    GFL_SndSEPlay(SEQ_SE_NAGERU);
+    GFL_SoundSEPlay(SEQ_SE_NAGERU);
     FieldExpObj_GetActorMatrixPtr(expObj, 0, MODEL_THROWN)->translation = *from;
     FieldExpObj_SetActorHidden(expObj, 0, MODEL_THROWN, FALSE);
     for (i = 0; i < 3; i++) {
-        anm = FieldExpObj_GetAnmInfo(expObj, 0, MODEL_THROWN, i);
-        FieldExpObjAnm_SetPaused(anm, TRUE);
-        FieldExpObj_SetAnm(expObj, 0, MODEL_THROWN, i, FALSE);
-        FieldExpObj_SetAnmFrame(expObj, 0, MODEL_THROWN, i, 0);
+        anm = FieldExpObj_GetAnimInfo(expObj, 0, MODEL_THROWN, i);
+        FieldExpObjAnim_SetPaused(anm, TRUE);
+        FieldExpObj_SetAnim(expObj, 0, MODEL_THROWN, i, FALSE);
+        FieldExpObj_SetAnimFrame(expObj, 0, MODEL_THROWN, i, 0);
     }
     work->from = *from;
     work->to = *to;
@@ -219,14 +219,14 @@ void GimmickDT9_PlayThrown(GameSystem *gsys, const VecFx32 *pos) {
     FieldExpObjAnm *anm;
     FieldExpObjSystem *expObj = Field_GetExpObjSystem(GSYS_GetField(gsys));
 
-    GFL_SndSEPlay(SEQ_SE_BOWA2);
+    GFL_SoundSEPlay(SEQ_SE_BOWA2);
     FieldExpObj_GetActorMatrixPtr(expObj, 0, MODEL_THROWN)->translation = *pos;
     FieldExpObj_SetActorHidden(expObj, 0, MODEL_THROWN, FALSE);
     for (i = 0; i < 3; i++) {
-        anm = FieldExpObj_GetAnmInfo(expObj, 0, MODEL_THROWN, i);
-        FieldExpObjAnm_SetPaused(anm, FALSE);
-        FieldExpObj_SetAnm(expObj, 0, MODEL_THROWN, i, TRUE);
-        FieldExpObj_SetAnmFrame(expObj, 0, MODEL_THROWN, i, 0);
+        anm = FieldExpObj_GetAnimInfo(expObj, 0, MODEL_THROWN, i);
+        FieldExpObjAnim_SetPaused(anm, FALSE);
+        FieldExpObj_SetAnim(expObj, 0, MODEL_THROWN, i, TRUE);
+        FieldExpObj_SetAnimFrame(expObj, 0, MODEL_THROWN, i, 0);
     }
 }
 
@@ -285,7 +285,7 @@ static GameEventReturnCode GimmickDT9_PastFifthFrameEvent(GameEvent *event, u32 
 static GameEventReturnCode GimmickDT9_ThrownDoneEvent(GameEvent *event, u32 *state, void *data) {
     FieldExpObjSystem *expObj = Field_GetExpObjSystem(GSYS_GetField(GameEvent_GetGameSystem(event)));
 
-    if (FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(expObj, 0, MODEL_THROWN, 0))) {
+    if (FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(expObj, 0, MODEL_THROWN, 0))) {
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;

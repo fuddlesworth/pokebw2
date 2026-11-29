@@ -185,7 +185,7 @@ static void WifiBattleMatchSystem_CountAlive(const BtlSetup *setup, u8 *own, u8 
 static void WifiBattleMatchSystem_GetHpPercents(const BtlSetup *setup, u8 *own, u8 *other);
 static WifiBattleMatchChain *WifiBattleMatchSystem_ChainCreate(const WifiBattleMatchStep *steps, u32 stepCount,
                                                                WifiBattleMatchSystem *sys, HeapID heapId);
-static void WifiBattleMatchSystem_ChainFree(WifiBattleMatchChain *p_wk);
+static void WifiBattleMatchSystem_ChainFree(WifiBattleMatchChain *p_work);
 static BOOL WifiBattleMatchSystem_ChainUpdate(WifiBattleMatchChain *chain);
 static u32 WifiBattleMatchSystem_ChainGetResult(WifiBattleMatchChain *chain);
 static u8 WifiBattleMatchSystem_ChainGetPrevious(WifiBattleMatchChain *chain);
@@ -208,7 +208,7 @@ static const WifiBattleMatchStep sWifiBattleMatchSystemSteps[STEP_COUNT] = {
     { OVERLAY_ID(190), &WIFILOGIN_PROC_FUNCTIONS, WifiBattleMatchSystem_CreateLoginParam, WifiBattleMatchSystem_FinishLogin },
     { OVERLAY_ID(263), &WIFIBATTLEMATCH_EXCHANGE_PROC_FUNCTIONS, WifiBattleMatchSystem_CreateExchangeParam,
       WifiBattleMatchSystem_FinishExchange },
-    { OVERLAY_ID(306), &BtlRecSelProcFunctions, WifiBattleMatchSystem_CreateResultParam, WifiBattleMatchSystem_FinishResult },
+    { OVERLAY_ID(306), &BattleRecordSelectProcFunctions, WifiBattleMatchSystem_CreateResultParam, WifiBattleMatchSystem_FinishResult },
     { OVERLAY_ID(190), &WIFILOGOUT_PROC_FUNCTIONS, WifiBattleMatchSystem_CreateLogoutParam,
       WifiBattleMatchSystem_FinishLogout },
     { OVERLAY_NONE, &BATTLE_PROC_FUNCTIONS, WifiBattleMatchSystem_CreateReplayParam, WifiBattleMatchSystem_FinishReplay },
@@ -243,11 +243,11 @@ static BOOL WifiBattleMatchSystem_Init(GameProc *proc, u32 *state, void *param, 
         sys->param.gameData = GameData_Create(HEAPID_USER);
         sys->ownsGameData = TRUE;
     }
-    sys->party = PokeParty_Create(HEAPID_WIFIBATTLEMATCH);
-    sys->otherParty = PokeParty_Create(HEAPID_WIFIBATTLEMATCH);
-    sys->pickParty = PokeParty_Create(HEAPID_WIFIBATTLEMATCH);
-    sys->otherPickParty = PokeParty_Create(HEAPID_WIFIBATTLEMATCH);
-    BattleRec_Init(HEAPID_WIFIBATTLEMATCH);
+    sys->party = PokemonParty_Create(HEAPID_WIFIBATTLEMATCH);
+    sys->otherParty = PokemonParty_Create(HEAPID_WIFIBATTLEMATCH);
+    sys->pickParty = PokemonParty_Create(HEAPID_WIFIBATTLEMATCH);
+    sys->otherPickParty = PokemonParty_Create(HEAPID_WIFIBATTLEMATCH);
+    BattleRecord_Init(HEAPID_WIFIBATTLEMATCH);
     WifiBattleMatchSystem_AllocPlayers(sys, HEAPID_WIFIBATTLEMATCH);
     sys->chain =
         WifiBattleMatchSystem_ChainCreate(sWifiBattleMatchSystemSteps, STEP_COUNT, sys, HEAPID_WIFIBATTLEMATCH);
@@ -268,12 +268,12 @@ static BOOL WifiBattleMatchSystem_Init(GameProc *proc, u32 *state, void *param, 
     switch (sys->param.teamSource) {
     case WIFIBATTLEMATCH_TEAM_PARTY:
         party = GameData_GetParty(sys->param.gameData);
-        MI_CpuCopy8(party, player->partyData, PokeParty_GetSaveDataSize());
+        MI_CpuCopy8(party, player->partyData, PokemonParty_GetSaveDataSize());
         break;
     case WIFIBATTLEMATCH_TEAM_BATTLE_BOX:
-        party = convertBoxedPokeSetToParty(getBattleBox(GameData_GetSaveControl(sys->param.gameData)),
-                                           HEAPID_TAIL(HEAPID_WIFIBATTLEMATCH));
-        MI_CpuCopy8(party, player->partyData, PokeParty_GetSaveDataSize());
+        party = convertBoxedPokemonSetToParty(getBattleBox(GameData_GetSaveControl(sys->param.gameData)),
+                                              HEAPID_TAIL(HEAPID_WIFIBATTLEMATCH));
+        MI_CpuCopy8(party, player->partyData, PokemonParty_GetSaveDataSize());
         GFL_HeapFree(party);
         break;
     }
@@ -301,7 +301,7 @@ static BOOL WifiBattleMatchSystem_Exit(GameProc *proc, u32 *state, void *param, 
     }
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_WIFIBATTLEMATCH);
-    GFL_SndBGMStopImmediate();
+    GFL_SoundBGMStopImmediate();
     return TRUE;
 }
 
@@ -363,8 +363,8 @@ static void *WifiBattleMatchSystem_CreateChampionshipParam(WifiBattleMatchChain 
         }
         break;
     }
-    if (GFL_SndBGMGetID() != SEQ_BGM_WCS) {
-        GFL_SndBGMPlay(SEQ_BGM_WCS, SND_CHANNEL_MASK_ALL);
+    if (GFL_SoundBGMGetID() != SEQ_BGM_WCS) {
+        GFL_SoundBGMPlay(SEQ_BGM_WCS, SND_CHANNEL_MASK_ALL);
     }
     return param;
 }
@@ -423,8 +423,8 @@ static void *WifiBattleMatchSystem_CreateNetParam(WifiBattleMatchChain *chain, H
     param->ratings = &sys->ratings;
     param->opponentNameRejected = &sys->opponentNameRejected;
     param->record = RecordSave_GetRndMatchData(getRecordBlkAddress(GameData_GetSaveControl(sys->param.gameData)));
-    if (GFL_SndBGMGetID() != SEQ_BGM_WCS) {
-        GFL_SndBGMPlay(SEQ_BGM_WCS, SND_CHANNEL_MASK_ALL);
+    if (GFL_SoundBGMGetID() != SEQ_BGM_WCS) {
+        GFL_SoundBGMPlay(SEQ_BGM_WCS, SND_CHANNEL_MASK_ALL);
     }
     return param;
 }
@@ -476,8 +476,8 @@ static void *WifiBattleMatchSystem_CreateListParam(WifiBattleMatchChain *chain, 
     WifiBattleMatchPlayer *otherPlayer;
     u32 fileId;
 
-    PokeParty_Init(sys->party);
-    PokeParty_Init(sys->otherParty);
+    PokemonParty_Init(sys->party);
+    PokemonParty_Init(sys->otherParty);
     param = GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchListParam), FALSE, "wifibattlematch_sys.c", 815);
     MI_CpuFill8(param, 0, sizeof(WifiBattleMatchListParam));
     if (sys->mode - MATCH_MODE_RATING <= 1) {
@@ -501,7 +501,7 @@ static void *WifiBattleMatchSystem_CreateListParam(WifiBattleMatchChain *chain, 
             GFL_ASSERT(0);
             break;
         }
-        param->regulation = PokeRegulation_LoadNew(fileId, heapId);
+        param->regulation = PokemonRegulation_LoadNew(fileId, heapId);
     } else if (sys->mode == MATCH_MODE_WIFI_COMPETITION) {
         param->regulation = TournamentEntry_GetRegulation(
             TournamentBlock_GetEntry(getTournamentBlockAddress(GameData_GetSaveControl(sys->param.gameData)), 0));
@@ -513,12 +513,12 @@ static void *WifiBattleMatchSystem_CreateListParam(WifiBattleMatchChain *chain, 
     }
     param->selected = sys->party;
     param->gameData = sys->param.gameData;
-    PokeParty_Copy((PokeParty *)sys->player->partyData, sys->pickParty);
-    PokeRegulation_ApplyLevelToParty(param->regulation, sys->pickParty);
+    PokemonParty_Copy((PokeParty *)sys->player->partyData, sys->pickParty);
+    PokemonRegulation_ApplyLevelToParty(param->regulation, sys->pickParty);
     param->party = sys->pickParty;
     otherPlayer = sys->otherPlayer;
-    PokeParty_Copy((PokeParty *)otherPlayer->partyData, sys->otherPickParty);
-    PokeRegulation_ApplyLevelToParty(param->regulation, sys->otherPickParty);
+    PokemonParty_Copy((PokeParty *)otherPlayer->partyData, sys->otherPickParty);
+    PokemonRegulation_ApplyLevelToParty(param->regulation, sys->otherPickParty);
     param->otherName = GetPlayerName(&otherPlayer->info);
     param->otherParty = sys->otherPickParty;
     param->otherGender = getTrainerGender(&otherPlayer->info);
@@ -593,69 +593,69 @@ static void *WifiBattleMatchSystem_CreateBattleParam(WifiBattleMatchChain *chain
     player->info = &sys->otherPlayer->info;
     player->party = sys->otherParty;
     player->battleRecordVersion = sys->otherPlayer->battleRecordVersion;
-    param->setup = BtlSetup_Create(heapId);
+    param->setup = BattleSetup_Create(heapId);
     GFL_OvlLoad(OVERLAY_ID(167));
     if (sys->mode - MATCH_MODE_RATING <= 1) {
         switch (sys->param.battleType) {
         default:
         case WBM_RULE_SINGLE:
             fileId = 0xf;
-            BtlSetup_SetNet1v1Single(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
+            BattleSetup_SetNet1v1Single(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
         case WBM_RULE_DOUBLE:
-            BtlSetup_SetNet1v1Double(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
+            BattleSetup_SetNet1v1Double(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
         case WBM_RULE_TRIPLE:
             fileId = 0x11;
-            BtlSetup_SetNetTriple(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
+            BattleSetup_SetNetTriple(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
         case WBM_RULE_ROTATION:
             fileId = 0x12;
-            BtlSetup_SetNetRotation(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
+            BattleSetup_SetNetRotation(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
         case WBM_RULE_SHOOTER:
             fileId = 0x13;
-            BtlSetup_SetNetTriple(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
+            BattleSetup_SetNetTriple(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
         }
-        regulation = PokeRegulation_LoadNew(fileId, heapId);
+        regulation = PokemonRegulation_LoadNew(fileId, heapId);
         ownsRegulation = TRUE;
     } else if (sys->mode == MATCH_MODE_WIFI_COMPETITION) {
         regulation = TournamentEntry_GetRegulation(TournamentBlock_GetEntry(tournament, 0));
         switch (Regulation_GetParam(regulation, REGULATION_PARAM_BATTLE_TYPE)) {
         case REGULATION_BATTLE_SINGLE:
-            BtlSetup_SetNet1v1Single(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
+            BattleSetup_SetNet1v1Single(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
         case REGULATION_BATTLE_DOUBLE:
-            BtlSetup_SetNet1v1Double(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
+            BattleSetup_SetNet1v1Double(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
         case REGULATION_BATTLE_TRIPLE:
-            BtlSetup_SetNetTriple(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
+            BattleSetup_SetNetTriple(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
         case REGULATION_BATTLE_ROTATION:
-            BtlSetup_SetNetRotation(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
+            BattleSetup_SetNetRotation(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
         default:
-            BtlSetup_SetNet1v1Single(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
+            BattleSetup_SetNet1v1Single(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
         }
     } else if (sys->mode == MATCH_MODE_LIVE_COMPETITION) {
         regulation = TournamentEntry_GetRegulation(TournamentBlock_GetEntry(tournament, 1));
         switch (Regulation_GetParam(regulation, REGULATION_PARAM_BATTLE_TYPE)) {
         case REGULATION_BATTLE_SINGLE:
-            BtlSetup_SetNet1v1Single(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
+            BattleSetup_SetNet1v1Single(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
         case REGULATION_BATTLE_DOUBLE:
-            BtlSetup_SetNet1v1Double(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
+            BattleSetup_SetNet1v1Double(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
         case REGULATION_BATTLE_TRIPLE:
-            BtlSetup_SetNetTriple(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
+            BattleSetup_SetNetTriple(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
         case REGULATION_BATTLE_ROTATION:
-            BtlSetup_SetNetRotation(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
+            BattleSetup_SetNetRotation(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
         default:
-            BtlSetup_SetNet1v1Single(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
+            BattleSetup_SetNet1v1Single(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
         }
     } else {
@@ -676,17 +676,17 @@ static void *WifiBattleMatchSystem_CreateBattleParam(WifiBattleMatchChain *chain
     param->players->base.rule = battleType;
     if (sys->mode - MATCH_MODE_RATING <= 1) {
         param->setup->fieldSituation.bgm = SEQ_BGM_VS_TRAINER_WIFI;
-        param->setup->fieldSituation.winBgm = SEQ_BGM_WIN2;
+        param->setup->fieldSituation.windowBgm = SEQ_BGM_WIN2;
     } else if (sys->mode == MATCH_MODE_WIFI_COMPETITION) {
         entry = TournamentBlock_GetEntry(tournament, 0);
         value = TournamentEntry_GetField(entry, TOURNAMENT_FIELD_VARIANT);
         idleEffects = Regulation_GetParam(TournamentEntry_GetRegulation(entry), REGULATION_PARAM_IDLE_EFFECTS);
         if (value == 1) {
             param->setup->fieldSituation.bgm = SEQ_BGM_VS_WCS;
-            param->setup->fieldSituation.winBgm = SEQ_BGM_WIN5;
+            param->setup->fieldSituation.windowBgm = SEQ_BGM_WIN5;
         } else {
             param->setup->fieldSituation.bgm = SEQ_BGM_VS_SUBWAY_TRAINER;
-            param->setup->fieldSituation.winBgm = SEQ_BGM_WIN2;
+            param->setup->fieldSituation.windowBgm = SEQ_BGM_WIN2;
         }
         if (idleEffects - 2 <= 1) {
             param->setup->fieldSituation.env.terrain = 0xe;
@@ -699,10 +699,10 @@ static void *WifiBattleMatchSystem_CreateBattleParam(WifiBattleMatchChain *chain
         idleEffects = Regulation_GetParam(TournamentEntry_GetRegulation(entry), REGULATION_PARAM_IDLE_EFFECTS);
         if (value == 1) {
             param->setup->fieldSituation.bgm = SEQ_BGM_VS_WCS;
-            param->setup->fieldSituation.winBgm = SEQ_BGM_WIN5;
+            param->setup->fieldSituation.windowBgm = SEQ_BGM_WIN5;
         } else {
             param->setup->fieldSituation.bgm = SEQ_BGM_VS_SUBWAY_TRAINER;
-            param->setup->fieldSituation.winBgm = SEQ_BGM_WIN2;
+            param->setup->fieldSituation.windowBgm = SEQ_BGM_WIN2;
         }
         if (idleEffects - 2 <= 1) {
             param->setup->fieldSituation.env.terrain = 0xe;
@@ -710,12 +710,12 @@ static void *WifiBattleMatchSystem_CreateBattleParam(WifiBattleMatchChain *chain
             param->players->competition = 1;
         }
     }
-    BtlSetup_SetParty(param->setup, sys->party, 0);
-    BtlSetup_ApplyRegulation(param->setup, regulation, HEAPID_TAIL(heapId));
+    BattleSetup_SetParty(param->setup, sys->party, 0);
+    BattleSetup_ApplyRegulation(param->setup, regulation, HEAPID_TAIL(heapId));
     if (sys->opponentNameRejected) {
         param->setup->hideOpponentNames = 1;
     }
-    BtlSetup_AllocRecBuffer(param->setup, heapId);
+    BattleSetup_AllocRecordBuffer(param->setup, heapId);
     GFL_OvlUnload(OVERLAY_ID(167));
     if (ownsRegulation) {
         GFL_HeapFree(regulation);
@@ -742,9 +742,9 @@ static BOOL WifiBattleMatchSystem_FinishBattle(WifiBattleMatchChain *chain, void
     sys->battleResult.aliveOwn = aliveOwn;
     sys->battleResult.aliveOther = aliveOther;
     WifiBattleMatchSystem_GetHpPercents(battle->setup, &hpPercent, &sys->battleResult.otherHpPercent);
-    BattleRec_LoadToolOverlay();
-    BattleRecTool_StoreSetup(battle->setup);
-    BattleRec_UnloadToolOverlay();
+    BattleRecord_LoadToolOverlay();
+    BattleRecordTool_StoreSetup(battle->setup);
+    BattleRecord_UnloadToolOverlay();
     if (sys->mode == MATCH_MODE_WIFI_COMPETITION) {
         entry = TournamentBlock_GetEntry(getTournamentBlockAddress(GameData_GetSaveControl(sys->param.gameData)), 0);
         regulation = TournamentEntry_GetRegulation(entry);
@@ -754,14 +754,14 @@ static BOOL WifiBattleMatchSystem_FinishBattle(WifiBattleMatchChain *chain, void
                                               value, setup, &sys->battleResult, 0);
         }
     } else if (sys->mode == MATCH_MODE_RATING) {
-        regulation = PokeRegulation_LoadNew(sys->param.battleType + 0xf, HEAPID_WIFIBATTLEMATCH);
+        regulation = PokemonRegulation_LoadNew(sys->param.battleType + 0xf, HEAPID_WIFIBATTLEMATCH);
         if (result == WIFIBATTLEMATCH_BATTLE_RESULT_FINISHED) {
             WifiBattleMatchSystem_BuildReport(&sys->report, sys->party, sys->otherParty, sys->otherPlayer, regulation,
                                               0, setup, &sys->battleResult, 2);
         }
         GFL_HeapFree(regulation);
     }
-    BtlSetup_Free(battle->setup);
+    BattleSetup_Free(battle->setup);
     GFL_HeapFree(battle->players);
     GFL_HeapFree(battle);
     if (sys->mode == MATCH_MODE_LIVE_COMPETITION) {
@@ -800,8 +800,8 @@ static void *WifiBattleMatchSystem_CreateLoginParam(WifiBattleMatchChain *chain,
 
     MI_CpuFill8(param, 0, sizeof(WifiLoginParam));
     param->gameData = sys->param.gameData;
-    param->displayStyle = WIFILOGIN_DISP_STYLE_PDWACC;
-    param->messageStyle = WIFILOGIN_MESSAGE_STYLE_GSYNC;
+    param->displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
+    param->messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
     param->buffer = sys->loginBuffer;
     if (sys->param.startFrom == START_TITLE) {
         serviceId = WIFILOGIN_SERVICE_WIFI_BATTLE_MATCH;
@@ -893,14 +893,15 @@ static BOOL WifiBattleMatchSystem_FinishExchange(WifiBattleMatchChain *chain, vo
 
 static void *WifiBattleMatchSystem_CreateResultParam(WifiBattleMatchChain *chain, HeapID heapId,
                                                      WifiBattleMatchSystem *sys) {
-    BtlRecSelParam *param = GFL_HeapAllocate(heapId, sizeof(BtlRecSelParam), FALSE, "wifibattlematch_sys.c", 1590);
+    BattleRecordSelectParam *param =
+        GFL_HeapAllocate(heapId, sizeof(BattleRecordSelectParam), FALSE, "wifibattlematch_sys.c", 1590);
     u32 battleType;
     u32 index;
     u32 value;
     int launcher;
     Regulation *regulation = NULL;
 
-    MI_CpuFill8(param, 0, sizeof(BtlRecSelParam));
+    MI_CpuFill8(param, 0, sizeof(BattleRecordSelectParam));
     if (sys->mode == MATCH_MODE_FREE) {
         battleType = sys->param.battleType + RECORD_MODE_FREE_SINGLE;
     } else if (sys->mode == MATCH_MODE_RATING) {
@@ -934,7 +935,7 @@ static void *WifiBattleMatchSystem_CreateResultParam(WifiBattleMatchChain *chain
                               ? FALSE
                               : TRUE;
     }
-    if (BattleRec_IsVersionSupported(sys->otherPlayer->battleRecordVersion)) {
+    if (BattleRecord_IsVersionSupported(sys->otherPlayer->battleRecordVersion)) {
         param->compatible = TRUE;
     } else {
         param->compatible = FALSE;
@@ -959,8 +960,8 @@ static void *WifiBattleMatchSystem_CreateLogoutParam(WifiBattleMatchChain *chain
 
     MI_CpuFill8(param, 0, sizeof(WifiLogoutParam));
     param->gameData = sys->param.gameData;
-    param->displayStyle = WIFILOGIN_DISP_STYLE_PDWACC;
-    param->messageStyle = WIFILOGIN_MESSAGE_STYLE_GSYNC;
+    param->displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
+    param->messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
     if (sys->endAfterLogout) {
         param->wipeFlags = 0x12;
     }
@@ -994,24 +995,24 @@ static void *WifiBattleMatchSystem_CreateReplayParam(WifiBattleMatchChain *chain
 
     MI_CpuFill8(setup, 0, sizeof(BtlSetup));
     GFL_OvlLoad(OVERLAY_ID(167));
-    BtlSetup_Reset(setup);
-    BtlSetup_InitForRecord(setup, sys->param.gameData, heapId);
+    BattleSetup_Reset(setup);
+    BattleSetup_InitForRecord(setup, sys->param.gameData, heapId);
     GFL_OvlUnload(OVERLAY_ID(167));
-    BattleRec_LoadToolOverlay();
-    BattleRecTool_LoadSetup(setup, BATTLE_REC_TOOL_SOURCE_VIDEO, heapId);
-    BattleRec_UnloadToolOverlay();
+    BattleRecord_LoadToolOverlay();
+    BattleRecordTool_LoadSetup(setup, BATTLE_RECORD_TOOL_SOURCE_VIDEO, heapId);
+    BattleRecord_UnloadToolOverlay();
     GFL_OvlLoad(OVERLAY_ID(167));
-    GFL_SndBGMStopImmediate();
-    GFL_SndBGMPlay(setup->fieldSituation.bgm, SND_CHANNEL_MASK_ALL);
+    GFL_SoundBGMStopImmediate();
+    GFL_SoundBGMPlay(setup->fieldSituation.bgm, SND_CHANNEL_MASK_ALL);
     return setup;
 }
 
 static BOOL WifiBattleMatchSystem_FinishReplay(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys) {
     BtlSetup *setup = param;
 
-    GFL_SndBGMStopImmediate();
+    GFL_SoundBGMStopImmediate();
     GFL_HeapFree(setup->playerInfo[0]);
-    BtlSetup_FreeForRecord(setup);
+    BattleSetup_FreeForRecord(setup);
     GFL_HeapFree(setup);
     GFL_OvlUnload(OVERLAY_ID(167));
     WifiBattleMatchSystem_ChainSetNext(chain, STEP_CHAMPIONSHIP);
@@ -1023,12 +1024,12 @@ static inline void WifiBattleMatchSystem_MemClear(void *dest, u32 size) {
 }
 
 static void WifiBattleMatchSystem_AllocPlayers(WifiBattleMatchSystem *sys, HeapID heapId) {
-    sys->player = GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchPlayer) + PokeParty_GetSaveDataSize(), FALSE,
+    sys->player = GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchPlayer) + PokemonParty_GetSaveDataSize(), FALSE,
                                    "wifibattlematch_sys.c", 1836);
-    WifiBattleMatchSystem_MemClear(sys->player, sizeof(WifiBattleMatchPlayer) + PokeParty_GetSaveDataSize());
-    sys->otherPlayer = GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchPlayer) + PokeParty_GetSaveDataSize(), FALSE,
+    WifiBattleMatchSystem_MemClear(sys->player, sizeof(WifiBattleMatchPlayer) + PokemonParty_GetSaveDataSize());
+    sys->otherPlayer = GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchPlayer) + PokemonParty_GetSaveDataSize(), FALSE,
                                         "wifibattlematch_sys.c", 1838);
-    WifiBattleMatchSystem_MemClear(sys->otherPlayer, sizeof(WifiBattleMatchPlayer) + PokeParty_GetSaveDataSize());
+    WifiBattleMatchSystem_MemClear(sys->otherPlayer, sizeof(WifiBattleMatchPlayer) + PokemonParty_GetSaveDataSize());
 }
 
 static void WifiBattleMatchSystem_FreePlayers(WifiBattleMatchSystem *sys) {
@@ -1049,22 +1050,22 @@ static void WifiBattleMatchSystem_BuildReport(WifiBattleMatchReport *report, Pok
     MI_CpuFill8(report, 0, sizeof(WifiBattleMatchReport));
     report->profileId = PlayerInfo_GetProfileId(&otherPlayer->info);
     report->gsid = otherPlayer->gsid;
-    for (i = 0; i < PokeParty_GetPkmCount(otherParty); i++) {
-        pkm = PokeParty_GetPkm(otherParty, i);
-        if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL)) {
-            report->species[i] = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-            report->forms[i] = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-            report->levels[i] = PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
-            report->genders[i] = PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
+    for (i = 0; i < PokemonParty_GetPkmCount(otherParty); i++) {
+        pkm = PokemonParty_GetPkm(otherParty, i);
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL)) {
+            report->species[i] = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+            report->forms[i] = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+            report->levels[i] = PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+            report->genders[i] = PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
         }
     }
-    for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-        pkm = PokeParty_GetPkm(party, i);
-        if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL)) {
-            report->ownSpecies[i] = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-            report->ownForms[i] = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-            report->ownLevels[i] = PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
-            report->ownGenders[i] = PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
+    for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
+        pkm = PokemonParty_GetPkm(party, i);
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL)) {
+            report->ownSpecies[i] = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+            report->ownForms[i] = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+            report->ownLevels[i] = PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+            report->ownGenders[i] = PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
         }
     }
     ret = DWC_GetDateTime(&date, &time);
@@ -1100,9 +1101,9 @@ static void WifiBattleMatchSystem_CountAlive(const BtlSetup *setup, u8 *own, u8 
             } else {
                 index = i & 2;
             }
-            count = PokeParty_GetPkmCount(setup->party[index]);
+            count = PokemonParty_GetPkmCount(setup->party[index]);
             for (j = 0; j < count; j++) {
-                if (setup->monStatus[index][j] != COMM_BTL_DEMO_POKE_FAINTED) {
+                if (setup->monStatus[index][j] != COMM_BATTLE_DEMO_POKEMON_FAINTED) {
                     (*own)++;
                 }
             }
@@ -1112,9 +1113,9 @@ static void WifiBattleMatchSystem_CountAlive(const BtlSetup *setup, u8 *own, u8 
             } else {
                 index = (i & 2) + 1;
             }
-            count = PokeParty_GetPkmCount(setup->party[index]);
+            count = PokemonParty_GetPkmCount(setup->party[index]);
             for (j = 0; j < count; j++) {
-                if (setup->monStatus[index][j] != COMM_BTL_DEMO_POKE_FAINTED) {
+                if (setup->monStatus[index][j] != COMM_BATTLE_DEMO_POKEMON_FAINTED) {
                     (*other)++;
                 }
             }
@@ -1162,10 +1163,13 @@ static WifiBattleMatchChain *WifiBattleMatchSystem_ChainCreate(const WifiBattleM
     return chain;
 }
 
-static void WifiBattleMatchSystem_ChainFree(WifiBattleMatchChain *p_wk) {
-    GFL_ASSERT(p_wk->p_proc_param == NULL);
-    FreeGameProcManager(p_wk->procManager);
-    GFL_HeapFree(p_wk);
+static void WifiBattleMatchSystem_ChainFree(WifiBattleMatchChain *p_work) {
+    // GFL_ASSERT written out: the game prints the names this code had before, for p_work (p_wk)
+    if (!(p_work->p_proc_param == NULL)) {
+        GFL_DebugAssertFail("", 0, "p_wk->p_proc_param == NULL");
+    }
+    FreeGameProcManager(p_work->procManager);
+    GFL_HeapFree(p_work);
 }
 
 static BOOL WifiBattleMatchSystem_ChainUpdate(WifiBattleMatchChain *chain) {
@@ -1189,7 +1193,7 @@ static BOOL WifiBattleMatchSystem_ChainUpdate(WifiBattleMatchChain *chain) {
         chain->state = CHAIN_RUN_PROC;
         break;
     case CHAIN_RUN_PROC:
-        chain->procResult = GFL_ProcMgrUpdate(chain->procManager);
+        chain->procResult = GFL_ProcManagerUpdate(chain->procManager);
         if (chain->procResult == PROCMGR_DONE) {
             chain->state = CHAIN_FINISH_PROC;
         }

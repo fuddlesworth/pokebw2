@@ -29,7 +29,7 @@ BOOL ScriptCommand_FieldActorAnimation_ActorAnimationInit(VM *vm, FieldScriptEnv
     u16 actorId = ScriptReadAny(vm, env);
     VecFx32 pos;
 
-    FieldPlayer_GetWPos(Field_GetPlayer(fieldWork->field), &pos);
+    FieldPlayer_GetWPosition(Field_GetPlayer(fieldWork->field), &pos);
     ScriptWork_SetActorAnimProc(work, FieldActorAnimProc_Create(fieldWork->field, actorId, &pos, heapId));
     return FALSE;
 }
@@ -109,8 +109,8 @@ void FieldActorAnimProc_Update(FieldAsyncProc *asyncProc, Field *field, void *da
             GFL_G3DCurveFree(work->curve);
             work->curve = NULL;
             work->isPlaying = 0;
-            CopyActorWPos(work->actor, &pos);
-            SetActorWPositionAll(work->actor, &pos, GetActorFaceDir(work->actor));
+            CopyActorWPosition(work->actor, &pos);
+            SetActorWPositionAll(work->actor, &pos, GetActorFaceDirection(work->actor));
             if (FIELD_ACTOR_ANIM_RESTORE_SHADOW_ON_END[work->animation] != 0) {
                 ClearActorMovementFlag(work->actor, ACTOR_MOVEMENT_FLAG_HIDE_SHADOW);
             }

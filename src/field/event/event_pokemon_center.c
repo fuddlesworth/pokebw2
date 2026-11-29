@@ -102,7 +102,7 @@ void EventPokemonCenHeal_Init(EventPokeCenHealData *work, GameSystem *gsys, u8 b
         work->ballCount = 6;
     }
 
-    FieldPlayer_GetWPos(Field_GetPlayer(work->field), &playerPosition);
+    FieldPlayer_GetWPosition(Field_GetPlayer(work->field), &playerPosition);
     bounds.minZ = playerPosition.z - (5 << 16);
     bounds.maxZ = playerPosition.z + (5 << 16);
     bounds.minX = playerPosition.x - (5 << 16);
@@ -139,7 +139,7 @@ void EventPokemonCenHeal_SpawnMonsBall(EventPokeCenHealData *work) {
         VEC_Add(&work->basePosition, &POKECEN_HEAL_MONSBALL_POSITIONS[index], &transform.translation);
         work->ballHandles[index] = FieldPropSystem_CreateHandleNew(work->propSystem, 0x62, &transform);
         work->animationCount++;
-        GFL_SndSEPlay(0x568);
+        GFL_SoundSEPlay(0x568);
     }
 }
 

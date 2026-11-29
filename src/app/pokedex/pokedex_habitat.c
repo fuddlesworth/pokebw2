@@ -65,7 +65,7 @@ enum {
 };
 
 enum {
-    SEQ_INIT,
+    SEQUENCE_INIT,
     SEQUENCE_FADE_IN,
     SEQUENCE_FADE_OUT,
     SEQUENCE_LIST,
@@ -360,14 +360,15 @@ static PokedexHabitatWork *PokedexHabitat_CreateWork(GameProc *proc, PokedexHabi
 
     MI_CpuFill8(wk, 0, sizeof(PokedexHabitatWork));
     wk->param = param;
-    wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_HABITAT, HEAPID_POKEDEX_HABITAT);
+    wk->msgData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_HABITAT, HEAPID_POKEDEX_HABITAT);
     wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_POKEDEX_HABITAT);
     return wk;
 }
 
 static void PokedexHabitat_FreeWork(GameProc *proc, PokedexHabitatWork *wk) {
     GFL_WordSetSystemFree(wk->wordSet);
-    GFL_MsgDataFree(wk->msgData);
+    GFL_MessageDataFree(wk->msgData);
     GFL_ProcReleaseSubsystem(proc);
 }
 
@@ -415,8 +416,8 @@ static void PokedexHabitat_SequenceFadeIn(PokedexHabitatWork *wk) {
         break;
     case FADE_IN_STEP_SLIDE:
         if (!PokedexHabitatGraphic_IsFading(&wk->graphic)) {
-            GFL_BGSysSetBGEnabled(6, TRUE);
-            GFL_BGSysSetBGEnabled(7, TRUE);
+            GFL_BGSystemSetBGEnabled(6, TRUE);
+            GFL_BGSystemSetBGEnabled(7, TRUE);
         }
         if (wk->slideMain <= 0) {
             u32 award = PokedexHabitat_GetAward(wk);
@@ -453,12 +454,12 @@ static void PokedexHabitat_SequenceFadeOut(PokedexHabitatWork *wk) {
             wk->slideSub = 0;
             PokedexHabitatGraphic_StartFade(&wk->graphic, 16, 16);
             PokedexHabitat_ClearInfoLabel(wk);
-            ClActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_INFO), FALSE);
+            CellActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_INFO), FALSE);
             PokedexHabitatGraphic_SetNewMarksVisible(&wk->graphic, FALSE);
             backdrop = 0;
             GXS_LoadBGPltt(&backdrop, 0, sizeof(backdrop));
-            GFL_BGSysSetBGEnabled(6, FALSE);
-            GFL_BGSysSetBGEnabled(7, FALSE);
+            GFL_BGSystemSetBGEnabled(6, FALSE);
+            GFL_BGSystemSetBGEnabled(7, FALSE);
             wk->step++;
         }
         break;
@@ -485,7 +486,7 @@ static void PokedexHabitat_SequenceList(PokedexHabitatWork *wk) {
 
     switch (hit) {
     case LIST_TOUCH_SHORTCUT:
-        GFL_SndSEPlay(SEQ_SE_SYS_07);
+        GFL_SoundSEPlay(SEQ_SE_SYS_07);
         PokedexHabitat_ToggleShortcut(wk);
         break;
     case LIST_TOUCH_EXIT:
@@ -608,7 +609,7 @@ static void PokedexHabitat_ListKeys(PokedexHabitatWork *wk) {
     } else if (pressed & PAD_BUTTON_X) {
         PokedexHabitat_SetSequence(wk, SEQUENCE_BUTTON, ACTION_EXIT);
     } else if (pressed & PAD_BUTTON_Y) {
-        GFL_SndSEPlay(SEQ_SE_SYS_07);
+        GFL_SoundSEPlay(SEQ_SE_SYS_07);
         PokedexHabitat_ToggleShortcut(wk);
     }
 }
@@ -624,19 +625,19 @@ static void PokedexHabitat_SequenceLeaveCursor(PokedexHabitatWork *wk) {
 
     switch (wk->step) {
     case LEAVE_CURSOR_STEP_PRESS:
-        ClActor_SetAnimTime(actor, 0);
-        ClActor_SetSequence(actor, 9);
-        ClActor_SetAutoAnim(actor, TRUE);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        CellActor_SetAnimTime(actor, 0);
+        CellActor_SetSequence(actor, 9);
+        CellActor_SetAutoAnim(actor, TRUE);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         wk->step++;
         break;
     case LEAVE_CURSOR_STEP_WAIT:
-        if (!GFL_SndPlayerIsActiveAny() && !ClActor_IsAnimActive(actor)) {
+        if (!GFL_SoundPlayerIsActiveAny() && !CellActor_IsAnimActive(actor)) {
             PokedexHabitat_SetCursor(wk, wk->cursor, FALSE);
             PokedexHabitat_ShowListButtons(wk);
-            ClActor_SetSequence(actor, 1);
-            ClActor_SetAutoAnim(actor, TRUE);
-            ClActor_SetAnimTime(actor, 0);
+            CellActor_SetSequence(actor, 1);
+            CellActor_SetAutoAnim(actor, TRUE);
+            CellActor_SetAnimTime(actor, 0);
             PokedexHabitat_SetSequence(wk, SEQUENCE_LIST, ACTION_NONE);
         }
         break;
@@ -659,7 +660,7 @@ static void PokedexHabitat_SequenceCursor(PokedexHabitatWork *wk) {
         PokedexHabitat_HideListButtons(wk);
         if (wk->action == ACTION_DECIDE) {
             PokedexHabitat_SetSequence(wk, SEQUENCE_MOVE_CURSOR, ACTION_NONE);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         } else if (wk->action == ACTION_TOUCH) {
             PokedexHabitat_SetSequence(wk, SEQUENCE_MOVE_CURSOR, ACTION_TOUCH_DECIDE);
         } else {
@@ -667,7 +668,7 @@ static void PokedexHabitat_SequenceCursor(PokedexHabitatWork *wk) {
         }
         break;
     case CURSOR_STEP_WAIT_SOUND:
-        if (!GFL_SndPlayerIsActiveAny()) {
+        if (!GFL_SoundPlayerIsActiveAny()) {
             wk->step++;
         }
         break;
@@ -739,7 +740,7 @@ static void PokedexHabitat_CursorKeys(PokedexHabitatWork *wk) {
         if (pressed & PAD_BUTTON_B) {
             PokedexHabitat_SetSequence(wk, SEQUENCE_LEAVE_CURSOR, ACTION_RETURN);
         } else if (pressed) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             PokedexHabitat_SetSequence(wk, SEQUENCE_MOVE_CURSOR, ACTION_NONE);
         }
     }
@@ -800,26 +801,26 @@ static void PokedexHabitat_SequenceButton(PokedexHabitatWork *wk) {
     case BUTTON_STEP_PRESS:
         PokedexHabitatSave_SetZone(wk->habitat, PokedexHabitat_GetArea(wk)->zone);
         if (wk->action == ACTION_EXIT) {
-            ClActor_SetSequence(actor, 8);
-            GFL_SndSEPlay(SEQ_SE_CLOSE1);
+            CellActor_SetSequence(actor, 8);
+            GFL_SoundSEPlay(SEQ_SE_CLOSE1);
         } else if (wk->action == ACTION_RETURN) {
-            ClActor_SetSequence(actor, 9);
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            CellActor_SetSequence(actor, 9);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         } else if (wk->action == ACTION_INFO) {
             int species = PokedexHabitat_GetSpecies(wk, wk->cursor);
 
             if (species >= 0) {
-                PokeDex_SetLastSpecies(wk->pokedex, species);
+                PokemonDex_SetLastSpecies(wk->pokedex, species);
             }
-            ClActor_SetSequence(actor, 29);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            CellActor_SetSequence(actor, 29);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         }
-        ClActor_SetAnimTime(actor, 0);
-        ClActor_SetAutoAnim(actor, TRUE);
+        CellActor_SetAnimTime(actor, 0);
+        CellActor_SetAutoAnim(actor, TRUE);
         wk->step++;
         break;
     case BUTTON_STEP_WAIT:
-        if (!ClActor_IsAnimActive(actor)) {
+        if (!CellActor_IsAnimActive(actor)) {
             PokedexHabitat_SetSequence(wk, SEQUENCE_FADE_OUT, ACTION_NONE);
         }
         break;
@@ -846,45 +847,45 @@ static void PokedexHabitat_SequenceChangeSeason(PokedexHabitatWork *wk) {
 
     switch (wk->step) {
     case CHANGE_SEASON_STEP_START:
-        ClActor_RestartAnim(other);
-        ClActor_StopAnim(other);
+        CellActor_RestartAnim(other);
+        CellActor_StopAnim(other);
         if (wk->action == ACTION_LEFT) {
-            ClActor_SetSequence(pressed, 25);
+            CellActor_SetSequence(pressed, 25);
             wk->season--;
             if (wk->season < 0) {
                 wk->season = SEASON_COUNT - 1;
             }
         } else if (wk->action == ACTION_RIGHT) {
-            ClActor_SetSequence(pressed, 23);
+            CellActor_SetSequence(pressed, 23);
             wk->season++;
             if (wk->season >= SEASON_COUNT) {
                 wk->season = 0;
             }
         }
-        ClActor_SetAnimFrame(pressed, 0);
-        ClActor_SetAutoAnim(pressed, TRUE);
+        CellActor_SetAnimFrame(pressed, 0);
+        CellActor_SetAutoAnim(pressed, TRUE);
         PokedexHabitat_UpdateList(wk);
         PokedexHabitat_UpdateTabs(wk);
-        GFL_SndSEPlay(SEQ_SE_SELECT3);
+        GFL_SoundSEPlay(SEQ_SE_SELECT3);
         wk->step++;
         // fallthrough
     case CHANGE_SEASON_STEP_WAIT:
         if (PokedexHabitatGraphic_AreIconsLoaded(&wk->graphic) &&
-            !PokedexHabitatGraphic_IsPaletteRequested(&wk->graphic) && !ClActor_IsAnimActive(pressed)) {
+            !PokedexHabitatGraphic_IsPaletteRequested(&wk->graphic) && !CellActor_IsAnimActive(pressed)) {
             if (wk->action == ACTION_LEFT) {
                 CellActor *right = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_SEASON_RIGHT);
 
-                ClActor_SetSequence(pressed, 24);
-                ClActor_RestartAnim(pressed);
-                ClActor_RestartAnim(right);
+                CellActor_SetSequence(pressed, 24);
+                CellActor_RestartAnim(pressed);
+                CellActor_RestartAnim(right);
             } else if (wk->action == ACTION_RIGHT) {
                 CellActor *left = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_SEASON_LEFT);
 
-                ClActor_SetSequence(pressed, 22);
-                ClActor_RestartAnim(pressed);
-                ClActor_RestartAnim(left);
+                CellActor_SetSequence(pressed, 22);
+                CellActor_RestartAnim(pressed);
+                CellActor_RestartAnim(left);
             }
-            ClActor_StartAnim(other);
+            CellActor_StartAnim(other);
             PokedexHabitat_SetSequence(wk, SEQUENCE_LIST, ACTION_NONE);
         }
         break;
@@ -924,10 +925,10 @@ static void PokedexHabitat_SequenceChangeArea(PokedexHabitatWork *wk) {
                 wk->area = 0;
             }
         }
-        ClActor_SetAnimTime(actor, 0);
-        ClActor_SetSequence(actor, anim);
-        ClActor_SetAutoAnim(actor, TRUE);
-        ClActor_StartAnim(actor);
+        CellActor_SetAnimTime(actor, 0);
+        CellActor_SetSequence(actor, anim);
+        CellActor_SetAutoAnim(actor, TRUE);
+        CellActor_StartAnim(actor);
         wk->step++;
         // fallthrough
     case CHANGE_AREA_STEP_UPDATE:
@@ -936,7 +937,7 @@ static void PokedexHabitat_SequenceChangeArea(PokedexHabitatWork *wk) {
         PokedexHabitat_UpdateTabs(wk);
         PokedexHabitat_UpdateMap(wk);
         PokedexHabitat_UpdateStamp(wk);
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         wk->step++;
         // fallthrough
     case CHANGE_AREA_STEP_WAIT:
@@ -962,15 +963,15 @@ static void PokedexHabitat_UpdateStamp(PokedexHabitatWork *wk) {
 
     switch (PokedexHabitatSave_GetHabitatField(wk->habitat, PokedexHabitat_GetHabitatIndex(area->zone), wk->type)) {
     case AWARD_NONE:
-        ClActor_SetVisible(actor, FALSE);
+        CellActor_SetVisible(actor, FALSE);
         break;
     case AWARD_SEEN:
         PokedexHabitatGraphic_StartActorAnim(&wk->graphic, POKEDEX_HABITAT_OBJ_STAMP, 39);
-        ClActor_SetBgPriority(actor, 1);
+        CellActor_SetBgPriority(actor, 1);
         break;
     case AWARD_CAUGHT:
         PokedexHabitatGraphic_StartActorAnim(&wk->graphic, POKEDEX_HABITAT_OBJ_STAMP, 38);
-        ClActor_SetBgPriority(actor, 1);
+        CellActor_SetBgPriority(actor, 1);
         break;
     }
 }
@@ -1007,19 +1008,19 @@ static void PokedexHabitat_SequenceChangeType(PokedexHabitatWork *wk) {
         PokedexHabitat_UpdateList(wk);
         PokedexHabitat_UpdateTabs(wk);
         PokedexHabitat_UpdateStamp(wk);
-        GFL_SndSEPlay(SEQ_SE_SELECT3);
+        GFL_SoundSEPlay(SEQ_SE_SELECT3);
         actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_TAB + wk->type);
-        ClActor_SetAnimTime(actor, 0);
-        ClActor_SetSequence(actor, anims[wk->type]);
-        ClActor_SetAutoAnim(actor, TRUE);
+        CellActor_SetAnimTime(actor, 0);
+        CellActor_SetSequence(actor, anims[wk->type]);
+        CellActor_SetAutoAnim(actor, TRUE);
         wk->step++;
         break;
     case CHANGE_TYPE_STEP_WAIT_ANIM:
         actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_TAB + wk->type);
-        if (!ClActor_IsAnimActive(actor)) {
-            ClActor_SetAutoAnim(actor, FALSE);
-            ClActor_SetSequence(actor, anims[wk->type]);
-            ClActor_SetAnimTime(actor, 0);
+        if (!CellActor_IsAnimActive(actor)) {
+            CellActor_SetAutoAnim(actor, FALSE);
+            CellActor_SetSequence(actor, anims[wk->type]);
+            CellActor_SetAnimTime(actor, 0);
             wk->step++;
         }
         break;
@@ -1138,20 +1139,20 @@ static void PokedexHabitat_SequenceMoveCursor(PokedexHabitatWork *wk) {
             if (PokedexHabitat_GetSpecies(wk, wk->cursor) >= 0) {
                 PokedexHabitatGraphic_AnimateIcon(&wk->graphic, wk->cursor, TRUE);
                 if (old != wk->cursor) {
-                    GFL_SndSEPlay(SEQ_SE_SELECT1);
+                    GFL_SoundSEPlay(SEQ_SE_SELECT1);
                 }
             }
             wk->cursorShown = FALSE;
         } else if (wk->action == ACTION_TOUCH_DECIDE) {
             if (PokedexHabitat_GetSpecies(wk, wk->cursor) >= 0) {
                 PokedexHabitatGraphic_AnimateIcon(&wk->graphic, wk->cursor, TRUE);
-                GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             }
             wk->cursorShown = FALSE;
         } else {
             PokedexHabitat_SetCursor(wk, wk->cursor, TRUE);
             if (wk->action != ACTION_NONE && old != wk->cursor) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
         }
 
@@ -1191,17 +1192,17 @@ static void PokedexHabitat_SequenceAward(PokedexHabitatWork *wk) {
             StrBuf *format;
 
             area = PokedexHabitat_GetArea(wk);
-            loadLocationNameToStrbuf(wk->wordSet, 0, ZoneData_GetPlaceNameID(PokedexHabitat_GetArea(wk)->zone));
-            stringBuffer = GFL_StrBufCreate(0x100, HEAPID_POKEDEX_HABITAT);
-            format = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_YouveRegisteredEveryPokemon);
-            GFL_WordSetFormatStrbuf(wk->wordSet, stringBuffer, format);
+            loadLocationNameToStringBuffer(wk->wordSet, 0, ZoneData_GetPlaceNameID(PokedexHabitat_GetArea(wk)->zone));
+            stringBuffer = GFL_StringBufCreate(0x100, HEAPID_POKEDEX_HABITAT);
+            format = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokedexHabitat_Text_YouveRegisteredEveryPokemon);
+            GFL_WordSetFormatStringBuffer(wk->wordSet, stringBuffer, format);
             PokedexHabitatSave_SetCaughtMessageShown(wk->habitat);
             PokedexHabitatGraphic_CreateMessageWindow(&wk->graphic, 10, 5);
             PokedexHabitatGraphic_StartMessage(stringBuffer, &wk->graphic);
-            GFL_StrBufFree(format);
-            GFL_StrBufFree(stringBuffer);
-            GFL_SndBGMPush();
-            GFL_SndBGMPlay(SEQ_ME_ZUKAN_01, 0xffff);
+            GFL_StringBufFree(format);
+            GFL_StringBufFree(stringBuffer);
+            GFL_SoundBGMPush();
+            GFL_SoundBGMPlay(SEQ_ME_ZUKAN_01, 0xffff);
             PokedexHabitatSave_SetHabitatFlag(wk->habitat, PokedexHabitat_GetHabitatIndex(area->zone));
             wk->step++;
         } else {
@@ -1209,7 +1210,7 @@ static void PokedexHabitat_SequenceAward(PokedexHabitatWork *wk) {
         }
         break;
     case AWARD_STEP_WAIT_JINGLE:
-        if (!GFL_SndBGMIsPlaying() && PokedexHabitatGraphic_GetMessageState(&wk->graphic) == PRINT_STREAM_DONE) {
+        if (!GFL_SoundBGMIsPlaying() && PokedexHabitatGraphic_GetMessageState(&wk->graphic) == PRINT_STREAM_DONE) {
             PokedexHabitatGraphic_WaitMessage(&wk->graphic);
             wk->step++;
         }
@@ -1221,7 +1222,7 @@ static void PokedexHabitat_SequenceAward(PokedexHabitatWork *wk) {
             PokedexHabitatType type;
 
             area = PokedexHabitat_GetArea(wk);
-            GFL_SndBGMPop();
+            GFL_SoundBGMPop();
             PokedexHabitatGraphic_CloseMessage(&wk->graphic);
             award = PokedexHabitat_GetAward(wk);
             habitat = PokedexHabitat_GetHabitatIndex(area->zone);
@@ -1244,18 +1245,18 @@ static void PokedexHabitat_SequenceAward(PokedexHabitatWork *wk) {
         } else {
             PokedexHabitatGraphic_StartActorAnim(&wk->graphic, POKEDEX_HABITAT_OBJ_STAMP, 27);
         }
-        ClActor_SetBgPriority(actor, 0);
+        CellActor_SetBgPriority(actor, 0);
         wk->timer = 0;
         wk->step++;
         break;
     case AWARD_STEP_WAIT_STAMP:
         actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_STAMP);
         if (wk->timer == 19) {
-            GFL_SndSEPlay(SEQ_SE_SW_ZUKANSTUMP_01);
+            GFL_SoundSEPlay(SEQ_SE_SW_ZUKANSTUMP_01);
         }
         wk->timer++;
-        if (!ClActor_IsAnimActive(actor)) {
-            ClActor_SetBgPriority(actor, 1);
+        if (!CellActor_IsAnimActive(actor)) {
+            CellActor_SetBgPriority(actor, 1);
             wk->step++;
         }
         break;
@@ -1292,15 +1293,15 @@ static void PokedexHabitat_SequenceAllComplete(PokedexHabitatWork *wk) {
     switch (wk->step) {
     case ALL_COMPLETE_STEP_PRINT:
         if (wk->award == AWARD_CAUGHT) {
-            stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_WhenAllPokemonHabitat_2);
+            stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokedexHabitat_Text_WhenAllPokemonHabitat_2);
             PokedexHabitatSave_SetCaughtMessageShown(wk->habitat);
         } else {
-            stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_WhenAllPokemonHabitat);
+            stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokedexHabitat_Text_WhenAllPokemonHabitat);
             PokedexHabitatSave_SetSeenMessageShown(wk->habitat);
         }
         PokedexHabitatGraphic_CreateMessageWindow(&wk->graphic, 8, 9);
         PokedexHabitatGraphic_StartMessage(stringBuffer, &wk->graphic);
-        GFL_StrBufFree(stringBuffer);
+        GFL_StringBufFree(stringBuffer);
         wk->step++;
         break;
     case ALL_COMPLETE_STEP_WAIT:
@@ -1336,14 +1337,14 @@ static void PokedexHabitat_PrintHabitat(PokedexHabitatWork *wk) {
     if (area->values[wk->type] == 1) {
         message += wk->season + 1;
     }
-    loadLocationNameToStrbuf(wk->wordSet, 0, placeName);
-    stringBuffer = GFL_StrBufCreate(0x100, HEAPID_POKEDEX_HABITAT);
-    format = GFL_MsgDataLoadStrbufNew(wk->msgData, message);
-    GFL_WordSetFormatStrbuf(wk->wordSet, stringBuffer, format);
+    loadLocationNameToStringBuffer(wk->wordSet, 0, placeName);
+    stringBuffer = GFL_StringBufCreate(0x100, HEAPID_POKEDEX_HABITAT);
+    format = GFL_MessageDataLoadStringBufferNew(wk->msgData, message);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, stringBuffer, format);
     PokedexHabitatGraphic_Print(POKEDEX_HABITAT_WINDOW_MAIN, stringBuffer, &wk->graphic, 12, 4, 240, 32,
                                 PRINT_COLOR(1, 2, 15));
-    GFL_StrBufFree(format);
-    GFL_StrBufFree(stringBuffer);
+    GFL_StringBufFree(format);
+    GFL_StringBufFree(stringBuffer);
 }
 
 static u32 PokedexHabitat_GetHabitatMessage(u32 type, u32 land) {
@@ -1372,10 +1373,10 @@ static u32 PokedexHabitat_ChooseMessage(u32 type, u32 land, const u32 *landMessa
 }
 
 static void PokedexHabitat_PrintInfoLabel(PokedexHabitatWork *wk, u16 color) {
-    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_Info);
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokedexHabitat_Text_Info);
 
     PokedexHabitatGraphic_Print(POKEDEX_HABITAT_WINDOW_MAIN, stringBuffer, &wk->graphic, 124, 172, 96, 16, color);
-    GFL_StrBufFree(stringBuffer);
+    GFL_StringBufFree(stringBuffer);
 }
 
 static void PokedexHabitat_ClearInfoLabel(PokedexHabitatWork *wk) {
@@ -1386,14 +1387,14 @@ static void PokedexHabitat_PrintAreaName(PokedexHabitatWork *wk) {
     StrBuf *stringBuffer;
     StrBuf *format;
 
-    loadLocationNameToStrbuf(wk->wordSet, 0, ZoneData_GetPlaceNameID(PokedexHabitat_GetArea(wk)->zone));
-    stringBuffer = GFL_StrBufCreate(0x100, HEAPID_POKEDEX_HABITAT);
-    format = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_Empty_6);
-    GFL_WordSetFormatStrbuf(wk->wordSet, stringBuffer, format);
+    loadLocationNameToStringBuffer(wk->wordSet, 0, ZoneData_GetPlaceNameID(PokedexHabitat_GetArea(wk)->zone));
+    stringBuffer = GFL_StringBufCreate(0x100, HEAPID_POKEDEX_HABITAT);
+    format = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokedexHabitat_Text_Empty_6);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, stringBuffer, format);
     PokedexHabitatGraphic_Print(POKEDEX_HABITAT_WINDOW_SUB, stringBuffer, &wk->graphic, 8, 4, 256, 16,
                                 PRINT_COLOR(14, 15, 0));
-    GFL_StrBufFree(format);
-    GFL_StrBufFree(stringBuffer);
+    GFL_StringBufFree(format);
+    GFL_StringBufFree(stringBuffer);
 }
 
 static PokedexHabitatArea *PokedexHabitat_GetArea(PokedexHabitatWork *wk) {
@@ -1419,9 +1420,10 @@ static void PokedexHabitat_LoadSpecies(PokedexHabitatWork *wk) {
                 u32 form;
                 u32 rare;
 
-                PokeDex_GetShownSexRareForm(wk->pokedex, species->species, &sex, &rare, &form, HEAPID_POKEDEX_HABITAT);
-                if (PokeDex_HasSeenVariant(wk->pokedex, species->species, sex, rare,
-                                           species->other[wk->season][wk->type]) == TRUE) {
+                PokemonDex_GetShownSexRareForm(wk->pokedex, species->species, &sex, &rare, &form,
+                                               HEAPID_POKEDEX_HABITAT);
+                if (PokemonDex_HasSeenVariant(wk->pokedex, species->species, sex, rare,
+                                              species->other[wk->season][wk->type]) == TRUE) {
                     form = species->other[wk->season][wk->type];
                 }
                 PokedexHabitatGraphic_RequestIcon(&wk->graphic, species->species, form, sex, count);
@@ -1491,12 +1493,12 @@ static void PokedexHabitat_UpdateNewMarks(PokedexHabitatWork *wk) {
 static void PokedexHabitat_UpdateNewMark(PokedexHabitatWork *wk, u32 type, CellActor *actor) {
     if (wk->typeShown[type] == TRUE) {
         if (PokedexHabitat_GetTypeAward(wk, type) != AWARD_NONE) {
-            ClActor_SetVisible(actor, TRUE);
+            CellActor_SetVisible(actor, TRUE);
         } else {
-            ClActor_SetVisible(actor, FALSE);
+            CellActor_SetVisible(actor, FALSE);
         }
     } else {
-        ClActor_SetVisible(actor, FALSE);
+        CellActor_SetVisible(actor, FALSE);
     }
 }
 
@@ -1508,10 +1510,10 @@ static void PokedexHabitat_UpdateList(PokedexHabitatWork *wk) {
     }
     PokedexHabitat_LoadSpecies(wk);
     // The seasons' arrows show only where the seasons differ
-    ClActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_SEASON_LEFT),
-                       area->values[wk->type]);
-    ClActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_SEASON_RIGHT),
-                       area->values[wk->type]);
+    CellActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_SEASON_LEFT),
+                         area->values[wk->type]);
+    CellActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_SEASON_RIGHT),
+                         area->values[wk->type]);
 }
 
 // Takes the cursor off its cell, and shows or hides it on another
@@ -1563,8 +1565,8 @@ static void PokedexHabitat_CheckTypes(PokedexHabitatWork *wk) {
         }
     }
     if (wk->areaCount <= 1) {
-        ClActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_AREA_UP), FALSE);
-        ClActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_AREA_DOWN), FALSE);
+        CellActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_AREA_UP), FALSE);
+        CellActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_AREA_DOWN), FALSE);
     }
 }
 
@@ -1572,54 +1574,54 @@ static void PokedexHabitat_HideListButtons(PokedexHabitatWork *wk) {
     CellActor *actor;
 
     actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_TAB + POKEDEX_HABITAT_KIND_LAND);
-    ClActor_SetVisible(actor, FALSE);
+    CellActor_SetVisible(actor, FALSE);
     actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_TAB + POKEDEX_HABITAT_KIND_WATER);
-    ClActor_SetVisible(actor, FALSE);
+    CellActor_SetVisible(actor, FALSE);
     actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_TAB + POKEDEX_HABITAT_KIND_FISHING);
-    ClActor_SetVisible(actor, FALSE);
+    CellActor_SetVisible(actor, FALSE);
     actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_AREA_UP);
-    ClActor_SetVisible(actor, FALSE);
+    CellActor_SetVisible(actor, FALSE);
     actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_AREA_DOWN);
-    ClActor_SetVisible(actor, FALSE);
+    CellActor_SetVisible(actor, FALSE);
     actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_SHORTCUT);
-    ClActor_SetVisible(actor, FALSE);
+    CellActor_SetVisible(actor, FALSE);
     actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_EXIT);
-    ClActor_SetVisible(actor, FALSE);
+    CellActor_SetVisible(actor, FALSE);
     PokedexHabitatGraphic_SetNewMarksVisible(&wk->graphic, FALSE);
     actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_INFO);
-    ClActor_SetVisible(actor, TRUE);
+    CellActor_SetVisible(actor, TRUE);
     actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_SEASON_LEFT);
-    ClActor_SetVisible(actor, FALSE);
+    CellActor_SetVisible(actor, FALSE);
     actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_SEASON_RIGHT);
-    ClActor_SetVisible(actor, FALSE);
+    CellActor_SetVisible(actor, FALSE);
 }
 
 static void PokedexHabitat_ShowListButtons(PokedexHabitatWork *wk) {
     PokedexHabitatArea *area = PokedexHabitat_GetArea(wk);
 
-    ClActor_SetVisible(
+    CellActor_SetVisible(
         PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_TAB + POKEDEX_HABITAT_KIND_LAND),
         wk->typeShown[POKEDEX_HABITAT_KIND_LAND]);
-    ClActor_SetVisible(
+    CellActor_SetVisible(
         PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_TAB + POKEDEX_HABITAT_KIND_WATER),
         wk->typeShown[POKEDEX_HABITAT_KIND_WATER]);
-    ClActor_SetVisible(
+    CellActor_SetVisible(
         PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_TAB + POKEDEX_HABITAT_KIND_FISHING),
         wk->typeShown[POKEDEX_HABITAT_KIND_FISHING]);
     if (wk->areaCount > 1) {
-        ClActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_AREA_UP), TRUE);
-        ClActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_AREA_DOWN), TRUE);
+        CellActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_AREA_UP), TRUE);
+        CellActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_AREA_DOWN), TRUE);
     } else {
-        ClActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_AREA_UP), FALSE);
-        ClActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_AREA_DOWN), FALSE);
+        CellActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_AREA_UP), FALSE);
+        CellActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_AREA_DOWN), FALSE);
     }
-    ClActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_SHORTCUT), TRUE);
-    ClActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_EXIT), TRUE);
-    ClActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_SEASON_LEFT),
-                       area->values[wk->type]);
-    ClActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_SEASON_RIGHT),
-                       area->values[wk->type]);
-    ClActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_INFO), FALSE);
+    CellActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_SHORTCUT), TRUE);
+    CellActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_EXIT), TRUE);
+    CellActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_SEASON_LEFT),
+                         area->values[wk->type]);
+    CellActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_SEASON_RIGHT),
+                         area->values[wk->type]);
+    CellActor_SetVisible(PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_INFO), FALSE);
     PokedexHabitat_UpdateNewMarks(wk);
     PokedexHabitat_ClearInfoLabel(wk);
 }
@@ -1744,9 +1746,9 @@ static void PokedexHabitat_ShowInfoButton(PokedexHabitatWork *wk, BOOL known, BO
 
     if (shown == FALSE) {
         PokedexHabitat_ClearInfoLabel(wk);
-        ClActor_SetVisible(actor, FALSE);
+        CellActor_SetVisible(actor, FALSE);
     } else {
-        ClActor_SetVisible(actor, TRUE);
+        CellActor_SetVisible(actor, TRUE);
         if (known == TRUE) {
             PokedexHabitat_PrintInfoLabel(wk, PRINT_COLOR(15, 1, 2));
             PokedexHabitatGraphic_StartActorAnim(&wk->graphic, POKEDEX_HABITAT_OBJ_INFO, 28);

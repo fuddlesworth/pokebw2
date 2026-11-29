@@ -234,10 +234,10 @@ static void FieldLight_FlushCore(const FieldLight *light, FieldFog *fog, G3DLigh
     if (light->valid) {
         for (i = 0; i < 4; i++) {
             if (light->current.enabled[i]) {
-                GFL_G3DLightSetDirVector(lights, i, &light->current.dirs[i]);
+                GFL_G3DLightSetDirectionVector(lights, i, &light->current.dirs[i]);
                 GFL_G3DLightSetColor(lights, i, &light->current.colors[i]);
             } else {
-                GFL_G3DLightSetDirVector(lights, i, &zeroDirection);
+                GFL_G3DLightSetDirectionVector(lights, i, &zeroDirection);
                 GFL_G3DLightSetColor(lights, i, &zeroColor);
             }
         }
@@ -257,8 +257,8 @@ static void FieldLight_LoadDataCore(FieldLight *light, u32 arcId, u32 fileId) {
     u32 i;
     s32 j;
 
-    light->count = GFL_ArcSysGetDataLength(arcId, fileId) / sizeof(FieldLightEntry);
-    GFL_ArcSysRead(light->entries, arcId, fileId);
+    light->count = GFL_ArcSystemGetDataLength(arcId, fileId) / sizeof(FieldLightEntry);
+    GFL_ArcSystemRead(light->entries, arcId, fileId);
     for (i = 0; i < light->count; i++) {
         for (j = 0; j < 4; j++) {
             VEC_Fx16Normalize(&light->entries[i].dirs[j], &light->entries[i].dirs[j]);
@@ -475,8 +475,8 @@ void FieldColorPostFX_Set(FieldColorPostFX *fx, const u8 *luminanceTable, BOOL f
 
 void FieldColorPostFX_Apply(FieldColorPostFX *fx, G3DResource *texture) {
     if (fx && texture) {
-        if (GFL_G3DResCheckType(texture, G3D_RES_CHECK_TEX)) {
-            NNSG3dResTex *tex = NNS_G3dGetTex(GFL_G3DResGetResData(texture));
+        if (GFL_G3DResourceCheckType(texture, G3D_RESOURCE_CHECK_TEX)) {
+            NNSG3dResTex *tex = NNS_G3dGetTex(GFL_G3DResourceGetResourceData(texture));
 
             if (tex) {
                 int count = (tex->plttInfo.sizePltt << 3) / sizeof(u16);

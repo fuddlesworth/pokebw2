@@ -52,7 +52,7 @@ static ArcSystem sArcSystem;
 static char sArcFileName[12] = "arc_tool.c";
 static char sAssertNameAndFormat[48] = "\0\0\0\0ArchiveMoveImageTop fileCnt=%d, datID=%d";
 
-void GFL_ArcSysInit(const char **paths, u32 count) {
+void GFL_ArcSystemInit(const char **paths, u32 count) {
     sArcSystem.table.paths = paths;
     sArcSystem.count = count;
     sArcSystem.inMemory = FALSE;
@@ -185,19 +185,19 @@ SizeDone:
 
 // clang-format on
 
-void GFL_ArcSysRead(void *dest, u32 arcId, u32 fileId) {
+void GFL_ArcSystemRead(void *dest, u32 arcId, u32 fileId) {
     GFL_ArcSystemReadImpl(dest, arcId, fileId, 0, 0);
 }
 
-void *GFL_ArcSysReadHeapNew(u32 arcId, u32 fileId, HeapID heapId) {
+void *GFL_ArcSystemReadHeapNew(u32 arcId, u32 fileId, HeapID heapId) {
     return GFL_ArcSystemReadHeapNewImpl(arcId, fileId, heapId, 0, 0);
 }
 
-void GFL_ArcSysReadRange(void *dest, u32 arcId, u32 fileId, u32 offset, u32 size) {
+void GFL_ArcSystemReadRange(void *dest, u32 arcId, u32 fileId, u32 offset, u32 size) {
     GFL_ArcSystemReadImpl(dest, arcId, fileId, offset, size);
 }
 
-void *GFL_ArcSysReadHeapNewRange(u32 arcId, u32 fileId, HeapID heapId, u32 offset, u32 size) {
+void *GFL_ArcSystemReadHeapNewRange(u32 arcId, u32 fileId, HeapID heapId, u32 offset, u32 size) {
     return GFL_ArcSystemReadHeapNewImpl(arcId, fileId, heapId, offset, size);
 }
 
@@ -215,7 +215,7 @@ void *GFL_ArcSystemReadHeapNewDirect(const char *path, u32 fileId, HeapID heapId
     return data;
 }
 
-u32 GFL_ArcSysGetDataMax(u32 arcId) {
+u32 GFL_ArcSystemGetDataMax(u32 arcId) {
     FSFile file;
     u32 value = 0;
     NarcFATBHeader fatb;
@@ -229,7 +229,7 @@ u32 GFL_ArcSysGetDataMax(u32 arcId) {
     return fatb.fileCount;
 }
 
-u32 GFL_ArcSysGetDataLength(u32 arcId, u32 fileId) {
+u32 GFL_ArcSystemGetDataLength(u32 arcId, u32 fileId) {
     FSFile file;
     u32 size;
 
@@ -239,7 +239,7 @@ u32 GFL_ArcSysGetDataLength(u32 arcId, u32 fileId) {
     return size;
 }
 
-ArcTool *GFL_ArcSysCreateFileHandle(u32 arcId, HeapID heapId) {
+ArcTool *GFL_ArcSystemCreateFileHandle(u32 arcId, HeapID heapId) {
     ArcTool *handle = GFL_HeapAllocate(heapId, sizeof(ArcTool), FALSE, sArcFileName, 521);
 
     GFL_ArcSystemInitArcHandle(&handle->file, arcId);
@@ -247,7 +247,7 @@ ArcTool *GFL_ArcSysCreateFileHandle(u32 arcId, HeapID heapId) {
     return handle;
 }
 
-ArcTool *GFL_ArcSysCreateMemoryHandle(void *data, u32 size, HeapID heapId) {
+ArcTool *GFL_ArcSystemCreateMemoryHandle(void *data, u32 size, HeapID heapId) {
     ArcTool *handle = GFL_HeapAllocate(heapId, sizeof(ArcTool), FALSE, sArcFileName, 543);
 
     FS_InitFile(&handle->file);
@@ -334,7 +334,7 @@ void GFL_ArcToolReadRange(ArcTool *handle, u32 fileId, u32 offset, u32 size, voi
     FS_ReadFile(&handle->file, dest, size);
 }
 
-void GFL_ArcToolCopyDataOfs(ArcTool *handle, u32 fileId, u32 *offset) {
+void GFL_ArcToolCopyDataOffset(ArcTool *handle, u32 fileId, u32 *offset) {
     u32 start;
 
     if (!(handle->fileCount > fileId)) {
@@ -346,7 +346,7 @@ void GFL_ArcToolCopyDataOfs(ArcTool *handle, u32 fileId, u32 *offset) {
     *offset = handle->fimgOffset + NARC_FIMG_DATA_OFFSET + start;
 }
 
-u32 GFL_ArcToolGetDataOfs(ArcTool *handle, u32 fileId) {
+u32 GFL_ArcToolGetDataOffset(ArcTool *handle, u32 fileId) {
     u32 start;
 
     if (!(handle->fileCount > fileId)) {

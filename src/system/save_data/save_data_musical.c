@@ -172,7 +172,7 @@ void MusicalSave_SetProgram(MusicalSave *musical, u8 value) {
     musical->program = value;
 }
 
-u8 MusicalSave_HasDistProgram(MusicalSave *musical) {
+u8 MusicalSave_HasDistanceProgram(MusicalSave *musical) {
     return musical->hasDistanceProgram;
 }
 

@@ -88,32 +88,32 @@ static const EasyChatLanguageFlag sLanguageFlags[] = {
     { LANGUAGE_GERMAN, 4 },   { LANGUAGE_SPANISH, 5 }, { LANGUAGE_KOREAN, 6 },
 };
 
-PMSWordBank *PMSWordBank_Create(u32 heapId) {
+PMSWordBank *EasyChatWordBank_Create(u32 heapId) {
     int i;
     PMSWordBank *bank = GFL_HeapAllocate(heapId, sizeof(PMSWordBank), FALSE, "pms_word.c", 50);
 
     for (i = 0; i < EASY_CHAT_WORD_CATEGORY_COUNT; i++) {
         bank->heapId = heapId;
-        bank->msgData[i] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sCategoryMessageFiles[i], heapId);
+        bank->msgData[i] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sCategoryMessageFiles[i], heapId);
     }
     return bank;
 }
 
-void PMSWordBank_Free(PMSWordBank *bank) {
+void EasyChatWordBank_Free(PMSWordBank *bank) {
     int i;
 
     for (i = 0; i < EASY_CHAT_WORD_CATEGORY_COUNT; i++) {
-        GFL_MsgDataFree(bank->msgData[i]);
+        GFL_MessageDataFree(bank->msgData[i]);
     }
     GFL_HeapFree(bank);
 }
 
-void PMSWordBank_LoadWord(PMSWordBank *bank, u16 word, StrBuf *stringBuffer) {
+void EasyChatWordBank_LoadWord(PMSWordBank *bank, u16 word, StrBuf *stringBuffer) {
     u32 category;
     u32 index;
 
     EasyChatWord_GetMessage(word, &category, &index);
-    GFL_MsgDataLoadStrbuf(bank->msgData[category], index, stringBuffer);
+    GFL_MessageDataLoadStringBuffer(bank->msgData[category], index, stringBuffer);
 }
 
 void loadSayingToString(u16 saying, StrBuf *stringBuffer, HeapID heapId) {
@@ -121,19 +121,19 @@ void loadSayingToString(u16 saying, StrBuf *stringBuffer, HeapID heapId) {
     u32 index;
     MsgData *msgData;
 
-    if (saying != PMS_WORD_NULL) {
+    if (saying != EASY_CHAT_WORD_NULL) {
         EasyChatWord_GetMessage(saying, &fileId, &index);
         // The category becomes its message file in place: a separate variable doesn't match
         fileId = sCategoryMessageFiles[fileId];
-        msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, fileId, heapId);
-        GFL_MsgDataLoadStrbuf(msgData, index, stringBuffer);
-        GFL_MsgDataFree(msgData);
+        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, fileId, heapId);
+        GFL_MessageDataLoadStringBuffer(msgData, index, stringBuffer);
+        GFL_MessageDataFree(msgData);
     } else {
-        GFL_StrBufClear(stringBuffer);
+        GFL_StringBufClear(stringBuffer);
     }
 }
 
-u16 PMSWord_FromMessage(u16 fileId, u16 index) {
+u16 EasyChatWord_FromMessage(u16 fileId, u16 index) {
     u32 i;
     u16 base;
     u16 j;
@@ -146,14 +146,14 @@ u16 PMSWord_FromMessage(u16 fileId, u16 index) {
             return base + index;
         }
     }
-    return PMS_WORD_NULL;
+    return EASY_CHAT_WORD_NULL;
 }
 
 BOOL EasyChatWord_GetMessage(u32 word, u32 *category, u32 *index) {
     u32 i;
     u32 end;
 
-    word &= PMS_WORD_INDEX_MASK;
+    word &= EASY_CHAT_WORD_INDEX_MASK;
     end = 0;
     for (i = 0; i < EASY_CHAT_WORD_CATEGORY_COUNT; i++) {
         end += sCategoryWordCounts[i];
@@ -166,11 +166,11 @@ BOOL EasyChatWord_GetMessage(u32 word, u32 *category, u32 *index) {
     return FALSE;
 }
 
-PMSData *PMSWordSave_GetSentence(PMSWordSave *save, int index) {
+PMSData *EasyChatWordSave_GetSentence(PMSWordSave *save, int index) {
     return &save->sentences[index];
 }
 
-void PMSWordSave_SetSentence(PMSWordSave *save, int index, const PMSData *sentence) {
+void EasyChatWordSave_SetSentence(PMSWordSave *save, int index, const PMSData *sentence) {
     if (index >= 0 && index < EASY_CHAT_SAVE_SENTENCE_COUNT) {
         MI_CpuCopy8(sentence, &save->sentences[index], sizeof(PMSData));
     }
@@ -187,13 +187,13 @@ void EasyChatWordSave_Init(PMSWordSave *save) {
     save->languageFlags = 0;
     save->padding4 = 0;
     for (i = 0; i < EASY_CHAT_SAVE_SENTENCE_COUNT; i++) {
-        for (j = 0; j < PMS_SENTENCE_WORD_MAX; j++) {
-            save->sentences[i].words[j] = PMS_WORD_NULL;
+        for (j = 0; j < EASY_CHAT_SENTENCE_WORD_MAX; j++) {
+            save->sentences[i].words[j] = EASY_CHAT_WORD_NULL;
         }
     }
     for (i = 0; i < NELEMS(sLanguageFlags); i++) {
         if (sLanguageFlags[i].language == GAME_LANGUAGE) {
-            PMSWordSave_SetLanguageFlag(save, sLanguageFlags[i].flag);
+            EasyChatWordSave_SetLanguageFlag(save, sLanguageFlags[i].flag);
             break;
         }
     }
@@ -203,15 +203,15 @@ PMSWordSave *getDexBlkAddress(SaveControl *save) {
     return SaveControl_GetBlockPtr(save, SAVE_BLOCK_EASY_CHAT);
 }
 
-BOOL PMSWordSave_GetLanguageFlag(PMSWordSave *save, u32 bit) {
+BOOL EasyChatWordSave_GetLanguageFlag(PMSWordSave *save, u32 bit) {
     return (save->languageFlags >> bit) & 1;
 }
 
-void PMSWordSave_SetLanguageFlag(PMSWordSave *save, u32 bit) {
+void EasyChatWordSave_SetLanguageFlag(PMSWordSave *save, u32 bit) {
     save->languageFlags |= 1 << bit;
 }
 
-BOOL PMSWord_AreEquivalent(u16 word, u16 other) {
+BOOL EasyChatWord_AreEquivalent(u16 word, u16 other) {
     unsigned int i;
     int j;
     int k;

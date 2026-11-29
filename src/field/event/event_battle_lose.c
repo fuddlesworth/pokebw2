@@ -38,9 +38,9 @@ GameEventReturnCode EventBattleLose_Callback(GameEvent *event, u32 *state, void 
         break;
     case BATTLE_LOSE_STEP_SCRIPT:
         if (!work->returnNonLeague) {
-            EventScriptCall_Start(event, 2, NULL, 0, HEAPID_FIELDMAP);
+            EventScriptCall_Start(event, 2, NULL, 0, HEAPID_FIELD_MAP);
         } else {
-            EventScriptCall_Start(event, 0x7d1, NULL, 0, HEAPID_FIELDMAP);
+            EventScriptCall_Start(event, 0x7d1, NULL, 0, HEAPID_FIELD_MAP);
         }
         (*state)++;
         break;
@@ -55,7 +55,7 @@ GameEvent *EventBattleLose_Create(GameSystem *gsys) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventBattleLose_Callback, 12);
     BattleLoseData *data = GameEvent_GetData(event);
     data->gsys = gsys;
-    data->returnNonLeague = IsReturnLocationNonLeaguePokeCen(gameData);
+    data->returnNonLeague = IsReturnLocationNonLeaguePokemonCen(gameData);
     data->playerInfo = GetGameDataPlayerInfo(gameData);
     PleasureBoat_Free(GameData_GetPleasureBoatPtr(gameData));
     GSYS_SetGameCommPaused(gsys, 0);

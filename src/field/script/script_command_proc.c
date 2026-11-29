@@ -81,7 +81,7 @@ BOOL WaitScriptCommandOverlayProcess(VM *vm, void *data) {
     gsys = FieldScriptEnv_GetGameSystem(env);
     scriptWork = FieldScriptEnv_GetScriptWork(env);
     work = ScriptWork_GetUserHeap(scriptWork);
-    if (GSYS_GetProcMgrState(gsys) != 0) {
+    if (GSYS_GetProcManagerState(gsys) != 0) {
         return FALSE;
     }
     if (work->cleanup != NULL) {
@@ -219,9 +219,9 @@ BOOL ScriptCommand_Proc_MoveReminderCallMoveSelect(VM *vm, FieldScriptEnv *env) 
     field = GSYS_GetField(gsys);
     result = ScriptReadVar(vm, env);
     slot = ScriptReadAny(vm, env);
-    pkm = PokeParty_GetPkm(GameData_GetParty(gameData), slot);
+    pkm = PokemonParty_GetPkm(GameData_GetParty(gameData), slot);
     playerInfo = GetGameDataPlayerInfo(gameData);
-    moves = PokeParty_GetRememberableMoves(pkm, HEAPID_GAMEEVENT);
+    moves = PokemonParty_GetRememberableMoves(pkm, HEAPID_GAMEEVENT);
     data = MoveReminderProcessData_Create(HEAPID_GAMEEVENT);
     data->pkm = pkm;
     data->playerInfo = playerInfo;
@@ -240,17 +240,17 @@ BOOL ScriptCommand_Proc_MoveReminderCallMoveSelect(VM *vm, FieldScriptEnv *env) 
 
 BOOL ScriptCommand_Proc_CallMonolith(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
-    GameCommSys *commSys;
+    GameCommSys *commSystem;
     GameData *gameData;
     MonolithParam *param;
     u8 *saveBytes;
     HighLinkSave *highLink;
 
     gsys = FieldScriptEnv_GetGameSystem(env);
-    commSys = GSYS_GetGameCommSystem(gsys);
+    commSystem = GSYS_GetGameCommSystem(gsys);
     gameData = GSYS_GetGameData(gsys);
     FieldScriptEnv_GetScriptWork(env);
-    Intrude_GetCommWork(commSys);
+    Intrude_GetCommWork(commSystem);
     param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(MonolithParam), TRUE, "scrcmd_proc.c", 444);
     saveBytes = param->powerFlags;
     highLink = getHighLinkBlockAddress(GameData_GetSaveControl(gameData));
@@ -334,12 +334,12 @@ BOOL ScriptCommand_Proc_CallPokedexDiploma(VM *vm, FieldScriptEnv *env) {
 
 BOOL ScriptCommand_Proc_callPokemon3Select(VM *vm, FieldScriptEnv *env) {
     u16 *result;
-    PselParam *param;
+    PokemonSelectParam *param;
 
     result = ScriptReadVar(vm, env);
-    param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PselParam), TRUE, "scrcmd_proc.c", 597);
+    param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PokemonSelectParam), TRUE, "scrcmd_proc.c", 597);
     param->result = result;
-    CreateScriptCommandOverlayProcess(vm, env, OVERLAY_PSEL, &PselProcFunctions, param, NULL, NULL);
+    CreateScriptCommandOverlayProcess(vm, env, OVERLAY_POKEMON_SELECT, &PokemonSelectProcFunctions, param, NULL, NULL);
     return TRUE;
 }
 
@@ -408,9 +408,9 @@ BOOL ScriptCommand_Proc_NetConnectBattleVideo(VM *vm, FieldScriptEnv *env) {
     gsys = FieldScriptEnv_GetGameSystem(env);
     mode = ScriptReadAny(vm, env);
     if (mode == BATTLE_VIDEO_MODE_GLOBAL_BATTLE_VIDEO) {
-        mode = BR_MODE_GLOBAL_BV;
+        mode = BATTLE_RECORDER_MODE_GLOBAL_BATTLE_VIDEO;
     } else {
-        mode = BR_MODE_GLOBAL_MUSICAL;
+        mode = BATTLE_RECORDER_MODE_GLOBAL_MUSICAL;
     }
     args.field = GSYS_GetField(gsys);
     args.mode = mode;

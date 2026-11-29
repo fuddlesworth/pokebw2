@@ -295,7 +295,7 @@ data_ov199_021b98e4 kind:data(any) addr:0x021b9924
 data_ov199_021b9904 kind:data(any) addr:0x021b9944
 data_ov199_021b9924 kind:data(any) addr:0x021b9964
 data_ov199_021b9944 kind:data(any) addr:0x021b9984
-PDWACC_PROC_FUNCTIONS kind:data(any) addr:0x021b99a4 ambiguous
+PDW_ACCOUNT_PROC_FUNCTIONS kind:data(any) addr:0x021b99a4 ambiguous
 sButtonWindowRects kind:data(any) addr:0x021b99c0
 sBrightenAmounts kind:data(any) addr:0x021b99d0
 sGameSyncMenuVRAMConfig kind:data(any) addr:0x021b99f0

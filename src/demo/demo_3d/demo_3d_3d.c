@@ -92,15 +92,15 @@ static BOOL Demo3D_Init(GameProc *proc, u32 *state, void *param, void *work) {
     demo->heapId = HEAPID_DEMO3D;
     demo->param = demoParam;
     demo->graphic = Demo3DGraphic_Create(1, demoParam->demoId, demo->heapId);
-    demo->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MIC_TEST, demo->heapId);
+    demo->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MIC_TEST, demo->heapId);
     demo->printQueue = PrintQueue_CreateDefault(demo->heapId);
-    GFL_BGSysSetBGEnabled(6, FALSE);
-    GFL_BGSysSetBGEnabled(4, FALSE);
-    GFL_BGSysSetBGEnabled(3, FALSE);
-    GFL_BGSysSetBGEnabled(2, FALSE);
-    GFL_BGSysSetBGEnabled(1, FALSE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
+    GFL_BGSystemSetBGEnabled(6, FALSE);
+    GFL_BGSystemSetBGEnabled(4, FALSE);
+    GFL_BGSystemSetBGEnabled(3, FALSE);
+    GFL_BGSystemSetBGEnabled(2, FALSE);
+    GFL_BGSystemSetBGEnabled(1, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
     demo->engine = Demo3DEngine_Create(demo->graphic, demoParam, demo->heapId);
     demo->exp = Demo3DExp_Create(demoParam->demoId, demo->graphic, demo->engine, demo->heapId);
     Demo3D_LoadSoundGroups(demoParam->demoId);
@@ -116,13 +116,13 @@ static BOOL Demo3D_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     Demo3DWork *demo = work;
 
     BrightnessController_Reset(3);
-    GFL_SndPlayerStop(1);
-    GFL_SndPlayerStop(2);
-    GFL_SndPlayerStop(3);
-    GFL_SndPlayerStop(4);
+    GFL_SoundPlayerStop(1);
+    GFL_SoundPlayerStop(2);
+    GFL_SoundPlayerStop(3);
+    GFL_SoundPlayerStop(4);
     Demo3D_FreeSoundGroups(demo->param->demoId);
     Demo3DExp_Free(demo->exp);
-    GFL_MsgDataFree(demo->msgData);
+    GFL_MessageDataFree(demo->msgData);
     PrintQueue_Free(demo->printQueue);
     Demo3DEngine_Free(demo->engine);
     Demo3DGraphic_Free(demo->graphic);
@@ -244,7 +244,7 @@ static void Demo3D_LoadSoundGroups(u32 demoId) {
 
     for (i = 0; i < DEMO3D_SOUND_GROUP_COUNT; i++) {
         if (demoId == sDemo3DSoundGroups[i].demoId) {
-            NNSSndHeapHandle heap = GFL_SndGetHeap();
+            NNSSndHeapHandle heap = GFL_SoundGetHeap();
             NNS_SndHeapSaveState(heap);
             NNS_SndArcLoadGroup(sDemo3DSoundGroups[i].group, heap);
         }
@@ -256,7 +256,7 @@ static void Demo3D_FreeSoundGroups(u32 demoId) {
 
     for (i = 0; i < DEMO3D_SOUND_GROUP_COUNT; i++) {
         if (demoId == sDemo3DSoundGroups[i].demoId) {
-            NNSSndHeapHandle heap = GFL_SndGetHeap();
+            NNSSndHeapHandle heap = GFL_SoundGetHeap();
             NNS_SndHeapLoadState(heap, NNS_SndHeapGetCurrentLevel(heap));
         }
     }

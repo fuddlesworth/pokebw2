@@ -87,14 +87,14 @@ struct PMSInputWork {
     PMSIParam *param;
     u32 inputMode;
     PMSData sentence;
-    u16 words[PMS_SENTENCE_WORD_MAX];
+    u16 words[EASY_CHAT_SENTENCE_WORD_MAX];
     PMSInputView *vwk;
     PMSInputData *dwk;
     PMSISearch *search;
-    int mainSeq;
+    int mainSequence;
     EasyChatInputMainProc mainProc;
     EasyChatInputMainProc nextProc;
-    int subSeq;
+    int subSequence;
     EasyChatInputSubProc subProc;
     u16 keyTrg;
     u16 keyCont;
@@ -189,7 +189,7 @@ static void EasyChatInput_SubProcCommandCancel(PMSInputWork *wk, u32 *seq);
 static BOOL EasyChatInput_CheckInputComplete(PMSInputWork *wk);
 static void EasyChatInput_InitMenuState(EasyChatInputMenu *menu, u8 max, u8 pos);
 
-const GameProcFunctions PMS_INPUT_PROC_FUNCTIONS = {
+const GameProcFunctions EASY_CHAT_INPUT_PROC_FUNCTIONS = {
     EasyChatInput_Init,
     EasyChatInput_Main,
     EasyChatInput_Exit,
@@ -207,8 +207,8 @@ BOOL EasyChatInput_Init(GameProc *proc, u32 *state, void *param, void *work) {
     switch (*state) {
     case EASY_CHAT_INPUT_INIT_STEP_CREATE:
         GFL_OvlLoad(OVERLAY_APP_UI);
-        GFL_HeapCreateChild(HEAPID_USER, HEAPID_PMS_INPUT_SYS, 0x18000);
-        GFL_HeapCreateChild(HEAPID_USER, HEAPID_PMS_INPUT, 0x32000);
+        GFL_HeapCreateChild(HEAPID_USER, HEAPID_EASY_CHAT_INPUT_SYSTEM, 0x18000);
+        GFL_HeapCreateChild(HEAPID_USER, HEAPID_EASY_CHAT_INPUT, 0x32000);
         wk = EasyChatInput_ConstructWork(proc, param);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_INIT);
         (*state)++;
@@ -216,7 +216,7 @@ BOOL EasyChatInput_Init(GameProc *proc, u32 *state, void *param, void *work) {
     case EASY_CHAT_INPUT_INIT_STEP_WAIT_INIT:
         wk = work;
         if (EasyChatInputView_WaitCommandAll(wk->vwk)) {
-            if (wk->inputMode == PMSI_MODE_SENTENCE) {
+            if (wk->inputMode == EASY_CHAT_INPUT_MODE_SENTENCE) {
                 wk->sentenceEditPositionMax = EasyChatInputView_GetSentenceEditPositionMax(wk->vwk);
             } else {
                 wk->sentenceEditPositionMax = 0;
@@ -229,12 +229,12 @@ BOOL EasyChatInput_Init(GameProc *proc, u32 *state, void *param, void *work) {
         wk = work;
         if (EasyChatInputView_WaitCommandAll(wk->vwk)) {
             EasyChatInput_ChangeMainProc(wk, EasyChatInput_MainProcEditArea);
-            GFL_NetSetIconScreen(TRUE, HEAPID_PMS_INPUT);
+            GFL_NetSetIconScreen(TRUE, HEAPID_EASY_CHAT_INPUT);
             return TRUE;
         }
         break;
     }
-    GFL_TCBMgrUpdate(wk->tcbMgr);
+    GFL_TCBManagerUpdate(wk->tcbMgr);
     return FALSE;
 }
 
@@ -247,12 +247,12 @@ BOOL EasyChatInput_Main(GameProc *proc, u32 *state, void *param, void *work) {
     wk->keyRepeat = GCTX_HIDGetTypedKeys();
     GFL_BMN_Main(wk->bmn);
     if (wk->subProc != NULL) {
-        wk->subProc(wk, &wk->subSeq);
+        wk->subProc(wk, &wk->subSequence);
         ret = FALSE;
     } else {
-        ret = wk->mainProc(wk, &wk->mainSeq);
+        ret = wk->mainProc(wk, &wk->mainSequence);
     }
-    GFL_TCBMgrUpdate(wk->tcbMgr);
+    GFL_TCBManagerUpdate(wk->tcbMgr);
     return ret;
 }
 
@@ -282,8 +282,8 @@ static void EasyChatInput_ButtonCallback(u32 button, u32 event, void *work) {
 
 BOOL EasyChatInput_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     EasyChatInput_DestructWork(work, proc);
-    GFL_HeapDelete(HEAPID_PMS_INPUT_SYS);
-    GFL_HeapDelete(HEAPID_PMS_INPUT);
+    GFL_HeapDelete(HEAPID_EASY_CHAT_INPUT_SYSTEM);
+    GFL_HeapDelete(HEAPID_EASY_CHAT_INPUT);
     GFL_OvlUnload(OVERLAY_APP_UI);
     return TRUE;
 }
@@ -295,35 +295,37 @@ static PMSInputWork *EasyChatInput_ConstructWork(GameProc *proc, PMSIParam *para
         { TOUCH_RECT_END, 0, 0, 0 },
     };
 
-    PMSInputWork *wk = GFL_ProcInitSubsystem(proc, sizeof(PMSInputWork), HEAPID_PMS_INPUT_SYS);
+    PMSInputWork *wk = GFL_ProcInitSubsystem(proc, sizeof(PMSInputWork), HEAPID_EASY_CHAT_INPUT_SYSTEM);
 
     wk->param = param;
-    wk->inputMode = PMSIParam_GetMode(param);
-    wk->keyMode = PMSIParam_IsUsingTouch(wk->param);
-    PMSIParam_GetResult(wk->param, wk->words, &wk->sentence);
-    if (wk->inputMode == PMSI_MODE_SENTENCE) {
+    wk->inputMode = EasyChatInputParam_GetMode(param);
+    wk->keyMode = EasyChatInputParam_IsUsingTouch(wk->param);
+    EasyChatInputParam_GetResult(wk->param, wk->words, &wk->sentence);
+    if (wk->inputMode == EASY_CHAT_INPUT_MODE_SENTENCE) {
         EasyChatInput_SetupSentenceWork(&wk->sentenceWork, &wk->sentence);
     }
-    wk->tcbMem = GFL_HeapAllocate(HEAPID_PMS_INPUT_SYS, GFL_TCBMgrCalcAllocSize(5), FALSE, "pms_input.c", 595);
-    wk->tcbMgr = GFL_TCBMgrCreate(5, wk->tcbMem);
-    wk->dwk = EasyChatInputData_Create(HEAPID_PMS_INPUT_SYS, wk->param);
+    wk->tcbMem = GFL_HeapAllocate(HEAPID_EASY_CHAT_INPUT_SYSTEM, GFL_TCBManagerCalculationAllocSize(5), FALSE,
+                                  "pms_input.c", 595);
+    wk->tcbMgr = GFL_TCBManagerCreate(5, wk->tcbMem);
+    wk->dwk = EasyChatInputData_Create(HEAPID_EASY_CHAT_INPUT_SYSTEM, wk->param);
     wk->vwk = EasyChatInputView_Create(wk, wk->dwk);
-    wk->bmn = GFL_BMN_Create(sEasyChatInputModeButtonRects, EasyChatInput_ButtonCallback, wk, HEAPID_PMS_INPUT_SYS);
+    wk->bmn =
+        GFL_BMN_Create(sEasyChatInputModeButtonRects, EasyChatInput_ButtonCallback, wk, HEAPID_EASY_CHAT_INPUT_SYSTEM);
     wk->categoryMode = EASY_CHAT_INPUT_CATEGORY_MODE_GROUP;
     wk->subProc = NULL;
-    wk->subSeq = 0;
+    wk->subSequence = 0;
     wk->editPosition = 0;
     wk->buttonPosition = BUTTON_POSITION_DECIDE;
     wk->modeButton = EASY_CHAT_INPUT_MODE_BUTTON_RELEASED;
-    wk->search = EasyChatInputSearch_Create(wk, wk->dwk, HEAPID_PMS_INPUT_SYS);
+    wk->search = EasyChatInputSearch_Create(wk, wk->dwk, HEAPID_EASY_CHAT_INPUT_SYSTEM);
     EasyChatInput_SetSubProc(wk, EasyChatInput_SubProcFadeIn);
     return wk;
 }
 
 static void EasyChatInput_SetupSentenceWork(EasyChatInputSentenceWork *swk, const PMSData *sentence) {
-    swk->type = PMSData_GetType(sentence);
-    swk->count = PMSData_GetSentenceCount(swk->type);
-    swk->id = PMSData_GetID(sentence);
+    swk->type = EasyChatData_GetType(sentence);
+    swk->count = EasyChatData_GetSentenceCount(swk->type);
+    swk->id = EasyChatData_GetID(sentence);
 }
 
 static void EasyChatInput_SentenceIncrement(EasyChatInputSentenceWork *swk, PMSData *sentence) {
@@ -334,9 +336,9 @@ static void EasyChatInput_SentenceIncrement(EasyChatInputSentenceWork *swk, PMSD
         if (swk->type >= SENTENCE_TYPE_COUNT) {
             swk->type = 0;
         }
-        swk->count = PMSData_GetSentenceCount(swk->type);
+        swk->count = EasyChatData_GetSentenceCount(swk->type);
     }
-    PMSData_SetSentence(sentence, swk->type, swk->id);
+    EasyChatData_SetSentence(sentence, swk->type, swk->id);
 }
 
 static void EasyChatInput_SentenceDecrement(EasyChatInputSentenceWork *swk, PMSData *sentence) {
@@ -346,24 +348,24 @@ static void EasyChatInput_SentenceDecrement(EasyChatInputSentenceWork *swk, PMSD
         if (swk->type < 0) {
             swk->type = SENTENCE_TYPE_COUNT - 1;
         }
-        swk->count = PMSData_GetSentenceCount(swk->type);
+        swk->count = EasyChatData_GetSentenceCount(swk->type);
         swk->id = swk->count - 1;
     }
-    PMSData_SetSentence(sentence, swk->type, swk->id);
+    EasyChatData_SetSentence(sentence, swk->type, swk->id);
 }
 
 static void EasyChatInput_SentenceSetDirect(EasyChatInputSentenceWork *swk, PMSData *sentence, int type) {
     swk->id = 0;
     swk->type = type;
-    swk->count = PMSData_GetSentenceCount(swk->type);
-    PMSData_SetSentence(sentence, swk->type, swk->id);
+    swk->count = EasyChatData_GetSentenceCount(swk->type);
+    EasyChatData_SetSentence(sentence, swk->type, swk->id);
 }
 
 static void EasyChatInput_DestructWork(PMSInputWork *wk, GameProc *proc) {
-    PMSIParam_SetUsingTouch(wk->param, wk->keyMode);
+    EasyChatInputParam_SetUsingTouch(wk->param, wk->keyMode);
     GFL_BMN_Delete(wk->bmn);
     EasyChatInputView_Delete(wk->vwk);
-    GFL_TCBMgrDelete(wk->tcbMgr);
+    GFL_TCBManagerDelete(wk->tcbMgr);
     GFL_HeapFree(wk->tcbMem);
     EasyChatInputData_Delete(wk->dwk);
     EasyChatInputSearch_Delete(wk->search);
@@ -372,7 +374,7 @@ static void EasyChatInput_DestructWork(PMSInputWork *wk, GameProc *proc) {
 
 static void EasyChatInput_ChangeMainProc(PMSInputWork *wk, EasyChatInputMainProc proc) {
     wk->mainProc = proc;
-    wk->mainSeq = 0;
+    wk->mainSequence = 0;
     if (proc == EasyChatInput_MainProcEditArea) {
         EasyChatInputView_ChangeKTEditArea(wk->vwk, wk, wk->dwk);
         wk->ktChangeFunction = EasyChatInput_EditAreaKTChange;
@@ -415,7 +417,7 @@ static BOOL EasyChatInput_KeyStatusChange(PMSInputWork *wk, u32 *seq) {
 }
 
 static void EasyChatInput_StartWordWindow(PMSInputWork *wk) {
-    GFL_SndSEPlay(SEQ_SE_DECIDE1);
+    GFL_SoundSEPlay(SEQ_SE_DECIDE1);
     EasyChatInput_SetupWordWindow(&wk->wordWindow, wk);
     wk->nextProc = EasyChatInput_MainProcWordWindow;
     EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_CATEGORY_TO_WORDWIN);
@@ -460,20 +462,20 @@ static BOOL EasyChatInput_WordKey(PMSInputWork *wk, u32 *seq) {
             break;
         }
         if (wk->keyTrg & PAD_KEY_UP) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             wk->buttonPosition = BUTTON_POSITION_CANCEL;
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_EDITAREA_TO_BUTTON);
             *seq = EASY_CHAT_INPUT_WORD_STEP_BUTTON;
         } else if (wk->keyTrg & (PAD_KEY_DOWN | PAD_BUTTON_START)) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             wk->buttonPosition = BUTTON_POSITION_DECIDE;
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_EDITAREA_TO_BUTTON);
             *seq = EASY_CHAT_INPUT_WORD_STEP_BUTTON;
         } else if (wk->keyTrg & PAD_BUTTON_B) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             EasyChatInput_SetSubProc(wk, EasyChatInput_SubProcCommandCancel);
         } else if (wk->keyTrg & PAD_BUTTON_A) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             EasyChatInput_ResetCategoryPosition(wk);
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_EDITAREA_TO_CATEGORY);
             *seq = EASY_CHAT_INPUT_WORD_STEP_WAIT_CATEGORY;
@@ -484,7 +486,7 @@ static BOOL EasyChatInput_WordKey(PMSInputWork *wk, u32 *seq) {
             break;
         }
         if (wk->keyTrg & PAD_KEY_UP) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             if (wk->buttonPosition != BUTTON_POSITION_DECIDE) {
                 wk->buttonPosition ^= 1;
                 EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_BUTTON_CURSOR);
@@ -493,7 +495,7 @@ static BOOL EasyChatInput_WordKey(PMSInputWork *wk, u32 *seq) {
                 *seq = EASY_CHAT_INPUT_WORD_STEP_EDIT;
             }
         } else if (wk->keyTrg & PAD_KEY_DOWN) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             if (wk->buttonPosition != BUTTON_POSITION_DECIDE) {
                 EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_BUTTON_TO_EDITAREA_SELECT);
                 *seq = EASY_CHAT_INPUT_WORD_STEP_EDIT;
@@ -502,23 +504,23 @@ static BOOL EasyChatInput_WordKey(PMSInputWork *wk, u32 *seq) {
                 EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_BUTTON_CURSOR);
             }
         } else if (wk->keyTrg & PAD_BUTTON_START) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             wk->buttonPosition = BUTTON_POSITION_DECIDE;
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_BUTTON_CURSOR);
         } else if (wk->keyTrg & PAD_BUTTON_A) {
             if (wk->buttonPosition == BUTTON_POSITION_DECIDE) {
                 if (EasyChatInput_CheckInputComplete(wk)) {
-                    GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                    GFL_SoundSEPlay(SEQ_SE_DECIDE1);
                 } else {
-                    GFL_SndSEPlay(SEQ_SE_BEEP);
+                    GFL_SoundSEPlay(SEQ_SE_BEEP);
                 }
                 *seq = EASY_CHAT_INPUT_WORD_STEP_START_OK;
             } else {
-                GFL_SndSEPlay(SEQ_SE_CANCEL1);
+                GFL_SoundSEPlay(SEQ_SE_CANCEL1);
                 *seq = EASY_CHAT_INPUT_WORD_STEP_START_CANCEL;
             }
         } else if (wk->keyTrg & PAD_BUTTON_B) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             *seq = EASY_CHAT_INPUT_WORD_STEP_START_CANCEL;
         }
         break;
@@ -606,7 +608,7 @@ static s32 EasyChatInput_SentenceTouchArea(PMSInputWork *wk) {
     }
     hit = GFL_HIDGetTouchPressedRect(sEasyChatInputSentenceRects);
     if (hit != -1) {
-        if (PMSIParam_HasStartSentence(wk->param)) {
+        if (EasyChatInputParam_HasStartSentence(wk->param)) {
             if (hit == EASY_CHAT_INPUT_SENTENCE_HIT_PREVIOUS_LOWER || hit == EASY_CHAT_INPUT_SENTENCE_HIT_NEXT_LOWER ||
                 hit == EASY_CHAT_INPUT_SENTENCE_HIT_PREVIOUS_UPPER || hit == EASY_CHAT_INPUT_SENTENCE_HIT_NEXT_UPPER) {
                 hit = -1;
@@ -630,7 +632,7 @@ static s32 EasyChatInput_SentenceTouchType(PMSInputWork *wk) {
     u32 x, y;
     s32 type;
 
-    if (PMSIParam_HasStartSentence(wk->param)) {
+    if (EasyChatInputParam_HasStartSentence(wk->param)) {
         return -1;
     }
     if (!GFL_HIDGetTouchPressedPoint(&x, &y)) {
@@ -648,7 +650,7 @@ static BOOL EasyChatInput_WordTouch(PMSInputWork *wk, u32 *seq) {
     switch (*seq) {
     case EASY_CHAT_INPUT_WORD_STEP_EDIT:
     case EASY_CHAT_INPUT_WORD_STEP_BUTTON:
-        if (wk->inputMode == PMSI_MODE_WORD) {
+        if (wk->inputMode == EASY_CHAT_INPUT_MODE_WORD) {
             hit = EasyChatInput_WordTouchSingle(wk);
         } else {
             hit = EasyChatInput_WordTouchDouble(wk);
@@ -656,19 +658,19 @@ static BOOL EasyChatInput_WordTouch(PMSInputWork *wk, u32 *seq) {
         switch (hit) {
         case EASY_CHAT_INPUT_WORD_HIT_OK:
             if (EasyChatInput_CheckInputComplete(wk)) {
-                GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             } else {
-                GFL_SndSEPlay(SEQ_SE_BEEP);
+                GFL_SoundSEPlay(SEQ_SE_BEEP);
             }
             *seq = EASY_CHAT_INPUT_WORD_STEP_START_OK;
             break;
         case EASY_CHAT_INPUT_WORD_HIT_CANCEL:
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             *seq = EASY_CHAT_INPUT_WORD_STEP_START_CANCEL;
             break;
         case EASY_CHAT_INPUT_WORD_HIT_FIRST_WORD:
         case EASY_CHAT_INPUT_WORD_HIT_SECOND_WORD:
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             EasyChatInput_ResetCategoryPosition(wk);
             wk->editPosition = hit - EASY_CHAT_INPUT_WORD_HIT_FIRST_WORD;
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_EDITAREA_TO_CATEGORY);
@@ -699,7 +701,7 @@ static BOOL EasyChatInput_WordTouch(PMSInputWork *wk, u32 *seq) {
 static BOOL EasyChatInput_MainProcWord(PMSInputWork *wk, u32 *seq) {
     if (*seq <= EASY_CHAT_INPUT_WORD_STEP_BUTTON && EasyChatInput_KeyStatusChange(wk, seq) &&
         wk->keyMode == KEY_MODE_KEY) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return FALSE;
     }
     if (wk->keyMode == KEY_MODE_KEY) {
@@ -715,32 +717,32 @@ static BOOL EasyChatInput_DoubleWordKey(PMSInputWork *wk, u32 *seq) {
             break;
         }
         if (wk->keyTrg & PAD_KEY_UP) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             wk->buttonPosition = BUTTON_POSITION_CANCEL;
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_EDITAREA_TO_BUTTON);
             *seq = EASY_CHAT_INPUT_WORD_STEP_BUTTON;
         } else if (wk->keyTrg & (PAD_KEY_DOWN | PAD_BUTTON_START)) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             wk->buttonPosition = BUTTON_POSITION_DECIDE;
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_EDITAREA_TO_BUTTON);
             *seq = EASY_CHAT_INPUT_WORD_STEP_BUTTON;
         } else if (wk->keyTrg & PAD_KEY_LEFT) {
             if (wk->editPosition != 0) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
                 wk->editPosition = 0;
                 EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_EDITAREA_CURSOR);
             }
         } else if (wk->keyTrg & PAD_KEY_RIGHT) {
             if (wk->editPosition == 0) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
                 wk->editPosition = 1;
                 EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_EDITAREA_CURSOR);
             }
         } else if (wk->keyTrg & PAD_BUTTON_B) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             EasyChatInput_SetSubProc(wk, EasyChatInput_SubProcCommandCancel);
         } else if (wk->keyTrg & PAD_BUTTON_A) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             EasyChatInput_ResetCategoryPosition(wk);
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_EDITAREA_TO_CATEGORY);
             *seq = EASY_CHAT_INPUT_WORD_STEP_WAIT_CATEGORY;
@@ -751,7 +753,7 @@ static BOOL EasyChatInput_DoubleWordKey(PMSInputWork *wk, u32 *seq) {
             break;
         }
         if (wk->keyTrg & PAD_KEY_UP) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             if (wk->buttonPosition != BUTTON_POSITION_DECIDE) {
                 wk->buttonPosition ^= 1;
                 EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_BUTTON_CURSOR);
@@ -760,7 +762,7 @@ static BOOL EasyChatInput_DoubleWordKey(PMSInputWork *wk, u32 *seq) {
                 *seq = EASY_CHAT_INPUT_WORD_STEP_EDIT;
             }
         } else if (wk->keyTrg & PAD_KEY_DOWN) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             if (wk->buttonPosition != BUTTON_POSITION_DECIDE) {
                 EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_BUTTON_TO_EDITAREA_SELECT);
                 *seq = EASY_CHAT_INPUT_WORD_STEP_EDIT;
@@ -769,23 +771,23 @@ static BOOL EasyChatInput_DoubleWordKey(PMSInputWork *wk, u32 *seq) {
                 EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_BUTTON_CURSOR);
             }
         } else if (wk->keyTrg & PAD_BUTTON_START) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             wk->buttonPosition = BUTTON_POSITION_DECIDE;
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_BUTTON_CURSOR);
         } else if (wk->keyTrg & PAD_BUTTON_A) {
             if (wk->buttonPosition == BUTTON_POSITION_DECIDE) {
                 if (EasyChatInput_CheckInputComplete(wk)) {
-                    GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                    GFL_SoundSEPlay(SEQ_SE_DECIDE1);
                 } else {
-                    GFL_SndSEPlay(SEQ_SE_BEEP);
+                    GFL_SoundSEPlay(SEQ_SE_BEEP);
                 }
                 *seq = EASY_CHAT_INPUT_WORD_STEP_START_OK;
             } else {
-                GFL_SndSEPlay(SEQ_SE_CANCEL1);
+                GFL_SoundSEPlay(SEQ_SE_CANCEL1);
                 *seq = EASY_CHAT_INPUT_WORD_STEP_START_CANCEL;
             }
         } else if (wk->keyTrg & PAD_BUTTON_B) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             *seq = EASY_CHAT_INPUT_WORD_STEP_START_CANCEL;
         }
         break;
@@ -817,7 +819,7 @@ static BOOL EasyChatInput_DoubleWordKey(PMSInputWork *wk, u32 *seq) {
 static BOOL EasyChatInput_MainProcDoubleWord(PMSInputWork *wk, u32 *seq) {
     if (*seq <= EASY_CHAT_INPUT_WORD_STEP_BUTTON && EasyChatInput_KeyStatusChange(wk, seq) &&
         wk->keyMode == KEY_MODE_KEY) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return FALSE;
     }
     if (wk->keyMode == KEY_MODE_KEY) {
@@ -845,7 +847,7 @@ static BOOL EasyChatInput_SentenceKey(PMSInputWork *wk, u32 *seq) {
         *seq = EASY_CHAT_INPUT_SENTENCE_STEP_EDIT;
         // fallthrough
     case EASY_CHAT_INPUT_SENTENCE_STEP_EDIT:
-        if (PMSIParam_HasStartSentence(wk->param)) {
+        if (EasyChatInputParam_HasStartSentence(wk->param)) {
             if (wk->keyRepeat & PAD_KEY_LEFT) {
                 break;
             }
@@ -854,7 +856,7 @@ static BOOL EasyChatInput_SentenceKey(PMSInputWork *wk, u32 *seq) {
             }
         }
         if (wk->keyTrg & PAD_KEY_UP) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             if (wk->editPosition == 0) {
                 wk->buttonPosition = BUTTON_POSITION_CANCEL;
                 EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_EDITAREA_TO_BUTTON);
@@ -864,7 +866,7 @@ static BOOL EasyChatInput_SentenceKey(PMSInputWork *wk, u32 *seq) {
                 EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_EDITAREA_CURSOR);
             }
         } else if (wk->keyTrg & PAD_KEY_DOWN) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             if (wk->sentenceEditPositionMax > 1 && wk->editPosition < wk->sentenceEditPositionMax - 1) {
                 wk->editPosition++;
                 EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_EDITAREA_CURSOR);
@@ -875,29 +877,29 @@ static BOOL EasyChatInput_SentenceKey(PMSInputWork *wk, u32 *seq) {
             }
         } else if ((wk->keyTrg & PAD_BUTTON_START) ||
                    ((wk->keyTrg & PAD_BUTTON_A) && wk->sentenceEditPositionMax == 0)) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             wk->buttonPosition = BUTTON_POSITION_DECIDE;
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_EDITAREA_TO_BUTTON);
             *seq = EASY_CHAT_INPUT_SENTENCE_STEP_BUTTON;
         } else if (wk->keyRepeat & PAD_KEY_LEFT) {
-            GFL_SndSEPlay(SEQ_SE_SYS_37);
+            GFL_SoundSEPlay(SEQ_SE_SYS_37);
             wk->editPosition = 0;
             EasyChatInput_SentenceDecrement(&wk->sentenceWork, &wk->sentence);
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_UPDATE_EDITAREA);
             EasyChatInputView_SetSentenceArrow(wk->vwk, EASY_CHAT_INPUT_VIEW_SENTENCE_ARROW_PREVIOUS);
             *seq = EASY_CHAT_INPUT_SENTENCE_STEP_WAIT_UPDATE;
         } else if (wk->keyRepeat & PAD_KEY_RIGHT) {
-            GFL_SndSEPlay(SEQ_SE_SYS_37);
+            GFL_SoundSEPlay(SEQ_SE_SYS_37);
             wk->editPosition = 0;
             EasyChatInput_SentenceIncrement(&wk->sentenceWork, &wk->sentence);
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_UPDATE_EDITAREA);
             EasyChatInputView_SetSentenceArrow(wk->vwk, EASY_CHAT_INPUT_VIEW_SENTENCE_ARROW_NEXT);
             *seq = EASY_CHAT_INPUT_SENTENCE_STEP_WAIT_UPDATE;
         } else if (wk->keyTrg & PAD_BUTTON_B) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             EasyChatInput_SetSubProc(wk, EasyChatInput_SubProcCommandCancel);
         } else if (wk->keyTrg & PAD_BUTTON_A) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             EasyChatInput_ResetCategoryPosition(wk);
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_EDITAREA_TO_CATEGORY);
             *seq = EASY_CHAT_INPUT_SENTENCE_STEP_WAIT_CATEGORY;
@@ -913,7 +915,7 @@ static BOOL EasyChatInput_SentenceKey(PMSInputWork *wk, u32 *seq) {
             break;
         }
         if (wk->keyTrg & PAD_KEY_UP) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             if (wk->buttonPosition != BUTTON_POSITION_DECIDE) {
                 wk->buttonPosition ^= 1;
                 EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_BUTTON_CURSOR);
@@ -923,7 +925,7 @@ static BOOL EasyChatInput_SentenceKey(PMSInputWork *wk, u32 *seq) {
                 *seq = EASY_CHAT_INPUT_SENTENCE_STEP_INIT;
             }
         } else if (wk->keyTrg & PAD_KEY_DOWN) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             if (wk->buttonPosition != BUTTON_POSITION_DECIDE) {
                 wk->editPosition = 0;
                 EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_BUTTON_TO_EDITAREA_SELECT);
@@ -933,23 +935,23 @@ static BOOL EasyChatInput_SentenceKey(PMSInputWork *wk, u32 *seq) {
                 EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_BUTTON_CURSOR);
             }
         } else if (wk->keyTrg & PAD_BUTTON_START) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             wk->buttonPosition = BUTTON_POSITION_DECIDE;
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_BUTTON_CURSOR);
         } else if (wk->keyTrg & PAD_BUTTON_A) {
             if (wk->buttonPosition == BUTTON_POSITION_DECIDE) {
                 if (EasyChatInput_CheckInputComplete(wk)) {
-                    GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                    GFL_SoundSEPlay(SEQ_SE_DECIDE1);
                 } else {
-                    GFL_SndSEPlay(SEQ_SE_BEEP);
+                    GFL_SoundSEPlay(SEQ_SE_BEEP);
                 }
                 *seq = EASY_CHAT_INPUT_SENTENCE_STEP_START_OK;
             } else {
-                GFL_SndSEPlay(SEQ_SE_CANCEL1);
+                GFL_SoundSEPlay(SEQ_SE_CANCEL1);
                 *seq = EASY_CHAT_INPUT_SENTENCE_STEP_START_CANCEL;
             }
         } else if (wk->keyTrg & PAD_BUTTON_B) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             *seq = EASY_CHAT_INPUT_SENTENCE_STEP_START_CANCEL;
         }
         break;
@@ -993,7 +995,7 @@ static BOOL EasyChatInput_SentenceTouch(PMSInputWork *wk, u32 *seq) {
             wk->editPosition = 0;
             EasyChatInput_SentenceSetDirect(&wk->sentenceWork, &wk->sentence, hit);
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_UPDATE_EDITAREA);
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             *seq = EASY_CHAT_INPUT_SENTENCE_STEP_WAIT_UPDATE;
             break;
         }
@@ -1001,23 +1003,23 @@ static BOOL EasyChatInput_SentenceTouch(PMSInputWork *wk, u32 *seq) {
         switch (hit) {
         case EASY_CHAT_INPUT_SENTENCE_HIT_OK:
             if (EasyChatInput_CheckInputComplete(wk)) {
-                GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             } else {
-                GFL_SndSEPlay(SEQ_SE_BEEP);
+                GFL_SoundSEPlay(SEQ_SE_BEEP);
             }
             wk->buttonPosition = BUTTON_POSITION_DECIDE;
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_BUTTON_TO_EDITAREA);
             *seq = hit + EASY_CHAT_INPUT_SENTENCE_STEP_START_OK;
             break;
         case EASY_CHAT_INPUT_SENTENCE_HIT_CANCEL:
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             wk->buttonPosition = BUTTON_POSITION_CANCEL;
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_BUTTON_TO_EDITAREA);
             *seq = hit + EASY_CHAT_INPUT_SENTENCE_STEP_START_OK;
             break;
         case EASY_CHAT_INPUT_SENTENCE_HIT_PREVIOUS_LOWER:
         case EASY_CHAT_INPUT_SENTENCE_HIT_PREVIOUS_UPPER:
-            GFL_SndSEPlay(SEQ_SE_SYS_37);
+            GFL_SoundSEPlay(SEQ_SE_SYS_37);
             wk->editPosition = 0;
             EasyChatInput_SentenceDecrement(&wk->sentenceWork, &wk->sentence);
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_UPDATE_EDITAREA);
@@ -1026,7 +1028,7 @@ static BOOL EasyChatInput_SentenceTouch(PMSInputWork *wk, u32 *seq) {
             break;
         case EASY_CHAT_INPUT_SENTENCE_HIT_NEXT_LOWER:
         case EASY_CHAT_INPUT_SENTENCE_HIT_NEXT_UPPER:
-            GFL_SndSEPlay(SEQ_SE_SYS_37);
+            GFL_SoundSEPlay(SEQ_SE_SYS_37);
             wk->editPosition = 0;
             EasyChatInput_SentenceIncrement(&wk->sentenceWork, &wk->sentence);
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_UPDATE_EDITAREA);
@@ -1035,7 +1037,7 @@ static BOOL EasyChatInput_SentenceTouch(PMSInputWork *wk, u32 *seq) {
             break;
         case EASY_CHAT_INPUT_SENTENCE_HIT_FIRST_WORD:
         case EASY_CHAT_INPUT_SENTENCE_HIT_SECOND_WORD:
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             EasyChatInput_ResetCategoryPosition(wk);
             wk->editPosition = hit - EASY_CHAT_INPUT_SENTENCE_HIT_FIRST_WORD;
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_EDITAREA_TO_CATEGORY);
@@ -1076,7 +1078,7 @@ static BOOL EasyChatInput_SentenceTouch(PMSInputWork *wk, u32 *seq) {
 static BOOL EasyChatInput_MainProcSentence(PMSInputWork *wk, u32 *seq) {
     if (*seq <= EASY_CHAT_INPUT_SENTENCE_STEP_BUTTON && EasyChatInput_KeyStatusChange(wk, seq) &&
         wk->keyMode == KEY_MODE_KEY) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return FALSE;
     }
     if (wk->keyMode == KEY_MODE_KEY) {
@@ -1101,7 +1103,7 @@ static BOOL EasyChatInput_MainProcCommandButton(PMSInputWork *wk, u32 *seq) {
             break;
         }
         if (wk->keyTrg & PAD_KEY_UP) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             if (wk->buttonPosition != BUTTON_POSITION_DECIDE) {
                 wk->buttonPosition ^= 1;
                 EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_BUTTON_CURSOR);
@@ -1110,7 +1112,7 @@ static BOOL EasyChatInput_MainProcCommandButton(PMSInputWork *wk, u32 *seq) {
                 *seq = EASY_CHAT_INPUT_COMMAND_STEP_INPUT;
             }
         } else if (wk->keyTrg & PAD_KEY_DOWN) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             if (wk->buttonPosition != BUTTON_POSITION_DECIDE) {
                 EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_BUTTON_TO_EDITAREA_SELECT);
                 *seq = EASY_CHAT_INPUT_COMMAND_STEP_INPUT;
@@ -1119,18 +1121,18 @@ static BOOL EasyChatInput_MainProcCommandButton(PMSInputWork *wk, u32 *seq) {
                 EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_BUTTON_CURSOR);
             }
         } else if (wk->keyTrg & PAD_BUTTON_START) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             wk->buttonPosition = BUTTON_POSITION_DECIDE;
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_BUTTON_CURSOR);
         } else if (wk->keyTrg & PAD_BUTTON_A) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             if (wk->buttonPosition == BUTTON_POSITION_DECIDE) {
                 *seq = EASY_CHAT_INPUT_COMMAND_STEP_START_OK;
             } else {
                 *seq = EASY_CHAT_INPUT_COMMAND_STEP_START_CANCEL;
             }
         } else if (wk->keyTrg & PAD_BUTTON_B) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             *seq = EASY_CHAT_INPUT_COMMAND_STEP_START_CANCEL;
         }
         break;
@@ -1210,13 +1212,13 @@ static void EasyChatInput_CategoryKey(PMSInputWork *wk, u32 *seq) {
             EasyChatInput_StartWordWindow(wk);
             *seq = EASY_CHAT_INPUT_CATEGORY_STEP_WAIT_TRANSITION;
         } else {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_CATEGORY_CURSOR);
         }
         return;
     }
     if (wk->modeButton == EASY_CHAT_INPUT_MODE_BUTTON_HELD || (wk->keyTrg & PAD_BUTTON_SELECT)) {
-        GFL_SndSEPlay(SEQ_SE_SELECT4);
+        GFL_SoundSEPlay(SEQ_SE_SELECT4);
         wk->categoryMode ^= 1;
         EasyChatInput_ResetCategoryPosition(wk);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_CHANGE_CATEGORY_MODE_ENABLE);
@@ -1231,7 +1233,7 @@ static void EasyChatInput_CategoryKey(PMSInputWork *wk, u32 *seq) {
                 wk->categoryPosition = CATEGORY_POSITION_ERASE;
                 EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_CATEGORY_CURSOR);
             }
-            GFL_SndSEPlay(SEQ_SE_CANCEL3);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL3);
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_FLASH_SEARCH_ERASE);
             EasyChatInputSearch_Search(wk->search);
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_CHANGE_CATEGORY_MODE);
@@ -1242,7 +1244,7 @@ static void EasyChatInput_CategoryKey(PMSInputWork *wk, u32 *seq) {
             wk->categoryPosition = CATEGORY_POSITION_BACK;
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_CATEGORY_CURSOR);
         }
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_CATEGORY_TO_EDITAREA);
         wk->nextProc = EasyChatInput_MainProcEditArea;
         *seq = EASY_CHAT_INPUT_CATEGORY_STEP_WAIT_TRANSITION;
@@ -1254,21 +1256,21 @@ static void EasyChatInput_CategoryKey(PMSInputWork *wk, u32 *seq) {
                 EasyChatInput_StartWordWindow(wk);
                 *seq = EASY_CHAT_INPUT_CATEGORY_STEP_WAIT_TRANSITION;
             } else {
-                GFL_SndSEPlay(SEQ_SE_BEEP);
+                GFL_SoundSEPlay(SEQ_SE_BEEP);
             }
         } else if (wk->categoryPosition == CATEGORY_POSITION_ERASE) {
             if (wk->categoryMode == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL && EasyChatInputSearch_DelChar(wk->search)) {
                 wk->categoryPositionSaved = wk->categoryPosition;
                 *seq = EASY_CHAT_INPUT_CATEGORY_STEP_WAIT_ERASE_FLASH;
-                GFL_SndSEPlay(SEQ_SE_CANCEL3);
+                GFL_SoundSEPlay(SEQ_SE_CANCEL3);
                 EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_FLASH_SEARCH_ERASE);
                 EasyChatInputSearch_Search(wk->search);
                 EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_CHANGE_CATEGORY_MODE);
             } else {
-                GFL_SndSEPlay(SEQ_SE_BEEP);
+                GFL_SoundSEPlay(SEQ_SE_BEEP);
             }
         } else if (wk->categoryPosition == CATEGORY_POSITION_BACK) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_CATEGORY_TO_EDITAREA);
             wk->nextProc = EasyChatInput_MainProcEditArea;
             *seq = EASY_CHAT_INPUT_CATEGORY_STEP_WAIT_TRANSITION;
@@ -1278,11 +1280,11 @@ static void EasyChatInput_CategoryKey(PMSInputWork *wk, u32 *seq) {
                 EasyChatInput_StartWordWindow(wk);
                 *seq = EASY_CHAT_INPUT_CATEGORY_STEP_WAIT_TRANSITION;
             } else {
-                GFL_SndSEPlay(SEQ_SE_BEEP);
+                GFL_SoundSEPlay(SEQ_SE_BEEP);
             }
         } else {
             EasyChatInputSearch_AddChar(wk->search, wk->categoryPosition);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             EasyChatInputSearch_Search(wk->search);
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_CHANGE_CATEGORY_MODE);
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_CATEGORY);
@@ -1290,7 +1292,7 @@ static void EasyChatInput_CategoryKey(PMSInputWork *wk, u32 *seq) {
         return;
     }
     if (EasyChatInput_CategoryMoveCursor(wk)) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_CATEGORY_CURSOR);
     }
 }
@@ -1405,13 +1407,13 @@ static void EasyChatInput_CategoryTouch(PMSInputWork *wk, u32 *seq) {
 
     switch (EasyChatInput_CategoryTouchButtons(wk)) {
     case EASY_CHAT_INPUT_CATEGORY_BUTTON_BACK:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_CATEGORY_TO_EDITAREA);
         wk->nextProc = EasyChatInput_MainProcEditArea;
         *seq = EASY_CHAT_INPUT_CATEGORY_STEP_WAIT_TRANSITION;
         return;
     case EASY_CHAT_INPUT_CATEGORY_BUTTON_MODE:
-        GFL_SndSEPlay(SEQ_SE_SELECT4);
+        GFL_SoundSEPlay(SEQ_SE_SELECT4);
         wk->categoryMode ^= 1;
         EasyChatInput_ResetCategoryPosition(wk);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_CHANGE_CATEGORY_MODE_ENABLE);
@@ -1426,7 +1428,7 @@ static void EasyChatInput_CategoryTouch(PMSInputWork *wk, u32 *seq) {
         wk->categoryPosition = pos;
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_CATEGORY);
         if (pos >= GROUP_COUNT || EasyChatInputData_GetCategoryWordCount(wk->dwk, wk->categoryPosition) == 0) {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
             return;
         }
         EasyChatInput_StartWordWindow(wk);
@@ -1439,7 +1441,7 @@ static void EasyChatInput_CategoryTouch(PMSInputWork *wk, u32 *seq) {
         EasyChatInputSearch_AddChar(wk->search, wk->categoryPosition);
         EasyChatInputSearch_Search(wk->search);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_CHANGE_CATEGORY_MODE);
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_CATEGORY);
         return;
     }
@@ -1452,7 +1454,7 @@ static void EasyChatInput_CategoryTouch(PMSInputWork *wk, u32 *seq) {
             EasyChatInput_StartWordWindow(wk);
             *seq = EASY_CHAT_INPUT_CATEGORY_STEP_WAIT_TRANSITION;
         } else {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         }
         break;
     case EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_ERASE:
@@ -1460,17 +1462,17 @@ static void EasyChatInput_CategoryTouch(PMSInputWork *wk, u32 *seq) {
         if (EasyChatInputSearch_DelChar(wk->search)) {
             wk->categoryPositionSaved = wk->categoryPosition;
             *seq = EASY_CHAT_INPUT_CATEGORY_STEP_WAIT_ERASE_FLASH;
-            GFL_SndSEPlay(SEQ_SE_CANCEL3);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL3);
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_FLASH_SEARCH_ERASE);
             EasyChatInputSearch_Search(wk->search);
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_CHANGE_CATEGORY_MODE);
         } else {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         }
         break;
     case EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_BACK:
         wk->categoryPosition = CATEGORY_POSITION_BACK;
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_CATEGORY_TO_EDITAREA);
         wk->nextProc = EasyChatInput_MainProcEditArea;
         *seq = EASY_CHAT_INPUT_CATEGORY_STEP_WAIT_TRANSITION;
@@ -1482,11 +1484,11 @@ static void EasyChatInput_CategoryInput(PMSInputWork *wk, u32 *seq) {
     if (EasyChatInput_KeyStatusChange(wk, seq)) {
         if (wk->categoryMode == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP) {
             if (wk->keyMode == KEY_MODE_KEY && !(GCTX_HIDGetPressedKeys() & PAD_BUTTON_B)) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
                 return;
             }
         } else if (wk->keyMode == KEY_MODE_KEY) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return;
         }
     }
@@ -1665,7 +1667,7 @@ static void EasyChatInput_SetupWordWindow(EasyChatInputWordWindow *ww, PMSInputW
     ww->wordMax = EasyChatInput_GetCategoryWordMax(wk);
     ww->scrollVector = 0;
     ww->onBack = 0;
-    ww->selected = PMS_WORD_NULL;
+    ww->selected = EASY_CHAT_WORD_NULL;
     if (ww->wordMax > WORDWIN_VISIBLE_WORDS) {
         ww->scrollMax = (ww->wordMax - WORDWIN_VISIBLE_WORDS) / 2 + (ww->wordMax & 1);
     } else {
@@ -1735,23 +1737,23 @@ static BOOL EasyChatInput_MainProcWordWindow(PMSInputWork *wk, u32 *seq) {
 static void EasyChatInput_WordWindowKey(PMSInputWork *wk, u32 *seq) {
     switch (EasyChatInput_WordWindowCheckKey(&wk->wordWindow, wk->keyRepeat)) {
     case WORDWIN_RESULT_CURSOR:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORDWIN_CURSOR);
         return;
     case WORDWIN_RESULT_SCROLL:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_SCROLL_WORDWIN);
         *seq = EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_SCROLL;
         return;
     case WORDWIN_RESULT_SCROLL_CURSOR:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_SCROLL_WORDWIN);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORDWIN_CURSOR);
         *seq = EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_SCROLL_CURSOR;
         return;
     }
     if (wk->keyTrg & PAD_BUTTON_B) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_WORDWIN_TO_CATEGORY);
         wk->nextProc = EasyChatInput_MainProcCategory;
         *seq = EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_NEXT_PROC;
@@ -1759,14 +1761,14 @@ static void EasyChatInput_WordWindowKey(PMSInputWork *wk, u32 *seq) {
     }
     if (wk->keyTrg & PAD_BUTTON_A) {
         if (wk->wordWindow.onBack) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_WORDWIN_TO_CATEGORY);
             wk->nextProc = EasyChatInput_MainProcCategory;
             *seq = EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_NEXT_PROC;
             return;
         }
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
-        wk->wordWindow.selected = PMS_WORD_NULL;
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
+        wk->wordWindow.selected = EASY_CHAT_WORD_NULL;
         EasyChatInput_SetSelectWord(wk);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORDWIN);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_WORDWIN_TO_EDITAREA);
@@ -1795,7 +1797,7 @@ static int EasyChatInput_WordWindowTouchWord(PMSInputWork *wk) {
         switch (EasyChatInputView_GetWordWindowScrollDirection(wk->vwk, x, y)) {
         case EASY_CHAT_INPUT_VIEW_SCROLL_Y_EQUAL:
             wk->scrollBarHeld = TRUE;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return WORDWIN_RESULT_NONE;
         case EASY_CHAT_INPUT_VIEW_SCROLL_Y_ABOVE:
             wk->scrollBarHeld = TRUE;
@@ -1850,7 +1852,7 @@ static BOOL EasyChatInput_WordWindowTouchScrollBar(PMSInputWork *wk) {
 
 static void EasyChatInput_WordWindowTouch(PMSInputWork *wk, u32 *seq) {
     if (EasyChatInput_TouchReturnButton(wk) == 0) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_WORDWIN_TO_CATEGORY);
         wk->nextProc = EasyChatInput_MainProcCategory;
         *seq = EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_NEXT_PROC;
@@ -1872,7 +1874,7 @@ static void EasyChatInput_WordWindowTouch(PMSInputWork *wk, u32 *seq) {
     }
     switch (EasyChatInput_WordWindowTouchWord(wk)) {
     case WORDWIN_RESULT_DECIDE:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         EasyChatInput_SetSelectWord(wk);
         wk->nextProc = EasyChatInput_MainProcEditArea;
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORDWIN);
@@ -1880,16 +1882,16 @@ static void EasyChatInput_WordWindowTouch(PMSInputWork *wk, u32 *seq) {
         *seq = EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_NEXT_PROC;
         break;
     case WORDWIN_RESULT_CURSOR:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORDWIN_CURSOR);
         break;
     case WORDWIN_RESULT_SCROLL:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_REDRAW_WORDWIN);
         *seq = EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_REDRAW;
         break;
     case WORDWIN_RESULT_SCROLL_CURSOR:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_SCROLL_WORDWIN);
         EasyChatInputView_SetCommand(wk->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORDWIN_CURSOR);
         *seq = EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_SCROLL_CURSOR;
@@ -1900,7 +1902,7 @@ static void EasyChatInput_WordWindowTouch(PMSInputWork *wk, u32 *seq) {
 static void EasyChatInput_WordWindowInput(PMSInputWork *wk, u32 *seq) {
     if (EasyChatInput_KeyStatusChange(wk, seq) && wk->keyMode == KEY_MODE_KEY &&
         !(GCTX_HIDGetPressedKeys() & PAD_BUTTON_B)) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return;
     }
     if (wk->keyMode == KEY_MODE_KEY) {
@@ -2059,7 +2061,7 @@ static int EasyChatInput_WordWindowScrollBarMove(PMSInputView *vwk, EasyChatInpu
     ww->top = EasyChatInputView_GetWordWindowScrollBarPosition(vwk, ww->scrollMax);
     ww->scrollVector = 0;
     if (top != ww->top) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
     }
     if (EasyChatInput_WordWindowGetPosition(ww) < ww->wordMax - 2) {
         return WORDWIN_RESULT_SCROLL;
@@ -2072,7 +2074,7 @@ static BOOL EasyChatInput_SetSelectWord(PMSInputWork *wk) {
     u32 pos = wk->wordWindow.selected;
     u16 word;
 
-    if (pos == PMS_WORD_NULL) {
+    if (pos == EASY_CHAT_WORD_NULL) {
         pos = EasyChatInput_WordWindowGetPosition(&wk->wordWindow);
     }
     if (wk->categoryMode == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP) {
@@ -2081,14 +2083,14 @@ static BOOL EasyChatInput_SetSelectWord(PMSInputWork *wk) {
         word = EasyChatInputSearch_GetResultWord(wk->search, pos);
     }
     switch (wk->inputMode) {
-    case PMSI_MODE_WORD:
+    case EASY_CHAT_INPUT_MODE_WORD:
         wk->words[0] = word;
         break;
-    case PMSI_MODE_DOUBLE_WORD:
+    case EASY_CHAT_INPUT_MODE_DOUBLE_WORD:
         wk->words[wk->editPosition] = word;
         break;
-    case PMSI_MODE_SENTENCE:
-        PMSData_SetWord(&wk->sentence, EasyChatInputView_GetSentenceWord(wk->vwk, wk->editPosition), word);
+    case EASY_CHAT_INPUT_MODE_SENTENCE:
+        EasyChatData_SetWord(&wk->sentence, EasyChatInputView_GetSentenceWord(wk->vwk, wk->editPosition), word);
         break;
     }
     return EasyChatInput_CheckInputComplete(wk);
@@ -2116,7 +2118,7 @@ static BOOL EasyChatInput_MainProcQuit(PMSInputWork *wk, u32 *seq) {
 
 static void EasyChatInput_SetSubProc(PMSInputWork *wk, EasyChatInputSubProc proc) {
     wk->subProc = proc;
-    wk->subSeq = 0;
+    wk->subSequence = 0;
 }
 
 static void EasyChatInput_QuitSubProc(PMSInputWork *wk) {
@@ -2171,10 +2173,10 @@ static void EasyChatInput_SubProcCommandOK(PMSInputWork *wk, u32 *seq) {
             *seq = EASY_CHAT_INPUT_OK_STEP_WAIT_COMMANDS;
             break;
         case EASY_CHAT_INPUT_VIEW_BUTTON_FLASH_DONE:
-            if (wk->inputMode == PMSI_MODE_SENTENCE) {
-                PMSData_ClearUnusedWords(&wk->sentence, HEAPID_PMS_INPUT);
+            if (wk->inputMode == EASY_CHAT_INPUT_MODE_SENTENCE) {
+                EasyChatData_ClearUnusedWords(&wk->sentence, HEAPID_EASY_CHAT_INPUT);
             }
-            PMSIParam_SetResult(wk->param, wk->words, &wk->sentence);
+            EasyChatInputParam_SetResult(wk->param, wk->words, &wk->sentence);
             EasyChatInput_ChangeMainProc(wk, EasyChatInput_MainProcQuit);
             *seq = EASY_CHAT_INPUT_OK_STEP_WAIT_COMMANDS;
             break;
@@ -2229,18 +2231,18 @@ static void EasyChatInput_SubProcCommandCancel(PMSInputWork *wk, u32 *seq) {
 
 static BOOL EasyChatInput_CheckInputComplete(PMSInputWork *wk) {
     switch (wk->inputMode) {
-    case PMSI_MODE_WORD:
-        if (wk->words[0] != PMS_WORD_NULL) {
+    case EASY_CHAT_INPUT_MODE_WORD:
+        if (wk->words[0] != EASY_CHAT_WORD_NULL) {
             return TRUE;
         }
         return FALSE;
-    case PMSI_MODE_DOUBLE_WORD:
-        if (wk->words[0] != PMS_WORD_NULL && wk->words[1] != PMS_WORD_NULL) {
+    case EASY_CHAT_INPUT_MODE_DOUBLE_WORD:
+        if (wk->words[0] != EASY_CHAT_WORD_NULL && wk->words[1] != EASY_CHAT_WORD_NULL) {
             return TRUE;
         }
         return FALSE;
-    case PMSI_MODE_SENTENCE:
-        return PMSData_IsComplete(&wk->sentence, HEAPID_PMS_INPUT);
+    case EASY_CHAT_INPUT_MODE_SENTENCE:
+        return EasyChatData_IsComplete(&wk->sentence, HEAPID_EASY_CHAT_INPUT);
     }
     return FALSE;
 }
@@ -2263,18 +2265,18 @@ u32 EasyChatInput_GetCategoryMode(const PMSInputWork *wk) {
 }
 
 u16 EasyChatInput_GetSentenceType(const PMSInputWork *wk) {
-    return PMSData_GetType(&wk->sentence);
+    return EasyChatData_GetType(&wk->sentence);
 }
 
 u16 EasyChatInput_GetEditWord(const PMSInputWork *wk, u32 index) {
-    if (wk->inputMode == PMSI_MODE_SENTENCE) {
-        return PMSData_GetWord(&wk->sentence, index);
+    if (wk->inputMode == EASY_CHAT_INPUT_MODE_SENTENCE) {
+        return EasyChatData_GetWord(&wk->sentence, index);
     }
     return wk->words[index];
 }
 
 StrBuf *EasyChatInput_GetEditSourceString(const PMSInputWork *wk, HeapID heapId) {
-    return PMSData_GetSentenceString(&wk->sentence, heapId);
+    return EasyChatData_GetSentenceString(&wk->sentence, heapId);
 }
 
 u32 EasyChatInput_GetEditAreaCursorPosition(const PMSInputWork *wk) {
@@ -2328,7 +2330,7 @@ BOOL EasyChatInput_GetWordWinScrollMax(const PMSInputWork *wk) {
 }
 
 BOOL EasyChatInput_HasStartSentence(const PMSInputWork *wk) {
-    return PMSIParam_HasStartSentence(wk->param);
+    return EasyChatInputParam_HasStartSentence(wk->param);
 }
 
 TCBManager *EasyChatInput_GetTCBManager(const PMSInputWork *wk) {

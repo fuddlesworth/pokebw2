@@ -30,49 +30,49 @@ typedef struct {
     s16 scaleX;
     s16 scaleY;
     MusicalItemData *data;
-} MusItemDraw;
+} MusicalItemDraw;
 
 struct MusItemDrawSys {
     HeapID heapId;
     BillboardActorScene *billboardActor;
-    MusItemDraw *items;
+    MusicalItemDraw *items;
     // Overlay 210's table of the props
     MusItemData *itemData;
     u16 count;
     GXRgb shadowPalette[16];
 };
 
-MusItemDrawSys *MusItemDraw_InitSystem(BillboardActorScene *billboardActor, u16 count, HeapID heapId);
-void MusItemDraw_TermSystem(MusItemDrawSys *sys);
-void MusItemDraw_UpdateSystem(MusItemDrawSys *sys);
-void MusItemDraw_DrawSystem(MusItemDrawSys *sys);
-BOOL MusItemDraw_CanEquipPos(MusItemDraw *item, s32 pos);
-BOOL MusItemDraw_ItemCanEquipPos(MusItemDrawSys *sys, u16 itemId, s32 pos);
-BOOL MusItemDraw_IsItemOfPos(MusItemDrawSys *sys, u16 itemId, s32 pos);
-BOOL MusItemDraw_UsesLowerDrawDepth(MusItemDraw *item);
-BOOL MusicalItemDraw_UsesMarkerFlip(MusItemDraw *item);
+MusItemDrawSys *MusicalItemDraw_InitSystem(BillboardActorScene *billboardActor, u16 count, HeapID heapId);
+void MusicalItemDraw_TermSystem(MusItemDrawSys *sys);
+void MusicalItemDraw_UpdateSystem(MusItemDrawSys *sys);
+void MusicalItemDraw_DrawSystem(MusItemDrawSys *sys);
+BOOL MusicalItemDraw_CanEquipPosition(MusicalItemDraw *item, s32 pos);
+BOOL MusicalItemDraw_ItemCanEquipPosition(MusItemDrawSys *sys, u16 itemId, s32 pos);
+BOOL MusicalItemDraw_IsItemOfPosition(MusItemDrawSys *sys, u16 itemId, s32 pos);
+BOOL MusicalItemDraw_UsesLowerDrawDepth(MusicalItemDraw *item);
+BOOL MusicalItemDraw_UsesMarkerFlip(MusicalItemDraw *item);
 // The texture of a prop, as a 3D resource
-G3DResource *MusItemDraw_LoadTexResource(u16 itemId);
-void MusItemDraw_FreeTexResource(G3DResource *resource);
-MusItemDraw *MusicalItemDraw_AddItem(MusItemDrawSys *sys, u16 itemId, G3DResource *texResource, const VecFx32 *pos);
+G3DResource *MusicalItemDraw_LoadTexResource(u16 itemId);
+void MusicalItemDraw_FreeTexResource(G3DResource *resource);
+MusicalItemDraw *MusicalItemDraw_AddItem(MusItemDrawSys *sys, u16 itemId, G3DResource *texResource, const VecFx32 *pos);
 // Adds a prop that draws with a material the scene already has
-MusItemDraw *MusItemDraw_AddItemWithMaterial(MusItemDrawSys *sys, u16 itemId, u32 material, const VecFx32 *pos);
-void MusItemDraw_DelItem(MusItemDrawSys *sys, MusItemDraw *item);
-void MusItemDraw_ChangeItem(MusItemDrawSys *sys, MusItemDraw *item, u16 itemId, u16 material);
+MusicalItemDraw *MusicalItemDraw_AddItemWithMaterial(MusItemDrawSys *sys, u16 itemId, u32 material, const VecFx32 *pos);
+void MusicalItemDraw_DelItem(MusItemDrawSys *sys, MusicalItemDraw *item);
+void MusicalItemDraw_ChangeItem(MusItemDrawSys *sys, MusicalItemDraw *item, u16 itemId, u16 material);
 // Gives the prop the shadow's palette
-void MusItemDraw_SetShadowPalette(MusItemDrawSys *sys, MusItemDraw *item, G3DResource *texResource);
+void MusicalItemDraw_SetShadowPalette(MusItemDrawSys *sys, MusicalItemDraw *item, G3DResource *texResource);
 // Puts a shadow prop a little behind and below right of its prop
-void MusItemDraw_CopyShadowPos(MusItemDrawSys *sys, MusItemDraw *item, MusItemDraw *shadow);
-void MusItemDraw_SetVisible(MusItemDrawSys *sys, MusItemDraw *item, BOOL visible);
-void MusItemDraw_SetPosition(MusItemDrawSys *sys, MusItemDraw *item, const VecFx32 *pos);
-void MusItemDraw_GetPosition(MusItemDrawSys *sys, MusItemDraw *item, VecFx32 *pos);
-void MusItemDraw_SetSize(MusItemDrawSys *sys, MusItemDraw *item, s16 scaleX, s16 scaleY);
-void MusItemDraw_GetSize(MusItemDrawSys *sys, MusItemDraw *item, s16 *scaleX, s16 *scaleY);
-void MusItemDraw_SetRotation(MusItemDrawSys *sys, MusItemDraw *item, u16 rotation);
-void MusItemDraw_GetRotation(MusItemDrawSys *sys, MusItemDraw *item, u16 *rotation);
-void MusItemDraw_SetUseOffset(MusItemDrawSys *sys, MusItemDraw *item, BOOL useOffset);
-BOOL MusItemDraw_GetUseOffset(MusItemDrawSys *sys, MusItemDraw *item);
-void MusItemDraw_GetItemOffset(MusItemDraw *item, s32 *offset);
-MusItemData *MusItemDraw_GetItemData(MusItemDrawSys *sys);
+void MusicalItemDraw_CopyShadowPosition(MusItemDrawSys *sys, MusicalItemDraw *item, MusicalItemDraw *shadow);
+void MusicalItemDraw_SetVisible(MusItemDrawSys *sys, MusicalItemDraw *item, BOOL visible);
+void MusicalItemDraw_SetPosition(MusItemDrawSys *sys, MusicalItemDraw *item, const VecFx32 *pos);
+void MusicalItemDraw_GetPosition(MusItemDrawSys *sys, MusicalItemDraw *item, VecFx32 *pos);
+void MusicalItemDraw_SetSize(MusItemDrawSys *sys, MusicalItemDraw *item, s16 scaleX, s16 scaleY);
+void MusicalItemDraw_GetSize(MusItemDrawSys *sys, MusicalItemDraw *item, s16 *scaleX, s16 *scaleY);
+void MusicalItemDraw_SetRotation(MusItemDrawSys *sys, MusicalItemDraw *item, u16 rotation);
+void MusicalItemDraw_GetRotation(MusItemDrawSys *sys, MusicalItemDraw *item, u16 *rotation);
+void MusicalItemDraw_SetUseOffset(MusItemDrawSys *sys, MusicalItemDraw *item, BOOL useOffset);
+BOOL MusicalItemDraw_GetUseOffset(MusItemDrawSys *sys, MusicalItemDraw *item);
+void MusicalItemDraw_GetItemOffset(MusicalItemDraw *item, s32 *offset);
+MusItemData *MusicalItemDraw_GetItemData(MusItemDrawSys *sys);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_ITEM_DRAW_H

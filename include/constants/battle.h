@@ -1,19 +1,19 @@
 #ifndef POKEBW2_CONSTANTS_BATTLE_H
 #define POKEBW2_CONSTANTS_BATTLE_H
 
-// Battle styles, from BtlSetup_GetBattleStyle
+// Battle styles, from BattleSetup_GetBattleStyle
 #define BTL_STYLE_SINGLE 0
 #define BTL_STYLE_DOUBLE 1
 #define BTL_STYLE_TRIPLE 2
 #define BTL_STYLE_ROTATION 3
 
-// Battle types, from BtlSetup_GetBattleType: which of the BtlSetup functions sets each, and how the server ends each
+// Battle types, from BattleSetup_GetBattleType: which of the BtlSetup functions sets each, and how the server ends each
 #define BTL_TYPE_WILD 0
 #define BTL_TYPE_TRAINER 1
 // A trainer battle of a facility, as the Battle Subway's and the Trial House's
 #define BTL_TYPE_FACILITY 2
 #define BTL_TYPE_COMM 3
-// BtlSetup_SetCaptureDemo's
+// BattleSetup_SetCaptureDemo's
 #define BTL_TYPE_CAPTURE_DEMO 4
 
 // Pokéstar Studios modes, from GetStudioMode: no movie, a movie being filmed, whose choices the player makes, and the

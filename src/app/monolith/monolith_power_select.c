@@ -153,7 +153,7 @@ typedef struct {
     u32 tapY;
     BOOL rowsChanged;
     int cursor;
-    int prevCursor;
+    int previousCursor;
     int previousCursor2;
     // The row picked to receive, or MONOLITH_POWER_NONE
     int selected;
@@ -164,7 +164,7 @@ typedef struct {
     int returnSlot;
     u32 unk3D4;
     KeyCursor *keyCursor;
-    AppTaskMenuRes *menuRes;
+    AppTaskMenuRes *menuResource;
     AppTaskMenu *app_menu_work;
 } MonolithPowerWork;
 
@@ -258,11 +258,11 @@ static BOOL MonolithPower_Init(GameProc *proc, u32 *state, void *param, void *wo
         MI_CpuFill8(mpw, 0, sizeof(MonolithPowerWork));
         mpw->scroll = 8 << 8;
         mpw->selected = MONOLITH_POWER_NONE;
-        mpw->prevCursor = MONOLITH_POWER_NONE;
+        mpw->previousCursor = MONOLITH_POWER_NONE;
         mpw->previousCursor2 = MONOLITH_POWER_NONE;
         MonolithTool_InitPanels(screen);
         mpw->messagePowerNames =
-            GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PASS_POWERS, HEAPID_MONOLITH);
+            GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PASS_POWERS, HEAPID_MONOLITH);
         MonolithPower_CreateBGs();
         MonolithPower_LoadGraphics(mpw, screen->work);
         MonolithPower_CreateWindows(mpw, screen->work);
@@ -272,7 +272,7 @@ static BOOL MonolithPower_Init(GameProc *proc, u32 *state, void *param, void *wo
         MonolithPower_CreateReceiveButton(screen, mpw);
         MonolithPower_CreateArrows(screen, mpw);
         MonolithPower_DrawTitle(screen, mpw);
-        mpw->menuRes = MonolithTool_CreateMenuResource(screen->work, MONOLITH_POWER_BG_TEXT, HEAPID_MONOLITH);
+        mpw->menuResource = MonolithTool_CreateMenuResource(screen->work, MONOLITH_POWER_BG_TEXT, HEAPID_MONOLITH);
         screen->state->focusPower = HIGH_LINK_POWER_NONE;
         mpw->vblankTask = GFL_VBlankTCBAdd(MonolithPower_VBlank, mpw, 3);
         MonolithPower_CreateList(screen, mpw, screen->work);
@@ -299,10 +299,10 @@ static BOOL MonolithPower_Init(GameProc *proc, u32 *state, void *param, void *wo
             printing = TRUE;
         }
         if (printing == FALSE) {
-            GFL_BGSysSetBGEnabled(MONOLITH_POWER_BG_TEXT, TRUE);
-            GFL_BGSysSetBGEnabled(MONOLITH_POWER_BG_FRAME, TRUE);
-            GFL_BGSysSetBGEnabled(MONOLITH_POWER_BG_LIST, TRUE);
-            GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+            GFL_BGSystemSetBGEnabled(MONOLITH_POWER_BG_TEXT, TRUE);
+            GFL_BGSystemSetBGEnabled(MONOLITH_POWER_BG_FRAME, TRUE);
+            GFL_BGSystemSetBGEnabled(MONOLITH_POWER_BG_LIST, TRUE);
+            GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
             return TRUE;
         }
         break;
@@ -342,7 +342,7 @@ static BOOL MonolithPower_Main(GameProc *proc, u32 *state, void *param, void *wo
             BOOL visible;
 
             MonolithPower_ClearMessage(mpw);
-            GFL_SndSEPlay(SEQ_SE_MESSAGE);
+            GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             if (GFL_HIDIsTouchPressed() == FALSE) {
                 MonolithPower_SetCursor(mpw, 1, MONOLITH_POWER_CURSOR_DRAG);
             } else {
@@ -371,7 +371,7 @@ static BOOL MonolithPower_Main(GameProc *proc, u32 *state, void *param, void *wo
             } else {
                 GCTX_HIDSetUsingTouch(FALSE);
             }
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             *state = MONOLITH_POWER_SEQUENCE_RETURN;
             break;
         }
@@ -397,7 +397,7 @@ static BOOL MonolithPower_Main(GameProc *proc, u32 *state, void *param, void *wo
         }
         MonolithPower_Dummy(screen, mpw);
         if (mpw->selected != MONOLITH_POWER_NONE) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             if (MonolithPower_FindEmptySlot(screen) == -1) {
                 mpw->flags |= MONOLITH_POWER_FLAG_FULL;
                 *state = MONOLITH_POWER_SEQUENCE_FULL;
@@ -417,7 +417,7 @@ static BOOL MonolithPower_Main(GameProc *proc, u32 *state, void *param, void *wo
     case MONOLITH_POWER_SEQUENCE_WAIT_ASK:
         if (MonolithPower_UpdateMessage(screen->work, mpw) == TRUE) {
             GFL_ASSERT(mpw->app_menu_work == NULL);
-            mpw->app_menu_work = MonolithTool_CreateYesNoMenu(screen->work, mpw->menuRes, HEAPID_MONOLITH);
+            mpw->app_menu_work = MonolithTool_CreateYesNoMenu(screen->work, mpw->menuResource, HEAPID_MONOLITH);
             (*state)++;
         }
         break;
@@ -440,7 +440,7 @@ static BOOL MonolithPower_Main(GameProc *proc, u32 *state, void *param, void *wo
     case MONOLITH_POWER_SEQUENCE_RECEIVE:
         if (MonolithTool_GetPanelMode(screen, PALFADE_BUFFER_SUB_BG) != PANEL_MODE_FLASH &&
             MonolithTool_GetPanelMode(screen, PALFADE_BUFFER_SUB_OBJ) != PANEL_MODE_FLASH) {
-            loadPassPowerToStrbuf(screen->work->wordSet, 0, mpw->ids[mpw->selected]);
+            loadPassPowerToStringBuffer(screen->work->wordSet, 0, mpw->ids[mpw->selected]);
             MonolithPower_ShowMessageExpanded(mpw, screen->work, 36);
             *state = MONOLITH_POWER_SEQUENCE_RECEIVED;
         }
@@ -450,31 +450,31 @@ static BOOL MonolithPower_Main(GameProc *proc, u32 *state, void *param, void *wo
         break;
     case MONOLITH_POWER_SEQUENCE_WAIT_RECEIVED:
         if (MonolithPower_UpdateMessage(screen->work, mpw) == TRUE) {
-            GFL_SndBGMFadeOut(6);
+            GFL_SoundBGMFadeOut(6);
             (*state)++;
         }
         break;
     case MONOLITH_POWER_SEQUENCE_WAIT_FADE_OUT:
-        if (GFL_SndBGMIsFading() == FALSE) {
-            GFL_SndBGMSetPaused(TRUE);
-            GFL_SndBGMPush();
+        if (GFL_SoundBGMIsFading() == FALSE) {
+            GFL_SoundBGMSetPaused(TRUE);
+            GFL_SoundBGMPush();
             (*state)++;
         }
         break;
     case MONOLITH_POWER_SEQUENCE_PLAY_JINGLE:
-        GFL_SndBGMPlay(SEQ_ME_DEL_POWER, 0xffff);
+        GFL_SoundBGMPlay(SEQ_ME_DEL_POWER, 0xffff);
         (*state)++;
         break;
     case MONOLITH_POWER_SEQUENCE_WAIT_JINGLE:
-        if (GFL_SndBGMIsPlaying() == FALSE) {
-            GFL_SndBGMPop();
-            GFL_SndBGMSetPaused(FALSE);
-            GFL_SndBGMFadeIn(6);
+        if (GFL_SoundBGMIsPlaying() == FALSE) {
+            GFL_SoundBGMPop();
+            GFL_SoundBGMSetPaused(FALSE);
+            GFL_SoundBGMFadeIn(6);
             (*state)++;
         }
         break;
     case MONOLITH_POWER_SEQUENCE_WAIT_FADE_IN:
-        if (GFL_SndBGMIsFading() == FALSE && MonolithPower_WaitReceived(screen, mpw) == 0) {
+        if (GFL_SoundBGMIsFading() == FALSE && MonolithPower_WaitReceived(screen, mpw) == 0) {
             *state = MONOLITH_POWER_SEQUENCE_INPUT;
         }
         break;
@@ -485,8 +485,8 @@ static BOOL MonolithPower_Main(GameProc *proc, u32 *state, void *param, void *wo
                 getHighLinkBlockAddress(GameData_GetSaveControl(GSYS_GetGameData(screen->param->gsys))),
                 mpw->ids[mpw->selected], 0);
             comm = GSYS_GetGameCommSystem(screen->param->gsys);
-            GameCommSys_LogPassPowerReceived(comm, GameData_GetNetID(GSYS_GetGameData(screen->param->gsys)),
-                                             screen->param->netId);
+            GameCommSystem_LogPassPowerReceived(comm, GameData_GetNetID(GSYS_GetGameData(screen->param->gsys)),
+                                                screen->param->netId);
             mpw->selected = MONOLITH_POWER_NONE;
             MonolithTool_SetPanelPulse(screen, TRUE, PALFADE_BUFFER_SUB_BG);
             MonolithTool_SetTextCursor(screen, &mpw->receiveButton, 1, MONOLITH_TEXT_CURSOR_NONE,
@@ -523,7 +523,7 @@ static BOOL MonolithPower_Main(GameProc *proc, u32 *state, void *param, void *wo
         if (MonolithPower_UpdateMessage(screen->work, mpw) == TRUE) {
             MonolithPower_SetDim(mpw, TRUE);
             mpw->app_menu_work =
-                MonolithTool_CreateReturnPowerMenu(screen, screen->work, mpw->menuRes, HEAPID_MONOLITH);
+                MonolithTool_CreateReturnPowerMenu(screen, screen->work, mpw->menuResource, HEAPID_MONOLITH);
             *state = MONOLITH_POWER_SEQUENCE_PICK_RETURNED;
         }
         break;
@@ -548,8 +548,8 @@ static BOOL MonolithPower_Main(GameProc *proc, u32 *state, void *param, void *wo
     case MONOLITH_POWER_SEQUENCE_EXCHANGE:
         if (MonolithTool_GetPanelMode(screen, PALFADE_BUFFER_SUB_BG) != PANEL_MODE_FLASH &&
             MonolithTool_GetPanelMode(screen, PALFADE_BUFFER_SUB_OBJ) != PANEL_MODE_FLASH) {
-            loadPassPowerToStrbuf(screen->work->wordSet, 0, screen->state->equipped[mpw->returnSlot]);
-            loadPassPowerToStrbuf(screen->work->wordSet, 1, mpw->ids[mpw->selected]);
+            loadPassPowerToStringBuffer(screen->work->wordSet, 0, screen->state->equipped[mpw->returnSlot]);
+            loadPassPowerToStringBuffer(screen->work->wordSet, 1, mpw->ids[mpw->selected]);
             MonolithPower_ShowMessageExpanded(mpw, screen->work, 73);
             *state = MONOLITH_POWER_SEQUENCE_RECEIVED;
         }
@@ -570,19 +570,19 @@ static BOOL MonolithPower_Exit(GameProc *proc, u32 *state, void *param, void *wo
         return FALSE;
     }
     MonolithPower_SaveEquipped(screen, mpw);
-    GFL_BGSysSetEnabledBGsB(GX_PLANEMASK_BG3);
+    GFL_BGSystemSetEnabledBGsB(GX_PLANEMASK_BG3);
     GFL_TCBRemove(mpw->vblankTask);
     if (mpw->print_stream != NULL) {
         PrintStream_Delete(mpw->print_stream);
     }
     if (mpw->msgStr != NULL) {
-        GFL_StrBufFree(mpw->msgStr);
+        GFL_StringBufFree(mpw->msgStr);
     }
     MonolithPower_FreeList(mpw);
     if (mpw->app_menu_work != NULL) {
         MonolithTool_FreeYesNoMenu(mpw->app_menu_work);
     }
-    MonolithTool_FreeMenuResource(mpw->menuRes);
+    MonolithTool_FreeMenuResource(mpw->menuResource);
     MonolithPower_DeleteReceiveButton(mpw);
     MonolithPower_DeleteRowActors(mpw);
     MonolithPower_DeleteReturnButton(mpw);
@@ -590,57 +590,58 @@ static BOOL MonolithPower_Exit(GameProc *proc, u32 *state, void *param, void *wo
     MonolithPower_FreeBarChar(mpw);
     MonolithPower_FreeWindows(mpw);
     MonolithPower_ReleaseBGs();
-    GFL_MsgDataFree(mpw->messagePowerNames);
+    GFL_MessageDataFree(mpw->messagePowerNames);
     GFL_ProcReleaseSubsystem(proc);
     return TRUE;
 }
 
 static void MonolithPower_CreateBGs(void) {
-    GFL_BGSysCreateBG(MONOLITH_POWER_BG_TEXT, &sMonolithPowerBGSetups[0], BGMODE_TEXT);
-    GFL_BGSysCreateBG(MONOLITH_POWER_BG_FRAME, &sMonolithPowerBGSetups[1], BGMODE_TEXT);
-    GFL_BGSysCreateBG(MONOLITH_POWER_BG_LIST, &sMonolithPowerBGSetups[2], BGMODE_TEXT);
-    GFL_BGSysFillScrArea(MONOLITH_POWER_BG_TEXT, 0, 0, 0, 32, 32, 17);
-    GFL_BGSysFillScrArea(MONOLITH_POWER_BG_FRAME, 0, 0, 0, 32, 32, 17);
-    GFL_BGSysFillScrArea(MONOLITH_POWER_BG_LIST, 0, 0, 0, 32, 32, 17);
+    GFL_BGSystemCreateBG(MONOLITH_POWER_BG_TEXT, &sMonolithPowerBGSetups[0], BGMODE_TEXT);
+    GFL_BGSystemCreateBG(MONOLITH_POWER_BG_FRAME, &sMonolithPowerBGSetups[1], BGMODE_TEXT);
+    GFL_BGSystemCreateBG(MONOLITH_POWER_BG_LIST, &sMonolithPowerBGSetups[2], BGMODE_TEXT);
+    GFL_BGSystemFillScriptArea(MONOLITH_POWER_BG_TEXT, 0, 0, 0, 32, 32, 17);
+    GFL_BGSystemFillScriptArea(MONOLITH_POWER_BG_FRAME, 0, 0, 0, 32, 32, 17);
+    GFL_BGSystemFillScriptArea(MONOLITH_POWER_BG_LIST, 0, 0, 0, 32, 32, 17);
 }
 
 static void MonolithPower_ReleaseBGs(void) {
-    GFL_BGSysSetBGEnabled(MONOLITH_POWER_BG_TEXT, FALSE);
-    GFL_BGSysSetBGEnabled(MONOLITH_POWER_BG_FRAME, FALSE);
-    GFL_BGSysSetBGEnabled(MONOLITH_POWER_BG_LIST, FALSE);
-    GFL_BGSysReleaseBG(MONOLITH_POWER_BG_TEXT);
-    GFL_BGSysReleaseBG(MONOLITH_POWER_BG_FRAME);
-    GFL_BGSysReleaseBG(MONOLITH_POWER_BG_LIST);
+    GFL_BGSystemSetBGEnabled(MONOLITH_POWER_BG_TEXT, FALSE);
+    GFL_BGSystemSetBGEnabled(MONOLITH_POWER_BG_FRAME, FALSE);
+    GFL_BGSystemSetBGEnabled(MONOLITH_POWER_BG_LIST, FALSE);
+    GFL_BGSystemReleaseBG(MONOLITH_POWER_BG_TEXT);
+    GFL_BGSystemReleaseBG(MONOLITH_POWER_BG_FRAME);
+    GFL_BGSystemReleaseBG(MONOLITH_POWER_BG_LIST);
 }
 
 static void MonolithPower_LoadGraphics(MonolithPowerWork *mpw, MonolithWork *wk) {
     ArcTool *menuArc;
 
-    loadBGScrToVramByFileNoReserveNegAlign(wk->arc, 7, MONOLITH_POWER_BG_LIST, 0, 0, TRUE, HEAPID_MONOLITH);
-    GFL_BGSysLoadArcNCGRStatic(wk->arc, 16, MONOLITH_POWER_BG_FRAME, 0, 0, TRUE, HEAPID_MONOLITH);
-    loadBGScrToVramByFileNoReserveNegAlign(wk->arc, 9, MONOLITH_POWER_BG_FRAME, 0, 0, TRUE, HEAPID_MONOLITH);
-    menuArc = GFL_ArcSysCreateFileHandle(ARCID_APP_MENU_COMMON, HEAPID_MONOLITH);
-    mpw->barChar = GFL_BGSysAllocChar(MONOLITH_POWER_BG_FRAME, 0x80, TRUE);
-    GFL_BGSysLoadArcNCGRStatic(menuArc, 28, MONOLITH_POWER_BG_FRAME, mpw->barChar, 0x80, FALSE, HEAPID_MONOLITH);
+    loadBGScreenToVramByFileNoReserveNegAlign(wk->arc, 7, MONOLITH_POWER_BG_LIST, 0, 0, TRUE, HEAPID_MONOLITH);
+    GFL_BGSystemLoadArcNCGRStatic(wk->arc, 16, MONOLITH_POWER_BG_FRAME, 0, 0, TRUE, HEAPID_MONOLITH);
+    loadBGScreenToVramByFileNoReserveNegAlign(wk->arc, 9, MONOLITH_POWER_BG_FRAME, 0, 0, TRUE, HEAPID_MONOLITH);
+    menuArc = GFL_ArcSystemCreateFileHandle(ARCID_APP_MENU_COMMON, HEAPID_MONOLITH);
+    mpw->barChar = GFL_BGSystemAllocChar(MONOLITH_POWER_BG_FRAME, 0x80, TRUE);
+    GFL_BGSystemLoadArcNCGRStatic(menuArc, 28, MONOLITH_POWER_BG_FRAME, mpw->barChar, 0x80, FALSE, HEAPID_MONOLITH);
     AppMenuCommon_LoadBarScreen(menuArc, MONOLITH_POWER_BG_FRAME, HEAPID_MONOLITH, mpw->barChar, 12);
     GFL_ArcToolFree(menuArc);
-    GFL_BGSysLoadScr(MONOLITH_POWER_BG_FRAME);
-    GFL_BGSysLoadScr(MONOLITH_POWER_BG_LIST);
+    GFL_BGSystemLoadScript(MONOLITH_POWER_BG_FRAME);
+    GFL_BGSystemLoadScript(MONOLITH_POWER_BG_LIST);
 }
 
 static void MonolithPower_FreeBarChar(MonolithPowerWork *mpw) {
-    GFL_BGSysFreeCharMemory(MONOLITH_POWER_BG_FRAME, mpw->barChar, 0x80);
+    GFL_BGSystemFreeCharMemory(MONOLITH_POWER_BG_FRAME, mpw->barChar, 0x80);
 }
 
 static void MonolithPower_CreateWindows(MonolithPowerWork *mpw, MonolithWork *wk) {
-    LoadSysMsgBoxBGChar(MONOLITH_POWER_BG_TEXT, 1, 0, HEAPID_MONOLITH);
-    PaletteFade_LoadNCLREx(wk->fade, ARCID_WINFRAME, GetSysMsgBoxPaletteDatID(0), HEAPID_MONOLITH,
+    LoadSystemMessageBoxBGChar(MONOLITH_POWER_BG_TEXT, 1, 0, HEAPID_MONOLITH);
+    PaletteFade_LoadNCLREx(wk->fade, ARCID_WINFRAME, GetSystemMessageBoxPaletteDataID(0), HEAPID_MONOLITH,
                            PALFADE_BUFFER_SUB_BG, 0x20, 11 * 0x10, 0);
-    mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE] = BmpWin_CreateDynamic(MONOLITH_POWER_BG_TEXT, 1, 19, 30, 4, 13, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE]), 0xff);
-    mpw->windows[MONOLITH_POWER_WINDOW_TITLE] = BmpWin_CreateDynamic(MONOLITH_POWER_BG_TEXT, 0, 0, 32, 3, 13, TRUE);
-    BmpWin_FlushMap(mpw->windows[MONOLITH_POWER_WINDOW_TITLE]);
-    GFL_BGSysLoadScr(MONOLITH_POWER_BG_TEXT);
+    mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE] =
+        BmpWindow_CreateDynamic(MONOLITH_POWER_BG_TEXT, 1, 19, 30, 4, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE]), 0xff);
+    mpw->windows[MONOLITH_POWER_WINDOW_TITLE] = BmpWindow_CreateDynamic(MONOLITH_POWER_BG_TEXT, 0, 0, 32, 3, 13, TRUE);
+    BmpWindow_FlushMap(mpw->windows[MONOLITH_POWER_WINDOW_TITLE]);
+    GFL_BGSystemLoadScript(MONOLITH_POWER_BG_TEXT);
     PrintWindow_Init(&mpw->titlePrint, mpw->windows[MONOLITH_POWER_WINDOW_TITLE]);
 }
 
@@ -648,26 +649,26 @@ static void MonolithPower_FreeWindows(MonolithPowerWork *mpw) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        BmpWin_Free(mpw->windows[i]);
+        BmpWindow_Free(mpw->windows[i]);
     }
 }
 
 static void MonolithPower_DrawTitle(MonolithScreenParam *screen, MonolithPowerWork *mpw) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(screen->work->messageMonolith, 35);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(screen->work->messageMonolith, 35);
     MonolithWork *wk = screen->work;
 
     PrintWindow_PrintNoColor(&mpw->titlePrint, wk->printQueue, 24, 4, str, wk->font);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
 }
 
 static void MonolithPower_ShowMessage(MonolithPowerWork *mpw, MonolithWork *wk, u32 msgId) {
     GFL_ASSERT(mpw->print_stream == NULL);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    mpw->msgStr = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, msgId);
+    mpw->msgStr = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, msgId);
     mpw->print_stream = PrintStream_Create(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], 0, 0, mpw->msgStr, wk->font,
                                            TextSpeed_GetCurrentWait(), wk->tcbMgr, 10, HEAPID_MONOLITH, 15);
-    BmpWin_FlushMap(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE]);
-    BmpWin_DrawFrame(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], TRUE, 1, 11);
+    BmpWindow_FlushMap(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE]);
+    BmpWindow_DrawFrame(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], TRUE, 1, 11);
 }
 
 static void MonolithPower_ShowMessageExpanded(MonolithPowerWork *mpw, MonolithWork *wk, u32 msgId) {
@@ -675,34 +676,34 @@ static void MonolithPower_ShowMessageExpanded(MonolithPowerWork *mpw, MonolithWo
 
     GFL_ASSERT(mpw->print_stream == NULL);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    str = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, msgId);
-    mpw->msgStr = GFL_StrBufCreate(256, HEAPID_MONOLITH);
-    GFL_WordSetFormatStrbuf(wk->wordSet, mpw->msgStr, str);
-    GFL_StrBufFree(str);
+    str = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, msgId);
+    mpw->msgStr = GFL_StringBufCreate(256, HEAPID_MONOLITH);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, mpw->msgStr, str);
+    GFL_StringBufFree(str);
     mpw->print_stream = PrintStream_Create(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], 0, 0, mpw->msgStr, wk->font,
                                            TextSpeed_GetCurrentWait(), wk->tcbMgr, 10, HEAPID_MONOLITH, 15);
-    BmpWin_FlushMap(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE]);
-    BmpWin_DrawFrame(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], TRUE, 1, 11);
+    BmpWindow_FlushMap(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE]);
+    BmpWindow_DrawFrame(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], TRUE, 1, 11);
 }
 
 static BOOL MonolithPower_UpdateMessage(MonolithWork *wk, MonolithPowerWork *mpw) {
-    BOOL done = AppPrintsysCommon_Update(&wk->printsys, mpw->print_stream);
+    BOOL done = AppPrintSystemCommon_Update(&wk->printSystem, mpw->print_stream);
 
     MonolithPower_UpdateKeyCursor(mpw, TRUE);
     return done;
 }
 
 static void MonolithPower_ClearMessage(MonolithPowerWork *mpw) {
-    GFLBitmap *bitmap = BmpWin_GetBitmap(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE]);
+    GFLBitmap *bitmap = BmpWindow_GetBitmap(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE]);
 
     GFL_ASSERT(mpw->print_stream != NULL);
     PrintStream_Delete(mpw->print_stream);
     mpw->print_stream = NULL;
-    GFL_StrBufFree(mpw->msgStr);
+    GFL_StringBufFree(mpw->msgStr);
     mpw->msgStr = NULL;
-    BmpWin_ClearFrame(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], FALSE);
+    BmpWindow_ClearFrame(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], FALSE);
     GFL_BitmapFill(bitmap, 0xff);
-    BmpWin_FlushChar(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE]);
+    BmpWindow_FlushChar(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE]);
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
 }
 
@@ -712,8 +713,8 @@ static void MonolithPower_ClearUnusedRows(MonolithPowerWork *mpw) {
 
     if (mpw->count - 2 < MONOLITH_POWER_ROW_COUNT) {
         y = (mpw->count - 1) * MONOLITH_POWER_ROW_HEIGHT / 8;
-        GFL_BGSysFillScrArea(MONOLITH_POWER_BG_LIST, 0, 0, y, 32, 32 - y, 17);
-        GFL_BGSysLoadScr(MONOLITH_POWER_BG_LIST);
+        GFL_BGSystemFillScriptArea(MONOLITH_POWER_BG_LIST, 0, 0, y, 32, 32 - y, 17);
+        GFL_BGSystemLoadScript(MONOLITH_POWER_BG_LIST);
     }
 }
 
@@ -759,12 +760,12 @@ static void MonolithPower_FreeList(MonolithPowerWork *mpw) {
 // Draws the names of the list into their bitmaps, at most 100 rows a frame; returns whether all are drawn
 static BOOL MonolithPower_DrawList(MonolithPowerWork *mpw, MonolithWork *wk) {
     int drawn = 0;
-    StrBuf *str = GFL_StrBufCreate(32, HEAPID_MONOLITH);
+    StrBuf *str = GFL_StringBufCreate(32, HEAPID_MONOLITH);
     int i;
 
     for (i = mpw->drawnCount; i < mpw->count; i++) {
         if (i >= 1 && i < mpw->count - 1) {
-            GFL_MsgDataLoadStrbuf(mpw->messagePowerNames, mpw->ids[i], str);
+            GFL_MessageDataLoadStringBuffer(mpw->messagePowerNames, mpw->ids[i], str);
             GFL_TextRendererDrawToBitmapEx(mpw->listBitmaps[i], 0, 0, str, wk->font,
                                            sMonolithPowerListColors[mpw->availability[i]]);
         }
@@ -772,7 +773,7 @@ static BOOL MonolithPower_DrawList(MonolithPowerWork *mpw, MonolithWork *wk) {
             break;
         }
     }
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
     mpw->drawnCount = i;
     if (mpw->drawnCount >= mpw->count) {
         return TRUE;
@@ -781,7 +782,7 @@ static BOOL MonolithPower_DrawList(MonolithPowerWork *mpw, MonolithWork *wk) {
 }
 
 static void MonolithPower_CreateRowActors(MonolithPowerWork *mpw, MonolithWork *wk) {
-    BmpOamActorSetup setup = { NULL, 32, 0, wk->actorResource[1].fontPalette, 0, 10, 3, 1, CLACT_VRAM_SUB };
+    BmpOamActorSetup setup = { NULL, 32, 0, wk->actorResource[1].fontPalette, 0, 10, 3, 1, CELL_ACTOR_VRAM_SUB };
     int i;
 
     for (i = 0; i < MONOLITH_POWER_ROW_COUNT; i++) {
@@ -830,8 +831,8 @@ static void MonolithPower_UpdateReturnButton(MonolithPowerWork *mpw) {
 static void MonolithPower_CreateArrows(MonolithScreenParam *screen, MonolithPowerWork *mpw) {
     mpw->arrowUp = MonolithTool_CreateActor(screen->work, 128, 28, 9);
     mpw->arrowDown = MonolithTool_CreateActor(screen->work, 128, 164, 10);
-    ClActor_SetVisible(mpw->arrowUp, FALSE);
-    ClActor_SetVisible(mpw->arrowDown, FALSE);
+    CellActor_SetVisible(mpw->arrowUp, FALSE);
+    CellActor_SetVisible(mpw->arrowDown, FALSE);
 }
 
 static void MonolithPower_DeleteArrows(MonolithPowerWork *mpw) {
@@ -842,14 +843,14 @@ static void MonolithPower_DeleteArrows(MonolithPowerWork *mpw) {
 // Shows the arrows where the list goes on
 static void MonolithPower_UpdateArrows(MonolithPowerWork *mpw) {
     if (mpw->scroll <= (8 << 8)) {
-        ClActor_SetVisible(mpw->arrowUp, FALSE);
+        CellActor_SetVisible(mpw->arrowUp, FALSE);
     } else {
-        ClActor_SetVisible(mpw->arrowUp, TRUE);
+        CellActor_SetVisible(mpw->arrowUp, TRUE);
     }
     if ((mpw->scroll >> 8) >= mpw->count * MONOLITH_POWER_ROW_HEIGHT - 200) {
-        ClActor_SetVisible(mpw->arrowDown, FALSE);
+        CellActor_SetVisible(mpw->arrowDown, FALSE);
     } else {
-        ClActor_SetVisible(mpw->arrowDown, TRUE);
+        CellActor_SetVisible(mpw->arrowDown, TRUE);
     }
     MonolithTool_UpdateActor(mpw->arrowUp);
     MonolithTool_UpdateActor(mpw->arrowDown);
@@ -889,16 +890,16 @@ static BOOL MonolithPower_Input(MonolithScreenParam *screen, MonolithPowerWork *
             } else {
                 MonolithPower_SetCursor(mpw, row, MONOLITH_POWER_CURSOR_KEYS);
             }
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return FALSE;
         }
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
             MonolithPower_SetCursor(mpw, mpw->cursor, MONOLITH_POWER_CURSOR_KEYS);
             GCTX_HIDSetUsingTouch(FALSE);
             if (mpw->availability[mpw->cursor] == MONOLITH_POWER_RECEIVABLE) {
-                GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             } else {
-                GFL_SndSEPlay(SEQ_SE_BEEP);
+                GFL_SoundSEPlay(SEQ_SE_BEEP);
             }
             return TRUE;
         }
@@ -908,7 +909,7 @@ static BOOL MonolithPower_Input(MonolithScreenParam *screen, MonolithPowerWork *
                 row++;
             }
             if (MonolithPower_SetCursor(mpw, mpw->cursor - 1, MONOLITH_POWER_CURSOR_KEYS) == TRUE) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
             if (mpw->cursor < row) {
                 mpw->keyScroll = -(32 << 8);
@@ -918,7 +919,7 @@ static BOOL MonolithPower_Input(MonolithScreenParam *screen, MonolithPowerWork *
         if (MonolithPower_GetTypedKeys(mpw) & PAD_KEY_DOWN) {
             row = ((mpw->scroll >> 8) + 168) / MONOLITH_POWER_ROW_HEIGHT;
             if (MonolithPower_SetCursor(mpw, mpw->cursor + 1, MONOLITH_POWER_CURSOR_KEYS) == TRUE) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
             if (mpw->cursor >= row) {
                 mpw->keyScroll = 32 << 8;
@@ -965,9 +966,9 @@ static BOOL MonolithPower_Input(MonolithScreenParam *screen, MonolithPowerWork *
                     picked = TRUE;
                     index = row;
                     if (mpw->availability[index] == MONOLITH_POWER_RECEIVABLE) {
-                        GFL_SndSEPlay(SEQ_SE_SELECT1);
+                        GFL_SoundSEPlay(SEQ_SE_SELECT1);
                     } else {
-                        GFL_SndSEPlay(SEQ_SE_BEEP);
+                        GFL_SoundSEPlay(SEQ_SE_BEEP);
                     }
                 }
             }
@@ -998,7 +999,7 @@ static BOOL MonolithPower_SetCursor(MonolithPowerWork *mpw, int index, u32 by) {
     if (index != MONOLITH_POWER_NONE && (index >= mpw->count - 1 || index < 1)) {
         return FALSE;
     }
-    mpw->prevCursor = mpw->cursor;
+    mpw->previousCursor = mpw->cursor;
     mpw->previousCursor2 = mpw->cursor;
     mpw->cursor = index;
     mpw->cursorChanged = TRUE;
@@ -1021,8 +1022,8 @@ static void MonolithPower_SetRowPalette(MonolithPowerWork *mpw, int index, int p
         mod64 = scroll % 64;
         rel = index - top;
         if (rel >= 0 && rel < top + MONOLITH_POWER_ROW_COUNT) {
-            GFL_BGSysSetScrPaletteNo(MONOLITH_POWER_BG_LIST, 3,
-                                     (rel * MONOLITH_POWER_ROW_HEIGHT + mod64 - mod32) % 256 / 8, 25, 4, palette);
+            GFL_BGSystemSetScriptPaletteNumber(
+                MONOLITH_POWER_BG_LIST, 3, (rel * MONOLITH_POWER_ROW_HEIGHT + mod64 - mod32) % 256 / 8, 25, 4, palette);
         }
     }
 }
@@ -1037,7 +1038,7 @@ static void MonolithPower_UnhighlightRow(MonolithPowerWork *mpw, int index) {
 
 static void MonolithPower_UnhighlightPreviousRow(MonolithPowerWork *mpw) {
     if (mpw->cursorChanged == TRUE) {
-        MonolithPower_UnhighlightRow(mpw, mpw->prevCursor);
+        MonolithPower_UnhighlightRow(mpw, mpw->previousCursor);
     }
 }
 
@@ -1048,7 +1049,7 @@ static void MonolithPower_UpdateCursor(MonolithScreenParam *screen, MonolithPowe
         if (mpw->cursor == MONOLITH_POWER_NONE) {
             MonolithTool_SetPanelPulse(screen, FALSE, PALFADE_BUFFER_SUB_BG);
         } else if ((mpw->cursorBy == MONOLITH_POWER_CURSOR_TAP && mpw->cursor == mpw->previousCursor2) ||
-                   (mpw->cursorBy == MONOLITH_POWER_CURSOR_KEYS && mpw->cursor == mpw->prevCursor)) {
+                   (mpw->cursorBy == MONOLITH_POWER_CURSOR_KEYS && mpw->cursor == mpw->previousCursor)) {
             if (mpw->availability[mpw->cursor] == MONOLITH_POWER_RECEIVABLE) {
                 mpw->selected = mpw->cursor;
                 if (mpw->cursorBy == MONOLITH_POWER_CURSOR_KEYS) {
@@ -1062,7 +1063,7 @@ static void MonolithPower_UpdateCursor(MonolithScreenParam *screen, MonolithPowe
         } else {
             MonolithTool_SetPanelPulse(screen, TRUE, PALFADE_BUFFER_SUB_BG);
         }
-        GFL_BGSysQueueScrLoad(MONOLITH_POWER_BG_LIST);
+        GFL_BGSystemQueueScriptLoad(MONOLITH_POWER_BG_LIST);
         mpw->cursorChanged = FALSE;
     }
 }
@@ -1088,7 +1089,7 @@ static BOOL MonolithPower_Scroll(MonolithPowerWork *mpw, s32 delta) {
 }
 
 static void MonolithPower_MoveBG(MonolithPowerWork *mpw) {
-    GFL_BGSysMoveBGReq(MONOLITH_POWER_BG_LIST, BG_MOVE_SET_Y, (mpw->scroll >> 8) % 64);
+    GFL_BGSystemMoveBGRequest(MONOLITH_POWER_BG_LIST, BG_MOVE_SET_Y, (mpw->scroll >> 8) % 64);
 }
 
 // Puts the bitmaps of the rows on the screen into the row actors, and moves them with the scroll
@@ -1099,7 +1100,7 @@ static void MonolithPower_UpdateRows(MonolithPowerWork *mpw) {
     int i;
 
     for (i = 0; i < MONOLITH_POWER_ROW_COUNT; i++) {
-        BmpOam_ActorSetPos(mpw->rowActors[i], 32, y + i * MONOLITH_POWER_ROW_HEIGHT);
+        BmpOam_ActorSetPosition(mpw->rowActors[i], 32, y + i * MONOLITH_POWER_ROW_HEIGHT);
         if (mpw->listBitmaps[first + i] != NULL) {
             GFL_BitmapCopy(mpw->listBitmaps[first + i], mpw->rowBitmaps[i]);
         }
@@ -1175,7 +1176,7 @@ static int MonolithPower_WaitReceived(MonolithScreenParam *screen, MonolithPower
         mpw->selected = MONOLITH_POWER_NONE;
         MonolithTool_SetPanelPulse(screen, TRUE, PALFADE_BUFFER_SUB_BG);
         MonolithTool_SetTextCursor(screen, &mpw->receiveButton, 1, MONOLITH_TEXT_CURSOR_NONE, PALFADE_BUFFER_SUB_OBJ);
-        GFL_SndSEPlay(SEQ_SE_MESSAGE);
+        GFL_SoundSEPlay(SEQ_SE_MESSAGE);
         if (mpw->flags & MONOLITH_POWER_FLAG_FULL) {
             if (mpw->returnSlot != -1) {
                 MonolithPower_Equip(screen, mpw, screen->state->focusPower, mpw->returnSlot);
@@ -1207,12 +1208,12 @@ static int MonolithPower_FindPower(MonolithPowerWork *mpw, u32 passPower) {
 }
 
 static void MonolithPower_RedrawRow(MonolithScreenParam *screen, MonolithPowerWork *mpw, int index) {
-    StrBuf *str = GFL_StrBufCreate(32, HEAPID_MONOLITH);
+    StrBuf *str = GFL_StringBufCreate(32, HEAPID_MONOLITH);
 
-    GFL_MsgDataLoadStrbuf(mpw->messagePowerNames, mpw->ids[index], str);
+    GFL_MessageDataLoadStringBuffer(mpw->messagePowerNames, mpw->ids[index], str);
     GFL_TextRendererDrawToBitmapEx(mpw->listBitmaps[index], 0, 0, str, screen->work->font,
                                    sMonolithPowerRowColors[mpw->availability[index]]);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
 }
 
 // Puts a pass power in a slot, giving back the one there

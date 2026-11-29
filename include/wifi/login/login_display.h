@@ -10,7 +10,7 @@
 
 // The graphics the display is made of
 enum {
-    WIFILOGIN_DISP_STYLE_PDWACC = 0,
+    WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT = 0,
     WIFILOGIN_DISPLAY_STYLE_GAME_SYNC = 1,
 };
 

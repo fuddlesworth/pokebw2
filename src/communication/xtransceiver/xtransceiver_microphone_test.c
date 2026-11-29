@@ -155,7 +155,7 @@ typedef struct {
     u8 width;
     u8 height;
     u8 palette;
-    u16 charPos;
+    u16 charPosition;
     u8 textX;
     u8 unused[3];
 } MicrophoneTestWindowSetup;
@@ -232,7 +232,8 @@ static const TouchRect sMicrophoneTestExitRects[2] = {
     { TOUCH_RECT_END, 0, 0, 0 },
 };
 
-static const BGSysLCDConfig sMicrophoneTestLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static const BGSystemLCDConfig sMicrophoneTestLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                            GX_BG0_AS_2D };
 
 static const MicrophoneTestWindowSetup sMicrophoneTestWindowSetups[WINDOW_COUNT] = {
     { 0, 0, 1, 10, 3, 13, 1, 0, { 0 } },
@@ -240,21 +241,21 @@ static const MicrophoneTestWindowSetup sMicrophoneTestWindowSetups[WINDOW_COUNT]
     { 4, 23, 21, 6, 2, 13, 177, 0, { 0 } },
 };
 
-static const ClActorSetup sMicrophoneTestActorSetups[5] = {
+static const CellActorSetup sMicrophoneTestActorSetups[5] = {
     { 64, 96, 0, 0, 0 }, { 192, 96, 0, 0, 0 }, { 128, 96, 0, 0, 0 }, { 216, 176, 0, 0, 1 }, { 0, 0, 0, 0, 0 },
 };
 
-static const BGSysVRAMConfig sMicrophoneTestVRAMConfig = {
+static const BGSystemVRAMConfig sMicrophoneTestVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_32K, GX_OBJVRAMMODE_CHAR_1D_32K,
 };
 
 static const MicrophoneTestActorSetup sMicrophoneTestActors[ACTOR_COUNT] = {
-    { RESOURCE_SPEAKER, CLACT_SURFACE_MAIN, 0 }, { RESOURCE_SPEAKER, CLACT_SURFACE_MAIN, 1 },
-    { RESOURCE_CENTER, CLACT_SURFACE_MAIN, 2 },  { RESOURCE_BACK_BUTTON, CLACT_SURFACE_SUB, 3 },
-    { RESOURCE_NOTE, CLACT_SURFACE_MAIN, 4 },    { RESOURCE_NOTE, CLACT_SURFACE_MAIN, 4 },
-    { RESOURCE_NOTE, CLACT_SURFACE_MAIN, 4 },
+    { RESOURCE_SPEAKER, CELL_ACTOR_SURFACE_MAIN, 0 }, { RESOURCE_SPEAKER, CELL_ACTOR_SURFACE_MAIN, 1 },
+    { RESOURCE_CENTER, CELL_ACTOR_SURFACE_MAIN, 2 },  { RESOURCE_BACK_BUTTON, CELL_ACTOR_SURFACE_SUB, 3 },
+    { RESOURCE_NOTE, CELL_ACTOR_SURFACE_MAIN, 4 },    { RESOURCE_NOTE, CELL_ACTOR_SURFACE_MAIN, 4 },
+    { RESOURCE_NOTE, CELL_ACTOR_SURFACE_MAIN, 4 },
 };
 
 static const MicrophoneTestBGSetup sMicrophoneTestBGSetups[BG_COUNT] = {
@@ -289,8 +290,8 @@ static BOOL MicrophoneTest_Init(GameProc *proc, u32 *state, void *param, void *w
     wk->heapId = HEAPID_MICTEST;
     MicrophoneTest_InitDisplay(HEAPID_MICTEST);
     MicrophoneTest_SetVRAM();
-    wk->tcbMemory = GFL_HeapAllocate(wk->heapId, GFL_TCBMgrCalcAllocSize(5), FALSE, "mictest.c", 541);
-    wk->tcbManager = GFL_TCBMgrCreate(5, wk->tcbMemory);
+    wk->tcbMemory = GFL_HeapAllocate(wk->heapId, GFL_TCBManagerCalculationAllocSize(5), FALSE, "mictest.c", 541);
+    wk->tcbManager = GFL_TCBManagerCreate(5, wk->tcbMemory);
     wk->vblankTask = GFL_VBlankTCBAdd(MicrophoneTest_VBlank, wk, 1);
     MicrophoneTest_InitBG(&wk->bg, wk->heapId);
     MicrophoneTest_LoadGraphics(&wk->bg, wk->heapId);
@@ -299,7 +300,7 @@ static BOOL MicrophoneTest_Init(GameProc *proc, u32 *state, void *param, void *w
     MicrophoneTest_CreateActors(wk, wk->heapId);
     MicrophoneTestMicrophone_Init(&wk->mic, wk->heapId, MicrophoneTest_OnBufferFull, wk);
     MicrophoneTestSequence_Init(&wk->seq, wk, MicrophoneTest_SequenceWipeIn);
-    GFL_SndBGMFadeOut(10);
+    GFL_SoundBGMFadeOut(10);
     return TRUE;
 }
 
@@ -309,7 +310,7 @@ static BOOL MicrophoneTest_Exit(GameProc *proc, u32 *state, void *param, void *w
 
     MicrophoneTestMicrophone_Free(&wk->mic);
     GFL_TCBRemove(wk->vblankTask);
-    GFL_TCBMgrDelete(wk->tcbManager);
+    GFL_TCBManagerDelete(wk->tcbManager);
     GFL_HeapFree(wk->tcbMemory);
     MicrophoneTest_FreeActors(wk);
     MicrophoneTest_FreeCellActor(wk);
@@ -319,8 +320,8 @@ static BOOL MicrophoneTest_Exit(GameProc *proc, u32 *state, void *param, void *w
     heapId = wk->heapId;
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(heapId);
-    GFL_SndBGMFadeIn(10);
-    GCTX_ProcMgrReplaceProc(OVERLAY_ID(162), &TITLE_PROC_FUNCTIONS, NULL);
+    GFL_SoundBGMFadeIn(10);
+    GCTX_ProcManagerReplaceProc(OVERLAY_ID(162), &TITLE_PROC_FUNCTIONS, NULL);
     return TRUE;
 }
 
@@ -334,7 +335,7 @@ static BOOL MicrophoneTest_Main(GameProc *proc, u32 *state, void *param, void *w
     MicrophoneTest_UpdateCellActor(wk);
     MicrophoneTest_UpdateBG(&wk->bg);
     MicrophoneTestMicrophone_Update(&wk->mic);
-    GFL_TCBMgrUpdate(wk->tcbManager);
+    GFL_TCBManagerUpdate(wk->tcbManager);
     return FALSE;
 }
 
@@ -396,8 +397,8 @@ static void MicrophoneTest_SequenceListen(MicrophoneTestSequence *seq, u32 *stat
         break;
     case LISTEN_STEP_WAIT_EXIT:
         if (MicrophoneTest_IsExitPressed()) {
-            if (SndMic_IsOverLimit()) {
-                GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            if (SoundMicrophone_IsOverLimit()) {
+                GFL_SoundSEPlay(SEQ_SE_CANCEL1);
                 *state = LISTEN_STEP_STOP_MICROPHONE;
             }
         }
@@ -417,11 +418,11 @@ static void MicrophoneTest_SequencePressBack(MicrophoneTestSequence *seq, u32 *s
 
     switch (*state) {
     case PRESS_BACK_STEP_START:
-        ClActor_SetSequence(wk->actors[ACTOR_BACK_BUTTON], 1);
+        CellActor_SetSequence(wk->actors[ACTOR_BACK_BUTTON], 1);
         *state = PRESS_BACK_STEP_WAIT;
         break;
     case PRESS_BACK_STEP_WAIT:
-        if (!ClActor_IsAnimActive(wk->actors[ACTOR_BACK_BUTTON])) {
+        if (!CellActor_IsAnimActive(wk->actors[ACTOR_BACK_BUTTON])) {
             *state = PRESS_BACK_STEP_NEXT;
         }
         break;
@@ -456,8 +457,8 @@ static void MicrophoneTest_SequenceEnd(MicrophoneTestSequence *seq, u32 *state) 
 }
 
 static void MicrophoneTest_InitDisplay(HeapID heapId) {
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
     Wipe_HideWindows(0);
@@ -465,14 +466,14 @@ static void MicrophoneTest_InitDisplay(HeapID heapId) {
 }
 
 static void MicrophoneTest_ExitDisplay(void) {
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
 }
 
 static void MicrophoneTest_SetVRAM(void) {
-    GFL_BGSysSetVRAMBanks(&sMicrophoneTestVRAMConfig);
+    GFL_BGSystemSetVRAMBanks(&sMicrophoneTestVRAMConfig);
 }
 
 static void MicrophoneTest_VBlank(TCB *tcb, void *data) {
@@ -485,22 +486,22 @@ static void MicrophoneTest_VBlank(TCB *tcb, void *data) {
 }
 
 static void MicrophoneTest_InitCellActor(MicrophoneTestWork *wk, u32 heapId) {
-    ClActSys_Create(&gClActSysSetupSplitScreens, &sMicrophoneTestVRAMConfig, heapId);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, &sMicrophoneTestVRAMConfig, heapId);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void MicrophoneTest_FreeCellActor(MicrophoneTestWork *wk) {
-    ClActSys_Delete();
+    CellActorSystem_Delete();
 }
 
 static void MicrophoneTest_UpdateCellActor(MicrophoneTestWork *wk) {
     u16 i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
-        ClActor_SetAnimSpeed(wk->actors[i], FX32_ONE);
+        CellActor_SetAnimSpeed(wk->actors[i], FX32_ONE);
     }
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void MicrophoneTest_CreateActors(MicrophoneTestWork *wk, HeapID heapId) {
@@ -508,61 +509,61 @@ static void MicrophoneTest_CreateActors(MicrophoneTestWork *wk, HeapID heapId) {
     ArcTool *arc;
     ArcTool *commonArc;
 
-    wk->unit = ClActUnit_Create(32, 0, heapId);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_MIC_TEST, heapId);
-    commonArc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), heapId);
-    wk->resources[RESOURCE_SPEAKER + 1] = ClActSys_LoadPltt(arc, 6, 0, 0, heapId);
-    wk->resources[RESOURCE_SPEAKER] = ClActSys_LoadChars(arc, 7, 0, 0, heapId);
-    wk->resources[RESOURCE_SPEAKER + 2] = ClActSys_LoadCellAnims(arc, 8, 9, heapId);
-    wk->resources[RESOURCE_CENTER + 1] = ClActSys_LoadPltt(arc, 10, 0, 32, heapId);
-    wk->resources[RESOURCE_CENTER] = ClActSys_LoadChars(arc, 11, 0, 0, heapId);
-    wk->resources[RESOURCE_CENTER + 2] = ClActSys_LoadCellAnims(arc, 12, 13, heapId);
-    wk->resources[RESOURCE_NOTE + 1] = ClActSys_LoadPltt(arc, 14, 0, 64, heapId);
-    wk->resources[RESOURCE_NOTE] = ClActSys_LoadChars(arc, 15, 0, 0, heapId);
-    wk->resources[RESOURCE_NOTE + 2] = ClActSys_LoadCellAnims(arc, 16, 17, heapId);
-    wk->resources[RESOURCE_BACK_BUTTON + 1] = ClActSys_LoadPltt(commonArc, 31, 1, 0, heapId);
-    wk->resources[RESOURCE_BACK_BUTTON] = ClActSys_LoadChars(commonArc, 32, 0, 1, heapId);
-    wk->resources[RESOURCE_BACK_BUTTON + 2] = ClActSys_LoadCellAnims(arc, 18, 19, heapId);
+    wk->unit = CellActorUnit_Create(32, 0, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_MIC_TEST, heapId);
+    commonArc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), heapId);
+    wk->resources[RESOURCE_SPEAKER + 1] = CellActorSystem_LoadPltt(arc, 6, 0, 0, heapId);
+    wk->resources[RESOURCE_SPEAKER] = CellActorSystem_LoadChars(arc, 7, 0, 0, heapId);
+    wk->resources[RESOURCE_SPEAKER + 2] = CellActorSystem_LoadCellAnims(arc, 8, 9, heapId);
+    wk->resources[RESOURCE_CENTER + 1] = CellActorSystem_LoadPltt(arc, 10, 0, 32, heapId);
+    wk->resources[RESOURCE_CENTER] = CellActorSystem_LoadChars(arc, 11, 0, 0, heapId);
+    wk->resources[RESOURCE_CENTER + 2] = CellActorSystem_LoadCellAnims(arc, 12, 13, heapId);
+    wk->resources[RESOURCE_NOTE + 1] = CellActorSystem_LoadPltt(arc, 14, 0, 64, heapId);
+    wk->resources[RESOURCE_NOTE] = CellActorSystem_LoadChars(arc, 15, 0, 0, heapId);
+    wk->resources[RESOURCE_NOTE + 2] = CellActorSystem_LoadCellAnims(arc, 16, 17, heapId);
+    wk->resources[RESOURCE_BACK_BUTTON + 1] = CellActorSystem_LoadPltt(commonArc, 31, 1, 0, heapId);
+    wk->resources[RESOURCE_BACK_BUTTON] = CellActorSystem_LoadChars(commonArc, 32, 0, 1, heapId);
+    wk->resources[RESOURCE_BACK_BUTTON + 2] = CellActorSystem_LoadCellAnims(arc, 18, 19, heapId);
     GFL_ArcToolFree(commonArc);
     GFL_ArcToolFree(arc);
     for (i = 0; i < ACTOR_COUNT; i++) {
         const MicrophoneTestActorSetup *actor = &sMicrophoneTestActors[i];
 
-        wk->actors[i] = ClActor_Create(wk->unit, wk->resources[actor->resource], wk->resources[actor->resource + 1],
-                                       wk->resources[actor->resource + 2], &sMicrophoneTestActorSetups[actor->setup],
-                                       (u16)actor->surface, heapId);
-        ClActor_SetAutoAnim(wk->actors[i], TRUE);
+        wk->actors[i] = CellActor_Create(wk->unit, wk->resources[actor->resource], wk->resources[actor->resource + 1],
+                                         wk->resources[actor->resource + 2], &sMicrophoneTestActorSetups[actor->setup],
+                                         (u16)actor->surface, heapId);
+        CellActor_SetAutoAnim(wk->actors[i], TRUE);
     }
     for (i = 0; i < NOTE_COUNT; i++) {
-        ClActor_SetVisible(wk->actors[ACTOR_NOTE_FIRST + i], FALSE);
+        CellActor_SetVisible(wk->actors[ACTOR_NOTE_FIRST + i], FALSE);
     }
-    ClActor_SetAffineMode(wk->actors[0], 0);
-    ClActor_SetFlip(wk->actors[0], 1, 1);
+    CellActor_SetAffineMode(wk->actors[0], 0);
+    CellActor_SetFlip(wk->actors[0], 1, 1);
     wk->spawnTimer = NOTE_INTERVAL;
 }
 
 static void MicrophoneTest_FreeActors(MicrophoneTestWork *wk) {
-    ClActUnit_Delete(wk->unit);
+    CellActorUnit_Delete(wk->unit);
 }
 
 static void MicrophoneTest_VBlankCellActor(MicrophoneTestWork *wk) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static void MicrophoneTest_InitBG(MicrophoneTestBG *bg, u32 heapId) {
     u32 i;
 
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sMicrophoneTestLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sMicrophoneTestLCDConfig);
     bg->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
     for (i = 0; i < BG_COUNT; i++) {
         u8 bgNum = sMicrophoneTestBGSetups[i].bg;
 
-        GFL_BGSysCreateBG(bgNum, &sMicrophoneTestBGSetups[i].setup, sMicrophoneTestBGSetups[i].mode);
-        GFL_BGSysClearScr(bgNum);
-        GFL_BGSysClearCharCore(bgNum, 0x20, 0, heapId);
-        GFL_BGSysSetBGEnabled(bgNum, TRUE);
+        GFL_BGSystemCreateBG(bgNum, &sMicrophoneTestBGSetups[i].setup, sMicrophoneTestBGSetups[i].mode);
+        GFL_BGSystemClearScript(bgNum);
+        GFL_BGSystemClearCharCore(bgNum, 0x20, 0, heapId);
+        GFL_BGSystemSetBGEnabled(bgNum, TRUE);
     }
 }
 
@@ -570,52 +571,52 @@ static void MicrophoneTest_FreeBG(MicrophoneTestBG *bg) {
     u32 i;
 
     for (i = 0; i < BG_COUNT; i++) {
-        GFL_BGSysReleaseBG(sMicrophoneTestBGSetups[i].bg);
+        GFL_BGSystemReleaseBG(sMicrophoneTestBGSetups[i].bg);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
 }
 
 static void MicrophoneTest_UpdateBG(MicrophoneTestBG *bg) {
 }
 
 static void MicrophoneTest_LoadGraphics(MicrophoneTestBG *bg, u32 heapId) {
-    GFL_BGSysLoadNCLRDefault(ARCID_MIC_TEST, 0, 0, 0, 0x20, heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_MIC_TEST, 1, 4, 0, 0x20, heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1a0, 0x20, heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1a0, 0x20, heapId);
-    GFL_BGSysLoadNCGRStatic(ARCID_MIC_TEST, 4, 5, 0, 0, FALSE, heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_MIC_TEST, 5, 5, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadNCGRStatic(ARCID_MIC_TEST, 2, 1, 0, 0, FALSE, heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_MIC_TEST, 3, 1, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_MIC_TEST, 0, 0, 0, 0x20, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_MIC_TEST, 1, 4, 0, 0x20, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1a0, 0x20, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1a0, 0x20, heapId);
+    GFL_BGSystemLoadNCGRStatic(ARCID_MIC_TEST, 4, 5, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_MIC_TEST, 5, 5, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadNCGRStatic(ARCID_MIC_TEST, 2, 1, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_MIC_TEST, 3, 1, 0, 0, FALSE, heapId);
 }
 
 static void MicrophoneTest_VBlankBG(MicrophoneTestBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
 static void MicrophoneTest_CreateWindows(MicrophoneTestBG *bg, u32 heapId) {
     int i;
 
-    bg->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MIC_TEST, heapId);
+    bg->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MIC_TEST, heapId);
     for (i = 0; i < WINDOW_COUNT; i++) {
         const MicrophoneTestWindowSetup *setup = &sMicrophoneTestWindowSetups[i];
         GFLBitmap *bitmap;
         StrBuf *str;
         BmpWin *window;
 
-        bg->windows[i] = BmpWin_CreateStatic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette,
-                                             setup->charPos);
-        bitmap = BmpWin_GetBitmap(bg->windows[i]);
+        bg->windows[i] = BmpWindow_CreateStatic(setup->bg, setup->x, setup->y, setup->width, setup->height,
+                                                setup->palette, setup->charPosition);
+        bitmap = BmpWindow_GetBitmap(bg->windows[i]);
         GFL_BitmapFill(bitmap, 0);
-        BmpWin_ClearScreen(bg->windows[i]);
-        str = GFL_MsgDataLoadStrbufNew(bg->msgData, i);
+        BmpWindow_ClearScreen(bg->windows[i]);
+        str = GFL_MessageDataLoadStringBufferNew(bg->msgData, i);
         GFL_TextRendererDrawToBitmapEx(bitmap, setup->textX, 0, str, bg->font, sMicrophoneTestWindowColors[i]);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
         window = bg->windows[i];
-        BmpWin_FlushChar(window);
-        BmpWin_FlushMap(window);
-        GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
+        BmpWindow_FlushChar(window);
+        BmpWindow_FlushMap(window);
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
     }
 }
 
@@ -623,11 +624,11 @@ static void MicrophoneTest_FreeWindows(MicrophoneTestBG *bg) {
     int i;
 
     for (i = 0; i < WINDOW_COUNT; i++) {
-        GFL_BitmapFill(BmpWin_GetBitmap(bg->windows[i]), 0);
-        BmpWin_ClearScreen(bg->windows[i]);
-        BmpWin_Free(bg->windows[i]);
+        GFL_BitmapFill(BmpWindow_GetBitmap(bg->windows[i]), 0);
+        BmpWindow_ClearScreen(bg->windows[i]);
+        BmpWindow_Free(bg->windows[i]);
     }
-    GFL_MsgDataFree(bg->msgData);
+    GFL_MessageDataFree(bg->msgData);
     GFL_FontFree(bg->font);
 }
 
@@ -635,7 +636,7 @@ static void MicrophoneTestMicrophone_Init(MicrophoneTestMicrophone *mic, u32 hea
     u8 *buffer;
     u32 bufferSize;
 
-    setupMic(heapId);
+    setupMicrophone(heapId);
     GCTX_HIDBlockSleep(8);
     bufferSize = 0x120;
     buffer = GFL_HeapAllocate(heapId, bufferSize, FALSE, "mictest.c", 1539);
@@ -650,7 +651,7 @@ static void MicrophoneTestMicrophone_Init(MicrophoneTestMicrophone *mic, u32 hea
     mic->param.size -= 0x20;
     mic->param.full_callback = callback;
     mic->param.full_arg = arg;
-    mic->wasOpen = SndMic_IsOverLimit();
+    mic->wasOpen = SoundMicrophone_IsOverLimit();
 }
 
 static void MicrophoneTestMicrophone_Free(MicrophoneTestMicrophone *mic) {
@@ -662,8 +663,8 @@ static void MicrophoneTestMicrophone_Free(MicrophoneTestMicrophone *mic) {
 static void MicrophoneTestMicrophone_Update(MicrophoneTestMicrophone *mic) {
     BOOL open;
 
-    SndMic_AddCount(1);
-    open = SndMic_IsOverLimit();
+    SoundMicrophone_AddCount(1);
+    open = SoundMicrophone_IsOverLimit();
     if (!open || !mic->wasOpen) {
         if (!mic->asleep) {
             if (mic->sampling) {
@@ -737,7 +738,7 @@ static void MicrophoneTest_OnBufferFull(MICResult result, void *arg) {
     }
     if (level != 0) {
         if (mic->newPeak) {
-            ClActor_SetSequence(wk->actors[ACTOR_CENTER], 1);
+            CellActor_SetSequence(wk->actors[ACTOR_CENTER], 1);
             mic->newPeak = FALSE;
         }
         if (MicrophoneTest_AreNotesFree(wk)) {
@@ -749,12 +750,12 @@ static void MicrophoneTest_OnBufferFull(MICResult result, void *arg) {
                 wk->spawnTimer = NOTE_INTERVAL;
             }
         }
-        ClActor_SetSequence(wk->actors[0], level);
-        ClActor_SetSequence(wk->actors[1], level);
+        CellActor_SetSequence(wk->actors[0], level);
+        CellActor_SetSequence(wk->actors[1], level);
     } else if (level == 0) {
-        ClActor_SetSequence(wk->actors[ACTOR_CENTER], 0);
-        ClActor_SetSequence(wk->actors[0], 0);
-        ClActor_SetSequence(wk->actors[1], 0);
+        CellActor_SetSequence(wk->actors[ACTOR_CENTER], 0);
+        CellActor_SetSequence(wk->actors[0], 0);
+        CellActor_SetSequence(wk->actors[1], 0);
     }
     sMicrophoneTestBufferFullCount++;
 }
@@ -816,7 +817,7 @@ static void MicrophoneTestNote_Start(TCBManager *tcbManager, CellActor *actor, M
                                      fx32 speed, int angle, int swayRadius, u32 delay) {
     MicrophoneTestNote *work;
 
-    note->task = GFL_TCBMgrAddTask(tcbManager, MicrophoneTestNote_Task, note, 0);
+    note->task = GFL_TCBManagerAddTask(tcbManager, MicrophoneTestNote_Task, note, 0);
     work = GFL_TCBGetData(note->task);
     work->actor = actor;
     work->delay = delay;
@@ -829,8 +830,8 @@ static void MicrophoneTestNote_Start(TCBManager *tcbManager, CellActor *actor, M
     work->phase = 0;
     work->phaseStep = FX32_CONST(6);
     work->swayRadius = swayRadius;
-    ClActor_SetPosAxis(work->actor, x, 0);
-    ClActor_SetPosAxis(work->actor, y, 1);
+    CellActor_SetPositionAxis(work->actor, x, 0);
+    CellActor_SetPositionAxis(work->actor, y, 1);
 }
 
 static void MicrophoneTestNote_Task(TCB *tcb, void *data) {
@@ -842,7 +843,7 @@ static void MicrophoneTestNote_Task(TCB *tcb, void *data) {
     if (note->delay != 0) {
         note->delay--;
         if (note->delay == 0) {
-            ClActor_SetVisible(note->actor, TRUE);
+            CellActor_SetVisible(note->actor, TRUE);
         }
         return;
     }
@@ -855,10 +856,10 @@ static void MicrophoneTestNote_Task(TCB *tcb, void *data) {
     }
     sway = (GFL_MathSinDeg(note->phase >> FX32_SHIFT) * note->swayRadius) >> FX32_SHIFT;
     x += sway;
-    ClActor_SetPosAxis(note->actor, x, 0);
-    ClActor_SetPosAxis(note->actor, y, 1);
+    CellActor_SetPositionAxis(note->actor, x, 0);
+    CellActor_SetPositionAxis(note->actor, y, 1);
     if (y < -16) {
-        ClActor_SetVisible(note->actor, FALSE);
+        CellActor_SetVisible(note->actor, FALSE);
         GFL_TCBRemove(tcb);
         note->task = NULL;
     }

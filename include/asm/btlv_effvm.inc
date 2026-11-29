@@ -553,7 +553,7 @@ ScriptStart:
     .4byte \unused5
     .endm
 
-    // Fades the stage's, the field's or the palettes' colors (BtlvEffect_StartPaletteFade)
+    // Fades the stage's, the field's or the palettes' colors (BattleViewEffect_StartPaletteFade)
     .macro PaletteFade fade, evy, target_evy, wait, color
     EffvmCommand 42
     .4byte \fade
@@ -563,7 +563,7 @@ ScriptStart:
     .4byte \color
     .endm
 
-    // Hides or shows the stage, the field or BG 3 (BtlvEffect_SetVanish)
+    // Hides or shows the stage, the field or BG 3 (BattleViewEffect_SetVanish)
     .macro SetVanish what, hide
     EffvmCommand 43
     .4byte \what

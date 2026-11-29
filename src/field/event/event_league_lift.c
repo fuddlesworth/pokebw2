@@ -64,7 +64,7 @@ static GameEventReturnCode EventLeagueLiftWarp_Callback(GameEvent *event, u32 *s
     VecFx32 translation;
     VecFx32 pos;
     FieldPlayer *player;
-    VecFx32 spawnPos;
+    VecFx32 spawnPosition;
 
     switch (*state) {
     case LEAGUE_LIFT_WARP_STEP_PREPARE_CAMERA:
@@ -81,14 +81,14 @@ static GameEventReturnCode EventLeagueLiftWarp_Callback(GameEvent *event, u32 *s
         break;
     case LEAGUE_LIFT_WARP_STEP_LOAD_CURVE:
         data->curve = GFL_G3DCurveLoadFileAll(Field_GetHeapID(field), 0x9b, 0x18);
-        GFL_SEPlayKeepVol(SEQ_SE_FLD_148, GFL_SndSeqGetPlayerIndex(SEQ_SE_FLD_148));
+        GFL_SEPlayKeepVol(SEQ_SE_FLD_148, GFL_SoundSequenceGetPlayerIndex(SEQ_SE_FLD_148));
         (*state)++;
         break;
     case LEAGUE_LIFT_WARP_STEP_LOWER:
         GFL_G3DCurveGetNowTranslation(data->curve, &translation);
         FieldExpObj_GetActorMatrixPtr(Field_GetExpObjSystem(field), 0, 0)->translation.y = translation.y;
         player = Field_GetPlayer(field);
-        FieldPlayer_GetWPos(player, &pos);
+        FieldPlayer_GetWPosition(player, &pos);
         pos.y = translation.y;
         FieldPlayer_SetWPosition(player, &pos);
         if (GFL_G3DCurveFrameStepLoop(data->curve, FX32_ONE)) {
@@ -102,11 +102,11 @@ static GameEventReturnCode EventLeagueLiftWarp_Callback(GameEvent *event, u32 *s
         (*state)++;
         break;
     case LEAGUE_LIFT_WARP_STEP_MAP_CHANGE:
-        spawnPos.x = 0;
-        spawnPos.y = 0;
-        spawnPos.z = 0;
-        GameEvent_ChainNext(event,
-                            EventMapChange_CreateGridDefault(gsys, field, ZONE_POKEMON_LEAGUE_3, &spawnPos, DIR_DOWN));
+        spawnPosition.x = 0;
+        spawnPosition.y = 0;
+        spawnPosition.z = 0;
+        GameEvent_ChainNext(
+            event, EventMapChange_CreateGridDefault(gsys, field, ZONE_POKEMON_LEAGUE_3, &spawnPosition, DIR_DOWN));
         (*state)++;
         break;
     case LEAGUE_LIFT_WARP_STEP_ARRIVAL:
@@ -211,8 +211,8 @@ static GameEventReturnCode EventLeagueLiftArrival_Callback(GameEvent *event, u32
         }
         if (done) {
             GFL_G3DCurveFree(data->curve);
-            GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(SEQ_SE_FLD_148));
-            GFL_SndSEPlay(SEQ_SE_FLD_94);
+            GFL_SoundPlayerStop(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_FLD_148));
+            GFL_SoundSEPlay(SEQ_SE_FLD_94);
             shake.amplitudeX = 2;
             shake.amplitudeY = 0;
             shake.period = 3;
@@ -238,7 +238,7 @@ static GameEventReturnCode EventLeagueLiftArrival_Callback(GameEvent *event, u32
     case LEAGUE_LIFT_ARRIVAL_STEP_PLACE_ON_GROUND:
         player = Field_GetPlayer(data->field);
         actor = FieldPlayer_GetActor(player);
-        FieldPlayer_GetWPos(player, &pos);
+        FieldPlayer_GetWPosition(player, &pos);
         GetHeightFromMap(actor, &pos, &height);
         pos.y = height;
         FieldPlayer_SetWPosition(player, &pos);

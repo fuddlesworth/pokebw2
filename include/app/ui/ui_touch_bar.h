@@ -27,9 +27,9 @@ enum {
 
 typedef struct {
     s32 icon;
-    ClActorPos pos;
-    u16 charRes;
-    u16 plttRes;
+    CellActorPosition pos;
+    u16 charResource;
+    u16 plttResource;
     u16 cellRes;
     // The animations of the icon at rest, inactive, pressed and, for an icon that toggles, toggled
     u16 anims[4];

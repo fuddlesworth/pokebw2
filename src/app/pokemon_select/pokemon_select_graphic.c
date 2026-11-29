@@ -47,7 +47,7 @@ static void PokemonSelectBG_Init(PokemonSelectBG *bg, HeapID heapId);
 static void PokemonSelectBG_Free(PokemonSelectBG *bg);
 static void PokemonSelectBG_Update(PokemonSelectBG *bg);
 static void PokemonSelectBG_VBlank(PokemonSelectBG *bg);
-static void PokemonSelectCellActor_Init(PokemonSelectCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+static void PokemonSelectCellActor_Init(PokemonSelectCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
                                         HeapID heapId);
 static void PokemonSelectCellActor_Free(PokemonSelectCellActor *cellActor);
 static void PokemonSelectCellActor_Update(PokemonSelectCellActor *cellActor);
@@ -63,8 +63,10 @@ static const VecFx32 sPokemonSelectCameraTarget = { 0, 0, 0 };
 static const VecFx32 sPokemonSelectCameraPosition = { FX32_CONST(6.7), FX32_CONST(6.7), FX32_CONST(17.3) };
 static const VecFx32 sPokemonSelectCameraUpVector = { 0, FX32_CONST(2.6), 0 };
 
-static const BGSysLCDConfig sPokemonSelectLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
-static const ClActSysSetup sPokemonSelectCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const BGSystemLCDConfig sPokemonSelectLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                           GX_BG0_AS_3D };
+static const CellActorSystemSetup sPokemonSelectCellActorSetup = { 0, 0,  0,  512, 4,  124, 4, 124,
+                                                                   0, 32, 32, 32,  32, 16,  16 };
 
 static const Light sPokemonSelectLights[] = {
     { { 0, -FX16_ONE, 0 }, GX_RGB(16, 16, 16) },
@@ -73,7 +75,7 @@ static const Light sPokemonSelectLights[] = {
     { { 0, -FX16_ONE, 0 }, GX_RGB(16, 16, 16) },
 };
 
-static const BGSysVRAMConfig sPokemonSelectVRAMConfig = {
+static const BGSystemVRAMConfig sPokemonSelectVRAMConfig = {
     GX_VRAM_BG_64_E,   GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_16_F,  GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,      GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_01_AB, GX_VRAM_TEXPLTT_0_G,     GX_OBJVRAMMODE_CHAR_1D_32K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -117,7 +119,7 @@ static const PokemonSelectBGSetup sPokemonSelectBGSetups[6] = {
 static void PokemonSelectGraphic_G3DInit(void) {
     u32 i;
 
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
     G2_SetBG0Priority(0);
     G3X_SetShading(GX_SHADING_HIGHLIGHT);
     G3X_AntiAlias(TRUE);
@@ -128,9 +130,9 @@ static void PokemonSelectGraphic_G3DInit(void) {
     G3X_SetClearColor(GX_RGB(0, 0, 0), 0, 0x7fff, 63, FALSE);
     G3_ViewPort(0, 0, 255, 191);
     for (i = 0; i < NELEMS(sPokemonSelectLights); i++) {
-        GFL_G3DSysLightSet(i, &sPokemonSelectLights[i]);
+        GFL_G3DSystemLightSet(i, &sPokemonSelectLights[i]);
     }
-    GFL_G3DSysSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_W);
+    GFL_G3DSystemSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_W);
 }
 
 PokemonSelectGraphic *PokemonSelectGraphic_Create(u32 layout, HeapID heapId) {
@@ -142,12 +144,12 @@ PokemonSelectGraphic *PokemonSelectGraphic_Create(u32 layout, HeapID heapId) {
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sPokemonSelectVRAMConfig);
-    GFL_BGSysSetDisplayLayout(layout);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sPokemonSelectVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(layout);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     PokemonSelectBG_Init(&graphic->bg, heapId);
     PokemonSelectCellActor_Init(&graphic->cellActor, &sPokemonSelectVRAMConfig, heapId);
@@ -202,14 +204,14 @@ static void PokemonSelectBG_Init(PokemonSelectBG *bg, HeapID heapId) {
     u32 i;
 
     MI_CpuFill8(bg, 0, sizeof(PokemonSelectBG));
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sPokemonSelectLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sPokemonSelectLCDConfig);
     for (i = 0; i < NELEMS(sPokemonSelectBGSetups); i++) {
-        GFL_BGSysCreateBG(sPokemonSelectBGSetups[i].bg, &sPokemonSelectBGSetups[i].setup,
-                          sPokemonSelectBGSetups[i].mode);
-        GFL_BGSysClearBG(sPokemonSelectBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sPokemonSelectBGSetups[i].bg, sPokemonSelectBGSetups[i].enabled);
+        GFL_BGSystemCreateBG(sPokemonSelectBGSetups[i].bg, &sPokemonSelectBGSetups[i].setup,
+                             sPokemonSelectBGSetups[i].mode);
+        GFL_BGSystemClearBG(sPokemonSelectBGSetups[i].bg);
+        GFL_BGSystemSetBGEnabled(sPokemonSelectBGSetups[i].bg, sPokemonSelectBGSetups[i].enabled);
     }
 }
 
@@ -217,10 +219,10 @@ static void PokemonSelectBG_Free(PokemonSelectBG *bg) {
     u32 i;
 
     for (i = 0; i < NELEMS(sPokemonSelectBGSetups); i++) {
-        GFL_BGSysReleaseBG(sPokemonSelectBGSetups[i].bg);
+        GFL_BGSystemReleaseBG(sPokemonSelectBGSetups[i].bg);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     MI_CpuFill8(bg, 0, sizeof(PokemonSelectBG));
 }
 
@@ -228,31 +230,31 @@ static void PokemonSelectBG_Update(PokemonSelectBG *bg) {
 }
 
 static void PokemonSelectBG_VBlank(PokemonSelectBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
-static void PokemonSelectCellActor_Init(PokemonSelectCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+static void PokemonSelectCellActor_Init(PokemonSelectCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
                                         HeapID heapId) {
     MI_CpuFill8(cellActor, 0, sizeof(PokemonSelectCellActor));
-    ClActSys_Create(&sPokemonSelectCellActorSetup, vramConfig, heapId);
-    cellActor->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(cellActor->unit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&sPokemonSelectCellActorSetup, vramConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(128, 0, heapId);
+    CellActorUnit_UseSystemRenderer(cellActor->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void PokemonSelectCellActor_Free(PokemonSelectCellActor *cellActor) {
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(PokemonSelectCellActor));
 }
 
 static void PokemonSelectCellActor_Update(PokemonSelectCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void PokemonSelectCellActor_VBlank(PokemonSelectCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static CellActorUnit *PokemonSelectCellActor_GetUnit(PokemonSelectCellActor *cellActor) {
@@ -260,7 +262,7 @@ static CellActorUnit *PokemonSelectCellActor_GetUnit(PokemonSelectCellActor *cel
 }
 
 static void PokemonSelectG3dSystem_Init(PokemonSelectG3dSystem *g3d, HeapID heapId) {
-    GFL_G3DSysCreate(FALSE, 2, 0, 1, 0x1000, heapId, PokemonSelectGraphic_G3DInit);
+    GFL_G3DSystemCreate(FALSE, 2, 0, 1, 0x1000, heapId, PokemonSelectGraphic_G3DInit);
     g3d->camera =
         GFL_G3DCameraCreate(G3DCAM_PROJECTION_PERSPECTIVE, FX_SinIdx(DEG_TO_IDX(85)), FX_CosIdx(DEG_TO_IDX(85)),
                             FX32_CONST(4.0 / 3.0), 0, FX32_ONE, FX32_CONST(1024), 0, &sPokemonSelectCameraPosition,
@@ -269,17 +271,17 @@ static void PokemonSelectG3dSystem_Init(PokemonSelectG3dSystem *g3d, HeapID heap
 
 static void PokemonSelectG3dSystem_Free(PokemonSelectG3dSystem *g3d) {
     GFL_G3DCameraFree(g3d->camera);
-    GFL_G3DSysFree();
+    GFL_G3DSystemFree();
 }
 
 static void PokemonSelectG3dSystem_Begin(PokemonSelectG3dSystem *g3d) {
-    GFL_G3DSysReset();
+    GFL_G3DSystemReset();
     GFL_G3DCameraFlush(g3d->camera);
-    GFL_G3DSysMtxViewFlush();
+    GFL_G3DSystemMtxViewFlush();
 }
 
 static void PokemonSelectG3dSystem_End(PokemonSelectG3dSystem *g3d) {
-    GFL_G3DSysReqSwapBuffers();
+    GFL_G3DSystemRequestSwapBuffers();
 }
 
 static G3DCamera *PokemonSelectG3dSystem_GetCamera(PokemonSelectG3dSystem *g3d) {

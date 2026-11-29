@@ -25,7 +25,7 @@ typedef struct {
 GameEventReturnCode EventWorldTournamentWifi_Callback(GameEvent *event, u32 *state, void *data);
 
 // Called through GameEvent_CreateOverlayDelegate, by a script command in overlay 56
-GameEvent *EventWbtWifi_Create(GameSystem *gsys, void *args) {
+GameEvent *EventWorldTournamentWifi_Create(GameSystem *gsys, void *args) {
     Field *field = GSYS_GetField(gsys);
     GameEvent *event =
         GameEvent_Create(gsys, NULL, EventWorldTournamentWifi_Callback, sizeof(EventWorldTournamentWifi));
@@ -40,8 +40,8 @@ GameEvent *EventWbtWifi_Create(GameSystem *gsys, void *args) {
     param = wk->param;
     param->gsys = gsys;
     param->gameData = GSYS_GetGameData(gsys);
-    if (GameCommSys_BootCheck(GSYS_GetGameCommSystem(gsys))) {
-        GameCommSys_ExitReq(GSYS_GetGameCommSystem(gsys));
+    if (GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
+        GameCommSystem_ExitRequest(GSYS_GetGameCommSystem(gsys));
     }
     return event;
 }
@@ -52,7 +52,7 @@ GameEventReturnCode EventWorldTournamentWifi_Callback(GameEvent *event, u32 *sta
     switch (*state) {
     case STEP_WAIT_COMM_EXIT:
         // Wait for the comm system to shut down
-        if (!GameCommSys_BootCheck(GSYS_GetGameCommSystem(wk->gsys))) {
+        if (!GameCommSystem_BootCheck(GSYS_GetGameCommSystem(wk->gsys))) {
             *state = STEP_START_DOWNLOAD;
         }
         break;

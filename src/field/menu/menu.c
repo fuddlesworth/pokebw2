@@ -278,7 +278,7 @@ FieldMenu *FieldMenu_Create(HeapID heapId, HeapID tmpHeapId, FieldSubscreen *sub
     menu->zoneId = PlayerState_GetZoneID(GSYS_GetPlayerState(gsys));
     menu->eventWork = GameData_GetEventWork(gameData);
     menu->playerInfo = GetGameDataPlayerInfo(gameData);
-    menu->messageBGSystem = Field_GetMsgBGSys(field);
+    menu->messageBGSystem = Field_GetMessageBGSystem(field);
     menu->cursorX = 0;
     menu->cursorY = 0;
     menu->cursorDirty = menu->keyMode = GCTX_HIDIsUsingTouch() ^ TRUE;
@@ -287,13 +287,13 @@ FieldMenu *FieldMenu_Create(HeapID heapId, HeapID tmpHeapId, FieldSubscreen *sub
     menu->printQueue = PrintQueue_CreateDefault(menu->heapId);
     menu->scrollDirty = FALSE;
     menu->scrollY = 0;
-    arc = GFL_ArcSysCreateFileHandle(ARCID_FIELD_MENU, menu->tmpHeapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_FIELD_MENU, menu->tmpHeapId);
     menuType = FieldMenu_GetMenuType(gameData, menu->eventWork, menu->zoneId);
     menu->menuType = menuType;
     FieldMenu_LoadResources(menu, arc, menuType, menu->messageBGSystem);
     LoadFieldMenuTexts(menu, arc, menuType);
     GFL_ArcToolFree(arc);
-    GFL_BGSysSetBGEnabled(1, TRUE);
+    GFL_BGSystemSetBGEnabled(1, TRUE);
     if (open == TRUE) {
         menu->cursorX = 0;
         menu->cursorY = 0;
@@ -304,9 +304,9 @@ FieldMenu *FieldMenu_Create(HeapID heapId, HeapID tmpHeapId, FieldSubscreen *sub
         FieldMenu_SetCursorItem(menu, GameData_GetFieldMenuItem(gameData));
         menu->cursorDirty = TRUE;
         if (menu->keyMode) {
-            ClActor_SetVisible(menu->cursor, TRUE);
+            CellActor_SetVisible(menu->cursor, TRUE);
         } else {
-            ClActor_SetVisible(menu->cursor, FALSE);
+            CellActor_SetVisible(menu->cursor, FALSE);
         }
     }
     GFL_NetSetIconScreen(FALSE, menu->tmpHeapId);
@@ -327,31 +327,31 @@ void FieldMenu_Free(FieldMenu *menu) {
     }
     FieldMenu_RestoreSubscreenOnCancel(menu);
     GFL_TCBRemove(menu->vblankTcb);
-    ClActor_Delete(menu->returnButton);
-    ClActor_Delete(menu->cursor);
-    ClActRenderer_Delete(menu->renderer);
-    ClActUnit_Delete(menu->actUnit);
-    ClActSys_FreeCellAnims(menu->menuCellAnims);
-    ClActSys_FreeChars(menu->menuChars);
-    ClActSys_FreePltt(menu->menuPalette);
-    ClActSys_FreeCellAnims(menu->commonCellAnims);
-    ClActSys_FreeChars(menu->commonChars);
-    ClActSys_FreePltt(menu->commonPalette);
-    GFL_BGSysMoveBG(6, BG_MOVE_SET_Y, 0);
-    GFL_BGSysReleaseBG(7);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(6);
+    CellActor_Delete(menu->returnButton);
+    CellActor_Delete(menu->cursor);
+    CellActorRenderer_Delete(menu->renderer);
+    CellActorUnit_Delete(menu->actUnit);
+    CellActorSystem_FreeCellAnims(menu->menuCellAnims);
+    CellActorSystem_FreeChars(menu->menuChars);
+    CellActorSystem_FreePltt(menu->menuPalette);
+    CellActorSystem_FreeCellAnims(menu->commonCellAnims);
+    CellActorSystem_FreeChars(menu->commonChars);
+    CellActorSystem_FreePltt(menu->commonPalette);
+    GFL_BGSystemMoveBG(6, BG_MOVE_SET_Y, 0);
+    GFL_BGSystemReleaseBG(7);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(6);
     PrintQueue_Clear(menu->printQueue);
     PrintQueue_Free(menu->printQueue);
     GFL_HeapFree(menu);
 }
 
 static void FieldMenu_EnableBGs(void) {
-    GFL_BGSysLoadScr(6);
-    GFL_BGSysSetBGEnabled(4, TRUE);
-    GFL_BGSysSetBGEnabled(5, TRUE);
-    GFL_BGSysSetBGEnabled(6, TRUE);
-    GFL_BGSysSetBGEnabled(7, TRUE);
+    GFL_BGSystemLoadScript(6);
+    GFL_BGSystemSetBGEnabled(4, TRUE);
+    GFL_BGSystemSetBGEnabled(5, TRUE);
+    GFL_BGSystemSetBGEnabled(6, TRUE);
+    GFL_BGSystemSetBGEnabled(7, TRUE);
 }
 
 void FieldMenu_Update(FieldMenu *menu) {
@@ -365,7 +365,7 @@ void FieldMenu_Update(FieldMenu *menu) {
                 FieldMenu_FlushItem(menu, &menu->items[i]);
             }
             if (menu->scrollY != 0) {
-                GFL_SndSEPlay(SEQ_SE_OPEN1);
+                GFL_SoundSEPlay(SEQ_SE_OPEN1);
                 menu->state = FIELD_MENU_STATE_SCROLL_IN;
             } else {
                 menu->state = FIELD_MENU_STATE_WAIT_WIPE;
@@ -396,37 +396,37 @@ void FieldMenu_Update(FieldMenu *menu) {
         FieldMenu_UpdateCursor(menu);
         break;
     case FIELD_MENU_STATE_WAIT_RETURN_BUTTON:
-        if (!ClActor_IsAnimActive(menu->returnButton)) {
+        if (!CellActor_IsAnimActive(menu->returnButton)) {
             menu->state = FIELD_MENU_STATE_DECIDE;
-            GFL_BGSysSetBGEnabled(5, TRUE);
-            GFL_BGSysSetBGEnabled(6, TRUE);
-            GFL_BGSysSetBGEnabled(7, TRUE);
-            GFL_BGSysSetBGEnabled(4, TRUE);
+            GFL_BGSystemSetBGEnabled(5, TRUE);
+            GFL_BGSystemSetBGEnabled(6, TRUE);
+            GFL_BGSystemSetBGEnabled(7, TRUE);
+            GFL_BGSystemSetBGEnabled(4, TRUE);
         }
         break;
     case FIELD_MENU_STATE_DECIDE:
         if (menu->cancel == TRUE || menu->cursorY == FIELD_MENU_ROW_BOTTOM) {
             menu->state = FIELD_MENU_STATE_SCROLL_OUT;
-            GFL_SndSEPlay(SEQ_SE_CLOSE1);
-            GFL_BGSysSetBGEnabled(4, FALSE);
-            GFL_BGSysSetBGEnabled(5, TRUE);
-            GFL_BGSysSetBGEnabled(6, TRUE);
-            GFL_BGSysSetBGEnabled(7, TRUE);
-            ClActor_SetVisible(menu->returnButton, FALSE);
+            GFL_SoundSEPlay(SEQ_SE_CLOSE1);
+            GFL_BGSystemSetBGEnabled(4, FALSE);
+            GFL_BGSystemSetBGEnabled(5, TRUE);
+            GFL_BGSystemSetBGEnabled(6, TRUE);
+            GFL_BGSystemSetBGEnabled(7, TRUE);
+            CellActor_SetVisible(menu->returnButton, FALSE);
         } else if (menu->currentItem->icon != NULL) {
             menu->decideFrames = 0;
             FieldMenu_SetCursorPosition(menu, menu->currentItem->cursorX, menu->currentItem->cursorY);
-            ClActor_SetSequence(menu->cursor, 1);
-            ClActor_SetVisible(menu->cursor, TRUE);
+            CellActor_SetSequence(menu->cursor, 1);
+            CellActor_SetVisible(menu->cursor, TRUE);
             menu->state = FIELD_MENU_STATE_WAIT_CURSOR;
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         } else {
             menu->state = FIELD_MENU_STATE_SELECTED;
         }
         break;
     case FIELD_MENU_STATE_WAIT_CURSOR:
         menu->decideFrames++;
-        if (!ClActor_IsAnimActive(menu->cursor)) {
+        if (!CellActor_IsAnimActive(menu->cursor)) {
             menu->state = FIELD_MENU_STATE_SELECTED;
         }
         break;
@@ -454,36 +454,36 @@ void FieldMenu_Update(FieldMenu *menu) {
 
 // Scrolls the actors with the BGs, hiding the icons that leave the screen
 static void FieldMenu_ScrollActors(FieldMenu *menu) {
-    ClActorPos scroll;
-    ClActorPos iconPosition;
-    ClActorPos cursorPos;
+    CellActorPosition scroll;
+    CellActorPosition iconPosition;
+    CellActorPosition cursorPos;
     u8 i;
 
     scroll.x = 0;
     scroll.y = -menu->scrollY;
-    ClActRenderer_SetSurfacePos(menu->renderer, 0, &scroll);
+    CellActorRenderer_SetSurfacePosition(menu->renderer, 0, &scroll);
     for (i = 0; i < FIELD_MENU_SLOT_COUNT; i++) {
         if (menu->items[i].icon != NULL && menu->items[i].itemId != FIELD_MENU_ITEM_NONE) {
-            ClActor_GetSurfacePos(menu->items[i].icon, &iconPosition, 0);
+            CellActor_GetSurfacePosition(menu->items[i].icon, &iconPosition, 0);
             if (iconPosition.y < 0xd0) {
-                ClActor_SetVisible(menu->items[i].icon, TRUE);
+                CellActor_SetVisible(menu->items[i].icon, TRUE);
             } else {
-                ClActor_SetVisible(menu->items[i].icon, FALSE);
+                CellActor_SetVisible(menu->items[i].icon, FALSE);
             }
         }
     }
-    ClActor_GetSurfacePos(menu->cursor, &cursorPos, 0);
+    CellActor_GetSurfacePosition(menu->cursor, &cursorPos, 0);
     if (menu->keyMode && cursorPos.y < 0xd6) {
-        ClActor_SetVisible(menu->cursor, TRUE);
+        CellActor_SetVisible(menu->cursor, TRUE);
     } else {
-        ClActor_SetVisible(menu->cursor, FALSE);
+        CellActor_SetVisible(menu->cursor, FALSE);
     }
 }
 
 void FieldMenu_UpdateScroll(FieldMenu *menu) {
     if (menu->scrollDirty == TRUE) {
-        GFL_BGSysMoveBGReq(5, BG_MOVE_SET_Y, -menu->scrollY);
-        GFL_BGSysMoveBGReq(6, BG_MOVE_SET_Y, -5 - menu->scrollY);
+        GFL_BGSystemMoveBGRequest(5, BG_MOVE_SET_Y, -menu->scrollY);
+        GFL_BGSystemMoveBGRequest(6, BG_MOVE_SET_Y, -5 - menu->scrollY);
         menu->scrollDirty = FALSE;
     }
 }
@@ -496,71 +496,71 @@ static void FieldMenu_LoadResources(FieldMenu *menu, ArcTool *arc, u8 menuType, 
     static const BGSetup sFieldMenuBG5Setup = { 0, 0, 0x1000, 0, 2, 0, 0xe, 0, 0x5800, 0, 3, 0, 0 };
 
     ArcTool *common;
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     GXS_SetMasterBrightness(-16);
-    GFL_BGSysCreateBG(5, &sFieldMenuBG5Setup, BGMODE_TEXT);
-    GFL_BGSysSetBGEnabled(5, TRUE);
-    GFL_BGSysClearScr(5);
-    GFL_BGSysCreateBG(6, &sFieldMenuBG6Setup, BGMODE_TEXT);
-    GFL_BGSysSetBGEnabled(6, TRUE);
-    GFL_BGSysClearScr(6);
-    GFL_BGSysCreateBG(7, &sFieldMenuBG7Setup, BGMODE_TEXT);
-    GFL_BGSysSetBGEnabled(7, TRUE);
-    GFL_BGSysClearScr(7);
-    GFL_BGSysMoveBG(6, BG_MOVE_SET_Y, -5);
+    GFL_BGSystemCreateBG(5, &sFieldMenuBG5Setup, BGMODE_TEXT);
+    GFL_BGSystemSetBGEnabled(5, TRUE);
+    GFL_BGSystemClearScript(5);
+    GFL_BGSystemCreateBG(6, &sFieldMenuBG6Setup, BGMODE_TEXT);
+    GFL_BGSystemSetBGEnabled(6, TRUE);
+    GFL_BGSystemClearScript(6);
+    GFL_BGSystemCreateBG(7, &sFieldMenuBG7Setup, BGMODE_TEXT);
+    GFL_BGSystemSetBGEnabled(7, TRUE);
+    GFL_BGSystemClearScript(7);
+    GFL_BGSystemMoveBG(6, BG_MOVE_SET_Y, -5);
     // Each version's colors
 #ifdef BLACK2
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, 4, 0, 0, menu->tmpHeapId);
 #else
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, 4, 0, 0, menu->tmpHeapId);
 #endif
-    GFL_BGSysLoadArcNCGRStatic(arc, 3, 5, 0, 0, FALSE, menu->tmpHeapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, FIELD_MENU_SCREEN_FILES[menuType], 5, 0, 0, FALSE, menu->tmpHeapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 0x10, 7, 0, 0, FALSE, menu->tmpHeapId);
-    menu->menuPalette = ClActSys_LoadPlttRange(arc, 2, CLACT_VRAM_SUB, 0, 0, 11, menu->heapId);
-    menu->menuChars = ClActSys_LoadChars(arc, 0xf, FALSE, CLACT_VRAM_SUB, menu->heapId);
-    menu->menuCellAnims = ClActSys_LoadCellAnims(arc, 0x1f, 0x2a, menu->heapId);
-    common = GFL_ArcSysCreateFileHandle(getUINarcIdx(), menu->tmpHeapId);
-    menu->commonPalette = ClActSys_LoadPlttRange(common, AppMenuCommon_GetTouchBarPaletteFile(), CLACT_VRAM_SUB, 0x160,
-                                                 0, 2, menu->heapId);
-    menu->commonChars =
-        ClActSys_LoadChars(common, AppMenuCommon_GetTouchBarCharFile(), FALSE, CLACT_VRAM_SUB, menu->heapId);
-    menu->commonCellAnims = ClActSys_LoadCellAnims(common, AppMenuCommon_GetTouchBarCellFile(0),
-                                                   AppMenuCommon_GetTouchBarAnimFile(0), menu->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 3, 5, 0, 0, FALSE, menu->tmpHeapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, FIELD_MENU_SCREEN_FILES[menuType], 5, 0, 0, FALSE, menu->tmpHeapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 0x10, 7, 0, 0, FALSE, menu->tmpHeapId);
+    menu->menuPalette = CellActorSystem_LoadPlttRange(arc, 2, CELL_ACTOR_VRAM_SUB, 0, 0, 11, menu->heapId);
+    menu->menuChars = CellActorSystem_LoadChars(arc, 0xf, FALSE, CELL_ACTOR_VRAM_SUB, menu->heapId);
+    menu->menuCellAnims = CellActorSystem_LoadCellAnims(arc, 0x1f, 0x2a, menu->heapId);
+    common = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), menu->tmpHeapId);
+    menu->commonPalette = CellActorSystem_LoadPlttRange(common, AppMenuCommon_GetTouchBarPaletteFile(),
+                                                        CELL_ACTOR_VRAM_SUB, 0x160, 0, 2, menu->heapId);
+    menu->commonChars = CellActorSystem_LoadChars(common, AppMenuCommon_GetTouchBarCharFile(), FALSE,
+                                                  CELL_ACTOR_VRAM_SUB, menu->heapId);
+    menu->commonCellAnims = CellActorSystem_LoadCellAnims(common, AppMenuCommon_GetTouchBarCellFile(0),
+                                                          AppMenuCommon_GetTouchBarAnimFile(0), menu->heapId);
     GFL_ArcToolFree(common);
-    GFL_BGSysLoadScr(5);
-    menu->actUnit = ClActUnit_Create(8, 0, menu->heapId);
+    GFL_BGSystemLoadScript(5);
+    menu->actUnit = CellActorUnit_Create(8, 0, menu->heapId);
     {
-        ClActSurfaceSetup surface = { 0, 0, 0x100, 0xbf, 1, 0 };
+        CellActorSurfaceSetup surface = { 0, 0, 0x100, 0xbf, 1, 0 };
 
-        menu->renderer = ClActRenderer_Create(&surface, 1, menu->heapId);
+        menu->renderer = CellActorRenderer_Create(&surface, 1, menu->heapId);
     }
-    ClActUnit_SetRenderer(menu->actUnit, menu->renderer);
+    CellActorUnit_SetRenderer(menu->actUnit, menu->renderer);
     setup.x = 0x40;
     setup.y = 0x2c;
     setup.sequence = 0;
     setup.priority = 0;
     setup.bgPriority = 0;
-    menu->cursor =
-        ClActor_Create(menu->actUnit, menu->menuChars, menu->menuPalette, menu->menuCellAnims, &setup, 0, menu->heapId);
-    ClActor_SetAutoAnimSpeed(menu->cursor, FX32_ONE);
-    ClActor_SetAutoAnim(menu->cursor, TRUE);
-    ClActor_SetBgPriority(menu->cursor, 2);
+    menu->cursor = CellActor_Create(menu->actUnit, menu->menuChars, menu->menuPalette, menu->menuCellAnims, &setup, 0,
+                                    menu->heapId);
+    CellActor_SetAutoAnimSpeed(menu->cursor, FX32_ONE);
+    CellActor_SetAutoAnim(menu->cursor, TRUE);
+    CellActor_SetBgPriority(menu->cursor, 2);
     setup.x = 0xe0;
     setup.y = 0xa8;
-    menu->returnButton = ClActor_Create(menu->actUnit, menu->commonChars, menu->commonPalette, menu->commonCellAnims,
-                                        &setup, 0, menu->heapId);
-    ClActor_SetAutoAnimSpeed(menu->returnButton, FX32_ONE);
-    ClActor_SetAutoAnim(menu->returnButton, TRUE);
-    ClActor_SetVisible(menu->returnButton, TRUE);
-    ClActor_SetAutoAnimSpeed(menu->returnButton, FX32_CONST(2));
+    menu->returnButton = CellActor_Create(menu->actUnit, menu->commonChars, menu->commonPalette, menu->commonCellAnims,
+                                          &setup, 0, menu->heapId);
+    CellActor_SetAutoAnimSpeed(menu->returnButton, FX32_ONE);
+    CellActor_SetAutoAnim(menu->returnButton, TRUE);
+    CellActor_SetVisible(menu->returnButton, TRUE);
+    CellActor_SetAutoAnimSpeed(menu->returnButton, FX32_CONST(2));
 }
 
 void FieldMenu_LoadBar(HeapID heapId, BOOL hideBg4) {
     FieldMenu_LoadBottomBar(heapId, 4);
     if (hideBg4) {
-        GFL_BGSysSetBGEnabled(4, FALSE);
+        GFL_BGSystemSetBGEnabled(4, FALSE);
     }
 }
 
@@ -598,7 +598,7 @@ static int FieldMenu_CountItems(u8 menuType) {
 
 static void LoadFieldMenuTexts(FieldMenu *menu, ArcTool *arc, u8 menuType) {
     FieldMenuItemSetup setup;
-    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_FIELD_MENU, menu->tmpHeapId);
+    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_FIELD_MENU, menu->tmpHeapId);
     const u32 *items;
     u8 i;
 
@@ -610,17 +610,17 @@ static void LoadFieldMenuTexts(FieldMenu *menu, ArcTool *arc, u8 menuType) {
         u32 itemId = items[i];
 
         if (itemId == FIELD_MENU_ITEM_TRAINER_CARD) {
-            setup.name = GFL_StrBufCreate(16, menu->tmpHeapId);
+            setup.name = GFL_StringBufCreate(16, menu->tmpHeapId);
             if (!PlayerInfo_IsNameEmpty(menu->playerInfo)) {
-                GFL_StrBufLoadString(setup.name, GetPlayerName(menu->playerInfo));
+                GFL_StringBufLoadString(setup.name, GetPlayerName(menu->playerInfo));
             } else {
                 // The player's name when the save has none
                 u16 name[] = { 'N', 'o', 'N', 'a', 'm', 'e', 0xffff };
 
-                GFL_StrBufLoadString(setup.name, name);
+                GFL_StringBufLoadString(setup.name, name);
             }
         } else {
-            setup.name = GFL_MsgDataLoadStrbufNew(msgData, FIELD_MENU_NAME_MESSAGES[itemId]);
+            setup.name = GFL_MessageDataLoadStringBufferNew(msgData, FIELD_MENU_NAME_MESSAGES[itemId]);
         }
         setup.itemId = itemId;
         if (i != FIELD_MENU_SLOT_BOTTOM) {
@@ -660,9 +660,9 @@ static void LoadFieldMenuTexts(FieldMenu *menu, ArcTool *arc, u8 menuType) {
         setup.winX = FIELD_MENU_NAME_WINDOW_POSITIONS[i][0];
         setup.winY = FIELD_MENU_NAME_WINDOW_POSITIONS[i][1];
         FieldMenu_CreateItem(menu, &menu->items[i], &setup);
-        GFL_StrBufFree(setup.name);
+        GFL_StringBufFree(setup.name);
     }
-    GFL_MsgDataFree(msgData);
+    GFL_MessageDataFree(msgData);
 }
 
 // Pulses the cursor's colors
@@ -681,14 +681,14 @@ static void FieldMenu_PulseCursorTCB(TCB *tcb, void *data) {
 
 // Positions the menu offscreen for its opening scroll
 static void FieldMenu_SetOpeningScroll(FieldMenu *menu) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
     menu->scrollY = 0xc0;
-    GFL_BGSysMoveBG(5, BG_MOVE_SET_Y, -0xc0);
-    GFL_BGSysMoveBG(6, BG_MOVE_SET_Y, -5 - 0xc0);
+    GFL_BGSystemMoveBG(5, BG_MOVE_SET_Y, -0xc0);
+    GFL_BGSystemMoveBG(6, BG_MOVE_SET_Y, -5 - 0xc0);
     pos.x = 0;
     pos.y = 0xc0;
-    ClActRenderer_SetSurfacePos(menu->renderer, 0, &pos);
+    CellActorRenderer_SetSurfacePosition(menu->renderer, 0, &pos);
 }
 
 u32 FieldMenu_GetSelectedItem(FieldMenu *menu) {
@@ -750,38 +750,38 @@ static void FieldMenu_UpdateKeys(FieldMenu *menu) {
             FieldMenu_SelectOrCancel(menu, TRUE);
             return;
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         menu->keyMode = TRUE;
         menu->currentItem = NULL;
         menu->cursorDirty = TRUE;
-        ClActor_SetVisible(menu->cursor, TRUE);
+        CellActor_SetVisible(menu->cursor, TRUE);
         return;
     }
     if (repeat & PAD_KEY_UP) {
         if (FieldMenu_MoveCursor(menu, DIR_UP)) {
             menu->cursorDirty = TRUE;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
         }
         return;
     }
     if (repeat & PAD_KEY_DOWN) {
         if (FieldMenu_MoveCursor(menu, DIR_DOWN)) {
             menu->cursorDirty = TRUE;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
         }
         return;
     }
     if (repeat & PAD_KEY_LEFT) {
         if (FieldMenu_MoveCursor(menu, DIR_LEFT)) {
             menu->cursorDirty = TRUE;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
         }
         return;
     }
     if (repeat & PAD_KEY_RIGHT) {
         if (FieldMenu_MoveCursor(menu, DIR_RIGHT)) {
             menu->cursorDirty = TRUE;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
         }
         return;
     }
@@ -808,7 +808,7 @@ static void FieldMenu_UpdateTouch(FieldMenu *menu) {
         menu->cursorX = slot % 2;
         menu->cursorY = slot / 2;
         menu->keyMode = FALSE;
-        ClActor_SetVisible(menu->cursor, FALSE);
+        CellActor_SetVisible(menu->cursor, FALSE);
         if (slot == FIELD_MENU_SLOT_BOTTOM) {
             FieldMenu_SelectOrCancel(menu, TRUE);
             return;
@@ -820,11 +820,11 @@ static void FieldMenu_UpdateTouch(FieldMenu *menu) {
 }
 
 static void FieldMenu_SetCursorPosition(FieldMenu *menu, u8 x, u8 y) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
     pos.x = x;
     pos.y = y;
-    ClActor_SetSurfacePos(menu->cursor, &pos, 0);
+    CellActor_SetSurfacePosition(menu->cursor, &pos, 0);
     menu->cursorFadeFrame = 0;
 }
 
@@ -833,7 +833,7 @@ static void FieldMenu_SelectOrCancel(FieldMenu *menu, BOOL cancel) {
     if (cancel == TRUE) {
         menu->cancel = TRUE;
         menu->state = FIELD_MENU_STATE_WAIT_RETURN_BUTTON;
-        ClActor_SetSequence(menu->returnButton, 8);
+        CellActor_SetSequence(menu->returnButton, 8);
     } else {
         menu->cancel = FALSE;
         menu->state = FIELD_MENU_STATE_DECIDE;
@@ -847,33 +847,33 @@ static void FieldMenu_UpdateCursor(FieldMenu *menu) {
     if (menu->cursorDirty == TRUE) {
         prev = menu->currentItem;
         menu->currentItem = &menu->items[menu->cursorX + menu->cursorY * 2];
-        ClActor_SetSequence(menu->cursor, 0);
+        CellActor_SetSequence(menu->cursor, 0);
         FieldMenu_SetCursorPosition(menu, menu->currentItem->cursorX, menu->currentItem->cursorY);
         if (menu->currentItem->icon != NULL && menu->keyMode == TRUE) {
-            ClActor_SetSequence(menu->currentItem->icon, 1);
+            CellActor_SetSequence(menu->currentItem->icon, 1);
         }
         if (prev != NULL && prev->icon != NULL) {
-            ClActor_SetSequence(prev->icon, 0);
+            CellActor_SetSequence(prev->icon, 0);
         }
         menu->cursorDirty = FALSE;
     }
 }
 
 static void FieldMenu_CreateItem(FieldMenu *menu, FieldMenuItem *item, const FieldMenuItemSetup *setup) {
-    Font *font = MsgBGPrinter_GetFont(Field_GetMsgBGSys(menu->field));
-    ClActorSetupEx actorSetup;
+    Font *font = MessageBGPrinter_GetFont(Field_GetMessageBGSystem(menu->field));
+    CellActorSetupEx actorSetup;
 
     item->active = TRUE;
     item->itemId = setup->itemId;
     item->cursorX = setup->x;
     item->cursorY = setup->y;
-    item->win = BmpWin_CreateDynamic(6, setup->winX, setup->winY, 8, 2, 13, TRUE);
-    BmpWin_FlushMap(item->win);
-    GFL_BitmapFill(BmpWin_GetBitmap(item->win), 0);
-    PrintQueue_PrintColor(menu->printQueue, BmpWin_GetBitmap(item->win), 2, 1, setup->name, font, 0x440);
+    item->win = BmpWindow_CreateDynamic(6, setup->winX, setup->winY, 8, 2, 13, TRUE);
+    BmpWindow_FlushMap(item->win);
+    GFL_BitmapFill(BmpWindow_GetBitmap(item->win), 0);
+    PrintQueue_PrintColor(menu->printQueue, BmpWindow_GetBitmap(item->win), 2, 1, setup->name, font, 0x440);
     if (setup->arc != NULL) {
-        item->chars = ClActSys_LoadChars(setup->arc, setup->charFile, FALSE, CLACT_VRAM_SUB, menu->heapId);
-        item->cellAnims = ClActSys_LoadCellAnims(setup->arc, setup->cellFile, setup->animFile, menu->heapId);
+        item->chars = CellActorSystem_LoadChars(setup->arc, setup->charFile, FALSE, CELL_ACTOR_VRAM_SUB, menu->heapId);
+        item->cellAnims = CellActorSystem_LoadCellAnims(setup->arc, setup->cellFile, setup->animFile, menu->heapId);
         actorSetup.base.x = setup->iconX;
         actorSetup.base.y = setup->iconY;
         actorSetup.base.sequence = 0;
@@ -885,15 +885,15 @@ static void FieldMenu_CreateItem(FieldMenu *menu, FieldMenuItem *item, const Fie
         actorSetup.scaleY = FX32_ONE;
         actorSetup.rotation = 0;
         actorSetup.affineMode = 2;
-        item->icon = ClActor_CreateEx(menu->actUnit, item->chars, menu->menuPalette, item->cellAnims, &actorSetup, 0,
-                                      menu->heapId);
-        ClActor_SetAutoAnimSpeed(item->icon, FX32_ONE);
-        ClActor_SetAutoAnim(item->icon, TRUE);
-        ClActor_SetSequence(item->icon, 0);
+        item->icon = CellActor_CreateEx(menu->actUnit, item->chars, menu->menuPalette, item->cellAnims, &actorSetup, 0,
+                                        menu->heapId);
+        CellActor_SetAutoAnimSpeed(item->icon, FX32_ONE);
+        CellActor_SetAutoAnim(item->icon, TRUE);
+        CellActor_SetSequence(item->icon, 0);
         if (item->itemId == FIELD_MENU_ITEM_NONE) {
-            ClActor_SetVisible(item->icon, FALSE);
+            CellActor_SetVisible(item->icon, FALSE);
         } else {
-            ClActor_SetVisible(item->icon, TRUE);
+            CellActor_SetVisible(item->icon, TRUE);
         }
     } else {
         item->icon = NULL;
@@ -902,38 +902,38 @@ static void FieldMenu_CreateItem(FieldMenu *menu, FieldMenuItem *item, const Fie
 
 static void FieldMenu_FreeItem(FieldMenu *menu, FieldMenuItem *item) {
     if (item->active == TRUE) {
-        BmpWin_Free(item->win);
+        BmpWindow_Free(item->win);
         if (item->icon != NULL) {
-            ClActor_Delete(item->icon);
-            ClActSys_FreeCellAnims(item->cellAnims);
-            ClActSys_FreeChars(item->chars);
+            CellActor_Delete(item->icon);
+            CellActorSystem_FreeCellAnims(item->cellAnims);
+            CellActorSystem_FreeChars(item->chars);
         }
     }
 }
 
 static void FieldMenu_FlushItem(FieldMenu *menu, FieldMenuItem *item) {
     if (item->active == TRUE) {
-        BmpWin_FlushChar(item->win);
+        BmpWindow_FlushChar(item->win);
     }
 }
 
 // Loads the bar at the bottom of the touch screen into the BG
 static void FieldMenu_LoadBottomBar(HeapID heapId, u32 bg) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), heapId);
     NNSG2dScreenData *screen;
     void *data;
     u16 *raw;
     int i;
 
     GFL_G2DIOLoadArcNCLRDefault(arc, AppMenuCommon_GetBarBgPaletteFile(), 4, 0x60, 0x20, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, AppMenuCommon_GetBarBgCharFile(), bg, 0x80, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, AppMenuCommon_GetBarBgCharFile(), bg, 0x80, 0, FALSE, heapId);
     data = GFL_G2DIOReadNSCRArc(arc, AppMenuCommon_GetBarScreenFile(), FALSE, &screen, heapId);
     GFL_ArcToolFree(arc);
     raw = (u16 *)screen->rawData;
     for (i = 0; i < 0x300; i++) {
         raw[i] = (raw[i] + 0x80) | 0x3000;
     }
-    GFL_BGSysLoadScrArea(bg, 0, 0x15, 0x20, 3, screen->rawData, 0, 0x15, 0x20, 0x18);
-    GFL_BGSysQueueScrLoad(bg);
+    GFL_BGSystemLoadScriptArea(bg, 0, 0x15, 0x20, 3, screen->rawData, 0, 0x15, 0x20, 0x18);
+    GFL_BGSystemQueueScriptLoad(bg);
     GFL_HeapFree(data);
 }

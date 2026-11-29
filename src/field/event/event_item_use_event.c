@@ -102,7 +102,7 @@ static FieldActionResult FieldActionBlockCheck_Cycling(GameData *gameData, Field
     u8 exState = FieldPlayerState_GetExState(state);
     BOOL tileBlocks = MapTile_IsBlocksCycling(GetTileClass(FieldPlayer_GetTileTypeUnder(Field_GetPlayer(field))));
 
-    if (exState == FLD_PLAYER_EXSTATE_CYCLING) {
+    if (exState == FIELD_PLAYER_EXSTATE_CYCLING) {
         if (tileBlocks) {
             return FIELD_ACTION_BLOCKED;
         }
@@ -174,14 +174,14 @@ static FieldActionResult FieldActionBlockCheck_NormalZoneNotRoyalUnova(GameData 
 static GameEventReturnCode EventFieldToggleCycling_Callback(GameEvent *event, u32 *state, void *data) {
     EventFieldToggleCyclingWork *work = data;
     Field *field = GSYS_GetField(work->gsys);
-    GameCommSys *commSys;
+    GameCommSys *commSystem;
 
     Field_GetActorSystem(field);
     switch (*state) {
     case 0:
-        commSys = GSYS_GetGameCommSystem(work->gsys);
+        commSystem = GSYS_GetGameCommSystem(work->gsys);
         work->timer++;
-        if (Intrude_IsSessionEndPending(commSys) == TRUE && work->timer < 30) {
+        if (Intrude_IsSessionEndPending(commSystem) == TRUE && work->timer < 30) {
             break;
         }
         Field_ToggleCycling(field);
@@ -224,9 +224,9 @@ static GameEventReturnCode EventFieldToggleDowsing_Callback(GameEvent *event, u3
     FieldSubscreen *subscreen = Field_GetSubscreen(work->field);
 
     if (FieldSubscreen_GetScreenID(subscreen) == FIELD_SUBSCREEN_ID_DOWSING) {
-        FieldSubscreen_ReqChange(subscreen, FLD_SUBSCREEN_ID_DEFAULT);
+        FieldSubscreen_RequestChange(subscreen, FIELD_SUBSCREEN_ID_DEFAULT);
     } else {
-        FieldSubscreen_ReqChange(subscreen, FIELD_SUBSCREEN_ID_DOWSING);
+        FieldSubscreen_RequestChange(subscreen, FIELD_SUBSCREEN_ID_DOWSING);
     }
     return GAMEEVENT_DONE;
 }

@@ -129,8 +129,8 @@ FieldCamera *FieldCamera_Create(u32 cameraIndex, u32 transformType, G3DCamera *g
         GFL_G3DCameraPerspectiveGetFOVCos(g3dCamera, &fovCos);
         camera->fov = FX_AcosIdx(fovCos);
     }
-    camera->defaultsArc = GFL_ArcSysCreateFileHandle(ARCID_FIELD_CAMERA_DEFAULT, camera->heapId);
-    camera->boundaryArc = GFL_ArcSysCreateFileHandle(ARCID_FIELD_CAMERA_MAP_BOUNDARY, camera->heapId);
+    camera->defaultsArc = GFL_ArcSystemCreateFileHandle(ARCID_FIELD_CAMERA_DEFAULT, camera->heapId);
+    camera->boundaryArc = GFL_ArcSystemCreateFileHandle(ARCID_FIELD_CAMERA_MAP_BOUNDARY, camera->heapId);
     camera->boundaryId = 0xffff;
     FieldCamera_CoordsLoadDefaults(camera, target);
     FieldCameraDelay_Create(7, 6, 2, heapId, camera);
@@ -194,10 +194,10 @@ static void FieldCamera_CoordsLoadDefaults(FieldCamera *camera, const VecFx32 *t
     FieldCamera_SetZNear(camera, defaults.zNear);
     switch (defaults.swapMode) {
     case GX_BUFFERMODE_Z:
-        GFL_G3DSysSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_Z);
+        GFL_G3DSystemSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_Z);
         break;
     case GX_BUFFERMODE_W:
-        GFL_G3DSysSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_W);
+        GFL_G3DSystemSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_W);
         break;
     }
     if (GFL_G3DCameraGetProjectionType(camera->g3dCamera) == G3DCAM_PROJECTION_PERSPECTIVE) {
@@ -315,7 +315,7 @@ static void FieldCameraApply_FinishLookAtMatrix(FieldCamera *camera) {
     VEC_Add(&camera->targetActual, &camera->targetOffset, &target);
     VEC_Add(&camera->eyeActual, &camera->eyeOffset, &eye);
     GFL_G3DCameraSetLookatTarget(camera->g3dCamera, &target);
-    GFL_G3DCameraSetLookatPos(camera->g3dCamera, &eye);
+    GFL_G3DCameraSetLookatPosition(camera->g3dCamera, &eye);
     FieldCamera_ApplyDelay(camera);
     FieldCamera_UpdateViewAngles(camera, &target, &camera->eyeActual);
 }
@@ -765,10 +765,10 @@ static void FieldCamera_ApplyDelay(FieldCamera *camera) {
         VecFx32 outEye;
         VecFx32 outTarget;
         GFL_G3DCameraGetLookatTarget(camera->g3dCamera, &target);
-        GFL_G3DCameraGetLookatPos(camera->g3dCamera, &eye);
+        GFL_G3DCameraGetLookatPosition(camera->g3dCamera, &eye);
         FieldCameraDelay_Update(camera->delay, &target, &eye, &outTarget, &outEye);
         GFL_G3DCameraSetLookatTarget(camera->g3dCamera, &outTarget);
-        GFL_G3DCameraSetLookatPos(camera->g3dCamera, &outEye);
+        GFL_G3DCameraSetLookatPosition(camera->g3dCamera, &outEye);
     }
 }
 

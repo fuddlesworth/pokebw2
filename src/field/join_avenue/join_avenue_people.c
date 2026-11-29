@@ -29,7 +29,7 @@ typedef struct {
 // The functions of a type of person: the actor it is created as, and where the actor stands
 typedef struct {
     void (*setupNpc)(ResortPerson *person, const JoinAvenuePersonSetup *setup, ZoneNPC *npc);
-    void (*getPos)(ResortPerson *person, u16 *x, u16 *z, u16 *dir);
+    void (*getPosition)(ResortPerson *person, u16 *x, u16 *z, u16 *dir);
 } JoinAvenuePersonType;
 
 struct ResortPerson {
@@ -101,7 +101,7 @@ static ResortPerson *ResortPerson_Create(HeapID heapId, const JoinAvenuePersonSe
     person->type = JoinAvenueData_GetType(person->data);
     a = JoinAvenueData_GetParam(person->data, JOIN_AVE_PARAM_SHOP_KIND, NULL);
     b = JoinAvenueData_GetParam(person->data, JOIN_AVE_PARAM_GENDER, NULL);
-    person->row = ResortBinary_FindRow(setup->table, person->type, a, b);
+    person->row = JoinAvenueBinary_FindRow(setup->table, person->type, a, b);
     person->funcs = &sTypes[person->type];
     person->actor = FindFieldActor(person->mmSystem, person->index + JOIN_AVENUE_PERSON_UID_FIRST);
     if (person->actor == NULL) {
@@ -150,14 +150,14 @@ JoinAvenueShop *ResortPerson_GetShop(ResortPerson *person) {
 }
 
 void JoinAvenuePerson_MoveToHome(ResortPerson *person) {
-    if (person->funcs->getPos != NULL) {
+    if (person->funcs->getPosition != NULL) {
         u16 x;
         u16 z;
         u16 dir;
         VecFx32 pos;
         FieldActor *actor = JoinAvenuePerson_GetActor(person);
 
-        person->funcs->getPos(person, &x, &z, &dir);
+        person->funcs->getPosition(person, &x, &z, &dir);
         pos.x = (x << 16) + 0x8000;
         pos.y = 0;
         pos.z = (z << 16) + 0x8000;
@@ -169,7 +169,7 @@ void JoinAvenuePerson_MoveToHome(ResortPerson *person) {
 }
 
 void JoinAvenuePerson_GetFacingPosition(ResortPerson *person, u16 *x, u16 *z, u16 *dir) {
-    person->funcs->getPos(person, x, z, dir);
+    person->funcs->getPosition(person, x, z, dir);
     if (*dir == DIR_LEFT) {
         *x -= 1;
         *dir = DIR_RIGHT;
@@ -249,31 +249,31 @@ static void JoinAvenuePerson_SetupOccupantNpc(ResortPerson *person, const JoinAv
 
     JoinAvenuePerson_GetOccupantPosition(person, &x, &z, &dir);
     npc->direction = dir;
-    ZoneNPC_SetGridPos(npc, x, z, 0);
+    ZoneNPC_SetGridPosition(npc, x, z, 0);
 }
 
 static void JoinAvenuePerson_GetOccupantPosition(ResortPerson *person, u16 *x, u16 *z, u16 *dir) {
     u16 index = JoinAvenueData_GetIndex(person->data);
     u16 id = JoinAvenueShop_GetField(ResortPerson_GetShop(person), 0);
     u32 column = 0;
-    const u16 *row = ResortShopData_GetShop(person->shops, id);
+    const u16 *row = JoinAvenueShopData_GetShop(person->shops, id);
 
     if (index % 2 == 0) {
         column = 1;
     }
-    ResortLayout_GetOccupantPlace(ResortShopData_GetShopParam(row, column + 6), x, z, dir);
-    *x += ResortBinary_Get(person->positionOffsets, index, 1);
-    *z += ResortBinary_Get(person->positionOffsets, index, 2);
+    JoinAvenueLayout_GetOccupantPlace(JoinAvenueShopData_GetShopParam(row, column + 6), x, z, dir);
+    *x += JoinAvenueBinary_Get(person->positionOffsets, index, 1);
+    *z += JoinAvenueBinary_Get(person->positionOffsets, index, 2);
 }
 
 static void JoinAvenuePerson_SetupEntryNpc(ResortPerson *person, const JoinAvenuePersonSetup *setup, ZoneNPC *npc) {
     npc->direction = 0;
-    ZoneNPC_SetGridPos(npc, 0, 0, 0);
+    ZoneNPC_SetGridPosition(npc, 0, 0, 0);
 }
 
 static void JoinAvenuePerson_SetupListNpc(ResortPerson *person, const JoinAvenuePersonSetup *setup, ZoneNPC *npc) {
     npc->direction = 0;
-    ZoneNPC_SetGridPos(npc, 0, 0, 0);
+    ZoneNPC_SetGridPosition(npc, 0, 0, 0);
 }
 
 static void JoinAvenuePerson_SetupRecordNpc(ResortPerson *person, const JoinAvenuePersonSetup *setup, ZoneNPC *npc) {
@@ -283,21 +283,21 @@ static void JoinAvenuePerson_SetupRecordNpc(ResortPerson *person, const JoinAven
 
     JoinAvenuePerson_GetRecordPosition(person, &x, &z, &dir);
     npc->direction = dir;
-    ZoneNPC_SetGridPos(npc, x, z, 0);
+    ZoneNPC_SetGridPosition(npc, x, z, 0);
 }
 
 static void JoinAvenuePerson_GetRecordPosition(ResortPerson *person, u16 *x, u16 *z, u16 *dir) {
-    ResortLayout_GetRecordPlace(JoinAvenueData_GetParam(person->data, JOIN_AVE_PARAM_SHOP_KIND, NULL), x, z, dir);
+    JoinAvenueLayout_GetRecordPlace(JoinAvenueData_GetParam(person->data, JOIN_AVE_PARAM_SHOP_KIND, NULL), x, z, dir);
 }
 
 static void JoinAvenuePerson_CreateActor(ResortPerson *person, const JoinAvenuePersonSetup *setup) {
     ZoneNPC npc = sNpcTemplate;
 
     npc.modelId = (u8)JoinAvenueData_GetParam(person->data, JOIN_AVE_PARAM_TRAINER_TYPE, NULL);
-    npc.scrId = ResortBinary_GetFoundValue(person->row);
+    npc.scrId = JoinAvenueBinary_GetFoundValue(person->row);
     npc.uid = setup->index + JOIN_AVENUE_PERSON_UID_FIRST;
     person->funcs->setupNpc(person, setup, &npc);
-    person->actor = CreateNewActorByEntityNoWKOBJCODE(setup->mmSystem, &npc, ResortLayout_GetZoneId(setup->zone));
+    person->actor = CreateNewActorByEntityNoWKOBJCODE(setup->mmSystem, &npc, JoinAvenueLayout_GetZoneId(setup->zone));
     ResortPerson_SetParam(person, JOIN_AVE_PARAM_SLOT, setup->index);
     ResortPerson_SetParam(person, JOIN_AVE_PARAM_ROW, setup->zone);
     person->visible = !IsActorHidden(person->actor);
@@ -308,7 +308,7 @@ JoinAvenuePeople *JoinAvenuePeople_Create(const JoinAvenuePeopleSetup *setup, He
         heapId, sizeof(JoinAvenuePeople) + sizeof(ResortPerson *) * setup->count, TRUE, "resort_people.c", 712);
     people->setup = *setup;
     people->heapId = heapId;
-    people->table = ResortBinary_Load(0, 4, heapId);
+    people->table = JoinAvenueBinary_Load(0, 4, heapId);
     return people;
 }
 
@@ -324,7 +324,7 @@ void JoinAvenuePeople_Free(JoinAvenuePeople *people) {
         }
     }
     JoinAvenuePeople_FreeAll(people);
-    ResortBinary_Free(people->table);
+    JoinAvenueBinary_Free(people->table);
     GFL_HeapFree(people);
 }
 
@@ -510,7 +510,7 @@ static void JoinAvenuePeople_DeleteOrphanActors(JoinAvenuePeople *people) {
 
     while (NextActor(people->setup.mmSystem, &actor, &index) == TRUE) {
         if (JoinAvenuePeople_IsPersonUID(GetActorUID(actor)) &&
-            GetActorZoneID(actor) == ResortLayout_GetZoneId(people->setup.zone)) {
+            GetActorZoneID(actor) == JoinAvenueLayout_GetZoneId(people->setup.zone)) {
             if (JoinAvenuePeople_FindByActor(people, actor) == NULL) {
                 DeleteActor(actor);
             }

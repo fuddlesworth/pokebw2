@@ -167,7 +167,7 @@ static WorldTournamentPartyChoices *WorldTournamentPartyChoices_Load(HeapID heap
 
     choices->count = count;
     choices->choices = GFL_HeapAllocate(heapId, count * sizeof(WorldTournamentPartyChoice), TRUE, "wbt_party.c", 276);
-    handle = GFL_ArcSysCreateFileHandle(arcId, HEAPID_TAIL(heapId));
+    handle = GFL_ArcSystemCreateFileHandle(arcId, HEAPID_TAIL(heapId));
     for (i = 0; i < count; i++) {
         WorldTournamentPartyChoice *choice = &choices->choices[i];
 
@@ -340,14 +340,14 @@ static void WorldTournamentParty_MakeParty(WbtSystem *sys, PokeParty *party, u32
     WorldTournamentPartyFilter_Free(filter);
     pkms = GFL_HeapAllocate(HEAPID_TAIL(heapId), 6 * sizeof(BSubwayPokemon), FALSE, "wbt_party.c", 626);
     for (i = 0; i < count; i++) {
-        BtlInst_MakeRomPokemon(&pkms[i], 257, picked[i], id, 0, iv, i, 0, heapId);
+        BattleInst_MakeRomPokemon(&pkms[i], 257, picked[i], id, 0, iv, i, 0, heapId);
     }
-    BtlInst_MakeParty(party, pkms, 50, count, heapId);
+    BattleInst_MakeParty(party, pkms, 50, count, heapId);
     GFL_HeapFree(pkms);
 }
 
 // Makes the rental party
-void WbtParty_MakeRentalParty(WbtSystem *sys, u32 rentalMode, PlayerInfo *playerInfo, u16 placeName) {
+void WorldTournamentParty_MakeRentalParty(WbtSystem *sys, u32 rentalMode, PlayerInfo *playerInfo, u16 placeName) {
     HeapID heapId;
     StrBuf *name;
     MsgData *msgData;
@@ -356,33 +356,33 @@ void WbtParty_MakeRentalParty(WbtSystem *sys, u32 rentalMode, PlayerInfo *player
 
     WorldTournamentParty_MakeParty(sys, sys->initialParty, 41122, 20, 6, NULL);
     heapId = HEAPID_TAIL(sys->heapId);
-    name = GFL_StrBufCreate(14, heapId);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_PARTY, heapId);
+    name = GFL_StringBufCreate(14, heapId);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_PARTY, heapId);
     if (msgData != NULL) {
-        GFL_MsgDataLoadStrbuf(msgData, WorldTournamentParty_Text_Empty, name);
-        GFL_MsgDataFree(msgData);
+        GFL_MessageDataLoadStringBuffer(msgData, WorldTournamentParty_Text_Empty, name);
+        GFL_MessageDataFree(msgData);
     }
     for (i = 0; i < 6; i++) {
-        pkm = PokeParty_GetPkm(sys->initialParty, i);
-        PokeParty_SetupMetData(pkm, 0, playerInfo, placeName, heapId);
-        PokeParty_SetParam(pkm, PKM_PARAM_OT_NAME, (u32)name);
-        PokeParty_SetParam(pkm, PKM_PARAM_OT_GENDER, 0);
-        PokeParty_SetParam(pkm, PKM_PARAM_ID, 41122);
+        pkm = PokemonParty_GetPkm(sys->initialParty, i);
+        PokemonParty_SetupMetData(pkm, 0, playerInfo, placeName, heapId);
+        PokemonParty_SetParam(pkm, PKM_PARAM_OT_NAME, (u32)name);
+        PokemonParty_SetParam(pkm, PKM_PARAM_OT_GENDER, 0);
+        PokemonParty_SetParam(pkm, PKM_PARAM_ID, 41122);
     }
-    GFL_StrBufFree(name);
+    GFL_StringBufFree(name);
 }
 
 // Makes the party of the player's opponent, without the species of the player's party
-void WbtParty_MakeOpponentParty(WbtSystem *sys) {
-    u32 count = WbtSystem_GetEntryCount(sys);
-    int n = PokeParty_GetPkmCount(sys->playerParty);
-    u8 iv = WorldTournamentEntrant_GetIv(WbtBattle_GetOpponent(sys));
+void WorldTournamentParty_MakeOpponentParty(WbtSystem *sys) {
+    u32 count = WorldTournamentSystem_GetEntryCount(sys);
+    int n = PokemonParty_GetPkmCount(sys->playerParty);
+    u8 iv = WorldTournamentEntrant_GetIv(WorldTournamentBattle_GetOpponent(sys));
     u16 species[6];
     int i;
 
     MI_CpuFill8(species, 0, sizeof(species));
     for (i = 0; i < n; i++) {
-        species[i] = PokeParty_GetParam(PokeParty_GetPkm(sys->playerParty, i), PKM_PARAM_SPECIES, NULL);
+        species[i] = PokemonParty_GetParam(PokemonParty_GetPkm(sys->playerParty, i), PKM_PARAM_SPECIES, NULL);
     }
     WorldTournamentParty_MakeParty(sys, sys->opponentParty, 12345, iv, count, species);
 }

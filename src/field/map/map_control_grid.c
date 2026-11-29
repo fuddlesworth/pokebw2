@@ -67,7 +67,7 @@ static VecFx32 *FieldMapControlGrid_GetPosition(Field *field) {
     return GetMModelWPositionPtr(FieldPlayer_GetActor(Field_GetPlayer(field)));
 }
 
-void FieldmapCtrlGrid_SetUpdateDisable(Field *field, BOOL disable) {
+void FieldMapControlGrid_SetUpdateDisable(Field *field, BOOL disable) {
     FieldMapControlGrid *controller = Field_GetController(field);
 
     controller->updateDisable = disable;

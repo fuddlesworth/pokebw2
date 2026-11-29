@@ -139,7 +139,7 @@ sCameraUpVector kind:data(any) addr:0x021a3db0
 sCameraPosition kind:data(any) addr:0x021a3dbc
 sCameraTarget kind:data(any) addr:0x021a3dc8
 sLCDConfig kind:data(any) addr:0x021a3dd4
-sClActSetup kind:data(any) addr:0x021a3de4
+sCellActorSetup kind:data(any) addr:0x021a3de4
 data_ov294_021a3d6c kind:data(any) addr:0x021a3dec ambiguous
 sLights kind:data(any) addr:0x021a3e00
 sLightSetupsNamed kind:data(any) addr:0x021a3e20

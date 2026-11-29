@@ -32,7 +32,7 @@ enum {
 GameEventReturnCode EventFunfestMission_Callback(GameEvent *event, u32 *state, void *data) {
     GameSystem *gsys;
     Field *field;
-    GameCommSys *commSys;
+    GameCommSys *commSystem;
     LinkFestival *festival;
     FestMissionEventArgs args;
     VecFx32 position;
@@ -46,21 +46,21 @@ GameEventReturnCode EventFunfestMission_Callback(GameEvent *event, u32 *state, v
     counter = data;
     gsys = GameEvent_GetGameSystem(event);
     field = GSYS_GetField(gsys);
-    commSys = GSYS_GetGameCommSystem(gsys);
+    commSystem = GSYS_GetGameCommSystem(gsys);
     festival = GSYS_GetLinkFestival(gsys);
     switch (*state) {
     case FUNFEST_MISSION_STEP_START:
         DisableAllActorsMovement(Field_GetActorSystem(field));
         MI_CpuFill8(&args, 0, sizeof(args));
-        args.config = *GetFestMissionCfg(festival);
+        args.config = *GetFunfestMissionCfg(festival);
         args.joined = 0;
-        next = GameEvent_CreateOverlayDelegate(gsys, OVERLAY_FUNFEST_MISSION, EventFestMissionStart_Create, &args);
+        next = GameEvent_CreateOverlayDelegate(gsys, OVERLAY_FUNFEST_MISSION, EventFunfestMissionStart_Create, &args);
         GameEvent_ChainNext(event, next);
         ++*state;
         break;
     case FUNFEST_MISSION_STEP_START_EFFECT:
         GimmickFunfestLevels_PlayStartEffect(gsys);
-        if (GameCommSys_BootCheck(commSys) != GAME_COMM_NO_INTRUDE) {
+        if (GameCommSystem_BootCheck(commSystem) != GAME_COMM_NO_INTRUDE) {
             gameData = GSYS_GetGameData(gsys);
             positionPtr = (s32 *)&position;
             positionPtr[0] = 0;
@@ -68,7 +68,7 @@ GameEventReturnCode EventFunfestMission_Callback(GameEvent *event, u32 *state, v
             positionPtr[2] = 0;
             for (i = 0; i < 3; i++) {
                 playerState = GameData_GetPlayerStateByNetID(gameData, i);
-                PlayerState_SetWPos(playerState, (VecFx32 *)positionPtr);
+                PlayerState_SetWPosition(playerState, (VecFx32 *)positionPtr);
             }
         }
         ++*state;

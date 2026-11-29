@@ -24,7 +24,7 @@ enum {
     BATTLE_RECORDER_FADE_SEQUENCE_END = 2,
 };
 
-typedef BOOL (*BattleRecorderFadeFunction)(BrFade *p_wk, u32 *p_sequence);
+typedef BOOL (*BattleRecorderFadeFunction)(BrFade *p_work, u32 *p_sequence);
 
 struct BrFade {
     BOOL is_end;
@@ -42,136 +42,136 @@ struct BrFade {
     u32 unused3C;
 };
 
-static BOOL BattleRecorderFade_Fade_MasterBright_Black(BrFade *p_wk, u32 *p_sequence);
-static BOOL BattleRecorderFade_Fade_MasterBright_White(BrFade *p_wk, u32 *p_sequence);
-static BOOL BattleRecorderFade_Fade_Alpha_BG012(BrFade *p_wk, u32 *p_sequence);
-static BOOL BattleRecorderFade_Fade_Pltt(BrFade *p_wk, u32 *p_sequence);
-static BOOL BattleRecorderFade_Fade_MasterBrightAndAlpha(BrFade *p_wk, u32 *p_sequence);
+static BOOL BattleRecorderFade_Fade_MasterBright_Black(BrFade *p_work, u32 *p_sequence);
+static BOOL BattleRecorderFade_Fade_MasterBright_White(BrFade *p_work, u32 *p_sequence);
+static BOOL BattleRecorderFade_Fade_Alpha_BG012(BrFade *p_work, u32 *p_sequence);
+static BOOL BattleRecorderFade_Fade_Pltt(BrFade *p_work, u32 *p_sequence);
+static BOOL BattleRecorderFade_Fade_MasterBrightAndAlpha(BrFade *p_work, u32 *p_sequence);
 static BattleRecorderFadeFunction BattleRecorderFade_GetFadeFunction(u32 type);
 
 BrFade *BattleRecorderFade_Init(HeapID heapId) {
-    BrFade *p_wk = GFL_HeapAllocate(heapId, sizeof(BrFade), FALSE, "br_fade.c", 98);
+    BrFade *p_work = GFL_HeapAllocate(heapId, sizeof(BrFade), FALSE, "br_fade.c", 98);
 
-    MI_CpuFill8(p_wk, 0, sizeof(BrFade));
-    p_wk->unused3C = 0xffff;
-    p_wk->pfd = PaletteFade_Create(heapId);
-    PaletteFade_AllocBuffer(p_wk->pfd, PALFADE_BUFFER_MAIN_BG, 0x200, heapId);
-    PaletteFade_AllocBuffer(p_wk->pfd, PALFADE_BUFFER_MAIN_OBJ, 0x1c0, heapId);
-    PaletteFade_AllocBuffer(p_wk->pfd, PALFADE_BUFFER_SUB_BG, 0x200, heapId);
-    PaletteFade_AllocBuffer(p_wk->pfd, PALFADE_BUFFER_SUB_OBJ, 0x1c0, heapId);
-    PaletteFade_SetTransferAll(p_wk->pfd, TRUE);
-    return p_wk;
+    MI_CpuFill8(p_work, 0, sizeof(BrFade));
+    p_work->unused3C = 0xffff;
+    p_work->pfd = PaletteFade_Create(heapId);
+    PaletteFade_AllocBuffer(p_work->pfd, PALFADE_BUFFER_MAIN_BG, 0x200, heapId);
+    PaletteFade_AllocBuffer(p_work->pfd, PALFADE_BUFFER_MAIN_OBJ, 0x1c0, heapId);
+    PaletteFade_AllocBuffer(p_work->pfd, PALFADE_BUFFER_SUB_BG, 0x200, heapId);
+    PaletteFade_AllocBuffer(p_work->pfd, PALFADE_BUFFER_SUB_OBJ, 0x1c0, heapId);
+    PaletteFade_SetTransferAll(p_work->pfd, TRUE);
+    return p_work;
 }
 
-void BattleRecorderFade_Exit(BrFade *p_wk) {
-    PaletteFade_FreeBuffer(p_wk->pfd, PALFADE_BUFFER_MAIN_OBJ);
-    PaletteFade_FreeBuffer(p_wk->pfd, PALFADE_BUFFER_MAIN_BG);
-    PaletteFade_FreeBuffer(p_wk->pfd, PALFADE_BUFFER_SUB_OBJ);
-    PaletteFade_FreeBuffer(p_wk->pfd, PALFADE_BUFFER_SUB_BG);
-    PaletteFade_Free(p_wk->pfd);
-    GFL_HeapFree(p_wk);
+void BattleRecorderFade_Exit(BrFade *p_work) {
+    PaletteFade_FreeBuffer(p_work->pfd, PALFADE_BUFFER_MAIN_OBJ);
+    PaletteFade_FreeBuffer(p_work->pfd, PALFADE_BUFFER_MAIN_BG);
+    PaletteFade_FreeBuffer(p_work->pfd, PALFADE_BUFFER_SUB_OBJ);
+    PaletteFade_FreeBuffer(p_work->pfd, PALFADE_BUFFER_SUB_BG);
+    PaletteFade_Free(p_work->pfd);
+    GFL_HeapFree(p_work);
 }
 
-void BattleRecorderFade_Main(BrFade *p_wk) {
-    if (p_wk->fade_function != NULL) {
-        p_wk->is_end = p_wk->fade_function(p_wk, &p_wk->seq);
-        if (p_wk->is_end) {
-            p_wk->fade_function = NULL;
+void BattleRecorderFade_Main(BrFade *p_work) {
+    if (p_work->fade_function != NULL) {
+        p_work->is_end = p_work->fade_function(p_work, &p_work->seq);
+        if (p_work->is_end) {
+            p_work->fade_function = NULL;
         }
     }
 }
 
-void BattleRecorderFade_StartFade(BrFade *p_wk, u32 type, u32 display, u32 dir) {
-    BattleRecorderFade_StartFadeEx(p_wk, type, display, dir, 0);
+void BattleRecorderFade_StartFade(BrFade *p_work, u32 type, u32 display, u32 dir) {
+    BattleRecorderFade_StartFadeEx(p_work, type, display, dir, 0);
 }
 
-void BattleRecorderFade_StartFadeEx(BrFade *p_wk, u32 type, u32 display, u32 dir, u32 sync) {
-    p_wk->display = display;
-    p_wk->sync = sync;
-    p_wk->dir = dir;
-    p_wk->fade_function = BattleRecorderFade_GetFadeFunction(type);
-    p_wk->is_end = FALSE;
-    p_wk->seq = BATTLE_RECORDER_FADE_SEQUENCE_START;
+void BattleRecorderFade_StartFadeEx(BrFade *p_work, u32 type, u32 display, u32 dir, u32 sync) {
+    p_work->display = display;
+    p_work->sync = sync;
+    p_work->dir = dir;
+    p_work->fade_function = BattleRecorderFade_GetFadeFunction(type);
+    p_work->is_end = FALSE;
+    p_work->seq = BATTLE_RECORDER_FADE_SEQUENCE_START;
 }
 
 BOOL BattleRecorderFade_IsEnd(const BrFade *cp_work) {
     return cp_work->is_end;
 }
 
-void BattleRecorderFade_LoadPltt(BrFade *p_wk) {
-    PaletteFade_LoadFromVRAM(p_wk->pfd, PALFADE_VRAM_MAIN_BG, 0, 0x200);
-    PaletteFade_LoadFromVRAM(p_wk->pfd, PALFADE_VRAM_MAIN_OBJ, 0, 0x1c0);
-    PaletteFade_LoadFromVRAM(p_wk->pfd, PALFADE_VRAM_SUB_BG, 0, 0x200);
-    PaletteFade_LoadFromVRAM(p_wk->pfd, PALFADE_VRAM_SUB_OBJ, 0, 0x1c0);
+void BattleRecorderFade_LoadPltt(BrFade *p_work) {
+    PaletteFade_LoadFromVRAM(p_work->pfd, PALFADE_VRAM_MAIN_BG, 0, 0x200);
+    PaletteFade_LoadFromVRAM(p_work->pfd, PALFADE_VRAM_MAIN_OBJ, 0, 0x1c0);
+    PaletteFade_LoadFromVRAM(p_work->pfd, PALFADE_VRAM_SUB_BG, 0, 0x200);
+    PaletteFade_LoadFromVRAM(p_work->pfd, PALFADE_VRAM_SUB_OBJ, 0, 0x1c0);
 }
 
-void BattleRecorderFade_SetColor(BrFade *p_wk, u16 color) {
-    p_wk->fade_color = color;
+void BattleRecorderFade_SetColor(BrFade *p_work, u16 color) {
+    p_work->fade_color = color;
 }
 
-void BattleRecorderFade_FillColor(BrFade *p_wk, u32 display) {
+void BattleRecorderFade_FillColor(BrFade *p_work, u32 display) {
     if (display & BATTLE_RECORDER_FADE_DISPLAY_MAIN) {
-        PaletteFade_BlendPalettes(p_wk->pfd, PALFADE_BUFFER_MAIN_BG, 0xbfff, 16, p_wk->fade_color);
+        PaletteFade_BlendPalettes(p_work->pfd, PALFADE_BUFFER_MAIN_BG, 0xbfff, 16, p_work->fade_color);
     }
     if (display & BATTLE_RECORDER_FADE_DISPLAY_SUB) {
-        PaletteFade_BlendPalettes(p_wk->pfd, PALFADE_BUFFER_SUB_BG, 0xbfff, 16, p_wk->fade_color);
+        PaletteFade_BlendPalettes(p_work->pfd, PALFADE_BUFFER_SUB_BG, 0xbfff, 16, p_work->fade_color);
     }
-    PaletteFade_SetAllActive(p_wk->pfd, TRUE);
-    PaletteFade_Transfer(p_wk->pfd);
+    PaletteFade_SetAllActive(p_work->pfd, TRUE);
+    PaletteFade_Transfer(p_work->pfd);
 }
 
-void BattleRecorderFade_SetAlpha(BrFade *p_wk, u32 display, u32 ev) {
+void BattleRecorderFade_SetAlpha(BrFade *p_work, u32 display, u32 ev) {
     if (display & BATTLE_RECORDER_FADE_DISPLAY_MAIN) {
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2,
                            BATTLE_RECORDER_FADE_BLEND_ALL, ev, 16 - ev);
         if (ev == 0) {
-            GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
-            GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG1, FALSE);
-            GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG2, FALSE);
+            GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
+            GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1, FALSE);
+            GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG2, FALSE);
         } else {
-            GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
-            GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG1, TRUE);
-            GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG2, TRUE);
+            GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
+            GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1, TRUE);
+            GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG2, TRUE);
         }
     }
     if (display & BATTLE_RECORDER_FADE_DISPLAY_SUB) {
         G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1,
                            GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2, ev, 16 - ev);
         if (ev == 0) {
-            GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0, FALSE);
-            GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG1, FALSE);
+            GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG0, FALSE);
+            GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG1, FALSE);
         } else {
-            GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0, TRUE);
-            GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG1, TRUE);
+            GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG0, TRUE);
+            GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG1, TRUE);
         }
     }
 }
 
-void BattleRecorderFade_LoadPlttArc(BrFade *p_wk, ArcTool *handle, u32 fileId, u32 buffer, u32 offset, u32 size,
+void BattleRecorderFade_LoadPlttArc(BrFade *p_work, ArcTool *handle, u32 fileId, u32 buffer, u32 offset, u32 size,
                                     HeapID heapId) {
-    PaletteFade_LoadArcNCLREx(p_wk->pfd, handle, fileId, heapId, buffer, size, offset, 0);
+    PaletteFade_LoadArcNCLREx(p_work->pfd, handle, fileId, heapId, buffer, size, offset, 0);
 }
 
-static BOOL BattleRecorderFade_Fade_MasterBright_Black(BrFade *p_wk, u32 *p_sequence) {
+static BOOL BattleRecorderFade_Fade_MasterBright_Black(BrFade *p_work, u32 *p_sequence) {
     switch (*p_sequence) {
     case BATTLE_RECORDER_FADE_SEQUENCE_START: {
         u32 mode = 0;
         s32 start, end;
 
-        if (p_wk->display & BATTLE_RECORDER_FADE_DISPLAY_MAIN) {
+        if (p_work->display & BATTLE_RECORDER_FADE_DISPLAY_MAIN) {
             mode |= FADE_ENGINE_A_BLACK;
         }
-        if (p_wk->display & BATTLE_RECORDER_FADE_DISPLAY_SUB) {
+        if (p_work->display & BATTLE_RECORDER_FADE_DISPLAY_SUB) {
             mode |= FADE_ENGINE_B_BLACK;
         }
-        if (p_wk->dir == BATTLE_RECORDER_FADE_DIRECTION_IN) {
+        if (p_work->dir == BATTLE_RECORDER_FADE_DIRECTION_IN) {
             start = 16;
             end = 0;
-        } else if (p_wk->dir == BATTLE_RECORDER_FADE_DIRECTION_OUT) {
+        } else if (p_work->dir == BATTLE_RECORDER_FADE_DIRECTION_OUT) {
             start = 0;
             end = 16;
         }
-        GFL_FadeSet(mode, start, end, p_wk->sync);
+        GFL_FadeSet(mode, start, end, p_work->sync);
         *p_sequence = BATTLE_RECORDER_FADE_SEQUENCE_RUN;
         break;
     }
@@ -186,26 +186,26 @@ static BOOL BattleRecorderFade_Fade_MasterBright_Black(BrFade *p_wk, u32 *p_sequ
     return FALSE;
 }
 
-static BOOL BattleRecorderFade_Fade_MasterBright_White(BrFade *p_wk, u32 *p_sequence) {
+static BOOL BattleRecorderFade_Fade_MasterBright_White(BrFade *p_work, u32 *p_sequence) {
     switch (*p_sequence) {
     case BATTLE_RECORDER_FADE_SEQUENCE_START: {
         u32 mode = 0;
         s32 start, end;
 
-        if (p_wk->display & BATTLE_RECORDER_FADE_DISPLAY_MAIN) {
+        if (p_work->display & BATTLE_RECORDER_FADE_DISPLAY_MAIN) {
             mode |= FADE_ENGINE_A_WHITE;
         }
-        if (p_wk->display & BATTLE_RECORDER_FADE_DISPLAY_SUB) {
+        if (p_work->display & BATTLE_RECORDER_FADE_DISPLAY_SUB) {
             mode |= FADE_ENGINE_B_WHITE;
         }
-        if (p_wk->dir == BATTLE_RECORDER_FADE_DIRECTION_IN) {
+        if (p_work->dir == BATTLE_RECORDER_FADE_DIRECTION_IN) {
             start = 16;
             end = 0;
-        } else if (p_wk->dir == BATTLE_RECORDER_FADE_DIRECTION_OUT) {
+        } else if (p_work->dir == BATTLE_RECORDER_FADE_DIRECTION_OUT) {
             start = 0;
             end = 16;
         }
-        GFL_FadeSet(mode, start, end, p_wk->sync);
+        GFL_FadeSet(mode, start, end, p_work->sync);
         *p_sequence = BATTLE_RECORDER_FADE_SEQUENCE_RUN;
         break;
     }
@@ -222,62 +222,62 @@ static BOOL BattleRecorderFade_Fade_MasterBright_White(BrFade *p_wk, u32 *p_sequ
 
 // ev1 and ev2 are the alphas of the first and second targets when the blend is set up, and the other way round when
 // it steps
-static BOOL BattleRecorderFade_Fade_Alpha_BG012(BrFade *p_wk, u32 *p_sequence) {
+static BOOL BattleRecorderFade_Fade_Alpha_BG012(BrFade *p_work, u32 *p_sequence) {
     s32 ev1, ev2;
 
     switch (*p_sequence) {
     case BATTLE_RECORDER_FADE_SEQUENCE_START:
-        if (p_wk->dir == BATTLE_RECORDER_FADE_DIRECTION_IN) {
+        if (p_work->dir == BATTLE_RECORDER_FADE_DIRECTION_IN) {
             ev1 = 0;
             ev2 = 16;
-        } else if (p_wk->dir == BATTLE_RECORDER_FADE_DIRECTION_OUT) {
+        } else if (p_work->dir == BATTLE_RECORDER_FADE_DIRECTION_OUT) {
             ev1 = 16;
             ev2 = 0;
         }
-        if (p_wk->display & BATTLE_RECORDER_FADE_DISPLAY_MAIN) {
+        if (p_work->display & BATTLE_RECORDER_FADE_DISPLAY_MAIN) {
             G2x_SetBlendAlpha_(REG_BLDCNT_ADDR,
                                GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2,
                                BATTLE_RECORDER_FADE_BLEND_ALL, ev1, ev2);
         }
-        if (p_wk->display & BATTLE_RECORDER_FADE_DISPLAY_SUB) {
+        if (p_work->display & BATTLE_RECORDER_FADE_DISPLAY_SUB) {
             G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1,
                                GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2, ev1, ev2);
         }
-        p_wk->cnt = 0;
-        p_wk->count_max = p_wk->sync != 0 ? p_wk->sync : 16 / GFL_FadeGetUpdateFreq();
+        p_work->cnt = 0;
+        p_work->count_max = p_work->sync != 0 ? p_work->sync : 16 / GFL_FadeGetUpdateFreq();
         *p_sequence = BATTLE_RECORDER_FADE_SEQUENCE_RUN;
         break;
     case BATTLE_RECORDER_FADE_SEQUENCE_RUN:
-        if (p_wk->dir == BATTLE_RECORDER_FADE_DIRECTION_IN) {
-            ev2 = p_wk->cnt * 16 / p_wk->count_max;
+        if (p_work->dir == BATTLE_RECORDER_FADE_DIRECTION_IN) {
+            ev2 = p_work->cnt * 16 / p_work->count_max;
             ev1 = 16 - ev2;
-        } else if (p_wk->dir == BATTLE_RECORDER_FADE_DIRECTION_OUT) {
-            ev1 = p_wk->cnt * 16 / p_wk->count_max;
+        } else if (p_work->dir == BATTLE_RECORDER_FADE_DIRECTION_OUT) {
+            ev1 = p_work->cnt * 16 / p_work->count_max;
             ev2 = 16 - ev1;
         }
-        if (p_wk->display & BATTLE_RECORDER_FADE_DISPLAY_MAIN) {
+        if (p_work->display & BATTLE_RECORDER_FADE_DISPLAY_MAIN) {
             G2_ChangeBlendAlpha(ev2, ev1);
             if (ev2 == 0) {
-                GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
-                GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG1, FALSE);
-                GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG2, FALSE);
+                GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
+                GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1, FALSE);
+                GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG2, FALSE);
             } else {
-                GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
-                GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG1, TRUE);
-                GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG2, TRUE);
+                GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
+                GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1, TRUE);
+                GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG2, TRUE);
             }
         }
-        if (p_wk->display & BATTLE_RECORDER_FADE_DISPLAY_SUB) {
+        if (p_work->display & BATTLE_RECORDER_FADE_DISPLAY_SUB) {
             G2S_ChangeBlendAlpha(ev2, ev1);
             if (ev2 == 0) {
-                GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0, FALSE);
-                GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG1, FALSE);
+                GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG0, FALSE);
+                GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG1, FALSE);
             } else {
-                GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0, TRUE);
-                GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG1, TRUE);
+                GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG0, TRUE);
+                GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG1, TRUE);
             }
         }
-        if (p_wk->cnt++ >= p_wk->count_max) {
+        if (p_work->cnt++ >= p_work->count_max) {
             *p_sequence = BATTLE_RECORDER_FADE_SEQUENCE_END;
         }
         break;
@@ -287,37 +287,37 @@ static BOOL BattleRecorderFade_Fade_Alpha_BG012(BrFade *p_wk, u32 *p_sequence) {
     return FALSE;
 }
 
-static BOOL BattleRecorderFade_Fade_Pltt(BrFade *p_wk, u32 *p_sequence) {
+static BOOL BattleRecorderFade_Fade_Pltt(BrFade *p_work, u32 *p_sequence) {
     u8 evy;
 
     switch (*p_sequence) {
     case BATTLE_RECORDER_FADE_SEQUENCE_START:
-        p_wk->cnt = 0;
-        p_wk->count_max = p_wk->sync != 0 ? p_wk->sync : 16 / GFL_FadeGetUpdateFreq();
-        PaletteFade_SetAllActive(p_wk->pfd, TRUE);
+        p_work->cnt = 0;
+        p_work->count_max = p_work->sync != 0 ? p_work->sync : 16 / GFL_FadeGetUpdateFreq();
+        PaletteFade_SetAllActive(p_work->pfd, TRUE);
         *p_sequence = BATTLE_RECORDER_FADE_SEQUENCE_RUN;
         break;
     case BATTLE_RECORDER_FADE_SEQUENCE_RUN:
-        if (p_wk->dir == BATTLE_RECORDER_FADE_DIRECTION_IN) {
-            evy = 16 - p_wk->cnt * 16 / p_wk->count_max;
-        } else if (p_wk->dir == BATTLE_RECORDER_FADE_DIRECTION_OUT) {
-            evy = p_wk->cnt * 16 / p_wk->count_max;
+        if (p_work->dir == BATTLE_RECORDER_FADE_DIRECTION_IN) {
+            evy = 16 - p_work->cnt * 16 / p_work->count_max;
+        } else if (p_work->dir == BATTLE_RECORDER_FADE_DIRECTION_OUT) {
+            evy = p_work->cnt * 16 / p_work->count_max;
         }
         // Not one of the BR_FADE_DISPLAY_* masks: sub BG palettes 12 and 13 to white
-        if (p_wk->display == BATTLE_RECORDER_FADE_PLTT_SUB_BG12_13_WHITE) {
-            PaletteFade_BlendPalettes(p_wk->pfd, PALFADE_BUFFER_SUB_BG, 0x3000, evy, 0xffff);
+        if (p_work->display == BATTLE_RECORDER_FADE_PLTT_SUB_BG12_13_WHITE) {
+            PaletteFade_BlendPalettes(p_work->pfd, PALFADE_BUFFER_SUB_BG, 0x3000, evy, 0xffff);
         } else {
-            if (p_wk->display & BATTLE_RECORDER_FADE_DISPLAY_MAIN) {
-                PaletteFade_BlendPalettes(p_wk->pfd, PALFADE_BUFFER_MAIN_OBJ, 0x3fff, evy, p_wk->fade_color);
-                PaletteFade_BlendPalettes(p_wk->pfd, PALFADE_BUFFER_MAIN_BG, 0xbfff, evy, p_wk->fade_color);
+            if (p_work->display & BATTLE_RECORDER_FADE_DISPLAY_MAIN) {
+                PaletteFade_BlendPalettes(p_work->pfd, PALFADE_BUFFER_MAIN_OBJ, 0x3fff, evy, p_work->fade_color);
+                PaletteFade_BlendPalettes(p_work->pfd, PALFADE_BUFFER_MAIN_BG, 0xbfff, evy, p_work->fade_color);
             }
-            if (p_wk->display & BATTLE_RECORDER_FADE_DISPLAY_SUB) {
-                PaletteFade_BlendPalettes(p_wk->pfd, PALFADE_BUFFER_SUB_OBJ, 0x3fff, evy, p_wk->fade_color);
-                PaletteFade_BlendPalettes(p_wk->pfd, PALFADE_BUFFER_SUB_BG, 0xbfff, evy, p_wk->fade_color);
+            if (p_work->display & BATTLE_RECORDER_FADE_DISPLAY_SUB) {
+                PaletteFade_BlendPalettes(p_work->pfd, PALFADE_BUFFER_SUB_OBJ, 0x3fff, evy, p_work->fade_color);
+                PaletteFade_BlendPalettes(p_work->pfd, PALFADE_BUFFER_SUB_BG, 0xbfff, evy, p_work->fade_color);
             }
         }
-        PaletteFade_Transfer(p_wk->pfd);
-        if (p_wk->cnt++ >= p_wk->count_max) {
+        PaletteFade_Transfer(p_work->pfd);
+        if (p_work->cnt++ >= p_work->count_max) {
             *p_sequence = BATTLE_RECORDER_FADE_SEQUENCE_END;
         }
         break;
@@ -327,31 +327,31 @@ static BOOL BattleRecorderFade_Fade_Pltt(BrFade *p_wk, u32 *p_sequence) {
     return FALSE;
 }
 
-static BOOL BattleRecorderFade_Fade_MasterBrightAndAlpha(BrFade *p_wk, u32 *p_sequence) {
+static BOOL BattleRecorderFade_Fade_MasterBrightAndAlpha(BrFade *p_work, u32 *p_sequence) {
     switch (*p_sequence) {
     case BATTLE_RECORDER_FADE_SEQUENCE_START: {
         s32 start, end;
         s32 eva, evb;
 
-        if (p_wk->dir == BATTLE_RECORDER_FADE_DIRECTION_IN) {
+        if (p_work->dir == BATTLE_RECORDER_FADE_DIRECTION_IN) {
             start = 16;
             end = 0;
-        } else if (p_wk->dir == BATTLE_RECORDER_FADE_DIRECTION_OUT) {
+        } else if (p_work->dir == BATTLE_RECORDER_FADE_DIRECTION_OUT) {
             start = 0;
             end = 16;
         }
-        if (p_wk->dir == BATTLE_RECORDER_FADE_DIRECTION_IN) {
+        if (p_work->dir == BATTLE_RECORDER_FADE_DIRECTION_IN) {
             eva = 0;
             evb = 16;
-        } else if (p_wk->dir == BATTLE_RECORDER_FADE_DIRECTION_OUT) {
+        } else if (p_work->dir == BATTLE_RECORDER_FADE_DIRECTION_OUT) {
             eva = 16;
             evb = 0;
         }
-        GFL_FadeSet(FADE_ENGINE_A_WHITE, start, end, p_wk->sync);
+        GFL_FadeSet(FADE_ENGINE_A_WHITE, start, end, p_work->sync);
         G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1,
                            GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2, eva, evb);
-        p_wk->cnt = 0;
-        p_wk->count_max = p_wk->sync != 0 ? p_wk->sync : 16 / GFL_FadeGetUpdateFreq();
+        p_work->cnt = 0;
+        p_work->count_max = p_work->sync != 0 ? p_work->sync : 16 / GFL_FadeGetUpdateFreq();
         *p_sequence = BATTLE_RECORDER_FADE_SEQUENCE_RUN;
         break;
     }
@@ -359,21 +359,21 @@ static BOOL BattleRecorderFade_Fade_MasterBrightAndAlpha(BrFade *p_wk, u32 *p_se
         BOOL isEnd = TRUE;
         s32 eva, evb;
 
-        if (p_wk->dir == BATTLE_RECORDER_FADE_DIRECTION_IN) {
-            eva = p_wk->cnt * 16 / p_wk->count_max;
+        if (p_work->dir == BATTLE_RECORDER_FADE_DIRECTION_IN) {
+            eva = p_work->cnt * 16 / p_work->count_max;
             evb = 16 - eva;
-        } else if (p_wk->dir == BATTLE_RECORDER_FADE_DIRECTION_OUT) {
-            evb = p_wk->cnt * 16 / p_wk->count_max;
+        } else if (p_work->dir == BATTLE_RECORDER_FADE_DIRECTION_OUT) {
+            evb = p_work->cnt * 16 / p_work->count_max;
             eva = 16 - evb;
         }
         G2S_ChangeBlendAlpha(eva, evb);
         if (eva == 0) {
-            GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1, FALSE);
+            GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1, FALSE);
         } else {
-            GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1, TRUE);
+            GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1, TRUE);
         }
         // Ends once both the steps and the master brightness fade are done
-        isEnd &= p_wk->cnt++ >= p_wk->count_max;
+        isEnd &= p_work->cnt++ >= p_work->count_max;
         if ((GFL_FadeIsRunning() == FALSE) & isEnd) {
             *p_sequence = BATTLE_RECORDER_FADE_SEQUENCE_END;
         }

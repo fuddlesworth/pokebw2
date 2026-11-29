@@ -73,7 +73,7 @@ static BOOL MarineTubeBoard_Init(GameProc *proc, u32 *state, void *param, void *
     wk->heapId = HEAPID_MARINE_TUBE_BOARD;
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, wk->heapId);
     wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
-    wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MARINE_TUBE_BOARD, wk->heapId);
+    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MARINE_TUBE_BOARD, wk->heapId);
     wk->wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
     wk->graphic = MarineTubeBoardGraphic_Create(1, wk->heapId);
     gender = GetGameDataPlayerInfo(gameData)->gender;
@@ -81,12 +81,12 @@ static BOOL MarineTubeBoard_Init(GameProc *proc, u32 *state, void *param, void *
     if (gender != GENDER_FEMALE) {
         palette = 0;
     }
-    arc = GFL_ArcSysCreateFileHandle(ARCID_C_GEAR, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_C_GEAR, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, palette, PALTYPE_SUB_BG, 0, 0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 2, BG_SUB_BACKGROUND, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 3, BG_SUB_BACKGROUND, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 2, BG_SUB_BACKGROUND, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 3, BG_SUB_BACKGROUND, 0, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
-    GFL_BGSysLoadScr(BG_SUB_BACKGROUND);
+    GFL_BGSystemLoadScript(BG_SUB_BACKGROUND);
     MarineTubeBoard_LoadGraphics(boardParam->board, wk->heapId);
     MarineTubeBoardMessageWindow_Init(&wk->msgWin, wk->font, wk->msgData, wk->printQueue, wk->wordSet, wk->heapId);
     MarineTubeBoardPrinter_Init(&wk->printer, wk->heapId);
@@ -102,11 +102,11 @@ static BOOL MarineTubeBoard_Exit(GameProc *proc, u32 *state, void *param, void *
     MarineTubeBoardPrinter_Free(&wk->printer);
     MarineTubeBoardMessageWindow_Free(&wk->msgWin);
     GFL_WordSetSystemFree(wk->wordSet);
-    GFL_MsgDataFree(wk->msgData);
+    GFL_MessageDataFree(wk->msgData);
     PrintQueue_Clear(wk->printQueue);
     PrintQueue_Free(wk->printQueue);
     GFL_FontFree(wk->font);
-    GFL_BGSysFreeFilledChar(BG_MESSAGE, 1, 0);
+    GFL_BGSystemFreeFilledChar(BG_MESSAGE, 1, 0);
     MarineTubeBoardGraphic_Free(wk->graphic);
     heapId = wk->heapId;
     GFL_ProcReleaseSubsystem(proc);
@@ -164,7 +164,7 @@ static BOOL MarineTubeBoard_Main(GameProc *proc, u32 *state, void *param, void *
 }
 
 static void MarineTubeBoard_LoadGraphics(u16 board, HeapID heapId) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_MARINE_TUBE_BOARD, heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_MARINE_TUBE_BOARD, heapId);
     u32 palette;
     u32 chars;
     u32 screen;
@@ -179,13 +179,13 @@ static void MarineTubeBoard_LoadGraphics(u16 board, HeapID heapId) {
         screen = 5;
     }
     GFL_G2DIOLoadArcNCLRDefault(arc, palette, PALTYPE_MAIN_BG, 0, 0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, chars, BG_MAIN_BOARD, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, screen, BG_MAIN_BOARD, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, chars, BG_MAIN_BOARD, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, screen, BG_MAIN_BOARD, 0, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
-    GFL_BGSysLoadScr(BG_MAIN_BOARD);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_FONT, heapId);
+    GFL_BGSystemLoadScript(BG_MAIN_BOARD);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_FONT, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 5, PALTYPE_SUB_BG, 15 * 0x20, 0x20, heapId);
     GFL_ArcToolFree(arc);
-    GFL_BGSysFillChar(BG_MESSAGE, 0, 1, 0);
-    LoadSysMsgBox(BG_MESSAGE, MARINE_TUBE_BOARD_FRAME_CHAR, MARINE_TUBE_BOARD_FRAME_PALETTE, 0, heapId);
+    GFL_BGSystemFillChar(BG_MESSAGE, 0, 1, 0);
+    LoadSystemMessageBox(BG_MESSAGE, MARINE_TUBE_BOARD_FRAME_CHAR, MARINE_TUBE_BOARD_FRAME_PALETTE, 0, heapId);
 }

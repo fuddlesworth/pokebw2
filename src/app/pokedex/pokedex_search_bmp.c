@@ -19,7 +19,7 @@
 #define COLOR_MESSAGE PRINT_COLOR(1, 2, 6)
 #define COLOR_ITEM PRINT_COLOR(14, 15, 0)
 
-// A window to create, as BmpWin_CreateDynamic takes it
+// A window to create, as BmpWindow_CreateDynamic takes it
 typedef struct {
     u8 bg;
     u8 x;
@@ -44,9 +44,9 @@ static const PokedexSearchWindowData sPokedexSearchWindows[POKEDEX_SEARCH_WIN_CO
 void PokedexSearchBmp_Init(PokedexSearchWork *wk) {
     u32 i;
 
-    BmpWin_InitAllocator(HEAPID_POKEDEX_SEARCH);
+    BmpWindow_InitAllocator(HEAPID_POKEDEX_SEARCH);
     for (i = 0; i < POKEDEX_SEARCH_WIN_COUNT; i++) {
-        wk->windows[i].window = BmpWin_CreateDynamic(
+        wk->windows[i].window = BmpWindow_CreateDynamic(
             sPokedexSearchWindows[i].bg, sPokedexSearchWindows[i].x, sPokedexSearchWindows[i].y,
             sPokedexSearchWindows[i].width, sPokedexSearchWindows[i].height, sPokedexSearchWindows[i].palette, TRUE);
     }
@@ -57,9 +57,9 @@ void PokedexSearchBmp_Exit(PokedexSearchWork *wk) {
     u32 i;
 
     for (i = 0; i < POKEDEX_SEARCH_WIN_COUNT; i++) {
-        BmpWin_Free(wk->windows[i].window);
+        BmpWindow_Free(wk->windows[i].window);
     }
-    BmpWin_FreeAllocator();
+    BmpWindow_FreeAllocator();
 }
 
 void PokedexSearchBmp_Update(PokedexSearchWork *wk) {
@@ -72,15 +72,15 @@ void PokedexSearchBmp_Update(PokedexSearchWork *wk) {
 }
 
 static void PokedexSearchBmp_Print(PokedexSearchWork *wk, u32 window, u32 msg, u32 x, u32 y, u16 color, u32 align) {
-    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, msg);
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData, msg);
 
-    PrintStrAligned(&wk->windows[window], wk->printQueue, x, y, stringBuffer, wk->font, color, align);
-    GFL_StrBufFree(stringBuffer);
+    PrintStringAligned(&wk->windows[window], wk->printQueue, x, y, stringBuffer, wk->font, color, align);
+    GFL_StringBufFree(stringBuffer);
 }
 
 static void PokedexSearchBmp_PutWindow(PrintWindow *window) {
-    BmpWin_FlushMap(window->window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window->window));
+    BmpWindow_FlushMap(window->window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window->window));
 }
 
 static void PokedexSearchBmp_PutLabels(PokedexSearchWork *wk) {
@@ -115,12 +115,12 @@ void PokedexSearchBmp_PutMain(PokedexSearchWork *wk) {
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_START]);
     PokedexSearchBmp_PutInfo(wk);
 
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_ORDER].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_ORDER].window), 0);
     PokedexSearchBmp_Print(wk, POKEDEX_SEARCH_WINDOW_ORDER, PokedexSearchMain_Text_Number + wk->param->criteria->order,
                            40, 4, COLOR_WHITE, PRINT_ALIGN_CENTER);
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_ORDER]);
 
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_INITIAL].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_INITIAL].window), 0);
     if (wk->param->criteria->initial == POKEDEX_SEARCH_NONE) {
         PokedexSearchBmp_Print(wk, POKEDEX_SEARCH_WINDOW_INITIAL, PokedexSearchMain_Text_Empty_30, 8, 4, COLOR_WHITE,
                                PRINT_ALIGN_CENTER);
@@ -131,7 +131,7 @@ void PokedexSearchBmp_PutMain(PokedexSearchWork *wk) {
     }
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_INITIAL]);
 
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TYPE].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TYPE].window), 0);
     if (wk->param->criteria->type1 == POKEDEX_SEARCH_NONE) {
         PokedexSearchBmp_Print(wk, POKEDEX_SEARCH_WINDOW_TYPE, PokedexSearchMain_Text_Empty_9, 64, 4, COLOR_WHITE,
                                PRINT_ALIGN_CENTER);
@@ -145,29 +145,29 @@ void PokedexSearchBmp_PutMain(PokedexSearchWork *wk) {
         u8 width;
         u8 x;
 
-        stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexSearchMain_Text_Empty_10);
-        PrintStrAligned(&wk->windows[POKEDEX_SEARCH_WINDOW_TYPE], wk->printQueue, 66, 4, stringBuffer, wk->font,
-                        COLOR_WHITE, PRINT_ALIGN_CENTER);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokedexSearchMain_Text_Empty_10);
+        PrintStringAligned(&wk->windows[POKEDEX_SEARCH_WINDOW_TYPE], wk->printQueue, 66, 4, stringBuffer, wk->font,
+                           COLOR_WHITE, PRINT_ALIGN_CENTER);
         width = GFL_FontGetBlockWidth(stringBuffer, wk->font, 0);
-        GFL_StrBufFree(stringBuffer);
+        GFL_StringBufFree(stringBuffer);
         x = 64 - (u8)(width / 2);
 
-        stringBuffer =
-            GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexSearchMain_GetTypeMessage(wk, wk->param->criteria->type1));
-        PrintStrAligned(&wk->windows[POKEDEX_SEARCH_WINDOW_TYPE], wk->printQueue, x + 2, 4, stringBuffer, wk->font,
-                        COLOR_WHITE, PRINT_ALIGN_RIGHT);
-        GFL_StrBufFree(stringBuffer);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(
+            wk->msgData, PokedexSearchMain_GetTypeMessage(wk, wk->param->criteria->type1));
+        PrintStringAligned(&wk->windows[POKEDEX_SEARCH_WINDOW_TYPE], wk->printQueue, x + 2, 4, stringBuffer, wk->font,
+                           COLOR_WHITE, PRINT_ALIGN_RIGHT);
+        GFL_StringBufFree(stringBuffer);
         x += width;
 
-        stringBuffer =
-            GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexSearchMain_GetTypeMessage(wk, wk->param->criteria->type2));
-        PrintStrAligned(&wk->windows[POKEDEX_SEARCH_WINDOW_TYPE], wk->printQueue, x + 2, 4, stringBuffer, wk->font,
-                        COLOR_WHITE, PRINT_ALIGN_LEFT);
-        GFL_StrBufFree(stringBuffer);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(
+            wk->msgData, PokedexSearchMain_GetTypeMessage(wk, wk->param->criteria->type2));
+        PrintStringAligned(&wk->windows[POKEDEX_SEARCH_WINDOW_TYPE], wk->printQueue, x + 2, 4, stringBuffer, wk->font,
+                           COLOR_WHITE, PRINT_ALIGN_LEFT);
+        GFL_StringBufFree(stringBuffer);
     }
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_TYPE]);
 
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_COLOR].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_COLOR].window), 0);
     if (wk->param->criteria->color == POKEDEX_SEARCH_NONE) {
         PokedexSearchBmp_Print(wk, POKEDEX_SEARCH_WINDOW_COLOR, PokedexSearchMain_Text_Empty_31, 40, 4, COLOR_WHITE,
                                PRINT_ALIGN_CENTER);
@@ -179,24 +179,24 @@ void PokedexSearchBmp_PutMain(PokedexSearchWork *wk) {
 }
 
 void PokedexSearchBmp_PutInfo(PokedexSearchWork *wk) {
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_INFO].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_INFO].window), 0);
     PokedexSearchBmp_Print(wk, POKEDEX_SEARCH_WINDOW_INFO, PokedexSearchMain_Text_PleaseEnterSearchCriteria, 0, 4,
                            COLOR_BLACK, PRINT_ALIGN_LEFT);
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_INFO]);
 }
 
 void PokedexSearchBmp_ClearInfo(PokedexSearchWork *wk) {
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_INFO].window), 0);
-    BmpWin_FlushChar(wk->windows[POKEDEX_SEARCH_WINDOW_INFO].window);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_INFO].window), 0);
+    BmpWindow_FlushChar(wk->windows[POKEDEX_SEARCH_WINDOW_INFO].window);
 }
 
 void PokedexSearchBmp_PutOrder(PokedexSearchWork *wk) {
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_MODE]);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_INFO].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_INFO].window), 0);
     PokedexSearchBmp_Print(wk, POKEDEX_SEARCH_WINDOW_INFO, PokedexSearchMain_Text_PleaseEnterOrder, 0, 4, COLOR_BLACK,
                            PRINT_ALIGN_LEFT);
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_INFO]);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TOP_LABEL].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TOP_LABEL].window), 0);
     PokedexSearchBmp_Print(wk, POKEDEX_SEARCH_WINDOW_TOP_LABEL, PokedexSearchMain_Text_Order, 40, 0, COLOR_WHITE,
                            PRINT_ALIGN_CENTER);
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_TOP_LABEL]);
@@ -204,7 +204,7 @@ void PokedexSearchBmp_PutOrder(PokedexSearchWork *wk) {
 }
 
 void PokedexSearchBmp_PutOrderValue(PokedexSearchWork *wk) {
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TOP_VALUE].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TOP_VALUE].window), 0);
     PokedexSearchBmp_Print(wk, POKEDEX_SEARCH_WINDOW_TOP_VALUE,
                            PokedexSearchMain_Text_Number + wk->param->criteria->order, 48, 0, COLOR_WHITE,
                            PRINT_ALIGN_CENTER);
@@ -213,11 +213,11 @@ void PokedexSearchBmp_PutOrderValue(PokedexSearchWork *wk) {
 
 void PokedexSearchBmp_PutInitial(PokedexSearchWork *wk) {
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_MODE]);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_INFO].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_INFO].window), 0);
     PokedexSearchBmp_Print(wk, POKEDEX_SEARCH_WINDOW_INFO, PokedexSearchMain_Text_PleaseEnterFirstLetter, 0, 4,
                            COLOR_BLACK, PRINT_ALIGN_LEFT);
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_INFO]);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TOP_LABEL].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TOP_LABEL].window), 0);
     PokedexSearchBmp_Print(wk, POKEDEX_SEARCH_WINDOW_TOP_LABEL, PokedexSearchMain_Text_Name, 40, 0, COLOR_WHITE,
                            PRINT_ALIGN_CENTER);
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_TOP_LABEL]);
@@ -225,7 +225,7 @@ void PokedexSearchBmp_PutInitial(PokedexSearchWork *wk) {
 }
 
 void PokedexSearchBmp_PutInitialValue(PokedexSearchWork *wk) {
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TOP_VALUE].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TOP_VALUE].window), 0);
     if (wk->param->criteria->initial != POKEDEX_SEARCH_NONE) {
         PokedexSearchBmp_Print(wk, POKEDEX_SEARCH_WINDOW_TOP_VALUE,
                                PokedexSearchMain_Text_A + wk->param->criteria->initial, 48, 0, COLOR_WHITE,
@@ -239,11 +239,11 @@ void PokedexSearchBmp_PutInitialValue(PokedexSearchWork *wk) {
 
 void PokedexSearchBmp_PutType(PokedexSearchWork *wk) {
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_MODE]);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_INFO].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_INFO].window), 0);
     PokedexSearchBmp_Print(wk, POKEDEX_SEARCH_WINDOW_INFO, PokedexSearchMain_Text_PleaseEnterType, 0, 4, COLOR_BLACK,
                            PRINT_ALIGN_LEFT);
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_INFO]);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TOP_LABEL].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TOP_LABEL].window), 0);
     PokedexSearchBmp_Print(wk, POKEDEX_SEARCH_WINDOW_TOP_LABEL, PokedexSearchMain_Text_Type, 40, 0, COLOR_WHITE,
                            PRINT_ALIGN_CENTER);
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_TOP_LABEL]);
@@ -251,8 +251,8 @@ void PokedexSearchBmp_PutType(PokedexSearchWork *wk) {
 }
 
 void PokedexSearchBmp_PutTypeValue(PokedexSearchWork *wk) {
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TOP_VALUE].window), 0);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TOP_VALUE2].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TOP_VALUE].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TOP_VALUE2].window), 0);
     if (wk->param->criteria->type1 != POKEDEX_SEARCH_NONE) {
         PokedexSearchBmp_Print(wk, POKEDEX_SEARCH_WINDOW_TOP_VALUE,
                                PokedexSearchMain_GetTypeMessage(wk, wk->param->criteria->type1), 48, 0, COLOR_WHITE,
@@ -275,11 +275,11 @@ void PokedexSearchBmp_PutTypeValue(PokedexSearchWork *wk) {
 
 void PokedexSearchBmp_PutColor(PokedexSearchWork *wk) {
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_MODE]);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_INFO].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_INFO].window), 0);
     PokedexSearchBmp_Print(wk, POKEDEX_SEARCH_WINDOW_INFO, PokedexSearchMain_Text_PleaseEnterColor, 0, 4, COLOR_BLACK,
                            PRINT_ALIGN_LEFT);
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_INFO]);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TOP_LABEL].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TOP_LABEL].window), 0);
     PokedexSearchBmp_Print(wk, POKEDEX_SEARCH_WINDOW_TOP_LABEL, PokedexSearchMain_Text_Color, 40, 0, COLOR_WHITE,
                            PRINT_ALIGN_CENTER);
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_TOP_LABEL]);
@@ -287,7 +287,7 @@ void PokedexSearchBmp_PutColor(PokedexSearchWork *wk) {
 }
 
 void PokedexSearchBmp_PutColorValue(PokedexSearchWork *wk) {
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TOP_VALUE].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TOP_VALUE].window), 0);
     if (wk->param->criteria->color != POKEDEX_SEARCH_NONE) {
         PokedexSearchBmp_Print(wk, POKEDEX_SEARCH_WINDOW_TOP_VALUE,
                                PokedexSearchMain_Text_Red + wk->param->criteria->color, 48, 0, COLOR_WHITE,
@@ -301,11 +301,11 @@ void PokedexSearchBmp_PutColorValue(PokedexSearchWork *wk) {
 
 void PokedexSearchBmp_PutShape(PokedexSearchWork *wk) {
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_MODE]);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_INFO].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_INFO].window), 0);
     PokedexSearchBmp_Print(wk, POKEDEX_SEARCH_WINDOW_INFO, PokedexSearchMain_Text_PleaseEnterForm, 0, 4, COLOR_BLACK,
                            PRINT_ALIGN_LEFT);
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_INFO]);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TOP_LABEL].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_TOP_LABEL].window), 0);
     PokedexSearchBmp_Print(wk, POKEDEX_SEARCH_WINDOW_TOP_LABEL, PokedexSearchMain_Text_Form, 40, 0, COLOR_WHITE,
                            PRINT_ALIGN_CENTER);
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_TOP_LABEL]);
@@ -314,16 +314,16 @@ void PokedexSearchBmp_PutShape(PokedexSearchWork *wk) {
 void PokedexSearchBmp_PrintItem(PokedexSearchWork *wk, PrintWindow *window, StrBuf *stringBuffer) {
     PrintQueue *queue = FrameList_GetPrintQueue(wk->frameList);
 
-    PrintStrAligned(window, queue, BmpWin_GetSizeX(window->window) * 8 / 2, 4, stringBuffer, wk->font, COLOR_ITEM,
-                    PRINT_ALIGN_CENTER);
+    PrintStringAligned(window, queue, BmpWindow_GetSizeX(window->window) * 8 / 2, 4, stringBuffer, wk->font, COLOR_ITEM,
+                       PRINT_ALIGN_CENTER);
 }
 
 void PokedexSearchBmp_FlushItem(PokedexSearchWork *wk, PrintWindow *window) {
-    BmpWin_FlushChar(window->window);
+    BmpWindow_FlushChar(window->window);
 }
 
 static void PokedexSearchBmp_PutMessage(PokedexSearchWork *wk, u32 msg) {
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_MESSAGE].window), 6);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[POKEDEX_SEARCH_WINDOW_MESSAGE].window), 6);
     PokedexSearchBmp_Print(wk, POKEDEX_SEARCH_WINDOW_MESSAGE, msg, 120, 0, COLOR_MESSAGE, PRINT_ALIGN_CENTER);
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WINDOW_MESSAGE]);
 }

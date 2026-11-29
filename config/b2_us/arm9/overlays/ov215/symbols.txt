@@ -170,7 +170,7 @@ MailBox_IsCloseKeyPressed kind:function(thumb,size=0x16) addr:0x021aafec
 sMailSystemEditProc kind:data(any) addr:0x021ab004
 data_ov215_021ab005 kind:data(any) addr:0x021ab005 ambiguous
 sMailSystemEasyChatInputProc kind:data(any) addr:0x021ab010
-MAILSYS_PROC_FUNCTIONS kind:data(any) addr:0x021ab01c ambiguous
+MAIL_SYSTEM_PROC_FUNCTIONS kind:data(any) addr:0x021ab01c ambiguous
 sMailSystemPhaseFuncs kind:data(any) addr:0x021ab028
 sMailSystemTouchRects kind:data(any) addr:0x021ab038
 data_ov215_021ab03d kind:data(any) addr:0x021ab03d ambiguous
@@ -216,7 +216,7 @@ data_ov215_021ab3b9 kind:data(any) addr:0x021ab3b9 ambiguous
 data_ov215_021ab3e9 kind:data(any) addr:0x021ab3e9 ambiguous
 data_ov215_021ab419 kind:data(any) addr:0x021ab419 ambiguous
 data_ov215_021ab449 kind:data(any) addr:0x021ab449 ambiguous
-sClActSetup kind:data(any) addr:0x021ab454
+sCellActorSetup kind:data(any) addr:0x021ab454
 sActorTemplates kind:data(any) addr:0x021ab470
 data_ov215_021ab479 kind:data(any) addr:0x021ab479 ambiguous
 data_ov215_021ab489 kind:data(any) addr:0x021ab489 ambiguous

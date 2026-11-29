@@ -24,15 +24,15 @@
 static void HallOfFamePCBmp_PutWindow(PrintWindow *win);
 
 void HallOfFamePCBmp_Init(HallOfFamePCWork *wk) {
-    BmpWin_InitAllocator(HEAPID_HALL_OF_FAME_PC);
-    wk->win[HALL_OF_FAME_PC_BMP_WINDOW_TITLE].window = BmpWin_CreateDynamic(3, 1, 0, 30, 2, 3, TRUE);
-    wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO].window = BmpWin_CreateDynamic(5, 4, 7, 24, 15, 1, TRUE);
+    BmpWindow_InitAllocator(HEAPID_HALL_OF_FAME_PC);
+    wk->win[HALL_OF_FAME_PC_BMP_WINDOW_TITLE].window = BmpWindow_CreateDynamic(3, 1, 0, 30, 2, 3, TRUE);
+    wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO].window = BmpWindow_CreateDynamic(5, 4, 7, 24, 15, 1, TRUE);
 }
 
 void HallOfFamePCBmp_Exit(HallOfFamePCWork *wk) {
-    BmpWin_Free(wk->win[HALL_OF_FAME_PC_BMP_WINDOW_TITLE].window);
-    BmpWin_Free(wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO].window);
-    BmpWin_FreeAllocator();
+    BmpWindow_Free(wk->win[HALL_OF_FAME_PC_BMP_WINDOW_TITLE].window);
+    BmpWindow_Free(wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO].window);
+    BmpWindow_FreeAllocator();
 }
 
 void HallOfFamePCBmp_PrintUpdate(HallOfFamePCWork *wk) {
@@ -45,42 +45,42 @@ void HallOfFamePCBmp_PrintUpdate(HallOfFamePCWork *wk) {
 }
 
 static void HallOfFamePCBmp_PutWindow(PrintWindow *win) {
-    BmpWin_FlushMap(win->window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(win->window));
+    BmpWindow_FlushMap(win->window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(win->window));
 }
 
 void HallOfFamePCBmp_PutTitle(HallOfFamePCWork *wk) {
     HallOfFamePCTeam *team = &wk->teams[wk->page];
 
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->win[HALL_OF_FAME_PC_BMP_WINDOW_TITLE].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->win[HALL_OF_FAME_PC_BMP_WINDOW_TITLE].window), 0);
 
     if (wk->param->mode == HALL_OF_FAME_PC_MODE_FIRST_CLEAR) {
-        StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->msgData, HallOfFamePc_Text_CompletedFirstAdventure);
+        StrBuf *str = GFL_MessageDataLoadStringBufferNew(wk->msgData, HallOfFamePc_Text_CompletedFirstAdventure);
 
-        PrintStrAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_TITLE], wk->printQueue, 0, 0, str, wk->font,
-                        HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
-        GFL_StrBufFree(str);
+        PrintStringAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_TITLE], wk->printQueue, 0, 0, str, wk->font,
+                           HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
+        GFL_StringBufFree(str);
     } else {
-        StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->msgData, HallOfFamePc_Text_HallFameNo);
+        StrBuf *str = GFL_MessageDataLoadStringBufferNew(wk->msgData, HallOfFamePc_Text_HallFameNo);
 
         WordSetNumber(wk->wordSet, 0, team->number, 4, 0, TRUE);
-        GFL_WordSetFormatStrbuf(wk->wordSet, wk->expandBuf, str);
-        PrintStrAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_TITLE], wk->printQueue, 0, 0, wk->expandBuf, wk->font,
-                        HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
-        GFL_StrBufFree(str);
+        GFL_WordSetFormatStringBuffer(wk->wordSet, wk->expandBuf, str);
+        PrintStringAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_TITLE], wk->printQueue, 0, 0, wk->expandBuf, wk->font,
+                           HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
+        GFL_StringBufFree(str);
     }
 
     {
-        StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->msgData, HallOfFamePc_Text_20);
+        StrBuf *str = GFL_MessageDataLoadStringBufferNew(wk->msgData, HallOfFamePc_Text_20);
 
         WordSetNumber(wk->wordSet, 0, team->date.year, 2, 2, TRUE);
         WordSetNumber(wk->wordSet, 1, team->date.month, 2, 2, TRUE);
         WordSetNumber(wk->wordSet, 2, team->date.day, 2, 2, TRUE);
-        GFL_WordSetFormatStrbuf(wk->wordSet, wk->expandBuf, str);
-        PrintStrAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_TITLE], wk->printQueue,
-                        BmpWin_GetWidth1(wk->win[HALL_OF_FAME_PC_BMP_WINDOW_TITLE].window) * 8, 0, wk->expandBuf,
-                        wk->font, HALL_OF_FAME_PC_BMP_COLOR_RED, PRINT_ALIGN_RIGHT);
-        GFL_StrBufFree(str);
+        GFL_WordSetFormatStringBuffer(wk->wordSet, wk->expandBuf, str);
+        PrintStringAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_TITLE], wk->printQueue,
+                           BmpWindow_GetWidth1(wk->win[HALL_OF_FAME_PC_BMP_WINDOW_TITLE].window) * 8, 0, wk->expandBuf,
+                           wk->font, HALL_OF_FAME_PC_BMP_COLOR_RED, PRINT_ALIGN_RIGHT);
+        GFL_StringBufFree(str);
     }
 
     HallOfFamePCBmp_PutWindow(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_TITLE]);
@@ -98,22 +98,22 @@ void HallOfFamePCBmp_PutPage(HallOfFamePCWork *wk) {
     GFL_BitmapFill(wk->pageBitmap, 0);
 
     // The slash in the middle, the page before it and the number of pages after it
-    str = GFL_MsgDataLoadStrbufNew(wk->msgData, HallOfFamePc_Text_Empty);
+    str = GFL_MessageDataLoadStringBufferNew(wk->msgData, HallOfFamePc_Text_Empty);
     slashWidth = GFL_FontGetBlockWidth(str, wk->font, 0);
     x = (40 - slashWidth) / 2;
     GFL_TextRendererDrawToBitmapEx(wk->pageBitmap, x, 4, str, wk->font, HALL_OF_FAME_PC_BMP_COLOR_PAGE);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
 
-    str = GFL_MsgDataLoadStrbufNew(wk->msgData, HallOfFamePc_Text_Empty_2);
+    str = GFL_MessageDataLoadStringBufferNew(wk->msgData, HallOfFamePc_Text_Empty_2);
     WordSetNumber(wk->wordSet, 0, wk->page + 1, 2, 0, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->expandBuf, str);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, wk->expandBuf, str);
     GFL_TextRendererDrawToBitmapEx(wk->pageBitmap, x - GFL_FontGetBlockWidth(wk->expandBuf, wk->font, 0), 4,
                                    wk->expandBuf, wk->font, HALL_OF_FAME_PC_BMP_COLOR_PAGE);
     WordSetNumber(wk->wordSet, 0, wk->pageMax, 2, 0, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->expandBuf, str);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, wk->expandBuf, str);
     GFL_TextRendererDrawToBitmapEx(wk->pageBitmap, x + slashWidth, 4, wk->expandBuf, wk->font,
                                    HALL_OF_FAME_PC_BMP_COLOR_PAGE);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
 
     BmpOam_ActorBmpTrans(wk->pageActor);
 }
@@ -124,77 +124,77 @@ void HallOfFamePCBmp_PutPokemonInfo(HallOfFamePCWork *wk) {
     u32 i;
     u32 width;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO].window), 0);
 
     // The species and its sex, which the names of both Nidoran have
-    str = GFL_MsgDataLoadStrbufNew(wk->msgData, HallOfFamePc_Text_Empty_3);
+    str = GFL_MessageDataLoadStringBufferNew(wk->msgData, HallOfFamePc_Text_Empty_3);
     WordSet_LoadSpeciesName(wk->wordSet, 0, poke->species);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->expandBuf, str);
-    PrintStrAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], wk->printQueue, 0, 0, wk->expandBuf, wk->font,
-                    HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
-    GFL_StrBufFree(str);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, wk->expandBuf, str);
+    PrintStringAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], wk->printQueue, 0, 0, wk->expandBuf, wk->font,
+                       HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
+    GFL_StringBufFree(str);
 
     if (poke->sex == 0) {
         if (poke->species != SPECIES_NIDORAN_M) {
-            str = GFL_MsgDataLoadStrbufNew(wk->msgData, HallOfFamePc_Text_Empty_4);
-            PrintStrAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], wk->printQueue, 64, 0, str, wk->font,
-                            HALL_OF_FAME_PC_BMP_COLOR_BLUE, PRINT_ALIGN_LEFT);
-            GFL_StrBufFree(str);
+            str = GFL_MessageDataLoadStringBufferNew(wk->msgData, HallOfFamePc_Text_Empty_4);
+            PrintStringAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], wk->printQueue, 64, 0, str, wk->font,
+                               HALL_OF_FAME_PC_BMP_COLOR_BLUE, PRINT_ALIGN_LEFT);
+            GFL_StringBufFree(str);
         }
     } else if (poke->sex == 1) {
         if (poke->species != SPECIES_NIDORAN_F) {
-            str = GFL_MsgDataLoadStrbufNew(wk->msgData, HallOfFamePc_Text_Empty_5);
-            PrintStrAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], wk->printQueue, 64, 0, str, wk->font,
-                            HALL_OF_FAME_PC_BMP_COLOR_RED, PRINT_ALIGN_LEFT);
-            GFL_StrBufFree(str);
+            str = GFL_MessageDataLoadStringBufferNew(wk->msgData, HallOfFamePc_Text_Empty_5);
+            PrintStringAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], wk->printQueue, 64, 0, str, wk->font,
+                               HALL_OF_FAME_PC_BMP_COLOR_RED, PRINT_ALIGN_LEFT);
+            GFL_StringBufFree(str);
         }
     }
 
     // The level
-    str = GFL_MsgDataLoadStrbufNew(wk->msgData, HallOfFamePc_Text_L);
+    str = GFL_MessageDataLoadStringBufferNew(wk->msgData, HallOfFamePc_Text_L);
     width = GFL_FontGetBlockWidth(str, wk->smallFont, 0);
-    PrintStrAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], wk->printQueue, 80, 4, str, wk->smallFont,
-                    HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
-    GFL_StrBufFree(str);
+    PrintStringAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], wk->printQueue, 80, 4, str, wk->smallFont,
+                       HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
+    GFL_StringBufFree(str);
 
-    str = GFL_MsgDataLoadStrbufNew(wk->msgData, HallOfFamePc_Text_Empty_6);
+    str = GFL_MessageDataLoadStringBufferNew(wk->msgData, HallOfFamePc_Text_Empty_6);
     WordSetNumber(wk->wordSet, 0, poke->level, 3, 0, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->expandBuf, str);
-    PrintStrAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], wk->printQueue, 80 + width, 0, wk->expandBuf, wk->font,
-                    HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
-    GFL_StrBufFree(str);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, wk->expandBuf, str);
+    PrintStringAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], wk->printQueue, 80 + width, 0, wk->expandBuf,
+                       wk->font, HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
+    GFL_StringBufFree(str);
 
     // The nickname and the trainer's name
-    str = GFL_MsgDataLoadStrbufNew(wk->msgData, HallOfFamePc_Text_Name);
-    GFL_WordSetSetStrbuf(wk->wordSet, 0, poke->nickname, 0, 1, 2);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->expandBuf, str);
-    PrintStrAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], wk->printQueue, 0, 24, wk->expandBuf, wk->font,
-                    HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
-    GFL_StrBufFree(str);
+    str = GFL_MessageDataLoadStringBufferNew(wk->msgData, HallOfFamePc_Text_Name);
+    GFL_WordSetSetStringBuffer(wk->wordSet, 0, poke->nickname, 0, 1, 2);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, wk->expandBuf, str);
+    PrintStringAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], wk->printQueue, 0, 24, wk->expandBuf, wk->font,
+                       HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
+    GFL_StringBufFree(str);
 
-    str = GFL_MsgDataLoadStrbufNew(wk->msgData, HallOfFamePc_Text_Ot);
-    GFL_WordSetSetStrbuf(wk->wordSet, 0, poke->trainerName, 0, 1, 2);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->expandBuf, str);
-    PrintStrAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], wk->printQueue, 0, 48, wk->expandBuf, wk->font,
-                    HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
-    GFL_StrBufFree(str);
+    str = GFL_MessageDataLoadStringBufferNew(wk->msgData, HallOfFamePc_Text_Ot);
+    GFL_WordSetSetStringBuffer(wk->wordSet, 0, poke->trainerName, 0, 1, 2);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, wk->expandBuf, str);
+    PrintStringAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], wk->printQueue, 0, 48, wk->expandBuf, wk->font,
+                       HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
+    GFL_StringBufFree(str);
 
     // The moves, in two columns
     for (i = 0; i < 4; i++) {
-        str = GFL_MsgDataLoadStrbufNew(wk->msgData, HallOfFamePc_Text_Empty_7 + i);
-        loadMoveNameToStrbuf(wk->wordSet, 0, poke->moves[i]);
-        GFL_WordSetFormatStrbuf(wk->wordSet, wk->expandBuf, str);
-        PrintStrAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], wk->printQueue, (i & 1) * 96, 88 + (i >> 1) * 16,
-                        wk->expandBuf, wk->font, HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
-        GFL_StrBufFree(str);
+        str = GFL_MessageDataLoadStringBufferNew(wk->msgData, HallOfFamePc_Text_Empty_7 + i);
+        loadMoveNameToStringBuffer(wk->wordSet, 0, poke->moves[i]);
+        GFL_WordSetFormatStringBuffer(wk->wordSet, wk->expandBuf, str);
+        PrintStringAligned(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], wk->printQueue, (i & 1) * 96, 88 + (i >> 1) * 16,
+                           wk->expandBuf, wk->font, HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
+        GFL_StringBufFree(str);
     }
 
     HallOfFamePCBmp_PutWindow(&wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO]);
 }
 
 void HallOfFamePCBmp_ClearPokemonInfo(HallOfFamePCWork *wk) {
-    BmpWin_ClearScreen(wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO].window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO].window));
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO].window), 0);
-    BmpWin_FlushChar(wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO].window);
+    BmpWindow_ClearScreen(wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO].window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO].window));
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO].window), 0);
+    BmpWindow_FlushChar(wk->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO].window);
 }

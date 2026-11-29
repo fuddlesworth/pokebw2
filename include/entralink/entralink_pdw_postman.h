@@ -64,7 +64,7 @@ void PdwPostman_ReceiveItems(GameData *gameData, HeapID heapId, DreamWorldSave *
 u32 PdwPostman_CountUnreceivable(GameData *gameData, HeapID heapId, DreamWorldSave *dreamWorld);
 u16 PdwPostman_GetUnreceivableItem(GameData *gameData, HeapID heapId, DreamWorldSave *dreamWorld, u32 position);
 GameEvent *PdwPostman_CreateListEvent(GameSystem *gsys);
-BOOL Scrcmd_PdwPostman_MysteryGifts(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PdwPostman_MysteryGifts(VM *vm, FieldScriptEnv *env);
 BOOL ScriptCommandPokemonField_CanReceiveGift(u32 kind, FieldScriptEnv *env, GameData *gameData, MysteryGift *gift);
 u32 ScriptCommandPokemonField_PrepareGiftReceiveMessage(u32 kind, MysteryGift *gift, FieldScriptEnv *env);
 u32 ScriptCommandPokemonField_PrepareGiftFollowUpMessage(u32 kind, MysteryGift *gift, FieldScriptEnv *env);

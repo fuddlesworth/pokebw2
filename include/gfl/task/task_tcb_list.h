@@ -10,12 +10,12 @@
 typedef void (*TCBExFunction)(TCBEx *task, void *data);
 
 // A manager of count tasks, each holding dataSize bytes of data. Tasks with more data allocate it from dataHeapId
-TCBExManager *GFL_TCBExMgrCreate(HeapID heapId, HeapID dataHeapId, u32 count, u32 dataSize);
-void GFL_TCBExMgrUpdate(TCBExManager *manager);
-void GFL_TCBExMgrFree(TCBExManager *manager);
-void GFL_TCBExMgrFreeTasks(TCBExManager *manager);
+TCBExManager *GFL_TCBExManagerCreate(HeapID heapId, HeapID dataHeapId, u32 count, u32 dataSize);
+void GFL_TCBExManagerUpdate(TCBExManager *manager);
+void GFL_TCBExManagerFree(TCBExManager *manager);
+void GFL_TCBExManagerFreeTasks(TCBExManager *manager);
 void GFL_TCBExRequestEnd(TCBEx *task);
-TCBEx *GFL_TCBExMgrAddTask(TCBExManager *manager, TCBExFunction func, u32 dataSize, u32 priority);
+TCBEx *GFL_TCBExManagerAddTask(TCBExManager *manager, TCBExFunction func, u32 dataSize, u32 priority);
 void *GFL_TCBExGetData(TCBEx *task);
 
 #endif // POKEBW2_GFL_TASK_TASK_TCB_LIST_H

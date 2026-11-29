@@ -22,20 +22,20 @@ static ArcTool *g_PMLPersonalArcBW2[2];
 
 void PML_PersonalArcInit(HeapID heapId) {
     if (g_PMLPersonalArcBW2[0] == NULL) {
-        g_PMLPersonalArcBW2[0] = GFL_ArcSysCreateFileHandle(ARCID_PERSONAL, heapId);
-        g_PMLPersonalArcBW2[1] = GFL_ArcSysCreateFileHandle(ARCID_PERSONAL_BW1, heapId);
+        g_PMLPersonalArcBW2[0] = GFL_ArcSystemCreateFileHandle(ARCID_PERSONAL, heapId);
+        g_PMLPersonalArcBW2[1] = GFL_ArcSystemCreateFileHandle(ARCID_PERSONAL_BW1, heapId);
     }
 }
 
 void PML_PersonalFetchBW2(u16 species, u16 form, PersonalData *dest) {
     u16 file = PML_PersonalGetDataID(species, form);
 
-    GFL_ArcToolSeek(g_PMLPersonalArcBW2[0], GFL_ArcToolGetDataOfs(g_PMLPersonalArcBW2[0], file));
+    GFL_ArcToolSeek(g_PMLPersonalArcBW2[0], GFL_ArcToolGetDataOffset(g_PMLPersonalArcBW2[0], file));
     GFL_ArcToolReadRaw(g_PMLPersonalArcBW2[0], sizeof(PersonalData), dest);
 }
 
 void PML_LearnsetLvUpLoad(u16 species, u16 form, LearnsetEntry *dest) {
-    GFL_ArcSysRead(dest, ARCID_LEARNSETS, PML_PersonalGetDataID(species, form));
+    GFL_ArcSystemRead(dest, ARCID_LEARNSETS, PML_PersonalGetDataID(species, form));
 }
 
 PersonalData *PML_PersonalLoad(u16 species, u16 form, HeapID heapId) {
@@ -60,9 +60,9 @@ u32 PML_PersonalGetParam(PersonalData *data, u32 param) {
     case PERSONAL_BASE_SPEED:
         return data->speed;
     case PERSONAL_BASE_SPECIAL_ATTACK:
-        return data->spAttack;
+        return data->specialAttack;
     case PERSONAL_BASE_SPECIAL_DEFENSE:
-        return data->spDefense;
+        return data->specialDefense;
     case PERSONAL_TYPE_1:
         return data->type1;
     case PERSONAL_TYPE_2:
@@ -79,9 +79,9 @@ u32 PML_PersonalGetParam(PersonalData *data, u32 param) {
         return data->evDefense;
     case PERSONAL_EV_SPEED:
         return data->evSpeed;
-    case PERSONAL_EV_SP_ATTACK:
+    case PERSONAL_EV_SPECIAL_ATTACK:
         return data->evSpecialAttack;
-    case PERSONAL_EV_SP_DEFENSE:
+    case PERSONAL_EV_SPECIAL_DEFENSE:
         return data->evSpecialDefense;
     case PERSONAL_NO_BOUNCE:
         return data->noBounce;
@@ -187,7 +187,7 @@ static u16 PML_PersonalGetDataID(u16 species, u16 form) {
     if (species == SPECIES_EGG || species == SPECIES_EGG + 1) {
         return 0;
     }
-    GFL_ArcToolSeek(g_PMLPersonalArcBW2[0], GFL_ArcToolGetDataOfs(g_PMLPersonalArcBW2[0], species));
+    GFL_ArcToolSeek(g_PMLPersonalArcBW2[0], GFL_ArcToolGetDataOffset(g_PMLPersonalArcBW2[0], species));
     GFL_ArcToolReadRaw(g_PMLPersonalArcBW2[0], sizeof(PersonalData), &personal);
     if (personal.formFile == 0 || personal.formCount <= form || form == 0) {
         return species;
@@ -198,6 +198,6 @@ static u16 PML_PersonalGetDataID(u16 species, u16 form) {
 void PML_PersonalFetchBW1(u16 species, u16 form, PersonalData *dest) {
     u16 file = PML_PersonalGetDataID(species, form);
 
-    GFL_ArcToolSeek(g_PMLPersonalArcBW2[1], GFL_ArcToolGetDataOfs(g_PMLPersonalArcBW2[1], file));
+    GFL_ArcToolSeek(g_PMLPersonalArcBW2[1], GFL_ArcToolGetDataOffset(g_PMLPersonalArcBW2[1], file));
     GFL_ArcToolReadRaw(g_PMLPersonalArcBW2[1], sizeof(PersonalData), dest);
 }

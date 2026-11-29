@@ -191,7 +191,7 @@ static void PokemonCenter_AcknowledgeMedal(FieldScriptEnv *env) {
 
     RTC_GetCachedDate(&date);
     MedalBox_AcknowledgeMedal(box, PokemonCenter_FindEarnedMedal(env), date.year, date.month, date.day);
-    GameBeaconSys_SetMedalCount(MedalBox_GetObtainedCount(box, 0));
+    GameBeaconSystem_SetMedalCount(MedalBox_GetObtainedCount(box, 0));
 }
 
 static const struct {
@@ -238,7 +238,7 @@ static void PokemonCenter_CheckMedals(GameData *gameData, SaveControl *p_sv, Hea
     for (j = 0; j < TYPE_COUNT; j++) {
         ctx.typesCaught[j] = TRUE;
     }
-    handle = GFL_ArcSysCreateFileHandle(ARCID_MEDAL_DEF, heapId);
+    handle = GFL_ArcSystemCreateFileHandle(ARCID_MEDAL_DEF, heapId);
     GFL_ArcToolReadRange(handle, 0, 0, sizeof(defs), defs);
     box = SaveControl_GetMedalBox(p_sv);
     records = getTrainerCardInfoBlkAddress(p_sv);
@@ -325,10 +325,10 @@ static BOOL PokemonCenter_CheckTypes(MedalCheckContext *ctx, GameData *gameData,
 
     if (ctx->typesDone == FALSE) {
         pokedex = GameData_GetPokedex(gameData);
-        GFL_ArcSysRead(species, ARCID_MEDAL_TYPE_SPECIES, 0);
+        GFL_ArcSystemRead(species, ARCID_MEDAL_TYPE_SPECIES, 0);
         for (i = 0; i <= MEDAL_TYPE_SPECIES_COUNT - 1; i++) {
             entry = &species[i];
-            if (entry->counted == TRUE && PokeDex_IsCaught(pokedex, entry->species) == FALSE &&
+            if (entry->counted == TRUE && PokemonDex_IsCaught(pokedex, entry->species) == FALSE &&
                 PokemonCenter_ClearCaughtTypes(ctx->typesCaught, entry->type1, entry->type2)) {
                 break;
             }
@@ -419,17 +419,17 @@ static void PokemonCenter_CheckBoxPkm(BoxPkm *pkm, MedalCheckContext *ctx) {
 
 static BOOL PokemonCenter_CheckParty(MedalCheckContext *ctx, GameData *gameData, HeapID heapId) {
     PokeParty *party = GameData_GetParty(gameData);
-    int count = PokeParty_GetPkmCount(party);
+    int count = PokemonParty_GetPkmCount(party);
     PartyPkm *pkm;
     BOOL wasEncrypted;
     int i;
 
     if (ctx->partyDone == FALSE) {
         for (i = 0; i < count; i++) {
-            pkm = PokeParty_GetPkm(party, i);
-            wasEncrypted = PokeParty_DecryptPkm(pkm);
+            pkm = PokemonParty_GetPkm(party, i);
+            wasEncrypted = PokemonParty_DecryptPkm(pkm);
             PokemonCenter_CheckPartyPkm(ctx, pkm);
-            PokeParty_EncryptPkm(pkm, wasEncrypted);
+            PokemonParty_EncryptPkm(pkm, wasEncrypted);
         }
         ctx->partyDone = TRUE;
     }
@@ -452,16 +452,16 @@ static BOOL PokemonCenter_CheckDayCare(MedalCheckContext *ctx, GameData *gameDat
 }
 
 static void PokemonCenter_CheckPartyPkm(MedalCheckContext *ctx, PartyPkm *pkm) {
-    if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL) &&
-        PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == FALSE) {
-        if (ctx->anyPokerus == FALSE && PokeParty_GetParam(pkm, PKM_PARAM_POKERUS, NULL)) {
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL) &&
+        PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == FALSE) {
+        if (ctx->anyPokerus == FALSE && PokemonParty_GetParam(pkm, PKM_PARAM_POKERUS, NULL)) {
             ctx->anyPokerus = TRUE;
         }
         if (ctx->anyNPokemon == FALSE) {
-            ctx->anyNPokemon = PokeParty_GetParam(pkm, PKM_PARAM_N_POKEMON, NULL);
+            ctx->anyNPokemon = PokemonParty_GetParam(pkm, PKM_PARAM_N_POKEMON, NULL);
         }
         if (ctx->anyRare == FALSE) {
-            ctx->anyRare = PokeParty_IsRare(pkm);
+            ctx->anyRare = PokemonParty_IsRare(pkm);
         }
     }
 }
@@ -495,8 +495,8 @@ static BOOL PokemonCenter_CountObtainedMedals(MedalCheckContext *ctx, GameData *
     u32 i;
 
     if (ctx->obtainedCountsDone == FALSE) {
-        defs = GFL_ArcSysReadHeapNewRange(ARCID_MEDAL_DEF, 0, heapId, 0,
-                                          GFL_ArcSysGetDataMax(ARCID_MEDAL_DEF) * sizeof(MedalDef));
+        defs = GFL_ArcSystemReadHeapNewRange(ARCID_MEDAL_DEF, 0, heapId, 0,
+                                             GFL_ArcSystemGetDataMax(ARCID_MEDAL_DEF) * sizeof(MedalDef));
         MI_CpuFill8(ctx->obtainedCounts, 0, sizeof(ctx->obtainedCounts));
         for (i = 0; i < MEDAL_COUNT; i++) {
             category = PokemonCenter_GetMedalCategory(defs[i].category);
@@ -684,7 +684,7 @@ static BOOL PokemonCenter_HasPokerus(MedalCheckContext *ctx, GameData *gameData,
 }
 
 static BOOL PokemonCenter_CheckStrengthRocks(MedalCheckContext *ctx, GameData *gameData, u32 threshold, HeapID heapId) {
-    return PokemonCenter_MeetsThreshold(CountMovedStrengthRocks(GameData_GetMMSys(gameData)), threshold);
+    return PokemonCenter_MeetsThreshold(CountMovedStrengthRocks(GameData_GetMMSystem(gameData)), threshold);
 }
 
 static BOOL PokemonCenter_CheckPassersby(MedalCheckContext *ctx, GameData *gameData, u32 threshold, HeapID heapId) {
@@ -779,7 +779,7 @@ static BOOL PokemonCenter_CheckMemoryLinkEvents(MedalCheckContext *ctx, GameData
     EventWork *eventWork = GameData_GetEventWork(gameData);
 
     for (i = 0; i < NELEMS(works); i++) {
-        if (*EventWork_GetWkPtr(eventWork, works[i]) == 1) {
+        if (*EventWork_GetWorkPtr(eventWork, works[i]) == 1) {
             count++;
         }
     }

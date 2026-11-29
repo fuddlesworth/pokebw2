@@ -46,7 +46,7 @@ s32 GFL_STD_MemCmp(const void *a, const void *b, u32 size) {
     return 0;
 }
 
-int GFL_STD_StrLen(const char *str) {
+int GFL_STD_StringLen(const char *str) {
     int len = 0;
 
     for (;;) {

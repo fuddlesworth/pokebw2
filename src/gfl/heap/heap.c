@@ -274,9 +274,9 @@ static void GFL_HeapDumpProc(void *block, NNSFndHeapHandle heap, u32 param) {
     } else {
         line = info->line;
     }
-    MI_CpuCopy8(file, sHeapDumpFile, GFL_STD_StrLen(file) + 1);
+    MI_CpuCopy8(file, sHeapDumpFile, GFL_STD_StringLen(file) + 1);
     sHeapDumpState.line = line;
-    pad = 0x12 - GFL_STD_StrLen(file);
+    pad = 0x12 - GFL_STD_StringLen(file);
     for (i = 0; i < pad; i++) {
         file[i] = ' ';
     }

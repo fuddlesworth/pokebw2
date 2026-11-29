@@ -2,7 +2,7 @@
 // The battle effect manager: it creates the battle view's 3D stage and field, its camera, the Pokémon sprites, the cell
 // actors, the gauges, the timer and the BG, runs them each frame, starts the effect scripts of btlv_effvm.c, queueing
 // those started while another runs, and keeps the tasks of the view's effects. The name is the ROM's string, from
-// GFL_HeapAllocate's asserts. BtlvEffect_Create is swan's name; the rest are ours
+// GFL_HeapAllocate's asserts. BattleViewEffect_Create is swan's name; the rest are ours
 
 #include "move_effect/move_effect_battle_view_effect.h"
 #include "types.h"
@@ -44,18 +44,18 @@
 #include "system/ui/ui_palette_anim.h"
 #include "system/zone/zone_field_light_status.h"
 
-// Built by BtlvEffect_Create (swan's name), 0x34 bytes, copied into the work by the init
+// Built by BattleViewEffect_Create (swan's name), 0x34 bytes, copied into the work by the init
 struct BtlvEffectSetup {
     u32 battleStyle;           // 0x00
     u32 battleType;            // 0x04
-    BtlFieldEnv fieldEnv;      // 0x08
+    BattleFieldEnv fieldEnv;   // 0x08
     u16 trainerTypes[4];       // 0x18
     BOOL multi;                // 0x20
     BtlvScu *upperScreen;      // 0x24
     BtlMainModule *mainModule; // 0x28
     u16 studioMode;            // 0x2c  BTL_STUDIO_MODE_*, GetStudioMode's value
     u16 studioField;           // 0x2e  the scripted rules' unk24, read when studioMode != 0: a playback's field
-    u32 alternateFieldVariant; // 0x30  BtlSetup_GetAlternateFieldVariant's value
+    u32 alternateFieldVariant; // 0x30  BattleSetup_GetAlternateFieldVariant's value
 };
 
 typedef void (*BattleViewEffectTaskCallback)(TCB *task);
@@ -71,7 +71,7 @@ struct BtlvEffect {
     u32 taskGroups[BATTLE_VIEW_EFFECT_TASK_MAX];                             // 0x108
     VM *effectVM;                                                            // 0x188
     PaletteFade *palFade;                                                    // 0x18c
-    BtlvMcss *mcss;                                                          // 0x190
+    BtlvMcss *multiCellSprite;                                               // 0x190
     BtlvStage *stage;                                                        // 0x194
     BtlvField *field;                                                        // 0x198
     BtlvCamera *camera;                                                      // 0x19c
@@ -110,7 +110,8 @@ typedef struct {
     u8 padding2A[2]; // 0x2a  never read; two constant 0x30 bytes (see BattleBgData in ov166)
 } BattleViewEffectBgData;
 
-// The colors FieldLightStatus_Get fills in. The frame of BtlvEffect_Init gives them 4 more bytes, which nothing reads
+// The colors FieldLightStatus_Get fills in. The frame of BattleViewEffect_Init gives them 4 more bytes, which nothing
+// reads
 typedef struct {
     GXRgb colors[8];
     u32 padding10; // 0x10  the frame gives it 4 more bytes, which nothing reads
@@ -119,8 +120,8 @@ typedef struct {
 // An effect started while another one runs, which waits in a task for its turn
 typedef struct {
     u32 padding0; // 0x00  never accessed
-    u32 atkPos;
-    u32 defPos;
+    u32 atkPosition;
+    u32 defPosition;
     u32 effNo;
     BattleViewEffectVMParam *param; // freed by BattleViewEffect_DelayedMoveTaskEnd
 } BattleViewEffectQueued;
@@ -137,12 +138,12 @@ typedef struct {
 
 // The change of a Pokémon's sprite
 typedef struct {
-    u32 viewPosition;  // 0x0
-    u32 seq;           // 0x4
-    MCSSLoadInfo info; // 0x8
+    u32 viewPosition;             // 0x0
+    u32 seq;                      // 0x4
+    MultiCellSpriteLoadInfo info; // 0x8
 } BattleViewEffectChange;
 
-// The work of the rotation task that BtlvEffect_StartRotation starts, 0x10 bytes
+// The work of the rotation task that BattleViewEffect_StartRotation starts, 0x10 bytes
 typedef struct {
     u32 seq;     // 0x0
     u8 dir;      // 0x4  mode != 3
@@ -222,14 +223,14 @@ static u32 BattleViewEffect_GetStudioMode(BtlMainModule *mainModule) {
 
 static u32 BattleViewEffect_GetAlternateFieldVariant(BtlMainModule *mainModule) {
     if (mainModule != NULL) {
-        return BtlSetup_GetAlternateFieldVariant(mainModule);
+        return BattleSetup_GetAlternateFieldVariant(mainModule);
     }
     return 0;
 }
 
-BtlvEffectSetup *BtlvEffect_Create(u32 battleStyle, u32 battleType, const BtlFieldEnv *fieldEnv, BOOL multi,
-                                   const u16 *trainerTypes, BtlMainModule *mainModule, BtlvScu *upperScreen,
-                                   HeapID heapId) {
+BtlvEffectSetup *BattleViewEffect_Create(u32 battleStyle, u32 battleType, const BattleFieldEnv *fieldEnv, BOOL multi,
+                                         const u16 *trainerTypes, BtlMainModule *mainModule, BtlvScu *upperScreen,
+                                         HeapID heapId) {
     BtlvEffectSetup *setup =
         GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(BtlvEffectSetup), FALSE, "btlv_effect.c", 0x107);
     int i;
@@ -251,7 +252,7 @@ BtlvEffectSetup *BtlvEffect_Create(u32 battleStyle, u32 battleType, const BtlFie
     return setup;
 }
 
-BtlvEffectSetup *BtlvEffect_CreateSetup(BtlMainModule *mainModule, BtlvScu *upperScreen, HeapID heapId) {
+BtlvEffectSetup *BattleViewEffect_CreateSetup(BtlMainModule *mainModule, BtlvScu *upperScreen, HeapID heapId) {
     u16 trainerTypes[4];
     u32 i;
 
@@ -264,7 +265,7 @@ BtlvEffectSetup *BtlvEffect_CreateSetup(BtlMainModule *mainModule, BtlvScu *uppe
         u8 partnerId = GetPlayerAllyClientID(mainModule);
 
         trainerTypes[side * 2] = GetClientTrainerClass(mainModule, playerId);
-        if (partnerId != BTL_CLIENT_NONE) {
+        if (partnerId != BATTLE_CLIENT_NONE) {
             trainerTypes[(side ^ 1) * 2] = GetClientTrainerClass(mainModule, partnerId);
         }
         trainerTypes[1] = GetClientTrainerClass(mainModule, GetPlayerOpponentClientID(mainModule, 0));
@@ -275,14 +276,14 @@ BtlvEffectSetup *BtlvEffect_CreateSetup(BtlMainModule *mainModule, BtlvScu *uppe
         trainerTypes[2] = 0;
         trainerTypes[3] = 0;
     }
-    return BtlvEffect_Create(BtlSetup_GetBattleStyle(mainModule), BtlSetup_GetBattleType(mainModule),
-                             &GetFieldEffectData(mainModule)->env, IsMultiMode(mainModule), trainerTypes, mainModule,
-                             upperScreen, heapId);
+    return BattleViewEffect_Create(BattleSetup_GetBattleStyle(mainModule), BattleSetup_GetBattleType(mainModule),
+                                   &GetFieldEffectData(mainModule)->env, IsMultiMode(mainModule), trainerTypes,
+                                   mainModule, upperScreen, heapId);
 }
 
-// `setup` isn't `const`: with it, the loads from `setup` move above the stack-argument stores of BtlvStage_Create
+// `setup` isn't `const`: with it, the loads from `setup` move above the stack-argument stores of BattleViewStage_Create
 // and FieldLightStatus_Get
-void BtlvEffect_Init(BtlvEffectSetup *setup, Font *font, HeapID heapId) {
+void BattleViewEffect_Init(BtlvEffectSetup *setup, Font *font, HeapID heapId) {
     BattleViewEffectBgData *bgData;
     u8 season;
     int i;
@@ -290,9 +291,10 @@ void BtlvEffect_Init(BtlvEffectSetup *setup, Font *font, HeapID heapId) {
     sBattleViewEffect = GFL_HeapAllocate(heapId, sizeof(BtlvEffect), TRUE, "btlv_effect.c", 0x15c);
     sBattleViewEffect->setup = *setup;
     sBattleViewEffect->heapId = heapId;
-    sBattleViewEffect->tcbManagerBuffer =
-        GFL_HeapAllocate(heapId, GFL_TCBMgrCalcAllocSize(BATTLE_VIEW_EFFECT_TASK_MAX), TRUE, "btlv_effect.c", 0x162);
-    sBattleViewEffect->tcbManager = GFL_TCBMgrCreate(BATTLE_VIEW_EFFECT_TASK_MAX, sBattleViewEffect->tcbManagerBuffer);
+    sBattleViewEffect->tcbManagerBuffer = GFL_HeapAllocate(
+        heapId, GFL_TCBManagerCalculationAllocSize(BATTLE_VIEW_EFFECT_TASK_MAX), TRUE, "btlv_effect.c", 0x162);
+    sBattleViewEffect->tcbManager =
+        GFL_TCBManagerCreate(BATTLE_VIEW_EFFECT_TASK_MAX, sBattleViewEffect->tcbManagerBuffer);
     sBattleViewEffect->effectVM = BattleViewEffectVM_Create(sBattleViewEffect->tcbManager, heapId);
     sBattleViewEffect->palFade = PaletteFade_Create(heapId);
     PaletteFade_SetTransferAll(sBattleViewEffect->palFade, TRUE);
@@ -300,30 +302,32 @@ void BtlvEffect_Init(BtlvEffectSetup *setup, Font *font, HeapID heapId) {
     PaletteFade_AllocBuffer(sBattleViewEffect->palFade, PALFADE_BUFFER_SUB_BG, 0x1e0, heapId);
     PaletteFade_AllocBuffer(sBattleViewEffect->palFade, PALFADE_BUFFER_MAIN_OBJ, 0x200, heapId);
     PaletteFade_AllocBuffer(sBattleViewEffect->palFade, PALFADE_BUFFER_SUB_OBJ, 0x1e0, heapId);
-    sBattleViewEffect->mcss = BtlvMcss_Create(setup->battleStyle, sBattleViewEffect->tcbManager, heapId);
+    sBattleViewEffect->multiCellSprite =
+        BattleViewMultiCellSprite_Create(setup->battleStyle, sBattleViewEffect->tcbManager, heapId);
     if (BattleViewEffect_GetStudioMode(setup->mainModule) == BTL_STUDIO_MODE_PLAYBACK) {
-        BtlvMcss_SetShadows(sBattleViewEffect->mcss, sStudioMovieShadows[GetStudioMovieId(setup->mainModule)]);
+        BattleViewMultiCellSprite_SetShadows(sBattleViewEffect->multiCellSprite,
+                                             sStudioMovieShadows[GetStudioMovieId(setup->mainModule)]);
     } else {
-        BtlvMcss_SetShadows(sBattleViewEffect->mcss, 1);
+        BattleViewMultiCellSprite_SetShadows(sBattleViewEffect->multiCellSprite, 1);
     }
 
-    bgData = GFL_ArcSysReadHeapNew(ARCID_BATTLE_BG_DATA, 0, HEAPID_TAIL(sBattleViewEffect->heapId));
+    bgData = GFL_ArcSystemReadHeapNew(ARCID_BATTLE_BG_DATA, 0, HEAPID_TAIL(sBattleViewEffect->heapId));
     season = 0;
     if (bgData[setup->fieldEnv.bgType].seasonal * 2) {
         season = setup->fieldEnv.season;
     }
     sBattleViewEffect->stage =
-        BtlvStage_Create(setup->battleStyle, bgData[setup->fieldEnv.bgType].stageIds[setup->fieldEnv.terrain], season,
-                         heapId, setup->studioMode);
+        BattleViewStage_Create(setup->battleStyle, bgData[setup->fieldEnv.bgType].stageIds[setup->fieldEnv.terrain],
+                               season, heapId, setup->studioMode);
     if (sBattleViewEffect->setup.mainModule != NULL) {
-        sBattleViewEffect->field = BtlvField_Create(
-            BtlSetup_IsBattleType(sBattleViewEffect->setup.mainModule, BTL_SETUP_FLAG_MSG_IDLE_EFFECTS),
+        sBattleViewEffect->field = BattleViewField_Create(
+            BattleSetup_IsBattleType(sBattleViewEffect->setup.mainModule, BATTLE_SETUP_FLAG_MESSAGE_IDLE_EFFECTS),
             bgData[setup->fieldEnv.bgType].fieldIds[setup->fieldEnv.terrain], season, heapId, setup->studioMode,
             setup->studioField, setup->alternateFieldVariant);
     } else {
         sBattleViewEffect->field =
-            BtlvField_Create(FALSE, bgData[setup->fieldEnv.bgType].fieldIds[setup->fieldEnv.terrain], season, heapId,
-                             setup->studioMode, setup->studioField, setup->alternateFieldVariant);
+            BattleViewField_Create(FALSE, bgData[setup->fieldEnv.bgType].fieldIds[setup->fieldEnv.terrain], season,
+                                   heapId, setup->studioMode, setup->studioField, setup->alternateFieldVariant);
     }
     if (bgData[setup->fieldEnv.bgType].light) {
         Light light;
@@ -335,148 +339,148 @@ void BtlvEffect_Init(BtlvEffectSetup *setup, Font *font, HeapID heapId) {
         light.direction.x = 0;
         light.direction.y = -FX16_ONE;
         light.direction.z = 0;
-        GFL_G3DSysLightSet(0, &light);
+        GFL_G3DSystemLightSet(0, &light);
     }
     GFL_HeapFree(bgData);
 
-    sBattleViewEffect->camera = BtlvCamera_Create(sBattleViewEffect->tcbManager, heapId);
-    sBattleViewEffect->cellActor = BtlvClact_Create(
+    sBattleViewEffect->camera = BattleViewCamera_Create(sBattleViewEffect->tcbManager, heapId);
+    sBattleViewEffect->cellActor = BattleViewCellActor_Create(
         sBattleViewEffect->tcbManager, heapId, BattleViewEffect_GetStudioMode(sBattleViewEffect->setup.mainModule));
-    sBattleViewEffect->gauge = BtlvGauge_Create(font, setup->studioMode, heapId);
-    sBattleViewEffect->timer = BtlvTimer_Create(heapId);
-    sBattleViewEffect->bg = BtlvBg_Create(sBattleViewEffect->tcbManager, heapId);
+    sBattleViewEffect->gauge = BattleViewGauge_Create(font, setup->studioMode, heapId);
+    sBattleViewEffect->timer = BattleViewTimer_Create(heapId);
+    sBattleViewEffect->bg = BattleViewBg_Create(sBattleViewEffect->tcbManager, heapId);
     if (BattleViewEffect_GetStudioMode(sBattleViewEffect->setup.mainModule) == BTL_STUDIO_MODE_FILM) {
-        BtlvClact_SetGauge(sBattleViewEffect->cellActor, GetStudioRules(sBattleViewEffect->setup.mainModule)->turnLimit,
-                           0);
+        BattleViewCellActor_SetGauge(sBattleViewEffect->cellActor,
+                                     GetStudioRules(sBattleViewEffect->setup.mainModule)->turnLimit, 0);
     }
-    BtlvMcss_SetFlatAll(sBattleViewEffect->mcss);
+    BattleViewMultiCellSprite_SetFlatAll(sBattleViewEffect->multiCellSprite);
     Particle_Init(heapId);
     for (i = 0; i < 8; i++) {
         sBattleViewEffect->trainers[i] = -1;
     }
     if (sBattleViewEffect->setup.mainModule != NULL) {
-        if (BtlSetup_IsBattleType(sBattleViewEffect->setup.mainModule, BTL_SETUP_FLAG_SHORT_IDLE_WAIT)) {
+        if (BattleSetup_IsBattleType(sBattleViewEffect->setup.mainModule, BATTLE_SETUP_FLAG_SHORT_IDLE_WAIT)) {
             sBattleViewEffect->idleEffectWait = 300;
         } else {
             sBattleViewEffect->idleEffectWait = 900;
         }
     }
     sBattleViewEffect->vblankTask = GFL_VBlankTCBAdd(BattleViewEffect_VBlankTask, NULL, 1);
-    PokeVoice_AllocMulti(2, sBattleViewEffect->heapId);
+    PokemonVoice_AllocMulti(2, sBattleViewEffect->heapId);
 }
 
-void BtlvEffect_Exit(void) {
+void BattleViewEffect_Exit(void) {
     if (sBattleViewEffect != NULL) {
-        PokeVoice_FreeMulti();
+        PokemonVoice_FreeMulti();
         BattleViewEffect_EndAllTasks();
         PaletteFade_FreeBuffer(sBattleViewEffect->palFade, PALFADE_BUFFER_MAIN_BG);
         PaletteFade_FreeBuffer(sBattleViewEffect->palFade, PALFADE_BUFFER_SUB_BG);
         PaletteFade_FreeBuffer(sBattleViewEffect->palFade, PALFADE_BUFFER_MAIN_OBJ);
         PaletteFade_FreeBuffer(sBattleViewEffect->palFade, PALFADE_BUFFER_SUB_OBJ);
         PaletteFade_Free(sBattleViewEffect->palFade);
-        BtlvMcss_Delete(sBattleViewEffect->mcss);
-        BtlvStage_Delete(sBattleViewEffect->stage);
-        BtlvField_Delete(sBattleViewEffect->field);
-        BtlvCamera_Delete(sBattleViewEffect->camera);
-        BtlvClact_Delete(sBattleViewEffect->cellActor);
-        BtlvGauge_Delete(sBattleViewEffect->gauge);
-        BtlvTimer_Delete(sBattleViewEffect->timer);
-        BtlvBg_Delete(sBattleViewEffect->bg);
+        BattleViewMultiCellSprite_Delete(sBattleViewEffect->multiCellSprite);
+        BattleViewStage_Delete(sBattleViewEffect->stage);
+        BattleViewField_Delete(sBattleViewEffect->field);
+        BattleViewCamera_Delete(sBattleViewEffect->camera);
+        BattleViewCellActor_Delete(sBattleViewEffect->cellActor);
+        BattleViewGauge_Delete(sBattleViewEffect->gauge);
+        BattleViewTimer_Delete(sBattleViewEffect->timer);
+        BattleViewBg_Delete(sBattleViewEffect->bg);
         Particle_Free();
         BattleViewEffectVM_Delete(sBattleViewEffect->effectVM);
         GFL_TCBRemove(sBattleViewEffect->vblankTask);
-        GFL_TCBMgrDelete(sBattleViewEffect->tcbManager);
+        GFL_TCBManagerDelete(sBattleViewEffect->tcbManager);
         GFL_HeapFree(sBattleViewEffect->tcbManagerBuffer);
         GFL_HeapFree(sBattleViewEffect);
         sBattleViewEffect = NULL;
     }
 }
 
-void BtlvEffect_Main(void) {
+void BattleViewEffect_Main(void) {
     if (sBattleViewEffect != NULL) {
         sBattleViewEffect->executing = BattleViewEffectVM_Main(sBattleViewEffect->effectVM);
         BattleViewEffect_UpdateIdleEffect();
-        GFL_TCBMgrUpdate(sBattleViewEffect->tcbManager);
-        BtlvMcss_Main(sBattleViewEffect->mcss);
-        BtlvStage_Main(sBattleViewEffect->stage);
-        BtlvField_Main(sBattleViewEffect->field);
-        BtlvCamera_Main(sBattleViewEffect->camera);
-        BtlvGauge_Update(sBattleViewEffect->gauge);
-        BtlvClact_Draw(sBattleViewEffect->cellActor);
-        GFL_G3DSysReset();
-        GFL_G3DSysMtxViewFlush();
-        BtlvStage_Draw(sBattleViewEffect->stage);
-        BtlvField_Draw(sBattleViewEffect->field);
-        BtlvMcss_Draw(sBattleViewEffect->mcss);
+        GFL_TCBManagerUpdate(sBattleViewEffect->tcbManager);
+        BattleViewMultiCellSprite_Main(sBattleViewEffect->multiCellSprite);
+        BattleViewStage_Main(sBattleViewEffect->stage);
+        BattleViewField_Main(sBattleViewEffect->field);
+        BattleViewCamera_Main(sBattleViewEffect->camera);
+        BattleViewGauge_Update(sBattleViewEffect->gauge);
+        BattleViewCellActor_Draw(sBattleViewEffect->cellActor);
+        GFL_G3DSystemReset();
+        GFL_G3DSystemMtxViewFlush();
+        BattleViewStage_Draw(sBattleViewEffect->stage);
+        BattleViewField_Draw(sBattleViewEffect->field);
+        BattleViewMultiCellSprite_Draw(sBattleViewEffect->multiCellSprite);
         // The game reads the polygon list RAM count before each of these and drops it, likely what is left of a debug
         // print of the counts
         reg_G3X_LISTRAM_COUNT;
         Particle_DrawAndUpdateAll();
         reg_G3X_LISTRAM_COUNT;
-        GFL_G3DSysReqSwapBuffers();
+        GFL_G3DSystemRequestSwapBuffers();
     }
 }
 
-void BtlvEffect_Start(u32 effNo) {
-    if (!BtlvEffect_IsBusy()) {
+void BattleViewEffect_Start(u32 effNo) {
+    if (!BattleViewEffect_IsBusy()) {
         BattleViewEffectVM_Start(sBattleViewEffect->effectVM, 0xff, 0xff, effNo, NULL);
         sBattleViewEffect->executing = TRUE;
     } else {
         BattleViewEffectQueued *queued = GFL_HeapAllocate(HEAPID_TAIL(sBattleViewEffect->heapId),
                                                           sizeof(BattleViewEffectQueued), TRUE, "btlv_effect.c", 0x281);
 
-        queued->atkPos = 0xff;
-        queued->defPos = 0xff;
+        queued->atkPosition = 0xff;
+        queued->defPosition = 0xff;
         queued->effNo = effNo;
-        BtlvEffect_AddTask(
-            GFL_TCBMgrAddTask(sBattleViewEffect->tcbManager, BattleViewEffect_DelayedMoveTask, queued, 0),
-            BattleViewEffect_DelayedMoveTaskEnd, BTLV_EFFECT_TASK_PERSISTENT);
+        BattleViewEffect_AddTask(
+            GFL_TCBManagerAddTask(sBattleViewEffect->tcbManager, BattleViewEffect_DelayedMoveTask, queued, 0),
+            BattleViewEffect_DelayedMoveTaskEnd, BATTLE_VIEW_EFFECT_TASK_PERSISTENT);
     }
 }
 
-void BtlvEffect_StartPos(u32 pos, u32 effNo) {
-    if (!BtlvEffect_IsBusy()) {
+void BattleViewEffect_StartPosition(u32 pos, u32 effNo) {
+    if (!BattleViewEffect_IsBusy()) {
         BattleViewEffectVM_Start(sBattleViewEffect->effectVM, pos, 0xff, effNo, NULL);
         sBattleViewEffect->executing = TRUE;
     } else {
         BattleViewEffectQueued *queued =
             GFL_HeapAllocate(sBattleViewEffect->heapId, sizeof(BattleViewEffectQueued), TRUE, "btlv_effect.c", 0x29d);
 
-        queued->atkPos = pos;
-        queued->defPos = 0xff;
+        queued->atkPosition = pos;
+        queued->defPosition = 0xff;
         queued->effNo = effNo;
-        BtlvEffect_AddTask(
-            GFL_TCBMgrAddTask(sBattleViewEffect->tcbManager, BattleViewEffect_DelayedMoveTask, queued, 0),
-            BattleViewEffect_DelayedMoveTaskEnd, BTLV_EFFECT_TASK_PERSISTENT);
+        BattleViewEffect_AddTask(
+            GFL_TCBManagerAddTask(sBattleViewEffect->tcbManager, BattleViewEffect_DelayedMoveTask, queued, 0),
+            BattleViewEffect_DelayedMoveTaskEnd, BATTLE_VIEW_EFFECT_TASK_PERSISTENT);
     }
 }
 
-void BtlvEffect_StartAtkDef(u32 atkPos, u32 defPos, u32 effNo) {
-    if (!BtlvEffect_IsBusy()) {
-        BattleViewEffectVM_Start(sBattleViewEffect->effectVM, atkPos, defPos, effNo, NULL);
+void BattleViewEffect_StartAtkDef(u32 atkPosition, u32 defPosition, u32 effNo) {
+    if (!BattleViewEffect_IsBusy()) {
+        BattleViewEffectVM_Start(sBattleViewEffect->effectVM, atkPosition, defPosition, effNo, NULL);
         sBattleViewEffect->executing = TRUE;
     } else {
         BattleViewEffectQueued *queued =
             GFL_HeapAllocate(sBattleViewEffect->heapId, sizeof(BattleViewEffectQueued), TRUE, "btlv_effect.c", 0x2ba);
 
-        queued->atkPos = atkPos;
-        queued->defPos = defPos;
+        queued->atkPosition = atkPosition;
+        queued->defPosition = defPosition;
         queued->effNo = effNo;
-        BtlvEffect_AddTask(
-            GFL_TCBMgrAddTask(sBattleViewEffect->tcbManager, BattleViewEffect_DelayedMoveTask, queued, 0),
-            BattleViewEffect_DelayedMoveTaskEnd, BTLV_EFFECT_TASK_PERSISTENT);
+        BattleViewEffect_AddTask(
+            GFL_TCBManagerAddTask(sBattleViewEffect->tcbManager, BattleViewEffect_DelayedMoveTask, queued, 0),
+            BattleViewEffect_DelayedMoveTaskEnd, BATTLE_VIEW_EFFECT_TASK_PERSISTENT);
     }
 }
 
-void BtlvEffect_StartMove(const BattleViewMoveEffectParam *param) {
-    if (!BtlvEffect_IsBusy()) {
+void BattleViewEffect_StartMove(const BattleViewMoveEffectParam *param) {
+    if (!BattleViewEffect_IsBusy()) {
         BattleViewEffectVMParam vmParam;
 
         BattleViewEffectVMParam_Clear(&vmParam);
         vmParam.target = param->target;
         vmParam.variant = param->variant;
         vmParam.param2 = param->effectParam2;
-        BattleViewEffectVM_Start(sBattleViewEffect->effectVM, param->attackerPos, param->targetPos, param->move,
+        BattleViewEffectVM_Start(sBattleViewEffect->effectVM, param->attackerPosition, param->targetPos, param->move,
                                  &vmParam);
         sBattleViewEffect->executing = TRUE;
     } else {
@@ -485,15 +489,15 @@ void BtlvEffect_StartMove(const BattleViewMoveEffectParam *param) {
 
         queued->param =
             GFL_HeapAllocate(sBattleViewEffect->heapId, sizeof(BattleViewEffectVMParam), TRUE, "btlv_effect.c", 0x2dd);
-        queued->atkPos = param->attackerPos;
-        queued->defPos = param->targetPos;
+        queued->atkPosition = param->attackerPosition;
+        queued->defPosition = param->targetPos;
         queued->effNo = param->move;
         queued->param->target = param->target;
         queued->param->variant = param->variant;
         queued->param->param2 = param->effectParam2;
-        BtlvEffect_AddTask(
-            GFL_TCBMgrAddTask(sBattleViewEffect->tcbManager, BattleViewEffect_DelayedMoveTask, queued, 0),
-            BattleViewEffect_DelayedMoveTaskEnd, BTLV_EFFECT_TASK_PERSISTENT);
+        BattleViewEffect_AddTask(
+            GFL_TCBManagerAddTask(sBattleViewEffect->tcbManager, BattleViewEffect_DelayedMoveTask, queued, 0),
+            BattleViewEffect_DelayedMoveTaskEnd, BATTLE_VIEW_EFFECT_TASK_PERSISTENT);
     }
 }
 
@@ -502,12 +506,12 @@ static void BattleViewEffect_Stop(void) {
     sBattleViewEffect->executing = FALSE;
 }
 
-void BtlvEffect_Resume(void) {
+void BattleViewEffect_Resume(void) {
     BattleViewEffectVM_Resume(sBattleViewEffect->effectVM);
     sBattleViewEffect->executing = TRUE;
 }
 
-void BtlvEffect_StartDamage(u32 pos, u16 move) {
+void BattleViewEffect_StartDamage(u32 pos, u16 move) {
     BattleViewEffectDamage *damage = GFL_HeapAllocate(HEAPID_TAIL(sBattleViewEffect->heapId),
                                                       sizeof(BattleViewEffectDamage), FALSE, "btlv_effect.c", 0x30c);
 
@@ -515,81 +519,84 @@ void BtlvEffect_StartDamage(u32 pos, u16 move) {
     damage->pos = pos;
     damage->count = 3;
     damage->wait = 0;
-    damage->hidden = BtlvMcss_GetVanish(sBattleViewEffect->mcss, pos);
+    damage->hidden = BattleViewMultiCellSprite_GetVanish(sBattleViewEffect->multiCellSprite, pos);
     if (PML_MoveGetCategory(move) == MOVE_CATEGORY_PHYSICAL) {
         damage->color = GX_RGB(2, 2, 2);
     } else {
         damage->color = GX_RGB(24, 24, 24);
     }
-    sBattleViewEffect->damageTasks |= BtlvEffect_PosBit(pos);
-    BtlvEffect_AddTask(GFL_TCBMgrAddTask(sBattleViewEffect->tcbManager, BattleViewEffect_BlinkTask, damage, 0),
-                       BattleViewEffect_DamageTaskEnd, BTLV_EFFECT_TASK_PERSISTENT);
+    sBattleViewEffect->damageTasks |= BattleViewEffect_PositionBit(pos);
+    BattleViewEffect_AddTask(
+        GFL_TCBManagerAddTask(sBattleViewEffect->tcbManager, BattleViewEffect_BlinkTask, damage, 0),
+        BattleViewEffect_DamageTaskEnd, BATTLE_VIEW_EFFECT_TASK_PERSISTENT);
 }
 
-void BtlvEffect_StartEffect23B(u8 viewPosition) {
-    BtlvEffect_StartPos(viewPosition, 0x23b);
-    BtlvEffect_SetAbility(viewPosition, 0);
+void BattleViewEffect_StartEffect23B(u8 viewPosition) {
+    BattleViewEffect_StartPosition(viewPosition, 0x23b);
+    BattleViewEffect_SetAbility(viewPosition, 0);
 }
 
-void BtlvEffect_StartBallThrow(u8 pos, u16 itemNo, u8 shakes, u32 caught, u32 critical) {
+void BattleViewEffect_StartBallThrow(u8 pos, u16 itemNumber, u8 shakes, u32 caught, u32 critical) {
     BattleViewEffectVMParam vmParam;
 
     BattleViewEffectVMParam_Clear(&vmParam);
     vmParam.shakes = shakes;
     vmParam.critical = critical;
     vmParam.caught = caught;
-    vmParam.itemNo = itemNo;
+    vmParam.itemNumber = itemNumber;
     BattleViewEffectVM_Start(sBattleViewEffect->effectVM, 0, pos, 0x23a, &vmParam);
     sBattleViewEffect->executing = TRUE;
 }
 
-void BtlvEffect_StartEffect23D(u8 pos, u16 itemNo) {
+void BattleViewEffect_StartEffect23D(u8 pos, u16 itemNumber) {
     BattleViewEffectVMParam vmParam;
 
     BattleViewEffectVMParam_Clear(&vmParam);
-    vmParam.itemNo = itemNo;
+    vmParam.itemNumber = itemNumber;
     BattleViewEffectVM_Start(sBattleViewEffect->effectVM, 0, pos, 0x23d, &vmParam);
     sBattleViewEffect->executing = TRUE;
 }
 
-void BtlvEffect_StartChangeSprite(PartyPkm *pkm, u32 viewPosition) {
+void BattleViewEffect_StartChangeSprite(PartyPkm *pkm, u32 viewPosition) {
     BattleViewEffectChange *change = GFL_HeapAllocate(HEAPID_TAIL(sBattleViewEffect->heapId),
                                                       sizeof(BattleViewEffectChange), FALSE, "btlv_effect.c", 0x36a);
 
     change->seq = CHANGE_SEQUENCE_START_HIDE;
     change->viewPosition = viewPosition;
-    BtlvMcss_ChangePokemon(sBattleViewEffect->mcss, viewPosition, pkm);
-    BtlvMcss_SetupPokemonLoadInfo(sBattleViewEffect->mcss, pkm, &change->info, viewPosition);
-    sBattleViewEffect->changeTasks |= BtlvEffect_PosBit(viewPosition);
-    BtlvEffect_AddTask(GFL_TCBMgrAddTask(sBattleViewEffect->tcbManager, BattleViewEffect_SubstituteTask, change, 0),
-                       BattleViewEffect_ChangeTaskEnd, BTLV_EFFECT_TASK_PERSISTENT);
+    BattleViewMultiCellSprite_ChangePokemon(sBattleViewEffect->multiCellSprite, viewPosition, pkm);
+    BattleViewMultiCellSprite_SetupPokemonLoadInfo(sBattleViewEffect->multiCellSprite, pkm, &change->info,
+                                                   viewPosition);
+    sBattleViewEffect->changeTasks |= BattleViewEffect_PositionBit(viewPosition);
+    BattleViewEffect_AddTask(
+        GFL_TCBManagerAddTask(sBattleViewEffect->tcbManager, BattleViewEffect_SubstituteTask, change, 0),
+        BattleViewEffect_ChangeTaskEnd, BATTLE_VIEW_EFFECT_TASK_PERSISTENT);
 }
 
-void BtlvEffect_ChangeSprite(PartyPkm *pkm, u32 viewPosition) {
-    MCSSLoadInfo info;
+void BattleViewEffect_ChangeSprite(PartyPkm *pkm, u32 viewPosition) {
+    MultiCellSpriteLoadInfo info;
 
-    BtlvMcss_ChangePokemon(sBattleViewEffect->mcss, viewPosition, pkm);
-    BtlvMcss_SetupPokemonLoadInfo(sBattleViewEffect->mcss, pkm, &info, viewPosition);
-    BtlvMcss_ReloadSprite(sBattleViewEffect->mcss, viewPosition, &info);
+    BattleViewMultiCellSprite_ChangePokemon(sBattleViewEffect->multiCellSprite, viewPosition, pkm);
+    BattleViewMultiCellSprite_SetupPokemonLoadInfo(sBattleViewEffect->multiCellSprite, pkm, &info, viewPosition);
+    BattleViewMultiCellSprite_ReloadSprite(sBattleViewEffect->multiCellSprite, viewPosition, &info);
 }
 
-void BtlvEffect_StartEffect285(u8 pos) {
-    BtlvEffect_StartPos(pos, 0x285);
+void BattleViewEffect_StartEffect285(u8 pos) {
+    BattleViewEffect_StartPosition(pos, 0x285);
 }
 
-void BtlvEffect_StartEffect286(u8 pos) {
-    BtlvEffect_StartPos(pos, 0x286);
+void BattleViewEffect_StartEffect286(u8 pos) {
+    BattleViewEffect_StartPosition(pos, 0x286);
 }
 
-void BtlvEffect_StartEffect26E(u8 pos) {
-    BtlvEffect_StartPos(pos, 0x26e);
+void BattleViewEffect_StartEffect26E(u8 pos) {
+    BattleViewEffect_StartPosition(pos, 0x26e);
 }
 
-void BtlvEffect_StartEffect26F(u8 pos) {
-    BtlvEffect_StartPos(pos, 0x26f);
+void BattleViewEffect_StartEffect26F(u8 pos) {
+    BattleViewEffect_StartPosition(pos, 0x26f);
 }
 
-BOOL BtlvEffect_IsBusy(void) {
+BOOL BattleViewEffect_IsBusy(void) {
     if ((sBattleViewEffect->executing | sBattleViewEffect->damageTasks | sBattleViewEffect->changeTasks |
          sBattleViewEffect->rotateTasks) != 0) {
         return TRUE;
@@ -597,22 +604,22 @@ BOOL BtlvEffect_IsBusy(void) {
     return FALSE;
 }
 
-void BtlvEffect_AddPokemon(PartyPkm *pkm, u32 viewPosition) {
-    BtlvMcss_AddPokemon(sBattleViewEffect->mcss, pkm, viewPosition);
+void BattleViewEffect_AddPokemon(PartyPkm *pkm, u32 viewPosition) {
+    BattleViewMultiCellSprite_AddPokemon(sBattleViewEffect->multiCellSprite, pkm, viewPosition);
 }
 
-void BtlvEffect_DelPokemon(u32 viewPosition) {
-    BtlvMcss_Remove(sBattleViewEffect->mcss, viewPosition);
+void BattleViewEffect_DelPokemon(u32 viewPosition) {
+    BattleViewMultiCellSprite_Remove(sBattleViewEffect->multiCellSprite, viewPosition);
 }
 
-BOOL BtlvEffect_CheckExist(int pos) {
+BOOL BattleViewEffect_CheckExist(int pos) {
     if (pos < 8) {
-        return BtlvMcss_Exists(sBattleViewEffect->mcss, pos);
+        return BattleViewMultiCellSprite_Exists(sBattleViewEffect->multiCellSprite, pos);
     }
     return sBattleViewEffect->trainers[pos - 8] != -1;
 }
 
-void BtlvEffect_SetTrainer(s32 trainerType, BattleViewMultiCellSpritePosition pos, fx32 x, fx32 y, fx32 z) {
+void BattleViewEffect_SetTrainer(s32 trainerType, BattleViewMultiCellSpritePosition pos, fx32 x, fx32 y, fx32 z) {
     switch (sBattleViewEffect->setup.studioMode) {
     case BTL_STUDIO_MODE_FILM:
         if (trainerType == TRAINER_CLASS_PKMN_TRAINER_NATE || trainerType == TRAINER_CLASS_PKMN_TRAINER_ROSA) {
@@ -631,22 +638,22 @@ void BtlvEffect_SetTrainer(s32 trainerType, BattleViewMultiCellSpritePosition po
     if (!(pos & 1)) {
         switch (trainerType) {
         case TRAINER_CLASS_PKMN_TRAINER_NATE:
-            if (BtlvEffect_IsShooterEnabled()) {
+            if (BattleViewEffect_IsShooterEnabled()) {
                 trainerType = TRAINER_CLASS_PKMN_TRAINER_M_180;
             }
             break;
         case TRAINER_CLASS_PKMN_TRAINER_ROSA:
-            if (BtlvEffect_IsShooterEnabled()) {
+            if (BattleViewEffect_IsShooterEnabled()) {
                 trainerType = TRAINER_CLASS_PKMN_TRAINER_F_181;
             }
             break;
         case TRAINER_CLASS_PKMN_TRAINER_M_182:
-            if (BtlvEffect_IsShooterEnabled()) {
+            if (BattleViewEffect_IsShooterEnabled()) {
                 trainerType = TRAINER_CLASS_PKMN_TRAINER_M_184;
             }
             break;
         case TRAINER_CLASS_PKMN_TRAINER_F_183:
-            if (BtlvEffect_IsShooterEnabled()) {
+            if (BattleViewEffect_IsShooterEnabled()) {
                 trainerType = TRAINER_CLASS_PKMN_TRAINER_F_185;
             }
             break;
@@ -655,144 +662,144 @@ void BtlvEffect_SetTrainer(s32 trainerType, BattleViewMultiCellSpritePosition po
         switch (trainerType) {
         case TRAINER_CLASS_PKMN_TRAINER_NATE:
         case TRAINER_CLASS_PKMN_TRAINER_ROSA:
-            if (BtlvEffect_IsShooterEnabled()) {
+            if (BattleViewEffect_IsShooterEnabled()) {
                 trainerType += TRAINER_CLASS_PKMN_TRAINER_M_180;
             }
             break;
         case TRAINER_CLASS_PKMN_TRAINER_M_182:
-            if (BtlvEffect_IsShooterEnabled()) {
+            if (BattleViewEffect_IsShooterEnabled()) {
                 trainerType = TRAINER_CLASS_PKMN_TRAINER_M_184;
             }
             break;
         case TRAINER_CLASS_PKMN_TRAINER_F_183:
-            if (BtlvEffect_IsShooterEnabled()) {
+            if (BattleViewEffect_IsShooterEnabled()) {
                 trainerType = TRAINER_CLASS_PKMN_TRAINER_F_185;
             }
             break;
         }
     }
-    BtlvMcss_AddTrainer(sBattleViewEffect->mcss, trainerType, pos);
+    BattleViewMultiCellSprite_AddTrainer(sBattleViewEffect->multiCellSprite, trainerType, pos);
     if (x != 0 || y != 0 || z != 0) {
-        BtlvMcss_SetPosition(sBattleViewEffect->mcss, pos, x, y, z);
+        BattleViewMultiCellSprite_SetPosition(sBattleViewEffect->multiCellSprite, pos, x, y, z);
     }
     sBattleViewEffect->trainers[pos - 8] = pos;
 }
 
 void BattleViewEffect_DelTrainer(BattleViewMultiCellSpritePosition pos) {
     if (sBattleViewEffect->trainers[pos - 8] != -1) {
-        BtlvMcss_Remove(sBattleViewEffect->mcss, pos);
+        BattleViewMultiCellSprite_Remove(sBattleViewEffect->multiCellSprite, pos);
         sBattleViewEffect->trainers[pos - 8] = -1;
     }
 }
 
-void BtlvEffect_SetPokeAnimeSpeed(u8 viewPosition, fx32 speed) {
-    BtlvMcss_SetAnimSpeed(sBattleViewEffect->mcss, viewPosition, speed);
+void BattleViewEffect_SetPokemonAnimSpeed(u8 viewPosition, fx32 speed) {
+    BattleViewMultiCellSprite_SetAnimSpeed(sBattleViewEffect->multiCellSprite, viewPosition, speed);
 }
 
-void BtlvEffect_AddGauge(BtlMainModule *mainModule, BattleMon *mon, u32 viewPosition) {
+void BattleViewEffect_AddGauge(BtlMainModule *mainModule, BattleMon *mon, u32 viewPosition) {
     switch (sBattleViewEffect->setup.battleStyle) {
     case BTL_STYLE_TRIPLE:
-        BtlvGauge_SetBattleMon(sBattleViewEffect->gauge, mainModule, mon, BTL_STYLE_TRIPLE, viewPosition);
+        BattleViewGauge_SetBattleMon(sBattleViewEffect->gauge, mainModule, mon, BTL_STYLE_TRIPLE, viewPosition);
         break;
     case BTL_STYLE_ROTATION:
-        BtlvGauge_SetBattleMon(sBattleViewEffect->gauge, mainModule, mon, BTL_STYLE_ROTATION, viewPosition);
+        BattleViewGauge_SetBattleMon(sBattleViewEffect->gauge, mainModule, mon, BTL_STYLE_ROTATION, viewPosition);
         break;
     default:
-        BtlvGauge_SetBattleMon(sBattleViewEffect->gauge, mainModule, mon, BTL_STYLE_SINGLE, viewPosition);
+        BattleViewGauge_SetBattleMon(sBattleViewEffect->gauge, mainModule, mon, BTL_STYLE_SINGLE, viewPosition);
         break;
     }
 }
 
-void BtlvEffect_AddGaugeByPkm(PokeDexSave *pokedex, PartyPkm *pkm, u32 viewPosition) {
+void BattleViewEffect_AddGaugeByPkm(PokeDexSave *pokedex, PartyPkm *pkm, u32 viewPosition) {
     switch (sBattleViewEffect->setup.battleStyle) {
     case BTL_STYLE_TRIPLE:
-        BtlvGauge_SetPartyPkm(sBattleViewEffect->gauge, pokedex, pkm, BTL_STYLE_TRIPLE, viewPosition);
+        BattleViewGauge_SetPartyPkm(sBattleViewEffect->gauge, pokedex, pkm, BTL_STYLE_TRIPLE, viewPosition);
         break;
     case BTL_STYLE_ROTATION:
-        BtlvGauge_SetPartyPkm(sBattleViewEffect->gauge, pokedex, pkm, BTL_STYLE_ROTATION, viewPosition);
+        BattleViewGauge_SetPartyPkm(sBattleViewEffect->gauge, pokedex, pkm, BTL_STYLE_ROTATION, viewPosition);
         break;
     default:
-        BtlvGauge_SetPartyPkm(sBattleViewEffect->gauge, pokedex, pkm, BTL_STYLE_SINGLE, viewPosition);
+        BattleViewGauge_SetPartyPkm(sBattleViewEffect->gauge, pokedex, pkm, BTL_STYLE_SINGLE, viewPosition);
         break;
     }
 }
 
-void BtlvEffect_DelGauge(u32 viewPosition) {
-    BtlvGauge_Hide(sBattleViewEffect->gauge, viewPosition);
+void BattleViewEffect_DelGauge(u32 viewPosition) {
+    BattleViewGauge_Hide(sBattleViewEffect->gauge, viewPosition);
 }
 
-void BtlvEffect_CalcGaugeHP(u32 viewPosition, s32 hp) {
-    BtlvGauge_StartHpChange(sBattleViewEffect->gauge, viewPosition, hp);
+void BattleViewEffect_CalculationGaugeHP(u32 viewPosition, s32 hp) {
+    BattleViewGauge_StartHpChange(sBattleViewEffect->gauge, viewPosition, hp);
 }
 
-void BtlvEffect_CalcGaugeHPAtOnce(u32 viewPosition, s32 hp) {
-    BtlvGauge_SetHpAtOnce(sBattleViewEffect->gauge, viewPosition, hp);
+void BattleViewEffect_CalculationGaugeHPAtOnce(u32 viewPosition, s32 hp) {
+    BattleViewGauge_SetHpAtOnce(sBattleViewEffect->gauge, viewPosition, hp);
 }
 
-void BtlvEffect_CalcGaugeExp(u32 viewPosition, s32 exp, BattleMon *mon) {
+void BattleViewEffect_CalculationGaugeExp(u32 viewPosition, s32 exp, BattleMon *mon) {
     int level = GetBattleMonStat(mon, BATTLEMON_LEVEL);
 
     if (level < 100) {
-        BtlvGauge_StartExpGain(sBattleViewEffect->gauge, viewPosition, exp);
+        BattleViewGauge_StartExpGain(sBattleViewEffect->gauge, viewPosition, exp);
     }
 }
 
-void BtlvEffect_CalcGaugeExpLevelUp(u32 viewPosition, BattleMon *mon) {
-    BtlvGauge_StartLevelUp(sBattleViewEffect->gauge, mon, viewPosition);
+void BattleViewEffect_CalculationGaugeExpLevelUp(u32 viewPosition, BattleMon *mon) {
+    BattleViewGauge_StartLevelUp(sBattleViewEffect->gauge, mon, viewPosition);
 }
 
-void BtlvEffect_SetGaugeFlag(void) {
-    BtlvGauge_RequestNumberToggle(sBattleViewEffect->gauge);
+void BattleViewEffect_SetGaugeFlag(void) {
+    BattleViewGauge_RequestNumberToggle(sBattleViewEffect->gauge);
 }
 
-BOOL BtlvEffect_CheckExecuteGauge(void) {
-    return BtlvGauge_IsBusy(sBattleViewEffect->gauge);
+BOOL BattleViewEffect_CheckExecuteGauge(void) {
+    return BattleViewGauge_IsBusy(sBattleViewEffect->gauge);
 }
 
 void BattleViewEffect_SetGaugeDrawEnableBySide(BOOL visible, u32 side) {
-    BtlvGauge_SetSideVisible(sBattleViewEffect->gauge, visible, side);
+    BattleViewGauge_SetSideVisible(sBattleViewEffect->gauge, visible, side);
 }
 
 void BattleViewEffect_SetGaugeDrawEnable(BOOL visible, u32 viewPosition) {
-    BtlvGauge_SetVisible(sBattleViewEffect->gauge, visible, viewPosition);
+    BattleViewGauge_SetVisible(sBattleViewEffect->gauge, visible, viewPosition);
 }
 
-void BtlvEffect_SetGaugeStatus(u32 status, u8 pos) {
-    BtlvGauge_SetStatus(sBattleViewEffect->gauge, status, pos);
+void BattleViewEffect_SetGaugeStatus(u32 status, u8 pos) {
+    BattleViewGauge_SetStatus(sBattleViewEffect->gauge, status, pos);
 }
 
-void BtlvEffect_GaugeAction(u32 viewPosition) {
-    BtlvGauge_StartShake(sBattleViewEffect->gauge, viewPosition);
+void BattleViewEffect_GaugeAction(u32 viewPosition) {
+    BattleViewGauge_StartShake(sBattleViewEffect->gauge, viewPosition);
 }
 
-BOOL BtlvEffect_CheckGaugeExist(u32 viewPosition) {
-    return BtlvGauge_IsShown(sBattleViewEffect->gauge, viewPosition);
+BOOL BattleViewEffect_CheckGaugeExist(u32 viewPosition) {
+    return BattleViewGauge_IsShown(sBattleViewEffect->gauge, viewPosition);
 }
 
-BOOL BtlvEffect_GetGaugeStatus(u32 viewPosition, u32 *color, u32 *status) {
-    return BtlvGauge_GetStatus(sBattleViewEffect->gauge, viewPosition, color, status);
+BOOL BattleViewEffect_GetGaugeStatus(u32 viewPosition, u32 *color, u32 *status) {
+    return BattleViewGauge_GetStatus(sBattleViewEffect->gauge, viewPosition, color, status);
 }
 
-void BtlvEffect_AddBallGauge(const BtlvBGaugeParam *param) {
-    sBattleViewEffect->ballGauges[param->side] = BtlvBGauge_Create(param, sBattleViewEffect->heapId);
+void BattleViewEffect_AddBallGauge(const BattleViewBGaugeParam *param) {
+    sBattleViewEffect->ballGauges[param->side] = BattleViewBGauge_Create(param, sBattleViewEffect->heapId);
 }
 
-void BtlvEffect_DelBallGauge(u32 side) {
-    BtlvBGauge_Delete(sBattleViewEffect->ballGauges[side]);
+void BattleViewEffect_DelBallGauge(u32 side) {
+    BattleViewBGauge_Delete(sBattleViewEffect->ballGauges[side]);
 }
 
-BOOL BtlvEffect_IsBallGaugeBusy(u32 side) {
-    return BtlvBGauge_IsBusy(sBattleViewEffect->ballGauges[side]);
+BOOL BattleViewEffect_IsBallGaugeBusy(u32 side) {
+    return BattleViewBGauge_IsBusy(sBattleViewEffect->ballGauges[side]);
 }
 
-void BtlvEffect_StartPaletteFade(u32 target, u8 evy, u8 targetEvy, u8 wait, u16 color) {
+void BattleViewEffect_StartPaletteFade(u32 target, u8 evy, u8 targetEvy, u8 wait, u16 color) {
     if (target == BATTLE_VIEW_EFFECT_FADE_STAGE || target == BATTLE_VIEW_EFFECT_FADE_STAGE_FIELD ||
         target == BATTLE_VIEW_EFFECT_FADE_ALL) {
-        BtlvStage_StartPaletteFade(sBattleViewEffect->stage, evy, targetEvy, wait, color);
+        BattleViewStage_StartPaletteFade(sBattleViewEffect->stage, evy, targetEvy, wait, color);
     }
-    if (target == BTLV_EFFECT_FADE_FIELD || target == BATTLE_VIEW_EFFECT_FADE_STAGE_FIELD ||
+    if (target == BATTLE_VIEW_EFFECT_FADE_FIELD || target == BATTLE_VIEW_EFFECT_FADE_STAGE_FIELD ||
         target == BATTLE_VIEW_EFFECT_FADE_ALL) {
-        BtlvField_StartPaletteFade(sBattleViewEffect->field, evy, targetEvy, wait, color);
+        BattleViewField_StartPaletteFade(sBattleViewEffect->field, evy, targetEvy, wait, color);
     }
     if (target == BATTLE_VIEW_EFFECT_FADE_PALETTES || target == BATTLE_VIEW_EFFECT_FADE_ALL) {
         PaletteFade_StartFade(sBattleViewEffect->palFade, 1 << PALFADE_BUFFER_MAIN_BG, 0xff00, wait, evy, targetEvy,
@@ -800,18 +807,18 @@ void BtlvEffect_StartPaletteFade(u32 target, u8 evy, u8 targetEvy, u8 wait, u16 
     }
 }
 
-BOOL BtlvEffect_IsPaletteFading(u32 target) {
+BOOL BattleViewEffect_IsPaletteFading(u32 target) {
     BOOL stage = FALSE;
     BOOL field = FALSE;
     BOOL palette = FALSE;
 
     if (target == BATTLE_VIEW_EFFECT_FADE_STAGE || target == BATTLE_VIEW_EFFECT_FADE_STAGE_FIELD ||
         target == BATTLE_VIEW_EFFECT_FADE_ALL) {
-        stage = BtlvStage_IsPaletteFading(sBattleViewEffect->stage);
+        stage = BattleViewStage_IsPaletteFading(sBattleViewEffect->stage);
     }
-    if (target == BTLV_EFFECT_FADE_FIELD || target == BATTLE_VIEW_EFFECT_FADE_STAGE_FIELD ||
+    if (target == BATTLE_VIEW_EFFECT_FADE_FIELD || target == BATTLE_VIEW_EFFECT_FADE_STAGE_FIELD ||
         target == BATTLE_VIEW_EFFECT_FADE_ALL) {
-        field = BtlvField_IsPaletteFading(sBattleViewEffect->field);
+        field = BattleViewField_IsPaletteFading(sBattleViewEffect->field);
     }
     if (target == BATTLE_VIEW_EFFECT_FADE_PALETTES || target == BATTLE_VIEW_EFFECT_FADE_ALL) {
         palette = PaletteFade_GetActiveMask(sBattleViewEffect->palFade) != 0;
@@ -822,39 +829,40 @@ BOOL BtlvEffect_IsPaletteFading(u32 target) {
     return FALSE;
 }
 
-void BtlvEffect_SetVanish(u32 target, BOOL hide) {
+void BattleViewEffect_SetVanish(u32 target, BOOL hide) {
     switch (target) {
     case BATTLE_VIEW_EFFECT_VANISH_STAGE:
-        BtlvStage_SetVanish(sBattleViewEffect->stage, BTLV_STAGE_SIDE_BOTH, hide);
+        BattleViewStage_SetVanish(sBattleViewEffect->stage, BATTLE_VIEW_STAGE_SIDE_BOTH, hide);
         break;
-    case BTLV_EFFECT_VANISH_FIELD:
-        BtlvField_SetHidden(sBattleViewEffect->field, hide);
+    case BATTLE_VIEW_EFFECT_VANISH_FIELD:
+        BattleViewField_SetHidden(sBattleViewEffect->field, hide);
         break;
     case BATTLE_VIEW_EFFECT_VANISH_BG3:
-        GFL_BGSysSetBGEnabled(3, hide ^ 1);
+        GFL_BGSystemSetBGEnabled(3, hide ^ 1);
         break;
     case BATTLE_VIEW_EFFECT_VANISH_STAGE_SIDE_1ST:
-        BtlvStage_SetVanish(sBattleViewEffect->stage, 0, hide);
+        BattleViewStage_SetVanish(sBattleViewEffect->stage, 0, hide);
         break;
     case BATTLE_VIEW_EFFECT_VANISH_STAGE_SIDE_2ND:
-        BtlvStage_SetVanish(sBattleViewEffect->stage, 1, hide);
+        BattleViewStage_SetVanish(sBattleViewEffect->stage, 1, hide);
         break;
     }
 }
 
-void BtlvEffect_StartRotation(u8 mode, u32 side, u32 playSe) {
+void BattleViewEffect_StartRotation(u8 mode, u32 side, u32 playSe) {
     BattleViewEffectRotateWork *work = GFL_HeapAllocate(
         HEAPID_TAIL(sBattleViewEffect->heapId), sizeof(BattleViewEffectRotateWork), FALSE, "btlv_effect.c", 0x602);
 
     // BUG: mode 1 starts no task, so nothing frees its work
-    if (mode != BTLV_EFFECT_ROTATE_NONE) {
+    if (mode != BATTLE_VIEW_EFFECT_ROTATE_NONE) {
         work->seq = ROTATE_SEQUENCE_WAIT_EFFECTS;
-        work->dir = mode != BTLV_EFFECT_ROTATE_THIRD;
+        work->dir = mode != BATTLE_VIEW_EFFECT_ROTATE_THIRD;
         work->side = side;
         work->playSe = playSe;
-        sBattleViewEffect->rotateTasks |= BtlvEffect_PosBit(side);
-        BtlvEffect_AddTask(GFL_TCBMgrAddTask(sBattleViewEffect->tcbManager, BattleViewEffect_RotateTask, work, 0),
-                           BattleViewEffect_RotateTaskEnd, BTLV_EFFECT_TASK_PERSISTENT);
+        sBattleViewEffect->rotateTasks |= BattleViewEffect_PositionBit(side);
+        BattleViewEffect_AddTask(
+            GFL_TCBManagerAddTask(sBattleViewEffect->tcbManager, BattleViewEffect_RotateTask, work, 0),
+            BattleViewEffect_RotateTaskEnd, BATTLE_VIEW_EFFECT_TASK_PERSISTENT);
 #ifdef BUGFIX
     } else {
         GFL_HeapFree(work);
@@ -862,31 +870,31 @@ void BtlvEffect_StartRotation(u8 mode, u32 side, u32 playSe) {
     }
 }
 
-void BtlvEffect_SwapPokemon(u8 pos1, u8 pos2) {
-    BtlvMcss_SwapPositions(sBattleViewEffect->mcss, pos1, pos2);
+void BattleViewEffect_SwapPokemon(u8 position1, u8 pos2) {
+    BattleViewMultiCellSprite_SwapPositions(sBattleViewEffect->multiCellSprite, position1, pos2);
 }
 
 s32 BattleViewEffect_GetTrainerIndex(BattleViewMultiCellSpritePosition pos) {
     return sBattleViewEffect->trainers[pos - 8];
 }
 
-void BtlvEffect_CreateTimer(u16 gameLimitTime, u16 cmdLimitTime) {
-    BtlvTimer_Start(sBattleViewEffect->timer, gameLimitTime, cmdLimitTime);
+void BattleViewEffect_CreateTimer(u16 gameLimitTime, u16 commandLimitTime) {
+    BattleViewTimer_Start(sBattleViewEffect->timer, gameLimitTime, commandLimitTime);
 }
 
-void BtlvEffect_SetTimerVisible(int which, BOOL visible, BOOL restart) {
-    BtlvTimer_SetVisible(sBattleViewEffect->timer, which, visible, restart);
+void BattleViewEffect_SetTimerVisible(int which, BOOL visible, BOOL restart) {
+    BattleViewTimer_SetVisible(sBattleViewEffect->timer, which, visible, restart);
 }
 
-BOOL BtlvEffect_IsTimeUp(int which) {
-    return BtlvTimer_IsTimeUp(sBattleViewEffect->timer, which);
+BOOL BattleViewEffect_IsTimeUp(int which) {
+    return BattleViewTimer_IsTimeUp(sBattleViewEffect->timer, which);
 }
 
-BOOL BtlvEffect_CheckExistPokemon(u8 pos) {
-    return BtlvMcss_GetVanish(sBattleViewEffect->mcss, pos);
+BOOL BattleViewEffect_CheckExistPokemon(u8 pos) {
+    return BattleViewMultiCellSprite_GetVanish(sBattleViewEffect->multiCellSprite, pos);
 }
 
-void BtlvEffect_ZoomCamera(u32 pos, u32 mode, int frames, int wait, int brakeFrames) {
+void BattleViewEffect_ZoomCamera(u32 pos, u32 mode, int frames, int wait, int brakeFrames) {
     VecFx32 camPos;
     VecFx32 camTarget;
 
@@ -894,49 +902,49 @@ void BtlvEffect_ZoomCamera(u32 pos, u32 mode, int frames, int wait, int brakeFra
         BattleViewEffect_GetZoomCameraPositionTarget(pos, &camPos, &camTarget);
         switch (mode) {
         case BATTLE_VIEW_EFFECT_ZOOM_SET:
-            BtlvCamera_SetPosTarget(sBattleViewEffect->camera, &camPos, &camTarget);
+            BattleViewCamera_SetPositionTarget(sBattleViewEffect->camera, &camPos, &camTarget);
             break;
-        case BTLV_EFFECT_ZOOM_MOVE:
-            BtlvCamera_MoveTo(sBattleViewEffect->camera, &camPos, &camTarget, frames, wait, brakeFrames);
+        case BATTLE_VIEW_EFFECT_ZOOM_MOVE:
+            BattleViewCamera_MoveTo(sBattleViewEffect->camera, &camPos, &camTarget, frames, wait, brakeFrames);
             break;
         }
     } else {
         switch (sBattleViewEffect->setup.battleStyle) {
         case BTL_STYLE_SINGLE:
-            BtlvEffect_Start(0x23f);
+            BattleViewEffect_Start(0x23f);
             break;
         case BTL_STYLE_DOUBLE:
-            if (pos == BTLV_MCSS_POS_PLAYER_1) {
-                BtlvEffect_Start(0x240);
+            if (pos == BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_PLAYER_1) {
+                BattleViewEffect_Start(0x240);
             } else {
-                BtlvEffect_Start(0x241);
+                BattleViewEffect_Start(0x241);
             }
             break;
         case BTL_STYLE_TRIPLE:
-            if (pos == BTLV_MCSS_POS_PLAYER_1) {
-                BtlvEffect_Start(0x242);
-            } else if (pos == BTLV_MCSS_POS_PLAYER_2) {
-                BtlvEffect_Start(0x23f);
+            if (pos == BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_PLAYER_1) {
+                BattleViewEffect_Start(0x242);
+            } else if (pos == BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_PLAYER_2) {
+                BattleViewEffect_Start(0x23f);
             } else {
-                BtlvEffect_Start(0x243);
+                BattleViewEffect_Start(0x243);
             }
             break;
         case BTL_STYLE_ROTATION:
-            BtlvEffect_Start(0x245);
+            BattleViewEffect_Start(0x245);
             break;
         }
     }
 }
 
 static void BattleViewEffect_GetZoomCameraPositionTarget(u32 viewPosition, VecFx32 *camPos, VecFx32 *camTarget) {
-    BtlvMcss_GetDefaultPos(sBattleViewEffect->mcss, camTarget, viewPosition);
+    BattleViewMultiCellSprite_GetDefaultPosition(sBattleViewEffect->multiCellSprite, camTarget, viewPosition);
     camPos->x = camTarget->x + 0x4b33;
     camPos->y = camTarget->y + 0x2299;
     camPos->z = camTarget->z + 0x99cd;
     camTarget->y += FX32_CONST(2);
 }
 
-BtlvEffect *BtlvEffect_GetWork(void) {
+BtlvEffect *BattleViewEffect_GetWork(void) {
     return sBattleViewEffect;
 }
 
@@ -944,31 +952,31 @@ BtlvCamera *BattleViewEffect_GetCamera(void) {
     return sBattleViewEffect->camera;
 }
 
-BtlvMcss *BtlvEffect_GetMcss(void) {
-    return sBattleViewEffect->mcss;
+BtlvMcss *BattleViewEffect_GetMultiCellSprite(void) {
+    return sBattleViewEffect->multiCellSprite;
 }
 
-BtlvStage *BtlvEffect_GetStage(void) {
+BtlvStage *BattleViewEffect_GetStage(void) {
     return sBattleViewEffect->stage;
 }
 
-BtlvGauge *BtlvEffect_GetGauge(void) {
+BtlvGauge *BattleViewEffect_GetGauge(void) {
     return sBattleViewEffect->gauge;
 }
 
-VM *BtlvEffect_GetEffvm(void) {
+VM *BattleViewEffect_GetEffectVM(void) {
     return sBattleViewEffect->effectVM;
 }
 
-TCBManager *BtlvEffect_GetTCBManager(void) {
+TCBManager *BattleViewEffect_GetTCBManager(void) {
     return sBattleViewEffect->tcbManager;
 }
 
-PaletteFade *BtlvEffect_GetPaletteFade(void) {
+PaletteFade *BattleViewEffect_GetPaletteFade(void) {
     return sBattleViewEffect->palFade;
 }
 
-BtlvClact *BtlvEffect_GetClact(void) {
+BtlvClact *BattleViewEffect_GetCellActor(void) {
     return sBattleViewEffect->cellActor;
 }
 
@@ -976,11 +984,11 @@ BtlvBg *BattleViewEffect_GetBg(void) {
     return sBattleViewEffect->bg;
 }
 
-u32 BtlvEffect_GetBattleStyle(void) {
+u32 BattleViewEffect_GetBattleStyle(void) {
     return sBattleViewEffect->setup.battleStyle;
 }
 
-u32 BtlvEffect_GetBattleType(void) {
+u32 BattleViewEffect_GetBattleType(void) {
     return sBattleViewEffect->setup.battleType;
 }
 
@@ -992,7 +1000,7 @@ u16 BattleViewEffect_GetTrainerType(u32 pos) {
     return sBattleViewEffect->setup.trainerTypes[pos];
 }
 
-BtlMainModule *BtlvEffect_GetMainModule(void) {
+BtlMainModule *BattleViewEffect_GetMainModule(void) {
     return sBattleViewEffect->setup.mainModule;
 }
 
@@ -1000,57 +1008,57 @@ BtlvScu *BattleViewEffect_GetUpperScreen(void) {
     return sBattleViewEffect->setup.upperScreen;
 }
 
-BOOL BtlvEffect_IsPinchBgm(void) {
-    return BtlvGauge_IsPinch(sBattleViewEffect->gauge);
+BOOL BattleViewEffect_IsPinchBgm(void) {
+    return BattleViewGauge_IsPinch(sBattleViewEffect->gauge);
 }
 
-void BtlvEffect_PlayBgm(u32 bgm) {
-    if (BtlvGauge_IsPinch(sBattleViewEffect->gauge)) {
-        BtlvGauge_SetPinch(sBattleViewEffect->gauge, FALSE);
-        GFL_SndBGMPop();
+void BattleViewEffect_PlayBgm(u32 bgm) {
+    if (BattleViewGauge_IsPinch(sBattleViewEffect->gauge)) {
+        BattleViewGauge_SetPinch(sBattleViewEffect->gauge, FALSE);
+        GFL_SoundBGMPop();
     }
-    BtlvGauge_SetNoPinchBgm(sBattleViewEffect->gauge, TRUE);
-    GFL_SndBGMPlay(bgm, 0xffff);
+    BattleViewGauge_SetNoPinchBgm(sBattleViewEffect->gauge, TRUE);
+    GFL_SoundBGMPlay(bgm, 0xffff);
 }
 
-void BtlvEffect_SetNoPinchBgm(BOOL noPinchBgm) {
-    BtlvGauge_SetNoPinchBgm(sBattleViewEffect->gauge, noPinchBgm);
+void BattleViewEffect_SetNoPinchBgm(BOOL noPinchBgm) {
+    BattleViewGauge_SetNoPinchBgm(sBattleViewEffect->gauge, noPinchBgm);
 }
 
-void BtlvEffect_ReserveBgm(u32 bgm) {
+void BattleViewEffect_ReserveBgm(u32 bgm) {
     sBattleViewEffect->bgmChanged = TRUE;
-    BtlvGauge_SetBgm(sBattleViewEffect->gauge, bgm);
-    if (!BtlvGauge_IsPinch(sBattleViewEffect->gauge)) {
-        BtlvGauge_SetBgmReplayed(sBattleViewEffect->gauge, TRUE);
+    BattleViewGauge_SetBgm(sBattleViewEffect->gauge, bgm);
+    if (!BattleViewGauge_IsPinch(sBattleViewEffect->gauge)) {
+        BattleViewGauge_SetBgmReplayed(sBattleViewEffect->gauge, TRUE);
     }
 }
 
-void BtlvEffect_ReloadField(s32 fieldParam) {
-    BtlvField_Reload(BtlvEffect_GetWork()->field, fieldParam);
+void BattleViewEffect_ReloadField(s32 fieldParam) {
+    BattleViewField_Reload(BattleViewEffect_GetWork()->field, fieldParam);
 }
 
-BOOL BtlvEffect_IsBgmChanged(void) {
+BOOL BattleViewEffect_IsBgmChanged(void) {
     return sBattleViewEffect->bgmChanged;
 }
 
-void BtlvEffect_PlayBgmNoPinch(u32 bgm) {
-    if (BtlvGauge_IsPinch(sBattleViewEffect->gauge) == TRUE) {
-        GFL_SndBGMPop();
+void BattleViewEffect_PlayBgmNoPinch(u32 bgm) {
+    if (BattleViewGauge_IsPinch(sBattleViewEffect->gauge) == TRUE) {
+        GFL_SoundBGMPop();
     }
-    BtlvGauge_SetNoPinchBgm(sBattleViewEffect->gauge, TRUE);
-    BtlvGauge_SetPinch(sBattleViewEffect->gauge, FALSE);
-    GFL_SndBGMPlay(bgm, 0xffff);
+    BattleViewGauge_SetNoPinchBgm(sBattleViewEffect->gauge, TRUE);
+    BattleViewGauge_SetPinch(sBattleViewEffect->gauge, FALSE);
+    GFL_SoundBGMPlay(bgm, 0xffff);
 }
 
-void BtlvEffect_SetState(u32 state) {
+void BattleViewEffect_SetState(u32 state) {
     sBattleViewEffect->state = state;
 }
 
-u32 BtlvEffect_GetState(void) {
+u32 BattleViewEffect_GetState(void) {
     return sBattleViewEffect->state;
 }
 
-void BtlvEffect_SetMuteSE(u32 mute) {
+void BattleViewEffect_SetMuteSE(u32 mute) {
     sBattleViewEffect->muteSE = mute;
 }
 
@@ -1058,7 +1066,7 @@ u32 BattleViewEffect_GetMuteSE(void) {
     return sBattleViewEffect->muteSE;
 }
 
-BOOL BtlvEffect_IsShooterEnabled(void) {
+BOOL BattleViewEffect_IsShooterEnabled(void) {
     BOOL result = FALSE;
 
     if (sBattleViewEffect->setup.mainModule != NULL) {
@@ -1067,7 +1075,7 @@ BOOL BtlvEffect_IsShooterEnabled(void) {
     return result;
 }
 
-BOOL BtlvEffect_IsBagEnabled(void) {
+BOOL BattleViewEffect_IsBagEnabled(void) {
     BOOL result = FALSE;
 
     if (sBattleViewEffect->setup.mainModule != NULL) {
@@ -1076,21 +1084,22 @@ BOOL BtlvEffect_IsBagEnabled(void) {
     return result;
 }
 
-void BattleViewEffect_SetPokemonReverse(u32 byPos) {
+void BattleViewEffect_SetPokemonReverse(u32 byPosition) {
     BattleViewMultiCellSpritePosition pos;
 
-    for (pos = BTLV_MCSS_POS_FIRST; pos < BTLV_MCSS_POS_TRAINER; pos++) {
-        if (BtlvMcss_Exists(sBattleViewEffect->mcss, pos)) {
-            BtlvMcss_SetReverse(sBattleViewEffect->mcss, pos, byPos);
+    for (pos = BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_FIRST; pos < BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_TRAINER;
+         pos++) {
+        if (BattleViewMultiCellSprite_Exists(sBattleViewEffect->multiCellSprite, pos)) {
+            BattleViewMultiCellSprite_SetReverse(sBattleViewEffect->multiCellSprite, pos, byPosition);
         }
     }
 }
 
-void BtlvEffect_AddTask(TCB *tcb, void (*endFunc)(TCB *tcb), u32 group) {
+void BattleViewEffect_AddTask(TCB *tcb, void (*endFunction)(TCB *tcb), u32 group) {
     int slot = BattleViewEffect_GetFreeTaskSlot();
 
     sBattleViewEffect->tasks[slot] = tcb;
-    sBattleViewEffect->taskCallbacks[slot] = endFunc;
+    sBattleViewEffect->taskCallbacks[slot] = endFunction;
     sBattleViewEffect->taskGroups[slot] = group;
 }
 
@@ -1105,7 +1114,7 @@ static int BattleViewEffect_FindTask(TCB *tcb) {
     return i;
 }
 
-void BtlvEffect_EndTask(TCB *tcb) {
+void BattleViewEffect_EndTask(TCB *tcb) {
     int slot = BattleViewEffect_FindTask(tcb);
     void *data;
 
@@ -1128,53 +1137,53 @@ void BattleViewEffect_EndTaskGroup(u32 group) {
 
     for (i = 0; i < BATTLE_VIEW_EFFECT_TASK_MAX; i++) {
         if (sBattleViewEffect->tasks[i] != NULL && group == sBattleViewEffect->taskGroups[i]) {
-            BtlvEffect_EndTask(sBattleViewEffect->tasks[i]);
+            BattleViewEffect_EndTask(sBattleViewEffect->tasks[i]);
         }
     }
 }
 
-void BtlvEffect_SetIdleEffectMode(u32 mode) {
+void BattleViewEffect_SetIdleEffectMode(u32 mode) {
     sBattleViewEffect->idleEffectMode = mode;
-    if (sBattleViewEffect->idleEffectMode != BTLV_IDLE_EFFECT_COMMAND) {
+    if (sBattleViewEffect->idleEffectMode != BATTLE_VIEW_IDLE_EFFECT_COMMAND) {
         sBattleViewEffect->idleEffectSequence = IDLE_SEQUENCE_WAIT;
         sBattleViewEffect->idleEffectTimer = 0;
     }
-    if (mode == BTLV_IDLE_EFFECT_WAIT_MSG) {
-        BtlvMcss_SaveVanish(sBattleViewEffect->mcss);
+    if (mode == BATTLE_VIEW_IDLE_EFFECT_WAIT_MESSAGE) {
+        BattleViewMultiCellSprite_SaveVanish(sBattleViewEffect->multiCellSprite);
     }
 }
 
-void BtlvEffect_StopIdleEffect(void) {
+void BattleViewEffect_StopIdleEffect(void) {
     BattleViewEffect_Stop();
-    if (sBattleViewEffect->idleEffectMode == BTLV_IDLE_EFFECT_WAIT_MSG &&
-        BtlSetup_IsBattleType(sBattleViewEffect->setup.mainModule, BTL_SETUP_FLAG_MSG_IDLE_EFFECTS)) {
-        BtlvEffect_Start(0x251);
+    if (sBattleViewEffect->idleEffectMode == BATTLE_VIEW_IDLE_EFFECT_WAIT_MESSAGE &&
+        BattleSetup_IsBattleType(sBattleViewEffect->setup.mainModule, BATTLE_SETUP_FLAG_MESSAGE_IDLE_EFFECTS)) {
+        BattleViewEffect_Start(0x251);
     } else {
-        BtlvEffect_Start(0x236);
+        BattleViewEffect_Start(0x236);
     }
     sBattleViewEffect->idleEffectMode = BATTLE_VIEW_IDLE_EFFECT_OFF;
 }
 
-void BtlvEffect_RestartIdleEffect(u32 mode) {
+void BattleViewEffect_RestartIdleEffect(u32 mode) {
     BattleViewEffect_Stop();
     sBattleViewEffect->idleEffectMode = mode;
     sBattleViewEffect->idleEffectSequence = IDLE_SEQUENCE_WAIT;
     sBattleViewEffect->idleEffectTimer = 0;
 }
 
-void BtlvEffect_SetAbility(u32 viewPosition, u32 ability) {
+void BattleViewEffect_SetAbility(u32 viewPosition, u32 ability) {
     sBattleViewEffect->abilities[viewPosition] = ability;
 }
 
-u32 BtlvEffect_GetAbility(u8 viewPosition) {
+u32 BattleViewEffect_GetAbility(u8 viewPosition) {
     return sBattleViewEffect->abilities[viewPosition];
 }
 
-void BtlvEffect_ReleaseVoices(void) {
+void BattleViewEffect_ReleaseVoices(void) {
     BattleViewEffectVM_ReleaseVoices(sBattleViewEffect->effectVM);
 }
 
-void BtlvEffect_ClearVoices(void) {
+void BattleViewEffect_ClearVoices(void) {
     BattleViewEffectVM_ClearLastEffect(sBattleViewEffect->effectVM);
 }
 
@@ -1187,7 +1196,7 @@ static int BattleViewEffect_GetFreeTaskSlot(void) {
         }
     }
     if (i == BATTLE_VIEW_EFFECT_TASK_MAX) {
-        BtlvEffect_EndTask(sBattleViewEffect->tasks[0]);
+        BattleViewEffect_EndTask(sBattleViewEffect->tasks[0]);
         i = 0;
     }
     return i;
@@ -1198,13 +1207,13 @@ static void BattleViewEffect_EndAllTasks(void) {
 
     for (i = 0; i < BATTLE_VIEW_EFFECT_TASK_MAX; i++) {
         if (sBattleViewEffect->tasks[i] != NULL) {
-            BtlvEffect_EndTask(sBattleViewEffect->tasks[i]);
+            BattleViewEffect_EndTask(sBattleViewEffect->tasks[i]);
         }
     }
 }
 
 static void BattleViewEffect_VBlankTask(TCB *tcb, void *data) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
     PaletteFade_Transfer(sBattleViewEffect->palFade);
 }
 
@@ -1218,14 +1227,15 @@ static void BattleViewEffect_BlinkTask(TCB *tcb, void *data) {
     switch (work->seq) {
     case BLINK_SEQUENCE_FADE:
         if (!work->hidden) {
-            BtlvMcss_StartPaletteFade(sBattleViewEffect->mcss, work->pos, 16, 16, 0, work->color);
+            BattleViewMultiCellSprite_StartPaletteFade(sBattleViewEffect->multiCellSprite, work->pos, 16, 16, 0,
+                                                       work->color);
         }
         work->wait = 3;
         work->seq = BLINK_SEQUENCE_HIDE;
         break;
     case BLINK_SEQUENCE_HIDE:
         if (!work->hidden) {
-            BtlvMcss_SetVanish(sBattleViewEffect->mcss, work->pos, TRUE);
+            BattleViewMultiCellSprite_SetVanish(sBattleViewEffect->multiCellSprite, work->pos, TRUE);
         }
         work->wait = 3;
         work->seq = BLINK_SEQUENCE_SHOW;
@@ -1233,12 +1243,12 @@ static void BattleViewEffect_BlinkTask(TCB *tcb, void *data) {
     case BLINK_SEQUENCE_SHOW:
         work->seq = BLINK_SEQUENCE_FADE;
         if (!work->hidden) {
-            BtlvMcss_SetVanish(sBattleViewEffect->mcss, work->pos, FALSE);
-            BtlvMcss_StartPaletteFade(sBattleViewEffect->mcss, work->pos, 0, 0, 0, 0x7fff);
+            BattleViewMultiCellSprite_SetVanish(sBattleViewEffect->multiCellSprite, work->pos, FALSE);
+            BattleViewMultiCellSprite_StartPaletteFade(sBattleViewEffect->multiCellSprite, work->pos, 0, 0, 0, 0x7fff);
         }
         work->wait = 3;
         if (--work->count == 0) {
-            BtlvEffect_EndTask(tcb);
+            BattleViewEffect_EndTask(tcb);
         }
         break;
     }
@@ -1247,7 +1257,7 @@ static void BattleViewEffect_BlinkTask(TCB *tcb, void *data) {
 static void BattleViewEffect_DamageTaskEnd(TCB *tcb) {
     BattleViewEffectDamage *work = GFL_TCBGetData(tcb);
 
-    sBattleViewEffect->damageTasks &= BtlvEffect_PosBit(work->pos) ^ 0xffffffff;
+    sBattleViewEffect->damageTasks &= BattleViewEffect_PositionBit(work->pos) ^ 0xffffffff;
 }
 
 static void BattleViewEffect_SubstituteTask(TCB *tcb, void *data) {
@@ -1263,7 +1273,8 @@ static void BattleViewEffect_SubstituteTask(TCB *tcb, void *data) {
         if (sBattleViewEffect->executing) {
             break;
         }
-        if (BtlvMcss_GetFlags(sBattleViewEffect->mcss, work->viewPosition) & BTLV_MCSS_FLAG_SUBSTITUTE_ACTIVE) {
+        if (BattleViewMultiCellSprite_GetFlags(sBattleViewEffect->multiCellSprite, work->viewPosition) &
+            BATTLE_VIEW_MULTI_CELL_SPRITE_FLAG_SUBSTITUTE_ACTIVE) {
             BattleViewEffectVM_Start(sBattleViewEffect->effectVM, work->viewPosition, 0xff, 0x264, NULL);
             sBattleViewEffect->executing = TRUE;
         }
@@ -1273,8 +1284,10 @@ static void BattleViewEffect_SubstituteTask(TCB *tcb, void *data) {
         if (sBattleViewEffect->executing) {
             break;
         }
-        BtlvMcss_MoveAlpha(sBattleViewEffect->mcss, work->viewPosition, BTLV_EFFTOOL_MOVE_JUMP, 16, 0, 0, 0);
-        BtlvMcss_MoveLevel(sBattleViewEffect->mcss, work->viewPosition, BTLV_EFFTOOL_MOVE_STEP, 8, 8, 1, 0);
+        BattleViewMultiCellSprite_MoveAlpha(sBattleViewEffect->multiCellSprite, work->viewPosition,
+                                            BATTLE_VIEW_EFFTOOL_MOVE_JUMP, 16, 0, 0, 0);
+        BattleViewMultiCellSprite_MoveLevel(sBattleViewEffect->multiCellSprite, work->viewPosition,
+                                            BATTLE_VIEW_EFFTOOL_MOVE_STEP, 8, 8, 1, 0);
         BattleViewEffectVM_PlaySEAt(sBattleViewEffect->effectVM, SEQ_SE_W048_01, 1, EFFECT_VM_ATTACKER, -500, 127, 0, 0,
                                     0);
         BattleViewEffectVM_SlideSE(sBattleViewEffect->effectVM, 1, EFFECT_VM_SE_MOVE_ONCE, EFFECT_VM_SE_PARAM_VOLUME,
@@ -1282,22 +1295,25 @@ static void BattleViewEffect_SubstituteTask(TCB *tcb, void *data) {
         work->seq++;
         break;
     case CHANGE_SEQUENCE_RELOAD:
-        if (!BtlvMcss_IsBusy(sBattleViewEffect->mcss, work->viewPosition)) {
-            BtlvMcss_ReloadSprite(sBattleViewEffect->mcss, work->viewPosition, &work->info);
+        if (!BattleViewMultiCellSprite_IsBusy(sBattleViewEffect->multiCellSprite, work->viewPosition)) {
+            BattleViewMultiCellSprite_ReloadSprite(sBattleViewEffect->multiCellSprite, work->viewPosition, &work->info);
             work->seq++;
         }
         break;
     case CHANGE_SEQUENCE_MOSAIC_IN:
-        BtlvMcss_MoveLevel(sBattleViewEffect->mcss, work->viewPosition, BTLV_EFFTOOL_MOVE_STEP, 0, 8, 1, 0);
+        BattleViewMultiCellSprite_MoveLevel(sBattleViewEffect->multiCellSprite, work->viewPosition,
+                                            BATTLE_VIEW_EFFTOOL_MOVE_STEP, 0, 8, 1, 0);
         work->seq++;
         break;
     case CHANGE_SEQUENCE_WAIT_MOSAIC_IN:
-        if (BtlvMcss_IsBusy(sBattleViewEffect->mcss, work->viewPosition)) {
+        if (BattleViewMultiCellSprite_IsBusy(sBattleViewEffect->multiCellSprite, work->viewPosition)) {
             break;
         }
         BattleViewEffectVM_PlaySEAt(sBattleViewEffect->effectVM, SEQ_SE_DUMMY5, 1, EFFECT_VM_ATTACKER, 0, 0, 0, 0, 0);
-        BtlvMcss_MoveAlpha(sBattleViewEffect->mcss, work->viewPosition, BTLV_EFFTOOL_MOVE_JUMP, 31, 0, 0, 0);
-        if (BtlvMcss_GetFlags(sBattleViewEffect->mcss, work->viewPosition) & BTLV_MCSS_FLAG_SUBSTITUTE_ACTIVE) {
+        BattleViewMultiCellSprite_MoveAlpha(sBattleViewEffect->multiCellSprite, work->viewPosition,
+                                            BATTLE_VIEW_EFFTOOL_MOVE_JUMP, 31, 0, 0, 0);
+        if (BattleViewMultiCellSprite_GetFlags(sBattleViewEffect->multiCellSprite, work->viewPosition) &
+            BATTLE_VIEW_MULTI_CELL_SPRITE_FLAG_SUBSTITUTE_ACTIVE) {
             BattleViewEffectVM_Start(sBattleViewEffect->effectVM, work->viewPosition, 0xff, 0x265, NULL);
             sBattleViewEffect->executing = TRUE;
         }
@@ -1313,7 +1329,7 @@ static void BattleViewEffect_SubstituteTask(TCB *tcb, void *data) {
         break;
     case CHANGE_SEQUENCE_WAIT_SHOW:
         if (!sBattleViewEffect->executing) {
-            BtlvEffect_EndTask(tcb);
+            BattleViewEffect_EndTask(tcb);
         }
         break;
     }
@@ -1322,7 +1338,7 @@ static void BattleViewEffect_SubstituteTask(TCB *tcb, void *data) {
 static void BattleViewEffect_ChangeTaskEnd(TCB *tcb) {
     BattleViewEffectChange *work = GFL_TCBGetData(tcb);
 
-    sBattleViewEffect->changeTasks &= BtlvEffect_PosBit(work->viewPosition) ^ 0xffffffff;
+    sBattleViewEffect->changeTasks &= BattleViewEffect_PositionBit(work->viewPosition) ^ 0xffffffff;
 }
 
 static void BattleViewEffect_RotateTask(TCB *tcb, void *data) {
@@ -1336,12 +1352,14 @@ static void BattleViewEffect_RotateTask(TCB *tcb, void *data) {
         work->seq++;
         // fallthrough
     case ROTATE_SEQUENCE_START:
-        BtlvMcss_StartRotation(sBattleViewEffect->mcss, work->side, work->dir, work->playSe);
+        BattleViewMultiCellSprite_StartRotation(sBattleViewEffect->multiCellSprite, work->side, work->dir,
+                                                work->playSe);
         work->seq++;
         break;
     case ROTATE_SEQUENCE_WAIT_ANIMATION:
-        if (!BtlvStage_IsAnimating(sBattleViewEffect->stage) && !BtlvMcss_IsAnyBusy(sBattleViewEffect->mcss)) {
-            BtlvEffect_EndTask(tcb);
+        if (!BattleViewStage_IsAnimating(sBattleViewEffect->stage) &&
+            !BattleViewMultiCellSprite_IsAnyBusy(sBattleViewEffect->multiCellSprite)) {
+            BattleViewEffect_EndTask(tcb);
         }
         break;
     }
@@ -1350,16 +1368,17 @@ static void BattleViewEffect_RotateTask(TCB *tcb, void *data) {
 static void BattleViewEffect_RotateTaskEnd(TCB *tcb) {
     BattleViewEffectRotateWork *work = GFL_TCBGetData(tcb);
 
-    sBattleViewEffect->rotateTasks &= BtlvEffect_PosBit(work->side) ^ 0xffffffff;
+    sBattleViewEffect->rotateTasks &= BattleViewEffect_PositionBit(work->side) ^ 0xffffffff;
 }
 
 static void BattleViewEffect_DelayedMoveTask(TCB *tcb, void *data) {
     BattleViewEffectQueued *work = data;
 
-    if (!BtlvEffect_IsBusy()) {
-        BattleViewEffectVM_Start(sBattleViewEffect->effectVM, work->atkPos, work->defPos, work->effNo, work->param);
+    if (!BattleViewEffect_IsBusy()) {
+        BattleViewEffectVM_Start(sBattleViewEffect->effectVM, work->atkPosition, work->defPosition, work->effNo,
+                                 work->param);
         sBattleViewEffect->executing = TRUE;
-        BtlvEffect_EndTask(tcb);
+        BattleViewEffect_EndTask(tcb);
     }
 }
 
@@ -1380,10 +1399,10 @@ static void BattleViewEffect_UpdateIdleEffect(void) {
     if (sBattleViewEffect->idleEffectMode == BATTLE_VIEW_IDLE_EFFECT_OFF) {
         return;
     }
-    if (sBattleViewEffect->idleEffectMode != BTLV_IDLE_EFFECT_COMMAND &&
-        sBattleViewEffect->idleEffectMode != BTLV_IDLE_EFFECT_WAIT_MSG && (keys != 0 || touched)) {
+    if (sBattleViewEffect->idleEffectMode != BATTLE_VIEW_IDLE_EFFECT_COMMAND &&
+        sBattleViewEffect->idleEffectMode != BATTLE_VIEW_IDLE_EFFECT_WAIT_MESSAGE && (keys != 0 || touched)) {
         BattleViewEffect_Stop();
-        BtlvEffect_Start(0x252);
+        BattleViewEffect_Start(0x252);
         sBattleViewEffect->idleEffectSequence = IDLE_SEQUENCE_WAIT;
         sBattleViewEffect->idleEffectTimer = 0;
     }
@@ -1396,11 +1415,11 @@ static void BattleViewEffect_UpdateIdleEffect(void) {
         sBattleViewEffect->idleEffectSequence = IDLE_SEQUENCE_PLAY;
         // fallthrough
     case IDLE_SEQUENCE_PLAY:
-        if (BtlvEffect_IsBusy()) {
+        if (BattleViewEffect_IsBusy()) {
             break;
         }
-        if (sBattleViewEffect->idleEffectMode == BTLV_IDLE_EFFECT_WAIT_MSG &&
-            BtlSetup_IsBattleType(sBattleViewEffect->setup.mainModule, BTL_SETUP_FLAG_MSG_IDLE_EFFECTS)) {
+        if (sBattleViewEffect->idleEffectMode == BATTLE_VIEW_IDLE_EFFECT_WAIT_MESSAGE &&
+            BattleSetup_IsBattleType(sBattleViewEffect->setup.mainModule, BATTLE_SETUP_FLAG_MESSAGE_IDLE_EFFECTS)) {
             do {
                 pick = GFL_RandomMTRange(2);
             } while (sBattleViewEffect->idleEffectLast == pick);
@@ -1413,7 +1432,7 @@ static void BattleViewEffect_UpdateIdleEffect(void) {
             sBattleViewEffect->idleEffectLast = pick;
             effect = sIdleEffects[sBattleViewEffect->idleEffectLast];
         }
-        BtlvEffect_Start(effect);
+        BattleViewEffect_Start(effect);
         sBattleViewEffect->executing = TRUE;
         break;
     }
@@ -1436,7 +1455,7 @@ void BattleViewEffectTool_CalculationStep(fx32 start, fx32 end, fx32 *step, fx32
     }
 }
 
-void BtlvEffTool_CalcStepVec(const VecFx32 *start, const VecFx32 *end, VecFx32 *step, fx32 frames) {
+void BattleViewEffectTool_CalculationStepVec(const VecFx32 *start, const VecFx32 *end, VecFx32 *step, fx32 frames) {
     step->x = 0;
     step->y = 0;
     step->z = 0;
@@ -1475,7 +1494,7 @@ void BtlvEffTool_CalcStepVec(const VecFx32 *start, const VecFx32 *end, VecFx32 *
     }
 }
 
-void BtlvEffTool_Step(fx32 *value, fx32 *step, const fx32 *end, BOOL *done) {
+void BattleViewEffectTool_Step(fx32 *value, fx32 *step, const fx32 *end, BOOL *done) {
     *value += *step;
     if (*step < 0) {
         if (*value <= *end) {
@@ -1492,29 +1511,29 @@ void BtlvEffTool_Step(fx32 *value, fx32 *step, const fx32 *end, BOOL *done) {
     }
 }
 
-BOOL BtlvEffTool_Move(BtlvEffToolMove *move, VecFx32 *value) {
+BOOL BattleViewEffectTool_Move(BattleViewEffectToolMove *move, VecFx32 *value) {
     BOOL done = TRUE;
 
     switch (move->type) {
-    case BTLV_EFFTOOL_MOVE_JUMP:
+    case BATTLE_VIEW_EFFTOOL_MOVE_JUMP:
         value->x = move->end.x;
         value->y = move->end.y;
         value->z = move->end.z;
         break;
-    case BTLV_EFFTOOL_MOVE_STEP:
-    case BTLV_EFFTOOL_MOVE_SCROLL:
+    case BATTLE_VIEW_EFFTOOL_MOVE_STEP:
+    case BATTLE_VIEW_EFFTOOL_MOVE_SCROLL:
         if (move->wait == 0) {
             move->wait = move->waitReset;
-            BtlvEffTool_Step(&value->x, &move->step.x, &move->end.x, &done);
-            BtlvEffTool_Step(&value->y, &move->step.y, &move->end.y, &done);
-            BtlvEffTool_Step(&value->z, &move->step.z, &move->end.z, &done);
+            BattleViewEffectTool_Step(&value->x, &move->step.x, &move->end.x, &done);
+            BattleViewEffectTool_Step(&value->y, &move->step.y, &move->end.y, &done);
+            BattleViewEffectTool_Step(&value->z, &move->step.z, &move->end.z, &done);
         } else {
             move->wait--;
             done = FALSE;
         }
         break;
-    case BTLV_EFFTOOL_MOVE_SWING:
-    case BTLV_EFFTOOL_MOVE_SHAKE:
+    case BATTLE_VIEW_EFFTOOL_MOVE_SWING:
+    case BATTLE_VIEW_EFFTOOL_MOVE_SHAKE:
         if (move->wait == 0) {
             move->wait = move->waitReset;
             value->x += move->step.x;
@@ -1523,8 +1542,8 @@ BOOL BtlvEffTool_Move(BtlvEffToolMove *move, VecFx32 *value) {
             if (--move->stepTime == 0) {
                 move->count--;
                 move->stepTime = move->stepTimeReset;
-                if (move->type == BTLV_EFFTOOL_MOVE_SWING ||
-                    (move->type == BTLV_EFFTOOL_MOVE_SHAKE && (move->count & 1))) {
+                if (move->type == BATTLE_VIEW_EFFTOOL_MOVE_SWING ||
+                    (move->type == BATTLE_VIEW_EFFTOOL_MOVE_SHAKE && (move->count & 1))) {
                     move->step.x *= -1;
                     move->step.y *= -1;
                     move->step.z *= -1;
@@ -1545,11 +1564,11 @@ BOOL BtlvEffTool_Move(BtlvEffToolMove *move, VecFx32 *value) {
     return done;
 }
 
-u32 BtlvEffect_PosBit(u32 bit) {
+u32 BattleViewEffect_PositionBit(u32 bit) {
     return 1 << bit;
 }
 
-void BtlvEffect_UpdateTexPaletteFade(BtlvTexPaletteFade *fade) {
+void BattleViewEffect_UpdateTexPaletteFade(BattleViewTexPaletteFade *fade) {
     int i;
     NNSG3dResTex *tex;
     u32 size;
@@ -1559,7 +1578,7 @@ void BtlvEffect_UpdateTexPaletteFade(BtlvTexPaletteFade *fade) {
         if (fade->wait == 0) {
             fade->wait = fade->waitFrames;
             for (i = 0; i < fade->count; i++) {
-                tex = NNS_G3dGetTex(GFL_G3DResGetResData(fade->resources[i]));
+                tex = NNS_G3dGetTex(GFL_G3DResourceGetResourceData(fade->resources[i]));
                 size = tex->plttInfo.sizePltt << 3;
                 addr = NNS_GfdGetPlttKeyAddr(tex->plttInfo.vramKey);
                 BlendColors((u16 *)((u8 *)tex + tex->plttInfo.ofsPlttData), fade->palettes[i], size / sizeof(u16),

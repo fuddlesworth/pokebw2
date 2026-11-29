@@ -38,10 +38,10 @@ enum {
     SEQUENCE_SETUP,
     SEQUENCE_TOUCH,
     SEQUENCE_CURSOR,
-    SEQ_WAIT,
+    SEQUENCE_WAIT,
     SEQUENCE_FADE_OUT,
     SEQUENCE_TEARDOWN,
-    SEQ_END,
+    SEQUENCE_END,
 };
 
 // The buttons, in the order of the cursor
@@ -66,12 +66,12 @@ enum {
     OBJ_RESOURCE_SUB_CHARS,
     OBJ_RESOURCE_SUB_PALETTE,
     OBJ_RESOURCE_SUB_CELL_ANIMS,
-    OBJ_RES_COUNT,
+    OBJ_RESOURCE_COUNT,
 };
 
 #define UNIT_COUNT 2
 #define ACTOR_COUNT 1
-#define MSG_DATA_COUNT 2
+#define MESSAGE_DATA_COUNT 2
 #define BG_FONT_COUNT 4
 #define BUTTON_RECT_COUNT 3
 
@@ -96,7 +96,7 @@ struct ResearchTop {
     ResearchCommon *common;
     HeapID heapId;
     Font *font;
-    MsgData *msgData[MSG_DATA_COUNT];
+    MsgData *msgData[MESSAGE_DATA_COUNT];
     Queue *queue;
     u32 seq;
     u32 sequenceState;
@@ -106,10 +106,10 @@ struct ResearchTop {
     TouchRect buttonRects[BUTTON_RECT_COUNT];
     PaletteAnime *animes[ANIM_COUNT];
     BGFont *bgFonts[BG_FONT_COUNT];
-    u32 objRes[OBJ_RES_COUNT];
+    u32 objResource[OBJ_RESOURCE_COUNT];
     CellActorUnit *units[UNIT_COUNT];
     CellActor *actors[ACTOR_COUNT];
-    BOOL seqDone;
+    BOOL sequenceDone;
     // Whether the icon of a new survey result is shown
     BOOL newIconShown;
     BOOL isEnd;
@@ -219,7 +219,7 @@ static const u8 sTopUnitPriorities[UNIT_COUNT] = { 0, 0 };
 
 static const u16 sTopUnitCounts[UNIT_COUNT] = { 10, 10 };
 
-static const u32 sTopMessageFiles[MSG_DATA_COUNT] = { 0x168, 0x163 };
+static const u32 sTopMessageFiles[MESSAGE_DATA_COUNT] = { 0x168, 0x163 };
 
 static const ResearchRect sTopButtonRects[BUTTON_RECT_COUNT] = {
     { 24, 232, 40, 80 },
@@ -233,7 +233,7 @@ static const ResearchRect sTopButtonRects[BUTTON_RECT_COUNT] = {
 #endif
 };
 
-static const BGSysLCDConfig sTopLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static const BGSystemLCDConfig sTopLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
 // The icon of a new result
 static const ResearchActorSetup sTopActors[ACTOR_COUNT] = {
@@ -337,7 +337,7 @@ void ResearchTop_Main(ResearchTop *wk) {
     case SEQUENCE_CURSOR:
         ResearchTop_SequenceCursor(wk);
         break;
-    case SEQ_WAIT:
+    case SEQUENCE_WAIT:
         ResearchTop_SequenceWait(wk);
         break;
     case SEQUENCE_FADE_OUT:
@@ -346,7 +346,7 @@ void ResearchTop_Main(ResearchTop *wk) {
     case SEQUENCE_TEARDOWN:
         ResearchTop_SequenceTeardown(wk);
         break;
-    case SEQ_END:
+    case SEQUENCE_END:
         return;
     }
 
@@ -354,7 +354,7 @@ void ResearchTop_Main(ResearchTop *wk) {
         ResearchTop_CheckNewResult(wk);
         ResearchTop_UpdatePaletteAnimes(wk);
         ResearchCommon_UpdatePaletteAnim(wk->common);
-        ClActSys_Draw();
+        CellActorSystem_Draw();
     }
     ResearchTop_CountFrame(wk);
     ResearchTop_UpdateSequence(wk);
@@ -418,20 +418,20 @@ static void ResearchTop_SequenceTouch(ResearchTop *wk) {
         ResearchTop_SetTouchMode(wk, TRUE);
         ResearchTop_SetNext(wk, RESEARCH_TOP_NEXT_EXIT);
         ResearchTop_StartReturnAnim(wk);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         ResearchTop_SetWait(wk, DECIDE_WAIT_FRAMES);
         ResearchTop_EndSequence(wk);
-        ResearchTop_PushSequence(wk, SEQ_WAIT);
+        ResearchTop_PushSequence(wk, SEQUENCE_WAIT);
         ResearchTop_PushSequence(wk, SEQUENCE_FADE_OUT);
         ResearchTop_PushSequence(wk, SEQUENCE_TEARDOWN);
     } else if (keys & PAD_BUTTON_B) {
         ResearchTop_SetTouchMode(wk, FALSE);
         ResearchTop_SetNext(wk, RESEARCH_TOP_NEXT_EXIT);
         ResearchTop_StartReturnAnim(wk);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         ResearchTop_SetWait(wk, DECIDE_WAIT_FRAMES);
         ResearchTop_EndSequence(wk);
-        ResearchTop_PushSequence(wk, SEQ_WAIT);
+        ResearchTop_PushSequence(wk, SEQUENCE_WAIT);
         ResearchTop_PushSequence(wk, SEQUENCE_FADE_OUT);
         ResearchTop_PushSequence(wk, SEQUENCE_TEARDOWN);
     } else if ((keys & PAD_KEY_UP) || (keys & PAD_KEY_DOWN) || (keys & PAD_KEY_LEFT) || (keys & PAD_KEY_RIGHT) ||
@@ -448,14 +448,14 @@ static void ResearchTop_SequenceTouch(ResearchTop *wk) {
             ResearchTop_HighlightButton(wk->cursor);
             ResearchTop_StopPaletteAnim(wk, ANIM_CURSOR);
             ResearchTop_StartPaletteAnim(wk, ANIM_DECIDE);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             ResearchTop_SetWait(wk, DECIDE_WAIT_FRAMES);
             ResearchTop_EndSequence(wk);
-            ResearchTop_PushSequence(wk, SEQ_WAIT);
+            ResearchTop_PushSequence(wk, SEQUENCE_WAIT);
             ResearchTop_PushSequence(wk, SEQUENCE_FADE_OUT);
             ResearchTop_PushSequence(wk, SEQUENCE_TEARDOWN);
         } else {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         }
     } else if (button == BUTTON_GRAPH) {
         if (ResearchTop_IsButtonEnabled(wk, BUTTON_GRAPH)) {
@@ -465,14 +465,14 @@ static void ResearchTop_SequenceTouch(ResearchTop *wk) {
             ResearchTop_HighlightButton(wk->cursor);
             ResearchTop_StopPaletteAnim(wk, ANIM_CURSOR);
             ResearchTop_StartPaletteAnim(wk, ANIM_DECIDE);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             ResearchTop_SetWait(wk, DECIDE_WAIT_FRAMES);
             ResearchTop_EndSequence(wk);
-            ResearchTop_PushSequence(wk, SEQ_WAIT);
+            ResearchTop_PushSequence(wk, SEQUENCE_WAIT);
             ResearchTop_PushSequence(wk, SEQUENCE_FADE_OUT);
             ResearchTop_PushSequence(wk, SEQUENCE_TEARDOWN);
         } else {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         }
     }
 }
@@ -486,10 +486,10 @@ static void ResearchTop_SequenceCursor(ResearchTop *wk) {
         ResearchTop_SetTouchMode(wk, TRUE);
         ResearchTop_SetNext(wk, RESEARCH_TOP_NEXT_EXIT);
         ResearchTop_StartReturnAnim(wk);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         ResearchTop_SetWait(wk, DECIDE_WAIT_FRAMES);
         ResearchTop_EndSequence(wk);
-        ResearchTop_PushSequence(wk, SEQ_WAIT);
+        ResearchTop_PushSequence(wk, SEQUENCE_WAIT);
         ResearchTop_PushSequence(wk, SEQUENCE_FADE_OUT);
         ResearchTop_PushSequence(wk, SEQUENCE_TEARDOWN);
         return;
@@ -506,10 +506,10 @@ static void ResearchTop_SequenceCursor(ResearchTop *wk) {
         ResearchTop_SetTouchMode(wk, FALSE);
         ResearchTop_StopPaletteAnim(wk, ANIM_CURSOR);
         ResearchTop_StartPaletteAnim(wk, ANIM_DECIDE);
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         ResearchTop_SetWait(wk, DECIDE_WAIT_FRAMES);
         ResearchTop_EndSequence(wk);
-        ResearchTop_PushSequence(wk, SEQ_WAIT);
+        ResearchTop_PushSequence(wk, SEQUENCE_WAIT);
         ResearchTop_PushSequence(wk, SEQUENCE_FADE_OUT);
         ResearchTop_PushSequence(wk, SEQUENCE_TEARDOWN);
         switch (wk->cursor) {
@@ -529,15 +529,15 @@ static void ResearchTop_SequenceCursor(ResearchTop *wk) {
             ResearchTop_MoveCursorTo(wk, BUTTON_LIST);
             ResearchTop_StopPaletteAnim(wk, ANIM_CURSOR);
             ResearchTop_StartPaletteAnim(wk, ANIM_DECIDE);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             ResearchTop_SetNext(wk, RESEARCH_TOP_NEXT_LIST);
             ResearchTop_SetWait(wk, DECIDE_WAIT_FRAMES);
             ResearchTop_EndSequence(wk);
-            ResearchTop_PushSequence(wk, SEQ_WAIT);
+            ResearchTop_PushSequence(wk, SEQUENCE_WAIT);
             ResearchTop_PushSequence(wk, SEQUENCE_FADE_OUT);
             ResearchTop_PushSequence(wk, SEQUENCE_TEARDOWN);
         } else {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         }
     } else if (button == BUTTON_GRAPH) {
         if (ResearchTop_IsButtonEnabled(wk, BUTTON_GRAPH)) {
@@ -545,23 +545,23 @@ static void ResearchTop_SequenceCursor(ResearchTop *wk) {
             ResearchTop_MoveCursorTo(wk, BUTTON_GRAPH);
             ResearchTop_StopPaletteAnim(wk, ANIM_CURSOR);
             ResearchTop_StartPaletteAnim(wk, ANIM_DECIDE);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             ResearchTop_SetNext(wk, RESEARCH_TOP_NEXT_GRAPH);
             ResearchTop_SetWait(wk, DECIDE_WAIT_FRAMES);
             ResearchTop_EndSequence(wk);
-            ResearchTop_PushSequence(wk, SEQ_WAIT);
+            ResearchTop_PushSequence(wk, SEQUENCE_WAIT);
             ResearchTop_PushSequence(wk, SEQUENCE_FADE_OUT);
             ResearchTop_PushSequence(wk, SEQUENCE_TEARDOWN);
         } else {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         }
     } else if (keys & PAD_BUTTON_B) {
         ResearchTop_StartReturnAnim(wk);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         ResearchTop_SetNext(wk, RESEARCH_TOP_NEXT_EXIT);
         ResearchTop_SetWait(wk, DECIDE_WAIT_FRAMES);
         ResearchTop_EndSequence(wk);
-        ResearchTop_PushSequence(wk, SEQ_WAIT);
+        ResearchTop_PushSequence(wk, SEQUENCE_WAIT);
         ResearchTop_PushSequence(wk, SEQUENCE_FADE_OUT);
         ResearchTop_PushSequence(wk, SEQUENCE_TEARDOWN);
     }
@@ -611,7 +611,7 @@ static void ResearchTop_SequenceTeardown(ResearchTop *wk) {
     ResearchTop_FreeMessageData(wk);
     ResearchTop_DeleteFont(wk);
     wk->isEnd = TRUE;
-    ResearchTop_PushSequence(wk, SEQ_END);
+    ResearchTop_PushSequence(wk, SEQUENCE_END);
     ResearchTop_EndSequence(wk);
 }
 
@@ -620,11 +620,11 @@ static void ResearchTop_PushSequence(ResearchTop *wk, u32 seq) {
 }
 
 static void ResearchTop_EndSequence(ResearchTop *wk) {
-    wk->seqDone = TRUE;
+    wk->sequenceDone = TRUE;
 }
 
 static void ResearchTop_UpdateSequence(ResearchTop *wk) {
-    if (wk->seqDone && !Queue_IsEmpty(wk->queue)) {
+    if (wk->sequenceDone && !Queue_IsEmpty(wk->queue)) {
         ResearchTop_SetSequence(wk, Queue_Pop(wk->queue));
     }
 }
@@ -633,7 +633,7 @@ static void ResearchTop_SetSequence(ResearchTop *wk, u32 seq) {
     wk->seq = seq;
     wk->sequenceState = 0;
     wk->seqFrames = 0;
-    wk->seqDone = FALSE;
+    wk->sequenceDone = FALSE;
 }
 
 static u32 ResearchTop_GetSequenceState(ResearchTop *wk) {
@@ -647,10 +647,10 @@ static void ResearchTop_NextSequenceState(ResearchTop *wk) {
 // The sequence the screen starts with: the cursor's, when the screen was entered from another screen without touch
 static u32 ResearchTop_GetStartSequence(ResearchTop *wk) {
     ResearchCommon *common = wk->common;
-    u32 prevSeq = ResearchCommon_GetPreviousSequence(common);
+    u32 previousSequence = ResearchCommon_GetPreviousSequence(common);
     BOOL touch = ResearchCommon_GetTouchMode(common);
 
-    if (prevSeq != RESEARCH_SEQUENCE_INIT && !touch) {
+    if (previousSequence != RESEARCH_SEQUENCE_INIT && !touch) {
         return SEQUENCE_CURSOR;
     }
     return SEQUENCE_TOUCH;
@@ -665,7 +665,7 @@ static void ResearchTop_SetNext(ResearchTop *wk, u32 next) {
 }
 
 static void ResearchTop_CheckNewResult(ResearchTop *wk) {
-    if (!wk->newIconShown && GameBeaconSys_PopSurveyUpdated() == TRUE) {
+    if (!wk->newIconShown && GameBeaconSystem_PopSurveyUpdated() == TRUE) {
         wk->newIconShown = TRUE;
         ResearchTop_ShowNewIcon(wk);
     }
@@ -675,7 +675,7 @@ static void ResearchTop_CursorUp(ResearchTop *wk) {
     ResearchTop_UnhighlightButton(wk->cursor);
     ResearchTop_MoveCursor(wk, -1);
     ResearchTop_HighlightButton(wk->cursor);
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
     ResearchTop_StartPaletteAnim(wk, ANIME_MOVE);
 }
 
@@ -683,7 +683,7 @@ static void ResearchTop_CursorDown(ResearchTop *wk) {
     ResearchTop_UnhighlightButton(wk->cursor);
     ResearchTop_MoveCursor(wk, 1);
     ResearchTop_HighlightButton(wk->cursor);
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
     ResearchTop_StartPaletteAnim(wk, ANIME_MOVE);
 }
 
@@ -691,7 +691,7 @@ static void ResearchTop_MoveCursorTo(ResearchTop *wk, int pos) {
     ResearchTop_UnhighlightButton(wk->cursor);
     ResearchTop_SetCursor(wk, pos);
     ResearchTop_HighlightButton(wk->cursor);
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
     ResearchTop_StartPaletteAnim(wk, ANIME_MOVE);
 }
 
@@ -718,8 +718,8 @@ static void ResearchTop_HighlightButton(int button) {
     default:
         return;
     }
-    GFL_BGSysSetScrPaletteNo(bg, x, y, width, height, palette);
-    GFL_BGSysLoadScr(bg);
+    GFL_BGSystemSetScriptPaletteNumber(bg, x, y, width, height, palette);
+    GFL_BGSystemLoadScript(bg);
 }
 
 static void ResearchTop_UnhighlightButton(int button) {
@@ -745,8 +745,8 @@ static void ResearchTop_UnhighlightButton(int button) {
     default:
         return;
     }
-    GFL_BGSysSetScrPaletteNo(bg, x, y, width, height, palette);
-    GFL_BGSysLoadScr(bg);
+    GFL_BGSystemSetScriptPaletteNumber(bg, x, y, width, height, palette);
+    GFL_BGSystemLoadScript(bg);
 }
 
 static void ResearchTop_DisableListButton(ResearchTop *wk) {
@@ -762,10 +762,10 @@ static void ResearchTop_StartReturnAnim(ResearchTop *wk) {
 static void ResearchTop_ShowNewIcon(ResearchTop *wk) {
     CellActor *actor = ResearchTop_GetActor(wk, 0);
 
-    ClActor_SetVisible(actor, TRUE);
-    ClActor_SetAutoAnim(actor, TRUE);
-    ClActor_SetAutoAnimSpeed(actor, FX32_ONE);
-    ClActor_SetAnimTime(actor, 0);
+    CellActor_SetVisible(actor, TRUE);
+    CellActor_SetAutoAnim(actor, TRUE);
+    CellActor_SetAutoAnimSpeed(actor, FX32_ONE);
+    CellActor_SetAnimTime(actor, 0);
 }
 
 static void ResearchTop_FadeIn(void) {
@@ -816,7 +816,7 @@ static BOOL ResearchTop_IsButtonEnabled(ResearchTop *wk, int button) {
 }
 
 static u32 ResearchTop_GetObjResource(ResearchTop *wk, u32 index) {
-    return wk->objRes[index];
+    return wk->objResource[index];
 }
 
 static CellActorUnit *ResearchTop_GetUnit(ResearchTop *wk, u32 index) {
@@ -902,7 +902,7 @@ static void ResearchTop_Free(ResearchTop *wk) {
 }
 
 static void ResearchTop_InitWork(ResearchTop *wk) {
-    wk->seqDone = FALSE;
+    wk->sequenceDone = FALSE;
     wk->newIconShown = FALSE;
     wk->isEnd = FALSE;
     wk->seq = SEQUENCE_SETUP;
@@ -924,12 +924,12 @@ static void ResearchTop_InitWork(ResearchTop *wk) {
 // Puts the cursor on the button of the screen it came back from, when that wasn't by touch
 static void ResearchTop_InitCursor(ResearchTop *wk) {
     ResearchCommon *common = wk->common;
-    u32 prevSeq = ResearchCommon_GetPreviousSequence(common);
+    u32 previousSequence = ResearchCommon_GetPreviousSequence(common);
     BOOL touch = ResearchCommon_GetTouchMode(common);
     int pos;
 
-    if (prevSeq != RESEARCH_SEQUENCE_INIT && !touch) {
-        switch (prevSeq) {
+    if (previousSequence != RESEARCH_SEQUENCE_INIT && !touch) {
+        switch (previousSequence) {
         default:
         case RESEARCH_SEQUENCE_LIST:
             pos = BUTTON_LIST;
@@ -964,7 +964,7 @@ static void ResearchTop_DeleteFont(ResearchTop *wk) {
 static void ResearchTop_ClearMessageData(ResearchTop *wk) {
     int i;
 
-    for (i = 0; i < MSG_DATA_COUNT; i++) {
+    for (i = 0; i < MESSAGE_DATA_COUNT; i++) {
         wk->msgData[i] = NULL;
     }
 }
@@ -972,16 +972,16 @@ static void ResearchTop_ClearMessageData(ResearchTop *wk) {
 static void ResearchTop_LoadMessageData(ResearchTop *wk) {
     int i;
 
-    for (i = 0; i < MSG_DATA_COUNT; i++) {
-        wk->msgData[i] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sTopMessageFiles[i], wk->heapId);
+    for (i = 0; i < MESSAGE_DATA_COUNT; i++) {
+        wk->msgData[i] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sTopMessageFiles[i], wk->heapId);
     }
 }
 
 static void ResearchTop_FreeMessageData(ResearchTop *wk) {
     int i;
 
-    for (i = 0; i < MSG_DATA_COUNT; i++) {
-        GFL_MsgDataFree(wk->msgData[i]);
+    for (i = 0; i < MESSAGE_DATA_COUNT; i++) {
+        GFL_MessageDataFree(wk->msgData[i]);
     }
 }
 
@@ -1009,39 +1009,39 @@ static void ResearchTop_DeleteQueue(ResearchTop *wk) {
 }
 
 static void ResearchTop_InitBG(ResearchTop *wk) {
-    GFL_BGSysSetLCDConfig(&sTopLCDConfig);
-    GFL_BGSysCreateBG(BG_SUB_TITLE, &sTopBGSubTitle, BGMODE_TEXT);
-    GFL_BGSysCreateBG(BG_SUB_TEXT, &sTopBGSubText, BGMODE_TEXT);
-    GFL_BGSysCreateBG(BG_MAIN_BUTTONS, &sTopBGMainButtons, BGMODE_TEXT);
-    GFL_BGSysCreateBG(BG_MAIN_TEXT, &sTopBGMainText, BGMODE_TEXT);
-    GFL_BGSysSetBGEnabled(RESEARCH_BG_SUB_BACK, TRUE);
-    GFL_BGSysSetBGEnabled(RESEARCH_BG_SUB_PATTERN, TRUE);
-    GFL_BGSysSetBGEnabled(BG_SUB_TITLE, TRUE);
-    GFL_BGSysSetBGEnabled(BG_SUB_TEXT, TRUE);
-    GFL_BGSysSetBGEnabled(RESEARCH_BG_MAIN_FRAME, TRUE);
-    GFL_BGSysSetBGEnabled(BG_MAIN_BUTTONS, TRUE);
-    GFL_BGSysSetBGEnabled(BG_MAIN_TEXT, TRUE);
+    GFL_BGSystemSetLCDConfig(&sTopLCDConfig);
+    GFL_BGSystemCreateBG(BG_SUB_TITLE, &sTopBGSubTitle, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(BG_SUB_TEXT, &sTopBGSubText, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(BG_MAIN_BUTTONS, &sTopBGMainButtons, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(BG_MAIN_TEXT, &sTopBGMainText, BGMODE_TEXT);
+    GFL_BGSystemSetBGEnabled(RESEARCH_BG_SUB_BACK, TRUE);
+    GFL_BGSystemSetBGEnabled(RESEARCH_BG_SUB_PATTERN, TRUE);
+    GFL_BGSystemSetBGEnabled(BG_SUB_TITLE, TRUE);
+    GFL_BGSystemSetBGEnabled(BG_SUB_TEXT, TRUE);
+    GFL_BGSystemSetBGEnabled(RESEARCH_BG_MAIN_FRAME, TRUE);
+    GFL_BGSystemSetBGEnabled(BG_MAIN_BUTTONS, TRUE);
+    GFL_BGSystemSetBGEnabled(BG_MAIN_TEXT, TRUE);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, 7, 15);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2, GX_PLANEMASK_BG1, 16, 5);
-    BmpWin_InitAllocator(wk->heapId);
+    BmpWindow_InitAllocator(wk->heapId);
 }
 
 static void ResearchTop_ExitBG(ResearchTop *wk) {
-    BmpWin_FreeAllocator();
-    GFL_BGSysReleaseBG(BG_MAIN_TEXT);
-    GFL_BGSysReleaseBG(BG_MAIN_BUTTONS);
-    GFL_BGSysReleaseBG(BG_SUB_TEXT);
-    GFL_BGSysReleaseBG(BG_SUB_TITLE);
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemReleaseBG(BG_MAIN_TEXT);
+    GFL_BGSystemReleaseBG(BG_MAIN_BUTTONS);
+    GFL_BGSystemReleaseBG(BG_SUB_TEXT);
+    GFL_BGSystemReleaseBG(BG_SUB_TITLE);
 }
 
 static void ResearchTop_LoadSubBG(ResearchTop *wk) {
-    ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_RESEARCH_RADAR, wk->heapId);
+    ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_RESEARCH_RADAR, wk->heapId);
     void *file = GFL_ArcToolReadHeapNew(handle, 13, wk->heapId);
     NNSG2dScreenData *screen;
 
     NNS_G2dGetUnpackedScreenData(file, &screen);
-    GFL_BGSysLoadScrAreaAll(BG_SUB_TITLE, screen->rawData, 0, 0, 32, 24);
-    GFL_BGSysLoadScr(BG_SUB_TITLE);
+    GFL_BGSystemLoadScriptAreaAll(BG_SUB_TITLE, screen->rawData, 0, 0, 32, 24);
+    GFL_BGSystemLoadScript(BG_SUB_TITLE);
     GFL_HeapFree(file);
     GFL_ArcToolFree(handle);
 }
@@ -1050,22 +1050,22 @@ static void ResearchTop_UnloadSubBG(ResearchTop *wk) {
 }
 
 static void ResearchTop_InitSubText(ResearchTop *wk) {
-    GFL_BGSysFillChar(BG_SUB_TEXT, 0, 1, 0);
-    GFL_BGSysClearScr(BG_SUB_TEXT);
+    GFL_BGSystemFillChar(BG_SUB_TEXT, 0, 1, 0);
+    GFL_BGSystemClearScript(BG_SUB_TEXT);
 }
 
 static void ResearchTop_ExitSubText(ResearchTop *wk) {
-    GFL_BGSysFreeFilledChar(BG_SUB_TEXT, 1, 0);
+    GFL_BGSystemFreeFilledChar(BG_SUB_TEXT, 1, 0);
 }
 
 static void ResearchTop_LoadMainBG(ResearchTop *wk) {
-    ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_RESEARCH_RADAR, wk->heapId);
+    ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_RESEARCH_RADAR, wk->heapId);
     void *file = GFL_ArcToolReadHeapNew(handle, 4, wk->heapId);
     NNSG2dScreenData *screen;
 
     NNS_G2dGetUnpackedScreenData(file, &screen);
-    GFL_BGSysLoadScrAreaAll(BG_MAIN_BUTTONS, screen->rawData, 0, 0, 32, 24);
-    GFL_BGSysLoadScr(BG_MAIN_BUTTONS);
+    GFL_BGSystemLoadScriptAreaAll(BG_MAIN_BUTTONS, screen->rawData, 0, 0, 32, 24);
+    GFL_BGSystemLoadScript(BG_MAIN_BUTTONS);
     GFL_HeapFree(file);
     GFL_ArcToolFree(handle);
 }
@@ -1074,12 +1074,12 @@ static void ResearchTop_UnloadMainBG(ResearchTop *wk) {
 }
 
 static void ResearchTop_InitMainText(ResearchTop *wk) {
-    GFL_BGSysFillChar(BG_MAIN_TEXT, 0, 1, 0);
-    GFL_BGSysClearScr(BG_MAIN_TEXT);
+    GFL_BGSystemFillChar(BG_MAIN_TEXT, 0, 1, 0);
+    GFL_BGSystemClearScript(BG_MAIN_TEXT);
 }
 
 static void ResearchTop_ExitMainText(ResearchTop *wk) {
-    GFL_BGSysFreeFilledChar(BG_MAIN_TEXT, 1, 0);
+    GFL_BGSystemFreeFilledChar(BG_MAIN_TEXT, 1, 0);
 }
 
 static void ResearchTop_ClearBGFonts(ResearchTop *wk) {
@@ -1125,47 +1125,47 @@ static void ResearchTop_DeleteBGFonts(ResearchTop *wk) {
 static void ResearchTop_ClearObjResource(ResearchTop *wk) {
     int i;
 
-    for (i = 0; i < OBJ_RES_COUNT; i++) {
-        wk->objRes[i] = 0;
+    for (i = 0; i < OBJ_RESOURCE_COUNT; i++) {
+        wk->objResource[i] = 0;
     }
 }
 
 static void ResearchTop_LoadSubObjResource(ResearchTop *wk) {
     HeapID heapId = wk->heapId;
-    ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_RESEARCH_RADAR, heapId);
-    u32 chars = ClActSys_LoadChars(handle, 15, FALSE, CLACT_VRAM_SUB, heapId);
-    u32 palette = ClActSys_LoadPltt(handle, 16, CLACT_VRAM_SUB, 0, heapId);
-    u32 cellAnims = ClActSys_LoadCellAnims(handle, 14, 17, heapId);
+    ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_RESEARCH_RADAR, heapId);
+    u32 chars = CellActorSystem_LoadChars(handle, 15, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
+    u32 palette = CellActorSystem_LoadPltt(handle, 16, CELL_ACTOR_VRAM_SUB, 0, heapId);
+    u32 cellAnims = CellActorSystem_LoadCellAnims(handle, 14, 17, heapId);
 
-    wk->objRes[OBJ_RESOURCE_SUB_CHARS] = chars;
-    wk->objRes[OBJ_RESOURCE_SUB_PALETTE] = palette;
-    wk->objRes[OBJ_RESOURCE_SUB_CELL_ANIMS] = cellAnims;
+    wk->objResource[OBJ_RESOURCE_SUB_CHARS] = chars;
+    wk->objResource[OBJ_RESOURCE_SUB_PALETTE] = palette;
+    wk->objResource[OBJ_RESOURCE_SUB_CELL_ANIMS] = cellAnims;
     GFL_ArcToolFree(handle);
 }
 
 static void ResearchTop_FreeSubObjResource(ResearchTop *wk) {
-    ClActSys_FreeChars(wk->objRes[OBJ_RESOURCE_SUB_CHARS]);
-    ClActSys_FreePltt(wk->objRes[OBJ_RESOURCE_SUB_PALETTE]);
-    ClActSys_FreeCellAnims(wk->objRes[OBJ_RESOURCE_SUB_CELL_ANIMS]);
+    CellActorSystem_FreeChars(wk->objResource[OBJ_RESOURCE_SUB_CHARS]);
+    CellActorSystem_FreePltt(wk->objResource[OBJ_RESOURCE_SUB_PALETTE]);
+    CellActorSystem_FreeCellAnims(wk->objResource[OBJ_RESOURCE_SUB_CELL_ANIMS]);
 }
 
 static void ResearchTop_LoadMainObjResource(ResearchTop *wk) {
     HeapID heapId = wk->heapId;
-    ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_RESEARCH_RADAR, heapId);
-    u32 chars = ClActSys_LoadChars(handle, 15, FALSE, CLACT_VRAM_MAIN, heapId);
-    u32 palette = ClActSys_LoadPlttRange(handle, 16, CLACT_VRAM_MAIN, 0xc0, 0, 4, heapId);
-    u32 cellAnims = ClActSys_LoadCellAnims(handle, 14, 17, heapId);
+    ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_RESEARCH_RADAR, heapId);
+    u32 chars = CellActorSystem_LoadChars(handle, 15, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+    u32 palette = CellActorSystem_LoadPlttRange(handle, 16, CELL_ACTOR_VRAM_MAIN, 0xc0, 0, 4, heapId);
+    u32 cellAnims = CellActorSystem_LoadCellAnims(handle, 14, 17, heapId);
 
-    wk->objRes[OBJ_RESOURCE_MAIN_CHARS] = chars;
-    wk->objRes[OBJ_RESOURCE_MAIN_PALETTE] = palette;
-    wk->objRes[OBJ_RESOURCE_MAIN_CELL_ANIMS] = cellAnims;
+    wk->objResource[OBJ_RESOURCE_MAIN_CHARS] = chars;
+    wk->objResource[OBJ_RESOURCE_MAIN_PALETTE] = palette;
+    wk->objResource[OBJ_RESOURCE_MAIN_CELL_ANIMS] = cellAnims;
     GFL_ArcToolFree(handle);
 }
 
 static void ResearchTop_FreeMainObjResource(ResearchTop *wk) {
-    ClActSys_FreeChars(wk->objRes[OBJ_RESOURCE_MAIN_CHARS]);
-    ClActSys_FreePltt(wk->objRes[OBJ_RESOURCE_MAIN_PALETTE]);
-    ClActSys_FreeCellAnims(wk->objRes[OBJ_RESOURCE_MAIN_CELL_ANIMS]);
+    CellActorSystem_FreeChars(wk->objResource[OBJ_RESOURCE_MAIN_CHARS]);
+    CellActorSystem_FreePltt(wk->objResource[OBJ_RESOURCE_MAIN_PALETTE]);
+    CellActorSystem_FreeCellAnims(wk->objResource[OBJ_RESOURCE_MAIN_CELL_ANIMS]);
 }
 
 static void ResearchTop_ClearUnits(ResearchTop *wk) {
@@ -1180,7 +1180,7 @@ static void ResearchTop_CreateUnits(ResearchTop *wk) {
     int i;
 
     for (i = 0; i < UNIT_COUNT; i++) {
-        wk->units[i] = ClActUnit_Create(sTopUnitCounts[i], sTopUnitPriorities[i], wk->heapId);
+        wk->units[i] = CellActorUnit_Create(sTopUnitCounts[i], sTopUnitPriorities[i], wk->heapId);
     }
 }
 
@@ -1188,7 +1188,7 @@ static void ResearchTop_DeleteUnits(ResearchTop *wk) {
     int i;
 
     for (i = 0; i < UNIT_COUNT; i++) {
-        ClActUnit_Delete(wk->units[i]);
+        CellActorUnit_Delete(wk->units[i]);
     }
 }
 
@@ -1201,7 +1201,7 @@ static void ResearchTop_CreateActors(ResearchTop *wk) {
 
     for (i = 0; i < ACTOR_COUNT; i++) {
         const ResearchActorSetup *entry = &sTopActors[i];
-        ClActorSetup setup;
+        CellActorSetup setup;
         CellActorUnit *unit;
         u32 chars;
         u32 palette;
@@ -1216,13 +1216,13 @@ static void ResearchTop_CreateActors(ResearchTop *wk) {
         chars = ResearchTop_GetObjResource(wk, entry->chars);
         palette = ResearchTop_GetObjResource(wk, entry->palette);
         cellAnims = ResearchTop_GetObjResource(wk, entry->cellAnims);
-        wk->actors[i] = ClActor_Create(unit, chars, palette, cellAnims, &setup, entry->surface, wk->heapId);
-        ClActor_SetVisible(wk->actors[i], FALSE);
+        wk->actors[i] = CellActor_Create(unit, chars, palette, cellAnims, &setup, entry->surface, wk->heapId);
+        CellActor_SetVisible(wk->actors[i], FALSE);
     }
 }
 
 static void ResearchTop_DeleteActors(ResearchTop *wk) {
-    ClActor_Delete(wk->actors[0]);
+    CellActor_Delete(wk->actors[0]);
 }
 
 static void ResearchTop_ClearPaletteAnimes(ResearchTop *wk) {
@@ -1267,7 +1267,7 @@ static void ResearchTop_RestorePalettes(ResearchTop *wk) {
 }
 
 static void ResearchTop_VBlank(void *data) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static void ResearchTop_SetVBlank(ResearchTop *wk) {

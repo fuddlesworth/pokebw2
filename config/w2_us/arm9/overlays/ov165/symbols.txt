@@ -308,7 +308,7 @@ sDecryptStubCheck kind:data(word) addr:0x021a4d0c
 sDecryptDispatch kind:data(word) addr:0x021a4d10
 sDecryptDetect kind:data(word) addr:0x021a4d14
 sDecryptCipher kind:data(word) addr:0x021a4d18
-POKELIST_PROC_FUNCTIONS kind:data(any) addr:0x021a4d20 ambiguous
+PARTY_LIST_PROC_FUNCTIONS kind:data(any) addr:0x021a4d20 ambiguous
 data_ov165_021a4cec kind:data(any) addr:0x021a4d2c
 data_ov165_021a4cfc kind:data(any) addr:0x021a4d3c
 data_ov165_021a4d0c kind:data(any) addr:0x021a4d4c

@@ -13,9 +13,9 @@
 // back, and the places of its props, which the sprite's marker cells give as it is drawn
 
 static void MusicalPokemonDraw_CellCallback(u32 kind, MusicalMultiCellSpriteCellInfo *info, void *work);
-static void MusicalPokemonDraw_GetLoadInfo(MusicalPoke *musicalPokemon, MCSSLoadInfo *info, BOOL back);
+static void MusicalPokemonDraw_GetLoadInfo(MusicalPoke *musicalPokemon, MultiCellSpriteLoadInfo *info, BOOL back);
 
-MusPokeDrawSys *MusPokeDraw_InitSystem(HeapID heapId) {
+MusPokeDrawSys *MusicalPokemonDraw_InitSystem(HeapID heapId) {
     int i;
     MusPokeDrawSys *sys = GFL_HeapAllocate(heapId, sizeof(MusPokeDrawSys), FALSE, "mus_poke_draw.c", 77);
 
@@ -28,32 +28,32 @@ MusPokeDrawSys *MusPokeDraw_InitSystem(HeapID heapId) {
     return sys;
 }
 
-void MusPokeDraw_TermSystem(MusPokeDrawSys *sys) {
+void MusicalPokemonDraw_TermSystem(MusPokeDrawSys *sys) {
     int i;
 
     for (i = 0; i < 8; i++) {
         if (sys->pokes[i].active == TRUE) {
-            MusPokeDraw_DelPoke(sys, &sys->pokes[i]);
+            MusicalPokemonDraw_DelPokemon(sys, &sys->pokes[i]);
         }
     }
     MusicalMultiCellSprite_TermSystem(sys->mcssSys);
     GFL_HeapFree(sys);
 }
 
-void MusPokeDraw_UpdateSystem(MusPokeDrawSys *sys) {
+void MusicalPokemonDraw_UpdateSystem(MusPokeDrawSys *sys) {
     MusicalMultiCellSprite_UpdateSystem(sys->mcssSys);
 }
 
-void MusPokeDraw_DrawSystem(MusPokeDrawSys *sys) {
+void MusicalPokemonDraw_DrawSystem(MusPokeDrawSys *sys) {
     MusicalMultiCellSprite_DrawSystem(sys->mcssSys, MusicalPokemonDraw_CellCallback);
 }
 
-MusPokeDraw *MusPokeDraw_AddPoke(MusPokeDrawSys *sys, MusicalPoke *musicalPokemon, BOOL withBack) {
+MusicalPokemonDraw *MusicalPokemonDraw_AddPokemon(MusPokeDrawSys *sys, MusicalPoke *musicalPokemon, BOOL withBack) {
     int i;
     int j;
-    MusPokeDraw *poke;
+    MusicalPokemonDraw *poke;
     VecFx32 scale;
-    MCSSLoadInfo info;
+    MultiCellSpriteLoadInfo info;
 
     for (i = 0; i < 8; i++) {
         if (sys->pokes[i].active == FALSE) {
@@ -72,7 +72,7 @@ MusPokeDraw *MusPokeDraw_AddPoke(MusPokeDrawSys *sys, MusicalPoke *musicalPokemo
         sys->pokes[i].back = NULL;
     }
     sys->pokes[i].isFront = TRUE;
-    sys->pokes[i].mcss = sys->pokes[i].front;
+    sys->pokes[i].multiCellSprite = sys->pokes[i].front;
     scale.x = FX32_CONST(16);
     scale.y = FX32_CONST(16);
     scale.z = FX32_ONE;
@@ -88,11 +88,11 @@ MusPokeDraw *MusPokeDraw_AddPoke(MusPokeDrawSys *sys, MusicalPoke *musicalPokemo
     sys->pokes[i].markPosition5.y = 0;
     sys->pokes[i].markPosition5.z = 0;
     MusicalPokemonDraw_SetScale(&sys->pokes[i], &scale);
-    MusicalMultiCellSprite_StopAnim(sys->pokes[i].mcss);
+    MusicalMultiCellSprite_StopAnim(sys->pokes[i].multiCellSprite);
     return &sys->pokes[i];
 }
 
-void MusPokeDraw_DelPoke(MusPokeDrawSys *sys, MusPokeDraw *poke) {
+void MusicalPokemonDraw_DelPokemon(MusPokeDrawSys *sys, MusicalPokemonDraw *poke) {
     if (poke->back != NULL) {
         MusicalMultiCellSprite_Del(sys->mcssSys, poke->back);
     }
@@ -100,101 +100,101 @@ void MusPokeDraw_DelPoke(MusPokeDrawSys *sys, MusPokeDraw *poke) {
     poke->active = FALSE;
 }
 
-void MusPokeDraw_SetPosition(MusPokeDraw *poke, VecFx32 *pos) {
-    MusicalMultiCellSprite_SetPosition(poke->mcss, pos);
+void MusicalPokemonDraw_SetPosition(MusicalPokemonDraw *poke, VecFx32 *pos) {
+    MusicalMultiCellSprite_SetPosition(poke->multiCellSprite, pos);
 }
 
-void MusicalPokemonDraw_SetScale(MusPokeDraw *poke, VecFx32 *scale) {
-    MusicalMultiCellSprite_SetScale(poke->mcss, scale);
+void MusicalPokemonDraw_SetScale(MusicalPokemonDraw *poke, VecFx32 *scale) {
+    MusicalMultiCellSprite_SetScale(poke->multiCellSprite, scale);
 }
 
-void MusicalPokemonDraw_SetRotation(MusPokeDraw *poke, u16 rotation) {
-    MusicalMultiCellSprite_SetRotation(poke->mcss, rotation);
+void MusicalPokemonDraw_SetRotation(MusicalPokemonDraw *poke, u16 rotation) {
+    MusicalMultiCellSprite_SetRotation(poke->multiCellSprite, rotation);
 }
 
-void MusicalPokemonDraw_SetVisible(MusPokeDraw *poke, BOOL visible) {
+void MusicalPokemonDraw_SetVisible(MusicalPokemonDraw *poke, BOOL visible) {
     if (visible == TRUE) {
-        MusicalMultiCellSprite_Show(poke->mcss);
+        MusicalMultiCellSprite_Show(poke->multiCellSprite);
     } else {
-        MusicalMultiCellSprite_Hide(poke->mcss);
+        MusicalMultiCellSprite_Hide(poke->multiCellSprite);
     }
 }
 
-BOOL MusicalPokemonDraw_IsVisible(MusPokeDraw *poke) {
-    if (MusicalMultiCellSprite_IsHidden(poke->mcss) == TRUE) {
+BOOL MusicalPokemonDraw_IsVisible(MusicalPokemonDraw *poke) {
+    if (MusicalMultiCellSprite_IsHidden(poke->multiCellSprite) == TRUE) {
         return FALSE;
     }
     return TRUE;
 }
 
-void MusicalPokemonDraw_StartAnim(MusPokeDraw *poke) {
+void MusicalPokemonDraw_StartAnim(MusicalPokemonDraw *poke) {
     MusicalMultiCellSprite_StartAnim(poke->front);
     if (poke->back != NULL) {
         MusicalMultiCellSprite_StartAnim(poke->back);
     }
 }
 
-void MusicalPokemonDraw_StopAnim(MusPokeDraw *poke) {
+void MusicalPokemonDraw_StopAnim(MusicalPokemonDraw *poke) {
     MusicalMultiCellSprite_StopAnim(poke->front);
     if (poke->back != NULL) {
         MusicalMultiCellSprite_StopAnim(poke->back);
     }
 }
 
-void MusicalPokemonDraw_ChangeAnim(MusPokeDraw *poke, u16 anime) {
-    MusicalMultiCellSprite_ChangeAnim(poke->mcss, anime);
+void MusicalPokemonDraw_ChangeAnim(MusicalPokemonDraw *poke, u16 anime) {
+    MusicalMultiCellSprite_ChangeAnim(poke->multiCellSprite, anime);
 }
 
-void MusicalPokemonDraw_TurnAround(MusPokeDraw *poke) {
+void MusicalPokemonDraw_TurnAround(MusicalPokemonDraw *poke) {
     if (poke->isFront == TRUE) {
         MusicalMultiCellSprite_CopyState(poke->front, poke->back);
-        poke->mcss = poke->back;
+        poke->multiCellSprite = poke->back;
         poke->isFront = FALSE;
         MusicalMultiCellSprite_Hide(poke->front);
     } else {
         MusicalMultiCellSprite_CopyState(poke->back, poke->front);
-        poke->mcss = poke->front;
+        poke->multiCellSprite = poke->front;
         poke->isFront = TRUE;
         MusicalMultiCellSprite_Hide(poke->back);
     }
 }
 
-void MusicalPokemonDraw_SetFront(MusPokeDraw *poke, BOOL front) {
+void MusicalPokemonDraw_SetFront(MusicalPokemonDraw *poke, BOOL front) {
     if (front != poke->isFront) {
         MusicalPokemonDraw_TurnAround(poke);
     }
 }
 
-void MusicalPokemonDraw_SetFlip(MusPokeDraw *poke, BOOL flip) {
+void MusicalPokemonDraw_SetFlip(MusicalPokemonDraw *poke, BOOL flip) {
     if (flip == TRUE) {
-        MusicalMultiCellSprite_SetFlip(poke->mcss);
+        MusicalMultiCellSprite_SetFlip(poke->multiCellSprite);
     } else {
-        MusicalMultiCellSprite_ResetFlip(poke->mcss);
+        MusicalMultiCellSprite_ResetFlip(poke->multiCellSprite);
     }
 }
 
-void MusPokeDraw_SetTexBase(MusPokeDrawSys *sys, u32 base) {
+void MusicalPokemonDraw_SetTexBase(MusPokeDrawSys *sys, u32 base) {
     MusicalMultiCellSprite_SetTexBase(sys->mcssSys, base);
 }
 
-void MusPokeDraw_SetPlttBase(MusPokeDrawSys *sys, u32 base) {
+void MusicalPokemonDraw_SetPlttBase(MusPokeDrawSys *sys, u32 base) {
     MusicalMultiCellSprite_SetPlttBase(sys->mcssSys, base);
 }
 
-MusPokeDrawEquipPos *MusPokeDraw_GetEquipPos(MusPokeDraw *poke, int pos) {
+MusicalPokemonDrawEquipPosition *MusicalPokemonDraw_GetEquipPosition(MusicalPokemonDraw *poke, int pos) {
     return &poke->equips[pos];
 }
 
-VecFx32 *MusPokeDraw_GetMarkPos4(MusPokeDraw *poke) {
+VecFx32 *MusicalPokemonDraw_GetMarkPosition4(MusicalPokemonDraw *poke) {
     return &poke->markPosition4;
 }
 
-VecFx32 *MusicalPokemonDraw_GetMarkPosition5(MusPokeDraw *poke) {
+VecFx32 *MusicalPokemonDraw_GetMarkPosition5(MusicalPokemonDraw *poke) {
     return &poke->markPosition5;
 }
 
 static void MusicalPokemonDraw_CellCallback(u32 kind, MusicalMultiCellSpriteCellInfo *info, void *work) {
-    MusPokeDraw *poke = work;
+    MusicalPokemonDraw *poke = work;
 
     if (kind >= MUSICAL_POKEMON_DRAW_CELL_EQUIP) {
         MusicalPokemonDrawEquipNumber pos = kind - MUSICAL_POKEMON_DRAW_CELL_EQUIP;
@@ -225,22 +225,22 @@ static void MusicalPokemonDraw_CellCallback(u32 kind, MusicalMultiCellSpriteCell
     }
 }
 
-static void MusicalPokemonDraw_GetLoadInfo(MusicalPoke *musicalPokemon, MCSSLoadInfo *info, BOOL back) {
+static void MusicalPokemonDraw_GetLoadInfo(MusicalPoke *musicalPokemon, MultiCellSpriteLoadInfo *info, BOOL back) {
     u32 species;
     u32 sex;
     u32 form;
     u8 rare;
     u32 dir;
 
-    PokeParty_ToBoxPkm(musicalPokemon->pkm);
+    PokemonParty_ToBoxPkm(musicalPokemon->pkm);
     species = musicalPokemon->species;
     form = PML_PkmSanitizeForme(species, musicalPokemon->form);
     sex = musicalPokemon->sex;
     rare = musicalPokemon->rare;
-    dir = POKEGRA_DIR_FRONT;
+    dir = POKEMON_GRAPHIC_DIRECTION_FRONT;
     form = PML_PkmGetSpriteForme(musicalPokemon->species, form);
     if (back == TRUE) {
-        dir = POKEGRA_DIR_BACK;
+        dir = POKEMON_GRAPHIC_DIRECTION_BACK;
     }
     info->arcId = ARCID_MUSICAL_POKEGRA;
     info->character = MusicalMultiCellSprite_GetCharacterDataNumber(info->arcId, species, form, sex, rare, dir, FALSE);
@@ -249,7 +249,7 @@ static void MusicalPokemonDraw_GetLoadInfo(MusicalPoke *musicalPokemon, MCSSLoad
     info->cellAnime = MusicalMultiCellSprite_GetCellAnimDataNumber(info->arcId, species, form, sex, rare, dir, FALSE);
     info->multiCells =
         MusicalMultiCellSprite_GetMultiCellsDataNumber(info->arcId, species, form, sex, rare, dir, FALSE);
-    info->multiCellAnime =
+    info->multiCellAnim =
         MusicalMultiCellSprite_GetMultiCellAnimDataNumber(info->arcId, species, form, sex, rare, dir, FALSE);
     info->bin = MusicalMultiCellSprite_GetBinFileDataNumber(info->arcId, species, form, sex, rare, dir, FALSE);
     // This renderer uses the shared loader word as personality, unlike the standard MULTI_CELL_SPRITE heap selector.

@@ -14,7 +14,7 @@
 #include "system/game/game_system.h"
 #include "system/sound/sound_system.h"
 
-#define POS_TO_GRID(pos) ((s16)(((pos) >> 4) / FX32_ONE))
+#define POSITION_TO_GRID(pos) ((s16)(((pos) >> 4) / FX32_ONE))
 
 // The height of the lift's lower stop; the upper one is 0
 #define LIFT_BOTTOM_Y FX32_CONST(-80)
@@ -78,25 +78,25 @@ void DriftveilLift_Init(Field *field) {
 
     FieldExpObj_GetActorMatrixPtr(system, 0, 0)->translation = lift0Position;
     FieldExpObj_SetActorCulling(system, 0, 0, 1);
-    anm = FieldExpObj_GetAnmInfo(system, 0, 0, 0);
-    FieldExpObj_SetAnm(system, 0, 0, 0, TRUE);
-    FieldExpObjAnm_SetLooped(anm, TRUE);
-    FieldExpObjAnm_SetPaused(anm, TRUE);
+    anm = FieldExpObj_GetAnimInfo(system, 0, 0, 0);
+    FieldExpObj_SetAnim(system, 0, 0, 0, TRUE);
+    FieldExpObjAnim_SetLooped(anm, TRUE);
+    FieldExpObjAnim_SetPaused(anm, TRUE);
     DriftveilLift_ResetAnim(system, 0);
 
     FieldExpObj_GetActorMatrixPtr(system, 0, 1)->translation = lift1Position;
     FieldExpObj_SetActorCulling(system, 0, 1, 1);
     FieldExpObj_SetActorHidden(system, 0, 1, TRUE);
-    anm = FieldExpObj_GetAnmInfo(system, 0, 1, 0);
-    FieldExpObj_SetAnm(system, 0, 1, 0, TRUE);
-    FieldExpObjAnm_SetLooped(anm, TRUE);
-    FieldExpObjAnm_SetPaused(anm, TRUE);
+    anm = FieldExpObj_GetAnimInfo(system, 0, 1, 0);
+    FieldExpObj_SetAnim(system, 0, 1, 0, TRUE);
+    FieldExpObjAnim_SetLooped(anm, TRUE);
+    FieldExpObjAnim_SetPaused(anm, TRUE);
     DriftveilLift_ResetAnim(system, 1);
 
-    if (*EventWork_GetWkPtr(GameData_GetEventWork(GSYS_GetGameData(Field_GetGameSystem(field))), WORK_LIFT) == 1) {
+    if (*EventWork_GetWorkPtr(GameData_GetEventWork(GSYS_GetGameData(Field_GetGameSystem(field))), WORK_LIFT) == 1) {
         FieldExpObj_SetActorHidden(system, 0, 0, TRUE);
         FieldExpObj_SetActorHidden(system, 0, 1, FALSE);
-        FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(system, 0, 1, 0), FALSE);
+        FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(system, 0, 1, 0), FALSE);
     }
 }
 
@@ -122,7 +122,7 @@ GameEvent *DriftveilLift_CreateMoveEvent(GameSystem *gsys, BOOL down, BOOL withR
     work->down = down;
     work->lift = withRider == TRUE;
     if (withRider == TRUE) {
-        work->rider = GetFirstActorOnGPos(Field_GetActorSystem(field), 7, 4, TRUE);
+        work->rider = GetFirstActorOnGPosition(Field_GetActorSystem(field), 7, 4, TRUE);
     } else {
         work->rider = NULL;
     }
@@ -133,7 +133,7 @@ GameEvent *DriftveilLift_CreateMoveEvent(GameSystem *gsys, BOOL down, BOOL withR
         work->y = LIFT_BOTTOM_Y;
         work->targetY = 0;
     }
-    FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(Field_GetExpObjSystem(field), 0, work->lift, 0), FALSE);
+    FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(Field_GetExpObjSystem(field), 0, work->lift, 0), FALSE);
     if (work->targetY - work->y < 0) {
         work->speed = -LIFT_SPEED;
     } else {
@@ -161,7 +161,7 @@ static GameEventReturnCode DriftveilLift_MoveEvent(GameEvent *event, u32 *state,
             work->cameraBind = FieldCamera_GetBind(camera);
             FieldCamera_ClearBind(camera);
         }
-        GFL_SndSEPlay(!work->down ? SEQ_SE_FLD_75 : SEQ_SE_FLD_59);
+        GFL_SoundSEPlay(!work->down ? SEQ_SE_FLD_75 : SEQ_SE_FLD_59);
         (*state)++;
         break;
     case LIFT_STEP_MOVE:
@@ -169,19 +169,19 @@ static GameEventReturnCode DriftveilLift_MoveEvent(GameEvent *event, u32 *state,
         if (DriftveilLift_HasArrived(work)) {
             work->y = work->targetY;
             if (!work->down) {
-                GFL_SndSEPlay(SEQ_SE_FLD_60);
+                GFL_SoundSEPlay(SEQ_SE_FLD_60);
             }
             (*state)++;
         }
         FieldExpObj_GetActorMatrixPtr(system, 0, work->lift)->translation.y = work->y;
         player = Field_GetPlayer(field);
-        FieldPlayer_GetWPos(player, &playerPos);
+        FieldPlayer_GetWPosition(player, &playerPos);
         playerPos.y = work->y;
         FieldPlayer_SetWPosition(player, &playerPos);
         if (work->rider != NULL) {
             riderPosition = *GetMModelWPositionPtr(work->rider);
             riderPosition.y = work->y;
-            SetActorGPositionY(work->rider, POS_TO_GRID(riderPosition.y));
+            SetActorGPositionY(work->rider, POSITION_TO_GRID(riderPosition.y));
             SetActorWPositionValue(work->rider, &riderPosition);
         }
         break;
@@ -192,11 +192,11 @@ static GameEventReturnCode DriftveilLift_MoveEvent(GameEvent *event, u32 *state,
         if (work->cameraBind != NULL) {
             FieldCamera_SetBind(camera, work->cameraBind);
         }
-        FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(system, 0, work->lift, 0), FALSE);
+        FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(system, 0, work->lift, 0), FALSE);
         (*state)++;
         break;
     case LIFT_STEP_WAIT_ANIM:
-        if (FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(system, 0, work->lift, 0))) {
+        if (FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(system, 0, work->lift, 0))) {
             DriftveilLift_ResetAnim(system, work->lift);
             return GAMEEVENT_DONE;
         }
@@ -229,14 +229,14 @@ void DriftveilLift_PlaceAtBottom(GameSystem *gsys, u16 withRider) {
     y = LIFT_BOTTOM_Y;
     FieldExpObj_GetActorMatrixPtr(system, 0, withRider == TRUE)->translation.y = y;
     player = Field_GetPlayer(field);
-    FieldPlayer_GetWPos(player, &playerPos);
+    FieldPlayer_GetWPosition(player, &playerPos);
     playerPos.y = y;
     FieldPlayer_SetWPosition(player, &playerPos);
     if (withRider == TRUE) {
-        rider = GetFirstActorOnGPos(Field_GetActorSystem(field), 7, 4, TRUE);
+        rider = GetFirstActorOnGPosition(Field_GetActorSystem(field), 7, 4, TRUE);
         riderPosition = *GetMModelWPositionPtr(rider);
         riderPosition.y = y;
-        SetActorGPositionY(rider, POS_TO_GRID(riderPosition.y));
+        SetActorGPositionY(rider, POSITION_TO_GRID(riderPosition.y));
         SetActorWPositionValue(rider, &riderPosition);
     }
 }
@@ -253,7 +253,7 @@ static BOOL DriftveilLift_HasArrived(LiftWork *work) {
 }
 
 static void DriftveilLift_ResetAnim(FieldExpObjSystem *system, u32 lift) {
-    FieldExpObj_SetAnm(system, 0, lift, 0, TRUE);
-    FieldExpObj_SetAnmFrame(system, 0, lift, 0, 0);
-    FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(system, 0, lift, 0), TRUE);
+    FieldExpObj_SetAnim(system, 0, lift, 0, TRUE);
+    FieldExpObj_SetAnimFrame(system, 0, lift, 0, 0);
+    FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(system, 0, lift, 0), TRUE);
 }

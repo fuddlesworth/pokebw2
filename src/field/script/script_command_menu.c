@@ -37,36 +37,36 @@ enum {
 };
 
 static GameEventReturnCode ScriptCommandMsgwin_YesNoEventMain(GameEvent *event, u32 *state, void *data) {
-    YesNoEvent *yesNo = data;
+    YesNoEvent *yesNumber = data;
 
-    FieldScriptEnv_GetScriptWork(yesNo->env);
+    FieldScriptEnv_GetScriptWork(yesNumber->env);
     switch (*state) {
     case YES_NO_STATE_START:
-        FieldScriptEnv_SetWaitCounter(yesNo->env, 1);
+        FieldScriptEnv_SetWaitCounter(yesNumber->env, 1);
         (*state)++;
     case YES_NO_STATE_WAIT:
-        if (FieldScriptEnv_UpdateWaitCounter(yesNo->env) == TRUE) {
-            yesNo->window = MsgBGPrinter_CreateYesNoMenu(
-                Field_GetMsgBGSys(GSYS_GetField(FieldScriptEnv_GetGameSystem(yesNo->env))), 0);
+        if (FieldScriptEnv_UpdateWaitCounter(yesNumber->env) == TRUE) {
+            yesNumber->window = MessageBGPrinter_CreateYesNoMenu(
+                Field_GetMessageBGSystem(GSYS_GetField(FieldScriptEnv_GetGameSystem(yesNumber->env))), 0);
             (*state)++;
         }
         break;
     case YES_NO_STATE_SELECT:
-        switch (MsgBGPrinter_YesNoMenuMain(yesNo->window)) {
-        case MSGBG_YES_NO_YES:
-            *yesNo->result = FALSE;
+        switch (MessageBGPrinter_YesNoMenuMain(yesNumber->window)) {
+        case MESSAGE_BG_YES_NO_YES:
+            *yesNumber->result = FALSE;
             (*state)++;
             break;
-        case MSGBG_YES_NO_WAITING:
+        case MESSAGE_BG_YES_NO_WAITING:
             break;
         default:
-            *yesNo->result = TRUE;
+            *yesNumber->result = TRUE;
             (*state)++;
             break;
         }
         break;
     case YES_NO_STATE_END:
-        MsgBGPrinter_DeleteMenuFunc(yesNo->window);
+        MessageBGPrinter_DeleteMenuFunction(yesNumber->window);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -74,10 +74,10 @@ static GameEventReturnCode ScriptCommandMsgwin_YesNoEventMain(GameEvent *event, 
 
 static GameEvent *ScriptCommandMsgwin_CreateYesNoEvent(GameSystem *gsys, FieldScriptEnv *env, u16 *result) {
     GameEvent *event = GameEvent_Create(gsys, NULL, ScriptCommandMsgwin_YesNoEventMain, sizeof(YesNoEvent));
-    YesNoEvent *yesNo = GameEvent_GetData(event);
+    YesNoEvent *yesNumber = GameEvent_GetData(event);
 
-    yesNo->env = env;
-    yesNo->result = result;
+    yesNumber->env = env;
+    yesNumber->result = result;
     return event;
 }
 
@@ -149,7 +149,7 @@ BOOL ScriptCommand_Menu_ListMenuAnchorTopLeft(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptWork_GetWorkAddr(work, gameData, VM_Read16(vm));
     WordSet *wordSet = ScriptWork_GetWordSet(work);
 
-    InitListMenu(env, x, y, cursor, flags, LIST_MENU_ANCHOR_TOP_LEFT, result, wordSet, GetFieldScriptMsgData(env));
+    InitListMenu(env, x, y, cursor, flags, LIST_MENU_ANCHOR_TOP_LEFT, result, wordSet, GetFieldScriptMessageData(env));
     return TRUE;
 }
 
@@ -163,7 +163,7 @@ BOOL ScriptCommand_Menu_ListMenuAnchorTopRight(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptWork_GetWorkAddr(work, gameData, VM_Read16(vm));
     WordSet *wordSet = ScriptWork_GetWordSet(work);
 
-    InitListMenu(env, x, y, cursor, flags, LIST_MENU_ANCHOR_TOP_RIGHT, result, wordSet, GetFieldScriptMsgData(env));
+    InitListMenu(env, x, y, cursor, flags, LIST_MENU_ANCHOR_TOP_RIGHT, result, wordSet, GetFieldScriptMessageData(env));
     return TRUE;
 }
 
@@ -172,9 +172,9 @@ BOOL ScriptCommand_Menu_ListMenuAdd(VM *vm, FieldScriptEnv *env) {
     u16 messageId = VM_Read16(vm);
     u16 descriptionId = VM_Read16(vm);
     u16 value = ScriptReadAny(vm, env);
-    StrBuf *expanded = ScriptWork_GetMainStrBuf(work);
+    StrBuf *expanded = ScriptWork_GetMainStringBuf(work);
 
-    AddItemToListMenu(env, messageId, descriptionId, value, expanded, ScriptWork_GetAltStrBuf(work));
+    AddItemToListMenu(env, messageId, descriptionId, value, expanded, ScriptWork_GetAltStringBuf(work));
     return FALSE;
 }
 

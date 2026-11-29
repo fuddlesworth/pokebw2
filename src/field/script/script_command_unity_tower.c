@@ -27,7 +27,7 @@ enum {
 
 // The floor select's parameter, and what the event writes its result to
 typedef struct {
-    UnSelectParam param;
+    UnityTowerFloorSelectParam param;
     u32 unk118;
     u16 *floorResult;
     u16 *countryResult;
@@ -100,7 +100,8 @@ static GameEventReturnCode EventUnityTowerFloorSelect_Callback(GameEvent *event,
 
     switch (*state) {
     case UNITY_TOWER_FLOOR_SELECT_STEP_OPEN:
-        GSYS_QueueProcAsEvent(event, OVERLAY_UN_SELECT, &UN_SELECT_PROC_FUNCTIONS, &work->param);
+        GSYS_QueueProcAsEvent(event, OVERLAY_UNITY_TOWER_FLOOR_SELECT, &UNITY_TOWER_FLOOR_SELECT_PROC_FUNCTIONS,
+                              &work->param);
         (*state)++;
         break;
     case UNITY_TOWER_FLOOR_SELECT_STEP_RESULT:
@@ -118,7 +119,7 @@ static GameEventReturnCode EventUnityTowerFloorSelect_Callback(GameEvent *event,
     return GAMEEVENT_CONTINUE;
 }
 
-BOOL Scrcmd_UnityTower_UnityTowerGetTrainerClass(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_UnityTower_UnityTowerGetTrainerClass(VM *vm, FieldScriptEnv *env) {
     const UnityTowerFloor *state;
     u8 index;
     u16 *result;
@@ -131,7 +132,7 @@ BOOL Scrcmd_UnityTower_UnityTowerGetTrainerClass(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_UnityTower_UnityTowerGetStateParam(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_UnityTower_UnityTowerGetStateParam(VM *vm, FieldScriptEnv *env) {
     const UnityTowerFloor *state;
     u16 param;
     u16 *result;
@@ -144,7 +145,7 @@ BOOL Scrcmd_UnityTower_UnityTowerGetStateParam(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_UnityTower_UnityTowerCallFloorSelect(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_UnityTower_UnityTowerCallFloorSelect(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u16 floor;

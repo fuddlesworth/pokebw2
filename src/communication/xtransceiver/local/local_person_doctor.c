@@ -157,8 +157,9 @@ static LocalTvtDoctor *LocalXtransceiverDoctor_Create(GameData *gameData, HeapID
     doctor->heapId = heapId;
     doctor->gameData = gameData;
     doctor->evolutionMessageData =
-        GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_XTRANSCEIVER_CALL_DOCTOR, heapId);
-    doctor->pokedexMessageData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10380, heapId);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_XTRANSCEIVER_CALL_DOCTOR, heapId);
+    doctor->pokedexMessageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10380, heapId);
     doctor->evolutionFile = loadEvolutionFile(heapId);
     return doctor;
 }
@@ -167,8 +168,8 @@ static void LocalXtransceiverDoctor_Free(LocalTvtPerson *person, const LocalTvtP
     LocalTvtDoctor *doctor = work;
 
     GFL_ArcToolFree(doctor->evolutionFile);
-    GFL_MsgDataFree(doctor->pokedexMessageData);
-    GFL_MsgDataFree(doctor->evolutionMessageData);
+    GFL_MessageDataFree(doctor->pokedexMessageData);
+    GFL_MessageDataFree(doctor->evolutionMessageData);
     GFL_HeapFree(doctor);
 }
 
@@ -280,7 +281,7 @@ static BOOL LocalXtransceiverDoctor_Evolution(LocalTvtPerson *person, const Loca
         PartyPkm *pkm = LocalXtransceiverPokemonSelect_GetPkm(doctor->select);
 
         messageId = LocalXtransceiverDoctor_GetEvolutionMessage(doctor->evolutionFile,
-                                                                PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL));
+                                                                PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL));
         LocalXtransceiverMessage_SetPlayerName(setup->message, doctor->gameData);
         LocalXtransceiverMessage_SetPokemonNickname(setup->message, pkm, 1);
         LocalXtransceiverFace_Talk(face, doctor->evolutionMessageData, messageId);
@@ -321,14 +322,14 @@ static BOOL LocalXtransceiverDoctor_Pokedex(LocalTvtPerson *person, const LocalT
         }
         break;
     case LOCAL_XTRANSCEIVER_DOCTOR_POKEDEX_JINGLE:
-        GFL_SndBGMPush();
-        GFL_SndBGMPlay(doctor->pokedexJingle, 0xffff);
+        GFL_SoundBGMPush();
+        GFL_SoundBGMPlay(doctor->pokedexJingle, 0xffff);
         doctor->step++;
         break;
     case LOCAL_XTRANSCEIVER_DOCTOR_POKEDEX_WAIT_JINGLE:
-        if (!GFL_SndBGMIsPlaying()) {
+        if (!GFL_SoundBGMIsPlaying()) {
             LocalXtransceiverMessage_AllowTalkEnd(setup->message);
-            GFL_SndBGMPop();
+            GFL_SoundBGMPop();
             doctor->step++;
         }
         break;
@@ -459,21 +460,21 @@ static void LocalXtransceiverDoctor_EvaluatePokedex(PokeDexSave *pokedex, EventW
     // The national Pokédex once the regional one has seen everything
     if (EventWork_FlagGet(eventWork, EVENT_FLAG_0x008d)) {
         *startMessage = 2;
-        PokeDex_GetEvaluationParams(pokedex, 3, heapId, &evalMessage, &evalCount, &evalJingle);
+        PokemonDex_GetEvaluationParams(pokedex, 3, heapId, &evalMessage, &evalCount, &evalJingle);
     } else {
         *startMessage = 1;
-        PokeDex_GetEvaluationParams(pokedex, 2, heapId, &evalMessage, &evalCount, &evalJingle);
-        if (PokeDex_IsSeenAllUnova(pokedex, heapId)) {
+        PokemonDex_GetEvaluationParams(pokedex, 2, heapId, &evalMessage, &evalCount, &evalJingle);
+        if (PokemonDex_IsSeenAllUnova(pokedex, heapId)) {
             EventWork_FlagSet(eventWork, EVENT_FLAG_0x008d);
         }
     }
-    if (PokeDex_IsSeenAllUnova(pokedex, heapId) && !EventWork_FlagGet(eventWork, EVENT_FLAG_0x0088)) {
+    if (PokemonDex_IsSeenAllUnova(pokedex, heapId) && !EventWork_FlagGet(eventWork, EVENT_FLAG_0x0088)) {
         *award = TRUE;
     }
-    if (PokeDex_IsCompleteUnova(pokedex, heapId) && !EventWork_FlagGet(eventWork, EVENT_FLAG_0x0089)) {
+    if (PokemonDex_IsCompleteUnova(pokedex, heapId) && !EventWork_FlagGet(eventWork, EVENT_FLAG_0x0089)) {
         *award = TRUE;
     }
-    if (PokeDex_IsCompleteNational(pokedex) && !EventWork_FlagGet(eventWork, EVENT_FLAG_0x008a)) {
+    if (PokemonDex_IsCompleteNational(pokedex) && !EventWork_FlagGet(eventWork, EVENT_FLAG_0x008a)) {
         *award = TRUE;
     }
     if (messageId != NULL) {

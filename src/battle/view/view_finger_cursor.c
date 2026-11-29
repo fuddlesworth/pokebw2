@@ -42,36 +42,37 @@ enum {
 static void BattleViewFingerCursor_AnimCallback(u32 param, fx32 frame);
 static void BattleViewFingerCursor_Task(TCB *tcb, void *data);
 
-static const ClActorSetupEx FINGER_ACTOR_SETUP = { { 0, 0, 0, 0, 0 }, { 0, 0 }, FX32_ONE, FX32_ONE, 0, 2 };
+static const CellActorSetupEx FINGER_ACTOR_SETUP = { { 0, 0, 0, 0, 0 }, { 0, 0 }, FX32_ONE, FX32_ONE, 0, 2 };
 
 BtlvFingerCursor *BattleViewFingerCursor_Create(PaletteFade *fade, u32 paletteRow, HeapID heapId) {
     BtlvFingerCursor *cursor = GFL_HeapAllocate(heapId, sizeof(BtlvFingerCursor), TRUE, "btlv_finger_cursor.c", 0x52);
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_BTLV, HEAPID_TAIL(heapId));
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_BTLV, HEAPID_TAIL(heapId));
 
     cursor->heapId = heapId;
-    cursor->chars = ClActSys_LoadChars(arc, 0x1e7, FALSE, CLACT_VRAM_SUB, heapId);
-    cursor->cellAnims = ClActSys_LoadCellAnims(arc, 0x1e9, 0x1ea, heapId);
-    cursor->palette = ClActSys_LoadPlttRange(arc, 0x1e8, CLACT_VRAM_SUB, paletteRow * 32, 0, 1, heapId);
-    PaletteFade_LoadFromVRAM(fade, PALFADE_VRAM_SUB_OBJ, ClActSys_GetPlttVramAddr(cursor->palette, TRUE) / 2, 0x20);
-    cursor->unit = ClActUnit_Create(1, 0, heapId);
+    cursor->chars = CellActorSystem_LoadChars(arc, 0x1e7, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
+    cursor->cellAnims = CellActorSystem_LoadCellAnims(arc, 0x1e9, 0x1ea, heapId);
+    cursor->palette = CellActorSystem_LoadPlttRange(arc, 0x1e8, CELL_ACTOR_VRAM_SUB, paletteRow * 32, 0, 1, heapId);
+    PaletteFade_LoadFromVRAM(fade, PALFADE_VRAM_SUB_OBJ, CellActorSystem_GetPlttVramAddr(cursor->palette, TRUE) / 2,
+                             0x20);
+    cursor->unit = CellActorUnit_Create(1, 0, heapId);
     GFL_ArcToolFree(arc);
-    cursor->task = GFL_TCBMgrAddTask(BtlvEffect_GetTCBManager(), BattleViewFingerCursor_Task, cursor, 0);
+    cursor->task = GFL_TCBManagerAddTask(BattleViewEffect_GetTCBManager(), BattleViewFingerCursor_Task, cursor, 0);
     return cursor;
 }
 
 void BattleViewFingerCursor_Delete(BtlvFingerCursor *cursor) {
     GFL_TCBRemove(cursor->task);
     BattleViewFingerCursor_RemoveActor(cursor);
-    ClActSys_FreeChars(cursor->chars);
-    ClActSys_FreeCellAnims(cursor->cellAnims);
-    ClActSys_FreePltt(cursor->palette);
-    ClActUnit_Delete(cursor->unit);
+    CellActorSystem_FreeChars(cursor->chars);
+    CellActorSystem_FreeCellAnims(cursor->cellAnims);
+    CellActorSystem_FreePltt(cursor->palette);
+    CellActorUnit_Delete(cursor->unit);
     GFL_HeapFree(cursor);
 }
 
 BOOL BattleViewFingerCursor_Start(BtlvFingerCursor *cursor, s32 x, s32 y, u32 wait, s32 tapFrame, u32 hideWait) {
-    ClActorSetupEx setup = FINGER_ACTOR_SETUP;
-    ClActorCallback callback;
+    CellActorSetupEx setup = FINGER_ACTOR_SETUP;
+    CellActorCallback callback;
 
     if (cursor->touched) {
         return FALSE;
@@ -82,12 +83,12 @@ BOOL BattleViewFingerCursor_Start(BtlvFingerCursor *cursor, s32 x, s32 y, u32 wa
     }
     setup.base.x = x;
     setup.base.y = y;
-    cursor->actor = ClActor_CreateEx(cursor->unit, cursor->chars, cursor->palette, cursor->cellAnims, &setup,
-                                     CLACT_SURFACE_SUB, cursor->heapId);
-    ClActor_SetSequence(cursor->actor, 0);
-    ClActor_SetAnimTime(cursor->actor, 0);
-    ClActor_SetAutoAnim(cursor->actor, TRUE);
-    ClActor_SetVisible(cursor->actor, TRUE);
+    cursor->actor = CellActor_CreateEx(cursor->unit, cursor->chars, cursor->palette, cursor->cellAnims, &setup,
+                                       CELL_ACTOR_SURFACE_SUB, cursor->heapId);
+    CellActor_SetSequence(cursor->actor, 0);
+    CellActor_SetAnimTime(cursor->actor, 0);
+    CellActor_SetAutoAnim(cursor->actor, TRUE);
+    CellActor_SetVisible(cursor->actor, TRUE);
     if (wait != 0) {
         cursor->wait = wait;
     } else {
@@ -102,16 +103,16 @@ BOOL BattleViewFingerCursor_Start(BtlvFingerCursor *cursor, s32 x, s32 y, u32 wa
     cursor->tapFrame = tapFrame;
     cursor->touched = FALSE;
     callback.param = (u32)cursor;
-    callback.type = CLACT_CALLBACK_LAST_FRAME;
+    callback.type = CELL_ACTOR_CALLBACK_LAST_FRAME;
     callback.frame = 0;
     callback.func = BattleViewFingerCursor_AnimCallback;
-    ClActor_SetAnimCallback(cursor->actor, &callback);
+    CellActor_SetAnimCallback(cursor->actor, &callback);
     return TRUE;
 }
 
 void BattleViewFingerCursor_RemoveActor(BtlvFingerCursor *cursor) {
     if (cursor->actor != NULL) {
-        ClActor_Delete(cursor->actor);
+        CellActor_Delete(cursor->actor);
         cursor->actor = NULL;
     }
 }
@@ -127,31 +128,31 @@ static void BattleViewFingerCursor_AnimCallback(u32 param, fx32 frame) {
     switch (cursor->seq) {
     case FINGER_SEQUENCE_WAIT:
         if (--cursor->wait == 0) {
-            ClActorCallback callback;
+            CellActorCallback callback;
 
-            ClActor_SetSequence(cursor->actor, 1);
+            CellActor_SetSequence(cursor->actor, 1);
             cursor->seq++;
             callback.param = (u32)cursor;
-            callback.type = CLACT_CALLBACK_FRAME;
+            callback.type = CELL_ACTOR_CALLBACK_FRAME;
             callback.frame = cursor->tapFrame;
             callback.func = BattleViewFingerCursor_AnimCallback;
-            ClActor_SetAnimCallback(cursor->actor, &callback);
+            CellActor_SetAnimCallback(cursor->actor, &callback);
         }
         break;
     case FINGER_SEQUENCE_TAP: {
-        ClActorCallback callback;
+        CellActorCallback callback;
 
         cursor->touched = TRUE;
         cursor->seq++;
         callback.param = (u32)cursor;
-        callback.type = CLACT_CALLBACK_EVERY_FRAME;
+        callback.type = CELL_ACTOR_CALLBACK_EVERY_FRAME;
         callback.frame = 0;
         callback.func = BattleViewFingerCursor_AnimCallback;
-        ClActor_SetAnimCallback(cursor->actor, &callback);
+        CellActor_SetAnimCallback(cursor->actor, &callback);
         break;
     }
     case FINGER_SEQUENCE_HIDE:
-        ClActor_SetVisible(cursor->actor, FALSE);
+        CellActor_SetVisible(cursor->actor, FALSE);
         cursor->touched = FALSE;
         cursor->seq++;
         break;
@@ -164,7 +165,7 @@ static void BattleViewFingerCursor_Task(TCB *tcb, void *data) {
     BtlvFingerCursor *cursor = data;
 
     if (cursor->actor != NULL && cursor->touched && --cursor->hideWait == 0) {
-        ClActor_SetVisible(cursor->actor, FALSE);
+        CellActor_SetVisible(cursor->actor, FALSE);
         cursor->touched = FALSE;
     }
 }

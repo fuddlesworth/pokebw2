@@ -116,7 +116,7 @@ typedef struct {
     TrainerCardData *data;
     TrainerCardData *ownData;
     u8 signPixels[TRAINER_CARD_SIGN_PIXELS];
-    void *charRes;
+    void *charResource;
     NNSG2dCharacterData *charData;
     // 0 the front, 1 the back
     int side;
@@ -161,11 +161,11 @@ typedef struct {
     // What the Hall of Fame row shows before the first entry
     StrBuf *noClearBuf;
     u8 padding32CC[8];
-    PMSDraw *pmsDraw;
+    PMSDraw *easyChatDraw;
     u8 badges[16];
     u8 keyRepeat;
     u8 padding32E9;
-    u8 subSeq;
+    u8 subSequence;
     // The eraser button's blinking while the eraser is chosen
     u8 blinkCount;
     u8 blinkMode;
@@ -224,7 +224,7 @@ void TrainerCardBmp_DrawList(TrainerCardWork *wk, int scroll, BOOL flush, int co
 void TrainerCardBmp_Stub(TrainerCardWork *wk, BmpWin *win, u32 a2, StrBuf *stringBuffer);
 
 // trcard_obj.c
-void TrainerCardObj_Init(TrainerCardObjWork *obj, const BGSysVRAMConfig *vram);
+void TrainerCardObj_Init(TrainerCardObjWork *obj, const BGSystemVRAMConfig *vram);
 void TrainerCardObj_AddActors(TrainerCardObjWork *obj);
 void TrainerCardObj_Exit(TrainerCardObjWork *obj);
 void TrainerCardObj_SetAnim(TrainerCardObjWork *obj, int actor, u8 sequence, u8 visible);

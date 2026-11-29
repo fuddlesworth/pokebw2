@@ -184,13 +184,13 @@ BOOL BattleMain_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
         MIi_CpuClear32(0, mainModule, sizeof(BtlMainModule));
         BattleViewCore_InitSystem(0x13);
         BattleOverlay_LoadDev();
-        if (!GFL_SndIsVolumeControlCallbackSet()) {
-            GFL_SndSetVolumeControlCallbacks();
+        if (!GFL_SoundIsVolumeControlCallbackSet()) {
+            GFL_SoundSetVolumeControlCallbacks();
             mainModule->volumeCallbacksSet = 1;
         }
         mainModule->heapId = HEAPID_BATTLE;
         mainModule->setup = setup;
-        setup->capturedSlot = BTL_SLOT_NONE;
+        setup->capturedSlot = BATTLE_SLOT_NONE;
         mainModule->playerInfo = mainModule->setup->playerInfo[0];
         mainModule->gameTimeLimit = mainModule->setup->gameTimeLimit;
         mainModule->commandTimeLimit = mainModule->setup->commandTimeLimit;
@@ -216,7 +216,7 @@ BOOL BattleMain_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
         BattleSetup_ClearResults(mainModule->setup);
         mainModule->wildIllusionPkm = NULL;
         mainModule->partyPacket = NULL;
-        if (mainModule->setup->fieldSituation.recPlay == 0) {
+        if (mainModule->setup->fieldSituation.recordPlay == 0) {
             buildSeed(&mainModule->rand);
         } else {
             mainModule->rand = setup->rand;
@@ -226,7 +226,7 @@ BOOL BattleMain_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
         mainModule->prizeMoney = BattleCalculation_GetPrizeMoney(setup);
         mainModule->money = 0;
         mainModule->lossMoney = 0;
-        if (mainModule->setup->fieldSituation.recPlay == 0) {
+        if (mainModule->setup->fieldSituation.recordPlay == 0) {
             u32 i;
 
             for (i = 0; i < 4; i++) {
@@ -257,7 +257,7 @@ BOOL BattleMain_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
         if (BattleNet_IsInitSynced()) {
             BattleAdapter_InitSystem(mainModule->setup->fieldSituation.commMode);
             BattleMain_SetSetupSequence(&mainModule->seq, mainModule, mainModule->setup);
-            mainModule->subSeq = 0;
+            mainModule->subSequence = 0;
             BattleMain_InitTrainers(mainModule);
             BattleMain_CreateSrcParties(mainModule);
             (*state)++;
@@ -294,16 +294,16 @@ BOOL BattleMain_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
             BattleMain_StoreResultStats(mainModule);
             BattleMain_StorePartiesToSetup(mainModule);
             switch (result) {
-            case BTL_RESULT_VICTORY:
+            case BATTLE_RESULT_VICTORY:
                 mainModule->setup->moneyChange = mainModule->prizeMoney + GetBonusMoney(mainModule);
                 break;
-            case BTL_RESULT_DEFEAT:
-            case BTL_RESULT_DRAW:
+            case BATTLE_RESULT_DEFEAT:
+            case BATTLE_RESULT_DRAW:
                 mainModule->setup->moneyChange = -mainModule->lossMoney;
                 break;
             }
         } else {
-            mainModule->setup->recReadComplete = (u8)BattleMain_IsRecordReadComplete(mainModule);
+            mainModule->setup->recordReadComplete = (u8)BattleMain_IsRecordReadComplete(mainModule);
         }
         return TRUE;
     }
@@ -328,14 +328,14 @@ BOOL BattleMain_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
     switch (*state) {
     case BATTLE_MAIN_EXIT_SEQUENCE_START_FADE:
         if (!mainModule->skipExitBgmFadeOut) {
-            GFL_SndBGMFadeOut(30);
+            GFL_SoundBGMFadeOut(30);
         }
-        mainModule->subSeq = 0;
+        mainModule->subSequence = 0;
         if (GetStudioMode(mainModule)) {
             BattleMain_FreeStudioData(mainModule);
         }
         if (GX_GetMasterBrightness()) {
-            mainModule->subSeq = -16;
+            mainModule->subSequence = -16;
             GX_SetMasterBrightness(-16);
             GXS_SetMasterBrightness(-16);
             *state += 2;
@@ -344,15 +344,15 @@ BOOL BattleMain_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
         (*state)++;
         break;
     case BATTLE_MAIN_EXIT_SEQUENCE_FADE_BRIGHTNESS:
-        if (mainModule->subSeq > -16) {
-            mainModule->subSeq--;
+        if (mainModule->subSequence > -16) {
+            mainModule->subSequence--;
             brightness = GX_GetMasterBrightness();
-            if (brightness > mainModule->subSeq) {
-                GX_SetMasterBrightness(mainModule->subSeq);
+            if (brightness > mainModule->subSequence) {
+                GX_SetMasterBrightness(mainModule->subSequence);
             }
             brightness = GXS_GetMasterBrightness();
-            if (brightness > mainModule->subSeq) {
-                GXS_SetMasterBrightness(mainModule->subSeq);
+            if (brightness > mainModule->subSequence) {
+                GXS_SetMasterBrightness(mainModule->subSequence);
             }
             break;
         }
@@ -360,10 +360,10 @@ BOOL BattleMain_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
         break;
     case BATTLE_MAIN_EXIT_SEQUENCE_WAIT_BGM:
         if (!mainModule->skipExitBgmFadeOut) {
-            if (GFL_SndBGMIsFading()) {
+            if (GFL_SoundBGMIsFading()) {
                 break;
             }
-            GFL_SndBGMStopImmediate();
+            GFL_SoundBGMStopImmediate();
             (*state)++;
         } else {
             (*state)++;
@@ -398,10 +398,10 @@ BOOL BattleMain_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
         break;
     case BATTLE_MAIN_EXIT_SEQUENCE_RELEASE:
         BattleViewCore_ExitSystem();
-        GFL_SndPlayerSetMuteStateEx(1, 0x3e);
-        PokeVoice_ResetMasterVolume();
+        GFL_SoundPlayerSetMuteStateEx(1, 0x3e);
+        PokemonVoice_ResetMasterVolume();
         if (mainModule->volumeCallbacksSet) {
-            RingtoneSys_RestoreLidCallbacks();
+            RingtoneSystem_RestoreLidCallbacks();
             mainModule->volumeCallbacksSet = 0;
         }
         GFL_ProcReleaseSubsystem(proc);
@@ -418,7 +418,7 @@ void BattleMain_SetSetupSequence(BattleMainSequence *seq, BtlMainModule *mainMod
     u32 i;
 
     for (i = 0; i < BATTLE_POSITION_MAX; i++) {
-        mainModule->positionClientIds[i] = BTL_CLIENT_NONE;
+        mainModule->positionClientIds[i] = BATTLE_CLIENT_NONE;
     }
     if (setup->fieldSituation.commMode == 0) {
         switch (setup->battleStyle) {
@@ -426,7 +426,7 @@ void BattleMain_SetSetupSequence(BattleMainSequence *seq, BtlMainModule *mainMod
             BattleMainSequence_Set(seq, BattleMain_SetupAloneSingle, mainModule);
             return;
         case BTL_STYLE_DOUBLE:
-            if (setup->fieldSituation.multiMode == BTL_MULTI_MODE_NONE) {
+            if (setup->fieldSituation.multiMode == BATTLE_MULTI_MODE_NONE) {
                 BattleMainSequence_Set(seq, BattleMain_SetupAloneDouble, mainModule);
                 return;
             }
@@ -548,14 +548,14 @@ u8 CalculationClientBattlerCount(BtlMainModule *mainModule, u8 clientId) {
     case BTL_STYLE_TRIPLE:
         return 3;
     case BTL_STYLE_DOUBLE:
-        if (setup->fieldSituation.multiMode == BTL_MULTI_MODE_NONE) {
+        if (setup->fieldSituation.multiMode == BATTLE_MULTI_MODE_NONE) {
             return 2;
         }
         if (setup->battleType == BTL_TYPE_COMM) {
             return 1;
         }
         if (setup->party[(u8)((clientId + 2) & 3)] != NULL &&
-            PokeParty_GetPkmCount(setup->party[(u8)((clientId + 2) & 3)]) > 0) {
+            PokemonParty_GetPkmCount(setup->party[(u8)((clientId + 2) & 3)]) > 0) {
             return 1;
         }
         return 2;
@@ -565,7 +565,7 @@ u8 CalculationClientBattlerCount(BtlMainModule *mainModule, u8 clientId) {
 }
 
 void BattleMain_SetupTrainers(BtlMainModule *mainModule, BtlSetup *setup) {
-    if (setup->fieldSituation.recPlay == 0) {
+    if (setup->fieldSituation.recordPlay == 0) {
         TrainerData_SetFromPlayer(&mainModule->trainers[0], mainModule->heapId, mainModule->playerInfo);
         TrainerData_SetFromSetup(&mainModule->trainers[1], setup->trainers[1]);
     } else {
@@ -575,8 +575,8 @@ void BattleMain_SetupTrainers(BtlMainModule *mainModule, BtlSetup *setup) {
 }
 
 void BattleMain_SetupRecordReader(BtlMainModule *mainModule, BtlSetup *setup) {
-    if (setup->fieldSituation.recPlay != 0) {
-        BattleRecordReader_Init(&mainModule->recordReader, setup->recBuffer, setup->recSize);
+    if (setup->fieldSituation.recordPlay != 0) {
+        BattleRecordReader_Init(&mainModule->recordReader, setup->recordBuffer, setup->recordSize);
         BattleClient_SetRecordPlayData(mainModule->clients[0], &mainModule->recordReader);
         BattleClient_SetRecordPlayData(mainModule->clients[1], &mainModule->recordReader);
     }
@@ -585,7 +585,7 @@ void BattleMain_SetupRecordReader(BtlMainModule *mainModule, BtlSetup *setup) {
 void BattleMain_CreateViewCore(BtlMainModule *mainModule, BtlSetup *setup, u32 commCompetitor) {
     BtlClient *client;
 
-    if (setup->fieldSituation.recPlay != 0) {
+    if (setup->fieldSituation.recordPlay != 0) {
         client = mainModule->clients[setup->fieldSituation.playerClientId];
     } else {
         client = mainModule->clients[0];
@@ -614,10 +614,10 @@ BOOL BattleMain_SetupAloneSingle(u32 *state, BtlMainModule *mainModule) {
     BattleMain_SetupTrainers(mainModule, setup);
     mainModule->clients[0] =
         BattleClient_Create(mainModule, &mainModule->pokemonCons[0], 0, setup->fieldSituation.netHandle, 0, 1, 0,
-                            commCompetitor, setup->fieldSituation.recPlay, &mainModule->rand, mainModule->heapId);
+                            commCompetitor, setup->fieldSituation.recordPlay, &mainModule->rand, mainModule->heapId);
     mainModule->clients[1] =
         BattleClient_Create(mainModule, &mainModule->pokemonCons[0], 0, setup->fieldSituation.netHandle, 1, 1, 1,
-                            commCompetitor, setup->fieldSituation.recPlay, &mainModule->rand, mainModule->heapId);
+                            commCompetitor, setup->fieldSituation.recordPlay, &mainModule->rand, mainModule->heapId);
     BattleMain_SetupRecordReader(mainModule, setup);
     BattleMain_CreateViewCore(mainModule, setup, commCompetitor);
     BattleServer_AttachClient(mainModule->server, BattleClient_GetAdapter(mainModule->clients[0]), 0, 1);
@@ -673,10 +673,10 @@ BOOL BattleMain_SetupAloneDouble(u32 *state, BtlMainModule *mainModule) {
     mainModule->isServer = 1;
     mainModule->clients[0] =
         BattleClient_Create(mainModule, &mainModule->pokemonCons[0], 0, setup->fieldSituation.netHandle, 0, 2, 0,
-                            commCompetitor, setup->fieldSituation.recPlay, &mainModule->rand, mainModule->heapId);
+                            commCompetitor, setup->fieldSituation.recordPlay, &mainModule->rand, mainModule->heapId);
     mainModule->clients[1] =
         BattleClient_Create(mainModule, &mainModule->pokemonCons[0], 0, setup->fieldSituation.netHandle, 1, 2, 1,
-                            commCompetitor, setup->fieldSituation.recPlay, &mainModule->rand, mainModule->heapId);
+                            commCompetitor, setup->fieldSituation.recordPlay, &mainModule->rand, mainModule->heapId);
     BattleMain_SetupRecordReader(mainModule, setup);
     BattleMain_CreateViewCore(mainModule, setup, commCompetitor);
     BattleServer_AttachClient(mainModule->server, BattleClient_GetAdapter(mainModule->clients[0]), 0, 2);
@@ -698,18 +698,18 @@ BOOL BattleMain_SetupAloneMulti(u32 *state, BtlMainModule *mainModule) {
     mainModule->positionClientIds[1] = 1;
     mainModule->positionClientIds[3] = 1;
     switch (setup->fieldSituation.multiMode) {
-    case BTL_MULTI_MODE_NET_VS_NET:
-    case BTL_MULTI_MODE_NET_VS_AI:
-    case BTL_MULTI_MODE_TRAINER_2V2:
+    case BATTLE_MULTI_MODE_NET_VS_NET:
+    case BATTLE_MULTI_MODE_NET_VS_AI:
+    case BATTLE_MULTI_MODE_TRAINER_2V2:
         mainModule->positionClientIds[2] = 2;
         mainModule->positionClientIds[3] = 3;
         mainModule->clientCount = 4;
         break;
-    case BTL_MULTI_MODE_TRAINER_1V2:
+    case BATTLE_MULTI_MODE_TRAINER_1V2:
         mainModule->positionClientIds[3] = 3;
         mainModule->clientCount = 3;
         break;
-    case BTL_MULTI_MODE_WILD_MULTI:
+    case BATTLE_MULTI_MODE_WILD_MULTI:
         mainModule->positionClientIds[2] = 2;
         mainModule->clientCount = 3;
         break;
@@ -723,7 +723,7 @@ BOOL BattleMain_SetupAloneMulti(u32 *state, BtlMainModule *mainModule) {
             PokemonCon_CreateClientParty(&mainModule->pokemonCons[1], mainModule, i);
         }
     }
-    if (setup->fieldSituation.recPlay == 0) {
+    if (setup->fieldSituation.recordPlay == 0) {
         TrainerData_SetFromPlayer(&mainModule->trainers[0], mainModule->heapId, mainModule->playerInfo);
         TrainerData_SetFromSetup(&mainModule->trainers[1], setup->trainers[1]);
         if (DoesClientExist(mainModule, 2)) {
@@ -753,11 +753,11 @@ BOOL BattleMain_SetupAloneMulti(u32 *state, BtlMainModule *mainModule) {
 
             mainModule->clients[i] = BattleClient_Create(
                 mainModule, &mainModule->pokemonCons[0], 0, setup->fieldSituation.netHandle, i, count, isAI,
-                commCompetitor, setup->fieldSituation.recPlay, &mainModule->rand, mainModule->heapId);
+                commCompetitor, setup->fieldSituation.recordPlay, &mainModule->rand, mainModule->heapId);
         }
     }
-    if (setup->fieldSituation.recPlay != 0) {
-        BattleRecordReader_Init(&mainModule->recordReader, setup->recBuffer, setup->recSize);
+    if (setup->fieldSituation.recordPlay != 0) {
+        BattleRecordReader_Init(&mainModule->recordReader, setup->recordBuffer, setup->recordSize);
         for (i = 0; i < 4; i++) {
             if (DoesClientExist(mainModule, i)) {
                 BattleClient_SetRecordPlayData(mainModule->clients[i], &mainModule->recordReader);
@@ -802,10 +802,10 @@ BOOL BattleMain_SetupAloneTriple(u32 *state, BtlMainModule *mainModule) {
     mainModule->isServer = 1;
     mainModule->clients[0] =
         BattleClient_Create(mainModule, &mainModule->pokemonCons[0], 0, setup->fieldSituation.netHandle, 0, 3, 0,
-                            commCompetitor, setup->fieldSituation.recPlay, &mainModule->rand, mainModule->heapId);
+                            commCompetitor, setup->fieldSituation.recordPlay, &mainModule->rand, mainModule->heapId);
     mainModule->clients[1] =
         BattleClient_Create(mainModule, &mainModule->pokemonCons[0], 0, setup->fieldSituation.netHandle, 1, 3, 1,
-                            commCompetitor, setup->fieldSituation.recPlay, &mainModule->rand, mainModule->heapId);
+                            commCompetitor, setup->fieldSituation.recordPlay, &mainModule->rand, mainModule->heapId);
     BattleMain_SetupRecordReader(mainModule, setup);
     BattleMain_CreateViewCore(mainModule, setup, commCompetitor);
     BattleServer_AttachClient(mainModule->server, BattleClient_GetAdapter(mainModule->clients[0]), 0, 3);
@@ -839,10 +839,10 @@ BOOL BattleMain_SetupAloneRotation(u32 *state, BtlMainModule *mainModule) {
     BattleMain_SetupTrainers(mainModule, setup);
     mainModule->clients[0] =
         BattleClient_Create(mainModule, &mainModule->pokemonCons[0], 0, setup->fieldSituation.netHandle, 0, 1, 0,
-                            commCompetitor, setup->fieldSituation.recPlay, &mainModule->rand, mainModule->heapId);
+                            commCompetitor, setup->fieldSituation.recordPlay, &mainModule->rand, mainModule->heapId);
     mainModule->clients[1] =
         BattleClient_Create(mainModule, &mainModule->pokemonCons[0], 0, setup->fieldSituation.netHandle, 1, 1, 1,
-                            commCompetitor, setup->fieldSituation.recPlay, &mainModule->rand, mainModule->heapId);
+                            commCompetitor, setup->fieldSituation.recordPlay, &mainModule->rand, mainModule->heapId);
     BattleMain_SetupRecordReader(mainModule, setup);
     BattleMain_CreateViewCore(mainModule, setup, commCompetitor);
     BattleServer_AttachClient(mainModule->server, BattleClient_GetAdapter(mainModule->clients[0]), 0, 1);
@@ -874,8 +874,8 @@ BOOL BattleMain_SetupCommSingle(u32 *state, BtlMainModule *mainModule) {
         return FALSE;
     }
     if (*state < 7) {
-        if (sCommSingleSetupSteps[*state](mainModule, &mainModule->subSeq)) {
-            mainModule->subSeq = 0;
+        if (sCommSingleSetupSteps[*state](mainModule, &mainModule->subSequence)) {
+            mainModule->subSequence = 0;
             (*state)++;
         }
         return FALSE;
@@ -897,7 +897,7 @@ BOOL BattleMain_SetupCommDouble(u32 *state, BtlMainModule *mainModule) {
 
     if (*state == 0) {
         switch (mainModule->setup->fieldSituation.multiMode) {
-        case BTL_MULTI_MODE_NONE:
+        case BATTLE_MULTI_MODE_NONE:
         default:
             mainModule->clientCount = 2;
             mainModule->positionClientIds[0] = 0;
@@ -905,9 +905,9 @@ BOOL BattleMain_SetupCommDouble(u32 *state, BtlMainModule *mainModule) {
             mainModule->positionClientIds[2] = 0;
             mainModule->positionClientIds[3] = 1;
             break;
-        case BTL_MULTI_MODE_NET_VS_AI:
+        case BATTLE_MULTI_MODE_NET_VS_AI:
             mainModule->npcCount = 2;
-        case BTL_MULTI_MODE_NET_VS_NET:
+        case BATTLE_MULTI_MODE_NET_VS_NET:
             mainModule->clientCount = 4;
             mainModule->positionClientIds[0] = 0;
             mainModule->positionClientIds[1] = 1;
@@ -921,8 +921,8 @@ BOOL BattleMain_SetupCommDouble(u32 *state, BtlMainModule *mainModule) {
         return FALSE;
     }
     if (*state < 7) {
-        if (sCommDoubleSetupSteps[*state](mainModule, &mainModule->subSeq)) {
-            mainModule->subSeq = 0;
+        if (sCommDoubleSetupSteps[*state](mainModule, &mainModule->subSequence)) {
+            mainModule->subSequence = 0;
             (*state)++;
         }
         return FALSE;
@@ -956,8 +956,8 @@ BOOL BattleMain_SetupCommRotation(u32 *state, BtlMainModule *mainModule) {
         return FALSE;
     }
     if (*state < 7) {
-        if (sCommRotationSetupSteps[*state](mainModule, &mainModule->subSeq)) {
-            mainModule->subSeq = 0;
+        if (sCommRotationSetupSteps[*state](mainModule, &mainModule->subSequence)) {
+            mainModule->subSequence = 0;
             (*state)++;
         }
         return FALSE;
@@ -991,8 +991,8 @@ BOOL BattleMain_SetupCommTriple(u32 *state, BtlMainModule *mainModule) {
         return FALSE;
     }
     if (*state < 7) {
-        if (sCommTripleSetupSteps[*state](mainModule, &mainModule->subSeq)) {
-            mainModule->subSeq = 0;
+        if (sCommTripleSetupSteps[*state](mainModule, &mainModule->subSequence)) {
+            mainModule->subSequence = 0;
             (*state)++;
         }
         return FALSE;
@@ -1028,7 +1028,7 @@ BOOL BattleMain_CommExchangeSyncData(BtlMainModule *mainModule, s32 *state) {
         mainModule->syncData.resultCount = mainModule->setup->resultCount;
         mainModule->syncData.gameTimeLimit = mainModule->setup->gameTimeLimit;
         mainModule->syncData.commandTimeLimit = mainModule->setup->commandTimeLimit;
-        if (BtlSetup_IsBattleType(mainModule, BTL_SETUP_FLAG_PLAYER_CONFIG)) {
+        if (BattleSetup_IsBattleType(mainModule, BATTLE_SETUP_FLAG_PLAYER_CONFIG)) {
             mainModule->syncData.textSpeed = mainModule->textSpeed;
             mainModule->syncData.battleSceneOff = mainModule->battleSceneOff;
         } else {
@@ -1088,7 +1088,7 @@ BOOL BattleMain_CommExchangeParties(BtlMainModule *mainModule, s32 *state) {
             }
             if (mainModule->isServer) {
                 mainModule->partyPacket =
-                    BattleNet_CreatePartyPacket(PokeParty_GetSaveDataSize(), HEAPID_TAIL(mainModule->heapId));
+                    BattleNet_CreatePartyPacket(PokemonParty_GetSaveDataSize(), HEAPID_TAIL(mainModule->heapId));
             }
             mainModule->npcIndex = 0;
             (*state)++;
@@ -1166,7 +1166,7 @@ BOOL BattleMain_CommExchangeTrainers(BtlMainModule *mainModule, s32 *state) {
     u32 i;
     PlayerInfo *info;
     MsgData *msgData;
-    StrBuf *strBuf;
+    StrBuf *stringBuf;
     const u16 *str;
     s32 j;
     u16 name[16];
@@ -1199,21 +1199,23 @@ BOOL BattleMain_CommExchangeTrainers(BtlMainModule *mainModule, s32 *state) {
                     TrainerData_SetFromPlayer(&mainModule->trainers[i], mainModule->heapId, info);
                     if (i != mainModule->playerClientId && setup->hideOpponentNames) {
                         j = 0;
-                        msgData = GFL_MsgSysLoadData(0, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, mainModule->heapId);
-                        strBuf = GFL_MsgDataLoadStrbufNew(msgData, TEXT_HIDDEN_TRAINER_NAME);
-                        GFL_MsgDataFree(msgData);
-                        str = GFL_StrBufGetStringPtr(strBuf);
-                        for (; j < 15 && j < GFL_StrBufGetCharCount(strBuf); j++) {
+                        msgData = GFL_MessageSystemLoadData(0, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT,
+                                                            mainModule->heapId);
+                        stringBuf = GFL_MessageDataLoadStringBufferNew(msgData, TEXT_HIDDEN_TRAINER_NAME);
+                        GFL_MessageDataFree(msgData);
+                        str = GFL_StringBufGetStringPtr(stringBuf);
+                        for (; j < 15 && j < GFL_StringBufGetCharCount(stringBuf); j++) {
                             name[j] = str[j];
                         }
-                        name[j] = GFL_StrBufGetTerminator();
-                        GFL_StrBufFree(strBuf);
+                        name[j] = GFL_StringBufGetTerminator();
+                        GFL_StringBufFree(stringBuf);
                         copyTrainerName(mainModule->trainers[i].playerInfo, name);
-                        GFL_StrBufFree(mainModule->trainers[i].name);
-                        msgData = GFL_MsgSysLoadData(0, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, mainModule->heapId);
-                        strBuf = GFL_MsgDataLoadStrbufNew(msgData, TEXT_HIDDEN_TRAINER_NAME);
-                        GFL_MsgDataFree(msgData);
-                        mainModule->trainers[i].name = strBuf;
+                        GFL_StringBufFree(mainModule->trainers[i].name);
+                        msgData = GFL_MessageSystemLoadData(0, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT,
+                                                            mainModule->heapId);
+                        stringBuf = GFL_MessageDataLoadStringBufferNew(msgData, TEXT_HIDDEN_TRAINER_NAME);
+                        GFL_MessageDataFree(msgData);
+                        mainModule->trainers[i].name = stringBuf;
                     }
                     SetSetupPlayerInfo(mainModule, i, mainModule->trainers[i].playerInfo);
                 }
@@ -1302,7 +1304,7 @@ BOOL BattleMain_CommExchangeChatter(BtlMainModule *mainModule, s32 *state) {
                     chatter = BattleNet_GetChatter(i);
                     if (chatter != NULL) {
                         mainModule->chatters[i] = allocChatotChatterBlk(mainModule->heapId);
-                        MI_CpuCopy8(chatter, mainModule->chatters[i], PerapVoice_GetSize());
+                        MI_CpuCopy8(chatter, mainModule->chatters[i], ChatotVoice_GetSize());
                     }
                 }
                 SetSetupChatterEffect(mainModule, i);
@@ -1362,7 +1364,7 @@ BOOL BattleMain_CommCreateDouble(BtlMainModule *mainModule, s32 *state) {
     BtlSetup *setup = mainModule->setup;
     u8 clientId = mainModule->playerClientId;
     u8 commCompetitor = BattleMain_IsCommCompetitor(setup);
-    u8 positionCount = setup->fieldSituation.multiMode == BTL_MULTI_MODE_NONE ? 2 : 1;
+    u8 positionCount = setup->fieldSituation.multiMode == BATTLE_MULTI_MODE_NONE ? 2 : 1;
     u8 ally;
     u32 i;
 
@@ -1378,7 +1380,7 @@ BOOL BattleMain_CommCreateDouble(BtlMainModule *mainModule, s32 *state) {
             clientId, positionCount, 0, commCompetitor, 0, &mainModule->rand, mainModule->heapId);
         BattleServer_AttachClient(mainModule->server, BattleClient_GetAdapter(mainModule->clients[clientId]), clientId,
                                   positionCount);
-        if (setup->fieldSituation.multiMode == BTL_MULTI_MODE_NET_VS_AI) {
+        if (setup->fieldSituation.multiMode == BATTLE_MULTI_MODE_NET_VS_AI) {
             ally = GetAllyClientID(mainModule, clientId);
             mainModule->clients[1] =
                 BattleClient_Create(mainModule, &mainModule->pokemonCons[0], setup->fieldSituation.commMode,
@@ -1618,7 +1620,7 @@ BOOL BattleMain_AreAllClientsDone(BtlMainModule *mainModule) {
 }
 
 // Layout reconstructed from the opponent-position lookup in the game code.
-u32 BtlSetup_GetBattleStyle(BtlMainModule *mainModule) {
+u32 BattleSetup_GetBattleStyle(BtlMainModule *mainModule) {
     return mainModule->setup->battleStyle;
 }
 
@@ -1631,8 +1633,8 @@ u8 GetBadgeCount(BtlMainModule *mainModule) {
 }
 
 BOOL IsSwitchMode(BtlMainModule *mainModule) {
-    if (BtlSetup_GetBattleType(mainModule) == BTL_TYPE_TRAINER &&
-        BtlSetup_GetBattleStyle(mainModule) == BTL_STYLE_SINGLE && GetCommMode(mainModule) == 0 &&
+    if (BattleSetup_GetBattleType(mainModule) == BTL_TYPE_TRAINER &&
+        BattleSetup_GetBattleStyle(mainModule) == BTL_STYLE_SINGLE && GetCommMode(mainModule) == 0 &&
         GetStudioMode(mainModule) == BTL_STUDIO_MODE_NONE && Config_GetBattleStyle(mainModule->setup->config) == 0) {
         return TRUE;
     }
@@ -1652,12 +1654,12 @@ BOOL IsExpGainEnabled(BtlMainModule *mainModule) {
 
     if (mainModule->setup->battleType <= BTL_TYPE_TRAINER) {
         GFL_OvlLoad(OVERLAY_ID(338));
-        result = IrCheck_IsGenuineCard();
+        result = InfraredCheck_IsGenuineCard();
         GFL_OvlUnload(OVERLAY_ID(338));
         if (!result) {
             return FALSE;
         }
-        if (!BtlSetup_IsBattleType(mainModule, BTL_SETUP_FLAG_200) && !GetStudioMode(mainModule)) {
+        if (!BattleSetup_IsBattleType(mainModule, BATTLE_SETUP_FLAG_200) && !GetStudioMode(mainModule)) {
             return TRUE;
         }
     }
@@ -1705,7 +1707,7 @@ BOOL IsActivePosition(BtlMainModule *mainModule, u32 pos) {
     return pos < GetActivePositionCount(mainModule) * 2;
 }
 
-u32 BtlSetup_GetBattleType(BtlMainModule *mainModule) {
+u32 BattleSetup_GetBattleType(BtlMainModule *mainModule) {
     return mainModule->setup->battleType;
 }
 
@@ -1718,11 +1720,11 @@ u8 GetCommMode(BtlMainModule *mainModule) {
 }
 
 BOOL IsMultiMode(BtlMainModule *mainModule) {
-    return mainModule->setup->fieldSituation.multiMode != BTL_MULTI_MODE_NONE;
+    return mainModule->setup->fieldSituation.multiMode != BATTLE_MULTI_MODE_NONE;
 }
 
 u16 GetWindowBGM(BtlMainModule *mainModule) {
-    return mainModule->setup->fieldSituation.winBgm;
+    return mainModule->setup->fieldSituation.windowBgm;
 }
 
 u16 GetStudioEndingBGM0(BtlMainModule *mainModule) {
@@ -1760,11 +1762,11 @@ PlayerInfo *GetPlayerInfo(BtlMainModule *mainModule) {
 }
 
 BOOL IsMonCaught(BtlMainModule *mainModule, BattleMon *mon) {
-    return PokeDex_IsCaught(mainModule->setup->pokedex, GetBattleMonSpecies(mon));
+    return PokemonDex_IsCaught(mainModule->setup->pokedex, GetBattleMonSpecies(mon));
 }
 
 u32 GetDexCaughtCount(BtlMainModule *mainModule) {
-    return PokeDex_GetCaughtNoNational(mainModule->setup->pokedex);
+    return PokemonDex_GetCaughtNoNational(mainModule->setup->pokedex);
 }
 
 GameData *GetGameData(BtlMainModule *mainModule) {
@@ -1772,12 +1774,12 @@ GameData *GetGameData(BtlMainModule *mainModule) {
 }
 
 void RegisterDexMon(BtlMainModule *mainModule, u8 clientId, BattleMon *mon) {
-    u32 battleType = BtlSetup_GetBattleType(mainModule);
+    u32 battleType = BattleSetup_GetBattleType(mainModule);
     u32 studioMode = GetStudioMode(mainModule);
 
     if (mainModule->setup->noPokedexRegistration != 1 && battleType <= BTL_TYPE_TRAINER &&
         studioMode == BTL_STUDIO_MODE_NONE && clientId != 0) {
-        PokeDex_RegistPkm(mainModule->setup->pokedex, GetSrcData(mon));
+        PokemonDex_RegistPkm(mainModule->setup->pokedex, GetSrcData(mon));
     }
 }
 
@@ -2241,7 +2243,7 @@ u8 ViewPositionToBattlePosition(BtlMainModule *mainModule, u8 index) {
 
 BOOL BattleMain_IsCommMulti(BtlMainModule *mainModule) {
     if (IsMultiMode(mainModule)) {
-        u32 battleType = BtlSetup_GetBattleType(mainModule);
+        u32 battleType = BattleSetup_GetBattleType(mainModule);
 
         if (battleType != BTL_TYPE_TRAINER && battleType != BTL_TYPE_WILD) {
             return TRUE;
@@ -2289,7 +2291,7 @@ u8 GetAllyClientID(BtlMainModule *mainModule, u8 clientId) {
     u8 allyId = (clientId + 2) & 3;
 
     if (!DoesClientExist(mainModule, allyId)) {
-        allyId = BTL_CLIENT_NONE;
+        allyId = BATTLE_CLIENT_NONE;
     }
     return allyId;
 }
@@ -2326,7 +2328,7 @@ void BattleClient_SubItem(BtlMainModule *mainModule, u8 clientId, u16 item) {
     BtlSetup *setup;
 
     setup = mainModule->setup;
-    if (setup->fieldSituation.recPlay == 0 && clientId == mainModule->playerClientId) {
+    if (setup->fieldSituation.recordPlay == 0 && clientId == mainModule->playerClientId) {
         BagSave_SubItem(setup->bag, item, 1, mainModule->heapId);
     }
 }
@@ -2335,7 +2337,7 @@ void BattleClient_AddItem(BtlMainModule *mainModule, u8 clientId, u16 item) {
     BtlSetup *setup;
 
     setup = mainModule->setup;
-    if (setup->fieldSituation.recPlay == 0 && clientId == mainModule->playerClientId) {
+    if (setup->fieldSituation.recordPlay == 0 && clientId == mainModule->playerClientId) {
         BagSave_AddItem(setup->bag, item, 1, mainModule->heapId);
     }
 }
@@ -2351,14 +2353,14 @@ BagCursor *GetBagCursor(BtlMainModule *mainModule) {
 BOOL IsRecordingEnabled(BtlMainModule *mainModule) {
     BtlSetup *setup = mainModule->setup;
 
-    if (setup->recBuffer != 0 && setup->fieldSituation.recPlay == 0) {
+    if (setup->recordBuffer != 0 && setup->fieldSituation.recordPlay == 0) {
         return TRUE;
     }
     return FALSE;
 }
 
 u8 IsRecordPlayMode(BtlMainModule *mainModule) {
-    return mainModule->setup->fieldSituation.recPlay;
+    return mainModule->setup->fieldSituation.recordPlay;
 }
 
 u32 GetStudioMode(BtlMainModule *mainModule) {
@@ -2368,7 +2370,7 @@ u32 GetStudioMode(BtlMainModule *mainModule) {
     return 0;
 }
 
-u32 BtlSetup_GetAlternateFieldVariant(BtlMainModule *mainModule) {
+u32 BattleSetup_GetAlternateFieldVariant(BtlMainModule *mainModule) {
     if (mainModule != NULL) {
         return mainModule->setup->alternateFieldVariant;
     }
@@ -2390,7 +2392,7 @@ u32 IsStudioSkipDisabled(BtlMainModule *mainModule) {
 }
 
 void SetRecordPlayQuit(BtlMainModule *mainModule) {
-    mainModule->setup->recPlayQuit = 1;
+    mainModule->setup->recordPlayQuit = 1;
 }
 
 u32 GetScriptedRulesOutcome(BtlMainModule *mainModule) {
@@ -2405,7 +2407,7 @@ u32 ReturnZero(BtlMainModule *mainModule, u32 flag) {
 }
 
 void BattleMain_StoreSlotNthResult(BtlMainModule *mainModule, u8 pos) {
-    if (mainModule->setup->capturedSlot == BTL_SLOT_NONE) {
+    if (mainModule->setup->capturedSlot == BATTLE_SLOT_NONE) {
         mainModule->setup->capturedSlot = CountClientPositionBefore(mainModule, pos);
     }
 }
@@ -2484,7 +2486,7 @@ void SkipExitBGMFadeOut(BtlMainModule *mainModule) {
 }
 
 void ChangeFriendshipWhenFainted(BtlMainModule *mainModule, BattleMon *mon, BOOL reason) {
-    if (mainModule->setup->battleType <= BTL_TYPE_TRAINER && mainModule->setup->fieldSituation.recPlay == 0) {
+    if (mainModule->setup->battleType <= BTL_TYPE_TRAINER && mainModule->setup->fieldSituation.recordPlay == 0) {
         ChangeFriendship(mainModule, mon, reason ? 5 : 4);
     }
 }
@@ -2503,8 +2505,8 @@ void ChangeFriendship(BtlMainModule *mainModule, BattleMon *mon, u32 reason) {
     src1 = GetSrcData(serverMon);
     src2 = GetSrcData(clientMon);
     field = GetFieldEffectData(mainModule);
-    FriendshipManagerCalc(src1, reason, field->env.zoneId, HEAPID_TAIL(mainModule->heapId));
-    FriendshipManagerCalc(src2, reason, field->env.zoneId, HEAPID_TAIL(mainModule->heapId));
+    FriendshipManagerCalculation(src1, reason, field->env.zoneId, HEAPID_TAIL(mainModule->heapId));
+    FriendshipManagerCalculation(src2, reason, field->env.zoneId, HEAPID_TAIL(mainModule->heapId));
 }
 
 void SyncServerMonMoves(BtlMainModule *mainModule, u8 monId) {
@@ -2583,11 +2585,11 @@ void PokemonCon_CreateClientParty(BtlPokeCon *pokemonCon, BtlMainModule *mainMod
 
     srcParty = GetClientSrcParty(mainModule, clientId, pokemonCon->forServer);
     battleParty = &pokemonCon->parties[clientId];
-    count = PokeParty_GetPkmCount(srcParty);
+    count = PokemonParty_GetPkmCount(srcParty);
     firstMonId = sClientFirstMonIds[clientId];
     pokemonCon->srcParties[clientId] = srcParty;
     for (monId = firstMonId, i = 0; i < count; i++) {
-        pkm = PokeParty_GetPkm(srcParty, i);
+        pkm = PokemonParty_GetPkm(srcParty, i);
         pokemonCon->mons[monId] = BattleMon_Create(pkm, monId, HEAPID_BATTLE);
         AddBattleMonToParty(battleParty, pokemonCon->mons[monId]);
         monId++;
@@ -2596,21 +2598,21 @@ void PokemonCon_CreateClientParty(BtlPokeCon *pokemonCon, BtlMainModule *mainMod
     if (eligible > 0) {
         for (monId = firstMonId, i = 0; i < eligible; monId++) {
             if (GetBattleMonStat(pokemonCon->mons[monId], BATTLEMON_EFFECTIVE_ABILITY) == ABILITY_ILLUSION) {
-                SetIllusionDisguise(pokemonCon->mons[monId], PokeParty_GetPkm(srcParty, eligible));
+                SetIllusionDisguise(pokemonCon->mons[monId], PokemonParty_GetPkm(srcParty, eligible));
             }
             i++;
         }
     }
-    if (BtlSetup_GetBattleType(mainModule) == BTL_TYPE_WILD && clientId == 1) {
+    if (BattleSetup_GetBattleType(mainModule) == BTL_TYPE_WILD && clientId == 1) {
         for (i = 0; i < count; firstMonId++) {
             mon = pokemonCon->mons[firstMonId];
             if (GetBattleMonSpecies(mon) == SPECIES_ZOROARK &&
                 GetBattleMonStat(mon, BATTLEMON_EFFECTIVE_ABILITY) == ABILITY_ILLUSION) {
                 party = GetClientSrcParty(mainModule, 0, pokemonCon->forServer);
                 species = 0;
-                partyCount = PokeParty_GetPkmCount(party);
+                partyCount = PokemonParty_GetPkmCount(party);
                 for (k = 0; k < partyCount; k++) {
-                    u16 partySpecies = PokeParty_GetParam(PokeParty_GetPkm(party, k), PKM_PARAM_SPECIES, NULL);
+                    u16 partySpecies = PokemonParty_GetParam(PokemonParty_GetPkm(party, k), PKM_PARAM_SPECIES, NULL);
 
                     if (partySpecies == SPECIES_RAIKOU) {
                         species = SPECIES_ENTEI;
@@ -2627,7 +2629,7 @@ void PokemonCon_CreateClientParty(BtlPokeCon *pokemonCon, BtlMainModule *mainMod
                 }
                 if (species != 0) {
                     if (mainModule->wildIllusionPkm == NULL) {
-                        mainModule->wildIllusionPkm = PokeParty_NewTempPkm(
+                        mainModule->wildIllusionPkm = PokemonParty_NewTempPkm(
                             species, GetBattleMonStat(mon, BATTLEMON_LEVEL), 0, mainModule->heapId);
                     }
                     SetIllusionDisguise(mon, mainModule->wildIllusionPkm);
@@ -2643,10 +2645,10 @@ s32 GetPartyPkmnEligibleForBattle(PokeParty *party) {
     s32 index;
     PartyPkm *pkm;
 
-    for (index = PokeParty_GetPkmCount(party) - 1; index >= 0; index--) {
-        pkm = PokeParty_GetPkm(party, index);
-        if (PokeParty_GetParam(pkm, (PkmField)PKM_PARAM_IS_EGG, NULL) == 0 &&
-            PokeParty_GetParam(pkm, (PkmField)PKM_PARAM_HP, NULL) != 0) {
+    for (index = PokemonParty_GetPkmCount(party) - 1; index >= 0; index--) {
+        pkm = PokemonParty_GetPkm(party, index);
+        if (PokemonParty_GetParam(pkm, (PkmField)PKM_PARAM_IS_EGG, NULL) == 0 &&
+            PokemonParty_GetParam(pkm, (PkmField)PKM_PARAM_HP, NULL) != 0) {
             return index;
         }
     }
@@ -2677,15 +2679,15 @@ void PokemonCon_StoreClientSrcParty(BtlPokeCon *pokemonCon, BtlMainModule *mainM
 
     srcParty = PokemonCon_GetSrcParty(pokemonCon, clientId);
     party = GetPartyData(pokemonCon, clientId);
-    count = PokeParty_GetPkmCount(srcParty);
-    PokeParty_Init(mainModule->tempParty);
+    count = PokemonParty_GetPkmCount(srcParty);
+    PokemonParty_Init(mainModule->tempParty);
     for (i = 0; i < 6; i++) {
-        disguiseSlots[i] = BTL_SLOT_NONE;
+        disguiseSlots[i] = BATTLE_SLOT_NONE;
     }
     for (i = 0; i < count; i++) {
         mon = BattleParty_GetMon(party, i);
         BattleMon_WriteToSrc(mon, keepBaseForm);
-        PokeParty_AddPkm(mainModule->tempParty, GetSrcData(mon));
+        PokemonParty_AddPkm(mainModule->tempParty, GetSrcData(mon));
         if (IsIllusionEnabled(mon)) {
             disguise = BattleMon_GetViewSrcData(mon);
             for (j = 0; j < count; j++) {
@@ -2696,13 +2698,13 @@ void PokemonCon_StoreClientSrcParty(BtlPokeCon *pokemonCon, BtlMainModule *mainM
             }
         }
     }
-    PokeParty_Copy(mainModule->tempParty, srcParty);
+    PokemonParty_Copy(mainModule->tempParty, srcParty);
     for (i = 0; i < count; i++) {
-        pkm = PokeParty_GetPkm(srcParty, i);
+        pkm = PokemonParty_GetPkm(srcParty, i);
         mon = BattleParty_GetMon(party, i);
         BattleMon_SetSrcData(mon, pkm);
-        if (disguiseSlots[i] != BTL_SLOT_NONE) {
-            SetIllusionDisguise(mon, PokeParty_GetPkm(srcParty, disguiseSlots[i]));
+        if (disguiseSlots[i] != BATTLE_SLOT_NONE) {
+            SetIllusionDisguise(mon, PokemonParty_GetPkm(srcParty, disguiseSlots[i]));
         }
     }
 }
@@ -2718,15 +2720,15 @@ void PokemonCon_StoreClientSrcPartyInOrder(BtlPokeCon *pokemonCon, BtlMainModule
 
     srcParty = PokemonCon_GetSrcParty(pokemonCon, clientId);
     party = GetPartyData(pokemonCon, clientId);
-    count = PokeParty_GetPkmCount(srcParty);
-    PokeParty_Init(mainModule->tempParty);
+    count = PokemonParty_GetPkmCount(srcParty);
+    PokemonParty_Init(mainModule->tempParty);
     firstMonId = sClientFirstMonIds[clientId];
     for (i = 0; i < count; i++) {
         for (j = 0; j < count; j++) {
             mon = BattleParty_GetMon(party, j);
             if (firstMonId + i == GetMonID(mon)) {
                 BattleMon_WriteToSrc(mon, TRUE);
-                PokeParty_AddPkm(mainModule->tempParty, GetSrcData(mon));
+                PokemonParty_AddPkm(mainModule->tempParty, GetSrcData(mon));
                 if (BattleMon_HasAppeared(mon)) {
                     mainModule->setup->appeared[i] = 1;
                 }
@@ -2734,7 +2736,7 @@ void PokemonCon_StoreClientSrcPartyInOrder(BtlPokeCon *pokemonCon, BtlMainModule
             }
         }
     }
-    PokeParty_Copy(mainModule->tempParty, srcParty);
+    PokemonParty_Copy(mainModule->tempParty, srcParty);
 }
 
 PokeParty *PokemonCon_GetSrcParty(BtlPokeCon *pokemonCon, u8 clientId) {
@@ -2808,7 +2810,7 @@ BOOL GetViewPositionChatter(BtlMainModule *mainModule, u32 index, PerapVoice **o
 u8 GetClientChatterEffect(BtlMainModule *mainModule, u8 clientId) {
     if (!IsRecordPlayMode(mainModule)) {
         if (mainModule->chatters[clientId] != NULL && doesChatotExist(mainModule->chatters[clientId])) {
-            return PerapVoice_GetChatterEffect(mainModule->chatters[clientId]);
+            return ChatotVoice_GetChatterEffect(mainModule->chatters[clientId]);
         }
         return 0;
     }
@@ -2822,7 +2824,7 @@ u8 GetClientBattlerCount(BtlMainModule *mainModule, u8 clientId) {
 u8 GetClientBenchStart(BtlMainModule *mainModule, u8 clientId) {
     u8 count = CalculationClientBattlerCount(mainModule, clientId);
 
-    if (BtlSetup_GetBattleStyle(mainModule) == BTL_STYLE_ROTATION) {
+    if (BattleSetup_GetBattleStyle(mainModule) == BTL_STYLE_ROTATION) {
         count += 2;
     }
     return count;
@@ -2873,11 +2875,11 @@ u8 GetOpposingSide(u8 side) {
     return side == 0;
 }
 
-BOOL IsAdjacentOpponent(u8 pos1, u8 pos2) {
+BOOL IsAdjacentOpponent(u8 position1, u8 pos2) {
     const AdjacentOpponentData *data;
     u32 i;
 
-    data = GetAdjacentOpponentData(pos1);
+    data = GetAdjacentOpponentData(position1);
     for (i = 0; i < data->count1; i++) {
         if (pos2 == data->list1[i]) {
             return TRUE;
@@ -3101,7 +3103,7 @@ void UpdatePartyIllusionDisguises(BtlMainModule *mainModule, BattleParty *party,
             break;
         }
     }
-    if (BtlSetup_GetBattleStyle(mainModule) != BTL_STYLE_ROTATION) {
+    if (BattleSetup_GetBattleStyle(mainModule) != BTL_STYLE_ROTATION) {
         i = GetClientPositionCount(mainModule, clientId);
     } else {
         i = 3;
@@ -3172,9 +3174,9 @@ void TrainerData_SetFromPlayer(BattleTrainerData *trainer, HeapID heapId, Player
     } else {
         trainer->trainerClass = getTrainerGender(trainer->playerInfo) == 0 ? 0xb6 : 0xb7;
     }
-    trainer->name = copyTrainerNameToNewStrbuf(trainer->playerInfo->name, HEAPID_BATTLE);
-    PMSData_Clear(&trainer->winWords);
-    PMSData_Clear(&trainer->loseWords);
+    trainer->name = copyTrainerNameToNewStringBuffer(trainer->playerInfo->name, HEAPID_BATTLE);
+    EasyChatData_Clear(&trainer->windowWords);
+    EasyChatData_Clear(&trainer->loseWords);
 }
 
 void TrainerData_SetFromSetup(BattleTrainerData *trainer, const BtlSetupTrainer *src) {
@@ -3184,11 +3186,11 @@ void TrainerData_SetFromSetup(BattleTrainerData *trainer, const BtlSetupTrainer 
     if (src != NULL) {
         trainer->trainerId = src->trainerId;
         trainer->trainerClass = src->trainerClass;
-        trainer->name = GFL_StrBufClone(src->name, HEAPID_BATTLE);
+        trainer->name = GFL_StringBufClone(src->name, HEAPID_BATTLE);
         trainer->aiFlags = src->aiFlags;
         MI_CpuCopy8(src->items, trainer->items, sizeof(trainer->items));
-        PMSData_Copy(&trainer->winWords, &src->winWords);
-        PMSData_Copy(&trainer->loseWords, &src->loseWords);
+        EasyChatData_Copy(&trainer->windowWords, &src->windowWords);
+        EasyChatData_Copy(&trainer->loseWords, &src->loseWords);
     } else {
         trainer->trainerId = 0;
         trainer->trainerClass = 0;
@@ -3196,24 +3198,24 @@ void TrainerData_SetFromSetup(BattleTrainerData *trainer, const BtlSetupTrainer 
         for (i = 0; i < 4; i++) {
             trainer->items[i] = 0;
         }
-        PMSData_Clear(&trainer->winWords);
-        PMSData_Clear(&trainer->loseWords);
+        EasyChatData_Clear(&trainer->windowWords);
+        EasyChatData_Clear(&trainer->loseWords);
     }
 }
 
-void TrainerData_SetFromComm(BattleTrainerData *trainer, const BtlCommTrainerData *src) {
+void TrainerData_SetFromComm(BattleTrainerData *trainer, const BattleCommTrainerData *src) {
     u32 i;
 
     trainer->playerInfo = NULL;
     if (src != NULL) {
         trainer->trainerId = src->trainerId;
         trainer->trainerClass = src->trainerClass;
-        trainer->name = GFL_StrBufCreate(0x20, HEAPID_BATTLE);
-        GFL_StrBufCopyString(trainer->name, src->name, src->nameLength + 1);
+        trainer->name = GFL_StringBufCreate(0x20, HEAPID_BATTLE);
+        GFL_StringBufCopyString(trainer->name, src->name, src->nameLength + 1);
         trainer->aiFlags = src->aiFlags;
         MI_CpuCopy8(src->items, trainer->items, sizeof(trainer->items));
-        PMSData_Copy(&trainer->winWords, &src->winWords);
-        PMSData_Copy(&trainer->loseWords, &src->loseWords);
+        EasyChatData_Copy(&trainer->windowWords, &src->windowWords);
+        EasyChatData_Copy(&trainer->loseWords, &src->loseWords);
     } else {
         trainer->trainerId = 0;
         trainer->trainerClass = 0;
@@ -3221,8 +3223,8 @@ void TrainerData_SetFromComm(BattleTrainerData *trainer, const BtlCommTrainerDat
         for (i = 0; i < 4; i++) {
             trainer->items[i] = 0;
         }
-        PMSData_Clear(&trainer->winWords);
-        PMSData_Clear(&trainer->loseWords);
+        EasyChatData_Clear(&trainer->windowWords);
+        EasyChatData_Clear(&trainer->loseWords);
     }
 }
 
@@ -3250,11 +3252,11 @@ StrBuf *GetClientTrainerName(BtlMainModule *mainModule, u8 clientId, u32 *traine
 }
 
 u32 GetClientAIFlags(BtlMainModule *mainModule, u8 clientId) {
-    if (BtlSetup_GetBattleType(mainModule) == BTL_TYPE_WILD) {
-        if (BtlSetup_IsBattleType(mainModule, BTL_SETUP_FLAG_ROAMING)) {
+    if (BattleSetup_GetBattleType(mainModule) == BTL_TYPE_WILD) {
+        if (BattleSetup_IsBattleType(mainModule, BATTLE_SETUP_FLAG_ROAMING)) {
             return 0x800;
         }
-        if (BtlSetup_GetBattleStyle(mainModule) == BTL_STYLE_DOUBLE) {
+        if (BattleSetup_GetBattleStyle(mainModule) == BTL_STYLE_DOUBLE) {
             return 0x80;
         }
     } else if (IsClientNPCTrainer(mainModule, clientId)) {
@@ -3275,11 +3277,11 @@ u32 GetClientTrainerClass(BtlMainModule *mainModule, u8 clientId) {
 }
 
 PMSData *GetClientTrainerMessage(BtlMainModule *mainModule, u8 clientId, u32 which) {
-    if (BtlSetup_GetBattleType(mainModule) == BTL_TYPE_FACILITY && IsClientNPCTrainer(mainModule, clientId)) {
+    if (BattleSetup_GetBattleType(mainModule) == BTL_TYPE_FACILITY && IsClientNPCTrainer(mainModule, clientId)) {
         if (which == 1) {
             return &mainModule->trainers[clientId].loseWords;
         }
-        return &mainModule->trainers[clientId].winWords;
+        return &mainModule->trainers[clientId].windowWords;
     }
     return NULL;
 }
@@ -3303,10 +3305,10 @@ void BattleMain_CreateSrcParties(BtlMainModule *mainModule) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        mainModule->clientSrcParties[i] = PokeParty_Create(HEAPID_BATTLE);
-        mainModule->serverSrcParties[i] = PokeParty_Create(HEAPID_BATTLE);
+        mainModule->clientSrcParties[i] = PokemonParty_Create(HEAPID_BATTLE);
+        mainModule->serverSrcParties[i] = PokemonParty_Create(HEAPID_BATTLE);
     }
-    mainModule->tempParty = PokeParty_Create(HEAPID_BATTLE);
+    mainModule->tempParty = PokemonParty_Create(HEAPID_BATTLE);
 }
 
 void BattleMain_FreeSrcParties(BtlMainModule *mainModule) {
@@ -3330,34 +3332,34 @@ void BattleMain_FreeSrcParties(BtlMainModule *mainModule) {
 
 void SetClientSrcParty(BtlMainModule *mainModule, u8 clientId, const PokeParty *party) {
     if (mainModule->clientSrcParties[clientId] != NULL) {
-        PokeParty_Init(mainModule->clientSrcParties[clientId]);
-        PokeParty_Init(mainModule->serverSrcParties[clientId]);
-        PokeParty_Copy(party, mainModule->clientSrcParties[clientId]);
-        PokeParty_Copy(party, mainModule->serverSrcParties[clientId]);
-        if (PokeParty_GetPkmCount(mainModule->serverSrcParties[clientId]) != 0) {
-            PokeParty_GetPkm(mainModule->serverSrcParties[clientId], 0);
+        PokemonParty_Init(mainModule->clientSrcParties[clientId]);
+        PokemonParty_Init(mainModule->serverSrcParties[clientId]);
+        PokemonParty_Copy(party, mainModule->clientSrcParties[clientId]);
+        PokemonParty_Copy(party, mainModule->serverSrcParties[clientId]);
+        if (PokemonParty_GetPkmCount(mainModule->serverSrcParties[clientId]) != 0) {
+            PokemonParty_GetPkm(mainModule->serverSrcParties[clientId], 0);
         }
     }
 }
 
 PokeParty *GetClientSrcParty(BtlMainModule *mainModule, u8 clientId, u32 forServer) {
     if (forServer) {
-        if (PokeParty_GetPkmCount(mainModule->serverSrcParties[clientId]) != 0) {
-            PokeParty_GetPkm(mainModule->serverSrcParties[clientId], 0);
+        if (PokemonParty_GetPkmCount(mainModule->serverSrcParties[clientId]) != 0) {
+            PokemonParty_GetPkm(mainModule->serverSrcParties[clientId], 0);
         }
         return mainModule->serverSrcParties[clientId];
     }
     return mainModule->clientSrcParties[clientId];
 }
 
-u32 BtlSetup_IsBattleType(BtlMainModule *mainModule, u32 flag) {
-    return BtlSetup_CheckFlag(mainModule->setup, flag);
+u32 BattleSetup_IsBattleType(BtlMainModule *mainModule, u32 flag) {
+    return BattleSetup_CheckFlag(mainModule->setup, flag);
 }
 
 void IncRecord(BtlMainModule *mainModule, u32 record) {
     BtlSetup *setup = mainModule->setup;
 
-    if (setup->fieldSituation.recPlay == 0) {
+    if (setup->fieldSituation.recordPlay == 0) {
         RecordAddOne(setup->records, record);
     }
 }
@@ -3365,7 +3367,7 @@ void IncRecord(BtlMainModule *mainModule, u32 record) {
 void AddRecord(BtlMainModule *mainModule, u32 record, u32 value) {
     BtlSetup *setup = mainModule->setup;
 
-    if (setup->fieldSituation.recPlay == 0) {
+    if (setup->fieldSituation.recordPlay == 0) {
         RecordAdd(setup->records, record, value);
     }
 }
@@ -3392,7 +3394,7 @@ BOOL IsBagEnabled(BtlMainModule *mainModule) {
         if (BattleMain_IsCommCompetitor(mainModule->setup) == 1) {
             return IsShooterEnabled(mainModule);
         }
-        switch (BtlSetup_GetBattleType(mainModule)) {
+        switch (BattleSetup_GetBattleType(mainModule)) {
         case BTL_TYPE_WILD:
         case BTL_TYPE_TRAINER:
             return TRUE;
@@ -3422,8 +3424,8 @@ void ChangeFriendshipByItem(BtlMainModule *mainModule, BattleMon *mon, u16 item)
     src1 = GetSrcData(serverMon);
     src2 = GetSrcData(clientMon);
     field = GetFieldEffectData(mainModule);
-    FriendshipManagerCalcItem(src1, item, field->env.zoneId, HEAPID_TAIL(mainModule->heapId));
-    FriendshipManagerCalcItem(src2, item, field->env.zoneId, HEAPID_TAIL(mainModule->heapId));
+    FriendshipManagerCalculationItem(src1, item, field->env.zoneId, HEAPID_TAIL(mainModule->heapId));
+    FriendshipManagerCalculationItem(src2, item, field->env.zoneId, HEAPID_TAIL(mainModule->heapId));
 }
 
 void NotifyMonCaught(BtlMainModule *mainModule, BattleMon *mon) {
@@ -3451,7 +3453,7 @@ void BattleMain_StorePartiesToSetup(BtlMainModule *mainModule) {
     u8 slot;
     BattleMon *mon;
 
-    if (mainModule->setup->fieldSituation.recPlay != 0 || GetStudioMode(mainModule) != BTL_STUDIO_MODE_NONE) {
+    if (mainModule->setup->fieldSituation.recordPlay != 0 || GetStudioMode(mainModule) != BTL_STUDIO_MODE_NONE) {
         return;
     }
     if (mainModule->setup->battleType <= BTL_TYPE_TRAINER) {
@@ -3459,31 +3461,31 @@ void BattleMain_StorePartiesToSetup(BtlMainModule *mainModule) {
         party = PokemonCon_GetSrcParty(&mainModule->pokemonCons[1], mainModule->playerClientId);
         if (mainModule->setup->battleType == BTL_TYPE_TRAINER &&
             BattleCalculation_IsBossTrainerClass(GetClientTrainerClass(mainModule, 1))) {
-            FriendshipManagerCalcParty(party, GetFieldEffectData(mainModule)->env.zoneId,
-                                       HEAPID_TAIL(mainModule->heapId));
+            FriendshipManagerCalculationParty(party, GetFieldEffectData(mainModule)->env.zoneId,
+                                              HEAPID_TAIL(mainModule->heapId));
         }
         if (mainModule->setup->battleType == BTL_TYPE_TRAINER) {
-            count = PokeParty_GetPkmCount(party);
+            count = PokemonParty_GetPkmCount(party);
             for (i = 0; i < count; i++) {
-                original = PokeParty_GetPkm(mainModule->setup->party[0], i);
-                pkm = PokeParty_GetPkm(party, i);
-                item = PokeParty_GetParam(original, PKM_PARAM_ITEM, NULL);
+                original = PokemonParty_GetPkm(mainModule->setup->party[0], i);
+                pkm = PokemonParty_GetPkm(party, i);
+                item = PokemonParty_GetParam(original, PKM_PARAM_ITEM, NULL);
                 if (ItemGetParam(item, 0x10) == 0) {
-                    PokeParty_SetParam(pkm, PKM_PARAM_ITEM, item);
-                } else if (item != PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL)) {
-                    PokeParty_SetParam(pkm, PKM_PARAM_ITEM, 0);
+                    PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, item);
+                } else if (item != PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL)) {
+                    PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, 0);
                 }
             }
         }
-        PokeParty_Copy(party, mainModule->setup->party[0]);
-        for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-            PokeParty_GetPkm(party, i);
+        PokemonParty_Copy(party, mainModule->setup->party[0]);
+        for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
+            PokemonParty_GetPkm(party, i);
         }
     }
     if (mainModule->setup->battleType == BTL_TYPE_WILD) {
         clientId = GetOpponentClientID(mainModule, mainModule->playerClientId, 0);
         PokemonCon_StoreClientSrcParty(&mainModule->pokemonCons[1], mainModule, clientId, TRUE);
-        PokeParty_Copy(PokemonCon_GetSrcParty(&mainModule->pokemonCons[1], clientId), mainModule->setup->party[1]);
+        PokemonParty_Copy(PokemonCon_GetSrcParty(&mainModule->pokemonCons[1], clientId), mainModule->setup->party[1]);
     }
     if (mainModule->setup->battleType == BTL_TYPE_CAPTURE_DEMO) {
         return;
@@ -3516,7 +3518,7 @@ void BattleMain_StorePartiesToSetup(BtlMainModule *mainModule) {
 }
 
 BOOL BattleMain_IsCommTrainerBattle(BtlMainModule *mainModule) {
-    switch (BtlSetup_GetBattleType(mainModule)) {
+    switch (BattleSetup_GetBattleType(mainModule)) {
     case BTL_TYPE_FACILITY:
     case BTL_TYPE_COMM:
         return TRUE;
@@ -3528,18 +3530,18 @@ BOOL BattleMain_IsCommTrainerBattle(BtlMainModule *mainModule) {
 u32 BattleMain_DetermineResult(BtlMainModule *mainModule) {
     u32 result;
 
-    if (BtlSetup_GetBattleType(mainModule) == BTL_TYPE_CAPTURE_DEMO) {
-        result = BTL_RESULT_VICTORY;
+    if (BattleSetup_GetBattleType(mainModule) == BTL_TYPE_CAPTURE_DEMO) {
+        result = BATTLE_RESULT_VICTORY;
     } else if (mainModule->commError) {
-        result = BTL_RESULT_6;
-    } else if (mainModule->setup->capturedSlot != BTL_SLOT_NONE) {
-        result = BTL_RESULT_CAPTURE;
+        result = BATTLE_RESULT_6;
+    } else if (mainModule->setup->capturedSlot != BATTLE_SLOT_NONE) {
+        result = BATTLE_RESULT_CAPTURE;
     } else if (BattleClientIDList_GetCount(&mainModule->clientIdList)) {
         result = BattleClientIDList_GetEscapeResult(&mainModule->clientIdList, mainModule->playerClientId,
-                                                    BtlSetup_GetBattleType(mainModule));
+                                                    BattleSetup_GetBattleType(mainModule));
     } else {
         if (mainModule->result == BATTLE_RESULT_NOT_SET) {
-            mainModule->result = BTL_RESULT_VICTORY;
+            mainModule->result = BATTLE_RESULT_VICTORY;
         }
         result = mainModule->result;
     }
@@ -3556,7 +3558,7 @@ u16 GetGameTimeLimit(BtlMainModule *mainModule) {
 }
 
 BOOL IsGameTimeUp(BtlMainModule *mainModule) {
-    if (mainModule->setup->fieldSituation.recPlay == 0) {
+    if (mainModule->setup->fieldSituation.recordPlay == 0) {
         if (mainModule->gameTimeLimit != 0) {
             return BattleClient_IsGameTimeUp(mainModule->clients[mainModule->playerClientId]);
         }
@@ -3568,10 +3570,10 @@ BOOL IsGameTimeUp(BtlMainModule *mainModule) {
 BOOL BattleMain_CheckOwnWindowDone(BtlMainModule *mainModule) {
     BOOL result;
 
-    if (mainModule->setup->fieldSituation.recPlay != 0) {
+    if (mainModule->setup->fieldSituation.recordPlay != 0) {
         result = BattleClient_IsRecordPlayCanceled(mainModule->clients[mainModule->playerClientId]);
         if (result) {
-            mainModule->result = BTL_RESULT_DRAW;
+            mainModule->result = BATTLE_RESULT_DRAW;
         }
         return result;
     }
@@ -3582,7 +3584,7 @@ void SetSetupParty(BtlMainModule *mainModule, u8 clientId, const PokeParty *part
     u8 index = ClientIDToSetupIndex(mainModule->playerClientId, clientId);
 
     if (mainModule->setup->party[index] != NULL) {
-        PokeParty_Copy(party, mainModule->setup->party[index]);
+        PokemonParty_Copy(party, mainModule->setup->party[index]);
     }
 }
 
@@ -3607,8 +3609,8 @@ void BattleMain_StoreRecordData(BtlMainModule *mainModule) {
     if (IsRecordingEnabled(mainModule)) {
         data = BattleClient_GetRecordData(mainModule->clients[mainModule->playerClientId], &size);
         if (data != NULL) {
-            MI_CpuCopy8(data, mainModule->setup->recBuffer, size);
-            mainModule->setup->recSize = size;
+            MI_CpuCopy8(data, mainModule->setup->recordBuffer, size);
+            mainModule->setup->recordSize = size;
             mainModule->setup->rand = mainModule->rand;
         }
     }
@@ -3706,7 +3708,7 @@ void BattleMain_StoreResultStats(BtlMainModule *mainModule) {
     setup->playerNotVeryEffectiveHitCount = BattleServerFlow_GetPlayerNotVeryEffectiveHitCount(flow);
     setup->foeImmuneHitCount = BattleServerFlow_GetFoeImmuneHitCount(flow);
     setup->foeNotVeryEffectiveHitCount = BattleServerFlow_GetFoeNotVeryEffectiveHitCount(flow);
-    if (setup->result == BTL_RESULT_VICTORY) {
+    if (setup->result == BATTLE_RESULT_VICTORY) {
         setup->won = 1;
     }
     party = GetPartyData(&mainModule->pokemonCons[1], 0);
@@ -3743,7 +3745,7 @@ BtlSetup *GetBattleSetupParam(BtlMainModule *mainModule) {
 }
 
 void BattleMain_LoadStudioData(BtlMainModule *mainModule, u8 movie) {
-    mainModule->studioRules = GFL_ArcSysReadHeapNew(ARCID_POKEWOOD_MOVIE, movie, HEAPID_BATTLE);
+    mainModule->studioRules = GFL_ArcSystemReadHeapNew(ARCID_POKEWOOD_MOVIE, movie, HEAPID_BATTLE);
     mainModule->studioWork = GFL_HeapAllocate(HEAPID_BATTLE, 0x14, FALSE, "btl_main.c", 6432);
     BattleScriptedRules_Init(mainModule->studioRules);
     mainModule->studioWork->aiMoveIndex = 0xff;

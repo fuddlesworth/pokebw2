@@ -24,8 +24,8 @@
 #define BEACON_VIEW_MENU_STRING_MAX 4
 
 enum {
-    BEACON_VIEW_MENU_CHECK_YES_NO = 0,
-    BEACON_VIEW_MENU_YES_NO = 1,
+    BEACON_VIEW_MENU_CHECK_YES_NUMBER = 0,
+    BEACON_VIEW_MENU_YES_NUMBER = 1,
     BEACON_VIEW_MENU_CHECK_CLOSE = 2,
 };
 
@@ -60,7 +60,7 @@ typedef struct {
     PrintQueue *queue;
     TCBExManager *tcbManager;
     PrintWindow printWindow;
-} BeaconViewWin;
+} BeaconViewWindow;
 
 // A bitmap shown as OAM, whose text goes through the print queue
 typedef struct {
@@ -72,7 +72,7 @@ typedef struct {
 } BeaconViewOam;
 
 void BeaconView_PlaySE(u32 se);
-void BeaconView_SetActorPos(CellActor *actor, s16 x, s16 y);
+void BeaconView_SetActorPosition(CellActor *actor, s16 x, s16 y);
 // Sets the actor's animation sequence and starts it over
 void BeaconView_SetActorAnim(CellActor *actor, u16 sequence);
 // How long a frame may spend printing: 2000 or 500 OS_GetTick() ticks
@@ -101,11 +101,11 @@ void BeaconViewOam_Free(BeaconViewOam *oam);
 // Prints a string into the window, at once if `now` and otherwise through the print queue, with a task that copies
 // the window to VRAM once it is printed. The window is first filled with `fill` if `clear`. *pending, if given,
 // counts the tasks still running
-void BeaconViewWin_PrintEx(BeaconViewWin *win, const StrBuf *stringBuffer, s16 x, s16 y, u8 fill, u16 color,
-                           int *pending, BOOL now, BOOL clear);
-void BeaconViewWin_Print(BeaconViewWin *win, const StrBuf *stringBuffer, s16 x, s16 y, u8 fill, u16 color, int *pending,
-                         BOOL now);
-// BeaconViewWin_Print for a bitmap OAM, at its top left corner over color 0
+void BeaconViewWindow_PrintEx(BeaconViewWindow *win, const StrBuf *stringBuffer, s16 x, s16 y, u8 fill, u16 color,
+                              int *pending, BOOL now, BOOL clear);
+void BeaconViewWindow_Print(BeaconViewWindow *win, const StrBuf *stringBuffer, s16 x, s16 y, u8 fill, u16 color,
+                            int *pending, BOOL now);
+// BeaconViewWindow_Print for a bitmap OAM, at its top left corner over color 0
 void BeaconViewOam_Print(BeaconViewOam *oam, const StrBuf *stringBuffer, u16 color, int *pending, BOOL now);
 
 // Scrolls the BG's y from 0 to 64 over four frames, or back from 64 to 0 if `back`. *pending counts the tasks still

@@ -111,27 +111,27 @@ void GimmickGC6_Update(Field *field) {
         if (work->effect == EFFECT_MODEL_0) {
             switch (work->frame) {
             case 0:
-                GFL_SndSEPlay(SEQ_SE_SW_GIANTHOLE_01);
+                GFL_SoundSEPlay(SEQ_SE_SW_GIANTHOLE_01);
                 break;
             case 120:
-                GFL_SndSEPlay(SEQ_SE_SW_GIANTHOLE_02);
+                GFL_SoundSEPlay(SEQ_SE_SW_GIANTHOLE_02);
                 break;
             case 290:
-                GFL_SndSEPlay(SEQ_SE_SW_GIANTHOLE_03);
+                GFL_SoundSEPlay(SEQ_SE_SW_GIANTHOLE_03);
                 break;
             case 370:
-                GFL_SndSEPlay(SEQ_SE_SW_GIANTHOLE_04);
+                GFL_SoundSEPlay(SEQ_SE_SW_GIANTHOLE_04);
                 break;
             case 480:
-                GFL_SndSEPlay(SEQ_SE_SW_GIANTHOLE_05);
+                GFL_SoundSEPlay(SEQ_SE_SW_GIANTHOLE_05);
                 break;
             case 498:
-                GFL_SndSEPlay(SEQ_SE_SW_GIANTHOLE_06);
+                GFL_SoundSEPlay(SEQ_SE_SW_GIANTHOLE_06);
                 break;
             }
         } else if (work->effect == EFFECT_MODEL_1) {
             if (work->frame == 5) {
-                GFL_SndSEPlay(SEQ_SE_SW_GIANTHOLE_09);
+                GFL_SoundSEPlay(SEQ_SE_SW_GIANTHOLE_09);
             }
         } else if (work->effect == EFFECT_MODEL_2_OR_3) {
             switch (work->frame) {
@@ -139,13 +139,13 @@ void GimmickGC6_Update(Field *field) {
             case 35:
             case 60:
             case 85:
-                GFL_SndSEPlay(SEQ_SE_FLD_167);
+                GFL_SoundSEPlay(SEQ_SE_FLD_167);
                 break;
             case 13:
             case 38:
             case 63:
             case 88:
-                GFL_SndSEPlay(SEQ_SE_FLD_168);
+                GFL_SoundSEPlay(SEQ_SE_FLD_168);
                 break;
             }
         }
@@ -196,8 +196,8 @@ void GimmickGC6_HideModel3(GameSystem *gsys) {
 
     FieldExpObj_SetActorHidden(work->expObj, 0, MODEL_3, TRUE);
     for (i = 0; i < 2; i++) {
-        FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_3, i), TRUE);
-        FieldExpObj_SetAnm(work->expObj, 0, MODEL_3, i, FALSE);
+        FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_3, i), TRUE);
+        FieldExpObj_SetAnim(work->expObj, 0, MODEL_3, i, FALSE);
     }
 }
 
@@ -226,10 +226,10 @@ static inline void GimmickGC6_InitModel(GiantChasm6Work *work, u16 model, fx32 x
     FieldExpObj_SetActorCulling(work->expObj, 0, model, 0);
     FieldExpObj_SetActorHidden(work->expObj, 0, model, TRUE);
     for (i = 0; i < 2; i++) {
-        anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, i);
-        FieldExpObjAnm_SetLooped(anm, FALSE);
-        FieldExpObjAnm_SetPaused(anm, TRUE);
-        FieldExpObj_SetAnm(work->expObj, 0, model, i, FALSE);
+        anm = FieldExpObj_GetAnimInfo(work->expObj, 0, model, i);
+        FieldExpObjAnim_SetLooped(anm, FALSE);
+        FieldExpObjAnim_SetPaused(anm, TRUE);
+        FieldExpObj_SetAnim(work->expObj, 0, model, i, FALSE);
     }
 }
 static void GimmickGC6_Init(GiantChasm6Work *work) {
@@ -256,11 +256,11 @@ static void GimmickGC6_PlayModel(FieldExpObjSystem *expObj, u16 model) {
 
     FieldExpObj_SetActorHidden(expObj, 0, model, FALSE);
     for (i = 0; i < count; i++) {
-        anm = FieldExpObj_GetAnmInfo(expObj, 0, model, i);
-        FieldExpObj_SetAnm(expObj, 0, model, i, TRUE);
-        FieldExpObj_SetAnmFrame(expObj, 0, model, i, 0);
-        FieldExpObjAnm_SetLooped(anm, FALSE);
-        FieldExpObjAnm_SetPaused(anm, FALSE);
+        anm = FieldExpObj_GetAnimInfo(expObj, 0, model, i);
+        FieldExpObj_SetAnim(expObj, 0, model, i, TRUE);
+        FieldExpObj_SetAnimFrame(expObj, 0, model, i, 0);
+        FieldExpObjAnim_SetLooped(anm, FALSE);
+        FieldExpObjAnim_SetPaused(anm, FALSE);
     }
 }
 

@@ -294,7 +294,7 @@ static void IrcRhythmGraphic_VBlank(TCB *tcb, void *data);
 static void IrcRhythmBG_Init(IrcRhythmBG *bg, HeapID heapId);
 static void IrcRhythmBG_Free(IrcRhythmBG *bg);
 static void IrcRhythmBG_VBlank(IrcRhythmBG *bg);
-static void IrcRhythmCellActor_Init(IrcRhythmCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void IrcRhythmCellActor_Init(IrcRhythmCellActor *cellActor, const BGSystemVRAMConfig *vramConfig, HeapID heapId);
 static void IrcRhythmCellActor_Free(IrcRhythmCellActor *cellActor);
 static void IrcRhythmCellActor_Update(IrcRhythmCellActor *cellActor);
 static void IrcRhythmCellActor_VBlank(IrcRhythmCellActor *cellActor);
@@ -368,14 +368,14 @@ static const NetCommand sIrcRhythmCommands[1] = {
     { IrcRhythmNet_OnReceive, IrcRhythmNet_GetBuffer },
 };
 
-static const BGSysLCDConfig sIrcRhythmLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_1, GX_BG0_AS_2D };
+static const BGSystemLCDConfig sIrcRhythmLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_1, GX_BG0_AS_2D };
 
 static const u32 sIrcRhythmBGModes[BG_COUNT] = { BGMODE_TEXT, BGMODE_TEXT, BGMODE_TEXT,  BGMODE_TEXT,
                                                  BGMODE_TEXT, BGMODE_TEXT, BGMODE_AFFINE };
 
 static const u32 sIrcRhythmBGs[BG_COUNT] = { 0, 1, 2, 4, 5, 6, 7 };
 
-static const BGSysVRAMConfig sIrcRhythmVRAMConfig = {
+static const BGSystemVRAMConfig sIrcRhythmVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,        GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -421,7 +421,7 @@ static BOOL IrcRhythmCheck_Init(GameProc *proc, u32 *state, void *param, void *w
         GSYS_GetGameCommSystem(wk->param->gsys);
     }
     IrcRhythmWindow_Init(&wk->messageWindow, 5, 1, 18, 30, 5, 8, HEAP_ID);
-    BmpWin_DrawFrame(wk->messageWindow.window, 0, (u16)wk->graphic.bg.frameChars, 6);
+    BmpWindow_DrawFrame(wk->messageWindow.window, 0, (u16)wk->graphic.bg.frameChars, 6);
     IrcRhythmFlash_Init(&wk->flash, HEAP_ID);
     if (wk->param->gsys != NULL) {
         IrcRhythmWindow_PrintMessagePlayer(&wk->messageWindow, &wk->text, IrRhythmCheck_Text_TapTouchScreen10,
@@ -432,10 +432,10 @@ static BOOL IrcRhythmCheck_Init(GameProc *proc, u32 *state, void *param, void *w
     IrcRhythmCountdown_Init(&wk->countdown, &wk->graphic, HEAP_ID);
     IrcRhythmWindow_InitWithColor(&wk->titleWindow, 7, 6, 3, 20, 5, 8, 1, TRUE, HEAP_ID);
     IrcRhythmWindow_PrintMessageCentered(&wk->titleWindow, &wk->text, IrRhythmCheck_Text_RhythmCheck);
-    GFL_BGSysScaleBGReq(7, BG_SCALE_SET_X, 0x1000);
-    GFL_BGSysScaleBGReq(7, BG_SCALE_SET_Y, 0x1000);
-    GFL_BGSysAdjustBGOriginReq(7, BG_CENTER_SET_X, 0x80);
-    GFL_BGSysAdjustBGOriginReq(7, BG_CENTER_SET_Y, 0x28);
+    GFL_BGSystemScaleBGRequest(7, BG_SCALE_SET_X, 0x1000);
+    GFL_BGSystemScaleBGRequest(7, BG_SCALE_SET_Y, 0x1000);
+    GFL_BGSystemAdjustBGOriginRequest(7, BG_CENTER_SET_X, 0x80);
+    GFL_BGSystemAdjustBGOriginRequest(7, BG_CENTER_SET_Y, 0x28);
     IrcRhythmWindow_InitWithColor(&wk->hintWindow, 2, 8, 10, 16, 2, 13, 0, FALSE, HEAP_ID);
     IrcRhythmNet_Init(&wk->net, wk->param->sys);
     IrcRhythmData_Clear(&wk->data);
@@ -524,11 +524,11 @@ static BOOL IrcRhythmCheck_Main(GameProc *proc, u32 *state, void *param, void *w
 
 static void IrcRhythmGraphic_Create(IrcRhythmGraphic *graphic, HeapID heapId) {
     MI_CpuFill8(graphic, 0, sizeof(IrcRhythmGraphic));
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sIrcRhythmVRAMConfig);
-    GFL_BGSysSetDisplayLayout(0);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sIrcRhythmVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(0);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
     IrcRhythmCellActor_Init(&graphic->cellActor, &sIrcRhythmVRAMConfig, heapId);
     IrcRhythmBG_Init(&graphic->bg, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(IrcRhythmGraphic_VBlank, graphic, 0);
@@ -563,86 +563,87 @@ static void IrcRhythmBG_Init(IrcRhythmBG *bg, HeapID heapId) {
     ArcTool *arc;
     int i;
 
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sIrcRhythmLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sIrcRhythmLCDConfig);
     for (i = 0; i < BG_COUNT; i++) {
-        GFL_BGSysCreateBG(sIrcRhythmBGs[i], &sIrcRhythmBGSetups[i], sIrcRhythmBGModes[i]);
-        GFL_BGSysClearBG(sIrcRhythmBGs[i]);
-        GFL_BGSysSetBGEnabled(sIrcRhythmBGs[i], TRUE);
+        GFL_BGSystemCreateBG(sIrcRhythmBGs[i], &sIrcRhythmBGSetups[i], sIrcRhythmBGModes[i]);
+        GFL_BGSystemClearBG(sIrcRhythmBGs[i]);
+        GFL_BGSystemSetBGEnabled(sIrcRhythmBGs[i], TRUE);
     }
-    arc = GFL_ArcSysCreateFileHandle(ARCID_IRC_COMPAT, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_IRC_COMPAT, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, PALTYPE_MAIN_BG, 0, 0, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, PALTYPE_SUB_BG, 0, 0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 36, 1, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 0, 6, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 48, 4, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 37, 1, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 4, 6, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 47, 4, 0, 0, FALSE, heapId);
-    GFL_BGSysFillChar(5, 0, 1, 0);
-    bg->frameChars = GFL_BGSysLoadArcNCGRDynamic(arc, 49, 5, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 36, 1, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 0, 6, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 48, 4, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 37, 1, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 4, 6, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 47, 4, 0, 0, FALSE, heapId);
+    GFL_BGSystemFillChar(5, 0, 1, 0);
+    bg->frameChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 49, 5, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x1a0, 0x20, heapId);
-    GFL_BGSysFillChar(2, 0, 1, 0);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x1a0, 0x20, heapId);
+    GFL_BGSystemFillChar(2, 0, 1, 0);
 }
 
 static void IrcRhythmBG_Free(IrcRhythmBG *bg) {
     int i;
 
-    GFL_BGSysFreeFilledChar(2, 1, 0);
-    GFL_BGSysFreeCharMemory(5, (u16)bg->frameChars, (u16)(bg->frameChars >> 16));
-    GFL_BGSysFreeFilledChar(5, 1, 0);
+    GFL_BGSystemFreeFilledChar(2, 1, 0);
+    GFL_BGSystemFreeCharMemory(5, (u16)bg->frameChars, (u16)(bg->frameChars >> 16));
+    GFL_BGSystemFreeFilledChar(5, 1, 0);
     for (i = 0; i < BG_COUNT; i++) {
-        GFL_BGSysReleaseBG(sIrcRhythmBGs[i]);
+        GFL_BGSystemReleaseBG(sIrcRhythmBGs[i]);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
 }
 
 static void IrcRhythmBG_VBlank(IrcRhythmBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
-static void IrcRhythmCellActor_Init(IrcRhythmCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+static void IrcRhythmCellActor_Init(IrcRhythmCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
+                                    HeapID heapId) {
     ArcTool *arc;
-    ClActorSetup setup;
+    CellActorSetup setup;
     int i;
 
     MI_CpuFill8(cellActor, 0, sizeof(IrcRhythmCellActor));
-    ClActSys_Create(&gClActSysSetupSplitScreens, vramConfig, heapId);
-    cellActor->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(cellActor->unit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_IRC_COMPAT, heapId);
-    cellActor->palette = ClActSys_LoadPltt(arc, 35, CLACT_VRAM_MAIN, 0, heapId);
-    cellActor->chars = ClActSys_LoadChars(arc, 34, FALSE, CLACT_VRAM_MAIN, heapId);
-    cellActor->cellAnims = ClActSys_LoadCellAnims(arc, 33, 32, heapId);
-    cellActor->countdownPalette = ClActSys_LoadPlttRange(arc, 12, CLACT_VRAM_MAIN, 0xe0, 12, 1, heapId);
-    cellActor->countdownChars = ClActSys_LoadChars(arc, 11, FALSE, CLACT_VRAM_MAIN, heapId);
-    cellActor->countdownCellAnims = ClActSys_LoadCellAnims(arc, 10, 9, heapId);
-    cellActor->subPalette = ClActSys_LoadPltt(arc, 35, CLACT_VRAM_SUB, 0, heapId);
-    cellActor->subChars = ClActSys_LoadChars(arc, 34, FALSE, CLACT_VRAM_SUB, heapId);
-    cellActor->subCellAnims = ClActSys_LoadCellAnims(arc, 33, 32, heapId);
+    CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, vramConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(128, 0, heapId);
+    CellActorUnit_UseSystemRenderer(cellActor->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_IRC_COMPAT, heapId);
+    cellActor->palette = CellActorSystem_LoadPltt(arc, 35, CELL_ACTOR_VRAM_MAIN, 0, heapId);
+    cellActor->chars = CellActorSystem_LoadChars(arc, 34, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+    cellActor->cellAnims = CellActorSystem_LoadCellAnims(arc, 33, 32, heapId);
+    cellActor->countdownPalette = CellActorSystem_LoadPlttRange(arc, 12, CELL_ACTOR_VRAM_MAIN, 0xe0, 12, 1, heapId);
+    cellActor->countdownChars = CellActorSystem_LoadChars(arc, 11, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+    cellActor->countdownCellAnims = CellActorSystem_LoadCellAnims(arc, 10, 9, heapId);
+    cellActor->subPalette = CellActorSystem_LoadPltt(arc, 35, CELL_ACTOR_VRAM_SUB, 0, heapId);
+    cellActor->subChars = CellActorSystem_LoadChars(arc, 34, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
+    cellActor->subCellAnims = CellActorSystem_LoadCellAnims(arc, 33, 32, heapId);
     GFL_ArcToolFree(arc);
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     for (i = 0; i < PARTICLE_COUNT; i++) {
-        cellActor->actors[i] = ClActor_Create(cellActor->unit, cellActor->chars, cellActor->palette,
-                                              cellActor->cellAnims, &setup, CLACT_SURFACE_MAIN, heapId);
-        ClActor_SetVisible(cellActor->actors[i], FALSE);
-        ClActor_SetBgPriority(cellActor->actors[i], 3);
-        ClActor_SetAutoAnim(cellActor->actors[i], TRUE);
-        ClActor_SetSequence(cellActor->actors[i], 0);
+        cellActor->actors[i] = CellActor_Create(cellActor->unit, cellActor->chars, cellActor->palette,
+                                                cellActor->cellAnims, &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
+        CellActor_SetVisible(cellActor->actors[i], FALSE);
+        CellActor_SetBgPriority(cellActor->actors[i], 3);
+        CellActor_SetAutoAnim(cellActor->actors[i], TRUE);
+        CellActor_SetSequence(cellActor->actors[i], 0);
     }
     setup.x = 128;
     setup.y = 96;
     for (i = COUNTDOWN_ACTOR; i < COUNTDOWN_ACTOR + 3; i++) {
         setup.sequence = i - 30;
-        cellActor->actors[i] = ClActor_Create(cellActor->unit, cellActor->countdownChars, cellActor->countdownPalette,
-                                              cellActor->countdownCellAnims, &setup, CLACT_SURFACE_MAIN, heapId);
-        ClActor_SetVisible(cellActor->actors[i], FALSE);
-        ClActor_SetPalette(cellActor->actors[i], 0, TRUE);
+        cellActor->actors[i] = CellActor_Create(cellActor->unit, cellActor->countdownChars, cellActor->countdownPalette,
+                                                cellActor->countdownCellAnims, &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
+        CellActor_SetVisible(cellActor->actors[i], FALSE);
+        CellActor_SetPalette(cellActor->actors[i], 0, TRUE);
     }
 }
 
@@ -651,29 +652,29 @@ static void IrcRhythmCellActor_Free(IrcRhythmCellActor *cellActor) {
 
     for (i = 0; i < CELL_ACTOR_COUNT; i++) {
         if (cellActor->actors[i] != NULL) {
-            ClActor_Delete(cellActor->actors[i]);
+            CellActor_Delete(cellActor->actors[i]);
         }
     }
-    ClActSys_FreePltt(cellActor->palette);
-    ClActSys_FreeChars(cellActor->chars);
-    ClActSys_FreeCellAnims(cellActor->cellAnims);
-    ClActSys_FreePltt(cellActor->subPalette);
-    ClActSys_FreeChars(cellActor->subChars);
-    ClActSys_FreeCellAnims(cellActor->subCellAnims);
-    ClActSys_FreePltt(cellActor->countdownPalette);
-    ClActSys_FreeChars(cellActor->countdownChars);
-    ClActSys_FreeCellAnims(cellActor->countdownCellAnims);
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorSystem_FreePltt(cellActor->palette);
+    CellActorSystem_FreeChars(cellActor->chars);
+    CellActorSystem_FreeCellAnims(cellActor->cellAnims);
+    CellActorSystem_FreePltt(cellActor->subPalette);
+    CellActorSystem_FreeChars(cellActor->subChars);
+    CellActorSystem_FreeCellAnims(cellActor->subCellAnims);
+    CellActorSystem_FreePltt(cellActor->countdownPalette);
+    CellActorSystem_FreeChars(cellActor->countdownChars);
+    CellActorSystem_FreeCellAnims(cellActor->countdownCellAnims);
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(IrcRhythmCellActor));
 }
 
 static void IrcRhythmCellActor_Update(IrcRhythmCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void IrcRhythmCellActor_VBlank(IrcRhythmCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static CellActor *IrcRhythmCellActor_GetActor(IrcRhythmCellActor *cellActor, int index) {
@@ -696,15 +697,15 @@ static void IrcRhythmText_Init(IrcRhythmText *text, int fontType, HeapID heapId)
         break;
     }
     text->queue = PrintQueue_CreateDefault(heapId);
-    text->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_RHYTHM_CHECK, heapId);
+    text->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_RHYTHM_CHECK, heapId);
     text->wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x1c0, 0x20, heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x1c0, 0x20, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x1c0, 0x20, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x1c0, 0x20, heapId);
 }
 
 static void IrcRhythmText_Free(IrcRhythmText *text) {
     GFL_WordSetSystemFree(text->wordSet);
-    GFL_MsgDataFree(text->msgData);
+    GFL_MessageDataFree(text->msgData);
     PrintQueue_Free(text->queue);
     GFL_FontFree(text->font);
     MI_CpuFill8(text, 0, sizeof(IrcRhythmText));
@@ -734,27 +735,27 @@ static void IrcRhythmWindow_Init(IrcRhythmWindow *win, u8 bg, u8 x, u8 y, u8 wid
                                  HeapID heapId) {
     MI_CpuFill8(win, 0, sizeof(IrcRhythmWindow));
     win->color = 15;
-    win->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, TRUE);
-    win->stringBuffer = GFL_StrBufCreate(255, heapId);
+    win->window = BmpWindow_CreateDynamic(bg, x, y, width, height, palette, TRUE);
+    win->stringBuffer = GFL_StringBufCreate(255, heapId);
     PrintWindow_Init(&win->printWindow, win->window);
     IrcRhythmWindow_Clear(win);
-    BmpWin_TransferNow(win->window);
+    BmpWindow_TransferNow(win->window);
 }
 
 static void IrcRhythmWindow_InitWithColor(IrcRhythmWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette,
                                           u16 color, u8 fromEnd, HeapID heapId) {
     MI_CpuFill8(win, 0, sizeof(IrcRhythmWindow));
     win->color = color;
-    win->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, fromEnd);
-    win->stringBuffer = GFL_StrBufCreate(255, heapId);
+    win->window = BmpWindow_CreateDynamic(bg, x, y, width, height, palette, fromEnd);
+    win->stringBuffer = GFL_StringBufCreate(255, heapId);
     PrintWindow_Init(&win->printWindow, win->window);
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    BmpWin_TransferNow(win->window);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
+    BmpWindow_TransferNow(win->window);
 }
 
 static void IrcRhythmWindow_Free(IrcRhythmWindow *win) {
-    GFL_StrBufFree(win->stringBuffer);
-    BmpWin_Free(win->window);
+    GFL_StringBufFree(win->stringBuffer);
+    BmpWindow_Free(win->window);
     MI_CpuFill8(win, 0, sizeof(IrcRhythmWindow));
 }
 
@@ -768,8 +769,8 @@ static void IrcRhythmWindow_PrintMessage(IrcRhythmWindow *win, IrcRhythmText *te
     PrintQueue *queue = IrcRhythmText_GetQueue(text);
     Font *font = IrcRhythmText_GetFont(text);
 
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, win->stringBuffer);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
+    GFL_MessageDataLoadStringBuffer(msgData, msgId, win->stringBuffer);
     PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->stringBuffer, font);
 }
 
@@ -784,10 +785,10 @@ static void IrcRhythmWindow_PrintMessageCenteredColor(IrcRhythmWindow *win, IrcR
     u16 x;
     u16 y;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, win->stringBuffer);
-    x = BmpWin_GetSizeX(win->window) * 4;
-    y = BmpWin_GetSizeY(win->window) * 4;
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
+    GFL_MessageDataLoadStringBuffer(msgData, msgId, win->stringBuffer);
+    x = BmpWindow_GetSizeX(win->window) * 4;
+    y = BmpWindow_GetSizeY(win->window) * 4;
     x -= (u16)(GFL_FontGetBlockWidth(win->stringBuffer, font, 0) / 2);
     y -= (u16)(GFL_FontGetBlockHeight(win->stringBuffer, font) / 2);
     PrintWindow_Print(&win->printWindow, queue, x, y, win->stringBuffer, font, color);
@@ -801,21 +802,21 @@ static void IrcRhythmWindow_PrintMessagePlayer(IrcRhythmWindow *win, IrcRhythmTe
     MsgData *msgData;
     StrBuf *format;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
     wordSet = IrcRhythmText_GetWordSet(text);
     msgData = IrcRhythmText_GetMessageData(text);
     copyVarForText(wordSet, 0, &other->trainer);
-    format = GFL_MsgDataLoadStrbufNew(msgData, msgId);
-    GFL_WordSetFormatStrbuf(wordSet, win->stringBuffer, format);
-    GFL_StrBufFree(format);
+    format = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+    GFL_WordSetFormatStringBuffer(wordSet, win->stringBuffer, format);
+    GFL_StringBufFree(format);
     queue = IrcRhythmText_GetQueue(text);
     font = IrcRhythmText_GetFont(text);
     PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->stringBuffer, font);
 }
 
 static void IrcRhythmWindow_Clear(IrcRhythmWindow *win) {
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    BmpWin_FlushChar(win->window);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
+    BmpWindow_FlushChar(win->window);
 }
 
 static void IrcRhythmCountdown_Init(IrcRhythmCountdown *countdown, IrcRhythmGraphic *graphic, HeapID heapId) {
@@ -834,19 +835,19 @@ static void IrcRhythmCountdown_Free(IrcRhythmCountdown *countdown) {
 static void IrcRhythmCountdown_Update(IrcRhythmCountdown *countdown) {
     if (countdown->active) {
         if (countdown->frame == 0) {
-            GFL_SndSEPlay(SEQ_SE_SYS_43);
-            ClActor_SetVisible(countdown->actor, TRUE);
-            ClActor_SetSequence(countdown->actor, 4 - countdown->count);
+            GFL_SoundSEPlay(SEQ_SE_SYS_43);
+            CellActor_SetVisible(countdown->actor, TRUE);
+            CellActor_SetSequence(countdown->actor, 4 - countdown->count);
         }
         if (countdown->frame++ >= COUNTDOWN_FRAME_COUNT) {
             countdown->frame = 0;
             countdown->count++;
         }
         if (countdown->count == COUNTDOWN_COUNT) {
-            GFL_SndSEPlay(SEQ_SE_SYS_44);
+            GFL_SoundSEPlay(SEQ_SE_SYS_44);
             countdown->done = TRUE;
             countdown->active = FALSE;
-            ClActor_SetVisible(countdown->actor, FALSE);
+            CellActor_SetVisible(countdown->actor, FALSE);
         }
     }
 }
@@ -878,7 +879,7 @@ static void IrcRhythmCheck_StepStart(IrcRhythmCheckWork *wk, u16 *state) {
         *state = START_HIDE_BG;
         break;
     case START_HIDE_BG:
-        GFL_BGSysSetBGEnabled(2, FALSE);
+        GFL_BGSystemSetBGEnabled(2, FALSE);
         *state = START_COUNTDOWN;
         break;
     case START_COUNTDOWN:
@@ -933,7 +934,7 @@ static void IrcRhythmCheck_StepTap(IrcRhythmCheckWork *wk, u16 *state) {
         if (!wk->scoring) {
             IrcRhythmWindow_PrintMessage(&wk->messageWindow, &wk->text, IrRhythmCheck_Text_CheckCompleteCreateInfrared,
                                          0, 0);
-            GFL_SndSEPlay(SEQ_SE_SYS_21);
+            GFL_SoundSEPlay(SEQ_SE_SYS_21);
             wk->scoring = TRUE;
         }
         if (wk->scoring) {
@@ -996,7 +997,7 @@ static void IrcRhythmCheck_StepResult(IrcRhythmCheckWork *wk, u16 *state) {
         if (wk->timer < CONNECTED_FRAMES) {
             break;
         }
-        GFL_SndSEPlay(SEQ_SE_SYS_12);
+        GFL_SoundSEPlay(SEQ_SE_SYS_12);
         IrcRhythmWindow_PrintMessage(&wk->messageWindow, &wk->text, IrRhythmCheck_Text_YouveCreatedInfraredConnection,
                                      0, 0);
         *state = RESULT_WAIT_SCORE;
@@ -1135,7 +1136,7 @@ static int IrcRhythmData_GetTapGrade(IrcRhythmData *data) {
             }
         }
     }
-    GFL_SndSEPlay(sound);
+    GFL_SoundSEPlay(sound);
     return grade;
 }
 
@@ -1421,7 +1422,7 @@ static void IrcRhythmParticle_Init(IrcRhythmParticle *particle, CellActor *actor
 static void IrcRhythmParticle_Update(IrcRhythmParticle *particle) {
     VecFx32 dir;
     VecFx32 current;
-    ClActorPos pos;
+    CellActorPosition pos;
     fx32 length;
 
     if (particle->active) {
@@ -1440,10 +1441,10 @@ static void IrcRhythmParticle_Update(IrcRhythmParticle *particle) {
             pos.x = particle->end.x;
             pos.y = particle->end.y;
 #endif
-            ClActor_SetVisible(particle->actor, FALSE);
+            CellActor_SetVisible(particle->actor, FALSE);
             particle->active = FALSE;
         }
-        ClActor_SetSurfacePos(particle->actor, &pos, particle->surface);
+        CellActor_SetSurfacePosition(particle->actor, &pos, particle->surface);
     }
 }
 
@@ -1454,8 +1455,8 @@ static void IrcRhythmParticle_Start(IrcRhythmParticle *particle, const IrcRhythm
     VEC_Set(&particle->end, FX32_CONST(to->x), FX32_CONST(to->y), 0);
     particle->frame = 0;
     particle->duration = duration;
-    ClActor_SetVisible(particle->actor, TRUE);
-    ClActor_SetPalette(particle->actor, (u8)palette, TRUE);
+    CellActor_SetVisible(particle->actor, TRUE);
+    CellActor_SetPalette(particle->actor, (u8)palette, TRUE);
 }
 
 static BOOL IrcRhythmParticle_IsActive(IrcRhythmParticle *particle) {

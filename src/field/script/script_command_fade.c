@@ -254,9 +254,9 @@ static GameEventReturnCode FieldFadeEvent_Callback(GameEvent *event, u32 *state,
             break;
         }
         if (resetLCD == TRUE) {
-            enabledBGs = GFL_BGSysGetEnabledBGsA();
+            enabledBGs = GFL_BGSystemGetEnabledBGsA();
             FieldG2D_SetLCDConfig();
-            GFL_BGSysSetEnabledBGsA(enabledBGs);
+            GFL_BGSystemSetEnabledBGsA(enabledBGs);
             FieldG2D_Prepare3DSurface(fade->field);
         }
         break;

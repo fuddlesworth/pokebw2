@@ -52,7 +52,7 @@ StaActEffect *StageEffect_AddEffect(StaActEffectSys *sys, u32 fileId) {
     }
     effect->ptc = Particle_CreateSystem(effect->ptcWork, sizeof(effect->ptcWork), FALSE, sys->heapId);
     res = Particle_ReadResource(ARCID_MUSICAL, fileId, sys->heapId);
-    Particle_SetResource(effect->ptc, res, FALSE, GFL_VBlankGetTCBMgr());
+    Particle_SetResource(effect->ptc, res, FALSE, GFL_VBlankGetTCBManager());
     for (i = 0; i < STAGE_EFFECT_EMITTER_MAX; i++) {
         effect->emitters[i].emitter = NULL;
     }

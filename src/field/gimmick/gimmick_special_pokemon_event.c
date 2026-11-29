@@ -35,14 +35,14 @@ GameEvent *SpecialPokemonEvent_CreateJump(GameSystem *gsys, u16 mode, const VecF
 
     if (mode == 0) {
         actor = 0;
-        GFL_SndSEPlay(SEQ_SE_NAGERU);
+        GFL_SoundSEPlay(SEQ_SE_NAGERU);
     }
     FieldExpObj_GetActorMatrixPtr(system, 0, actor)->translation = *start;
     FieldExpObj_SetActorHidden(system, 0, actor, FALSE);
     for (i = 0; i < 3; i++) {
-        FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(system, 0, actor, i), TRUE);
-        FieldExpObj_SetAnm(system, 0, actor, i, FALSE);
-        FieldExpObj_SetAnmFrame(system, 0, actor, i, 0);
+        FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(system, 0, actor, i), TRUE);
+        FieldExpObj_SetAnim(system, 0, actor, i, FALSE);
+        FieldExpObj_SetAnimFrame(system, 0, actor, i, 0);
     }
     work->start = *start;
     work->end = *end;
@@ -64,16 +64,16 @@ void SpecialPokemonEvent_Appear(GameSystem *gsys, u16 mode, const VecFx32 *pos) 
     system = Field_GetExpObjSystem(field);
     if (mode == 0) {
         actor = 0;
-        GFL_SndSEPlay(SEQ_SE_BOWA2);
+        GFL_SoundSEPlay(SEQ_SE_BOWA2);
     } else {
-        GFL_SndSEPlay(SEQ_SE_FLD_146);
+        GFL_SoundSEPlay(SEQ_SE_FLD_146);
     }
     FieldExpObj_GetActorMatrixPtr(system, 0, actor)->translation = *pos;
     FieldExpObj_SetActorHidden(system, 0, actor, FALSE);
     for (i = 0; i < 3; i++) {
-        FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(system, 0, actor, i), FALSE);
-        FieldExpObj_SetAnm(system, 0, actor, i, TRUE);
-        FieldExpObj_SetAnmFrame(system, 0, actor, i, 0);
+        FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(system, 0, actor, i), FALSE);
+        FieldExpObj_SetAnim(system, 0, actor, i, TRUE);
+        FieldExpObj_SetAnimFrame(system, 0, actor, i, 0);
     }
 }
 
@@ -159,7 +159,7 @@ static GameEventReturnCode SpecialPokemonEvent_WaitAnimEnd(GameEvent *event, u32
     if (work->mode == 0) {
         actor = 0;
     }
-    if (FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(system, 0, actor, 0))) {
+    if (FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(system, 0, actor, 0))) {
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -177,9 +177,9 @@ GameEvent *SpecialPokemonEvent_CreateAppear(GameSystem *gsys, const VecFx32 *pos
     FieldExpObj_GetActorMatrixPtr(system, 0, 2)->translation = *pos;
     FieldExpObj_SetActorHidden(system, 0, 2, FALSE);
     for (i = 0; i < 3; i++) {
-        FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(system, 0, 2, i), FALSE);
-        FieldExpObj_SetAnm(system, 0, 2, i, TRUE);
-        FieldExpObj_SetAnmFrame(system, 0, 2, i, 0);
+        FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(system, 0, 2, i), FALSE);
+        FieldExpObj_SetAnim(system, 0, 2, i, TRUE);
+        FieldExpObj_SetAnimFrame(system, 0, 2, i, 0);
     }
     return GameEvent_Create(gsys, NULL, SpecialPokemonEvent_AppearMain, 0);
 }
@@ -216,7 +216,7 @@ static GameEventReturnCode SpecialPokemonEvent_AppearMain(GameEvent *event, u32 
             }
         }
     }
-    if (FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(system, 0, 2, 0))) {
+    if (FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(system, 0, 2, 0))) {
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;

@@ -30,7 +30,7 @@ GameEventReturnCode EventCGearShutdown_Callback(GameEvent *event, u32 *state, vo
 
     switch (*state) {
     case CGEAR_SHUTDOWN_STEP_POWER_OFF:
-        FieldSubscreen_ReqChange(data->subscreen, FIELD_SUBSCREEN_ID_CGEAR_POWEROFF);
+        FieldSubscreen_RequestChange(data->subscreen, FIELD_SUBSCREEN_ID_CGEAR_POWEROFF);
         (*state)++;
         break;
     case CGEAR_SHUTDOWN_STEP_WAIT:
@@ -41,7 +41,7 @@ GameEventReturnCode EventCGearShutdown_Callback(GameEvent *event, u32 *state, vo
         (*state)++;
         break;
     case CGEAR_SHUTDOWN_STEP_END:
-        FieldSubscreen_ReqChange(data->subscreen, FLD_SUBSCREEN_ID_DEFAULT);
+        FieldSubscreen_RequestChange(data->subscreen, FIELD_SUBSCREEN_ID_DEFAULT);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;

@@ -77,7 +77,7 @@ sPassPowerAppSelectTouchRects kind:data(any) addr:0x0219eca0
 sPassPowerAppObjFiles kind:data(any) addr:0x0219ecbc
 sPassPowerAppLabelSetups kind:data(any) addr:0x0219ecdc
 sPassPowerAppButtonActorSetups kind:data(any) addr:0x0219ed04
-GPOWER_APP_PROC_FUNCTIONS kind:data(any) addr:0x0219ed2c ambiguous
+PASS_POWER_APP_PROC_FUNCTIONS kind:data(any) addr:0x0219ed2c ambiguous
 sPassPowerAppWindowSetups kind:data(any) addr:0x0219ed38
 sPassPowerAppLCDConfig kind:data(any) addr:0x0219edc4
 sPassPowerAppCellActorSetup kind:data(any) addr:0x0219edd4

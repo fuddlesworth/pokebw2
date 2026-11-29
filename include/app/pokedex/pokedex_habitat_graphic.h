@@ -109,22 +109,22 @@ typedef struct {
     BOOL blinkStopped;
     BlinkPalAnm *blink[2];
     CellActorUnit *unit;
-    UIObjRes iconRes[POKEDEX_HABITAT_ICON_COUNT];
+    UIObjResource iconResource[POKEDEX_HABITAT_ICON_COUNT];
     CellActor *icons[POKEDEX_HABITAT_ICON_COUNT];
     ArcTool *iconArc;
     PokedexHabitatIconRequest iconRequests[POKEDEX_HABITAT_ICON_COUNT];
-    UIObjRes objRes;
+    UIObjResource objResource;
     CellActor *actors[POKEDEX_HABITAT_OBJ_COUNT];
-    UIObjRes mapResource;
-    UIObjRes barResource;
-    UIObjRes areaResource;
+    UIObjResource mapResource;
+    UIObjResource barResource;
+    UIObjResource areaResource;
     // Whether all the text is in VRAM
     BOOL printed;
     Font *font;
     PrintWindow prints[POKEDEX_HABITAT_WIN_COUNT];
     PrintQueue *printQueue;
     BmpWin *windows[POKEDEX_HABITAT_WIN_COUNT];
-    AppPrintsysCommon printCommon;
+    AppPrintSystemCommon printCommon;
     TCBExManager *tcbManager;
     PrintStream *stream;
     u32 scrollTimer;

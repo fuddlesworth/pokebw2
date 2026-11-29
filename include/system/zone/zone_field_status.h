@@ -9,14 +9,14 @@
 
 // What FieldStatus_SetBusyFlag records the field to be busy with: nothing, a battle, or loading a map
 enum {
-    FLD_STATUS_BUSY_NONE,
-    FLD_STATUS_BUSY_BATTLE,
-    FLD_STATUS_BUSY_LOADING,
+    FIELD_STATUS_BUSY_NONE,
+    FIELD_STATUS_BUSY_BATTLE,
+    FIELD_STATUS_BUSY_LOADING,
 };
 
 #define FIELD_FLASH_NONE 0x0
-#define FLD_FLASH_ALLOW 0x1
-#define FLD_FLASH_ACTIVE 0x2
+#define FIELD_FLASH_ALLOW 0x1
+#define FIELD_FLASH_ACTIVE 0x2
 
 struct FieldStatus {
     BOOL inLinkedWorld;

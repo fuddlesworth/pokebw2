@@ -147,7 +147,7 @@ BOOL MailBox_Update(MailBoxWork *work, u32 *state) {
         return FALSE;
     }
     if (work->view != NULL) {
-        BGWinFrame_UpdateMoves(work->view->frames);
+        BGWindowFrame_UpdateMoves(work->view->frames);
         MailBox_UpdateCellActorUnit(work->view);
         if (work->view->printQueue != NULL) {
             int i;
@@ -158,28 +158,28 @@ BOOL MailBox_Update(MailBoxWork *work, u32 *state) {
                 MailBoxPrintState *printState = &work->view->printStates[i];
 
                 if (printState->printing) {
-                    if (PrintQueue_IsBitmapPending(queue, BmpWin_GetBitmap(printState->window)) == FALSE) {
-                        BmpWin_FlushChar(printState->window);
+                    if (PrintQueue_IsBitmapPending(queue, BmpWindow_GetBitmap(printState->window)) == FALSE) {
+                        BmpWindow_FlushChar(printState->window);
                         printState->printing = FALSE;
                     }
                 }
             }
         }
         if (work->view->tcbManager != NULL) {
-            GFL_TCBExMgrUpdate(work->view->tcbManager);
+            GFL_TCBExManagerUpdate(work->view->tcbManager);
         }
         if (work->view->easyChatPrintQueue != NULL) {
             int i;
 
-            PMSDraw_Main(work->view->pmsDraw);
+            EasyChatDraw_Main(work->view->easyChatDraw);
             PrintQueue_Main(work->view->easyChatPrintQueue);
             for (i = MAILBOX_WINDOW_SENTENCE_1; i < MAILBOX_WINDOW_COUNT; i++) {
                 PrintQueue *queue = work->view->printQueue;
                 MailBoxPrintState *printState = &work->view->printStates[i];
 
                 if (printState->printing) {
-                    if (PrintQueue_IsBitmapPending(queue, BmpWin_GetBitmap(printState->window)) == FALSE) {
-                        BmpWin_FlushChar(printState->window);
+                    if (PrintQueue_IsBitmapPending(queue, BmpWindow_GetBitmap(printState->window)) == FALSE) {
+                        BmpWindow_FlushChar(printState->window);
                         printState->printing = FALSE;
                     }
                 }
@@ -194,11 +194,11 @@ static u32 MailBox_StateInit(MailBoxWork *work) {
         GFL_TCBRemove(work->vblankTask);
         work->vblankTask = NULL;
     }
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     G2_BlendNone();
     G2S_BlendNone();
-    GFL_BGSysSetDisplayLayout(0);
+    GFL_BGSystemSetDisplayLayout(0);
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_MAILBOX_VIEW, 0x60000);
     work->view = GFL_HeapAllocate(HEAPID_MAILBOX_VIEW, sizeof(MailBoxView), FALSE, "mb_seq.c", 268);
     MIi_CpuClearFast(0, work->view, sizeof(MailBoxView));
@@ -237,8 +237,8 @@ static u32 MailBox_StateExit(MailBoxWork *work) {
     MailBox_FreeMails(work);
     G2_BlendNone();
     G2S_BlendNone();
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     GFL_HeapFree(work->view);
     work->view = NULL;
     GFL_HeapDelete(HEAPID_MAILBOX_VIEW);
@@ -260,7 +260,7 @@ static u32 MailBox_StateWaitMessage(MailBoxWork *work) {
         }
         if (GFL_HIDIsTouchPressed() == TRUE || (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B))) {
             PrintStream_Delete(work->view->stream);
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return work->nextState;
         }
     }
@@ -272,7 +272,7 @@ static u32 MailBox_StateWaitYesNumber(MailBoxWork *work) {
     if (!AppTaskMenu_IsFlashFinished(work->view->menu)) {
         return MAILBOX_STATE_WAIT_YES_NUMBER;
     }
-    switch (AppTaskMenu_GetCursorPos(work->view->menu)) {
+    switch (AppTaskMenu_GetCursorPosition(work->view->menu)) {
     case MAIL_ANSWER_YES:
         AppTaskMenu_Free(work->view->menu);
         return sYesNoFuncs[work->view->yesNoIndex].yes(work);
@@ -297,7 +297,7 @@ static u32 MailBox_StateStartChild(MailBoxWork *work) {
 }
 
 static u32 MailBox_StateWaitChild(MailBoxWork *work) {
-    if (GFL_ProcMgrUpdate(work->procManager) == TRUE) {
+    if (GFL_ProcManagerUpdate(work->procManager) == TRUE) {
         return MAILBOX_STATE_WAIT_CHILD;
     }
     work->nextState = sChildProcs[work->childProc].end(work);
@@ -318,24 +318,24 @@ static u32 MailBox_StateSelectMail(MailBoxWork *work) {
     case MAILBOX_TOUCH_PREVIOUS_PAGE:
         if (work->page != 0) {
             work->page--;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return MailBox_StartPageFx(work, MAILBOX_ACTOR_PREVIOUS_PAGE, MAILBOX_STATE_CHANGE_PAGE);
         }
         return MAILBOX_STATE_SELECT_MAIL;
     case MAILBOX_TOUCH_NEXT_PAGE:
         if (work->page != work->view->maxPage) {
             work->page++;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return MailBox_StartPageFx(work, MAILBOX_ACTOR_NEXT_PAGE, MAILBOX_STATE_CHANGE_PAGE);
         }
         return MAILBOX_STATE_SELECT_MAIL;
     case MAILBOX_TOUCH_RETURN:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         MailBox_SetActorAnim(work->view, MAILBOX_ACTOR_RETURN_BUTTON, 9);
         work->nextState = MAILBOX_STATE_WIPE_OUT;
         return MAILBOX_STATE_PRESS_RETURN;
     case MAILBOX_TOUCH_CLOSE:
-        GFL_SndSEPlay(SEQ_SE_CLOSE1);
+        GFL_SoundSEPlay(SEQ_SE_CLOSE1);
         MailBox_SetActorAnim(work->view, MAILBOX_ACTOR_CLOSE_BUTTON, 8);
         work->nextState = MAILBOX_STATE_WIPE_OUT;
         return MAILBOX_STATE_PRESS_CLOSE;
@@ -357,37 +357,37 @@ static u32 MailBox_StateSelectMail(MailBoxWork *work) {
         }
         work->cursor = result;
         work->mailIndex = *(work->view->pageMails + result + MAILBOX_PAGE_SIZE * work->page);
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return MailBox_StartFrameFx(work, result, MAILBOX_STATE_OPEN_MENU);
     case CURSOR_MOVE_CANCEL:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         MailBox_SetActorAnim(work->view, MAILBOX_ACTOR_RETURN_BUTTON, 9);
         work->nextState = MAILBOX_STATE_WIPE_OUT;
         return MAILBOX_STATE_PRESS_RETURN;
     case CURSOR_MOVE_EDGE_RIGHT:
-        CursorMove_GetPos(work->view->cursor);
+        CursorMove_GetPosition(work->view->cursor);
         if (work->page != work->view->maxPage) {
             work->page++;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return MailBox_StartPageFx(work, MAILBOX_ACTOR_NEXT_PAGE, MAILBOX_STATE_CHANGE_PAGE);
         }
         break;
     case CURSOR_MOVE_EDGE_LEFT:
-        CursorMove_GetPos(work->view->cursor);
+        CursorMove_GetPosition(work->view->cursor);
         if (work->page != 0) {
             work->page--;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return MailBox_StartPageFx(work, MAILBOX_ACTOR_PREVIOUS_PAGE, MAILBOX_STATE_CHANGE_PAGE);
         }
         break;
     case CURSOR_MOVE_MOVED:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         break;
     case CURSOR_MOVE_CURSOR_ON:
         break;
     default:
         if (MailBox_IsCloseKeyPressed()) {
-            GFL_SndSEPlay(SEQ_SE_CLOSE1);
+            GFL_SoundSEPlay(SEQ_SE_CLOSE1);
             MailBox_SetActorAnim(work->view, MAILBOX_ACTOR_CLOSE_BUTTON, 8);
             work->nextState = MAILBOX_STATE_WIPE_OUT;
             return MAILBOX_STATE_PRESS_CLOSE;
@@ -433,7 +433,7 @@ static u32 MailBox_StateWaitMenu(MailBoxWork *work) {
     if (!AppTaskMenu_IsFlashFinished(work->view->menu)) {
         return MAILBOX_STATE_WAIT_MENU;
     }
-    switch (AppTaskMenu_GetCursorPos(work->view->menu) + 2) {
+    switch (AppTaskMenu_GetCursorPosition(work->view->menu) + 2) {
     case MAILBOX_MENU_ACTION_READ:
         MailBox_FreeMenu(work);
         MailBox_HideMessageWindow(work);
@@ -460,7 +460,7 @@ static u32 MailBox_StateWaitMenu(MailBoxWork *work) {
     case MAILBOX_MENU_ACTION_CANCEL:
         MailBox_FreeMenu(work);
         MailBox_HideMessageWindow(work);
-        BGWinFrame_Hide(work->view->frames, MAILBOX_FRAME_SELECTED);
+        BGWindowFrame_Hide(work->view->frames, MAILBOX_FRAME_SELECTED);
         MailBox_SetDimmed(work->view, FALSE);
         MailBox_SetActorVisible(work->view, MAILBOX_ACTOR_CURSOR, TRUE);
         return MAILBOX_STATE_SELECT_MAIL;
@@ -471,7 +471,7 @@ static u32 MailBox_StateWaitMenu(MailBoxWork *work) {
 
 static u32 MailBox_StateReadMail(MailBoxWork *work) {
     if (MailBox_IsReturnPressed() == TRUE) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         MailBox_SetActorAnim(work->view, MAILBOX_ACTOR_RETURN_BUTTON, 9);
         work->nextState = MAILBOX_STATE_CLOSE_MAIL;
         return MAILBOX_STATE_PRESS_RETURN;
@@ -481,9 +481,9 @@ static u32 MailBox_StateReadMail(MailBoxWork *work) {
 
 static u32 MailBox_StateCloseMail(MailBoxWork *work) {
     MailBox_ClearMail(work);
-    MailBox_UpdateCursor(work, CursorMove_GetPos(work->view->cursor));
+    MailBox_UpdateCursor(work, CursorMove_GetPosition(work->view->cursor));
     MailBox_Nop2(work->view);
-    BGWinFrame_Hide(work->view->frames, MAILBOX_FRAME_SELECTED);
+    BGWindowFrame_Hide(work->view->frames, MAILBOX_FRAME_SELECTED);
     MailBox_SetActorVisible(work->view, MAILBOX_ACTOR_CURSOR, TRUE);
     MailBox_SetDimmed(work->view, FALSE);
     return MAILBOX_STATE_SELECT_MAIL;
@@ -527,13 +527,13 @@ static u32 MailBox_StateMailWritten(MailBoxWork *work) {
         work->nextState = MAILBOX_STATE_GIVE_FADE_IN;
         return MAILBOX_STATE_INIT;
     }
-    MailBox_CreatePartyParam(work, PARTY_LIST_MODE_GIVE_ITEM_EXIT, work->item, work->partyPos);
+    MailBox_CreatePartyParam(work, PARTY_LIST_MODE_GIVE_ITEM_EXIT, work->item, work->partyPosition);
     work->childProc = MAILBOX_CHILD_PARTY_PICK;
     return MAILBOX_STATE_START_CHILD;
 }
 
 static u32 MailBox_StatePressReturn(MailBoxWork *work) {
-    if (!ClActor_IsAnimActive(work->view->actors[MAILBOX_ACTOR_RETURN_BUTTON])) {
+    if (!CellActor_IsAnimActive(work->view->actors[MAILBOX_ACTOR_RETURN_BUTTON])) {
         work->param->result = MAILBOX_RESULT_RETURN;
         MailBox_SetActorAnim(work->view, MAILBOX_ACTOR_CLOSE_BUTTON, 0);
         return work->nextState;
@@ -542,7 +542,7 @@ static u32 MailBox_StatePressReturn(MailBoxWork *work) {
 }
 
 static u32 MailBox_StatePressClose(MailBoxWork *work) {
-    if (!ClActor_IsAnimActive(work->view->actors[MAILBOX_ACTOR_CLOSE_BUTTON])) {
+    if (!CellActor_IsAnimActive(work->view->actors[MAILBOX_ACTOR_CLOSE_BUTTON])) {
         work->param->result = MAILBOX_RESULT_CLOSE;
         return work->nextState;
     }
@@ -551,8 +551,8 @@ static u32 MailBox_StatePressClose(MailBoxWork *work) {
 
 static u32 MailBox_StateBackToList(MailBoxWork *work) {
     MailBox_HideMessageWindow(work);
-    BGWinFrame_Hide(work->view->frames, MAILBOX_FRAME_SELECTED);
-    MailBox_UpdateCursor(work, CursorMove_GetPos(work->view->cursor));
+    BGWindowFrame_Hide(work->view->frames, MAILBOX_FRAME_SELECTED);
+    MailBox_UpdateCursor(work, CursorMove_GetPosition(work->view->cursor));
     MailBox_SetActorVisible(work->view, MAILBOX_ACTOR_CURSOR, TRUE);
     MailBox_SetDimmed(work->view, FALSE);
     return MAILBOX_STATE_SELECT_MAIL;
@@ -589,8 +589,8 @@ static u32 MailBox_StartFrameFx(MailBoxWork *work, u32 frame, u32 nextState) {
     u16 width;
     u16 height;
 
-    BGWinFrame_GetPos(work->view->frames, frame, &x, &y);
-    BGWinFrame_GetSize(work->view->frames, frame, &width, &height);
+    BGWindowFrame_GetPosition(work->view->frames, frame, &x, &y);
+    BGWindowFrame_GetSize(work->view->frames, frame, &width, &height);
     fx = &work->view->paletteFx;
     fx->onScreen = TRUE;
     fx->target = 2;
@@ -652,15 +652,15 @@ static void MailBox_ClearMail(MailBoxWork *work) {
     int i;
 
     for (i = 0; i < 3; i++) {
-        if (PMSData_IsNotEmpty(MailData_GetMessage(work->view->mails[work->mailIndex], i))) {
-            PMSDraw_Clear(work->view->pmsDraw, i, FALSE);
+        if (EasyChatData_IsNotEmpty(MailData_GetMessage(work->view->mails[work->mailIndex], i))) {
+            EasyChatDraw_Clear(work->view->easyChatDraw, i, FALSE);
         }
     }
     if (work->view->stampSentence.words[0] != 0) {
-        PMSDraw_Clear(work->view->pmsDraw, i, FALSE);
+        EasyChatDraw_Clear(work->view->easyChatDraw, i, FALSE);
     }
-    GFL_BGSysClearScr(4);
-    GFL_BGSysClearScr(5);
+    GFL_BGSystemClearScript(4);
+    GFL_BGSystemClearScript(5);
 }
 
 static void MailBox_TakeMailItem(MailBoxWork *work) {
@@ -679,8 +679,8 @@ static void MailBox_EraseMail(MailBoxWork *work) {
 }
 
 static void MailBox_CreatePartyParam(MailBoxWork *work, u32 mode, u16 item, u16 mailIndex) {
-    PokeListParam *param = PokeListParam_Create(work->param->gameData, mode, GameData_GetParty(work->param->gameData),
-                                                HEAPID_MAILBOX_PROC);
+    PokemonListParam *param = PokemonListParam_Create(work->param->gameData, mode,
+                                                      GameData_GetParty(work->param->gameData), HEAPID_MAILBOX_PROC);
 
     param->item = item;
     param->mailboxSlot = mailIndex;
@@ -688,10 +688,10 @@ static void MailBox_CreatePartyParam(MailBoxWork *work, u32 mode, u16 item, u16 
 }
 
 static u32 MailBox_StartPartyList(MailBoxWork *work) {
-    PokeListParam *param = work->childParam;
+    PokemonListParam *param = work->childParam;
 
-    param->index = work->partyPos;
-    QueueGameProc(work->procManager, OVERLAY_ID(165), &POKELIST_PROC_FUNCTIONS, work->childParam);
+    param->index = work->partyPosition;
+    QueueGameProc(work->procManager, OVERLAY_ID(165), &PARTY_LIST_PROC_FUNCTIONS, work->childParam);
     return 0;
 }
 
@@ -701,9 +701,9 @@ static u32 MailBox_EndPartyListCancel(MailBoxWork *work) {
 }
 
 static u32 MailBox_EndPartyListPick(MailBoxWork *work) {
-    PokeListParam *param = work->childParam;
+    PokemonListParam *param = work->childParam;
 
-    work->partyPos = param->index;
+    work->partyPosition = param->index;
     work->partyResult = param->result;
     GFL_HeapFree(param);
     return 0;
@@ -715,7 +715,7 @@ static u32 MailBox_EndPartyListCancelAsk(MailBoxWork *work) {
 }
 
 static u32 MailBox_StartMailSystem(MailBoxWork *work) {
-    work->childParam = MailTool_CreateWriteParam(work->param->gameData, 2, work->partyPos,
+    work->childParam = MailTool_CreateWriteParam(work->param->gameData, 2, work->partyPosition,
                                                  PML_ItemGetMailID(work->item), HEAPID_MAILBOX_PROC);
     QueueGameProc(work->procManager, OVERLAY_NONE, &sMailSystemProc, work->childParam);
     return 0;
@@ -724,7 +724,8 @@ static u32 MailBox_StartMailSystem(MailBoxWork *work) {
 static u32 MailBox_EndMailSystem(MailBoxWork *work) {
     work->mailGiven = MailTool_IsWritten(work->childParam);
     if (work->mailGiven == TRUE) {
-        MailTool_GiveMail(work->childParam, PokeParty_GetPkm(GameData_GetParty(work->param->gameData), work->partyPos));
+        MailTool_GiveMail(work->childParam,
+                          PokemonParty_GetPkm(GameData_GetParty(work->param->gameData), work->partyPosition));
         BagSave_SubItem(GameData_GetBag(work->param->gameData), work->item, 1, HEAPID_MAILBOX_PROC);
     }
     MailTool_FreeParam(work->childParam);
@@ -745,7 +746,7 @@ static u32 MailBox_EraseYes(MailBoxWork *work) {
         work->cursor = 0;
     }
     MailBox_UpdateMailList(work);
-    BGWinFrame_Hide(work->view->frames, MAILBOX_FRAME_SELECTED);
+    BGWindowFrame_Hide(work->view->frames, MAILBOX_FRAME_SELECTED);
     MailBox_SetMessage(work, MAILBOX_MESSAGE_ERASED);
     return MailBox_StartMessage(work, TRUE, MAILBOX_STATE_ERASE_NOTICE);
 }

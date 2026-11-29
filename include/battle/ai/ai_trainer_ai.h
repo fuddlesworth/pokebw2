@@ -17,7 +17,7 @@ VM *TrainerAI_CreateVM(BtlMainModule *mainModule, BtlServerFlow *serverFlow, Btl
                        HeapID heapId);
 void TrainerAI_DeleteVM(VM *vm);
 // usableMoves has one entry per move slot, 0 if the move can't be chosen
-void TrainerAI_Setup(VM *vm, const u8 *usableMoves, u8 attackerPos);
+void TrainerAI_Setup(VM *vm, const u8 *usableMoves, u8 attackerPosition);
 // Returns TRUE if the AI ran out of time, and has to continue in the next call
 BOOL TrainerAI_Think(VM *vm);
 u8 TrainerAI_GetChosenMove(VM *vm);

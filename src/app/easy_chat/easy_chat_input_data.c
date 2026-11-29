@@ -25,7 +25,7 @@
 #define EASY_CHAT_LANGUAGE_GREETING_COUNT 8
 
 // The numbers category's words are the numbers from 1
-#define EASY_CHAT_WORD_FIRST_NUMBER ((1 << PMS_WORD_NUMBER_SHIFT) | 1)
+#define EASY_CHAT_WORD_FIRST_NUMBER ((1 << EASY_CHAT_WORD_NUMBER_SHIFT) | 1)
 
 struct PMSInputData {
     const PMSIParam *param;
@@ -1349,7 +1349,7 @@ PMSInputData *EasyChatInputData_Create(u32 heapId, const PMSIParam *param) {
 
     data = GFL_HeapAllocate(heapId, sizeof(PMSInputData), FALSE, "pms_input_data.c", 88);
     data->param = param;
-    data->wordBank = PMSWordBank_Create(heapId);
+    data->wordBank = EasyChatWordBank_Create(heapId);
     for (i = 0; i < EASY_CHAT_INPUT_WORD_FLAG_SIZE; i++) {
         data->wordEnableFlags[i] = 0;
     }
@@ -1360,7 +1360,7 @@ PMSInputData *EasyChatInputData_Create(u32 heapId, const PMSIParam *param) {
 
 void EasyChatInputData_Delete(PMSInputData *data) {
     if (data) {
-        PMSWordBank_Free(data->wordBank);
+        EasyChatWordBank_Free(data->wordBank);
         GFL_HeapFree(data);
     }
 }
@@ -1388,10 +1388,10 @@ static u32 CountupPokemon(PMSInputData *data, const u16 *src, u32 count, u16 *ds
     PokeDexSave *dex;
     u32 i, n;
 
-    dex = PMSIParam_GetPokeDex(data->param);
+    dex = EasyChatInputParam_GetPokemonDex(data->param);
     n = 0;
     for (i = 0; i < count; i++) {
-        if (PokeDex_IsSeen(dex, src[i])) {
+        if (PokemonDex_IsSeen(dex, src[i])) {
             SetWordEnableFlag(data, src[i]);
             *dst++ = src[i];
             n++;
@@ -1403,7 +1403,7 @@ static u32 CountupPokemon(PMSInputData *data, const u16 *src, u32 count, u16 *ds
 static u32 CountupMoves(PMSInputData *data, const u16 *src, u32 count, u16 *dst) {
     u32 i;
 
-    if (PMSIParam_AreMovesEnabled(data->param)) {
+    if (EasyChatInputParam_AreMovesEnabled(data->param)) {
         for (i = 0; i < count; i++) {
             SetWordEnableFlag(data, *src);
             *dst++ = *src++;
@@ -1419,13 +1419,13 @@ static u32 CountupGreetings(PMSInputData *data, const u16 *src, u32 count, u16 *
     u16 first, last;
     u32 i, n;
 
-    save = PMSIParam_GetWordSave(data->param);
-    first = PMSWord_FromMessage(EASY_CHAT_GMM_GREETINGS, 0);
+    save = EasyChatInputParam_GetWordSave(data->param);
+    first = EasyChatWord_FromMessage(EASY_CHAT_GMM_GREETINGS, 0);
     last = first + EASY_CHAT_LANGUAGE_GREETING_COUNT - 1;
     n = 0;
     for (i = 0; i < count; i++) {
         if (src[i] >= first && src[i] <= last) {
-            if (PMSWordSave_GetLanguageFlag(save, src[i] - first) == FALSE) {
+            if (EasyChatWordSave_GetLanguageFlag(save, src[i] - first) == FALSE) {
                 continue;
             }
         }
@@ -1439,7 +1439,7 @@ static u32 CountupGreetings(PMSInputData *data, const u16 *src, u32 count, u16 *
 static u32 CountupNumbers(PMSInputData *data, const u16 *src, u32 count, u16 *dst) {
     u32 i, n;
 
-    if (PMSIParam_HasNumbers(data->param) == FALSE) {
+    if (EasyChatInputParam_HasNumbers(data->param) == FALSE) {
         return 0;
     }
     for (i = 0, n = 0; i < count; i++) {
@@ -1517,7 +1517,7 @@ u32 EasyChatInputData_GetCategoryWordCount(const PMSInputData *data, u32 categor
 
 void EasyChatInputData_GetCategoryWord(const PMSInputData *data, u32 category, u32 index, StrBuf *buf) {
     u32 pos = data->categoryWordPosition[category];
-    PMSWordBank_LoadWord(data->wordBank, data->categoryWords[pos + index], buf);
+    EasyChatWordBank_LoadWord(data->wordBank, data->categoryWords[pos + index], buf);
 }
 
 u16 EasyChatInputData_GetCategoryWordCode(const PMSInputData *data, u32 category, u32 index) {
@@ -1557,7 +1557,7 @@ u16 EasyChatInputData_GetInitialWordCode(const PMSInputData *data, u32 initial, 
 }
 
 void EasyChatInputData_GetWordString(const PMSInputData *data, u16 word, StrBuf *buf) {
-    PMSWordBank_LoadWord(data->wordBank, word, buf);
+    EasyChatWordBank_LoadWord(data->wordBank, word, buf);
 }
 
 u16 EasyChatInputData_GetEndWord(const PMSInputData *data) {

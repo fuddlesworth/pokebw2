@@ -46,9 +46,9 @@ GameEventReturnCode EventWifiBattleMatch_Callback(GameEvent *event, u32 *state, 
     switch (*state) {
     case STEP_WAIT_COMM_EXIT:
         // Wait for the comm system to shut down
-        if (!GameCommSys_BootCheck(GSYS_GetGameCommSystem(gsys))) {
-            wk->bgm = GFL_SndBGMGetID();
-            GFL_SndBGMFadeOut(6);
+        if (!GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
+            wk->bgm = GFL_SoundBGMGetID();
+            GFL_SoundBGMFadeOut(6);
             (*state)++;
         }
         break;
@@ -77,7 +77,7 @@ GameEventReturnCode EventWifiBattleMatch_Callback(GameEvent *event, u32 *state, 
         break;
     }
     case STEP_WAIT_PROC:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             GFL_HeapFree(wk->param);
             (*state)++;
         }
@@ -88,8 +88,8 @@ GameEventReturnCode EventWifiBattleMatch_Callback(GameEvent *event, u32 *state, 
         break;
     case STEP_OPEN_FIELD:
         GameEvent_ChainNext(event, EventFieldOpen_CreateHeadless(gsys));
-        GFL_SndBGMPlay(wk->bgm, SND_CHANNEL_MASK_ALL);
-        GFL_SndBGMFadeIn(60);
+        GFL_SoundBGMPlay(wk->bgm, SND_CHANNEL_MASK_ALL);
+        GFL_SoundBGMFadeIn(60);
         (*state)++;
         break;
     case STEP_FADE_IN:
@@ -109,8 +109,8 @@ GameEvent *EventWifiBattleMatch_Create(GameSystem *gsys, Field *field, u32 start
     GameEvent *event = GameEvent_Create(gsys, NULL, EventWifiBattleMatch_Callback, sizeof(EventWifiBattleMatch));
     EventWifiBattleMatch *wk;
 
-    if (GameCommSys_BootCheck(GSYS_GetGameCommSystem(gsys))) {
-        GameCommSys_ExitReq(GSYS_GetGameCommSystem(gsys));
+    if (GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
+        GameCommSystem_ExitRequest(GSYS_GetGameCommSystem(gsys));
     }
 
     wk = GameEvent_GetData(event);

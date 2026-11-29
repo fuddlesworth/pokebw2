@@ -102,7 +102,7 @@ typedef struct {
     u8 form : 5;
     u8 nature;
     u16 hiddenAbility : 1;
-    u16 nPoke : 1;
+    u16 nPokemon : 1;
     u16 spareBits : 14;
     u32 spareWord;
 } PkmBlockB;
@@ -130,9 +130,9 @@ typedef struct {
     u8 pokestarFame;
 } PkmBlockD;
 
-PokeParty *PokeParty_Create(HeapID heapId);
-void PokeParty_CreateTempPkm(PartyPkm *pkm, u16 species, u16 level, u64 id);
-u32 PokeParty_GetSaveDataSize(void);
+PokeParty *PokemonParty_Create(HeapID heapId);
+void PokemonParty_CreateTempPkm(PartyPkm *pkm, u16 species, u16 level, u64 id);
+u32 PokemonParty_GetSaveDataSize(void);
 // How PML_GenPID treats shininess: never shiny, always shiny, or as the random value falls
 enum {
     PID_RARE_NEVER,
@@ -153,15 +153,15 @@ BOOL isGenderlessOrSetGender(u32 genderRatio);
 #define PKM_PID_RANDOM 0xffffffff00000000ULL
 #define PKM_PID_FROM_ID 0xffffffff00000001ULL
 #define PKM_IVS_RANDOM -1
-void PokeParty_CreatePkm(PartyPkm *pkm, u16 species, u16 level, u64 trainerId, s32 ivs, u64 pid);
-void PokeParty_SetHiddenAbil(PartyPkm *pkm, u32 species, u32 form);
-void PokeParty_SetDefaultMoves(PartyPkm *pkm);
-void FriendshipManagerCalc(PartyPkm *pkm, u32 reason, u16 zoneId, u16 heapId);
-void FriendshipManagerCalcItem(PartyPkm *pkm, u16 item, u16 zoneId, HeapID heapId);
+void PokemonParty_CreatePkm(PartyPkm *pkm, u16 species, u16 level, u64 trainerId, s32 ivs, u64 pid);
+void PokemonParty_SetHiddenAbil(PartyPkm *pkm, u32 species, u32 form);
+void PokemonParty_SetDefaultMoves(PartyPkm *pkm);
+void FriendshipManagerCalculation(PartyPkm *pkm, u32 reason, u16 zoneId, u16 heapId);
+void FriendshipManagerCalculationItem(PartyPkm *pkm, u16 item, u16 zoneId, HeapID heapId);
 // Whether a move's PP is below its maximum, and restoring amount of it
-u8 PokeParty_CheckPPNeedsReplenish(PartyPkm *pkm, u32 slot);
-BOOL PokeParty_AddPP(PartyPkm *pkm, u32 slot, u32 amount);
-void FriendshipManagerCalcParty(PokeParty *party, u16 zoneId, HeapID heapId);
+u8 PokemonParty_CheckPPNeedsReplenish(PartyPkm *pkm, u32 slot);
+BOOL PokemonParty_AddPP(PartyPkm *pkm, u32 slot, u32 amount);
+void FriendshipManagerCalculationParty(PokeParty *party, u16 zoneId, HeapID heapId);
 // Read and write a field of a Pokémon, PKM_PARAM_*. Fields that are not numbers go through the buffer
 // A field of a Pokémon, PKM_PARAM_*. The functions take it as an enum, swan's PkmField, and MWCC doesn't share a sum
 // that makes one between two calls, as it would an integer
@@ -169,21 +169,21 @@ typedef enum {
     PKM_PARAM_COUNT = 0xb4,
 } PkmField;
 
-u32 PokeParty_GetParam(const PartyPkm *pkm, PkmField param, void *buffer);
-u32 PokeParty_GetNature(PartyPkm *pkm);
+u32 PokemonParty_GetParam(const PartyPkm *pkm, PkmField param, void *buffer);
+u32 PokemonParty_GetNature(PartyPkm *pkm);
 // A field that is not a number takes a pointer to its value
-void PokeParty_SetParam(PartyPkm *pkm, PkmField param, u32 value);
+void PokemonParty_SetParam(PartyPkm *pkm, PkmField param, u32 value);
 u32 GetStatusCond(PartyPkm *pkm);
-void PokeParty_SetStatusCond(PartyPkm *pkm, u32 status);
-u8 PokeParty_GetSex(PartyPkm *pkm);
-BOOL PokeParty_CheckAnyRibbon(PartyPkm *pkm);
+void PokemonParty_SetStatusCond(PartyPkm *pkm, u32 status);
+u8 PokemonParty_GetSex(PartyPkm *pkm);
+BOOL PokemonParty_CheckAnyRibbon(PartyPkm *pkm);
 // Whether the Pokémon can learn the move at moveIndex of a move tutor's list, by its species and form
-BOOL PokeParty_CheckMoveTutorPaid(PartyPkm *pkm, u32 moveIndex, u32 tutor);
-BOOL PokeParty_IsRare(PartyPkm *pkm);
+BOOL PokemonParty_CheckMoveTutorPaid(PartyPkm *pkm, u32 moveIndex, u32 tutor);
+BOOL PokemonParty_IsRare(PartyPkm *pkm);
 // Decrypt a Pokémon for a series of reads and writes, and return whether it was encrypted, which is what the
 // encryption afterwards takes
-BOOL PokeParty_DecryptPkm(PartyPkm *pkm);
-BOOL PokeParty_EncryptPkm(PartyPkm *pkm, BOOL wasEncrypted);
+BOOL PokemonParty_DecryptPkm(PartyPkm *pkm);
+BOOL PokemonParty_EncryptPkm(PartyPkm *pkm, BOOL wasEncrypted);
 u32 PML_PkmGetParam(BoxPkm *pkm, u32 param, void *buffer);
 BOOL PML_PkmDecrypt(BoxPkm *pkm);
 // Encrypts or decrypts size bytes of data with key: a Pokémon's blocks with their checksum, its party fields with its
@@ -207,11 +207,11 @@ u8 PML_PkmGetSex(BoxPkm *pkm);
 // Whether the Pokémon has Pokérus that hasn't run its course
 BOOL doesPokerusHaveDuration(BoxPkm *pkm);
 // Whether the Pokémon has had Pokérus
-BOOL doesPokeHavePokerus(BoxPkm *pkm);
+BOOL doesPokemonHavePokerus(BoxPkm *pkm);
 // The same two for a Pokémon of the party
 BOOL pokerusDuration(PartyPkm *pkm);
-BOOL pokeHasPkrs(PartyPkm *pkm);
-BoxPkm *PokeParty_GetBoxPkm(PartyPkm *pkm);
+BOOL pokemonHasPkrs(PartyPkm *pkm);
+BoxPkm *PokemonParty_GetBoxPkm(PartyPkm *pkm);
 // Puts a move in a slot with its full PP and no PP Ups
 void PML_PkmSetMove(BoxPkm *pkm, u16 move, u8 slot);
 // How a nature changes a stat, in the order attack, defense, special attack, special defense and speed from 1:
@@ -225,7 +225,7 @@ s8 statAffectedByNature(u8 nature, unsigned int stat);
 // Allocates a party Pokémon made from a boxed one
 void PML_PkmSetParam(BoxPkm *pkm, u32 param, u32 value);
 // The size of a Pokémon's data
-u32 PokeParty_GetPkmRawSize(void);
+u32 PokemonParty_GetPkmRawSize(void);
 // The size of a boxed Pokémon's data
 u32 PML_GetPkmRawSize(void);
 void PML_PkmInit(BoxPkm *pkm);
@@ -239,12 +239,12 @@ enum {
 };
 u8 getParentAbilSlotNumber(PartyPkm *pkm);
 // Restore the PP of the Pokémon's moves
-void PokeParty_PPRecover(PartyPkm *pkm);
+void PokemonParty_PPRecover(PartyPkm *pkm);
 void PML_PkmPPRecover(BoxPkm *pkm);
 // The level a Pokémon of the species has with the experience
-u32 CalcLevelByExp(u16 species, u16 form, u32 exp);
+u32 CalculationLevelByExp(u16 species, u16 form, u32 exp);
 // Whether the Pokémon can learn the move at moveIndex of the list of the tutors that teach for free
-BOOL PokeParty_CheckMoveTutorNormal(PartyPkm *pkm, u32 moveIndex);
+BOOL PokemonParty_CheckMoveTutorNormal(PartyPkm *pkm, u32 moveIndex);
 void PML_CreateTempPkm(BoxPkm *pkm, u16 species, u16 level, u64 id);
 void copyPartyPkm(const PartyPkm *src, PartyPkm *dest);
 // Resets the nickname to the species' name
@@ -255,14 +255,14 @@ void copyPkmIntoPartyBlk(PokeParty *party, u32 index, PartyPkm *pkm);
 void setChangedPkmSpecies(PartyPkm *pkm, u16 species);
 // Hatches an egg, recording where and by whom
 void hatchEgg(PartyPkm *pkm, PlayerInfo *playerInfo, u16 placeName, HeapID heapId);
-void PokeParty_Init(PokeParty *party);
-void PokeParty_Copy(const PokeParty *src, PokeParty *dest);
-void PokeParty_InitCore(PokeParty *party, u32 capacity);
-void PokeParty_ClearPkm(PartyPkm *pkm);
+void PokemonParty_Init(PokeParty *party);
+void PokemonParty_Copy(const PokeParty *src, PokeParty *dest);
+void PokemonParty_InitCore(PokeParty *party, u32 capacity);
+void PokemonParty_ClearPkm(PartyPkm *pkm);
 // Restores a Pokémon's HP and PP and cures its status
-void PokeParty_Recover(PartyPkm *pkm);
-void PokeParty_RecalcStats(PartyPkm *pkm);
-u32 PokeParty_GetLevel(PartyPkm *pkm);
+void PokemonParty_Recover(PartyPkm *pkm);
+void PokemonParty_RecalcStats(PartyPkm *pkm);
+u32 PokemonParty_GetLevel(PartyPkm *pkm);
 // The experience the Pokémon's level starts at
 u32 getExpForPkm_Wrapper(PartyPkm *pkm);
 // Whether a Pokémon can learn the TM or HM of the number PML_ItemGetTMBitMask gives
@@ -274,57 +274,57 @@ void pokerusHandler(PokeParty *party);
 void pokerusDecay(PokeParty *party, s32 days);
 // Spreads Pokérus from the party's Pokémon to their neighbours at random
 void pokerusSpread(PokeParty *party);
-void PokeParty_SetNature(PartyPkm *pkm, u32 nature);
+void PokemonParty_SetNature(PartyPkm *pkm, u32 nature);
 void setPkmBattleData(PartyPkm *pkm, u32 param, u32 value);
 // A Pokémon's icon in ARCID_POKEICON: its characters' file and its palette
-u32 PokeIcon_GetFileOfPkm(BoxPkm *pkm);
-u8 PokeIcon_GetPaletteOfPkm(BoxPkm *pkm);
+u32 PokemonIcon_GetFileOfPkm(BoxPkm *pkm);
+u8 PokemonIcon_GetPaletteOfPkm(BoxPkm *pkm);
 // The files of the icons' palette, cells and animations in ARCID_POKEICON
-u32 PokeIcon_GetAltPaletteFile(void);
-u32 PokeIcon_GetCellFile_Main(void);
+u32 PokemonIcon_GetAltPaletteFile(void);
+u32 PokemonIcon_GetCellFile_Main(void);
 u32 getOBJTileMapping_MainEng(void);
 // A species with its form and sex in one u16
 // The icons' palette and cell files, for the OBJ mapping in use
-u32 PokeIcon_GetPaletteFile(void);
-u32 PokeIcon_GetCellFile_Sub(void);
-u16 PokeIcon_PackSpecies(u32 species, u32 form, u32 sex);
+u32 PokemonIcon_GetPaletteFile(void);
+u32 PokemonIcon_GetCellFile_Sub(void);
+u16 PokemonIcon_PackSpecies(u32 species, u32 form, u32 sex);
 // A Pokémon icon's character file in its archive, and its palette
-u32 PokeParty_GetIconIndex(u32 species, u32 form, u32 sex, BOOL egg);
-u8 PokeIcon_GetPalette(u32 species, u32 form, u32 sex, BOOL egg);
+u32 PokemonParty_GetIconIndex(u32 species, u32 form, u32 sex, BOOL egg);
+u8 PokemonIcon_GetPalette(u32 species, u32 form, u32 sex, BOOL egg);
 // The level, 0 to 4, of a Pokémon's Pokéstar fame
 int PML_GetPokestarFameLevel(u8 fame);
-PartyPkm *PokeParty_GetPkm(PokeParty *party, u32 index);
+PartyPkm *PokemonParty_GetPkm(PokeParty *party, u32 index);
 // A flag of each slot, kept in the party
-BOOL PokeParty_GetSlotExists(PokeParty *party, u32 slot);
-void PokeParty_SetSlotExists(PokeParty *party, u32 slot, BOOL exists);
-BoxPkm *PokeParty_ToBoxPkm(PartyPkm *pkm);
+BOOL PokemonParty_GetSlotExists(PokeParty *party, u32 slot);
+void PokemonParty_SetSlotExists(PokeParty *party, u32 slot, BOOL exists);
+BoxPkm *PokemonParty_ToBoxPkm(PartyPkm *pkm);
 // A new party Pokémon made from a box Pokémon, with its stats calculated
 PartyPkm *boxPkmRegenToPartyPkm(BoxPkm *pkm, HeapID heapId);
-int PokeParty_GetPkmCount(PokeParty *party);
-u32 PokeParty_GetFirstBattleReady(PokeParty *party);
+int PokemonParty_GetPkmCount(PokeParty *party);
+u32 PokemonParty_GetFirstBattleReady(PokeParty *party);
 u32 isEggInParty(PokeParty *party);
 int howManyPartyPokesAreNotEggs(PokeParty *party);
 int howManyPokesAreAbleToFight(PokeParty *party);
 int countAllEggsInParty(PokeParty *party);
 int countSanityEggsInParty(PokeParty *party);
-int PokeParty_GetCapacity(PokeParty *party);
-BOOL PokeParty_AddPkm(PokeParty *party, PartyPkm *pkm);
+int PokemonParty_GetCapacity(PokeParty *party);
+BOOL PokemonParty_AddPkm(PokeParty *party, PartyPkm *pkm);
 // Both return a constant: TRUE for the removal, FALSE for the swap
-BOOL PokeParty_RemovePkm(PokeParty *party, u32 index);
-BOOL PokeParty_SwapPkms(PokeParty *party, u32 indexA, u32 indexB, HeapID heapId);
+BOOL PokemonParty_RemovePkm(PokeParty *party, u32 index);
+BOOL PokemonParty_SwapPkms(PokeParty *party, u32 indexA, u32 indexB, HeapID heapId);
 // Reorders the party: order[i] is the index of the Pokémon that goes to position i
-void PokeParty_Reorder(PokeParty *party, u32 *order, HeapID heapId);
-void PokeParty_RecoverAll(PokeParty *party);
-// A Pokémon's icon in archive 7: its file, and the palette of the file PokeIcon_GetPaletteFile returns that it uses.
-// The cells and animations depend on the sub engine's OBJ VRAM mapping: PokeIcon_GetCellFile_Sub and
+void PokemonParty_Reorder(PokeParty *party, u32 *order, HeapID heapId);
+void PokemonParty_RecoverAll(PokeParty *party);
+// A Pokémon's icon in archive 7: its file, and the palette of the file PokemonIcon_GetPaletteFile returns that it uses.
+// The cells and animations depend on the sub engine's OBJ VRAM mapping: PokemonIcon_GetCellFile_Sub and
 // getOBJTileMapping_SubEng return them
-u32 PokeParty_GetIconIndex(u32 species, u32 form, u32 sex, BOOL egg);
-u8 PokeIcon_GetPalette(u32 species, u32 form, u32 sex, BOOL egg);
-u32 PokeIcon_GetPaletteFile(void);
-u32 PokeIcon_GetCellFile_Sub(void);
+u32 PokemonParty_GetIconIndex(u32 species, u32 form, u32 sex, BOOL egg);
+u8 PokemonIcon_GetPalette(u32 species, u32 form, u32 sex, BOOL egg);
+u32 PokemonIcon_GetPaletteFile(void);
+u32 PokemonIcon_GetCellFile_Sub(void);
 u32 getOBJTileMapping_SubEng(void);
 // Returns whether the form changed
-BOOL PokeParty_ChangeForme(PartyPkm *pkm, u16 forme);
+BOOL PokemonParty_ChangeForme(PartyPkm *pkm, u16 forme);
 // The form of Arceus for a plate, and of Genesect for a drive
 u16 _getTypeForPlate(u16 item);
 u32 PML_ItemGetGenesectDriveForme(u16 item);
@@ -333,26 +333,26 @@ u8 PML_PkmSanitizeForme(u16 species, u8 form);
 // The form a sprite shows: 0 for the four species whose forms share one sprite
 u8 PML_PkmGetSpriteForme(u16 species, u8 form);
 // Teaches a move, and returns 0xffff when all four slots are full
-u16 PokeParty_LearnMove(PartyPkm *pkm, u16 move);
+u16 PokemonParty_LearnMove(PartyPkm *pkm, u16 move);
 // Replaces the last move
-void PokeParty_SetLastMove(PartyPkm *pkm, u16 move);
+void PokemonParty_SetLastMove(PartyPkm *pkm, u16 move);
 // Changes a Rotom's form and its form's move, which replaces the move of moveSlot when no slot is free. Returns
 // whether the Pokémon is a Rotom
 BOOL PML_PkmChangeRotomForme(PartyPkm *pkm, u32 forme, u32 moveSlot);
-void PokeParty_SetMove(PartyPkm *pkm, u16 move, u8 slot);
+void PokemonParty_SetMove(PartyPkm *pkm, u16 move, u8 slot);
 // Learn a move, and set a move in a slot, as the move tutors teach them
-u16 PokeParty_LearnMoveTutor(PartyPkm *pkm, u16 move);
-void PokeParty_SetMoveKeepPP(PartyPkm *pkm, u16 move, u8 slot);
-u16 *PokeParty_GetRememberableMoves(PartyPkm *pkm, HeapID heapId);
+u16 PokemonParty_LearnMoveTutor(PartyPkm *pkm, u16 move);
+void PokemonParty_SetMoveKeepPP(PartyPkm *pkm, u16 move, u8 slot);
+u16 *PokemonParty_GetRememberableMoves(PartyPkm *pkm, HeapID heapId);
 BOOL doesPkmHaveLevelMoveToLearn(const u16 *moves);
 // The next move that a Pokémon learns at its level, going on from *index: 0 once there are none left, 0xfffe for one
 // it already knows, and the move with 0x8000 set when it has no free slot for it
-u16 PokeParty_LearnNextLevelMove(PartyPkm *pkm, u32 *index, HeapID heapId);
+u16 PokemonParty_LearnNextLevelMove(PartyPkm *pkm, u32 *index, HeapID heapId);
 #define LEARN_MOVE_KNOWN 0xfffe
 #define LEARN_MOVE_NO_SLOT 0x8000
-// Allocates a Pokémon that is not in a party, with random IVs and PID, through PokeParty_CreateTempPkm. trainerId
+// Allocates a Pokémon that is not in a party, with random IVs and PID, through PokemonParty_CreateTempPkm. trainerId
 // is a 32-bit ID or one of the PKM_ID_ values
-PartyPkm *PokeParty_NewTempPkm(u16 species, u16 level, u64 trainerId, HeapID heapId);
+PartyPkm *PokemonParty_NewTempPkm(u16 species, u16 level, u64 trainerId, HeapID heapId);
 PartyPkm *boxPkmRegenToPartyPkm(BoxPkm *pkm, HeapID heapId);
 // Whether the species is a legendary Pokémon of the national Pokédex
 BOOL PML_PkmIsLegendNational(u16 species);
@@ -363,8 +363,8 @@ BOOL hasPokemonChangedForm(BoxPkm *pkm);
 // The number of Pokémon in the party that can battle: not fainted and not eggs
 int countActivePkms(PokeParty *party);
 BOOL CheckSpeciesInParty(PokeParty *party, u32 species);
-PartyPkm *PokeParty_NewPkm(u16 species, u16 level, u64 trainerId, s32 ivs, u64 pid, HeapID heapId);
-void TransformVsPokePartyBySeason(GameData *gameData, PokeParty *party, u8 season);
+PartyPkm *PokemonParty_NewPkm(u16 species, u16 level, u64 trainerId, s32 ivs, u64 pid, HeapID heapId);
+void TransformVsPokemonPartyBySeason(GameData *gameData, PokeParty *party, u8 season);
 
 BOOL IsTrainerOT(PartyPkm *pkm, PlayerInfo *player);
 // Whether a Pokémon's nature raises (1) or lowers (-1) a stat

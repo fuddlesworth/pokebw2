@@ -474,9 +474,9 @@ const FieldScriptCommand EVCMD_TABLE[] = {
     NULL,                                                          // 0x16d
     ScriptCommand_Proc_CallMonolith,                               // 0x16e
     NULL,                                                          // 0x16f
-    Scrcmd_Funfest_HasPassPower,                                   // 0x170
+    ScriptCommand_Funfest_HasPassPower,                            // 0x170
     NULL,                                                          // 0x171
-    Scrcmd_Funfest_IsFestMissionAvailable,                         // 0x172
+    ScriptCommand_Funfest_IsFunfestMissionAvailable,               // 0x172
     NULL,                                                          // 0x173
     ScriptCommand_Encounter_CallWildBattle,                        // 0x174
     ScriptCommand_Encounter_CallWildBattleEnd,                     // 0x175
@@ -568,9 +568,9 @@ const FieldScriptCommand EVCMD_TABLE[] = {
     ScriptCommand_NDemo_NDemoReadyTalkMotion,                      // 0x1cb
     ScriptCommand_Misc_ElevatorGetMysteryEntryCount,               // 0x1cc
     ScriptCommand_Misc_ElevatorRegisterBirthdayEntry,              // 0x1cd
-    Scrcmd_UnityTower_UnityTowerGetTrainerClass,                   // 0x1ce
-    Scrcmd_UnityTower_UnityTowerGetStateParam,                     // 0x1cf
-    Scrcmd_UnityTower_UnityTowerCallFloorSelect,                   // 0x1d0
+    ScriptCommand_UnityTower_UnityTowerGetTrainerClass,            // 0x1ce
+    ScriptCommand_UnityTower_UnityTowerGetStateParam,              // 0x1cf
+    ScriptCommand_UnityTower_UnityTowerCallFloorSelect,            // 0x1d0
     ScriptCommand_PokemonMisc_MoveTutorCheckParty,                 // 0x1d1
     ScriptCommand_PokemonMisc_MoveTutorCheckPkm,                   // 0x1d2
     ScriptCommand_PokemonMisc_MoveTutorGetMoveID,                  // 0x1d3
@@ -581,7 +581,7 @@ const FieldScriptCommand EVCMD_TABLE[] = {
     ScriptCommand_GameState_ObjInitWarpGPosition,                  // 0x1d8
     ScriptCommand_GameState_ObjInitNPCGPosition,                   // 0x1d9
     ScriptCommand_PhraseSelect_CallPhraseSelect,                   // 0x1da
-    Scrcmd_PdwPostman_MysteryGifts,                                // 0x1db
+    ScriptCommand_PdwPostman_MysteryGifts,                         // 0x1db
     ScriptCommand_Musical_DreamWorldItems,                         // 0x1dc
     ScriptCommand_FieldEffectCut_BroadcastGameBeacon,              // 0x1dd
     ScriptCommand_FieldEffectCut_PassPowerPopDepletedID,           // 0x1de
@@ -615,22 +615,22 @@ const FieldScriptCommand EVCMD_TABLE[] = {
     ScriptCommand_PepQuiz_PepQuizGenerate,                         // 0x1fa
     ScriptCommand_Misc_ItemCollectorCheckGroup,                    // 0x1fb
     ScriptCommand_Misc_ItemCollectorGetPrice,                      // 0x1fc
-    Scrcmd_Survey_SurveyStart,                                     // 0x1fd
-    Scrcmd_Survey_SurveyClear,                                     // 0x1fe
-    Scrcmd_Survey_SurveyGetCurrentQuestionID,                      // 0x1ff
-    Scrcmd_Survey_SurveyGetCurrentAnswerIDs,                       // 0x200
-    Scrcmd_Survey_SurveyGetPopularOptionMsgID,                     // 0x201
-    Scrcmd_Survey_SurveyGetQuestionState,                          // 0x202
-    Scrcmd_Survey_SurveyGetCurrentRemaining,                       // 0x203
-    Scrcmd_Survey_SurveyGetTime,                                   // 0x204
+    ScriptCommand_Survey_SurveyStart,                              // 0x1fd
+    ScriptCommand_Survey_SurveyClear,                              // 0x1fe
+    ScriptCommand_Survey_SurveyGetCurrentQuestionID,               // 0x1ff
+    ScriptCommand_Survey_SurveyGetCurrentAnswerIDs,                // 0x200
+    ScriptCommand_Survey_SurveyGetPopularOptionMessageID,          // 0x201
+    ScriptCommand_Survey_SurveyGetQuestionState,                   // 0x202
+    ScriptCommand_Survey_SurveyGetCurrentRemaining,                // 0x203
+    ScriptCommand_Survey_SurveyGetTime,                            // 0x204
     ScriptCommand_ProcField_CallGreetingPhraseInput,               // 0x205
     ScriptCommand_ProcField_CallThanksPhraseInput,                 // 0x206
     ScriptCommand_Word_WordSetPasserbyCount,                       // 0x207
     ScriptCommand_Word_WordSetThankedCount,                        // 0x208
-    Scrcmd_Survey_SurveyWriteOwnAnswer,                            // 0x209
-    Scrcmd_Survey_SurveyShowRankMessage,                           // 0x20a
-    Scrcmd_Survey_SurveyGetRank,                                   // 0x20b
-    Scrcmd_Survey_SurveyRaiseRank,                                 // 0x20c
+    ScriptCommand_Survey_SurveyWriteOwnAnswer,                     // 0x209
+    ScriptCommand_Survey_SurveyShowRankMessage,                    // 0x20a
+    ScriptCommand_Survey_SurveyGetRank,                            // 0x20b
+    ScriptCommand_Survey_SurveyRaiseRank,                          // 0x20c
     ScriptCommand_SpecialPokemonGimmick_PokemonPartyFindEx,        // 0x20d
     ScriptCommand_SpecialPokemonGimmick_SpecialPokemonJump,        // 0x20e
     ScriptCommand_SpecialPokemonGimmick_SpecialPokemonAppear,      // 0x20f
@@ -734,18 +734,18 @@ const FieldScriptCommand EVCMD_TABLE[] = {
     ScriptCommand_Medal_MedalAcknowledge,                          // 0x271
     ScriptCommand_Medal_MedalGetSpinTradeActor,                    // 0x272
     ScriptCommand_Medal_MedalGive,                                 // 0x273
-    Scrcmd_Funfest_FunfestMissionStart,                            // 0x274
+    ScriptCommand_Funfest_FunfestMissionStart,                     // 0x274
     ScriptCommand_Word_WordSetFunfestMission,                      // 0x275
-    Scrcmd_Funfest_FunfestMissionBroadcast,                        // 0x276
-    Scrcmd_Funfest_FunfestActorDelete,                             // 0x277
+    ScriptCommand_Funfest_FunfestMissionBroadcast,                 // 0x276
+    ScriptCommand_Funfest_FunfestActorDelete,                      // 0x277
     ScriptCommand_Message_FunfestDisplaySalesmanMessage,           // 0x278
-    Scrcmd_Funfest_FunfestBGMReturn,                               // 0x279
-    Scrcmd_Funfest_FunfestGetGenericInfo,                          // 0x27a
-    Scrcmd_Funfest_FunfestGetItemExchangeInfo,                     // 0x27b
-    Scrcmd_Funfest_FunfestGetItemSaleInfo,                         // 0x27c
-    Scrcmd_Funfest_FunfestGetPokemonQuizInfo,                      // 0x27d
-    Scrcmd_Funfest_FunfestGetPokemonQuizSpecies,                   // 0x27e
-    Scrcmd_Funfest_FunfestGetPokemonQuizBogusSpecies,              // 0x27f
+    ScriptCommand_Funfest_FunfestBGMReturn,                        // 0x279
+    ScriptCommand_Funfest_FunfestGetGenericInfo,                   // 0x27a
+    ScriptCommand_Funfest_FunfestGetItemExchangeInfo,              // 0x27b
+    ScriptCommand_Funfest_FunfestGetItemSaleInfo,                  // 0x27c
+    ScriptCommand_Funfest_FunfestGetPokemonQuizInfo,               // 0x27d
+    ScriptCommand_Funfest_FunfestGetPokemonQuizSpecies,            // 0x27e
+    ScriptCommand_Funfest_FunfestGetPokemonQuizBogusSpecies,       // 0x27f
     NULL,                                                          // 0x280
     NULL,                                                          // 0x281
     NULL,                                                          // 0x282
@@ -757,7 +757,7 @@ const FieldScriptCommand EVCMD_TABLE[] = {
     NULL,                                                          // 0x288
     NULL,                                                          // 0x289
     ScriptCommand_MapChange_MapChangeFlyWarp,                      // 0x28a
-    Scrcmd_Funfest_CallEntralinkWarpOut,                           // 0x28b
+    ScriptCommand_Funfest_CallEntralinkWarpOut,                    // 0x28b
     NULL,                                                          // 0x28c
     NULL,                                                          // 0x28d
     ScriptCommand_Gym_MistraltonGymFireCannon,                     // 0x28e
@@ -814,7 +814,7 @@ const FieldScriptCommand EVCMD_TABLE[] = {
     NULL,                                                          // 0x2c1
     ScriptCommand_Encounter_RepelRearm,                            // 0x2c2
     ScriptCommand_HollowRival_HollowRivalSetSpecies,               // 0x2c3
-    Scrcmd_HiddenHollow_HiddenHollowSetPeriod,                     // 0x2c4
+    ScriptCommand_HiddenHollow_HiddenHollowSetPeriod,              // 0x2c4
     ScriptCommand_PokemonDisplay_JoinAvenueRecordActivity,         // 0x2c5
     ScriptCommand_JoinAvenueStore_JoinAvenueStoreStart,            // 0x2c6
     ScriptCommand_JoinAvenueStore_JoinAvenueStoreEnd,              // 0x2c7, which swan's name numbers 0x2c6
@@ -1298,7 +1298,7 @@ BOOL ScriptCommand_Vm_ActorsUnpauseAll(VM *vm, FieldScriptEnv *env) {
     BOOL wait = FALSE;
 
     EnableAllActorsMovementScript(env);
-    if (FieldSnd_BGMGetStackIndex(GameData_GetFieldSoundSystem(gameData)) != 0) {
+    if (FieldSound_BGMGetStackIndex(GameData_GetFieldSoundSystem(gameData)) != 0) {
         ScriptWork_CallEvent(work, EventBGMPopAll_Create(gsys, 0));
         wait = TRUE;
     }

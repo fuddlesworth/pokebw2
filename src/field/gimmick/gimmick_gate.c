@@ -410,7 +410,7 @@ void GimmickGate_LoadZoneData(GimmickGateWork *work) {
     zone = Field_GetPlayerStateZoneID(work->field);
     work->zoneData =
         GFL_HeapAllocate(work->heapId, sizeof(struct GimmickGateZoneData), FALSE, "field_gimmick_gate.c", 0x39b);
-    count = GFL_ArcSysGetDataMax(ARCID_FIELD_GIMMICK_GATE_ZONE_DATA);
+    count = GFL_ArcSystemGetDataMax(ARCID_FIELD_GIMMICK_GATE_ZONE_DATA);
     for (i = 0; i < count; i++) {
         GimmickGateZoneData_Load(&temp, ARCID_FIELD_GIMMICK_GATE_ZONE_DATA, i);
         if (temp.zoneId != zone) {
@@ -446,7 +446,7 @@ void GimmickGate_StartBoardAnimation(GimmickGateWork *work) {
 
     system = Field_GetExpObjSystem(work->field);
     anm = work->zoneData->animIndex;
-    FieldExpObj_SetAnm(system, GIMMICK_GATE_BOARD_SCENE, GIMMICK_GATE_BOARD_ACTOR, sBoardAnimations[anm], TRUE);
+    FieldExpObj_SetAnim(system, GIMMICK_GATE_BOARD_SCENE, GIMMICK_GATE_BOARD_ACTOR, sBoardAnimations[anm], TRUE);
 }
 
 void GimmickGate_PlaceBoard(GimmickGateWork *work) {
@@ -527,12 +527,12 @@ void GimmickGate_GetHallOfFameSpecies(const GimmickGateWork *work, u32 *species,
         if (HallOfFameSave_GetTeamCount(hallOfFame) != 0) {
             *count = HallOfFameSave_GetPokemonCount(hallOfFame, 0);
             for (i = 0; i < *count; i++) {
-                pokemon.nickname = GFL_StrBufCreate(0x40, work->heapId);
-                pokemon.trainerName = GFL_StrBufCreate(0x40, work->heapId);
+                pokemon.nickname = GFL_StringBufCreate(0x40, work->heapId);
+                pokemon.trainerName = GFL_StringBufCreate(0x40, work->heapId);
                 HallOfFameSave_GetPokemon(hallOfFame, 0, i, &pokemon);
                 species[i] = pokemon.species;
-                GFL_StrBufFree(pokemon.nickname);
-                GFL_StrBufFree(pokemon.trainerName);
+                GFL_StringBufFree(pokemon.nickname);
+                GFL_StringBufFree(pokemon.trainerName);
             }
         }
     }
@@ -544,7 +544,7 @@ void GimmickGate_LoadBoardEntries(GimmickGateWork *work) {
     s32 i;
 
     if (work->boardEntries == 0) {
-        count = GFL_ArcSysGetDataMax(ARCID_FIELD_GIMMICK_GATE_BOARD_ENTRIES);
+        count = GFL_ArcSystemGetDataMax(ARCID_FIELD_GIMMICK_GATE_BOARD_ENTRIES);
         work->boardEntries = GFL_HeapAllocate(work->heapId, count * sizeof(struct GimmickGateBoardEntry), FALSE,
                                               "field_gimmick_gate.c", 0x4b5);
         for (i = 0; i < count; i++) {
@@ -683,7 +683,7 @@ void GimmickGate_AddDateMessage(GimmickGateWork *work) {
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
     RTC_GetDate(&date);
     WordSetNumber(wordSet, 2, date.year, 2, 2, 1);
-    loadMonthToStrbuf(wordSet, 0, date.month);
+    loadMonthToStringBuffer(wordSet, 0, date.month);
     WordSetNumber(wordSet, 1, date.day, 2, 0, 1);
     arg.animation = sMessageAnimations[GIMMICK_GATE_SLOT_DATE];
     arg.name = sBoardNames[GIMMICK_GATE_SLOT_DATE];
@@ -713,30 +713,30 @@ void GimmickGate_AddWeatherMessage(GimmickGateWork *work) {
 
     GimmickGate_GetWeatherZones(work, &list);
     wordSet = GFL_WordSetSystemCreate(4, 0x100, work->heapId);
-    placeMessages = GFL_MsgSysLoadData(0, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, work->heapId);
-    weatherMessages = GFL_MsgSysLoadData(0, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GATE_NEWS_BOARD, work->heapId);
+    placeMessages = GFL_MessageSystemLoadData(0, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, work->heapId);
+    weatherMessages = GFL_MessageSystemLoadData(0, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GATE_NEWS_BOARD, work->heapId);
     for (i = 0; i < 4; i++) {
         if (list.zones[i] == ZONE_MAX) {
             continue;
         }
         weather = list.weather[i];
-        placeName = GFL_MsgDataLoadStrbufNew(placeMessages, ZoneData_GetPlaceNameID(list.zones[i]));
-        weatherName = GFL_MsgDataLoadStrbufNew(weatherMessages, sWeatherMessages[weather]);
+        placeName = GFL_MessageDataLoadStringBufferNew(placeMessages, ZoneData_GetPlaceNameID(list.zones[i]));
+        weatherName = GFL_MessageDataLoadStringBufferNew(weatherMessages, sWeatherMessages[weather]);
         formatSet = GFL_WordSetSystemCreate(2, 0x100, work->heapId);
-        template = GFL_MsgDataLoadStrbufNew(weatherMessages, GateNewsBoard_Text_Empty_57);
-        formatted = GFL_StrBufCreate(0x40, work->heapId);
-        GFL_WordSetSetStrbuf(formatSet, 0, placeName, 0, 1, 0);
-        GFL_WordSetSetStrbuf(formatSet, 1, weatherName, 0, 1, 0);
-        GFL_WordSetFormatStrbuf(formatSet, formatted, template);
-        GFL_StrBufFree(template);
+        template = GFL_MessageDataLoadStringBufferNew(weatherMessages, GateNewsBoard_Text_Empty_57);
+        formatted = GFL_StringBufCreate(0x40, work->heapId);
+        GFL_WordSetSetStringBuffer(formatSet, 0, placeName, 0, 1, 0);
+        GFL_WordSetSetStringBuffer(formatSet, 1, weatherName, 0, 1, 0);
+        GFL_WordSetFormatStringBuffer(formatSet, formatted, template);
+        GFL_StringBufFree(template);
         GFL_WordSetSystemFree(formatSet);
-        GFL_WordSetSetStrbuf(wordSet, i, formatted, 0, 1, 0);
-        GFL_StrBufFree(placeName);
-        GFL_StrBufFree(weatherName);
-        GFL_StrBufFree(formatted);
+        GFL_WordSetSetStringBuffer(wordSet, i, formatted, 0, 1, 0);
+        GFL_StringBufFree(placeName);
+        GFL_StringBufFree(weatherName);
+        GFL_StringBufFree(formatted);
     }
-    GFL_MsgDataFree(weatherMessages);
-    GFL_MsgDataFree(placeMessages);
+    GFL_MessageDataFree(weatherMessages);
+    GFL_MessageDataFree(placeMessages);
     switch (GimmickGateZoneList_Count(&list)) {
     case 1:
         message = 0xc1;
@@ -775,11 +775,11 @@ void GimmickGate_AddSwarmMessage(GimmickGateWork *work) {
         return;
     }
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    msgData = GFL_MsgSysLoadData(0, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, work->heapId);
-    zoneName = GFL_MsgDataLoadStrbufNew(msgData, ZoneData_GetPlaceNameID(zone));
-    GFL_WordSetSetStrbuf(wordSet, 0, zoneName, 0, 1, 0);
-    GFL_StrBufFree(zoneName);
-    GFL_MsgDataFree(msgData);
+    msgData = GFL_MessageSystemLoadData(0, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, work->heapId);
+    zoneName = GFL_MessageDataLoadStringBufferNew(msgData, ZoneData_GetPlaceNameID(zone));
+    GFL_WordSetSetStringBuffer(wordSet, 0, zoneName, 0, 1, 0);
+    GFL_StringBufFree(zoneName);
+    GFL_MessageDataFree(msgData);
     arg.animation = sMessageAnimations[GIMMICK_GATE_SLOT_SWARM];
     arg.name = sBoardNames[GIMMICK_GATE_SLOT_SWARM];
     arg.plName = sBoardPlNames[GIMMICK_GATE_SLOT_SWARM];
@@ -1116,7 +1116,7 @@ void GimmickGate_GetRoamerZones(GimmickGateWork *work, GimmickGateZoneList *list
     u32 weather;
     u16 zone;
 
-    save = SaveControl_GetEncountSave(GameData_GetSaveControl(work->gameData));
+    save = SaveControl_GetEncounterSave(GameData_GetSaveControl(work->gameData));
     GimmickGateZoneList_Clear(list);
     if (EncounterSave_HasActiveEntry(save)) {
         version = getGameVersion();
@@ -1155,7 +1155,7 @@ BOOL ScriptCommand_FieldGimmickGate_GimmickGateViewBoard(VM *vm, FieldScriptEnv 
     gsys = FieldScriptEnv_GetGameSystem(env);
     field = GSYS_GetField(gsys);
     duration = ScriptReadAny(vm, env);
-    GFL_SndSEPlay(SEQ_SE_MESSAGE);
+    GFL_SoundSEPlay(SEQ_SE_MESSAGE);
     event = GimmickGateEvent_Create(gsys, field, duration);
     ScriptWork_CallEvent(scriptWork, event);
     return TRUE;

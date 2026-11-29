@@ -266,7 +266,7 @@ static void *Particle_AllocForSystem15(u32 size) {
 }
 
 void *Particle_ReadResource(u32 arcId, u32 fileId, u32 heapId) {
-    return GFL_ArcSysReadHeapNew(arcId, fileId, heapId);
+    return GFL_ArcSystemReadHeapNew(arcId, fileId, heapId);
 }
 
 void Particle_SetResource(ParticleSystem *system, void *resource, BOOL immediate, TCBManager *tcbMgr) {
@@ -301,7 +301,7 @@ void Particle_SetResource(ParticleSystem *system, void *resource, BOOL immediate
     if (immediate == TRUE) {
         Particle_UploadResource(system);
     } else if (tcbMgr != NULL) {
-        GFL_TCBMgrAddTask(tcbMgr, Particle_UploadResourceTask, system, 0);
+        GFL_TCBManagerAddTask(tcbMgr, Particle_UploadResourceTask, system, 0);
     }
 }
 
@@ -343,8 +343,8 @@ void Particle_DrawSystem(ParticleSystem *system) {
         MtxFx33 rot;
 
         // Draw with the system's camera, from the origin
-        GFL_G3DSysMtxGetProjection(&projection);
-        GFL_G3DSysMtxGetViewLookAt(&lookAt);
+        GFL_G3DSystemMtxGetProjection(&projection);
+        GFL_G3DSystemMtxGetViewLookAt(&lookAt);
         scale = sUnitScale;
         {
             VecFx32 trans = { 0, 0, 0 };
@@ -355,14 +355,14 @@ void Particle_DrawSystem(ParticleSystem *system) {
             NNS_G3dGlbSetBaseScale(&scale);
         }
         GFL_G3DCameraFlush(system->camera);
-        GFL_G3DSysMtxViewFlush();
+        GFL_G3DSystemMtxViewFlush();
         NNS_G3dGeFlushBuffer();
     }
     SPLManager_Draw(system->manager, &NNS_G3dGlb.cameraMtx);
     if (system->camera != NULL) {
-        GFL_G3DSysMtxSetProjection(&projection);
-        GFL_G3DSysMtxSetViewLookAt(&lookAt);
-        GFL_G3DSysMtxViewFlush();
+        GFL_G3DSystemMtxSetProjection(&projection);
+        GFL_G3DSystemMtxSetViewLookAt(&lookAt);
+        GFL_G3DSystemMtxViewFlush();
         NNS_G3dGeFlushBuffer();
     }
 }
@@ -487,11 +487,11 @@ G3DCamera *Particle_GetCamera(ParticleSystem *system) {
     return system->camera;
 }
 
-void Particle_GetCameraPos(ParticleSystem *system, VecFx32 *pos) {
+void Particle_GetCameraPosition(ParticleSystem *system, VecFx32 *pos) {
     *pos = system->cameraPos;
 }
 
-void Particle_SetCameraPos(ParticleSystem *system, const VecFx32 *pos) {
+void Particle_SetCameraPosition(ParticleSystem *system, const VecFx32 *pos) {
     system->cameraPos = *pos;
 }
 

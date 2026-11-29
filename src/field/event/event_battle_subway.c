@@ -49,8 +49,8 @@
 typedef struct {
     GameSystem *gsys;
     Field *field;
-    PStatusParam summaryParam;
-    PokeListParam partyParam;
+    PokemonStatusParam summaryParam;
+    PokemonListParam partyParam;
     u16 *result;
     u16 *choice;
     u8 *picked;
@@ -144,7 +144,7 @@ static GameEventReturnCode EventBSubwayPokemonSelect_Callback(GameEvent *event, 
         (*state)++;
         break;
     case BATTLE_SUBWAY_POKEMON_SELECT_STEP_POKEMON_LIST:
-        GameEvent_ChainNext(event, EventPokeList_Create(gsys, data->field, &data->partyParam, &data->summaryParam));
+        GameEvent_ChainNext(event, EventPokemonList_Create(gsys, data->field, &data->partyParam, &data->summaryParam));
         (*state)++;
         break;
     case BATTLE_SUBWAY_POKEMON_SELECT_STEP_OPEN_FIELD:
@@ -167,27 +167,27 @@ static GameEventReturnCode EventBSubwayPokemonSelect_Callback(GameEvent *event, 
 }
 
 static inline void InitSummaryParam(BSubwayPokemonSelectData *data, PokeParty *party, GameData *gameData) {
-    PStatusParam *param = &data->summaryParam;
+    PokemonStatusParam *param = &data->summaryParam;
     PokeDexSave *pokedex = GameData_GetPokedex(gameData);
 
-    MI_CpuFill8(param, 0, sizeof(PStatusParam));
+    MI_CpuFill8(param, 0, sizeof(PokemonStatusParam));
     param->party = party;
     param->dataType = PSTATUS_DATA_PARTY;
-    param->partyCount = PokeParty_GetPkmCount(party);
+    param->partyCount = PokemonParty_GetPkmCount(party);
     param->mode = PSTATUS_MODE_NORMAL;
     param->page = PSTATUS_PAGE_INFO;
     param->gameData = gameData;
-    param->isNationalDex = PokeDex_IsNationalObtained(pokedex);
+    param->isNationalDex = PokemonDex_IsNationalObtained(pokedex);
 }
 
-GameEvent *EventBSubwayPokeSelect_Create(BSubwayScrWork *bsw, GameSystem *gsys, u8 rental) {
+GameEvent *EventBSubwayPokemonSelect_Create(BSubwayScrWork *bsw, GameSystem *gsys, u8 rental) {
     Field *field;
     GameEvent *event;
     GameData *gameData;
     BSubwayPokemonSelectData *data;
     PokeParty *party;
     u32 regulationId;
-    PokeListParam *partyParam;
+    PokemonListParam *partyParam;
     u32 mode;
 
     gameData = GSYS_GetGameData(gsys);
@@ -197,8 +197,8 @@ GameEvent *EventBSubwayPokeSelect_Create(BSubwayScrWork *bsw, GameSystem *gsys, 
     data->gsys = gsys;
     data->field = field;
     data->picked = bsw->memberChoices;
-    data->choice = &bsw->pokeSelectIndex;
-    data->result = &bsw->pokeSelectResult;
+    data->choice = &bsw->pokemonSelectIndex;
+    data->result = &bsw->pokemonSelectResult;
     if (rental == FALSE) {
         party = GameData_GetParty(gameData);
     } else {
@@ -208,30 +208,30 @@ GameEvent *EventBSubwayPokeSelect_Create(BSubwayScrWork *bsw, GameSystem *gsys, 
     regulationId = 20;
     partyParam = &data->partyParam;
     switch (bsw->playMode) {
-    case BSUBWAY_MODE_DOUBLE:
-    case BSUBWAY_MODE_SUPER_DOUBLE:
+    case BATTLE_SUBWAY_MODE_DOUBLE:
+    case BATTLE_SUBWAY_MODE_SUPER_DOUBLE:
         regulationId = 21;
         mode = 1;
         break;
-    case BSUBWAY_MODE_MULTI:
-    case BSUBWAY_MODE_COMM_MULTI:
-    case BSUBWAY_MODE_SUPER_MULTI:
-    case BSUBWAY_MODE_SUPER_COMM_MULTI:
+    case BATTLE_SUBWAY_MODE_MULTI:
+    case BATTLE_SUBWAY_MODE_COMM_MULTI:
+    case BATTLE_SUBWAY_MODE_SUPER_MULTI:
+    case BATTLE_SUBWAY_MODE_SUPER_COMM_MULTI:
         regulationId = 22;
         mode = 2;
         break;
     }
-    PokeListParam_Setup(partyParam, gameData, POKELIST_MODE_BATTLE_TEAM_CANCEL, party);
-    partyParam->regulation = PokeRegulation_LoadNew(regulationId, HEAPID_GAMEEVENT);
+    PokemonListParam_Setup(partyParam, gameData, PARTY_LIST_MODE_BATTLE_TEAM_CANCEL, party);
+    partyParam->regulation = PokemonRegulation_LoadNew(regulationId, HEAPID_GAMEEVENT);
     partyParam->unk48 = mode;
     InitSummaryParam(data, party, gameData);
     return event;
 }
 
 GameEvent *EventBSubwayBattle_Create(BSubwayScrWork *bsw, GameSystem *gsys, Field *field) {
-    BattleRec_Init(HEAPID_GAMEEVENT);
-    bsw->btlSetup = BsubwayScr_CreateBtlSetup(bsw, gsys);
-    if (bsw->playMode == BSUBWAY_MODE_COMM_MULTI || bsw->playMode == BSUBWAY_MODE_SUPER_COMM_MULTI) {
+    BattleRecord_Init(HEAPID_GAMEEVENT);
+    bsw->btlSetup = BattleSubwayScript_CreateBattleSetup(bsw, gsys);
+    if (bsw->playMode == BATTLE_SUBWAY_MODE_COMM_MULTI || bsw->playMode == BATTLE_SUBWAY_MODE_SUPER_COMM_MULTI) {
         return EventBSubwayCommBattle_CreateFromScriptWork(bsw, gsys, field);
     }
     return EventBSubwayBattleCall_Create(gsys, field, bsw->btlSetup);
@@ -249,7 +249,7 @@ static GameEventReturnCode EventBSubwayTrainerMessage_Callback(GameEvent *event,
 
     switch (*state) {
     case BATTLE_SUBWAY_MESSAGE_STEP_PRINT:
-        if (!MsgBGPrinter_TalkWinMain(data->msgWin)) {
+        if (!MessageBGPrinter_TalkWindowMain(data->msgWin)) {
             break;
         }
         (*state)++;
@@ -257,14 +257,14 @@ static GameEventReturnCode EventBSubwayTrainerMessage_Callback(GameEvent *event,
     case BATTLE_SUBWAY_MESSAGE_STEP_WAIT_INPUT:
         MessageBGPrinter_TalkWindowDrawCursor(data->msgWin);
         if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
-            GFL_SndSEPlay(SEQ_SE_MESSAGE);
-            MsgBGPrinter_DeleteTalkWin(data->msgWin);
+            GFL_SoundSEPlay(SEQ_SE_MESSAGE);
+            MessageBGPrinter_DeleteTalkWindow(data->msgWin);
             (*state)++;
         }
         break;
     case BATTLE_SUBWAY_MESSAGE_STEP_WAIT_CLOSE:
-        if (MsgBGPrinter_WaitTalkWinClose(data->msgWin) == TRUE) {
-            GFL_StrBufFree(data->stringBuffer);
+        if (MessageBGPrinter_WaitTalkWindowClose(data->msgWin) == TRUE) {
+            GFL_StringBufFree(data->stringBuffer);
             return GAMEEVENT_DONE;
         }
         break;
@@ -272,7 +272,7 @@ static GameEventReturnCode EventBSubwayTrainerMessage_Callback(GameEvent *event,
     return GAMEEVENT_CONTINUE;
 }
 
-GameEvent *EventBSubwayTrainerMsg_Create(BSubwayScrWork *bsw, GameSystem *gsys, int index, u16 actorId, u8 winPos) {
+GameEvent *EventBSubwayTrainerMessage_Create(BSubwayScrWork *bsw, GameSystem *gsys, int index, u16 actorId, u8 winPos) {
     GameEvent *event;
     GameData *gameData;
     FieldMsgBG *messageBGSystem;
@@ -288,33 +288,33 @@ GameEvent *EventBSubwayTrainerMsg_Create(BSubwayScrWork *bsw, GameSystem *gsys, 
 
     gameData = GSYS_GetGameData(gsys);
     field = GSYS_GetField(gsys);
-    messageBGSystem = Field_GetMsgBGSys(field);
+    messageBGSystem = Field_GetMessageBGSystem(field);
     event = GameEvent_Create(gsys, NULL, EventBSubwayTrainerMessage_Callback, sizeof(BSubwayTrainerMessageData));
     data = GameEvent_GetData(event);
     data->gsys = gsys;
     data->actorId = actorId;
     message = &bsw->trainers[index].message;
-    if (message->type == PMS_WORD_NULL) {
-        data->stringBuffer = GFL_StrBufCreate(0x300, HEAPID_GAMEEVENT);
-        msgData =
-            GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_SUBWAY_TRAINER_MESSAGES, HEAPID_GAMEEVENT);
+    if (message->type == EASY_CHAT_WORD_NULL) {
+        data->stringBuffer = GFL_StringBufCreate(0x300, HEAPID_GAMEEVENT);
+        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_SUBWAY_TRAINER_MESSAGES,
+                                            HEAPID_GAMEEVENT);
         messageId = bsw->trainers[index].message.id;
         if (messageId >= BATTLE_SUBWAY_TRAINER_MESSAGE_COUNT) {
             messageId = 0;
         }
-        GFL_MsgDataLoadStrbuf(msgData, messageId, data->stringBuffer);
-        GFL_MsgDataFree(msgData);
+        GFL_MessageDataLoadStringBuffer(msgData, messageId, data->stringBuffer);
+        GFL_MessageDataFree(msgData);
     } else {
-        data->stringBuffer = PMSData_ToString(message, HEAPID_GAMEEVENT);
+        data->stringBuffer = EasyChatData_ToString(message, HEAPID_GAMEEVENT);
     }
-    CopyActorWPos(FindFieldActor(GameData_GetMMSys(gameData), data->actorId), &data->pos);
+    CopyActorWPosition(FindFieldActor(GameData_GetMMSystem(gameData), data->actorId), &data->pos);
     camera = Field_GetCameraSystem(field);
     ActorMessageWindow_GetBalloonOffset(&data->pos, &offset, FieldCamera_GetG3DCamera(camera), camera, winPos);
     data->pos.x += offset.x;
     data->pos.y += offset.y;
     data->pos.z += offset.z;
     ActorMessageWindow_GetBalloonTailParams(winPos, &winX, &winY);
-    data->msgWin = ActorMsgWin_CheckAndCreate(messageBGSystem, winX, &data->pos, data->stringBuffer, 0, winY);
+    data->msgWin = ActorMessageWindow_CheckAndCreate(messageBGSystem, winX, &data->pos, data->stringBuffer, 0, winY);
     return event;
 }
 
@@ -336,7 +336,7 @@ static GameEventReturnCode EventBSubwayRecords_Callback(GameEvent *event, u32 *s
         data->param.trainNumber = BSubwayWifiData_GetLeaderRoom(battleSubwaySave);
         GameEvent_ChainNext(event,
                             EventFieldSubprocessTransition_Create(data->gsys, data->field, OVERLAY_ID(141),
-                                                                  &BSUBWAY_RECORDS_PROC_FUNCTIONS, &data->param));
+                                                                  &BATTLE_SUBWAY_RECORDS_PROC_FUNCTIONS, &data->param));
         (*state)++;
         break;
     case BATTLE_SUBWAY_RECORDS_STEP_END:
@@ -387,12 +387,12 @@ enum {
 static BOOL BSubwayCommBattleProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
     BSubwayCommBattleParam *battleParam = param;
     BSubwayCommBattleWork *procWork = work;
-    BOOL running = GFL_ProcMgrUpdate(procWork->procManager);
+    BOOL running = GFL_ProcManagerUpdate(procWork->procManager);
 
     switch (*state) {
     case BATTLE_SUBWAY_COMM_BATTLE_PROC_STEP_LOAD:
         GFL_OvlLoad(OVERLAY_ID(167));
-        NetCommand_AddTable(0x100, BTL_NET_COMMANDS, 9, NULL);
+        NetCommand_AddTable(0x100, BATTLE_NET_COMMANDS, 9, NULL);
         GFL_NetSendTiming(NetHandle_GetOwn(), BATTLE_SUBWAY_COMM_TIMING_BATTLE);
         *state = 1;
         break;
@@ -444,7 +444,7 @@ static GameEventReturnCode EventBSubwayCommBattleProc_Callback(GameEvent *event,
         (*state)++;
         break;
     case BATTLE_SUBWAY_COMM_BATTLE_STEP_WAIT_PROC:
-        if (GSYS_GetProcMgrState(gsys) == FALSE) {
+        if (GSYS_GetProcManagerState(gsys) == FALSE) {
             return GAMEEVENT_DONE;
         }
         break;
@@ -492,8 +492,8 @@ static GameEventReturnCode EventBSubwayCommBattle_Callback(GameEvent *event, u32
         (*state)++;
         break;
     case BATTLE_SUBWAY_COMM_BATTLE_STEP_ENCOUNTER_EFFECT:
-        EffectEncounter_ConsumeSpot(Field_GetEncountSystem(field));
-        EncEff_StartEvent(Field_GetEncEff(data->field), event, 9);
+        EffectEncounter_ConsumeSpot(Field_GetEncounterSystem(field));
+        EncounterEffect_StartEvent(Field_GetEncounterEffect(data->field), event, 9);
         (*state)++;
         break;
     case BATTLE_SUBWAY_COMM_BATTLE_STEP_CLOSE_FIELD:
@@ -542,7 +542,7 @@ static GameEvent *EventBSubwayCommBattle_Create(GameSystem *gsys, Field *field, 
 }
 
 static GameEvent *EventBSubwayCommBattle_CreateFromScriptWork(BSubwayScrWork *bsw, GameSystem *gsys, Field *field) {
-    return EventBSubwayCommBattle_Create(gsys, field, bsw->btlSetup, BsubwayScr_GetNameInputEncounterWork(bsw));
+    return EventBSubwayCommBattle_Create(gsys, field, bsw->btlSetup, BattleSubwayScript_GetNameInputEncounterWork(bsw));
 }
 
 static GameEventReturnCode EventBSubwayLeaderMessage_Callback(GameEvent *event, u32 *state, void *work) {
@@ -550,19 +550,19 @@ static GameEventReturnCode EventBSubwayLeaderMessage_Callback(GameEvent *event, 
 
     switch (*state) {
     case BATTLE_SUBWAY_MESSAGE_STEP_PRINT:
-        if (MsgBGPrinter_TalkWinMain(data->msgWin) == TRUE) {
+        if (MessageBGPrinter_TalkWindowMain(data->msgWin) == TRUE) {
             (*state)++;
         }
         break;
     case BATTLE_SUBWAY_MESSAGE_STEP_WAIT_INPUT:
         if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
-            MsgBGPrinter_DeleteTalkWin(data->msgWin);
+            MessageBGPrinter_DeleteTalkWindow(data->msgWin);
             (*state)++;
         }
         break;
     case BATTLE_SUBWAY_MESSAGE_STEP_WAIT_CLOSE:
-        if (MsgBGPrinter_WaitTalkWinClose(data->msgWin) == TRUE) {
-            GFL_StrBufFree(data->stringBuffer);
+        if (MessageBGPrinter_WaitTalkWindowClose(data->msgWin) == TRUE) {
+            GFL_StringBufFree(data->stringBuffer);
             return GAMEEVENT_DONE;
         }
         break;
@@ -570,10 +570,10 @@ static GameEventReturnCode EventBSubwayLeaderMessage_Callback(GameEvent *event, 
     return GAMEEVENT_CONTINUE;
 }
 
-GameEvent *EventBSubwayLeaderMsg_Create(GameSystem *gsys, u16 index, u16 actorId) {
+GameEvent *EventBSubwayLeaderMessage_Create(GameSystem *gsys, u16 index, u16 actorId) {
     GameData *gameData = GSYS_GetGameData(gsys);
     Field *field = GSYS_GetField(gsys);
-    FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(field);
+    FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(field);
     GameEvent *event =
         GameEvent_Create(gsys, NULL, EventBSubwayLeaderMessage_Callback, sizeof(BSubwayLeaderMessageData));
     BSubwayLeaderMessageData *data = GameEvent_GetData(event);
@@ -587,9 +587,9 @@ GameEvent *EventBSubwayLeaderMsg_Create(GameSystem *gsys, u16 index, u16 actorId
     u32 winY;
 
     data->gsys = gsys;
-    actorSystem = GameData_GetMMSys(gameData);
+    actorSystem = GameData_GetMMSystem(gameData);
     player = FindPlayerFieldActor(actorSystem);
-    CopyActorWPos(FindFieldActor(actorSystem, actorId), &data->pos);
+    CopyActorWPosition(FindFieldActor(actorSystem, actorId), &data->pos);
     winPos = ActorMessageWindow_CalculationWindowPositionAuto(player, &data->pos);
     camera = Field_GetCameraSystem(field);
     ActorMessageWindow_GetBalloonOffset(&data->pos, &offset, FieldCamera_GetG3DCamera(camera), camera, winPos);
@@ -597,10 +597,10 @@ GameEvent *EventBSubwayLeaderMsg_Create(GameSystem *gsys, u16 index, u16 actorId
     data->pos.y += offset.y;
     data->pos.z += offset.z;
     leaders = BSubwayWifiData_AllocLeaders(
-        SaveControl_GetBlockPtr(GameData_GetSaveControl(gameData), SAVE_BLOCK_BSUBWAY_3A), HEAPID_GAMEEVENT);
-    data->stringBuffer = PMSData_ToString(&leaders[index].message, HEAPID_GAMEEVENT);
+        SaveControl_GetBlockPtr(GameData_GetSaveControl(gameData), SAVE_BLOCK_BATTLE_SUBWAY_3A), HEAPID_GAMEEVENT);
+    data->stringBuffer = EasyChatData_ToString(&leaders[index].message, HEAPID_GAMEEVENT);
     GFL_HeapFree(leaders);
     ActorMessageWindow_GetBalloonTailParams(winPos, &winX, &winY);
-    data->msgWin = ActorMsgWin_CheckAndCreate(messageBGSystem, winX, &data->pos, data->stringBuffer, 0, winY);
+    data->msgWin = ActorMessageWindow_CheckAndCreate(messageBGSystem, winX, &data->pos, data->stringBuffer, 0, winY);
     return event;
 }

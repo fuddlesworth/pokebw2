@@ -60,17 +60,17 @@ void CalculationPlayerActionPossibilities(Field *field, PlayerActionPossibilitie
     actor = FieldPlayer_GetActorInFront(player);
     action->actorInFront = actor;
     if (actor != NULL) {
-        objCode = FldAct_GetObjCode(actor);
+        objCode = FieldActor_GetObjCode(actor);
         actorSystem = Field_GetActorSystem(field);
-        CopyActorWPos(actor, &position);
-        if (IsNPCStrengthRock(objCode) && !IsSavedStrengthRockAtPos(actorSystem, &position)) {
+        CopyActorWPosition(actor, &position);
+        if (IsNPCStrengthRock(objCode) && !IsSavedStrengthRockAtPosition(actorSystem, &position)) {
             action->flags |= 1 << HM_EVENT_STRENGTH;
         }
         if (objCode == OBJ_CODE_108) {
             action->flags |= 1 << HM_EVENT_CUT;
         }
     }
-    direction = FieldPlayer_GetFaceDir(player);
+    direction = FieldPlayer_GetFaceDirection(player);
     tileUnder = FieldPlayer_GetTileTypeUnder(player);
     tileInFront = FieldPlayer_GetTileTypeInDirection(player, direction);
     if (CheckSurfHeightAllow(player, direction) == TRUE) {
@@ -86,14 +86,14 @@ void CalculationPlayerActionPossibilities(Field *field, PlayerActionPossibilitie
     if (GetZoneFlagsEnableEscapeRope(action->zoneId) == TRUE) {
         action->flags |= 1 << HM_EVENT_DIG;
     }
-    if (FieldStatus_GetFlashPerms(GameData_GetFieldStatus(GSYS_GetGameData(action->gsys))) & FLD_FLASH_ALLOW) {
+    if (FieldStatus_GetFlashPerms(GameData_GetFieldStatus(GSYS_GetGameData(action->gsys))) & FIELD_FLASH_ALLOW) {
         action->flags |= 1 << HM_EVENT_FLASH;
     }
     if (GetAbyssalRuinsDiveZoneID(field, &diveZone) == TRUE) {
         action->flags |= 1 << HM_EVENT_DIVE;
     }
     if (IsZoneAbyssalRuinsInside(action->zoneId)) {
-        FieldPlayer_GetGPos(Field_GetPlayer(action->field), &x, &y, &z);
+        FieldPlayer_GetGPosition(Field_GetPlayer(action->field), &x, &y, &z);
         if (IsZoneAbyssalRuinsFlashRock(action->zoneId) &&
             HiddenArea_ContainsUnlessFlag(&ABYSSAL_RUINS_FLASH_ROCK_RADIUS, x, z, 0xd7, field)) {
             action->flags |= 1 << HM_EVENT_FLASH;
@@ -201,19 +201,19 @@ GameEventReturnCode EventCutCall_Callback(GameEvent *event, u32 *state, void *da
 
 u32 EventSurfCall_Check(PlayerActionPossibilities *context) {
     u32 state = context->exState;
-    if (state == FLD_PLAYER_EXSTATE_SURF) {
-        return POKELIST_HM_CHECK_ALREADY_SURFING;
+    if (state == FIELD_PLAYER_EXSTATE_SURF) {
+        return PARTY_LIST_HM_CHECK_ALREADY_SURFING;
     }
     if (state == FIELD_PLAYER_EXSTATE_DIVE) {
-        return POKELIST_HM_CHECK_UNAVAILABLE;
+        return PARTY_LIST_HM_CHECK_UNAVAILABLE;
     }
     if (HMEvent_CheckContextFlag(context, HM_EVENT_SURF) != 0) {
         if (HMEvent_CheckPairFlag(context) != 0) {
-            return POKELIST_HM_CHECK_WITH_PARTNER;
+            return PARTY_LIST_HM_CHECK_WITH_PARTNER;
         }
-        return POKELIST_HM_CHECK_ALLOWED;
+        return PARTY_LIST_HM_CHECK_ALLOWED;
     }
-    return POKELIST_HM_CHECK_UNAVAILABLE;
+    return PARTY_LIST_HM_CHECK_UNAVAILABLE;
 }
 
 GameEvent *EventSurfCall_Create(HiddenEventArgs *param, PlayerActionPossibilities *context) {
@@ -241,11 +241,11 @@ GameEventReturnCode EventSurfCall_Callback(GameEvent *event, u32 *state, void *d
 u32 EventWaterfallCall_Check(PlayerActionPossibilities *context) {
     if (HMEvent_CheckContextFlag(context, HM_EVENT_WATERFALL) != 0) {
         if (HMEvent_CheckPairFlag(context) != 0) {
-            return POKELIST_HM_CHECK_WITH_PARTNER;
+            return PARTY_LIST_HM_CHECK_WITH_PARTNER;
         }
-        return POKELIST_HM_CHECK_ALLOWED;
+        return PARTY_LIST_HM_CHECK_ALLOWED;
     }
-    return POKELIST_HM_CHECK_UNAVAILABLE;
+    return PARTY_LIST_HM_CHECK_UNAVAILABLE;
 }
 
 GameEvent *EventWaterfallCall_Create(HiddenEventArgs *param, PlayerActionPossibilities *context) {
@@ -322,11 +322,11 @@ GameEvent *EventFly_Create(HiddenEventArgs *args, PlayerActionPossibilities *con
 u32 EventFly_Check(PlayerActionPossibilities *context) {
     if (HMEvent_CheckContextFlag(context, HM_EVENT_FLY) != 0) {
         if (HMEvent_CheckPairFlag(context) != 0) {
-            return POKELIST_HM_CHECK_WITH_PARTNER;
+            return PARTY_LIST_HM_CHECK_WITH_PARTNER;
         }
-        return POKELIST_HM_CHECK_ALLOWED;
+        return PARTY_LIST_HM_CHECK_ALLOWED;
     }
-    return POKELIST_HM_CHECK_UNAVAILABLE;
+    return PARTY_LIST_HM_CHECK_UNAVAILABLE;
 }
 
 u32 EventFlash_Check(PlayerActionPossibilities *context) {
@@ -385,8 +385,8 @@ GameEventReturnCode EventFlash_Callback(GameEvent *event, u32 *state, void *data
             GameBeacon_BroadcastFieldMove(MOVE_FLASH);
             FieldFlash_RequestState(flash, FIELD_FLASH_REQUEST_WIDEN);
             flags = FieldStatus_GetFlashPerms(status2);
-            flags &= ~FLD_FLASH_ALLOW;
-            flags |= FLD_FLASH_ACTIVE;
+            flags &= ~FIELD_FLASH_ALLOW;
+            flags |= FIELD_FLASH_ACTIVE;
             FieldStatus_SetFlashPerms(status2, flags);
         } else {
             return GAMEEVENT_DONE;
@@ -404,10 +404,10 @@ GameEventReturnCode EventFlash_Callback(GameEvent *event, u32 *state, void *data
 u32 EventDigCall_Check(PlayerActionPossibilities *context) {
     if (HMEvent_CheckContextFlag(context, HM_EVENT_DIG) != 0) {
         if (HMEvent_CheckPairFlag(context) != 0)
-            return POKELIST_HM_CHECK_WITH_PARTNER;
-        return POKELIST_HM_CHECK_ALLOWED;
+            return PARTY_LIST_HM_CHECK_WITH_PARTNER;
+        return PARTY_LIST_HM_CHECK_ALLOWED;
     }
-    return POKELIST_HM_CHECK_UNAVAILABLE;
+    return PARTY_LIST_HM_CHECK_UNAVAILABLE;
 }
 
 GameEvent *EventDigCall_Create(HiddenEventArgs *param, PlayerActionPossibilities *context) {
@@ -448,10 +448,10 @@ GameEventReturnCode EventDigCall_Callback(GameEvent *event, u32 *state, void *da
 u32 EventTeleportCall_Check(PlayerActionPossibilities *context) {
     if (HMEvent_CheckContextFlag(context, HM_EVENT_TELEPORT) != 0) {
         if (HMEvent_CheckPairFlag(context) != 0)
-            return POKELIST_HM_CHECK_WITH_PARTNER;
-        return POKELIST_HM_CHECK_ALLOWED;
+            return PARTY_LIST_HM_CHECK_WITH_PARTNER;
+        return PARTY_LIST_HM_CHECK_ALLOWED;
     }
-    return POKELIST_HM_CHECK_UNAVAILABLE;
+    return PARTY_LIST_HM_CHECK_UNAVAILABLE;
 }
 
 GameEvent *EventTeleportCall_Create(HiddenEventArgs *param, PlayerActionPossibilities *context) {
@@ -492,10 +492,10 @@ GameEventReturnCode EventTeleportCall_Callback(GameEvent *event, u32 *state, voi
 u32 EventDivingCall_Check(PlayerActionPossibilities *context) {
     if (HMEvent_CheckContextFlag(context, HM_EVENT_DIVE) != 0) {
         if (HMEvent_CheckPairFlag(context) != 0)
-            return POKELIST_HM_CHECK_WITH_PARTNER;
-        return POKELIST_HM_CHECK_ALLOWED;
+            return PARTY_LIST_HM_CHECK_WITH_PARTNER;
+        return PARTY_LIST_HM_CHECK_ALLOWED;
     }
-    return POKELIST_HM_CHECK_UNAVAILABLE;
+    return PARTY_LIST_HM_CHECK_UNAVAILABLE;
 }
 
 GameEvent *EventDivingCall_Create(HiddenEventArgs *param, PlayerActionPossibilities *context) {

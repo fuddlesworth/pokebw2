@@ -88,8 +88,8 @@ struct BattleMoveWork {
 typedef struct {
     s8 attack;
     s8 defense;
-    s8 spAttack;
-    s8 spDefense;
+    s8 specialAttack;
+    s8 specialDefense;
     s8 speed;
     s8 accuracy;
     s8 evasion;
@@ -101,17 +101,17 @@ typedef struct {
     u16 damage;
     u8 type;
     u8 attackerId;
-    u8 attackerPos;
+    u8 attackerPosition;
     u8 padding07;
 } BattleMonDamageRecord;
 
-static inline void BattleMonDamageRecord_Init(BattleMonDamageRecord *record, u8 attackerId, u8 attackerPos, u16 move,
-                                              u8 type, u16 damage) {
+static inline void BattleMonDamageRecord_Init(BattleMonDamageRecord *record, u8 attackerId, u8 attackerPosition,
+                                              u16 move, u8 type, u16 damage) {
     record->move = move;
     record->damage = damage;
     record->type = type;
     record->attackerId = attackerId;
-    record->attackerPos = attackerPos;
+    record->attackerPosition = attackerPosition;
 }
 
 // A condition's ID. The CONDITION_* values are #defines in constants/battle.h, which tr_ai.inc includes too. MWCC
@@ -153,8 +153,8 @@ struct BattleMon {
     u16 paddingEC;
     u16 attack;
     u16 defense;
-    u16 spAttack;
-    u16 spDefense;
+    u16 specialAttack;
+    u16 specialDefense;
     u16 speed;
     u8 type1;
     u8 type2;
@@ -205,8 +205,8 @@ typedef struct {
     u16 hp;
     u16 attack;
     u16 defense;
-    u16 spAttack;
-    u16 spDefense;
+    u16 specialAttack;
+    u16 specialDefense;
     u16 speed;
 } BattleMonLevelUp;
 

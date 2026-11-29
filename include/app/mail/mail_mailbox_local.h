@@ -141,7 +141,7 @@ typedef struct {
     u8 cursor;
     u8 mailIndex;
     u8 partyResult;
-    u8 partyPos : 7;
+    u8 partyPosition : 7;
     u8 bagFull : 1;
     u16 item;
     BOOL mailGiven;
@@ -203,18 +203,18 @@ struct MailBoxView {
     u16 maxPage;
     MailBoxPaletteFx paletteFx;
     u32 wipeNextState;
-    AppTaskMenuRes *menuRes;
+    AppTaskMenuRes *menuResource;
     AppTaskMenu *menu;
     AppTaskMenuItem menuItems[4];
     AppTaskMenuItem yesNoItems[2];
-    PMSDraw *pmsDraw;
+    PMSDraw *easyChatDraw;
     PMSData stampSentence;
     CellActorUnit *easyChatCellActorUnit;
     PrintQueue *easyChatPrintQueue;
 };
 
 // mb_main.c
-extern const BGSysVRAMConfig MailBox_VRAMConfig;
+extern const BGSystemVRAMConfig MailBox_VRAMConfig;
 
 void MailBox_VBlank(TCB *tcb, void *data);
 void MailBox_SetVRAMBanks(void);

@@ -16,7 +16,7 @@
 // use
 typedef struct {
     u16 objCode;
-    // Added to the salesman message by FesGimmick_IsOnSale
+    // Added to the salesman message by FunfestGimmick_IsOnSale
     u16 msgIndex;
 } FunfestMissionPerson;
 
@@ -39,25 +39,25 @@ typedef struct {
 } FunfestMissionShopItem;
 
 static const FunfestMissionPerson *FunfestMissionPeople_GetPerson(FestMissionConfig *mission);
-static BOOL FunfestMissionPeople_PickPlaces(GameSystem *gsys, FesMissionWork *work, FestMissionConfig *mission,
+static BOOL FunfestMissionPeople_PickPlaces(GameSystem *gsys, FunfestMissionWork *work, FestMissionConfig *mission,
                                             u16 zoneId, MATHRandContext32 *rand);
-static void FunfestMissionPeople_SetParams(FesMissionWork *work, FestMissionConfig *mission, u8 index,
+static void FunfestMissionPeople_SetParams(FunfestMissionWork *work, FestMissionConfig *mission, u8 index,
                                            MATHRandContext32 *rand, u32 *picked);
-static void FunfestMissionPeople_SetRandomParam(FesMissionWork *work, FestMissionConfig *mission, u8 index,
+static void FunfestMissionPeople_SetRandomParam(FunfestMissionWork *work, FestMissionConfig *mission, u8 index,
                                                 MATHRandContext32 *rand);
-static void FunfestMissionPeople_SetAnswerParams(FesMissionWork *work, FestMissionConfig *mission, u8 index,
+static void FunfestMissionPeople_SetAnswerParams(FunfestMissionWork *work, FestMissionConfig *mission, u8 index,
                                                  MATHRandContext32 *rand);
-static void FunfestMissionPeople_SetShopParams(FesMissionWork *work, FestMissionConfig *mission, u8 index,
+static void FunfestMissionPeople_SetShopParams(FunfestMissionWork *work, FestMissionConfig *mission, u8 index,
                                                MATHRandContext32 *rand);
-static void FunfestMissionPeople_SetBattleParam(FesMissionWork *work, FestMissionConfig *mission, u8 index,
+static void FunfestMissionPeople_SetBattleParam(FunfestMissionWork *work, FestMissionConfig *mission, u8 index,
                                                 MATHRandContext32 *rand, u32 *picked);
-static void FunfestMissionPeople_SetWeightedParam(FesMissionWork *work, FestMissionConfig *mission, u8 index,
+static void FunfestMissionPeople_SetWeightedParam(FunfestMissionWork *work, FestMissionConfig *mission, u8 index,
                                                   MATHRandContext32 *rand);
-static void FunfestMissionPeople_SetSpeciesParam(FesMissionWork *work, FestMissionConfig *mission, u8 index,
+static void FunfestMissionPeople_SetSpeciesParam(FunfestMissionWork *work, FestMissionConfig *mission, u8 index,
                                                  MATHRandContext32 *rand, u32 *picked);
-static BOOL FunfestMissionPeople_NeedsNewZone(FesMissionWork *work);
-static void FunfestMissionPeople_AddZone(FesMissionWork *work, u16 zoneId);
-static void FunfestMissionPeople_PlaceActors(GameSystem *gsys, FesMissionWork *work, FestMissionConfig *mission,
+static BOOL FunfestMissionPeople_NeedsNewZone(FunfestMissionWork *work);
+static void FunfestMissionPeople_AddZone(FunfestMissionWork *work, u16 zoneId);
+static void FunfestMissionPeople_PlaceActors(GameSystem *gsys, FunfestMissionWork *work, FestMissionConfig *mission,
                                              u16 zoneId);
 
 // The people of each target, by the mission's variant
@@ -201,7 +201,7 @@ static const FunfestMissionShopItem sShopItems[5][16] = {
       { ITEM_GOOEY_MULCH, 1000 } },
 };
 
-void FunfestMissionPeople_OnZoneEnter(FesMissionWork *work, GameSystem *gsys, LinkFestival *festival,
+void FunfestMissionPeople_OnZoneEnter(FunfestMissionWork *work, GameSystem *gsys, LinkFestival *festival,
                                       FestMissionConfig *mission, u16 zoneId) {
     MATHRandContext32 rand;
 
@@ -213,7 +213,7 @@ void FunfestMissionPeople_OnZoneEnter(FesMissionWork *work, GameSystem *gsys, Li
     MI_CpuFill8(work->placeIndex, 0, sizeof(work->placeIndex));
     MI_CpuFill8(work->params, 0, sizeof(work->params));
     MI_CpuFill8(work->actors, 0, sizeof(work->actors));
-    FestMission_InitRand(mission->seed, FestMission_GetMissionZone(zoneId), &rand);
+    FunfestMission_InitRand(mission->seed, FunfestMission_GetMissionZone(zoneId), &rand);
     FunfestMissionPeople_PickPlaces(gsys, work, mission, zoneId, &rand);
     FunfestMissionPeople_AddZone(work, zoneId);
     if (work->actorCount != 0) {
@@ -221,7 +221,7 @@ void FunfestMissionPeople_OnZoneEnter(FesMissionWork *work, GameSystem *gsys, Li
     }
 }
 
-void FunfestMissionPeople_LoadSpecies(FesGimmick *gimmick, FesMissionWork *work) {
+void FunfestMissionPeople_LoadSpecies(FesGimmick *gimmick, FunfestMissionWork *work) {
     FestMissionConfig *mission = gimmick->mission;
     u32 fileId;
     int size;
@@ -262,11 +262,11 @@ u8 FunfestMissionPeople_IsOnSale(FestMissionConfig *mission) {
     return FunfestMissionPeople_GetPerson(mission)->msgIndex;
 }
 
-u16 FunfestMissionPeople_GetObjCode(FesMissionWork *work, FestMissionConfig *mission) {
+u16 FunfestMissionPeople_GetObjCode(FunfestMissionWork *work, FestMissionConfig *mission) {
     return FunfestMissionPeople_GetPerson(mission)->objCode;
 }
 
-FesMissionZone *FunfestMissionPeople_GetZone(FesMissionWork *work, u16 zoneId) {
+FesMissionZone *FunfestMissionPeople_GetZone(FunfestMissionWork *work, u16 zoneId) {
     int i;
 
     for (i = 0; i < work->zoneCount; i++) {
@@ -277,7 +277,7 @@ FesMissionZone *FunfestMissionPeople_GetZone(FesMissionWork *work, u16 zoneId) {
     return &work->zones[0];
 }
 
-static void FunfestMissionPeople_PlaceActors(GameSystem *gsys, FesMissionWork *work, FestMissionConfig *mission,
+static void FunfestMissionPeople_PlaceActors(GameSystem *gsys, FunfestMissionWork *work, FestMissionConfig *mission,
                                              u16 zoneId) {
     GameData *gameData = GSYS_GetGameData(gsys);
     FesMissionZone *zone = FunfestMissionPeople_GetZone(work, zoneId);
@@ -289,19 +289,19 @@ static void FunfestMissionPeople_PlaceActors(GameSystem *gsys, FesMissionWork *w
     npc.direction = 1;
     npc.scrId = mission->info.target + 0x2a22;
     for (i = 0; i < work->actorCount; i++) {
-        MMSys *mmSystem = GameData_GetMMSys(gameData);
+        MMSys *mmSystem = GameData_GetMMSystem(gameData);
         const ZoneBGEntity *place = &work->places[work->placeIndex[i]];
 
         if (zone->removed[i] == FALSE) {
             if (place->isRail == FALSE) {
                 const s32 *coords = (const s32 *)place->pos.grid;
 
-                ZoneNPC_SetGridPos(&npc, coords[0], coords[1], FX32_CONST(coords[2]));
+                ZoneNPC_SetGridPosition(&npc, coords[0], coords[1], FX32_CONST(coords[2]));
                 npc.moveCode = MOVE_CODE_TURN_RANDOM;
             } else {
                 const u16 *values = &place->pos.rail.componentId;
 
-                ZoneNPC_SetRailPos(&npc, values[0], values[1], values[2]);
+                ZoneNPC_SetRailPosition(&npc, values[0], values[1], values[2]);
                 npc.moveCode = MOVE_CODE_RAIL_TURN_RANDOM;
             }
             npc.uid = 236 + i;
@@ -314,7 +314,7 @@ static void FunfestMissionPeople_PlaceActors(GameSystem *gsys, FesMissionWork *w
     }
 }
 
-static BOOL FunfestMissionPeople_PickPlaces(GameSystem *gsys, FesMissionWork *work, FestMissionConfig *mission,
+static BOOL FunfestMissionPeople_PickPlaces(GameSystem *gsys, FunfestMissionWork *work, FestMissionConfig *mission,
                                             u16 zoneId, MATHRandContext32 *rand) {
     int count;
     u32 pickedPlaces[4];
@@ -330,8 +330,8 @@ static BOOL FunfestMissionPeople_PickPlaces(GameSystem *gsys, FesMissionWork *wo
     }
     work->placeCount = 0;
     for (i = 0; i < count; i++, entity++) {
-        if (entity->condition != BG_ENTITY_CONDITION_FEST_PEOPLE_PLACE &&
-            entity->condition != BG_ENTITY_CONDITION_FEST_PLACE) {
+        if (entity->condition != BG_ENTITY_CONDITION_FUNFEST_PEOPLE_PLACE &&
+            entity->condition != BG_ENTITY_CONDITION_FUNFEST_PLACE) {
             continue;
         }
         work->places[work->placeCount++] = *entity;
@@ -342,13 +342,13 @@ static BOOL FunfestMissionPeople_PickPlaces(GameSystem *gsys, FesMissionWork *wo
     if (work->placeCount == 0) {
         return FALSE;
     }
-    level = GetZoneEncIDHighest3Bits(work->zoneId);
+    level = GetZoneEncounterIDHighest3Bits(work->zoneId);
     if (level >= 6) {
         work->actorCount = 0;
         return FALSE;
     }
     pattern = (mission->info.stagePatterns >> (level * 3)) & 7;
-    work->actorCount = sActorCounts[pattern][FestMission_RandExcluding(rand, 8, NULL, 0)];
+    work->actorCount = sActorCounts[pattern][FunfestMission_RandExcluding(rand, 8, NULL, 0)];
     if (work->actorCount > work->placeCount) {
         work->actorCount = work->placeCount;
     }
@@ -356,14 +356,14 @@ static BOOL FunfestMissionPeople_PickPlaces(GameSystem *gsys, FesMissionWork *wo
         return FALSE;
     }
     for (i = 0; i < work->actorCount; i++) {
-        work->placeIndex[i] = FestMission_RandExcluding(rand, work->placeCount, pickedPlaces, i);
+        work->placeIndex[i] = FunfestMission_RandExcluding(rand, work->placeCount, pickedPlaces, i);
         FunfestMissionPeople_SetParams(work, mission, i, rand, pickedParams);
         pickedPlaces[i] = work->placeIndex[i];
     }
     return TRUE;
 }
 
-static void FunfestMissionPeople_SetParams(FesMissionWork *work, FestMissionConfig *mission, u8 index,
+static void FunfestMissionPeople_SetParams(FunfestMissionWork *work, FestMissionConfig *mission, u8 index,
                                            MATHRandContext32 *rand, u32 *picked) {
     switch (mission->info.target) {
     case 1:
@@ -387,12 +387,12 @@ static void FunfestMissionPeople_SetParams(FesMissionWork *work, FestMissionConf
     }
 }
 
-static void FunfestMissionPeople_SetRandomParam(FesMissionWork *work, FestMissionConfig *mission, u8 index,
+static void FunfestMissionPeople_SetRandomParam(FunfestMissionWork *work, FestMissionConfig *mission, u8 index,
                                                 MATHRandContext32 *rand) {
-    work->params[index][0] = sRandomParams[FestMission_RandExcluding(rand, 30, NULL, 0)];
+    work->params[index][0] = sRandomParams[FunfestMission_RandExcluding(rand, 30, NULL, 0)];
 }
 
-static void FunfestMissionPeople_SetAnswerParams(FesMissionWork *work, FestMissionConfig *mission, u8 index,
+static void FunfestMissionPeople_SetAnswerParams(FunfestMissionWork *work, FestMissionConfig *mission, u8 index,
                                                  MATHRandContext32 *rand) {
     u8 variant = mission->info.targetVariant;
     u32 first;
@@ -403,17 +403,17 @@ static void FunfestMissionPeople_SetAnswerParams(FesMissionWork *work, FestMissi
         variant = 0;
     }
     work->params[index][2] = variant;
-    first = FestMission_RandExcluding(rand, 3, NULL, 0) + 1;
-    second = FestMission_RandExcluding(rand, 2, NULL, 0);
+    first = FunfestMission_RandExcluding(rand, 3, NULL, 0) + 1;
+    second = FunfestMission_RandExcluding(rand, 2, NULL, 0);
     for (i = 0; i < 2; i++) {
         work->params[index][(i + second) % 2] = (first + i) % 3;
     }
-    if (FestMission_RandExcluding(rand, 100, NULL, 0) < 5) {
-        work->params[index][FestMission_RandExcluding(rand, 2, NULL, 0)] = 3;
+    if (FunfestMission_RandExcluding(rand, 100, NULL, 0) < 5) {
+        work->params[index][FunfestMission_RandExcluding(rand, 2, NULL, 0)] = 3;
     }
 }
 
-static void FunfestMissionPeople_SetShopParams(FesMissionWork *work, FestMissionConfig *mission, u8 index,
+static void FunfestMissionPeople_SetShopParams(FunfestMissionWork *work, FestMissionConfig *mission, u8 index,
                                                MATHRandContext32 *rand) {
     u8 variant = mission->info.targetVariant;
     u8 pick = 0;
@@ -421,7 +421,7 @@ static void FunfestMissionPeople_SetShopParams(FesMissionWork *work, FestMission
     int i;
     u32 roll;
 
-    roll = FestMission_RandExcluding(rand, 100, NULL, 0);
+    roll = FunfestMission_RandExcluding(rand, 100, NULL, 0);
     for (i = 0; i < 16; i++) {
         total += sShopWeights[i];
         if (roll < total) {
@@ -433,7 +433,7 @@ static void FunfestMissionPeople_SetShopParams(FesMissionWork *work, FestMission
     work->params[index][2] = sShopItems[variant][pick].price;
 }
 
-static void FunfestMissionPeople_SetBattleParam(FesMissionWork *work, FestMissionConfig *mission, u8 index,
+static void FunfestMissionPeople_SetBattleParam(FunfestMissionWork *work, FestMissionConfig *mission, u8 index,
                                                 MATHRandContext32 *rand, u32 *picked) {
     u8 variant = mission->info.targetVariant;
     u32 pick;
@@ -441,12 +441,12 @@ static void FunfestMissionPeople_SetBattleParam(FesMissionWork *work, FestMissio
     if (variant >= 3) {
         variant = 0;
     }
-    pick = FestMission_RandExcluding(rand, 6, picked, index);
+    pick = FunfestMission_RandExcluding(rand, 6, picked, index);
     work->params[index][0] = sBattleParams[variant][pick];
     picked[index] = pick;
 }
 
-static void FunfestMissionPeople_SetWeightedParam(FesMissionWork *work, FestMissionConfig *mission, u8 index,
+static void FunfestMissionPeople_SetWeightedParam(FunfestMissionWork *work, FestMissionConfig *mission, u8 index,
                                                   MATHRandContext32 *rand) {
     int i;
     int pick = 0;
@@ -454,7 +454,7 @@ static void FunfestMissionPeople_SetWeightedParam(FesMissionWork *work, FestMiss
     u32 roll;
     const FunfestMissionWeightedValue *values = sWeightedParams[mission->info.targetVariant];
 
-    roll = FestMission_RandExcluding(rand, 100, NULL, 0);
+    roll = FunfestMission_RandExcluding(rand, 100, NULL, 0);
     for (i = 0; i < 16; i++) {
         total += values[i].weight;
         if (roll < total) {
@@ -465,15 +465,15 @@ static void FunfestMissionPeople_SetWeightedParam(FesMissionWork *work, FestMiss
     work->params[index][0] = values[pick].value;
 }
 
-static void FunfestMissionPeople_SetSpeciesParam(FesMissionWork *work, FestMissionConfig *mission, u8 index,
+static void FunfestMissionPeople_SetSpeciesParam(FunfestMissionWork *work, FestMissionConfig *mission, u8 index,
                                                  MATHRandContext32 *rand, u32 *picked) {
-    u32 pick = FestMission_RandExcluding(rand, work->speciesCount / 2, picked, index);
+    u32 pick = FunfestMission_RandExcluding(rand, work->speciesCount / 2, picked, index);
 
     work->params[index][0] = work->species[pick];
     picked[index] = pick;
 }
 
-static BOOL FunfestMissionPeople_NeedsNewZone(FesMissionWork *work) {
+static BOOL FunfestMissionPeople_NeedsNewZone(FunfestMissionWork *work) {
     int i;
 
     if (work->zoneCount == 0) {
@@ -487,7 +487,7 @@ static BOOL FunfestMissionPeople_NeedsNewZone(FesMissionWork *work) {
     return FALSE;
 }
 
-static void FunfestMissionPeople_AddZone(FesMissionWork *work, u16 zoneId) {
+static void FunfestMissionPeople_AddZone(FunfestMissionWork *work, u16 zoneId) {
     int index;
     int i;
 

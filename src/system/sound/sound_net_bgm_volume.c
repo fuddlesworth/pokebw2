@@ -9,6 +9,6 @@
 
 void NetBgmVolume_Set(u16 trackMask, s32 volume) {
     if (!GFL_NetIsWifi() || DWCRap_IsVoiceChatEnabled() == 0) {
-        GFL_SndBGMSetVolume(trackMask, volume);
+        GFL_SoundBGMSetVolume(trackMask, volume);
     }
 }

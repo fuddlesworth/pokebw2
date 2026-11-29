@@ -63,7 +63,7 @@ struct SaveData {
     u32 savearea_size;
     u32 magic;
     // The count before the save in progress, to go back to if it fails
-    u32 prevCount;
+    u32 previousCount;
     u32 blockIndex;
     u8 state;
     // 1 while writing the backup
@@ -697,7 +697,7 @@ static u16 SaveData_WriteFooterLastByte(SaveData *sv, u32 copy) {
 }
 
 static void SaveData_BeginSave(SaveData *sv, BOOL blockSleep) {
-    sv->prevCount = sv->count;
+    sv->previousCount = sv->count;
     sv->count++;
     sv->state = 0;
     sv->blockIndex = 0;
@@ -961,7 +961,7 @@ static u32 SaveData_SaveStepSingle(SaveData *sv, BOOL *passEnded) {
 
 static void SaveData_EndSave(SaveData *sv, u32 result, BOOL unblockSleep) {
     if (result == SAVE_RESULT_NG) {
-        sv->count = sv->prevCount;
+        sv->count = sv->previousCount;
     } else {
         sv->dataExists = TRUE;
     }
@@ -971,7 +971,7 @@ static void SaveData_EndSave(SaveData *sv, u32 result, BOOL unblockSleep) {
 }
 
 static void SaveData_CancelSave(SaveData *sv) {
-    sv->count = sv->prevCount;
+    sv->count = sv->previousCount;
     cancelCardProcess(svsys->lockId);
     GCTX_HIDUnblockSleep(1);
 }

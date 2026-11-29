@@ -45,7 +45,7 @@ sButtonSet kind:data(any) addr:0x0219a5a0
 sButtonRects kind:data(any) addr:0x0219a5ac
 sLCDConfig kind:data(any) addr:0x0219a5b8
 sKeyStops kind:data(any) addr:0x0219a5c8
-sClActSysSetup kind:data(any) addr:0x0219a5e0
+sCellActorSystemSetup kind:data(any) addr:0x0219a5e0
 sVRAMConfig kind:data(any) addr:0x0219a5fc
 sMsgBGSetup kind:data(any) addr:0x0219a62c
 data_ov172_0219a620 kind:data(any) addr:0x0219a660

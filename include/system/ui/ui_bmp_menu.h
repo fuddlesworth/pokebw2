@@ -71,7 +71,7 @@ struct BmpMenu {
     u8 fontSizeX;
     u8 fontSizeY;
     // The direction the cursor last moved, plus 1, or 0 if it didn't
-    u8 moveDir;
+    u8 moveDirection;
     HeapID heapId;
     // Frames until the cursor is drawn
     u8 wait;

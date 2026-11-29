@@ -28,13 +28,14 @@ static const ImageLoadFunction sOBJImageLoadFuncs[] = {
     NNS_G2dLoadImage2DMapping,
 };
 
-u32 GFL_BGSysLoadNCGRStatic(u32 arcId, u32 fileId, u32 bg, u32 offset, u32 size, BOOL compressed, HeapID heapId) {
-    void *file = GFL_ArcSysReadHeapNewLZ(arcId, fileId, compressed, heapId);
+u32 GFL_BGSystemLoadNCGRStatic(u32 arcId, u32 fileId, u32 bg, u32 offset, u32 size, BOOL compressed, HeapID heapId) {
+    void *file = GFL_ArcSystemReadHeapNewLZ(arcId, fileId, compressed, heapId);
 
     return GFL_BGSystemLoadNCGRStaticCore(file, bg, offset, size, compressed);
 }
 
-u32 GFL_BGSysLoadArcNCGRStatic(ArcTool *arc, u32 fileId, u32 bg, u32 offset, u32 size, BOOL compressed, HeapID heapId) {
+u32 GFL_BGSystemLoadArcNCGRStatic(ArcTool *arc, u32 fileId, u32 bg, u32 offset, u32 size, BOOL compressed,
+                                  HeapID heapId) {
     void *file = GFL_ArcToolReadHeapNewLZ(arc, fileId, compressed, heapId);
 
     return GFL_BGSystemLoadNCGRStaticCore(file, bg, offset, size, compressed);
@@ -47,14 +48,14 @@ static u32 GFL_BGSystemLoadNCGRStaticCore(void *file, u32 bg, u32 offset, u32 si
         if (size == 0) {
             size = character->szByte;
         }
-        GFL_BGSysLoadChar(bg, character->pRawData, size, offset);
+        GFL_BGSystemLoadChar(bg, character->pRawData, size, offset);
     }
     GFL_HeapFree(file);
     return size;
 }
 
-u32 GFL_BGSysLoadNCGRDynamic(u32 arcId, u32 fileId, u32 bg, u32 size, BOOL compressed, HeapID heapId) {
-    void *file = GFL_ArcSysReadHeapNewLZ(arcId, fileId, compressed, HEAPID_TAIL(heapId));
+u32 GFL_BGSystemLoadNCGRDynamic(u32 arcId, u32 fileId, u32 bg, u32 size, BOOL compressed, HeapID heapId) {
+    void *file = GFL_ArcSystemReadHeapNewLZ(arcId, fileId, compressed, HEAPID_TAIL(heapId));
 
     if (file != NULL) {
         u32 chars = GFL_BGSystemLoadNCGRDynamicCore(file, bg, size);
@@ -65,7 +66,7 @@ u32 GFL_BGSysLoadNCGRDynamic(u32 arcId, u32 fileId, u32 bg, u32 size, BOOL compr
     return 0;
 }
 
-u32 GFL_BGSysLoadArcNCGRDynamic(ArcTool *arc, u32 fileId, u32 bg, u32 size, BOOL compressed, HeapID heapId) {
+u32 GFL_BGSystemLoadArcNCGRDynamic(ArcTool *arc, u32 fileId, u32 bg, u32 size, BOOL compressed, HeapID heapId) {
     void *file = GFL_ArcToolReadHeapNewLZ(arc, fileId, compressed, HEAPID_TAIL(heapId));
 
     if (file != NULL) {
@@ -86,7 +87,7 @@ static u32 GFL_BGSystemLoadNCGRDynamicCore(void *file, u32 bg, u32 size) {
         if (size == 0) {
             size = character->szByte;
         }
-        pos = GFL_BGSysLoadCharDynamic(bg, character->pRawData, size);
+        pos = GFL_BGSystemLoadCharDynamic(bg, character->pRawData, size);
         if (pos != (u32)-1) {
             return ((u16)size << 16) | (u16)pos;
         }
@@ -119,23 +120,23 @@ static u32 unpackAndLoadOBJChar(void *file, u32 engine, u32 offset, u32 size) {
     return size;
 }
 
-void loadBGScrToVramByNarcNoReserveNegAlign(u32 arcId, u32 fileId, u8 bg, u32 offset, u32 size, BOOL compressed,
-                                            HeapID heapId) {
-    void *file = GFL_ArcSysReadHeapNewLZ(arcId, fileId, compressed, HEAPID_TAIL(heapId));
+void loadBGScreenToVramByNarcNoReserveNegAlign(u32 arcId, u32 fileId, u8 bg, u32 offset, u32 size, BOOL compressed,
+                                               HeapID heapId) {
+    void *file = GFL_ArcSystemReadHeapNewLZ(arcId, fileId, compressed, HEAPID_TAIL(heapId));
 
     GFL_BGSystemLoadNSCR(file, bg, offset, 0, size, FALSE);
 }
 
-void loadBGScrToVramByFileNoReserveNegAlign(ArcTool *arc, u32 fileId, u32 bg, u32 offset, u32 size, BOOL compressed,
-                                            HeapID heapId) {
+void loadBGScreenToVramByFileNoReserveNegAlign(ArcTool *arc, u32 fileId, u32 bg, u32 offset, u32 size, BOOL compressed,
+                                               HeapID heapId) {
     void *file = GFL_ArcToolReadHeapNewLZ(arc, fileId, compressed, HEAPID_TAIL(heapId));
 
     GFL_BGSystemLoadNSCR(file, bg, offset, 0, size, FALSE);
 }
 
-void loadBGScrToVramByNarcNoReserve(u32 arcId, u32 fileId, u8 bg, u32 offset, u32 palOffset, u32 size, BOOL compressed,
-                                    HeapID heapId) {
-    void *file = GFL_ArcSysReadHeapNewLZ(arcId, fileId, compressed, heapId);
+void loadBGScreenToVramByNarcNoReserve(u32 arcId, u32 fileId, u8 bg, u32 offset, u32 palOffset, u32 size,
+                                       BOOL compressed, HeapID heapId) {
+    void *file = GFL_ArcSystemReadHeapNewLZ(arcId, fileId, compressed, heapId);
 
     GFL_BGSystemLoadNSCR(file, bg, offset, palOffset, size, FALSE);
 }
@@ -163,7 +164,7 @@ static void GFL_BGSystemLoadNSCR(void *file, u32 bg, u32 offset, u32 palOffset, 
             size = screen->szByte;
         }
         if (palOffset != 0) {
-            if (GFL_BGSysGetBGColorPaletteMode(bg) == GX_BG_COLORMODE_16) {
+            if (GFL_BGSystemGetBGColorPaletteMode(bg) == GX_BG_COLORMODE_16) {
                 u32 i;
                 u16 *entries = (u16 *)screen->rawData;
 
@@ -179,21 +180,21 @@ static void GFL_BGSystemLoadNSCR(void *file, u32 bg, u32 offset, u32 palOffset, 
                 }
             }
         }
-        if (GFL_BGSysIsScrHeapExists(bg)) {
-            GFL_BGSysBufferScr(bg, screen->rawData, size, offset);
+        if (GFL_BGSystemIsScriptHeapExists(bg)) {
+            GFL_BGSystemBufferScript(bg, screen->rawData, size, offset);
             if (async) {
-                GFL_BGSysQueueScrLoad(bg);
+                GFL_BGSystemQueueScriptLoad(bg);
             } else {
-                GFL_BGSysLoadScr(bg);
+                GFL_BGSystemLoadScript(bg);
             }
         } else {
-            GFL_BGSysLoadScrCore(bg, screen->rawData, size, offset);
+            GFL_BGSystemLoadScriptCore(bg, screen->rawData, size, offset);
         }
     }
     GFL_HeapFree(file);
 }
 
-void GFL_BGSysLoadNCLRDefault(u32 arcId, u32 fileId, u32 type, u32 offset, u32 size, HeapID heapId) {
+void GFL_BGSystemLoadNCLRDefault(u32 arcId, u32 fileId, u32 type, u32 offset, u32 size, HeapID heapId) {
     GFL_G2DIOLoadNCLR(arcId, fileId, type, 0, offset, size, heapId);
 }
 
@@ -202,7 +203,7 @@ void GFL_G2DIOLoadArcNCLRDefault(ArcTool *arc, u32 fileId, u32 type, u32 offset,
 }
 
 void GFL_G2DIOLoadNCLR(u32 arcId, u32 fileId, u32 type, u32 srcOffset, u32 offset, u32 size, HeapID heapId) {
-    void *file = GFL_ArcSysReadHeapNewLZ(arcId, fileId, FALSE, HEAPID_TAIL(heapId));
+    void *file = GFL_ArcSystemReadHeapNewLZ(arcId, fileId, FALSE, HEAPID_TAIL(heapId));
 
     GFL_BGSystemLoadNCLR(file, type, srcOffset, offset, size);
 }
@@ -269,7 +270,7 @@ static void GFL_BGSystemLoadNCLR(void *file, u32 type, u32 srcOffset, u32 offset
 }
 
 void *GFL_G2DIOReadBGNCGR(u32 arcId, u32 fileId, BOOL compressed, NNSG2dCharacterData **character, HeapID heapId) {
-    void *file = GFL_ArcSysReadHeapNewLZ(arcId, fileId, compressed, heapId);
+    void *file = GFL_ArcSystemReadHeapNewLZ(arcId, fileId, compressed, heapId);
 
     if (file != NULL && !NNS_G2dGetUnpackedBGCharacterData(file, character)) {
         GFL_HeapFree(file);
@@ -290,7 +291,7 @@ void *GFL_G2DIOReadBGNCGRArc(ArcTool *arc, u32 fileId, BOOL compressed, NNSG2dCh
 }
 
 void *GFL_G2DIOReadOBJNCGR(u32 arcId, u32 fileId, BOOL compressed, NNSG2dCharacterData **character, HeapID heapId) {
-    void *file = GFL_ArcSysReadHeapNewLZ(arcId, fileId, compressed, heapId);
+    void *file = GFL_ArcSystemReadHeapNewLZ(arcId, fileId, compressed, heapId);
 
     if (file != NULL && !NNS_G2dGetUnpackedCharacterData(file, character)) {
         GFL_HeapFree(file);
@@ -311,7 +312,7 @@ void *GFL_G2DIOReadOBJNCGRArc(ArcTool *arc, u32 fileId, BOOL compressed, NNSG2dC
 }
 
 void *GFL_G2DIOReadNSCR(u32 arcId, u32 fileId, BOOL compressed, NNSG2dScreenData **screen, HeapID heapId) {
-    void *file = GFL_ArcSysReadHeapNewLZ(arcId, fileId, compressed, heapId);
+    void *file = GFL_ArcSystemReadHeapNewLZ(arcId, fileId, compressed, heapId);
 
     if (file != NULL && !NNS_G2dGetUnpackedScreenData(file, screen)) {
         GFL_HeapFree(file);
@@ -331,7 +332,7 @@ void *GFL_G2DIOReadNSCRArc(ArcTool *arc, u32 fileId, BOOL compressed, NNSG2dScre
 }
 
 void *GFL_G2DIOReadNCLR(u32 arcId, u32 fileId, NNSG2dPaletteData **palette, HeapID heapId) {
-    void *file = GFL_ArcSysReadHeapNewLZ(arcId, fileId, FALSE, heapId);
+    void *file = GFL_ArcSystemReadHeapNewLZ(arcId, fileId, FALSE, heapId);
 
     if (file != NULL && !NNS_G2dGetUnpackedPaletteData(file, palette)) {
         GFL_HeapFree(file);
@@ -351,7 +352,7 @@ void *GFL_G2DIOReadNCLRArc(ArcTool *arc, u32 fileId, NNSG2dPaletteData **palette
 }
 
 void *GFL_G2DIOReadNCER(u32 arcId, u32 fileId, BOOL compressed, NNSG2dCellDataBank **cells, HeapID heapId) {
-    void *file = GFL_ArcSysReadHeapNewLZ(arcId, fileId, compressed, heapId);
+    void *file = GFL_ArcSystemReadHeapNewLZ(arcId, fileId, compressed, heapId);
 
     if (file != NULL && !NNS_G2dGetUnpackedCellBank(file, cells)) {
         GFL_HeapFree(file);
@@ -371,7 +372,7 @@ void *GFL_G2DIOReadNCERArc(ArcTool *arc, u32 fileId, BOOL compressed, NNSG2dCell
 }
 
 void *GFL_G2DIOReadNANR(u32 arcId, u32 fileId, BOOL compressed, NNSG2dAnimBankData **anims, HeapID heapId) {
-    void *file = GFL_ArcSysReadHeapNewLZ(arcId, fileId, compressed, heapId);
+    void *file = GFL_ArcSystemReadHeapNewLZ(arcId, fileId, compressed, heapId);
 
     if (file != NULL && !NNS_G2dGetUnpackedAnimBank(file, anims)) {
         GFL_HeapFree(file);
@@ -391,7 +392,7 @@ void *GFL_G2DIOReadNANRArc(ArcTool *arc, u32 fileId, BOOL compressed, NNSG2dAnim
 }
 
 void *GFL_G2DIOReadNMCR(u32 arcId, u32 fileId, BOOL compressed, NNSG2dMultiCellDataBank **cells, HeapID heapId) {
-    void *file = GFL_ArcSysReadHeapNewLZ(arcId, fileId, compressed, heapId);
+    void *file = GFL_ArcSystemReadHeapNewLZ(arcId, fileId, compressed, heapId);
 
     if (file != NULL && !NNS_G2dGetUnpackedMultiCellBank(file, cells)) {
         GFL_HeapFree(file);
@@ -411,7 +412,7 @@ void *GFL_G2DIOReadNMCRArc(ArcTool *arc, u32 fileId, BOOL compressed, NNSG2dMult
 }
 
 void *GFL_G2DIOReadNMAR(u32 arcId, u32 fileId, BOOL compressed, NNSG2dAnimBankData **anims, HeapID heapId) {
-    void *file = GFL_ArcSysReadHeapNewLZ(arcId, fileId, compressed, heapId);
+    void *file = GFL_ArcSystemReadHeapNewLZ(arcId, fileId, compressed, heapId);
 
     if (file != NULL && !NNS_G2dGetUnpackedMCAnimBank(file, anims)) {
         GFL_HeapFree(file);
@@ -433,15 +434,16 @@ void *GFL_G2DIOReadNMARArc(ArcTool *arc, u32 fileId, BOOL compressed, NNSG2dAnim
 // LZ compressed files have the uncompressed size in the upper 24 bits of their first word
 #define LZ_UNCOMPRESSED_SIZE(data) (*(u32 *)(data) >> 8)
 
-void *GFL_ArcSysReadHeapNewLZ(u32 arcId, u32 fileId, BOOL compressed, HeapID heapId) {
+void *GFL_ArcSystemReadHeapNewLZ(u32 arcId, u32 fileId, BOOL compressed, HeapID heapId) {
     void *data;
 
     if (compressed) {
-        data = GFL_HeapAllocate(HEAPID_TAIL(heapId), GFL_ArcSysGetDataLength(arcId, fileId), FALSE, "arc_util.c", 1599);
+        data =
+            GFL_HeapAllocate(HEAPID_TAIL(heapId), GFL_ArcSystemGetDataLength(arcId, fileId), FALSE, "arc_util.c", 1599);
     } else {
-        data = GFL_HeapAllocate(heapId, GFL_ArcSysGetDataLength(arcId, fileId), FALSE, "arc_util.c", 1603);
+        data = GFL_HeapAllocate(heapId, GFL_ArcSystemGetDataLength(arcId, fileId), FALSE, "arc_util.c", 1603);
     }
-    GFL_ArcSysRead(data, arcId, fileId);
+    GFL_ArcSystemRead(data, arcId, fileId);
     if (compressed) {
         void *uncompressed = GFL_HeapAllocate(heapId, LZ_UNCOMPRESSED_SIZE(data), FALSE, "arc_util.c", 1611);
 
@@ -452,16 +454,16 @@ void *GFL_ArcSysReadHeapNewLZ(u32 arcId, u32 fileId, BOOL compressed, HeapID hea
     return data;
 }
 
-void *GFL_ArcSysReadHeapNewLZGetLen(u32 arcId, u32 fileId, BOOL compressed, HeapID heapId, u32 *size) {
+void *GFL_ArcSystemReadHeapNewLZGetLen(u32 arcId, u32 fileId, BOOL compressed, HeapID heapId, u32 *size) {
     void *data;
 
-    *size = GFL_ArcSysGetDataLength(arcId, fileId);
+    *size = GFL_ArcSystemGetDataLength(arcId, fileId);
     if (compressed) {
         data = GFL_HeapAllocate(HEAPID_TAIL(heapId), *size, FALSE, "arc_util.c", 1642);
     } else {
         data = GFL_HeapAllocate(heapId, *size, FALSE, "arc_util.c", 1646);
     }
-    GFL_ArcSysRead(data, arcId, fileId);
+    GFL_ArcSystemRead(data, arcId, fileId);
     if (compressed) {
         void *uncompressed;
 

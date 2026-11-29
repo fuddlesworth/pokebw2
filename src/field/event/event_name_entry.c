@@ -84,7 +84,7 @@ GameEvent *prepareForPokemonNameEntryData(GameSystem *gsys, u16 *result, int slo
     u32 species;
     u32 sexAndForm;
 
-    if (PokeParty_GetPkmCount(GameData_GetParty(GSYS_GetGameData(gsys))) <= slot) {
+    if (PokemonParty_GetPkmCount(GameData_GetParty(GSYS_GetGameData(gsys))) <= slot) {
         slot = 0;
     }
     event = GameEvent_Create(gsys, 0, PokemonNameEntry_Callback, sizeof(EventPokemonNameEntry));
@@ -94,12 +94,13 @@ GameEvent *prepareForPokemonNameEntryData(GameSystem *gsys, u16 *result, int slo
     work->result = result;
     work->transition = transition;
     gameData = GSYS_GetGameData(work->gsys);
-    pkm = PokeParty_GetPkm(GameData_GetParty(gameData), slot);
+    pkm = PokemonParty_GetPkm(GameData_GetParty(gameData), slot);
     gameInfo = getTrainerGameInfoAddress(GameData_GetSaveControl(gameData));
-    species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    sexAndForm = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL) | (PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL) << 8);
-    work->name = GFL_StrBufCreate(32, HEAPID_GAMEEVENT);
-    PokeParty_GetParam(pkm, PKM_PARAM_NICKNAME, work->name);
+    species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    sexAndForm =
+        PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL) | (PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL) << 8);
+    work->name = GFL_StringBufCreate(32, HEAPID_GAMEEVENT);
+    PokemonParty_GetParam(pkm, PKM_PARAM_NICKNAME, work->name);
     work->nameEntry = setupNameEntry(HEAPID_GAMEEVENT, NAME_ENTRY_POKEMON, species, sexAndForm, 10, NULL, gameInfo);
     work->pkm = pkm;
     return event;
@@ -116,8 +117,8 @@ static GameEventReturnCode PokemonNameEntry_Callback(GameEvent *event, u32 *stat
         break;
     case NAME_ENTRY_STATE_RESULT:
         if (work->nameEntry->canceled != TRUE) {
-            if (GFL_StrBufCmp(work->nameEntry->name, work->name) == 0) {
-                PokeParty_SetParam(work->pkm, PKM_PARAM_NICKNAME, (u32)work->nameEntry->name);
+            if (GFL_StringBufCmp(work->nameEntry->name, work->name) == 0) {
+                PokemonParty_SetParam(work->pkm, PKM_PARAM_NICKNAME, (u32)work->nameEntry->name);
             } else {
                 work->nameEntry->canceled = TRUE;
             }
@@ -126,7 +127,7 @@ static GameEventReturnCode PokemonNameEntry_Callback(GameEvent *event, u32 *stat
         if (*work->result == TRUE) {
             RecordAddOne(GameData_GetRecords(GSYS_GetGameData(work->gsys)), RECORD_NICKNAMES);
         }
-        GFL_StrBufFree(work->name);
+        GFL_StringBufFree(work->name);
         NameEntryParam_Free(work->nameEntry);
         return TRUE;
     }
@@ -154,7 +155,7 @@ GameEvent *JoinAvenueNameEntry_Create(u16 target, GameSystem *gsys, u16 *result,
     occupants = getAddressOfBeginningOfOccupants(save);
     info = JoinAvenue_GetInfo(save);
     person = JoinAvenueOccupants_GetPlayerPerson(occupants);
-    name = GFL_StrBufCreate(64, HEAPID_TAIL(HEAPID_GAMEEVENT));
+    name = GFL_StringBufCreate(64, HEAPID_TAIL(HEAPID_GAMEEVENT));
 
     switch (target) {
     case JOIN_AVENUE_ENTRY_NAME:
@@ -179,9 +180,9 @@ GameEvent *JoinAvenueNameEntry_Create(u16 target, GameSystem *gsys, u16 *result,
         joinAveTextHandler(person, JOIN_AVE_PARAM_MESSAGE2, buffer);
         break;
     }
-    GFL_StrBufLoadString(name, buffer);
-    if (GFL_StrBufGetCharCount(name) > 10) {
-        GFL_StrBufClear(name);
+    GFL_StringBufLoadString(name, buffer);
+    if (GFL_StringBufGetCharCount(name) > 10) {
+        GFL_StringBufClear(name);
     }
     event = GameEvent_Create(gsys, 0, JoinAvenueNameEntry_Callback, sizeof(EventJoinAvenueNameEntry));
     work = GameEvent_GetData(event);
@@ -196,7 +197,7 @@ GameEvent *JoinAvenueNameEntry_Create(u16 target, GameSystem *gsys, u16 *result,
             setupNameEntry(HEAPID_GAMEEVENT, mode, getTrainerGender(playerInfo), 0, maxLength, NULL, gameInfo);
     }
     work->target = target;
-    GFL_StrBufFree(name);
+    GFL_StringBufFree(name);
     return event;
 }
 
@@ -215,7 +216,7 @@ static GameEventReturnCode JoinAvenueNameEntry_Callback(GameEvent *event, u32 *s
             JoinAvenueOccupants *occupants = getAddressOfBeginningOfOccupants(save);
             JoinAvenueInfo *info = JoinAvenue_GetInfo(save);
             JoinAvenuePerson *person = JoinAvenueOccupants_GetPlayerPerson(occupants);
-            const u16 *str = GFL_StrBufGetStringPtr(work->nameEntry->name);
+            const u16 *str = GFL_StringBufGetStringPtr(work->nameEntry->name);
 
             switch (work->target) {
             case JOIN_AVENUE_ENTRY_NAME:
@@ -238,9 +239,9 @@ static GameEventReturnCode JoinAvenueNameEntry_Callback(GameEvent *event, u32 *s
 
             getAddressOfBeginningOfOccupants(save);
             info = JoinAvenue_GetInfo(save);
-            msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, HEAPID_GAMEEVENT);
-            GFL_MsgDataLoadRawStr(msgData, 0x79, name, 0x15);
-            GFL_MsgDataFree(msgData);
+            msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, HEAPID_GAMEEVENT);
+            GFL_MessageDataLoadRawString(msgData, 0x79, name, 0x15);
+            GFL_MessageDataFree(msgData);
             JoinAvenueInfo_SetParam(info, JOIN_AVE_INFO_NAME, (u32)name);
         }
         if (work->result != NULL) {
@@ -278,7 +279,7 @@ static GameEventReturnCode RivalNameEntry_Callback(GameEvent *event, u32 *state,
         if (work->nameEntry->canceled != TRUE) {
             SaveControl *save = GameData_GetSaveControl(GSYS_GetGameData(work->gsys));
 
-            copyRivalNameIntoHollowBlock(getHollow_RivalData(save), GFL_StrBufGetStringPtr(work->nameEntry->name));
+            copyRivalNameIntoHollowBlock(getHollow_RivalData(save), GFL_StringBufGetStringPtr(work->nameEntry->name));
         }
         if (work->result != NULL) {
             *work->result = (work->nameEntry->canceled != TRUE);
@@ -289,7 +290,7 @@ static GameEventReturnCode RivalNameEntry_Callback(GameEvent *event, u32 *state,
     return FALSE;
 }
 
-GameEvent *EventPokeNameWordSetInput_Create(GameSystem *gsys, u16 species, u16 form, u16 *result, WordSet *wordSet) {
+GameEvent *EventPokemonNameWordSetInput_Create(GameSystem *gsys, u16 species, u16 form, u16 *result, WordSet *wordSet) {
     TrainerGameInfoSave *gameInfo = getTrainerGameInfoAddress(GameData_GetSaveControl(GSYS_GetGameData(gsys)));
     EventPokemonNameWordSetInput *work;
     GameEvent *event;
@@ -316,20 +317,20 @@ static GameEventReturnCode EventPokemonNameWordSetInput_Callback(GameEvent *even
         (*state)++;
         break;
     case NAME_ENTRY_STATE_RESULT:
-        speciesName = GFL_StrBufCreate(32, HEAPID_GAMEEVENT);
-        GFL_MsgDataLoadStrbuf(g_PMLSpeciesNamesResident, work->species, speciesName);
+        speciesName = GFL_StringBufCreate(32, HEAPID_GAMEEVENT);
+        GFL_MessageDataLoadStringBuffer(g_PMLSpeciesNamesResident, work->species, speciesName);
         if (work->nameEntry->canceled != TRUE) {
-            if (GFL_StrBufCmpIgnoreAccents(work->nameEntry->name, speciesName) == TRUE) {
-                *work->result = POKE_NAME_INPUT_SPECIES;
-                GFL_WordSetSetStrbuf(work->wordSet, work->form, speciesName, 0, 1, 2);
+            if (GFL_StringBufCmpIgnoreAccents(work->nameEntry->name, speciesName) == TRUE) {
+                *work->result = POKEMON_NAME_INPUT_SPECIES;
+                GFL_WordSetSetStringBuffer(work->wordSet, work->form, speciesName, 0, 1, 2);
             } else {
-                *work->result = POKE_NAME_INPUT_NICKNAME;
-                GFL_WordSetSetStrbuf(work->wordSet, work->form, work->nameEntry->name, 0, 1, 2);
+                *work->result = POKEMON_NAME_INPUT_NICKNAME;
+                GFL_WordSetSetStringBuffer(work->wordSet, work->form, work->nameEntry->name, 0, 1, 2);
             }
         } else {
-            *work->result = POKE_NAME_INPUT_CANCELED;
+            *work->result = POKEMON_NAME_INPUT_CANCELED;
         }
-        GFL_StrBufFree(speciesName);
+        GFL_StringBufFree(speciesName);
         NameEntryParam_Free(work->nameEntry);
         return TRUE;
     }

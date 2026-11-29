@@ -21,24 +21,24 @@
 #define WINDOW_BG 2
 
 void ErrorWindowScreen_Show(void) {
-    GFL_BGSysCreate(HEAPID_USER);
+    GFL_BGSystemCreate(HEAPID_USER);
     {
-        BGSysVRAMConfig vramConfig = {
+        BGSystemVRAMConfig vramConfig = {
             GX_VRAM_BG_128_A, GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
             GX_VRAM_OBJ_64_E, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
             GX_VRAM_TEX_0_B,  GX_VRAM_TEXPLTT_0_F,     GX_OBJVRAMMODE_CHAR_1D_64K, GX_OBJVRAMMODE_CHAR_1D_32K,
         };
 
-        GFL_BGSysSetVRAMBanks(&vramConfig);
+        GFL_BGSystemSetVRAMBanks(&vramConfig);
     }
     MIi_CpuClear32(0, (void *)HW_BG_VRAM, HW_BG_VRAM_SIZE);
     MIi_CpuClear32(0, (void *)HW_DB_BG_VRAM, HW_DB_BG_VRAM_SIZE);
     MIi_CpuClear32(0, (void *)HW_OBJ_VRAM, HW_OBJ_VRAM_SIZE);
     MIi_CpuClear32(0, (void *)HW_DB_OBJ_VRAM, HW_DB_OBJ_VRAM_SIZE);
     {
-        BGSysLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+        BGSystemLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
-        GFL_BGSysSetLCDConfig(&lcdConfig);
+        GFL_BGSystemSetLCDConfig(&lcdConfig);
     }
     {
         BGSetup bgSetups[] = {
@@ -52,29 +52,30 @@ void ErrorWindowScreen_Show(void) {
               GX_BG_EXTPLTT_01, 0, GX_BG_AREAOVER_XLU, FALSE },
         };
 
-        GFL_BGSysCreateBG(WINDOW_BG, &bgSetups[0], BGMODE_TEXT);
-        GFL_BGSysClearScr(WINDOW_BG);
-        GFL_BGSysCreateBG(3, &bgSetups[1], BGMODE_TEXT);
-        GFL_BGSysClearScr(3);
-        GFL_BGSysCreateBG(BGSYS_BG_SUB + 2, &bgSetups[2], BGMODE_TEXT);
-        GFL_BGSysClearScr(BGSYS_BG_SUB + 2);
-        GFL_BGSysCreateBG(BGSYS_BG_SUB + 3, &bgSetups[3], BGMODE_TEXT);
-        GFL_BGSysClearScr(BGSYS_BG_SUB + 3);
+        GFL_BGSystemCreateBG(WINDOW_BG, &bgSetups[0], BGMODE_TEXT);
+        GFL_BGSystemClearScript(WINDOW_BG);
+        GFL_BGSystemCreateBG(3, &bgSetups[1], BGMODE_TEXT);
+        GFL_BGSystemClearScript(3);
+        GFL_BGSystemCreateBG(BGSYS_BG_SUB + 2, &bgSetups[2], BGMODE_TEXT);
+        GFL_BGSystemClearScript(BGSYS_BG_SUB + 2);
+        GFL_BGSystemCreateBG(BGSYS_BG_SUB + 3, &bgSetups[3], BGMODE_TEXT);
+        GFL_BGSystemClearScript(BGSYS_BG_SUB + 3);
     }
 
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG1, FALSE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG3, FALSE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG2, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG3, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG2, TRUE);
     GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
 
-    GFL_BGSysLoadNCGRStatic(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRA_CHAR, WINDOW_BG, 0, 0, FALSE, HEAPID_USER);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRA_SCRN, WINDOW_BG, 0, 0, FALSE,
-                                           HEAPID_USER);
-    GFL_BGSysLoadNCLRDefault(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRA_PLTT, PALTYPE_MAIN_BG, 0, 0x100, HEAPID_USER);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysSetDisplayLayout(GX_DISP_SELECT_SUB_MAIN);
+    GFL_BGSystemLoadNCGRStatic(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRAPHIC_CHAR, WINDOW_BG, 0, 0, FALSE, HEAPID_USER);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRAPHIC_SCRN, WINDOW_BG, 0, 0, FALSE,
+                                              HEAPID_USER);
+    GFL_BGSystemLoadNCLRDefault(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRAPHIC_PLTT, PALTYPE_MAIN_BG, 0, 0x100,
+                                HEAPID_USER);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemSetDisplayLayout(GX_DISP_SELECT_SUB_MAIN);
     GFL_FadeSet(FADE_ENGINE_A_WHITE | FADE_ENGINE_B_WHITE, 16, 0, 2);
 
     while (TRUE) {

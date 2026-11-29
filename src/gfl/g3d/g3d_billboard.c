@@ -144,13 +144,13 @@ static BOOL BillboardActorScene_GetAvailMatSlotIdx(BillboardActorScene *scene, u
 
 static void BillboardActorMaterial_BindTexture(BillboardActorMaterial *material, G3DResource *texResource) {
     material->texResource = texResource;
-    if (!GFL_G3DResUploadTexData(texResource)) {
+    if (!GFL_G3DResourceUploadTexData(texResource)) {
         material->texAddr = 0;
         material->plttAddr = 0;
         return;
     }
-    material->texKey = GFL_G3DResGetTexVRAMHandle(texResource);
-    material->plttKey = GFL_G3DResGetPltVRAMHandle(texResource);
+    material->texKey = GFL_G3DResourceGetTexVRAMHandle(texResource);
+    material->plttKey = GFL_G3DResourceGetPltVRAMHandle(texResource);
     material->texAddr = NNS_GfdGetTexKeyAddr(material->texKey);
     material->plttAddr = NNS_GfdGetPlttKeyAddr(material->plttKey);
 }
@@ -188,7 +188,7 @@ u32 BillboardActorScene_AddMaterialArcTex(BillboardActorScene *scene, u32 arcId,
     u32 idx;
 
     if (BillboardActorScene_GetAvailMatSlotIdx(scene, &idx) == TRUE) {
-        BillboardActorMaterial_BindTexture(&scene->materials[idx], GFL_G3DSysReadArcSysResource(arcId, fileId));
+        BillboardActorMaterial_BindTexture(&scene->materials[idx], GFL_G3DSystemReadArcSystemResource(arcId, fileId));
         BillboardActorMaterial_Set(&scene->materials[idx], format, size, faceWidth, faceHeight);
     }
     return idx;
@@ -211,16 +211,16 @@ u32 BillboardActorScene_AddMaterialExistTex(BillboardActorScene *scene, NNSGfdTe
 
 void BillboardActorScene_TrimMatTex(BillboardActorScene *scene, u32 material) {
     G3DResource *texResource = scene->materials[material].texResource;
-    NNSG3dResFileHeader *data = GFL_G3DResGetResData(texResource);
-    NNSG3dResTex *tex = GFL_G3DResGetTexData(texResource);
+    NNSG3dResFileHeader *data = GFL_G3DResourceGetResourceData(texResource);
+    NNSG3dResTex *tex = GFL_G3DResourceGetTexData(texResource);
 
     GFL_HeapResize(data, (u8 *)tex + tex->texInfo.ofsTex - (u8 *)data);
 }
 
 void BillboardActorScene_FreeMaterial(BillboardActorScene *scene, u32 material) {
     if (scene->materials[material].texResource != NULL) {
-        GFL_G3DResFreeTexData(scene->materials[material].texResource);
-        GFL_G3DResFree(scene->materials[material].texResource);
+        GFL_G3DResourceFreeTexData(scene->materials[material].texResource);
+        GFL_G3DResourceFree(scene->materials[material].texResource);
         scene->materials[material].texResource = NULL;
     }
     scene->materials[material].texFormat = BILLBOARD_ACTOR_TEXFMT_FREE;
@@ -338,7 +338,7 @@ void BillboardActorScene_SetActorMaterial(BillboardActorScene *scene, u32 actor,
     scene->actors[actor].material = *material;
 }
 
-void BillboardActorScene_SetActorPos(BillboardActorScene *scene, u32 actor, const VecFx32 *pos) {
+void BillboardActorScene_SetActorPosition(BillboardActorScene *scene, u32 actor, const VecFx32 *pos) {
     scene->actors[actor].pos = *pos;
 }
 
@@ -429,7 +429,7 @@ void BillboardActorScene_Draw(BillboardActorScene *scene, G3DCamera *camera, G3D
 
     G3X_Reset();
     scene->keepViewMtx = FALSE;
-    GFL_G3DCameraGetLookatPos(camera, &camPos);
+    GFL_G3DCameraGetLookatPosition(camera, &camPos);
     GFL_G3DCameraGetLookatUpVector(camera, &camUp);
     GFL_G3DCameraGetLookatTarget(camera, &target);
     if (scene->keepViewMtx == FALSE) {

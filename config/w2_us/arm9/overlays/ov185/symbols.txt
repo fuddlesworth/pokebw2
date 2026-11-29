@@ -467,9 +467,9 @@ sEasyChatInputSentenceRects kind:data(any) addr:0x021a727c
 sEasyChatInputGroupCursorMoves kind:data(any) addr:0x021a7298
 data_ov185_021a7288 kind:data(any) addr:0x021a72c8
 data_ov185_021a7290 kind:data(any) addr:0x021a72d0
-PMS_INPUT_PROC_FUNCTIONS kind:data(any) addr:0x021a72d8
+EASY_CHAT_INPUT_PROC_FUNCTIONS kind:data(any) addr:0x021a72d8
 data_ov185_021a72a4 kind:data(any) addr:0x021a72e4
-PMS_SELECT_PROC_FUNCTIONS kind:data(any) addr:0x021a72f4 ambiguous
+EASY_CHAT_SELECT_PROC_FUNCTIONS kind:data(any) addr:0x021a72f4 ambiguous
 sEasyChatSelectPlateFades kind:data(any) addr:0x021a7300
 data_ov185_021a72d8 kind:data(any) addr:0x021a7318
 sEasyChatSelectLCDConfig kind:data(any) addr:0x021a7338

@@ -40,7 +40,7 @@ PleasureBoat *PleasureBoat_Create(BOOL altTrainers) {
 
 void PleasureBoat_AckEvent(PleasureBoat *boat) {
     if (boat != NULL && !boat->clockStopped && boat->periodEnded) {
-        GFL_SndSEPlay(SEQ_SE_FLD_78);
+        GFL_SoundSEPlay(SEQ_SE_FLD_78);
         boat->period++;
         boat->periodEnded = FALSE;
     }

@@ -113,8 +113,8 @@ CtvtCamera *XtransceiverCommCamera_Create(CommTvtWork *sys, HeapID heapId) {
     ArcTool *arc = CommXtransceiver_GetArc(sys);
 
     if (CommXtransceiver_IsCameraEnabled() == TRUE) {
-        work->heapId = HEAPID_CTVT_CAMERA;
-        GFL_HeapCreateChild(HEAPID_USER, HEAPID_CTVT_CAMERA, XTRANSCEIVER_COMM_CAMERA_HEAP_SIZE);
+        work->heapId = HEAPID_XTRANSCEIVER_COMM_CAMERA;
+        GFL_HeapCreateChild(HEAPID_USER, HEAPID_XTRANSCEIVER_COMM_CAMERA, XTRANSCEIVER_COMM_CAMERA_HEAP_SIZE);
         work->camera = CameraSystem_Create(work->heapId);
         CameraSystem_SetSize(work->camera, CAMERA_SIZE_DS_LCD);
         CameraSystem_SwitchCamera(work->camera, CAMERA_SELECT_IN);
@@ -171,7 +171,7 @@ void XtransceiverCommCamera_Delete(CommTvtWork *sys, CtvtCamera *work) {
         GFL_HeapFree(work->frameBuffers[0]);
         GFL_HeapFree(work->frameBuffers[1]);
         CameraSystem_Delete(work->camera);
-        GFL_HeapDelete(HEAPID_CTVT_CAMERA);
+        GFL_HeapDelete(HEAPID_XTRANSCEIVER_COMM_CAMERA);
     }
     GFL_HeapFree(work);
 }
@@ -386,7 +386,7 @@ static void XtransceiverCommCamera_OnFrame(void *frame, void *data) {
         }
     }
     if (displayMode == CTDM_SINGLE) {
-        GFL_ASSERT_MSG(FALSE, "mode CTDM_SINGLE is no support!\n");
+        GFL_ASSERT_MESSAGE(FALSE, "mode CTDM_SINGLE is no support!\n");
         return;
     }
     pos = self;
@@ -529,7 +529,7 @@ static BOOL XtransceiverCommCamera_MoveWindow(CtvtCamera *work, XtransceiverComm
         }
         if (window->playSE == TRUE) {
             window->playSE = FALSE;
-            GFL_SndSEPlay(SEQ_SE_SYS_47);
+            GFL_SoundSEPlay(SEQ_SE_SYS_47);
         }
         window->slide = FALSE;
         return TRUE;

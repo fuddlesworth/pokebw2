@@ -24,7 +24,7 @@
 typedef struct {
     // The next of the marker's positions
     u8 position;
-    UIObjRes objRes;
+    UIObjResource objResource;
     CellActor *marker;
 } Demo3DExpCCruiser;
 
@@ -39,7 +39,7 @@ const Demo3DExpFuncs gDemo3DExpCCruiserFuncs = {
     Demo3DExpCCruiser_Exit,
 };
 
-static const ClActorPos sDemo3DExpCCruiserPositions[POSITION_COUNT] = {
+static const CellActorPosition sDemo3DExpCCruiserPositions[POSITION_COUNT] = {
     { 120, 136 }, { 120, 132 }, { 120, 128 }, { 120, 124 }, { 120, 120 }, { 120, 116 }, { 120, 112 }, { 120, 108 },
     { 120, 104 }, { 120, 100 }, { 120, 96 },  { 120, 92 },  { 120, 88 },  { 120, 84 },  { 120, 80 },  { 120, 76 },
     { 120, 72 },  { 120, 68 },  { 120, 64 },  { 120, 60 },  { 120, 56 },  { 120, 52 },  { 120, 48 },  { 120, 44 },
@@ -50,18 +50,18 @@ static const ClActorPos sDemo3DExpCCruiserPositions[POSITION_COUNT] = {
 };
 
 static void Demo3DExpCCruiser_LoadBG(HeapID heapId) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_TOWNMAP_GRA, heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_TOWNMAP_GRA, heapId);
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 3, 4, 0, 0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 9, 6, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 18, 6, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 9, 6, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 18, 6, 0, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
 }
 
 static void Demo3DExpCCruiser_Init(Demo3DExp *exp) {
     Demo3DExpCCruiser *work =
         GFL_HeapAllocate(exp->heapId, sizeof(Demo3DExpCCruiser), TRUE, "demo3d_exp_c_cruiser.c", 179);
-    UIObjResSetup setup;
+    UIObjResourceSetup setup;
     CellActorUnit *unit;
 
     exp->work = work;
@@ -81,13 +81,13 @@ static void Demo3DExpCCruiser_Init(Demo3DExp *exp) {
     setup.paletteOffset = 0;
     setup.paletteStart = 0;
     setup.paletteCount = 1;
-    UIObjRes_Load(&work->objRes, &setup, unit, exp->heapId);
-    work->marker = UIObjRes_CreateActor(&work->objRes, unit, sDemo3DExpCCruiserPositions[work->position].x,
-                                        sDemo3DExpCCruiserPositions[work->position].y, 0, exp->heapId);
-    ClActor_SetVisible(work->marker, TRUE);
-    ClActor_SetAutoAnim(work->marker, TRUE);
-    GFL_BGSysSetBGEnabled(6, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    UIObjResource_Load(&work->objResource, &setup, unit, exp->heapId);
+    work->marker = UIObjResource_CreateActor(&work->objResource, unit, sDemo3DExpCCruiserPositions[work->position].x,
+                                             sDemo3DExpCCruiserPositions[work->position].y, 0, exp->heapId);
+    CellActor_SetVisible(work->marker, TRUE);
+    CellActor_SetAutoAnim(work->marker, TRUE);
+    GFL_BGSystemSetBGEnabled(6, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void Demo3DExpCCruiser_Main(Demo3DExp *exp) {
@@ -95,15 +95,15 @@ static void Demo3DExpCCruiser_Main(Demo3DExp *exp) {
     int frame = Demo3DEngine_GetNowFrame(exp->engine) >> FX32_SHIFT;
 
     if (work->position < POSITION_COUNT && work->position * POSITION_FRAMES <= frame) {
-        ClActor_SetSurfacePos(work->marker, &sDemo3DExpCCruiserPositions[work->position], 1);
+        CellActor_SetSurfacePosition(work->marker, &sDemo3DExpCCruiserPositions[work->position], 1);
         work->position++;
         if (work->position == POSITION_COUNT) {
-            ClActor_SetVisible(work->marker, FALSE);
+            CellActor_SetVisible(work->marker, FALSE);
         }
     }
 }
 
 static void Demo3DExpCCruiser_Exit(Demo3DExp *exp) {
-    UIObjRes_Free(&((Demo3DExpCCruiser *)exp->work)->objRes);
+    UIObjResource_Free(&((Demo3DExpCCruiser *)exp->work)->objResource);
     GFL_HeapFree(exp->work);
 }

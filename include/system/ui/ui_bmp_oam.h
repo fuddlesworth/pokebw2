@@ -19,7 +19,7 @@ typedef struct {
     u8 priority;
     u8 bgPriority;
     u16 surface;
-    // CLACT_VRAM_MAIN or CLACT_VRAM_SUB
+    // CELL_ACTOR_VRAM_MAIN or CELL_ACTOR_VRAM_SUB
     u32 vramType;
 } BmpOamActorSetup;
 
@@ -31,8 +31,8 @@ void BmpOam_ActorSetDrawEnable(BmpOamActor *actor, BOOL enable);
 BOOL BmpOam_ActorGetDrawEnable(BmpOamActor *actor);
 // Uploads the bitmap's pixels to the actors' characters
 void BmpOam_ActorBmpTrans(BmpOamActor *actor);
-void BmpOam_ActorGetPos(BmpOamActor *actor, s16 *x, s16 *y);
-void BmpOam_ActorSetPos(BmpOamActor *actor, s16 x, s16 y);
+void BmpOam_ActorGetPosition(BmpOamActor *actor, s16 *x, s16 *y);
+void BmpOam_ActorSetPosition(BmpOamActor *actor, s16 x, s16 y);
 // GX_OAM_MODE_*
 void BmpOam_ActorSetObjMode(BmpOamActor *actor, u32 mode);
 void BmpOam_ActorSetPriority(BmpOamActor *actor, u8 priority);

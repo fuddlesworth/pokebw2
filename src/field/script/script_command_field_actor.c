@@ -130,7 +130,7 @@ BOOL ScriptCommand_FieldActor_ActorCommandExec(VM *vm, FieldScriptEnv *env) {
 }
 
 // Adds the action command that walks count tiles in dir at the route's speed
-static void WriteWalkRouteActionCommandCore(WalkRouteActionCommand *acmd, u32 dir, u16 *index, u16 count,
+static void WriteWalkRouteActionCommandCore(WalkRouteActionCommand *actionCommand, u32 dir, u16 *index, u16 count,
                                             WalkRoute *route) {
     u32 code;
 
@@ -169,20 +169,20 @@ static void WriteWalkRouteActionCommandCore(WalkRouteActionCommand *acmd, u32 di
     }
     switch (dir) {
     case DIR_UP:
-        acmd[*index].code = code + DIR_UP;
-        acmd[*index].count = count;
+        actionCommand[*index].code = code + DIR_UP;
+        actionCommand[*index].count = count;
         break;
     case DIR_DOWN:
-        acmd[*index].code = code + DIR_DOWN;
-        acmd[*index].count = count;
+        actionCommand[*index].code = code + DIR_DOWN;
+        actionCommand[*index].count = count;
         break;
     case DIR_LEFT:
-        acmd[*index].code = code + DIR_LEFT;
-        acmd[*index].count = count;
+        actionCommand[*index].code = code + DIR_LEFT;
+        actionCommand[*index].count = count;
         break;
     case DIR_RIGHT:
-        acmd[*index].code = code + DIR_RIGHT;
-        acmd[*index].count = count;
+        actionCommand[*index].code = code + DIR_RIGHT;
+        actionCommand[*index].count = count;
         break;
     }
     (*index)++;
@@ -228,8 +228,8 @@ static BOOL WalkRouteDestPositionBlockCheck(WalkRoute *route, VecFx32 pos) {
         return TRUE;
     }
     if (!(route->flags & WALK_ROUTE_FLAG_THROUGH_ACTORS)) {
-        if (GetFirstActorOnGPos(Field_GetActorSystem(route->field), FX32_TO_GRID(pos.x), FX32_TO_GRID(pos.z), TRUE) !=
-            NULL) {
+        if (GetFirstActorOnGPosition(Field_GetActorSystem(route->field), FX32_TO_GRID(pos.x), FX32_TO_GRID(pos.z),
+                                     TRUE) != NULL) {
             return TRUE;
         }
     }
@@ -237,7 +237,8 @@ static BOOL WalkRouteDestPositionBlockCheck(WalkRoute *route, VecFx32 pos) {
 }
 
 // Steps around the blocked tile in dir: one tile and more to the side, then one tile in dir
-static BOOL WalkRoute_Detour(u32 dir, VecFx32 *pos, WalkRouteActionCommand *acmd, u16 *index, WalkRoute *route) {
+static BOOL WalkRoute_Detour(u32 dir, VecFx32 *pos, WalkRouteActionCommand *actionCommand, u16 *index,
+                             WalkRoute *route) {
     VecFx32 start;
     VecFx32 sideZ;
     VecFx32 sideX;
@@ -255,8 +256,8 @@ static BOOL WalkRoute_Detour(u32 dir, VecFx32 *pos, WalkRouteActionCommand *acmd
             AdjustVecByDirection(DIR_UP, &sideZ, i);
             AdjustVecByDirection(dir, &sideZ, 1);
             if (!WalkRouteDestPositionBlockCheck(route, sideZ)) {
-                WriteWalkRouteActionCommandCore(acmd, DIR_UP, index, i, route);
-                WriteWalkRouteActionCommandCore(acmd, dir, index, 1, route);
+                WriteWalkRouteActionCommandCore(actionCommand, DIR_UP, index, i, route);
+                WriteWalkRouteActionCommandCore(actionCommand, dir, index, 1, route);
                 VEC_Set(pos, sideZ.x, sideZ.y, sideZ.z);
                 break;
             }
@@ -264,8 +265,8 @@ static BOOL WalkRoute_Detour(u32 dir, VecFx32 *pos, WalkRouteActionCommand *acmd
             AdjustVecByDirection(DIR_DOWN, &sideZ, i);
             AdjustVecByDirection(dir, &sideZ, 1);
             if (!WalkRouteDestPositionBlockCheck(route, sideZ)) {
-                WriteWalkRouteActionCommandCore(acmd, DIR_DOWN, index, i, route);
-                WriteWalkRouteActionCommandCore(acmd, dir, index, 1, route);
+                WriteWalkRouteActionCommandCore(actionCommand, DIR_DOWN, index, i, route);
+                WriteWalkRouteActionCommandCore(actionCommand, dir, index, 1, route);
                 VEC_Set(pos, sideZ.x, sideZ.y, sideZ.z);
                 break;
             }
@@ -281,8 +282,8 @@ static BOOL WalkRoute_Detour(u32 dir, VecFx32 *pos, WalkRouteActionCommand *acmd
             AdjustVecByDirection(DIR_LEFT, &sideX, i);
             AdjustVecByDirection(dir, &sideX, 1);
             if (!WalkRouteDestPositionBlockCheck(route, sideX)) {
-                WriteWalkRouteActionCommandCore(acmd, DIR_LEFT, index, i, route);
-                WriteWalkRouteActionCommandCore(acmd, dir, index, 1, route);
+                WriteWalkRouteActionCommandCore(actionCommand, DIR_LEFT, index, i, route);
+                WriteWalkRouteActionCommandCore(actionCommand, dir, index, 1, route);
                 VEC_Set(pos, sideX.x, sideX.y, sideX.z);
                 break;
             }
@@ -290,8 +291,8 @@ static BOOL WalkRoute_Detour(u32 dir, VecFx32 *pos, WalkRouteActionCommand *acmd
             AdjustVecByDirection(DIR_RIGHT, &sideX, i);
             AdjustVecByDirection(dir, &sideX, 1);
             if (!WalkRouteDestPositionBlockCheck(route, sideX)) {
-                WriteWalkRouteActionCommandCore(acmd, DIR_RIGHT, index, i, route);
-                WriteWalkRouteActionCommandCore(acmd, dir, index, 1, route);
+                WriteWalkRouteActionCommandCore(actionCommand, DIR_RIGHT, index, i, route);
+                WriteWalkRouteActionCommandCore(actionCommand, dir, index, 1, route);
                 VEC_Set(pos, sideX.x, sideX.y, sideX.z);
                 break;
             }
@@ -305,7 +306,8 @@ static BOOL WalkRoute_Detour(u32 dir, VecFx32 *pos, WalkRouteActionCommand *acmd
 }
 
 // Walks one tile toward the destination, or around the tile if it is blocked
-static void WalkRoute_WriteStep(u32 step, VecFx32 *pos, WalkRouteActionCommand *acmd, u16 *index, WalkRoute *route) {
+static void WalkRoute_WriteStep(u32 step, VecFx32 *pos, WalkRouteActionCommand *actionCommand, u16 *index,
+                                WalkRoute *route) {
     VecFx32 next;
     u32 dir;
 
@@ -326,15 +328,15 @@ static void WalkRoute_WriteStep(u32 step, VecFx32 *pos, WalkRouteActionCommand *
     }
     AdjustVecByDirection(dir, &next, 1);
     if (WalkRouteDestPositionBlockCheck(route, next)) {
-        WalkRoute_Detour(dir, pos, acmd, index, route);
+        WalkRoute_Detour(dir, pos, actionCommand, index, route);
         return;
     }
-    WriteWalkRouteActionCommandCore(acmd, dir, index, 1, route);
+    WriteWalkRouteActionCommandCore(actionCommand, dir, index, 1, route);
     AdjustVecByDirection(dir, pos, 1);
 }
 
 // Walks back to the line the route started on, after a step around a blocked tile
-static BOOL WalkRoute_ReturnToLine(u32 step, fx32 line, fx32 now, VecFx32 *pos, WalkRouteActionCommand *acmd,
+static BOOL WalkRoute_ReturnToLine(u32 step, fx32 line, fx32 now, VecFx32 *pos, WalkRouteActionCommand *actionCommand,
                                    u16 *index, WalkRoute *route) {
     VecFx32 next;
     s16 diff = FX32_TO_GRID(now) - FX32_TO_GRID(line);
@@ -364,13 +366,13 @@ static BOOL WalkRoute_ReturnToLine(u32 step, fx32 line, fx32 now, VecFx32 *pos, 
     if (WalkRouteDestPositionBlockCheck(route, next)) {
         return FALSE;
     }
-    WriteWalkRouteActionCommandCore(acmd, dir, index, count, route);
+    WriteWalkRouteActionCommandCore(actionCommand, dir, index, count, route);
     AdjustVecByDirection(dir, pos, count);
     return TRUE;
 }
 
 // Walks along one axis until pos reaches dest on it
-static void WalkRoute_WriteAxis(WalkRouteActionCommand *acmd, u16 *index, VecFx32 *pos, VecFx32 *dest,
+static void WalkRoute_WriteAxis(WalkRouteActionCommand *actionCommand, u16 *index, VecFx32 *pos, VecFx32 *dest,
                                 WalkRoute *route) {
     fx32 *positionOther;
     u32 step;
@@ -400,21 +402,21 @@ static void WalkRoute_WriteAxis(WalkRouteActionCommand *acmd, u16 *index, VecFx3
         destAxis = &dest->z;
     }
     while (FX32_TO_GRID(*positionAxis) != FX32_TO_GRID(*destAxis)) {
-        WalkRoute_WriteStep(step, pos, acmd, index, route);
+        WalkRoute_WriteStep(step, pos, actionCommand, index, route);
         if (*positionOther != line && FX32_TO_GRID(*positionAxis) != FX32_TO_GRID(*destAxis)) {
-            if (WalkRoute_ReturnToLine(step, line, *positionOther, pos, acmd, index, route) == TRUE) {
+            if (WalkRoute_ReturnToLine(step, line, *positionOther, pos, actionCommand, index, route) == TRUE) {
                 line = *positionOther;
             }
         }
     }
 }
 
-static u16 CreateRouteActionQueue(WalkRouteActionCommand *acmd, FieldActor *actor, WalkRoute *route) {
+static u16 CreateRouteActionQueue(WalkRouteActionCommand *actionCommand, FieldActor *actor, WalkRoute *route) {
     VecFx32 pos;
     VecFx32 dest;
     u16 index = 0;
 
-    CopyActorWPos(actor, &pos);
+    CopyActorWPosition(actor, &pos);
     dest.x = GRID_TO_FX32(route->x);
     dest.z = GRID_TO_FX32(route->z);
     // BUG: The original passes an unset destination Y to the tile and bounds checks
@@ -424,12 +426,12 @@ static u16 CreateRouteActionQueue(WalkRouteActionCommand *acmd, FieldActor *acto
 #else
     WalkRouteDestPositionBlockCheck(route, dest);
 #endif
-    WalkRoute_WriteAxis(acmd, &index, &pos, &dest, route);
+    WalkRoute_WriteAxis(actionCommand, &index, &pos, &dest, route);
     route->axis = route->axis == WALK_ROUTE_AXIS_X ? WALK_ROUTE_AXIS_Z : WALK_ROUTE_AXIS_X;
-    WalkRoute_WriteAxis(acmd, &index, &pos, &dest, route);
+    WalkRoute_WriteAxis(actionCommand, &index, &pos, &dest, route);
     // The route ends with ACTION_COMMAND_END_KEEP, not ACTION_COMMAND_END
-    acmd[index].code = ACTION_COMMAND_END_KEEP;
-    acmd[index].count = 0;
+    actionCommand[index].code = ACTION_COMMAND_END_KEEP;
+    actionCommand[index].count = 0;
     return index;
 }
 
@@ -439,12 +441,12 @@ BOOL ScriptCommand_FieldActor_ActorWalkRoute(VM *vm, FieldScriptEnv *env) {
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(FieldScriptEnv_GetScriptWork(env));
     HeapID heapId = Field_GetHeapID(fieldWork->field);
     FieldActor *actor = FindScriptActor(env, id);
-    WalkRouteActionCommand *acmd;
+    WalkRouteActionCommand *actionCommand;
 
     if (actor == NULL) {
         return FALSE;
     }
-    acmd = GFL_HeapAllocate(heapId, sizeof(WalkRouteActionCommand) * 30, TRUE, "scrcmd_fldmmdl.c", 793);
+    actionCommand = GFL_HeapAllocate(heapId, sizeof(WalkRouteActionCommand) * 30, TRUE, "scrcmd_fldmmdl.c", 793);
     route.env = env;
     route.field = fieldWork->field;
     route.x = ScriptReadAny(vm, env);
@@ -452,8 +454,8 @@ BOOL ScriptCommand_FieldActor_ActorWalkRoute(VM *vm, FieldScriptEnv *env) {
     route.flags = ScriptReadAny(vm, env);
     route.speed = ScriptReadAny(vm, env);
     route.axis = ScriptReadAny(vm, env);
-    CreateRouteActionQueue(acmd, actor, &route);
-    FieldScriptEnv_AddActionCommandTask(env, FieldActionCommandTCB_Create(actor, (const u32 *)acmd));
+    CreateRouteActionQueue(actionCommand, actor, &route);
+    FieldScriptEnv_AddActionCommandTask(env, FieldActionCommandTCB_Create(actor, (const u32 *)actionCommand));
     return FALSE;
 }
 
@@ -483,7 +485,7 @@ BOOL ScriptCommand_FieldActor_ActorSetMoveCode(VM *vm, FieldScriptEnv *env) {
     u16 id = ScriptReadAny(vm, env);
     u16 moveCode = ScriptReadAny(vm, env);
 
-    ChangeActorMoveCodeSeq(FindFieldActor(mmSystem, id), moveCode);
+    ChangeActorMoveCodeSequence(FindFieldActor(mmSystem, id), moveCode);
     return FALSE;
 }
 
@@ -493,8 +495,8 @@ BOOL ScriptCommand_FieldActor_ActorGetGPosition(VM *vm, FieldScriptEnv *env) {
     u16 *x = ScriptReadVar(vm, env);
     u16 *z = ScriptReadVar(vm, env);
 
-    *x = GetGPosX(actor);
-    *z = GetGPosZ(actor);
+    *x = GetGPositionX(actor);
+    *z = GetGPositionZ(actor);
     return FALSE;
 }
 
@@ -504,8 +506,8 @@ BOOL ScriptCommand_FieldActor_PlayerGetGPosition(VM *vm, FieldScriptEnv *env) {
     u16 *x = ScriptReadVar(vm, env);
     u16 *z = ScriptReadVar(vm, env);
 
-    *x = GetGPosX(actor);
-    *z = GetGPosZ(actor);
+    *x = GetGPositionX(actor);
+    *z = GetGPositionZ(actor);
     return FALSE;
 }
 
@@ -513,7 +515,7 @@ BOOL ScriptCommand_FieldActor_PlayerGetDirection(VM *vm, FieldScriptEnv *env) {
     FieldActor *actor = FindScriptEnvPlayerActor(env);
     u16 *result = ScriptReadVar(vm, env);
 
-    *result = GetActorFaceDir(actor);
+    *result = GetActorFaceDirection(actor);
     return FALSE;
 }
 
@@ -620,7 +622,7 @@ static BOOL WaitAndDisableEventMovement(VM *vm, void *data) {
     FieldActor *actor = FindScriptEnvPlayerActor(env);
     MMSys *mmSystem = GetScriptEnvActorSystem(env);
 
-    if ((g_ScriptEventActorFlags & EVENT_ACTOR_PLAYER) && FldAct_CheckAcmdEnd(actor) == TRUE) {
+    if ((g_ScriptEventActorFlags & EVENT_ACTOR_PLAYER) && FieldActor_CheckActionCommandEnd(actor) == TRUE) {
         DisableActorMovement(actor);
         g_ScriptEventActorFlags &= ~EVENT_ACTOR_PLAYER;
     }
@@ -662,7 +664,7 @@ static BOOL DisableAllButEventActorsMovement(VM *vm, FieldScriptEnv *env) {
 
     g_ScriptEventActorFlags = 0;
     DisableAllActorsMovement(mmSystem);
-    if (FldAct_CheckAcmdEnd(player) == FALSE) {
+    if (FieldActor_CheckActionCommandEnd(player) == FALSE) {
         g_ScriptEventActorFlags |= EVENT_ACTOR_PLAYER;
         EnableActorMovement(player);
     }
@@ -718,7 +720,7 @@ void EnableAllActorsMovementScript(FieldScriptEnv *env) {
 
 BOOL ScriptCommand_FieldActor_ActorSetEyeToEye(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    u16 dir = GetInverseDirection(GetActorFaceDir(FindScriptEnvPlayerActor(env)));
+    u16 dir = GetInverseDirection(GetActorFaceDirection(FindScriptEnvPlayerActor(env)));
     FieldActor *actor = ScriptWork_GetParentActor(work);
 
     if (actor != NULL) {
@@ -736,7 +738,7 @@ BOOL ScriptCommand_FieldActor_ActorFindByGPosition(VM *vm, FieldScriptEnv *env) 
     u16 x = ScriptReadAny(vm, env);
     u16 y = ScriptReadAny(vm, env);
     u16 z = ScriptReadAny(vm, env);
-    FieldActor *actor = FindActorByGPos(Field_GetActorSystem(field), x, z, GRID_TO_FX32(y), FX32_CONST(8), FALSE);
+    FieldActor *actor = FindActorByGPosition(Field_GetActorSystem(field), x, z, GRID_TO_FX32(y), FX32_CONST(8), FALSE);
 
     if (actor != NULL) {
         *found = TRUE;
@@ -777,7 +779,7 @@ BOOL ScriptCommand_FieldActor_PlayerSetSpecialSequence(VM *vm, FieldScriptEnv *e
     u16 seq = VM_Read16(vm);
     FieldPlayer *player = Field_GetPlayer(fieldWork->field);
 
-    FieldPlayer_SetSpecialSeq(player, seq);
+    FieldPlayer_SetSpecialSequence(player, seq);
     if (FieldPlayer_StepFormChange(player) == TRUE) {
         return FALSE;
     }
@@ -857,10 +859,10 @@ BOOL ScriptCommand_FieldActor_PlayerTurnByTrigger(VM *vm, FieldScriptEnv *env) {
     u32 faceDir;
     const u32 *action;
 
-    FieldPlayer_GetWPos(player, &pos);
+    FieldPlayer_GetWPosition(player, &pos);
     for (i = 0; i < 4; i++) {
         trigDirection = dirs[i];
-        if (FindTriggerAtPosGrid(eventData, eventWork, &pos, trigDirection) != NULL) {
+        if (FindTriggerAtPositionGrid(eventData, eventWork, &pos, trigDirection) != NULL) {
             dir = trigDirection;
             break;
         }
@@ -870,9 +872,9 @@ BOOL ScriptCommand_FieldActor_PlayerTurnByTrigger(VM *vm, FieldScriptEnv *env) {
     if (i == NELEMS(dirs)) {
         return FALSE;
     }
-    faceDir = FieldPlayer_GetFaceDir(player);
+    faceDir = FieldPlayer_GetFaceDirection(player);
 #else
-    faceDir = FieldPlayer_GetFaceDir(player);
+    faceDir = FieldPlayer_GetFaceDirection(player);
 #endif
     if (faceDir != dir) {
         if (dir == DIR_UP) {
@@ -901,11 +903,11 @@ BOOL ScriptCommand_FieldActor_PlayerGetExState(VM *vm, FieldScriptEnv *env) {
     case FIELD_PLAYER_EXSTATE_NONE:
         *result = FIELD_PLAYER_EXSTATE_NONE;
         break;
-    case FLD_PLAYER_EXSTATE_CYCLING:
-        *result = FLD_PLAYER_EXSTATE_CYCLING;
+    case FIELD_PLAYER_EXSTATE_CYCLING:
+        *result = FIELD_PLAYER_EXSTATE_CYCLING;
         break;
-    case FLD_PLAYER_EXSTATE_SURF:
-        *result = FLD_PLAYER_EXSTATE_SURF;
+    case FIELD_PLAYER_EXSTATE_SURF:
+        *result = FIELD_PLAYER_EXSTATE_SURF;
         break;
     case FIELD_PLAYER_EXSTATE_DIVE:
         *result = FIELD_PLAYER_EXSTATE_DIVE;
@@ -929,7 +931,7 @@ BOOL ScriptCommand_FieldActor_ActorJumpToGPosition(VM *vm, FieldScriptEnv *env) 
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     FieldActor *actor = FindFieldActor(mmSystem, id);
 
-    CopyActorWPos(actor, &start);
+    CopyActorWPosition(actor, &start);
     end.x = GRID_CENTER(x);
     end.y = GRID_TO_FX32(y);
     end.z = GRID_CENTER(z);
@@ -962,7 +964,7 @@ BOOL ScriptCommand_FieldActor_ActorMoveLinear(VM *vm, FieldScriptEnv *env) {
     if (actor == NULL) {
         return FALSE;
     }
-    CopyActorWPos(actor, &start);
+    CopyActorWPosition(actor, &start);
     end.x = GRID_CENTER(x);
     end.y = GRID_TO_FX32(y);
     end.z = GRID_CENTER(z);
@@ -1045,7 +1047,7 @@ BOOL ScriptCommand_FieldActor_ActorPlayTeleportSequence(VM *vm, FieldScriptEnv *
     FieldTaskManager *taskManager = Field_GetTaskManager(field);
     FieldTask *moveTask;
 
-    GFL_SndSEPlay(SEQ_SE_FLD_05);
+    GFL_SoundSEPlay(SEQ_SE_FLD_05);
     offset.x = 0;
     offset.y = FX32_CONST(150);
     offset.z = 0;

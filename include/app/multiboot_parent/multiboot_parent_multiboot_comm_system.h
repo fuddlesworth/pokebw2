@@ -35,8 +35,8 @@ enum {
 // The states the child tells the parent (MB_COMM_CMD_STATE, MBComm_GetState), named after what the parent does on
 // them: the child asks for the program; runs it while the player picks Pokémon; starts the Poké Transfer game; has
 // sent Pokémon; has the parent's ack and waits for the save; ended the game with none to store (a Pal Park result of
-// PAL_PARK_RESULT_NONE_TRANSFERRED); is done; failed, in one of three ways that the Memory Link tells apart; or was
-// quit while the program was sent (PAL_PARK_RESULT_CANCELED)
+// PALETTE_PARK_RESULT_NONE_TRANSFERRED); is done; failed, in one of three ways that the Memory Link tells apart; or was
+// quit while the program was sent (PALETTE_PARK_RESULT_CANCELED)
 enum {
     MB_COMM_STATE_REQUEST_PROGRAM = 2,
     MB_COMM_STATE_SELECT_POKEMON,

@@ -60,10 +60,10 @@ enum {
 typedef struct {
     BmpWin *windows[MONOLITH_MISSION_INFO_WINDOW_COUNT];
     PrintWindow prints[MONOLITH_MISSION_INFO_WINDOW_COUNT];
-    FestivalText *festText;
+    FestivalText *funfestText;
     ArcTool *arc;
     // All the missions' data
-    FestMissionData *missions;
+    FunfestMissionData *missions;
     // The mission and level shown
     int mission;
     int level;
@@ -170,8 +170,8 @@ static BOOL MonolithMissionInfo_Init(GameProc *proc, u32 *state, void *param, vo
             }
         }
         if (printing == FALSE) {
-            GFL_BGSysSetBGEnabled(MONOLITH_MISSION_INFO_BG_TEXT, TRUE);
-            GFL_BGSysSetBGEnabled(MONOLITH_MISSION_INFO_BG, TRUE);
+            GFL_BGSystemSetBGEnabled(MONOLITH_MISSION_INFO_BG_TEXT, TRUE);
+            GFL_BGSystemSetBGEnabled(MONOLITH_MISSION_INFO_BG, TRUE);
             return TRUE;
         }
         break;
@@ -216,7 +216,7 @@ static BOOL MonolithMissionInfo_Exit(GameProc *proc, u32 *state, void *param, vo
     if (PrintQueue_IsEmpty(screen->work->printQueue) == FALSE) {
         return FALSE;
     }
-    GFL_BGSysSetEnabledBGsA(GX_PLANEMASK_BG3);
+    GFL_BGSystemSetEnabledBGsA(GX_PLANEMASK_BG3);
     MonolithMissionInfo_FreeMissions(miw);
     MonolithMissionInfo_ReleaseBGs();
     MonolithMissionInfo_FreeWindows(miw);
@@ -237,23 +237,23 @@ static void MonolithMissionInfo_Setup(MonolithScreenParam *screen, MonolithMissi
 }
 
 static void MonolithMissionInfo_CreateBGs(void) {
-    GFL_BGSysCreateBG(MONOLITH_MISSION_INFO_BG_TEXT, &sMonolithMissionInfoBGSetups[0], BGMODE_TEXT);
-    GFL_BGSysCreateBG(MONOLITH_MISSION_INFO_BG, &sMonolithMissionInfoBGSetups[1], BGMODE_TEXT);
-    GFL_BGSysFillScrArea(MONOLITH_MISSION_INFO_BG_TEXT, 0, 0, 0, 32, 32, 17);
-    GFL_BGSysFillScrArea(MONOLITH_MISSION_INFO_BG, 0, 0, 0, 32, 32, 17);
+    GFL_BGSystemCreateBG(MONOLITH_MISSION_INFO_BG_TEXT, &sMonolithMissionInfoBGSetups[0], BGMODE_TEXT);
+    GFL_BGSystemCreateBG(MONOLITH_MISSION_INFO_BG, &sMonolithMissionInfoBGSetups[1], BGMODE_TEXT);
+    GFL_BGSystemFillScriptArea(MONOLITH_MISSION_INFO_BG_TEXT, 0, 0, 0, 32, 32, 17);
+    GFL_BGSystemFillScriptArea(MONOLITH_MISSION_INFO_BG, 0, 0, 0, 32, 32, 17);
 }
 
 static void MonolithMissionInfo_ReleaseBGs(void) {
-    GFL_BGSysSetBGEnabled(MONOLITH_MISSION_INFO_BG_TEXT, FALSE);
-    GFL_BGSysSetBGEnabled(MONOLITH_MISSION_INFO_BG, FALSE);
-    GFL_BGSysReleaseBG(MONOLITH_MISSION_INFO_BG_TEXT);
-    GFL_BGSysReleaseBG(MONOLITH_MISSION_INFO_BG);
+    GFL_BGSystemSetBGEnabled(MONOLITH_MISSION_INFO_BG_TEXT, FALSE);
+    GFL_BGSystemSetBGEnabled(MONOLITH_MISSION_INFO_BG, FALSE);
+    GFL_BGSystemReleaseBG(MONOLITH_MISSION_INFO_BG_TEXT);
+    GFL_BGSystemReleaseBG(MONOLITH_MISSION_INFO_BG);
 }
 
 static void MonolithMissionInfo_LoadGraphics(MonolithScreenParam *screen, MonolithWork *wk) {
-    loadBGScrToVramByFileNoReserveNegAlign(wk->arc, 15, MONOLITH_MISSION_INFO_BG, 0, 0, TRUE, HEAPID_MONOLITH);
-    GFL_BGSysLoadScr(MONOLITH_MISSION_INFO_BG_TEXT);
-    GFL_BGSysLoadScr(MONOLITH_MISSION_INFO_BG);
+    loadBGScreenToVramByFileNoReserveNegAlign(wk->arc, 15, MONOLITH_MISSION_INFO_BG, 0, 0, TRUE, HEAPID_MONOLITH);
+    GFL_BGSystemLoadScript(MONOLITH_MISSION_INFO_BG_TEXT);
+    GFL_BGSystemLoadScript(MONOLITH_MISSION_INFO_BG);
 }
 
 static void MonolithMissionInfo_CreateWindows(MonolithWork *wk, MonolithMissionInfoWork *miw) {
@@ -265,21 +265,21 @@ static void MonolithMissionInfo_CreateWindows(MonolithWork *wk, MonolithMissionI
             break;
         }
         miw->windows[i] =
-            BmpWin_CreateDynamic(info->bg, info->x, info->y, info->width, info->height, info->palette, TRUE);
-        BmpWin_FlushChar(miw->windows[i]);
-        BmpWin_FlushMap(miw->windows[i]);
+            BmpWindow_CreateDynamic(info->bg, info->x, info->y, info->width, info->height, info->palette, TRUE);
+        BmpWindow_FlushChar(miw->windows[i]);
+        BmpWindow_FlushMap(miw->windows[i]);
     }
     for (i = 0; i < MONOLITH_MISSION_INFO_WINDOW_COUNT; i++) {
         PrintWindow_Init(&miw->prints[i], miw->windows[i]);
     }
-    GFL_BGSysLoadScr(MONOLITH_MISSION_INFO_BG_TEXT);
+    GFL_BGSystemLoadScript(MONOLITH_MISSION_INFO_BG_TEXT);
 }
 
 static void MonolithMissionInfo_FreeWindows(MonolithMissionInfoWork *miw) {
     int i;
 
     for (i = 0; i < MONOLITH_MISSION_INFO_WINDOW_COUNT; i++) {
-        BmpWin_Free(miw->windows[i]);
+        BmpWindow_Free(miw->windows[i]);
     }
 }
 
@@ -290,10 +290,10 @@ static void MonolithMissionInfo_DrawAll(MonolithScreenParam *screen, MonolithWor
 
     for (i = 0; i < MONOLITH_MISSION_INFO_WINDOW_COUNT; i++) {
         if (i != MONOLITH_MISSION_INFO_WINDOW_TITLE && sMonolithMissionInfoTexts[i].y != -1) {
-            StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, sMonolithMissionInfoTexts[i].msgId);
+            StrBuf *str = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, sMonolithMissionInfoTexts[i].msgId);
 
             PrintWindow_PrintNoColor(&miw->prints[i], wk->printQueue, 0, sMonolithMissionInfoTexts[i].y, str, wk->font);
-            GFL_StrBufFree(str);
+            GFL_StringBufFree(str);
         }
     }
     MonolithMissionInfo_DrawDescription(wk, miw, miw->mission, miw->level);
@@ -303,23 +303,23 @@ static void MonolithMissionInfo_DrawAll(MonolithScreenParam *screen, MonolithWor
 }
 
 static void MonolithMissionInfo_LoadMissions(MonolithMissionInfoWork *miw) {
-    miw->festText = getTextFileForFestMissions(HEAPID_MONOLITH);
-    miw->arc = GFL_ArcSysCreateFileHandle(ARCID_FMISSION_DATA, HEAPID_MONOLITH);
-    miw->missions = FestMissionData_LoadAll(miw->arc, HEAPID_MONOLITH);
+    miw->funfestText = getTextFileForFunfestMissions(HEAPID_MONOLITH);
+    miw->arc = GFL_ArcSystemCreateFileHandle(ARCID_FMISSION_DATA, HEAPID_MONOLITH);
+    miw->missions = FunfestMissionData_LoadAll(miw->arc, HEAPID_MONOLITH);
 }
 
 static void MonolithMissionInfo_FreeMissions(MonolithMissionInfoWork *miw) {
-    FestivalText_Free(miw->festText);
-    miw->festText = NULL;
+    FestivalText_Free(miw->funfestText);
+    miw->funfestText = NULL;
     GFL_ArcToolFree(miw->arc);
     GFL_HeapFree(miw->missions);
 }
 
 static void MonolithMissionInfo_DrawTitle(MonolithWork *wk, MonolithMissionInfoWork *miw) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, 55);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, 55);
 
     PrintWindow_PrintNoColor(&miw->prints[MONOLITH_MISSION_INFO_WINDOW_TITLE], wk->printQueue, 0, 4, str, wk->font);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
 }
 
 static void MonolithMissionInfo_DrawDescription(MonolithWork *wk, MonolithMissionInfoWork *miw, int mission,
@@ -327,13 +327,13 @@ static void MonolithMissionInfo_DrawDescription(MonolithWork *wk, MonolithMissio
     FestMissionConfig data;
     StrBuf *str;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(miw->prints[MONOLITH_MISSION_INFO_WINDOW_DESCRIPTION].window), 0);
-    FestivalText_LoadMission(miw->festText, mission, level, &data);
-    str = GFL_StrBufCreate(256, HEAPID_MONOLITH);
-    FestMission_GetResultMessage(miw->festText, str, &data, HEAPID_MONOLITH);
+    GFL_BitmapFill(BmpWindow_GetBitmap(miw->prints[MONOLITH_MISSION_INFO_WINDOW_DESCRIPTION].window), 0);
+    FestivalText_LoadMission(miw->funfestText, mission, level, &data);
+    str = GFL_StringBufCreate(256, HEAPID_MONOLITH);
+    FunfestMission_GetResultMessage(miw->funfestText, str, &data, HEAPID_MONOLITH);
     PrintWindow_PrintNoColor(&miw->prints[MONOLITH_MISSION_INFO_WINDOW_DESCRIPTION], wk->printQueue, 0, 0, str,
                              wk->font);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
 }
 
 // Draws the time limit or what the mission asks for, right-aligned in a window
@@ -347,7 +347,7 @@ static void MonolithMissionInfo_DrawValue(MonolithWork *wk, MonolithMissionInfoW
     u16 minutes;
     u16 seconds;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(miw->prints[window].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(miw->prints[window].window), 0);
     if (window == MONOLITH_MISSION_INFO_WINDOW_TIME) {
         u16 limit = miw->missions[miw->mission].params.levels[miw->level].seconds;
 
@@ -355,33 +355,33 @@ static void MonolithMissionInfo_DrawValue(MonolithWork *wk, MonolithMissionInfoW
         minutes = limit / 60;
         WordSetNumber(wk->wordSet, 0, minutes, 2, 0, TRUE);
         WordSetNumber(wk->wordSet, 1, seconds, 2, 0, TRUE);
-        str = GFL_StrBufCreate(64, HEAPID_MONOLITH);
+        str = GFL_StringBufCreate(64, HEAPID_MONOLITH);
         if (seconds != 0) {
-            format = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, sMonolithMissionInfoTexts[window].msgId);
+            format = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, sMonolithMissionInfoTexts[window].msgId);
         } else {
-            format =
-                GFL_MsgDataLoadStrbufNew(wk->messageMonolith, sMonolithMissionInfoTexts[window].wholeMinutesMessageId);
+            format = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith,
+                                                        sMonolithMissionInfoTexts[window].wholeMinutesMessageId);
         }
-        GFL_WordSetFormatStrbuf(wk->wordSet, str, format);
+        GFL_WordSetFormatStringBuffer(wk->wordSet, str, format);
     } else if (window == MONOLITH_MISSION_INFO_WINDOW_TARGET) {
         kind = miw->missions[miw->mission].params.targetKind;
 
         WordSetNumber(wk->wordSet, 0, miw->missions[miw->mission].params.levels[miw->level].count, 4, 0, TRUE);
-        str = GFL_StrBufCreate(64, HEAPID_MONOLITH);
-        format = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, sMonolithMissionInfoTargetMsgs[kind]);
-        GFL_WordSetFormatStrbuf(wk->wordSet, str, format);
+        str = GFL_StringBufCreate(64, HEAPID_MONOLITH);
+        format = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, sMonolithMissionInfoTargetMsgs[kind]);
+        GFL_WordSetFormatStringBuffer(wk->wordSet, str, format);
     }
     width = GFL_FontGetBlockWidth(str, wk->font, 0);
     queue = wk->printQueue;
     PrintWindow_PrintNoColor(&miw->prints[window], queue, 120 - width, 0, str, wk->font);
-    GFL_StrBufFree(format);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(format);
+    GFL_StringBufFree(str);
 }
 
 // Draws the player's records of the mission, if it has been played
 static void MonolithMissionInfo_DrawRecords(MonolithScreenParam *screen, MonolithMissionInfoWork *miw, int mission) {
     BOOL unplayed = FALSE;
-    FunfestSave *records = FestRecords_GetFromSave(GameData_GetSaveControl(GSYS_GetGameData(screen->param->gsys)));
+    FunfestSave *records = FunfestRecords_GetFromSave(GameData_GetSaveControl(GSYS_GetGameData(screen->param->gsys)));
     FestMissionConfig data;
     MonolithMissionInfoRecord record;
     StrBuf *str;
@@ -389,53 +389,53 @@ static void MonolithMissionInfo_DrawRecords(MonolithScreenParam *screen, Monolit
     u32 width;
     s16 msgId;
 
-    FestivalText_LoadMission(miw->festText, mission, 0, &data);
-    record.best = FestRecords_GetMissionBest(records, mission);
+    FestivalText_LoadMission(miw->funfestText, mission, 0, &data);
+    record.best = FunfestRecords_GetMissionBest(records, mission);
     if (record.best == 0) {
         unplayed = TRUE;
     } else {
-        record.count = FestRecords_GetMissionCount(records, mission);
+        record.count = FunfestRecords_GetMissionCount(records, mission);
     }
     MonolithMissionInfo_ClearWindow(miw, MONOLITH_MISSION_INFO_WINDOW_BEST_LABEL);
     MonolithMissionInfo_ClearWindow(miw, MONOLITH_MISSION_INFO_WINDOW_BEST_COUNT_LABEL);
     MonolithMissionInfo_ClearWindow(miw, MONOLITH_MISSION_INFO_WINDOW_BEST_COUNT);
     if (!unplayed) {
-        str = GFL_MsgDataLoadStrbufNew(screen->work->messageMonolith, 71);
+        str = GFL_MessageDataLoadStringBufferNew(screen->work->messageMonolith, 71);
         PrintWindow_PrintNoColor(&miw->prints[MONOLITH_MISSION_INFO_WINDOW_BEST_LABEL], screen->work->printQueue, 0, 0,
                                  str, screen->work->font);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
         WordSetNumber(screen->work->wordSet, 0, record.count, 4, 0, TRUE);
         msgId = sMonolithMissionInfoTargetMsgs[miw->missions[miw->mission].params.targetKind];
-        format = GFL_MsgDataLoadStrbufNew(screen->work->messageMonolith, msgId);
-        str = GFL_StrBufCreate(64, HEAPID_MONOLITH);
-        GFL_WordSetFormatStrbuf(screen->work->wordSet, str, format);
-        GFL_StrBufFree(format);
+        format = GFL_MessageDataLoadStringBufferNew(screen->work->messageMonolith, msgId);
+        str = GFL_StringBufCreate(64, HEAPID_MONOLITH);
+        GFL_WordSetFormatStringBuffer(screen->work->wordSet, str, format);
+        GFL_StringBufFree(format);
         width = GFL_FontGetBlockWidth(str, screen->work->font, 0);
         PrintWindow_PrintNoColor(&miw->prints[MONOLITH_MISSION_INFO_WINDOW_BEST_COUNT_LABEL], screen->work->printQueue,
                                  120 - width, 0, str, screen->work->font);
-        GFL_StrBufFree(str);
-        str = GFL_MsgDataLoadStrbufNew(screen->work->messageMonolith, 69);
+        GFL_StringBufFree(str);
+        str = GFL_MessageDataLoadStringBufferNew(screen->work->messageMonolith, 69);
         PrintWindow_PrintNoColor(&miw->prints[MONOLITH_MISSION_INFO_WINDOW_BEST_COUNT_LABEL], screen->work->printQueue,
                                  0, 0, str, screen->work->font);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
         WordSetNumber(screen->work->wordSet, 0, record.best, 4, 0, TRUE);
-        format = GFL_MsgDataLoadStrbufNew(screen->work->messageMonolith, msgId);
-        str = GFL_StrBufCreate(64, HEAPID_MONOLITH);
-        GFL_WordSetFormatStrbuf(screen->work->wordSet, str, format);
-        GFL_StrBufFree(format);
+        format = GFL_MessageDataLoadStringBufferNew(screen->work->messageMonolith, msgId);
+        str = GFL_StringBufCreate(64, HEAPID_MONOLITH);
+        GFL_WordSetFormatStringBuffer(screen->work->wordSet, str, format);
+        GFL_StringBufFree(format);
         width = GFL_FontGetBlockWidth(str, screen->work->font, 0);
         PrintWindow_PrintNoColor(&miw->prints[MONOLITH_MISSION_INFO_WINDOW_BEST_COUNT], screen->work->printQueue,
                                  120 - width, 0, str, screen->work->font);
-        GFL_StrBufFree(str);
-        str = GFL_MsgDataLoadStrbufNew(screen->work->messageMonolith, 70);
+        GFL_StringBufFree(str);
+        str = GFL_MessageDataLoadStringBufferNew(screen->work->messageMonolith, 70);
         PrintWindow_PrintNoColor(&miw->prints[MONOLITH_MISSION_INFO_WINDOW_BEST_COUNT], screen->work->printQueue, 0, 0,
                                  str, screen->work->font);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
     }
 }
 
 static void MonolithMissionInfo_ClearWindow(MonolithMissionInfoWork *miw, int window) {
-    GFL_BitmapFill(BmpWin_GetBitmap(miw->prints[window].window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(miw->prints[window].window), 0);
     miw->prints[window].flushPending = TRUE;
 }
 

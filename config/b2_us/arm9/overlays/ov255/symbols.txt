@@ -834,7 +834,7 @@ sRangeDotData kind:data(any) addr:0x021d7544
 sTypeIconData kind:data(any) addr:0x021d755c
 sTrayIconData kind:data(any) addr:0x021d7574
 sTrayIconColors kind:data(any) addr:0x021d758c
-sClActSysSetup kind:data(any) addr:0x021d75a4
+sCellActorSystemSetup kind:data(any) addr:0x021d75a4
 sActorData kind:data(any) addr:0x021d75c0
 data_ov255_021d75d8 kind:data(any) addr:0x021d75d8
 data_ov255_021d75f0 kind:data(any) addr:0x021d75f0

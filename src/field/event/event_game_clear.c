@@ -49,7 +49,7 @@ GameEventReturnCode EventGameClear_Callback(GameEvent *event, u32 *state, void *
         EventGameClear_SetHallOfFameMinutes(work);
         EventWork_FlagSet(GameData_GetEventWork(gameData), 0x9f8);
         EventGameClear_GiveMonotypeMedals(work);
-        GFL_SndBGMFadeOut(30);
+        GFL_SoundBGMFadeOut(30);
         EventGameClear_NextState(work, state);
         break;
     case GAME_CLEAR_STATE_FADE_OUT:
@@ -58,13 +58,13 @@ GameEventReturnCode EventGameClear_Callback(GameEvent *event, u32 *state, void *
         EventGameClear_NextState(work, state);
         break;
     case GAME_CLEAR_STATE_END_COMM:
-        if (GameCommSys_BootCheck(comm)) {
-            GameCommSys_ExitReq(comm);
+        if (GameCommSystem_BootCheck(comm)) {
+            GameCommSystem_ExitRequest(comm);
         }
         EventGameClear_NextState(work, state);
         break;
     case GAME_CLEAR_STATE_WAIT_COMM:
-        if (!GameCommSys_BootCheck(comm)) {
+        if (!GameCommSystem_BootCheck(comm)) {
             EventGameClear_NextState(work, state);
         }
         break;
@@ -77,7 +77,7 @@ GameEventReturnCode EventGameClear_Callback(GameEvent *event, u32 *state, void *
         EventGameClear_NextState(work, state);
         break;
     case GAME_CLEAR_STATE_WAIT_HALL_OF_FAME:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             EventGameClear_NextState(work, state);
         }
         break;
@@ -86,7 +86,7 @@ GameEventReturnCode EventGameClear_Callback(GameEvent *event, u32 *state, void *
         EventGameClear_NextState(work, state);
         break;
     case GAME_CLEAR_STATE_WAIT_STAFF_ROLL:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             EventGameClear_NextState(work, state);
         }
         break;
@@ -131,18 +131,18 @@ GameEventReturnCode EventGameClear_Callback(GameEvent *event, u32 *state, void *
         EventGameClear_NextState(work, state);
         break;
     case GAME_CLEAR_STATE_SCRIPT_ENDING_A:
-        enabled = GFL_BGSysGetEnabledBGsA();
+        enabled = GFL_BGSystemGetEnabledBGsA();
         FieldG2D_SetLCDConfig();
-        GFL_BGSysSetEnabledBGsA(enabled);
+        GFL_BGSystemSetEnabledBGsA(enabled);
         FieldG2D_Prepare3DSurface(field);
         FieldSubscreen_ChangeImm(Field_GetSubscreen(field), 5);
         EventScriptCall_Start(event, 1, NULL, 0, 4);
         EventGameClear_NextState(work, state);
         break;
     case GAME_CLEAR_STATE_SCRIPT_ENDING_B:
-        enabled = GFL_BGSysGetEnabledBGsA();
+        enabled = GFL_BGSystemGetEnabledBGsA();
         FieldG2D_SetLCDConfig();
-        GFL_BGSysSetEnabledBGsA(enabled);
+        GFL_BGSystemSetEnabledBGsA(enabled);
         FieldG2D_Prepare3DSurface(field);
         FieldSubscreen_ChangeImm(Field_GetSubscreen(field), 5);
         EventScriptCall_Start(event, 0x20, NULL, 0, 4);
@@ -158,25 +158,25 @@ GameEventReturnCode EventGameClear_Callback(GameEvent *event, u32 *state, void *
         EventGameClear_NextState(work, state);
         break;
     case GAME_CLEAR_STATE_STOP_BGM:
-        GFL_SndBGMStop(0x3f8);
+        GFL_SoundBGMStop(0x3f8);
         EventGameClear_NextState(work, state);
         break;
     case GAME_CLEAR_STATE_PLAY_BGM:
-        GFL_SndBGMPlay(0x4f4, 0xffff);
+        GFL_SoundBGMPlay(0x4f4, 0xffff);
         EventGameClear_NextState(work, state);
         break;
     case GAME_CLEAR_STATE_FADE_OUT_BGM:
-        if (GFL_SndBGMIsPlaying() == TRUE) {
-            GFL_SndBGMFadeOut(64);
+        if (GFL_SoundBGMIsPlaying() == TRUE) {
+            GFL_SoundBGMFadeOut(64);
         }
         EventGameClear_NextState(work, state);
         break;
     case GAME_CLEAR_STATE_WAIT_BGM:
-        if (GFL_SndBGMIsFading() == TRUE) {
+        if (GFL_SoundBGMIsFading() == TRUE) {
             break;
         }
-        if (GFL_SndBGMIsPlaying() == TRUE) {
-            GFL_SndBGMStopImmediate();
+        if (GFL_SoundBGMIsPlaying() == TRUE) {
+            GFL_SoundBGMStopImmediate();
         }
         EventGameClear_NextState(work, state);
         break;
@@ -299,20 +299,20 @@ void EventGameClear_GiveMonotypeMedals(GameClearWork *work) {
     MedalBox_DiscoverMedal(box, 0x56);
     MedalBox_DiscoverMedal(box, 0x5a);
     party = GameData_GetParty(gameData);
-    count = PokeParty_GetPkmCount(party);
+    count = PokemonParty_GetPkmCount(party);
     eligible = 0;
     u16 medalIds[17] = { 236, 242, 245, 243, 244, 248, 247, 249, 252, 237, 238, 240, 239, 246, 241, 250, 251 };
     MI_CpuFill8(typeCounts, 0, sizeof(typeCounts));
     for (i = 0; i < count; i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
         u32 type1;
         u32 type2;
-        if (PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == 1) {
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == 1) {
             continue;
         }
-        type1 = PokeParty_GetParam(pkm, PKM_PARAM_TYPE1, NULL);
+        type1 = PokemonParty_GetParam(pkm, PKM_PARAM_TYPE1, NULL);
         typeCounts[type1]++;
-        type2 = PokeParty_GetParam(pkm, PKM_PARAM_TYPE2, NULL);
+        type2 = PokemonParty_GetParam(pkm, PKM_PARAM_TYPE2, NULL);
         if (type1 != type2) {
             typeCounts[type2]++;
         }

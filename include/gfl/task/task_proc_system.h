@@ -23,17 +23,17 @@ enum {
 };
 
 // The game's process manager (procsys.c), and the update of a frame, which returns 0 once no process is left
-void GCTX_ProcMgrInit(HeapID heapId);
-u32 GCTX_ProcMgrUpdate(void);
+void GCTX_ProcManagerInit(HeapID heapId);
+u32 GCTX_ProcManagerUpdate(void);
 GameProcManager *CreateGameProcManager(HeapID heapId);
 void FreeGameProcManager(GameProcManager *manager);
-BOOL GFL_ProcMgrUpdate(GameProcManager *manager);
+BOOL GFL_ProcManagerUpdate(GameProcManager *manager);
 // Allocates the work of a process from the heap, which the process functions get as work
 void *GFL_ProcInitSubsystem(GameProc *proc, u32 size, HeapID heapId);
 void GFL_ProcReleaseSubsystem(GameProc *proc);
 // The game's process manager: queue a process to run after the current one, or replace the current one
-void GCTX_ProcMgrQueueProc(s32 overlayId, const GameProcFunctions *functions, void *param);
-void GCTX_ProcMgrReplaceProc(s32 overlayId, const GameProcFunctions *functions, void *param);
+void GCTX_ProcManagerQueueProc(s32 overlayId, const GameProcFunctions *functions, void *param);
+void GCTX_ProcManagerReplaceProc(s32 overlayId, const GameProcFunctions *functions, void *param);
 void QueueGameProc(GameProcManager *manager, s32 overlayId, const GameProcFunctions *functions, void *param);
 
 #endif // POKEBW2_GFL_TASK_TASK_PROC_SYSTEM_H

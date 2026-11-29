@@ -76,7 +76,7 @@ struct EggDemoView {
     u32 manaphySEStep;
     TCB *vblankTask;
     MultiCellSpriteSystem *mcssSystem;
-    MULTI_CELL_SPRITE *mcss;
+    MULTI_CELL_SPRITE *multiCellSprite;
     // Set when the sprite's animation stops at its last frame
     BOOL animationEnded;
     BOOL alphaFading;
@@ -193,7 +193,7 @@ EggDemoView *EggDemoView_Create(HeapID heapId, PartyPkm *pkm) {
 
     view->heapId = heapId;
     view->pkm = pkm;
-    view->species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    view->species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
     view->state = VIEW_WAIT_START;
     view->started = FALSE;
     view->hatched = FALSE;
@@ -247,18 +247,18 @@ void EggDemoView_Update(EggDemoView *view) {
             switch (view->manaphySEStep) {
             case MANAPHY_SE_START:
                 if (view->frame == 10) {
-                    GFL_SndSEPlay(SEQ_SE_EDEMO_02);
+                    GFL_SoundSEPlay(SEQ_SE_EDEMO_02);
                     view->manaphySEStep = MANAPHY_SE_WAIT_FIRST;
                 }
                 break;
             case MANAPHY_SE_WAIT_FIRST:
-                if (GFL_SndPlayerIsActiveAny() == FALSE) {
-                    GFL_SndSEPlay(SEQ_SE_EDEMO_03);
+                if (GFL_SoundPlayerIsActiveAny() == FALSE) {
+                    GFL_SoundSEPlay(SEQ_SE_EDEMO_03);
                     view->manaphySEStep = MANAPHY_SE_WAIT_SECOND;
                 }
                 break;
             case MANAPHY_SE_WAIT_SECOND:
-                if (GFL_SndPlayerIsActiveAny() == FALSE) {
+                if (GFL_SoundPlayerIsActiveAny() == FALSE) {
                     view->manaphySEStep = MANAPHY_SE_DONE;
                 }
                 break;
@@ -267,22 +267,22 @@ void EggDemoView_Update(EggDemoView *view) {
             }
         } else {
             if (view->frame == 20) {
-                GFL_SndSEPlay(SEQ_SE_EDEMO_01);
+                GFL_SoundSEPlay(SEQ_SE_EDEMO_01);
             } else if (view->frame == 109) {
-                GFL_SndSEPlay(SEQ_SE_EDEMO_01);
+                GFL_SoundSEPlay(SEQ_SE_EDEMO_01);
             } else if (view->frame == 218) {
-                GFL_SndSEPlay(SEQ_SE_W181_01);
+                GFL_SoundSEPlay(SEQ_SE_W181_01);
             }
             if (view->frame == 10) {
-                GFL_SndSEPlay(SEQ_SE_EDEMO_05);
+                GFL_SoundSEPlay(SEQ_SE_EDEMO_05);
             } else if (view->frame == 15) {
-                GFL_SndSEPlay(SEQ_SE_EDEMO_05);
+                GFL_SoundSEPlay(SEQ_SE_EDEMO_05);
             } else if (view->frame == 85) {
-                GFL_SndSEPlay(SEQ_SE_EDEMO_05);
+                GFL_SoundSEPlay(SEQ_SE_EDEMO_05);
             } else if (view->frame == 90) {
-                GFL_SndSEPlay(SEQ_SE_EDEMO_05);
+                GFL_SoundSEPlay(SEQ_SE_EDEMO_05);
             }
-            if (view->crackSEPlaying && GFL_SndPlayerIsActive(view->crackSEPlayer) == FALSE) {
+            if (view->crackSEPlaying && GFL_SoundPlayerIsActive(view->crackSEPlayer) == FALSE) {
                 view->crackSEPlaying = FALSE;
                 if (view->frame >= CRACK_SE_START && view->frame < CRACK_SE_WAIT_END) {
                     view->crackSEWait = 20;
@@ -293,7 +293,7 @@ void EggDemoView_Update(EggDemoView *view) {
             if (view->frame >= CRACK_SE_START && view->frame < hatchFrame) {
                 if (view->crackSEPlaying == FALSE) {
                     if (view->crackSEWait == 0) {
-                        view->crackSEPlayer = GFL_SndSeqGetPlayerIndex(SEQ_SE_EDEMO_04);
+                        view->crackSEPlayer = GFL_SoundSequenceGetPlayerIndex(SEQ_SE_EDEMO_04);
                         GFL_SEPlayKeepVol(SEQ_SE_EDEMO_04, view->crackSEPlayer);
                         view->crackSEPlaying = TRUE;
                     } else {
@@ -301,15 +301,15 @@ void EggDemoView_Update(EggDemoView *view) {
                     }
                 }
             } else if (view->frame == hatchFrame && view->crackSEPlaying &&
-                       GFL_SndPlayerIsActive(view->crackSEPlayer)) {
-                GFL_SndPlayerStop(view->crackSEPlayer);
+                       GFL_SoundPlayerIsActive(view->crackSEPlayer)) {
+                GFL_SoundPlayerStop(view->crackSEPlayer);
                 view->crackSEPlaying = FALSE;
             }
         }
         if (view->frame == hatchFrame) {
             EggDemoView_FadeToWhite(view);
             EggDemoView_CrackEgg(view);
-            GFL_SndSEPlay(SEQ_SE_TDEMO_011);
+            GFL_SoundSEPlay(SEQ_SE_TDEMO_011);
             view->state = VIEW_WAIT_WHITE;
         }
         break;
@@ -339,12 +339,12 @@ void EggDemoView_Update(EggDemoView *view) {
     case VIEW_WAIT_CRY:
         if (++view->frame >= 65) {
             view->state = VIEW_CRY;
-            PokeVoice_Play(PokeParty_GetParam(view->pkm, PKM_PARAM_SPECIES, NULL),
-                           PokeParty_GetParam(view->pkm, PKM_PARAM_FORM, NULL), 64, 0, 0, 0, 0, 0);
+            PokemonVoice_Play(PokemonParty_GetParam(view->pkm, PKM_PARAM_SPECIES, NULL),
+                              PokemonParty_GetParam(view->pkm, PKM_PARAM_FORM, NULL), 64, 0, 0, 0, 0, 0);
         }
         break;
     case VIEW_CRY:
-        if (PokeVoice_IsPlayingAny() == FALSE) {
+        if (PokemonVoice_IsPlayingAny() == FALSE) {
             view->state = VIEW_DONE;
         }
         break;
@@ -353,13 +353,13 @@ void EggDemoView_Update(EggDemoView *view) {
         break;
     }
     EggDemoView_UpdateAlpha(view);
-    MCSSSys_Update(view->mcssSystem);
+    MultiCellSpriteSystem_Update(view->mcssSystem);
     EggDemoParticle_Update(view->particle);
     EggDemoView_Update3D(view);
 }
 
 void EggDemoView_Draw(EggDemoView *view) {
-    MCSSSys_Draw(view->mcssSystem);
+    MultiCellSpriteSystem_Draw(view->mcssSystem);
     EggDemoView_Draw3D(view);
     EggDemoParticle_Draw(view->particle);
 }
@@ -377,13 +377,13 @@ void EggDemoView_ShowPokemon(EggDemoView *view, PartyPkm *pkm) {
     view->pkm = pkm;
     EggDemoView_AddMultiCellSprite(view);
     EggDemoView_SetAnimation(view, 0, FALSE);
-    MCSS_Hide(view->mcss);
-    MCSS_StartFade(view->mcss, 16, 16, 0, GX_RGB(31, 31, 31));
+    MultiCellSprite_Hide(view->multiCellSprite);
+    MultiCellSprite_StartFade(view->multiCellSprite, 16, 16, 0, GX_RGB(31, 31, 31));
     view->state = VIEW_SHOW_POKEMON;
 }
 
 BOOL EggDemoView_IsWhite(EggDemoView *view) {
-    return MCSS_IsFading(view->mcss) == FALSE;
+    return MultiCellSprite_IsFading(view->multiCellSprite) == FALSE;
 }
 
 void EggDemoView_Reveal(EggDemoView *view) {
@@ -399,15 +399,15 @@ static void EggDemoView_VBlank(TCB *tcb, void *data) {
 }
 
 static void EggDemoView_InitMultiCellSprite(EggDemoView *view) {
-    view->mcssSystem = MCSSSys_Create(1, view->heapId);
-    MCSSSys_SetTexBase(view->mcssSystem, 0x30000);
-    MCSSSys_EnableOrtho(view->mcssSystem);
+    view->mcssSystem = MultiCellSpriteSystem_Create(1, view->heapId);
+    MultiCellSpriteSystem_SetTexBase(view->mcssSystem, 0x30000);
+    MultiCellSpriteSystem_EnableOrtho(view->mcssSystem);
     view->alphaFading = FALSE;
     view->targetAlpha = 0;
 }
 
 static void EggDemoView_FreeMultiCellSprite(EggDemoView *view) {
-    MCSSSys_Free(view->mcssSystem);
+    MultiCellSpriteSystem_Free(view->mcssSystem);
 }
 
 static void EggDemoView_AddMultiCellSprite(EggDemoView *view) {
@@ -420,16 +420,17 @@ static void EggDemoView_AddMultiCellSprite(EggDemoView *view) {
     f32 top;
     f32 left;
 
-    view->mcss = MCSSSys_AddPartyPkm(view->mcssSystem, view->pkm, 0, 0, FX32_CONST(-190), FX32_CONST(-800));
-    MCSS_SetNoShadow(view->mcss, 1);
-    species = PokeParty_GetParam(view->pkm, PKM_PARAM_LEGAL_SPECIES, NULL);
+    view->multiCellSprite =
+        MultiCellSpriteSystem_AddPartyPkm(view->mcssSystem, view->pkm, 0, 0, FX32_CONST(-190), FX32_CONST(-800));
+    MultiCellSprite_SetNoShadow(view->multiCellSprite, 1);
+    species = PokemonParty_GetParam(view->pkm, PKM_PARAM_LEGAL_SPECIES, NULL);
     if (species != SPECIES_EGG) {
         for (i = 0; i < NELEMS(sSpritePositions); i++) {
             if (species == sSpritePositions[i].species) {
                 pos.x = FX32_CONST(sSpritePositions[i].x);
                 pos.y = FX32_CONST(sSpritePositions[i].y);
                 pos.z = FX32_CONST(-800);
-                MCSS_SetPosition(view->mcss, &pos);
+                MultiCellSprite_SetPosition(view->multiCellSprite, &pos);
                 break;
             }
         }
@@ -437,10 +438,10 @@ static void EggDemoView_AddMultiCellSprite(EggDemoView *view) {
     scale.x = FX32_CONST(16);
     scale.y = FX32_CONST(16);
     scale.z = FX32_ONE;
-    MCSS_SetScale(view->mcss, &scale);
-    height = MCSS_GetHeight(view->mcss);
-    top = MCSS_GetOffsetY(view->mcss);
-    left = MCSS_GetOffsetX(view->mcss);
+    MultiCellSprite_SetScale(view->multiCellSprite, &scale);
+    height = MultiCellSprite_GetHeight(view->multiCellSprite);
+    top = MultiCellSprite_GetOffsetY(view->multiCellSprite);
+    left = MultiCellSprite_GetOffsetX(view->multiCellSprite);
     if (height > 96.0f) {
         height = 96.0f;
     }
@@ -449,39 +450,39 @@ static void EggDemoView_AddMultiCellSprite(EggDemoView *view) {
     offset.x = FX32_CONST(left);
     offset.y = FX32_CONST(height);
     offset.z = 0;
-    MCSS_SetPositionOffset(view->mcss, &offset);
-    MCSS_PauseAnimation(view->mcss);
+    MultiCellSprite_SetPositionOffset(view->multiCellSprite, &offset);
+    MultiCellSprite_PauseAnimation(view->multiCellSprite);
 }
 
 static void EggDemoView_RemoveMultiCellSprite(EggDemoView *view) {
-    MCSS_Hide(view->mcss);
-    MCSSSys_Remove(view->mcssSystem, view->mcss);
+    MultiCellSprite_Hide(view->multiCellSprite);
+    MultiCellSpriteSystem_Remove(view->mcssSystem, view->multiCellSprite);
 }
 
 static void EggDemoView_HideMultiCellSprite(EggDemoView *view) {
-    MCSS_Hide(view->mcss);
+    MultiCellSprite_Hide(view->multiCellSprite);
 }
 
 static void EggDemoView_SetAnimation(EggDemoView *view, u32 animation, BOOL stopAtEnd) {
     NNSG2dMultiCellAnimation *mcAnim;
 
-    MCSS_SetAnimation(view->mcss, animation);
-    mcAnim = MCSS_GetMultiCellAnimation(view->mcss);
+    MultiCellSprite_SetAnimation(view->multiCellSprite, animation);
+    mcAnim = MultiCellSprite_GetMultiCellAnimation(view->multiCellSprite);
     NNS_G2dRestartMCAnimation(mcAnim);
-    MCSS_ResumeAnimation(view->mcss);
+    MultiCellSprite_ResumeAnimation(view->multiCellSprite);
     if (stopAtEnd) {
         NNS_G2dSetAnimCtrlCallBackFunctor(&mcAnim->animCtrl, NNS_G2D_ANMCALLBACKTYPE_LAST_FRM, (u32)view,
                                           EggDemoView_OnAnimationEnd);
         view->animationEnded = FALSE;
     } else {
-        MCSS_SetLoopAnimation(view->mcss);
+        MultiCellSprite_SetLoopAnimation(view->multiCellSprite);
     }
 }
 
 static void EggDemoView_OnAnimationEnd(u32 param, fx32 frame) {
     EggDemoView *view = (EggDemoView *)param;
 
-    MCSS_PauseAnimation(view->mcss);
+    MultiCellSprite_PauseAnimation(view->multiCellSprite);
     view->animationEnded = TRUE;
 }
 
@@ -490,13 +491,13 @@ static void EggDemoView_UpdateAlpha(EggDemoView *view) {
     u8 alpha;
 
     if (view->alphaFading) {
-        alpha = MCSS_GetAlpha(view->mcss);
+        alpha = MultiCellSprite_GetAlpha(view->multiCellSprite);
         if (alpha > view->targetAlpha) {
             alpha--;
         } else {
             alpha++;
         }
-        MCSS_SetAlpha(view->mcss, alpha);
+        MultiCellSprite_SetAlpha(view->multiCellSprite, alpha);
         if (alpha == view->targetAlpha) {
             view->alphaFading = FALSE;
         }
@@ -504,17 +505,17 @@ static void EggDemoView_UpdateAlpha(EggDemoView *view) {
 }
 
 static void EggDemoView_FadeToWhite(EggDemoView *view) {
-    MCSS_PauseAnimation(view->mcss);
-    MCSS_StartFade(view->mcss, 0, 16, 0, GX_RGB(31, 31, 31));
+    MultiCellSprite_PauseAnimation(view->multiCellSprite);
+    MultiCellSprite_StartFade(view->multiCellSprite, 0, 16, 0, GX_RGB(31, 31, 31));
 }
 
 static BOOL EggDemoView_IsFadeDone(EggDemoView *view) {
-    return MCSS_IsFading(view->mcss) == FALSE;
+    return MultiCellSprite_IsFading(view->multiCellSprite) == FALSE;
 }
 
 static void EggDemoView_FadeFromWhite(EggDemoView *view) {
-    MCSS_Show(view->mcss);
-    MCSS_StartFade(view->mcss, 16, 0, 2, GX_RGB(31, 31, 31));
+    MultiCellSprite_Show(view->multiCellSprite);
+    MultiCellSprite_StartFade(view->multiCellSprite, 16, 0, 2, GX_RGB(31, 31, 31));
 }
 
 static DemoParticle *EggDemoParticle_Create(HeapID heapId, u16 count, const DemoParticleEvent *events) {
@@ -578,13 +579,13 @@ static void EggDemoParticle_Start(DemoParticle *particle) {
 }
 
 static void EggDemoView_Init3D(EggDemoView *view) {
-    GFL_G3DSysSetSwapBufferParams(GX_SORTMODE_MANUAL, GX_BUFFERMODE_Z);
-    view->g3dManager = GFL_G3DMgrCreate(4, 1, view->heapId);
+    GFL_G3DSystemSetSwapBufferParams(GX_SORTMODE_MANUAL, GX_BUFFERMODE_Z);
+    view->g3dManager = GFL_G3DManagerCreate(4, 1, view->heapId);
     view->actorCount = 0;
 }
 
 static void EggDemoView_Free3D(EggDemoView *view) {
-    GFL_G3DMgrFree(view->g3dManager);
+    GFL_G3DManagerFree(view->g3dManager);
 }
 
 static void EggDemoView_Draw3D(EggDemoView *view) {
@@ -594,7 +595,7 @@ static void EggDemoView_Draw3D(EggDemoView *view) {
     for (i = 0; i < view->actorCount; i++) {
         actor = &view->actors[i];
         if (actor->visible) {
-            GFL_G3DSysDrawObj(GFL_G3DMgrGetActor(view->g3dManager, actor->actor), &actor->srt);
+            GFL_G3DSystemDrawObj(GFL_G3DManagerGetActor(view->g3dManager, actor->actor), &actor->srt);
         }
     }
 }
@@ -606,10 +607,10 @@ static void EggDemoView_AddScene(EggDemoView *view) {
     G3DActor *egg;
     fx32 frame;
 
-    view->scene = GFL_G3DMgrNewScene(view->g3dManager, &sEggScene);
+    view->scene = GFL_G3DManagerNewScene(view->g3dManager, &sEggScene);
     view->actorCount = 1;
     view->actors = EggDemoView_CreateActors(view->heapId, view->actorCount);
-    first = GFL_G3DMgrGetSceneFirstActorIdx(view->g3dManager, view->scene);
+    first = GFL_G3DManagerGetSceneFirstActorIdx(view->g3dManager, view->scene);
     view->eggActor = 0;
     actor = &view->actors[0];
     actor->actor = first;
@@ -618,20 +619,20 @@ static void EggDemoView_AddScene(EggDemoView *view) {
     actor->srt.translation.z = 0;
     actor->visible = TRUE;
     for (i = 0; i < view->actorCount; i++) {
-        GFL_G3DActorBindAnm(GFL_G3DMgrGetActor(view->g3dManager, view->actors[i].actor), 0);
+        GFL_G3DActorBindAnim(GFL_G3DManagerGetActor(view->g3dManager, view->actors[i].actor), 0);
     }
     view->frame3D = 0;
-    egg = GFL_G3DMgrGetActor(view->g3dManager, view->actors[view->eggActor].actor);
+    egg = GFL_G3DManagerGetActor(view->g3dManager, view->actors[view->eggActor].actor);
     frame = 0;
     view->egg3DState = EGG_3D_IDLE;
-    GFL_G3DActorBindAnm(egg, 1);
-    GFL_G3DActorBindAnm(egg, 2);
-    GFL_G3DActorSetAnmFrame(egg, 1, &frame);
-    GFL_G3DActorSetAnmFrame(egg, 2, &frame);
+    GFL_G3DActorBindAnim(egg, 1);
+    GFL_G3DActorBindAnim(egg, 2);
+    GFL_G3DActorSetAnimFrame(egg, 1, &frame);
+    GFL_G3DActorSetAnimFrame(egg, 2, &frame);
 }
 
 static void EggDemoView_DeleteScene(EggDemoView *view) {
-    GFL_G3DMgrDeleteScene(view->g3dManager, view->scene);
+    GFL_G3DManagerDeleteScene(view->g3dManager, view->scene);
     EggDemoView_FreeActors(view->actors);
     view->actorCount = 0;
 }
@@ -643,19 +644,19 @@ static void EggDemoView_Update3D(EggDemoView *view) {
     BOOL running2;
 
     for (i = 0; i < view->actorCount; i++) {
-        GFL_G3DActorStepAnmFrameLoop(GFL_G3DMgrGetActor(view->g3dManager, view->actors[i].actor), 0, FX32_ONE);
+        GFL_G3DActorStepAnimFrameLoop(GFL_G3DManagerGetActor(view->g3dManager, view->actors[i].actor), 0, FX32_ONE);
     }
     view->frame3D++;
-    egg = GFL_G3DMgrGetActor(view->g3dManager, view->actors[view->eggActor].actor);
+    egg = GFL_G3DManagerGetActor(view->g3dManager, view->actors[view->eggActor].actor);
     if (view->egg3DState == EGG_3D_CRACK) {
-        running1 = GFL_G3DActorStepAnmFrame(egg, 1, FX32_CONST(5));
-        running2 = GFL_G3DActorStepAnmFrame(egg, 2, FX32_CONST(5));
+        running1 = GFL_G3DActorStepAnimFrame(egg, 1, FX32_CONST(5));
+        running2 = GFL_G3DActorStepAnimFrame(egg, 2, FX32_CONST(5));
         if (running1 == FALSE && running2 == FALSE) {
             view->egg3DState = EGG_3D_CRACKED;
         }
     } else if (view->egg3DState == EGG_3D_CLOSE) {
-        running1 = GFL_G3DActorStepAnmFrame(egg, 1, -FX32_CONST(2));
-        running2 = GFL_G3DActorStepAnmFrame(egg, 2, -FX32_CONST(2));
+        running1 = GFL_G3DActorStepAnimFrame(egg, 1, -FX32_CONST(2));
+        running2 = GFL_G3DActorStepAnimFrame(egg, 2, -FX32_CONST(2));
         if (running1 == FALSE && running2 == FALSE) {
             view->egg3DState = EGG_3D_IDLE;
         }

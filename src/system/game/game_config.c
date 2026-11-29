@@ -75,11 +75,11 @@ u32 Config_GetKanji(const Config *config) {
 
 void Config_SetKanji(Config *config, u32 value) {
     config->kanji = value;
-    GFL_MsgDataSetDefaultLangID(config->kanji);
+    GFL_MessageDataSetDefaultLangID(config->kanji);
 }
 
-void Config_ApplyMsgLanguage(const Config *config) {
-    GFL_MsgDataSetDefaultLangID(config->kanji);
+void Config_ApplyMessageLanguage(const Config *config) {
+    GFL_MessageDataSetDefaultLangID(config->kanji);
 }
 
 u32 Config_GetSaveBeforeIR(const Config *config) {

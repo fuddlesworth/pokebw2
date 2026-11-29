@@ -63,7 +63,7 @@ void PokemonStatusOam_Free(PStaOam *oam) {
 }
 
 PStaOamActor *PokemonStatusOam_CreateActor(PStaOam *oam, const PokemonStatusOamSetup *setup) {
-    ClActorSetup actorSetup = { 0, 0, 0, 0, 0 };
+    CellActorSetup actorSetup = { 0, 0, 0, 0, 0 };
     PStaOamActor *actor = GFL_HeapAllocate(oam->heapId, sizeof(PStaOamActor), TRUE, "p_sta_oam.c", 138);
     u8 cols;
     u8 rows;
@@ -85,21 +85,21 @@ PStaOamActor *PokemonStatusOam_CreateActor(PStaOam *oam, const PokemonStatusOamS
     actor->rows = rows;
     actor->surface = setup->surface;
     actor->vramType = setup->vramType;
-    arc = GFL_ArcSysCreateFileHandle(ARCID_P_STATUS, oam->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_P_STATUS, oam->heapId);
     for (row = 0; row < rows; row++) {
         for (col = 0; col < cols; col++) {
             mapping = PokemonStatusOam_LoadCellAnims(oam, setup->vramType, arc);
-            actor->chars[row * cols + col] = ClActSys_LoadChars(arc, 9, FALSE, setup->vramType, oam->heapId);
+            actor->chars[row * cols + col] = CellActorSystem_LoadChars(arc, 9, FALSE, setup->vramType, oam->heapId);
             actorSetup.x = setup->x + col * OAM_CELL_WIDTH;
             actorSetup.y = setup->y + row * OAM_CELL_HEIGHT;
             actorSetup.priority = setup->priority;
             actorSetup.bgPriority = setup->bgPriority;
             actor->actors[row * cols + col] =
-                ClActor_Create(oam->unit, actor->chars[row * cols + col], setup->palette, oam->cellAnims[mapping],
-                               &actorSetup, setup->surface, oam->heapId);
+                CellActor_Create(oam->unit, actor->chars[row * cols + col], setup->palette, oam->cellAnims[mapping],
+                                 &actorSetup, setup->surface, oam->heapId);
             // The palette is set on the actor of the column in the first row, whatever the row. Every bitmap of the
             // summary screen is one row tall, so it is the same actor, and a second row would overflow the arrays
-            ClActor_SetPalette(actor->actors[col], (u8)setup->paletteOffset, 0);
+            CellActor_SetPalette(actor->actors[col], (u8)setup->paletteOffset, 0);
         }
     }
     GFL_ArcToolFree(arc);
@@ -112,8 +112,8 @@ void PokemonStatusOam_FreeActor(PStaOamActor *actor) {
 
     for (row = 0; row < actor->rows; row++) {
         for (col = 0; col < actor->cols; col++) {
-            ClActSys_FreeChars(actor->chars[row * actor->cols + col]);
-            ClActor_Delete(actor->actors[row * actor->cols + col]);
+            CellActorSystem_FreeChars(actor->chars[row * actor->cols + col]);
+            CellActor_Delete(actor->actors[row * actor->cols + col]);
         }
     }
     GFL_HeapFree(actor);
@@ -125,7 +125,7 @@ void PokemonStatusOam_SetVisible(PStaOamActor *actor, BOOL visible) {
 
     for (row = 0; row < actor->rows; row++) {
         for (col = 0; col < actor->cols; col++) {
-            ClActor_SetVisible(actor->actors[row * actor->cols + col], visible);
+            CellActor_SetVisible(actor->actors[row * actor->cols + col], visible);
         }
     }
 }
@@ -143,8 +143,8 @@ void PokemonStatusOam_Upload(PStaOamActor *actor) {
     u8 line;
     void (*upload)(const void *src, u32 offset, u32 size);
 
-    DC_FlushRange(pixels, GFL_BitmapCalcPixelDataSize(actor->bitmap));
-    if (actor->vramType == CLACT_VRAM_MAIN) {
+    DC_FlushRange(pixels, GFL_BitmapCalculationPixelDataSize(actor->bitmap));
+    if (actor->vramType == CELL_ACTOR_VRAM_MAIN) {
         upload = GX_LoadOBJ;
     } else {
         upload = GXS_LoadOBJ;
@@ -163,7 +163,7 @@ void PokemonStatusOam_Upload(PStaOamActor *actor) {
             } else {
                 size = CELL_LINE_SIZE;
             }
-            dest = ClActSys_GetCharVramAddr(actor->chars[row * actor->cols + col], actor->vramType);
+            dest = CellActorSystem_GetCharVramAddr(actor->chars[row * actor->cols + col], actor->vramType);
             for (line = 0; line < CELL_LINES; line++) {
                 if (row != actor->rows - 1 || lastLines == 0 || line < lastLines) {
                     upload(pixels + (offset + line * (tileCols * 32)), dest, size);
@@ -179,13 +179,13 @@ void PokemonStatusOam_Upload(PStaOamActor *actor) {
 void PokemonStatusOam_SetPosition(PStaOamActor *actor, s16 x, s16 y) {
     int row;
     int col;
-    ClActorPos pos;
+    CellActorPosition pos;
 
     for (row = 0; row < actor->rows; row++) {
         for (col = 0; col < actor->cols; col++) {
             pos.x = x + col * OAM_CELL_WIDTH;
             pos.y = y + row * OAM_CELL_HEIGHT;
-            ClActor_SetSurfacePos(actor->actors[row * actor->cols + col], &pos, actor->surface);
+            CellActor_SetSurfacePosition(actor->actors[row * actor->cols + col], &pos, actor->surface);
         }
     }
 }
@@ -201,7 +201,7 @@ static u32 PokemonStatusOam_LoadCellAnims(PStaOam *oam, u32 vramType, ArcTool *a
     u32 mapping;
     GXOBJVRamModeChar mode;
 
-    if (vramType == CLACT_VRAM_MAIN) {
+    if (vramType == CELL_ACTOR_VRAM_MAIN) {
         mode = GX_GetOBJVRamModeChar();
     } else {
         mode = GXS_GetOBJVRamModeChar();
@@ -223,7 +223,7 @@ static u32 PokemonStatusOam_LoadCellAnims(PStaOam *oam, u32 vramType, ArcTool *a
     if (oam->cellAnims[mapping] != CELL_ANIMS_NONE) {
         return mapping;
     }
-    oam->cellAnims[mapping] = ClActSys_LoadCellAnims(arc, 79, 130, oam->heapId);
+    oam->cellAnims[mapping] = CellActorSystem_LoadCellAnims(arc, 79, 130, oam->heapId);
     return mapping;
 }
 
@@ -232,7 +232,7 @@ static void PokemonStatusOam_FreeCellAnims(PStaOam *oam) {
 
     for (i = 0; i < CELL_MAPPING_COUNT; i++) {
         if (oam->cellAnims[i] != CELL_ANIMS_NONE) {
-            ClActSys_FreeCellAnims(oam->cellAnims[i]);
+            CellActorSystem_FreeCellAnims(oam->cellAnims[i]);
             oam->cellAnims[i] = CELL_ANIMS_NONE;
         }
     }

@@ -145,7 +145,7 @@ struct WIFI_MATCHROOM {
     WIFI_2D_MAP_OBJDRAWSYS *objDrawSystem;
     WIFI_2D_MAP_SCROLL scroll;
     WIFI_2D_MAP_SCRDRAW *screenDraw;
-    WIFI_2D_MAP_REQCMDQ *cmdQueue;
+    WIFI_2D_MAP_REQCMDQ *commandQueue;
 };
 
 // heroView is the player's character (a WF_2DC_CHARA_*), friendNum the number of friends in the friend list, which

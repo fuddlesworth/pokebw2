@@ -215,13 +215,13 @@ u32 JoinAvenueSlots_FindEmpty(JoinAvenueSlots *slots, u32 row) {
 u16 JoinAvenueData_RaffleShopItem(JoinAvenuePersonData *data, ResortBinary *raffles, ResortBinary *ranks,
                                   JoinAvenueInfo *info) {
     u32 value = JoinAvenueData_Roll(data, 0, 100);
-    u32 row = ResortBinary_FindRange(ranks, JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, 0));
-    if (value < ResortBinary_Get(ranks, row, 8)) {
-        u16 shopRow = ResortBinary_Get(ranks, row, 7);
-        u32 prize =
-            join_ave_raffle_shop(raffles, shopRow, JoinAvenueData_Roll(data, 1, ResortBinary_Get(raffles, shopRow, 0)));
+    u32 row = JoinAvenueBinary_FindRange(ranks, JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, 0));
+    if (value < JoinAvenueBinary_Get(ranks, row, 8)) {
+        u16 shopRow = JoinAvenueBinary_Get(ranks, row, 7);
+        u32 prize = join_ave_raffle_shop(raffles, shopRow,
+                                         JoinAvenueData_Roll(data, 1, JoinAvenueBinary_Get(raffles, shopRow, 0)));
         if (prize != JOIN_AVENUE_RAFFLE_NO_PRIZE) {
-            return ResortBinary_Get(raffles, shopRow, prize * 2 + 3);
+            return JoinAvenueBinary_Get(raffles, shopRow, prize * 2 + 3);
         }
     }
     return 0;

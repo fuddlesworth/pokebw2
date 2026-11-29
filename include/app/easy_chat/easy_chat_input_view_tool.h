@@ -12,7 +12,7 @@
 
 // Where a cursor goes to be out of sight. It sits between pmsiv_category.c's data and pmsiv_menu.c's, so it is
 // placed here
-extern const ClActorPos EASY_CHAT_INPUT_VIEW_CURSOR_HIDE_POSITION;
+extern const CellActorPosition EASY_CHAT_INPUT_VIEW_CURSOR_HIDE_POSITION;
 
 // The direction of a scroll
 #define EASY_CHAT_INPUT_VIEW_TOOL_SCROLL_X 0
@@ -37,7 +37,7 @@ typedef struct {
     u32 bg;
     u32 op;
     fx32 pos;
-    fx32 endPos;
+    fx32 endPosition;
     fx32 step;
     u16 timer;
     u16 seq;

@@ -28,7 +28,7 @@ struct ISSSwitchSet {
     // The zones the set plays in
     u16 zoneIds[INTERACTIVE_SOUND_SWITCH_SET_ZONE_MAX];
     u8 zoneIdCount;
-    ISSSwitch *switches[ISS_SWITCH_COUNT];
+    ISSSwitch *switches[INTERACTIVE_SOUND_SWITCH_COUNT];
     int masterVolume;
     // The fade's change of volume, and the volume it started from
     int fadeVolumeAddend;
@@ -148,7 +148,7 @@ static void InteractiveSoundSwitchSet_Init(ISSSwitchSet *set) {
     for (i = 0; i < INTERACTIVE_SOUND_SWITCH_SET_ZONE_MAX; i++) {
         set->zoneIds[i] = 0;
     }
-    for (i = 0; i < ISS_SWITCH_COUNT; i++) {
+    for (i = 0; i < INTERACTIVE_SOUND_SWITCH_COUNT; i++) {
         set->switches[i] = NULL;
     }
     set->masterVolume = SND_VOLUME_MAX;
@@ -169,7 +169,7 @@ static void InteractiveSoundSwitchSet_FreeCore(ISSSwitchSet *set) {
 static void InteractiveSoundSwitchSet_CreateSwitches(ISSSwitchSet *set, HeapID heapId) {
     int i;
 
-    for (i = 0; i < ISS_SWITCH_COUNT; i++) {
+    for (i = 0; i < INTERACTIVE_SOUND_SWITCH_COUNT; i++) {
         set->switches[i] = InteractiveSoundSwitch_Create(heapId);
     }
 }
@@ -177,7 +177,7 @@ static void InteractiveSoundSwitchSet_CreateSwitches(ISSSwitchSet *set, HeapID h
 static void InteractiveSoundSwitchSet_FreeSwitches(ISSSwitchSet *set) {
     int i;
 
-    for (i = 0; i < ISS_SWITCH_COUNT; i++) {
+    for (i = 0; i < INTERACTIVE_SOUND_SWITCH_COUNT; i++) {
         InteractiveSoundSwitch_Free(set->switches[i]);
         set->switches[i] = NULL;
     }
@@ -187,23 +187,23 @@ static void InteractiveSoundSwitchSet_FreeSwitches(ISSSwitchSet *set) {
 // zones
 static void InteractiveSoundSwitchSet_LoadArcDataCore(ISSSwitchSet *set, u32 datId) {
     u16 fadeFrames;
-    u16 trackMasks[ISS_SWITCH_COUNT];
+    u16 trackMasks[INTERACTIVE_SOUND_SWITCH_COUNT];
     // Both start at 0 in their declarations, as the original's shared zero register shows
     int i = 0;
     u32 offset = 0;
 
-    GFL_ArcSysReadRange(&set->bgmId, ARCID_ISS_SWITCH, datId, offset, sizeof(set->bgmId));
+    GFL_ArcSystemReadRange(&set->bgmId, ARCID_ISS_SWITCH, datId, offset, sizeof(set->bgmId));
     offset += sizeof(set->bgmId);
-    for (; i < ISS_SWITCH_COUNT; i++) {
-        GFL_ArcSysReadRange(&trackMasks[i], ARCID_ISS_SWITCH, datId, offset, sizeof(u16));
+    for (; i < INTERACTIVE_SOUND_SWITCH_COUNT; i++) {
+        GFL_ArcSystemReadRange(&trackMasks[i], ARCID_ISS_SWITCH, datId, offset, sizeof(u16));
         offset += sizeof(u16);
     }
-    GFL_ArcSysReadRange(&fadeFrames, ARCID_ISS_SWITCH, datId, offset, sizeof(u16));
+    GFL_ArcSystemReadRange(&fadeFrames, ARCID_ISS_SWITCH, datId, offset, sizeof(u16));
     offset += sizeof(u16);
-    GFL_ArcSysReadRange(&set->zoneIdCount, ARCID_ISS_SWITCH, datId, offset, sizeof(u8));
+    GFL_ArcSystemReadRange(&set->zoneIdCount, ARCID_ISS_SWITCH, datId, offset, sizeof(u8));
     offset += sizeof(u8);
-    GFL_ArcSysReadRange(set->zoneIds, ARCID_ISS_SWITCH, datId, offset, set->zoneIdCount * sizeof(u16));
-    for (i = 0; i < ISS_SWITCH_COUNT; i++) {
+    GFL_ArcSystemReadRange(set->zoneIds, ARCID_ISS_SWITCH, datId, offset, set->zoneIdCount * sizeof(u16));
+    for (i = 0; i < INTERACTIVE_SOUND_SWITCH_COUNT; i++) {
         InteractiveSoundSwitch_Set(InteractiveSoundSwitchSet_GetSwitch(set, i), fadeFrames, trackMasks[i]);
     }
 }
@@ -221,7 +221,7 @@ static void InteractiveSoundSwitchSet_UpdateCore(ISSSwitchSet *set) {
         InteractiveSoundSwitchSet_UpdateFadeOut(set);
         break;
     }
-    for (i = 0; i < ISS_SWITCH_COUNT; i++) {
+    for (i = 0; i < INTERACTIVE_SOUND_SWITCH_COUNT; i++) {
         InteractiveSoundSwitch_Update(InteractiveSoundSwitchSet_GetSwitch(set, i));
     }
 }
@@ -246,7 +246,7 @@ static void InteractiveSoundSwitchSet_Reset(ISSSwitchSet *set) {
     set->nowFrame = 0;
     set->endFrame = 0;
     InteractiveSoundSwitch_Unmute(InteractiveSoundSwitchSet_GetSwitch(set, 0));
-    for (i = 1; i < ISS_SWITCH_COUNT; i++) {
+    for (i = 1; i < INTERACTIVE_SOUND_SWITCH_COUNT; i++) {
         InteractiveSoundSwitch_Mute(InteractiveSoundSwitchSet_GetSwitch(set, i));
     }
 }
@@ -286,7 +286,7 @@ static ISSSwitch *InteractiveSoundSwitchSet_GetSwitch(ISSSwitchSet *set, Interac
 static void InteractiveSoundSwitchSet_CommitVolume(ISSSwitchSet *set) {
     int i;
 
-    for (i = 0; i < ISS_SWITCH_COUNT; i++) {
+    for (i = 0; i < INTERACTIVE_SOUND_SWITCH_COUNT; i++) {
         InteractiveSoundSwitch_CommitVolume(InteractiveSoundSwitchSet_GetSwitch(set, i), set->masterVolume);
     }
 }

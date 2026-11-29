@@ -105,9 +105,9 @@ BOOL GdsWrapper_Init(GdsWrapperWork *gdsrap, const GdsWrapperInit *init) {
                                         FALSE, "gds_rap.c", 132);
     MI_CpuFill8(gdsrap->response, 0, POKE_NET_GDS_GetResponseMaxSize(POKE_NET_GDS_REQCODE_ADMIN));
 
-    gdsrap->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, init->heapId);
+    gdsrap->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, init->heapId);
     gdsrap->wordSet = GFL_WordSetSystemCreateDefault(init->heapId);
-    gdsrap->strBuf = GFL_StrBufCreate(0x100, init->heapId);
+    gdsrap->stringBuf = GFL_StringBufCreate(0x100, init->heapId);
 
     gdsrap->auth.PID = init->profileId;
     gdsrap->auth.ROMCode = GAME_VERSION;
@@ -126,9 +126,9 @@ void GdsWrapper_Exit(GdsWrapperWork *gdsrap) {
     }
     POKE_NET_GDS_Release();
     gdsrap->isActive = FALSE;
-    GFL_StrBufFree(gdsrap->strBuf);
+    GFL_StringBufFree(gdsrap->stringBuf);
     GFL_WordSetSystemFree(gdsrap->wordSet);
-    GFL_MsgDataFree(gdsrap->msgData);
+    GFL_MessageDataFree(gdsrap->msgData);
     GFL_HeapFree(gdsrap->response);
     GFL_OvlUnload(OVERLAY_ID(189));
 }
@@ -155,7 +155,7 @@ BOOL GdsWrapper_SendMusicalShotDownload(GdsWrapperWork *gdsrap, u16 species) {
 
 BOOL GdsWrapper_SendBattleVideoUpload(GdsWrapperWork *gdsrap, GdsProfile *profile) {
     BattleRecVideo *video = BattleRecordOv_GetVideo();
-    BattleRecPkm *pkm;
+    BattleRecordPkm *pkm;
     int i;
     s32 client;
     s32 pos;
@@ -167,8 +167,8 @@ BOOL GdsWrapper_SendBattleVideoUpload(GdsWrapperWork *gdsrap, GdsProfile *profil
     }
 
     // Keep the nicknames, in case the check of the Pokémon takes them out of the video
-    BattleRec_GetModeCounts(video->header.mode, &clientCount, &pkmCount);
-    for (i = 0; i < BATTLE_REC_HEADER_PKM_MAX; i++) {
+    BattleRecord_GetModeCounts(video->header.mode, &clientCount, &pkmCount);
+    for (i = 0; i < BATTLE_RECORD_HEADER_PKM_MAX; i++) {
         if (!GdsWrapper_GetVideoPokemonPosition(gdsrap, i, &client, &pos)) {
             break;
         }
@@ -202,7 +202,7 @@ BOOL GdsWrapper_SendBattleVideoSearch(GdsWrapperWork *gdsrap, u16 species, u32 s
     gdsrap->send.condition.BattleModeMask = BattleModeBitTable[search_mode_number].mask;
     gdsrap->send.condition.Country = country;
     gdsrap->send.condition.Area = area;
-    gdsrap->send.condition.ServerVersion = BATTLE_REC_VERSION;
+    gdsrap->send.condition.ServerVersion = BATTLE_RECORD_VERSION;
     gdsrap->searchType = POKE_NET_GDS_BATTLEDATA_SEARCHTYPE_CONDITION;
     gdsrap->sendRequest = POKE_NET_GDS_REQCODE_BATTLEDATA_SEARCH;
     return TRUE;
@@ -329,13 +329,13 @@ static BOOL GdsWrapper_MainSend(GdsWrapperWork *gdsrap, BOOL *checkError) {
             GFL_ASSERT(gdsrap->p_nhttp == NULL);
             gdsrap->p_nhttp = NHttpRap_Create(
                 gdsrap->heapId, PlayerInfo_GetProfileId(GetGameDataPlayerInfo(gdsrap->gameData)), gdsrap->loginBuffer);
-            NHttpRap_BeginPost(gdsrap->p_nhttp, gdsrap->heapId, sizeof(BattleRecPkm) * BATTLE_REC_HEADER_PKM_MAX,
+            NHttpRap_BeginPost(gdsrap->p_nhttp, gdsrap->heapId, sizeof(BattleRecordPkm) * BATTLE_RECORD_HEADER_PKM_MAX,
                                GDS_WRAPPER_CHECK_TYPE);
-            BattleRec_GetModeCounts(video->header.mode, &clientCount, &pkmCount);
+            BattleRecord_GetModeCounts(video->header.mode, &clientCount, &pkmCount);
             gdsrap->pkmCount = 0;
             for (i = 0; i < clientCount; i++) {
                 NHttpRap_AddPostData(gdsrap->p_nhttp, video->body.parties[i].pkm,
-                                     sizeof(BattleRecPkm) * video->body.parties[i].count);
+                                     sizeof(BattleRecordPkm) * video->body.parties[i].count);
                 gdsrap->pkmCount += video->body.parties[i].count;
             }
             ret = NHttpRap_SendValidate(gdsrap->p_nhttp);
@@ -395,22 +395,22 @@ static BOOL GdsWrapper_MainSend(GdsWrapperWork *gdsrap, BOOL *checkError) {
                     if (gdsrap->checkCount == 1) {
                         gdsrap->checkFailed = TRUE;
                     }
-                    BattleRec_GetModeCounts(video->header.mode, &clientCount, &pkmCount);
+                    BattleRecord_GetModeCounts(video->header.mode, &clientCount, &pkmCount);
                     for (i = 0; i < gdsrap->pkmCount; i++) {
                         gdsrap->checkResult = NHttpRap_GetCheckResult(answer, i);
                         if (gdsrap->checkResult != 0 && gdsrap->checkCount == 0) {
-                            BattleRecPkm *pkm;
+                            BattleRecordPkm *pkm;
 
                             if (!GdsWrapper_GetVideoPokemonPosition(gdsrap, i, &client, &pos)) {
                                 break;
                             }
                             pkm = &video->body.parties[client].pkm[pos];
-                            GFL_MsgDataLoadRawStr(g_PMLSpeciesNamesResident, pkm->species, pkm->nickname, 11);
+                            GFL_MessageDataLoadRawString(g_PMLSpeciesNamesResident, pkm->species, pkm->nickname, 11);
                             gdsrap->nicknamesReplaced = TRUE;
                         }
                     }
                     if (gdsrap->checkCount == 0) {
-                        BattleRec_UpdateBodyCRC(BattleRec_GetBody());
+                        BattleRecord_UpdateBodyCRC(BattleRecord_GetBody());
                         gdsrap->uploadSequence = GDS_WRAPPER_UPLOAD_SEQUENCE_CHECK_START;
                         gdsrap->checkCount++;
                     } else {
@@ -448,20 +448,20 @@ static BOOL GdsWrapper_MainSend(GdsWrapperWork *gdsrap, BOOL *checkError) {
             searchResult = POKE_NET_GDS_BattleDataSearchCondition(&gdsrap->send.condition, gdsrap->response);
             break;
         case POKE_NET_GDS_BATTLEDATA_SEARCHTYPE_LIST1:
-            searchResult = POKE_NET_GDS_BattleDataSearchList1(BATTLE_REC_VERSION, gdsrap->response);
+            searchResult = POKE_NET_GDS_BattleDataSearchList1(BATTLE_RECORD_VERSION, gdsrap->response);
             break;
         case POKE_NET_GDS_BATTLEDATA_SEARCHTYPE_LIST2:
-            searchResult = POKE_NET_GDS_BattleDataSearchList2(BATTLE_REC_VERSION, gdsrap->response);
+            searchResult = POKE_NET_GDS_BattleDataSearchList2(BATTLE_RECORD_VERSION, gdsrap->response);
             break;
         case POKE_NET_GDS_BATTLEDATA_SEARCHTYPE_LIST3:
-            searchResult = POKE_NET_GDS_BattleDataSearchList3(BATTLE_REC_VERSION, gdsrap->response);
+            searchResult = POKE_NET_GDS_BattleDataSearchList3(BATTLE_RECORD_VERSION, gdsrap->response);
             break;
         }
         // The search has a result of its own: with one variable, the stores are shared differently
         result = searchResult;
         break;
     case POKE_NET_GDS_REQCODE_BATTLEDATA_GET:
-        result = POKE_NET_GDS_BattleDataGet(gdsrap->dataNumber, BATTLE_REC_VERSION, gdsrap->response);
+        result = POKE_NET_GDS_BattleDataGet(gdsrap->dataNumber, BATTLE_RECORD_VERSION, gdsrap->response);
         break;
     case POKE_NET_GDS_REQCODE_BATTLEDATA_FAVORITE:
         result = POKE_NET_GDS_BattleDataFavorite(gdsrap->dataNumber, gdsrap->response);
@@ -530,29 +530,30 @@ static BOOL GdsWrapper_SubProcSaveDataNumber(GdsWrapperWork *gdsrap, GdsWrapperS
 
     if (sub->seq == 0 && gdsrap->nicknamesReplaced) {
         BattleRecVideo *video = BattleRecordOv_GetVideo();
-        BattleRecPkm *pkm;
+        BattleRecordPkm *pkm;
         int i;
         s32 client;
         s32 pos;
         s32 clientCount;
         s32 pkmCount;
 
-        BattleRec_DecryptBody();
-        BattleRec_GetModeCounts(video->header.mode, &clientCount, &pkmCount);
-        for (i = 0; i < BATTLE_REC_HEADER_PKM_MAX; i++) {
+        BattleRecord_DecryptBody();
+        BattleRecord_GetModeCounts(video->header.mode, &clientCount, &pkmCount);
+        for (i = 0; i < BATTLE_RECORD_HEADER_PKM_MAX; i++) {
             if (!GdsWrapper_GetVideoPokemonPosition(gdsrap, i, &client, &pos)) {
                 break;
             }
             pkm = &video->body.parties[client].pkm[pos];
             GdsWrapper_CopyNickname(gdsrap->nicknames[i], pkm->nickname, 11);
         }
-        BattleRec_UpdateBodyCRC(BattleRec_GetBody());
-        BattleRec_EncryptBody();
+        BattleRecord_UpdateBodyCRC(BattleRecord_GetBody());
+        BattleRecord_EncryptBody();
     }
 
     res = POKE_NET_GDS_GetResponse();
     param = (POKE_NET_GDS_RESPONSE_REGIST *)res->Param;
-    result = BattleRecordOv_SaveDataNumber(gdsrap->gameData, param->Code, &sub->seq, &sub->saveSeq, gdsrap->heapId);
+    result =
+        BattleRecordOv_SaveDataNumber(gdsrap->gameData, param->Code, &sub->seq, &sub->saveSequence, gdsrap->heapId);
     if (result == SAVE_RESULT_OK || result == SAVE_RESULT_NG) {
         return TRUE;
     }
@@ -582,7 +583,7 @@ static BOOL GdsWrapper_GetVideoPokemonPosition(GdsWrapperWork *gdsrap, int index
     s32 clientCount;
     s32 pkmCount;
 
-    BattleRec_GetModeCounts(video->header.mode, &clientCount, &pkmCount);
+    BattleRecord_GetModeCounts(video->header.mode, &clientCount, &pkmCount);
     for (*client = 0; *client < clientCount; (*client)++) {
         for (*pos = 0; *pos < video->body.parties[*client].count; (*pos)++) {
             if (count == index) {

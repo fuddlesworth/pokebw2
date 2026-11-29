@@ -36,15 +36,15 @@ enum {
     MAT2_ROT_DEG, // degrees
 };
 void MAT2_SetScaleRot(MtxFx22 *mtx, u16 rotation, fx32 scaleX, fx32 scaleY, u8 rotationMode);
-void CalcSphere_Set(CalcSphere *sphere, const VecFx32 *center, fx32 radius);
+void CalculationSphere_Set(CalcSphere *sphere, const VecFx32 *center, fx32 radius);
 // Returns whether a capsule touches a sphere, and, if result is not NULL, the distance and direction between them
-BOOL CalcCapsule_HitSphere(const CalcCapsule *capsule, const CalcSphere *sphere, CalcHitResult *result);
-void CalcCapsule_Set(CalcCapsule *capsule, const VecFx32 *start, const VecFx32 *end, fx32 radius);
+BOOL CalculationCapsule_HitSphere(const CalcCapsule *capsule, const CalcSphere *sphere, CalcHitResult *result);
+void CalculationCapsule_Set(CalcCapsule *capsule, const VecFx32 *start, const VecFx32 *end, fx32 radius);
 void vecfx_mul(const VecFx32 *v, fx32 scale, VecFx32 *dest);
 void vecfx_div(const VecFx32 *v, fx32 divisor, VecFx32 *dest);
 // A rotation matrix from 16-bit angles about each axis
 void MAT3_RotationEulerZYX(u16 x, u16 y, u16 z, MtxFx33 *mtx);
 // A rotation matrix that turns the Z axis to a direction
-void MAT3_RotationDir(const VecFx32 *dir, MtxFx33 *mtx);
+void MAT3_RotationDirection(const VecFx32 *dir, MtxFx33 *mtx);
 
 #endif // POKEBW2_GFL_GFL_CALCULATION_TOOL_H

@@ -103,7 +103,7 @@ static BOOL UnionOneself_SetActorNextStep(UnionActorSlot *slot, u8 step) {
 }
 
 static FieldActor *UnionOneself_CreateActor(UnionSystem *unisys, GameData *gameData, u16 look, u16 id) {
-    MMSys *mmsys = GameData_GetMMSys(gameData);
+    MMSys *mmsys = GameData_GetMMSystem(gameData);
     u16 entryIndex = id >> 8;
     u16 member = (u8)id - UNION_ACTOR_ID_MEMBER_BASE;
     ZoneNPC npc = sUnionActorNpc;
@@ -113,8 +113,8 @@ static FieldActor *UnionOneself_CreateActor(UnionSystem *unisys, GameData *gameD
     if (member != 0) {
         npc.moveCode = MOVE_CODE_FACE_DOWN;
     }
-    ZoneNPC_SetGridPos(&npc, sUnionEntryPositions[entryIndex].x + sUnionMemberOffsets[member].x,
-                       sUnionEntryPositions[entryIndex].z + sUnionMemberOffsets[member].z, 0);
+    ZoneNPC_SetGridPosition(&npc, sUnionEntryPositions[entryIndex].x + sUnionMemberOffsets[member].x,
+                            sUnionEntryPositions[entryIndex].z + sUnionMemberOffsets[member].z, 0);
     return CreateNewActorByEntityNoWKOBJCODE(mmsys, &npc, ZONE_UNION_ROOM);
 }
 
@@ -175,7 +175,7 @@ BOOL UnionOneself_CanTalkTo(UnionSystem *unisys, u16 id) {
 
 static FieldActor *UnionOneself_FindActor(UnionSystem *unisys, UnionBeaconEntry *entry, UnionActorSlot *slot) {
     u16 id = UnionOneself_GetActorId(entry, slot);
-    FieldActor *fieldActor = FindFieldActor(GameData_GetMMSys(unisys->param->gameData), id);
+    FieldActor *fieldActor = FindFieldActor(GameData_GetMMSystem(unisys->param->gameData), id);
 
     // GFL_ASSERT written out: the game prints Game Freak's name for fieldActor, mmdl
     if (!(fieldActor != NULL)) {
@@ -215,7 +215,7 @@ static void UnionOneself_FreeActorSlot(UnionSystem *unisys, UnionBeaconEntry *en
     FieldActor *actor = UnionOneself_FindActor(unisys, entry, slot);
 
     if (field != NULL && actor != NULL) {
-        UnionEffect_RemoveMark(Field_GetUnionEff(field), actor);
+        UnionEffect_RemoveMark(Field_GetUnionEffect(field), actor);
     }
     DeleteActor(actor);
     MI_CpuFill8(slot, 0, sizeof(UnionActorSlot));
@@ -279,11 +279,11 @@ static BOOL UnionOneself_ShowFocus(UnionSystem *unisys, UnionBeaconEntry *entry)
         if (slot != NULL && entry->beacon.members[i].used == 1 &&
             GFL_STD_MemCmp(entry->beacon.members[i].mac, unisys->situ.mac78, 6) == 0) {
             if (GSYS_CheckField(unisys->param->gsys) == TRUE) {
-                UnionEffect *effWork = Field_GetUnionEff(GSYS_GetField(unisys->param->gsys));
+                UnionEffect *effWork = Field_GetUnionEffect(GSYS_GetField(unisys->param->gsys));
 
                 if (effWork != NULL) {
                     u16 id = UnionOneself_GetActorId(entry, slot);
-                    FieldActor *actor = FindFieldActor(GameData_GetMMSys(unisys->param->gameData), id);
+                    FieldActor *actor = FindFieldActor(GameData_GetMMSystem(unisys->param->gameData), id);
 
                     if (actor != NULL) {
                         UnionEffect_AddFocus(effWork, actor);
@@ -309,8 +309,8 @@ void UnionOneself_UpdateActors(UnionSystem *unisys, GameData *gameData, Field *f
 
     rival = getHollow_RivalData(GameData_GetSaveControl(gameData));
     wifiList = GameData_GetWifiList(gameData);
-    effWork = Field_GetUnionEff(field);
-    mmsys = GameData_GetMMSys(gameData);
+    effWork = Field_GetUnionEffect(field);
+    mmsys = GameData_GetMMSystem(gameData);
     if (GFL_STD_MemCmp(zero, unisys->situ.mac78, 6) != 0) {
         focus = TRUE;
     }
@@ -400,7 +400,7 @@ static BOOL UnionOneself_UpdateTimeout(UnionSystem *unisys, UnionBeaconEntry *en
 void UnionOneself_UpdateMarks(UnionSystem *unisys, GameData *gameData, Field *field) {
     RivalDataSave *rival = getHollow_RivalData(GameData_GetSaveControl(gameData));
     WifiList *wifiList = GameData_GetWifiList(gameData);
-    UnionEffect *effWork = Field_GetUnionEff(field);
+    UnionEffect *effWork = Field_GetUnionEffect(field);
     UnionBeaconEntry *entry = unisys->found;
     int i;
 
@@ -443,45 +443,45 @@ static BOOL UnionOneself_ActorIdle(UnionSystem *unisys, UnionActorSlot *slot, Fi
         slot->member == 0 && UnionMessage_GetActivityPlayerCount(entry->beacon.activity) > entry->beacon.memberCount) {
         FieldActor *actor = UnionOneself_FindActor(unisys, slot->entry, slot);
 
-        if (IsAllActorAcmdFinished(actor) == TRUE) {
-            FldAct_SetAcmd(actor, 0x31);
+        if (IsAllActorActionCommandFinished(actor) == TRUE) {
+            FieldActor_SetActionCommand(actor, 0x31);
         }
     } else if (slot->member == 0 && entry->beacon.memberCount > 1) {
         FieldActor *actor = UnionOneself_FindActor(unisys, slot->entry, slot);
 
         if (GetActorMoveCode(actor) == MOVE_CODE_TURN_RANDOM) {
-            ChangeActorMoveCodeSeq(actor, MOVE_CODE_FACE_DOWN);
+            ChangeActorMoveCodeSequence(actor, MOVE_CODE_FACE_DOWN);
         }
     } else if (slot->member == 0 && entry->beacon.memberCount <= 1) {
         FieldActor *actor = UnionOneself_FindActor(unisys, slot->entry, slot);
 
         if (GetActorMoveCode(actor) == MOVE_CODE_FACE_DOWN) {
-            ChangeActorMoveCodeSeq(actor, MOVE_CODE_TURN_RANDOM);
+            ChangeActorMoveCodeSequence(actor, MOVE_CODE_TURN_RANDOM);
         }
     }
     return FALSE;
 }
 
 BOOL UnionActor_StepAppear(UnionSystem *unisys, UnionActorSlot *slot, Field *field, u8 *seq) {
-    GridPos actorPos;
-    GridPos playerPos;
+    GridPosition actorPos;
+    GridPosition playerPos;
     FieldActor *actor = UnionOneself_FindActor(unisys, slot->entry, slot);
 
     switch (*seq) {
     case UNION_ACTOR_APPEAR_SEQUENCE_SHOW:
-        if (IsAllActorAcmdFinished(actor) == TRUE) {
-            FldAct_GetGPos(FieldPlayer_GetActor(Field_GetPlayer(field)), &playerPos);
-            FldAct_GetGPos(actor, &actorPos);
+        if (IsAllActorActionCommandFinished(actor) == TRUE) {
+            FieldActor_GetGPosition(FieldPlayer_GetActor(Field_GetPlayer(field)), &playerPos);
+            FieldActor_GetGPosition(actor, &actorPos);
             if (actorPos.x != playerPos.x || actorPos.z != playerPos.z) {
-                FldAct_SetAcmd(actor, 0x44);
+                FieldActor_SetActionCommand(actor, 0x44);
                 SetActorHidden(actor, FALSE);
                 (*seq)++;
             }
         }
         break;
     case UNION_ACTOR_APPEAR_SEQUENCE_WAIT_SHOW:
-        if (FldAct_CheckAcmdEnd(actor) == TRUE) {
-            FldAct_EndAcmd(actor);
+        if (FieldActor_CheckActionCommandEnd(actor) == TRUE) {
+            FieldActor_EndActionCommand(actor);
             return TRUE;
         }
         break;
@@ -494,14 +494,14 @@ static BOOL UnionOneself_ActorLeave(UnionSystem *unisys, UnionActorSlot *slot, F
 
     switch (*seq) {
     case UNION_ACTOR_LEAVE_SEQUENCE_START:
-        if (IsAllActorAcmdFinished(actor) == TRUE) {
-            FldAct_SetAcmd(actor, 0x43);
+        if (IsAllActorActionCommandFinished(actor) == TRUE) {
+            FieldActor_SetActionCommand(actor, 0x43);
             (*seq)++;
         }
         break;
     case UNION_ACTOR_LEAVE_SEQUENCE_WAIT_START:
-        if (FldAct_CheckAcmdEnd(actor) == TRUE) {
-            FldAct_EndAcmd(actor);
+        if (FieldActor_CheckActionCommandEnd(actor) == TRUE) {
+            FieldActor_EndActionCommand(actor);
             return TRUE;
         }
         break;
@@ -515,37 +515,37 @@ static BOOL UnionOneself_ActorTalk(UnionSystem *unisys, UnionActorSlot *slot, Fi
 
     switch (*seq) {
     case UNION_ACTOR_TALK_SEQUENCE_TURN:
-        if (IsAllActorAcmdFinished(actor) == TRUE) {
-            u16 acmd;
+        if (IsAllActorActionCommandFinished(actor) == TRUE) {
+            u16 actionCommand;
 
-            switch (GetActorFaceDir(FieldPlayer_GetActor(Field_GetPlayer(field)))) {
+            switch (GetActorFaceDirection(FieldPlayer_GetActor(Field_GetPlayer(field)))) {
             case DIR_UP:
-                acmd = ACMD_FACE + DIR_DOWN;
+                actionCommand = ACTION_COMMAND_FACE + DIR_DOWN;
                 break;
             case DIR_DOWN:
-                acmd = ACMD_FACE + DIR_UP;
+                actionCommand = ACTION_COMMAND_FACE + DIR_UP;
                 break;
             case DIR_LEFT:
-                acmd = ACMD_FACE + DIR_RIGHT;
+                actionCommand = ACTION_COMMAND_FACE + DIR_RIGHT;
                 break;
             case DIR_RIGHT:
             default:
-                acmd = ACMD_FACE + DIR_LEFT;
+                actionCommand = ACTION_COMMAND_FACE + DIR_LEFT;
                 break;
             }
-            FldAct_SetAcmd(actor, acmd);
+            FieldActor_SetActionCommand(actor, actionCommand);
             (*seq)++;
         }
         break;
     case UNION_ACTOR_TALK_SEQUENCE_WAIT_TURN:
-        if (FldAct_EndAcmd(actor) == TRUE) {
-            SetActorFlag(actor, ACTOR_FLAG_FACE_DIR_LOCK);
+        if (FieldActor_EndActionCommand(actor) == TRUE) {
+            SetActorFlag(actor, ACTOR_FLAG_FACE_DIRECTION_LOCK);
             (*seq)++;
         }
         break;
     case UNION_ACTOR_TALK_SEQUENCE_WAIT_END:
         if (situ->mycomm.targetActorId != UnionOneself_GetActorId(slot->entry, slot)) {
-            ClearActorFlag(actor, ACTOR_FLAG_FACE_DIR_LOCK);
+            ClearActorFlag(actor, ACTOR_FLAG_FACE_DIRECTION_LOCK);
             return TRUE;
         }
         break;

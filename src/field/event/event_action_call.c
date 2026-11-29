@@ -92,7 +92,7 @@ GameEvent *EventActionCall_Create(GameSystem *gsys, Field *field, u16 actorId, c
 }
 
 GameEvent *CallMoveOneTileFrontEvent(GameSystem *gsys, Field *field) {
-    u32 direction = GetActorFaceDir(FieldPlayer_GetActor(Field_GetPlayer(field)));
+    u32 direction = GetActorFaceDirection(FieldPlayer_GetActor(Field_GetPlayer(field)));
     const u32 *queue;
     switch (direction) {
     case DIR_UP:
@@ -182,7 +182,7 @@ GameEventReturnCode EventActorJump_Callback(GameEvent *event, u32 *state, void *
         }
         break;
     case EVENT_ACTOR_JUMP_STEP_FALL:
-        CopyActorWPos(work->actor, &position);
+        CopyActorWPosition(work->actor, &position);
         landingY = work->start.y + work->displacement.y;
         y = position.y - 8 * FX32_ONE;
         if (y > landingY) {
@@ -193,8 +193,8 @@ GameEventReturnCode EventActorJump_Callback(GameEvent *event, u32 *state, void *
             done = TRUE;
             position.x = work->start.x + work->displacement.x;
             position.z = work->start.z + work->displacement.z;
-            SetActorWPositionAll(work->actor, &position, GetActorFaceDir(work->actor));
-            GFL_SndSEPlay(SEQ_SE_FLD_10);
+            SetActorWPositionAll(work->actor, &position, GetActorFaceDirection(work->actor));
+            GFL_SoundSEPlay(SEQ_SE_FLD_10);
             FieldEffectDust_Start(work->actor, work->effects);
         }
         break;
@@ -209,7 +209,7 @@ GameEvent *EventActorJump_Create(GameSystem *gsys, FieldActor *actor, const VecF
     work->effects = Field_GetFieldEffects(GSYS_GetField(gsys));
     work->start = *start;
     VEC_Subtract(end, start, &work->displacement);
-    GFL_SndSEPlay(SEQ_SE_DANSA);
+    GFL_SoundSEPlay(SEQ_SE_DANSA);
     return event;
 }
 

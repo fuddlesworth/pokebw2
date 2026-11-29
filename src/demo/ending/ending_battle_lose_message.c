@@ -81,20 +81,21 @@ static BOOL BattleLoseMessage_Main(GameProc *proc, u32 *state, void *param, void
         GX_DisableBankForLCDC();
         BattleLoseMessage_InitBGs(msg->heapId);
         msg->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, msg->heapId);
-        msg->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_LOSE_MESSAGE, msg->heapId);
+        msg->msgData =
+            GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_LOSE_MESSAGE, msg->heapId);
         msg->wordSet = GFL_WordSetSystemCreateDefault(msg->heapId);
-        msg->window = BmpWin_CreateDynamic(0, 2, 7, 27, 15, 13, 1);
+        msg->window = BmpWindow_CreateDynamic(0, 2, 7, 27, 15, 13, 1);
         if (msg->returnNonLeague == 0) {
             BattleLoseMessage_PrintMessage(msg, BattleLoseMessage_Text_ScurriedBackHomeProtecting, 6, 0);
         } else {
             BattleLoseMessage_PrintMessage(msg, BattleLoseMessage_Text_ScurriedPokemonCenterProtecting, 6, 0);
         }
         window = msg->window;
-        BmpWin_FlushChar(window);
-        BmpWin_FlushMap(window);
-        GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
+        BmpWindow_FlushChar(window);
+        BmpWindow_FlushMap(window);
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
         GFL_NetSetIconScreen(TRUE, msg->heapId);
-        GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+        GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
         (*state)++;
         break;
     case STATE_START_FADE_IN:
@@ -115,16 +116,16 @@ static BOOL BattleLoseMessage_Main(GameProc *proc, u32 *state, void *param, void
         break;
     case STATE_WAIT_FADE_OUT:
         if (!GFL_FadeIsRunning()) {
-            GFL_BitmapFill(BmpWin_GetBitmap(msg->window), 0);
+            GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), 0);
             (*state)++;
         }
         break;
     case STATE_CLEANUP:
-        BmpWin_ClearFrame(msg->window, WINFRAME_TRANSFER_NOW);
-        BmpWin_Free(msg->window);
+        BmpWindow_ClearFrame(msg->window, WINFRAME_TRANSFER_NOW);
+        BmpWindow_Free(msg->window);
         GFL_WordSetSystemFree(msg->wordSet);
-        GFL_MsgDataFree(msg->msgData);
-        GFL_BGSysReleaseBG(0);
+        GFL_MessageDataFree(msg->msgData);
+        GFL_BGSystemReleaseBG(0);
         GFL_FontFree(msg->font);
         BattleLoseMessage_FreeBGs();
         return TRUE;
@@ -139,12 +140,12 @@ static BOOL BattleLoseMessage_Exit(GameProc *proc, u32 *state, void *param, void
 }
 
 static void BattleLoseMessage_InitBGs(HeapID heapId) {
-    static const BGSysVRAMConfig sVRAMConfig = {
+    static const BGSystemVRAMConfig sVRAMConfig = {
         GX_VRAM_BG_128_B, GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
         GX_VRAM_OBJ_64_E, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
         GX_VRAM_TEX_0_A,  GX_VRAM_TEXPLTT_01_FG,   GX_OBJVRAMMODE_CHAR_1D_64K, GX_OBJVRAMMODE_CHAR_1D_32K,
     };
-    static const BGSysLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+    static const BGSystemLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
     static const BGSetup sBGSetup = {
         0,
         0,
@@ -161,33 +162,33 @@ static void BattleLoseMessage_InitBGs(HeapID heapId) {
         FALSE,
     };
 
-    GFL_BGSysCreate(heapId);
-    GFL_BGSysSetVRAMBanks(&sVRAMConfig);
-    GFL_BGSysSetLCDConfig(&sLCDConfig);
-    GFL_BGSysCreateBG(0, &sBGSetup, BGMODE_TEXT);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 7, 0, 0x1a0, 0x20, heapId);
-    GFL_BGSysResetStdPalette(0, 0);
-    BmpWin_InitAllocator(heapId);
+    GFL_BGSystemCreate(heapId);
+    GFL_BGSystemSetVRAMBanks(&sVRAMConfig);
+    GFL_BGSystemSetLCDConfig(&sLCDConfig);
+    GFL_BGSystemCreateBG(0, &sBGSetup, BGMODE_TEXT);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 7, 0, 0x1a0, 0x20, heapId);
+    GFL_BGSystemResetStdPalette(0, 0);
+    BmpWindow_InitAllocator(heapId);
 }
 
 static void BattleLoseMessage_FreeBGs(void) {
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
 }
 
 static void BattleLoseMessage_PrintMessage(BattleLoseMessage *msg, u32 messageId, s16 x, s16 y) {
-    StrBuf *message = GFL_StrBufCreate(0x400, msg->heapId);
-    StrBuf *formatted = GFL_StrBufCreate(0x400, msg->heapId);
+    StrBuf *message = GFL_StringBufCreate(0x400, msg->heapId);
+    StrBuf *formatted = GFL_StringBufCreate(0x400, msg->heapId);
 
-    GFL_BitmapFill(BmpWin_GetBitmap(msg->window), 0);
-    GFL_BitmapFill(BmpWin_GetBitmap(msg->window), 15);
-    GFL_MsgDataLoadStrbuf(msg->msgData, messageId, message);
+    GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), 15);
+    GFL_MessageDataLoadStringBuffer(msg->msgData, messageId, message);
     copyVarForText(msg->wordSet, 1, msg->playerInfo);
-    GFL_WordSetFormatStrbuf(msg->wordSet, formatted, message);
+    GFL_WordSetFormatStringBuffer(msg->wordSet, formatted, message);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(msg->window), x, y, formatted, msg->font);
-    GFL_StrBufFree(message);
-    GFL_StrBufFree(formatted);
-    BmpWin_FlushChar(msg->window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(msg->window));
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(msg->window), x, y, formatted, msg->font);
+    GFL_StringBufFree(message);
+    GFL_StringBufFree(formatted);
+    BmpWindow_FlushChar(msg->window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(msg->window));
 }

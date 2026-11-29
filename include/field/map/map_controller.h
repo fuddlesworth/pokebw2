@@ -20,7 +20,7 @@ struct FieldmapCtrlVTable {
     void (*create)(Field *field, VecFx32 *pos, u16 dir);
     void (*update)(Field *field, VecFx32 *pos);
     void (*free)(Field *field);
-    VecFx32 *(*getPos)(Field *field);
+    VecFx32 *(*getPosition)(Field *field);
 };
 
 // The three kinds of controller, which fieldmap.c's table of map kinds lists: fieldmap_ctrl_grid.c's, and
@@ -34,6 +34,6 @@ void *Field_GetController(Field *field);
 void Field_SetController(Field *field, void *controller);
 u32 Field_GetControllerTypeID(Field *field);
 // Sets whether the grid map's controller stops updating
-void FieldmapCtrlGrid_SetUpdateDisable(Field *field, BOOL disable);
+void FieldMapControlGrid_SetUpdateDisable(Field *field, BOOL disable);
 
 #endif // POKEBW2_FIELD_MAP_MAP_CONTROLLER_H

@@ -254,7 +254,7 @@ struct LiveBattleMatchFlow {
     WifiBattleMatchPartnerCard *partnerCard;
     WifiBattleMatchTeamList *teamList;
     WifiBattleMatchLinkIcon *linkIcon;
-    MsgData *msgMain;
+    MsgData *messageMain;
     MsgData *messageCard;
     Font *font;
     WordSet *wordSet;
@@ -322,11 +322,11 @@ LiveBattleMatchFlow *LiveBattleMatchFlow_Create(const LiveBattleMatchFlowParam *
     MI_CpuFill8(wk, 0, sizeof(LiveBattleMatchFlow));
     wk->param = *param;
     wk->heapId = heapId;
-    wk->hasVideo = BattleRec_HasVideo();
+    wk->hasVideo = BattleRecord_HasVideo();
     WifiBattleMatchResource_LoadBG(wk->param.seq, WIFIBATTLEMATCH_BG_CHAMPIONSHIP, heapId);
     wk->wordSet = GFL_WordSetSystemCreate(8, 0x40, heapId);
-    wk->msgMain = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_LIVE_BATTLE_MATCH_FLOW, heapId);
-    wk->messageCard = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_BATTLE_MATCH, heapId);
+    wk->messageMain = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_LIVE_BATTLE_MATCH_FLOW, heapId);
+    wk->messageCard = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_BATTLE_MATCH, heapId);
     wk->font = GFL_FontCreate(0x17, 3, 0, 0, heapId);
     wk->task = WifiBattleMatchTask_Create(wk, LiveBattleMatchFlow_StepInit, heapId);
     wk->irc = LiveBattleMatchIrc_Create(wk->param.gameData, heapId);
@@ -335,7 +335,7 @@ LiveBattleMatchFlow *LiveBattleMatchFlow_Create(const LiveBattleMatchFlowParam *
     WifiBattleMatchLinkIcon_SetShown(wk->linkIcon, FALSE);
     wk->entry = TournamentBlock_GetEntry(getTournamentBlockAddress(GameData_GetSaveControl(wk->param.gameData)), 1);
     wk->record = RecordSave_GetLiveMatch(getRecordBlkAddress(GameData_GetSaveControl(wk->param.gameData)));
-    wk->party = PokeParty_Create(heapId);
+    wk->party = PokemonParty_Create(heapId);
     if (wk->param.mode == LIVE_FLOW_MODE_JOIN) {
         GCTX_HIDBlockSoftReset(8);
     }
@@ -353,8 +353,8 @@ void LiveBattleMatchFlow_Delete(LiveBattleMatchFlow *wk) {
     LiveBattleMatchIrc_Delete(wk->irc);
     WifiBattleMatchTask_Free(wk->task);
     GFL_FontFree(wk->font);
-    GFL_MsgDataFree(wk->messageCard);
-    GFL_MsgDataFree(wk->msgMain);
+    GFL_MessageDataFree(wk->messageCard);
+    GFL_MessageDataFree(wk->messageMain);
     GFL_WordSetSystemFree(wk->wordSet);
     GFL_HeapFree(wk);
 }
@@ -529,7 +529,7 @@ static void LiveBattleMatchFlow_StepEntry(WifiBattleMatchTask *task, u32 *seq, v
         }
         pressed = GCTX_HIDGetPressedKeys();
         if (pressed & PAD_BUTTON_B) {
-            GFL_SndSEPlay(SEQ_SE_MESSAGE);
+            GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             *seq = LIVE_ENTRY_CANCEL_DELIVERY;
         }
         break;
@@ -719,8 +719,8 @@ static void LiveBattleMatchFlow_StepTeam(WifiBattleMatchTask *task, u32 *seq, vo
             *seq = LIVE_TEAM_SHOW_NO_POKEMON;
             break;
         }
-        problem = PokeRegulation_CheckParty(regulation, wk->party, &wk->pickFlags);
-        if (PokeRegulation_PartyHasEgg(regulation, wk->party)) {
+        problem = PokemonRegulation_CheckParty(regulation, wk->party, &wk->pickFlags);
+        if (PokemonRegulation_PartyHasEgg(regulation, wk->party)) {
             wk->pickFlags |= 0x20;
             problem = 5;
         }
@@ -788,7 +788,7 @@ static void LiveBattleMatchFlow_StepTeam(WifiBattleMatchTask *task, u32 *seq, vo
         SaveControl *save = GameData_GetSaveControl(wk->param.gameData);
         BattleBoxSave *battleBox = getBattleBox(save);
         TournamentTeam *records = TournamentBlock_GetTeam(getTournamentBlockAddress(save), 1);
-        PokeParty *party = convertBoxedPokeSetToParty(battleBox, HEAPID_LIVEBATTLEMATCH_TEAM);
+        PokeParty *party = convertBoxedPokemonSetToParty(battleBox, HEAPID_LIVEBATTLEMATCH_TEAM);
 
         BattleBoxSave_SetFlags(battleBox, 2);
         TournamentEntry_SetField(wk->entry, TOURNAMENT_FIELD_REGISTRATION_STATE, 2);
@@ -994,7 +994,7 @@ static void LiveBattleMatchFlow_StepMenu(WifiBattleMatchTask *task, u32 *seq, vo
         }
         break;
     case LIVE_MENU_CHECK_VIDEO:
-        if (BattleRec_IsVersionSupported((u8)wk->param.partnerData->battleRecordVersion)) {
+        if (BattleRecord_IsVersionSupported((u8)wk->param.partnerData->battleRecordVersion)) {
             *seq = LIVE_MENU_SHOW_VIDEO_PROMPT;
         } else {
             *seq = LIVE_MENU_SHOW_VIDEO_UNSUPPORTED;
@@ -1046,7 +1046,7 @@ static void LiveBattleMatchFlow_StepLink(WifiBattleMatchTask *task, u32 *seq, vo
     case LIVE_LINK_SHOW_LINK_PROMPT:
         LiveBattleMatchFlow_PrintMessage(wk, 33, FALSE);
         WifiBattleMatchLinkIcon_SetShown(wk->linkIcon, TRUE);
-        GFL_SndSEPlay(SEQ_SE_SYS_102);
+        GFL_SoundSEPlay(SEQ_SE_SYS_102);
         wk->readySent = FALSE;
         wk->readyReceived = FALSE;
         *seq = LIVE_LINK_WAIT_MESSAGE;
@@ -1068,7 +1068,7 @@ static void LiveBattleMatchFlow_StepLink(WifiBattleMatchTask *task, u32 *seq, vo
             break;
         }
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
-            GFL_SndSEPlay(SEQ_SE_MESSAGE);
+            GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             *seq = LIVE_LINK_CANCEL_LINK;
         }
         break;
@@ -1130,7 +1130,8 @@ static void LiveBattleMatchFlow_StepLink(WifiBattleMatchTask *task, u32 *seq, vo
         break;
     case LIVE_LINK_RECEIVE_PLAYER_DATA:
         if (LiveBattleMatchIrc_TakePlayerData(wk->irc, &received)) {
-            MI_CpuCopy8(received, wk->param.partnerData, PokeParty_GetSaveDataSize() + sizeof(WifiBattleMatchPlayer));
+            MI_CpuCopy8(received, wk->param.partnerData,
+                        PokemonParty_GetSaveDataSize() + sizeof(WifiBattleMatchPlayer));
             *seq = LIVE_LINK_CHECK_COMPETITION;
         }
         break;
@@ -1143,7 +1144,7 @@ static void LiveBattleMatchFlow_StepLink(WifiBattleMatchTask *task, u32 *seq, vo
             *seq = LIVE_LINK_SYNC_READY;
         } else {
             WifiBattleMatchLinkIcon_SetShown(wk->linkIcon, FALSE);
-            GFL_SndStop();
+            GFL_SoundStop();
             *seq = LIVE_LINK_RESET_WRONG_COMPETITION;
         }
         break;
@@ -1168,9 +1169,9 @@ static void LiveBattleMatchFlow_StepLink(WifiBattleMatchTask *task, u32 *seq, vo
         break;
     case LIVE_LINK_CHECK_READY:
         WifiBattleMatchLinkIcon_SetShown(wk->linkIcon, FALSE);
-        GFL_SndStop();
+        GFL_SoundStop();
         if (wk->readyReceived != 0 && wk->readySent != 0) {
-            GFL_SndSEPlay(SEQ_SE_SYS_74);
+            GFL_SoundSEPlay(SEQ_SE_SYS_74);
             *seq = LIVE_LINK_SHOW_PARTNER_FOUND;
         } else {
             *seq = LIVE_LINK_RESET_REMATCH;
@@ -1208,7 +1209,7 @@ static void LiveBattleMatchFlow_StepLink(WifiBattleMatchTask *task, u32 *seq, vo
     case LIVE_LINK_WAIT_PARTNER_DELAY:
         if (wk->frames++ > 120) {
             wk->frames = 0;
-            GFL_BGSysSetBGEnabled(0, FALSE);
+            GFL_BGSystemSetBGEnabled(0, FALSE);
             *seq = LIVE_LINK_SHOW_PARTNER_CARD;
         }
         break;
@@ -1228,7 +1229,7 @@ static void LiveBattleMatchFlow_StepLink(WifiBattleMatchTask *task, u32 *seq, vo
         }
         break;
     case LIVE_LINK_SHOW_BATTLE_PROMPT:
-        GFL_BGSysSetBGEnabled(0, TRUE);
+        GFL_BGSystemSetBGEnabled(0, TRUE);
         LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 24, TRUE, LIVE_LINK_WAIT_MESSAGE, LIVE_LINK_SHOW_STARTING);
         break;
     case LIVE_LINK_SHOW_STARTING:
@@ -1244,7 +1245,7 @@ static void LiveBattleMatchFlow_StepLink(WifiBattleMatchTask *task, u32 *seq, vo
         }
         break;
     case LIVE_LINK_SHOW_BATTLE_WAIT:
-        GFL_BGSysSetBGEnabled(0, TRUE);
+        GFL_BGSystemSetBGEnabled(0, TRUE);
         LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 38, 2, LIVE_LINK_WAIT_MESSAGE, LIVE_LINK_WAIT_BATTLE_DELAY);
         break;
     case LIVE_LINK_WAIT_BATTLE_DELAY:
@@ -1309,19 +1310,19 @@ static void LiveBattleMatchFlow_StepRecord(WifiBattleMatchTask *task, u32 *seq, 
         won = 0;
         lost = 0;
         switch (wk->param.matchResult->result) {
-        case BTL_RESULT_VICTORY:
-        case BTL_RESULT_FLEE_FOE:
+        case BATTLE_RESULT_VICTORY:
+        case BATTLE_RESULT_FLEE_FOE:
             won = 1;
             break;
-        case BTL_RESULT_DEFEAT:
-        case BTL_RESULT_FLEE:
+        case BATTLE_RESULT_DEFEAT:
+        case BATTLE_RESULT_FLEE:
             lost = 1;
             break;
-        case BTL_RESULT_DRAW:
+        case BATTLE_RESULT_DRAW:
             break;
         default:
-            GFL_ASSERT_MSG(FALSE, "\x83\x6f\x83\x67\x83\x8b\x8c\x8b\x89\xca\x95\x73\x90\xb3\x92\x6c %d\n",
-                           wk->param.matchResult->result);
+            GFL_ASSERT_MESSAGE(FALSE, "\x83\x6f\x83\x67\x83\x8b\x8c\x8b\x89\xca\x95\x73\x90\xb3\x92\x6c %d\n",
+                               wk->param.matchResult->result);
             break;
         }
         LiveMatchData_AddCount(wk->record, LIVEMATCH_COUNT_WON, won);
@@ -1446,7 +1447,7 @@ static void LiveBattleMatchFlow_StepQuit(WifiBattleMatchTask *task, u32 *seq, vo
         }
         break;
     case LIVE_QUIT_CHECK_VIDEO:
-        if (BattleRec_IsVersionSupported((u8)wk->param.partnerData->battleRecordVersion)) {
+        if (BattleRecord_IsVersionSupported((u8)wk->param.partnerData->battleRecordVersion)) {
             *seq = LIVE_QUIT_SHOW_VIDEO_PROMPT;
         } else {
             *seq = LIVE_QUIT_SHOW_VIDEO_UNSUPPORTED;
@@ -1491,7 +1492,7 @@ static void LiveBattleMatchFlow_MenuStart(LiveBattleMatchFlow *wk, u32 kind) {
     u8 width;
 
     MI_CpuFill8(&param, 0, sizeof(WifiBattleMatchMenuParam));
-    param.msgData = wk->msgMain;
+    param.msgData = wk->messageMain;
     param.font = wk->param.font;
     param.printQueue = wk->param.printQueue;
     switch (kind) {
@@ -1565,7 +1566,7 @@ static s32 LiveBattleMatchFlow_MenuGetSelection(LiveBattleMatchFlow *wk) {
 }
 
 static void LiveBattleMatchFlow_PrintMessage(LiveBattleMatchFlow *wk, u32 msgId, u32 type) {
-    WifiBattleMatchMessageBox_Print(wk->param.messageBox, wk->msgMain, msgId, type);
+    WifiBattleMatchMessageBox_Print(wk->param.messageBox, wk->messageMain, msgId, type);
 }
 
 static BOOL LiveBattleMatchFlow_IsMessageDone(LiveBattleMatchFlow *wk) {
@@ -1689,9 +1690,9 @@ static BOOL LiveBattleMatchFlow_TeamListIsDone(LiveBattleMatchFlow *wk) {
 // Copies the team of the battle box into dest
 static void LiveBattleMatchFlow_LoadTeam(LiveBattleMatchFlow *wk, PokeParty *dest) {
     PokeParty *party =
-        convertBoxedPokeSetToParty(getBattleBox(GameData_GetSaveControl(wk->param.gameData)), wk->heapId);
+        convertBoxedPokemonSetToParty(getBattleBox(GameData_GetSaveControl(wk->param.gameData)), wk->heapId);
 
-    MI_CpuCopy8(party, dest, PokeParty_GetSaveDataSize());
+    MI_CpuCopy8(party, dest, PokemonParty_GetSaveDataSize());
     GFL_HeapFree(party);
 }
 
@@ -1704,8 +1705,8 @@ static void LiveBattleMatchFlow_FillPlayerData(WifiBattleMatchPlayer *data, Live
     MI_CpuCopy8(GetGameDataPlayerInfo(gameData), data, PlayerInfo_GetSize());
     OS_GetMacAddress(data->mac);
     CGearPhrases_Get(CGearPhrases_GetBlock(GameData_GetSaveControl(gameData)), 0, &data->sentence);
-    party = convertBoxedPokeSetToParty(getBattleBox(GameData_GetSaveControl(gameData)), HEAPID_LIVEBATTLEMATCH_TEAM);
-    MI_CpuCopy8(party, data->partyData, PokeParty_GetSaveDataSize());
+    party = convertBoxedPokemonSetToParty(getBattleBox(GameData_GetSaveControl(gameData)), HEAPID_LIVEBATTLEMATCH_TEAM);
+    MI_CpuCopy8(party, data->partyData, PokemonParty_GetSaveDataSize());
     GFL_HeapFree(party);
     data->record1 = LiveMatchData_GetCount(wk->record, LIVEMATCH_COUNT_WON);
     data->record2 = LiveMatchData_GetCount(wk->record, LIVEMATCH_COUNT_LOST);
@@ -1720,25 +1721,25 @@ static void LiveBattleMatchFlow_SetEntryField2(WifiBattleMatchPlayer *data, Live
 // The message for how the last match ended
 static u32 LiveBattleMatchFlow_GetResultMessageId(LiveBattleMatchFlow *wk) {
     switch (wk->param.matchResult->result) {
-    case BTL_RESULT_FLEE_FOE:
+    case BATTLE_RESULT_FLEE_FOE:
         return 56;
-    case BTL_RESULT_VICTORY:
+    case BATTLE_RESULT_VICTORY:
         return 52;
-    case BTL_RESULT_FLEE:
+    case BATTLE_RESULT_FLEE:
         return 55;
-    case BTL_RESULT_DEFEAT:
+    case BATTLE_RESULT_DEFEAT:
         return 53;
     default:
-        GFL_ASSERT_MSG(FALSE, "\x83\x6f\x83\x67\x83\x8b\x8c\x8b\x89\xca\x95\x73\x90\xb3\x92\x6c %d\n",
-                       wk->param.matchResult->result);
-    case BTL_RESULT_DRAW:
+        GFL_ASSERT_MESSAGE(FALSE, "\x83\x6f\x83\x67\x83\x8b\x8c\x8b\x89\xca\x95\x73\x90\xb3\x92\x6c %d\n",
+                           wk->param.matchResult->result);
+    case BATTLE_RESULT_DRAW:
         return 54;
     }
 }
 
 static void LiveBattleMatchFlow_PrintResult(LiveBattleMatchFlow *wk) {
-    StrBuf *format = GFL_MsgDataLoadStrbufNew(wk->msgMain, LiveBattleMatchFlow_GetResultMessageId(wk));
-    StrBuf *text = GFL_StrBufCreate(GFL_StrBufGetCharCount(format) + 0x40, wk->heapId);
+    StrBuf *format = GFL_MessageDataLoadStringBufferNew(wk->messageMain, LiveBattleMatchFlow_GetResultMessageId(wk));
+    StrBuf *text = GFL_StringBufCreate(GFL_StringBufGetCharCount(format) + 0x40, wk->heapId);
     WifiBattleMatchBattleResult *matchResult = wk->param.matchResult;
     PlayerInfo *info = GetGameDataPlayerInfo(wk->param.gameData);
     WifiBattleMatchPlayer *partnerData = wk->param.partnerData;
@@ -1747,8 +1748,8 @@ static void LiveBattleMatchFlow_PrintResult(LiveBattleMatchFlow *wk) {
     copyVarForText(wk->wordSet, 1, &partnerData->info);
     WordSetNumber(wk->wordSet, 2, matchResult->aliveOwn, 1, 0, TRUE);
     WordSetNumber(wk->wordSet, 3, matchResult->aliveOther, 1, 0, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, text, format);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, text, format);
     WifiBattleMatchMessageBox_PrintString(wk->param.messageBox, text, TRUE);
-    GFL_StrBufFree(text);
-    GFL_StrBufFree(format);
+    GFL_StringBufFree(text);
+    GFL_StringBufFree(format);
 }

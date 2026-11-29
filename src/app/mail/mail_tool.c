@@ -34,7 +34,7 @@ MailParam *MailTool_CreatePokemonViewParam(GameData *gameData, PartyPkm *pkm, u3
     param->mode = MAIL_PARAM_MODE_VIEW;
     param->save = GameData_GetSaveControl(gameData);
     param->mail = CreateMailData(heapId);
-    PokeParty_GetParam(pkm, PKM_PARAM_MAIL, param->mail);
+    PokemonParty_GetParam(pkm, PKM_PARAM_MAIL, param->mail);
     return param;
 }
 
@@ -57,7 +57,7 @@ BOOL MailTool_GiveMail(MailParam *param, PartyPkm *pkm) {
     if (!MailTool_IsWritten(param)) {
         return FALSE;
     }
-    PokeParty_SetParam(pkm, PKM_PARAM_MAIL, (u32)param->mail);
+    PokemonParty_SetParam(pkm, PKM_PARAM_MAIL, (u32)param->mail);
     return TRUE;
 }
 

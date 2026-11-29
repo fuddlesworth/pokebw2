@@ -51,19 +51,19 @@ static BOOL GFL_ProcUpdate(GameProc *proc);
 
 static GameProcManager *sGameProcManager;
 
-void GCTX_ProcMgrInit(HeapID heapId) {
+void GCTX_ProcManagerInit(HeapID heapId) {
     sGameProcManager = GFL_ProcManagerCreate(heapId);
 }
 
-u32 GCTX_ProcMgrUpdate(void) {
+u32 GCTX_ProcManagerUpdate(void) {
     return GFL_ProcManagerUpdateCore(sGameProcManager);
 }
 
-void GCTX_ProcMgrQueueProc(s32 overlayId, const GameProcFunctions *functions, void *param) {
+void GCTX_ProcManagerQueueProc(s32 overlayId, const GameProcFunctions *functions, void *param) {
     GFL_ProcManagerQueueProc(sGameProcManager, overlayId, functions, param);
 }
 
-void GCTX_ProcMgrReplaceProc(s32 overlayId, const GameProcFunctions *functions, void *param) {
+void GCTX_ProcManagerReplaceProc(s32 overlayId, const GameProcFunctions *functions, void *param) {
     GFL_ProcManagerReplaceProc(sGameProcManager, overlayId, functions, param);
 }
 
@@ -71,7 +71,7 @@ GameProcManager *CreateGameProcManager(HeapID heapId) {
     return GFL_ProcManagerCreate(heapId);
 }
 
-BOOL GFL_ProcMgrUpdate(GameProcManager *manager) {
+BOOL GFL_ProcManagerUpdate(GameProcManager *manager) {
     return GFL_ProcManagerUpdateCore(manager);
 }
 

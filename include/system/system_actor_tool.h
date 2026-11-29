@@ -8,8 +8,8 @@
 // are ours
 
 // mainCount and subCount are the slots of the main and sub engines' OBJ palettes the work hands out, up to 16 each
-ActorPalSlots *ActorTool_CreatePalSlots(HeapID heapId, u8 mainCount, u8 subCount);
-void ActorTool_DeletePalSlots(ActorPalSlots *slots);
+ActorPalSlots *ActorTool_CreatePaletteSlots(HeapID heapId, u8 mainCount, u8 subCount);
+void ActorTool_DeletePaletteSlots(ActorPalSlots *slots);
 // Load count palettes of an NCLR into free slots, and copy them into the fade's buffer, returning the palette's
 // resource index
 u32 ActorTool_LoadPalettesFade(PaletteFade *fade, ActorPalSlots *slots, ArcTool *arc, u32 fileId, BOOL sub, u32 count,

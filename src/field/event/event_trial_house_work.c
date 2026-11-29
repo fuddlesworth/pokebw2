@@ -35,7 +35,7 @@ struct TrialHouseWork *CreateTrialHouseWork(GameSystem *gsys) {
     work->heapId = HEAPID_TRIAL_HOUSE;
     work->saveBuffer = GFL_HeapAllocate(HEAPID_TRIAL_HOUSE, saveSize, TRUE, "trial_house.c", 0x5f);
     TrialHouse_LoadDeliveryState(gsys, work);
-    work->party = PokeParty_Create(work->heapId);
+    work->party = PokemonParty_Create(work->heapId);
     return work;
 }
 
@@ -76,20 +76,20 @@ void TrialHouse_SetBattleMode(TrialHouseWork *work, u32 mode) {
     u32 battleType;
 
     if (work != NULL) {
-        if (mode <= BSUBWAY_MODE_DOUBLE) {
-            if (mode == BSUBWAY_MODE_SINGLE) {
-                battleType = BSUBWAY_MODE_SINGLE;
+        if (mode <= BATTLE_SUBWAY_MODE_DOUBLE) {
+            if (mode == BATTLE_SUBWAY_MODE_SINGLE) {
+                battleType = BATTLE_SUBWAY_MODE_SINGLE;
                 work->capacity = 3;
             } else {
-                battleType = BSUBWAY_MODE_DOUBLE;
+                battleType = BATTLE_SUBWAY_MODE_DOUBLE;
                 work->capacity = 4;
             }
             work->battleType = battleType;
         } else {
-            work->battleType = BSUBWAY_MODE_SINGLE;
+            work->battleType = BATTLE_SUBWAY_MODE_SINGLE;
             work->capacity = 3;
         }
-        PokeParty_InitCore(work->party, work->capacity);
+        PokemonParty_InitCore(work->party, work->capacity);
     }
 }
 
@@ -138,7 +138,8 @@ void TrialHouse_BuildTrainerFromMode(TrialHouseWork *work, u32 trainerIndex) {
         break;
     }
     value = base + GFL_RandomLC(range);
-    BtlInst_MakeRomTrainerAndTeam(&work->trainer, value, work->capacity, NULL, NULL, NULL, HEAPID_TAIL(work->heapId));
+    BattleInst_MakeRomTrainerAndTeam(&work->trainer, value, work->capacity, NULL, NULL, NULL,
+                                     HEAPID_TAIL(work->heapId));
 }
 
 void TrialHouse_LoadDeliveredTrainer(GameSystem *gsys, TrialHouseWork *work, u32 trainerIndex) {
@@ -159,11 +160,11 @@ void TrialHouse_LoadDeliveredTrainer(GameSystem *gsys, TrialHouseWork *work, u32
 }
 
 u32 TrialHouse_GetTrainerObjCode(TrialHouseWork *work) {
-    return BtlInst_GetTrainerClassObjCode(work->trainer.trainerId);
+    return BattleInst_GetTrainerClassObjCode(work->trainer.trainerId);
 }
 
 GameEvent *TrialHouse_CreateTrainerMessageEvent(GameSystem *gsys, TrialHouseWork *work, u32 index, u32 actorId) {
-    return EventBtlInstTrainerMsg_Create(gsys, &work->trainer, index, (u16)actorId);
+    return EventBattleInstTrainerMessage_Create(gsys, &work->trainer, index, (u16)actorId);
 }
 
 GameEvent *TrialHouse_CreateDeliveryTask(GameSystem *gsys, TrialHouseWork *work, u16 *result) {
@@ -187,7 +188,7 @@ GameEvent *TrialHouse_CreateDeliveryTask(GameSystem *gsys, TrialHouseWork *work,
 #endif
     data->init.dataNum = 1;
     data->init.flag4 = 0;
-    data->init.heapId = HEAPID_TAIL(HEAPID_FIELDMAP);
+    data->init.heapId = HEAPID_TAIL(HEAPID_FIELD_MAP);
     return event;
 }
 
@@ -361,10 +362,10 @@ void TrialHouseCalculationPointScore(GameSystem *gsys, TrialHouseWork *work, u16
     MI_CpuFill8(record->pokemon, 0, sizeof(record->pokemon));
     for (i = 0; i < (s32)work->capacity; i++) {
         pokemon = &record->pokemon[i];
-        pkm = PokeParty_GetPkm(work->party, i);
-        pokemon->species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-        pokemon->form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-        pokemon->sex = PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
+        pkm = PokemonParty_GetPkm(work->party, i);
+        pokemon->species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+        pokemon->form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+        pokemon->sex = PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
     }
     if (work->initState != TRIAL_HOUSE_DELIVERY_NONE) {
         extraSaveControl = GameData_GetSaveControl(GSYS_GetGameData(gsys));

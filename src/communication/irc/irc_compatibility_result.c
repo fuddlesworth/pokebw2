@@ -186,7 +186,7 @@ static void IrcCompatibilityGraphic_VBlank(TCB *tcb, void *data);
 static void IrcCompatibilityGraphic_InitBG(IrcCompatibilityGraphic *graphic, HeapID heapId);
 static void IrcCompatibilityGraphic_FreeBG(IrcCompatibilityGraphic *graphic);
 static void IrcCompatibilityGraphic_VBlankBG(IrcCompatibilityGraphic *graphic);
-static void IrcCompatibilityCellActor_Init(IrcCompatibilityCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+static void IrcCompatibilityCellActor_Init(IrcCompatibilityCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
                                            HeapID heapId);
 static void IrcCompatibilityCellActor_Free(IrcCompatibilityCellActor *cellActor);
 static void IrcCompatibilityCellActor_Update(IrcCompatibilityCellActor *cellActor);
@@ -244,8 +244,8 @@ const GameProcFunctions IRC_COMPATIBILITY_RESULT_PROC_FUNCTIONS = {
     IrcCompatibilityResult_Exit,
 };
 
-static const BGSysLCDConfig sIrcCompatibilityLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_1,
-                                                           GX_BG0_AS_2D };
+static const BGSystemLCDConfig sIrcCompatibilityLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_1,
+                                                              GX_BG0_AS_2D };
 
 // The divisors that cut a score into digits
 static const u32 sIrcCompatibilityDigitDivisors[4] = { 1, 10, 100, 1000 };
@@ -259,7 +259,7 @@ static const IrcCompatibilityFlashStep sIrcCompatibilityFlashSteps[6] = {
     { { 0, 0 }, 0 }, { { 12, 11 }, 2 }, { { 9, 10 }, 2 }, { { 8, 0 }, 1 }, { { 7, 6 }, 2 }, { { 3, 5 }, 2 },
 };
 
-static const BGSysVRAMConfig sIrcCompatibilityVRAMConfig = {
+static const BGSystemVRAMConfig sIrcCompatibilityVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,        GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -293,35 +293,35 @@ static BOOL IrcCompatibilityResult_Init(GameProc *proc, u32 *state, void *param,
     Font *font;
     PrintQueue *queue;
 
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_IRC_COMPAT, 0x20000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(IrcCompatibilityResultWork), HEAPID_IRC_COMPAT);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_IRC_COMPATIBILITY, 0x20000);
+    wk = GFL_ProcInitSubsystem(proc, sizeof(IrcCompatibilityResultWork), HEAPID_IRC_COMPATIBILITY);
     MI_CpuFill8(wk, 0, sizeof(IrcCompatibilityResultWork));
     wk->param = resultParam;
-    IrcCompatibilityGraphic_Create(&wk->graphic, HEAPID_IRC_COMPAT);
-    IrcCompatibilityText_Init(&wk->text, FALSE, HEAPID_IRC_COMPAT);
+    IrcCompatibilityGraphic_Create(&wk->graphic, HEAPID_IRC_COMPATIBILITY);
+    IrcCompatibilityText_Init(&wk->text, FALSE, HEAPID_IRC_COMPATIBILITY);
     if (wk->param->gsys != NULL) {
         GSYS_GetGameCommSystem(wk->param->gsys);
     }
-    IrcCompatibilityWindow_Init(&wk->windowA, 5, 1, 18, 30, 5, 5, HEAPID_IRC_COMPAT);
-    BmpWin_DrawFrame(wk->windowA.window, 0, (u16)wk->graphic.frameChars, 6);
-    IrcCompatibilityWindow_InitWithColor(&wk->windowB, 7, 6, 3, 20, 5, 8, 1, TRUE, HEAPID_IRC_COMPAT);
+    IrcCompatibilityWindow_Init(&wk->windowA, 5, 1, 18, 30, 5, 5, HEAPID_IRC_COMPATIBILITY);
+    BmpWindow_DrawFrame(wk->windowA.window, 0, (u16)wk->graphic.frameChars, 6);
+    IrcCompatibilityWindow_InitWithColor(&wk->windowB, 7, 6, 3, 20, 5, 8, 1, TRUE, HEAPID_IRC_COMPATIBILITY);
     IrcCompatibilityWindow_PrintMessageCentered(&wk->windowB, &wk->text, 1);
-    GFL_BGSysScaleBGReq(7, BG_SCALE_SET_X, 0x1000);
-    GFL_BGSysScaleBGReq(7, BG_SCALE_SET_Y, 0x1000);
-    GFL_BGSysAdjustBGOriginReq(7, BG_CENTER_SET_X, 0x80);
-    GFL_BGSysAdjustBGOriginReq(7, BG_CENTER_SET_Y, 0x28);
+    GFL_BGSystemScaleBGRequest(7, BG_SCALE_SET_X, 0x1000);
+    GFL_BGSystemScaleBGRequest(7, BG_SCALE_SET_Y, 0x1000);
+    GFL_BGSystemAdjustBGOriginRequest(7, BG_CENTER_SET_X, 0x80);
+    GFL_BGSystemAdjustBGOriginRequest(7, BG_CENTER_SET_Y, 0x28);
     IrcCompatibilityDigits_Init(&wk->digits, &wk->graphic, wk->param->result);
     if (wk->param->gsys != NULL) {
         CompatibleIrcSystem_BuildProfile(wk->param->gsys, &own);
         IrcCompatibilityWindow_PrintMessagePlayers(&wk->windowA, &wk->text, 0, &own, wk->param->profile,
-                                                   HEAPID_IRC_COMPAT);
+                                                   HEAPID_IRC_COMPATIBILITY);
     }
     unit = IrcCompatibilityGraphic_GetUnit(&wk->graphic);
     font = IrcCompatibilityText_GetFont(&wk->text);
     queue = IrcCompatibilityText_GetQueue(&wk->text);
-    wk->button = IrcAppBar_Create(2, unit, 0, 13, 13, 2, font, queue, HEAPID_IRC_COMPAT);
+    wk->button = IrcAppBar_Create(2, unit, 0, 13, 13, 2, font, queue, HEAPID_IRC_COMPATIBILITY);
     IrcAppBar_SetVisible(wk->button, FALSE);
-    IrcCompatibilityFlash_Init(&wk->flash, 3, wk->param->result, HEAPID_IRC_COMPAT);
+    IrcCompatibilityFlash_Init(&wk->flash, 3, wk->param->result, HEAPID_IRC_COMPATIBILITY);
     if (wk->param->gsys != NULL) {
         CompatibleIrcSystem_BuildProfile(wk->param->gsys, &profile);
         if (profile.isFourteenth != 0 && wk->param->profile->isFourteenth != 0) {
@@ -345,7 +345,7 @@ static BOOL IrcCompatibilityResult_Exit(GameProc *proc, u32 *state, void *param,
     IrcCompatibilityGraphic_Free(&wk->graphic);
     IrcCompatibilityText_Free(&wk->text);
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_IRC_COMPAT);
+    GFL_HeapDelete(HEAPID_IRC_COMPATIBILITY);
     return TRUE;
 }
 
@@ -400,11 +400,11 @@ static BOOL IrcCompatibilityResult_Main(GameProc *proc, u32 *state, void *param,
 
 static void IrcCompatibilityGraphic_Create(IrcCompatibilityGraphic *graphic, HeapID heapId) {
     MI_CpuFill8(graphic, 0, sizeof(IrcCompatibilityGraphic));
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sIrcCompatibilityVRAMConfig);
-    GFL_BGSysSetDisplayLayout(0);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sIrcCompatibilityVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(0);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
     IrcCompatibilityCellActor_Init(&graphic->cellActor, &sIrcCompatibilityVRAMConfig, heapId);
     IrcCompatibilityGraphic_InitBG(graphic, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(IrcCompatibilityGraphic_VBlank, graphic, 0);
@@ -439,83 +439,84 @@ static void IrcCompatibilityGraphic_InitBG(IrcCompatibilityGraphic *graphic, Hea
     ArcTool *arc;
     int i;
 
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sIrcCompatibilityLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sIrcCompatibilityLCDConfig);
     for (i = 0; i < BG_COUNT; i++) {
-        GFL_BGSysCreateBG(sIrcCompatibilityBGs[i], &sIrcCompatibilityBGSetups[i], sIrcCompatibilityBGModes[i]);
-        GFL_BGSysClearBG(sIrcCompatibilityBGs[i]);
-        GFL_BGSysSetBGEnabled(sIrcCompatibilityBGs[i], TRUE);
+        GFL_BGSystemCreateBG(sIrcCompatibilityBGs[i], &sIrcCompatibilityBGSetups[i], sIrcCompatibilityBGModes[i]);
+        GFL_BGSystemClearBG(sIrcCompatibilityBGs[i]);
+        GFL_BGSystemSetBGEnabled(sIrcCompatibilityBGs[i], TRUE);
     }
-    arc = GFL_ArcSysCreateFileHandle(ARCID_IRC_COMPAT, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_IRC_COMPAT, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 16, PALTYPE_MAIN_BG, 0, 0, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 16, PALTYPE_SUB_BG, 0, 0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 0, 2, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 0, 6, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 48, 4, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 13, 1, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 4, 2, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 4, 6, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 46, 4, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 14, 1, 0, 0, FALSE, heapId);
-    GFL_BGSysFillChar(5, 0, 1, 0);
-    graphic->frameChars = GFL_BGSysLoadArcNCGRDynamic(arc, 49, 5, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 0, 2, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 0, 6, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 48, 4, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 13, 1, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 4, 2, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 4, 6, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 46, 4, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 14, 1, 0, 0, FALSE, heapId);
+    GFL_BGSystemFillChar(5, 0, 1, 0);
+    graphic->frameChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 49, 5, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
 }
 
 static void IrcCompatibilityGraphic_FreeBG(IrcCompatibilityGraphic *graphic) {
     int i;
 
-    GFL_BGSysFreeCharMemory(5, (u16)graphic->frameChars, (u16)(graphic->frameChars >> 16));
-    GFL_BGSysFreeFilledChar(5, 1, 0);
+    GFL_BGSystemFreeCharMemory(5, (u16)graphic->frameChars, (u16)(graphic->frameChars >> 16));
+    GFL_BGSystemFreeFilledChar(5, 1, 0);
     for (i = 0; i < BG_COUNT; i++) {
-        GFL_BGSysReleaseBG(sIrcCompatibilityBGs[i]);
+        GFL_BGSystemReleaseBG(sIrcCompatibilityBGs[i]);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
 }
 
 static void IrcCompatibilityGraphic_VBlankBG(IrcCompatibilityGraphic *graphic) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
-static void IrcCompatibilityCellActor_Init(IrcCompatibilityCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+static void IrcCompatibilityCellActor_Init(IrcCompatibilityCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
                                            HeapID heapId) {
     ArcTool *arc;
-    ClActorSetup setup;
-    ClActorSetup background;
+    CellActorSetup setup;
+    CellActorSetup background;
     int i;
 
     MI_CpuFill8(cellActor, 0, sizeof(IrcCompatibilityCellActor));
-    ClActSys_Create(&gClActSysSetupSplitScreens, vramConfig, heapId);
-    cellActor->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(cellActor->unit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_IRC_COMPAT, heapId);
-    cellActor->palette = ClActSys_LoadPltt(arc, 12, CLACT_VRAM_MAIN, 0, heapId);
-    cellActor->chars = ClActSys_LoadChars(arc, 11, FALSE, CLACT_VRAM_MAIN, heapId);
-    cellActor->cellAnims = ClActSys_LoadCellAnims(arc, 10, 9, heapId);
+    CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, vramConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(128, 0, heapId);
+    CellActorUnit_UseSystemRenderer(cellActor->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_IRC_COMPAT, heapId);
+    cellActor->palette = CellActorSystem_LoadPltt(arc, 12, CELL_ACTOR_VRAM_MAIN, 0, heapId);
+    cellActor->chars = CellActorSystem_LoadChars(arc, 11, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+    cellActor->cellAnims = CellActorSystem_LoadCellAnims(arc, 10, 9, heapId);
     GFL_ArcToolFree(arc);
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     for (i = 0; i < 3; i++) {
-        cellActor->actors[i] = ClActor_Create(cellActor->unit, cellActor->chars, cellActor->palette,
-                                              cellActor->cellAnims, &setup, CLACT_SURFACE_MAIN, heapId);
+        cellActor->actors[i] = CellActor_Create(cellActor->unit, cellActor->chars, cellActor->palette,
+                                                cellActor->cellAnims, &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
     }
-    MI_CpuFill8(&background, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&background, 0, sizeof(CellActorSetup));
     background.x = 128;
     background.y = 96;
-    cellActor->actors[ACTOR_BACKGROUND] = ClActor_Create(cellActor->unit, cellActor->chars, cellActor->palette,
-                                                         cellActor->cellAnims, &background, CLACT_SURFACE_MAIN, heapId);
-    ClActor_SetVisible(cellActor->actors[ACTOR_BACKGROUND], FALSE);
-    ClActor_SetBgPriority(cellActor->actors[ACTOR_BACKGROUND], 0);
-    ClActor_SetPriority(cellActor->actors[ACTOR_BACKGROUND], 0);
-    ClActor_SetAutoAnim(cellActor->actors[ACTOR_BACKGROUND], TRUE);
-    ClActor_SetSequence(cellActor->actors[ACTOR_BACKGROUND], 11);
+    cellActor->actors[ACTOR_BACKGROUND] =
+        CellActor_Create(cellActor->unit, cellActor->chars, cellActor->palette, cellActor->cellAnims, &background,
+                         CELL_ACTOR_SURFACE_MAIN, heapId);
+    CellActor_SetVisible(cellActor->actors[ACTOR_BACKGROUND], FALSE);
+    CellActor_SetBgPriority(cellActor->actors[ACTOR_BACKGROUND], 0);
+    CellActor_SetPriority(cellActor->actors[ACTOR_BACKGROUND], 0);
+    CellActor_SetAutoAnim(cellActor->actors[ACTOR_BACKGROUND], TRUE);
+    CellActor_SetSequence(cellActor->actors[ACTOR_BACKGROUND], 11);
     for (i = 0; i < 3; i++) {
-        ClActor_SetVisible(cellActor->actors[i], FALSE);
-        ClActor_SetBgPriority(cellActor->actors[i], 0);
-        ClActor_SetPriority(cellActor->actors[i], 0);
+        CellActor_SetVisible(cellActor->actors[i], FALSE);
+        CellActor_SetBgPriority(cellActor->actors[i], 0);
+        CellActor_SetPriority(cellActor->actors[i], 0);
     }
 }
 
@@ -524,23 +525,23 @@ static void IrcCompatibilityCellActor_Free(IrcCompatibilityCellActor *cellActor)
 
     for (i = 0; i < CELL_ACTOR_COUNT; i++) {
         if (cellActor->actors[i] != NULL) {
-            ClActor_Delete(cellActor->actors[i]);
+            CellActor_Delete(cellActor->actors[i]);
         }
     }
-    ClActSys_FreePltt(cellActor->palette);
-    ClActSys_FreeChars(cellActor->chars);
-    ClActSys_FreeCellAnims(cellActor->cellAnims);
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorSystem_FreePltt(cellActor->palette);
+    CellActorSystem_FreeChars(cellActor->chars);
+    CellActorSystem_FreeCellAnims(cellActor->cellAnims);
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(IrcCompatibilityCellActor));
 }
 
 static void IrcCompatibilityCellActor_Update(IrcCompatibilityCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void IrcCompatibilityCellActor_VBlank(IrcCompatibilityCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static CellActor *IrcCompatibilityCellActor_GetActor(IrcCompatibilityCellActor *cellActor, int index) {
@@ -558,13 +559,13 @@ static void IrcCompatibilityText_Init(IrcCompatibilityText *text, BOOL keepFont,
         text->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
     }
     text->queue = PrintQueue_CreateDefault(heapId);
-    text->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_COMPAT_RESULT, heapId);
+    text->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_COMPAT_RESULT, heapId);
     text->wordSet = GFL_WordSetSystemCreateDefault(heapId);
 }
 
 static void IrcCompatibilityText_Free(IrcCompatibilityText *text) {
     GFL_WordSetSystemFree(text->wordSet);
-    GFL_MsgDataFree(text->msgData);
+    GFL_MessageDataFree(text->msgData);
     PrintQueue_Free(text->queue);
     GFL_FontFree(text->font);
     MI_CpuFill8(text, 0, sizeof(IrcCompatibilityText));
@@ -594,27 +595,27 @@ static void IrcCompatibilityWindow_Init(IrcCompatibilityWindow *win, u8 bg, u8 x
                                         HeapID heapId) {
     MI_CpuFill8(win, 0, sizeof(IrcCompatibilityWindow));
     win->color = 15;
-    win->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, TRUE);
-    win->stringBuffer = GFL_StrBufCreate(255, heapId);
+    win->window = BmpWindow_CreateDynamic(bg, x, y, width, height, palette, TRUE);
+    win->stringBuffer = GFL_StringBufCreate(255, heapId);
     PrintWindow_Init(&win->printWindow, win->window);
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    BmpWin_TransferNow(win->window);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
+    BmpWindow_TransferNow(win->window);
 }
 
 static void IrcCompatibilityWindow_InitWithColor(IrcCompatibilityWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height,
                                                  u8 palette, u16 color, u8 fromEnd, HeapID heapId) {
     MI_CpuFill8(win, 0, sizeof(IrcCompatibilityWindow));
     win->color = color;
-    win->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, fromEnd);
-    win->stringBuffer = GFL_StrBufCreate(255, heapId);
+    win->window = BmpWindow_CreateDynamic(bg, x, y, width, height, palette, fromEnd);
+    win->stringBuffer = GFL_StringBufCreate(255, heapId);
     PrintWindow_Init(&win->printWindow, win->window);
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    BmpWin_TransferNow(win->window);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
+    BmpWindow_TransferNow(win->window);
 }
 
 static void IrcCompatibilityWindow_Free(IrcCompatibilityWindow *win) {
-    GFL_StrBufFree(win->stringBuffer);
-    BmpWin_Free(win->window);
+    GFL_StringBufFree(win->stringBuffer);
+    BmpWindow_Free(win->window);
     MI_CpuFill8(win, 0, sizeof(IrcCompatibilityWindow));
 }
 
@@ -629,8 +630,8 @@ static void IrcCompatibilityWindow_PrintMessage(IrcCompatibilityWindow *win, Irc
     PrintQueue *queue = IrcCompatibilityText_GetQueue(text);
     Font *font = IrcCompatibilityText_GetFont(text);
 
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, win->stringBuffer);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
+    GFL_MessageDataLoadStringBuffer(msgData, msgId, win->stringBuffer);
     PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->stringBuffer, font);
 }
 
@@ -642,10 +643,10 @@ static void IrcCompatibilityWindow_PrintMessageCentered(IrcCompatibilityWindow *
     u16 x;
     u16 y;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, win->stringBuffer);
-    x = BmpWin_GetSizeX(win->window) * 4;
-    y = BmpWin_GetSizeY(win->window) * 4;
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
+    GFL_MessageDataLoadStringBuffer(msgData, msgId, win->stringBuffer);
+    x = BmpWindow_GetSizeX(win->window) * 4;
+    y = BmpWindow_GetSizeY(win->window) * 4;
     x -= (u16)(GFL_FontGetBlockWidth(win->stringBuffer, font, 0) / 2);
     y -= (u16)(GFL_FontGetBlockHeight(win->stringBuffer, font) / 2);
     PrintWindow_Print(&win->printWindow, queue, x, y, win->stringBuffer, font, PRINT_COLOR(15, 14, 4));
@@ -659,13 +660,13 @@ static void IrcCompatibilityWindow_PrintMessageNumber(IrcCompatibilityWindow *wi
     MsgData *msgData;
     StrBuf *format;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
     wordSet = IrcCompatibilityText_GetWordSet(text);
     msgData = IrcCompatibilityText_GetMessageData(text);
     WordSetNumber(wordSet, index, number, 3, 0, TRUE);
-    format = GFL_MsgDataLoadStrbufNew(msgData, msgId);
-    GFL_WordSetFormatStrbuf(wordSet, win->stringBuffer, format);
-    GFL_StrBufFree(format);
+    format = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+    GFL_WordSetFormatStringBuffer(wordSet, win->stringBuffer, format);
+    GFL_StringBufFree(format);
     queue = IrcCompatibilityText_GetQueue(text);
     font = IrcCompatibilityText_GetFont(text);
     PrintWindow_PrintNoColor(&win->printWindow, queue, 0, 0, win->stringBuffer, font);
@@ -680,14 +681,14 @@ static void IrcCompatibilityWindow_PrintMessagePlayers(IrcCompatibilityWindow *w
     MsgData *msgData;
     StrBuf *format;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
     wordSet = IrcCompatibilityText_GetWordSet(text);
     msgData = IrcCompatibilityText_GetMessageData(text);
     copyVarForText(wordSet, 0, (PlayerInfo *)&other->trainer);
     copyVarForText(wordSet, 1, (PlayerInfo *)&own->trainer);
-    format = GFL_MsgDataLoadStrbufNew(msgData, msgId);
-    GFL_WordSetFormatStrbuf(wordSet, win->stringBuffer, format);
-    GFL_StrBufFree(format);
+    format = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+    GFL_WordSetFormatStringBuffer(wordSet, win->stringBuffer, format);
+    GFL_StringBufFree(format);
     queue = IrcCompatibilityText_GetQueue(text);
     font = IrcCompatibilityText_GetFont(text);
     PrintWindow_PrintNoColor(&win->printWindow, queue, 0, 0, win->stringBuffer, font);
@@ -702,7 +703,7 @@ static void IrcCompatibilityWindow_PrintMessageReward(IrcCompatibilityWindow *wi
     StrBuf *format;
     BOOL plural;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
     wordSet = IrcCompatibilityText_GetWordSet(text);
     msgData = IrcCompatibilityText_GetMessageData(text);
     copyVarForText(wordSet, 0, (PlayerInfo *)&own->trainer);
@@ -712,9 +713,9 @@ static void IrcCompatibilityWindow_PrintMessageReward(IrcCompatibilityWindow *wi
     }
     loadItemText(wordSet, 1, ITEM_SWEET_HEART, plural, FALSE);
     WordSetNumber(wordSet, 2, count, 1, 0, TRUE);
-    format = GFL_MsgDataLoadStrbufNew(msgData, msgId);
-    GFL_WordSetFormatStrbuf(wordSet, win->stringBuffer, format);
-    GFL_StrBufFree(format);
+    format = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+    GFL_WordSetFormatStringBuffer(wordSet, win->stringBuffer, format);
+    GFL_StringBufFree(format);
     queue = IrcCompatibilityText_GetQueue(text);
     font = IrcCompatibilityText_GetFont(text);
     PrintWindow_PrintNoColor(&win->printWindow, queue, 0, 0, win->stringBuffer, font);
@@ -752,7 +753,7 @@ static void IrcCompatibilityResult_ShowStep(IrcCompatibilityResultWork *wk, u16 
         if (!IrcCompatibilityFlash_IsDone(&wk->flash)) {
             break;
         }
-        GFL_SndSEPlay(SEQ_SE_SYS_20);
+        GFL_SoundSEPlay(SEQ_SE_SYS_20);
         IrcCompatibilityDigits_Show(&wk->digits, 0);
         IrcCompatibilityDigits_Show(&wk->digits, 1);
         IrcCompatibilityDigits_Show(&wk->digits, 2);
@@ -790,27 +791,27 @@ static void IrcCompatibilityResult_ShowStep(IrcCompatibilityResultWork *wk, u16 
             wk->counter = 0;
             switch (IrcCompatibility_GetTier(wk->param->result, NULL)) {
             case 5:
-                GFL_SndBGMPlay(SEQ_ME_AISHOU_H, SND_CHANNEL_MASK_ALL);
+                GFL_SoundBGMPlay(SEQ_ME_AISHOU_H, SND_CHANNEL_MASK_ALL);
                 MedalBox_GiveMedal(medalBox, MEDAL_COMPATIBILITY);
                 break;
             case 4:
                 MedalBox_GiveMedal(medalBox, MEDAL_COMPATIBILITY);
-                GFL_SndBGMPlay(SEQ_ME_AISHOU_M, SND_CHANNEL_MASK_ALL);
+                GFL_SoundBGMPlay(SEQ_ME_AISHOU_M, SND_CHANNEL_MASK_ALL);
                 break;
             case 1:
             case 2:
             case 3:
-                GFL_SndBGMPlay(SEQ_ME_AISHOU_L, SND_CHANNEL_MASK_ALL);
+                GFL_SoundBGMPlay(SEQ_ME_AISHOU_L, SND_CHANNEL_MASK_ALL);
                 break;
             case 0:
-                GFL_SndBGMPlay(SEQ_ME_AISHOU_L, SND_CHANNEL_MASK_ALL);
+                GFL_SoundBGMPlay(SEQ_ME_AISHOU_L, SND_CHANNEL_MASK_ALL);
                 break;
             }
             *state = STEP_WAIT_JINGLE;
         }
         break;
     case STEP_WAIT_JINGLE:
-        if (GFL_SndBGMIsPlaying()) {
+        if (GFL_SoundBGMIsPlaying()) {
             break;
         }
         if (wk->counter++ > 30) {
@@ -872,7 +873,7 @@ static void IrcCompatibilityDigits_Init(IrcCompatibilityDigits *digits, IrcCompa
 
     MI_CpuFill8(digits, 0, sizeof(IrcCompatibilityDigits));
     for (i = 0; i < DIGIT_COUNT; i++) {
-        ClActorPos pos;
+        CellActorPosition pos;
 
         digits->actors[i] = IrcCompatibilityGraphic_GetActor(graphic, i);
         if (score < 100) {
@@ -883,8 +884,8 @@ static void IrcCompatibilityDigits_Init(IrcCompatibilityDigits *digits, IrcCompa
             pos.x = 36 * i + 92;
         }
         pos.y = 84;
-        ClActor_SetSurfacePos(digits->actors[i], &pos, 0);
-        ClActor_SetVisible(digits->actors[i], FALSE);
+        CellActor_SetSurfacePosition(digits->actors[i], &pos, 0);
+        CellActor_SetVisible(digits->actors[i], FALSE);
         digits->animFrame[i] = 0;
         digits->animLength[i] = 60;
         digits->animStep[i] = 0xfef / digits->animLength[i];
@@ -903,7 +904,7 @@ static void IrcCompatibilityDigits_Show(IrcCompatibilityDigits *digits, int inde
             return;
         }
         digits->shown[index] = TRUE;
-        ClActor_SetVisible(digits->actors[index], TRUE);
+        CellActor_SetVisible(digits->actors[index], TRUE);
     }
 }
 
@@ -929,11 +930,11 @@ static void IrcCompatibilityDigits_SetValue(IrcCompatibilityDigits *digits, u32 
         }
     }
     for (i = 0; i < DIGIT_COUNT; i++) {
-        ClActor_SetSequence(digits->actors[i], 0);
+        CellActor_SetSequence(digits->actors[i], 0);
     }
     for (i = 0; i < DIGIT_COUNT; i++) {
         digits->digits[i] = value % sIrcCompatibilityDigitDivisors[i + 1] / sIrcCompatibilityDigitDivisors[i];
-        ClActor_SetSequence(digits->actors[2 - i], digits->digits[i] + 1);
+        CellActor_SetSequence(digits->actors[2 - i], digits->digits[i] + 1);
     }
 }
 
@@ -950,9 +951,9 @@ static void IrcCompatibilityFlash_Init(IrcCompatibilityFlash *flash, u16 id, u8 
     if (flash->carry) {
         flash->lastStep++;
     }
-    arc = GFL_ArcSysCreateFileHandle(ARCID_IRC_COMPAT, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 15, 3, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 17, 3, 0, 0, FALSE, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_IRC_COMPAT, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 15, 3, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 17, 3, 0, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
     file = GFL_G2DIOReadNCLR(ARCID_IRC_COMPAT, 16, &palette, heapId);
     src = palette->pRawData;
@@ -990,7 +991,7 @@ static void IrcCompatibilityFlash_Update(IrcCompatibilityFlash *flash) {
             return;
         }
         if (flash->frame == 0) {
-            GFL_SndSEPlay(SEQ_SE_FLD_165 + flash->step);
+            GFL_SoundSEPlay(SEQ_SE_FLD_165 + flash->step);
         }
         for (k = 0; k < sIrcCompatibilityFlashSteps[flash->step].count; k++) {
             u8 color = sIrcCompatibilityFlashSteps[flash->step].colors[k];
@@ -1011,7 +1012,7 @@ static void IrcCompatibilityFlash_Update(IrcCompatibilityFlash *flash) {
         break;
     case 2:
         if (flash->frame == 0) {
-            GFL_SndSEPlay(SEQ_SE_FLD_164 + flash->step);
+            GFL_SoundSEPlay(SEQ_SE_FLD_164 + flash->step);
         }
         for (k = 0; k < sIrcCompatibilityFlashSteps[flash->step - 1].count; k++) {
             u8 color = sIrcCompatibilityFlashSteps[flash->step - 1].colors[k];
@@ -1108,7 +1109,7 @@ static u32 IrcCompatibilityResult_GiveReward(IrcCompatibilityResultWork *wk) {
 
     if (!TrainerLogSave_WasMetToday(log, getIDAsUInt(info)) && wk->param->gsys != NULL) {
         BagSave *bag = GameData_GetBag(GSYS_GetGameData(wk->param->gsys));
-        u32 owned = BagSave_GetItemCountByID(bag, ITEM_SWEET_HEART, HEAPID_IRC_COMPAT);
+        u32 owned = BagSave_GetItemCountByID(bag, ITEM_SWEET_HEART, HEAPID_IRC_COMPATIBILITY);
 
         if (owned == SWEET_HEART_MAX) {
             result = REWARD_NO_ROOM;
@@ -1118,7 +1119,7 @@ static u32 IrcCompatibilityResult_GiveReward(IrcCompatibilityResultWork *wk) {
             if (SWEET_HEART_MAX - owned < count) {
                 count = SWEET_HEART_MAX - owned;
             }
-            if (BagSave_AddItem(bag, ITEM_SWEET_HEART, count, HEAPID_IRC_COMPAT)) {
+            if (BagSave_AddItem(bag, ITEM_SWEET_HEART, count, HEAPID_IRC_COMPATIBILITY)) {
                 result = REWARD_GIVEN;
             } else {
                 result = REWARD_NO_ROOM;

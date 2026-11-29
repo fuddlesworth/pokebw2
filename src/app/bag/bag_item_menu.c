@@ -326,11 +326,11 @@ s32 ItemMenu_GetItemCount(ItemMenuWork *work) {
 }
 
 void ItemMenu_SetItemName(ItemMenuWork *work, u32 index, u32 item) {
-    loadItemNameToStrbuf(work->wordSet, index, item);
+    loadItemNameToStringBuffer(work->wordSet, index, item);
 }
 
 void ItemMenu_SetPocketName(ItemMenuWork *work, u32 index, u32 pocket) {
-    loadBagPocketNameToStrbuf(work->wordSet, index, pocket);
+    loadBagPocketNameToStringBuffer(work->wordSet, index, pocket);
 }
 
 static void ItemMenu_SetItemText(ItemMenuWork *work, u32 index, u32 item, BOOL plural, BOOL withArticle) {
@@ -454,7 +454,7 @@ static BOOL ItemMenu_TouchScrollBar(ItemMenuWork *work) {
         work->scroll = ScrollBar_GetValue(count - ITEM_MENU_LIST_ROWS, y, 26, 142, 0) - 1;
         ItemMenuDisplay_TouchScrollBar(work);
         if (work->scroll != scroll) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return TRUE;
         }
     }
@@ -496,7 +496,7 @@ static BOOL ItemMenu_MoveItemByKeys(ItemMenuWork *work) {
     if (moved) {
         s32 to = ItemMenu_GetCursorIndex(work);
 
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         ItemMenu_MoveItem(work, from, to);
     }
     return moved;
@@ -599,7 +599,7 @@ static void ItemMenu_EndMoveItem(ItemMenuWork *work) {
 static void ItemMenu_StateMoveItem(ItemMenuWork *work) {
     s32 from;
 
-    BlinkPalAnm_Main(work->paletteAnim);
+    BlinkPaletteAnim_Main(work->paletteAnim);
     if (PrintQueue_IsEmpty(work->printQueue) == FALSE) {
         return;
     }
@@ -613,10 +613,10 @@ static void ItemMenu_StateMoveItem(ItemMenuWork *work) {
     if (GFL_HIDIsTouchHeld() == FALSE) {
         work->touchHeld = FALSE;
         if (work->touchMoved == TRUE) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             work->touchMoved = FALSE;
             BagSave_CopyPocket(work->bag, work->items, work->pocket, FALSE);
-            ClActor_SetSequence(work->listCursor, ITEM_MENU_LIST_ANIM_CURSOR);
+            CellActor_SetSequence(work->listCursor, ITEM_MENU_LIST_ANIM_CURSOR);
             ItemMenuDisplay_SetMoveButtons(work, TRUE);
             work->movingItem = FALSE;
             ItemMenu_SetKeyMode(work, FALSE);
@@ -628,9 +628,9 @@ static void ItemMenu_StateMoveItem(ItemMenuWork *work) {
         return;
     }
     if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_SELECT)) {
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         BagSave_CopyPocket(work->bag, work->items, work->pocket, FALSE);
-        ClActor_SetSequence(work->listCursor, ITEM_MENU_LIST_ANIM_CURSOR);
+        CellActor_SetSequence(work->listCursor, ITEM_MENU_LIST_ANIM_CURSOR);
         ItemMenuDisplay_SetMoveButtons(work, TRUE);
         work->movingItem = FALSE;
         ItemMenu_SetKeyMode(work, TRUE);
@@ -638,8 +638,8 @@ static void ItemMenu_StateMoveItem(ItemMenuWork *work) {
         return;
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
-        ClActor_SetSequence(work->listCursor, ITEM_MENU_LIST_ANIM_CURSOR);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
+        CellActor_SetSequence(work->listCursor, ITEM_MENU_LIST_ANIM_CURSOR);
         work->movingItem = FALSE;
         ItemMenu_SetKeyMode(work, TRUE);
         work->drawnScroll = ITEM_MENU_DRAWN_SCROLL_INVALID;
@@ -648,8 +648,8 @@ static void ItemMenu_StateMoveItem(ItemMenuWork *work) {
         return;
     }
     if (ItemMenu_IsMoveDoneTouched() == TRUE) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
-        ClActor_SetSequence(work->listCursor, ITEM_MENU_LIST_ANIM_CURSOR);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
+        CellActor_SetSequence(work->listCursor, ITEM_MENU_LIST_ANIM_CURSOR);
         work->movingItem = FALSE;
         ItemMenu_SetKeyMode(work, FALSE);
         work->drawnScroll = ITEM_MENU_DRAWN_SCROLL_INVALID;
@@ -660,14 +660,14 @@ static void ItemMenu_StateMoveItem(ItemMenuWork *work) {
     if (ItemMenu_MoveItemByTouch(work)) {
         work->touchMoved = TRUE;
         ItemMenuDisplay_UpdateScrollBar(work);
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         work->drawnScroll = ITEM_MENU_DRAWN_SCROLL_INVALID;
         ItemMenu_UpdateList(work);
         return;
     }
     if (ItemMenu_MoveItemByKeys(work)) {
         ItemMenuDisplay_UpdateScrollBar(work);
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         work->drawnScroll = ITEM_MENU_DRAWN_SCROLL_INVALID;
         ItemMenu_UpdateList(work);
     }
@@ -691,22 +691,22 @@ static void ItemMenu_StateUseRepel(ItemMenuWork *work) {
     EncountSave *encount;
 
     if (ItemMenu_IsRepel(work->item)) {
-        encount = SaveControl_GetEncountSave(GameData_GetSaveControl(work->gameData));
-        if (EncountSave_IsRepelDepleted(encount)) {
+        encount = SaveControl_GetEncounterSave(GameData_GetSaveControl(work->gameData));
+        if (EncounterSave_IsRepelDepleted(encount)) {
             u8 steps = GetItemParam(work->item, ITEM_PARAM_HOLD_PARAM, work->heapId);
 
-            EncountSave_SetRepelSteps(encount, steps);
-            EncountSave_SetUsedRepelItemID(encount, work->item);
+            EncounterSave_SetRepelSteps(encount, steps);
+            EncounterSave_SetUsedRepelItemID(encount, work->item);
             ItemMenu_SubItem(work, 1);
-            GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Used, work->stringBuffer);
+            GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_Used, work->stringBuffer);
             copyVarForText(work->wordSet, 0, work->playerInfo);
             ItemMenu_SetItemName(work, 1, work->item);
-            GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+            GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
             ItemMenuDisplay_ShowMessage(work, TRUE);
-            GFL_SndSEPlay(SEQ_SE_SYS_92);
+            GFL_SoundSEPlay(SEQ_SE_SYS_92);
         } else {
-            GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_SinceRepelsEffectsStill, work->stringBuffer);
-            GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+            GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_SinceRepelsEffectsStill, work->stringBuffer);
+            GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
             ItemMenuDisplay_ShowMessage(work, TRUE);
         }
         ItemMenu_SetState(work, ItemMenu_StateWaitMessage);
@@ -717,12 +717,12 @@ static void ItemMenu_StateUseRepel(ItemMenuWork *work) {
 static void ItemMenu_StateWaitMessage(ItemMenuWork *work) {
     if (ItemMenuDisplay_IsMessageDone(work) &&
         ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed())) {
-        GFL_BGSysClearScr(3);
+        GFL_BGSystemClearScript(3);
         work->drawnScroll = ITEM_MENU_DRAWN_SCROLL_INVALID;
         ItemMenu_UpdateList(work);
         work->listDirty = TRUE;
         ItemMenuDisplay_UpdateScrollBar(work);
-        ClActor_SetAutoAnim(work->scrollBar, TRUE);
+        CellActor_SetAutoAnim(work->scrollBar, TRUE);
         ItemMenuDisplay_SetButtonsActive(work, TRUE);
         ItemMenu_ReturnToList(work);
     }
@@ -730,9 +730,9 @@ static void ItemMenu_StateWaitMessage(ItemMenuWork *work) {
 
 static void ItemMenu_StateUseLightStone(ItemMenuWork *work) {
     if (work->item == ITEM_LIGHT_STONE || work->item == ITEM_DARK_STONE) {
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_JunipersWordsEchoedTheres, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_JunipersWordsEchoedTheres, work->stringBuffer);
         copyVarForText(work->wordSet, 0, work->playerInfo);
-        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+        GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
         ItemMenuDisplay_ShowMessage(work, TRUE);
         ItemMenu_SetState(work, ItemMenu_StateWaitMessage);
     }
@@ -745,10 +745,10 @@ static void ItemMenu_StateShowMessage(ItemMenuWork *work) {
 
 // Shows a message about the item
 static void ItemMenu_ShowItemMessage(ItemMenuWork *work, u32 msgId) {
-    GFL_MsgDataLoadStrbuf(work->msgData, msgId, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->msgData, msgId, work->stringBuffer);
     copyVarForText(work->wordSet, 0, work->playerInfo);
-    loadItemNameToStrbuf(work->wordSet, 1, work->item);
-    GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+    loadItemNameToStringBuffer(work->wordSet, 1, work->item);
+    GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
     ItemMenu_SetState(work, ItemMenu_StateShowMessage);
 }
 
@@ -799,7 +799,7 @@ static BOOL ItemMenu_UseTownMap(ItemMenuWork *work) {
 }
 
 static BOOL ItemMenu_UsePalettePad(ItemMenuWork *work) {
-    return ItemMenu_UseInField(work, PLAYER_ACTION_PAL_PAD, BAG_RESULT_PALETTE_PAD, FALSE);
+    return ItemMenu_UseInField(work, PLAYER_ACTION_PALETTE_PAD, BAG_RESULT_PALETTE_PAD, FALSE);
 }
 
 static BOOL ItemMenu_UseVsRecorder(ItemMenuWork *work) {
@@ -872,17 +872,17 @@ static void ItemMenu_StateItemMenu(ItemMenuWork *work) {
         return;
     }
     if (AppTaskMenu_IsFlashFinished(work->taskMenu)) {
-        work->menuAction = work->itemMenuActions[AppTaskMenu_GetCursorPos(work->taskMenu)];
+        work->menuAction = work->itemMenuActions[AppTaskMenu_GetCursorPosition(work->taskMenu)];
         switch (work->menuAction) {
         case ITEM_MENU_ACTION_USE:
             pocket = BagSave_GetExistingItemPocket(work->bag, work->item);
             ItemMenuDisplay_SetBackButtonActive(work, FALSE);
             if (pocket != BAG_POCKET_FREE_SPACE) {
                 if (pocket != BAG_POCKET_KEY_ITEMS) {
-                    GameBeaconSys_SendItemUse(work->item);
+                    GameBeaconSystem_SendItemUse(work->item);
                 }
             } else if (GetItemParam(work->item, ITEM_PARAM_IMPORTANT, work->heapId) == 0) {
-                GameBeaconSys_SendItemUse(work->item);
+                GameBeaconSystem_SendItemUse(work->item);
             }
             if (pocket == BAG_POCKET_TMS_HMS) {
                 ItemMenu_SetState(work, ItemMenu_StateUseTM);
@@ -909,9 +909,9 @@ static void ItemMenu_StateItemMenu(ItemMenuWork *work) {
                 work->result = BAG_RESULT_DISMOUNT_BICYCLE;
                 ItemMenu_SetState(work, NULL);
             } else {
-                GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_CantDismountBikeHere, work->stringBuffer);
+                GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_CantDismountBikeHere, work->stringBuffer);
                 copyVarForText(work->wordSet, 0, work->playerInfo);
-                GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+                GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
                 ItemMenu_SetState(work, ItemMenu_StateShowMessage);
             }
             break;
@@ -928,7 +928,7 @@ static void ItemMenu_StateItemMenu(ItemMenuWork *work) {
                 ItemMenu_ToggleItemRegistration(work, work->cursorRow);
                 ItemMenu_UpdateList(work);
                 ItemMenuDisplay_SetButtonsActive(work, TRUE);
-                ClActor_SetAutoAnim(work->scrollBar, TRUE);
+                CellActor_SetAutoAnim(work->scrollBar, TRUE);
                 ItemMenu_ReturnToList(work);
             }
             break;
@@ -947,7 +947,7 @@ static void ItemMenu_StateItemMenu(ItemMenuWork *work) {
             }
             ItemMenu_SetKeyMode(work, GCTX_HIDIsUsingTouch() ? FALSE : TRUE);
             ItemMenuDisplay_SetButtonsActive(work, TRUE);
-            ClActor_SetAutoAnim(work->scrollBar, TRUE);
+            CellActor_SetAutoAnim(work->scrollBar, TRUE);
             ItemMenu_ReturnToList(work);
             break;
         case ITEM_MENU_ACTION_BACK:
@@ -990,9 +990,9 @@ static void ItemMenu_StateSelectItem(ItemMenuWork *work) {
             ItemMenu_SetState(work, NULL);
             return;
         }
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_CantHeld, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_CantHeld, work->stringBuffer);
         ItemMenu_SetItemName(work, 0, work->item);
-        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+        GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
         ItemMenuDisplay_ShowMessageNow(work);
         ItemMenuDisplay_SetButtonsActive(work, FALSE);
         ItemMenuDisplay_SetBackButtonActive(work, FALSE);
@@ -1006,7 +1006,7 @@ static void ItemMenu_StateSelectItem(ItemMenuWork *work) {
         ItemMenu_OpenItemMenu(work);
         ItemMenuDisplay_SetItemMenuMessage(work, work->item);
         ItemMenuDisplay_ShowMessageNow(work);
-        ClActor_SetAutoAnim(work->scrollBar, FALSE);
+        CellActor_SetAutoAnim(work->scrollBar, FALSE);
         ItemMenu_SetState(work, ItemMenu_StateItemMenu);
     }
 }
@@ -1022,8 +1022,8 @@ static void ItemMenu_StateList(ItemMenuWork *work) {
     if (GFL_HIDIsTouchHeld() == FALSE) {
         work->touchHeld = FALSE;
     }
-    GFL_BMN_Main(work->buttonMan);
-    BlinkPalAnm_Main(work->paletteAnim);
+    GFL_BMN_Main(work->buttonManager);
+    BlinkPaletteAnim_Main(work->paletteAnim);
     if (work->state != ItemMenu_StateList) {
         return;
     }
@@ -1042,7 +1042,7 @@ static void ItemMenu_StateList(ItemMenuWork *work) {
         }
         if (ItemMenu_GetItemCount(work) != 0) {
             if (!(keys & (PAD_BUTTON_B | PAD_BUTTON_START | PAD_BUTTON_X | PAD_BUTTON_Y))) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
                 ItemMenuDisplay_DrawItemInfo(work);
                 ItemMenu_SetKeyMode(work, TRUE);
                 return;
@@ -1120,14 +1120,14 @@ static void ItemMenu_StateList(ItemMenuWork *work) {
         }
         MI_CpuFill8(work->items, 0, sizeof(work->items));
         BagSave_CopyPocket(work->bag, work->items, work->pocket, TRUE);
-        ClActor_SetSequence(work->listCursor, ITEM_MENU_LIST_ANIM_MOVE_CURSOR);
+        CellActor_SetSequence(work->listCursor, ITEM_MENU_LIST_ANIM_MOVE_CURSOR);
         ItemMenuDisplay_SetMoveButtons(work, FALSE);
         work->movingItem = TRUE;
         ItemMenu_StartMoveItem(work);
         return;
     } else if (ItemMenu_MoveCursorByKeys(work)) {
         ItemMenuDisplay_UpdateScrollBar(work);
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         ItemMenu_UpdateList(work);
         return;
     }
@@ -1151,14 +1151,14 @@ static void ItemMenu_StateList(ItemMenuWork *work) {
 // Whether to boot up the TM
 static void ItemMenu_StateTMBootUp(ItemMenuWork *work) {
     if (AppTaskMenu_IsFlashFinished(work->taskMenu)) {
-        if (AppTaskMenu_GetCursorPos(work->taskMenu) == ITEM_MENU_CONFIRM_YES) {
+        if (AppTaskMenu_GetCursorPosition(work->taskMenu) == ITEM_MENU_CONFIRM_YES) {
             ItemMenuDisplay_ClearMessageWindow(work);
             work->result = BAG_RESULT_TEACH_TM;
             ItemMenu_SetState(work, NULL);
         } else {
             ItemMenuDisplay_ClearMessageWindow(work);
-            GFL_BGSysClearScr(3);
-            ClActor_SetAutoAnim(work->scrollBar, TRUE);
+            GFL_BGSystemClearScript(3);
+            CellActor_SetAutoAnim(work->scrollBar, TRUE);
             ItemMenuDisplay_SetButtonsActive(work, TRUE);
             if (GCTX_HIDIsUsingTouch() == TRUE) {
                 ItemMenuDisplay_HideItemInfo(work);
@@ -1181,11 +1181,11 @@ static void ItemMenu_StateTMAskBootUp(ItemMenuWork *work) {
 
 // Asks whether to teach the TM's move
 static void ItemMenu_StateTMShowMove(ItemMenuWork *work) {
-    if (GFL_SndPlayerIsActiveAny() != TRUE &&
+    if (GFL_SoundPlayerIsActiveAny() != TRUE &&
         ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed())) {
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_ContainedTeachPokemon, work->stringBuffer);
-        loadMoveNameToStrbuf(work->wordSet, 0, PML_ItemGetTMMoveID(work->item));
-        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_ContainedTeachPokemon, work->stringBuffer);
+        loadMoveNameToStringBuffer(work->wordSet, 0, PML_ItemGetTMMoveID(work->item));
+        GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
         ItemMenuDisplay_ShowMessage(work, TRUE);
         ItemMenu_SetState(work, ItemMenu_StateTMAskBootUp);
     }
@@ -1193,7 +1193,7 @@ static void ItemMenu_StateTMShowMove(ItemMenuWork *work) {
 
 static void ItemMenu_StateTMBootUpSound(ItemMenuWork *work) {
     if (ItemMenuDisplay_IsMessageDone(work)) {
-        GFL_SndSEPlay(SEQ_SE_PC_LOGIN);
+        GFL_SoundSEPlay(SEQ_SE_PC_LOGIN);
         ItemMenu_SetState(work, ItemMenu_StateTMShowMove);
     }
 }
@@ -1201,9 +1201,9 @@ static void ItemMenu_StateTMBootUpSound(ItemMenuWork *work) {
 // Boots up a TM or HM
 static void ItemMenu_StateUseTM(ItemMenuWork *work) {
     if (PML_ItemGetHMID(work->item) == ITEM_TM_HM_NONE) {
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_BootedUpTm, work->expandBuf);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_BootedUpTm, work->expandBuf);
     } else {
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_BootedUpHm, work->expandBuf);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_BootedUpHm, work->expandBuf);
     }
     ItemMenuDisplay_ShowMessage(work, TRUE);
     ItemMenu_SetState(work, ItemMenu_StateTMBootUpSound);
@@ -1212,12 +1212,12 @@ static void ItemMenu_StateUseTM(ItemMenuWork *work) {
 // Waits for a message to be read, then goes back to the list
 static void ItemMenu_StateReturnToList(ItemMenuWork *work) {
     if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed()) {
-        GFL_BGSysClearScr(3);
+        GFL_BGSystemClearScript(3);
         work->drawnScroll = ITEM_MENU_DRAWN_SCROLL_INVALID;
         ItemMenu_UpdateList(work);
         work->listDirty = TRUE;
         ItemMenuDisplay_UpdateScrollBar(work);
-        ClActor_SetAutoAnim(work->scrollBar, TRUE);
+        CellActor_SetAutoAnim(work->scrollBar, TRUE);
         ItemMenuDisplay_SetButtonsActive(work, TRUE);
         ItemMenu_ReturnToList(work);
     }
@@ -1234,20 +1234,20 @@ static void ItemMenu_StateTossConfirm(ItemMenuWork *work) {
     u32 pos;
 
     if (AppTaskMenu_IsFlashFinished(work->taskMenu)) {
-        pos = AppTaskMenu_GetCursorPos(work->taskMenu);
+        pos = AppTaskMenu_GetCursorPosition(work->taskMenu);
         ItemMenuDisplay_CloseMenu(work);
-        GFL_BGSysClearScr(3);
+        GFL_BGSystemClearScript(3);
         if (pos == ITEM_MENU_CONFIRM_YES) {
-            GFL_SndSEPlay(SEQ_SE_SYS_08);
+            GFL_SoundSEPlay(SEQ_SE_SYS_08);
             ItemMenu_SubItem(work, work->quantity);
-            GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_ThrewAway, work->stringBuffer);
+            GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_ThrewAway, work->stringBuffer);
             ItemMenu_SetItemText(work, 0, work->item, work->quantity > 1, FALSE);
             WordSetNumber(work->wordSet, 1, work->quantity, 3, 0, TRUE);
-            GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+            GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
             ItemMenuDisplay_ShowMessageNow(work);
             ItemMenu_SetState(work, ItemMenu_StateWaitTossMessage);
         } else {
-            ClActor_SetAutoAnim(work->scrollBar, TRUE);
+            CellActor_SetAutoAnim(work->scrollBar, TRUE);
             ItemMenuDisplay_SetButtonsActive(work, TRUE);
             ItemMenu_SetKeyMode(work, GCTX_HIDIsUsingTouch() ? FALSE : TRUE);
             ItemMenu_ReturnToList(work);
@@ -1266,9 +1266,9 @@ static void ItemMenu_StateTossAsk(ItemMenuWork *work) {
 static void ItemMenu_StateToss(ItemMenuWork *work) {
     work->quantity = 1;
     ItemMenu_ShowQuantity(work, ITEM_MENU_QUANTITY_TOSS);
-    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_ThrowAwayHowMany, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_ThrowAwayHowMany, work->stringBuffer);
     ItemMenu_SetItemText(work, 0, work->item, TRUE, FALSE);
-    GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+    GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
     ItemMenuDisplay_ShowMessageNow(work);
     ItemMenu_SetState(work, ItemMenu_StateTossQuantity);
 }
@@ -1289,16 +1289,16 @@ static void ItemMenu_StateTossQuantity(ItemMenuWork *work) {
             }
         }
         if (result == ITEM_MENU_QUANTITY_CONFIRM) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             ItemMenu_HideQuantity(work);
-            GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_OkThrowAway, work->stringBuffer);
+            GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_OkThrowAway, work->stringBuffer);
             ItemMenu_SetItemText(work, 0, work->item, work->quantity > 1, FALSE);
             WordSetNumber(work->wordSet, 1, work->quantity, 3, 0, TRUE);
-            GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+            GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
             ItemMenuDisplay_ShowMessageNow(work);
             ItemMenu_SetState(work, ItemMenu_StateTossAsk);
         } else if (result == ITEM_MENU_QUANTITY_CANCEL) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             ItemMenu_PressButton(work, ITEM_MENU_BUTTON_BACK, ItemMenu_StateTossCancel);
         }
     }
@@ -1309,14 +1309,14 @@ static void ItemMenu_StateSell(ItemMenuWork *work) {
     s32 price;
     u32 important;
 
-    ClActor_SetAutoAnim(work->scrollBar, FALSE);
+    CellActor_SetAutoAnim(work->scrollBar, FALSE);
     price = GetItemParam(work->item, ITEM_PARAM_PRICE, work->heapId);
     important = GetItemParam(work->item, ITEM_PARAM_IMPORTANT, work->heapId);
     if (price == 0 || important != 0) {
         ItemMenuDisplay_SetButtonsActive(work, FALSE);
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_OhNoCantBuy, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_OhNoCantBuy, work->stringBuffer);
         ItemMenu_SetItemName(work, 0, work->item);
-        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+        GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
         ItemMenuDisplay_ShowMessageNow(work);
         ItemMenuDisplay_SetBackButtonActive(work, FALSE);
         ItemMenu_SetState(work, ItemMenu_StateSellWaitMessage);
@@ -1330,9 +1330,9 @@ static void ItemMenu_StateSell(ItemMenuWork *work) {
         return;
     }
     ItemMenu_ShowQuantity(work, ITEM_MENU_QUANTITY_SELL);
-    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_HowManyWillSell, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_HowManyWillSell, work->stringBuffer);
     ItemMenu_SetItemName(work, 0, work->item);
-    GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+    GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
     ItemMenuDisplay_ShowMessageNow(work);
     ItemMenu_SetState(work, ItemMenu_StateSellQuantity);
 }
@@ -1353,11 +1353,11 @@ static void ItemMenu_StateSellQuantity(ItemMenuWork *work) {
             }
         }
         if (result == ITEM_MENU_QUANTITY_CONFIRM) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             ItemMenu_HideQuantity(work);
             ItemMenu_SetState(work, ItemMenu_StateSellAsk);
         } else if (result == ITEM_MENU_QUANTITY_CANCEL) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             ItemMenu_PressButton(work, ITEM_MENU_BUTTON_BACK, ItemMenu_StateSellCancel);
         }
     }
@@ -1369,9 +1369,9 @@ static void ItemMenu_StateSellAsk(ItemMenuWork *work) {
 
     ItemMenuDisplay_OpenYesNoMenu(work);
     price = ItemMenu_GetSellPrice(work->item, work->quantity, work->heapId);
-    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_CanPayWouldOk, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_CanPayWouldOk, work->stringBuffer);
     WordSetNumber(work->wordSet, 0, price, 7, 0, TRUE);
-    GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+    GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
     ItemMenuDisplay_ShowMessageNow(work);
     ItemMenu_SetState(work, ItemMenu_StateSellConfirm);
 }
@@ -1382,19 +1382,19 @@ static void ItemMenu_StateSellConfirm(ItemMenuWork *work) {
     s32 price;
 
     if (ItemMenuDisplay_IsMessageDone(work) && AppTaskMenu_IsFlashFinished(work->taskMenu)) {
-        pos = AppTaskMenu_GetCursorPos(work->taskMenu);
+        pos = AppTaskMenu_GetCursorPosition(work->taskMenu);
         ItemMenuDisplay_CloseMenu(work);
         switch (pos) {
         case ITEM_MENU_CONFIRM_YES:
             price = ItemMenu_GetSellPrice(work->item, work->quantity, work->heapId);
             ItemMenu_SubItem(work, work->quantity);
             addCashToTotal(getTrainerCardDataBlkAddress(work->gameData), price);
-            GFL_SndSEPlay(SEQ_SE_SYS_22);
+            GFL_SoundSEPlay(SEQ_SE_SYS_22);
             ItemMenuDisplay_DrawMoney(work);
-            GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_TurnedOverReceived, work->stringBuffer);
+            GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_TurnedOverReceived, work->stringBuffer);
             ItemMenu_SetItemText(work, 0, work->item, work->quantity > 1, FALSE);
             WordSetNumber(work->wordSet, 1, price, 7, 0, TRUE);
-            GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+            GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
             ItemMenuDisplay_ShowMessageNow(work);
             ItemMenu_SetState(work, ItemMenu_StateSellWaitMessage);
             break;
@@ -1420,13 +1420,13 @@ static void ItemMenu_StateSellWaitMessage(ItemMenuWork *work) {
 
 // Goes back to the list after selling
 static void ItemMenu_StateSellEnd(ItemMenuWork *work) {
-    GFL_BGSysClearScr(3);
+    GFL_BGSystemClearScript(3);
     work->drawnScroll = ITEM_MENU_DRAWN_SCROLL_INVALID;
     ItemMenu_UpdateList(work);
     work->listDirty = TRUE;
     ItemMenuDisplay_UpdateScrollBar(work);
     ItemMenuDisplay_HideMoney(work);
-    ClActor_SetAutoAnim(work->scrollBar, TRUE);
+    CellActor_SetAutoAnim(work->scrollBar, TRUE);
     ItemMenuDisplay_SetButtonsActive(work, TRUE);
     ItemMenu_ReturnToList(work);
 }
@@ -1493,14 +1493,14 @@ static void ItemMenu_ShowQuantity(ItemMenuWork *work, u32 mode) {
     work->quantityMode = mode;
     ItemMenuDisplay_DrawQuantityFrame(work);
     ItemMenuDisplay_DrawQuantity(work, work->quantity);
-    ClActor_SetVisible(work->buttons[ITEM_MENU_BUTTON_QUANTITY_UP], TRUE);
-    ClActor_SetVisible(work->buttons[ITEM_MENU_BUTTON_QUANTITY_DOWN], TRUE);
+    CellActor_SetVisible(work->buttons[ITEM_MENU_BUTTON_QUANTITY_UP], TRUE);
+    CellActor_SetVisible(work->buttons[ITEM_MENU_BUTTON_QUANTITY_DOWN], TRUE);
 }
 
 static void ItemMenu_HideQuantity(ItemMenuWork *work) {
-    GFL_BGSysClearScr(3);
-    ClActor_SetVisible(work->buttons[ITEM_MENU_BUTTON_QUANTITY_UP], FALSE);
-    ClActor_SetVisible(work->buttons[ITEM_MENU_BUTTON_QUANTITY_DOWN], FALSE);
+    GFL_BGSystemClearScript(3);
+    CellActor_SetVisible(work->buttons[ITEM_MENU_BUTTON_QUANTITY_UP], FALSE);
+    CellActor_SetVisible(work->buttons[ITEM_MENU_BUTTON_QUANTITY_DOWN], FALSE);
 }
 
 // Changes the quantity with the keys or the arrows. Returns whether it was changed
@@ -1568,12 +1568,13 @@ static BOOL ItemMenu_UpdateQuantity(ItemMenuWork *work) {
         work->quantity = slot->count;
     }
     if (work->quantity != old) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         if (down == FALSE) {
-            ClActor_SetSequence(work->buttons[ITEM_MENU_BUTTON_QUANTITY_UP], ITEM_MENU_TOUCHBAR_ANIM_QUANTITY_UP_PRESS);
+            CellActor_SetSequence(work->buttons[ITEM_MENU_BUTTON_QUANTITY_UP],
+                                  ITEM_MENU_TOUCHBAR_ANIM_QUANTITY_UP_PRESS);
         } else {
-            ClActor_SetSequence(work->buttons[ITEM_MENU_BUTTON_QUANTITY_DOWN],
-                                ITEM_MENU_TOUCHBAR_ANIM_QUANTITY_DOWN_PRESS);
+            CellActor_SetSequence(work->buttons[ITEM_MENU_BUTTON_QUANTITY_DOWN],
+                                  ITEM_MENU_TOUCHBAR_ANIM_QUANTITY_DOWN_PRESS);
         }
         ItemMenuDisplay_DrawQuantity(work, work->quantity);
     }
@@ -1587,19 +1588,19 @@ static void ItemMenu_StateMoveFreeSpace(ItemMenuWork *work) {
     BOOL plural = ItemMenu_GetSlot(work, ItemMenu_GetCursorIndex(work))->count == 1 ? FALSE : TRUE;
 
     if (inFreeSpace == FALSE) {
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Moved, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_Moved, work->stringBuffer);
         ItemMenu_SetItemText(work, 1, work->item, plural, FALSE);
         ItemMenu_SetPocketName(work, 0, BAG_POCKET_FREE_SPACE);
         BagItemList_Add(&work->itemList, work->item, pocket);
     } else {
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Returned, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_Returned, work->stringBuffer);
         ItemMenu_SetItemText(work, 1, work->item, plural, FALSE);
         ItemMenu_SetPocketName(work, 0, pocket);
         BagItemList_Remove(&work->itemList, ItemMenu_GetCursorIndex(work), TRUE);
     }
-    GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+    GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
     ItemMenuDisplay_ShowMessage(work, FALSE);
-    GFL_SndSEPlay(SEQ_SE_SYS_36);
+    GFL_SoundSEPlay(SEQ_SE_SYS_36);
     ItemMenuDisplay_SetBackButtonActive(work, FALSE);
     ItemMenu_FixCursorAfterRemove(work);
     ItemMenu_SetState(work, ItemMenu_StateFreeSpaceWaitMessage);
@@ -1613,13 +1614,13 @@ static void ItemMenu_StateFreeSpaceWaitMessage(ItemMenuWork *work) {
     } else {
         return;
     }
-    GFL_BGSysClearScr(3);
+    GFL_BGSystemClearScript(3);
     work->drawnScroll = ITEM_MENU_DRAWN_SCROLL_INVALID;
     ItemMenu_UpdateList(work);
     work->listDirty = TRUE;
     ItemMenuDisplay_UpdateScrollBar(work);
     ItemMenuDisplay_ClearMessageWindow(work);
-    ClActor_SetAutoAnim(work->scrollBar, TRUE);
+    CellActor_SetAutoAnim(work->scrollBar, TRUE);
     ItemMenuDisplay_SetButtonsActive(work, TRUE);
     ItemMenuDisplay_SetBackButtonActive(work, TRUE);
     ItemMenu_ReturnToList(work);
@@ -1817,11 +1818,11 @@ static void ItemMenu_SortByCount(ItemMenuWork *work, BOOL mostHeldFirst) {
 }
 
 static void ItemMenu_PressSortButton(ItemMenuWork *work) {
-    GFL_SndSEPlay(SEQ_SE_DECIDE1);
+    GFL_SoundSEPlay(SEQ_SE_DECIDE1);
     if (work->pocket != BAG_POCKET_FREE_SPACE) {
-        ClActor_SetSequence(work->sortButton, ITEM_MENU_SORT_ANIM_PRESS);
+        CellActor_SetSequence(work->sortButton, ITEM_MENU_SORT_ANIM_PRESS);
     } else {
-        ClActor_SetSequence(work->filterButton, ITEM_MENU_FILTER_ANIM_PRESS);
+        CellActor_SetSequence(work->filterButton, ITEM_MENU_FILTER_ANIM_PRESS);
     }
 }
 
@@ -1889,7 +1890,7 @@ static void ItemMenu_SetKeyMode(ItemMenuWork *work, BOOL keys) {
         ItemMenuDisplay_SetListCursorPalette(work, ITEM_MENU_CURSOR_PALETTE_OFF);
     } else {
         ItemMenuDisplay_SetListCursorPalette(work, ITEM_MENU_CURSOR_PALETTE_ON);
-        BlinkPalAnm_InitAnime(work->paletteAnim);
+        BlinkPaletteAnim_InitAnim(work->paletteAnim);
     }
     ItemMenuDisplay_ShowTMIcons(work, keys);
 }
@@ -1921,7 +1922,7 @@ static BOOL ItemMenu_ToggleItemRegistration(ItemMenuWork *work, s32 row) {
     } else {
         GameData_SetKeyItemRegistration(work->gameData, shortcut, TRUE);
     }
-    GFL_SndSEPlay(SEQ_SE_SYS_07);
+    GFL_SoundSEPlay(SEQ_SE_SYS_07);
     work->drawnScroll = ITEM_MENU_DRAWN_SCROLL_INVALID;
     return TRUE;
 }
@@ -1936,22 +1937,22 @@ static void ItemMenu_TogglePocketRegistration(ItemMenuWork *work) {
 
     GameData_SetKeyItemRegistration(work->gameData, shortcut,
                                     GameData_IsShortcutRegistered(work->gameData, shortcut) ^ TRUE);
-    GFL_SndSEPlay(SEQ_SE_SYS_07);
+    GFL_SoundSEPlay(SEQ_SE_SYS_07);
     ItemMenu_UpdatePocketRegistration(work);
 }
 
 // Shows whether the pocket is registered
 static void ItemMenu_UpdatePocketRegistration(ItemMenuWork *work) {
     if (work->movingItem != TRUE) {
-        ClActor_SetSequence(work->buttons[ITEM_MENU_BUTTON_REGISTER],
-                            GameData_IsShortcutRegistered(work->gameData, ItemMenu_GetPocketShortcut(work->pocket)) +
-                                ITEM_MENU_TOUCHBAR_ANIM_REGISTER_OFF);
+        CellActor_SetSequence(work->buttons[ITEM_MENU_BUTTON_REGISTER],
+                              GameData_IsShortcutRegistered(work->gameData, ItemMenu_GetPocketShortcut(work->pocket)) +
+                                  ITEM_MENU_TOUCHBAR_ANIM_REGISTER_OFF);
     }
 }
 
 // What the item menu's first action is: use, ride or read
 static void ItemMenu_SetUseAction(ItemMenuWork *work, ItemData *data, BagItem *slot, u8 *actions) {
-    if (PML_ItemGetParam(data, ITEM_PARAM_FIELD_FUNC)) {
+    if (PML_ItemGetParam(data, ITEM_PARAM_FIELD_FUNCTION)) {
         if (PML_ItemIsMail(slot->item) == TRUE) {
             actions[0] = ITEM_MENU_ACTION_READ_MAIL;
         } else if (slot->item == ITEM_BICYCLE && work->isCycling == TRUE) {
@@ -2164,7 +2165,7 @@ static void ItemMenu_ButtonCallback(u32 button, u32 event, void *data) {
     if (newPocket != -1) {
         pocket = work->pocket;
         work->pocket = newPocket;
-        GFL_SndSEPlay(SEQ_SE_SYS_99);
+        GFL_SoundSEPlay(SEQ_SE_SYS_99);
         ItemMenu_ChangePocket(work, pocket, work->pocket);
         ItemMenu_ResetFreeSpaceFilter(work);
         ItemMenu_SetKeyMode(work, FALSE);
@@ -2184,14 +2185,14 @@ static void ItemMenu_VBlank(TCB *tcb, void *data) {
         work->tmInfoRequest = ITEM_MENU_TM_INFO_NONE;
     }
     PaletteFade_Transfer(work->paletteFade);
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 // Fades the bag in
 static void ItemMenu_StateFadeIn(ItemMenuWork *work) {
     if (PrintQueue_IsEmpty(work->printQueue)) {
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, work->heapId);
-        GFL_SndSEPlay(SEQ_SE_SYS_90);
+        GFL_SoundSEPlay(SEQ_SE_SYS_90);
         ItemMenu_SetState(work, ItemMenu_StateWaitFadeIn);
     }
 }
@@ -2201,7 +2202,7 @@ static void ItemMenu_StateWaitFadeIn(ItemMenuWork *work) {
     BOOL busy = ItemMenuDisplay_SlidePocketTabs(work);
 
     if (finished == TRUE && busy == FALSE) {
-        ClActor_SetAutoAnim(work->scrollBar, TRUE);
+        CellActor_SetAutoAnim(work->scrollBar, TRUE);
         ItemMenu_ReturnToList(work);
     }
 }
@@ -2291,10 +2292,10 @@ static BOOL ItemMenuProc_Init(GameProc *proc, u32 *state, void *param, void *dat
         }
         BagCursor_SetPocketPosition(work->cursor, pocket, row, scroll);
     }
-    work->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BAG_MENU, work->heapId);
-    work->stringBuffer = GFL_StrBufCreate(200, work->heapId);
-    work->expandBuf = GFL_StrBufCreate(200, work->heapId);
-    work->tempBuf = GFL_StrBufCreate(64, work->heapId);
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BAG_MENU, work->heapId);
+    work->stringBuffer = GFL_StringBufCreate(200, work->heapId);
+    work->expandBuf = GFL_StringBufCreate(200, work->heapId);
+    work->tempBuf = GFL_StringBufCreate(64, work->heapId);
     work->wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
     work->printQueue = PrintQueue_Create(0x1000, work->heapId);
     work->keyCursor = KeyCursor_Create(15, TRUE, TRUE, work->heapId);
@@ -2305,13 +2306,13 @@ static BOOL ItemMenuProc_Init(GameProc *proc, u32 *state, void *param, void *dat
     ItemMenuDisplay_CreatePocketTabs(work);
     ItemMenu_RedrawList(work);
     ItemMenuDisplay_CreateListActors(work);
-    work->buttonMan = GFL_BMN_Create(sButtonRects, ItemMenu_ButtonCallback, work, work->heapId);
+    work->buttonManager = GFL_BMN_Create(sButtonRects, ItemMenu_ButtonCallback, work, work->heapId);
     ItemMenu_CreatePaletteAnim(work);
     ItemMenu_CreatePaletteFade(work);
     work->vblankTask = GFL_VBlankTCBAdd(ItemMenu_VBlank, work, 0);
-    work->tcbManager = GFL_TCBExMgrCreate(work->heapId, work->heapId, 1, 0);
+    work->tcbManager = GFL_TCBExManagerCreate(work->heapId, work->heapId, 1, 0);
     ItemMenuDisplay_CreatePocketWindows(work);
-    work->taskMenuRes = AppTaskMenuRes_Create(3, 9, work->font, work->printQueue, work->heapId);
+    work->taskMenuResource = AppTaskMenuResource_Create(3, 9, work->font, work->printQueue, work->heapId);
     GFL_NetSetIconScreen(TRUE, work->heapId);
     ItemMenu_SetKeyMode(work, GCTX_HIDIsUsingTouch() ? FALSE : TRUE);
     ItemMenuDisplay_ShowBGs();
@@ -2338,7 +2339,7 @@ static BOOL ItemMenuProc_Main(GameProc *proc, u32 *state, void *param, void *dat
     }
     ItemMenuDisplay_Update(work);
     ItemMenuDisplay_FlushWindows(work);
-    GFL_TCBExMgrUpdate(work->tcbManager);
+    GFL_TCBExManagerUpdate(work->tcbManager);
     return FALSE;
 }
 
@@ -2356,30 +2357,30 @@ static BOOL ItemMenuProc_Exit(GameProc *proc, u32 *state, void *param, void *dat
     BagItemList_Exit(&work->itemList);
     BagCursor_SetPocket(work->cursor, work->pocket);
     BagCursor_SetPocketPosition(work->cursor, work->pocket, work->cursorRow, work->scroll + 1);
-    AppTaskMenuRes_Free(work->taskMenuRes);
+    AppTaskMenuResource_Free(work->taskMenuResource);
     ItemMenuDisplay_Exit(work);
     ItemMenuDisplay_FreeBGChars(work);
-    GFL_TCBExMgrFree(work->tcbManager);
-    GFL_MsgDataFree(work->msgData);
-    GFL_StrBufFree(work->stringBuffer);
-    GFL_StrBufFree(work->expandBuf);
-    GFL_StrBufFree(work->tempBuf);
+    GFL_TCBExManagerFree(work->tcbManager);
+    GFL_MessageDataFree(work->msgData);
+    GFL_StringBufFree(work->stringBuffer);
+    GFL_StringBufFree(work->expandBuf);
+    GFL_StringBufFree(work->tempBuf);
     GFL_WordSetSystemFree(work->wordSet);
     ItemMenuDisplay_FreePocketWindows(work);
     if (work->msgWindow.window != NULL) {
-        GFL_BGSysFreeCharMemory(3, CHAR_POS(work->cursorImageChars), CHAR_SIZE(work->cursorImageChars));
-        BmpWin_Free(work->msgWindow.window);
+        GFL_BGSystemFreeCharMemory(3, CHAR_POSITION(work->cursorImageChars), CHAR_SIZE(work->cursorImageChars));
+        BmpWindow_Free(work->msgWindow.window);
     }
-    GFL_BGSysFreeFilledChar(3, 1, 0);
+    GFL_BGSystemFreeFilledChar(3, 1, 0);
     GFL_FontFree(work->font);
     KeyCursor_Free(work->keyCursor);
     PrintQueue_Clear(work->printQueue);
     PrintQueue_Free(work->printQueue);
     ItemMenu_FreePaletteFade(work);
     ItemMenu_FreePaletteAnim(work);
-    GFL_BMN_Delete(work->buttonMan);
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    GFL_BMN_Delete(work->buttonManager);
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     bag->result = work->result;
     bag->item = work->item;
     ItemMenu_SaveFreeSpaceFilter(work->cursor, bag->mode, bag->result, work->freeSpaceFilter);
@@ -2402,21 +2403,21 @@ static void ItemMenu_StartMoveItem(ItemMenuWork *work) {
 static void ItemMenu_CreatePaletteAnim(ItemMenuWork *work) {
     ArcTool *arc;
 
-    work->paletteAnim = BlinkPalAnm_Create(16, 16, BLINK_PALANM_OBJ_MAIN, work->heapId);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_ITEMMENU, work->heapId);
-    BlinkPalAnm_SetPalBufferArcTool(work->paletteAnim, arc, 21, 16, 32);
+    work->paletteAnim = BlinkPaletteAnim_Create(16, 16, BLINK_PALANM_OBJ_MAIN, work->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_ITEMMENU, work->heapId);
+    BlinkPaletteAnim_SetPaletteBufferArcTool(work->paletteAnim, arc, 21, 16, 32);
     GFL_ArcToolFree(arc);
 }
 
 static void ItemMenu_FreePaletteAnim(ItemMenuWork *work) {
-    BlinkPalAnm_Free(work->paletteAnim);
+    BlinkPaletteAnim_Free(work->paletteAnim);
 }
 
 // Flashes the cursor on the picked item, then opens the item's menu
 static void ItemMenu_StateFlashCursor(ItemMenuWork *work) {
     switch (work->buttonAnim) {
     case ITEM_MENU_FLASH_OFF_FIRST:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         // fallthrough
     case ITEM_MENU_FLASH_OFF_SECOND:
         ItemMenuDisplay_SetListCursorPalette(work, ITEM_MENU_CURSOR_PALETTE_OFF);
@@ -2439,8 +2440,8 @@ static void ItemMenu_StateFlashCursor(ItemMenuWork *work) {
     case ITEM_MENU_FLASH_RESTORE:
         work->buttonAnim = ITEM_MENU_FLASH_OFF_FIRST;
         ItemMenuDisplay_SetListCursorPalette(work, ITEM_MENU_CURSOR_PALETTE_ON);
-        BlinkPalAnm_InitAnime(work->paletteAnim);
-        BlinkPalAnm_Main(work->paletteAnim);
+        BlinkPaletteAnim_InitAnim(work->paletteAnim);
+        BlinkPaletteAnim_Main(work->paletteAnim);
         ItemMenu_SetState(work, ItemMenu_StateSelectItem);
         break;
     }
@@ -2451,28 +2452,28 @@ static void ItemMenu_PressButton(ItemMenuWork *work, u32 button, ItemMenuState n
     u32 anim;
 
     if (button == ITEM_MENU_BUTTON_BACK) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         anim = ITEM_MENU_TOUCHBAR_ANIM_BACK_PRESS;
     } else if (button == ITEM_MENU_BUTTON_CLOSE) {
-        GFL_SndSEPlay(SEQ_SE_CLOSE1);
+        GFL_SoundSEPlay(SEQ_SE_CLOSE1);
         anim = ITEM_MENU_TOUCHBAR_ANIM_CLOSE_PRESS;
     } else if (button == ITEM_MENU_BUTTON_POCKET_RIGHT) {
-        GFL_SndSEPlay(SEQ_SE_SYS_99);
+        GFL_SoundSEPlay(SEQ_SE_SYS_99);
         anim = ITEM_MENU_TOUCHBAR_ANIM_POCKET_RIGHT_PRESS;
     } else if (button == ITEM_MENU_BUTTON_POCKET_LEFT) {
-        GFL_SndSEPlay(SEQ_SE_SYS_99);
+        GFL_SoundSEPlay(SEQ_SE_SYS_99);
         anim = ITEM_MENU_TOUCHBAR_ANIM_POCKET_LEFT_PRESS;
     }
     work->buttonAnim = button;
-    ClActor_SetAnimTime(work->buttons[work->buttonAnim], 0);
-    ClActor_SetSequence(work->buttons[work->buttonAnim], anim);
-    ClActor_SetAutoAnim(work->buttons[work->buttonAnim], TRUE);
+    CellActor_SetAnimTime(work->buttons[work->buttonAnim], 0);
+    CellActor_SetSequence(work->buttons[work->buttonAnim], anim);
+    CellActor_SetAutoAnim(work->buttons[work->buttonAnim], TRUE);
     work->buttonAnimNext = next;
     ItemMenu_SetState(work, ItemMenu_StateWaitButton);
 }
 
 static void ItemMenu_StateWaitButton(ItemMenuWork *work) {
-    if (ClActor_IsAnimActive(work->buttons[work->buttonAnim]) == FALSE) {
+    if (CellActor_IsAnimActive(work->buttons[work->buttonAnim]) == FALSE) {
         work->buttonAnim = 0;
         ItemMenu_SetState(work, work->buttonAnimNext);
     }
@@ -2488,17 +2489,17 @@ static void ItemMenu_PressPocketArrow(ItemMenuWork *work, s32 oldPocket, BOOL ri
     work->drawnScroll = ITEM_MENU_DRAWN_SCROLL_INVALID;
     ItemMenu_UpdateList(work);
     if (right == TRUE) {
-        GFL_SndSEPlay(SEQ_SE_SYS_99);
+        GFL_SoundSEPlay(SEQ_SE_SYS_99);
         anim = ITEM_MENU_TOUCHBAR_ANIM_POCKET_RIGHT_PRESS;
     } else if (right == FALSE) {
-        GFL_SndSEPlay(SEQ_SE_SYS_99);
+        GFL_SoundSEPlay(SEQ_SE_SYS_99);
         anim = ITEM_MENU_TOUCHBAR_ANIM_POCKET_LEFT_PRESS;
     }
     work->buttonAnim = right;
     work->buttonAnimTimer = 6;
-    ClActor_SetAnimTime(work->buttons[work->buttonAnim], 0);
-    ClActor_SetSequence(work->buttons[work->buttonAnim], anim);
-    ClActor_SetAutoAnim(work->buttons[work->buttonAnim], TRUE);
+    CellActor_SetAnimTime(work->buttons[work->buttonAnim], 0);
+    CellActor_SetSequence(work->buttons[work->buttonAnim], anim);
+    CellActor_SetAutoAnim(work->buttons[work->buttonAnim], TRUE);
     work->buttonAnimNext = next;
     ItemMenu_SetState(work, ItemMenu_StateWaitPocketArrow);
 }
@@ -2531,7 +2532,7 @@ static s32 ItemMenu_GetQuantityButton(void) {
 
 static void ItemMenu_StateTossCancel(ItemMenuWork *work) {
     ItemMenu_HideQuantity(work);
-    ClActor_SetAutoAnim(work->scrollBar, TRUE);
+    CellActor_SetAutoAnim(work->scrollBar, TRUE);
     ItemMenuDisplay_SetButtonsActive(work, TRUE);
     ItemMenu_SetKeyMode(work, GCTX_HIDIsUsingTouch() ? FALSE : TRUE);
     ItemMenu_ReturnToList(work);
@@ -2539,7 +2540,7 @@ static void ItemMenu_StateTossCancel(ItemMenuWork *work) {
 
 static void ItemMenu_StateSellCancel(ItemMenuWork *work) {
     ItemMenu_HideQuantity(work);
-    ClActor_SetAutoAnim(work->scrollBar, TRUE);
+    CellActor_SetAutoAnim(work->scrollBar, TRUE);
     ItemMenuDisplay_SetButtonsActive(work, TRUE);
     ItemMenu_SetKeyMode(work, GCTX_HIDIsUsingTouch() ? FALSE : TRUE);
     ItemMenu_SetState(work, ItemMenu_StateSellEnd);
@@ -2560,10 +2561,10 @@ static void ItemMenu_FreePaletteFade(ItemMenuWork *work) {
 
 // Opens the sort menu once its button is up
 static void ItemMenu_StateOpenSortMenu(ItemMenuWork *work) {
-    if (ClActor_IsAnimActive(work->sortButton) == FALSE) {
-        ClActor_SetSequence(work->sortButton, ITEM_MENU_SORT_ANIM_READY);
-        ClActor_SetAutoAnim(work->scrollBar, FALSE);
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_HowWantSortItems, work->expandBuf);
+    if (CellActor_IsAnimActive(work->sortButton) == FALSE) {
+        CellActor_SetSequence(work->sortButton, ITEM_MENU_SORT_ANIM_READY);
+        CellActor_SetAutoAnim(work->scrollBar, FALSE);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_HowWantSortItems, work->expandBuf);
         ItemMenuDisplay_ShowMessage(work, FALSE);
         ItemMenuDisplay_SetButtonsActive(work, FALSE);
         ItemMenu_OpenSortMenu(work);
@@ -2613,34 +2614,34 @@ static void ItemMenu_StateSortMenu(ItemMenuWork *work) {
 
     if (ItemMenuDisplay_IsMessageDone(work)) {
         if (AppTaskMenu_IsFlashFinished(work->taskMenu)) {
-            work->menuAction = work->sortMenuActions[AppTaskMenu_GetCursorPos(work->taskMenu)];
+            work->menuAction = work->sortMenuActions[AppTaskMenu_GetCursorPosition(work->taskMenu)];
             switch (work->menuAction) {
             case ITEM_MENU_SORT_TYPE:
-                GFL_SndSEPlay(SEQ_SE_SYS_36);
+                GFL_SoundSEPlay(SEQ_SE_SYS_36);
                 ItemMenu_Sort(work, ITEM_MENU_SORT_TYPE);
                 ItemMenu_SetState(work, ItemMenu_StateSortDone);
                 done = TRUE;
                 break;
             case ITEM_MENU_SORT_NUMBER:
-                GFL_SndSEPlay(SEQ_SE_SYS_36);
+                GFL_SoundSEPlay(SEQ_SE_SYS_36);
                 ItemMenu_Sort(work, ITEM_MENU_SORT_NUMBER);
                 ItemMenu_SetState(work, ItemMenu_StateSortDone);
                 done = TRUE;
                 break;
             case ITEM_MENU_SORT_NAME:
-                GFL_SndSEPlay(SEQ_SE_SYS_36);
+                GFL_SoundSEPlay(SEQ_SE_SYS_36);
                 ItemMenu_Sort(work, ITEM_MENU_SORT_NAME);
                 ItemMenu_SetState(work, ItemMenu_StateSortDone);
                 done = TRUE;
                 break;
             case ITEM_MENU_SORT_MOST_HELD:
-                GFL_SndSEPlay(SEQ_SE_SYS_36);
+                GFL_SoundSEPlay(SEQ_SE_SYS_36);
                 ItemMenu_Sort(work, ITEM_MENU_SORT_MOST_HELD);
                 ItemMenu_SetState(work, ItemMenu_StateSortDone);
                 done = TRUE;
                 break;
             case ITEM_MENU_SORT_FEWEST_HELD:
-                GFL_SndSEPlay(SEQ_SE_SYS_36);
+                GFL_SoundSEPlay(SEQ_SE_SYS_36);
                 ItemMenu_Sort(work, ITEM_MENU_SORT_FEWEST_HELD);
                 ItemMenu_SetState(work, ItemMenu_StateSortDone);
                 done = TRUE;
@@ -2654,7 +2655,7 @@ static void ItemMenu_StateSortMenu(ItemMenuWork *work) {
                 ItemMenu_SetKeyMode(work, GCTX_HIDIsUsingTouch() ? FALSE : TRUE);
                 ItemMenuDisplay_SetButtonsActive(work, TRUE);
                 done = TRUE;
-                ClActor_SetAutoAnim(work->scrollBar, TRUE);
+                CellActor_SetAutoAnim(work->scrollBar, TRUE);
                 ItemMenu_ReturnToList(work);
                 break;
             }
@@ -2671,22 +2672,22 @@ static void ItemMenu_StateSortMenu(ItemMenuWork *work) {
 static void ItemMenu_StateSortDone(ItemMenuWork *work) {
     switch (work->sortType) {
     case ITEM_MENU_SORT_TYPE:
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_SortedItemsByType, work->expandBuf);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_SortedItemsByType, work->expandBuf);
         break;
     case ITEM_MENU_SORT_NUMBER:
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_SortedItemsByNumber, work->expandBuf);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_SortedItemsByNumber, work->expandBuf);
         break;
     case ITEM_MENU_SORT_NAME:
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_SortedItemsByName, work->expandBuf);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_SortedItemsByName, work->expandBuf);
         break;
     case ITEM_MENU_SORT_MOST_HELD:
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_SortedItemsFromMost, work->expandBuf);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_SortedItemsFromMost, work->expandBuf);
         break;
     case ITEM_MENU_SORT_FEWEST_HELD:
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_SortedItemsFromFewest, work->expandBuf);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_SortedItemsFromFewest, work->expandBuf);
         break;
     default:
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_HowWantSortItems, work->expandBuf);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_HowWantSortItems, work->expandBuf);
         break;
     }
     ItemMenuDisplay_ShowMessage(work, FALSE);
@@ -2697,42 +2698,42 @@ static void ItemMenu_StateSortDone(ItemMenuWork *work) {
 static void ItemMenu_StateFilterDone(ItemMenuWork *work) {
     switch (work->freeSpaceFilter) {
     case BAG_ITEM_FILTER_ALL:
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_NumberItemTypesFound_2, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_NumberItemTypesFound_2, work->stringBuffer);
         WordSetNumber(work->wordSet, 1, ItemMenu_GetItemCount(work), 3, 0, TRUE);
-        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+        GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
         break;
     case BAG_ITEM_FILTER_ITEMS:
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_NumberItemTypesFound, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_NumberItemTypesFound, work->stringBuffer);
         WordSetNumber(work->wordSet, 1, ItemMenu_GetItemCount(work), 3, 0, TRUE);
         ItemMenu_SetPocketName(work, 0, BAG_POCKET_ITEMS);
-        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+        GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
         break;
     case BAG_ITEM_FILTER_MEDICINE:
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_NumberItemTypesFound, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_NumberItemTypesFound, work->stringBuffer);
         WordSetNumber(work->wordSet, 1, ItemMenu_GetItemCount(work), 3, 0, TRUE);
         ItemMenu_SetPocketName(work, 0, BAG_POCKET_MEDICINE);
-        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+        GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
         break;
     case BAG_ITEM_FILTER_TMS_HMS:
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_NumberItemTypesFound, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_NumberItemTypesFound, work->stringBuffer);
         WordSetNumber(work->wordSet, 1, ItemMenu_GetItemCount(work), 3, 0, TRUE);
         ItemMenu_SetPocketName(work, 0, BAG_POCKET_TMS_HMS);
-        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+        GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
         break;
     case BAG_ITEM_FILTER_BERRIES:
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_NumberItemTypesFound, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_NumberItemTypesFound, work->stringBuffer);
         WordSetNumber(work->wordSet, 1, ItemMenu_GetItemCount(work), 3, 0, TRUE);
         ItemMenu_SetPocketName(work, 0, BAG_POCKET_BERRIES);
-        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+        GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
         break;
     case BAG_ITEM_FILTER_KEY_ITEMS:
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_NumberItemTypesFound, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_NumberItemTypesFound, work->stringBuffer);
         WordSetNumber(work->wordSet, 1, ItemMenu_GetItemCount(work), 3, 0, TRUE);
         ItemMenu_SetPocketName(work, 0, BAG_POCKET_KEY_ITEMS);
-        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
+        GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
         break;
     default:
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_HowWantSortItems, work->expandBuf);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_HowWantSortItems, work->expandBuf);
         break;
     }
     ItemMenuDisplay_ShowMessage(work, FALSE);
@@ -2741,10 +2742,10 @@ static void ItemMenu_StateFilterDone(ItemMenuWork *work) {
 
 // Opens the Free Space's filter menu once its button is up
 static void ItemMenu_StateOpenFilterMenu(ItemMenuWork *work) {
-    if (ClActor_IsAnimActive(work->filterButton) == FALSE) {
-        ClActor_SetSequence(work->filterButton, ITEM_MENU_FILTER_ANIM_DISABLED);
-        ClActor_SetAutoAnim(work->scrollBar, FALSE);
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_SelectTypeItemWant, work->expandBuf);
+    if (CellActor_IsAnimActive(work->filterButton) == FALSE) {
+        CellActor_SetSequence(work->filterButton, ITEM_MENU_FILTER_ANIM_DISABLED);
+        CellActor_SetAutoAnim(work->scrollBar, FALSE);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_SelectTypeItemWant, work->expandBuf);
         ItemMenuDisplay_ShowMessage(work, FALSE);
         ItemMenuDisplay_SetButtonsActive(work, FALSE);
         ItemMenu_OpenFilterMenu(work);
@@ -2767,8 +2768,8 @@ static void ItemMenu_OpenFilterMenu(ItemMenuWork *work) {
         }
     }
     window = work->menuTitleWindow.window;
-    BmpWin_ClearScreen(window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
+    BmpWindow_ClearScreen(window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
     ItemMenuDisplay_OpenFilterMenu(work, count);
 }
 
@@ -2836,40 +2837,40 @@ static void ItemMenu_StateFilterMenu(ItemMenuWork *work) {
 
     if (ItemMenuDisplay_IsMessageDone(work)) {
         if (AppTaskMenu_IsFlashFinished(work->taskMenu)) {
-            work->menuAction = work->freeSpaceMenuActions[AppTaskMenu_GetCursorPos(work->taskMenu)];
+            work->menuAction = work->freeSpaceMenuActions[AppTaskMenu_GetCursorPosition(work->taskMenu)];
             switch (work->menuAction) {
             case ITEM_MENU_FILTER_ACTION_ALL:
-                GFL_SndSEPlay(SEQ_SE_SYS_36);
+                GFL_SoundSEPlay(SEQ_SE_SYS_36);
                 ItemMenu_ChangeFreeSpaceFilter(work, BAG_ITEM_FILTER_ALL);
                 ItemMenu_SetState(work, ItemMenu_StateFilterDone);
                 done = TRUE;
                 break;
             case BAG_POCKET_ITEMS:
-                GFL_SndSEPlay(SEQ_SE_SYS_36);
+                GFL_SoundSEPlay(SEQ_SE_SYS_36);
                 ItemMenu_ChangeFreeSpaceFilter(work, BAG_ITEM_FILTER_ITEMS);
                 ItemMenu_SetState(work, ItemMenu_StateFilterDone);
                 done = TRUE;
                 break;
             case BAG_POCKET_MEDICINE:
-                GFL_SndSEPlay(SEQ_SE_SYS_36);
+                GFL_SoundSEPlay(SEQ_SE_SYS_36);
                 ItemMenu_ChangeFreeSpaceFilter(work, BAG_ITEM_FILTER_MEDICINE);
                 ItemMenu_SetState(work, ItemMenu_StateFilterDone);
                 done = TRUE;
                 break;
             case BAG_POCKET_TMS_HMS:
-                GFL_SndSEPlay(SEQ_SE_SYS_36);
+                GFL_SoundSEPlay(SEQ_SE_SYS_36);
                 ItemMenu_ChangeFreeSpaceFilter(work, BAG_ITEM_FILTER_TMS_HMS);
                 ItemMenu_SetState(work, ItemMenu_StateFilterDone);
                 done = TRUE;
                 break;
             case BAG_POCKET_BERRIES:
-                GFL_SndSEPlay(SEQ_SE_SYS_36);
+                GFL_SoundSEPlay(SEQ_SE_SYS_36);
                 ItemMenu_ChangeFreeSpaceFilter(work, BAG_ITEM_FILTER_BERRIES);
                 ItemMenu_SetState(work, ItemMenu_StateFilterDone);
                 done = TRUE;
                 break;
             case BAG_POCKET_KEY_ITEMS:
-                GFL_SndSEPlay(SEQ_SE_SYS_36);
+                GFL_SoundSEPlay(SEQ_SE_SYS_36);
                 ItemMenu_ChangeFreeSpaceFilter(work, BAG_ITEM_FILTER_KEY_ITEMS);
                 ItemMenu_SetState(work, ItemMenu_StateFilterDone);
                 done = TRUE;
@@ -2883,7 +2884,7 @@ static void ItemMenu_StateFilterMenu(ItemMenuWork *work) {
                 ItemMenu_SetKeyMode(work, GCTX_HIDIsUsingTouch() ? FALSE : TRUE);
                 ItemMenuDisplay_SetButtonsActive(work, TRUE);
                 done = TRUE;
-                ClActor_SetAutoAnim(work->scrollBar, TRUE);
+                CellActor_SetAutoAnim(work->scrollBar, TRUE);
                 ItemMenu_ReturnToList(work);
                 break;
             }
@@ -2909,7 +2910,7 @@ static void ItemMenu_StateSortWaitMessage(ItemMenuWork *work) {
     ItemMenuDisplay_UpdateScrollBar(work);
     ItemMenu_UpdateList(work);
     ItemMenuDisplay_ClearMessageWindow(work);
-    ClActor_SetAutoAnim(work->scrollBar, TRUE);
+    CellActor_SetAutoAnim(work->scrollBar, TRUE);
     ItemMenuDisplay_SetButtonsActive(work, TRUE);
     ItemMenu_ReturnToList(work);
 }

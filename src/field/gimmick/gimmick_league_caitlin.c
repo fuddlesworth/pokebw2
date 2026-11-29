@@ -125,7 +125,7 @@ void GimmickCaitlin_End(Field *field) {
     FieldSound *fieldSound = GameData_GetFieldSoundSystem(GSYS_GetGameData(Field_GetGameSystem(field)));
     CaitlinRoomWork *work = Field_GetGimmickWorkBlock(field, GIMMICK_WORK_ID);
 
-    FieldSnd_StopAmbience(fieldSound, AMBIENCE_SE);
+    FieldSound_StopAmbience(fieldSound, AMBIENCE_SE);
     GimmickCaitlin_Free(work);
     Field_DeleteGimmickWorkBlock(field, GIMMICK_WORK_ID);
 }
@@ -218,30 +218,30 @@ static void GimmickCaitlin_InitModel(FieldExpObjSystem *expObj, u16 model, int a
     FieldExpObj_SetActorCulling(expObj, 0, model, 1);
     FieldExpObj_SetActorHidden(expObj, 0, model, TRUE);
     for (i = 0; i < animCount; i++) {
-        anm = FieldExpObj_GetAnmInfo(expObj, 0, model, i);
-        FieldExpObjAnm_SetLooped(anm, FALSE);
-        FieldExpObjAnm_SetPaused(anm, TRUE);
-        FieldExpObj_SetAnm(expObj, 0, model, i, FALSE);
+        anm = FieldExpObj_GetAnimInfo(expObj, 0, model, i);
+        FieldExpObjAnim_SetLooped(anm, FALSE);
+        FieldExpObjAnim_SetPaused(anm, TRUE);
+        FieldExpObj_SetAnim(expObj, 0, model, i, FALSE);
     }
 }
 
 // Plays the animation from its first frame
 static void GimmickCaitlin_PlayAnimation(FieldExpObjSystem *expObj, u16 model, u16 anm, BOOL looped) {
-    FieldExpObjAnm *anmInfo = FieldExpObj_GetAnmInfo(expObj, 0, model, anm);
+    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
-    FieldExpObjAnm_SetPaused(anmInfo, FALSE);
-    FieldExpObjAnm_SetLooped(anmInfo, looped);
-    FieldExpObj_SetAnm(expObj, 0, model, anm, TRUE);
-    FieldExpObj_SetAnmFrame(expObj, 0, model, anm, 0);
+    FieldExpObjAnim_SetPaused(animInfo, FALSE);
+    FieldExpObjAnim_SetLooped(animInfo, looped);
+    FieldExpObj_SetAnim(expObj, 0, model, anm, TRUE);
+    FieldExpObj_SetAnimFrame(expObj, 0, model, anm, 0);
 }
 
 // Stops the animation at its first frame
 static void GimmickCaitlin_StopAnimation(FieldExpObjSystem *expObj, u16 model, u16 anm) {
-    FieldExpObjAnm *anmInfo = FieldExpObj_GetAnmInfo(expObj, 0, model, anm);
+    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
-    FieldExpObjAnm_SetPaused(anmInfo, TRUE);
-    FieldExpObj_SetAnm(expObj, 0, model, anm, FALSE);
-    FieldExpObj_SetAnmFrame(expObj, 0, model, anm, 0);
+    FieldExpObjAnim_SetPaused(animInfo, TRUE);
+    FieldExpObj_SetAnim(expObj, 0, model, anm, FALSE);
+    FieldExpObj_SetAnimFrame(expObj, 0, model, anm, 0);
 }
 
 // Shows model 0 and plays its animations, the last once
@@ -283,7 +283,7 @@ static void GimmickCaitlin_ShowModel1(CaitlinRoomWork *work) {
 }
 
 static BOOL GimmickCaitlin_IsModel1Done(CaitlinRoomWork *work) {
-    return FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_1, 4));
+    return FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_1, 4));
 }
 
 // Shows model 2 and plays its animation
@@ -364,7 +364,7 @@ static void GimmickCaitlin_StartActorDrop(CaitlinRoomWork *work, FieldActor *act
     FieldTask *task;
     ActorDropTaskWork *drop;
 
-    FieldPlayer_GetWPos(Field_GetPlayer(work->field), &playerPos);
+    FieldPlayer_GetWPosition(Field_GetPlayer(work->field), &playerPos);
     manager = Field_GetTaskManager(work->field);
     task = FieldTask_Create(heapId, sizeof(ActorDropTaskWork), GimmickCaitlin_ActorDropTask);
     drop = FieldTask_GetData(task);
@@ -379,7 +379,7 @@ static BOOL GimmickCaitlin_ActorDropTask(void *data) {
     ActorDropTaskWork *drop = data;
     VecFx32 pos;
 
-    CopyActorWPos(drop->actor, &pos);
+    CopyActorWPosition(drop->actor, &pos);
     pos.y -= drop->speed;
     SetActorWPositionValue(drop->actor, &pos);
     if (pos.y <= drop->targetY) {

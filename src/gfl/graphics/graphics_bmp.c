@@ -86,13 +86,13 @@ u16 GFL_BitmapGetHeight(GFLBitmap *bitmap) {
     return bitmap->height;
 }
 
-u32 GFL_BitmapCalcPixelDataSize(const GFLBitmap *bitmap) {
+u32 GFL_BitmapCalculationPixelDataSize(const GFLBitmap *bitmap) {
     return bitmap->width / 8 * bitmap->height / 8 * bitmap->tileSize;
 }
 
 void GFL_BitmapCopy(const GFLBitmap *src, GFLBitmap *dest) {
-    u32 size = GFL_BitmapCalcPixelDataSize(src);
-    u32 destSize = GFL_BitmapCalcPixelDataSize(dest);
+    u32 size = GFL_BitmapCalculationPixelDataSize(src);
+    u32 destSize = GFL_BitmapCalculationPixelDataSize(dest);
 
     if (destSize < size) {
         size = destSize;
@@ -103,7 +103,7 @@ void GFL_BitmapCopy(const GFLBitmap *src, GFLBitmap *dest) {
 GFLBitmap *GFL_G2DIOLoadBitmap(u32 arcId, u32 fileId, BOOL compressed, HeapID heapId) {
     NNSG2dCharacterData *chars;
     GFLBitmap *bitmap = GFL_HeapAllocate(heapId, sizeof(GFLBitmap), FALSE, "bmp.c", 266);
-    void *file = GFL_ArcSysReadHeapNewLZ(arcId, fileId, compressed, HEAPID_TAIL(heapId));
+    void *file = GFL_ArcSystemReadHeapNewLZ(arcId, fileId, compressed, HEAPID_TAIL(heapId));
 
     if (!NNS_G2dGetUnpackedBGCharacterData(file, &chars)) {
         OS_Terminate();

@@ -7,8 +7,8 @@
 #include "struct_decls.h"
 
 // Where, when and by whom a Pokémon was met, and the special event Pokémon. Names from swan
-// (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except PokeParty_IsSpecialTransfer,
-// PokeParty_SetSpecialTransferUsed, PML_PkmSetSpecialTransferUsed, MetLocation_GetNameFile and
+// (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except PokemonParty_IsSpecialTransfer,
+// PokemonParty_SetSpecialTransferUsed, PML_PkmSetSpecialTransferUsed, MetLocation_GetNameFile and
 // MetLocation_GetNameIndex, which are ours
 
 // The message files of the place names, as MetLocation_GetNameFile returns them
@@ -17,7 +17,7 @@
 #define PLACE_FILE_EXTERNAL 0x6f
 #define PLACE_FILE_SPECIAL 0x70
 
-// The kind of met data PokeParty_SetupMetData records. Kinds 3 and 4 change nothing
+// The kind of met data PokemonParty_SetupMetData records. Kinds 3 and 4 change nothing
 enum {
     // Caught or received, met at placeName with the player as its Trainer
     MET_DATA_CAUGHT,
@@ -34,15 +34,15 @@ enum {
 };
 
 // Records how and where a party Pokémon was met
-void PokeParty_SetupMetData(PartyPkm *pkm, u32 kind, PlayerInfo *playerInfo, u32 placeName, HeapID heapId);
+void PokemonParty_SetupMetData(PartyPkm *pkm, u32 kind, PlayerInfo *playerInfo, u32 placeName, HeapID heapId);
 void PML_UtilSetupMetData(BoxPkm *pkm, u32 kind, PlayerInfo *playerInfo, u32 placeName, HeapID heapId);
 // Sets the date the Pokémon was met to today
 void setMetCurrentDateTime(BoxPkm *pkm);
 // Marks the Pokémon as met in a fateful encounter, at the location and on the date
 void setFatefulEncounterPkmData(BoxPkm *pkm, u16 location, u32 year, u32 month, u32 day);
 // Records a Pokémon as met through the Dream Radar
-void setDreamRadarPokeMetInfo(BoxPkm *pkm);
-// The kind of special event Pokémon PokeParty_IsSpecialTransfer checks: the Celebi and the beasts whose event hasn't
+void setDreamRadarPokemonMetInfo(BoxPkm *pkm);
+// The kind of special event Pokémon PokemonParty_IsSpecialTransfer checks: the Celebi and the beasts whose event hasn't
 // run or has, Keldeo, Meloetta, Genesect, Shaymin, and Landorus from the Dream Radar
 enum {
     SPECIAL_TRANSFER_CELEBI,
@@ -57,10 +57,10 @@ enum {
 };
 
 // Whether the Pokémon came by one of the kinds of special event for the player
-BOOL PokeParty_IsSpecialTransfer(PartyPkm *pkm, u32 kind, PlayerInfo *playerInfo);
+BOOL PokemonParty_IsSpecialTransfer(PartyPkm *pkm, u32 kind, PlayerInfo *playerInfo);
 BOOL special_transfers(BoxPkm *pkm, u32 kind, PlayerInfo *playerInfo);
 // Marks the event of an event Celebi or beast as run
-void PokeParty_SetSpecialTransferUsed(PartyPkm *pkm, u32 kind, PlayerInfo *playerInfo);
+void PokemonParty_SetSpecialTransferUsed(PartyPkm *pkm, u32 kind, PlayerInfo *playerInfo);
 // The message file of a location's name, PLACE_FILE_*, and the name's index in it
 u32 MetLocation_GetNameFile(u32 location);
 u32 MetLocation_GetNameIndex(u32 location);

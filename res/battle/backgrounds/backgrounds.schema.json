@@ -94,7 +94,7 @@
                         "minimum": 0,
                         "maximum": 65534
                     },
-                    "description": "The field's model for each of the eight variants: the season, or the special forms from 4 (BtlvField_Create); a variant without one uses the first"
+                    "description": "The field's model for each of the eight variants: the season, or the special forms from 4 (BattleViewField_Create); a variant without one uses the first"
                 },
                 "animations": {
                     "type": "array",

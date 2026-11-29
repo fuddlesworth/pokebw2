@@ -40,7 +40,7 @@ static void HallOfFameDemoMain_SetParticleCamera(HallOfFameDemoWork *wk, Particl
 static void HallOfFameDemoMain_MultiCellSpriteCallBack(u32 param, fx32 frame);
 
 // The first scene's banks, with 3D on both screens, and the second's
-static const BGSysVRAMConfig sHallOfFameDemoVramConfig1st = {
+static const BGSystemVRAMConfig sHallOfFameDemoVramConfig1st = {
     GX_VRAM_BG_32_FG,
     GX_VRAM_BGEXTPLTT_NONE,
     GX_VRAM_NONE,
@@ -55,7 +55,7 @@ static const BGSysVRAMConfig sHallOfFameDemoVramConfig1st = {
     GX_OBJVRAMMODE_CHAR_1D_128K,
 };
 
-static const BGSysVRAMConfig sHallOfFameDemoVramConfig2nd = {
+static const BGSystemVRAMConfig sHallOfFameDemoVramConfig2nd = {
     GX_VRAM_BG_128_D,
     GX_VRAM_BGEXTPLTT_23_G,
     GX_VRAM_SUB_BG_128_C,
@@ -102,27 +102,27 @@ void HallOfFameDemoMain_ExitVBlank(HallOfFameDemoWork *wk) {
 }
 
 static void HallOfFameDemoMain_VBlank1st(TCB *tcb, void *data) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
     GFL_G3DDual3DExecVBlank();
     OS_SetIrqCheckFlag(OS_IE_V_BLANK);
 }
 
 static void HallOfFameDemoMain_VBlank2nd(TCB *tcb, void *data) {
-    GFL_BGSysUpdate();
-    ClActSys_VBlank();
+    GFL_BGSystemUpdate();
+    CellActorSystem_VBlank();
     OS_SetIrqCheckFlag(OS_IE_V_BLANK);
 }
 
 void HallOfFameDemoMain_InitVram(u32 scene) {
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
     if (scene == 0) {
-        GFL_BGSysSetVRAMBanks(&sHallOfFameDemoVramConfig1st);
+        GFL_BGSystemSetVRAMBanks(&sHallOfFameDemoVramConfig1st);
     } else {
-        GFL_BGSysSetVRAMBanks(&sHallOfFameDemoVramConfig2nd);
+        GFL_BGSystemSetVRAMBanks(&sHallOfFameDemoVramConfig2nd);
     }
 }
 
-const BGSysVRAMConfig *HallOfFameDemoMain_GetVramConfig(u32 scene) {
+const BGSystemVRAMConfig *HallOfFameDemoMain_GetVramConfig(u32 scene) {
     if (scene == 0) {
         return &sHallOfFameDemoVramConfig1st;
     }
@@ -130,19 +130,19 @@ const BGSysVRAMConfig *HallOfFameDemoMain_GetVramConfig(u32 scene) {
 }
 
 void HallOfFameDemoMain_InitBg(void) {
-    GFL_BGSysCreate(HEAPID_HALL_OF_FAME_DEMO);
+    GFL_BGSystemCreate(HEAPID_HALL_OF_FAME_DEMO);
 }
 
 void HallOfFameDemoMain_ExitBg(void) {
-    GFL_BGSysFree();
+    GFL_BGSystemFree();
 }
 
 void HallOfFameDemoMain_InitBgMode(void) {
-    BGSysLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_3, GX_BGMODE_3, GX_BG0_AS_3D };
+    BGSystemLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_3, GX_BGMODE_3, GX_BG0_AS_3D };
 
-    GFL_BGSysSetLCDConfig(&config);
-    GFL_BGSysResetStdPalette(0, GX_RGB(0, 0, 0));
-    GFL_BGSysResetStdPalette(BGSYS_BG_SUB, GX_RGB(0, 0, 0));
+    GFL_BGSystemSetLCDConfig(&config);
+    GFL_BGSystemResetStdPalette(0, GX_RGB(0, 0, 0));
+    GFL_BGSystemResetStdPalette(BGSYS_BG_SUB, GX_RGB(0, 0, 0));
 }
 
 // The second scene's backgrounds: one 1024x1024 affine picture across both screens
@@ -164,46 +164,46 @@ void HallOfFameDemoMain_InitBg2nd(void) {
     };
     MtxFx22 mtx;
 
-    GFL_BGSysCreateBG(3, &setup, BGMODE_EXTENDED);
-    GFL_BGSysCreateBG(BGSYS_BG_SUB + 3, &setup, BGMODE_EXTENDED);
+    GFL_BGSystemCreateBG(3, &setup, BGMODE_EXTENDED);
+    GFL_BGSystemCreateBG(BGSYS_BG_SUB + 3, &setup, BGMODE_EXTENDED);
     MAT2_SetScaleRot(&mtx, 0, FX32_ONE, FX32_ONE, MAT2_ROT_IDX);
     G2_SetBG3Affine(&mtx, 0, 0, 0, 0);
     G2S_SetBG3Affine(&mtx, 0, 0, 0, 0);
-    GFL_BGSysMoveBGReq(3, BG_MOVE_SET_X, 160);
-    GFL_BGSysMoveBGReq(3, BG_MOVE_SET_Y, 112);
-    GFL_BGSysMoveBGReq(BGSYS_BG_SUB + 3, BG_MOVE_SET_X, 160);
-    GFL_BGSysMoveBGReq(BGSYS_BG_SUB + 3, BG_MOVE_SET_Y, -152);
-    GFL_BGSysAdjustBGOriginReq(3, BG_CENTER_SET_X, 160);
-    GFL_BGSysAdjustBGOriginReq(3, BG_CENTER_SET_Y, 160);
-    GFL_BGSysAdjustBGOriginReq(BGSYS_BG_SUB + 3, BG_CENTER_SET_X, 160);
-    GFL_BGSysAdjustBGOriginReq(BGSYS_BG_SUB + 3, BG_CENTER_SET_Y, 160);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG3, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG3, TRUE);
-    GFL_BGSysResetStdPalette(0, GX_RGB(0, 0, 0));
-    GFL_BGSysResetStdPalette(BGSYS_BG_SUB, GX_RGB(0, 0, 0));
+    GFL_BGSystemMoveBGRequest(3, BG_MOVE_SET_X, 160);
+    GFL_BGSystemMoveBGRequest(3, BG_MOVE_SET_Y, 112);
+    GFL_BGSystemMoveBGRequest(BGSYS_BG_SUB + 3, BG_MOVE_SET_X, 160);
+    GFL_BGSystemMoveBGRequest(BGSYS_BG_SUB + 3, BG_MOVE_SET_Y, -152);
+    GFL_BGSystemAdjustBGOriginRequest(3, BG_CENTER_SET_X, 160);
+    GFL_BGSystemAdjustBGOriginRequest(3, BG_CENTER_SET_Y, 160);
+    GFL_BGSystemAdjustBGOriginRequest(BGSYS_BG_SUB + 3, BG_CENTER_SET_X, 160);
+    GFL_BGSystemAdjustBGOriginRequest(BGSYS_BG_SUB + 3, BG_CENTER_SET_Y, 160);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG3, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG3, TRUE);
+    GFL_BGSystemResetStdPalette(0, GX_RGB(0, 0, 0));
+    GFL_BGSystemResetStdPalette(BGSYS_BG_SUB, GX_RGB(0, 0, 0));
 }
 
 void HallOfFameDemoMain_ExitBg2nd(void) {
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG3, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG3, FALSE);
-    GFL_BGSysReleaseBG(BGSYS_BG_SUB + 3);
-    GFL_BGSysReleaseBG(3);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG3, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG3, FALSE);
+    GFL_BGSystemReleaseBG(BGSYS_BG_SUB + 3);
+    GFL_BGSystemReleaseBG(3);
 }
 
 void HallOfFameDemoMain_LoadBg(void) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_HALL_OF_FAME_DEMO, HEAPID_HALL_OF_FAME_DEMO);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_HALL_OF_FAME_DEMO, HEAPID_HALL_OF_FAME_DEMO);
 
     GFL_G2DIOLoadArcNCLRDefault(arc, NARC_HALL_OF_FAME_DEMO_BG_NCLR, PALTYPE_MAIN_BG_EX, 0x6000, 0x20,
                                 HEAPID_HALL_OF_FAME_DEMO);
     GFL_G2DIOLoadArcNCLRDefault(arc, NARC_HALL_OF_FAME_DEMO_BG_NCLR, PALTYPE_SUB_BG_EX, 0x6000, 0x20,
                                 HEAPID_HALL_OF_FAME_DEMO);
-    GFL_BGSysLoadArcNCGRStatic(arc, NARC_HALL_OF_FAME_DEMO_BG_NCGR, 3, 0, 0, FALSE, HEAPID_HALL_OF_FAME_DEMO);
-    GFL_BGSysLoadArcNCGRStatic(arc, NARC_HALL_OF_FAME_DEMO_BG_NCGR, BGSYS_BG_SUB + 3, 0, 0, FALSE,
-                               HEAPID_HALL_OF_FAME_DEMO);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, NARC_HALL_OF_FAME_DEMO_BG_NSCR, 3, 0, 0, FALSE,
-                                           HEAPID_HALL_OF_FAME_DEMO);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, NARC_HALL_OF_FAME_DEMO_BG_NSCR, BGSYS_BG_SUB + 3, 0, 0, FALSE,
-                                           HEAPID_HALL_OF_FAME_DEMO);
+    GFL_BGSystemLoadArcNCGRStatic(arc, NARC_HALL_OF_FAME_DEMO_BG_NCGR, 3, 0, 0, FALSE, HEAPID_HALL_OF_FAME_DEMO);
+    GFL_BGSystemLoadArcNCGRStatic(arc, NARC_HALL_OF_FAME_DEMO_BG_NCGR, BGSYS_BG_SUB + 3, 0, 0, FALSE,
+                                  HEAPID_HALL_OF_FAME_DEMO);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, NARC_HALL_OF_FAME_DEMO_BG_NSCR, 3, 0, 0, FALSE,
+                                              HEAPID_HALL_OF_FAME_DEMO);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, NARC_HALL_OF_FAME_DEMO_BG_NSCR, BGSYS_BG_SUB + 3, 0, 0, FALSE,
+                                              HEAPID_HALL_OF_FAME_DEMO);
     GFL_ArcToolFree(arc);
 }
 
@@ -219,28 +219,28 @@ void HallOfFameDemoMain_SetBlendAlpha(void) {
 
 void HallOfFameDemoMain_InitMessage(HallOfFameDemoWork *wk) {
     wk->msgData =
-        GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_HALL_OF_FAME_DEMO, HEAPID_HALL_OF_FAME_DEMO);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_HALL_OF_FAME_DEMO, HEAPID_HALL_OF_FAME_DEMO);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_HALL_OF_FAME_DEMO);
     wk->fontSmall = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, HEAPID_HALL_OF_FAME_DEMO);
     wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_HALL_OF_FAME_DEMO);
-    wk->stringBuffer = GFL_StrBufCreate(0x400, HEAPID_HALL_OF_FAME_DEMO);
+    wk->stringBuffer = GFL_StringBufCreate(0x400, HEAPID_HALL_OF_FAME_DEMO);
 }
 
 void HallOfFameDemoMain_ExitMessage(HallOfFameDemoWork *wk) {
-    GFL_StrBufFree(wk->stringBuffer);
+    GFL_StringBufFree(wk->stringBuffer);
     GFL_WordSetSystemFree(wk->wordSet);
     GFL_FontFree(wk->fontSmall);
     GFL_FontFree(wk->font);
-    GFL_MsgDataFree(wk->msgData);
+    GFL_MessageDataFree(wk->msgData);
 }
 
 void HallOfFameDemoMain_InitSound(HallOfFameDemoWork *wk) {
-    wk->seHandle = GFL_SndBGMStack_Preload(sHallOfFameDemoPreloadSE, NELEMS(sHallOfFameDemoPreloadSE));
-    GFL_SndBGMPlay(SEQ_BGM_E_DENDOUIRI, 0xffff);
+    wk->seHandle = GFL_SoundBGMStack_Preload(sHallOfFameDemoPreloadSE, NELEMS(sHallOfFameDemoPreloadSE));
+    GFL_SoundBGMPlay(SEQ_BGM_E_DENDOUIRI, 0xffff);
 }
 
 void HallOfFameDemoMain_ExitSound(HallOfFameDemoWork *wk) {
-    GFL_SndBGMStack_Unload(wk->seHandle);
+    GFL_SoundBGMStack_Unload(wk->seHandle);
 }
 
 // Lists the team's Pokémon that are not Eggs
@@ -248,36 +248,36 @@ void HallOfFameDemoMain_GetPokemonMax(HallOfFameDemoWork *wk) {
     u32 i;
 
     wk->monCount = 0;
-    for (i = 0; i < PokeParty_GetPkmCount(wk->param->party); i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(wk->param->party, i);
-        BOOL wasEncrypted = PokeParty_DecryptPkm(pkm);
+    for (i = 0; i < PokemonParty_GetPkmCount(wk->param->party); i++) {
+        PartyPkm *pkm = PokemonParty_GetPkm(wk->param->party, i);
+        BOOL wasEncrypted = PokemonParty_DecryptPkm(pkm);
 
-        if (PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == FALSE) {
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == FALSE) {
             wk->mons[wk->monCount] = pkm;
             wk->monCount++;
         }
-        PokeParty_EncryptPkm(pkm, wasEncrypted);
+        PokemonParty_EncryptPkm(pkm, wasEncrypted);
     }
 }
 
 void HallOfFameDemoMain_GetPokemonData(HallOfFameDemoWork *wk) {
     PartyPkm *pkm = wk->mons[wk->monIndex];
-    BOOL wasEncrypted = PokeParty_DecryptPkm(pkm);
+    BOOL wasEncrypted = PokemonParty_DecryptPkm(pkm);
 
-    wk->species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    wk->type = PokeParty_GetParam(pkm, PKM_PARAM_TYPE1, NULL);
-    wk->form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-    PokeParty_EncryptPkm(pkm, wasEncrypted);
+    wk->species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    wk->type = PokemonParty_GetParam(pkm, PKM_PARAM_TYPE1, NULL);
+    wk->form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    PokemonParty_EncryptPkm(pkm, wasEncrypted);
 }
 
 void HallOfFameDemoMain_LoadPokemonVoice(HallOfFameDemoWork *wk) {
     if (wk->species == SPECIES_CHATOT) {
-        PokeVoiceChatterInfo chatter;
+        PokemonVoiceChatterInfo chatter;
 
-        PokeVoice_CreateChatterInfo(&chatter);
-        wk->voice = PokeVoice_Load(wk->species, wk->form, 64, FALSE, 0, 0, FALSE, &chatter);
+        PokemonVoice_CreateChatterInfo(&chatter);
+        wk->voice = PokemonVoice_Load(wk->species, wk->form, 64, FALSE, 0, 0, FALSE, &chatter);
     } else {
-        wk->voice = PokeVoice_Load(wk->species, wk->form, 64, FALSE, 0, 0, FALSE, NULL);
+        wk->voice = PokemonVoice_Load(wk->species, wk->form, 64, FALSE, 0, 0, FALSE, NULL);
     }
 }
 
@@ -285,7 +285,7 @@ void HallOfFameDemoMain_LoadPokemonVoice(HallOfFameDemoWork *wk) {
 static void HallOfFameDemoMain_Setup3D(void) {
     u32 i;
 
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
     G2_SetBG0Priority(0);
     G3X_SetShading(GX_SHADING_HIGHLIGHT);
     G3X_AntiAlias(FALSE);
@@ -296,35 +296,35 @@ static void HallOfFameDemoMain_Setup3D(void) {
     G3X_SetClearColor(GX_RGB(0, 0, 0), 0, 0x7fff, 63, FALSE);
     G3_ViewPort(0, 0, 255, 191);
     for (i = 0; i < NELEMS(sHallOfFameDemoLights); i++) {
-        GFL_G3DSysLightSet(i, &sHallOfFameDemoLights[i]);
+        GFL_G3DSystemLightSet(i, &sHallOfFameDemoLights[i]);
     }
-    GFL_G3DSysSetSwapBufferParams(GX_SORTMODE_MANUAL, GX_BUFFERMODE_Z);
+    GFL_G3DSystemSetSwapBufferParams(GX_SORTMODE_MANUAL, GX_BUFFERMODE_Z);
 }
 
 void HallOfFameDemoMain_Init3D(HallOfFameDemoWork *wk) {
-    GFL_G3DSysCreate(FALSE, 1, FALSE, 1, 0x1000, HEAPID_HALL_OF_FAME_DEMO, HallOfFameDemoMain_Setup3D);
-    wk->g3dMgr = GFL_G3DMgrCreate(32, 32, HEAPID_HALL_OF_FAME_DEMO);
+    GFL_G3DSystemCreate(FALSE, 1, FALSE, 1, 0x1000, HEAPID_HALL_OF_FAME_DEMO, HallOfFameDemoMain_Setup3D);
+    wk->g3dMgr = GFL_G3DManagerCreate(32, 32, HEAPID_HALL_OF_FAME_DEMO);
 }
 
 void HallOfFameDemoMain_Exit3D(HallOfFameDemoWork *wk) {
-    GFL_G3DMgrFree(wk->g3dMgr);
-    GFL_G3DSysFree();
+    GFL_G3DManagerFree(wk->g3dMgr);
+    GFL_G3DSystemFree();
 }
 
 // Draws the second scene's Pokémon
 void HallOfFameDemoMain_Main3D(HallOfFameDemoWork *wk) {
-    GFL_G3DSysReset();
-    GFL_G3DSysMtxViewFlush();
-    MCSSSys_Update(wk->mcssSys);
-    MCSSSys_Draw(wk->mcssSys);
-    GFL_G3DSysReqSwapBuffers();
+    GFL_G3DSystemReset();
+    GFL_G3DSystemMtxViewFlush();
+    MultiCellSpriteSystem_Update(wk->mcssSys);
+    MultiCellSpriteSystem_Draw(wk->mcssSys);
+    GFL_G3DSystemRequestSwapBuffers();
 }
 
 // Draws the first scene's particles for the screen whose turn it is
 void HallOfFameDemoMain_MainDouble3D(HallOfFameDemoWork *wk) {
-    GFL_G3DSysReset();
-    GFL_G3DSysMtxViewFlush();
-    if (GFL_G3DDual3DGetRenderDisp() == TRUE) {
+    GFL_G3DSystemReset();
+    GFL_G3DSystemMtxViewFlush();
+    if (GFL_G3DDual3DGetRenderDisplay() == TRUE) {
         HallOfFameDemoMain_SetParticleCamera(wk, wk->ptc[HALL_OF_FAME_DEMO_PTC_TYPE], TRUE);
         HallOfFameDemoMain_SetParticleCamera(wk, wk->ptc[HALL_OF_FAME_DEMO_PTC_NAME], TRUE);
     } else {
@@ -332,7 +332,7 @@ void HallOfFameDemoMain_MainDouble3D(HallOfFameDemoWork *wk) {
         HallOfFameDemoMain_SetParticleCamera(wk, wk->ptc[HALL_OF_FAME_DEMO_PTC_NAME], FALSE);
     }
     Particle_DrawAndUpdateAll();
-    GFL_G3DSysReqSwapBuffers();
+    GFL_G3DSystemRequestSwapBuffers();
     GFL_G3DDual3DRaiseNeedRenderFlag();
 }
 
@@ -417,9 +417,9 @@ static void HallOfFameDemoMain_SetParticleCamera(HallOfFameDemoWork *wk, Particl
 }
 
 void HallOfFameDemoMain_InitMultiCellSprite(HallOfFameDemoWork *wk) {
-    wk->mcssSys = MCSSSys_Create(1, HEAPID_HALL_OF_FAME_DEMO);
-    MCSSSys_SetTexBase(wk->mcssSys, 0);
-    MCSSSys_EnableOrtho(wk->mcssSys);
+    wk->mcssSys = MultiCellSpriteSystem_Create(1, HEAPID_HALL_OF_FAME_DEMO);
+    MultiCellSpriteSystem_SetTexBase(wk->mcssSys, 0);
+    MultiCellSpriteSystem_EnableOrtho(wk->mcssSys);
     wk->camera = GFL_G3DCameraCreate(G3DCAM_PROJECTION_ORTHO, FX32_CONST(96), -FX32_CONST(96), -FX32_CONST(128),
                                      FX32_CONST(128), FX32_ONE, FX32_CONST(1024), 0, &sHallOfFameDemoCameraPosition,
                                      &sHallOfFameDemoCameraTarget, &sHallOfFameDemoCameraUp, HEAPID_HALL_OF_FAME_DEMO);
@@ -429,44 +429,45 @@ void HallOfFameDemoMain_InitMultiCellSprite(HallOfFameDemoWork *wk) {
 void HallOfFameDemoMain_ExitMultiCellSprite(HallOfFameDemoWork *wk) {
     HallOfFameDemoMain_DelMultiCellSprite(wk);
     GFL_G3DCameraFree(wk->camera);
-    MCSSSys_Free(wk->mcssSys);
+    MultiCellSpriteSystem_Free(wk->mcssSys);
 }
 
 // Adds the sprite of the Pokémon being shown to the right of the screen, still
 void HallOfFameDemoMain_AddMultiCellSprite(HallOfFameDemoWork *wk) {
-    MCSSLoadInfo info;
+    MultiCellSpriteLoadInfo info;
     VecFx32 scale = { FX32_CONST(16), FX32_CONST(16), FX32_ONE };
 
     SetupPokemonLoaderByPartyPkm(wk->mons[wk->monIndex], &info, 0);
-    wk->mcss = MCSSSys_Add(wk->mcssSys, FX32_CONST(176), -FX32_CONST(48), 0, &info);
-    MCSS_SetScale(wk->mcss, &scale);
-    MCSS_PauseAnimation(wk->mcss);
+    wk->multiCellSprite = MultiCellSpriteSystem_Add(wk->mcssSys, FX32_CONST(176), -FX32_CONST(48), 0, &info);
+    MultiCellSprite_SetScale(wk->multiCellSprite, &scale);
+    MultiCellSprite_PauseAnimation(wk->multiCellSprite);
 }
 
 void HallOfFameDemoMain_DelMultiCellSprite(HallOfFameDemoWork *wk) {
-    if (wk->mcss != NULL) {
-        MCSSSys_Remove(wk->mcssSys, wk->mcss);
-        wk->mcss = NULL;
+    if (wk->multiCellSprite != NULL) {
+        MultiCellSpriteSystem_Remove(wk->mcssSys, wk->multiCellSprite);
+        wk->multiCellSprite = NULL;
     }
 }
 
 void HallOfFameDemoMain_MoveMultiCellSprite(HallOfFameDemoWork *wk, s32 move) {
     VecFx32 pos;
 
-    MCSS_GetPosition(wk->mcss, &pos);
+    MultiCellSprite_GetPosition(wk->multiCellSprite, &pos);
     pos.x += FX32_CONST(move);
-    MCSS_SetPosition(wk->mcss, &pos);
+    MultiCellSprite_SetPosition(wk->multiCellSprite, &pos);
 }
 
 static void HallOfFameDemoMain_MultiCellSpriteCallBack(u32 param, fx32 frame) {
     HallOfFameDemoWork *wk = (HallOfFameDemoWork *)param;
 
-    MCSS_PauseAnimation(wk->mcss);
+    MultiCellSprite_PauseAnimation(wk->multiCellSprite);
     wk->multiCellSpriteAnimEnd = TRUE;
 }
 
 // Has the Pokémon's animation stop at its end, which sets multiCellSpriteAnimEnd
 void HallOfFameDemoMain_SetMultiCellSpriteCallBack(HallOfFameDemoWork *wk) {
     wk->multiCellSpriteAnimEnd = FALSE;
-    MCSS_SetAnimationEndCallback(wk->mcss, (u32)wk, HallOfFameDemoMain_MultiCellSpriteCallBack, 0);
+    MultiCellSprite_SetAnimationEndCallback(wk->multiCellSprite, (u32)wk, HallOfFameDemoMain_MultiCellSpriteCallBack,
+                                            0);
 }

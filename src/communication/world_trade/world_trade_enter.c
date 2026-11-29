@@ -87,12 +87,12 @@ static int Enter_WifiConnectionLogin(WorldTradeWork *wk);
 static int Enter_WifiConnectionLoginWait(WorldTradeWork *wk);
 static int Enter_WifiConnectionLogout(WorldTradeWork *wk);
 static int Enter_WifiConnectionLogoutWait(WorldTradeWork *wk);
-static int Enter_LoginCallback(void *msgWork, void *data);
-static int Enter_LogoutCallback(void *msgWork, void *data);
+static int Enter_LoginCallback(void *messageWork, void *data);
+static int Enter_LogoutCallback(void *messageWork, void *data);
 static int Enter_End(WorldTradeWork *wk);
-static int Enter_ServerErrorPrint(WorldTradeWork *wk, WifiLoginMessage *msgWork);
-static int Enter_ServerErrorWait(WorldTradeWork *wk, WifiLoginMessage *msgWork);
-static void Enter_MessagePrintCore(WorldTradeWork *wk, MsgData *messageManager, int msgNo, int wait, u16 dat,
+static int Enter_ServerErrorPrint(WorldTradeWork *wk, WifiLoginMessage *messageWork);
+static int Enter_ServerErrorWait(WorldTradeWork *wk, WifiLoginMessage *messageWork);
+static void Enter_MessagePrintCore(WorldTradeWork *wk, MsgData *messageManager, int messageNumber, int wait, u16 dat,
                                    int stream);
 static int Enter_PrintCommonFunction(BmpWin *win, StrBuf *str, int x, int flag, u16 color, int font,
                                      WorldTradePrint *print);
@@ -151,7 +151,7 @@ static void Enter_FreeWork(WorldTradeWork *wk) {
 }
 
 static int Enter_Start(WorldTradeWork *wk) {
-    GFL_SndBGMPlay(SEQ_BGM_GTS, SND_CHANNEL_MASK_ALL);
+    GFL_SoundBGMPlay(SEQ_BGM_GTS, SND_CHANNEL_MASK_ALL);
     wk->subprocessSequence = ENTER_END;
     wk->boxSearchFlag = 1;
     wk->openingFlag = 0;
@@ -337,8 +337,8 @@ static int Enter_WifiConnectionLogin(WorldTradeWork *wk) {
     MI_CpuFill8(wk->subProcParam, 0, sizeof(WifiLoginParam));
     param = wk->subProcParam;
     param->gameData = GSYS_GetGameData(wk->param->gsys);
-    param->displayStyle = WIFILOGIN_DISP_STYLE_PDWACC;
-    param->messageStyle = WIFILOGIN_MESSAGE_STYLE_GSYNC;
+    param->displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
+    param->messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
     param->buffer = wk->wifiLoginBuffer;
     param->serviceId = WIFILOGIN_SERVICE_GTS;
     param->callback = Enter_LoginCallback;
@@ -380,8 +380,8 @@ static int Enter_WifiConnectionLogout(WorldTradeWork *wk) {
     MI_CpuFill8(wk->subProcParam, 0, sizeof(WifiLogoutParam));
     param = wk->subProcParam;
     param->gameData = GSYS_GetGameData(wk->param->gsys);
-    param->displayStyle = WIFILOGIN_DISP_STYLE_PDWACC;
-    param->messageStyle = WIFILOGIN_MESSAGE_STYLE_GSYNC;
+    param->displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
+    param->messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
     // The header's types for the callback and its data
     param->callback = (u32)Enter_LogoutCallback;
     param->callbackData = (u32)wk;
@@ -400,7 +400,7 @@ static int Enter_WifiConnectionLogoutWait(WorldTradeWork *wk) {
     return WT_SEQUENCE_MAIN;
 }
 
-static int Enter_LoginCallback(void *msgWork, void *data) {
+static int Enter_LoginCallback(void *messageWork, void *data) {
     WorldTradeWork *wk = data;
 
     switch (wk->loginSequence) {
@@ -455,12 +455,12 @@ static int Enter_LoginCallback(void *msgWork, void *data) {
         }
         break;
     case LOGIN_SERVER_ERROR_PRINT:
-        if (Enter_ServerErrorPrint(wk, msgWork)) {
+        if (Enter_ServerErrorPrint(wk, messageWork)) {
             wk->loginSequence++;
         }
         break;
     case LOGIN_SERVER_ERROR_WAIT:
-        if (Enter_ServerErrorWait(wk, msgWork)) {
+        if (Enter_ServerErrorWait(wk, messageWork)) {
             wk->loginSequence++;
         }
         break;
@@ -471,7 +471,7 @@ static int Enter_LoginCallback(void *msgWork, void *data) {
     return WIFILOGIN_CALLBACK_RUNNING;
 }
 
-static int Enter_LogoutCallback(void *msgWork, void *data) {
+static int Enter_LogoutCallback(void *messageWork, void *data) {
     DpwTr_End();
     return WIFILOGIN_CALLBACK_DONE;
 }
@@ -483,77 +483,77 @@ static int Enter_End(WorldTradeWork *wk) {
     return WT_SEQUENCE_FADEOUT;
 }
 
-static int Enter_ServerErrorPrint(WorldTradeWork *wk, WifiLoginMessage *msgWork) {
-    int msgNo;
+static int Enter_ServerErrorPrint(WorldTradeWork *wk, WifiLoginMessage *messageWork) {
+    int messageNumber;
 
     switch (wk->connectErrorNumber) {
     case 1:
-        msgNo = 0xa6;
+        messageNumber = 0xa6;
         break;
     case 2:
-        msgNo = 0xa7;
+        messageNumber = 0xa7;
         break;
     case DPW_TR_RESULT_CROWDED:
-        msgNo = 0x9d;
+        messageNumber = 0x9d;
         break;
     case DPW_TR_RESULT_SERVER_MAINTENANCE:
-        msgNo = 0xa9;
+        messageNumber = 0xa9;
         break;
     case DPW_TR_RESULT_ALREADY_TRADED:
-        msgNo = 0xa2;
+        messageNumber = 0xa2;
         break;
     case DPW_TR_RESULT_NOT_FOUND:
-        msgNo = 0xa4;
+        messageNumber = 0xa4;
         break;
     case -5:
-        msgNo = 0xa3;
+        messageNumber = 0xa3;
         break;
     case -6:
-        msgNo = 0x1b;
+        messageNumber = 0x1b;
         break;
     case -7:
-        msgNo = 0x1c;
+        messageNumber = 0x1c;
         break;
     case -8:
-        msgNo = 0x1d;
+        messageNumber = 0x1d;
         break;
     case -9:
-        msgNo = 0x1e;
+        messageNumber = 0x1e;
         break;
     case -10:
-        msgNo = 0x1f;
+        messageNumber = 0x1f;
         break;
     case -11:
-        msgNo = 0x20;
+        messageNumber = 0x20;
         break;
     case DPW_TR_RESULT_CANCELED:
-        msgNo = 0xa0;
+        messageNumber = 0xa0;
         break;
     case DPW_TR_RESULT_ERROR:
-        msgNo = 0xa5;
+        messageNumber = 0xa5;
         break;
     case -14:
-        msgNo = 0xaa;
+        messageNumber = 0xaa;
         break;
     case -15:
-        msgNo = 0xa1;
+        messageNumber = 0xa1;
         break;
     default:
-        msgNo = 0x9f;
+        messageNumber = 0x9f;
         break;
     }
-    WifiLoginMessage_PrintFrom(msgWork, wk->messageManager, msgNo);
+    WifiLoginMessage_PrintFrom(messageWork, wk->messageManager, messageNumber);
     wk->localSequence = ENTER_ERROR_BEGIN;
     return TRUE;
 }
 
-static int Enter_ServerErrorWait(WorldTradeWork *wk, WifiLoginMessage *msgWork) {
+static int Enter_ServerErrorWait(WorldTradeWork *wk, WifiLoginMessage *messageWork) {
     switch (wk->localSequence) {
     case ENTER_ERROR_BEGIN:
         wk->localSequence++;
         break;
     case ENTER_ERROR_WAIT_MESSAGE:
-        if (WifiLoginMessage_IsDone(msgWork)) {
+        if (WifiLoginMessage_IsDone(messageWork)) {
             wk->localSequence++;
         }
         break;
@@ -576,23 +576,23 @@ static int Enter_ServerErrorWait(WorldTradeWork *wk, WifiLoginMessage *msgWork) 
     return FALSE;
 }
 
-void Enter_MessagePrint(WorldTradeWork *wk, MsgData *messageManager, int msgNo, int wait, u16 dat) {
-    Enter_MessagePrintCore(wk, messageManager, msgNo, wait, dat, TRUE);
+void Enter_MessagePrint(WorldTradeWork *wk, MsgData *messageManager, int messageNumber, int wait, u16 dat) {
+    Enter_MessagePrintCore(wk, messageManager, messageNumber, wait, dat, TRUE);
 }
 
-void Enter_MessagePrintNoStream(WorldTradeWork *wk, MsgData *messageManager, int msgNo, int wait, u16 dat) {
-    Enter_MessagePrintCore(wk, messageManager, msgNo, wait, dat, FALSE);
+void Enter_MessagePrintNoStream(WorldTradeWork *wk, MsgData *messageManager, int messageNumber, int wait, u16 dat) {
+    Enter_MessagePrintCore(wk, messageManager, messageNumber, wait, dat, FALSE);
 }
 
-static void Enter_MessagePrintCore(WorldTradeWork *wk, MsgData *messageManager, int msgNo, int wait, u16 dat,
+static void Enter_MessagePrintCore(WorldTradeWork *wk, MsgData *messageManager, int messageNumber, int wait, u16 dat,
                                    int stream) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(messageManager, msgNo);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, messageNumber);
 
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->talkString, str);
-    GFL_StrBufFree(str);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->msgWin), 15);
-    BmpWin_FlushChar(wk->msgWin);
-    BmpWin_DrawFrame(wk->msgWin, 0, 1, 14);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, wk->talkString, str);
+    GFL_StringBufFree(str);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->msgWin), 15);
+    BmpWindow_FlushChar(wk->msgWin);
+    BmpWindow_DrawFrame(wk->msgWin, 0, 1, 14);
     if (stream) {
         WorldTrade_StreamPrint(wk->msgWin, 0, wk->talkString, 0, 0, &wk->print);
     } else {
@@ -608,11 +608,11 @@ static int Enter_PrintCommonFunction(BmpWin *win, StrBuf *str, int x, int flag, 
     switch (flag) {
     case WT_TEXT_ALIGN_CENTER:
         length = WorldTrade_GetStringWidth(print, font, str, 0);
-        x = (BmpWin_GetSizeX(win) * 8 - length) / 2;
+        x = (BmpWindow_GetSizeX(win) * 8 - length) / 2;
         break;
     case WT_TEXT_ALIGN_RIGHT:
         length = WorldTrade_GetStringWidth(print, font, str, 0);
-        x = BmpWin_GetSizeX(win) * 8 - length;
+        x = BmpWindow_GetSizeX(win) * 8 - length;
         break;
     }
     return x;
@@ -631,10 +631,10 @@ void WorldTrade_TouchPrint(BmpWin *win, StrBuf *str, int x, int y, int flag, u16
 static const u32 sExplainMessageTable[] = { 0xf7, 0xf8, 0xf9, 0xfa, 0xfb };
 
 void WorldTrade_ExplainPrint(BmpWin *win, MsgData *messageManager, int no, WorldTradePrint *print) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(messageManager, sExplainMessageTable[no]);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, sExplainMessageTable[no]);
 
     WorldTrade_SystemPrint(win, str, 0, 0, WT_TEXT_ALIGN_LEFT, 0x440, print);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
 }
 
 void WorldTrade_WifiIconAdd(WorldTradeWork *wk) {

@@ -9,7 +9,7 @@
 
 // Whether the beacon invites the machine of the MAC address and its player is among the friends
 BOOL XtransceiverCommBeacon_IsFriendInvite(CtvtCommBeacon *beacon, WifiList *wifiList, const u8 *mac);
-u16 *CtvtBeacon_GetPlayerName(CtvtCommBeacon *beacon);
-u16 CtvtBeacon_GetTrainerID(CtvtCommBeacon *beacon);
+u16 *XtransceiverCommBeacon_GetPlayerName(CtvtCommBeacon *beacon);
+u16 XtransceiverCommBeacon_GetTrainerID(CtvtCommBeacon *beacon);
 
 #endif // POKEBW2_SYSTEM_NET_NET_XTRANSCEIVER_COMM_BEACON_H

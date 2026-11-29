@@ -25,8 +25,8 @@
 typedef struct {
     GameSystem *gsys;
     Field *field;
-    PStatusParam summaryParam;
-    PokeListParam partyParam;
+    PokemonStatusParam summaryParam;
+    PokemonListParam partyParam;
     Regulation regulation;
     u32 *result;
     u32 *choice;
@@ -46,14 +46,15 @@ typedef struct {
 static GameEventReturnCode EventBattleInstPokemonSelect_Callback(GameEvent *event, u32 *state, void *data);
 static GameEventReturnCode EventBattleInstTrainerMessage_Callback(GameEvent *event, u32 *state, void *data);
 
-GameEvent *EventBtlInstPokeSelect_Create(GameSystem *gsys, u32 battleType, u32 mode, u32 regulationId, PokeParty *party,
-                                         u8 *picked, u32 *choice, u32 *result, PokeParty *entered) {
+GameEvent *EventBattleInstPokemonSelect_Create(GameSystem *gsys, u32 battleType, u32 mode, u32 regulationId,
+                                               PokeParty *party, u8 *picked, u32 *choice, u32 *result,
+                                               PokeParty *entered) {
     Field *field = GSYS_GetField(gsys);
     GameEvent *event =
         GameEvent_Create(gsys, NULL, EventBattleInstPokemonSelect_Callback, sizeof(BattleInstPokemonSelectWork));
     BattleInstPokemonSelectWork *work = GameEvent_GetData(event);
-    PokeListParam *partyParam;
-    PStatusParam *summaryParam;
+    PokemonListParam *partyParam;
+    PokemonStatusParam *summaryParam;
     GameData *gameData;
     PokeDexSave *pokedex;
 
@@ -65,21 +66,21 @@ GameEvent *EventBtlInstPokeSelect_Create(GameSystem *gsys, u32 battleType, u32 m
     work->party = party;
     work->entered = entered;
     partyParam = &work->partyParam;
-    PokeListParam_Setup(partyParam, GSYS_GetGameData(gsys), mode, party);
-    PokeRegulation_Load(regulationId, &work->regulation);
+    PokemonListParam_Setup(partyParam, GSYS_GetGameData(gsys), mode, party);
+    PokemonRegulation_Load(regulationId, &work->regulation);
     partyParam->regulation = &work->regulation;
     partyParam->unk48 = battleType;
     summaryParam = &work->summaryParam;
     gameData = GSYS_GetGameData(gsys);
     pokedex = GameData_GetPokedex(gameData);
-    MI_CpuFill8(summaryParam, 0, sizeof(PStatusParam));
+    MI_CpuFill8(summaryParam, 0, sizeof(PokemonStatusParam));
     summaryParam->party = party;
     summaryParam->dataType = PSTATUS_DATA_PARTY;
-    summaryParam->partyCount = PokeParty_GetPkmCount(party);
+    summaryParam->partyCount = PokemonParty_GetPkmCount(party);
     summaryParam->mode = PSTATUS_MODE_NORMAL;
     summaryParam->page = PSTATUS_PAGE_INFO;
     summaryParam->gameData = gameData;
-    summaryParam->isNationalDex = PokeDex_IsNationalObtained(pokedex);
+    summaryParam->isNationalDex = PokemonDex_IsNationalObtained(pokedex);
     return event;
 }
 
@@ -99,7 +100,7 @@ static GameEventReturnCode EventBattleInstPokemonSelect_Callback(GameEvent *even
         (*state)++;
         break;
     case 2:
-        GameEvent_ChainNext(event, EventPokeList_Create(gsys, work->field, &work->partyParam, &work->summaryParam));
+        GameEvent_ChainNext(event, EventPokemonList_Create(gsys, work->field, &work->partyParam, &work->summaryParam));
         (*state)++;
         break;
     case 3:
@@ -113,14 +114,14 @@ static GameEventReturnCode EventBattleInstPokemonSelect_Callback(GameEvent *even
         *work->choice = work->partyParam.index;
         *work->result = work->partyParam.result;
         if (*work->choice != 7 && *work->choice != 8 && work->entered != NULL) {
-            count = PokeParty_GetCapacity(work->entered);
+            count = PokemonParty_GetCapacity(work->entered);
             for (i = 0; i < count; i++) {
                 int slot = work->picked[i] - 1;
 
                 if (slot >= 6) {
                     work->picked[i] = 1;
                 }
-                PokeParty_AddPkm(work->entered, PokeParty_GetPkm(work->party, slot));
+                PokemonParty_AddPkm(work->entered, PokemonParty_GetPkm(work->party, slot));
             }
         }
         (*state)++;
@@ -131,10 +132,10 @@ static GameEventReturnCode EventBattleInstPokemonSelect_Callback(GameEvent *even
     return GAMEEVENT_CONTINUE;
 }
 
-GameEvent *EventBtlInstTrainerMsg_Create(GameSystem *gsys, BSubwayTrainer *trainers, u32 index, u16 actorId) {
+GameEvent *EventBattleInstTrainerMessage_Create(GameSystem *gsys, BSubwayTrainer *trainers, u32 index, u16 actorId) {
     GameEvent *event;
     GameData *gameData = GSYS_GetGameData(gsys);
-    FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(GSYS_GetField(gsys));
+    FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(GSYS_GetField(gsys));
     BattleInstTrainerMessageWork *work;
 
     event = GameEvent_Create(gsys, NULL, EventBattleInstTrainerMessage_Callback, sizeof(BattleInstTrainerMessageWork));
@@ -143,16 +144,16 @@ GameEvent *EventBtlInstTrainerMsg_Create(GameSystem *gsys, BSubwayTrainer *train
     if (trainers->message.type == 0xffff) {
         MsgData *msgData;
 
-        work->stringBuffer = GFL_StrBufCreate(0x5c, HEAPID_GAMEEVENT);
-        msgData =
-            GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_SUBWAY_TRAINER_MESSAGES, HEAPID_GAMEEVENT);
-        GFL_MsgDataLoadStrbuf(msgData, trainers->message.id, work->stringBuffer);
-        GFL_MsgDataFree(msgData);
+        work->stringBuffer = GFL_StringBufCreate(0x5c, HEAPID_GAMEEVENT);
+        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_SUBWAY_TRAINER_MESSAGES,
+                                            HEAPID_GAMEEVENT);
+        GFL_MessageDataLoadStringBuffer(msgData, trainers->message.id, work->stringBuffer);
+        GFL_MessageDataFree(msgData);
     } else {
-        work->stringBuffer = PMSData_ToString(&trainers[index].message, HEAPID_GAMEEVENT);
+        work->stringBuffer = EasyChatData_ToString(&trainers[index].message, HEAPID_GAMEEVENT);
     }
-    CopyActorWPos(FindFieldActor(GameData_GetMMSys(gameData), actorId), &work->pos);
-    work->msgWin = ActorMsgWin_CheckAndCreate(messageBGSystem, 1, &work->pos, work->stringBuffer, 0, 0);
+    CopyActorWPosition(FindFieldActor(GameData_GetMMSystem(gameData), actorId), &work->pos);
+    work->msgWin = ActorMessageWindow_CheckAndCreate(messageBGSystem, 1, &work->pos, work->stringBuffer, 0, 0);
     return event;
 }
 
@@ -161,19 +162,19 @@ static GameEventReturnCode EventBattleInstTrainerMessage_Callback(GameEvent *eve
 
     switch (*state) {
     case 0:
-        if (MsgBGPrinter_TalkWinMain(work->msgWin) == TRUE) {
+        if (MessageBGPrinter_TalkWindowMain(work->msgWin) == TRUE) {
             (*state)++;
         }
         break;
     case 1:
         if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
-            MsgBGPrinter_DeleteTalkWin(work->msgWin);
+            MessageBGPrinter_DeleteTalkWindow(work->msgWin);
             (*state)++;
         }
         break;
     case 2:
-        if (MsgBGPrinter_WaitTalkWinClose(work->msgWin) == TRUE) {
-            GFL_StrBufFree(work->stringBuffer);
+        if (MessageBGPrinter_WaitTalkWindowClose(work->msgWin) == TRUE) {
+            GFL_StringBufFree(work->stringBuffer);
             return GAMEEVENT_DONE;
         }
         break;

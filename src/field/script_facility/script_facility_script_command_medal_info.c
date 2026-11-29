@@ -34,8 +34,8 @@ BOOL ScriptCommand_Medalinfo_ShowMedalInfo(VM *vm, FieldScriptEnv *env) {
     medal = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_LAST_MEDAL, NULL);
     medalCount = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_MEDAL_COUNT, NULL);
     rank = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_MEDAL_RANK, NULL);
-    param->nameBuf = GFL_StrBufCreate(8, HEAPID_GAMEEVENT);
-    GFL_StrBufLoadString(param->nameBuf, name);
+    param->nameBuf = GFL_StringBufCreate(8, HEAPID_GAMEEVENT);
+    GFL_StringBufLoadString(param->nameBuf, name);
     param->name = param->nameBuf;
     param->medal = medal;
     param->year = (date >> 9) & 0x7f;
@@ -56,7 +56,7 @@ BOOL ScriptCommand_Medalinfo_ShowMedalInfo(VM *vm, FieldScriptEnv *env) {
 static void JoinAvenueCommand_FreeMedalInfo(void *arg) {
     MedalInfoParam *param = arg;
 
-    GFL_StrBufFree(param->nameBuf);
+    GFL_StringBufFree(param->nameBuf);
     GFL_HeapFree(param);
 }
 

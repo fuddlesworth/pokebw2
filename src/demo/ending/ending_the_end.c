@@ -93,8 +93,8 @@ static BOOL TheEnd_Init(GameProc *proc, u32 *state, void *param, void *work) {
     wk->graphic = TheEndGraphic_Create(1, wk->heapId);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, wk->heapId);
     wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
-    GFL_BGSysSetBGPriority(1, 1);
-    GFL_BGSysSetBGPriority(2, 0);
+    GFL_BGSystemSetBGPriority(1, 1);
+    GFL_BGSystemSetBGPriority(2, 0);
     wk->vblankTask = GFL_VBlankTCBAdd(TheEnd_VBlank, wk, 1);
     TheEnd_LoadGraphics(wk);
     if (getGameVersion() == VERSION_WHITE2) {
@@ -109,7 +109,7 @@ static BOOL TheEnd_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     int i;
 
     for (i = 0; i < NELEMS(sUnusedBGSetups); i++) {
-        GFL_BGSysReleaseBG(sUnusedBGSetups[i].bg);
+        GFL_BGSystemReleaseBG(sUnusedBGSetups[i].bg);
     }
     G2S_BlendNone();
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
@@ -178,18 +178,18 @@ static void TheEnd_VBlank(TCB *tcb, void *data) {
 }
 
 static void TheEnd_LoadGraphics(TheEndWork *work) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_THE_END, work->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_THE_END, work->heapId);
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 2, PALTYPE_MAIN_BG, 0, 0, work->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 3, BG_PICTURE, 0, 0, FALSE, work->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 5, BG_PICTURE, 0, 0, FALSE, work->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 3, BG_PICTURE, 0, 0, FALSE, work->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 5, BG_PICTURE, 0, 0, FALSE, work->heapId);
     if (getGameVersion() == VERSION_WHITE2) {
-        GFL_BGSysSetScrPaletteNo(BG_PICTURE, 0, 0, 32, 24, 1);
+        GFL_BGSystemSetScriptPaletteNumber(BG_PICTURE, 0, 0, 32, 24, 1);
     }
     GFL_ArcToolFree(arc);
-    GFL_BGSysLoadScr(BG_PICTURE);
-    GFL_BGSysSetBGEnabled(BG_PICTURE, TRUE);
-    GFL_BGSysSetBGEnabled(BG_UNUSED, FALSE);
+    GFL_BGSystemLoadScript(BG_PICTURE);
+    GFL_BGSystemSetBGEnabled(BG_PICTURE, TRUE);
+    GFL_BGSystemSetBGEnabled(BG_UNUSED, FALSE);
 }
 
 static void TheEnd_Unused(TheEndWork *work) {

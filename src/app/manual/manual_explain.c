@@ -157,12 +157,12 @@ static void ManualExplain_VBlank(TCB *tcb, void *data) {
 static void ManualExplain_LoadGraphics(ManualExplain *explain) {
     GFL_G2DIOLoadArcNCLRDefault(explain->common->arc, MANUAL_ARC_BG_NCLR, PALTYPE_SUB_BG, 0, 2 * 0x20,
                                 explain->common->heapId);
-    GFL_BGSysLoadArcNCGRStatic(explain->common->arc, MANUAL_ARC_BG_NCGR, 4, 0, 0, FALSE, explain->common->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(explain->common->arc, MANUAL_ARC_BG_NCGR, 4, 0, 0, FALSE, explain->common->heapId);
     GFL_G2DIOLoadNSCRAsync(explain->common->arc, MANUAL_ARC_EXPLAIN_NSCR, 4, 0, 0, 0, FALSE, explain->common->heapId);
 }
 
 static void ManualExplain_QueueScreen(ManualExplain *explain) {
-    GFL_BGSysQueueScrLoad(4);
+    GFL_BGSystemQueueScriptLoad(4);
 }
 
 static void ManualExplain_FreeGraphics(ManualExplain *explain) {
@@ -175,19 +175,19 @@ static void ManualExplain_CreateWindows(ManualExplain *explain) {
     for (i = 0; i < WINDOW_COUNT; i++) {
         const ManualWindowSetup *setup = &sManualExplainWindows[i];
 
-        explain->windows[i] = BmpWin_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height,
-                                                   setup->palette, setup->fromEnd);
-        GFL_BitmapFill(BmpWin_GetBitmap(explain->windows[i]), 0);
-        BmpWin_FlushChar(explain->windows[i]);
+        explain->windows[i] = BmpWindow_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height,
+                                                      setup->palette, setup->fromEnd);
+        GFL_BitmapFill(BmpWindow_GetBitmap(explain->windows[i]), 0);
+        BmpWindow_FlushChar(explain->windows[i]);
         explain->printing[i] = FALSE;
     }
     explain->queues[WINDOW_UNUSED] = explain->common->titleQueue;
     explain->queues[WINDOW_TITLE] = explain->common->titleQueue;
     explain->queues[WINDOW_TEXT] = explain->common->queue;
-    str = GFL_MsgDataLoadStrbufNew(explain->common->messageManual, explain->param->titleMessage);
-    PrintQueue_PrintColor(explain->queues[WINDOW_TITLE], BmpWin_GetBitmap(explain->windows[WINDOW_TITLE]), 0, 1, str,
+    str = GFL_MessageDataLoadStringBufferNew(explain->common->messageManual, explain->param->titleMessage);
+    PrintQueue_PrintColor(explain->queues[WINDOW_TITLE], BmpWindow_GetBitmap(explain->windows[WINDOW_TITLE]), 0, 1, str,
                           explain->common->font, TITLE_COLOR);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
     explain->printing[WINDOW_TITLE] = TRUE;
     ManualExplain_UpdateWindows(explain);
 }
@@ -198,10 +198,10 @@ static void ManualExplain_FreeWindows(ManualExplain *explain) {
     for (i = 0; i < WINDOW_COUNT; i++) {
         explain->printing[i] = FALSE;
         PrintQueue_Clear(explain->queues[i]);
-        BmpWin_ClearScreen(explain->windows[i]);
-        BmpWin_Free(explain->windows[i]);
+        BmpWindow_ClearScreen(explain->windows[i]);
+        BmpWindow_Free(explain->windows[i]);
     }
-    GFL_BGSysQueueScrLoad(5);
+    GFL_BGSystemQueueScriptLoad(5);
 }
 
 // Shows the windows whose text their queue has printed
@@ -210,12 +210,12 @@ static void ManualExplain_UpdateWindows(ManualExplain *explain) {
 
     for (i = 0; i < WINDOW_COUNT; i++) {
         if (explain->printing[i]) {
-            if (!PrintQueue_IsBitmapPending(explain->queues[i], BmpWin_GetBitmap(explain->windows[i]))) {
+            if (!PrintQueue_IsBitmapPending(explain->queues[i], BmpWindow_GetBitmap(explain->windows[i]))) {
                 BmpWin *window = explain->windows[i];
 
-                BmpWin_FlushChar(window);
-                BmpWin_FlushMap(window);
-                GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
+                BmpWindow_FlushChar(window);
+                BmpWindow_FlushMap(window);
+                GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
                 explain->printing[i] = FALSE;
             }
         }
@@ -226,11 +226,11 @@ static void ManualExplain_PrintPage(ManualExplain *explain) {
     StrBuf *str;
 
     PrintQueue_Clear(explain->queues[WINDOW_TEXT]);
-    GFL_BitmapFill(BmpWin_GetBitmap(explain->windows[WINDOW_TEXT]), 0);
-    str = GFL_MsgDataLoadStrbufNew(explain->common->messageManual, explain->param->pages[explain->page].msg);
-    PrintQueue_PrintColor(explain->queues[WINDOW_TEXT], BmpWin_GetBitmap(explain->windows[WINDOW_TEXT]), 4, 6, str,
+    GFL_BitmapFill(BmpWindow_GetBitmap(explain->windows[WINDOW_TEXT]), 0);
+    str = GFL_MessageDataLoadStringBufferNew(explain->common->messageManual, explain->param->pages[explain->page].msg);
+    PrintQueue_PrintColor(explain->queues[WINDOW_TEXT], BmpWindow_GetBitmap(explain->windows[WINDOW_TEXT]), 4, 6, str,
                           explain->common->font, TEXT_COLOR);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
     explain->printing[WINDOW_TEXT] = TRUE;
     ManualExplain_UpdateWindows(explain);
     ManualCommon_LoadImage(explain->common, explain->param->pages[explain->page].image);

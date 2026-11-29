@@ -52,22 +52,22 @@ StaActButton *StageButton_InitSystem(HeapID heapId, StaActing *stage, MusicalPok
 void StageButton_TermSystem(StaActButton *sys) {
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     if (sys->itemIds[0] != STAGE_ITEM_NONE) {
-        ClActor_Delete(sys->buttons[0]);
+        CellActor_Delete(sys->buttons[0]);
     }
     if (sys->itemIds[1] != STAGE_ITEM_NONE) {
-        ClActor_Delete(sys->buttons[1]);
+        CellActor_Delete(sys->buttons[1]);
     }
-    ClActor_Delete(sys->effect);
-    ClActSys_FreePltt(sys->palettes[0]);
-    ClActSys_FreeChars(sys->chars[0]);
-    ClActSys_FreeCellAnims(sys->cellAnims[0]);
-    ClActSys_FreePltt(sys->palettes[1]);
-    ClActSys_FreeChars(sys->chars[1]);
-    ClActSys_FreeCellAnims(sys->cellAnims[1]);
-    ClActSys_FreePltt(sys->palettes[2]);
-    ClActSys_FreeChars(sys->chars[2]);
-    ClActSys_FreeCellAnims(sys->cellAnims[2]);
-    ClActUnit_Delete(sys->clactUnit);
+    CellActor_Delete(sys->effect);
+    CellActorSystem_FreePltt(sys->palettes[0]);
+    CellActorSystem_FreeChars(sys->chars[0]);
+    CellActorSystem_FreeCellAnims(sys->cellAnims[0]);
+    CellActorSystem_FreePltt(sys->palettes[1]);
+    CellActorSystem_FreeChars(sys->chars[1]);
+    CellActorSystem_FreeCellAnims(sys->cellAnims[1]);
+    CellActorSystem_FreePltt(sys->palettes[2]);
+    CellActorSystem_FreeChars(sys->chars[2]);
+    CellActorSystem_FreeCellAnims(sys->cellAnims[2]);
+    CellActorUnit_Delete(sys->clactUnit);
     GFL_HeapFree(sys);
 }
 
@@ -82,7 +82,7 @@ void StageButton_UpdateSystem(StaActButton *sys) {
 
         G2x_SetBlendBrightness_(REG_DB_BLDCNT_ADDR, 0x10, 0);
         if (hit != TOUCH_RECT_NONE && sys->itemIds[hit] != STAGE_ITEM_NONE && sys->used[hit] == FALSE) {
-            ClActorPos pos;
+            CellActorPosition pos;
 
             if (hit == 0) {
                 StageActing_UseItem(sys->stage, STAGE_BUTTON_EQUIP_LEFT);
@@ -96,9 +96,9 @@ void StageButton_UpdateSystem(StaActButton *sys) {
             sys->selected = hit;
             pos.x = hit == 0 ? 32 : 224;
             pos.y = 128;
-            ClActor_RestartAnim(sys->effect);
-            ClActor_SetVisible(sys->effect, TRUE);
-            ClActor_SetSurfacePos(sys->effect, &pos, CLACT_SURFACE_SUB);
+            CellActor_RestartAnim(sys->effect);
+            CellActor_SetVisible(sys->effect, TRUE);
+            CellActor_SetSurfacePosition(sys->effect, &pos, CELL_ACTOR_SURFACE_SUB);
             GCTX_HIDSetUsingTouch(TRUE);
         }
     }
@@ -106,16 +106,16 @@ void StageButton_UpdateSystem(StaActButton *sys) {
         if (StageActing_IsUsingItem(sys->stage) == FALSE) {
             if (sys->pressed == FALSE) {
                 sys->active = TRUE;
-                ClActor_SetVisible(sys->buttons[sys->selected], FALSE);
-                ClActor_SetVisible(sys->items[sys->selected], FALSE);
+                CellActor_SetVisible(sys->buttons[sys->selected], FALSE);
+                CellActor_SetVisible(sys->items[sys->selected], FALSE);
                 sys->selected = STAGE_BUTTON_NONE;
             }
         } else if (sys->pressed == TRUE) {
             sys->pressed = FALSE;
         }
     }
-    if (ClActor_IsVisible(sys->effect) == TRUE && ClActor_IsAnimActive(sys->effect) == FALSE) {
-        ClActor_SetVisible(sys->effect, FALSE);
+    if (CellActor_IsVisible(sys->effect) == TRUE && CellActor_IsAnimActive(sys->effect) == FALSE) {
+        CellActor_SetVisible(sys->effect, FALSE);
     }
 }
 
@@ -123,27 +123,27 @@ static void StageButton_InitGraphic(StaActButton *sys) {
     u8 i;
     MusItemData *itemData = StageActing_GetItemData(sys->stage);
     ArcTool *arc;
-    ClActorSetup setup;
-    ClActorSetup effectSetup;
+    CellActorSetup setup;
+    CellActorSetup effectSetup;
 
-    sys->clactUnit = ClActUnit_Create(5, 0, sys->heapId);
-    ClActUnit_UseSystemRenderer(sys->clactUnit);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_MUSICAL, sys->heapId);
-    sys->palettes[0] = ClActSys_LoadPlttRange(arc, 0, CLACT_VRAM_SUB, 0, 0, 2, sys->heapId);
-    sys->chars[0] = ClActSys_LoadChars(arc, 6, FALSE, CLACT_VRAM_SUB, sys->heapId);
-    sys->cellAnims[0] = ClActSys_LoadCellAnims(arc, 18, 21, sys->heapId);
-    sys->palettes[1] = ClActSys_LoadPlttRange(arc, 1, CLACT_VRAM_SUB, 0x40, 0, 1, sys->heapId);
-    sys->chars[1] = ClActSys_LoadChars(arc, 7, FALSE, CLACT_VRAM_SUB, sys->heapId);
-    sys->cellAnims[1] = ClActSys_LoadCellAnims(arc, 19, 22, sys->heapId);
+    sys->clactUnit = CellActorUnit_Create(5, 0, sys->heapId);
+    CellActorUnit_UseSystemRenderer(sys->clactUnit);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_MUSICAL, sys->heapId);
+    sys->palettes[0] = CellActorSystem_LoadPlttRange(arc, 0, CELL_ACTOR_VRAM_SUB, 0, 0, 2, sys->heapId);
+    sys->chars[0] = CellActorSystem_LoadChars(arc, 6, FALSE, CELL_ACTOR_VRAM_SUB, sys->heapId);
+    sys->cellAnims[0] = CellActorSystem_LoadCellAnims(arc, 18, 21, sys->heapId);
+    sys->palettes[1] = CellActorSystem_LoadPlttRange(arc, 1, CELL_ACTOR_VRAM_SUB, 0x40, 0, 1, sys->heapId);
+    sys->chars[1] = CellActorSystem_LoadChars(arc, 7, FALSE, CELL_ACTOR_VRAM_SUB, sys->heapId);
+    sys->cellAnims[1] = CellActorSystem_LoadCellAnims(arc, 19, 22, sys->heapId);
     GFL_ArcToolFree(arc);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_MUSICAL_SHOT, sys->heapId);
-    sys->palettes[2] = ClActSys_LoadPltt(arc, 0, CLACT_VRAM_SUB, 0x60, sys->heapId);
-    sys->chars[2] = ClActSys_LoadChars(arc, 26, FALSE, CLACT_VRAM_SUB, sys->heapId);
-    sys->cellAnims[2] = ClActSys_LoadCellAnims(arc, 18, 22, sys->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_MUSICAL_SHOT, sys->heapId);
+    sys->palettes[2] = CellActorSystem_LoadPltt(arc, 0, CELL_ACTOR_VRAM_SUB, 0x60, sys->heapId);
+    sys->chars[2] = CellActorSystem_LoadChars(arc, 26, FALSE, CELL_ACTOR_VRAM_SUB, sys->heapId);
+    sys->cellAnims[2] = CellActorSystem_LoadCellAnims(arc, 18, 22, sys->heapId);
     GFL_ArcToolFree(arc);
     for (i = 0; i < 2; i++) {
         if (sys->itemIds[i] != STAGE_ITEM_NONE) {
-            u32 size = MusItemData_GetTexSize(MusItemData_GetItem(itemData, sys->itemIds[i]));
+            u32 size = MusicalItemData_GetTexSize(MusicalItemData_GetItem(itemData, sys->itemIds[i]));
 
             if (i == 0) {
                 setup.x = 32;
@@ -154,13 +154,13 @@ static void StageButton_InitGraphic(StaActButton *sys) {
             setup.sequence = i;
             setup.priority = 10;
             setup.bgPriority = 0;
-            sys->buttons[i] = ClActor_Create(sys->clactUnit, sys->chars[0], sys->palettes[0], sys->cellAnims[0], &setup,
-                                             CLACT_SURFACE_SUB, sys->heapId);
+            sys->buttons[i] = CellActor_Create(sys->clactUnit, sys->chars[0], sys->palettes[0], sys->cellAnims[0],
+                                               &setup, CELL_ACTOR_SURFACE_SUB, sys->heapId);
             setup.sequence = 0;
-            sys->items[i] = ClActor_Create(sys->clactUnit, sys->chars[1], sys->palettes[1], sys->cellAnims[1], &setup,
-                                           CLACT_SURFACE_SUB, sys->heapId);
-            ClActor_SetVisible(sys->buttons[i], FALSE);
-            ClActor_SetVisible(sys->items[i], FALSE);
+            sys->items[i] = CellActor_Create(sys->clactUnit, sys->chars[1], sys->palettes[1], sys->cellAnims[1], &setup,
+                                             CELL_ACTOR_SURFACE_SUB, sys->heapId);
+            CellActor_SetVisible(sys->buttons[i], FALSE);
+            CellActor_SetVisible(sys->items[i], FALSE);
             StageButton_LoadItemTexture(sys, i, sys->itemIds[i], size);
         }
     }
@@ -169,10 +169,10 @@ static void StageButton_InitGraphic(StaActButton *sys) {
     effectSetup.sequence = 0;
     effectSetup.priority = 0;
     effectSetup.bgPriority = 0;
-    sys->effect = ClActor_Create(sys->clactUnit, sys->chars[2], sys->palettes[2], sys->cellAnims[2], &effectSetup,
-                                 CLACT_SURFACE_SUB, sys->heapId);
-    ClActor_SetVisible(sys->effect, FALSE);
-    ClActor_SetAutoAnim(sys->effect, TRUE);
+    sys->effect = CellActor_Create(sys->clactUnit, sys->chars[2], sys->palettes[2], sys->cellAnims[2], &effectSetup,
+                                   CELL_ACTOR_SURFACE_SUB, sys->heapId);
+    CellActor_SetVisible(sys->effect, FALSE);
+    CellActor_SetAutoAnim(sys->effect, TRUE);
 }
 
 // Copies the prop's texture, of the BillboardActor size `size`, into the characters of the prop's cell
@@ -192,13 +192,13 @@ static void StageButton_LoadItemTexture(StaActButton *sys, u8 index, u16 itemId,
     u32 xStart;
     u8 *texData;
 
-    file = GFL_ArcSysReadHeapNewLZ(ARCID_MUSICAL_ITEM, itemId, FALSE, sys->heapId);
+    file = GFL_ArcSystemReadHeapNewLZ(ARCID_MUSICAL_ITEM, itemId, FALSE, sys->heapId);
     tex = NNS_G3dGetTex(file);
     texData = (u8 *)tex + tex->texInfo.ofsTex;
     plttOffset = tex->plttInfo.ofsPlttData;
     texSize = tex->texInfo.sizeTex << 3;
     plttSize = tex->plttInfo.sizePltt << 3;
-    charAddr = ClActSys_GetCharVramAddr(sys->chars[0], TRUE);
+    charAddr = CellActorSystem_GetCharVramAddr(sys->chars[0], TRUE);
     charAddr += index << 11;
 
     DC_FlushRange((u8 *)tex + plttOffset, plttSize);
@@ -246,12 +246,12 @@ static void StageButton_LoadItemTexture(StaActButton *sys, u8 index, u16 itemId,
 
 void StageButton_SetShowFlag(StaActButton *sys, BOOL show) {
     if (sys->itemIds[0] != STAGE_ITEM_NONE) {
-        ClActor_SetVisible(sys->buttons[0], show);
-        ClActor_SetVisible(sys->items[0], show);
+        CellActor_SetVisible(sys->buttons[0], show);
+        CellActor_SetVisible(sys->items[0], show);
     }
     if (sys->itemIds[1] != STAGE_ITEM_NONE) {
-        ClActor_SetVisible(sys->buttons[1], show);
-        ClActor_SetVisible(sys->items[1], show);
+        CellActor_SetVisible(sys->buttons[1], show);
+        CellActor_SetVisible(sys->items[1], show);
     }
     sys->active = show;
 }

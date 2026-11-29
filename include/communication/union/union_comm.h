@@ -151,7 +151,7 @@ typedef struct {
     s32 boxCheck;
     s16 wait; // frames
     s16 result;
-    u8 prevStep;
+    u8 previousStep;
     u8 nextStep;
     u8 phase; // of the step, UNION_PHASE_*
     u8 seq;
@@ -286,7 +286,7 @@ struct UnionSystem {
     u32 unk281C;
     StrBuf *msgbuf; // the message, and with its words set
     StrBuf *fmtbuf;
-    u8 msgPrinting;
+    u8 messagePrinting;
     u8 beaconReady;
     u8 fieldActive;
     u8 entryReply;      // 1 when this machine's entry request was accepted, 2 when refused
@@ -305,7 +305,7 @@ struct UnionSystem {
         UnionApp *uniapp;
         Regulation *regulation;
         RegulationPrintMsg
-            *rpm; // the regulation's rules printed, from PokeRegulation_CreatePrintMsg (the name is the ROM's)
+            *rpm; // the regulation's rules printed, from PokemonRegulation_CreatePrintMessage (the name is the ROM's)
         PartySelectList *partySelect;
         PokeParty *boxParty; // the Battle Box as a party
         TrainerCardParam *cardParam;

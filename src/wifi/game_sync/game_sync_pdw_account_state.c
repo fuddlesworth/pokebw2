@@ -36,7 +36,7 @@ struct PdwAccWork {
     NHttpRap *http;
     PdwAccDisp *disp;
     PdwAccMessage *msg;
-    AppTaskMenu *yesNo;
+    AppTaskMenu *yesNumber;
     u32 unk18;
     SaveControl *save;
     GameData *gameData;
@@ -77,7 +77,7 @@ static BOOL PdwAcc_ProcInit(GameProc *proc, u32 *state, void *param, void *work)
 static BOOL PdwAcc_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL PdwAcc_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
 
-const GameProcFunctions PDWACC_PROC_FUNCTIONS = {
+const GameProcFunctions PDW_ACCOUNT_PROC_FUNCTIONS = {
     PdwAcc_ProcInit,
     PdwAcc_ProcMain,
     PdwAcc_ProcExit,
@@ -121,7 +121,7 @@ static void PdwAcc_StateWaitFadeOut(PdwAccWork *wk) {
 
 static void PdwAcc_StateFadeOut(PdwAccWork *wk) {
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_WHITE, 6, 1, wk->heapId);
-    GFL_SndBGMFadeOut(6);
+    GFL_SoundBGMFadeOut(6);
     PdwAcc_ChangeState(wk, PdwAcc_StateWaitFadeOut, 231);
 }
 
@@ -215,21 +215,21 @@ static void PdwAcc_StateCreateStart(PdwAccWork *wk) {
 }
 
 static void PdwAcc_StateCreateAnswer(PdwAccWork *wk) {
-    if (AppTaskMenu_IsFlashFinished(wk->yesNo)) {
-        if (AppTaskMenu_GetCursorPos(wk->yesNo) == 0) {
+    if (AppTaskMenu_IsFlashFinished(wk->yesNumber)) {
+        if (AppTaskMenu_GetCursorPosition(wk->yesNumber) == 0) {
             PdwAcc_ChangeState(wk, PdwAcc_StateCreateStart, 397);
         } else {
             PdwAcc_ChangeState(wk, PdwAcc_StateFadeOut, 400);
         }
         PdwAccMessage_ClearMessage(wk->msg);
-        AppTaskMenu_Free(wk->yesNo);
-        wk->yesNo = NULL;
+        AppTaskMenu_Free(wk->yesNumber);
+        wk->yesNumber = NULL;
     }
 }
 
 static void PdwAcc_StateCreateAsk(PdwAccWork *wk) {
     if (PdwAccMessage_IsPrintFinished(wk->msg)) {
-        wk->yesNo = PdwAccMessage_CreateYesNumber(wk->msg, PDW_ACCOUNT_YESNO_POSITION_UPPER);
+        wk->yesNumber = PdwAccMessage_CreateYesNumber(wk->msg, PDW_ACCOUNT_YESNO_POSITION_UPPER);
         PdwAcc_ChangeState(wk, PdwAcc_StateCreateAnswer, 422);
     }
 }
@@ -315,12 +315,12 @@ static BOOL PdwAcc_ProcInit(GameProc *proc, u32 *state, void *param, void *work)
     wk->disp = PdwAccDisplay_Create(wk->heapId);
     wk->msg = PdwAccMessage_Create(wk->heapId, TEXT_BANK_0107);
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, wk->heapId);
-    GFL_SndBGMPlay(SEQ_BGM_GAME_SYNC, SND_CHANNEL_MASK_ALL);
+    GFL_SoundBGMPlay(SEQ_BGM_GAME_SYNC, SND_CHANNEL_MASK_ALL);
     switch (pdwParam->mode) {
-    case PDWACC_MODE_CREATE:
+    case PDW_ACCOUNT_MODE_CREATE:
         PdwAcc_ChangeState(wk, PdwAcc_StateStart, 630);
         break;
-    case PDWACC_MODE_SHOW_ID:
+    case PDW_ACCOUNT_MODE_SHOW_ID:
         PdwAcc_ChangeState(wk, PdwAcc_StateShowIdOnly, 633);
         break;
     }
@@ -340,8 +340,8 @@ static BOOL PdwAcc_ProcMain(GameProc *proc, u32 *state, void *param, void *work)
         }
         done = FALSE;
     }
-    if (wk->yesNo != NULL) {
-        AppTaskMenu_Update(wk->yesNo);
+    if (wk->yesNumber != NULL) {
+        AppTaskMenu_Update(wk->yesNumber);
     }
     PdwAccDisplay_Main(wk->disp);
     PdwAccMessage_Main(wk->msg);
@@ -367,8 +367,8 @@ static BOOL PdwAcc_ProcMain(GameProc *proc, u32 *state, void *param, void *work)
 static BOOL PdwAcc_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
     PdwAccWork *wk = work;
 
-    if (wk->yesNo != NULL) {
-        AppTaskMenu_Free(wk->yesNo);
+    if (wk->yesNumber != NULL) {
+        AppTaskMenu_Free(wk->yesNumber);
     }
     PdwAccMessage_Free(wk->msg);
     PdwAccDisplay_Free(wk->disp);

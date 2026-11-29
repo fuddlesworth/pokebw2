@@ -5,7 +5,7 @@
 GameEvent *EncounterEffectCells_Create(GameSystem *gsys, Field *field) {
     VecFx32 pos = { 0, 0, FX32_CONST(264) };
 
-    EncounterEffect_LoadCaptureGridSubOvls(Field_GetEncEff(field));
+    EncounterEffect_LoadCaptureGridSubOvls(Field_GetEncounterEffect(field));
     return EncounterEffectCapture_CreateFlashEvent(gsys, &pos, EncounterEffectCells_CreateGridEvent,
                                                    EncounterEffectGrid_Draw);
 }

@@ -17,7 +17,7 @@ void UpdateScriptFieldWork(ScriptFieldWork *fieldWork, GameSystem *gsys) {
     MIi_CpuClear32(0, fieldWork, sizeof(ScriptFieldWork));
     fieldWork->field = field;
     if (field != NULL) {
-        fieldWork->messageBGSystem = Field_GetMsgBGSys(field);
+        fieldWork->messageBGSystem = Field_GetMessageBGSystem(field);
     }
 }
 
@@ -39,12 +39,12 @@ ScriptWork *ScriptWork_Create(HeapID heapId, GameSystem *gsys, GameEvent *event,
     work->reducedFeatureLevel = reduced;
     if (reduced == 0) {
         work->wordSet = GFL_WordSetSystemCreate(0x1c, 0x40, heapId);
-        work->mainStrBuf = GFL_StrBufCreate(0x500, heapId);
-        work->altStrBuf = GFL_StrBufCreate(0x500, heapId);
+        work->mainStringBuf = GFL_StringBufCreate(0x500, heapId);
+        work->altStringBuf = GFL_StringBufCreate(0x500, heapId);
     } else {
         work->wordSet = NULL;
-        work->mainStrBuf = NULL;
-        work->altStrBuf = NULL;
+        work->mainStringBuf = NULL;
+        work->altStringBuf = NULL;
     }
     work->subwork = InitScriptSubwork(work, heapId);
     UpdateScriptFieldWork(&work->fieldWork, gsys);
@@ -59,11 +59,11 @@ void ScriptWork_Free(ScriptWork *work) {
     if (work->wordSet != NULL) {
         GFL_WordSetSystemFree(work->wordSet);
     }
-    if (work->mainStrBuf != NULL) {
-        GFL_StrBufFree(work->mainStrBuf);
+    if (work->mainStringBuf != NULL) {
+        GFL_StringBufFree(work->mainStringBuf);
     }
-    if (work->altStrBuf != NULL) {
-        GFL_StrBufFree(work->altStrBuf);
+    if (work->altStringBuf != NULL) {
+        GFL_StringBufFree(work->altStringBuf);
     }
     FreeScriptSubwork(work->subwork);
     GFL_HeapFree(work);
@@ -90,12 +90,12 @@ WordSet *ScriptWork_GetWordSet(ScriptWork *work) {
     return work->wordSet;
 }
 
-StrBuf *ScriptWork_GetMainStrBuf(ScriptWork *work) {
-    return work->mainStrBuf;
+StrBuf *ScriptWork_GetMainStringBuf(ScriptWork *work) {
+    return work->mainStringBuf;
 }
 
-StrBuf *ScriptWork_GetAltStrBuf(ScriptWork *work) {
-    return work->altStrBuf;
+StrBuf *ScriptWork_GetAltStringBuf(ScriptWork *work) {
+    return work->altStringBuf;
 }
 
 void ScriptWork_SetSignFont(ScriptWork *work, Font *font) {
@@ -150,7 +150,7 @@ u16 *ScriptWork_GetWorkAddr(ScriptWork *work, GameData *gameData, u16 id) {
         return NULL;
     }
     if (id < 0x8000) {
-        return EventWork_GetWkPtr(eventWork, id);
+        return EventWork_GetWorkPtr(eventWork, id);
     }
     if (id < 0xc000) {
         return ScriptWork_GetLocalWork(work, id);

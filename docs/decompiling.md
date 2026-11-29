@@ -51,7 +51,7 @@ fallback. Both operations validate all requested owners before changing any vers
 external-static check because the C object is no longer linked.
 A static that the check reports as called from another module through an ambiguous relocation
 (`module:overlays(11,27)`) can be a call to the other overlay's function at the same address, which the delinker
-binds to the first overlay's symbol: ARM9 main's `WordSet_LoadFestivalMission` calls overlay 27's `FestMission_Load`,
+binds to the first overlay's symbol: ARM9 main's `WordSet_LoadFestivalMission` calls overlay 27's `FunfestMission_Load`,
 at overlay 11's `gsiXmlUtilWriteString`. Fix the relocation with `config_fixes.py reloc-module` (`docs/configs.md`).
 
 `tools/decomp/check_section_bounds.py` checks overlay 036's source-file boundaries against the configured symbol

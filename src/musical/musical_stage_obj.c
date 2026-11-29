@@ -54,7 +54,7 @@ static void StageObj_UpdateObj(StaActObjSys *sys, StageObj *obj) {
         pos.x = (obj->pos.x - scroll) / 16;
         pos.y = (FX32_CONST(192) - obj->pos.y) / 16;
         pos.z = obj->pos.z;
-        BillboardActorScene_SetActorPos(sys->billboardActor, obj->actor, &pos);
+        BillboardActorScene_SetActorPosition(sys->billboardActor, obj->actor, &pos);
         obj->update = FALSE;
     }
 }

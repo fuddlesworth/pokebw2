@@ -108,7 +108,7 @@ void PokedexDetailCommon_GoNext(PokedexDetailCommon *common) {
         if (*common->index >= common->count) {
             *common->index = 0;
         }
-    } while (*common->index != start && !PokeDex_IsSeen(pokedex, common->list[*common->index]));
+    } while (*common->index != start && !PokemonDex_IsSeen(pokedex, common->list[*common->index]));
 }
 
 void PokedexDetailCommon_GoPrevious(PokedexDetailCommon *common) {
@@ -121,7 +121,7 @@ void PokedexDetailCommon_GoPrevious(PokedexDetailCommon *common) {
         } else {
             (*common->index)--;
         }
-    } while (*common->index != start && !PokeDex_IsSeen(pokedex, common->list[*common->index]));
+    } while (*common->index != start && !PokemonDex_IsSeen(pokedex, common->list[*common->index]));
 }
 
 PokedexDetailBlend *PokedexDetailBlend_Create(HeapID heapId) {
@@ -212,8 +212,9 @@ static void PokedexDetailBlend_Apply(u32 screen, PokedexDetailBlend *blend) {
 PokedexDetailPaletteFade *PokedexDetailPaletteFade_CreateEx(HeapID heapId, u16 buffers) {
     PokedexDetailPaletteFade *fade =
         GFL_HeapAllocate(heapId, sizeof(PokedexDetailPaletteFade), TRUE, "zukan_detail_common.c", 485);
-    fade->tcbBuffer = GFL_HeapAllocate(heapId, GFL_TCBMgrCalcAllocSize(2), TRUE, "zukan_detail_common.c", 488);
-    fade->tcbMgr = GFL_TCBMgrCreate(2, fade->tcbBuffer);
+    fade->tcbBuffer =
+        GFL_HeapAllocate(heapId, GFL_TCBManagerCalculationAllocSize(2), TRUE, "zukan_detail_common.c", 488);
+    fade->tcbMgr = GFL_TCBManagerCreate(2, fade->tcbBuffer);
     fade->palette = PaletteFade_Create(heapId);
     PaletteFade_SetTransferAll(fade->palette, 1);
     fade->buffers = buffers;
@@ -253,13 +254,13 @@ void PokedexDetailPaletteFade_Free(PokedexDetailPaletteFade *fade) {
         PaletteFade_FreeBuffer(fade->palette, 0);
     }
     PaletteFade_Free(fade->palette);
-    GFL_TCBMgrDelete(fade->tcbMgr);
+    GFL_TCBManagerDelete(fade->tcbMgr);
     GFL_HeapFree(fade->tcbBuffer);
     GFL_HeapFree(fade);
 }
 
 void PokedexDetailPaletteFade_Update(PokedexDetailPaletteFade *fade) {
-    GFL_TCBMgrUpdate(fade->tcbMgr);
+    GFL_TCBManagerUpdate(fade->tcbMgr);
     switch (fade->state) {
     case POKEDEX_DETAIL_PALFADE_SHOWN:
     case POKEDEX_DETAIL_PALFADE_HIDDEN:
@@ -360,35 +361,35 @@ PokedexDetailBackground *PokedexDetailBackground_Create(HeapID heapId, u32 page,
     } else {
         palType = PALTYPE_SUB_BG;
     }
-    arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, heapId);
     GFL_G2DIOLoadArcNCLR(arc, sBackgroundFiles[screen].nclr, palType, sBottomPalettes[screen][page] * 32,
                          bottomPalette * 32, 32, heapId);
     GFL_G2DIOLoadArcNCLR(arc, sBackgroundFiles[screen].nclr, palType, sTopPalettes[screen][page] * 32, topPalette * 32,
                          32, heapId);
-    background->chars = GFL_BGSysLoadArcNCGRDynamic(arc, sBackgroundFiles[screen].ncgr, bg, 0, FALSE, heapId);
+    background->chars = GFL_BGSystemLoadArcNCGRDynamic(arc, sBackgroundFiles[screen].ncgr, bg, 0, FALSE, heapId);
     nscr = sBackgroundFiles[screen].nscr;
     if (page == POKEDEX_DETAIL_PAGE_FORM - 1 && screen == 0) {
         nscr = 33;
     }
-    GFL_G2DIOLoadNSCRSync(arc, nscr, bg, 0, CHAR_POS(background->chars), 0, FALSE, heapId);
-    GFL_BGSysSetScrPaletteNo(bg, 0, 21, 32, 3, bottomPalette);
-    GFL_BGSysSetScrPaletteNo(bg, 0, 0, 32, 21, topPalette);
+    GFL_G2DIOLoadNSCRSync(arc, nscr, bg, 0, CHAR_POSITION(background->chars), 0, FALSE, heapId);
+    GFL_BGSystemSetScriptPaletteNumber(bg, 0, 21, 32, 3, bottomPalette);
+    GFL_BGSystemSetScriptPaletteNumber(bg, 0, 0, 32, 21, topPalette);
     GFL_ArcToolFree(arc);
-    GFL_BGSysQueueScrLoad(bg);
+    GFL_BGSystemQueueScriptLoad(bg);
     background->bg = bg;
     background->wait = 4;
     return background;
 }
 
 void PokedexDetailBackground_Free(PokedexDetailBackground *background) {
-    GFL_BGSysFreeCharMemory(background->bg, CHAR_POS(background->chars), CHAR_SIZE(background->chars));
+    GFL_BGSystemFreeCharMemory(background->bg, CHAR_POSITION(background->chars), CHAR_SIZE(background->chars));
     GFL_HeapFree(background);
 }
 
 // Scrolls the background by a pixel every few frames
 void PokedexDetailBackground_Update(PokedexDetailBackground *background) {
     if (background->wait == 0) {
-        GFL_BGSysMoveBGReq(background->bg, BG_MOVE_RIGHT, 1);
+        GFL_BGSystemMoveBGRequest(background->bg, BG_MOVE_RIGHT, 1);
         background->wait = 4;
     } else {
         background->wait--;
@@ -405,20 +406,20 @@ u32 PokedexDetail_LoadBG(BOOL loaded, HeapID heapId, u8 bg, u32 palettes, u8 pal
     if (bg >= 4) {
         palType = PALTYPE_SUB_BG;
     }
-    arc = GFL_ArcSysCreateFileHandle(arcId, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(arcId, heapId);
     if (!loaded) {
         GFL_G2DIOLoadArcNCLR(arc, nclr, palType, srcPalette * 32, palette * 32, palettes * 32, heapId);
     }
     if (!loaded) {
-        chars = GFL_BGSysLoadArcNCGRDynamic(arc, ncgr, bg, 0, FALSE, heapId);
+        chars = GFL_BGSystemLoadArcNCGRDynamic(arc, ncgr, bg, 0, FALSE, heapId);
     }
-    GFL_G2DIOLoadNSCRSync(arc, nscr, bg, 0, CHAR_POS(chars), 0, FALSE, heapId);
-    GFL_BGSysSetScrPaletteNo(bg, 0, 0, 32, 24, palette);
+    GFL_G2DIOLoadNSCRSync(arc, nscr, bg, 0, CHAR_POSITION(chars), 0, FALSE, heapId);
+    GFL_BGSystemSetScriptPaletteNumber(bg, 0, 0, 32, 24, palette);
     GFL_ArcToolFree(arc);
-    GFL_BGSysQueueScrLoad(bg);
+    GFL_BGSystemQueueScriptLoad(bg);
     return chars;
 }
 
 void PokedexDetail_FreeBG(u32 bg, u32 chars) {
-    GFL_BGSysFreeCharMemory(bg, CHAR_POS(chars), CHAR_SIZE(chars));
+    GFL_BGSystemFreeCharMemory(bg, CHAR_POSITION(chars), CHAR_SIZE(chars));
 }

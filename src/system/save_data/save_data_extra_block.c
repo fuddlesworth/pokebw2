@@ -17,17 +17,17 @@ void ExtraBlock20_Clear(void *block) {
 }
 
 u32 WorldTournamentDownloadNetData_GetSize(void) {
-    return sizeof(WbtDownloadData);
+    return sizeof(WorldTournamentDownloadNetData);
 }
 
 void WorldTournamentDownloadNetData_Clear(void *block) {
     MI_CpuFill8(block, 0, WorldTournamentDownloadNetData_GetSize());
 }
 
-BOOL WbtDownloadData_IsCRCValid(WbtDownloadData *download) {
+BOOL WorldTournamentDownloadNetData_IsCRCValid(WorldTournamentDownloadNetData *download) {
     u16 crc = download->crc;
 
-    if (crc == getCRC16(download, offsetof(WbtDownloadData, crc))) {
+    if (crc == getCRC16(download, offsetof(WorldTournamentDownloadNetData, crc))) {
         return TRUE;
     }
     return FALSE;

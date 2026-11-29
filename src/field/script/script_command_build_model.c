@@ -174,7 +174,7 @@ BOOL ScriptCommand_Buildmodel_BMHndAudioVisualAnimPlay(VM *vm, FieldScriptEnv *e
     if (handle != NULL) {
         FieldPropHandle_CallAnimCommand(handle, animation, 0);
         if (FieldPropHandle_GetAnimSoundID(handle, &soundId)) {
-            GFL_SndSEPlay(soundId);
+            GFL_SoundSEPlay(soundId);
         }
     }
     return FALSE;

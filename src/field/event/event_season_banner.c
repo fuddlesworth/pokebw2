@@ -71,7 +71,7 @@ u32 EventSeasonBanner_GetStayTime(EventSeasonBanner *wk);
 void EventSeasonBanner_InvokeCallback(EventSeasonBanner *wk);
 
 // Declared in reverse, as the compiler emits them in reverse order
-static const BGSysVRAMConfig SEASON_BANNER_VRAM_CONFIG = {
+static const BGSystemVRAMConfig SEASON_BANNER_VRAM_CONFIG = {
     GX_VRAM_BG_128_D,    GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_32_H,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_64_E,    GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_012_ABC, GX_VRAM_TEXPLTT_0_G,     GX_OBJVRAMMODE_CHAR_1D_64K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -91,7 +91,8 @@ static const BGSetup SEASON_BANNER_BG3_SETUP = {
     GX_BG_AREAOVER_XLU,
     FALSE,
 };
-static const BGSysLCDConfig SEASON_BANNER_LCD_CONFIG = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
+static const BGSystemLCDConfig SEASON_BANNER_LCD_CONFIG = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                            GX_BG0_AS_3D };
 
 GameEventReturnCode EventSeasonBanner_Callback(GameEvent *event, u32 *state, void *data) {
     EventSeasonBanner *wk = data;
@@ -189,27 +190,27 @@ void EventSeasonBanner_InitRenderer(EventSeasonBanner *wk) {
 }
 
 void EventSeasonBanner_InitRendererFieldOpen(EventSeasonBanner *wk) {
-    u32 enabled = GFL_BGSysGetEnabledBGsA();
+    u32 enabled = GFL_BGSystemGetEnabledBGsA();
 
     FieldG2D_SetLCDConfig();
-    GFL_BGSysSetEnabledBGsA(enabled);
-    GFL_BGSysSetBGPriority(0, 1);
-    GFL_BGSysSetBGPriority(SEASON_BANNER_BG, 0);
-    GFL_BGSysSetBGPriority(1, 3);
-    GFL_BGSysSetBGPriority(2, 3);
-    GFL_BGSysClearBG(SEASON_BANNER_BG);
+    GFL_BGSystemSetEnabledBGsA(enabled);
+    GFL_BGSystemSetBGPriority(0, 1);
+    GFL_BGSystemSetBGPriority(SEASON_BANNER_BG, 0);
+    GFL_BGSystemSetBGPriority(1, 3);
+    GFL_BGSystemSetBGPriority(2, 3);
+    GFL_BGSystemClearBG(SEASON_BANNER_BG);
 }
 
 void EventSeasonBanner_InitRendererStandalone(EventSeasonBanner *wk) {
-    GFL_BGSysSetVRAMBanks(&SEASON_BANNER_VRAM_CONFIG);
-    GFL_BGSysCreate(wk->heapId);
-    GFL_BGSysSetLCDConfig(&SEASON_BANNER_LCD_CONFIG);
-    GFL_BGSysCreateBG(SEASON_BANNER_BG, &SEASON_BANNER_BG3_SETUP, BGMODE_TEXT);
-    GFL_BGSysSetBGPriority(0, 1);
-    GFL_BGSysSetBGPriority(SEASON_BANNER_BG, 0);
-    GFL_BGSysSetBGPriority(1, 3);
-    GFL_BGSysSetBGPriority(2, 3);
-    GFL_BGSysClearBG(SEASON_BANNER_BG);
+    GFL_BGSystemSetVRAMBanks(&SEASON_BANNER_VRAM_CONFIG);
+    GFL_BGSystemCreate(wk->heapId);
+    GFL_BGSystemSetLCDConfig(&SEASON_BANNER_LCD_CONFIG);
+    GFL_BGSystemCreateBG(SEASON_BANNER_BG, &SEASON_BANNER_BG3_SETUP, BGMODE_TEXT);
+    GFL_BGSystemSetBGPriority(0, 1);
+    GFL_BGSystemSetBGPriority(SEASON_BANNER_BG, 0);
+    GFL_BGSystemSetBGPriority(1, 3);
+    GFL_BGSystemSetBGPriority(2, 3);
+    GFL_BGSystemClearBG(SEASON_BANNER_BG);
 }
 
 void EventSeasonBanner_FreeRenderer(EventSeasonBanner *wk) {
@@ -227,8 +228,8 @@ void EventSeasonBanner_FreeRendererFieldOpen(EventSeasonBanner *wk) {
 }
 
 void EventSeasonBanner_FreeRendererStandalone(EventSeasonBanner *wk) {
-    GFL_BGSysReleaseBG(SEASON_BANNER_BG);
-    GFL_BGSysFree();
+    GFL_BGSystemReleaseBG(SEASON_BANNER_BG);
+    GFL_BGSystemFree();
 }
 
 void EventSeasonBanner_LoadGraphics(u8 season, HeapID heapId) {
@@ -263,21 +264,21 @@ void EventSeasonBanner_LoadGraphics(u8 season, HeapID heapId) {
         break;
     }
 
-    handle = GFL_ArcSysCreateFileHandle(ARCID_SEASON_BANNER, heapId);
+    handle = GFL_ArcSystemCreateFileHandle(ARCID_SEASON_BANNER, heapId);
 
     file = GFL_ArcToolReadHeapNew(handle, paletteId, heapId);
     NNS_G2dGetUnpackedPaletteData(file, &palette);
-    GFL_BGSysUploadStdPalette(SEASON_BANNER_BG, palette->pRawData, 0x20, 0);
+    GFL_BGSystemUploadStdPalette(SEASON_BANNER_BG, palette->pRawData, 0x20, 0);
     GFL_HeapFree(file);
 
     file = GFL_ArcToolReadHeapNew(handle, characterId, heapId);
     NNS_G2dGetUnpackedBGCharacterData(file, &character);
-    GFL_BGSysLoadChar(SEASON_BANNER_BG, character->pRawData, character->szByte, 0);
+    GFL_BGSystemLoadChar(SEASON_BANNER_BG, character->pRawData, character->szByte, 0);
     GFL_HeapFree(file);
 
     file = GFL_ArcToolReadHeapNew(handle, screenId, heapId);
     NNS_G2dGetUnpackedScreenData(file, &screen);
-    GFL_BGSysLoadScrCore(SEASON_BANNER_BG, screen->rawData, screen->szByte, 0);
+    GFL_BGSystemLoadScriptCore(SEASON_BANNER_BG, screen->rawData, screen->szByte, 0);
     GFL_HeapFree(file);
 
     GFL_ArcToolFree(handle);
@@ -359,8 +360,8 @@ void EventSeasonBanner_ProcessState(EventSeasonBanner *wk, u32 *state, u32 newSt
         EventSeasonBanner_LoadGraphics(wk->season, wk->heapId);
         break;
     case SEASON_BANNER_STATE_FADE_IN:
-        GFL_BGSysSetBGEnabled(SEASON_BANNER_BG, TRUE);
-        GFL_BGSysSetBGEnabled(0, FALSE);
+        GFL_BGSystemSetBGEnabled(SEASON_BANNER_BG, TRUE);
+        GFL_BGSystemSetBGEnabled(0, FALSE);
         GX_SetMasterBrightness(0);
         G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 8, -16);
         wk->duration = EventSeasonBanner_GetFadeInTime(wk);
@@ -372,7 +373,7 @@ void EventSeasonBanner_ProcessState(EventSeasonBanner *wk, u32 *state, u32 newSt
         wk->duration = EventSeasonBanner_GetFadeOutTime(wk);
         if (EventSeasonBanner_GetType(wk) == SEASON_BANNER_TYPE_FIELD && wk->season == wk->endSeason) {
             FieldG2D_Prepare3DSurface(wk->field);
-            GFL_BGSysSetBGEnabled(SEASON_BANNER_BG, TRUE);
+            GFL_BGSystemSetBGEnabled(SEASON_BANNER_BG, TRUE);
             EventSeasonBanner_InvokeCallback(wk);
         }
         break;
@@ -398,7 +399,7 @@ void EventSeasonBanner_SetFieldBannerFlag(EventSeasonBanner *wk) {
 }
 
 void EventSeasonBanner_End(EventSeasonBanner *wk) {
-    GFL_BGSysSetBGEnabled(SEASON_BANNER_BG, FALSE);
+    GFL_BGSystemSetBGEnabled(SEASON_BANNER_BG, FALSE);
     if (wk->field != NULL) {
         Field_SetSeasonBannerOverdrawFlag(wk->field, FALSE);
     }

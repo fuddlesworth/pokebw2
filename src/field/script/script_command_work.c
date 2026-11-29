@@ -25,7 +25,7 @@ ScriptSubwork *InitScriptSubwork(ScriptWork *work, HeapID heapId) {
     subwork->work = work;
     subwork->gsys = ScriptWork_GetGameSystem(work);
     subwork->gameData = GSYS_GetGameData(subwork->gsys);
-    subwork->mmSystem = GameData_GetMMSys(subwork->gameData);
+    subwork->mmSystem = GameData_GetMMSystem(subwork->gameData);
     subwork->actorMessagePositionActual = 7;
     return subwork;
 }
@@ -48,7 +48,7 @@ void FreeFieldScriptEnv(FieldScriptEnv *env) {
         GFL_HeapFree(env->ownedHeap);
     }
     if (env->msgData != NULL) {
-        GFL_MsgDataFree(env->msgData);
+        GFL_MessageDataFree(env->msgData);
     }
     FieldScriptEnv_RemoveActionCommandTasks(env);
     GFL_HeapFree(env);
@@ -86,11 +86,11 @@ ScriptWork *FieldScriptEnv_GetScriptWork(FieldScriptEnv *env) {
     return env->subwork->work;
 }
 
-FieldMsgBG *FieldScriptEnv_GetMsgBGSys(FieldScriptEnv *env) {
+FieldMsgBG *FieldScriptEnv_GetMessageBGSystem(FieldScriptEnv *env) {
     return ScriptWork_GetFieldWork(FieldScriptEnv_GetScriptWork(env))->messageBGSystem;
 }
 
-MsgData *GetFieldScriptMsgData(FieldScriptEnv *env) {
+MsgData *GetFieldScriptMessageData(FieldScriptEnv *env) {
     return env->msgData;
 }
 
@@ -211,7 +211,7 @@ void FieldScriptEnv_RemoveActionCommandTasks(FieldScriptEnv *env) {
 }
 
 void SetFieldScriptEnvMessageData(FieldScriptEnv *env, u32 arcId, u32 fileNo) {
-    env->msgData = GFL_MsgSysLoadData(FALSE, (u16)arcId, (u16)fileNo, env->heapId);
+    env->msgData = GFL_MessageSystemLoadData(FALSE, (u16)arcId, (u16)fileNo, env->heapId);
     env->messageFileNumber = (u16)fileNo;
 }
 
@@ -237,7 +237,7 @@ void InitListMenu(FieldScriptEnv *env, u16 x, u16 y, u16 cursor, u16 flags, u32 
     MIi_CpuClear32(0, menu->descriptions, sizeof(menu->descriptions));
     if (menu->msgData == NULL) {
         menu->ownsMessageData = TRUE;
-        menu->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_SCRCMD_WORK, env->heapId);
+        menu->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_SCRCMD_WORK, env->heapId);
     }
     menu->options = InitListMenuOptionHeap(32, env->heapId);
 }
@@ -252,12 +252,12 @@ void AddItemToListMenu(FieldScriptEnv *env, u32 messageId, u32 descriptionId, u3
         if (index >= 32) {
             return;
         }
-        GFL_MsgDataLoadStrbuf(menu->msgData, descriptionId, temp);
-        GFL_WordSetFormatStrbuf(menu->wordSet, expanded, temp);
-        menu->descriptions[index] = GFL_StrBufClone(expanded, env->heapId);
+        GFL_MessageDataLoadStringBuffer(menu->msgData, descriptionId, temp);
+        GFL_WordSetFormatStringBuffer(menu->wordSet, expanded, temp);
+        menu->descriptions[index] = GFL_StringBufClone(expanded, env->heapId);
     }
-    GFL_MsgDataLoadStrbuf(menu->msgData, messageId, temp);
-    GFL_WordSetFormatStrbuf(menu->wordSet, expanded, temp);
+    GFL_MessageDataLoadStringBuffer(menu->msgData, messageId, temp);
+    GFL_WordSetFormatStringBuffer(menu->wordSet, expanded, temp);
     AppendListMenuOption(menu->options, expanded, value, env->heapId);
 }
 
@@ -265,7 +265,7 @@ void FieldScriptEnv_ShowListMenu(FieldScriptEnv *env) {
     u32 width;
     ScriptListMenu *menu = &env->subwork->listMenu;
     ListMenuRequest request = sListMenuRequest;
-    FieldMsgBG *messageBGSystem = FieldScriptEnv_GetMsgBGSys(env);
+    FieldMsgBG *messageBGSystem = FieldScriptEnv_GetMessageBGSystem(env);
     u32 count;
     u32 rows;
     BOOL scrolls;
@@ -291,13 +291,13 @@ void FieldScriptEnv_ShowListMenu(FieldScriptEnv *env) {
 void FreeListMenuWork(ScriptListMenu *menu) {
     s32 i;
 
-    MsgBGPrinter_DeleteMenuFunc(menu->ui);
+    MessageBGPrinter_DeleteMenuFunction(menu->ui);
     if (menu->ownsMessageData == TRUE) {
-        GFL_MsgDataFree(menu->msgData);
+        GFL_MessageDataFree(menu->msgData);
     }
     for (i = 0; i < 32; i++) {
         if (menu->descriptions[i] != NULL) {
-            GFL_StrBufFree(menu->descriptions[i]);
+            GFL_StringBufFree(menu->descriptions[i]);
             menu->descriptions[i] = NULL;
         }
     }

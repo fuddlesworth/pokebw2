@@ -128,26 +128,28 @@ void InteractiveSound3DSoundSystem_ChangeZone(ISS3DSoundSys *sys, u16 zoneId) {
     InteractiveSound3DSoundSystem_ChangeZoneCore(sys, zoneId);
 }
 
-void ISS3DSoundSys_ReqChangeMasterVolume(ISS3DSoundSys *sys, u8 volume) {
+void InteractiveSound3DSoundSystem_RequestChangeMasterVolume(ISS3DSoundSys *sys, u8 volume) {
     if (volume > SND_VOLUME_MAX) {
         volume = SND_VOLUME_MAX;
     }
     sys->targetMasterVolume = volume;
 }
 
-void ISS3DSoundSys_EnableUnit(ISS3DSoundSys *sys, InteractiveSound3DSoundUnitIndex unit, fx32 range, s32 volume) {
+void InteractiveSound3DSoundSystem_EnableUnit(ISS3DSoundSys *sys, InteractiveSound3DSoundUnitIndex unit, fx32 range,
+                                              s32 volume) {
     InteractiveSound3DSoundSystem_EnableUnitCore(sys, unit, range, volume);
 }
 
-BOOL ISS3DSoundSys_IsUnitEnabled(ISS3DSoundSys *sys, InteractiveSound3DSoundUnitIndex unit) {
+BOOL InteractiveSound3DSoundSystem_IsUnitEnabled(ISS3DSoundSys *sys, InteractiveSound3DSoundUnitIndex unit) {
     return sys->units[unit].enabled;
 }
 
-void ISS3DSoundSys_SetUnitLocation(ISS3DSoundSys *sys, InteractiveSound3DSoundUnitIndex unit, const VecFx32 *pos) {
+void InteractiveSound3DSoundSystem_SetUnitLocation(ISS3DSoundSys *sys, InteractiveSound3DSoundUnitIndex unit,
+                                                   const VecFx32 *pos) {
     InteractiveSound3DSoundSystem_SetUnitLocationCore(sys, unit, pos);
 }
 
-void ISS3DSoundSys_SetListener(ISS3DSoundSys *sys, const VecFx32 *pos, const VecFx32 *target) {
+void InteractiveSound3DSoundSystem_SetListener(ISS3DSoundSys *sys, const VecFx32 *pos, const VecFx32 *target) {
     InteractiveSound3DSoundSystem_SetListenerCore(sys, pos, target);
 }
 
@@ -160,7 +162,7 @@ static void InteractiveSound3DSoundSystem_Init(ISS3DSoundSys *sys) {
 static void InteractiveSound3DSoundSystem_LoadArcData(ISS3DSoundSys *sys) {
     u32 i;
     HeapID heapId = sys->heapId;
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_ISS_3D_SOUND, HEAPID_TAIL(heapId));
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_ISS_3D_SOUND, HEAPID_TAIL(heapId));
     u8 count = GFL_ArcToolGetDataMax(arc);
 
     sys->configCount = count;
@@ -240,7 +242,7 @@ static void InteractiveSound3DSoundSystem_EnableCore(ISS3DSoundSys *sys) {
     if (!sys->enabled) {
         sys->enabled = TRUE;
         InteractiveSound3DSoundSystem_SetUsedConfigID(
-            sys, InteractiveSound3DSoundSystem_DecideUsedConfigID(sys, GFL_SndBGMGetID()));
+            sys, InteractiveSound3DSoundSystem_DecideUsedConfigID(sys, GFL_SoundBGMGetID()));
         InteractiveSound3DSoundSystem_MuteConfig(sys);
     }
 }
@@ -274,7 +276,7 @@ static void InteractiveSound3DSoundSystem_ChangeZoneCore(ISS3DSoundSys *sys, u16
 
 static void InteractiveSound3DSoundSystem_MuteConfig(ISS3DSoundSys *sys) {
     if (sys->usedConfigId != INTERACTIVE_SOUND_3DS_CONFIG_NONE) {
-        GFL_SndBGMSetVolume(sys->configs[sys->usedConfigId].trackMask, 0);
+        GFL_SoundBGMSetVolume(sys->configs[sys->usedConfigId].trackMask, 0);
     }
 }
 
@@ -344,8 +346,8 @@ static void InteractiveSound3DSoundSystem_LowerUnitVolume(ISS3DSoundSys *sys, In
 }
 
 static void InteractiveSound3DSoundSystem_CommitVolume(ISS3DSoundSys *sys, InteractiveSound3DSoundUnitIndex unit) {
-    GFL_SndBGMSetVolume(sys->units[unit].trackMask,
-                        InteractiveSound3DSoundSystem_AdjustVolume(sys, sys->unitVolume[unit]));
+    GFL_SoundBGMSetVolume(sys->units[unit].trackMask,
+                          InteractiveSound3DSoundSystem_AdjustVolume(sys, sys->unitVolume[unit]));
 }
 
 // The pan of a unit: how far it is to the listener's right, from -128 to 127, along the ground
@@ -412,7 +414,7 @@ static void InteractiveSound3DSoundSystem_RaiseUnitPan(ISS3DSoundSys *sys, Inter
 }
 
 static void InteractiveSound3DSoundSystem_CommitPan(ISS3DSoundSys *sys, InteractiveSound3DSoundUnitIndex unit) {
-    GFL_SndBGMSetParams(sys->units[unit].trackMask, 256, 0, sys->unitPan[unit]);
+    GFL_SoundBGMSetParams(sys->units[unit].trackMask, 256, 0, sys->unitPan[unit]);
 }
 
 static void InteractiveSound3DSoundSystem_UpdateMasterVolume(ISS3DSoundSys *sys) {

@@ -33,7 +33,7 @@ struct TextPrintParam {
 
 // Loads the font, from a file or the built-in one when path is NULL
 void GFL_TextPrintInit(const char *path);
-// Draws indices up to GFL_StrBufGetTerminator()
+// Draws indices up to GFL_StringBufGetTerminator()
 void GFL_TextPrintDrawIndices(const u16 *indices, TextPrintParam *param);
 void GFL_TextPrintDrawString(const char *str, TextPrintParam *param);
 // Converts a string to at most max - 1 indices and a terminator

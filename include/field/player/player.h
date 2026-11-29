@@ -17,11 +17,11 @@ void FieldPlayer_GetWPositionInDirection(FieldPlayer *player, u16 direction, Vec
 u32 FieldPlayer_GetExState(FieldPlayer *player);
 u32 FieldPlayer_DeriveExState(FieldPlayer *player);
 void FieldPlayer_SetSpecialState(FieldPlayer *player, u32 state);
-void FieldPlayer_SetSpecialSeq(FieldPlayer *player, u32 seq);
+void FieldPlayer_SetSpecialSequence(FieldPlayer *player, u32 seq);
 BOOL FieldPlayer_StepFormChange(FieldPlayer *player);
 u32 FieldPlayer_CheckFormModel(FieldPlayer *player);
 BOOL FieldPlayer_CheckNotWaterForm(FieldPlayer *player);
-BOOL FieldPlayer_CheckAnimePaused(FieldPlayer *player);
+BOOL FieldPlayer_CheckAnimPaused(FieldPlayer *player);
 BOOL FieldPlayer_WaitModelReady(FieldPlayer *player);
 u32 FieldPlayer_GetTileTypeUnder(FieldPlayer *player);
 // The player's grid and rail movement
@@ -91,7 +91,7 @@ u32 FieldPlayer_GetTileTypeInDirectionEx(FieldPlayer *player, u16 direction, fx3
 u32 FieldPlayer_GetExStateByObjCode(u32 objCode);
 void FieldPlayer_ForceObjCode(FieldPlayer *player, u16 objCode);
 void FieldPlayer_ClearObjCode(FieldPlayer *player);
-void FieldPlayer_GetGPosInFront(FieldPlayer *player, s16 *x, s16 *y, s16 *z);
+void FieldPlayer_GetGPositionInFront(FieldPlayer *player, s16 *x, s16 *y, s16 *z);
 void FieldPlayer_InterruptCatwalkBalance(FieldPlayer *player, BOOL keep);
 void FieldPlayer_StopGridForcedMove(FieldPlayer *player);
 BOOL FieldPlayer_GetVerticalMoveOnlyFlag(FieldPlayer *player);

@@ -10,7 +10,7 @@ BattleRecorderMain_CoreFreeParam kind:function(thumb,size=0x1e) addr:0x021f8188
 BattleRecorderMain_BattleCreateParam kind:function(thumb,size=0x54) addr:0x021f81a8
 BattleRecorderMain_BattleFreeParam kind:function(thumb,size=0x68) addr:0x021f81fc
 BattleRecorderMain_CheckBgm kind:function(thumb,size=0x54) addr:0x021f8264
-BR_MAIN_PROC_FUNCTIONS kind:data(any) addr:0x021f82b8
+BATTLE_RECORDER_MAIN_PROC_FUNCTIONS kind:data(any) addr:0x021f82b8
 sBattleRecorderMainProcTable kind:data(any) addr:0x021f82c4
 data_ov272_021f8300 kind:data(any) addr:0x021f8300
 data_ov272_021f8304 kind:data(any) addr:0x021f8304

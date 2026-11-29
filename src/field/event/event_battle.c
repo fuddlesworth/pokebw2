@@ -189,9 +189,9 @@ static GameEventReturnCode EventWildBattleCall_Callback(GameEvent *event, u32 *s
 
         EventBattleCall_Setup(battleWork, gsys, wk->setup);
         battleWork->callerReturns = TRUE;
-        pkm = PokeParty_GetPkm(BtlSetup_GetParty(wk->setup, 1), 0);
-        species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-        form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+        pkm = PokemonParty_GetPkm(BattleSetup_GetParty(wk->setup, 1), 0);
+        species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+        form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
         field = GSYS_GetField(gsys);
         EventBattleCall_DecideEnvWild(species, form, wk->encounterMode, wk->setup->battleStyle == BTL_STYLE_DOUBLE,
                                       field, &battleWork->encEffect, &battleWork->setup->fieldSituation.bgm);
@@ -200,23 +200,23 @@ static GameEventReturnCode EventWildBattleCall_Callback(GameEvent *event, u32 *s
         break;
     }
     case WILD_BATTLE_CALL_STEP_RESULT: {
-        u32 result = GameData_GetLastBtlResult(gameData);
+        u32 result = GameData_GetLastBattleResult(gameData);
         BOOL defeat = IsBattleResultDefeat(result, 0);
 
-        if (result == BTL_RESULT_CAPTURE && wk->specialIndex != N_POKEMON_NONE) {
-            EncountSave *save = SaveControl_GetEncountSave(GameData_GetSaveControl(gameData));
+        if (result == BATTLE_RESULT_CAPTURE && wk->specialIndex != N_POKEMON_NONE) {
+            EncountSave *save = SaveControl_GetEncounterSave(GameData_GetSaveControl(gameData));
 
-            SetNPokeCaught(save, wk->specialIndex);
+            SetNPokemonCaught(save, wk->specialIndex);
         }
         if (wk->wasFishing) {
-            FieldActor *player = FindPlayerFieldActor(GameData_GetMMSys(gameData));
+            FieldActor *player = FindPlayerFieldActor(GameData_GetMMSystem(gameData));
 
             if (IsActorReflectionHidden(player)) {
                 SetActorReflectionHidden(player, 0);
             }
         }
         if (!defeat && GameData_CheckPairFlag(gameData)) {
-            PokeParty_RecoverAll(GameData_GetParty(gameData));
+            PokemonParty_RecoverAll(GameData_GetParty(gameData));
         }
         if (wk->callerReturns == 1) {
             CommPlayerSupport_Init(GameData_GetCommPlayerSupport(gameData));
@@ -252,13 +252,13 @@ GameEvent *EventWildBattleCall_CreateCore(GameSystem *gsys, Field *field, BtlSet
     work->callerReturns = callerReturns;
     work->encounterMode = encounterMode;
     work->specialIndex = specialIndex;
-    work->wasFishing = BtlSetup_CheckFlag(setup, BTL_SETUP_FLAG_FISHING);
+    work->wasFishing = BattleSetup_CheckFlag(setup, BATTLE_SETUP_FLAG_FISHING);
     if (encounterMode == ENCOUNTER_MODE_EFFECT) {
-        BtlSetup_SetFlag(setup, BTL_SETUP_FLAG_EFFECT_ENCOUNT);
+        BattleSetup_SetFlag(setup, BATTLE_SETUP_FLAG_EFFECT_ENCOUNTER);
     }
     EventBattleCall_BroadcastWildBattle(setup, BATTLE_BEACON_START);
     RecordAddOne(GameData_GetRecords(GSYS_GetGameData(gsys)), 5);
-    EffectEncounter_ConsumeSpot(Field_GetEncountSystem(field));
+    EffectEncounter_ConsumeSpot(Field_GetEncounterSystem(field));
     return event;
 }
 
@@ -277,10 +277,10 @@ GameEvent *EventTrainerBattleCall_Create(GameSystem *gsys, Field *field, u32 sty
     BtlSetup *setup;
 
     work->flags = flags;
-    encounterSystem = Field_GetEncountSystem(field);
+    encounterSystem = Field_GetEncounterSystem(field);
     gameData = GSYS_GetGameData(gsys);
     records = GameData_GetRecords(gameData);
-    setup = BtlSetup_Create(4);
+    setup = BattleSetup_Create(4);
     BattleSetup_SetTrainerLocal(encounterSystem, setup, style, partnerId, trainerId, trainerId2, 4);
     adjustPkmLvForChallengeKeys(setup, gameData, Field_GetPlayerStateZoneID(field));
     EventBattleCall_BroadcastTrainerBattle(trainerId, BATTLE_BEACON_START);
@@ -289,13 +289,13 @@ GameEvent *EventTrainerBattleCall_Create(GameSystem *gsys, Field *field, u32 sty
     EventBattleCall_Setup(work, gsys, setup);
     work->callerReturns = TRUE;
     if (flags & 1) {
-        BtlSetup_SetFlag(setup, BTL_SETUP_FLAG_NO_BLACKOUT);
+        BattleSetup_SetFlag(setup, BATTLE_SETUP_FLAG_NO_BLACKOUT);
         work->noBlackout = TRUE;
     }
     if (flags & 4) {
-        PokeParty *party = BtlSetup_GetParty(setup, 1);
+        PokeParty *party = BattleSetup_GetParty(setup, 1);
 
-        FesGimmick_BoostPartyLevels(Field_GetFesGimmick(field), party);
+        FunfestGimmick_BoostPartyLevels(Field_GetFunfestGimmick(field), party);
     }
     if (flags & 2) {
         if (AreaData_IsInfinityDungeon(ZoneData_GetAreaID(Field_GetPlayerStateZoneID(field)))) {
@@ -309,7 +309,7 @@ GameEvent *EventTrainerBattleCall_Create(GameSystem *gsys, Field *field, u32 sty
         }
     }
     EventBattleCall_DecideEnvTrainer(trainerId, field, &work->encEffect, &work->setup->fieldSituation.bgm);
-    EffectEncounter_ConsumeSpot(Field_GetEncountSystem(field));
+    EffectEncounter_ConsumeSpot(Field_GetEncounterSystem(field));
     return event;
 }
 
@@ -322,7 +322,7 @@ GameEvent *EventBSubwayBattleCall_Create(GameSystem *gsys, Field *field, BtlSetu
     work->noBlackout = TRUE;
     work->callerFreesSetup = TRUE;
     work->encEffect = 9;
-    EffectEncounter_ConsumeSpot(Field_GetEncountSystem(field));
+    EffectEncounter_ConsumeSpot(Field_GetEncounterSystem(field));
     return event;
 }
 
@@ -336,7 +336,7 @@ GameEvent *CreateTrialHouseBattleEvent(GameSystem *gsys, Field *field, BtlSetup 
     work->noBlackout = TRUE;
     work->encEffect = 9;
     work->setup->fieldSituation.bgm = SEQ_BGM_VS_SUBWAY_TRAINER;
-    EffectEncounter_ConsumeSpot(Field_GetEncountSystem(field));
+    EffectEncounter_ConsumeSpot(Field_GetEncounterSystem(field));
     return event;
 }
 
@@ -353,12 +353,12 @@ GameEvent *EventInfinityDungeonBattleCall_Create(GameSystem *gsys, Field *field,
     work->callerFreesSetup = FALSE;
     work->encEffect = 9;
     work->setup->fieldSituation.bgm = SEQ_BGM_VS_TRAINER;
-    work->setup->fieldSituation.winBgm = SEQ_BGM_WIN2;
-    EffectEncounter_ConsumeSpot(Field_GetEncountSystem(field));
+    work->setup->fieldSituation.windowBgm = SEQ_BGM_WIN2;
+    EffectEncounter_ConsumeSpot(Field_GetEncounterSystem(field));
     return event;
 }
 
-GameEvent *EventWbtBattleCall_Create(GameSystem *gsys, Field *field, BtlSetup *setup) {
+GameEvent *EventWorldTournamentBattleCall_Create(GameSystem *gsys, Field *field, BtlSetup *setup) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventBattleCall_Callback, sizeof(EventBattleCallWork));
     EventBattleCallWork *work = GameEvent_GetData(event);
 
@@ -367,37 +367,37 @@ GameEvent *EventWbtBattleCall_Create(GameSystem *gsys, Field *field, BtlSetup *s
     work->noBlackout = TRUE;
     work->callerFreesSetup = TRUE;
     work->encEffect = 0x1c;
-    EffectEncounter_ConsumeSpot(Field_GetEncountSystem(field));
+    EffectEncounter_ConsumeSpot(Field_GetEncounterSystem(field));
     return event;
 }
 
 GameEvent *EventCaptureDemo_Create(GameSystem *gsys, Field *field, HeapID heapId) {
     HeapID tempHeapId = HEAPID_TAIL(heapId);
     GameData *gameData = GSYS_GetGameData(gsys);
-    BtlSetup *setup = BtlSetup_Create(heapId);
-    PokeParty *party = PokeParty_Create(tempHeapId);
-    PokeParty *enemyParty = PokeParty_Create(tempHeapId);
-    PartyPkm *pkm = GFL_HeapAllocate(tempHeapId, PokeParty_GetPkmRawSize(), TRUE, "event_battle.c", 673);
+    BtlSetup *setup = BattleSetup_Create(heapId);
+    PokeParty *party = PokemonParty_Create(tempHeapId);
+    PokeParty *enemyParty = PokemonParty_Create(tempHeapId);
+    PartyPkm *pkm = GFL_HeapAllocate(tempHeapId, PokemonParty_GetPkmRawSize(), TRUE, "event_battle.c", 673);
     BtlFieldStatus status;
     GameEvent *event;
     EventBattleCallWork *work;
 
-    PokeParty_CreateTempPkm(pkm, SPECIES_LILLIPUP, 5, 0);
-    PokeParty_SetMove(pkm, MOVE_TACKLE, 0);
-    PokeParty_SetMove(pkm, MOVE_LEER, 1);
-    PokeParty_SetMove(pkm, MOVE_ODOR_SLEUTH, 2);
-    PokeParty_SetMove(pkm, 0, 3);
-    PokeParty_AddPkm(party, pkm);
-    PokeParty_CreateTempPkm(pkm, SPECIES_PURRLOIN, 2, 0);
-    PokeParty_SetMove(pkm, MOVE_SCRATCH, 0);
-    PokeParty_SetMove(pkm, MOVE_GROWL, 1);
-    PokeParty_SetMove(pkm, 0, 2);
-    PokeParty_SetMove(pkm, 0, 3);
-    PokeParty_AddPkm(enemyParty, pkm);
-    SaveBtlFieldStatus(&status, gameData, field);
+    PokemonParty_CreateTempPkm(pkm, SPECIES_LILLIPUP, 5, 0);
+    PokemonParty_SetMove(pkm, MOVE_TACKLE, 0);
+    PokemonParty_SetMove(pkm, MOVE_LEER, 1);
+    PokemonParty_SetMove(pkm, MOVE_ODOR_SLEUTH, 2);
+    PokemonParty_SetMove(pkm, 0, 3);
+    PokemonParty_AddPkm(party, pkm);
+    PokemonParty_CreateTempPkm(pkm, SPECIES_PURRLOIN, 2, 0);
+    PokemonParty_SetMove(pkm, MOVE_SCRATCH, 0);
+    PokemonParty_SetMove(pkm, MOVE_GROWL, 1);
+    PokemonParty_SetMove(pkm, 0, 2);
+    PokemonParty_SetMove(pkm, 0, 3);
+    PokemonParty_AddPkm(enemyParty, pkm);
+    SaveBattleFieldStatus(&status, gameData, field);
     status.terrain = 5;
     status.bgId = 1;
-    BtlSetup_SetCaptureDemo(setup, gameData, party, enemyParty, &status, heapId);
+    BattleSetup_SetCaptureDemo(setup, gameData, party, enemyParty, &status, heapId);
     GFL_HeapFree(pkm);
     GFL_HeapFree(enemyParty);
     GFL_HeapFree(party);
@@ -418,19 +418,19 @@ GameEvent *LoadTradedPokemonBattleStats(GameSystem *gsys, Field *field, u32 styl
 
     if (TradedPokemonSave_IsTraded(block, index)) {
         EventBattleCallWork *work = GameEvent_GetData(event);
-        PartyPkm *pkm = PokeParty_GetPkm(work->setup->party[1], 0);
+        PartyPkm *pkm = PokemonParty_GetPkm(work->setup->party[1], 0);
         u32 species = TradedPokemonSave_GetSpecies(block, index, GAME_VERSION);
         u8 level = TradedPokemonSave_GetBattleLevel(block, index);
         u32 id = TradedPokemonSave_GetId(block, index);
 
-        PokeParty_CreatePkm(pkm, species, level, id, PKM_IVS_RANDOM, TradedPokemonSave_GetPersonality(block, index));
+        PokemonParty_CreatePkm(pkm, species, level, id, PKM_IVS_RANDOM, TradedPokemonSave_GetPersonality(block, index));
         if (TradedPokemonSave_HasAbility(block, index)) {
-            PokeParty_SetParam(pkm, 0x71, TRUE);
-            PokeParty_SetParam(pkm, PKM_PARAM_ABILITY, TradedPokemonSave_GetAbility(block, index));
+            PokemonParty_SetParam(pkm, 0x71, TRUE);
+            PokemonParty_SetParam(pkm, PKM_PARAM_ABILITY, TradedPokemonSave_GetAbility(block, index));
         }
-        PokeParty_SetParam(pkm, PKM_PARAM_NICKNAME_RAW, (u32)TradedPokemonSave_GetNickname(block, index));
+        PokemonParty_SetParam(pkm, PKM_PARAM_NICKNAME_RAW, (u32)TradedPokemonSave_GetNickname(block, index));
         setChangedPkmSpecies(pkm, (u16)species);
-        PokeParty_SetDefaultMoves(pkm);
+        PokemonParty_SetDefaultMoves(pkm);
     }
     return event;
 }
@@ -448,7 +448,7 @@ static GameEventReturnCode EventBattleCall_Callback(GameEvent *event, u32 *state
         (*state)++;
         break;
     case BATTLE_CALL_STEP_ENCOUNTER_EFFECT:
-        EncEff_StartEvent(Field_GetEncEff(field), event, wk->encEffect);
+        EncounterEffect_StartEvent(Field_GetEncounterEffect(field), event, wk->encEffect);
         (*state)++;
         break;
     case BATTLE_CALL_STEP_CLOSE_FIELD:
@@ -456,7 +456,7 @@ static GameEventReturnCode EventBattleCall_Callback(GameEvent *event, u32 *state
         (*state)++;
         break;
     case BATTLE_CALL_STEP_BATTLE:
-        FieldStatus_SetBusyFlag(GameData_GetFieldStatus(gameData), FLD_STATUS_BUSY_BATTLE);
+        FieldStatus_SetBusyFlag(GameData_GetFieldStatus(gameData), FIELD_STATUS_BUSY_BATTLE);
         CommPlayerSupport_Init(GameData_GetCommPlayerSupport(gameData));
         GSYS_QueueProcAsEvent(event, OVERLAY_ID(167), &BATTLE_PROC_FUNCTIONS, wk->setup);
         (*state)++;
@@ -474,7 +474,7 @@ static GameEventReturnCode EventBattleCall_Callback(GameEvent *event, u32 *state
 
         GFL_OvlLoad(OVERLAY_ID(337));
         DSProt_Init();
-        FieldStatus_SetBusyFlag(GameData_GetFieldStatus(gameData), FLD_STATUS_BUSY_NONE);
+        FieldStatus_SetBusyFlag(GameData_GetFieldStatus(gameData), FIELD_STATUS_BUSY_NONE);
         CommPlayerSupport_EndBattle(GameData_GetCommPlayerSupport(gameData));
         index = OS_GetVBlankCount() & 1;
         DSProt_NopIndex = index;
@@ -500,7 +500,7 @@ static GameEventReturnCode EventBattleCall_Callback(GameEvent *event, u32 *state
         }
         EventBattleCall_SyncGameDataOnReturn(wk, gameData);
         if (wk->isTrialHouse) {
-            SyncTrialHouseWorkStatsFromBattle(*GetTrialHouseWkPPtr(gameData), wk->setup);
+            SyncTrialHouseWorkStatsFromBattle(*GetTrialHouseWorkPPtr(gameData), wk->setup);
         }
         (*state)++;
         index = OS_GetVBlankCount() & 1;
@@ -543,7 +543,7 @@ static GameEventReturnCode EventBattleCall_Callback(GameEvent *event, u32 *state
             return GAMEEVENT_CONTINUE;
         }
         if (GameData_CheckPairFlag(gameData)) {
-            PokeParty_RecoverAll(GameData_GetParty(gameData));
+            PokemonParty_RecoverAll(GameData_GetParty(gameData));
         }
         GameEvent_ChainNext(event, EventFieldOpen_CreateHeadless(gsys));
         (*state)++;
@@ -604,7 +604,8 @@ static void EventBattleCall_BroadcastTrainerBattle(u16 trainerId, u32 kind) {
 }
 
 static void EventBattleCall_BroadcastWildBattle(BtlSetup *setup, u32 kind) {
-    u16 species = PokeParty_GetParam(PokeParty_GetPkm(BtlSetup_GetParty(setup, 1), 0), PKM_PARAM_SPECIES, NULL);
+    u16 species =
+        PokemonParty_GetParam(PokemonParty_GetPkm(BattleSetup_GetParty(setup, 1), 0), PKM_PARAM_SPECIES, NULL);
 
     switch (kind) {
     case BATTLE_BEACON_START:
@@ -622,46 +623,46 @@ static void EventBattleCall_BroadcastWildBattle(BtlSetup *setup, u32 kind) {
 static void EventBattleCall_BroadcastBattleResult(EventBattleCallWork *work) {
     BtlSetup *setup = work->setup;
     PokeParty *party = GameData_GetParty(work->gameData);
-    PartyPkm *pkm = PokeParty_GetPkm(party, isEggInParty(party));
+    PartyPkm *pkm = PokemonParty_GetPkm(party, isEggInParty(party));
 
-    if (setup->result != BTL_RESULT_DEFEAT && setup->result != BTL_RESULT_DRAW) {
-        u16 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-        StrBuf *name = GFL_StrBufCreate(12, HEAPID_TAIL(4));
+    if (setup->result != BATTLE_RESULT_DEFEAT && setup->result != BATTLE_RESULT_DRAW) {
+        u16 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+        StrBuf *name = GFL_StringBufCreate(12, HEAPID_TAIL(4));
         u16 hp, maxHp;
         int i;
 
-        PokeParty_GetParam(pkm, PKM_PARAM_NICKNAME, name);
-        hp = PokeParty_GetParam(pkm, PKM_PARAM_HP, NULL);
-        maxHp = PokeParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL);
+        PokemonParty_GetParam(pkm, PKM_PARAM_NICKNAME, name);
+        hp = PokemonParty_GetParam(pkm, PKM_PARAM_HP, NULL);
+        maxHp = PokemonParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL);
         if (hp == 0) {
             GameBeacon_BroadcastFainted(species, name);
         } else if (hp * 2 <= maxHp) {
             GameBeacon_BroadcastLowHP(species, name);
         }
         for (i = 0; i < 4; i++) {
-            if (PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL) != 0 &&
-                PokeParty_GetParam(pkm, PKM_PARAM_MOVE1_PP + i, NULL) == 0) {
+            if (PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL) != 0 &&
+                PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1_PP + i, NULL) == 0) {
                 GameBeacon_BroadcastLowPP(species, name);
                 break;
             }
         }
-        if (PokeParty_GetParam(pkm, PKM_PARAM_STATUS, NULL)) {
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_STATUS, NULL)) {
             GameBeacon_BroadcastStatusCondition(name);
         }
-        GFL_StrBufFree(name);
+        GFL_StringBufFree(name);
     }
     switch (setup->battleType) {
     case BTL_TYPE_WILD:
-        if (setup->result == BTL_RESULT_FLEE) {
+        if (setup->result == BATTLE_RESULT_FLEE) {
             EventBattleCall_BroadcastWildBattle(setup, BATTLE_BEACON_ESCAPE);
-        } else if (setup->result == BTL_RESULT_FLEE_FOE) {
+        } else if (setup->result == BATTLE_RESULT_FLEE_FOE) {
             EventBattleCall_BroadcastWildBattle(setup, BATTLE_BEACON_FOE_FLED);
-        } else if (setup->result == BTL_RESULT_VICTORY) {
+        } else if (setup->result == BATTLE_RESULT_VICTORY) {
             EventBattleCall_BroadcastWildBattle(setup, BATTLE_BEACON_WIN);
         }
         break;
     case BTL_TYPE_TRAINER:
-        if (setup->result == BTL_RESULT_VICTORY && !(work->flags & 4)) {
+        if (setup->result == BATTLE_RESULT_VICTORY && !(work->flags & 4)) {
             EventBattleCall_BroadcastTrainerBattle(setup->trainers[1]->trainerId, BATTLE_BEACON_WIN);
         }
         break;
@@ -672,7 +673,7 @@ static void EventBattleCall_RecordEnemyFled(EventBattleCallWork *work) {
     BtlSetup *setup = work->setup;
     GameRecords *records = GameData_GetRecords(GSYS_GetGameData(work->gsys));
 
-    if (setup->battleType == BTL_TYPE_WILD && setup->result == BTL_RESULT_FLEE_FOE) {
+    if (setup->battleType == BTL_TYPE_WILD && setup->result == BATTLE_RESULT_FLEE_FOE) {
         RecordAddOne(records, 0x4f);
     }
 }
@@ -701,7 +702,7 @@ static BOOL EventBattleCall_IsResultDefeat(EventBattleCallWork *work) {
 }
 
 static void EventBattleCall_SyncGameDataOnReturn(EventBattleCallWork *work, GameData *gameData) {
-    GameData_SetLastBtlResult(gameData, work->setup->result);
+    GameData_SetLastBattleResult(gameData, work->setup->result);
     EventBattleCall_BroadcastBattleResult(work);
     EventBattleCall_RecordEnemyFled(work);
     ResetWeather(work->gsys, PlayerState_GetZoneID(GameData_GetPlayerState(gameData)));
@@ -719,7 +720,7 @@ static void EventBattleCall_Setup(EventBattleCallWork *work, GameSystem *gsys, B
 
 static void EventBattleCall_ReleaseBattleSetup(EventBattleCallWork *work) {
     if (work->callerFreesSetup == FALSE) {
-        BtlSetup_Free(work->setup);
+        BattleSetup_Free(work->setup);
     }
 }
 

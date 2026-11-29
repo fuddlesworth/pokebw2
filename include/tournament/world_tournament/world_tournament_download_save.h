@@ -13,12 +13,13 @@ int WorldTournamentDownloadSave_LoadSaved(TDownloadWork *wk);
 void WorldTournamentDownloadSave_FreeSaved(TDownloadWork *wk);
 int WorldTournamentDownloadSave_LoadDownloaded(TDownloadWork *wk);
 // Loads the string of a tournament: its name (0), its author (1) or its text (2)
-void WorldTournamentDownloadSave_LoadString(TDownloadWork *wk, const WbtDownloadData *data, int kind,
+void WorldTournamentDownloadSave_LoadString(TDownloadWork *wk, const WorldTournamentDownloadNetData *data, int kind,
                                             StrBuf *stringBuffer);
 // How many species (0), items (1) or moves (2) the tournament has that can be listed
-int WorldTournamentDownloadSave_CountEntries(TDownloadWork *wk, const WbtDownloadData *data, int kind);
+int WorldTournamentDownloadSave_CountEntries(TDownloadWork *wk, const WorldTournamentDownloadNetData *data, int kind);
 // The number of one of those, counting from 1
-u32 WorldTournamentDownloadSave_GetEntry(TDownloadWork *wk, const WbtDownloadData *data, int kind, int number);
+u32 WorldTournamentDownloadSave_GetEntry(TDownloadWork *wk, const WorldTournamentDownloadNetData *data, int kind,
+                                         int number);
 void WorldTournamentDownloadSave_StartSave(TDownloadWork *wk, int src, int dest);
 BOOL WorldTournamentDownloadSave_UpdateSave(TDownloadWork *wk);
 void WorldTournamentDownloadSave_CreateWaitIcon(TDownloadWork *wk);

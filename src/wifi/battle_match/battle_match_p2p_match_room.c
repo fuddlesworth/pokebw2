@@ -144,13 +144,13 @@ void WIFI_MCR_Init(WIFI_MATCHROOM *wk, u32 heapId, ArcTool *arc, u32 heroView, u
     WifiMcr_ScreenDrawInit(wk, heapId, arc, mapNumber);
     WifiMcr_BgLoad(wk->unk10, heapId, arc, arcId);
     WifiMcr_PcAnimInit(wk, &wk->pcAnim, arc, arcId);
-    wk->cmdQueue = Wifi2DMap_REQCMDQSystemInit(128, heapId);
+    wk->commandQueue = Wifi2DMap_REQCMDQSystemInit(128, heapId);
 
     wk->init = TRUE;
 }
 
 void WIFI_MCR_Dest(WIFI_MATCHROOM *wk) {
-    Wifi2DMap_REQCMDQSystemExit(wk->cmdQueue);
+    Wifi2DMap_REQCMDQSystemExit(wk->commandQueue);
     WifiMcr_ScreenDrawExit(wk);
     WifiMcr_PcAnimExit(wk, &wk->pcAnim);
     WifiMcr_DelPeopleAll(wk);
@@ -423,15 +423,15 @@ static BOOL WifiMcr_PlayerMoveEndCheck(const WIFI_MATCHROOM *wk) {
 
 static BOOL WifiMcr_PlayerFrontPcCheck(const WIFI_MATCHROOM *wk) {
     WIFI_2D_MAP_POSITION pos;
-    WIFI_2D_MAP_POSITION frontPos;
+    WIFI_2D_MAP_POSITION frontPosition;
     u32 way;
     u32 param;
 
     pos = Wifi2DMap_OBJWorkMatrixGet(wk->player->obj);
     way = Wifi2DMap_OBJWorkDataGet(wk->player->obj, WIFI_2D_MAP_OBJPM_WAY);
-    frontPos = Wifi2DMap_OBJToolWayPositionGet(pos, way);
-    param = Wifi2DMap_MAPSystemParamGet(wk->mapSystem, frontPos.x / WIFI_2D_MAP_GRID_SIZE,
-                                        frontPos.y / WIFI_2D_MAP_GRID_SIZE);
+    frontPosition = Wifi2DMap_OBJToolWayPositionGet(pos, way);
+    param = Wifi2DMap_MAPSystemParamGet(wk->mapSystem, frontPosition.x / WIFI_2D_MAP_GRID_SIZE,
+                                        frontPosition.y / WIFI_2D_MAP_GRID_SIZE);
 
     if (way == WIFI_2D_MAP_WAY_UP && param == WIFI_MCR_MAPPM_PC) {
         return TRUE;
@@ -443,7 +443,7 @@ static void WifiMcr_RequestCommandMain(WIFI_MATCHROOM *wk) {
     WIFI_2D_MAP_REQCMD req;
     WIFI_2D_MAP_ACTCMD act;
 
-    while (Wifi2DMap_REQCMDQSystemCommandPop(wk->cmdQueue, &req) == TRUE) {
+    while (Wifi2DMap_REQCMDQSystemCommandPop(wk->commandQueue, &req) == TRUE) {
         if (Wifi2DMap_JUDGESystemCommandJudge(wk->mapSystem, wk->objSys, &req, &act) == TRUE) {
             Wifi2DMap_OBJSystemCommandSet(wk->objSys, &act);
         }
@@ -541,54 +541,54 @@ static void WifiMcr_BgExit(void *unused) {
 }
 
 static void WifiMcr_BgLoad(void *unused, u32 heapId, ArcTool *arc, u32 arcId) {
-    GFL_BGSysLoadNCLRDefault(arcId, 7, 0, 0, 0x100, heapId);
-    GFL_BGSysResetStdPalette(0, 0);
-    GFL_BGSysLoadNCGRStatic(arcId, 16, 0, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadNCLRDefault(arcId, 7, 0, 0, 0x100, heapId);
+    GFL_BGSystemResetStdPalette(0, 0);
+    GFL_BGSystemLoadNCGRStatic(arcId, 16, 0, 0, 0, FALSE, heapId);
 }
 
 static void WifiMcr_CellActorResourceLoadCore(MCR_CELL_ACTOR *cellActor, u32 heapId, ArcTool *arc) {
-    cellActor->chars = ClActSys_LoadChars(arc, 17, FALSE, 0, heapId);
-    cellActor->palette = ClActSys_LoadPlttRange(arc, 8, 0, 11 * 32, 0, 2, heapId);
-    cellActor->cellAnims = ClActSys_LoadCellAnims(arc, 20, 32, heapId);
+    cellActor->chars = CellActorSystem_LoadChars(arc, 17, FALSE, 0, heapId);
+    cellActor->palette = CellActorSystem_LoadPlttRange(arc, 8, 0, 11 * 32, 0, 2, heapId);
+    cellActor->cellAnims = CellActorSystem_LoadCellAnims(arc, 20, 32, heapId);
 }
 
 static void WifiMcr_CellActorResourceFreeCore(MCR_CELL_ACTOR *cellActor) {
-    ClActSys_FreeChars(cellActor->chars);
-    ClActSys_FreePltt(cellActor->palette);
-    ClActSys_FreeCellAnims(cellActor->cellAnims);
+    CellActorSystem_FreeChars(cellActor->chars);
+    CellActorSystem_FreePltt(cellActor->palette);
+    CellActorSystem_FreeCellAnims(cellActor->cellAnims);
 }
 
 static void WifiMcr_CellActorActorAddCore(MCR_CELL_ACTOR *cellActor, u32 heapId) {
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     setup.x = 1;
     setup.y = 1;
     setup.sequence = 0;
     setup.priority = 0;
     setup.bgPriority = 0;
-    cellActor->exitCursor =
-        ClActor_Create(cellActor->unit, cellActor->chars, cellActor->palette, cellActor->cellAnims, &setup, 0, heapId);
+    cellActor->exitCursor = CellActor_Create(cellActor->unit, cellActor->chars, cellActor->palette,
+                                             cellActor->cellAnims, &setup, 0, heapId);
 
     setup.sequence = 2;
     setup.priority = 254;
     setup.bgPriority = 3;
-    cellActor->cursor =
-        ClActor_Create(cellActor->unit, cellActor->chars, cellActor->palette, cellActor->cellAnims, &setup, 0, heapId);
+    cellActor->cursor = CellActor_Create(cellActor->unit, cellActor->chars, cellActor->palette, cellActor->cellAnims,
+                                         &setup, 0, heapId);
 
-    ClActor_SetVisible(cellActor->exitCursor, FALSE);
-    ClActor_SetVisible(cellActor->cursor, FALSE);
-    ClActor_SetAutoAnim(cellActor->exitCursor, TRUE);
-    ClActor_SetAutoAnim(cellActor->cursor, TRUE);
+    CellActor_SetVisible(cellActor->exitCursor, FALSE);
+    CellActor_SetVisible(cellActor->cursor, FALSE);
+    CellActor_SetAutoAnim(cellActor->exitCursor, TRUE);
+    CellActor_SetAutoAnim(cellActor->cursor, TRUE);
 }
 
 static void WifiMcr_CellActorActorDelCore(MCR_CELL_ACTOR *cellActor) {
-    ClActor_Delete(cellActor->exitCursor);
-    ClActor_Delete(cellActor->cursor);
+    CellActor_Delete(cellActor->exitCursor);
+    CellActor_Delete(cellActor->cursor);
 }
 
 static void WifiMcr_ExitCursorOn(WIFI_MATCHROOM *wk) {
     WIFI_2D_MAP_POSITION pos;
-    ClActorPos actorPos;
+    CellActorPosition actorPos;
 
     WifiMcr_ExitPositionGet(wk, &pos);
     pos.x += 8;
@@ -596,26 +596,26 @@ static void WifiMcr_ExitCursorOn(WIFI_MATCHROOM *wk) {
 
     actorPos.x = pos.x;
     actorPos.y = pos.y;
-    ClActor_SetPos(wk->cellActor.exitCursor, &actorPos);
-    ClActor_SetVisible(wk->cellActor.exitCursor, TRUE);
+    CellActor_SetPosition(wk->cellActor.exitCursor, &actorPos);
+    CellActor_SetVisible(wk->cellActor.exitCursor, TRUE);
 }
 
 static void WifiMcr_ExitCursorOff(WIFI_MATCHROOM *wk) {
-    ClActor_SetVisible(wk->cellActor.exitCursor, FALSE);
+    CellActor_SetVisible(wk->cellActor.exitCursor, FALSE);
 }
 
 static void WifiMcr_CursorSet(WIFI_MATCHROOM *wk, WIFI_2D_MAP_POSITION pos, u32 priority) {
-    ClActorPos actorPos;
+    CellActorPosition actorPos;
 
     actorPos.x = pos.x + 8;
     actorPos.y = pos.y;
-    ClActor_SetPos(wk->cellActor.cursor, &actorPos);
-    ClActor_SetPriority(wk->cellActor.cursor, priority);
-    ClActor_SetVisible(wk->cellActor.cursor, TRUE);
+    CellActor_SetPosition(wk->cellActor.cursor, &actorPos);
+    CellActor_SetPriority(wk->cellActor.cursor, priority);
+    CellActor_SetVisible(wk->cellActor.cursor, TRUE);
 }
 
 static void WifiMcr_CursorHide(WIFI_MATCHROOM *wk) {
-    ClActor_SetVisible(wk->cellActor.cursor, FALSE);
+    CellActor_SetVisible(wk->cellActor.cursor, FALSE);
 }
 
 static BOOL WifiMcr_PlayerOnExitCheck(const WIFI_MATCHROOM *wk) {
@@ -915,7 +915,7 @@ static void WifiMcr_RequestCommandSet(WIFI_MATCHROOM *wk, u32 cmd, u32 way, u32 
     req.cmd = cmd;
     req.way = way;
     req.playId = playId;
-    Wifi2DMap_REQCMDQSystemCommandPush(wk->cmdQueue, &req);
+    Wifi2DMap_REQCMDQSystemCommandPush(wk->commandQueue, &req);
 }
 
 // Asks for cmd with the way the character faces

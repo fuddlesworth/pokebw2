@@ -31,7 +31,7 @@ struct PokeDexSave {
     u32 habitatListEnabled : 1;
     // Set to 1 when the player is given the Pokédex, which the list's search and the detail screen check
     u32 given : 8;
-    // Which Pokédex the list shows and the detail screen counts, a DEX_* value (PokeDex_GetMode)
+    // Which Pokédex the list shows and the detail screen counts, a DEX_* value (PokemonDex_GetMode)
     u32 mode : 2;
     // The species that the Pokédex's list was last on
     u32 lastSpecies : 10;
@@ -50,14 +50,14 @@ struct PokeDexSave {
     u32 spindaPersonality;
 }; // size: 0x4dc
 
-BOOL PokeDex_IsNationalObtained(PokeDexSave *pokedex);
+BOOL PokemonDex_IsNationalObtained(PokeDexSave *pokedex);
 u32 getSizeofPokedexData(void);
 void initPokedex(PokeDexSave *pokedex);
-void PokeDex_SetNationalObtained(PokeDexSave *pokedex);
-void PokeDex_EnableHabitatList(PokeDexSave *pokedex);
-BOOL PokeDex_IsHabitatListEnabled(PokeDexSave *pokedex);
+void PokemonDex_SetNationalObtained(PokeDexSave *pokedex);
+void PokemonDex_EnableHabitatList(PokeDexSave *pokedex);
+BOOL PokemonDex_IsHabitatListEnabled(PokeDexSave *pokedex);
 void givePlayerPokedex(PokeDexSave *pokedex);
-u32 PokeDex_IsGiven(PokeDexSave *pokedex);
+u32 PokemonDex_IsGiven(PokeDexSave *pokedex);
 // Which Pokédex the list shows and the detail screen counts: the regional one, the national one, or the habitat list,
 // which the list's select button goes to when the player does not have the national one
 enum {
@@ -66,42 +66,42 @@ enum {
     DEX_HABITAT,
 };
 
-u32 PokeDex_GetMode(PokeDexSave *pokedex);
+u32 PokemonDex_GetMode(PokeDexSave *pokedex);
 // Sets which Pokédex the list shows, a DEX_* value
-void PokeDex_SetMode(PokeDexSave *pokedex, u32 mode);
-BOOL PokeDex_IsCaught(PokeDexSave *pokedex, u16 species);
-BOOL PokeDex_IsSeen(PokeDexSave *pokedex, u16 species);
+void PokemonDex_SetMode(PokeDexSave *pokedex, u32 mode);
+BOOL PokemonDex_IsCaught(PokeDexSave *pokedex, u16 species);
+BOOL PokemonDex_IsSeen(PokeDexSave *pokedex, u16 species);
 // The species that the Pokédex's list was last on, and sets it
-void PokeDex_SetLastSpecies(PokeDexSave *pokedex, u16 species);
-u16 PokeDex_GetLastSpecies(PokeDexSave *pokedex);
+void PokemonDex_SetLastSpecies(PokeDexSave *pokedex, u16 species);
+u16 PokemonDex_GetLastSpecies(PokeDexSave *pokedex);
 // Sets the sex, shininess and form that the Pokédex shows of a species
 void addToDex(PokeDexSave *pokedex, u16 species, u32 sex, BOOL rare, u32 form);
 // The forms of a species, 1 for one without any
 u16 getNumberOfForms(u16 species);
 // The sex, shininess and form that the Pokédex shows of a species
-void PokeDex_GetShownSexRareForm(PokeDexSave *pokedex, u16 species, u32 *sex, u32 *rare, u32 *form, HeapID heapId);
+void PokemonDex_GetShownSexRareForm(PokeDexSave *pokedex, u16 species, u32 *sex, u32 *rare, u32 *form, HeapID heapId);
 // Whether the Pokédex has seen the species in that sex, shininess and form
-BOOL PokeDex_HasSeenVariant(PokeDexSave *pokedex, u16 species, u32 sex, BOOL rare, u32 form);
+BOOL PokemonDex_HasSeenVariant(PokeDexSave *pokedex, u16 species, u32 sex, BOOL rare, u32 form);
 // The personality of the Spinda the Pokédex shows, for index 0
-u32 PokeDex_GetSpindaPersonality(PokeDexSave *pokedex, u32 index);
+u32 PokemonDex_GetSpindaPersonality(PokeDexSave *pokedex, u32 index);
 // Whether the Pokédex has the species' entry in a language
-BOOL PokeDex_HasLanguage(PokeDexSave *pokedex, u16 species, u32 language);
-u16 PokeDex_GetSeenNoNational(PokeDexSave *pokedex);
-u16 PokeDex_GetCaughtNoNational(PokeDexSave *pokedex);
+BOOL PokemonDex_HasLanguage(PokeDexSave *pokedex, u16 species, u32 language);
+u16 PokemonDex_GetSeenNoNational(PokeDexSave *pokedex);
+u16 PokemonDex_GetCaughtNoNational(PokeDexSave *pokedex);
 // The same of the regional Pokédex, whose table they load on the heap
-u16 PokeDex_GetSeenNoUnova(PokeDexSave *pokedex, HeapID heapId);
-u16 PokeDex_GetCaughtNoUnova(PokeDexSave *pokedex, HeapID heapId);
+u16 PokemonDex_GetSeenNoUnova(PokeDexSave *pokedex, HeapID heapId);
+u16 PokemonDex_GetCaughtNoUnova(PokeDexSave *pokedex, HeapID heapId);
 // Registers a Pokémon as seen
-void PokeDex_RegistPkm(PokeDexSave *pokedex, PartyPkm *pkm);
+void PokemonDex_RegistPkm(PokeDexSave *pokedex, PartyPkm *pkm);
 // Registers a Pokémon as seen and caught, with its language
 void addPkmToDex(PokeDexSave *pokedex, PartyPkm *pkm);
 // The count of seen Pokémon, in the national Pokédex once the player has it
 u32 countSeenDexPokes(PokeDexSave *pokedex, HeapID heapId);
 // Whether all the species are caught but the mythical ones, in the regional Pokédex too, and whether all of the
 // regional one are seen
-BOOL PokeDex_IsCompleteNational(PokeDexSave *pokedex);
-BOOL PokeDex_IsCompleteUnova(PokeDexSave *pokedex, HeapID heapId);
-BOOL PokeDex_IsSeenAllUnova(PokeDexSave *pokedex, HeapID heapId);
+BOOL PokemonDex_IsCompleteNational(PokeDexSave *pokedex);
+BOOL PokemonDex_IsCompleteUnova(PokeDexSave *pokedex, HeapID heapId);
+BOOL PokemonDex_IsSeenAllUnova(PokeDexSave *pokedex, HeapID heapId);
 // What the professor says of the Pokédex: the message, the count it tells and the jingle that plays, which the tables
 // give for the count without the mythical species, for one of these modes
 enum {
@@ -110,6 +110,7 @@ enum {
     POKEDEX_EVALUATION_REGIONAL_CAUGHT,
 };
 
-void PokeDex_GetEvaluationParams(PokeDexSave *pokedex, u16 mode, HeapID heapId, u16 *message, u16 *count, u16 *jingle);
+void PokemonDex_GetEvaluationParams(PokeDexSave *pokedex, u16 mode, HeapID heapId, u16 *message, u16 *count,
+                                    u16 *jingle);
 
 #endif // POKEBW2_SYSTEM_SAVE_DATA_SAVE_DATA_POKEDEX_H

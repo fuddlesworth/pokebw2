@@ -398,9 +398,9 @@ void GymOpelucid_Init(Field *field) {
         Field_AllocGimmickWorkBlock(field, GIMMICK_WORK_ID, Field_GetHeapID(field), sizeof(OpelucidGymWork));
     FieldFog *fog;
 
-    GFL_HeapCreateChild(HEAPID_FIELDMAP, HEAPID_GYM_OPELUCID, 0x30000);
+    GFL_HeapCreateChild(HEAPID_FIELD_MAP, HEAPID_GYM_OPELUCID, 0x30000);
     work->heapCreated = TRUE;
-    work->parentHeapId = HEAPID_FIELDMAP;
+    work->parentHeapId = HEAPID_FIELD_MAP;
     work->heapId = HEAPID_GYM_OPELUCID;
     work->field = field;
     work->state = GimmickState_GetUserData(gimmickState, GIMMICK_STATE_ID);
@@ -440,11 +440,11 @@ static void GymOpelucid_InitObjects(OpelucidGymWork *work) {
         FieldExpObj_SetActorHidden(obj->expObj, 0, obj->actor, FALSE);
         for (j = 0; j < sGymOpelucidActors[i].animationCount; j++) {
             FieldExpObjAnm *anm;
-            FieldExpObj_SetAnm(obj->expObj, 0, obj->actor, j, TRUE);
-            FieldExpObj_SetAnmFrame(obj->expObj, 0, obj->actor, j, work->state->frames[obj->actor]);
-            anm = FieldExpObj_GetAnmInfo(obj->expObj, 0, obj->actor, j);
-            FieldExpObjAnm_SetPaused(anm, TRUE);
-            FieldExpObjAnm_SetLooped(anm, FALSE);
+            FieldExpObj_SetAnim(obj->expObj, 0, obj->actor, j, TRUE);
+            FieldExpObj_SetAnimFrame(obj->expObj, 0, obj->actor, j, work->state->frames[obj->actor]);
+            anm = FieldExpObj_GetAnimInfo(obj->expObj, 0, obj->actor, j);
+            FieldExpObjAnim_SetPaused(anm, TRUE);
+            FieldExpObjAnim_SetLooped(anm, FALSE);
         }
     }
 }
@@ -453,8 +453,8 @@ static void GymOpelucid_InitObjects(OpelucidGymWork *work) {
 static void GymOpelucid_StartMoveAnimations(OpelucidGymWork *work) {
     OpelucidGymObject *obj = &work->objects[0];
 
-    FieldExpObj_SetAnm(obj->expObj, 0, obj->actor, ANM_MOVE, TRUE);
-    FieldExpObj_SetAnm(obj->expObj, 0, obj->actor, ANIM_STATE, FALSE);
+    FieldExpObj_SetAnim(obj->expObj, 0, obj->actor, ANM_MOVE, TRUE);
+    FieldExpObj_SetAnim(obj->expObj, 0, obj->actor, ANIM_STATE, FALSE);
 }
 
 // The first statue holds the pose of the stage that the state calls for
@@ -464,12 +464,12 @@ static void GymOpelucid_ShowState(OpelucidGymWork *work) {
     OpelucidGymColumn column;
     int stage;
 
-    FieldExpObj_SetAnm(obj->expObj, 0, obj->actor, ANM_MOVE, FALSE);
-    FieldExpObj_SetAnm(obj->expObj, 0, obj->actor, ANIM_STATE, TRUE);
+    FieldExpObj_SetAnim(obj->expObj, 0, obj->actor, ANM_MOVE, FALSE);
+    FieldExpObj_SetAnim(obj->expObj, 0, obj->actor, ANIM_STATE, TRUE);
     tier = work->state->tier;
     column = work->state->column;
     stage = GymOpelucid_GetStage(work->eventWork, tier, column);
-    FieldExpObj_SetAnmFrame(obj->expObj, 0, obj->actor, ANIM_STATE, FX32_CONST(stage));
+    FieldExpObj_SetAnimFrame(obj->expObj, 0, obj->actor, ANIM_STATE, FX32_CONST(stage));
 }
 
 static void GymOpelucid_PlacePlates(Field *field) {
@@ -507,7 +507,7 @@ static BOOL GymOpelucid_IsTierCleared(EventWork *eventWork, int tier) {
 }
 
 static BOOL GymOpelucid_IsTier0Cleared(EventWork *eventWork) {
-    u16 progress = *EventWork_GetWkPtr(eventWork, EVENT_WORK_0x40cf);
+    u16 progress = *EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x40cf);
 
     if (TrainerFlagGet(eventWork, TRAINER_VETERAN_LUCIUS) == TRUE && progress == TIER_PROGRESS_DONE) {
         return TRUE;
@@ -516,7 +516,7 @@ static BOOL GymOpelucid_IsTier0Cleared(EventWork *eventWork) {
 }
 
 static BOOL GymOpelucid_IsTier1Cleared(EventWork *eventWork) {
-    u16 progress = *EventWork_GetWkPtr(eventWork, EVENT_WORK_0x40d0);
+    u16 progress = *EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x40d0);
     BOOL jerry = TrainerFlagGet(eventWork, TRAINER_VETERAN_JERRY);
     BOOL rhona = TrainerFlagGet(eventWork, TRAINER_VETERAN_RHONA);
 
@@ -527,7 +527,7 @@ static BOOL GymOpelucid_IsTier1Cleared(EventWork *eventWork) {
 }
 
 static BOOL GymOpelucid_IsTier2Cleared(EventWork *eventWork) {
-    u16 progress = *EventWork_GetWkPtr(eventWork, EVENT_WORK_0x40d1);
+    u16 progress = *EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x40d1);
     BOOL ron = TrainerFlagGet(eventWork, TRAINER_VETERAN_RON);
     BOOL denae = TrainerFlagGet(eventWork, TRAINER_VETERAN_DENAE);
 
@@ -542,7 +542,7 @@ static BOOL GymOpelucid_IsTier3Cleared(EventWork *eventWork) {
 }
 
 static void GymOpelucid_SetWork(EventWork *eventWork, u16 workId, u16 value) {
-    *EventWork_GetWkPtr(eventWork, workId) = value;
+    *EventWork_GetWorkPtr(eventWork, workId) = value;
 }
 
 // Sets the four variables that say which of the statue's parts the scripts must open, for a stage
@@ -652,14 +652,14 @@ static GameEventReturnCode GymOpelucid_MoveEventCallback(GameEvent *event, u32 *
                 return FALSE;
             }
         }
-        if (GFL_SndPlayerIsActiveAny() == TRUE) {
+        if (GFL_SoundPlayerIsActiveAny() == TRUE) {
             return FALSE;
         }
         *state = MOVE_STEP_CHECK_BUTTONS;
         break;
     case MOVE_STEP_CHECK_BUTTONS: {
-        u16 tier1 = *EventWork_GetWkPtr(ev->eventWork, EVENT_WORK_0x40d0);
-        u16 tier2 = *EventWork_GetWkPtr(ev->eventWork, EVENT_WORK_0x40d1);
+        u16 tier1 = *EventWork_GetWorkPtr(ev->eventWork, EVENT_WORK_0x40d0);
+        u16 tier2 = *EventWork_GetWorkPtr(ev->eventWork, EVENT_WORK_0x40d1);
         GameSystem *gsys = Field_GetGameSystem(ev->field);
 
         if (tier1 == TIER_PROGRESS_BUTTON_PENDING) {
@@ -672,7 +672,7 @@ static GameEventReturnCode GymOpelucid_MoveEventCallback(GameEvent *event, u32 *
             *state = MOVE_STEP_SHOW_STATE;
             break;
         }
-        GFL_SndSEPlay(SEQ_SE_SW_DRGGYM_07);
+        GFL_SoundSEPlay(SEQ_SE_SW_DRGGYM_07);
         *state = MOVE_STEP_SHOW_STATE;
         break;
     }
@@ -703,7 +703,7 @@ static void GymOpelucid_StartMove(OpelucidGymMoveEvent *ev) {
 
     ev->player = Field_GetPlayer(ev->field);
     ev->expObj = ev->work->expObj;
-    ev->mmSystem = GameData_GetMMSys(gameData);
+    ev->mmSystem = GameData_GetMMSystem(gameData);
     ev->frame = 0;
     ev->soundStage = 0;
     GymOpelucid_StartMoveAnimations(ev->work);
@@ -727,9 +727,9 @@ static void GymOpelucid_StartMove(OpelucidGymMoveEvent *ev) {
         if (j != ANIM_STATE) {
             OpelucidGymObject *obj = mover->obj;
             FieldExpObjAnm *anm;
-            FieldExpObj_SetAnmFrame(obj->expObj, 0, obj->actor, j, FX32_CONST(mover->frame));
-            anm = FieldExpObj_GetAnmInfo(obj->expObj, 0, obj->actor, j);
-            FieldExpObjAnm_SetPaused(anm, FALSE);
+            FieldExpObj_SetAnimFrame(obj->expObj, 0, obj->actor, j, FX32_CONST(mover->frame));
+            anm = FieldExpObj_GetAnimInfo(obj->expObj, 0, obj->actor, j);
+            FieldExpObjAnim_SetPaused(anm, FALSE);
         }
     }
 
@@ -755,9 +755,9 @@ static void GymOpelucid_StartMove(OpelucidGymMoveEvent *ev) {
         for (j = 0; j < sGymOpelucidActors[mover->object].animationCount; j++) {
             OpelucidGymObject *obj = mover->obj;
             FieldExpObjAnm *anm;
-            FieldExpObj_SetAnmFrame(obj->expObj, 0, obj->actor, j, FX32_CONST(mover->frame));
-            anm = FieldExpObj_GetAnmInfo(obj->expObj, 0, obj->actor, j);
-            FieldExpObjAnm_SetPaused(anm, FALSE);
+            FieldExpObj_SetAnimFrame(obj->expObj, 0, obj->actor, j, FX32_CONST(mover->frame));
+            anm = FieldExpObj_GetAnimInfo(obj->expObj, 0, obj->actor, j);
+            FieldExpObjAnim_SetPaused(anm, FALSE);
         }
     } else {
         mover = &ev->movers[1];
@@ -806,8 +806,8 @@ static void GymOpelucid_UpdatePlayerMover(OpelucidGymMoveEvent *ev) {
     FieldExpObj_GetAnimFrame(mover->obj->expObj, 0, 0, 0);
     if (mover->done == 1) {
         for (j = 0; j < sGymOpelucidActors[mover->object].animationCount; j++) {
-            FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(mover->obj->expObj, 0, mover->obj->actor, j);
-            FieldExpObjAnm_SetPaused(anm, TRUE);
+            FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(mover->obj->expObj, 0, mover->obj->actor, j);
+            FieldExpObjAnim_SetPaused(anm, TRUE);
         }
     }
     step = mover->reverse == 0 ? 1 : -1;
@@ -826,10 +826,10 @@ static void GymOpelucid_UpdatePlayerMover(OpelucidGymMoveEvent *ev) {
 
 static void GymOpelucid_PlayMoveSounds(OpelucidGymMoveEvent *ev) {
     if (ev->frame == 5) {
-        GFL_SndSEPlay(SEQ_SE_SW_DRGGYM_01);
+        GFL_SoundSEPlay(SEQ_SE_SW_DRGGYM_01);
     }
     if (ev->frame == 10) {
-        GFL_SndSEPlay(SEQ_SE_SW_DRGGYM_02);
+        GFL_SoundSEPlay(SEQ_SE_SW_DRGGYM_02);
     }
 }
 
@@ -857,12 +857,12 @@ static void GymOpelucid_UpdateCamera(OpelucidGymMoveEvent *ev) {
         case 0:
         case 1:
             if (length == ev->frame + 0x46) {
-                GFL_SndSEPlay(SEQ_SE_SW_DRGGYM_04);
+                GFL_SoundSEPlay(SEQ_SE_SW_DRGGYM_04);
                 ev->soundStage++;
             }
             if (length == ev->frame + 0x5a) {
-                GFL_SndStop();
-                GFL_SndSEPlay(SEQ_SE_SW_DRGGYM_03);
+                GFL_SoundStop();
+                GFL_SoundSEPlay(SEQ_SE_SW_DRGGYM_03);
                 ev->soundStage++;
             }
             break;
@@ -898,13 +898,13 @@ static void GymOpelucid_PlayEndSounds(OpelucidGymMoveEvent *ev) {
 
     if (step->playsEnd == 0) {
         if (length == ev->frame + 5) {
-            GFL_SndStop();
-            GFL_SndSEPlay(SEQ_SE_SW_DRGGYM_03);
+            GFL_SoundStop();
+            GFL_SoundSEPlay(SEQ_SE_SW_DRGGYM_03);
         }
     } else {
         if (length == ev->frame + 0xc) {
-            GFL_SndStop();
-            GFL_SndSEPlay(SEQ_SE_SW_DRGGYM_05);
+            GFL_SoundStop();
+            GFL_SoundSEPlay(SEQ_SE_SW_DRGGYM_05);
         }
         if (length == ev->frame + 0xf) {
             if (ev->direction != DIRECTION_UP || ev->state->tier != TIER_2) {
@@ -939,8 +939,8 @@ static void GymOpelucid_UpdateOtherMovers(OpelucidGymMoveEvent *ev) {
     if (step->hasMover1 == 1) {
         if (mover1->done == 1) {
             for (j = 0; j < sGymOpelucidActors[mover1->object].animationCount; j++) {
-                FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(mover1->obj->expObj, 0, mover1->obj->actor, j);
-                FieldExpObjAnm_SetPaused(anm, TRUE);
+                FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(mover1->obj->expObj, 0, mover1->obj->actor, j);
+                FieldExpObjAnim_SetPaused(anm, TRUE);
             }
         }
         GymOpelucid_UpdateActorMover(mover1);
@@ -1004,22 +1004,22 @@ static GameEventReturnCode GymOpelucid_ButtonEventCallback(GameEvent *event, u32
     OpelucidGymButtonEvent *ev = data;
     OpelucidGymWork *work = ev->work;
     OpelucidGymObject *obj = &work->objects[0];
-    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(obj->expObj, 0, obj->actor, ANIM_STATE);
+    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(obj->expObj, 0, obj->actor, ANIM_STATE);
 
     switch (*state) {
     case BUTTON_STEP_START: {
         fx32 frame;
 
         ev->frame = 0;
-        GFL_SndSEPlay(SEQ_SE_SW_DRGGYM_07);
-        FieldExpObj_SetAnm(obj->expObj, 0, obj->actor, ANM_MOVE, FALSE);
-        FieldExpObj_SetAnm(obj->expObj, 0, obj->actor, ANIM_STATE, TRUE);
+        GFL_SoundSEPlay(SEQ_SE_SW_DRGGYM_07);
+        FieldExpObj_SetAnim(obj->expObj, 0, obj->actor, ANM_MOVE, FALSE);
+        FieldExpObj_SetAnim(obj->expObj, 0, obj->actor, ANIM_STATE, TRUE);
         frame = FX32_CONST(9);
         if (ev->button != 0) {
             frame += FX32_CONST(20);
         }
-        FieldExpObj_SetAnmFrame(obj->expObj, 0, obj->actor, ANIM_STATE, frame);
-        FieldExpObjAnm_SetPaused(anm, FALSE);
+        FieldExpObj_SetAnimFrame(obj->expObj, 0, obj->actor, ANIM_STATE, frame);
+        FieldExpObjAnim_SetPaused(anm, FALSE);
         *state = BUTTON_STEP_PRESS;
         break;
     }
@@ -1032,7 +1032,7 @@ static GameEventReturnCode GymOpelucid_ButtonEventCallback(GameEvent *event, u32
             limit = 16;
         }
         if (ev->frame >= limit) {
-            FieldExpObjAnm_SetPaused(anm, TRUE);
+            FieldExpObjAnim_SetPaused(anm, TRUE);
             *state = BUTTON_STEP_SET_PROGRESS;
         }
         break;
@@ -1065,6 +1065,6 @@ void GymOpelucid_FreeHeap(GameSystem *gsys) {
 void GymOpelucid_CreateHeap(GameSystem *gsys) {
     OpelucidGymWork *work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), GIMMICK_WORK_ID);
 
-    GFL_HeapCreateChild(HEAPID_FIELDMAP, work->heapId, 0x30000);
+    GFL_HeapCreateChild(HEAPID_FIELD_MAP, work->heapId, 0x30000);
     work->heapCreated = TRUE;
 }

@@ -52,7 +52,7 @@ sBSubwayRecordsCursorCallbacks kind:data(any) addr:0x0219df08
 sBSubwayRecordsTouchRects kind:data(any) addr:0x0219df18
 sBSubwayRecordsBGs kind:data(any) addr:0x0219df28
 sBSubwayRecordsVRAMConfig kind:data(any) addr:0x0219df3c
-BSUBWAY_RECORDS_PROC_FUNCTIONS kind:data(any) addr:0x0219df6c ambiguous
+BATTLE_SUBWAY_RECORDS_PROC_FUNCTIONS kind:data(any) addr:0x0219df6c ambiguous
 data_ov141_0219df38 kind:data(any) addr:0x0219df78
 sBSubwayRecordsFramePositions kind:data(any) addr:0x0219df88
 sBSubwayRecordsActors kind:data(any) addr:0x0219dfd8

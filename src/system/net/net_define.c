@@ -10,7 +10,7 @@
 
 // What the game gives the network library: the Wi-Fi icon's files, the device of each kind of connection with the
 // overlays it needs, the network's step of each frame and the kind of the game commands. The ROM has no string for
-// the file, so the name is a guess. getWifiIconNarcIdxNum is swan's name.
+// the file, so the name is a guess. getWifiIconNarcIdxNumber is swan's name.
 
 // The field's overlays 12 and 27 make room for the Wi-Fi library's 11 and 29, and the GTS's 189
 #define OVERLAY_DWC_WRAPPER OVERLAY_ID(11)
@@ -19,7 +19,7 @@
 
 static u8 sSkipFrame;
 
-u32 getWifiIconNarcIdxNum(void) {
+u32 getWifiIconNarcIdxNumber(void) {
     return ARCID_WM_ICON;
 }
 

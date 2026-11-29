@@ -57,7 +57,7 @@ void FieldEffectBubble_Start(FieldActor *actor, FieldEffects *effects) {
 
     params.effect = FieldEffects_GetHandleData(effects, FIELD_EFFECT_BUBBLE);
     params.actor = actor;
-    CopyActorWPos(actor, &pos);
+    CopyActorWPosition(actor, &pos);
     FieldEffects_TCBCreate(effects, &BUBBLE_TASK_VTABLE, &pos, 0, &params, 0);
 }
 
@@ -82,18 +82,18 @@ void FieldEffectBubble_LoadResources(FieldEffectBubble *effect) {
     ArcTool *arc = FieldEffects_GetArc(effect->effects);
 
     for (i = 0; i < BUBBLE_RESOURCE_COUNT; i++) {
-        effect->res[i] = GFL_G3DSysReadArcToolResource(arc, BUBBLE_FILE_IDS[i]);
-        if (GFL_G3DResCheckType(effect->res[i], 2)) {
-            GFL_G3DResUploadTexData(effect->res[i]);
+        effect->res[i] = GFL_G3DSystemReadArcToolResource(arc, BUBBLE_FILE_IDS[i]);
+        if (GFL_G3DResourceCheckType(effect->res[i], 2)) {
+            GFL_G3DResourceUploadTexData(effect->res[i]);
         }
     }
     effect->mdl = GFL_G3DMdlCreate(effect->res[BUBBLE_MDL_INDEX[0]], 0, effect->res[BUBBLE_MDL_INDEX[0]]);
     for (i = 0; i < BUBBLE_ANIM_COUNT; i++) {
-        effect->anms[i] = GFL_G3DAnmCreate(effect->mdl, effect->res[BUBBLE_ANIM_INDICES[i]], 0);
+        effect->anms[i] = GFL_G3DAnimCreate(effect->mdl, effect->res[BUBBLE_ANIM_INDICES[i]], 0);
     }
     effect->actor = GFL_G3DActorCreate(effect->mdl, effect->anms, BUBBLE_ANIM_COUNT);
     for (i = 0; i < BUBBLE_ANIM_COUNT; i++) {
-        GFL_G3DActorBindAnm(effect->actor, i);
+        GFL_G3DActorBindAnim(effect->actor, i);
     }
 }
 
@@ -102,14 +102,14 @@ void FieldEffectBubble_FreeResources(FieldEffectBubble *effect) {
 
     GFL_G3DActorFree(effect->actor);
     for (i = 0; i < BUBBLE_ANIM_COUNT; i++) {
-        GFL_G3DAnmFree(effect->anms[i]);
+        GFL_G3DAnimFree(effect->anms[i]);
     }
     GFL_G3DMdlFree(effect->mdl);
     for (i = 0; i < BUBBLE_RESOURCE_COUNT; i++) {
-        if (GFL_G3DResCheckType(effect->res[i], 2)) {
-            GFL_G3DResFreeTexData(effect->res[i]);
+        if (GFL_G3DResourceCheckType(effect->res[i], 2)) {
+            GFL_G3DResourceFreeTexData(effect->res[i]);
         }
-        GFL_G3DResFree(effect->res[i]);
+        GFL_G3DResourceFree(effect->res[i]);
     }
 }
 
@@ -118,7 +118,7 @@ void FieldEffectBubble_Init(FieldEffectTask *task, BubbleTask *work) {
 
     work->params = *params;
     work->spawnTimer = 0x78;
-    work->actionCommandFinished = IsAllActorAcmdFinished(work->params.actor);
+    work->actionCommandFinished = IsAllActorActionCommandFinished(work->params.actor);
     work->turnTimer = 5;
 }
 
@@ -142,7 +142,7 @@ void FieldEffectBubble_Update(FieldEffectTask *task, BubbleTask *work) {
         }
         work->spawnTimer = 0;
     }
-    if (work->actionCommandFinished != IsAllActorAcmdFinished(work->params.actor)) {
+    if (work->actionCommandFinished != IsAllActorActionCommandFinished(work->params.actor)) {
         work->turnTimer++;
         if (work->turnTimer >= 5) {
             bubble = FieldEffectBubble_FindFreeBubble(work);
@@ -151,9 +151,9 @@ void FieldEffectBubble_Update(FieldEffectTask *task, BubbleTask *work) {
             }
             work->turnTimer = 0;
         }
-        work->actionCommandFinished = IsAllActorAcmdFinished(work->params.actor);
+        work->actionCommandFinished = IsAllActorActionCommandFinished(work->params.actor);
     }
-    GFL_G3DActorGetAnmFrameCount(work->params.effect->actor, 0, &count);
+    GFL_G3DActorGetAnimFrameCount(work->params.effect->actor, 0, &count);
     for (i = 0; i < BUBBLE_COUNT; i++) {
         FieldEffectBubble_UpdateBubble(&work->bubbles[i], count);
     }
@@ -188,7 +188,7 @@ void FieldEffectBubble_SpawnBubble(Bubble *bubble, FieldActor *actor) {
 
     bubble->active = TRUE;
     bubble->frame = 0;
-    CopyActorWPos(actor, &bubble->pos);
+    CopyActorWPosition(actor, &bubble->pos);
     if (FieldEffectBubble_GetFacingVector(actor, &dir) == 0) {
         scale = FX32_CONST(14);
     } else {
@@ -224,14 +224,14 @@ void FieldEffectBubble_DrawBubble(Bubble *bubble, G3DActor *actor) {
     if (bubble->active) {
         sBubbleMatrix.translation = bubble->pos;
         for (i = 0; i < BUBBLE_ANIM_COUNT; i++) {
-            GFL_G3DActorSetAnmFrame(actor, i, &bubble->frame);
+            GFL_G3DActorSetAnimFrame(actor, i, &bubble->frame);
         }
-        GFL_G3DSysDrawObjBBoxCull(actor, &sBubbleMatrix);
+        GFL_G3DSystemDrawObjBBoxCull(actor, &sBubbleMatrix);
     }
 }
 
 u16 FieldEffectBubble_GetFacingVector(FieldActor *actor, VecFx16 *dir) {
-    u16 faceDir = GetActorFaceDir(actor);
+    u16 faceDir = GetActorFaceDirection(actor);
 
     if (!CheckActorFlag(actor, ACTOR_FLAG_RAIL)) {
         dir->y = 0;

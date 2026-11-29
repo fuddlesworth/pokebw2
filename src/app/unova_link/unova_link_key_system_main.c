@@ -194,7 +194,7 @@ static BOOL KeySystem_ProcExit(GameProc *proc, u32 *state, void *param, void *wo
     KeySystemWork *wk = work;
 
     if (wk->enteredCode != NULL) {
-        GFL_StrBufFree(wk->enteredCode);
+        GFL_StringBufFree(wk->enteredCode);
     }
     KeySystem_Teardown(wk, FALSE);
     KeySystemSequence_Free(wk->seq);
@@ -224,7 +224,7 @@ static BOOL KeySystem_ProcMain(GameProc *proc, u32 *state, void *param, void *wo
         case KEY_SYSTEM_NET_ERROR:
         default:
             KeySystemNet_Reset(wk->net);
-            GFL_SndStop();
+            GFL_SoundStop();
             if (wk->wbSave != NULL) {
                 GFL_HeapFree(wk->wbSave);
                 wk->wbSave = NULL;
@@ -381,18 +381,18 @@ void KeySystem_SequenceWirelessOff(KeySystemSequence *seq, int *state, void *wor
     switch (*state) {
     case UNOVA_WIRELESS_OFF_STEP_PRINT:
         KeySystem_CreateMessageWindow(wk, HEAPID_KEY_SYSTEM);
-        msgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, HEAPID_KEY_SYSTEM);
-        str = GFL_MsgDataLoadStrbufNew(msgData, Global10520_Text_WirelessCommunicationsTurnedOff);
+        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, HEAPID_KEY_SYSTEM);
+        str = GFL_MessageDataLoadStringBufferNew(msgData, Global10520_Text_WirelessCommunicationsTurnedOff);
         KeySystemMessageWindow_PrintString(wk->msgWin, str, KEY_SYSTEM_MESSAGE_STREAM);
-        GFL_StrBufFree(str);
-        GFL_MsgDataFree(msgData);
-        GFL_BGSysQueueScrLoad(0);
+        GFL_StringBufFree(str);
+        GFL_MessageDataFree(msgData);
+        GFL_BGSystemQueueScriptLoad(0);
         *state = UNOVA_WIRELESS_OFF_STEP_WAIT_MESSAGE;
         break;
     case UNOVA_WIRELESS_OFF_STEP_WAIT_MESSAGE:
         if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             KeySystem_FreeMessageWindow(wk);
-            GFL_BGSysQueueScrLoad(0);
+            GFL_BGSystemQueueScriptLoad(0);
             *state = UNOVA_WIRELESS_OFF_STEP_END;
         }
         break;
@@ -417,21 +417,21 @@ static void KeySystemBG_Load(KeySystemBG *bg, HeapID heapId) {
     u16 *colors;
 
     bg->heapId = heapId;
-    GFL_BGSysClearCharCore(0, 32, 0, heapId);
-    GFL_BGSysClearCharCore(1, 32, 0, heapId);
-    GFL_BGSysClearCharCore(4, 32, 0, heapId);
+    GFL_BGSystemClearCharCore(0, 32, 0, heapId);
+    GFL_BGSystemClearCharCore(1, 32, 0, heapId);
+    GFL_BGSystemClearCharCore(4, 32, 0, heapId);
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_KEY_SYSTEM, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_KEY_SYSTEM, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, 0, 0, 32, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, 4, 0, 32, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 3, 3, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 3, 2, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 3, 7, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 3, 6, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 6, 3, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 6, 7, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 3, 3, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 3, 2, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 3, 7, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 3, 6, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 6, 3, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 6, 7, 0, 0, FALSE, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, 0, 32, 64, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 4, 1, 10, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 4, 1, 10, 0, FALSE, heapId);
 
     file = GFL_G2DIOReadNCLRArc(arc, 0, &palette, heapId);
     colors = palette->pRawData;
@@ -443,10 +443,10 @@ static void KeySystemBG_Load(KeySystemBG *bg, HeapID heapId) {
     GFL_HeapFree(file);
     GFL_ArcToolFree(arc);
 
-    LoadSysMsgBox(0, 1, 15, 0, HEAPID_KEY_SYSTEM);
-    LoadSysMsgBox(4, 1, 15, 0, HEAPID_KEY_SYSTEM);
+    LoadSystemMessageBox(0, 1, 15, 0, HEAPID_KEY_SYSTEM);
+    LoadSystemMessageBox(4, 1, 15, 0, HEAPID_KEY_SYSTEM);
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_FONT, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_FONT, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 5, 0, 14 * 32, 32, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 5, 4, 14 * 32, 32, heapId);
     GFL_ArcToolFree(arc);
@@ -458,8 +458,8 @@ static void KeySystemBG_Update(KeySystemBG *bg) {
     u16 t;
 
     bg->scroll -= 0x333;
-    GFL_BGSysMoveBGReq(3, BG_MOVE_SET_Y, bg->scroll >> FX32_SHIFT);
-    GFL_BGSysMoveBGReq(7, BG_MOVE_SET_Y, bg->scroll >> FX32_SHIFT);
+    GFL_BGSystemMoveBGRequest(3, BG_MOVE_SET_Y, bg->scroll >> FX32_SHIFT);
+    GFL_BGSystemMoveBGRequest(7, BG_MOVE_SET_Y, bg->scroll >> FX32_SHIFT);
     if (bg->fade != KEY_SYSTEM_BG_FADE_NONE) {
         t = 0x7fff * bg->frame / bg->duration;
         switch (bg->fade) {
@@ -536,7 +536,7 @@ void KeySystemBG_LoadScreen(KeySystemBG *bg, u8 bgId, u32 screen) {
     default:
         return;
     }
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_KEY_SYSTEM, fileId, bgId, 0, 0, FALSE, bg->heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_KEY_SYSTEM, fileId, bgId, 0, 0, FALSE, bg->heapId);
 }
 
 static void KeySystemCellActor_Init(KeySystemCellActor *cellActor, KeySystemGraphic *graphic, HeapID heapId) {
@@ -545,22 +545,22 @@ static void KeySystemCellActor_Init(KeySystemCellActor *cellActor, KeySystemGrap
 }
 
 static void KeySystemCellActor_LoadResources(KeySystemCellActor *cellActor, HeapID heapId) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_KEY_SYSTEM, heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_KEY_SYSTEM, heapId);
 
-    cellActor->resources[KEY_SYSTEM_RESOURCE_CHARACTERS] = ClActSys_LoadChars(arc, 5, FALSE, 0, heapId);
-    cellActor->resources[KEY_SYSTEM_RESOURCE_PALETTE] = ClActSys_LoadPlttRange(arc, 2, 0, 0, 0, 4, heapId);
-    cellActor->resources[KEY_SYSTEM_RESOURCE_ANIMATIONS] = ClActSys_LoadCellAnims(arc, 13, 14, heapId);
+    cellActor->resources[KEY_SYSTEM_RESOURCE_CHARACTERS] = CellActorSystem_LoadChars(arc, 5, FALSE, 0, heapId);
+    cellActor->resources[KEY_SYSTEM_RESOURCE_PALETTE] = CellActorSystem_LoadPlttRange(arc, 2, 0, 0, 0, 4, heapId);
+    cellActor->resources[KEY_SYSTEM_RESOURCE_ANIMATIONS] = CellActorSystem_LoadCellAnims(arc, 13, 14, heapId);
     GFL_ArcToolFree(arc);
 }
 
 static void KeySystemCellActor_FreeResources(KeySystemCellActor *cellActor) {
-    ClActSys_FreePltt(cellActor->resources[KEY_SYSTEM_RESOURCE_PALETTE]);
-    ClActSys_FreeChars(cellActor->resources[KEY_SYSTEM_RESOURCE_CHARACTERS]);
-    ClActSys_FreeCellAnims(cellActor->resources[KEY_SYSTEM_RESOURCE_ANIMATIONS]);
+    CellActorSystem_FreePltt(cellActor->resources[KEY_SYSTEM_RESOURCE_PALETTE]);
+    CellActorSystem_FreeChars(cellActor->resources[KEY_SYSTEM_RESOURCE_CHARACTERS]);
+    CellActorSystem_FreeCellAnims(cellActor->resources[KEY_SYSTEM_RESOURCE_ANIMATIONS]);
 }
 
 CellActor *KeySystemCellActor_Create(KeySystemCellActor *cellActor, u32 id, HeapID heapId) {
-    ClActorSetup setup;
+    CellActorSetup setup;
     BOOL autoAnim = TRUE;
     BOOL visible = TRUE;
     u32 affineMode = 2;
@@ -568,7 +568,7 @@ CellActor *KeySystemCellActor_Create(KeySystemCellActor *cellActor, u32 id, Heap
 
     switch (id) {
     case KEY_SYSTEM_ACTOR_IR_SIGNAL_LOWER:
-        surface = CLACT_SURFACE_MAIN;
+        surface = CELL_ACTOR_SURFACE_MAIN;
         setup.x = 128;
         setup.y = 113;
         setup.sequence = KEY_SYSTEM_ANIM_IR_SIGNAL_LOWER;
@@ -576,7 +576,7 @@ CellActor *KeySystemCellActor_Create(KeySystemCellActor *cellActor, u32 id, Heap
         setup.bgPriority = 1;
         break;
     case KEY_SYSTEM_ACTOR_IR_SIGNAL_UPPER:
-        surface = CLACT_SURFACE_MAIN;
+        surface = CELL_ACTOR_SURFACE_MAIN;
         setup.x = 128;
         setup.y = 77;
         setup.sequence = KEY_SYSTEM_ANIM_IR_SIGNAL_UPPER;
@@ -584,7 +584,7 @@ CellActor *KeySystemCellActor_Create(KeySystemCellActor *cellActor, u32 id, Heap
         setup.bgPriority = 1;
         break;
     case KEY_SYSTEM_ACTOR_CONSOLE_LOWER:
-        surface = CLACT_SURFACE_MAIN;
+        surface = CELL_ACTOR_SURFACE_MAIN;
         setup.x = 57;
         setup.y = 154;
         setup.sequence = KEY_SYSTEM_ANIM_CONSOLE_LOWER_IR;
@@ -593,7 +593,7 @@ CellActor *KeySystemCellActor_Create(KeySystemCellActor *cellActor, u32 id, Heap
         affineMode = 1;
         break;
     case KEY_SYSTEM_ACTOR_CONSOLE_UPPER:
-        surface = CLACT_SURFACE_MAIN;
+        surface = CELL_ACTOR_SURFACE_MAIN;
         setup.x = 200;
         setup.y = 38;
         setup.sequence = KEY_SYSTEM_ANIM_CONSOLE_UPPER_IR;
@@ -604,7 +604,7 @@ CellActor *KeySystemCellActor_Create(KeySystemCellActor *cellActor, u32 id, Heap
     case KEY_SYSTEM_ACTOR_LOCK_FIRST:
     case KEY_SYSTEM_ACTOR_LOCK_SECOND:
     case KEY_SYSTEM_ACTOR_LOCK_THIRD:
-        surface = CLACT_SURFACE_MAIN;
+        surface = CELL_ACTOR_SURFACE_MAIN;
         setup.x = 0;
         setup.y = 0;
         setup.sequence = KEY_SYSTEM_ANIM_LOCK_CLOSED;
@@ -621,7 +621,7 @@ CellActor *KeySystemCellActor_Create(KeySystemCellActor *cellActor, u32 id, Heap
     case KEY_SYSTEM_ACTOR_MEMORY_MEETING_FRIENDS:
         visible = FALSE;
     case KEY_SYSTEM_ACTOR_CURRENT_SETTING:
-        surface = CLACT_SURFACE_MAIN;
+        surface = CELL_ACTOR_SURFACE_MAIN;
         setup.x = 200;
         setup.y = 38;
         setup.sequence = KEY_SYSTEM_ANIM_CHECKMARK;
@@ -629,7 +629,7 @@ CellActor *KeySystemCellActor_Create(KeySystemCellActor *cellActor, u32 id, Heap
         setup.bgPriority = 2;
         break;
     case KEY_SYSTEM_ACTOR_KEY:
-        surface = CLACT_SURFACE_MAIN;
+        surface = CELL_ACTOR_SURFACE_MAIN;
         setup.x = 128;
         setup.y = 98;
         setup.sequence = KEY_SYSTEM_ANIM_KEY_DROP;
@@ -639,7 +639,7 @@ CellActor *KeySystemCellActor_Create(KeySystemCellActor *cellActor, u32 id, Heap
         visible = FALSE;
         break;
     case KEY_SYSTEM_ACTOR_NAMEPLATE:
-        surface = CLACT_SURFACE_MAIN;
+        surface = CELL_ACTOR_SURFACE_MAIN;
         setup.x = 128;
         setup.y = 98;
         setup.sequence = KEY_SYSTEM_ANIM_NAMEPLATE;
@@ -649,7 +649,7 @@ CellActor *KeySystemCellActor_Create(KeySystemCellActor *cellActor, u32 id, Heap
         visible = FALSE;
         break;
     case KEY_SYSTEM_ACTOR_UNLOCK_EFFECT:
-        surface = CLACT_SURFACE_MAIN;
+        surface = CELL_ACTOR_SURFACE_MAIN;
         setup.x = 128;
         setup.y = 98;
         setup.sequence = KEY_SYSTEM_ANIM_UNLOCK_EFFECT;
@@ -659,7 +659,7 @@ CellActor *KeySystemCellActor_Create(KeySystemCellActor *cellActor, u32 id, Heap
         autoAnim = FALSE;
         break;
     case KEY_SYSTEM_ACTOR_ANIMATED_LOCK:
-        surface = CLACT_SURFACE_MAIN;
+        surface = CELL_ACTOR_SURFACE_MAIN;
         setup.x = 128;
         setup.y = 98;
         setup.sequence = KEY_SYSTEM_ANIM_LOCK_OPEN;
@@ -669,7 +669,7 @@ CellActor *KeySystemCellActor_Create(KeySystemCellActor *cellActor, u32 id, Heap
         visible = FALSE;
         break;
     case KEY_SYSTEM_ACTOR_SCROLL_UP:
-        surface = CLACT_SURFACE_MAIN;
+        surface = CELL_ACTOR_SURFACE_MAIN;
         setup.x = 248;
         setup.y = 40;
         setup.sequence = KEY_SYSTEM_ANIM_SCROLL_UP;
@@ -678,7 +678,7 @@ CellActor *KeySystemCellActor_Create(KeySystemCellActor *cellActor, u32 id, Heap
         visible = FALSE;
         break;
     case KEY_SYSTEM_ACTOR_SCROLL_DOWN:
-        surface = CLACT_SURFACE_MAIN;
+        surface = CELL_ACTOR_SURFACE_MAIN;
         setup.x = 248;
         setup.y = 174;
         setup.sequence = KEY_SYSTEM_ANIM_SCROLL_DOWN;
@@ -687,7 +687,7 @@ CellActor *KeySystemCellActor_Create(KeySystemCellActor *cellActor, u32 id, Heap
         visible = FALSE;
         break;
     case KEY_SYSTEM_ACTOR_LOADING:
-        surface = CLACT_SURFACE_MAIN;
+        surface = CELL_ACTOR_SURFACE_MAIN;
         setup.x = 128;
         setup.y = 96;
         setup.sequence = KEY_SYSTEM_ANIM_LOADING;
@@ -699,18 +699,18 @@ CellActor *KeySystemCellActor_Create(KeySystemCellActor *cellActor, u32 id, Heap
         return NULL;
     }
     cellActor->actors[id] =
-        ClActor_Create(cellActor->unit, cellActor->resources[KEY_SYSTEM_RESOURCE_CHARACTERS],
-                       cellActor->resources[KEY_SYSTEM_RESOURCE_PALETTE],
-                       cellActor->resources[KEY_SYSTEM_RESOURCE_ANIMATIONS], &setup, surface, heapId);
-    ClActor_SetAutoAnim(cellActor->actors[id], autoAnim);
-    ClActor_SetVisible(cellActor->actors[id], visible);
-    ClActor_SetAffineMode(cellActor->actors[id], affineMode);
+        CellActor_Create(cellActor->unit, cellActor->resources[KEY_SYSTEM_RESOURCE_CHARACTERS],
+                         cellActor->resources[KEY_SYSTEM_RESOURCE_PALETTE],
+                         cellActor->resources[KEY_SYSTEM_RESOURCE_ANIMATIONS], &setup, surface, heapId);
+    CellActor_SetAutoAnim(cellActor->actors[id], autoAnim);
+    CellActor_SetVisible(cellActor->actors[id], visible);
+    CellActor_SetAffineMode(cellActor->actors[id], affineMode);
     return cellActor->actors[id];
 }
 
 void KeySystemCellActor_Delete(KeySystemCellActor *cellActor, u32 id) {
     if (cellActor->actors[id] != NULL) {
-        ClActor_Delete(cellActor->actors[id]);
+        CellActor_Delete(cellActor->actors[id]);
         cellActor->actors[id] = NULL;
     }
 }
@@ -804,9 +804,9 @@ void KeySystem_Setup(KeySystemWork *wk, HeapID heapId) {
     wk->graphic = KeySystemGraphic_Create(1, heapId);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
     wk->printQueue = PrintQueue_CreateDefault(heapId);
-    wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_KEY_SYSTEM, heapId);
+    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_KEY_SYSTEM, heapId);
     wk->wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    wk->strBuf = GFL_StrBufCreate(128, heapId);
+    wk->stringBuf = GFL_StringBufCreate(128, heapId);
     wk->bg = KeySystemBG_Create(heapId);
     KeySystemBG_Load(wk->bg, heapId);
     KeySystemCellActor_Init(&wk->cellActor, wk->graphic, heapId);
@@ -817,15 +817,15 @@ void KeySystem_Setup(KeySystemWork *wk, HeapID heapId) {
     CygnusFlow_Init(wk, HEAPID_KEY_SYSTEM);
     KeySystem_CreateDefaultTitleWindow(wk, heapId);
     if (wk->preloadedSeqs == 0) {
-        wk->preloadedSeqs = GFL_SndBGMStack_Preload(sPreloadedSeqs, NELEMS(sPreloadedSeqs));
-        GFL_SndBGMPlay(SEQ_BGM_DATA_CONV, 0xffff);
+        wk->preloadedSeqs = GFL_SoundBGMStack_Preload(sPreloadedSeqs, NELEMS(sPreloadedSeqs));
+        GFL_SoundBGMPlay(SEQ_BGM_DATA_CONV, 0xffff);
     }
 }
 
 void KeySystem_Teardown(KeySystemWork *wk, BOOL keepSounds) {
     if (!keepSounds) {
-        GFL_SndBGMStopImmediate();
-        GFL_SndBGMStack_Unload(wk->preloadedSeqs);
+        GFL_SoundBGMStopImmediate();
+        GFL_SoundBGMStack_Unload(wk->preloadedSeqs);
         wk->preloadedSeqs = 0;
     }
     CygnusFlow_Exit(wk);
@@ -851,11 +851,11 @@ void KeySystem_Teardown(KeySystemWork *wk, BOOL keepSounds) {
     wk->graphic = NULL;
     SaveOutside_Free(wk->ov331Work);
     wk->ov331Work = NULL;
-    GFL_StrBufFree(wk->strBuf);
-    wk->strBuf = NULL;
+    GFL_StringBufFree(wk->stringBuf);
+    wk->stringBuf = NULL;
     GFL_WordSetSystemFree(wk->wordSet);
     wk->wordSet = NULL;
-    GFL_MsgDataFree(wk->msgData);
+    GFL_MessageDataFree(wk->msgData);
     wk->msgData = NULL;
     PrintQueue_Free(wk->printQueue);
     wk->printQueue = NULL;
@@ -883,7 +883,7 @@ void KeySystem_CreateMessageWindowOn(KeySystemWork *wk, u8 bg, HeapID heapId) {
 void KeySystem_FreeMessageWindowOn(KeySystemWork *wk, u32 bg) {
     KeySystemMessageWindow_Free(wk->msgWin);
     wk->msgWin = NULL;
-    GFL_BGSysQueueScrLoad(bg);
+    GFL_BGSystemQueueScriptLoad(bg);
 }
 
 static void KeySystem_CreateDefaultTitleWindow(KeySystemWork *wk, HeapID heapId) {
@@ -894,7 +894,7 @@ void KeySystem_FreeTitleWindow(KeySystemWork *wk) {
     KeySystemMessageWindow_Clear(wk->titleWin);
     KeySystemMessageWindow_Free(wk->titleWin);
     wk->titleWin = NULL;
-    GFL_BGSysQueueScrLoad(0);
+    GFL_BGSystemQueueScriptLoad(0);
 }
 
 void KeySystem_CreateTitleWindow(KeySystemWork *wk, u8 width, HeapID heapId) {
@@ -912,7 +912,7 @@ void KeySystem_CreateInfoWindow(KeySystemWork *wk, HeapID heapId) {
 void KeySystem_FreeInfoWindow(KeySystemWork *wk) {
     KeySystemMessageWindow_Free(wk->infoWin);
     wk->infoWin = NULL;
-    GFL_BGSysQueueScrLoad(4);
+    GFL_BGSystemQueueScriptLoad(4);
 }
 
 void KeySystem_CreateYesNoMenu(KeySystemWork *wk, HeapID heapId) {
@@ -1143,10 +1143,10 @@ static BOOL KeySystemTopScene_Main(void *work) {
     BOOL listDone = KeySystemList_IsPrinted(wk->list);
 
     if (infoDone && listDone && titleDone) {
-        GFL_BGSysQueueScrLoad(0);
-        GFL_BGSysQueueScrLoad(2);
-        GFL_BGSysQueueScrLoad(1);
-        GFL_BGSysQueueScrLoad(4);
+        GFL_BGSystemQueueScriptLoad(0);
+        GFL_BGSystemQueueScriptLoad(2);
+        GFL_BGSystemQueueScriptLoad(1);
+        GFL_BGSystemQueueScriptLoad(4);
         return TRUE;
     }
     return FALSE;
@@ -1158,8 +1158,8 @@ static void KeySystemTopScene_Exit(void *work) {
     KeySystem_FreeInfoWindow(wk);
     KeySystemList_Free(wk->list);
     wk->list = NULL;
-    GFL_BGSysQueueScrLoad(1);
-    GFL_BGSysQueueScrLoad(4);
+    GFL_BGSystemQueueScriptLoad(1);
+    GFL_BGSystemQueueScriptLoad(4);
 }
 
 static void KeySystemMessageScene_Init(void *work, HeapID heapId) {
@@ -1176,8 +1176,8 @@ static BOOL KeySystemMessageScene_Main(void *work) {
     BOOL titleDone = KeySystemMessageWindow_IsDone(wk->titleWin);
 
     if (KeySystemMessageWindow_IsDone(wk->msgWin) && titleDone) {
-        GFL_BGSysQueueScrLoad(2);
-        GFL_BGSysQueueScrLoad(0);
+        GFL_BGSystemQueueScriptLoad(2);
+        GFL_BGSystemQueueScriptLoad(0);
         return TRUE;
     }
     return FALSE;

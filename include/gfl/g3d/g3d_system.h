@@ -25,7 +25,7 @@ typedef struct G3DModel G3DModel;
 G3DCurve *GFL_G3DCurveCreateToLoadBufferEntire(HeapID heapId, u32 arcId, u16 fileId, void *buffer, u32 bufferSize);
 G3DCurve *GFL_G3DCurveCreateToLoadBuffer(HeapID heapId, u32 arcId, u32 fileId, u32 preloadCount, void *buffer,
                                          u32 bufferSize);
-void GFL_G3DResBindData(G3DResource *resource, u32 kind, void *data);
+void GFL_G3DResourceBindData(G3DResource *resource, u32 kind, void *data);
 BOOL GFL_G3DCurveFrameStepLoop(G3DCurve *curve, fx32 step);
 BOOL GFL_G3DCurveGetNowTranslation(G3DCurve *curve, VecFx32 *translation);
 BOOL GFL_G3DCurveGetNowRotation(G3DCurve *curve, VecFx32 *rotation);
@@ -78,23 +78,23 @@ typedef struct {
     u8 count;
 } LightSetupList;
 
-// What GFL_G3DResCheckType checks a resource for: nothing, a model, textures or an animation
+// What GFL_G3DResourceCheckType checks a resource for: nothing, a model, textures or an animation
 enum {
     G3D_RESOURCE_CHECK_NONE,
-    G3D_RES_CHECK_MDL,
-    G3D_RES_CHECK_TEX,
+    G3D_RESOURCE_CHECK_MDL,
+    G3D_RESOURCE_CHECK_TEX,
     G3D_RESOURCE_CHECK_ANIM,
 };
 
 // How a scene's resource is read: from an archive or a file by path, into the 3D system's heap or the manager's
 enum {
-    G3D_SCENE_RES_ARCSYS,
+    G3D_SCENE_RESOURCE_ARCSYS,
     G3D_SCENE_RESOURCE_FS,
     G3D_SCENE_RESOURCE_ARCSYS_MGRHEAP,
     G3D_SCENE_RESOURCE_FS_MGRHEAP,
 };
 
-// A scene that GFL_G3DMgrNewScene loads: its resources, and its actors, each a model with animations
+// A scene that GFL_G3DManagerNewScene loads: its resources, and its actors, each a model with animations
 typedef struct {
     // The archive, or for the G3D_SCENE_RESOURCE_FS types its path
     u32 arcId;
@@ -128,53 +128,53 @@ typedef struct {
 // Sets up the 3D system with frame or linked-list VRAM managers, the VRAM they manage in 128 KB slots of texture VRAM
 // and 16 KB ones of palette VRAM, and how much DTCM the geometry command buffer takes. With no callback it sets up the
 // 3D display itself
-void GFL_G3DSysCreate(BOOL frmTexVramManager, u32 texVramSize, BOOL frmPltVramManager, u32 pltVramSize,
-                      u16 dtcmAllocSize, HeapID heapId, G3DSystemInitCallback initCallback);
-void GFL_G3DSysFree(void);
-void GFL_G3DSysLightSet(u8 lightId, const Light *light);
-void GFL_G3DSysMtxGetProjection(G3DCameraProjection *dest);
-void GFL_G3DSysMtxSetProjection(const G3DCameraProjection *projection);
-void GFL_G3DSysMtxGetViewLookAt(FxLookAt *dest);
-void GFL_G3DSysMtxSetViewLookAt(const FxLookAt *lookAt);
-void GFL_G3DSysMtxViewFlush(void);
-void GFL_G3DSysReqSwapBuffers(void);
+void GFL_G3DSystemCreate(BOOL frmTexVramManager, u32 texVramSize, BOOL frmPltVramManager, u32 pltVramSize,
+                         u16 dtcmAllocSize, HeapID heapId, G3DSystemInitCallback initCallback);
+void GFL_G3DSystemFree(void);
+void GFL_G3DSystemLightSet(u8 lightId, const Light *light);
+void GFL_G3DSystemMtxGetProjection(G3DCameraProjection *dest);
+void GFL_G3DSystemMtxSetProjection(const G3DCameraProjection *projection);
+void GFL_G3DSystemMtxGetViewLookAt(FxLookAt *dest);
+void GFL_G3DSystemMtxSetViewLookAt(const FxLookAt *lookAt);
+void GFL_G3DSystemMtxViewFlush(void);
+void GFL_G3DSystemRequestSwapBuffers(void);
 // Swaps the buffers if they were requested, at the vertical blank
-void GFL_G3DSysCheckSwapBuffers(void);
-void GFL_G3DSysReset(void);
-void GFL_G3DSysSetSwapBufferParams(u32 sortMode, u32 bufferMode);
+void GFL_G3DSystemCheckSwapBuffers(void);
+void GFL_G3DSystemReset(void);
+void GFL_G3DSystemSetSwapBufferParams(u32 sortMode, u32 bufferMode);
 // Whether the texture and palette VRAM managers are frame ones
 BOOL GFL_G3DSystemUsesFrmTexVramManager(void);
 BOOL GFL_G3DSystemUsesFrmPlttVramManager(void);
 // Resources, each a file of a model, textures or an animation
-G3DResource *GFL_G3DSysReadArcSysResource(u32 arcId, u32 fileId);
-G3DResource *GFL_G3DSysReadArcToolResource(ArcTool *handle, u32 fileId);
+G3DResource *GFL_G3DSystemReadArcSystemResource(u32 arcId, u32 fileId);
+G3DResource *GFL_G3DSystemReadArcToolResource(ArcTool *handle, u32 fileId);
 G3DResource *GFL_G3DSystemReadFSResource(const char *path, u32 fileId);
-// The size of a resource, for one allocated outside the 3D system, which GFL_G3DResSetup sets up with its file
-u32 GFL_G3DResGetAllocSize(void);
-void GFL_G3DResSetup(G3DResource *resource, void *data);
-BOOL GFL_G3DResCheckType(G3DResource *resource, u32 type);
+// The size of a resource, for one allocated outside the 3D system, which GFL_G3DResourceSetup sets up with its file
+u32 GFL_G3DResourceGetAllocSize(void);
+void GFL_G3DResourceSetup(G3DResource *resource, void *data);
+BOOL GFL_G3DResourceCheckType(G3DResource *resource, u32 type);
 BOOL GFL_G3DResourceIsTexUploadDone(G3DResource *resource);
 // Puts a resource's textures and palettes in VRAM, and frees them; SetupTexData only allocates the VRAM, and
 // UploadAndRelease also frees the texture images once they are in VRAM
-BOOL GFL_G3DResUploadTexData(G3DResource *resource);
-BOOL GFL_G3DResUploadAndReleaseTexData(G3DResource *resource);
-BOOL GFL_G3DResSetupTexData(G3DResource *resource);
-BOOL GFL_G3DResUploadTexDataCore(G3DResource *resource);
-BOOL GFL_G3DResFreeTexData(G3DResource *resource);
-NNSG3dResTex *GFL_G3DResGetTexData(G3DResource *resource);
-NNSGfdTexKey GFL_G3DResGetTexVRAMHandle(G3DResource *resource);
-NNSGfdPlttKey GFL_G3DResGetPltVRAMHandle(G3DResource *resource);
+BOOL GFL_G3DResourceUploadTexData(G3DResource *resource);
+BOOL GFL_G3DResourceUploadAndReleaseTexData(G3DResource *resource);
+BOOL GFL_G3DResourceSetupTexData(G3DResource *resource);
+BOOL GFL_G3DResourceUploadTexDataCore(G3DResource *resource);
+BOOL GFL_G3DResourceFreeTexData(G3DResource *resource);
+NNSG3dResTex *GFL_G3DResourceGetTexData(G3DResource *resource);
+NNSGfdTexKey GFL_G3DResourceGetTexVRAMHandle(G3DResource *resource);
+NNSGfdPlttKey GFL_G3DResourceGetPltVRAMHandle(G3DResource *resource);
 void *GFL_G3DResourceGetTexImageData(G3DResource *resource);
-void *GFL_G3DResGetTexPaletteData(G3DResource *resource);
-NNSG3dResFileHeader *GFL_G3DResGetResData(G3DResource *resource);
-void GFL_G3DResFree(G3DResource *resource);
+void *GFL_G3DResourceGetTexPaletteData(G3DResource *resource);
+NNSG3dResFileHeader *GFL_G3DResourceGetResourceData(G3DResource *resource);
+void GFL_G3DResourceFree(G3DResource *resource);
 G3DModel *GFL_G3DMdlCreate(G3DResource *resource, u32 modelId, G3DResource *texture);
 void GFL_G3DMdlFree(G3DModel *model);
 G3DResource *GFL_G3DMdlGetMdlResource(G3DModel *model);
 G3DResource *GFL_G3DMdlGetTexResource(G3DModel *model);
-G3DAnimation *GFL_G3DAnmCreate(G3DModel *model, G3DResource *resource, u32 anmIdx);
-void GFL_G3DAnmFree(G3DAnimation *animation);
-NNSG3dAnmObj *GFL_G3DAnmGetRenderObj(G3DAnimation *animation);
+G3DAnimation *GFL_G3DAnimCreate(G3DModel *model, G3DResource *resource, u32 animIdx);
+void GFL_G3DAnimFree(G3DAnimation *animation);
+NNSG3dAnmObj *GFL_G3DAnimGetRenderObj(G3DAnimation *animation);
 G3DActor *GFL_G3DActorCreate(G3DModel *model, G3DAnimation **animations, int count);
 void GFL_G3DActorFree(G3DActor *actor);
 
@@ -182,7 +182,7 @@ G3DLight *GFL_G3DLightCreate(const LightSetupList *setup, HeapID heapId);
 void GFL_G3DLightFree(G3DLight *lights);
 void GFL_G3DLightFlush(G3DLight *lights);
 void GFL_G3DLightGetDirectionVector(G3DLight *lights, u8 lightId, VecFx16 *direction);
-void GFL_G3DLightSetDirVector(G3DLight *lights, u8 lightId, const VecFx16 *direction);
+void GFL_G3DLightSetDirectionVector(G3DLight *lights, u8 lightId, const VecFx16 *direction);
 void GFL_G3DLightGetColor(G3DLight *lights, u8 lightId, GXRgb *color);
 void GFL_G3DLightSetColor(G3DLight *lights, u8 lightId, const GXRgb *color);
 
@@ -195,8 +195,8 @@ void GFL_G3DCameraSetProjectionZNear(G3DCamera *cam, fx32 *zNear);
 void GFL_G3DCameraSetProjectionZFar(G3DCamera *cam, fx32 *zFar);
 void GFL_G3DCameraGetProjectionZNear(G3DCamera *cam, fx32 *zNear);
 G3DCameraProjectionMode GFL_G3DCameraGetProjectionType(G3DCamera *cam);
-void GFL_G3DCameraGetLookatPos(G3DCamera *cam, VecFx32 *pos);
-void GFL_G3DCameraSetLookatPos(G3DCamera *cam, const VecFx32 *pos);
+void GFL_G3DCameraGetLookatPosition(G3DCamera *cam, VecFx32 *pos);
+void GFL_G3DCameraSetLookatPosition(G3DCamera *cam, const VecFx32 *pos);
 void GFL_G3DCameraGetLookatUpVector(G3DCamera *cam, VecFx32 *up);
 void GFL_G3DCameraSetLookatUpVector(G3DCamera *cam, const VecFx32 *up);
 void GFL_G3DCameraGetLookatTarget(G3DCamera *cam, VecFx32 *target);
@@ -210,40 +210,40 @@ void GFL_G3DCameraOrthoSetTop(G3DCamera *cam, fx32 top);
 void GFL_G3DCameraOrthoGetBottom(G3DCamera *cam, fx32 *bottom);
 void GFL_G3DCameraOrthoSetBottom(G3DCamera *cam, fx32 bottom);
 
-BOOL GFL_G3DActorUnbindAnm(G3DActor *actor, u16 anmIdx);
-BOOL GFL_G3DActorResetAnmFrame(G3DActor *actor, u16 anmIdx);
-BOOL GFL_G3DActorGetAnmFrame(G3DActor *actor, u16 anmIdx, fx32 *frame);
-BOOL GFL_G3DActorSetAnmFrame(G3DActor *actor, u16 anmIdx, fx32 *frame);
-BOOL GFL_G3DActorGetAnmFrameCount(G3DActor *actor, u16 anmIdx, fx32 *count);
+BOOL GFL_G3DActorUnbindAnim(G3DActor *actor, u16 animIdx);
+BOOL GFL_G3DActorResetAnimFrame(G3DActor *actor, u16 animIdx);
+BOOL GFL_G3DActorGetAnimFrame(G3DActor *actor, u16 animIdx, fx32 *frame);
+BOOL GFL_G3DActorSetAnimFrame(G3DActor *actor, u16 animIdx, fx32 *frame);
+BOOL GFL_G3DActorGetAnimFrameCount(G3DActor *actor, u16 animIdx, fx32 *count);
 // Returns FALSE once the animation has reached its end
-BOOL GFL_G3DActorStepAnmFrame(G3DActor *actor, u16 anmIdx, fx32 addend);
+BOOL GFL_G3DActorStepAnimFrame(G3DActor *actor, u16 animIdx, fx32 addend);
 // The same, going back to the start at the end
-BOOL GFL_G3DActorStepAnmFrameLoop(G3DActor *actor, u16 anmIdx, fx32 addend);
-void GFL_G3DSysDrawObj(G3DActor *obj, const SRTMatrix *mdlMtx);
+BOOL GFL_G3DActorStepAnimFrameLoop(G3DActor *actor, u16 animIdx, fx32 addend);
+void GFL_G3DSystemDrawObj(G3DActor *obj, const SRTMatrix *mdlMtx);
 // Draws the actor if its bounding box is in view, returning whether it was
-BOOL GFL_G3DSysDrawObjBBoxCull(G3DActor *obj, SRTMatrix *mdlMtx);
-void GFL_G3DSysDispatchDraw(NNSG3dRenderObj *renderObj);
+BOOL GFL_G3DSystemDrawObjBBoxCull(G3DActor *obj, SRTMatrix *mdlMtx);
+void GFL_G3DSystemDispatchDraw(NNSG3dRenderObj *renderObj);
 // The polygons and vertices drawn since the counts were reset
-void GFL_G3DSysResetGeometryCounter(void);
+void GFL_G3DSystemResetGeometryCounter(void);
 G3DModel *GFL_G3DActorGetMdl(G3DActor *actor);
-u16 GFL_G3DActorGetAnmCount(G3DActor *actor);
-BOOL GFL_G3DActorBindAnm(G3DActor *actor, u16 anmIdx);
-G3DAnimation *GFL_G3DActorGetAnm(G3DActor *actor, u16 index);
+u16 GFL_G3DActorGetAnimCount(G3DActor *actor);
+BOOL GFL_G3DActorBindAnim(G3DActor *actor, u16 animIdx);
+G3DAnimation *GFL_G3DActorGetAnim(G3DActor *actor, u16 index);
 NNSG3dRenderObj *GFL_G3DMdlGetEngineModel(G3DModel *model);
 
-G3DManager *GFL_G3DMgrCreate(u16 resourceLimit, u16 actorLimit, HeapID heapId);
-void GFL_G3DMgrFree(G3DManager *manager);
-u16 GFL_G3DMgrNewScene(G3DManager *manager, const G3DSceneSetup *setup);
+G3DManager *GFL_G3DManagerCreate(u16 resourceLimit, u16 actorLimit, HeapID heapId);
+void GFL_G3DManagerFree(G3DManager *manager);
+u16 GFL_G3DManagerNewScene(G3DManager *manager, const G3DSceneSetup *setup);
 // The same, with every resource read already, or read from an archive that is open
-u16 GFL_G3DMgrNewSceneFast(G3DManager *manager, const G3DSceneSetup *setup);
-u16 GFL_G3DMgrNewSceneFastEx(G3DManager *manager, const G3DSceneSetup *setup, ArcTool *arc);
-void GFL_G3DMgrDeleteScene(G3DManager *manager, u16 scene);
-u16 GFL_G3DMgrGetSceneResCount(G3DManager *manager, u16 scene);
+u16 GFL_G3DManagerNewSceneFast(G3DManager *manager, const G3DSceneSetup *setup);
+u16 GFL_G3DManagerNewSceneFastEx(G3DManager *manager, const G3DSceneSetup *setup, ArcTool *arc);
+void GFL_G3DManagerDeleteScene(G3DManager *manager, u16 scene);
+u16 GFL_G3DManagerGetSceneResourceCount(G3DManager *manager, u16 scene);
 u16 GFL_G3DSceneGetNodeActorCount(G3DManager *manager, u16 scene);
-G3DResource *GFL_G3DMgrGetResource(G3DManager *manager, u16 resource);
-// The index of an actor, which GFL_G3DMgrGetActor takes. A scene's actors have consecutive indices
-G3DActor *GFL_G3DMgrGetActor(G3DManager *manager, u16 actor);
-u16 GFL_G3DMgrGetSceneFirstActorIdx(G3DManager *manager, u16 scene);
+G3DResource *GFL_G3DManagerGetResource(G3DManager *manager, u16 resource);
+// The index of an actor, which GFL_G3DManagerGetActor takes. A scene's actors have consecutive indices
+G3DActor *GFL_G3DManagerGetActor(G3DManager *manager, u16 actor);
+u16 GFL_G3DManagerGetSceneFirstActorIdx(G3DManager *manager, u16 scene);
 
 // Curves, which move a camera along a path loaded from a file, a frame at a time
 G3DCurve *GFL_G3DCurveLoadFileAll(HeapID heapId, u32 arcId, u32 fileId);
@@ -261,8 +261,8 @@ BOOL GFL_G3DCurveGetNowRotationLoop(const G3DCurve *curve, VecFx32 *rotation, u3
 BOOL GFL_G3DCurveGetNowScaleLoop(const G3DCurve *curve, VecFx32 *scale, u32 frame);
 void GFL_G3DCurveApplyCamera(G3DCamera *camera, G3DCurve *curve);
 // Moves the camera, or its target, to the curve's translation at its frame
-void GFL_G3DCurveApplyCameraPosTranslation(G3DCamera *camera, G3DCurve *curve);
+void GFL_G3DCurveApplyCameraPositionTranslation(G3DCamera *camera, G3DCurve *curve);
 void GFL_G3DCurveApplyCameraTgtTranslation(G3DCamera *camera, G3DCurve *curve);
-void GFL_G3DSysResetGeometryCounter(void);
+void GFL_G3DSystemResetGeometryCounter(void);
 
 #endif // POKEBW2_GFL_G3D_G3D_SYSTEM_H

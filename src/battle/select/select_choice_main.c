@@ -327,9 +327,9 @@ void BattleChoiceMain_Start(BattleChoiceParam *param) {
     BattleChoiceWork *work = GFL_HeapAllocate(param->heapId, sizeof(BattleChoiceWork), TRUE, "b_choice_main.c", 430);
     int i;
 
-    GFL_TCBMgrAddTask(BtlvEffect_GetTCBManager(), BattleChoiceMain_Task, work, 100);
+    GFL_TCBManagerAddTask(BattleViewEffect_GetTCBManager(), BattleChoiceMain_Task, work, 100);
     work->param = param;
-    work->paletteFade = BtlvEffect_GetPaletteFade();
+    work->paletteFade = BattleViewEffect_GetPaletteFade();
     work->unk80 = 0;
     work->step = STEP_INIT;
     work->flags = 0;
@@ -358,7 +358,7 @@ static void BattleChoiceMain_Task(TCB *tcb, void *data) {
             return;
         }
     }
-    GFL_TCBExMgrUpdate(work->tcbManager);
+    GFL_TCBExManagerUpdate(work->tcbManager);
     BattleChoiceMain_UpdatePrint(work);
 }
 
@@ -379,7 +379,7 @@ static BOOL BattleChoiceMain_Finish(TCB *tcb, BattleChoiceWork *work) {
     }
     BattleChoiceMain_FreeActors(work);
     BattleChoiceMain_FreeBG(work);
-    GFL_TCBExMgrFree(work->tcbManager);
+    GFL_TCBExManagerFree(work->tcbManager);
     GFL_HeapFree(work->positions);
     BattleChoiceMain_FreeWindows(work);
     PrintQueue_Free(work->printQueue);
@@ -432,9 +432,9 @@ static void BattleChoiceMain_Step(BattleChoiceWork *work) {
 static void BattleChoiceMain_Init(BattleChoiceWork *work) {
     G2S_BlendNone();
     GXS_SetMasterBrightness(-16);
-    work->tcbManager = GFL_TCBExMgrCreate(work->param->heapId, work->param->heapId, 1, 4);
+    work->tcbManager = GFL_TCBExManagerCreate(work->param->heapId, work->param->heapId, 1, 4);
     work->printQueue = PrintQueue_CreateDefault(work->param->heapId);
-    work->positions = GFL_ArcSysReadHeapNew(ARCID_B_CHOICE, FILE_POSITIONS, work->param->heapId);
+    work->positions = GFL_ArcSystemReadHeapNew(ARCID_B_CHOICE, FILE_POSITIONS, work->param->heapId);
     BattleChoiceMain_InitBG(work);
     BattleChoiceMain_LoadGraphics(work, work->layout);
     BattleChoiceMain_CreateWindows(work, work->layout);
@@ -463,7 +463,7 @@ static BOOL BattleChoiceMain_IsWiping(void) {
 }
 
 static void BattleChoiceMain_StartFadeOut(BattleChoiceWork *work) {
-    PaletteFade_StartFade(work->paletteFade, 10, 0xffff, 0, 0, 16, 0, BtlvEffect_GetTCBManager());
+    PaletteFade_StartFade(work->paletteFade, 10, 0xffff, 0, 0, 16, 0, BattleViewEffect_GetTCBManager());
 }
 
 static BOOL BattleChoiceMain_IsFading(BattleChoiceWork *work) {
@@ -476,9 +476,9 @@ static BOOL BattleChoiceMain_IsFading(BattleChoiceWork *work) {
 }
 
 static void BattleChoiceMain_InitBG(BattleChoiceWork *work) {
-    BGSysLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
+    BGSystemLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
 
-    GFL_BGSysSetLCDConfigForEngine(&lcdConfig, BGSYS_ENGINE_SUB);
+    GFL_BGSystemSetLCDConfigForEngine(&lcdConfig, BGSYS_ENGINE_SUB);
     BGSetup bgText = { 0,
                        0,
                        0x800,
@@ -492,7 +492,7 @@ static void BattleChoiceMain_InitBG(BattleChoiceWork *work) {
                        3,
                        GX_BG_AREAOVER_XLU,
                        FALSE };
-    GFL_BGSysCreateBG(BG_TEXT, &bgText, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(BG_TEXT, &bgText, BGMODE_TEXT);
     BGSetup bgFlash = { 0,
                         0,
                         0x800,
@@ -506,7 +506,7 @@ static void BattleChoiceMain_InitBG(BattleChoiceWork *work) {
                         2,
                         GX_BG_AREAOVER_XLU,
                         FALSE };
-    GFL_BGSysCreateBG(BG_FLASH, &bgFlash, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(BG_FLASH, &bgFlash, BGMODE_TEXT);
     BGSetup bgButtons = { 0,
                           0,
                           0x800,
@@ -520,8 +520,8 @@ static void BattleChoiceMain_InitBG(BattleChoiceWork *work) {
                           1,
                           GX_BG_AREAOVER_XLU,
                           FALSE };
-    GFL_BGSysCreateBG(BG_BUTTONS, &bgButtons, BGMODE_TEXT);
-    GFL_BGSysClearScr(BG_BUTTONS);
+    GFL_BGSystemCreateBG(BG_BUTTONS, &bgButtons, BGMODE_TEXT);
+    GFL_BGSystemClearScript(BG_BUTTONS);
     BGSetup bgFrame = { 0,
                         0,
                         0x800,
@@ -535,21 +535,21 @@ static void BattleChoiceMain_InitBG(BattleChoiceWork *work) {
                         0,
                         GX_BG_AREAOVER_XLU,
                         FALSE };
-    GFL_BGSysCreateBG(BG_FRAME, &bgFrame, BGMODE_TEXT);
-    GFL_BGSysClearScr(BG_FRAME);
-    GFL_BGSysClearCharCore(BG_BUTTONS, 0x20, 0, work->param->heapId);
-    GFL_BGSysClearCharCore(BG_FRAME, 0x20, 0, work->param->heapId);
-    GFL_BGSysQueueScrLoad(BG_BUTTONS);
-    GFL_BGSysQueueScrLoad(BG_FRAME);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_ALL, TRUE);
+    GFL_BGSystemCreateBG(BG_FRAME, &bgFrame, BGMODE_TEXT);
+    GFL_BGSystemClearScript(BG_FRAME);
+    GFL_BGSystemClearCharCore(BG_BUTTONS, 0x20, 0, work->param->heapId);
+    GFL_BGSystemClearCharCore(BG_FRAME, 0x20, 0, work->param->heapId);
+    GFL_BGSystemQueueScriptLoad(BG_BUTTONS);
+    GFL_BGSystemQueueScriptLoad(BG_FRAME);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_ALL, TRUE);
 }
 
 static void BattleChoiceMain_FreeBG(BattleChoiceWork *work) {
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_ALL, FALSE);
-    GFL_BGSysReleaseBG(BG_FRAME);
-    GFL_BGSysReleaseBG(BG_BUTTONS);
-    GFL_BGSysReleaseBG(BG_FLASH);
-    GFL_BGSysReleaseBG(BG_TEXT);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_ALL, FALSE);
+    GFL_BGSystemReleaseBG(BG_FRAME);
+    GFL_BGSystemReleaseBG(BG_BUTTONS);
+    GFL_BGSystemReleaseBG(BG_FLASH);
+    GFL_BGSystemReleaseBG(BG_TEXT);
 }
 
 static void BattleChoiceMain_InitPalettes(BattleChoiceWork *work) {
@@ -558,7 +558,7 @@ static void BattleChoiceMain_InitPalettes(BattleChoiceWork *work) {
     GFL_NetSetIconScreen(FALSE, work->param->heapId);
     PaletteFade_LoadFromVRAM(work->paletteFade, 3, 0, 0x20);
     PaletteFade_LoadFromVRAM(work->paletteFade, 3, 0xe0, 0x20);
-    PaletteFade_StartFade(work->paletteFade, 10, 0xffff, 0, 16, 0, 0, BtlvEffect_GetTCBManager());
+    PaletteFade_StartFade(work->paletteFade, 10, 0xffff, 0, 16, 0, 0, BattleViewEffect_GetTCBManager());
 }
 
 static BOOL BattleChoiceMain_UpdateInput(BattleChoiceWork *work) {
@@ -598,7 +598,7 @@ static BOOL BattleChoiceMain_ReadInput(BattleChoiceWork *work) {
             if (work->flags & FLAG_KEYS) {
                 if (input == INPUT_UP) {
                     if (work->cursor != 0) {
-                        GFL_SndSEPlay(SEQ_SE_SELECT1);
+                        GFL_SoundSEPlay(SEQ_SE_SELECT1);
                     }
                     work->cursor--;
                     if (work->cursor < 0) {
@@ -607,7 +607,7 @@ static BOOL BattleChoiceMain_ReadInput(BattleChoiceWork *work) {
                     refresh = TRUE;
                 } else if (input == INPUT_DOWN) {
                     if (work->cursor != work->layout + 1) {
-                        GFL_SndSEPlay(SEQ_SE_SELECT1);
+                        GFL_SoundSEPlay(SEQ_SE_SELECT1);
                     }
                     work->cursor++;
                     if (work->cursor > work->layout + 1) {
@@ -618,7 +618,7 @@ static BOOL BattleChoiceMain_ReadInput(BattleChoiceWork *work) {
                     work->choice = work->cursor;
                     choosing = FALSE;
                     work->flags |= FLAG_KEY_CHOICE;
-                    GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                    GFL_SoundSEPlay(SEQ_SE_DECIDE2);
                     refresh = TRUE;
                 }
             } else {
@@ -628,7 +628,7 @@ static BOOL BattleChoiceMain_ReadInput(BattleChoiceWork *work) {
         } else {
             choosing = FALSE;
             work->choice = touchIndex;
-            GFL_SndSEPlay(SEQ_SE_DECIDE2);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE2);
             refresh = TRUE;
         }
     }
@@ -644,7 +644,7 @@ static void BattleChoiceMain_LoadGraphics(BattleChoiceWork *work, int layout) {
     const BattleChoiceBGLoad *charLoad = sBattleChoiceCharLoads;
     const BattleChoiceBGLoad *screenLoad = sBattleChoiceScreenLoadTables[layout];
     u32 heapId = work->param->heapId;
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_B_CHOICE, HEAPID_TAIL(heapId));
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_B_CHOICE, HEAPID_TAIL(heapId));
 
     for (i = 0; i < 8; i++) {
         if (paletteLoad->type == LIST_END) {
@@ -658,15 +658,15 @@ static void BattleChoiceMain_LoadGraphics(BattleChoiceWork *work, int layout) {
         if (charLoad->bg == LIST_END) {
             break;
         }
-        GFL_BGSysLoadArcNCGRStatic(arc, charLoad->fileId, charLoad->bg, charLoad->offset, 0, FALSE, heapId);
+        GFL_BGSystemLoadArcNCGRStatic(arc, charLoad->fileId, charLoad->bg, charLoad->offset, 0, FALSE, heapId);
         charLoad++;
     }
     for (i = 0; i < 8; i++) {
         if (screenLoad->bg == LIST_END) {
             break;
         }
-        loadBGScrToVramByFileNoReserveNegAlign(arc, screenLoad->fileId, screenLoad->bg, screenLoad->offset, 0, FALSE,
-                                               heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, screenLoad->fileId, screenLoad->bg, screenLoad->offset, 0, FALSE,
+                                                  heapId);
         screenLoad++;
     }
     GFL_ArcToolFree(arc);
@@ -681,9 +681,9 @@ static void BattleChoiceMain_CreateWindows(BattleChoiceWork *work, int layout) {
             break;
         }
         work->windows[i].window =
-            BmpWin_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, TRUE);
-        BmpWin_FlushMap(work->windows[i].window);
-        GFL_BGSysLoadScr(BmpWin_GetBGIndex(work->windows[i].window));
+            BmpWindow_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, TRUE);
+        BmpWindow_FlushMap(work->windows[i].window);
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(work->windows[i].window));
         setup++;
     }
 }
@@ -693,7 +693,7 @@ static void BattleChoiceMain_FreeWindows(BattleChoiceWork *work) {
 
     for (i = 0; i < WINDOW_MAX; i++) {
         if (work->windows[i].window != NULL) {
-            BmpWin_Free(work->windows[i].window);
+            BmpWindow_Free(work->windows[i].window);
             work->windows[i].window = NULL;
         }
     }
@@ -704,7 +704,7 @@ static void BattleChoiceMain_PrintText(BattleChoiceWork *work, u32 window, int x
     u16 offset = BattleChoiceMain_GetAlignOffset(str, work->param->font, align);
     PrintQueue *printQueue = work->printQueue;
 
-    PrintQueue_PrintColor(printQueue, BmpWin_GetBitmap(work->windows[window].window), x - offset, y, str,
+    PrintQueue_PrintColor(printQueue, BmpWindow_GetBitmap(work->windows[window].window), x - offset, y, str,
                           work->param->font, color);
     work->windows[window].dirty = TRUE;
 }
@@ -727,8 +727,8 @@ static void BattleChoiceMain_UpdatePrint(BattleChoiceWork *work) {
         PrintQueue *printQueue = work->printQueue;
 
         if (work->windows[i].dirty) {
-            if (!PrintQueue_IsBitmapPending(printQueue, BmpWin_GetBitmap(work->windows[i].window))) {
-                BmpWin_FlushChar(work->windows[i].window);
+            if (!PrintQueue_IsBitmapPending(printQueue, BmpWindow_GetBitmap(work->windows[i].window))) {
+                BmpWindow_FlushChar(work->windows[i].window);
                 work->windows[i].dirty = FALSE;
             }
         }
@@ -752,11 +752,11 @@ static void BattleChoiceMain_PrintChoices(BattleChoiceWork *work) {
 static void BattleChoiceMain_InitActors(BattleChoiceWork *work) {
     int i;
 
-    work->unit = ClActUnit_Create(ACTOR_COUNT, 0, HEAPID_TAIL(work->param->heapId));
+    work->unit = CellActorUnit_Create(ACTOR_COUNT, 0, HEAPID_TAIL(work->param->heapId));
     BattleChoiceMain_LoadActorResources(work);
-    BattleChoiceMain_CreateActors(work, CLACT_SURFACE_SUB, sBattleChoiceActorSetups, sBattleChoiceActorResources);
+    BattleChoiceMain_CreateActors(work, CELL_ACTOR_SURFACE_SUB, sBattleChoiceActorSetups, sBattleChoiceActorResources);
     for (i = 0; i < ACTOR_COUNT; i++) {
-        ClActor_SetPalette(work->actors[i], 0, TRUE);
+        CellActor_SetPalette(work->actors[i], 0, TRUE);
     }
 }
 
@@ -764,20 +764,20 @@ static void BattleChoiceMain_FreeActors(BattleChoiceWork *work) {
     int i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
-        ClActor_Delete(work->actors[i]);
+        CellActor_Delete(work->actors[i]);
     }
-    ClActSys_FreePltt(work->resources[0]);
-    ClActSys_FreeChars(work->resources[1]);
-    ClActSys_FreeCellAnims(work->resources[2]);
-    ClActUnit_Delete(work->unit);
+    CellActorSystem_FreePltt(work->resources[0]);
+    CellActorSystem_FreeChars(work->resources[1]);
+    CellActorSystem_FreeCellAnims(work->resources[2]);
+    CellActorUnit_Delete(work->unit);
 }
 
 static void BattleChoiceMain_LoadActorResources(BattleChoiceWork *work) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_BTLV, HEAPID_TAIL(work->param->heapId));
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_BTLV, HEAPID_TAIL(work->param->heapId));
 
-    work->resources[0] = ClActSys_LoadPlttRange(arc, FILE_CURSOR_PALETTE, 1, 0, 4, 1, work->param->heapId);
-    work->resources[2] = ClActSys_LoadCellAnims(arc, FILE_CURSOR_CELLS, FILE_CURSOR_ANIMS, work->param->heapId);
-    work->resources[1] = ClActSys_LoadChars(arc, FILE_CURSOR_CHARS, FALSE, 1, work->param->heapId);
+    work->resources[0] = CellActorSystem_LoadPlttRange(arc, FILE_CURSOR_PALETTE, 1, 0, 4, 1, work->param->heapId);
+    work->resources[2] = CellActorSystem_LoadCellAnims(arc, FILE_CURSOR_CELLS, FILE_CURSOR_ANIMS, work->param->heapId);
+    work->resources[1] = CellActorSystem_LoadChars(arc, FILE_CURSOR_CHARS, FALSE, 1, work->param->heapId);
     GFL_ArcToolFree(arc);
 }
 
@@ -785,9 +785,9 @@ static void BattleChoiceMain_CreateActors(BattleChoiceWork *work, u32 surface, c
                                           const s16 *resources) {
     int i;
     CellActorUnit *unit = work->unit;
-    ClActorSetup setup;
+    CellActorSetup setup;
 
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     CellActor **actors = work->actors;
     s16 palette = resources[0];
     s16 chars = resources[1];
@@ -808,23 +808,23 @@ static void BattleChoiceMain_CreateActors(BattleChoiceWork *work, u32 surface, c
         setup.sequence = setups->sequence;
         setup.priority = setups->priority;
         setup.bgPriority = setups->bgPriority;
-        actors[i] = ClActor_Create(unit, work->resources[chars], work->resources[palette], work->resources[cells],
-                                   &setup, surface, work->param->heapId);
+        actors[i] = CellActor_Create(unit, work->resources[chars], work->resources[palette], work->resources[cells],
+                                     &setup, surface, work->param->heapId);
         visible = FALSE;
         if (setups->visible == 1) {
             visible = TRUE;
         }
-        ClActor_SetVisible(actors[i], visible);
+        CellActor_SetVisible(actors[i], visible);
         animated = FALSE;
         if (setups->flags & 1) {
             animated = TRUE;
         }
-        ClActor_SetAutoAnim(actors[i], animated);
+        CellActor_SetAutoAnim(actors[i], animated);
         if (setups->flags & 2) {
-            ClActor_SetFlip(actors[i], 1, TRUE);
+            CellActor_SetFlip(actors[i], 1, TRUE);
         }
         if (setups->flags & 4) {
-            ClActor_SetFlip(actors[i], 0, TRUE);
+            CellActor_SetFlip(actors[i], 0, TRUE);
         }
         setups++;
     }
@@ -839,13 +839,13 @@ static s16 BattleChoiceMain_GetPosition(BattleChoiceWork *work, u32 index) {
 
 static void BattleChoiceMain_SetCursorVisible(BattleChoiceWork *work, u32 unused, int index, BOOL visible) {
     if (index < ACTOR_COUNT) {
-        ClActor_SetVisible(work->actors[index], visible);
+        CellActor_SetVisible(work->actors[index], visible);
     }
 }
 
 static void BattleChoiceMain_UpdateCursor(BattleChoiceWork *work, BOOL show, int layout, int choice) {
     const s16 *positions = sBattleChoiceCursorPositionTables[layout];
-    ClActorPos pos;
+    CellActorPosition pos;
     int i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
@@ -859,7 +859,7 @@ static void BattleChoiceMain_UpdateCursor(BattleChoiceWork *work, BOOL show, int
 
             pos.x = BattleChoiceMain_GetPosition(work, (u32)index * 2);
             pos.y = BattleChoiceMain_GetPosition(work, index * 2 + 1);
-            ClActor_SetSurfacePos(work->actors[i], &pos, CLACT_SURFACE_SUB);
+            CellActor_SetSurfacePosition(work->actors[i], &pos, CELL_ACTOR_SURFACE_SUB);
         }
     }
 }
@@ -876,8 +876,8 @@ static void BattleChoiceMain_SetChoicePalette(BattleChoiceWork *work, int layout
     if (pal == PALETTE_DEFAULT) {
         pal = sBattleChoiceChoicePalettes[choice];
     }
-    GFL_BGSysSetScrPaletteNo(BG_FLASH, x, y, width, height, pal);
-    GFL_BGSysLoadScr(BG_FLASH);
+    GFL_BGSystemSetScriptPaletteNumber(BG_FLASH, x, y, width, height, pal);
+    GFL_BGSystemLoadScript(BG_FLASH);
 }
 
 static void BattleChoiceMain_StartFlash(BattleChoiceWork *work) {

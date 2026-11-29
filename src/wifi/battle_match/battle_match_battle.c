@@ -88,7 +88,7 @@ static BOOL WifiBattleMatchSystem_BattleProcInit(GameProc *proc, u32 *state, voi
     MI_CpuFill8(wk, 0, sizeof(WifiBattleMatchBattleWork));
     battle->result = WIFIBATTLEMATCH_BATTLE_RESULT_FINISHED;
     wk->manager = CreateGameProcManager(HEAPID_WIFIBATTLEMATCH_BATTLE);
-    GFL_SndBGMFadeOut(0x10);
+    GFL_SoundBGMFadeOut(0x10);
     return TRUE;
 }
 
@@ -112,7 +112,7 @@ static BOOL WifiBattleMatchSystem_BattleProcExit(GameProc *proc, u32 *state, voi
 static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, void *param, void *work) {
     WifiBattleMatchBattleParam *battle = param;
     WifiBattleMatchBattleWork *wk = work;
-    int running = GFL_ProcMgrUpdate(wk->manager);
+    int running = GFL_ProcManagerUpdate(wk->manager);
     BOOL queue;
     int last;
     u32 first;
@@ -124,9 +124,9 @@ static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, voi
 
     switch (*state) {
     case BATTLE_START_INTRO:
-        GFL_SndBGMPlay(battle->setup->fieldSituation.bgm, SND_CHANNEL_MASK_ALL);
-        battle->players->base.demoType = COMM_BTL_DEMO_TYPE_SINGLE_START;
-        QueueGameProc(wk->manager, OVERLAY_ID(305), &CommBtlDemoProc, battle->players);
+        GFL_SoundBGMPlay(battle->setup->fieldSituation.bgm, SND_CHANNEL_MASK_ALL);
+        battle->players->base.demoType = COMM_BATTLE_DEMO_TYPE_SINGLE_START;
+        QueueGameProc(wk->manager, OVERLAY_ID(305), &CommBattleDemoProc, battle->players);
         running = PROCMGR_PROC_ENDED;
         *state = BATTLE_WAIT_INTRO;
         break;
@@ -139,7 +139,7 @@ static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, voi
     case BATTLE_START_SYNC:
         GFL_OvlLoad(OVERLAY_ID(167));
         wk->ov167Loaded = TRUE;
-        NetCommand_AddTable(0x100, BTL_NET_COMMANDS, 9, NULL);
+        NetCommand_AddTable(0x100, BATTLE_NET_COMMANDS, 9, NULL);
         wk->commandsSet = TRUE;
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0xc8, 0x24);
         *state = BATTLE_WAIT_SYNC;
@@ -209,33 +209,33 @@ static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, voi
         break;
     case BATTLE_START_RESULT_DEMO:
         queue = TRUE;
-        if (battle->setup->fieldSituation.multiMode == BTL_MULTI_MODE_NONE) {
-            battle->players->base.demoType = COMM_BTL_DEMO_TYPE_SINGLE_END;
+        if (battle->setup->fieldSituation.multiMode == BATTLE_MULTI_MODE_NONE) {
+            battle->players->base.demoType = COMM_BATTLE_DEMO_TYPE_SINGLE_END;
         } else {
-            battle->players->base.demoType = COMM_BTL_DEMO_TYPE_MULTI_END;
+            battle->players->base.demoType = COMM_BATTLE_DEMO_TYPE_MULTI_END;
         }
         switch (battle->setup->result) {
-        case BTL_RESULT_VICTORY:
-        case BTL_RESULT_FLEE_FOE:
-            battle->players->base.result = COMM_BTL_DEMO_RESULT_WIN;
+        case BATTLE_RESULT_VICTORY:
+        case BATTLE_RESULT_FLEE_FOE:
+            battle->players->base.result = COMM_BATTLE_DEMO_RESULT_WINDOW;
             break;
-        case BTL_RESULT_DEFEAT:
-        case BTL_RESULT_FLEE:
-            battle->players->base.result = COMM_BTL_DEMO_RESULT_LOSE;
+        case BATTLE_RESULT_DEFEAT:
+        case BATTLE_RESULT_FLEE:
+            battle->players->base.result = COMM_BATTLE_DEMO_RESULT_LOSE;
             break;
-        case BTL_RESULT_DRAW:
-            battle->players->base.result = COMM_BTL_DEMO_RESULT_DRAW;
+        case BATTLE_RESULT_DRAW:
+            battle->players->base.result = COMM_BATTLE_DEMO_RESULT_DRAW;
             break;
-        case BTL_RESULT_6:
+        case BATTLE_RESULT_6:
             wk->timer = 0;
             queue = FALSE;
             *state = BATTLE_WAIT_ERROR;
             break;
         default:
-            battle->players->base.result = COMM_BTL_DEMO_RESULT_DRAW;
+            battle->players->base.result = COMM_BATTLE_DEMO_RESULT_DRAW;
             break;
         }
-        if (battle->setup->fieldSituation.multiMode == BTL_MULTI_MODE_NONE) {
+        if (battle->setup->fieldSituation.multiMode == BATTLE_MULTI_MODE_NONE) {
             last = 1;
             first = 0;
             second = 1;
@@ -267,7 +267,7 @@ static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, voi
             }
         }
         if (queue) {
-            QueueGameProc(wk->manager, OVERLAY_ID(305), &CommBtlDemoProc, battle->players);
+            QueueGameProc(wk->manager, OVERLAY_ID(305), &CommBattleDemoProc, battle->players);
             running = PROCMGR_PROC_ENDED;
             *state = BATTLE_WAIT_RESULT_DEMO;
         }

@@ -343,7 +343,7 @@ static BOOL Flake_Exit(WeatherTask *task, u32 arg, HeapID heapId) {
 
 static void Flake_Move(WeatherObj *obj) {
     Flake *flake = WeatherTask_GetParticleWork(obj);
-    ClActorPos pos;
+    CellActorPosition pos;
     int *done;
 
     WeatherTask_GetParticleActor(obj);
@@ -383,14 +383,14 @@ static void Flake_Add(WeatherTask *task, int count, HeapID heapId) {
             WeatherObj *obj = WeatherTask_AddParticle(task, heapId);
             Flake *flake;
             CellActor *actor;
-            ClActorPos pos;
+            CellActorPosition pos;
 
             if (obj == NULL) {
                 break;
             }
             flake = WeatherTask_GetParticleWork(obj);
             actor = WeatherTask_GetParticleActor(obj);
-            ClActor_SetAnimFrame(actor, GFL_RandomLC(4));
+            CellActor_SetAnimFrame(actor, GFL_RandomLC(4));
             flake->acc = 0;
             flake->swayIdx = 0;
             flake->state = FLAKE_FALLING;
@@ -508,9 +508,9 @@ static BOOL Blizzard_Exit(WeatherTask *task, u32 arg, HeapID heapId) {
 static void BlizzardFlake_Move(WeatherObj *obj) {
     BlizzardFlake *flake = WeatherTask_GetParticleWork(obj);
     CellActor *actor = WeatherTask_GetParticleActor(obj);
-    ClActorPos pos;
+    CellActorPosition pos;
 
-    ClActor_GetSurfacePos(actor, &pos, 0);
+    CellActor_GetSurfacePosition(actor, &pos, 0);
     switch (flake->state) {
     case BLIZZARD_FLAKE_MOVING:
         pos.x += (s16)flake->speedX;
@@ -524,7 +524,7 @@ static void BlizzardFlake_Move(WeatherObj *obj) {
                 flake->speedY--;
             }
         }
-        ClActor_SetSurfacePos(actor, &pos, 0);
+        CellActor_SetSurfacePosition(actor, &pos, 0);
         break;
     case BLIZZARD_FLAKE_GONE:
         WeatherTask_RemoveParticle(obj);
@@ -546,7 +546,7 @@ static void Blizzard_AddFlakes(WeatherTask *task, int count, HeapID heapId) {
         BlizzardFlake *flake;
         CellActor *actor;
         int size;
-        ClActorPos pos;
+        CellActorPosition pos;
 
         if (obj == NULL) {
             break;
@@ -556,7 +556,7 @@ static void Blizzard_AddFlakes(WeatherTask *task, int count, HeapID heapId) {
         flake->frame = 0;
         flake->lifetime = GFL_RandomLC(3) + 9;
         size = GFL_RandomLC(BLIZZARD_FLAKE_SIZE_COUNT);
-        ClActor_SetAnimFrame(actor, size);
+        CellActor_SetAnimFrame(actor, size);
         flake->speedX = (size + 1) * sBlizzardSpeedX[index];
         flake->speedY = (size + 1) * sBlizzardSpeedY[index];
         flake->state = BLIZZARD_FLAKE_MOVING;
@@ -567,7 +567,7 @@ static void Blizzard_AddFlakes(WeatherTask *task, int count, HeapID heapId) {
         flake->accelX = sBlizzardSpeedX[index];
         pos.x = -GFL_RandomLC(24);
         pos.y = GFL_RandomLC(168) - 0x20;
-        ClActor_SetSurfacePos(actor, &pos, 0);
+        CellActor_SetSurfacePosition(actor, &pos, 0);
     }
 }
 
@@ -684,7 +684,7 @@ static BOOL Flutter_Exit(WeatherTask *task, u32 arg, HeapID heapId) {
 static void FlutterFlake_Move(WeatherObj *obj) {
     FlutterFlake *flake = WeatherTask_GetParticleWork(obj);
     CellActor *actor = WeatherTask_GetParticleActor(obj);
-    ClActorPos pos;
+    CellActorPosition pos;
 
     WeatherTask_GetParticlePosition(obj, &pos);
     switch (flake->phase) {
@@ -694,7 +694,7 @@ static void FlutterFlake_Move(WeatherObj *obj) {
             flake->frame = flake->seed % 4 * 2 + 8;
             flake->speedX = 2;
             flake->speedY = 2;
-            ClActor_SetAnimFrame(actor, ClActor_GetAnimFrame(actor) + 3);
+            CellActor_SetAnimFrame(actor, CellActor_GetAnimFrame(actor) + 3);
             return;
         }
         pos.x += (s16)flake->speedX;
@@ -738,7 +738,7 @@ static void Flutter_AddFlakes(WeatherTask *task, int count, HeapID heapId) {
         u32 seed;
         int kind;
         int m;
-        ClActorPos pos;
+        CellActorPosition pos;
 
         if (obj == NULL) {
             break;
@@ -754,7 +754,7 @@ static void Flutter_AddFlakes(WeatherTask *task, int count, HeapID heapId) {
         } else if (seed % 100 < 100) {
             kind = FLUTTER_KIND_FAST;
         }
-        ClActor_SetAnimFrame(actor, 2 - kind);
+        CellActor_SetAnimFrame(actor, 2 - kind);
         m = seed % 23;
         flake->speedY = m + (kind + 1) * 10;
         if (kind == FLUTTER_KIND_FAST) {
@@ -855,7 +855,7 @@ static BOOL Speck_Exit(WeatherTask *task, u32 arg, HeapID heapId) {
 
 static void Speck_Move(WeatherObj *obj) {
     Speck *speck = WeatherTask_GetParticleWork(obj);
-    ClActorPos pos;
+    CellActorPosition pos;
 
     WeatherTask_GetParticleActor(obj);
     WeatherTask_GetParticlePosition(obj, &pos);
@@ -889,7 +889,7 @@ static void Speck_Add(WeatherTask *task, int count, HeapID heapId) {
         int low;
         int high;
         int range;
-        ClActorPos pos;
+        CellActorPosition pos;
 
         if (obj == NULL) {
             break;
@@ -920,6 +920,6 @@ static void Speck_Add(WeatherTask *task, int count, HeapID heapId) {
         } else {
             frame = a % 4;
         }
-        ClActor_SetAnimFrame(actor, frame);
+        CellActor_SetAnimFrame(actor, frame);
     }
 }

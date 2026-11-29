@@ -63,13 +63,13 @@ GameEventReturnCode EventGtsNegotiation_Callback(GameEvent *event, u32 *state, v
 
     switch (*state) {
     case STEP_SAVE_BGM:
-        wk->bgm = GFL_SndBGMGetID();
-        GFL_SndBGMFadeOut(6);
+        wk->bgm = GFL_SoundBGMGetID();
+        GFL_SoundBGMFadeOut(6);
         (*state)++;
         break;
     case STEP_CLOSE_FIELD:
         // Wait for the comm system to shut down
-        if (!GameCommSys_BootCheck(GSYS_GetGameCommSystem(gsys))) {
+        if (!GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
             GameEvent_ChainNext(event, CreateFieldCloseEvent(gsys, field));
             (*state)++;
         }
@@ -81,7 +81,7 @@ GameEventReturnCode EventGtsNegotiation_Callback(GameEvent *event, u32 *state, v
         (*state)++;
         break;
     case STEP_LOGIN_WAIT:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             if (wk->login.result == WIFILOGIN_RESULT_OK) {
                 (*state)++;
             } else {
@@ -95,7 +95,7 @@ GameEventReturnCode EventGtsNegotiation_Callback(GameEvent *event, u32 *state, v
         (*state)++;
         break;
     case STEP_NEGOTIATE_WAIT:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             if (wk->nego.result == GTS_NEGOTIATION_RESULT_EXIT) {
                 *state = STEP_LOGOUT;
             } else if (wk->nego.result == GTS_NEGOTIATION_RESULT_RETRY_LOGIN) {
@@ -111,11 +111,11 @@ GameEventReturnCode EventGtsNegotiation_Callback(GameEvent *event, u32 *state, v
         wk->trade.gameData = gameData;
         wk->trade.nego = &wk->nego;
         wk->trade.buffer = wk->buffer;
-        GSYS_QueueProc(gsys, OVERLAY_POKEMONTRADE, &POKEMON_TRADE_PROC_FUNCTIONS, &wk->trade);
+        GSYS_QueueProc(gsys, OVERLAY_POKEMON_TRADE, &POKEMON_TRADE_PROC_FUNCTIONS, &wk->trade);
         (*state)++;
         break;
     case STEP_TRADE_WAIT:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             if (!GFL_NetIsInitialized()) {
                 wk->login.mode = WIFILOGIN_MODE_RETRY;
                 *state = STEP_LOGIN;
@@ -162,7 +162,7 @@ GameEventReturnCode EventGtsNegotiation_Callback(GameEvent *event, u32 *state, v
         break;
     }
     case STEP_EVOLVE_WAIT:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             GFL_HeapFree(wk->trade.evolution);
             if (!GFL_NetIsInitialized()) {
                 wk->login.mode = WIFILOGIN_MODE_RETRY;
@@ -178,7 +178,7 @@ GameEventReturnCode EventGtsNegotiation_Callback(GameEvent *event, u32 *state, v
         (*state)++;
         break;
     case STEP_LOGOUT_WAIT:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             (*state)++;
         }
         break;
@@ -186,8 +186,8 @@ GameEventReturnCode EventGtsNegotiation_Callback(GameEvent *event, u32 *state, v
         GFL_HeapFree(wk->nego.playerInfo);
         GFL_HeapFree(wk->nego.playerInfo2);
         GFL_HeapFree(wk->party);
-        GFL_SndBGMPlay(wk->bgm, SND_CHANNEL_MASK_ALL);
-        GFL_SndBGMFadeIn(60);
+        GFL_SoundBGMPlay(wk->bgm, SND_CHANNEL_MASK_ALL);
+        GFL_SoundBGMFadeIn(60);
         GameEvent_ChainNext(event, EventFieldOpen_CreateHeadless(gsys));
         (*state)++;
         break;
@@ -204,14 +204,14 @@ EventGtsNegotiation *EventGtsNegotiation_Init(GameEvent *event, GameSystem *gsys
     EventGtsNegotiation *wk;
     PlayerInfo *playerInfo;
 
-    if (GameCommSys_BootCheck(GSYS_GetGameCommSystem(gsys))) {
-        GameCommSys_ExitReq(GSYS_GetGameCommSystem(gsys));
+    if (GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
+        GameCommSystem_ExitRequest(GSYS_GetGameCommSystem(gsys));
     }
 
     wk = GameEvent_GetData(event);
     wk->gsys = gsys;
     wk->unk3B0 = unk3B0;
-    wk->party = PokeParty_Create(HEAPID_GAMEEVENT);
+    wk->party = PokemonParty_Create(HEAPID_GAMEEVENT);
     wk->trade.party = wk->party;
     MI_CpuFill8(&wk->nego, 0, sizeof(GtsNegotiationParam));
     wk->nego.gameData = GSYS_GetGameData(gsys);
@@ -222,11 +222,11 @@ EventGtsNegotiation *EventGtsNegotiation_Init(GameEvent *event, GameSystem *gsys
 
     MI_CpuFill8(&wk->login, 0, sizeof(WifiLoginParam));
     wk->login.gameData = GSYS_GetGameData(gsys);
-    wk->login.displayStyle = WIFILOGIN_DISP_STYLE_PDWACC;
-    wk->login.messageStyle = WIFILOGIN_MESSAGE_STYLE_GSYNC;
+    wk->login.displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
+    wk->login.messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
     wk->logout.gameData = GSYS_GetGameData(gsys);
-    wk->logout.displayStyle = WIFILOGIN_DISP_STYLE_PDWACC;
-    wk->logout.messageStyle = WIFILOGIN_MESSAGE_STYLE_GSYNC;
+    wk->logout.displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
+    wk->logout.messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
     return wk;
 }
 
@@ -239,6 +239,6 @@ GameEvent *EventGtsNegotiation_Create(GameSystem *gsys, Field *field) {
 
 // Called through GameEvent_CreateOverlayDelegate, by the NetConnectGTSNegotiation script command, which passes the
 // field instead of a pointer to arguments
-GameEvent *EventGtsNego_CreateFromArgs(GameSystem *gsys, void *field) {
+GameEvent *EventGtsNegotiation_CreateFromArgs(GameSystem *gsys, void *field) {
     return EventGtsNegotiation_Create(gsys, field);
 }

@@ -78,7 +78,7 @@ struct MusicalPoke {
 
 // Whether a party Pokémon can join the musical: not an egg, and not in a form it would lose in a box
 BOOL MusicalSystem_CanJoin(PartyPkm *pkm);
-MusicalPoke *MusicalSystem_InitPokeFromPkm(PartyPkm *pkm, HeapID heapId);
+MusicalPoke *MusicalSystem_InitPokemonFromPkm(PartyPkm *pkm, HeapID heapId);
 MusicalPoke *MusicalSystem_InitPokemon(u16 species, u8 sex, u8 form, u8 rare, u32 personality, HeapID heapId);
 Ov210Work *MusicalSystem_InitProgramData(HeapID heapId);
 void MusicalSystem_FreeProgramData(Ov210Work *work);

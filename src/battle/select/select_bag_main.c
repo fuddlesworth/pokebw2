@@ -92,9 +92,9 @@ void BattleBagMain_Start(BattleBagParam *param) {
     BBagWork *work = GFL_HeapAllocate(param->heapId, sizeof(BBagWork), TRUE, "b_bag_main.c", 177);
     u32 i;
 
-    GFL_TCBMgrAddTask(BtlvEffect_GetTCBManager(), BattleBagMain_Task, work, 100);
+    GFL_TCBManagerAddTask(BattleViewEffect_GetTCBManager(), BattleBagMain_Task, work, 100);
     work->param = param;
-    work->paletteFade = BtlvEffect_GetPaletteFade();
+    work->paletteFade = BattleViewEffect_GetPaletteFade();
     work->initialized = FALSE;
     if (work->param->mode == BATTLE_BAG_MODE_SHOOTER) {
         work->page = BATTLE_BAG_PAGE_ITEMS;
@@ -138,16 +138,16 @@ static void BattleBagMain_Task(TCB *tcb, void *data) {
     if (work->seq == BATTLE_BAG_STATE_EXIT && BattleBagMain_Exit(tcb, work) == TRUE) {
         return;
     }
-    GFL_TCBExMgrUpdate(work->tcbExMgr);
+    GFL_TCBExManagerUpdate(work->tcbExMgr);
     BattleBagAnim_MainButtonAnim(work);
-    BGWinFrame_UpdateMoves(work->buttons);
+    BGWindowFrame_UpdateMoves(work->buttons);
     BattleBagBmp_FlushWindows(work);
 }
 
 static int BattleBagMain_StateInit(BBagWork *work) {
     G2S_BlendNone();
     GXS_SetMasterBrightness(-16);
-    work->tcbExMgr = GFL_TCBExMgrCreate(work->param->heapId, work->param->heapId, 1, 4);
+    work->tcbExMgr = GFL_TCBExManagerCreate(work->param->heapId, work->param->heapId, 1, 4);
     work->cursor = BattleAppCursor_Create(work->param->heapId);
     BattleBagMain_InitBG(work);
     BattleBagMain_LoadGraphics(work);
@@ -177,7 +177,7 @@ static int BattleBagMain_StateInit(BBagWork *work) {
     }
     GFL_NetSetIconScreen(FALSE, work->param->heapId);
     PaletteFade_LoadFromVRAM(work->paletteFade, PALFADE_VRAM_SUB_OBJ, 0xe0, 0x20);
-    PaletteFade_StartFade(work->paletteFade, 0xa, 0xffff, 0, 16, 0, 0, BtlvEffect_GetTCBManager());
+    PaletteFade_StartFade(work->paletteFade, 0xa, 0xffff, 0, 16, 0, 0, BattleViewEffect_GetTCBManager());
     if (work->param->mode == BATTLE_BAG_MODE_BALLS) {
         BattleBagMain_ScrollPage(work, work->page);
     }
@@ -188,7 +188,7 @@ static int BattleBagMain_StateInit(BBagWork *work) {
 static int BattleBagMain_StateInitLauncher(BBagWork *work) {
     G2S_BlendNone();
     GXS_SetMasterBrightness(-16);
-    work->tcbExMgr = GFL_TCBExMgrCreate(work->param->heapId, work->param->heapId, 1, 4);
+    work->tcbExMgr = GFL_TCBExManagerCreate(work->param->heapId, work->param->heapId, 1, 4);
     work->cursor = BattleAppCursor_Create(work->param->heapId);
     BattleBagMain_InitBG(work);
     BattleBagMain_LoadGraphics(work);
@@ -211,7 +211,7 @@ static int BattleBagMain_StateInitLauncher(BBagWork *work) {
     BattleBagUi_CreateCursor(work, work->page, 0);
     GFL_NetSetIconScreen(FALSE, work->param->heapId);
     PaletteFade_LoadFromVRAM(work->paletteFade, PALFADE_VRAM_SUB_OBJ, 0xe0, 0x20);
-    PaletteFade_StartFade(work->paletteFade, 0xa, 0xffff, 0, 16, 0, 0, BtlvEffect_GetTCBManager());
+    PaletteFade_StartFade(work->paletteFade, 0xa, 0xffff, 0, 16, 0, 0, BattleViewEffect_GetTCBManager());
     work->initialized = TRUE;
     return BATTLE_BAG_STATE_START_WIPE;
 }
@@ -255,7 +255,7 @@ static int BattleBagMain_StatePocketPage(BBagWork *work) {
         case BATTLE_BAG_POCKET_BATTLE_ITEMS:
             BattleBagMain_PlaySE(work, SEQ_SE_DECIDE2);
             work->pocket = ret;
-            work->nextSeq = BATTLE_BAG_STATE_TO_ITEM_PAGE;
+            work->nextSequence = BATTLE_BAG_STATE_TO_ITEM_PAGE;
             BattleBagAnim_StartButtonAnim(work, ret);
             return BATTLE_BAG_STATE_WAIT_BUTTON_ANIM;
         case BATTLE_BAG_UI_POCKET_LAST_ITEM:
@@ -264,7 +264,7 @@ static int BattleBagMain_StatePocketPage(BBagWork *work) {
             }
             BattleBagMain_PlaySE(work, SEQ_SE_DECIDE2);
             work->pocket = work->lastPocket;
-            work->nextSeq = BATTLE_BAG_STATE_TO_USE_PAGE;
+            work->nextSequence = BATTLE_BAG_STATE_TO_USE_PAGE;
             BattleBagItem_SetCursorToLastItem(work);
             BattleBagAnim_StartButtonAnim(work, BATTLE_BAG_BUTTON_ACTION);
             return BATTLE_BAG_STATE_WAIT_BUTTON_ANIM;
@@ -315,7 +315,7 @@ static int BattleBagMain_StateItemPage(BBagWork *work) {
             }
             BattleBagMain_PlaySE(work, SEQ_SE_DECIDE2);
             work->param->rows[work->pocket] = (u8)ret;
-            work->nextSeq = BATTLE_BAG_STATE_TO_USE_PAGE;
+            work->nextSequence = BATTLE_BAG_STATE_TO_USE_PAGE;
             BattleBagAnim_StartButtonAnim(work, ret + BATTLE_BAG_BUTTON_ITEM);
             return BATTLE_BAG_STATE_WAIT_BUTTON_ANIM;
         case BATTLE_BAG_UI_ITEM_CANCEL:
@@ -326,7 +326,7 @@ static int BattleBagMain_StateItemPage(BBagWork *work) {
                 work->param->pocket = BATTLE_BAG_POCKET_NONE;
                 return BATTLE_BAG_STATE_START_EXIT;
             }
-            work->nextSeq = BATTLE_BAG_STATE_TO_POCKET_PAGE;
+            work->nextSequence = BATTLE_BAG_STATE_TO_POCKET_PAGE;
             return BATTLE_BAG_STATE_WAIT_BUTTON_ANIM;
         case CURSOR_MOVE_CANCEL:
             BattleBagMain_PlaySE(work, SEQ_SE_CANCEL2);
@@ -336,7 +336,7 @@ static int BattleBagMain_StateItemPage(BBagWork *work) {
                 work->param->pocket = BATTLE_BAG_POCKET_NONE;
                 return BATTLE_BAG_STATE_START_EXIT;
             }
-            work->nextSeq = BATTLE_BAG_STATE_TO_POCKET_PAGE;
+            work->nextSequence = BATTLE_BAG_STATE_TO_POCKET_PAGE;
             return BATTLE_BAG_STATE_WAIT_BUTTON_ANIM;
         case BATTLE_BAG_UI_ITEM_PREVIOUS_PAGE:
             if (work->lastPage[work->pocket] == 0) {
@@ -344,7 +344,7 @@ static int BattleBagMain_StateItemPage(BBagWork *work) {
             }
             BattleBagMain_PlaySE(work, SEQ_SE_DECIDE2);
             work->param->rows[work->pocket] = 0;
-            work->nextSeq = BATTLE_BAG_STATE_STEP_PAGE;
+            work->nextSequence = BATTLE_BAG_STATE_STEP_PAGE;
             work->pageStep = -1;
             BattleBagAnim_StartButtonAnim(work, BATTLE_BAG_BUTTON_PREVIOUS_PAGE);
             return BATTLE_BAG_STATE_WAIT_BUTTON_ANIM;
@@ -354,7 +354,7 @@ static int BattleBagMain_StateItemPage(BBagWork *work) {
             }
             BattleBagMain_PlaySE(work, SEQ_SE_DECIDE2);
             work->param->rows[work->pocket] = 0;
-            work->nextSeq = BATTLE_BAG_STATE_STEP_PAGE;
+            work->nextSequence = BATTLE_BAG_STATE_STEP_PAGE;
             work->pageStep = 1;
             BattleBagAnim_StartButtonAnim(work, BATTLE_BAG_BUTTON_NEXT_PAGE);
             return BATTLE_BAG_STATE_WAIT_BUTTON_ANIM;
@@ -363,22 +363,22 @@ static int BattleBagMain_StateItemPage(BBagWork *work) {
             BattleBagMain_PlaySE(work, SEQ_SE_SELECT1);
             break;
         case CURSOR_MOVE_EDGE_LEFT:
-            CursorMove_GetPos(work->cursorMove); // unused
+            CursorMove_GetPosition(work->cursorMove); // unused
             if (work->lastPage[work->pocket] == 0) {
                 break;
             }
             BattleBagMain_PlaySE(work, SEQ_SE_DECIDE2);
-            work->nextSeq = BATTLE_BAG_STATE_STEP_PAGE;
+            work->nextSequence = BATTLE_BAG_STATE_STEP_PAGE;
             work->pageStep = -1;
             BattleBagAnim_StartButtonAnim(work, BATTLE_BAG_BUTTON_PREVIOUS_PAGE);
             return BATTLE_BAG_STATE_WAIT_BUTTON_ANIM;
         case CURSOR_MOVE_EDGE_RIGHT:
-            CursorMove_GetPos(work->cursorMove); // unused
+            CursorMove_GetPosition(work->cursorMove); // unused
             if (work->lastPage[work->pocket] == 0) {
                 break;
             }
             BattleBagMain_PlaySE(work, SEQ_SE_DECIDE2);
-            work->nextSeq = BATTLE_BAG_STATE_STEP_PAGE;
+            work->nextSequence = BATTLE_BAG_STATE_STEP_PAGE;
             work->pageStep = 1;
             BattleBagAnim_StartButtonAnim(work, BATTLE_BAG_BUTTON_NEXT_PAGE);
             return BATTLE_BAG_STATE_WAIT_BUTTON_ANIM;
@@ -435,12 +435,12 @@ static int BattleBagMain_StateUsePage(BBagWork *work) {
         return BattleBagMain_CheckUse(work);
     case BATTLE_BAG_UI_USE_CANCEL:
         BattleBagMain_PlaySE(work, SEQ_SE_CANCEL2);
-        work->nextSeq = BATTLE_BAG_STATE_TO_ITEM_PAGE;
+        work->nextSequence = BATTLE_BAG_STATE_TO_ITEM_PAGE;
         BattleBagAnim_StartButtonAnim(work, BATTLE_BAG_BUTTON_BACK);
         return BATTLE_BAG_STATE_WAIT_BUTTON_ANIM;
     case CURSOR_MOVE_CANCEL:
         BattleBagMain_PlaySE(work, SEQ_SE_CANCEL2);
-        work->nextSeq = BATTLE_BAG_STATE_TO_ITEM_PAGE;
+        work->nextSequence = BATTLE_BAG_STATE_TO_ITEM_PAGE;
         BattleBagAnim_StartButtonAnim(work, BATTLE_BAG_BUTTON_BACK);
         return BATTLE_BAG_STATE_WAIT_BUTTON_ANIM;
     case CURSOR_MOVE_MOVED:
@@ -463,48 +463,48 @@ static int BattleBagMain_CheckUse(BBagWork *work) {
     BattleBagParam *param = work->param;
 
     if (param->mode == BATTLE_BAG_MODE_SHOOTER && param->shooterEnergy < BattleBagItem_GetShooterCost(param->item)) {
-        GFL_MsgDataLoadStrbuf(work->msgData, BattleBag_Text_ItsNotChargedEnough, work->strBuf);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BattleBag_Text_ItsNotChargedEnough, work->stringBuf);
         BattleBagBmp_OpenMessage(work);
-        work->nextSeq = BATTLE_BAG_STATE_CLOSE_MESSAGE;
+        work->nextSequence = BATTLE_BAG_STATE_CLOSE_MESSAGE;
         return BATTLE_BAG_STATE_PRINT_MESSAGE;
     }
     if (work->pocket == BATTLE_BAG_POCKET_BALLS) {
         if (param->ballError == BATTLE_BAG_BALL_BOXES_FULL) {
-            GFL_MsgDataLoadStrbuf(work->msgData, BattleBag_Text_ThereNoRoomLeft, work->strBuf);
+            GFL_MessageDataLoadStringBuffer(work->msgData, BattleBag_Text_ThereNoRoomLeft, work->stringBuf);
             BattleBagBmp_OpenMessage(work);
-            work->nextSeq = BATTLE_BAG_STATE_CLOSE_MESSAGE;
+            work->nextSequence = BATTLE_BAG_STATE_CLOSE_MESSAGE;
             return BATTLE_BAG_STATE_PRINT_MESSAGE;
         }
         if (param->ballError == BATTLE_BAG_BALL_TWO_TARGETS) {
-            GFL_MsgDataLoadStrbuf(work->msgData, BattleBag_Text_ItsNoGoodIts, work->strBuf);
+            GFL_MessageDataLoadStringBuffer(work->msgData, BattleBag_Text_ItsNoGoodIts, work->stringBuf);
             BattleBagBmp_OpenMessage(work);
-            work->nextSeq = BATTLE_BAG_STATE_CLOSE_MESSAGE;
+            work->nextSequence = BATTLE_BAG_STATE_CLOSE_MESSAGE;
             return BATTLE_BAG_STATE_PRINT_MESSAGE;
         }
         if (param->ballError == BATTLE_BAG_BALL_NOT_FOCUSED) {
-            GFL_MsgDataLoadStrbuf(work->msgData, BattleBag_Text_ItsImpossibleAimWithout, work->strBuf);
+            GFL_MessageDataLoadStringBuffer(work->msgData, BattleBag_Text_ItsImpossibleAimWithout, work->stringBuf);
             BattleBagBmp_OpenMessage(work);
-            work->nextSeq = BATTLE_BAG_STATE_CLOSE_MESSAGE;
+            work->nextSequence = BATTLE_BAG_STATE_CLOSE_MESSAGE;
             return BATTLE_BAG_STATE_PRINT_MESSAGE;
         }
         if (param->ballError == BATTLE_BAG_BALL_HIDDEN) {
-            GFL_MsgDataLoadStrbuf(work->msgData, BattleBag_Text_ItsNoGoodIts_2, work->strBuf);
+            GFL_MessageDataLoadStringBuffer(work->msgData, BattleBag_Text_ItsNoGoodIts_2, work->stringBuf);
             BattleBagBmp_OpenMessage(work);
-            work->nextSeq = BATTLE_BAG_STATE_CLOSE_MESSAGE;
+            work->nextSequence = BATTLE_BAG_STATE_CLOSE_MESSAGE;
             return BATTLE_BAG_STATE_PRINT_MESSAGE;
         }
         if (param->ballError == BATTLE_BAG_BALL_BLOCKED) {
-            GFL_MsgDataLoadStrbuf(work->msgData, BattleBag_Text_ItsImpossibleUsePoke, work->strBuf);
+            GFL_MessageDataLoadStringBuffer(work->msgData, BattleBag_Text_ItsImpossibleUsePoke, work->stringBuf);
             BattleBagBmp_OpenMessage(work);
-            work->nextSeq = BATTLE_BAG_STATE_CLOSE_MESSAGE;
+            work->nextSequence = BATTLE_BAG_STATE_CLOSE_MESSAGE;
             return BATTLE_BAG_STATE_PRINT_MESSAGE;
         }
     }
     if (param->isWild == FALSE &&
-        GetItemParam(param->item, ITEM_PARAM_BATTLE_FUNC, param->heapId) == ITEM_BATTLE_FUNC_ESCAPE) {
-        GFL_MsgDataLoadStrbuf(work->msgData, BattleBag_Text_JunipersWordsEchoedTheres, work->strBuf);
+        GetItemParam(param->item, ITEM_PARAM_BATTLE_FUNCTION, param->heapId) == ITEM_BATTLE_FUNCTION_ESCAPE) {
+        GFL_MessageDataLoadStringBuffer(work->msgData, BattleBag_Text_JunipersWordsEchoedTheres, work->stringBuf);
         BattleBagBmp_OpenMessage(work);
-        work->nextSeq = BATTLE_BAG_STATE_CLOSE_MESSAGE;
+        work->nextSequence = BATTLE_BAG_STATE_CLOSE_MESSAGE;
         return BATTLE_BAG_STATE_PRINT_MESSAGE;
     }
     return BATTLE_BAG_STATE_START_EXIT;
@@ -513,34 +513,34 @@ static int BattleBagMain_CheckUse(BBagWork *work) {
 static int BattleBagMain_StateToPocketPage(BBagWork *work) {
     BattleBagBmp_DrawPage(work, BATTLE_BAG_PAGE_POCKETS);
     work->page = BATTLE_BAG_PAGE_POCKETS;
-    work->nextSeq = BATTLE_BAG_STATE_POCKET_PAGE;
+    work->nextSequence = BATTLE_BAG_STATE_POCKET_PAGE;
     return BATTLE_BAG_STATE_WAIT_PAGE_PRINT;
 }
 
 static int BattleBagMain_StateToItemPage(BBagWork *work) {
     BattleBagBmp_DrawPage(work, BATTLE_BAG_PAGE_ITEMS);
     work->page = BATTLE_BAG_PAGE_ITEMS;
-    work->nextSeq = BATTLE_BAG_STATE_ITEM_PAGE;
+    work->nextSequence = BATTLE_BAG_STATE_ITEM_PAGE;
     return BATTLE_BAG_STATE_WAIT_PAGE_PRINT;
 }
 
 static int BattleBagMain_StateToUsePage(BBagWork *work) {
     BattleBagBmp_DrawPage(work, BATTLE_BAG_PAGE_USE);
     work->page = BATTLE_BAG_PAGE_USE;
-    work->nextSeq = BATTLE_BAG_STATE_USE_PAGE;
+    work->nextSequence = BATTLE_BAG_STATE_USE_PAGE;
     return BATTLE_BAG_STATE_WAIT_PAGE_PRINT;
 }
 
 static int BattleBagMain_StateWaitPagePrint(BBagWork *work) {
     if (PrintQueue_IsEmpty(work->printQueue) == TRUE) {
         BattleBagMain_ChangePage(work, work->page);
-        return work->nextSeq;
+        return work->nextSequence;
     }
     return BATTLE_BAG_STATE_WAIT_PAGE_PRINT;
 }
 
 static int BattleBagMain_StateCloseMessage(BBagWork *work) {
-    BmpWin_ClearFrame(work->msgWin, 0);
+    BmpWindow_ClearFrame(work->msgWin, 0);
     return BATTLE_BAG_STATE_USE_PAGE;
 }
 
@@ -574,20 +574,20 @@ static int BattleBagMain_StateWaitMessageKey(BBagWork *work) {
         return BATTLE_BAG_STATE_START_EXIT;
     }
     if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed() == TRUE) {
-        return work->nextSeq;
+        return work->nextSequence;
     }
     return BATTLE_BAG_STATE_WAIT_MESSAGE_KEY;
 }
 
 static int BattleBagMain_StateWaitButtonAnim(BBagWork *work) {
     if (work->animActive == FALSE) {
-        return work->nextSeq;
+        return work->nextSequence;
     }
     return BATTLE_BAG_STATE_WAIT_BUTTON_ANIM;
 }
 
 static int BattleBagMain_StateStartExit(BBagWork *work) {
-    PaletteFade_StartFade(work->paletteFade, 0xa, 0xffff, 0, 0, 16, 0, BtlvEffect_GetTCBManager());
+    PaletteFade_StartFade(work->paletteFade, 0xa, 0xffff, 0, 0, 16, 0, BattleViewEffect_GetTCBManager());
     return BATTLE_BAG_STATE_WAIT_FADE_OUT;
 }
 
@@ -622,7 +622,7 @@ static BOOL BattleBagMain_Exit(TCB *tcb, BBagWork *work) {
         BattleBagBmp_Exit(work);
         BattleBagMain_ExitText(work);
         BattleBagMain_ExitBG();
-        GFL_TCBExMgrFree(work->tcbExMgr);
+        GFL_TCBExManagerFree(work->tcbExMgr);
         BattleBagUi_DeleteCursor(work);
         BattleAppCursor_Delete(work->cursor);
         if (work->cursorVisible == TRUE) {
@@ -643,7 +643,7 @@ static int BattleBagMain_StateDemo(BBagWork *work) {
         if (BattleViewFingerCursor_IsTouched(work->fingerCursor) == TRUE) {
             BattleBagMain_PlaySE(work, SEQ_SE_DECIDE2);
             work->pocket = BATTLE_BAG_POCKET_BALLS;
-            work->nextSeq = BATTLE_BAG_STATE_DEMO;
+            work->nextSequence = BATTLE_BAG_STATE_DEMO;
             BattleBagAnim_StartButtonAnim(work, BATTLE_BAG_BUTTON_POCKET_BALLS);
             work->demoSequence++;
             return BATTLE_BAG_STATE_WAIT_BUTTON_ANIM;
@@ -653,7 +653,7 @@ static int BattleBagMain_StateDemo(BBagWork *work) {
         if (BattleViewFingerCursor_IsTouched(work->fingerCursor) == FALSE) {
             BattleBagMain_StateToItemPage(work);
             work->demoSequence++;
-            work->nextSeq = BATTLE_BAG_STATE_DEMO;
+            work->nextSequence = BATTLE_BAG_STATE_DEMO;
             return BATTLE_BAG_STATE_WAIT_PAGE_PRINT;
         }
         break;
@@ -661,7 +661,7 @@ static int BattleBagMain_StateDemo(BBagWork *work) {
         if (BattleViewFingerCursor_IsTouched(work->fingerCursor) == TRUE) {
             BattleBagMain_PlaySE(work, SEQ_SE_DECIDE2);
             work->param->rows[work->pocket] = 0;
-            work->nextSeq = BATTLE_BAG_STATE_DEMO;
+            work->nextSequence = BATTLE_BAG_STATE_DEMO;
             BattleBagAnim_StartButtonAnim(work, BATTLE_BAG_BUTTON_ITEM);
             work->demoSequence++;
             return BATTLE_BAG_STATE_WAIT_BUTTON_ANIM;
@@ -671,7 +671,7 @@ static int BattleBagMain_StateDemo(BBagWork *work) {
         if (BattleViewFingerCursor_IsTouched(work->fingerCursor) == FALSE) {
             BattleBagMain_StateToUsePage(work);
             work->demoSequence++;
-            work->nextSeq = BATTLE_BAG_STATE_DEMO;
+            work->nextSequence = BATTLE_BAG_STATE_DEMO;
             return BATTLE_BAG_STATE_WAIT_PAGE_PRINT;
         }
         break;
@@ -696,9 +696,9 @@ static int BattleBagMain_StateDemo(BBagWork *work) {
 
 static void BattleBagMain_InitBG(BBagWork *work) {
     {
-        BGSysLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
+        BGSystemLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
 
-        GFL_BGSysSetLCDConfigForEngine(&lcdConfig, BGSYS_ENGINE_SUB);
+        GFL_BGSystemSetLCDConfigForEngine(&lcdConfig, BGSYS_ENGINE_SUB);
     }
     {
         BGSetup setup = {
@@ -717,7 +717,7 @@ static void BattleBagMain_InitBG(BBagWork *work) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(7, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(7, &setup, BGMODE_TEXT);
     }
     {
         BGSetup setup = {
@@ -736,7 +736,7 @@ static void BattleBagMain_InitBG(BBagWork *work) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(6, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(6, &setup, BGMODE_TEXT);
     }
     {
         BGSetup setup = {
@@ -755,8 +755,8 @@ static void BattleBagMain_InitBG(BBagWork *work) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(5, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(5);
+        GFL_BGSystemCreateBG(5, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(5);
     }
     {
         BGSetup setup = {
@@ -775,77 +775,77 @@ static void BattleBagMain_InitBG(BBagWork *work) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(4, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(4);
+        GFL_BGSystemCreateBG(4, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(4);
     }
-    GFL_BGSysClearCharCore(5, BGSYS_TILE_SIZE_16, 0, work->param->heapId);
-    GFL_BGSysClearCharCore(4, BGSYS_TILE_SIZE_16, 0, work->param->heapId);
-    GFL_BGSysQueueScrLoad(5);
-    GFL_BGSysQueueScrLoad(4);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, TRUE);
+    GFL_BGSystemClearCharCore(5, BGSYS_TILE_SIZE_16, 0, work->param->heapId);
+    GFL_BGSystemClearCharCore(4, BGSYS_TILE_SIZE_16, 0, work->param->heapId);
+    GFL_BGSystemQueueScriptLoad(5);
+    GFL_BGSystemQueueScriptLoad(4);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, TRUE);
 }
 
 static void BattleBagMain_ExitBG(void) {
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ,
-                           FALSE);
-    GFL_BGSysReleaseBG(4);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(6);
-    GFL_BGSysReleaseBG(7);
+    GFL_BGSystemSetBGEnabledB(
+        GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ, FALSE);
+    GFL_BGSystemReleaseBG(4);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(6);
+    GFL_BGSystemReleaseBG(7);
 }
 
 static void BattleBagMain_LoadGraphics(BBagWork *work) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_B_BAG, HEAPID_TAIL(work->param->heapId));
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_B_BAG, HEAPID_TAIL(work->param->heapId));
 
-    GFL_BGSysLoadArcNCGRStatic(arc, 0, 6, 0, 0, TRUE, work->param->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 4, 6, 0, 0, TRUE, work->param->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 3, 7, 0, 0, TRUE, work->param->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 0, 6, 0, 0, TRUE, work->param->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 4, 6, 0, 0, TRUE, work->param->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 3, 7, 0, 0, TRUE, work->param->heapId);
 #ifdef BLACK2
     PaletteFade_LoadArcNCLR(work->paletteFade, arc, 2, work->param->heapId, PALFADE_BUFFER_SUB_BG, 0xe0, 0);
 #else
     PaletteFade_LoadArcNCLR(work->paletteFade, arc, 1, work->param->heapId, PALFADE_BUFFER_SUB_BG, 0xe0, 0);
 #endif
     GFL_ArcToolFree(arc);
-    LoadSysMsgBox(4, 1, 11, 0, work->param->heapId);
+    LoadSystemMessageBox(4, 1, 11, 0, work->param->heapId);
     PaletteFade_LoadFromVRAM(work->paletteFade, PALFADE_VRAM_SUB_BG, 0xb0, 0x20);
     PaletteFade_LoadNCLR(work->paletteFade, ARCID_FONT, 5, work->param->heapId, PALFADE_BUFFER_SUB_BG, 0x20, 0xc0);
 }
 
 static void BattleBagMain_InitText(BBagWork *work) {
-    work->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_BAG, work->param->heapId);
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_BAG, work->param->heapId);
     work->wordSet = GFL_WordSetSystemCreateDefault(work->param->heapId);
     work->printQueue = PrintQueue_CreateDefault(work->param->heapId);
-    work->strBuf = GFL_StrBufCreate(0x200, work->param->heapId);
+    work->stringBuf = GFL_StringBufCreate(0x200, work->param->heapId);
 }
 
 static void BattleBagMain_ExitText(BBagWork *work) {
-    GFL_MsgDataFree(work->msgData);
+    GFL_MessageDataFree(work->msgData);
     GFL_WordSetSystemFree(work->wordSet);
     PrintQueue_Free(work->printQueue);
-    GFL_StrBufFree(work->strBuf);
+    GFL_StringBufFree(work->stringBuf);
 }
 
 static void BattleBagMain_ScrollPage(BBagWork *work, u8 page) {
     switch (page) {
     case BATTLE_BAG_PAGE_POCKETS:
-        GFL_BGSysMoveBGReq(6, BG_MOVE_SET_X, 0);
-        GFL_BGSysMoveBGReq(6, BG_MOVE_SET_Y, 0);
+        GFL_BGSystemMoveBGRequest(6, BG_MOVE_SET_X, 0);
+        GFL_BGSystemMoveBGRequest(6, BG_MOVE_SET_Y, 0);
         break;
     case BATTLE_BAG_PAGE_ITEMS:
-        GFL_BGSysMoveBGReq(6, BG_MOVE_SET_X, 0x100);
-        GFL_BGSysMoveBGReq(6, BG_MOVE_SET_Y, 0);
+        GFL_BGSystemMoveBGRequest(6, BG_MOVE_SET_X, 0x100);
+        GFL_BGSystemMoveBGRequest(6, BG_MOVE_SET_Y, 0);
         break;
     case BATTLE_BAG_PAGE_USE:
-        GFL_BGSysMoveBGReq(6, BG_MOVE_SET_X, 0);
-        GFL_BGSysMoveBGReq(6, BG_MOVE_SET_Y, 0x100);
+        GFL_BGSystemMoveBGRequest(6, BG_MOVE_SET_X, 0);
+        GFL_BGSystemMoveBGRequest(6, BG_MOVE_SET_Y, 0x100);
         break;
     }
 }
 
 static void BattleBagMain_ChangePage(BBagWork *work, u8 page) {
     BattleBagMain_ScrollPage(work, page);
-    GFL_BGSysFillScrAsync(4, 0);
-    GFL_BGSysFillScrAsync(5, 0);
+    GFL_BGSystemFillScriptAsync(4, 0);
+    GFL_BGSystemFillScriptAsync(5, 0);
     BattleBagBmp_TransferPage(work);
     BattleBagAnim_PutPageButtons(work, page);
     BattleBagUi_ChangeCursorPage(work, page, 0);
@@ -863,12 +863,12 @@ static BOOL BattleBagMain_CheckQuit(BBagWork *work) {
 
 static void BattleBagMain_PlaySE(BBagWork *work, u32 se) {
     if (work->param->playSound == 1) {
-        GFL_SndSEPlay(se);
+        GFL_SoundSEPlay(se);
     }
 }
 
 static void BattleBagMain_PlayMessageSE(BBagWork *work, u32 se) {
     if (work->param->playSound == 1) {
-        GFL_SndSEPlay(se);
+        GFL_SoundSEPlay(se);
     }
 }

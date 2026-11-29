@@ -31,7 +31,7 @@ u32 AreaData_GetTexSetID(AreaData *areaData) {
     return areaData->texSetId;
 }
 
-u32 AreaData_GetSRTAnmID(AreaData *areaData) {
+u32 AreaData_GetSRTAnimID(AreaData *areaData) {
     u32 id = areaData->srtAnmId;
 
     if (id == AREA_ANIM_NONE) {
@@ -40,7 +40,7 @@ u32 AreaData_GetSRTAnmID(AreaData *areaData) {
     return id;
 }
 
-u32 AreaData_GetPatAnmID(AreaData *areaData) {
+u32 AreaData_GetPatAnimID(AreaData *areaData) {
     u32 id = areaData->patAnmId;
 
     if (id == AREA_ANIM_NONE) {
@@ -86,7 +86,7 @@ BOOL AreaData_IsJoinAvenue(u16 areaId) {
     return FALSE;
 }
 
-BOOL AreaData_IsWbt(u16 areaId) {
+BOOL AreaData_IsWorldTournament(u16 areaId) {
     if (areaId >= 0x17d && areaId < 0x183) {
         return TRUE;
     }

@@ -3,8 +3,8 @@
 
 // The field's sound system (src/system/sound/sound_field_sound_system.c) and the zone BGM choice
 // (src/system/sound/sound_field_sound.c). Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except
-// FieldSound_IsBGMChanging, FieldSound_IsPopDone, FieldSnd_RingRingtone, FieldSnd_StopRingtone, FieldSnd_DuckVolume and
-// FieldSnd_RestoreVolume
+// FieldSound_IsBGMChanging, FieldSound_IsPopDone, FieldSound_RingRingtone, FieldSound_StopRingtone,
+// FieldSound_DuckVolume and FieldSound_RestoreVolume
 
 #include "types.h"
 #include "gfl/heap/heap.h"
@@ -25,11 +25,11 @@ typedef enum {
 // src/system/sound/sound_field_sound_system.c
 FieldSound *FieldSound_Create(GameData *gameData, HeapID heapId);
 void FieldSound_Free(FieldSound *fieldSound);
-u32 FieldSnd_BGMGetStackIndex(FieldSound *fieldSound);
+u32 FieldSound_BGMGetStackIndex(FieldSound *fieldSound);
 u32 FieldSound_GetNowBGM(const FieldSound *fieldSound);
 // Whether the BGM is changing, fading, being pushed or popped
 BOOL FieldSound_IsBGMChanging(FieldSound *fieldSound);
-BOOL FieldSnd_IsBusy(FieldSound *fieldSound);
+BOOL FieldSound_IsBusy(FieldSound *fieldSound);
 // Whether no pop is still running or queued
 BOOL FieldSound_IsPopDone(FieldSound *fieldSound);
 void FieldSound_SendRequest(FieldSound *fieldSound, FieldSoundCommand command, u32 bgm, u16 fadeOutFrames,
@@ -37,35 +37,35 @@ void FieldSound_SendRequest(FieldSound *fieldSound, FieldSoundCommand command, u
 // Called every frame
 void FieldSound_Update(FieldSound *fieldSound);
 void FieldSound_Release(FieldSound *fieldSound, GameData *gameData);
-void FieldSnd_SetPlayerVolumeFade(FieldSound *fieldSound, u8 volume, u8 duration);
+void FieldSound_SetPlayerVolumeFade(FieldSound *fieldSound, u8 volume, u8 duration);
 // Ring and stop the ringtone
-void FieldSnd_RingRingtone(FieldSound *fieldSound);
-void FieldSnd_StopRingtone(FieldSound *fieldSound);
+void FieldSound_RingRingtone(FieldSound *fieldSound);
+void FieldSound_StopRingtone(FieldSound *fieldSound);
 // Ambient sound effects: a looped one is played again after a stop by any of the flags is lifted. volume is 0 to 127,
 // or FIELD_SOUND_AMBIENCE_VOLUME_DEFAULT for the sequence's own
 #define FIELD_SOUND_AMBIENCE_VOLUME_DEFAULT 0xffff
 // The stop flag that the BGM push sets
 #define FIELD_SOUND_AMBIENCE_STOP_BGM_PUSH 0x1
 // The stop flag of the BGM that a script plays, which the script's map BGM and the end of its sub event lift
-#define FIELD_SND_AMBIENCE_STOP_SCRIPT_BGM 0x2
-void FieldSnd_PlayAmbience(FieldSound *fieldSound, u32 se);
-void FieldSnd_PlayAmbienceEx(FieldSound *fieldSound, u32 se, u32 volume);
-void FieldSnd_SetAmbienceVolume(FieldSound *fieldSound, u32 se, u16 volume);
-void FieldSnd_StopAmbience(FieldSound *fieldSound, u32 se);
-void FieldSnd_StopAmbienceAll(FieldSound *fieldSound, u32 flags);
-void FieldSnd_ResumeAmbience(FieldSound *fieldSound, u32 flags);
+#define FIELD_SOUND_AMBIENCE_STOP_SCRIPT_BGM 0x2
+void FieldSound_PlayAmbience(FieldSound *fieldSound, u32 se);
+void FieldSound_PlayAmbienceEx(FieldSound *fieldSound, u32 se, u32 volume);
+void FieldSound_SetAmbienceVolume(FieldSound *fieldSound, u32 se, u16 volume);
+void FieldSound_StopAmbience(FieldSound *fieldSound, u32 se);
+void FieldSound_StopAmbienceAll(FieldSound *fieldSound, u32 flags);
+void FieldSound_ResumeAmbience(FieldSound *fieldSound, u32 flags);
 
 // src/system/sound/sound_field_sound.c
 // Changes to the zone's BGM, fading in only when the player is cycling
-void FieldSnd_ChangeZoneBGM(FieldSound *fieldSound, GameData *gameData, u16 zoneId);
-// Prepares the zone's BGM, for FieldSnd_FadeInImmediate to start
-void FieldSnd_SetZoneBGM(FieldSound *fieldSound, GameData *gameData, u16 zoneId, u8 season);
-void FieldSnd_FadeInImmediate(FieldSound *fieldSound, GameData *gameData);
+void FieldSound_ChangeZoneBGM(FieldSound *fieldSound, GameData *gameData, u16 zoneId);
+// Prepares the zone's BGM, for FieldSound_FadeInImmediate to start
+void FieldSound_SetZoneBGM(FieldSound *fieldSound, GameData *gameData, u16 zoneId, u8 season);
+void FieldSound_FadeInImmediate(FieldSound *fieldSound, GameData *gameData);
 // Changes to the BGM for the player's new state (walking, cycling or surfing)
-void FieldSnd_SetBGMOnPlayerExStateChange(FieldSound *fieldSound, GameData *gameData, u16 zoneId);
+void FieldSound_SetBGMOnPlayerExStateChange(FieldSound *fieldSound, GameData *gameData, u16 zoneId);
 // Silences the 3D sound and lowers the BGM, such as for a menu over the field
-void FieldSnd_DuckVolume(FieldSound *fieldSound, ISS *iss);
-void FieldSnd_RestoreVolume(FieldSound *fieldSound, ISS *iss);
+void FieldSound_DuckVolume(FieldSound *fieldSound, ISS *interactiveSound);
+void FieldSound_RestoreVolume(FieldSound *fieldSound, ISS *interactiveSound);
 u32 GetMapBGMIDByPlayerState2(GameData *gameData, s32 zoneId, u8 season);
 u32 GameData_GetNowBGM(GameData *gameData);
 // Whether an event flag or the Funfest puts another BGM on the zone

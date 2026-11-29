@@ -47,11 +47,11 @@ GameEventReturnCode EventDiveIn_Callback(GameEvent *event, u32 *state, void *eve
         if (--data->timer > 0) {
             break;
         }
-        GFL_SndSEPlay(SEQ_SE_FLD_123);
+        GFL_SoundSEPlay(SEQ_SE_FLD_123);
         (*state)++;
         break;
     case DIVE_IN_STEP_WAIT_SOUND:
-        if (GFL_SndPlayerIsActive(GFL_SndSeqGetPlayerIndex(SEQ_SE_FLD_123))) {
+        if (GFL_SoundPlayerIsActive(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_FLD_123))) {
             break;
         }
         player = Field_GetPlayer(data->field);
@@ -62,11 +62,11 @@ GameEventReturnCode EventDiveIn_Callback(GameEvent *event, u32 *state, void *eve
         (*state)++;
         break;
     case DIVE_IN_STEP_MAP_CHANGE:
-        FldAct_SetAcmd(FieldPlayer_GetActor(Field_GetPlayer(data->field)), 8);
+        FieldActor_SetActionCommand(FieldPlayer_GetActor(Field_GetPlayer(data->field)), 8);
         (*state)++;
         break;
     case DIVE_IN_STEP_WAIT_ANIMATION:
-        if (FldAct_CheckAcmdEnd(FieldPlayer_GetActor(Field_GetPlayer(data->field)))) {
+        if (FieldActor_CheckActionCommandEnd(FieldPlayer_GetActor(Field_GetPlayer(data->field)))) {
             return GAMEEVENT_DONE;
         }
         break;
@@ -92,7 +92,7 @@ GameEventReturnCode EventDiveOut_Callback(GameEvent *event, u32 *state, void *ev
 
     switch (*state) {
     case DIVE_OUT_STEP_START:
-        GFL_SndSEPlay(SEQ_SE_FLD_123);
+        GFL_SoundSEPlay(SEQ_SE_FLD_123);
         data->timer = 0x18;
         if (data->showSpinAndFog != 0) {
             fog = Field_GetFog(data->field);

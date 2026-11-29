@@ -89,17 +89,17 @@ static const SaveBlockDef SAVEDATA_INIT[SAVE_BLOCK_MAX] = {
     { SAVE_BLOCK_BOX_TRAY + 22, getSizeofBox, initFullBox },
     { SAVE_BLOCK_BOX_TRAY + 23, getSizeofBox, initFullBox },
     { SAVE_BLOCK_BAG, BagSave_GetBlockSize, (SaveBlockInit)BagSave_Init },
-    { SAVE_BLOCK_PARTY, PokeParty_GetSaveDataSize, (SaveBlockInit)PokeParty_Init },
+    { SAVE_BLOCK_PARTY, PokemonParty_GetSaveDataSize, (SaveBlockInit)PokemonParty_Init },
     { SAVE_BLOCK_TRAINER_DATA, getSizeofTrainerData, (SaveBlockInit)TrainerDataSave_Init },
     { SAVE_BLOCK_PLAYER, PlayerSave_GetBlockSize, (SaveBlockInit)PlayerSave_Init },
     { SAVE_BLOCK_UNITY_TOWER_SURVEY, UnityTower_GetSurveySaveSize, (SaveBlockInit)UnityTower_InitSurveySave },
     { SAVE_BLOCK_WIFI_LIST, getSizeofWifiData, (SaveBlockInit)initWifi },
-    { SAVE_BLOCK_PALETTE_PAD, PalPadFriendList_GetSize, (SaveBlockInit)PalettePadFriendList_Init },
+    { SAVE_BLOCK_PALETTE_PAD, PalettePadFriendList_GetSize, (SaveBlockInit)PalettePadFriendList_Init },
     { SAVE_BLOCK_CGEAR, CGearSave_GetSize, (SaveBlockInit)CGearSave_Init },
     { SAVE_BLOCK_TIMESIG, TimeSigSave_GetSize, (SaveBlockInit)TimeSigSave_Init },
     { SAVE_BLOCK_MYSTERY_GIFT, MysteryGiftSaveData_GetSize, (SaveBlockInit)MysteryGiftSaveData_Init },
     { SAVE_BLOCK_DREAM_WORLD, DreamWorldSave_GetSize, (SaveBlockInit)DreamWorldSave_Init },
-    { SAVE_BLOCK_CHATTER, PerapVoice_GetSize, (SaveBlockInit)initChatotChatter },
+    { SAVE_BLOCK_CHATTER, ChatotVoice_GetSize, (SaveBlockInit)initChatotChatter },
     { SAVE_BLOCK_ADVENTURE, getSizeofAdventureDataBlk, (SaveBlockInit)initAdventureDataBlk },
     { SAVE_BLOCK_RECORDS, GameRecords_GetSize, (SaveBlockInit)initTrainerCardInfoBlk },
     { SAVE_BLOCK_EASY_CHAT, EasyChatWordSave_GetSize, (SaveBlockInit)EasyChatWordSave_Init },
@@ -120,9 +120,9 @@ static const SaveBlockDef SAVEDATA_INIT[SAVE_BLOCK_MAX] = {
     { SAVE_BLOCK_HIGH_LINK, getSizeofProbabilityTable, (SaveBlockInit)probability },
     { SAVE_BLOCK_POKEDEX, getSizeofPokedexData, (SaveBlockInit)initPokedex },
     { SAVE_BLOCK_ENCOUNTER, EncounterSave_GetBlockSize, (SaveBlockInit)EncounterSave_Init },
-    { SAVE_BLOCK_BSUBWAY_PLAY, BSubwayPlayData_GetSize, (SaveBlockInit)BSubwayPlayData_Init },
-    { SAVE_BLOCK_BSUBWAY_SCORE, BSubwayScoreData_GetSize, (SaveBlockInit)BSubwayScoreData_Init },
-    { SAVE_BLOCK_BSUBWAY_3A, BSubwayWifiData_GetSize, (SaveBlockInit)BSubwayWifiData_Init },
+    { SAVE_BLOCK_BATTLE_SUBWAY_PLAY, BSubwayPlayData_GetSize, (SaveBlockInit)BSubwayPlayData_Init },
+    { SAVE_BLOCK_BATTLE_SUBWAY_SCORE, BSubwayScoreData_GetSize, (SaveBlockInit)BSubwayScoreData_Init },
+    { SAVE_BLOCK_BATTLE_SUBWAY_3A, BSubwayWifiData_GetSize, (SaveBlockInit)BSubwayWifiData_Init },
     { SAVE_BLOCK_RECORD, RecordSave_GetSize, (SaveBlockInit)RecordSave_Init },
     { SAVE_BLOCK_SYMBOL, getSizeofNpcData, (SaveBlockInit)initNpcData },
     { SAVE_BLOCK_SURVEY, SurveySave_GetSize, (SaveBlockInit)SurveySave_Init },
@@ -177,7 +177,7 @@ static const SaveBlockDef sExtraHallOfFame[] = {
 };
 
 static const SaveBlockDef sExtraPokestar[] = {
-    { 0, getSizeOfPokewoodBlock, (SaveBlockInit)clearPokestarBlock },
+    { 0, getSizeOfPokestarBlock, (SaveBlockInit)clearPokestarBlock },
 };
 
 static const SaveBlockDef sExtraTournament0[] = {

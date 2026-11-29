@@ -63,17 +63,18 @@ typedef struct {
     EventTrainerEyeWork *eyes[2];
 } EventTrainerEyeEvent;
 
-typedef int (*TrainerLineOfSightFunction)(s16 range, const GridPos *trainer, const GridPos *player);
+typedef int (*TrainerLineOfSightFunction)(s16 range, const GridPosition *trainer, const GridPosition *player);
 typedef BOOL (*EventTrainerEyeRoutine)(EventTrainerEyeWork *work);
 
 static BOOL EventTrainerEye_FindClashActor(Field *field, FieldActor *exclude, TrainerClashData *data);
 static int EventTrainerEye_CheckActorClash(EncountSystem *encounter, FieldActor *actor, FieldActor *player,
                                            u16 *directionOut);
-static int EventTrainerEye_CalculationLineOfSight(u16 dir, s16 range, const GridPos *trainer, const GridPos *player);
-static int EventTrainerEye_CalculationLineOfSight_U(s16 range, const GridPos *trainer, const GridPos *player);
-static int EventTrainerEye_CalculationLineOfSight_D(s16 range, const GridPos *trainer, const GridPos *player);
-static int EventTrainerEye_CalculationLineOfSight_L(s16 range, const GridPos *trainer, const GridPos *player);
-static int EventTrainerEye_CalculationLineOfSight_R(s16 range, const GridPos *trainer, const GridPos *player);
+static int EventTrainerEye_CalculationLineOfSight(u16 dir, s16 range, const GridPosition *trainer,
+                                                  const GridPosition *player);
+static int EventTrainerEye_CalculationLineOfSight_U(s16 range, const GridPosition *trainer, const GridPosition *player);
+static int EventTrainerEye_CalculationLineOfSight_D(s16 range, const GridPosition *trainer, const GridPosition *player);
+static int EventTrainerEye_CalculationLineOfSight_L(s16 range, const GridPosition *trainer, const GridPosition *player);
+static int EventTrainerEye_CalculationLineOfSight_R(s16 range, const GridPosition *trainer, const GridPosition *player);
 static BOOL EventTrainerEyeSub_StartMove(EventTrainerEyeWork *work);
 static BOOL EventTrainerEyeSub_ForceTrainerDirection(EventTrainerEyeWork *work);
 static BOOL EventTrainerEyeSub_DecideJumpOut(EventTrainerEyeWork *work);
@@ -189,16 +190,16 @@ GameEvent *EventTrainerEye_CheckAll(Field *field) {
 }
 
 int EventTrainerEyeSub_GetPlayerDistance(FieldActor *actor, u16 dir, int range, EncountSystem *encounter) {
-    GridPos pos;
-    GridPos playerPos;
+    GridPosition pos;
+    GridPosition playerPos;
     int dist;
     FieldActor *player = FindFieldActor(GetActorMModelSystem(actor), ACTOR_UID_PLAYER);
 
     if (player == NULL) {
         return -1;
     }
-    FldAct_GetGPos(player, &playerPos);
-    FldAct_GetGPos(actor, &pos);
+    FieldActor_GetGPosition(player, &playerPos);
+    FieldActor_GetGPosition(actor, &pos);
     dist = EventTrainerEye_CalculationLineOfSight(dir, range, &pos, &playerPos);
     if (dist != -1 && EventTrainerEye_CheckPathObstacle(actor, dir, dist, encounter) == TRUE) {
         dist = -1;
@@ -212,7 +213,7 @@ static BOOL EventTrainerEye_FindClashActor(Field *field, FieldActor *exclude, Tr
     u32 index;
     u16 dir;
     int dist;
-    EncountSystem *encounter = Field_GetEncountSystem(field);
+    EncountSystem *encounter = Field_GetEncounterSystem(field);
     FieldActor *player = FieldPlayer_GetActor(Field_GetPlayer(field));
     MMSys *actorSys = Field_GetActorSystem(field);
 
@@ -234,8 +235,8 @@ static BOOL EventTrainerEye_FindClashActor(Field *field, FieldActor *exclude, Tr
 // How far a Trainer sees the player, facing its way or, for one that looks around, any way; -1 if it doesn't
 static int EventTrainerEye_CheckActorClash(EncountSystem *encounter, FieldActor *actor, FieldActor *player,
                                            u16 *directionOut) {
-    GridPos pos;
-    GridPos playerPos;
+    GridPosition pos;
+    GridPosition playerPos;
     u16 faceDir;
     int dist;
     s16 range;
@@ -245,10 +246,10 @@ static int EventTrainerEye_CheckActorClash(EncountSystem *encounter, FieldActor 
     if (eyeType == TRAINER_SIGHT_FACING || eyeType == TRAINER_SIGHT_ALL_DIRS) {
         dir = DIR_UP;
         range = GetActorUserParam(actor, 0);
-        FldAct_GetGPos(actor, &pos);
-        FldAct_GetGPos(player, &playerPos);
+        FieldActor_GetGPosition(actor, &pos);
+        FieldActor_GetGPosition(player, &playerPos);
         if (eyeType == TRAINER_SIGHT_FACING) {
-            faceDir = GetActorFaceDir(actor);
+            faceDir = GetActorFaceDirection(actor);
             dist = EventTrainerEye_CalculationLineOfSight(faceDir, range, &pos, &playerPos);
             if (dist != -1 && !EventTrainerEye_CheckPathObstacle(actor, faceDir, dist, encounter)) {
                 *directionOut = faceDir;
@@ -268,11 +269,13 @@ static int EventTrainerEye_CheckActorClash(EncountSystem *encounter, FieldActor 
     return -1;
 }
 
-static int EventTrainerEye_CalculationLineOfSight(u16 dir, s16 range, const GridPos *trainer, const GridPos *player) {
+static int EventTrainerEye_CalculationLineOfSight(u16 dir, s16 range, const GridPosition *trainer,
+                                                  const GridPosition *player) {
     return TRAINER_LOS_DISTANCE_FUNCTIONS[dir](range, trainer, player);
 }
 
-static int EventTrainerEye_CalculationLineOfSight_U(s16 range, const GridPos *trainer, const GridPos *player) {
+static int EventTrainerEye_CalculationLineOfSight_U(s16 range, const GridPosition *trainer,
+                                                    const GridPosition *player) {
     if (trainer->x == player->x && trainer->y == player->y && player->z < trainer->z &&
         player->z >= trainer->z - range) {
         return trainer->z - player->z;
@@ -280,7 +283,8 @@ static int EventTrainerEye_CalculationLineOfSight_U(s16 range, const GridPos *tr
     return -1;
 }
 
-static int EventTrainerEye_CalculationLineOfSight_D(s16 range, const GridPos *trainer, const GridPos *player) {
+static int EventTrainerEye_CalculationLineOfSight_D(s16 range, const GridPosition *trainer,
+                                                    const GridPosition *player) {
     if (trainer->x == player->x && trainer->y == player->y && player->z > trainer->z &&
         player->z <= trainer->z + range) {
         return player->z - trainer->z;
@@ -288,7 +292,8 @@ static int EventTrainerEye_CalculationLineOfSight_D(s16 range, const GridPos *tr
     return -1;
 }
 
-static int EventTrainerEye_CalculationLineOfSight_L(s16 range, const GridPos *trainer, const GridPos *player) {
+static int EventTrainerEye_CalculationLineOfSight_L(s16 range, const GridPosition *trainer,
+                                                    const GridPosition *player) {
     if (trainer->z == player->z && trainer->y == player->y && player->x < trainer->x &&
         player->x >= trainer->x - range) {
         return trainer->x - player->x;
@@ -296,7 +301,8 @@ static int EventTrainerEye_CalculationLineOfSight_L(s16 range, const GridPos *tr
     return -1;
 }
 
-static int EventTrainerEye_CalculationLineOfSight_R(s16 range, const GridPos *trainer, const GridPos *player) {
+static int EventTrainerEye_CalculationLineOfSight_R(s16 range, const GridPosition *trainer,
+                                                    const GridPosition *player) {
     if (trainer->z == player->z && trainer->y == player->y && player->x > trainer->x &&
         player->x <= trainer->x + range) {
         return player->x - trainer->x;
@@ -347,7 +353,7 @@ static BOOL EventTrainerEyeSub_ForceTrainerDirection(EventTrainerEyeWork *work) 
 static BOOL EventTrainerEyeSub_DecideJumpOut(EventTrainerEyeWork *work) {
     u32 moveCode;
 
-    if (!FldAct_CheckAcmdEnd(FieldPlayer_GetActor(work->player))) {
+    if (!FieldActor_CheckActionCommandEnd(FieldPlayer_GetActor(work->player))) {
         return FALSE;
     }
     work->seq = TRAINER_EYE_SEQUENCE_TURN_TRAINER;
@@ -365,15 +371,16 @@ static BOOL EventTrainerEyeSub_DecideJumpOut(EventTrainerEyeWork *work) {
 }
 
 static BOOL EventTrainerEyeSub_TurnTrainer(EventTrainerEyeWork *work) {
-    if (IsAllActorAcmdFinished(work->data.actor) == TRUE) {
-        FldAct_SetAcmd(work->data.actor, GetActionCommandForDirection(work->data.dir, ACMD_FACE));
+    if (IsAllActorActionCommandFinished(work->data.actor) == TRUE) {
+        FieldActor_SetActionCommand(work->data.actor,
+                                    GetActionCommandForDirection(work->data.dir, ACTION_COMMAND_FACE));
         work->seq = TRAINER_EYE_SEQUENCE_WAIT_TURN_TRAINER;
     }
     return FALSE;
 }
 
 static BOOL EventTrainerEyeSub_WaitTurnTrainer(EventTrainerEyeWork *work) {
-    if (!FldAct_CheckAcmdEnd(work->data.actor)) {
+    if (!FieldActor_CheckActionCommandEnd(work->data.actor)) {
         return FALSE;
     }
     work->seq = TRAINER_EYE_SEQUENCE_START_TERRAIN_EFFECT;
@@ -388,7 +395,7 @@ static BOOL EventTrainerEyeSub_StartTerrainEffect(EventTrainerEyeWork *work) {
 }
 
 static BOOL EventTrainerEyeSub_WaitTerrainEffect(EventTrainerEyeWork *work) {
-    if (FldeffEmotionBubble_IsFinished(work->emote) == TRUE) {
+    if (FieldEffectEmotionBubble_IsFinished(work->emote) == TRUE) {
         FieldEffects_DeleteObject(work->emote);
         work->seq = TRAINER_EYE_SEQUENCE_WAIT_30F;
     }
@@ -396,13 +403,13 @@ static BOOL EventTrainerEyeSub_WaitTerrainEffect(EventTrainerEyeWork *work) {
 }
 
 static BOOL EventTrainerEyeSub_JumpOut(EventTrainerEyeWork *work) {
-    FldAct_SetAcmd(work->data.actor, 0x65);
+    FieldActor_SetActionCommand(work->data.actor, 0x65);
     work->seq = TRAINER_EYE_SEQUENCE_WAIT_JUMP_OUT;
     return FALSE;
 }
 
 static BOOL EventTrainerEyeSub_WaitJumpOut(EventTrainerEyeWork *work) {
-    if (FldAct_CheckAcmdEnd(work->data.actor) == TRUE) {
+    if (FieldActor_CheckActionCommandEnd(work->data.actor) == TRUE) {
         work->seq = TRAINER_EYE_SEQUENCE_WAIT_30F;
     }
     return FALSE;
@@ -426,15 +433,16 @@ static BOOL EventTrainerEyeSub_DecideWalkOrStop(EventTrainerEyeWork *work) {
 }
 
 static BOOL EventTrainerEyeSub_WalkOneStepToPlayer(EventTrainerEyeWork *work) {
-    if (IsAllActorAcmdFinished(work->data.actor) == TRUE) {
-        FldAct_SetAcmd(work->data.actor, GetActionCommandForDirection(work->data.dir, ACTION_COMMAND_WALK_8F));
+    if (IsAllActorActionCommandFinished(work->data.actor) == TRUE) {
+        FieldActor_SetActionCommand(work->data.actor,
+                                    GetActionCommandForDirection(work->data.dir, ACTION_COMMAND_WALK_8F));
         work->seq = TRAINER_EYE_SEQUENCE_DECREMENT_CLASH_DISTANCE;
     }
     return FALSE;
 }
 
 static BOOL EventTrainerEyeSub_DecrementClashDistance(EventTrainerEyeWork *work) {
-    if (!FldAct_CheckAcmdEnd(work->data.actor)) {
+    if (!FieldActor_CheckActionCommandEnd(work->data.actor)) {
         return FALSE;
     }
     work->data.range--;
@@ -453,13 +461,14 @@ static BOOL EventTrainerEyeSub_Wait8F(EventTrainerEyeWork *work) {
 
 static BOOL EventTrainerEyeSub_TurnPlayer(EventTrainerEyeWork *work) {
     FieldActor *player = FieldPlayer_GetActor(work->player);
-    s16 playerX = GetGPosX(player);
-    s16 playerZ = GetGPosZ(player);
-    u16 dir = GetDirFromPosToPos(playerX, playerZ, GetGPosX(work->data.actor), GetGPosZ(work->data.actor));
+    s16 playerX = GetGPositionX(player);
+    s16 playerZ = GetGPositionZ(player);
+    u16 dir = GetDirectionFromPositionToPosition(playerX, playerZ, GetGPositionX(work->data.actor),
+                                                 GetGPositionZ(work->data.actor));
 
-    if (dir != GetActorFaceDir(player) && (!work->isPair || work->data.kind == TRAINER_CLASH_TWO_TRAINERS)) {
-        if (IsAllActorAcmdFinished(player) == TRUE) {
-            FldAct_SetAcmd(player, GetActionCommandForDirection(dir, ACMD_FACE));
+    if (dir != GetActorFaceDirection(player) && (!work->isPair || work->data.kind == TRAINER_CLASH_TWO_TRAINERS)) {
+        if (IsAllActorActionCommandFinished(player) == TRUE) {
+            FieldActor_SetActionCommand(player, GetActionCommandForDirection(dir, ACTION_COMMAND_FACE));
             work->seq = TRAINER_EYE_SEQUENCE_WAIT_TURN_PLAYER;
         }
     } else {
@@ -471,17 +480,17 @@ static BOOL EventTrainerEyeSub_TurnPlayer(EventTrainerEyeWork *work) {
 static BOOL EventTrainerEyeSub_WaitTurnPlayer(EventTrainerEyeWork *work) {
     FieldActor *player = FieldPlayer_GetActor(work->player);
 
-    if (!FldAct_CheckAcmdEnd(player)) {
+    if (!FieldActor_CheckActionCommandEnd(player)) {
         return FALSE;
     }
-    FldAct_EndAcmd(player);
+    FieldActor_EndActionCommand(player);
     work->seq = TRAINER_EYE_SEQUENCE_SET_IDLE_MOVE_CODE;
     return TRUE;
 }
 
 static BOOL EventTrainerEyeSub_SetIdleMoveCode(EventTrainerEyeWork *work) {
-    FldAct_EndAcmd(work->data.actor);
-    ChangeActorMoveCodeSeq(work->data.actor, MOVE_CODE_NONE);
+    FieldActor_EndActionCommand(work->data.actor);
+    ChangeActorMoveCodeSequence(work->data.actor, MOVE_CODE_NONE);
     work->seq = TRAINER_EYE_SEQUENCE_FINISH;
     return TRUE;
 }
@@ -525,14 +534,14 @@ static u16 EventTrainerEye_GetSightType(FieldActor *actor) {
 
 // Whether anything stands between the Trainer and the tile range tiles away in dir
 static BOOL EventTrainerEye_CheckPathObstacle(FieldActor *actor, u16 dir, int range, EncountSystem *encounter) {
-    GridPos pos;
+    GridPosition pos;
     int i;
     s16 dx;
     s16 dz;
 
     if (range != 0) {
         i = 0;
-        FldAct_GetGPos(actor, &pos);
+        FieldActor_GetGPosition(actor, &pos);
         dx = GetDirectionVectorCompX(dir);
         dz = GetDirectionVectorCompZ(dir);
         pos.x += dx;

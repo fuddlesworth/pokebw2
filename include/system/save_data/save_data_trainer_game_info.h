@@ -28,7 +28,7 @@ struct TrainerGameInfoSave {
     u8 keyNotice;
     // The keyboard that each mode of the name entry last used
     u8 keyboardTypes[TRAINER_GAME_INFO_KEYBOARD_COUNT];
-    u32 palParkHighScore : 28;
+    u32 paletteParkHighScore : 28;
     u32 paletteParkResult : 4;
     // How many players thanked the player and how many passed by, up to TRAINER_GAME_INFO_COUNT_MAX
     u32 thankedCount;

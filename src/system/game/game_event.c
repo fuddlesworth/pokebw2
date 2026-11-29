@@ -147,7 +147,7 @@ static GameEventReturnCode EventProcessCall_Callback(GameEvent *event, u32 *stat
         (*state)++;
         break;
     case EVENT_PROCESS_CALL_SEQUENCE_WAIT_PROC:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             return GAMEEVENT_DONE;
         }
         break;

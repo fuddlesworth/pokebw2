@@ -65,14 +65,14 @@ static LocalTvtMother *LocalXtransceiverMother_Create(GameData *gameData, HeapID
     mother->heapId = heapId;
     mother->gameData = gameData;
     mother->placeMessageData =
-        GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_XTRANSCEIVER_CALL_MOTHER, heapId);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_XTRANSCEIVER_CALL_MOTHER, heapId);
     return mother;
 }
 
 static void LocalXtransceiverMother_Free(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtMother *mother = work;
 
-    GFL_MsgDataFree(mother->placeMessageData);
+    GFL_MessageDataFree(mother->placeMessageData);
     GFL_HeapFree(mother);
 }
 

@@ -36,7 +36,7 @@ ISSRoadSys *InteractiveSoundRoadSystem_Create(PlayerState *player, HeapID heapId
     sys->enabled = FALSE;
     sys->volume = 0;
     sys->player = player;
-    sys->lastPos = *PlayerState_GetWPos(player);
+    sys->lastPos = *PlayerState_GetWPosition(player);
     return sys;
 }
 
@@ -83,7 +83,7 @@ static void InteractiveSoundRoadSystem_UpdateCore(ISSRoadSys *sys) {
 
 // Whether the player moved since the last update
 static BOOL InteractiveSoundRoadSystem_SyncPlayerPositionIsChange(ISSRoadSys *sys) {
-    VecFx32 *pos = PlayerState_GetWPos(sys->player);
+    VecFx32 *pos = PlayerState_GetWPosition(sys->player);
     BOOL changed;
 
     if (pos->x == sys->lastPos.x && pos->y == sys->lastPos.y && pos->z == sys->lastPos.z) {
@@ -118,5 +118,5 @@ static void InteractiveSoundRoadSystem_LowerVolume(ISSRoadSys *sys) {
 }
 
 static void InteractiveSoundRoadSystem_CommitVolume(ISSRoadSys *sys) {
-    GFL_SndBGMSetVolume(INTERACTIVE_SOUND_ROAD_TRACK_MASK, sys->volume);
+    GFL_SoundBGMSetVolume(INTERACTIVE_SOUND_ROAD_TRACK_MASK, sys->volume);
 }

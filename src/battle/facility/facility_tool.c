@@ -153,13 +153,13 @@ BtlSetup *SetupTrialHouseBattle(GameSystem *gsys, PokeParty *party, u32 mode, BS
     setup->playerInfo[client] = info;
     RestrictPlayerParty(party, setup->party[client], count, 50, 4);
     BattleSetup_SetTrialHouseParty(setup, trainers, CLIENT_ENEMY, type, count, 4);
-    if (setup->fieldSituation.multiMode != BTL_MULTI_MODE_NONE) {
+    if (setup->fieldSituation.multiMode != BATTLE_MULTI_MODE_NONE) {
         BattleSetup_SetTrialHouseParty(setup, &trainers[1], CLIENT_ENEMY_2, type, count, 4);
     }
-    if (setup->fieldSituation.multiMode == BTL_MULTI_MODE_TRAINER_2V2) {
+    if (setup->fieldSituation.multiMode == BATTLE_MULTI_MODE_TRAINER_2V2) {
         BattleSetup_SetTrialHouseParty(setup, partner, CLIENT_PARTNER, type, count, 4);
     }
-    BtlSetup_PostProcessTrialHouse(setup);
+    BattleSetup_PostProcessTrialHouse(setup);
     return setup;
 }
 
@@ -206,46 +206,46 @@ BtlSetup *SetupInfinityDungeonBattle(GameSystem *gsys, PokeParty *party, int par
 }
 
 // A battle with the player's rental Pokémon
-BtlSetup *BtlSetup_SetTrainerRental(GameSystem *gsys, PokeParty *party, int mode) {
+BtlSetup *BattleSetup_SetTrainerRental(GameSystem *gsys, PokeParty *party, int mode) {
     GameData *gameData = GSYS_GetGameData(gsys);
     BtlFieldStatus status;
     BtlSetup *setup;
     SetupClient client;
 
-    SaveBtlFieldStatus(&status, gameData, GSYS_GetField(gsys));
-    setup = BtlSetup_Create(4);
+    SaveBattleFieldStatus(&status, gameData, GSYS_GetField(gsys));
+    setup = BattleSetup_Create(4);
     switch (mode) {
-    case WBT_STYLE_SINGLE:
-        BtlSetup_SetTrainer1v1Single(setup, gameData, &status, 0, 4);
+    case WORLD_TOURNAMENT_STYLE_SINGLE:
+        BattleSetup_SetTrainer1v1Single(setup, gameData, &status, 0, 4);
         break;
-    case WBT_STYLE_DOUBLE:
-        BtlSetup_SetTrainer1v1Double(setup, gameData, &status, 0, 4);
+    case WORLD_TOURNAMENT_STYLE_DOUBLE:
+        BattleSetup_SetTrainer1v1Double(setup, gameData, &status, 0, 4);
         break;
-    case WBT_STYLE_TRIPLE:
-        BtlSetup_SetTrainer3v3(setup, gameData, &status, 0, 4);
+    case WORLD_TOURNAMENT_STYLE_TRIPLE:
+        BattleSetup_SetTrainer3v3(setup, gameData, &status, 0, 4);
         break;
-    case WBT_STYLE_ROTATION:
-        BtlSetup_SetTrainerRotation(setup, gameData, &status, 0, 4);
+    case WORLD_TOURNAMENT_STYLE_ROTATION:
+        BattleSetup_SetTrainerRotation(setup, gameData, &status, 0, 4);
         break;
     }
     client = CLIENT_PLAYER;
     setup->playerInfo[client] = GetGameDataPlayerInfo(gameData);
-    PokeParty_Copy(party, setup->party[client]);
+    PokemonParty_Copy(party, setup->party[client]);
     if (setup->battleType == 1) {
         setup->battleType = 2;
     }
     return setup;
 }
 
-void BtlInst_MakeParty(PokeParty *party, const BSubwayPokemon *pkms, u16 level, int count, HeapID heapId) {
+void BattleInst_MakeParty(PokeParty *party, const BSubwayPokemon *pkms, u16 level, int count, HeapID heapId) {
     int i;
     PartyPkm *pkm;
 
-    PokeParty_InitCore(party, 6);
-    pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokeParty_GetPkmRawSize(), FALSE, "fld_btl_inst_tool.c", 796);
+    PokemonParty_InitCore(party, 6);
+    pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokemonParty_GetPkmRawSize(), FALSE, "fld_btl_inst_tool.c", 796);
     for (i = 0; i < count; i++) {
         genSubwayBattleInstitutePokemon(&pkms[i], pkm, level);
-        PokeParty_AddPkm(party, pkm);
+        PokemonParty_AddPkm(party, pkm);
     }
     GFL_HeapFree(pkm);
 }
@@ -257,34 +257,34 @@ static BtlSetup *BattleSetup_SetTrainerTrialHouse(GameSystem *gsys, u16 mode, Bt
     NetHandle *handle;
     int netId;
 
-    SaveBtlFieldStatus(status, gameData, GSYS_GetField(gsys));
-    setup = BtlSetup_Create(heapId);
+    SaveBattleFieldStatus(status, gameData, GSYS_GetField(gsys));
+    setup = BattleSetup_Create(heapId);
     switch (mode) {
-    case BSUBWAY_MODE_SINGLE:
-    case BSUBWAY_MODE_WIFI:
-    case BSUBWAY_MODE_SUPER_SINGLE:
-        BtlSetup_SetTrainer1v1Single(setup, gameData, status, 0, heapId);
+    case BATTLE_SUBWAY_MODE_SINGLE:
+    case BATTLE_SUBWAY_MODE_WIFI:
+    case BATTLE_SUBWAY_MODE_SUPER_SINGLE:
+        BattleSetup_SetTrainer1v1Single(setup, gameData, status, 0, heapId);
         break;
-    case BSUBWAY_MODE_DOUBLE:
-    case BSUBWAY_MODE_SUPER_DOUBLE:
-        BtlSetup_SetTrainer1v1Double(setup, gameData, status, 0, heapId);
+    case BATTLE_SUBWAY_MODE_DOUBLE:
+    case BATTLE_SUBWAY_MODE_SUPER_DOUBLE:
+        BattleSetup_SetTrainer1v1Double(setup, gameData, status, 0, heapId);
         break;
-    case BSUBWAY_MODE_MULTI:
-    case BSUBWAY_MODE_SUPER_MULTI:
-        BtlSetup_SetTrainer2v2(setup, gameData, status, 0, 0, 0, heapId);
+    case BATTLE_SUBWAY_MODE_MULTI:
+    case BATTLE_SUBWAY_MODE_SUPER_MULTI:
+        BattleSetup_SetTrainer2v2(setup, gameData, status, 0, 0, 0, heapId);
         break;
-    case BSUBWAY_MODE_COMM_MULTI:
-    case BSUBWAY_MODE_SUPER_COMM_MULTI:
+    case BATTLE_SUBWAY_MODE_COMM_MULTI:
+    case BATTLE_SUBWAY_MODE_SUPER_COMM_MULTI:
         handle = NetHandle_GetOwn();
         netId = 0;
         if (NetSystem_GetNetId()) {
             netId = 2;
         }
-        BtlSetup_SetNetMultiVsAI(setup, gameData, handle, 1, netId, 0, 0, heapId);
+        BattleSetup_SetNetMultiVsAI(setup, gameData, handle, 1, netId, 0, 0, heapId);
         break;
     }
     if (record == TRUE) {
-        BtlSetup_AllocRecBuffer(setup, heapId);
+        BattleSetup_AllocRecordBuffer(setup, heapId);
     }
     return setup;
 }
@@ -294,16 +294,16 @@ static void RestrictPlayerParty(PokeParty *src, PokeParty *dest, int count, u16 
     PartyPkm *srcPkm;
     int i;
 
-    PokeParty_InitCore(dest, 6);
-    pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokeParty_GetPkmRawSize(), FALSE, "fld_btl_inst_tool.c", 921);
-    PokeParty_ClearPkm(pkm);
+    PokemonParty_InitCore(dest, 6);
+    pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokemonParty_GetPkmRawSize(), FALSE, "fld_btl_inst_tool.c", 921);
+    PokemonParty_ClearPkm(pkm);
     for (i = 0; i < count; i++) {
-        srcPkm = PokeParty_GetPkm(src, i);
+        srcPkm = PokemonParty_GetPkm(src, i);
         copyPartyPkm(srcPkm, pkm);
-        if (level != 0 && level != PokeParty_GetParam(srcPkm, PKM_PARAM_LEVEL, NULL)) {
+        if (level != 0 && level != PokemonParty_GetParam(srcPkm, PKM_PARAM_LEVEL, NULL)) {
             setLevel(pkm, level);
         }
-        PokeParty_AddPkm(dest, pkm);
+        PokemonParty_AddPkm(dest, pkm);
     }
     GFL_HeapFree(pkm);
 }
@@ -313,18 +313,18 @@ static void BattleInst_SetSetupTrainer(u32 mode, u32 trainerId, const BSubwayTra
     dest->trainerId = trainerId;
     dest->trainerClass = trainer->trainerId;
     dest->aiFlags = aiFlags;
-    GFL_StrBufLoadString(dest->name, trainer->name);
+    GFL_StringBufLoadString(dest->name, trainer->name);
     if (clearWords == TRUE) {
-        PMSData_Clear(&dest->winWords);
-        PMSData_Clear(&dest->loseWords);
+        EasyChatData_Clear(&dest->windowWords);
+        EasyChatData_Clear(&dest->loseWords);
     }
     if (copyWords == TRUE) {
         // The trainer keeps its phrases as four words each, which BattleInst_TrainerHasWords checks one by one
-        if (mode == BSUBWAY_MODE_WIFI) {
-            dest->winWords = *(const PMSData *)trainer->winWords;
+        if (mode == BATTLE_SUBWAY_MODE_WIFI) {
+            dest->windowWords = *(const PMSData *)trainer->windowWords;
             dest->loseWords = *(const PMSData *)trainer->loseWords;
         } else if (BattleInst_TrainerHasWords(trainer)) {
-            dest->winWords = *(const PMSData *)trainer->winWords;
+            dest->windowWords = *(const PMSData *)trainer->windowWords;
             dest->loseWords = *(const PMSData *)trainer->loseWords;
         }
     }
@@ -334,17 +334,17 @@ static void LoadTrialHouseParty(BSubwayTrainer *trainer, PokeParty *party, u16 l
     int i;
     PartyPkm *pkm;
 
-    PokeParty_InitCore(party, 6);
-    pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokeParty_GetPkmRawSize(), FALSE, "fld_btl_inst_tool.c", 1020);
+    PokemonParty_InitCore(party, 6);
+    pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokemonParty_GetPkmRawSize(), FALSE, "fld_btl_inst_tool.c", 1020);
     for (i = 0; i < count; i++) {
         genSubwayBattleInstitutePokemon(&trainer->pokemon[i], pkm, level);
-        PokeParty_AddPkm(party, pkm);
+        PokemonParty_AddPkm(party, pkm);
     }
     GFL_HeapFree(pkm);
 }
 
-u32 BtlInst_MakeRomPokemon(BSubwayPokemon *pkm, u32 arcId, u16 file, u32 id, u32 pid, u8 iv, u8 index, BOOL rentalItem,
-                           HeapID heapId) {
+u32 BattleInst_MakeRomPokemon(BSubwayPokemon *pkm, u32 arcId, u16 file, u32 id, u32 pid, u8 iv, u8 index,
+                              BOOL rentalItem, HeapID heapId) {
     BSubwayPokemonData data;
     u32 personality;
     int i;
@@ -383,8 +383,8 @@ u32 BtlInst_MakeRomPokemon(BSubwayPokemon *pkm, u32 arcId, u16 file, u32 id, u32
     pkm->ivs.stat.attack = iv;
     pkm->ivs.stat.defense = iv;
     pkm->ivs.stat.speed = iv;
-    pkm->ivs.stat.spAttack = iv;
-    pkm->ivs.stat.spDefense = iv;
+    pkm->ivs.stat.specialAttack = iv;
+    pkm->ivs.stat.specialDefense = iv;
     count = 0;
     for (i = 0; i < 6; i++) {
         if (data.evFlags & (1 << i)) {
@@ -413,9 +413,9 @@ u32 BtlInst_MakeRomPokemon(BSubwayPokemon *pkm, u32 arcId, u16 file, u32 id, u32
         pkm->ability = PML_PersonalGetParamSingle(pkm->species, 0, PERSONAL_ABILITY_1);
     }
     pkm->happiness = happiness;
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPECIES_NAMES, heapId);
-    GFL_MsgDataLoadRawStr(msgData, pkm->species, pkm->nickname, NELEMS(pkm->nickname));
-    GFL_MsgDataFree(msgData);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPECIES_NAMES, heapId);
+    GFL_MessageDataLoadRawString(msgData, pkm->species, pkm->nickname, NELEMS(pkm->nickname));
+    GFL_MessageDataFree(msgData);
     return personality;
 }
 
@@ -427,46 +427,46 @@ static void genSubwayBattleInstitutePokemon(const BSubwayPokemon *src, PartyPkm 
     u8 pp;
     u16 terminator;
 
-    PokeParty_ClearPkm(pkm);
-    PokeParty_CreatePkm(pkm, src->species, level, PKM_ID_RANDOM, src->ivs.all & 0x3fffffff, src->personality);
-    PokeParty_SetParam(pkm, PKM_PARAM_FORM, (u8)src->form);
-    PokeParty_SetParam(pkm, PKM_PARAM_ITEM, src->item);
+    PokemonParty_ClearPkm(pkm);
+    PokemonParty_CreatePkm(pkm, src->species, level, PKM_ID_RANDOM, src->ivs.all & 0x3fffffff, src->personality);
+    PokemonParty_SetParam(pkm, PKM_PARAM_FORM, (u8)src->form);
+    PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, src->item);
     for (i = 0; i < 4; i++) {
-        PokeParty_SetParam(pkm, PKM_PARAM_MOVE1 + i, src->moves[i]);
-        PokeParty_SetParam(pkm, PKM_PARAM_MOVE1_PP_UP + i, (u8)((src->ppUps >> (i * 2)) & 3));
-        pp = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1_MAX_PP + i, NULL);
-        PokeParty_SetParam(pkm, PKM_PARAM_MOVE1_PP + i, pp);
+        PokemonParty_SetParam(pkm, PKM_PARAM_MOVE1 + i, src->moves[i]);
+        PokemonParty_SetParam(pkm, PKM_PARAM_MOVE1_PP_UP + i, (u8)((src->ppUps >> (i * 2)) & 3));
+        pp = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1_MAX_PP + i, NULL);
+        PokemonParty_SetParam(pkm, PKM_PARAM_MOVE1_PP + i, pp);
     }
-    PokeParty_SetParam(pkm, PKM_PARAM_ID, src->id);
-    PokeParty_SetParam(pkm, PKM_PARAM_EV_HP, src->evs[0]);
-    PokeParty_SetParam(pkm, PKM_PARAM_EV_HP + 1, src->evs[1]);
-    PokeParty_SetParam(pkm, PKM_PARAM_EV_HP + 2, src->evs[2]);
-    PokeParty_SetParam(pkm, PKM_PARAM_EV_HP + 3, src->evs[3]);
-    PokeParty_SetParam(pkm, PKM_PARAM_EV_HP + 4, src->evs[4]);
-    PokeParty_SetParam(pkm, PKM_PARAM_EV_HP + 5, src->evs[5]);
-    PokeParty_SetParam(pkm, PKM_PARAM_ABILITY, src->ability);
-    PokeParty_SetParam(pkm, PKM_PARAM_HAPPINESS, src->happiness);
-    PokeParty_SetNature(pkm, src->nature);
-    stringBuffer = GFL_StrBufCreate(NELEMS(nickname), HEAPID_GAMEEVENT);
-    terminator = GFL_StrBufGetTerminator();
+    PokemonParty_SetParam(pkm, PKM_PARAM_ID, src->id);
+    PokemonParty_SetParam(pkm, PKM_PARAM_EV_HP, src->evs[0]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_EV_HP + 1, src->evs[1]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_EV_HP + 2, src->evs[2]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_EV_HP + 3, src->evs[3]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_EV_HP + 4, src->evs[4]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_EV_HP + 5, src->evs[5]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_ABILITY, src->ability);
+    PokemonParty_SetParam(pkm, PKM_PARAM_HAPPINESS, src->happiness);
+    PokemonParty_SetNature(pkm, src->nature);
+    stringBuffer = GFL_StringBufCreate(NELEMS(nickname), HEAPID_GAMEEVENT);
+    terminator = GFL_StringBufGetTerminator();
     name = src->nickname;
     for (i = 0; i < 11; i++) {
         nickname[i] = name[i];
     }
     nickname[i - 1] = terminator;
-    GFL_StrBufLoadString(stringBuffer, nickname);
-    PokeParty_SetParam(pkm, PKM_PARAM_NICKNAME, (u32)stringBuffer);
-    GFL_StrBufFree(stringBuffer);
-    PokeParty_SetParam(pkm, PKM_PARAM_REGION, src->region);
-    PokeParty_SetParam(pkm, PKM_PARAM_LEVEL, PokeParty_GetLevel(pkm));
+    GFL_StringBufLoadString(stringBuffer, nickname);
+    PokemonParty_SetParam(pkm, PKM_PARAM_NICKNAME, (u32)stringBuffer);
+    GFL_StringBufFree(stringBuffer);
+    PokemonParty_SetParam(pkm, PKM_PARAM_REGION, src->region);
+    PokemonParty_SetParam(pkm, PKM_PARAM_LEVEL, PokemonParty_GetLevel(pkm));
 }
 
 static void BattleInst_ReadPokemonData(u32 arcId, BSubwayPokemonData *data, u32 file) {
-    GFL_ArcSysRead(data, arcId, file);
+    GFL_ArcSystemRead(data, arcId, file);
 }
 
-void *BtlInst_LoadTrainerData(u32 arcId, u16 file, HeapID heapId) {
-    return GFL_ArcSysReadHeapNewLZ(arcId, (u16)(file + 1), FALSE, heapId);
+void *BattleInst_LoadTrainerData(u32 arcId, u16 file, HeapID heapId) {
+    return GFL_ArcSystemReadHeapNewLZ(arcId, (u16)(file + 1), FALSE, heapId);
 }
 
 static u16 BattleInst_Random16(MATHRandContext32 *rand) {
@@ -501,42 +501,42 @@ static u8 BattleInst_GetTrainerIV(u32 trainerId) {
     return 31;
 }
 
-BOOL BtlInst_MakeRomTrainerAndTeam(BSubwayTrainer *trainer, u16 trainerId, u32 count, const u16 *species,
-                                   const u16 *items, BSubwayTeamConfig *config, HeapID heapId) {
-    void *trainerData = BtlInst_MakeRomTrainer(trainer, 0xd4, trainerId, 0xf, heapId);
-    BOOL result = BtlInst_MakeRomTeam(trainerData, trainerId, trainer->pokemon, count, 0xd3, species, items, config,
-                                      NULL, BattleInst_GetTrainerIV(trainerId), heapId);
+BOOL BattleInst_MakeRomTrainerAndTeam(BSubwayTrainer *trainer, u16 trainerId, u32 count, const u16 *species,
+                                      const u16 *items, BSubwayTeamConfig *config, HeapID heapId) {
+    void *trainerData = BattleInst_MakeRomTrainer(trainer, 0xd4, trainerId, 0xf, heapId);
+    BOOL result = BattleInst_MakeRomTeam(trainerData, trainerId, trainer->pokemon, count, 0xd3, species, items, config,
+                                         NULL, BattleInst_GetTrainerIV(trainerId), heapId);
 
     GFL_HeapFree(trainerData);
     return result;
 }
 
-void *BtlInst_MakeRomTrainer(BSubwayTrainer *trainer, u32 arcId, u16 trainerId, u16 msgFile, HeapID heapId) {
-    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, msgFile, heapId);
+void *BattleInst_MakeRomTrainer(BSubwayTrainer *trainer, u32 arcId, u16 trainerId, u16 msgFile, HeapID heapId) {
+    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, msgFile, heapId);
     u16 *trainerData;
     StrBuf *name;
 
     MI_CpuFill8(trainer, 0, sizeof(BSubwayTrainer));
-    trainerData = BtlInst_LoadTrainerData(arcId, trainerId, heapId);
+    trainerData = BattleInst_LoadTrainerData(arcId, trainerId, heapId);
     trainer->fileNo = trainerId + 1;
     trainer->message.type = 0xffff;
     trainer->message.id = trainerId * 3;
     trainer->trainerId = trainerData[0];
-    name = GFL_MsgDataLoadStrbufNew(msgData, trainerId);
-    // BUG: the size is in bytes, but GFL_StrBufStoreString counts characters
+    name = GFL_MessageDataLoadStringBufferNew(msgData, trainerId);
+    // BUG: the size is in bytes, but GFL_StringBufStoreString counts characters
 #ifdef BUGFIX
-    GFL_StrBufStoreString(name, trainer->name, NELEMS(trainer->name));
+    GFL_StringBufStoreString(name, trainer->name, NELEMS(trainer->name));
 #else
-    GFL_StrBufStoreString(name, trainer->name, sizeof(trainer->name));
+    GFL_StringBufStoreString(name, trainer->name, sizeof(trainer->name));
 #endif
-    GFL_StrBufFree(name);
-    GFL_MsgDataFree(msgData);
+    GFL_StringBufFree(name);
+    GFL_MessageDataFree(msgData);
     return trainerData;
 }
 
-BOOL BtlInst_MakeRomTeam(const u16 *trainerData, u16 trainerId, BSubwayPokemon *pkms, u8 count, u32 arcId,
-                         const u16 *species, const u16 *items, BSubwayTeamConfig *config, MATHRandContext32 *rand,
-                         u8 iv, HeapID heapId) {
+BOOL BattleInst_MakeRomTeam(const u16 *trainerData, u16 trainerId, BSubwayPokemon *pkms, u8 count, u32 arcId,
+                            const u16 *species, const u16 *items, BSubwayTeamConfig *config, MATHRandContext32 *rand,
+                            u8 iv, HeapID heapId) {
     u32 files[4];
     u32 pids[4];
     BSubwayPokemonData other;
@@ -608,7 +608,7 @@ BOOL BtlInst_MakeRomTeam(const u16 *trainerData, u16 trainerId, BSubwayPokemon *
         failed = TRUE;
     }
     for (i = 0; i < n; i++) {
-        pids[i] = BtlInst_MakeRomPokemon(&pkms[i], arcId, files[i], seed, 0, iv, i, failed, heapId);
+        pids[i] = BattleInst_MakeRomPokemon(&pkms[i], arcId, files[i], seed, 0, iv, i, failed, heapId);
     }
     if (config == NULL) {
         return failed;
@@ -626,7 +626,7 @@ static BOOL BattleInst_TrainerHasWords(const BSubwayTrainer *trainer) {
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (trainer->winWords[i] != 0) {
+        if (trainer->windowWords[i] != 0) {
             return TRUE;
         }
         if (trainer->loseWords[i] != 0) {
@@ -636,23 +636,23 @@ static BOOL BattleInst_TrainerHasWords(const BSubwayTrainer *trainer) {
     return FALSE;
 }
 
-u16 BtlInst_GetRomTrainerObjCode(u32 arcId, u16 file, HeapID heapId) {
-    u16 *trainerData = BtlInst_LoadTrainerData(arcId, file, heapId);
-    u16 value = BtlInst_GetTrainerClassObjCode(trainerData[0]);
+u16 BattleInst_GetRomTrainerObjCode(u32 arcId, u16 file, HeapID heapId) {
+    u16 *trainerData = BattleInst_LoadTrainerData(arcId, file, heapId);
+    u16 value = BattleInst_GetTrainerClassObjCode(trainerData[0]);
 
     GFL_HeapFree(trainerData);
     return value;
 }
 
-u16 BtlInst_GetRomTrainerClass(u32 arcId, u16 file, HeapID heapId) {
-    u16 *trainerData = BtlInst_LoadTrainerData(arcId, file, heapId);
+u16 BattleInst_GetRomTrainerClass(u32 arcId, u16 file, HeapID heapId) {
+    u16 *trainerData = BattleInst_LoadTrainerData(arcId, file, heapId);
     u16 trainerClass = trainerData[0];
 
     GFL_HeapFree(trainerData);
     return trainerClass;
 }
 
-u16 BtlInst_GetTrainerClassObjCode(u32 trainerClass) {
+u16 BattleInst_GetTrainerClassObjCode(u32 trainerClass) {
     u32 i;
 
     for (i = 0; i < NELEMS(sTrainerClassObjCodes); i++) {

@@ -28,7 +28,7 @@ static BOOL Box2Proc_Init(GameProc *proc, u32 *state, void *param, void *work) {
     syswk->tray = BoxSaveAccessor_GetLastOpenedBox(((Box2Param *)param)->boxes);
     syswk->trayMax = BoxSaveAccessor_GetAvailableBoxCount(syswk->param->boxes);
     syswk->getTray = BOX2_GET_NONE;
-    syswk->nextSeq = BOX2_SEQUENCE_START;
+    syswk->nextSequence = BOX2_SEQUENCE_START;
 
     // Once every box that is open holds a Pokémon, more boxes open
     if (syswk->trayMax != BOX2_TRAY_MAX) {
@@ -55,7 +55,7 @@ static BOOL Box2Proc_Init(GameProc *proc, u32 *state, void *param, void *work) {
 static BOOL Box2Proc_Main(GameProc *proc, u32 *state, void *param, void *work) {
     Box2SysWork *syswk = work;
 
-    syswk->procManagerResult = GFL_ProcMgrUpdate(syswk->procManager);
+    syswk->procManagerResult = GFL_ProcManagerUpdate(syswk->procManager);
     if (Box2Sequence_Main(syswk, state) == FALSE) {
         return TRUE;
     }

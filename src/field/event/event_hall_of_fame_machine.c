@@ -101,7 +101,7 @@ void EventHallOfFameMachine_Init(EventHallOfFameMachineData *work, GameSystem *g
     if (work->ballCount > 6) {
         work->ballCount = 6;
     }
-    FieldPlayer_GetWPos(Field_GetPlayer(work->field), &playerPosition);
+    FieldPlayer_GetWPosition(Field_GetPlayer(work->field), &playerPosition);
     bounds.minZ = playerPosition.z - (5 << 16);
     bounds.maxZ = playerPosition.z + (5 << 16);
     bounds.minX = playerPosition.x - (5 << 16);
@@ -134,7 +134,7 @@ void EventHallOfFameMachine_SpawnMonsBall(EventHallOfFameMachineData *work) {
         VEC_Add(&work->basePosition, &sBallPositions[index], &transform.translation);
         work->ballHandles[index] = FieldPropSystem_CreateHandleNew(work->propSystem, 0x62, &transform);
         work->spawnedCount++;
-        GFL_SndSEPlay(0x568);
+        GFL_SoundSEPlay(0x568);
     }
 }
 

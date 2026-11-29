@@ -21,9 +21,9 @@ typedef struct {
     u8 moveCode;
     s8 areaW;
     s8 areaH;
-    s8 defaultDir;
+    s8 defaultDirection;
     s8 faceDir;
-    s8 motionDir;
+    s8 motionDirection;
     u16 zoneId;
     u16 modelId;
     u16 evType;

@@ -38,24 +38,24 @@ static void MailBox_CloseIconArc(MailBoxView *view);
 static void MailBox_LoadActorResources(MailBoxView *view);
 static void MailBox_LoadButtonResources(MailBoxView *view);
 
-static const ClActSysSetup sClActSetup = { 0, 0, 0, 512, 4, 64, 4, 64, 0, 6, 4, 4, 32, 16, 16 };
+static const CellActorSystemSetup sCellActorSetup = { 0, 0, 0, 512, 4, 64, 4, 64, 0, 6, 4, 4, 32, 16, 16 };
 
 static const MailBoxActorTemplate sActorTemplates[MAILBOX_ACTOR_COUNT] = {
-    { 8, 168, 0, 4, 0, 0, CLACT_SURFACE_MAIN, 4, 2, 2, 0, 0, 0, 3, 0 },
-    { 32, 168, 0, 5, 0, 0, CLACT_SURFACE_MAIN, 4, 2, 2, 0, 0, 0, 3, 0 },
-    { 64, 16, 0, 5, 0, 1, CLACT_SURFACE_MAIN, 3, 1, 1, 0, 0, 0, 1, 0 },
-    { 224, 168, 0, 1, 0, 0, CLACT_SURFACE_MAIN, 4, 2, 2, 0, 0, 0, 3, 0 },
-    { 128, 160, 0, 0, 0, 0, CLACT_SURFACE_SUB, 0, 0, 0, 0, 0, 0, 1, 0 },
-    { 88, 160, 0, 0, 0, 0, CLACT_SURFACE_SUB, 1, 0, 0, 0, 0, 0, 1, 0 },
-    { 48, 160, 0, 0, 0, 0, CLACT_SURFACE_SUB, 2, 0, 0, 0, 0, 0, 1, 0 },
-    { 188, 168, 0, 0, 0, 0, CLACT_SURFACE_MAIN, 4, 2, 2, 0, 0, 0, 3, 0 },
+    { 8, 168, 0, 4, 0, 0, CELL_ACTOR_SURFACE_MAIN, 4, 2, 2, 0, 0, 0, 3, 0 },
+    { 32, 168, 0, 5, 0, 0, CELL_ACTOR_SURFACE_MAIN, 4, 2, 2, 0, 0, 0, 3, 0 },
+    { 64, 16, 0, 5, 0, 1, CELL_ACTOR_SURFACE_MAIN, 3, 1, 1, 0, 0, 0, 1, 0 },
+    { 224, 168, 0, 1, 0, 0, CELL_ACTOR_SURFACE_MAIN, 4, 2, 2, 0, 0, 0, 3, 0 },
+    { 128, 160, 0, 0, 0, 0, CELL_ACTOR_SURFACE_SUB, 0, 0, 0, 0, 0, 0, 1, 0 },
+    { 88, 160, 0, 0, 0, 0, CELL_ACTOR_SURFACE_SUB, 1, 0, 0, 0, 0, 0, 1, 0 },
+    { 48, 160, 0, 0, 0, 0, CELL_ACTOR_SURFACE_SUB, 2, 0, 0, 0, 0, 0, 1, 0 },
+    { 188, 168, 0, 0, 0, 0, CELL_ACTOR_SURFACE_MAIN, 4, 2, 2, 0, 0, 0, 3, 0 },
 };
 
 void MailBox_CreateOBJs(MailBoxWork *work) {
     u32 i;
 
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     for (i = 0; i < 8; i++) {
         work->view->chars[i] = 0;
         work->view->palettes[i] = 0;
@@ -67,7 +67,7 @@ void MailBox_CreateOBJs(MailBoxWork *work) {
     MailBox_LoadActorResources(work->view);
     for (i = 0; i < MAILBOX_ACTOR_COUNT; i++) {
         work->view->actors[i] = MailBox_CreateActor(work->view, &sActorTemplates[i]);
-        ClActor_SetAutoAnim(work->view->actors[i], TRUE);
+        CellActor_SetAutoAnim(work->view->actors[i], TRUE);
     }
     if (work->view->mailCount <= MAILBOX_PAGE_SIZE) {
         MailBox_SetActorVisible(work->view, MAILBOX_ACTOR_PREVIOUS_PAGE, FALSE);
@@ -90,47 +90,47 @@ void MailBox_FreeOBJs(MailBoxWork *work) {
 
 void MailBox_UpdateCellActorUnit(MailBoxView *view) {
     if (view->clActUnit != NULL) {
-        ClActSys_Draw();
+        CellActorSystem_Draw();
     }
 }
 
 static void MailBox_InitCellActor(MailBoxView *view) {
-    ClActSys_Create(&sClActSetup, &MailBox_VRAMConfig, HEAPID_MAILBOX_VIEW);
-    view->clActUnit = ClActUnit_Create(MAILBOX_ACTOR_COUNT, 0, HEAPID_MAILBOX_VIEW);
-    ClActUnit_UseSystemRenderer(view->clActUnit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&sCellActorSetup, &MailBox_VRAMConfig, HEAPID_MAILBOX_VIEW);
+    view->clActUnit = CellActorUnit_Create(MAILBOX_ACTOR_COUNT, 0, HEAPID_MAILBOX_VIEW);
+    CellActorUnit_UseSystemRenderer(view->clActUnit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void MailBox_FreeCellActor(MailBoxView *view) {
     // BUG: the palette and the cell animations are freed with each other's function. Both are resource 0, so it
     // works
 #ifdef BUGFIX
-    ClActSys_FreeCellAnims(view->cellAnims[0]);
-    ClActSys_FreePltt(view->palettes[0]);
+    CellActorSystem_FreeCellAnims(view->cellAnims[0]);
+    CellActorSystem_FreePltt(view->palettes[0]);
 #else
-    ClActSys_FreeCellAnims(view->palettes[0]);
-    ClActSys_FreePltt(view->cellAnims[0]);
+    CellActorSystem_FreeCellAnims(view->palettes[0]);
+    CellActorSystem_FreePltt(view->cellAnims[0]);
 #endif
-    ClActUnit_Delete(view->clActUnit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(view->clActUnit);
+    CellActorSystem_Delete();
 }
 
 static CellActor *MailBox_CreateActor(MailBoxView *view, const MailBoxActorTemplate *template) {
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     setup.x = template->x;
     setup.y = template->y;
     setup.sequence = template->sequence;
     setup.priority = 0;
     setup.bgPriority = template->bgPriority;
-    return ClActor_Create(view->clActUnit, view->chars[template->charIndex], view->palettes[template->paletteIndex],
-                          view->cellAnims[template->cellAnimIndex], &setup, template->surface, HEAPID_MAILBOX_VIEW);
+    return CellActor_Create(view->clActUnit, view->chars[template->charIndex], view->palettes[template->paletteIndex],
+                            view->cellAnims[template->cellAnimIndex], &setup, template->surface, HEAPID_MAILBOX_VIEW);
 }
 
 static void MailBox_FreeActor(MailBoxView *view, u32 index) {
     if (view->actors[index] != NULL) {
-        ClActor_Delete(view->actors[index]);
+        CellActor_Delete(view->actors[index]);
         view->actors[index] = NULL;
     }
 }
@@ -144,36 +144,36 @@ static void MailBox_FreeActors(MailBoxView *view) {
 }
 
 void MailBox_SetActorAnim(MailBoxView *view, u32 index, u32 sequence) {
-    ClActor_SetSequence(view->actors[index], sequence);
+    CellActor_SetSequence(view->actors[index], sequence);
 }
 
 void MailBox_SetActorVisible(MailBoxView *view, u32 index, BOOL visible) {
-    ClActor_SetVisible(view->actors[index], visible);
+    CellActor_SetVisible(view->actors[index], visible);
 }
 
 void MailBox_SetActorPosition(MailBoxView *view, u32 index, int x, int y) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
     pos.x = x;
     pos.y = y;
     if (y < 256) {
-        ClActor_SetSurfacePos(view->actors[index], &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(view->actors[index], &pos, CELL_ACTOR_SURFACE_MAIN);
     } else {
-        ClActor_SetSurfacePos(view->actors[index], &pos, CLACT_SURFACE_SUB);
+        CellActor_SetSurfacePosition(view->actors[index], &pos, CELL_ACTOR_SURFACE_SUB);
     }
-    ClActor_SetAnimTime(view->actors[index], 0);
+    CellActor_SetAnimTime(view->actors[index], 0);
 }
 
 void MailBox_SetActorBlend(MailBoxView *view, u32 index, BOOL blend) {
     if (blend == TRUE) {
-        ClActor_SetObjMode(view->actors[index], GX_OAM_MODE_XLU);
+        CellActor_SetObjMode(view->actors[index], GX_OAM_MODE_XLU);
     } else {
-        ClActor_SetObjMode(view->actors[index], GX_OAM_MODE_NORMAL);
+        CellActor_SetObjMode(view->actors[index], GX_OAM_MODE_NORMAL);
     }
 }
 
 static void MailBox_OpenIconArc(MailBoxView *view) {
-    view->iconArc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, HEAPID_MAILBOX_VIEW);
+    view->iconArc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, HEAPID_MAILBOX_VIEW);
 }
 
 static void MailBox_CloseIconArc(MailBoxView *view) {
@@ -181,30 +181,32 @@ static void MailBox_CloseIconArc(MailBoxView *view) {
 }
 
 static void MailBox_LoadActorResources(MailBoxView *view) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), HEAPID_MAILBOX_VIEW);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), HEAPID_MAILBOX_VIEW);
     u32 i;
 
     for (i = 0; i <= 2; i++) {
-        view->chars[i] = ClActSys_LoadChars(arc, AppMenuCommon_GetItemIconCharFile(), FALSE, TRUE, HEAPID_MAILBOX_VIEW);
+        view->chars[i] =
+            CellActorSystem_LoadChars(arc, AppMenuCommon_GetItemIconCharFile(), FALSE, TRUE, HEAPID_MAILBOX_VIEW);
     }
-    view->palettes[0] = ClActSys_LoadPltt(arc, PokeIcon_GetPaletteFile(), 1, 0, HEAPID_MAILBOX_VIEW);
-    view->cellAnims[0] = ClActSys_LoadCellAnims(arc, AppMenuCommon_GetItemIconCellFile(0),
-                                                AppMenuCommon_GetItemIconAnimFile(0), HEAPID_MAILBOX_VIEW);
+    view->palettes[0] = CellActorSystem_LoadPltt(arc, PokemonIcon_GetPaletteFile(), 1, 0, HEAPID_MAILBOX_VIEW);
+    view->cellAnims[0] = CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetItemIconCellFile(0),
+                                                       AppMenuCommon_GetItemIconAnimFile(0), HEAPID_MAILBOX_VIEW);
     GFL_ArcToolFree(arc);
 }
 
 static void MailBox_LoadButtonResources(MailBoxView *view) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_MAILBOX, HEAPID_MAILBOX_VIEW);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_MAILBOX, HEAPID_MAILBOX_VIEW);
 
-    view->chars[3] = ClActSys_LoadChars(arc, 44, TRUE, 0, HEAPID_MAILBOX_VIEW);
-    view->palettes[1] = ClActSys_LoadPltt(arc, 47, 0, 0, HEAPID_MAILBOX_VIEW);
-    view->cellAnims[1] = ClActSys_LoadCellAnims(arc, 45, 46, HEAPID_MAILBOX_VIEW);
+    view->chars[3] = CellActorSystem_LoadChars(arc, 44, TRUE, 0, HEAPID_MAILBOX_VIEW);
+    view->palettes[1] = CellActorSystem_LoadPltt(arc, 47, 0, 0, HEAPID_MAILBOX_VIEW);
+    view->cellAnims[1] = CellActorSystem_LoadCellAnims(arc, 45, 46, HEAPID_MAILBOX_VIEW);
     GFL_ArcToolFree(arc);
-    arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), HEAPID_MAILBOX_VIEW);
-    view->chars[4] = ClActSys_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, 0, HEAPID_MAILBOX_VIEW);
-    view->palettes[2] = ClActSys_LoadPltt(arc, AppMenuCommon_GetTouchBarPaletteFile(), 0, 0x80, HEAPID_MAILBOX_VIEW);
-    view->cellAnims[2] = ClActSys_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(0),
-                                                AppMenuCommon_GetTouchBarAnimFile(0), HEAPID_MAILBOX_VIEW);
+    arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), HEAPID_MAILBOX_VIEW);
+    view->chars[4] = CellActorSystem_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, 0, HEAPID_MAILBOX_VIEW);
+    view->palettes[2] =
+        CellActorSystem_LoadPltt(arc, AppMenuCommon_GetTouchBarPaletteFile(), 0, 0x80, HEAPID_MAILBOX_VIEW);
+    view->cellAnims[2] = CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(0),
+                                                       AppMenuCommon_GetTouchBarAnimFile(0), HEAPID_MAILBOX_VIEW);
     GFL_ArcToolFree(arc);
 }
 

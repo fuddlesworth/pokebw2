@@ -111,7 +111,7 @@ void insideProbabilityLoop(SurveyProbabilityState *state, u32 selection) {
     }
 }
 
-BOOL Scrcmd_Survey_SurveyGetRank(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Survey_SurveyGetRank(VM *vm, FieldScriptEnv *env) {
     TrainerGameInfoSave *info;
     u16 *out;
 
@@ -122,7 +122,7 @@ BOOL Scrcmd_Survey_SurveyGetRank(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Survey_SurveyRaiseRank(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Survey_SurveyRaiseRank(VM *vm, FieldScriptEnv *env) {
     TrainerGameInfoSave *info;
     int count;
 
@@ -133,11 +133,11 @@ BOOL Scrcmd_Survey_SurveyRaiseRank(VM *vm, FieldScriptEnv *env) {
         return FALSE;
     }
     TrainerGameInfo_SetSurveyRank(info, count + 1);
-    GameBeaconSys_SetSurveyRank((u8)(count + 1));
+    GameBeaconSystem_SetSurveyRank((u8)(count + 1));
     return FALSE;
 }
 
-BOOL Scrcmd_Survey_SurveyGetCurrentQuestionID(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Survey_SurveyGetCurrentQuestionID(VM *vm, FieldScriptEnv *env) {
     TrainerGameInfoSave *info;
     u16 *out;
 
@@ -148,7 +148,7 @@ BOOL Scrcmd_Survey_SurveyGetCurrentQuestionID(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Survey_SurveyGetCurrentAnswerIDs(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Survey_SurveyGetCurrentAnswerIDs(VM *vm, FieldScriptEnv *env) {
     TrainerGameInfoSave *info;
     u16 *first;
     u16 *second;
@@ -165,7 +165,7 @@ BOOL Scrcmd_Survey_SurveyGetCurrentAnswerIDs(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Survey_SurveyGetTime(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Survey_SurveyGetTime(VM *vm, FieldScriptEnv *env) {
     SaveControl *save;
     u16 *out;
 
@@ -176,7 +176,7 @@ BOOL Scrcmd_Survey_SurveyGetTime(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Survey_SurveyStart(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Survey_SurveyStart(VM *vm, FieldScriptEnv *env) {
     SaveControl *save;
     TrainerGameInfoSave *info;
     u16 values[3];
@@ -201,7 +201,7 @@ BOOL Scrcmd_Survey_SurveyStart(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Survey_SurveyClear(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Survey_SurveyClear(VM *vm, FieldScriptEnv *env) {
     SaveControl *save;
     TrainerGameInfoSave *info;
     int i;
@@ -214,11 +214,11 @@ BOOL Scrcmd_Survey_SurveyClear(VM *vm, FieldScriptEnv *env) {
     for (i = 0; i < 3; i++) {
         TrainerGameInfo_SetSurveyAnswer(info, i, 0xff);
     }
-    GameBeaconSys_ClearNotice(0);
+    GameBeaconSystem_ClearNotice(0);
     return FALSE;
 }
 
-BOOL Scrcmd_Survey_SurveyGetPopularOptionMsgID(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Survey_SurveyGetPopularOptionMessageID(VM *vm, FieldScriptEnv *env) {
     int i;
     u16 question;
     u16 *out;
@@ -234,21 +234,21 @@ BOOL Scrcmd_Survey_SurveyGetPopularOptionMsgID(VM *vm, FieldScriptEnv *env) {
     survey = SurveySave_Get(save);
     question = ScriptReadAny(vm, env);
     out = ScriptReadVar(vm, env);
-    count = GetSurveyAnswerMsgIDCount(question);
+    count = GetSurveyAnswerMessageIDCount(question);
     best = -1;
     for (i = 0; i < count; i++) {
         total = SurveySave_GetTotalAnswerCount(survey, question, i + 1);
         total += SurveySave_GetTodayAnswerCount(survey, question, i + 1);
         if (best < total) {
             best = total;
-            msgId = GetSurveyAnswerMsgID(question, i);
+            msgId = GetSurveyAnswerMessageID(question, i);
         }
     }
     *out = msgId;
     return FALSE;
 }
 
-BOOL Scrcmd_Survey_SurveyWriteOwnAnswer(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Survey_SurveyWriteOwnAnswer(VM *vm, FieldScriptEnv *env) {
     u8 *answers;
     u32 question;
     u32 answer;
@@ -258,11 +258,11 @@ BOOL Scrcmd_Survey_SurveyWriteOwnAnswer(VM *vm, FieldScriptEnv *env) {
     question = ScriptReadAny(vm, env);
     answer = ScriptReadAny(vm, env);
     SurveySave_WriteAnswer(answers, question, answer);
-    GameBeaconSys_SetSurveyAnswers(answers);
+    GameBeaconSystem_SetSurveyAnswers(answers);
     return FALSE;
 }
 
-BOOL Scrcmd_Survey_SurveyShowRankMessage(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Survey_SurveyShowRankMessage(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work;
     GameEvent *event;
 
@@ -272,7 +272,7 @@ BOOL Scrcmd_Survey_SurveyShowRankMessage(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Survey_SurveyGetQuestionState(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Survey_SurveyGetQuestionState(VM *vm, FieldScriptEnv *env) {
     SaveControl *save;
     TrainerCardSave *card;
     u8 index;
@@ -290,7 +290,7 @@ BOOL Scrcmd_Survey_SurveyGetQuestionState(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Survey_SurveyGetCurrentRemaining(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Survey_SurveyGetCurrentRemaining(VM *vm, FieldScriptEnv *env) {
     SaveControl *save;
     TrainerCardSave *card;
     u16 *out;
@@ -369,7 +369,7 @@ static GameEventReturnCode SurveyTextEvent_Run(GameEvent *event, u32 *state, voi
         (*state)++;
         break;
     case STEP_WAIT_PRINT:
-        if (MsgBGPrinter_IsMsgWinTransDone(work->window) == 1)
+        if (MessageBGPrinter_IsMessageWindowTransDone(work->window) == 1)
             (*state)++;
         break;
     case STEP_WAIT_KEY:
@@ -403,15 +403,15 @@ void SurveyTextWork_Init(SurveyTextWork *work, GameSystem *gsys) {
     work->gameSystem = gsys;
     work->gameData = GSYS_GetGameData(gsys);
     work->field = field;
-    work->messageBGSystem = Field_GetMsgBGSys(field);
+    work->messageBGSystem = Field_GetMessageBGSystem(field);
 }
 
 void getSurveyText(SurveyTextWork *work) {
-    work->message = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_CASTELIA_CITY_13, work->heapId);
+    work->message = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_CASTELIA_CITY_13, work->heapId);
 }
 
 void SurveyTextWork_FreeText(SurveyTextWork *work) {
-    GFL_MsgDataFree(work->message);
+    GFL_MessageDataFree(work->message);
     work->message = NULL;
 }
 
@@ -437,11 +437,12 @@ void SurveyTextWork_CreateWindow(SurveyTextWork *work) {
         height = 8;
         break;
     }
-    work->window = FieldMsgBG_CreateMoneyWin(work->messageBGSystem, work->message, position, position, width, height);
+    work->window =
+        FieldMessageBG_CreateMoneyWindow(work->messageBGSystem, work->message, position, position, width, height);
 }
 
 void SurveyTextWork_DeleteWindow(SurveyTextWork *work) {
-    MsgBGPrinter_DeleteMsgWin(work->window);
+    MessageBGPrinter_DeleteMessageWindow(work->window);
     work->window = NULL;
 }
 
@@ -464,8 +465,8 @@ void SurveyTextWork_PrintRankMessage(SurveyTextWork *work) {
     PlayerInfo *player;
     BmpWin *window;
 
-    source = GFL_StrBufCreate(256, work->heapId);
-    formatted = GFL_StrBufCreate(256, work->heapId);
+    source = GFL_StringBufCreate(256, work->heapId);
+    formatted = GFL_StringBufCreate(256, work->heapId);
     rank = SurveyTextWork_GetRank(work);
     passerbyCount = SurveyTextWork_GetPasserbyCount(work);
     thankedCount = SurveyTextWork_GetThankedCount(work);
@@ -474,19 +475,19 @@ void SurveyTextWork_PrintRankMessage(SurveyTextWork *work) {
     copyVarForText(work->wordSet, 0, player);
     WordSetNumber(work->wordSet, 1, passerbyCount, 5, 1, 1);
     WordSetNumber(work->wordSet, 2, thankedCount, 5, 1, 1);
-    GFL_MsgDataLoadStrbuf(work->message, msgId, source);
-    GFL_WordSetFormatStrbuf(work->wordSet, formatted, source);
+    GFL_MessageDataLoadStringBuffer(work->message, msgId, source);
+    GFL_WordSetFormatStringBuffer(work->wordSet, formatted, source);
     GFL_WordSetClearAll(work->wordSet);
-    MsgBGPrinter_MsgWinPrintStr(work->window, 8, 0, formatted);
-    window = MsgBGPrinter_GetMsgWinBmpWin(work->window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
-    GFL_StrBufFree(source);
-    GFL_StrBufFree(formatted);
+    MessageBGPrinter_MessageWindowPrintString(work->window, 8, 0, formatted);
+    window = MessageBGPrinter_GetMessageWindowBmpWindow(work->window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
+    GFL_StringBufFree(source);
+    GFL_StringBufFree(formatted);
 }
 
 void SurveyTextWork_ClearWindow(SurveyTextWork *work) {
-    MsgBGPrinter_ClearMsgWin(work->window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(MsgBGPrinter_GetMsgWinBmpWin(work->window)));
+    MessageBGPrinter_ClearMessageWindow(work->window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(MessageBGPrinter_GetMessageWindowBmpWindow(work->window)));
 }
 
 u32 SurveyTextWork_GetRank(SurveyTextWork *work) {

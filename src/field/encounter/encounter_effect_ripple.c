@@ -26,7 +26,7 @@ static GameEvent *EncounterEffectRipple_InitBlack(GameSystem *gsys);
 GameEvent *EncounterEffectRipple_CreateWhite(GameSystem *gsys, Field *field) {
     VecFx32 pos = { 0, 0, FX32_CONST(33) };
 
-    EncounterEffect_LoadCaptureSubOvl(Field_GetEncEff(field));
+    EncounterEffect_LoadCaptureSubOvl(Field_GetEncounterEffect(field));
     return EncounterEffectCapture_CreateFlashEvent(gsys, &pos, EncounterEffectRipple_InitWhite,
                                                    (void (*)(EncEffGrid *))EncounterEffectRipple_Draw);
 }
@@ -34,14 +34,14 @@ GameEvent *EncounterEffectRipple_CreateWhite(GameSystem *gsys, Field *field) {
 GameEvent *EncounterEffectRipple_CreateBlack(GameSystem *gsys, Field *field) {
     VecFx32 pos = { 0, 0, FX32_CONST(33) };
 
-    EncounterEffect_LoadCaptureSubOvl(Field_GetEncEff(field));
+    EncounterEffect_LoadCaptureSubOvl(Field_GetEncounterEffect(field));
     return EncounterEffectCapture_CreateEvent(gsys, &pos, EncounterEffectRipple_InitBlack,
                                               (void (*)(EncEffGrid *))EncounterEffectRipple_Draw);
 }
 
 static GameEvent *EncounterEffectRipple_InitWhite(GameSystem *gsys) {
-    EncounterEffectRipple *ripple =
-        EncounterEffect_AllocWorkArea(Field_GetEncEff(GSYS_GetField(gsys)), sizeof(EncounterEffectRipple), 0x50);
+    EncounterEffectRipple *ripple = EncounterEffect_AllocWorkArea(Field_GetEncounterEffect(GSYS_GetField(gsys)),
+                                                                  sizeof(EncounterEffectRipple), 0x50);
     GameEvent *event = GameEvent_Create(gsys, NULL, EncounterEffectRipple_EventCallback, 0);
     int i;
 
@@ -64,10 +64,10 @@ static GameEvent *EncounterEffectRipple_InitWhite(GameSystem *gsys) {
 static GameEventReturnCode EncounterEffectRipple_EventCallback(GameEvent *event, u32 *state, void *data) {
     enum {
         SEQUENCE_RIPPLE,
-        SEQ_WAIT_FADE,
+        SEQUENCE_WAIT_FADE,
     };
     EncounterEffectRipple *ripple =
-        EncounterEffect_GetWorkArea(Field_GetEncEff(GSYS_GetField(GameEvent_GetGameSystem(event))));
+        EncounterEffect_GetWorkArea(Field_GetEncounterEffect(GSYS_GetField(GameEvent_GetGameSystem(event))));
 
     switch (*state) {
     case SEQUENCE_RIPPLE:
@@ -82,7 +82,7 @@ static GameEventReturnCode EncounterEffectRipple_EventCallback(GameEvent *event,
             (*state)++;
         }
         break;
-    case SEQ_WAIT_FADE:
+    case SEQUENCE_WAIT_FADE:
         if (ripple->timer != 0) {
             ripple->timer--;
         } else if (!GFL_FadeIsRunning()) {
@@ -207,8 +207,8 @@ static BOOL EncounterEffectRipple_Update(EncounterEffectRipple *ripple) {
 }
 
 static GameEvent *EncounterEffectRipple_InitBlack(GameSystem *gsys) {
-    EncounterEffectRipple *ripple =
-        EncounterEffect_AllocWorkArea(Field_GetEncEff(GSYS_GetField(gsys)), sizeof(EncounterEffectRipple), 0x50);
+    EncounterEffectRipple *ripple = EncounterEffect_AllocWorkArea(Field_GetEncounterEffect(GSYS_GetField(gsys)),
+                                                                  sizeof(EncounterEffectRipple), 0x50);
     GameEvent *event = GameEvent_Create(gsys, NULL, EncounterEffectRipple_EventCallback, 0);
     int i;
 

@@ -49,10 +49,10 @@ enum {
 
 // The steps of LocalXtransceiverCallSelect_Main
 enum {
-    SEQ_SELECT,
+    SEQUENCE_SELECT,
     SEQUENCE_CALL,
-    SEQ_EXIT,
-    SEQ_END,
+    SEQUENCE_EXIT,
+    SEQUENCE_END,
 };
 
 // A person of the list
@@ -197,7 +197,7 @@ void LocalXtransceiverCallSelect_Free(LocalTvtCallSelect *select) {
 
 void LocalXtransceiverCallSelect_Main(LocalTvtCallSelect *select) {
     switch (select->seq) {
-    case SEQ_SELECT:
+    case SEQUENCE_SELECT:
         LocalXtransceiverCallList_Main(&select->list);
         if (!LocalXtransceiverCallList_IsScrolling(&select->list)) {
             if (select->setup.count != 0) {
@@ -209,22 +209,22 @@ void LocalXtransceiverCallSelect_Main(LocalTvtCallSelect *select) {
             select->seq = SEQUENCE_CALL;
         }
         if (LocalXtransceiverReturnBar_IsPressed(select->returnBar)) {
-            select->seq = SEQ_EXIT;
+            select->seq = SEQUENCE_EXIT;
         }
         break;
     case SEQUENCE_CALL:
         if (LocalXtransceiverCallList_IsButtonFlashFinished(&select->list)) {
             select->result = LOCAL_XTRANSCEIVER_SELECT_CALL;
-            select->seq = SEQ_END;
+            select->seq = SEQUENCE_END;
         }
         break;
-    case SEQ_EXIT:
+    case SEQUENCE_EXIT:
         if (LocalXtransceiverReturnBar_IsAnimEnd(select->returnBar)) {
             select->result = LOCAL_XTRANSCEIVER_SELECT_EXIT;
-            select->seq = SEQ_END;
+            select->seq = SEQUENCE_END;
         }
         break;
-    case SEQ_END:
+    case SEQUENCE_END:
         break;
     }
     LocalXtransceiverCallList_UpdateButton(&select->list);
@@ -239,24 +239,24 @@ int LocalXtransceiverCallSelect_GetSelected(LocalTvtCallSelect *select) {
 }
 
 static void LocalXtransceiverCallSelect_LoadResources(LocalTvtCallSelect *select, HeapID heapId) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_TVT, heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_TVT, heapId);
 
-    LoadSysMsgBox(4, 0x140, 9, 0, heapId);
-    select->palette = ClActSys_LoadPlttEx(arc, 3, 1, 0, heapId);
-    select->chars = ClActSys_LoadChars(arc, 25, FALSE, 1, heapId);
-    select->cellAnims = ClActSys_LoadCellAnims(arc, 19, 22, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 12, 4, 0, 0x2800, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 18, 4, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadScr(4);
+    LoadSystemMessageBox(4, 0x140, 9, 0, heapId);
+    select->palette = CellActorSystem_LoadPlttEx(arc, 3, 1, 0, heapId);
+    select->chars = CellActorSystem_LoadChars(arc, 25, FALSE, 1, heapId);
+    select->cellAnims = CellActorSystem_LoadCellAnims(arc, 19, 22, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 12, 4, 0, 0x2800, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 18, 4, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadScript(4);
     GFL_ArcToolFree(arc);
 }
 
 static void LocalXtransceiverCallSelect_FreeResources(LocalTvtCallSelect *select) {
-    GFL_BGSysClearScr(4);
-    GFL_BGSysLoadScr(4);
-    ClActSys_FreeCellAnims(select->cellAnims);
-    ClActSys_FreeChars(select->chars);
-    ClActSys_FreePltt(select->palette);
+    GFL_BGSystemClearScript(4);
+    GFL_BGSystemLoadScript(4);
+    CellActorSystem_FreeCellAnims(select->cellAnims);
+    CellActorSystem_FreeChars(select->chars);
+    CellActorSystem_FreePltt(select->palette);
 }
 
 static int LocalXtransceiverCallSelect_Touch(void *work) {
@@ -300,29 +300,29 @@ static void LocalXtransceiverCallList_Init(LocalTvtCallList *list, const LocalTv
     LocalXtransceiverCallScrollBar_Init(&list->scrollBar, select, heapId);
     LocalXtransceiverCallButton_Init(&list->button, select, heapId);
     wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    GFL_WordSetLoadStr(wordSet, 1, getPtrToRivalName(select->setup.rival));
+    GFL_WordSetLoadString(wordSet, 1, getPtrToRivalName(select->setup.rival));
     for (i = 0; i < list->count; i++) {
-        StrBuf *format = GFL_MsgDataLoadStrbufNew(select->setup.msgData, select->setup.names[i]);
-        StrBuf *name = GFL_StrBufCreate(64, heapId);
+        StrBuf *format = GFL_MessageDataLoadStringBufferNew(select->setup.msgData, select->setup.names[i]);
+        StrBuf *name = GFL_StringBufCreate(64, heapId);
         BOOL disabled;
 
-        GFL_WordSetFormatStrbuf(wordSet, name, format);
+        GFL_WordSetFormatStringBuffer(wordSet, name, format);
         disabled = select->setup.enabled[i] ? FALSE : TRUE;
         LocalXtransceiverCallItem_Init(&list->items[i], select, select->setup.unit, i, name, select->setup.message,
                                        disabled, heapId);
-        GFL_StrBufFree(format);
-        GFL_StrBufFree(name);
+        GFL_StringBufFree(format);
+        GFL_StringBufFree(name);
     }
     GFL_WordSetSystemFree(wordSet);
-    GFL_BGSysMoveBGReq(6, BG_MOVE_SET_Y, list->scroll);
+    GFL_BGSystemMoveBGRequest(6, BG_MOVE_SET_Y, list->scroll);
 }
 
 static void LocalXtransceiverCallList_Exit(LocalTvtCallList *list) {
     int i;
 
-    GFL_BGSysClearScr(6);
-    GFL_BGSysLoadScr(6);
-    GFL_BGSysMoveBGReq(6, BG_MOVE_SET_Y, 0);
+    GFL_BGSystemClearScript(6);
+    GFL_BGSystemLoadScript(6);
+    GFL_BGSystemMoveBGRequest(6, BG_MOVE_SET_Y, 0);
     for (i = 0; i < list->count; i++) {
         LocalXtransceiverCallItem_Exit(&list->items[i]);
     }
@@ -363,7 +363,7 @@ static void LocalXtransceiverCallList_Main(LocalTvtCallList *list) {
         LocalXtransceiverCallItem_Update(&list->items[i], list->scroll);
     }
     if (scrolled) {
-        GFL_BGSysMoveBGReq(6, BG_MOVE_SET_Y, list->scroll);
+        GFL_BGSystemMoveBGRequest(6, BG_MOVE_SET_Y, list->scroll);
     }
 }
 
@@ -387,9 +387,9 @@ static BOOL LocalXtransceiverCallList_Touch(LocalTvtCallList *list) {
                 }
             }
             if (!wasSelected) {
-                GFL_SndSEPlay(SEQ_SE_SYS_69);
+                GFL_SoundSEPlay(SEQ_SE_SYS_69);
             } else {
-                GFL_SndSEPlay(SEQ_SE_SYS_70);
+                GFL_SoundSEPlay(SEQ_SE_SYS_70);
             }
             LocalXtransceiverCallItem_StartDecideAnim(&list->items[list->cursor]);
             list->changed = TRUE;
@@ -427,12 +427,12 @@ static BOOL LocalXtransceiverCallList_Key(LocalTvtCallList *list) {
         if (list->cursor < 0) {
             list->cursor = count - 1;
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         moved = TRUE;
     } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_DOWN) {
         list->cursor++;
         list->cursor %= count;
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         moved = TRUE;
     } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
         if (list->cursor == list->count) {
@@ -451,9 +451,9 @@ static BOOL LocalXtransceiverCallList_Key(LocalTvtCallList *list) {
                 LocalXtransceiverCallItem_StartDecideAnim(&list->items[list->cursor]);
                 if (!wasSelected) {
                     list->cursorToButton = TRUE;
-                    GFL_SndSEPlay(SEQ_SE_SYS_69);
+                    GFL_SoundSEPlay(SEQ_SE_SYS_69);
                 } else {
-                    GFL_SndSEPlay(SEQ_SE_SYS_70);
+                    GFL_SoundSEPlay(SEQ_SE_SYS_70);
                 }
                 moved = TRUE;
                 decided = TRUE;
@@ -568,7 +568,7 @@ static BOOL LocalXtransceiverCallList_IsScrolling(LocalTvtCallList *list) {
 static void LocalXtransceiverCallItem_Init(LocalTvtCallItem *item, const LocalTvtCallSelect *select,
                                            CellActorUnit *unit, int index, StrBuf *name, LocalTvtMessage *message,
                                            BOOL disabled, HeapID heapId) {
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     MI_CpuFill8(item, 0, sizeof(LocalTvtCallItem));
     item->index = index;
@@ -578,54 +578,54 @@ static void LocalXtransceiverCallItem_Init(LocalTvtCallItem *item, const LocalTv
     setup.y = index * ITEM_HEIGHT + 16;
     setup.sequence = LIST_ANIM_PLATE;
     setup.priority = 32;
-    item->plate = ClActor_Create(unit, select->chars, select->palette, select->cellAnims, &setup, 1, heapId);
-    ClActor_SetVisible(item->plate, TRUE);
-    ClActor_SetAutoAnim(item->plate, TRUE);
+    item->plate = CellActor_Create(unit, select->chars, select->palette, select->cellAnims, &setup, 1, heapId);
+    CellActor_SetVisible(item->plate, TRUE);
+    CellActor_SetAutoAnim(item->plate, TRUE);
     setup.x = 18;
     setup.sequence = LIST_ANIM_ICON;
     setup.priority = 16;
-    item->icon = ClActor_Create(unit, select->chars, select->palette, select->cellAnims, &setup, 1, heapId);
-    ClActor_SetVisible(item->icon, TRUE);
-    item->window = BmpWin_CreateDynamic(6, 3, index * 4 + 1, 25, 2, 15, 1);
+    item->icon = CellActor_Create(unit, select->chars, select->palette, select->cellAnims, &setup, 1, heapId);
+    CellActor_SetVisible(item->icon, TRUE);
+    item->window = BmpWindow_CreateDynamic(6, 3, index * 4 + 1, 25, 2, 15, 1);
     LocalXtransceiverMessage_SetColor(message, 0x3c40);
     LocalXtransceiverMessage_SetPosition(message, 6, 0, LOCAL_XTRANSCEIVER_ALIGN_LEFT);
     LocalXtransceiverMessage_Print(message, item->window, name);
-    BmpWin_Transfer(item->window);
+    BmpWindow_Transfer(item->window);
     LocalXtransceiverCallItem_SetBright(item, TRUE);
 }
 
 static void LocalXtransceiverCallItem_Exit(LocalTvtCallItem *item) {
-    BmpWin_Free(item->window);
-    ClActor_Delete(item->icon);
-    ClActor_Delete(item->plate);
+    BmpWindow_Free(item->window);
+    CellActor_Delete(item->icon);
+    CellActor_Delete(item->plate);
     MI_CpuFill8(item, 0, sizeof(LocalTvtCallItem));
 }
 
 // Moves the plate with the list
 static void LocalXtransceiverCallItem_Update(LocalTvtCallItem *item, u16 scroll) {
     static const u8 sLocalXtransceiverCallItemPlateSequences[] = { LIST_ANIM_PLATE, LIST_ANIM_PLATE_CURSOR };
-    ClActorPos pos;
+    CellActorPosition pos;
     s16 y;
 
-    if (!ClActor_IsAnimActive(item->plate)) {
-        ClActor_SetSequence(item->plate, sLocalXtransceiverCallItemPlateSequences[item->cursor]);
+    if (!CellActor_IsAnimActive(item->plate)) {
+        CellActor_SetSequence(item->plate, sLocalXtransceiverCallItemPlateSequences[item->cursor]);
     }
     y = item->index * ITEM_HEIGHT - scroll;
     if (y >= -ITEM_HEIGHT && y <= 160) {
         pos.x = 128;
         pos.y = y + 16;
-        ClActor_SetSurfacePos(item->plate, &pos, 1);
-        ClActor_SetVisible(item->plate, TRUE);
+        CellActor_SetSurfacePosition(item->plate, &pos, 1);
+        CellActor_SetVisible(item->plate, TRUE);
         pos.x = 18;
-        ClActor_SetSurfacePos(item->icon, &pos, 1);
-        ClActor_SetVisible(item->icon, TRUE);
+        CellActor_SetSurfacePosition(item->icon, &pos, 1);
+        CellActor_SetVisible(item->icon, TRUE);
         // The position of something the plate has no more
         pos.x = 200;
     }
 }
 
 static void LocalXtransceiverCallItem_StartDecideAnim(LocalTvtCallItem *item) {
-    ClActor_SetSequence(item->plate, LIST_ANIM_PLATE_DECIDE);
+    CellActor_SetSequence(item->plate, LIST_ANIM_PLATE_DECIDE);
 }
 
 // Returns whether it changed, which a person who cannot be called never does
@@ -646,12 +646,12 @@ static void LocalXtransceiverCallItem_SetBright(LocalTvtCallItem *item, BOOL bri
     item->bright = bright;
     if (bright && !item->disabled) {
         if (item->selected) {
-            ClActor_SetSequence(item->icon, LIST_ANIM_ICON_SELECTED);
+            CellActor_SetSequence(item->icon, LIST_ANIM_ICON_SELECTED);
         } else {
-            ClActor_SetSequence(item->icon, LIST_ANIM_ICON);
+            CellActor_SetSequence(item->icon, LIST_ANIM_ICON);
         }
     } else {
-        ClActor_SetSequence(item->icon, LIST_ANIM_ICON_DARK);
+        CellActor_SetSequence(item->icon, LIST_ANIM_ICON_DARK);
     }
 }
 
@@ -663,14 +663,14 @@ static void LocalXtransceiverCallItem_SetCursor(LocalTvtCallItem *item, BOOL cur
     static const u8 sLocalXtransceiverCallItemCursorSequences[] = { LIST_ANIM_PLATE, LIST_ANIM_PLATE_CURSOR };
 
     item->cursor = cursor;
-    if (ClActor_GetSequence(item->plate) != LIST_ANIM_PLATE_DECIDE) {
-        ClActor_SetSequence(item->plate, sLocalXtransceiverCallItemCursorSequences[item->cursor]);
+    if (CellActor_GetSequence(item->plate) != LIST_ANIM_PLATE_DECIDE) {
+        CellActor_SetSequence(item->plate, sLocalXtransceiverCallItemCursorSequences[item->cursor]);
     }
 }
 
 static void LocalXtransceiverCallScrollBar_Init(LocalTvtCallScrollBar *bar, const LocalTvtCallSelect *select,
                                                 HeapID heapId) {
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     MI_CpuFill8(bar, 0, sizeof(LocalTvtCallScrollBar));
     if (select->setup.count > LIST_VISIBLE) {
@@ -682,16 +682,16 @@ static void LocalXtransceiverCallScrollBar_Init(LocalTvtCallScrollBar *bar, cons
     setup.y = 24;
     setup.sequence = LIST_ANIM_SCROLL_BAR;
     bar->actor =
-        ClActor_Create(select->setup.unit, select->chars, select->palette, select->cellAnims, &setup, 1, heapId);
+        CellActor_Create(select->setup.unit, select->chars, select->palette, select->cellAnims, &setup, 1, heapId);
     if (bar->enabled) {
-        ClActor_SetVisible(bar->actor, TRUE);
+        CellActor_SetVisible(bar->actor, TRUE);
     } else {
-        ClActor_SetVisible(bar->actor, FALSE);
+        CellActor_SetVisible(bar->actor, FALSE);
     }
 }
 
 static void LocalXtransceiverCallScrollBar_Exit(LocalTvtCallScrollBar *bar) {
-    ClActor_Delete(bar->actor);
+    CellActor_Delete(bar->actor);
     MI_CpuFill8(bar, 0, sizeof(LocalTvtCallScrollBar));
 }
 
@@ -700,12 +700,12 @@ static void LocalXtransceiverCallScrollBar_Main(LocalTvtCallScrollBar *bar) {
         return;
     }
     if (bar->moved) {
-        ClActorPos pos;
+        CellActorPosition pos;
 
         bar->moved = FALSE;
         pos.x = 248;
         pos.y = bar->pos + 24;
-        ClActor_SetSurfacePos(bar->actor, &pos, 1);
+        CellActor_SetSurfacePosition(bar->actor, &pos, 1);
     }
     if (bar->scrolling) {
         if (bar->pos > bar->target) {
@@ -744,8 +744,8 @@ static BOOL LocalXtransceiverCallScrollBar_Touch(LocalTvtCallScrollBar *bar) {
     held = GFL_HIDGetTouchHeldPoint(&heldX, &heldY);
     if (touched && x >= 236 && x <= 260 && y >= bar->pos + 12 && y <= bar->pos + 36) {
         bar->held = TRUE;
-        ClActor_SetSequence(bar->actor, LIST_ANIM_SCROLL_BAR_HELD);
-        GFL_SndSEPlay(SEQ_SE_SYS_45);
+        CellActor_SetSequence(bar->actor, LIST_ANIM_SCROLL_BAR_HELD);
+        GFL_SoundSEPlay(SEQ_SE_SYS_45);
         return TRUE;
     }
     if (held && bar->held) {
@@ -763,7 +763,7 @@ static BOOL LocalXtransceiverCallScrollBar_Touch(LocalTvtCallScrollBar *bar) {
         }
     } else {
         bar->held = FALSE;
-        ClActor_SetSequence(bar->actor, LIST_ANIM_SCROLL_BAR);
+        CellActor_SetSequence(bar->actor, LIST_ANIM_SCROLL_BAR);
     }
     return FALSE;
 }
@@ -793,41 +793,41 @@ static void LocalXtransceiverCallButton_Init(LocalTvtCallButton *button, const L
     MI_CpuFill8(button, 0, sizeof(LocalTvtCallButton));
     button->message = select->setup.message;
     button->heapId = heapId;
-    button->res = AppTaskMenuRes_Create(4, 7, LocalXtransceiverMessage_GetFont(button->message),
-                                        LocalXtransceiverMessage_GetPrintQueue(button->message), heapId);
-    button->window = BmpWin_CreateDynamic(4, 1, 21, 21, 2, 15, 1);
+    button->res = AppTaskMenuResource_Create(4, 7, LocalXtransceiverMessage_GetFont(button->message),
+                                             LocalXtransceiverMessage_GetPrintQueue(button->message), heapId);
+    button->window = BmpWindow_CreateDynamic(4, 1, 21, 21, 2, 15, 1);
     msgData = LocalXtransceiverMessage_GetTalkMessageData(button->message);
-    button->callString = GFL_MsgDataLoadStrbufNew(msgData, 1);
-    button->promptString = GFL_MsgDataLoadStrbufNew(msgData, 0);
+    button->callString = GFL_MessageDataLoadStringBufferNew(msgData, 1);
+    button->promptString = GFL_MessageDataLoadStringBufferNew(msgData, 0);
     LocalXtransceiverMessage_SetColor(button->message, 0x44f);
     LocalXtransceiverMessage_Print(button->message, button->window, button->promptString);
-    BmpWin_Transfer(button->window);
+    BmpWindow_Transfer(button->window);
     LocalXtransceiverMessage_DrawFrame(button->message, button->window);
-    GFL_BGSysLoadScr(4);
+    GFL_BGSystemLoadScript(4);
 }
 
 static void LocalXtransceiverCallButton_Exit(LocalTvtCallButton *button) {
     if (button->button != NULL) {
-        AppTaskMenuWin_Free(button->button);
+        AppTaskMenuWindow_Free(button->button);
         button->button = NULL;
     }
-    GFL_StrBufFree(button->promptString);
-    GFL_StrBufFree(button->callString);
-    BmpWin_Free(button->window);
-    GFL_BGSysClearScr(4);
-    GFL_BGSysLoadScr(4);
-    GFL_BGSysMoveBGReq(4, BG_MOVE_SET_Y, 0);
-    AppTaskMenuRes_Free(button->res);
+    GFL_StringBufFree(button->promptString);
+    GFL_StringBufFree(button->callString);
+    BmpWindow_Free(button->window);
+    GFL_BGSystemClearScript(4);
+    GFL_BGSystemLoadScript(4);
+    GFL_BGSystemMoveBGRequest(4, BG_MOVE_SET_Y, 0);
+    AppTaskMenuResource_Free(button->res);
     MI_CpuFill8(button, 0, sizeof(LocalTvtCallButton));
 }
 
 static void LocalXtransceiverCallButton_Main(LocalTvtCallButton *button) {
     if (button->button != NULL) {
-        if (!AppTaskMenuWin_IsFlashing(button->button) && AppTaskMenuWin_IsTouched(button->button) == TRUE) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
-            AppTaskMenuWin_SetFlashing(button->button, TRUE);
+        if (!AppTaskMenuWindow_IsFlashing(button->button) && AppTaskMenuWindow_IsTouched(button->button) == TRUE) {
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
+            AppTaskMenuWindow_SetFlashing(button->button, TRUE);
         }
-        AppTaskMenuWin_Update(button->button);
+        AppTaskMenuWindow_Update(button->button);
     }
 }
 
@@ -842,14 +842,14 @@ static void LocalXtransceiverCallButton_Update(LocalTvtCallButton *button, Local
 }
 
 static void LocalXtransceiverCallButton_Decide(LocalTvtCallButton *button) {
-    GFL_SndSEPlay(SEQ_SE_DECIDE1);
-    AppTaskMenuWin_SetFlashing(button->button, TRUE);
+    GFL_SoundSEPlay(SEQ_SE_DECIDE1);
+    AppTaskMenuWindow_SetFlashing(button->button, TRUE);
 }
 
 // Takes the window off the screen, which is copied at the next VBlank
 static inline void LocalXtransceiverCallButton_ClearWindow(BmpWin *window) {
-    BmpWin_ClearScreen(window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
+    BmpWindow_ClearScreen(window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
 }
 
 static void LocalXtransceiverCallButton_SetShown(LocalTvtCallButton *button, BOOL shown) {
@@ -863,25 +863,25 @@ static void LocalXtransceiverCallButton_SetShown(LocalTvtCallButton *button, BOO
             item.str = button->callString;
             item.color = 0x39e3;
             item.type = 0;
-            button->button = AppTaskMenuWin_Create(button->res, &item, 0, 21, 21, button->heapId);
+            button->button = AppTaskMenuWindow_Create(button->res, &item, 0, 21, 21, button->heapId);
         }
     } else {
         if (button->button != NULL) {
-            AppTaskMenuWin_Free(button->button);
+            AppTaskMenuWindow_Free(button->button);
             button->button = NULL;
         }
         LocalXtransceiverMessage_SetColor(button->message, 0x44f);
         LocalXtransceiverMessage_Print(button->message, button->window, button->promptString);
-        BmpWin_Transfer(button->window);
+        BmpWindow_Transfer(button->window);
         LocalXtransceiverMessage_DrawFrame(button->message, button->window);
     }
-    GFL_BGSysLoadScr(4);
+    GFL_BGSystemLoadScript(4);
 }
 
 static void LocalXtransceiverCallButton_SetActive(LocalTvtCallButton *button, BOOL active) {
     if (LocalXtransceiverCallButton_IsShown(button)) {
         button->active = active;
-        AppTaskMenuWin_SetActive(button->button, active);
+        AppTaskMenuWindow_SetActive(button->button, active);
     }
 }
 
@@ -894,14 +894,14 @@ static BOOL LocalXtransceiverCallButton_IsShown(LocalTvtCallButton *button) {
 
 static BOOL LocalXtransceiverCallButton_IsFlashing(LocalTvtCallButton *button) {
     if (button->button != NULL) {
-        return AppTaskMenuWin_IsFlashing(button->button);
+        return AppTaskMenuWindow_IsFlashing(button->button);
     }
     return FALSE;
 }
 
 static BOOL LocalXtransceiverCallButton_IsFlashFinished(LocalTvtCallButton *button) {
     if (button->button != NULL) {
-        return AppTaskMenuWin_IsFlashFinished(button->button);
+        return AppTaskMenuWindow_IsFlashFinished(button->button);
     }
     return FALSE;
 }

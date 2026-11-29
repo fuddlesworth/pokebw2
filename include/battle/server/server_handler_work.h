@@ -15,7 +15,7 @@ struct BtlActionState {
             u32 useItemNumber : 10;
             // The top of the work stack, and where PushState saved it
             u32 workPosition : 9;
-            u32 savedPos : 9;
+            u32 savedPosition : 9;
             u32 previousResult : 1;
             u32 result : 1;
             u32 used : 1;

@@ -20,29 +20,29 @@ typedef struct {
     u32 texturePalette;
     u32 objMappingMain;
     u32 objMappingSub;
-} BGSysVRAMConfig;
+} BGSystemVRAMConfig;
 
 // Clears VRAM other than the given banks, and the OAM and palettes of both engines
-void GFL_BGSysInitVRAM(u32 banks);
-void GFL_BGSysSetVRAMBanks(const BGSysVRAMConfig *config);
+void GFL_BGSystemInitVRAM(u32 banks);
+void GFL_BGSystemSetVRAMBanks(const BGSystemVRAMConfig *config);
 // Hide the BGs, the OBJs or both of the main engine, at the next change of the planes shown
 void GFL_BGSystemDisableBGsA(void);
 void GFL_BGSystemDisableOBJA(void);
-void GFL_BGSysDisableAllA(void);
+void GFL_BGSystemDisableAllA(void);
 // Shows or hides the planes of GX_PLANEMASK on the main engine, or sets which are shown
-void GFL_BGSysSetBGEnabledA(u32 planes, BOOL enabled);
-void GFL_BGSysSetEnabledBGsA(u32 enabled);
+void GFL_BGSystemSetBGEnabledA(u32 planes, BOOL enabled);
+void GFL_BGSystemSetEnabledBGsA(u32 enabled);
 // The same for the sub engine
-void GFL_BGSysDisableBGsB(void);
+void GFL_BGSystemDisableBGsB(void);
 void GFL_BGSystemDisableOBJB(void);
-void GFL_BGSysDisableAllB(void);
-void GFL_BGSysSetBGEnabledB(u32 planes, BOOL enabled);
-void GFL_BGSysSetEnabledBGsB(u32 enabled);
+void GFL_BGSystemDisableAllB(void);
+void GFL_BGSystemSetBGEnabledB(u32 planes, BOOL enabled);
+void GFL_BGSystemSetEnabledBGsB(u32 enabled);
 // Turns on the output of both engines
-void GFL_BGSysEnableEngines(void);
+void GFL_BGSystemEnableEngines(void);
 // Sets which engine drives the top screen, GX_DISP_SELECT_*
-void GFL_BGSysSetDisplayLayout(u32 layout);
-u32 GFL_BGSysGetEnabledBGsA(void);
-u32 GFL_BGSysGetEnabledBGsB(void);
+void GFL_BGSystemSetDisplayLayout(u32 layout);
+u32 GFL_BGSystemGetEnabledBGsA(void);
+u32 GFL_BGSystemGetEnabledBGsB(void);
 
 #endif // POKEBW2_GFL_GRAPHICS_GRAPHICS_GX_LAYERS_H

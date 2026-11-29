@@ -165,7 +165,7 @@ BOOL ScriptCommand_EntreeForest_WordSetLoadEntreeForestPkmName(VM *vm, FieldScri
 
     if ((actor = FieldScriptEnv_FindActor(env, actorId)) != NULL &&
         (pkm = CreateEntreeForestPkmFromActor(env, actor, FieldScriptEnv_GetHeapID(env), &pokemon)) != NULL) {
-        setPartyPokemonSpeciesNameToStrbuf(ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env)), index, pkm);
+        setPartyPokemonSpeciesNameToStringBuffer(ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env)), index, pkm);
         GFL_HeapFree(pkm);
     }
     return FALSE;
@@ -216,7 +216,7 @@ BOOL ScriptCommand_EntreeForest_MapChangeEntreeForest(VM *vm, FieldScriptEnv *en
 
     if (dir == DIR_DOWN && SymbolMap_IsEntranceArea(area)) {
         field = GSYS_GetField(gsys);
-        FieldPlayer_GetWPos(Field_GetPlayer(field), &playerPos);
+        FieldPlayer_GetWPosition(Field_GetPlayer(field), &playerPos);
         pos = sEntralinkArrivalPosition;
         pos.x += playerPos.x - FX32_CONST(248);
         event = EventMapChangeWarp_CreateGrid(gsys, field, ZONE_ENTRALINK, &pos, 1, 0);
@@ -263,11 +263,11 @@ static GameEvent *EventEntreeForestBattleCall_Create(GameSystem *gsys, Field *fi
     data->heapId = heapId;
     data->pkm = pkm;
     data->pokemon = pokemon;
-    data->crc = getCRC16(pkm, PokeParty_GetPkmRawSize());
+    data->crc = getCRC16(pkm, PokemonParty_GetPkmRawSize());
     if (SymbolSave_HasPokemon(GameData_GetSaveControl(gameData), &pokemon.raw, heapId, FALSE) == FALSE) {
         data->pokemon.species = 0x2ae;
     }
-    SaveBtlFieldStatus(&data->status, gameData, field);
+    SaveBattleFieldStatus(&data->status, gameData, field);
     return event;
 }
 
@@ -295,12 +295,12 @@ static GameEventReturnCode EventEntreeForestBattleCall_Callback(GameEvent *event
     case ENTREE_FOREST_BATTLE_STEP_ENCOUNTER_EFFECT:
         pkm1 = data->pkm;
         heapId1 = data->heapId;
-        check1.species = PokeParty_GetParam(pkm1, PKM_PARAM_SPECIES, NULL);
-        check1.form = PokeParty_GetParam(pkm1, PKM_PARAM_FORM, NULL);
+        check1.species = PokemonParty_GetParam(pkm1, PKM_PARAM_SPECIES, NULL);
+        check1.form = PokemonParty_GetParam(pkm1, PKM_PARAM_FORM, NULL);
         if (SymbolSave_HasPokemon(GameData_GetSaveControl(gameData), &check1.raw, heapId1, TRUE) == FALSE) {
             data->pokemon.form = 12;
         }
-        EncEff_StartEvent(Field_GetEncEff(data->field), event, 0);
+        EncounterEffect_StartEvent(Field_GetEncounterEffect(data->field), event, 0);
         (*state)++;
         break;
     case ENTREE_FOREST_BATTLE_STEP_WAIT_ENCOUNTER_EFFECT:
@@ -326,8 +326,8 @@ static GameEventReturnCode EventEntreeForestBattleCall_Callback(GameEvent *event
         caught = PdcWork_IsCaught(data->pdcWork);
         pkm5 = data->pkm;
         heapId5 = data->heapId;
-        check5.species = PokeParty_GetParam(pkm5, PKM_PARAM_SPECIES, NULL);
-        check5.form = PokeParty_GetParam(pkm5, PKM_PARAM_FORM, NULL);
+        check5.species = PokemonParty_GetParam(pkm5, PKM_PARAM_SPECIES, NULL);
+        check5.form = PokemonParty_GetParam(pkm5, PKM_PARAM_FORM, NULL);
         if (SymbolSave_HasPokemon(GameData_GetSaveControl(gameData), &check5.raw, heapId5, TRUE) == FALSE ||
             SymbolSave_HasPokemon(GameData_GetSaveControl(gameData), &data->pokemon.raw, data->heapId, FALSE) ==
                 FALSE) {
@@ -427,7 +427,7 @@ static GameEventReturnCode EventEntreeForestWarp_Callback(GameEvent *event, u32 
         break;
     case ENTREE_FOREST_WARP_STEP_FADE_OUT:
         if (data->playSound) {
-            GFL_SndSEPlay(SEQ_SE_KAIDAN);
+            GFL_SoundSEPlay(SEQ_SE_KAIDAN);
         }
         GameEvent_ChainNext(event,
                             CallFieldMapEntranceOutTransitionDefault(gsys, field, FIELD_TRANSITION_WIPE_FACING, 0));

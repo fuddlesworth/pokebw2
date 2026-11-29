@@ -50,8 +50,8 @@ typedef struct {
 typedef struct {
     GameSystem *gsys;
     Field *field;
-    PokeListParam *param;
-    PStatusParam *summaryParam;
+    PokemonListParam *param;
+    PokemonStatusParam *summaryParam;
 } EventPokemonListWork;
 
 static GameEventReturnCode EventFieldClose_Callback(GameEvent *event, u32 *state, void *data);
@@ -82,10 +82,10 @@ static GameEventReturnCode EventFieldClose_Callback(GameEvent *event, u32 *state
         (*state)++;
         break;
     case EVENT_FIELD_CLOSE_SEQUENCE_WAIT_CLOSED:
-        if (GSYS_GetProcMgrState(gsys)) {
+        if (GSYS_GetProcManagerState(gsys)) {
             break;
         }
-        if (FieldSnd_IsBusy(fieldSound) == TRUE) {
+        if (FieldSound_IsBusy(fieldSound) == TRUE) {
             break;
         }
         if (wk->unloadGlue) {
@@ -125,7 +125,7 @@ static GameEventReturnCode EventFieldCloseKeepSound_Callback(GameEvent *event, u
         (*state)++;
         break;
     case EVENT_FIELD_CLOSE_KEEP_SOUND_SEQUENCE_WAIT_CLOSED:
-        if (GSYS_GetProcMgrState(gsys)) {
+        if (GSYS_GetProcManagerState(gsys)) {
             break;
         }
         if (wk->unloadGlue) {
@@ -161,7 +161,7 @@ static GameEventReturnCode EventFieldOpen_Callback(GameEvent *event, u32 *state,
 
     switch (*state) {
     case EVENT_FIELD_OPEN_SEQUENCE_START_FIELD:
-        if (GSYS_GetProcMgrState(gsys)) {
+        if (GSYS_GetProcManagerState(gsys)) {
             break;
         }
         GSYS_StartFieldMapProc(gsys);
@@ -261,7 +261,7 @@ static GameEventReturnCode EventFieldSubprocessCall_Callback(GameEvent *event, u
         (*state)++;
         break;
     case EVENT_FIELD_SUBPROCESS_CALL_SEQUENCE_WAIT_PROC:
-        if (GSYS_GetProcMgrState(gsys)) {
+        if (GSYS_GetProcManagerState(gsys)) {
             break;
         }
         (*state)++;
@@ -419,11 +419,11 @@ static GameEventReturnCode EventPokemonList_Callback(GameEvent *event, u32 *stat
 
     switch (*state) {
     case EVENT_POKEMON_LIST_SEQUENCE_OPEN_LIST:
-        GSYS_QueueProc(gsys, OVERLAY_ID(165), &POKELIST_PROC_FUNCTIONS, wk->param);
+        GSYS_QueueProc(gsys, OVERLAY_ID(165), &PARTY_LIST_PROC_FUNCTIONS, wk->param);
         *state = EVENT_POKEMON_LIST_SEQUENCE_WAIT_LIST;
         break;
     case EVENT_POKEMON_LIST_SEQUENCE_WAIT_LIST:
-        if (GSYS_GetProcMgrState(gsys)) {
+        if (GSYS_GetProcManagerState(gsys)) {
             break;
         }
         *state = EVENT_POKEMON_LIST_SEQUENCE_CHECK_RESULT;
@@ -443,7 +443,7 @@ static GameEventReturnCode EventPokemonList_Callback(GameEvent *event, u32 *stat
         *state = EVENT_POKEMON_LIST_SEQUENCE_WAIT_SUMMARY;
         break;
     case EVENT_POKEMON_LIST_SEQUENCE_WAIT_SUMMARY:
-        if (GSYS_GetProcMgrState(gsys)) {
+        if (GSYS_GetProcManagerState(gsys)) {
             break;
         }
         wk->param->index = wk->summaryParam->partyIndex;
@@ -455,7 +455,8 @@ static GameEventReturnCode EventPokemonList_Callback(GameEvent *event, u32 *stat
     return GAMEEVENT_CONTINUE;
 }
 
-GameEvent *EventPokeList_Create(GameSystem *gsys, Field *field, PokeListParam *param, PStatusParam *summaryParam) {
+GameEvent *EventPokemonList_Create(GameSystem *gsys, Field *field, PokemonListParam *param,
+                                   PokemonStatusParam *summaryParam) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventPokemonList_Callback, sizeof(EventPokemonListWork));
     EventPokemonListWork *wk = GameEvent_GetData(event);
 

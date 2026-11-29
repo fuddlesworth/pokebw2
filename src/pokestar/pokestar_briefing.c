@@ -560,8 +560,8 @@ static const PokestarBriefingCreditsLine sPokestarBriefingCreditsLeft[] = {
 
 // clang-format on
 
-static const BGSysLCDConfig sPokestarBriefingLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
-                                                           GX_BG0_AS_3D };
+static const BGSystemLCDConfig sPokestarBriefingLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                              GX_BG0_AS_3D };
 
 // BGs 2 and 3: the second BG of the text, and the frame around the set
 static const BGSetup sPokestarBriefingText2BGSetup = { 0,
@@ -650,9 +650,9 @@ static const BGSetup sPokestarBriefingSeatsBGSetup = { 0,
                                                        0 };
 
 // What every member of the audience starts from
-static const ClActorSetup sPokestarBriefingAudienceSetup = { 0, 0, AUDIENCE_SIT, 2, 0 };
+static const CellActorSetup sPokestarBriefingAudienceSetup = { 0, 0, AUDIENCE_SIT, 2, 0 };
 
-static const BGSysVRAMConfig sPokestarBriefingVRAMConfig = {
+static const BGSystemVRAMConfig sPokestarBriefingVRAMConfig = {
     GX_VRAM_BG_128_D,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_NONE,  GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_01_AB, GX_VRAM_TEXPLTT_0123_E,  GX_OBJVRAMMODE_CHAR_1D_64K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -660,120 +660,120 @@ static const BGSysVRAMConfig sPokestarBriefingVRAMConfig = {
 
 // The sets: the model and the animation of each, the animation of its actor, and the actor
 static const G3DSceneResourceSetup sPokestarBriefingSet00Resources[] = {
-    { ARCID_BTLV, 141, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 146, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 141, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 146, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet01Resources[] = {
-    { ARCID_BTLV, 205, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 209, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 205, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 209, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet02Resources[] = {
-    { ARCID_BTLV, 313, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 316, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 313, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 316, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet03Resources[] = {
-    { ARCID_BTLV, 273, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 278, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 273, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 278, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet04Resources[] = {
-    { ARCID_BTLV, 189, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 193, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 189, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 193, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet05Resources[] = {
-    { ARCID_BTLV, 293, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 298, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 293, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 298, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet06Resources[] = {
-    { ARCID_BTLV, 314, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 317, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 314, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 317, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet07Resources[] = {
-    { ARCID_BTLV, 161, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 166, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 161, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 166, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet08Resources[] = {
-    { ARCID_BTLV, 189, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 193, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 189, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 193, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet09Resources[] = {
-    { ARCID_BTLV, 122, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 127, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 122, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 127, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet10Resources[] = {
-    { ARCID_BTLV, 207, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 211, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 207, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 211, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet11Resources[] = {
-    { ARCID_BTLV, 181, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 183, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 181, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 183, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet12Resources[] = {
-    { ARCID_BTLV, 191, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 195, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 191, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 195, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet13Resources[] = {
-    { ARCID_BTLV, 163, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 168, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 163, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 168, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet14Resources[] = {
-    { ARCID_BTLV, 142, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 147, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 142, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 147, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet15Resources[] = {
-    { ARCID_BTLV, 141, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 146, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 141, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 146, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet16Resources[] = {
-    { ARCID_BTLV, 253, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 258, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 253, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 258, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet17Resources[] = {
-    { ARCID_BTLV, 237, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 241, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 237, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 241, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet18Resources[] = {
-    { ARCID_BTLV, 239, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 243, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 239, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 243, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet19Resources[] = {
-    { ARCID_BTLV, 294, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 299, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 294, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 299, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet20Resources[] = {
-    { ARCID_BTLV, 295, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 300, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 295, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 300, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet21Resources[] = {
-    { ARCID_BTLV, 223, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 227, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 223, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 227, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet22Resources[] = {
-    { ARCID_BTLV, 257, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 262, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 257, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 262, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet23Resources[] = {
-    { ARCID_BTLV, 276, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 281, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 276, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 281, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet24Resources[] = {
-    { ARCID_BTLV, 273, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 278, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 273, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 278, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet25Resources[] = {
-    { ARCID_BTLV, 274, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 279, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 274, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 279, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet26Resources[] = {
-    { ARCID_BTLV, 255, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 260, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 255, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 260, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet27Resources[] = {
-    { ARCID_BTLV, 296, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 301, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 296, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 301, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 static const G3DSceneResourceSetup sPokestarBriefingSet28Resources[] = {
-    { ARCID_BTLV, 125, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_BTLV, 130, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_BTLV, 125, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_BTLV, 130, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const G3DSceneAnimationSetup sPokestarBriefingSet00Anims[] = { { 1, 0 } };
@@ -1047,7 +1047,7 @@ static void PokestarBriefing_CheckSkip(PokestarBriefingWork *wk) {
     if (wk->param->noSkip == FALSE && (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B)) {
         wk->state = STATE_WAIT_VOICE;
         wk->param->skip = TRUE;
-        GFL_BGSysSetBGEnabled(6, TRUE);
+        GFL_BGSystemSetBGEnabled(6, TRUE);
     }
 }
 
@@ -1072,7 +1072,7 @@ static BOOL PokestarBriefing_Main(GameProc *proc, u32 *state, void *param, void 
         PokestarBriefingText_CreateBriefingWindows(&wk->text, wk->heapId);
         PokestarBriefingText_CountLines(&wk->text, wk->sex);
         PokestarBriefingText_PrintLine(&wk->text, 0, wk->sex);
-        InfoWin_Init(6, 15, wk->param->gameData, wk->heapId);
+        InfoWindow_Init(6, 15, wk->param->gameData, wk->heapId);
         GFL_NetSetIconScreen(FALSE, wk->heapId);
         GFL_FadeSet(3, 16, 0, 2);
         wk->state = STATE_WAIT_FADE_IN;
@@ -1090,7 +1090,7 @@ static BOOL PokestarBriefing_Main(GameProc *proc, u32 *state, void *param, void 
         PokestarBriefing_RunBriefing(wk);
         break;
     case STATE_WAIT_VOICE:
-        if (!PokeVoice_IsPlaying(wk->voice)) {
+        if (!PokemonVoice_IsPlaying(wk->voice)) {
             wk->state = STATE_FADE_OUT;
         }
         PokestarBriefing_Update(wk);
@@ -1101,7 +1101,7 @@ static BOOL PokestarBriefing_Main(GameProc *proc, u32 *state, void *param, void 
         PokestarBriefing_Update(wk);
         break;
     case STATE_WAIT_FADE_OUT:
-        if (!GFL_FadeIsRunning() && !GFL_SndBGMIsFading()) {
+        if (!GFL_FadeIsRunning() && !GFL_SoundBGMIsFading()) {
             wk->state = STATE_FREE;
         }
         PokestarBriefing_Update(wk);
@@ -1110,7 +1110,7 @@ static BOOL PokestarBriefing_Main(GameProc *proc, u32 *state, void *param, void 
         PokestarBriefingText_FreeBriefingWindows(&wk->text);
         PokestarBriefingText_FreeBriefing(&wk->text);
         PokestarBriefing_FreeParties(wk);
-        InfoWin_Exit();
+        InfoWindow_Exit();
         PokestarBriefingAudience_Free(&wk->audience);
         PokestarBriefingCellActor_Free(&wk->cellActor);
         PokestarBriefingSet_Free(&wk->set);
@@ -1156,19 +1156,19 @@ static BOOL PokestarBriefing_CreditsMain(GameProc *proc, u32 *state, void *param
         PokestarBriefing_InitAudience(wk, FALSE, wk->heapId);
         PokestarBriefing_LoadCredits(wk->param, &wk->text, wk->param->movie, wk->heapId);
         PokestarBriefingText_CreateCreditsWindows(&wk->text, wk->heapId, wk->layout);
-        InfoWin_Init(6, 15, wk->param->gameData, wk->heapId);
+        InfoWindow_Init(6, 15, wk->param->gameData, wk->heapId);
         GFL_NetSetIconScreen(FALSE, wk->heapId);
         wk->state = STATE_WAIT_PRINT;
         wk->lastVBlank = OS_GetVBlankCount();
         wk->text.scroll = -192;
         PokestarBriefingText_ShowCreditsWindows(&wk->text);
         if ((wk->text.line & 1) == 0) {
-            GFL_BGSysSetBGEnabled(1, TRUE);
-            GFL_BGSysSetBGEnabled(2, FALSE);
+            GFL_BGSystemSetBGEnabled(1, TRUE);
+            GFL_BGSystemSetBGEnabled(2, FALSE);
             G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, 0, 16);
         } else {
-            GFL_BGSysSetBGEnabled(1, FALSE);
-            GFL_BGSysSetBGEnabled(2, TRUE);
+            GFL_BGSystemSetBGEnabled(1, FALSE);
+            GFL_BGSystemSetBGEnabled(2, TRUE);
             G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2, GX_PLANEMASK_BG0, 0, 16);
         }
         break;
@@ -1201,7 +1201,7 @@ static BOOL PokestarBriefing_CreditsMain(GameProc *proc, u32 *state, void *param
         }
         break;
     case STATE_WAIT_VOICE:
-        if (!PokeVoice_IsPlaying(wk->voice)) {
+        if (!PokemonVoice_IsPlaying(wk->voice)) {
             wk->state = STATE_FADE_OUT;
         }
         PokestarBriefing_Update(wk);
@@ -1212,7 +1212,7 @@ static BOOL PokestarBriefing_CreditsMain(GameProc *proc, u32 *state, void *param
         PokestarBriefing_Update(wk);
         break;
     case STATE_WAIT_FADE_OUT:
-        if (!GFL_FadeIsRunning() && !GFL_SndBGMIsFading()) {
+        if (!GFL_FadeIsRunning() && !GFL_SoundBGMIsFading()) {
             wk->state = STATE_FREE;
         }
         PokestarBriefing_Update(wk);
@@ -1221,7 +1221,7 @@ static BOOL PokestarBriefing_CreditsMain(GameProc *proc, u32 *state, void *param
         PokestarBriefingText_FreeCreditsWindows(&wk->text);
         PokestarBriefingText_FreeCredits(&wk->text);
         PokestarBriefing_FreeParties(wk);
-        InfoWin_Exit();
+        InfoWindow_Exit();
         PokestarBriefingAudience_Free(&wk->audience);
         PokestarBriefingCellActor_Free(&wk->cellActor);
         PokestarBriefingSet_Free(&wk->set);
@@ -1244,8 +1244,8 @@ static BOOL PokestarBriefing_Exit(GameProc *proc, u32 *state, void *param, void 
 static void PokestarBriefing_ResetDisplay(void) {
     GX_SetMasterBrightness(-16);
     GXS_SetMasterBrightness(-16);
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
@@ -1253,8 +1253,8 @@ static void PokestarBriefing_ResetDisplay(void) {
 }
 
 static void PokestarBriefing_SetVRAM(void) {
-    GFL_BGSysSetVRAMBanks(&sPokestarBriefingVRAMConfig);
-    GFL_BGSysSetLCDConfig(&sPokestarBriefingLCDConfig);
+    GFL_BGSystemSetVRAMBanks(&sPokestarBriefingVRAMConfig);
+    GFL_BGSystemSetLCDConfig(&sPokestarBriefingLCDConfig);
 }
 
 // Runs what does not depend on the state, with the camera catching up on the frames that were dropped
@@ -1270,7 +1270,7 @@ static void PokestarBriefing_Update(PokestarBriefingWork *wk) {
     PokestarBriefingSet_Draw(&wk->set, wk->heapId, wk->param->movie);
     PokestarBriefingCellActor_Update(&wk->cellActor, wk->heapId);
     PokestarBriefing_UpdateAudience(wk);
-    InfoWin_Update();
+    InfoWindow_Update();
 }
 
 static void PokestarBriefing_VBlank(TCB *tcb, void *data) {
@@ -1279,8 +1279,8 @@ static void PokestarBriefing_VBlank(TCB *tcb, void *data) {
     PrintQueue_Main(wk->text.printQueue);
     PrintWindow_Flush(&wk->text.printWindows[0], wk->text.printQueue);
     PrintWindow_Flush(&wk->text.printWindows[1], wk->text.printQueue);
-    ClActSys_VBlank();
-    GFL_BGSysUpdate();
+    CellActorSystem_VBlank();
+    GFL_BGSystemUpdate();
 }
 
 static void PokestarBriefing_CreditsVBlank(TCB *tcb, void *data) {
@@ -1291,88 +1291,88 @@ static void PokestarBriefing_CreditsVBlank(TCB *tcb, void *data) {
     }
     G2_SetBG1Offset(0, wk->text.scroll);
     G2_SetBG2Offset(0, wk->text.scroll + 16);
-    ClActSys_VBlank();
-    GFL_BGSysUpdate();
+    CellActorSystem_VBlank();
+    GFL_BGSystemUpdate();
 }
 
 static void PokestarBriefingSystem_Init(PokestarBriefingSystem *system, PokestarBriefingWork *wk, HeapID heapId) {
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_G3DSysCreate(FALSE, 2, FALSE, 2, 0x1000, heapId, NULL);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_G3DSystemCreate(FALSE, 2, FALSE, 2, 0x1000, heapId, NULL);
     GFL_TextRndInitColorIndexLUT();
-    system->tcbManager = GFL_TCBExMgrCreate(heapId, heapId, 4, 32);
+    system->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 4, 32);
     system->vblankTask = GFL_VBlankTCBAdd(PokestarBriefing_VBlank, wk, 5);
-    GFL_BGSysSetDisplayLayout(1);
-    GFL_BGSysEnableEngines();
+    GFL_BGSystemSetDisplayLayout(1);
+    GFL_BGSystemEnableEngines();
 }
 
 static void PokestarBriefingSystem_InitCredits(PokestarBriefingSystem *system, PokestarBriefingWork *wk,
                                                HeapID heapId) {
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_G3DSysCreate(FALSE, 2, FALSE, 2, 0x1000, heapId, NULL);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_G3DSystemCreate(FALSE, 2, FALSE, 2, 0x1000, heapId, NULL);
     GFL_TextRndInitColorIndexLUT();
-    system->tcbManager = GFL_TCBExMgrCreate(heapId, heapId, 4, 32);
+    system->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 4, 32);
     system->vblankTask = GFL_VBlankTCBAdd(PokestarBriefing_CreditsVBlank, wk, 5);
-    GFL_BGSysSetDisplayLayout(1);
-    GFL_BGSysEnableEngines();
+    GFL_BGSystemSetDisplayLayout(1);
+    GFL_BGSystemEnableEngines();
 }
 
 static void PokestarBriefingSystem_Update(PokestarBriefingSystem *system, HeapID heapId) {
-    GFL_TCBExMgrUpdate(system->tcbManager);
+    GFL_TCBExManagerUpdate(system->tcbManager);
 }
 
 static void PokestarBriefingSystem_Free(PokestarBriefingSystem *system) {
-    GFL_BGSysSetDisplayLayout(1);
-    GFL_BGSysEnableEngines();
+    GFL_BGSystemSetDisplayLayout(1);
+    GFL_BGSystemEnableEngines();
     GFL_TCBRemove(system->vblankTask);
-    GFL_TCBExMgrFree(system->tcbManager);
-    GFL_G3DSysFree();
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    GFL_TCBExManagerFree(system->tcbManager);
+    GFL_G3DSystemFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
 }
 
 static void PokestarBriefingText_InitBG(PokestarBriefingText *text, s32 movie, HeapID heapId) {
-    GFL_BGSysCreateBG(1, &sPokestarBriefingTextBGSetup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(2, &sPokestarBriefingText2BGSetup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(3, &sPokestarBriefingFrameBGSetup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(5, &sPokestarBriefingSeatsBGSetup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(6, &sPokestarBriefingInfoBGSetup, BGMODE_TEXT);
-    GFL_BGSysLoadNCGRStatic(ARCID_PKWD_COUNT, FILE_TEXT_CHARS, 1, 0, 0, FALSE, heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_PKWD_COUNT, FILE_TEXT_SCREEN, 1, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadNCGRStatic(ARCID_PKWD_COUNT, FILE_TEXT_CHARS, 2, 0, 0, FALSE, heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_PKWD_COUNT, FILE_TEXT_SCREEN, 2, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_PKWD_COUNT, FILE_PALETTE, 0, 0, 0, heapId);
-    GFL_BGSysLoadScr(3);
-    GFL_BGSysSetBGEnabled(3, FALSE);
-    GFL_BGSysSetBGEnabled(1, FALSE);
-    GFL_BGSysSetBGEnabled(2, FALSE);
+    GFL_BGSystemCreateBG(1, &sPokestarBriefingTextBGSetup, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(2, &sPokestarBriefingText2BGSetup, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(3, &sPokestarBriefingFrameBGSetup, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(5, &sPokestarBriefingSeatsBGSetup, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(6, &sPokestarBriefingInfoBGSetup, BGMODE_TEXT);
+    GFL_BGSystemLoadNCGRStatic(ARCID_PKWD_COUNT, FILE_TEXT_CHARS, 1, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_PKWD_COUNT, FILE_TEXT_SCREEN, 1, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadNCGRStatic(ARCID_PKWD_COUNT, FILE_TEXT_CHARS, 2, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_PKWD_COUNT, FILE_TEXT_SCREEN, 2, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_PKWD_COUNT, FILE_PALETTE, 0, 0, 0, heapId);
+    GFL_BGSystemLoadScript(3);
+    GFL_BGSystemSetBGEnabled(3, FALSE);
+    GFL_BGSystemSetBGEnabled(1, FALSE);
+    GFL_BGSystemSetBGEnabled(2, FALSE);
     text->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
     text->printQueue = PrintQueue_CreateDefault(heapId);
     text->unk1B4 = 1;
 }
 
 static void PokestarBriefingText_LoadCreditsBG(PokestarBriefingText *text, HeapID heapId, u32 layout) {
-    GFL_BGSysClearCharCore(1, 0x20, 0, heapId);
-    GFL_BGSysClearCharCore(2, 0x20, 0, heapId);
-    GFL_BGSysClearScr(1);
-    GFL_BGSysClearScr(2);
-    GFL_BGSysLoadNCLRDefault(ARCID_PKWD_COUNT, FILE_CREDITS_PALETTE, 0, 0, 0, heapId);
-    GFL_BGSysLoadNCGRStatic(ARCID_PKWD_COUNT, FILE_CREDITS_CHARS, 3, 0, 0, FALSE, heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_PKWD_COUNT, sPokestarBriefingCreditsScreens[layout], 3, 0, 0, FALSE,
-                                           heapId);
-    GFL_BGSysLoadScr(3);
-    GFL_BGSysSetBGEnabled(3, TRUE);
+    GFL_BGSystemClearCharCore(1, 0x20, 0, heapId);
+    GFL_BGSystemClearCharCore(2, 0x20, 0, heapId);
+    GFL_BGSystemClearScript(1);
+    GFL_BGSystemClearScript(2);
+    GFL_BGSystemLoadNCLRDefault(ARCID_PKWD_COUNT, FILE_CREDITS_PALETTE, 0, 0, 0, heapId);
+    GFL_BGSystemLoadNCGRStatic(ARCID_PKWD_COUNT, FILE_CREDITS_CHARS, 3, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_PKWD_COUNT, sPokestarBriefingCreditsScreens[layout], 3, 0, 0, FALSE,
+                                              heapId);
+    GFL_BGSystemLoadScript(3);
+    GFL_BGSystemSetBGEnabled(3, TRUE);
 }
 
 static void PokestarBriefingText_LoadCreditsScreen(PokestarBriefingText *text, HeapID heapId, u32 layout) {
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_PKWD_COUNT, sPokestarBriefingCreditsSideScreens[layout], 3, 0, 0,
-                                           FALSE, heapId);
-    GFL_BGSysLoadScr(3);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_PKWD_COUNT, sPokestarBriefingCreditsSideScreens[layout], 3, 0, 0,
+                                              FALSE, heapId);
+    GFL_BGSystemLoadScript(3);
 }
 
 static void PokestarBriefingText_LoadCreditsEndScreen(PokestarBriefingText *text, HeapID heapId) {
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_PKWD_COUNT, FILE_CREDITS_END_SCREEN, 3, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_PKWD_COUNT, FILE_CREDITS_END_SCREEN, 3, 0, 0, FALSE, heapId);
 }
 
 static void PokestarBriefingText_FreeBG(PokestarBriefingText *text) {
@@ -1383,22 +1383,22 @@ static void PokestarBriefingText_FreeBG(PokestarBriefingText *text) {
 static void PokestarBriefingText_LoadBriefing(PokestarBriefingText *text, s32 movie, PlayerInfo *playerInfo,
                                               HeapID heapId) {
     text->msgData =
-        GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_BRIEFING_MOVIE_00 + movie, heapId);
-    text->lines[0] = GFL_StrBufCreate(304, heapId);
-    text->lines[1] = GFL_StrBufCreate(304, heapId);
-    text->empty = GFL_StrBufCreate(304, heapId);
-    GFL_MsgDataLoadStrbuf(text->msgData, LINE_END, text->empty);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_BRIEFING_MOVIE_00 + movie, heapId);
+    text->lines[0] = GFL_StringBufCreate(304, heapId);
+    text->lines[1] = GFL_StringBufCreate(304, heapId);
+    text->empty = GFL_StringBufCreate(304, heapId);
+    GFL_MessageDataLoadStringBuffer(text->msgData, LINE_END, text->empty);
     text->wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    setPartyPokemonSpeciesNameToStrbuf(text->wordSet, 0, PokeParty_GetPkm(text->playerParty, 0));
+    setPartyPokemonSpeciesNameToStringBuffer(text->wordSet, 0, PokemonParty_GetPkm(text->playerParty, 0));
     copyVarForText(text->wordSet, 1, playerInfo);
 }
 
 static void PokestarBriefingText_FreeBriefing(PokestarBriefingText *text) {
-    GFL_StrBufFree(text->empty);
-    GFL_StrBufFree(text->lines[1]);
-    GFL_StrBufFree(text->lines[0]);
+    GFL_StringBufFree(text->empty);
+    GFL_StringBufFree(text->lines[1]);
+    GFL_StringBufFree(text->lines[0]);
     GFL_WordSetSystemFree(text->wordSet);
-    GFL_MsgDataFree(text->msgData);
+    GFL_MessageDataFree(text->msgData);
 }
 
 static void PokestarBriefingText_SwapCredits(PokestarBriefingText *text, s32 a, s32 b) {
@@ -1432,17 +1432,17 @@ static StrBuf *PokestarBriefing_CreatePlayerName(PokestarBriefingParam *param, H
     StrBuf *name;
 
     if (param->movie < MOVIE_NO_PLAYER) {
-        name = copyTrainerNameToNewStrbuf(param->playerInfo->name, heapId);
+        name = copyTrainerNameToNewStringBuffer(param->playerInfo->name, heapId);
     } else {
         MsgData *msgData =
-            GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_CAST_NAMES, HEAPID_TAIL(heapId));
+            GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_CAST_NAMES, HEAPID_TAIL(heapId));
         StrBuf *compressed;
 
-        name = GFL_StrBufCreate(16, heapId);
-        compressed = GFL_MsgDataLoadStrbufNew(msgData, PokewoodCastNames_Text_PopRoxie);
-        GFL_StrBufUncompress(name, compressed);
-        GFL_StrBufFree(compressed);
-        GFL_MsgDataFree(msgData);
+        name = GFL_StringBufCreate(16, heapId);
+        compressed = GFL_MessageDataLoadStringBufferNew(msgData, PokewoodCastNames_Text_PopRoxie);
+        GFL_StringBufUncompress(name, compressed);
+        GFL_StringBufFree(compressed);
+        GFL_MessageDataFree(msgData);
     }
     return name;
 }
@@ -1450,7 +1450,7 @@ static StrBuf *PokestarBriefing_CreatePlayerName(PokestarBriefingParam *param, H
 static void PokestarBriefing_LoadCredits(PokestarBriefingParam *param, PokestarBriefingText *text, s32 movie,
                                          HeapID heapId) {
     u32 sex = getTrainerGender(param->playerInfo);
-    PokewoodSave *save = PokewoodSave_Get(param->gameData);
+    PokewoodSave *save = PokestarSave_Get(param->gameData);
     s32 i;
     s32 starLevel;
     MsgData *msgData;
@@ -1459,22 +1459,26 @@ static void PokestarBriefing_LoadCredits(PokestarBriefingParam *param, PokestarB
     StrBuf *stringBuffer;
     PokestarBriefingMovieFile *file;
 
-    text->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_BRIEFING_COMMON, heapId);
+    text->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_BRIEFING_COMMON, heapId);
     text->wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    text->empty = GFL_MsgDataLoadStrbufNew(text->msgData, PokewoodBriefingCommon_Text_Empty_327);
-    text->unusedCreditsText = GFL_MsgDataLoadStrbufNew(text->msgData, PokewoodBriefingCommon_Text_Empty_328);
+    text->empty = GFL_MessageDataLoadStringBufferNew(text->msgData, PokewoodBriefingCommon_Text_Empty_327);
+    text->unusedCreditsText = GFL_MessageDataLoadStringBufferNew(text->msgData, PokewoodBriefingCommon_Text_Empty_328);
     for (i = 0; i < 15; i++) {
-        text->credits[CREDIT_MOVIE + i] = GFL_MsgDataLoadStrbufNew(text->msgData, movie * 15 + i);
+        text->credits[CREDIT_MOVIE + i] = GFL_MessageDataLoadStringBufferNew(text->msgData, movie * 15 + i);
     }
-    text->credits[CREDIT_SCREENPLAY] = GFL_MsgDataLoadStrbufNew(text->msgData, PokewoodBriefingCommon_Text_Screenplay);
-    text->credits[CREDIT_VFX] = GFL_MsgDataLoadStrbufNew(text->msgData, PokewoodBriefingCommon_Text_Vfx);
-    text->credits[CREDIT_ART] = GFL_MsgDataLoadStrbufNew(text->msgData, PokewoodBriefingCommon_Text_PokestarStudiosArt);
-    text->credits[CREDIT_DIRECTOR] = GFL_MsgDataLoadStrbufNew(text->msgData, PokewoodBriefingCommon_Text_Director);
+    text->credits[CREDIT_SCREENPLAY] =
+        GFL_MessageDataLoadStringBufferNew(text->msgData, PokewoodBriefingCommon_Text_Screenplay);
+    text->credits[CREDIT_VFX] = GFL_MessageDataLoadStringBufferNew(text->msgData, PokewoodBriefingCommon_Text_Vfx);
+    text->credits[CREDIT_ART] =
+        GFL_MessageDataLoadStringBufferNew(text->msgData, PokewoodBriefingCommon_Text_PokestarStudiosArt);
+    text->credits[CREDIT_DIRECTOR] =
+        GFL_MessageDataLoadStringBufferNew(text->msgData, PokewoodBriefingCommon_Text_Director);
     text->credits[CREDIT_PLAYER_ROLE] =
-        GFL_MsgDataLoadStrbufNew(text->msgData, movie * 15 + PokewoodBriefingCommon_Text_Kid + sex);
+        GFL_MessageDataLoadStringBufferNew(text->msgData, movie * 15 + PokewoodBriefingCommon_Text_Kid + sex);
     text->credits[CREDIT_PLAYER_NAME] = PokestarBriefing_CreatePlayerName(param, heapId);
 
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_CAST_NAMES, HEAPID_TAIL(heapId));
+    msgData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_CAST_NAMES, HEAPID_TAIL(heapId));
     actorName2 = 0;
     if (sex == GENDER_MALE) {
         actorName = PokewoodCastNames_Text_BrycenMan;
@@ -1482,41 +1486,41 @@ static void PokestarBriefing_LoadCredits(PokestarBriefingParam *param, PokestarB
         actorName2 = PokewoodCastNames_Text_Brycen_8;
         actorName = PokewoodCastNames_Text_BrycenMan_5;
     }
-    text->credits[CREDIT_ACTOR_NAME] = GFL_StrBufCreate(16, heapId);
-    text->credits[CREDIT_ACTOR_NAME_2] = GFL_StrBufCreate(16, heapId);
-    stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, actorName + movie);
-    GFL_StrBufUncompress(text->credits[CREDIT_ACTOR_NAME], stringBuffer);
-    GFL_StrBufFree(stringBuffer);
-    stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, actorName2 + movie);
-    GFL_StrBufUncompress(text->credits[CREDIT_ACTOR_NAME_2], stringBuffer);
-    GFL_StrBufFree(stringBuffer);
-    GFL_MsgDataFree(msgData);
+    text->credits[CREDIT_ACTOR_NAME] = GFL_StringBufCreate(16, heapId);
+    text->credits[CREDIT_ACTOR_NAME_2] = GFL_StringBufCreate(16, heapId);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, actorName + movie);
+    GFL_StringBufUncompress(text->credits[CREDIT_ACTOR_NAME], stringBuffer);
+    GFL_StringBufFree(stringBuffer);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, actorName2 + movie);
+    GFL_StringBufUncompress(text->credits[CREDIT_ACTOR_NAME_2], stringBuffer);
+    GFL_StringBufFree(stringBuffer);
+    GFL_MessageDataFree(msgData);
 
-    file = GFL_ArcSysReadHeapNew(ARCID_POKEWOOD_MOVIE, movie, HEAPID_TAIL(heapId));
+    file = GFL_ArcSystemReadHeapNew(ARCID_POKEWOOD_MOVIE, movie, HEAPID_TAIL(heapId));
     text->credits[CREDIT_DIRECTOR_NAME] =
-        GFL_MsgDataLoadStrbufNew(text->msgData, PokewoodBriefingCommon_Text_DavidPokench + file->director);
+        GFL_MessageDataLoadStringBufferNew(text->msgData, PokewoodBriefingCommon_Text_DavidPokench + file->director);
     starLevel = file->starLevel;
     GFL_HeapFree(file);
 
-    for (i = 0; i < PokeParty_GetPkmCount(text->playerParty); i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(text->playerParty, i);
+    for (i = 0; i < PokemonParty_GetPkmCount(text->playerParty); i++) {
+        PartyPkm *pkm = PokemonParty_GetPkm(text->playerParty, i);
 
-        text->credits[CREDIT_PLAYER_POKEMON + i] = GFL_StrBufCreate(12, heapId);
-        PokeParty_GetParam(pkm, PKM_PARAM_NICKNAME, text->credits[CREDIT_PLAYER_POKEMON + i]);
+        text->credits[CREDIT_PLAYER_POKEMON + i] = GFL_StringBufCreate(12, heapId);
+        PokemonParty_GetParam(pkm, PKM_PARAM_NICKNAME, text->credits[CREDIT_PLAYER_POKEMON + i]);
     }
-    setPartyPokemonSpeciesNameToStrbuf(text->wordSet, 0, PokeParty_GetPkm(text->playerParty, 0));
-    for (i = 0; i < PokeParty_GetPkmCount(text->enemyParty); i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(text->enemyParty, i);
+    setPartyPokemonSpeciesNameToStringBuffer(text->wordSet, 0, PokemonParty_GetPkm(text->playerParty, 0));
+    for (i = 0; i < PokemonParty_GetPkmCount(text->enemyParty); i++) {
+        PartyPkm *pkm = PokemonParty_GetPkm(text->enemyParty, i);
 
-        text->credits[CREDIT_ENEMY_POKEMON + i] = GFL_StrBufCreate(12, heapId);
-        PokeParty_GetParam(pkm, PKM_PARAM_NICKNAME, text->credits[CREDIT_ENEMY_POKEMON + i]);
+        text->credits[CREDIT_ENEMY_POKEMON + i] = GFL_StringBufCreate(12, heapId);
+        PokemonParty_GetParam(pkm, PKM_PARAM_NICKNAME, text->credits[CREDIT_ENEMY_POKEMON + i]);
     }
 
-    stringBuffer = GFL_StrBufCreate(25, heapId);
-    GFL_WordSetFormatStrbuf(text->wordSet, stringBuffer, text->credits[CREDIT_PLAYER_ROLE]);
-    GFL_StrBufFree(text->credits[CREDIT_PLAYER_ROLE]);
+    stringBuffer = GFL_StringBufCreate(25, heapId);
+    GFL_WordSetFormatStringBuffer(text->wordSet, stringBuffer, text->credits[CREDIT_PLAYER_ROLE]);
+    GFL_StringBufFree(text->credits[CREDIT_PLAYER_ROLE]);
     text->credits[CREDIT_PLAYER_ROLE] = stringBuffer;
-    PokestarBriefingText_SetStar(text, PokewoodSave_GetLevelOfPoints(PokewoodSave_GetLevelPoints(save)), starLevel);
+    PokestarBriefingText_SetStar(text, PokestarSave_GetLevelOfPoints(PokestarSave_GetLevelPoints(save)), starLevel);
 }
 
 static void PokestarBriefingText_FreeCredits(PokestarBriefingText *text) {
@@ -1524,33 +1528,33 @@ static void PokestarBriefingText_FreeCredits(PokestarBriefingText *text) {
 
     for (i = 0; i < CREDIT_COUNT; i++) {
         if (text->credits[i] != NULL) {
-            GFL_StrBufFree(text->credits[i]);
+            GFL_StringBufFree(text->credits[i]);
         }
     }
-    GFL_StrBufFree(text->unusedCreditsText);
-    GFL_StrBufFree(text->empty);
+    GFL_StringBufFree(text->unusedCreditsText);
+    GFL_StringBufFree(text->empty);
     GFL_WordSetSystemFree(text->wordSet);
-    GFL_MsgDataFree(text->msgData);
+    GFL_MessageDataFree(text->msgData);
 }
 
 static void PokestarBriefingText_CreateBriefingWindows(PokestarBriefingText *text, HeapID heapId) {
     s32 i;
 
-    text->windows[0] = BmpWin_CreateDynamic(1, 2, 4, 28, 16, 0, TRUE);
-    text->windows[1] = BmpWin_CreateDynamic(2, 2, 4, 28, 16, 0, TRUE);
+    text->windows[0] = BmpWindow_CreateDynamic(1, 2, 4, 28, 16, 0, TRUE);
+    text->windows[1] = BmpWindow_CreateDynamic(2, 2, 4, 28, 16, 0, TRUE);
     for (i = 0; i < 2; i++) {
         PrintWindow_Init(&text->printWindows[i], text->windows[i]);
-        GFL_BitmapFill(BmpWin_GetBitmap(text->windows[i]), 0xee);
-        BmpWin_FlushMap(text->windows[i]);
-        BmpWin_FlushChar(text->windows[i]);
+        GFL_BitmapFill(BmpWindow_GetBitmap(text->windows[i]), 0xee);
+        BmpWindow_FlushMap(text->windows[i]);
+        BmpWindow_FlushChar(text->windows[i]);
     }
-    GFL_BGSysLoadScr(1);
-    GFL_BGSysLoadScr(2);
+    GFL_BGSystemLoadScript(1);
+    GFL_BGSystemLoadScript(2);
 }
 
 static void PokestarBriefingText_FreeBriefingWindows(PokestarBriefingText *text) {
-    BmpWin_Free(text->windows[1]);
-    BmpWin_Free(text->windows[0]);
+    BmpWindow_Free(text->windows[1]);
+    BmpWindow_Free(text->windows[0]);
 }
 
 // Prints a string in a window, from its left or ending at the middle of the screen
@@ -1610,7 +1614,7 @@ static StrBuf *PokestarBriefingText_GetCredit(PokestarBriefingText *text, u32 li
         break;
     default:
         stringBuffer = text->credits[source];
-        if (GFL_StrBufCmp(stringBuffer, text->empty) == TRUE) {
+        if (GFL_StringBufCmp(stringBuffer, text->empty) == TRUE) {
             stringBuffer = NULL;
         }
         break;
@@ -1646,12 +1650,12 @@ static void PokestarBriefingText_CreateCreditsWindows(PokestarBriefingText *text
         if (lines[i].line < CREDITS_SPACE) {
             if (PokestarBriefingText_GetCredit(text, lines[i].line) != NULL) {
                 if (y <= 62) {
-                    text->windows[count] = BmpWin_CreateDynamic(1, lines[i].x, y, 15, 2, 0, TRUE);
+                    text->windows[count] = BmpWindow_CreateDynamic(1, lines[i].x, y, 15, 2, 0, TRUE);
                 } else {
-                    text->windows[count] = BmpWin_CreateDynamic(2, lines[i].x, y - 62, 15, 2, 0, TRUE);
+                    text->windows[count] = BmpWindow_CreateDynamic(2, lines[i].x, y - 62, 15, 2, 0, TRUE);
                 }
                 PrintWindow_Init(&text->printWindows[count], text->windows[count]);
-                GFL_BitmapFill(BmpWin_GetBitmap(text->windows[count]), 0);
+                GFL_BitmapFill(BmpWindow_GetBitmap(text->windows[count]), 0);
                 PokestarBriefingText_PrintCredit(text, count, lines[i].line, lines[i].rightAligned, heapId);
                 count++;
                 y += lines[i].height;
@@ -1662,33 +1666,33 @@ static void PokestarBriefingText_CreateCreditsWindows(PokestarBriefingText *text
     }
     text->windowCount = count;
     text->height = y;
-    GFL_BGSysLoadScr(1);
-    GFL_BGSysLoadScr(2);
+    GFL_BGSystemLoadScript(1);
+    GFL_BGSystemLoadScript(2);
 }
 
 static void PokestarBriefingText_FreeCreditsWindows(PokestarBriefingText *text) {
     s32 i;
 
     for (i = 0; i < text->windowCount; i++) {
-        BmpWin_Free(text->windows[i]);
+        BmpWindow_Free(text->windows[i]);
     }
 }
 
 static void PokestarBriefingSet_Init(PokestarBriefingSet *set, HeapID heapId, s32 movie) {
     s32 first;
 
-    set->manager = GFL_G3DMgrCreate(sPokestarBriefingScenes[movie].resourceCount,
-                                    sPokestarBriefingScenes[movie].actorCount, heapId);
-    set->scene = GFL_G3DMgrNewScene(set->manager, &sPokestarBriefingScenes[movie]);
-    first = GFL_G3DMgrGetSceneFirstActorIdx(set->manager, set->scene);
-    GFL_G3DActorBindAnm(GFL_G3DMgrGetActor(set->manager, first), 0);
+    set->manager = GFL_G3DManagerCreate(sPokestarBriefingScenes[movie].resourceCount,
+                                        sPokestarBriefingScenes[movie].actorCount, heapId);
+    set->scene = GFL_G3DManagerNewScene(set->manager, &sPokestarBriefingScenes[movie]);
+    first = GFL_G3DManagerGetSceneFirstActorIdx(set->manager, set->scene);
+    GFL_G3DActorBindAnim(GFL_G3DManagerGetActor(set->manager, first), 0);
     set->camera = GFL_G3DCameraCreate(G3DCAM_PROJECTION_PERSPECTIVE, 0x399, 0xf97, 0x159a, 0, FX32_ONE, 512 * FX32_ONE,
                                       0, &sPokestarBriefingCameraPosition, &sPokestarBriefingCameraUp,
                                       &sPokestarBriefingCameraTarget, heapId);
     set->curve = GFL_G3DCurveLoadFileAll(heapId, ARCID_PKWD_COUNT, FILE_CAMERA);
     set->light = GFL_G3DLightCreate(&sPokestarBriefingLightList, heapId);
     GFL_G3DLightFlush(set->light);
-    GFL_BGSysSet3DBGPriority(3);
+    GFL_BGSystemSet3DBGPriority(3);
     G3X_AntiAlias(TRUE);
     G3X_AlphaTest(FALSE, 0);
     G3X_AlphaBlend(TRUE);
@@ -1699,19 +1703,19 @@ static void PokestarBriefingSet_StepCamera(PokestarBriefingSet *set, HeapID heap
 }
 
 static void PokestarBriefingSet_Draw(PokestarBriefingSet *set, HeapID heapId, int movie) {
-    s32 first = GFL_G3DMgrGetSceneFirstActorIdx(set->manager, set->scene);
+    s32 first = GFL_G3DManagerGetSceneFirstActorIdx(set->manager, set->scene);
     s32 i;
 
     GFL_G3DCurveApplyCamera(set->camera, set->curve);
     GFL_G3DCameraFlush(set->camera);
-    GFL_G3DSysReset();
-    GFL_G3DSysMtxViewFlush();
+    GFL_G3DSystemReset();
+    GFL_G3DSystemMtxViewFlush();
     for (i = 0; i < sPokestarBriefingScenes[movie].actorCount; i++) {
-        GFL_G3DSysDrawObj(GFL_G3DMgrGetActor(set->manager, first + i), &sPokestarBriefingSetMatrix);
+        GFL_G3DSystemDrawObj(GFL_G3DManagerGetActor(set->manager, first + i), &sPokestarBriefingSetMatrix);
     }
-    GFL_G3DSysReqSwapBuffers();
+    GFL_G3DSystemRequestSwapBuffers();
     for (i = 0; i < sPokestarBriefingScenes[movie].actorCount; i++) {
-        GFL_G3DActorStepAnmFrameLoop(GFL_G3DMgrGetActor(set->manager, first + i), 0, FX32_ONE);
+        GFL_G3DActorStepAnimFrameLoop(GFL_G3DManagerGetActor(set->manager, first + i), 0, FX32_ONE);
     }
 }
 
@@ -1719,24 +1723,24 @@ static void PokestarBriefingSet_Free(PokestarBriefingSet *set) {
     GFL_G3DCurveFree(set->curve);
     GFL_G3DCameraFree(set->camera);
     GFL_G3DLightFree(set->light);
-    GFL_G3DMgrDeleteScene(set->manager, set->scene);
-    GFL_G3DMgrFree(set->manager);
+    GFL_G3DManagerDeleteScene(set->manager, set->scene);
+    GFL_G3DManagerFree(set->manager);
 }
 
 static void PokestarBriefingCellActor_Init(PokestarBriefingCellActor *cellActor, HeapID heapId) {
-    ClActSys_Create(&gClActSysSetupSplitScreens, &sPokestarBriefingVRAMConfig, heapId);
-    cellActor->unit = ClActUnit_Create(64, 0, heapId);
-    ClActUnit_UseSystemRenderer(cellActor->unit);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
+    CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, &sPokestarBriefingVRAMConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(64, 0, heapId);
+    CellActorUnit_UseSystemRenderer(cellActor->unit);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
 }
 
 static void PokestarBriefingCellActor_Update(PokestarBriefingCellActor *cellActor, HeapID heapId) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void PokestarBriefingCellActor_Free(PokestarBriefingCellActor *cellActor) {
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
 }
 
 // Shows the lines of the briefing one after the other. A line slides in as it fades in and waits for the A Button
@@ -1744,8 +1748,8 @@ static void PokestarBriefingCellActor_Free(PokestarBriefingCellActor *cellActor)
 static void PokestarBriefing_RunBriefing(PokestarBriefingWork *wk) {
     switch (wk->step) {
     case BRIEFING_START:
-        GFL_BGSysSetBGEnabled(1, TRUE);
-        GFL_BGSysSetBGEnabled(2, FALSE);
+        GFL_BGSystemSetBGEnabled(1, TRUE);
+        GFL_BGSystemSetBGEnabled(2, FALSE);
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, 0, 16);
         wk->step = BRIEFING_WAIT;
         break;
@@ -1841,14 +1845,14 @@ static void PokestarBriefingText_PrintLine(PokestarBriefingText *text, s32 line,
     u8 height;
 
     if (sex == GENDER_MALE) {
-        stringBuffer = GFL_MsgDataLoadStrbufNew(text->msgData, line);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(text->msgData, line);
     } else {
-        stringBuffer = GFL_MsgDataLoadStrbufNew(text->msgData, line + LINE_COUNT);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(text->msgData, line + LINE_COUNT);
     }
-    GFL_WordSetFormatStrbuf(text->wordSet, text->lines[0], stringBuffer);
-    GFL_StrBufFree(stringBuffer);
+    GFL_WordSetFormatStringBuffer(text->wordSet, text->lines[0], stringBuffer);
+    GFL_StringBufFree(stringBuffer);
     height = text->lineHeights[line];
-    GFL_BitmapFill(BmpWin_GetBitmap(text->windows[0]), 0xee);
+    GFL_BitmapFill(BmpWindow_GetBitmap(text->windows[0]), 0xee);
     PrintWindow_Print(&text->printWindows[0], text->printQueue, 0, (128 - height * 16) / 2, text->lines[0], text->font,
                       PRINT_COLOR(1, 2, 14));
 }
@@ -1860,12 +1864,12 @@ static void PokestarBriefingText_CountLines(PokestarBriefingText *text, u32 sex)
         StrBuf *stringBuffer;
 
         if (sex == GENDER_MALE) {
-            stringBuffer = GFL_MsgDataLoadStrbufNew(text->msgData, i);
+            stringBuffer = GFL_MessageDataLoadStringBufferNew(text->msgData, i);
         } else {
-            stringBuffer = GFL_MsgDataLoadStrbufNew(text->msgData, i + LINE_COUNT);
+            stringBuffer = GFL_MessageDataLoadStringBufferNew(text->msgData, i + LINE_COUNT);
         }
         text->lineHeights[i] = GFL_FontGetLineCount(stringBuffer);
-        GFL_StrBufFree(stringBuffer);
+        GFL_StringBufFree(stringBuffer);
     }
 }
 
@@ -1875,33 +1879,34 @@ static BOOL PokestarBriefing_IsLastLine(PokestarBriefingWork *wk) {
     s32 buffer = line % 2;
 
     if (wk->sex == GENDER_MALE) {
-        GFL_MsgDataLoadStrbuf(wk->text.msgData, line, wk->text.lines[buffer]);
+        GFL_MessageDataLoadStringBuffer(wk->text.msgData, line, wk->text.lines[buffer]);
     } else {
-        GFL_MsgDataLoadStrbuf(wk->text.msgData, line + LINE_COUNT, wk->text.lines[buffer]);
+        GFL_MessageDataLoadStringBuffer(wk->text.msgData, line + LINE_COUNT, wk->text.lines[buffer]);
     }
-    return GFL_StrBufCmp(wk->text.lines[buffer], wk->text.empty);
+    return GFL_StringBufCmp(wk->text.lines[buffer], wk->text.empty);
 }
 
 static void PokestarBriefingAudience_Init(PokestarBriefingAudience *audience, HeapID heapId) {
     s32 i;
 
-    audience->arc = GFL_ArcSysCreateFileHandle(ARCID_BTLV, heapId);
-    audience->unit = ClActUnit_Create(SEAT_COUNT, 1, heapId);
-    audience->chars = ClActSys_LoadChars(audience->arc, FILE_AUDIENCE_CHARS, FALSE, 1, heapId);
-    audience->cellAnims = ClActSys_LoadCellAnims(audience->arc, FILE_AUDIENCE_CELLS, FILE_AUDIENCE_ANIMS, heapId);
-    audience->palette = ClActSys_LoadPlttRange(audience->arc, FILE_AUDIENCE_PALETTE, 1, 0, 0, 4, heapId);
+    audience->arc = GFL_ArcSystemCreateFileHandle(ARCID_BTLV, heapId);
+    audience->unit = CellActorUnit_Create(SEAT_COUNT, 1, heapId);
+    audience->chars = CellActorSystem_LoadChars(audience->arc, FILE_AUDIENCE_CHARS, FALSE, 1, heapId);
+    audience->cellAnims =
+        CellActorSystem_LoadCellAnims(audience->arc, FILE_AUDIENCE_CELLS, FILE_AUDIENCE_ANIMS, heapId);
+    audience->palette = CellActorSystem_LoadPlttRange(audience->arc, FILE_AUDIENCE_PALETTE, 1, 0, 0, 4, heapId);
     for (i = 0; i < SEAT_COUNT; i++) {
-        ClActorSetup base = sPokestarBriefingAudienceSetup;
-        ClActorSetup setup = base;
+        CellActorSetup base = sPokestarBriefingAudienceSetup;
+        CellActorSetup setup = base;
 
         setup.x = sPokestarBriefingSeats[i].x;
         setup.y = sPokestarBriefingSeats[i].y;
         setup.priority = 128 - i;
-        audience->actors[i] = ClActor_Create(audience->unit, audience->chars, audience->palette, audience->cellAnims,
-                                             &setup, CLACT_SURFACE_SUB, heapId);
-        ClActor_SetAutoAnim(audience->actors[i], FALSE);
-        ClActor_SetVisible(audience->actors[i], TRUE);
-        ClActor_SetPalette(audience->actors[i], sPokestarBriefingSeats[i].palette, 1);
+        audience->actors[i] = CellActor_Create(audience->unit, audience->chars, audience->palette, audience->cellAnims,
+                                               &setup, CELL_ACTOR_SURFACE_SUB, heapId);
+        CellActor_SetAutoAnim(audience->actors[i], FALSE);
+        CellActor_SetVisible(audience->actors[i], TRUE);
+        CellActor_SetPalette(audience->actors[i], sPokestarBriefingSeats[i].palette, 1);
     }
     PokestarBriefingAudience_LoadPalettes(audience, heapId);
 }
@@ -1913,14 +1918,14 @@ static void PokestarBriefingAudience_Free(PokestarBriefingAudience *audience) {
     PokestarBriefingAudience_FreePalettes(audience);
     for (i = 0; i < SEAT_COUNT; i++) {
         if (audience->actors[i] != NULL) {
-            ClActor_Delete(audience->actors[i]);
+            CellActor_Delete(audience->actors[i]);
             audience->actors[i] = NULL;
         }
     }
-    ClActSys_FreeCellAnims(audience->cellAnims);
-    ClActSys_FreePltt(audience->palette);
+    CellActorSystem_FreeCellAnims(audience->cellAnims);
+    CellActorSystem_FreePltt(audience->palette);
     if (audience->unit != NULL) {
-        ClActUnit_Delete(audience->unit);
+        CellActorUnit_Delete(audience->unit);
     }
     GFL_ArcToolFree(audience->arc);
 }
@@ -1981,23 +1986,23 @@ static void PokestarBriefing_InitAudience(PokestarBriefingWork *wk, BOOL pickSea
         PokestarBriefingAudience_HideEmptySeats(&wk->audience, wk->param->audience);
     }
     PokestarBriefingAudience_SetDelays(&wk->audience, wk->param->audience);
-    GFL_BGSysSetBGEnabled(4, FALSE);
-    GFL_BGSysSetBGEnabled(5, TRUE);
-    GFL_BGSysSetBGEnabled(6, TRUE);
-    GFL_BGSysSetBGEnabled(7, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysLoadArcNCGRStatic(wk->audience.arc, FILE_AUDIENCE_BG_CHARS, 5, 0, 0x400, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(wk->audience.arc, FILE_AUDIENCE_BG_SCREEN, 5, 0, 0, FALSE, heapId);
+    GFL_BGSystemSetBGEnabled(4, FALSE);
+    GFL_BGSystemSetBGEnabled(5, TRUE);
+    GFL_BGSystemSetBGEnabled(6, TRUE);
+    GFL_BGSystemSetBGEnabled(7, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemLoadArcNCGRStatic(wk->audience.arc, FILE_AUDIENCE_BG_CHARS, 5, 0, 0x400, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(wk->audience.arc, FILE_AUDIENCE_BG_SCREEN, 5, 0, 0, FALSE, heapId);
     GFL_G2DIOLoadArcNCLRDefault(wk->audience.arc, FILE_AUDIENCE_BG_PALETTE, 4, 0, 0xe0, heapId);
 }
 
 static void PokestarBriefingAudience_SetVisible(PokestarBriefingAudience *audience, s32 seat, BOOL visible) {
-    ClActor_SetVisible(audience->actors[seat], visible);
+    CellActor_SetVisible(audience->actors[seat], visible);
 }
 
 static void PokestarBriefingAudience_SetSequence(PokestarBriefingAudience *audience, s32 seat, u32 sequence) {
-    ClActor_SetSequence(audience->actors[seat], sequence);
-    ClActor_SetPalette(audience->actors[seat], sPokestarBriefingSeats[seat].palette, 1);
+    CellActor_SetSequence(audience->actors[seat], sequence);
+    CellActor_SetPalette(audience->actors[seat], sPokestarBriefingSeats[seat].palette, 1);
 }
 
 static void PokestarBriefingAudience_SetAllSequences(PokestarBriefingAudience *audience, u32 sequence, u32 seats) {
@@ -2014,11 +2019,11 @@ static void PokestarBriefingAudience_SetAllSequences(PokestarBriefingAudience *a
 static void PokestarBriefingAudience_PlaySE(u32 count, s32 sequence) {
     if (count < 12) {
         if (sPokestarBriefingAudienceSE[sequence][0] != 0) {
-            GFL_SndSEPlay(sPokestarBriefingAudienceSE[sequence][0]);
+            GFL_SoundSEPlay(sPokestarBriefingAudienceSE[sequence][0]);
         }
     } else {
         if (sPokestarBriefingAudienceSE[sequence][1] != 0) {
-            GFL_SndSEPlay(sPokestarBriefingAudienceSE[sequence][1]);
+            GFL_SoundSEPlay(sPokestarBriefingAudienceSE[sequence][1]);
         }
     }
 }
@@ -2122,7 +2127,7 @@ static void PokestarBriefing_UpdateAudience(PokestarBriefingWork *wk) {
             if (wk->audience.delays[i] != 0) {
                 wk->audience.delays[i]--;
             } else {
-                ClActor_SetAutoAnim(wk->audience.actors[i], TRUE);
+                CellActor_SetAutoAnim(wk->audience.actors[i], TRUE);
             }
         }
     }
@@ -2154,12 +2159,12 @@ static void PokestarBriefing_RunCredits(PokestarBriefingWork *wk) {
         break;
     case CREDITS_SHOW:
         if ((wk->text.line & 1) == 0) {
-            GFL_BGSysSetBGEnabled(1, TRUE);
-            GFL_BGSysSetBGEnabled(2, FALSE);
+            GFL_BGSystemSetBGEnabled(1, TRUE);
+            GFL_BGSystemSetBGEnabled(2, FALSE);
             G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, 0, 8);
         } else {
-            GFL_BGSysSetBGEnabled(1, FALSE);
-            GFL_BGSysSetBGEnabled(2, TRUE);
+            GFL_BGSystemSetBGEnabled(1, FALSE);
+            GFL_BGSystemSetBGEnabled(2, TRUE);
             G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2, GX_PLANEMASK_BG0, 0, 8);
         }
         wk->step = CREDITS_FADE_IN;
@@ -2176,13 +2181,13 @@ static void PokestarBriefing_RunCredits(PokestarBriefingWork *wk) {
         PokestarBriefingText_ShowCreditsWindows(&wk->text);
         wk->text.scroll++;
         PokestarBriefing_ScrollCredits(wk, wk->text.scroll, wk->layout, wk->heapId);
-        GFL_BGSysSetBGEnabled(2, TRUE);
-        GFL_BGSysSetBGEnabled(1, TRUE);
+        GFL_BGSystemSetBGEnabled(2, TRUE);
+        GFL_BGSystemSetBGEnabled(1, TRUE);
         PokestarBriefing_CheckCreditsEnd(wk);
         break;
     case CREDITS_STOP_MUSIC:
         if (wk->text.timer == 0) {
-            GFL_SndBGMRequestChange(SEQ_BGM_SILENCE_FIELD, 0xffff, 100, 95);
+            GFL_SoundBGMRequestChange(SEQ_BGM_SILENCE_FIELD, 0xffff, 100, 95);
             wk->text.timer++;
         } else if (wk->text.timer == 90) {
             wk->step = CREDITS_REACT;
@@ -2274,34 +2279,34 @@ static void PokestarBriefingText_ShowCreditsWindows(PokestarBriefingText *text) 
     }
     if (clearMode != CREDITS_CLEAR_NONE) {
         for (i = 0; i < text->windowCount; i++) {
-            BmpWin_FlushMap(text->windows[i]);
+            BmpWindow_FlushMap(text->windows[i]);
         }
         switch (clearMode) {
         case CREDITS_CLEAR_BOTH:
-            GFL_BGSysFillScrArea(1, 0, 0, 0, 32, 64, 0);
-            GFL_BGSysFillScrArea(2, 0, 0, 0, 32, 64, 0);
+            GFL_BGSystemFillScriptArea(1, 0, 0, 0, 32, 64, 0);
+            GFL_BGSystemFillScriptArea(2, 0, 0, 0, 32, 64, 0);
             break;
         case CREDITS_CLEAR_BG1_BOTTOM_AND_BG2:
-            GFL_BGSysFillScrArea(1, 0, 0, 32, 32, 32, 0);
-            GFL_BGSysFillScrArea(2, 0, 0, 0, 32, 64, 0);
+            GFL_BGSystemFillScriptArea(1, 0, 0, 32, 32, 32, 0);
+            GFL_BGSystemFillScriptArea(2, 0, 0, 0, 32, 64, 0);
             break;
         case CREDITS_CLEAR_BG2:
-            GFL_BGSysFillScrArea(2, 0, 0, 0, 32, 64, 0);
+            GFL_BGSystemFillScriptArea(2, 0, 0, 0, 32, 64, 0);
             break;
         case CREDITS_CLEAR_BG1_TOP_AND_BG2_BOTTOM:
-            GFL_BGSysFillScrArea(1, 0, 0, 0, 32, 32, 0);
-            GFL_BGSysFillScrArea(2, 0, 0, 32, 32, 32, 0);
+            GFL_BGSystemFillScriptArea(1, 0, 0, 0, 32, 32, 0);
+            GFL_BGSystemFillScriptArea(2, 0, 0, 32, 32, 32, 0);
             break;
         case CREDITS_CLEAR_BG1:
-            GFL_BGSysFillScrArea(1, 0, 0, 0, 32, 64, 0);
+            GFL_BGSystemFillScriptArea(1, 0, 0, 0, 32, 64, 0);
             break;
         case CREDITS_CLEAR_BG1_AND_BG2_TOP:
-            GFL_BGSysFillScrArea(1, 0, 0, 0, 32, 64, 0);
-            GFL_BGSysFillScrArea(2, 0, 0, 0, 32, 32, 0);
+            GFL_BGSystemFillScriptArea(1, 0, 0, 0, 32, 64, 0);
+            GFL_BGSystemFillScriptArea(2, 0, 0, 0, 32, 32, 0);
             break;
         }
-        GFL_BGSysLoadScr(1);
-        GFL_BGSysLoadScr(2);
+        GFL_BGSystemLoadScript(1);
+        GFL_BGSystemLoadScript(2);
     }
 }
 
@@ -2315,7 +2320,7 @@ static void PokestarBriefing_ScrollCredits(PokestarBriefingWork *wk, s32 scroll,
     }
     if (scroll == end + 234 && layout != CREDITS_BOTH) {
         PokestarBriefingText_LoadCreditsScreen(&wk->text, heapId, layout);
-        GFL_SndBGMRequestChange(SEQ_BGM_SILENCE_FIELD, 0xffff, 100, 95);
+        GFL_SoundBGMRequestChange(SEQ_BGM_SILENCE_FIELD, 0xffff, 100, 95);
     }
     if (scroll == end + 298 && layout != CREDITS_BOTH) {
         PokestarBriefing_React(wk, wk->param->setup);

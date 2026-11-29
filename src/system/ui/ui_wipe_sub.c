@@ -365,7 +365,7 @@ static fx32 WipeSub_GetTanHeight(s32 angle, s32 width);
 static s32 WipeSub_GetStep(s32 start, s32 end, s32 division);
 static s32 WipeSub_ClampX(s32 x, s32 offset);
 static void WipeRect_AddSteps(s32 *cur, s32 *step);
-static void WipeRect_SetSteps(s32 *cur, s32 *end, s32 *step, const u8 *startPos, const u8 *endPos, s32 division);
+static void WipeRect_SetSteps(s32 *cur, s32 *end, s32 *step, const u8 *startPos, const u8 *endPosition, s32 division);
 static void WipeBright_Init(WipeScreen *screen, BOOL cover);
 static BOOL WipeBright_Main(WipeScreen *screen);
 static BOOL WipeBright_Step(WipeBrightWork *work);
@@ -1270,19 +1270,19 @@ static void WipeRect_AddSteps(s32 *cur, s32 *step) {
     cur[3] += step[3];
 }
 
-static void WipeRect_SetSteps(s32 *cur, s32 *end, s32 *step, const u8 *startPos, const u8 *endPos, s32 division) {
+static void WipeRect_SetSteps(s32 *cur, s32 *end, s32 *step, const u8 *startPos, const u8 *endPosition, s32 division) {
     cur[0] = startPos[0] << 7;
     cur[1] = startPos[1] << 7;
     cur[2] = startPos[2] << 7;
     cur[3] = startPos[3] << 7;
-    end[0] = endPos[0];
-    end[1] = endPos[1];
-    end[2] = endPos[2];
-    end[3] = endPos[3];
-    step[0] = WipeSub_GetStep(startPos[0], endPos[0], division);
-    step[1] = WipeSub_GetStep(startPos[1], endPos[1], division);
-    step[2] = WipeSub_GetStep(startPos[2], endPos[2], division);
-    step[3] = WipeSub_GetStep(startPos[3], endPos[3], division);
+    end[0] = endPosition[0];
+    end[1] = endPosition[1];
+    end[2] = endPosition[2];
+    end[3] = endPosition[3];
+    step[0] = WipeSub_GetStep(startPos[0], endPosition[0], division);
+    step[1] = WipeSub_GetStep(startPos[1], endPosition[1], division);
+    step[2] = WipeSub_GetStep(startPos[2], endPosition[2], division);
+    step[3] = WipeSub_GetStep(startPos[3], endPosition[3], division);
 }
 
 static void WipeBright_Init(WipeScreen *screen, BOOL cover) {

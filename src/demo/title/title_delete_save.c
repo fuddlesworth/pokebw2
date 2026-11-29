@@ -147,7 +147,7 @@ static BOOL DeleteSave_Main(GameProc *proc, u32 *state, void *param, void *work)
 static BOOL DeleteSave_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_SAVEDATA_DELETE);
-    GCTX_ProcMgrReplaceProc(OVERLAY_ID(162), &TITLE_PROC_FUNCTIONS, NULL);
+    GCTX_ProcManagerReplaceProc(OVERLAY_ID(162), &TITLE_PROC_FUNCTIONS, NULL);
     return TRUE;
 }
 
@@ -219,7 +219,7 @@ static void DeleteSave_Delete(DeleteSaveWork *wk, u32 *state) {
 
     if (DeleteSave_UpdatePrint(wk) == FALSE) {
         sWaitIcon = WaitIcon_Create(NULL, wk->window, 15, 16, HEAPID_SAVEDATA_DELETE);
-        GFL_BGSysLoadScr(BmpWin_GetBGIndex(wk->window));
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(wk->window));
         GFL_VBlankSetCallback(DeleteSave_VBlank, NULL);
         save = SaveControl_GetInstance();
         GFL_OvlLoad(OVERLAY_ID(331));
@@ -249,23 +249,23 @@ static void DeleteSave_WaitWipeOut(DeleteSaveWork *wk, u32 *state) {
 }
 
 static void DeleteSave_InitVRAM(void) {
-    BGSysVRAMConfig vramConfig = {
+    BGSystemVRAMConfig vramConfig = {
         GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
         GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
         GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
     };
 
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&vramConfig);
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&vramConfig);
 }
 
 // The message window on BG 0 over a blue backdrop
 static void DeleteSave_InitBG(void) {
-    GFL_BGSysCreate(HEAPID_SAVEDATA_DELETE);
+    GFL_BGSystemCreate(HEAPID_SAVEDATA_DELETE);
     {
-        BGSysLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+        BGSystemLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
-        GFL_BGSysSetLCDConfig(&lcdConfig);
+        GFL_BGSystemSetLCDConfig(&lcdConfig);
     }
     {
         BGSetup setup = { 0,
@@ -282,53 +282,53 @@ static void DeleteSave_InitBG(void) {
                           GX_BG_AREAOVER_XLU,
                           FALSE };
 
-        GFL_BGSysCreateBG(0, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
+        GFL_BGSystemCreateBG(0, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
     }
-    GFL_BGSysResetStdPalette(0, GX_RGB(12, 12, 31));
-    GFL_BGSysResetStdPalette(4, GX_RGB(12, 12, 31));
+    GFL_BGSystemResetStdPalette(0, GX_RGB(12, 12, 31));
+    GFL_BGSystemResetStdPalette(4, GX_RGB(12, 12, 31));
 }
 
 static void DeleteSave_FreeBG(void) {
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
-    GFL_BGSysReleaseBG(0);
-    GFL_BGSysFree();
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
+    GFL_BGSystemReleaseBG(0);
+    GFL_BGSystemFree();
 }
 
 // The messages are read in language 0 while the screen is up
 static void DeleteSave_InitMessage(DeleteSaveWork *wk) {
-    wk->langId = GFL_MsgDataGetDefaultLangID();
-    GFL_MsgDataSetDefaultLangID(0);
-    wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_DELETE_SAVE, HEAPID_SAVEDATA_DELETE);
+    wk->langId = GFL_MessageDataGetDefaultLangID();
+    GFL_MessageDataSetDefaultLangID(0);
+    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_DELETE_SAVE, HEAPID_SAVEDATA_DELETE);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, HEAPID_SAVEDATA_DELETE);
-    wk->stringBuffer = GFL_StrBufCreate(1024, HEAPID_SAVEDATA_DELETE);
-    wk->tcbManager = GFL_TCBExMgrCreate(HEAPID_SAVEDATA_DELETE, HEAPID_SAVEDATA_DELETE, 1, 4);
+    wk->stringBuffer = GFL_StringBufCreate(1024, HEAPID_SAVEDATA_DELETE);
+    wk->tcbManager = GFL_TCBExManagerCreate(HEAPID_SAVEDATA_DELETE, HEAPID_SAVEDATA_DELETE, 1, 4);
     wk->keyCursor = KeyCursor_Create(15, TRUE, FALSE, HEAPID_SAVEDATA_DELETE);
 }
 
 static void DeleteSave_FreeMessage(DeleteSaveWork *wk) {
     KeyCursor_Free(wk->keyCursor);
-    GFL_TCBExMgrFree(wk->tcbManager);
-    GFL_StrBufFree(wk->stringBuffer);
+    GFL_TCBExManagerFree(wk->tcbManager);
+    GFL_StringBufFree(wk->stringBuffer);
     GFL_FontFree(wk->font);
-    GFL_MsgDataFree(wk->msgData);
-    GFL_MsgDataSetDefaultLangID(wk->langId);
+    GFL_MessageDataFree(wk->msgData);
+    GFL_MessageDataSetDefaultLangID(wk->langId);
 }
 
 static void DeleteSave_InitWindow(DeleteSaveWork *wk) {
-    BmpWin_InitAllocator(HEAPID_SAVEDATA_DELETE);
-    wk->window = BmpWin_CreateDynamic(0, 1, 19, 30, 4, 15, 1);
-    LoadSysMsgBox(0, 1, 14, 0, HEAPID_SAVEDATA_DELETE);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 15 * 0x20, 0x20, HEAPID_SAVEDATA_DELETE);
+    BmpWindow_InitAllocator(HEAPID_SAVEDATA_DELETE);
+    wk->window = BmpWindow_CreateDynamic(0, 1, 19, 30, 4, 15, 1);
+    LoadSystemMessageBox(0, 1, 14, 0, HEAPID_SAVEDATA_DELETE);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 15 * 0x20, 0x20, HEAPID_SAVEDATA_DELETE);
 }
 
 static void DeleteSave_FreeWindow(DeleteSaveWork *wk) {
-    BmpWin_Free(wk->window);
-    BmpWin_FreeAllocator();
+    BmpWindow_Free(wk->window);
+    BmpWindow_FreeAllocator();
 }
 
 static void DeleteSave_VBlankTask(TCB *tcb, void *data) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
     OS_SetIrqCheckFlag(OS_IE_V_BLANK);
 }
 
@@ -341,18 +341,18 @@ static void DeleteSave_RemoveVBlankTask(DeleteSaveWork *wk) {
 }
 
 static void DeleteSave_Print(DeleteSaveWork *wk, u32 messageId) {
-    GFL_MsgDataLoadStrbuf(wk->msgData, messageId, wk->stringBuffer);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->window), 15);
-    BmpWin_DrawFrame(wk->window, WINFRAME_TRANSFER_NONE, 1, 14);
+    GFL_MessageDataLoadStringBuffer(wk->msgData, messageId, wk->stringBuffer);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->window), 15);
+    BmpWindow_DrawFrame(wk->window, WINFRAME_TRANSFER_NONE, 1, 14);
     wk->printStream = PrintStream_Create(wk->window, 0, 0, wk->stringBuffer, wk->font, TextSpeed_GetWait(0),
                                          wk->tcbManager, 10, HEAPID_SAVEDATA_DELETE, 15);
     wk->continued = FALSE;
-    BmpWin_Transfer(wk->window);
+    BmpWindow_Transfer(wk->window);
 }
 
 // Returns FALSE once the message has ended
 static BOOL DeleteSave_UpdatePrint(DeleteSaveWork *wk) {
-    GFL_TCBExMgrUpdate(wk->tcbManager);
+    GFL_TCBExManagerUpdate(wk->tcbManager);
     KeyCursor_Update(wk->keyCursor, wk->printStream, wk->window);
     switch (PrintStream_GetState(wk->printStream)) {
     case PRINT_STREAM_RUNNING:
@@ -360,7 +360,7 @@ static BOOL DeleteSave_UpdatePrint(DeleteSaveWork *wk) {
         break;
     case PRINT_STREAM_PAUSED:
         if (wk->continued == FALSE && (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B))) {
-            GFL_SndSEPlay(SEQ_SE_MESSAGE);
+            GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             PrintStream_Continue(wk->printStream);
             wk->continued = TRUE;
         }

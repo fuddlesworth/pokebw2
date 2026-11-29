@@ -85,19 +85,19 @@ static u32 CDemoCommand_WaitFade(CDemoWork *work, const u32 *command) {
     return CDEMO_COMMAND_RESULT_YIELD;
 }
 static u32 CDemoCommand_LoadBackground(CDemoWork *work, const u32 *command) {
-    GFL_BGSysLoadArcNCGRStatic(work->arc, command[2], command[1], 0, 0, TRUE, HEAPID_CDEMO);
+    GFL_BGSystemLoadArcNCGRStatic(work->arc, command[2], command[1], 0, 0, TRUE, HEAPID_CDEMO);
     if (command[2] == 0) {
-        loadBGScrToVramByFileNoReserveNegAlign(work->arc, command[2], command[1], 0, 0, FALSE, HEAPID_CDEMO);
+        loadBGScreenToVramByFileNoReserveNegAlign(work->arc, command[2], command[1], 0, 0, FALSE, HEAPID_CDEMO);
     }
     CDemo_LoadPalette(work, command[1], command[2]);
     return CDEMO_COMMAND_RESULT_NEXT;
 }
 static u32 CDemoCommand_EnableBackground(CDemoWork *work, const u32 *command) {
-    GFL_BGSysSetBGEnabled((u8)command[1], (u8)command[2]);
+    GFL_BGSystemSetBGEnabled((u8)command[1], (u8)command[2]);
     return CDEMO_COMMAND_RESULT_NEXT;
 }
 static u32 CDemoCommand_SetBackgroundPriority(CDemoWork *work, const u32 *command) {
-    GFL_BGSysSetBGPriority((u8)command[1], (u8)command[2]);
+    GFL_BGSystemSetBGPriority((u8)command[1], (u8)command[2]);
     return CDEMO_COMMAND_RESULT_NEXT;
 }
 static u32 CDemoCommand_SetBackgroundSettings(CDemoWork *work, const u32 *command) {
@@ -129,11 +129,11 @@ static u32 CDemoCommand_Unused12(CDemoWork *work, const u32 *command) {
     return CDEMO_COMMAND_RESULT_NEXT;
 }
 static u32 CDemoCommand_ResetSound(CDemoWork *work, const u32 *command) {
-    GFL_SndBGMStopImmediate();
+    GFL_SoundBGMStopImmediate();
     return CDEMO_COMMAND_RESULT_NEXT;
 }
 static u32 CDemoCommand_PlayBGM(CDemoWork *work, const u32 *command) {
-    GFL_SndBGMStop(command[1]);
+    GFL_SoundBGMStop(command[1]);
     return CDEMO_COMMAND_RESULT_NEXT;
 }
 static u32 CDemoCommand_Unused15(CDemoWork *work, const u32 *command) {

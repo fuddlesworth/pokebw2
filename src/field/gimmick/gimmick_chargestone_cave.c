@@ -243,7 +243,7 @@ GameEvent *GimmickD06_CheckPush(Field *field, u16 dir) {
     const StoneGridPosition *positions;
     FieldActor *stone;
 
-    FieldPlayer_GetWPos(Field_GetPlayer(field), &pos);
+    FieldPlayer_GetWPosition(Field_GetPlayer(field), &pos);
     ExpandVecInGridDirection(dir, &pos, FX32_ONE << 4);
     gridX = (s16)((pos.x >> 4) / FX32_ONE);
     gridZ = (s16)((pos.z >> 4) / FX32_ONE);
@@ -254,7 +254,7 @@ GameEvent *GimmickD06_CheckPush(Field *field, u16 dir) {
             StopMark(field, i);
         }
     }
-    stone = GetFirstActorOnGPos(Field_GetActorSystem(field), gridX, gridZ, FALSE);
+    stone = GetFirstActorOnGPosition(Field_GetActorSystem(field), gridX, gridZ, FALSE);
     if (stone != NULL && GetActorUID(stone) == STONE_ACTOR_ID) {
         event = StartPush(field, stone, dir);
     }
@@ -310,36 +310,36 @@ static GameEventReturnCode PushEvent(GameEvent *event, u32 *state, void *data) {
 
     switch (*state) {
     case PUSH_STEP_START:
-        if (IsAllActorAcmdFinished(player) == TRUE) {
-            FldAct_SetAcmd(player, GetActionCommandForDirection(push->dir, ACTION_COMMAND_STAY_WALK_16F));
-            GFL_SndSEPlay(SEQ_SE_FLD_63);
+        if (IsAllActorActionCommandFinished(player) == TRUE) {
+            FieldActor_SetActionCommand(player, GetActionCommandForDirection(push->dir, ACTION_COMMAND_STAY_WALK_16F));
+            GFL_SoundSEPlay(SEQ_SE_FLD_63);
             (*state)++;
         }
         break;
     case PUSH_STEP_SLIDE:
-        if (IsAllActorAcmdFinished(push->slot->actor) == TRUE) {
+        if (IsAllActorActionCommandFinished(push->slot->actor) == TRUE) {
             if (push->distance > 0) {
-                u16 acmd = ACTION_COMMAND_WALK_16F;
+                u16 actionCommand = ACTION_COMMAND_WALK_16F;
 
                 if (push->distance <= 1) {
-                    acmd = ACTION_COMMAND_WALK_4F;
+                    actionCommand = ACTION_COMMAND_WALK_4F;
                 } else if (push->distance <= 2) {
-                    acmd = ACTION_COMMAND_WALK_4F;
+                    actionCommand = ACTION_COMMAND_WALK_4F;
                 } else if (push->distance <= 4) {
-                    acmd = ACTION_COMMAND_WALK_8F;
+                    actionCommand = ACTION_COMMAND_WALK_8F;
                 }
-                FldAct_SetAcmd(push->slot->actor, GetActionCommandForDirection(push->dir, acmd));
+                FieldActor_SetActionCommand(push->slot->actor, GetActionCommandForDirection(push->dir, actionCommand));
                 push->distance--;
             } else {
-                GFL_SndSEPlay(SEQ_SE_FLD_50);
+                GFL_SoundSEPlay(SEQ_SE_FLD_50);
                 (*state)++;
             }
         }
         break;
     case PUSH_STEP_FINISH:
-        if (FldAct_CheckAcmdEnd(player) == TRUE) {
-            FldAct_EndAcmd(push->slot->actor);
-            FldAct_EndAcmd(player);
+        if (FieldActor_CheckActionCommandEnd(player) == TRUE) {
+            FieldActor_EndActionCommand(push->slot->actor);
+            FieldActor_EndActionCommand(player);
             StoneTask_FollowFreezeLoop(push->slot->effect);
             return GAMEEVENT_DONE;
         }
@@ -361,9 +361,9 @@ static GameEventReturnCode BlockedEvent(GameEvent *event, u32 *state, void *data
 
     switch (*state) {
     case BLOCKED_STEP_START:
-        if (IsAllActorAcmdFinished(player) == TRUE) {
-            FldAct_SetAcmd(player, GetActionCommandForDirection(push->dir, ACTION_COMMAND_STAY_WALK_16F));
-            GFL_SndSEPlay(SEQ_SE_WALL_HIT);
+        if (IsAllActorActionCommandFinished(player) == TRUE) {
+            FieldActor_SetActionCommand(player, GetActionCommandForDirection(push->dir, ACTION_COMMAND_STAY_WALK_16F));
+            GFL_SoundSEPlay(SEQ_SE_WALL_HIT);
             (*state)++;
         }
     case BLOCKED_STEP_END_EFFECT:
@@ -376,8 +376,8 @@ static GameEventReturnCode BlockedEvent(GameEvent *event, u32 *state, void *data
         }
         (*state)++;
     case BLOCKED_STEP_FINISH:
-        if (FldAct_CheckAcmdEnd(player) == TRUE) {
-            FldAct_EndAcmd(player);
+        if (FieldActor_CheckActionCommandEnd(player) == TRUE) {
+            FieldActor_EndActionCommand(player);
             return GAMEEVENT_DONE;
         }
         break;
@@ -389,7 +389,7 @@ static void InitStoneAt(StoneWork *work, StoneSlot *slot, int x, int z) {
     VecFx32 pos;
 
     slot->actor = CreateStone(work->field, x, z);
-    CopyActorWPos(slot->actor, &pos);
+    CopyActorWPosition(slot->actor, &pos);
     slot->effect = StoneTask_StartFollow(Field_GetFieldEffects(work->field), &pos, slot->actor);
     if (IsNextToElectricRock(work, slot) == TRUE) {
         StoneTask_FollowFreezeLoop(slot->effect);
@@ -400,7 +400,7 @@ static void InitStoneActor(StoneWork *work, StoneSlot *slot, FieldActor *actor) 
     VecFx32 pos;
 
     slot->actor = actor;
-    CopyActorWPos(actor, &pos);
+    CopyActorWPosition(actor, &pos);
     slot->effect = StoneTask_StartFollow(Field_GetFieldEffects(work->field), &pos, slot->actor);
     if (IsNextToElectricRock(work, slot) == TRUE) {
         StoneTask_FollowFreezeLoop(slot->effect);
@@ -422,9 +422,9 @@ static BOOL ProbeElectricRock(StoneWork *work, StoneSlot *slot, u16 dir, u16 max
     u32 tileType;
     u32 walkable;
 
-    x = GetGPosX(actor);
+    x = GetGPositionX(actor);
     y = FieldActor_GetGPositionY(actor);
-    z = GetGPosZ(actor);
+    z = GetGPositionZ(actor);
     walkable = 1;
     do {
         AdjusGridXZByDirection(dir, &x, &z, 1);

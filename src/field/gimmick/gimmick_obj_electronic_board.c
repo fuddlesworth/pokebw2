@@ -156,17 +156,17 @@ void ElectronicBoard_SetTime(Elboard *state, fx32 time) {
             frames[i] = 0;
         }
         message->elapsed = frames[i] << FX32_SHIFT;
-        GFL_G3DActorSetAnmFrame(message->actor, message->animation, &message->elapsed);
+        GFL_G3DActorSetAnimFrame(message->actor, message->animation, &message->elapsed);
         if (message->active) {
-            GFL_G3DActorBindAnm(message->actor, message->animation);
+            GFL_G3DActorBindAnim(message->actor, message->animation);
         } else {
-            GFL_G3DActorUnbindAnm(message->actor, message->animation);
+            GFL_G3DActorUnbindAnim(message->actor, message->animation);
         }
     }
     if (state->count != 0 && wholeFrames == 0) {
         message = state->messages[0];
         message->active = TRUE;
-        GFL_G3DActorBindAnm(message->actor, message->animation);
+        GFL_G3DActorBindAnim(message->actor, message->animation);
     }
     for (i = 0; i < state->count; i++) {
         next = (i + 1) % state->count;
@@ -179,7 +179,7 @@ void ElectronicBoard_SetTime(Elboard *state, fx32 time) {
 ElboardMessage *ElectronicBoardMessage_Create(Elboard *state, const ElboardMessageArg *arg, u32 index) {
     ElboardMessage *message =
         GFL_HeapAllocate(state->heapId, sizeof(ElboardMessage), FALSE, "gimmick_obj_elboard.c", 0x17f);
-    MsgData *msgData = GFL_MsgSysLoadData(FALSE, arg->messageArc, arg->messageFile, state->heapId);
+    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, arg->messageArc, arg->messageFile, state->heapId);
     StrBuf *text;
     StrBuf *format;
     s32 width;
@@ -190,20 +190,20 @@ ElboardMessage *ElectronicBoardMessage_Create(Elboard *state, const ElboardMessa
     s32 gap;
 
     if (arg->wordSet != NULL) {
-        text = GFL_StrBufCreate(0xc0, state->heapId);
-        format = GFL_MsgDataLoadStrbufNew(msgData, arg->messageId);
-        GFL_WordSetFormatStrbuf(arg->wordSet, text, format);
+        text = GFL_StringBufCreate(0xc0, state->heapId);
+        format = GFL_MessageDataLoadStringBufferNew(msgData, arg->messageId);
+        GFL_WordSetFormatStringBuffer(arg->wordSet, text, format);
         GFL_HeapFree(format);
     } else {
-        text = GFL_MsgDataLoadStrbufNew(msgData, arg->messageId);
+        text = GFL_MessageDataLoadStringBufferNew(msgData, arg->messageId);
     }
     width = GFL_FontGetBlockWidth(text, state->font, 1);
     message->scoreboard =
         ElectronicScoreboard_Create(GFL_G3DMdlGetTexResource(GFL_G3DActorGetMdl(state->actor)), arg->name, arg->plName,
                                     text, (u16)(state->textOffset * 14), 1, state->heapId);
     GFL_HeapFree(text);
-    GFL_MsgDataFree(msgData);
-    frameCount = NNS_G3dAnmObjGetNumFrame(GFL_G3DAnmGetRenderObj(GFL_G3DActorGetAnm(state->actor, arg->animation)));
+    GFL_MessageDataFree(msgData);
+    frameCount = NNS_G3dAnmObjGetNumFrame(GFL_G3DAnimGetRenderObj(GFL_G3DActorGetAnim(state->actor, arg->animation)));
     start = state->textOffset * 13;
     end = start + width;
     length = end - start;
@@ -219,8 +219,8 @@ ElboardMessage *ElectronicBoardMessage_Create(Elboard *state, const ElboardMessa
     message->nextMessageTriggered = FALSE;
     message->actor = state->actor;
     message->animation = arg->animation;
-    GFL_G3DActorUnbindAnm(message->actor, message->animation);
-    GFL_G3DActorResetAnmFrame(message->actor, message->animation);
+    GFL_G3DActorUnbindAnim(message->actor, message->animation);
+    GFL_G3DActorResetAnimFrame(message->actor, message->animation);
     return message;
 }
 
@@ -234,8 +234,8 @@ void ElectronicBoardMessage_Start(ElboardMessage *message) {
         message->active = TRUE;
         message->nextMessageTriggered = FALSE;
         message->elapsed = 0;
-        GFL_G3DActorBindAnm(message->actor, message->animation);
-        GFL_G3DActorResetAnmFrame(message->actor, message->animation);
+        GFL_G3DActorBindAnim(message->actor, message->animation);
+        GFL_G3DActorResetAnimFrame(message->actor, message->animation);
     }
 }
 
@@ -244,7 +244,7 @@ void ElectronicBoard_UpdateMessage(Elboard *state, ElboardMessage *message, u32 
 
     if (message->active == TRUE) {
         ElectronicScoreboard_Update(message->scoreboard);
-        GFL_G3DActorStepAnmFrame(message->actor, message->animation, frameStep);
+        GFL_G3DActorStepAnimFrame(message->actor, message->animation, frameStep);
         message->elapsed += frameStep;
         if (message->triggerTime < message->elapsed && message->nextMessageTriggered != TRUE) {
             next = (message->index + 1) % state->count;
@@ -263,13 +263,13 @@ void ElectronicBoard_UpdateMessage(Elboard *state, ElboardMessage *message, u32 
 void ElectronicBoardMessage_Stop(ElboardMessage *message) {
     if (message->active == TRUE) {
         message->active = FALSE;
-        GFL_G3DActorUnbindAnm(message->actor, message->animation);
-        GFL_G3DActorResetAnmFrame(message->actor, message->animation);
+        GFL_G3DActorUnbindAnim(message->actor, message->animation);
+        GFL_G3DActorResetAnimFrame(message->actor, message->animation);
     }
 }
 
 BOOL GimmickGateZoneData_Load(GimmickGateZoneData *dest, u32 arcId, u32 fileId) {
-    GFL_ArcSysReadRange(dest, arcId, fileId, 0, 0x7c);
+    GFL_ArcSystemReadRange(dest, arcId, fileId, 0, 0x7c);
     return TRUE;
 }
 
@@ -382,7 +382,7 @@ GameEvent *GimmickGateEvent_Create(GameSystem *gsys, Field *field, u32 duration)
 }
 
 BOOL GimmickGateBoardEntry_Load(GimmickGateBoardEntry *entry, u32 arcId, u32 fileId) {
-    GFL_ArcSysReadRange(entry, arcId, fileId, 0, 0x24);
+    GFL_ArcSystemReadRange(entry, arcId, fileId, 0, 0x24);
     return TRUE;
 }
 

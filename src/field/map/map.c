@@ -177,9 +177,9 @@ static const GXRgb FIELD_DEFAULT_EDGE_COLOR_TABLE[8] = {
     0x294a, 0x294a, 0x294a, 0x294a, 0x294a, 0x294a, 0x294a, 0x294a
 };
 
-static const BGSysLCDConfig FIELD_LCD_CONFIG = { 1, 0, 0, TRUE };
+static const BGSystemLCDConfig FIELD_LCD_CONFIG = { 1, 0, 0, TRUE };
 
-static const ClActSysSetup FIELD_CELL_ACTOR_SETUP = {
+static const CellActorSystemSetup FIELD_CELL_ACTOR_SETUP = {
     0, 0, 0, 0x200, 4, 0x7c, 4, 0x7c, 0, 0x48, 0x40, 0x40, 0x40, 0x10, 0x10,
 };
 
@@ -191,7 +191,7 @@ static const u32 FIELD_DEFAULT_FOG_TABLE[8] = {
 
 static const GXRgb FIELD_STD_PALETTE[16] = { 0x7ffe };
 
-static const BGSysVRAMConfig FIELD_MAP_VRAM_CONFIG = { 8, 0, 0x80, 0, 0x10, 0, 0x100, 0, 7, 0x40, 0x100010, 0x10 };
+static const BGSystemVRAMConfig FIELD_MAP_VRAM_CONFIG = { 8, 0, 0x80, 0, 0x10, 0, 0x100, 0, 7, 0x40, 0x100010, 0x10 };
 
 static const FieldRoutine FIELD_MAP_ROUTINES[][2] = {
     { FieldRoutine_Open, FieldRoutine_Open },
@@ -255,15 +255,15 @@ Field *Field_Create(GameSystem *gsys, HeapID heapId) {
         }
     } else if (AreaData_IsJoinAvenue(areaId)) {
         season = GameData_GetJoinAvenueSeason(field->gameData);
-    } else if (AreaData_IsWbt(areaId)) {
-        WbtSystem **wbt = GameData_GetWbtSystemPtr(field->gameData);
+    } else if (AreaData_IsWorldTournament(areaId)) {
+        WbtSystem **worldTournament = GameData_GetWorldTournamentSystemPtr(field->gameData);
 
-        if (wbt != NULL && *wbt != NULL) {
-            season = GetPWTSeason(*wbt);
+        if (worldTournament != NULL && *worldTournament != NULL) {
+            season = GetPWTSeason(*worldTournament);
         }
     }
     field->areaData = AreaData_Create(heapId, areaId, season);
-    ResortWork_UpdateRecords(GameData_GetResortWork(field->gameData), GameData_GetSaveControl(field->gameData));
+    JoinAvenueWork_UpdateRecords(GameData_GetJoinAvenueWork(field->gameData), GameData_GetSaveControl(field->gameData));
     field->controlVTable = GetZoneFieldMapControlVTable(field->zoneId);
     return field;
 }
@@ -274,25 +274,26 @@ void Field_Free(Field *field) {
     AreaData_Free(field->areaData);
     GFL_HeapFree(field);
     GSYS_SetField(gsys, NULL);
-    WmIcon_SetPos(0, 0);
+    WmIcon_SetPosition(0, 0);
 }
 
 u32 FieldRoutine_Open(GameSystem *gsys, Field *field) {
     HeapID heapId = field->heapId;
 
-    GFL_BGSysSetVRAMBanks(&FIELD_MAP_VRAM_CONFIG);
+    GFL_BGSystemSetVRAMBanks(&FIELD_MAP_VRAM_CONFIG);
     FieldG2D_Init(field);
-    ClActSys_Create(&FIELD_CELL_ACTOR_SETUP, &FIELD_MAP_VRAM_CONFIG, HEAPID_FIELD_CLACT);
-    GFL_BGSysSetBGEnabledA(0x10, TRUE);
-    GFL_BGSysSetBGEnabledB(0x10, TRUE);
-    BmpWin_InitAllocator(heapId);
+    CellActorSystem_Create(&FIELD_CELL_ACTOR_SETUP, &FIELD_MAP_VRAM_CONFIG, HEAPID_FIELD_CELL_ACTOR);
+    GFL_BGSystemSetBGEnabledA(0x10, TRUE);
+    GFL_BGSystemSetBGEnabledB(0x10, TRUE);
+    BmpWindow_InitAllocator(heapId);
     GFL_TextRndInitColorIndexLUT();
-    GFL_G3DSysCreate(0, 3, 0, 1, FX32_ONE, field->heapId, FieldG3D_InitCallback);
+    GFL_G3DSystemCreate(0, 3, 0, 1, FX32_ONE, field->heapId, FieldG3D_InitCallback);
     FieldG3D_Init(field);
     field->g3DMapper = FieldG3DMapper_Create(field->heapId, GameData_GetSeason(field->gameData));
     field->asyncActorMatLoadTCB = GFL_VBlankTCBAdd(FieldActorSystem_AsyncMatLoadTCBFunction, field, 0);
-    field->tcbManagerHeap = GFL_HeapAllocate(heapId, GFL_TCBMgrCalcAllocSize(0x20), FALSE, "fieldmap.c", 0x2bf);
-    field->tcbManager = GFL_TCBMgrCreate(0x20, field->tcbManagerHeap);
+    field->tcbManagerHeap =
+        GFL_HeapAllocate(heapId, GFL_TCBManagerCalculationAllocSize(0x20), FALSE, "fieldmap.c", 0x2bf);
+    field->tcbManager = GFL_TCBManagerCreate(0x20, field->tcbManagerHeap);
     field->taskManager = FieldTaskManager_Create(10, field->heapId);
     field->dispControl = FieldDisplayControl_Create(field->heapId);
     if (GetZoneIsUnionRoom(field->zoneId) == TRUE || IsZone150Or151(field->zoneId) == TRUE) {
@@ -314,7 +315,7 @@ u32 FieldRoutine_MapLoad(GameSystem *gsys, Field *field) {
         field->messageBGSystem = CreateFieldMessageBGSystem(field->heapId, field->g3dCamera);
         field->moneyWin = NULL;
         field->placeName = FieldPlaceName_Create(gsys, HEAPID_FIELD_PLACE_NAME, field->messageBGSystem);
-        field->funfestMissionInfo = FieldFMissionInfo_Create(gsys, field->heapId);
+        field->funfestMissionInfo = FieldFunfestMissionInfo_Create(gsys, field->heapId);
         field->skillMapEffect = FieldSkillMapEffect_Create(
             FieldStatus_GetFlashPerms(GameData_GetFieldStatus(field->gameData)), field->heapId);
         field->cameraSystem = FieldCamera_Create(GetZoneDefaultCameraIndex(field->zoneId), 0, field->g3dCamera,
@@ -351,7 +352,7 @@ u32 FieldRoutine_MapLoad(GameSystem *gsys, Field *field) {
         }
         field->objectProjectionMatrixOffset = GetObjectProjectionMatrixOffset(field->zoneId);
         FieldCameraBoundary_ChangeZone(field, field->zoneId, field->heapId);
-        field->fesGimmick = FesGimmick_Create(gsys, field, field->heapId);
+        field->funfestGimmick = FunfestGimmick_Create(gsys, field, field->heapId);
         break;
     }
     case MAP_LOAD_ACTORS:
@@ -361,16 +362,16 @@ u32 FieldRoutine_MapLoad(GameSystem *gsys, Field *field) {
         FieldEffects_SetLuminanceTable(field->fieldEffects, FieldPalaceSystem_GetLuminanceTable(field->palaceSystem));
         FieldEffects_Load(field->fieldEffects, STATIC_LOADED_FIELD_EFFECT_IDS, STATIC_LOADED_FIELD_EFFECT_COUNT);
         if (GetZoneIsUnionRoom(field->zoneId) == TRUE || IsZone150Or151(field->zoneId) == TRUE) {
-            field->unionEffect = UnionEff_Create(field->heapId);
+            field->unionEffect = UnionEffect_Create(field->heapId);
         }
         break;
     case MAP_LOAD_PLAYER: {
         PlayerState *playerState = GSYS_GetPlayerState(gsys);
-        u16 dir = PlayerState_CalcDirection(playerState);
+        u16 dir = PlayerState_CalculationDirection(playerState);
         VecFx32 *pos = &playerState->position;
         u8 season;
 
-        if (FieldPlayerState_GetExState(playerState) == FLD_PLAYER_EXSTATE_CYCLING &&
+        if (FieldPlayerState_GetExState(playerState) == FIELD_PLAYER_EXSTATE_CYCLING &&
             !GetZoneFlagsEnableCycling(field->zoneId)) {
             SetPlayerSpecialState(playerState, 0);
         }
@@ -411,12 +412,12 @@ u32 FieldRoutine_MapLoad(GameSystem *gsys, Field *field) {
         break;
     case MAP_LOAD_SYSTEMS:
         field->encounterSystem = EncounterSystem_Create(field);
-        GameCommSys_FieldCreate(GSYS_GetGameCommSystem(gsys), field);
+        GameCommSystem_FieldCreate(GSYS_GetGameCommSystem(gsys), field);
         field->asyncProcManager = FieldAsyncProcManager_Create(field, field->heapId, 0x20);
         field->particleSystem = FieldParticle_Create(HEAPID_FIELD_PARTICLE);
         field->g3dCutin = Field3DCutin_Create(HEAPID_FIELD_PARTICLE, field->particleSystem);
         field->encEff = EncounterEffect_Create(field->heapId, field);
-        FesGimmick_BindPlayer(field->fesGimmick, field->fieldEffects, field->player);
+        FunfestGimmick_BindPlayer(field->funfestGimmick, field->fieldEffects, field->player);
         field->dayCare =
             DayCare_Create(field->heapId, field, getDaycareBlockAddress(GameData_GetSaveControl(field->gameData)));
         Field_LoadSceneArea(field, field->zoneId);
@@ -447,7 +448,7 @@ u32 FieldRoutine_MapSpawnFinish(GameSystem *gsys, Field *field) {
         FieldG3D_Update(field);
         FieldG3D_RenderPhase1(field);
         FieldG3D_RenderPhase2(field);
-        ClActSys_Draw();
+        CellActorSystem_Draw();
         if (field->messageBGSystem != NULL) {
             MessageBGPrinter_Main(field->messageBGSystem);
         }
@@ -456,7 +457,7 @@ u32 FieldRoutine_MapSpawnFinish(GameSystem *gsys, Field *field) {
         field->subroutinePhase++;
     case MAP_SPAWN_SCRIPTS:
         if (FieldStatus_CheckContinueFlag(GameData_GetFieldStatus(field->gameData)) == TRUE &&
-            IsZoneTwoPassLoad(field->zoneId) == TRUE && GFL_SndIsLoadThreadRunning()) {
+            IsZoneTwoPassLoad(field->zoneId) == TRUE && GFL_SoundIsLoadThreadRunning()) {
             return FIELD_ROUTINE_CONTINUE;
         }
         if (FieldStatus_GetNewLoadFlag(GameData_GetFieldStatus(field->gameData))) {
@@ -467,7 +468,7 @@ u32 FieldRoutine_MapSpawnFinish(GameSystem *gsys, Field *field) {
         }
         FieldStatus_SetContinueFlag(GameData_GetFieldStatus(field->gameData), FALSE);
         FieldG3DMapper_UpdateSync(field->g3DMapper);
-        FesGimmick_OnZoneEnter(field->fesGimmick);
+        FunfestGimmick_OnZoneEnter(field->funfestGimmick);
         if (GetZoneIsUnionRoom(field->zoneId) == TRUE || IsZone150Or151(field->zoneId) == TRUE) {
             GSYS_SetEventProvider(gsys, FieldEventProvider_UnionRoom, field);
         } else if (Field_GetControllerTypeID(field) == FIELD_MAP_CONTROL_TYPE_NO_GRID) {
@@ -486,14 +487,14 @@ u32 FieldRoutine_MapSpawnFinish(GameSystem *gsys, Field *field) {
 
 u32 FieldRoutine_Run(GameSystem *gsys, Field *field) {
     if (GSYS_GetNowEvent(field->gameSystem) == NULL) {
-        FieldStatus_SetBusyFlag(GameData_GetFieldStatus(field->gameData), FLD_STATUS_BUSY_NONE);
+        FieldStatus_SetBusyFlag(GameData_GetFieldStatus(field->gameData), FIELD_STATUS_BUSY_NONE);
     }
     if (GameData_CheckEventsPaused(field->gameData)) {
         return FIELD_ROUTINE_CONTINUE;
     }
     if (field->effectRunningFlag) {
         Field_RenderStart(field);
-        ClActSys_Draw();
+        CellActorSystem_Draw();
         return FIELD_ROUTINE_CONTINUE;
     }
     GCTX_HIDResetFrameCount();
@@ -506,7 +507,7 @@ u32 FieldRoutine_Run(GameSystem *gsys, Field *field) {
         PlaceName_Main(field->placeName);
     }
     if (field->funfestMissionInfo != NULL) {
-        FieldFMissionInfo_Update(field->funfestMissionInfo);
+        FieldFunfestMissionInfo_Update(field->funfestMissionInfo);
     }
     FieldSkillMapEffect_Update(field->skillMapEffect);
     FieldPlayer_SyncState(field->player);
@@ -522,13 +523,13 @@ u32 FieldRoutine_Run(GameSystem *gsys, Field *field) {
     Field_UpdateGimmick(field);
     FieldEffects_Update(field->fieldEffects);
     if (field->unionEffect != NULL) {
-        UnionEff_Update(field->unionEffect);
+        UnionEffect_Update(field->unionEffect);
     }
     FieldAsyncProcManager_Update(field->asyncProcManager);
     if (field->messageBGSystem != NULL) {
         MessageBGPrinter_Main(field->messageBGSystem);
     }
-    GFL_TCBMgrUpdate(field->tcbManager);
+    GFL_TCBManagerUpdate(field->tcbManager);
     FieldTaskManager_Update(field->taskManager);
     if (field->playerPositionPtr != NULL) {
         field->playerPos = *field->playerPositionPtr;
@@ -536,13 +537,13 @@ u32 FieldRoutine_Run(GameSystem *gsys, Field *field) {
     FieldG3DMapper_SetPlayerPosition(field->g3DMapper, &field->playerPos);
     FieldG3D_Update(field);
     PleasureBoat_AckEvent(*GameData_GetPleasureBoatPtr(field->gameData));
-    ClActSys_Draw();
+    CellActorSystem_Draw();
     Field_RenderStart(field);
     return FIELD_ROUTINE_CONTINUE;
 }
 
 void Field_RenderStart(Field *field) {
-    GFL_G3DSysResetGeometryCounter();
+    GFL_G3DSystemResetGeometryCounter();
     FieldCamera_CalculationTransform(field->cameraSystem, GCTX_HIDGetHeldKeys());
     field->actorYOffset = Field_CalculationActorYOffset(field);
     MI_SetMainMemoryPriority(MI_PROCESSOR_ARM9);
@@ -566,7 +567,7 @@ u32 FieldRoutine_RunAltFrame(GameSystem *gsys, Field *field) {
         PlaceName_Draw(field->placeName);
     }
     if (field->funfestMissionInfo != NULL) {
-        FieldFMissionInfo_UpdateDisplay(field->funfestMissionInfo);
+        FieldFunfestMissionInfo_UpdateDisplay(field->funfestMissionInfo);
     }
     MI_SetMainMemoryPriority(MI_PROCESSOR_ARM9);
     FieldG3D_RenderPhase2(field);
@@ -578,16 +579,16 @@ u32 FieldRoutine_RunAltFrame(GameSystem *gsys, Field *field) {
 u32 FieldRoutine_MapUnload(GameSystem *gsys, Field *field) {
     GameData *gameData;
 
-    FesGimmick_DeleteSparkles(field->fesGimmick);
+    FunfestGimmick_DeleteSparkles(field->funfestGimmick);
     EncounterEffect_Free(field->encEff);
     Field3DCutin_Free(field->g3dCutin);
     FieldParticle_Free(field->particleSystem);
     GSYS_SetEventProvider(gsys, NULL, NULL);
     FieldPlayer_SyncState(field->player);
     FieldAsyncProcManager_Free(field->asyncProcManager);
-    GameCommSys_FieldDelete(GSYS_GetGameCommSystem(gsys), field);
+    GameCommSystem_FieldDelete(GSYS_GetGameCommSystem(gsys), field);
     if (field->funfestMissionInfo != NULL) {
-        FieldFMissionInfo_Free(field->funfestMissionInfo);
+        FieldFunfestMissionInfo_Free(field->funfestMissionInfo);
     }
     if (field->placeName != NULL) {
         FieldPlaceName_Free(field->placeName);
@@ -601,7 +602,7 @@ u32 FieldRoutine_MapUnload(GameSystem *gsys, Field *field) {
     GameData_SetLastSubscreen(gameData, FieldSubscreen_Free(field->subscreen));
     FieldEffects_Free(field->fieldEffects);
     if (field->unionEffect != NULL) {
-        UnionEff_Free(field->unionEffect);
+        UnionEffect_Free(field->unionEffect);
         field->unionEffect = NULL;
     }
     FieldWeather_Delete(field->weatherSystem);
@@ -617,11 +618,11 @@ u32 FieldRoutine_MapUnload(GameSystem *gsys, Field *field) {
     field->controlVTable->free(field);
     Field_ResetController(field);
     Field_SuspendActorSystem(field);
-    FesGimmick_Free(field->fesGimmick);
+    FunfestGimmick_Free(field->funfestGimmick);
     FieldPlayer_Free(field->player);
     FieldG3DMapper_FreeMap(field->g3DMapper);
     if (field->moneyWin != NULL) {
-        MsgBGPrinter_DeleteMsgWin(field->moneyWin);
+        MessageBGPrinter_DeleteMessageWindow(field->moneyWin);
     }
     if (field->messageBGSystem != NULL) {
         MessageBGPrinter_Delete(field->messageBGSystem);
@@ -634,7 +635,7 @@ u32 FieldRoutine_MapUnload(GameSystem *gsys, Field *field) {
 }
 
 u32 FieldRoutine_Close(GameSystem *gsys, Field *field) {
-    GFL_TCBMgrDelete(field->tcbManager);
+    GFL_TCBManagerDelete(field->tcbManager);
     GFL_HeapFree(field->tcbManagerHeap);
     FieldDisplayControl_Free(field->dispControl);
     field->dispControl = NULL;
@@ -642,8 +643,8 @@ u32 FieldRoutine_Close(GameSystem *gsys, Field *field) {
     GFL_TCBRemove(field->asyncActorMatLoadTCB);
     FieldG3DMapper_Free(field->g3DMapper);
     FieldG3D_Free(field);
-    ClActSys_Delete();
-    BmpWin_FreeAllocator();
+    CellActorSystem_Delete();
+    BmpWindow_FreeAllocator();
     Field_FreeGraphicsSystems(field);
     if (GetZoneIsUnionRoom(field->zoneId) == TRUE || IsZone150Or151(field->zoneId) == TRUE) {
         GFL_OvlUnload(OVERLAY_ID(34));
@@ -690,13 +691,13 @@ BOOL Field_ToggleCycling(Field *field) {
     BOOL changed = FALSE;
     u32 exState = FieldPlayer_GetExState(field->player);
 
-    if (exState == FLD_PLAYER_EXSTATE_CYCLING) {
-        FieldPlayer_SetSpecialSeq(field->player, 1);
+    if (exState == FIELD_PLAYER_EXSTATE_CYCLING) {
+        FieldPlayer_SetSpecialSequence(field->player, 1);
         changed = TRUE;
     } else if (exState == FIELD_PLAYER_EXSTATE_NONE) {
         changed = TRUE;
-        GFL_SndSEPlay(SEQ_SE_BICYCLE);
-        FieldPlayer_SetSpecialSeq(field->player, 2);
+        GFL_SoundSEPlay(SEQ_SE_BICYCLE);
+        FieldPlayer_SetSpecialSequence(field->player, 2);
         RecordAddOne(GameData_GetRecords(field->gameData), 3);
     }
 
@@ -706,7 +707,7 @@ BOOL Field_ToggleCycling(Field *field) {
     return changed;
 }
 
-FieldMsgBG *Field_GetMsgBGSys(Field *field) {
+FieldMsgBG *Field_GetMessageBGSystem(Field *field) {
     return field->messageBGSystem;
 }
 
@@ -794,11 +795,11 @@ FieldG3DObjSystem *Field_GetG3DObjSystem(Field *field) {
     return field->g3DObjSystem;
 }
 
-UnionEffect *Field_GetUnionEff(Field *field) {
+UnionEffect *Field_GetUnionEffect(Field *field) {
     return field->unionEffect;
 }
 
-EncountSystem *Field_GetEncountSystem(Field *field) {
+EncountSystem *Field_GetEncounterSystem(Field *field) {
     return field->encounterSystem;
 }
 
@@ -818,8 +819,8 @@ PlaceName *Field_GetPlaceName(Field *field) {
     return field->placeName;
 }
 
-FesGimmick *Field_GetFesGimmick(Field *field) {
-    return field->fesGimmick;
+FesGimmick *Field_GetFunfestGimmick(Field *field) {
+    return field->funfestGimmick;
 }
 
 FieldAsyncProcManager *Field_GetAsyncProcManager(Field *field) {
@@ -859,16 +860,16 @@ AreaData *Field_GetAreaData(Field *field) {
 }
 
 void FieldG2D_Init(Field *field) {
-    GFL_BGSysCreate(field->heapId);
-    GFL_BGSysUploadStdPalette(0, FIELD_STD_PALETTE, 0x20, 0);
-    GFL_BGSysUploadStdPalette(4, FIELD_STD_PALETTE, 0x20, 0);
-    GFL_BGSysSetDisplayLayout(1);
-    GFL_BGSysEnableEngines();
+    GFL_BGSystemCreate(field->heapId);
+    GFL_BGSystemUploadStdPalette(0, FIELD_STD_PALETTE, 0x20, 0);
+    GFL_BGSystemUploadStdPalette(4, FIELD_STD_PALETTE, 0x20, 0);
+    GFL_BGSystemSetDisplayLayout(1);
+    GFL_BGSystemEnableEngines();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
 }
 
 void FieldG2D_SetLCDConfig(void) {
-    GFL_BGSysSetLCDConfig(&FIELD_LCD_CONFIG);
+    GFL_BGSystemSetLCDConfig(&FIELD_LCD_CONFIG);
 }
 
 void FieldG2D_Prepare3DSurface(Field *field) {
@@ -876,7 +877,7 @@ void FieldG2D_Prepare3DSurface(Field *field) {
 
     MAT2_SetScaleRot(&mtx, 0, FX32_ONE, FX32_ONE, MAT2_ROT_IDX);
     G2_SetBG2Affine(&mtx, 0, 0, 0, 0);
-    GFL_BGSysSet3DBGPriority(3);
+    GFL_BGSystemSet3DBGPriority(3);
     MessageBGPrinter_SetupBg(field->messageBGSystem);
 }
 
@@ -885,19 +886,19 @@ void FieldG2D_Prepare3DSurfaceDelayed(Field *field) {
 
     MAT2_SetScaleRot(&mtx, 0, FX32_ONE, FX32_ONE, MAT2_ROT_IDX);
     G2_SetBG2Affine(&mtx, 0, 0, 0, 0);
-    GFL_BGSysSet3DBGPriority(3);
+    GFL_BGSystemSet3DBGPriority(3);
     MessageBGPrinter_SetupBgDelayed(field->messageBGSystem);
 }
 
-FieldDispControl *FieldG2D_GetDispControl(Field *field) {
+FieldDispControl *FieldG2D_GetDisplayControl(Field *field) {
     return field->dispControl;
 }
 
 void Field_FreeGraphicsSystems(Field *field) {
-    GFL_BGSysSetDisplayLayout(1);
+    GFL_BGSystemSetDisplayLayout(1);
     NNS_G3dGeFlushBuffer();
-    GFL_G3DSysFree();
-    GFL_BGSysFree();
+    GFL_G3DSystemFree();
+    GFL_BGSystemFree();
 }
 
 void FieldG3D_InitCallback(void) {
@@ -912,7 +913,7 @@ void FieldG3D_InitCallback(void) {
     G3X_SetEdgeColorTable(FIELD_DEFAULT_EDGE_COLOR_TABLE);
     G3X_EdgeMarking(FALSE);
     G3_ViewPort(0, 0, 255, 191);
-    GFL_G3DSysSetSwapBufferParams(GX_SORTMODE_MANUAL, GX_BUFFERMODE_Z);
+    GFL_G3DSystemSetSwapBufferParams(GX_SORTMODE_MANUAL, GX_BUFFERMODE_Z);
 }
 
 // The field's camera at its default place: a 40-degree perspective at 4:3, from 1 to 1024 units
@@ -928,15 +929,15 @@ void FieldG3D_Init(Field *field) {
     BillboardActorScene *scene;
 
     field->actorBillboardActor =
-        BillboardActorSys_Create(0x40, 0x80, FieldActorSystem_VRAMUploadFunction, field->heapId);
-    scene = BillboardActorSys_GetScene(field->actorBillboardActor);
+        BillboardActorSystem_Create(0x40, 0x80, FieldActorSystem_VRAMUploadFunction, field->heapId);
+    scene = BillboardActorSystem_GetScene(field->actorBillboardActor);
     BillboardActorScene_SetGeomOrigin(scene, 2);
     BillboardActorScene_SetTexcoordOffset(scene, 0, -0xa00);
     field->effectBillboardActor =
-        BillboardActorSys_Create(0x3a, 0x50, FieldActorSystem_VRAMUploadFunction, field->heapId);
+        BillboardActorSystem_Create(0x3a, 0x50, FieldActorSystem_VRAMUploadFunction, field->heapId);
     field->wildEffectBillboardActor =
-        BillboardActorSys_Create(0x1e, 0x28, FieldActorSystem_VRAMUploadFunction, field->heapId);
-    scene = BillboardActorSys_GetScene(field->wildEffectBillboardActor);
+        BillboardActorSystem_Create(0x1e, 0x28, FieldActorSystem_VRAMUploadFunction, field->heapId);
+    scene = BillboardActorSystem_GetScene(field->wildEffectBillboardActor);
     {
         VecFx32 scale = { FX32_CONST(7), FX32_CONST(7), FX32_CONST(7) };
         u8 polyId;
@@ -956,9 +957,9 @@ void FieldG3D_Init(Field *field) {
 void FieldG3D_Update(Field *field) {
     BOOL loading;
 
-    BillboardActorSys_UpdateActors(field->actorBillboardActor);
-    BillboardActorSys_UpdateActors(field->effectBillboardActor);
-    BillboardActorSys_UpdateActors(field->wildEffectBillboardActor);
+    BillboardActorSystem_UpdateActors(field->actorBillboardActor);
+    BillboardActorSystem_UpdateActors(field->effectBillboardActor);
+    BillboardActorSystem_UpdateActors(field->wildEffectBillboardActor);
     FieldNoGridMapper_UpdateCamera(field->noGridMapper);
     FieldCameraArea_Update(field->sceneArea, &field->playerPos);
     FieldFogControl_Update(field->fogControl, field->heapId);
@@ -977,8 +978,8 @@ void FieldG3D_Update(Field *field) {
 void FieldG3D_RenderPhase1(Field *field) {
     FieldRenderFunction render;
 
-    GFL_G3DSysReset();
-    GFL_G3DSysMtxViewFlush();
+    GFL_G3DSystemReset();
+    GFL_G3DSystemMtxViewFlush();
     render = FIELD_RENDER_FUNCS_PHASE1[field->renderMode];
     if (render != NULL) {
         render(field);
@@ -987,15 +988,15 @@ void FieldG3D_RenderPhase1(Field *field) {
 
 void FieldG3D_RenderPhase2(Field *field) {
     FIELD_RENDER_FUNCS_PHASE2[field->renderMode](field);
-    GFL_G3DSysReqSwapBuffers();
+    GFL_G3DSystemRequestSwapBuffers();
 }
 
 void FieldG3D_Free(Field *field) {
     GFL_G3DLightFree(field->g3dLights);
     GFL_G3DCameraFree(field->g3dCamera);
-    BillboardActorSys_Free(field->actorBillboardActor);
-    BillboardActorSys_Free(field->effectBillboardActor);
-    BillboardActorSys_Free(field->wildEffectBillboardActor);
+    BillboardActorSystem_Free(field->actorBillboardActor);
+    BillboardActorSystem_Free(field->effectBillboardActor);
+    BillboardActorSystem_Free(field->wildEffectBillboardActor);
     FieldG3DObjSystem_Free(field->g3DObjSystem);
 }
 
@@ -1010,7 +1011,7 @@ void FieldActorSystem_AsyncMatLoadTCBFunction(TCB *tcb, void *data) {
             FieldG3DObjSystem_SetupResources(field->g3DObjSystem);
         }
     }
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
     if (field->dispControl != NULL) {
         FieldDisplayControl_Update(field->dispControl);
     }
@@ -1032,7 +1033,7 @@ void Field_LoadEdgeColorTable(AreaData *area, u16 zoneId) {
     } else {
         G3X_EdgeMarking(TRUE);
     }
-    GFL_ArcSysRead(g_FieldEdgeColorTable, ARCID_AREA_EDGE_COLOR_TABLES, tableId);
+    GFL_ArcSystemRead(g_FieldEdgeColorTable, ARCID_AREA_EDGE_COLOR_TABLES, tableId);
     g_FieldEdgeColorTable[7] = 0x4210;
     G3X_SetEdgeColorTable(g_FieldEdgeColorTable);
 }
@@ -1043,23 +1044,23 @@ void Field_LoadActorMatColorPreset(Field *field) {
     FldActMatColorPreset *preset = FieldActorMatColorPreset_Create(heapId);
 
     FieldActorMatColorPreset_Load(preset, presetId);
-    FieldActorMatColorPreset_Apply(preset, BillboardActorSys_GetScene(field->actorBillboardActor));
+    FieldActorMatColorPreset_Apply(preset, BillboardActorSystem_GetScene(field->actorBillboardActor));
     FieldActorMatColorPreset_Free(preset);
 }
 
 void Field_InitActorSystem(Field *field) {
     GameData *gameData = GSYS_GetGameData(field->gameSystem);
-    MMSys *actorSystem = GameData_GetMMSys(gameData);
+    MMSys *actorSystem = GameData_GetMMSystem(gameData);
 
     field->actorSystem = actorSystem;
     FieldActorSystem_AttachField(actorSystem, field->heapId, gameData, field, field->g3DMapper, field->noGridMapper,
                                  &field->colorPostFX);
     FieldActorSystem_InitBillboardActor(field->actorSystem, field->actorBillboardActor, 0x20);
     FieldActorSystem_LoadCachedBillboardActor(field->actorSystem);
-    FldActSys_LoadStaticBillboardActor(
+    FieldActorSystem_LoadStaticBillboardActor(
         actorSystem,
         FieldPlayer_GetObjCodeByExState(getTrainerGender(GetGameDataPlayerInfo(gameData)), FIELD_PLAYER_EXSTATE_NONE));
-    FesGimmick_BindActorSystem(field->fesGimmick, actorSystem);
+    FunfestGimmick_BindActorSystem(field->funfestGimmick, actorSystem);
     FieldActorG3DSystem_Create(field->actorSystem, field->g3DObjSystem);
     FieldActorSystem_InitDraw(field->actorSystem, FieldCamera_GetViewYawPtr(field->cameraSystem));
     FieldActorSystem_WakeUpAllActors(field->actorSystem);
@@ -1090,12 +1091,12 @@ BOOL Field_CheckDoRealTimeLoad(Field *field) {
 
 BOOL Field_UpdateZoneStatePosition(Field *field) {
     ZoneSpawnInfo *zoneState = &field->playerZoneState;
-    VecFx32 *playerPos = PlayerState_GetWPos(GameData_GetPlayerState(GSYS_GetGameData(field->gameSystem)));
+    VecFx32 *playerPos = PlayerState_GetWPosition(GameData_GetPlayerState(GSYS_GetGameData(field->gameSystem)));
     VecFx32 statePosition;
 
-    GetPlayerZoneStateWPos(zoneState, &statePosition);
+    GetPlayerZoneStateWPosition(zoneState, &statePosition);
     if (playerPos->x != statePosition.x || playerPos->z != statePosition.z) {
-        SetPlayerZoneStateWPos(zoneState, playerPos);
+        SetPlayerZoneStateWPosition(zoneState, playerPos);
         return TRUE;
     }
     return FALSE;
@@ -1106,7 +1107,7 @@ BOOL Field_ShouldSwapZone(Field *field) {
     MapMatrix *matrix = GetMapMatrixSystem(field->gameData);
     VecFx32 pos;
 
-    GetPlayerZoneStateWPos(zoneState, &pos);
+    GetPlayerZoneStateWPosition(zoneState, &pos);
     if (RangeCheckChunkCoordinateWorld(matrix, pos.x, pos.z) == TRUE) {
         u16 zoneId = GetZoneIDAtMatrixXZWorld(matrix, pos.x, pos.z);
 
@@ -1127,8 +1128,8 @@ void Field_SwapZoneByMatrix(Field *field) {
     u32 zoneId;
 
     GFL_NetHoldScan(2);
-    EncountSystem_CancelPhenomenon(field->encounterSystem);
-    GetPlayerZoneStateWPos(zoneState, &pos);
+    EncounterSystem_CancelPhenomenon(field->encounterSystem);
+    GetPlayerZoneStateWPosition(zoneState, &pos);
     zoneId = GetZoneIDAtMatrixXZWorld(matrix, pos.x, pos.z);
     MI_SetMainMemoryPriority(MI_PROCESSOR_ARM9);
     DeleteAllActors(actorSystem);
@@ -1153,8 +1154,8 @@ void Field_SwapZoneByMatrix(Field *field) {
     resetRebattleTrainers(GameData_GetEventWork(gameData));
     MI_SetMainMemoryPriority(MI_PROCESSOR_ARM9);
     Field_HotswapSpawnActors(field, gameData, actorSystem, eventData, zoneId);
-    FestMission_OnZoneEnter(field->gameSystem, zoneId);
-    FesGimmick_OnZoneEnter(field->fesGimmick);
+    FunfestMission_OnZoneEnter(field->gameSystem, zoneId);
+    FunfestGimmick_OnZoneEnter(field->funfestGimmick);
     MI_SetMainMemoryPriority(MI_PROCESSOR_ARM7);
     Intrude_OnZoneChange(GSYS_GetGameCommSystem(field->gameSystem));
 }
@@ -1171,13 +1172,13 @@ void Field_HotswapSpawnActors(Field *field, GameData *gameData, MMSys *actorSyst
 
 void Field_SwapZoneBGM(Field *field, u32 zoneId) {
     GameData *gameData = GSYS_GetGameData(field->gameSystem);
-    ISS *iss = GameSystem_GetISS(field->gameSystem);
+    ISS *interactiveSound = GameSystem_GetInteractiveSound(field->gameSystem);
     FieldSound *fieldSound = GameData_GetFieldSoundSystem(gameData);
     u32 exState = FieldPlayerState_GetExState(GameData_GetPlayerState(gameData));
 
-    ISS_ChangeZone(iss, zoneId);
-    if (exState != FLD_PLAYER_EXSTATE_SURF) {
-        FieldSnd_ChangeZoneBGM(fieldSound, gameData, zoneId);
+    InteractiveSound_ChangeZone(interactiveSound, zoneId);
+    if (exState != FIELD_PLAYER_EXSTATE_SURF) {
+        FieldSound_ChangeZoneBGM(fieldSound, gameData, zoneId);
     }
 }
 
@@ -1219,7 +1220,7 @@ void Field_ResetController(Field *field) {
 }
 
 void FieldCameraBoundary_ChangeZone(Field *field, u32 zoneId, HeapID heapId) {
-    u16 boundaryId = GetZoneMatrixCamBoundIdx(zoneId);
+    u16 boundaryId = GetZoneMatrixCameraBoundIdx(zoneId);
 
     if (boundaryId != ZONE_CAMERA_BOUNDARY_NONE) {
         FieldCameraBoundary_ChangeID(field->cameraSystem, boundaryId, heapId);
@@ -1279,12 +1280,12 @@ void Field_LoadSceneArea(Field *field, u32 zoneId) {
 }
 
 u32 Field_GetCommKind(GameCommSys *comm) {
-    u32 state = GameCommSys_BootCheck(comm);
+    u32 state = GameCommSystem_BootCheck(comm);
 
     switch (state) {
     case GAME_COMM_NO_NULL:
         if (GFL_NetErrCheck()) {
-            state = GameCommSys_GetLastCommNo(comm);
+            state = GameCommSystem_GetLastCommNumber(comm);
         }
         return state;
     case GAME_COMM_NO_BEACON_SEARCH:
@@ -1296,11 +1297,11 @@ u32 Field_GetCommKind(GameCommSys *comm) {
 }
 
 BOOL Field_CheckCommExit(GameCommSys *comm) {
-    if (GameCommSys_BootCheck(comm) == GAME_COMM_NO_NULL) {
+    if (GameCommSystem_BootCheck(comm) == GAME_COMM_NO_NULL) {
         return TRUE;
     }
-    if (!GameCommSys_IsTransitioning(comm)) {
-        GameCommSys_ExitReq(comm);
+    if (!GameCommSystem_IsTransitioning(comm)) {
+        GameCommSystem_ExitRequest(comm);
     }
     return FALSE;
 }
@@ -1377,17 +1378,17 @@ void FieldRenderPhase2_FieldMap(Field *field) {
     NNS_G3dGeFlushBuffer();
     FieldEffects_Draw(field->fieldEffects);
     FieldG3DObjSystem_Draw(field->g3DObjSystem);
-    BillboardActorSys_Draw(field->actorBillboardActor, field->g3dCamera, field->g3dLights);
-    BillboardActorSys_Draw(field->wildEffectBillboardActor, field->g3dCamera, field->g3dLights);
+    BillboardActorSystem_Draw(field->actorBillboardActor, field->g3dCamera, field->g3dLights);
+    BillboardActorSystem_Draw(field->wildEffectBillboardActor, field->g3dCamera, field->g3dLights);
     if (field->unionEffect != NULL) {
-        UnionEff_Draw(field->unionEffect);
+        UnionEffect_Draw(field->unionEffect);
     }
     mtx = saved;
     mtx.m[3][2] += FX_Mul(mtx.m[2][2], field->objectProjectionMatrixOffset / 2);
     NNS_G3dGlbSetProjectionMtx(&mtx);
     NNS_G3dGlbFlushP();
     NNS_G3dGeFlushBuffer();
-    BillboardActorSys_Draw(field->effectBillboardActor, field->g3dCamera, field->g3dLights);
+    BillboardActorSystem_Draw(field->effectBillboardActor, field->g3dCamera, field->g3dLights);
     NNS_G3dGlbSetProjectionMtx(&saved);
     NNS_G3dGlbFlushP();
     FieldAsyncProcManager_Draw(field->asyncProcManager);
@@ -1420,7 +1421,7 @@ Fld3DCi *Field_Get3DCi(Field *field) {
     return field->g3dCutin;
 }
 
-EncEff *Field_GetEncEff(Field *field) {
+EncEff *Field_GetEncounterEffect(Field *field) {
     return field->encEff;
 }
 
@@ -1572,8 +1573,8 @@ void SetupLoadZoneMapTypeData(u16 zoneId, AreaData *area, FieldG3DMapperConfig *
     config->isSharedTexResource = TRUE;
     config->textures.arcId = ARCID_AREA_MAP_TEX;
     config->textures.fileId = AreaData_GetTexSetID(area);
-    config->terrainAnimInfo.srtAnimeId = AreaData_GetSRTAnmID(area);
-    config->terrainAnimInfo.patAnimeId = AreaData_GetPatAnmID(area);
+    config->terrainAnimInfo.srtAnimeId = AreaData_GetSRTAnimID(area);
+    config->terrainAnimInfo.patAnimeId = AreaData_GetPatAnimID(area);
 }
 
 const FieldmapCtrlVTable *GetZoneFieldMapControlVTable(u16 zoneId) {

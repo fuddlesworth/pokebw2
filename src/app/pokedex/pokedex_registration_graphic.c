@@ -44,18 +44,18 @@ static void PokedexRegistrationBG_Free(PokedexRegistrationBG *bg);
 static void PokedexRegistrationBG_Update(PokedexRegistrationBG *bg);
 static void PokedexRegistrationBG_VBlank(PokedexRegistrationBG *bg);
 static void PokedexRegistrationCellActor_Init(PokedexRegistrationCellActor *cellActor,
-                                              const BGSysVRAMConfig *vramConfig, HeapID heapId);
+                                              const BGSystemVRAMConfig *vramConfig, HeapID heapId);
 static void PokedexRegistrationCellActor_Free(PokedexRegistrationCellActor *cellActor);
 static void PokedexRegistrationCellActor_Update(PokedexRegistrationCellActor *cellActor);
 static void PokedexRegistrationCellActor_VBlank(PokedexRegistrationCellActor *cellActor);
 static CellActorUnit *PokedexRegistrationCellActor_GetUnit(PokedexRegistrationCellActor *cellActor);
 
-static const BGSysLCDConfig sPokedexRegistrationLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
-                                                              GX_BG0_AS_2D };
-static const ClActSysSetup sPokedexRegistrationCellActorSetup = { 0, 0,  0,  512, 4,  124, 4, 124,
-                                                                  0, 32, 32, 32,  32, 16,  16 };
+static const BGSystemLCDConfig sPokedexRegistrationLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                                 GX_BG0_AS_2D };
+static const CellActorSystemSetup sPokedexRegistrationCellActorSetup = { 0, 0,  0,  512, 4,  124, 4, 124,
+                                                                         0, 32, 32, 32,  32, 16,  16 };
 
-static const BGSysVRAMConfig sPokedexRegistrationVRAMConfig = {
+static const BGSystemVRAMConfig sPokedexRegistrationVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,        GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_0_D,   GX_VRAM_TEXPLTT_0_F,     GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -93,12 +93,12 @@ PokedexRegistrationGraphic *PokedexRegistrationGraphic_Create(u32 layout, HeapID
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sPokedexRegistrationVRAMConfig);
-    GFL_BGSysSetDisplayLayout(layout);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sPokedexRegistrationVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(layout);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     PokedexRegistrationBG_Init(&graphic->bg, heapId);
     PokedexRegistrationCellActor_Init(&graphic->cellActor, &sPokedexRegistrationVRAMConfig, heapId);
@@ -145,14 +145,14 @@ static void PokedexRegistrationBG_Init(PokedexRegistrationBG *bg, HeapID heapId)
     u32 i;
 
     MI_CpuFill8(bg, 0, sizeof(PokedexRegistrationBG));
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sPokedexRegistrationLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sPokedexRegistrationLCDConfig);
     for (i = 0; i < NELEMS(sPokedexRegistrationBGSetups); i++) {
-        GFL_BGSysCreateBG(sPokedexRegistrationBGSetups[i].bg, &sPokedexRegistrationBGSetups[i].setup,
-                          sPokedexRegistrationBGSetups[i].mode);
-        GFL_BGSysClearBG(sPokedexRegistrationBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sPokedexRegistrationBGSetups[i].bg, sPokedexRegistrationBGSetups[i].enabled);
+        GFL_BGSystemCreateBG(sPokedexRegistrationBGSetups[i].bg, &sPokedexRegistrationBGSetups[i].setup,
+                             sPokedexRegistrationBGSetups[i].mode);
+        GFL_BGSystemClearBG(sPokedexRegistrationBGSetups[i].bg);
+        GFL_BGSystemSetBGEnabled(sPokedexRegistrationBGSetups[i].bg, sPokedexRegistrationBGSetups[i].enabled);
     }
 }
 
@@ -160,10 +160,10 @@ static void PokedexRegistrationBG_Free(PokedexRegistrationBG *bg) {
     u32 i;
 
     for (i = 0; i < NELEMS(sPokedexRegistrationBGSetups); i++) {
-        GFL_BGSysReleaseBG(sPokedexRegistrationBGSetups[i].bg);
+        GFL_BGSystemReleaseBG(sPokedexRegistrationBGSetups[i].bg);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     MI_CpuFill8(bg, 0, sizeof(PokedexRegistrationBG));
 }
 
@@ -171,31 +171,31 @@ static void PokedexRegistrationBG_Update(PokedexRegistrationBG *bg) {
 }
 
 static void PokedexRegistrationBG_VBlank(PokedexRegistrationBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
 static void PokedexRegistrationCellActor_Init(PokedexRegistrationCellActor *cellActor,
-                                              const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+                                              const BGSystemVRAMConfig *vramConfig, HeapID heapId) {
     MI_CpuFill8(cellActor, 0, sizeof(PokedexRegistrationCellActor));
-    ClActSys_Create(&sPokedexRegistrationCellActorSetup, vramConfig, heapId);
-    cellActor->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(cellActor->unit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&sPokedexRegistrationCellActorSetup, vramConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(128, 0, heapId);
+    CellActorUnit_UseSystemRenderer(cellActor->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void PokedexRegistrationCellActor_Free(PokedexRegistrationCellActor *cellActor) {
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(PokedexRegistrationCellActor));
 }
 
 static void PokedexRegistrationCellActor_Update(PokedexRegistrationCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void PokedexRegistrationCellActor_VBlank(PokedexRegistrationCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static CellActorUnit *PokedexRegistrationCellActor_GetUnit(PokedexRegistrationCellActor *cellActor) {

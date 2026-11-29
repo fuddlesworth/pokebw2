@@ -342,7 +342,7 @@ def file_names() -> dict[str, dict[int, str]]:
 
 # The ranges of the event flags and variables, from EventWork_GetFlagBytePtr (0x17f bytes of saved flags, then 8 of
 # temporary ones from 0x4000), TrainerFlagGet (0x5f0 + the trainer), EventWork_ResetDailyFlags (0xaa0 to 0xb03),
-# HIDDEN_ITEM_FLAG_START (0xb04) and EventWork_GetWkPtr (the variables from 0x4000 before the flags, at 0x35e)
+# HIDDEN_ITEM_FLAG_START (0xb04) and EventWork_GetWorkPtr (the variables from 0x4000 before the flags, at 0x35e)
 FLAGS_END, TRAINER_FLAGS, DAILY_FLAGS, HIDDEN_ITEM_FLAGS = 0xBF8, 0x5F0, (0xAA0, 0xB03), 0xB04
 TEMP_FLAGS, TEMP_FLAG_COUNT, VARS, VAR_COUNT = 0x4000, 64, 0x4000, 0x35E // 2
 

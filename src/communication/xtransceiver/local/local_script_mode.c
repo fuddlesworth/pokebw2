@@ -121,11 +121,11 @@ LocalTvtScriptMode *LocalXtransceiverScriptMode_Create(HeapID heapId, GameSystem
     mode->heapId = heapId;
     mode->chara = chara;
     LocalXtransceiverScriptMode_InitGraphic(mode);
-    mode->arc = GFL_ArcSysCreateFileHandle(ARCID_LOCAL_TVT_SCRIPT, mode->heapId);
+    mode->arc = GFL_ArcSystemCreateFileHandle(ARCID_LOCAL_TVT_SCRIPT, mode->heapId);
     LocalXtransceiverScriptMode_LoadScript(mode);
     // Each script has a bank of its own
-    mode->msgData =
-        GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_XTRANSCEIVER_CALL_TALK + scriptId, mode->heapId);
+    mode->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_XTRANSCEIVER_CALL_TALK + scriptId,
+                                              mode->heapId);
     gender = getTrainerGender(GetGameDataPlayerInfo(gameData));
     callData = LocalXtransceiverCallData_Create(gsys, gameData, heapId);
     MI_CpuFill8(setups, 0, sizeof(setups));
@@ -171,7 +171,7 @@ LocalTvtScriptMode *LocalXtransceiverScriptMode_Create(HeapID heapId, GameSystem
 }
 
 void LocalXtransceiverScriptMode_Free(LocalTvtScriptMode *mode) {
-    GFL_MsgDataFree(mode->msgData);
+    GFL_MessageDataFree(mode->msgData);
     GFL_ArcToolFree(mode->arc);
     LocalXtransceiverScriptMode_ExitGraphic(mode);
     GFL_HeapFree(mode->file);
@@ -197,7 +197,7 @@ BOOL LocalXtransceiverScriptMode_Main(LocalTvtScriptMode *mode) {
         break;
     case SCRIPT_SEQUENCE_END:
         if (mode->timer++ > 30) {
-            GFL_SndSEPlay(SEQ_SE_SYS_72);
+            GFL_SoundSEPlay(SEQ_SE_SYS_72);
             mode->seq = SCRIPT_SEQUENCE_FADE_OUT;
         }
         break;
@@ -290,7 +290,7 @@ static void LocalXtransceiverScriptMode_InitSE(LocalTvtScriptMode *mode) {
 static BOOL LocalXtransceiverScriptMode_MainSE(LocalTvtScriptMode *mode) {
     u8 se = mode->commands[mode->command].param;
 
-    GFL_SndSEPlay(se);
+    GFL_SoundSEPlay(se);
     return TRUE;
 }
 
@@ -298,7 +298,7 @@ static void LocalXtransceiverScriptMode_InitWaitSE(LocalTvtScriptMode *mode) {
 }
 
 static BOOL LocalXtransceiverScriptMode_MainWaitSE(LocalTvtScriptMode *mode) {
-    if (!GFL_SndPlayerIsActiveAny()) {
+    if (!GFL_SoundPlayerIsActiveAny()) {
         return TRUE;
     }
     return FALSE;

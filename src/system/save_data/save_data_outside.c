@@ -69,7 +69,7 @@ struct SaveOutside {
     SaveOutsideKeysBlock keys;
     u32 giftsState;
     u8 giftsLoaded;
-    u8 saveSeq;
+    u8 saveSequence;
     // The copy of the gifts that is written first
     u8 saveSlot;
     u8 keysLoaded;
@@ -178,7 +178,7 @@ void SaveOutside_Free(SaveOutside *work) {
 }
 
 void SaveOutside_StartSave(SaveOutside *work) {
-    work->saveSeq = SAVE_SEQUENCE_FIRST_GIFTS_WRITE;
+    work->saveSequence = SAVE_SEQUENCE_FIRST_GIFTS_WRITE;
     if (work->giftsState == GIFTS_BACKUP_BROKEN) {
         work->saveSlot = 1;
     } else {
@@ -197,24 +197,24 @@ void SaveOutside_StartSave(SaveOutside *work) {
 BOOL SaveOutside_Save(SaveOutside *work) {
     BOOL result;
 
-    switch (work->saveSeq) {
+    switch (work->saveSequence) {
     case SAVE_SEQUENCE_FIRST_GIFTS_WRITE:
     case SAVE_SEQUENCE_SECOND_GIFTS_WRITE:
         work->lockId = BackupSystem_WriteStart(work->saveSlot == 0 ? GIFTS_ADDR : GIFTS_BACKUP_ADDR, work,
                                                sizeof(SaveOutsideGiftsBlock));
-        work->saveSeq++;
+        work->saveSequence++;
         break;
     case SAVE_SEQUENCE_FIRST_GIFTS_WAIT:
     case SAVE_SEQUENCE_SECOND_GIFTS_WAIT:
     case SAVE_SEQUENCE_KEYS_WAIT:
         if (BackupSystem_FinishWrite(work->lockId, &result) == TRUE) {
             work->saveSlot ^= 1;
-            work->saveSeq++;
+            work->saveSequence++;
         }
         break;
     case SAVE_SEQUENCE_KEYS_WRITE:
         work->lockId = BackupSystem_WriteStart(KEYS_ADDR, &work->keys, sizeof(SaveOutsideKeysBlock));
-        work->saveSeq++;
+        work->saveSequence++;
         break;
     default:
         work->giftsState = GIFTS_OK;

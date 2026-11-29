@@ -1,8 +1,8 @@
-// The table of overlay 36's encounter effects, which EncEff_StartEvent (enceff.c) reads. The file name is a guess. The
-// ROM has the table ahead of enceff.c's own two tables, and no layout of one file gives that: a table of 64 bytes or
-// more gets a section of its own after the shared one, whether static or global, declared before or after them. It
-// is no end of comm_entry_menu.c, which nothing of this table uses, so it is a file of its own. Table name from swan
-// (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
+// The table of overlay 36's encounter effects, which EncounterEffect_StartEvent (enceff.c) reads. The file name is a
+// guess. The ROM has the table ahead of enceff.c's own two tables, and no layout of one file gives that: a table of 64
+// bytes or more gets a section of its own after the shared one, whether static or global, declared before or after
+// them. It is no end of comm_entry_menu.c, which nothing of this table uses, so it is a file of its own. Table name
+// from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 #include "types.h"
 #include "field/effect/effect_encounter_effect.h"
 #include "field/encounter/encounter_effect_model.h"

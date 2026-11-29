@@ -13,7 +13,7 @@
 enum {
     PLAYER_ACTION_BICYCLE,
     PLAYER_ACTION_TOWN_MAP,
-    PLAYER_ACTION_PAL_PAD,
+    PLAYER_ACTION_PALETTE_PAD,
     PLAYER_ACTION_ESCAPE_ROPE,
     PLAYER_ACTION_HONEY,
     PLAYER_ACTION_FISHING,
@@ -53,7 +53,7 @@ struct PlayerActionPossibilities {
 
 // Overlay 12: whether an actor is a Strength boulder, and whether a boulder at the position stays where it was pushed
 BOOL IsNPCStrengthRock(u16 objCode);
-BOOL IsSavedStrengthRockAtPos(MMSys *actorSystem, const VecFx32 *position);
+BOOL IsSavedStrengthRockAtPosition(MMSys *actorSystem, const VecFx32 *position);
 
 void PlayerActionPerms_Create(PlayerActionPerms *perms, GameSystem *gsys, Field *field);
 void PlayerActionPerms_SetActionBlocked(PlayerActionPerms *perms, u32 action, s32 blocked);

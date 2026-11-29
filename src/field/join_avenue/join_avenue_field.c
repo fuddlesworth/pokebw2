@@ -117,7 +117,7 @@ struct JoinAvenueWalker {
     u32 magic;
     BOOL active;
     ResortPerson *person;
-    u16 acmd;
+    u16 actionCommand;
     u16 dir;
     u16 state;
     s16 steps;
@@ -266,8 +266,8 @@ static void JoinAvenueWalker_Assign(JoinAvenueWalker *walker, ResortPerson *pers
 static void JoinAvenueWalker_Clear(JoinAvenueWalker *walker);
 static BOOL JoinAvenueWalker_IsPerson(const JoinAvenueWalker *walker, ResortPerson *person);
 static BOOL JoinAvenueWalker_IsAssigned(const JoinAvenueWalker *walker);
-static void JoinAvenueWalker_Start(JoinAvenueWalker *walker, u16 acmd, u16 dir, u16 x);
-static void JoinAvenueWalker_StartAt(JoinAvenueWalker *walker, u16 acmd, u16 dir, u16 x, u16 z);
+static void JoinAvenueWalker_Start(JoinAvenueWalker *walker, u16 actionCommand, u16 dir, u16 x);
+static void JoinAvenueWalker_StartAt(JoinAvenueWalker *walker, u16 actionCommand, u16 dir, u16 x, u16 z);
 static BOOL JoinAvenueWalker_IsIdle(JoinAvenueWalker *walker);
 static BOOL JoinAvenueWalker_IsAtOrigin(JoinAvenueWalker *walker);
 static void JoinAvenueWalker_MarkObjCodeChanged(JoinAvenueWalker *walker);
@@ -398,7 +398,7 @@ static const G3DSceneSetup sScene = { sSceneResources, 6, sSceneActors, 2 };
 void JoinAvenueField_Setup(Field *field) {
     HollowRivalSave *block;
     GameData *gameData;
-    ResortWork *resortWork;
+    ResortWork *joinAvenueWork;
     JoinAvenueFieldWork *work;
     HeapID heapId;
     JoinAvenueSave *joinAvenue;
@@ -419,7 +419,7 @@ void JoinAvenueField_Setup(Field *field) {
 
     heapId = Field_GetHeapID(field);
     gameData = GSYS_GetGameData(Field_GetGameSystem(field));
-    resortWork = GameData_GetResortWork(gameData);
+    joinAvenueWork = GameData_GetJoinAvenueWork(gameData);
     work = Field_AllocGimmickWorkBlock(field, 1, heapId, sizeof(JoinAvenueFieldWork));
     bubblesEnabled = TRUE;
     joinAvenue = SaveControl_GetJoinAvenue(GameData_GetSaveControl(gameData));
@@ -430,25 +430,25 @@ void JoinAvenueField_Setup(Field *field) {
     systemSetup.list2 = *list2;
     systemSetup.entries = JoinAvenue_GetEntryList(joinAvenue);
     systemSetup.info = JoinAvenue_GetInfo(joinAvenue);
-    work->sys = JoinAvenueSystem_Create(&systemSetup, resortWork, heapId);
+    work->sys = JoinAvenueSystem_Create(&systemSetup, joinAvenueWork, heapId);
     flag = JoinAvenue_GetParam(JoinAvenueSystem_GetInfo(work->sys), JOIN_AVE_INFO_UNOPENED, NULL);
     JoinAvenueField_AddSpecialEntry(work->sys, gameData, heapId);
     JoinAvenueField_AddInitialEntries(work->sys, gameData, heapId);
-    mapChangeFlag = ResortWork_Get(resortWork, 8);
-    mmSystem = GameData_GetMMSys(gameData);
+    mapChangeFlag = JoinAvenueWork_Get(joinAvenueWork, 8);
+    mmSystem = GameData_GetMMSystem(gameData);
     work->people =
         JoinAvenueFieldPeople_Create(heapId, work->sys, mmSystem, Field_GetPlayer(field), flag, mapChangeFlag);
     JoinAvenueFieldPeople_CreatePeople(work->people, flag, mapChangeFlag);
 
     MI_CpuFill8(&npcSetup, 0, sizeof(JoinAvenueNPCSetup));
-    npcSetup.mmSystem = GameData_GetMMSys(gameData);
+    npcSetup.mmSystem = GameData_GetMMSystem(gameData);
     npcSetup.unk4 = 16;
     npcSetup.info = JoinAvenueSystem_GetInfo(work->sys);
-    npcSetup.zone = ResortLayout_GetZoneIndex(Field_GetPlayerStateZoneID(field));
+    npcSetup.zone = JoinAvenueLayout_GetZoneIndex(Field_GetPlayerStateZoneID(field));
     npcSetup.table = JoinAvenueSystem_GetShopOpenings(work->sys);
     work->npc = JoinAvenueNPC_Create(&npcSetup, heapId);
 
-    messageBGSystem = Field_GetMsgBGSys(field);
+    messageBGSystem = Field_GetMessageBGSystem(field);
     datas = JoinAvenueSystem_GetDatas(work->sys);
     info = JoinAvenueSystem_GetInfo(work->sys);
     occupants = JoinAvenueSystem_GetOccupants(work->sys);
@@ -552,13 +552,13 @@ static JoinAvenueWatch *JoinAvenueWatch_Create(HeapID heapId, const JoinAvenueWa
     watch->list = setup->list;
     watch->entries = setup->entries;
     watch->list2 = setup->list2;
-    GameBeaconSys_SetAvenuePeople(watch->list2);
+    GameBeaconSystem_SetAvenuePeople(watch->list2);
     JoinAvenueWatch_MarkChanged(watch);
     return watch;
 }
 
 static void JoinAvenueWatch_Free(JoinAvenueWatch *watch) {
-    GameBeaconSys_SetAvenuePeople(NULL);
+    GameBeaconSystem_SetAvenuePeople(NULL);
     GFL_HeapFree(watch);
 }
 
@@ -735,7 +735,7 @@ static void JoinAvenueWalker_Init(JoinAvenueWalker *walker, HeapID heapId) {
 
 static void JoinAvenueWalker_Release(JoinAvenueWalker *walker) {
     if (JoinAvenueWalker_IsAssigned(walker)) {
-        ChangeActorMoveCodeSeq(JoinAvenuePerson_GetActor(walker->person), MOVE_CODE_NONE);
+        ChangeActorMoveCodeSequence(JoinAvenuePerson_GetActor(walker->person), MOVE_CODE_NONE);
     }
     JoinAvenueWalker_Clear(walker);
 }
@@ -799,16 +799,16 @@ static BOOL JoinAvenueWalker_IsAssigned(const JoinAvenueWalker *walker) {
     return FALSE;
 }
 
-static void JoinAvenueWalker_Start(JoinAvenueWalker *walker, u16 acmd, u16 dir, u16 x) {
-    JoinAvenueWalker_StartAt(walker, acmd, dir, x, 0);
+static void JoinAvenueWalker_Start(JoinAvenueWalker *walker, u16 actionCommand, u16 dir, u16 x) {
+    JoinAvenueWalker_StartAt(walker, actionCommand, dir, x, 0);
 }
 
-static void JoinAvenueWalker_StartAt(JoinAvenueWalker *walker, u16 acmd, u16 dir, u16 x, u16 z) {
+static void JoinAvenueWalker_StartAt(JoinAvenueWalker *walker, u16 actionCommand, u16 dir, u16 x, u16 z) {
     FieldActor *actor;
 
     walker->state = JOIN_AVENUE_WALKER_CHECK_STEPS;
     walker->active = TRUE;
-    walker->acmd = acmd;
+    walker->actionCommand = actionCommand;
     walker->dir = dir;
     actor = JoinAvenuePerson_GetActor(walker->person);
     if (JoinAvenueWalker_IsAtOrigin(walker)) {
@@ -831,7 +831,7 @@ static void JoinAvenueWalker_StartAt(JoinAvenueWalker *walker, u16 acmd, u16 dir
         }
         JoinAvenueField_SetActorPosition(actor, x, z);
     } else {
-        s16 actorZ = GetGPosZ(actor);
+        s16 actorZ = GetGPositionZ(actor);
         if (walker->dir == DIR_UP) {
             if (actorZ < 9) {
                 JoinAvenueField_SetActorPosition(actor, x, 77);
@@ -878,8 +878,8 @@ static BOOL JoinAvenueWalker_IsIdle(JoinAvenueWalker *walker) {
 
 static BOOL JoinAvenueWalker_IsAtOrigin(JoinAvenueWalker *walker) {
     FieldActor *actor = JoinAvenuePerson_GetActor(walker->person);
-    s16 x = GetGPosX(actor);
-    s16 z = GetGPosZ(actor);
+    s16 x = GetGPositionX(actor);
+    s16 z = GetGPositionZ(actor);
     if (x == 0 && z == 0) {
         return TRUE;
     }
@@ -954,7 +954,7 @@ static BOOL JoinAvenueWalker_StateStep(JoinAvenueWalker *walker, MMSys *mmSystem
         walker->lookState = JOIN_AVENUE_WALKER_LOOK_TURN;
         walker->state = JOIN_AVENUE_WALKER_LOOK_AROUND;
     } else {
-        FieldActor_SetLocalActionCommand(actor, GetActionCommandForDirection(walker->dir, walker->acmd));
+        FieldActor_SetLocalActionCommand(actor, GetActionCommandForDirection(walker->dir, walker->actionCommand));
         SetActorMotionDirection(actor, walker->dir);
         FieldActor_SetMoving(actor);
         walker->steps--;
@@ -1057,14 +1057,14 @@ static void JoinAvenueWalker_FindStops(JoinAvenueWalker *walker, ResortShopData 
                                        JoinAvenueOccupants *occupants) {
     int i;
     u16 id = JoinAvenuePerson_GetParam(walker->person, JOIN_AVE_PARAM_SHOP_ID, NULL);
-    u16 shop = ResortShopData_GetShopParam(ResortShopData_GetShop(shops, id), 0);
+    u16 shop = JoinAvenueShopData_GetShopParam(JoinAvenueShopData_GetShop(shops, id), 0);
 
-    GetGPosZ(JoinAvenuePerson_GetActor(walker->person));
+    GetGPositionZ(JoinAvenuePerson_GetActor(walker->person));
     for (i = 0; i < JOIN_AVENUE_WALKER_STOPS; i++) {
         JoinAvenuePerson *occupant = JoinAvenueOccupants_GetPerson(occupants, i);
         if (!JoinAvenuePerson_IsEmpty(occupant) &&
-            shop == ResortShopData_GetShopParam(ResortShopData_GetPersonShop(shops, occupant), 0)) {
-            u16 z = ResortBinary_Get(positionOffsets, i, 2);
+            shop == JoinAvenueShopData_GetShopParam(JoinAvenueShopData_GetPersonShop(shops, occupant), 0)) {
+            u16 z = JoinAvenueBinary_Get(positionOffsets, i, 2);
             walker->stopZ[walker->stopCount] = z + GFL_RandomMTRange(7);
             walker->stopActionCommand[walker->stopCount] = i % 2 == 0 ? DIR_RIGHT : DIR_LEFT;
             walker->stopCount++;
@@ -1081,13 +1081,13 @@ static BOOL JoinAvenueWalker_CheckStop(JoinAvenueWalker *walker, FieldPlayer *pl
     FieldActor *actor = JoinAvenuePerson_GetActor(walker->person);
     s16 actorZ;
 
-    FieldPlayer_GetGPos(player, &x, &y, &z);
-    actorZ = GetGPosZ(actor);
+    FieldPlayer_GetGPosition(player, &x, &y, &z);
+    actorZ = GetGPositionZ(actor);
     if (z - 20 >= actorZ || actorZ >= z + 7) {
         return FALSE;
     }
     for (i = 0; i < walker->stopCount; i++) {
-        if (walker->stopZ[i] == GetGPosZ(actor) && walker->stop != i) {
+        if (walker->stopZ[i] == GetGPositionZ(actor) && walker->stop != i) {
             walker->stopState = JOIN_AVENUE_WALKER_STOP_FACE_SHOP;
             walker->stop = i;
             return TRUE;
@@ -1133,8 +1133,8 @@ static void JoinAvenueWalkerGroup_Update(JoinAvenueWalkerGroup *group, FieldPlay
     int i;
     u32 active = 0;
     FieldActor *actor = FieldPlayer_GetActor(player);
-    s16 z = GetGPosZ(actor);
-    s16 x = GetGPosX(actor);
+    s16 z = GetGPositionZ(actor);
+    s16 x = GetGPositionX(actor);
 
     if (x == group->x) {
         if (group->dir == DIR_UP) {
@@ -1237,7 +1237,7 @@ static JoinAvenueBubbles *JoinAvenueBubbles_Create(HeapID heapId, FieldMsgBG *me
     bubbles->info = info;
     bubbles->occupants = occupants;
     bubbles->enabled = enabled;
-    bubbles->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_JOIN_AVENUE, heapId);
+    bubbles->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_JOIN_AVENUE, heapId);
     for (i = 0; i < JOIN_AVENUE_BUBBLES; i++) {
         JoinAvenueBubble_Init(&bubbles->bubbles[i], i, heapId);
     }
@@ -1251,7 +1251,7 @@ static void JoinAvenueBubbles_Free(JoinAvenueBubbles *bubbles) {
         JoinAvenueBubble_Hide(&bubbles->bubbles[i], bubbles->messageBGSystem);
         JoinAvenueBubble_Free(&bubbles->bubbles[i]);
     }
-    GFL_MsgDataFree(bubbles->msgData);
+    GFL_MessageDataFree(bubbles->msgData);
     GFL_HeapFree(bubbles);
 }
 
@@ -1464,12 +1464,12 @@ static JoinAvenuePersonData *JoinAvenueBubbles_PickData(JoinAvenueBubbles *bubbl
 
 static void JoinAvenueBubble_Init(JoinAvenueBubble *bubble, u16 index, HeapID heapId) {
     MI_CpuFill8(bubble, 0, sizeof(JoinAvenueBubble));
-    bubble->stringBuffer = GFL_StrBufCreate(33, heapId);
+    bubble->stringBuffer = GFL_StringBufCreate(33, heapId);
     bubble->index = index;
 }
 
 static void JoinAvenueBubble_Free(JoinAvenueBubble *bubble) {
-    GFL_StrBufFree(bubble->stringBuffer);
+    GFL_StringBufFree(bubble->stringBuffer);
     MI_CpuFill8(bubble, 0, sizeof(JoinAvenueBubble));
 }
 
@@ -1525,7 +1525,7 @@ static void JoinAvenueBubble_Show(JoinAvenueBubble *bubble, FieldMsgBG *messageB
     case JOIN_AVENUE_BUBBLE_GREETING: {
         u16 name[10];
         JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_GREETING, name);
-        GFL_StrBufLoadString(bubble->stringBuffer, name);
+        GFL_StringBufLoadString(bubble->stringBuffer, name);
         break;
     }
     case JOIN_AVENUE_BUBBLE_MESSAGE1:
@@ -1533,40 +1533,40 @@ static void JoinAvenueBubble_Show(JoinAvenueBubble *bubble, FieldMsgBG *messageB
     default: {
         u16 text[9];
         JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_MESSAGE1, text);
-        GFL_StrBufLoadString(bubble->stringBuffer, text);
+        GFL_StringBufLoadString(bubble->stringBuffer, text);
         style = 1;
         break;
     }
     case JOIN_AVENUE_BUBBLE_MESSAGE2: {
         u16 text[9];
         JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_MESSAGE2, text);
-        GFL_StrBufLoadString(bubble->stringBuffer, text);
+        GFL_StringBufLoadString(bubble->stringBuffer, text);
         style = 2;
         break;
     }
     case JOIN_AVENUE_BUBBLE_PLAYER_MESSAGE1: {
         u16 text[9];
         joinAveTextHandler(JoinAvenueOccupants_GetPlayerPerson(occupants), JOIN_AVE_PARAM_MESSAGE1, text);
-        GFL_StrBufLoadString(bubble->stringBuffer, text);
+        GFL_StringBufLoadString(bubble->stringBuffer, text);
         style = 1;
         break;
     }
     case JOIN_AVENUE_BUBBLE_PLAYER_MESSAGE2: {
         u16 text[9];
         joinAveTextHandler(JoinAvenueOccupants_GetPlayerPerson(occupants), JOIN_AVE_PARAM_MESSAGE2, text);
-        GFL_StrBufLoadString(bubble->stringBuffer, text);
+        GFL_StringBufLoadString(bubble->stringBuffer, text);
         style = 1;
         break;
     }
     case JOIN_AVENUE_BUBBLE_TITLE: {
         u16 name[11];
         JoinAvenue_GetParam(info, JOIN_AVE_INFO_TITLE, name);
-        GFL_StrBufLoadString(bubble->stringBuffer, name);
+        GFL_StringBufLoadString(bubble->stringBuffer, name);
         style = 1;
         break;
     }
     case JOIN_AVENUE_BUBBLE_FIXED_MESSAGE:
-        GFL_MsgDataLoadStrbuf(msgData, 29, bubble->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(msgData, 29, bubble->stringBuffer);
         style = 1;
         break;
     }
@@ -1698,19 +1698,19 @@ static void JoinAvenueFieldPeople_PlaceAtShops(JoinAvenueFieldPeople *people, Jo
             continue;
         }
         actor = JoinAvenuePerson_GetActor(JoinAvenuePeople_FindByData(people->people, data));
-        if (GetGPosX(actor) < 15) {
+        if (GetGPositionX(actor) < 15) {
             x = 11;
             dir = DIR_RIGHT;
         } else {
             x = 19;
             dir = DIR_LEFT;
         }
-        SetActorGPosition(actor, x, 0, GetGPosZ(actor), dir);
+        SetActorGPosition(actor, x, 0, GetGPositionZ(actor), dir);
     }
     for (i = 0; i < JoinAvenueNPC_GetCount(npc); i++) {
         FieldActor *actor = JoinAvenueNPC_GetActor(npc, i);
         if (actor != NULL) {
-            ChangeActorMoveCodeSeq(actor, (GetGPosX(actor) < 15 ? DIR_RIGHT : DIR_LEFT) + MOVE_CODE_FACE_UP);
+            ChangeActorMoveCodeSequence(actor, (GetGPositionX(actor) < 15 ? DIR_RIGHT : DIR_LEFT) + MOVE_CODE_FACE_UP);
         }
     }
 }
@@ -1827,35 +1827,35 @@ static void JoinAvenueSceneAnim0_Start(JoinAvenueFieldScene *scene) {
     FieldExpObj_SetActorHidden(scene->expObj, 0, 0, FALSE);
     FieldExpObj_SetActorHidden(scene->expObj, 0, 1, TRUE);
     for (i = 0; i < 2; i++) {
-        FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(scene->expObj, 0, 0, i);
-        FieldExpObj_SetAnmFrame(scene->expObj, 0, 0, i, 0);
-        FieldExpObj_SetAnm(scene->expObj, 0, 0, i, TRUE);
-        FieldExpObjAnm_SetLooped(anm, FALSE);
-        FieldExpObjAnm_SetPaused(anm, FALSE);
+        FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(scene->expObj, 0, 0, i);
+        FieldExpObj_SetAnimFrame(scene->expObj, 0, 0, i, 0);
+        FieldExpObj_SetAnim(scene->expObj, 0, 0, i, TRUE);
+        FieldExpObjAnim_SetLooped(anm, FALSE);
+        FieldExpObjAnim_SetPaused(anm, FALSE);
     }
 }
 
 static BOOL JoinAvenueSceneAnim0_Update(JoinAvenueFieldScene *scene) {
     u32 i = 0;
     VecFx32 target;
-    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(scene->expObj, 0, 0, 0);
+    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(scene->expObj, 0, 0, 0);
     SRTMatrix *matrix0;
     SRTMatrix *matrix1;
 
-    if (!FieldExpObj_IsActorHidden(scene->expObj, 0, 0) && FieldExpObjAnm_IsPlaybackFinished(anm) == TRUE) {
+    if (!FieldExpObj_IsActorHidden(scene->expObj, 0, 0) && FieldExpObjAnim_IsPlaybackFinished(anm) == TRUE) {
         FieldExpObj_SetActorHidden(scene->expObj, 0, 0, TRUE);
         FieldExpObj_SetActorHidden(scene->expObj, 0, 1, FALSE);
         for (i = 0; i < 2; i++) {
-            anm = FieldExpObj_GetAnmInfo(scene->expObj, 0, 1, i);
-            FieldExpObj_SetAnmFrame(scene->expObj, 0, 1, i, 0);
-            FieldExpObj_SetAnm(scene->expObj, 0, 1, i, TRUE);
-            FieldExpObjAnm_SetLooped(anm, TRUE);
-            FieldExpObjAnm_SetPaused(anm, FALSE);
+            anm = FieldExpObj_GetAnimInfo(scene->expObj, 0, 1, i);
+            FieldExpObj_SetAnimFrame(scene->expObj, 0, 1, i, 0);
+            FieldExpObj_SetAnim(scene->expObj, 0, 1, i, TRUE);
+            FieldExpObjAnim_SetLooped(anm, TRUE);
+            FieldExpObjAnim_SetPaused(anm, FALSE);
         }
     }
     matrix0 = FieldExpObj_GetActorMatrixPtr(scene->expObj, 0, 0);
     matrix1 = FieldExpObj_GetActorMatrixPtr(scene->expObj, 0, 1);
-    GFL_G3DCameraGetLookatPos(FieldCamera_GetG3DCamera(scene->camera), &target);
+    GFL_G3DCameraGetLookatPosition(FieldCamera_GetG3DCamera(scene->camera), &target);
     matrix0->translation.x = target.x - FX32_CONST(121);
     matrix0->translation.z = target.z - FX32_CONST(257);
     matrix1->translation = matrix0->translation;
@@ -1868,14 +1868,14 @@ static void JoinAvenueSceneAnim0_End(JoinAvenueFieldScene *scene) {
     FieldExpObj_SetActorHidden(scene->expObj, 0, 0, TRUE);
     FieldExpObj_SetActorHidden(scene->expObj, 0, 1, TRUE);
     for (i = 0; i < 2; i++) {
-        FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(scene->expObj, 0, 0, i);
-        FieldExpObj_SetAnm(scene->expObj, 0, 0, i, FALSE);
-        FieldExpObjAnm_SetPaused(anm, TRUE);
+        FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(scene->expObj, 0, 0, i);
+        FieldExpObj_SetAnim(scene->expObj, 0, 0, i, FALSE);
+        FieldExpObjAnim_SetPaused(anm, TRUE);
     }
     for (i = 0; i < 2; i++) {
-        FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(scene->expObj, 0, 1, i);
-        FieldExpObj_SetAnm(scene->expObj, 0, 1, i, FALSE);
-        FieldExpObjAnm_SetPaused(anm, TRUE);
+        FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(scene->expObj, 0, 1, i);
+        FieldExpObj_SetAnim(scene->expObj, 0, 1, i, FALSE);
+        FieldExpObjAnim_SetPaused(anm, TRUE);
     }
 }
 
@@ -1900,7 +1900,7 @@ static BOOL JoinAvenueSceneAnim1_Update(JoinAvenueFieldScene *scene) {
     SRTMatrix *matrix0 = FieldExpObj_GetActorMatrixPtr(scene->expObj, 0, 0);
     SRTMatrix *matrix1 = FieldExpObj_GetActorMatrixPtr(scene->expObj, 0, 1);
 
-    GFL_G3DCameraGetLookatPos(FieldCamera_GetG3DCamera(scene->camera), &target);
+    GFL_G3DCameraGetLookatPosition(FieldCamera_GetG3DCamera(scene->camera), &target);
     matrix0->translation.x = target.x - FX32_CONST(121);
     matrix0->translation.z = target.z - FX32_CONST(200);
     matrix0->translation.y = target.y - FX32_CONST(200);
@@ -1992,8 +1992,8 @@ static void JoinAvenueField_AddSpecialEntry(JoinAvenueSystem *sys, GameData *gam
         JoinAvenueInfo_SetParam(info, JOIN_AVE_INFO_SPECIAL_ENTRY_CHECKED, 1);
     }
     if (add) {
-        u16 chance = ResortBinary_Get(
-            table, ResortBinary_FindRange(table, JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, NULL)), 10);
+        u16 chance = JoinAvenueBinary_Get(
+            table, JoinAvenueBinary_FindRange(table, JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, NULL)), 10);
         if (JoinAvenueInfo_Random(info, 21, 100) < chance) {
             JoinAvenueEntry *entry = JoinAvenueEntry_Create(HEAPID_TAIL(heapId));
             JoinAvenueSystem_MakeShopEntry(sys, gameData, entry, 5, 0, heapId);
@@ -2009,7 +2009,7 @@ void JoinAvenueField0_Setup(Field *field) {
     GameData *gameData;
     HeapID heapId;
     JoinAvenueFieldWork0 *work;
-    ResortWork *resortWork;
+    ResortWork *joinAvenueWork;
     BOOL fill;
     JoinAvenueSave *joinAvenue;
     JoinAvenueSystemSetup systemSetup;
@@ -2019,7 +2019,7 @@ void JoinAvenueField0_Setup(Field *field) {
     heapId = Field_GetHeapID(field);
     gameData = GSYS_GetGameData(Field_GetGameSystem(field));
     SaveControl_GetJoinAvenue(GameData_GetSaveControl(gameData));
-    resortWork = GameData_GetResortWork(gameData);
+    joinAvenueWork = GameData_GetJoinAvenueWork(gameData);
     fill = FALSE;
     work = Field_AllocGimmickWorkBlock(field, 0, heapId, sizeof(JoinAvenueFieldWork0));
     joinAvenue = SaveControl_GetJoinAvenue(GameData_GetSaveControl(gameData));
@@ -2029,13 +2029,13 @@ void JoinAvenueField0_Setup(Field *field) {
     systemSetup.list2 = NULL;
     systemSetup.entries = JoinAvenue_GetEntryList(joinAvenue);
     systemSetup.info = JoinAvenue_GetInfo(joinAvenue);
-    work->sys = JoinAvenueSystem_Create(&systemSetup, resortWork, heapId);
+    work->sys = JoinAvenueSystem_Create(&systemSetup, joinAvenueWork, heapId);
     if (JoinAvenue_GetParam(JoinAvenueSystem_GetInfo(work->sys), JOIN_AVE_INFO_UNOPENED, NULL) == 0) {
         fill = TRUE;
     }
 
     MI_CpuFill8(&peopleSetup, 0, sizeof(JoinAvenuePeopleSetup));
-    peopleSetup.mmSystem = GameData_GetMMSys(gameData);
+    peopleSetup.mmSystem = GameData_GetMMSystem(gameData);
     peopleSetup.slots = JoinAvenueSystem_GetSlots(work->sys);
     peopleSetup.datas = JoinAvenueSystem_GetDatas(work->sys);
     peopleSetup.count = 16;
@@ -2048,7 +2048,7 @@ void JoinAvenueField0_Setup(Field *field) {
     }
 
     MI_CpuFill8(&npcSetup, 0, sizeof(JoinAvenueNPCSetup));
-    npcSetup.mmSystem = GameData_GetMMSys(gameData);
+    npcSetup.mmSystem = GameData_GetMMSystem(gameData);
     npcSetup.unk4 = 16;
     npcSetup.info = JoinAvenueSystem_GetInfo(work->sys);
     npcSetup.zone = 2;

@@ -80,7 +80,7 @@ struct CGearPowerOnOff {
     GameSystem *gsys;
     GameCommSys *comm;
     FieldSubscreen *subscreen;
-    // The characters of BG 6 that the background takes, as GFL_BGSysLoadArcNCGRDynamic returns them
+    // The characters of BG 6 that the background takes, as GFL_BGSystemLoadArcNCGRDynamic returns them
     u32 bgChars;
     // The window frame's characters
     u32 frameChars;
@@ -97,7 +97,7 @@ struct CGearPowerOnOff {
     Font *font;
     MsgData *msgData;
     PrintQueue *printQueue;
-    AppTaskMenuRes *menuRes;
+    AppTaskMenuRes *menuResource;
     AppTaskMenu *yesNoMenu;
     u16 mode;
     u16 seq;
@@ -192,7 +192,7 @@ static AppTaskMenuItem sYesNoItems[2] = {
 
 // The heap is set when the menu is created
 static AppTaskMenuInit sYesNoInit = {
-    0, 2, sYesNoItems, APP_TASKMENU_POS_TOP_LEFT, 21, 6, 0, 0,
+    0, 2, sYesNoItems, APP_TASKMENU_POSITION_TOP_LEFT, 21, 6, 0, 0,
 };
 
 CGearPowerOnOff *CGearPowerOnOff_Create(FieldSubscreen *subscreen, GameSystem *gsys, HeapID heapId) {
@@ -231,7 +231,7 @@ void CGearPowerOnOff_Update(CGearPowerOnOff *work, BOOL active) {
 static void CGearPowerOnOff_Init(CGearPowerOnOff *work, HeapID heapId) {
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
     GFL_TextRndResetColorIndexLUT();
-    work->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_C_GEAR_POWER_WARNING, heapId);
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_C_GEAR_POWER_WARNING, heapId);
     work->printQueue = PrintQueue_CreateDefault(heapId);
     CGearPowerOnOff_InitBG(work, heapId);
     CGearPowerOnOff_CreateMenuResource(work, heapId);
@@ -247,7 +247,7 @@ static void CGearPowerOnOff_Exit(CGearPowerOnOff *work) {
     CGearPowerOnOff_ExitBG(work);
     PrintQueue_Clear(work->printQueue);
     PrintQueue_Free(work->printQueue);
-    GFL_MsgDataFree(work->msgData);
+    GFL_MessageDataFree(work->msgData);
     GFL_FontFree(work->font);
 }
 
@@ -257,67 +257,67 @@ static void CGearPowerOnOff_InitBG(CGearPowerOnOff *work, HeapID heapId) {
     u32 gender;
 
     for (bg = 4; bg <= 7; bg++) {
-        GFL_BGSysSetBGEnabled(bg, FALSE);
+        GFL_BGSystemSetBGEnabled(bg, FALSE);
     }
 
-    GFL_BGSysCreateBG(6, &sBG6Setup, BGMODE_TEXT);
-    GFL_BGSysClearScr(6);
-    GFL_BGSysLoadScr(6);
-    GFL_BGSysSetBGEnabled(6, TRUE);
+    GFL_BGSystemCreateBG(6, &sBG6Setup, BGMODE_TEXT);
+    GFL_BGSystemClearScript(6);
+    GFL_BGSystemLoadScript(6);
+    GFL_BGSystemSetBGEnabled(6, TRUE);
 
-    GFL_BGSysCreateBG(5, &sBG5Setup, BGMODE_TEXT);
-    GFL_BGSysClearScr(5);
-    GFL_BGSysLoadScr(5);
-    GFL_BGSysSetBGEnabled(5, TRUE);
+    GFL_BGSystemCreateBG(5, &sBG5Setup, BGMODE_TEXT);
+    GFL_BGSystemClearScript(5);
+    GFL_BGSystemLoadScript(5);
+    GFL_BGSystemSetBGEnabled(5, TRUE);
 
-    GFL_BGSysCreateBG(4, &sBG4Setup, BGMODE_TEXT);
-    GFL_BGSysClearScr(4);
-    GFL_BGSysLoadScr(4);
-    GFL_BGSysSetBGEnabled(4, TRUE);
+    GFL_BGSystemCreateBG(4, &sBG4Setup, BGMODE_TEXT);
+    GFL_BGSystemClearScript(4);
+    GFL_BGSystemLoadScript(4);
+    GFL_BGSystemSetBGEnabled(4, TRUE);
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_C_GEAR, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_C_GEAR, heapId);
     // The gender is masked to one bit
     gender = getTrainerGender(GetGameDataPlayerInfo(GSYS_GetGameData(work->gsys))) & 1;
     GFL_G2DIOLoadArcNCLRDefault(arc, sPaletteFileIds[gender], PALTYPE_SUB_BG, 0, 0x20, heapId);
-    work->bgChars = GFL_BGSysLoadArcNCGRDynamic(arc, 2, 6, 0, FALSE, heapId);
+    work->bgChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 2, 6, 0, FALSE, heapId);
     GFL_G2DIOLoadNSCRSync(arc, 3, 6, 0, (u16)work->bgChars, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
 }
 
 static void CGearPowerOnOff_ExitBG(CGearPowerOnOff *work) {
-    GFL_BGSysFreeCharMemory(6, (u16)work->bgChars, (u16)(work->bgChars >> 16));
-    GFL_BGSysReleaseBG(6);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(4);
-    GFL_BGSysSetBGEnabled(6, FALSE);
-    GFL_BGSysSetBGEnabled(5, FALSE);
-    GFL_BGSysSetBGEnabled(4, FALSE);
+    GFL_BGSystemFreeCharMemory(6, (u16)work->bgChars, (u16)(work->bgChars >> 16));
+    GFL_BGSystemReleaseBG(6);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(4);
+    GFL_BGSystemSetBGEnabled(6, FALSE);
+    GFL_BGSystemSetBGEnabled(5, FALSE);
+    GFL_BGSystemSetBGEnabled(4, FALSE);
 }
 
 static void CGearPowerOnOff_CreateMenuResource(CGearPowerOnOff *work, HeapID heapId) {
-    work->menuRes = AppTaskMenuRes_Create(4, 3, work->font, work->printQueue, heapId);
+    work->menuResource = AppTaskMenuResource_Create(4, 3, work->font, work->printQueue, heapId);
 }
 
 static void CGearPowerOnOff_FreeMenuResource(CGearPowerOnOff *work) {
-    AppTaskMenuRes_Free(work->menuRes);
+    AppTaskMenuResource_Free(work->menuResource);
 }
 
 static void CGearPowerOnOff_CreateWindows(CGearPowerOnOff *work, HeapID heapId) {
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x20, 0x20, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x20, 0x20, heapId);
     work->frameChars = LoadCursorImageEndOfHeap(5, 2, 0, heapId);
-    work->messageWindow = BmpWin_CreateDynamic(5, 1, 1, 30, 6, 1, TRUE);
-    work->explanationWindow = BmpWin_CreateDynamic(5, 1, 13, 30, 10, 1, TRUE);
+    work->messageWindow = BmpWindow_CreateDynamic(5, 1, 1, 30, 6, 1, TRUE);
+    work->explanationWindow = BmpWindow_CreateDynamic(5, 1, 13, 30, 10, 1, TRUE);
 
-    BmpWin_SetHeight2(work->messageWindow, 4);
-    GFL_BitmapFill(BmpWin_GetBitmap(work->messageWindow), WINDOW_BG_COLOR);
-    BmpWin_FlushChar(work->messageWindow);
-    BmpWin_FlushMap(work->messageWindow);
+    BmpWindow_SetHeight2(work->messageWindow, 4);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), WINDOW_BG_COLOR);
+    BmpWindow_FlushChar(work->messageWindow);
+    BmpWindow_FlushMap(work->messageWindow);
 
-    GFL_BitmapFill(BmpWin_GetBitmap(work->explanationWindow), WINDOW_BG_COLOR);
-    BmpWin_FlushChar(work->explanationWindow);
-    BmpWin_FlushMap(work->explanationWindow);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->explanationWindow), WINDOW_BG_COLOR);
+    BmpWindow_FlushChar(work->explanationWindow);
+    BmpWindow_FlushMap(work->explanationWindow);
 
-    work->tcbExMgr = GFL_TCBExMgrCreate(heapId, heapId, 1, 4);
+    work->tcbExMgr = GFL_TCBExManagerCreate(heapId, heapId, 1, 4);
     work->keyCursor = KeyCursor_Create(WINDOW_BG_COLOR, TRUE, TRUE, heapId);
 }
 
@@ -325,47 +325,47 @@ static void CGearPowerOnOff_FreeWindows(CGearPowerOnOff *work) {
     if (work->printStream != NULL) {
         PrintStream_Delete(work->printStream);
         work->printStream = NULL;
-        GFL_StrBufFree(work->printString);
+        GFL_StringBufFree(work->printString);
         work->printString = NULL;
     }
     KeyCursor_Free(work->keyCursor);
-    GFL_TCBExMgrFree(work->tcbExMgr);
-    BmpWin_Free(work->explanationWindow);
-    BmpWin_Free(work->messageWindow);
+    GFL_TCBExManagerFree(work->tcbExMgr);
+    BmpWindow_Free(work->explanationWindow);
+    BmpWindow_Free(work->messageWindow);
     FreeCursorImageEndOfHeap(5, work->frameChars);
 }
 
 static void CGearPowerOnOff_PrintMessage(CGearPowerOnOff *work, BmpWin *window, u32 msgId) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(work->msgData, msgId);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
 
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, str, work->font);
-    BmpWin_DrawFrameEndOfHeap(window, FALSE, work->frameChars, 2);
-    BmpWin_FlushChar(window);
-    GFL_StrBufFree(str);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 0, str, work->font);
+    BmpWindow_DrawFrameEndOfHeap(window, FALSE, work->frameChars, 2);
+    BmpWindow_FlushChar(window);
+    GFL_StringBufFree(str);
 }
 
 // Prints the message in the window at a new height, clearing its old frame first
 static void CGearPowerOnOff_PrintMessageResized(CGearPowerOnOff *work, BmpWin *window, u32 msgId, u32 height) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(work->msgData, msgId);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
 
-    BmpWin_SetHeight2(window, height);
-    GFL_BitmapFill(BmpWin_GetBitmap(window), WINDOW_BG_COLOR);
-    BmpWin_ClearFrame(window, 2);
-    BmpWin_FlushMap(window);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, str, work->font);
-    BmpWin_DrawFrameEndOfHeap(window, FALSE, work->frameChars, 2);
-    BmpWin_FlushChar(window);
-    GFL_StrBufFree(str);
+    BmpWindow_SetHeight2(window, height);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), WINDOW_BG_COLOR);
+    BmpWindow_ClearFrame(window, 2);
+    BmpWindow_FlushMap(window);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 0, str, work->font);
+    BmpWindow_DrawFrameEndOfHeap(window, FALSE, work->frameChars, 2);
+    BmpWindow_FlushChar(window);
+    GFL_StringBufFree(str);
 }
 
 static void CGearPowerOnOff_CreateYesNumber(CGearPowerOnOff *work, HeapID heapId) {
     sYesNoInit.heapId = heapId;
-    sYesNoItems[0].str = GFL_MsgDataLoadStrbufNew(work->msgData, CGearPowerWarning_Text_Yes);
-    sYesNoItems[1].str = GFL_MsgDataLoadStrbufNew(work->msgData, CGearPowerWarning_Text_No);
-    work->yesNoMenu = AppTaskMenu_CreateFastFlash(&sYesNoInit, work->menuRes);
+    sYesNoItems[0].str = GFL_MessageDataLoadStringBufferNew(work->msgData, CGearPowerWarning_Text_Yes);
+    sYesNoItems[1].str = GFL_MessageDataLoadStringBufferNew(work->msgData, CGearPowerWarning_Text_No);
+    work->yesNoMenu = AppTaskMenu_CreateFastFlash(&sYesNoInit, work->menuResource);
     AppTaskMenu_SetLocked(work->yesNoMenu, TRUE);
-    GFL_StrBufFree(sYesNoItems[0].str);
-    GFL_StrBufFree(sYesNoItems[1].str);
+    GFL_StringBufFree(sYesNoItems[0].str);
+    GFL_StringBufFree(sYesNoItems[1].str);
 }
 
 static void CGearPowerOnOff_FreeYesNumber(CGearPowerOnOff *work) {
@@ -382,7 +382,7 @@ static void CGearPowerOnOff_UpdateYesNumber(CGearPowerOnOff *work) {
 }
 
 static u8 CGearPowerOnOff_GetYesNoPosition(CGearPowerOnOff *work) {
-    return AppTaskMenu_GetCursorPos(work->yesNoMenu);
+    return AppTaskMenu_GetCursorPosition(work->yesNoMenu);
 }
 
 static BOOL CGearPowerOnOff_IsYesNoFinished(CGearPowerOnOff *work) {
@@ -418,19 +418,19 @@ static BOOL CGearPowerOnOff_SequencePowerOn(CGearPowerOnOff *work) {
     case SEQUENCE_ON_SHOW_NOTICE:
         CGearPowerOnOff_PrintMessageResized(work, work->messageWindow,
                                             CGearPowerWarning_Text_WhenCommunicationsClosingSystem, 6);
-        KeyCursor_Draw(work->keyCursor, BmpWin_GetBitmap(work->messageWindow), WINDOW_BG_COLOR);
+        KeyCursor_Draw(work->keyCursor, BmpWindow_GetBitmap(work->messageWindow), WINDOW_BG_COLOR);
         work->seq++;
         break;
     case SEQUENCE_ON_WAIT_KEY:
         if (KeyCursor_UpdateWait(work->keyCursor, work->messageWindow) || GSYS_IsLowBatteryCGearOff(work->gsys)) {
-            KeyCursor_Erase(work->keyCursor, BmpWin_GetBitmap(work->messageWindow), WINDOW_BG_COLOR);
+            KeyCursor_Erase(work->keyCursor, BmpWindow_GetBitmap(work->messageWindow), WINDOW_BG_COLOR);
             work->seq++;
         }
         break;
     case SEQUENCE_ON_CHECK_BATTERY:
         if (GSYS_IsLowBatteryCGearOff(work->gsys)) {
-            if (GameCommSys_BootCheck(work->comm)) {
-                GameCommSys_ExitReq(work->comm);
+            if (GameCommSystem_BootCheck(work->comm)) {
+                GameCommSystem_ExitRequest(work->comm);
             }
             work->seq = SEQUENCE_ON_WAIT_COMM_EXIT;
         } else {
@@ -438,7 +438,7 @@ static BOOL CGearPowerOnOff_SequencePowerOn(CGearPowerOnOff *work) {
         }
         break;
     case SEQUENCE_ON_WAIT_COMM_EXIT:
-        if (!GameCommSys_BootCheck(work->comm)) {
+        if (!GameCommSystem_BootCheck(work->comm)) {
             return TRUE;
         }
         break;
@@ -464,8 +464,8 @@ static BOOL CGearPowerOnOff_SequencePowerOff(CGearPowerOnOff *work) {
     case SEQUENCE_OFF_WAIT_ANSWER:
         if (CGearPowerOnOff_IsYesNoFinished(work) || GSYS_IsLowBatteryCGearOff(work->gsys) == TRUE) {
             if (CGearPowerOnOff_GetYesNoPosition(work) == YESNO_YES || GSYS_IsLowBatteryCGearOff(work->gsys) == TRUE) {
-                if (GameCommSys_BootCheck(work->comm)) {
-                    GameCommSys_ExitReq(work->comm);
+                if (GameCommSystem_BootCheck(work->comm)) {
+                    GameCommSystem_ExitRequest(work->comm);
                 }
                 work->powerOff = TRUE;
             } else {
@@ -477,7 +477,7 @@ static BOOL CGearPowerOnOff_SequencePowerOff(CGearPowerOnOff *work) {
         break;
     case SEQUENCE_OFF_WAIT_COMM_EXIT:
         if (work->powerOff) {
-            if (GameCommSys_BootCheck(work->comm)) {
+            if (GameCommSystem_BootCheck(work->comm)) {
                 break;
             }
             GSYS_SetCGearOn(work->gsys, 0);
@@ -494,11 +494,11 @@ static BOOL CGearPowerOnOff_SequencePowerOff(CGearPowerOnOff *work) {
 static BOOL CGearPowerOnOff_SequenceNoWireless(CGearPowerOnOff *work) {
     switch (work->seq) {
     case SEQUENCE_NO_WIRELESS_SHOW:
-        BmpWin_ClearScreen(work->messageWindow);
-        BmpWin_ClearScreen(work->explanationWindow);
-        BmpWin_SetPosY(work->explanationWindow, 6);
-        BmpWin_FlushChar(work->explanationWindow);
-        BmpWin_FlushMap(work->explanationWindow);
+        BmpWindow_ClearScreen(work->messageWindow);
+        BmpWindow_ClearScreen(work->explanationWindow);
+        BmpWindow_SetPositionY(work->explanationWindow, 6);
+        BmpWindow_FlushChar(work->explanationWindow);
+        BmpWindow_FlushMap(work->explanationWindow);
         CGearPowerOnOff_PrintMessage(work, work->explanationWindow, CGearPowerWarning_Text_CGearCannotTurned);
         GameData_SetCGearPowerRequest(GSYS_GetGameData(work->gsys), 0);
         work->seq++;

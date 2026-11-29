@@ -101,7 +101,7 @@ typedef struct {
     MoneyWin *window;
     u8 unk1C[8];
     MMSys *actorSystem;
-    FesGimmick *fesGimmick;
+    FesGimmick *funfestGimmick;
     u8 unk2C[8];
     MsgData *msgData;
     WordSet *wordSet;
@@ -109,7 +109,7 @@ typedef struct {
     u32 unk40;
     LinkFestival *festival;
     FestMissionConfig mission;
-    FestivalText *festText;
+    FestivalText *funfestText;
     u8 unk78[0x14];
     // 0 or 1, which picks message 3 or 4 when the mission ends
     u32 endType;
@@ -141,7 +141,7 @@ static void FunfestMission_Print(FunfestMissionEventWork *work);
 static void FunfestMission_PrintStart(FunfestMissionEventWork *work);
 static void FunfestMission_PrintInfo(FunfestMissionEventWork *work);
 
-GameEvent *EventFestMissionStart_Create(GameSystem *gsys, void *args) {
+GameEvent *EventFunfestMissionStart_Create(GameSystem *gsys, void *args) {
     FestMissionEventArgs *eventArgs = args;
     Field *field = GSYS_GetField(gsys);
     GameEvent *event = GameEvent_Create(gsys, NULL, EventFunfestMissionStart_Callback, sizeof(FunfestMissionEventWork));
@@ -153,7 +153,7 @@ GameEvent *EventFestMissionStart_Create(GameSystem *gsys, void *args) {
     return event;
 }
 
-GameEvent *EventFestMissionMessage_Create(GameSystem *gsys, void *args) {
+GameEvent *EventFunfestMissionMessage_Create(GameSystem *gsys, void *args) {
     FestMissionEventArgs *eventArgs = args;
     Field *field = GSYS_GetField(gsys);
     GameEvent *event =
@@ -163,18 +163,18 @@ GameEvent *EventFestMissionMessage_Create(GameSystem *gsys, void *args) {
     FunfestMissionEvent_Init(work, gsys, field);
     work->mission = eventArgs->config;
     work->messageType = eventArgs->messageType;
-    FestMissionOffers_Remove(work->festival, &eventArgs->config);
+    FunfestMissionOffers_Remove(work->festival, &eventArgs->config);
     return event;
 }
 
-GameEvent *EventFestMissionMenu_Create(GameSystem *gsys, void *args) {
+GameEvent *EventFunfestMissionMenu_Create(GameSystem *gsys, void *args) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventFunfestMissionMenu_Callback, sizeof(FunfestMissionEventWork));
 
     FunfestMissionEvent_Init(GameEvent_GetData(event), gsys, args);
     return event;
 }
 
-GameEvent *EventFestMissionInfo_Create(GameSystem *gsys, void *args) {
+GameEvent *EventFunfestMissionInfo_Create(GameSystem *gsys, void *args) {
     FestMissionEventArgs *eventArgs = args;
     Field *field = GSYS_GetField(gsys);
     GameEvent *event = GameEvent_Create(gsys, NULL, EventFunfestMissionInfo_Callback, sizeof(FunfestMissionEventWork));
@@ -195,7 +195,7 @@ GameEvent *EventFunfestMissionRetire_Create(GameSystem *gsys, void *args) {
     return event;
 }
 
-GameEvent *EventFestMissionDisconnect_Create(GameSystem *gsys, void *args) {
+GameEvent *EventFunfestMissionDisconnect_Create(GameSystem *gsys, void *args) {
     Field *field = GSYS_GetField(gsys);
     GameEvent *event = GameEvent_Create(gsys, NULL, EventFunfestMissionEnd_Callback, sizeof(FunfestMissionEventWork));
     FunfestMissionEventWork *work = GameEvent_GetData(event);
@@ -211,26 +211,27 @@ static void FunfestMissionEvent_Init(FunfestMissionEventWork *work, GameSystem *
     work->field = field;
     work->gsys = gsys;
     work->gameData = GSYS_GetGameData(gsys);
-    work->messageBGSystem = Field_GetMsgBGSys(work->field);
+    work->messageBGSystem = Field_GetMessageBGSystem(work->field);
     work->actorSystem = Field_GetActorSystem(work->field);
-    work->fesGimmick = Field_GetFesGimmick(work->field);
+    work->funfestGimmick = Field_GetFunfestGimmick(work->field);
     work->festival = GSYS_GetLinkFestival(gsys);
-    work->festText = getTextFileForFestMissions(work->heapId);
+    work->funfestText = getTextFileForFunfestMissions(work->heapId);
     work->passPowerData = PassPowerData_Create(work->heapId);
-    work->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_EVENT_FEST_MISSION, work->heapId);
+    work->msgData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_EVENT_FEST_MISSION, work->heapId);
     work->wordSet = GFL_WordSetSystemCreate(6, 48, work->heapId);
-    work->stringBuffer = GFL_StrBufCreate(161, work->heapId);
-    work->formatted = GFL_StrBufCreate(161, work->heapId);
+    work->stringBuffer = GFL_StringBufCreate(161, work->heapId);
+    work->formatted = GFL_StringBufCreate(161, work->heapId);
     DisableAllActorsMovement(work->actorSystem);
 }
 
 static void FunfestMissionEvent_Exit(FunfestMissionEventWork *work) {
-    GFL_StrBufFree(work->formatted);
-    GFL_StrBufFree(work->stringBuffer);
+    GFL_StringBufFree(work->formatted);
+    GFL_StringBufFree(work->stringBuffer);
     GFL_WordSetSystemFree(work->wordSet);
-    GFL_MsgDataFree(work->msgData);
+    GFL_MessageDataFree(work->msgData);
     PassPowerData_Free(work->passPowerData);
-    FestivalText_Free(work->festText);
+    FestivalText_Free(work->funfestText);
     EnableAllActorsMovement(work->actorSystem);
 }
 
@@ -241,8 +242,8 @@ static void FunfestMissionMessage_Call(GameSystem *gsys, GameEvent *parent, Fiel
     FunfestMissionMessageWork *work = GameEvent_GetData(event);
 
     work->waitButton = waitButton;
-    work->window = MsgBGPrinter_CreateInfoSysWin(messageBGSystem, msgData, 19);
-    MsgBGPrinter_InfoSysWinPrintMsg(work->window, 0, 0, messageId);
+    work->window = MessageBGPrinter_CreateInfoSystemWindow(messageBGSystem, msgData, 19);
+    MessageBGPrinter_InfoSystemWindowPrintMessage(work->window, 0, 0, messageId);
     GameEvent_ChainNext(parent, event);
 }
 
@@ -256,7 +257,7 @@ static GameEventReturnCode FunfestMissionMessage_Callback(GameEvent *event, u32 
 
     switch (work->state) {
     case MESSAGE_STEP_PRINT:
-        if (MsgBGPrinter_InfoSysWinMain(work->window)) {
+        if (MessageBGPrinter_InfoSystemWindowMain(work->window)) {
             if (!work->waitButton) {
                 break;
             }
@@ -270,7 +271,7 @@ static GameEventReturnCode FunfestMissionMessage_Callback(GameEvent *event, u32 
         }
         break;
     }
-    MsgBGPrinter_DeleteInfoSysWin(work->window);
+    MessageBGPrinter_DeleteInfoSystemWindow(work->window);
     return GAMEEVENT_DONE;
 }
 
@@ -290,13 +291,13 @@ static GameEventReturnCode EventFunfestMissionStart_Callback(GameEvent *event, u
     switch (*state) {
     case START_STEP_BEGIN:
         save = GameData_GetSaveControl(work->gameData);
-        records = FestRecords_GetFromSave(save);
+        records = FunfestRecords_GetFromSave(save);
         medalBox = SaveControl_GetMedalBox(save);
         if (work->joined) {
-            joinedCount = FestRecords_AddJoined(records);
+            joinedCount = FunfestRecords_AddJoined(records);
             LinkFestival_StartMission(work->festival, &work->mission, work->joined);
-            work->mission = *GetFestMissionCfg(work->festival);
-            FestMissionOffers_Remove(work->festival, &work->mission);
+            work->mission = *GetFunfestMissionCfg(work->festival);
+            FunfestMissionOffers_Remove(work->festival, &work->mission);
             if (joinedCount >= 1) {
                 MedalBox_GiveMedal(medalBox, MEDAL_MISSION_JOIN_1);
                 if (joinedCount >= 10) {
@@ -305,7 +306,7 @@ static GameEventReturnCode EventFunfestMissionStart_Callback(GameEvent *event, u
             }
             next = EventBGMPlay_Create(work->gsys, SEQ_ME_MISSION_START);
         } else {
-            hostedCount = FestRecords_AddHosted(records);
+            hostedCount = FunfestRecords_AddHosted(records);
             if (hostedCount >= 10) {
                 MedalBox_GiveMedal(medalBox, MEDAL_MISSION_HOST_10);
                 if (hostedCount >= 50) {
@@ -315,17 +316,17 @@ static GameEventReturnCode EventFunfestMissionStart_Callback(GameEvent *event, u
             next = EventMEPlay_Create(work->gsys, SEQ_ME_MISSION_START);
         }
         GameEvent_ChainNext(event, next);
-        FestMissionLog_AddPlayer(LinkFestival_GetLog(work->festival), work->gameData, work->joined);
+        FunfestMissionLog_AddPlayer(LinkFestival_GetLog(work->festival), work->gameData, work->joined);
         JoinAvenue_RecordActivity(7);
         LinkFestival_IsNewZoneFromOutside(work->festival,
                                           TownMap_GetMapZone(work->gameData, Field_GetPlayerStateZoneID(work->field)));
-        work->window = MsgBGPrinter_CreateInfoMsgWin(work->messageBGSystem, work->msgData, 1, 1, 30, 20);
-        MsgBGPrinter_ClearInfoMsgWin(work->window);
+        work->window = MessageBGPrinter_CreateInfoMessageWindow(work->messageBGSystem, work->msgData, 1, 1, 30, 20);
+        MessageBGPrinter_ClearInfoMessageWindow(work->window);
         FunfestMission_PrintStart(work);
         (*state)++;
         break;
     case START_STEP_WAIT_MUSIC:
-        if (GFL_SndBGMIsPlaying()) {
+        if (GFL_SoundBGMIsPlaying()) {
             break;
         }
         zoneId = Field_GetPlayerStateZoneID(work->field);
@@ -338,21 +339,21 @@ static GameEventReturnCode EventFunfestMissionStart_Callback(GameEvent *event, u
         (*state)++;
         break;
     case START_STEP_CLOSE_WINDOW:
-        MsgBGPrinter_ClearInfoMsgWin(work->window);
-        MsgBGPrinter_DeleteInfoMsgWin(work->window);
-        FesGimmick_StartMission(Field_GetFesGimmick(work->field));
-        FestMission_OnZoneEnter(work->gsys, Field_GetPlayerStateZoneID(work->field));
+        MessageBGPrinter_ClearInfoMessageWindow(work->window);
+        MessageBGPrinter_DeleteInfoMessageWindow(work->window);
+        FunfestGimmick_StartMission(Field_GetFunfestGimmick(work->field));
+        FunfestMission_OnZoneEnter(work->gsys, Field_GetPlayerStateZoneID(work->field));
         if (!work->joined) {
             *state = START_STEP_EXIT;
             break;
         }
-        GFL_SndSEPlay(SEQ_SE_W295_01);
+        GFL_SoundSEPlay(SEQ_SE_W295_01);
         GameEvent_ChainNext(
             event, CallFieldMapEntranceOutTransitionDefault(work->gsys, work->field, FIELD_TRANSITION_FADE_WHITE, 0));
         (*state)++;
         break;
     case START_STEP_CLOSE_FIELD:
-        EncountSystem_CancelPhenomenon(Field_GetEncountSystem(work->field));
+        EncounterSystem_CancelPhenomenon(Field_GetEncounterSystem(work->field));
         FieldSubscreen_ChangeImm(Field_GetSubscreen(work->field), 10);
         GameEvent_ChainNext(event, CreateFieldCloseEvent(work->gsys, work->field));
         (*state)++;
@@ -386,7 +387,7 @@ static GameEventReturnCode EventFunfestMissionMessage_Callback(GameEvent *event,
         (*state)++;
         break;
     case MESSAGE_STEP_RECORD:
-        FestMissionOffers_Remove(work->festival, &work->mission);
+        FunfestMissionOffers_Remove(work->festival, &work->mission);
         LinkFestival_AddRecord(work->festival, &work->mission);
         FunfestMissionEvent_Exit(work);
         return GAMEEVENT_DONE;
@@ -429,8 +430,8 @@ static GameEventReturnCode EventFunfestMissionInfo_Callback(GameEvent *event, u3
         (*state)++;
         break;
     case INFO_STEP_SHOW:
-        work->window = MsgBGPrinter_CreateInfoMsgWin(work->messageBGSystem, work->msgData, 1, 1, 30, 20);
-        MsgBGPrinter_ClearInfoMsgWin(work->window);
+        work->window = MessageBGPrinter_CreateInfoMessageWindow(work->messageBGSystem, work->msgData, 1, 1, 30, 20);
+        MessageBGPrinter_ClearInfoMessageWindow(work->window);
         FunfestMission_PrintInfo(work);
         (*state)++;
         break;
@@ -440,8 +441,8 @@ static GameEventReturnCode EventFunfestMissionInfo_Callback(GameEvent *event, u3
         }
         break;
     default:
-        MsgBGPrinter_ClearInfoMsgWin(work->window);
-        MsgBGPrinter_DeleteInfoMsgWin(work->window);
+        MessageBGPrinter_ClearInfoMessageWindow(work->window);
+        MessageBGPrinter_DeleteInfoMessageWindow(work->window);
         FunfestMissionEvent_Exit(work);
         return GAMEEVENT_DONE;
     }
@@ -464,7 +465,7 @@ static GameEventReturnCode EventFunfestMissionEnd_Callback(GameEvent *event, u32
         (*state)++;
         break;
     case END_STEP_RESTORE_MUSIC:
-        FesGimmick_EndMission(Field_GetFesGimmick(work->field));
+        FunfestGimmick_EndMission(Field_GetFunfestGimmick(work->field));
         bgm = LinkFestival_GetNormalChangeBGMID(work->festival);
         if (bgm != LINK_FESTIVAL_BGM_NO_CHANGE) {
             GameEvent_ChainNext(event, EventBGMChange_Create(work->gsys, bgm, 60, 60));
@@ -486,7 +487,7 @@ static GameEventReturnCode EventFunfestMissionEnd_Callback(GameEvent *event, u32
         (*state)++;
         break;
     default:
-        if (FieldSnd_IsBusy(GameData_GetFieldSoundSystem(work->gameData))) {
+        if (FieldSound_IsBusy(GameData_GetFieldSoundSystem(work->gameData))) {
             break;
         }
         FunfestMissionEvent_Exit(work);
@@ -496,32 +497,32 @@ static GameEventReturnCode EventFunfestMissionEnd_Callback(GameEvent *event, u32
 }
 
 static void FunfestMission_PrintLine(FunfestMissionEventWork *work, StrBuf *format, u16 x, u16 row) {
-    GFL_WordSetFormatStrbuf(work->wordSet, work->formatted, format);
-    MsgBGPrinter_InfoMsgWinPrintStr(work->window, x, row * 16 + 8, work->formatted);
+    GFL_WordSetFormatStringBuffer(work->wordSet, work->formatted, format);
+    MessageBGPrinter_InfoMessageWindowPrintString(work->window, x, row * 16 + 8, work->formatted);
 }
 
 // Prints the mission's name and description, the time it has left, how many it wants and its kind
 static void FunfestMission_Print(FunfestMissionEventWork *work) {
-    s32 seconds = FestMissionConfig_GetSecondsLeft(&work->mission);
+    s32 seconds = FunfestMissionConfig_GetSecondsLeft(&work->mission);
     s32 minutes;
 
-    GFL_MsgDataLoadStrbuf(work->msgData, EventFestMission_Text_Empty, work->stringBuffer);
-    FestMission_GetMessage(work->festText, work->formatted, &work->mission, work->tailHeapId);
-    GFL_WordSetSetStrbuf(work->wordSet, 0, work->formatted, 0, 1, 2);
+    GFL_MessageDataLoadStringBuffer(work->msgData, EventFestMission_Text_Empty, work->stringBuffer);
+    FunfestMission_GetMessage(work->funfestText, work->formatted, &work->mission, work->tailHeapId);
+    GFL_WordSetSetStringBuffer(work->wordSet, 0, work->formatted, 0, 1, 2);
     FunfestMission_PrintLine(work, work->stringBuffer, 0, 0);
-    FestMission_GetResultMessage(work->festText, work->stringBuffer, &work->mission, work->heapId);
+    FunfestMission_GetResultMessage(work->funfestText, work->stringBuffer, &work->mission, work->heapId);
     FunfestMission_PrintLine(work, work->stringBuffer, 0, 2);
     minutes = seconds / 60;
-    WordSetNumber(work->wordSet, 2, minutes, 4, NUM_PAD_NONE, TRUE);
-    WordSetNumber(work->wordSet, 3, seconds % 60, 2, NUM_PAD_NONE, TRUE);
-    WordSetNumber(work->wordSet, 4, work->mission.info.count, 4, NUM_PAD_NONE, TRUE);
+    WordSetNumber(work->wordSet, 2, minutes, 4, NUMBER_PAD_NONE, TRUE);
+    WordSetNumber(work->wordSet, 3, seconds % 60, 2, NUMBER_PAD_NONE, TRUE);
+    WordSetNumber(work->wordSet, 4, work->mission.info.count, 4, NUMBER_PAD_NONE, TRUE);
     if (minutes == 0) {
-        GFL_MsgDataLoadStrbuf(work->msgData, EventFestMission_Text_TimeRemainingSec, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->msgData, EventFestMission_Text_TimeRemainingSec, work->stringBuffer);
     } else {
-        GFL_MsgDataLoadStrbuf(work->msgData, EventFestMission_Text_TimeRemainingMinSec, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->msgData, EventFestMission_Text_TimeRemainingMinSec, work->stringBuffer);
     }
     FunfestMission_PrintLine(work, work->stringBuffer, 8, 7);
-    GFL_MsgDataLoadStrbuf(work->msgData, work->mission.info.targetKind + 13, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->msgData, work->mission.info.targetKind + 13, work->stringBuffer);
     FunfestMission_PrintLine(work, work->stringBuffer, 8, 8);
 }
 

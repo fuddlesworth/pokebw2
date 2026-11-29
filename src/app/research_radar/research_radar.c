@@ -61,7 +61,7 @@ static void ResearchRadar_LoadSubBG(HeapID heapId);
 static void ResearchRadar_AnimateSubBG(ResearchRadarWork *wk);
 static void ResearchRadar_LoadMainBG(HeapID heapId);
 
-static const BGSysLCDConfig sRadarLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static const BGSystemLCDConfig sRadarLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
 static const BGSetup sRadarBGSubBack = { 0,
                                          0,
@@ -105,7 +105,7 @@ static const BGSetup sRadarBGSubPattern = { 0,
                                             GX_BG_AREAOVER_XLU,
                                             FALSE };
 
-static const BGSysVRAMConfig sRadarVRAMConfig = {
+static const BGSystemVRAMConfig sRadarVRAMConfig = {
     GX_VRAM_BG_128_A, GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_64_E, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_0_B,  GX_VRAM_TEXPLTT_0_G,     GX_OBJVRAMMODE_CHAR_1D_32K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -129,8 +129,8 @@ static BOOL ResearchRadar_Init(GameProc *proc, u32 *state, void *param, void *wo
         break;
     case INIT_STEP_SETUP:
         ResearchRadar_InitWork(wk, *gsys);
-        GFL_BGSysSetVRAMBanks(&sRadarVRAMConfig);
-        GFL_BGSysSetDisplayLayout(0);
+        GFL_BGSystemSetVRAMBanks(&sRadarVRAMConfig);
+        GFL_BGSystemSetDisplayLayout(0);
         ResearchRadar_InitBG(wk->heapId);
         ResearchRadar_LoadMainBG(wk->heapId);
         ResearchRadar_LoadSubBG(wk->heapId);
@@ -186,7 +186,7 @@ static BOOL ResearchRadar_Main(GameProc *proc, u32 *state, void *param, void *wo
 }
 
 static void ResearchRadar_UpdateComm(ResearchRadarWork *wk) {
-    WihDwc_GetStatus(GameData_GetWifiList(GSYS_GetGameData(wk->gsys)));
+    WirelessScanDwc_GetStatus(GameData_GetWifiList(GSYS_GetGameData(wk->gsys)));
     if (GSYS_TryBootGameComm(wk->gsys)) {
         GFL_NetSetIconScreen(TRUE, wk->heapId);
     }
@@ -343,26 +343,26 @@ static void ResearchRadar_DeleteRecovery(ResearchRadarWork *wk) {
 }
 
 static void ResearchRadar_InitBG(HeapID heapId) {
-    GFL_BGSysCreate(heapId);
-    GFL_BGSysSetLCDConfig(&sRadarLCDConfig);
-    GFL_BGSysCreateBG(RESEARCH_BG_SUB_BACK, &sRadarBGSubBack, BGMODE_TEXT);
-    GFL_BGSysCreateBG(RESEARCH_BG_SUB_PATTERN, &sRadarBGSubPattern, BGMODE_TEXT);
-    GFL_BGSysSetBGEnabled(RESEARCH_BG_SUB_BACK, TRUE);
-    GFL_BGSysSetBGEnabled(RESEARCH_BG_SUB_PATTERN, TRUE);
-    GFL_BGSysCreateBG(RESEARCH_BG_MAIN_FRAME, &sRadarBGMainFrame, BGMODE_TEXT);
-    GFL_BGSysSetBGEnabled(RESEARCH_BG_MAIN_FRAME, TRUE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemCreate(heapId);
+    GFL_BGSystemSetLCDConfig(&sRadarLCDConfig);
+    GFL_BGSystemCreateBG(RESEARCH_BG_SUB_BACK, &sRadarBGSubBack, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(RESEARCH_BG_SUB_PATTERN, &sRadarBGSubPattern, BGMODE_TEXT);
+    GFL_BGSystemSetBGEnabled(RESEARCH_BG_SUB_BACK, TRUE);
+    GFL_BGSystemSetBGEnabled(RESEARCH_BG_SUB_PATTERN, TRUE);
+    GFL_BGSystemCreateBG(RESEARCH_BG_MAIN_FRAME, &sRadarBGMainFrame, BGMODE_TEXT);
+    GFL_BGSystemSetBGEnabled(RESEARCH_BG_MAIN_FRAME, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void ResearchRadar_ExitBG(void) {
-    GFL_BGSysReleaseBG(RESEARCH_BG_MAIN_FRAME);
-    GFL_BGSysReleaseBG(RESEARCH_BG_SUB_BACK);
-    GFL_BGSysFree();
+    GFL_BGSystemReleaseBG(RESEARCH_BG_MAIN_FRAME);
+    GFL_BGSystemReleaseBG(RESEARCH_BG_SUB_BACK);
+    GFL_BGSystemFree();
 }
 
 static void ResearchRadar_LoadSubBG(HeapID heapId) {
-    ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_RESEARCH_RADAR, heapId);
+    ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_RESEARCH_RADAR, heapId);
     void *file;
     NNSG2dPaletteData *palette;
     NNSG2dCharacterData *character;
@@ -371,38 +371,38 @@ static void ResearchRadar_LoadSubBG(HeapID heapId) {
 
     file = GFL_ArcToolReadHeapNew(handle, 9, heapId);
     NNS_G2dGetUnpackedPaletteData(file, &palette);
-    GFL_BGSysUploadStdPalette(RESEARCH_BG_SUB_BACK, palette->pRawData, 0x200, 0);
+    GFL_BGSystemUploadStdPalette(RESEARCH_BG_SUB_BACK, palette->pRawData, 0x200, 0);
     GFL_HeapFree(file);
 
     file = GFL_ArcToolReadHeapNew(handle, 10, heapId);
     NNS_G2dGetUnpackedBGCharacterData(file, &character);
-    GFL_BGSysLoadChar(RESEARCH_BG_SUB_BACK, character->pRawData, character->szByte, 0);
+    GFL_BGSystemLoadChar(RESEARCH_BG_SUB_BACK, character->pRawData, character->szByte, 0);
     GFL_HeapFree(file);
 
     file = GFL_ArcToolReadHeapNew(handle, 11, heapId);
     NNS_G2dGetUnpackedScreenData(file, &screen);
-    GFL_BGSysLoadScrAreaAll(RESEARCH_BG_SUB_BACK, screen->rawData, 0, 0, 32, 24);
-    GFL_BGSysLoadScr(RESEARCH_BG_SUB_BACK);
+    GFL_BGSystemLoadScriptAreaAll(RESEARCH_BG_SUB_BACK, screen->rawData, 0, 0, 32, 24);
+    GFL_BGSystemLoadScript(RESEARCH_BG_SUB_BACK);
     GFL_HeapFree(file);
 
     file = GFL_ArcToolReadHeapNew(handle, 12, heapId);
     NNS_G2dGetUnpackedScreenData(file, &patternScreen);
-    GFL_BGSysLoadScrAreaAll(RESEARCH_BG_SUB_PATTERN, patternScreen->rawData, 0, 0, 32, 24);
-    GFL_BGSysLoadScr(RESEARCH_BG_SUB_PATTERN);
+    GFL_BGSystemLoadScriptAreaAll(RESEARCH_BG_SUB_PATTERN, patternScreen->rawData, 0, 0, 32, 24);
+    GFL_BGSystemLoadScript(RESEARCH_BG_SUB_PATTERN);
     GFL_HeapFree(file);
 
     GFL_ArcToolFree(handle);
 }
 
 static void ResearchRadar_AnimateSubBG(ResearchRadarWork *wk) {
-    GFL_BGSysSetScrPaletteNo(RESEARCH_BG_SUB_PATTERN, 0, 0, 32, 24,
-                             (u8)(ResearchRadar_GetFrames(wk) / PATTERN_FRAMES % PATTERN_PALETTES) +
-                                 PATTERN_PALETTE_FIRST);
-    GFL_BGSysLoadScr(RESEARCH_BG_SUB_PATTERN);
+    GFL_BGSystemSetScriptPaletteNumber(RESEARCH_BG_SUB_PATTERN, 0, 0, 32, 24,
+                                       (u8)(ResearchRadar_GetFrames(wk) / PATTERN_FRAMES % PATTERN_PALETTES) +
+                                           PATTERN_PALETTE_FIRST);
+    GFL_BGSystemLoadScript(RESEARCH_BG_SUB_PATTERN);
 }
 
 static void ResearchRadar_LoadMainBG(HeapID heapId) {
-    ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_RESEARCH_RADAR, HEAPID_TAIL(heapId));
+    ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_RESEARCH_RADAR, HEAPID_TAIL(heapId));
     void *file;
     NNSG2dPaletteData *palette;
     NNSG2dCharacterData *character;
@@ -410,18 +410,18 @@ static void ResearchRadar_LoadMainBG(HeapID heapId) {
 
     file = GFL_ArcToolReadHeapNew(handle, 0, heapId);
     NNS_G2dGetUnpackedPaletteData(file, &palette);
-    GFL_BGSysUploadStdPalette(RESEARCH_BG_MAIN_FRAME, palette->pRawData, 0x200, 0);
+    GFL_BGSystemUploadStdPalette(RESEARCH_BG_MAIN_FRAME, palette->pRawData, 0x200, 0);
     GFL_HeapFree(file);
 
     file = GFL_ArcToolReadHeapNew(handle, 1, heapId);
     NNS_G2dGetUnpackedBGCharacterData(file, &character);
-    GFL_BGSysLoadChar(RESEARCH_BG_MAIN_FRAME, character->pRawData, character->szByte, 0);
+    GFL_BGSystemLoadChar(RESEARCH_BG_MAIN_FRAME, character->pRawData, character->szByte, 0);
     GFL_HeapFree(file);
 
     file = GFL_ArcToolReadHeapNew(handle, 2, heapId);
     NNS_G2dGetUnpackedScreenData(file, &screen);
-    GFL_BGSysLoadScrAreaAll(RESEARCH_BG_MAIN_FRAME, screen->rawData, 0, 0, 32, 24);
-    GFL_BGSysLoadScr(RESEARCH_BG_MAIN_FRAME);
+    GFL_BGSystemLoadScriptAreaAll(RESEARCH_BG_MAIN_FRAME, screen->rawData, 0, 0, 32, 24);
+    GFL_BGSystemLoadScript(RESEARCH_BG_MAIN_FRAME);
     GFL_HeapFree(file);
 
     GFL_ArcToolFree(handle);

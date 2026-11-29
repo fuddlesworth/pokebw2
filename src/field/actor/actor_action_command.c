@@ -131,7 +131,7 @@ static BOOL FieldActionCommandTCB_CommitActionCommand(FieldActionCommandWork *wo
 static BOOL FieldActionCommandTCB_CheckSequencePerms(FieldActionCommandWork *work);
 static BOOL FieldActionCommandTCB_AdvanceQueue(FieldActionCommandWork *work);
 static BOOL FieldActionCommandTCB_End(FieldActionCommandWork *work);
-static BOOL FieldActor_ExecActionCommand(FieldActor *actor, u32 acmd, u32 state);
+static BOOL FieldActor_ExecActionCommand(FieldActor *actor, u32 actionCommand, u32 state);
 static BOOL FieldActionCommandTCB_SetActionCommandEnd(FieldActor *actor);
 static void FieldActionCommandTCB_FaceInit(FieldActor *actor, u32 dir);
 static BOOL FieldActionCommandTCB_FaceUp(FieldActor *actor);
@@ -298,7 +298,7 @@ static BOOL FieldActionCommandTCB_StayIdle8F(FieldActor *actor);
 static BOOL FieldActionCommandTCB_StayWalkBobInit(FieldActor *actor);
 static BOOL FieldActionCommandTCB_StayWalkBobMove(FieldActor *actor);
 
-static void FieldActionCommandTCB_StepInit(FieldActor *actor, const VecFx32 *delta, u32 faceDir, u32 motionDir,
+static void FieldActionCommandTCB_StepInit(FieldActor *actor, const VecFx32 *delta, u32 faceDir, u32 motionDirection,
                                            u32 value, u8 param);
 
 static BOOL FieldActionCommandTCB_StepMove(FieldActor *actor);
@@ -335,8 +335,8 @@ static BOOL FieldActionCommandTCB_DashStepDownFaceUp4F(FieldActor *actor);
 static BOOL FieldActionCommandTCB_DashStepLeftFaceRight4F(FieldActor *actor);
 static BOOL FieldActionCommandTCB_DashStepRightFaceLeft4F(FieldActor *actor);
 
-static void FieldActionCommandTCB_HopInit(FieldActor *actor, s32 step, u32 faceDir, u32 motionDir, u8 frames, u8 anim,
-                                          u8 axis, u8 bobAxis, u8 bobNegate);
+static void FieldActionCommandTCB_HopInit(FieldActor *actor, s32 step, u32 faceDir, u32 motionDirection, u8 frames,
+                                          u8 anim, u8 axis, u8 bobAxis, u8 bobNegate);
 
 static BOOL FieldActionCommandTCB_HopMove(FieldActor *actor);
 static BOOL FieldActionCommandTCB_HopUpFaceLeft8F(FieldActor *actor);
@@ -413,21 +413,21 @@ BOOL FieldActionCommandTCB_CheckAnimPaused(FieldActor *actor) {
     return FALSE;
 }
 
-void CopyActorPosAllAdd(FieldActor *actor, VecFx32 *dest) {
-    VecFx32 wPos;
-    VecFx32 pos1;
+void CopyActorPositionAllAdd(FieldActor *actor, VecFx32 *dest) {
+    VecFx32 wPosition;
+    VecFx32 position1;
     VecFx32 pos2;
-    VecFx32 pos3;
+    VecFx32 position3;
     VecFx32 offset;
 
-    CopyActorWPos(actor, &wPos);
-    CopyActorWPositionOffset(actor, &pos1);
+    CopyActorWPosition(actor, &wPosition);
+    CopyActorWPositionOffset(actor, &position1);
     FieldActor_GetOuterDrawOffset(actor, &pos2);
-    FieldActor_GetAttributeDrawOffset(actor, &pos3);
+    FieldActor_GetAttributeDrawOffset(actor, &position3);
     CopyActorPositionOffset(actor, &offset);
-    dest->x = wPos.x + pos1.x + pos2.x + pos3.x + offset.x;
-    dest->y = wPos.y + pos1.y + pos2.y + pos3.y + offset.y;
-    dest->z = wPos.z + pos1.z + pos2.z + pos3.z + offset.z;
+    dest->x = wPosition.x + position1.x + pos2.x + position3.x + offset.x;
+    dest->y = wPosition.y + position1.y + pos2.y + position3.y + offset.y;
+    dest->z = wPosition.z + position1.z + pos2.z + position3.z + offset.z;
 }
 
 void FieldActionCommandSyncBillboardPosition(FieldActor *actor) {
@@ -438,9 +438,9 @@ void FieldActionCommandSyncBillboardPosition(FieldActor *actor) {
         BillboardActorSystem *sys =
             FieldBillboardActor_GetBillboardActorSystem(FieldActor_GetFieldBillboardActor(actor));
 
-        CopyActorPosAllAdd(actor, &pos);
+        CopyActorPositionAllAdd(actor, &pos);
         pos.y += Field_GetActorYOffset(GetMMSystemField(GetActorMModelSystem(actor)));
-        BillboardActorScene_SetActorPos(BillboardActorSys_GetScene(sys), idx, &pos);
+        BillboardActorScene_SetActorPosition(BillboardActorSystem_GetScene(sys), idx, &pos);
     }
 }
 
@@ -449,7 +449,7 @@ FieldAcmdTCB *FieldActionCommandTCB_Create(FieldActor *actor, const u32 *action)
     FieldActionCommandWork *work = GFL_HeapAllocate(HEAPID_TAIL(FieldActorSystem_GetFieldHeapID(system)),
                                                     sizeof(FieldActionCommandWork), TRUE, "fldmmdl_acmd.c", 278);
     u32 priority = FieldActorSystem_GetTaskPriority(GetActorMModelSystem(actor)) - 2;
-    TCB *tcb = GFL_TCBMgrAddTask(GetMMSystemTCBManager(system), FieldActionCommandTCB_Callback, work, priority);
+    TCB *tcb = GFL_TCBManagerAddTask(GetMMSystemTCBManager(system), FieldActionCommandTCB_Callback, work, priority);
 
     work->actor = actor;
     work->cursor = (const FieldActionCommandEntry *)action;
@@ -466,7 +466,7 @@ BOOL FieldActionCommandTCB_CheckEnded(FieldAcmdTCB *task) {
 void FieldActionCommandTCB_Remove(FieldAcmdTCB *task) {
     FieldActionCommandWork *work = GFL_TCBGetData((TCB *)task);
 
-    FldAct_EndAcmd(work->actor);
+    FieldActor_EndActionCommand(work->actor);
     if (work->queue != NULL) {
         GFL_HeapFree((void *)work->queue);
     }
@@ -488,7 +488,7 @@ static BOOL FieldActionCommandTCB_Begin(FieldActionCommandWork *work) {
 }
 
 static BOOL FieldActionCommandTCB_WaitActionCommandReady(FieldActionCommandWork *work) {
-    if (!IsAllActorAcmdFinished(work->actor)) {
+    if (!IsAllActorActionCommandFinished(work->actor)) {
         return FALSE;
     }
     work->state = ACTION_COMMAND_TCB_STATE_COMMIT_ACTION_COMMAND;
@@ -496,13 +496,13 @@ static BOOL FieldActionCommandTCB_WaitActionCommandReady(FieldActionCommandWork 
 }
 
 static BOOL FieldActionCommandTCB_CommitActionCommand(FieldActionCommandWork *work) {
-    FldAct_SetAcmd(work->actor, work->cursor->code);
+    FieldActor_SetActionCommand(work->actor, work->cursor->code);
     work->state = ACTION_COMMAND_TCB_STATE_CHECK_SEQUENCE_PERMS;
     return FALSE;
 }
 
 static BOOL FieldActionCommandTCB_CheckSequencePerms(FieldActionCommandWork *work) {
-    if (!FldAct_CheckAcmdEnd(work->actor)) {
+    if (!FieldActor_CheckActionCommandEnd(work->actor)) {
         return FALSE;
     }
     work->state = ACTION_COMMAND_TCB_STATE_ADVANCE_QUEUE;
@@ -537,7 +537,7 @@ static BOOL FieldActionCommandTCB_End(FieldActionCommandWork *work) {
     return FALSE;
 }
 
-u16 GetActionCommandForDirection(u16 dir, u16 acmd) {
+u16 GetActionCommandForDirection(u16 dir, u16 actionCommand) {
     int j;
     const u32 *const *lut = ACTION_COMMAND_DIRECTION_LUT;
     const u32 *table;
@@ -545,24 +545,24 @@ u16 GetActionCommandForDirection(u16 dir, u16 acmd) {
     do {
         table = *lut;
         for (j = 0; j < 4; j++) {
-            if (acmd == table[j]) {
+            if (actionCommand == table[j]) {
                 return table[dir];
             }
         }
         lut++;
     } while (*lut != NULL);
-    return acmd;
+    return actionCommand;
 }
 
 void FieldActionCommandTCB_RunCmds(FieldActor *actor) {
-    u16 acmd;
+    u16 actionCommand;
 
     do {
-        acmd = FieldActor_GetActionCommand(actor);
-        if (acmd == ACTION_COMMAND_NONE) {
+        actionCommand = FieldActor_GetActionCommand(actor);
+        if (actionCommand == ACTION_COMMAND_NONE) {
             break;
         }
-    } while (FieldActor_ExecActionCommand(actor, acmd, FieldActor_GetActionCommandState(actor)));
+    } while (FieldActor_ExecActionCommand(actor, actionCommand, FieldActor_GetActionCommandState(actor)));
 }
 
 BOOL FieldActionCommandTCB_Update(FieldActor *actor) {
@@ -578,11 +578,11 @@ BOOL FieldActionCommandTCB_Update(FieldActor *actor) {
     return TRUE;
 }
 
-static BOOL FieldActor_ExecActionCommand(FieldActor *actor, u32 acmd, u32 state) {
+static BOOL FieldActor_ExecActionCommand(FieldActor *actor, u32 actionCommand, u32 state) {
     if (CheckActorFlag(actor, ACTOR_FLAG_RAIL)) {
-        return ACTOR_ACTION_COMMAND_TABLES_RAIL[acmd][state](actor);
+        return ACTOR_ACTION_COMMAND_TABLES_RAIL[actionCommand][state](actor);
     }
-    return ACTOR_ACTION_COMMAND_TABLES[acmd][state](actor);
+    return ACTOR_ACTION_COMMAND_TABLES[actionCommand][state](actor);
 }
 
 static BOOL FieldActionCommandTCB_SetActionCommandEnd(FieldActor *actor) {
@@ -951,7 +951,7 @@ static void FieldActionCommandTCB_JumpInit(FieldActor *actor, u32 dir, fx32 spee
     FieldActor_SetDrawStatus(actor, state);
     FieldActor_NextActionCommandState(actor);
     if (se != 0) {
-        GFL_SndSEPlay(se);
+        GFL_SoundSEPlay(se);
     }
 }
 
@@ -1001,7 +1001,7 @@ static BOOL FieldActionCommandTCB_JumpMove(FieldActor *actor) {
     SetActorInitialGPositionToNowGPosition(actor);
     FieldActor_SetDrawStatus(actor, DRAW_STATUS_STOP);
     FieldActor_NextActionCommandState(actor);
-    GFL_SndSEPlay(SEQ_SE_FLD_10);
+    GFL_SoundSEPlay(SEQ_SE_FLD_10);
     return TRUE;
 }
 
@@ -1207,7 +1207,7 @@ static BOOL FieldActionCommandTCB_FallInit(FieldActor *actor) {
 
     work->pos = 5 << 18;
     work->speed = -0x10000;
-    GFL_SndSEPlay(SEQ_SE_FLD_05);
+    GFL_SoundSEPlay(SEQ_SE_FLD_05);
     FieldActor_SetDrawStatus(actor, DRAW_STATUS_STOP);
     FieldActor_NextActionCommandState(actor);
     return TRUE;
@@ -1244,13 +1244,13 @@ static BOOL FieldActionCommandTCB_ClearHiddenFlag(FieldActor *actor) {
 }
 
 static BOOL FieldActionCommandTCB_SetFaceDirectionLockFlag(FieldActor *actor) {
-    SetActorFlag(actor, ACTOR_FLAG_FACE_DIR_LOCK);
+    SetActorFlag(actor, ACTOR_FLAG_FACE_DIRECTION_LOCK);
     FieldActor_NextActionCommandState(actor);
     return TRUE;
 }
 
 static BOOL FieldActionCommandTCB_ClearFaceDirectionLockFlag(FieldActor *actor) {
-    ClearActorFlag(actor, ACTOR_FLAG_FACE_DIR_LOCK);
+    ClearActorFlag(actor, ACTOR_FLAG_FACE_DIRECTION_LOCK);
     FieldActor_NextActionCommandState(actor);
     return TRUE;
 }
@@ -1279,7 +1279,7 @@ static void FieldActionCommandTCB_MarkWaitInit(FieldActor *actor, u32 kind, u32 
 static BOOL FieldActionCommandTCB_MarkWait(FieldActor *actor) {
     ActionCommandEffectWork *work = FieldActor_GetMoveCommandWork(actor);
 
-    if (FldeffEmotionBubble_IsFinished(work->task) == TRUE) {
+    if (FieldEffectEmotionBubble_IsFinished(work->task) == TRUE) {
         FieldEffects_DeleteObject(work->task);
         FieldActor_NextActionCommandState(actor);
         return TRUE;
@@ -1507,12 +1507,12 @@ static BOOL FieldActionCommandTCB_AnimWaitEndInit12(FieldActor *actor) {
 }
 
 static BOOL FieldActionCommandTCB_AnimWaitEndInit10Se(FieldActor *actor) {
-    GFL_SndSEPlay(SEQ_SE_FLD_152);
+    GFL_SoundSEPlay(SEQ_SE_FLD_152);
     return FieldActionCommandTCB_AnimWaitEndInit10(actor);
 }
 
 static BOOL FieldActionCommandTCB_AnimWaitEndInit11Se(FieldActor *actor) {
-    GFL_SndSEPlay(SEQ_SE_FLD_152);
+    GFL_SoundSEPlay(SEQ_SE_FLD_152);
     return FieldActionCommandTCB_AnimWaitEndInit11(actor);
 }
 
@@ -1523,9 +1523,10 @@ static BOOL FieldActionCommandTCB_AnimWaitEndStop(FieldActor *actor) {
     FieldActor_GetMoveCommandWork(actor);
     index = FieldActor_GetBillboardActorIdx(actor, 0);
     if (index != BILLBOARD_ACTOR_NONE) {
-        if (BillboardActorSys_GetActorLastCmd(FieldBillboardActor_GetBillboardActorSystem(
-                                                  FieldActorSystem_GetFieldBillboardActor(GetActorMModelSystem(actor))),
-                                              (u16)index, &cmd) == TRUE) {
+        if (BillboardActorSystem_GetActorLastCommand(
+                FieldBillboardActor_GetBillboardActorSystem(
+                    FieldActorSystem_GetFieldBillboardActor(GetActorMModelSystem(actor))),
+                (u16)index, &cmd) == TRUE) {
             FieldActor_SetDrawStatus(actor, DRAW_STATUS_STOP);
             FieldActor_NextActionCommandState(actor);
             return TRUE;
@@ -1541,9 +1542,10 @@ static BOOL FieldActionCommandTCB_AnimWaitEnd(FieldActor *actor) {
     FieldActor_GetMoveCommandWork(actor);
     index = FieldActor_GetBillboardActorIdx(actor, 0);
     if (index != BILLBOARD_ACTOR_NONE) {
-        if (BillboardActorSys_GetActorLastCmd(FieldBillboardActor_GetBillboardActorSystem(
-                                                  FieldActorSystem_GetFieldBillboardActor(GetActorMModelSystem(actor))),
-                                              (u16)index, &cmd) == TRUE) {
+        if (BillboardActorSystem_GetActorLastCommand(
+                FieldBillboardActor_GetBillboardActorSystem(
+                    FieldActorSystem_GetFieldBillboardActor(GetActorMModelSystem(actor))),
+                (u16)index, &cmd) == TRUE) {
             FieldActor_NextActionCommandState(actor);
             return TRUE;
         }
@@ -1656,19 +1658,19 @@ static BOOL FieldActionCommandTCB_StayWalkBobMove(FieldActor *actor) {
     return FALSE;
 }
 
-static void FieldActionCommandTCB_StepInit(FieldActor *actor, const VecFx32 *delta, u32 faceDir, u32 motionDir,
+static void FieldActionCommandTCB_StepInit(FieldActor *actor, const VecFx32 *delta, u32 faceDir, u32 motionDirection,
                                            u32 value, u8 param) {
     ActionCommandShiftWork *work = FieldActor_InitMoveCommandWork(actor, 16);
 
     work->frames = value;
     work->delta = *delta;
     CheckSetActorFaceDirection(actor, faceDir);
-    SetActorMotionDirection(actor, motionDir);
+    SetActorMotionDirection(actor, motionDirection);
     FieldActor_SetDrawStatus(actor, param);
     FieldActor_SetMoveStart(actor);
-    SetActorInitialGPositionX(actor, GetGPosX(actor));
+    SetActorInitialGPositionX(actor, GetGPositionX(actor));
     SetActorInitialGPositionY(actor, FieldActor_GetGPositionY(actor));
-    SetActorInitialGPositionZ(actor, GetGPosZ(actor));
+    SetActorInitialGPositionZ(actor, GetGPositionZ(actor));
     if (delta->x < 0) {
         adjustXPosition(actor, -1);
     } else if (delta->x > 0) {
@@ -1914,8 +1916,8 @@ static BOOL FieldActionCommandTCB_DashStepRightFaceLeft4F(FieldActor *actor) {
     return TRUE;
 }
 
-static void FieldActionCommandTCB_HopInit(FieldActor *actor, s32 step, u32 faceDir, u32 motionDir, u8 frames, u8 anim,
-                                          u8 axis, u8 bobAxis, u8 bobNegate) {
+static void FieldActionCommandTCB_HopInit(FieldActor *actor, s32 step, u32 faceDir, u32 motionDirection, u8 frames,
+                                          u8 anim, u8 axis, u8 bobAxis, u8 bobNegate) {
     s32 sign = 1;
     SlideBobWork *work = FieldActor_InitMoveCommandWork(actor, sizeof(SlideBobWork));
     work->frames = frames;
@@ -1925,12 +1927,12 @@ static void FieldActionCommandTCB_HopInit(FieldActor *actor, s32 step, u32 faceD
     work->bobNegate = bobNegate;
     work->angleStep = 0x1000 / work->frames;
     CheckSetActorFaceDirection(actor, faceDir);
-    SetActorMotionDirection(actor, motionDir);
+    SetActorMotionDirection(actor, motionDirection);
     FieldActor_SetDrawStatus(actor, anim);
     FieldActor_SetMoveStart(actor);
-    SetActorInitialGPositionX(actor, GetGPosX(actor));
+    SetActorInitialGPositionX(actor, GetGPositionX(actor));
     SetActorInitialGPositionY(actor, FieldActor_GetGPositionY(actor));
-    SetActorInitialGPositionZ(actor, GetGPosZ(actor));
+    SetActorInitialGPositionZ(actor, GetGPositionZ(actor));
     if (step != 0) {
         switch (axis) {
         case 0:
@@ -1960,7 +1962,7 @@ static BOOL FieldActionCommandTCB_HopMove(FieldActor *actor) {
     SlideBobWork *work = FieldActor_GetMoveCommandWork(actor);
     VecFx32 position;
     s32 bobValue;
-    CopyActorWPos(actor, &position);
+    CopyActorWPosition(actor, &position);
     switch (work->axis) {
     case 0:
         position.x += work->step;
@@ -2003,9 +2005,9 @@ static BOOL FieldActionCommandTCB_HopMove(FieldActor *actor) {
         work->distance -= 0x10000;
         sign = 1;
         step = work->step;
-        SetActorInitialGPositionX(actor, GetGPosX(actor));
+        SetActorInitialGPositionX(actor, GetGPositionX(actor));
         SetActorInitialGPositionY(actor, FieldActor_GetGPositionY(actor));
-        SetActorInitialGPositionZ(actor, GetGPosZ(actor));
+        SetActorInitialGPositionZ(actor, GetGPositionZ(actor));
         switch (work->axis) {
         case 0:
             if (step < 0) {
@@ -2166,24 +2168,24 @@ static BOOL FieldActionCommandTCB_FlyUpMove(FieldActor *actor) {
     }
     work->time++;
     step--;
-    if (FldAct_GetObjCode(actor) == OBJ_CODE_211) {
+    if (FieldActor_GetObjCode(actor) == OBJ_CODE_211) {
         if (anim == 2 && work->lastFrame != step) {
             work->lastFrame = step;
             switch (step) {
             case 7:
             case 12:
             case 17:
-                GFL_SndSEPlay(SEQ_SE_FLD_167);
+                GFL_SoundSEPlay(SEQ_SE_FLD_167);
                 break;
             case 10:
             case 15:
             case 20:
-                GFL_SndSEPlay(SEQ_SE_FLD_168);
+                GFL_SoundSEPlay(SEQ_SE_FLD_168);
                 break;
             }
         }
     } else if (work->time == 0x5f) {
-        GFL_SndSEPlay(SEQ_SE_FLD_169);
+        GFL_SoundSEPlay(SEQ_SE_FLD_169);
     }
     if (work->time < 0x5f) {
         return FALSE;
@@ -2219,7 +2221,7 @@ static BOOL FieldActionCommandTCB_AnimWaitEndFaceDown(FieldActor *actor) {
     u16 cmd;
     billboardActorIdx = FieldActor_GetBillboardActorIdx(actor, 0);
     if (billboardActorIdx != BILLBOARD_ACTOR_NONE &&
-        !BillboardActorSys_GetActorLastCmd(billboardActor, (u16)billboardActorIdx, &cmd)) {
+        !BillboardActorSystem_GetActorLastCommand(billboardActor, (u16)billboardActorIdx, &cmd)) {
         return FALSE;
     }
     CheckSetActorFaceDirection(actor, DIR_DOWN);
@@ -2255,14 +2257,14 @@ static BOOL FieldActionCommandTCB_FlyReadyMove(FieldActor *actor) {
     }
     work->time++;
     step--;
-    if (FldAct_GetObjCode(actor) == OBJ_CODE_221 && anim == 0 && work->lastFrame != step) {
+    if (FieldActor_GetObjCode(actor) == OBJ_CODE_221 && anim == 0 && work->lastFrame != step) {
         work->lastFrame = step;
         switch (step) {
         case 0:
-            GFL_SndSEPlay(SEQ_SE_FLD_167);
+            GFL_SoundSEPlay(SEQ_SE_FLD_167);
             break;
         case 3:
-            GFL_SndSEPlay(SEQ_SE_FLD_168);
+            GFL_SoundSEPlay(SEQ_SE_FLD_168);
             break;
         }
     }

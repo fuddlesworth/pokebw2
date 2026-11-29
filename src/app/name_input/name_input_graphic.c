@@ -44,19 +44,19 @@ static void NameInputGraphic_BGInit(NameInputGraphicBG *bg, HeapID heapId);
 static void NameInputGraphic_BGExit(NameInputGraphicBG *bg);
 static void NameInputGraphic_BGMain(NameInputGraphicBG *bg);
 static void NameInputGraphic_BGVBlank(NameInputGraphicBG *bg);
-static void NameInputGraphic_CellActorInit(NameInputGraphicCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+static void NameInputGraphic_CellActorInit(NameInputGraphicCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
                                            HeapID heapId);
 static void NameInputGraphic_CellActorExit(NameInputGraphicCellActor *cellActor);
 static void NameInputGraphic_CellActorMain(NameInputGraphicCellActor *cellActor);
 static void NameInputGraphic_CellActorVBlank(NameInputGraphicCellActor *cellActor);
 static CellActorUnit *NameInputGraphic_CellActorGetUnit(NameInputGraphicCellActor *cellActor);
 
-static const BGSysLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static const BGSystemLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
-static const ClActSysSetup sClActSysSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const CellActorSystemSetup sCellActorSystemSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
 
 // clang-format off
-static const BGSysVRAMConfig sVRAMConfig = {
+static const BGSystemVRAMConfig sVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE, GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,      GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,   GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -110,12 +110,12 @@ NameInputGraphic *NameInputGraphic_Create(u32 layout, HeapID heapId) {
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sVRAMConfig);
-    GFL_BGSysSetDisplayLayout(layout);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(layout);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     NameInputGraphic_BGInit(&graphic->bg, heapId);
     NameInputGraphic_CellActorInit(&graphic->cellActor, &sVRAMConfig, heapId);
@@ -156,13 +156,13 @@ static void NameInputGraphic_BGInit(NameInputGraphicBG *bg, HeapID heapId) {
     u32 i;
 
     MI_CpuFill8(bg, 0, sizeof(NameInputGraphicBG));
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sLCDConfig);
     for (i = 0; i < NELEMS(sBGSetups); i++) {
-        GFL_BGSysCreateBG(sBGSetups[i].bg, &sBGSetups[i].setup, sBGSetups[i].mode);
-        GFL_BGSysClearBG(sBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sBGSetups[i].bg, sBGSetups[i].enabled);
+        GFL_BGSystemCreateBG(sBGSetups[i].bg, &sBGSetups[i].setup, sBGSetups[i].mode);
+        GFL_BGSystemClearBG(sBGSetups[i].bg);
+        GFL_BGSystemSetBGEnabled(sBGSetups[i].bg, sBGSetups[i].enabled);
     }
 }
 
@@ -170,10 +170,10 @@ static void NameInputGraphic_BGExit(NameInputGraphicBG *bg) {
     u32 i;
 
     for (i = 0; i < NELEMS(sBGSetups); i++) {
-        GFL_BGSysReleaseBG(sBGSetups[i].bg);
+        GFL_BGSystemReleaseBG(sBGSetups[i].bg);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     MI_CpuFill8(bg, 0, sizeof(NameInputGraphicBG));
 }
 
@@ -181,31 +181,31 @@ static void NameInputGraphic_BGMain(NameInputGraphicBG *bg) {
 }
 
 static void NameInputGraphic_BGVBlank(NameInputGraphicBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
-static void NameInputGraphic_CellActorInit(NameInputGraphicCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+static void NameInputGraphic_CellActorInit(NameInputGraphicCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
                                            HeapID heapId) {
     MI_CpuFill8(cellActor, 0, sizeof(NameInputGraphicCellActor));
-    ClActSys_Create(&sClActSysSetup, vramConfig, heapId);
-    cellActor->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(cellActor->unit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&sCellActorSystemSetup, vramConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(128, 0, heapId);
+    CellActorUnit_UseSystemRenderer(cellActor->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void NameInputGraphic_CellActorExit(NameInputGraphicCellActor *cellActor) {
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(NameInputGraphicCellActor));
 }
 
 static void NameInputGraphic_CellActorMain(NameInputGraphicCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void NameInputGraphic_CellActorVBlank(NameInputGraphicCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static CellActorUnit *NameInputGraphic_CellActorGetUnit(NameInputGraphicCellActor *cellActor) {

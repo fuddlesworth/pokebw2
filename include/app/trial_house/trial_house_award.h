@@ -10,7 +10,7 @@
 #include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
-#define OVERLAY_TH_AWARD OVERLAY_ID(313)
+#define OVERLAY_TRIAL_HOUSE_AWARD OVERLAY_ID(313)
 
 typedef struct {
     u8 gender;
@@ -19,8 +19,8 @@ typedef struct {
     BOOL downloaded;
     // Whether a jingle plays for the rank
     BOOL playJingle;
-} ThAwardParam;
+} TrialHouseAwardParam;
 
-extern const GameProcFunctions TH_AWARD_PROC_FUNCTIONS;
+extern const GameProcFunctions TRIAL_HOUSE_AWARD_PROC_FUNCTIONS;
 
 #endif // POKEBW2_APP_TRIAL_HOUSE_TRIAL_HOUSE_AWARD_H

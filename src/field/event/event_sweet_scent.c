@@ -67,17 +67,17 @@ GameEventReturnCode EventSweetScent_Callback(GameEvent *event, u32 *state, void 
             *state = SWEET_SCENT_STEP_CHECK_WEATHER;
             break;
         }
-        FieldPlayer_SetSpecialSeq(work->player, 0x80);
+        FieldPlayer_SetSpecialSequence(work->player, 0x80);
         (*state)++;
     case SWEET_SCENT_STEP_WAIT_FORM_CHANGE:
         if (FieldPlayer_StepFormChange(work->player) != TRUE) {
             break;
         }
-        FldAct_SetAcmd(FieldPlayer_GetActor(work->player), 0xa2);
+        FieldActor_SetActionCommand(FieldPlayer_GetActor(work->player), 0xa2);
         (*state)++;
         break;
     case SWEET_SCENT_STEP_WAIT_ANIMATION:
-        if (FldAct_EndAcmd(FieldPlayer_GetActor(work->player)) != TRUE) {
+        if (FieldActor_EndActionCommand(FieldPlayer_GetActor(work->player)) != TRUE) {
             break;
         }
         next = EventFieldEffect_CreatePokemonSprite(work->gsys, Field_Get3DCi(work->field), work->partySlot);
@@ -87,7 +87,7 @@ GameEventReturnCode EventSweetScent_Callback(GameEvent *event, u32 *state, void 
         (*state)++;
         break;
     case SWEET_SCENT_STEP_RETURN_FORM:
-        FieldPlayer_SetSpecialSeq(work->player, 8);
+        FieldPlayer_SetSpecialSequence(work->player, 8);
         (*state)++;
     case SWEET_SCENT_STEP_WAIT_RETURN_FORM:
         if (FieldPlayer_StepFormChange(work->player) == TRUE) {
@@ -103,7 +103,7 @@ GameEventReturnCode EventSweetScent_Callback(GameEvent *event, u32 *state, void 
         *state = SWEET_SCENT_STEP_ENCOUNTER;
         break;
     case SWEET_SCENT_STEP_ENCOUNTER:
-        next = EventWildBattleCall_CreateRandom(Field_GetEncountSystem(work->field), ENCOUNTER_MODE_SWEET_SCENT);
+        next = EventWildBattleCall_CreateRandom(Field_GetEncounterSystem(work->field), ENCOUNTER_MODE_SWEET_SCENT);
         if (next == NULL) {
             *state = SWEET_SCENT_STEP_NO_ENCOUNTER;
             break;
@@ -143,7 +143,7 @@ void EventSweetScent_StartFade(GameEvent *event, GameSystem *gsys, Field *field)
     data->alpha = 0;
     data->step = 2;
     data->timer = 0;
-    data->displayControl = FieldG2D_GetDispControl(field);
+    data->displayControl = FieldG2D_GetDisplayControl(field);
     GameEvent_ChainNext(event, next);
 }
 
@@ -163,7 +163,7 @@ GameEventReturnCode EventSweetScent_FadeMain(GameEvent *event, u32 *state, void 
     switch (*state) {
     case SWEET_SCENT_FADE_STEP_SETUP:
         EventSweetScent_FadeSetup(work);
-        GFL_SndSEPlay(SEQ_SE_FLD_18);
+        GFL_SoundSEPlay(SEQ_SE_FLD_18);
         (*state)++;
         break;
     case SWEET_SCENT_FADE_STEP_FADE_IN:
@@ -205,11 +205,11 @@ GameEventReturnCode EventSweetScent_FadeMain(GameEvent *event, u32 *state, void 
 
 void EventSweetScent_FadeSetup(SweetScentScreenWork *work) {
     SweetScentPalette palette = sPalette;
-    GFL_BGSysSetBGEnabled(work->bgId, FALSE);
-    GFL_BGSysUploadStdPalette(work->bgId, &palette, 8, 0x20);
-    GFL_BGSysFillChar(work->bgId, 1, 1, 0x100);
-    GFL_BGSysFillScrArea(work->bgId, 0x100, 0, 0, 0x20, 0x20, 1);
-    GFL_BGSysLoadScr(work->bgId);
+    GFL_BGSystemSetBGEnabled(work->bgId, FALSE);
+    GFL_BGSystemUploadStdPalette(work->bgId, &palette, 8, 0x20);
+    GFL_BGSystemFillChar(work->bgId, 1, 1, 0x100);
+    GFL_BGSystemFillScriptArea(work->bgId, 0x100, 0, 0, 0x20, 0x20, 1);
+    GFL_BGSystemLoadScript(work->bgId);
     FieldDisplayControl_RequestSetAlphaA(work->displayControl, 8, 0x37, work->alpha, 16 - work->alpha);
     FieldDisplayControl_RequestSetBGEnabled(work->displayControl, work->bgId, TRUE);
 }
@@ -217,8 +217,8 @@ void EventSweetScent_FadeSetup(SweetScentScreenWork *work) {
 void EventSweetScent_FadeCleanup(SweetScentScreenWork *work) {
     u16 palette[2] = { 0, 0 };
 
-    GFL_BGSysUploadStdPalette(work->bgId, palette, 8, 0x20);
-    GFL_BGSysFillScrArea(work->bgId, 0, 0, 0, 0x20, 0x20, 1);
-    GFL_BGSysLoadScr(work->bgId);
-    GFL_BGSysFreeFilledChar(work->bgId, 1, 0x100);
+    GFL_BGSystemUploadStdPalette(work->bgId, palette, 8, 0x20);
+    GFL_BGSystemFillScriptArea(work->bgId, 0, 0, 0, 0x20, 0x20, 1);
+    GFL_BGSystemLoadScript(work->bgId);
+    GFL_BGSystemFreeFilledChar(work->bgId, 1, 0x100);
 }

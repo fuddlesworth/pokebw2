@@ -25,9 +25,9 @@ NameEntryParam *setupNameEntry(HeapID heapId, u32 mode, u32 gender, u32 sexAndFo
     if (mode == NAME_ENTRY_GAME_SYNC_ID) {
         param->skipChecks = NAME_ENTRY_SKIP_DIGIT_AND_PROFANITY_CHECKS;
     }
-    param->name = GFL_StrBufCreate(NAME_ENTRY_NAME_LENGTH, heapId);
+    param->name = GFL_StringBufCreate(NAME_ENTRY_NAME_LENGTH, heapId);
     if (name != NULL) {
-        GFL_StrBufCopy(param->name, name);
+        GFL_StringBufCopy(param->name, name);
     }
     return param;
 }
@@ -44,13 +44,13 @@ NameEntryParam *setupPokemonNameEntry(HeapID heapId, PartyPkm *pkm, u32 maxLengt
     param->gameInfo = gameInfo;
     param->skipChecks = 0;
     if (pkm != NULL) {
-        param->gender = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-        form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-        param->sexAndForm = form | (PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL) << 8);
+        param->gender = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+        form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+        param->sexAndForm = form | (PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL) << 8);
     }
-    param->name = GFL_StrBufCreate(NAME_ENTRY_NAME_LENGTH, heapId);
+    param->name = GFL_StringBufCreate(NAME_ENTRY_NAME_LENGTH, heapId);
     if (name != NULL) {
-        GFL_StrBufCopy(param->name, name);
+        GFL_StringBufCopy(param->name, name);
     }
     return param;
 }
@@ -66,12 +66,12 @@ NameEntryParam *pokemonNameEntry(HeapID heapId, PartyPkm *pkm, u32 maxLength, co
 }
 
 void NameEntryParam_Free(NameEntryParam *param) {
-    GFL_StrBufFree(param->name);
+    GFL_StringBufFree(param->name);
     GFL_HeapFree(param);
 }
 
 void NameEntryParam_GetName(NameEntryParam *param, StrBuf *dest) {
-    GFL_StrBufCopy(dest, param->name);
+    GFL_StringBufCopy(dest, param->name);
 }
 
 BOOL NameEntryParam_IsCanceled(NameEntryParam *param) {
@@ -79,5 +79,5 @@ BOOL NameEntryParam_IsCanceled(NameEntryParam *param) {
 }
 
 BOOL NameEntryParam_CompareName(NameEntryParam *param, const StrBuf *str) {
-    return GFL_StrBufCmp(param->name, str);
+    return GFL_StringBufCmp(param->name, str);
 }

@@ -377,7 +377,7 @@ u32 ShortcutMenu_SetKeyItemID(FieldAppCallInput *input, u32 item) {
     case SHORTCUT_VS_RECORDER:
         input->appId = FIELD_APP_BATTLE_RECORDER;
         return SHORTCUT_CALL_APP;
-    case SHORTCUT_PAL_PAD:
+    case SHORTCUT_PALETTE_PAD:
         input->appId = FIELD_APP_WIFI_NOTE;
         return SHORTCUT_CALL_APP;
     case SHORTCUT_SUPER_ROD:
@@ -468,15 +468,15 @@ u32 ShortcutMenu_SetKeyItemID(FieldAppCallInput *input, u32 item) {
         return SHORTCUT_CALL_APP;
     case SHORTCUT_TRAINER_CARD_FRONT:
         input->appId = FIELD_APP_TRAINER_CARD;
-        input->appParam = TRCARD_START_FRONT;
+        input->appParam = TRAINER_CARD_START_FRONT;
         return SHORTCUT_CALL_APP;
     case SHORTCUT_TRAINER_CARD_BACK:
         input->appId = FIELD_APP_TRAINER_CARD;
-        input->appParam = TRCARD_START_BACK;
+        input->appParam = TRAINER_CARD_START_BACK;
         return SHORTCUT_CALL_APP;
     case SHORTCUT_TRAINER_CARD_BADGES:
         input->appId = FIELD_APP_TRAINER_CARD;
-        input->appParam = TRCARD_START_BADGES;
+        input->appParam = TRAINER_CARD_START_BADGES;
         return SHORTCUT_CALL_APP;
     case SHORTCUT_CONFIG_PANEL:
         input->appId = FIELD_APP_CONFIG;
@@ -487,7 +487,7 @@ u32 ShortcutMenu_SetKeyItemID(FieldAppCallInput *input, u32 item) {
     case SHORTCUT_MEDAL_BOX:
         input->appId = FIELD_APP_MEDALBOX;
         return SHORTCUT_CALL_APP;
-    case SHORTCUT_POKELIST:
+    case SHORTCUT_PARTY_LIST:
         input->appId = FIELD_APP_PARTY_LIST;
         input->appParam = -1;
         return SHORTCUT_CALL_APP;
@@ -513,8 +513,8 @@ BOOL ShortcutMenu_GetActionFromKeyItem(s32 item, u32 *action, u32 *invalid) {
     case SHORTCUT_VS_RECORDER:
         *action = PLAYER_ACTION_VS_RECORDER;
         return TRUE;
-    case SHORTCUT_PAL_PAD:
-        *action = PLAYER_ACTION_PAL_PAD;
+    case SHORTCUT_PALETTE_PAD:
+        *action = PLAYER_ACTION_PALETTE_PAD;
         return TRUE;
     case SHORTCUT_SUPER_ROD:
         *action = PLAYER_ACTION_FISHING;
@@ -541,18 +541,18 @@ BOOL ShortcutMenu_GetActionFromKeyItem(s32 item, u32 *action, u32 *invalid) {
 
 void ShortcutMenu_Open(u32 mode, ShortcutMenuWork *work) {
     GameData *gameData;
-    ShortcutMenuPos *listPos;
+    ShortcutMenuPosition *listPosition;
     FieldMsgBG *messageBGSystem;
 
     if (work->app == NULL && work->done == 0) {
-        GFL_BGSysSetBGEnabled(1, 0);
-        messageBGSystem = Field_GetMsgBGSys(work->field);
+        GFL_BGSystemSetBGEnabled(1, 0);
+        messageBGSystem = Field_GetMessageBGSystem(work->field);
         if (messageBGSystem != NULL) {
             MessageBGPrinter_ReleaseBg(messageBGSystem);
         }
         gameData = GSYS_GetGameData(work->gameSystem);
-        listPos = GameData_GetShortcutMenuPos(gameData);
-        work->app = ShortcutMenu_Create(gameData, mode, listPos, HEAPID_FIELD_PARTICLE, HEAPID_FIELDMAP);
+        listPosition = GameData_GetShortcutMenuPosition(gameData);
+        work->app = ShortcutMenu_Create(gameData, mode, listPosition, HEAPID_FIELD_PARTICLE, HEAPID_FIELD_MAP);
     }
 }
 
@@ -568,7 +568,7 @@ BOOL ShortcutMenu_Close(ShortcutMenuWork *work) {
         switch (work->state) {
         case SHORTCUT_MENU_CLOSE_STEP_DELETE_APP:
             if (work->app) {
-                GFL_BGSysSetBGEnabled(1, 0);
+                GFL_BGSystemSetBGEnabled(1, 0);
                 ShortcutMenu_Delete(work->app);
                 work->app = NULL;
                 work->state = 1;
@@ -577,7 +577,7 @@ BOOL ShortcutMenu_Close(ShortcutMenuWork *work) {
             }
             break;
         case SHORTCUT_MENU_CLOSE_STEP_RESTORE_MESSAGE_BG:
-            MessageBGPrinter_SetupBgSingle(Field_GetMsgBGSys(work->field));
+            MessageBGPrinter_SetupBgSingle(Field_GetMessageBGSystem(work->field));
             work->state = 2;
             break;
         case SHORTCUT_MENU_CLOSE_STEP_END:
@@ -656,7 +656,7 @@ void EventFieldItemUseBlock_Call(GameEvent *parent, GameSystem *gsys, u32 eventI
         GameData *gameData = GSYS_GetGameData(gsys);
         PlayerState *state = GameData_GetPlayerState(gameData);
 
-        if (FieldPlayerState_GetExState(state) == FLD_PLAYER_EXSTATE_CYCLING) {
+        if (FieldPlayerState_GetExState(state) == FIELD_PLAYER_EXSTATE_CYCLING) {
             message = ITEM_USE_BLOCK_MESSAGE_CANT_DISMOUNT;
         }
     }
@@ -665,7 +665,7 @@ void EventFieldItemUseBlock_Call(GameEvent *parent, GameSystem *gsys, u32 eventI
 }
 
 GameEvent *EventFieldItemUseBlock_Create(GameSystem *gsys, u32 message, u32 item) {
-    GameEvent *event = EventScriptCall_Create(gsys, 0x7d6, NULL, HEAPID_FIELDMAP);
+    GameEvent *event = EventScriptCall_Create(gsys, 0x7d6, NULL, HEAPID_FIELD_MAP);
     ScriptWork *work = EventScriptCall_GetWork(event);
 
     ScriptWork_SetParams(work, message, item, 0, 0);
@@ -677,10 +677,10 @@ BOOL CheckAnyRibbon(ShortcutMenuWork *work) {
     PokeParty *party = GameData_GetParty(gameData);
     int i;
 
-    for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
+    for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-        if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL) != 0 && PokeParty_CheckAnyRibbon(pkm) != 0) {
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL) != 0 && PokemonParty_CheckAnyRibbon(pkm) != 0) {
             return TRUE;
         }
     }

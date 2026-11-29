@@ -35,14 +35,14 @@ struct DressUpFittingItemNode {
     // The prop that it shows now, and the one that it will show when the drawing is next updated
     DressUpFittingItemEntry *entry;
     DressUpFittingItemEntry *nextEntry;
-    MusItemDraw *draw;
+    MusicalItemDraw *draw;
     // Where it is on the touch screen
     DressUpFittingPoint pos;
     s32 scale;
     // How many frames it still moves for, when it goes back to the shelf
     u16 frames;
     // The position of the Pokémon that it is worn at, or 10 when it is not worn
-    s32 equipPos;
+    s32 equipPosition;
     // Where it was before it moved
     DressUpFittingPoint origin;
     s32 baseScale;
@@ -80,7 +80,7 @@ DressUpFittingItemNode *DressUpFittingItemNode_GetNext(DressUpFittingItemNode *n
 DressUpFittingItemEntry *DressUpFittingItemNode_GetEntry(DressUpFittingItemNode *node);
 void DressUpFittingItemNode_SetNextEntry(DressUpFittingItemNode *node, DressUpFittingItemEntry *entry);
 DressUpFittingItemEntry *DressUpFittingItemNode_GetNextEntry(DressUpFittingItemNode *node);
-MusItemDraw *DressUpFittingItemNode_GetDraw(DressUpFittingItemNode *node);
+MusicalItemDraw *DressUpFittingItemNode_GetDraw(DressUpFittingItemNode *node);
 void DressUpFittingItemNode_SetPosition(DressUpFittingItemNode *node, const DressUpFittingPoint *pos);
 DressUpFittingPoint *DressUpFittingItemNode_GetPosition(DressUpFittingItemNode *node);
 void DressUpFittingItemNode_SetOrigin(DressUpFittingItemNode *node, const DressUpFittingPoint *origin);
@@ -91,7 +91,7 @@ void DressUpFittingItemNode_SetScale(DressUpFittingItemNode *node, s32 scale);
 s32 DressUpFittingItemNode_GetScale(DressUpFittingItemNode *node);
 void DressUpFittingItemNode_SetFrames(DressUpFittingItemNode *node, u16 frames);
 u16 DressUpFittingItemNode_GetFrames(DressUpFittingItemNode *node);
-void DressUpFittingItemNode_SetEquipPosition(DressUpFittingItemNode *node, s32 equipPos);
+void DressUpFittingItemNode_SetEquipPosition(DressUpFittingItemNode *node, s32 equipPosition);
 s32 DressUpFittingItemNode_GetEquipPosition(DressUpFittingItemNode *node);
 // Whether a point of the touch screen is on the node's prop, within 16 pixels of where its center is
 BOOL DressUpFittingItemNode_IsAtPoint(DressUpFittingItemNode *node, s32 x, s32 y);

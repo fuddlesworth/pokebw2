@@ -21,7 +21,7 @@ static void FieldActorG3DObjDraw_Update(FieldActor *actor) {
     VecFx32 pos;
     FieldG3DObjSystem *g3d = FieldActor_GetG3DObjSystem(actor);
 
-    CopyActorPosAllAdd(actor, &pos);
+    CopyActorPositionAllAdd(actor, &pos);
     FieldG3DObjSystem_SetObjPosition(g3d, *work, &pos);
     hidden = FALSE;
     if (IsActorHidden(actor) == TRUE) {

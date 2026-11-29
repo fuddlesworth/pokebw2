@@ -11,7 +11,7 @@
 // swan's. The first functions are lookups of message IDs, by gender, language or a random pick
 
 // Main code that overlay 34 is the only user of yet
-StrBuf *makeStrbufLoadBattleTypeText(Regulation *regulation, HeapID heapId);
+StrBuf *makeStringBufferLoadBattleTypeText(Regulation *regulation, HeapID heapId);
 
 // The message IDs of the Union Room's texts, for a gender (0 or 1) or a language. The tables are of two IDs
 u16 UnionMessage_GetNoReplyMessage(UnionSystem *unisys);

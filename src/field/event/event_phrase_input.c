@@ -49,7 +49,7 @@ GameEvent *EventPhraseInput_Create(GameSystem *gsys, Field *field, GameEvent *pa
     } else {
         data->nameEntry.maxLength = sMaxLengths[mode - NAME_ENTRY_GREETING];
     }
-    data->nameEntry.name = GFL_StrBufCreate(data->nameEntry.maxLength + 1, data->heapId);
+    data->nameEntry.name = GFL_StringBufCreate(data->nameEntry.maxLength + 1, data->heapId);
     data->nameEntry.skipChecks = 0;
     switch (mode) {
     case NAME_ENTRY_PLAYER:
@@ -67,13 +67,13 @@ GameEvent *EventPhraseInput_Create(GameSystem *gsys, Field *field, GameEvent *pa
     case NAME_ENTRY_TRAINER_MESSAGE:
         break;
     case NAME_ENTRY_GREETING:
-        GFL_StrBufLoadString(data->nameEntry.name, TrainerGameInfo_GetGreeting(data->trainerInfo));
+        GFL_StringBufLoadString(data->nameEntry.name, TrainerGameInfo_GetGreeting(data->trainerInfo));
         break;
     case NAME_ENTRY_THANKS:
-        GFL_StrBufLoadString(data->nameEntry.name, TrainerGameInfo_GetThanks(data->trainerInfo));
+        GFL_StringBufLoadString(data->nameEntry.name, TrainerGameInfo_GetThanks(data->trainerInfo));
         break;
     case NAME_ENTRY_HAPPY_MESSAGE:
-        GFL_StrBufLoadString(data->nameEntry.name, CGearName_Get(data->saveBlock));
+        GFL_StringBufLoadString(data->nameEntry.name, CGearName_Get(data->saveBlock));
         break;
     }
     return event;
@@ -96,7 +96,7 @@ GameEventReturnCode EventPhraseInput_Callback(GameEvent *event, u32 *state, void
         break;
     case PHRASE_INPUT_STEP_END:
         EventPhraseInput_StoreResult(data, &data->nameEntry);
-        GFL_StrBufFree(data->nameEntry.name);
+        GFL_StringBufFree(data->nameEntry.name);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -124,7 +124,7 @@ void EventPhraseInput_StoreResult(struct EventPhraseInputData *data, NameEntryPa
         break;
     case NAME_ENTRY_GREETING:
         TrainerGameInfo_SetGreeting(data->trainerInfo, param->name);
-        GameBeaconSys_UpdateGreeting();
+        GameBeaconSystem_UpdateGreeting();
         break;
     case NAME_ENTRY_THANKS:
         TrainerGameInfo_SetThanks(data->trainerInfo, param->name);
@@ -133,11 +133,11 @@ void EventPhraseInput_StoreResult(struct EventPhraseInputData *data, NameEntryPa
         CGearName_Set(data->saveBlock, param->name);
         break;
     case NAME_ENTRY_PASSERBY_MESSAGE:
-        GFL_StrBufCopy(BeaconStatus_GetGreeting(data->beaconStatus), data->nameEntry.name);
+        GFL_StringBufCopy(BeaconStatus_GetGreeting(data->beaconStatus), data->nameEntry.name);
         GameBeacon_BroadcastPhrase(param->name, param->presetIndex);
         break;
     case NAME_ENTRY_TRAINER_MESSAGE:
-        GFL_StrBufCopy(BeaconStatus_GetGreeting(data->beaconStatus), data->nameEntry.name);
+        GFL_StringBufCopy(BeaconStatus_GetGreeting(data->beaconStatus), data->nameEntry.name);
         GameBeacon_BroadcastPhrase(param->name, param->presetIndex);
         break;
     }
@@ -255,10 +255,10 @@ BOOL ScriptCommand_PhraseInput_SetWifiFriendNameWord(VM *vm, FieldScriptEnv *env
     index = ScriptReadAny(vm, env);
     phrase = DreamWorldSave_GetResult(save, index);
     if (phrase != NULL && *phrase != DREAM_WORLD_RESULT_NONE && *phrase != 0) {
-        stringBuffer = GFL_StrBufCreate(14, heapId);
-        GFL_StrBufLoadFixedString(stringBuffer, phrase + 1, 13);
-        GFL_WordSetSetStrbuf(wordSet, input, stringBuffer, 0, 0, 2);
-        GFL_StrBufFree(stringBuffer);
+        stringBuffer = GFL_StringBufCreate(14, heapId);
+        GFL_StringBufLoadFixedString(stringBuffer, phrase + 1, 13);
+        GFL_WordSetSetStringBuffer(wordSet, input, stringBuffer, 0, 0, 2);
+        GFL_StringBufFree(stringBuffer);
     }
     return FALSE;
 }

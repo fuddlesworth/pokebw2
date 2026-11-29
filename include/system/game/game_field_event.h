@@ -7,7 +7,7 @@
 #include "system/game/game_event.h"
 #include "system/zone/zone_data.h"
 
-// What a battle started from the field takes from it, which SaveBtlFieldStatus of overlay 36 fills in
+// What a battle started from the field takes from it, which SaveBattleFieldStatus of overlay 36 fills in
 struct BtlFieldStatus {
     u32 bgId;
     u32 terrain;
@@ -18,7 +18,7 @@ struct BtlFieldStatus {
     u8 minute;
 };
 
-void SaveBtlFieldStatus(BtlFieldStatus *status, GameData *gameData, Field *field);
+void SaveBattleFieldStatus(BtlFieldStatus *status, GameData *gameData, Field *field);
 
 // Moves the player to another zone with a transition, such as through a door
 struct WarpSequence {
@@ -90,11 +90,11 @@ GameEvent *EventFieldSubprocessCall_CreateWithCallback(GameSystem *gsys, Field *
 // result
 // What the input's result says: no name, the species' own, or another, which the word set takes
 enum {
-    POKE_NAME_INPUT_CANCELED,
-    POKE_NAME_INPUT_SPECIES,
-    POKE_NAME_INPUT_NICKNAME,
+    POKEMON_NAME_INPUT_CANCELED,
+    POKEMON_NAME_INPUT_SPECIES,
+    POKEMON_NAME_INPUT_NICKNAME,
 };
-GameEvent *EventPokeNameWordSetInput_Create(GameSystem *gsys, u16 species, u16 form, u16 *result, WordSet *wordSet);
+GameEvent *EventPokemonNameWordSetInput_Create(GameSystem *gsys, u16 species, u16 form, u16 *result, WordSet *wordSet);
 // The nickname of the party's Pokémon in slot; transition is passed to the name entry's subprocess
 GameEvent *prepareForPokemonNameEntryData(GameSystem *gsys, u16 *result, int slot, BOOL transition);
 GameEvent *RivalNameEntry_Create(GameSystem *gsys, u16 *result);
@@ -111,12 +111,12 @@ void PlaceName_ShowForZone(PlaceName *placeName, u32 zoneId);
 // ones the code names are the Pokémon sprite of a field move, the player's flight off and landing, by the player's
 // sex, and Alder's flight
 enum {
-    FLD3DCI_POKE_SPRITE = 3,
-    FLD3DCI_FLY_OUT_MALE = 11,
-    FLD3DCI_FLY_IN_MALE = 12,
-    FLD3DCI_ALDER_FLY = 30,
-    FLD3DCI_FLY_OUT_FEMALE = 31,
-    FLD3DCI_FLY_IN_FEMALE = 32,
+    FIELD_3D_CUTIN_POKEMON_SPRITE = 3,
+    FIELD_3D_CUTIN_FLY_OUT_MALE = 11,
+    FIELD_3D_CUTIN_FLY_IN_MALE = 12,
+    FIELD_3D_CUTIN_ALDER_FLY = 30,
+    FIELD_3D_CUTIN_FLY_OUT_FEMALE = 31,
+    FIELD_3D_CUTIN_FLY_IN_FEMALE = 32,
 };
 GameEvent *EventFieldEffect_Create(GameSystem *gsys, Fld3DCi *ci, u8 effectId);
 // The fade out of the field before flying
@@ -124,11 +124,11 @@ GameEvent *EventGameTransition_CreateFadeOutEvent(GameSystem *gsys, Field *field
 GameEvent *EventGameTransition_CreateFadeInEventWithBgRestore(GameSystem *gsys, Field *field, u32 type, u32 skipWait,
                                                               u32 fadeSlowness);
 GameEvent *EventQuicksandArrive_CreateSpinZoom(GameEvent *event, GameSystem *gsys, Field *field, BOOL seasonChanged,
-                                               u32 prevSeason, u32 season);
+                                               u32 previousSeason, u32 season);
 GameEvent *EventQuicksandArrive_CreateSpinZoomAlt(GameEvent *event, GameSystem *gsys, Field *field, BOOL seasonChanged,
-                                                  u32 prevSeason, u32 season);
+                                                  u32 previousSeason, u32 season);
 GameEvent *EventQuicksandArrive_CreateSpinZoomSmoke(GameEvent *event, GameSystem *gsys, Field *field);
-GameEvent *EventQuicksandArrive_CreateMoveAnime(GameEvent *event, GameSystem *gsys, Field *field);
+GameEvent *EventQuicksandArrive_CreateMoveAnim(GameEvent *event, GameSystem *gsys, Field *field);
 GameEvent *EventDig_CreateRisingSpin(GameEvent *event, GameSystem *gsys, Field *field);
 GameEvent *EventWarpSequence_CreateIn(WarpSequence *warp);
 GameEvent *EventWarpSequence_CreateOut(WarpSequence *warp);

@@ -72,8 +72,8 @@ typedef struct {
     // Errors that came up in the library, until they are given to the game
     int pendingCode[DWCRAP_FRIEND_MAX];
     int pendingParam[DWCRAP_FRIEND_MAX];
-    GFLNetRecvFunc parentRecvFunction;
-    GFLNetRecvFunc childRecvFunction;
+    GFLNetRecvFunction parentRecvFunction;
+    GFLNetRecvFunction childRecvFunction;
     DWCRapDisconnectFunc disconnectFunction;
     void *disconnectWork;
     DWCRapErrorFunc errorFunction;
@@ -111,8 +111,8 @@ typedef struct {
     // The third voice chat condition, set when the session starts
     u16 vctGateOpen;
     u32 connectBits;
-    u8 sendSeq;
-    u8 recvSeq;
+    u8 sendSequence;
+    u8 recvSequence;
     // Report the error as the fatal result when set
     u8 forceFatalError;
     u8 microphoneOn;
@@ -199,7 +199,7 @@ int DWCRap_Init(DWCUserData *userData, DWCFriendData *friendList) {
     DWCRap_SetState(DWCRAP_STATE_INIT);
     _dWork->vctMode = 0;
     _dWork->friendIndex = -1;
-    _dWork->maxPlayers = netInit->maxConnectNum;
+    _dWork->maxPlayers = netInit->maxConnectNumber;
     _dWork->lastNetId = -1;
     _dWork->vctEnabled = 0;
     _dWork->forceFatalError = 0;
@@ -307,7 +307,7 @@ static u32 DWCRap_UpdateLogin(void) {
     return DWCRap_HandleError();
 }
 
-void DWCRap_SetRecvFuncs(GFLNetRecvFunc parentFunction, GFLNetRecvFunc childFunction) {
+void DWCRap_SetRecvFuncs(GFLNetRecvFunction parentFunction, GFLNetRecvFunction childFunction) {
     _dWork->parentRecvFunction = parentFunction;
     _dWork->childRecvFunction = childFunction;
 }
@@ -337,7 +337,10 @@ BOOL DWCRap_StartMatch(const char *key, int numEntry, BOOL useQuery, int unused)
     GFL_ASSERT(ret!=0);
     MI_CpuFill8(_dWork->randommatch_query, 0, _MATCHSTRINGNUM);
     sprintf(_dWork->randommatch_query, sQueryFormat, "a", key);
-    GFL_ASSERT(GFL_STD_StrLen((const char*)_dWork->randommatch_query) < _MATCHSTRINGNUM);
+    // GFL_ASSERT written out: the game prints the names this code had before, for GFL_STD_StringLen (GFL_STD_StrLen)
+    if (!(GFL_STD_StringLen((const char*)_dWork->randommatch_query) < _MATCHSTRINGNUM)) {
+        GFL_DebugAssertFail("", 0, "GFL_STD_StrLen((const char*)_dWork->randommatch_query) < _MATCHSTRINGNUM");
+    }
     if (useQuery) {
         DWC_AddMatchKeyString(1, _dWork->randommatch_query, _dWork->randommatch_query);
     }
@@ -477,8 +480,8 @@ BOOL DWCRap_SendPacket(const void *data, int size, int type) {
         return FALSE;
     }
     _dWork->header.word = type | (_dWork->vctReady << 8);
-    _dWork->sendSeq++;
-    _dWork->header.bytes[2] = _dWork->sendSeq;
+    _dWork->sendSequence++;
+    _dWork->header.bytes[2] = _dWork->sendSequence;
     MI_CpuCopy8(data, _dWork->data, size);
     _dWork->sending = 1;
     netIds = DWC_GetAIDBitmap();
@@ -582,11 +585,11 @@ static void DWCRap_SetRecvTimeouts(void) {
     if (DWC_GetMyAID() == 0) {
         for (i = 0; i < _dWork->maxPlayers; i++) {
             if (i != DWC_GetMyAID() && (DWC_GetAIDBitmap() & (1 << i))) {
-                GFL_ASSERT_MSG(DWC_SetRecvTimeoutTime(i, 10000), "DWC_SetRecvTimeoutTime\n");
+                GFL_ASSERT_MESSAGE(DWC_SetRecvTimeoutTime(i, 10000), "DWC_SetRecvTimeoutTime\n");
             }
         }
     } else {
-        GFL_ASSERT_MSG(DWC_SetRecvTimeoutTime(0, 10000), "DWC_SetRecvTimeoutTime\n");
+        GFL_ASSERT_MESSAGE(DWC_SetRecvTimeoutTime(0, 10000), "DWC_SetRecvTimeoutTime\n");
     }
     _dWork->connected = 1;
     DWCRap_ResetIdleFrames();
@@ -641,7 +644,7 @@ static void DWCRap_RecvCallback(u8 aid, u8 *data, int size, void *param) {
         _dWork->connected = 1;
         if ((u8)header == DWCRAP_PACKET_DATA) {
             DWCRap_SetPeerVctReady(header);
-            _dWork->recvSeq = data[2];
+            _dWork->recvSequence = data[2];
             _dWork->ackPending = 1;
         } else if ((u8)header == DWCRAP_PACKET_ACK) {
             _dWork->sendReady = 1;

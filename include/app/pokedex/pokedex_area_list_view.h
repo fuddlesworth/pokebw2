@@ -73,7 +73,7 @@ typedef struct {
     BOOL visible;
     BOOL changed;
     u16 anim;
-    ClActorPos pos;
+    CellActorPosition pos;
 } PokedexAreaListMark;
 
 // The animations of the page buttons while they are pressed
@@ -87,7 +87,7 @@ typedef struct {
     BlinkPalAnm *blinkAnim;
     BOOL blinkPaused;
     CellActorUnit *actorUnit;
-    UIObjRes res[POKEDEX_AREA_LIST_RESOURCE_COUNT];
+    UIObjResource res[POKEDEX_AREA_LIST_RESOURCE_COUNT];
     CellActor *actors[POKEDEX_AREA_LIST_OBJ_COUNT];
     // Whether the windows' text has been sent to VRAM
     BOOL printed;

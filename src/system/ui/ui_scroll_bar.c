@@ -19,7 +19,7 @@ u32 ScrollBar_GetValue(u32 max, u32 pos, u32 top, u32 bottom, u32 barSize) {
     return (pos * max / (end - start)) >> 8;
 }
 
-u32 ScrollBar_GetPos(u32 max, u32 value, u32 top, u32 bottom, u32 barSize) {
+u32 ScrollBar_GetPosition(u32 max, u32 value, u32 top, u32 bottom, u32 barSize) {
     u32 range = (bottom - top - barSize) << 8;
 
     value = (range * value / max) >> 8;

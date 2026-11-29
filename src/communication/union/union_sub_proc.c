@@ -194,8 +194,8 @@ enum {
 static BOOL UnionCommand_TrainerCard(GameSystem *gsys, UnionSystem *unisys, Field *field, void *arg, GameEvent *event,
                                      GameEvent **next, u8 *step) {
     if (*step == UNION_ONESHOT_STEP_START) {
-        *next =
-            EventFieldSubprocessTransition_Create(gsys, field, OVERLAY_ID(186), &TRCARD_SYS_VIEW_PROC_FUNCTIONS, arg);
+        *next = EventFieldSubprocessTransition_Create(gsys, field, OVERLAY_ID(186),
+                                                      &TRAINER_CARD_SYSTEM_VIEW_PROC_FUNCTIONS, arg);
     } else {
         return TRUE;
     }
@@ -230,11 +230,11 @@ static BOOL UnionCommand_Trade(GameSystem *gsys, UnionSystem *unisys, Field *fie
         (*step)++;
         break;
     case STEP_START_TRADE:
-        GSYS_QueueProc(gsys, OVERLAY_POKEMONTRADE, &POKEMON_TRADE_UNION_PROC_FUNCTIONS, trade);
+        GSYS_QueueProc(gsys, OVERLAY_POKEMON_TRADE, &POKEMON_TRADE_UNION_PROC_FUNCTIONS, trade);
         (*step)++;
         break;
     case STEP_WAIT_TRADE:
-        if (GSYS_GetProcMgrState(gsys) != PROCMGR_DONE) {
+        if (GSYS_GetProcManagerState(gsys) != PROCMGR_DONE) {
             break;
         }
         if (trade->next == TRADE_NEXT_EVOLVE) {
@@ -257,7 +257,7 @@ static BOOL UnionCommand_Trade(GameSystem *gsys, UnionSystem *unisys, Field *fie
         (*step)++;
         break;
     case STEP_WAIT_EVOLVE:
-        if (GSYS_GetProcMgrState(gsys) != PROCMGR_DONE) {
+        if (GSYS_GetProcManagerState(gsys) != PROCMGR_DONE) {
             break;
         }
         if (GFL_NetErrCheck()) {
@@ -412,15 +412,15 @@ static BOOL UnionCommand_App(GameSystem *gsys, UnionSystem *unisys, Field *field
         (*step)++;
         break;
     case UNION_APP_COMMAND_STEP_WAIT_PROC:
-        if (GSYS_GetProcMgrState(gsys) != PROCMGR_DONE) {
+        if (GSYS_GetProcManagerState(gsys) != PROCMGR_DONE) {
             break;
         }
         if (self->activity == UNION_ACTIVITY_SPIN_TRADE) {
             param = subproc->arg;
             if (param->spinTradeStarted == 1) {
-                GFL_SndBGMRequestChange((u16)GetMapBGMIDByPlayerState2(unisys->param->gameData, ZONE_UNION_ROOM,
-                                                                       GameData_GetSeason(unisys->param->gameData)),
-                                        0xffff, 6, 0x3c);
+                GFL_SoundBGMRequestChange((u16)GetMapBGMIDByPlayerState2(unisys->param->gameData, ZONE_UNION_ROOM,
+                                                                         GameData_GetSeason(unisys->param->gameData)),
+                                          0xffff, 6, 0x3c);
                 *step = UNION_APP_COMMAND_STEP_WAIT_BGM;
             } else {
                 *step = UNION_APP_COMMAND_STEP_FREE_UNION_APP;
@@ -430,7 +430,7 @@ static BOOL UnionCommand_App(GameSystem *gsys, UnionSystem *unisys, Field *field
         }
         break;
     case UNION_APP_COMMAND_STEP_WAIT_BGM:
-        if (GFL_SndBGMIsFading()) {
+        if (GFL_SoundBGMIsFading()) {
             break;
         }
         *step = UNION_APP_COMMAND_STEP_FREE_UNION_APP;
@@ -534,7 +534,7 @@ static BOOL UnionCommand_Colosseum(GameSystem *gsys, UnionSystem *unisys, Field 
     UnionColosseumParam *param = arg;
     UnionColosseum *colosseum = unisys->colosseum_system;
     UnionSelf *self = &unisys->situ;
-    PStatusParam *status = &param->status;
+    PokemonStatusParam *status = &param->status;
     ColosseumBattleParam *battle = param->battle;
     u32 selfId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
     PokeParty *tmpParty;
@@ -566,14 +566,14 @@ static BOOL UnionCommand_Colosseum(GameSystem *gsys, UnionSystem *unisys, Field 
         (*step)++;
         break;
     case UNION_COLOSSEUM_COMMAND_STEP_START_PARTY_LIST:
-        GSYS_QueueProc(gsys, OVERLAY_ID(165), &POKELIST_PROC_FUNCTIONS, param);
+        GSYS_QueueProc(gsys, OVERLAY_ID(165), &PARTY_LIST_PROC_FUNCTIONS, param);
         (*step)++;
         break;
     case UNION_COLOSSEUM_COMMAND_STEP_WAIT_PARTY_LIST:
-        if (GSYS_GetProcMgrState(gsys) != PROCMGR_DONE) {
+        if (GSYS_GetProcManagerState(gsys) != PROCMGR_DONE) {
             break;
         }
-        if (param->list.result == POKELIST_RESULT_SUMMARY) {
+        if (param->list.result == PARTY_LIST_RESULT_SUMMARY) {
             *step = UNION_COLOSSEUM_COMMAND_STEP_START_SUMMARY;
         } else {
             *step = UNION_COLOSSEUM_COMMAND_STEP_EXIT_SYNC;
@@ -584,16 +584,16 @@ static BOOL UnionCommand_Colosseum(GameSystem *gsys, UnionSystem *unisys, Field 
         status->trainerData = param->list.trainerData;
         status->gameData = GSYS_GetGameData(gsys);
         status->dataType = PSTATUS_DATA_PARTY;
-        status->partyCount = PokeParty_GetPkmCount(param->list.party);
+        status->partyCount = PokemonParty_GetPkmCount(param->list.party);
         status->mode = PSTATUS_MODE_NORMAL;
         status->partyIndex = param->list.index;
         status->page = PSTATUS_PAGE_INFO;
-        status->isNationalDex = PokeDex_IsNationalObtained(GameData_GetPokedex(status->gameData));
+        status->isNationalDex = PokemonDex_IsNationalObtained(GameData_GetPokedex(status->gameData));
         GSYS_QueueProc(gsys, OVERLAY_PSTATUS, &PSTATUS_PROC_FUNCTIONS, status);
         (*step)++;
         break;
     case UNION_COLOSSEUM_COMMAND_STEP_WAIT_SUMMARY:
-        if (GSYS_GetProcMgrState(gsys) != PROCMGR_DONE) {
+        if (GSYS_GetProcManagerState(gsys) != PROCMGR_DONE) {
             break;
         }
         param->list.index = status->partyIndex;
@@ -609,18 +609,18 @@ static BOOL UnionCommand_Colosseum(GameSystem *gsys, UnionSystem *unisys, Field 
             *step = UNION_COLOSSEUM_COMMAND_STEP_NET_ERROR;
             break;
         }
-        GFL_ASSERT_MSG(param->list.result == POKELIST_RESULT_DONE, "plist->ret_mode \x95\x73\x90\xb3 %d\n",
-                       param->list.result);
-        GFL_ASSERT_MSG(param->list.index == POKELIST_CURSOR_CONFIRM, "ret_sel=%d\n", param->list.index);
+        GFL_ASSERT_MESSAGE(param->list.result == PARTY_LIST_RESULT_DONE, "plist->ret_mode \x95\x73\x90\xb3 %d\n",
+                           param->list.result);
+        GFL_ASSERT_MESSAGE(param->list.index == PARTY_LIST_CURSOR_CONFIRM, "ret_sel=%d\n", param->list.index);
         party = colosseum->party[selfId];
-        tmpParty = PokeParty_Create(HEAPID_UNION);
-        PokeParty_Copy(party, tmpParty);
-        PokeParty_Init(party);
+        tmpParty = PokemonParty_Create(HEAPID_UNION);
+        PokemonParty_Copy(party, tmpParty);
+        PokemonParty_Init(party);
         for (i = 0; i < 6; i++) {
             if (param->list.picked[i] == 0) {
                 break;
             }
-            PokeParty_AddPkm(party, PokeParty_GetPkm(tmpParty, param->list.picked[i] - 1));
+            PokemonParty_AddPkm(party, PokemonParty_GetPkm(tmpParty, param->list.picked[i] - 1));
         }
         GFL_HeapFree(tmpParty);
         Colosseum_ClearParties(colosseum, TRUE);
@@ -683,13 +683,13 @@ static BOOL UnionCommand_Colosseum(GameSystem *gsys, UnionSystem *unisys, Field 
                     WifiList_SetFriendLastDateToNow(wifiList, friendIndex);
                 } else {
                     switch (battle->players.battle.result) {
-                    case COMM_BTL_DEMO_RESULT_WIN:
+                    case COMM_BATTLE_DEMO_RESULT_WINDOW:
                         WifiList_AddFriendRecord(wifiList, friendIndex, 1, 0, 0);
                         break;
-                    case COMM_BTL_DEMO_RESULT_LOSE:
+                    case COMM_BATTLE_DEMO_RESULT_LOSE:
                         WifiList_AddFriendRecord(wifiList, friendIndex, 0, 1, 0);
                         break;
-                    case COMM_BTL_DEMO_RESULT_DRAW:
+                    case COMM_BATTLE_DEMO_RESULT_DRAW:
                         WifiList_SetFriendLastDateToNow(wifiList, friendIndex);
                         break;
                     }
@@ -734,7 +734,8 @@ static BOOL Colosseum_CommandBattle(GameSystem *gsys, UnionSystem *unisys, Field
 static BOOL Colosseum_CommandEasyChatSelect(GameSystem *gsys, UnionSystem *unisys, Field *field, void *param,
                                             GameEvent *event, GameEvent **next, u8 *step) {
     if (*step == UNION_ONESHOT_STEP_START) {
-        *next = EventFieldSubprocessTransition_Create(gsys, field, OVERLAY_ID(185), &PMS_SELECT_PROC_FUNCTIONS, param);
+        *next = EventFieldSubprocessTransition_Create(gsys, field, OVERLAY_ID(185), &EASY_CHAT_SELECT_PROC_FUNCTIONS,
+                                                      param);
     } else {
         return TRUE;
     }

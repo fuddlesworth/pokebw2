@@ -68,14 +68,14 @@ static void EasyChatInputViewWordWindow_ResetScroll(PMSIVWordWin *wk);
 static void EasyChatInputViewWordWindow_PrintWord(PMSIVWordWin *wk, unsigned int index, u32 y);
 
 PMSIVWordWin *EasyChatInputViewWordWindow_Create(PMSInputView *vwk, const PMSInputWork *mwk, const PMSInputData *dwk) {
-    PMSIVWordWin *wk = GFL_HeapAllocate(HEAPID_PMS_INPUT, sizeof(PMSIVWordWin), FALSE, "pmsiv_wordwin.c", 154);
+    PMSIVWordWin *wk = GFL_HeapAllocate(HEAPID_EASY_CHAT_INPUT, sizeof(PMSIVWordWin), FALSE, "pmsiv_wordwin.c", 154);
 
     wk->vwk = vwk;
     wk->mwk = mwk;
     wk->dwk = dwk;
-    wk->str = GFL_StrBufCreate(32, HEAPID_PMS_INPUT);
-    wk->win = BmpWin_CreateDynamic(2, 3, 0, 26, 32, 13, TRUE);
-    wk->tmpWindow = BmpWin_CreateDynamic(2, 0, 0, 12, 4, 13, TRUE);
+    wk->str = GFL_StringBufCreate(32, HEAPID_EASY_CHAT_INPUT);
+    wk->win = BmpWindow_CreateDynamic(2, 3, 0, 26, 32, 13, TRUE);
+    wk->tmpWindow = BmpWindow_CreateDynamic(2, 0, 0, 12, 4, 13, TRUE);
     wk->cursor = NULL;
     wk->cursorVisible = FALSE;
     wk->keyMode = EasyChatInput_GetKeyModePtr(wk->mwk);
@@ -84,28 +84,28 @@ PMSIVWordWin *EasyChatInputViewWordWindow_Create(PMSInputView *vwk, const PMSInp
 
 void EasyChatInputViewWordWindow_Delete(PMSIVWordWin *wk) {
     if (wk->cursor) {
-        ClActor_Delete(wk->cursor);
+        CellActor_Delete(wk->cursor);
     }
     if (wk->scrollBar) {
-        ClActor_Delete(wk->scrollBar);
+        CellActor_Delete(wk->scrollBar);
     }
     if (wk->str) {
-        GFL_StrBufFree(wk->str);
+        GFL_StringBufFree(wk->str);
     }
-    BmpWin_Free(wk->tmpWindow);
-    BmpWin_Free(wk->win);
+    BmpWindow_Free(wk->tmpWindow);
+    BmpWindow_Free(wk->win);
     GFL_HeapFree(wk);
 }
 
 void EasyChatInputViewWordWindow_SetupGraphicDatas(PMSIVWordWin *wk) {
-    GFL_BGSysClearCharCore(2, 0x20, 0, HEAPID_PMS_INPUT);
-    GFL_BGSysFillScrArea(2, 0, 0, 0, 32, 32, 13);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->win), 0);
-    BmpWin_FlushMap(wk->win);
-    BmpWin_FlushChar(wk->win);
-    GFL_BGSysLoadScr(2);
+    GFL_BGSystemClearCharCore(2, 0x20, 0, HEAPID_EASY_CHAT_INPUT);
+    GFL_BGSystemFillScriptArea(2, 0, 0, 0, 32, 32, 13);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->win), 0);
+    BmpWindow_FlushMap(wk->win);
+    BmpWindow_FlushChar(wk->win);
+    GFL_BGSystemLoadScript(2);
     EasyChatInputViewWordWindow_SetupActors(wk);
-    GFL_BGSysSetBGEnabled(2, FALSE);
+    GFL_BGSystemSetBGEnabled(2, FALSE);
 }
 
 static void EasyChatInputViewWordWindow_SetupActors(PMSIVWordWin *wk) {
@@ -115,24 +115,24 @@ static void EasyChatInputViewWordWindow_SetupActors(PMSIVWordWin *wk) {
 
     EasyChatInputView_GetObjResource(wk->vwk, &res, 0, 0);
     wk->cursor = EasyChatInputView_AddActor(wk->vwk, &res, 62, 24, 4, NNS_G2D_VRAM_TYPE_2DMAIN);
-    ClActor_SetSequence(wk->cursor, CURSOR_ANIM);
-    ClActor_SetVisible(wk->cursor, FALSE);
+    CellActor_SetSequence(wk->cursor, CURSOR_ANIM);
+    CellActor_SetVisible(wk->cursor, FALSE);
     wk->scrollBar = EasyChatInputView_AddActor(wk->vwk, &res, 244, SCROLL_BAR_TOP, 5, NNS_G2D_VRAM_TYPE_2DMAIN);
-    ClActor_SetSequence(wk->scrollBar, 18);
-    ClActor_SetVisible(wk->scrollBar, FALSE);
+    CellActor_SetSequence(wk->scrollBar, 18);
+    CellActor_SetVisible(wk->scrollBar, FALSE);
     for (i = 0; i < WORDWIN_NUMBER_COUNT; i++) {
         EasyChatInputView_GetObjResource2(wk->vwk, &numberResource, 0);
         wk->numberActor[i] = EasyChatInputView_AddActor(wk->vwk, &numberResource, 0, 0, 0, NNS_G2D_VRAM_TYPE_2DMAIN);
-        ClActor_SetSequence(wk->numberActor[i], i);
-        ClActor_SetVisible(wk->numberActor[i], FALSE);
-        ClActor_SetBgPriority(wk->numberActor[i], 1);
+        CellActor_SetSequence(wk->numberActor[i], i);
+        CellActor_SetVisible(wk->numberActor[i], FALSE);
+        CellActor_SetBgPriority(wk->numberActor[i], 1);
     }
 }
 
 void EasyChatInputViewWordWindow_SetupWords(PMSIVWordWin *wk) {
     u32 count, y, i;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->win), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->win), 0);
     EasyChatInputViewWordWindow_ResetScroll(wk);
     count = EasyChatInput_GetCategoryWordMax(wk->mwk);
     if (count > WORDWIN_DRAW_WORDS) {
@@ -145,13 +145,13 @@ void EasyChatInputViewWordWindow_SetupWords(PMSIVWordWin *wk) {
             y += WORDWIN_LINE_HEIGHT;
         }
     }
-    BmpWin_FlushChar(wk->win);
+    BmpWindow_FlushChar(wk->win);
 }
 
 void EasyChatInputViewWordWindow_RedrawWords(PMSIVWordWin *wk, u32 top) {
     u32 count, y, i;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->win), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->win), 0);
     EasyChatInputViewWordWindow_ResetScroll(wk);
     wk->top = top * 2;
     count = EasyChatInput_GetCategoryWordMax(wk->mwk);
@@ -165,13 +165,13 @@ void EasyChatInputViewWordWindow_RedrawWords(PMSIVWordWin *wk, u32 top) {
             y += WORDWIN_LINE_HEIGHT;
         }
     }
-    BmpWin_FlushChar(wk->win);
+    BmpWindow_FlushChar(wk->win);
 }
 
 void EasyChatInputViewWordWindow_StartFadeIn(PMSIVWordWin *wk) {
     EasyChatInputView_SetLowerScreen(wk->vwk, TRUE);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2, 0x3f, 0, 16);
-    GFL_BGSysSetBGEnabled(2, TRUE);
+    GFL_BGSystemSetBGEnabled(2, TRUE);
     G2_SetWnd1InsidePlane(GX_PLANEMASK_ALL, TRUE);
     wk->savedOutside = G2_GetWndOutsidePlane();
     wk->savedWindow = GX_GetVisibleWnd();
@@ -205,9 +205,9 @@ BOOL EasyChatInputViewWordWindow_WaitFadeOut(PMSIVWordWin *wk) {
     if (wk->seq == 0) {
         if (EasyChatInputViewTool_WaitBlend(&wk->blend)) {
             for (i = 0; i < WORDWIN_NUMBER_COUNT; i++) {
-                ClActor_SetVisible(wk->numberActor[i], FALSE);
+                CellActor_SetVisible(wk->numberActor[i], FALSE);
             }
-            GFL_BGSysSetBGEnabled(2, FALSE);
+            GFL_BGSystemSetBGEnabled(2, FALSE);
             G2_SetWndOutsidePlane(wk->savedOutside.planeMask, wk->savedOutside.effect);
             GX_SetVisibleWnd(wk->savedWindow);
             return TRUE;
@@ -221,25 +221,25 @@ BOOL EasyChatInputViewWordWindow_WaitFadeOut(PMSIVWordWin *wk) {
 void EasyChatInputViewWordWindow_VisibleCursor(PMSIVWordWin *wk, BOOL visible) {
     if (visible) {
         if (*wk->keyMode == KEY_MODE_KEY) {
-            ClActor_SetVisible(wk->cursor, TRUE);
+            CellActor_SetVisible(wk->cursor, TRUE);
         } else {
-            ClActor_SetVisible(wk->cursor, FALSE);
+            CellActor_SetVisible(wk->cursor, FALSE);
         }
-        ClActor_SetVisible(wk->scrollBar, EasyChatInput_GetCategoryWordMax(wk->mwk) > 14 ? TRUE : FALSE);
+        CellActor_SetVisible(wk->scrollBar, EasyChatInput_GetCategoryWordMax(wk->mwk) > 14 ? TRUE : FALSE);
     } else {
-        ClActor_SetVisible(wk->cursor, visible);
-        ClActor_SetVisible(wk->scrollBar, FALSE);
+        CellActor_SetVisible(wk->cursor, visible);
+        CellActor_SetVisible(wk->scrollBar, FALSE);
     }
 }
 
 void EasyChatInputViewWordWindow_MoveCursor(PMSIVWordWin *wk, u32 pos) {
-    ClActorPos actPos;
+    CellActorPosition actPos;
 
     if (pos != -1) {
         actPos.x = (pos & 1) * 112 + 62;
         actPos.y = (pos / 2 + 1) * WORDWIN_LINE_HEIGHT;
-        ClActor_SetSurfacePos(wk->cursor, &actPos, CLACT_SURFACE_MAIN);
-        ClActor_SetSequence(wk->cursor, CURSOR_ANIM);
+        CellActor_SetSurfacePosition(wk->cursor, &actPos, CELL_ACTOR_SURFACE_MAIN);
+        CellActor_SetSequence(wk->cursor, CURSOR_ANIM);
     }
 }
 
@@ -277,8 +277,8 @@ void EasyChatInputViewWordWindow_StartScroll(PMSIVWordWin *wk, int vector) {
     }
     wk->y = newY;
     wk->top = newTop;
-    BmpWin_FlushChar(wk->win);
-    BmpWin_FlushMap(wk->win);
+    BmpWindow_FlushChar(wk->win);
+    BmpWindow_FlushMap(wk->win);
     EasyChatInputViewTool_SetupScrollWork(&wk->scroll, 2, EASY_CHAT_INPUT_VIEW_TOOL_SCROLL_Y, dy, vector);
 }
 
@@ -293,15 +293,15 @@ BOOL EasyChatInputViewWordWindow_WaitScroll(PMSIVWordWin *wk) {
     return FALSE;
 }
 
-BOOL EasyChatInputViewWordWindow_GetScrollBarPosition(PMSIVWordWin *wk, ClActorPos *pos) {
-    BOOL visible = ClActor_IsVisible(wk->scrollBar);
+BOOL EasyChatInputViewWordWindow_GetScrollBarPosition(PMSIVWordWin *wk, CellActorPosition *pos) {
+    BOOL visible = CellActor_IsVisible(wk->scrollBar);
 
-    ClActor_GetSurfacePos(wk->scrollBar, pos, CLACT_SURFACE_MAIN);
+    CellActor_GetSurfacePosition(wk->scrollBar, pos, CELL_ACTOR_SURFACE_MAIN);
     return visible;
 }
 
 void EasyChatInputViewWordWindow_SetScrollBar(PMSIVWordWin *wk, u32 top, u32 scrollMax) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
     pos.x = 244;
     if (top == 0) {
@@ -321,13 +321,13 @@ void EasyChatInputViewWordWindow_SetScrollBar(PMSIVWordWin *wk, u32 top, u32 scr
     } else {
         pos.y = SCROLL_BAR_TOP;
     }
-    ClActor_SetSurfacePos(wk->scrollBar, &pos, CLACT_SURFACE_MAIN);
+    CellActor_SetSurfacePosition(wk->scrollBar, &pos, CELL_ACTOR_SURFACE_MAIN);
 }
 
 void EasyChatInputViewWordWindow_SetScrollBarY(PMSIVWordWin *wk, u32 y) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
-    ClActor_GetSurfacePos(wk->scrollBar, &pos, CLACT_SURFACE_MAIN);
+    CellActor_GetSurfacePosition(wk->scrollBar, &pos, CELL_ACTOR_SURFACE_MAIN);
     pos.y = y;
     if (pos.y < SCROLL_BAR_TOP) {
         pos.y = SCROLL_BAR_TOP;
@@ -335,11 +335,11 @@ void EasyChatInputViewWordWindow_SetScrollBarY(PMSIVWordWin *wk, u32 y) {
     if (pos.y > SCROLL_BAR_BOTTOM) {
         pos.y = SCROLL_BAR_BOTTOM;
     }
-    ClActor_SetSurfacePos(wk->scrollBar, &pos, CLACT_SURFACE_MAIN);
+    CellActor_SetSurfacePosition(wk->scrollBar, &pos, CELL_ACTOR_SURFACE_MAIN);
 }
 
 u32 EasyChatInputViewWordWindow_GetScrollBarLine(PMSIVWordWin *wk, u32 scrollMax) {
-    ClActorPos pos;
+    CellActorPosition pos;
     u32 line;
     s16 y, i;
 
@@ -381,17 +381,17 @@ static void EasyChatInputViewWordWindow_ClearScrollArea(PMSIVWordWin *wk, int ve
         start = (end + vector * WORDWIN_LINE_HEIGHT) & 0xff;
     }
     if (start < end) {
-        GFL_BitmapFillArea(BmpWin_GetBitmap(wk->win), 0, start, 208, end - start, 0);
+        GFL_BitmapFillArea(BmpWindow_GetBitmap(wk->win), 0, start, 208, end - start, 0);
     } else {
-        GFL_BitmapFillArea(BmpWin_GetBitmap(wk->win), 0, start, 208, 256 - start, 0);
-        GFL_BitmapFillArea(BmpWin_GetBitmap(wk->win), 0, 0, 208, end, 0);
+        GFL_BitmapFillArea(BmpWindow_GetBitmap(wk->win), 0, start, 208, 256 - start, 0);
+        GFL_BitmapFillArea(BmpWindow_GetBitmap(wk->win), 0, 0, 208, end, 0);
     }
 }
 
 static void EasyChatInputViewWordWindow_ResetScroll(PMSIVWordWin *wk) {
     wk->y = 0;
     wk->top = 0;
-    GFL_BGSysMoveBG(2, BG_MOVE_SET_Y, 8);
+    GFL_BGSystemMoveBG(2, BG_MOVE_SET_Y, 8);
 }
 
 static void EasyChatInputViewWordWindow_PrintWord(PMSIVWordWin *wk, unsigned int index, u32 y) {
@@ -404,49 +404,50 @@ static void EasyChatInputViewWordWindow_PrintWord(PMSIVWordWin *wk, unsigned int
     }
     if (EasyChatInput_GetCategoryMode(wk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP &&
         EasyChatInput_GetCategoryCursorPosition(wk->mwk) == GROUP_NUMBERS) {
-        ClActorPos pos;
+        CellActorPosition pos;
 
         pos.x = ((index - 2) & 1) * 112 + 24;
         pos.y = y - 8;
-        ClActor_SetPos(wk->numberActor[index - 2], &pos);
-        ClActor_SetVisible(wk->numberActor[index - 2], TRUE);
+        CellActor_SetPosition(wk->numberActor[index - 2], &pos);
+        CellActor_SetVisible(wk->numberActor[index - 2], TRUE);
         return;
     }
     EasyChatInput_GetCategoryWord(wk->mwk, index - 2, wk->str);
     GFL_TextRndResetColorIndexLUT();
     if (y <= 240) {
-        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->win), ((index - 2) & 1) * 112, y, wk->str, font);
+        GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(wk->win), ((index - 2) & 1) * 112, y, wk->str, font);
         return;
     }
     height = 256 - y;
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->tmpWindow), 0);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->tmpWindow), 0, 0, wk->str, font);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->tmpWindow), 0);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(wk->tmpWindow), 0, 0, wk->str, font);
     x = ((index - 2) & 1) * 112;
-    GFL_BitmapCopyArea(BmpWin_GetBitmap(wk->tmpWindow), BmpWin_GetBitmap(wk->win), 0, 0, x, y, 96, height, 0xffff);
-    GFL_BitmapCopyArea(BmpWin_GetBitmap(wk->tmpWindow), BmpWin_GetBitmap(wk->win), 0, height, x, 0, 96, 16 - height,
+    GFL_BitmapCopyArea(BmpWindow_GetBitmap(wk->tmpWindow), BmpWindow_GetBitmap(wk->win), 0, 0, x, y, 96, height,
                        0xffff);
+    GFL_BitmapCopyArea(BmpWindow_GetBitmap(wk->tmpWindow), BmpWindow_GetBitmap(wk->win), 0, height, x, 0, 96,
+                       16 - height, 0xffff);
 }
 
 void EasyChatInputViewWordWindow_StartCursorDecide(PMSIVWordWin *wk, u32 pos) {
-    ClActorPos actPos;
+    CellActorPosition actPos;
 
-    wk->cursorVisible = ClActor_IsVisible(wk->cursor);
-    ClActor_SetVisible(wk->cursor, TRUE);
+    wk->cursorVisible = CellActor_IsVisible(wk->cursor);
+    CellActor_SetVisible(wk->cursor, TRUE);
     if (pos != -1) {
         actPos.x = (pos & 1) * 112 + 62;
         actPos.y = (pos / 2 + 1) * WORDWIN_LINE_HEIGHT;
-        ClActor_SetSurfacePos(wk->cursor, &actPos, CLACT_SURFACE_MAIN);
-        ClActor_SetSequence(wk->cursor, CURSOR_ANIM_DECIDE);
+        CellActor_SetSurfacePosition(wk->cursor, &actPos, CELL_ACTOR_SURFACE_MAIN);
+        CellActor_SetSequence(wk->cursor, CURSOR_ANIM_DECIDE);
     }
 }
 
 BOOL EasyChatInputViewWordWindow_WaitCursorDecide(PMSIVWordWin *wk) {
-    if (ClActor_GetSequence(wk->cursor) != CURSOR_ANIM_DECIDE) {
+    if (CellActor_GetSequence(wk->cursor) != CURSOR_ANIM_DECIDE) {
         return TRUE;
     }
-    if (!ClActor_IsAnimActive(wk->cursor)) {
-        ClActor_SetVisible(wk->cursor, wk->cursorVisible);
-        ClActor_SetSequence(wk->cursor, CURSOR_ANIM);
+    if (!CellActor_IsAnimActive(wk->cursor)) {
+        CellActor_SetVisible(wk->cursor, wk->cursorVisible);
+        CellActor_SetSequence(wk->cursor, CURSOR_ANIM);
         wk->cursorVisible = FALSE;
         return TRUE;
     }

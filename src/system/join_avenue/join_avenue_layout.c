@@ -47,11 +47,11 @@ static const JoinAvenuePlace sPlaces[48] = {
     { 4, 3, 3 }, { 4, 3, 3 }, { 2, 3, 2 }, { 2, 3, 2 }, { 1, 4, 2 }, { 3, 3, 3 }, { 3, 3, 3 }, { 4, 2, 3 },
 };
 
-u16 ResortLayout_GetZoneId(u32 index) {
+u16 JoinAvenueLayout_GetZoneId(u32 index) {
     return sZones[index];
 }
 
-u32 ResortLayout_GetZoneIndex(u16 zoneId) {
+u32 JoinAvenueLayout_GetZoneIndex(u16 zoneId) {
     int i;
 
     for (i = 0; i < JOIN_AVENUE_ZONE_COUNT; i++) {
@@ -62,23 +62,23 @@ u32 ResortLayout_GetZoneIndex(u16 zoneId) {
     return 0;
 }
 
-void ResortLayout_GetOccupantPlace(u16 index, u16 *x, u16 *z, u16 *dir) {
+void JoinAvenueLayout_GetOccupantPlace(u16 index, u16 *x, u16 *z, u16 *dir) {
     *x = sPlaces[index].x;
     *z = sPlaces[index].z;
     *dir = sPlaces[index].dir;
 }
 
-void ResortLayout_GetShopOffset(u16 index, u16 *x, u16 *y) {
+void JoinAvenueLayout_GetShopOffset(u16 index, u16 *x, u16 *y) {
     *x = sShopOffsets[index].x;
     *y = sShopOffsets[index].y;
 }
 
-void ResortLayout_GetRecordPlace(u16 index, u16 *x, u16 *z, u16 *dir) {
+void JoinAvenueLayout_GetRecordPlace(u16 index, u16 *x, u16 *z, u16 *dir) {
     *x = sPlaces2[index].x;
     *z = sPlaces2[index].z;
     *dir = sPlaces2[index].dir;
 }
 
-u32 ResortLayout_GetSlotRow(u32 index) {
+u32 JoinAvenueLayout_GetSlotRow(u32 index) {
     return sSlotRows[index];
 }

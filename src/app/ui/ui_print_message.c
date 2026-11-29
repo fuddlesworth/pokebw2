@@ -12,8 +12,8 @@
 
 static u16 GetStringWidthForAlign(const StrBuf *stringBuffer, Font *font, u32 align);
 
-void PrintStrAligned(PrintWindow *window, PrintQueue *queue, u16 x, u16 y, const StrBuf *stringBuffer, Font *font,
-                     u16 color, u32 align) {
+void PrintStringAligned(PrintWindow *window, PrintQueue *queue, u16 x, u16 y, const StrBuf *stringBuffer, Font *font,
+                        u16 color, u32 align) {
     x -= GetStringWidthForAlign(stringBuffer, font, align);
     PrintWindow_Print(window, queue, x, y, stringBuffer, font, color);
 }
@@ -21,32 +21,32 @@ void PrintStrAligned(PrintWindow *window, PrintQueue *queue, u16 x, u16 y, const
 // Prints "number1/number2" with the slash centered at x
 void PrintFraction(PrintWindow *window, PrintQueue *queue, Font *font, u16 x, u16 y, u16 color, s32 number1,
                    s32 number2, HeapID heapId) {
-    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_FRACTION, heapId);
+    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_FRACTION, heapId);
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    StrBuf *buf = GFL_StrBufCreate(10, heapId);
-    StrBuf *label = GFL_MsgDataLoadStrbufNew(msgData, Fraction_Text_Slash);
+    StrBuf *buf = GFL_StringBufCreate(10, heapId);
+    StrBuf *label = GFL_MessageDataLoadStringBufferNew(msgData, Fraction_Text_Slash);
     u16 width = GFL_FontGetBlockWidth(label, font, 0);
     StrBuf *numberFormat;
 
-    PrintStrAligned(window, queue, x, y, label, font, color, PRINT_ALIGN_CENTER);
+    PrintStringAligned(window, queue, x, y, label, font, color, PRINT_ALIGN_CENTER);
     x -= GetStringWidthForAlign(label, font, PRINT_ALIGN_CENTER);
-    GFL_StrBufFree(label);
+    GFL_StringBufFree(label);
 
-    numberFormat = GFL_MsgDataLoadStrbufNew(msgData, Fraction_Text_Numerator);
+    numberFormat = GFL_MessageDataLoadStringBufferNew(msgData, Fraction_Text_Numerator);
     WordSetNumber(wordSet, 0, number1, 8, 0, TRUE);
-    GFL_WordSetFormatStrbuf(wordSet, buf, numberFormat);
-    PrintStrAligned(window, queue, x, y, buf, font, color, PRINT_ALIGN_RIGHT);
-    GFL_StrBufFree(numberFormat);
+    GFL_WordSetFormatStringBuffer(wordSet, buf, numberFormat);
+    PrintStringAligned(window, queue, x, y, buf, font, color, PRINT_ALIGN_RIGHT);
+    GFL_StringBufFree(numberFormat);
 
-    numberFormat = GFL_MsgDataLoadStrbufNew(msgData, Fraction_Text_Denominator);
+    numberFormat = GFL_MessageDataLoadStringBufferNew(msgData, Fraction_Text_Denominator);
     WordSetNumber(wordSet, 0, number2, 8, 0, TRUE);
-    GFL_WordSetFormatStrbuf(wordSet, buf, numberFormat);
-    PrintStrAligned(window, queue, x + width, y, buf, font, color, PRINT_ALIGN_LEFT);
-    GFL_StrBufFree(numberFormat);
+    GFL_WordSetFormatStringBuffer(wordSet, buf, numberFormat);
+    PrintStringAligned(window, queue, x + width, y, buf, font, color, PRINT_ALIGN_LEFT);
+    GFL_StringBufFree(numberFormat);
 
-    GFL_StrBufFree(buf);
+    GFL_StringBufFree(buf);
     GFL_WordSetSystemFree(wordSet);
-    GFL_MsgDataFree(msgData);
+    GFL_MessageDataFree(msgData);
 }
 
 // The offset to subtract from x: the whole width to align right, half of it to center

@@ -134,7 +134,7 @@ GameEventReturnCode EventWarpSequenceOut_RunPlain(GameEvent *event, u32 *state, 
     case WARP_STEP_START:
         EventWarpSequenceOut_ChangeToZoneBGM(out);
         if (warp->outTransition != FIELD_TRANSITION_BUILDING) {
-            GFL_SndSEPlay(SEQ_SE_KAIDAN);
+            GFL_SoundSEPlay(SEQ_SE_KAIDAN);
         }
         EventWarpSequenceOut_PlayTransition(out, event);
         (*state)++;
@@ -165,7 +165,7 @@ static void EventWarpSequence_StartWalkTask(WarpSequence *warp) {
     FieldActor *player = FieldPlayer_GetActor(Field_GetPlayer(warp->field));
     FieldActor *pair;
 
-    warp->walkTask = FieldActionCommandTCB_CreateWalkOneTile(player, GetActorFaceDir(player));
+    warp->walkTask = FieldActionCommandTCB_CreateWalkOneTile(player, GetActorFaceDirection(player));
     if (GameData_CheckPairFlag(warp->gameData)) {
         pair = FindFieldActor(mmSystem, 0xfe);
         if (pair != NULL) {
@@ -227,7 +227,7 @@ GameEventReturnCode EventWarpSequenceOut_RunObjectAnim(GameEvent *event, u32 *st
     case WARP_OUT_WALK_WAIT:
         if (EventWarpSequence_UpdateTCB(warp)) {
             if (warp->outTransition != FIELD_TRANSITION_BUILDING) {
-                GFL_SndSEPlay(SEQ_SE_KAIDAN);
+                GFL_SoundSEPlay(SEQ_SE_KAIDAN);
             }
             EventWarpSequenceOut_PlayTransition(out, event);
             (*state)++;
@@ -307,7 +307,7 @@ GameEventReturnCode EventWarpSequenceOut_RunFadeSe(GameEvent *event, u32 *state,
     switch (*state) {
     case WARP_STEP_START:
         EventWarpSequenceOut_ChangeToZoneBGM(out);
-        GFL_SndSEPlay(SEQ_SE_FLD_102);
+        GFL_SoundSEPlay(SEQ_SE_FLD_102);
         GameEvent_ChainNext(event, CallFieldMapEntranceOutTransitionDefault(gsys, field, FIELD_TRANSITION_BUILDING, 0));
         (*state)++;
         break;
@@ -327,7 +327,7 @@ static BOOL EventWarpSequenceOut_ShouldKeepBGM(WarpOutData *out) {
     if (GameData_IsZoneBGMOverriden(gameData, (u16)warp->spawn.zoneId)) {
         return FALSE;
     }
-    if (EventWarpSequenceOut_GetPlayerExState(out) == FLD_PLAYER_EXSTATE_CYCLING &&
+    if (EventWarpSequenceOut_GetPlayerExState(out) == FIELD_PLAYER_EXSTATE_CYCLING &&
         GameData_GetNowBGM(gameData) == SEQ_BGM_BICYCLE) {
         return FALSE;
     }
@@ -336,10 +336,11 @@ static BOOL EventWarpSequenceOut_ShouldKeepBGM(WarpOutData *out) {
 
 static BOOL EventWarpSequenceOut_CheckInteractiveSoundPersist(WarpOutData *out) {
     WarpSequence *warp = out->warp;
-    ISSDungeonSys *dungeonSys = ISS_GetDungeonSys(GameSystem_GetISS(warp->gsys));
+    ISSDungeonSys *dungeonSystem = InteractiveSound_GetDungeonSystem(GameSystem_GetInteractiveSound(warp->gsys));
 
-    if (ISSDungeonSys_IsEnabled(dungeonSys) && ISSDungeonSys_IsZoneRegist(dungeonSys, warp->zoneId) &&
-        ISSDungeonSys_IsZoneRegist(dungeonSys, warp->spawn.zoneId)) {
+    if (InteractiveSoundDungeonSystem_IsEnabled(dungeonSystem) &&
+        InteractiveSoundDungeonSystem_IsZoneRegist(dungeonSystem, warp->zoneId) &&
+        InteractiveSoundDungeonSystem_IsZoneRegist(dungeonSystem, warp->spawn.zoneId)) {
         return TRUE;
     }
     return FALSE;
@@ -353,7 +354,7 @@ static void EventWarpSequenceOut_ChangeToZoneBGM(WarpOutData *out) {
     WarpSequence *warp = out->warp;
     GameData *gameData = warp->gameData;
 
-    FieldSnd_SetZoneBGM(GameData_GetFieldSoundSystem(gameData), gameData, warp->spawn.zoneId, warp->endSeason);
+    FieldSound_SetZoneBGM(GameData_GetFieldSoundSystem(gameData), gameData, warp->spawn.zoneId, warp->endSeason);
     warp->zoneBGMChanged = 1;
 }
 
@@ -565,7 +566,7 @@ GameEventReturnCode EventWarpSequenceIn_RunFadeSe(GameEvent *event, u32 *state, 
 static void EventWarpSequenceIn_FadeInBGM(WarpInData *in) {
     GameData *gameData = in->warp->gameData;
 
-    FieldSnd_FadeInImmediate(GameData_GetFieldSoundSystem(gameData), gameData);
+    FieldSound_FadeInImmediate(GameData_GetFieldSoundSystem(gameData), gameData);
 }
 
 static void EventWarpSequenceIn_ChainBGMFadeIn(WarpInData *in, GameEvent *event) {
@@ -690,7 +691,7 @@ void EntranceCamera_ConfigureDefaultDeparture(EntranceCamera *camera) {
 
     EntranceCamera_GetFieldCamera(camera);
     player = Field_GetPlayer(camera->field);
-    dir = FieldPlayer_GetFaceDir(player);
+    dir = FieldPlayer_GetFaceDirection(player);
     switch (dir) {
     case DIR_LEFT:
     case DIR_RIGHT:
@@ -709,7 +710,7 @@ void EntranceCamera_ConfigureDefaultDeparture(EntranceCamera *camera) {
         if (EntranceCamera_AimsAtEntrance(camera)) {
             EntranceEffect_GetEntryPosition(camera->field, &pos);
         } else {
-            FieldPlayer_GetWPos(player, &pos);
+            FieldPlayer_GetWPosition(player, &pos);
         }
         FieldCameraAnimationController_PrepareCamera(camera->controller);
         FieldCamera_GetAnimationCoords(camera->camera, &animation->src);
@@ -759,7 +760,7 @@ void EntranceCamera_ConfigureDefaultArrival(EntranceCamera *camera) {
     VecFx32 pos;
 
     player = Field_GetPlayer(camera->field);
-    dir = FieldPlayer_GetFaceDir(player);
+    dir = FieldPlayer_GetFaceDirection(player);
     switch (dir) {
     case DIR_DOWN:
     case DIR_LEFT:
@@ -778,7 +779,7 @@ void EntranceCamera_ConfigureDefaultArrival(EntranceCamera *camera) {
         if (EntranceCamera_AimsAtEntrance(camera)) {
             EntranceEffect_GetEntryPosition(camera->field, &pos);
         } else {
-            FieldPlayer_GetWPos(player, &pos);
+            FieldPlayer_GetWPosition(player, &pos);
         }
         switch (dir) {
         case DIR_UP:
@@ -828,7 +829,7 @@ void EntranceCamera_ConfigureFileDeparture(EntranceCamera *camera) {
 
     EntranceCamera_GetFieldCamera(camera);
     player = Field_GetPlayer(camera->field);
-    FieldPlayer_GetFaceDir(player);
+    FieldPlayer_GetFaceDirection(player);
     EntranceCamera_ReadFile(&file, EntranceCamera_GetTransitionType(camera));
     animation->disableBoundary = file.disableBoundary;
     animation->releaseBind = file.releaseBind;
@@ -838,7 +839,7 @@ void EntranceCamera_ConfigureFileDeparture(EntranceCamera *camera) {
         if (EntranceCamera_AimsAtEntrance(camera)) {
             EntranceEffect_GetEntryPosition(camera->field, &pos);
         } else {
-            FieldPlayer_GetWPos(player, &pos);
+            FieldPlayer_GetWPosition(player, &pos);
         }
         FieldCameraAnimationController_PrepareCamera(camera->controller);
         FieldCamera_GetAnimationCoords(camera->camera, &animation->src);
@@ -866,7 +867,7 @@ void EntranceCamera_ConfigureFileArrival(EntranceCamera *camera) {
     EntranceCameraFile file;
 
     player = Field_GetPlayer(camera->field);
-    FieldPlayer_GetFaceDir(player);
+    FieldPlayer_GetFaceDirection(player);
     EntranceCamera_ReadFile(&file, EntranceCamera_GetTransitionType(camera));
     animation->disableBoundary = file.disableBoundary;
     animation->releaseBind = file.releaseBind;
@@ -876,7 +877,7 @@ void EntranceCamera_ConfigureFileArrival(EntranceCamera *camera) {
         if (EntranceCamera_AimsAtEntrance(camera)) {
             EntranceEffect_GetEntryPosition(camera->field, &pos);
         } else {
-            FieldPlayer_GetWPos(player, &pos);
+            FieldPlayer_GetWPosition(player, &pos);
         }
         if (animation->releaseBind && EntranceCamera_AimsAtEntrance(camera)) {
             FieldCamera_ChangeRefPosition(fieldCamera, &pos);
@@ -901,7 +902,7 @@ void EntranceCamera_ConfigureFileArrival(EntranceCamera *camera) {
 }
 
 void EntranceCamera_ReadFile(EntranceCameraFile *dest, u32 index) {
-    GFL_ArcSysRead(dest, ARCID_ENTRANCE_CAMERA, index - WARP_TRANSITION_CAMERA);
+    GFL_ArcSystemRead(dest, ARCID_ENTRANCE_CAMERA, index - WARP_TRANSITION_CAMERA);
 }
 
 void FieldCamera_ChangeRefPosition(FieldCamera *camera, const VecFx32 *target) {

@@ -59,7 +59,7 @@ StageScript *StageScript_CreateScript(StaActScriptSys *sys, const void *data, BO
 // Runs the script at an index of a file of scripts, a table of their offsets, which the script frees
 void StageScript_CreateScriptFile(StaActScriptSys *sys, u32 *file, u32 index, u8 pokemonNumber);
 u8 StageScript_GetScriptNumber(StaActScriptSys *sys);
-StageScriptTask *StageScript_AddTask(StaActScriptSys *sys, TCBFunc func, void *work, u32 priority);
+StageScriptTask *StageScript_AddTask(StaActScriptSys *sys, TCBFunction func, void *work, u32 priority);
 void StageScript_DelTask(StaActScriptSys *sys, StageScriptTask *task);
 
 // script_command.c's commands

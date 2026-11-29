@@ -135,9 +135,9 @@ void FieldG3DObjSystem_Draw(FieldG3DObjSystem *system) {
         if (obj->state == G3DOBJ_STATE_READY) {
             if (!obj->manualDraw && !obj->hidden) {
                 if (obj->bboxCull == 1) {
-                    GFL_G3DSysDrawObjBBoxCull(obj->actor, &obj->transform);
+                    GFL_G3DSystemDrawObjBBoxCull(obj->actor, &obj->transform);
                 } else {
-                    GFL_G3DSysDrawObj(obj->actor, &obj->transform);
+                    GFL_G3DSystemDrawObj(obj->actor, &obj->transform);
                 }
             }
             obj->redraw = 0;
@@ -233,7 +233,7 @@ BOOL FieldG3DObjSystem_StepObjAnim(FieldG3DObjSystem *system, u16 objIndex, fx32
     if (obj->state == G3DOBJ_STATE_READY) {
         count = system->resourceGroups[obj->resourceGroup].animationCount;
         for (i = 0; i < count; i++) {
-            if (GFL_G3DActorStepAnmFrame(obj->actor, i, speed)) {
+            if (GFL_G3DActorStepAnimFrame(obj->actor, i, speed)) {
                 playing = TRUE;
             }
         }
@@ -252,7 +252,7 @@ BOOL FieldG3DObjSystem_StepObjAnimLoop(FieldG3DObjSystem *system, u16 objIndex, 
     if (obj->state == G3DOBJ_STATE_READY) {
         count = system->resourceGroups[obj->resourceGroup].animationCount;
         for (i = 0; i < count; i++) {
-            if (GFL_G3DActorStepAnmFrameLoop(obj->actor, i, speed)) {
+            if (GFL_G3DActorStepAnimFrameLoop(obj->actor, i, speed)) {
                 playing = TRUE;
             }
         }
@@ -271,10 +271,10 @@ void FieldG3DObjSystem_SetAnimFrame(FieldG3DObjSystem *system, u16 objIndex, int
         count = system->resourceGroups[obj->resourceGroup].animationCount;
         if (animIndex == G3DOBJ_ANIM_ALL) {
             for (i = 0; i < count; i++) {
-                GFL_G3DActorSetAnmFrame(obj->actor, i, &frame);
+                GFL_G3DActorSetAnimFrame(obj->actor, i, &frame);
             }
         } else if (animIndex < count) {
-            GFL_G3DActorSetAnmFrame(obj->actor, animIndex, &frame);
+            GFL_G3DActorSetAnimFrame(obj->actor, animIndex, &frame);
         }
     }
 }
@@ -284,7 +284,7 @@ fx32 FieldG3DObjSystem_GetAnimFrame(FieldG3DObjSystem *system, u16 objIndex, u32
     FieldG3DObj *obj = &system->objs[objIndex];
 
     if (obj->state == G3DOBJ_STATE_READY) {
-        if (!GFL_G3DActorGetAnmFrame(obj->actor, animIndex, &frame)) {
+        if (!GFL_G3DActorGetAnimFrame(obj->actor, animIndex, &frame)) {
             frame = 0;
         }
     }
@@ -300,9 +300,9 @@ void FieldG3DObjSystem_DrawObj(FieldG3DObjSystem *system, u16 objIndex) {
 
     if (obj->state == G3DOBJ_STATE_READY && !obj->hidden) {
         if (obj->bboxCull == 1) {
-            GFL_G3DSysDrawObjBBoxCull(obj->actor, &obj->transform);
+            GFL_G3DSystemDrawObjBBoxCull(obj->actor, &obj->transform);
         } else {
-            GFL_G3DSysDrawObj(obj->actor, &obj->transform);
+            GFL_G3DSystemDrawObj(obj->actor, &obj->transform);
         }
     }
 }
@@ -318,9 +318,9 @@ u32 FieldG3DObjSystem_GetObjectRedrawFlag(FieldG3DObjSystem *system, u16 objInde
 void FieldG3DObjResourceGroup_SetupTextures(FieldG3DObjResourceGroup *group) {
     group->state = G3DOBJ_STATE_NONE;
     if (group->texture != NULL) {
-        GFL_G3DResUploadTexData(group->texture);
+        GFL_G3DResourceUploadTexData(group->texture);
     } else {
-        GFL_G3DResUploadTexData(group->model);
+        GFL_G3DResourceUploadTexData(group->model);
     }
     group->state = G3DOBJ_STATE_READY;
 }
@@ -331,10 +331,10 @@ void FieldG3DObjResourceGroup_LoadResources(FieldG3DObjResourceGroup *group, u16
     int i;
 
     if (request->mdlArc != NULL) {
-        group->model = GFL_G3DSysReadArcToolResource(request->mdlArc, request->mdlDataID);
+        group->model = GFL_G3DSystemReadArcToolResource(request->mdlArc, request->mdlDataID);
     }
     if (request->texArc != NULL) {
-        group->texture = GFL_G3DSysReadArcToolResource(request->texArc, request->texDataID);
+        group->texture = GFL_G3DSystemReadArcToolResource(request->texArc, request->texDataID);
     }
     if (colorPostFx != NULL) {
         G3DResource *res = NULL;
@@ -358,7 +358,7 @@ void FieldG3DObjResourceGroup_LoadResources(FieldG3DObjResourceGroup *group, u16
         group->animationCount = request->anmCount;
         MIi_CpuClear32(0, group->animations, sizeof(group->animations));
         for (i = 0; i < group->animationCount; i++) {
-            group->animations[i] = GFL_G3DSysReadArcToolResource(request->animArc, request->animDataIDs[i]);
+            group->animations[i] = GFL_G3DSystemReadArcToolResource(request->animArc, request->animDataIDs[i]);
         }
     }
 }
@@ -370,20 +370,20 @@ void FieldG3DObjResourceGroup_Free(FieldG3DObjResourceGroup *group) {
     group->state = G3DOBJ_STATE_NONE;
     if (state == G3DOBJ_STATE_READY) {
         if (group->texture != NULL) {
-            GFL_G3DResFreeTexData(group->texture);
+            GFL_G3DResourceFreeTexData(group->texture);
         } else if (group->model != NULL) {
-            GFL_G3DResFreeTexData(group->model);
+            GFL_G3DResourceFreeTexData(group->model);
         }
     }
     if (group->texture != NULL) {
-        GFL_G3DResFree(group->texture);
+        GFL_G3DResourceFree(group->texture);
     }
     if (group->model != NULL) {
-        GFL_G3DResFree(group->model);
+        GFL_G3DResourceFree(group->model);
     }
     if (group->animationCount != 0) {
         for (i = 0; i < group->animationCount; i++) {
-            GFL_G3DResFree(group->animations[i]);
+            GFL_G3DResourceFree(group->animations[i]);
         }
     }
     MI_CpuFill(group, 0, sizeof(FieldG3DObjResourceGroup));
@@ -408,13 +408,13 @@ void FieldG3DObj_Setup(FieldG3DObj *obj, FieldG3DObjResourceGroup *group, u16 re
     if (group->animationCount != 0) {
         MIi_CpuClear32(0, obj->animations, sizeof(obj->animations));
         for (i = 0; i < group->animationCount; i++) {
-            obj->animations[i] = GFL_G3DAnmCreate(model, group->animations[i], 0);
+            obj->animations[i] = GFL_G3DAnimCreate(model, group->animations[i], 0);
         }
     }
     obj->actor = GFL_G3DActorCreate(model, obj->animations, group->animationCount);
     if (group->animationCount != 0) {
         for (i = 0; i < group->animationCount; i++) {
-            GFL_G3DActorBindAnm(obj->actor, i);
+            GFL_G3DActorBindAnim(obj->actor, i);
         }
     }
     if (position != NULL) {
@@ -436,7 +436,7 @@ void FieldG3DObj_Free(FieldG3DObj *obj, FieldG3DObjResourceGroup *group) {
 
     if (obj->animations != NULL) {
         for (i = 0; i < group->animationCount; i++) {
-            GFL_G3DAnmFree(obj->animations[i]);
+            GFL_G3DAnimFree(obj->animations[i]);
         }
     }
     if (obj->actor != NULL) {

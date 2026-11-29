@@ -639,7 +639,7 @@ static void NetCommonDownload_AllocFile(NetCommonDownloadSession *session, const
                                         HeapID heapId) {
     MI_CpuFill8(session, 0, sizeof(NetCommonDownloadSession));
     session->files = GFL_HeapAllocate(heapId, sizeof(DWCNdFileInfo), TRUE, "net_common_download.c", 1120);
-    MI_CpuCopy8(args->name, session->files, GFL_STD_StrLen(args->name));
+    MI_CpuCopy8(args->name, session->files, GFL_STD_StringLen(args->name));
     session->files->size = args->size;
 }
 

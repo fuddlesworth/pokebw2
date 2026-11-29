@@ -181,7 +181,7 @@ static void PassPower_DeactivateEffect(int effect) {
 }
 
 PassPowerData *PassPowerData_Create(HeapID heapId) {
-    return GFL_ArcSysReadHeapNew(ARCID_PASS_POWER, 0, heapId);
+    return GFL_ArcSystemReadHeapNew(ARCID_PASS_POWER, 0, heapId);
 }
 
 void PassPowerData_Free(PassPowerData *data) {
@@ -244,20 +244,20 @@ u32 PassPower_ApplyHPRestore(PokeParty *party) {
 
     if (g_PassPowerState.passPowers[PASS_POWER_EFFECT_HP_RESTORE] != PASS_POWER_NONE) {
         if (g_PassPowerState.values[PASS_POWER_EFFECT_HP_RESTORE] == PASS_POWER_RESTORE_ALL) {
-            PokeParty_RecoverAll(party);
+            PokemonParty_RecoverAll(party);
             index = 0;
         } else {
-            index = PokeParty_GetFirstBattleReady(party);
-            pkm = PokeParty_GetPkm(party, index);
-            wasEncrypted = PokeParty_DecryptPkm(pkm);
-            maxHP = PokeParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL);
-            hp = PokeParty_GetParam(pkm, PKM_PARAM_HP, NULL);
+            index = PokemonParty_GetFirstBattleReady(party);
+            pkm = PokemonParty_GetPkm(party, index);
+            wasEncrypted = PokemonParty_DecryptPkm(pkm);
+            maxHP = PokemonParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL);
+            hp = PokemonParty_GetParam(pkm, PKM_PARAM_HP, NULL);
             hp += g_PassPowerState.values[PASS_POWER_EFFECT_HP_RESTORE];
             if (hp > maxHP) {
                 hp = maxHP;
             }
-            PokeParty_SetParam(pkm, PKM_PARAM_HP, hp);
-            PokeParty_EncryptPkm(pkm, wasEncrypted);
+            PokemonParty_SetParam(pkm, PKM_PARAM_HP, hp);
+            PokemonParty_EncryptPkm(pkm, wasEncrypted);
         }
         PassPower_DeactivateEffect(PASS_POWER_EFFECT_HP_RESTORE);
         return index;
@@ -267,26 +267,26 @@ u32 PassPower_ApplyHPRestore(PokeParty *party) {
 
 u32 PassPower_ApplyPPRestore(PokeParty *party) {
     if (g_PassPowerState.passPowers[PASS_POWER_EFFECT_PP_RESTORE] != PASS_POWER_NONE) {
-        u32 index = PokeParty_GetFirstBattleReady(party);
-        PartyPkm *pkm = PokeParty_GetPkm(party, index);
-        BOOL wasEncrypted = PokeParty_DecryptPkm(pkm);
+        u32 index = PokemonParty_GetFirstBattleReady(party);
+        PartyPkm *pkm = PokemonParty_GetPkm(party, index);
+        BOOL wasEncrypted = PokemonParty_DecryptPkm(pkm);
         u32 i;
 
         for (i = 0; i < 4; i++) {
-            u32 move = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL);
+            u32 move = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL);
 
             if (move != 0) {
-                u32 maxPP = PML_MoveGetMaxPP(move, PokeParty_GetParam(pkm, PKM_PARAM_MOVE1_PP_UP + i, NULL));
-                u32 pp = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1_PP + i, NULL);
+                u32 maxPP = PML_MoveGetMaxPP(move, PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1_PP_UP + i, NULL));
+                u32 pp = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1_PP + i, NULL);
 
                 pp += g_PassPowerState.values[PASS_POWER_EFFECT_PP_RESTORE];
                 if (pp > maxPP) {
                     pp = maxPP;
                 }
-                PokeParty_SetParam(pkm, PKM_PARAM_MOVE1_PP + i, pp);
+                PokemonParty_SetParam(pkm, PKM_PARAM_MOVE1_PP + i, pp);
             }
         }
-        PokeParty_EncryptPkm(pkm, wasEncrypted);
+        PokemonParty_EncryptPkm(pkm, wasEncrypted);
         PassPower_DeactivateEffect(PASS_POWER_EFFECT_PP_RESTORE);
         return index;
     }
@@ -374,7 +374,7 @@ u32 PassPower_ApplyGrottoVolume(u32 volume) {
 }
 
 // The level is the row of the encounter slots' odds
-u32 PassPower_ApplyLuckyEncProb(u32 row) {
+u32 PassPower_ApplyLuckyEncounterProb(u32 row) {
     if (g_PassPowerState.passPowers[PASS_POWER_EFFECT_LUCKY] != PASS_POWER_NONE) {
         int level = g_PassPowerState.values[PASS_POWER_EFFECT_LUCKY];
 

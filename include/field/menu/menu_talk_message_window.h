@@ -16,7 +16,7 @@
 
 // The frame's styles, drawn with the frame's characters: rounded corners, spikes, and bumps
 enum {
-    TALKMSG_WIN_FRAME_NORMAL,
+    TALKMSG_WINDOW_FRAME_NORMAL,
     TALKMSG_WINDOW_FRAME_SPIKY,
     TALKMSG_WINDOW_FRAME_BUMPY,
 };
@@ -46,10 +46,10 @@ typedef struct {
     // The frame's palette and the windows' palette
     u8 framePalette;
     u8 winPalette;
-} TalkMsgWinSetup;
+} TalkMessageWindowSetup;
 
 // Loads the frame's characters and palette to the BG and allocates the tails' texture and palette in VRAM
-TalkMsgWinSys *TalkMsgWinSys_Create(const TalkMsgWinSetup *setup);
+TalkMsgWinSys *TalkMessageWindowSystem_Create(const TalkMessageWindowSetup *setup);
 // Loads the tails' texture and palette
 void loadTexture_wrapper(TalkMsgWinSys *sys);
 // Once a frame: runs the windows' print streams and opens, moves and closes them
@@ -57,7 +57,7 @@ void TalkMessageWindowSystem_Update(TalkMsgWinSys *sys);
 void TalkMessageWindow_EndUpdate(TalkMsgWinSys *sys);
 // Draws the tails and the windows opening and closing
 void TalkMessageWindowSystem_Draw(TalkMsgWinSys *sys);
-void TalkMsgWinSys_Free(TalkMsgWinSys *sys);
+void TalkMessageWindowSystem_Free(TalkMsgWinSys *sys);
 // Creates window index at a place of the screen, without a tail, and prints strbuf at textX and textY when opened. A
 // frameType is a TALKMSG_WIN_FRAME_ style
 void TalkMessageWindow_SetupPlainWindow(TalkMsgWinSys *sys, u32 index, StrBuf *stringBuffer, u8 x, u8 y, u8 width,
@@ -85,8 +85,8 @@ void TalkMessageWindow_Reprint(TalkMsgWinSys *sys, u32 index, StrBuf *stringBuff
 // Creates a window with the talk window's frame, draws the frame around a window, and clears it, then also frees the
 // window
 BmpWin *TalkMessageWindow_AddFrameWindow(TalkMsgWinSys *sys, u8 x, u8 y, u8 width, u8 height, u32 frameType);
-void TalkMsgWin_DrawWindowFrame(TalkMsgWinSys *sys, BmpWin *window, u32 frameType);
-void TalkMsgWin_ClearWindowFrame(TalkMsgWinSys *sys, BmpWin *window);
+void TalkMessageWindow_DrawWindowFrame(TalkMsgWinSys *sys, BmpWin *window, u32 frameType);
+void TalkMessageWindow_ClearWindowFrame(TalkMsgWinSys *sys, BmpWin *window);
 void TalkMessageWindow_DeleteFrameWindow(TalkMsgWinSys *sys, BmpWin *window);
 // Loads the frame's characters and palette again
 void TalkMessageWindow_ReloadFrameGraphics(TalkMsgWinSys *sys);

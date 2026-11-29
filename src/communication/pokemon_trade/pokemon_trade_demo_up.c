@@ -18,9 +18,9 @@ static void PokemonTradeDemoUp_StateRun(PokemonTradeWork *wk);
 
 void PokemonTradeDemoUp_Start(PokemonTradeWork *wk) {
     PokemonTrade_DeleteAllResources(wk);
-    ClActSys_Delete();
+    CellActorSystem_Delete();
     PokemonTrade2D_InitCellActorSystemMain(wk);
-    wk->clactUnit = ClActUnit_Create(3, 0, wk->heapId);
+    wk->clactUnit = CellActorUnit_Create(3, 0, wk->heapId);
     wk->work3D = GFL_HeapAllocate(wk->heapId, sizeof(PokemonTrade3DWork), TRUE, "pokemontrade_demo_up.c", 152);
     wk->work3D->heapId = wk->heapId;
     PokemonTrade2D_SetupSummaryBgs(wk, FALSE);
@@ -30,9 +30,9 @@ void PokemonTradeDemoUp_Start(PokemonTradeWork *wk) {
     PokemonTrade3D_AddPokemonMultiCellSpritePlain(wk, 1, FALSE, PokemonTrade_GetPkm(wk, 1), TRUE);
     PokemonTrade3D_AddPokemonMultiCellSpritePlain(wk, 2, FALSE, PokemonTrade_GetPkm(wk, 0), TRUE);
     PokemonTrade3D_AddPokemonMultiCellSpritePlain(wk, 3, TRUE, PokemonTrade_GetPkm(wk, 1), TRUE);
-    MCSS_Hide(wk->mcss[1]);
-    MCSS_Hide(wk->mcss[2]);
-    MCSS_Hide(wk->mcss[3]);
+    MultiCellSprite_Hide(wk->multiCellSprite[1]);
+    MultiCellSprite_Hide(wk->multiCellSprite[2]);
+    MultiCellSprite_Hide(wk->multiCellSprite[3]);
     PokemonTrade3D_InitParticleSystems(wk->work3D);
     PokemonTrade3D_SetupParticleSystemsLow(wk->work3D);
     PokemonTrade3D_CreateIcaStreamsForMode(wk->work3D, TRUE);
@@ -52,9 +52,9 @@ static void PokemonTradeDemoUp_SetUpScene(PokemonTradeWork *wk) {
 }
 
 static void PokemonTradeDemoUp_StateRun(PokemonTradeWork *wk) {
-    VecFx32 pos1;
+    VecFx32 position1;
     VecFx32 pos2;
-    VecFx32 pos3;
+    VecFx32 position3;
     VecFx32 position4;
     VecFx32 position5;
     VecFx32 position6;
@@ -63,10 +63,10 @@ static void PokemonTradeDemoUp_StateRun(PokemonTradeWork *wk) {
 
     PokemonTradeNegotiation_PlaySeByKeyA(wk->timer);
     if (wk->timer == PokemonTradeDemo_Frames(1)) {
-        MCSS_StartFade(wk->mcss[0], 8, 8, 0, 0xffff);
+        MultiCellSprite_StartFade(wk->multiCellSprite[0], 8, 8, 0, 0xffff);
     }
     if (wk->timer == PokemonTradeDemo_Frames(2)) {
-        MCSS_StartFade(wk->mcss[0], 16, 16, 0, 0xffff);
+        MultiCellSprite_StartFade(wk->multiCellSprite[0], 16, 16, 0, 0xffff);
     }
     if (wk->timer == PokemonTradeDemo_Frames(3)) {
         PokemonTradeDemo_LoadResources(wk);
@@ -77,7 +77,7 @@ static void PokemonTradeDemoUp_StateRun(PokemonTradeWork *wk) {
         PokemonTrade2D_ScheduleSubPlaneVisible(wk, 0x18);
     }
     if (wk->timer == PokemonTradeDemo_Frames(4)) {
-        MCSS_Hide(wk->mcss[0]);
+        MultiCellSprite_Hide(wk->multiCellSprite[0]);
     }
     if (wk->timer == PokemonTradeDemo_Frames(854)) {
         Particle_CreateEmitterWithCallback(wk->work3D->systems[0], 10, NULL, wk);
@@ -126,50 +126,50 @@ static void PokemonTradeDemoUp_StateRun(PokemonTradeWork *wk) {
         PokemonTrade_SetState(wk, PokemonTradeDemo_Finish);
     }
     if (wk->timer == PokemonTradeDemo_Frames(330)) {
-        MCSS_Show(wk->mcss[2]);
-        pos1.x = FX32_CONST(-50);
-        pos1.y = FX32_CONST(-150);
-        pos1.z = FX32_CONST(10);
-        MCSS_SetPosition(wk->mcss[2], &pos1);
-        pos1.x = FX32_CONST(-50);
-        pos1.y = FX32_CONST(-55);
-        pos1.z = FX32_CONST(10);
+        MultiCellSprite_Show(wk->multiCellSprite[2]);
+        position1.x = FX32_CONST(-50);
+        position1.y = FX32_CONST(-150);
+        position1.z = FX32_CONST(10);
+        MultiCellSprite_SetPosition(wk->multiCellSprite[2], &position1);
+        position1.x = FX32_CONST(-50);
+        position1.y = FX32_CONST(-55);
+        position1.z = FX32_CONST(10);
         TradeMultiCellSpriteMove_Free(wk->multiCellSpriteMoves[0]);
-        wk->multiCellSpriteMoves[0] =
-            TradeMultiCellSpriteMove_Create(wk->mcss[2], PokemonTradeDemo_Frames(15), &pos1, wk->heapId);
-        MCSS_PauseAnimation(wk->mcss[2]);
-        MCSS_GetScale(wk->mcss[2], &pos1);
-        pos1.x *= 1.2;
-        pos1.y *= 1.2;
-        MCSS_SetScale(wk->mcss[2], &pos1);
+        wk->multiCellSpriteMoves[0] = TradeMultiCellSpriteMove_Create(
+            wk->multiCellSprite[2], PokemonTradeDemo_Frames(15), &position1, wk->heapId);
+        MultiCellSprite_PauseAnimation(wk->multiCellSprite[2]);
+        MultiCellSprite_GetScale(wk->multiCellSprite[2], &position1);
+        position1.x *= 1.2;
+        position1.y *= 1.2;
+        MultiCellSprite_SetScale(wk->multiCellSprite[2], &position1);
     }
     if (wk->timer == PokemonTradeDemo_Frames(331)) {
-        MCSS_Show(wk->mcss[3]);
+        MultiCellSprite_Show(wk->multiCellSprite[3]);
         pos2.x = FX32_CONST(60);
         pos2.y = FX32_CONST(80);
         pos2.z = FX32_CONST(-10);
-        MCSS_SetPosition(wk->mcss[3], &pos2);
+        MultiCellSprite_SetPosition(wk->multiCellSprite[3], &pos2);
         pos2.y = FX32_CONST(5);
         pos2.x = FX32_CONST(60);
         pos2.z = FX32_CONST(-10);
         TradeMultiCellSpriteMove_Free(wk->multiCellSpriteMoves[1]);
         wk->multiCellSpriteMoves[1] =
-            TradeMultiCellSpriteMove_Create(wk->mcss[3], PokemonTradeDemo_Frames(15), &pos2, wk->heapId);
-        MCSS_PauseAnimation(wk->mcss[3]);
-        MCSS_GetScale(wk->mcss[3], &pos2);
+            TradeMultiCellSpriteMove_Create(wk->multiCellSprite[3], PokemonTradeDemo_Frames(15), &pos2, wk->heapId);
+        MultiCellSprite_PauseAnimation(wk->multiCellSprite[3]);
+        MultiCellSprite_GetScale(wk->multiCellSprite[3], &pos2);
         pos2.x *= 1.2;
         pos2.y *= 1.2;
-        MCSS_SetScale(wk->mcss[3], &pos2);
+        MultiCellSprite_SetScale(wk->multiCellSprite[3], &pos2);
     }
     if (wk->timer == PokemonTradeDemo_Frames(340)) {
-        pos3.x = FX32_CONST(-50);
-        pos3.y = FX32_CONST(-55);
-        pos3.z = FX32_CONST(10);
-        TradeMultiCellSpriteMove_Start(wk->multiCellSpriteMoves[0], PokemonTradeDemo_Frames(28), &pos3);
-        pos3.x = FX32_CONST(60);
-        pos3.y = FX32_CONST(5);
-        pos3.z = FX32_CONST(-10);
-        TradeMultiCellSpriteMove_Start(wk->multiCellSpriteMoves[1], PokemonTradeDemo_Frames(28), &pos3);
+        position3.x = FX32_CONST(-50);
+        position3.y = FX32_CONST(-55);
+        position3.z = FX32_CONST(10);
+        TradeMultiCellSpriteMove_Start(wk->multiCellSpriteMoves[0], PokemonTradeDemo_Frames(28), &position3);
+        position3.x = FX32_CONST(60);
+        position3.y = FX32_CONST(5);
+        position3.z = FX32_CONST(-10);
+        TradeMultiCellSpriteMove_Start(wk->multiCellSpriteMoves[1], PokemonTradeDemo_Frames(28), &position3);
     }
     if (wk->timer == PokemonTradeDemo_Frames(368)) {
         GFL_HeapFree(wk->multiCellSpriteMoves[0]);
@@ -180,53 +180,53 @@ static void PokemonTradeDemoUp_StateRun(PokemonTradeWork *wk) {
         position4.y = FX32_CONST(-55);
         position4.z = 0;
         TradeMultiCellSpriteMove_Free(wk->multiCellSpriteMoves[0]);
-        wk->multiCellSpriteMoves[0] =
-            TradeMultiCellSpriteMove_Create(wk->mcss[2], PokemonTradeDemo_Frames(46), &position4, wk->heapId);
+        wk->multiCellSpriteMoves[0] = TradeMultiCellSpriteMove_Create(
+            wk->multiCellSprite[2], PokemonTradeDemo_Frames(46), &position4, wk->heapId);
         position4.x = FX32_CONST(150);
         position4.y = FX32_CONST(5);
         position4.z = 0;
         TradeMultiCellSpriteMove_Free(wk->multiCellSpriteMoves[1]);
-        wk->multiCellSpriteMoves[1] =
-            TradeMultiCellSpriteMove_Create(wk->mcss[3], PokemonTradeDemo_Frames(46), &position4, wk->heapId);
+        wk->multiCellSpriteMoves[1] = TradeMultiCellSpriteMove_Create(
+            wk->multiCellSprite[3], PokemonTradeDemo_Frames(46), &position4, wk->heapId);
         wk->multiCellSpriteMoves[0]->bounce = 1;
         wk->multiCellSpriteMoves[1]->bounce = 1;
     }
     if (wk->timer == PokemonTradeDemo_Frames(434)) {
         GFL_HeapFree(wk->multiCellSpriteMoves[0]);
         wk->multiCellSpriteMoves[0] = NULL;
-        MCSS_Show(wk->mcss[0]);
-        MCSS_StartFade(wk->mcss[0], 0, 0, 0, 0x7fff);
+        MultiCellSprite_Show(wk->multiCellSprite[0]);
+        MultiCellSprite_StartFade(wk->multiCellSprite[0], 0, 0, 0, 0x7fff);
         position5.x = FX32_CONST(-150);
         position5.y = FX32_CONST(5);
         position5.z = FX32_CONST(-10);
-        MCSS_SetPosition(wk->mcss[0], &position5);
+        MultiCellSprite_SetPosition(wk->multiCellSprite[0], &position5);
         position5.x = FX32_CONST(60);
         position5.y = FX32_CONST(5);
         position5.z = FX32_CONST(-10);
         TradeMultiCellSpriteMove_Free(wk->multiCellSpriteMoves[0]);
-        wk->multiCellSpriteMoves[0] =
-            TradeMultiCellSpriteMove_Create(wk->mcss[0], PokemonTradeDemo_Frames(103), &position5, wk->heapId);
-        MCSS_GetScale(wk->mcss[0], &position5);
+        wk->multiCellSpriteMoves[0] = TradeMultiCellSpriteMove_Create(
+            wk->multiCellSprite[0], PokemonTradeDemo_Frames(103), &position5, wk->heapId);
+        MultiCellSprite_GetScale(wk->multiCellSprite[0], &position5);
         position5.x *= 1.2;
         position5.y *= 1.2;
-        MCSS_SetScale(wk->mcss[0], &position5);
+        MultiCellSprite_SetScale(wk->multiCellSprite[0], &position5);
         GFL_HeapFree(wk->multiCellSpriteMoves[1]);
         wk->multiCellSpriteMoves[1] = NULL;
-        MCSS_Show(wk->mcss[1]);
+        MultiCellSprite_Show(wk->multiCellSprite[1]);
         position6.x = FX32_CONST(150);
         position6.y = FX32_CONST(-55);
         position6.z = FX32_CONST(10);
-        MCSS_SetPosition(wk->mcss[1], &position6);
+        MultiCellSprite_SetPosition(wk->multiCellSprite[1], &position6);
         position6.x = FX32_CONST(-45);
         position6.y = FX32_CONST(-55);
         position6.z = FX32_CONST(10);
         TradeMultiCellSpriteMove_Free(wk->multiCellSpriteMoves[1]);
-        wk->multiCellSpriteMoves[1] =
-            TradeMultiCellSpriteMove_Create(wk->mcss[1], PokemonTradeDemo_Frames(103), &position6, wk->heapId);
-        MCSS_GetScale(wk->mcss[1], &position6);
+        wk->multiCellSpriteMoves[1] = TradeMultiCellSpriteMove_Create(
+            wk->multiCellSprite[1], PokemonTradeDemo_Frames(103), &position6, wk->heapId);
+        MultiCellSprite_GetScale(wk->multiCellSprite[1], &position6);
         position6.x *= 1.2;
         position6.y *= 1.2;
-        MCSS_SetScale(wk->mcss[1], &position6);
+        MultiCellSprite_SetScale(wk->multiCellSprite[1], &position6);
         wk->multiCellSpriteMoves[0]->bounce = 1;
         wk->multiCellSpriteMoves[1]->bounce = 1;
     }
@@ -246,29 +246,29 @@ static void PokemonTradeDemoUp_StateRun(PokemonTradeWork *wk) {
         position7.y = FX32_CONST(100);
         TradeMultiCellSpriteMove_Free(wk->multiCellSpriteMoves[0]);
         wk->multiCellSpriteMoves[0] =
-            TradeMultiCellSpriteMove_Create(wk->mcss[0], PokemonTradeDemo_Frames(7), &position7, wk->heapId);
+            TradeMultiCellSpriteMove_Create(wk->multiCellSprite[0], PokemonTradeDemo_Frames(7), &position7, wk->heapId);
         position7.x = FX32_CONST(-45);
         position7.y = FX32_CONST(-160);
         position7.z = FX32_CONST(10);
         TradeMultiCellSpriteMove_Free(wk->multiCellSpriteMoves[1]);
         wk->multiCellSpriteMoves[1] =
-            TradeMultiCellSpriteMove_Create(wk->mcss[1], PokemonTradeDemo_Frames(7), &position7, wk->heapId);
+            TradeMultiCellSpriteMove_Create(wk->multiCellSprite[1], PokemonTradeDemo_Frames(7), &position7, wk->heapId);
     }
     PokemonTradeDemo_Frames(1163);
     if (wk->timer == PokemonTradeDemo_Frames(1166)) {
-        MCSS_Show(wk->mcss[3]);
+        MultiCellSprite_Show(wk->multiCellSprite[3]);
         position8.x = 0;
         position8.y = FX32_CONST(-23);
         position8.z = FX32_CONST(10);
-        MCSS_SetPosition(wk->mcss[3], &position8);
-        MCSS_PauseAnimation(wk->mcss[3]);
-        MCSS_StartFade(wk->mcss[3], 16, 16, 0, 0x7fff);
+        MultiCellSprite_SetPosition(wk->multiCellSprite[3], &position8);
+        MultiCellSprite_PauseAnimation(wk->multiCellSprite[3]);
+        MultiCellSprite_StartFade(wk->multiCellSprite[3], 16, 16, 0, 0x7fff);
     }
     if (wk->timer == PokemonTradeDemo_Frames(1167)) {
-        MCSS_StartFade(wk->mcss[3], 8, 8, 0, 0x7fff);
+        MultiCellSprite_StartFade(wk->multiCellSprite[3], 8, 8, 0, 0x7fff);
     }
     if (wk->timer == PokemonTradeDemo_Frames(1168)) {
-        MCSS_StartFade(wk->mcss[3], 0, 0, 0, 0x7fff);
+        MultiCellSprite_StartFade(wk->multiCellSprite[3], 0, 0, 0, 0x7fff);
     }
     if (wk->timer == PokemonTradeDemo_Frames(651)) {
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0x7fff, PokemonTradeDemo_Frames(10), 1,

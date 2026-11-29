@@ -49,7 +49,7 @@ static const u16 sStatParams[] = {
 };
 
 static u32 PokemonList_GetItemEffect(u16 item) {
-    void *data = PML_ItemReadDataFile(item, ITEM_FILE_DATA, HEAPID_POKELIST);
+    void *data = PML_ItemReadDataFile(item, ITEM_FILE_DATA, HEAPID_PARTY_LIST);
     s32 cures;
     s32 effort;
 
@@ -59,8 +59,8 @@ static u32 PokemonList_GetItemEffect(u16 item) {
     }
     if (PML_ItemGetParam(data, ITEM_PARAM_ATTACK_STAGES) != 0 ||
         PML_ItemGetParam(data, ITEM_PARAM_DEFENSE_STAGES) != 0 ||
-        PML_ItemGetParam(data, ITEM_PARAM_SP_ATTACK_STAGES) != 0 ||
-        PML_ItemGetParam(data, ITEM_PARAM_SP_DEFENSE_STAGES) != 0 ||
+        PML_ItemGetParam(data, ITEM_PARAM_SPECIAL_ATTACK_STAGES) != 0 ||
+        PML_ItemGetParam(data, ITEM_PARAM_SPECIAL_DEFENSE_STAGES) != 0 ||
         PML_ItemGetParam(data, ITEM_PARAM_SPEED_STAGES) != 0 ||
         PML_ItemGetParam(data, ITEM_PARAM_ACCURACY_STAGES) != 0 ||
         PML_ItemGetParam(data, ITEM_PARAM_CRIT_STAGES) != 0) {
@@ -156,7 +156,7 @@ static u32 PokemonList_GetItemEffect(u16 item) {
         GFL_HeapFree(data);
         return PARTY_LIST_ITEM_EFFECT_LOWER_SPEED_EV;
     }
-    effort = PML_ItemGetParam(data, ITEM_PARAM_SP_ATTACK_EV);
+    effort = PML_ItemGetParam(data, ITEM_PARAM_SPECIAL_ATTACK_EV);
     if (effort > 0) {
         GFL_HeapFree(data);
         return PARTY_LIST_ITEM_EFFECT_RAISE_SPECIAL_ATTACK_EV;
@@ -165,7 +165,7 @@ static u32 PokemonList_GetItemEffect(u16 item) {
         GFL_HeapFree(data);
         return PARTY_LIST_ITEM_EFFECT_LOWER_SPECIAL_ATTACK_EV;
     }
-    effort = PML_ItemGetParam(data, ITEM_PARAM_SP_DEFENSE_EV);
+    effort = PML_ItemGetParam(data, ITEM_PARAM_SPECIAL_DEFENSE_EV);
     if (effort > 0) {
         GFL_HeapFree(data);
         return PARTY_LIST_ITEM_EFFECT_RAISE_SPECIAL_DEFENSE_EV;
@@ -219,11 +219,11 @@ BOOL PokemonList_IsItemForParty(PokeListWork *wk, u16 item) {
 
 // The first Pokémon of the party that the item can be used on, or -1
 s32 PokemonList_FindItemTarget(PokeListWork *wk) {
-    u8 count = PokeParty_GetPkmCount(wk->param->party);
+    u8 count = PokemonParty_GetPkmCount(wk->param->party);
     u8 i;
 
     for (i = 0; i < count; i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(wk->param->party, i);
+        PartyPkm *pkm = PokemonParty_GetPkm(wk->param->party, i);
 
         if (StatusRecover_CanUseItem(pkm, wk->param->item, 0, wk->heapId) == TRUE) {
             return i;
@@ -246,24 +246,24 @@ u32 PokemonList_GetItemMenuMessage(PokeListWork *wk, u16 item) {
 
 // Changes Arceus's type to the plate it holds
 void PokemonList_UpdateArceusForm(PokeListWork *wk, PartyPkm *pkm, u16 item) {
-    if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) == SPECIES_ARCEUS) {
-        u32 form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) == SPECIES_ARCEUS) {
+        u32 form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
         u16 type = _getTypeForPlate(item);
 
         if (form != type) {
-            PokeParty_ChangeForme(pkm, type);
+            PokemonParty_ChangeForme(pkm, type);
         }
     }
 }
 
 // Changes Genesect's form to the drive it holds
 void PokemonList_UpdateGenesectForm(PokeListWork *wk, PartyPkm *pkm, u16 item) {
-    if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) == SPECIES_GENESECT) {
-        u32 form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) == SPECIES_GENESECT) {
+        u32 form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
         u32 driveForm = PML_ItemGetGenesectDriveForme(item);
 
         if (form != driveForm) {
-            PokeParty_ChangeForme(pkm, driveForm);
+            PokemonParty_ChangeForme(pkm, driveForm);
         }
     }
 }
@@ -301,7 +301,7 @@ u32 PokemonList_ShowItemResult(PokeListWork *wk, u32 move) {
         wk->hpDoneFunction = PokemonList_ItemReviveDone;
         break;
     case PARTY_LIST_ITEM_EFFECT_LEVEL_UP: {
-        u32 level = PokeParty_GetLevel(wk->pkm);
+        u32 level = PokemonParty_GetLevel(wk->pkm);
         StrBuf *name;
         u8 i;
 
@@ -310,12 +310,12 @@ u32 PokemonList_ShowItemResult(PokeListWork *wk, u32 move) {
         PokemonListMessage_SetNumber(wk, wk->message, 1, level + 1, 3);
         PokemonList_ShowMessage(wk, PartyList_Text_ElevatedLv, TRUE, PokemonList_LevelUpMessageDone);
         PokemonListMessage_FreeWordSet(wk, wk->message);
-        name = GFL_StrBufCreate(12, wk->heapId);
-        PokeParty_GetParam(wk->pkm, PKM_PARAM_NICKNAME, name);
-        GameBeaconSys_SendNickname(name);
-        GFL_StrBufFree(name);
+        name = GFL_StringBufCreate(12, wk->heapId);
+        PokemonParty_GetParam(wk->pkm, PKM_PARAM_NICKNAME, name);
+        GameBeaconSystem_SendNickname(name);
+        GFL_StringBufFree(name);
         for (i = 0; i < 6; i++) {
-            wk->previousStats[i] = PokeParty_GetParam(wk->pkm, sStatParams[i], NULL);
+            wk->previousStats[i] = PokemonParty_GetParam(wk->pkm, sStatParams[i], NULL);
         }
         break;
     }
@@ -361,7 +361,7 @@ u32 PokemonList_ShowItemResult(PokeListWork *wk, u32 move) {
 
         if (PokemonList_HasEffort(wk->pkm, PKM_PARAM_EV_HP + stat, wk->param->item) == FALSE) {
             PokemonList_ShowStatMessage(wk, PartyList_Text_BecameMoreFriendlyIts, stat);
-        } else if (PokeParty_GetParam(wk->pkm, PKM_PARAM_HAPPINESS, NULL) == 255) {
+        } else if (PokemonParty_GetParam(wk->pkm, PKM_PARAM_HAPPINESS, NULL) == 255) {
             PokemonList_ShowStatMessage(wk, PartyList_Text_AdoresItsBaseFell, stat);
         } else {
             PokemonList_ShowStatMessage(wk, PartyList_Text_BecameMoreFriendlyHowever, stat);
@@ -418,11 +418,11 @@ static void PokemonList_ItemReviveNext(PokeListWork *wk) {
     PokemonListMessage_Close(wk, wk->message);
     PokemonListPlate_SetPalette(wk, wk->plates[wk->cursorPos], PARTY_LIST_PLATE_PALETTE_NORMAL);
     wk->cursorPos = pos;
-    wk->pkm = PokeParty_GetPkm(wk->param->party, pos);
+    wk->pkm = PokemonParty_GetPkm(wk->param->party, pos);
     PokemonList_ShowItemResult(wk, 0);
     StatusRecover_UseItem(wk->pkm, wk->param->item, 0, wk->param->zoneId, wk->heapId);
     PokemonListPlate_Redraw(wk, wk->plates[wk->cursorPos]);
-    GFL_SndSEPlay(SEQ_SE_RECOVERY);
+    GFL_SoundSEPlay(SEQ_SE_RECOVERY);
 }
 
 static void PokemonList_LevelUpMessageDone(PokeListWork *wk) {
@@ -447,12 +447,12 @@ void PokemonList_UpdateLevelUp(PokeListWork *wk) {
         u8 i;
         u8 row;
 
-        wk->statsWindow = BmpWin_CreateDynamic(0, 1, 1, 14, 12, 14, TRUE);
-        BmpWin_DrawFrame(wk->statsWindow, WINFRAME_TRANSFER_VBLANK, 1, 12);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->statsWindow), 15);
-        BmpWin_Transfer(wk->statsWindow);
+        wk->statsWindow = BmpWindow_CreateDynamic(0, 1, 1, 14, 12, 14, TRUE);
+        BmpWindow_DrawFrame(wk->statsWindow, WINFRAME_TRANSFER_VBLANK, 1, 12);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->statsWindow), 15);
+        BmpWindow_Transfer(wk->statsWindow);
         for (i = 0; i < 6; i++) {
-            u32 gain = PokeParty_GetParam(wk->pkm, sStatParams[i], NULL) - wk->previousStats[i];
+            u32 gain = PokemonParty_GetParam(wk->pkm, sStatParams[i], NULL) - wk->previousStats[i];
             StrBuf *name;
             StrBuf *format;
             StrBuf *str;
@@ -462,71 +462,72 @@ void PokemonList_UpdateLevelUp(PokeListWork *wk) {
             if (gain >= 10) {
                 bigGain = TRUE;
             }
-            name = GFL_MsgDataLoadStrbufNew(wk->msgData, PartyList_Text_MaxHp + i);
-            PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(wk->statsWindow), 0, i * 16, name, wk->font, 0x440);
-            GFL_StrBufFree(name);
-            format = GFL_MsgDataLoadStrbufNew(wk->msgData, PartyList_Text_Empty_52);
-            str = GFL_StrBufCreate(32, wk->heapId);
+            name = GFL_MessageDataLoadStringBufferNew(wk->msgData, PartyList_Text_MaxHp + i);
+            PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(wk->statsWindow), 0, i * 16, name, wk->font,
+                                  0x440);
+            GFL_StringBufFree(name);
+            format = GFL_MessageDataLoadStringBufferNew(wk->msgData, PartyList_Text_Empty_52);
+            str = GFL_StringBufCreate(32, wk->heapId);
             wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
             WordSetNumber(wordSet, 0, gain, 3, 0, TRUE);
-            GFL_WordSetFormatStrbuf(wordSet, str, format);
+            GFL_WordSetFormatStringBuffer(wordSet, str, format);
             width = GFL_FontGetBlockWidth(str, wk->font, 0);
-            PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(wk->statsWindow), 104 - width, i * 16, str, wk->font,
-                                  0x440);
-            GFL_StrBufFree(format);
-            GFL_StrBufFree(str);
+            PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(wk->statsWindow), 104 - width, i * 16, str,
+                                  wk->font, 0x440);
+            GFL_StringBufFree(format);
+            GFL_StringBufFree(str);
             GFL_WordSetSystemFree(wordSet);
         }
         for (row = 0; row < 6; row++) {
             u8 x = bigGain == TRUE ? 72 : 80;
-            StrBuf *plus = GFL_MsgDataLoadStrbufNew(wk->msgData, PartyList_Text_Empty_51);
+            StrBuf *plus = GFL_MessageDataLoadStringBufferNew(wk->msgData, PartyList_Text_Empty_51);
 
-            PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(wk->statsWindow), x, row * 16, plus, wk->font,
+            PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(wk->statsWindow), x, row * 16, plus, wk->font,
                                   0x440);
-            GFL_StrBufFree(plus);
+            GFL_StringBufFree(plus);
         }
         wk->subState = PARTY_LIST_LEVELUP_TRANSFER_GAINS;
         break;
     }
     case PARTY_LIST_LEVELUP_TRANSFER_GAINS:
-        if (PrintQueue_IsBitmapPending(wk->printQueue, BmpWin_GetBitmap(wk->statsWindow)) == FALSE) {
-            BmpWin_Transfer(wk->statsWindow);
+        if (PrintQueue_IsBitmapPending(wk->printQueue, BmpWindow_GetBitmap(wk->statsWindow)) == FALSE) {
+            BmpWindow_Transfer(wk->statsWindow);
             wk->subState = PARTY_LIST_LEVELUP_WAIT_GAINS;
         }
         break;
     case PARTY_LIST_LEVELUP_WAIT_GAINS:
         if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) || (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) ||
             GFL_HIDIsTouchPressed() == TRUE) {
-            GFL_SndSEPlay(SEQ_SE_MESSAGE);
+            GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             wk->subState = PARTY_LIST_LEVELUP_DRAW_STATS;
         }
         break;
     case PARTY_LIST_LEVELUP_DRAW_STATS: {
         u8 i;
 
-        GFL_BitmapFillArea(BmpWin_GetBitmap(wk->statsWindow), 80, 0, 32, 96, 15);
+        GFL_BitmapFillArea(BmpWindow_GetBitmap(wk->statsWindow), 80, 0, 32, 96, 15);
         for (i = 0; i < 6; i++) {
-            u32 stat = PokeParty_GetParam(wk->pkm, sStatParams[i], NULL);
-            StrBuf *format = GFL_MsgDataLoadStrbufNew(wk->msgData, PartyList_Text_Empty_52);
-            StrBuf *str = GFL_StrBufCreate(32, wk->heapId);
+            u32 stat = PokemonParty_GetParam(wk->pkm, sStatParams[i], NULL);
+            StrBuf *format = GFL_MessageDataLoadStringBufferNew(wk->msgData, PartyList_Text_Empty_52);
+            StrBuf *str = GFL_StringBufCreate(32, wk->heapId);
             WordSet *wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
             u16 width;
 
             WordSetNumber(wordSet, 0, stat, 3, 0, TRUE);
-            GFL_WordSetFormatStrbuf(wordSet, str, format);
+            GFL_WordSetFormatStringBuffer(wordSet, str, format);
             width = GFL_FontGetBlockWidth(str, wk->font, 0);
-            PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(wk->statsWindow), 104 - width, i * 16, str, wk->font,
-                                  0x440);
-            GFL_StrBufFree(format);
-            GFL_StrBufFree(str);
+            PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(wk->statsWindow), 104 - width, i * 16, str,
+                                  wk->font, 0x440);
+            GFL_StringBufFree(format);
+            GFL_StringBufFree(str);
             GFL_WordSetSystemFree(wordSet);
         }
         wk->subState = PARTY_LIST_LEVELUP_TRANSFER_STATS;
         break;
     }
     case PARTY_LIST_LEVELUP_TRANSFER_STATS:
-        if (PrintQueue_IsBitmapPending(wk->printQueue, BmpWin_GetBitmap(wk->statsWindow)) == FALSE) {
-            BmpWin_Transfer(wk->statsWindow);
+        if (PrintQueue_IsBitmapPending(wk->printQueue, BmpWindow_GetBitmap(wk->statsWindow)) == FALSE) {
+            BmpWindow_Transfer(wk->statsWindow);
             wk->subState = PARTY_LIST_LEVELUP_WAIT_STATS;
         }
         break;
@@ -534,15 +535,15 @@ void PokemonList_UpdateLevelUp(PokeListWork *wk) {
         if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) || (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) ||
             GFL_HIDIsTouchPressed() == TRUE) {
             wk->subState = PARTY_LIST_LEVELUP_LEARN_MOVES;
-            GFL_SndSEPlay(SEQ_SE_MESSAGE);
-            BmpWin_ClearScreen(wk->statsWindow);
-            BmpWin_ClearFrame(wk->statsWindow, WINFRAME_TRANSFER_VBLANK);
-            BmpWin_Free(wk->statsWindow);
+            GFL_SoundSEPlay(SEQ_SE_MESSAGE);
+            BmpWindow_ClearScreen(wk->statsWindow);
+            BmpWindow_ClearFrame(wk->statsWindow, WINFRAME_TRANSFER_VBLANK);
+            BmpWindow_Free(wk->statsWindow);
             wk->statsWindow = NULL;
         }
         break;
     case PARTY_LIST_LEVELUP_LEARN_MOVES: {
-        u16 move = PokeParty_LearnNextLevelMove(wk->pkm, &wk->param->learnIndex, wk->heapId);
+        u16 move = PokemonParty_LearnNextLevelMove(wk->pkm, &wk->param->learnIndex, wk->heapId);
 
         PokemonListMessage_Close(wk, wk->message);
         if (move == 0) {
@@ -567,7 +568,7 @@ void PokemonList_UpdateLevelUp(PokeListWork *wk) {
     }
     case PARTY_LIST_LEVELUP_CHECK_EVOLUTION: {
         // Read but not used
-        u32 species = PokeParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL);
+        u32 species = PokemonParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL);
 
         if (CheckEvolveSpecies(wk->param->party, wk->pkm, EVO_CHECK_LEVEL_UP, wk->param->zoneId, wk->param->season,
                                NULL, wk->heapId) != 0) {
@@ -588,7 +589,7 @@ void PokemonList_UpdateLevelUp(PokeListWork *wk) {
 static BOOL PokemonList_HasEffort(PartyPkm *pkm, u32 param, u16 item) {
     BOOL result = FALSE;
 
-    if (PokeParty_GetParam(pkm, param, NULL) != 0) {
+    if (PokemonParty_GetParam(pkm, param, NULL) != 0) {
         result = TRUE;
     }
     return result;

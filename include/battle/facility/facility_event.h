@@ -10,9 +10,10 @@
 
 // The party screen for picking the Pokémon to enter, under the regulation of the file. The picked slots go to
 // picked, the screen's choice and result to choice and result, and the Pokémon picked are added to entered
-GameEvent *EventBtlInstPokeSelect_Create(GameSystem *gsys, u32 battleType, u32 mode, u32 regulationId, PokeParty *party,
-                                         u8 *picked, u32 *choice, u32 *result, PokeParty *entered);
+GameEvent *EventBattleInstPokemonSelect_Create(GameSystem *gsys, u32 battleType, u32 mode, u32 regulationId,
+                                               PokeParty *party, u8 *picked, u32 *choice, u32 *result,
+                                               PokeParty *entered);
 // The message of trainers[0], or of trainers[index] when it has a phrase, in a balloon over the actor
-GameEvent *EventBtlInstTrainerMsg_Create(GameSystem *gsys, BSubwayTrainer *trainers, u32 index, u16 actorId);
+GameEvent *EventBattleInstTrainerMessage_Create(GameSystem *gsys, BSubwayTrainer *trainers, u32 index, u16 actorId);
 
 #endif // POKEBW2_BATTLE_FACILITY_FACILITY_EVENT_H

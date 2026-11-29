@@ -147,8 +147,8 @@ typedef struct {
     GameSystem *gsys;
     Field *field;
     PokewoodSystem *sys;
-    PStatusParam status;
-    PokeListParam pokeList;
+    PokemonStatusParam status;
+    PokemonListParam pokemonList;
 } PokestarCastEvent;
 
 // The audience count by grade, chosen as base plus a random value below range
@@ -160,7 +160,7 @@ static const struct {
 };
 
 // What each movie the downloaded movie's field 0 says is shown as, plus one. The original has room for four more
-static const u8 sSlotInfo[POKEWOOD_MOVIE_COUNT + 4] = {
+static const u8 sSlotInfo[POKESTAR_MOVIE_COUNT + 4] = {
     0, 11, 11, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4,  4,  4,  5,  5,
     5, 6,  6,  6, 7, 7, 7, 7, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 12,
 };
@@ -169,7 +169,7 @@ static const u8 sSlotInfo[POKEWOOD_MOVIE_COUNT + 4] = {
 static const struct {
     u8 kind;
     u8 param;
-} sMovieUnlocks[POKEWOOD_MOVIE_COUNT] = {
+} sMovieUnlocks[POKESTAR_MOVIE_COUNT] = {
     { POKESTAR_UNLOCK_NONE, 0 },
     { POKESTAR_UNLOCK_HIT_AND_EVENT_FLAG, 0 },
     { POKESTAR_UNLOCK_PREVIOUS_HIT, 1 },
@@ -263,11 +263,11 @@ void EventPokestar_CreateCastParty(PlayerInfo *playerInfo, PokeParty *dest, Heap
 
     trainerId = getIDAsUInt(playerInfo);
     gender = getTrainerGender(playerInfo);
-    party = PokeParty_Create(heapId);
-    pkm = GFL_HeapAllocate(heapId, PokeParty_GetPkmRawSize(), TRUE, "event_pokewood.c", 156);
-    file = GFL_ArcSysReadHeapNew(ARCID_POKEWOOD_CAST, movie, heapId);
+    party = PokemonParty_Create(heapId);
+    pkm = GFL_HeapAllocate(heapId, PokemonParty_GetPkmRawSize(), TRUE, "event_pokewood.c", 156);
+    file = GFL_ArcSystemReadHeapNew(ARCID_POKEWOOD_CAST, movie, heapId);
     count = file->count[side];
-    PokeParty_InitCore(party, count);
+    PokemonParty_InitCore(party, count);
     first = 0;
     if (side == POKESTAR_CAST_SIDE_OPPONENT) {
         first = file->count[POKESTAR_CAST_SIDE_PLAYER];
@@ -275,33 +275,33 @@ void EventPokestar_CreateCastParty(PlayerInfo *playerInfo, PokeParty *dest, Heap
     for (i = 0; i < count; i++) {
         PokestarCastMember *member = &file->members[first + i];
 
-        PokeParty_ClearPkm(pkm);
-        PokeParty_CreatePkm(
+        PokemonParty_ClearPkm(pkm);
+        PokemonParty_CreatePkm(
             pkm, member->species, member->level, trainerId, PKM_IVS_RANDOM,
             makeSpecialPID(trainerId, member->species, member->form, member->sex, member->ability, FALSE));
-        PokeParty_SetupMetData(pkm, 0, playerInfo, 4, heapId);
+        PokemonParty_SetupMetData(pkm, 0, playerInfo, 4, heapId);
         for (j = 0; j < 4; j++) {
-            PokeParty_SetMove(pkm, member->moves[j], j);
+            PokemonParty_SetMove(pkm, member->moves[j], j);
         }
-        PokeParty_SetParam(pkm, PKM_PARAM_NATURE, member->nature);
-        PokeParty_SetParam(pkm, PKM_PARAM_ITEM, member->heldItem);
-        PokeParty_SetParam(pkm, PKM_PARAM_IV_HP, member->stats[0].iv);
-        PokeParty_SetParam(pkm, PKM_PARAM_EV_HP, member->stats[0].ev);
-        PokeParty_SetParam(pkm, PKM_PARAM_IV_ATTACK, member->stats[1].iv);
-        PokeParty_SetParam(pkm, PKM_PARAM_EV_ATTACK, member->stats[1].ev);
-        PokeParty_SetParam(pkm, PKM_PARAM_IV_DEFENSE, member->stats[2].iv);
-        PokeParty_SetParam(pkm, PKM_PARAM_EV_DEFENSE, member->stats[2].ev);
-        PokeParty_SetParam(pkm, PKM_PARAM_IV_SPEED, member->stats[3].iv);
-        PokeParty_SetParam(pkm, PKM_PARAM_EV_SPEED, member->stats[3].ev);
-        PokeParty_SetParam(pkm, PKM_PARAM_IV_SP_ATTACK, member->stats[4].iv);
-        PokeParty_SetParam(pkm, PKM_PARAM_EV_SP_ATTACK, member->stats[4].ev);
-        PokeParty_SetParam(pkm, PKM_PARAM_IV_SP_DEFENSE, member->stats[5].iv);
-        PokeParty_SetParam(pkm, PKM_PARAM_EV_SP_DEFENSE, member->stats[5].ev);
-        PokeParty_RecalcStats(pkm);
-        PokeParty_AddPkm(party, pkm);
+        PokemonParty_SetParam(pkm, PKM_PARAM_NATURE, member->nature);
+        PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, member->heldItem);
+        PokemonParty_SetParam(pkm, PKM_PARAM_IV_HP, member->stats[0].iv);
+        PokemonParty_SetParam(pkm, PKM_PARAM_EV_HP, member->stats[0].ev);
+        PokemonParty_SetParam(pkm, PKM_PARAM_IV_ATTACK, member->stats[1].iv);
+        PokemonParty_SetParam(pkm, PKM_PARAM_EV_ATTACK, member->stats[1].ev);
+        PokemonParty_SetParam(pkm, PKM_PARAM_IV_DEFENSE, member->stats[2].iv);
+        PokemonParty_SetParam(pkm, PKM_PARAM_EV_DEFENSE, member->stats[2].ev);
+        PokemonParty_SetParam(pkm, PKM_PARAM_IV_SPEED, member->stats[3].iv);
+        PokemonParty_SetParam(pkm, PKM_PARAM_EV_SPEED, member->stats[3].ev);
+        PokemonParty_SetParam(pkm, PKM_PARAM_IV_SP_ATTACK, member->stats[4].iv);
+        PokemonParty_SetParam(pkm, PKM_PARAM_EV_SP_ATTACK, member->stats[4].ev);
+        PokemonParty_SetParam(pkm, PKM_PARAM_IV_SP_DEFENSE, member->stats[5].iv);
+        PokemonParty_SetParam(pkm, PKM_PARAM_EV_SP_DEFENSE, member->stats[5].ev);
+        PokemonParty_RecalcStats(pkm);
+        PokemonParty_AddPkm(party, pkm);
     }
     GFL_HeapFree(file);
-    PokeParty_Copy(party, dest);
+    PokemonParty_Copy(party, dest);
     GFL_HeapFree(pkm);
     GFL_HeapFree(party);
 }
@@ -331,10 +331,10 @@ static u32 EventPokestar_GetTitleMessageBase(u32 kind, u32 gender) {
 // Gives a trainer of the battle the class and name that the movie has for its kind
 static void EventPokestar_SetupMovieTrainer(u32 movie, u32 kind, BtlSetupTrainer *trainer, PlayerInfo *playerInfo,
                                             HeapID heapId) {
-    PokestarMovieFile *file = GFL_ArcSysReadHeapNew(ARCID_POKEWOOD_MOVIE, movie, HEAPID_TAIL(heapId));
+    PokestarMovieFile *file = GFL_ArcSystemReadHeapNew(ARCID_POKEWOOD_MOVIE, movie, HEAPID_TAIL(heapId));
     unsigned int gender = getTrainerGender(playerInfo);
     MsgData *msgData;
-    u32 msgBase;
+    u32 messageBase;
 
     trainer->trainerId = 0;
     trainer->aiFlags = 0;
@@ -343,18 +343,18 @@ static void EventPokestar_SetupMovieTrainer(u32 movie, u32 kind, BtlSetupTrainer
     } else if (kind == POKESTAR_KIND_WATCH) {
         trainer->trainerClass = file->trainerClass[gender * 2 + 1];
     }
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_CAST_NAMES, heapId);
-    msgBase = EventPokestar_GetTitleMessageBase(kind, gender);
-    GFL_MsgDataLoadStrbuf(msgData, msgBase + movie, trainer->name);
-    GFL_MsgDataFree(msgData);
-    PMSData_Clear(&trainer->winWords);
-    PMSData_Clear(&trainer->loseWords);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_CAST_NAMES, heapId);
+    messageBase = EventPokestar_GetTitleMessageBase(kind, gender);
+    GFL_MessageDataLoadStringBuffer(msgData, messageBase + movie, trainer->name);
+    GFL_MessageDataFree(msgData);
+    EasyChatData_Clear(&trainer->windowWords);
+    EasyChatData_Clear(&trainer->loseWords);
     GFL_HeapFree(file);
 }
 
 static void EventPokestar_SetupRecordTrainer(u32 movie, BtlSetupTrainer *trainer, PlayerInfo *playerInfo,
                                              HeapID heapId) {
-    PokestarMovieFile *file = GFL_ArcSysReadHeapNew(ARCID_POKEWOOD_MOVIE, movie, HEAPID_TAIL(heapId));
+    PokestarMovieFile *file = GFL_ArcSystemReadHeapNew(ARCID_POKEWOOD_MOVIE, movie, HEAPID_TAIL(heapId));
     u32 gender = getTrainerGender(playerInfo);
 
     trainer->trainerId = 1;
@@ -370,33 +370,33 @@ static void EventPokestar_SetupRecordTrainer(u32 movie, BtlSetupTrainer *trainer
 // Sets up the battle of a movie that the player films
 static BtlSetup *EventPokestar_CreateFilmSetup(GameSystem *gsys, Field *field, HeapID heapId, u8 movie) {
     GameData *gameData = GSYS_GetGameData(gsys);
-    BtlSetup *setup = BtlSetup_Create(heapId);
-    PokewoodSave *save = PokewoodSave_Get(gameData);
-    void *buffer = GFL_HeapAllocate(heapId, PokeParty_GetPkmRawSize(), TRUE, "event_pokewood.c", 329);
+    BtlSetup *setup = BattleSetup_Create(heapId);
+    PokewoodSave *save = PokestarSave_Get(gameData);
+    void *buffer = GFL_HeapAllocate(heapId, PokemonParty_GetPkmRawSize(), TRUE, "event_pokewood.c", 329);
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
-    PokewoodSystem **sys = GameData_GetPokewoodSystemPtr(gameData);
+    PokewoodSystem **sys = GameData_GetPokestarSystemPtr(gameData);
     BtlFieldStatus status;
     u32 grade;
 
-    ResetBtlFieldStatus(&status);
+    ResetBattleFieldStatus(&status);
     status.bgId = 9;
     status.terrain = 14;
-    BtlSetup_SetTrainer1v1Single(setup, gameData, &status, 0, heapId);
-    BtlSetup_AllocRecBuffer(setup, heapId);
+    BattleSetup_SetTrainer1v1Single(setup, gameData, &status, 0, heapId);
+    BattleSetup_AllocRecordBuffer(setup, heapId);
     EventPokestar_SetupMovieTrainer(movie, POKESTAR_KIND_FILM, setup->trainers[1], playerInfo, heapId);
     EventPokestar_CreateCastParty(playerInfo, setup->party[1], heapId, movie, POKESTAR_CAST_SIDE_OPPONENT);
     setup->playerInfo[0] = GetGameDataPlayerInfo(gameData);
     if (PokestarSystem_GetUsePlayerCast(*sys) == 1) {
         PokestarSystem_CopyCast(*sys, gameData, setup->party[0]);
-        setup->studioCast = BTL_STUDIO_CAST_PLAYER;
+        setup->studioCast = BATTLE_STUDIO_CAST_PLAYER;
     } else {
         EventPokestar_CreateCastParty(playerInfo, setup->party[0], heapId, movie, POKESTAR_CAST_SIDE_PLAYER);
-        setup->studioCast = BTL_STUDIO_CAST_RENTAL;
+        setup->studioCast = BATTLE_STUDIO_CAST_RENTAL;
     }
     GFL_HeapFree(buffer);
     setup->studioMode = BTL_STUDIO_MODE_FILM;
     setup->studioMovie = movie;
-    grade = PokewoodSave_GetLevelOfPoints(PokewoodSave_GetLevelPoints(save));
+    grade = PokestarSave_GetLevelOfPoints(PokestarSave_GetLevelPoints(save));
     setup->audienceCount = sGradeAudienceRanges[grade].base + GFL_RandomLC(sGradeAudienceRanges[grade].range);
     setup->studioGrade = grade;
     return setup;
@@ -416,14 +416,14 @@ static BtlSetup *EventPokestar_LoadDownloadedSetup(GameSystem *gsys, Field *fiel
     BtlSetup *setup;
     u32 movie;
 
-    if (Pokewood_LoadDownloadedMovie(GameData_GetSaveControl(gameData), heapId, slot) == 1) {
-        setup = BtlSetup_Create(heapId);
-        BtlSetup_Reset(setup);
-        BtlSetup_InitForRecord(setup, gameData, heapId);
-        BattleRec_LoadToolOverlay();
-        movie = Pokewood_GetLoadedMovieField(POKEWOOD_BLOCK_FIELD_MOVIE, 0);
-        BattleRecTool_LoadSetup(setup, BATTLE_REC_TOOL_SOURCE_POKEWOOD, heapId);
-        BattleRec_UnloadToolOverlay();
+    if (Pokestar_LoadDownloadedMovie(GameData_GetSaveControl(gameData), heapId, slot) == 1) {
+        setup = BattleSetup_Create(heapId);
+        BattleSetup_Reset(setup);
+        BattleSetup_InitForRecord(setup, gameData, heapId);
+        BattleRecord_LoadToolOverlay();
+        movie = Pokestar_GetLoadedMovieField(POKESTAR_BLOCK_FIELD_MOVIE, 0);
+        BattleRecordTool_LoadSetup(setup, BATTLE_RECORD_TOOL_SOURCE_POKESTAR, heapId);
+        BattleRecord_UnloadToolOverlay();
         EventPokestar_FinishWatchSetup(gameData, setup, movie, heapId);
         return setup;
     }
@@ -434,13 +434,13 @@ static BtlSetup *EventPokestar_LoadBlockSetup(GameSystem *gsys, Field *field, He
     GameData *gameData = GSYS_GetGameData(gsys);
     BtlSetup *setup;
 
-    loadPokewoodAndCheck(GameData_GetSaveControl(gameData), heapId, 0);
-    setup = BtlSetup_Create(heapId);
-    BtlSetup_Reset(setup);
-    BtlSetup_InitForRecord(setup, gameData, heapId);
-    BattleRec_LoadToolOverlay();
-    BattleRecTool_LoadSetup(setup, BATTLE_REC_TOOL_SOURCE_POKEWOOD, heapId);
-    BattleRec_UnloadToolOverlay();
+    loadPokestarAndCheck(GameData_GetSaveControl(gameData), heapId, 0);
+    setup = BattleSetup_Create(heapId);
+    BattleSetup_Reset(setup);
+    BattleSetup_InitForRecord(setup, gameData, heapId);
+    BattleRecord_LoadToolOverlay();
+    BattleRecordTool_LoadSetup(setup, BATTLE_RECORD_TOOL_SOURCE_POKESTAR, heapId);
+    BattleRecord_UnloadToolOverlay();
     EventPokestar_FinishWatchSetup(gameData, setup, setup->studioMovie, heapId);
     return setup;
 }
@@ -466,21 +466,21 @@ static void EventPokestar_LoadIntroText(PokestarMovieParam *param, BtlSetup *set
     if (gender != GENDER_MALE) {
         isMale = FALSE;
     }
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE,
-                                 TEXT_BANK_POKEWOOD_BOOK_MOVIE_00_GIRL + movie * 2 + (u8)isMale, heapId);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE,
+                                        TEXT_BANK_POKEWOOD_BOOK_MOVIE_00_GIRL + movie * 2 + (u8)isMale, heapId);
     if (kind == POKESTAR_KIND_FILM) {
-        param->introText = GFL_MsgDataLoadStrbufNew(msgData, 0);
+        param->introText = GFL_MessageDataLoadStringBufferNew(msgData, 0);
     } else if (kind == POKESTAR_KIND_WATCH) {
-        param->introText = GFL_MsgDataLoadStrbufNew(msgData, 1);
+        param->introText = GFL_MessageDataLoadStringBufferNew(msgData, 1);
     }
     setup->trainerNames[1] = param->introText;
-    GFL_MsgDataFree(msgData);
+    GFL_MessageDataFree(msgData);
 }
 
 // Sets up the battle of the movie that the event runs
 static BtlSetup *EventPokestar_CreateSetup(PokestarMovieParam *param, GameSystem *gsys, GameData *gameData,
                                            Field *field, HeapID heapId) {
-    PokewoodSave *save = PokewoodSave_Get(gameData);
+    PokewoodSave *save = PokestarSave_Get(gameData);
     BtlSetup *setup;
     PokestarMovieFile *file;
 
@@ -489,21 +489,21 @@ static BtlSetup *EventPokestar_CreateSetup(PokestarMovieParam *param, GameSystem
     case POKESTAR_KIND_FILM:
         setup = EventPokestar_CreateFilmSetup(gsys, field, heapId, param->movie);
         setup->fieldSituation.bgm = SEQ_BGM_PW_FILMING;
-        setup->fieldSituation.winBgm = SEQ_BGM_WIN1;
+        setup->fieldSituation.windowBgm = SEQ_BGM_WIN1;
         EventPokestar_LoadIntroText(param, setup, param->movie, POKESTAR_KIND_FILM, heapId);
         break;
     case POKESTAR_KIND_WATCH:
         setup = EventPokestar_LoadWatchSetup(gsys, field, heapId, param->slot);
-        file = GFL_ArcSysReadHeapNew(ARCID_POKEWOOD_MOVIE, setup->studioMovie, HEAPID_TAIL(heapId));
+        file = GFL_ArcSystemReadHeapNew(ARCID_POKEWOOD_MOVIE, setup->studioMovie, HEAPID_TAIL(heapId));
         setup->fieldSituation.bgm = file->bgm;
-        setup->fieldSituation.winBgm = file->hitEndingBgm;
+        setup->fieldSituation.windowBgm = file->hitEndingBgm;
         setup->studioFlopEndingBgm = file->flopEndingBgm;
         setup->studioStrangeEndingBgm = file->strangeEndingBgm;
         EventPokestar_LoadIntroText(param, setup, setup->studioMovie, POKESTAR_KIND_WATCH, heapId);
         GFL_HeapFree(file);
         Config_SetBattleScene(setup->config, 0);
         setup->studioSkipDisabled = 1;
-        if (setup->studioMovie < POKEWOOD_MOVIE_COUNT && PokewoodSave_IsSlotWatched(save, param->slot) != 0) {
+        if (setup->studioMovie < POKESTAR_MOVIE_COUNT && PokestarSave_IsSlotWatched(save, param->slot) != 0) {
             setup->studioSkipDisabled = 0;
         }
         break;
@@ -515,42 +515,43 @@ static BtlSetup *EventPokestar_CreateSetup(PokestarMovieParam *param, GameSystem
 static void EventPokestar_FreeSetup(BtlSetup *setup) {
     if (setup->studioMode == BTL_STUDIO_MODE_PLAYBACK) {
         GFL_HeapFree(setup->playerInfo[0]);
-        BtlSetup_FreeForRecord(setup);
+        BattleSetup_FreeForRecord(setup);
     }
-    BtlSetup_Free(setup);
+    BattleSetup_Free(setup);
 }
 
 // Keeps the battle of the film as a recording that can be watched
 static void EventPokestar_StoreRecordedSetup(GameData *gameData, BtlSetup *setup, HeapID heapId) {
-    GameData_GetPokewoodSystemPtr(gameData);
-    BattleRec_LoadToolOverlay();
+    GameData_GetPokestarSystemPtr(gameData);
+    BattleRecord_LoadToolOverlay();
     setup->trainers[0] = TrainerBattleSetup_Create(heapId);
     EventPokestar_SetupRecordTrainer(setup->studioMovie, setup->trainers[0], setup->playerInfo[0], heapId);
-    BattleRecTool_StoreSetup(setup);
-    BattleRec_UnloadToolOverlay();
+    BattleRecordTool_StoreSetup(setup);
+    BattleRecord_UnloadToolOverlay();
 }
 
 static void EventPokestar_InitTitleParam(PokestarTitleParam *title, BtlSetup *setup) {
-    StrBuf *name = GFL_StrBufCreate(16, HEAPID_GAMEEVENT);
-    PartyPkm *pkm = GFL_HeapAllocate(HEAPID_GAMEEVENT, PokeParty_GetPkmRawSize(), FALSE, "event_pokewood.c", 694);
+    StrBuf *name = GFL_StringBufCreate(16, HEAPID_GAMEEVENT);
+    PartyPkm *pkm = GFL_HeapAllocate(HEAPID_GAMEEVENT, PokemonParty_GetPkmRawSize(), FALSE, "event_pokewood.c", 694);
     u32 species;
     MsgData *msgData;
 
-    BattleRec_LoadToolOverlay();
-    Pokewood_GetLoadedMovieField(POKEWOOD_BLOCK_FIELD_PKM_0, pkm);
-    species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPECIES_NAMES, HEAPID_TAIL(HEAPID_GAMEEVENT));
-    GFL_MsgDataLoadStrbuf(msgData, species, name);
-    GFL_MsgDataFree(msgData);
+    BattleRecord_LoadToolOverlay();
+    Pokestar_GetLoadedMovieField(POKESTAR_BLOCK_FIELD_PKM_0, pkm);
+    species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    msgData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPECIES_NAMES, HEAPID_TAIL(HEAPID_GAMEEVENT));
+    GFL_MessageDataLoadStringBuffer(msgData, species, name);
+    GFL_MessageDataFree(msgData);
     title->title = name;
-    BattleRec_UnloadToolOverlay();
+    BattleRecord_UnloadToolOverlay();
     GFL_HeapFree(pkm);
     title->movie = setup->studioMovie;
     title->gender = getTrainerGender(setup->playerInfo[0]);
 }
 
 static void EventPokestar_FreeTitleParam(PokestarTitleParam *title) {
-    GFL_StrBufFree(title->title);
+    GFL_StringBufFree(title->title);
 }
 
 static void EventPokestar_InitBriefingParam(PokestarBriefingParam *briefing, BtlSetup *setup, PlayerInfo *playerInfo,
@@ -583,7 +584,7 @@ static void EventPokestar_ResumeFieldMusic(GameSystem *gsys, GameData *gameData,
     u32 bgm = GetMapBGMIDByPlayerState2(gameData, Field_GetPlayerStateZoneID(field), season);
 
     GameEvent_ChainNext(event, EventBGMChange_Create(gsys, bgm, 30, 60));
-    FieldSnd_ResumeAmbience(fieldSound, 2);
+    FieldSound_ResumeAmbience(fieldSound, 2);
 }
 
 enum {
@@ -610,7 +611,7 @@ static GameEventReturnCode EventPokestar_RunWatch(GameEvent *event, u32 *state, 
     GameData *gameData = GSYS_GetGameData(gsys);
     FieldSound *fieldSound = GameData_GetFieldSoundSystem(gameData);
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
-    PokewoodSave *save = PokewoodSave_Get(gameData);
+    PokewoodSave *save = PokestarSave_Get(gameData);
 
     switch (*state) {
     case STEP_FADE_OUT_BGM:
@@ -646,12 +647,12 @@ static GameEventReturnCode EventPokestar_RunWatch(GameEvent *event, u32 *state, 
         EventPokestar_OnBriefingDone(&param->briefing);
         break;
     case STEP_START_BATTLE:
-        GFL_SndBGMPlay(wk->setup->fieldSituation.bgm, 0xffff);
+        GFL_SoundBGMPlay(wk->setup->fieldSituation.bgm, 0xffff);
         GSYS_QueueProcAsEvent(event, OVERLAY_BATTLE_MAIN, &BATTLE_PROC_FUNCTIONS, wk->setup);
         (*state)++;
         break;
     case STEP_START_RESULT:
-        if (wk->setup->recPlayQuit == 0) {
+        if (wk->setup->recordPlayQuit == 0) {
             EventPokestar_InitResultParam(&param->result, wk->setup, playerInfo, gameData);
             GSYS_QueueProcAsEvent(event, OVERLAY_POKESTAR_BRIEFING, &POKESTAR_BRIEFING_CREDITS_PROC_FUNCTIONS,
                                   &param->result);
@@ -670,16 +671,16 @@ static GameEventReturnCode EventPokestar_RunWatch(GameEvent *event, u32 *state, 
         PokewoodSystem *sys;
         u16 *var;
 
-        GFL_StrBufFree(param->introText);
-        if (wk->setup->studioMovie < POKEWOOD_MOVIE_COUNT) {
-            sys = *GameData_GetPokewoodSystemPtr(gameData);
+        GFL_StringBufFree(param->introText);
+        if (wk->setup->studioMovie < POKESTAR_MOVIE_COUNT) {
+            sys = *GameData_GetPokestarSystemPtr(gameData);
             var = PokestarSystem_GetResultVar(sys);
             if (var != NULL) {
-                *var = (wk->setup->result != BTL_RESULT_FLEE) ? TRUE : FALSE;
+                *var = (wk->setup->result != BATTLE_RESULT_FLEE) ? TRUE : FALSE;
                 if (*var != 0) {
                     PokestarSystem_SetResultFlag(sys, gameData, wk->setup->studioMovie, wk->setup->studioEnding);
                     PokestarSystem_AddGradePoints(gameData, sys, wk->setup->studioEnding, param->slot);
-                    PokewoodSave_SetFlag(save, POKEWOOD_FLAG_LIST_WATCHED, wk->setup->studioMovie);
+                    PokestarSave_SetFlag(save, POKESTAR_FLAG_LIST_WATCHED, wk->setup->studioMovie);
                     Pokestar_CheckMedals(gameData);
                     EventPokestar_UnlockMovies(save, gameData, wk->setup->studioMovie, wk->setup->studioEnding,
                                                wk->setup->studioScore);
@@ -698,19 +699,19 @@ static GameEventReturnCode EventPokestar_RunWatch(GameEvent *event, u32 *state, 
 
 // Looks up which of the downloaded movies of the slots load, and what each is shown as
 static void EventPokestar_LoadSlotInfo(GameData *gameData, HeapID heapId, PokestarMovieParam *param) {
-    PokewoodSave *save = PokewoodSave_Get(gameData);
+    PokewoodSave *save = PokestarSave_Get(gameData);
     SaveControl *saveControl = GameData_GetSaveControl(gameData);
     int slot;
 
-    BattleRec_LoadToolOverlay();
+    BattleRecord_LoadToolOverlay();
     for (slot = 0; slot < 8; slot++) {
-        if (Pokewood_LoadDownloadedMovie(saveControl, heapId, slot) == 1) {
-            param->slotInfo[slot] = sSlotInfo[Pokewood_GetLoadedMovieField(POKEWOOD_BLOCK_FIELD_MOVIE, 0)] + 1;
+        if (Pokestar_LoadDownloadedMovie(saveControl, heapId, slot) == 1) {
+            param->slotInfo[slot] = sSlotInfo[Pokestar_GetLoadedMovieField(POKESTAR_BLOCK_FIELD_MOVIE, 0)] + 1;
         } else {
             param->slotInfo[slot] = 0;
         }
     }
-    BattleRec_UnloadToolOverlay();
+    BattleRecord_UnloadToolOverlay();
 }
 
 // Runs a movie that the player films: the battle, and what it records
@@ -743,7 +744,7 @@ static GameEventReturnCode EventPokestar_RunFilm(GameEvent *event, u32 *state, v
         (*state)++;
         break;
     case STEP_FILM_START_ENCOUNTER:
-        EncEff_StartEvent(Field_GetEncEff(field), event, 29);
+        EncounterEffect_StartEvent(Field_GetEncounterEffect(field), event, 29);
         (*state)++;
         break;
     case STEP_FILM_CLOSE_FIELD:
@@ -751,12 +752,12 @@ static GameEventReturnCode EventPokestar_RunFilm(GameEvent *event, u32 *state, v
         (*state)++;
         break;
     case STEP_FILM_START_BATTLE:
-        FieldSnd_SetPlayerVolumeFade(fieldSound, 127, 1);
+        FieldSound_SetPlayerVolumeFade(fieldSound, 127, 1);
         GSYS_QueueProcAsEvent(event, OVERLAY_BATTLE_MAIN, &BATTLE_PROC_FUNCTIONS, wk->setup);
         (*state)++;
         break;
     case STEP_FILM_STORE_RESULT:
-        if (wk->setup->result != BTL_RESULT_FLEE) {
+        if (wk->setup->result != BATTLE_RESULT_FLEE) {
             EventPokestar_LoadSlotInfo(gameData, param->heapId, param);
             EventPokestar_StoreRecordedSetup(gameData, wk->setup, param->heapId);
         }
@@ -783,12 +784,12 @@ static GameEventReturnCode EventPokestar_RunFilm(GameEvent *event, u32 *state, v
         PokewoodSystem *sys;
         u16 *var;
 
-        GFL_StrBufFree(param->introText);
-        sys = *GameData_GetPokewoodSystemPtr(gameData);
+        GFL_StringBufFree(param->introText);
+        sys = *GameData_GetPokestarSystemPtr(gameData);
         GameData_GetRecords(gameData);
         var = PokestarSystem_GetResultVar(sys);
         if (var != NULL) {
-            *var = (wk->setup->result != BTL_RESULT_FLEE) ? TRUE : FALSE;
+            *var = (wk->setup->result != BATTLE_RESULT_FLEE) ? TRUE : FALSE;
         }
         PokestarSystem_SetRecord(sys, wk->setup, wk->setup->studioMovie);
         PokestarSystem_SetSlotInfo(sys, param->slotInfo);
@@ -825,17 +826,17 @@ enum {
 static GameEventReturnCode EventPokestar_RunMovie(GameEvent *event, u32 *state, void *data) {
     PokestarMovieParam *param = data;
     GameSystem *gsys = param->gsys;
-    PokewoodSystem *sys = *GameData_GetPokewoodSystemPtr(GSYS_GetGameData(gsys));
+    PokewoodSystem *sys = *GameData_GetPokestarSystemPtr(GSYS_GetGameData(gsys));
 
     switch (*state) {
     case STEP_START_RUN:
-        allocatePokewoodBlk(param->heapId);
+        allocatePokestarBlk(param->heapId);
         GameEvent_ChainNext(event, EventPokestar_CreateRunEvent(gsys, param));
         *state = STEP_SAVE_BLOCK;
         break;
     case STEP_SAVE_BLOCK:
-        savePokewoodBlk(PokestarSystem_GetPokestarBlk(sys));
-        freeAndClearPokewoodBlk();
+        savePokestarBlk(PokestarSystem_GetPokestarBlk(sys));
+        freeAndClearPokestarBlk();
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -911,7 +912,7 @@ static GameEventReturnCode EventPokestar_RunPicker(GameEvent *event, u32 *state,
         if (wk->param.result != NULL && *wk->param.result == POKESTAR_BOOK_CANCEL) {
             *wk->param.result = POKESTAR_PICKER_CANCEL;
         } else {
-            PokewoodSystem **sys = GameData_GetPokewoodSystemPtr(GSYS_GetGameData(wk->gsys));
+            PokewoodSystem **sys = GameData_GetPokestarSystemPtr(GSYS_GetGameData(wk->gsys));
 
             PokestarSystem_SetMovie(*sys, *wk->param.result);
         }
@@ -983,7 +984,7 @@ static GameEventReturnCode EventPokestar_RunCastSelect(GameEvent *event, u32 *st
         (*state)++;
         break;
     case STEP_CAST_SELECT:
-        GameEvent_ChainNext(event, EventPokeList_Create(gsys, wk->field, &wk->pokeList, &wk->status));
+        GameEvent_ChainNext(event, EventPokemonList_Create(gsys, wk->field, &wk->pokemonList, &wk->status));
         (*state)++;
         break;
     case STEP_CAST_OPEN_FIELD:
@@ -996,7 +997,7 @@ static GameEventReturnCode EventPokestar_RunCastSelect(GameEvent *event, u32 *st
         (*state)++;
         break;
     case STEP_SET_CAST:
-        PokestarSystem_SetCastFromPokemonList(wk->sys, &wk->pokeList);
+        PokestarSystem_SetCastFromPokemonList(wk->sys, &wk->pokemonList);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -1012,7 +1013,7 @@ GameEvent *EventPokestar_CreateCastSelectEvent(GameSystem *gsys, void *args) {
     wk->gsys = gsys;
     wk->field = field;
     wk->sys = sys;
-    PokestarSystem_SetupPokemonList(sys, gameData, &wk->pokeList);
+    PokestarSystem_SetupPokemonList(sys, gameData, &wk->pokemonList);
     PokestarSystem_SetupPokemonStatus(sys, gameData, &wk->status);
     return event;
 }
@@ -1024,57 +1025,57 @@ static void EventPokestar_OnMovieUnlocked(PokewoodSave *save, u32 movie) {
 void EventPokestar_UnlockMovies(PokewoodSave *save, GameData *gameData, u32 movie, u32 result, s32 score) {
     int i;
 
-    for (i = 0; i < POKEWOOD_MOVIE_COUNT; i++) {
+    for (i = 0; i < POKESTAR_MOVIE_COUNT; i++) {
         u32 count = 0;
         int j;
 
-        if (PokewoodSave_CheckFlag(save, POKEWOOD_FLAG_LIST_UNLOCKED, i)) {
+        if (PokestarSave_CheckFlag(save, POKESTAR_FLAG_LIST_UNLOCKED, i)) {
             continue;
         }
         switch (sMovieUnlocks[i].kind) {
         case POKESTAR_UNLOCK_PREVIOUS_HIT:
             if (movie == sMovieUnlocks[i].param && result == STUDIO_ENDING_HIT) {
-                PokewoodSave_SetFlag(save, POKEWOOD_FLAG_LIST_UNLOCKED, i);
+                PokestarSave_SetFlag(save, POKESTAR_FLAG_LIST_UNLOCKED, i);
                 EventPokestar_OnMovieUnlocked(save, i);
             }
             break;
         case POKESTAR_UNLOCK_MIN_GRADE:
-            if (PokewoodSave_GetLevelOfPoints(PokewoodSave_GetLevelPoints(save)) >= sMovieUnlocks[i].param) {
-                PokewoodSave_SetFlag(save, POKEWOOD_FLAG_LIST_UNLOCKED, i);
+            if (PokestarSave_GetLevelOfPoints(PokestarSave_GetLevelPoints(save)) >= sMovieUnlocks[i].param) {
+                PokestarSave_SetFlag(save, POKESTAR_FLAG_LIST_UNLOCKED, i);
                 EventPokestar_OnMovieUnlocked(save, i);
             }
             break;
         case POKESTAR_UNLOCK_HIGH_SCORE:
             if (score >= 5000) {
-                PokewoodSave_SetFlag(save, POKEWOOD_FLAG_LIST_UNLOCKED, i);
+                PokestarSave_SetFlag(save, POKESTAR_FLAG_LIST_UNLOCKED, i);
                 EventPokestar_OnMovieUnlocked(save, i);
             }
             break;
         case POKESTAR_UNLOCK_EVENT_FLAG:
             if (EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_0x0960)) {
-                PokewoodSave_SetFlag(save, POKEWOOD_FLAG_LIST_UNLOCKED, i);
+                PokestarSave_SetFlag(save, POKESTAR_FLAG_LIST_UNLOCKED, i);
                 EventPokestar_OnMovieUnlocked(save, i);
             }
             break;
         case POKESTAR_UNLOCK_HIT_AND_EVENT_FLAG:
-            if (PokewoodSave_CheckFlag(save, POKEWOOD_FLAG_LIST_HIT_ENDING, sMovieUnlocks[i].param) &&
+            if (PokestarSave_CheckFlag(save, POKESTAR_FLAG_LIST_HIT_ENDING, sMovieUnlocks[i].param) &&
                 EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_0x0960)) {
-                PokewoodSave_SetFlag(save, POKEWOOD_FLAG_LIST_UNLOCKED, i);
+                PokestarSave_SetFlag(save, POKESTAR_FLAG_LIST_UNLOCKED, i);
                 EventPokestar_OnMovieUnlocked(save, i);
             }
             break;
         case POKESTAR_UNLOCK_ALL_PREVIOUS_HITS:
-            for (j = 0; j < POKEWOOD_MOVIE_COUNT - 1; j++) {
-                count += PokewoodSave_CheckFlag(save, POKEWOOD_FLAG_LIST_HIT_ENDING, j);
+            for (j = 0; j < POKESTAR_MOVIE_COUNT - 1; j++) {
+                count += PokestarSave_CheckFlag(save, POKESTAR_FLAG_LIST_HIT_ENDING, j);
             }
-            if (count == POKEWOOD_MOVIE_COUNT - 1) {
-                PokewoodSave_SetFlag(save, POKEWOOD_FLAG_LIST_UNLOCKED, i);
+            if (count == POKESTAR_MOVIE_COUNT - 1) {
+                PokestarSave_SetFlag(save, POKESTAR_FLAG_LIST_UNLOCKED, i);
                 EventPokestar_OnMovieUnlocked(save, i);
             }
             break;
         case POKESTAR_UNLOCK_FIRST_MOVIE_WATCHED:
-            if (PokewoodSave_CheckFlag(save, POKEWOOD_FLAG_LIST_WATCHED, 0)) {
-                PokewoodSave_SetFlag(save, POKEWOOD_FLAG_LIST_UNLOCKED, i);
+            if (PokestarSave_CheckFlag(save, POKESTAR_FLAG_LIST_WATCHED, 0)) {
+                PokestarSave_SetFlag(save, POKESTAR_FLAG_LIST_UNLOCKED, i);
                 EventPokestar_OnMovieUnlocked(save, i);
             }
             break;
@@ -1131,31 +1132,31 @@ static void EventPokestar_SetupRecordedOpponent(BtlSetup *setup, HeapID heapId) 
 // Shows the cast that has Pokéstar-only species under their names
 static void EventPokestar_ShowCastNames(BtlSetup *setup, HeapID heapId) {
     MsgData *msgData =
-        GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_CAST_NAMES, HEAPID_TAIL(heapId));
-    PokestarCastFile *file = GFL_ArcSysReadHeapNew(ARCID_POKEWOOD_CAST, setup->studioMovie, HEAPID_TAIL(heapId));
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_CAST_NAMES, HEAPID_TAIL(heapId));
+    PokestarCastFile *file = GFL_ArcSystemReadHeapNew(ARCID_POKEWOOD_CAST, setup->studioMovie, HEAPID_TAIL(heapId));
     PokeParty *party = setup->party[1];
     int i;
 
-    for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
+    for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-        if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL) != 0) {
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL) != 0) {
             PokestarCastMember *member = &file->members[file->count[POKESTAR_CAST_SIDE_PLAYER] + i];
 
-            if (member->species == PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL)) {
-                PokeParty_SetParam(pkm, PKM_PARAM_SPECIES, member->shownSpecies);
-                PokeParty_RecalcStats(pkm);
+            if (member->species == PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL)) {
+                PokemonParty_SetParam(pkm, PKM_PARAM_SPECIES, member->shownSpecies);
+                PokemonParty_RecalcStats(pkm);
                 if (member->shownSpecies >= POKESTAR_CAST_SPECIES_FIRST &&
                     member->shownSpecies <= POKESTAR_CAST_SPECIES_LAST) {
-                    StrBuf *name =
-                        GFL_MsgDataLoadStrbufNew(msgData, member->shownSpecies - POKESTAR_CAST_MESSAGE_OFFSET);
+                    StrBuf *name = GFL_MessageDataLoadStringBufferNew(msgData, member->shownSpecies -
+                                                                                   POKESTAR_CAST_MESSAGE_OFFSET);
 
-                    PokeParty_SetParam(pkm, PKM_PARAM_NICKNAME, (u32)name);
-                    GFL_StrBufFree(name);
+                    PokemonParty_SetParam(pkm, PKM_PARAM_NICKNAME, (u32)name);
+                    GFL_StringBufFree(name);
                 }
             }
         }
     }
     GFL_HeapFree(file);
-    GFL_MsgDataFree(msgData);
+    GFL_MessageDataFree(msgData);
 }

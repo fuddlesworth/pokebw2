@@ -76,7 +76,7 @@ void FieldEffectDust_Start(FieldActor *actor, FieldEffects *effects) {
     VecFx32 pos;
     SmokeTaskParams params;
 
-    CopyActorWPos(actor, &pos);
+    CopyActorWPosition(actor, &pos);
     pos.y += FX32_ONE;
     pos.z += FX32_CONST(6);
     params.smoke = FieldEffects_GetHandleData(effects, FIELD_EFFECT_DUST);
@@ -90,7 +90,7 @@ void FieldEffectDust_StartFacing(FieldActor *actor, FieldEffects *effects) {
     SmokeTaskParams params;
     u16 angle = FieldActorSystem_GetCameraAngle(GetActorMModelSystem(actor));
 
-    CopyActorWPos(actor, &pos);
+    CopyActorWPosition(actor, &pos);
     pos.y += FX32_ONE;
     pos.z += FX_Mul(FX_CosIdx(angle), FX32_CONST(6));
     pos.x += FX_Mul(FX_SinIdx(angle), FX32_CONST(6));

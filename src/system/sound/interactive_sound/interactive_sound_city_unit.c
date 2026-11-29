@@ -58,7 +58,7 @@ static int InteractiveSoundCityUnit_Lerp(int x0, int y0, int x1, int y1, int x);
 ISSCityUnit *InteractiveSoundCityUnit_Create(HeapID heapId, u32 index) {
     ISSCityUnit *unit = GFL_HeapAllocate(heapId, sizeof(ISSCityUnit), FALSE, "iss_city_unit.c", 108);
     InteractiveSoundCityUnitData *data =
-        GFL_ArcSysReadHeapNewRange(ARCID_ISS_CITY, index, heapId, 0, sizeof(InteractiveSoundCityUnitData));
+        GFL_ArcSystemReadHeapNewRange(ARCID_ISS_CITY, index, heapId, 0, sizeof(InteractiveSoundCityUnitData));
 
     InteractiveSoundCityUnit_LoadArcData(data, unit);
     GFL_HeapFree(data);

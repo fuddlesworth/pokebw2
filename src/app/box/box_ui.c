@@ -22,37 +22,37 @@ typedef struct {
 } Box2CursorMoveTable;
 
 static void MoveCursorTo(Box2SysWork *syswk, u32 pos);
-static void CursorOn(void *work, int pos, int prevPos);
-static void CursorOff(void *work, int pos, int prevPos);
-static void CursorMoveAnim(void *work, int pos, int prevPos);
-static void Cursor9_Touch(void *work, int pos, int prevPos);
-static void CursorNone(void *work, int pos, int prevPos);
-static void Cursor0_Touch(void *work, int pos, int prevPos);
-static void Cursor2_Touch(void *work, int pos, int prevPos);
-static void Cursor3_Move(void *work, int pos, int prevPos);
-static void Cursor3_Touch(void *work, int pos, int prevPos);
-static void Cursor4_Move(void *work, int pos, int prevPos);
-static void Cursor4_Touch(void *work, int pos, int prevPos);
-static void Cursor5_Move(void *work, int pos, int prevPos);
-static void Cursor5_Touch(void *work, int pos, int prevPos);
-static void Cursor6_Move(void *work, int pos, int prevPos);
-static void Cursor6_Touch(void *work, int pos, int prevPos);
-static void Cursor7_Move(void *work, int pos, int prevPos);
-static void Cursor7_Touch(void *work, int pos, int prevPos);
-static void Cursor8_Move(void *work, int pos, int prevPos);
-static void Cursor8_Touch(void *work, int pos, int prevPos);
-static void Cursor10_Move(void *work, int pos, int prevPos);
-static void Cursor10_Touch(void *work, int pos, int prevPos);
-static void Cursor11_Move(void *work, int pos, int prevPos);
-static void Cursor11_Touch(void *work, int pos, int prevPos);
-static void Cursor12_Move(void *work, int pos, int prevPos);
-static void Cursor12_Touch(void *work, int pos, int prevPos);
-static void Cursor13_Move(void *work, int pos, int prevPos);
-static void Cursor13_Touch(void *work, int pos, int prevPos);
-static void Cursor14_Move(void *work, int pos, int prevPos);
-static void Cursor14_Touch(void *work, int pos, int prevPos);
-static void Cursor15_Move(void *work, int pos, int prevPos);
-static void Cursor15_Touch(void *work, int pos, int prevPos);
+static void CursorOn(void *work, int pos, int previousPosition);
+static void CursorOff(void *work, int pos, int previousPosition);
+static void CursorMoveAnim(void *work, int pos, int previousPosition);
+static void Cursor9_Touch(void *work, int pos, int previousPosition);
+static void CursorNone(void *work, int pos, int previousPosition);
+static void Cursor0_Touch(void *work, int pos, int previousPosition);
+static void Cursor2_Touch(void *work, int pos, int previousPosition);
+static void Cursor3_Move(void *work, int pos, int previousPosition);
+static void Cursor3_Touch(void *work, int pos, int previousPosition);
+static void Cursor4_Move(void *work, int pos, int previousPosition);
+static void Cursor4_Touch(void *work, int pos, int previousPosition);
+static void Cursor5_Move(void *work, int pos, int previousPosition);
+static void Cursor5_Touch(void *work, int pos, int previousPosition);
+static void Cursor6_Move(void *work, int pos, int previousPosition);
+static void Cursor6_Touch(void *work, int pos, int previousPosition);
+static void Cursor7_Move(void *work, int pos, int previousPosition);
+static void Cursor7_Touch(void *work, int pos, int previousPosition);
+static void Cursor8_Move(void *work, int pos, int previousPosition);
+static void Cursor8_Touch(void *work, int pos, int previousPosition);
+static void Cursor10_Move(void *work, int pos, int previousPosition);
+static void Cursor10_Touch(void *work, int pos, int previousPosition);
+static void Cursor11_Move(void *work, int pos, int previousPosition);
+static void Cursor11_Touch(void *work, int pos, int previousPosition);
+static void Cursor12_Move(void *work, int pos, int previousPosition);
+static void Cursor12_Touch(void *work, int pos, int previousPosition);
+static void Cursor13_Move(void *work, int pos, int previousPosition);
+static void Cursor13_Touch(void *work, int pos, int previousPosition);
+static void Cursor14_Move(void *work, int pos, int previousPosition);
+static void Cursor14_Touch(void *work, int pos, int previousPosition);
+static void Cursor15_Move(void *work, int pos, int previousPosition);
+static void Cursor15_Touch(void *work, int pos, int previousPosition);
 static void StartCursorMoveWork(Box2AppWork *app, u8 fromX, u8 fromY, u8 toX, u8 toY);
 static u32 FindTriggeredRect(const CursorMoveData *data, u32 count);
 static u32 FindHeldRect(const CursorMoveData *data, u32 count);
@@ -765,7 +765,7 @@ void Box2Ui_DeleteCursor(Box2SysWork *syswk) {
 void Box2Ui_PlaceCursorActor(Box2SysWork *syswk, u32 pos) {
     const CursorMoveData *data = CursorMove_GetData(syswk->app->cursorMove, pos);
 
-    Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_CURSOR, data->x, data->y, CLACT_SURFACE_MAIN);
+    Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_CURSOR, data->x, data->y, CELL_ACTOR_SURFACE_MAIN);
 }
 
 static void MoveCursorTo(Box2SysWork *syswk, u32 pos) {
@@ -773,43 +773,43 @@ static void MoveCursorTo(Box2SysWork *syswk, u32 pos) {
     Box2Obj_MoveHeldIcons(syswk);
 }
 
-static void CursorOn(void *work, int pos, int prevPos) {
+static void CursorOn(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
     MoveCursorTo(syswk, pos);
     Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, TRUE);
 }
 
-static void CursorOff(void *work, int pos, int prevPos) {
+static void CursorOff(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
     Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
 }
 
-static void CursorMoveAnim(void *work, int pos, int prevPos) {
+static void CursorMoveAnim(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
-    Box2Ui_StartCursorMove(syswk->app, pos, prevPos);
+    Box2Ui_StartCursorMove(syswk->app, pos, previousPosition);
     Box2Main_VFunctionRequest(syswk->app, Box2Main_VFunctionCursorMove);
 }
 
-static void Cursor9_Touch(void *work, int pos, int prevPos) {
+static void Cursor9_Touch(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
-    CursorMove_SetPos(syswk->app->cursorMove, pos);
+    CursorMove_SetPosition(syswk->app->cursorMove, pos);
     MoveCursorTo(syswk, pos);
 }
 
-static void CursorNone(void *work, int pos, int prevPos) {
+static void CursorNone(void *work, int pos, int previousPosition) {
 }
 
 u32 Box2Ui_UpdateCursor0(Box2SysWork *syswk) {
-    u8 prev = CursorMove_GetPos(syswk->app->cursorMove);
+    u8 prev = CursorMove_GetPosition(syswk->app->cursorMove);
     u32 res = CursorMove_Update(syswk->app->cursorMove);
 
     if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
         if (res >= BOX2_DEPOSIT_PARTY_INPUT_DEPOSIT && res <= BOX2_DEPOSIT_PARTY_INPUT_CANCEL) {
-            CursorMove_SetPos(syswk->app->cursorMove, prev);
+            CursorMove_SetPosition(syswk->app->cursorMove, prev);
             MoveCursorTo(syswk, prev);
             return CURSORMOVE_NONE;
         }
@@ -822,18 +822,18 @@ u32 Box2Ui_UpdateCursor0(Box2SysWork *syswk) {
             return BOX2_DEPOSIT_PARTY_INPUT_CLOSE;
         }
         if (res == BOX2_DEPOSIT_PARTY_INPUT_BACK) {
-            CursorMove_SetPos(syswk->app->cursorMove, prev);
+            CursorMove_SetPosition(syswk->app->cursorMove, prev);
             return BOX2_DEPOSIT_PARTY_INPUT_BACK;
         }
     } else if (res == BOX2_DEPOSIT_PARTY_INPUT_CLOSE || res == BOX2_DEPOSIT_PARTY_INPUT_BACK) {
-        CursorMove_SetPos(syswk->app->cursorMove, prev);
+        CursorMove_SetPosition(syswk->app->cursorMove, prev);
         MoveCursorTo(syswk, prev);
         return CURSORMOVE_NONE;
     }
     return res;
 }
 
-static void Cursor0_Touch(void *work, int pos, int prevPos) {
+static void Cursor0_Touch(void *work, int pos, int previousPosition) {
     if (pos != BOX2_DEPOSIT_PARTY_INPUT_CLOSE && pos != BOX2_DEPOSIT_PARTY_INPUT_BACK) {
         MoveCursorTo(work, pos);
     }
@@ -858,12 +858,12 @@ void Box2Ui_StartMoveToCursor1(Box2SysWork *syswk, u32 pos) {
 }
 
 u32 Box2Ui_UpdateCursor2(Box2SysWork *syswk) {
-    u8 prev = CursorMove_GetPos(syswk->app->cursorMove);
+    u8 prev = CursorMove_GetPosition(syswk->app->cursorMove);
     u32 res = CursorMove_Update(syswk->app->cursorMove);
 
     if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
         if (res >= BOX2_WITHDRAW_INPUT_WITHDRAW && res <= BOX2_WITHDRAW_INPUT_CANCEL) {
-            CursorMove_SetPos(syswk->app->cursorMove, prev);
+            CursorMove_SetPosition(syswk->app->cursorMove, prev);
             MoveCursorTo(syswk, prev);
             return CURSORMOVE_NONE;
         }
@@ -876,11 +876,11 @@ u32 Box2Ui_UpdateCursor2(Box2SysWork *syswk) {
             return BOX2_WITHDRAW_INPUT_CLOSE;
         }
         if (res == BOX2_WITHDRAW_INPUT_BACK) {
-            CursorMove_SetPos(syswk->app->cursorMove, prev);
+            CursorMove_SetPosition(syswk->app->cursorMove, prev);
             return BOX2_WITHDRAW_INPUT_BACK;
         }
     } else if (res == BOX2_WITHDRAW_INPUT_CLOSE || res == BOX2_WITHDRAW_INPUT_BACK) {
-        CursorMove_SetPos(syswk->app->cursorMove, prev);
+        CursorMove_SetPosition(syswk->app->cursorMove, prev);
         MoveCursorTo(syswk, prev);
         return CURSORMOVE_NONE;
     }
@@ -897,19 +897,19 @@ u32 Box2Ui_UpdateCursor2(Box2SysWork *syswk) {
     return res;
 }
 
-static void Cursor2_Touch(void *work, int pos, int prevPos) {
+static void Cursor2_Touch(void *work, int pos, int previousPosition) {
     if (pos != BOX2_WITHDRAW_INPUT_CLOSE && pos != BOX2_WITHDRAW_INPUT_BACK) {
         MoveCursorTo(work, pos);
     }
 }
 
 u32 Box2Ui_UpdateCursor3(Box2SysWork *syswk) {
-    u8 prev = CursorMove_GetPos(syswk->app->cursorMove);
+    u8 prev = CursorMove_GetPosition(syswk->app->cursorMove);
     u32 res = CursorMove_Update(syswk->app->cursorMove);
 
     if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
         if (res >= BOX2_ARRANGE_TRAY_INPUT_MOVE && res <= BOX2_ARRANGE_TRAY_INPUT_CANCEL) {
-            CursorMove_SetPos(syswk->app->cursorMove, prev);
+            CursorMove_SetPosition(syswk->app->cursorMove, prev);
             MoveCursorTo(syswk, prev);
             return CURSORMOVE_NONE;
         }
@@ -922,12 +922,12 @@ u32 Box2Ui_UpdateCursor3(Box2SysWork *syswk) {
             return BOX2_ARRANGE_TRAY_INPUT_CLOSE;
         }
         if (res == BOX2_ARRANGE_TRAY_INPUT_BACK) {
-            CursorMove_SetPos(syswk->app->cursorMove, prev);
+            CursorMove_SetPosition(syswk->app->cursorMove, prev);
             return BOX2_ARRANGE_TRAY_INPUT_BACK;
         }
     } else if (res == BOX2_ARRANGE_TRAY_INPUT_PARTY || res == BOX2_ARRANGE_TRAY_INPUT_CLOSE ||
                res == BOX2_ARRANGE_TRAY_INPUT_BACK || res == BOX2_ARRANGE_TRAY_INPUT_SEARCH) {
-        CursorMove_SetPos(syswk->app->cursorMove, prev);
+        CursorMove_SetPosition(syswk->app->cursorMove, prev);
         MoveCursorTo(syswk, prev);
         return CURSORMOVE_NONE;
     }
@@ -944,25 +944,25 @@ u32 Box2Ui_UpdateCursor3(Box2SysWork *syswk) {
     return res;
 }
 
-static void Cursor3_Move(void *work, int pos, int prevPos) {
+static void Cursor3_Move(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
-    Box2Ui_StartCursorMove(syswk->app, pos, prevPos);
+    Box2Ui_StartCursorMove(syswk->app, pos, previousPosition);
     Box2Main_VFunctionRequest(syswk->app, Box2Main_VFunctionCursorMove);
     syswk->app->oldCurPosition = pos;
 }
 
-static void Cursor3_Touch(void *work, int pos, int prevPos) {
+static void Cursor3_Touch(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
     if (pos == BOX2_ARRANGE_TRAY_INPUT_CLOSE || pos == BOX2_ARRANGE_TRAY_INPUT_BACK ||
         pos == BOX2_ARRANGE_TRAY_INPUT_MENU_MODE || pos == BOX2_ARRANGE_TRAY_INPUT_SINGLE_MODE ||
         pos == BOX2_ARRANGE_TRAY_INPUT_RANGE_MODE || pos == BOX2_ARRANGE_TRAY_INPUT_SEARCH) {
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->app->oldCurPosition);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE && pos >= BOX2_ARRANGE_TRAY_INPUT_MOVE &&
                pos <= BOX2_ARRANGE_TRAY_INPUT_CANCEL) {
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->app->oldCurPosition);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else {
         MoveCursorTo(syswk, pos);
@@ -998,26 +998,26 @@ void Box2Ui_SetButtonStates(Box2SysWork *syswk, u32 pos) {
     Box2Obj_SetButtons(syswk, backButtonState, BOX2_BUTTON_HIDDEN, summaryButtonState, searchButtonState);
 }
 
-static void Cursor4_Move(void *work, int pos, int prevPos) {
+static void Cursor4_Move(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
     Box2Ui_SetButtonStates(syswk, pos);
-    Box2Ui_StartCursorMove(syswk->app, pos, prevPos);
+    Box2Ui_StartCursorMove(syswk->app, pos, previousPosition);
     Box2Main_VFunctionRequest(syswk->app, Box2Main_VFunctionCursorMove);
     syswk->app->oldCurPosition = pos;
 }
 
-static void Cursor4_Touch(void *work, int pos, int prevPos) {
+static void Cursor4_Touch(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
     if (pos == BOX2_MOVE_BOXLIST_INPUT_SCROLL_LEFT || pos == BOX2_MOVE_BOXLIST_INPUT_SCROLL_RIGHT) {
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_MOVE_BOXLIST_INPUT_TITLE);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_MOVE_BOXLIST_INPUT_TITLE);
         pos = BOX2_MOVE_BOXLIST_INPUT_TITLE;
     } else if (pos == BOX2_MOVE_BOXLIST_INPUT_LIST_SCROLL_UP || pos == BOX2_MOVE_BOXLIST_INPUT_LIST_SCROLL_DOWN ||
                pos == BOX2_MOVE_BOXLIST_INPUT_SUMMARY || pos == BOX2_MOVE_BOXLIST_INPUT_BACK ||
                pos == BOX2_MOVE_BOXLIST_INPUT_MENU_MODE || pos == BOX2_MOVE_BOXLIST_INPUT_SINGLE_MODE ||
                pos == BOX2_MOVE_BOXLIST_INPUT_RANGE_MODE || pos == BOX2_MOVE_BOXLIST_INPUT_SEARCH) {
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->app->oldCurPosition);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else {
         MoveCursorTo(syswk, pos);
@@ -1053,12 +1053,12 @@ u32 Box2Ui_UpdateCursor4(Box2SysWork *syswk) {
 }
 
 u32 Box2Ui_UpdateCursor5(Box2SysWork *syswk) {
-    u8 prev = CursorMove_GetPos(syswk->app->cursorMove);
+    u8 prev = CursorMove_GetPosition(syswk->app->cursorMove);
     u32 res = CursorMove_Update(syswk->app->cursorMove);
 
     if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
         if (res >= BOX2_ARRANGE_PARTY_INPUT_MOVE && res <= BOX2_ARRANGE_PARTY_INPUT_CANCEL) {
-            CursorMove_SetPos(syswk->app->cursorMove, prev);
+            CursorMove_SetPosition(syswk->app->cursorMove, prev);
             MoveCursorTo(syswk, prev);
             return CURSORMOVE_NONE;
         }
@@ -1071,37 +1071,37 @@ u32 Box2Ui_UpdateCursor5(Box2SysWork *syswk) {
             return BOX2_ARRANGE_PARTY_INPUT_CLOSE;
         }
         if (res == BOX2_ARRANGE_PARTY_INPUT_BACK) {
-            CursorMove_SetPos(syswk->app->cursorMove, prev);
+            CursorMove_SetPosition(syswk->app->cursorMove, prev);
             return BOX2_ARRANGE_PARTY_INPUT_BACK;
         }
     } else if (res == BOX2_ARRANGE_PARTY_INPUT_BOXES || res == BOX2_ARRANGE_PARTY_INPUT_CLOSE ||
                res == BOX2_ARRANGE_PARTY_INPUT_BACK || res == BOX2_ARRANGE_PARTY_INPUT_SEARCH) {
-        CursorMove_SetPos(syswk->app->cursorMove, prev);
+        CursorMove_SetPosition(syswk->app->cursorMove, prev);
         MoveCursorTo(syswk, prev);
         return CURSORMOVE_NONE;
     }
     return res;
 }
 
-static void Cursor5_Move(void *work, int pos, int prevPos) {
+static void Cursor5_Move(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
-    Box2Ui_StartCursorMove(syswk->app, pos, prevPos);
+    Box2Ui_StartCursorMove(syswk->app, pos, previousPosition);
     Box2Main_VFunctionRequest(syswk->app, Box2Main_VFunctionCursorMove);
     syswk->app->oldCurPosition = pos;
 }
 
-static void Cursor5_Touch(void *work, int pos, int prevPos) {
+static void Cursor5_Touch(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
     if (pos == BOX2_ARRANGE_PARTY_INPUT_CLOSE || pos == BOX2_ARRANGE_PARTY_INPUT_BACK ||
         pos == BOX2_ARRANGE_PARTY_INPUT_MENU_MODE || pos == BOX2_ARRANGE_PARTY_INPUT_SINGLE_MODE ||
         pos == BOX2_ARRANGE_PARTY_INPUT_RANGE_MODE || pos == BOX2_ARRANGE_PARTY_INPUT_SEARCH) {
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->app->oldCurPosition);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE && pos >= BOX2_ARRANGE_PARTY_INPUT_MOVE &&
                pos <= BOX2_ARRANGE_PARTY_INPUT_CANCEL) {
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->app->oldCurPosition);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else {
         MoveCursorTo(syswk, pos);
@@ -1131,25 +1131,25 @@ u32 Box2Ui_UpdateCursor6(Box2SysWork *syswk) {
     return res;
 }
 
-static void Cursor6_Move(void *work, int pos, int prevPos) {
+static void Cursor6_Move(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
     Box2Ui_SetButtonStates(syswk, pos);
-    Box2Ui_StartCursorMove(syswk->app, pos, prevPos);
+    Box2Ui_StartCursorMove(syswk->app, pos, previousPosition);
     Box2Main_VFunctionRequest(syswk->app, Box2Main_VFunctionCursorMove);
     syswk->app->oldCurPosition = pos;
 }
 
-static void Cursor6_Touch(void *work, int pos, int prevPos) {
+static void Cursor6_Touch(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
     if (pos == BOX2_MOVE_PARTY_INPUT_SCROLL_LEFT || pos == BOX2_MOVE_PARTY_INPUT_SCROLL_RIGHT) {
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_TITLE);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_TITLE);
         pos = BOX2_MOVE_PARTY_INPUT_TITLE;
     } else if (pos == BOX2_MOVE_PARTY_INPUT_SUMMARY || pos == BOX2_MOVE_PARTY_INPUT_BACK ||
                pos == BOX2_MOVE_PARTY_INPUT_MENU_MODE || pos == BOX2_MOVE_PARTY_INPUT_SINGLE_MODE ||
                pos == BOX2_MOVE_PARTY_INPUT_RANGE_MODE || pos == BOX2_MOVE_PARTY_INPUT_SEARCH) {
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->app->oldCurPosition);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else {
         MoveCursorTo(syswk, pos);
@@ -1160,12 +1160,12 @@ static void Cursor6_Touch(void *work, int pos, int prevPos) {
 }
 
 u32 Box2Ui_UpdateCursor7(Box2SysWork *syswk) {
-    u8 prev = CursorMove_GetPos(syswk->app->cursorMove);
+    u8 prev = CursorMove_GetPosition(syswk->app->cursorMove);
     u32 res = CursorMove_Update(syswk->app->cursorMove);
 
     if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
         if (res == BOX2_ITEM_TRAY_INPUT_MOVE || res == BOX2_ITEM_TRAY_INPUT_BAG || res == BOX2_ITEM_TRAY_INPUT_CANCEL) {
-            CursorMove_SetPos(syswk->app->cursorMove, prev);
+            CursorMove_SetPosition(syswk->app->cursorMove, prev);
             MoveCursorTo(syswk, prev);
             return CURSORMOVE_NONE;
         }
@@ -1178,12 +1178,12 @@ u32 Box2Ui_UpdateCursor7(Box2SysWork *syswk) {
             return BOX2_ITEM_TRAY_INPUT_CLOSE;
         }
         if (res == BOX2_ITEM_TRAY_INPUT_BACK) {
-            CursorMove_SetPos(syswk->app->cursorMove, prev);
+            CursorMove_SetPosition(syswk->app->cursorMove, prev);
             return BOX2_ITEM_TRAY_INPUT_BACK;
         }
     } else if (res == BOX2_ITEM_TRAY_INPUT_PARTY || res == BOX2_ITEM_TRAY_INPUT_CLOSE ||
                res == BOX2_ITEM_TRAY_INPUT_BACK) {
-        CursorMove_SetPos(syswk->app->cursorMove, prev);
+        CursorMove_SetPosition(syswk->app->cursorMove, prev);
         MoveCursorTo(syswk, prev);
         return CURSORMOVE_NONE;
     }
@@ -1200,20 +1200,20 @@ u32 Box2Ui_UpdateCursor7(Box2SysWork *syswk) {
     return res;
 }
 
-static void Cursor7_Move(void *work, int pos, int prevPos) {
+static void Cursor7_Move(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
-    Box2Ui_StartCursorMove(syswk->app, pos, prevPos);
+    Box2Ui_StartCursorMove(syswk->app, pos, previousPosition);
     Box2Main_VFunctionRequest(syswk->app, Box2Main_VFunctionCursorMove);
     syswk->app->oldCurPosition = pos;
 }
 
-static void Cursor7_Touch(void *work, int pos, int prevPos) {
+static void Cursor7_Touch(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
     if (pos == BOX2_ITEM_TRAY_INPUT_CLOSE || pos == BOX2_ITEM_TRAY_INPUT_BACK ||
         pos == BOX2_ITEM_TRAY_INPUT_MENU_MODE || pos == BOX2_ITEM_TRAY_INPUT_SINGLE_MODE) {
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->app->oldCurPosition);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else {
         MoveCursorTo(syswk, pos);
@@ -1222,13 +1222,13 @@ static void Cursor7_Touch(void *work, int pos, int prevPos) {
 }
 
 u32 Box2Ui_UpdateCursor8(Box2SysWork *syswk) {
-    u8 prev = CursorMove_GetPos(syswk->app->cursorMove);
+    u8 prev = CursorMove_GetPosition(syswk->app->cursorMove);
     u32 res = CursorMove_Update(syswk->app->cursorMove);
 
     if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
         if (res == BOX2_ITEM_PARTY_INPUT_MOVE || res == BOX2_ITEM_PARTY_INPUT_BAG ||
             res == BOX2_ITEM_PARTY_INPUT_CANCEL) {
-            CursorMove_SetPos(syswk->app->cursorMove, prev);
+            CursorMove_SetPosition(syswk->app->cursorMove, prev);
             MoveCursorTo(syswk, prev);
             return CURSORMOVE_NONE;
         }
@@ -1241,32 +1241,32 @@ u32 Box2Ui_UpdateCursor8(Box2SysWork *syswk) {
             return BOX2_ITEM_PARTY_INPUT_CLOSE;
         }
         if (res == BOX2_ITEM_PARTY_INPUT_BACK) {
-            CursorMove_SetPos(syswk->app->cursorMove, prev);
+            CursorMove_SetPosition(syswk->app->cursorMove, prev);
             return BOX2_ITEM_PARTY_INPUT_BACK;
         }
     } else if (res == BOX2_ITEM_PARTY_INPUT_BOXES || res == BOX2_ITEM_PARTY_INPUT_CLOSE ||
                res == BOX2_ITEM_PARTY_INPUT_BACK) {
-        CursorMove_SetPos(syswk->app->cursorMove, prev);
+        CursorMove_SetPosition(syswk->app->cursorMove, prev);
         MoveCursorTo(syswk, prev);
         return CURSORMOVE_NONE;
     }
     return res;
 }
 
-static void Cursor8_Move(void *work, int pos, int prevPos) {
+static void Cursor8_Move(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
-    Box2Ui_StartCursorMove(syswk->app, pos, prevPos);
+    Box2Ui_StartCursorMove(syswk->app, pos, previousPosition);
     Box2Main_VFunctionRequest(syswk->app, Box2Main_VFunctionCursorMove);
     syswk->app->oldCurPosition = pos;
 }
 
-static void Cursor8_Touch(void *work, int pos, int prevPos) {
+static void Cursor8_Touch(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
     if (pos == BOX2_ITEM_PARTY_INPUT_CLOSE || pos == BOX2_ITEM_PARTY_INPUT_BACK ||
         pos == BOX2_ITEM_PARTY_INPUT_MENU_MODE || pos == BOX2_ITEM_PARTY_INPUT_SINGLE_MODE) {
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->app->oldCurPosition);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else {
         MoveCursorTo(syswk, pos);
@@ -1274,35 +1274,35 @@ static void Cursor8_Touch(void *work, int pos, int prevPos) {
     syswk->app->oldCurPosition = pos;
 }
 
-static void Cursor10_Move(void *work, int pos, int prevPos) {
+static void Cursor10_Move(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
-    Box2Ui_StartCursorMove(syswk->app, pos, prevPos);
+    Box2Ui_StartCursorMove(syswk->app, pos, previousPosition);
     Box2Main_VFunctionRequest(syswk->app, Box2Main_VFunctionCursorMove);
 }
 
-static void Cursor10_Touch(void *work, int pos, int prevPos) {
+static void Cursor10_Touch(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
-    CursorMove_SetPos(syswk->app->cursorMove, pos);
+    CursorMove_SetPosition(syswk->app->cursorMove, pos);
     MoveCursorTo(syswk, pos);
 }
 
-static void Cursor11_Move(void *work, int pos, int prevPos) {
+static void Cursor11_Move(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
-    Box2Ui_StartCursorMove(syswk->app, pos, prevPos);
+    Box2Ui_StartCursorMove(syswk->app, pos, previousPosition);
     Box2Main_VFunctionRequest(syswk->app, Box2Main_VFunctionCursorMove);
 }
 
-static void Cursor11_Touch(void *work, int pos, int prevPos) {
+static void Cursor11_Touch(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
-    CursorMove_SetPos(syswk->app->cursorMove, pos);
+    CursorMove_SetPosition(syswk->app->cursorMove, pos);
     MoveCursorTo(syswk, pos);
 }
 
-static void Cursor12_Move(void *work, int pos, int prevPos) {
+static void Cursor12_Move(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
     if (pos >= BOX2_BOX_JUMP_INPUT_BOX_ROW_FIRST && pos <= BOX2_BOX_JUMP_INPUT_BOX_ROW_LAST) {
@@ -1310,17 +1310,17 @@ static void Cursor12_Move(void *work, int pos, int prevPos) {
     } else {
         Box2Obj_ShowBoxNameFrame(syswk, 0, FALSE);
     }
-    Box2Ui_StartCursorMove(syswk->app, pos, prevPos);
+    Box2Ui_StartCursorMove(syswk->app, pos, previousPosition);
     Box2Main_VFunctionRequest(syswk->app, Box2Main_VFunctionCursorMove);
     syswk->app->oldCurPosition = pos;
 }
 
-static void Cursor12_Touch(void *work, int pos, int prevPos) {
+static void Cursor12_Touch(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
     if (pos == BOX2_BOX_JUMP_INPUT_SCROLL_UP || pos == BOX2_BOX_JUMP_INPUT_SCROLL_DOWN ||
         pos == BOX2_BOX_JUMP_INPUT_BACK) {
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->app->oldCurPosition);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else {
         MoveCursorTo(syswk, pos);
@@ -1329,12 +1329,12 @@ static void Cursor12_Touch(void *work, int pos, int prevPos) {
 }
 
 u32 Box2Ui_UpdateCursor13(Box2SysWork *syswk) {
-    u8 prev = CursorMove_GetPos(syswk->app->cursorMove);
+    u8 prev = CursorMove_GetPosition(syswk->app->cursorMove);
     u32 res = CursorMove_Update(syswk->app->cursorMove);
 
     if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
         if (res >= BOX2_BATTLE_BOX_TRAY_INPUT_MOVE && res <= BOX2_BATTLE_BOX_TRAY_INPUT_CANCEL) {
-            CursorMove_SetPos(syswk->app->cursorMove, prev);
+            CursorMove_SetPosition(syswk->app->cursorMove, prev);
             MoveCursorTo(syswk, prev);
             return CURSORMOVE_NONE;
         }
@@ -1347,13 +1347,13 @@ u32 Box2Ui_UpdateCursor13(Box2SysWork *syswk) {
             return BOX2_BATTLE_BOX_TRAY_INPUT_CLOSE;
         }
         if (res == BOX2_BATTLE_BOX_TRAY_INPUT_BACK) {
-            CursorMove_SetPos(syswk->app->cursorMove, prev);
+            CursorMove_SetPosition(syswk->app->cursorMove, prev);
             return BOX2_BATTLE_BOX_TRAY_INPUT_BACK;
         }
     } else if (res == BOX2_BATTLE_BOX_TRAY_INPUT_TITLE || res == BOX2_BATTLE_BOX_TRAY_INPUT_PARTY ||
                res == BOX2_BATTLE_BOX_TRAY_INPUT_CLOSE || res == BOX2_BATTLE_BOX_TRAY_INPUT_BACK ||
                res == BOX2_BATTLE_BOX_TRAY_INPUT_SEARCH) {
-        CursorMove_SetPos(syswk->app->cursorMove, prev);
+        CursorMove_SetPosition(syswk->app->cursorMove, prev);
         MoveCursorTo(syswk, prev);
         return CURSORMOVE_NONE;
     }
@@ -1370,25 +1370,25 @@ u32 Box2Ui_UpdateCursor13(Box2SysWork *syswk) {
     return res;
 }
 
-static void Cursor13_Move(void *work, int pos, int prevPos) {
+static void Cursor13_Move(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
-    Box2Ui_StartCursorMove(syswk->app, pos, prevPos);
+    Box2Ui_StartCursorMove(syswk->app, pos, previousPosition);
     Box2Main_VFunctionRequest(syswk->app, Box2Main_VFunctionCursorMove);
     syswk->app->oldCurPosition = pos;
 }
 
-static void Cursor13_Touch(void *work, int pos, int prevPos) {
+static void Cursor13_Touch(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
     if (pos == BOX2_BATTLE_BOX_TRAY_INPUT_CLOSE || pos == BOX2_BATTLE_BOX_TRAY_INPUT_BACK ||
         pos == BOX2_BATTLE_BOX_TRAY_INPUT_MENU_MODE || pos == BOX2_BATTLE_BOX_TRAY_INPUT_SINGLE_MODE ||
         pos == BOX2_BATTLE_BOX_TRAY_INPUT_RANGE_MODE || pos == BOX2_BATTLE_BOX_TRAY_INPUT_SEARCH) {
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->app->oldCurPosition);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE && pos >= BOX2_BATTLE_BOX_TRAY_INPUT_MOVE &&
                pos <= BOX2_BATTLE_BOX_TRAY_INPUT_CANCEL) {
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->app->oldCurPosition);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else {
         MoveCursorTo(syswk, pos);
@@ -1397,12 +1397,12 @@ static void Cursor13_Touch(void *work, int pos, int prevPos) {
 }
 
 u32 Box2Ui_UpdateCursor14(Box2SysWork *syswk) {
-    u8 prev = CursorMove_GetPos(syswk->app->cursorMove);
+    u8 prev = CursorMove_GetPosition(syswk->app->cursorMove);
     u32 res = CursorMove_Update(syswk->app->cursorMove);
 
     if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
         if (res >= BOX2_BATTLE_BOX_PARTY_INPUT_MOVE && res <= BOX2_BATTLE_BOX_PARTY_INPUT_CANCEL) {
-            CursorMove_SetPos(syswk->app->cursorMove, prev);
+            CursorMove_SetPosition(syswk->app->cursorMove, prev);
             MoveCursorTo(syswk, prev);
             return CURSORMOVE_NONE;
         }
@@ -1415,37 +1415,37 @@ u32 Box2Ui_UpdateCursor14(Box2SysWork *syswk) {
             return BOX2_BATTLE_BOX_PARTY_INPUT_CLOSE;
         }
         if (res == BOX2_BATTLE_BOX_PARTY_INPUT_BACK) {
-            CursorMove_SetPos(syswk->app->cursorMove, prev);
+            CursorMove_SetPosition(syswk->app->cursorMove, prev);
             return BOX2_BATTLE_BOX_PARTY_INPUT_BACK;
         }
     } else if (res == BOX2_BATTLE_BOX_PARTY_INPUT_BOXES || res == BOX2_BATTLE_BOX_PARTY_INPUT_CLOSE ||
                res == BOX2_BATTLE_BOX_PARTY_INPUT_BACK || res == BOX2_BATTLE_BOX_PARTY_INPUT_SEARCH) {
-        CursorMove_SetPos(syswk->app->cursorMove, prev);
+        CursorMove_SetPosition(syswk->app->cursorMove, prev);
         MoveCursorTo(syswk, prev);
         return CURSORMOVE_NONE;
     }
     return res;
 }
 
-static void Cursor14_Move(void *work, int pos, int prevPos) {
+static void Cursor14_Move(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
-    Box2Ui_StartCursorMove(syswk->app, pos, prevPos);
+    Box2Ui_StartCursorMove(syswk->app, pos, previousPosition);
     Box2Main_VFunctionRequest(syswk->app, Box2Main_VFunctionCursorMove);
     syswk->app->oldCurPosition = pos;
 }
 
-static void Cursor14_Touch(void *work, int pos, int prevPos) {
+static void Cursor14_Touch(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
     if (pos == BOX2_BATTLE_BOX_PARTY_INPUT_CLOSE || pos == BOX2_BATTLE_BOX_PARTY_INPUT_BACK ||
         pos == BOX2_BATTLE_BOX_PARTY_INPUT_MENU_MODE || pos == BOX2_BATTLE_BOX_PARTY_INPUT_SINGLE_MODE ||
         pos == BOX2_BATTLE_BOX_PARTY_INPUT_RANGE_MODE || pos == BOX2_BATTLE_BOX_PARTY_INPUT_SEARCH) {
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->app->oldCurPosition);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE &&
                pos >= BOX2_BATTLE_BOX_PARTY_INPUT_MOVE && pos <= BOX2_BATTLE_BOX_PARTY_INPUT_CANCEL) {
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->app->oldCurPosition);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else {
         MoveCursorTo(syswk, pos);
@@ -1454,21 +1454,21 @@ static void Cursor14_Touch(void *work, int pos, int prevPos) {
 }
 
 u32 Box2Ui_UpdateCursor15(Box2SysWork *syswk) {
-    u8 prev = CursorMove_GetPos(syswk->app->cursorMove);
+    u8 prev = CursorMove_GetPosition(syswk->app->cursorMove);
     u32 res = CursorMove_Update(syswk->app->cursorMove);
 
     if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
         if (res >= BOX2_DREAM_WORLD_INPUT_TUCK_IN && res <= BOX2_DREAM_WORLD_INPUT_CANCEL) {
-            CursorMove_SetPos(syswk->app->cursorMove, prev);
+            CursorMove_SetPosition(syswk->app->cursorMove, prev);
             MoveCursorTo(syswk, prev);
             return CURSORMOVE_NONE;
         }
         if (res == BOX2_DREAM_WORLD_INPUT_BACK) {
-            CursorMove_SetPos(syswk->app->cursorMove, prev);
+            CursorMove_SetPosition(syswk->app->cursorMove, prev);
             return BOX2_DREAM_WORLD_INPUT_BACK;
         }
     } else if (res == BOX2_DREAM_WORLD_INPUT_TITLE || res == BOX2_DREAM_WORLD_INPUT_BACK) {
-        CursorMove_SetPos(syswk->app->cursorMove, prev);
+        CursorMove_SetPosition(syswk->app->cursorMove, prev);
         MoveCursorTo(syswk, prev);
         return CURSORMOVE_NONE;
     }
@@ -1485,14 +1485,14 @@ u32 Box2Ui_UpdateCursor15(Box2SysWork *syswk) {
     return res;
 }
 
-static void Cursor15_Move(void *work, int pos, int prevPos) {
+static void Cursor15_Move(void *work, int pos, int previousPosition) {
     Box2SysWork *syswk = work;
 
-    Box2Ui_StartCursorMove(syswk->app, pos, prevPos);
+    Box2Ui_StartCursorMove(syswk->app, pos, previousPosition);
     Box2Main_VFunctionRequest(syswk->app, Box2Main_VFunctionCursorMove);
 }
 
-static void Cursor15_Touch(void *work, int pos, int prevPos) {
+static void Cursor15_Touch(void *work, int pos, int previousPosition) {
     if (pos != BOX2_DREAM_WORLD_INPUT_BACK) {
         MoveCursorTo(work, pos);
     }

@@ -118,8 +118,8 @@ struct GameData {
     u8 counter;
     PassPowerLevel levels[GAME_DATA_LEVELS_MAX];
     CityState cityStates[GAME_DATA_CITY_MAX];
-    EncountState *encountState;
-    ShortcutMenuPos shortcutMenuPosition;
+    EncountState *encounterState;
+    ShortcutMenuPosition shortcutMenuPosition;
     GimmickState gimmickState;
     PleasureBoat *pleasureBoat;
     CommPlayerSupport *commPlayerSupport;
@@ -144,7 +144,7 @@ struct GameData {
     u8 joinAvenueSeason;
     u8 funfestMission;
     JoinAvenuePersonList *joinAvenuePersonList;
-    ResortWork *resortWork;
+    ResortWork *joinAvenueWork;
 }; // size: 0x318
 
 static void PlayerState_Init(PlayerState *playerState);
@@ -200,7 +200,7 @@ GameData *GameData_Create(HeapID heapId) {
     gameData->eventWork = getConstDataBlock(gameData->saveControl);
     gameData->mapMatrix = InitMapMatrix(heapId);
     gameData->mmSystem =
-        FldActSys_Create(heapId, 64, SaveControl_GetBlockPtr(gameData->saveControl, SAVE_BLOCK_STRENGTH_ROCKS));
+        FieldActorSystem_Create(heapId, 64, SaveControl_GetBlockPtr(gameData->saveControl, SAVE_BLOCK_STRENGTH_ROCKS));
     gameData->fieldSound = FieldSound_Create(gameData, heapId);
     gameData->fieldStatus = FieldStatus_Create(heapId);
 
@@ -222,9 +222,9 @@ GameData *GameData_Create(HeapID heapId) {
     gameData->playTime = setupPlaytimeCounters(heapId);
     gameData->stepTotal = 0;
     SaveControl_GetStatus(gameData->saveControl);
-    gameData->encountState = EncountState_Create(heapId);
+    gameData->encounterState = EncounterState_Create(heapId);
     ShortcutMenuPosition_Init(&gameData->shortcutMenuPosition);
-    gameData->followWork = InitFieldFollowWk(heapId);
+    gameData->followWork = InitFieldFollowWork(heapId);
 
     GameData_LoadBackup(gameData);
 
@@ -238,7 +238,7 @@ GameData *GameData_Create(HeapID heapId) {
     gameData->worldTournamentSystem = NULL;
     gameData->pokestarSystem = NULL;
     gameData->scriptPluginNumber = 0;
-    gameData->resortWork = JoinAvenueWork_Create(heapId, gameData->saveControl);
+    gameData->joinAvenueWork = JoinAvenueWork_Create(heapId, gameData->saveControl);
     gameData->medalBoxCursorMedal = 0xff;
     gameData->lensFlareEntryIdx = 67;
 
@@ -247,18 +247,18 @@ GameData *GameData_Create(HeapID heapId) {
 }
 
 void GameData_Free(GameData *gameData) {
-    JoinAvenueWork_Free(gameData->resortWork);
-    FreeFieldFollowWk(gameData->followWork);
+    JoinAvenueWork_Free(gameData->joinAvenueWork);
+    FreeFieldFollowWork(gameData->followWork);
     GFL_HeapFree(gameData->playTime);
     Calendar_Free(gameData->calendar);
     BeaconStatus_Free(gameData->beaconStatus);
     CommPlayerSupport_Free(gameData->commPlayerSupport);
-    EncountState_Free(gameData->encountState);
+    EncounterState_Free(gameData->encounterState);
     BGMInfo_Free(gameData->bgmInfo);
     GFL_HeapFree(gameData->wifiList);
     BoxSaveAccessor_Free(gameData->boxes);
     GFL_HeapFree(gameData->bagCursor);
-    FldActSys_Free(gameData->mmSystem);
+    FieldActorSystem_Free(gameData->mmSystem);
     FreeMapMatrix(gameData->mapMatrix);
     EventData_Free(gameData->eventData);
     FieldStatus_Free(gameData->fieldStatus);
@@ -395,7 +395,7 @@ BGMInfo *GameData_GetBGMInfo(GameData *gameData) {
     return gameData->bgmInfo;
 }
 
-MMSys *GameData_GetMMSys(GameData *gameData) {
+MMSys *GameData_GetMMSystem(GameData *gameData) {
     return gameData->mmSystem;
 }
 
@@ -496,15 +496,15 @@ FieldSound *GameData_GetFieldSoundSystem(GameData *gameData) {
     return gameData->fieldSound;
 }
 
-EncountState *GameData_GetEncountState(GameData *gameData) {
-    return gameData->encountState;
+EncountState *GameData_GetEncounterState(GameData *gameData) {
+    return gameData->encounterState;
 }
 
-u32 GameData_GetLastBtlResult(GameData *gameData) {
+u32 GameData_GetLastBattleResult(GameData *gameData) {
     return gameData->lastBattleResult;
 }
 
-void GameData_SetLastBtlResult(GameData *gameData, u32 result) {
+void GameData_SetLastBattleResult(GameData *gameData, u32 result) {
     gameData->lastBattleResult = result;
 }
 
@@ -533,24 +533,24 @@ static void PlayerState_Init(PlayerState *playerState) {
     playerState->railPos.componentIsLine = 0;
     playerState->railPos.railDirection = 0;
     playerState->railPos.componentId = 0;
-    playerState->railPos.posFront = 0;
-    playerState->railPos.posSide = 0;
+    playerState->railPos.positionFront = 0;
+    playerState->railPos.positionSide = 0;
     playerState->objCode = 0xffff;
 }
 
-void PlayerState_SetWPos(PlayerState *playerState, VecFx32 *pos) {
+void PlayerState_SetWPosition(PlayerState *playerState, VecFx32 *pos) {
     playerState->position = *pos;
 }
 
-VecFx32 *PlayerState_GetWPos(PlayerState *playerState) {
+VecFx32 *PlayerState_GetWPosition(PlayerState *playerState) {
     return &playerState->position;
 }
 
-void PlayerState_SetRailPos(PlayerState *playerState, const RailPosition *pos) {
+void PlayerState_SetRailPosition(PlayerState *playerState, const RailPosition *pos) {
     playerState->railPos = *pos;
 }
 
-RailPosition *PlayerState_GetRailPos(PlayerState *playerState) {
+RailPosition *PlayerState_GetRailPosition(PlayerState *playerState) {
     return &playerState->railPos;
 }
 
@@ -578,11 +578,11 @@ u16 PlayerState_GetRotation(PlayerState *playerState) {
     return playerState->rotation;
 }
 
-void PlayerState_SetRotationByDir(PlayerState *playerState, u16 dir) {
+void PlayerState_SetRotationByDirection(PlayerState *playerState, u16 dir) {
     playerState->rotation = DIRECTION_TO_3D_ANGLE[dir];
 }
 
-u16 PlayerState_CalcDirection(PlayerState *playerState) {
+u16 PlayerState_CalculationDirection(PlayerState *playerState) {
     u16 dir = DIR_UP;
     u16 angle = playerState->rotation;
 
@@ -668,7 +668,7 @@ BOOL GameData_IsShortcutRegistered(GameData *gameData, u32 item) {
     return ShortcutSave_IsRegistered(SaveControl_GetShortcutSave(GameData_GetSaveControl_(gameData)), item);
 }
 
-ShortcutMenuPos *GameData_GetShortcutMenuPos(GameData *gameData) {
+ShortcutMenuPosition *GameData_GetShortcutMenuPosition(GameData *gameData) {
     return &gameData->shortcutMenuPosition;
 }
 
@@ -688,7 +688,7 @@ static void GameData_LoadBackup(GameData *gameData) {
     TrainerDataSave_LoadPlayerInfo(gameData->saveControl, playerState);
     SaveControl_LoadPlayerState(gameData->saveControl, playerState);
 
-    mmSystem = GameData_GetMMSys(gameData);
+    mmSystem = GameData_GetMMSystem(gameData);
     ActorSave_Load(mmSystem, SaveControl_GetBlockPtr(gameData->saveControl, SAVE_BLOCK_FIELD_ACTORS));
 
     HighLinkSave_GetLevels(gameData->saveControl, GameData_GetMyPassPowerLevels(gameData));
@@ -722,7 +722,7 @@ static void GameData_SaveBackup(GameData *gameData) {
     TrainerDataSave_StorePlayerInfo(gameData->saveControl, playerState);
     SaveControl_SavePlayerState(gameData->saveControl, playerState);
 
-    mmSystem = GameData_GetMMSys(gameData);
+    mmSystem = GameData_GetMMSystem(gameData);
     ActorSave_Save(mmSystem, SaveControl_GetBlockPtr(gameData->saveControl, SAVE_BLOCK_FIELD_ACTORS));
 
     HighLinkSave_SetLevels(gameData->saveControl, GameData_GetMyPassPowerLevels(gameData));
@@ -757,7 +757,7 @@ void GameData_StartSave(GameData *gameData) {
 int GameData_UpdateSave(GameData *gameData) {
     int result;
 
-    if (GFL_SndIsLoadThreadRunning() == TRUE) {
+    if (GFL_SoundIsLoadThreadRunning() == TRUE) {
         return 0;
     }
 
@@ -799,7 +799,7 @@ void GameData_StartSaveBlock(GameData *gameData, u32 block) {
 u32 GameData_UpdateSaveBlock(GameData *gameData, u32 block) {
     u32 result;
 
-    if (GFL_SndIsLoadThreadRunning() == TRUE) {
+    if (GFL_SoundIsLoadThreadRunning() == TRUE) {
         return 0;
     }
 
@@ -829,28 +829,28 @@ PleasureBoat **GameData_GetPleasureBoatPtr(GameData *gameData) {
     return &gameData->pleasureBoat;
 }
 
-BSubwayScrWork *GameData_GetBSubwayScrWork(GameData *gameData) {
+BSubwayScrWork *GameData_GetBSubwayScriptWork(GameData *gameData) {
     return gameData->battleSubwayScriptWork;
 }
 
-void GameData_SetBSubwayScrWork(GameData *gameData, BSubwayScrWork *bsw) {
+void GameData_SetBSubwayScriptWork(GameData *gameData, BSubwayScrWork *bsw) {
     gameData->battleSubwayScriptWork = bsw;
 }
 
 BSubwayScoreData *GameData_GetBSubwayScoreData(GameData *gameData) {
-    return SaveControl_GetBlockPtr(gameData->saveControl, SAVE_BLOCK_BSUBWAY_SCORE);
+    return SaveControl_GetBlockPtr(gameData->saveControl, SAVE_BLOCK_BATTLE_SUBWAY_SCORE);
 }
 
 BSubwayWifiData *GameData_GetBSubwayWifiData(GameData *gameData) {
-    return SaveControl_GetBlockPtr(gameData->saveControl, SAVE_BLOCK_BSUBWAY_3A);
+    return SaveControl_GetBlockPtr(gameData->saveControl, SAVE_BLOCK_BATTLE_SUBWAY_3A);
 }
 
 TrainerCardSave *getTrainerCardDataBlkAddress(GameData *gameData) {
     return getTrainerGameInfoAddress(gameData->saveControl);
 }
 
-PalPadFriendList *GameData_GetPalPadFriendList(GameData *gameData) {
-    return getPalPadFriendListAddress(gameData->saveControl);
+PalPadFriendList *GameData_GetPalettePadFriendList(GameData *gameData) {
+    return getPalettePadFriendListAddress(gameData->saveControl);
 }
 
 CommPlayerSupport *GameData_GetCommPlayerSupport(GameData *gameData) {
@@ -869,7 +869,7 @@ MusicalSave *getMusicalInfoBlkAddress(GameData *gameData) {
     return SaveControl_GetBlockPtr(gameData->saveControl, SAVE_BLOCK_MUSICAL);
 }
 
-TrialHouseWork **GetTrialHouseWkPPtr(GameData *gameData) {
+TrialHouseWork **GetTrialHouseWorkPPtr(GameData *gameData) {
     return &gameData->trialHouseWork;
 }
 
@@ -893,15 +893,15 @@ DreamWorldSave *GameData_GetDreamWorldSave(GameData *gameData) {
     return getDreamWorldStuffAddress(gameData->saveControl);
 }
 
-WbtSystem **GameData_GetWbtSystemPtr(GameData *gameData) {
+WbtSystem **GameData_GetWorldTournamentSystemPtr(GameData *gameData) {
     return &gameData->worldTournamentSystem;
 }
 
-WbtSave *GameData_GetWbtSave(GameData *gameData) {
-    return TrialHouseSave_GetWbtSave(gameData->saveControl);
+WbtSave *GameData_GetWorldTournamentSave(GameData *gameData) {
+    return TrialHouseSave_GetWorldTournamentSave(gameData->saveControl);
 }
 
-PokewoodSystem **GameData_GetPokewoodSystemPtr(GameData *gameData) {
+PokewoodSystem **GameData_GetPokestarSystemPtr(GameData *gameData) {
     return &gameData->pokestarSystem;
 }
 
@@ -937,12 +937,12 @@ EventWork *getConstDataBlock(SaveControl *save) {
     return SaveControl_GetBlockPtr(save, SAVE_BLOCK_EVENT_WORK);
 }
 
-u32 GetScrPluginNo(GameData *gameData) {
+u32 GetScriptPluginNumber(GameData *gameData) {
     return gameData->scriptPluginNumber;
 }
 
-void SetScrPluginNo(GameData *gameData, u32 pluginNo) {
-    gameData->scriptPluginNumber = pluginNo;
+void SetScriptPluginNumber(GameData *gameData, u32 pluginNumber) {
+    gameData->scriptPluginNumber = pluginNumber;
 }
 
 // Draws the three picks, again while two of them are the same
@@ -1028,8 +1028,8 @@ JoinAvenuePersonList **GameData_GetJoinAvenuePersonListPtr(GameData *gameData) {
     return &gameData->joinAvenuePersonList;
 }
 
-ResortWork *GameData_GetResortWork(GameData *gameData) {
-    return gameData->resortWork;
+ResortWork *GameData_GetJoinAvenueWork(GameData *gameData) {
+    return gameData->joinAvenueWork;
 }
 
 u8 GameData_GetCounter(GameData *gameData) {

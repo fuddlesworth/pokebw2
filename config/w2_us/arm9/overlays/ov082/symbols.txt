@@ -1,7 +1,7 @@
-UnionSubdisp_Create kind:function(thumb,size=0x128) addr:0x021ea8a0
-UnionSubdisp_Free kind:function(thumb,size=0x6c) addr:0x021ea9c8
-UnionSubdisp_Update kind:function(thumb,size=0x80) addr:0x021eaa34
-UnionSubdisp_UpdateAltFrame kind:function(thumb,size=0x11c) addr:0x021eaab4
+UnionSubDisplay_Create kind:function(thumb,size=0x128) addr:0x021ea8a0
+UnionSubDisplay_Free kind:function(thumb,size=0x6c) addr:0x021ea9c8
+UnionSubDisplay_Update kind:function(thumb,size=0x80) addr:0x021eaa34
+UnionSubDisplay_UpdateAltFrame kind:function(thumb,size=0x11c) addr:0x021eaab4
 UnionSubDisplay_InitUnit kind:function(thumb,size=0x3c) addr:0x021eabd0
 UnionSubDisplay_FreeUnit kind:function(thumb,size=0x24) addr:0x021eac0c
 UnionSubDisplay_InitBG kind:function(thumb,size=0xf8) addr:0x021eac30

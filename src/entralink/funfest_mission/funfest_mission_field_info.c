@@ -101,7 +101,7 @@ struct FieldFMissionInfo {
     CellActorRenderer *renderer;
     CellActor *actors[FUNFEST_MISSION_ACTOR_COUNT];
     // Where each actor rests
-    ClActorPos positions[FUNFEST_MISSION_ACTOR_COUNT];
+    CellActorPosition positions[FUNFEST_MISSION_ACTOR_COUNT];
     TCBExManager *tasks;
 };
 
@@ -142,34 +142,34 @@ static void FieldFMissionInfo_ScoreHighlightTask(TCBEx *task, void *data);
 static void FieldFMissionInfo_UpdateTimeHighlight(FieldFMissionInfo *info);
 static void FieldFMissionInfo_TimeHighlightTask(TCBEx *task, void *data);
 
-FieldFMissionInfo *FieldFMissionInfo_Create(GameSystem *gsys, HeapID heapId) {
+FieldFMissionInfo *FieldFunfestMissionInfo_Create(GameSystem *gsys, HeapID heapId) {
     FieldFMissionInfo *info = GFL_HeapAllocate(heapId, sizeof(FieldFMissionInfo), TRUE, "field_fmission_info.c", 192);
 
-    info->arc = GFL_ArcSysCreateFileHandle(ARCID_FIELD_FMISSION_INFO, heapId);
+    info->arc = GFL_ArcSystemCreateFileHandle(ARCID_FIELD_FMISSION_INFO, heapId);
     info->heapId = heapId;
     info->field = GSYS_GetField(gsys);
     info->festival = GSYS_GetLinkFestival(gsys);
-    info->config = GetFestMissionCfg(info->festival);
+    info->config = GetFunfestMissionCfg(info->festival);
     info->seconds = 0xffff;
     FieldFMissionInfo_LoadResources(info, info->arc);
     FieldFMissionInfo_CreateActors(info);
-    info->tasks = GFL_TCBExMgrCreate(info->heapId, info->heapId, 16, 128);
+    info->tasks = GFL_TCBExManagerCreate(info->heapId, info->heapId, 16, 128);
     GFL_ArcToolFree(info->arc);
     info->arc = NULL;
     FieldFMissionInfo_Hide(info);
     return info;
 }
 
-void FieldFMissionInfo_Free(FieldFMissionInfo *info) {
-    GFL_TCBExMgrFreeTasks(info->tasks);
-    GFL_TCBExMgrFree(info->tasks);
+void FieldFunfestMissionInfo_Free(FieldFMissionInfo *info) {
+    GFL_TCBExManagerFreeTasks(info->tasks);
+    GFL_TCBExManagerFree(info->tasks);
     FieldFMissionInfo_DeleteActors(info);
     FieldFMissionInfo_FreeResources(info);
     GFL_HeapFree(info);
 }
 
-void FieldFMissionInfo_Update(FieldFMissionInfo *info) {
-    if (isFesMissionAvailable(info->config)) {
+void FieldFunfestMissionInfo_Update(FieldFMissionInfo *info) {
+    if (isFunfestMissionAvailable(info->config)) {
         BOOL running = Field_IsEventRunning(info->field);
 
         // The ROM reads shown again for the second test
@@ -183,12 +183,12 @@ void FieldFMissionInfo_Update(FieldFMissionInfo *info) {
         } else if (!info->shown && !running) {
             FieldFMissionInfo_Show(info);
         }
-        GFL_TCBExMgrUpdate(info->tasks);
+        GFL_TCBExManagerUpdate(info->tasks);
     }
 }
 
-void FieldFMissionInfo_UpdateDisplay(FieldFMissionInfo *info) {
-    if (isFesMissionAvailable(info->config) && info->shown) {
+void FieldFunfestMissionInfo_UpdateDisplay(FieldFMissionInfo *info) {
+    if (isFunfestMissionAvailable(info->config) && info->shown) {
         FieldFMissionInfo_UpdateTime(info, FALSE);
         info->groupVisible = FieldFMissionInfo_IsGroupVisible(info);
         FieldFMissionInfo_UpdateGroupCount(info);
@@ -197,32 +197,34 @@ void FieldFMissionInfo_UpdateDisplay(FieldFMissionInfo *info) {
 }
 
 static void FieldFMissionInfo_LoadResources(FieldFMissionInfo *info, ArcTool *arc) {
-    info->unit = ClActUnit_Create(FUNFEST_MISSION_ACTOR_COUNT, 0, info->heapId);
+    info->unit = CellActorUnit_Create(FUNFEST_MISSION_ACTOR_COUNT, 0, info->heapId);
     {
-        ClActSurfaceSetup surface = { 0, 0, 256, 192, 0, 2 };
+        CellActorSurfaceSetup surface = { 0, 0, 256, 192, 0, 2 };
 
-        info->renderer = ClActRenderer_Create(&surface, 1, info->heapId);
+        info->renderer = CellActorRenderer_Create(&surface, 1, info->heapId);
     }
-    ClActUnit_SetRenderer(info->unit, info->renderer);
-    ClActUnit_SetVisibleAnimOnly(info->unit, TRUE);
-    ClActUnit_SetSharedParams(info->unit, TRUE);
-    info->palette = ClActSys_LoadPlttRange(arc, FUNFEST_MISSION_FILE_PALETTE, CLACT_VRAM_MAIN, 160, 0, 1, info->heapId);
-    info->chars = ClActSys_LoadChars(arc, FUNFEST_MISSION_FILE_CHARS, TRUE, CLACT_VRAM_MAIN, info->heapId);
-    info->cellAnims = ClActSys_LoadCellAnims(arc, FUNFEST_MISSION_FILE_CELLS, FUNFEST_MISSION_FILE_ANIMS, info->heapId);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    CellActorUnit_SetRenderer(info->unit, info->renderer);
+    CellActorUnit_SetVisibleAnimOnly(info->unit, TRUE);
+    CellActorUnit_SetSharedParams(info->unit, TRUE);
+    info->palette =
+        CellActorSystem_LoadPlttRange(arc, FUNFEST_MISSION_FILE_PALETTE, CELL_ACTOR_VRAM_MAIN, 160, 0, 1, info->heapId);
+    info->chars = CellActorSystem_LoadChars(arc, FUNFEST_MISSION_FILE_CHARS, TRUE, CELL_ACTOR_VRAM_MAIN, info->heapId);
+    info->cellAnims =
+        CellActorSystem_LoadCellAnims(arc, FUNFEST_MISSION_FILE_CELLS, FUNFEST_MISSION_FILE_ANIMS, info->heapId);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void FieldFMissionInfo_FreeResources(FieldFMissionInfo *info) {
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, FALSE);
-    ClActSys_FreeCellAnims(info->cellAnims);
-    ClActSys_FreeChars(info->chars);
-    ClActSys_FreePltt(info->palette);
-    ClActRenderer_Delete(info->renderer);
-    ClActUnit_Delete(info->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, FALSE);
+    CellActorSystem_FreeCellAnims(info->cellAnims);
+    CellActorSystem_FreeChars(info->chars);
+    CellActorSystem_FreePltt(info->palette);
+    CellActorRenderer_Delete(info->renderer);
+    CellActorUnit_Delete(info->unit);
 }
 
 static CellActor *FieldFMissionInfo_CreateActor(FieldFMissionInfo *info, s16 x, s16 y, u16 sequence, u8 priority) {
-    ClActorSetup setup;
+    CellActorSetup setup;
     CellActor *actor;
 
     setup.x = x;
@@ -230,11 +232,11 @@ static CellActor *FieldFMissionInfo_CreateActor(FieldFMissionInfo *info, s16 x, 
     setup.sequence = sequence;
     setup.bgPriority = 1;
     setup.priority = priority;
-    actor = ClActor_Create(info->unit, info->chars, info->palette, info->cellAnims, &setup, CLACT_SURFACE_MAIN,
-                           info->heapId);
-    ClActor_SetAutoAnim(actor, FALSE);
-    ClActor_SetDrawAnim(actor, FALSE);
-    ClActor_SetVisible(actor, FALSE);
+    actor = CellActor_Create(info->unit, info->chars, info->palette, info->cellAnims, &setup, CELL_ACTOR_SURFACE_MAIN,
+                             info->heapId);
+    CellActor_SetAutoAnim(actor, FALSE);
+    CellActor_SetDrawAnim(actor, FALSE);
+    CellActor_SetVisible(actor, FALSE);
     return actor;
 }
 
@@ -264,19 +266,19 @@ static void FieldFMissionInfo_CreateActors(FieldFMissionInfo *info) {
     }
     info->actors[FUNFEST_MISSION_ACTOR_COLON] =
         FieldFMissionInfo_CreateActor(info, 219, 4, FUNFEST_MISSION_SEQUENCE_COLON, 1);
-    ClActor_SetAutoAnim(info->actors[FUNFEST_MISSION_ACTOR_COLON], TRUE);
+    CellActor_SetAutoAnim(info->actors[FUNFEST_MISSION_ACTOR_COLON], TRUE);
     info->actors[FUNFEST_MISSION_ACTOR_SCORE_FLASH] =
         FieldFMissionInfo_CreateActor(info, 40, 172, FUNFEST_MISSION_SEQUENCE_FLASH, 0);
     info->actors[FUNFEST_MISSION_ACTOR_TIME_FLASH] =
         FieldFMissionInfo_CreateActor(info, 208, 4, FUNFEST_MISSION_SEQUENCE_FLASH, 0);
-    ClActor_SetAutoAnim(info->actors[FUNFEST_MISSION_ACTOR_SCORE_FLASH], TRUE);
-    ClActor_SetAutoAnim(info->actors[FUNFEST_MISSION_ACTOR_TIME_FLASH], TRUE);
+    CellActor_SetAutoAnim(info->actors[FUNFEST_MISSION_ACTOR_SCORE_FLASH], TRUE);
+    CellActor_SetAutoAnim(info->actors[FUNFEST_MISSION_ACTOR_TIME_FLASH], TRUE);
     info->actors[FUNFEST_MISSION_ACTOR_SCORE_GAIN] =
         FieldFMissionInfo_CreateActor(info, 104, 180, FUNFEST_MISSION_SEQUENCE_SCORE_GAIN, 2);
     info->actors[FUNFEST_MISSION_ACTOR_TIME_GAIN] =
         FieldFMissionInfo_CreateActor(info, 104, 4, FUNFEST_MISSION_SEQUENCE_TIME_GAIN, 2);
     for (i = 0; i < FUNFEST_MISSION_ACTOR_COUNT; i++) {
-        ClActor_GetSurfacePos(info->actors[i], &info->positions[i], CLACT_SURFACE_MAIN);
+        CellActor_GetSurfacePosition(info->actors[i], &info->positions[i], CELL_ACTOR_SURFACE_MAIN);
     }
 }
 
@@ -284,8 +286,8 @@ static void FieldFMissionInfo_DeleteActors(FieldFMissionInfo *info) {
     int i;
 
     for (i = 0; i < FUNFEST_MISSION_ACTOR_COUNT; i++) {
-        ClActor_SetVisible(info->actors[i], FALSE);
-        ClActor_Delete(info->actors[i]);
+        CellActor_SetVisible(info->actors[i], FALSE);
+        CellActor_Delete(info->actors[i]);
     }
 }
 
@@ -293,14 +295,14 @@ static void FieldFMissionInfo_SetActorsVisible(FieldFMissionInfo *info, BOOL vis
     int i;
 
     for (i = 0; i < FUNFEST_MISSION_ACTOR_COUNT; i++) {
-        ClActor_SetVisible(info->actors[i], visible);
+        CellActor_SetVisible(info->actors[i], visible);
     }
 }
 
 static void FieldFMissionInfo_Hide(FieldFMissionInfo *info) {
     FieldFMissionInfo_SetActorsVisible(info, FALSE);
     info->shown = FALSE;
-    ClActUnit_SetActive(info->unit, FALSE);
+    CellActorUnit_SetActive(info->unit, FALSE);
     info->scoreTimer = 0;
 }
 
@@ -329,11 +331,11 @@ static void FieldFMissionInfo_SetNumber(FieldFMissionInfo *info, u32 value, int 
                 visible = TRUE;
                 started = TRUE;
             }
-            ClActor_SetVisible(info->actors[firstActor], visible);
+            CellActor_SetVisible(info->actors[firstActor], visible);
         } else {
-            ClActor_SetVisible(info->actors[firstActor], TRUE);
+            CellActor_SetVisible(info->actors[firstActor], TRUE);
         }
-        ClActor_SetAnimFrame(info->actors[firstActor], digit);
+        CellActor_SetAnimFrame(info->actors[firstActor], digit);
         firstActor++;
     }
 }
@@ -348,14 +350,14 @@ static void FieldFMissionInfo_UpdateTime(FieldFMissionInfo *info, BOOL force) {
         FieldFMissionInfo_SetNumber(info, time % 60, FUNFEST_MISSION_TIME_DIGITS, FUNFEST_MISSION_ACTOR_SECONDS, TRUE);
         info->seconds = time;
         if (!force && time > 0 && time <= 10) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE5);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE5);
         }
     }
 }
 
 static void FieldFMissionInfo_UpdateGroupCount(FieldFMissionInfo *info) {
     if (info->groupVisible) {
-        ClActor_SetVisible(info->actors[FUNFEST_MISSION_ACTOR_GROUP_LABEL], TRUE);
+        CellActor_SetVisible(info->actors[FUNFEST_MISSION_ACTOR_GROUP_LABEL], TRUE);
         FieldFMissionInfo_SetNumber(info, LinkFestival_GetShownScore(info->festival), FUNFEST_MISSION_COUNT_DIGITS,
                                     FUNFEST_MISSION_ACTOR_GROUP_DIGITS, FALSE);
     }
@@ -363,7 +365,7 @@ static void FieldFMissionInfo_UpdateGroupCount(FieldFMissionInfo *info) {
 
 static void FieldFMissionInfo_SetActorX(FieldFMissionInfo *info, u8 actor, u16 x) {
     info->positions[actor].x = x;
-    ClActor_SetSurfacePos(info->actors[actor], &info->positions[actor], CLACT_SURFACE_MAIN);
+    CellActor_SetSurfacePosition(info->actors[actor], &info->positions[actor], CELL_ACTOR_SURFACE_MAIN);
 }
 
 // Where the mission's icon and the player's score go, the same whatever the mission and the score
@@ -380,8 +382,8 @@ static void FieldFMissionInfo_UpdateScore(FieldFMissionInfo *info) {
     u16 scoreX;
 
     FieldFMissionInfo_SetNumber(info, score, FUNFEST_MISSION_COUNT_DIGITS, FUNFEST_MISSION_ACTOR_SCORE_DIGITS, FALSE);
-    ClActor_SetSequence(info->actors[FUNFEST_MISSION_ACTOR_ICON], targetKind + FUNFEST_MISSION_SEQUENCE_ICONS);
-    ClActor_RestartAnim(info->actors[FUNFEST_MISSION_ACTOR_ICON]);
+    CellActor_SetSequence(info->actors[FUNFEST_MISSION_ACTOR_ICON], targetKind + FUNFEST_MISSION_SEQUENCE_ICONS);
+    CellActor_RestartAnim(info->actors[FUNFEST_MISSION_ACTOR_ICON]);
     FieldFMissionInfo_GetScoreLayout(targetKind, score, &iconX, &scoreX);
     FieldFMissionInfo_SetActorX(info, FUNFEST_MISSION_ACTOR_ICON, iconX);
     for (i = 0; i < FUNFEST_MISSION_COUNT_DIGITS; i++) {
@@ -407,13 +409,13 @@ static void FieldFMissionInfo_Show(FieldFMissionInfo *info) {
     FieldFMissionInfo_UpdateGroupCount(info);
     FieldFMissionInfo_UpdateScore(info);
     info->shown = TRUE;
-    ClActUnit_SetActive(info->unit, TRUE);
+    CellActorUnit_SetActive(info->unit, TRUE);
 }
 
 static void FieldFMissionInfo_StartSlide(FieldFMissionInfo *info, u8 first, u8 count, int yOffset) {
     FieldFMissionSlide *slide;
     int i;
-    TCBEx *task = GFL_TCBExMgrAddTask(info->tasks, FieldFMissionInfo_SlideTask, sizeof(FieldFMissionSlide), 0);
+    TCBEx *task = GFL_TCBExManagerAddTask(info->tasks, FieldFMissionInfo_SlideTask, sizeof(FieldFMissionSlide), 0);
 
     slide = GFL_TCBExGetData(task);
     MI_CpuFill8(slide, 0, sizeof(FieldFMissionSlide));
@@ -423,14 +425,14 @@ static void FieldFMissionInfo_StartSlide(FieldFMissionInfo *info, u8 first, u8 c
     slide->timer = FUNFEST_MISSION_SLIDE_FRAMES;
     for (i = 0; i < count; i++) {
         int actor = first + i;
-        ClActorPos pos;
+        CellActorPosition pos;
 
         pos.x = info->positions[actor].x;
         pos.y = yOffset + info->positions[actor].y;
-        ClActor_SetSurfacePos(info->actors[actor], &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(info->actors[actor], &pos, CELL_ACTOR_SURFACE_MAIN);
         // The last two, a highlight, stay hidden
         if (i < count - 2) {
-            ClActor_SetVisible(info->actors[actor], TRUE);
+            CellActor_SetVisible(info->actors[actor], TRUE);
         }
     }
     slide->step = FX_Div(FX32_CONST(yOffset), FX32_CONST(slide->timer));
@@ -440,7 +442,7 @@ static void FieldFMissionInfo_SlideTask(TCBEx *task, void *data) {
     FieldFMissionSlide *slide = data;
     FieldFMissionInfo *info = slide->info;
     int i;
-    ClActorPos pos;
+    CellActorPosition pos;
 
     if (!info->shown) {
         GFL_TCBExRequestEnd(task);
@@ -450,11 +452,11 @@ static void FieldFMissionInfo_SlideTask(TCBEx *task, void *data) {
         for (i = slide->first; i < slide->first + slide->count; i++) {
             pos.x = info->positions[i].x;
             pos.y = info->positions[i].y + FX_Whole(slide->step * slide->timer);
-            ClActor_SetSurfacePos(info->actors[i], &pos, CLACT_SURFACE_MAIN);
+            CellActor_SetSurfacePosition(info->actors[i], &pos, CELL_ACTOR_SURFACE_MAIN);
         }
     } else {
         for (i = slide->first; i < slide->first + slide->count; i++) {
-            ClActor_SetSurfacePos(info->actors[i], &info->positions[i], CLACT_SURFACE_MAIN);
+            CellActor_SetSurfacePosition(info->actors[i], &info->positions[i], CELL_ACTOR_SURFACE_MAIN);
         }
         GFL_TCBExRequestEnd(task);
     }
@@ -466,19 +468,19 @@ static void FieldFMissionInfo_UpdateScoreHighlight(FieldFMissionInfo *info) {
     if (LinkFestival_GetShownTotal(info->festival) < score) {
         info->scoreTimer = FUNFEST_MISSION_HIGHLIGHT_FRAMES;
         LinkFestival_SetShownTotal(info->festival, score);
-        GFL_SndSEPlay(SEQ_SE_SW_FES_04);
+        GFL_SoundSEPlay(SEQ_SE_SW_FES_04);
         if (!info->scoreAnim) {
             TCBEx *task;
             FieldFMissionBlink *blink;
 
             info->scoreAnim = TRUE;
-            task =
-                GFL_TCBExMgrAddTask(info->tasks, FieldFMissionInfo_ScoreHighlightTask, sizeof(FieldFMissionBlink), 0);
+            task = GFL_TCBExManagerAddTask(info->tasks, FieldFMissionInfo_ScoreHighlightTask,
+                                           sizeof(FieldFMissionBlink), 0);
             blink = GFL_TCBExGetData(task);
             MI_CpuFill8(blink, 0, sizeof(FieldFMissionBlink));
             blink->info = info;
-            ClActor_SetVisible(info->actors[FUNFEST_MISSION_ACTOR_SCORE_GAIN], TRUE);
-            ClActor_SetVisible(info->actors[FUNFEST_MISSION_ACTOR_SCORE_FLASH], TRUE);
+            CellActor_SetVisible(info->actors[FUNFEST_MISSION_ACTOR_SCORE_GAIN], TRUE);
+            CellActor_SetVisible(info->actors[FUNFEST_MISSION_ACTOR_SCORE_FLASH], TRUE);
         }
     }
 }
@@ -491,8 +493,8 @@ static void FieldFMissionInfo_ScoreHighlightTask(TCBEx *task, void *data) {
         info->scoreTimer--;
         return;
     }
-    ClActor_SetVisible(info->actors[FUNFEST_MISSION_ACTOR_SCORE_GAIN], FALSE);
-    ClActor_SetVisible(info->actors[FUNFEST_MISSION_ACTOR_SCORE_FLASH], FALSE);
+    CellActor_SetVisible(info->actors[FUNFEST_MISSION_ACTOR_SCORE_GAIN], FALSE);
+    CellActor_SetVisible(info->actors[FUNFEST_MISSION_ACTOR_SCORE_FLASH], FALSE);
     info->scoreAnim = FALSE;
     GFL_TCBExRequestEnd(task);
 }
@@ -506,12 +508,13 @@ static void FieldFMissionInfo_UpdateTimeHighlight(FieldFMissionInfo *info) {
             FieldFMissionBlink *blink;
 
             info->timeAnim = TRUE;
-            task = GFL_TCBExMgrAddTask(info->tasks, FieldFMissionInfo_TimeHighlightTask, sizeof(FieldFMissionBlink), 0);
+            task = GFL_TCBExManagerAddTask(info->tasks, FieldFMissionInfo_TimeHighlightTask, sizeof(FieldFMissionBlink),
+                                           0);
             blink = GFL_TCBExGetData(task);
             MI_CpuFill8(blink, 0, sizeof(FieldFMissionBlink));
             blink->info = info;
-            ClActor_SetVisible(info->actors[FUNFEST_MISSION_ACTOR_TIME_GAIN], TRUE);
-            ClActor_SetVisible(info->actors[FUNFEST_MISSION_ACTOR_TIME_FLASH], TRUE);
+            CellActor_SetVisible(info->actors[FUNFEST_MISSION_ACTOR_TIME_GAIN], TRUE);
+            CellActor_SetVisible(info->actors[FUNFEST_MISSION_ACTOR_TIME_FLASH], TRUE);
         }
     }
 }
@@ -524,8 +527,8 @@ static void FieldFMissionInfo_TimeHighlightTask(TCBEx *task, void *data) {
         info->timeTimer--;
         return;
     }
-    ClActor_SetVisible(info->actors[FUNFEST_MISSION_ACTOR_TIME_GAIN], FALSE);
-    ClActor_SetVisible(info->actors[FUNFEST_MISSION_ACTOR_TIME_FLASH], FALSE);
+    CellActor_SetVisible(info->actors[FUNFEST_MISSION_ACTOR_TIME_GAIN], FALSE);
+    CellActor_SetVisible(info->actors[FUNFEST_MISSION_ACTOR_TIME_FLASH], FALSE);
     info->timeAnim = FALSE;
     GFL_TCBExRequestEnd(task);
 }

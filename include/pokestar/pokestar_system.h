@@ -44,19 +44,19 @@ struct PokewoodSystem {
     u16 *resultVar;
     u16 usePlayerCast;
     u16 saveSlot;
-    PokewoodBlock *pokestarBlk;
-    PokewoodRecord record;
+    PokestarBlock *pokestarBlk;
+    PokestarRecord record;
     u32 studioEnding;
-    // The series of each slot's movie, from event_pokewood.c's slotInfo, for PokewoodSave_PushLastSeries
+    // The series of each slot's movie, from event_pokewood.c's slotInfo, for PokestarSave_PushLastSeries
     u8 slotSeries[8];
 };
 
 // pokewood_system.c
 PokewoodSystem *PokestarSystem_Create(HeapID heapId);
 void PokestarSystem_Free(PokewoodSystem *sys);
-void PokestarSystem_SetCastFromPokemonList(PokewoodSystem *sys, const PokeListParam *param);
-void PokestarSystem_SetupPokemonList(PokewoodSystem *sys, GameData *gameData, PokeListParam *param);
-void PokestarSystem_SetupPokemonStatus(PokewoodSystem *sys, GameData *gameData, PStatusParam *param);
+void PokestarSystem_SetCastFromPokemonList(PokewoodSystem *sys, const PokemonListParam *param);
+void PokestarSystem_SetupPokemonList(PokewoodSystem *sys, GameData *gameData, PokemonListParam *param);
+void PokestarSystem_SetupPokemonStatus(PokewoodSystem *sys, GameData *gameData, PokemonStatusParam *param);
 void PokestarSystem_SetResultVar(PokewoodSystem *sys, u16 *var);
 u16 *PokestarSystem_GetResultVar(PokewoodSystem *sys);
 void PokestarSystem_SetUsePlayerCast(PokewoodSystem *sys, u16 value);
@@ -65,7 +65,7 @@ void PokestarSystem_SetMovie(PokewoodSystem *sys, int movie);
 u16 PokestarSystem_GetMovie(PokewoodSystem *sys);
 void PokestarSystem_SetSaveSlot(PokewoodSystem *sys, u16 value);
 u16 PokestarSystem_GetSaveSlot(PokewoodSystem *sys);
-PokewoodBlock *PokestarSystem_GetPokestarBlk(PokewoodSystem *sys);
+PokestarBlock *PokestarSystem_GetPokestarBlk(PokewoodSystem *sys);
 void PokestarSystem_CopyCast(PokewoodSystem *sys, GameData *gameData, PokeParty *party);
 void PokestarSystem_SetResultFlag(PokewoodSystem *sys, GameData *gameData, u32 movie, u32 result);
 void Pokestar_CheckMedals(GameData *gameData);
@@ -85,6 +85,6 @@ PokestarSelectScreenParam *PokestarSetup_CreateMenuParam(HeapID heapId, GameSyst
 void PokestarSetup_FreeMenuParam(PokestarSelectScreenParam *param);
 PokestarRecordMonitorParam *PokestarSetup_CreateRecordMonitorParam(HeapID heapId, GameSystem *gsys);
 void PokestarSetup_FreeRecordMonitorParam(PokestarRecordMonitorParam *param);
-GameEvent *EventPokewoodSave_Create(GameSystem *gsys, u16 *var);
+GameEvent *EventPokestarSave_Create(GameSystem *gsys, u16 *var);
 
 #endif // POKEBW2_POKESTAR_POKESTAR_SYSTEM_H

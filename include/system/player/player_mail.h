@@ -30,7 +30,7 @@ BOOL MailData_IsValid(const MailData *mail);
 MailData *CreateMailData(HeapID heapId);
 // Empties the mail
 void ResetMailData(MailData *mail);
-void copyMailMsg(const MailData *src, MailData *dest);
+void copyMailMessage(const MailData *src, MailData *dest);
 // Empties the mail, then sets its design and the author's info from the game data
 void MailData_InitForPlayer(MailData *mail, u32 design, u32 unused, GameData *gameData);
 u32 MailData_GetTrainerID(const MailData *mail);

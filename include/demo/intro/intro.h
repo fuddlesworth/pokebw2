@@ -67,8 +67,8 @@ void IntroGraphic_End3D(IntroGraphic *graphic);
 CellActorUnit *IntroGraphic_GetCellActorUnit(IntroGraphic *graphic);
 
 // intro_cmd.c
-IntroCommand *IntroCommand_Create(IntroG3d *g3d, IntroParticle *particle, IntroMultiCellSprite *mcss, IntroParam *param,
-                                  IntroGraphic *graphic, HeapID heapId);
+IntroCommand *IntroCommand_Create(IntroG3d *g3d, IntroParticle *particle, IntroMultiCellSprite *multiCellSprite,
+                                  IntroParam *param, IntroGraphic *graphic, HeapID heapId);
 void IntroCommand_Free(IntroCommand *cmd);
 // Runs the script, and returns FALSE once it has ended
 BOOL IntroCommand_Update(IntroCommand *cmd);
@@ -104,19 +104,22 @@ void IntroMessage_HideWaitIcon(IntroMessage *msg);
 
 // intro_mcss.c
 IntroMultiCellSprite *IntroMultiCellSprite_Create(HeapID heapId, u32 mode);
-void IntroMultiCellSprite_Free(IntroMultiCellSprite *mcss);
-void IntroMultiCellSprite_Draw(IntroMultiCellSprite *mcss);
-void IntroMultiCellSprite_Add(IntroMultiCellSprite *mcss, fx32 x, fx32 y, fx32 z, const MCSSLoadInfo *info, u8 index);
-void IntroMultiCellSprite_AddPokemon(IntroMultiCellSprite *mcss, fx32 x, fx32 y, fx32 z, u32 species, u8 index);
-void IntroMultiCellSprite_SetVisible(IntroMultiCellSprite *mcss, BOOL visible, u8 index);
-void IntroMultiCellSprite_SetAnimation(IntroMultiCellSprite *mcss, u8 index, u32 animation, BOOL restartAtEnd);
-BOOL IntroMultiCellSprite_IsAnimationEnded(IntroMultiCellSprite *mcss, u8 index);
-void IntroMultiCellSprite_ClearAnimationEnded(IntroMultiCellSprite *mcss, u8 index);
-void IntroMultiCellSprite_SetAlpha(IntroMultiCellSprite *mcss, u8 index, u32 alpha);
-void IntroMultiCellSprite_SetFlipV(IntroMultiCellSprite *mcss, u8 index, BOOL enable);
-BOOL IntroMultiCellSprite_MoveX(IntroMultiCellSprite *mcss, u8 index, fx32 step, fx32 target);
-BOOL IntroMultiCellSprite_DecreaseY(IntroMultiCellSprite *mcss, fx32 step, fx32 min);
-void IntroMultiCellSprite_Update(IntroMultiCellSprite *mcss);
+void IntroMultiCellSprite_Free(IntroMultiCellSprite *multiCellSprite);
+void IntroMultiCellSprite_Draw(IntroMultiCellSprite *multiCellSprite);
+void IntroMultiCellSprite_Add(IntroMultiCellSprite *multiCellSprite, fx32 x, fx32 y, fx32 z,
+                              const MultiCellSpriteLoadInfo *info, u8 index);
+void IntroMultiCellSprite_AddPokemon(IntroMultiCellSprite *multiCellSprite, fx32 x, fx32 y, fx32 z, u32 species,
+                                     u8 index);
+void IntroMultiCellSprite_SetVisible(IntroMultiCellSprite *multiCellSprite, BOOL visible, u8 index);
+void IntroMultiCellSprite_SetAnimation(IntroMultiCellSprite *multiCellSprite, u8 index, u32 animation,
+                                       BOOL restartAtEnd);
+BOOL IntroMultiCellSprite_IsAnimationEnded(IntroMultiCellSprite *multiCellSprite, u8 index);
+void IntroMultiCellSprite_ClearAnimationEnded(IntroMultiCellSprite *multiCellSprite, u8 index);
+void IntroMultiCellSprite_SetAlpha(IntroMultiCellSprite *multiCellSprite, u8 index, u32 alpha);
+void IntroMultiCellSprite_SetFlipV(IntroMultiCellSprite *multiCellSprite, u8 index, BOOL enable);
+BOOL IntroMultiCellSprite_MoveX(IntroMultiCellSprite *multiCellSprite, u8 index, fx32 step, fx32 target);
+BOOL IntroMultiCellSprite_DecreaseY(IntroMultiCellSprite *multiCellSprite, fx32 step, fx32 min);
+void IntroMultiCellSprite_Update(IntroMultiCellSprite *multiCellSprite);
 
 // intro_g3d.c
 // The gender model's animation modes. Stored INITIAL is idle; SetMode(INITIAL)

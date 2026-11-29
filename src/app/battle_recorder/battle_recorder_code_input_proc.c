@@ -20,7 +20,7 @@
 
 typedef struct {
     BattleRecorderCodeInputParam *codeInputParam;
-    BattleRecorderCodeInputWork *codeIn;
+    BattleRecorderCodeInputWork *codeInput;
     BrMsgWin *text;
     PrintQueue *que;
     HeapID heapId;
@@ -54,13 +54,13 @@ static BOOL BattleRecorderCodeInputProc_Init(GameProc *proc, u32 *state, void *p
     BattleRecorderResource_LoadOBJ(p->res, BATTLE_RECORDER_RESOURCE_OBJ_CODE_INPUT_CURSOR, wk->heapId);
     BattleRecorderResource_LoadOBJ(p->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S, wk->heapId);
 
-    wk->ballEffect = BattleRecorderBallEffect_Init(p->unit, p->res, CLACT_SURFACE_SUB, wk->heapId);
+    wk->ballEffect = BattleRecorderBallEffect_Init(p->unit, p->res, CELL_ACTOR_SURFACE_SUB, wk->heapId);
     blocks[0] = 2;
     blocks[1] = 5;
     blocks[2] = 5;
     wk->codeInputParam = BattleRecorderCodeInputParam_Create(wk->heapId, BATTLE_RECORDER_CODE_INPUT_VIDEO_NUMBER_LENGTH,
                                                              p->unit, p->res, wk->ballEffect, blocks);
-    wk->codeIn = BattleRecorderCodeInput_Init(wk->codeInputParam, wk->heapId);
+    wk->codeInput = BattleRecorderCodeInput_Init(wk->codeInputParam, wk->heapId);
 
     wk->que = PrintQueue_CreateDefault(wk->heapId);
     wk->text = BattleRecorderText_Init(p->res, wk->que, wk->heapId);
@@ -73,7 +73,7 @@ static BOOL BattleRecorderCodeInputProc_Exit(GameProc *proc, u32 *state, void *p
     BattleRecorderCodeInputProcWork *wk = work;
 
     BattleRecorderText_Exit(wk->text, p->res);
-    BattleRecorderCodeInput_Exit(wk->codeIn);
+    BattleRecorderCodeInput_Exit(wk->codeInput);
     BattleRecorderCodeInputParam_Free(wk->codeInputParam);
     PrintQueue_Free(wk->que);
     BattleRecorderBallEffect_Exit(wk->ballEffect);
@@ -89,10 +89,10 @@ static BOOL BattleRecorderCodeInputProc_Main(GameProc *proc, u32 *state, void *p
     enum {
         SEQUENCE_FADEIN_START,
         SEQUENCE_FADEIN_WAIT,
-        SEQ_MAIN,
+        SEQUENCE_MAIN,
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
-        SEQ_END,
+        SEQUENCE_END,
     };
     BattleRecorderCodeInputProcParam *p = param;
     BattleRecorderCodeInputProcWork *wk = work;
@@ -105,18 +105,18 @@ static BOOL BattleRecorderCodeInputProc_Main(GameProc *proc, u32 *state, void *p
         break;
     case SEQUENCE_FADEIN_WAIT:
         if (BattleRecorderFade_IsEnd(p->fade)) {
-            *state = SEQ_MAIN;
+            *state = SEQUENCE_MAIN;
         }
         break;
-    case SEQ_MAIN:
-        BattleRecorderCodeInput_Main(wk->codeIn);
-        switch (BattleRecorderCodeInput_GetResult(wk->codeIn)) {
+    case SEQUENCE_MAIN:
+        BattleRecorderCodeInput_Main(wk->codeInput);
+        switch (BattleRecorderCodeInput_GetResult(wk->codeInput)) {
         case BATTLE_RECORDER_CODE_INPUT_RESULT_CANCEL:
             BattleRecorderProcSystem_Pop(p->procSystem);
             *state = SEQUENCE_FADEOUT_START;
             break;
         case BATTLE_RECORDER_CODE_INPUT_RESULT_DECIDE:
-            p->videoNumber = BattleRecorderCodeInput_GetNumber(wk->codeIn);
+            p->videoNumber = BattleRecorderCodeInput_GetNumber(wk->codeInput);
             BattleRecorderProcSystem_Push(p->procSystem, BATTLE_RECORDER_PROCID_RECORD);
             *state = SEQUENCE_FADEOUT_START;
             break;
@@ -129,10 +129,10 @@ static BOOL BattleRecorderCodeInputProc_Main(GameProc *proc, u32 *state, void *p
         break;
     case SEQUENCE_FADEOUT_WAIT:
         if (BattleRecorderFade_IsEnd(p->fade)) {
-            *state = SEQ_END;
+            *state = SEQUENCE_END;
         }
         break;
-    case SEQ_END:
+    case SEQUENCE_END:
         return TRUE;
     }
 

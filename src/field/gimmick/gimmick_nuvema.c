@@ -72,10 +72,10 @@ void GimmickNuvema_Init(Field *field) {
     FieldExpObj_SetActorCulling(system, 0, 0, 1);
     FieldExpObj_SetActorHidden(system, 0, 0, *state ? FALSE : TRUE);
     for (i = 0; i < 2; i++) {
-        anm = FieldExpObj_GetAnmInfo(system, 0, 0, i);
-        FieldExpObjAnm_SetLooped(anm, FALSE);
-        FieldExpObjAnm_SetPaused(anm, TRUE);
-        FieldExpObj_SetAnm(system, 0, 0, i, *state ? TRUE : FALSE);
+        anm = FieldExpObj_GetAnimInfo(system, 0, 0, i);
+        FieldExpObjAnim_SetLooped(anm, FALSE);
+        FieldExpObjAnim_SetPaused(anm, TRUE);
+        FieldExpObj_SetAnim(system, 0, 0, i, *state ? TRUE : FALSE);
     }
 }
 
@@ -94,9 +94,9 @@ void GimmickNuvema_Update(Field *field) {
     if (work->playing) {
         FieldExpObj_StepAllAnimations(system);
         if (!work->night && FieldExpObj_GetAnimFrame(system, 0, 0, 0) == FX32_CONST(60)) {
-            GFL_SndSEPlay(SEQ_SE_OPEN_03);
+            GFL_SoundSEPlay(SEQ_SE_OPEN_03);
         }
-        if (FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(system, 0, 0, 0))) {
+        if (FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(system, 0, 0, 0))) {
             FieldExpObj_SetActorHidden(system, 0, 0, TRUE);
             work->playing = FALSE;
             state = GimmickState_GetUserData(GameData_GetGimmickState(GSYS_GetGameData(Field_GetGameSystem(field))),
@@ -116,12 +116,12 @@ void GimmickNuvema_PlayModel(Field *field) {
     work->playing = TRUE;
     FieldExpObj_SetActorHidden(system, 0, 0, FALSE);
     for (i = 0; i < 2; i++) {
-        FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(system, 0, 0, i), FALSE);
+        FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(system, 0, 0, i), FALSE);
     }
     if (work->night) {
-        GFL_SndSEPlay(SEQ_SE_OPEN_01);
+        GFL_SoundSEPlay(SEQ_SE_OPEN_01);
     } else {
-        GFL_SndSEPlay(SEQ_SE_OPEN_02);
+        GFL_SoundSEPlay(SEQ_SE_OPEN_02);
     }
 }
 

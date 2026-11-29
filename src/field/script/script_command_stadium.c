@@ -16,7 +16,7 @@
 
 BOOL ScriptCommand_Stadium_StadiumLoadTrainerTable(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    StadiumTrainerEntry *trainers = GFL_ArcSysReadHeapNewLZ(ARCID_SCRCMD_STADIUM, 0, 0, HEAPID_TAIL(4));
+    StadiumTrainerEntry *trainers = GFL_ArcSystemReadHeapNewLZ(ARCID_SCRCMD_STADIUM, 0, 0, HEAPID_TAIL(4));
     ScriptWork_SetStadiumTrainers(work, trainers);
     return FALSE;
 }
@@ -149,8 +149,8 @@ u32 FindStadiumTrainerIndex(StadiumTrainerEntry *trainers, u16 a, u16 b) {
     return 0;
 }
 
-BOOL IsReturnLocationNonLeaguePokeCen(GameData *gameData) {
-    u32 leagueIdx = GetLeaguePokeCenReturnLocationIdx();
+BOOL IsReturnLocationNonLeaguePokemonCen(GameData *gameData) {
+    u32 leagueIdx = GetLeaguePokemonCenReturnLocationIdx();
     u16 returnIdx = GetReturnLocationIdx(gameData);
     BOOL isLeague;
 

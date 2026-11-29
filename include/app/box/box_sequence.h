@@ -130,8 +130,8 @@ enum {
 
 // Runs the current sequence; FALSE once the box is done
 BOOL Box2Sequence_Main(Box2SysWork *syswk, u32 *seq);
-int Box2Sequence_WipeOut(Box2SysWork *syswk, int nextSeq);
-int Box2Sequence_RunVFunction(Box2SysWork *syswk, Box2VFunction func, int nextSeq);
+int Box2Sequence_WipeOut(Box2SysWork *syswk, int nextSequence);
+int Box2Sequence_RunVFunction(Box2SysWork *syswk, Box2VFunction func, int nextSequence);
 void Box2Sequence_PutPartyLeft(Box2SysWork *syswk);
 void Box2Sequence_OpenItemMenu(Box2SysWork *syswk, s16 item);
 

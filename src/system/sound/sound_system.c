@@ -13,7 +13,7 @@
 // StartLoadThread, StopLoadThread and IsLoadThreadDone. The data's names are swan's (g_SoundPlayerStates,
 // g_GFLSoundThread and g_GFLSoundHeap) or ours, as are the types, constants and fields
 
-// The players of sound effects and the like, whose sequences GFL_SndSEPlay starts
+// The players of sound effects and the like, whose sequences GFL_SoundSEPlay starts
 #define SND_PLAYER_COUNT 5
 #define SND_TRACK_COUNT 16
 #define SND_THREAD_STACK_SIZE 0x400
@@ -93,7 +93,7 @@ static SNDTrackInfo sTrackInfo[SND_TRACK_COUNT];
 static u32 sThreadStack[SND_THREAD_STACK_SIZE / sizeof(u32)];
 u8 g_GFLSoundHeap[SND_HEAP_SIZE];
 
-void GFL_SndInit(void) {
+void GFL_SoundInit(void) {
     NNS_SndInit();
     sSoundHeap = NNS_SndHeapCreate(g_GFLSoundHeap, sizeof(g_GFLSoundHeap));
     NNS_SndArcInit(&sSoundArc, "swan_sound_data.sdat", sSoundHeap, FALSE);
@@ -138,11 +138,11 @@ void GFL_SoundUpdate(void) {
     }
 }
 
-void GFL_SndDestroyHeap(void) {
+void GFL_SoundDestroyHeap(void) {
     NNS_SndHeapDestroy(sSoundHeap);
 }
 
-void GFL_SndSetStereo(BOOL stereo) {
+void GFL_SoundSetStereo(BOOL stereo) {
     NNS_SndSetMonoFlag(stereo == TRUE ? FALSE : TRUE);
 }
 
@@ -150,18 +150,18 @@ NNSSndHandle *GFL_SoundBGMGetHandle(void) {
     return GFL_SoundBGMStack_GetHandle();
 }
 
-u32 GFL_SndBGMGetID(void) {
+u32 GFL_SoundBGMGetID(void) {
     return GFL_SoundGetLastResourceID();
 }
 
-u32 GFL_SndBGMGetRequestedID(void) {
+u32 GFL_SoundBGMGetRequestedID(void) {
     if (sBGMChange.active == FALSE) {
         return GFL_SoundGetLastResourceID();
     }
     return sBGMChange.seq;
 }
 
-BOOL GFL_SndIsLoadThreadRunning(void) {
+BOOL GFL_SoundIsLoadThreadRunning(void) {
     if (sThread == NULL) {
         return FALSE;
     }
@@ -171,7 +171,7 @@ BOOL GFL_SndIsLoadThreadRunning(void) {
     return FALSE;
 }
 
-NNSSndHeapHandle GFL_SndGetHeap(void) {
+NNSSndHeapHandle GFL_SoundGetHeap(void) {
     return sSoundHeap;
 }
 
@@ -182,15 +182,15 @@ BOOL GFL_IRQCartDataTransferIsEnabled(void) {
     return FALSE;
 }
 
-void GFL_SndPlayerSetMuteStateEx(BOOL on, u32 playerMask) {
+void GFL_SoundPlayerSetMuteStateEx(BOOL on, u32 playerMask) {
     if (on == TRUE) {
-        GFL_SndPlayerSetVolumeEx(SND_VOLUME_MAX, playerMask);
+        GFL_SoundPlayerSetVolumeEx(SND_VOLUME_MAX, playerMask);
     } else {
-        GFL_SndPlayerSetVolumeEx(0, playerMask);
+        GFL_SoundPlayerSetVolumeEx(0, playerMask);
     }
 }
 
-void GFL_SndPlayerSetVolumeEx(u32 volume, u32 playerMask) {
+void GFL_SoundPlayerSetVolumeEx(u32 volume, u32 playerMask) {
     int i;
 
     for (i = 0; i < SND_PLAYER_COUNT; i++) {
@@ -201,7 +201,7 @@ void GFL_SndPlayerSetVolumeEx(u32 volume, u32 playerMask) {
 }
 
 static BOOL GFL_SoundSequenceVerify(u32 seq) {
-    if (GFL_SndIsLoadThreadRunning() == FALSE) {
+    if (GFL_SoundIsLoadThreadRunning() == FALSE) {
         return TRUE;
     }
     if (sSequenceVerifyCallback == NULL) {
@@ -219,7 +219,7 @@ static void StopBGM(void) {
     GFL_SoundBGMStack_FreeSequence();
 }
 
-void GFL_SndBGMStopImmediate(void) {
+void GFL_SoundBGMStopImmediate(void) {
     ResetBGMChange();
     StopBGM();
 }
@@ -244,16 +244,16 @@ static BOOL GFL_SoundBGMPlayCore(u32 seq, u32 channelMask) {
     return result;
 }
 
-void GFL_SndBGMPlay(u32 bgm, u32 channelMask) {
+void GFL_SoundBGMPlay(u32 bgm, u32 channelMask) {
     ResetBGMChange();
     GFL_SoundBGMPlayCore(bgm, channelMask);
 }
 
-void GFL_SndBGMRequestChange(u32 bgm, u16 channelMask, s32 fadeOutFrames, s32 fadeInFrames) {
+void GFL_SoundBGMRequestChange(u32 bgm, u16 channelMask, s32 fadeOutFrames, s32 fadeInFrames) {
     RequestBGMChange(bgm, channelMask, fadeOutFrames, fadeInFrames);
 }
 
-void GFL_SndBGMStop(u32 bgm) {
+void GFL_SoundBGMStop(u32 bgm) {
     ResetBGMChange();
     if (GFL_SoundSequenceVerify(bgm)) {
         StopBGM();
@@ -263,16 +263,16 @@ void GFL_SndBGMStop(u32 bgm) {
     }
 }
 
-u32 GFL_SndBGMGetTick(void) {
+u32 GFL_SoundBGMGetTick(void) {
     return NNS_SndPlayerGetTick(GFL_SoundBGMGetHandle());
 }
 
-void GFL_SndBGMSetPaused(BOOL paused) {
+void GFL_SoundBGMSetPaused(BOOL paused) {
     FinishBGMChange();
     NNS_SndPlayerPause(GFL_SoundBGMStack_GetHandle(), paused);
 }
 
-void GFL_SndBGMFadeIn(u16 frames) {
+void GFL_SoundBGMFadeIn(u16 frames) {
     GFL_SoundBGMFadeInEx(frames, SND_VOLUME_MAX);
 }
 
@@ -283,20 +283,20 @@ static void GFL_SoundBGMFadeInEx(u16 frames, s32 volume) {
     sFadeFrames = frames;
 }
 
-void GFL_SndBGMFadeOut(u16 frames) {
+void GFL_SoundBGMFadeOut(u16 frames) {
     FinishBGMChange();
     NNS_SndPlayerMoveVolume(GFL_SoundBGMStack_GetHandle(), 0, frames);
     sFadeFrames = frames;
 }
 
-BOOL GFL_SndBGMIsFading(void) {
+BOOL GFL_SoundBGMIsFading(void) {
     if (sFadeFrames != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-void GFL_SndBGMPush(void) {
+void GFL_SoundBGMPush(void) {
     FinishBGMChange();
     NNS_SndPlayerSetTrackMute(GFL_SoundBGMStack_GetHandle(), SND_CHANNEL_MASK_ALL, FALSE);
     NNS_SndPlayerSetTrackModDepth(GFL_SoundBGMStack_GetHandle(), SND_CHANNEL_MASK_ALL, 0);
@@ -304,7 +304,7 @@ void GFL_SndBGMPush(void) {
     GFL_SoundBGMStack_Push();
 }
 
-void GFL_SndBGMPop(void) {
+void GFL_SoundBGMPop(void) {
     FinishBGMChange();
     if (GFL_SoundBGMStack_GetDepth() != 0) {
         StopBGM();
@@ -321,7 +321,7 @@ static void GFL_SoundBGMSetChannelMask(u32 channelMask) {
     }
 }
 
-void GFL_SndBGMSetParams(u16 trackMask, s32 tempoRatio, s32 pitch, s32 pan) {
+void GFL_SoundBGMSetParams(u16 trackMask, s32 tempoRatio, s32 pitch, s32 pan) {
     NNSSndHandle *handle = GFL_SoundBGMStack_GetHandle();
 
     if (tempoRatio != -1) {
@@ -335,11 +335,11 @@ void GFL_SndBGMSetParams(u16 trackMask, s32 tempoRatio, s32 pitch, s32 pan) {
     }
 }
 
-void GFL_SndBGMSetVolume(u16 trackMask, s32 volume) {
+void GFL_SoundBGMSetVolume(u16 trackMask, s32 volume) {
     NNS_SndPlayerSetTrackVolume(GFL_SoundBGMStack_GetHandle(), trackMask, volume);
 }
 
-BOOL GFL_SndBGMIsPlaying(void) {
+BOOL GFL_SoundBGMIsPlaying(void) {
     if (GFL_SoundGetLastResourceID() == 0) {
         return FALSE;
     }
@@ -385,7 +385,7 @@ static void FinishBGMChange(void) {
             while (sBGMChange.loadState != BGM_LOAD_IDLE) {
                 UpdateBGMChange();
             }
-            GFL_SndBGMPlay(sBGMChange.seq, sBGMChange.channelMask);
+            GFL_SoundBGMPlay(sBGMChange.seq, sBGMChange.channelMask);
         }
         ResetBGMChange();
     }
@@ -460,11 +460,11 @@ static void GFL_SoundResetPlayerStates(void) {
     }
 }
 
-NNSSndHandle *GFL_SndPlayerGetHandle(s32 player) {
+NNSSndHandle *GFL_SoundPlayerGetHandle(s32 player) {
     return &g_SoundPlayerStates[player].handle;
 }
 
-s32 GFL_SndSeqGetPlayerIndex(u32 seq) {
+s32 GFL_SoundSequenceGetPlayerIndex(u32 seq) {
     if (seq < SEQ_SE_DUMMY || seq >= SEQ_SE_END) {
         return 1;
     }
@@ -488,64 +488,64 @@ static void GFL_SoundSEPlayCore(u32 seq, u32 volume) {
     SoundPlayerState *state;
 
     if (GFL_SoundSequenceVerify(seq)) {
-        player = GFL_SndSeqGetPlayerIndex(seq);
+        player = GFL_SoundSequenceGetPlayerIndex(seq);
         state = &g_SoundPlayerStates[player];
         state->seq = 0;
         if (NNS_SndArcPlayerStartSeq(&state->handle, seq) == TRUE) {
             state->seq = seq;
             if (volume < 128) {
-                GFL_SndPlayerSetVolume(player, volume);
+                GFL_SoundPlayerSetVolume(player, volume);
             }
         }
     }
 }
 
-void GFL_SndSEPlay(u32 se) {
+void GFL_SoundSEPlay(u32 se) {
     GFL_SoundSEPlayCore(se, -1);
 }
 
-void GFL_SndSEPlayEx(u32 se, u32 volume) {
+void GFL_SoundSEPlayEx(u32 se, u32 volume) {
     GFL_SoundSEPlayCore(se, volume);
 }
 
-void GFL_SndPlayerStop(s32 player) {
+void GFL_SoundPlayerStop(s32 player) {
     NNS_SndPlayerStopSeq(&g_SoundPlayerStates[player].handle, 0);
 }
 
-void GFL_SndStop(void) {
+void GFL_SoundStop(void) {
     int i;
 
     for (i = 0; i < SND_PLAYER_COUNT; i++) {
-        GFL_SndPlayerStop(i);
+        GFL_SoundPlayerStop(i);
     }
 }
 
-BOOL GFL_SndPlayerIsActive(s32 player) {
+BOOL GFL_SoundPlayerIsActive(s32 player) {
     if (NNS_SndPlayerCountPlayingSeqByPlayerNo(player + 1) != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL GFL_SndPlayerIsActiveAny(void) {
+BOOL GFL_SoundPlayerIsActiveAny(void) {
     int i;
 
     for (i = 0; i < SND_PLAYER_COUNT; i++) {
-        if (GFL_SndPlayerIsActive(i) == TRUE) {
+        if (GFL_SoundPlayerIsActive(i) == TRUE) {
             return TRUE;
         }
     }
     return FALSE;
 }
 
-BOOL GFL_SndIsPlaying(u32 seq) {
+BOOL GFL_SoundIsPlaying(u32 seq) {
     if (NNS_SndPlayerCountPlayingSeqBySeqNo(seq) != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-void GFL_SndPlayerSetParams(s32 player, s32 tempoRatio, s32 pitch, s32 pan) {
+void GFL_SoundPlayerSetParams(s32 player, s32 tempoRatio, s32 pitch, s32 pan) {
     if (tempoRatio != -1) {
         NNS_SndPlayerSetTempoRatio(&g_SoundPlayerStates[player].handle, tempoRatio);
     }
@@ -557,7 +557,7 @@ void GFL_SndPlayerSetParams(s32 player, s32 tempoRatio, s32 pitch, s32 pan) {
     }
 }
 
-void GFL_SndPlayerSetVolume(s32 player, u32 volume) {
+void GFL_SoundPlayerSetVolume(s32 player, u32 volume) {
     if (volume > SND_VOLUME_MAX) {
         volume = SND_VOLUME_MAX;
     }
@@ -603,7 +603,7 @@ static BOOL IsLoadThreadDone(void) {
     return OS_IsThreadTerminated(&g_GFLSoundThread);
 }
 
-BOOL GFL_SndBGMLoadStep(u32 seq, u32 *step, BOOL start) {
+BOOL GFL_SoundBGMLoadStep(u32 seq, u32 *step, BOOL start) {
     if (start == TRUE) {
         StopBGM();
         StopLoadThread();
@@ -639,7 +639,7 @@ BOOL GFL_SndBGMLoadStep(u32 seq, u32 *step, BOOL start) {
     return FALSE;
 }
 
-BOOL GFL_SndBGMSetLoadedData(void *sequenceData, void *bankData, u32 seq) {
+BOOL GFL_SoundBGMSetLoadedData(void *sequenceData, void *bankData, u32 seq) {
     const NNSSndArcSeqInfo *seqInfo = NNS_SndArcGetSeqInfo(seq);
     u32 sequenceFileId = seqInfo->fileId;
     const NNSSndArcBankInfo *bankInfo = NNS_SndArcGetBankInfo(seqInfo->param.bankNo);
@@ -660,7 +660,7 @@ BOOL GFL_SndBGMSetLoadedData(void *sequenceData, void *bankData, u32 seq) {
     return TRUE;
 }
 
-BOOL GFL_SndReplaceWave(u16 waveArc, u16 index, const SNDWaveArc *srcWaveArc, u16 srcIndex) {
+BOOL GFL_SoundReplaceWave(u16 waveArc, u16 index, const SNDWaveArc *srcWaveArc, u16 srcIndex) {
     const NNSSndArcWaveArcInfo *info = NNS_SndArcGetWaveArcInfo(waveArc);
     SNDWaveArc *loaded;
 
@@ -675,18 +675,18 @@ BOOL GFL_SndReplaceWave(u16 waveArc, u16 index, const SNDWaveArc *srcWaveArc, u1
     return TRUE;
 }
 
-void GFL_SndBGMStartSeq(u16 seq) {
+void GFL_SoundBGMStartSequence(u16 seq) {
     NNS_SndArcPlayerStartSeq(GFL_SoundBGMStack_GetHandle(), seq);
 }
 
-void GFL_SndBGMStopSeq(void) {
+void GFL_SoundBGMStopSequence(void) {
     NNS_SndPlayerStopSeq(GFL_SoundBGMStack_GetHandle(), 0);
     GFL_SoundBGMStack_FreeSequence();
 }
 
-// Clears the addresses of the files of bank 0x3f2 and sequence SEQ_BGM_SHINKA, as GFL_SndBGMSetLoadedData sets them
+// Clears the addresses of the files of bank 0x3f2 and sequence SEQ_BGM_SHINKA, as GFL_SoundBGMSetLoadedData sets them
 // to data in memory
-void GFL_SndBGMClearLoadedData(void) {
+void GFL_SoundBGMClearLoadedData(void) {
     u32 bankFileId = NNS_SndArcGetBankInfo(0x3f2)->fileId;
     u32 sequenceFileId = NNS_SndArcGetSeqInfo(SEQ_BGM_SHINKA)->fileId;
 

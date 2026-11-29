@@ -127,8 +127,8 @@ typedef struct {
     BeaconDetailGraphic *graphic;
     ArcTool *arc;
     ArcTool *trainerArc;
-    BeaconDetailObjResource iconRes;
-    BeaconDetailObjResource trainerRes[BEACON_DETAIL_PANEL_COUNT];
+    BeaconDetailObjResource iconResource;
+    BeaconDetailObjResource trainerResource[BEACON_DETAIL_PANEL_COUNT];
     // The map's trainer, whose characters and palette are replaced with those of the sender's view
     BeaconDetailObjResource unionResource;
     BeaconDetailChars unionChars[BEACON_DETAIL_UNION_VIEW_COUNT];
@@ -146,7 +146,7 @@ typedef struct {
     StrBuf *unk144;
     // What the sender was doing and when the beacon came, over the map
     BeaconDetailWindow infoWindow;
-    PMSDraw *pmsDraw;
+    PMSDraw *easyChatDraw;
     BeaconDetailPanel panels[BEACON_DETAIL_PANEL_COUNT];
     // Where the sender is on the map, when the map has the place
     s16 markerX;

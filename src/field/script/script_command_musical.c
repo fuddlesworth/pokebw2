@@ -131,7 +131,7 @@ BOOL ScriptCommand_Musical_MusicalCallDressUp(VM *vm, FieldScriptEnv *env) {
     GSYS_GetField(gsys);
     slot = ScriptReadAny(vm, env);
     save = getMusicalInfoBlkAddress(gameData);
-    poke = MusicalSystem_InitPokeFromPkm(PokeParty_GetPkm(GameData_GetParty(gameData), slot), HEAPID_GAMEEVENT);
+    poke = MusicalSystem_InitPokemonFromPkm(PokemonParty_GetPkm(GameData_GetParty(gameData), slot), HEAPID_GAMEEVENT);
     event = GameEvent_Create(gsys, NULL, MusicalDressUpEvent_Callback, sizeof(MusicalDressUpEvent));
     data = GameEvent_GetData(event);
     MI_CpuFill8(data, 0, sizeof(MusicalDressUpEvent));
@@ -273,16 +273,16 @@ BOOL ScriptCommand_Musical_MusicalGetInfo(VM *vm, FieldScriptEnv *env) {
     case MUSICAL_INFO_CAN_JOIN_COUNT:
         count = 0;
         party = GameData_GetParty(gameData);
-        value = PokeParty_GetPkmCount(party);
+        value = PokemonParty_GetPkmCount(party);
         for (i = 0; i < value; i++) {
-            if (MusicalSystem_CanJoin(PokeParty_GetPkm(party, i)) == TRUE) {
+            if (MusicalSystem_CanJoin(PokemonParty_GetPkm(party, i)) == TRUE) {
                 count++;
             }
         }
         *result = count;
         break;
     case MUSICAL_INFO_CAN_JOIN_POKEMON:
-        if (MusicalSystem_CanJoin(PokeParty_GetPkm(GameData_GetParty(gameData), arg)) == TRUE) {
+        if (MusicalSystem_CanJoin(PokemonParty_GetPkm(GameData_GetParty(gameData), arg)) == TRUE) {
             *result = TRUE;
         } else {
             *result = FALSE;
@@ -298,7 +298,7 @@ BOOL ScriptCommand_Musical_MusicalGetInfo(VM *vm, FieldScriptEnv *env) {
         }
         break;
     case MUSICAL_INFO_HAS_DISTANCE_PROGRAM:
-        if (MusicalSave_HasDistProgram(save) == TRUE) {
+        if (MusicalSave_HasDistanceProgram(save) == TRUE) {
             *result = TRUE;
         } else {
             *result = FALSE;
@@ -312,7 +312,7 @@ BOOL ScriptCommand_Musical_MusicalGetInfo(VM *vm, FieldScriptEnv *env) {
         }
         break;
     case MUSICAL_INFO_PLAYER_POSITION:
-        *result = MusicalEvent_GetPlayerPos(event);
+        *result = MusicalEvent_GetPlayerPosition(event);
         break;
     case MUSICAL_INFO_MAX_POINTS:
         *result = MusicalEvent_GetMaxPoints(event);
@@ -330,7 +330,7 @@ BOOL ScriptCommand_Musical_MusicalGetInfo(VM *vm, FieldScriptEnv *env) {
         *result = MusicalEvent_GetTopPropKind(event);
         break;
     case MUSICAL_INFO_POSITION_AT_RANK:
-        *result = MusicalEvent_GetPosAtRank(event, arg);
+        *result = MusicalEvent_GetPositionAtRank(event, arg);
         break;
     case MUSICAL_INFO_BEST_PROP_KIND:
         *result = MusicalEvent_GetBestPropKind(event, arg);
@@ -417,47 +417,47 @@ BOOL ScriptCommand_Musical_WordSetMusicalInfo(VM *vm, FieldScriptEnv *env) {
     switch (kind) {
     case MUSICAL_WORD_NAME:
         save = getMusicalInfoBlkAddress(FieldScriptEnv_GetGameData(env));
-        str = GFL_StrBufCreate(0x26, heapId);
-        GFL_StrBufLoadFixedString(str, MusicalSave_GetName(save), 0x26);
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, str, 0, 1, 2);
-        GFL_StrBufFree(str);
+        str = GFL_StringBufCreate(0x26, heapId);
+        GFL_StringBufLoadFixedString(str, MusicalSave_GetName(save), 0x26);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, str, 0, 1, 2);
+        GFL_StringBufFree(str);
         break;
     case MUSICAL_WORD_PROP_NAME:
     case MUSICAL_WORD_PROP_NAME_ARTICLE:
         if (kind == MUSICAL_WORD_PROP_NAME) {
-            msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_PROP_NAMES, heapId);
+            msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_PROP_NAMES, heapId);
         } else {
-            msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SCRCMD_MUSICAL, heapId);
+            msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SCRCMD_MUSICAL, heapId);
         }
-        str = GFL_MsgDataLoadStrbufNew(msgData, arg + 3);
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, str, 0, 1, 2);
-        GFL_StrBufFree(str);
-        GFL_MsgDataFree(msgData);
+        str = GFL_MessageDataLoadStringBufferNew(msgData, arg + 3);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, str, 0, 1, 2);
+        GFL_StringBufFree(str);
+        GFL_MessageDataFree(msgData);
         break;
     case MUSICAL_WORD_PROGRAM_TITLE:
         str = MusicalEvent_GetProgramTitle(GameData_GetMusicalCommWork(gameData)->event, heapId);
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, str, 0, 1, 2);
-        GFL_StrBufFree(str);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, str, 0, 1, 2);
+        GFL_StringBufFree(str);
         break;
     case MUSICAL_WORD_AUDIENCE:
-        msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_INFO_WORDS, heapId);
-        str = GFL_MsgDataLoadStrbufNew(msgData, arg);
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, str, 0, 1, 2);
-        GFL_StrBufFree(str);
-        GFL_MsgDataFree(msgData);
+        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_INFO_WORDS, heapId);
+        str = GFL_MessageDataLoadStringBufferNew(msgData, arg);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, str, 0, 1, 2);
+        GFL_StringBufFree(str);
+        GFL_MessageDataFree(msgData);
         break;
     case MUSICAL_WORD_STYLE:
-        msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_INFO_WORDS, heapId);
-        str = GFL_MsgDataLoadStrbufNew(msgData, arg + 4);
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, str, 0, 1, 2);
-        GFL_StrBufFree(str);
-        GFL_MsgDataFree(msgData);
+        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_INFO_WORDS, heapId);
+        str = GFL_MessageDataLoadStringBufferNew(msgData, arg + 4);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, str, 0, 1, 2);
+        GFL_StringBufFree(str);
+        GFL_MessageDataFree(msgData);
         break;
     case MUSICAL_WORD_OWNER_NAME:
         MusicalEvent_WordSetOwnerName(GameData_GetMusicalCommWork(gameData)->event, arg, wordSet, wordIndex);
         break;
     case MUSICAL_WORD_POKEMON_NAME:
-        MusicalEvent_WordSetPokeName(GameData_GetMusicalCommWork(gameData)->event, arg, wordSet, wordIndex);
+        MusicalEvent_WordSetPokemonName(GameData_GetMusicalCommWork(gameData)->event, arg, wordSet, wordIndex);
         break;
     case MUSICAL_WORD_RANKING:
         musical = getMusicalInfoBlkAddress(FieldScriptEnv_GetGameData(env));
@@ -496,13 +496,13 @@ BOOL ScriptCommand_Musical_WordSetMusicalInfo(VM *vm, FieldScriptEnv *env) {
         } else {
             messages[2] = order[3] + 4;
         }
-        msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_INFO_WORDS, heapId);
+        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_INFO_WORDS, heapId);
         for (i = 0; i < 3; i++) {
-            str = GFL_MsgDataLoadStrbufNew(msgData, messages[i]);
-            GFL_WordSetSetStrbuf(wordSet, i, str, 0, 1, 2);
-            GFL_StrBufFree(str);
+            str = GFL_MessageDataLoadStringBufferNew(msgData, messages[i]);
+            GFL_WordSetSetStringBuffer(wordSet, i, str, 0, 1, 2);
+            GFL_StringBufFree(str);
         }
-        GFL_MsgDataFree(msgData);
+        GFL_MessageDataFree(msgData);
         break;
     }
     return FALSE;
@@ -588,7 +588,7 @@ BOOL ScriptCommand_Musical_MusicalComm(VM *vm, FieldScriptEnv *env) {
         allowed = TRUE;
         if (commWork->comm != NULL && arg == 0x8e) {
             for (i = 0; i < 4; i++) {
-                info = MusComm_GetPlayerInfo(commWork->comm, i);
+                info = MusicalComm_GetPlayerInfo(commWork->comm, i);
                 if (info != NULL &&
                     (u32)(PlayerInfo_GetVersion(info) - VERSION_WHITE) <= VERSION_BLACK - VERSION_WHITE) {
                     allowed = FALSE;
@@ -600,7 +600,7 @@ BOOL ScriptCommand_Musical_MusicalComm(VM *vm, FieldScriptEnv *env) {
         }
         if (allowed) {
             commWork->value = arg;
-            MusComm_SendTiming(commWork->comm, commWork->value);
+            MusicalComm_SendTiming(commWork->comm, commWork->value);
             VM_SetNativeCallback(vm, ScriptNative_MusicalTimingWait);
             return TRUE;
         }
@@ -627,7 +627,7 @@ BOOL ScriptCommand_Musical_MusicalComm(VM *vm, FieldScriptEnv *env) {
         holder->work = commWork;
         commWork->result = result;
         commWork->ircMatch.gameData = gameData;
-        commWork->ircMatch.musicalNetInit = MusComm_GetNetInitData(gameData);
+        commWork->ircMatch.musicalNetInit = MusicalComm_GetNetInitData(gameData);
         commWork->ircMatch.netError = 0;
         if (arg == 0) {
             commWork->ircMatch.result = IRCBATTLEMATCH_MODE_MUSICAL_ARG0;
@@ -705,12 +705,12 @@ void MusicalCommWork_Free(MusicalCommWork *work, GameData *gameData) {
 }
 
 void MusicalCommWork_BootComm(MusicalCommWork *work, GameSystem *gsys, GameCommSys *comm, u16 value) {
-    MusComm_Boot(HEAPID_GAMEEVENT, gsys, comm, value);
+    MusicalComm_Boot(HEAPID_GAMEEVENT, gsys, comm, value);
 }
 
 void MusicalCommWork_QuitComm(MusicalCommWork *work) {
     if (work->comm != NULL) {
-        MusComm_Quit(work->comm);
+        MusicalComm_Quit(work->comm);
         work->comm = NULL;
     }
 }
@@ -740,7 +740,7 @@ GameEventReturnCode MusicalCallEvent_Callback(GameEvent *event, u32 *state, void
         break;
     case MUSICAL_CALL_STEP_WAIT_COMM_END:
         comm = GSYS_GetGameCommSystem(GameEvent_GetGameSystem(event));
-        if (data->online && GameCommSys_BootCheck(comm)) {
+        if (data->online && GameCommSystem_BootCheck(comm)) {
             break;
         }
         (*state)++;
@@ -777,11 +777,11 @@ GameEventReturnCode MusicalDressUpEvent_Callback(GameEvent *event, u32 *state, v
         (*state)++;
         break;
     case 3:
-        GSYS_QueueProc(gsys, OVERLAY_NONE, &MUSICAL_DRESSUP_PROC_FUNCTIONS, data->param);
+        GSYS_QueueProc(gsys, OVERLAY_NONE, &MUSICAL_DRESS_UP_PROC_FUNCTIONS, data->param);
         (*state)++;
         break;
     case 4:
-        if (GSYS_GetProcMgrState(gsys)) {
+        if (GSYS_GetProcManagerState(gsys)) {
             break;
         }
         (*state)++;
@@ -812,7 +812,7 @@ void MusicalIrcMatch_OnReturn(void *arg) {
     if (holder->work->ircMatch.result != IRCBATTLEMATCH_RESULT_QUIT &&
         holder->work->ircMatch.result != IRCBATTLEMATCH_RESULT_BACK) {
         *holder->work->result = 1;
-        MusComm_RegisterCommands(holder->work->comm);
+        MusicalComm_RegisterCommands(holder->work->comm);
     } else {
         *holder->work->result = 0;
     }
@@ -831,7 +831,7 @@ BOOL ScriptNative_MusicalLeaderMenuWait(VM *vm, void *arg) {
     switch (choice) {
     case COMM_ENTRY_MENU_DONE:
         *commWork->result = 0;
-        MusComm_UpdateRole(commWork->comm);
+        MusicalComm_UpdateRole(commWork->comm);
         done = TRUE;
         break;
     case COMM_ENTRY_MENU_CANCELLED:
@@ -861,7 +861,7 @@ BOOL ScriptNative_MusicalSelectLeaderMenuWait(VM *vm, void *arg) {
     switch (CommEntryMenu_Update(commWork->menu)) {
     case COMM_ENTRY_MENU_DONE:
         *commWork->result = 3;
-        MusComm_UpdateRole(commWork->comm);
+        MusicalComm_UpdateRole(commWork->comm);
         done = TRUE;
         break;
     case COMM_ENTRY_MENU_CANCELLED:
@@ -892,7 +892,7 @@ BOOL ScriptNative_MusicalTimingWait(VM *vm, void *arg) {
             return TRUE;
         }
     }
-    if (MusComm_IsTimingReached(commWork->comm, commWork->value) == TRUE) {
+    if (MusicalComm_IsTimingReached(commWork->comm, commWork->value) == TRUE) {
         return TRUE;
     }
     return FALSE;
@@ -908,7 +908,7 @@ BOOL ScriptNative_MusicalScriptRecvWait(VM *vm, void *arg) {
     if (MusicalEvent_IsNetError(commWork->event) == TRUE) {
         return TRUE;
     }
-    if (MusComm_IsScriptReceived(commWork->comm) == TRUE) {
+    if (MusicalComm_IsScriptReceived(commWork->comm) == TRUE) {
         return TRUE;
     }
     return FALSE;
@@ -926,8 +926,8 @@ BOOL ScriptNative_MusicalCommBootWait(VM *vm, void *arg) {
     gameData = FieldScriptEnv_GetGameData(env);
     comm = GSYS_GetGameCommSystem(gsys);
     commWork = GameData_GetMusicalCommWork(gameData);
-    if (GameCommSys_BootCheck(comm) == GAME_COMM_NO_MUSICAL) {
-        commWork->comm = GameCommSys_GetWork(comm);
+    if (GameCommSystem_BootCheck(comm) == GAME_COMM_NO_MUSICAL) {
+        commWork->comm = GameCommSystem_GetWork(comm);
         return TRUE;
     }
     return FALSE;
@@ -951,7 +951,7 @@ BOOL ScriptNative_MusicalCommEndWait(VM *vm, void *arg) {
             return TRUE;
         }
     }
-    if (GameCommSys_BootCheck(comm) == GAME_COMM_NO_NULL) {
+    if (GameCommSystem_BootCheck(comm) == GAME_COMM_NO_NULL) {
         return TRUE;
     }
     return FALSE;
@@ -967,7 +967,7 @@ BOOL ScriptNative_MusicalPokesRecvWait(VM *vm, void *arg) {
     if (MusicalEvent_IsNetError(commWork->event) == TRUE) {
         return TRUE;
     }
-    if (MusComm_AreAllPokesReceived(commWork->comm) == TRUE) {
+    if (MusicalComm_AreAllPokesReceived(commWork->comm) == TRUE) {
         return TRUE;
     }
     return FALSE;
@@ -1006,8 +1006,8 @@ BOOL ScriptCommand_Musical_DreamWorldItems(VM *vm, FieldScriptEnv *env) {
         PdwPostman_ReceiveItems(gameData, heapId, dreamWorld);
         break;
     case DREAM_WORLD_ITEMS_ITEM_NAME:
-        loadItemsNameToStrbuf(ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env)), 0,
-                              PdwPostman_GetUnreceivableItem(gameData, heapId, dreamWorld, *result));
+        loadItemsNameToStringBuffer(ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env)), 0,
+                                    PdwPostman_GetUnreceivableItem(gameData, heapId, dreamWorld, *result));
         break;
     case DREAM_WORLD_ITEMS_COUNT_UNRECEIVABLE:
         *result = PdwPostman_CountUnreceivable(gameData, heapId, dreamWorld);

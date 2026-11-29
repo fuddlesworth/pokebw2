@@ -12,11 +12,12 @@
 // are ours, guessed
 
 int WorldTrade_Status_Init(WorldTradeWork *wk, int seq) {
-    PStatusParam *status;
+    PokemonStatusParam *status;
 
     WorldTrade_ExitGraphics(wk);
-    wk->subProcParam = GFL_HeapAllocate(HEAPID_WORLDTRADE, sizeof(PStatusParam), FALSE, "worldtrade_status.c", 76);
-    MI_CpuFill8(wk->subProcParam, 0, sizeof(PStatusParam));
+    wk->subProcParam =
+        GFL_HeapAllocate(HEAPID_WORLDTRADE, sizeof(PokemonStatusParam), FALSE, "worldtrade_status.c", 76);
+    MI_CpuFill8(wk->subProcParam, 0, sizeof(PokemonStatusParam));
     status = wk->subProcParam;
     status->trainerData = wk->param->config;
     status->gameData = GSYS_GetGameData(wk->param->gsys);
@@ -55,7 +56,7 @@ int WorldTrade_Status_Main(WorldTradeWork *wk, int seq) {
 }
 
 int WorldTrade_Status_End(WorldTradeWork *wk, int seq) {
-    wk->boxCursorPosition = ((PStatusParam *)wk->subProcParam)->partyIndex;
+    wk->boxCursorPosition = ((PokemonStatusParam *)wk->subProcParam)->partyIndex;
     GFL_HeapFree(wk->subProcParam);
     WorldTrade_InitGraphics(wk);
     WorldTrade_SubProcessUpdate(wk);

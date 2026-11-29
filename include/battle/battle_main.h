@@ -76,7 +76,7 @@ typedef struct {
     u32 aiFlags;
     u16 items[4];
     // The phrases the trainer says on winning and on losing
-    PMSData winWords;
+    PMSData windowWords;
     PMSData loseWords;
 } BattleTrainerData;
 
@@ -139,7 +139,7 @@ typedef struct {
     // The move the player's first action must use for rule 2's win (CheckScriptedBattleRules)
     s16 requiredMove;
     u8 unk18[0xc];
-    // The field of the movie, which btlv_effect.c passes to BtlvField_Create
+    // The field of the movie, which btlv_effect.c passes to BattleViewField_Create
     s16 field;
     u8 unk26[0xa];
     BattleStudioTurnEvent turnEvents[3];
@@ -188,7 +188,7 @@ struct BtlMainModule {
     BattleClientIDList clientIdList;
     BattleMainSequence seq;
     // The sequence of the link battle's setup step being run, and the brightness of the exit's fade
-    s32 subSeq;
+    s32 subSequence;
     BOOL (*mainFunction)(BtlMainModule *mainModule);
     u16 heapId;
     u8 padding46A;
@@ -219,17 +219,17 @@ struct BtlMainModule {
 };
 
 // Swan's names for these two take the main module, whose first field points to the BtlSetup
-u32 BtlSetup_GetBattleStyle(BtlMainModule *mainModule);
+u32 BattleSetup_GetBattleStyle(BtlMainModule *mainModule);
 u32 IsBattleSceneOff(BtlMainModule *mainModule);
 u8 GetBadgeCount(BtlMainModule *mainModule);
-u32 BtlSetup_GetBattleType(BtlMainModule *mainModule);
+u32 BattleSetup_GetBattleType(BtlMainModule *mainModule);
 u8 GetMultiMode(BtlMainModule *mainModule);
 u8 GetCommMode(BtlMainModule *mainModule);
 BOOL IsMultiMode(BtlMainModule *mainModule);
 u16 GetWindowBGM(BtlMainModule *mainModule);
 u16 GetStudioEndingBGM0(BtlMainModule *mainModule);
 u16 GetStudioEndingBGM2(BtlMainModule *mainModule);
-u32 BtlSetup_IsBattleType(BtlMainModule *mainModule, u32 flag);
+u32 BattleSetup_IsBattleType(BtlMainModule *mainModule, u32 flag);
 u8 IsRecordPlayMode(BtlMainModule *mainModule);
 void BattleMain_StoreSlotNthResult(BtlMainModule *mainModule, u8 pos);
 void SetBattleResult(BtlMainModule *mainModule, u32 result);
@@ -292,7 +292,7 @@ enum {
 
 // The client ID that means no client: what GetAllyClientID returns when that client does not exist, and what a
 // position or a list holds while it has no client
-#define BTL_CLIENT_NONE 4
+#define BATTLE_CLIENT_NONE 4
 
 u8 ExpandPositionFlags(BtlMainModule *mainModule, u16 positionFlags, u8 *out);
 u8 GetOpposingPosition(BtlMainModule *mainModule, u8 pos, u8 index);
@@ -327,8 +327,8 @@ u8 GetSideFromOpposingMonID(u8 monId);
 u8 GetOpposingSide(u8 side);
 // Returns the opponent-position lookup entry for a battle position.
 const AdjacentOpponentData *GetAdjacentOpponentData(u8 pos);
-// Whether pos2 is an opponent next to pos1 in a triple battle
-BOOL IsAdjacentOpponent(u8 pos1, u8 pos2);
+// Whether pos2 is an opponent next to position1 in a triple battle
+BOOL IsAdjacentOpponent(u8 position1, u8 pos2);
 BattleParty *GetClientParty(BtlPokeCon *pokemonCon, u32 clientId);
 BattleParty *GetPartyData(BtlPokeCon *pokemonCon, u32 clientId);
 
@@ -384,7 +384,7 @@ u8 GetPlayerMultiTrainerIndex(BtlMainModule *mainModule);
 BagSave *GetBagSave(BtlMainModule *mainModule);
 BagCursor *GetBagCursor(BtlMainModule *mainModule);
 BOOL IsRecordingEnabled(BtlMainModule *mainModule);
-u32 BtlSetup_GetAlternateFieldVariant(BtlMainModule *mainModule);
+u32 BattleSetup_GetAlternateFieldVariant(BtlMainModule *mainModule);
 u8 GetStudioMovieId(BtlMainModule *mainModule);
 u32 IsStudioSkipDisabled(BtlMainModule *mainModule);
 void SetRecordPlayQuit(BtlMainModule *mainModule);
@@ -498,6 +498,6 @@ BOOL BattleMain_MainLoopAlone(BtlMainModule *mainModule);
 BOOL BattleMain_MainLoopCommServer(BtlMainModule *mainModule);
 BOOL BattleMain_MainLoopCommClient(BtlMainModule *mainModule);
 void TrainerData_SetFromSetup(BattleTrainerData *trainer, const BtlSetupTrainer *src);
-void TrainerData_SetFromComm(BattleTrainerData *trainer, const BtlCommTrainerData *src);
+void TrainerData_SetFromComm(BattleTrainerData *trainer, const BattleCommTrainerData *src);
 
 #endif // POKEBW2_BATTLE_BATTLE_MAIN_H

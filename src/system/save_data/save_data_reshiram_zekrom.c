@@ -11,26 +11,26 @@ u32 ReshiramZekromSave_GetSize(void) {
     return sizeof(ReshZekSave);
 }
 
-void ReshiramZekromSave_Init(ReshZekSave *reshZek) {
-    CityState_Init(&reshZek->cityState);
+void ReshiramZekromSave_Init(ReshZekSave *reshiramZekrom) {
+    CityState_Init(&reshiramZekrom->cityState);
 }
 
 ReshZekSave *getReshiramZekromBlkAddress(SaveControl *save) {
     return SaveControl_GetBlockPtr(save, SAVE_BLOCK_RESHIRAM_ZEKROM);
 }
 
-void ReshiramZekromSave_SetCityState(ReshZekSave *reshZek, const CityState *src) {
-    MI_CpuCopy8(src, &reshZek->cityState, sizeof(reshZek->cityState));
+void ReshiramZekromSave_SetCityState(ReshZekSave *reshiramZekrom, const CityState *src) {
+    MI_CpuCopy8(src, &reshiramZekrom->cityState, sizeof(reshiramZekrom->cityState));
 }
 
-void ReshiramZekromSave_GetCityState(ReshZekSave *reshZek, CityState *dest) {
-    MI_CpuCopy8(&reshZek->cityState, dest, sizeof(reshZek->cityState));
+void ReshiramZekromSave_GetCityState(ReshZekSave *reshiramZekrom, CityState *dest) {
+    MI_CpuCopy8(&reshiramZekrom->cityState, dest, sizeof(reshiramZekrom->cityState));
 }
 
-PartyPkm *ReshZekSave_GetPkm(ReshZekSave *reshZek) {
-    return &reshZek->pkm;
+PartyPkm *ReshiramZekromSave_GetPkm(ReshZekSave *reshiramZekrom) {
+    return &reshiramZekrom->pkm;
 }
 
-void ReshZekSave_SetPkm(ReshZekSave *reshZek, const PartyPkm *pkm) {
-    copyPartyPkm(pkm, &reshZek->pkm);
+void ReshiramZekromSave_SetPkm(ReshZekSave *reshiramZekrom, const PartyPkm *pkm) {
+    copyPartyPkm(pkm, &reshiramZekrom->pkm);
 }

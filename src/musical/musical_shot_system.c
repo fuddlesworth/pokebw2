@@ -47,9 +47,10 @@ GameProcFunctions MUSICAL_SHOT_PROC_FUNCTIONS = {
     MusicalShotSystem_Exit,
 };
 
-static const BGSysLCDConfig MUSICAL_SHOT_LCD_CONFIG = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
+static const BGSystemLCDConfig MUSICAL_SHOT_LCD_CONFIG = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                           GX_BG0_AS_3D };
 
-static const BGSysVRAMConfig MUSICAL_SHOT_VRAM_CONFIG = {
+static const BGSystemVRAMConfig MUSICAL_SHOT_VRAM_CONFIG = {
     GX_VRAM_BG_128_D,    GX_VRAM_BGEXTPLTT_23_G,  GX_VRAM_SUB_BG_32_H,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_16_F,    GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_012_ABC, GX_VRAM_TEXPLTT_0123_E,  GX_OBJVRAMMODE_CHAR_1D_32K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -93,7 +94,7 @@ static BOOL MusicalShotSystem_Init(GameProc *proc, u32 *state, void *param, void
         shot->title[9] = 0x30bf;
         shot->title[10] = 0x30fc;
         shot->title[11] = 0x30ea;
-        shot->title[12] = GFL_StrBufGetTerminator();
+        shot->title[12] = GFL_StringBufGetTerminator();
         shot->pokes[0].species = SPECIES_RESHIRAM;
         shot->pokes[1].species = SPECIES_RESHIRAM;
         shot->pokes[2].species = SPECIES_RESHIRAM;
@@ -150,7 +151,7 @@ static BOOL MusicalShotSystem_Init(GameProc *proc, u32 *state, void *param, void
     }
     sys->vblankTcb = GFL_VBlankTCBAdd(MusicalShotSystem_VBlank, sys, 0x40);
     MusicalShotSystem_InitGraphics(sys);
-    sys->photo = MusShotPhoto_Create(sys->param->shot, sys->heapId);
+    sys->photo = MusicalShotPhoto_Create(sys->param->shot, sys->heapId);
     sys->info =
         MusicalShotInfo_Create(sys->param->shot, sys->param->save, sys->param->askSave, sys->param->comm, sys->heapId);
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, sys->heapId);
@@ -167,7 +168,7 @@ static BOOL MusicalShotSystem_Exit(GameProc *proc, u32 *state, void *param, void
     GXS_SetMasterBrightness(-16);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 0, 0, 31, 31);
     MusicalShotInfo_Delete(sys->info);
-    MusShotPhoto_Delete(sys->photo);
+    MusicalShotPhoto_Delete(sys->photo);
     MusicalShotSystem_ExitGraphics(sys);
     GFL_TCBRemove(sys->vblankTcb);
     if (sys->param->loadComm == TRUE) {
@@ -189,9 +190,9 @@ static BOOL MusicalShotSystem_Exit(GameProc *proc, u32 *state, void *param, void
 static BOOL MusicalShotSystem_Main(GameProc *proc, u32 *state, void *param, void *work) {
     MusicalShotSystem *sys = work;
 
-    MusShotPhoto_Main(sys->photo);
+    MusicalShotPhoto_Main(sys->photo);
     MusicalShotInfo_Main(sys->info);
-    ClActSys_Draw();
+    CellActorSystem_Draw();
     if (MusicalShotInfo_IsFinished(sys->info) == TRUE) {
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, sys->heapId);
         return TRUE;
@@ -200,12 +201,12 @@ static BOOL MusicalShotSystem_Main(GameProc *proc, u32 *state, void *param, void
 }
 
 static void MusicalShotSystem_VBlank(TCB *tcb, void *data) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static void MusicalShotSystem_InitGraphics(MusicalShotSystem *sys) {
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
     Wipe_SetScreenCovered(0, WIPE_COLOR_BLACK);
@@ -213,16 +214,16 @@ static void MusicalShotSystem_InitGraphics(MusicalShotSystem *sys) {
     Wipe_HideWindows(0);
     Wipe_HideWindows(1);
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
-    GFL_BGSysSetVRAMBanks(&MUSICAL_SHOT_VRAM_CONFIG);
-    GFL_BGSysCreate(sys->heapId);
-    BmpWin_InitAllocator(sys->heapId);
-    GFL_BGSysSetLCDConfig(&MUSICAL_SHOT_LCD_CONFIG);
-    ClActSys_Create(&gClActSysSetupSplitScreens, &MUSICAL_SHOT_VRAM_CONFIG, sys->heapId);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetVRAMBanks(&MUSICAL_SHOT_VRAM_CONFIG);
+    GFL_BGSystemCreate(sys->heapId);
+    BmpWindow_InitAllocator(sys->heapId);
+    GFL_BGSystemSetLCDConfig(&MUSICAL_SHOT_LCD_CONFIG);
+    CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, &MUSICAL_SHOT_VRAM_CONFIG, sys->heapId);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void MusicalShotSystem_ExitGraphics(MusicalShotSystem *sys) {
-    ClActSys_Delete();
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    CellActorSystem_Delete();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
 }

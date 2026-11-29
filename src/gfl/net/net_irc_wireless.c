@@ -52,7 +52,7 @@ typedef struct {
     u8 netId;
     // The ID to use in place of netId, plus 1, or 0
     u8 netIdOverride;
-    u8 maxConnectNum;
+    u8 maxConnectNumber;
     // How many machines linked over infrared
     u8 linkedCount;
     u8 state;
@@ -132,7 +132,7 @@ const GFLNetInitData *NetIw_Start(const GFLNetInitData *pNetInit, void *work) {
     sys->aNetInit.getBeaconSize = NetIw_GetBeaconSize;
     sys->bMPMode = sys->aNetInit.bMPMode;
     sys->aNetInit.bMPMode = FALSE;
-    sys->maxConnectNum = sys->aNetInit.maxConnectNum;
+    sys->maxConnectNumber = sys->aNetInit.maxConnectNumber;
     NetIwSystem = sys;
     GCTX_HIDBlockSleep(0x20);
     return &NetIwSystem->aNetInit;
@@ -273,10 +273,11 @@ void NetIw_Update(void) {
             if (NetIwSystem->irEndedCallback != NULL) {
                 NetIwSystem->irEndedCallback(NetIwSystem->work);
             }
-            if (sys->netIdOverridden && sys->aNetInit.maxConnectNum == _FOUR_MACHINE_GAME_NUMBER && sys->netId == 0) {
+            if (sys->netIdOverridden && sys->aNetInit.maxConnectNumber == _FOUR_MACHINE_GAME_NUMBER &&
+                sys->netId == 0) {
                 NetIw_SetState(sys, NETIW_STATE_START_LINK_AGAIN);
                 sys->linkedCount++;
-            } else if (sys->netId == 0 && sys->aNetInit.maxConnectNum == _FOUR_MACHINE_GAME_NUMBER) {
+            } else if (sys->netId == 0 && sys->aNetInit.maxConnectNumber == _FOUR_MACHINE_GAME_NUMBER) {
                 sys->linkedCount++;
                 GFL_NetExit(NULL);
                 sys->linkChangedCallback(sys->work, TRUE);
@@ -351,7 +352,7 @@ void NetIw_Update(void) {
             if (sys->netId == 0) {
                 GFL_NetStartServer();
                 NetIw_SetState(sys, NETIW_STATE_SEND_NEGOTIATION);
-            } else if (sys->aNetInit.maxConnectNum == _FOUR_MACHINE_GAME_NUMBER) {
+            } else if (sys->aNetInit.maxConnectNumber == _FOUR_MACHINE_GAME_NUMBER) {
                 GFL_NetStartScan();
                 NetIw_SetState(sys, NETIW_STATE_FIND_PARENT_BEACON);
             } else {
@@ -399,7 +400,7 @@ void NetIw_Update(void) {
                 sys->connectCallback(sys->work);
             }
             NetIw_FreeIfIdle();
-        } else if (NetHandle_CountNegotiated() >= sys->maxConnectNum) {
+        } else if (NetHandle_CountNegotiated() >= sys->maxConnectNumber) {
             if (sys->connectCallback != NULL) {
                 sys->connectCallback(sys->work);
             }
@@ -502,7 +503,7 @@ BOOL NetIw_FinishCollecting(void) {
         return FALSE;
     }
     if (NetIwSystem->state == NETIW_STATE_LINK_AGAIN_CONNECTED) {
-        NetIwSystem->maxConnectNum = NetIwSystem->linkedCount + 1;
+        NetIwSystem->maxConnectNumber = NetIwSystem->linkedCount + 1;
         GFL_NetExit(NULL);
         NetIwSystem->state = NETIW_STATE_START_WIRELESS;
         return TRUE;

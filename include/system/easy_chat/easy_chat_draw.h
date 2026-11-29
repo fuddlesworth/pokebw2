@@ -16,38 +16,39 @@
 typedef struct {
     int x;
     int y;
-} PMSDrawPos;
+} EasyChatDrawPosition;
 
-// The actors are created on the unit, with the resources loaded for vramType (CLACT_VRAM_MAIN or _SUB), the icons'
+// The actors are created on the unit, with the resources loaded for vramType (CELL_ACTOR_VRAM_MAIN or _SUB), the icons'
 // palettes at OBJ palette palette
-PMSDraw *PMSDraw_Create(CellActorUnit *unit, u32 vramType, PrintQueue *queue, Font *font, u8 palette, u8 count,
-                        HeapID heapId);
-// Every frame: shows the icons once the text is printed, and moves them with the BG when PMSDraw_SetFollowScroll
+PMSDraw *EasyChatDraw_Create(CellActorUnit *unit, u32 vramType, PrintQueue *queue, Font *font, u8 palette, u8 count,
+                             HeapID heapId);
+// Every frame: shows the icons once the text is printed, and moves them with the BG when EasyChatDraw_SetFollowScroll
 // is on
-void PMSDraw_Main(PMSDraw *draw);
-void PMSDraw_Delete(PMSDraw *draw);
+void EasyChatDraw_Main(PMSDraw *draw);
+void EasyChatDraw_Delete(PMSDraw *draw);
 // Draws the sentence in slot into the window, at the top left of the window
-void PMSDraw_Print(PMSDraw *draw, BmpWin *window, const PMSData *sentence, u8 slot);
-void PMSDraw_PrintEx(PMSDraw *draw, BmpWin *window, const PMSData *sentence, u8 slot, const PMSDrawPos *pos);
+void EasyChatDraw_Print(PMSDraw *draw, BmpWin *window, const PMSData *sentence, u8 slot);
+void EasyChatDraw_PrintEx(PMSDraw *draw, BmpWin *window, const PMSData *sentence, u8 slot,
+                          const EasyChatDrawPosition *pos);
 // Whether every slot's text is printed
-BOOL PMSDraw_IsPrintEnd(PMSDraw *draw);
+BOOL EasyChatDraw_IsPrintEnd(PMSDraw *draw);
 // Clears the slot's window and hides its icons, and its screen too when clearScreen
-void PMSDraw_Clear(PMSDraw *draw, u8 slot, BOOL clearScreen);
+void EasyChatDraw_Clear(PMSDraw *draw, u8 slot, BOOL clearScreen);
 // Shows or hides the slot's window and icons
-void PMSDraw_SetVisible(PMSDraw *draw, u8 slot, BOOL visible);
+void EasyChatDraw_SetVisible(PMSDraw *draw, u8 slot, BOOL visible);
 // Whether the slot has a sentence drawn
-BOOL PMSDraw_IsDrawn(PMSDraw *draw, u8 slot);
+BOOL EasyChatDraw_IsDrawn(PMSDraw *draw, u8 slot);
 // Whether the slot's icons show once its text is printed
-void PMSDraw_SetIconVisible(PMSDraw *draw, u8 slot, BOOL visible);
+void EasyChatDraw_SetIconVisible(PMSDraw *draw, u8 slot, BOOL visible);
 // The OBJ mode of the slot's icons, GX_OAM_MODE_*
-void PMSDraw_SetObjMode(PMSDraw *draw, u8 slot, u32 mode);
+void EasyChatDraw_SetObjMode(PMSDraw *draw, u8 slot, u32 mode);
 // Copies the sentence drawn in slot src to slot dest, whose window has the same size
-void PMSDraw_Copy(PMSDraw *draw, u8 src, u8 dest);
+void EasyChatDraw_Copy(PMSDraw *draw, u8 src, u8 dest);
 // The color index the windows are filled with, 15 at first
-void PMSDraw_SetBackColor(PMSDraw *draw, u8 color);
+void EasyChatDraw_SetBackColor(PMSDraw *draw, u8 color);
 // The text color, a PRINT_COLOR, PRINT_COLOR(1, 2, 0) at first
-void PMSDraw_SetColor(PMSDraw *draw, u16 color);
+void EasyChatDraw_SetColor(PMSDraw *draw, u16 color);
 // Whether the icons follow their BG's scroll
-void PMSDraw_SetFollowScroll(PMSDraw *draw, BOOL follow);
+void EasyChatDraw_SetFollowScroll(PMSDraw *draw, BOOL follow);
 
 #endif // POKEBW2_SYSTEM_EASY_CHAT_EASY_CHAT_DRAW_H

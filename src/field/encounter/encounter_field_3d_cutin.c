@@ -336,7 +336,7 @@ static void EventFieldEffectPokemonSpriteSub_ConvertSprite(Fld3DCi *ci);
 Fld3DCi *Field3DCutin_Create(HeapID heapId, FieldParticle *particleSystem) {
     Fld3DCi *ci = GFL_HeapAllocate(heapId, sizeof(Fld3DCi), TRUE, "fld3d_ci.c", 481);
 
-    ci->mgr = GFL_G3DMgrCreate(8, 2, heapId);
+    ci->mgr = GFL_G3DManagerCreate(8, 2, heapId);
     ci->heapId = heapId;
     ci->particleSystem = particleSystem;
     ci->scene = -1;
@@ -361,12 +361,12 @@ Fld3DCi *Field3DCutin_Create(HeapID heapId, FieldParticle *particleSystem) {
 void Field3DCutin_Free(Fld3DCi *ci) {
     GFL_G3DCameraFree(ci->camera);
     GFL_G3DCameraFree(ci->camera2);
-    GFL_G3DMgrFree(ci->mgr);
+    GFL_G3DManagerFree(ci->mgr);
     GFL_HeapFree(ci);
 }
 
 static void Field3DCutin_LoadG3DScene(Fld3DCi *ci, const G3DSceneSetup *setup) {
-    ci->scene = GFL_G3DMgrNewScene(ci->mgr, setup);
+    ci->scene = GFL_G3DManagerNewScene(ci->mgr, setup);
     ci->srt.scale.x = FX32_ONE;
     ci->srt.scale.y = FX32_ONE;
     ci->srt.scale.z = FX32_ONE;
@@ -383,10 +383,10 @@ void Field3DCutin_Draw(Fld3DCi *ci) {
 
     GFL_G3DCameraFlush(ci->cameraSelect == 0 ? ci->camera : ci->camera2);
     if (ci->scene != -1) {
-        first = GFL_G3DMgrGetSceneFirstActorIdx(ci->mgr, ci->scene);
+        first = GFL_G3DManagerGetSceneFirstActorIdx(ci->mgr, ci->scene);
         count = GFL_G3DSceneGetNodeActorCount(ci->mgr, ci->scene);
         for (i = 0; i < count; i++) {
-            GFL_G3DSysDrawObj(GFL_G3DMgrGetActor(ci->mgr, first + i), &ci->srt);
+            GFL_G3DSystemDrawObj(GFL_G3DManagerGetActor(ci->mgr, first + i), &ci->srt);
         }
     }
 }
@@ -394,7 +394,7 @@ void Field3DCutin_Draw(Fld3DCi *ci) {
 GameEvent *EventFieldEffect_Create(GameSystem *gsys, Fld3DCi *ci, u8 effectId) {
     GameEvent *event;
 
-    if (GFL_HeapGetHighestAllocatableSize(HEAPID_FIELDMAP) < FIELD_EFFECT_HEAP_SIZES[effectId]) {
+    if (GFL_HeapGetHighestAllocatableSize(HEAPID_FIELD_MAP) < FIELD_EFFECT_HEAP_SIZES[effectId]) {
         return NULL;
     }
     ci->particleDone = 0;
@@ -413,7 +413,7 @@ GameEvent *EventFieldEffect_Create(GameSystem *gsys, Fld3DCi *ci, u8 effectId) {
 
 static GameEvent *EventFieldEffect_CreatePokemonSpriteCore(GameSystem *gsys, Fld3DCi *ci, u32 species, u32 form,
                                                            u32 sex, u32 rare, u32 egg) {
-    GameEvent *event = EventFieldEffect_Create(gsys, ci, FLD3DCI_POKE_SPRITE);
+    GameEvent *event = EventFieldEffect_Create(gsys, ci, FIELD_3D_CUTIN_POKEMON_SPRITE);
     PokemonSpriteParam *param;
 
     if (event == NULL) {
@@ -434,12 +434,12 @@ static GameEvent *EventFieldEffect_CreatePokemonSpriteCore(GameSystem *gsys, Fld
 }
 
 GameEvent *EventFieldEffect_CreatePokemonSprite(GameSystem *gsys, Fld3DCi *ci, u8 partySlot) {
-    PartyPkm *pkm = PokeParty_GetPkm(GameData_GetParty(GSYS_GetGameData(gsys)), partySlot);
-    u32 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    u32 form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-    u32 sex = PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
-    BOOL rare = PokeParty_IsRare(pkm);
-    u32 egg = PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL);
+    PartyPkm *pkm = PokemonParty_GetPkm(GameData_GetParty(GSYS_GetGameData(gsys)), partySlot);
+    u32 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    u32 form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    u32 sex = PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
+    BOOL rare = PokemonParty_IsRare(pkm);
+    u32 egg = PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL);
 
     return EventFieldEffect_CreatePokemonSpriteCore(gsys, ci, species, form, sex, rare, egg);
 }
@@ -461,7 +461,7 @@ GameEvent *EventFieldEffect_CreateBattleCutin(GameSystem *gsys, Fld3DCi *ci, u32
     data = GameEvent_GetData(event);
     Field3DCutin_InitEventData(ci, data);
     data->scene.param = param;
-    GFL_ArcSysReadRange(header, ARCID_FLD3D_CI_BITMAP, cutin->cutin, 0, 4);
+    GFL_ArcSystemReadRange(header, ARCID_FLD3D_CI_BITMAP, cutin->cutin, 0, 4);
     if (header[1] != 0 || header[0] != 0) {
         ci->callback = EventFieldEffectCutinSub_Callback;
     } else {
@@ -520,11 +520,11 @@ static GameEventReturnCode EventFieldEffect_Callback(GameEvent *event, u32 *stat
         break;
     case FIELD_3D_CUTIN_STATE_HIDE_ACTOR:
         (*state)++;
-        if (ci->effectId == FLD3DCI_FLY_OUT_MALE || ci->effectId == FLD3DCI_FLY_OUT_FEMALE) {
+        if (ci->effectId == FIELD_3D_CUTIN_FLY_OUT_MALE || ci->effectId == FIELD_3D_CUTIN_FLY_OUT_FEMALE) {
             SetActorHidden(FieldPlayer_GetActor(Field_GetPlayer(field)), TRUE);
             break;
         }
-        if (ci->effectId == FLD3DCI_ALDER_FLY) {
+        if (ci->effectId == FIELD_3D_CUTIN_ALDER_FLY) {
             FieldActor *actor = FindFieldActor(Field_GetActorSystem(field), ci->param.words[0]);
 
             if (actor != NULL) {
@@ -541,17 +541,17 @@ static GameEventReturnCode EventFieldEffect_Callback(GameEvent *event, u32 *stat
         if (ci->screenCapDone == 0) {
             break;
         }
-        GFL_BGSysSetBGPriority(0, 0);
-        GFL_BGSysSetBGPriority(2, 1);
+        GFL_BGSystemSetBGPriority(0, 0);
+        GFL_BGSystemSetBGPriority(2, 1);
         {
-            BGSysLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_5, GX_BGMODE_0, GX_BG0_AS_3D };
+            BGSystemLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_5, GX_BGMODE_0, GX_BG0_AS_3D };
 
-            GFL_BGSysSetLCDConfig(&lcdConfig);
+            GFL_BGSystemSetLCDConfig(&lcdConfig);
         }
         reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x4084;
         GX_SetBankForBG(GX_VRAM_BG_128_D);
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 0, 4, 0, 0);
-        GFL_BGSysSetBGEnabled(2, 1);
+        GFL_BGSystemSetBGEnabled(2, 1);
         {
             FieldFog *fog = Field_GetFog(field);
 
@@ -574,8 +574,8 @@ static GameEventReturnCode EventFieldEffect_Callback(GameEvent *event, u32 *stat
         }
     case FIELD_3D_CUTIN_STATE_START_SCENE:
         ci->fade = Field3DCiFade_Create(ci->heapId);
-        GFL_BGSysSetBGEnabled(2, 1);
-        GFL_BGSysSetBGEnabled(0, 1);
+        GFL_BGSystemSetBGEnabled(2, 1);
+        GFL_BGSystemSetBGEnabled(0, 1);
         GFL_HeapGetFreeSize(ci->heapId);
         Field_SetRenderMode(field, 1);
         if (data->scene.dimCapture != 0) {
@@ -592,7 +592,7 @@ static GameEventReturnCode EventFieldEffect_Callback(GameEvent *event, u32 *stat
         (*state)++;
         break;
     case FIELD_3D_CUTIN_STATE_WAIT_SOUND:
-        if (GFL_SndIsLoadThreadRunning()) {
+        if (GFL_SoundIsLoadThreadRunning()) {
             break;
         }
         (*state)++;
@@ -642,7 +642,7 @@ static GameEventReturnCode EventFieldEffect_Callback(GameEvent *event, u32 *stat
             CheckSetActorFaceDirection(player, 1);
             Field_SetEffectRunningFlag(field, FALSE);
         } else {
-            GFL_BGSysSetBGEnabled(0, 0);
+            GFL_BGSystemSetBGEnabled(0, 0);
             G3X_SetClearColor(0, 0x1f, 0x7fff, 0, 0);
         }
         FieldFog_SetEnabled(Field_GetFog(field), data->scene.fogEnabled);
@@ -662,13 +662,13 @@ static GameEventReturnCode EventFieldEffect_Callback(GameEvent *event, u32 *stat
             break;
         }
         GFL_HeapGetFreeSize(ci->heapId);
-        messageBGSystem = Field_GetMsgBGSys(field);
+        messageBGSystem = Field_GetMessageBGSystem(field);
         placeName = Field_GetPlaceName(field);
         MessageBGPrinter_ReloadBg(messageBGSystem);
         PlaceName_RestoreWindow(placeName);
         MessageBGPrinter_RequestSystemFrame(messageBGSystem);
         reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1f18;
-        GFL_BGSysClearBG(2);
+        GFL_BGSystemClearBG(2);
         Field3DCutin_RestoreBGPriorities(ci);
         Field3DCutin_RestoreScreenDisplayA(ci);
         Field_SetEffectRunningFlag(field, FALSE);
@@ -723,10 +723,10 @@ static BOOL Field3DCutin_UpdateActor1(Fld3DCi *ci) {
     if (ci->actorDelay[0] != 0) {
         ci->actorDelay[0]--;
     } else {
-        actor = GFL_G3DMgrGetActor(ci->mgr, GFL_G3DMgrGetSceneFirstActorIdx(ci->mgr, ci->scene));
-        count = GFL_G3DActorGetAnmCount(actor);
+        actor = GFL_G3DManagerGetActor(ci->mgr, GFL_G3DManagerGetSceneFirstActorIdx(ci->mgr, ci->scene));
+        count = GFL_G3DActorGetAnimCount(actor);
         for (i = 0; i < count; i++) {
-            running = GFL_G3DActorStepAnmFrame(actor, i, FX32_ONE);
+            running = GFL_G3DActorStepAnimFrame(actor, i, FX32_ONE);
         }
         if (!running) {
             return TRUE;
@@ -747,10 +747,10 @@ static BOOL Field3DCutin_UpdateActor2(Fld3DCi *ci) {
     if (ci->actorDelay[1] != 0) {
         ci->actorDelay[1]--;
     } else {
-        actor = GFL_G3DMgrGetActor(ci->mgr, GFL_G3DMgrGetSceneFirstActorIdx(ci->mgr, ci->scene) + 1);
-        count = GFL_G3DActorGetAnmCount(actor);
+        actor = GFL_G3DManagerGetActor(ci->mgr, GFL_G3DManagerGetSceneFirstActorIdx(ci->mgr, ci->scene) + 1);
+        count = GFL_G3DActorGetAnimCount(actor);
         for (i = 0; i < count; i++) {
-            running = GFL_G3DActorStepAnmFrame(actor, i, FX32_ONE);
+            running = GFL_G3DActorStepAnimFrame(actor, i, FX32_ONE);
         }
         if (!running) {
             return TRUE;
@@ -775,17 +775,17 @@ static void EventFieldEffect_LoadGraphics(GameEvent *event, Fld3DCi *ci, Field3D
     } else {
         particleResource = NULL;
     }
-    first = GFL_G3DMgrGetSceneFirstActorIdx(ci->mgr, ci->scene);
+    first = GFL_G3DManagerGetSceneFirstActorIdx(ci->mgr, ci->scene);
     count = GFL_G3DSceneGetNodeActorCount(ci->mgr, ci->scene);
     for (i = 0; i < count; i++) {
         G3DActor *actor;
         u8 j;
         int animCount;
 
-        actor = GFL_G3DMgrGetActor(ci->mgr, first + i);
-        animCount = GFL_G3DActorGetAnmCount(actor);
+        actor = GFL_G3DManagerGetActor(ci->mgr, first + i);
+        animCount = GFL_G3DActorGetAnimCount(actor);
         for (j = 0; j < animCount; j++) {
-            GFL_G3DActorBindAnm(actor, j);
+            GFL_G3DActorBindAnim(actor, j);
         }
     }
     ci->particleDelay[0] = scene->particleDelay[0];
@@ -811,7 +811,7 @@ static void EventFieldEffect_LoadGraphics(GameEvent *event, Fld3DCi *ci, Field3D
     if (scene->animation2Count != 0) {
         ci->actor2Enabled = 1;
     }
-    GFL_ArcSysReadRange(header, ARCID_FLD3D_CI_BITMAP, effectId, 0, 4);
+    GFL_ArcSystemReadRange(header, ARCID_FLD3D_CI_BITMAP, effectId, 0, 4);
     if (header[0] != 0) {
         GameEvent_ChainNext(
             event, GameEvent_Create(GameEvent_GetGameSystem(event), event, EventField3DCiBitmapConv_Callback, 0));
@@ -822,7 +822,7 @@ static void EventFieldEffect_LoadGraphics(GameEvent *event, Fld3DCi *ci, Field3D
 
 static void Field3DCutin_FreeG3D(Fld3DCi *ci, Field3DCiScene *scene) {
     Field3DCutin_FreeSceneTemplate(scene);
-    GFL_G3DMgrDeleteScene(ci->mgr, ci->scene);
+    GFL_G3DManagerDeleteScene(ci->mgr, ci->scene);
     ci->scene = -1;
     FieldParticle_DeleteSystem(ci->particleSystem);
 }
@@ -853,7 +853,7 @@ static void Field3DCutin_LoadG3DSceneTemplate(Field3DCiScene *scene, u32 fileId,
     u8 i;
     u8 j;
 
-    GFL_ArcSysRead(&file, ARCID_FLD3D_CI_FILE, fileId);
+    GFL_ArcSystemRead(&file, ARCID_FLD3D_CI_FILE, fileId);
     actorCount = 0;
     for (i = 0; i < 2; i++) {
         if (file.models[i] != 0xffff) {
@@ -982,24 +982,24 @@ static void Field3DCutin_BackupBGPriorities(Fld3DCi *ci) {
     int i;
 
     for (i = 0; i < 4; i++) {
-        ci->bgPriorities[i] = GFL_BGSysGetBGPriority(i);
+        ci->bgPriorities[i] = GFL_BGSystemGetBGPriority(i);
     }
 }
 
 static void Field3DCutin_BackupScreenDisplayA(Fld3DCi *ci) {
-    ci->enabledBGs = GFL_BGSysGetEnabledBGsA();
+    ci->enabledBGs = GFL_BGSystemGetEnabledBGsA();
 }
 
 static void Field3DCutin_RestoreBGPriorities(Fld3DCi *ci) {
     int i;
 
     for (i = 0; i < 4; i++) {
-        GFL_BGSysSetBGPriority(i, ci->bgPriorities[i]);
+        GFL_BGSystemSetBGPriority(i, ci->bgPriorities[i]);
     }
 }
 
 static void Field3DCutin_RestoreScreenDisplayA(Fld3DCi *ci) {
-    GFL_BGSysSetEnabledBGsA(ci->enabledBGs);
+    GFL_BGSystemSetEnabledBGsA(ci->enabledBGs);
 }
 
 // The steps of the Pokémon sprite's event: put the sprite into the scene's texture, free what it was made from, and end
@@ -1039,12 +1039,12 @@ static BOOL EventFieldEffectPokemonSpriteSub_ControlEffect(GameEvent *event, Fld
         param->cryDelay--;
         if (param->cryDelay == 0) {
             if (param->species == SPECIES_CHATOT) {
-                PokeVoiceChatterInfo info;
+                PokemonVoiceChatterInfo info;
 
-                PokeVoice_CreateChatterInfo(&info);
-                param->voice = PokeVoice_Play(param->species, param->form, 0x40, 0, 0, 0, 0, &info);
+                PokemonVoice_CreateChatterInfo(&info);
+                param->voice = PokemonVoice_Play(param->species, param->form, 0x40, 0, 0, 0, 0, &info);
             } else {
-                param->voice = PokeVoice_Play(param->species, param->form, 0x40, 0, 0, 0, 0, NULL);
+                param->voice = PokemonVoice_Play(param->species, param->form, 0x40, 0, 0, 0, 0, NULL);
             }
         }
         param->cryHold = 30;
@@ -1052,14 +1052,14 @@ static BOOL EventFieldEffectPokemonSpriteSub_ControlEffect(GameEvent *event, Fld
     }
     done = FALSE;
     if (param->cryDelay == 0) {
-        if (!PokeVoice_IsPlayingAny()) {
+        if (!PokemonVoice_IsPlayingAny()) {
             done = TRUE;
         } else if (param->cryHold != 0) {
             param->cryHold--;
-        } else if (PokeVoice_GetVolume(param->voice) > 0) {
-            PokeVoice_AdjustVolume(param->voice, -16);
+        } else if (PokemonVoice_GetVolume(param->voice) > 0) {
+            PokemonVoice_AdjustVolume(param->voice, -16);
         } else {
-            PokeVoice_ReleaseAll();
+            PokemonVoice_ReleaseAll();
             done = TRUE;
         }
     }
@@ -1086,16 +1086,16 @@ static void EventFieldEffectPokemonSpriteSub_ConvertSprite(Fld3DCi *ci) {
     NNSGfdPlttKey paletteKey;
 
     ci->bitmap = GFL_BitmapCreate(16, 16, 32, heapId);
-    res = GFL_G3DMgrGetResource(ci->mgr, 0);
-    texKey = GFL_G3DResGetTexVRAMHandle(res);
-    paletteKey = GFL_G3DResGetPltVRAMHandle(res);
+    res = GFL_G3DManagerGetResource(ci->mgr, 0);
+    texKey = GFL_G3DResourceGetTexVRAMHandle(res);
+    paletteKey = GFL_G3DResourceGetPltVRAMHandle(res);
     texAddr = NNS_GfdGetTexKeyAddr(texKey);
     palAddr = NNS_GfdGetPlttKeyAddr(paletteKey);
     param = &ci->param.pokemonSprite;
-    charFile = GetPokemonSingleCellCharacterDataNo(GetPokemonGraphicsARCID(), param->species, param->form, param->sex,
-                                                   param->rare, 0, param->egg);
-    palFile = GetPokemonPaletteDataNo(GetPokemonGraphicsARCID(), param->species, param->form, param->sex, param->rare,
-                                      0, param->egg);
+    charFile = GetPokemonSingleCellCharacterDataNumber(GetPokemonGraphicsARCID(), param->species, param->form,
+                                                       param->sex, param->rare, 0, param->egg);
+    palFile = GetPokemonPaletteDataNumber(GetPokemonGraphicsARCID(), param->species, param->form, param->sex,
+                                          param->rare, 0, param->egg);
     tile = 0;
     ci->character = NULL;
     ci->palette = NULL;
@@ -1189,7 +1189,7 @@ static GameEventReturnCode EventFieldEffectFadeInAllBlack_Callback(GameEvent *ev
 }
 
 static BOOL Field3DCutin_IsFlyArrivalEffect(u16 effectId) {
-    if (effectId == FLD3DCI_FLY_IN_MALE || effectId == FLD3DCI_FLY_IN_FEMALE) {
+    if (effectId == FIELD_3D_CUTIN_FLY_IN_MALE || effectId == FIELD_3D_CUTIN_FLY_IN_FEMALE) {
         return TRUE;
     }
     return FALSE;
@@ -1215,10 +1215,10 @@ static void Field3DCutin_ConvG2DToG3D(Fld3DCi *ci, const char *texName, const ch
     int row;
     int col;
 
-    res = GFL_G3DMgrGetResource(ci->mgr, resource);
-    GFL_G3DResGetTexVRAMHandle(res);
-    GFL_G3DResGetPltVRAMHandle(res);
-    tex = NNS_G3dGetTex(GFL_G3DResGetResData(res));
+    res = GFL_G3DManagerGetResource(ci->mgr, resource);
+    GFL_G3DResourceGetTexVRAMHandle(res);
+    GFL_G3DResourceGetPltVRAMHandle(res);
+    tex = NNS_G3dGetTex(GFL_G3DResourceGetResourceData(res));
     texAddr = NNS_G3DResTexGetTexRAMAddress(tex, texName);
     palAddr = NNS_G3DResTexGetPltRAMAddress(tex, paletteName);
     ci->character = NULL;
@@ -1353,7 +1353,7 @@ static GameEventReturnCode EventFieldEffectCutinSub_Callback(GameEvent *event, u
         ci->srt.translation.x = 0;
         ci->srt.translation.y = 0;
         ci->srt.translation.z = FX32_CONST(-700);
-        GFL_G3DSysSetSwapBufferParams(0, 0);
+        GFL_G3DSystemSetSwapBufferParams(0, 0);
         return TRUE;
     }
     return FALSE;
@@ -1379,7 +1379,7 @@ static GameEventReturnCode EventField3DCiBitmapConv_Callback(GameEvent *event, u
     switch (*state) {
     case BITMAP_CONV_STATE_LOAD:
         param->entries =
-            GFL_ArcSysReadHeapNewRange(ARCID_FLD3D_CI_BITMAP, param->file, ci->heapId, 4, param->count * 0x30);
+            GFL_ArcSystemReadHeapNewRange(ARCID_FLD3D_CI_BITMAP, param->file, ci->heapId, 4, param->count * 0x30);
         param->index = 0;
         (*state)++;
     case BITMAP_CONV_STATE_CONVERT:
@@ -1421,11 +1421,11 @@ static u32 Field3DCutin_GetPlttDataOffset(const NNSG3dResTex *tex, const NNSG3dR
 }
 
 static u32 NNS_G3DResTexGetTexRAMAddress(const NNSG3dResTex *tex, const char *name) {
-    NNSG3dResName resName;
+    NNSG3dResName resourceName;
     const NNSG3dResDictTexData *data;
 
-    NNS_G3DNormalizeName(&resName, name);
-    data = tex != NULL ? NNS_G3dGetResDataByName(&tex->dict, &resName) : NULL;
+    NNS_G3DNormalizeName(&resourceName, name);
+    data = tex != NULL ? NNS_G3dGetResDataByName(&tex->dict, &resourceName) : NULL;
     if (data == NULL) {
         return 0;
     }
@@ -1433,12 +1433,12 @@ static u32 NNS_G3DResTexGetTexRAMAddress(const NNSG3dResTex *tex, const char *na
 }
 
 static u32 NNS_G3DResTexGetPltRAMAddress(const NNSG3dResTex *tex, const char *name) {
-    NNSG3dResName resName;
+    NNSG3dResName resourceName;
     const NNSG3dResDictPlttData *data;
 
-    NNS_G3DNormalizeName(&resName, name);
+    NNS_G3DNormalizeName(&resourceName, name);
     data = tex != NULL && tex->plttInfo.ofsDict != 0
-               ? NNS_G3dGetResDataByName((const NNSG3dResDict *)((u8 *)tex + tex->plttInfo.ofsDict), &resName)
+               ? NNS_G3dGetResDataByName((const NNSG3dResDict *)((u8 *)tex + tex->plttInfo.ofsDict), &resourceName)
                : NULL;
     if (data == NULL) {
         return 0;
@@ -1463,7 +1463,7 @@ static void EventFieldEffectCutinSub_DrawStringToTexture(PlayerInfo *info, Rival
                                                          const char *texName, const char *paletteName, u32 messageId,
                                                          u16 color, u16 color2, BOOL measure) {
     MsgData *msgData;
-    G3DResource *res = GFL_G3DMgrGetResource(ci->mgr, 0);
+    G3DResource *res = GFL_G3DManagerGetResource(ci->mgr, 0);
     HeapID heapId = ci->heapId;
     u16 *raw;
     StrBuf *str;
@@ -1472,28 +1472,28 @@ static void EventFieldEffectCutinSub_DrawStringToTexture(PlayerInfo *info, Rival
     u32 width;
     G3DTextDrawResource resource;
 
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_0368, heapId);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_0368, heapId);
     if (messageId == Bank0368_Text_Empty) {
         wordSet = GFL_WordSetSystemCreateDefault(HEAPID_TAIL(heapId));
-        str = GFL_StrBufCreate(8, HEAPID_TAIL(heapId));
-        name = GFL_MsgDataLoadStrbufNew(msgData, messageId);
+        str = GFL_StringBufCreate(8, HEAPID_TAIL(heapId));
+        name = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
         copyVarForText(wordSet, 0, info);
-        GFL_WordSetFormatStrbuf(wordSet, str, name);
-        GFL_StrBufFree(name);
+        GFL_WordSetFormatStringBuffer(wordSet, str, name);
+        GFL_StringBufFree(name);
         GFL_WordSetSystemFree(wordSet);
     } else if (messageId == Bank0368_Text_Empty_2) {
         wordSet = GFL_WordSetSystemCreateDefault(HEAPID_TAIL(heapId));
-        str = GFL_StrBufCreate(8, HEAPID_TAIL(heapId));
-        name = GFL_MsgDataLoadStrbufNew(msgData, messageId);
-        GFL_WordSetLoadStr(wordSet, 0, getPtrToRivalName(rival));
-        GFL_WordSetFormatStrbuf(wordSet, str, name);
-        GFL_StrBufFree(name);
+        str = GFL_StringBufCreate(8, HEAPID_TAIL(heapId));
+        name = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
+        GFL_WordSetLoadString(wordSet, 0, getPtrToRivalName(rival));
+        GFL_WordSetFormatStringBuffer(wordSet, str, name);
+        GFL_StringBufFree(name);
         GFL_WordSetSystemFree(wordSet);
     } else {
-        name = GFL_MsgDataLoadStrbufNew(msgData, messageId);
-        str = GFL_StrBufCreate(16, HEAPID_TAIL(heapId));
-        GFL_StrBufUncompress(str, name);
-        GFL_StrBufFree(name);
+        name = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
+        str = GFL_StringBufCreate(16, HEAPID_TAIL(heapId));
+        GFL_StringBufUncompress(str, name);
+        GFL_StringBufFree(name);
     }
     width = 0;
     if (measure) {
@@ -1513,11 +1513,11 @@ static void EventFieldEffectCutinSub_DrawStringToTexture(PlayerInfo *info, Rival
     G3DTextDraw_CreateResource(res, texName, (u32)raw, paletteName, str, (u16)width, 0, 0x440, heapId, &resource);
     GFL_HeapFree(ci->paletteData);
     GFL_HeapFree(str);
-    GFL_MsgDataFree(msgData);
+    GFL_MessageDataFree(msgData);
 }
 
 GameEvent *EventFieldEffect_CreateAlderFly(GameSystem *gsys, Fld3DCi *ci, u32 actorId) {
-    GameEvent *event = EventFieldEffect_Create(gsys, ci, FLD3DCI_ALDER_FLY);
+    GameEvent *event = EventFieldEffect_Create(gsys, ci, FIELD_3D_CUTIN_ALDER_FLY);
 
     if (event == NULL) {
         return NULL;
@@ -1558,7 +1558,7 @@ static void Field3DCutin_UpdateSound(Fld3DCi *ci, u8 keyList) {
     const Field3DCiSoundKey *keys = FIELD_3D_CUTIN_SOUND_KEYS[keyList];
 
     if (keys[ci->soundIndex].se != -1 && ci->frame == keys[ci->soundIndex].frame) {
-        GFL_SndSEPlay(keys[ci->soundIndex].se);
+        GFL_SoundSEPlay(keys[ci->soundIndex].se);
         ci->soundIndex++;
     }
 }
@@ -1576,11 +1576,11 @@ static void Field3DCutin_UpdateFade(Fld3DCi *ci, u8 keyList) {
 static void Field3DCutin_DisplayRestoreTask(TCB *tcb, void *work) {
     u32 *done = work;
 
-    GFL_BGSysSetBGEnabled(0, 1);
+    GFL_BGSystemSetBGEnabled(0, 1);
     {
-        BGSysLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
+        BGSystemLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
 
-        GFL_BGSysSetLCDConfig(&lcdConfig);
+        GFL_BGSystemSetLCDConfig(&lcdConfig);
     }
     GFL_TCBRemove(tcb);
     if (done != NULL) {

@@ -13,7 +13,7 @@
 #include "text/system/box.h"
 
 // The PC boxes: the main block with the open box, the names, the wallpapers and how many boxes are open, and one
-// block per box of 30 Pokémon. The name is the ROM's string, and trayNumber, pos, BOX_MAX_TRAY, BOX_MAX_POS and
+// block per box of 30 Pokémon. The name is the ROM's string, and trayNumber, pos, BOX_MAX_TRAY, BOX_MAX_POSITION and
 // BOXDAT_TRAYNUM_CURRENT are the names its assertions keep. Blocks 0 (main) and 1 to 24 (the boxes).
 
 // Boxes open at the start, and how many more each unlock opens
@@ -59,12 +59,12 @@ static void BoxMainSave_Init(BoxMainSave *main) {
         }
     }
     main->flags = 0;
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BOX, HEAPID_USER);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BOX, HEAPID_USER);
     if (msgData != NULL) {
         for (i = 0; i < BOX_MAX_TRAY; i++) {
-            GFL_MsgDataLoadRawStr(msgData, Box_Text_Box1 + i, main->names[i], BOX_NAME_LENGTH);
+            GFL_MessageDataLoadRawString(msgData, Box_Text_Box1 + i, main->names[i], BOX_NAME_LENGTH);
         }
-        GFL_MsgDataFree(msgData);
+        GFL_MessageDataFree(msgData);
     }
     main->currentTray = 0;
     main->trayCount = BOX_START_TRAY;
@@ -109,7 +109,7 @@ BOOL BoxSaveAccessor_InsertPkmCore(BoxSaveAccessor *boxes, u32 trayNumber, BoxPk
     } else if (trayNumber >= main->trayCount) {
         GFL_ASSERT(0);
     }
-    for (pos = 0; pos < BOX_MAX_POS; pos++) {
+    for (pos = 0; pos < BOX_MAX_POSITION; pos++) {
         tray = BoxSaveAccessor_GetBox(boxes, trayNumber);
         if (PML_PkmGetParam(&tray->pkm[pos], PKM_PARAM_SPECIES, NULL) == 0) {
             tray->pkm[pos] = *pkm;
@@ -127,7 +127,7 @@ BOOL BoxSaveAccessor_SetPkm(BoxSaveAccessor *boxes, u32 trayNumber, u32 pos, Box
     if (trayNumber == BOXDAT_TRAYNUM_CURRENT) {
         trayNumber = main->currentTray;
     }
-    if (trayNumber < main->trayCount && pos < BOX_MAX_POS) {
+    if (trayNumber < main->trayCount && pos < BOX_MAX_POSITION) {
         tray = BoxSaveAccessor_GetBox(boxes, trayNumber);
         tray->pkm[pos] = *pkm;
         PML_PkmPPRecover(&tray->pkm[pos]);
@@ -137,12 +137,12 @@ BOOL BoxSaveAccessor_SetPkm(BoxSaveAccessor *boxes, u32 trayNumber, u32 pos, Box
     return FALSE;
 }
 
-void BoxSaveAccessor_SwapPkms(BoxSaveAccessor *boxes, u32 trayNumber1, u32 pos1, u32 trayNumber2, u32 pos2) {
+void BoxSaveAccessor_SwapPkms(BoxSaveAccessor *boxes, u32 trayNumber1, u32 position1, u32 trayNumber2, u32 pos2) {
     BoxTraySave *tray1 = BoxSaveAccessor_GetBox(boxes, trayNumber1);
     BoxTraySave *tray2 = BoxSaveAccessor_GetBox(boxes, trayNumber2);
-    BoxPkm pkm = tray1->pkm[pos1];
+    BoxPkm pkm = tray1->pkm[position1];
 
-    tray1->pkm[pos1] = tray2->pkm[pos2];
+    tray1->pkm[position1] = tray2->pkm[pos2];
     tray2->pkm[pos2] = pkm;
 }
 
@@ -153,7 +153,7 @@ void BoxSaveAccessor_ClearPkm(BoxSaveAccessor *boxes, u32 trayNumber, u32 pos) {
     if (trayNumber == BOXDAT_TRAYNUM_CURRENT) {
         trayNumber = main->currentTray;
     }
-    if (pos < BOX_MAX_POS && trayNumber < BOX_MAX_TRAY) {
+    if (pos < BOX_MAX_POSITION && trayNumber < BOX_MAX_TRAY) {
         tray = BoxSaveAccessor_GetBox(boxes, trayNumber);
         PML_PkmInit(&tray->pkm[pos]);
     }
@@ -190,7 +190,7 @@ BOOL BoxSaveAccessor_GetNextFreeBoxSlot(BoxSaveAccessor *boxes, int *trayNumber,
     i = *pos;
     while (TRUE) {
         trayData = BoxSaveAccessor_GetBox(boxes, tray);
-        for (; i < BOX_MAX_POS; i++) {
+        for (; i < BOX_MAX_POSITION; i++) {
             if (PML_PkmGetParam(&trayData->pkm[i], PKM_PARAM_SPECIES_VALID, NULL) == 0) {
                 *trayNumber = tray;
                 *pos = i;
@@ -225,7 +225,7 @@ u32 BoxSaveAccessor_CountEmptySlots(BoxSaveAccessor *boxes) {
 
     for (trayNumber = 0; trayNumber < BOX_MAX_TRAY; trayNumber++) {
         tray = BoxSaveAccessor_GetBox(boxes, trayNumber);
-        for (pos = 0; pos < BOX_MAX_POS; pos++) {
+        for (pos = 0; pos < BOX_MAX_POSITION; pos++) {
             if (PML_PkmGetParam(&tray->pkm[pos], PKM_PARAM_SPECIES_VALID, NULL) == 0) {
                 count++;
             }
@@ -249,7 +249,7 @@ u32 countEmptySlotsInBox(BoxSaveAccessor *boxes, u32 trayNumber) {
     }
     count = 0;
     tray = BoxSaveAccessor_GetBox(boxes, trayNumber);
-    for (pos = 0; pos < BOX_MAX_POS; pos++) {
+    for (pos = 0; pos < BOX_MAX_POSITION; pos++) {
         if (PML_PkmGetParam(&tray->pkm[pos], PKM_PARAM_SPECIES_VALID, NULL) == 0) {
             count++;
         }
@@ -265,7 +265,7 @@ void saveLastOpenedBoxIdx(BoxSaveAccessor *boxes, u32 trayNumber) {
     }
 }
 
-u32 getBoxNumFromIdx(BoxSaveAccessor *boxes, u32 trayNumber) {
+u32 getBoxNumberFromIdx(BoxSaveAccessor *boxes, u32 trayNumber) {
     BoxMainSave *main = BoxSaveAccessor_GetMainSave(boxes);
 
     if (trayNumber < BOX_MAX_TRAY) {
@@ -285,27 +285,27 @@ void BoxSaveAccessor_SetWallpaper(BoxSaveAccessor *boxes, u32 trayNumber, u32 wa
     }
 }
 
-void loadBoxNameToStrbuf(BoxSaveAccessor *boxes, u32 trayNumber, StrBuf *str) {
+void loadBoxNameToStringBuffer(BoxSaveAccessor *boxes, u32 trayNumber, StrBuf *str) {
     BoxMainSave *main = BoxSaveAccessor_GetMainSave(boxes);
 
     if (trayNumber == BOXDAT_TRAYNUM_CURRENT) {
         trayNumber = main->currentTray;
     }
     if (trayNumber < BOX_MAX_TRAY) {
-        GFL_StrBufLoadString(str, main->names[trayNumber]);
+        GFL_StringBufLoadString(str, main->names[trayNumber]);
     } else {
         GFL_ASSERT(0);
     }
 }
 
-void getBoxNameFromStrbuf(BoxSaveAccessor *boxes, u32 trayNumber, StrBuf *name) {
+void getBoxNameFromStringBuffer(BoxSaveAccessor *boxes, u32 trayNumber, StrBuf *name) {
     BoxMainSave *main = BoxSaveAccessor_GetMainSave(boxes);
 
     if (trayNumber == BOXDAT_TRAYNUM_CURRENT) {
         trayNumber = main->currentTray;
     }
     if (trayNumber < BOX_MAX_TRAY) {
-        GFL_StrBufStoreString(name, main->names[trayNumber], BOX_NAME_LENGTH);
+        GFL_StringBufStoreString(name, main->names[trayNumber], BOX_NAME_LENGTH);
     }
 }
 
@@ -321,7 +321,7 @@ u32 howManyPokesInGeneralAreInBox(BoxSaveAccessor *boxes, u32 trayNumber) {
     if (trayNumber < BOX_MAX_TRAY) {
         count = 0;
         tray = BoxSaveAccessor_GetBox(boxes, trayNumber);
-        for (pos = 0; pos < BOX_MAX_POS; pos++) {
+        for (pos = 0; pos < BOX_MAX_POSITION; pos++) {
             if (PML_PkmGetParam(&tray->pkm[pos], PKM_PARAM_SPECIES_VALID, NULL)) {
                 count++;
             }
@@ -345,7 +345,7 @@ static u32 howManyNormalPokesAreInBox(BoxSaveAccessor *boxes, u32 trayNumber) {
     if (trayNumber < BOX_MAX_TRAY) {
         count = 0;
         tray = BoxSaveAccessor_GetBox(boxes, trayNumber);
-        for (pos = 0; pos < BOX_MAX_POS; pos++) {
+        for (pos = 0; pos < BOX_MAX_POSITION; pos++) {
             if (PML_PkmGetParam(&tray->pkm[pos], PKM_PARAM_SPECIES_VALID, NULL) &&
                 PML_PkmGetParam(&tray->pkm[pos], PKM_PARAM_IS_EGG, NULL) == 0) {
                 count++;
@@ -388,7 +388,10 @@ u32 BoxSaveAccessor_GetPkmParam(BoxSaveAccessor *boxes, u32 trayNumber, u32 pos,
     }
     // clang-format on
     // clang-format off
-    GFL_ASSERT(pos<BOX_MAX_POS);
+    // GFL_ASSERT written out: the game prints the names this code had before, for BOX_MAX_POSITION (BOX_MAX_POS)
+    if (!(pos<BOX_MAX_POSITION)) {
+        GFL_DebugAssertFail("", 0, "pos<BOX_MAX_POS");
+    }
     // clang-format on
     if (trayNumber == BOXDAT_TRAYNUM_CURRENT) {
         trayNumber = main->currentTray;
@@ -408,7 +411,10 @@ BoxPkm *BoxSaveAccessor_GetPkm(BoxSaveAccessor *boxes, u32 trayNumber, u32 pos) 
     }
     // clang-format on
     // clang-format off
-    GFL_ASSERT((pos<BOX_MAX_POS));
+    // GFL_ASSERT written out: the game prints the names this code had before, for BOX_MAX_POSITION (BOX_MAX_POS)
+    if (!((pos<BOX_MAX_POSITION))) {
+        GFL_DebugAssertFail("", 0, "(pos<BOX_MAX_POS)");
+    }
     // clang-format on
     if (trayNumber == BOXDAT_TRAYNUM_CURRENT) {
         trayNumber = main->currentTray;
@@ -443,8 +449,8 @@ BOOL BoxSaveAccessor_CheckFlags(BoxSaveAccessor *boxes, u32 flags) {
     return FALSE;
 }
 
-u32 getSizeofPokeBox(void) {
-    return sizeof(BoxPkm) * BOX_MAX_POS;
+u32 getSizeofPokemonBox(void) {
+    return sizeof(BoxPkm) * BOX_MAX_POSITION;
 }
 
 BoxSaveAccessor *BoxSaveAccessor_Create(HeapID heapId, SaveControl *save) {
@@ -461,7 +467,7 @@ void BoxSaveAccessor_Free(BoxSaveAccessor *boxes) {
 void initFullBox(void *tray) {
     u32 pos;
 
-    for (pos = 0; pos < BOX_MAX_POS; pos++) {
+    for (pos = 0; pos < BOX_MAX_POSITION; pos++) {
         PML_PkmInit(&((BoxTraySave *)tray)->pkm[pos]);
     }
 }

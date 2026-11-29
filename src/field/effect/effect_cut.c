@@ -86,10 +86,10 @@ static void FieldEffectCut_LoadResources(FieldEffectCut *effect) {
     int i;
     ArcTool *arc = FieldEffects_GetArc(effect->effects);
 
-    effect->mdlRes = GFL_G3DSysReadArcToolResource(arc, 0x52);
-    GFL_G3DResUploadTexData(effect->mdlRes);
+    effect->mdlRes = GFL_G3DSystemReadArcToolResource(arc, 0x52);
+    GFL_G3DResourceUploadTexData(effect->mdlRes);
     for (i = 0; i < CUT_ANIM_COUNT; i++) {
-        effect->anmRes[i] = GFL_G3DSysReadArcToolResource(arc, CUT_ANIM_FILE_IDS[i]);
+        effect->anmRes[i] = GFL_G3DSystemReadArcToolResource(arc, CUT_ANIM_FILE_IDS[i]);
     }
 }
 
@@ -97,18 +97,18 @@ static void FieldEffectCut_FreeResources(FieldEffectCut *effect) {
     int i;
 
     for (i = 0; i < CUT_ANIM_COUNT; i++) {
-        GFL_G3DResFree(effect->anmRes[i]);
+        GFL_G3DResourceFree(effect->anmRes[i]);
     }
-    GFL_G3DResFreeTexData(effect->mdlRes);
-    GFL_G3DResFree(effect->mdlRes);
+    GFL_G3DResourceFreeTexData(effect->mdlRes);
+    GFL_G3DResourceFree(effect->mdlRes);
 }
 
 void FieldEffectCut_Start(FieldActor *actor, FieldEffects *effects) {
     VecFx32 pos;
     CutTaskParams params;
 
-    CopyActorWPos(actor, &pos);
-    switch (GetActorFaceDir(actor)) {
+    CopyActorWPosition(actor, &pos);
+    switch (GetActorFaceDirection(actor)) {
     case DIR_UP:
         pos.z -= FX32_CONST(16);
         break;
@@ -136,11 +136,11 @@ static void FieldEffectCut_Init(FieldEffectTask *task, void *data) {
     FieldEffects_SetObjectPosition(task, &params->pos);
     work->mdl = GFL_G3DMdlCreate(work->effect->mdlRes, 0, work->effect->mdlRes);
     for (i = 0; i < CUT_ANIM_COUNT; i++) {
-        work->anms[i] = GFL_G3DAnmCreate(work->mdl, work->effect->anmRes[i], 0);
+        work->anms[i] = GFL_G3DAnimCreate(work->mdl, work->effect->anmRes[i], 0);
     }
     work->actor = GFL_G3DActorCreate(work->mdl, work->anms, CUT_ANIM_COUNT);
     for (i = 0; i < CUT_ANIM_COUNT; i++) {
-        GFL_G3DActorBindAnm(work->actor, i);
+        GFL_G3DActorBindAnim(work->actor, i);
     }
 }
 
@@ -149,7 +149,7 @@ static void FieldEffectCut_Exit(FieldEffectTask *task, void *data) {
     int i;
 
     for (i = 0; i < CUT_ANIM_COUNT; i++) {
-        GFL_G3DAnmFree(work->anms[i]);
+        GFL_G3DAnimFree(work->anms[i]);
     }
     GFL_G3DActorFree(work->actor);
     GFL_G3DMdlFree(work->mdl);
@@ -162,7 +162,7 @@ static void FieldEffectCut_Update(FieldEffectTask *task, void *data) {
     BOOL done = TRUE;
 
     for (i = 0; i < CUT_ANIM_COUNT; i++) {
-        if (GFL_G3DActorStepAnmFrame(work->actor, i, FX32_ONE) == TRUE) {
+        if (GFL_G3DActorStepAnimFrame(work->actor, i, FX32_ONE) == TRUE) {
             done = FALSE;
         }
     }
@@ -181,7 +181,7 @@ static void FieldEffectCut_Draw(FieldEffectTask *task, void *data) {
 
     MTX_Identity33_(&mtx.rotation);
     FieldEffects_GetObjectPosition(task, &mtx.translation);
-    GFL_G3DSysDrawObjBBoxCull(work->actor, &mtx);
+    GFL_G3DSystemDrawObjBBoxCull(work->actor, &mtx);
 }
 
 BOOL ScriptCommand_FieldEffectCut_CallLeagueLiftWarp(VM *vm, FieldScriptEnv *env) {
@@ -260,7 +260,7 @@ BOOL ScriptCommand_FieldEffectCut_PassPowerPopDepletedID(VM *vm, FieldScriptEnv 
 
     *depletedId = PassPower_GetDepletedID();
     if (*depletedId != PASS_POWER_NONE) {
-        PassPowerData *data = PassPowerData_Create(HEAPID_TAIL(HEAPID_FIELDMAP));
+        PassPowerData *data = PassPowerData_Create(HEAPID_TAIL(HEAPID_FIELD_MAP));
 
         PassPower_Deactivate(*depletedId, data);
         PassPowerData_Free(data);

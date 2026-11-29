@@ -10,29 +10,29 @@
 
 // Sets up the Pokémon list's parameters. Our names
 
-void PokeListParam_Setup(PokeListParam *param, GameData *gameData, u32 mode, PokeParty *party) {
+void PokemonListParam_Setup(PokemonListParam *param, GameData *gameData, u32 mode, PokeParty *party) {
     SaveControl *save = GameData_GetSaveControl(gameData);
 
-    MIi_CpuClear32(0, param, sizeof(PokeListParam));
+    MIi_CpuClear32(0, param, sizeof(PokemonListParam));
     param->mode = mode;
     param->party = party;
     param->bag = GameData_GetBag(gameData);
     param->mailbox = MailBox_GetFromGameData(gameData);
     param->trainerData = getTrainerDataBlkAddress(save);
-    param->reshZek = getReshiramZekromBlkAddress(save);
+    param->reshiramZekrom = getReshiramZekromBlkAddress(save);
     param->pokedex = GameData_GetPokedex(gameData);
     param->shortcut = SaveControl_GetShortcutSaveCore(save);
     param->trainerCard = getTrainerCardDataBlkAddress(gameData);
     param->playerInfo = GetGameDataPlayerInfo(gameData);
     param->season = GameData_GetSeason(gameData);
     param->unk48 = 0;
-    param->result = POKELIST_RESULT_DONE;
+    param->result = PARTY_LIST_RESULT_DONE;
     param->keyItemRegistered = FALSE;
 }
 
-PokeListParam *PokeListParam_Create(GameData *gameData, u32 mode, PokeParty *party, HeapID heapId) {
-    PokeListParam *param = GFL_HeapAllocate(heapId, sizeof(PokeListParam), FALSE, "plist_data_setup.c", 84);
+PokemonListParam *PokemonListParam_Create(GameData *gameData, u32 mode, PokeParty *party, HeapID heapId) {
+    PokemonListParam *param = GFL_HeapAllocate(heapId, sizeof(PokemonListParam), FALSE, "plist_data_setup.c", 84);
 
-    PokeListParam_Setup(param, gameData, mode, party);
+    PokemonListParam_Setup(param, gameData, mode, party);
     return param;
 }

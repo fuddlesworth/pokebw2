@@ -12,7 +12,7 @@
 #include "system/sound/sound_system.h"
 
 // The cries of the Pokémon, each a wave archive of one 8-bit wave that is read whole and played through NitroSystem's
-// wave output, with a second channel for the chorus. Handle 0 has a buffer of its own; PokeVoice_AllocMulti gives
+// wave output, with a second channel for the chorus. Handle 0 has a buffer of its own; PokemonVoice_AllocMulti gives
 // two more handles theirs. The name is the ROM's string.
 
 #define POKEMON_VOICE_HANDLE_MAX 3
@@ -54,8 +54,8 @@ typedef struct {
     PokemonVoiceEntry entries[POKEMON_VOICE_HANDLE_MAX];
     u16 nextHandle;
     u16 handleCount;
-    PokeVoiceGetResIDFunc getResID;
-    PokeVoiceGetWaveInfoFunc getWaveInfo;
+    PokemonVoiceGetResourceIDFunction getResourceID;
+    PokemonVoiceGetWaveInfoFunction getWaveInfo;
     u8 masterVolume;
 } PokemonVoiceSystem;
 
@@ -117,7 +117,8 @@ static const PokemonVoiceFormEntry POKEMON_VOICE_EXTRA_ENTRIES[] = {
 static PokemonVoiceSystem sSystem;
 static u8 sBuffer[POKEMON_VOICE_BUFFER_SIZE];
 
-void PokeVoice_Init(u16 a0, PokeVoiceGetResIDFunc getResID, PokeVoiceGetWaveInfoFunc getWaveInfo) {
+void PokemonVoice_Init(u16 a0, PokemonVoiceGetResourceIDFunction getResourceID,
+                       PokemonVoiceGetWaveInfoFunction getWaveInfo) {
     PokemonVoiceEntry *entry;
     int i;
 
@@ -136,11 +137,11 @@ void PokeVoice_Init(u16 a0, PokeVoiceGetResIDFunc getResID, PokeVoiceGetWaveInfo
     }
     sSystem.handleCount = 1;
     sSystem.nextHandle = 0;
-    sSystem.getResID = getResID;
+    sSystem.getResourceID = getResourceID;
     sSystem.getWaveInfo = getWaveInfo;
 }
 
-void PokeVoice_ReleaseAll(void) {
+void PokemonVoice_ReleaseAll(void) {
     PokemonVoiceEntry *entry;
     int i;
 
@@ -152,7 +153,7 @@ void PokeVoice_ReleaseAll(void) {
     }
 }
 
-void PokeVoice_Update(void) {
+void PokemonVoice_Update(void) {
     PokemonVoiceEntry *entry;
     BOOL playing;
     BOOL chorusPlaying;
@@ -174,7 +175,7 @@ void PokeVoice_Update(void) {
     }
 }
 
-BOOL PokeVoice_IsPlayingAny(void) {
+BOOL PokemonVoice_IsPlayingAny(void) {
     int i;
 
     for (i = 0; i < POKEMON_VOICE_HANDLE_MAX; i++) {
@@ -185,11 +186,11 @@ BOOL PokeVoice_IsPlayingAny(void) {
     return FALSE;
 }
 
-void PokeVoice_AllocMulti(int count, HeapID heapId) {
+void PokemonVoice_AllocMulti(int count, HeapID heapId) {
     PokemonVoiceEntry *entry;
     int i;
 
-    PokeVoice_ReleaseAll();
+    PokemonVoice_ReleaseAll();
     if (count > POKEMON_VOICE_HANDLE_MAX - 1) {
         count = POKEMON_VOICE_HANDLE_MAX - 1;
     }
@@ -205,11 +206,11 @@ void PokeVoice_AllocMulti(int count, HeapID heapId) {
     sSystem.nextHandle = 0;
 }
 
-void PokeVoice_FreeMulti(void) {
+void PokemonVoice_FreeMulti(void) {
     PokemonVoiceEntry *entry;
     int i;
 
-    PokeVoice_ReleaseAll();
+    PokemonVoice_ReleaseAll();
     for (i = 0; i < sSystem.handleCount; i++) {
         entry = &sSystem.entries[i];
         if (entry->buffer != NULL && entry->allocated == TRUE) {
@@ -221,11 +222,11 @@ void PokeVoice_FreeMulti(void) {
     sSystem.nextHandle = 0;
 }
 
-void PokeVoice_SetMasterVolume(u32 volume) {
+void PokemonVoice_SetMasterVolume(u32 volume) {
     sSystem.masterVolume = volume;
 }
 
-void PokeVoice_ResetMasterVolume(void) {
+void PokemonVoice_ResetMasterVolume(void) {
     sSystem.masterVolume = POKEMON_VOICE_VOLUME_MAX;
 }
 
@@ -354,26 +355,26 @@ static void PokemonVoice_ReleaseCore(PokemonVoiceEntry *entry) {
     PokemonVoice_Reset(entry);
 }
 
-u32 PokeVoice_Play(u32 species, u32 form, u32 pan, u32 chorus, u32 chorusVolume, u32 chorusSpeed, u32 reverse,
-                   const PokeVoiceChatterInfo *chatterInfo) {
+u32 PokemonVoice_Play(u32 species, u32 form, u32 pan, u32 chorus, u32 chorusVolume, u32 chorusSpeed, u32 reverse,
+                      const PokemonVoiceChatterInfo *chatterInfo) {
     u16 handle;
 
     // Waits until the sound thread has loaded the next BGM
-    while (GFL_SndIsLoadThreadRunning() == TRUE) {
+    while (GFL_SoundIsLoadThreadRunning() == TRUE) {
         OS_Sleep(2);
     }
-    handle = PokeVoice_Load(species, form, pan, chorus, chorusVolume, chorusSpeed, reverse, chatterInfo);
-    PokeVoice_StartPlayback(handle);
+    handle = PokemonVoice_Load(species, form, pan, chorus, chorusVolume, chorusSpeed, reverse, chatterInfo);
+    PokemonVoice_StartPlayback(handle);
     return handle;
 }
 
-u32 PokeVoice_Load(u32 species, u32 form, u32 pan, u32 chorus, u32 chorusVolume, u32 chorusSpeed, u32 reverse,
-                   const PokeVoiceChatterInfo *chatterInfo) {
+u32 PokemonVoice_Load(u32 species, u32 form, u32 pan, u32 chorus, u32 chorusVolume, u32 chorusSpeed, u32 reverse,
+                      const PokemonVoiceChatterInfo *chatterInfo) {
     PokemonVoiceEntry *entry;
     u32 handle;
     u32 waveArc;
 
-    sSystem.getResID(species, form, &waveArc);
+    sSystem.getResourceID(species, form, &waveArc);
     handle = PokemonVoice_AcquireHandle();
     entry = &sSystem.entries[handle];
     if (entry->playing == TRUE) {
@@ -393,7 +394,7 @@ u32 PokeVoice_Load(u32 species, u32 form, u32 pan, u32 chorus, u32 chorusVolume,
     return handle;
 }
 
-BOOL PokeVoice_StartPlayback(u32 handle) {
+BOOL PokemonVoice_StartPlayback(u32 handle) {
     if (!PokemonVoice_StartPlaybackCore(&sSystem.entries[handle])) {
         PokemonVoice_ReleaseCore(&sSystem.entries[handle]);
         return FALSE;
@@ -401,7 +402,7 @@ BOOL PokeVoice_StartPlayback(u32 handle) {
     return TRUE;
 }
 
-void PokeVoice_AdjustVolume(u32 handle, s8 volume) {
+void PokemonVoice_AdjustVolume(u32 handle, s8 volume) {
     PokemonVoiceEntry *entry = &sSystem.entries[handle];
     int newVolume;
 
@@ -434,7 +435,7 @@ void PokeVoice_AdjustVolume(u32 handle, s8 volume) {
     }
 }
 
-void PokeVoice_AdjustSpeed(u32 handle, s32 speed) {
+void PokemonVoice_AdjustSpeed(u32 handle, s32 speed) {
     PokemonVoiceEntry *entry = &sSystem.entries[handle];
 
     if (!entry->playing) {
@@ -447,7 +448,7 @@ void PokeVoice_AdjustSpeed(u32 handle, s32 speed) {
     }
 }
 
-s8 PokeVoice_GetVolume(u32 handle) {
+s8 PokemonVoice_GetVolume(u32 handle) {
     PokemonVoiceEntry *entry = &sSystem.entries[handle];
 
     if (entry->playing == FALSE) {
@@ -456,7 +457,7 @@ s8 PokeVoice_GetVolume(u32 handle) {
     return entry->volume;
 }
 
-int PokeVoice_GetSpeed(u32 handle) {
+int PokemonVoice_GetSpeed(u32 handle) {
     PokemonVoiceEntry *entry = &sSystem.entries[handle];
 
     if (entry->playing == FALSE) {
@@ -465,7 +466,7 @@ int PokeVoice_GetSpeed(u32 handle) {
     return entry->speed;
 }
 
-const s8 *PokeVoice_GetSamples(u32 handle) {
+const s8 *PokemonVoice_GetSamples(u32 handle) {
     PokemonVoiceEntry *entry = &sSystem.entries[handle];
 
     if (entry->playing == FALSE) {
@@ -474,7 +475,7 @@ const s8 *PokeVoice_GetSamples(u32 handle) {
     return entry->samples;
 }
 
-u32 PokeVoice_GetSampleCount(u32 handle) {
+u32 PokemonVoice_GetSampleCount(u32 handle) {
     PokemonVoiceEntry *entry = &sSystem.entries[handle];
 
     if (entry->playing == FALSE) {
@@ -483,7 +484,7 @@ u32 PokeVoice_GetSampleCount(u32 handle) {
     return entry->size;
 }
 
-int PokeVoice_GetSampleRate(u32 handle) {
+int PokemonVoice_GetSampleRate(u32 handle) {
     PokemonVoiceEntry *entry = &sSystem.entries[handle];
 
     if (entry->playing == FALSE) {
@@ -492,13 +493,13 @@ int PokeVoice_GetSampleRate(u32 handle) {
     return entry->sampleRate;
 }
 
-void PokeVoice_Release(u32 handle) {
+void PokemonVoice_Release(u32 handle) {
     if (sSystem.entries[handle].playing == TRUE) {
         PokemonVoice_ReleaseCore(&sSystem.entries[handle]);
     }
 }
 
-BOOL PokeVoice_IsPlaying(u32 handle) {
+BOOL PokemonVoice_IsPlaying(u32 handle) {
     return sSystem.entries[handle].playing;
 }
 
@@ -513,8 +514,8 @@ static void PokemonVoice_ReverseSamples(u8 *samples, u32 size) {
     }
 }
 
-// The game's PokeVoiceGetResIDFunc: the wave archive of a species and form
-void getResIDFunc(u32 species, u32 form, u32 *waveArc) {
+// The game's PokemonVoiceGetResourceIDFunction: the wave archive of a species and form
+void getResourceIDFunction(u32 species, u32 form, u32 *waveArc) {
     const PokemonVoiceFormEntry *entry;
     u32 i;
 
@@ -536,24 +537,24 @@ void getResIDFunc(u32 species, u32 form, u32 *waveArc) {
     *waveArc = species;
 }
 
-// The game's PokeVoiceGetWaveInfoFunc: gives the cry's volume, and for a Chatot with a recording the recording,
+// The game's PokemonVoiceGetWaveInfoFunction: gives the cry's volume, and for a Chatot with a recording the recording,
 // at a random speed
-BOOL getWaveInfoFunc(u32 species, u32 form, const PokeVoiceChatterInfo *chatterInfo, void **samples, u32 *size,
-                     u32 *sampleRate, u32 *speed, s8 *volume) {
+BOOL getWaveInfoFunction(u32 species, u32 form, const PokemonVoiceChatterInfo *chatterInfo, void **samples, u32 *size,
+                         u32 *sampleRate, u32 *speed, s8 *volume) {
     PokemonVoiceData data;
 
     if (species < 1 || species > POKEMON_VOICE_SPECIES_MAX) {
         species = 1;
     }
-    GFL_ArcSysRead(&data, ARCID_POKEMON_VOICE_DATA, species);
+    GFL_ArcSystemRead(&data, ARCID_POKEMON_VOICE_DATA, species);
     *volume = data.volume;
     if (chatterInfo == NULL) {
         return FALSE;
     }
     if (species == SPECIES_CHATOT && form == 0 && doesChatotExist(chatterInfo->chatter) == TRUE) {
         ChatotVoice_Decode(*samples, getChatterVoice(chatterInfo->chatter));
-        *size = PERAP_VOICE_DECODED_SIZE;
-        *sampleRate = PERAP_VOICE_DECODED_SIZE;
+        *size = CHATOT_VOICE_DECODED_SIZE;
+        *sampleRate = CHATOT_VOICE_DECODED_SIZE;
         *volume = CHATTER_VOLUME;
         *speed = GFL_RandomLC(0x2000) + 0x8000;
         return TRUE;
@@ -561,6 +562,6 @@ BOOL getWaveInfoFunc(u32 species, u32 form, const PokeVoiceChatterInfo *chatterI
     return FALSE;
 }
 
-void PokeVoice_CreateChatterInfo(PokeVoiceChatterInfo *info) {
+void PokemonVoice_CreateChatterInfo(PokemonVoiceChatterInfo *info) {
     info->chatter = getChatterBlockAddress(SaveControl_GetInstance());
 }

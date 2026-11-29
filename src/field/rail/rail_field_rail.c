@@ -202,7 +202,7 @@ BOOL CalculateRailCurves(FieldRailSystem *rail, const VecFx32 *start, const VecF
     VecFx32 up = { 0, FX32_ONE, 0 };
     VecFx32 bestHit;
     VecFx32 startPos = *start;
-    VecFx32 endPos = *end;
+    VecFx32 endPosition = *end;
     RailPosition bestRailPosition;
     s32 i;
     fx32 bestDistance;
@@ -223,7 +223,7 @@ BOOL CalculateRailCurves(FieldRailSystem *rail, const VecFx32 *start, const VecF
         curve = GetRailCurve(&rail->data, line->curveId);
         VEC_Subtract(&pointA->pos, &pointB->pos, &diff);
         VEC_CrossProduct(&diff, &up, &normal);
-        if (!FieldRailSystem_IntersectSegmentPlane(&diff, &normal, &pointB->pos, &startPos, &endPos, &cross)) {
+        if (!FieldRailSystem_IntersectSegmentPlane(&diff, &normal, &pointB->pos, &startPos, &endPosition, &cross)) {
             continue;
         }
         handler = GetHandler2CurveFunction(&rail->data, curve->handlerId);
@@ -276,10 +276,10 @@ void FieldRailSystem_NormalizePosition(FieldRailSystem *rail, RailDataHandle *da
     unit->handle = data;
     pos->componentId = componentId;
     pos->componentIsLine = 1;
-    pos->posSide = 0;
-    pos->posFront = front;
+    pos->positionSide = 0;
+    pos->positionFront = front;
     RailUnit_SetRailPosition(unit, pos);
-    pos->posSide = side - unit->width / 16;
+    pos->positionSide = side - unit->width / 16;
     unit->handle = &rail->data;
 }
 
@@ -309,7 +309,7 @@ BOOL FieldRailSystem_TryStepLocation(FieldRailSystem *rail, const RailPosition *
     return RailUnit_IsRailPositionInBounds(rail->playerUnit, next);
 }
 
-void FieldRailSystem_GetLocationPos(FieldRailSystem *rail, const RailPosition *railPos, VecFx32 *pos) {
+void FieldRailSystem_GetLocationPosition(FieldRailSystem *rail, const RailPosition *railPos, VecFx32 *pos) {
     RailUnit_SetRailPosition(rail->playerUnit, railPos);
     RailUnit_GetCalculationPosition(rail->playerUnit, pos);
 }
@@ -371,8 +371,8 @@ BOOL RailUnit_IsRailPositionInBounds(RailUnit *unit, const RailPosition *pos) {
         }
         lines = unit->handle->lines;
         line = &lines[pos->componentId];
-        front = pos->posFront * 16;
-        side = pos->posSide * 16;
+        front = pos->positionFront * 16;
+        side = pos->positionSide * 16;
         length = GetLineTileLengthWorldSpace(line, unit->tileWidth, unit->handle);
         width = GetLerpedLineWidthByLineYPosition(line, front, length, unit->handle);
         if (-width > side || side > width) {
@@ -385,15 +385,15 @@ BOOL RailUnit_IsRailPositionInBounds(RailUnit *unit, const RailPosition *pos) {
     return TRUE;
 }
 
-u8 RailUnit_PredictNextPosition(RailUnit *unit, u32 dir, RailPosition *outPos, VecFx32 *outVec) {
+u8 RailUnit_PredictNextPosition(RailUnit *unit, u32 dir, RailPosition *outPosition, VecFx32 *outVec) {
     if (!unit->nextCached || dir != unit->nextDirection) {
-        unit->nextOk = FieldRailSystem_TryStepLocation(unit->rail, &unit->railPos, dir, &unit->nextPos);
-        FieldRailSystem_GetLocationPos(unit->rail, &unit->nextPos, &unit->nextVec);
+        unit->nextOk = FieldRailSystem_TryStepLocation(unit->rail, &unit->railPos, dir, &unit->nextPosition);
+        FieldRailSystem_GetLocationPosition(unit->rail, &unit->nextPosition, &unit->nextVec);
         unit->nextCached = 1;
         unit->nextDirection = dir;
     }
-    if (outPos != NULL) {
-        MI_CpuCopy8(&unit->nextPos, outPos, sizeof(RailPosition));
+    if (outPosition != NULL) {
+        MI_CpuCopy8(&unit->nextPosition, outPosition, sizeof(RailPosition));
     }
     if (outVec != NULL) {
         *outVec = unit->nextVec;
@@ -439,15 +439,15 @@ void RailUnit_SetRailPosition(RailUnit *unit, const RailPosition *pos) {
             }
         }
     } else {
-        u32 posFront;
+        u32 positionFront;
 
         line = &unit->handle->lines[pos->componentId];
-        posFront = pos->posFront;
-        if (posFront >= line->length) {
-            posFront--;
+        positionFront = pos->positionFront;
+        if (positionFront >= line->length) {
+            positionFront--;
         }
-        front = posFront * 16;
-        side = pos->posSide * 16;
+        front = positionFront * 16;
+        side = pos->positionSide * 16;
         dir = pos->railDirection;
     }
     length = GetLineTileLengthWorldSpace(line, unit->tileWidth, unit->handle);
@@ -502,7 +502,7 @@ void RailUnit_GetStepVector(RailUnit *unit, VecFx16 *dir) {
         unit->front = savedFront;
     } else {
         RailUnit_GetLocationFromSpot(unit, &tmp);
-        tmp.posSide = 0;
+        tmp.positionSide = 0;
         FieldRailSystem_ProbeStep(unit->rail, &tmp, unit->component.line->dir, nextFront - length, &to);
     }
     VEC_Subtract(&to, &from, &to);
@@ -614,18 +614,18 @@ void FieldRailSystem_ClampLocation(const FieldRailSystem *rail, const RailPositi
 
     *out = pos;
     line = &lines[pos.componentId];
-    front = pos.posFront * 16;
-    side = pos.posSide * 16;
+    front = pos.positionFront * 16;
+    side = pos.positionSide * 16;
     length = GetLineTileLengthWorldSpace(line, rail->data.tileWidth, &rail->data);
     width = GetLerpedLineWidthByLineYPosition(line, front, length, &rail->data);
     if (front >= length) {
-        out->posFront = (length - 1) / 16;
+        out->positionFront = (length - 1) / 16;
     }
     if (MATH_ABS(side) > width) {
         if (side > 0) {
-            out->posSide = width / 16;
+            out->positionSide = width / 16;
         } else {
-            out->posSide = -width / 16;
+            out->positionSide = -width / 16;
         }
     }
 }
@@ -709,14 +709,14 @@ s32 FieldRailSystem_RoundToGrid(s32 value) {
 BOOL FieldRailSystem_IsPositionNear(const VecFx32 *a, const VecFx32 *b, fx32 dist) {
     s32 dx = (a->x >> 12) - (b->x >> 12);
     s32 dz = (a->z >> 12) - (b->z >> 12);
-    s32 distSq = dx * dx + dz * dz;
+    s32 distanceSq = dx * dx + dz * dz;
     s32 dy = MATH_ABS(a->y - b->y);
     s32 radius;
     s32 radiusSq;
 
     radius = (dist >> 12) * 2;
     radiusSq = radius * radius;
-    if (dy < 0x8000 && distSq < radiusSq) {
+    if (dy < 0x8000 && distanceSq < radiusSq) {
         return TRUE;
     }
     return FALSE;
@@ -747,10 +747,10 @@ void RailUnit_SetLineLocation(RailUnit *unit, u16 lineIndex, u16 front, u16 side
 
     RailUnit_GetRailPosition(unit, &pos);
     pos.componentId = lineIndex;
-    pos.posSide = 0;
-    pos.posFront = front;
+    pos.positionSide = 0;
+    pos.positionFront = front;
     RailUnit_SetRailPosition(unit, &pos);
-    pos.posSide = side - unit->width / 16;
+    pos.positionSide = side - unit->width / 16;
     RailUnit_GetSpotPosition(unit, &unit->calculationPosition);
     unit->railPos = pos;
     unit->previousRailPosition = pos;
@@ -1347,8 +1347,8 @@ static void RailUnit_GetLocationFromSpot(const RailUnit *unit, RailPosition *pos
         id = RailDataHandle_GetLineIndex(unit->handle, unit->component.line);
     }
     pos->componentId = id;
-    pos->posFront = unit->front / 16;
-    pos->posSide = unit->side / 16;
+    pos->positionFront = unit->front / 16;
+    pos->positionSide = unit->side / 16;
     pos->railDirection = unit->dir;
 }
 
@@ -1428,42 +1428,42 @@ static BOOL FieldRailSystem_ProbeStep(FieldRailSystem *rail, RailPosition *pos, 
 
 static u32 RailDirection_GetOpposite(u32 dir) {
     switch (dir) {
-    case RAIL_DIR_UP:
-        return RAIL_DIR_DOWN;
-    case RAIL_DIR_DOWN:
-        return RAIL_DIR_UP;
-    case RAIL_DIR_LEFT:
-        return RAIL_DIR_RIGHT;
-    case RAIL_DIR_RIGHT:
-        return RAIL_DIR_LEFT;
+    case RAIL_DIRECTION_UP:
+        return RAIL_DIRECTION_DOWN;
+    case RAIL_DIRECTION_DOWN:
+        return RAIL_DIRECTION_UP;
+    case RAIL_DIRECTION_LEFT:
+        return RAIL_DIRECTION_RIGHT;
+    case RAIL_DIRECTION_RIGHT:
+        return RAIL_DIRECTION_LEFT;
     }
     return RAIL_DIRECTION_NONE;
 }
 
 static u32 RailDirection_TurnRight(u32 dir) {
     switch (dir) {
-    case RAIL_DIR_UP:
-        return RAIL_DIR_RIGHT;
-    case RAIL_DIR_DOWN:
-        return RAIL_DIR_LEFT;
-    case RAIL_DIR_LEFT:
-        return RAIL_DIR_UP;
-    case RAIL_DIR_RIGHT:
-        return RAIL_DIR_DOWN;
+    case RAIL_DIRECTION_UP:
+        return RAIL_DIRECTION_RIGHT;
+    case RAIL_DIRECTION_DOWN:
+        return RAIL_DIRECTION_LEFT;
+    case RAIL_DIRECTION_LEFT:
+        return RAIL_DIRECTION_UP;
+    case RAIL_DIRECTION_RIGHT:
+        return RAIL_DIRECTION_DOWN;
     }
     return RAIL_DIRECTION_NONE;
 }
 
 static u32 RailDirection_TurnLeft(u32 dir) {
     switch (dir) {
-    case RAIL_DIR_UP:
-        return RAIL_DIR_LEFT;
-    case RAIL_DIR_DOWN:
-        return RAIL_DIR_RIGHT;
-    case RAIL_DIR_LEFT:
-        return RAIL_DIR_DOWN;
-    case RAIL_DIR_RIGHT:
-        return RAIL_DIR_UP;
+    case RAIL_DIRECTION_UP:
+        return RAIL_DIRECTION_LEFT;
+    case RAIL_DIRECTION_DOWN:
+        return RAIL_DIRECTION_RIGHT;
+    case RAIL_DIRECTION_LEFT:
+        return RAIL_DIRECTION_DOWN;
+    case RAIL_DIRECTION_RIGHT:
+        return RAIL_DIRECTION_UP;
     }
     return RAIL_DIRECTION_NONE;
 }

@@ -139,10 +139,10 @@ static inline void GrimsleyRoom_InitGroupModels(GrimsleyRoomWork *work, u8 index
         FieldExpObj_SetActorCulling(work->expObj, 0, model, 1);
         FieldExpObj_SetActorHidden(work->expObj, 0, model, TRUE);
         for (anim = 0; anim < NELEMS(sGroupModelAnimations); anim++) {
-            anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, anim);
-            FieldExpObjAnm_SetLooped(anm, FALSE);
-            FieldExpObjAnm_SetPaused(anm, TRUE);
-            FieldExpObj_SetAnm(work->expObj, 0, model, anim, FALSE);
+            anm = FieldExpObj_GetAnimInfo(work->expObj, 0, model, anim);
+            FieldExpObjAnim_SetLooped(anm, FALSE);
+            FieldExpObjAnim_SetPaused(anm, TRUE);
+            FieldExpObj_SetAnim(work->expObj, 0, model, anim, FALSE);
         }
     }
 }
@@ -161,10 +161,10 @@ static void GrimsleyRoom_Init(GrimsleyRoomWork *work) {
     FieldExpObj_SetActorCulling(work->expObj, 0, MODEL_0, 1);
     FieldExpObj_SetActorHidden(work->expObj, 0, MODEL_0, FALSE);
     for (i = 0; i < NELEMS(sModel0Animations); i++) {
-        anm = FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_0, i);
-        FieldExpObjAnm_SetLooped(anm, FALSE);
-        FieldExpObjAnm_SetPaused(anm, TRUE);
-        FieldExpObj_SetAnm(work->expObj, 0, MODEL_0, i, FALSE);
+        anm = FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_0, i);
+        FieldExpObjAnim_SetLooped(anm, FALSE);
+        FieldExpObjAnim_SetPaused(anm, TRUE);
+        FieldExpObj_SetAnim(work->expObj, 0, MODEL_0, i, FALSE);
     }
     GrimsleyRoom_InitGroupModels(work, 0);
 }
@@ -190,9 +190,9 @@ static void GrimsleyRoom_ShowSavedState(GrimsleyRoomWork *work) {
         GrimsleyRoom_ShowGroup(&work->playback, 1, 1);
     }
     if (group0Played == TRUE && group1Played == FALSE) {
-        anm = FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_0, 0);
-        FieldExpObj_SetAnm(work->expObj, 0, MODEL_0, 0, TRUE);
-        FieldExpObj_SetAnmFrame(work->expObj, 0, MODEL_0, 0, FieldExpObjAnim_GetLastFrame(anm));
+        anm = FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_0, 0);
+        FieldExpObj_SetAnim(work->expObj, 0, MODEL_0, 0, TRUE);
+        FieldExpObj_SetAnimFrame(work->expObj, 0, MODEL_0, 0, FieldExpObjAnim_GetLastFrame(anm));
     }
 }
 
@@ -230,9 +230,9 @@ static BOOL GrimsleyRoom_IsGroupFinished(GroupPlayback *playback) {
 
     for (model = sGroupFirstModels[playback->group]; model <= lastModel; model++) {
         for (anim = 0; anim <= 1; anim++) {
-            anm = FieldExpObj_GetAnmInfo(playback->expObj, 0, model, anim);
+            anm = FieldExpObj_GetAnimInfo(playback->expObj, 0, model, anim);
             FieldExpObj_GetAnimFrame(playback->expObj, 0, model, anim);
-            if (!FieldExpObjAnm_IsPlaybackFinished(anm)) {
+            if (!FieldExpObjAnim_IsPlaybackFinished(anm)) {
                 return FALSE;
             }
         }
@@ -253,28 +253,28 @@ static void GrimsleyRoom_ShowGroup(GroupPlayback *playback, int group, u8 mode) 
     for (model = firstModel; model <= lastModel; model++) {
         FieldExpObj_SetActorHidden(expObj, 0, model, FALSE);
         for (anim = 0; anim < 4; anim++) {
-            anm = FieldExpObj_GetAnmInfo(expObj, 0, model, anim);
-            FieldExpObjAnm_SetPaused(anm, TRUE);
-            FieldExpObj_SetAnm(expObj, 0, model, anim, FALSE);
-            FieldExpObj_SetAnmFrame(expObj, 0, model, anim, 0);
+            anm = FieldExpObj_GetAnimInfo(expObj, 0, model, anim);
+            FieldExpObjAnim_SetPaused(anm, TRUE);
+            FieldExpObj_SetAnim(expObj, 0, model, anim, FALSE);
+            FieldExpObj_SetAnimFrame(expObj, 0, model, anim, 0);
         }
     }
     for (model = firstModel; model <= lastModel; model++) {
         if (mode == 0) {
             for (anim = 0; anim <= 1; anim++) {
-                anm = FieldExpObj_GetAnmInfo(expObj, 0, model, anim);
-                FieldExpObjAnm_SetPaused(anm, FALSE);
-                FieldExpObjAnm_SetLooped(anm, FALSE);
-                FieldExpObj_SetAnm(expObj, 0, model, anim, TRUE);
-                FieldExpObj_SetAnmFrame(expObj, 0, model, anim, 0);
+                anm = FieldExpObj_GetAnimInfo(expObj, 0, model, anim);
+                FieldExpObjAnim_SetPaused(anm, FALSE);
+                FieldExpObjAnim_SetLooped(anm, FALSE);
+                FieldExpObj_SetAnim(expObj, 0, model, anim, TRUE);
+                FieldExpObj_SetAnimFrame(expObj, 0, model, anim, 0);
             }
         } else {
             for (anim = 2; anim <= 3; anim++) {
-                anm = FieldExpObj_GetAnmInfo(expObj, 0, model, anim);
-                FieldExpObjAnm_SetPaused(anm, FALSE);
-                FieldExpObjAnm_SetLooped(anm, TRUE);
-                FieldExpObj_SetAnm(expObj, 0, model, anim, TRUE);
-                FieldExpObj_SetAnmFrame(expObj, 0, model, anim, 0);
+                anm = FieldExpObj_GetAnimInfo(expObj, 0, model, anim);
+                FieldExpObjAnim_SetPaused(anm, FALSE);
+                FieldExpObjAnim_SetLooped(anm, TRUE);
+                FieldExpObj_SetAnim(expObj, 0, model, anim, TRUE);
+                FieldExpObj_SetAnimFrame(expObj, 0, model, anim, 0);
             }
         }
     }
@@ -286,14 +286,14 @@ static void GrimsleyRoom_PlayModel0Animation(GrimsleyRoomWork *work, u16 animati
     FieldExpObjAnm *anm;
 
     for (i = 0; i < 2; i++) {
-        anm = FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_0, i);
-        FieldExpObjAnm_SetPaused(anm, TRUE);
-        FieldExpObj_SetAnm(work->expObj, 0, MODEL_0, i, FALSE);
+        anm = FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_0, i);
+        FieldExpObjAnim_SetPaused(anm, TRUE);
+        FieldExpObj_SetAnim(work->expObj, 0, MODEL_0, i, FALSE);
     }
-    anm = FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_0, animation);
-    FieldExpObjAnm_SetPaused(anm, FALSE);
-    FieldExpObj_SetAnm(work->expObj, 0, MODEL_0, animation, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, MODEL_0, animation, 0);
+    anm = FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_0, animation);
+    FieldExpObjAnim_SetPaused(anm, FALSE);
+    FieldExpObj_SetAnim(work->expObj, 0, MODEL_0, animation, TRUE);
+    FieldExpObj_SetAnimFrame(work->expObj, 0, MODEL_0, animation, 0);
 }
 
 static void GrimsleyRoom_SetGroup0Played(GrimsleyRoomState *state, BOOL played) {

@@ -77,7 +77,7 @@ enum {
 
 // The pages' arrows
 enum {
-    PAGE_PREV,
+    PAGE_PREVIOUS,
     PAGE_NEXT,
 };
 
@@ -123,7 +123,7 @@ typedef struct {
     StrBuf *messages[MESSAGE_COUNT];
     CellActorUnit *clUnits[2];
     CellActor *actors[ACTOR_COUNT];
-    u32 objRes[6];
+    u32 objResource[6];
     CursorMove *cursor;
     TCB *vblankTcb;
     BSubwayRecordsParam *param;
@@ -161,10 +161,10 @@ static BOOL BSubwayRecords_StateFadeOut(BSubwayRecordsWork *wk);
 static BOOL BSubwayRecords_StateWaitFadeOut(BSubwayRecordsWork *wk);
 static void BSubwayRecords_CreateCursor(BSubwayRecordsWork *wk);
 static void BSubwayRecords_FreeCursor(BSubwayRecordsWork *wk);
-static void BSubwayRecords_OnCursorOn(void *work, int pos, int prevPos);
-static void BSubwayRecords_OnCursorOff(void *work, int pos, int prevPos);
-static void BSubwayRecords_OnCursorMove(void *work, int pos, int prevPos);
-static void BSubwayRecords_OnCursorTouch(void *work, int pos, int prevPos);
+static void BSubwayRecords_OnCursorOn(void *work, int pos, int previousPosition);
+static void BSubwayRecords_OnCursorOff(void *work, int pos, int previousPosition);
+static void BSubwayRecords_OnCursorMove(void *work, int pos, int previousPosition);
+static void BSubwayRecords_OnCursorTouch(void *work, int pos, int previousPosition);
 static void BSubwayRecords_MoveCursorActor(BSubwayRecordsWork *wk, int pos);
 static void BSubwayRecords_ShowRecord(BSubwayRecordsWork *wk, BSubwayWifiLeader *records, int index);
 static int BSubwayRecords_GetInput(BSubwayRecordsWork *wk);
@@ -205,13 +205,13 @@ static const TouchRect sBSubwayRecordsTouchRects[] = {
 
 static const u32 sBSubwayRecordsBGs[BG_COUNT] = { 4, 5, 0, 1, 2 };
 
-static const BGSysVRAMConfig sBSubwayRecordsVRAMConfig = {
+static const BGSystemVRAMConfig sBSubwayRecordsVRAMConfig = {
     GX_VRAM_BG_128_B, GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_64_E, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_0_A,  GX_VRAM_TEXPLTT_01_FG,   GX_OBJVRAMMODE_CHAR_1D_32K, GX_OBJVRAMMODE_CHAR_1D_32K,
 };
 
-const GameProcFunctions BSUBWAY_RECORDS_PROC_FUNCTIONS = {
+const GameProcFunctions BATTLE_SUBWAY_RECORDS_PROC_FUNCTIONS = {
     BSubwayRecords_Init,
     BSubwayRecords_Main,
     BSubwayRecords_Exit,
@@ -252,8 +252,8 @@ static const BSubwayRecordsWindow *sBSubwayRecordsWindows[INFO_WINDOW_COUNT] = {
 static BOOL BSubwayRecords_Init(GameProc *proc, u32 *state, void *param, void *work) {
     BSubwayRecordsWork *wk;
 
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_BSUBWAY_RECORDS, 0x20000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(BSubwayRecordsWork), HEAPID_BSUBWAY_RECORDS);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_BATTLE_SUBWAY_RECORDS, 0x20000);
+    wk = GFL_ProcInitSubsystem(proc, sizeof(BSubwayRecordsWork), HEAPID_BATTLE_SUBWAY_RECORDS);
     MIi_CpuClearFast(0, wk, sizeof(BSubwayRecordsWork));
     Wipe_SetScreenCovered(0, 0);
     Wipe_SetScreenCovered(1, 0);
@@ -268,8 +268,8 @@ static BOOL BSubwayRecords_Init(GameProc *proc, u32 *state, void *param, void *w
     BSubwayRecords_CreateCursor(wk);
     BSubwayRecords_UpdateArrows(wk, wk->page, wk->pageCount);
     BSubwayRecords_ShowPage(wk, wk->page);
-    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 16, TRUE, HEAPID_BSUBWAY_RECORDS);
-    GFL_NetSetIconScreen(TRUE, HEAPID_BSUBWAY_RECORDS);
+    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 16, TRUE, HEAPID_BATTLE_SUBWAY_RECORDS);
+    GFL_NetSetIconScreen(TRUE, HEAPID_BATTLE_SUBWAY_RECORDS);
     return TRUE;
 }
 
@@ -280,8 +280,8 @@ static BOOL BSubwayRecords_Main(GameProc *proc, u32 *state, void *param, void *w
         return TRUE;
     }
     BSubwayRecords_FlushText(wk);
-    BGWinFrame_UpdateMoves(wk->frames);
-    ClActSys_Draw();
+    BGWindowFrame_UpdateMoves(wk->frames);
+    CellActorSystem_Draw();
     return FALSE;
 }
 
@@ -296,14 +296,14 @@ static BOOL BSubwayRecords_Exit(GameProc *proc, u32 *state, void *param, void *w
     BSubwayRecords_FreeBG(wk);
     BSubwayRecords_FreeData(wk);
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapStatusValidate(HEAPID_BSUBWAY_RECORDS);
-    GFL_HeapDelete(HEAPID_BSUBWAY_RECORDS);
+    GFL_HeapStatusValidate(HEAPID_BATTLE_SUBWAY_RECORDS);
+    GFL_HeapDelete(HEAPID_BATTLE_SUBWAY_RECORDS);
     return TRUE;
 }
 
 static void BSubwayRecords_VBlank(TCB *tcb, void *data) {
-    ClActSys_VBlank();
-    GFL_BGSysUpdate();
+    CellActorSystem_VBlank();
+    GFL_BGSystemUpdate();
 }
 
 static void BSubwayRecords_InitData(BSubwayRecordsWork *wk, BSubwayRecordsParam *param) {
@@ -311,18 +311,18 @@ static void BSubwayRecords_InitData(BSubwayRecordsWork *wk, BSubwayRecordsParam 
 
     wk->param = param;
     wk->unk15C = 0;
-    wk->arc = GFL_ArcSysCreateFileHandle(ARCID_BSUBWAY_RECORDS, HEAPID_BSUBWAY_RECORDS);
-    wk->msgData =
-        GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_SUBWAY_RECORDS, HEAPID_BSUBWAY_RECORDS);
+    wk->arc = GFL_ArcSystemCreateFileHandle(ARCID_BSUBWAY_RECORDS, HEAPID_BATTLE_SUBWAY_RECORDS);
+    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_SUBWAY_RECORDS,
+                                            HEAPID_BATTLE_SUBWAY_RECORDS);
     for (i = 0; i < MESSAGE_COUNT; i++) {
-        wk->messages[i] = GFL_MsgDataLoadStrbufNew(wk->msgData, i);
-        GFL_StrBufGetStringPtr(wk->messages[i]);
+        wk->messages[i] = GFL_MessageDataLoadStringBufferNew(wk->msgData, i);
+        GFL_StringBufGetStringPtr(wk->messages[i]);
     }
-    wk->stringBuffer = GFL_StrBufCreate(0x40, HEAPID_BSUBWAY_RECORDS);
-    wk->wordSet = GFL_WordSetSystemCreate(8, 0x40, HEAPID_BSUBWAY_RECORDS);
+    wk->stringBuffer = GFL_StringBufCreate(0x40, HEAPID_BATTLE_SUBWAY_RECORDS);
+    wk->wordSet = GFL_WordSetSystemCreate(8, 0x40, HEAPID_BATTLE_SUBWAY_RECORDS);
     wk->vblankTcb = GFL_VBlankTCBAdd(BSubwayRecords_VBlank, wk, 0);
     wk->records =
-        BSubwayWifiData_AllocLeaders(GameData_GetBSubwayWifiData(wk->param->gameData), HEAPID_BSUBWAY_RECORDS);
+        BSubwayWifiData_AllocLeaders(GameData_GetBSubwayWifiData(wk->param->gameData), HEAPID_BATTLE_SUBWAY_RECORDS);
     wk->count = BSubwayWifiLeader_CountList(wk->records);
     BSubwayRecords_InitPages(wk);
 }
@@ -332,28 +332,28 @@ static void BSubwayRecords_FreeData(BSubwayRecordsWork *wk) {
 
     GFL_HeapFree(wk->records);
     for (i = 0; i < MESSAGE_COUNT; i++) {
-        GFL_StrBufFree(wk->messages[i]);
+        GFL_StringBufFree(wk->messages[i]);
     }
-    GFL_StrBufFree(wk->stringBuffer);
+    GFL_StringBufFree(wk->stringBuffer);
     GFL_WordSetSystemFree(wk->wordSet);
-    GFL_MsgDataFree(wk->msgData);
+    GFL_MessageDataFree(wk->msgData);
     GFL_TCBRemove(wk->vblankTcb);
     GFL_ArcToolFree(wk->arc);
 }
 
 static void BSubwayRecords_InitVRAM(void) {
-    GFL_BGSysSetVRAMBanks(&sBSubwayRecordsVRAMConfig);
+    GFL_BGSystemSetVRAMBanks(&sBSubwayRecordsVRAMConfig);
     reg_GX_POWCNT = reg_GX_POWCNT & ~REG_GX_POWCNT_DSEL_MASK;
 }
 
 static void BSubwayRecords_InitBG(BSubwayRecordsWork *wk) {
     u32 i;
 
-    GFL_BGSysCreate(HEAPID_BSUBWAY_RECORDS);
+    GFL_BGSystemCreate(HEAPID_BATTLE_SUBWAY_RECORDS);
     {
-        BGSysLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+        BGSystemLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
-        GFL_BGSysSetLCDConfig(&lcdConfig);
+        GFL_BGSystemSetLCDConfig(&lcdConfig);
     }
     {
         BGSetup setups[BG_COUNT] = {
@@ -372,24 +372,24 @@ static void BSubwayRecords_InitBG(BSubwayRecordsWork *wk) {
         for (i = 0; i < BG_COUNT; i++) {
             u32 bg = sBSubwayRecordsBGs[i];
 
-            GFL_BGSysCreateBG(bg, &setups[i], BGMODE_TEXT);
-            GFL_BGSysClearScr(bg);
-            GFL_BGSysClearCharCore(bg, BGSYS_TILE_SIZE_16, 0, HEAPID_BSUBWAY_RECORDS);
-            GFL_BGSysSetBGEnabled(bg, TRUE);
+            GFL_BGSystemCreateBG(bg, &setups[i], BGMODE_TEXT);
+            GFL_BGSystemClearScript(bg);
+            GFL_BGSystemClearCharCore(bg, BGSYS_TILE_SIZE_16, 0, HEAPID_BATTLE_SUBWAY_RECORDS);
+            GFL_BGSystemSetBGEnabled(bg, TRUE);
         }
     }
-    GFL_BGSysSetBGEnabled(6, FALSE);
-    GFL_BGSysSetBGEnabled(7, FALSE);
-    GFL_BGSysSetBGEnabled(3, FALSE);
+    GFL_BGSystemSetBGEnabled(6, FALSE);
+    GFL_BGSystemSetBGEnabled(7, FALSE);
+    GFL_BGSystemSetBGEnabled(3, FALSE);
 }
 
 static void BSubwayRecords_FreeBG(BSubwayRecordsWork *wk) {
     u32 i;
 
     for (i = 0; i < BG_COUNT; i++) {
-        GFL_BGSysReleaseBG(sBSubwayRecordsBGs[i]);
+        GFL_BGSystemReleaseBG(sBSubwayRecordsBGs[i]);
     }
-    GFL_BGSysFree();
+    GFL_BGSystemFree();
 }
 
 static void BSubwayRecords_LoadBG(BSubwayRecordsWork *wk) {
@@ -398,55 +398,59 @@ static void BSubwayRecords_LoadBG(BSubwayRecordsWork *wk) {
     u32 offset;
     int i;
 
-    GFL_BGSysLoadArcNCGRStatic(arc, 5, 5, 0, 0, TRUE, HEAPID_BSUBWAY_RECORDS);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 4, 5, 0, 0, TRUE, HEAPID_BSUBWAY_RECORDS);
-    GFL_G2DIOLoadArcNCLRDefault(arc, 6, 4, 0, 0, HEAPID_BSUBWAY_RECORDS);
-    GFL_BGSysLoadArcNCGRStatic(arc, 1, 2, 0, 0, TRUE, HEAPID_BSUBWAY_RECORDS);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 0, 2, 0, 0, TRUE, HEAPID_BSUBWAY_RECORDS);
-    GFL_G2DIOLoadArcNCLRDefault(arc, 2, 0, 0, 0, HEAPID_BSUBWAY_RECORDS);
-    GFL_BGSysLoadArcNCGRStatic(arc, 1, 1, 0, 0, TRUE, HEAPID_BSUBWAY_RECORDS);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 0, 1, 0, 0, TRUE, HEAPID_BSUBWAY_RECORDS);
-    uiArc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), HEAPID_BSUBWAY_RECORDS);
-    GFL_BGSysLoadArcNCGRStatic(uiArc, AppMenuCommon_GetBarBgCharFile(), 1, 0, 0, FALSE, HEAPID_BSUBWAY_RECORDS);
-    loadBGScrToVramByFileNoReserveNegAlign(uiArc, AppMenuCommon_GetBarScreenFile(), 1, 0, 0, FALSE,
-                                           HEAPID_BSUBWAY_RECORDS);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 5, 5, 0, 0, TRUE, HEAPID_BATTLE_SUBWAY_RECORDS);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 4, 5, 0, 0, TRUE, HEAPID_BATTLE_SUBWAY_RECORDS);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 6, 4, 0, 0, HEAPID_BATTLE_SUBWAY_RECORDS);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 1, 2, 0, 0, TRUE, HEAPID_BATTLE_SUBWAY_RECORDS);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 0, 2, 0, 0, TRUE, HEAPID_BATTLE_SUBWAY_RECORDS);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 2, 0, 0, 0, HEAPID_BATTLE_SUBWAY_RECORDS);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 1, 1, 0, 0, TRUE, HEAPID_BATTLE_SUBWAY_RECORDS);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 0, 1, 0, 0, TRUE, HEAPID_BATTLE_SUBWAY_RECORDS);
+    uiArc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), HEAPID_BATTLE_SUBWAY_RECORDS);
+    GFL_BGSystemLoadArcNCGRStatic(uiArc, AppMenuCommon_GetBarBgCharFile(), 1, 0, 0, FALSE,
+                                  HEAPID_BATTLE_SUBWAY_RECORDS);
+    loadBGScreenToVramByFileNoReserveNegAlign(uiArc, AppMenuCommon_GetBarScreenFile(), 1, 0, 0, FALSE,
+                                              HEAPID_BATTLE_SUBWAY_RECORDS);
     offset = 0x1c0;
-    GFL_G2DIOLoadArcNCLR(uiArc, AppMenuCommon_GetBarBgPaletteFile(), 0, 0, offset, 0x20, HEAPID_BSUBWAY_RECORDS);
-    GFL_BGSysSetScrPaletteNo(1, 0, 21, 32, 3, 14);
-    GFL_BGSysLoadScr(1);
+    GFL_G2DIOLoadArcNCLR(uiArc, AppMenuCommon_GetBarBgPaletteFile(), 0, 0, offset, 0x20, HEAPID_BATTLE_SUBWAY_RECORDS);
+    GFL_BGSystemSetScriptPaletteNumber(1, 0, 21, 32, 3, 14);
+    GFL_BGSystemLoadScript(1);
     GFL_ArcToolFree(uiArc);
     offset += 0x20;
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, offset, 0x20, HEAPID_BSUBWAY_RECORDS);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, offset, 0x20, HEAPID_BSUBWAY_RECORDS);
-    wk->frames = BGWinFrame_Create(BGWINFRAME_TRANSFER_VBLANK, RECORDS_PER_PAGE, HEAPID_BSUBWAY_RECORDS);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, offset, 0x20, HEAPID_BATTLE_SUBWAY_RECORDS);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, offset, 0x20, HEAPID_BATTLE_SUBWAY_RECORDS);
+    wk->frames = BGWindowFrame_Create(BGWINFRAME_TRANSFER_VBLANK, RECORDS_PER_PAGE, HEAPID_BATTLE_SUBWAY_RECORDS);
     for (i = 0; i < RECORDS_PER_PAGE; i++) {
-        BGWinFrame_InitFrame(wk->frames, i, 1, 14, 4);
-        BGWinFrame_LoadScreenArc(wk->frames, i, arc, 3, TRUE);
-        BGWinFrame_Put(wk->frames, i, sBSubwayRecordsFramePositions[i][0], sBSubwayRecordsFramePositions[i][1]);
+        BGWindowFrame_InitFrame(wk->frames, i, 1, 14, 4);
+        BGWindowFrame_LoadScreenArc(wk->frames, i, arc, 3, TRUE);
+        BGWindowFrame_Put(wk->frames, i, sBSubwayRecordsFramePositions[i][0], sBSubwayRecordsFramePositions[i][1]);
     }
 }
 
 static void BSubwayRecords_FreeFrames(BSubwayRecordsWork *wk) {
-    BGWinFrame_Delete(wk->frames);
+    BGWindowFrame_Delete(wk->frames);
 }
 
 static void BSubwayRecords_InitObjResource(BSubwayRecordsWork *wk) {
-    ArcTool *uiArc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), HEAPID_BSUBWAY_RECORDS);
+    ArcTool *uiArc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), HEAPID_BATTLE_SUBWAY_RECORDS);
 
-    ClActSys_Create(&gClActSysSetupSplitScreens, &sBSubwayRecordsVRAMConfig, HEAPID_BSUBWAY_RECORDS);
-    wk->clUnits[0] = ClActUnit_Create(4, 1, HEAPID_BSUBWAY_RECORDS);
-    wk->clUnits[1] = ClActUnit_Create(2, 1, HEAPID_BSUBWAY_RECORDS);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    wk->objRes[1] = ClActSys_LoadChars(wk->arc, 7, TRUE, CLACT_VRAM_BOTH, HEAPID_BSUBWAY_RECORDS);
-    wk->objRes[0] = ClActSys_LoadPltt(wk->arc, 10, CLACT_VRAM_BOTH, 0, HEAPID_BSUBWAY_RECORDS);
-    wk->objRes[2] = ClActSys_LoadCellAnims(wk->arc, 8, 9, HEAPID_BSUBWAY_RECORDS);
-    wk->objRes[4] =
-        ClActSys_LoadChars(uiArc, AppMenuCommon_GetTouchBarCharFile(), FALSE, CLACT_VRAM_MAIN, HEAPID_BSUBWAY_RECORDS);
-    wk->objRes[3] = ClActSys_LoadPlttRange(uiArc, AppMenuCommon_GetTouchBarPaletteFile(), CLACT_VRAM_MAIN, 0x160, 0, 3,
-                                           HEAPID_BSUBWAY_RECORDS);
-    wk->objRes[5] = ClActSys_LoadCellAnims(uiArc, AppMenuCommon_GetTouchBarCellFile(0),
-                                           AppMenuCommon_GetTouchBarAnimFile(0), HEAPID_BSUBWAY_RECORDS);
+    CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, &sBSubwayRecordsVRAMConfig,
+                           HEAPID_BATTLE_SUBWAY_RECORDS);
+    wk->clUnits[0] = CellActorUnit_Create(4, 1, HEAPID_BATTLE_SUBWAY_RECORDS);
+    wk->clUnits[1] = CellActorUnit_Create(2, 1, HEAPID_BATTLE_SUBWAY_RECORDS);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    wk->objResource[1] =
+        CellActorSystem_LoadChars(wk->arc, 7, TRUE, CELL_ACTOR_VRAM_BOTH, HEAPID_BATTLE_SUBWAY_RECORDS);
+    wk->objResource[0] = CellActorSystem_LoadPltt(wk->arc, 10, CELL_ACTOR_VRAM_BOTH, 0, HEAPID_BATTLE_SUBWAY_RECORDS);
+    wk->objResource[2] = CellActorSystem_LoadCellAnims(wk->arc, 8, 9, HEAPID_BATTLE_SUBWAY_RECORDS);
+    wk->objResource[4] = CellActorSystem_LoadChars(uiArc, AppMenuCommon_GetTouchBarCharFile(), FALSE,
+                                                   CELL_ACTOR_VRAM_MAIN, HEAPID_BATTLE_SUBWAY_RECORDS);
+    wk->objResource[3] = CellActorSystem_LoadPlttRange(uiArc, AppMenuCommon_GetTouchBarPaletteFile(),
+                                                       CELL_ACTOR_VRAM_MAIN, 0x160, 0, 3, HEAPID_BATTLE_SUBWAY_RECORDS);
+    wk->objResource[5] =
+        CellActorSystem_LoadCellAnims(uiArc, AppMenuCommon_GetTouchBarCellFile(0), AppMenuCommon_GetTouchBarAnimFile(0),
+                                      HEAPID_BATTLE_SUBWAY_RECORDS);
     GFL_ArcToolFree(uiArc);
 }
 
@@ -455,46 +459,47 @@ static void BSubwayRecords_CreateActors(BSubwayRecordsWork *wk) {
 
     for (i = 0; i < ACTOR_COUNT; i++) {
         const BSubwayRecordsActor *def = &sBSubwayRecordsActors[i];
-        ClActorSetup setup;
+        CellActorSetup setup;
 
         setup.x = def->x;
         setup.y = def->y;
         setup.sequence = def->sequence;
         setup.bgPriority = 0;
         setup.priority = 0;
-        wk->actors[i] = ClActor_Create(wk->clUnits[0], wk->objRes[def->charIndex], wk->objRes[def->palIndex],
-                                       wk->objRes[def->cellIndex], &setup, 0, HEAPID_BSUBWAY_RECORDS);
-        ClActor_SetAutoAnim(wk->actors[i], TRUE);
+        wk->actors[i] =
+            CellActor_Create(wk->clUnits[0], wk->objResource[def->charIndex], wk->objResource[def->palIndex],
+                             wk->objResource[def->cellIndex], &setup, 0, HEAPID_BATTLE_SUBWAY_RECORDS);
+        CellActor_SetAutoAnim(wk->actors[i], TRUE);
     }
 }
 
 static void BSubwayRecords_FreeObjResource(BSubwayRecordsWork *wk) {
-    ClActSys_FreeChars(wk->objRes[4]);
-    ClActSys_FreePltt(wk->objRes[3]);
-    ClActSys_FreeCellAnims(wk->objRes[5]);
-    ClActSys_FreeChars(wk->objRes[1]);
-    ClActSys_FreePltt(wk->objRes[0]);
-    ClActSys_FreeCellAnims(wk->objRes[2]);
-    ClActUnit_Delete(wk->clUnits[1]);
-    ClActUnit_Delete(wk->clUnits[0]);
-    ClActSys_Delete();
+    CellActorSystem_FreeChars(wk->objResource[4]);
+    CellActorSystem_FreePltt(wk->objResource[3]);
+    CellActorSystem_FreeCellAnims(wk->objResource[5]);
+    CellActorSystem_FreeChars(wk->objResource[1]);
+    CellActorSystem_FreePltt(wk->objResource[0]);
+    CellActorSystem_FreeCellAnims(wk->objResource[2]);
+    CellActorUnit_Delete(wk->clUnits[1]);
+    CellActorUnit_Delete(wk->clUnits[0]);
+    CellActorSystem_Delete();
 }
 
 static void BSubwayRecords_CreateWindows(BSubwayRecordsWork *wk) {
     int i;
 
-    BmpWin_InitAllocator(HEAPID_BSUBWAY_RECORDS);
+    BmpWindow_InitAllocator(HEAPID_BATTLE_SUBWAY_RECORDS);
     for (i = 0; i < INFO_WINDOW_COUNT; i++) {
         const BSubwayRecordsWindow *def = sBSubwayRecordsWindows[i];
 
         wk->windows[FRAME_WINDOW_COUNT + i] =
-            BmpWin_CreateDynamic(def->bg, def->x, def->y, def->width, def->height, def->palette, TRUE);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[FRAME_WINDOW_COUNT + i]), 0);
-        BmpWin_TransferNow(wk->windows[FRAME_WINDOW_COUNT + i]);
+            BmpWindow_CreateDynamic(def->bg, def->x, def->y, def->width, def->height, def->palette, TRUE);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[FRAME_WINDOW_COUNT + i]), 0);
+        BmpWindow_TransferNow(wk->windows[FRAME_WINDOW_COUNT + i]);
     }
     for (i = 0; i < FRAME_WINDOW_COUNT; i++) {
-        wk->windows[i] = BmpWin_CreateDynamic(1, 2, 1, 10, 2, 1, TRUE);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[i]), 4);
+        wk->windows[i] = BmpWindow_CreateDynamic(1, 2, 1, 10, 2, 1, TRUE);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[i]), 4);
     }
 }
 
@@ -502,19 +507,19 @@ static void BSubwayRecords_FreeWindows(BSubwayRecordsWork *wk) {
     int i;
 
     for (i = 0; i < FRAME_WINDOW_COUNT; i++) {
-        BmpWin_Free(wk->windows[i]);
+        BmpWindow_Free(wk->windows[i]);
     }
     for (i = 0; i < INFO_WINDOW_COUNT; i++) {
-        BmpWin_Free(wk->windows[FRAME_WINDOW_COUNT + i]);
+        BmpWindow_Free(wk->windows[FRAME_WINDOW_COUNT + i]);
     }
-    BmpWin_FreeAllocator();
+    BmpWindow_FreeAllocator();
 }
 
 static void BSubwayRecords_InitText(BSubwayRecordsWork *wk) {
     int i;
 
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_BSUBWAY_RECORDS);
-    wk->printQueue = PrintQueue_CreateDefault(HEAPID_BSUBWAY_RECORDS);
+    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_BATTLE_SUBWAY_RECORDS);
+    wk->printQueue = PrintQueue_CreateDefault(HEAPID_BATTLE_SUBWAY_RECORDS);
     for (i = 0; i < WINDOW_COUNT; i++) {
         PrintWindow_Init(&wk->printWindows[i], wk->windows[i]);
     }
@@ -570,14 +575,14 @@ static BOOL BSubwayRecords_StateInput(BSubwayRecordsWork *wk) {
 }
 
 static BOOL BSubwayRecords_StateWaitBack(BSubwayRecordsWork *wk) {
-    if (!ClActor_IsAnimActive(wk->actors[ACTOR_BACK])) {
+    if (!CellActor_IsAnimActive(wk->actors[ACTOR_BACK])) {
         wk->state = STATE_FADE_OUT;
     }
     return TRUE;
 }
 
 static BOOL BSubwayRecords_StateFadeOut(BSubwayRecordsWork *wk) {
-    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 16, TRUE, HEAPID_BSUBWAY_RECORDS);
+    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 16, TRUE, HEAPID_BATTLE_SUBWAY_RECORDS);
     wk->state = STATE_WAIT_FADE_OUT;
     return TRUE;
 }
@@ -592,7 +597,7 @@ static BOOL BSubwayRecords_StateWaitFadeOut(BSubwayRecordsWork *wk) {
 
 static void BSubwayRecords_CreateCursor(BSubwayRecordsWork *wk) {
     wk->cursor = CursorMove_Create(sBSubwayRecordsCursorData, &sBSubwayRecordsCursorCallbacks, wk, TRUE, 0,
-                                   HEAPID_BSUBWAY_RECORDS);
+                                   HEAPID_BATTLE_SUBWAY_RECORDS);
     BSubwayRecords_MoveCursorActor(wk, 0);
 }
 
@@ -600,35 +605,35 @@ static void BSubwayRecords_FreeCursor(BSubwayRecordsWork *wk) {
     CursorMove_Delete(wk->cursor);
 }
 
-static void BSubwayRecords_OnCursorOn(void *work, int pos, int prevPos) {
+static void BSubwayRecords_OnCursorOn(void *work, int pos, int previousPosition) {
 }
 
-static void BSubwayRecords_OnCursorOff(void *work, int pos, int prevPos) {
+static void BSubwayRecords_OnCursorOff(void *work, int pos, int previousPosition) {
 }
 
-static void BSubwayRecords_OnCursorMove(void *work, int pos, int prevPos) {
+static void BSubwayRecords_OnCursorMove(void *work, int pos, int previousPosition) {
     BSubwayRecordsWork *wk = work;
 
     BSubwayRecords_ShowRecord(wk, wk->records, wk->page * RECORDS_PER_PAGE + pos);
     BSubwayRecords_MoveCursorActor(wk, pos);
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
 }
 
-static void BSubwayRecords_OnCursorTouch(void *work, int pos, int prevPos) {
+static void BSubwayRecords_OnCursorTouch(void *work, int pos, int previousPosition) {
     BSubwayRecordsWork *wk = work;
 
     BSubwayRecords_ShowRecord(wk, wk->records, wk->page * RECORDS_PER_PAGE + pos);
     BSubwayRecords_MoveCursorActor(wk, pos);
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
 }
 
 static void BSubwayRecords_MoveCursorActor(BSubwayRecordsWork *wk, int pos) {
     const CursorMoveData *data = CursorMove_GetData(wk->cursor, pos);
-    ClActorPos actorPos;
+    CellActorPosition actorPos;
 
     actorPos.x = data->x;
     actorPos.y = data->y;
-    ClActor_SetSurfacePos(wk->actors[ACTOR_CURSOR], &actorPos, 0);
+    CellActor_SetSurfacePosition(wk->actors[ACTOR_CURSOR], &actorPos, 0);
 }
 
 // Shows a record's name, place, message and numbers in the windows under the list, or clears them for a position past
@@ -637,43 +642,44 @@ static void BSubwayRecords_ShowRecord(BSubwayRecordsWork *wk, BSubwayWifiLeader 
     u32 country = records[index].country;
     u32 area = records[index].area;
     PMSData *message = &records[index].message;
-    StrBuf *name = GFL_StrBufCreate(0x10, HEAPID_BSUBWAY_RECORDS);
+    StrBuf *name = GFL_StringBufCreate(0x10, HEAPID_BATTLE_SUBWAY_RECORDS);
 
     WordSetNumber(wk->wordSet, 0, wk->param->rank, 2, 0, TRUE);
     WordSetNumber(wk->wordSet, 1, wk->param->trainNumber, 3, 0, TRUE);
-    loadCountryToStrbuf(wk->wordSet, 2, country);
-    loadCountryAreaToStrbuf(wk->wordSet, 3, country, area);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[INFO_WINDOW_RANK]), 0);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[INFO_WINDOW_TRAIN_NUMBER]), 0);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[INFO_WINDOW_NAME]), 0);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[INFO_WINDOW_LOCATION]), 0);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[INFO_WINDOW_QUOTE]), 0);
+    loadCountryToStringBuffer(wk->wordSet, 2, country);
+    loadCountryAreaToStringBuffer(wk->wordSet, 3, country, area);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[INFO_WINDOW_RANK]), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[INFO_WINDOW_TRAIN_NUMBER]), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[INFO_WINDOW_NAME]), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[INFO_WINDOW_LOCATION]), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[INFO_WINDOW_QUOTE]), 0);
     if (index < wk->count) {
         u16 color = PRINT_COLOR(15, 14, 0);
         StrBuf *text;
 
-        GFL_StrBufLoadFixedString(name, records[index].name, 8);
+        GFL_StringBufLoadFixedString(name, records[index].name, 8);
         PrintWindow_Print(&wk->printWindows[INFO_WINDOW_NAME], wk->printQueue, 0, 0, name, wk->font, color);
-        GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, wk->messages[BattleSubwayRecords_Text_Rank]);
+        GFL_WordSetFormatStringBuffer(wk->wordSet, wk->stringBuffer, wk->messages[BattleSubwayRecords_Text_Rank]);
         PrintWindow_Print(&wk->printWindows[INFO_WINDOW_RANK], wk->printQueue, 0, 0, wk->stringBuffer, wk->font, color);
-        GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, wk->messages[BattleSubwayRecords_Text_TrainNumber]);
+        GFL_WordSetFormatStringBuffer(wk->wordSet, wk->stringBuffer,
+                                      wk->messages[BattleSubwayRecords_Text_TrainNumber]);
         PrintWindow_Print(&wk->printWindows[INFO_WINDOW_TRAIN_NUMBER], wk->printQueue, 0, 0, wk->stringBuffer, wk->font,
                           color);
-        GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, wk->messages[BattleSubwayRecords_Text_Empty]);
+        GFL_WordSetFormatStringBuffer(wk->wordSet, wk->stringBuffer, wk->messages[BattleSubwayRecords_Text_Empty]);
         PrintWindow_Print(&wk->printWindows[INFO_WINDOW_LOCATION], wk->printQueue, 0, 0, wk->stringBuffer, wk->font,
                           color);
-        GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, wk->messages[BattleSubwayRecords_Text_Empty_2]);
+        GFL_WordSetFormatStringBuffer(wk->wordSet, wk->stringBuffer, wk->messages[BattleSubwayRecords_Text_Empty_2]);
         PrintWindow_Print(&wk->printWindows[INFO_WINDOW_LOCATION], wk->printQueue, 0, 16, wk->stringBuffer, wk->font,
                           color);
-        text = PMSData_ToString(message, HEAPID_BSUBWAY_RECORDS);
+        text = EasyChatData_ToString(message, HEAPID_BATTLE_SUBWAY_RECORDS);
         PrintWindow_Print(&wk->printWindows[INFO_WINDOW_QUOTE], wk->printQueue, 0, 0, text, wk->font, color);
-        GFL_StrBufFree(text);
+        GFL_StringBufFree(text);
     } else {
-        BmpWin_Transfer(wk->windows[INFO_WINDOW_NAME]);
-        BmpWin_Transfer(wk->windows[INFO_WINDOW_LOCATION]);
-        BmpWin_Transfer(wk->windows[INFO_WINDOW_QUOTE]);
+        BmpWindow_Transfer(wk->windows[INFO_WINDOW_NAME]);
+        BmpWindow_Transfer(wk->windows[INFO_WINDOW_LOCATION]);
+        BmpWindow_Transfer(wk->windows[INFO_WINDOW_QUOTE]);
     }
-    GFL_StrBufFree(name);
+    GFL_StringBufFree(name);
 }
 
 static int BSubwayRecords_GetInput(BSubwayRecordsWork *wk) {
@@ -690,22 +696,22 @@ static void BSubwayRecords_HandleInput(BSubwayRecordsWork *wk, int input) {
     switch (input) {
     case INPUT_PREVIOUS_PAGE:
         if (BSubwayRecords_StepPage(wk, input)) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
-            ClActor_SetSequence(wk->actors[ACTOR_ARROW_LEFT], 12);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
+            CellActor_SetSequence(wk->actors[ACTOR_ARROW_LEFT], 12);
             BSubwayRecords_ShowPage(wk, wk->page);
         }
         break;
     case INPUT_NEXT_PAGE:
         if (BSubwayRecords_StepPage(wk, input)) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
-            ClActor_SetSequence(wk->actors[ACTOR_ARROW_RIGHT], 13);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
+            CellActor_SetSequence(wk->actors[ACTOR_ARROW_RIGHT], 13);
             BSubwayRecords_ShowPage(wk, wk->page);
         }
         break;
     case INPUT_BACK:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         wk->state = STATE_WAIT_BACK;
-        ClActor_SetSequence(wk->actors[ACTOR_BACK], 9);
+        CellActor_SetSequence(wk->actors[ACTOR_BACK], 9);
         break;
     }
 }
@@ -721,19 +727,19 @@ static void BSubwayRecords_InitPages(BSubwayRecordsWork *wk) {
 // Shows the page's arrows when there is a page to go to
 static void BSubwayRecords_UpdateArrows(BSubwayRecordsWork *wk, int page, int pageCount) {
     if (pageCount == 1) {
-        ClActor_SetVisible(wk->actors[ACTOR_ARROW_LEFT], FALSE);
-        ClActor_SetVisible(wk->actors[ACTOR_ARROW_RIGHT], FALSE);
+        CellActor_SetVisible(wk->actors[ACTOR_ARROW_LEFT], FALSE);
+        CellActor_SetVisible(wk->actors[ACTOR_ARROW_RIGHT], FALSE);
         return;
     }
     if (page == 0) {
-        ClActor_SetVisible(wk->actors[ACTOR_ARROW_LEFT], FALSE);
-        ClActor_SetVisible(wk->actors[ACTOR_ARROW_RIGHT], TRUE);
+        CellActor_SetVisible(wk->actors[ACTOR_ARROW_LEFT], FALSE);
+        CellActor_SetVisible(wk->actors[ACTOR_ARROW_RIGHT], TRUE);
     } else if (page != 0 && page < pageCount - 1) {
-        ClActor_SetVisible(wk->actors[ACTOR_ARROW_LEFT], TRUE);
-        ClActor_SetVisible(wk->actors[ACTOR_ARROW_RIGHT], TRUE);
+        CellActor_SetVisible(wk->actors[ACTOR_ARROW_LEFT], TRUE);
+        CellActor_SetVisible(wk->actors[ACTOR_ARROW_RIGHT], TRUE);
     } else if (page == pageCount - 1) {
-        ClActor_SetVisible(wk->actors[ACTOR_ARROW_LEFT], TRUE);
-        ClActor_SetVisible(wk->actors[ACTOR_ARROW_RIGHT], FALSE);
+        CellActor_SetVisible(wk->actors[ACTOR_ARROW_LEFT], TRUE);
+        CellActor_SetVisible(wk->actors[ACTOR_ARROW_RIGHT], FALSE);
     }
 }
 
@@ -741,7 +747,7 @@ static void BSubwayRecords_UpdateArrows(BSubwayRecordsWork *wk, int page, int pa
 static BOOL BSubwayRecords_StepPage(BSubwayRecordsWork *wk, int direction) {
     BOOL moved = FALSE;
 
-    if (direction == PAGE_PREV) {
+    if (direction == PAGE_PREVIOUS) {
         if (wk->page != 0) {
             wk->page--;
             moved = TRUE;
@@ -759,7 +765,7 @@ static void BSubwayRecords_ShowPage(BSubwayRecordsWork *wk, int page) {
     wk->page = page;
     BSubwayRecords_UpdateArrows(wk, page, wk->pageCount);
     BSubwayRecords_ShowFrames(wk);
-    BSubwayRecords_ShowRecord(wk, wk->records, wk->page * RECORDS_PER_PAGE + CursorMove_GetPos(wk->cursor));
+    BSubwayRecords_ShowRecord(wk, wk->records, wk->page * RECORDS_PER_PAGE + CursorMove_GetPosition(wk->cursor));
 }
 
 // The number of records on a page, which is ten but for the last page
@@ -773,30 +779,30 @@ static int BSubwayRecords_GetPageSize(int page, int pageCount, int count) {
 }
 
 static void BSubwayRecords_ShowFrames(BSubwayRecordsWork *wk) {
-    StrBuf *name = GFL_StrBufCreate(0x10, HEAPID_BSUBWAY_RECORDS);
+    StrBuf *name = GFL_StringBufCreate(0x10, HEAPID_BATTLE_SUBWAY_RECORDS);
     int size = BSubwayRecords_GetPageSize(wk->page, wk->pageCount, wk->count);
     int i;
 
     for (i = 0; i < size; i++) {
-        GFL_StrBufLoadFixedString(name, wk->records[wk->page * RECORDS_PER_PAGE + i].name, 8);
+        GFL_StringBufLoadFixedString(name, wk->records[wk->page * RECORDS_PER_PAGE + i].name, 8);
         BSubwayRecords_DrawFrame(wk, i, name, wk->records[wk->page * RECORDS_PER_PAGE + i].female);
     }
     for (; i < RECORDS_PER_PAGE; i++) {
-        BGWinFrame_Hide(wk->frames, i);
+        BGWindowFrame_Hide(wk->frames, i);
     }
-    GFL_StrBufFree(name);
+    GFL_StringBufFree(name);
 }
 
 static void BSubwayRecords_DrawFrame(BSubwayRecordsWork *wk, int index, StrBuf *name, BOOL female) {
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[index]), 4);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[index]), 4);
     if (female == FALSE) {
-        GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->windows[index]), 0, 0, name, wk->font,
+        GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(wk->windows[index]), 0, 0, name, wk->font,
                                        PRINT_COLOR(13, 12, 4));
     } else {
-        GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->windows[index]), 0, 0, name, wk->font,
+        GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(wk->windows[index]), 0, 0, name, wk->font,
                                        PRINT_COLOR(11, 10, 4));
     }
-    BmpWin_FlushChar(wk->windows[index]);
-    BGWinFrame_WriteBmpWin(wk->frames, index, wk->windows[index]);
-    BGWinFrame_Show(wk->frames, index);
+    BmpWindow_FlushChar(wk->windows[index]);
+    BGWindowFrame_WriteBmpWindow(wk->frames, index, wk->windows[index]);
+    BGWindowFrame_Show(wk->frames, index);
 }

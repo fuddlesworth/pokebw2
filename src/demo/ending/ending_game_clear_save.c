@@ -66,14 +66,14 @@ typedef struct {
     u16 messageBank;
     GameData *gameData;
     PlayerInfo *playerInfo;
-    StrBuf *strBuf;
+    StrBuf *stringBuf;
     Font *font;
     MsgData *msgData;
     WordSet *wordSet;
     BmpWin *window;
     PrintStream *stream;
     TCBExManager *tcbManager;
-    AppPrintsysCommon printsys;
+    AppPrintSystemCommon printSystem;
     WaitIcon *waitIcon;
     // Whether the save succeeded
     BOOL saved;
@@ -163,12 +163,12 @@ static BOOL GameClearSave_Main(GameProc *proc, u32 *state, void *param, void *wo
             (*state)++;
             break;
         }
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         GameClearSave_PrintMessage(save, GameClearSave_Text_SavingDontTurnOff, 0, 0);
         window = save->window;
-        BmpWin_FlushChar(window);
-        BmpWin_FlushMap(window);
-        GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
+        BmpWindow_FlushChar(window);
+        BmpWindow_FlushMap(window);
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
         save->nextState = STATE_REGISTER;
         *state = STATE_WAIT_MESSAGE;
         GameData_StartSave(save->gameData);
@@ -220,18 +220,18 @@ static BOOL GameClearSave_Main(GameProc *proc, u32 *state, void *param, void *wo
         if (!save->cannotSave && save->saved) {
             GameClearSave_PrintMessage(save, GameClearSave_Text_SavedGame, 0, 0);
             window = save->window;
-            BmpWin_FlushChar(window);
-            BmpWin_FlushMap(window);
-            GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
+            BmpWindow_FlushChar(window);
+            BmpWindow_FlushMap(window);
+            GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
             save->nextState = STATE_WAIT;
             *state = STATE_WAIT_MESSAGE;
-            GFL_SndSEPlay(SEQ_SE_SAVE);
+            GFL_SoundSEPlay(SEQ_SE_SAVE);
         } else {
             GameClearSave_PrintMessage(save, GameClearSave_Text_ThereAlreadySavedGame, 0, 0);
             window = save->window;
-            BmpWin_FlushChar(window);
-            BmpWin_FlushMap(window);
-            GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
+            BmpWindow_FlushChar(window);
+            BmpWindow_FlushMap(window);
+            GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
             save->nextState = STATE_WAIT;
             *state = STATE_WAIT_MESSAGE;
         }
@@ -252,7 +252,7 @@ static BOOL GameClearSave_Main(GameProc *proc, u32 *state, void *param, void *wo
         break;
     case STATE_WAIT_FADE_OUT:
         if (!GFL_FadeIsRunning()) {
-            GFL_BitmapFill(BmpWin_GetBitmap(save->window), 15);
+            GFL_BitmapFill(BmpWindow_GetBitmap(save->window), 15);
             (*state)++;
         }
         break;
@@ -263,13 +263,13 @@ static BOOL GameClearSave_Main(GameProc *proc, u32 *state, void *param, void *wo
     case STATE_END:
         return TRUE;
     case STATE_WAIT_MESSAGE:
-        if (AppPrintsysCommon_Update(&save->printsys, save->stream)) {
+        if (AppPrintSystemCommon_Update(&save->printSystem, save->stream)) {
             *state = save->nextState;
         }
         break;
     }
     if (save->tcbManager != NULL) {
-        GFL_TCBExMgrUpdate(save->tcbManager);
+        GFL_TCBExManagerUpdate(save->tcbManager);
     }
     if (save->waitIcon != NULL) {
         WaitIcon_Main(save->waitIcon);
@@ -284,42 +284,42 @@ static BOOL GameClearSave_Exit(GameProc *proc, u32 *state, void *param, void *wo
 }
 
 static void GameClearSave_Setup(GameClearSave *save, GameClearSaveParam *param) {
-    GFL_BGSysSetDisplayLayout(GX_DISP_SELECT_MAIN_SUB);
+    GFL_BGSystemSetDisplayLayout(GX_DISP_SELECT_MAIN_SUB);
     GX_SetBankForLCDC(GX_VRAM_LCDC_ALL);
     MIi_CpuClearFast(0, (void *)HW_LCDC_VRAM, HW_LCDC_VRAM_SIZE);
     GX_DisableBankForLCDC();
     GameClearSave_InitBGs(save->heapId);
     save->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, save->heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1a0, 0x20, save->heapId);
-    save->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, save->messageBank, save->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1a0, 0x20, save->heapId);
+    save->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, save->messageBank, save->heapId);
     save->wordSet = GFL_WordSetSystemCreateDefault(save->heapId);
-    LoadSysMsgBox(0, 1, 12, 0, save->heapId);
-    save->window = BmpWin_CreateDynamic(0, 2, 18, 27, 4, 13, 1);
-    save->tcbManager = GFL_TCBExMgrCreate(save->heapId, save->heapId, 10, 32);
-    save->strBuf = GFL_StrBufCreate(0x400, save->heapId);
+    LoadSystemMessageBox(0, 1, 12, 0, save->heapId);
+    save->window = BmpWindow_CreateDynamic(0, 2, 18, 27, 4, 13, 1);
+    save->tcbManager = GFL_TCBExManagerCreate(save->heapId, save->heapId, 10, 32);
+    save->stringBuf = GFL_StringBufCreate(0x400, save->heapId);
 }
 
 static void GameClearSave_Free(GameClearSave *save) {
-    GFL_TCBExMgrFreeTasks(save->tcbManager);
-    GFL_TCBExMgrFree(save->tcbManager);
+    GFL_TCBExManagerFreeTasks(save->tcbManager);
+    GFL_TCBExManagerFree(save->tcbManager);
     save->tcbManager = NULL;
-    BmpWin_ClearFrame(save->window, WINFRAME_TRANSFER_NOW);
-    BmpWin_Free(save->window);
-    GFL_StrBufFree(save->strBuf);
+    BmpWindow_ClearFrame(save->window, WINFRAME_TRANSFER_NOW);
+    BmpWindow_Free(save->window);
+    GFL_StringBufFree(save->stringBuf);
     GFL_WordSetSystemFree(save->wordSet);
-    GFL_MsgDataFree(save->msgData);
-    GFL_BGSysReleaseBG(0);
+    GFL_MessageDataFree(save->msgData);
+    GFL_BGSystemReleaseBG(0);
     GFL_FontFree(save->font);
     GameClearSave_FreeBGs();
 }
 
 static void GameClearSave_InitBGs(HeapID heapId) {
-    static const BGSysVRAMConfig sVRAMConfig = {
+    static const BGSystemVRAMConfig sVRAMConfig = {
         GX_VRAM_BG_128_B, GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
         GX_VRAM_OBJ_64_E, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
         GX_VRAM_TEX_0_A,  GX_VRAM_TEXPLTT_01_FG,   GX_OBJVRAMMODE_CHAR_1D_64K, GX_OBJVRAMMODE_CHAR_1D_32K,
     };
-    static const BGSysLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+    static const BGSystemLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
     static const BGSetup sBGSetup = {
         0,
         0,
@@ -336,35 +336,35 @@ static void GameClearSave_InitBGs(HeapID heapId) {
         FALSE,
     };
 
-    GFL_BGSysCreate(heapId);
-    GFL_BGSysSetVRAMBanks(&sVRAMConfig);
-    GFL_BGSysSetLCDConfig(&sLCDConfig);
-    GFL_BGSysCreateBG(0, &sBGSetup, BGMODE_TEXT);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 7, 0, 0x1a0, 0x20, heapId);
+    GFL_BGSystemCreate(heapId);
+    GFL_BGSystemSetVRAMBanks(&sVRAMConfig);
+    GFL_BGSystemSetLCDConfig(&sLCDConfig);
+    GFL_BGSystemCreateBG(0, &sBGSetup, BGMODE_TEXT);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 7, 0, 0x1a0, 0x20, heapId);
     if (getGameVersion() == VERSION_WHITE2) {
-        GFL_BGSysResetStdPalette(0, 0xffff);
+        GFL_BGSystemResetStdPalette(0, 0xffff);
     } else {
-        GFL_BGSysResetStdPalette(0, 0);
+        GFL_BGSystemResetStdPalette(0, 0);
     }
-    BmpWin_InitAllocator(heapId);
+    BmpWindow_InitAllocator(heapId);
 }
 
 static void GameClearSave_FreeBGs(void) {
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
 }
 
 static void GameClearSave_PrintMessage(GameClearSave *save, u32 messageId, s16 x, s16 y) {
-    StrBuf *message = GFL_StrBufCreate(0x400, save->heapId);
+    StrBuf *message = GFL_StringBufCreate(0x400, save->heapId);
 
-    GFL_BitmapFill(BmpWin_GetBitmap(save->window), 15);
-    GFL_MsgDataLoadStrbuf(save->msgData, messageId, message);
+    GFL_BitmapFill(BmpWindow_GetBitmap(save->window), 15);
+    GFL_MessageDataLoadStringBuffer(save->msgData, messageId, message);
     copyVarForText(save->wordSet, 0, save->playerInfo);
-    GFL_WordSetFormatStrbuf(save->wordSet, save->strBuf, message);
-    save->stream = PrintStream_Create(save->window, x, y, save->strBuf, save->font, TextSpeed_GetCurrentWait(),
+    GFL_WordSetFormatStringBuffer(save->wordSet, save->stringBuf, message);
+    save->stream = PrintStream_Create(save->window, x, y, save->stringBuf, save->font, TextSpeed_GetCurrentWait(),
                                       save->tcbManager, 0, save->heapId, 0xf0f);
-    GFL_StrBufFree(message);
-    BmpWin_DrawFrame(save->window, WINFRAME_TRANSFER_NONE, 1, 12);
+    GFL_StringBufFree(message);
+    BmpWindow_DrawFrame(save->window, WINFRAME_TRANSFER_NONE, 1, 12);
 }
 
 // Sets the record of the play time of the first clear to hours, minutes and seconds in decimal

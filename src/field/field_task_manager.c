@@ -452,7 +452,7 @@ FieldTask *FieldActorSpinTask_CreatePlayer(Field *field, u32 duration, u32 turns
     data->frame = 0;
     data->duration = duration;
     data->turns = turns;
-    data->dir = GetActorFaceDir(data->actor);
+    data->dir = GetActorFaceDirection(data->actor);
     return task;
 }
 
@@ -465,7 +465,7 @@ FieldTask *FieldActorSpinTask_Create(Field *field, u32 duration, u32 turns, Fiel
     data->frame = 0;
     data->duration = duration;
     data->turns = turns;
-    data->dir = GetActorFaceDir(actor);
+    data->dir = GetActorFaceDirection(actor);
     return task;
 }
 
@@ -480,7 +480,7 @@ FieldTask *FieldActorSpinTask_CreatePlayerAccel(Field *field, u32 duration, u32 
     data->frame = 0;
     data->duration = duration;
     data->turns = turns;
-    data->dir = GetActorFaceDir(data->actor);
+    data->dir = GetActorFaceDirection(data->actor);
     return task;
 }
 
@@ -502,7 +502,8 @@ FieldTask *FieldActorSpinTask_CreatePlayerDeaccel(Field *field, u32 duration, u3
 // The animation command that turns the actor to the direction it has after elapsed of duration frames of a spin of
 // the given number of turns, steady
 static u16 FieldActorSpinTask_CalculationSpinDirectionActionCommand(f32 elapsed, f32 duration, f32 turns) {
-    u16 acmds[4] = { ACMD_FACE + DIR_DOWN, ACMD_FACE + DIR_RIGHT, ACMD_FACE + DIR_UP, ACMD_FACE + DIR_LEFT };
+    u16 acmds[4] = { ACTION_COMMAND_FACE + DIR_DOWN, ACTION_COMMAND_FACE + DIR_RIGHT, ACTION_COMMAND_FACE + DIR_UP,
+                     ACTION_COMMAND_FACE + DIR_LEFT };
     f32 rate = 4.0f * turns / duration;
 
     return acmds[(s32)(rate * elapsed) % 4];
@@ -510,7 +511,8 @@ static u16 FieldActorSpinTask_CalculationSpinDirectionActionCommand(f32 elapsed,
 
 // The same, speeding up
 static u16 FieldActorSpinTask_CalculationSpinDirectionActionCommandQuad(f32 elapsed, f32 duration, f32 turns) {
-    u16 acmds[4] = { ACMD_FACE + DIR_DOWN, ACMD_FACE + DIR_RIGHT, ACMD_FACE + DIR_UP, ACMD_FACE + DIR_LEFT };
+    u16 acmds[4] = { ACTION_COMMAND_FACE + DIR_DOWN, ACTION_COMMAND_FACE + DIR_RIGHT, ACTION_COMMAND_FACE + DIR_UP,
+                     ACTION_COMMAND_FACE + DIR_LEFT };
 
     f32 rate = 4.0f * turns / (duration * duration);
 
@@ -519,7 +521,8 @@ static u16 FieldActorSpinTask_CalculationSpinDirectionActionCommandQuad(f32 elap
 
 // The same, slowing down
 static u16 FieldActorSpinTask_CalculationSpinDirectionActionCommandSqrt(f32 elapsed, f32 duration, f32 turns) {
-    u16 acmds[4] = { ACMD_FACE + DIR_DOWN, ACMD_FACE + DIR_RIGHT, ACMD_FACE + DIR_UP, ACMD_FACE + DIR_LEFT };
+    u16 acmds[4] = { ACTION_COMMAND_FACE + DIR_DOWN, ACTION_COMMAND_FACE + DIR_RIGHT, ACTION_COMMAND_FACE + DIR_UP,
+                     ACTION_COMMAND_FACE + DIR_LEFT };
     f32 distance = 4.0f * turns;
     f32 rate = distance * distance / duration;
     f32 value = FieldAnimationCurve_Sqrt(rate, elapsed);
@@ -530,28 +533,28 @@ static u16 FieldActorSpinTask_CalculationSpinDirectionActionCommandSqrt(f32 elap
 static BOOL FieldActorSpinTask_Callback(void *work) {
     FieldActorSpinTask *data = work;
     FieldActor *actor = data->actor;
-    u16 acmd;
+    u16 actionCommand;
 
-    FldAct_SetAcmd(actor,
-                   FieldActorSpinTask_CalculationSpinDirectionActionCommand(data->frame, data->duration, data->turns));
+    FieldActor_SetActionCommand(
+        actor, FieldActorSpinTask_CalculationSpinDirectionActionCommand(data->frame, data->duration, data->turns));
     data->frame++;
     if (data->duration < data->frame) {
         switch (data->dir) {
         case DIR_UP:
         default:
-            acmd = ACMD_FACE + DIR_UP;
+            actionCommand = ACTION_COMMAND_FACE + DIR_UP;
             break;
         case DIR_DOWN:
-            acmd = ACMD_FACE + DIR_DOWN;
+            actionCommand = ACTION_COMMAND_FACE + DIR_DOWN;
             break;
         case DIR_LEFT:
-            acmd = ACMD_FACE + DIR_LEFT;
+            actionCommand = ACTION_COMMAND_FACE + DIR_LEFT;
             break;
         case DIR_RIGHT:
-            acmd = ACMD_FACE + DIR_RIGHT;
+            actionCommand = ACTION_COMMAND_FACE + DIR_RIGHT;
             break;
         }
-        FldAct_SetAcmd(actor, acmd);
+        FieldActor_SetActionCommand(actor, actionCommand);
         return TRUE;
     }
     return FALSE;
@@ -560,28 +563,28 @@ static BOOL FieldActorSpinTask_Callback(void *work) {
 static BOOL FieldActorSpinTask_CallbackAccel(void *work) {
     FieldActorSpinTask *data = work;
     FieldActor *actor = data->actor;
-    u16 acmd;
+    u16 actionCommand;
 
-    FldAct_SetAcmd(
+    FieldActor_SetActionCommand(
         actor, FieldActorSpinTask_CalculationSpinDirectionActionCommandQuad(data->frame, data->duration, data->turns));
     data->frame++;
     if (data->duration < data->frame) {
         switch (data->dir) {
         case DIR_UP:
         default:
-            acmd = ACMD_FACE + DIR_UP;
+            actionCommand = ACTION_COMMAND_FACE + DIR_UP;
             break;
         case DIR_DOWN:
-            acmd = ACMD_FACE + DIR_DOWN;
+            actionCommand = ACTION_COMMAND_FACE + DIR_DOWN;
             break;
         case DIR_LEFT:
-            acmd = ACMD_FACE + DIR_LEFT;
+            actionCommand = ACTION_COMMAND_FACE + DIR_LEFT;
             break;
         case DIR_RIGHT:
-            acmd = ACMD_FACE + DIR_RIGHT;
+            actionCommand = ACTION_COMMAND_FACE + DIR_RIGHT;
             break;
         }
-        FldAct_SetAcmd(actor, acmd);
+        FieldActor_SetActionCommand(actor, actionCommand);
         return TRUE;
     }
     return FALSE;
@@ -591,7 +594,7 @@ static BOOL FieldActorSpinTask_CallbackDeaccel(void *work) {
     FieldActorSpinTask *data = work;
     FieldActor *actor = data->actor;
 
-    FldAct_SetAcmd(
+    FieldActor_SetActionCommand(
         actor, FieldActorSpinTask_CalculationSpinDirectionActionCommandSqrt(data->frame, data->duration, data->turns));
     data->frame++;
     if (data->duration < data->frame) {
@@ -621,7 +624,7 @@ static BOOL FieldPlayerMoveTask_Callback(void *work) {
 
     switch (data->state) {
     case TASK_STATE_START:
-        FieldPlayer_GetWPos(player, &data->start);
+        FieldPlayer_GetWPosition(player, &data->start);
         data->state++;
         break;
     case TASK_STATE_UPDATE: {
@@ -638,7 +641,7 @@ static BOOL FieldPlayerMoveTask_Callback(void *work) {
         vecfx_mul(&data->start, FX32_ONE - ratio, &startPart);
         vecfx_mul(&data->end, ratio, &endPart);
         VEC_Add(&startPart, &endPart, &pos);
-        FieldPlayer_GetWPos(player, &current);
+        FieldPlayer_GetWPosition(player, &current);
         pos.y = current.y;
         FieldPlayer_SetWPosition(player, &pos);
         CheckRecalcActorY(actor);
@@ -684,7 +687,7 @@ static BOOL FieldActorFallTask_Callback(void *work) {
     case TASK_STATE_START:
         FieldActorFallTask_CalculationFallPosition(&pos, data->frame, data->duration, data->height);
         SetActorWPositionOffset(actor, &pos);
-        GFL_SndSEPlay(SEQ_SE_FLD_16);
+        GFL_SoundSEPlay(SEQ_SE_FLD_16);
         data->state++;
         break;
     case TASK_STATE_UPDATE:
@@ -693,7 +696,7 @@ static BOOL FieldActorFallTask_Callback(void *work) {
         SetActorWPositionOffset(actor, &pos);
         if (data->duration <= data->frame) {
             FieldEffectDust_Start(actor, Field_GetFieldEffects(data->field));
-            GFL_SndSEPlay(SEQ_SE_FLD_17);
+            GFL_SoundSEPlay(SEQ_SE_FLD_17);
             return TRUE;
         }
         break;
@@ -751,7 +754,7 @@ FieldTask *FieldActorMoveTask_CreateRel(Field *field, s32 duration, const VecFx3
     data->state = 0;
     data->field = field;
     data->actor = actor;
-    CopyActorWPos(actor, &data->start);
+    CopyActorWPosition(actor, &data->start);
     if (duration >= 0) {
         data->direction = ACTOR_MOVE_FORWARD;
         data->frame = 0;
@@ -773,7 +776,7 @@ FieldTask *FieldActorMoveTask_CreateAbs(Field *field, s32 duration, const VecFx3
     data->state = 0;
     data->field = field;
     data->actor = actor;
-    CopyActorWPos(actor, &data->start);
+    CopyActorWPosition(actor, &data->start);
     if (duration >= 0) {
         data->direction = ACTOR_MOVE_FORWARD;
         data->frame = 0;

@@ -200,7 +200,7 @@ struct CtvtGame {
     BOOL messagePending;
     u16 exitWait;
     u16 menuFrame;
-    AppTaskMenuRes *menuRes;
+    AppTaskMenuRes *menuResource;
     AppTaskMenu *menu;
     AppTaskMenu *yesNoMenu;
     // What the others said in the menu to play again: the host sees a child quit, the children see the host quit,
@@ -223,7 +223,7 @@ struct CtvtGame {
     BOOL g3dActive;
     u32 unk524;
     // The palettes, characters and cells of the sub screen, then the main screen
-    u32 clactRes[6];
+    u32 cellActorResource[6];
     CellActorUnit *clactUnit;
     CellActor *introActors[3];
     CellActor *targetSigns[2];
@@ -302,7 +302,7 @@ static void XtransceiverCommGame_BalloonTask(TCB *tcb, void *data);
 static void XtransceiverCommGame_ShotTask(TCB *tcb, void *data);
 static BOOL XtransceiverCommGame_FindTouchedTarget(CtvtGame *game, u16 frame, int x, int y, u16 *index);
 static void XtransceiverCommGame_SeparateTargets(CtvtGame *game);
-static void XtransceiverCommGame_Separate(fx32 *x0, fx32 *y0, fx32 *x1, fx32 *y1, fx32 minDist, u8 mode);
+static void XtransceiverCommGame_Separate(fx32 *x0, fx32 *y0, fx32 *x1, fx32 *y1, fx32 minDistance, u8 mode);
 static void XtransceiverCommGame_DrawResults3D(CtvtGame *game);
 static XtransceiverCommGamePlayer *XtransceiverCommGamePlayer_Create(CommTvtWork *sys, CtvtGame *game, u8 netId,
                                                                      u8 pos);
@@ -595,7 +595,7 @@ void XtransceiverCommGame_Enter(CommTvtWork *sys, CtvtGame *game) {
             fileId = files[XtransceiverCommComm_GetGameCharacter(sys, comm, netId)];
             for (i = 0; i < 3; i++) {
                 game->members[slot].pictures[i] =
-                    GFL_ArcSysReadHeapNewLZ(ARCID_CTVT_GAME_CAM, i + fileId, FALSE, heapId);
+                    GFL_ArcSystemReadHeapNewLZ(ARCID_CTVT_GAME_CAM, i + fileId, FALSE, heapId);
             }
         }
         slot++;
@@ -706,34 +706,34 @@ int XtransceiverCommGame_Main(CommTvtWork *sys, CtvtGame *game) {
     if (game->messagePending == TRUE) {
         PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
 
-        if (!PrintQueue_IsBitmapPending(queue, BmpWin_GetBitmap(game->messageWindow))) {
-            BmpWin_FlushChar(game->messageWindow);
-            BmpWin_FlushMap(game->messageWindow);
-            GFL_BGSysLoadScr(2);
+        if (!PrintQueue_IsBitmapPending(queue, BmpWindow_GetBitmap(game->messageWindow))) {
+            BmpWindow_FlushChar(game->messageWindow);
+            BmpWindow_FlushMap(game->messageWindow);
+            GFL_BGSystemLoadScript(2);
             game->messagePending = FALSE;
         }
     }
     if (game->titlePending == TRUE) {
         PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
 
-        if (!PrintQueue_IsBitmapPending(queue, BmpWin_GetBitmap(game->titleWindow))) {
-            BmpWin_FlushChar(game->titleWindow);
-            BmpWin_FlushMap(game->titleWindow);
-            GFL_BGSysLoadScr(3);
+        if (!PrintQueue_IsBitmapPending(queue, BmpWindow_GetBitmap(game->titleWindow))) {
+            BmpWindow_FlushChar(game->titleWindow);
+            BmpWindow_FlushMap(game->titleWindow);
+            GFL_BGSystemLoadScript(3);
             game->titlePending = FALSE;
         }
     }
     if (game->infoPending == TRUE) {
         PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
 
-        if (!PrintQueue_IsBitmapPending(queue, BmpWin_GetBitmap(game->infoWindow))) {
-            BmpWin_FlushChar(game->infoWindow);
-            BmpWin_FlushMap(game->infoWindow);
-            GFL_BGSysLoadScr(3);
+        if (!PrintQueue_IsBitmapPending(queue, BmpWindow_GetBitmap(game->infoWindow))) {
+            BmpWindow_FlushChar(game->infoWindow);
+            BmpWindow_FlushMap(game->infoWindow);
+            GFL_BGSystemLoadScript(3);
             game->infoPending = FALSE;
         }
     }
-    ClActSys_Draw();
+    CellActorSystem_Draw();
     PrintQueue_Main(CommXtransceiver_GetPrintQueue(sys));
     return COMM_XTRANSCEIVER_MODE_GAME;
 }
@@ -823,10 +823,10 @@ void XtransceiverCommGame_LoadBalloonPictures(CtvtGame *game, u8 netId, u8 color
         }
     }
     for (i = 0; i < 3; i++) {
-        u16 count = GFL_G3DMgrGetSceneResCount(game->g3d, game->scenes[netId]);
-        G3DResource *resource = GFL_G3DMgrGetResource(game->g3d, i + count * netId);
+        u16 count = GFL_G3DManagerGetSceneResourceCount(game->g3d, game->scenes[netId]);
+        G3DResource *resource = GFL_G3DManagerGetResource(game->g3d, i + count * netId);
 
-        dest = NNS_GfdGetTexKeyAddr(GFL_G3DResGetTexVRAMHandle(resource)) + 0x2000 / 32;
+        dest = NNS_GfdGetTexKeyAddr(GFL_G3DResourceGetTexVRAMHandle(resource)) + 0x2000 / 32;
         if (selfNetId == color) {
             src = game->cam->pictures[i];
         } else {
@@ -843,7 +843,7 @@ BOOL XtransceiverCommGame_SpawnTarget(CtvtGame *game, u8 index) {
 
     if (game->targets[index].tcb == NULL) {
         game->targets[index].tcb =
-            GFL_TCBMgrAddTask(game->tcbManager, XtransceiverCommGame_TargetTask, &game->targets[index], 0);
+            GFL_TCBManagerAddTask(game->tcbManager, XtransceiverCommGame_TargetTask, &game->targets[index], 0);
         if (game->targets[index].tcb != NULL) {
             scene = XtransceiverCommGame_NextFace(game);
             for (i = 0; i < 10; i++) {
@@ -937,7 +937,7 @@ void XtransceiverCommGame_ApplyHits(CtvtGame *game, const XtransceiverCommGamePa
                 game->scores[i] = 999;
             }
             if (selfNetId == i) {
-                GFL_SndSEPlay(SEQ_SE_LCG_05);
+                GFL_SoundSEPlay(SEQ_SE_LCG_05);
             }
         } else {
             if (game->timeLeft <= 20) {
@@ -951,7 +951,7 @@ void XtransceiverCommGame_ApplyHits(CtvtGame *game, const XtransceiverCommGamePa
                 game->scores[i] = 0;
             }
             if (selfNetId == i) {
-                GFL_SndSEPlay(SEQ_SE_LCG_02);
+                GFL_SoundSEPlay(SEQ_SE_LCG_02);
             }
         }
         XtransceiverCommGame_SetScore(game, i, game->scores[i]);
@@ -1025,9 +1025,9 @@ void XtransceiverCommGame_PumpBalloons(CtvtGame *game, u8 mask) {
             }
             if (selfNetId == i) {
                 if (popped == TRUE) {
-                    GFL_SndSEPlay(SEQ_SE_LCG_01);
+                    GFL_SoundSEPlay(SEQ_SE_LCG_01);
                 } else {
-                    GFL_SndSEPlay(SEQ_SE_LCG_09);
+                    GFL_SoundSEPlay(SEQ_SE_LCG_09);
                 }
             }
         }
@@ -1040,7 +1040,7 @@ static void XtransceiverCommGame_InitPlay(CommTvtWork *sys, CtvtGame *game) {
     u8 i;
 
     XtransceiverCommGame_InitGraphics(game, heapId);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_CTVT_GAME, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_CTVT_GAME, heapId);
     switch (XtransceiverCommGame_GetType(game)) {
     case XTRANSCEIVER_COMM_GAME_TYPE_TARGETS:
         XtransceiverCommGame_LoadTargetResources(game, heapId, arc);
@@ -1050,9 +1050,9 @@ static void XtransceiverCommGame_InitPlay(CommTvtWork *sys, CtvtGame *game) {
         break;
     }
     GFL_ArcToolFree(arc);
-    GFL_BGSysLoadNCLRDefault(23, 5, 0, 0x1e0, 0x20, heapId);
-    GFL_BGSysLoadNCLRDefault(23, 5, 4, 0x1e0, 0x20, heapId);
-    LoadSysMsgBox(2, 1, 14, 0, heapId);
+    GFL_BGSystemLoadNCLRDefault(23, 5, 0, 0x1e0, 0x20, heapId);
+    GFL_BGSystemLoadNCLRDefault(23, 5, 4, 0x1e0, 0x20, heapId);
+    LoadSystemMessageBox(2, 1, 14, 0, heapId);
     for (i = 0; i < 4; i++) {
         game->shots[i] = NULL;
     }
@@ -1085,7 +1085,7 @@ static void XtransceiverCommGame_InitPlay(CommTvtWork *sys, CtvtGame *game) {
     game->windowGlow = NULL;
     game->rankSign = NULL;
     game->tryAgainSign = NULL;
-    GFL_BGSysSetBGPriority(0, 2);
+    GFL_BGSystemSetBGPriority(0, 2);
     GFL_NetSetIconScreen(TRUE, heapId);
 }
 
@@ -1126,8 +1126,8 @@ static void XtransceiverCommGame_Abort(CommTvtWork *sys, CtvtGame *game) {
 }
 
 static inline void XtransceiverCommGame_ClearWindow(BmpWin *window) {
-    BmpWin_ClearScreen(window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
+    BmpWindow_ClearScreen(window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
 }
 
 static BOOL XtransceiverCommGame_UpdatePlay(CommTvtWork *sys, CtvtGame *game) {
@@ -1173,7 +1173,7 @@ static BOOL XtransceiverCommGame_UpdatePlay(CommTvtWork *sys, CtvtGame *game) {
             XtransceiverCommGame_InitBalloons(sys, game);
             break;
         }
-        GFL_SndBGMPlay(SEQ_ME_LCG_01, SND_CHANNEL_MASK_ALL);
+        GFL_SoundBGMPlay(SEQ_ME_LCG_01, SND_CHANNEL_MASK_ALL);
         game->playState = XTRANSCEIVER_COMM_GAME_PLAY_FADE_IN;
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, game->heapId);
         break;
@@ -1186,23 +1186,23 @@ static BOOL XtransceiverCommGame_UpdatePlay(CommTvtWork *sys, CtvtGame *game) {
     case XTRANSCEIVER_COMM_GAME_PLAY_INTRO:
         if (XtransceiverCommGame_UpdateIntro(sys, game)) {
             GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, game->heapId);
-            GFL_SndBGMStopImmediate();
+            GFL_SoundBGMStopImmediate();
             game->playState = XTRANSCEIVER_COMM_GAME_PLAY_WAIT_INTRO_FADE_OUT;
         }
         break;
     case XTRANSCEIVER_COMM_GAME_PLAY_WAIT_INTRO_FADE_OUT:
         if (GFL_WipeIsFinished() == TRUE) {
-            ClActor_SetVisible(game->scoreFrame, TRUE);
+            CellActor_SetVisible(game->scoreFrame, TRUE);
             for (i = 0; i < 4; i++) {
                 XtransceiverCommGamePlayer_Show(sys, game->players[i]);
             }
-            GFL_BitmapFill(BmpWin_GetBitmap(game->titleWindow), 0);
+            GFL_BitmapFill(BmpWindow_GetBitmap(game->titleWindow), 0);
             XtransceiverCommGame_ClearWindow(game->titleWindow);
-            BmpWin_ClearFrame(game->infoWindow, 1);
-            GFL_BitmapFill(BmpWin_GetBitmap(game->infoWindow), 0);
+            BmpWindow_ClearFrame(game->infoWindow, 1);
+            GFL_BitmapFill(BmpWindow_GetBitmap(game->infoWindow), 0);
             XtransceiverCommGame_ClearWindow(game->infoWindow);
-            GFL_BGSysLoadScr(2);
-            GFL_BGSysSetBGEnabled(7, FALSE);
+            GFL_BGSystemLoadScript(2);
+            GFL_BGSystemSetBGEnabled(7, FALSE);
             XtransceiverCommGame_DrawTimeBar(game);
             switch (XtransceiverCommGame_GetType(game)) {
             case XTRANSCEIVER_COMM_GAME_TYPE_TARGETS:
@@ -1219,8 +1219,8 @@ static BOOL XtransceiverCommGame_UpdatePlay(CommTvtWork *sys, CtvtGame *game) {
     case XTRANSCEIVER_COMM_GAME_PLAY_WAIT_SYNC_START:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 23, 32) == TRUE) {
             game->playState = XTRANSCEIVER_COMM_GAME_PLAY_WAIT_FADE_IN;
-            GFL_SndBGMPlay(SEQ_BGM_LCG_01, SND_CHANNEL_MASK_ALL);
-            GFL_BGSysMoveBG(4, BG_MOVE_SET_Y, 0);
+            GFL_SoundBGMPlay(SEQ_BGM_LCG_01, SND_CHANNEL_MASK_ALL);
+            GFL_BGSystemMoveBG(4, BG_MOVE_SET_Y, 0);
             GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, game->heapId);
         }
         break;
@@ -1231,13 +1231,13 @@ static BOOL XtransceiverCommGame_UpdatePlay(CommTvtWork *sys, CtvtGame *game) {
             switch (XtransceiverCommGame_GetType(game)) {
             case XTRANSCEIVER_COMM_GAME_TYPE_TARGETS:
                 game->playState = XTRANSCEIVER_COMM_GAME_PLAY_TARGETS;
-                GFL_SndSEPlay(SEQ_SE_LCG_03);
+                GFL_SoundSEPlay(SEQ_SE_LCG_03);
                 break;
             case XTRANSCEIVER_COMM_GAME_TYPE_BALLOONS:
                 game->playState = XTRANSCEIVER_COMM_GAME_PLAY_BALLOON_START;
-                ClActor_SetVisible(game->startSign, TRUE);
-                ClActor_SetAutoAnim(game->startSign, TRUE);
-                ClActor_RestartAnim(game->startSign);
+                CellActor_SetVisible(game->startSign, TRUE);
+                CellActor_SetAutoAnim(game->startSign, TRUE);
+                CellActor_RestartAnim(game->startSign);
                 break;
             }
             RecordAddOne(game->records, 0x81);
@@ -1248,7 +1248,7 @@ static BOOL XtransceiverCommGame_UpdatePlay(CommTvtWork *sys, CtvtGame *game) {
         if (XtransceiverCommGame_UpdateTargets(sys, game)) {
             game->playing = FALSE;
             game->playState = XTRANSCEIVER_COMM_GAME_PLAY_TARGETS_END;
-            GFL_SndBGMStopImmediate();
+            GFL_SoundBGMStopImmediate();
         }
         break;
     case XTRANSCEIVER_COMM_GAME_PLAY_TARGETS_END:
@@ -1268,7 +1268,7 @@ static BOOL XtransceiverCommGame_UpdatePlay(CommTvtWork *sys, CtvtGame *game) {
         break;
     case XTRANSCEIVER_COMM_GAME_PLAY_BALLOON_START:
         if (XtransceiverCommGame_UpdateBalloonStart(sys, game)) {
-            GFL_SndSEPlay(SEQ_SE_LCG_03);
+            GFL_SoundSEPlay(SEQ_SE_LCG_03);
             game->playState = XTRANSCEIVER_COMM_GAME_PLAY_BALLOONS;
         }
         break;
@@ -1276,7 +1276,7 @@ static BOOL XtransceiverCommGame_UpdatePlay(CommTvtWork *sys, CtvtGame *game) {
         if (XtransceiverCommGame_UpdateBalloons(sys, game)) {
             game->playing = FALSE;
             game->playState = XTRANSCEIVER_COMM_GAME_PLAY_SYNC_END;
-            GFL_SndBGMStopImmediate();
+            GFL_SoundBGMStopImmediate();
         }
         break;
     case XTRANSCEIVER_COMM_GAME_PLAY_SYNC_END:
@@ -1308,7 +1308,7 @@ static BOOL XtransceiverCommGame_UpdatePlay(CommTvtWork *sys, CtvtGame *game) {
         break;
     case XTRANSCEIVER_COMM_GAME_PLAY_WAIT_FADE_IN_RESULTS:
         if (GFL_WipeIsFinished() == TRUE) {
-            GFL_SndBGMPlay(SEQ_ME_LCG_03, SND_CHANNEL_MASK_ALL);
+            GFL_SoundBGMPlay(SEQ_ME_LCG_03, SND_CHANNEL_MASK_ALL);
             game->playState = XTRANSCEIVER_COMM_GAME_PLAY_RESULTS;
         }
         break;
@@ -1320,10 +1320,10 @@ static BOOL XtransceiverCommGame_UpdatePlay(CommTvtWork *sys, CtvtGame *game) {
         break;
     case XTRANSCEIVER_COMM_GAME_PLAY_ASK_REPLAY:
         G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 27, -8);
-        LoadSysMsgBox(2, 1, 14, 0, game->heapId);
+        LoadSystemMessageBox(2, 1, 14, 0, game->heapId);
         XtransceiverCommGame_PrintMessage(sys, game, 61);
-        game->menuRes = AppTaskMenuRes_Create(2, 12, CommXtransceiver_GetFont(sys), CommXtransceiver_GetPrintQueue(sys),
-                                              game->heapId);
+        game->menuResource = AppTaskMenuResource_Create(2, 12, CommXtransceiver_GetFont(sys),
+                                                        CommXtransceiver_GetPrintQueue(sys), game->heapId);
         game->menu = XtransceiverCommGame_CreateReplayMenu(sys, game);
         game->replay = FALSE;
         game->exitWait = 0;
@@ -1349,15 +1349,15 @@ static BOOL XtransceiverCommGame_UpdatePlay(CommTvtWork *sys, CtvtGame *game) {
                 AppTaskMenu_Free(game->yesNoMenu);
                 game->yesNoMenu = NULL;
             }
-            if (game->menuRes != NULL) {
-                AppTaskMenuRes_Free(game->menuRes);
-                game->menuRes = NULL;
+            if (game->menuResource != NULL) {
+                AppTaskMenuResource_Free(game->menuResource);
+                game->menuResource = NULL;
             }
             game->messagePending = FALSE;
-            BmpWin_ClearFrame(game->messageWindow, 1);
-            GFL_BitmapFill(BmpWin_GetBitmap(game->messageWindow), 0);
+            BmpWindow_ClearFrame(game->messageWindow, 1);
+            GFL_BitmapFill(BmpWindow_GetBitmap(game->messageWindow), 0);
             XtransceiverCommGame_ClearWindow(game->messageWindow);
-            GFL_BGSysLoadScr(2);
+            GFL_BGSystemLoadScript(2);
             game->playState = XTRANSCEIVER_COMM_GAME_PLAY_SYNC_FREE;
         }
         break;
@@ -1366,7 +1366,7 @@ static BOOL XtransceiverCommGame_UpdatePlay(CommTvtWork *sys, CtvtGame *game) {
             game->menuFrame++;
             AppTaskMenu_Update(game->menu);
             if (AppTaskMenu_IsFlashFinished(game->menu) == TRUE) {
-                if (AppTaskMenu_GetCursorPos(game->menu) == 0) {
+                if (AppTaskMenu_GetCursorPosition(game->menu) == 0) {
                     XtransceiverCommGame_PrintMessage(sys, game, 45);
                     game->yesNoMenu = XtransceiverCommGame_CreateCancelMenu(sys, game);
                     if (selfNetId == 0) {
@@ -1406,7 +1406,7 @@ static BOOL XtransceiverCommGame_UpdatePlay(CommTvtWork *sys, CtvtGame *game) {
         if (!XtransceiverCommGame_CheckQuit(sys, game)) {
             AppTaskMenu_Update(game->yesNoMenu);
             if (AppTaskMenu_IsFlashFinished(game->yesNoMenu) == TRUE) {
-                if (AppTaskMenu_GetCursorPos(game->yesNoMenu) == 0) {
+                if (AppTaskMenu_GetCursorPosition(game->yesNoMenu) == 0) {
                     XtransceiverCommGame_PrintMessage(sys, game, 46);
                     game->exitWait = 150;
                     game->playState = XTRANSCEIVER_COMM_GAME_PLAY_HOST_EXIT;
@@ -1453,7 +1453,7 @@ static BOOL XtransceiverCommGame_UpdatePlay(CommTvtWork *sys, CtvtGame *game) {
         if (!XtransceiverCommGame_CheckQuit(sys, game)) {
             AppTaskMenu_Update(game->yesNoMenu);
             if (AppTaskMenu_IsFlashFinished(game->yesNoMenu) == TRUE) {
-                if (AppTaskMenu_GetCursorPos(game->yesNoMenu) == 0) {
+                if (AppTaskMenu_GetCursorPosition(game->yesNoMenu) == 0) {
                     XtransceiverCommGame_PrintMessage(sys, game, 46);
                     game->playState = XTRANSCEIVER_COMM_GAME_PLAY_CHILD_EXIT;
                     game->exitWait = 150;
@@ -1532,25 +1532,26 @@ static void XtransceiverCommGame_InitCommon(CommTvtWork *sys, CtvtGame *game) {
     u8 memberCount = CommXtransceiver_GetMemberCount(sys);
     u8 pos = 0;
     u8 i;
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     MATH_InitRand32(&sXtransceiverCommGameRand, game->seed);
     setup.x = 128;
     setup.y = 168;
     setup.sequence = 0;
     setup.bgPriority = 1;
-    game->scoreFrame = ClActor_Create(game->clactUnit, game->clactRes[0], game->clactRes[2], game->clactRes[4], &setup,
-                                      CLACT_SURFACE_SUB, heapId);
-    ClActor_SetVisible(game->scoreFrame, FALSE);
+    game->scoreFrame = CellActor_Create(game->clactUnit, game->cellActorResource[0], game->cellActorResource[2],
+                                        game->cellActorResource[4], &setup, CELL_ACTOR_SURFACE_SUB, heapId);
+    CellActor_SetVisible(game->scoreFrame, FALSE);
     setup.x = 128;
     setup.y = 96;
     setup.sequence = 2;
     setup.bgPriority = 1;
-    game->hurrySign = ClActor_Create(game->clactUnit, game->clactRes[0], game->clactRes[2], game->clactRes[4], &setup,
-                                     CLACT_SURFACE_SUB, heapId);
-    ClActor_SetVisible(game->hurrySign, FALSE);
-    game->playerTcbBuffer = GFL_HeapAllocate(game->heapId, GFL_TCBMgrCalcAllocSize(4), FALSE, "ctvt_game.c", 2733);
-    game->playerTcbManager = GFL_TCBMgrCreate(4, game->playerTcbBuffer);
+    game->hurrySign = CellActor_Create(game->clactUnit, game->cellActorResource[0], game->cellActorResource[2],
+                                       game->cellActorResource[4], &setup, CELL_ACTOR_SURFACE_SUB, heapId);
+    CellActor_SetVisible(game->hurrySign, FALSE);
+    game->playerTcbBuffer =
+        GFL_HeapAllocate(game->heapId, GFL_TCBManagerCalculationAllocSize(4), FALSE, "ctvt_game.c", 2733);
+    game->playerTcbManager = GFL_TCBManagerCreate(4, game->playerTcbBuffer);
     for (i = 0; i < 4; i++) {
         if (GFL_NetIsNegotiated(i) == TRUE) {
             game->players[i] = XtransceiverCommGamePlayer_Create(sys, game, i, pos);
@@ -1559,17 +1560,17 @@ static void XtransceiverCommGame_InitCommon(CommTvtWork *sys, CtvtGame *game) {
             game->players[i] = XtransceiverCommGamePlayer_CreateAbsent(sys, game, i);
         }
         game->players[i]->tcb =
-            GFL_TCBMgrAddTask(game->playerTcbManager, XtransceiverCommGamePlayer_Task, game->players[i], 1);
+            GFL_TCBManagerAddTask(game->playerTcbManager, XtransceiverCommGamePlayer_Task, game->players[i], 1);
     }
     game->sorting = FALSE;
-    game->timeWindow = BmpWin_CreateDynamic(6, 7, 20, 23, 3, 13, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(game->timeWindow), 0);
-    game->titleWindow = BmpWin_CreateDynamic(3, 8, 0, 16, 4, 15, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(game->titleWindow), 0);
-    game->infoWindow = BmpWin_CreateDynamic(2, 1, 18, 30, 6, 15, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(game->infoWindow), 0);
-    game->messageWindow = BmpWin_CreateDynamic(2, 1, 8, 30, 6, 15, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(game->messageWindow), 0);
+    game->timeWindow = BmpWindow_CreateDynamic(6, 7, 20, 23, 3, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(game->timeWindow), 0);
+    game->titleWindow = BmpWindow_CreateDynamic(3, 8, 0, 16, 4, 15, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(game->titleWindow), 0);
+    game->infoWindow = BmpWindow_CreateDynamic(2, 1, 18, 30, 6, 15, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(game->infoWindow), 0);
+    game->messageWindow = BmpWindow_CreateDynamic(2, 1, 8, 30, 6, 15, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(game->messageWindow), 0);
     for (i = 0; i < 4; i++) {
         game->scores[i] = 0;
     }
@@ -1604,23 +1605,23 @@ static void XtransceiverCommGame_InitTargets(CommTvtWork *sys, CtvtGame *game) {
     WordSet *wordSet;
     u8 width;
     NNSSndHeapHandle soundHeap;
-    ClActorSetup setup;
-    ClActorSetupEx setupEx;
+    CellActorSetup setup;
+    CellActorSetupEx setupEx;
 
     for (i = 0; i < 4; i++) {
         XtransceiverCommGame_LoadBalloonPictures(game, i, i);
     }
-    GFL_BGSysLoadNCLRDefault(ARCID_CTVT_GAME, 3, 0, 0, 0x60, heapId);
-    GFL_BGSysLoadNCGRStatic(ARCID_CTVT_GAME, 12, 1, 0, 0, FALSE, heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_CTVT_GAME, 19, 1, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_CTVT_GAME, 7, 4, 0, 0xa0, heapId);
-    GFL_BGSysLoadNCGRStatic(ARCID_CTVT_GAME, 16, 4, 0, 0, FALSE, heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_CTVT_GAME, 23, 4, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadNCGRStatic(ARCID_CTVT_GAME, 17, 7, 0, 0, FALSE, heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_CTVT_GAME, 24, 7, 0, 0, FALSE, heapId);
-    GFL_BGSysSetScrPaletteNo(7, 0, 0, 32, 24, 3);
-    GFL_BGSysLoadScr(7);
-    GFL_BGSysLoadNCLRDefault(ARCID_CTVT_GAME, 2, 4, 0x1a0, 0x20, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_CTVT_GAME, 3, 0, 0, 0x60, heapId);
+    GFL_BGSystemLoadNCGRStatic(ARCID_CTVT_GAME, 12, 1, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_CTVT_GAME, 19, 1, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_CTVT_GAME, 7, 4, 0, 0xa0, heapId);
+    GFL_BGSystemLoadNCGRStatic(ARCID_CTVT_GAME, 16, 4, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_CTVT_GAME, 23, 4, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadNCGRStatic(ARCID_CTVT_GAME, 17, 7, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_CTVT_GAME, 24, 7, 0, 0, FALSE, heapId);
+    GFL_BGSystemSetScriptPaletteNumber(7, 0, 0, 32, 24, 3);
+    GFL_BGSystemLoadScript(7);
+    GFL_BGSystemLoadNCLRDefault(ARCID_CTVT_GAME, 2, 4, 0x1a0, 0x20, heapId);
     setup.x = 128;
     setup.y = 96;
     setup.priority = 0;
@@ -1628,12 +1629,12 @@ static void XtransceiverCommGame_InitTargets(CommTvtWork *sys, CtvtGame *game) {
     for (i = 0; i < 3; i++) {
         setup.sequence = i + 4;
         setup.priority = i;
-        game->introActors[i] = ClActor_Create(game->clactUnit, game->clactRes[0], game->clactRes[2], game->clactRes[4],
-                                              &setup, CLACT_SURFACE_SUB, heapId);
-        ClActor_SetVisible(game->introActors[i], TRUE);
-        ClActor_SetAutoAnim(game->introActors[i], TRUE);
+        game->introActors[i] = CellActor_Create(game->clactUnit, game->cellActorResource[0], game->cellActorResource[2],
+                                                game->cellActorResource[4], &setup, CELL_ACTOR_SURFACE_SUB, heapId);
+        CellActor_SetVisible(game->introActors[i], TRUE);
+        CellActor_SetAutoAnim(game->introActors[i], TRUE);
     }
-    MI_CpuFill8(&setupEx, 0, sizeof(ClActorSetupEx));
+    MI_CpuFill8(&setupEx, 0, sizeof(CellActorSetupEx));
     setupEx.base.x = 60;
     setupEx.base.y = 50;
     setupEx.base.sequence = 13;
@@ -1645,50 +1646,50 @@ static void XtransceiverCommGame_InitTargets(CommTvtWork *sys, CtvtGame *game) {
     setupEx.scaleY = FX32_ONE;
     setupEx.rotation = 0;
     setupEx.affineMode = 2;
-    game->targetSigns[0] = ClActor_CreateEx(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5],
-                                            &setupEx, CLACT_SURFACE_MAIN, heapId);
-    ClActor_SetVisible(game->targetSigns[0], FALSE);
-    ClActor_SetAutoAnim(game->targetSigns[0], TRUE);
+    game->targetSigns[0] = CellActor_CreateEx(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                              game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
+    CellActor_SetVisible(game->targetSigns[0], FALSE);
+    CellActor_SetAutoAnim(game->targetSigns[0], TRUE);
     setupEx.base.x = 200;
     setupEx.base.y = 90;
     setupEx.base.sequence = 14;
     setupEx.base.bgPriority = 3;
-    game->targetSigns[1] = ClActor_CreateEx(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5],
-                                            &setupEx, CLACT_SURFACE_MAIN, heapId);
-    ClActor_SetVisible(game->targetSigns[1], FALSE);
-    ClActor_SetAutoAnim(game->targetSigns[1], TRUE);
-    game->tcbBuffer = GFL_HeapAllocate(game->heapId, GFL_TCBMgrCalcAllocSize(8), FALSE, "ctvt_game.c", 2945);
-    game->tcbManager = GFL_TCBMgrCreate(8, game->tcbBuffer);
+    game->targetSigns[1] = CellActor_CreateEx(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                              game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
+    CellActor_SetVisible(game->targetSigns[1], FALSE);
+    CellActor_SetAutoAnim(game->targetSigns[1], TRUE);
+    game->tcbBuffer = GFL_HeapAllocate(game->heapId, GFL_TCBManagerCalculationAllocSize(8), FALSE, "ctvt_game.c", 2945);
+    game->tcbManager = GFL_TCBManagerCreate(8, game->tcbBuffer);
     for (i = 0; i < 8; i++) {
         XtransceiverCommGameTarget_Init(&game->targets[i]);
     }
     font = CommXtransceiver_GetFont(sys);
     msgData = CommXtransceiver_GetMessageData(sys);
     queue = CommXtransceiver_GetPrintQueue(sys);
-    str = GFL_MsgDataLoadStrbufNew(msgData, 64);
+    str = GFL_MessageDataLoadStringBufferNew(msgData, 64);
     width = GFL_FontGetBlockWidth(str, font, 0);
-    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(game->titleWindow), 64 - width / 2, 12, str, font, 0x440);
-    GFL_StrBufFree(str);
-    BmpWin_FlushChar(game->titleWindow);
-    BmpWin_FlushMap(game->titleWindow);
+    PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(game->titleWindow), 64 - width / 2, 12, str, font, 0x440);
+    GFL_StringBufFree(str);
+    BmpWindow_FlushChar(game->titleWindow);
+    BmpWindow_FlushMap(game->titleWindow);
     game->titlePending = TRUE;
     wordSet = GFL_WordSetSystemCreateDefault(game->heapId);
-    str = GFL_StrBufCreate(128, game->heapId);
-    GFL_BitmapFill(BmpWin_GetBitmap(game->infoWindow), 15);
-    format = GFL_MsgDataLoadStrbufNew(msgData, 59);
-    name = GFL_MsgDataLoadStrbufNew(msgData, 67 + selfNetId);
-    GFL_WordSetSetStrbuf(wordSet, 0, name, 0, 1, 2);
-    GFL_StrBufFree(name);
-    GFL_WordSetFormatStrbuf(wordSet, str, format);
-    GFL_StrBufFree(format);
-    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(game->infoWindow), 0, 0, str, font, 0x440);
-    GFL_StrBufFree(str);
+    str = GFL_StringBufCreate(128, game->heapId);
+    GFL_BitmapFill(BmpWindow_GetBitmap(game->infoWindow), 15);
+    format = GFL_MessageDataLoadStringBufferNew(msgData, 59);
+    name = GFL_MessageDataLoadStringBufferNew(msgData, 67 + selfNetId);
+    GFL_WordSetSetStringBuffer(wordSet, 0, name, 0, 1, 2);
+    GFL_StringBufFree(name);
+    GFL_WordSetFormatStringBuffer(wordSet, str, format);
+    GFL_StringBufFree(format);
+    PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(game->infoWindow), 0, 0, str, font, 0x440);
+    GFL_StringBufFree(str);
     GFL_WordSetSystemFree(wordSet);
-    BmpWin_FlushChar(game->infoWindow);
-    BmpWin_FlushMap(game->infoWindow);
-    BmpWin_DrawFrame(game->infoWindow, 1, 1, 14);
+    BmpWindow_FlushChar(game->infoWindow);
+    BmpWindow_FlushMap(game->infoWindow);
+    BmpWindow_DrawFrame(game->infoWindow, 1, 1, 14);
     game->infoPending = TRUE;
-    soundHeap = GFL_SndGetHeap();
+    soundHeap = GFL_SoundGetHeap();
     NNS_SndHeapSaveState(soundHeap);
     NNS_SndArcLoadGroup(1, soundHeap);
 }
@@ -1708,25 +1709,25 @@ static void XtransceiverCommGame_InitBalloons(CommTvtWork *sys, CtvtGame *game) 
     StrBuf *str;
     u8 width;
     NNSSndHeapHandle soundHeap;
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     for (i = 0; i < 4; i++) {
         XtransceiverCommGame_LoadBalloonPictures(game, i, 0);
     }
-    GFL_BGSysLoadNCLRDefault(ARCID_CTVT_GAME, 4, 0, 0, 0xc0, heapId);
-    GFL_BGSysLoadNCGRStatic(ARCID_CTVT_GAME, 13, 1, 0, 0, FALSE, heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_CTVT_GAME, 20, 1, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_CTVT_GAME, 7, 4, 0, 0xa0, heapId);
-    GFL_BGSysLoadNCGRStatic(ARCID_CTVT_GAME, 16, 4, 0, 0, FALSE, heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_CTVT_GAME, 23, 4, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadNCGRStatic(ARCID_CTVT_GAME, 17, 7, 0, 0, FALSE, heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_CTVT_GAME, 24, 7, 0, 0, FALSE, heapId);
-    GFL_BGSysSetScrPaletteNo(7, 0, 0, 32, 24, 4);
-    GFL_BGSysLoadScr(7);
+    GFL_BGSystemLoadNCLRDefault(ARCID_CTVT_GAME, 4, 0, 0, 0xc0, heapId);
+    GFL_BGSystemLoadNCGRStatic(ARCID_CTVT_GAME, 13, 1, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_CTVT_GAME, 20, 1, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_CTVT_GAME, 7, 4, 0, 0xa0, heapId);
+    GFL_BGSystemLoadNCGRStatic(ARCID_CTVT_GAME, 16, 4, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_CTVT_GAME, 23, 4, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadNCGRStatic(ARCID_CTVT_GAME, 17, 7, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_CTVT_GAME, 24, 7, 0, 0, FALSE, heapId);
+    GFL_BGSystemSetScriptPaletteNumber(7, 0, 0, 32, 24, 4);
+    GFL_BGSystemLoadScript(7);
     game->paletteFrame = 0;
     game->paletteFile = GFL_G2DIOReadNCLR(ARCID_CTVT_GAME, 7, &game->palette, game->heapId);
-    GFL_BGSysUploadStdPalette(4, (u8 *)game->palette->pRawData + 0x20, 0x20, 0);
-    GFL_BGSysLoadNCLRDefault(ARCID_CTVT_GAME, 2, 4, 0x1a0, 0x20, heapId);
+    GFL_BGSystemUploadStdPalette(4, (u8 *)game->palette->pRawData + 0x20, 0x20, 0);
+    GFL_BGSystemLoadNCLRDefault(ARCID_CTVT_GAME, 2, 4, 0x1a0, 0x20, heapId);
     setup.x = 128;
     setup.y = 96;
     setup.priority = 4;
@@ -1734,66 +1735,66 @@ static void XtransceiverCommGame_InitBalloons(CommTvtWork *sys, CtvtGame *game) 
     for (i = 0; i < 3; i++) {
         setup.sequence = i + 7;
         setup.priority = i;
-        game->introActors[i] = ClActor_Create(game->clactUnit, game->clactRes[0], game->clactRes[2], game->clactRes[4],
-                                              &setup, CLACT_SURFACE_SUB, heapId);
-        ClActor_SetVisible(game->introActors[i], TRUE);
-        ClActor_SetAutoAnim(game->introActors[i], TRUE);
+        game->introActors[i] = CellActor_Create(game->clactUnit, game->cellActorResource[0], game->cellActorResource[2],
+                                                game->cellActorResource[4], &setup, CELL_ACTOR_SURFACE_SUB, heapId);
+        CellActor_SetVisible(game->introActors[i], TRUE);
+        CellActor_SetAutoAnim(game->introActors[i], TRUE);
     }
     setup.x = 128;
     setup.y = 96;
     setup.priority = 4;
     setup.bgPriority = 1;
     setup.sequence = 41;
-    game->pump = ClActor_Create(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5], &setup,
-                                CLACT_SURFACE_MAIN, heapId);
-    ClActor_SetVisible(game->pump, FALSE);
+    game->pump = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                  game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
+    CellActor_SetVisible(game->pump, FALSE);
     setup.x = 128;
     setup.y = 96;
     setup.priority = 5;
     setup.bgPriority = 1;
     setup.sequence = 38;
-    game->pumpBase = ClActor_Create(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5], &setup,
-                                    CLACT_SURFACE_MAIN, heapId);
-    ClActor_SetVisible(game->pumpBase, FALSE);
+    game->pumpBase = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                      game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
+    CellActor_SetVisible(game->pumpBase, FALSE);
     setup.x = 128;
     setup.y = 96;
     setup.priority = 6;
     setup.bgPriority = 1;
     setup.sequence = 39;
-    game->pumpAir = ClActor_Create(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5], &setup,
-                                   CLACT_SURFACE_MAIN, heapId);
-    ClActor_SetVisible(game->pumpAir, FALSE);
-    ClActor_SetAutoAnim(game->pumpAir, TRUE);
+    game->pumpAir = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                     game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
+    CellActor_SetVisible(game->pumpAir, FALSE);
+    CellActor_SetAutoAnim(game->pumpAir, TRUE);
     setup.x = 65;
     setup.y = 122;
     setup.priority = 3;
     setup.bgPriority = 1;
     setup.sequence = 47;
-    game->startSign = ClActor_Create(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5], &setup,
-                                     CLACT_SURFACE_MAIN, heapId);
-    ClActor_SetVisible(game->startSign, FALSE);
+    game->startSign = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                       game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
+    CellActor_SetVisible(game->startSign, FALSE);
     setup.x = 234;
     setup.y = 170;
     setup.priority = 0;
     setup.bgPriority = 1;
     setup.sequence = 50;
     for (i = 0; i < 3; i++) {
-        game->rightPuffs[i] = ClActor_Create(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5],
-                                             &setup, CLACT_SURFACE_MAIN, heapId);
-        ClActor_SetVisible(game->rightPuffs[i], FALSE);
-        ClActor_SetAutoAnim(game->rightPuffs[i], TRUE);
+        game->rightPuffs[i] = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                               game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
+        CellActor_SetVisible(game->rightPuffs[i], FALSE);
+        CellActor_SetAutoAnim(game->rightPuffs[i], TRUE);
     }
     setup.x = 20;
     setup.y = 170;
     setup.sequence = 49;
     for (i = 0; i < 3; i++) {
-        game->leftPuffs[i] = ClActor_Create(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5],
-                                            &setup, CLACT_SURFACE_MAIN, heapId);
-        ClActor_SetVisible(game->leftPuffs[i], FALSE);
-        ClActor_SetAutoAnim(game->leftPuffs[i], TRUE);
+        game->leftPuffs[i] = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                              game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
+        CellActor_SetVisible(game->leftPuffs[i], FALSE);
+        CellActor_SetAutoAnim(game->leftPuffs[i], TRUE);
     }
-    game->tcbBuffer = GFL_HeapAllocate(game->heapId, GFL_TCBMgrCalcAllocSize(8), FALSE, "ctvt_game.c", 3214);
-    game->tcbManager = GFL_TCBMgrCreate(8, game->tcbBuffer);
+    game->tcbBuffer = GFL_HeapAllocate(game->heapId, GFL_TCBManagerCalculationAllocSize(8), FALSE, "ctvt_game.c", 3214);
+    game->tcbManager = GFL_TCBManagerCreate(8, game->tcbBuffer);
     pos = 0;
     for (i = 0; i < 4; i++) {
         if (selfNetId == i) {
@@ -1805,25 +1806,25 @@ static void XtransceiverCommGame_InitBalloons(CommTvtWork *sys, CtvtGame *game) 
             pos++;
         }
         game->balloons[i]->tcb =
-            GFL_TCBMgrAddTask(game->tcbManager, XtransceiverCommGame_BalloonTask, game->balloons[i], 1);
+            GFL_TCBManagerAddTask(game->tcbManager, XtransceiverCommGame_BalloonTask, game->balloons[i], 1);
     }
     font = CommXtransceiver_GetFont(sys);
     msgData = CommXtransceiver_GetMessageData(sys);
     queue = CommXtransceiver_GetPrintQueue(sys);
-    str = GFL_MsgDataLoadStrbufNew(msgData, 64);
+    str = GFL_MessageDataLoadStringBufferNew(msgData, 64);
     width = GFL_FontGetBlockWidth(str, font, 0);
-    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(game->titleWindow), 64 - width / 2, 12, str, font, 0x440);
-    GFL_StrBufFree(str);
-    BmpWin_FlushChar(game->titleWindow);
-    BmpWin_FlushMap(game->titleWindow);
+    PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(game->titleWindow), 64 - width / 2, 12, str, font, 0x440);
+    GFL_StringBufFree(str);
+    BmpWindow_FlushChar(game->titleWindow);
+    BmpWindow_FlushMap(game->titleWindow);
     game->titlePending = TRUE;
-    GFL_BitmapFill(BmpWin_GetBitmap(game->infoWindow), 15);
-    str = GFL_MsgDataLoadStrbufNew(msgData, 60);
-    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(game->infoWindow), 0, 0, str, font, 0x440);
-    GFL_StrBufFree(str);
-    BmpWin_FlushChar(game->infoWindow);
-    BmpWin_FlushMap(game->infoWindow);
-    BmpWin_DrawFrame(game->infoWindow, 1, 1, 14);
+    GFL_BitmapFill(BmpWindow_GetBitmap(game->infoWindow), 15);
+    str = GFL_MessageDataLoadStringBufferNew(msgData, 60);
+    PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(game->infoWindow), 0, 0, str, font, 0x440);
+    GFL_StringBufFree(str);
+    BmpWindow_FlushChar(game->infoWindow);
+    BmpWindow_FlushMap(game->infoWindow);
+    BmpWindow_DrawFrame(game->infoWindow, 1, 1, 14);
     game->infoPending = TRUE;
     MI_CpuFill8(game->pumps, 0, sizeof(game->pumps));
     MI_CpuFill8(game->stages, 0, sizeof(game->stages));
@@ -1831,7 +1832,7 @@ static void XtransceiverCommGame_InitBalloons(CommTvtWork *sys, CtvtGame *game) 
     game->leftPuff = 0;
     game->rightPuff = 0;
     game->pumpSequence = 41;
-    soundHeap = GFL_SndGetHeap();
+    soundHeap = GFL_SoundGetHeap();
     NNS_SndHeapSaveState(soundHeap);
     NNS_SndArcLoadGroup(2, soundHeap);
 }
@@ -1848,7 +1849,7 @@ static BOOL XtransceiverCommGame_UpdateIntro(CommTvtWork *sys, CtvtGame *game) {
         game->paletteFrame++;
         if (game->paletteFrame % 5 == 0) {
             game->paletteFrame = 0;
-            GFL_BGSysMoveBG(4, BG_MOVE_DOWN, 1);
+            GFL_BGSystemMoveBG(4, BG_MOVE_DOWN, 1);
         }
         break;
     case XTRANSCEIVER_COMM_GAME_TYPE_BALLOONS:
@@ -1856,7 +1857,7 @@ static BOOL XtransceiverCommGame_UpdateIntro(CommTvtWork *sys, CtvtGame *game) {
         game->paletteFrame %= 20;
         frame = game->paletteFrame;
         if (frame % 10 == 0) {
-            GFL_BGSysUploadStdPalette(4, (u8 *)game->palette->pRawData + (u8)(frame / 10 + 1) * 0x20, 0x20, 0);
+            GFL_BGSystemUploadStdPalette(4, (u8 *)game->palette->pRawData + (u8)(frame / 10 + 1) * 0x20, 0x20, 0);
         }
         break;
     }
@@ -1867,30 +1868,30 @@ static void XtransceiverCommGame_StartTargets(CommTvtWork *sys, CtvtGame *game) 
     u8 i;
 
     for (i = 0; i < 3; i++) {
-        ClActor_SetVisible(game->introActors[i], FALSE);
+        CellActor_SetVisible(game->introActors[i], FALSE);
     }
     for (i = 0; i < 2; i++) {
-        ClActor_SetVisible(game->targetSigns[i], TRUE);
-        ClActor_RestartAnim(game->targetSigns[i]);
+        CellActor_SetVisible(game->targetSigns[i], TRUE);
+        CellActor_RestartAnim(game->targetSigns[i]);
     }
-    GFL_BGSysLoadNCLRDefault(ARCID_CTVT_GAME, 5, 0, 0, 0x20, game->heapId);
-    GFL_BGSysLoadNCGRStatic(ARCID_CTVT_GAME, 14, 1, 0, 0, FALSE, game->heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_CTVT_GAME, 21, 1, 0, 0, FALSE, game->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_CTVT_GAME, 5, 0, 0, 0x20, game->heapId);
+    GFL_BGSystemLoadNCGRStatic(ARCID_CTVT_GAME, 14, 1, 0, 0, FALSE, game->heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_CTVT_GAME, 21, 1, 0, 0, FALSE, game->heapId);
 }
 
 static void XtransceiverCommGame_StartBalloons(CommTvtWork *sys, CtvtGame *game) {
     u8 i;
 
     for (i = 0; i < 3; i++) {
-        ClActor_SetVisible(game->introActors[i], FALSE);
+        CellActor_SetVisible(game->introActors[i], FALSE);
     }
-    ClActor_SetVisible(game->pump, TRUE);
-    ClActor_SetAutoAnim(game->pump, TRUE);
-    ClActor_SetVisible(game->pumpBase, TRUE);
-    ClActor_SetVisible(game->pumpAir, TRUE);
-    GFL_BGSysLoadNCLRDefault(ARCID_CTVT_GAME, 6, 0, 0, 0xe0, game->heapId);
-    GFL_BGSysLoadNCGRStatic(ARCID_CTVT_GAME, 15, 1, 0, 0, FALSE, game->heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_CTVT_GAME, 22, 1, 0, 0, FALSE, game->heapId);
+    CellActor_SetVisible(game->pump, TRUE);
+    CellActor_SetAutoAnim(game->pump, TRUE);
+    CellActor_SetVisible(game->pumpBase, TRUE);
+    CellActor_SetVisible(game->pumpAir, TRUE);
+    GFL_BGSystemLoadNCLRDefault(ARCID_CTVT_GAME, 6, 0, 0, 0xe0, game->heapId);
+    GFL_BGSystemLoadNCGRStatic(ARCID_CTVT_GAME, 15, 1, 0, 0, FALSE, game->heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_CTVT_GAME, 22, 1, 0, 0, FALSE, game->heapId);
 }
 
 static BOOL XtransceiverCommGame_UpdateTargets(CommTvtWork *sys, CtvtGame *game) {
@@ -1940,7 +1941,7 @@ static BOOL XtransceiverCommGame_UpdateTargets(CommTvtWork *sys, CtvtGame *game)
             XtransceiverCommGame_DrawTimeBar(game);
         }
         if (game->timeLeft == 0) {
-            GFL_SndSEPlay(SEQ_SE_LCG_04);
+            GFL_SoundSEPlay(SEQ_SE_LCG_04);
             return TRUE;
         }
     }
@@ -1953,10 +1954,10 @@ static BOOL XtransceiverCommGame_UpdateTargets(CommTvtWork *sys, CtvtGame *game)
         XtransceiverCommGame_StartSort(game, TRUE);
     }
     if (game->timeLeft < 20 && !game->sorting) {
-        ClActor_SetVisible(game->hurrySign, TRUE);
+        CellActor_SetVisible(game->hurrySign, TRUE);
     }
     if (game->timeLeft == 20) {
-        GFL_SndBGMSetParams(SND_CHANNEL_MASK_ALL, 285, 85, -1);
+        GFL_SoundBGMSetParams(SND_CHANNEL_MASK_ALL, 285, 85, -1);
     }
     XtransceiverCommGame_UpdatePlayers(game);
     XtransceiverCommGame_DrawTargets3D(game);
@@ -1964,20 +1965,20 @@ static BOOL XtransceiverCommGame_UpdateTargets(CommTvtWork *sys, CtvtGame *game)
 }
 
 static BOOL XtransceiverCommGame_UpdateBalloonStart(CommTvtWork *sys, CtvtGame *game) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
-    if (ClActor_GetSequence(game->startSign) == 47) {
-        if (!ClActor_IsAnimActive(game->startSign)) {
-            ClActor_GetSurfacePos(game->startSign, &pos, CLACT_SURFACE_SUB);
+    if (CellActor_GetSequence(game->startSign) == 47) {
+        if (!CellActor_IsAnimActive(game->startSign)) {
+            CellActor_GetSurfacePosition(game->startSign, &pos, CELL_ACTOR_SURFACE_SUB);
             pos.x += 128;
-            ClActor_SetSequence(game->startSign, 48);
-            ClActor_SetSurfacePos(game->startSign, &pos, CLACT_SURFACE_SUB);
-            ClActor_SetAutoAnim(game->startSign, TRUE);
-            ClActor_RestartAnim(game->startSign);
-            ClActor_SetSequence(game->pump, 40);
+            CellActor_SetSequence(game->startSign, 48);
+            CellActor_SetSurfacePosition(game->startSign, &pos, CELL_ACTOR_SURFACE_SUB);
+            CellActor_SetAutoAnim(game->startSign, TRUE);
+            CellActor_RestartAnim(game->startSign);
+            CellActor_SetSequence(game->pump, 40);
         }
-    } else if (ClActor_GetSequence(game->startSign) == 48 && !ClActor_IsAnimActive(game->startSign)) {
-        ClActor_SetVisible(game->startSign, FALSE);
+    } else if (CellActor_GetSequence(game->startSign) == 48 && !CellActor_IsAnimActive(game->startSign)) {
+        CellActor_SetVisible(game->startSign, FALSE);
         return TRUE;
     }
     XtransceiverCommGame_UpdatePlayers(game);
@@ -2014,10 +2015,10 @@ static BOOL XtransceiverCommGame_UpdateBalloons(CommTvtWork *sys, CtvtGame *game
         pullSequence = 44;
         pushSequence = 43;
         idleSequence = 45;
-        if (ClActor_GetSequence(game->pump) == 40) {
+        if (CellActor_GetSequence(game->pump) == 40) {
             game->pumpSequence = 43;
         }
-        if (ClActor_GetSequence(game->pump) == 41) {
+        if (CellActor_GetSequence(game->pump) == 41) {
             game->pumpSequence = 44;
         }
     } else {
@@ -2028,10 +2029,10 @@ static BOOL XtransceiverCommGame_UpdateBalloons(CommTvtWork *sys, CtvtGame *game
     if (XtransceiverCommGameBalloon_IsIdle(game->balloons[selfNetId]) == TRUE && game->timeLeft != 0) {
         pumped = FALSE;
         hit = GFL_HIDGetTouchPressedRect(sPumpRects);
-        if (pullSequence == ClActor_GetSequence(game->pump) && hit >= 0 && hit <= 3) {
+        if (pullSequence == CellActor_GetSequence(game->pump) && hit >= 0 && hit <= 3) {
             pumped = TRUE;
         }
-        if (pushSequence == ClActor_GetSequence(game->pump) && hit >= 4 && hit <= 7) {
+        if (pushSequence == CellActor_GetSequence(game->pump) && hit >= 4 && hit <= 7) {
             pumped = TRUE;
         }
         if (pumped == TRUE) {
@@ -2039,29 +2040,29 @@ static BOOL XtransceiverCommGame_UpdateBalloons(CommTvtWork *sys, CtvtGame *game
 
             if (hit == 0 || hit == 4) {
                 XtransceiverCommComm_QueueGamePacket(comm, packet, XTRANSCEIVER_COMM_GAME_PACKET_PUMP_BIG);
-                GFL_SndSEPlay(SEQ_SE_LCG_10);
+                GFL_SoundSEPlay(SEQ_SE_LCG_10);
             } else {
                 XtransceiverCommComm_QueueGamePacket(comm, packet, XTRANSCEIVER_COMM_GAME_PACKET_PUMP);
-                GFL_SndSEPlay(SEQ_SE_LCG_11);
+                GFL_SoundSEPlay(SEQ_SE_LCG_11);
             }
             if (game->wobbleCooldown == 0) {
                 game->wobbleCooldown = 80;
                 XtransceiverCommGameBalloon_Wobble(game->balloons[selfNetId]);
             }
-            if (!ClActor_IsAnimActive(game->pumpAir)) {
-                ClActor_RestartAnim(game->pumpAir);
-                if (!GFL_SndPlayerIsActive(GFL_SndSeqGetPlayerIndex(SEQ_SE_LCG_06))) {
-                    GFL_SndSEPlay(SEQ_SE_LCG_06);
+            if (!CellActor_IsAnimActive(game->pumpAir)) {
+                CellActor_RestartAnim(game->pumpAir);
+                if (!GFL_SoundPlayerIsActive(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_LCG_06))) {
+                    GFL_SoundSEPlay(SEQ_SE_LCG_06);
                 }
             }
-            if (pushSequence == ClActor_GetSequence(game->pump)) {
+            if (pushSequence == CellActor_GetSequence(game->pump)) {
                 game->pumpSequence = pullSequence;
                 if (hit == 4) {
-                    ClActor_SetVisible(game->rightPuffs[game->rightPuff], TRUE);
-                    ClActor_RestartAnim(game->rightPuffs[game->rightPuff]);
-                    ClActor_SetPriority(game->rightPuffs[game->rightPuff], 0);
-                    ClActor_SetPriority(game->rightPuffs[(game->rightPuff + 1) % 3], 1);
-                    ClActor_SetPriority(game->rightPuffs[(game->rightPuff + 2) % 3], 2);
+                    CellActor_SetVisible(game->rightPuffs[game->rightPuff], TRUE);
+                    CellActor_RestartAnim(game->rightPuffs[game->rightPuff]);
+                    CellActor_SetPriority(game->rightPuffs[game->rightPuff], 0);
+                    CellActor_SetPriority(game->rightPuffs[(game->rightPuff + 1) % 3], 1);
+                    CellActor_SetPriority(game->rightPuffs[(game->rightPuff + 2) % 3], 2);
                     game->rightPuff++;
                     if (game->rightPuff >= 3) {
                         game->rightPuff = 0;
@@ -2070,26 +2071,26 @@ static BOOL XtransceiverCommGame_UpdateBalloons(CommTvtWork *sys, CtvtGame *game
             } else {
                 game->pumpSequence = pushSequence;
                 if (hit == 0) {
-                    ClActor_SetVisible(game->leftPuffs[game->leftPuff], TRUE);
-                    ClActor_RestartAnim(game->leftPuffs[game->leftPuff]);
-                    ClActor_SetPriority(game->leftPuffs[game->leftPuff], 0);
-                    ClActor_SetPriority(game->leftPuffs[(game->leftPuff + 1) % 3], 1);
-                    ClActor_SetPriority(game->leftPuffs[(game->leftPuff + 2) % 3], 2);
+                    CellActor_SetVisible(game->leftPuffs[game->leftPuff], TRUE);
+                    CellActor_RestartAnim(game->leftPuffs[game->leftPuff]);
+                    CellActor_SetPriority(game->leftPuffs[game->leftPuff], 0);
+                    CellActor_SetPriority(game->leftPuffs[(game->leftPuff + 1) % 3], 1);
+                    CellActor_SetPriority(game->leftPuffs[(game->leftPuff + 2) % 3], 2);
                     game->leftPuff++;
                     if (game->leftPuff >= 3) {
                         game->leftPuff = 0;
                     }
                 }
             }
-            ClActor_SetAutoAnim(game->pump, TRUE);
-            ClActor_RestartAnim(game->pump);
+            CellActor_SetAutoAnim(game->pump, TRUE);
+            CellActor_RestartAnim(game->pump);
         }
-        if (!ClActor_IsAnimActive(game->pump)) {
-            ClActor_SetSequence(game->pump, game->pumpSequence);
-            ClActor_StopAnim(game->pump);
+        if (!CellActor_IsAnimActive(game->pump)) {
+            CellActor_SetSequence(game->pump, game->pumpSequence);
+            CellActor_StopAnim(game->pump);
         }
     } else {
-        ClActor_SetSequence(game->pump, idleSequence);
+        CellActor_SetSequence(game->pump, idleSequence);
     }
     if (game->wobbleCooldown != 0) {
         game->wobbleCooldown--;
@@ -2099,7 +2100,7 @@ static BOOL XtransceiverCommGame_UpdateBalloons(CommTvtWork *sys, CtvtGame *game
     }
     if (game->timeLeft == 0) {
         game->frame++;
-        GFL_SndSEPlay(SEQ_SE_LCG_04);
+        GFL_SoundSEPlay(SEQ_SE_LCG_04);
         for (i = 0; i < 4; i++) {
             game->balloons[i]->active = FALSE;
         }
@@ -2123,10 +2124,10 @@ static BOOL XtransceiverCommGame_UpdateBalloons(CommTvtWork *sys, CtvtGame *game
         XtransceiverCommGame_StartSort(game, TRUE);
     }
     if (game->timeLeft < 20 && !game->sorting) {
-        ClActor_SetVisible(game->hurrySign, TRUE);
+        CellActor_SetVisible(game->hurrySign, TRUE);
     }
     if (game->timeLeft == 20) {
-        GFL_SndBGMSetParams(SND_CHANNEL_MASK_ALL, 285, 85, -1);
+        GFL_SoundBGMSetParams(SND_CHANNEL_MASK_ALL, 285, 85, -1);
     }
     XtransceiverCommGame_UpdatePlayers(game);
     XtransceiverCommGame_Draw3D(game);
@@ -2146,27 +2147,27 @@ static void XtransceiverCommGame_InitResults(CommTvtWork *sys, CtvtGame *game) {
     u8 picture;
     u32 dest;
     void *src;
-    ClActorSetup setup;
-    ClActorSetupEx setupEx;
+    CellActorSetup setup;
+    CellActorSetupEx setupEx;
 
-    soundHeap = GFL_SndGetHeap();
+    soundHeap = GFL_SoundGetHeap();
     NNS_SndHeapLoadState(soundHeap, NNS_SndHeapGetCurrentLevel(soundHeap));
-    ClActor_SetVisible(game->scoreFrame, FALSE);
-    ClActor_SetVisible(game->hurrySign, FALSE);
+    CellActor_SetVisible(game->scoreFrame, FALSE);
+    CellActor_SetVisible(game->hurrySign, FALSE);
     window = game->timeWindow;
-    BmpWin_ClearScreen(window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
+    BmpWindow_ClearScreen(window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
     if (type == XTRANSCEIVER_COMM_GAME_TYPE_TARGETS) {
         for (i = 0; i < 2; i++) {
-            ClActor_SetVisible(game->targetSigns[i], FALSE);
+            CellActor_SetVisible(game->targetSigns[i], FALSE);
         }
     } else if (type == XTRANSCEIVER_COMM_GAME_TYPE_BALLOONS) {
-        ClActor_SetVisible(game->pump, FALSE);
-        ClActor_SetVisible(game->pumpBase, FALSE);
-        ClActor_SetVisible(game->pumpAir, FALSE);
+        CellActor_SetVisible(game->pump, FALSE);
+        CellActor_SetVisible(game->pumpBase, FALSE);
+        CellActor_SetVisible(game->pumpAir, FALSE);
         for (i = 0; i < 3; i++) {
-            ClActor_SetVisible(game->rightPuffs[i], FALSE);
-            ClActor_SetVisible(game->leftPuffs[i], FALSE);
+            CellActor_SetVisible(game->rightPuffs[i], FALSE);
+            CellActor_SetVisible(game->leftPuffs[i], FALSE);
         }
     }
     for (i = 0; i < 4; i++) {
@@ -2174,7 +2175,7 @@ static void XtransceiverCommGame_InitResults(CommTvtWork *sys, CtvtGame *game) {
     }
     for (i = 0; i < 4; i++) {
         XtransceiverCommGamePlayer_InitResult(sys, game->players[i]);
-        GFL_TCBSetCallbackFunc(game->players[i]->tcb, XtransceiverCommGamePlayer_ResultTask);
+        GFL_TCBSetCallbackFunction(game->players[i]->tcb, XtransceiverCommGamePlayer_ResultTask);
         if (!game->players[i]->absent) {
             game->players[i]->state = 0;
         }
@@ -2182,18 +2183,18 @@ static void XtransceiverCommGame_InitResults(CommTvtWork *sys, CtvtGame *game) {
     {
         u8 fileId = XtransceiverCommGame_GetType(game);
 
-        GFL_BGSysLoadNCLRDefault(ARCID_CTVT_GAME, fileId + 8, 0, 0, 0x80, game->heapId);
+        GFL_BGSystemLoadNCLRDefault(ARCID_CTVT_GAME, fileId + 8, 0, 0, 0x80, game->heapId);
     }
-    GFL_BGSysLoadNCGRStatic(ARCID_CTVT_GAME, 18, 1, 0, 0, FALSE, game->heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_CTVT_GAME, 25, 1, 0, 0, FALSE, game->heapId);
+    GFL_BGSystemLoadNCGRStatic(ARCID_CTVT_GAME, 18, 1, 0, 0, FALSE, game->heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_CTVT_GAME, 25, 1, 0, 0, FALSE, game->heapId);
     setup.x = 128;
     setup.y = 96;
     setup.priority = 0;
     setup.bgPriority = 1;
     setup.sequence = 3;
-    game->resultFrame = ClActor_Create(game->clactUnit, game->clactRes[0], game->clactRes[2], game->clactRes[4], &setup,
-                                       CLACT_SURFACE_SUB, heapId);
-    ClActor_SetVisible(game->resultFrame, TRUE);
+    game->resultFrame = CellActor_Create(game->clactUnit, game->cellActorResource[0], game->cellActorResource[2],
+                                         game->cellActorResource[4], &setup, CELL_ACTOR_SURFACE_SUB, heapId);
+    CellActor_SetVisible(game->resultFrame, TRUE);
     setup.priority = 1;
     setup.bgPriority = 3;
     for (i = 0; i < 2; i++) {
@@ -2202,35 +2203,36 @@ static void XtransceiverCommGame_InitResults(CommTvtWork *sys, CtvtGame *game) {
         } else if (type == XTRANSCEIVER_COMM_GAME_TYPE_BALLOONS) {
             setup.sequence = 32;
         }
-        game->windowFlashes[i] = ClActor_Create(game->clactUnit, game->clactRes[1], game->clactRes[3],
-                                                game->clactRes[5], &setup, CLACT_SURFACE_MAIN, heapId);
-        ClActor_SetVisible(game->windowFlashes[i], FALSE);
+        game->windowFlashes[i] =
+            CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                             game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
+        CellActor_SetVisible(game->windowFlashes[i], FALSE);
     }
     setup.priority = 2;
     setup.bgPriority = 3;
     setup.sequence = type + 26;
-    game->windowBanner = ClActor_Create(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5],
-                                        &setup, CLACT_SURFACE_MAIN, heapId);
-    ClActor_SetVisible(game->windowBanner, FALSE);
+    game->windowBanner = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                          game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
+    CellActor_SetVisible(game->windowBanner, FALSE);
     setup.priority = 0;
     setup.bgPriority = 3;
     setup.sequence = type + 28;
-    game->windowGlow = ClActor_Create(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5], &setup,
-                                      CLACT_SURFACE_MAIN, heapId);
-    ClActor_SetVisible(game->windowGlow, FALSE);
+    game->windowGlow = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                        game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
+    CellActor_SetVisible(game->windowGlow, FALSE);
     setup.priority = 1;
     setup.bgPriority = 1;
     setup.sequence = 33;
-    game->rankSign = ClActor_Create(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5], &setup,
-                                    CLACT_SURFACE_MAIN, heapId);
-    ClActor_SetVisible(game->rankSign, FALSE);
+    game->rankSign = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                      game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
+    CellActor_SetVisible(game->rankSign, FALSE);
     setup.priority = 1;
     setup.bgPriority = 1;
     setup.sequence = 37;
-    game->tryAgainSign = ClActor_Create(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5],
-                                        &setup, CLACT_SURFACE_MAIN, heapId);
-    ClActor_SetVisible(game->tryAgainSign, FALSE);
-    MI_CpuFill8(&setupEx, 0, sizeof(ClActorSetupEx));
+    game->tryAgainSign = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                          game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
+    CellActor_SetVisible(game->tryAgainSign, FALSE);
+    MI_CpuFill8(&setupEx, 0, sizeof(CellActorSetupEx));
     setupEx.base.x = 128;
     setupEx.base.y = 96;
     setupEx.base.sequence = 15;
@@ -2242,57 +2244,57 @@ static void XtransceiverCommGame_InitResults(CommTvtWork *sys, CtvtGame *game) {
     setupEx.scaleY = FX32_ONE;
     setupEx.rotation = 0;
     setupEx.affineMode = 2;
-    game->crown = ClActor_CreateEx(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5], &setupEx,
-                                   CLACT_SURFACE_MAIN, heapId);
-    ClActor_SetVisible(game->crown, FALSE);
+    game->crown = CellActor_CreateEx(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                     game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
+    CellActor_SetVisible(game->crown, FALSE);
     setupEx.base.x = 59;
     setupEx.base.y = 80;
     setupEx.base.sequence = 16;
     setupEx.base.priority = 2;
     setupEx.base.bgPriority = 1;
-    game->crownSparkles[0] = ClActor_CreateEx(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5],
-                                              &setupEx, CLACT_SURFACE_MAIN, heapId);
-    ClActor_SetVisible(game->crownSparkles[0], FALSE);
+    game->crownSparkles[0] = CellActor_CreateEx(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                                game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
+    CellActor_SetVisible(game->crownSparkles[0], FALSE);
     setupEx.base.x = 90;
     setupEx.base.y = 80;
     setupEx.base.sequence = 17;
     setupEx.base.priority = 3;
     setupEx.base.bgPriority = 1;
-    game->crownSparkles[1] = ClActor_CreateEx(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5],
-                                              &setupEx, CLACT_SURFACE_MAIN, heapId);
-    ClActor_SetVisible(game->crownSparkles[1], FALSE);
+    game->crownSparkles[1] = CellActor_CreateEx(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                                game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
+    CellActor_SetVisible(game->crownSparkles[1], FALSE);
     setupEx.base.x = 120;
     setupEx.base.y = 80;
     setupEx.base.sequence = 18;
     setupEx.base.priority = 4;
     setupEx.base.bgPriority = 1;
-    game->crownSparkles[2] = ClActor_CreateEx(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5],
-                                              &setupEx, CLACT_SURFACE_MAIN, heapId);
-    ClActor_SetVisible(game->crownSparkles[2], FALSE);
+    game->crownSparkles[2] = CellActor_CreateEx(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                                game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
+    CellActor_SetVisible(game->crownSparkles[2], FALSE);
     setupEx.base.x = 150;
     setupEx.base.y = 80;
     setupEx.base.sequence = 19;
     setupEx.base.priority = 5;
     setupEx.base.bgPriority = 1;
-    game->crownSparkles[3] = ClActor_CreateEx(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5],
-                                              &setupEx, CLACT_SURFACE_MAIN, heapId);
-    ClActor_SetVisible(game->crownSparkles[3], FALSE);
+    game->crownSparkles[3] = CellActor_CreateEx(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                                game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
+    CellActor_SetVisible(game->crownSparkles[3], FALSE);
     setupEx.base.x = 177;
     setupEx.base.y = 80;
     setupEx.base.sequence = 20;
     setupEx.base.priority = 6;
     setupEx.base.bgPriority = 1;
-    game->crownSparkles[4] = ClActor_CreateEx(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5],
-                                              &setupEx, CLACT_SURFACE_MAIN, heapId);
-    ClActor_SetVisible(game->crownSparkles[4], FALSE);
+    game->crownSparkles[4] = CellActor_CreateEx(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                                game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
+    CellActor_SetVisible(game->crownSparkles[4], FALSE);
     setupEx.base.x = 200;
     setupEx.base.y = 80;
     setupEx.base.sequence = 21;
     setupEx.base.priority = 6;
     setupEx.base.bgPriority = 1;
-    game->crownSparkles[5] = ClActor_CreateEx(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5],
-                                              &setupEx, CLACT_SURFACE_MAIN, heapId);
-    ClActor_SetVisible(game->crownSparkles[5], FALSE);
+    game->crownSparkles[5] = CellActor_CreateEx(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                                game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
+    CellActor_SetVisible(game->crownSparkles[5], FALSE);
     setupEx.base.x = 128;
     setupEx.base.y = 96;
     setupEx.base.priority = 3;
@@ -2302,9 +2304,10 @@ static void XtransceiverCommGame_InitResults(CommTvtWork *sys, CtvtGame *game) {
         } else if (type == XTRANSCEIVER_COMM_GAME_TYPE_BALLOONS) {
             setupEx.base.sequence = i + 30;
         }
-        game->windowBursts[i] = ClActor_CreateEx(game->clactUnit, game->clactRes[1], game->clactRes[3],
-                                                 game->clactRes[5], &setupEx, CLACT_SURFACE_MAIN, heapId);
-        ClActor_SetVisible(game->windowBursts[i], FALSE);
+        game->windowBursts[i] =
+            CellActor_CreateEx(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                               game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
+        CellActor_SetVisible(game->windowBursts[i], FALSE);
     }
     {
         u8 ranks[4] = { 1, 1, 1, 1 };
@@ -2328,21 +2331,22 @@ static void XtransceiverCommGame_InitResults(CommTvtWork *sys, CtvtGame *game) {
             game->shots[i] = XtransceiverCommGameShot_Create(game, game->players[i]->netId, game->players[i]->pos,
                                                              game->players[i]->rank,
                                                              sShotTopYs[game->players[i]->rank - 1], game->heapId);
-            game->shots[i]->tcb = GFL_TCBMgrAddTask(game->tcbManager, XtransceiverCommGame_ShotTask, game->shots[i], 2);
+            game->shots[i]->tcb =
+                GFL_TCBManagerAddTask(game->tcbManager, XtransceiverCommGame_ShotTask, game->shots[i], 2);
         }
     }
     selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
     for (i = 0; i < 5; i++) {
-        GFL_G3DMgrDeleteScene(game->g3d, game->scenes[i]);
+        GFL_G3DManagerDeleteScene(game->g3d, game->scenes[i]);
     }
     XtransceiverCommGame_LoadResultScenes(game, heapId);
     slot = 0;
     for (netId = 0; netId < 4; netId++) {
         for (j = 0; j < 2; j++) {
-            u16 count = GFL_G3DMgrGetSceneResCount(game->g3d, game->scenes[netId]);
-            G3DResource *resource = GFL_G3DMgrGetResource(game->g3d, j + count * netId);
+            u16 count = GFL_G3DManagerGetSceneResourceCount(game->g3d, game->scenes[netId]);
+            G3DResource *resource = GFL_G3DManagerGetResource(game->g3d, j + count * netId);
 
-            NNSGfdTexKey key = GFL_G3DResGetTexVRAMHandle(resource);
+            NNSGfdTexKey key = GFL_G3DResourceGetTexVRAMHandle(resource);
 
             picture = 0;
             dest = NNS_GfdGetTexKeyAddr(key) + 0x2000 / 32;
@@ -2388,77 +2392,77 @@ static BOOL XtransceiverCommGame_UpdateResults(CommTvtWork *sys, CtvtGame *game)
             game->players[i]->state = 1;
         }
         if (game->players[selfNetId]->rank == 1) {
-            GFL_SndBGMPlay(SEQ_ME_LCG_02, SND_CHANNEL_MASK_ALL);
+            GFL_SoundBGMPlay(SEQ_ME_LCG_02, SND_CHANNEL_MASK_ALL);
         } else {
-            GFL_SndBGMPlay(SEQ_ME_LCG_04, SND_CHANNEL_MASK_ALL);
+            GFL_SoundBGMPlay(SEQ_ME_LCG_04, SND_CHANNEL_MASK_ALL);
         }
         game->resultState = XTRANSCEIVER_COMM_GAME_RESULT_RANK;
         break;
     case XTRANSCEIVER_COMM_GAME_RESULT_RANK:
         if (game->players[selfNetId]->rank == 1) {
-            ClActor_SetVisible(game->windowBanner, TRUE);
-            ClActor_SetVisible(game->windowBursts[0], TRUE);
-            ClActor_SetVisible(game->windowBursts[1], TRUE);
-            ClActor_SetAutoAnim(game->windowBursts[0], TRUE);
-            ClActor_SetAutoAnim(game->windowBursts[1], TRUE);
-            ClActor_RestartAnim(game->windowBursts[0]);
-            ClActor_RestartAnim(game->windowBursts[1]);
-            ClActor_SetVisible(game->windowFlashes[0], TRUE);
-            ClActor_SetVisible(game->windowFlashes[1], TRUE);
-            ClActor_SetAutoAnim(game->windowFlashes[0], TRUE);
-            ClActor_SetAutoAnim(game->windowFlashes[1], TRUE);
-            ClActor_RestartAnim(game->windowFlashes[0]);
-            ClActor_RestartAnim(game->windowFlashes[1]);
-            ClActor_SetVisible(game->windowGlow, TRUE);
-            ClActor_SetAutoAnim(game->windowGlow, TRUE);
-            ClActor_RestartAnim(game->windowGlow);
+            CellActor_SetVisible(game->windowBanner, TRUE);
+            CellActor_SetVisible(game->windowBursts[0], TRUE);
+            CellActor_SetVisible(game->windowBursts[1], TRUE);
+            CellActor_SetAutoAnim(game->windowBursts[0], TRUE);
+            CellActor_SetAutoAnim(game->windowBursts[1], TRUE);
+            CellActor_RestartAnim(game->windowBursts[0]);
+            CellActor_RestartAnim(game->windowBursts[1]);
+            CellActor_SetVisible(game->windowFlashes[0], TRUE);
+            CellActor_SetVisible(game->windowFlashes[1], TRUE);
+            CellActor_SetAutoAnim(game->windowFlashes[0], TRUE);
+            CellActor_SetAutoAnim(game->windowFlashes[1], TRUE);
+            CellActor_RestartAnim(game->windowFlashes[0]);
+            CellActor_RestartAnim(game->windowFlashes[1]);
+            CellActor_SetVisible(game->windowGlow, TRUE);
+            CellActor_SetAutoAnim(game->windowGlow, TRUE);
+            CellActor_RestartAnim(game->windowGlow);
             game->resultState = XTRANSCEIVER_COMM_GAME_RESULT_WINDOW_FLASH;
         } else if (game->players[selfNetId]->rank == 2) {
             game->resultState = XTRANSCEIVER_COMM_GAME_RESULT_SECOND;
         } else {
             game->resultState = XTRANSCEIVER_COMM_GAME_RESULT_LOWER;
         }
-        ClActor_SetSequence(game->rankSign, game->players[selfNetId]->rank + 32);
-        ClActor_SetVisible(game->rankSign, FALSE);
+        CellActor_SetSequence(game->rankSign, game->players[selfNetId]->rank + 32);
+        CellActor_SetVisible(game->rankSign, FALSE);
         break;
     case XTRANSCEIVER_COMM_GAME_RESULT_WINDOW_FLASH:
-        if (!ClActor_IsAnimActive(game->windowFlashes[0])) {
-            ClActor_SetVisible(game->windowFlashes[0], FALSE);
-            ClActor_SetVisible(game->windowFlashes[1], FALSE);
-            ClActor_SetVisible(game->crown, TRUE);
-            ClActor_SetAutoAnim(game->crown, TRUE);
-            ClActor_RestartAnim(game->crown);
+        if (!CellActor_IsAnimActive(game->windowFlashes[0])) {
+            CellActor_SetVisible(game->windowFlashes[0], FALSE);
+            CellActor_SetVisible(game->windowFlashes[1], FALSE);
+            CellActor_SetVisible(game->crown, TRUE);
+            CellActor_SetAutoAnim(game->crown, TRUE);
+            CellActor_RestartAnim(game->crown);
             game->resultState = XTRANSCEIVER_COMM_GAME_RESULT_CROWN;
         }
         break;
     case XTRANSCEIVER_COMM_GAME_RESULT_SECOND:
-        ClActor_SetVisible(game->rankSign, TRUE);
-        ClActor_SetAutoAnim(game->rankSign, TRUE);
-        ClActor_RestartAnim(game->rankSign);
+        CellActor_SetVisible(game->rankSign, TRUE);
+        CellActor_SetAutoAnim(game->rankSign, TRUE);
+        CellActor_RestartAnim(game->rankSign);
         game->resultTimer = 0;
         game->resultState = XTRANSCEIVER_COMM_GAME_RESULT_WAIT;
         break;
     case XTRANSCEIVER_COMM_GAME_RESULT_LOWER:
-        ClActor_SetVisible(game->rankSign, TRUE);
-        ClActor_SetAutoAnim(game->rankSign, TRUE);
-        ClActor_RestartAnim(game->rankSign);
-        ClActor_SetVisible(game->tryAgainSign, TRUE);
-        ClActor_SetAutoAnim(game->tryAgainSign, TRUE);
-        ClActor_RestartAnim(game->tryAgainSign);
+        CellActor_SetVisible(game->rankSign, TRUE);
+        CellActor_SetAutoAnim(game->rankSign, TRUE);
+        CellActor_RestartAnim(game->rankSign);
+        CellActor_SetVisible(game->tryAgainSign, TRUE);
+        CellActor_SetAutoAnim(game->tryAgainSign, TRUE);
+        CellActor_RestartAnim(game->tryAgainSign);
         game->resultTimer = 0;
         game->resultState = XTRANSCEIVER_COMM_GAME_RESULT_WAIT;
         break;
     case XTRANSCEIVER_COMM_GAME_RESULT_CROWN:
-        if (!ClActor_IsAnimActive(game->crown)) {
-            ClActor_SetVisible(game->crown, FALSE);
+        if (!CellActor_IsAnimActive(game->crown)) {
+            CellActor_SetVisible(game->crown, FALSE);
             for (i = 0; i < 6; i++) {
-                ClActor_SetVisible(game->crownSparkles[i], TRUE);
-                ClActor_SetAutoAnim(game->crownSparkles[i], TRUE);
-                ClActor_RestartAnim(game->crownSparkles[i]);
+                CellActor_SetVisible(game->crownSparkles[i], TRUE);
+                CellActor_SetAutoAnim(game->crownSparkles[i], TRUE);
+                CellActor_RestartAnim(game->crownSparkles[i]);
             }
-            ClActor_SetVisible(game->rankSign, TRUE);
-            ClActor_SetAutoAnim(game->rankSign, TRUE);
-            ClActor_RestartAnim(game->rankSign);
+            CellActor_SetVisible(game->rankSign, TRUE);
+            CellActor_SetAutoAnim(game->rankSign, TRUE);
+            CellActor_RestartAnim(game->rankSign);
             game->resultTimer = 0;
             game->resultState = XTRANSCEIVER_COMM_GAME_RESULT_WAIT;
         }
@@ -2478,7 +2482,7 @@ static BOOL XtransceiverCommGame_UpdateResults(CommTvtWork *sys, CtvtGame *game)
 
 static void XtransceiverCommGame_FreeCommon(CommTvtWork *sys, CtvtGame *game) {
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
-    NNSSndHeapHandle soundHeap = GFL_SndGetHeap();
+    NNSSndHeapHandle soundHeap = GFL_SoundGetHeap();
     int level = NNS_SndHeapGetCurrentLevel(soundHeap);
     u8 i;
 
@@ -2497,7 +2501,7 @@ static void XtransceiverCommGame_FreeCommon(CommTvtWork *sys, CtvtGame *game) {
             game->players[i] = NULL;
         }
     }
-    GFL_TCBMgrDelete(game->playerTcbManager);
+    GFL_TCBManagerDelete(game->playerTcbManager);
     if (game->playerTcbManager != NULL) {
         GFL_HeapFree(game->playerTcbManager);
         game->playerTcbManager = NULL;
@@ -2506,7 +2510,7 @@ static void XtransceiverCommGame_FreeCommon(CommTvtWork *sys, CtvtGame *game) {
         GFL_HeapFree(game->playerTcbBuffer);
         game->playerTcbBuffer = NULL;
     }
-    GFL_TCBMgrDelete(game->tcbManager);
+    GFL_TCBManagerDelete(game->tcbManager);
     if (game->tcbManager != NULL) {
         GFL_HeapFree(game->tcbManager);
         game->tcbManager = NULL;
@@ -2562,19 +2566,19 @@ static void XtransceiverCommGame_FreeCommon(CommTvtWork *sys, CtvtGame *game) {
         XtransceiverCommGame_DeleteActor(game->windowBursts[i]);
     }
     if (game->timeWindow != NULL) {
-        BmpWin_Free(game->timeWindow);
+        BmpWindow_Free(game->timeWindow);
         game->timeWindow = NULL;
     }
     if (game->titleWindow != NULL) {
-        BmpWin_Free(game->titleWindow);
+        BmpWindow_Free(game->titleWindow);
         game->titleWindow = NULL;
     }
     if (game->infoWindow != NULL) {
-        BmpWin_Free(game->infoWindow);
+        BmpWindow_Free(game->infoWindow);
         game->infoWindow = NULL;
     }
     if (game->messageWindow != NULL) {
-        BmpWin_Free(game->messageWindow);
+        BmpWindow_Free(game->messageWindow);
         game->messageWindow = NULL;
     }
     if (game->menu != NULL) {
@@ -2584,9 +2588,9 @@ static void XtransceiverCommGame_FreeCommon(CommTvtWork *sys, CtvtGame *game) {
         AppTaskMenu_Free(game->yesNoMenu);
         game->yesNoMenu = NULL;
     }
-    if (game->menuRes != NULL) {
-        AppTaskMenuRes_Free(game->menuRes);
-        game->menuRes = NULL;
+    if (game->menuResource != NULL) {
+        AppTaskMenuResource_Free(game->menuResource);
+        game->menuResource = NULL;
     }
 }
 
@@ -2630,38 +2634,38 @@ static u32 XtransceiverCommGame_Rand(u32 max) {
 }
 
 static void XtransceiverCommGame_InitGraphics(CtvtGame *game, HeapID heapId) {
-    static const BGSysVRAMConfig sXtransceiverCommGameVRAMConfig = {
+    static const BGSystemVRAMConfig sXtransceiverCommGameVRAMConfig = {
         GX_VRAM_BG_128_A, GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
         GX_VRAM_OBJ_64_E, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
         GX_VRAM_TEX_0_B,  GX_VRAM_TEXPLTT_0_G,     GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
     };
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sXtransceiverCommGameVRAMConfig);
-    GFL_BGSysSetDisplayLayout(0);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sXtransceiverCommGameVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(0);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     XtransceiverCommGame_InitBGs(game, heapId);
     XtransceiverCommGame_Init3D(game, heapId);
     {
-        ClActSysSetup setup = gClActSysSetupSplitScreens;
+        CellActorSystemSetup setup = gCellActorSystemSetupSplitScreens;
 
-        ClActSys_Create(&setup, &sXtransceiverCommGameVRAMConfig, heapId);
+        CellActorSystem_Create(&setup, &sXtransceiverCommGameVRAMConfig, heapId);
     }
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    game->clactUnit = ClActUnit_Create(64, 0, heapId);
-    ClActUnit_UseSystemRenderer(game->clactUnit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    game->clactUnit = CellActorUnit_Create(64, 0, heapId);
+    CellActorUnit_UseSystemRenderer(game->clactUnit);
     game->vblankTcb = GFL_VBlankTCBAdd(XtransceiverCommGame_VBlank, game, 1);
     game->g3dActive = TRUE;
 }
 
 static void XtransceiverCommGame_FreeGraphics(CtvtGame *game) {
     GFL_TCBRemove(game->vblankTcb);
-    ClActUnit_Delete(game->clactUnit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(game->clactUnit);
+    CellActorSystem_Delete();
     XtransceiverCommGame_Free3D(game);
     XtransceiverCommGame_FreeBGs(game);
     game->g3dActive = FALSE;
@@ -2673,61 +2677,61 @@ static void XtransceiverCommGame_DrawTargets3D(CtvtGame *game) {
     u16 first;
 
     if (game->g3dActive) {
-        GFL_G3DSysReset();
+        GFL_G3DSystemReset();
         GFL_G3DCameraFlush(game->camera);
-        GFL_G3DSysMtxViewFlush();
+        GFL_G3DSystemMtxViewFlush();
         NNS_G3dGlbLightVector(0, 0, 0, FX16_ONE);
         NNS_G3dGlbLightColor(0, GX_RGB(31, 31, 31));
         NNS_G3dGlbMaterialColorDiffAmb(GX_RGB(31, 31, 31), GX_RGB(31, 31, 31), FALSE);
         NNS_G3dGlbMaterialColorSpecEmi(GX_RGB(31, 31, 31), GX_RGB(31, 31, 31), FALSE);
         for (i = 0; i < 4; i++) {
-            first = GFL_G3DMgrGetSceneFirstActorIdx(game->g3d, game->scenes[i]);
+            first = GFL_G3DManagerGetSceneFirstActorIdx(game->g3d, game->scenes[i]);
             for (j = 0; j < 3; j++) {
-                G3DActor *actor = GFL_G3DMgrGetActor(game->g3d, first + j);
+                G3DActor *actor = GFL_G3DManagerGetActor(game->g3d, first + j);
 
-                GFL_G3DActorStepAnmFrameLoop(actor, 0, FX32_ONE);
-                GFL_G3DActorStepAnmFrameLoop(actor, 1, FX32_ONE);
+                GFL_G3DActorStepAnimFrameLoop(actor, 0, FX32_ONE);
+                GFL_G3DActorStepAnimFrameLoop(actor, 1, FX32_ONE);
             }
         }
-        GFL_TCBMgrUpdate(game->tcbManager);
+        GFL_TCBManagerUpdate(game->tcbManager);
         XtransceiverCommGame_SeparateTargets(game);
         G3X_SetClearColor(GX_RGB(18, 29, 31), 0, GX_RGB(31, 31, 31), 63, FALSE);
-        GFL_G3DSysReqSwapBuffers();
+        GFL_G3DSystemRequestSwapBuffers();
     }
 }
 
 static void XtransceiverCommGame_Draw3D(CtvtGame *game) {
     if (game->g3dActive) {
-        GFL_G3DSysReset();
+        GFL_G3DSystemReset();
         GFL_G3DCameraFlush(game->camera);
-        GFL_G3DSysMtxViewFlush();
+        GFL_G3DSystemMtxViewFlush();
         NNS_G3dGlbLightVector(0, 0, 0, FX16_ONE);
         NNS_G3dGlbLightColor(0, GX_RGB(31, 31, 31));
         NNS_G3dGlbMaterialColorDiffAmb(GX_RGB(31, 31, 31), GX_RGB(31, 31, 31), FALSE);
         NNS_G3dGlbMaterialColorSpecEmi(GX_RGB(31, 31, 31), GX_RGB(31, 31, 31), FALSE);
-        GFL_TCBMgrUpdate(game->tcbManager);
-        GFL_G3DSysReqSwapBuffers();
+        GFL_TCBManagerUpdate(game->tcbManager);
+        GFL_G3DSystemRequestSwapBuffers();
     }
 }
 
 static void XtransceiverCommGame_VBlank(TCB *tcb, void *data) {
-    GFL_BGSysUpdate();
-    ClActSys_VBlank();
+    GFL_BGSystemUpdate();
+    CellActorSystem_VBlank();
 }
 
 static void XtransceiverCommGame_DeleteActor(CellActor *actor) {
     if (actor != NULL) {
-        ClActor_Delete(actor);
+        CellActor_Delete(actor);
     }
 }
 
 static void XtransceiverCommGame_InitBGs(CtvtGame *game, HeapID heapId) {
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
     {
-        BGSysLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
+        BGSystemLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
 
-        GFL_BGSysSetLCDConfig(&lcdConfig);
+        GFL_BGSystemSetLCDConfig(&lcdConfig);
     }
     XtransceiverCommGame_InitBG(&sXtransceiverCommGameBG1Setup, 1, 0);
     XtransceiverCommGame_InitBG(&sXtransceiverCommGameBG2Setup, 2, 0);
@@ -2737,49 +2741,49 @@ static void XtransceiverCommGame_InitBGs(CtvtGame *game, HeapID heapId) {
     XtransceiverCommGame_InitBG(&sXtransceiverCommGameBG6Setup, 6, 0);
     XtransceiverCommGame_InitBG(&sXtransceiverCommGameBG7Setup, 7, 0);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 1, 0x3f, 0, 16);
-    GFL_BGSysSetBGPriority(0, 2);
-    GFL_BGSysSetBGPriority(2, 0);
-    GFL_BGSysSetBGPriority(1, 3);
-    GFL_BGSysSetBGPriority(3, 0);
-    GFL_BGSysSetBGPriority(4, 3);
-    GFL_BGSysSetBGPriority(5, 0);
-    GFL_BGSysSetBGPriority(6, 1);
-    GFL_BGSysSetBGPriority(7, 2);
-    GFL_BGSysSetBGEnabled(0, TRUE);
-    GFL_BGSysSetBGEnabled(2, TRUE);
-    GFL_BGSysSetBGEnabled(1, TRUE);
-    GFL_BGSysSetBGEnabled(3, TRUE);
-    GFL_BGSysSetBGEnabled(4, TRUE);
-    GFL_BGSysSetBGEnabled(5, TRUE);
-    GFL_BGSysSetBGEnabled(6, TRUE);
-    GFL_BGSysSetBGEnabled(7, TRUE);
+    GFL_BGSystemSetBGPriority(0, 2);
+    GFL_BGSystemSetBGPriority(2, 0);
+    GFL_BGSystemSetBGPriority(1, 3);
+    GFL_BGSystemSetBGPriority(3, 0);
+    GFL_BGSystemSetBGPriority(4, 3);
+    GFL_BGSystemSetBGPriority(5, 0);
+    GFL_BGSystemSetBGPriority(6, 1);
+    GFL_BGSystemSetBGPriority(7, 2);
+    GFL_BGSystemSetBGEnabled(0, TRUE);
+    GFL_BGSystemSetBGEnabled(2, TRUE);
+    GFL_BGSystemSetBGEnabled(1, TRUE);
+    GFL_BGSystemSetBGEnabled(3, TRUE);
+    GFL_BGSystemSetBGEnabled(4, TRUE);
+    GFL_BGSystemSetBGEnabled(5, TRUE);
+    GFL_BGSystemSetBGEnabled(6, TRUE);
+    GFL_BGSystemSetBGEnabled(7, TRUE);
 }
 
 static void XtransceiverCommGame_FreeBGs(CtvtGame *game) {
-    GFL_BGSysReleaseBG(0);
-    GFL_BGSysReleaseBG(1);
-    GFL_BGSysReleaseBG(2);
-    GFL_BGSysReleaseBG(3);
-    GFL_BGSysReleaseBG(4);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(6);
-    GFL_BGSysReleaseBG(7);
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    GFL_BGSystemReleaseBG(0);
+    GFL_BGSystemReleaseBG(1);
+    GFL_BGSystemReleaseBG(2);
+    GFL_BGSystemReleaseBG(3);
+    GFL_BGSystemReleaseBG(4);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(6);
+    GFL_BGSystemReleaseBG(7);
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
 }
 
 static void XtransceiverCommGame_InitBG(const BGSetup *setup, u8 bg, u8 mode) {
-    GFL_BGSysCreateBG(bg, setup, mode);
-    GFL_BGSysSetBGEnabled(bg, TRUE);
-    GFL_BGSysClearBG(bg);
-    GFL_BGSysLoadScr(bg);
+    GFL_BGSystemCreateBG(bg, setup, mode);
+    GFL_BGSystemSetBGEnabled(bg, TRUE);
+    GFL_BGSystemClearBG(bg);
+    GFL_BGSystemLoadScript(bg);
 }
 
 static void XtransceiverCommGame_Init3D(CtvtGame *game, HeapID heapId) {
     static const VecFx32 sXtransceiverCommGameCameraPosition = { 0, 0, FX32_CONST(250) };
     static const VecFx32 sXtransceiverCommGameCameraTarget = { 0, 0, 0 };
-    GFL_G3DSysCreate(FALSE, 1, FALSE, 1, 0, heapId, NULL);
-    GFL_G3DSysSetSwapBufferParams(0, 0);
+    GFL_G3DSystemCreate(FALSE, 1, FALSE, 1, 0, heapId, NULL);
+    GFL_G3DSystemSetSwapBufferParams(0, 0);
     G3X_SetClearColor(GX_RGB(31, 31, 31), 0, GX_RGB(31, 31, 31), 63, FALSE);
     G3X_AlphaBlend(TRUE);
     G3X_EdgeMarking(FALSE);
@@ -2798,7 +2802,7 @@ static void XtransceiverCommGame_Init3D(CtvtGame *game, HeapID heapId) {
 
 static void XtransceiverCommGame_Free3D(CtvtGame *game) {
     GFL_G3DCameraFree(game->camera);
-    GFL_G3DSysFree();
+    GFL_G3DSystemFree();
 }
 
 static void XtransceiverCommGame_LoadTargetResources(CtvtGame *game, HeapID heapId, ArcTool *arc) {
@@ -2808,30 +2812,30 @@ static void XtransceiverCommGame_LoadTargetResources(CtvtGame *game, HeapID heap
     u16 first;
     G3DActor *actor;
 
-    game->clactRes[0] = ClActSys_LoadPlttEx(arc, 1, CLACT_VRAM_SUB, 0, heapId);
-    game->clactRes[2] = ClActSys_LoadChars(arc, 11, FALSE, CLACT_VRAM_SUB, heapId);
-    game->clactRes[4] = ClActSys_LoadCellAnims(arc, 27, 29, heapId);
-    game->clactRes[1] = ClActSys_LoadPlttEx(arc, 0, CLACT_VRAM_MAIN, 0, heapId);
-    game->clactRes[3] = ClActSys_LoadChars(arc, 10, FALSE, CLACT_VRAM_MAIN, heapId);
-    game->clactRes[5] = ClActSys_LoadCellAnims(arc, 26, 28, heapId);
-    game->g3d = GFL_G3DMgrCreate(36, 16, heapId);
+    game->cellActorResource[0] = CellActorSystem_LoadPlttEx(arc, 1, CELL_ACTOR_VRAM_SUB, 0, heapId);
+    game->cellActorResource[2] = CellActorSystem_LoadChars(arc, 11, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
+    game->cellActorResource[4] = CellActorSystem_LoadCellAnims(arc, 27, 29, heapId);
+    game->cellActorResource[1] = CellActorSystem_LoadPlttEx(arc, 0, CELL_ACTOR_VRAM_MAIN, 0, heapId);
+    game->cellActorResource[3] = CellActorSystem_LoadChars(arc, 10, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+    game->cellActorResource[5] = CellActorSystem_LoadCellAnims(arc, 26, 28, heapId);
+    game->g3d = GFL_G3DManagerCreate(36, 16, heapId);
     for (i = 0; i < 5; i++) {
-        game->scenes[i] = GFL_G3DMgrNewScene(game->g3d, &sTargetScenes[i]);
+        game->scenes[i] = GFL_G3DManagerNewScene(game->g3d, &sTargetScenes[i]);
     }
     for (i = 0; i < 4; i++) {
-        first = GFL_G3DMgrGetSceneFirstActorIdx(game->g3d, game->scenes[i]);
+        first = GFL_G3DManagerGetSceneFirstActorIdx(game->g3d, game->scenes[i]);
         for (j = 0; j < 3; j++) {
-            actor = GFL_G3DMgrGetActor(game->g3d, first + j);
-            GFL_G3DActorBindAnm(actor, 0);
-            GFL_G3DActorBindAnm(actor, 1);
-            GFL_G3DActorBindAnm(actor, 2);
+            actor = GFL_G3DManagerGetActor(game->g3d, first + j);
+            GFL_G3DActorBindAnim(actor, 0);
+            GFL_G3DActorBindAnim(actor, 1);
+            GFL_G3DActorBindAnim(actor, 2);
         }
     }
-    first = GFL_G3DMgrGetSceneFirstActorIdx(game->g3d, 4);
+    first = GFL_G3DManagerGetSceneFirstActorIdx(game->g3d, 4);
     for (scene = 0; scene < 4; scene++) {
-        actor = GFL_G3DMgrGetActor(game->g3d, first + scene);
-        GFL_G3DActorBindAnm(actor, 0);
-        GFL_G3DActorBindAnm(actor, 1);
+        actor = GFL_G3DManagerGetActor(game->g3d, first + scene);
+        GFL_G3DActorBindAnim(actor, 0);
+        GFL_G3DActorBindAnim(actor, 1);
     }
 }
 
@@ -2839,55 +2843,55 @@ static void XtransceiverCommGame_FreeTargetResources(CtvtGame *game) {
     u8 i;
 
     for (i = 0; i < 2; i++) {
-        ClActSys_FreePltt(game->clactRes[i]);
+        CellActorSystem_FreePltt(game->cellActorResource[i]);
     }
     for (i = 2; i < 4; i++) {
-        ClActSys_FreeChars(game->clactRes[i]);
+        CellActorSystem_FreeChars(game->cellActorResource[i]);
     }
     for (i = 4; i < 6; i++) {
-        ClActSys_FreeCellAnims(game->clactRes[i]);
+        CellActorSystem_FreeCellAnims(game->cellActorResource[i]);
     }
     for (i = 0; i < 5; i++) {
-        GFL_G3DMgrDeleteScene(game->g3d, game->scenes[i]);
+        GFL_G3DManagerDeleteScene(game->g3d, game->scenes[i]);
     }
-    GFL_G3DMgrFree(game->g3d);
+    GFL_G3DManagerFree(game->g3d);
 }
 
 static void XtransceiverCommGame_LoadBalloonResources(CtvtGame *game, HeapID heapId, ArcTool *arc) {
     u8 i;
     G3DActor *actor;
 
-    game->clactRes[0] = ClActSys_LoadPlttEx(arc, 1, CLACT_VRAM_SUB, 0, heapId);
-    game->clactRes[2] = ClActSys_LoadChars(arc, 11, FALSE, CLACT_VRAM_SUB, heapId);
-    game->clactRes[4] = ClActSys_LoadCellAnims(arc, 27, 29, heapId);
-    game->clactRes[1] = ClActSys_LoadPlttEx(arc, 0, CLACT_VRAM_MAIN, 0, heapId);
-    game->clactRes[3] = ClActSys_LoadChars(arc, 10, FALSE, CLACT_VRAM_MAIN, heapId);
-    game->clactRes[5] = ClActSys_LoadCellAnims(arc, 26, 28, heapId);
-    game->g3d = GFL_G3DMgrCreate(36, 16, heapId);
+    game->cellActorResource[0] = CellActorSystem_LoadPlttEx(arc, 1, CELL_ACTOR_VRAM_SUB, 0, heapId);
+    game->cellActorResource[2] = CellActorSystem_LoadChars(arc, 11, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
+    game->cellActorResource[4] = CellActorSystem_LoadCellAnims(arc, 27, 29, heapId);
+    game->cellActorResource[1] = CellActorSystem_LoadPlttEx(arc, 0, CELL_ACTOR_VRAM_MAIN, 0, heapId);
+    game->cellActorResource[3] = CellActorSystem_LoadChars(arc, 10, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+    game->cellActorResource[5] = CellActorSystem_LoadCellAnims(arc, 26, 28, heapId);
+    game->g3d = GFL_G3DManagerCreate(36, 16, heapId);
     for (i = 0; i < 5; i++) {
-        game->scenes[i] = GFL_G3DMgrNewScene(game->g3d, &sBalloonScenes[i]);
+        game->scenes[i] = GFL_G3DManagerNewScene(game->g3d, &sBalloonScenes[i]);
     }
-    actor = GFL_G3DMgrGetActor(game->g3d, GFL_G3DMgrGetSceneFirstActorIdx(game->g3d, 4));
-    GFL_G3DActorBindAnm(actor, 0);
-    GFL_G3DActorBindAnm(actor, 1);
+    actor = GFL_G3DManagerGetActor(game->g3d, GFL_G3DManagerGetSceneFirstActorIdx(game->g3d, 4));
+    GFL_G3DActorBindAnim(actor, 0);
+    GFL_G3DActorBindAnim(actor, 1);
 }
 
 static void XtransceiverCommGame_FreeBalloonResources(CtvtGame *game) {
     u8 i;
 
     for (i = 0; i < 2; i++) {
-        ClActSys_FreePltt(game->clactRes[i]);
+        CellActorSystem_FreePltt(game->cellActorResource[i]);
     }
     for (i = 2; i < 4; i++) {
-        ClActSys_FreeChars(game->clactRes[i]);
+        CellActorSystem_FreeChars(game->cellActorResource[i]);
     }
     for (i = 4; i < 6; i++) {
-        ClActSys_FreeCellAnims(game->clactRes[i]);
+        CellActorSystem_FreeCellAnims(game->cellActorResource[i]);
     }
     for (i = 0; i < 5; i++) {
-        GFL_G3DMgrDeleteScene(game->g3d, game->scenes[i]);
+        GFL_G3DManagerDeleteScene(game->g3d, game->scenes[i]);
     }
-    GFL_G3DMgrFree(game->g3d);
+    GFL_G3DManagerFree(game->g3d);
 }
 
 static void XtransceiverCommGame_LoadResultScenes(CtvtGame *game, HeapID heapId) {
@@ -2895,15 +2899,15 @@ static void XtransceiverCommGame_LoadResultScenes(CtvtGame *game, HeapID heapId)
     G3DActor *actor;
 
     for (i = 0; i < 5; i++) {
-        game->scenes[i] = GFL_G3DMgrNewScene(game->g3d, &sResultScenes[i]);
+        game->scenes[i] = GFL_G3DManagerNewScene(game->g3d, &sResultScenes[i]);
     }
     for (i = 0; i < 4; i++) {
-        actor = GFL_G3DMgrGetActor(game->g3d, GFL_G3DMgrGetSceneFirstActorIdx(game->g3d, game->scenes[i]));
-        GFL_G3DActorBindAnm(actor, 0);
-        GFL_G3DActorBindAnm(actor, 1);
+        actor = GFL_G3DManagerGetActor(game->g3d, GFL_G3DManagerGetSceneFirstActorIdx(game->g3d, game->scenes[i]));
+        GFL_G3DActorBindAnim(actor, 0);
+        GFL_G3DActorBindAnim(actor, 1);
     }
-    actor = GFL_G3DMgrGetActor(game->g3d, GFL_G3DMgrGetSceneFirstActorIdx(game->g3d, 4));
-    GFL_G3DActorBindAnm(actor, 0);
+    actor = GFL_G3DManagerGetActor(game->g3d, GFL_G3DManagerGetSceneFirstActorIdx(game->g3d, 4));
+    GFL_G3DActorBindAnim(actor, 0);
 }
 
 static void XtransceiverCommGame_PrintMessage(CommTvtWork *sys, CtvtGame *game, u32 msgId) {
@@ -2912,24 +2916,24 @@ static void XtransceiverCommGame_PrintMessage(CommTvtWork *sys, CtvtGame *game, 
     MsgData *msgData = CommXtransceiver_GetMessageData(sys);
     PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    StrBuf *str = GFL_StrBufCreate(128, heapId);
+    StrBuf *str = GFL_StringBufCreate(128, heapId);
     StrBuf *format;
     StrBuf *name;
 
     PrintQueue_Clear(queue);
-    GFL_BitmapFill(BmpWin_GetBitmap(game->messageWindow), 15);
-    format = GFL_MsgDataLoadStrbufNew(msgData, msgId);
-    name = GFL_MsgDataLoadStrbufNew(msgData, XtransceiverCommGame_GetType(game) + 62);
-    GFL_WordSetSetStrbuf(wordSet, 0, name, 0, 1, 2);
-    GFL_StrBufFree(name);
-    GFL_WordSetFormatStrbuf(wordSet, str, format);
-    GFL_StrBufFree(format);
-    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(game->messageWindow), 0, 0, str, font, 0x440);
-    GFL_StrBufFree(str);
+    GFL_BitmapFill(BmpWindow_GetBitmap(game->messageWindow), 15);
+    format = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+    name = GFL_MessageDataLoadStringBufferNew(msgData, XtransceiverCommGame_GetType(game) + 62);
+    GFL_WordSetSetStringBuffer(wordSet, 0, name, 0, 1, 2);
+    GFL_StringBufFree(name);
+    GFL_WordSetFormatStringBuffer(wordSet, str, format);
+    GFL_StringBufFree(format);
+    PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(game->messageWindow), 0, 0, str, font, 0x440);
+    GFL_StringBufFree(str);
     GFL_WordSetSystemFree(wordSet);
-    BmpWin_FlushChar(game->messageWindow);
-    BmpWin_FlushMap(game->messageWindow);
-    BmpWin_DrawFrame(game->messageWindow, 1, 1, 14);
+    BmpWindow_FlushChar(game->messageWindow);
+    BmpWindow_FlushMap(game->messageWindow);
+    BmpWindow_DrawFrame(game->messageWindow, 1, 1, 14);
     game->messagePending = TRUE;
 }
 
@@ -2941,7 +2945,7 @@ static void XtransceiverCommGame_DrawTimeBar(CtvtGame *game) {
     static const u8 barY = 1;
     static const u8 barX = 0;
     static const u8 barWidth = 177;
-    GFLBitmap *bitmap = BmpWin_GetBitmap(game->timeWindow);
+    GFLBitmap *bitmap = BmpWindow_GetBitmap(game->timeWindow);
     u8 width = game->timeLeft * 3;
     u8 color;
 
@@ -2954,7 +2958,7 @@ static void XtransceiverCommGame_DrawTimeBar(CtvtGame *game) {
     }
     GFL_BitmapFillArea(bitmap, barX, barY, barWidth, barHeight, 4);
     GFL_BitmapFillArea(bitmap, barX, barY, width, barHeight, color);
-    BmpWin_TransferNow(game->timeWindow);
+    BmpWindow_TransferNow(game->timeWindow);
 }
 
 static BOOL XtransceiverCommGame_CheckQuit(CommTvtWork *sys, CtvtGame *game) {
@@ -2988,8 +2992,8 @@ static AppTaskMenu *XtransceiverCommGame_CreateReplayMenu(CommTvtWork *sys, Ctvt
     MsgData *msgData = CommXtransceiver_GetMessageData(sys);
     AppTaskMenu *menu;
 
-    items[0].str = GFL_MsgDataLoadStrbufNew(msgData, 34);
-    items[1].str = GFL_MsgDataLoadStrbufNew(msgData, 35);
+    items[0].str = GFL_MessageDataLoadStringBufferNew(msgData, 34);
+    items[1].str = GFL_MessageDataLoadStringBufferNew(msgData, 35);
     items[0].color = 0x39e3;
     items[1].color = 0x39e3;
     items[0].type = 0;
@@ -3001,10 +3005,10 @@ static AppTaskMenu *XtransceiverCommGame_CreateReplayMenu(CommTvtWork *sys, Ctvt
     init.y = 15;
     init.width = 8;
     init.height = 3;
-    init.posType = APP_TASKMENU_POS_TOP_LEFT;
-    menu = AppTaskMenu_Create(&init, game->menuRes);
-    GFL_StrBufFree(items[0].str);
-    GFL_StrBufFree(items[1].str);
+    init.positionType = APP_TASKMENU_POSITION_TOP_LEFT;
+    menu = AppTaskMenu_Create(&init, game->menuResource);
+    GFL_StringBufFree(items[0].str);
+    GFL_StringBufFree(items[1].str);
     return menu;
 }
 
@@ -3013,19 +3017,19 @@ static AppTaskMenu *XtransceiverCommGame_CreateCancelMenu(CommTvtWork *sys, Ctvt
     AppTaskMenuItem items[1] = { 0 };
     AppTaskMenu *menu;
 
-    items[0].str = GFL_MsgDataLoadStrbufNew(CommXtransceiver_GetMessageData(sys), 65);
+    items[0].str = GFL_MessageDataLoadStringBufferNew(CommXtransceiver_GetMessageData(sys), 65);
     items[0].color = 0x39e3;
     items[0].type = 0;
     init.heapId = game->heapId;
     init.itemCount = 1;
     init.items = items;
-    init.posType = APP_TASKMENU_POS_TOP_LEFT;
+    init.positionType = APP_TASKMENU_POSITION_TOP_LEFT;
     init.x = 24;
     init.y = 15;
     init.width = 8;
     init.height = 3;
-    menu = AppTaskMenu_Create(&init, game->menuRes);
-    GFL_StrBufFree(items[0].str);
+    menu = AppTaskMenu_Create(&init, game->menuResource);
+    GFL_StringBufFree(items[0].str);
     return menu;
 }
 
@@ -3186,7 +3190,7 @@ static void XtransceiverCommGame_SeparateTargets(CtvtGame *game) {
     }
 }
 
-static void XtransceiverCommGame_Separate(fx32 *x0, fx32 *y0, fx32 *x1, fx32 *y1, fx32 minDist, u8 mode) {
+static void XtransceiverCommGame_Separate(fx32 *x0, fx32 *y0, fx32 *x1, fx32 *y1, fx32 minDistance, u8 mode) {
     VecFx32 a;
     VecFx32 b;
     fx32 dist;
@@ -3197,8 +3201,8 @@ static void XtransceiverCommGame_Separate(fx32 *x0, fx32 *y0, fx32 *x1, fx32 *y1
     VEC_Set(&a, *x0, *y0, 0);
     VEC_Set(&b, *x1, *y1, 0);
     dist = VEC_Distance(&a, &b);
-    if (dist < minDist) {
-        overlap = minDist - dist;
+    if (dist < minDistance) {
+        overlap = minDistance - dist;
         if (*x0 < *x1) {
             left = x0;
             right = x1;
@@ -3233,22 +3237,23 @@ static void XtransceiverCommGame_Separate(fx32 *x0, fx32 *y0, fx32 *x1, fx32 *y1
 static void XtransceiverCommGame_DrawResults3D(CtvtGame *game) {
     int i;
 
-    GFL_G3DSysReset();
+    GFL_G3DSystemReset();
     GFL_G3DCameraFlush(game->camera);
-    GFL_G3DSysMtxViewFlush();
+    GFL_G3DSystemMtxViewFlush();
     for (i = 0; i < 4; i++) {
-        G3DActor *actor = GFL_G3DMgrGetActor(game->g3d, GFL_G3DMgrGetSceneFirstActorIdx(game->g3d, game->scenes[i]));
+        G3DActor *actor =
+            GFL_G3DManagerGetActor(game->g3d, GFL_G3DManagerGetSceneFirstActorIdx(game->g3d, game->scenes[i]));
 
-        GFL_G3DActorStepAnmFrameLoop(actor, 0, FX32_ONE);
-        GFL_G3DActorStepAnmFrameLoop(actor, 1, FX32_ONE);
+        GFL_G3DActorStepAnimFrameLoop(actor, 0, FX32_ONE);
+        GFL_G3DActorStepAnimFrameLoop(actor, 1, FX32_ONE);
     }
-    GFL_TCBMgrUpdate(game->tcbManager);
-    GFL_G3DSysReqSwapBuffers();
+    GFL_TCBManagerUpdate(game->tcbManager);
+    GFL_G3DSystemRequestSwapBuffers();
 }
 
 static XtransceiverCommGamePlayer *XtransceiverCommGamePlayer_Create(CommTvtWork *sys, CtvtGame *game, u8 netId,
                                                                      u8 pos) {
-    ClActorSetup setup;
+    CellActorSetup setup;
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
     u8 x;
     int tileX;
@@ -3279,30 +3284,30 @@ static XtransceiverCommGamePlayer *XtransceiverCommGamePlayer_Create(CommTvtWork
     setup.sequence = 1;
     setup.priority = 3;
     setup.bgPriority = 1;
-    player->icon = ClActor_Create(game->clactUnit, game->clactRes[0], game->clactRes[2], game->clactRes[4], &setup,
-                                  CLACT_SURFACE_SUB, game->heapId);
-    ClActor_SetVisible(player->icon, FALSE);
-    ClActor_SetPalette(player->icon, netId, 1);
+    player->icon = CellActor_Create(game->clactUnit, game->cellActorResource[0], game->cellActorResource[2],
+                                    game->cellActorResource[4], &setup, CELL_ACTOR_SURFACE_SUB, game->heapId);
+    CellActor_SetVisible(player->icon, FALSE);
+    CellActor_SetPalette(player->icon, netId, 1);
     setup.x = x + 56;
     setup.y = y;
     setup.sequence = 10;
     setup.priority = 1;
     setup.bgPriority = 1;
-    player->frame = ClActor_Create(game->clactUnit, game->clactRes[0], game->clactRes[2], game->clactRes[4], &setup,
-                                   CLACT_SURFACE_SUB, game->heapId);
-    ClActor_SetVisible(player->frame, FALSE);
+    player->frame = CellActor_Create(game->clactUnit, game->cellActorResource[0], game->cellActorResource[2],
+                                     game->cellActorResource[4], &setup, CELL_ACTOR_SURFACE_SUB, game->heapId);
+    CellActor_SetVisible(player->frame, FALSE);
     tileX = x / 8;
     tileY = y / 8 - 2;
-    player->nameWindow = BmpWin_CreateDynamic(5, tileX - 8, tileY, 14, 4, 15, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(player->nameWindow), 0);
-    player->scoreWindow = BmpWin_CreateDynamic(5, tileX + 4, tileY, 6, 4, 15, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(player->scoreWindow), 0);
+    player->nameWindow = BmpWindow_CreateDynamic(5, tileX - 8, tileY, 14, 4, 15, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(player->nameWindow), 0);
+    player->scoreWindow = BmpWindow_CreateDynamic(5, tileX + 4, tileY, 6, 4, 15, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(player->scoreWindow), 0);
     player->font = CommXtransceiver_GetFont(sys);
     player->msgData = CommXtransceiver_GetMessageData(sys);
     player->queue = CommXtransceiver_GetPrintQueue(sys);
-    player->scoreFormat = GFL_StrBufCreate(11, game->heapId);
-    player->scoreString = GFL_StrBufCreate(11, game->heapId);
-    player->name = GFL_StrBufCreate(32, game->heapId);
+    player->scoreFormat = GFL_StringBufCreate(11, game->heapId);
+    player->scoreString = GFL_StringBufCreate(11, game->heapId);
+    player->name = GFL_StringBufCreate(32, game->heapId);
     return player;
 }
 
@@ -3324,11 +3329,11 @@ static void XtransceiverCommGamePlayer_Delete(XtransceiverCommGamePlayer *player
     u8 i;
 
     if (!player->absent) {
-        BmpWin_Free(player->nameWindow);
-        BmpWin_Free(player->scoreWindow);
-        GFL_StrBufFree(player->scoreString);
-        GFL_StrBufFree(player->scoreFormat);
-        GFL_StrBufFree(player->name);
+        BmpWindow_Free(player->nameWindow);
+        BmpWindow_Free(player->scoreWindow);
+        GFL_StringBufFree(player->scoreString);
+        GFL_StringBufFree(player->scoreFormat);
+        GFL_StringBufFree(player->name);
         XtransceiverCommGame_DeleteActor(player->icon);
         XtransceiverCommGame_DeleteActor(player->frame);
         for (i = 0; i < 3; i++) {
@@ -3372,7 +3377,7 @@ static void XtransceiverCommGame_UpdatePlayers(CtvtGame *game) {
             }
         }
     }
-    GFL_TCBMgrUpdate(game->playerTcbManager);
+    GFL_TCBManagerUpdate(game->playerTcbManager);
 }
 
 static void XtransceiverCommGamePlayer_Show(CommTvtWork *sys, XtransceiverCommGamePlayer *player) {
@@ -3385,8 +3390,8 @@ static void XtransceiverCommGamePlayer_Show(CommTvtWork *sys, XtransceiverCommGa
     if (player->absent) {
         return;
     }
-    ClActor_SetVisible(player->icon, TRUE);
-    ClActor_SetVisible(player->frame, TRUE);
+    CellActor_SetVisible(player->icon, TRUE);
+    CellActor_SetVisible(player->frame, TRUE);
     msgData = player->msgData;
     font = player->font;
     queue = player->queue;
@@ -3394,18 +3399,18 @@ static void XtransceiverCommGamePlayer_Show(CommTvtWork *sys, XtransceiverCommGa
     textCopy(
         (const u16 *)XtransceiverCommComm_GetMemberInfo(sys, CommXtransceiver_GetComm(sys), player->netId)->playerInfo,
         player->name);
-    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(player->nameWindow), 0, y, player->name, font, 0x440);
-    BmpWin_FlushChar(player->nameWindow);
-    BmpWin_FlushMap(player->nameWindow);
+    PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(player->nameWindow), 0, y, player->name, font, 0x440);
+    BmpWindow_FlushChar(player->nameWindow);
+    BmpWindow_FlushMap(player->nameWindow);
     player->namePending = TRUE;
     wordSet = GFL_WordSetSystemCreateDefault(player->heapId);
-    GFL_MsgDataLoadStrbuf(msgData, 66, player->scoreFormat);
+    GFL_MessageDataLoadStringBuffer(msgData, 66, player->scoreFormat);
     WordSetNumber(wordSet, 0, player->score, 3, 2, TRUE);
-    GFL_WordSetFormatStrbuf(wordSet, player->scoreString, player->scoreFormat);
-    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(player->scoreWindow), 0, y, player->scoreString, font, 0x440);
+    GFL_WordSetFormatStringBuffer(wordSet, player->scoreString, player->scoreFormat);
+    PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(player->scoreWindow), 0, y, player->scoreString, font, 0x440);
     GFL_WordSetSystemFree(wordSet);
-    BmpWin_FlushChar(player->scoreWindow);
-    BmpWin_FlushMap(player->scoreWindow);
+    BmpWindow_FlushChar(player->scoreWindow);
+    BmpWindow_FlushMap(player->scoreWindow);
     player->scorePending = TRUE;
 }
 
@@ -3439,12 +3444,12 @@ static void XtransceiverCommGame_SetScore(CtvtGame *game, u8 netId, u8 score) {
     font = player->font;
     msgData = player->msgData;
     y = player->rank * 2 + 8;
-    GFL_BitmapFill(BmpWin_GetBitmap(player->scoreWindow), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(player->scoreWindow), 0);
     wordSet = GFL_WordSetSystemCreateDefault(player->heapId);
-    GFL_MsgDataLoadStrbuf(msgData, 66, player->scoreFormat);
+    GFL_MessageDataLoadStringBuffer(msgData, 66, player->scoreFormat);
     WordSetNumber(wordSet, 0, score, 3, 2, TRUE);
-    GFL_WordSetFormatStrbuf(wordSet, player->scoreString, player->scoreFormat);
-    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(player->scoreWindow), 0, y, player->scoreString, font, 0x440);
+    GFL_WordSetFormatStringBuffer(wordSet, player->scoreString, player->scoreFormat);
+    PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(player->scoreWindow), 0, y, player->scoreString, font, 0x440);
     GFL_WordSetSystemFree(wordSet);
     player->scorePending = TRUE;
 }
@@ -3514,22 +3519,22 @@ static void XtransceiverCommGame_Rank(CtvtGame *game) {
 }
 
 static BOOL XtransceiverCommGamePlayer_Slide(XtransceiverCommGamePlayer *player, int dx) {
-    ClActorPos pos;
+    CellActorPosition pos;
     s16 x;
 
-    ClActor_GetSurfacePos(player->icon, &pos, CLACT_SURFACE_SUB);
+    CellActor_GetSurfacePosition(player->icon, &pos, CELL_ACTOR_SURFACE_SUB);
     pos.x += (s16)(dx * 8);
-    ClActor_SetSurfacePos(player->icon, &pos, CLACT_SURFACE_SUB);
+    CellActor_SetSurfacePosition(player->icon, &pos, CELL_ACTOR_SURFACE_SUB);
     x = pos.x;
     pos.x = x + 56;
-    ClActor_SetSurfacePos(player->frame, &pos, CLACT_SURFACE_SUB);
-    BmpWin_ClearScreen(player->nameWindow);
-    BmpWin_SetPosX(player->nameWindow, x / 8 - 8);
-    BmpWin_FlushMap(player->nameWindow);
-    BmpWin_ClearScreen(player->scoreWindow);
-    BmpWin_SetPosX(player->scoreWindow, x / 8 + 4);
-    BmpWin_FlushMap(player->scoreWindow);
-    GFL_BGSysQueueScrLoad(5);
+    CellActor_SetSurfacePosition(player->frame, &pos, CELL_ACTOR_SURFACE_SUB);
+    BmpWindow_ClearScreen(player->nameWindow);
+    BmpWindow_SetPositionX(player->nameWindow, x / 8 - 8);
+    BmpWindow_FlushMap(player->nameWindow);
+    BmpWindow_ClearScreen(player->scoreWindow);
+    BmpWindow_SetPositionX(player->scoreWindow, x / 8 + 4);
+    BmpWindow_FlushMap(player->scoreWindow);
+    GFL_BGSystemQueueScriptLoad(5);
     if (player->state <= 1) {
         if (x < -384) {
             return TRUE;
@@ -3543,7 +3548,7 @@ static BOOL XtransceiverCommGamePlayer_Slide(XtransceiverCommGamePlayer *player,
 }
 
 static void XtransceiverCommGamePlayer_PlaceAtRank(XtransceiverCommGamePlayer *player) {
-    ClActorPos pos;
+    CellActorPosition pos;
     s16 x;
     Font *font;
     MsgData *msgData;
@@ -3553,48 +3558,48 @@ static void XtransceiverCommGamePlayer_PlaceAtRank(XtransceiverCommGamePlayer *p
 
     pos.x = 384;
     pos.y = sPlayerPositions[player->rank - 1][1];
-    ClActor_SetSurfacePos(player->icon, &pos, CLACT_SURFACE_SUB);
+    CellActor_SetSurfacePosition(player->icon, &pos, CELL_ACTOR_SURFACE_SUB);
     x = pos.x;
     pos.x = x + 56;
-    ClActor_SetSurfacePos(player->frame, &pos, CLACT_SURFACE_SUB);
-    BmpWin_SetPosX(player->nameWindow, x / 8 - 8);
-    BmpWin_SetPosY(player->nameWindow, pos.y / 8 - 2);
-    BmpWin_SetPosX(player->scoreWindow, x / 8 + 4);
-    BmpWin_SetPosY(player->scoreWindow, pos.y / 8 - 2);
+    CellActor_SetSurfacePosition(player->frame, &pos, CELL_ACTOR_SURFACE_SUB);
+    BmpWindow_SetPositionX(player->nameWindow, x / 8 - 8);
+    BmpWindow_SetPositionY(player->nameWindow, pos.y / 8 - 2);
+    BmpWindow_SetPositionX(player->scoreWindow, x / 8 + 4);
+    BmpWindow_SetPositionY(player->scoreWindow, pos.y / 8 - 2);
     msgData = player->msgData;
     font = player->font;
     queue = player->queue;
     y = player->rank * 2 + 8;
-    GFL_BitmapFill(BmpWin_GetBitmap(player->nameWindow), 0);
-    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(player->nameWindow), 0, y, player->name, font, 0x440);
-    BmpWin_FlushChar(player->nameWindow);
-    BmpWin_FlushMap(player->nameWindow);
+    GFL_BitmapFill(BmpWindow_GetBitmap(player->nameWindow), 0);
+    PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(player->nameWindow), 0, y, player->name, font, 0x440);
+    BmpWindow_FlushChar(player->nameWindow);
+    BmpWindow_FlushMap(player->nameWindow);
     player->namePending = TRUE;
     wordSet = GFL_WordSetSystemCreateDefault(player->heapId);
-    GFL_MsgDataLoadStrbuf(msgData, 66, player->scoreFormat);
+    GFL_MessageDataLoadStringBuffer(msgData, 66, player->scoreFormat);
     WordSetNumber(wordSet, 0, player->score, 3, 2, TRUE);
-    GFL_WordSetFormatStrbuf(wordSet, player->scoreString, player->scoreFormat);
-    GFL_BitmapFill(BmpWin_GetBitmap(player->scoreWindow), 0);
-    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(player->scoreWindow), 0, y, player->scoreString, font, 0x440);
+    GFL_WordSetFormatStringBuffer(wordSet, player->scoreString, player->scoreFormat);
+    GFL_BitmapFill(BmpWindow_GetBitmap(player->scoreWindow), 0);
+    PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(player->scoreWindow), 0, y, player->scoreString, font, 0x440);
     GFL_WordSetSystemFree(wordSet);
-    BmpWin_FlushChar(player->scoreWindow);
-    BmpWin_FlushMap(player->scoreWindow);
+    BmpWindow_FlushChar(player->scoreWindow);
+    BmpWindow_FlushMap(player->scoreWindow);
     player->scorePending = TRUE;
-    GFL_BGSysQueueScrLoad(5);
+    GFL_BGSystemQueueScriptLoad(5);
 }
 
 static void XtransceiverCommGamePlayer_Task(TCB *tcb, void *data) {
     XtransceiverCommGamePlayer *player = data;
 
     if (player->namePending == TRUE &&
-        !PrintQueue_IsBitmapPending(player->queue, BmpWin_GetBitmap(player->nameWindow))) {
+        !PrintQueue_IsBitmapPending(player->queue, BmpWindow_GetBitmap(player->nameWindow))) {
         player->namePending = FALSE;
-        BmpWin_Transfer(player->nameWindow);
+        BmpWindow_Transfer(player->nameWindow);
     }
     if (player->scorePending == TRUE &&
-        !PrintQueue_IsBitmapPending(player->queue, BmpWin_GetBitmap(player->scoreWindow))) {
+        !PrintQueue_IsBitmapPending(player->queue, BmpWindow_GetBitmap(player->scoreWindow))) {
         player->scorePending = FALSE;
-        BmpWin_TransferNow(player->scoreWindow);
+        BmpWindow_TransferNow(player->scoreWindow);
     }
     if (player->sliding == TRUE) {
         if (player->slideWait != 0) {
@@ -3666,8 +3671,8 @@ static void XtransceiverCommGamePlayer_InitResult(CommTvtWork *sys, Xtransceiver
     StrBuf *name;
     u8 width;
     BmpWin *window;
-    ClActorSetup setup;
-    ClActorSetup digitSetup;
+    CellActorSetup setup;
+    CellActorSetup digitSetup;
 
     if (!player->absent) {
         x = sResultPositions[player->pos][0];
@@ -3679,48 +3684,49 @@ static void XtransceiverCommGamePlayer_InitResult(CommTvtWork *sys, Xtransceiver
         setup.sequence = 12;
         setup.priority = 3;
         setup.bgPriority = 1;
-        player->icon = ClActor_Create(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5], &setup,
-                                      CLACT_SURFACE_MAIN, game->heapId);
-        ClActor_SetVisible(player->icon, TRUE);
-        ClActor_SetPalette(player->icon, player->netId, 1);
+        player->icon = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                        game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, game->heapId);
+        CellActor_SetVisible(player->icon, TRUE);
+        CellActor_SetPalette(player->icon, player->netId, 1);
         setup.x = x + 12;
         setup.y = y + 8;
         setup.sequence = 10;
         setup.priority = 1;
         setup.bgPriority = 1;
-        player->frame = ClActor_Create(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5], &setup,
-                                       CLACT_SURFACE_MAIN, game->heapId);
-        ClActor_SetVisible(player->frame, TRUE);
+        player->frame = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                         game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, game->heapId);
+        CellActor_SetVisible(player->frame, TRUE);
         for (i = 0; i < 3; i++) {
             digitSetup.x = x + i * 9 - 16;
             digitSetup.y = y + 8;
             digitSetup.sequence = 11;
             digitSetup.priority = 0;
             digitSetup.bgPriority = 1;
-            player->digits[i] = ClActor_Create(game->clactUnit, game->clactRes[1], game->clactRes[3], game->clactRes[5],
-                                               &digitSetup, CLACT_SURFACE_MAIN, game->heapId);
-            ClActor_SetAutoAnim(player->digits[i], TRUE);
-            ClActor_SetAnimFrame(player->digits[i], i * 3);
+            player->digits[i] =
+                CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                                 game->cellActorResource[5], &digitSetup, CELL_ACTOR_SURFACE_MAIN, game->heapId);
+            CellActor_SetAutoAnim(player->digits[i], TRUE);
+            CellActor_SetAnimFrame(player->digits[i], i * 3);
         }
     }
     if (!player->absent) {
         font = CommXtransceiver_GetFont(sys);
         CommXtransceiver_GetMessageData(sys);
         queue = CommXtransceiver_GetPrintQueue(sys);
-        name = copyTrainerNameToNewStrbuf(
+        name = copyTrainerNameToNewStringBuffer(
             (const u16 *)XtransceiverCommComm_GetMemberInfo(sys, CommXtransceiver_GetComm(sys), player->netId)
                 ->playerInfo,
             game->heapId);
         width = GFL_FontGetBlockWidth(name, font, 0);
         XtransceiverCommGame_ClearWindow(player->nameWindow);
-        BmpWin_Free(player->nameWindow);
-        GFL_BGSysSetBGEnabled(5, FALSE);
-        player->nameWindow = BmpWin_CreateDynamic(3, player->pos * 8, 20, 14, 4, 15, TRUE);
-        GFL_BitmapFill(BmpWin_GetBitmap(player->nameWindow), 0);
-        PrintQueue_PrintColor(queue, BmpWin_GetBitmap(player->nameWindow), 32 - width / 2, 0, name, font, 0x440);
-        GFL_StrBufFree(name);
-        BmpWin_FlushChar(player->nameWindow);
-        BmpWin_FlushMap(player->nameWindow);
+        BmpWindow_Free(player->nameWindow);
+        GFL_BGSystemSetBGEnabled(5, FALSE);
+        player->nameWindow = BmpWindow_CreateDynamic(3, player->pos * 8, 20, 14, 4, 15, TRUE);
+        GFL_BitmapFill(BmpWindow_GetBitmap(player->nameWindow), 0);
+        PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(player->nameWindow), 32 - width / 2, 0, name, font, 0x440);
+        GFL_StringBufFree(name);
+        BmpWindow_FlushChar(player->nameWindow);
+        BmpWindow_FlushMap(player->nameWindow);
         player->namePending = TRUE;
     }
 }
@@ -3732,22 +3738,22 @@ static void XtransceiverCommGamePlayer_ResultTask(TCB *tcb, void *data) {
         return;
     }
     if (player->namePending == TRUE &&
-        !PrintQueue_IsBitmapPending(player->queue, BmpWin_GetBitmap(player->nameWindow))) {
+        !PrintQueue_IsBitmapPending(player->queue, BmpWindow_GetBitmap(player->nameWindow))) {
         player->namePending = FALSE;
-        BmpWin_Transfer(player->nameWindow);
+        BmpWindow_Transfer(player->nameWindow);
     }
     if (player->scorePending == TRUE &&
-        !PrintQueue_IsBitmapPending(player->queue, BmpWin_GetBitmap(player->scoreWindow))) {
+        !PrintQueue_IsBitmapPending(player->queue, BmpWindow_GetBitmap(player->scoreWindow))) {
         player->scorePending = FALSE;
-        BmpWin_TransferNow(player->scoreWindow);
+        BmpWindow_TransferNow(player->scoreWindow);
     }
     switch (player->state) {
     case 0:
         break;
     case 1:
-        ClActor_SetSequence(player->digits[0], player->score / 100);
-        ClActor_SetSequence(player->digits[1], player->score % 100 / 10);
-        ClActor_SetSequence(player->digits[2], player->score % 10);
+        CellActor_SetSequence(player->digits[0], player->score / 100);
+        CellActor_SetSequence(player->digits[1], player->score % 100 / 10);
+        CellActor_SetSequence(player->digits[2], player->score % 10);
         player->state = 2;
         break;
     case 2:

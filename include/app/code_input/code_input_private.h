@@ -118,8 +118,8 @@ typedef struct {
     CodeInputObj cur[CODE_INPUT_CURSOR_COUNT];
     CodeInputObj btn[CODE_INPUT_BUTTON_COUNT];
     // Where the code starts for each focus, none and the three groups
-    s16 focusX[CODEIN_BLOCK_COUNT + 1];
-    CodeInputRange range[CODEIN_BLOCK_COUNT];
+    s16 focusX[CODE_INPUT_BLOCK_COUNT + 1];
+    CodeInputRange range[CODE_INPUT_BLOCK_COUNT];
     u32 unk228; // never accessed
     int state;
     int unk230; // reset with the state, never read
@@ -136,8 +136,8 @@ typedef struct {
     int smallEnd;
     ArcTool *arc;
     CellActorUnit *unit;
-    u32 plttRes[CODE_INPUT_RESOURCE_COUNT];
-    u32 charRes[CODE_INPUT_RESOURCE_COUNT];
+    u32 plttResource[CODE_INPUT_RESOURCE_COUNT];
+    u32 charResource[CODE_INPUT_RESOURCE_COUNT];
     u32 unk278[CODE_INPUT_RESOURCE_COUNT]; // never accessed
     u32 cellAnimResource[CODE_INPUT_RESOURCE_COUNT];
     PaletteFade *fade;
@@ -164,7 +164,7 @@ BOOL CodeInput_Main(CodeInputWork *wk);
 void CodeInput_InitButtons(CodeInputWork *wk);
 
 // codein_disp.c
-void CodeInputDisplay_InitActors(CodeInputWork *wk, const BGSysVRAMConfig *vramConfig);
+void CodeInputDisplay_InitActors(CodeInputWork *wk, const BGSystemVRAMConfig *vramConfig);
 void CodeInputDisplay_LoadResources(CodeInputWork *wk);
 void CodeInputDisplay_Free(CodeInputWork *wk);
 void CodeInputDisplay_AddCodeActors(CodeInputWork *wk);

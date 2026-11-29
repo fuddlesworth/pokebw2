@@ -15,7 +15,7 @@
 static u32 pokerusBitmaskForPartyPKM(PokeParty *party);
 
 void pokerusHandler(PokeParty *party) {
-    u32 count = PokeParty_GetPkmCount(party);
+    u32 count = PokemonParty_GetPkmCount(party);
     u16 chance = GFL_RandomMTRange(0x10000);
     u32 infected = pokerusBitmaskForPartyPKM(party);
 
@@ -26,9 +26,9 @@ void pokerusHandler(PokeParty *party) {
 
         do {
             slot = GFL_RandomMTRange(count);
-            pkm = PokeParty_GetPkm(party, slot);
-        } while (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) == 0 ||
-                 PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) != FALSE);
+            pkm = PokemonParty_GetPkm(party, slot);
+        } while (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) == 0 ||
+                 PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) != FALSE);
         if (!(infected & (1 << slot))) {
             do {
                 pokerus = GFL_RandomMTRange(0x100);
@@ -39,7 +39,7 @@ void pokerusHandler(PokeParty *party) {
             pokerus |= pokerus << 4;
             pokerus &= 0xf3;
             pokerus++;
-            PokeParty_SetParam(pkm, PKM_PARAM_POKERUS, pokerus);
+            PokemonParty_SetParam(pkm, PKM_PARAM_POKERUS, pokerus);
         }
     }
 }
@@ -47,12 +47,12 @@ void pokerusHandler(PokeParty *party) {
 void pokerusDecay(PokeParty *party, s32 days) {
     PartyPkm *pkm;
     int i;
-    int count = PokeParty_GetPkmCount(party);
+    int count = PokemonParty_GetPkmCount(party);
 
     for (i = 0; i < count; i++) {
-        pkm = PokeParty_GetPkm(party, i);
-        if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) != 0) {
-            u8 pokerus = PokeParty_GetParam(pkm, PKM_PARAM_POKERUS, NULL);
+        pkm = PokemonParty_GetPkm(party, i);
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) != 0) {
+            u8 pokerus = PokemonParty_GetParam(pkm, PKM_PARAM_POKERUS, NULL);
 
             if (pokerus & POKERUS_DAYS_MASK) {
                 if ((pokerus & POKERUS_DAYS_MASK) < days || days > 4) {
@@ -63,34 +63,34 @@ void pokerusDecay(PokeParty *party, s32 days) {
                 if (pokerus == 0) {
                     pokerus = 0x10;
                 }
-                PokeParty_SetParam(pkm, PKM_PARAM_POKERUS, pokerus);
+                PokemonParty_SetParam(pkm, PKM_PARAM_POKERUS, pokerus);
             }
         }
     }
 }
 
 void pokerusSpread(PokeParty *party) {
-    int count = PokeParty_GetPkmCount(party);
+    int count = PokemonParty_GetPkmCount(party);
     int i;
 
     if (GFL_RandomMTRange(3) == 0) {
         for (i = 0; i < count; i++) {
-            PartyPkm *pkm = PokeParty_GetPkm(party, i);
+            PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-            if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) != 0) {
-                u8 pokerus = PokeParty_GetParam(pkm, PKM_PARAM_POKERUS, NULL);
+            if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) != 0) {
+                u8 pokerus = PokemonParty_GetParam(pkm, PKM_PARAM_POKERUS, NULL);
 
                 if (pokerus & POKERUS_DAYS_MASK) {
                     if (i != 0) {
-                        pkm = PokeParty_GetPkm(party, i - 1);
-                        if (!(PokeParty_GetParam(pkm, PKM_PARAM_POKERUS, NULL) & POKERUS_STRAIN_MASK)) {
-                            PokeParty_SetParam(pkm, PKM_PARAM_POKERUS, pokerus);
+                        pkm = PokemonParty_GetPkm(party, i - 1);
+                        if (!(PokemonParty_GetParam(pkm, PKM_PARAM_POKERUS, NULL) & POKERUS_STRAIN_MASK)) {
+                            PokemonParty_SetParam(pkm, PKM_PARAM_POKERUS, pokerus);
                         }
                     }
                     if (i < count - 1) {
-                        pkm = PokeParty_GetPkm(party, i + 1);
-                        if (!(PokeParty_GetParam(pkm, PKM_PARAM_POKERUS, NULL) & POKERUS_STRAIN_MASK)) {
-                            PokeParty_SetParam(pkm, PKM_PARAM_POKERUS, pokerus);
+                        pkm = PokemonParty_GetPkm(party, i + 1);
+                        if (!(PokemonParty_GetParam(pkm, PKM_PARAM_POKERUS, NULL) & POKERUS_STRAIN_MASK)) {
+                            PokemonParty_SetParam(pkm, PKM_PARAM_POKERUS, pokerus);
                             i++;
                         }
                     }
@@ -104,12 +104,12 @@ void pokerusSpread(PokeParty *party) {
 static u32 pokerusBitmaskForPartyPKM(PokeParty *party) {
     int i;
     u32 mask = 0;
-    int count = PokeParty_GetPkmCount(party);
+    int count = PokemonParty_GetPkmCount(party);
 
     for (i = 0; i < count; i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-        if (PokeParty_GetParam(pkm, PKM_PARAM_POKERUS, NULL) != 0) {
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_POKERUS, NULL) != 0) {
             mask |= (u8)(1 << i);
         }
     }
@@ -117,7 +117,7 @@ static u32 pokerusBitmaskForPartyPKM(PokeParty *party) {
 }
 
 BOOL pokerusDuration(PartyPkm *pkm) {
-    return doesPokerusHaveDuration(PokeParty_GetBoxPkm(pkm));
+    return doesPokerusHaveDuration(PokemonParty_GetBoxPkm(pkm));
 }
 
 BOOL doesPokerusHaveDuration(BoxPkm *pkm) {
@@ -129,12 +129,12 @@ BOOL doesPokerusHaveDuration(BoxPkm *pkm) {
     return result;
 }
 
-BOOL pokeHasPkrs(PartyPkm *pkm) {
-    return doesPokeHavePokerus(PokeParty_GetBoxPkm(pkm));
+BOOL pokemonHasPkrs(PartyPkm *pkm) {
+    return doesPokemonHavePokerus(PokemonParty_GetBoxPkm(pkm));
 }
 
 // Whether the Pokémon has had Pokérus and is over it
-BOOL doesPokeHavePokerus(BoxPkm *pkm) {
+BOOL doesPokemonHavePokerus(BoxPkm *pkm) {
     BOOL result = FALSE;
     u8 pokerus = PML_PkmGetParam(pkm, PKM_PARAM_POKERUS, NULL);
 

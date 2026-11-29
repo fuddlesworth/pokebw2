@@ -54,7 +54,7 @@ struct XtransceiverCommGameCameraSequence {
 
 // The cell actors: the camera's frame, the shutter's countdown and the four characters of the roulette
 typedef struct {
-    // As ClActSys_LoadPlttEx, ClActSys_LoadChars and ClActSys_LoadCellAnims load them
+    // As CellActorSystem_LoadPlttEx, CellActorSystem_LoadChars and CellActorSystem_LoadCellAnims load them
     u32 resources[3];
     CellActor *actors[8];
 } XtransceiverCommGameCameraActors;
@@ -263,7 +263,7 @@ CtvtGameCamTask *XtransceiverCommGameCamera_StartTask(CtvtGameCam *cam, HeapID h
     task->heapId = heapId;
     task->font = GFL_FontCreate(23, 0, 0, FALSE, heapId);
     task->printQueue = PrintQueue_Create(0x800, heapId);
-    task->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_VIDEO_CHAT, heapId);
+    task->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_VIDEO_CHAT, heapId);
     task->wordSet = GFL_WordSetSystemCreateDefault(heapId);
     task->graphic = XtransceiverCommGameCameraGraphic_Create(1, heapId);
     XtransceiverCommGameCamera_LoadBG(heapId);
@@ -318,7 +318,7 @@ void XtransceiverCommGameCamera_EndTask(CtvtGameCamTask *task) {
     XtransceiverCommGameCamera_FreeBG();
     XtransceiverCommGameCameraGraphic_Free(task->graphic);
     GFL_WordSetSystemFree(task->wordSet);
-    GFL_MsgDataFree(task->msgData);
+    GFL_MessageDataFree(task->msgData);
     PrintQueue_Clear(task->printQueue);
     PrintQueue_Free(task->printQueue);
     GFL_FontFree(task->font);
@@ -344,7 +344,7 @@ CtvtGameCam *XtransceiverCommGameCamera_Create(HeapID heapId, BOOL cameraEnabled
         u32 fileId = files[character];
 
         for (i = 0; i < 3; i++) {
-            cam->pictures[i] = GFL_ArcSysReadHeapNewLZ(ARCID_CTVT_GAME_CAM, i + fileId, FALSE, heapId);
+            cam->pictures[i] = GFL_ArcSystemReadHeapNewLZ(ARCID_CTVT_GAME_CAM, i + fileId, FALSE, heapId);
         }
     }
     for (i = 0; i < 3; i++) {
@@ -372,17 +372,17 @@ void XtransceiverCommGameCamera_Delete(CtvtGameCam *cam) {
 }
 
 static void XtransceiverCommGameCamera_LoadBG(HeapID heapId) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_CTVT_GAME_CAM, heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_CTVT_GAME_CAM, heapId);
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, 0, 0, 0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 3, 0, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 6, 0, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 3, 0, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 6, 0, 0, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
-    arc = GFL_ArcSysCreateFileHandle(23, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(23, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 5, 0, 0x1e0, 0x20, heapId);
     GFL_ArcToolFree(arc);
-    GFL_BGSysFillChar(1, 0, 1, 0);
-    LoadSysMsgBox(1, 1, 14, 0, heapId);
+    GFL_BGSystemFillChar(1, 0, 1, 0);
+    LoadSystemMessageBox(1, 1, 14, 0, heapId);
     G2S_SetBG3ControlDCBmp(GX_BG_SCRSIZE_DCBMP_256x256, GX_BG_AREAOVER_XLU, GX_BG_BMPSCRBASE_0x00000);
     MI_CpuFill8(G2S_GetBG3ScrPtr(), 0, 256 * 192 * 2);
     G2_SetBG3ControlDCBmp(GX_BG_SCRSIZE_DCBMP_256x256, GX_BG_AREAOVER_XLU, GX_BG_BMPSCRBASE_0x14000);
@@ -390,17 +390,17 @@ static void XtransceiverCommGameCamera_LoadBG(HeapID heapId) {
 }
 
 static void XtransceiverCommGameCamera_FreeBG(void) {
-    GFL_BGSysFreeFilledChar(1, 1, 0);
+    GFL_BGSystemFreeFilledChar(1, 1, 0);
 }
 
 static void XtransceiverCommGameCameraActors_Init(XtransceiverCommGameCameraActors *cellActor, CellActorUnit *unit,
                                                   HeapID heapId) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_CTVT_GAME_CAM, heapId);
-    ClActorSetup setup;
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_CTVT_GAME_CAM, heapId);
+    CellActorSetup setup;
 
-    cellActor->resources[0] = ClActSys_LoadPlttEx(arc, 1, 2, 0, heapId);
-    cellActor->resources[1] = ClActSys_LoadChars(arc, 4, FALSE, 2, heapId);
-    cellActor->resources[2] = ClActSys_LoadCellAnims(arc, 7, 8, heapId);
+    cellActor->resources[0] = CellActorSystem_LoadPlttEx(arc, 1, 2, 0, heapId);
+    cellActor->resources[1] = CellActorSystem_LoadChars(arc, 4, FALSE, 2, heapId);
+    cellActor->resources[2] = CellActorSystem_LoadCellAnims(arc, 7, 8, heapId);
     GFL_ArcToolFree(arc);
 
     MI_CpuFill8(&setup, 0, sizeof(setup));
@@ -408,26 +408,26 @@ static void XtransceiverCommGameCameraActors_Init(XtransceiverCommGameCameraActo
     setup.x = 128;
     setup.y = 96;
     setup.bgPriority = 0;
-    cellActor->actors[1] = ClActor_Create(unit, cellActor->resources[0], cellActor->resources[1],
-                                          cellActor->resources[2], &setup, 1, heapId);
-    ClActor_SetVisible(cellActor->actors[1], FALSE);
+    cellActor->actors[1] = CellActor_Create(unit, cellActor->resources[0], cellActor->resources[1],
+                                            cellActor->resources[2], &setup, 1, heapId);
+    CellActor_SetVisible(cellActor->actors[1], FALSE);
 
     setup.sequence = 1;
     setup.x = 128;
     setup.y = 52;
     setup.bgPriority = 1;
-    cellActor->actors[0] = ClActor_Create(unit, cellActor->resources[0], cellActor->resources[1],
-                                          cellActor->resources[2], &setup, 0, heapId);
-    ClActor_SetVisible(cellActor->actors[0], TRUE);
+    cellActor->actors[0] = CellActor_Create(unit, cellActor->resources[0], cellActor->resources[1],
+                                            cellActor->resources[2], &setup, 0, heapId);
+    CellActor_SetVisible(cellActor->actors[0], TRUE);
 
     setup.sequence = 2;
     setup.x = 128;
     setup.y = 96;
     setup.bgPriority = 0;
-    cellActor->actors[2] = ClActor_Create(unit, cellActor->resources[0], cellActor->resources[1],
-                                          cellActor->resources[2], &setup, 0, heapId);
-    ClActor_SetVisible(cellActor->actors[2], FALSE);
-    ClActor_SetAutoAnim(cellActor->actors[2], TRUE);
+    cellActor->actors[2] = CellActor_Create(unit, cellActor->resources[0], cellActor->resources[1],
+                                            cellActor->resources[2], &setup, 0, heapId);
+    CellActor_SetVisible(cellActor->actors[2], FALSE);
+    CellActor_SetAutoAnim(cellActor->actors[2], TRUE);
 
     setup.sequence = 3;
     setup.bgPriority = 0;
@@ -444,9 +444,9 @@ static void XtransceiverCommGameCameraActors_Init(XtransceiverCommGameCameraActo
         for (i = 3; i < 7; i++) {
             setup.x = positions[i - 3][0];
             setup.y = positions[i - 3][1];
-            cellActor->actors[i] = ClActor_Create(unit, cellActor->resources[0], cellActor->resources[1],
-                                                  cellActor->resources[2], &setup, 1, heapId);
-            ClActor_SetVisible(cellActor->actors[i], FALSE);
+            cellActor->actors[i] = CellActor_Create(unit, cellActor->resources[0], cellActor->resources[1],
+                                                    cellActor->resources[2], &setup, 1, heapId);
+            CellActor_SetVisible(cellActor->actors[i], FALSE);
         }
     }
 }
@@ -456,12 +456,12 @@ static void XtransceiverCommGameCameraActors_Free(XtransceiverCommGameCameraActo
 
     for (i = 0; i < 8; i++) {
         if (cellActor->actors[i] != NULL) {
-            ClActor_Delete(cellActor->actors[i]);
+            CellActor_Delete(cellActor->actors[i]);
         }
     }
-    ClActSys_FreePltt(cellActor->resources[0]);
-    ClActSys_FreeChars(cellActor->resources[1]);
-    ClActSys_FreeCellAnims(cellActor->resources[2]);
+    CellActorSystem_FreePltt(cellActor->resources[0]);
+    CellActorSystem_FreeChars(cellActor->resources[1]);
+    CellActorSystem_FreeCellAnims(cellActor->resources[2]);
 }
 
 static CellActor *XtransceiverCommGameCameraActors_GetActor(XtransceiverCommGameCameraActors *cellActor, u8 index) {
@@ -479,20 +479,20 @@ static void XtransceiverCommGameCameraMessageWindow_Init(XtransceiverCommGameCam
     win->wordSet = wordSet;
     win->msgData = msgData;
     win->printQueue = printQueue;
-    win->stringBuffer = GFL_StrBufCreate(109, heapId);
-    win->expanded = GFL_StrBufCreate(109, heapId);
-    win->window = BmpWin_CreateDynamic(1, 1, 19, 30, 4, 15, TRUE);
-    BmpWin_DrawFrame(win->window, 2, 1, 14);
+    win->stringBuffer = GFL_StringBufCreate(109, heapId);
+    win->expanded = GFL_StringBufCreate(109, heapId);
+    win->window = BmpWindow_CreateDynamic(1, 1, 19, 30, 4, 15, TRUE);
+    BmpWindow_DrawFrame(win->window, 2, 1, 14);
     win->printWindow = win->window;
     win->printing = FALSE;
-    GFL_BitmapFill(BmpWin_GetBitmap(win->printWindow), win->color);
-    BmpWin_TransferNow(win->window);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->printWindow), win->color);
+    BmpWindow_TransferNow(win->window);
 }
 
 static void XtransceiverCommGameCameraMessageWindow_Free(XtransceiverCommGameCameraMessageWindow *win) {
-    BmpWin_Free(win->window);
-    GFL_StrBufFree(win->expanded);
-    GFL_StrBufFree(win->stringBuffer);
+    BmpWindow_Free(win->window);
+    GFL_StringBufFree(win->expanded);
+    GFL_StringBufFree(win->stringBuffer);
     MI_CpuFill8(win, 0, sizeof(XtransceiverCommGameCameraMessageWindow));
 }
 
@@ -500,8 +500,8 @@ static BOOL XtransceiverCommGameCameraMessageWindow_Update(XtransceiverCommGameC
     PrintQueue *printQueue = win->printQueue;
 
     if (win->printing) {
-        if (!PrintQueue_IsBitmapPending(printQueue, BmpWin_GetBitmap(win->printWindow))) {
-            BmpWin_FlushChar(win->printWindow);
+        if (!PrintQueue_IsBitmapPending(printQueue, BmpWindow_GetBitmap(win->printWindow))) {
+            BmpWindow_FlushChar(win->printWindow);
             win->printing = FALSE;
         }
     }
@@ -513,14 +513,14 @@ static BOOL XtransceiverCommGameCameraMessageWindow_Update(XtransceiverCommGameC
 
 static void XtransceiverCommGameCameraMessage_Init(XtransceiverCommGameCameraMessage *msg, HeapID heapId) {
     MI_CpuFill8(msg, 0, sizeof(XtransceiverCommGameCameraMessage));
-    msg->tcbManager = GFL_TCBExMgrCreate(heapId, heapId, 2, 0);
+    msg->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 2, 0);
 }
 
 static void XtransceiverCommGameCameraMessage_Free(XtransceiverCommGameCameraMessage *msg) {
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
     }
-    GFL_TCBExMgrFree(msg->tcbManager);
+    GFL_TCBExManagerFree(msg->tcbManager);
     MI_CpuFill8(msg, 0, sizeof(XtransceiverCommGameCameraMessage));
 }
 
@@ -528,16 +528,16 @@ static void XtransceiverCommGameCameraMessage_Print(XtransceiverCommGameCameraMe
                                                     XtransceiverCommGameCameraMessageWindow *win,
                                                     XtransceiverCommGameCameraSequenceFunction next, u32 msgId,
                                                     HeapID heapId) {
-    GFL_MsgDataLoadStrbuf(win->msgData, msgId, win->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(win->msgData, msgId, win->stringBuffer);
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    BmpWin_FlushChar(win->window);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
+    BmpWindow_FlushChar(win->window);
     msg->stream = PrintStream_Create(win->window, 0, 0, win->stringBuffer, win->font, TextSpeed_GetCurrentWait(),
                                      msg->tcbManager, 2, heapId, win->color);
-    BmpWin_FlushMap(win->window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(win->window));
+    BmpWindow_FlushMap(win->window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(win->window));
     PrintStream_SetFastWait(msg->stream, 0);
     msg->next = next;
     msg->wait = 90;
@@ -548,18 +548,18 @@ static void XtransceiverCommGameCameraMessage_PrintNumber(XtransceiverCommGameCa
                                                           XtransceiverCommGameCameraMessageWindow *win,
                                                           XtransceiverCommGameCameraSequenceFunction next, u8 number,
                                                           u32 msgId, HeapID heapId) {
-    GFL_MsgDataLoadStrbuf(win->msgData, msgId, win->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(win->msgData, msgId, win->stringBuffer);
     WordSetNumber(win->wordSet, 0, number, 1, 1, TRUE);
-    GFL_WordSetFormatStrbuf(win->wordSet, win->expanded, win->stringBuffer);
+    GFL_WordSetFormatStringBuffer(win->wordSet, win->expanded, win->stringBuffer);
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    BmpWin_FlushChar(win->window);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
+    BmpWindow_FlushChar(win->window);
     msg->stream = PrintStream_Create(win->window, 0, 0, win->expanded, win->font, TextSpeed_GetCurrentWait(),
                                      msg->tcbManager, 2, heapId, win->color);
-    BmpWin_FlushMap(win->window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(win->window));
+    BmpWindow_FlushMap(win->window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(win->window));
     PrintStream_SetFastWait(msg->stream, 0);
     msg->next = next;
     msg->wait = 60;
@@ -634,7 +634,7 @@ static BOOL XtransceiverCommGameCameraCamera_IsShutterSoundPlaying(XtransceiverC
 }
 
 static void XtransceiverCommGameCameraRoulette_Init(XtransceiverCommGameCameraRoulette *roulette, HeapID heapId) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_CTVT_GAME_CAM, heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_CTVT_GAME_CAM, heapId);
 
     roulette->pictures[0] = GFL_ArcToolReadHeapNewLZ(arc, 9, FALSE, heapId);
     roulette->pictures[1] = GFL_ArcToolReadHeapNewLZ(arc, 12, FALSE, heapId);
@@ -662,10 +662,10 @@ static void XtransceiverCommGameCameraRoulette_Update(XtransceiverCommGameCamera
             roulette->wait--;
         }
         if (roulette->wait == 0) {
-            ClActor_SetPalette(XtransceiverCommGameCameraActors_GetActor(cellActor, roulette->cursor + 3), 0, TRUE);
+            CellActor_SetPalette(XtransceiverCommGameCameraActors_GetActor(cellActor, roulette->cursor + 3), 0, TRUE);
             roulette->cursor++;
             roulette->cursor %= 4;
-            ClActor_SetPalette(XtransceiverCommGameCameraActors_GetActor(cellActor, roulette->cursor + 3), 1, TRUE);
+            CellActor_SetPalette(XtransceiverCommGameCameraActors_GetActor(cellActor, roulette->cursor + 3), 1, TRUE);
             roulette->moving = FALSE;
         }
     }
@@ -684,7 +684,7 @@ static void XtransceiverCommGameCamera_LoadSubPicture(u16 x, u16 y, u16 width, u
 static void XtransceiverCommGameCameraRoulette_Move(XtransceiverCommGameCameraRoulette *roulette, u16 wait) {
     roulette->wait = wait;
     roulette->moving = TRUE;
-    GFL_SndSEPlay(1355);
+    GFL_SoundSEPlay(1355);
 }
 
 static BOOL XtransceiverCommGameCameraRoulette_IsMoving(XtransceiverCommGameCameraRoulette *roulette) {
@@ -964,7 +964,7 @@ static void XtransceiverCommGameCamera_SequenceWaitMessage(XtransceiverCommGameC
     case 0: {
         u32 result = PrintStream_GetState(msg->stream);
 
-        GFL_TCBExMgrUpdate(msg->tcbManager);
+        GFL_TCBExManagerUpdate(msg->tcbManager);
         switch (result) {
         case PRINT_STREAM_RUNNING:
         case PRINT_STREAM_PAUSED:
@@ -995,7 +995,7 @@ static void XtransceiverCommGameCamera_SequenceWaitMessage(XtransceiverCommGameC
 
 static void XtransceiverCommGameCamera_SequenceCameraIntro(XtransceiverCommGameCameraSequence *seq, int *state,
                                                            CtvtGameCamTask *task) {
-    ClActor_SetVisible(XtransceiverCommGameCameraActors_GetActor(&task->cellActor, 1), TRUE);
+    CellActor_SetVisible(XtransceiverCommGameCameraActors_GetActor(&task->cellActor, 1), TRUE);
     XtransceiverCommGameCameraMessage_Print(&task->msg, &task->msgWin, XtransceiverCommGameCamera_SequencePictureNumber,
                                             49, task->heapId);
     XtransceiverCommGameCameraSequence_Set(seq, XtransceiverCommGameCamera_SequenceWaitMessage);
@@ -1022,10 +1022,10 @@ static void XtransceiverCommGameCamera_SequenceTakePicture(XtransceiverCommGameC
                                                            CtvtGameCamTask *task) {
     switch (*state) {
     case 0:
-        ClActor_SetVisible(XtransceiverCommGameCameraActors_GetActor(&task->cellActor, 2), TRUE);
-        ClActor_RestartAnim(XtransceiverCommGameCameraActors_GetActor(&task->cellActor, 2));
+        CellActor_SetVisible(XtransceiverCommGameCameraActors_GetActor(&task->cellActor, 2), TRUE);
+        CellActor_RestartAnim(XtransceiverCommGameCameraActors_GetActor(&task->cellActor, 2));
         *state = 1;
-        GFL_SndSEPlay(1355);
+        GFL_SoundSEPlay(1355);
         break;
     case 1: {
         u16 timer;
@@ -1033,14 +1033,14 @@ static void XtransceiverCommGameCamera_SequenceTakePicture(XtransceiverCommGameC
         task->camera.timer++;
         timer = task->camera.timer;
         if (timer % 60 == 0 && timer <= 180) {
-            GFL_SndSEPlay(1355);
+            GFL_SoundSEPlay(1355);
         }
-        if (ClActor_IsAnimActive(XtransceiverCommGameCameraActors_GetActor(&task->cellActor, 2))) {
+        if (CellActor_IsAnimActive(XtransceiverCommGameCameraActors_GetActor(&task->cellActor, 2))) {
             break;
         }
         task->camera.timer = 0;
         XtransceiverCommGameCameraCamera_Stop(&task->camera);
-        ClActor_SetVisible(XtransceiverCommGameCameraActors_GetActor(&task->cellActor, 2), FALSE);
+        CellActor_SetVisible(XtransceiverCommGameCameraActors_GetActor(&task->cellActor, 2), FALSE);
         GFL_WipeSet(WIPE_MODE_SUB, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0x7fff, 6, 2, task->heapId);
         XtransceiverCommGameCameraCamera_PlayShutterSound(&task->camera);
         *state = 2;
@@ -1108,14 +1108,14 @@ static void XtransceiverCommGameCamera_SequenceRouletteIntro(XtransceiverCommGam
     u8 i;
 
     for (i = 3; i < 7; i++) {
-        ClActor_SetVisible(XtransceiverCommGameCameraActors_GetActor(&task->cellActor, i), TRUE);
+        CellActor_SetVisible(XtransceiverCommGameCameraActors_GetActor(&task->cellActor, i), TRUE);
     }
-    arc = GFL_ArcSysCreateFileHandle(ARCID_CTVT_GAME_CAM, task->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_CTVT_GAME_CAM, task->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, 4, 0, 0, task->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 2, 4, 0, 0, FALSE, task->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 5, 4, 0, 0, FALSE, task->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 2, 4, 0, 0, FALSE, task->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 5, 4, 0, 0, FALSE, task->heapId);
     GFL_ArcToolFree(arc);
-    GFL_BGSysSetBGEnabled(4, TRUE);
+    GFL_BGSystemSetBGEnabled(4, TRUE);
     XtransceiverCommGameCameraSequence_Set(seq, XtransceiverCommGameCamera_SequenceDrawCharacters);
 }
 
@@ -1195,7 +1195,7 @@ static void XtransceiverCommGameCamera_SequenceRoulette(XtransceiverCommGameCame
             task->roulette.blink = 0;
             task->roulette.moving = FALSE;
             *state = 3;
-            GFL_SndSEPlay(1358);
+            GFL_SoundSEPlay(1358);
         }
         break;
     case 3:
@@ -1203,8 +1203,8 @@ static void XtransceiverCommGameCamera_SequenceRoulette(XtransceiverCommGameCame
             u8 actorIndex = task->roulette.cursor + 3;
 
             task->roulette.blink ^= 1;
-            ClActor_SetPalette(XtransceiverCommGameCameraActors_GetActor(&task->cellActor, actorIndex),
-                               task->roulette.blink, TRUE);
+            CellActor_SetPalette(XtransceiverCommGameCameraActors_GetActor(&task->cellActor, actorIndex),
+                                 task->roulette.blink, TRUE);
         }
         task->roulette.timer++;
         if (task->roulette.timer > 80) {
@@ -1217,7 +1217,7 @@ static void XtransceiverCommGameCamera_SequenceRoulette(XtransceiverCommGameCame
 
         for (i = 0; i < 3; i++) {
             void *picture =
-                GFL_ArcSysReadHeapNewLZ(ARCID_CTVT_GAME_CAM, i + files[task->roulette.cursor], FALSE, task->heapId);
+                GFL_ArcSystemReadHeapNewLZ(ARCID_CTVT_GAME_CAM, i + files[task->roulette.cursor], FALSE, task->heapId);
 
             XtransceiverCommGameCamera_LoadMainPicture(i * 72 + 24, 20, 64, 64, picture);
             GFL_HeapFree(picture);
@@ -1249,5 +1249,5 @@ static void XtransceiverCommGameCamera_VBlank(TCB *tcb, void *work) {
         GXS_LoadBG3Scr(task->camera.frame, 0, 256 * 192 * 2);
         task->camera.frameReady = FALSE;
     }
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }

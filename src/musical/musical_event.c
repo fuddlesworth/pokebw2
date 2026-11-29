@@ -167,11 +167,11 @@ GameEvent *MusicalEvent_Create(GameSystem *gsys, GameData *gameData, u8 slot, BO
     work->comm = comm->comm;
     work->error = FALSE;
     work->program = NULL;
-    name = GFL_StrBufCreate(11, HEAPID_GAMEEVENT);
-    work->pkm = PokeParty_GetPkm(GameData_GetParty(work->gameData), slot);
-    PokeParty_GetParam(work->pkm, PKM_PARAM_NICKNAME, name);
+    name = GFL_StringBufCreate(11, HEAPID_GAMEEVENT);
+    work->pkm = PokemonParty_GetPkm(GameData_GetParty(work->gameData), slot);
+    PokemonParty_GetParam(work->pkm, PKM_PARAM_NICKNAME, name);
     GameBeacon_BroadcastMusical(name);
-    GFL_StrBufFree(name);
+    GFL_StringBufFree(name);
     work->dressUp = NULL;
     work->stage = NULL;
     work->shot = NULL;
@@ -184,7 +184,7 @@ GameEvent *MusicalEvent_Create(GameSystem *gsys, GameData *gameData, u8 slot, BO
     if (work->online == TRUE) {
         work->state = MUSICAL_STATE_WAIT_PLAYERS;
         work->subState = 0;
-        MusicalComm_SetUp(work->comm, GetGameDataPlayerInfo(work->gameData), PokeParty_GetBoxPkm(work->pkm),
+        MusicalComm_SetUp(work->comm, GetGameDataPlayerInfo(work->gameData), PokemonParty_GetBoxPkm(work->pkm),
                           work->gameComm, work->ov210, HEAPID_GAMEEVENT);
     } else {
         shots = MusicalSave_GetTotalPoints(work->musicalSave);
@@ -231,7 +231,7 @@ static GameEventReturnCode MusicalEvent_Callback(GameEvent *event, u32 *state, v
             for (i = 0; i < 4; i++) {
                 if (MusicalComm_GetSelfPosition(work->commWork->comm) !=
                     MusicalComm_GetPlayerPosition(work->commWork->comm, i)) {
-                    PlayerInfo *info = MusComm_GetPlayerInfo(work->commWork->comm, i);
+                    PlayerInfo *info = MusicalComm_GetPlayerInfo(work->commWork->comm, i);
 
                     if (info != NULL) {
                         Misc_AddMetTrainer(rivals, getIDAsUInt(info));
@@ -278,11 +278,11 @@ static GameEventReturnCode MusicalEvent_Callback(GameEvent *event, u32 *state, v
         break;
     case MUSICAL_STATE_DRESS_UP:
         MusicalEvent_CreateDressUpParam(work);
-        GSYS_QueueProc(work->gsys, OVERLAY_NONE, &MUSICAL_DRESSUP_PROC_FUNCTIONS, work->dressUp);
+        GSYS_QueueProc(work->gsys, OVERLAY_NONE, &MUSICAL_DRESS_UP_PROC_FUNCTIONS, work->dressUp);
         work->state = MUSICAL_STATE_WAIT_DRESS_UP;
         break;
     case MUSICAL_STATE_WAIT_DRESS_UP:
-        if (GSYS_GetProcMgrState(work->gsys) == FALSE) {
+        if (GSYS_GetProcManagerState(work->gsys) == FALSE) {
             MusicalEvent_SendPokemon(work);
             work->state = MUSICAL_STATE_RETURN_AFTER_DRESS_UP;
         }
@@ -318,7 +318,7 @@ static GameEventReturnCode MusicalEvent_Callback(GameEvent *event, u32 *state, v
         }
         break;
     case MUSICAL_STATE_WAIT_STAGE:
-        if (GSYS_GetProcMgrState(work->gsys) == FALSE) {
+        if (GSYS_GetProcManagerState(work->gsys) == FALSE) {
             MusicalEvent_AddLikedPropPoints(work);
             work->state = MUSICAL_STATE_SHOT;
             if (work->error == TRUE) {
@@ -332,7 +332,7 @@ static GameEventReturnCode MusicalEvent_Callback(GameEvent *event, u32 *state, v
         work->state = MUSICAL_STATE_WAIT_SHOT;
         break;
     case MUSICAL_STATE_WAIT_SHOT:
-        if (GSYS_GetProcMgrState(work->gsys) == FALSE) {
+        if (GSYS_GetProcManagerState(work->gsys) == FALSE) {
             work->state = MUSICAL_STATE_RETURN_AFTER_SHOT;
             if (work->error == TRUE) {
                 work->state = MUSICAL_STATE_ERROR_RETURN_TO_FIELD;
@@ -394,7 +394,7 @@ static GameEventReturnCode MusicalEvent_Callback(GameEvent *event, u32 *state, v
 }
 
 static void MusicalEvent_InitPokemon(MusicalEventWork *work) {
-    work->poke = MusicalSystem_InitPokeFromPkm(work->pkm, HEAPID_GAMEEVENT);
+    work->poke = MusicalSystem_InitPokemonFromPkm(work->pkm, HEAPID_GAMEEVENT);
     if (work->online) {
         MusicalComm_IsParent(work->commWork->comm);
         MusicalComm_BeginProgramTiming(work->commWork->comm);
@@ -530,8 +530,8 @@ static void MusicalEvent_TakeShot(MusicalEventWork *work) {
     shot->month = date.month;
     shot->day = date.day;
     str = MusicalEvent_GetProgramTitle(work, HEAPID_GAMEEVENT);
-    GFL_StrBufStoreString(str, shot->title, 0x25);
-    GFL_StrBufFree(str);
+    GFL_StringBufStoreString(str, shot->title, 0x25);
+    GFL_StringBufFree(str);
     shot->unk0_29 = 0;
     shot->unk1AE = 23;
     shot->unk1AF = 1;
@@ -557,18 +557,19 @@ static void MusicalEvent_TakeShot(MusicalEventWork *work) {
         if (pos == work->playerPos) {
             info = GetGameDataPlayerInfo(work->gameData);
         } else if (work->online == TRUE) {
-            info = MusComm_GetPlayerInfo(work->comm, MusicalEvent_GetEntryIndex(work, pos));
+            info = MusicalComm_GetPlayerInfo(work->comm, MusicalEvent_GetEntryIndex(work, pos));
         }
         if (info != NULL) {
             MI_CpuCopy8(info, shot->pokes[pos].name, sizeof(shot->pokes[pos].name));
         } else {
             msgId = MusicalProgram_GetNpcNameMessage(
                 work->program, MusicalEvent_GetNpcIndex(work, MusicalEvent_GetEntryIndex(work, pos)));
-            msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_NPC_NAMES, HEAPID_GAMEEVENT);
-            str = GFL_MsgDataLoadStrbufNew(msgData, msgId);
-            GFL_StrBufStoreString(str, shot->pokes[pos].name, 8);
-            GFL_StrBufFree(str);
-            GFL_MsgDataFree(msgData);
+            msgData =
+                GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_NPC_NAMES, HEAPID_GAMEEVENT);
+            str = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+            GFL_StringBufStoreString(str, shot->pokes[pos].name, 8);
+            GFL_StringBufFree(str);
+            GFL_MessageDataFree(msgData);
         }
         for (j = 0; j < 8; j++) {
             shot->pokes[pos].equips[j].itemId = MUSICAL_ITEM_NONE;
@@ -638,7 +639,7 @@ static void MusicalEvent_RecordShow(MusicalEventWork *work) {
     }
     MusicalItemData_Free(items);
     zoneId = GameData_GetPlayerState(work->gameData)->zoneId;
-    FriendshipManagerCalc(work->pkm, 6, zoneId, HEAPID_GAMEEVENT);
+    FriendshipManagerCalculation(work->pkm, 6, zoneId, HEAPID_GAMEEVENT);
     records = GameData_GetRecords(work->gameData);
     if (work->online == FALSE) {
         RecordAddOne(records, 0x72);
@@ -834,7 +835,7 @@ static void MusicalEvent_WarpToHall(GameEvent *event, MusicalEventWork *work) {
 }
 
 static void MusicalEvent_CallScript(GameEvent *event, MusicalEventWork *work, u16 scriptId) {
-    GameEvent *script = EventScriptCall_Create(work->gsys, scriptId, NULL, HEAPID_FIELDMAP);
+    GameEvent *script = EventScriptCall_Create(work->gsys, scriptId, NULL, HEAPID_FIELD_MAP);
 
     EventScriptCall_GetWork(script);
     GameEvent_ChainNext(event, script);
@@ -850,7 +851,7 @@ static u8 MusicalEvent_GetNpcIndex(MusicalEventWork *work, u8 pos) {
             if (i != 0) {
                 count++;
             }
-        } else if (MusComm_GetPlayerInfo(work->comm, i) == NULL) {
+        } else if (MusicalComm_GetPlayerInfo(work->comm, i) == NULL) {
             count++;
         }
     }
@@ -873,7 +874,7 @@ static u32 MusicalEvent_GetPlayerTrainerClass(PlayerInfo *info) {
     return 4;
 }
 
-u8 MusicalEvent_GetPlayerPos(MusicalEventWork *work) {
+u8 MusicalEvent_GetPlayerPosition(MusicalEventWork *work) {
     return work->playerPos;
 }
 
@@ -893,10 +894,10 @@ u8 MusicalEvent_GetTopPropKind(MusicalEventWork *work) {
 }
 
 StrBuf *MusicalEvent_GetProgramTitle(MusicalEventWork *work, HeapID heapId) {
-    MsgData *msgData = GFL_MsgDataCreateFromHandle(work->ov210->messageArc, heapId);
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(msgData, 0);
+    MsgData *msgData = GFL_MessageDataCreateFromHandle(work->ov210->messageArc, heapId);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(msgData, 0);
 
-    GFL_MsgDataFree(msgData);
+    GFL_MessageDataFree(msgData);
     return str;
 }
 
@@ -933,7 +934,7 @@ u16 MusicalEvent_GetMinPoints(MusicalEventWork *work) {
     return min;
 }
 
-u8 MusicalEvent_GetPosAtRank(MusicalEventWork *work, u8 rank) {
+u8 MusicalEvent_GetPositionAtRank(MusicalEventWork *work, u8 rank) {
     return work->ranking[rank];
 }
 
@@ -974,7 +975,7 @@ u8 MusicalEvent_GetOwnerTrainerClass(MusicalEventWork *work, u8 pos) {
         return 0;
     }
     if (work->online == TRUE) {
-        info = MusComm_GetPlayerInfo(work->comm, index);
+        info = MusicalComm_GetPlayerInfo(work->comm, index);
         if (info != NULL) {
             return MusicalEvent_GetPlayerTrainerClass(info);
         }
@@ -994,7 +995,7 @@ void MusicalEvent_WordSetOwnerName(MusicalEventWork *work, u8 pos, WordSet *word
         copyVarForText(wordSet, wordIndex, GetGameDataPlayerInfo(work->gameData));
         done = TRUE;
     } else if (work->online == TRUE) {
-        info = MusComm_GetPlayerInfo(work->comm, index);
+        info = MusicalComm_GetPlayerInfo(work->comm, index);
         if (info != NULL) {
             copyVarForText(wordSet, wordIndex, info);
             done = TRUE;
@@ -1002,15 +1003,15 @@ void MusicalEvent_WordSetOwnerName(MusicalEventWork *work, u8 pos, WordSet *word
     }
     if (!done) {
         msgId = MusicalProgram_GetNpcNameMessage(work->program, MusicalEvent_GetNpcIndex(work, index));
-        msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_NPC_NAMES, HEAPID_GAMEEVENT);
-        name = GFL_MsgDataLoadStrbufNew(msgData, msgId);
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, name, 0, 1, 2);
-        GFL_StrBufFree(name);
-        GFL_MsgDataFree(msgData);
+        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_NPC_NAMES, HEAPID_GAMEEVENT);
+        name = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, name, 0, 1, 2);
+        GFL_StringBufFree(name);
+        GFL_MessageDataFree(msgData);
     }
 }
 
-void MusicalEvent_WordSetPokeName(MusicalEventWork *work, u8 pos, WordSet *wordSet, u32 wordIndex) {
+void MusicalEvent_WordSetPokemonName(MusicalEventWork *work, u8 pos, WordSet *wordSet, u32 wordIndex) {
     BOOL done = FALSE;
     u8 index = MusicalEvent_GetEntryIndex(work, pos);
     BoxPkm *pkm;
@@ -1020,22 +1021,22 @@ void MusicalEvent_WordSetPokeName(MusicalEventWork *work, u8 pos, WordSet *wordS
 
     if (pos == work->playerPos) {
         GetGameDataPlayerInfo(work->gameData);
-        loadPokemonNicknameToStrbuf(wordSet, wordIndex, work->pkm);
+        loadPokemonNicknameToStringBuffer(wordSet, wordIndex, work->pkm);
         done = TRUE;
     } else if (work->online == TRUE) {
         pkm = MusicalComm_GetPlayerPkm(work->comm, index);
         if (pkm != NULL) {
-            loadBoxPokemonNameToStrbuf(wordSet, wordIndex, pkm);
+            loadBoxPokemonNameToStringBuffer(wordSet, wordIndex, pkm);
             done = TRUE;
         }
     }
     if (!done) {
         msgId = MusicalProgram_GetNpcNameMessage(work->program, MusicalEvent_GetNpcIndex(work, index));
-        msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_EVENT, HEAPID_GAMEEVENT);
-        name = GFL_MsgDataLoadStrbufNew(msgData, msgId);
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, name, 0, 1, 2);
-        GFL_StrBufFree(name);
-        GFL_MsgDataFree(msgData);
+        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_EVENT, HEAPID_GAMEEVENT);
+        name = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, name, 0, 1, 2);
+        GFL_StringBufFree(name);
+        GFL_MessageDataFree(msgData);
     }
 }
 

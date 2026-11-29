@@ -48,7 +48,7 @@ void GameBeacon_BroadcastPokestarWatching(u8 value);
 void GameBeacon_BroadcastTournamentChallenge(u16 value);
 void GameBeacon_BroadcastTournamentWindow(u16 value, u8 kind);
 void GameBeacon_BroadcastTournamentLoss(u16 value, u8 extra);
-// Sends a beacon of type 0x39, if GameBeaconSys_CanSendType allows it
+// Sends a beacon of type 0x39, if GameBeaconSystem_CanSendType allows it
 void GameBeacon_BroadcastJoinAvenueShopping(void);
 void GameBeacon_BroadcastAreaChallenge(u8 extra, u16 value);
 void GameBeacon_BroadcastAreaCleared(u8 extra, u16 value);

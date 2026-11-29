@@ -93,20 +93,20 @@ static BOOL FieldActorMovecode_UpdateByEventType(FieldActor *actor) {
 }
 
 static BOOL FieldActorMovecode_HasLeftOldGrid(FieldActor *actor) {
-    if (GetGPosX(actor) != FieldActor_GetInitGPositionX(actor)) {
+    if (GetGPositionX(actor) != FieldActor_GetInitGPositionX(actor)) {
         return TRUE;
     }
-    if (GetGPosZ(actor) != FieldActor_GetInitGPositionZ(actor)) {
+    if (GetGPositionZ(actor) != FieldActor_GetInitGPositionZ(actor)) {
         return TRUE;
     }
     return FALSE;
 }
 
 static BOOL FieldActorMovecode_IsAtOldGrid(FieldActor *actor) {
-    if (GetGPosX(actor) != FieldActor_GetInitGPositionX(actor)) {
+    if (GetGPositionX(actor) != FieldActor_GetInitGPositionX(actor)) {
         return FALSE;
     }
-    if (GetGPosZ(actor) == FieldActor_GetInitGPositionZ(actor)) {
+    if (GetGPositionZ(actor) == FieldActor_GetInitGPositionZ(actor)) {
         return TRUE;
     }
     return FALSE;
@@ -168,7 +168,7 @@ static BOOL FieldActorMove_TurnLookAround(FieldActor *actor) {
     switch (work->phase) {
     case SPIN_PHASE_START: {
         s32 firstDirs[4] = { 0, 0, 1, 1 };
-        u16 face = GetActorFaceDir(actor);
+        u16 face = GetActorFaceDirection(actor);
 
         work->dir = face;
         work->variant = firstDirs[face];
@@ -265,7 +265,7 @@ static BOOL FieldActorMove_TurnSpin(FieldActor *actor) {
 
     switch (work->phase) {
     case SPIN_PHASE_START:
-        face = GetActorFaceDir(actor);
+        face = GetActorFaceDirection(actor);
         i = 0;
         while (i < 4 && face != dirs[work->variant][i]) {
             i++;

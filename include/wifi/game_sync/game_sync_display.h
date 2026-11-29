@@ -22,7 +22,7 @@ void GameSyncDisplay_CreateSubActor(GSyncDisp *disp);
 // The actors of the top screen, one for each of their sequences
 void GameSyncDisplay_CreateActor(GSyncDisp *disp, int index);
 void GameSyncDisplay_SetActorSequence(GSyncDisp *disp, int index, int sequence);
-void GameSyncDisplay_SetActorCallback(GSyncDisp *disp, int index, const ClActorCallback *callback);
+void GameSyncDisplay_SetActorCallback(GSyncDisp *disp, int index, const CellActorCallback *callback);
 void GameSyncDisplay_DeleteActor(GSyncDisp *disp, int index);
 // The icon of the Pokémon sent to the Dream World, and its animations
 void GameSyncDisplay_PokemonIconSequence2(GSyncDisp *disp);

@@ -36,7 +36,7 @@ PokewoodSystem *PokestarSystem_Create(HeapID heapId) {
     PokewoodSystem *sys = GFL_HeapAllocate(heapId, sizeof(PokewoodSystem), TRUE, "pokewood_system.c", 51);
 
     sys->heapId = heapId;
-    sys->pokestarBlk = GFL_HeapAllocate(heapId, getSizeOfPokewoodBlock(), TRUE, "pokewood_system.c", 55);
+    sys->pokestarBlk = GFL_HeapAllocate(heapId, getSizeOfPokestarBlock(), TRUE, "pokewood_system.c", 55);
     return sys;
 }
 
@@ -45,24 +45,24 @@ void PokestarSystem_Free(PokewoodSystem *sys) {
     GFL_HeapFree(sys);
 }
 
-void PokestarSystem_SetCastFromPokemonList(PokewoodSystem *sys, const PokeListParam *param) {
+void PokestarSystem_SetCastFromPokemonList(PokewoodSystem *sys, const PokemonListParam *param) {
     MI_CpuCopy8(param->picked, sys->castSlots, sizeof(sys->castSlots));
     sys->listIndex = param->index;
     sys->listResult = param->result;
-    if (sys->listResult != POKELIST_RESULT_DONE || sys->listIndex == POKELIST_CURSOR_CANCEL ||
-        sys->listIndex == POKELIST_CURSOR_CLOSE) {
+    if (sys->listResult != PARTY_LIST_RESULT_DONE || sys->listIndex == PARTY_LIST_CURSOR_CANCEL ||
+        sys->listIndex == PARTY_LIST_CURSOR_CLOSE) {
         *sys->resultVar = 0;
     } else {
         *sys->resultVar = 1;
     }
 }
 
-void PokestarSystem_SetupPokemonList(PokewoodSystem *sys, GameData *gameData, PokeListParam *param) {
+void PokestarSystem_SetupPokemonList(PokewoodSystem *sys, GameData *gameData, PokemonListParam *param) {
     PokestarMovie *movie;
 
-    PokeListParam_Setup(param, gameData, POKELIST_MODE_BATTLE_TEAM_CANCEL, GameData_GetParty(gameData));
-    PokeRegulation_Load(POKESTAR_REGULATION, &sys->regulation);
-    movie = GFL_ArcSysReadHeapNew(ARCID_POKEWOOD_MOVIE, sys->movie, HEAPID_GAMEEVENT);
+    PokemonListParam_Setup(param, gameData, PARTY_LIST_MODE_BATTLE_TEAM_CANCEL, GameData_GetParty(gameData));
+    PokemonRegulation_Load(POKESTAR_REGULATION, &sys->regulation);
+    movie = GFL_ArcSystemReadHeapNew(ARCID_POKEWOOD_MOVIE, sys->movie, HEAPID_GAMEEVENT);
     sys->regulation.minCount = movie->castCount;
     sys->regulation.maxCount = movie->castCount;
     GFL_HeapFree(movie);
@@ -74,17 +74,17 @@ void PokestarSystem_SetupPokemonList(PokewoodSystem *sys, GameData *gameData, Po
     param->unk48 = 0;
 }
 
-void PokestarSystem_SetupPokemonStatus(PokewoodSystem *sys, GameData *gameData, PStatusParam *param) {
+void PokestarSystem_SetupPokemonStatus(PokewoodSystem *sys, GameData *gameData, PokemonStatusParam *param) {
     PokeDexSave *pokedex = GameData_GetPokedex(gameData);
 
-    MIi_CpuClear32(0, param, sizeof(PStatusParam));
+    MIi_CpuClear32(0, param, sizeof(PokemonStatusParam));
     param->party = GameData_GetParty(gameData);
     param->dataType = PSTATUS_DATA_PARTY;
-    param->partyCount = PokeParty_GetPkmCount(param->party);
+    param->partyCount = PokemonParty_GetPkmCount(param->party);
     param->mode = PSTATUS_MODE_NORMAL;
     param->page = PSTATUS_PAGE_INFO;
     param->gameData = gameData;
-    param->isNationalDex = PokeDex_IsNationalObtained(pokedex);
+    param->isNationalDex = PokemonDex_IsNationalObtained(pokedex);
 }
 
 void PokestarSystem_SetResultVar(PokewoodSystem *sys, u16 *var) {
@@ -119,7 +119,7 @@ u16 PokestarSystem_GetSaveSlot(PokewoodSystem *sys) {
     return sys->saveSlot;
 }
 
-PokewoodBlock *PokestarSystem_GetPokestarBlk(PokewoodSystem *sys) {
+PokestarBlock *PokestarSystem_GetPokestarBlk(PokewoodSystem *sys) {
     return sys->pokestarBlk;
 }
 
@@ -133,34 +133,34 @@ void PokestarSystem_CopyCast(PokewoodSystem *sys, GameData *gameData, PokeParty 
     HeapID heapId;
     u8 slot;
 
-    PokeParty_InitCore(party, 6);
+    PokemonParty_InitCore(party, 6);
     playerParty = GameData_GetParty(gameData);
     heapId = HEAPID_TAIL(sys->heapId);
-    copy = GFL_HeapAllocate(heapId, PokeParty_GetPkmRawSize(), FALSE, "pokewood_system.c", 269);
-    PokeParty_ClearPkm(copy);
+    copy = GFL_HeapAllocate(heapId, PokemonParty_GetPkmRawSize(), FALSE, "pokewood_system.c", 269);
+    PokemonParty_ClearPkm(copy);
     count = sys->regulation.maxCount;
     for (i = 0; i < count; i++) {
         slot = sys->castSlots[i];
         if (slot == 0) {
             slot = 1;
         }
-        pkm = PokeParty_GetPkm(playerParty, slot - 1);
-        PokeParty_Recover(pkm);
+        pkm = PokemonParty_GetPkm(playerParty, slot - 1);
+        PokemonParty_Recover(pkm);
         copyPartyPkm(pkm, copy);
-        PokeParty_AddPkm(party, copy);
+        PokemonParty_AddPkm(party, copy);
     }
     GFL_HeapFree(copy);
 }
 
 void PokestarSystem_SetResultFlag(PokewoodSystem *sys, GameData *gameData, u32 movie, u32 result) {
-    PokewoodSave *save = PokewoodSave_Get(gameData);
+    PokewoodSave *save = PokestarSave_Get(gameData);
 
     if (result == STUDIO_ENDING_HIT) {
-        PokewoodSave_SetFlag(save, POKEWOOD_FLAG_LIST_HIT_ENDING, movie);
+        PokestarSave_SetFlag(save, POKESTAR_FLAG_LIST_HIT_ENDING, movie);
     } else if (result == STUDIO_ENDING_STRANGE) {
-        PokewoodSave_SetFlag(save, POKEWOOD_FLAG_LIST_STRANGE_ENDING, movie);
+        PokestarSave_SetFlag(save, POKESTAR_FLAG_LIST_STRANGE_ENDING, movie);
     } else if (result == STUDIO_ENDING_FLOP) {
-        PokewoodSave_SetFlag(save, POKEWOOD_FLAG_LIST_FLOP_ENDING, movie);
+        PokestarSave_SetFlag(save, POKESTAR_FLAG_LIST_FLOP_ENDING, movie);
     }
 }
 
@@ -185,7 +185,7 @@ static BOOL Pokestar_IsSeriesComplete(PokewoodSave *save, u32 series) {
     u32 i;
 
     for (i = 0; sSeries[series].movies[i] != POKESTAR_SERIES_END; i++) {
-        if (PokewoodSave_CheckFlag(save, POKEWOOD_FLAG_LIST_FILMED, sSeries[series].movies[i]) == FALSE) {
+        if (PokestarSave_CheckFlag(save, POKESTAR_FLAG_LIST_FILMED, sSeries[series].movies[i]) == FALSE) {
             break;
         }
     }
@@ -197,7 +197,7 @@ static BOOL Pokestar_IsSeriesComplete(PokewoodSave *save, u32 series) {
 
 void Pokestar_CheckMedals(GameData *gameData) {
     MedalBox *box = SaveControl_GetMedalBox(GameData_GetSaveControl(gameData));
-    PokewoodSave *save = PokewoodSave_Get(gameData);
+    PokewoodSave *save = PokestarSave_Get(gameData);
     u32 i;
     u32 count;
 
@@ -206,28 +206,28 @@ void Pokestar_CheckMedals(GameData *gameData) {
             MedalBox_GiveMedal(box, sSeries[i].medal);
         }
     }
-    if (PokewoodSave_CountFlags(save, POKEWOOD_FLAG_LIST_FILMED) == POKEWOOD_MOVIE_COUNT) {
+    if (PokestarSave_CountFlags(save, POKESTAR_FLAG_LIST_FILMED) == POKESTAR_MOVIE_COUNT) {
         MedalBox_GiveMedal(box, 0xd8);
         MedalBox_DiscoverMedal(box, 0xdc);
     }
-    if (PokewoodSave_CountFlags(save, POKEWOOD_FLAG_LIST_HIT_ENDING) == POKEWOOD_MOVIE_COUNT) {
+    if (PokestarSave_CountFlags(save, POKESTAR_FLAG_LIST_HIT_ENDING) == POKESTAR_MOVIE_COUNT) {
         MedalBox_GiveMedal(box, 0xd9);
     }
-    if (PokewoodSave_GetLevelOfPoints(PokewoodSave_GetLevelPoints(save)) >= 2) {
+    if (PokestarSave_GetLevelOfPoints(PokestarSave_GetLevelPoints(save)) >= 2) {
         MedalBox_DiscoverMedal(box, 0xd9);
     }
-    count = PokewoodSave_CountFlags(save, POKEWOOD_FLAG_LIST_STRANGE_ENDING);
+    count = PokestarSave_CountFlags(save, POKESTAR_FLAG_LIST_STRANGE_ENDING);
     if (count != 0) {
         MedalBox_GiveMedal(box, 0xdb);
     }
-    if (count == POKEWOOD_MOVIE_COUNT) {
+    if (count == POKESTAR_MOVIE_COUNT) {
         MedalBox_GiveMedal(box, 0xdc);
     }
 }
 
 void PokestarSystem_SetRecord(PokewoodSystem *sys, const BtlSetup *setup, u32 movie) {
     PokeParty *party = setup->party[0];
-    PokewoodRecord record;
+    PokestarRecord record;
     PartyPkm *pkm;
     u32 species;
     u32 form;
@@ -235,12 +235,12 @@ void PokestarSystem_SetRecord(PokewoodSystem *sys, const BtlSetup *setup, u32 mo
 
     MI_CpuFill8(&record, 0, sizeof(record));
     record.score = setup->studioScore;
-    for (; i < PokeParty_GetPkmCount(party); i++) {
-        pkm = PokeParty_GetPkm(party, i);
-        species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-        form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-        record.cast[i] = PokeIcon_PackSpecies(species, form, PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL));
-        if (PML_GetPokestarFameLevel(PokeParty_GetParam(pkm, PKM_PARAM_POKESTAR_FAME, NULL)) >= 2) {
+    for (; i < PokemonParty_GetPkmCount(party); i++) {
+        pkm = PokemonParty_GetPkm(party, i);
+        species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+        form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+        record.cast[i] = PokemonIcon_PackSpecies(species, form, PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL));
+        if (PML_GetPokestarFameLevel(PokemonParty_GetParam(pkm, PKM_PARAM_POKESTAR_FAME, NULL)) >= 2) {
             record.famousCast |= (u8)(1 << i);
         }
     }
@@ -249,10 +249,10 @@ void PokestarSystem_SetRecord(PokewoodSystem *sys, const BtlSetup *setup, u32 mo
 }
 
 void PokestarSystem_KeepBestRecord(GameData *gameData, PokewoodSystem *sys) {
-    PokewoodSave *save = PokewoodSave_Get(gameData);
+    PokewoodSave *save = PokestarSave_Get(gameData);
 
-    if (sys->record.score >= PokewoodSave_GetRecord(save, sys->movie)->score) {
-        PokewoodSave_UpdateRecord(save, sys->movie, &sys->record);
+    if (sys->record.score >= PokestarSave_GetRecord(save, sys->movie)->score) {
+        PokestarSave_UpdateRecord(save, sys->movie, &sys->record);
     }
 }
 
@@ -268,10 +268,10 @@ void PokestarSystem_RecordScore(GameData *gameData, PokewoodSystem *sys) {
 }
 
 void PokestarSystem_AddGradePoints(GameData *gameData, PokewoodSystem *sys, u32 result, u32 slot) {
-    PokewoodSave *save = PokewoodSave_Get(gameData);
+    PokewoodSave *save = PokestarSave_Get(gameData);
 
-    if (PokewoodSave_IsSlotWatched(save, slot) == 0) {
-        PokewoodSave_AddLevelPoints(save, sAmounts[result]);
+    if (PokestarSave_IsSlotWatched(save, slot) == 0) {
+        PokestarSave_AddLevelPoints(save, sAmounts[result]);
     }
 }
 
@@ -285,8 +285,8 @@ void PokestarSystem_UpdateCastFame(GameData *gameData, PokewoodSystem *sys) {
     if (sys->usePlayerCast != 0) {
         count = sys->regulation.maxCount;
         for (i = 0; i < count; i++) {
-            pkm = PokeParty_GetPkm(party, sys->castSlots[i] - 1);
-            fame = PokeParty_GetParam(pkm, PKM_PARAM_POKESTAR_FAME, NULL);
+            pkm = PokemonParty_GetPkm(party, sys->castSlots[i] - 1);
+            fame = PokemonParty_GetParam(pkm, PKM_PARAM_POKESTAR_FAME, NULL);
             fame += sFameChanges[sys->studioEnding];
             if (fame < 0) {
                 fame = 0;
@@ -294,21 +294,21 @@ void PokestarSystem_UpdateCastFame(GameData *gameData, PokewoodSystem *sys) {
             if (fame > 255) {
                 fame = 255;
             }
-            PokeParty_SetParam(pkm, PKM_PARAM_POKESTAR_FAME, fame);
+            PokemonParty_SetParam(pkm, PKM_PARAM_POKESTAR_FAME, fame);
         }
     }
 }
 
 void PokestarSystem_PushLastSeries(GameData *gameData, PokewoodSystem *sys, u32 slot) {
     // The series of each movie. The table has room for 4 more movies, left 0
-    static const u8 sMovieSeries[POKEWOOD_MOVIE_COUNT + 4] = {
+    static const u8 sMovieSeries[POKESTAR_MOVIE_COUNT + 4] = {
         0, 11, 11, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4,  4,  4,  5,  5,
         5, 6,  6,  6, 7, 7, 7, 7, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 12,
     };
-    PokewoodSave *save = PokewoodSave_Get(gameData);
+    PokewoodSave *save = PokestarSave_Get(gameData);
 
-    if (sys->movie < POKEWOOD_MOVIE_COUNT) {
-        PokewoodSave_PushLastSeries(save, slot, sMovieSeries[sys->movie] + 1, sys->slotSeries);
+    if (sys->movie < POKESTAR_MOVIE_COUNT) {
+        PokestarSave_PushLastSeries(save, slot, sMovieSeries[sys->movie] + 1, sys->slotSeries);
     }
 }
 

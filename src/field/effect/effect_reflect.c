@@ -174,7 +174,7 @@ static void ReflectTask_Draw(FieldEffectTask *task, void *data) {
 static void ReflectTask_UpdateBillboard(u16 billboardActorIdx, void *data) {
     ReflectTask *work = data;
     BillboardActorSystem *sys = work->params.billboardActorSystem;
-    BillboardActorScene *scene = BillboardActorSys_GetScene(sys);
+    BillboardActorScene *scene = BillboardActorSystem_GetScene(sys);
     u32 actorIdx = FieldActor_GetBillboardActorIdx(work->params.actor, 0);
     u32 zoneId;
     u16 visible;
@@ -194,15 +194,15 @@ static void ReflectTask_UpdateBillboard(u16 billboardActorIdx, void *data) {
         return;
     }
     zoneId = Field_GetPlayerStateZoneID(FieldEffects_GetField(work->params.effect->effects));
-    visible = BillboardActorSys_IsActorVisible(sys, actorIdx);
+    visible = BillboardActorSystem_IsActorVisible(sys, actorIdx);
     if (visible && IsActorReflectionHidden(work->params.actor)) {
         visible = 0;
     }
-    BillboardActorSys_SetActorVisible(sys, billboardActorIdx, visible);
-    BillboardActorSys_SetActorAnimating(sys, billboardActorIdx, 0);
+    BillboardActorSystem_SetActorVisible(sys, billboardActorIdx, visible);
+    BillboardActorSystem_SetActorAnimating(sys, billboardActorIdx, 0);
     actor = work->params.actor;
     config = GetActorMdlInfo(actor);
-    CopyActorWPos(actor, &pos);
+    CopyActorWPosition(actor, &pos);
     pos.z += REFLECT_BILLBOARD_OFFSET_Z[config->billboardSize];
     CopyActorWPositionOffset(actor, &offset);
     pos.x += offset.x;
@@ -234,10 +234,10 @@ static void ReflectTask_UpdateBillboard(u16 billboardActorIdx, void *data) {
         pos.x += (pos.x / FX32_ONE - target.x / FX32_ONE) * 0x12a;
     }
     ReflectTask_AdjustJoinAvenueDepth(camera, zoneId, &target, &pos);
-    BillboardActorScene_SetActorPos(scene, billboardActorIdx, &pos);
+    BillboardActorScene_SetActorPosition(scene, billboardActorIdx, &pos);
     flip = TRUE;
-    self = BillboardActorSys_GetSceneActor(sys, actorIdx);
-    other = BillboardActorSys_GetSceneActor(sys, billboardActorIdx);
+    self = BillboardActorSystem_GetSceneActor(sys, actorIdx);
+    other = BillboardActorSystem_GetSceneActor(sys, billboardActorIdx);
     rot[3] = work->swing;
     rot[2] = work->scaleY;
     rot[2] += (s16)ReflectTask_GetScaleYOffset(zoneId);

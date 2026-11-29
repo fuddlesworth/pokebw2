@@ -109,21 +109,21 @@ static void WFCUserInfoWarning_LoadWindow(void) {
 
     MIi_CpuClear32(0, G2_GetBG1CharPtr(), 0x4000);
 
-    file = GFL_ArcSysReadHeapNewLZ(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRA_CHAR, FALSE, HEAPID_USER);
+    file = GFL_ArcSystemReadHeapNewLZ(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRAPHIC_CHAR, FALSE, HEAPID_USER);
     if (NNS_G2dGetUnpackedBGCharacterData(file, &chars)) {
         DC_FlushRange(chars->pRawData, chars->szByte);
         MI_CpuCopy16(chars->pRawData, G2_GetBG1CharPtr(), chars->szByte);
     }
     GFL_HeapFree(file);
 
-    file = GFL_ArcSysReadHeapNewLZ(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRA_SCRN, FALSE, HEAPID_USER);
+    file = GFL_ArcSystemReadHeapNewLZ(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRAPHIC_SCRN, FALSE, HEAPID_USER);
     if (NNS_G2dGetUnpackedScreenData(file, &screen)) {
         DC_FlushRange(screen->rawData, screen->szByte);
         MI_CpuCopy16(screen->rawData, G2_GetBG1ScrPtr(), screen->szByte);
     }
     GFL_HeapFree(file);
 
-    file = GFL_ArcSysReadHeapNewLZ(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRA_PLTT, FALSE, HEAPID_USER);
+    file = GFL_ArcSystemReadHeapNewLZ(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRAPHIC_PLTT, FALSE, HEAPID_USER);
     NNS_G2dGetUnpackedPaletteCompressInfo(file, &compressInfo);
     if (NNS_G2dGetUnpackedPaletteData(file, &palette)) {
         DC_FlushRange(palette->pRawData, 0x20);
@@ -156,11 +156,11 @@ static void WFCUserInfoWarning_PrintMessage(u32 message) {
     bitmap = GFL_BitmapWrapVRAM((u8 *)G2_GetBG1CharPtr() + FIRST_TEXT_TILE * TILE_SIZE, TEXT_WIDTH, TEXT_HEIGHT,
                                 TILE_SIZE, HEAPID_USER);
     font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_USER);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_FILE_WIFI_ERROR, HEAPID_USER);
-    str = GFL_MsgDataLoadStrbufNew(msgData, message);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_FILE_WIFI_ERROR, HEAPID_USER);
+    str = GFL_MessageDataLoadStringBufferNew(msgData, message);
     GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, str, font, PRINT_COLOR(4, 11, TEXT_BACKGROUND));
-    GFL_StrBufFree(str);
-    GFL_MsgDataFree(msgData);
+    GFL_StringBufFree(str);
+    GFL_MessageDataFree(msgData);
     GFL_FontFree(font);
     GFL_BitmapFree(bitmap);
 }
@@ -169,7 +169,7 @@ static void WFCUserInfoWarning_PrintMessage(u32 message) {
 static void WFCUserInfoWarning_Exit(void) {
     GX_SetMasterBrightness(-16);
     GXS_SetMasterBrightness(-16);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     MIi_CpuClear16(0, G2_GetBG1CharPtr(), 0x4000);
     MIi_CpuClear16(0, G2_GetBG1ScrPtr(), 0x800);
     MIi_CpuClear16(GX_RGB(31, 31, 31), (void *)HW_BG_PLTT, 0x20);

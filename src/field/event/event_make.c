@@ -71,7 +71,7 @@ BOOL BattleProc_Exit(GameProc *proc, u32 *state, void *param, void *work) {
 BOOL BattleProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
     BattleParam *battle = param;
     BattleProcWork *procWork = work;
-    BOOL running = GFL_ProcMgrUpdate(procWork->manager);
+    BOOL running = GFL_ProcManagerUpdate(procWork->manager);
     s32 last;
     u32 first;
     u32 second;
@@ -95,19 +95,19 @@ BOOL BattleProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
     }
     switch (*state) {
     case PROC_STEP_COMM_DEMO:
-        if (battle->setup->fieldSituation.multiMode == BTL_MULTI_MODE_NONE) {
-            battle->players->demoType = COMM_BTL_DEMO_TYPE_SINGLE_START;
+        if (battle->setup->fieldSituation.multiMode == BATTLE_MULTI_MODE_NONE) {
+            battle->players->demoType = COMM_BATTLE_DEMO_TYPE_SINGLE_START;
         } else {
-            battle->players->demoType = COMM_BTL_DEMO_TYPE_MULTI_START;
+            battle->players->demoType = COMM_BATTLE_DEMO_TYPE_MULTI_START;
         }
-        QueueGameProc(procWork->manager, OVERLAY_ID(305), &CommBtlDemoProc, battle->players);
+        QueueGameProc(procWork->manager, OVERLAY_ID(305), &CommBattleDemoProc, battle->players);
         *state = PROC_STEP_COMM_DEMO_WAIT;
         break;
     case PROC_STEP_COMM_DEMO_WAIT:
         if (running == TRUE) {
             break;
         }
-        if (battle->setup->fieldSituation.multiMode == BTL_MULTI_MODE_NONE) {
+        if (battle->setup->fieldSituation.multiMode == BATTLE_MULTI_MODE_NONE) {
             *state = PROC_STEP_LOAD_BATTLE;
         } else {
             *state = PROC_STEP_SYNC_LIST;
@@ -145,7 +145,7 @@ BOOL BattleProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
         procWork->ov167Loaded = TRUE;
         GFL_OvlLoad(OVERLAY_ID(167));
         procWork->commandsSet = TRUE;
-        NetCommand_AddTable(0x100, BTL_NET_COMMANDS, 9, NULL);
+        NetCommand_AddTable(0x100, BATTLE_NET_COMMANDS, 9, NULL);
         GFL_NetSendTiming(NetHandle_GetOwn(), 0xc8);
         *state = PROC_STEP_LOAD_BATTLE_WAIT;
         break;
@@ -156,7 +156,7 @@ BOOL BattleProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
         break;
     case PROC_STEP_BATTLE:
         procWork->vsPlayerLoaded = TRUE;
-        BattleRec_Init(HEAPID_BATTLE_PROC);
+        BattleRecord_Init(HEAPID_BATTLE_PROC);
         QueueGameProc(procWork->manager, -1, &BATTLE_PROC_FUNCTIONS, battle->setup);
         *state = PROC_STEP_BATTLE_WAIT;
         break;
@@ -181,36 +181,36 @@ BOOL BattleProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
         procWork->commandsSet = FALSE;
         GFL_OvlUnload(OVERLAY_ID(167));
         procWork->ov167Loaded = FALSE;
-        BattleRec_LoadToolOverlay();
-        BattleRecTool_StoreSetup(battle->setup);
-        BattleRec_UnloadToolOverlay();
+        BattleRecord_LoadToolOverlay();
+        BattleRecordTool_StoreSetup(battle->setup);
+        BattleRecord_UnloadToolOverlay();
         *state = PROC_STEP_RESULT_DEMO;
         break;
     case PROC_STEP_RESULT_DEMO:
-        if (battle->setup->fieldSituation.multiMode == BTL_MULTI_MODE_NONE) {
-            battle->players->demoType = COMM_BTL_DEMO_TYPE_SINGLE_END;
+        if (battle->setup->fieldSituation.multiMode == BATTLE_MULTI_MODE_NONE) {
+            battle->players->demoType = COMM_BATTLE_DEMO_TYPE_SINGLE_END;
         } else {
-            battle->players->demoType = COMM_BTL_DEMO_TYPE_MULTI_END;
+            battle->players->demoType = COMM_BATTLE_DEMO_TYPE_MULTI_END;
         }
         switch (battle->setup->result) {
-        case BTL_RESULT_VICTORY:
-        case BTL_RESULT_FLEE_FOE:
-            battle->players->result = COMM_BTL_DEMO_RESULT_WIN;
+        case BATTLE_RESULT_VICTORY:
+        case BATTLE_RESULT_FLEE_FOE:
+            battle->players->result = COMM_BATTLE_DEMO_RESULT_WINDOW;
             break;
-        case BTL_RESULT_DEFEAT:
-        case BTL_RESULT_FLEE:
-            battle->players->result = COMM_BTL_DEMO_RESULT_LOSE;
+        case BATTLE_RESULT_DEFEAT:
+        case BATTLE_RESULT_FLEE:
+            battle->players->result = COMM_BATTLE_DEMO_RESULT_LOSE;
             break;
-        case BTL_RESULT_DRAW:
-            battle->players->result = COMM_BTL_DEMO_RESULT_DRAW;
+        case BATTLE_RESULT_DRAW:
+            battle->players->result = COMM_BATTLE_DEMO_RESULT_DRAW;
             break;
-        case BTL_RESULT_6:
+        case BATTLE_RESULT_6:
             break;
         default:
-            battle->players->result = COMM_BTL_DEMO_RESULT_DRAW;
+            battle->players->result = COMM_BATTLE_DEMO_RESULT_DRAW;
             break;
         }
-        if (battle->setup->fieldSituation.multiMode == BTL_MULTI_MODE_NONE) {
+        if (battle->setup->fieldSituation.multiMode == BATTLE_MULTI_MODE_NONE) {
             last = 1;
             first = 0;
             second = 1;
@@ -241,11 +241,11 @@ BOOL BattleProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
                 }
             }
         }
-        if (battle->setup->result == BTL_RESULT_6) {
+        if (battle->setup->result == BATTLE_RESULT_6) {
             *state = PROC_STEP_SAVE_SELECT_WAIT;
             break;
         }
-        QueueGameProc(procWork->manager, OVERLAY_ID(305), &CommBtlDemoProc, battle->players);
+        QueueGameProc(procWork->manager, OVERLAY_ID(305), &CommBattleDemoProc, battle->players);
         *state = PROC_STEP_RESULT_DEMO_WAIT;
         break;
     case PROC_STEP_RESULT_DEMO_WAIT:
@@ -255,10 +255,10 @@ BOOL BattleProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
         *state = PROC_STEP_SAVE_SELECT;
         break;
     case PROC_STEP_SAVE_SELECT:
-        if (battle->setup->recBuffer == NULL) {
+        if (battle->setup->recordBuffer == NULL) {
             saved = FALSE;
         } else {
-            saved = BattleRec_IsVersionSupported(battle->setup->commonVersion) ? TRUE : FALSE;
+            saved = BattleRecord_IsVersionSupported(battle->setup->commonVersion) ? TRUE : FALSE;
         }
         battle->ov306Param.gameData = battle->gameData;
         battle->ov306Param.compatible = saved;
@@ -266,7 +266,7 @@ BOOL BattleProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
         battle->ov306Param.recorded = 1;
         battle->ov306Param.mode = battle->rule;
         battle->ov306Param.counter = battle->counter;
-        QueueGameProc(procWork->manager, OVERLAY_ID(306), &BtlRecSelProcFunctions, &battle->ov306Param);
+        QueueGameProc(procWork->manager, OVERLAY_ID(306), &BattleRecordSelectProcFunctions, &battle->ov306Param);
         *state = PROC_STEP_SAVE_SELECT_WAIT;
         break;
     case PROC_STEP_SAVE_SELECT_WAIT:
@@ -318,7 +318,7 @@ GameEventReturnCode EventMake_Callback(GameEvent *event, u32 *state, void *data)
         (*state)++;
         break;
     case EVENT_STEP_WAIT:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             return GAMEEVENT_DONE;
         }
         break;

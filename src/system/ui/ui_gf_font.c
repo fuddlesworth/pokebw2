@@ -139,7 +139,7 @@ Font *GFL_FontCreate(u32 arcId, u32 fileId, u32 loadType, BOOL fixedWidth, HeapI
     Font *font = GFL_HeapAllocate(heapId, sizeof(Font), FALSE, "gf_font.c", 201);
 
     if (font != NULL) {
-        font->handle = GFL_ArcSysCreateFileHandle(arcId, heapId);
+        font->handle = GFL_ArcSystemCreateFileHandle(arcId, heapId);
         font->fileId = fileId;
         GFL_FontLoad(font, fileId, fixedWidth, heapId);
         GFL_FontInit(font, loadType, heapId);
@@ -160,7 +160,7 @@ static void GFL_FontLoad(Font *font, u32 fileId, BOOL fixedWidth, HeapID heapId)
         return;
     }
     GFL_ArcToolReadRange(font->handle, fileId, 0x18, sizeof(FontInfo), &font->info);
-    GFL_ArcToolCopyDataOfs(font->handle, fileId, &font->fileOffset);
+    GFL_ArcToolCopyDataOffset(font->handle, fileId, &font->fileOffset);
     font->fixedWidth = fixedWidth;
     if (fixedWidth) {
         font->widths = NULL;

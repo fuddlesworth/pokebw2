@@ -12,12 +12,12 @@ void MAT2_SetScaleRot(MtxFx22 *mtx, u16 rotation, fx32 scaleX, fx32 scaleY, u8 r
     MTX_ScaleApply22(mtx, mtx, FX_Inv(scaleX), FX_Inv(scaleY));
 }
 
-void CalcSphere_Set(CalcSphere *sphere, const VecFx32 *center, fx32 radius) {
+void CalculationSphere_Set(CalcSphere *sphere, const VecFx32 *center, fx32 radius) {
     sphere->center = *center;
     sphere->radius = radius;
 }
 
-BOOL CalcCapsule_HitSphere(const CalcCapsule *capsule, const CalcSphere *sphere, CalcHitResult *result) {
+BOOL CalculationCapsule_HitSphere(const CalcCapsule *capsule, const CalcSphere *sphere, CalcHitResult *result) {
     CalcHitResult hit;
     VecFx32 segment;
     VecFx32 toCenter;
@@ -57,7 +57,7 @@ BOOL CalcCapsule_HitSphere(const CalcCapsule *capsule, const CalcSphere *sphere,
     return hit.hit;
 }
 
-void CalcCapsule_Set(CalcCapsule *capsule, const VecFx32 *start, const VecFx32 *end, fx32 radius) {
+void CalculationCapsule_Set(CalcCapsule *capsule, const VecFx32 *start, const VecFx32 *end, fx32 radius) {
     capsule->start = *start;
     capsule->end = *end;
     capsule->radius = radius;
@@ -86,7 +86,7 @@ void MAT3_RotationEulerZYX(u16 x, u16 y, u16 z, MtxFx33 *mtx) {
     MTX_Concat33(mtx, &rotation, mtx);
 }
 
-void MAT3_RotationDir(const VecFx32 *dir, MtxFx33 *mtx) {
+void MAT3_RotationDirection(const VecFx32 *dir, MtxFx33 *mtx) {
     VecFx32 flat;
     MtxFx33 rotationX;
     MtxFx33 rotationY;

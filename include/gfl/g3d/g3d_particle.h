@@ -97,8 +97,8 @@ void Particle_SetCamera(ParticleSystem *system, G3DCameraProjection *projection,
 void Particle_FreeCamera(ParticleSystem *system);
 void *Particle_GetCallbackParam(void);
 G3DCamera *Particle_GetCamera(ParticleSystem *system);
-void Particle_GetCameraPos(ParticleSystem *system, VecFx32 *pos);
-void Particle_SetCameraPos(ParticleSystem *system, const VecFx32 *pos);
+void Particle_GetCameraPosition(ParticleSystem *system, VecFx32 *pos);
+void Particle_SetCameraPosition(ParticleSystem *system, const VecFx32 *pos);
 
 // An emitter's settings
 void ParticleEmitter_GetAxis(SPLEmitter *emitter, VecFx16 *axis);

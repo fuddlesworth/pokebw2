@@ -58,7 +58,7 @@ GameEventReturnCode EventFestival_Callback(GameEvent *event, u32 *state, void *d
         }
         GameEvent_ChainNext(event, transition);
         if (GFL_NetIsInitialized() == 1 && Field_GetCommKind(work->comm) == GAME_COMM_NO_BEACON_SEARCH &&
-            !GameCommSys_IsTransitioning(work->comm)) {
+            !GameCommSystem_IsTransitioning(work->comm)) {
             NetWhpipe_SetSearchPaused(1);
             work->searchPaused = TRUE;
         }
@@ -67,19 +67,19 @@ GameEventReturnCode EventFestival_Callback(GameEvent *event, u32 *state, void *d
     }
     case STEP_CLOSE_FIELD:
         if (work->mode == FUNFEST_MISSION_APP_MODE_RESULT) {
-            FesGimmick_EndMission(Field_GetFesGimmick(field));
+            FunfestGimmick_EndMission(Field_GetFunfestGimmick(field));
         }
         GameEvent_ChainNext(event, CreateFieldCloseEvent(gsys, field));
         (*state)++;
         break;
     case STEP_START_APP:
-        FieldSnd_DuckVolume(GameData_GetFieldSoundSystem(gameData), GameSystem_GetISS(gsys));
+        FieldSound_DuckVolume(GameData_GetFieldSoundSystem(gameData), GameSystem_GetInteractiveSound(gsys));
         EventFestival_SetupParam(&work->param, work->gsys, work->gameData, work->mode);
         GSYS_QueueProc(gsys, OVERLAY_FESTIVAL_APP, &FUNFEST_MISSION_APP_PROC_FUNCTIONS, &work->param);
         (*state)++;
         break;
     case STEP_WAIT_APP:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             (*state)++;
         }
         break;
@@ -95,7 +95,7 @@ GameEventReturnCode EventFestival_Callback(GameEvent *event, u32 *state, void *d
         break;
     }
     case STEP_OPEN_FIELD:
-        FieldSnd_RestoreVolume(GameData_GetFieldSoundSystem(gameData), GameSystem_GetISS(gsys));
+        FieldSound_RestoreVolume(GameData_GetFieldSoundSystem(gameData), GameSystem_GetInteractiveSound(gsys));
         GameEvent_ChainNext(event, EventFieldOpen_CreateHeadless(gsys));
         (*state)++;
         break;
@@ -141,6 +141,6 @@ void EventFestival_SetupParam(FestivalEventParam *param, GameSystem *gsys, GameD
     param->gameData = gameData;
     param->mode = mode;
     param->festival = GSYS_GetLinkFestival(gsys);
-    param->missionConfig = GetFestMissionCfg(param->festival);
-    param->saveBlock = FestRecords_GetFromSave(save);
+    param->missionConfig = GetFunfestMissionCfg(param->festival);
+    param->saveBlock = FunfestRecords_GetFromSave(save);
 }

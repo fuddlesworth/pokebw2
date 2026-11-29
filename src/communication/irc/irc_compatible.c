@@ -176,16 +176,16 @@ static BOOL IrcCompatible_Init(GameProc *proc, u32 *state, void *param, void *wo
     wk->sys = CompatibleIrcSystem_Create(-1, gameData, HEAP_ID, FALSE);
     wk->firstVisit = TRUE;
     IrcCompatible_SetStep(wk, IrcCompatible_StepStart);
-    GFL_SndBGMSetPaused(TRUE);
-    GFL_SndBGMPush();
+    GFL_SoundBGMSetPaused(TRUE);
+    GFL_SoundBGMPush();
     return TRUE;
 }
 
 static BOOL IrcCompatible_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     IrcCompatibleWork *wk = work;
 
-    GFL_SndBGMPop();
-    GFL_SndBGMSetPaused(FALSE);
+    GFL_SoundBGMPop();
+    GFL_SoundBGMSetPaused(FALSE);
     CompatibleIrcSystem_Free(wk->sys);
     IrcCompatible_FreeSubProc(&wk->subProc);
     GFL_HeapFree(wk->profile);
@@ -199,7 +199,7 @@ static BOOL IrcCompatible_Main(GameProc *proc, u32 *state, void *param, void *wo
 
     switch (*state) {
     case MAIN_WAIT_BGM:
-        if (!GFL_SndBGMIsFading()) {
+        if (!GFL_SoundBGMIsFading()) {
             (*state)++;
         }
         break;
@@ -336,7 +336,7 @@ static void IrcCompatible_InitSubProc(IrcCompatibleSubProc *subProc, HeapID heap
 }
 
 static BOOL IrcCompatible_UpdateSubProc(IrcCompatibleSubProc *subProc) {
-    return GFL_ProcMgrUpdate(subProc->manager);
+    return GFL_ProcManagerUpdate(subProc->manager);
 }
 
 static void IrcCompatible_FreeSubProc(IrcCompatibleSubProc *subProc) {
@@ -546,7 +546,7 @@ static u32 IrcCompatible_NameMatch(const u16 *name0, const u16 *name1) {
         if (bit0 == 0) {
             name0++;
             char0 = *name0;
-            if (char0 == GFL_StrBufGetTerminator()) {
+            if (char0 == GFL_StringBufGetTerminator()) {
                 break;
             }
             if (char0 >= 0x30a1 && char0 <= 0x30f4) {
@@ -557,7 +557,7 @@ static u32 IrcCompatible_NameMatch(const u16 *name0, const u16 *name1) {
         if (bit1 == 0) {
             name1++;
             char1 = *name1;
-            if (char1 == GFL_StrBufGetTerminator()) {
+            if (char1 == GFL_StringBufGetTerminator()) {
                 break;
             }
             if (char1 >= 0x30a1 && char1 <= 0x30f4) {

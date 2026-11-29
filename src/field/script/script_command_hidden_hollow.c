@@ -130,18 +130,18 @@ BOOL ScriptCommand_HiddenHollow_HiddenHollowGetParam(VM *vm, FieldScriptEnv *env
     result = ScriptReadVar(vm, env);
     mission = FALSE;
     rival = getHollow_RivalData(GameData_GetSaveControl(gameData));
-    hollow = getHollowNum(rival);
+    hollow = getHollowNumber(rival);
     slot = getSlotNumber(rival, hollow);
     group = getGroupNumber(rival, hollow);
-    gimmick = Field_GetFesGimmick(field);
-    if (hollowFesMissions(gimmick, hollow) && RivalSelect_IsSelectedAndActive(gimmick, hollow) == TRUE) {
+    gimmick = Field_GetFunfestGimmick(field);
+    if (hollowFunfestMissions(gimmick, hollow) && RivalSelect_IsSelectedAndActive(gimmick, hollow) == TRUE) {
         entry = RivalSelect_GetEntry(gimmick, hollow);
         mission = TRUE;
     }
     switch (param) {
     case HIDDEN_HOLLOW_PARAM_SPECIES:
         if (!mission) {
-            GFL_ArcSysRead(&file, ARCID_SCRCMD_HIDDEN_HOLLOW, hollow);
+            GFL_ArcSystemRead(&file, ARCID_SCRCMD_HIDDEN_HOLLOW, hollow);
             *result = getSlotFilePtr(&file, slot)->species[group];
         } else {
             *result = entry->species;
@@ -152,7 +152,7 @@ BOOL ScriptCommand_HiddenHollow_HiddenHollowGetParam(VM *vm, FieldScriptEnv *env
             HollowSlot *slotData;
             u8 min;
 
-            GFL_ArcSysRead(&file, ARCID_SCRCMD_HIDDEN_HOLLOW, hollow);
+            GFL_ArcSystemRead(&file, ARCID_SCRCMD_HIDDEN_HOLLOW, hollow);
             slotData = getSlotFilePtr(&file, slot);
             min = slotData->minLevel[group];
             *result = min + GFL_RandomLC((u8)(slotData->maxLevel[group] - min));
@@ -162,7 +162,7 @@ BOOL ScriptCommand_HiddenHollow_HiddenHollowGetParam(VM *vm, FieldScriptEnv *env
         break;
     case HIDDEN_HOLLOW_PARAM_FORM:
         if (!mission) {
-            GFL_ArcSysRead(&file, ARCID_SCRCMD_HIDDEN_HOLLOW, hollow);
+            GFL_ArcSystemRead(&file, ARCID_SCRCMD_HIDDEN_HOLLOW, hollow);
             *result = getSlotFilePtr(&file, slot)->form[group];
         } else {
             *result = entry->form;
@@ -173,7 +173,7 @@ BOOL ScriptCommand_HiddenHollow_HiddenHollowGetParam(VM *vm, FieldScriptEnv *env
             u32 gender = getHollowGender(rival, hollow);
             BOOL female = FALSE;
 
-            GFL_ArcSysRead(&file, ARCID_SCRCMD_HIDDEN_HOLLOW, hollow);
+            GFL_ArcSystemRead(&file, ARCID_SCRCMD_HIDDEN_HOLLOW, hollow);
             if (gender < getSlotFilePtr(&file, slot)->femaleBelow[group]) {
                 female = TRUE;
             }
@@ -183,11 +183,11 @@ BOOL ScriptCommand_HiddenHollow_HiddenHollowGetParam(VM *vm, FieldScriptEnv *env
         }
         break;
     case HIDDEN_HOLLOW_PARAM_ITEM:
-        GFL_ArcSysRead(&file, ARCID_SCRCMD_HIDDEN_HOLLOW, hollow);
+        GFL_ArcSystemRead(&file, ARCID_SCRCMD_HIDDEN_HOLLOW, hollow);
         *result = file.items[(u8)(slot - 3)][group];
         break;
     case HIDDEN_HOLLOW_PARAM_HIDDEN_ITEM:
-        GFL_ArcSysRead(&file, ARCID_SCRCMD_HIDDEN_HOLLOW, hollow);
+        GFL_ArcSystemRead(&file, ARCID_SCRCMD_HIDDEN_HOLLOW, hollow);
         *result = file.hiddenItems[(u8)(slot - 7)][group];
         break;
     case HIDDEN_HOLLOW_PARAM_HAS_HIDDEN_ITEM:
@@ -202,7 +202,7 @@ BOOL ScriptCommand_HiddenHollow_HiddenHollowGetParam(VM *vm, FieldScriptEnv *env
         }
         break;
     case HIDDEN_HOLLOW_PARAM_HOLLOW:
-        *result = getHollowNum(rival);
+        *result = getHollowNumber(rival);
         break;
     }
     return FALSE;
@@ -220,9 +220,9 @@ BOOL ScriptCommand_HiddenHollow_HiddenHollowReset(VM *vm, FieldScriptEnv *env) {
     field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
     mission = FALSE;
     rival = getHollow_RivalData(GameData_GetSaveControl(gameData));
-    hollow = getHollowNum(rival);
-    gimmick = Field_GetFesGimmick(field);
-    if (hollowFesMissions(gimmick, hollow) && RivalSelect_IsSelectedAndActive(gimmick, hollow) == TRUE) {
+    hollow = getHollowNumber(rival);
+    gimmick = Field_GetFunfestGimmick(field);
+    if (hollowFunfestMissions(gimmick, hollow) && RivalSelect_IsSelectedAndActive(gimmick, hollow) == TRUE) {
         mission = TRUE;
     }
     if (mission) {
@@ -261,7 +261,7 @@ static GameEventReturnCode EventHiddenHollowWarpIn_Callback(GameEvent *event, u3
 
     switch (*state) {
     case HOLLOW_WARP_STATE_FADE_OUT:
-        setHollowNum(work->rival, work->hollow);
+        setHollowNumber(work->rival, work->hollow);
         ActivateHiddenHollowMission(work);
         DisableAllActorsMovement(Field_GetActorSystem(work->field));
         next = CallFieldMapEntranceOutTransitionDefault(work->gsys, work->field, FIELD_TRANSITION_WIPE, FALSE);
@@ -297,9 +297,9 @@ static void CreateHiddenHollowWarpPositionVec(VecFx32 *pos, u32 x, u32 y, u32 z)
 
 static void SetupHiddenHollowEvents(HollowEventWork *work) {
     u32 type = getTypeOfFilledSlot(work->rival, work->hollow);
-    FesGimmick *gimmick = Field_GetFesGimmick(work->field);
+    FesGimmick *gimmick = Field_GetFunfestGimmick(work->field);
 
-    if (!hollowFesMissions(gimmick, work->hollow)) {
+    if (!hollowFunfestMissions(gimmick, work->hollow)) {
         switch (type) {
         case HOLLOW_SLOT_TYPE_POKEMON:
             CreateGenericHiddenHollowPokemonActor(work);
@@ -329,22 +329,22 @@ static void CreateGenericHiddenHollowPokemonActor(HollowEventWork *work) {
     HollowSlot *slotData;
     u16 female = FALSE;
 
-    GFL_ArcSysRead(&file, ARCID_SCRCMD_HIDDEN_HOLLOW, work->hollow);
+    GFL_ArcSystemRead(&file, ARCID_SCRCMD_HIDDEN_HOLLOW, work->hollow);
     slotData = getSlotFilePtr(&file, slot);
     if (gender < slotData->femaleBelow[group]) {
         female = TRUE;
     }
     CreateHiddenHollowPokemonActor(work->actors, slotData->species[group], female, slotData->form[group], FALSE,
-                                   HEAPID_FIELDMAP);
+                                   HEAPID_FIELD_MAP);
 }
 
 static void CreateHiddenHollowPokemonActor(MMSys *actors, u16 species, u16 sex, u16 form, u32 moves, u32 heapId) {
     FieldActor *actor;
 
     if (!isFoongusAmoongus(species)) {
-        TPokeData *data = LoadTPokeData(HEAPID_FIELDMAP);
+        TPokeData *data = LoadWalkingPokemonData(HEAPID_FIELD_MAP);
         u16 objCode = GetPokemonFieldOBJCODE(data, species, sex, form);
-        FreeTPokeData(data);
+        FreeWalkingPokemonData(data);
         actor = CreateNewActorByParam(actors, 0xf, 0xc, 1, 0xe0, objCode, MOVE_CODE_NONE, ZONE_HIDDEN_GROTTO);
     } else {
         actor = CreateNewActorByParam(actors, 0xf, 0xc, 1, 0xe0, OBJ_CODE_110, MOVE_CODE_NONE, ZONE_HIDDEN_GROTTO);
@@ -383,7 +383,7 @@ BOOL ScriptCommand_HiddenHollow_HiddenHollowCallWarpOut(VM *vm, FieldScriptEnv *
     work->gsys = gsys;
     work->field = GSYS_GetField(gsys);
     work->rival = getHollow_RivalData(save);
-    work->hollow = getHollowNum(work->rival);
+    work->hollow = getHollowNumber(work->rival);
     return TRUE;
 }
 
@@ -450,18 +450,18 @@ BOOL ScriptCommand_HiddenHollow_HiddenHollowSet(VM *vm, FieldScriptEnv *env) {
 }
 
 static void CreateMissionHiddenHollowPokemonActor(HollowEventWork *work) {
-    FesGimmick *gimmick = Field_GetFesGimmick(work->field);
+    FesGimmick *gimmick = Field_GetFunfestGimmick(work->field);
     RivalEntry *entry = RivalSelect_GetEntry(gimmick, work->hollow);
 
-    CreateHiddenHollowPokemonActor(work->actors, entry->species, entry->female, entry->form, TRUE, HEAPID_FIELDMAP);
+    CreateHiddenHollowPokemonActor(work->actors, entry->species, entry->female, entry->form, TRUE, HEAPID_FIELD_MAP);
 }
 
 static void ActivateHiddenHollowMission(HollowEventWork *work) {
     FesGimmick *gimmick;
 
     getTypeOfFilledSlot(work->rival, work->hollow);
-    gimmick = Field_GetFesGimmick(work->field);
-    if (hollowFesMissions(gimmick, work->hollow)) {
+    gimmick = Field_GetFunfestGimmick(work->field);
+    if (hollowFunfestMissions(gimmick, work->hollow)) {
         RivalSelect_SetActive(gimmick, work->hollow);
     }
 }
@@ -475,7 +475,7 @@ BOOL ScriptCommand_HiddenHollow_HiddenHollowCreateEvents(VM *vm, FieldScriptEnv 
 
     FieldScriptEnv_GetScriptWork(env);
     rival = getHollow_RivalData(GameData_GetSaveControl(gameData));
-    hollow = getHollowNum(rival);
+    hollow = getHollowNumber(rival);
     work.gsys = gsys;
     work.field = GSYS_GetField(gsys);
     work.actors = Field_GetActorSystem(work.field);

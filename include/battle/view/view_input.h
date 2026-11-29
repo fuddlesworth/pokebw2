@@ -23,7 +23,7 @@ typedef struct {
     const TouchRect *rects;
     const s32 *flags;
     const s32 *flashRows;
-} BtlvInputButtonSet;
+} BattleViewInputButtonSet;
 
 // A stop of the key cursor, 12 bytes
 struct BtlvInputKeyStop {
@@ -86,15 +86,15 @@ typedef struct {
 // Screen 3, the target screen
 typedef struct {
     BattleViewInputTargetEntry mons[6];
-    u8 attackerPos; // 0x48
-    u8 range;       // 0x49  the move's range
+    u8 attackerPosition; // 0x48
+    u8 range;            // 0x49  the move's range
 } BattleViewInputTargetParam;
 
 // Screen 4, yes or no
 typedef struct {
     StrBuf *strs[2];
     BOOL canCancel;
-} BtlvInputYesNoParam;
+} BattleViewInputYesNoParam;
 
 // Screen 5, the rotation screen
 typedef struct {
@@ -121,20 +121,20 @@ typedef struct {
     u32 mode;
 } BattleViewInputRecorderParam;
 
-BtlvInput *BtlvInput_CreateSimple(GameData *gameData, u32 rule, PaletteFade *paletteFade, Font *font, u8 *keyCursorFlag,
-                                  HeapID heapId);
+BtlvInput *BattleViewInput_CreateSimple(GameData *gameData, u32 rule, PaletteFade *paletteFade, Font *font,
+                                        u8 *keyCursorFlag, HeapID heapId);
 BtlvInput *BattleViewInput_CreateForBattle(GameData *gameData, u32 rule, u32 battleType, PaletteFade *paletteFade,
                                            Font *font, u8 *keyCursorFlag, u32 lowerScreenState, u8 multiMode,
                                            u32 studioMode, u32 typeCount, u32 typeMask, BOOL noCancel, HeapID heapId);
-void BtlvInput_Delete(BtlvInput *work);
-void BtlvInput_Update(BtlvInput *work);
+void BattleViewInput_Delete(BtlvInput *work);
+void BattleViewInput_Update(BtlvInput *work);
 void BattleViewInput_StartPaletteFade(BtlvInput *work, u32 mode);
 void BattleViewInput_StartFadeInWithGraphics(BtlvInput *work);
 BOOL BattleViewInput_IsFading(BtlvInput *work);
 // screen: 0 standby, 1 command, 2 moves, 3 target, 4 yes/no, 5 rotation, 6 recorder, 7 the recorder's buttons; param
 // is that screen's parameter struct
-void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param);
-s32 BtlvInput_CheckInput(BtlvInput *work, const BtlvInputButtonSet *set, const BtlvInputKeyStop *stops);
+void BattleViewInput_SetScreen(BtlvInput *work, u32 screen, void *param);
+s32 BattleViewInput_CheckInput(BtlvInput *work, const BattleViewInputButtonSet *set, const BtlvInputKeyStop *stops);
 BOOL BattleViewInput_FingerDemoMain(BtlvInput *work);
 BOOL BattleViewInput_MoveScreenMain(BtlvInput *work, u8 *outSlot, s32 *outButton);
 BOOL BattleViewInput_IsBusy(BtlvInput *work);
@@ -145,11 +145,11 @@ u32 BattleViewInput_GetTypeMask(BtlvInput *work);
 
 // The screen selected by SetScreen and returned by GetScreen; param is the matching screen parameter struct.
 enum {
-    BTLV_INPUT_SCREEN_STANDBY = 0,
+    BATTLE_VIEW_INPUT_SCREEN_STANDBY = 0,
     BATTLE_VIEW_INPUT_SCREEN_COMMAND = 1,
     BATTLE_VIEW_INPUT_SCREEN_MOVES = 2,
     BATTLE_VIEW_INPUT_SCREEN_TARGET = 3,
-    BTLV_INPUT_SCREEN_YES_NO = 4,
+    BATTLE_VIEW_INPUT_SCREEN_YES_NUMBER = 4,
     BATTLE_VIEW_INPUT_SCREEN_ROTATION = 5,
     BATTLE_VIEW_INPUT_SCREEN_RECORDER = 6,
     BATTLE_VIEW_INPUT_SCREEN_RECORDER_BUTTONS = 7,

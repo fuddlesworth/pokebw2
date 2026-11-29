@@ -12,15 +12,15 @@ u8 GameSystem_GetSeason(GameSystem *gsys) {
     return getSeasonFromPlayerData(GSYS_GetGameCommSystem(gsys));
 }
 
-BOOL GameData_GetSeasons(GameData *gameData, u16 *prevSeason, u16 *season) {
+BOOL GameData_GetSeasons(GameData *gameData, u16 *previousSeason, u16 *season) {
     if (GameData_IsForceSeasonSync(gameData)) {
-        *prevSeason = GameData_GetSeason(gameData);
-        *season = *prevSeason;
+        *previousSeason = GameData_GetSeason(gameData);
+        *season = *previousSeason;
         return FALSE;
     }
-    *prevSeason = GameData_GetSeason(gameData);
+    *previousSeason = GameData_GetSeason(gameData);
     *season = Season_GetRealTime();
-    if (*prevSeason != *season) {
+    if (*previousSeason != *season) {
         return TRUE;
     }
     return FALSE;

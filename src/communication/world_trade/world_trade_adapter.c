@@ -47,36 +47,36 @@ struct WorldTradeNumberFont {
 void WorldTrade_SetBoxPkmNickname(WordSet *wordSet, u32 index, BoxPkm *pkm) {
     PartyPkm *partyPkm = boxPkmRegenToPartyPkm(pkm, HEAPID_WORLDTRADE);
 
-    loadPokemonNicknameToStrbuf(wordSet, index, partyPkm);
+    loadPokemonNicknameToStringBuffer(wordSet, index, partyPkm);
     GFL_HeapFree(partyPkm);
 }
 
 PartyPkm *WorldTrade_AllocPartyPkm(HeapID heapId) {
-    return GFL_HeapAllocate(heapId, PokeParty_GetPkmRawSize(), FALSE, "worldtrade_adapter.c", 71);
+    return GFL_HeapAllocate(heapId, PokemonParty_GetPkmRawSize(), FALSE, "worldtrade_adapter.c", 71);
 }
 
 void WorldTrade_CopyPartyPkm(PartyPkm *src, PartyPkm *dest) {
-    MI_CpuCopy8(src, dest, PokeParty_GetPkmRawSize());
+    MI_CpuCopy8(src, dest, PokemonParty_GetPkmRawSize());
 }
 
 void WorldTrade_ClearWindow(BmpWin *win, int mode) {
-    BmpWin_ClearScreen(win);
+    BmpWindow_ClearScreen(win);
     switch (mode) {
     case WT_WINDOW_TRANSFER_NOW:
-        GFL_BGSysLoadScr(BmpWin_GetBGIndex(win));
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
         break;
     case WT_WINDOW_TRANSFER_QUEUED:
-        GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(win));
+        GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(win));
         break;
     }
 }
 
-StrBuf *WorldTrade_ExpandMessage(WordSet *wordSet, MsgData *msgData, u32 msgNo, HeapID heapId) {
-    StrBuf *src = GFL_MsgDataLoadStrbufNew(msgData, msgNo);
-    StrBuf *dest = GFL_StrBufCreate(0x200, heapId);
+StrBuf *WorldTrade_ExpandMessage(WordSet *wordSet, MsgData *msgData, u32 messageNumber, HeapID heapId) {
+    StrBuf *src = GFL_MessageDataLoadStringBufferNew(msgData, messageNumber);
+    StrBuf *dest = GFL_StringBufCreate(0x200, heapId);
 
-    GFL_WordSetFormatStrbuf(wordSet, dest, src);
-    GFL_StrBufFree(src);
+    GFL_WordSetFormatStringBuffer(wordSet, dest, src);
+    GFL_StringBufFree(src);
     return dest;
 }
 
@@ -88,7 +88,7 @@ void WorldTrade_BoxPkmToPartyPkm(BoxPkm *pkm, PartyPkm *dest) {
 }
 
 BoxPkm *WorldTrade_GetBoxPkm(PartyPkm *pkm) {
-    return PokeParty_ToBoxPkm(pkm);
+    return PokemonParty_ToBoxPkm(pkm);
 }
 
 int WorldTrade_GetStringWidth(WorldTradePrint *print, u8 font, StrBuf *str, int spacing) {
@@ -99,7 +99,7 @@ void WorldTrade_PrintInit(WorldTradePrint *print, TrainerDataSave *config) {
     int i;
 
     MI_CpuFill8(print, 0, sizeof(WorldTradePrint));
-    print->tcbManager = GFL_TCBExMgrCreate(HEAPID_WORLDTRADE, HEAPID_WORLDTRADE, 32, 32);
+    print->tcbManager = GFL_TCBExManagerCreate(HEAPID_WORLDTRADE, HEAPID_WORLDTRADE, 32, 32);
     print->config = config;
     print->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_WORLDTRADE);
     print->printQueue = PrintQueue_CreateDefault(HEAPID_WORLDTRADE);
@@ -116,7 +116,7 @@ void WorldTrade_PrintExit(WorldTradePrint *print) {
     KeyCursor_Free(print->keyCursor);
     PrintQueue_Free(print->printQueue);
     GFL_FontFree(print->font);
-    GFL_TCBExMgrFree(print->tcbManager);
+    GFL_TCBExManagerFree(print->tcbManager);
     MI_CpuFill8(print, 0, sizeof(WorldTradePrint));
 }
 
@@ -144,7 +144,7 @@ void WorldTrade_PrintMain(WorldTradePrint *print) {
             break;
         case PRINT_STREAM_PAUSED:
             if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed()) {
-                GFL_SndSEPlay(SEQ_SE_MESSAGE);
+                GFL_SoundSEPlay(SEQ_SE_MESSAGE);
                 PrintStream_Continue(print->stream);
             }
             break;
@@ -157,7 +157,7 @@ void WorldTrade_PrintMain(WorldTradePrint *print) {
     }
 
     PrintQueue_Main(print->printQueue);
-    GFL_TCBExMgrUpdate(print->tcbManager);
+    GFL_TCBExManagerUpdate(print->tcbManager);
 }
 
 BOOL WorldTrade_PrintIsBusy(WorldTradePrint *print) {
@@ -227,14 +227,14 @@ WorldTradeNumberFont *WorldTrade_NumberFontCreate(u32 unused0, u32 unused1, u32 
     numberFont->heapId = heapId;
     numberFont->font = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, heapId);
     numberFont->printQueue = PrintQueue_CreateDefault(heapId);
-    numberFont->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLDTRADE, heapId);
+    numberFont->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLDTRADE, heapId);
     numberFont->wordSet = GFL_WordSetSystemCreateDefault(heapId);
     return numberFont;
 }
 
 void WorldTrade_NumberFontDelete(WorldTradeNumberFont *numberFont) {
     GFL_WordSetSystemFree(numberFont->wordSet);
-    GFL_MsgDataFree(numberFont->msgData);
+    GFL_MessageDataFree(numberFont->msgData);
     PrintQueue_Free(numberFont->printQueue);
     GFL_FontFree(numberFont->font);
     GFL_HeapFree(numberFont);
@@ -256,13 +256,13 @@ void WorldTrade_NumberFontMain(WorldTradeNumberFont *numberFont) {
 
 void WorldTrade_NumberFontPrintNumber(WorldTradeNumberFont *numberFont, int num, int digits, int displayType,
                                       BmpWin *win, int x, int y) {
-    StrBuf *str = GFL_StrBufCreate(32, numberFont->heapId);
-    StrBuf *format = GFL_StrBufCreate(32, numberFont->heapId);
+    StrBuf *str = GFL_StringBufCreate(32, numberFont->heapId);
+    StrBuf *format = GFL_StringBufCreate(32, numberFont->heapId);
     int i;
 
-    GFL_MsgDataLoadStrbuf(numberFont->msgData, Worldtrade_Text_Empty_90, format);
+    GFL_MessageDataLoadStringBuffer(numberFont->msgData, Worldtrade_Text_Empty_90, format);
     WordSetNumber(numberFont->wordSet, 0, num, digits, displayType, TRUE);
-    GFL_WordSetFormatStrbuf(numberFont->wordSet, str, format);
+    GFL_WordSetFormatStringBuffer(numberFont->wordSet, str, format);
 
     for (i = 0; i < NUMBER_FONT_ENTRY_COUNT; i++) {
         if (!numberFont->active[i]) {
@@ -271,8 +271,8 @@ void WorldTrade_NumberFontPrintNumber(WorldTradeNumberFont *numberFont, int num,
             PrintWindow_Print(&numberFont->printWins[i], numberFont->printQueue, x, y, str, numberFont->font,
                               NUMBER_FONT_COLOR);
             numberFont->active[i] = TRUE;
-            GFL_StrBufFree(format);
-            GFL_StrBufFree(str);
+            GFL_StringBufFree(format);
+            GFL_StringBufFree(str);
             return;
         }
     }
@@ -280,7 +280,7 @@ void WorldTrade_NumberFontPrintNumber(WorldTradeNumberFont *numberFont, int num,
 }
 
 void WorldTrade_NumberFontPrintSlash(WorldTradeNumberFont *numberFont, int unused, BmpWin *win, int x, int y) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(numberFont->msgData, Worldtrade_Text_Empty_91);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(numberFont->msgData, Worldtrade_Text_Empty_91);
     int i;
 
     for (i = 0; i < NUMBER_FONT_ENTRY_COUNT; i++) {
@@ -290,7 +290,7 @@ void WorldTrade_NumberFontPrintSlash(WorldTradeNumberFont *numberFont, int unuse
             PrintWindow_Print(&numberFont->printWins[i], numberFont->printQueue, x, y, str, numberFont->font,
                               NUMBER_FONT_COLOR);
             numberFont->active[i] = TRUE;
-            GFL_StrBufFree(str);
+            GFL_StringBufFree(str);
             return;
         }
     }

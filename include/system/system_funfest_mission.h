@@ -6,17 +6,17 @@
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
-// A Funfest mission's config (fest_mission.c, named by the ROM's string). ClearFesMissionCfg, isFesMissionAvailable,
-// allocateForFunfestMission and UpdateFunfestMissionConfigSecondsTime are swan's names
+// A Funfest mission's config (fest_mission.c, named by the ROM's string). ClearFunfestMissionCfg,
+// isFunfestMissionAvailable, allocateForFunfestMission and UpdateFunfestMissionConfigSecondsTime are swan's names
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 
-#define FEST_MISSION_NONE 0x7f
+#define FUNFEST_MISSION_NONE 0x7f
 #define FUNFEST_MISSION_SCORE_MAX 9999
 #define FUNFEST_MISSION_SECONDS_MAX 3599
 
 // The part of a Funfest mission that its beacons send, the first 0x14 bytes of a FestMissionConfig, packed
 typedef struct {
-    // FEST_MISSION_NONE when there is no mission
+    // FUNFEST_MISSION_NONE when there is no mission
     u32 index : 7;
     u32 level : 3;
     // The species or item the mission is about
@@ -53,19 +53,19 @@ typedef struct {
     u16 padding10_11 : 5;
     u8 messageId;
     u8 resultMessageId;
-} FestMissionInfo;
+} FunfestMissionInfo;
 
-// A Funfest mission at a level: what fest_mission_data.c's FestMission_Load fills from the missions' archive, and the
-// config that the festival keeps of the mission it runs (GetFestMissionCfg). A mission's beacons send its first 0x14
-// bytes
+// A Funfest mission at a level: what fest_mission_data.c's FunfestMission_Load fills from the missions' archive, and
+// the config that the festival keeps of the mission it runs (GetFunfestMissionCfg). A mission's beacons send its first
+// 0x14 bytes
 struct FestMissionConfig {
     // words[0] and seed together tell one mission from another
     union {
-        FestMissionInfo info;
+        FunfestMissionInfo info;
         u32 words[5];
     };
     // header.kind is the kind of mission, which picks the overlay that runs it on the field
-    FestMissionHeader header;
+    FunfestMissionHeader header;
     // The player's score in the mission, at most FUNFEST_MISSION_SCORE_MAX
     u16 missionId;
     // The phrase's preset index, from the mission beacon's argument
@@ -79,7 +79,7 @@ struct FestMissionConfig {
 }; // size: 0x2c
 
 FestMissionConfig *allocateForFunfestMission(HeapID heapId);
-void ClearFesMissionCfg(FestMissionConfig *config);
+void ClearFunfestMissionCfg(FestMissionConfig *config);
 // Copies a mission to start it, or to join it when joined is set
 void FunfestMissionConfig_Start(FestMissionConfig *config, const FestMissionConfig *src, u8 joined);
 // Starts the mission's time
@@ -87,12 +87,12 @@ void FunfestMissionConfig_StartTimer(FestMissionConfig *config);
 void FunfestMissionConfig_Clear(FestMissionConfig *config);
 void UpdateFunfestMissionConfigSecondsTime(FestMissionConfig *config);
 // The mission's seconds left
-u32 FestMissionConfig_GetSecondsLeft(FestMissionConfig *config);
+u32 FunfestMissionConfig_GetSecondsLeft(FestMissionConfig *config);
 // Whether the mission has 30 seconds left
-BOOL FestMissionConfig_HasTimeLeft(FestMissionConfig *config);
-BOOL isFesMissionAvailable(FestMissionConfig *config);
+BOOL FunfestMissionConfig_HasTimeLeft(FestMissionConfig *config);
+BOOL isFunfestMissionAvailable(FestMissionConfig *config);
 // Whether a log entry of this kind and value is of the mission's target
-BOOL FestMissionConfig_IsTarget(FestMissionConfig *config, u32 kind, u32 value);
+BOOL FunfestMissionConfig_IsTarget(FestMissionConfig *config, u32 kind, u32 value);
 // Adds count to the score when the entry is of the mission's target
 BOOL FunfestMissionConfig_AddScore(FestMissionConfig *config, u32 kind, u32 value, int count);
 // Gives the mission more time, gain times, and returns the seconds given

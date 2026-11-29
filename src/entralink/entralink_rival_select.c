@@ -50,7 +50,7 @@ BOOL RivalSelect_RemoveHollowActor(FesGimmick *gimmick) {
     FieldActor *actor;
 
     if (AreaData_IsHiddenGrotto(ZoneData_GetAreaID(Field_GetPlayerStateZoneID(gimmick->field))) == TRUE) {
-        rival = getHollowNum(getHollow_RivalData(GameData_GetSaveControl(gimmick->gameData)));
+        rival = getHollowNumber(getHollow_RivalData(GameData_GetSaveControl(gimmick->gameData)));
         if (RivalSelect_IsSelectedAndActive(gimmick, rival) == TRUE) {
             actor = FindFieldActor(gimmick->actors, 0xe0);
             if (actor != NULL) {

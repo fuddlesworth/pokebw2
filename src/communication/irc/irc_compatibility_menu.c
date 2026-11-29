@@ -263,7 +263,7 @@ static void IrcCompatibilityMenuBG_Init(IrcCompatibilityMenuBG *bg, HeapID heapI
 static void IrcCompatibilityMenuBG_Free(IrcCompatibilityMenuBG *bg);
 static void IrcCompatibilityMenuBG_VBlank(TCB *tcb, void *data);
 static void IrcCompatibilityMenuCellActor_Init(IrcCompatibilityMenuCellActor *cellActor,
-                                               const BGSysVRAMConfig *vramConfig, HeapID heapId);
+                                               const BGSystemVRAMConfig *vramConfig, HeapID heapId);
 static void IrcCompatibilityMenuCellActor_Free(IrcCompatibilityMenuCellActor *cellActor);
 static void IrcCompatibilityMenuCellActor_Update(IrcCompatibilityMenuCellActor *cellActor);
 static void IrcCompatibilityMenuCellActor_VBlank(IrcCompatibilityMenuCellActor *cellActor);
@@ -326,8 +326,8 @@ const GameProcFunctions IRC_COMPATIBILITY_MENU_PROC_FUNCTIONS = {
     IrcCompatibilityMenu_Exit,
 };
 
-static const BGSysLCDConfig sIrcCompatibilityMenuLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_1,
-                                                               GX_BG0_AS_2D };
+static const BGSystemLCDConfig sIrcCompatibilityMenuLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_1,
+                                                                  GX_BG0_AS_2D };
 
 static const IrcCompatibilityMenuButtonDef sIrcCompatibilityMenuButtonDefs[2] = {
     { IrCompatMenu_Text_BeginCheck, 3, 2, 26, 5, 11 },
@@ -339,7 +339,7 @@ static const u32 sIrcCompatibilityMenuBGModes[BG_COUNT] = { BGMODE_TEXT, BGMODE_
 
 static const u32 sIrcCompatibilityMenuBGs[BG_COUNT] = { 0, 1, 2, 3, 4, 5, 6, 7 };
 
-static const BGSysVRAMConfig sIrcCompatibilityMenuVRAMConfig = {
+static const BGSystemVRAMConfig sIrcCompatibilityMenuVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -385,14 +385,14 @@ static BOOL IrcCompatibilityMenu_Init(GameProc *proc, u32 *state, void *param, v
     }
     IrcCompatibilityMenuButtons_Init(&wk->buttons, 2, sIrcCompatibilityMenuButtonDefs, 2, &wk->text, HEAP_ID);
     IrcCompatibilityMenuWindow_Init(&wk->messageWindow, 5, 1, 18, 30, 5, 8, HEAP_ID);
-    BmpWin_DrawFrame(wk->messageWindow.window, 0, (u16)wk->bg.frameChars, 6);
+    BmpWindow_DrawFrame(wk->messageWindow.window, 0, (u16)wk->bg.frameChars, 6);
     IrcCompatibilityMenuWindow_PrintMessage(&wk->messageWindow, &wk->text, IrCompatMenu_Text_TapMenuTouchScreen, 0, 0);
     IrcCompatibilityMenuWindow_InitWithColor(&wk->titleWindow, 7, 6, 3, 20, 5, 8, 1, TRUE, HEAP_ID);
     IrcCompatibilityMenuWindow_PrintMessageCentered(&wk->titleWindow, &wk->text, IrCompatMenu_Text_FeelingCheck);
-    GFL_BGSysScaleBGReq(7, BG_SCALE_SET_X, 0x1000);
-    GFL_BGSysScaleBGReq(7, BG_SCALE_SET_Y, 0x1000);
-    GFL_BGSysAdjustBGOriginReq(7, BG_CENTER_SET_X, 0x80);
-    GFL_BGSysAdjustBGOriginReq(7, BG_CENTER_SET_Y, 0x28);
+    GFL_BGSystemScaleBGRequest(7, BG_SCALE_SET_X, 0x1000);
+    GFL_BGSystemScaleBGRequest(7, BG_SCALE_SET_Y, 0x1000);
+    GFL_BGSystemAdjustBGOriginRequest(7, BG_CENTER_SET_X, 0x80);
+    GFL_BGSystemAdjustBGOriginRequest(7, BG_CENTER_SET_Y, 0x28);
     IrcCompatibilityMenuScroll_Init(&wk->scroll, HEAP_ID);
     if (wk->param->gsys != NULL) {
         save = GameData_GetSaveControl(GSYS_GetGameData(wk->param->gsys));
@@ -416,7 +416,7 @@ static BOOL IrcCompatibilityMenu_Init(GameProc *proc, u32 *state, void *param, v
         IrcCompatibilityMenu_SetStep(wk, IrcCompatibilityMenu_StepMenu);
         break;
     }
-    GFL_SndBGMStopImmediate();
+    GFL_SoundBGMStopImmediate();
     CompatibleIrcSystem_SetCount(wk->param->sys, 0);
     return TRUE;
 }
@@ -453,9 +453,9 @@ static BOOL IrcCompatibilityMenu_Main(GameProc *proc, u32 *state, void *param, v
         if (GFL_FadeIsRunning()) {
             break;
         }
-        ClActor_SetAutoAnim(IrcCompatibilityMenuGraphic_GetActor(&wk->graphic, ACTOR_BACKGROUND), TRUE);
+        CellActor_SetAutoAnim(IrcCompatibilityMenuGraphic_GetActor(&wk->graphic, ACTOR_BACKGROUND), TRUE);
         IrcCompatibilityMenuScroll_Start(&wk->scroll);
-        GFL_SndBGMPlay(SEQ_ME_AISHOU_KIDOU, SND_CHANNEL_MASK_ALL);
+        GFL_SoundBGMPlay(SEQ_ME_AISHOU_KIDOU, SND_CHANNEL_MASK_ALL);
         *state = MAIN_RUN;
         break;
     case MAIN_RUN:
@@ -489,10 +489,10 @@ static void IrcCompatibilityMenuGraphic_Create(IrcCompatibilityMenuGraphic *grap
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetDisplayLayout(0);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysSetVRAMBanks(&sIrcCompatibilityMenuVRAMConfig);
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetDisplayLayout(0);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemSetVRAMBanks(&sIrcCompatibilityMenuVRAMConfig);
     IrcCompatibilityMenuCellActor_Init(&graphic->cellActor, &sIrcCompatibilityMenuVRAMConfig, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(IrcCompatibilityMenuGraphic_VBlank, graphic, 0);
 }
@@ -524,28 +524,28 @@ static void IrcCompatibilityMenuBG_Init(IrcCompatibilityMenuBG *bg, HeapID heapI
     ArcTool *arc;
     int i;
 
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sIrcCompatibilityMenuLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sIrcCompatibilityMenuLCDConfig);
     for (i = 0; i < BG_COUNT; i++) {
-        GFL_BGSysCreateBG(sIrcCompatibilityMenuBGs[i], &sIrcCompatibilityMenuBGSetups[i],
-                          sIrcCompatibilityMenuBGModes[i]);
-        GFL_BGSysClearBG(sIrcCompatibilityMenuBGs[i]);
-        GFL_BGSysSetBGEnabled(sIrcCompatibilityMenuBGs[i], TRUE);
+        GFL_BGSystemCreateBG(sIrcCompatibilityMenuBGs[i], &sIrcCompatibilityMenuBGSetups[i],
+                             sIrcCompatibilityMenuBGModes[i]);
+        GFL_BGSystemClearBG(sIrcCompatibilityMenuBGs[i]);
+        GFL_BGSystemSetBGEnabled(sIrcCompatibilityMenuBGs[i], TRUE);
     }
-    arc = GFL_ArcSysCreateFileHandle(ARCID_IRC_COMPAT, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_IRC_COMPAT, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, PALTYPE_MAIN_BG, 0, 0, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, PALTYPE_SUB_BG, 0, 0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 0, 3, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 0, 6, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 48, 4, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 42, 2, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 4, 3, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 4, 6, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 44, 4, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 43, 2, 0, 0, FALSE, heapId);
-    GFL_BGSysFillChar(5, 0, 1, 0);
-    bg->frameChars = GFL_BGSysLoadArcNCGRDynamic(arc, 49, 5, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 0, 3, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 0, 6, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 48, 4, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 42, 2, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 4, 3, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 4, 6, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 44, 4, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 43, 2, 0, 0, FALSE, heapId);
+    GFL_BGSystemFillChar(5, 0, 1, 0);
+    bg->frameChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 49, 5, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
     bg->vblankTask = GFL_VBlankTCBAdd(IrcCompatibilityMenuBG_VBlank, bg, 0);
 }
@@ -554,52 +554,53 @@ static void IrcCompatibilityMenuBG_Free(IrcCompatibilityMenuBG *bg) {
     int i;
 
     GFL_TCBRemove(bg->vblankTask);
-    GFL_BGSysFreeCharMemory(5, (u16)bg->frameChars, (u16)(bg->frameChars >> 16));
-    GFL_BGSysFreeFilledChar(5, 1, 0);
+    GFL_BGSystemFreeCharMemory(5, (u16)bg->frameChars, (u16)(bg->frameChars >> 16));
+    GFL_BGSystemFreeFilledChar(5, 1, 0);
     for (i = 0; i < BG_COUNT; i++) {
-        GFL_BGSysReleaseBG(sIrcCompatibilityMenuBGs[i]);
+        GFL_BGSystemReleaseBG(sIrcCompatibilityMenuBGs[i]);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
 }
 
 static void IrcCompatibilityMenuBG_VBlank(TCB *tcb, void *data) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
 static void IrcCompatibilityMenuCellActor_Init(IrcCompatibilityMenuCellActor *cellActor,
-                                               const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+                                               const BGSystemVRAMConfig *vramConfig, HeapID heapId) {
     ArcTool *arc;
-    ClActorSetup setup;
+    CellActorSetup setup;
     int i;
 
     MI_CpuFill8(cellActor, 0, sizeof(IrcCompatibilityMenuCellActor));
-    ClActSys_Create(&gClActSysSetupSplitScreens, vramConfig, heapId);
-    cellActor->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(cellActor->unit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_IRC_COMPAT, heapId);
-    cellActor->palette = ClActSys_LoadPltt(arc, 12, CLACT_VRAM_SUB, 0, heapId);
-    cellActor->chars = ClActSys_LoadChars(arc, 11, FALSE, CLACT_VRAM_SUB, heapId);
-    cellActor->cellAnims = ClActSys_LoadCellAnims(arc, 10, 9, heapId);
+    CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, vramConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(128, 0, heapId);
+    CellActorUnit_UseSystemRenderer(cellActor->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_IRC_COMPAT, heapId);
+    cellActor->palette = CellActorSystem_LoadPltt(arc, 12, CELL_ACTOR_VRAM_SUB, 0, heapId);
+    cellActor->chars = CellActorSystem_LoadChars(arc, 11, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
+    cellActor->cellAnims = CellActorSystem_LoadCellAnims(arc, 10, 9, heapId);
     GFL_ArcToolFree(arc);
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     for (i = 0; i < HEART_COUNT; i++) {
-        cellActor->actors[i] = ClActor_Create(cellActor->unit, cellActor->chars, cellActor->palette,
-                                              cellActor->cellAnims, &setup, CLACT_SURFACE_SUB, heapId);
-        ClActor_SetVisible(cellActor->actors[i], FALSE);
-        ClActor_SetBgPriority(cellActor->actors[i], 3);
-        ClActor_SetAutoAnim(cellActor->actors[i], TRUE);
+        cellActor->actors[i] = CellActor_Create(cellActor->unit, cellActor->chars, cellActor->palette,
+                                                cellActor->cellAnims, &setup, CELL_ACTOR_SURFACE_SUB, heapId);
+        CellActor_SetVisible(cellActor->actors[i], FALSE);
+        CellActor_SetBgPriority(cellActor->actors[i], 3);
+        CellActor_SetAutoAnim(cellActor->actors[i], TRUE);
     }
     setup.x = 129;
     setup.y = 104;
     setup.sequence = 15;
-    cellActor->actors[ACTOR_BACKGROUND] = ClActor_Create(cellActor->unit, cellActor->chars, cellActor->palette,
-                                                         cellActor->cellAnims, &setup, CLACT_SURFACE_SUB, heapId);
-    ClActor_SetVisible(cellActor->actors[ACTOR_BACKGROUND], TRUE);
-    ClActor_SetBgPriority(cellActor->actors[ACTOR_BACKGROUND], 2);
-    ClActor_SetAutoAnim(cellActor->actors[ACTOR_BACKGROUND], FALSE);
+    cellActor->actors[ACTOR_BACKGROUND] =
+        CellActor_Create(cellActor->unit, cellActor->chars, cellActor->palette, cellActor->cellAnims, &setup,
+                         CELL_ACTOR_SURFACE_SUB, heapId);
+    CellActor_SetVisible(cellActor->actors[ACTOR_BACKGROUND], TRUE);
+    CellActor_SetBgPriority(cellActor->actors[ACTOR_BACKGROUND], 2);
+    CellActor_SetAutoAnim(cellActor->actors[ACTOR_BACKGROUND], FALSE);
 }
 
 static void IrcCompatibilityMenuCellActor_Free(IrcCompatibilityMenuCellActor *cellActor) {
@@ -607,23 +608,23 @@ static void IrcCompatibilityMenuCellActor_Free(IrcCompatibilityMenuCellActor *ce
 
     for (i = 0; i < CELL_ACTOR_COUNT; i++) {
         if (cellActor->actors[i] != NULL) {
-            ClActor_Delete(cellActor->actors[i]);
+            CellActor_Delete(cellActor->actors[i]);
         }
     }
-    ClActSys_FreePltt(cellActor->palette);
-    ClActSys_FreeChars(cellActor->chars);
-    ClActSys_FreeCellAnims(cellActor->cellAnims);
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorSystem_FreePltt(cellActor->palette);
+    CellActorSystem_FreeChars(cellActor->chars);
+    CellActorSystem_FreeCellAnims(cellActor->cellAnims);
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(IrcCompatibilityMenuCellActor));
 }
 
 static void IrcCompatibilityMenuCellActor_Update(IrcCompatibilityMenuCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void IrcCompatibilityMenuCellActor_VBlank(IrcCompatibilityMenuCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static CellActor *IrcCompatibilityMenuCellActor_GetActor(IrcCompatibilityMenuCellActor *cellActor, int index) {
@@ -639,15 +640,15 @@ static void IrcCompatibilityMenuText_Init(IrcCompatibilityMenuText *text, HeapID
     GFL_TextRndInitColorIndexLUT();
     text->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
     text->queue = PrintQueue_CreateDefault(heapId);
-    text->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_COMPAT_MENU, heapId);
+    text->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_COMPAT_MENU, heapId);
     text->wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0, 0x20, heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0, 0x20, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0, 0x20, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0, 0x20, heapId);
 }
 
 static void IrcCompatibilityMenuText_Free(IrcCompatibilityMenuText *text) {
     GFL_WordSetSystemFree(text->wordSet);
-    GFL_MsgDataFree(text->msgData);
+    GFL_MessageDataFree(text->msgData);
     PrintQueue_Free(text->queue);
     GFL_FontFree(text->font);
     MI_CpuFill8(text, 0, sizeof(IrcCompatibilityMenuText));
@@ -673,27 +674,27 @@ static void IrcCompatibilityMenuWindow_Init(IrcCompatibilityMenuWindow *win, u8 
                                             u8 palette, HeapID heapId) {
     MI_CpuFill8(win, 0, sizeof(IrcCompatibilityMenuWindow));
     win->color = 15;
-    win->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, TRUE);
-    win->stringBuffer = GFL_StrBufCreate(255, heapId);
+    win->window = BmpWindow_CreateDynamic(bg, x, y, width, height, palette, TRUE);
+    win->stringBuffer = GFL_StringBufCreate(255, heapId);
     PrintWindow_Init(&win->printWindow, win->window);
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    BmpWin_TransferNow(win->window);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
+    BmpWindow_TransferNow(win->window);
 }
 
 static void IrcCompatibilityMenuWindow_InitWithColor(IrcCompatibilityMenuWindow *win, u8 bg, u8 x, u8 y, u8 width,
                                                      u8 height, u8 palette, u16 color, u8 fromEnd, HeapID heapId) {
     MI_CpuFill8(win, 0, sizeof(IrcCompatibilityMenuWindow));
     win->color = color;
-    win->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, fromEnd);
-    win->stringBuffer = GFL_StrBufCreate(255, heapId);
+    win->window = BmpWindow_CreateDynamic(bg, x, y, width, height, palette, fromEnd);
+    win->stringBuffer = GFL_StringBufCreate(255, heapId);
     PrintWindow_Init(&win->printWindow, win->window);
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    BmpWin_TransferNow(win->window);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
+    BmpWindow_TransferNow(win->window);
 }
 
 static void IrcCompatibilityMenuWindow_Free(IrcCompatibilityMenuWindow *win) {
-    GFL_StrBufFree(win->stringBuffer);
-    BmpWin_Free(win->window);
+    GFL_StringBufFree(win->stringBuffer);
+    BmpWindow_Free(win->window);
     MI_CpuFill8(win, 0, sizeof(IrcCompatibilityMenuWindow));
 }
 
@@ -708,8 +709,8 @@ static void IrcCompatibilityMenuWindow_PrintMessage(IrcCompatibilityMenuWindow *
     PrintQueue *queue = IrcCompatibilityMenuText_GetQueue(text);
     Font *font = IrcCompatibilityMenuText_GetFont(text);
 
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, win->stringBuffer);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
+    GFL_MessageDataLoadStringBuffer(msgData, msgId, win->stringBuffer);
     PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->stringBuffer, font);
 }
 
@@ -721,10 +722,10 @@ static void IrcCompatibilityMenuWindow_PrintMessageCentered(IrcCompatibilityMenu
     u16 x;
     u16 y;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, win->stringBuffer);
-    x = BmpWin_GetSizeX(win->window) * 4;
-    y = BmpWin_GetSizeY(win->window) * 4;
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
+    GFL_MessageDataLoadStringBuffer(msgData, msgId, win->stringBuffer);
+    x = BmpWindow_GetSizeX(win->window) * 4;
+    y = BmpWindow_GetSizeY(win->window) * 4;
     x -= (u16)(GFL_FontGetBlockWidth(win->stringBuffer, font, 0) / 2);
     y -= (u16)(GFL_FontGetBlockHeight(win->stringBuffer, font) / 2);
     PrintQueue_Clear(queue);
@@ -749,7 +750,7 @@ static void IrcCompatibilityMenu_StepConnect(IrcCompatibilityMenuWork *wk, u16 *
         IrcCompatibilityMenu_SetStep(wk, IrcCompatibilityMenu_StepReturn);
         IrcAppBar_Reset(wk->button);
         IrcAppBar_SetLabel(wk->button, IRC_APPBAR_LABEL_CANCEL);
-        GFL_BGSysLoadScr(0);
+        GFL_BGSystemLoadScript(0);
         IrcCompatibilityMenuWindow_PrintMessage(&wk->messageWindow, &wk->text, IrCompatMenu_Text_TapMenuTouchScreen, 0,
                                                 0);
         IrcCompatibilityMenuButtons_Reset(&wk->buttons);
@@ -764,7 +765,7 @@ static void IrcCompatibilityMenu_StepConnect(IrcCompatibilityMenuWork *wk, u16 *
         if (!CompatibleIrcSystem_StartNet(wk->param->sys)) {
             break;
         }
-        GFL_SndSEPlay(SEQ_SE_SYS_21);
+        GFL_SoundSEPlay(SEQ_SE_SYS_21);
         IrcAppBar_SetActive(wk->button, TRUE);
         *state = CONNECT_START_NEGOTIATION;
         break;
@@ -847,7 +848,7 @@ static void IrcCompatibilityMenu_StepConnect(IrcCompatibilityMenuWork *wk, u16 *
         if (wk->timer < CONNECTED_FRAMES) {
             break;
         }
-        GFL_SndSEPlay(SEQ_SE_SYS_12);
+        GFL_SoundSEPlay(SEQ_SE_SYS_12);
         IrcCompatibilityMenuWindow_PrintMessage(&wk->messageWindow, &wk->text,
                                                 IrCompatMenu_Text_YouveCreatedInfraredConnection, 0, 0);
         *state = CONNECT_WAIT_FINISH;
@@ -1021,18 +1022,18 @@ static void IrcCompatibilityMenuButtons_Init(IrcCompatibilityMenuButtons *button
         GFLBitmap *bitmap;
 
         buttons->windows[i] =
-            BmpWin_CreateDynamic(bg, def->x + 4, def->y + 1, def->width - 8, def->height - 2, def->palette, TRUE);
-        GFL_BitmapFill(BmpWin_GetBitmap(buttons->windows[i]), 4);
-        BmpWin_TransferNow(buttons->windows[i]);
-        label = GFL_MsgDataLoadStrbufNew(IrcCompatibilityMenuText_GetMessageData(text), def->msgId);
+            BmpWindow_CreateDynamic(bg, def->x + 4, def->y + 1, def->width - 8, def->height - 2, def->palette, TRUE);
+        GFL_BitmapFill(BmpWindow_GetBitmap(buttons->windows[i]), 4);
+        BmpWindow_TransferNow(buttons->windows[i]);
+        label = GFL_MessageDataLoadStringBufferNew(IrcCompatibilityMenuText_GetMessageData(text), def->msgId);
         GFL_TextRndUpdateColorIndexLUT(15, 14, 4);
         width = GFL_FontGetBlockWidth(label, IrcCompatibilityMenuText_GetFont(text), 0);
         height = GFL_FontGetBlockHeight(label, IrcCompatibilityMenuText_GetFont(text));
-        bitmap = BmpWin_GetBitmap(buttons->windows[i]);
+        bitmap = BmpWindow_GetBitmap(buttons->windows[i]);
         GFL_TextRendererDrawToBitmap(bitmap, (def->width - 8) * 4 - width / 2, (def->height - 2) * 4 - height / 2,
                                      label, IrcCompatibilityMenuText_GetFont(text));
-        GFL_StrBufFree(label);
-        BmpWin_FlushChar(buttons->windows[i]);
+        GFL_StringBufFree(label);
+        BmpWindow_FlushChar(buttons->windows[i]);
     }
     GFL_TextRndResetColorIndexLUT();
 }
@@ -1041,14 +1042,14 @@ static void IrcCompatibilityMenuButtons_Free(IrcCompatibilityMenuButtons *button
     int i;
 
     for (i = 0; i < buttons->count; i++) {
-        BmpWin_Free(buttons->windows[i]);
+        BmpWindow_Free(buttons->windows[i]);
     }
     GFL_BMN_Delete(buttons->manager);
     MI_CpuFill8(buttons, 0, sizeof(IrcCompatibilityMenuButtons));
 }
 
 static inline u8 IrcCompatibilityMenuButtons_GetBG(const IrcCompatibilityMenuButtons *buttons, u32 index) {
-    return BmpWin_GetBGIndex(buttons->windows[index]);
+    return BmpWindow_GetBGIndex(buttons->windows[index]);
 }
 
 // Runs the buttons: a touched button flashes for a few frames, and then counts as pressed
@@ -1057,7 +1058,7 @@ static void IrcCompatibilityMenuButtons_Update(IrcCompatibilityMenuButtons *butt
     case BUTTONS_IDLE:
         buttons->pressed = 0;
         if (GFL_BMN_Main(buttons->manager) && buttons->enabled) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             buttons->frame = 0;
             buttons->state = BUTTONS_FLASH;
         }
@@ -1083,11 +1084,11 @@ static void IrcCompatibilityMenuButtons_Update(IrcCompatibilityMenuButtons *butt
             break;
         }
         if (flash == 0) {
-            GFL_BGSysSetScrPaletteNo(bg, x, y, width, height, normalPalette);
-            GFL_BGSysLoadScr(bg);
+            GFL_BGSystemSetScriptPaletteNumber(bg, x, y, width, height, normalPalette);
+            GFL_BGSystemLoadScript(bg);
         } else {
-            GFL_BGSysSetScrPaletteNo(bg, x, y, width, height, flashPalette);
-            GFL_BGSysLoadScr(bg);
+            GFL_BGSystemSetScriptPaletteNumber(bg, x, y, width, height, flashPalette);
+            GFL_BGSystemLoadScript(bg);
         }
         buttons->frame++;
         if (buttons->frame >= 16) {
@@ -1126,7 +1127,7 @@ static void IrcCompatibilityMenuButtons_Reset(IrcCompatibilityMenuButtons *butto
     buttons->state = 0;
     buttons->pressed = 0;
     for (i = 0; i < buttons->count; i++) {
-        u8 bg = BmpWin_GetBGIndex(buttons->windows[i]);
+        u8 bg = BmpWindow_GetBGIndex(buttons->windows[i]);
         const IrcCompatibilityMenuButtonDef *def = &buttons->defs[i];
         u8 x = def->x;
         u8 y = def->y;
@@ -1142,8 +1143,8 @@ static void IrcCompatibilityMenuButtons_Reset(IrcCompatibilityMenuButtons *butto
             palette = 4;
             break;
         }
-        GFL_BGSysSetScrPaletteNo(bg, x, y, width, height, palette);
-        GFL_BGSysLoadScr(bg);
+        GFL_BGSystemSetScriptPaletteNumber(bg, x, y, width, height, palette);
+        GFL_BGSystemLoadScript(bg);
     }
 }
 
@@ -1157,8 +1158,8 @@ static void IrcCompatibilityMenuButtons_Callback(u32 button, u32 event, void *wo
 
 static void IrcCompatibilityMenuScroll_Init(IrcCompatibilityMenuScroll *scroll, HeapID heapId) {
     MI_CpuFill8(scroll, 0, sizeof(IrcCompatibilityMenuScroll));
-    GFL_BGSysMoveBGReq(4, BG_MOVE_SET_Y, SCROLL_DISTANCE);
-    GFL_BGSysMoveBGReq(7, BG_MOVE_SET_Y, SCROLL_DISTANCE);
+    GFL_BGSystemMoveBGRequest(4, BG_MOVE_SET_Y, SCROLL_DISTANCE);
+    GFL_BGSystemMoveBGRequest(7, BG_MOVE_SET_Y, SCROLL_DISTANCE);
 }
 
 static void IrcCompatibilityMenuScroll_Free(IrcCompatibilityMenuScroll *scroll) {
@@ -1170,8 +1171,8 @@ static void IrcCompatibilityMenuScroll_Update(IrcCompatibilityMenuScroll *scroll
         if (IrcCompatibilityMenuEase_Update(&scroll->ease)) {
             scroll->active = FALSE;
         }
-        GFL_BGSysMoveBGReq(4, BG_MOVE_SET_Y, SCROLL_DISTANCE - scroll->ease.current);
-        GFL_BGSysMoveBGReq(7, BG_MOVE_SET_Y, SCROLL_DISTANCE - scroll->ease.current);
+        GFL_BGSystemMoveBGRequest(4, BG_MOVE_SET_Y, SCROLL_DISTANCE - scroll->ease.current);
+        GFL_BGSystemMoveBGRequest(7, BG_MOVE_SET_Y, SCROLL_DISTANCE - scroll->ease.current);
     }
 }
 
@@ -1182,7 +1183,7 @@ static void IrcCompatibilityMenuScroll_Start(IrcCompatibilityMenuScroll *scroll)
 
 static void IrcCompatibilityMenuHeart_Init(IrcCompatibilityMenuHeart *heart, CellActor *actor, BOOL isSpecial,
                                            HeapID heapId) {
-    ClActorPos pos;
+    CellActorPosition pos;
     u16 sequence;
 
     MI_CpuFill8(heart, 0, sizeof(IrcCompatibilityMenuHeart));
@@ -1192,13 +1193,13 @@ static void IrcCompatibilityMenuHeart_Init(IrcCompatibilityMenuHeart *heart, Cel
     } else {
         sequence = 12;
     }
-    ClActor_SetSequence(heart->actor, sequence);
+    CellActor_SetSequence(heart->actor, sequence);
     IrcCompatibilityMenuHeart_Reset(heart);
     pos.x = heart->startX;
     pos.y = heart->startY;
-    ClActor_SetSurfacePos(heart->actor, &pos, TRUE);
-    ClActor_SetVisible(heart->actor, TRUE);
-    ClActor_SetAnimTime(heart->actor, GFL_RandomLCAlt(1 << 13));
+    CellActor_SetSurfacePosition(heart->actor, &pos, TRUE);
+    CellActor_SetVisible(heart->actor, TRUE);
+    CellActor_SetAnimTime(heart->actor, GFL_RandomLCAlt(1 << 13));
 }
 
 static void IrcCompatibilityMenuHeart_Free(IrcCompatibilityMenuHeart *heart) {
@@ -1206,7 +1207,7 @@ static void IrcCompatibilityMenuHeart_Free(IrcCompatibilityMenuHeart *heart) {
 }
 
 static void IrcCompatibilityMenuHeart_Update(IrcCompatibilityMenuHeart *heart) {
-    ClActorPos pos;
+    CellActorPosition pos;
     int diff = heart->x - heart->startX;
     s8 sign = diff / (diff < 0 ? -diff : diff);
 
@@ -1216,7 +1217,7 @@ static void IrcCompatibilityMenuHeart_Update(IrcCompatibilityMenuHeart *heart) {
     sign = diff / (diff < 0 ? -diff : diff);
     diff = diff < 0 ? -diff : diff;
     pos.y = heart->startY + sign * (diff * heart->frame / heart->duration);
-    ClActor_SetSurfacePos(heart->actor, &pos, TRUE);
+    CellActor_SetSurfacePosition(heart->actor, &pos, TRUE);
     if (heart->frame++ > heart->duration) {
         IrcCompatibilityMenuHeart_Reset(heart);
     }

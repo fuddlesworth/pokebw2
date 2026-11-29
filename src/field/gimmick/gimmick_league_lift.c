@@ -64,13 +64,13 @@ void GimmickLeagueLift_PlayLiftAnim(Field *field) {
     FieldExpObjAnm *anm;
 
     system = Field_GetExpObjSystem(field);
-    FieldExpObj_SetAnm(system, 0, 0, 0, TRUE);
-    anm = FieldExpObj_GetAnmInfo(system, 0, 0, 0);
-    FieldExpObjAnm_SetLooped(anm, FALSE);
+    FieldExpObj_SetAnim(system, 0, 0, 0, TRUE);
+    anm = FieldExpObj_GetAnimInfo(system, 0, 0, 0);
+    FieldExpObjAnim_SetLooped(anm, FALSE);
 }
 
 void GimmickLeagueLift_StopLiftAnim(Field *field) {
-    FieldExpObj_SetAnm(Field_GetExpObjSystem(field), 0, 0, 0, FALSE);
+    FieldExpObj_SetAnim(Field_GetExpObjSystem(field), 0, 0, 0, FALSE);
 }
 
 BOOL GimmickLeagueLift_IsLiftAnimDone(Field *field) {
@@ -80,8 +80,8 @@ BOOL GimmickLeagueLift_IsLiftAnimDone(Field *field) {
 
     system = Field_GetExpObjSystem(field);
     for (i = 0; i < 1; i++) {
-        anm = FieldExpObj_GetAnmInfo(system, 0, 0, i);
-        if (!FieldExpObjAnm_IsPlaybackFinished(anm)) {
+        anm = FieldExpObj_GetAnimInfo(system, 0, 0, i);
+        if (!FieldExpObjAnim_IsPlaybackFinished(anm)) {
             return FALSE;
         }
     }
@@ -95,7 +95,7 @@ void GimmickLeagueLift_HideArrivalModel(Field *field) {
     system = Field_GetExpObjSystem(field);
     FieldExpObj_SetActorHidden(system, 0, 1, TRUE);
     for (i = 0; i < 2; i++) {
-        FieldExpObj_SetAnm(system, 0, 1, i, FALSE);
+        FieldExpObj_SetAnim(system, 0, 1, i, FALSE);
     }
 }
 
@@ -108,11 +108,11 @@ void GimmickLeagueLift_PlayArrivalModel(Field *field) {
     system = Field_GetExpObjSystem(field);
     FieldExpObj_SetActorHidden(system, 0, 1, FALSE);
     for (i = 0; i < 2; i++) {
-        FieldExpObj_SetAnm(system, 0, 1, i, TRUE);
+        FieldExpObj_SetAnim(system, 0, 1, i, TRUE);
     }
     for (j = 0; j < 2; j++) {
-        anm = FieldExpObj_GetAnmInfo(system, 0, 1, j);
-        FieldExpObjAnm_SetLooped(anm, FALSE);
+        anm = FieldExpObj_GetAnimInfo(system, 0, 1, j);
+        FieldExpObjAnim_SetLooped(anm, FALSE);
     }
 }
 
@@ -123,8 +123,8 @@ BOOL GimmickLeagueLift_IsArrivalModelDone(Field *field) {
 
     system = Field_GetExpObjSystem(field);
     for (i = 0; i < 2; i++) {
-        anm = FieldExpObj_GetAnmInfo(system, 0, 1, i);
-        if (!FieldExpObjAnm_IsPlaybackFinished(anm)) {
+        anm = FieldExpObj_GetAnimInfo(system, 0, 1, i);
+        if (!FieldExpObjAnim_IsPlaybackFinished(anm)) {
             return FALSE;
         }
     }

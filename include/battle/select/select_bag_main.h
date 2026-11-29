@@ -27,7 +27,7 @@ enum {
 // Why a Poké Ball can't be thrown (BattleBagParam.ballError), each with its message
 enum {
     BATTLE_BAG_BALL_OK,
-    // The party and the boxes are full (BTL_SETUP_FLAG_BOXES_FULL)
+    // The party and the boxes are full (BATTLE_SETUP_FLAG_BOXES_FULL)
     BATTLE_BAG_BALL_BOXES_FULL,
     // Two wild Pokémon are left
     BATTLE_BAG_BALL_TWO_TARGETS,
@@ -35,7 +35,7 @@ enum {
     BATTLE_BAG_BALL_NOT_FOCUSED,
     // The wild Pokémon is out of sight, as in the middle of Fly or Dig
     BATTLE_BAG_BALL_HIDDEN,
-    // Ghetsis's device blocks them (BTL_SETUP_FLAG_NO_BALLS)
+    // Ghetsis's device blocks them (BATTLE_SETUP_FLAG_NO_BALLS)
     BATTLE_BAG_BALL_BLOCKED,
 };
 
@@ -154,7 +154,7 @@ struct BBagWork {
     PaletteFade *paletteFade;                   // 0x008
     MsgData *msgData;                           // 0x00c
     WordSet *wordSet;                           // 0x010
-    StrBuf *strBuf;                             // 0x014
+    StrBuf *stringBuf;                          // 0x014
     PrintQueue *printQueue;                     // 0x018
     PrintStream *printStream;                   // 0x01c
     BOOL streamAdvanced;                        // 0x020
@@ -176,7 +176,7 @@ struct BBagWork {
     u8 animActive;                           // 0x527
     u8 padding528[8];                        // 0x528  never accessed
     u8 seq;                                  // 0x530  a BBAG_STATE_*
-    u8 nextSeq;                              // 0x531  taken after the button animation or the message
+    u8 nextSequence;                         // 0x531  taken after the button animation or the message
     u8 page;                                 // 0x532  a BBAG_PAGE_*
     u8 pocket;                               // 0x533
     s8 pageStep;                             // 0x534  -1 or 1
@@ -186,8 +186,8 @@ struct BBagWork {
     u8 padding53e[2];                        // 0x53e  never accessed
     u16 lastItem;                            // 0x540
     u8 lastPocket;                           // 0x542
-    u32 charRes[9];                          // 0x544
-    u32 plttRes[9];                          // 0x568
+    u32 charResource[9];                     // 0x544
+    u32 plttResource[9];                     // 0x568
     u32 cellRes[3];                          // 0x58c
     BOOL cursorVisible;                      // 0x598
     const u8 *flushList;                     // 0x59c  window indices ending in 0xff

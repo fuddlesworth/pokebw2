@@ -366,7 +366,7 @@ GameEvent *EventGameTransition_CreateWipeInEventRight(GameSystem *gsys, Field *f
 }
 
 GameEvent *EventGameTransition_StartFadeOutByFacing(GameSystem *gsys, Field *field) {
-    switch (FieldPlayer_GetFaceDir(Field_GetPlayer(field))) {
+    switch (FieldPlayer_GetFaceDirection(Field_GetPlayer(field))) {
     case DIR_LEFT:
     default:
         return EventGameTransition_CreateWipeOutEventLeft(gsys, field);
@@ -380,7 +380,7 @@ GameEvent *EventGameTransition_StartFadeOutByFacing(GameSystem *gsys, Field *fie
 }
 
 GameEvent *EventGameTransition_StartFadeInByFacing(GameSystem *gsys, Field *field) {
-    switch (FieldPlayer_GetFaceDir(Field_GetPlayer(field))) {
+    switch (FieldPlayer_GetFaceDirection(Field_GetPlayer(field))) {
     case DIR_LEFT:
     default:
         return EventGameTransition_CreateWipeInEventLeft(gsys, field);
@@ -446,7 +446,7 @@ GameEventReturnCode EventGameTransition_RunFadeIn(GameEvent *event, u32 *state, 
 GameEventReturnCode setupScreenForEnterBuilding(GameEvent *event, u32 *state, void *data) {
     TransitionEvent *work = data;
     if (*state == 0) {
-        BGSysLCDConfig config;
+        BGSystemLCDConfig config;
         GFL_FadeSet(work->fadeMode, 0, 16, -1);
         FieldLensFlare_Cancel(Field_GetLensFlare(work->field));
         GX_SetBankForLCDC(8);
@@ -454,11 +454,11 @@ GameEventReturnCode setupScreenForEnterBuilding(GameEvent *event, u32 *state, vo
         OS_WaitVBlankIntr();
         OS_WaitVBlankIntr();
         config = gEnterBuildingLCDConfig;
-        GFL_BGSysSetLCDConfig(&config);
+        GFL_BGSystemSetLCDConfig(&config);
         reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x4084;
         GX_SetBankForBG(GX_VRAM_BG_128_D);
-        GFL_BGSysSetBGPriority(2, 0);
-        GFL_BGSysSetBGEnabled(2, TRUE);
+        GFL_BGSystemSetBGPriority(2, 0);
+        GFL_BGSystemSetBGEnabled(2, TRUE);
         setBuildingEnterVBlankCallback();
         return GAMEEVENT_DONE;
     }
@@ -486,9 +486,9 @@ GameEventReturnCode EventGameTransition_RunDefaultFadeIn(GameEvent *event, u32 *
     case BUILDING_FADE_IN_START:
         Field_SetEffectRunningFlag(work->field, TRUE);
         work->alpha = 16;
-        GFL_BGSysSetBGPriority(2, 0);
-        GFL_BGSysSetBGPriority(0, 1);
-        GFL_BGSysSetBGEnabled(0, TRUE);
+        GFL_BGSystemSetBGPriority(2, 0);
+        GFL_BGSystemSetBGPriority(0, 1);
+        GFL_BGSystemSetBGEnabled(0, TRUE);
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG0, work->alpha, 0);
         GFL_FadeSet(work->fadeMode, 16, 0, -1);
         FieldLensFlare_Cancel(Field_GetLensFlare(work->field));
@@ -500,7 +500,7 @@ GameEventReturnCode EventGameTransition_RunDefaultFadeIn(GameEvent *event, u32 *
             G2_ChangeBlendAlpha(alpha, 16 - alpha);
             break;
         }
-        GFL_BGSysSetBGEnabled(2, FALSE);
+        GFL_BGSystemSetBGEnabled(2, FALSE);
         GX_SetBankForLCDC(8);
         MIi_CpuClearFast(0, (void *)0x6800000, 0x20000);
         GX_DisableBankForLCDC();
@@ -517,7 +517,7 @@ GameEventReturnCode EventGameTransition_RunDefaultFadeIn(GameEvent *event, u32 *
         (*state)++;
         break;
     case BUILDING_FADE_IN_PALETTES: {
-        FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(work->field);
+        FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(work->field);
         if (!MessageBGPrinter_IsSetupDone(messageBGSystem)) {
             break;
         }
@@ -526,11 +526,11 @@ GameEventReturnCode EventGameTransition_RunDefaultFadeIn(GameEvent *event, u32 *
         break;
     }
     case BUILDING_FADE_IN_SYSTEM_FRAME:
-        MessageBGPrinter_LoadWindowGraphicsStep(Field_GetMsgBGSys(work->field), MESSAGE_BG_LOAD_SYSTEM_FRAME);
+        MessageBGPrinter_LoadWindowGraphicsStep(Field_GetMessageBGSystem(work->field), MESSAGE_BG_LOAD_SYSTEM_FRAME);
         (*state)++;
         break;
     case BUILDING_FADE_IN_LIST_FRAME:
-        MessageBGPrinter_LoadWindowGraphicsStep(Field_GetMsgBGSys(work->field), MESSAGE_BG_LOAD_LIST_FRAME);
+        MessageBGPrinter_LoadWindowGraphicsStep(Field_GetMessageBGSystem(work->field), MESSAGE_BG_LOAD_LIST_FRAME);
         (*state)++;
         break;
     case BUILDING_FADE_IN_EMPTY:
@@ -836,11 +836,11 @@ GameEventReturnCode EventGameTransition_RunFadeInWithBgRestore(GameEvent *event,
 }
 
 void FieldG3D_SetLCDConfigKeepBGs(Field *field) {
-    u32 enabledA = GFL_BGSysGetEnabledBGsA();
-    u32 enabledB = GFL_BGSysGetEnabledBGsB();
+    u32 enabledA = GFL_BGSystemGetEnabledBGsA();
+    u32 enabledB = GFL_BGSystemGetEnabledBGsB();
     FieldG2D_SetLCDConfig();
-    GFL_BGSysSetEnabledBGsA(enabledA);
-    GFL_BGSysSetEnabledBGsB(enabledB);
+    GFL_BGSystemSetEnabledBGsA(enabledA);
+    GFL_BGSystemSetEnabledBGsB(enabledB);
 }
 
 void EventGameTransition_ResetBgAffine(Field *field) {

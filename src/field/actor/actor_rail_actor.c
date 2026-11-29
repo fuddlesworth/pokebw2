@@ -80,7 +80,7 @@ static BOOL RailJump_Update(FieldActor *actor) {
     SetActorInitialGPositionToNowGPosition(actor);
     FieldActor_SetDrawStatus(actor, DRAW_STATUS_STOP);
     FieldActor_NextActionCommandState(actor);
-    GFL_SndSEPlay(SEQ_SE_FLD_10);
+    GFL_SoundSEPlay(SEQ_SE_FLD_10);
     return TRUE;
 }
 

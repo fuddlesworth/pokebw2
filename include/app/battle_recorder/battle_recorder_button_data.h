@@ -83,7 +83,7 @@ typedef struct {
 } BattleRecorderButtonDataSetup;
 
 BrBtnDataSys *BattleRecorderButtonData_Init(const BattleRecorderButtonDataSetup *cp_setup, HeapID heapId);
-void BattleRecorderButtonData_Exit(BrBtnDataSys *p_wk);
+void BattleRecorderButtonData_Exit(BrBtnDataSys *p_work);
 const BattleRecorderButtonData *BattleRecorderButtonData_GetData(const BrBtnDataSys *cp_work, int menuID, u16 buttonID);
 // The number of buttons of a menu, and the most any menu has
 u16 BattleRecorderButtonData_GetNumber(const BrBtnDataSys *cp_work, int menuID);

@@ -255,7 +255,7 @@ code loads it, in English with Game Freak's abbreviations spelled out (`delete_s
 `TEXT_BANK_POKEWOOD_BRIEFING_MOVIE_00`, `TEXT_BANK_POKEWOOD_BRIEFING_MOVIE_00 + movie`);
 the others keep their number until code that loads them is known (`0009.txt` for `TEXT_BANK_0009`). To rename one, rename its constant with `rename_constant.py`, which renames the file, its message IDs
 and its header with it (`TEXT_BANK_0377` to `TEXT_BANK_TOWN_MAP` made `Bank0377_Text_FlyWhere` `TownMap_Text_FlyWhere`).
-Both versions have the same text. The code names a message file by its constant too: `GFL_MsgSysLoadData(FALSE,
+Both versions have the same text. The code names a message file by its constant too: `GFL_MessageSystemLoadData(FALSE,
 ARCID_SYSTEM_MESSAGE, TEXT_BANK_TRADE_NAMES, heapId)`, from `constants/text_banks.h` and `constants/script_text_banks.h`.
 
 ### Easy chat words
@@ -428,7 +428,7 @@ there; the packer uses the regular file for those entries, so an edit of one sho
 sprites' follow Black and White's species data instead (`MusicalMultiCellSprite_GetDataIDBase`), so a form's `musical/` is where
 it has one. `egg/` holds the egg's sprites and icon, which every egg shows, and `species_icon.png`, the icon file of
 `SPECIES_EGG` itself; Manaphy's egg is `manaphy/egg/`. The Substitute doll is `shared/substitute/`
-(`BtlvMcss_SetSubstitute`), and `shared/substitute/musical/` is Black and White's copy, which nothing loads.
+(`BattleViewMultiCellSprite_SetSubstitute`), and `shared/substitute/musical/` is Black and White's copy, which nothing loads.
 
 `cry.wav` is mono PCM8 at the game's sample rate; the packer also accepts mono PCM16 edits and different lengths.
 `cry_volume` in each species' `data.json` is the game's 0–127 playback volume; the egg, the bad egg and the
@@ -736,7 +736,7 @@ its party (`a/0/9/2`), and `tools/data/trainer_data.py pack` builds both archive
 
 A trainer's `name` and `messages` go into the text (see [Text](#text)). The messages are also the trainer message table
 (`a/0/8/9`), which pairs each with its trainer and type (0 before the battle, 1 when the trainer loses, 8 when it wins,
-and other moments by number), and its offsets for each trainer (`a/0/9/0`), which `TrainerMsg_Load` reads; the packer
+and other moments by number), and its offsets for each trainer (`a/0/9/0`), which `TrainerMessage_Load` reads; the packer
 writes both, with the trainers in the order of `res/trainers/data/message_order.json`, then any others that have messages. A
 party either gives every Pokémon an `item` or none, and `moves` or none; the packer sets the record's party kind
 (`PARTY_ITEMS`, `PARTY_MOVES`) from that, and a Pokémon without moves gets the moves of its level. `ai_flags` are the
@@ -787,7 +787,7 @@ res/trainers/sprites` writes the directories again.
 
 ## Wild encounters
 
-Each wild encounter table (`a/1/2/7`, which a zone's header names, `GetZoneEncID`) is `res/field/encounters/<table>.json`,
+Each wild encounter table (`a/1/2/7`, which a zone's header names, `GetZoneEncounterID`) is `res/field/encounters/<table>.json`,
 named after its constant in `generated/encounters.txt` (`striaton_city.json` for `ENCOUNTERS_STRIATON_CITY`),
 which names the tables after the place of the first zone that has them. `tools/data/encounter_data.py pack`
 builds each version's archive in the order of the list, and `res/field/encounters/encounters.schema.json` documents each
@@ -945,9 +945,9 @@ archives, and `res/trainers/facilities/facility.schema.json` and `set.schema.jso
 
 `FACILITIES` in `facility_data.py` says which archives and message files are a facility's: the Battle Subway (`a/2/1/2`
 and `a/2/1/1`, whose trainers' names are system message file 15 and their three messages each file 376), which the Trial
-House also uses (`BtlInst_MakeRomTrainerAndTeam`); the Black Tower, White Treehollow in White 2 (`a/2/6/2` and `a/2/6/1`, which
+House also uses (`BattleInst_MakeRomTrainerAndTeam`); the Black Tower, White Treehollow in White 2 (`a/2/6/2` and `a/2/6/1`, which
 `InfinityDungeon_CreateBattleEvent` reads, with the trainers' names in file 53, stored compressed, and no messages); and the Pokémon
-World Tournament. Its tournaments each pick one of three pools of trainers by `WbtTournamentInfo`'s `unk5`, from the
+World Tournament. Its tournaments each pick one of three pools of trainers by `WorldTournamentTournamentInfo`'s `unk5`, from the
 base archives 248, 251 and 254 (`tournament/world_tournament/world_tournament_tool.c`): `pwt_regular` (Driftveil, Download, Rental and Mix), `pwt_leaders` (the
 Unova, Kanto, Johto, Hoenn and Sinnoh Leaders) and `pwt_masters` (Champions, World Leaders, Type Expert, Rental Master
 and Mix Master). A pool's base archive gives each trainer a `single_set`, which `func_ov134_021f0258` uses when the
@@ -961,7 +961,7 @@ its sets at random, and the facility sets the level and IVs. The sets are a pool
 they are files of their own that trainers name.
 
 The tournament's own table of its Trainers is `res/trainers/facilities/pwt_trainers.json` (`a/2/4/7`,
-`ARCID_WBT_TOOL`, `WorldTournamentTrainer` in `tournament/world_tournament/world_tournament.h`), which `WbtTrainers_Load` reads: for each, the tournaments it takes
+`ARCID_WBT_TOOL`, `WorldTournamentTrainer` in `tournament/world_tournament/world_tournament.h`), which `WorldTournamentTrainers_Load` reads: for each, the tournaments it takes
 part in, the type the Type Expert Tournament picks it for, its trainer class and the music of its battle and its win,
 by their constants, and the values that `tournament/world_tournament/world_tournament_make_match.c` gives its entrant. `tools/data/pwt_trainer_data.py` packs
 it, the same in both versions, and `pwt_trainers.schema.json` describes the fields.
@@ -979,7 +979,7 @@ stage's edge color and its models and animations, two to a variant, the two side
 
 The battle regulations (`a/1/0/6`, `ARCID_REGULATION`) are `res/battle/regulations/<n>.json`, regulation n, which the
 Union Room, the Wi-Fi and wireless battles, the Battle Subway and Pokéstar Studios load by number
-(`PokeRegulation_Load`): its name, a message of `battle_type_names.txt`; how many Pokémon a team enters;
+(`PokemonRegulation_Load`): its name, a message of `battle_type_names.txt`; how many Pokémon a team enters;
 the level and how it applies; whether a team may have two of a species or of a held item; the banned species and items;
 the species a team must have; the Wonder Launcher; whether nicknames are kept and the partners' teams shown; the
 selection's time limit; the battle type; and how many battles may be played. `tools/data/regulation_data.py` packs
@@ -1179,8 +1179,8 @@ sets, replacing the last with gray; and its billboard actors' material colors, a
 diffuse, ambient, specular and emission colors. `tools/data/area_color_data.py` packs both, the same in both versions,
 and `edge_colors.schema.json` and `actor_material_colors.schema.json` describe them. The zones where Flash can be used
 are in `res/field/flash/flash.json` (`a/1/4/9`, `ARCID_MAPEFF_SKILL_TBL`), which `GetZoneFlashFlags` looks a zone up
-in: each zone by its constant and whether it allows Flash (`FLD_FLASH_ALLOW`) or is lit as if it had been used
-(`FLD_FLASH_ACTIVE`). `tools/data/flash_data.py` packs it, the same in both versions.
+in: each zone by its constant and whether it allows Flash (`FIELD_FLASH_ALLOW`) or is lit as if it had been used
+(`FIELD_FLASH_ACTIVE`). `tools/data/flash_data.py` packs it, the same in both versions.
 
 A zone can have a lighting set of its own instead of its area's: `res/lighting/zones/zones.json` is the table of such
 zones (the last file of `a/0/8/1`, `ARCID_ZONE_LIGHT_TABLE`), each with its set, `res/lighting/zones/<n>.json`, a set
@@ -1266,7 +1266,7 @@ its field effect and its category, and its kind and rank decide when Mr. Medal h
 `type_species.schema.json` describe the fields.
 
 The Funfest Missions are `res/funfest/missions.json`, files 0 and 1 of `a/2/8/9` (`ARCID_FMISSION_DATA`), each
-mission's header and parameters (`entralink/funfest_mission/funfest_mission_data.h`), which `FestMission_Load` copies into the mission's
+mission's header and parameters (`entralink/funfest_mission/funfest_mission_data.h`), which `FunfestMission_Load` copies into the mission's
 config: its goal's and result's messages of `res/text/system/funfest_missions.txt` by ID, its target,
 a species by its constant where its kind says so, its reward and second item and the event flag it needs by their
 constants, and the time and score of each of its four levels. `res/funfest/species_lists.json` is the archive's other
@@ -1295,7 +1295,7 @@ last, and the packer checks the names against the text. `tools/data/geonet_place
 both versions, and `countries.schema.json` and `regions.schema.json` describe the fields.
 
 The Join Avenue's tables are `res/join_avenue/<table>.json`, the 13 files of `a/2/4/4` (`ARCID_RESORT_BINARY`), each
-rows of u16 columns that `ResortBinary_Load` reads (`system/join_avenue/join_avenue_binary.h`), as a list of its rows with each column
+rows of u16 columns that `JoinAvenueBinary_Load` reads (`system/join_avenue/join_avenue_binary.h`), as a list of its rows with each column
 by name: the people's scripts, the shops (whose `patch_odd` and `patch_even` name the land patches above) and their
 goods, the occupants' places, the people's types, the avenue's NPCs and their texts, its ranks, the raffles, the
 visitors, the points of a visit by trainer type and by shop kind and day, and the groups of visits. Columns the code
@@ -1328,8 +1328,8 @@ has, the director, whose message file the movie's messages are of, the turn limi
 rule and the species the rule targets, each side's trainer class for each sex of the player, the music, the events and
 messages by turn, and its twelve scenes, each with its trigger, its score, its messages by step and the choices it
 offers. Every value is a halfword, -1 for none, and the fields that nothing reads keep their C names. The archive's
-last file, after the movies', is `res/pokewood/default_record.bin`, a recorded movie (`PokewoodBlock`, a battle
-recording) that `loadPokewoodAndCheck` loads. `tools/data/pokewood_data.py` packs both archives, the same in both
+last file, after the movies', is `res/pokewood/default_record.bin`, a recorded movie (`PokestarBlock`, a battle
+recording) that `loadPokestarAndCheck` loads. `tools/data/pokewood_data.py` packs both archives, the same in both
 versions, and `res/pokewood/cast.schema.json` and `movie.schema.json` describe the fields.
 
 The cut-ins that the movies' battles play after some scenes (`a/2/7/5`, `ARCID_POKEWOOD_CUTIN_SCRIPT`,

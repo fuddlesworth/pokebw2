@@ -200,7 +200,7 @@ u8 PaletteFade_StartFade(PaletteFade *fade, u16 bufferMask, u16 paletteMask, s8 
             fade->taskActive = TRUE;
             fade->state = PALFADE_STATE_ACTIVE;
             fade->stopRequested = FALSE;
-            GFL_TCBMgrAddTask(tcbManager, PaletteFade_Task, fade, -2);
+            GFL_TCBManagerAddTask(tcbManager, PaletteFade_Task, fade, -2);
         }
     }
     return started;
@@ -232,7 +232,7 @@ u8 PaletteFade_RestartFade(PaletteFade *fade, u16 bufferMask, u16 paletteMask, s
             fade->taskActive = TRUE;
             fade->state = PALFADE_STATE_ACTIVE;
             fade->stopRequested = FALSE;
-            GFL_TCBMgrAddTask(tcbManager, PaletteFade_Task, fade, -2);
+            GFL_TCBManagerAddTask(tcbManager, PaletteFade_Task, fade, -2);
         }
     }
     return started;

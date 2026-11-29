@@ -86,7 +86,7 @@ struct MysteryMsgWin {
     u32 mode;
     BOOL done;
     KeyCursor *keyCursor;
-    AppPrintsysCommon printCommon;
+    AppPrintSystemCommon printCommon;
     WaitIcon *waitIcon;
 };
 
@@ -167,7 +167,7 @@ static const MysteryPosition sListCursorPositions[4] = {
 
 static inline void MysteryMessageWindow_PrintQueue(PrintWindow *printWindow, PrintQueue *queue, const StrBuf *str,
                                                    Font *font) {
-    PrintQueue_Print(queue, BmpWin_GetBitmap(printWindow->window), 0, 0, str, font);
+    PrintQueue_Print(queue, BmpWindow_GetBitmap(printWindow->window), 0, 0, str, font);
     printWindow->flushPending = TRUE;
 }
 
@@ -180,33 +180,33 @@ MysteryTextLine *MysteryTextLine_Create(BOOL deferFlush, u16 bg, u8 x, u8 y, u8 
     line->bg = bg;
     line->color = PRINT_COLOR(1, 2, 0);
     line->deferFlush = deferFlush;
-    line->str = GFL_StrBufCreate(512, heapId);
-    line->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, TRUE);
+    line->str = GFL_StringBufCreate(512, heapId);
+    line->window = BmpWindow_CreateDynamic(bg, x, y, width, height, palette, TRUE);
     PrintWindow_Init(&line->printWindow, line->window);
-    GFL_BitmapFill(BmpWin_GetBitmap(line->window), line->color & 0x1f);
+    GFL_BitmapFill(BmpWindow_GetBitmap(line->window), line->color & 0x1f);
     if (!line->deferFlush) {
-        BmpWin_FlushChar(line->window);
-        BmpWin_FlushMap(line->window);
-        GFL_BGSysLoadScr(BmpWin_GetBGIndex(line->window));
+        BmpWindow_FlushChar(line->window);
+        BmpWindow_FlushMap(line->window);
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(line->window));
     }
     return line;
 }
 
 void MysteryTextLine_Delete(MysteryTextLine *line) {
-    BmpWin_Free(line->window);
-    GFL_StrBufFree(line->str);
+    BmpWindow_Free(line->window);
+    GFL_StringBufFree(line->str);
     GFL_HeapFree(line);
 }
 
 static void MysteryTextLine_ClearScreen(MysteryTextLine *line) {
-    BmpWin_ClearScreen(line->window);
+    BmpWindow_ClearScreen(line->window);
 }
 
 static void MysteryTextLine_PrintMessage(MysteryTextLine *line, MsgData *msgData, u32 msgId, Font *font) {
     MysteryPosition pos;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(line->window), line->color & 0x1f);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, line->str);
+    GFL_BitmapFill(BmpWindow_GetBitmap(line->window), line->color & 0x1f);
+    GFL_MessageDataLoadStringBuffer(msgData, msgId, line->str);
     MysteryTextLine_GetPosition(line, font, &pos);
     PrintWindow_Print(&line->printWindow, line->queue, pos.x, pos.y, line->str, font, line->color);
 }
@@ -214,8 +214,8 @@ static void MysteryTextLine_PrintMessage(MysteryTextLine *line, MsgData *msgData
 void MysteryTextLine_PrintString(MysteryTextLine *line, const StrBuf *str, Font *font) {
     MysteryPosition pos;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(line->window), line->color & 0x1f);
-    GFL_StrBufCopy(line->str, str);
+    GFL_BitmapFill(BmpWindow_GetBitmap(line->window), line->color & 0x1f);
+    GFL_StringBufCopy(line->str, str);
     MysteryTextLine_GetPosition(line, font, &pos);
     PrintWindow_Print(&line->printWindow, line->queue, pos.x, pos.y, line->str, font, line->color);
 }
@@ -239,7 +239,7 @@ BOOL MysteryTextLine_Update(MysteryTextLine *line) {
         return FALSE;
     } else {
         if (line->printWindow.flushPending &&
-            !PrintQueue_IsBitmapPending(line->queue, BmpWin_GetBitmap(line->printWindow.window))) {
+            !PrintQueue_IsBitmapPending(line->queue, BmpWindow_GetBitmap(line->printWindow.window))) {
             line->printWindow.flushPending = FALSE;
         }
         if (!line->printWindow.flushPending) {
@@ -250,15 +250,15 @@ BOOL MysteryTextLine_Update(MysteryTextLine *line) {
 }
 
 static void MysteryTextLine_Flush(MysteryTextLine *line) {
-    BmpWin_FlushChar(line->window);
+    BmpWindow_FlushChar(line->window);
     if (line->deferFlush == TRUE) {
-        BmpWin_FlushMap(line->window);
-        GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(line->window));
+        BmpWindow_FlushMap(line->window);
+        GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(line->window));
     }
 }
 
 static void MysteryTextLine_GetPosition(const MysteryTextLine *line, Font *font, MysteryPosition *pos) {
-    Mystery_AlignText(line->align, &line->pos, BmpWin_GetBitmap(line->window), line->str, font, pos);
+    Mystery_AlignText(line->align, &line->pos, BmpWindow_GetBitmap(line->window), line->str, font, pos);
 }
 
 static void Mystery_AlignText(u32 align, const MysteryPosition *pos, GFLBitmap *bitmap, const StrBuf *str, Font *font,
@@ -308,15 +308,15 @@ MysteryMsgWin *MysteryMessageWindow_Create(u16 bg, u8 palette, PrintQueue *queue
 #endif
     win->queue = queue;
     win->mode = MYSTERY_PRINT_NONE;
-    win->str = GFL_StrBufCreate(768, heapId);
-    win->window = BmpWin_CreateDynamic(bg, 1, 19, 30, 4, palette, TRUE);
+    win->str = GFL_StringBufCreate(768, heapId);
+    win->window = BmpWindow_CreateDynamic(bg, 1, 19, 30, 4, palette, TRUE);
     PrintWindow_Init(&win->printWindow, win->window);
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->bgColor);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->bgColor);
     window = win->window;
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
-    win->tcbManager = GFL_TCBExMgrCreate(heapId, heapId, 1, 32);
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
+    win->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 1, 32);
     return win;
 }
 
@@ -332,16 +332,16 @@ MysteryMsgWin *MysteryMessageWindow_CreateSmall(u16 bg, u8 palette, PrintQueue *
 #endif
     win->queue = queue;
     win->mode = MYSTERY_PRINT_NONE;
-    AppPrintsysCommon_Init(&win->printCommon, 2);
-    win->str = GFL_StrBufCreate(512, heapId);
-    win->window = BmpWin_CreateDynamic(bg, 1, 21, 30, 2, palette, TRUE);
+    AppPrintSystemCommon_Init(&win->printCommon, 2);
+    win->str = GFL_StringBufCreate(512, heapId);
+    win->window = BmpWindow_CreateDynamic(bg, 1, 21, 30, 2, palette, TRUE);
     PrintWindow_Init(&win->printWindow, win->window);
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->bgColor);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->bgColor);
     window = win->window;
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
-    win->tcbManager = GFL_TCBExMgrCreate(heapId, heapId, 1, 32);
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
+    win->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 1, 32);
     return win;
 }
 
@@ -357,10 +357,10 @@ void MysteryMessageWindow_Delete(MysteryMsgWin *win) {
     if (win->keyCursor != NULL) {
         KeyCursor_Free(win->keyCursor);
     }
-    GFL_TCBExMgrFree(win->tcbManager);
-    BmpWin_ClearFrame(win->window, WINFRAME_TRANSFER_NOW);
-    BmpWin_Free(win->window);
-    GFL_StrBufFree(win->str);
+    GFL_TCBExManagerFree(win->tcbManager);
+    BmpWindow_ClearFrame(win->window, WINFRAME_TRANSFER_NOW);
+    BmpWindow_Free(win->window);
+    GFL_StringBufFree(win->str);
     GFL_HeapFree(win);
 }
 
@@ -378,7 +378,7 @@ void MysteryMessageWindow_Update(MysteryMsgWin *win) {
             if (win->keyCursor != NULL) {
                 KeyCursor_Update(win->keyCursor, win->stream, win->window);
             }
-            if (AppPrintsysCommon_Update(&win->printCommon, win->stream)) {
+            if (AppPrintSystemCommon_Update(&win->printCommon, win->stream)) {
                 win->done = TRUE;
             }
         }
@@ -386,16 +386,16 @@ void MysteryMessageWindow_Update(MysteryMsgWin *win) {
     case MYSTERY_PRINT_NONE:
         break;
     }
-    GFL_TCBExMgrUpdate(win->tcbManager);
+    GFL_TCBExManagerUpdate(win->tcbManager);
 }
 
 void MysteryMessageWindow_Print(MysteryMsgWin *win, MsgData *msgData, u32 msgId, u32 mode) {
-    GFL_MsgDataLoadStrbuf(msgData, msgId, win->str);
+    GFL_MessageDataLoadStringBuffer(msgData, msgId, win->str);
     MysteryMessageWindow_PrintString(win, mode);
 }
 
 static void MysteryMessageWindow_PrintString(MysteryMsgWin *win, u32 mode) {
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->bgColor);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->bgColor);
     if (win->stream != NULL) {
         PrintStream_Delete(win->stream);
         win->stream = NULL;
@@ -407,7 +407,7 @@ static void MysteryMessageWindow_PrintString(MysteryMsgWin *win, u32 mode) {
     MysteryMessageWindow_EndWait(win);
     switch (mode) {
     case MYSTERY_PRINT_WAIT_ICON:
-        win->waitIcon = WaitIcon_Create(GFL_VBlankGetTCBMgr(), win->window, (u8)win->bgColor, 16, win->heapId);
+        win->waitIcon = WaitIcon_Create(GFL_VBlankGetTCBManager(), win->window, (u8)win->bgColor, 16, win->heapId);
         MysteryMessageWindow_PrintQueue(&win->printWindow, win->queue, win->str, win->font);
         win->mode = MYSTERY_PRINT_QUEUE;
         break;
@@ -416,7 +416,7 @@ static void MysteryMessageWindow_PrintString(MysteryMsgWin *win, u32 mode) {
         win->mode = MYSTERY_PRINT_QUEUE;
         break;
     case MYSTERY_PRINT_STREAM:
-        AppPrintsysCommon_Init(&win->printCommon, 2);
+        AppPrintSystemCommon_Init(&win->printCommon, 2);
         win->keyCursor = KeyCursor_Create(win->bgColor, TRUE, TRUE, win->heapId);
         win->stream = PrintStream_Create(win->window, 0, 0, win->str, win->font, TextSpeed_GetCurrentWait(),
                                          win->tcbManager, 0, win->heapId, win->bgColor);
@@ -433,7 +433,7 @@ BOOL MysteryMessageWindow_IsDone(MysteryMsgWin *win) {
 }
 
 void MysteryMessageWindow_DrawFrame(MysteryMsgWin *win, u16 frameChar, u8 framePalette) {
-    BmpWin_DrawFrame(win->window, WINFRAME_TRANSFER_NOW, frameChar, framePalette);
+    BmpWindow_DrawFrame(win->window, WINFRAME_TRANSFER_NOW, frameChar, framePalette);
 }
 
 static void MysteryMessageWindow_EndWait(MysteryMsgWin *win) {
@@ -441,8 +441,8 @@ static void MysteryMessageWindow_EndWait(MysteryMsgWin *win) {
     if (win->waitIcon != NULL) {
         WaitIcon_Free(win->waitIcon);
         win->waitIcon = NULL;
-        BmpWin_FlushMap(win->window);
-        GFL_BGSysLoadScr(BmpWin_GetBGIndex(win->window));
+        BmpWindow_FlushMap(win->window);
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win->window));
     }
 }
 
@@ -457,16 +457,16 @@ MysteryYesNo *MysteryYesNo_Create(const MysteryYesNoSetup *setup, HeapID heapId)
     menu->queue = setup->queue;
     height = setup->count * 2;
     menu->window =
-        BmpWin_CreateDynamic(setup->bg, sYesNoWindow[1], 17 - height, sYesNoWindow[0], height, setup->palette, TRUE);
-    BmpWin_DrawFrame(menu->window, WINFRAME_TRANSFER_NONE, setup->frameChar, setup->framePalette);
+        BmpWindow_CreateDynamic(setup->bg, sYesNoWindow[1], 17 - height, sYesNoWindow[0], height, setup->palette, TRUE);
+    BmpWindow_DrawFrame(menu->window, WINFRAME_TRANSFER_NONE, setup->frameChar, setup->framePalette);
     window = menu->window;
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
     PrintWindow_Init(&menu->printWindow, menu->window);
     menu->options = ListMenuCore_CreateOptionList(setup->count, heapId);
     for (i = 0; i < setup->count; i++) {
-        ListMenuCore_AppendMsgOption(menu->options, setup->msgData, setup->msgIds[i], i, heapId);
+        ListMenuCore_AppendMessageOption(menu->options, setup->msgData, setup->msgIds[i], i, heapId);
     }
     header = sYesNoHeader;
     header.options = menu->options;
@@ -485,9 +485,9 @@ MysteryYesNo *MysteryYesNo_Create(const MysteryYesNoSetup *setup, HeapID heapId)
 void MysteryYesNo_Delete(MysteryYesNo *menu) {
     BmpMenuList_Free(menu->menu, NULL, NULL);
     ListMenuCore_FreeOptionList(menu->options);
-    BmpWin_ClearFrame(menu->window, WINFRAME_TRANSFER_NOW);
-    BmpWin_ClearScreen(menu->window);
-    BmpWin_Free(menu->window);
+    BmpWindow_ClearFrame(menu->window, WINFRAME_TRANSFER_NOW);
+    BmpWindow_ClearScreen(menu->window);
+    BmpWindow_Free(menu->window);
     GFL_HeapFree(menu);
 }
 
@@ -559,8 +559,8 @@ BOOL MysteryTextWindow_Update(MysteryTextWin *win) {
 void MysteryTextWindow_ClearLine(MysteryTextWin *win, u32 index) {
     MysteryTextLine *line = win->lines[index];
 
-    GFL_BitmapFill(BmpWin_GetBitmap(line->window), line->color & 0x1f);
-    BmpWin_FlushChar(win->lines[index]->window);
+    GFL_BitmapFill(BmpWindow_GetBitmap(line->window), line->color & 0x1f);
+    BmpWindow_FlushChar(win->lines[index]->window);
 }
 
 void MysteryTextWindow_Flush(MysteryTextWin *win) {
@@ -581,7 +581,7 @@ MysteryTextWinCopy *MysteryTextWindowCopy_Create(MysteryTextWin *textWin, HeapID
     copy->textWin = textWin;
     copy->heapId = heapId;
     for (i = 0; i < textWin->count; i++) {
-        bitmap = BmpWin_GetBitmap(textWin->lines[i]->window);
+        bitmap = BmpWindow_GetBitmap(textWin->lines[i]->window);
         copy->bitmaps[i] = GFL_BitmapCreate(GFL_BitmapGetWidth(bitmap) / 8, GFL_BitmapGetHeight(bitmap) / 8,
                                             GFL_BitmapGetBytesPerTile(bitmap), heapId);
     }
@@ -598,7 +598,7 @@ void MysteryTextWindowCopy_Delete(MysteryTextWinCopy *copy) {
 }
 
 void MysteryTextWindowCopy_Print(MysteryTextWinCopy *copy, const MysteryTextWindowUpdate *updates, PrintQueue *queue) {
-    StrBuf *str = GFL_StrBufCreate(512, copy->heapId);
+    StrBuf *str = GFL_StringBufCreate(512, copy->heapId);
     u32 i;
 
     for (i = 0; i < copy->textWin->count; i++) {
@@ -613,9 +613,9 @@ void MysteryTextWindowCopy_Print(MysteryTextWinCopy *copy, const MysteryTextWind
             textPosition.y = update->textY;
             Mystery_AlignText(update->align, &textPosition, copy->bitmaps[i], str, copy->textWin->font, &pos);
             if (update->str != NULL) {
-                GFL_StrBufCopy(str, update->str);
+                GFL_StringBufCopy(str, update->str);
             } else {
-                GFL_MsgDataLoadStrbuf(copy->textWin->msgData, update->msgId, str);
+                GFL_MessageDataLoadStringBuffer(copy->textWin->msgData, update->msgId, str);
             }
             PrintQueue_PrintColor(queue, copy->bitmaps[i], pos.x, pos.y, str, copy->textWin->font, update->color);
         }
@@ -629,14 +629,14 @@ void MysteryTextWindowCopy_Apply(MysteryTextWinCopy *copy) {
     for (i = 0; i < copy->textWin->count; i++) {
         GFLBitmap *bitmap = copy->bitmaps[i];
 
-        GFL_BitmapCopy(bitmap, BmpWin_GetBitmap(copy->textWin->lines[i]->window));
+        GFL_BitmapCopy(bitmap, BmpWindow_GetBitmap(copy->textWin->lines[i]->window));
     }
 }
 
 MysteryList *MysteryList_Create(const MysteryListSetup *setup, HeapID heapId) {
     MysteryList *list = GFL_HeapAllocate(heapId, sizeof(MysteryList), FALSE, "mystery_util.c", 1265);
     u32 i;
-    ClActorPos pos;
+    CellActorPosition pos;
 
     MI_CpuFill8(list, 0, sizeof(MysteryList));
     list->count = setup->count;
@@ -672,25 +672,25 @@ MysteryList *MysteryList_Create(const MysteryListSetup *setup, HeapID heapId) {
             entry->y += setup->offsetY;
             entries[i].x += setup->offsetX;
             if (setup->msgData != NULL) {
-                entry->str = GFL_MsgDataLoadStrbufNew(setup->msgData, setup->items[i]);
+                entry->str = GFL_MessageDataLoadStringBufferNew(setup->msgData, setup->items[i]);
             } else {
-                entry->str = GFL_StrBufClone((StrBuf *)setup->items[i], HEAPID_TAIL(heapId));
+                entry->str = GFL_StringBufClone((StrBuf *)setup->items[i], HEAPID_TAIL(heapId));
             }
         }
         list->textWin = MysteryTextWindow_Create(FALSE, entries, list->count, setup->bg, setup->palette, setup->queue,
                                                  setup->msgData, setup->font, heapId);
         for (i = 0; i < list->count; i++) {
             if (entries[i].str != NULL) {
-                GFL_StrBufFree(entries[i].str);
+                GFL_StringBufFree(entries[i].str);
             }
         }
     }
     pos.x = sListCursorPositions[list->pos].x;
     pos.y = sListCursorPositions[list->pos].y + setup->offsetY * 8;
-    ClActor_SetSurfacePos(list->cursor, &pos, 0);
-    ClActor_SetVisible(list->cursor, TRUE);
-    ClActor_SetSequence(list->cursor, list->cursorSequence);
-    ClActor_SetAutoAnim(list->cursor, TRUE);
+    CellActor_SetSurfacePosition(list->cursor, &pos, 0);
+    CellActor_SetVisible(list->cursor, TRUE);
+    CellActor_SetSequence(list->cursor, list->cursorSequence);
+    CellActor_SetAutoAnim(list->cursor, TRUE);
     return list;
 }
 
@@ -698,10 +698,10 @@ void MysteryList_Delete(MysteryList *list) {
     if (list->cursorPos != NULL && list->pos != MYSTERY_LIST_BACK) {
         *list->cursorPos = list->pos;
     }
-    ClActor_SetVisible(list->cursor, FALSE);
+    CellActor_SetVisible(list->cursor, FALSE);
     MysteryTextWindow_Clear(list->textWin);
     MysteryTextWindow_Delete(list->textWin);
-    GFL_BGSysLoadScr(list->bg);
+    GFL_BGSystemLoadScript(list->bg);
     GFL_HeapFree(list);
 }
 
@@ -709,7 +709,7 @@ u32 MysteryList_Update(MysteryList *list) {
     u32 pressed = GCTX_HIDGetPressedKeys();
     u32 typed = GCTX_HIDGetTypedKeys();
     BOOL moved = FALSE;
-    ClActorPos pos;
+    CellActorPosition pos;
     int i;
 
     if (typed & PAD_KEY_UP) {
@@ -719,21 +719,21 @@ u32 MysteryList_Update(MysteryList *list) {
             list->pos = list->pos - 1;
         }
         if (list->count != 1) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
         }
         moved = TRUE;
     } else if (typed & PAD_KEY_DOWN) {
         if (list->count != 1) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
         }
         list->pos++;
         list->pos %= list->count;
         moved = TRUE;
     } else if (pressed & PAD_BUTTON_A) {
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return list->pos;
     } else if (pressed & PAD_BUTTON_B) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         if (list->count == 1) {
             return MYSTERY_MENU_CANCEL;
         }
@@ -746,11 +746,11 @@ u32 MysteryList_Update(MysteryList *list) {
     if (moved) {
         pos.x = sListCursorPositions[list->pos].x;
         pos.y = sListCursorPositions[list->pos].y + list->offsetY * 8;
-        ClActor_SetSurfacePos(list->cursor, &pos, 0);
+        CellActor_SetSurfacePosition(list->cursor, &pos, 0);
         if (list->pos == MYSTERY_LIST_BACK) {
-            ClActor_SetSequence(list->cursor, 2);
+            CellActor_SetSequence(list->cursor, 2);
         } else {
-            ClActor_SetSequence(list->cursor, list->cursorSequence);
+            CellActor_SetSequence(list->cursor, list->cursorSequence);
         }
         if (list->onMove != NULL) {
             list->onMove(list->work);
@@ -821,14 +821,14 @@ void MysterySequence_Return(MysterySeq *seq) {
     seq->state = seq->returnState;
 }
 
-MysteryOamText *MysteryOamText_Create(const ClActorSetup *setup, u16 width, u16 height, u32 palette, u8 paletteOffset,
+MysteryOamText *MysteryOamText_Create(const CellActorSetup *setup, u16 width, u16 height, u32 palette, u8 paletteOffset,
                                       u32 surface, BmpOamSys *bmpOam, PrintQueue *queue, HeapID heapId) {
     MysteryOamText *oamText = GFL_HeapAllocate(heapId, sizeof(MysteryOamText), FALSE, "mystery_util.c", 1723);
     BmpOamActorSetup actorSetup;
 
     MI_CpuFill8(oamText, 0, sizeof(MysteryOamText));
     oamText->queue = queue;
-    oamText->str = GFL_StrBufCreate(128, heapId);
+    oamText->str = GFL_StringBufCreate(128, heapId);
     oamText->bitmap = GFL_BitmapCreate(width, height, 32, heapId);
     MI_CpuFill8(&actorSetup, 0, sizeof(BmpOamActorSetup));
     actorSetup.bitmap = oamText->bitmap;
@@ -847,7 +847,7 @@ MysteryOamText *MysteryOamText_Create(const ClActorSetup *setup, u16 width, u16 
 void MysteryOamText_Delete(MysteryOamText *oamText) {
     BmpOam_ActorDel(oamText->actor);
     GFL_BitmapFree(oamText->bitmap);
-    GFL_StrBufFree(oamText->str);
+    GFL_StringBufFree(oamText->str);
     GFL_HeapFree(oamText);
 }
 
@@ -860,7 +860,7 @@ void MysteryOamText_Print(MysteryOamText *oamText, MsgData *msgData, u32 msgId, 
     MysteryPosition pos;
 
     GFL_BitmapFill(oamText->bitmap, oamText->color & 0x1f);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, oamText->str);
+    GFL_MessageDataLoadStringBuffer(msgData, msgId, oamText->str);
     MysteryOamText_GetPosition(oamText, font, &pos);
     PrintQueue_PrintColor(oamText->queue, oamText->bitmap, pos.x, pos.y, oamText->str, font, oamText->color);
     oamText->printing = TRUE;

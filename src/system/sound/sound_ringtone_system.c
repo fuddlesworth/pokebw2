@@ -68,7 +68,7 @@ RingtoneSys *RingtoneSystem_Create(HeapID heapId, PlayerVolumeFader *fader) {
     sys->timer = 0;
     sys->fader = fader;
     sRingtoneSystem = sys;
-    RingtoneSys_RestoreLidCallbacks();
+    RingtoneSystem_RestoreLidCallbacks();
     return sys;
 }
 
@@ -88,7 +88,7 @@ void RingtoneSystem_Stop(RingtoneSys *sys) {
     RingtoneSystem_SendEvent(sys, RINGTONE_EVENT_STOP);
 }
 
-void RingtoneSys_RestoreLidCallbacks(void) {
+void RingtoneSystem_RestoreLidCallbacks(void) {
     if (sRingtoneSystem != NULL) {
         GCTX_HIDSetLidCallbacks(RingtoneSystem_OnLidClose, RingtoneSystem_OnLidOpen, sRingtoneSystem);
     }
@@ -100,12 +100,12 @@ static BOOL RingtoneSystem_UpdateTimer(RingtoneSys *sys) {
         sys->timer--;
     }
     if (sys->timer == 0) {
-        if (GFL_SndPlayerIsActive(RINGTONE_PLAYER) == TRUE) {
-            GFL_SndPlayerStop(RINGTONE_PLAYER);
+        if (GFL_SoundPlayerIsActive(RINGTONE_PLAYER) == TRUE) {
+            GFL_SoundPlayerStop(RINGTONE_PLAYER);
         }
         return FALSE;
     }
-    if (GFL_SndPlayerIsActive(RINGTONE_PLAYER) == FALSE) {
+    if (GFL_SoundPlayerIsActive(RINGTONE_PLAYER) == FALSE) {
         GFL_SEPlayKeepVol(SEQ_SE_SYS_35, RINGTONE_PLAYER);
     }
     return TRUE;
@@ -120,14 +120,14 @@ static void RingtoneSystem_OnLidOpen(void *work) {
 }
 
 static void RingtoneSystem_StartTone(RingtoneSys *sys) {
-    if (GFL_SndPlayerIsActive(RINGTONE_PLAYER) == FALSE) {
+    if (GFL_SoundPlayerIsActive(RINGTONE_PLAYER) == FALSE) {
         GFL_SEPlayKeepVol(SEQ_SE_SYS_35, RINGTONE_PLAYER);
     }
     sys->timer = RINGTONE_DURATION;
 }
 
 static void RingtoneSystem_StopTone(RingtoneSys *sys) {
-    GFL_SndPlayerStop(RINGTONE_PLAYER);
+    GFL_SoundPlayerStop(RINGTONE_PLAYER);
     sys->timer = 0;
 }
 

@@ -44,9 +44,9 @@ enum {
 };
 
 // The battle's display: the BG, 2D and 3D systems, and the battle view and AI overlays
-extern const BGSysLCDConfig BATTLE_VIEW_LCD_CONFIG;
-extern const ClActSysSetup BATTLE_VIEW_CELL_ACTOR_SETUP;
-extern const BGSysVRAMConfig BATTLE_VIEW_VRAM_CONFIG;
+extern const BGSystemLCDConfig BATTLE_VIEW_LCD_CONFIG;
+extern const CellActorSystemSetup BATTLE_VIEW_CELL_ACTOR_SETUP;
+extern const BGSystemVRAMConfig BATTLE_VIEW_VRAM_CONFIG;
 
 void BattleViewCore_InitSystem(HeapID heapId);
 void BattleViewCore_ExitSystem(void);
@@ -89,16 +89,16 @@ BtlvScu *BattleViewUpperScreen_Create(BtlvCore *core, BtlMainModule *mainModule,
                                       HeapID heapId);
 void BattleViewUpperScreen_Setup(BtlvScu *upperScreen);
 void BattleViewUpperScreen_Delete(BtlvScu *upperScreen);
-void BtlvScu_RestoreBG3(const BtlvScu *upperScreen);
-void BattleViewUpperScreen_StartEncounter(BtlvScu *upperScreen, BOOL recPlay);
+void BattleViewUpperScreen_RestoreBG3(const BtlvScu *upperScreen);
+void BattleViewUpperScreen_StartEncounter(BtlvScu *upperScreen, BOOL recordPlay);
 BOOL BattleViewUpperScreen_WaitEncounter(BtlvScu *upperScreen);
 void BattleViewUpperScreen_PrintMessageAtOnce(BtlvScu *upperScreen, const StrBuf *stringBuffer);
 void BattleViewUpperScreen_StartMessage(BtlvScu *upperScreen, const StrBuf *stringBuffer, u16 wait,
                                         BattleViewMessageCallback callback);
 BOOL BattleViewUpperScreen_IsMessageFinished(BtlvScu *upperScreen);
 BOOL BattleViewUpperScreen_WaitMessage(BtlvScu *upperScreen);
-void BattleViewUpperScreen_StartMoveEffect(BtlvScu *upperScreen, u8 attackerPos, u8 targetPos, u16 move, s32 moveTarget,
-                                           u32 variant, u8 effectParam2);
+void BattleViewUpperScreen_StartMoveEffect(BtlvScu *upperScreen, u8 attackerPosition, u8 targetPos, u16 move,
+                                           s32 moveTarget, u32 variant, u8 effectParam2);
 BOOL BattleViewUpperScreen_WaitMoveEffect(BtlvScu *upperScreen);
 void BattleViewUpperScreen_StartDamage(BtlvScu *upperScreen, u8 pos, u16 move, BOOL immediate);
 BOOL BattleViewUpperScreen_WaitDamage(BtlvScu *upperScreen);
@@ -114,8 +114,8 @@ void BattleViewUpperScreen_StartMemberIn(BtlvScu *upperScreen, u8 pos, u8 client
 BOOL BattleViewUpperScreen_WaitMemberIn(BtlvScu *upperScreen);
 void BattleViewUpperScreen_StartGaugeHP(BtlvScu *upperScreen, u8 pos, BOOL immediate);
 BOOL BattleViewUpperScreen_WaitGaugeHP(BtlvScu *upperScreen);
-void BattleViewUpperScreen_HideGaugePair(BtlvScu *upperScreen, u8 pos1, u8 pos2);
-BOOL BattleViewUpperScreen_ShowGaugePair(BtlvScu *upperScreen, u8 pos1, u8 pos2);
+void BattleViewUpperScreen_HideGaugePair(BtlvScu *upperScreen, u8 position1, u8 pos2);
+BOOL BattleViewUpperScreen_ShowGaugePair(BtlvScu *upperScreen, u8 position1, u8 pos2);
 void BattleViewUpperScreen_HideGauge(BtlvScu *upperScreen, u8 pos);
 BOOL BattleViewUpperScreen_ShowGauge(BtlvScu *upperScreen, u8 pos);
 void BattleViewUpperScreen_StartPositionCueEffect(BtlvScu *upperScreen, u8 viewPosition);
@@ -199,7 +199,8 @@ void BattleViewCore_ResetScreenIfShown(BtlvCore *core);
 void BattleViewCore_ResetScreen(BtlvCore *core);
 BOOL BattleViewCore_IsScreenIdle(BtlvCore *core);
 BOOL BattleViewCore_CanPlayListSE(BtlvCore *core);
-void BattleViewCore_SetupPokemonListParam(BtlvCore *core, BPlistParam *param, u8 mode, u8 partyIndex, u32 move);
+void BattleViewCore_SetupPokemonListParam(BtlvCore *core, BattlePartyListParam *param, u8 mode, u8 partyIndex,
+                                          u32 move);
 void BattleClientCommand_StartPokemonList(BtlvCore *core, const BtlvPokeListCmd *cmd, s32 partyIndex, u16 move,
                                           BtlvPokeSelectParam *select);
 void BattleClientCommand_QuitPokemonSelect(BtlvCore *core);
@@ -221,8 +222,8 @@ void BattleViewCore_StartChoice(BtlvCore *core);
 void BattleViewCore_SetupChoice(BtlvCore *core, u32 count, u32 *result);
 void BattleViewCore_SetChoiceString(BtlvCore *core, u32 index, StrBuf *value);
 BOOL BattleViewCore_WaitChoice(BtlvCore *core);
-void BattleViewCore_StartMoveEffect(BtlvCore *core, u8 attackerPos, u8 targetPos, u16 move, s32 moveTarget, u32 variant,
-                                    u8 effectParam2);
+void BattleViewCore_StartMoveEffect(BtlvCore *core, u8 attackerPosition, u8 targetPos, u16 move, s32 moveTarget,
+                                    u32 variant, u8 effectParam2);
 BOOL BattleViewCore_WaitMoveEffect(BtlvCore *core);
 void BattleViewCore_StartDamage(BtlvCore *core, u16 move, u8 pos, u8 type);
 BOOL BattleViewCore_WaitDamage(BtlvCore *core);
@@ -238,7 +239,7 @@ void BattleViewCore_StartGaugeHP(BtlvCore *core, u8 pos);
 BOOL BattleViewCore_WaitGaugeHP(BtlvCore *core);
 void BattleViewCore_StartPositionEffect(BtlvCore *core, u32 pos, u16 effect);
 BOOL BattleViewCore_WaitPositionEffect(BtlvCore *core);
-void BattleViewCore_StartAtkDefEffect(BtlvCore *core, u32 atkPos, u32 defPos, u16 effect);
+void BattleViewCore_StartAtkDefEffect(BtlvCore *core, u32 atkPosition, u32 defPosition, u16 effect);
 BOOL BattleViewCore_WaitAtkDefEffect(BtlvCore *core);
 void BattleViewCore_StartFaint(BtlvCore *core, u8 pos);
 BOOL BattleViewCore_WaitFaint(BtlvCore *core);

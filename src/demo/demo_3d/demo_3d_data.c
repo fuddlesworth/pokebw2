@@ -1740,7 +1740,7 @@ G3DSceneSetup *Demo3DData_CreateSceneSetup(HeapID heapId) {
 
     for (i = 0; i < RESOURCE_MAX; i++) {
         resources[i].arcId = ARCID_DEMO3D_RESOURCE;
-        resources[i].type = G3D_SCENE_RES_ARCSYS;
+        resources[i].type = G3D_SCENE_RESOURCE_ARCSYS;
     }
     actor->animations = sDemo3DAnimations;
     setup->resources = resources;

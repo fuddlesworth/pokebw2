@@ -29,8 +29,8 @@
 void setPartyLv50(PokeParty *party) {
     int i;
 
-    for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-        setLevel(PokeParty_GetPkm(party, i), 50);
+    for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
+        setLevel(PokemonParty_GetPkm(party, i), 50);
     }
 }
 
@@ -43,27 +43,27 @@ void battleBoxToLv50Party(BOOL useBattleBox, EventIRCWork *work) {
     battleBox = getBattleBox(work->save);
     if (!useBattleBox) {
         party = GameData_GetParty(GSYS_GetGameData(work->gsys));
-        for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-            pkm = PokeParty_GetPkm(party, i);
-            if (!PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
-                PokeParty_AddPkm(work->party, pkm);
+        for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
+            pkm = PokemonParty_GetPkm(party, i);
+            if (!PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
+                PokemonParty_AddPkm(work->party, pkm);
             }
         }
     } else {
-        party = convertBoxedPokeSetToParty(battleBox, HEAPID_GAMEEVENT);
-        PokeParty_Copy(party, work->party);
+        party = convertBoxedPokemonSetToParty(battleBox, HEAPID_GAMEEVENT);
+        PokemonParty_Copy(party, work->party);
         GFL_HeapFree(party);
     }
-    PokeParty_RecoverAll(work->party);
+    PokemonParty_RecoverAll(work->party);
     setPartyLv50(work->party);
 }
 
 void TrimPartyTo3Members(PokeParty *party) {
     s32 i;
-    s32 count = PokeParty_GetPkmCount(party);
+    s32 count = PokemonParty_GetPkmCount(party);
 
     for (i = 3; i < count; i++) {
-        PokeParty_RemovePkm(party, 3);
+        PokemonParty_RemovePkm(party, 3);
     }
 }
 
@@ -86,7 +86,7 @@ void EventIRC_RecordFriendBattles(EventIRCWork *work, GameData *gameData) {
     PlayerInfo *info;
     u32 friendIndex;
 
-    if (work->btlSetup->fieldSituation.multiMode == BTL_MULTI_MODE_NONE) {
+    if (work->btlSetup->fieldSituation.multiMode == BATTLE_MULTI_MODE_NONE) {
         partner = -1;
         count = 2;
     } else {
@@ -216,7 +216,7 @@ GameEventReturnCode EventIRC_Callback(GameEvent *event, u32 *state, void *data) 
         (*state)++;
         break;
     case IRC_STEP_WAIT_MENU:
-        if (GSYS_GetProcMgrState(gsys)) {
+        if (GSYS_GetProcManagerState(gsys)) {
             break;
         }
         if (work->mode == IRCBATTLEMATCH_MODE_FEELING_CHECK) {
@@ -243,7 +243,7 @@ GameEventReturnCode EventIRC_Callback(GameEvent *event, u32 *state, void *data) 
         (*state)++;
         break;
     case IRC_STEP_WAIT_MATCH:
-        if (GSYS_GetProcMgrState(gsys)) {
+        if (GSYS_GetProcManagerState(gsys)) {
             break;
         }
         work->mode = work->ircMatch.result;
@@ -268,7 +268,7 @@ GameEventReturnCode EventIRC_Callback(GameEvent *event, u32 *state, void *data) 
         break;
     case IRC_STEP_LOAD_BATTLE:
         GFL_OvlLoad(OVERLAY_BATTLE_MAIN);
-        NetCommand_AddTable(0x100, BTL_NET_COMMANDS, 9, NULL);
+        NetCommand_AddTable(0x100, BATTLE_NET_COMMANDS, 9, NULL);
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x6e, 12);
         (*state)++;
         break;
@@ -287,54 +287,54 @@ GameEventReturnCode EventIRC_Callback(GameEvent *event, u32 *state, void *data) 
         }
         break;
     case IRC_STEP_SETUP_BATTLE:
-        work->btlSetup = BtlSetup_Create(HEAPID_GAMEEVENT);
+        work->btlSetup = BattleSetup_Create(HEAPID_GAMEEVENT);
         work->records = GameData_GetRecords(work->gameData);
         work->players.counter = 0;
         switch (work->mode) {
         case IRCBATTLEMATCH_MODE_SINGLE:
-            work->players.demoType = COMM_BTL_DEMO_TYPE_SINGLE_START;
+            work->players.demoType = COMM_BATTLE_DEMO_TYPE_SINGLE_START;
             work->players.rule = 2;
-            BtlSetup_SetNet1v1Single(work->btlSetup, work->gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+            BattleSetup_SetNet1v1Single(work->btlSetup, work->gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
             break;
         case IRCBATTLEMATCH_MODE_DOUBLE:
-            work->players.demoType = COMM_BTL_DEMO_TYPE_SINGLE_START;
+            work->players.demoType = COMM_BATTLE_DEMO_TYPE_SINGLE_START;
             work->players.rule = 6;
-            BtlSetup_SetNet1v1Double(work->btlSetup, work->gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+            BattleSetup_SetNet1v1Double(work->btlSetup, work->gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
             break;
         case IRCBATTLEMATCH_MODE_TRIPLE:
-            work->players.demoType = COMM_BTL_DEMO_TYPE_SINGLE_START;
+            work->players.demoType = COMM_BATTLE_DEMO_TYPE_SINGLE_START;
             work->players.rule = 10;
-            BtlSetup_SetNetTriple(work->btlSetup, work->gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+            BattleSetup_SetNetTriple(work->btlSetup, work->gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
             break;
         case IRCBATTLEMATCH_MODE_ROTATION:
-            work->players.demoType = COMM_BTL_DEMO_TYPE_SINGLE_START;
+            work->players.demoType = COMM_BATTLE_DEMO_TYPE_SINGLE_START;
             work->players.rule = 14;
-            BtlSetup_SetNetRotation(work->btlSetup, work->gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+            BattleSetup_SetNetRotation(work->btlSetup, work->gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
             break;
         case IRCBATTLEMATCH_MODE_MULTI: {
             u32 positions[4] = { 0, 2, 1, 3 };
 
-            work->players.demoType = COMM_BTL_DEMO_TYPE_MULTI_START;
+            work->players.demoType = COMM_BATTLE_DEMO_TYPE_MULTI_START;
             work->players.rule = 18;
-            BtlSetup_SetNetMultiVsNet(work->btlSetup, work->gameData, NetHandle_GetOwn(), 1,
-                                      positions[work->ircMatch.order[GFL_NetGetHandleNetId(NetHandle_GetOwn())]],
-                                      HEAPID_GAMEEVENT);
-            work->btlSetup->fieldSituation.multiMode = BTL_MULTI_MODE_NET_VS_NET;
+            BattleSetup_SetNetMultiVsNet(work->btlSetup, work->gameData, NetHandle_GetOwn(), 1,
+                                         positions[work->ircMatch.order[GFL_NetGetHandleNetId(NetHandle_GetOwn())]],
+                                         HEAPID_GAMEEVENT);
+            work->btlSetup->fieldSituation.multiMode = BATTLE_MULTI_MODE_NET_VS_NET;
             work->btlSetup->battleStyle = 1;
             TrimPartiesTo3Members(work);
             break;
         }
         }
-        BtlSetup_SetParty(work->btlSetup, work->party, 0);
-        BtlSetup_AllocRecBuffer(work->btlSetup, 1);
-        work->bgm = GFL_SndBGMGetID();
-        GFL_SndBGMStopImmediate();
+        BattleSetup_SetParty(work->btlSetup, work->party, 0);
+        BattleSetup_AllocRecordBuffer(work->btlSetup, 1);
+        work->bgm = GFL_SoundBGMGetID();
+        GFL_SoundBGMStopImmediate();
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 10, 12);
         (*state)++;
         break;
     case IRC_STEP_WAIT_SETUP_BATTLE:
         if (GFL_NetErrCheck()) {
-            BtlSetup_Free(work->btlSetup);
+            BattleSetup_Free(work->btlSetup);
             work->btlSetup = NULL;
             if (GFL_NetErrShutdown() == TRUE) {
                 GFL_NetErrShowScreen();
@@ -345,9 +345,9 @@ GameEventReturnCode EventIRC_Callback(GameEvent *event, u32 *state, void *data) 
             *state = IRC_STEP_WAIT_NET_EXIT;
         } else if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 10, 12)) {
             if (GFL_NetIsParent()) {
-                GFL_SndBGMPlay(SEQ_BGM_VS_TRAINER_M, SND_CHANNEL_MASK_ALL);
+                GFL_SoundBGMPlay(SEQ_BGM_VS_TRAINER_M, SND_CHANNEL_MASK_ALL);
             } else {
-                GFL_SndBGMPlay(SEQ_BGM_VS_TRAINER_S, SND_CHANNEL_MASK_ALL);
+                GFL_SoundBGMPlay(SEQ_BGM_VS_TRAINER_S, SND_CHANNEL_MASK_ALL);
             }
             (*state)++;
         }
@@ -365,24 +365,24 @@ GameEventReturnCode EventIRC_Callback(GameEvent *event, u32 *state, void *data) 
         break;
     }
     case IRC_STEP_WAIT_BATTLE:
-        if (GSYS_GetProcMgrState(gsys)) {
+        if (GSYS_GetProcManagerState(gsys)) {
             break;
         }
         EventIRC_RecordFriendBattles(work, GSYS_GetGameData(gsys));
-        BtlSetup_Free(work->btlSetup);
+        BattleSetup_Free(work->btlSetup);
         work->btlSetup = NULL;
-        GFL_SndBGMStopImmediate();
+        GFL_SoundBGMStopImmediate();
         EventIRC_RestoreBgm(work);
         *state = IRC_STEP_END_SYNC;
         break;
     case IRC_STEP_TRADE:
         work->trade.gameData = work->gameData;
         work->trade.party = work->party;
-        GSYS_QueueProc(gsys, OVERLAY_POKEMONTRADE, &POKEMONTRADE_IRC_PROC_FUNCTIONS, &work->trade);
+        GSYS_QueueProc(gsys, OVERLAY_POKEMON_TRADE, &POKEMON_TRADE_IRC_PROC_FUNCTIONS, &work->trade);
         (*state)++;
         break;
     case IRC_STEP_WAIT_TRADE:
-        if (GSYS_GetProcMgrState(gsys)) {
+        if (GSYS_GetProcManagerState(gsys)) {
             break;
         }
         if (work->trade.next == TRADE_NEXT_EVOLVE) {
@@ -405,7 +405,7 @@ GameEventReturnCode EventIRC_Callback(GameEvent *event, u32 *state, void *data) 
         (*state)++;
         break;
     case IRC_STEP_WAIT_EVOLUTION:
-        if (GSYS_GetProcMgrState(gsys)) {
+        if (GSYS_GetProcManagerState(gsys)) {
             break;
         }
         GFL_HeapFree(work->trade.evolution);
@@ -471,7 +471,7 @@ GameEventReturnCode EventIRC_Callback(GameEvent *event, u32 *state, void *data) 
         (*state)++;
         break;
     case IRC_STEP_WAIT_FEELING_CHECK:
-        if (GSYS_GetProcMgrState(gsys)) {
+        if (GSYS_GetProcManagerState(gsys)) {
             break;
         }
         GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
@@ -495,9 +495,9 @@ GameEvent *CallIRC(GameSystem *gsys, Field *field, GameEvent *event, BOOL create
     work->gameData = GSYS_GetGameData(gsys);
     work->gsys = gsys;
     for (i = 0; i < 4; i++) {
-        work->parties[i] = PokeParty_Create(HEAPID_GAMEEVENT);
+        work->parties[i] = PokemonParty_Create(HEAPID_GAMEEVENT);
     }
-    work->party = PokeParty_Create(HEAPID_GAMEEVENT);
+    work->party = PokemonParty_Create(HEAPID_GAMEEVENT);
     return event;
 }
 
@@ -513,8 +513,8 @@ void EventIRC_FreeParties(EventIRCWork *work) {
 // Brings back the music from before the battle
 void EventIRC_RestoreBgm(EventIRCWork *work) {
     if (work->bgm) {
-        GFL_SndBGMPlay(work->bgm, SND_CHANNEL_MASK_ALL);
-        GFL_SndBGMFadeIn(60);
+        GFL_SoundBGMPlay(work->bgm, SND_CHANNEL_MASK_ALL);
+        GFL_SoundBGMFadeIn(60);
         work->bgm = 0;
     }
 }

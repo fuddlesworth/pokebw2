@@ -109,11 +109,11 @@ GameEventReturnCode EventPassPower_Callback(GameEvent *event, u32 *state, void *
         (*state)++;
     case STEP_START_APP:
         EventPassPower_SetupParam(&work->param, work->paramArgument, gsys, gameData, HEAPID_TAIL(HEAPID_GAMEEVENT));
-        GSYS_QueueProc(gsys, OVERLAY_PASS_POWER_APP, &GPOWER_APP_PROC_FUNCTIONS, &work->param);
+        GSYS_QueueProc(gsys, OVERLAY_PASS_POWER_APP, &PASS_POWER_APP_PROC_FUNCTIONS, &work->param);
         (*state)++;
         break;
     case STEP_WAIT_APP:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             GameEvent_ChainNext(event, EventBGMPop_CreateEx(gsys, 6, 60));
             (*state)++;
         }

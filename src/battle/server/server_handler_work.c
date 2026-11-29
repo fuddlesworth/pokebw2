@@ -13,7 +13,7 @@ u32 PushState(BtlActionState *state, u32 command) {
     u32 prev = state->raw;
 
     state->useItemNumber = 0;
-    state->savedPos = state->workPosition;
+    state->savedPosition = state->workPosition;
     state->result = 0;
     state->previousResult = 0;
     state->used = 0;
@@ -25,7 +25,7 @@ u32 PushStateUseItem(BtlActionState *state, u16 item, u32 command) {
     u32 prev = state->raw;
 
     state->useItemNumber = item;
-    state->savedPos = state->workPosition;
+    state->savedPosition = state->workPosition;
     state->result = 0;
     state->previousResult = 0;
     state->used = 0;

@@ -48,7 +48,7 @@ void FieldDisplayControl_Update(FieldDispControl *control) {
 
     for (i = 0; i < 8; i++) {
         if (control->bgEnabled[i] != FIELD_DISPLAY_BG_UNCHANGED) {
-            GFL_BGSysSetBGEnabled(i, control->bgEnabled[i]);
+            GFL_BGSystemSetBGEnabled(i, control->bgEnabled[i]);
             control->bgEnabled[i] = FIELD_DISPLAY_BG_UNCHANGED;
         }
     }
@@ -92,7 +92,8 @@ void FieldDisplayControl_RequestAdjustAlphaA(FieldDispControl *control, u32 alph
     control->betaA = complement;
 }
 
-void FieldDispControl_ReqSetAlphaB(FieldDispControl *control, u32 alpha, u32 beta, u32 planeMask, u32 complement) {
+void FieldDisplayControl_RequestSetAlphaB(FieldDispControl *control, u32 alpha, u32 beta, u32 planeMask,
+                                          u32 complement) {
     control->requestB = FIELD_DISPLAY_REQUEST_SET_ALPHA;
     control->alphaB = alpha;
     control->betaB = beta;

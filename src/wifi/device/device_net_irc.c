@@ -31,7 +31,7 @@ typedef struct {
 
 typedef struct {
     // Called with each packet that came in
-    GFLNetRecvFunc recvCallback;
+    GFLNetRecvFunction recvCallback;
     // The packet that was last sent
     _NETIRC_DATA packet;
     // The ID of the machine this one is linking with, 0 until it is known
@@ -110,7 +110,7 @@ void NetIrc_Exit(void) {
     NetIrcSystem.initialize = FALSE;
 }
 
-void NetIrc_SetRecvCallback(GFLNetRecvFunc callback) {
+void NetIrc_SetRecvCallback(GFLNetRecvFunction callback) {
     NetIrcSystem.recvCallback = callback;
 }
 

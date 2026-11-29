@@ -14,7 +14,7 @@ describes each field.
 A trainer's file also holds its name and its messages, which the text files take with \\from{trainers.name} and
 \\from{trainers.messages} (see text_sources.py). The messages are lines of system message file 381, in the order of
 the trainer message table (a/0/8/9), which pairs each with its trainer and type, and whose offset for each trainer is
-in a/0/9/0 (TrainerMsg_Load). That order is the trainers of res/trainers/data/message_order.json, then any others with
+in a/0/9/0 (TrainerMessage_Load). That order is the trainers of res/trainers/data/message_order.json, then any others with
 messages, in ID order; the packer writes both tables from it.
 """
 import argparse

@@ -25,8 +25,8 @@ enum {
     PERSONAL_EV_ATTACK,
     PERSONAL_EV_DEFENSE,
     PERSONAL_EV_SPEED,
-    PERSONAL_EV_SP_ATTACK,
-    PERSONAL_EV_SP_DEFENSE,
+    PERSONAL_EV_SPECIAL_ATTACK,
+    PERSONAL_EV_SPECIAL_DEFENSE,
     // Not from swan: a flag that keeps the summary screen's sprite from bouncing
     PERSONAL_NO_BOUNCE,
     // The three items of PersonalData.items (not from swan)
@@ -77,8 +77,8 @@ typedef struct {
     u8 attack;
     u8 defense;
     u8 speed;
-    u8 spAttack;
-    u8 spDefense;
+    u8 specialAttack;
+    u8 specialDefense;
     u8 type1;
     u8 type2;
     u8 catchRate;

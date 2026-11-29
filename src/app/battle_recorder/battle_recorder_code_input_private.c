@@ -166,9 +166,9 @@ static BOOL BattleRecorderCodeInput_StateInput(BattleRecorderCodeInputWork *wk) 
 
 static BOOL BattleRecorderCodeInput_StateMove(BattleRecorderCodeInputWork *wk) {
     int i;
-    ClActorScale scale;
-    ClActorPos pos;
-    ClActorPos barPosition;
+    CellActorScale scale;
+    CellActorPosition pos;
+    CellActorPosition barPosition;
 
     switch (wk->seq) {
     case BATTLE_RECORDER_CODE_INPUT_MOVE_STEP_MOVE:
@@ -177,21 +177,21 @@ static BOOL BattleRecorderCodeInput_StateMove(BattleRecorderCodeInputWork *wk) {
             if (wk->code[i].move.wait == 0) {
                 continue;
             }
-            ClActor_GetSurfacePos(wk->code[i].actor, &pos, CLACT_SURFACE_SUB);
+            CellActor_GetSurfacePosition(wk->code[i].actor, &pos, CELL_ACTOR_SURFACE_SUB);
             pos.x += wk->code[i].move.x;
             pos.y += wk->code[i].move.y;
-            ClActor_SetSurfacePos(wk->code[i].actor, &pos, CLACT_SURFACE_SUB);
+            CellActor_SetSurfacePosition(wk->code[i].actor, &pos, CELL_ACTOR_SURFACE_SUB);
             wk->code[i].move.wait--;
             if (i >= wk->largeStart && i < wk->largeEnd) {
                 scale.x = sBattleRecorderCodeInputScalesLarge[wk->code[i].move.scale];
                 scale.y = sBattleRecorderCodeInputScalesLarge[wk->code[i].move.scale];
-                ClActor_SetScale(wk->code[i].actor, &scale);
+                CellActor_SetScale(wk->code[i].actor, &scale);
                 wk->code[i].move.scale++;
             }
             if (i >= wk->smallStart && i < wk->smallEnd) {
                 scale.x = sBattleRecorderCodeInputScalesSmall[wk->code[i].move.scale];
                 scale.y = sBattleRecorderCodeInputScalesSmall[wk->code[i].move.scale];
-                ClActor_SetScale(wk->code[i].actor, &scale);
+                CellActor_SetScale(wk->code[i].actor, &scale);
                 wk->code[i].move.scale++;
             }
         }
@@ -199,20 +199,20 @@ static BOOL BattleRecorderCodeInput_StateMove(BattleRecorderCodeInputWork *wk) {
             if (wk->bar[i].move.wait == 0) {
                 continue;
             }
-            ClActor_GetSurfacePos(wk->bar[i].actor, &barPosition, CLACT_SURFACE_SUB);
+            CellActor_GetSurfacePosition(wk->bar[i].actor, &barPosition, CELL_ACTOR_SURFACE_SUB);
             barPosition.x += wk->bar[i].move.x;
             barPosition.y += wk->bar[i].move.y;
-            ClActor_SetSurfacePos(wk->bar[i].actor, &barPosition, CLACT_SURFACE_SUB);
+            CellActor_SetSurfacePosition(wk->bar[i].actor, &barPosition, CELL_ACTOR_SURFACE_SUB);
             wk->bar[i].move.wait--;
         }
         if (wk->code[0].move.wait == 0) {
             for (i = wk->largeStart; i < wk->largeEnd; i++) {
-                ClActor_SetSequence(wk->code[i].actor, BattleRecorderCodeInputDisplay_GetCodeSequence(
-                                                           wk->code[i].state, wk->code[i].size));
+                CellActor_SetSequence(wk->code[i].actor, BattleRecorderCodeInputDisplay_GetCodeSequence(
+                                                             wk->code[i].state, wk->code[i].size));
             }
             for (i = wk->smallStart; i < wk->smallEnd; i++) {
-                ClActor_SetSequence(wk->code[i].actor, BattleRecorderCodeInputDisplay_GetCodeSequence(
-                                                           wk->code[i].state, wk->code[i].size));
+                CellActor_SetSequence(wk->code[i].actor, BattleRecorderCodeInputDisplay_GetCodeSequence(
+                                                             wk->code[i].state, wk->code[i].size));
             }
             wk->seq++;
         }
@@ -225,7 +225,7 @@ static BOOL BattleRecorderCodeInput_StateMove(BattleRecorderCodeInputWork *wk) {
             }
             scale.x = sBattleRecorderCodeInputScalesLarge[wk->code[i].move.scale];
             scale.y = sBattleRecorderCodeInputScalesLarge[wk->code[i].move.scale];
-            ClActor_SetScale(wk->code[i].actor, &scale);
+            CellActor_SetScale(wk->code[i].actor, &scale);
             wk->code[i].move.scale++;
         }
         for (i = wk->smallStart; i < wk->smallEnd; i++) {
@@ -234,7 +234,7 @@ static BOOL BattleRecorderCodeInput_StateMove(BattleRecorderCodeInputWork *wk) {
             }
             scale.x = sBattleRecorderCodeInputScalesSmall[wk->code[i].move.scale];
             scale.y = sBattleRecorderCodeInputScalesSmall[wk->code[i].move.scale];
-            ClActor_SetScale(wk->code[i].actor, &scale);
+            CellActor_SetScale(wk->code[i].actor, &scale);
             wk->code[i].move.scale++;
         }
         wk->count++;
@@ -273,7 +273,7 @@ static void BattleRecorderCodeInput_Confirm(BattleRecorderCodeInputWork *wk) {
     int i;
     int block = 0;
     int blockCount = 0;
-    StrBuf *digit = GFL_StrBufCreate(100, wk->heapId);
+    StrBuf *digit = GFL_StringBufCreate(100, wk->heapId);
 
     wk->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].state = 1;
     wk->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].move.wait = 0;
@@ -286,12 +286,12 @@ static void BattleRecorderCodeInput_Confirm(BattleRecorderCodeInputWork *wk) {
 
         if (wk->code[i].state == 0) {
             wk->code[i].state = 1;
-            ClActor_SetSequence(wk->code[i].actor,
-                                BattleRecorderCodeInputDisplay_GetCodeSequence(wk->code[i].state, wk->code[i].size));
+            CellActor_SetSequence(wk->code[i].actor,
+                                  BattleRecorderCodeInputDisplay_GetCodeSequence(wk->code[i].state, wk->code[i].size));
         }
         value = wk->code[i].state - 1;
         GFL_WordSetFormatNumber(digit, value, 1, 1, TRUE);
-        GFL_StrBufConcat(wk->param.stringBuffer, digit);
+        GFL_StringBufConcat(wk->param.stringBuffer, digit);
         wk->blockNumber[block] *= 10;
         wk->blockNumber[block] += value;
         blockCount++;
@@ -302,7 +302,7 @@ static void BattleRecorderCodeInput_Confirm(BattleRecorderCodeInputWork *wk) {
         wk->number *= 10;
         wk->number += value;
     }
-    GFL_StrBufFree(digit);
+    GFL_StringBufFree(digit);
     BattleRecorderCodeInput_SetState(wk, BATTLE_RECORDER_CODE_INPUT_STATE_END);
     wk->result = BATTLE_RECORDER_CODE_INPUT_RESULT_DECIDE;
 }
@@ -326,12 +326,12 @@ static void BattleRecorderCodeInput_Backspace(BattleRecorderCodeInputWork *wk) {
     }
     digit = wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_CODE].state;
     wk->code[digit].state = 0;
-    ClActor_SetSequence(wk->code[digit].actor,
-                        BattleRecorderCodeInputDisplay_GetCodeSequence(wk->code[digit].state, wk->code[digit].size));
+    CellActor_SetSequence(wk->code[digit].actor,
+                          BattleRecorderCodeInputDisplay_GetCodeSequence(wk->code[digit].state, wk->code[digit].size));
     group = wk->code[digit].group;
     if (digit > 0) {
-        ClActor_SetSequence(wk->code[digit - 1].actor, BattleRecorderCodeInputDisplay_GetCodeSequence(
-                                                           wk->code[digit - 1].state, wk->code[digit - 1].size));
+        CellActor_SetSequence(wk->code[digit - 1].actor, BattleRecorderCodeInputDisplay_GetCodeSequence(
+                                                             wk->code[digit - 1].state, wk->code[digit - 1].size));
         previousGroup = wk->code[digit - 1].group;
         if (group != previousGroup) {
             wk->next = BATTLE_RECORDER_CODE_INPUT_NEXT_FOCUS;
@@ -389,7 +389,7 @@ static void BattleRecorderCodeInput_ButtonCallback(u32 button, u32 event, void *
                 wk->next = BATTLE_RECORDER_CODE_INPUT_NEXT_FOCUS;
                 wk->nextWork = wk->code[button].group;
             }
-            GFL_SndSEPlay(SEQ_SE_BREC_06);
+            GFL_SoundSEPlay(SEQ_SE_BREC_06);
             return;
         } else if (button == BATTLE_RECORDER_CODE_INPUT_RECT_BACK) {
             u32 x;
@@ -398,7 +398,7 @@ static void BattleRecorderCodeInput_ButtonCallback(u32 button, u32 event, void *
 
             wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].move.x = 0;
             wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].move.y = 2;
-            GFL_SndSEPlay(SEQ_SE_BREC_06);
+            GFL_SoundSEPlay(SEQ_SE_BREC_06);
             GFL_HIDGetTouchPressedPoint(&x, &y);
             pos.x = x;
             pos.y = y;
@@ -410,7 +410,7 @@ static void BattleRecorderCodeInput_ButtonCallback(u32 button, u32 event, void *
 
             wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].move.x = 3;
             wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].move.y = 2;
-            GFL_SndSEPlay(SEQ_SE_BREC_06);
+            GFL_SoundSEPlay(SEQ_SE_BREC_06);
             GFL_HIDGetTouchPressedPoint(&x, &y);
             pos.x = x;
             pos.y = y;
@@ -420,7 +420,7 @@ static void BattleRecorderCodeInput_ButtonCallback(u32 button, u32 event, void *
                 (button - BATTLE_RECORDER_CODE_INPUT_RECT_KEYS) % KEY_COLUMNS;
             wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].move.y =
                 (button - BATTLE_RECORDER_CODE_INPUT_RECT_KEYS) / KEY_COLUMNS;
-            GFL_SndSEPlay(SEQ_SE_BREC_06);
+            GFL_SoundSEPlay(SEQ_SE_BREC_06);
         }
         if (button >= BATTLE_RECORDER_CODE_INPUT_RECT_KEYS && button <= BATTLE_RECORDER_CODE_INPUT_RECT_BACK - 1) {
             u32 x;
@@ -438,8 +438,8 @@ static void BattleRecorderCodeInput_ButtonCallback(u32 button, u32 event, void *
                 BattleRecorderBallEffect_Start(wk->param.ballEffect, BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
                 digit = wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_CODE].state;
                 wk->code[digit].state = button - BATTLE_RECORDER_CODE_INPUT_RECT_KEYS + 1;
-                ClActor_SetSequence(wk->code[digit].actor, BattleRecorderCodeInputDisplay_GetCodeSequence(
-                                                               wk->code[digit].state, wk->code[digit].size));
+                CellActor_SetSequence(wk->code[digit].actor, BattleRecorderCodeInputDisplay_GetCodeSequence(
+                                                                 wk->code[digit].state, wk->code[digit].size));
                 group = wk->code[digit].group;
                 next = digit + 1;
                 if (next == wk->codeMax) {

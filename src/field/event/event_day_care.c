@@ -165,24 +165,24 @@ void DayCare_Free(DayCare *dayCare) {
 
 void DayCare_AddPkm(DayCare *dayCare, PokeParty *party, u32 slot) {
     int count = DayCareSave_GetPkmCount(dayCare->save);
-    PartyPkm *pkm = PokeParty_GetPkm(party, slot);
+    PartyPkm *pkm = PokemonParty_GetPkm(party, slot);
 
     if (count < 2) {
         DayCare_RecoverPkm(pkm);
         shayminTransform(pkm);
         DayCareSave_AddPkm(dayCare->save, count, pkm);
-        PokeParty_RemovePkm(party, slot);
+        PokemonParty_RemovePkm(party, slot);
         updateChatotPartyStatus(dayCare->field, party);
     }
 }
 
 static void DayCare_RecoverPkm(PartyPkm *pkm) {
-    PokeParty_Recover(pkm);
+    PokemonParty_Recover(pkm);
 }
 
 static void shayminTransform(PartyPkm *pkm) {
-    if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) == SPECIES_SHAYMIN) {
-        PokeParty_ChangeForme(pkm, 0);
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) == SPECIES_SHAYMIN) {
+        PokemonParty_ChangeForme(pkm, 0);
     }
 }
 
@@ -193,7 +193,7 @@ void DayCare_RemovePkm(DayCare *dayCare, u32 slot, PokeParty *party) {
 
         DayCare_CommitPkmGrowth(pkm, steps);
         DayCare_SyncPokedex(dayCare, pkm);
-        PokeParty_AddPkm(party, pkm);
+        PokemonParty_AddPkm(party, pkm);
         DayCareSave_DisablePkmStatus(dayCare->save, slot);
         DayCareSave_ShiftPkms(dayCare->save);
     }
@@ -202,13 +202,13 @@ void DayCare_RemovePkm(DayCare *dayCare, u32 slot, PokeParty *party) {
 static void DayCare_SyncPokedex(DayCare *dayCare, PartyPkm *pkm) {
     PokeDexSave *pokedex = GameData_GetPokedex(GSYS_GetGameData(Field_GetGameSystem(dayCare->field)));
 
-    if (!PokeDex_IsCaught(pokedex, PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL))) {
+    if (!PokemonDex_IsCaught(pokedex, PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL))) {
         addPkmToDex(pokedex, pkm);
     }
 }
 
 void DayCare_Breed(DayCare *dayCare, PokeParty *party) {
-    PartyPkm *egg = PokeParty_NewTempPkm(1, 1, 1, dayCare->heapId);
+    PartyPkm *egg = PokemonParty_NewTempPkm(1, 1, 1, dayCare->heapId);
 
     if (DayCareSave_CheckSpawnFlag(dayCare->save) == TRUE) {
         GameData *gameData;
@@ -216,11 +216,11 @@ void DayCare_Breed(DayCare *dayCare, PokeParty *party) {
         GameBeacon_BroadcastEggReceived();
         setPartyFullToConst(dayCare->field);
         DayCare_CreateChildPkm(dayCare, egg);
-        PokeParty_AddPkm(party, egg);
+        PokemonParty_AddPkm(party, egg);
         DayCareSave_ResetSeed(dayCare->save);
         GFL_HeapFree(egg);
         gameData = GSYS_GetGameData(Field_GetGameSystem(dayCare->field));
-        TransformVsPokePartyBySeason(gameData, party, GameData_GetSeason(gameData));
+        TransformVsPokemonPartyBySeason(gameData, party, GameData_GetSeason(gameData));
     }
 }
 
@@ -246,14 +246,14 @@ static void setPartyHasSpaceToConst(Field *field) {
     EventWork *eventWork = GameData_GetEventWork(gameData);
     PokeParty *party = GameData_GetParty(gameData);
 
-    if (PokeParty_GetPkmCount(party) < PokeParty_GetCapacity(party)) {
-        *EventWork_GetWkPtr(eventWork, EVENT_WORK_0x417f) = 1;
+    if (PokemonParty_GetPkmCount(party) < PokemonParty_GetCapacity(party)) {
+        *EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x417f) = 1;
     }
 }
 
 static void setPartyFullToConst(Field *field) {
     EventWork *eventWork = GameData_GetEventWork(GSYS_GetGameData(Field_GetGameSystem(field)));
-    *EventWork_GetWkPtr(eventWork, EVENT_WORK_0x417f) = 0;
+    *EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x417f) = 0;
 }
 
 BOOL DayCare_CheckSpawnFlag(DayCare *dayCare) {
@@ -274,16 +274,16 @@ u32 DayCare_CalculationNewLevel(DayCare *dayCare, u32 slot) {
         return 1;
     }
     pkm = DayCareSave_GetPkm(dayCare->save, slot);
-    species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-    exp = PokeParty_GetParam(pkm, PKM_PARAM_EXP, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
-    return CalcLevelByExp(species, form,
-                          DayCare_CalculationNewExp(exp, DayCareSave_GetPkmStepCounter(dayCare->save, slot)));
+    species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    exp = PokemonParty_GetParam(pkm, PKM_PARAM_EXP, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+    return CalculationLevelByExp(species, form,
+                                 DayCare_CalculationNewExp(exp, DayCareSave_GetPkmStepCounter(dayCare->save, slot)));
 }
 
 u32 DayCare_CalculationLevelGain(DayCare *dayCare, u32 slot) {
-    u32 level = PokeParty_GetParam(DayCareSave_GetPkm(dayCare->save, slot), PKM_PARAM_LEVEL, NULL);
+    u32 level = PokemonParty_GetParam(DayCareSave_GetPkm(dayCare->save, slot), PKM_PARAM_LEVEL, NULL);
     return DayCare_CalculationNewLevel(dayCare, slot) - level;
 }
 
@@ -338,11 +338,11 @@ static u32 DayCare_CalculationNewExp(u32 exp, u32 steps) {
 
 static void DayCare_CommitPkmGrowth(PartyPkm *pkm, u32 steps) {
     LearnsetEntry learnset[LEARNSET_MAX];
-    u32 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    u32 form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    u32 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    u32 form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
     u32 maxExp = PML_UtilGetPkmLvExp(species, form, 100);
-    int oldLevel = PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
-    u32 exp = PokeParty_GetParam(pkm, PKM_PARAM_EXP, NULL);
+    int oldLevel = PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+    u32 exp = PokemonParty_GetParam(pkm, PKM_PARAM_EXP, NULL);
     u32 newExp = DayCare_CalculationNewExp(exp, steps);
     int newLevel;
     int i;
@@ -350,10 +350,10 @@ static void DayCare_CommitPkmGrowth(PartyPkm *pkm, u32 steps) {
     if (maxExp < newExp) {
         newExp = maxExp;
     }
-    PokeParty_SetParam(pkm, PKM_PARAM_EXP, newExp);
-    PokeParty_RecalcStats(pkm);
+    PokemonParty_SetParam(pkm, PKM_PARAM_EXP, newExp);
+    PokemonParty_RecalcStats(pkm);
     i = 0;
-    newLevel = PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+    newLevel = PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
     PML_LearnsetLvUpLoad(species, form, learnset);
     while (!LearnsetEntry_IsEnd(learnset[i])) {
         int level = LearnsetEntry_GetLevel(learnset[i]);
@@ -375,12 +375,12 @@ static void writeLvUpMoveOpenSlot(PartyPkm *pkm, u32 move) {
 
     if (move != 0 && !DayCare_MonKnowsMove(pkm, move)) {
         for (i = 0; i < 4; i++) {
-            if (PokeParty_GetParam(pkm, moveParams.values[i], NULL) == 0) {
-                PokeParty_SetMove(pkm, move, i);
+            if (PokemonParty_GetParam(pkm, moveParams.values[i], NULL) == 0) {
+                PokemonParty_SetMove(pkm, move, i);
                 return;
             }
         }
-        PokeParty_SetLastMove(pkm, move);
+        PokemonParty_SetLastMove(pkm, move);
     }
 }
 
@@ -389,7 +389,7 @@ static BOOL DayCare_MonKnowsMove(PartyPkm *pkm, int move) {
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (move == PokeParty_GetParam(pkm, moveParams.values[i], NULL)) {
+        if (move == PokemonParty_GetParam(pkm, moveParams.values[i], NULL)) {
             return TRUE;
         }
     }
@@ -423,10 +423,10 @@ static u32 DayCare_CalculationBaseEggSpawnChance(PartyPkm *pkm1, PartyPkm *pkm2)
     pkms[0] = pkm1;
     pkms[1] = pkm2;
     for (i = 0; i < 2; i++) {
-        species[i] = PokeParty_GetParam(pkms[i], PKM_PARAM_SPECIES, NULL);
-        PokeParty_GetParam(pkms[i], PKM_PARAM_ID, NULL);
-        form[i] = PokeParty_GetParam(pkms[i], PKM_PARAM_FORM, NULL);
-        sex[i] = PokeParty_GetParam(pkms[i], PKM_PARAM_SEX, NULL);
+        species[i] = PokemonParty_GetParam(pkms[i], PKM_PARAM_SPECIES, NULL);
+        PokemonParty_GetParam(pkms[i], PKM_PARAM_ID, NULL);
+        form[i] = PokemonParty_GetParam(pkms[i], PKM_PARAM_FORM, NULL);
+        sex[i] = PokemonParty_GetParam(pkms[i], PKM_PARAM_SEX, NULL);
         eggGroup1[i] = PML_PersonalGetParamSingle(species[i], form[i], PERSONAL_EGG_GROUP_1);
         eggGroup2[i] = PML_PersonalGetParamSingle(species[i], form[i], PERSONAL_EGG_GROUP_2);
     }
@@ -462,8 +462,8 @@ static u32 DayCare_CalculationBaseEggSpawnChanceCore(PartyPkm *pkm1, PartyPkm *p
     pkms[0] = pkm1;
     pkms[1] = pkm2;
     for (i = 0; i < 2; i++) {
-        species[i] = PokeParty_GetParam(pkms[i], PKM_PARAM_SPECIES, NULL);
-        ids[i] = PokeParty_GetParam(pkms[i], PKM_PARAM_ID, NULL);
+        species[i] = PokemonParty_GetParam(pkms[i], PKM_PARAM_SPECIES, NULL);
+        ids[i] = PokemonParty_GetParam(pkms[i], PKM_PARAM_ID, NULL);
     }
     if (species[0] != species[1]) {
         if (ids[0] == ids[1]) {
@@ -550,22 +550,22 @@ static void breeding(GameSystem *gsys, HeapID heapId, PlayerInfo *info, u16 plac
 }
 
 static void genderSort(EggParents *parents) {
-    int sex1 = PokeParty_GetParam(parents->parents[0], PKM_PARAM_SEX, NULL);
-    int sex2 = PokeParty_GetParam(parents->parents[1], PKM_PARAM_SEX, NULL);
+    int sex1 = PokemonParty_GetParam(parents->parents[0], PKM_PARAM_SEX, NULL);
+    int sex2 = PokemonParty_GetParam(parents->parents[1], PKM_PARAM_SEX, NULL);
 
     if (sex1 == GENDER_FEMALE) {
         swapDaycarePKMPointers(parents);
     }
-    sex1 = PokeParty_GetParam(parents->parents[0], PKM_PARAM_SEX, NULL);
-    sex2 = PokeParty_GetParam(parents->parents[1], PKM_PARAM_SEX, NULL);
+    sex1 = PokemonParty_GetParam(parents->parents[0], PKM_PARAM_SEX, NULL);
+    sex2 = PokemonParty_GetParam(parents->parents[1], PKM_PARAM_SEX, NULL);
     if (sex2 == GENDER_MALE) {
         swapDaycarePKMPointers(parents);
     }
 }
 
 static void setGenderlessFirst(EggParents *parents) {
-    int species = PokeParty_GetParam(parents->parents[0], PKM_PARAM_SPECIES, NULL);
-    int sex = PokeParty_GetParam(parents->parents[1], PKM_PARAM_SEX, NULL);
+    int species = PokemonParty_GetParam(parents->parents[0], PKM_PARAM_SPECIES, NULL);
+    int sex = PokemonParty_GetParam(parents->parents[1], PKM_PARAM_SEX, NULL);
 
     if (species == SPECIES_DITTO && sex == GENDER_UNKNOWN) {
         swapDaycarePKMPointers(parents);
@@ -584,12 +584,12 @@ static void clearEggDataBlk(EggData *egg) {
 }
 
 static void getChild(EggParents *parents, EggData *egg) {
-    u16 species = PokeParty_GetParam(checkSecondPokemonDitto(parents), PKM_PARAM_SPECIES, NULL);
+    u16 species = PokemonParty_GetParam(checkSecondPokemonDitto(parents), PKM_PARAM_SPECIES, NULL);
     egg->species = validateSpeciesAndGetOffspring(species);
 }
 
 static void nidoranCompute(EggParents *parents, EggData *egg, EggRandom *rnd) {
-    u32 species = PokeParty_GetParam(checkSecondPokemonDitto(parents), PKM_PARAM_SPECIES, NULL);
+    u32 species = PokemonParty_GetParam(checkSecondPokemonDitto(parents), PKM_PARAM_SPECIES, NULL);
 
     if (species == SPECIES_NIDORAN_F || species - SPECIES_NIDORAN_M <= 2) {
         if (EggRandom_Next(rnd, 2) == 0) {
@@ -601,7 +601,7 @@ static void nidoranCompute(EggParents *parents, EggData *egg, EggRandom *rnd) {
 }
 
 static void volbeatCompute(EggParents *parents, EggData *egg, EggRandom *rnd) {
-    u32 species = PokeParty_GetParam(checkSecondPokemonDitto(parents), PKM_PARAM_SPECIES, NULL);
+    u32 species = PokemonParty_GetParam(checkSecondPokemonDitto(parents), PKM_PARAM_SPECIES, NULL);
 
     if (species - SPECIES_VOLBEAT <= 1) {
         if (EggRandom_Next(rnd, 2) == 0) {
@@ -613,7 +613,7 @@ static void volbeatCompute(EggParents *parents, EggData *egg, EggRandom *rnd) {
 }
 
 static void manaphyHandler(EggParents *parents, EggData *egg) {
-    if (PokeParty_GetParam(checkSecondPokemonDitto(parents), PKM_PARAM_SPECIES, NULL) == SPECIES_MANAPHY) {
+    if (PokemonParty_GetParam(checkSecondPokemonDitto(parents), PKM_PARAM_SPECIES, NULL) == SPECIES_MANAPHY) {
         egg->species = SPECIES_PHIONE;
     }
 }
@@ -626,10 +626,10 @@ static void incenseHandler(EggParents *parents, EggData *egg) {
     u32 item2;
     int i;
 
-    PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
-    item1 = PokeParty_GetParam(parents->parents[0], PKM_PARAM_ITEM, NULL);
-    item2 = PokeParty_GetParam(parents->parents[1], PKM_PARAM_ITEM, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
+    item1 = PokemonParty_GetParam(parents->parents[0], PKM_PARAM_ITEM, NULL);
+    item2 = PokemonParty_GetParam(parents->parents[1], PKM_PARAM_ITEM, NULL);
     for (i = 0; i < 12; i++) {
         if (egg->species == incenses.values[i][0] && item1 != incenses.values[i][1] && item2 != incenses.values[i][1]) {
             egg->species = incenses.values[i][2];
@@ -639,7 +639,7 @@ static void incenseHandler(EggParents *parents, EggData *egg) {
 }
 
 static PartyPkm *checkSecondPokemonDitto(EggParents *parents) {
-    if (PokeParty_GetParam(parents->parents[1], PKM_PARAM_SPECIES, NULL) == SPECIES_DITTO) {
+    if (PokemonParty_GetParam(parents->parents[1], PKM_PARAM_SPECIES, NULL) == SPECIES_DITTO) {
         return parents->parents[0];
     }
     return parents->parents[1];
@@ -652,29 +652,29 @@ static void zeroFormData(EggParents *parents, EggData *egg) {
 static void shellosHandler(EggParents *parents, EggData *egg) {
     PartyPkm *pkm = checkSecondPokemonDitto2(parents);
 
-    if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) - SPECIES_SHELLOS <= 1) {
-        egg->form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) - SPECIES_SHELLOS <= 1) {
+        egg->form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
     }
 }
 
 static void burmyHandler(EggParents *parents, EggData *egg) {
     PartyPkm *pkm = checkSecondPokemonDitto2(parents);
 
-    if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) - SPECIES_BURMY <= 1) {
-        egg->form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) - SPECIES_BURMY <= 1) {
+        egg->form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
     }
 }
 
 static void basculinHandler(EggParents *parents, EggData *egg) {
     PartyPkm *pkm = checkSecondPokemonDitto2(parents);
 
-    if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) == SPECIES_BASCULIN) {
-        egg->form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) == SPECIES_BASCULIN) {
+        egg->form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
     }
 }
 
 static PartyPkm *checkSecondPokemonDitto2(EggParents *parents) {
-    if (PokeParty_GetParam(parents->parents[1], PKM_PARAM_SPECIES, NULL) == SPECIES_DITTO) {
+    if (PokemonParty_GetParam(parents->parents[1], PKM_PARAM_SPECIES, NULL) == SPECIES_DITTO) {
         return parents->parents[0];
     }
     return parents->parents[1];
@@ -691,17 +691,17 @@ static void everstoneHandler(EggParents *parents, EggData *egg, EggRandom *rnd) 
     BOOL everstone1;
     BOOL everstone2;
 
-    item1 = PokeParty_GetParam(parents->parents[0], PKM_PARAM_ITEM, NULL);
+    item1 = PokemonParty_GetParam(parents->parents[0], PKM_PARAM_ITEM, NULL);
     everstone1 = FALSE;
     if (item1 == ITEM_EVERSTONE) {
         everstone1 = TRUE;
     }
     everstone2 = FALSE;
-    if (PokeParty_GetParam(parents->parents[1], PKM_PARAM_ITEM, NULL) == ITEM_EVERSTONE) {
+    if (PokemonParty_GetParam(parents->parents[1], PKM_PARAM_ITEM, NULL) == ITEM_EVERSTONE) {
         everstone2 = TRUE;
     }
-    nature1 = PokeParty_GetParam(parents->parents[0], PKM_PARAM_NATURE, NULL);
-    nature2 = PokeParty_GetParam(parents->parents[1], PKM_PARAM_NATURE, NULL);
+    nature1 = PokemonParty_GetParam(parents->parents[0], PKM_PARAM_NATURE, NULL);
+    nature2 = PokemonParty_GetParam(parents->parents[1], PKM_PARAM_NATURE, NULL);
     if (everstone1 && everstone2) {
         if (EggRandom_Next(rnd, 2) == 0) {
             egg->nature = nature1;
@@ -752,8 +752,8 @@ static void abilDecision(EggParents *parents, EggData *egg, HeapID heapId, EggRa
 }
 
 static void dittoAbilFix(EggParents *parents, EggData *egg, EggRandom *rnd) {
-    int species1 = PokeParty_GetParam(parents->parents[0], PKM_PARAM_SPECIES, NULL);
-    int species2 = PokeParty_GetParam(parents->parents[1], PKM_PARAM_SPECIES, NULL);
+    int species1 = PokemonParty_GetParam(parents->parents[0], PKM_PARAM_SPECIES, NULL);
+    int species2 = PokemonParty_GetParam(parents->parents[1], PKM_PARAM_SPECIES, NULL);
 
     if (species1 == SPECIES_DITTO || species2 == SPECIES_DITTO) {
         if (EggRandom_Next(rnd, 2) == 0) {
@@ -775,8 +775,8 @@ static void FetchEggBaseHappiness(EggData *egg, HeapID heapId) {
 static void SetPowerItemInheritedIVs(EggParents *parents, EggData *egg, EggRandom *rnd) {
     BOOL power1 = FALSE;
     BOOL power2 = FALSE;
-    int item1 = PokeParty_GetParam(parents->parents[0], PKM_PARAM_ITEM, NULL);
-    int item2 = PokeParty_GetParam(parents->parents[1], PKM_PARAM_ITEM, NULL);
+    int item1 = PokemonParty_GetParam(parents->parents[0], PKM_PARAM_ITEM, NULL);
+    int item2 = PokemonParty_GetParam(parents->parents[1], PKM_PARAM_ITEM, NULL);
     DayCareStatParamTable powerItems = sPowerItems;
     int stat1;
     int stat2;
@@ -839,11 +839,11 @@ static void makeIVSet(EggParents *parents, EggData *egg, EggRandom *rnd) {
         BOOL set = FALSE;
 
         if (egg->ivFromParent1[i] != 0) {
-            egg->ivs[i] = PokeParty_GetParam(parents->parents[0], ivParams.values[i], NULL);
+            egg->ivs[i] = PokemonParty_GetParam(parents->parents[0], ivParams.values[i], NULL);
             set = TRUE;
         }
         if (egg->ivFromParent2[i] != 0) {
-            egg->ivs[i] = PokeParty_GetParam(parents->parents[1], ivParams.values[i], NULL);
+            egg->ivs[i] = PokemonParty_GetParam(parents->parents[1], ivParams.values[i], NULL);
             set = TRUE;
         }
         if (!set) {
@@ -869,8 +869,8 @@ static void rerollEggPID(EggParents *parents, EggData *egg) {
 
 static void shinyBreedHandler(EggParents *parents, EggData *egg, BOOL hasShinyCharm) {
     int i = 0;
-    int region1 = PokeParty_GetParam(parents->parents[0], PKM_PARAM_REGION, NULL);
-    int region2 = PokeParty_GetParam(parents->parents[1], PKM_PARAM_REGION, NULL);
+    int region1 = PokemonParty_GetParam(parents->parents[0], PKM_PARAM_REGION, NULL);
+    int region2 = PokemonParty_GetParam(parents->parents[1], PKM_PARAM_REGION, NULL);
 
     if (!PML_UtilPIDIsRare(egg->trainerId, egg->pid)) {
         if (hasShinyCharm == TRUE) {
@@ -916,12 +916,12 @@ static void levelMoves(EggData *egg) {
 
 static void inheritEggMoves(EggParents *parents, EggData *egg, HeapID heapId) {
     DayCareMoveParamTable moveParams = sEggMoveParams;
-    u16 *eggMoves = GFL_ArcSysReadHeapNew(124, egg->species, heapId);
+    u16 *eggMoves = GFL_ArcSystemReadHeapNew(124, egg->species, heapId);
     u16 count = eggMoves[0];
     int i;
 
     for (i = 0; i < 4; i++) {
-        u32 move = PokeParty_GetParam(parents->parents[0], moveParams.values[i], NULL);
+        u32 move = PokemonParty_GetParam(parents->parents[0], moveParams.values[i], NULL);
         int j;
 
         for (j = 1; j <= count; j++) {
@@ -949,14 +949,14 @@ static void inheritLvlUpMoves(EggParents *parents, EggData *egg) {
         BOOL knownBy2 = FALSE;
 
         for (j = 0; j < 4; j++) {
-            param = PokeParty_GetParam(parents->parents[0], moveParams.values[j], NULL);
+            param = PokemonParty_GetParam(parents->parents[0], moveParams.values[j], NULL);
             if (param == move) {
                 knownBy1 = TRUE;
                 break;
             }
         }
         for (j = 0; j < 4; j++) {
-            param = PokeParty_GetParam(parents->parents[1], moveParams.values[j], NULL);
+            param = PokemonParty_GetParam(parents->parents[1], moveParams.values[j], NULL);
             if (param == move) {
                 knownBy2 = TRUE;
                 break;
@@ -974,7 +974,7 @@ static void inheritTmMoves(EggParents *parents, EggData *egg, HeapID heapId) {
     int i = 0;
 
     do {
-        int move = PokeParty_GetParam(parents->parents[0], moveParams.values[i], NULL);
+        int move = PokemonParty_GetParam(parents->parents[0], moveParams.values[i], NULL);
         int item;
 
         for (item = ITEM_TM01; item <= ITEM_LAST; item++) {
@@ -989,8 +989,8 @@ static void inheritTmMoves(EggParents *parents, EggData *egg, HeapID heapId) {
 
 static void pichuLightBallHandler(EggParents *parents, EggData *egg) {
     if (egg->species == SPECIES_PICHU &&
-        (PokeParty_GetParam(parents->parents[0], PKM_PARAM_ITEM, NULL) == ITEM_LIGHT_BALL ||
-         PokeParty_GetParam(parents->parents[1], PKM_PARAM_ITEM, NULL) == ITEM_LIGHT_BALL)) {
+        (PokemonParty_GetParam(parents->parents[0], PKM_PARAM_ITEM, NULL) == ITEM_LIGHT_BALL ||
+         PokemonParty_GetParam(parents->parents[1], PKM_PARAM_ITEM, NULL) == ITEM_LIGHT_BALL)) {
         PushEggPkmMove(egg, MOVE_VOLT_TACKLE);
     }
 }
@@ -1024,31 +1024,31 @@ static void createEggPkm(PartyPkm *pkm, const EggData *egg, PlayerInfo *info, u3
     StrBuf *name;
     int i;
 
-    PokeParty_CreatePkm(pkm, egg->species, egg->level, egg->trainerId, -1, egg->pid);
-    PokeParty_SetParam(pkm, PKM_PARAM_FORM, egg->form);
-    PokeParty_SetParam(pkm, PKM_PARAM_NATURE, egg->nature);
-    PokeParty_SetParam(pkm, PKM_PARAM_HAPPINESS, egg->happiness);
+    PokemonParty_CreatePkm(pkm, egg->species, egg->level, egg->trainerId, -1, egg->pid);
+    PokemonParty_SetParam(pkm, PKM_PARAM_FORM, egg->form);
+    PokemonParty_SetParam(pkm, PKM_PARAM_NATURE, egg->nature);
+    PokemonParty_SetParam(pkm, PKM_PARAM_HAPPINESS, egg->happiness);
     if (egg->abilitySlot == ABILITY_SLOT_HIDDEN) {
-        PokeParty_SetHiddenAbil(pkm, egg->species, egg->form);
+        PokemonParty_SetHiddenAbil(pkm, egg->species, egg->form);
     }
     for (i = 0; i < 6; i++) {
-        PokeParty_SetParam(pkm, ivParams.values[i], egg->ivs[i]);
+        PokemonParty_SetParam(pkm, ivParams.values[i], egg->ivs[i]);
     }
-    PokeParty_SetParam(pkm, PKM_PARAM_MOVE1, egg->moves[0]);
-    PokeParty_SetParam(pkm, PKM_PARAM_MOVE2, egg->moves[1]);
-    PokeParty_SetParam(pkm, PKM_PARAM_MOVE3, egg->moves[2]);
-    PokeParty_SetParam(pkm, PKM_PARAM_MOVE4, egg->moves[3]);
-    name = copyTrainerNameToNewStrbuf(info->name, heapId);
-    PokeParty_SetParam(pkm, PKM_PARAM_OT_NAME, (u32)name);
-    GFL_StrBufFree(name);
-    name = GFL_MsgDataLoadStrbufNew(g_PMLSpeciesNamesResident, SPECIES_EGG);
-    PokeParty_SetParam(pkm, PKM_PARAM_NICKNAME, (u32)name);
-    GFL_StrBufFree(name);
-    PokeParty_SetupMetData(pkm, 5, info, place, heapId);
-    PokeParty_SetParam(pkm, PKM_PARAM_IS_EGG, 1);
-    PokeParty_PPRecover(pkm);
-    PokeParty_RecalcStats(pkm);
-    PokeParty_Recover(pkm);
+    PokemonParty_SetParam(pkm, PKM_PARAM_MOVE1, egg->moves[0]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_MOVE2, egg->moves[1]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_MOVE3, egg->moves[2]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_MOVE4, egg->moves[3]);
+    name = copyTrainerNameToNewStringBuffer(info->name, heapId);
+    PokemonParty_SetParam(pkm, PKM_PARAM_OT_NAME, (u32)name);
+    GFL_StringBufFree(name);
+    name = GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, SPECIES_EGG);
+    PokemonParty_SetParam(pkm, PKM_PARAM_NICKNAME, (u32)name);
+    GFL_StringBufFree(name);
+    PokemonParty_SetupMetData(pkm, 5, info, place, heapId);
+    PokemonParty_SetParam(pkm, PKM_PARAM_IS_EGG, 1);
+    PokemonParty_PPRecover(pkm);
+    PokemonParty_RecalcStats(pkm);
+    PokemonParty_Recover(pkm);
 }
 
 static BOOL canPkmLearnTMItemNumber(HeapID heapId, u16 species, u16 form, u16 item) {
@@ -1084,7 +1084,7 @@ static u32 validateSpeciesAndGetOffspring(u32 species) {
     u16 baby;
 
     if (species < SPECIES_GENESECT) {
-        GFL_ArcSysReadRange(&baby, ARCID_BABYMONS, species, 0, 2);
+        GFL_ArcSystemReadRange(&baby, ARCID_BABYMONS, species, 0, 2);
         return baby;
     }
     return species;

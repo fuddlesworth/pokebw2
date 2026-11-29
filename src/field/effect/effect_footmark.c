@@ -105,9 +105,9 @@ static void Footmark_LoadTextures(FieldEffectFootmark *footmark) {
     request.faceHeight = 16;
     request.mode = BILLBOARD_ACTOR_LOAD_TRIM;
     for (i = 0; i < FOOTMARK_TEXTURE_COUNT; i++) {
-        request.texResource = GFL_G3DSysReadArcToolResource(arc, *file);
+        request.texResource = GFL_G3DSystemReadArcToolResource(arc, *file);
         FieldEffects_ApplyLuminanceTable(footmark->effects, request.texResource);
-        footmark->mats[i] = BillboardActorSys_ExecMatLoadRequests(footmark->billboardActor, &request, 1);
+        footmark->mats[i] = BillboardActorSystem_ExecMatLoadRequests(footmark->billboardActor, &request, 1);
         file++;
     }
 }
@@ -116,7 +116,7 @@ static void Footmark_FreeTextures(FieldEffectFootmark *footmark) {
     int i;
 
     for (i = 0; i < FOOTMARK_TEXTURE_COUNT; i++) {
-        BillboardActorSys_FreeMaterials(footmark->billboardActor, footmark->mats[i], 1);
+        BillboardActorSystem_FreeMaterials(footmark->billboardActor, footmark->mats[i], 1);
     }
 }
 
@@ -154,8 +154,8 @@ void Footmark_SetActor(FieldActor *actor, FieldEffects *effects, u32 kind) {
     FieldEffectFootmark *footmark = FieldEffects_GetHandleData(effects, FIELD_EFFECT_FOOTMARK);
 
     params.footmark = footmark;
-    texture = Footmark_GetTexture(footmark, kind, GetActorFaceDir(actor), GetActorLastFaceDirection(actor));
-    CopyActorWPos(actor, &pos);
+    texture = Footmark_GetTexture(footmark, kind, GetActorFaceDirection(actor), GetActorLastFaceDirection(actor));
+    CopyActorWPosition(actor, &pos);
     ConvGXZToVector(FieldActor_GetInitGPositionX(actor), FieldActor_GetInitGPositionZ(actor), &pos);
     // Footprints to the left or right, whose texture is the direction, sit a little further back.
     // The retail deep-sand branch tests directional IDs outside its 20-25 track texture range.
@@ -187,7 +187,7 @@ static void FootmarkTask_Init(FieldEffectTask *task, void *work) {
     request.callback = NULL;
     request.callbackData = fmTask;
     FieldEffects_GetObjectPosition(task, &request.pos);
-    fmTask->actor = BillboardActorSys_ExecActorRequests(fmTask->params.footmark->billboardActor, 0, &request, 1, 3);
+    fmTask->actor = BillboardActorSystem_ExecActorRequests(fmTask->params.footmark->billboardActor, 0, &request, 1, 3);
     if (fmTask->actor == BILLBOARD_ACTOR_NONE) {
         FieldEffects_DeleteObject(task);
     }
@@ -198,7 +198,7 @@ static void FootmarkTask_Delete(FieldEffectTask *task, void *work) {
     BillboardActorSystem *billboardActor = fmTask->params.footmark->billboardActor;
 
     if (fmTask->actor != BILLBOARD_ACTOR_NONE) {
-        BillboardActorSys_DeleteActors(billboardActor, fmTask->actor, 1);
+        BillboardActorSystem_DeleteActors(billboardActor, fmTask->actor, 1);
     }
 }
 
@@ -225,8 +225,8 @@ static void FootmarkTask_Update(FieldEffectTask *task, void *work) {
         }
         alpha = fmTask->alpha;
         billboardActor = fmTask->params.footmark->billboardActor;
-        scene = BillboardActorSys_GetScene(billboardActor);
-        sceneActor = BillboardActorSys_GetSceneActor(billboardActor, fmTask->actor);
+        scene = BillboardActorSystem_GetScene(billboardActor);
+        sceneActor = BillboardActorSystem_GetSceneActor(billboardActor, fmTask->actor);
         BillboardActorScene_SetActorAlpha(scene, sceneActor, &alpha);
         break;
     }

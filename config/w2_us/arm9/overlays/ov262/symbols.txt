@@ -89,7 +89,7 @@ WifiBattleMatchTask_ReturnToSequence kind:function(thumb,size=0x6) addr:0x021c5c
 WifiBattleMatch_RecordResult kind:function(thumb,size=0x40) addr:0x021c5cd4
 WifiBattleMatch_RecordBattleTime kind:function(thumb,size=0x22) addr:0x021c5d14
 sLCDConfig kind:data(any) addr:0x021c5d38
-sClActSetup kind:data(any) addr:0x021c5d48
+sCellActorSetup kind:data(any) addr:0x021c5d48
 sVRAMConfig kind:data(any) addr:0x021c5d64
 sBGSetups kind:data(any) addr:0x021c5d94
 WifiBattleMatchView_Unk021C5EB4 kind:data(any) addr:0x021c5ef4

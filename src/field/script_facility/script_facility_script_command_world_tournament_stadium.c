@@ -21,7 +21,7 @@
 
 // Puts the rival's name in a word of the WordSet
 static void WorldTournamentStadium_LoadRivalName(FieldScriptEnv *env, WordSet *wordSet, u32 index) {
-    GFL_WordSetLoadStr(
+    GFL_WordSetLoadString(
         wordSet, index,
         getPtrToRivalName(getHollow_RivalData(GameData_GetSaveControl(FieldScriptEnv_GetGameData(env)))));
 }
@@ -30,168 +30,169 @@ static void WorldTournamentStadium_LoadRivalName(FieldScriptEnv *env, WordSet *w
 static void WorldTournamentStadium_LoadPartySpeciesName(FieldScriptEnv *env, PokeParty *party, u8 slot, u32 index) {
     WordSet *wordSet = ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env));
 
-    setPartyPokemonSpeciesNameToStrbuf(wordSet, index, PokeParty_GetPkm(party, slot));
+    setPartyPokemonSpeciesNameToStringBuffer(wordSet, index, PokemonParty_GetPkm(party, slot));
 }
 
-BOOL Scrcmd_WbtStadium_GetOpponentObjCode(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WbtCmd_GetSystem(env);
+BOOL ScriptCommand_WorldTournamentStadium_GetOpponentObjCode(VM *vm, FieldScriptEnv *env) {
+    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
     u16 *var = ScriptReadVar(vm, env);
 
-    *var = WbtBattle_GetOpponentObjCode(sys);
+    *var = WorldTournamentBattle_GetOpponentObjCode(sys);
     return FALSE;
 }
 
-BOOL Scrcmd_WbtStadium_ShowOpponentLine(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_WorldTournamentStadium_ShowOpponentLine(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    WbtSystem *sys = WbtCmd_GetSystem(env);
+    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
     u16 message = ScriptReadAny(vm, env);
     u16 value = ScriptReadAny(vm, env);
-    StrBuf *stringBuffer = ScriptWork_GetMainStrBuf(work);
+    StrBuf *stringBuffer = ScriptWork_GetMainStringBuf(work);
     WordSet *wordSet = ScriptWork_GetWordSet(work);
-    StrBuf *text = ScriptWork_GetAltStrBuf(work);
+    StrBuf *text = ScriptWork_GetAltStringBuf(work);
 
-    WbtBattle_LoadOpponentLine(sys, message, text);
+    WorldTournamentBattle_LoadOpponentLine(sys, message, text);
     WorldTournamentStadium_LoadRivalName(env, wordSet, 1);
-    GFL_WordSetFormatStrbuf(wordSet, stringBuffer, text);
+    GFL_WordSetFormatStringBuffer(wordSet, stringBuffer, text);
     return CallFieldActorMessageDisplayStringBuf(vm, env, stringBuffer, value, 0, 0);
 }
 
-BOOL Scrcmd_WbtStadium_CallBattle(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_WorldTournamentStadium_CallBattle(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    WbtSystem *sys = WbtCmd_GetSystem(env);
+    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
     u16 *var = ScriptReadVar(vm, env);
 
-    GameData_SetLastBtlResult(gameData, 1);
-    WbtSystem_SetResultVar(sys, var);
-    ScriptWork_CallEvent(work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_ID(22), EventWbtBattle_Create, sys));
+    GameData_SetLastBattleResult(gameData, 1);
+    WorldTournamentSystem_SetResultVar(sys, var);
+    ScriptWork_CallEvent(work,
+                         GameEvent_CreateOverlayDelegate(gsys, OVERLAY_ID(22), EventWorldTournamentBattle_Create, sys));
     return TRUE;
 }
 
-BOOL Scrcmd_WbtStadium_ShowOpponentLine7(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_WorldTournamentStadium_ShowOpponentLine7(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    StrBuf *stringBuffer = ScriptWork_GetMainStrBuf(work);
+    StrBuf *stringBuffer = ScriptWork_GetMainStringBuf(work);
     u16 value = ScriptReadAny(vm, env);
-    WbtSystem *sys = WbtCmd_GetSystem(env);
+    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
     WordSet *wordSet = ScriptWork_GetWordSet(work);
-    StrBuf *text = ScriptWork_GetAltStrBuf(work);
+    StrBuf *text = ScriptWork_GetAltStringBuf(work);
 
-    WbtBattle_LoadOpponentLine(sys, WBT_TRAINER_LINE_INTRODUCTION, text);
+    WorldTournamentBattle_LoadOpponentLine(sys, WORLD_TOURNAMENT_TRAINER_LINE_INTRODUCTION, text);
     WorldTournamentStadium_LoadRivalName(env, wordSet, 1);
-    GFL_WordSetFormatStrbuf(wordSet, stringBuffer, text);
+    GFL_WordSetFormatStringBuffer(wordSet, stringBuffer, text);
     return loadMessageBox(vm, env, stringBuffer, 0, value);
 }
 
 // Puts the opponent's name in a word of the script's WordSet
-BOOL Scrcmd_WbtStadium_WordSetOpponentName(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_WorldTournamentStadium_WordSetOpponentName(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     WordSet *wordSet = ScriptWork_GetWordSet(work);
-    WbtSystem *sys = WbtCmd_GetSystem(env);
+    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
     u8 index = VM_Read8(vm);
-    u32 gender = WbtBattle_GetOpponentFlag(sys);
-    StrBuf *stringBuffer = ScriptWork_GetAltStrBuf(work);
+    u32 gender = WorldTournamentBattle_GetOpponentFlag(sys);
+    StrBuf *stringBuffer = ScriptWork_GetAltStringBuf(work);
 
-    WbtBattle_GetOpponentName(sys, stringBuffer);
-    GFL_WordSetSetStrbuf(wordSet, index, stringBuffer, gender, 1, 2);
+    WorldTournamentBattle_GetOpponentName(sys, stringBuffer);
+    GFL_WordSetSetStringBuffer(wordSet, index, stringBuffer, gender, 1, 2);
     return FALSE;
 }
 
 // Makes the opponent's party
-BOOL Scrcmd_WbtStadium_MakeOpponentParty(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_WorldTournamentStadium_MakeOpponentParty(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    WbtSystem *sys = WbtCmd_GetSystem(env);
-    WbtEntrant *opponent = WbtBattle_GetOpponent(sys);
+    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentEntrant *opponent = WorldTournamentBattle_GetOpponent(sys);
 
-    switch (WbtSystem_GetTournament(sys)) {
+    switch (WorldTournamentSystem_GetTournament(sys)) {
     case 12:
     case 13:
-        WbtParty_MakeOpponentParty(sys);
+        WorldTournamentParty_MakeOpponentParty(sys);
         break;
     default:
-        WbtBattle_MakeOpponentParty(sys, gsys, opponent);
+        WorldTournamentBattle_MakeOpponentParty(sys, gsys, opponent);
         break;
     }
     return FALSE;
 }
 
-BOOL Scrcmd_WbtStadium_GetRoundRemaining(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WbtCmd_GetSystem(env);
-    u16 round = WbtSystem_GetRound(sys);
+BOOL ScriptCommand_WorldTournamentStadium_GetRoundRemaining(VM *vm, FieldScriptEnv *env) {
+    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    u16 round = WorldTournamentSystem_GetRound(sys);
     u16 *var = ScriptReadVar(vm, env);
-    u8 value = WbtBattle_GetRoundRemaining(sys, round);
+    u8 value = WorldTournamentBattle_GetRoundRemaining(sys, round);
 
-    if (value == WbtSystem_GetEntryCount(sys)) {
+    if (value == WorldTournamentSystem_GetEntryCount(sys)) {
         value = 0xff;
     }
     *var = value;
     return FALSE;
 }
 
-BOOL Scrcmd_WbtStadium_ShowPartyList(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WbtCmd_GetSystem(env);
-    WbtPartyList *work = WbtBattle_CreatePartyList(env, sys);
+BOOL ScriptCommand_WorldTournamentStadium_ShowPartyList(VM *vm, FieldScriptEnv *env) {
+    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WbtPartyList *work = WorldTournamentBattle_CreatePartyList(env, sys);
 
-    WbtSystem_SetPartyList(sys, work);
-    WbtBattle_ShowPartyList(work);
+    WorldTournamentSystem_SetPartyList(sys, work);
+    WorldTournamentBattle_ShowPartyList(work);
     return FALSE;
 }
 
-BOOL Scrcmd_WbtStadium_ClosePartyList(VM *vm, FieldScriptEnv *env) {
-    WbtPartyList *work = WbtSystem_GetPartyList(WbtCmd_GetSystem(env));
+BOOL ScriptCommand_WorldTournamentStadium_ClosePartyList(VM *vm, FieldScriptEnv *env) {
+    WbtPartyList *work = WorldTournamentSystem_GetPartyList(WorldTournamentCommand_GetSystem(env));
 
-    WbtBattle_ClosePartyList(work);
-    WbtBattle_FreePartyList(work);
+    WorldTournamentBattle_ClosePartyList(work);
+    WorldTournamentBattle_FreePartyList(work);
     return FALSE;
 }
 
-BOOL Scrcmd_WbtStadium_ResetPicks(VM *vm, FieldScriptEnv *env) {
-    WbtBattle_ResetPicks(WbtCmd_GetSystem(env));
+BOOL ScriptCommand_WorldTournamentStadium_ResetPicks(VM *vm, FieldScriptEnv *env) {
+    WorldTournamentBattle_ResetPicks(WorldTournamentCommand_GetSystem(env));
     return FALSE;
 }
 
-BOOL Scrcmd_WbtStadium_RandomPick(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WbtCmd_GetSystem(env);
+BOOL ScriptCommand_WorldTournamentStadium_RandomPick(VM *vm, FieldScriptEnv *env) {
+    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
 
-    WbtBattle_RandomPick(sys, ScriptReadAny(vm, env));
+    WorldTournamentBattle_RandomPick(sys, ScriptReadAny(vm, env));
     return FALSE;
 }
 
-BOOL Scrcmd_WbtStadium_SetPick(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WbtCmd_GetSystem(env);
+BOOL ScriptCommand_WorldTournamentStadium_SetPick(VM *vm, FieldScriptEnv *env) {
+    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
     u16 index = ScriptReadAny(vm, env);
 
-    WbtBattle_SetPick(sys, index, ScriptReadAny(vm, env));
+    WorldTournamentBattle_SetPick(sys, index, ScriptReadAny(vm, env));
     return FALSE;
 }
 
-// Puts the species of one of the Pokémon that WbtBattle_GetPick picks in a word of the script's WordSet
-BOOL Scrcmd_WbtStadium_WordSetPickSpecies(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WbtCmd_GetSystem(env);
+// Puts the species of one of the Pokémon that WorldTournamentBattle_GetPick picks in a word of the script's WordSet
+BOOL ScriptCommand_WorldTournamentStadium_WordSetPickSpecies(VM *vm, FieldScriptEnv *env) {
+    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
     u8 index = VM_Read8(vm);
     u16 which = ScriptReadAny(vm, env);
-    u8 slot = WbtBattle_GetPick(sys, which);
+    u8 slot = WorldTournamentBattle_GetPick(sys, which);
     PokeParty *party;
 
     if (which <= 1) {
-        party = WbtSystem_GetPlayerParty(sys);
+        party = WorldTournamentSystem_GetPlayerParty(sys);
     } else {
-        party = WbtSystem_GetOpponentParty(sys);
+        party = WorldTournamentSystem_GetOpponentParty(sys);
     }
     WorldTournamentStadium_LoadPartySpeciesName(env, party, slot, index);
     return FALSE;
 }
 
 // Adds each Pokémon of the party to the list menu
-BOOL Scrcmd_WbtStadium_ListPartyPokemon(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WbtCmd_GetSystem(env);
+BOOL ScriptCommand_WorldTournamentStadium_ListPartyPokemon(VM *vm, FieldScriptEnv *env) {
+    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    StrBuf *stringBuffer = ScriptWork_GetMainStrBuf(work);
-    StrBuf *text = ScriptWork_GetAltStrBuf(work);
-    int count = WbtSystem_GetEntryCount(sys);
-    PokeParty *party = WbtSystem_GetOpponentParty(sys);
-    u8 picked1 = WbtBattle_GetPick(sys, WBT_PICK_OPPONENT_FIRST);
-    u8 picked2 = WbtBattle_GetPick(sys, WBT_PICK_OPPONENT_SECOND);
+    StrBuf *stringBuffer = ScriptWork_GetMainStringBuf(work);
+    StrBuf *text = ScriptWork_GetAltStringBuf(work);
+    int count = WorldTournamentSystem_GetEntryCount(sys);
+    PokeParty *party = WorldTournamentSystem_GetOpponentParty(sys);
+    u8 picked1 = WorldTournamentBattle_GetPick(sys, WORLD_TOURNAMENT_PICK_OPPONENT_FIRST);
+    u8 picked2 = WorldTournamentBattle_GetPick(sys, WORLD_TOURNAMENT_PICK_OPPONENT_SECOND);
     int i;
     u32 message;
     u16 value;
@@ -209,16 +210,16 @@ BOOL Scrcmd_WbtStadium_ListPartyPokemon(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_WbtStadium_Dummy(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_WorldTournamentStadium_Dummy(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_WbtStadium_SwapPickedPokemon(VM *vm, FieldScriptEnv *env) {
-    WbtBattle_SwapPickedPokemon(WbtCmd_GetSystem(env));
+BOOL ScriptCommand_WorldTournamentStadium_SwapPickedPokemon(VM *vm, FieldScriptEnv *env) {
+    WorldTournamentBattle_SwapPickedPokemon(WorldTournamentCommand_GetSystem(env));
     return FALSE;
 }
 
-BOOL Scrcmd_WbtStadium_SetNamePlates(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_WorldTournamentStadium_SetNamePlates(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
     GameData *gameData;
     HeapID heapId;
@@ -237,37 +238,37 @@ BOOL Scrcmd_WbtStadium_SetNamePlates(VM *vm, FieldScriptEnv *env) {
     heapId = FieldScriptEnv_GetHeapID(env);
     work = FieldScriptEnv_GetScriptWork(env);
     field = GSYS_GetField(gsys);
-    sys = WbtCmd_GetSystem(env);
+    sys = WorldTournamentCommand_GetSystem(env);
     mode = ScriptReadAny(vm, env);
-    trainerClass = WbtEntrant_GetTrainerClass(WbtBattle_GetOpponent(sys));
-    playerClass = WbtEntrant_GetTrainerClass(WbtSystem_GetPlayerEntrant(sys));
+    trainerClass = WorldTournamentEntrant_GetTrainerClass(WorldTournamentBattle_GetOpponent(sys));
+    playerClass = WorldTournamentEntrant_GetTrainerClass(WorldTournamentSystem_GetPlayerEntrant(sys));
     switch (mode) {
-    case WBT_STADIUM_NAMES_BOTH:
-        name = ScriptWork_GetAltStrBuf(work);
-        stringBuffer = GFL_StrBufCreate(16, heapId);
-        WbtBattle_GetOpponentName(sys, stringBuffer);
-        GFL_StrBufClear(name);
-        GFL_StrBufUncompress(name, stringBuffer);
-        GFL_StrBufFree(stringBuffer);
-        playerName = copyTrainerNameToNewStrbuf(GetGameDataPlayerInfo(gameData)->name, heapId);
+    case WORLD_TOURNAMENT_STADIUM_NAMES_BOTH:
+        name = ScriptWork_GetAltStringBuf(work);
+        stringBuffer = GFL_StringBufCreate(16, heapId);
+        WorldTournamentBattle_GetOpponentName(sys, stringBuffer);
+        GFL_StringBufClear(name);
+        GFL_StringBufUncompress(name, stringBuffer);
+        GFL_StringBufFree(stringBuffer);
+        playerName = copyTrainerNameToNewStringBuffer(GetGameDataPlayerInfo(gameData)->name, heapId);
         break;
-    case WBT_STADIUM_NAMES_PLAYER: {
+    case WORLD_TOURNAMENT_STADIUM_NAMES_PLAYER: {
         PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
 
-        name = ScriptWork_GetAltStrBuf(work);
+        name = ScriptWork_GetAltStringBuf(work);
         textCopy(playerInfo->name, name);
         playerName = NULL;
         trainerClass = playerClass;
         playerClass = 0;
         break;
     }
-    case WBT_STADIUM_NAMES_OPPONENT:
-        name = ScriptWork_GetAltStrBuf(work);
-        stringBuffer = GFL_StrBufCreate(16, heapId);
-        WbtBattle_GetOpponentName(sys, stringBuffer);
-        GFL_StrBufClear(name);
-        GFL_StrBufUncompress(name, stringBuffer);
-        GFL_StrBufFree(stringBuffer);
+    case WORLD_TOURNAMENT_STADIUM_NAMES_OPPONENT:
+        name = ScriptWork_GetAltStringBuf(work);
+        stringBuffer = GFL_StringBufCreate(16, heapId);
+        WorldTournamentBattle_GetOpponentName(sys, stringBuffer);
+        GFL_StringBufClear(name);
+        GFL_StringBufUncompress(name, stringBuffer);
+        GFL_StringBufFree(stringBuffer);
         playerName = NULL;
         playerClass = 0;
         break;
@@ -278,14 +279,14 @@ BOOL Scrcmd_WbtStadium_SetNamePlates(VM *vm, FieldScriptEnv *env) {
         playerClass = 0;
         break;
     }
-    WbtStadiumGimmick_SetNames(field, mode, name, playerName, trainerClass, playerClass);
+    WorldTournamentStadiumGimmick_SetNames(field, mode, name, playerName, trainerClass, playerClass);
     if (playerName != NULL) {
-        GFL_StrBufFree(playerName);
+        GFL_StringBufFree(playerName);
     }
     return FALSE;
 }
 
-BOOL Scrcmd_WbtStadium_ShowPortraits(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_WorldTournamentStadium_ShowPortraits(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     Field *field;
     u8 mode;
@@ -293,42 +294,42 @@ BOOL Scrcmd_WbtStadium_ShowPortraits(VM *vm, FieldScriptEnv *env) {
     FieldScriptEnv_GetGameData(env);
     FieldScriptEnv_GetHeapID(env);
     field = GSYS_GetField(gsys);
-    WbtCmd_GetSystem(env);
+    WorldTournamentCommand_GetSystem(env);
     mode = ScriptReadAny(vm, env);
-    WbtStadiumGimmick_ShowPortraits(field, mode);
+    WorldTournamentStadiumGimmick_ShowPortraits(field, mode);
     return FALSE;
 }
 
-BOOL Scrcmd_WbtStadium_LoadPortraitScene(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_WorldTournamentStadium_LoadPortraitScene(VM *vm, FieldScriptEnv *env) {
     Field *field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
     u8 position = ScriptReadAny(vm, env);
     u8 side = ScriptReadAny(vm, env);
 
-    if (position >= WBT_STADIUM_PORTRAIT_POSITION_COUNT) {
+    if (position >= WORLD_TOURNAMENT_STADIUM_PORTRAIT_POSITION_COUNT) {
         return FALSE;
     }
-    WbtStadiumGimmick_LoadPortraitScene(field, position, side);
+    WorldTournamentStadiumGimmick_LoadPortraitScene(field, position, side);
     return FALSE;
 }
 
-BOOL Scrcmd_WbtStadium_PlayStadiumIntro(VM *vm, FieldScriptEnv *env) {
-    WbtStadiumGimmick_PlayIntro(GSYS_GetField(FieldScriptEnv_GetGameSystem(env)));
+BOOL ScriptCommand_WorldTournamentStadium_PlayStadiumIntro(VM *vm, FieldScriptEnv *env) {
+    WorldTournamentStadiumGimmick_PlayIntro(GSYS_GetField(FieldScriptEnv_GetGameSystem(env)));
     return FALSE;
 }
 
-BOOL Scrcmd_WbtStadium_SwitchLights(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_WorldTournamentStadium_SwitchLights(VM *vm, FieldScriptEnv *env) {
     Field *field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
     u8 which = ScriptReadAny(vm, env);
     u8 pair = ScriptReadAny(vm, env);
 
-    WbtStadiumGimmick_SwitchLights(field, which, pair);
+    WorldTournamentStadiumGimmick_SwitchLights(field, which, pair);
     return FALSE;
 }
 
-BOOL Scrcmd_WbtStadium_PlayCrowd(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_WorldTournamentStadium_PlayCrowd(VM *vm, FieldScriptEnv *env) {
     Field *field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
     u8 value = ScriptReadAny(vm, env);
 
-    WbtStadiumGimmick_PlayCrowd(field, value);
+    WorldTournamentStadiumGimmick_PlayCrowd(field, value);
     return FALSE;
 }

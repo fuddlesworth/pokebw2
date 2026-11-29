@@ -70,7 +70,7 @@ void TubelineBridge_Setup(Field *field) {
     work = Field_AllocGimmickWorkBlock(field, 0, heapId, sizeof(GimmickWork));
     TubelineBridge_Init(work, field);
     TubelineBridge_LoadFrames(work, field);
-    ISS3DSoundSys_ReqChangeMasterVolume(work->soundSystem, 127);
+    InteractiveSound3DSoundSystem_RequestChangeMasterVolume(work->soundSystem, 127);
 }
 
 void TubelineBridge_End(Field *field) {
@@ -78,7 +78,7 @@ void TubelineBridge_End(Field *field) {
     GimmickWork *work;
 
     work = Field_GetGimmickWorkBlock(field, 0);
-    ISS3DSoundSys_ReqChangeMasterVolume(work->soundSystem, 0);
+    InteractiveSound3DSoundSystem_RequestChangeMasterVolume(work->soundSystem, 0);
     TubelineBridge_SaveFrames(work, field);
     for (i = 0; i < TRAIN_COUNT; i++) {
         FieldSoundEmitter_Free(work->emitters[i]);
@@ -95,9 +95,9 @@ void TubelineBridge_Update(Field *field) {
 
     work = Field_GetGimmickWorkBlock(field, 0);
     camera = FieldCamera_GetG3DCamera(Field_GetCameraSystem(field));
-    GFL_G3DCameraGetLookatPos(camera, &pos);
+    GFL_G3DCameraGetLookatPosition(camera, &pos);
     GFL_G3DCameraGetLookatTarget(camera, &target);
-    ISS3DSoundSys_SetListener(work->soundSystem, &pos, &target);
+    InteractiveSound3DSoundSystem_SetListener(work->soundSystem, &pos, &target);
     for (i = 0; i < TRAIN_COUNT; i++) {
         if (work->waits[i] > 0) {
             if (--work->waits[i] <= 0) {
@@ -119,16 +119,16 @@ static void TubelineBridge_Init(GimmickWork *work, Field *field) {
     heapId = Field_GetHeapID(field);
     system = Field_GetExpObjSystem(field);
     work->heapId = heapId;
-    work->soundSystem = ISS_Get3DSoundSys(GameSystem_GetISS(Field_GetGameSystem(field)));
+    work->soundSystem = InteractiveSound_Get3DSoundSystem(GameSystem_GetInteractiveSound(Field_GetGameSystem(field)));
 
-    params = GFL_ArcSysReadHeapNew(ARCID_TUBELINE_BRIDGE, 1, heapId);
+    params = GFL_ArcSystemReadHeapNew(ARCID_TUBELINE_BRIDGE, 1, heapId);
     emitter = FieldSoundEmitter_CreateAndSet(field, FieldExpObj_GetActorMatrixPtr(system, 0, 0), 8,
                                              params->range * FX32_ONE, params->volume);
     FieldSoundEmitter_BindMotionCurve(emitter, ARCID_TUBELINE_BRIDGE, 3, 10);
     work->emitters[0] = emitter;
     GFL_HeapFree(params);
 
-    params = GFL_ArcSysReadHeapNew(ARCID_TUBELINE_BRIDGE, 2, heapId);
+    params = GFL_ArcSystemReadHeapNew(ARCID_TUBELINE_BRIDGE, 2, heapId);
     emitter = FieldSoundEmitter_CreateAndSet(field, FieldExpObj_GetActorMatrixPtr(system, 0, 1), 9,
                                              params->range * FX32_ONE, params->volume);
     FieldSoundEmitter_BindMotionCurve(emitter, ARCID_TUBELINE_BRIDGE, 4, 10);
@@ -147,7 +147,7 @@ static void TubelineBridge_LoadWaitRanges(GimmickWork *work) {
     TrainWaitRange *range;
 
     for (i = 0; i < TRAIN_COUNT; i++) {
-        range = GFL_ArcSysReadHeapNew(ARCID_TUBELINE_BRIDGE, fileIds[i], work->heapId);
+        range = GFL_ArcSystemReadHeapNew(ARCID_TUBELINE_BRIDGE, fileIds[i], work->heapId);
         work->waitMin[i] = range->min;
         work->waitMax[i] = range->max;
         GFL_HeapFree(range);

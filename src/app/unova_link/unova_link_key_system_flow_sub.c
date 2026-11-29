@@ -245,7 +245,7 @@ void KeySystemKeySelect_Init(KeySystemKeySelect *keySelect, u32 mode, KeySystemC
                              KeySystemList **list, MsgData *msgData, Font *font, KeyInfoSave *keyInfo,
                              GameData *gameData, HeapID heapId) {
     KeySystemListSetup setup;
-    ClActorPos pos;
+    CellActorPosition pos;
     int i;
 
     MI_CpuFill8(keySelect, 0, sizeof(KeySystemKeySelect));
@@ -266,10 +266,10 @@ void KeySystemKeySelect_Init(KeySystemKeySelect *keySelect, u32 mode, KeySystemC
     }
     // The locks of the items
     for (i = KEY_SYSTEM_ACTOR_LOCK_FIRST; i <= KEY_SYSTEM_ACTOR_LOCK_THIRD; i++) {
-        ClActor_SetVisible(KeySystemCellActor_Create(cellActor, i, heapId), FALSE);
+        CellActor_SetVisible(KeySystemCellActor_Create(cellActor, i, heapId), FALSE);
     }
     // The cursor at the setting
-    ClActor_SetVisible(KeySystemCellActor_Create(cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING, heapId), FALSE);
+    CellActor_SetVisible(KeySystemCellActor_Create(cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING, heapId), FALSE);
     MI_CpuFill8(&setup, 0, sizeof(KeySystemListSetup));
     setup.bg = 1;
     setup.unk04 = 14;
@@ -290,7 +290,7 @@ void KeySystemKeySelect_Init(KeySystemKeySelect *keySelect, u32 mode, KeySystemC
 
             pos.x = (setup.items[i].x + setup.items[i].width - 1) * 8;
             pos.y = (setup.items[i].y + 1) * 8;
-            ClActor_SetSurfacePos(lock, &pos, CLACT_SURFACE_MAIN);
+            CellActor_SetSurfacePosition(lock, &pos, CELL_ACTOR_SURFACE_MAIN);
         }
     }
     keySelect->setup(keySelect, &setup);
@@ -359,12 +359,12 @@ static int KeySystemKeySelect_Select(int index, void *arg) {
 
 // Moves the cursor of the list to the setting
 static inline void KeySystemKeySelect_MoveCursor(CellActor *cursor, const KeySystemListSetup *setup, int index) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
     pos.x = (setup->items[index].x - 2) * 8;
     pos.y = (setup->items[index].y + 1) * 8;
-    ClActor_SetSurfacePos(cursor, &pos, CLACT_SURFACE_MAIN);
-    ClActor_SetVisible(cursor, TRUE);
+    CellActor_SetSurfacePosition(cursor, &pos, CELL_ACTOR_SURFACE_MAIN);
+    CellActor_SetVisible(cursor, TRUE);
 }
 
 static void KeySystemKeySelect_SetupDifficulty(KeySystemKeySelect *keySelect, KeySystemListSetup *setup) {
@@ -377,10 +377,10 @@ static void KeySystemKeySelect_SetupDifficulty(KeySystemKeySelect *keySelect, Ke
     setup->items[KEY_DIFFICULTY_MENU_BACK].msgId = KeySystem_Text_Back;
     keySelect->select = KeySystemKeySelect_SelectDifficulty;
     if (!keyEnabler(keySelect->keyInfo, KEY_SYSTEM_KEY_EASY)) {
-        ClActor_SetVisible(KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_FIRST), TRUE);
+        CellActor_SetVisible(KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_FIRST), TRUE);
     }
     if (!keyEnabler(keySelect->keyInfo, KEY_SYSTEM_KEY_CHALLENGE)) {
-        ClActor_SetVisible(KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_THIRD), TRUE);
+        CellActor_SetVisible(KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_THIRD), TRUE);
     }
     cursor = KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING);
     KeySystemKeySelect_MoveCursor(cursor, setup, GetGameDifficulty(keySelect->keyInfo));
@@ -427,7 +427,7 @@ static void KeySystemKeySelect_SetupCity(KeySystemKeySelect *keySelect, KeySyste
     setup->items[KEY_CITY_MENU_BACK].msgId = KeySystem_Text_Back;
     keySelect->select = KeySystemKeySelect_SelectCity;
     if (!keyEnabler(keySelect->keyInfo, KEY_SYSTEM_KEY_CITY)) {
-        ClActor_SetVisible(KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_SECOND), TRUE);
+        CellActor_SetVisible(KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_SECOND), TRUE);
     }
     cursor = KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING);
     KeySystemKeySelect_MoveCursor(cursor, setup, KeyInfo_GetCityKey(keySelect->keyInfo));
@@ -478,10 +478,10 @@ static void KeySystemKeySelect_SetupChamber(KeySystemKeySelect *keySelect, KeySy
     setup->items[KEY_CHAMBER_MENU_BACK].msgId = KeySystem_Text_Back;
     keySelect->select = KeySystemKeySelect_SelectChamber;
     if (!keyEnabler(keySelect->keyInfo, KEY_SYSTEM_KEY_IRON)) {
-        ClActor_SetVisible(KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_SECOND), TRUE);
+        CellActor_SetVisible(KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_SECOND), TRUE);
     }
     if (!keyEnabler(keySelect->keyInfo, KEY_SYSTEM_KEY_ICEBERG)) {
-        ClActor_SetVisible(KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_THIRD), TRUE);
+        CellActor_SetVisible(KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_THIRD), TRUE);
     }
     cursor = KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING);
     KeySystemKeySelect_MoveCursor(cursor, setup, KeyInfo_GetChamberKey(keySelect->keyInfo));
@@ -544,7 +544,7 @@ u16 KeySystemFlow_GetSettingsMessage(KeyInfoSave *keyInfo, u16 item) {
     return 0;
 }
 
-// Formats into wk->strBuf what receiving or sending a key says, and returns whether the key goes
+// Formats into wk->stringBuf what receiving or sending a key says, and returns whether the key goes
 BOOL KeySystemFlow_FormatKeyMessage(KeySystemWork *wk, int key, BOOL receive) {
     BOOL exchange;
     u16 msgId;
@@ -582,12 +582,12 @@ BOOL KeySystemFlow_FormatKeyMessage(KeySystemWork *wk, int key, BOOL receive) {
             key++;
         }
         msgId += (u16)key;
-        str = GFL_MsgDataLoadStrbufNew(wk->msgData, msgId);
+        str = GFL_MessageDataLoadStringBufferNew(wk->msgData, msgId);
         if (wk->partnerSaveInfo.hasSave) {
             copyVarForText(wk->wordSet, 0, &wk->partnerSaveInfo.player);
         }
-        GFL_WordSetFormatStrbuf(wk->wordSet, wk->strBuf, str);
-        GFL_StrBufFree(str);
+        GFL_WordSetFormatStringBuffer(wk->wordSet, wk->stringBuf, str);
+        GFL_StringBufFree(str);
         return TRUE;
     }
     return FALSE;
@@ -600,17 +600,17 @@ void KeySystemKeyAnim_Init(KeySystemKeyAnim *anim, KeySystemCellActor *cellActor
     anim->msgWin = msgWin;
     anim->font = font;
     anim->oamSystem = BmpOam_Init(heapId, KeySystemCellActor_GetUnit(cellActor));
-    anim->str = GFL_StrBufCreate(281, heapId);
+    anim->str = GFL_StringBufCreate(281, heapId);
     anim->keyActor = KeySystemCellActor_Create(cellActor, KEY_SYSTEM_ACTOR_KEY, heapId);
     anim->effectActor = KeySystemCellActor_Create(cellActor, KEY_SYSTEM_ACTOR_UNLOCK_EFFECT, heapId);
     anim->lockActor = KeySystemCellActor_Create(cellActor, KEY_SYSTEM_ACTOR_ANIMATED_LOCK, heapId);
     anim->plateActor = KeySystemCellActor_Create(cellActor, KEY_SYSTEM_ACTOR_NAMEPLATE, heapId);
     {
-        ClActorSetup setup = { 192, 98, 0, 1, 1 };
+        CellActorSetup setup = { 192, 98, 0, 1, 1 };
 
         anim->text = KeySystemOamText_Create(&setup, 16, 2,
                                              KeySystemCellActor_GetResource(cellActor, KEY_SYSTEM_RESOURCE_PALETTE), 3,
-                                             CLACT_SURFACE_MAIN, anim->oamSystem, heapId);
+                                             CELL_ACTOR_SURFACE_MAIN, anim->oamSystem, heapId);
         BmpOam_ActorSetDrawEnable(KeySystemOamText_GetActor(anim->text), FALSE);
     }
 }
@@ -621,7 +621,7 @@ void KeySystemKeyAnim_Free(KeySystemKeyAnim *anim) {
     KeySystemCellActor_Delete(anim->cellActor, KEY_SYSTEM_ACTOR_ANIMATED_LOCK);
     KeySystemCellActor_Delete(anim->cellActor, KEY_SYSTEM_ACTOR_UNLOCK_EFFECT);
     KeySystemCellActor_Delete(anim->cellActor, KEY_SYSTEM_ACTOR_KEY);
-    GFL_StrBufFree(anim->str);
+    GFL_StringBufFree(anim->str);
     BmpOam_Exit(anim->oamSystem);
 }
 
@@ -635,7 +635,7 @@ void KeySystemKeyAnim_Start(KeySystemKeyAnim *anim, u32 key, MsgData *msgData, u
     anim->msgId = msgId;
     anim->active = TRUE;
     anim->msgData = msgData;
-    GFL_StrBufCopy(anim->str, str);
+    GFL_StringBufCopy(anim->str, str);
     palette = sKeyPalettes[key];
     if (key == KEY_SYSTEM_KEY_CITY) {
 #ifdef BLACK2
@@ -650,7 +650,7 @@ void KeySystemKeyAnim_Start(KeySystemKeyAnim *anim, u32 key, MsgData *msgData, u
         }
 #endif
     }
-    ClActor_SetPalette(anim->keyActor, palette, 1);
+    CellActor_SetPalette(anim->keyActor, palette, 1);
     if (enabled) {
         anim->func = KeySystemKeyAnim_Show;
     } else {
@@ -681,14 +681,14 @@ static BOOL KeySystemKeyAnim_Unlock(KeySystemKeyAnim *anim) {
         break;
     case KEY_UNLOCK_STEP_START_PLATE_RISE:
         KeySystemAccelMove_Init(&anim->move, &sPlateUpStart, &sPlateUpEnd, FX32_CONST(-3), PLATE_UP_FRAMES);
-        ClActor_SetVisible(anim->plateActor, TRUE);
-        ClActor_SetVisible(anim->lockActor, TRUE);
-        ClActor_SetSequence(anim->lockActor, KEY_SYSTEM_ANIM_LOCK_CLOSED);
+        CellActor_SetVisible(anim->plateActor, TRUE);
+        CellActor_SetVisible(anim->lockActor, TRUE);
+        CellActor_SetSequence(anim->lockActor, KEY_SYSTEM_ANIM_LOCK_CLOSED);
         BmpOam_ActorSetDrawEnable(KeySystemOamText_GetActor(anim->text), TRUE);
         anim->state++;
     case KEY_UNLOCK_STEP_MOVE_PLATE_UP: {
-        ClActorPos pos;
-        ClActorPos actorPos;
+        CellActorPosition pos;
+        CellActorPosition actorPos;
         BmpOamActor *actor;
 
         if (KeySystemAccelMove_Update(&anim->move)) {
@@ -696,15 +696,15 @@ static BOOL KeySystemKeyAnim_Unlock(KeySystemKeyAnim *anim) {
         }
         KeySystemAccelMove_GetPosition(&anim->move, &pos);
         actorPos = pos;
-        ClActor_SetSurfacePos(anim->plateActor, &actorPos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(anim->plateActor, &actorPos, CELL_ACTOR_SURFACE_MAIN);
         actorPos = pos;
         actorPos.x += 56;
-        ClActor_SetSurfacePos(anim->lockActor, &actorPos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(anim->lockActor, &actorPos, CELL_ACTOR_SURFACE_MAIN);
         actor = KeySystemOamText_GetActor(anim->text);
         actorPos = pos;
         actorPos.x -= 64;
         actorPos.y -= 8;
-        BmpOam_ActorSetPos(actor, actorPos.x, actorPos.y);
+        BmpOam_ActorSetPosition(actor, actorPos.x, actorPos.y);
         break;
     }
     case KEY_UNLOCK_STEP_WAIT_PLATE:
@@ -715,20 +715,20 @@ static BOOL KeySystemKeyAnim_Unlock(KeySystemKeyAnim *anim) {
         break;
     case KEY_UNLOCK_STEP_START_KEY_DROP:
         KeySystemTween_Init(&anim->tween, &sKeyInStart, &sKeyInEnd, KEY_IN_FRAMES);
-        ClActor_SetVisible(anim->keyActor, TRUE);
-        ClActor_SetSequence(anim->keyActor, KEY_SYSTEM_ANIM_KEY_DROP);
-        ClActor_SetAutoAnim(anim->keyActor, TRUE);
-        GFL_SndSEPlay(SEQ_SE_SW_KEYSYS_02);
+        CellActor_SetVisible(anim->keyActor, TRUE);
+        CellActor_SetSequence(anim->keyActor, KEY_SYSTEM_ANIM_KEY_DROP);
+        CellActor_SetAutoAnim(anim->keyActor, TRUE);
+        GFL_SoundSEPlay(SEQ_SE_SW_KEYSYS_02);
         anim->state++;
     case KEY_UNLOCK_STEP_MOVE_KEY_DOWN: {
-        ClActorPos pos;
+        CellActorPosition pos;
 
-        if (KeySystemTween_Update(&anim->tween) && ClActor_GetAnimFrame(anim->keyActor) == 0) {
-            ClActor_StopAnim(anim->keyActor);
+        if (KeySystemTween_Update(&anim->tween) && CellActor_GetAnimFrame(anim->keyActor) == 0) {
+            CellActor_StopAnim(anim->keyActor);
             anim->state++;
         }
         KeySystemTween_GetPosition(&anim->tween, &pos);
-        ClActor_SetSurfacePos(anim->keyActor, &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(anim->keyActor, &pos, CELL_ACTOR_SURFACE_MAIN);
         break;
     }
     case KEY_UNLOCK_STEP_WAIT_KEY:
@@ -739,42 +739,42 @@ static BOOL KeySystemKeyAnim_Unlock(KeySystemKeyAnim *anim) {
         break;
     case KEY_UNLOCK_STEP_START_KEY_TURN:
         KeySystemTween_Init(&anim->tween, &sKeyOutStart, &sKeyOutEnd, KEY_OUT_FRAMES);
-        ClActor_SetSequence(anim->keyActor, KEY_SYSTEM_ANIM_KEY_TURN);
+        CellActor_SetSequence(anim->keyActor, KEY_SYSTEM_ANIM_KEY_TURN);
         anim->state++;
     case KEY_UNLOCK_STEP_MOVE_KEY_OUT: {
-        ClActorPos pos;
+        CellActorPosition pos;
 
-        if (KeySystemTween_Update(&anim->tween) && !ClActor_IsAnimActive(anim->keyActor)) {
-            GFL_SndSEPlay(SEQ_SE_SW_KEYSYS_03);
-            ClActor_SetVisible(anim->keyActor, FALSE);
+        if (KeySystemTween_Update(&anim->tween) && !CellActor_IsAnimActive(anim->keyActor)) {
+            GFL_SoundSEPlay(SEQ_SE_SW_KEYSYS_03);
+            CellActor_SetVisible(anim->keyActor, FALSE);
             anim->state++;
         }
         KeySystemTween_GetPosition(&anim->tween, &pos);
-        ClActor_SetSurfacePos(anim->keyActor, &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(anim->keyActor, &pos, CELL_ACTOR_SURFACE_MAIN);
         break;
     }
     case KEY_UNLOCK_STEP_START_LOCK_OPEN:
-        ClActor_SetSequence(anim->lockActor, KEY_SYSTEM_ANIM_LOCK_OPEN);
-        ClActor_SetAutoAnim(anim->lockActor, TRUE);
+        CellActor_SetSequence(anim->lockActor, KEY_SYSTEM_ANIM_LOCK_OPEN);
+        CellActor_SetAutoAnim(anim->lockActor, TRUE);
         anim->state++;
         break;
     case KEY_UNLOCK_STEP_WAIT_LOCK:
-        if (!ClActor_IsAnimActive(anim->lockActor)) {
-            ClActor_SetVisible(anim->lockActor, FALSE);
+        if (!CellActor_IsAnimActive(anim->lockActor)) {
+            CellActor_SetVisible(anim->lockActor, FALSE);
             anim->state++;
         }
         break;
     case KEY_UNLOCK_STEP_START_EFFECT:
-        ClActor_SetSurfacePos(anim->effectActor, &sEffectPosition, CLACT_SURFACE_MAIN);
-        ClActor_SetVisible(anim->effectActor, TRUE);
-        ClActor_SetSequence(anim->effectActor, KEY_SYSTEM_ANIM_UNLOCK_EFFECT);
-        ClActor_SetAutoAnim(anim->effectActor, TRUE);
-        GFL_SndSEPlay(SEQ_SE_SW_KEYSYS_04);
+        CellActor_SetSurfacePosition(anim->effectActor, &sEffectPosition, CELL_ACTOR_SURFACE_MAIN);
+        CellActor_SetVisible(anim->effectActor, TRUE);
+        CellActor_SetSequence(anim->effectActor, KEY_SYSTEM_ANIM_UNLOCK_EFFECT);
+        CellActor_SetAutoAnim(anim->effectActor, TRUE);
+        GFL_SoundSEPlay(SEQ_SE_SW_KEYSYS_04);
         anim->state++;
         break;
     case KEY_UNLOCK_STEP_WAIT_EFFECT:
-        if (!ClActor_IsAnimActive(anim->effectActor)) {
-            ClActor_SetVisible(anim->effectActor, FALSE);
+        if (!CellActor_IsAnimActive(anim->effectActor)) {
+            CellActor_SetVisible(anim->effectActor, FALSE);
             anim->state++;
         }
         break;
@@ -786,7 +786,7 @@ static BOOL KeySystemKeyAnim_Unlock(KeySystemKeyAnim *anim) {
         break;
     case KEY_UNLOCK_STEP_PRINT_RESULT:
         KeySystemMessageWindow_PrintString(anim->msgWin, anim->str, KEY_SYSTEM_MESSAGE_STREAM_FAST);
-        GFL_BGSysQueueScrLoad(0);
+        GFL_BGSystemQueueScriptLoad(0);
         anim->state++;
         break;
     case KEY_UNLOCK_STEP_WAIT_RESULT:
@@ -798,27 +798,27 @@ static BOOL KeySystemKeyAnim_Unlock(KeySystemKeyAnim *anim) {
         KeySystemTween_Init(&anim->tween, &sPlateDownStart, &sPlateDownEnd, PLATE_DOWN_FRAMES);
         anim->state++;
     case KEY_UNLOCK_STEP_MOVE_PLATE_DOWN: {
-        ClActorPos pos;
-        ClActorPos actorPos;
+        CellActorPosition pos;
+        CellActorPosition actorPos;
         BmpOamActor *actor;
 
         if (KeySystemTween_Update(&anim->tween)) {
-            ClActor_SetVisible(anim->plateActor, FALSE);
-            ClActor_SetVisible(anim->lockActor, FALSE);
+            CellActor_SetVisible(anim->plateActor, FALSE);
+            CellActor_SetVisible(anim->lockActor, FALSE);
             BmpOam_ActorSetDrawEnable(KeySystemOamText_GetActor(anim->text), FALSE);
             anim->state++;
         }
         KeySystemTween_GetPosition(&anim->tween, &pos);
         actorPos = pos;
-        ClActor_SetSurfacePos(anim->plateActor, &actorPos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(anim->plateActor, &actorPos, CELL_ACTOR_SURFACE_MAIN);
         actorPos = pos;
         actorPos.x += 56;
-        ClActor_SetSurfacePos(anim->lockActor, &actorPos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(anim->lockActor, &actorPos, CELL_ACTOR_SURFACE_MAIN);
         actor = KeySystemOamText_GetActor(anim->text);
         actorPos = pos;
         actorPos.x -= 64;
         actorPos.y -= 8;
-        BmpOam_ActorSetPos(actor, actorPos.x, actorPos.y);
+        BmpOam_ActorSetPosition(actor, actorPos.x, actorPos.y);
         break;
     }
     case KEY_UNLOCK_STEP_DONE:
@@ -837,19 +837,19 @@ static BOOL KeySystemKeyAnim_Show(KeySystemKeyAnim *anim) {
     switch (anim->state) {
     case KEY_SHOW_STEP_START_DROP:
         KeySystemTween_Init(&anim->tween, &sShowInStart, &sShowInEnd, SHOW_IN_FRAMES);
-        ClActor_SetVisible(anim->keyActor, TRUE);
-        ClActor_SetAutoAnim(anim->keyActor, TRUE);
-        GFL_SndSEPlay(SEQ_SE_SW_KEYSYS_02);
+        CellActor_SetVisible(anim->keyActor, TRUE);
+        CellActor_SetAutoAnim(anim->keyActor, TRUE);
+        GFL_SoundSEPlay(SEQ_SE_SW_KEYSYS_02);
         anim->state++;
     case KEY_SHOW_STEP_MOVE_DOWN: {
-        ClActorPos pos;
+        CellActorPosition pos;
 
-        if (KeySystemTween_Update(&anim->tween) && ClActor_GetAnimFrame(anim->keyActor) == 0) {
-            ClActor_StopAnim(anim->keyActor);
+        if (KeySystemTween_Update(&anim->tween) && CellActor_GetAnimFrame(anim->keyActor) == 0) {
+            CellActor_StopAnim(anim->keyActor);
             anim->state++;
         }
         KeySystemTween_GetPosition(&anim->tween, &pos);
-        ClActor_SetSurfacePos(anim->keyActor, &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(anim->keyActor, &pos, CELL_ACTOR_SURFACE_MAIN);
         break;
     }
     case KEY_SHOW_STEP_WAIT_KEY:
@@ -860,7 +860,7 @@ static BOOL KeySystemKeyAnim_Show(KeySystemKeyAnim *anim) {
         break;
     case KEY_SHOW_STEP_PRINT_RESULT:
         KeySystemMessageWindow_PrintString(anim->msgWin, anim->str, KEY_SYSTEM_MESSAGE_STREAM_FAST);
-        GFL_BGSysQueueScrLoad(0);
+        GFL_BGSystemQueueScriptLoad(0);
         anim->state++;
         break;
     case KEY_SHOW_STEP_WAIT_RESULT:
@@ -872,13 +872,13 @@ static BOOL KeySystemKeyAnim_Show(KeySystemKeyAnim *anim) {
         KeySystemTween_Init(&anim->tween, &sShowOutStart, &sShowOutEnd, SHOW_OUT_FRAMES);
         anim->state++;
     case KEY_SHOW_STEP_MOVE_OUT: {
-        ClActorPos pos;
+        CellActorPosition pos;
 
         if (KeySystemTween_Update(&anim->tween)) {
             anim->state++;
         }
         KeySystemTween_GetPosition(&anim->tween, &pos);
-        ClActor_SetSurfacePos(anim->keyActor, &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(anim->keyActor, &pos, CELL_ACTOR_SURFACE_MAIN);
         break;
     }
     case KEY_SHOW_STEP_DONE:

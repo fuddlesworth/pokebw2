@@ -50,7 +50,7 @@ static BOOL WifiBattleMatchLink_Exit(GameProc *proc, u32 *state, void *param, vo
         GFL_ASSERT(0);
         break;
     }
-    GFL_SndStop();
+    GFL_SoundStop();
     GFL_OvlUnload(OVERLAY_ID(262));
     return result;
 }

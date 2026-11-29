@@ -60,7 +60,7 @@ typedef struct {
 typedef struct {
     NetWhpipeState base;
     // What the game gets each machine's data with
-    GFLNetRecvFunc recvCallback;
+    GFLNetRecvFunction recvCallback;
     NetWhpipeBeacon beacons[BEACON_MAX];
     u8 unkC08[0x30];
     void (*scanCallback)(void *arg, const void *beacon, u8 gameCommandBase, u8 childCount);
@@ -138,7 +138,7 @@ BOOL NetWhpipe_Init(HeapID heapId, WHCallback callback, void *gameWork, BOOL unu
     return TRUE;
 }
 
-void NetWhpipe_SetRecvCallback(GFLNetRecvFunc callback) {
+void NetWhpipe_SetRecvCallback(GFLNetRecvFunction callback) {
     sWork->recvCallback = callback;
 }
 
@@ -177,7 +177,7 @@ static BOOL CheckBeacon(const NetWhpipeBeacon *beacon) {
     } else if (gameCommandBase != info->gameCommandBase) {
         return FALSE;
     }
-    if (gameCommandBase != 0x14 && info->childCount >= init->maxConnectNum && init->maxConnectNum > 1) {
+    if (gameCommandBase != 0x14 && info->childCount >= init->maxConnectNumber && init->maxConnectNumber > 1) {
         return FALSE;
     }
     return TRUE;
@@ -638,7 +638,7 @@ static void StateStartParent(void *arg) {
             work->tgid = WM_GetNextTgid();
         }
         NetWhpipe_UpdateGameBeacon();
-        WH_ParentConnect(modes[init->bMPMode], work->tgid, channel, init->maxConnectNum - 1);
+        WH_ParentConnect(modes[init->bMPMode], work->tgid, channel, init->maxConnectNumber - 1);
         NetWhpipe_SetState(&sWork->base, NULL);
     }
 }
@@ -766,7 +766,7 @@ static void StateParentRetry(void *arg) {
             work->channelIndex = 0;
         }
         NetWhpipe_UpdateGameBeacon();
-        GameBeaconSys_ToggleB2W2Only();
+        GameBeaconSystem_ToggleB2W2Only();
         if (WH_ParentConnect(0, work->tgid, channels[work->channelIndex], 1)) {
             work->waitTimer = GFL_RandomLC(0x98) + 0x3c;
             NetWhpipe_SetState(&sWork->base, StateParentWait);

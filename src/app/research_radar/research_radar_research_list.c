@@ -57,9 +57,9 @@ enum {
     SEQUENCE_CONFIRM_CURSOR,
     SEQUENCE_CONFIRM_CANCEL,
     // Runs the chosen survey
-    SEQ_DECIDE,
+    SEQUENCE_DECIDE,
     SEQUENCE_TEARDOWN,
-    SEQ_END,
+    SEQUENCE_END,
 };
 
 // The BGs: the main engine's frame on BG 0, the list on BG 2 and its text on BG 3, and the sub engine's title on BG 6
@@ -80,7 +80,7 @@ enum {
     OBJ_RESOURCE_SUB_CHARS,
     OBJ_RESOURCE_SUB_PALETTE,
     OBJ_RESOURCE_SUB_CELL_ANIMS,
-    OBJ_RES_COUNT,
+    OBJ_RESOURCE_COUNT,
 };
 
 // The units of the actors, and the one of the bitmaps' actors
@@ -135,7 +135,7 @@ enum {
     BG_FONT_COUNT,
 };
 
-#define MSG_DATA_COUNT 2
+#define MESSAGE_DATA_COUNT 2
 #define SURVEY_COUNT 10
 #define QUESTION_COUNT 3
 #define BUTTON_RECT_COUNT 3
@@ -177,7 +177,7 @@ struct ResearchList {
     ResearchListRecovery *recovery;
     HeapID heapId;
     Font *font;
-    MsgData *msgData[MSG_DATA_COUNT];
+    MsgData *msgData[MESSAGE_DATA_COUNT];
     Queue *queue;
     u32 seq;
     u32 sequenceState;
@@ -210,7 +210,7 @@ struct ResearchList {
     PaletteAnime *animes[ANIM_COUNT];
     BGFont *itemFonts[SURVEY_COUNT];
     BGFont *bgFonts[BG_FONT_COUNT];
-    u32 objRes[OBJ_RES_COUNT];
+    u32 objResource[OBJ_RESOURCE_COUNT];
     CellActorUnit *units[UNIT_COUNT];
     CellActor *actors[ACTOR_COUNT];
     BmpOamSys *bmpOamSystem;
@@ -218,7 +218,7 @@ struct ResearchList {
     GFLBitmap *bitmaps[BMP_COUNT];
     TCBManager *tcbMgr;
     TCB *vblankTask;
-    BOOL seqDone;
+    BOOL sequenceDone;
     // Whether the rest of the screen is darkened, behind the question
     BOOL darkened;
     BOOL cursorShown;
@@ -459,7 +459,7 @@ static const ResearchRect sListScrollRects[SCROLL_RECT_COUNT] = {
 #endif
 };
 
-static const u32 sListMessageFiles[MSG_DATA_COUNT] = { 0x168, 0x163 };
+static const u32 sListMessageFiles[MESSAGE_DATA_COUNT] = { 0x168, 0x163 };
 
 static const u32 sListButtonBmpOams[BUTTON_COUNT] = { BMP_YES, BMP_NUMBER };
 
@@ -486,7 +486,7 @@ static const ResearchRect sListButtonRects[BUTTON_RECT_COUNT] = {
 #endif
 };
 
-static const BGSysLCDConfig sListLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static const BGSystemLCDConfig sListLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
 // The message of each question
 static const u8 sListQuestionMsgs[30] = { 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34,
@@ -583,10 +583,10 @@ static const ResearchRect sListItemRects[LIST_RECT_COUNT] = {
 };
 
 static const BmpOamEntry sListBmpOams[BMP_COUNT] = {
-    { 0, 144, OBJ_RESOURCE_MAIN_PALETTE, 2, 0, 0, 0, CLACT_VRAM_MAIN },
-    { 160, 142, OBJ_RESOURCE_BUTTON_PALETTE, 1, 0, 0, 0, CLACT_VRAM_MAIN },
-    { 160, 168, OBJ_RESOURCE_BUTTON_PALETTE, 1, 0, 0, 0, CLACT_VRAM_MAIN },
-    { 0, 76, OBJ_RESOURCE_MAIN_PALETTE, 2, 0, 0, 0, CLACT_VRAM_MAIN },
+    { 0, 144, OBJ_RESOURCE_MAIN_PALETTE, 2, 0, 0, 0, CELL_ACTOR_VRAM_MAIN },
+    { 160, 142, OBJ_RESOURCE_BUTTON_PALETTE, 1, 0, 0, 0, CELL_ACTOR_VRAM_MAIN },
+    { 160, 168, OBJ_RESOURCE_BUTTON_PALETTE, 1, 0, 0, 0, CELL_ACTOR_VRAM_MAIN },
+    { 0, 76, OBJ_RESOURCE_MAIN_PALETTE, 2, 0, 0, 0, CELL_ACTOR_VRAM_MAIN },
 };
 
 static const ResearchActorSetup sListActors[ACTOR_COUNT] = {
@@ -689,20 +689,20 @@ void ResearchList_Main(ResearchList *wk) {
     case SEQUENCE_CONFIRM_CANCEL:
         ResearchList_SequenceConfirmCancel(wk);
         break;
-    case SEQ_DECIDE:
+    case SEQUENCE_DECIDE:
         ResearchList_SequenceDecide(wk);
         break;
     case SEQUENCE_TEARDOWN:
         ResearchList_SequenceTeardown(wk);
         break;
-    case SEQ_END:
+    case SEQUENCE_END:
         break;
     }
 
     if (!ResearchList_IsEnd(wk)) {
         ResearchList_UpdateCommonPaletteAnim(wk);
         ResearchList_UpdatePaletteAnimes(wk);
-        ClActSys_Draw();
+        CellActorSystem_Draw();
     }
     ResearchList_CountFrame(wk);
     ResearchList_UpdateSequence(wk);
@@ -791,13 +791,13 @@ static void ResearchList_SequenceTouch(ResearchList *wk) {
     GFL_HIDGetTouchHeldPoint(&x, &y);
 
     if (ResearchList_IsForceExit(wk) || commonButton == RESEARCH_COMMON_BUTTON_RETURN) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         ResearchList_StartReturnAnim(wk);
         ResearchList_SetTouchMode(wk, TRUE);
         ResearchList_EndSequence(wk);
         ResearchList_PushSequence(wk, SEQUENCE_RETURN_TOUCH);
     } else if (keys & PAD_BUTTON_B) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         ResearchList_StartReturnAnim(wk);
         ResearchList_SetTouchMode(wk, FALSE);
         ResearchList_EndSequence(wk);
@@ -812,7 +812,7 @@ static void ResearchList_SequenceTouch(ResearchList *wk) {
         if (y >= VIEW_TOP && y <= VIEW_BOTTOM && ResearchList_IsSurvey(wk, item) == TRUE) {
             ResearchList_MoveCursorTo(wk, item);
             ResearchList_SetSelected(wk, wk->cursor);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             ResearchList_StartPaletteAnim(wk, ANIM_DECIDE);
             ResearchList_PrintCursorSurvey(wk);
             ResearchList_ShowSurvey(wk);
@@ -843,7 +843,7 @@ static void ResearchList_SequenceCursor(ResearchList *wk) {
     }
 
     if (ResearchList_IsForceExit(wk) || commonButton == RESEARCH_COMMON_BUTTON_RETURN) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         ResearchList_StartReturnAnim(wk);
         ResearchList_SetTouchMode(wk, TRUE);
         ResearchList_EndSequence(wk);
@@ -865,7 +865,7 @@ static void ResearchList_SequenceCursor(ResearchList *wk) {
     } else if (keys & PAD_BUTTON_A) {
         ResearchList_StartPaletteAnim(wk, ANIM_DECIDE);
         ResearchList_SetSelected(wk, wk->cursor);
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         ResearchList_PushSequence(wk, SEQUENCE_CONFIRM_OPEN_CURSOR);
         ResearchList_EndSequence(wk);
     } else if (item >= 0 && item <= SURVEY_COUNT - 1) {
@@ -873,13 +873,13 @@ static void ResearchList_SequenceCursor(ResearchList *wk) {
             ResearchList_MoveCursorTo(wk, item);
             ResearchList_SetSelected(wk, wk->cursor);
             ResearchList_StartPaletteAnim(wk, ANIM_DECIDE);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             ResearchList_PrintCursorSurvey(wk);
             ResearchList_EndSequence(wk);
             ResearchList_PushSequence(wk, SEQUENCE_CONFIRM_OPEN_TOUCH);
         }
     } else if (keys & PAD_BUTTON_B) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         ResearchList_StartReturnAnim(wk);
         ResearchList_SetTouchMode(wk, FALSE);
         ResearchList_EndSequence(wk);
@@ -977,12 +977,12 @@ static void ResearchList_SequenceConfirmTouch(ResearchList *wk) {
         ResearchList_StartPaletteAnim(wk, ANIM_BUTTON_DECIDE);
         ResearchList_SetTouchMode(wk, TRUE);
         ResearchList_EndSequence(wk);
-        ResearchList_PushSequence(wk, SEQ_DECIDE);
+        ResearchList_PushSequence(wk, SEQUENCE_DECIDE);
     } else if (ResearchList_IsForceExit(wk) || (keys & PAD_BUTTON_B) || button == BUTTON_NUMBER) {
         ResearchList_MoveButtonCursorTo(wk, BUTTON_NUMBER);
         ResearchList_StopPaletteAnim(wk, ANIM_BUTTON_CURSOR);
         ResearchList_StartPaletteAnim(wk, ANIM_BUTTON_DECIDE);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         ResearchList_EndSequence(wk);
         ResearchList_PushSequence(wk, SEQUENCE_CONFIRM_CANCEL);
         ResearchList_PushSequence(wk, SEQUENCE_CURSOR);
@@ -1007,10 +1007,10 @@ static void ResearchList_SequenceConfirmCursor(ResearchList *wk) {
         case BUTTON_YES:
             ResearchList_SetTouchMode(wk, FALSE);
             ResearchList_EndSequence(wk);
-            ResearchList_PushSequence(wk, SEQ_DECIDE);
+            ResearchList_PushSequence(wk, SEQUENCE_DECIDE);
             break;
         case BUTTON_NUMBER:
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             ResearchList_EndSequence(wk);
             ResearchList_PushSequence(wk, SEQUENCE_CONFIRM_CANCEL);
             ResearchList_PushSequence(wk, SEQUENCE_CURSOR);
@@ -1022,12 +1022,12 @@ static void ResearchList_SequenceConfirmCursor(ResearchList *wk) {
         ResearchList_StartPaletteAnim(wk, ANIM_BUTTON_DECIDE);
         ResearchList_SetTouchMode(wk, TRUE);
         ResearchList_EndSequence(wk);
-        ResearchList_PushSequence(wk, SEQ_DECIDE);
+        ResearchList_PushSequence(wk, SEQUENCE_DECIDE);
     } else if (ResearchList_IsForceExit(wk) || (keys & PAD_BUTTON_B) || button == BUTTON_NUMBER) {
         ResearchList_MoveButtonCursorTo(wk, BUTTON_NUMBER);
         ResearchList_StopPaletteAnim(wk, ANIM_BUTTON_CURSOR);
         ResearchList_StartPaletteAnim(wk, ANIM_BUTTON_DECIDE);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         ResearchList_EndSequence(wk);
         ResearchList_PushSequence(wk, SEQUENCE_CONFIRM_CANCEL);
         ResearchList_PushSequence(wk, SEQUENCE_CURSOR);
@@ -1122,7 +1122,7 @@ static void ResearchList_SequenceDecide(ResearchList *wk) {
         ResearchList_IndentItem(wk, ResearchList_GetSelected(wk));
         ResearchList_UpdateCurrentIcon(wk);
         ResearchList_SetBmpOamVisible(wk, BMP_DECIDED, TRUE);
-        GFL_SndSEPlay(SEQ_SE_SYS_80);
+        GFL_SoundSEPlay(SEQ_SE_SYS_80);
         ResearchList_NextSequenceState(wk);
         break;
     case DECIDE_STEP_WAIT:
@@ -1275,7 +1275,7 @@ static void ResearchList_SequenceTeardown(ResearchList *wk) {
     ResearchList_DeleteFont(wk);
     ResearchList_SetNext(wk, RESEARCH_LIST_NEXT_TOP);
     ResearchList_EndSequence(wk);
-    ResearchList_PushSequence(wk, SEQ_END);
+    ResearchList_PushSequence(wk, SEQUENCE_END);
     wk->isEnd = TRUE;
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
 }
@@ -1289,7 +1289,7 @@ static void ResearchList_PushSequence(ResearchList *wk, u32 seq) {
 }
 
 static void ResearchList_EndSequence(ResearchList *wk) {
-    wk->seqDone = TRUE;
+    wk->sequenceDone = TRUE;
 }
 
 static BOOL ResearchList_GetTouchMode(ResearchList *wk) {
@@ -1309,7 +1309,7 @@ static u32 ResearchList_GetWait(ResearchList *wk) {
 }
 
 static void ResearchList_UpdateSequence(ResearchList *wk) {
-    if (wk->seqDone && !Queue_IsEmpty(wk->queue)) {
+    if (wk->sequenceDone && !Queue_IsEmpty(wk->queue)) {
         ResearchList_SetSequence(wk, Queue_Pop(wk->queue));
     }
 }
@@ -1321,7 +1321,7 @@ static u32 ResearchList_GetSequence(ResearchList *wk) {
 static void ResearchList_SetSequence(ResearchList *wk, u32 seq) {
     wk->seq = seq;
     wk->seqFrames = 0;
-    wk->seqDone = FALSE;
+    wk->sequenceDone = FALSE;
     ResearchList_ResetSequenceState(wk);
 }
 
@@ -1341,7 +1341,7 @@ static void ResearchList_ButtonCursorUp(ResearchList *wk) {
     ResearchList_UnhighlightButton(wk, wk->buttonCursor);
     ResearchList_MoveButtonCursor(wk, -1);
     ResearchList_HighlightButton(wk, wk->buttonCursor);
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
     ResearchList_StartPaletteAnim(wk, ANIM_BUTTON_MOVE);
 }
 
@@ -1349,7 +1349,7 @@ static void ResearchList_ButtonCursorDown(ResearchList *wk) {
     ResearchList_UnhighlightButton(wk, wk->buttonCursor);
     ResearchList_MoveButtonCursor(wk, 1);
     ResearchList_HighlightButton(wk, wk->buttonCursor);
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
     ResearchList_StartPaletteAnim(wk, ANIM_BUTTON_MOVE);
 }
 
@@ -1357,7 +1357,7 @@ static void ResearchList_MoveButtonCursorTo(ResearchList *wk, int pos) {
     ResearchList_UnhighlightButton(wk, wk->buttonCursor);
     ResearchList_SetButtonCursor(wk, pos);
     ResearchList_HighlightButton(wk, wk->buttonCursor);
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
     ResearchList_StartPaletteAnim(wk, ANIM_BUTTON_MOVE);
 }
 
@@ -1392,7 +1392,7 @@ static void ResearchList_MoveCursorTo(ResearchList *wk, u8 pos) {
     ResearchList_HideCursor(wk);
     ResearchList_SetCursor(wk, pos);
     ResearchList_ShowCursor(wk);
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
     ResearchList_StartPaletteAnim(wk, ANIME_MOVE);
 }
 
@@ -1544,25 +1544,25 @@ static void ResearchList_SetCursorTarget(ResearchList *wk, int dir) {
 static void ResearchList_ShowCursor(ResearchList *wk) {
     u8 cursor = wk->cursor;
 
-    GFL_BGSysSetScrPaletteNo(BG_MAIN_LIST, ResearchList_GetItemColumn(wk, cursor), ResearchList_GetItemRow(wk, cursor),
-                             28, ITEM_ROWS, 10);
-    GFL_BGSysQueueScrLoad(BG_MAIN_LIST);
+    GFL_BGSystemSetScriptPaletteNumber(BG_MAIN_LIST, ResearchList_GetItemColumn(wk, cursor),
+                                       ResearchList_GetItemRow(wk, cursor), 28, ITEM_ROWS, 10);
+    GFL_BGSystemQueueScriptLoad(BG_MAIN_LIST);
     wk->cursorShown = TRUE;
 }
 
 static void ResearchList_HideCursor(ResearchList *wk) {
     u8 cursor = wk->cursor;
 
-    GFL_BGSysSetScrPaletteNo(BG_MAIN_LIST, ResearchList_GetItemColumn(wk, cursor), ResearchList_GetItemRow(wk, cursor),
-                             28, ITEM_ROWS, 9);
-    GFL_BGSysQueueScrLoad(BG_MAIN_LIST);
+    GFL_BGSystemSetScriptPaletteNumber(BG_MAIN_LIST, ResearchList_GetItemColumn(wk, cursor),
+                                       ResearchList_GetItemRow(wk, cursor), 28, ITEM_ROWS, 9);
+    GFL_BGSystemQueueScriptLoad(BG_MAIN_LIST);
     wk->cursorShown = FALSE;
 }
 
 // Moves a survey's tiles a tile to the left, as the survey being run is drawn
 static void ResearchList_IndentItem(ResearchList *wk, u8 index) {
-    u16 *listScreen = GFL_BGSysIsScrHeapExists(BG_MAIN_LIST);
-    u16 *textScreen = GFL_BGSysIsScrHeapExists(BG_MAIN_TEXT);
+    u16 *listScreen = GFL_BGSystemIsScriptHeapExists(BG_MAIN_LIST);
+    u16 *textScreen = GFL_BGSystemIsScriptHeapExists(BG_MAIN_TEXT);
     int top;
     int i;
     int x;
@@ -1586,13 +1586,13 @@ static void ResearchList_IndentItem(ResearchList *wk, u8 index) {
     textScreen[(top + 1) * 32 + 29] = textScreen[0];
     listScreen[(top + 2) * 32 + 29] = listScreen[0];
     textScreen[(top + 2) * 32 + 29] = textScreen[0];
-    GFL_BGSysQueueScrLoad(BG_MAIN_LIST);
-    GFL_BGSysQueueScrLoad(BG_MAIN_TEXT);
+    GFL_BGSystemQueueScriptLoad(BG_MAIN_LIST);
+    GFL_BGSystemQueueScriptLoad(BG_MAIN_TEXT);
 }
 
 static void ResearchList_UnindentItem(ResearchList *wk, u8 index) {
-    u16 *listScreen = GFL_BGSysIsScrHeapExists(BG_MAIN_LIST);
-    u16 *textScreen = GFL_BGSysIsScrHeapExists(BG_MAIN_TEXT);
+    u16 *listScreen = GFL_BGSystemIsScriptHeapExists(BG_MAIN_LIST);
+    u16 *textScreen = GFL_BGSystemIsScriptHeapExists(BG_MAIN_TEXT);
     int top;
     int i;
     int x;
@@ -1616,8 +1616,8 @@ static void ResearchList_UnindentItem(ResearchList *wk, u8 index) {
     textScreen[(top + 1) * 32 + 1] = textScreen[0];
     listScreen[(top + 2) * 32 + 1] = listScreen[0];
     textScreen[(top + 2) * 32 + 1] = textScreen[0];
-    GFL_BGSysQueueScrLoad(BG_MAIN_LIST);
-    GFL_BGSysQueueScrLoad(BG_MAIN_TEXT);
+    GFL_BGSystemQueueScriptLoad(BG_MAIN_LIST);
+    GFL_BGSystemQueueScriptLoad(BG_MAIN_TEXT);
 }
 
 // The tile column of a survey in the list, a tile to the left for the survey being run
@@ -1637,7 +1637,7 @@ static u8 ResearchList_GetItemRow(ResearchList *wk, u8 index) {
 static int ResearchList_GetItemScreenX(ResearchList *wk, u8 index) {
     int x = ResearchList_GetItemColumn(wk, index) * 8;
 
-    return x - GFL_BGSysGetBGOffsetX2(BG_MAIN_LIST);
+    return x - GFL_BGSystemGetBGOffsetX2(BG_MAIN_LIST);
 }
 
 static int ResearchList_GetItemScreenTop(ResearchList *wk, u8 index) {
@@ -1686,18 +1686,18 @@ static void ResearchList_UpdateWindow(ResearchList *wk) {
 static void ResearchList_UpdateCurrentIcon(ResearchList *wk) {
     int current = ResearchList_GetCurrentSurvey(wk);
     CellActor *actor = ResearchList_GetActor(wk, ACTOR_CURRENT);
-    ClActorPos pos;
+    CellActorPosition pos;
 
     if (current == SURVEY_NONE) {
-        ClActor_SetVisible(actor, FALSE);
+        CellActor_SetVisible(actor, FALSE);
         return;
     }
 
     pos.x = ResearchList_GetItemScreenX(wk, current);
     pos.y = ResearchList_GetItemScreenTop(wk, current) + 10;
-    ClActor_SetSurfacePos(actor, &pos, 0);
-    ClActor_SetAutoAnim(actor, TRUE);
-    ClActor_SetVisible(actor, TRUE);
+    CellActor_SetSurfacePosition(actor, &pos, 0);
+    CellActor_SetAutoAnim(actor, TRUE);
+    CellActor_SetVisible(actor, TRUE);
 }
 
 static void ResearchList_PrintCursorSurvey(ResearchList *wk) {
@@ -1730,17 +1730,17 @@ static void ResearchList_ShowSurvey(ResearchList *wk) {
 
 static void ResearchList_UpdateScrollBar(ResearchList *wk) {
     CellActor *actor = ResearchList_GetActor(wk, ACTOR_SCROLL_BAR);
-    ClActorPos pos;
+    CellActorPosition pos;
 
     if (!ResearchList_CanScroll(wk)) {
-        ClActor_SetVisible(actor, FALSE);
+        CellActor_SetVisible(actor, FALSE);
         return;
     }
 
     pos.x = 248;
     pos.y = ResearchList_GetBarY(wk);
-    ClActor_SetSurfacePos(actor, &pos, 0);
-    ClActor_SetVisible(actor, TRUE);
+    CellActor_SetSurfacePosition(actor, &pos, 0);
+    CellActor_SetVisible(actor, TRUE);
 }
 
 static int ResearchList_GetBarY(ResearchList *wk) {
@@ -1861,12 +1861,12 @@ static void ResearchList_ScrollToView(ResearchList *wk) {
 
     if (y < top) {
         bgY = y - VIEW_TOP;
-        GFL_BGSysMoveBGReq(BG_MAIN_LIST, BG_MOVE_SET_Y, bgY);
-        GFL_BGSysMoveBGReq(BG_MAIN_TEXT, BG_MOVE_SET_Y, bgY);
+        GFL_BGSystemMoveBGRequest(BG_MAIN_LIST, BG_MOVE_SET_Y, bgY);
+        GFL_BGSystemMoveBGRequest(BG_MAIN_TEXT, BG_MOVE_SET_Y, bgY);
     } else if (bottom < y) {
         bgY = y - VIEW_BOTTOM;
-        GFL_BGSysMoveBGReq(BG_MAIN_LIST, BG_MOVE_SET_Y, bgY);
-        GFL_BGSysMoveBGReq(BG_MAIN_TEXT, BG_MOVE_SET_Y, bgY);
+        GFL_BGSystemMoveBGRequest(BG_MAIN_LIST, BG_MOVE_SET_Y, bgY);
+        GFL_BGSystemMoveBGRequest(BG_MAIN_TEXT, BG_MOVE_SET_Y, bgY);
     }
 }
 
@@ -1883,12 +1883,12 @@ static void ResearchList_ScrollToDrag(ResearchList *wk) {
 }
 
 static int ResearchList_GetBGScroll(void) {
-    return GFL_BGSysGetBGOffsetY(BG_MAIN_LIST);
+    return GFL_BGSystemGetBGOffsetY(BG_MAIN_LIST);
 }
 
 static void ResearchList_SetBGScroll(int y) {
-    GFL_BGSysMoveBG(BG_MAIN_LIST, BG_MOVE_SET_Y, y);
-    GFL_BGSysMoveBG(BG_MAIN_TEXT, BG_MOVE_SET_Y, y);
+    GFL_BGSystemMoveBG(BG_MAIN_LIST, BG_MOVE_SET_Y, y);
+    GFL_BGSystemMoveBG(BG_MAIN_TEXT, BG_MOVE_SET_Y, y);
 }
 
 static int ResearchList_GetViewTop(void) {
@@ -2060,8 +2060,8 @@ static void ResearchList_ResetKeyRepeat(ResearchList *wk) {
 static void ResearchList_VBlank(TCB *tcb, void *data) {
     ResearchList *wk = data;
 
-    GFL_BGSysUpdate();
-    ClActSys_VBlank();
+    GFL_BGSystemUpdate();
+    CellActorSystem_VBlank();
     PaletteFade_Transfer(wk->paletteFade);
 }
 
@@ -2162,7 +2162,7 @@ static BOOL ResearchList_IsSurvey(ResearchList *wk, u8 index) {
 }
 
 static u32 ResearchList_GetObjResource(ResearchList *wk, u32 index) {
-    return wk->objRes[index];
+    return wk->objResource[index];
 }
 
 static CellActorUnit *ResearchList_GetUnit(ResearchList *wk, u32 index) {
@@ -2189,14 +2189,14 @@ static void ResearchList_InitWork(ResearchList *wk) {
     wk->recovery = NULL;
     wk->seq = SEQUENCE_SETUP;
     wk->seqFrames = 0;
-    wk->seqDone = FALSE;
+    wk->sequenceDone = FALSE;
     wk->waitFrames = 15;
     wk->cursor = 0;
     wk->cursorTarget = 0;
     wk->surveyCount = 0;
     wk->buttonCursor = BUTTON_YES;
     wk->selected = SURVEY_NONE;
-    wk->tcbMgr = GFL_VBlankGetTCBMgr();
+    wk->tcbMgr = GFL_VBlankGetTCBManager();
     wk->scrollY = 0;
     wk->previousScrollY = 0;
     wk->scrollFrom = 0;
@@ -2273,15 +2273,15 @@ static void ResearchList_DeleteFont(ResearchList *wk) {
 static void ResearchList_LoadMessageData(ResearchList *wk) {
     int i;
 
-    for (i = 0; i < MSG_DATA_COUNT; i++) {
-        wk->msgData[i] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sListMessageFiles[i], wk->heapId);
+    for (i = 0; i < MESSAGE_DATA_COUNT; i++) {
+        wk->msgData[i] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sListMessageFiles[i], wk->heapId);
     }
 }
 
 static void ResearchList_ClearMessageData(ResearchList *wk) {
     int i;
 
-    for (i = 0; i < MSG_DATA_COUNT; i++) {
+    for (i = 0; i < MESSAGE_DATA_COUNT; i++) {
         wk->msgData[i] = NULL;
     }
 }
@@ -2289,8 +2289,8 @@ static void ResearchList_ClearMessageData(ResearchList *wk) {
 static void ResearchList_FreeMessageData(ResearchList *wk) {
     int i;
 
-    for (i = 0; i < MSG_DATA_COUNT; i++) {
-        GFL_MsgDataFree(wk->msgData[i]);
+    for (i = 0; i < MESSAGE_DATA_COUNT; i++) {
+        GFL_MessageDataFree(wk->msgData[i]);
     }
 }
 
@@ -2330,42 +2330,42 @@ static void ResearchList_InitTouchRects(ResearchList *wk) {
 }
 
 static void ResearchList_InitBG(ResearchList *wk) {
-    GFL_BGSysSetLCDConfig(&sListLCDConfig);
-    GFL_BGSysCreateBG(BG_SUB_TITLE, &sListBGSubTitle, BGMODE_TEXT);
-    GFL_BGSysCreateBG(BG_SUB_TEXT, &sListBGSubText, BGMODE_TEXT);
-    GFL_BGSysCreateBG(BG_MAIN_FRAME, &sListBGMainFrame, BGMODE_TEXT);
-    GFL_BGSysCreateBG(BG_MAIN_LIST, &sListBGMainList, BGMODE_TEXT);
-    GFL_BGSysCreateBG(BG_MAIN_TEXT, &sListBGMainText, BGMODE_TEXT);
-    GFL_BGSysSetBGEnabled(RESEARCH_BG_SUB_BACK, TRUE);
-    GFL_BGSysSetBGEnabled(RESEARCH_BG_SUB_PATTERN, TRUE);
-    GFL_BGSysSetBGEnabled(BG_SUB_TITLE, TRUE);
-    GFL_BGSysSetBGEnabled(BG_SUB_TEXT, TRUE);
-    GFL_BGSysSetBGEnabled(RESEARCH_BG_MAIN_FRAME, TRUE);
-    GFL_BGSysSetBGEnabled(BG_MAIN_FRAME, TRUE);
-    GFL_BGSysSetBGEnabled(BG_MAIN_LIST, TRUE);
-    GFL_BGSysSetBGEnabled(BG_MAIN_TEXT, TRUE);
+    GFL_BGSystemSetLCDConfig(&sListLCDConfig);
+    GFL_BGSystemCreateBG(BG_SUB_TITLE, &sListBGSubTitle, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(BG_SUB_TEXT, &sListBGSubText, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(BG_MAIN_FRAME, &sListBGMainFrame, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(BG_MAIN_LIST, &sListBGMainList, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(BG_MAIN_TEXT, &sListBGMainText, BGMODE_TEXT);
+    GFL_BGSystemSetBGEnabled(RESEARCH_BG_SUB_BACK, TRUE);
+    GFL_BGSystemSetBGEnabled(RESEARCH_BG_SUB_PATTERN, TRUE);
+    GFL_BGSystemSetBGEnabled(BG_SUB_TITLE, TRUE);
+    GFL_BGSystemSetBGEnabled(BG_SUB_TEXT, TRUE);
+    GFL_BGSystemSetBGEnabled(RESEARCH_BG_MAIN_FRAME, TRUE);
+    GFL_BGSystemSetBGEnabled(BG_MAIN_FRAME, TRUE);
+    GFL_BGSystemSetBGEnabled(BG_MAIN_LIST, TRUE);
+    GFL_BGSystemSetBGEnabled(BG_MAIN_TEXT, TRUE);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, 16, 5);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2, GX_PLANEMASK_BG1, 16, 5);
-    BmpWin_InitAllocator(wk->heapId);
+    BmpWindow_InitAllocator(wk->heapId);
 }
 
 static void ResearchList_ExitBG(ResearchList *wk) {
-    BmpWin_FreeAllocator();
-    GFL_BGSysReleaseBG(BG_MAIN_TEXT);
-    GFL_BGSysReleaseBG(BG_MAIN_LIST);
-    GFL_BGSysReleaseBG(BG_MAIN_FRAME);
-    GFL_BGSysReleaseBG(BG_SUB_TEXT);
-    GFL_BGSysReleaseBG(BG_SUB_TITLE);
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemReleaseBG(BG_MAIN_TEXT);
+    GFL_BGSystemReleaseBG(BG_MAIN_LIST);
+    GFL_BGSystemReleaseBG(BG_MAIN_FRAME);
+    GFL_BGSystemReleaseBG(BG_SUB_TEXT);
+    GFL_BGSystemReleaseBG(BG_SUB_TITLE);
 }
 
 static void ResearchList_LoadSubBG(ResearchList *wk) {
-    ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_RESEARCH_RADAR, HEAPID_TAIL(wk->heapId));
+    ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_RESEARCH_RADAR, HEAPID_TAIL(wk->heapId));
     void *file = GFL_ArcToolReadHeapNew(handle, 13, wk->heapId);
     NNSG2dScreenData *screen;
 
     NNS_G2dGetUnpackedScreenData(file, &screen);
-    GFL_BGSysLoadScrAreaAll(BG_SUB_TITLE, screen->rawData, 0, 0, 32, 24);
-    GFL_BGSysQueueScrLoad(BG_SUB_TITLE);
+    GFL_BGSystemLoadScriptAreaAll(BG_SUB_TITLE, screen->rawData, 0, 0, 32, 24);
+    GFL_BGSystemQueueScriptLoad(BG_SUB_TITLE);
     GFL_HeapFree(file);
     GFL_ArcToolFree(handle);
 }
@@ -2374,22 +2374,22 @@ static void ResearchList_UnloadSubBG(ResearchList *wk) {
 }
 
 static void ResearchList_InitSubText(ResearchList *wk) {
-    GFL_BGSysFillChar(BG_SUB_TEXT, 0, 1, 0);
-    GFL_BGSysClearScr(BG_SUB_TEXT);
+    GFL_BGSystemFillChar(BG_SUB_TEXT, 0, 1, 0);
+    GFL_BGSystemClearScript(BG_SUB_TEXT);
 }
 
 static void ResearchList_ExitSubText(ResearchList *wk) {
-    GFL_BGSysFreeFilledChar(BG_SUB_TEXT, 1, 0);
+    GFL_BGSystemFreeFilledChar(BG_SUB_TEXT, 1, 0);
 }
 
 static void ResearchList_LoadFrameBG(ResearchList *wk) {
-    ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_RESEARCH_RADAR, HEAPID_TAIL(wk->heapId));
+    ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_RESEARCH_RADAR, HEAPID_TAIL(wk->heapId));
     void *file = GFL_ArcToolReadHeapNew(handle, 3, wk->heapId);
     NNSG2dScreenData *screen;
 
     NNS_G2dGetUnpackedScreenData(file, &screen);
-    GFL_BGSysLoadScrAreaAll(BG_MAIN_FRAME, screen->rawData, 0, 0, 32, 24);
-    GFL_BGSysQueueScrLoad(BG_MAIN_FRAME);
+    GFL_BGSystemLoadScriptAreaAll(BG_MAIN_FRAME, screen->rawData, 0, 0, 32, 24);
+    GFL_BGSystemQueueScriptLoad(BG_MAIN_FRAME);
     GFL_HeapFree(file);
     GFL_ArcToolFree(handle);
 }
@@ -2399,14 +2399,14 @@ static void ResearchList_UnloadFrameBG(ResearchList *wk) {
 
 // Loads the rows of the list's screen for the surveys that are unlocked
 static void ResearchList_LoadListBG(ResearchList *wk) {
-    ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_RESEARCH_RADAR, HEAPID_TAIL(wk->heapId));
+    ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_RESEARCH_RADAR, HEAPID_TAIL(wk->heapId));
     int rows = ResearchList_GetSurveyCount(wk) * ITEM_ROWS;
     void *file = GFL_ArcToolReadHeapNew(handle, 5, wk->heapId);
     NNSG2dScreenData *screen;
 
     NNS_G2dGetUnpackedScreenData(file, &screen);
-    GFL_BGSysLoadScrAreaAll(BG_MAIN_LIST, screen->rawData, 0, 0, 32, rows);
-    GFL_BGSysQueueScrLoad(BG_MAIN_LIST);
+    GFL_BGSystemLoadScriptAreaAll(BG_MAIN_LIST, screen->rawData, 0, 0, 32, rows);
+    GFL_BGSystemQueueScriptLoad(BG_MAIN_LIST);
     GFL_HeapFree(file);
     GFL_ArcToolFree(handle);
 }
@@ -2415,12 +2415,12 @@ static void ResearchList_UnloadListBG(ResearchList *wk) {
 }
 
 static void ResearchList_InitMainText(ResearchList *wk) {
-    GFL_BGSysFillChar(BG_MAIN_TEXT, 0, 1, 0);
-    GFL_BGSysClearScr(BG_MAIN_TEXT);
+    GFL_BGSystemFillChar(BG_MAIN_TEXT, 0, 1, 0);
+    GFL_BGSystemClearScript(BG_MAIN_TEXT);
 }
 
 static void ResearchList_ExitMainText(ResearchList *wk) {
-    GFL_BGSysFreeFilledChar(BG_MAIN_TEXT, 1, 0);
+    GFL_BGSystemFreeFilledChar(BG_MAIN_TEXT, 1, 0);
 }
 
 static void ResearchList_CreateBGFonts(ResearchList *wk) {
@@ -2492,56 +2492,56 @@ static void ResearchList_DeleteBGFonts(ResearchList *wk) {
 static void ResearchList_ClearObjResource(ResearchList *wk) {
     int i;
 
-    for (i = 0; i < OBJ_RES_COUNT; i++) {
-        wk->objRes[i] = 0;
+    for (i = 0; i < OBJ_RESOURCE_COUNT; i++) {
+        wk->objResource[i] = 0;
     }
 }
 
 static void ResearchList_LoadSubObjResource(ResearchList *wk) {
     HeapID heapId = wk->heapId;
-    ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_RESEARCH_RADAR, HEAPID_TAIL(heapId));
-    u32 chars = ClActSys_LoadChars(handle, 15, FALSE, CLACT_VRAM_SUB, heapId);
-    u32 palette = ClActSys_LoadPltt(handle, 16, CLACT_VRAM_SUB, 0, heapId);
-    u32 cellAnims = ClActSys_LoadCellAnims(handle, 14, 17, heapId);
+    ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_RESEARCH_RADAR, HEAPID_TAIL(heapId));
+    u32 chars = CellActorSystem_LoadChars(handle, 15, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
+    u32 palette = CellActorSystem_LoadPltt(handle, 16, CELL_ACTOR_VRAM_SUB, 0, heapId);
+    u32 cellAnims = CellActorSystem_LoadCellAnims(handle, 14, 17, heapId);
 
-    wk->objRes[OBJ_RESOURCE_SUB_CHARS] = chars;
-    wk->objRes[OBJ_RESOURCE_SUB_PALETTE] = palette;
-    wk->objRes[OBJ_RESOURCE_SUB_CELL_ANIMS] = cellAnims;
+    wk->objResource[OBJ_RESOURCE_SUB_CHARS] = chars;
+    wk->objResource[OBJ_RESOURCE_SUB_PALETTE] = palette;
+    wk->objResource[OBJ_RESOURCE_SUB_CELL_ANIMS] = cellAnims;
     GFL_ArcToolFree(handle);
 }
 
 static void ResearchList_FreeSubObjResource(ResearchList *wk) {
-    ClActSys_FreeChars(wk->objRes[OBJ_RESOURCE_SUB_CHARS]);
-    ClActSys_FreePltt(wk->objRes[OBJ_RESOURCE_SUB_PALETTE]);
-    ClActSys_FreeCellAnims(wk->objRes[OBJ_RESOURCE_SUB_CELL_ANIMS]);
+    CellActorSystem_FreeChars(wk->objResource[OBJ_RESOURCE_SUB_CHARS]);
+    CellActorSystem_FreePltt(wk->objResource[OBJ_RESOURCE_SUB_PALETTE]);
+    CellActorSystem_FreeCellAnims(wk->objResource[OBJ_RESOURCE_SUB_CELL_ANIMS]);
 }
 
 static void ResearchList_LoadMainObjResource(ResearchList *wk) {
     HeapID heapId = wk->heapId;
-    ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_RESEARCH_RADAR, HEAPID_TAIL(heapId));
-    u32 chars = ClActSys_LoadChars(handle, 15, FALSE, CLACT_VRAM_MAIN, heapId);
-    u32 palette = ClActSys_LoadPlttRange(handle, 16, CLACT_VRAM_MAIN, 0xc0, 0, 5, heapId);
-    u32 cellAnims = ClActSys_LoadCellAnims(handle, 14, 17, heapId);
+    ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_RESEARCH_RADAR, HEAPID_TAIL(heapId));
+    u32 chars = CellActorSystem_LoadChars(handle, 15, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+    u32 palette = CellActorSystem_LoadPlttRange(handle, 16, CELL_ACTOR_VRAM_MAIN, 0xc0, 0, 5, heapId);
+    u32 cellAnims = CellActorSystem_LoadCellAnims(handle, 14, 17, heapId);
     ArcTool *commonHandle;
     u32 buttonPalette;
 
     GFL_ArcToolFree(handle);
 
-    commonHandle = GFL_ArcSysCreateFileHandle(ARCID_APP_MENU_COMMON, heapId);
-    buttonPalette = ClActSys_LoadPlttRange(commonHandle, 31, CLACT_VRAM_MAIN, 0x80, 0, 2, heapId);
+    commonHandle = GFL_ArcSystemCreateFileHandle(ARCID_APP_MENU_COMMON, heapId);
+    buttonPalette = CellActorSystem_LoadPlttRange(commonHandle, 31, CELL_ACTOR_VRAM_MAIN, 0x80, 0, 2, heapId);
     GFL_ArcToolFree(commonHandle);
 
-    wk->objRes[OBJ_RESOURCE_MAIN_CHARS] = chars;
-    wk->objRes[OBJ_RESOURCE_MAIN_PALETTE] = palette;
-    wk->objRes[OBJ_RESOURCE_MAIN_CELL_ANIMS] = cellAnims;
-    wk->objRes[OBJ_RESOURCE_BUTTON_PALETTE] = buttonPalette;
+    wk->objResource[OBJ_RESOURCE_MAIN_CHARS] = chars;
+    wk->objResource[OBJ_RESOURCE_MAIN_PALETTE] = palette;
+    wk->objResource[OBJ_RESOURCE_MAIN_CELL_ANIMS] = cellAnims;
+    wk->objResource[OBJ_RESOURCE_BUTTON_PALETTE] = buttonPalette;
 }
 
 static void ResearchList_FreeMainObjResource(ResearchList *wk) {
-    ClActSys_FreeChars(wk->objRes[OBJ_RESOURCE_MAIN_CHARS]);
-    ClActSys_FreePltt(wk->objRes[OBJ_RESOURCE_MAIN_PALETTE]);
-    ClActSys_FreeCellAnims(wk->objRes[OBJ_RESOURCE_MAIN_CELL_ANIMS]);
-    ClActSys_FreePltt(wk->objRes[OBJ_RESOURCE_BUTTON_PALETTE]);
+    CellActorSystem_FreeChars(wk->objResource[OBJ_RESOURCE_MAIN_CHARS]);
+    CellActorSystem_FreePltt(wk->objResource[OBJ_RESOURCE_MAIN_PALETTE]);
+    CellActorSystem_FreeCellAnims(wk->objResource[OBJ_RESOURCE_MAIN_CELL_ANIMS]);
+    CellActorSystem_FreePltt(wk->objResource[OBJ_RESOURCE_BUTTON_PALETTE]);
 }
 
 static void ResearchList_ClearUnits(ResearchList *wk) {
@@ -2556,7 +2556,7 @@ static void ResearchList_CreateUnits(ResearchList *wk) {
     int i;
 
     for (i = 0; i < UNIT_COUNT; i++) {
-        wk->units[i] = ClActUnit_Create(sListUnitCounts[i], sListUnitPriorities[i], wk->heapId);
+        wk->units[i] = CellActorUnit_Create(sListUnitCounts[i], sListUnitPriorities[i], wk->heapId);
     }
 }
 
@@ -2564,7 +2564,7 @@ static void ResearchList_DeleteUnits(ResearchList *wk) {
     int i;
 
     for (i = 0; i < UNIT_COUNT; i++) {
-        ClActUnit_Delete(wk->units[i]);
+        CellActorUnit_Delete(wk->units[i]);
     }
 }
 
@@ -2581,7 +2581,7 @@ static void ResearchList_CreateActors(ResearchList *wk) {
 
     for (i = 0; i < ACTOR_COUNT; i++) {
         const ResearchActorSetup *entry = &sListActors[i];
-        ClActorSetup setup;
+        CellActorSetup setup;
         CellActorUnit *unit;
         u32 chars;
         u32 palette;
@@ -2596,8 +2596,8 @@ static void ResearchList_CreateActors(ResearchList *wk) {
         chars = ResearchList_GetObjResource(wk, entry->chars);
         palette = ResearchList_GetObjResource(wk, entry->palette);
         cellAnims = ResearchList_GetObjResource(wk, entry->cellAnims);
-        wk->actors[i] = ClActor_Create(unit, chars, palette, cellAnims, &setup, entry->surface, wk->heapId);
-        ClActor_SetVisible(wk->actors[i], FALSE);
+        wk->actors[i] = CellActor_Create(unit, chars, palette, cellAnims, &setup, entry->surface, wk->heapId);
+        CellActor_SetVisible(wk->actors[i], FALSE);
     }
 }
 
@@ -2605,7 +2605,7 @@ static void ResearchList_DeleteActors(ResearchList *wk) {
     int i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
-        ClActor_Delete(wk->actors[i]);
+        CellActor_Delete(wk->actors[i]);
     }
 }
 
@@ -2639,7 +2639,7 @@ static void ResearchList_DrawBitmaps(ResearchList *wk) {
 
             GFL_BitmapCopyArea(base, wk->bitmaps[i], 0, 0, 0, 0, entry->width * 8, entry->height * 8, entry->backColor);
             color = PRINT_COLOR(entry->letterColor, entry->shadowColor, entry->backColor);
-            str = GFL_MsgDataLoadStrbufNew(wk->msgData[entry->messageDataIndex], entry->stringId);
+            str = GFL_MessageDataLoadStringBufferNew(wk->msgData[entry->messageDataIndex], entry->stringId);
             GFL_TextRendererDrawToBitmapEx(wk->bitmaps[i], entry->textX, entry->textY, str, wk->font, color);
             GFL_HeapFree(str);
             GFL_BitmapFree(base);
@@ -2670,7 +2670,7 @@ static void ResearchList_DrawYesButton(ResearchList *wk) {
     GFL_BitmapFree(base);
 
     color = PRINT_COLOR(entry->letterColor, entry->shadowColor, entry->backColor);
-    str = GFL_MsgDataLoadStrbufNew(wk->msgData[entry->messageDataIndex], entry->stringId);
+    str = GFL_MessageDataLoadStringBufferNew(wk->msgData[entry->messageDataIndex], entry->stringId);
     GFL_TextRendererDrawToBitmapEx(wk->bitmaps[BMP_YES], entry->textX, entry->textY, str, wk->font, color);
     GFL_HeapFree(str);
 }
@@ -2697,7 +2697,7 @@ static void ResearchList_DrawNoButton(ResearchList *wk) {
     GFL_BitmapFree(base);
 
     color = PRINT_COLOR(entry->letterColor, entry->shadowColor, entry->backColor);
-    str = GFL_MsgDataLoadStrbufNew(wk->msgData[entry->messageDataIndex], entry->stringId);
+    str = GFL_MessageDataLoadStringBufferNew(wk->msgData[entry->messageDataIndex], entry->stringId);
     GFL_TextRendererDrawToBitmapEx(wk->bitmaps[BMP_NUMBER], entry->textX, entry->textY, str, wk->font, color);
     GFL_HeapFree(str);
 }
@@ -2808,12 +2808,12 @@ static void ResearchList_RestorePalettes(ResearchList *wk) {
 
 static void ResearchList_ShowCenterActor(ResearchList *wk) {
     CellActor *actor = ResearchList_GetActor(wk, ACTOR_CENTER);
-    ClActorPos pos;
+    CellActorPosition pos;
 
     pos.x = 128;
     pos.y = 96;
-    ClActor_SetSurfacePos(actor, &pos, 0);
-    ClActor_SetVisible(actor, TRUE);
+    CellActor_SetSurfacePosition(actor, &pos, 0);
+    CellActor_SetVisible(actor, TRUE);
 }
 
 static void ResearchList_ShowCommIcon(ResearchList *wk) {

@@ -14,8 +14,8 @@ static BOOL NetDevIrc_ReturnTrue10(int a0, int a1);
 static BOOL NetDevIrc_End(void (*callback)(BOOL ok));
 static BOOL NetDevIrc_IsRunning(void);
 static BOOL NetDevIrc_IsIdle(void);
-static BOOL NetDevIrc_Send(u8 *data, int size, int a2, GFLNetSendDoneFunc callback);
-static BOOL NetDevIrc_SetRecvCallback(GFLNetRecvFunc callback);
+static BOOL NetDevIrc_Send(u8 *data, int size, int a2, GFLNetSendDoneFunction callback);
+static BOOL NetDevIrc_SetRecvCallback(GFLNetRecvFunction callback);
 static int NetDevIrc_GetNetId(void);
 static int NetDevIrc_IsError(void);
 static void NetDevIrc_Poll(void);
@@ -69,7 +69,7 @@ static BOOL NetDevIrc_IsIdle(void) {
     return FALSE;
 }
 
-static BOOL NetDevIrc_Send(u8 *data, int size, int a2, GFLNetSendDoneFunc callback) {
+static BOOL NetDevIrc_Send(u8 *data, int size, int a2, GFLNetSendDoneFunction callback) {
     NetIrc_Send(data, size, 0);
     if (callback != NULL) {
         callback(TRUE);
@@ -77,7 +77,7 @@ static BOOL NetDevIrc_Send(u8 *data, int size, int a2, GFLNetSendDoneFunc callba
     return TRUE;
 }
 
-static BOOL NetDevIrc_SetRecvCallback(GFLNetRecvFunc callback) {
+static BOOL NetDevIrc_SetRecvCallback(GFLNetRecvFunction callback) {
     NetIrc_SetRecvCallback(callback);
     return TRUE;
 }

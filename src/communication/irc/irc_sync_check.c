@@ -289,7 +289,7 @@ static void IrcSyncCheckGraphic_VBlank(TCB *tcb, void *data);
 static void IrcSyncCheckBG_Init(IrcSyncCheckBG *bg, HeapID heapId);
 static void IrcSyncCheckBG_Free(IrcSyncCheckBG *bg);
 static void IrcSyncCheckBG_VBlank(IrcSyncCheckBG *bg);
-static void IrcSyncCheckCellActor_Init(IrcSyncCheckCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+static void IrcSyncCheckCellActor_Init(IrcSyncCheckCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
                                        HeapID heapId);
 static void IrcSyncCheckCellActor_Free(IrcSyncCheckCellActor *cellActor);
 static void IrcSyncCheckCellActor_Update(IrcSyncCheckCellActor *cellActor);
@@ -384,7 +384,8 @@ static const VecFx32 sIrcSyncCheckCameraUpVector = { 0, FX32_ONE, 0 };
 static const IrcSyncRect sIrcSyncCheckRectFirst = { 0, 16, 88, 160 };
 static const IrcSyncRect sIrcSyncCheckRectSecond = { 89, 16, 176, 160 };
 
-static const BGSysLCDConfig sIrcSyncCheckLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_1, GX_BG0_AS_3D };
+static const BGSystemLCDConfig sIrcSyncCheckLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_1,
+                                                          GX_BG0_AS_3D };
 
 static const VecFx32 sIrcSyncCheckCameraPosition = { 0, 0, FX32_CONST(70) };
 
@@ -401,7 +402,7 @@ static const Light sIrcSyncCheckLights[4] = {
 };
 
 // clang-format off
-static const BGSysVRAMConfig sIrcSyncCheckVRAMConfig = {
+static const BGSystemVRAMConfig sIrcSyncCheckVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_64_E,  GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -445,13 +446,13 @@ static BOOL IrcSyncCheck_Init(GameProc *proc, u32 *state, void *param, void *wor
         GSYS_GetGameCommSystem(wk->param->gsys);
     }
     IrcSyncCheckWindow_Init(&wk->messageWindow, 5, 1, 18, 30, 5, 8, HEAP_ID);
-    BmpWin_DrawFrame(wk->messageWindow.window, 0, (u16)wk->graphic.bg.frameChars, 6);
+    BmpWindow_DrawFrame(wk->messageWindow.window, 0, (u16)wk->graphic.bg.frameChars, 6);
     IrcSyncCheckWindow_InitWithColor(&wk->titleWindow, 7, 6, 3, 20, 5, 8, 1, TRUE, HEAP_ID);
     IrcSyncCheckWindow_PrintMessageCentered(&wk->titleWindow, &wk->text, IrSyncCheck_Text_SyncCheck);
-    GFL_BGSysScaleBGReq(7, BG_SCALE_SET_X, 0x1000);
-    GFL_BGSysScaleBGReq(7, BG_SCALE_SET_Y, 0x1000);
-    GFL_BGSysAdjustBGOriginReq(7, BG_CENTER_SET_X, 0x80);
-    GFL_BGSysAdjustBGOriginReq(7, BG_CENTER_SET_Y, 0x28);
+    GFL_BGSystemScaleBGRequest(7, BG_SCALE_SET_X, 0x1000);
+    GFL_BGSystemScaleBGRequest(7, BG_SCALE_SET_Y, 0x1000);
+    GFL_BGSystemAdjustBGOriginRequest(7, BG_CENTER_SET_X, 0x80);
+    GFL_BGSystemAdjustBGOriginRequest(7, BG_CENTER_SET_Y, 0x28);
     IrcSyncTrace_Clear(&wk->traceA);
     IrcSyncTrace_Clear(&wk->traceB);
     IrcSyncCheckSparkles_Init(&wk->sparkles, &wk->graphic, 0, 1, 0, 1);
@@ -538,11 +539,11 @@ static BOOL IrcSyncCheck_Main(GameProc *proc, u32 *state, void *param, void *wor
 
 static void IrcSyncCheckGraphic_Create(IrcSyncCheckGraphic *graphic, HeapID heapId) {
     MI_CpuFill8(graphic, 0, sizeof(IrcSyncCheckGraphic));
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sIrcSyncCheckVRAMConfig);
-    GFL_BGSysSetDisplayLayout(0);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sIrcSyncCheckVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(0);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
     IrcSyncCheckCellActor_Init(&graphic->cellActor, &sIrcSyncCheckVRAMConfig, heapId);
     IrcSyncCheckBG_Init(&graphic->bg, heapId);
     IrcSyncCheckG3d_Init(&graphic->g3d, heapId);
@@ -588,29 +589,29 @@ static void IrcSyncCheckBG_Init(IrcSyncCheckBG *bg, HeapID heapId) {
     ArcTool *arc;
     int i;
 
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sIrcSyncCheckLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sIrcSyncCheckLCDConfig);
     for (i = 0; i < BG_COUNT; i++) {
-        GFL_BGSysCreateBG(sIrcSyncCheckBGs[i], &sIrcSyncCheckBGSetups[i], sIrcSyncCheckBGModes[i]);
-        GFL_BGSysClearBG(sIrcSyncCheckBGs[i]);
-        GFL_BGSysSetBGEnabled(sIrcSyncCheckBGs[i], TRUE);
+        GFL_BGSystemCreateBG(sIrcSyncCheckBGs[i], &sIrcSyncCheckBGSetups[i], sIrcSyncCheckBGModes[i]);
+        GFL_BGSystemClearBG(sIrcSyncCheckBGs[i]);
+        GFL_BGSystemSetBGEnabled(sIrcSyncCheckBGs[i], TRUE);
     }
-    arc = GFL_ArcSysCreateFileHandle(ARCID_IRC_COMPAT, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_IRC_COMPAT, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, PALTYPE_MAIN_BG, 0, 0, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, PALTYPE_SUB_BG, 0, 0, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 6, PALTYPE_MAIN_BG, 0x120, 0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 2, 3, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 0, 6, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 48, 4, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 5, 2, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 3, 3, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 4, 6, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 45, 4, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 7, 2, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 2, 3, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 0, 6, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 48, 4, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 5, 2, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 3, 3, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 4, 6, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 45, 4, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 7, 2, 0, 0, FALSE, heapId);
     IrcSyncCheck_ShowOutlines(OUTLINE_FIRST, heapId);
-    GFL_BGSysFillChar(5, 0, 1, 0);
-    bg->frameChars = GFL_BGSysLoadArcNCGRDynamic(arc, 49, 5, 0, FALSE, heapId);
+    GFL_BGSystemFillChar(5, 0, 1, 0);
+    bg->frameChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 49, 5, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 5, 12, 13, 8);
 }
@@ -619,44 +620,44 @@ static void IrcSyncCheckBG_Free(IrcSyncCheckBG *bg) {
     int i;
 
     G2_BlendNone();
-    GFL_BGSysFreeCharMemory(5, (u16)bg->frameChars, (u16)(bg->frameChars >> 16));
-    GFL_BGSysFreeFilledChar(5, 1, 0);
+    GFL_BGSystemFreeCharMemory(5, (u16)bg->frameChars, (u16)(bg->frameChars >> 16));
+    GFL_BGSystemFreeFilledChar(5, 1, 0);
     for (i = 0; i < BG_COUNT; i++) {
-        GFL_BGSysReleaseBG(sIrcSyncCheckBGs[i]);
+        GFL_BGSystemReleaseBG(sIrcSyncCheckBGs[i]);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
 }
 
 static void IrcSyncCheckBG_VBlank(IrcSyncCheckBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
-static void IrcSyncCheckCellActor_Init(IrcSyncCheckCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+static void IrcSyncCheckCellActor_Init(IrcSyncCheckCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
                                        HeapID heapId) {
     ArcTool *arc;
-    ClActorSetup setup;
+    CellActorSetup setup;
     int i;
 
     MI_CpuFill8(cellActor, 0, sizeof(IrcSyncCheckCellActor));
-    ClActSys_Create(&gClActSysSetupSplitScreens, vramConfig, heapId);
-    cellActor->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(cellActor->unit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_IRC_COMPAT, heapId);
-    cellActor->palette = ClActSys_LoadPltt(arc, 12, CLACT_VRAM_SUB, 0, heapId);
-    cellActor->chars = ClActSys_LoadChars(arc, 11, FALSE, CLACT_VRAM_SUB, heapId);
-    cellActor->cellAnims = ClActSys_LoadCellAnims(arc, 10, 9, heapId);
+    CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, vramConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(128, 0, heapId);
+    CellActorUnit_UseSystemRenderer(cellActor->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_IRC_COMPAT, heapId);
+    cellActor->palette = CellActorSystem_LoadPltt(arc, 12, CELL_ACTOR_VRAM_SUB, 0, heapId);
+    cellActor->chars = CellActorSystem_LoadChars(arc, 11, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
+    cellActor->cellAnims = CellActorSystem_LoadCellAnims(arc, 10, 9, heapId);
     GFL_ArcToolFree(arc);
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     for (i = 0; i < CELL_ACTOR_COUNT; i++) {
-        cellActor->actors[i] = ClActor_Create(cellActor->unit, cellActor->chars, cellActor->palette,
-                                              cellActor->cellAnims, &setup, CLACT_SURFACE_SUB, heapId);
-        ClActor_SetVisible(cellActor->actors[i], FALSE);
-        ClActor_SetBgPriority(cellActor->actors[i], 3);
-        ClActor_SetAutoAnim(cellActor->actors[i], TRUE);
-        ClActor_SetSequence(cellActor->actors[i], 0);
+        cellActor->actors[i] = CellActor_Create(cellActor->unit, cellActor->chars, cellActor->palette,
+                                                cellActor->cellAnims, &setup, CELL_ACTOR_SURFACE_SUB, heapId);
+        CellActor_SetVisible(cellActor->actors[i], FALSE);
+        CellActor_SetBgPriority(cellActor->actors[i], 3);
+        CellActor_SetAutoAnim(cellActor->actors[i], TRUE);
+        CellActor_SetSequence(cellActor->actors[i], 0);
     }
 }
 
@@ -665,23 +666,23 @@ static void IrcSyncCheckCellActor_Free(IrcSyncCheckCellActor *cellActor) {
 
     for (i = 0; i < CELL_ACTOR_COUNT + 1; i++) {
         if (cellActor->actors[i] != NULL) {
-            ClActor_Delete(cellActor->actors[i]);
+            CellActor_Delete(cellActor->actors[i]);
         }
     }
-    ClActSys_FreePltt(cellActor->palette);
-    ClActSys_FreeChars(cellActor->chars);
-    ClActSys_FreeCellAnims(cellActor->cellAnims);
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorSystem_FreePltt(cellActor->palette);
+    CellActorSystem_FreeChars(cellActor->chars);
+    CellActorSystem_FreeCellAnims(cellActor->cellAnims);
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(IrcSyncCheckCellActor));
 }
 
 static void IrcSyncCheckCellActor_Update(IrcSyncCheckCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void IrcSyncCheckCellActor_VBlank(IrcSyncCheckCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static CellActor *IrcSyncCheckCellActor_GetActor(IrcSyncCheckCellActor *cellActor, int index) {
@@ -695,11 +696,11 @@ static CellActorUnit *IrcSyncCheckCellActor_GetUnit(IrcSyncCheckCellActor *cellA
 static void IrcSyncCheckG3d_Init(IrcSyncCheckG3d *g3d, HeapID heapId) {
     ArcTool *arc;
 
-    GFL_G3DSysCreate(FALSE, 1, FALSE, 1, 0, heapId, IrcSyncCheck_G3DInit);
+    GFL_G3DSystemCreate(FALSE, 1, FALSE, 1, 0, heapId, IrcSyncCheck_G3DInit);
     g3d->camera = GFL_G3DCameraCreate(G3DCAM_PROJECTION_ORTHO, FX32_CONST(24), FX32_CONST(-24), FX32_CONST(-32),
                                       FX32_CONST(32), FX32_ONE, FX32_CONST(1000), 0, &sIrcSyncCheckCameraPosition,
                                       &sIrcSyncCheckCameraUpVector, &sIrcSyncCheckCameraTarget, heapId);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_IRC_COMPAT, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_IRC_COMPAT, heapId);
     IrcSyncCheckModel_Init(&g3d->models[0], arc, sIrcSyncCheckModelFileIds, 1, heapId);
     IrcSyncCheckModel_Init(&g3d->models[1], arc, sIrcSyncCheckModelFileIds, 2, heapId);
     GFL_ArcToolFree(arc);
@@ -712,17 +713,17 @@ static void IrcSyncCheckG3d_Free(IrcSyncCheckG3d *g3d) {
         IrcSyncCheckModel_Free(&g3d->models[i]);
     }
     GFL_G3DCameraFree(g3d->camera);
-    GFL_G3DSysFree();
+    GFL_G3DSystemFree();
 }
 
 static void IrcSyncCheckG3d_Begin(IrcSyncCheckG3d *g3d) {
-    GFL_G3DSysReset();
+    GFL_G3DSystemReset();
     GFL_G3DCameraFlush(g3d->camera);
-    GFL_G3DSysMtxViewFlush();
+    GFL_G3DSystemMtxViewFlush();
 }
 
 static void IrcSyncCheckG3d_End(IrcSyncCheckG3d *g3d) {
-    GFL_G3DSysReqSwapBuffers();
+    GFL_G3DSystemRequestSwapBuffers();
 }
 
 static IrcSyncCheckModel *IrcSyncCheckG3d_GetModel(IrcSyncCheckG3d *g3d, u16 index) {
@@ -733,7 +734,7 @@ static IrcSyncCheckModel *IrcSyncCheckG3d_GetModel(IrcSyncCheckG3d *g3d, u16 ind
 static void IrcSyncCheck_G3DInit(void) {
     u32 i;
 
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
     G2_SetBG0Priority(0);
     G3X_SetShading(GX_SHADING_HIGHLIGHT);
     G3X_AntiAlias(FALSE);
@@ -744,9 +745,9 @@ static void IrcSyncCheck_G3DInit(void) {
     G3X_SetClearColor(GX_RGB(0, 0, 0), 0, 0x7fff, 63, FALSE);
     G3_ViewPort(0, 0, 255, 191);
     for (i = 0; i < NELEMS(sIrcSyncCheckLights); i++) {
-        GFL_G3DSysLightSet(i, &sIrcSyncCheckLights[i]);
+        GFL_G3DSystemLightSet(i, &sIrcSyncCheckLights[i]);
     }
-    GFL_G3DSysSetSwapBufferParams(GX_SORTMODE_MANUAL, GX_BUFFERMODE_Z);
+    GFL_G3DSystemSetSwapBufferParams(GX_SORTMODE_MANUAL, GX_BUFFERMODE_Z);
 }
 
 static void IrcSyncCheckModel_Init(IrcSyncCheckModel *model, ArcTool *arc, const u16 *fileIds, u32 polygonId,
@@ -757,21 +758,21 @@ static void IrcSyncCheckModel_Init(IrcSyncCheckModel *model, ArcTool *arc, const
 
     MI_CpuFill8(model, 0, sizeof(IrcSyncCheckModel));
     texture = NULL;
-    model->resource = GFL_G3DSysReadArcToolResource(arc, fileIds[0]);
-    if (GFL_G3DResCheckType(model->resource, G3D_RES_CHECK_TEX)) {
+    model->resource = GFL_G3DSystemReadArcToolResource(arc, fileIds[0]);
+    if (GFL_G3DResourceCheckType(model->resource, G3D_RESOURCE_CHECK_TEX)) {
         texture = model->resource;
-        GFL_G3DResUploadTexData(model->resource);
+        GFL_G3DResourceUploadTexData(model->resource);
     }
-    if (GFL_G3DResCheckType(model->resource, G3D_RES_CHECK_MDL)) {
+    if (GFL_G3DResourceCheckType(model->resource, G3D_RESOURCE_CHECK_MDL)) {
         model->model = GFL_G3DMdlCreate(model->resource, 0, texture);
         renderObj = GFL_G3DMdlGetEngineModel(model->model);
         for (i = 0; i < 2; i++) {
-            model->animationResources[i] = GFL_G3DSysReadArcToolResource(arc, fileIds[1 + i]);
-            model->animations[i] = GFL_G3DAnmCreate(model->model, model->animationResources[i], 0);
+            model->animationResources[i] = GFL_G3DSystemReadArcToolResource(arc, fileIds[1 + i]);
+            model->animations[i] = GFL_G3DAnimCreate(model->model, model->animationResources[i], 0);
         }
         model->actor = GFL_G3DActorCreate(model->model, model->animations, 2);
         for (i = 0; i < 2; i++) {
-            GFL_G3DActorBindAnm(model->actor, i);
+            GFL_G3DActorBindAnim(model->actor, i);
         }
         NNS_G3dMdlSetMdlPolygonIDAll(renderObj->resMdl, polygonId);
     }
@@ -787,14 +788,14 @@ static void IrcSyncCheckModel_Free(IrcSyncCheckModel *model) {
     GFL_G3DActorFree(model->actor);
     for (i = 0; i < 2; i++) {
         if (model->animations[i] != NULL) {
-            GFL_G3DAnmFree(model->animations[i]);
+            GFL_G3DAnimFree(model->animations[i]);
         }
     }
     GFL_G3DMdlFree(model->model);
     for (i = 0; i < 2; i++) {
-        GFL_G3DResFree(model->animationResources[i]);
+        GFL_G3DResourceFree(model->animationResources[i]);
     }
-    GFL_G3DResFree(model->resource);
+    GFL_G3DResourceFree(model->resource);
     MI_CpuFill8(model, 0, sizeof(IrcSyncCheckModel));
 }
 
@@ -805,15 +806,15 @@ static void IrcSyncCheckModel_Update(IrcSyncCheckModel *model) {
 
     if (model->animation != 0) {
         for (i = 0; i < 2; i++) {
-            GFL_G3DActorStepAnmFrameLoop(model->actor, i, FX32_ONE);
+            GFL_G3DActorStepAnimFrameLoop(model->actor, i, FX32_ONE);
         }
-        GFL_G3DActorGetAnmFrame(model->actor, 0, &frame);
+        GFL_G3DActorGetAnimFrame(model->actor, 0, &frame);
         done = FALSE;
         if (frame == 0) {
             done = TRUE;
         }
         model->animationDone = done;
-        GFL_G3DSysDrawObj(model->actor, &model->transform);
+        GFL_G3DSystemDrawObj(model->actor, &model->transform);
     }
 }
 
@@ -827,7 +828,7 @@ static void IrcSyncCheckModel_SetPosition(IrcSyncCheckModel *model, const VecFx3
 
 static void IrcSyncCheckModel_SetAnimation(IrcSyncCheckModel *model, int animation) {
     if (model->animation != animation) {
-        GFL_G3DActorResetAnmFrame(model->actor, 0);
+        GFL_G3DActorResetAnimFrame(model->actor, 0);
         model->animation = animation;
     }
 }
@@ -843,13 +844,13 @@ static void IrcSyncCheckText_Init(IrcSyncCheckText *text, BOOL keepFont, HeapID 
         text->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
     }
     text->queue = PrintQueue_CreateDefault(heapId);
-    text->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_SYNC_CHECK, heapId);
+    text->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_SYNC_CHECK, heapId);
     text->wordSet = GFL_WordSetSystemCreateDefault(heapId);
 }
 
 static void IrcSyncCheckText_Free(IrcSyncCheckText *text) {
     GFL_WordSetSystemFree(text->wordSet);
-    GFL_MsgDataFree(text->msgData);
+    GFL_MessageDataFree(text->msgData);
     PrintQueue_Free(text->queue);
     GFL_FontFree(text->font);
     MI_CpuFill8(text, 0, sizeof(IrcSyncCheckText));
@@ -879,27 +880,27 @@ static void IrcSyncCheckWindow_Init(IrcSyncCheckWindow *win, u8 bg, u8 x, u8 y, 
                                     HeapID heapId) {
     MI_CpuFill8(win, 0, sizeof(IrcSyncCheckWindow));
     win->color = 15;
-    win->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, TRUE);
-    win->stringBuffer = GFL_StrBufCreate(255, heapId);
+    win->window = BmpWindow_CreateDynamic(bg, x, y, width, height, palette, TRUE);
+    win->stringBuffer = GFL_StringBufCreate(255, heapId);
     PrintWindow_Init(&win->printWindow, win->window);
     IrcSyncCheckWindow_Clear(win);
-    BmpWin_TransferNow(win->window);
+    BmpWindow_TransferNow(win->window);
 }
 
 static void IrcSyncCheckWindow_InitWithColor(IrcSyncCheckWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height,
                                              u8 palette, u16 color, u8 fromEnd, HeapID heapId) {
     MI_CpuFill8(win, 0, sizeof(IrcSyncCheckWindow));
     win->color = color;
-    win->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, fromEnd);
-    win->stringBuffer = GFL_StrBufCreate(255, heapId);
+    win->window = BmpWindow_CreateDynamic(bg, x, y, width, height, palette, fromEnd);
+    win->stringBuffer = GFL_StringBufCreate(255, heapId);
     PrintWindow_Init(&win->printWindow, win->window);
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    BmpWin_TransferNow(win->window);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
+    BmpWindow_TransferNow(win->window);
 }
 
 static void IrcSyncCheckWindow_Free(IrcSyncCheckWindow *win) {
-    GFL_StrBufFree(win->stringBuffer);
-    BmpWin_Free(win->window);
+    GFL_StringBufFree(win->stringBuffer);
+    BmpWindow_Free(win->window);
     MI_CpuFill8(win, 0, sizeof(IrcSyncCheckWindow));
 }
 
@@ -913,8 +914,8 @@ static void IrcSyncCheckWindow_PrintMessage(IrcSyncCheckWindow *win, IrcSyncChec
     PrintQueue *queue = IrcSyncCheckText_GetQueue(text);
     Font *font = IrcSyncCheckText_GetFont(text);
 
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, win->stringBuffer);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
+    GFL_MessageDataLoadStringBuffer(msgData, msgId, win->stringBuffer);
     PrintQueue_Clear(queue);
     PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->stringBuffer, font);
 }
@@ -926,10 +927,10 @@ static void IrcSyncCheckWindow_PrintMessageCentered(IrcSyncCheckWindow *win, Irc
     u16 x;
     u16 y;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, win->stringBuffer);
-    x = BmpWin_GetSizeX(win->window) * 4;
-    y = BmpWin_GetSizeY(win->window) * 4;
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
+    GFL_MessageDataLoadStringBuffer(msgData, msgId, win->stringBuffer);
+    x = BmpWindow_GetSizeX(win->window) * 4;
+    y = BmpWindow_GetSizeY(win->window) * 4;
     x -= (u16)(GFL_FontGetBlockWidth(win->stringBuffer, font, 0) / 2);
     y -= (u16)(GFL_FontGetBlockHeight(win->stringBuffer, font) / 2);
     PrintQueue_Clear(queue);
@@ -944,13 +945,13 @@ static void IrcSyncCheckWindow_PrintMessagePlayer(IrcSyncCheckWindow *win, IrcSy
     MsgData *msgData;
     StrBuf *format;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
     wordSet = IrcSyncCheckText_GetWordSet(text);
     msgData = IrcSyncCheckText_GetMessageData(text);
     copyVarForText(wordSet, 0, &other->trainer);
-    format = GFL_MsgDataLoadStrbufNew(msgData, msgId);
-    GFL_WordSetFormatStrbuf(wordSet, win->stringBuffer, format);
-    GFL_StrBufFree(format);
+    format = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+    GFL_WordSetFormatStringBuffer(wordSet, win->stringBuffer, format);
+    GFL_StringBufFree(format);
     queue = IrcSyncCheckText_GetQueue(text);
     font = IrcSyncCheckText_GetFont(text);
     PrintQueue_Clear(queue);
@@ -967,8 +968,8 @@ static void IrcSyncCheck_PrintMessageNamed(IrcSyncCheckWindow *win, IrcSyncCheck
 }
 
 static void IrcSyncCheckWindow_Clear(IrcSyncCheckWindow *win) {
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    BmpWin_FlushChar(win->window);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
+    BmpWindow_FlushChar(win->window);
 }
 
 static void IrcSyncCheck_SetStep(IrcSyncCheckWork *wk, IrcSyncCheckStepFunction step) {
@@ -1014,7 +1015,7 @@ static void IrcSyncCheck_StepWaitFirst(IrcSyncCheckWork *wk, u16 *state) {
             for (i = 0; i < THUMB_COUNT; i++) {
                 IrcSyncCheckThumbs_SetAnimation(thumbs, i, 0);
             }
-            GFL_SndStop();
+            GFL_SoundStop();
             IrcSyncCheck_ShowOutlines(OUTLINE_FIRST, HEAP_ID);
             wk->hintTimer = 0;
             *state = WAIT_FIRST_STEP_WAIT_PRESS;
@@ -1027,7 +1028,7 @@ static void IrcSyncCheck_StepWaitFirst(IrcSyncCheckWork *wk, u16 *state) {
                 thumbs = IrcSyncCheckGraphic_GetThumbs(&wk->graphic);
                 IrcSyncCheckThumbs_SetAnimation(thumbs, 0, 1);
                 IrcSyncCheckThumbs_Place(thumbs, 0, first->x, first->y);
-                GFL_SndSEPlay(SEQ_SE_SYS_18);
+                GFL_SoundSEPlay(SEQ_SE_SYS_18);
                 if (IrcSyncTrace_IsDone(&wk->traceA)) {
                     IrcSyncCheckWindow_PrintMessage(&wk->messageWindow, &wk->text, IrSyncCheck_Text_KeepLeftThumbSteady,
                                                     0, 0);
@@ -1113,7 +1114,7 @@ static void IrcSyncCheck_StepTraceA(IrcSyncCheckWork *wk, u16 *state) {
                 thumbs = IrcSyncCheckGraphic_GetThumbs(&wk->graphic);
                 IrcSyncCheckThumbs_SetAnimation(thumbs, 1, 1);
                 IrcSyncCheckThumbs_Place(thumbs, 1, second->x, second->y);
-                GFL_SndSEPlay(SEQ_SE_SYS_23);
+                GFL_SoundSEPlay(SEQ_SE_SYS_23);
             } else if (!IrcSyncRect_IsHeld(&sIrcSyncCheckRectFirst, &point)) {
                 *state = TRACE_A_STEP_RETRY;
             }
@@ -1145,7 +1146,7 @@ static void IrcSyncCheck_StepTraceB(IrcSyncCheckWork *wk, u16 *state) {
                 if (IrcSyncTrace_Update(trace, &sIrcSyncCheckRectSecond)) {
                     IrcSyncCheckWindow_PrintMessage(&wk->messageWindow, &wk->text,
                                                     IrSyncCheck_Text_CheckCompleteCreateInfrared, 0, 0);
-                    GFL_SndSEPlay(SEQ_SE_SYS_21);
+                    GFL_SoundSEPlay(SEQ_SE_SYS_21);
                     IrcSyncCheck_SetStep(wk, IrcSyncCheck_StepResult);
                 }
                 thumbs = IrcSyncCheckGraphic_GetThumbs(&wk->graphic);
@@ -1227,7 +1228,7 @@ static void IrcSyncCheck_StepResult(IrcSyncCheckWork *wk, u16 *state) {
         if (wk->timer < CONNECTED_FRAMES) {
             break;
         }
-        GFL_SndSEPlay(SEQ_SE_SYS_12);
+        GFL_SoundSEPlay(SEQ_SE_SYS_12);
         IrcSyncCheckWindow_PrintMessage(&wk->messageWindow, &wk->text, IrSyncCheck_Text_YouveCreatedInfraredConnection,
                                         0, 0);
         wk->counter = 0;
@@ -1375,12 +1376,12 @@ static void IrcSyncCheckThumbs_Update(IrcSyncCheckThumbs *thumbs) {
     }
     if (IrcSyncCheckModel_GetAnimation(thumbs->models[0]) != 0) {
         if (IrcSyncCheckModel_IsAnimationDone(thumbs->models[0])) {
-            GFL_SndSEPlay(SEQ_SE_SYS_18);
+            GFL_SoundSEPlay(SEQ_SE_SYS_18);
         }
     }
     if (IrcSyncCheckModel_GetAnimation(thumbs->models[1]) != 0) {
         if (IrcSyncCheckModel_IsAnimationDone(thumbs->models[1])) {
-            GFL_SndSEPlay(SEQ_SE_SYS_23);
+            GFL_SoundSEPlay(SEQ_SE_SYS_23);
         }
     }
 }
@@ -1535,36 +1536,36 @@ static void IrcSyncCheck_LoadScreenArea(ArcTool *arc, u32 fileId, u32 bg, u32 ti
 
     data = GFL_ArcToolReadHeapNewLZ(arc, fileId, compressed, HEAPID_TAIL(heapId));
     NNS_G2dGetUnpackedScreenData(data, &screen);
-    if (tileOffset != 0 && GFL_BGSysGetBGColorPaletteMode(bg) == 0) {
+    if (tileOffset != 0 && GFL_BGSystemGetBGColorPaletteMode(bg) == 0) {
         u16 *tiles = (u16 *)screen->rawData;
 
         for (i = 0; i < srcWidth * srcHeight; i++) {
             tiles[i] += tileOffset;
         }
     }
-    if (GFL_BGSysIsScrHeapExists(bg)) {
-        GFL_BGSysLoadScrArea(bg, x, y, width, height, screen->rawData, srcX, srcY, srcWidth, srcHeight);
-        GFL_BGSysSetScrPaletteNo(bg, x, y, width, height, palette);
-        GFL_BGSysLoadScr(bg);
+    if (GFL_BGSystemIsScriptHeapExists(bg)) {
+        GFL_BGSystemLoadScriptArea(bg, x, y, width, height, screen->rawData, srcX, srcY, srcWidth, srcHeight);
+        GFL_BGSystemSetScriptPaletteNumber(bg, x, y, width, height, palette);
+        GFL_BGSystemLoadScript(bg);
     }
     GFL_HeapFree(data);
 }
 
 // Shows the outlines that a mask has: the first and the second
 static void IrcSyncCheck_ShowOutlines(u32 outlines, HeapID heapId) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_IRC_COMPAT, heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_IRC_COMPAT, heapId);
 
     if (outlines & OUTLINE_FIRST) {
         IrcSyncCheck_LoadScreenArea(arc, 7, 2, 0, 0, 0, 16, 24, 0, 0, 16, 24, 9, FALSE, heapId);
     } else {
-        GFL_BGSysFillScrArea(2, 0, 0, 0, 16, 24, 9);
+        GFL_BGSystemFillScriptArea(2, 0, 0, 0, 16, 24, 9);
     }
     if (outlines & OUTLINE_SECOND) {
         IrcSyncCheck_LoadScreenArea(arc, 8, 2, 0, 0, 0, 16, 24, 16, 0, 16, 24, 9, FALSE, heapId);
     } else {
-        GFL_BGSysFillScrArea(2, 0, 16, 0, 16, 24, 9);
+        GFL_BGSystemFillScriptArea(2, 0, 16, 0, 16, 24, 9);
     }
-    GFL_BGSysQueueScrLoad(2);
+    GFL_BGSystemQueueScriptLoad(2);
     GFL_ArcToolFree(arc);
 }
 
@@ -1591,7 +1592,7 @@ static void IrcSyncCheckSparkle_Init(IrcSyncCheckSparkle *sparkle, CellActor *ac
     MI_CpuFill8(sparkle, 0, sizeof(IrcSyncCheckSparkle));
     sparkle->actor = actor;
     sparkle->value = value;
-    ClActor_SetPalette(actor, (u8)palette, TRUE);
+    CellActor_SetPalette(actor, (u8)palette, TRUE);
 }
 
 static void IrcSyncTrace_Clear(IrcSyncTrace *trace) {

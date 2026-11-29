@@ -317,7 +317,7 @@ void Wifi2DMap_OBJWorkLastMatrixSet(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION 
 const WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJSystemHitCheck(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_OBJSYS *sys,
                                                      u32 way) {
     WIFI_2D_MAP_POSITION pos;
-    WIFI_2D_MAP_POSITION objPos;
+    WIFI_2D_MAP_POSITION objPosition;
     const WIFI_2D_MAP_OBJWK *obj;
     u32 num;
     s32 playId;
@@ -334,12 +334,12 @@ const WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJSystemHitCheck(const WIFI_2D_MAP_OBJWK *wk
         if (obj != NULL) {
             objPlayId = Wifi2DMap_OBJWorkDataGet(obj, WIFI_2D_MAP_OBJPM_PLID);
             if (objPlayId != playId) {
-                objPos = Wifi2DMap_OBJWorkMatrixGet(obj);
-                if (objPos.x == pos.x && objPos.y == pos.y) {
+                objPosition = Wifi2DMap_OBJWorkMatrixGet(obj);
+                if (objPosition.x == pos.x && objPosition.y == pos.y) {
                     return obj;
                 }
-                objPos = Wifi2DMap_OBJWorkLastMatrixGet(obj);
-                if (objPos.x == pos.x && objPos.y == pos.y) {
+                objPosition = Wifi2DMap_OBJWorkLastMatrixGet(obj);
+                if (objPosition.x == pos.x && objPosition.y == pos.y) {
                     return obj;
                 }
             }

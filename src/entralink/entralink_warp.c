@@ -41,11 +41,11 @@ GameEventReturnCode EventEntralinkWarpReturn_Callback(GameEvent *event, u32 *sta
     field = GSYS_GetField(gsys);
     switch (*state) {
     case ENTRALINK_WARP_RETURN_STEP_WARP:
-        if (GameCommSys_IsTransitioning(comm)) {
+        if (GameCommSystem_IsTransitioning(comm)) {
             break;
         }
-        if (GameCommSys_BootCheck(comm)) {
-            GameCommSys_ExitReq(comm);
+        if (GameCommSystem_BootCheck(comm)) {
+            GameCommSystem_ExitRequest(comm);
             break;
         }
         next = EventEntralinkWarpIn_Create(gsys, ZONE_ENTRALINK, &sWarpInPosition, 0);
@@ -110,7 +110,7 @@ BOOL EventEntralinkWarpIn_CheckAllowed(GameSystem *gsys) {
     if (Field_GetResolvedControllerTypeID(field) == 0) {
         playerActor = FieldPlayer_GetActor(player);
         eventWork = GameData_GetEventWork(gameData);
-        CopyActorWPos(playerActor, &worldPosition);
+        CopyActorWPosition(playerActor, &worldPosition);
         if (FindCollidingZoneTriggerAtLocation(eventData, eventWork, &worldPosition)) {
             return FALSE;
         }
@@ -123,7 +123,7 @@ BOOL EventEntralinkWarpIn_CheckAllowed(GameSystem *gsys) {
         if (npc->isRail == FALSE) {
             npcPosition = &npc->pos.grid;
             GetNPCMdlInfoForOBJCODE(actorSystem, npc->modelId, &modelInfo);
-            FieldPlayer_GetGPos(player, &playerX, &playerY, &playerZ);
+            FieldPlayer_GetGPosition(player, &playerX, &playerY, &playerZ);
             if (npcPosition->x <= playerX && playerX < npcPosition->x + modelInfo.collWidth &&
                 npcPosition->z - modelInfo.collHeight < playerZ && playerZ <= npcPosition->z) {
                 return FALSE;
@@ -131,9 +131,10 @@ BOOL EventEntralinkWarpIn_CheckAllowed(GameSystem *gsys) {
         } else if (npc->isRail == TRUE) {
             npcRail = &npc->pos.rail;
             if (Field_GetResolvedControllerTypeID(field) == 1) {
-                FieldPlayer_GetNogridNextRailLocation(player, &railPosition);
-                if (npcRail->railIndex == railPosition.componentId && npcRail->frontPos == railPosition.posFront &&
-                    npcRail->sidePos == railPosition.posSide) {
+                FieldPlayer_GetNoGridNextRailLocation(player, &railPosition);
+                if (npcRail->railIndex == railPosition.componentId &&
+                    npcRail->frontPosition == railPosition.positionFront &&
+                    npcRail->sidePosition == railPosition.positionSide) {
                     return FALSE;
                 }
             }

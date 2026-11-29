@@ -57,7 +57,7 @@ static BOOL PokedexDetail_Init(GameProc *proc, u32 *state, void *param_, void *w
     wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
     wk->vblankTcb = GFL_VBlankTCBAdd(PokedexDetail_VBlank, wk, 1);
     wk->touchbar =
-        PokedexDetailTouchbar_Create(wk->heapId, PokeDex_IsGiven(GameData_GetPokedex(param->gameData)), param->mode);
+        PokedexDetailTouchbar_Create(wk->heapId, PokemonDex_IsGiven(GameData_GetPokedex(param->gameData)), param->mode);
     wk->headbar = PokedexDetailHeadbar_Create(wk->heapId, wk->font);
     wk->common = PokedexDetailCommon_Create(wk->heapId, param->gameData, wk->graphic, wk->font, wk->printQueue,
                                             wk->touchbar, wk->headbar, param->list, param->count, &param->index);

@@ -15,8 +15,8 @@
                 "required": [ "zone", "allow", "active" ],
                 "properties": {
                     "zone": { "type": [ "string", "integer" ], "x-constant": "ZONE_", "minimum": 0, "maximum": 65535, "description": "The zone, by its ZONE_* constant" },
-                    "allow": { "type": "boolean", "description": "Whether Flash can be used in the zone (FLD_FLASH_ALLOW in include/system/system_field_status.h), which becomes active once it has been" },
-                    "active": { "type": "boolean", "description": "Whether the zone is lit as if Flash had been used (FLD_FLASH_ACTIVE)" }
+                    "allow": { "type": "boolean", "description": "Whether Flash can be used in the zone (FIELD_FLASH_ALLOW in include/system/system_field_status.h), which becomes active once it has been" },
+                    "active": { "type": "boolean", "description": "Whether the zone is lit as if Flash had been used (FIELD_FLASH_ACTIVE)" }
                 }
             }
         }

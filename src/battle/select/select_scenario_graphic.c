@@ -289,30 +289,30 @@ void BattleScenarioGraphic_LoadBG(BattleScenarioWork *work) {
     ArcTool *arc;
     const BattleScenarioPaletteLoad *paletteLoad;
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_PKWD, HEAPID_TAIL(heapId));
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_PKWD, HEAPID_TAIL(heapId));
     paletteLoad = &sBattleScenarioPaletteLoads[(u32)sBattleScenarioGraphicSeries[work->param->scenario] % 4];
     GFL_G2DIOLoadArcNCLRDefault(arc, paletteLoad->fileId, paletteLoad->type, paletteLoad->offset, 0, heapId);
     for (i = 0; i < 8; i++) {
         if (charLoad->bg == BATTLE_SCENARIO_SETUP_END) {
             break;
         }
-        GFL_BGSysLoadArcNCGRStatic(arc, charLoad->fileId, charLoad->bg, charLoad->offset, 0, FALSE, heapId);
+        GFL_BGSystemLoadArcNCGRStatic(arc, charLoad->fileId, charLoad->bg, charLoad->offset, 0, FALSE, heapId);
         charLoad++;
     }
     for (i = 0; i < 8; i++) {
         if (screenLoad->bg == BATTLE_SCENARIO_SETUP_END) {
             break;
         }
-        loadBGScrToVramByFileNoReserveNegAlign(arc, screenLoad->fileId, screenLoad->bg, screenLoad->offset, 0, FALSE,
-                                               heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, screenLoad->fileId, screenLoad->bg, screenLoad->offset, 0, FALSE,
+                                                  heapId);
         screenLoad++;
     }
     GFL_ArcToolFree(arc);
 }
 
 void BattleScenarioGraphic_ScrollBG(BattleScenarioWork *work, int page) {
-    GFL_BGSysMoveBG(BG_PAGES, BG_MOVE_SET_X, sBattleScenarioScrolls[page].x);
-    GFL_BGSysMoveBG(BG_PAGES, BG_MOVE_SET_Y, sBattleScenarioScrolls[page].y);
+    GFL_BGSystemMoveBG(BG_PAGES, BG_MOVE_SET_X, sBattleScenarioScrolls[page].x);
+    GFL_BGSystemMoveBG(BG_PAGES, BG_MOVE_SET_Y, sBattleScenarioScrolls[page].y);
 }
 
 void BattleScenarioGraphic_CreateWindows(BattleScenarioWork *work, int page) {
@@ -326,7 +326,7 @@ void BattleScenarioGraphic_CreateWindows(BattleScenarioWork *work, int page) {
             break;
         }
         work->windows[i].window =
-            BmpWin_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, TRUE);
+            BmpWindow_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, TRUE);
         setup++;
     }
 }
@@ -340,14 +340,14 @@ void BattleScenarioGraphic_Print(BattleScenarioWork *work, u32 window, int x, in
         u16 offset = BattleScenarioGraphic_GetAlignOffset(str, work->param->font, align);
         PrintQueue *printQueue = work->printQueue;
 
-        PrintQueue_PrintColor(printQueue, BmpWin_GetBitmap(work->windows[window].window), x - offset, y, str,
+        PrintQueue_PrintColor(printQueue, BmpWindow_GetBitmap(work->windows[window].window), x - offset, y, str,
                               work->param->font, color);
         work->windows[window].dirty = TRUE;
     } else {
         u16 offset = BattleScenarioGraphic_GetAlignOffset(str, work->smallFont, align);
         PrintQueue *printQueue = work->printQueue;
 
-        PrintQueue_PrintColor(printQueue, BmpWin_GetBitmap(work->windows[window].window), x - offset, y, str,
+        PrintQueue_PrintColor(printQueue, BmpWindow_GetBitmap(work->windows[window].window), x - offset, y, str,
                               work->smallFont, color);
         work->windows[window].dirty = TRUE;
     }
@@ -355,11 +355,11 @@ void BattleScenarioGraphic_Print(BattleScenarioWork *work, u32 window, int x, in
 
 void BattleScenarioGraphic_PrintNumber(BattleScenarioWork *work, u32 window, int x, int y, int number, u32 digits,
                                        u32 align, BOOL smallFont) {
-    StrBuf *str = GFL_StrBufCreate(0x80, work->param->heapId);
+    StrBuf *str = GFL_StringBufCreate(0x80, work->param->heapId);
 
     GFL_WordSetFormatNumber(str, number, digits, 2, TRUE);
     BattleScenarioGraphic_Print(work, window, x, y, str, align, TEXT_COLOR, smallFont, FALSE);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
 }
 
 void BattleScenarioGraphic_FreeWindows(BattleScenarioWork *work) {
@@ -367,9 +367,9 @@ void BattleScenarioGraphic_FreeWindows(BattleScenarioWork *work) {
 
     for (i = 0; i < BATTLE_SCENARIO_WINDOW_MAX; i++) {
         if (work->windows[i].window != NULL) {
-            GFL_BitmapFill(BmpWin_GetBitmap(work->windows[i].window), 0);
-            BmpWin_ClearScreen(work->windows[i].window);
-            BmpWin_Free(work->windows[i].window);
+            GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[i].window), 0);
+            BmpWindow_ClearScreen(work->windows[i].window);
+            BmpWindow_Free(work->windows[i].window);
             work->windows[i].window = NULL;
         }
     }
@@ -377,7 +377,7 @@ void BattleScenarioGraphic_FreeWindows(BattleScenarioWork *work) {
 
 void BattleScenarioGraphic_ClearWindow(BattleScenarioWork *work, u32 window) {
     if (work->windows[window].window != NULL) {
-        GFL_BitmapFill(BmpWin_GetBitmap(work->windows[window].window), 0);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[window].window), 0);
         work->windows[window].dirty = TRUE;
     }
 }
@@ -399,15 +399,15 @@ void BattleScenarioGraphic_UpdatePrint(BattleScenarioWork *work) {
             PrintQueue *printQueue = work->printQueue;
 
             if (work->windows[i].dirty) {
-                if (!PrintQueue_IsBitmapPending(printQueue, BmpWin_GetBitmap(work->windows[i].window))) {
-                    BmpWin_FlushChar(work->windows[i].window);
+                if (!PrintQueue_IsBitmapPending(printQueue, BmpWindow_GetBitmap(work->windows[i].window))) {
+                    BmpWindow_FlushChar(work->windows[i].window);
                     work->windows[i].dirty = FALSE;
                 }
             }
             if (BattleScenarioGraphic_IsWindowPrinted(&work->windows[i]) == TRUE) {
                 if (!(work->shownWindows & (1 << i))) {
-                    BmpWin_FlushMap(work->windows[i].window);
-                    GFL_BGSysLoadScr(BmpWin_GetBGIndex(work->windows[i].window));
+                    BmpWindow_FlushMap(work->windows[i].window);
+                    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(work->windows[i].window));
                     work->shownWindows |= 1 << i;
                 }
             }
@@ -430,91 +430,91 @@ s32 BattleScenarioGraphic_GetTouched(BattleScenarioWork *work, int page) {
 }
 
 static void BattleScenarioGraphic_LoadTypeResources(BattleScenarioWork *work) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_APP_MENU_COMMON, HEAPID_TAIL(work->param->heapId));
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_APP_MENU_COMMON, HEAPID_TAIL(work->param->heapId));
     u32 i;
 
     work->palettes[BATTLE_SCENARIO_RESOURCE_TYPE] =
-        ClActSys_LoadPlttRange(arc, FILE_TYPE_PALETTE, 1, 0x80, 0, 3, work->param->heapId);
+        CellActorSystem_LoadPlttRange(arc, FILE_TYPE_PALETTE, 1, 0x80, 0, 3, work->param->heapId);
     work->cells[BATTLE_SCENARIO_RESOURCE_TYPE] =
-        ClActSys_LoadCellAnims(arc, FILE_TYPE_CELLS, FILE_TYPE_ANIMS, work->param->heapId);
+        CellActorSystem_LoadCellAnims(arc, FILE_TYPE_CELLS, FILE_TYPE_ANIMS, work->param->heapId);
     for (i = 0; i < 6; i++) {
         work->chars[BATTLE_SCENARIO_CHARS_TYPE + i] =
-            ClActSys_LoadChars(arc, AppMenuCommon_GetTypeIconCharFile(0), FALSE, 1, work->param->heapId);
+            CellActorSystem_LoadChars(arc, AppMenuCommon_GetTypeIconCharFile(0), FALSE, 1, work->param->heapId);
     }
     GFL_ArcToolFree(arc);
 }
 
 static void BattleScenarioGraphic_LoadIconResources(BattleScenarioWork *work) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, HEAPID_TAIL(work->param->heapId));
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, HEAPID_TAIL(work->param->heapId));
     u32 i;
 
     work->palettes[BATTLE_SCENARIO_RESOURCE_ICON] =
-        ClActSys_LoadPlttEx(arc, PokeIcon_GetPaletteFile(), 1, 0, work->param->heapId);
-    work->cells[BATTLE_SCENARIO_RESOURCE_ICON] =
-        ClActSys_LoadCellAnims(arc, PokeIcon_GetCellFile_Sub(), getOBJTileMapping_SubEng(), work->param->heapId);
+        CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetPaletteFile(), 1, 0, work->param->heapId);
+    work->cells[BATTLE_SCENARIO_RESOURCE_ICON] = CellActorSystem_LoadCellAnims(
+        arc, PokemonIcon_GetCellFile_Sub(), getOBJTileMapping_SubEng(), work->param->heapId);
     for (i = 0; i < 6; i++) {
         if (i < work->castCount) {
-            PokeParty_GetPkm(work->param->party, i);
-            work->chars[BATTLE_SCENARIO_CHARS_ICON + i] =
-                ClActSys_LoadChars(arc, PokeParty_GetIconIndex(work->mons[i].species, 1, work->mons[i].sex, FALSE),
-                                   FALSE, 1, work->param->heapId);
+            PokemonParty_GetPkm(work->param->party, i);
+            work->chars[BATTLE_SCENARIO_CHARS_ICON + i] = CellActorSystem_LoadChars(
+                arc, PokemonParty_GetIconIndex(work->mons[i].species, 1, work->mons[i].sex, FALSE), FALSE, 1,
+                work->param->heapId);
         } else {
-            work->chars[BATTLE_SCENARIO_CHARS_ICON + i] =
-                ClActSys_LoadChars(arc, PokeParty_GetIconIndex(0, 0, 0, FALSE), FALSE, 1, work->param->heapId);
+            work->chars[BATTLE_SCENARIO_CHARS_ICON + i] = CellActorSystem_LoadChars(
+                arc, PokemonParty_GetIconIndex(0, 0, 0, FALSE), FALSE, 1, work->param->heapId);
         }
     }
     GFL_ArcToolFree(arc);
 }
 
 static void BattleScenarioGraphic_LoadCursorResources(BattleScenarioWork *work) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_BTLV, HEAPID_TAIL(work->param->heapId));
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_BTLV, HEAPID_TAIL(work->param->heapId));
 
     work->palettes[BATTLE_SCENARIO_RESOURCE_CURSOR] =
-        ClActSys_LoadPlttRange(arc, FILE_CURSOR_PALETTE, 1, 0xe0, 4, 1, work->param->heapId);
+        CellActorSystem_LoadPlttRange(arc, FILE_CURSOR_PALETTE, 1, 0xe0, 4, 1, work->param->heapId);
     work->cells[BATTLE_SCENARIO_RESOURCE_CURSOR] =
-        ClActSys_LoadCellAnims(arc, FILE_CURSOR_CELLS, FILE_CURSOR_ANIMS, work->param->heapId);
+        CellActorSystem_LoadCellAnims(arc, FILE_CURSOR_CELLS, FILE_CURSOR_ANIMS, work->param->heapId);
     work->chars[BATTLE_SCENARIO_CHARS_CURSOR] =
-        ClActSys_LoadChars(arc, FILE_CURSOR_CHARS, FALSE, 1, work->param->heapId);
+        CellActorSystem_LoadChars(arc, FILE_CURSOR_CHARS, FALSE, 1, work->param->heapId);
     GFL_ArcToolFree(arc);
 }
 
 static void BattleScenarioGraphic_LoadButtonResources(BattleScenarioWork *work) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_PKWD, HEAPID_TAIL(work->param->heapId));
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_PKWD, HEAPID_TAIL(work->param->heapId));
 
     work->palettes[BATTLE_SCENARIO_RESOURCE_BUTTON] =
-        ClActSys_LoadPlttRange(arc, FILE_BUTTON_PALETTE, 1, 0x100, 0, 5, work->param->heapId);
+        CellActorSystem_LoadPlttRange(arc, FILE_BUTTON_PALETTE, 1, 0x100, 0, 5, work->param->heapId);
     work->cells[BATTLE_SCENARIO_RESOURCE_BUTTON] =
-        ClActSys_LoadCellAnims(arc, FILE_BUTTON_CELLS, FILE_BUTTON_ANIMS, work->param->heapId);
+        CellActorSystem_LoadCellAnims(arc, FILE_BUTTON_CELLS, FILE_BUTTON_ANIMS, work->param->heapId);
     work->chars[BATTLE_SCENARIO_CHARS_BUTTON] =
-        ClActSys_LoadChars(arc, FILE_BUTTON_CHARS, FALSE, 1, work->param->heapId);
+        CellActorSystem_LoadChars(arc, FILE_BUTTON_CHARS, FALSE, 1, work->param->heapId);
     GFL_ArcToolFree(arc);
 }
 
 // Loads a type's icon into one of the type actors' characters, and gives the actor the icon's palette
 void BattleScenarioGraphic_SetTypeIcon(BattleScenarioWork *work, int index, u32 unused, u32 type) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_APP_MENU_COMMON, HEAPID_TAIL(work->param->heapId));
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_APP_MENU_COMMON, HEAPID_TAIL(work->param->heapId));
     NNSG2dCharacterData *character;
     void *file = GFL_G2DIOReadOBJNCGRArc(arc, AppMenuCommon_GetTypeIconCharFile(type), FALSE, &character,
                                          HEAPID_TAIL(work->param->heapId));
 
-    ClActSys_ReplaceCharData(work->chars[BATTLE_SCENARIO_CHARS_TYPE + index], character);
+    CellActorSystem_ReplaceCharData(work->chars[BATTLE_SCENARIO_CHARS_TYPE + index], character);
     GFL_HeapFree(file);
     GFL_ArcToolFree(arc);
-    ClActor_SetPalette(work->typeActors[index], AppMenuCommon_GetTypeIconPaletteIndex(type), 1);
+    CellActor_SetPalette(work->typeActors[index], AppMenuCommon_GetTypeIconPaletteIndex(type), 1);
 }
 
 void BattleScenarioGraphic_SetIconPalette(BattleScenarioWork *work, int index, u32 species, u32 sex) {
-    ClActor_SetPalette(work->iconActors[index], PokeIcon_GetPalette(species, 0, sex, FALSE), 0);
+    CellActor_SetPalette(work->iconActors[index], PokemonIcon_GetPalette(species, 0, sex, FALSE), 0);
 }
 
 static void BattleScenarioGraphic_CreateActors(BattleScenarioWork *work, u32 surface,
                                                const BattleScenarioActorSetup *setups, const s16 *resources) {
     int i;
     CellActorUnit *unit = work->unit;
-    ClActorSetup setup;
+    CellActorSetup setup;
     CellActor **actors;
 
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     s16 palette = resources[0];
     s16 cells = resources[2];
     s16 count = resources[3];
@@ -541,23 +541,23 @@ static void BattleScenarioGraphic_CreateActors(BattleScenarioWork *work, u32 sur
         setup.sequence = setups->sequence;
         setup.priority = setups->priority;
         setup.bgPriority = setups->bgPriority;
-        actors[i] = ClActor_Create(unit, work->chars[setups->chars], work->palettes[palette], work->cells[cells],
-                                   &setup, surface, work->param->heapId);
+        actors[i] = CellActor_Create(unit, work->chars[setups->chars], work->palettes[palette], work->cells[cells],
+                                     &setup, surface, work->param->heapId);
         BOOL visible = FALSE;
         if (setups->visible == 1) {
             visible = TRUE;
         }
-        ClActor_SetVisible(actors[i], visible);
+        CellActor_SetVisible(actors[i], visible);
         BOOL animated = FALSE;
         if (setups->flags & 1) {
             animated = TRUE;
         }
-        ClActor_SetAutoAnim(actors[i], animated);
+        CellActor_SetAutoAnim(actors[i], animated);
         if (setups->flags & 2) {
-            ClActor_SetFlip(actors[i], 1, TRUE);
+            CellActor_SetFlip(actors[i], 1, TRUE);
         }
         if (setups->flags & 4) {
-            ClActor_SetFlip(actors[i], 0, TRUE);
+            CellActor_SetFlip(actors[i], 0, TRUE);
         }
         setups++;
     }
@@ -566,77 +566,77 @@ static void BattleScenarioGraphic_CreateActors(BattleScenarioWork *work, u32 sur
 void BattleScenarioGraphic_InitActors(BattleScenarioWork *work) {
     int i;
 
-    work->unit = ClActUnit_Create(21, 0, HEAPID_TAIL(work->param->heapId));
+    work->unit = CellActorUnit_Create(21, 0, HEAPID_TAIL(work->param->heapId));
     BattleScenarioGraphic_LoadTypeResources(work);
     BattleScenarioGraphic_LoadIconResources(work);
     BattleScenarioGraphic_LoadCursorResources(work);
     BattleScenarioGraphic_LoadButtonResources(work);
-    BattleScenarioGraphic_CreateActors(work, CLACT_SURFACE_SUB, sBattleScenarioTypeSetups,
+    BattleScenarioGraphic_CreateActors(work, CELL_ACTOR_SURFACE_SUB, sBattleScenarioTypeSetups,
                                        sBattleScenarioTypeResources);
-    BattleScenarioGraphic_CreateActors(work, CLACT_SURFACE_SUB, sBattleScenarioIconSetups,
+    BattleScenarioGraphic_CreateActors(work, CELL_ACTOR_SURFACE_SUB, sBattleScenarioIconSetups,
                                        sBattleScenarioIconResources);
-    BattleScenarioGraphic_CreateActors(work, CLACT_SURFACE_SUB, sBattleScenarioCursorSetups,
+    BattleScenarioGraphic_CreateActors(work, CELL_ACTOR_SURFACE_SUB, sBattleScenarioCursorSetups,
                                        sBattleScenarioCursorResources);
-    BattleScenarioGraphic_CreateActors(work, CLACT_SURFACE_SUB, sBattleScenarioButtonSetups,
+    BattleScenarioGraphic_CreateActors(work, CELL_ACTOR_SURFACE_SUB, sBattleScenarioButtonSetups,
                                        sBattleScenarioButtonResources);
     for (i = 0; i < 4; i++) {
-        ClActor_SetPalette(work->cursorActors[i], 0, TRUE);
+        CellActor_SetPalette(work->cursorActors[i], 0, TRUE);
     }
-    ClActor_SetObjMode(work->buttonActors[BATTLE_SCENARIO_BUTTON_PLATE], 1);
+    CellActor_SetObjMode(work->buttonActors[BATTLE_SCENARIO_BUTTON_PLATE], 1);
 }
 
 void BattleScenarioGraphic_FreeActors(BattleScenarioWork *work) {
     int i;
 
     for (i = 0; i < 6; i++) {
-        ClActor_Delete(work->typeActors[i]);
+        CellActor_Delete(work->typeActors[i]);
     }
     for (i = 0; i < 6; i++) {
-        ClActor_Delete(work->iconActors[i]);
+        CellActor_Delete(work->iconActors[i]);
     }
     for (i = 0; i < 4; i++) {
-        ClActor_Delete(work->cursorActors[i]);
+        CellActor_Delete(work->cursorActors[i]);
     }
     for (i = 0; i < BATTLE_SCENARIO_BUTTON_COUNT; i++) {
-        ClActor_Delete(work->buttonActors[i]);
+        CellActor_Delete(work->buttonActors[i]);
     }
     for (i = 0; i < BATTLE_SCENARIO_RESOURCE_COUNT; i++) {
         if (work->palettes[i] != -1) {
-            ClActSys_FreePltt(work->palettes[i]);
+            CellActorSystem_FreePltt(work->palettes[i]);
             work->palettes[i] = -1;
         }
     }
     for (i = 0; i < BATTLE_SCENARIO_CHARS_COUNT; i++) {
         if (work->chars[i] != -1) {
-            ClActSys_FreeChars(work->chars[i]);
+            CellActorSystem_FreeChars(work->chars[i]);
             work->chars[i] = -1;
         }
     }
     for (i = 0; i < BATTLE_SCENARIO_RESOURCE_COUNT; i++) {
         if (work->cells[i] != -1) {
-            ClActSys_FreeCellAnims(work->cells[i]);
+            CellActorSystem_FreeCellAnims(work->cells[i]);
             work->cells[i] = -1;
         }
     }
-    ClActUnit_Delete(work->unit);
+    CellActorUnit_Delete(work->unit);
 }
 
 void BattleScenarioGraphic_SetActorVisible(BattleScenarioWork *work, int group, int index, BOOL visible) {
     if (group == BATTLE_SCENARIO_ACTORS_TYPE) {
         if (index < 6) {
-            ClActor_SetVisible(work->typeActors[index], visible);
+            CellActor_SetVisible(work->typeActors[index], visible);
         }
     } else if (group == BATTLE_SCENARIO_ACTORS_ICON) {
         if (index < 6) {
-            ClActor_SetVisible(work->iconActors[index], visible);
+            CellActor_SetVisible(work->iconActors[index], visible);
         }
     } else if (group == BATTLE_SCENARIO_ACTORS_CURSOR) {
         if (index < 4) {
-            ClActor_SetVisible(work->cursorActors[index], visible);
+            CellActor_SetVisible(work->cursorActors[index], visible);
         }
     } else if (group == BATTLE_SCENARIO_ACTORS_BUTTON) {
         if (index < BATTLE_SCENARIO_BUTTON_COUNT) {
-            ClActor_SetVisible(work->buttonActors[index], visible);
+            CellActor_SetVisible(work->buttonActors[index], visible);
         }
     }
 }
@@ -649,7 +649,7 @@ static s16 BattleScenarioGraphic_GetPosition(BattleScenarioWork *work, u32 index
 }
 
 static void BattleScenarioGraphic_SetCursor(BattleScenarioWork *work, BOOL show, int place) {
-    ClActorPos pos;
+    CellActorPosition pos;
     int i;
 
     for (i = 0; i < 4; i++) {
@@ -662,7 +662,7 @@ static void BattleScenarioGraphic_SetCursor(BattleScenarioWork *work, BOOL show,
 
             pos.x = BattleScenarioGraphic_GetPosition(work, index * 2);
             pos.y = BattleScenarioGraphic_GetPosition(work, index * 2 + 1);
-            ClActor_SetSurfacePos(work->cursorActors[i], &pos, CLACT_SURFACE_SUB);
+            CellActor_SetSurfacePosition(work->cursorActors[i], &pos, CELL_ACTOR_SURFACE_SUB);
         }
     }
 }
@@ -691,24 +691,25 @@ void BattleScenarioGraphic_SetButtonsVisible(BattleScenarioWork *work, int page,
 void BattleScenarioGraphic_SetButtonAnim(BattleScenarioWork *work, int button, u32 sequence) {
     CellActor **actors = work->buttonActors;
 
-    ClActor_SetSequence(actors[button], sequence);
-    ClActor_SetAutoAnim(actors[button], TRUE);
+    CellActor_SetSequence(actors[button], sequence);
+    CellActor_SetAutoAnim(actors[button], TRUE);
 }
 
 BOOL BattleScenarioGraphic_IsButtonAnimating(BattleScenarioWork *work, int button) {
     BOOL animating = TRUE;
 
-    if (!ClActor_IsAnimActive(work->buttonActors[button])) {
+    if (!CellActor_IsAnimActive(work->buttonActors[button])) {
         animating = FALSE;
     }
     return animating;
 }
 
 static void BattleScenarioGraphic_SetFlashPalette(BattleScenarioWork *work, int button, int phase) {
-    GFL_BGSysSetScrPaletteNo(BG_PAGES, sBattleScenarioFlashRects[button][0], sBattleScenarioFlashRects[button][1],
-                             sBattleScenarioFlashRects[button][2], sBattleScenarioFlashRects[button][3],
-                             sBattleScenarioFlashPalettes[button * 2 + phase]);
-    GFL_BGSysLoadScr(BG_PAGES);
+    GFL_BGSystemSetScriptPaletteNumber(BG_PAGES, sBattleScenarioFlashRects[button][0],
+                                       sBattleScenarioFlashRects[button][1], sBattleScenarioFlashRects[button][2],
+                                       sBattleScenarioFlashRects[button][3],
+                                       sBattleScenarioFlashPalettes[button * 2 + phase]);
+    GFL_BGSystemLoadScript(BG_PAGES);
 }
 
 void BattleScenarioGraphic_StartFlash(BattleScenarioWork *work, int button) {
@@ -758,12 +759,12 @@ void BattleScenarioGraphic_SetPlateVisible(BattleScenarioWork *work, int page) {
 
 void BattleScenarioGraphic_SetMarker(BattleScenarioWork *work, int line, u32 unused, BOOL visible) {
     if (visible == TRUE) {
-        ClActorPos pos;
+        CellActorPosition pos;
         s16 index = sBattleScenarioMarkerPositions[line];
 
         pos.x = BattleScenarioGraphic_GetPosition(work, index * 2);
         pos.y = BattleScenarioGraphic_GetPosition(work, index * 2 + 1);
-        ClActor_SetSurfacePos(work->buttonActors[BATTLE_SCENARIO_BUTTON_MARKER], &pos, CLACT_SURFACE_SUB);
+        CellActor_SetSurfacePosition(work->buttonActors[BATTLE_SCENARIO_BUTTON_MARKER], &pos, CELL_ACTOR_SURFACE_SUB);
         BattleScenarioGraphic_SetButtonAnim(work, BATTLE_SCENARIO_BUTTON_MARKER, 10);
     }
     BattleScenarioGraphic_SetActorVisible(work, BATTLE_SCENARIO_ACTORS_BUTTON, BATTLE_SCENARIO_BUTTON_MARKER, visible);

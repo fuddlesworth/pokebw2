@@ -72,7 +72,7 @@ static int Partner_SubSequencePageChange(WorldTradeWork *wk);
 static int Partner_SubSequenceReturnScreen1(WorldTradeWork *wk);
 static int Partner_SubSequenceExchangeScreen2(WorldTradeWork *wk);
 static int Partner_SubSequenceMessageWait(WorldTradeWork *wk);
-static void Partner_SubSequenceMessagePrint(WorldTradeWork *wk, int msgNo, int wait, int flag, u16 dat);
+static void Partner_SubSequenceMessagePrint(WorldTradeWork *wk, int messageNumber, int wait, int flag, u16 dat);
 static void Partner_PokemonLabelPrint(MsgData *messageManager, BmpWin **win, int msg, WorldTradePrint *print,
                                       u16 color);
 static void Partner_TouchPrint(MsgData *messageManager, BmpWin **win, int msg, WorldTradePrint *print);
@@ -101,7 +101,7 @@ int WorldTrade_Partner_Init(WorldTradeWork *wk, int seq) {
 
     WorldTrade_MyPokemonInfoPrint(
         wk->messageManager, wk->monsNameManager, wk->wordSet, &wk->infoWin[0],
-        PokeParty_ToBoxPkm((PartyPkm *)wk->downloadPokemonData[wk->touchTrainerPosition].postData),
+        PokemonParty_ToBoxPkm((PartyPkm *)wk->downloadPokemonData[wk->touchTrainerPosition].postData),
         &wk->downloadPokemonData[wk->touchTrainerPosition].postSimple, &wk->print);
     WorldTrade_PokemonInfoPrint2(
         wk->messageManager, &wk->infoWin[7], wk->downloadPokemonData[wk->touchTrainerPosition].name,
@@ -154,7 +154,7 @@ int WorldTrade_Partner_End(WorldTradeWork *wk, int seq) {
     Partner_BmpWindowDelete(wk);
     Partner_BgExit();
     WorldTrade_SubLcdBgExit(wk);
-    ClActor_SetVisible(wk->promptDsActor, FALSE);
+    CellActor_SetVisible(wk->promptDsActor, FALSE);
     WorldTrade_SubProcessUpdate(wk);
     if (wk->partnerChange == 0) {
         GFL_NetSetIconScreen(FALSE, HEAPID_WORLDTRADE);
@@ -164,11 +164,11 @@ int WorldTrade_Partner_End(WorldTradeWork *wk, int seq) {
 
 static void Partner_BgInit(int subBg1Offset) {
     {
-        BGSysLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
-        u32 enabled = GFL_BGSysGetEnabledBGsB();
+        BGSystemLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
+        u32 enabled = GFL_BGSystemGetEnabledBGsB();
 
-        GFL_BGSysSetLCDConfig(&config);
-        GFL_BGSysSetEnabledBGsB(enabled);
+        GFL_BGSystemSetLCDConfig(&config);
+        GFL_BGSystemSetEnabledBGsB(enabled);
     }
     {
         BGSetup setup = {
@@ -186,9 +186,9 @@ static void Partner_BgInit(int subBg1Offset) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(2, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(2);
-        GFL_BGSysSetBGEnabled(2, TRUE);
+        GFL_BGSystemCreateBG(2, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(2);
+        GFL_BGSystemSetBGEnabled(2, TRUE);
     }
     {
         BGSetup setup = {
@@ -206,54 +206,54 @@ static void Partner_BgInit(int subBg1Offset) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(1, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(1, TRUE);
+        GFL_BGSystemCreateBG(1, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(1, TRUE);
     }
-    GFL_BGSysClearCharCore(2, 32, 0, HEAPID_WORLDTRADE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG3, FALSE);
+    GFL_BGSystemClearCharCore(2, 32, 0, HEAPID_WORLDTRADE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG3, FALSE);
 }
 
 static void Partner_BgExit(void) {
-    GFL_BGSysReleaseBG(1);
-    GFL_BGSysReleaseBG(2);
+    GFL_BGSystemReleaseBG(1);
+    GFL_BGSystemReleaseBG(2);
 }
 
 static void Partner_BgGraphicSet(WorldTradeWork *wk) {
     ArcTool *arc;
 
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1a0, 0x20, HEAPID_WORLDTRADE);
-    LoadSysMsgBox(4, 1, 2, 0, HEAPID_WORLDTRADE);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLDTRADE);
-    GFL_BGSysLoadArcNCGRStatic(arc, 16, 1, 0, 0xc00, TRUE, HEAPID_WORLDTRADE);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1a0, 0x20, HEAPID_WORLDTRADE);
+    LoadSystemMessageBox(4, 1, 2, 0, HEAPID_WORLDTRADE);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLDTRADE);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 16, 1, 0, 0xc00, TRUE, HEAPID_WORLDTRADE);
     GFL_G2DIOLoadArcNCLRDefault(arc, 6, 0, 0, 0x60, HEAPID_WORLDTRADE);
     if (wk->partnerChange == 0) {
-        GFL_BGSysLoadArcNCGRStatic(arc, 15, 6, 0, 0, FALSE, HEAPID_WORLDTRADE);
-        loadBGScrToVramByFileNoReserveNegAlign(arc, 35, 6, 0, 0, FALSE, HEAPID_WORLDTRADE);
+        GFL_BGSystemLoadArcNCGRStatic(arc, 15, 6, 0, 0, FALSE, HEAPID_WORLDTRADE);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, 35, 6, 0, 0, FALSE, HEAPID_WORLDTRADE);
     }
     GFL_ArcToolFree(arc);
     if (wk->partnerChange == 0) {
-        GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x20, 0x20, HEAPID_WORLDTRADE);
+        GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x20, 0x20, HEAPID_WORLDTRADE);
     }
 }
 
 static void Partner_SetCellActor(WorldTradeWork *wk) {
-    ClActorSetup setup;
+    CellActorSetup setup;
 
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     setup.x = 208;
     setup.y = 58;
-    wk->pokemonActor = ClActor_Create(
-        wk->clactUnit, wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
-        wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
-        wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0, HEAPID_WORLDTRADE);
-    ClActor_SetAutoAnim(wk->pokemonActor, TRUE);
-    ClActor_SetSequence(wk->pokemonActor, 36);
-    ClActor_SetVisible(wk->pokemonActor, TRUE);
+    wk->pokemonActor = CellActor_Create(
+        wk->clactUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
+        wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
+        wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0, HEAPID_WORLDTRADE);
+    CellActor_SetAutoAnim(wk->pokemonActor, TRUE);
+    CellActor_SetSequence(wk->pokemonActor, 36);
+    CellActor_SetVisible(wk->pokemonActor, TRUE);
     GFL_NetSetIconScreen(FALSE, HEAPID_WORLDTRADE);
 }
 
 static void Partner_DelCellActor(WorldTradeWork *wk) {
-    ClActor_Delete(wk->pokemonActor);
+    CellActor_Delete(wk->pokemonActor);
 }
 
 // The windows of the Pokémon's and its trainer's information
@@ -267,23 +267,23 @@ static const PartnerWindowPosition sPartnerInfoWindowPosition[PARTNER_INFOWIN_NU
 static void Partner_BmpWindowInit(WorldTradeWork *wk) {
     int i;
 
-    wk->msgWin = BmpWin_CreateDynamic(4, 2, 19, 27, 4, 1, TRUE);
+    wk->msgWin = BmpWindow_CreateDynamic(4, 2, 19, 27, 4, 1, TRUE);
     if (wk->partnerChange == 0) {
-        wk->menuWin[0] = BmpWin_CreateDynamic(4, 1, 21, 13, 2, 1, TRUE);
-        wk->menuWin[1] = BmpWin_CreateDynamic(4, 17, 21, 13, 2, 1, TRUE);
+        wk->menuWin[0] = BmpWindow_CreateDynamic(4, 1, 21, 13, 2, 1, TRUE);
+        wk->menuWin[1] = BmpWindow_CreateDynamic(4, 17, 21, 13, 2, 1, TRUE);
     }
 
     for (i = 0; i < PARTNER_INFOWIN_NUMBER; i++) {
         if (sPartnerInfoWindowPosition[i].bg == 2) {
-            wk->infoWin[i] = BmpWin_CreateDynamic(sPartnerInfoWindowPosition[i].bg, sPartnerInfoWindowPosition[i].x,
-                                                  sPartnerInfoWindowPosition[i].y, sPartnerInfoWindowPosition[i].w,
-                                                  sPartnerInfoWindowPosition[i].h, 13, TRUE);
+            wk->infoWin[i] = BmpWindow_CreateDynamic(sPartnerInfoWindowPosition[i].bg, sPartnerInfoWindowPosition[i].x,
+                                                     sPartnerInfoWindowPosition[i].y, sPartnerInfoWindowPosition[i].w,
+                                                     sPartnerInfoWindowPosition[i].h, 13, TRUE);
         } else {
-            wk->infoWin[i] = BmpWin_CreateDynamic(sPartnerInfoWindowPosition[i].bg, sPartnerInfoWindowPosition[i].x,
-                                                  sPartnerInfoWindowPosition[i].y, sPartnerInfoWindowPosition[i].w,
-                                                  sPartnerInfoWindowPosition[i].h, 1, TRUE);
+            wk->infoWin[i] = BmpWindow_CreateDynamic(sPartnerInfoWindowPosition[i].bg, sPartnerInfoWindowPosition[i].x,
+                                                     sPartnerInfoWindowPosition[i].y, sPartnerInfoWindowPosition[i].w,
+                                                     sPartnerInfoWindowPosition[i].h, 1, TRUE);
         }
-        BmpWin_Transfer(wk->infoWin[i]);
+        BmpWindow_Transfer(wk->infoWin[i]);
     }
 }
 
@@ -292,66 +292,66 @@ static void Partner_BmpWindowDelete(WorldTradeWork *wk) {
     int i;
 
     WorldTrade_PrintClear(&wk->print);
-    BmpWin_Free(wk->msgWin);
+    BmpWindow_Free(wk->msgWin);
     if (wk->partnerChange == 0) {
         win = wk->menuWin[1];
-        BmpWin_ClearScreen(win);
-        GFL_BGSysLoadScr(BmpWin_GetBGIndex(win));
+        BmpWindow_ClearScreen(win);
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
         win = wk->menuWin[0];
-        BmpWin_ClearScreen(win);
-        GFL_BGSysLoadScr(BmpWin_GetBGIndex(win));
-        BmpWin_Free(wk->menuWin[1]);
-        BmpWin_Free(wk->menuWin[0]);
+        BmpWindow_ClearScreen(win);
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
+        BmpWindow_Free(wk->menuWin[1]);
+        BmpWindow_Free(wk->menuWin[0]);
     }
     for (i = 0; i < PARTNER_INFOWIN_NUMBER; i++) {
         win = wk->infoWin[i];
-        BmpWin_ClearScreen(win);
-        GFL_BGSysLoadScr(BmpWin_GetBGIndex(win));
-        BmpWin_Free(wk->infoWin[i]);
+        BmpWindow_ClearScreen(win);
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
+        BmpWindow_Free(wk->infoWin[i]);
     }
 }
 
 static void Partner_InitWork(WorldTradeWork *wk) {
     Dpw_Tr_Data *dtd = &wk->downloadPokemonData[wk->touchTrainerPosition];
 
-    wk->talkString = GFL_StrBufCreate(180, HEAPID_WORLDTRADE);
+    wk->talkString = GFL_StringBufCreate(180, HEAPID_WORLDTRADE);
     GFL_WordSetClearAll(wk->wordSet);
     if (dtd->countryCode != 0) {
-        loadCountryToStrbuf(wk->wordSet, 8, dtd->countryCode);
+        loadCountryToStringBuffer(wk->wordSet, 8, dtd->countryCode);
     }
     if (dtd->localCode != 0) {
-        loadCountryAreaToStrbuf(wk->wordSet, 9, dtd->countryCode, dtd->localCode);
+        loadCountryAreaToStringBuffer(wk->wordSet, 9, dtd->countryCode, dtd->localCode);
     }
     wk->infoString[0] = WorldTrade_ExpandMessage(wk->wordSet, wk->messageManager, 0x58, HEAPID_WORLDTRADE);
     wk->infoString[1] = WorldTrade_ExpandMessage(wk->wordSet, wk->messageManager, 0x59, HEAPID_WORLDTRADE);
 }
 
 static void Partner_FreeWork(WorldTradeWork *wk) {
-    GFL_StrBufFree(wk->infoString[0]);
-    GFL_StrBufFree(wk->infoString[1]);
-    GFL_StrBufFree(wk->talkString);
+    GFL_StringBufFree(wk->infoString[0]);
+    GFL_StringBufFree(wk->infoString[1]);
+    GFL_StringBufFree(wk->talkString);
 }
 
 static int Partner_SubSequenceStart(WorldTradeWork *wk) {
-    ClActor_SetVisible(wk->promptDsActor, FALSE);
+    CellActor_SetVisible(wk->promptDsActor, FALSE);
     if (wk->subProcessMode == WT_MODE_PARTNER_FROM_SEARCH) {
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 16, 1, HEAPID_WORLDTRADE);
         wk->subprocessSequence = PARTNER_SEQUENCE_RETURN_SCREEN1;
     } else {
         wk->subprocessSequence = PARTNER_SEQUENCE_MAIN;
-        ClActor_SetVisible(wk->partnerCursorActor, TRUE);
+        CellActor_SetVisible(wk->partnerCursorActor, TRUE);
     }
     return WT_SEQUENCE_MAIN;
 }
 
 static void Partner_DecidePartner(WorldTradeWork *wk, int result) {
     if (result != wk->touchTrainerPosition && result >= 0) {
-        ClActor_SetSequence(wk->subActor[result + 1], result * 4 + 16);
+        CellActor_SetSequence(wk->subActor[result + 1], result * 4 + 16);
         wk->subprocessSequence = PARTNER_SEQUENCE_END;
         WorldTrade_SubProcessChange(wk, WORLDTRADE_PARTNER, WT_MODE_PARTNER_FROM_PARTNER);
         wk->touchTrainerPosition = result;
         WorldTrade_SetPartnerCursorPosition(wk, result, 0);
-        GFL_SndSEPlay(0x54c);
+        GFL_SoundSEPlay(0x54c);
         wk->subLcdBgKeep = 1;
         wk->partnerChange = 1;
     }
@@ -376,11 +376,11 @@ static int Partner_SubSequenceMain(WorldTradeWork *wk) {
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
         Partner_SubSequenceMessagePrint(wk, 0x10, 1, 0, 0xf0f);
         WorldTrade_SetNextSequence(wk, PARTNER_SEQUENCE_MESSAGE_WAIT, PARTNER_SEQUENCE_YESNO);
-        GFL_SndSEPlay(0x54c);
+        GFL_SoundSEPlay(0x54c);
     } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 16, 1, HEAPID_WORLDTRADE);
         wk->subprocessSequence = PARTNER_SEQUENCE_EXCHANGE_SCREEN2;
-        GFL_SndSEPlay(0x551);
+        GFL_SoundSEPlay(0x551);
     } else if (GCTX_HIDGetPressedKeys() & PAD_KEY_LEFT) {
         next = sPartnerKeyTable[wk->touchTrainerPosition][0];
         if (wk->touchTrainerPosition != next && wk->searchResult >= next + 1) {
@@ -400,18 +400,18 @@ static int Partner_SubSequenceMain(WorldTradeWork *wk) {
         if (ret == 0) {
             Partner_SubSequenceMessagePrint(wk, 0x10, 1, 0, 0xf0f);
             WorldTrade_SetNextSequence(wk, PARTNER_SEQUENCE_MESSAGE_WAIT, PARTNER_SEQUENCE_YESNO);
-            GFL_SndSEPlay(0x54c);
+            GFL_SoundSEPlay(0x54c);
         } else if (ret == 1) {
             GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 16, 1, HEAPID_WORLDTRADE);
             wk->subprocessSequence = PARTNER_SEQUENCE_EXCHANGE_SCREEN2;
-            GFL_SndSEPlay(0x551);
+            GFL_SoundSEPlay(0x551);
         }
     }
     return WT_SEQUENCE_MAIN;
 }
 
 static int Partner_SubSequenceEnd(WorldTradeWork *wk) {
-    ClActor_SetVisible(wk->partnerCursorActor, FALSE);
+    CellActor_SetVisible(wk->partnerCursorActor, FALSE);
     if (wk->subProcessMode != WT_MODE_SEARCH_PARTNER_RETURN) {
         if (wk->subProcessMode == WT_MODE_EXCHANGE_SELECT) {
             GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLDTRADE);
@@ -441,7 +441,7 @@ static int Partner_SubSequenceYesNoSelect(WorldTradeWork *wk) {
         Partner_ChangePage(wk);
     } else if (ret == WT_YESNO_NUMBER) {
         WorldTrade_TouchWindowYesNoDel(wk);
-        BmpWin_ClearFrame(wk->msgWin, 0);
+        BmpWindow_ClearFrame(wk->msgWin, 0);
         wk->subprocessSequence = PARTNER_SEQUENCE_MAIN;
         Partner_TouchPrint(wk->messageManager, &wk->menuWin[0], 0x5e, &wk->print);
         Partner_TouchPrint(wk->messageManager, &wk->menuWin[1], 0x73, &wk->print);
@@ -450,7 +450,7 @@ static int Partner_SubSequenceYesNoSelect(WorldTradeWork *wk) {
 }
 
 static void Partner_ChangePage(WorldTradeWork *wk) {
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_WORLDTRADE, 30, 1, 0, 0x800, TRUE, HEAPID_WORLDTRADE);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_WORLDTRADE, 30, 1, 0, 0x800, TRUE, HEAPID_WORLDTRADE);
     Partner_TrainerInfoPrint(&wk->infoWin[10], wk->infoString[0], wk->infoString[1], &wk->print);
     Partner_WantPokemonInfoPrint(&wk->infoWin[15], wk->messageManager, wk->monsNameManager,
                                  &wk->downloadPokemonData[wk->touchTrainerPosition].wantSimple, &wk->print);
@@ -468,7 +468,7 @@ static int Partner_SubSequenceReturnScreen1(WorldTradeWork *wk) {
     if (GFL_WipeIsFinished()) {
         wk->drawOffset = 0;
         wk->subprocessSequence = PARTNER_SEQUENCE_MAIN;
-        ClActor_SetVisible(wk->partnerCursorActor, TRUE);
+        CellActor_SetVisible(wk->partnerCursorActor, TRUE);
     }
     return WT_SEQUENCE_MAIN;
 }
@@ -492,44 +492,44 @@ static int Partner_SubSequenceMessageWait(WorldTradeWork *wk) {
     return WT_SEQUENCE_MAIN;
 }
 
-static void Partner_SubSequenceMessagePrint(WorldTradeWork *wk, int msgNo, int wait, int flag, u16 dat) {
+static void Partner_SubSequenceMessagePrint(WorldTradeWork *wk, int messageNumber, int wait, int flag, u16 dat) {
     BmpWin *win;
 
-    GFL_MsgDataLoadStrbuf(wk->messageManager, msgNo, wk->talkString);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->msgWin), 15);
-    BmpWin_DrawFrame(wk->msgWin, 0, 1, 2);
+    GFL_MessageDataLoadStringBuffer(wk->messageManager, messageNumber, wk->talkString);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->msgWin), 15);
+    BmpWindow_DrawFrame(wk->msgWin, 0, 1, 2);
     WorldTrade_Print(wk->msgWin, 0, wk->talkString, 0, 0, &wk->print);
     win = wk->msgWin;
-    BmpWin_FlushChar(win);
-    BmpWin_FlushMap(win);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(win));
+    BmpWindow_FlushChar(win);
+    BmpWindow_FlushMap(win);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
 }
 
 static void Partner_PokemonLabelPrint(MsgData *messageManager, BmpWin **win, int msg, WorldTradePrint *print,
                                       u16 color) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(messageManager, msg);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, msg);
 
     WorldTrade_SystemPrint(win[0], str, 0, 2, WT_TEXT_ALIGN_LEFT, color, print);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
 }
 
 static void Partner_TouchPrint(MsgData *messageManager, BmpWin **win, int msg, WorldTradePrint *print) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(messageManager, msg);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, msg);
     BmpWin *window;
 
     WorldTrade_TouchPrint(win[0], str, 0, 0, WT_TEXT_ALIGN_CENTER, 0x3c40, print);
     window = win[0];
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
-    GFL_StrBufFree(str);
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
+    GFL_StringBufFree(str);
 }
 
 static void Partner_WantPokemonInfoPrint(BmpWin **win, MsgData *gtcMessage, MsgData *monsName,
                                          Dpw_Tr_PokemonSearchData *dtsd, WorldTradePrint *print) {
     BOOL showSex;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(win[0]), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win[0]), 0);
     WorldTrade_PokemonNamePrintNoPut(win[0], monsName, dtsd->characterNo, 0, 0x440, print);
     // The Nidoran's names show their gender already
     showSex = TRUE;
@@ -545,8 +545,8 @@ static void Partner_WantPokemonInfoPrint(BmpWin **win, MsgData *gtcMessage, MsgD
 }
 
 static void Partner_TrainerInfoPrint(BmpWin **win, StrBuf *str1, StrBuf *str2, WorldTradePrint *print) {
-    GFL_BitmapFill(BmpWin_GetBitmap(win[0]), 0);
-    GFL_BitmapFill(BmpWin_GetBitmap(win[1]), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win[0]), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win[1]), 0);
     if (str1 != NULL) {
         WorldTrade_SystemPrint(win[0], str1, 0, 0, WT_TEXT_ALIGN_LEFT, 0x440, print);
     }
@@ -556,12 +556,12 @@ static void Partner_TrainerInfoPrint(BmpWin **win, StrBuf *str1, StrBuf *str2, W
 }
 
 static void Partner_SlideScreenVFunction(WorldTradeWork *wk) {
-    GFL_BGSysMoveBG(0, BG_MOVE_SET_Y, wk->drawOffset);
-    GFL_BGSysMoveBG(1, BG_MOVE_SET_Y, wk->drawOffset);
-    GFL_BGSysMoveBG(2, BG_MOVE_SET_Y, wk->drawOffset);
-    GFL_BGSysMoveBG(3, BG_MOVE_SET_Y, wk->drawOffset);
-    GFL_BGSysMoveBG(4, BG_MOVE_SET_Y, -wk->drawOffset);
-    GFL_BGSysMoveBG(5, BG_MOVE_SET_Y, -32 - wk->drawOffset);
-    GFL_BGSysMoveBG(6, BG_MOVE_SET_Y, -wk->drawOffset);
-    GFL_BGSysMoveBG(7, BG_MOVE_SET_Y, -wk->drawOffset);
+    GFL_BGSystemMoveBG(0, BG_MOVE_SET_Y, wk->drawOffset);
+    GFL_BGSystemMoveBG(1, BG_MOVE_SET_Y, wk->drawOffset);
+    GFL_BGSystemMoveBG(2, BG_MOVE_SET_Y, wk->drawOffset);
+    GFL_BGSystemMoveBG(3, BG_MOVE_SET_Y, wk->drawOffset);
+    GFL_BGSystemMoveBG(4, BG_MOVE_SET_Y, -wk->drawOffset);
+    GFL_BGSystemMoveBG(5, BG_MOVE_SET_Y, -32 - wk->drawOffset);
+    GFL_BGSystemMoveBG(6, BG_MOVE_SET_Y, -wk->drawOffset);
+    GFL_BGSystemMoveBG(7, BG_MOVE_SET_Y, -wk->drawOffset);
 }

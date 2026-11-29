@@ -32,10 +32,10 @@ typedef struct {
     u16 values[FEST_SPARKLE_MAX];
     int zoneCount;
     FunfestSparkleZone zones[6];
-} FestSparkleWork;
+} FunfestSparkleWork;
 
-void FunfestSparkle_Show(FesGimmick *gimmick, FestSparkleWork *work);
-BOOL FunfestSparkle_End(FesGimmick *gimmick, FestSparkleWork *work);
+void FunfestSparkle_Show(FesGimmick *gimmick, FunfestSparkleWork *work);
+BOOL FunfestSparkle_End(FesGimmick *gimmick, FunfestSparkleWork *work);
 // The event of picking up a sparkle at a grid or a rail position, or NULL
 GameEvent *FunfestSparkle_CheckPickUpGrid(FesGimmick *gimmick, const VecFx32 *position);
 GameEvent *FunfestSparkle_CheckPickUpRail(FesGimmick *gimmick, const RailPosition *position);

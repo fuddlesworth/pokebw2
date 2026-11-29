@@ -229,71 +229,71 @@ typedef struct {
 
 WifiBattleMatchNet *WifiBattleMatchNet_Create(WifiBattleMatchNetData *data, GameData *gameData, void *loginBuffer,
                                               HeapID heapId);
-void WifiBattleMatchNet_Delete(WifiBattleMatchNet *p_wk);
+void WifiBattleMatchNet_Delete(WifiBattleMatchNet *p_work);
 // Does nothing
-void WifiBattleMatchNet_Nop(WifiBattleMatchNet *p_wk);
+void WifiBattleMatchNet_Nop(WifiBattleMatchNet *p_work);
 // Starts a timing sync with the number, and checks whether the other machine reached it too
-void WifiBattleMatchNet_StartSync(WifiBattleMatchNet *p_wk, u32 syncId);
-BOOL WifiBattleMatchNet_CheckSync(WifiBattleMatchNet *p_wk);
+void WifiBattleMatchNet_StartSync(WifiBattleMatchNet *p_work, u32 syncId);
+BOOL WifiBattleMatchNet_CheckSync(WifiBattleMatchNet *p_work);
 // Checks the network and returns a WifiBattleMatchNetResult. deferErrorScreen leaves recoverable errors for
 // the caller; reportPeerDisconnect shows the error when the other player is lost.
-u32 WifiBattleMatchNet_CheckError(WifiBattleMatchNet *p_wk, u32 deferErrorScreen, u32 reportPeerDisconnect);
+u32 WifiBattleMatchNet_CheckError(WifiBattleMatchNet *p_work, u32 deferErrorScreen, u32 reportPeerDisconnect);
 // Resets the state of the machines that follow, whose main functions return WBM_NET_*
-void WifiBattleMatchNet_ResetLogin(WifiBattleMatchNet *p_wk);
-u32 WifiBattleMatchNet_LoginMain(WifiBattleMatchNet *p_wk);
+void WifiBattleMatchNet_ResetLogin(WifiBattleMatchNet *p_work);
+u32 WifiBattleMatchNet_LoginMain(WifiBattleMatchNet *p_work);
 // Sets the match query and its keys for the mode (WBM_MATCH_MODE_*) and the rule (WBM_RULE_*), and the machine that
 // runs it; WBM_NET_SUCCESS once matched
-void WifiBattleMatchNet_StartMatch(WifiBattleMatchNet *p_wk, u32 mode, u32 modeOffset, u32 rule,
+void WifiBattleMatchNet_StartMatch(WifiBattleMatchNet *p_work, u32 mode, u32 modeOffset, u32 rule,
                                    const WifiBattleMatchNetKeys *keys);
-u32 WifiBattleMatchNet_MatchMain(WifiBattleMatchNet *p_wk);
-void WifiBattleMatchNet_CancelMatch(WifiBattleMatchNet *p_wk);
-void WifiBattleMatchNet_ResetEnd(WifiBattleMatchNet *p_wk);
-BOOL WifiBattleMatchNet_EndMain(WifiBattleMatchNet *p_wk);
-BOOL WifiBattleMatchNet_SendCancelSearch(WifiBattleMatchNet *p_wk);
-BOOL WifiBattleMatchNet_TakeCancelSearch(WifiBattleMatchNet *p_wk);
-BOOL WifiBattleMatchNet_SendPerson(WifiBattleMatchNet *p_wk);
-BOOL WifiBattleMatchNet_TakePerson(WifiBattleMatchNet *p_wk);
-void WifiBattleMatchNet_SetOpponentNameRejected(WifiBattleMatchNet *p_wk, u32 rejected);
+u32 WifiBattleMatchNet_MatchMain(WifiBattleMatchNet *p_work);
+void WifiBattleMatchNet_CancelMatch(WifiBattleMatchNet *p_work);
+void WifiBattleMatchNet_ResetEnd(WifiBattleMatchNet *p_work);
+BOOL WifiBattleMatchNet_EndMain(WifiBattleMatchNet *p_work);
+BOOL WifiBattleMatchNet_SendCancelSearch(WifiBattleMatchNet *p_work);
+BOOL WifiBattleMatchNet_TakeCancelSearch(WifiBattleMatchNet *p_work);
+BOOL WifiBattleMatchNet_SendPerson(WifiBattleMatchNet *p_work);
+BOOL WifiBattleMatchNet_TakePerson(WifiBattleMatchNet *p_work);
+void WifiBattleMatchNet_SetOpponentNameRejected(WifiBattleMatchNet *p_work, u32 rejected);
 // Starts a report (WBM_REPORT_MODE_*) of a kind (WBM_MATCH_MODE_COMPETITION or WBM_MATCH_MODE_RATING), with the
 // battle's rule (WBM_RULE_*) and result for WBM_REPORT_MODE_RESULT
-void WifiBattleMatchNet_StartReport(WifiBattleMatchNet *p_wk, u32 mode, u32 kind, u32 rule,
+void WifiBattleMatchNet_StartReport(WifiBattleMatchNet *p_work, u32 mode, u32 kind, u32 rule,
                                     const WifiBattleMatchBattleResult *battleResult, u32 partialReport);
-u32 WifiBattleMatchNet_ReportMain(WifiBattleMatchNet *p_wk, u32 *out);
-u32 WifiBattleMatchNet_GetPeerCommandCheckError(WifiBattleMatchNet *p_wk);
+u32 WifiBattleMatchNet_ReportMain(WifiBattleMatchNet *p_work, u32 *out);
+u32 WifiBattleMatchNet_GetPeerCommandCheckError(WifiBattleMatchNet *p_work);
 // Reads the table of fields of a kind (WBM_READ_*) into out
-void WifiBattleMatchNet_StartRead(WifiBattleMatchNet *p_wk, int recordId, int kind, void *out);
-u32 WifiBattleMatchNet_ReadMain(WifiBattleMatchNet *p_wk);
+void WifiBattleMatchNet_StartRead(WifiBattleMatchNet *p_work, int recordId, int kind, void *out);
+u32 WifiBattleMatchNet_ReadMain(WifiBattleMatchNet *p_work);
 // Writes a record of a kind (WBM_WRITE_*)
-void WifiBattleMatchNet_StartWrite(WifiBattleMatchNet *p_wk, int kind, void *data);
-u32 WifiBattleMatchNet_WriteMain(WifiBattleMatchNet *p_wk);
-void WifiBattleMatchNet_StartCreateRecord(WifiBattleMatchNet *p_wk);
-u32 WifiBattleMatchNet_CreateRecordMain(WifiBattleMatchNet *p_wk);
-u32 WifiBattleMatchNet_GetRecordId(WifiBattleMatchNet *p_wk);
-BOOL WifiBattleMatchNet_SendPlayerInfo(WifiBattleMatchNet *p_wk, const WifiBattleMatchPlayer *data);
-BOOL WifiBattleMatchNet_TakePlayerInfo(WifiBattleMatchNet *p_wk, void **out);
+void WifiBattleMatchNet_StartWrite(WifiBattleMatchNet *p_work, int kind, void *data);
+u32 WifiBattleMatchNet_WriteMain(WifiBattleMatchNet *p_work);
+void WifiBattleMatchNet_StartCreateRecord(WifiBattleMatchNet *p_work);
+u32 WifiBattleMatchNet_CreateRecordMain(WifiBattleMatchNet *p_work);
+u32 WifiBattleMatchNet_GetRecordId(WifiBattleMatchNet *p_work);
+BOOL WifiBattleMatchNet_SendPlayerInfo(WifiBattleMatchNet *p_work, const WifiBattleMatchPlayer *data);
+BOOL WifiBattleMatchNet_TakePlayerInfo(WifiBattleMatchNet *p_work, void **out);
 // Sends the team picked, and then is TRUE once it is sent
-BOOL WifiBattleMatchNet_SendParty(WifiBattleMatchNet *p_wk, PokeParty *party);
+BOOL WifiBattleMatchNet_SendParty(WifiBattleMatchNet *p_work, PokeParty *party);
 // Copies the other player's team into party, and then is TRUE, once it has arrived
-BOOL WifiBattleMatchNet_TakeParty(WifiBattleMatchNet *p_wk, PokeParty *party);
-BOOL WifiBattleMatchNet_SendValidationErrors(WifiBattleMatchNet *p_wk, const u32 *data);
-BOOL WifiBattleMatchNet_TakeValidationErrors(WifiBattleMatchNet *p_wk, u32 *out);
-BOOL WifiBattleMatchNet_SendCommandCheckError(WifiBattleMatchNet *p_wk, const void *data);
-BOOL WifiBattleMatchNet_TakeCommandCheckError(WifiBattleMatchNet *p_wk, u32 *out);
-void WifiBattleMatchNet_InitDownload(WifiBattleMatchNet *p_wk, s32 profileId);
-u32 WifiBattleMatchNet_DownloadMain(WifiBattleMatchNet *p_wk);
-void WifiBattleMatchNet_GetDownload(WifiBattleMatchNet *p_wk, TournamentEntry *dest);
-void WifiBattleMatchNet_StartAccountRequest(WifiBattleMatchNet *p_wk, HeapID heapId);
-u32 WifiBattleMatchNet_AccountRequestMain(WifiBattleMatchNet *p_wk);
-void WifiBattleMatchNet_GetAccountValues(WifiBattleMatchNet *p_wk, void *out);
-void WifiBattleMatchNet_StartPostRequest(WifiBattleMatchNet *p_wk, const void *in, HeapID heapId);
-u32 WifiBattleMatchNet_PostRequestMain(WifiBattleMatchNet *p_wk);
-void WifiBattleMatchNet_StartNameCheck(WifiBattleMatchNet *p_wk, PlayerInfo *info, u16 heapId);
-BOOL WifiBattleMatchNet_NameCheckMain(WifiBattleMatchNet *p_wk, u32 *out);
+BOOL WifiBattleMatchNet_TakeParty(WifiBattleMatchNet *p_work, PokeParty *party);
+BOOL WifiBattleMatchNet_SendValidationErrors(WifiBattleMatchNet *p_work, const u32 *data);
+BOOL WifiBattleMatchNet_TakeValidationErrors(WifiBattleMatchNet *p_work, u32 *out);
+BOOL WifiBattleMatchNet_SendCommandCheckError(WifiBattleMatchNet *p_work, const void *data);
+BOOL WifiBattleMatchNet_TakeCommandCheckError(WifiBattleMatchNet *p_work, u32 *out);
+void WifiBattleMatchNet_InitDownload(WifiBattleMatchNet *p_work, s32 profileId);
+u32 WifiBattleMatchNet_DownloadMain(WifiBattleMatchNet *p_work);
+void WifiBattleMatchNet_GetDownload(WifiBattleMatchNet *p_work, TournamentEntry *dest);
+void WifiBattleMatchNet_StartAccountRequest(WifiBattleMatchNet *p_work, HeapID heapId);
+u32 WifiBattleMatchNet_AccountRequestMain(WifiBattleMatchNet *p_work);
+void WifiBattleMatchNet_GetAccountValues(WifiBattleMatchNet *p_work, void *out);
+void WifiBattleMatchNet_StartPostRequest(WifiBattleMatchNet *p_work, const void *in, HeapID heapId);
+u32 WifiBattleMatchNet_PostRequestMain(WifiBattleMatchNet *p_work);
+void WifiBattleMatchNet_StartNameCheck(WifiBattleMatchNet *p_work, PlayerInfo *info, u16 heapId);
+BOOL WifiBattleMatchNet_NameCheckMain(WifiBattleMatchNet *p_work, u32 *out);
 // Checks a Pokémon or a team, by the kind (WBM_POKEMON_CHECK_*)
-void WifiBattleMatchNet_StartPokemonCheck(WifiBattleMatchNet *p_wk, void *data, int kind);
-u32 WifiBattleMatchNet_PokemonCheckMain(WifiBattleMatchNet *p_wk, WifiBattleMatchNetCheck *out);
-void WifiBattleMatchNet_ShowIcon(WifiBattleMatchNet *p_wk, int show);
-s32 WifiBattleMatchNet_GetGSID(WifiBattleMatchNet *p_wk);
+void WifiBattleMatchNet_StartPokemonCheck(WifiBattleMatchNet *p_work, void *data, int kind);
+u32 WifiBattleMatchNet_PokemonCheckMain(WifiBattleMatchNet *p_work, WifiBattleMatchNetCheck *out);
+void WifiBattleMatchNet_ShowIcon(WifiBattleMatchNet *p_work, int show);
+s32 WifiBattleMatchNet_GetGSID(WifiBattleMatchNet *p_work);
 
 // wifibattlematch_net_fields.c, which follows: the names of the Sake fields. The first two give the arena's table of
 // them and its length, and the next two the Wi-Fi cup's; the last gives the name of one of the numbered fields

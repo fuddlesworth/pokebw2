@@ -35,7 +35,7 @@ struct BmpMenuList {
     u8 padding45;
     u8 padding46;
     // The direction the cursor last moved, 1 to 4 for up, down, a page up and a page down, or 0
-    u8 moveDir;
+    u8 moveDirection;
     HeapID heapId;
     u8 cancelDisabled;
     // Frames until the cursor is drawn
@@ -78,7 +78,7 @@ BmpMenuList *BmpMenuList_Create(const BmpMenuListHeader *header, u16 listTop, u1
     list->padding44 = 0;
     list->padding45 = 0;
     list->padding46 = 0xff;
-    list->moveDir = 0;
+    list->moveDirection = 0;
     list->heapId = heapId;
     if (list->header.wait == 0) {
         list->wait = 2;
@@ -100,7 +100,7 @@ BmpMenuList *BmpMenuList_Create(const BmpMenuListHeader *header, u16 listTop, u1
     while (list->header.options[list->listTop + list->cursorRow].value == BMPMENULIST_LABEL) {
         list->cursorRow++;
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(list->header.printWindow->window), list->header.bgColor);
+    GFL_BitmapFill(BmpWindow_GetBitmap(list->header.printWindow->window), list->header.bgColor);
     BmpMenuList_PrintOptions(list, list->listTop, 0, list->header.maxShown, TRUE);
     BmpMenuList_CallCursorCallback(list, TRUE);
     return list;
@@ -111,7 +111,7 @@ s32 BmpMenuList_Update(BmpMenuList *list) {
     u32 repeat = GCTX_HIDGetTypedKeys();
     u16 pageUp, pageDown;
 
-    list->moveDir = 0;
+    list->moveDirection = 0;
     if (list->wait != 0) {
         list->wait--;
         if (list->wait == 0) {
@@ -120,24 +120,24 @@ s32 BmpMenuList_Update(BmpMenuList *list) {
         return BMPMENULIST_NULL;
     }
     if (keys & PAD_BUTTON_A) {
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return list->header.options[list->listTop + list->cursorRow].value;
     }
     if (list->cancelDisabled == FALSE && (keys & PAD_BUTTON_B)) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return BMPMENULIST_CANCEL;
     }
     if (repeat & PAD_KEY_UP) {
         if (BmpMenuList_CycleCursor(list, TRUE, 1, FALSE) == FALSE) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
-            list->moveDir = 1;
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
+            list->moveDirection = 1;
         }
         return BMPMENULIST_NULL;
     }
     if (repeat & PAD_KEY_DOWN) {
         if (BmpMenuList_CycleCursor(list, TRUE, 1, TRUE) == FALSE) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
-            list->moveDir = 2;
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
+            list->moveDirection = 2;
         }
         return BMPMENULIST_NULL;
     }
@@ -158,15 +158,15 @@ s32 BmpMenuList_Update(BmpMenuList *list) {
     }
     if (pageUp) {
         if (BmpMenuList_CycleCursor(list, TRUE, list->header.maxShown, FALSE) == FALSE) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
-            list->moveDir = 3;
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
+            list->moveDirection = 3;
         }
         return BMPMENULIST_NULL;
     }
     if (pageDown) {
         if (BmpMenuList_CycleCursor(list, TRUE, list->header.maxShown, TRUE) == FALSE) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
-            list->moveDir = 4;
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
+            list->moveDirection = 4;
         }
         return BMPMENULIST_NULL;
     }
@@ -185,7 +185,7 @@ void BmpMenuList_Free(BmpMenuList *list, u16 *listTop, u16 *cursorRow) {
 }
 
 void BmpMenuList_Redraw(BmpMenuList *list) {
-    GFL_BitmapFill(BmpWin_GetBitmap(list->header.printWindow->window), list->header.bgColor);
+    GFL_BitmapFill(BmpWindow_GetBitmap(list->header.printWindow->window), list->header.bgColor);
     BmpMenuList_PrintOptions(list, list->listTop, 0, list->header.maxShown, TRUE);
     BmpMenuList_DrawCursor(list);
 }
@@ -207,7 +207,7 @@ void BmpMenuList_GetCursorIndex(BmpMenuList *list, u16 *index) {
     *index = list->listTop + list->cursorRow;
 }
 
-void BmpMenuList_GetPos(BmpMenuList *list, u16 *listTop, u16 *cursorRow) {
+void BmpMenuList_GetPosition(BmpMenuList *list, u16 *listTop, u16 *cursorRow) {
     if (listTop != NULL) {
         *listTop = list->listTop;
     }
@@ -284,7 +284,7 @@ static void BmpMenuList_PrintOption(BmpMenuList *list, const StrBuf *text, u8 x,
                               PRINT_COLOR(list->override.fgColor, list->override.shadowColor, list->override.bgColor));
         } else {
             GFL_TextRendererDrawToBitmapEx(
-                BmpWin_GetBitmap(list->header.printWindow->window), x, y, text, list->header.font,
+                BmpWindow_GetBitmap(list->header.printWindow->window), x, y, text, list->header.font,
                 PRINT_COLOR(list->override.fgColor, list->override.shadowColor, list->override.bgColor));
         }
     } else {
@@ -296,11 +296,11 @@ static void BmpMenuList_PrintOption(BmpMenuList *list, const StrBuf *text, u8 x,
             // BmpMenuList_Create copied them, so it ignores any later BmpMenuList_SetColors
 #ifdef BUGFIX
             GFL_TextRendererDrawToBitmapEx(
-                BmpWin_GetBitmap(list->header.printWindow->window), x, y, text, list->header.font,
+                BmpWindow_GetBitmap(list->header.printWindow->window), x, y, text, list->header.font,
                 PRINT_COLOR(list->header.fgColor, list->header.shadowColor, list->header.bgColor));
 #else
             GFL_TextRendererDrawToBitmapEx(
-                BmpWin_GetBitmap(list->header.printWindow->window), x, y, text, list->header.font,
+                BmpWindow_GetBitmap(list->header.printWindow->window), x, y, text, list->header.font,
                 PRINT_COLOR(list->override.fgColor, list->override.shadowColor, list->override.bgColor));
 #endif
         }
@@ -323,8 +323,8 @@ static void BmpMenuList_PrintOptions(BmpMenuList *list, u16 index, u16 row, u16 
         } else {
             x = list->header.labelX;
         }
-        bitmap = BmpWin_GetBitmap(list->header.printWindow->window);
-        GFL_BitmapFillArea(bitmap, 0, 0, BmpWin_GetSizeX(list->header.printWindow->window) * 8,
+        bitmap = BmpWindow_GetBitmap(list->header.printWindow->window);
+        GFL_BitmapFillArea(bitmap, 0, 0, BmpWindow_GetSizeX(list->header.printWindow->window) * 8,
                            list->header.y + (row + 1) * rowHeight * 2, list->header.bgColor);
         y = list->header.y + row * rowHeight;
         if (list->header.printCallback != NULL) {
@@ -333,7 +333,7 @@ static void BmpMenuList_PrintOptions(BmpMenuList *list, u16 index, u16 row, u16 
         BmpMenuList_PrintOption(list, list->header.options[index - 1].text, x, y, FALSE);
         fill = list->header.bgColor;
         BmpWindow_ScrollChars(list->header.printWindow->window, SCROLL_UP, rowHeight, (fill << 4) | fill,
-                              GFL_BitmapGetWidth(BmpWin_GetBitmap(list->header.printWindow->window)) / 8 *
+                              GFL_BitmapGetWidth(BmpWindow_GetBitmap(list->header.printWindow->window)) / 8 *
                                   (rowHeight * 2 / 8));
     }
     count++;
@@ -373,7 +373,7 @@ static void BmpMenuList_DrawCursor(BmpMenuList *list) {
 static void BmpMenuList_EraseCursor(BmpMenuList *list, u16 row) {
     switch (list->header.cursorDisplay) {
     case BMPMENULIST_CURSOR_SHOW:
-        GFL_BitmapFillArea(BmpWin_GetBitmap(list->header.printWindow->window), list->header.cursorX, RowY(list, row),
+        GFL_BitmapFillArea(BmpWindow_GetBitmap(list->header.printWindow->window), list->header.cursorX, RowY(list, row),
                            list->header.fontSizeX, list->header.fontSizeY, list->header.bgColor);
         break;
     case BMPMENULIST_CURSOR_HIDE:
@@ -455,7 +455,7 @@ static void BmpMenuList_ScrollOptions(BmpMenuList *list, u8 count, BOOL movingDo
     u8 fill;
 
     if (count >= list->header.maxShown) {
-        GFL_BitmapFill(BmpWin_GetBitmap(list->header.printWindow->window), list->header.bgColor);
+        GFL_BitmapFill(BmpWindow_GetBitmap(list->header.printWindow->window), list->header.bgColor);
         BmpMenuList_PrintOptions(list, list->listTop, 0, list->header.maxShown, TRUE);
         return;
     }
@@ -499,7 +499,7 @@ static BOOL BmpMenuList_CycleCursor(BmpMenuList *list, u8 redraw, u8 count, u8 m
             BmpMenuList_EraseCursor(list, oldRow);
             BmpMenuList_DrawCursor(list);
             BmpMenuList_CallCursorCallback(list, FALSE);
-            BmpWin_FlushChar(list->header.printWindow->window);
+            BmpWindow_FlushChar(list->header.printWindow->window);
             break;
         case 2:
         case 3:
@@ -645,10 +645,10 @@ static void Bitmap_Scroll256(GFLBitmap *bitmap, u8 dir, u8 dist, u8 fill, u16 si
 
 // Scrolls the window's characters, tiles of them or all for 0
 static void BmpWindow_ScrollChars(BmpWin *window, u8 dir, u8 dist, u8 fill, u16 tiles) {
-    u8 bg = BmpWin_GetBGIndex(window);
-    GFLBitmap *bitmap = BmpWin_GetBitmap(window);
+    u8 bg = BmpWindow_GetBGIndex(window);
+    GFLBitmap *bitmap = BmpWindow_GetBitmap(window);
 
-    if (GFL_BGSysGetBGColorPaletteMode(bg) == GX_BG_COLORMODE_16) {
+    if (GFL_BGSystemGetBGColorPaletteMode(bg) == GX_BG_COLORMODE_16) {
         Bitmap_Scroll16(bitmap, dir, dist, fill, tiles * 0x20);
     } else {
         Bitmap_Scroll256(bitmap, dir, dist, fill, tiles * 0x40);

@@ -47,10 +47,10 @@ struct StaActPoke {
     u16 blinkTimer;
     // Whether it faces the other way
     BOOL flip;
-    MusPokeDraw *draw;
+    MusicalPokemonDraw *draw;
     u32 shadowActor;
     G3DResource *itemResource[9];
-    MusItemDraw *items[9];
+    MusicalItemDraw *items[9];
     MusicalPokemonEquip *equips[9];
     BOOL showItem[9];
     StagePokemonItemWork itemWork;

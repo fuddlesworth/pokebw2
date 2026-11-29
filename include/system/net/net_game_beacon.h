@@ -189,7 +189,7 @@ typedef union {
         u32 key;
     } gift;
     // Types 0x3c to 0x67: the Funfest mission's data (LinkFestival_FillMissionInfo)
-    FestMissionInfo missionInfo;
+    FunfestMissionInfo missionInfo;
     // Type 0x67's text, written over the mission's data after its first word
     struct {
         u32 padding00;
@@ -290,7 +290,7 @@ typedef struct {
     GameBeacon beacon;
     // Frames in the current type, which reverts to 0 after its lifetime
     s16 timer;
-    // Set by every change; GameBeaconSys_SendIfUpdated sends the beacon and clears it
+    // Set by every change; GameBeaconSystem_SendIfUpdated sends the beacon and clears it
     u8 updated;
 } GameBeaconSendSlot;
 
@@ -330,26 +330,26 @@ void GameBeaconSystem_Update(void);
 // Builds the game's beacon from the save
 void GameBeaconSystem_SetGameData(GameData *gameData);
 // Copies the game's beacon as it is sent
-void GameBeaconSys_GetSendBeacon(GameBeacon *dest);
-void GameBeaconSys_ToggleB2W2Only(void);
-void GameBeaconSys_SendIfUpdated(void);
+void GameBeaconSystem_GetSendBeacon(GameBeacon *dest);
+void GameBeaconSystem_ToggleB2W2Only(void);
+void GameBeaconSystem_SendIfUpdated(void);
 void GameBeaconSystem_SetNotice(u32 bit);
-void GameBeaconSys_ClearNotice(u32 bit);
-BOOL GameBeaconSys_CheckNotice(u32 bit);
+void GameBeaconSystem_ClearNotice(u32 bit);
+BOOL GameBeaconSystem_CheckNotice(u32 bit);
 // Logs a received beacon; FALSE if it was rejected or already seen
-BOOL GameBeaconSys_Receive(const GameBeacon *beacon);
+BOOL GameBeaconSystem_Receive(const GameBeacon *beacon);
 // The log's entry at index, and when it was received
 GameBeacon *GameBeaconSystem_GetLog(int index, GameBeaconTime *time);
 // The beacon received n-th, counting from the first
-GameBeacon *GameBeaconSys_GetRecent(u32 n);
-u32 GameBeaconSys_GetReceiveCount(void);
+GameBeacon *GameBeaconSystem_GetRecent(u32 n);
+u32 GameBeaconSystem_GetReceiveCount(void);
 // The first log entry at or after *index not yet shown, which it advances past that entry, or 30 when there is none
-int GameBeaconSys_GetNextNew(int *index);
+int GameBeaconSystem_GetNextNew(int *index);
 void GameBeaconSystem_ClearNew(int index);
 // Marks the log's entry from beacon's sender as not yet shown
 BOOL GameBeaconSystem_MarkNew(const GameBeacon *beacon);
 // The age of the logged beacon of a trainer, or 0xffff
-u16 GameBeaconSys_GetAge(u16 trainerId);
+u16 GameBeaconSystem_GetAge(u16 trainerId);
 // Refresh the beacon's header for a new type, sent to all versions or to Black 2 and White 2 only
 void GameBeaconSendSlot_Reset(GameBeaconSendSlot *slot);
 void GameBeaconSendSlot_ResetB2W2Only(GameBeaconSendSlot *slot);
@@ -362,34 +362,34 @@ BOOL GameBeacon_IsMissionType(const GameBeacon *beacon);
 // Whether the beacon's type is 0x3c to 0x66
 BOOL GameBeacon_HasMissionInfo(const GameBeacon *beacon);
 // 1 + LinkFestival_AddMissionScore's result while a Funfest mission is on, else 0
-u32 GameBeaconSys_AddMissionScore(u32 kind, u16 value);
+u32 GameBeaconSystem_AddMissionScore(u32 kind, u16 value);
 // Whether a beacon of type may replace the current one, by their priorities
-BOOL GameBeaconSys_CanSendType(u16 type);
+BOOL GameBeaconSystem_CanSendType(u16 type);
 // Whether species is one of the special Pokémon (legendaries and such)
 BOOL GameBeacon_IsSpecialSpecies(u16 species);
 void GameBeacon_StoreText(const StrBuf *str, u16 *dest);
 // Whether a received beacon changed the survey's results since the last call
-u8 GameBeaconSys_PopSurveyUpdated(void);
-void GameBeaconSys_SetSurveyAnswers(const u8 *answers);
-void GameBeaconSys_SetCountryRegion(u8 country, u8 region);
-void GameBeaconSys_SetSurveyRank(u8 rank);
+u8 GameBeaconSystem_PopSurveyUpdated(void);
+void GameBeaconSystem_SetSurveyAnswers(const u8 *answers);
+void GameBeaconSystem_SetCountryRegion(u8 country, u8 region);
+void GameBeaconSystem_SetSurveyRank(u8 rank);
 // Sets the C-Gear record, a sentence (CGearPhrases_Get)
-void GameBeaconSys_SetCGearRecord(const PMSData *record);
-void GameBeaconSys_SetTrainerView(u32 trainerView);
+void GameBeaconSystem_SetCGearRecord(const PMSData *record);
+void GameBeaconSystem_SetTrainerView(u32 trainerView);
 // Sets the greeting from the save, after the player changed it
-void GameBeaconSys_UpdateGreeting(void);
+void GameBeaconSystem_UpdateGreeting(void);
 // Sets the medal count that the game's beacon sends
-void GameBeaconSys_SetMedalCount(u8 count);
-void GameBeaconSys_SetFavoriteMedal(u32 value);
+void GameBeaconSystem_SetMedalCount(u8 count);
+void GameBeaconSystem_SetFavoriteMedal(u32 value);
 // Sends that the player caught species, of an effect encounter or a disguised Pokémon
-void GameBeaconSys_SendCapture(u16 species, BOOL effectEncounter, BOOL disguised);
+void GameBeaconSystem_SendCapture(u16 species, BOOL effectEncounter, BOOL disguised);
 // Sends a Funfest mission beacon for a defeated species, of an effect encounter or a disguised Pokémon
-void GameBeaconSys_SendDefeatMission(u16 species, BOOL effectEncounter, BOOL disguised);
+void GameBeaconSystem_SendDefeatMission(u16 species, BOOL effectEncounter, BOOL disguised);
 // Sends a beacon of type 0x10 with a battle Pokémon's nickname
-void GameBeaconSys_SendNickname(const StrBuf *nickname);
-void GameBeaconSys_SendEvolution(u16 species, const StrBuf *nickname);
+void GameBeaconSystem_SendNickname(const StrBuf *nickname);
+void GameBeaconSystem_SendEvolution(u16 species, const StrBuf *nickname);
 // Sends a beacon of type 0x23 with an item, or the Funfest mission's
-void GameBeaconSys_SendItemUse(u16 item);
+void GameBeaconSystem_SendItemUse(u16 item);
 void GameBeacon_SetZone(u16 zoneId, GameData *gameData);
 // Set the beacon's recent event, of kinds 0 to 4
 void GameBeacon_SetRecentKind0(GameBeacon *beacon, u16 species);
@@ -400,9 +400,9 @@ void GameBeacon_SetRecentKind4(GameBeacon *beacon, u16 trainerId);
 void GameBeacon_ClearRecent(GameBeacon *beacon);
 // Sends the Funfest mission beacon of type 0x3c
 void GameBeaconSystem_SendMission(void);
-void GameBeaconSys_SetAvenuePeople(JoinAvenuePersonList *list);
+void GameBeaconSystem_SetAvenuePeople(JoinAvenuePersonList *list);
 // Checks overlay 338; when the check fails, the received beacons are hidden every HBlank
-void GameBeaconSys_CheckGenuineCard(void);
+void GameBeaconSystem_CheckGenuineCard(void);
 
 // game_beacon_accessor.c: tables of received beacons and the readers of a beacon's fields
 

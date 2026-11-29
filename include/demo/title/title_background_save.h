@@ -15,9 +15,9 @@ void SaveControlInterrupt_Start(SaveControlInterrupt *interrupt);
 // While saving, returns the save control's SAVE_RESULT_*. Idle/paused return CONTINUE;
 // an already-finished or disabled task returns OK, even after an earlier NG.
 u32 SaveControlInterrupt_Update(SaveControlInterrupt *interrupt);
-void SaveControlIntr_Pause(SaveControlInterrupt *interrupt);
-void SaveControlIntr_Resume(SaveControlInterrupt *interrupt);
-BOOL SaveControlIntr_IsPausedOrDone(SaveControlInterrupt *interrupt);
+void SaveControlInterrupt_Pause(SaveControlInterrupt *interrupt);
+void SaveControlInterrupt_Resume(SaveControlInterrupt *interrupt);
+BOOL SaveControlInterrupt_IsPausedOrDone(SaveControlInterrupt *interrupt);
 void SaveControlInterrupt_Nop(SaveControlInterrupt *interrupt);
 BOOL SaveControlInterrupt_IsDone(SaveControlInterrupt *interrupt);
 

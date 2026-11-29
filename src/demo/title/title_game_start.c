@@ -138,13 +138,13 @@ static const TouchRectTable sDebugTouchRects = { {
     { TOUCH_RECT_END, 0, 0, 0 },
 } };
 
-static const BGSysVRAMConfig sDebugVRAMConfig = {
+static const BGSystemVRAMConfig sDebugVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,      GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_32K, GX_OBJVRAMMODE_CHAR_1D_32K,
 };
 
-static const BGSysLCDConfig sDebugLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static const BGSystemLCDConfig sDebugLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
 static const BGSetup sDebugBG3Setup = {
     0,
@@ -200,15 +200,15 @@ const GameProcFunctions DEBUG_GAME_START_PROC_FUNCTIONS = { DebugGameStart_Init,
                                                             DebugGameStart_Exit };
 
 void GameStart_NewGame(void) {
-    GCTX_ProcMgrReplaceProc(OVERLAY_ID(162), &NEW_GAME_PROC_FUNCTIONS, NULL);
+    GCTX_ProcManagerReplaceProc(OVERLAY_ID(162), &NEW_GAME_PROC_FUNCTIONS, NULL);
 }
 
 void GameStart_ContinueCGearOff(void) {
-    GCTX_ProcMgrReplaceProc(OVERLAY_ID(162), &CONTINUE_PROC_FUNCTIONS, (void *)CONTINUE_CGEAR_OFF);
+    GCTX_ProcManagerReplaceProc(OVERLAY_ID(162), &CONTINUE_PROC_FUNCTIONS, (void *)CONTINUE_CGEAR_OFF);
 }
 
 void GameStart_ContinueCGearOn(void) {
-    GCTX_ProcMgrReplaceProc(OVERLAY_ID(162), &CONTINUE_PROC_FUNCTIONS, (void *)CONTINUE_CGEAR_ON);
+    GCTX_ProcManagerReplaceProc(OVERLAY_ID(162), &CONTINUE_PROC_FUNCTIONS, (void *)CONTINUE_CGEAR_ON);
 }
 
 static BOOL NewGame_Init(GameProc *proc, u32 *state, void *param, void *work) {
@@ -247,10 +247,10 @@ static BOOL NewGame_Init(GameProc *proc, u32 *state, void *param, void *work) {
         seqs[nameEntryCount + i] = INTRO_SOUNDS[i];
     }
     GFL_OvlUnload(OVERLAY_ID(294));
-    wk->preloadedSeqs = GFL_SndBGMStack_Preload(seqs, nameEntryCount + introCount);
+    wk->preloadedSeqs = GFL_SoundBGMStack_Preload(seqs, nameEntryCount + introCount);
 
     // The intro's Pokémon
-    pokemonVoice = PokeVoice_Load(SPECIES_CINCCINO, 0, 64, 0, 0, 0, 0, 0);
+    pokemonVoice = PokemonVoice_Load(SPECIES_CINCCINO, 0, 64, 0, 0, 0, 0, 0);
     wk->pokemonVoice = pokemonVoice;
     wk->introParam.playerInfo = wk->newPlayerInfo;
     wk->introParam.config = wk->newConfig;
@@ -268,7 +268,7 @@ static BOOL NewGame_Main(GameProc *proc, u32 *state, void *param, void *work) {
     StrBuf *name;
 
     SaveControlInterrupt_Update(wk->saveTask);
-    procResult = GFL_ProcMgrUpdate(wk->procManager);
+    procResult = GFL_ProcManagerUpdate(wk->procManager);
     switch (*state) {
     case NEW_GAME_INTRO:
         QueueGameProc(wk->procManager, OVERLAY_ID(294), &INTRO_PROC_FUNCTIONS, &wk->introParam);
@@ -313,11 +313,11 @@ static BOOL NewGame_Main(GameProc *proc, u32 *state, void *param, void *work) {
         break;
     case NEW_GAME_RIVAL_NAME_ENTRY:
         // Hugh
-        msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_START, HEAPID_USER);
-        name = GFL_MsgDataLoadStrbufNew(msgData, 25);
-        GFL_StrBufCopy(wk->nameEntryParam->name, name);
-        GFL_StrBufFree(name);
-        GFL_MsgDataFree(msgData);
+        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_START, HEAPID_USER);
+        name = GFL_MessageDataLoadStringBufferNew(msgData, 25);
+        GFL_StringBufCopy(wk->nameEntryParam->name, name);
+        GFL_StringBufFree(name);
+        GFL_MessageDataFree(msgData);
         wk->nameEntryParam->mode = NAME_ENTRY_RIVAL;
         QueueGameProc(wk->procManager, OVERLAY_ID(280), &NAME_ENTRY_PROC_FUNCTIONS, wk->nameEntryParam);
         *state = NEW_GAME_WAIT_RIVAL_NAME_ENTRY;
@@ -329,7 +329,7 @@ static BOOL NewGame_Main(GameProc *proc, u32 *state, void *param, void *work) {
         *state = NEW_GAME_INTRO_RIVAL_NAMED;
         break;
     case NEW_GAME_INTRO_RIVAL_NAMED:
-        GFL_StrBufStoreString(wk->nameEntryParam->name, wk->rivalName, NELEMS(wk->rivalName));
+        GFL_StringBufStoreString(wk->nameEntryParam->name, wk->rivalName, NELEMS(wk->rivalName));
         wk->introParam.mode = INTRO_MODE_RIVAL_NAMED;
         QueueGameProc(wk->procManager, OVERLAY_ID(294), &INTRO_PROC_FUNCTIONS, &wk->introParam);
         *state = NEW_GAME_WAIT_INTRO_RIVAL_NAMED;
@@ -357,10 +357,10 @@ static BOOL NewGame_Main(GameProc *proc, u32 *state, void *param, void *work) {
 static BOOL NewGame_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     GameStartWork *wk = work;
     SaveControl *save = SaveControl_GetInstance();
-    VecFx32 spawnPos = { 0, 0, 0 };
+    VecFx32 spawnPosition = { 0, 0, 0 };
     GameSystemProcData *procData;
 
-    GFL_SndBGMStack_Unload(wk->preloadedSeqs);
+    GFL_SoundBGMStack_Unload(wk->preloadedSeqs);
     SaveControlInterrupt_Free(wk->saveTask);
     PlayerInfo_Copy(wk->newPlayerInfo, SaveControl_GetPlayerInfo(save));
     initConfig(wk->newConfig, (Config *)getTrainerDataBlkAddress(save));
@@ -369,10 +369,10 @@ static BOOL NewGame_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     GFL_HeapFree(wk->newConfig);
     FreeGameProcManager(wk->procManager);
     NewGame_ImportOutsideData(save);
-    procData = GameSystem_CreateProcData(GAME_ENTRYPOINT_OPENING, 0, &spawnPos, 0);
+    procData = GameSystem_CreateProcData(GAME_ENTRYPOINT_OPENING, 0, &spawnPosition, 0);
     NameEntryParam_Free(wk->nameEntryParam);
     GFL_ProcReleaseSubsystem(proc);
-    GCTX_ProcMgrReplaceProc(OVERLAY_NONE, &GAMESYSTEM_PROC_FUNCTIONS, procData);
+    GCTX_ProcManagerReplaceProc(OVERLAY_NONE, &GAMESYSTEM_PROC_FUNCTIONS, procData);
     return TRUE;
 }
 
@@ -398,7 +398,7 @@ static BOOL Continue_Main(GameProc *proc, u32 *state, void *param, void *work) {
     switch (*state) {
     case CONTINUE_STATE_CONFIGURE:
         if ((u32)param == CONTINUE_DEBUG) {
-            GCTX_ProcMgrQueueProc(OVERLAY_NONE, &DEBUG_GAME_START_PROC_FUNCTIONS, wk);
+            GCTX_ProcManagerQueueProc(OVERLAY_NONE, &DEBUG_GAME_START_PROC_FUNCTIONS, wk);
         } else if ((u32)param == CONTINUE_CGEAR_OFF) {
             Config_SetCGearOn(wk->config, FALSE);
         } else if ((u32)param == CONTINUE_CGEAR_ON) {
@@ -424,9 +424,9 @@ static BOOL Continue_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     gameInfoValues[0] = TrainerGameInfo_GetStartMenuFlags(wk->gameInfo);
     gameInfoValues[1] = TrainerGameInfo_GetKeyNotice(wk->gameInfo);
     SaveControl_Reload(save);
-    Config_ApplyMsgLanguage((Config *)getTrainerDataBlkAddress(save));
+    Config_ApplyMessageLanguage((Config *)getTrainerDataBlkAddress(save));
     SaveControl_GetPlayerLocation(save, &location);
-    GCTX_ProcMgrReplaceProc(
+    GCTX_ProcManagerReplaceProc(
         OVERLAY_NONE, &GAMESYSTEM_PROC_FUNCTIONS,
         GameSystem_CreateProcData(GAME_ENTRYPOINT_FIELD_CONTINUE, location.zoneId, &location.pos, location.rotation));
     Config_SetCGearOn(wk->config, cgearOn);
@@ -437,7 +437,7 @@ static BOOL Continue_Exit(GameProc *proc, u32 *state, void *param, void *work) {
 }
 
 static void NewGame_SetUpPlayer(PlayerInfo *info, StrBuf *name, u32 gender) {
-    copyTrainerNameFromStrbuf(info, name);
+    copyTrainerNameFromStringBuffer(info, name);
     setTrainerGender(info, gender);
     setIDAsUInt(info, GFL_RandomLCAlt(0xffffffff));
     PlayerInfo_SetUnionView(info, GFL_RandomMTRange(8) + getTrainerGender(info) * 8);
@@ -496,11 +496,11 @@ static BOOL DebugGameStart_Exit(GameProc *proc, u32 *state, void *param, void *w
 
     DebugGameStart_FreeWindows(wk);
     GFL_FontFree(wk->font);
-    BmpWin_FreeAllocator();
-    GFL_BGSysReleaseBG(3);
-    GFL_BGSysReleaseBG(1);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemReleaseBG(3);
+    GFL_BGSystemReleaseBG(1);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemFree();
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_DEBUG_GENDER_SELECT);
     return TRUE;
@@ -575,70 +575,70 @@ static BOOL DebugGameStart_Main(GameProc *proc, u32 *state, void *param, void *w
 static void DebugGameStart_InitBG(DebugGameStartWork *wk) {
     GX_SetMasterBrightness(-16);
     GXS_SetMasterBrightness(-16);
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
-    GFL_BGSysSetVRAMBanks(&sDebugVRAMConfig);
-    GFL_BGSysCreate(HEAPID_DEBUG_GENDER_SELECT);
-    GFL_BGSysSetLCDConfig(&sDebugLCDConfig);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
+    GFL_BGSystemSetVRAMBanks(&sDebugVRAMConfig);
+    GFL_BGSystemCreate(HEAPID_DEBUG_GENDER_SELECT);
+    GFL_BGSystemSetLCDConfig(&sDebugLCDConfig);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     DebugGameStart_CreateBG(&sDebugBG3Setup, 3);
     DebugGameStart_CreateBG(&sDebugBG1Setup, 1);
     DebugGameStart_CreateBG(&sDebugBG5Setup, 5);
-    BmpWin_InitAllocator(HEAPID_DEBUG_GENDER_SELECT);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 0, 0x20, HEAPID_DEBUG_GENDER_SELECT);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0, 0x20, HEAPID_DEBUG_GENDER_SELECT);
+    BmpWindow_InitAllocator(HEAPID_DEBUG_GENDER_SELECT);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0, 0x20, HEAPID_DEBUG_GENDER_SELECT);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0, 0x20, HEAPID_DEBUG_GENDER_SELECT);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, HEAPID_DEBUG_GENDER_SELECT);
-    LoadSysMsgBox(1, 1, 3, 0, HEAPID_DEBUG_GENDER_SELECT);
-    LoadSysMsgBox(1, 31, 4, 0, HEAPID_DEBUG_GENDER_SELECT);
-    LoadSysMsgBox(5, 1, 1, 0, HEAPID_DEBUG_GENDER_SELECT);
+    LoadSystemMessageBox(1, 1, 3, 0, HEAPID_DEBUG_GENDER_SELECT);
+    LoadSystemMessageBox(1, 31, 4, 0, HEAPID_DEBUG_GENDER_SELECT);
+    LoadSystemMessageBox(5, 1, 1, 0, HEAPID_DEBUG_GENDER_SELECT);
     *(vu16 *)HW_BG_PLTT = GX_RGB(12, 12, 31);
     *(vu16 *)HW_DB_BG_PLTT = GX_RGB(12, 12, 31);
     GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 0);
 }
 
 static void DebugGameStart_CreateBG(const BGSetup *setup, u8 bg) {
-    GFL_BGSysCreateBG(bg, setup, BGMODE_TEXT);
-    GFL_BGSysSetBGEnabled(bg, TRUE);
-    GFL_BGSysClearBG(bg);
-    GFL_BGSysLoadScr(bg);
+    GFL_BGSystemCreateBG(bg, setup, BGMODE_TEXT);
+    GFL_BGSystemSetBGEnabled(bg, TRUE);
+    GFL_BGSystemClearBG(bg);
+    GFL_BGSystemLoadScript(bg);
 }
 
 // The question on the sub screen, and the two answers on the main screen. The messages are those of system message
 // file 363: the questions from 0, and their answers from 5, two to a question
 static void DebugGameStart_CreateWindows(DebugGameStartWork *wk) {
     MsgData *msgData =
-        GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_START_DEBUG, HEAPID_DEBUG_GENDER_SELECT);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_START_DEBUG, HEAPID_DEBUG_GENDER_SELECT);
     StrBuf *stringBuffer;
     u8 i;
 
     wk->cursor = 0;
-    wk->questionWindow = BmpWin_CreateDynamic(5, 1, 19, 29, 4, 0, 1);
-    BmpWin_FlushMap(wk->questionWindow);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->questionWindow), 15);
-    stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, wk->question);
-    BmpWin_DrawFrame(wk->questionWindow, WINFRAME_TRANSFER_NOW, 1, 1);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->questionWindow), 2, 2, stringBuffer, wk->font);
-    GFL_StrBufFree(stringBuffer);
-    BmpWin_FlushChar(wk->questionWindow);
+    wk->questionWindow = BmpWindow_CreateDynamic(5, 1, 19, 29, 4, 0, 1);
+    BmpWindow_FlushMap(wk->questionWindow);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->questionWindow), 15);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, wk->question);
+    BmpWindow_DrawFrame(wk->questionWindow, WINFRAME_TRANSFER_NOW, 1, 1);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(wk->questionWindow), 2, 2, stringBuffer, wk->font);
+    GFL_StringBufFree(stringBuffer);
+    BmpWindow_FlushChar(wk->questionWindow);
     for (i = 0; i < 2; i++) {
-        wk->answerWindows[i] = BmpWin_CreateDynamic(1, 6, 12 + i * 4, 20, 2, 0, 1);
-        BmpWin_FlushMap(wk->answerWindows[i]);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->answerWindows[i]), 15);
-        stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, 5 + i + wk->question * 2);
-        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->answerWindows[i]), 2, 2, stringBuffer, wk->font);
-        GFL_StrBufFree(stringBuffer);
-        BmpWin_FlushChar(wk->answerWindows[i]);
+        wk->answerWindows[i] = BmpWindow_CreateDynamic(1, 6, 12 + i * 4, 20, 2, 0, 1);
+        BmpWindow_FlushMap(wk->answerWindows[i]);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->answerWindows[i]), 15);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, 5 + i + wk->question * 2);
+        GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(wk->answerWindows[i]), 2, 2, stringBuffer, wk->font);
+        GFL_StringBufFree(stringBuffer);
+        BmpWindow_FlushChar(wk->answerWindows[i]);
     }
-    GFL_MsgDataFree(msgData);
+    GFL_MessageDataFree(msgData);
     DebugGameStart_DrawCursor(wk);
 }
 
 static void DebugGameStart_FreeWindows(DebugGameStartWork *wk) {
     u8 i;
 
-    BmpWin_Free(wk->questionWindow);
+    BmpWindow_Free(wk->questionWindow);
     for (i = 0; i < 2; i++) {
-        BmpWin_Free(wk->answerWindows[i]);
+        BmpWindow_Free(wk->answerWindows[i]);
     }
 }
 
@@ -648,9 +648,9 @@ static void DebugGameStart_DrawCursor(DebugGameStartWork *wk) {
 
     for (i = 0; i < 2; i++) {
         if (i == wk->cursor) {
-            BmpWin_DrawFrame(wk->answerWindows[i], WINFRAME_TRANSFER_NOW, 1, 3);
+            BmpWindow_DrawFrame(wk->answerWindows[i], WINFRAME_TRANSFER_NOW, 1, 3);
         } else {
-            BmpWin_DrawFrame(wk->answerWindows[i], WINFRAME_TRANSFER_NOW, 31, 4);
+            BmpWindow_DrawFrame(wk->answerWindows[i], WINFRAME_TRANSFER_NOW, 31, 4);
         }
     }
 }
@@ -663,11 +663,11 @@ static u32 DebugGameStart_UpdateMenu(DebugGameStartWork *wk) {
     if ((GCTX_HIDGetPressedKeys() & PAD_KEY_UP) || (GCTX_HIDGetPressedKeys() & PAD_KEY_DOWN)) {
         wk->cursor = wk->cursor == 0 ? 1 : 0;
         DebugGameStart_DrawCursor(wk);
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
         answer = DEBUG_MENU_FIRST;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         if (wk->cursor != 0) {
             answer = DEBUG_MENU_SECOND;
         }
@@ -679,7 +679,7 @@ static u32 DebugGameStart_UpdateMenu(DebugGameStartWork *wk) {
         touched = GFL_HIDGetTouchPressedRect(table.rects);
     }
     if (touched != TOUCH_RECT_NONE) {
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         if (touched == 0) {
             return DEBUG_MENU_FIRST;
         }

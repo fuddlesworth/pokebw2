@@ -59,7 +59,7 @@ void GFL_TextPrintDrawIndices(const u16 *indices, TextPrintParam *param) {
     sTextPrint->y = param->y;
     GFL_SystemFontSetColorIndices(param->fgColor, param->bgColor);
     glyph = GFL_BitmapWrap(sTextPrint->glyph, 1, 1, 0x20, HEAPID_SYSTEM);
-    terminator = GFL_StrBufGetTerminator();
+    terminator = GFL_StringBufGetTerminator();
     while ((c = *indices) != terminator) {
         indices++;
         switch (c) {
@@ -116,7 +116,7 @@ void GFL_TextPrintStringToIndices(const char *str, u16 *dest, int max) {
             count++;
         }
     }
-    *dest = GFL_StrBufGetTerminator();
+    *dest = GFL_StringBufGetTerminator();
 }
 
 u16 GFL_TextPrintASCIIToIndex(u16 c) {

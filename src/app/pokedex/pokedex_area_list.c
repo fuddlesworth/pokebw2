@@ -250,7 +250,8 @@ static PokedexAreaListWork *PokedexAreaList_CreateWork(GameProc *proc, PokedexHa
 
     MI_CpuFill8(wk, 0, sizeof(PokedexAreaListWork));
     wk->param = param;
-    wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_HABITAT, HEAPID_POKEDEX_AREA_LIST);
+    wk->msgData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_HABITAT, HEAPID_POKEDEX_AREA_LIST);
     wk->habitatSave = SaveControl_GetPokedexHabitatSave(GameData_GetSaveControl(param->gameData));
     wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_POKEDEX_AREA_LIST);
     return wk;
@@ -258,7 +259,7 @@ static PokedexAreaListWork *PokedexAreaList_CreateWork(GameProc *proc, PokedexHa
 
 static void PokedexAreaList_FreeWork(GameProc *proc, PokedexAreaListWork *wk) {
     GFL_WordSetSystemFree(wk->wordSet);
-    GFL_MsgDataFree(wk->msgData);
+    GFL_MessageDataFree(wk->msgData);
     GFL_ProcReleaseSubsystem(proc);
 }
 
@@ -411,7 +412,7 @@ static void PokedexAreaList_StateList(PokedexAreaListWork *wk) {
         PokedexAreaListView_GetListSelected(&wk->view);
         PokedexAreaList_SetResult(wk, POKEDEX_AREA_LIST_RESULT_AREA);
         PokedexAreaList_SetState(wk, STATE_DECIDE, STATE_PARAM_NORMAL);
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         break;
     case FRAMELIST_CURSOR_SHOWN:
     case FRAMELIST_CURSOR_MOVE:
@@ -429,7 +430,7 @@ static void PokedexAreaList_StateButton(PokedexAreaListWork *wk) {
         PokedexAreaListView_SetActorAnim(&wk->view, wk->buttonActor, wk->buttonAnim);
         wk->step++;
     case BUTTON_WAIT:
-        if (!ClActor_IsAnimActive(PokedexAreaListView_GetActor(&wk->view, wk->buttonActor)) ||
+        if (!CellActor_IsAnimActive(PokedexAreaListView_GetActor(&wk->view, wk->buttonActor)) ||
             wk->stateParam == STATE_PARAM_NO_WAIT) {
             PokedexAreaList_SetState(wk, wk->nextState, wk->nextStateParam);
         }
@@ -449,7 +450,7 @@ static BOOL PokedexAreaList_Input(PokedexAreaListWork *wk) {
         PokedexAreaListView_GetListSelected(&wk->view);
         PokedexAreaList_SetResult(wk, POKEDEX_AREA_LIST_RESULT_AREA);
         PokedexAreaList_SetState(wk, STATE_DECIDE, STATE_PARAM_NORMAL);
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         break;
     case TOUCH_MARK_RIGHT:
     case TOUCH_MARK_RIGHT + 1:
@@ -464,7 +465,7 @@ static BOOL PokedexAreaList_Input(PokedexAreaListWork *wk) {
             PokedexAreaList_SetResult(wk, POKEDEX_AREA_LIST_RESULT_AREA);
             PokedexAreaListView_SetListCursor(&wk->view, row);
             PokedexAreaList_SetState(wk, STATE_DECIDE, STATE_PARAM_NORMAL);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         }
         break;
     case TOUCH_MARK_MIDDLE:
@@ -480,7 +481,7 @@ static BOOL PokedexAreaList_Input(PokedexAreaListWork *wk) {
             PokedexAreaList_SetResult(wk, POKEDEX_AREA_LIST_RESULT_AREA);
             PokedexAreaListView_SetListCursor(&wk->view, row);
             PokedexAreaList_SetState(wk, STATE_DECIDE, STATE_PARAM_NORMAL);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         }
         break;
     case TOUCH_MARK_LEFT:
@@ -496,11 +497,11 @@ static BOOL PokedexAreaList_Input(PokedexAreaListWork *wk) {
             PokedexAreaList_SetResult(wk, POKEDEX_AREA_LIST_RESULT_AREA);
             PokedexAreaListView_SetListCursor(&wk->view, row);
             PokedexAreaList_SetState(wk, STATE_DECIDE, STATE_PARAM_NORMAL);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         }
         break;
     case TOUCH_MODE:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         PokedexAreaList_SetResult(wk, POKEDEX_AREA_LIST_RESULT_REGIONAL);
         PokedexAreaListView_SetActorAnim(&wk->view, POKEDEX_AREA_LIST_OBJ_MODE_HABITAT, 13);
         if (wk->nationalObtained == TRUE) {
@@ -512,24 +513,24 @@ static BOOL PokedexAreaList_Input(PokedexAreaListWork *wk) {
                                     STATE_PARAM_NORMAL);
         break;
     case TOUCH_EXIT:
-        GFL_SndSEPlay(SEQ_SE_CLOSE1);
+        GFL_SoundSEPlay(SEQ_SE_CLOSE1);
         PokedexAreaList_SetResult(wk, POKEDEX_AREA_LIST_RESULT_EXIT);
         PokedexAreaList_StartButton(wk, POKEDEX_AREA_LIST_OBJ_EXIT, 8, STATE_FADE_OUT, STATE_PARAM_NORMAL,
                                     STATE_PARAM_NORMAL);
         break;
     case TOUCH_SHORTCUT:
-        GFL_SndSEPlay(SEQ_SE_SYS_07);
+        GFL_SoundSEPlay(SEQ_SE_SYS_07);
         PokedexAreaList_ToggleShortcut(wk);
         break;
     case TOUCH_RETURN:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         PokedexAreaList_SetResult(wk, POKEDEX_AREA_LIST_RESULT_RETURN);
         PokedexAreaList_StartButton(wk, POKEDEX_AREA_LIST_OBJ_RETURN, 9, STATE_FADE_OUT, STATE_PARAM_NORMAL,
                                     STATE_PARAM_NORMAL);
         break;
     case TOUCH_MODE_UPPER:
         if (wk->nationalObtained == TRUE) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             PokedexAreaList_SetResult(wk, POKEDEX_AREA_LIST_RESULT_REGIONAL);
             PokedexAreaListView_SetActorAnim(&wk->view, POKEDEX_AREA_LIST_OBJ_MODE_HABITAT, 13);
             PokedexAreaList_StartButton(wk, POKEDEX_AREA_LIST_OBJ_MODE_UPPER, 42, STATE_FADE_OUT, STATE_PARAM_NORMAL,
@@ -537,7 +538,7 @@ static BOOL PokedexAreaList_Input(PokedexAreaListWork *wk) {
         }
         break;
     case TOUCH_MODE_LOWER:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         if (wk->nationalObtained == TRUE) {
             PokedexAreaList_SetResult(wk, POKEDEX_AREA_LIST_RESULT_NATIONAL);
         } else {
@@ -551,20 +552,20 @@ static BOOL PokedexAreaList_Input(PokedexAreaListWork *wk) {
         break;
     case TOUCH_NONE:
         if (keys & PAD_BUTTON_X) {
-            GFL_SndSEPlay(SEQ_SE_CLOSE1);
+            GFL_SoundSEPlay(SEQ_SE_CLOSE1);
             PokedexAreaList_SetResult(wk, POKEDEX_AREA_LIST_RESULT_EXIT);
             PokedexAreaList_StartButton(wk, POKEDEX_AREA_LIST_OBJ_EXIT, 8, STATE_FADE_OUT, STATE_PARAM_NORMAL,
                                         STATE_PARAM_NORMAL);
         } else if (keys & PAD_BUTTON_B) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             PokedexAreaList_SetResult(wk, POKEDEX_AREA_LIST_RESULT_RETURN);
             PokedexAreaList_StartButton(wk, POKEDEX_AREA_LIST_OBJ_RETURN, 9, STATE_FADE_OUT, STATE_PARAM_NORMAL,
                                         STATE_PARAM_NORMAL);
         } else if (keys & PAD_BUTTON_Y) {
-            GFL_SndSEPlay(SEQ_SE_SYS_07);
+            GFL_SoundSEPlay(SEQ_SE_SYS_07);
             PokedexAreaList_ToggleShortcut(wk);
         } else if (keys & PAD_BUTTON_SELECT) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             PokedexAreaList_SetResult(wk, POKEDEX_AREA_LIST_RESULT_REGIONAL);
             if (wk->nationalObtained == TRUE) {
                 PokedexAreaListView_SetActorAnim(&wk->view, POKEDEX_AREA_LIST_OBJ_MODE_UPPER, 14);
@@ -603,8 +604,8 @@ static void PokedexAreaList_StateDecide(PokedexAreaListWork *wk) {
     case DECIDE_START: {
         CellActor *frame = PokedexAreaListView_GetActor(&wk->view, POKEDEX_AREA_LIST_OBJ_MARK_FRAME);
 
-        ClActor_SetSequence(frame, ClActor_GetSequence(frame) + 1);
-        ClActor_SetAutoAnim(frame, TRUE);
+        CellActor_SetSequence(frame, CellActor_GetSequence(frame) + 1);
+        CellActor_SetAutoAnim(frame, TRUE);
         PokedexAreaListView_SetActorAnim(&wk->view, POKEDEX_AREA_LIST_OBJ_DECIDE, 40);
     }
     case DECIDE_FLASH_2:
@@ -645,40 +646,40 @@ static void PokedexAreaList_SetListResult(PokedexAreaListWork *wk, s32 result) {
 }
 
 static void PokedexAreaList_PrintHeading(PokedexAreaListWork *wk) {
-    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_HabitatList);
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokedexHabitat_Text_HabitatList);
 
     PokedexAreaListView_Print(POKEDEX_AREA_LIST_WINDOW_SUB, stringBuffer, &wk->view, 8, 4, 256, 16,
                               PRINT_COLOR(14, 15, 0));
-    GFL_StrBufFree(stringBuffer);
+    GFL_StringBufFree(stringBuffer);
 }
 
 // Prints the names of the buttons at the left: the habitats' at the bottom, and above it the Pokédex's lists
 static void PokedexAreaList_PrintModes(PokedexAreaListWork *wk) {
-    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_Habitat);
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokedexHabitat_Text_Habitat);
 
     PokedexAreaListView_Print(POKEDEX_AREA_LIST_WINDOW_MAIN, stringBuffer, &wk->view, 2, 149, 40, 16,
                               PRINT_COLOR(15, 2, 1));
-    GFL_StrBufFree(stringBuffer);
+    GFL_StringBufFree(stringBuffer);
     if (wk->nationalObtained == TRUE) {
-        stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_Unova);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokedexHabitat_Text_Unova);
         PokedexAreaListView_Print(POKEDEX_AREA_LIST_WINDOW_MAIN, stringBuffer, &wk->view, 2, 103, 40, 16,
                                   PRINT_COLOR(15, 2, 1));
-        GFL_StrBufFree(stringBuffer);
-        stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_National);
+        GFL_StringBufFree(stringBuffer);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokedexHabitat_Text_National);
         PokedexAreaListView_Print(POKEDEX_AREA_LIST_WINDOW_MAIN, stringBuffer, &wk->view, 2, 126, 40, 16,
                                   PRINT_COLOR(15, 2, 1));
-        GFL_StrBufFree(stringBuffer);
+        GFL_StringBufFree(stringBuffer);
     } else {
-        stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_Unova);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokedexHabitat_Text_Unova);
         PokedexAreaListView_Print(POKEDEX_AREA_LIST_WINDOW_MAIN, stringBuffer, &wk->view, 2, 126, 40, 16,
                                   PRINT_COLOR(15, 2, 1));
-        GFL_StrBufFree(stringBuffer);
-        ClActor_SetVisible(PokedexAreaListView_GetActor(&wk->view, POKEDEX_AREA_LIST_OBJ_MODE_UPPER), FALSE);
+        GFL_StringBufFree(stringBuffer);
+        CellActor_SetVisible(PokedexAreaListView_GetActor(&wk->view, POKEDEX_AREA_LIST_OBJ_MODE_UPPER), FALSE);
     }
 }
 
 static void PokedexAreaList_LoadNationalObtained(PokedexAreaListWork *wk) {
-    wk->nationalObtained = PokeDex_IsNationalObtained(GameData_GetPokedex(wk->param->gameData));
+    wk->nationalObtained = PokemonDex_IsNationalObtained(GameData_GetPokedex(wk->param->gameData));
 }
 
 static void PokedexAreaList_InitModes(PokedexAreaListWork *wk) {

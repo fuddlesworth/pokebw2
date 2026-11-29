@@ -111,16 +111,16 @@ void FieldEffectLeaves_Start(FieldEffects *effects, FieldActor *actor) {
     VecFx32 pos;
     LeavesTaskParams params;
     fx32 height;
-    s16 gx = GetGPosX(actor);
-    s16 gz = GetGPosZ(actor);
+    s16 gx = GetGPositionX(actor);
+    s16 gz = GetGPositionZ(actor);
     u16 dir;
 
-    CopyActorWPos(actor, &pos);
+    CopyActorWPosition(actor, &pos);
     ConvGXZToVector(gx, gz, &pos);
     height = 0;
     GetHeightFromMap(actor, &pos, &height);
     pos.y = height;
-    dir = GetActorFaceDir(actor);
+    dir = GetActorFaceDirection(actor);
     params.effect = FieldEffects_GetHandleData(effects, FIELD_EFFECT_LEAVES);
     params.actor = actor;
     params.pos = pos;
@@ -183,7 +183,7 @@ static GameEvent *EventLeafPileStuck_Create(GameEvent *parent, GameSystem *gsys)
     GameEvent *event;
     LeafPileStuckWork *work;
 
-    FieldPlayer_GetWPos(player, &pos);
+    FieldPlayer_GetWPosition(player, &pos);
     event = GameEvent_Create(gsys, parent, EventLeafPileStuck_Callback, sizeof(LeafPileStuckWork));
     work = GameEvent_GetData(event);
     work->args.field = field;
@@ -210,7 +210,7 @@ static GameEventReturnCode EventLeafPileStuck_Callback(GameEvent *event, u32 *st
         }
         break;
     case LEAF_PILE_STATE_RESET_FORM:
-        FieldPlayer_SetSpecialSeq(work->args.player, 1);
+        FieldPlayer_SetSpecialSequence(work->args.player, 1);
         FieldPlayer_FinishFormChange(work->args.player);
         *state = LEAF_PILE_STATE_START_LEAVES;
         break;
@@ -223,7 +223,7 @@ static GameEventReturnCode EventLeafPileStuck_Callback(GameEvent *event, u32 *st
             work->y = work->targetY;
             *state = LEAF_PILE_STATE_STRUGGLE;
         }
-        FieldPlayer_GetWPos(work->args.player, &pos);
+        FieldPlayer_GetWPosition(work->args.player, &pos);
         pos.y = work->y;
         FieldPlayer_SetWPosition(work->args.player, &pos);
         break;
@@ -231,32 +231,32 @@ static GameEventReturnCode EventLeafPileStuck_Callback(GameEvent *event, u32 *st
         actor = FieldPlayer_GetActor(work->args.player);
         keys = GCTX_HIDGetHeldKeys();
         if (keys & PAD_KEY_UP) {
-            FldAct_SetAcmd(actor, ACTION_COMMAND_STAY_WALK_4F + DIR_UP);
+            FieldActor_SetActionCommand(actor, ACTION_COMMAND_STAY_WALK_4F + DIR_UP);
         }
         if (keys & PAD_KEY_DOWN) {
-            FldAct_SetAcmd(actor, ACTION_COMMAND_STAY_WALK_4F + DIR_DOWN);
+            FieldActor_SetActionCommand(actor, ACTION_COMMAND_STAY_WALK_4F + DIR_DOWN);
         }
         if (keys & PAD_KEY_LEFT) {
-            FldAct_SetAcmd(actor, ACTION_COMMAND_STAY_WALK_4F + DIR_LEFT);
+            FieldActor_SetActionCommand(actor, ACTION_COMMAND_STAY_WALK_4F + DIR_LEFT);
         }
         if (keys & PAD_KEY_RIGHT) {
-            FldAct_SetAcmd(actor, ACTION_COMMAND_STAY_WALK_4F + DIR_RIGHT);
+            FieldActor_SetActionCommand(actor, ACTION_COMMAND_STAY_WALK_4F + DIR_RIGHT);
         }
         if (work->frames++ > 40) {
             *state = LEAF_PILE_STATE_LEAVE;
         }
         break;
     case LEAF_PILE_STATE_LEAVE: {
-        u32 dir = FieldPlayer_GetFaceDir(work->args.player);
+        u32 dir = FieldPlayer_GetFaceDirection(work->args.player);
 
         actor = FieldPlayer_GetActor(work->args.player);
-        FldAct_SetAcmd(actor, dir + 0x30);
+        FieldActor_SetActionCommand(actor, dir + 0x30);
         CheckRecalcActorY(actor);
         *state = LEAF_PILE_STATE_WAIT_LEAVE;
         break;
     }
     case LEAF_PILE_STATE_WAIT_LEAVE:
-        if (FieldPlayer_CheckAnimePaused(work->args.player) == TRUE) {
+        if (FieldPlayer_CheckAnimPaused(work->args.player) == TRUE) {
             *state = LEAF_PILE_STATE_END;
         }
         break;

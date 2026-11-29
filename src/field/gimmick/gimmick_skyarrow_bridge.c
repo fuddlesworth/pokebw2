@@ -122,14 +122,14 @@ void SkyarrowBridge_Setup(Field *field) {
     heapId = Field_GetHeapID(field);
     system = Field_GetExpObjSystem(field);
     LoadFieldExpandObjData(system, &sSceneSetup, 0);
-    FieldExpObj_SetAnm(system, 0, 4, 0, TRUE);
-    anm = FieldExpObj_GetAnmInfo(system, 0, 4, 0);
-    FieldExpObjAnm_SetPaused(anm, FALSE);
-    FieldExpObjAnm_SetLooped(anm, TRUE);
+    FieldExpObj_SetAnim(system, 0, 4, 0, TRUE);
+    anm = FieldExpObj_GetAnimInfo(system, 0, 4, 0);
+    FieldExpObjAnim_SetPaused(anm, FALSE);
+    FieldExpObjAnim_SetLooped(anm, TRUE);
     work = Field_AllocGimmickWorkBlock(field, 0, heapId, sizeof(GimmickWork));
     SkyarrowBridge_Init(work, field);
     SkyarrowBridge_LoadFrames(work, field);
-    ISS3DSoundSys_ReqChangeMasterVolume(work->soundSystem, 127);
+    InteractiveSound3DSoundSystem_RequestChangeMasterVolume(work->soundSystem, 127);
 }
 
 void SkyarrowBridge_End(Field *field) {
@@ -137,8 +137,8 @@ void SkyarrowBridge_End(Field *field) {
     GimmickWork *work;
 
     work = Field_GetGimmickWorkBlock(field, 0);
-    ISS3DSoundSys_ReqChangeMasterVolume(work->soundSystem, 0);
-    GFL_SndBGMSetVolume(work->bgmParams.trackMask, 0);
+    InteractiveSound3DSoundSystem_RequestChangeMasterVolume(work->soundSystem, 0);
+    GFL_SoundBGMSetVolume(work->bgmParams.trackMask, 0);
     SkyarrowBridge_SaveFrames(work, field);
     for (i = 0; i < OBJ_COUNT; i++) {
         FieldSoundEmitter_Free(work->emitters[i]);
@@ -157,7 +157,7 @@ void SkyarrowBridge_Update(Field *field) {
     camera = Field_GetCameraSystem(field);
     FieldCamera_CoordsGetEye(camera, &eye);
     FieldCamera_CoordsGetTarget(camera, &target);
-    ISS3DSoundSys_SetListener(work->soundSystem, &eye, &target);
+    InteractiveSound3DSoundSystem_SetListener(work->soundSystem, &eye, &target);
     for (i = 0; i < OBJ_COUNT; i++) {
         if (work->waits[i] > 0) {
             if (--work->waits[i] <= 0) {
@@ -193,9 +193,9 @@ static void SkyarrowBridge_Init(GimmickWork *work, Field *field) {
     system = Field_GetExpObjSystem(field);
     work->heapId = heapId;
     work->bgmVolume = 0;
-    work->soundSystem = ISS_Get3DSoundSys(GameSystem_GetISS(Field_GetGameSystem(field)));
+    work->soundSystem = InteractiveSound_Get3DSoundSystem(GameSystem_GetInteractiveSound(Field_GetGameSystem(field)));
 
-    params = GFL_ArcSysReadHeapNew(ARCID_SKYARROW_BRIDGE, 1, heapId);
+    params = GFL_ArcSystemReadHeapNew(ARCID_SKYARROW_BRIDGE, 1, heapId);
     emitter = FieldSoundEmitter_CreateAndSet(field, FieldExpObj_GetActorMatrixPtr(system, 0, 0), 8,
                                              params->range * FX32_ONE, params->volume);
     FieldSoundEmitter_BindMotionCurve(emitter, ARCID_SKYARROW_BRIDGE, 3, 10);
@@ -206,7 +206,7 @@ static void SkyarrowBridge_Init(GimmickWork *work, Field *field) {
     FieldSoundEmitter_BindMotionCurve(emitter, ARCID_SKYARROW_BRIDGE, 5, 10);
     work->emitters[1] = emitter;
 
-    params = GFL_ArcSysReadHeapNew(ARCID_SKYARROW_BRIDGE, 6, heapId);
+    params = GFL_ArcSystemReadHeapNew(ARCID_SKYARROW_BRIDGE, 6, heapId);
     emitter = FieldSoundEmitter_CreateAndSet(field, FieldExpObj_GetActorMatrixPtr(system, 0, 2), 9,
                                              params->range * FX32_ONE, params->volume);
     FieldSoundEmitter_BindMotionCurve(emitter, ARCID_SKYARROW_BRIDGE, 8, 10);
@@ -217,7 +217,7 @@ static void SkyarrowBridge_Init(GimmickWork *work, Field *field) {
     FieldSoundEmitter_BindMotionCurve(emitter, ARCID_SKYARROW_BRIDGE, 10, 10);
     work->emitters[3] = emitter;
 
-    params = GFL_ArcSysReadHeapNew(ARCID_SKYARROW_BRIDGE, 12, heapId);
+    params = GFL_ArcSystemReadHeapNew(ARCID_SKYARROW_BRIDGE, 12, heapId);
     emitter = FieldSoundEmitter_CreateAndSet(field, FieldExpObj_GetActorMatrixPtr(system, 0, 4), 7,
                                              params->range * FX32_ONE, params->volume);
     FieldSoundEmitter_BindMotionCurve(emitter, ARCID_SKYARROW_BRIDGE, 11, 10);
@@ -238,7 +238,7 @@ static void SkyarrowBridge_LoadWaitRanges(GimmickWork *work) {
     ObjWaitRange *range;
 
     for (i = 0; i < OBJ_COUNT; i++) {
-        range = GFL_ArcSysReadHeapNew(ARCID_SKYARROW_BRIDGE, fileIds[i], work->heapId);
+        range = GFL_ArcSystemReadHeapNew(ARCID_SKYARROW_BRIDGE, fileIds[i], work->heapId);
         work->waitMin[i] = range->min;
         work->waitMax[i] = range->max;
         GFL_HeapFree(range);
@@ -246,7 +246,7 @@ static void SkyarrowBridge_LoadWaitRanges(GimmickWork *work) {
 }
 
 static void SkyarrowBridge_LoadBGMParams(GimmickWork *work) {
-    GFL_ArcSysReadRange(&work->bgmParams, ARCID_SKYARROW_BRIDGE, 0, 0, sizeof(BGMParams));
+    GFL_ArcSystemReadRange(&work->bgmParams, ARCID_SKYARROW_BRIDGE, 0, 0, sizeof(BGMParams));
 }
 
 // The gimmick state keeps each object's frame on its curve while the zone is unloaded
@@ -281,7 +281,7 @@ static void SkyarrowBridge_RestartObj(GimmickWork *work, s32 obj) {
 }
 
 static void SkyarrowBridge_ApplyBGMVolume(GimmickWork *work) {
-    GFL_SndBGMSetVolume(work->bgmParams.trackMask, work->bgmVolume);
+    GFL_SoundBGMSetVolume(work->bgmParams.trackMask, work->bgmVolume);
 }
 
 static void SkyarrowBridge_UpdateBGMVolume(GimmickWork *work, Field *field) {
@@ -338,16 +338,16 @@ static void PassingSE_Update(PassingSE *se, FieldCamera *camera, FieldPlayer *pl
     u32 seNumber;
 
     if (se->state == PASSING_SE_PLAYING || se->state == PASSING_SE_FADING_OUT) {
-        if (!GFL_SndPlayerIsActive(GFL_SndSeqGetPlayerIndex(SEQ_SE_FLD_171))) {
+        if (!GFL_SoundPlayerIsActive(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_FLD_171))) {
             se->state = PASSING_SE_IDLE;
         }
         if (se->state == PASSING_SE_FADING_OUT) {
             se->fadeVolume -= 16;
             if (se->fadeVolume < 0) {
-                GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(se->se));
+                GFL_SoundPlayerStop(GFL_SoundSequenceGetPlayerIndex(se->se));
                 se->state = PASSING_SE_IDLE;
             } else {
-                GFL_SndPlayerSetVolume(GFL_SndSeqGetPlayerIndex(se->se), se->fadeVolume);
+                GFL_SoundPlayerSetVolume(GFL_SoundSequenceGetPlayerIndex(se->se), se->fadeVolume);
             }
         }
     }
@@ -381,7 +381,7 @@ static void PassingSE_Update(PassingSE *se, FieldCamera *camera, FieldPlayer *pl
         }
         if ((eye.z < border && se->previousEyeZ > border) || (eye.z > border && se->previousEyeZ < border)) {
             if (se->eyeY[se->head] - eye.y >= FX32_CONST(100)) {
-                GFL_SndSEPlay(seNumber);
+                GFL_SoundSEPlay(seNumber);
                 se->state = PASSING_SE_PLAYING;
                 se->se = seNumber;
             }

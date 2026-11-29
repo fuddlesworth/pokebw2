@@ -66,7 +66,7 @@ which the encounters' openings and the sending in of Pokémon (`battle/view/view
 `BATTLE_VIEW_EFFECT_FIRST` (0x231) is a move, whose script is the member of archive `a/0/6/5` with the move's number, written
 in `moves/<move>.s` after `generated/moves.txt`; the 41 members past the last move are copies of Pound's, numbered
 `560.s` to `600.s`, which nothing plays. The other effects are the 115 members of `a/0/6/6`, from `BATTLE_VIEW_EFFECT_FIRST`
-up, written in `effects/NNN.s` by their member: the code that starts them (`BtlvEffect_Start` and the others) gives only
+up, written in `effects/NNN.s` by their member: the code that starts them (`BattleViewEffect_Start` and the others) gives only
 their numbers. Both versions have the same archives, and members with the same bytes keep a file
 each.
 

@@ -13,13 +13,13 @@ enum {
     POKEDEX_SEARCH_PAGE_INIT_DRAW,
 };
 
-// What the list scroll waits for (subSeq)
+// What the list scroll waits for (subSequence)
 enum {
     POKEDEX_SEARCH_SCROLL_WAIT_LIST,
     POKEDEX_SEARCH_SCROLL_WAIT_BUTTON,
 };
 
-// The cursor palette's two flashes (buttonSeq)
+// The cursor palette's two flashes (buttonSequence)
 enum {
     POKEDEX_SEARCH_BUTTON_ANIM_OFF_FIRST,
     POKEDEX_SEARCH_BUTTON_ANIM_PRESSED_FIRST,

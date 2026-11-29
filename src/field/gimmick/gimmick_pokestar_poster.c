@@ -33,7 +33,7 @@ static void PokestarPoster_WriteImage(G3DResource *texResource, const char *texN
                                       HeapID heapId);
 static u32 PokestarPoster_GetTexAddr(const NNSG3dResTex *tex, const NNSG3dResDictTexData *texData);
 static u32 PokestarPoster_GetPlttAddr(const NNSG3dResTex *tex, const NNSG3dResDictPlttData *plttData);
-static void PokestarPoster_MakeResourceName(NNSG3dResName *resName, const char *name);
+static void PokestarPoster_MakeResourceName(NNSG3dResName *resourceName, const char *name);
 static u32 PokestarPoster_FindTexAddr(const NNSG3dResTex *tex, const char *name);
 static u32 PokestarPoster_FindPlttAddr(const NNSG3dResTex *tex, const char *name);
 
@@ -94,9 +94,9 @@ static void PokestarPoster_StepAnimations(GimmickWork *work) {
 
 static void PokestarPoster_LoadPoster(GimmickWork *work, u32 poster) {
     HeapID heapId = HEAPID_TAIL(Field_GetHeapID(work->field));
-    PokewoodSave *save = PokewoodSave_Get(GSYS_GetGameData(Field_GetGameSystem(work->field)));
+    PokewoodSave *save = PokestarSave_Get(GSYS_GetGameData(Field_GetGameSystem(work->field)));
     G3DResource *texResource = GFL_G3DMdlGetTexResource(GFL_G3DActorGetMdl(FieldExpObj_GetActor(work->expObj, 0, 0)));
-    int series = PokewoodSave_GetLastSeries(save, poster);
+    int series = PokestarSave_GetLastSeries(save, poster);
 
     if (series > 0) {
         PokestarPoster_WriteImage(texResource, sPosterTexNames[poster], sPosterPlttNames[poster], series - 1, heapId);
@@ -110,9 +110,9 @@ static void PokestarPoster_WriteImage(G3DResource *texResource, const char *texN
     static const u8 sTileWidth = 8;
     static const u8 sTileHeight = 8;
     static const u8 sTilePixels = 8;
-    NNSGfdTexKey texKey = GFL_G3DResGetTexVRAMHandle(texResource);
-    NNSGfdPlttKey plttKey = GFL_G3DResGetPltVRAMHandle(texResource);
-    NNSG3dResTex *tex = NNS_G3dGetTex(GFL_G3DResGetResData(texResource));
+    NNSGfdTexKey texKey = GFL_G3DResourceGetTexVRAMHandle(texResource);
+    NNSGfdPlttKey plttKey = GFL_G3DResourceGetPltVRAMHandle(texResource);
+    NNSG3dResTex *tex = NNS_G3dGetTex(GFL_G3DResourceGetResourceData(texResource));
     u32 texAddr = PokestarPoster_FindTexAddr(tex, texName);
     u32 plttAddr = PokestarPoster_FindPlttAddr(tex, plttName);
     NNSG2dCharacterData *character = NULL;
@@ -147,25 +147,25 @@ static u32 PokestarPoster_GetPlttAddr(const NNSG3dResTex *tex, const NNSG3dResDi
     return (plttData->offset << 3) + NNS_GfdGetPlttKeyAddr(tex->plttInfo.vramKey);
 }
 
-static void PokestarPoster_MakeResourceName(NNSG3dResName *resName, const char *name) {
+static void PokestarPoster_MakeResourceName(NNSG3dResName *resourceName, const char *name) {
     int len = STD_GetStringLength(name);
     u8 i;
 
     for (i = 0; i < 4; i++) {
-        resName->val[i] = 0;
+        resourceName->val[i] = 0;
     }
     for (i = 0; i < len; i++) {
-        resName->name[i] = name[i];
+        resourceName->name[i] = name[i];
     }
 }
 
 static u32 PokestarPoster_FindTexAddr(const NNSG3dResTex *tex, const char *name) {
-    NNSG3dResName resName;
+    NNSG3dResName resourceName;
     const NNSG3dResDictTexData *texData;
 
-    PokestarPoster_MakeResourceName(&resName, name);
+    PokestarPoster_MakeResourceName(&resourceName, name);
     if (tex != NULL) {
-        texData = NNS_G3dGetResDataByName(&tex->dict, &resName);
+        texData = NNS_G3dGetResDataByName(&tex->dict, &resourceName);
     } else {
         texData = NULL;
     }
@@ -176,12 +176,12 @@ static u32 PokestarPoster_FindTexAddr(const NNSG3dResTex *tex, const char *name)
 }
 
 static u32 PokestarPoster_FindPlttAddr(const NNSG3dResTex *tex, const char *name) {
-    NNSG3dResName resName;
+    NNSG3dResName resourceName;
     const NNSG3dResDictPlttData *plttData;
 
-    PokestarPoster_MakeResourceName(&resName, name);
+    PokestarPoster_MakeResourceName(&resourceName, name);
     if (tex != NULL && tex->plttInfo.ofsDict != 0) {
-        plttData = NNS_G3dGetResDataByName((const NNSG3dResDict *)((u8 *)tex + tex->plttInfo.ofsDict), &resName);
+        plttData = NNS_G3dGetResDataByName((const NNSG3dResDict *)((u8 *)tex + tex->plttInfo.ofsDict), &resourceName);
     } else {
         plttData = NULL;
     }

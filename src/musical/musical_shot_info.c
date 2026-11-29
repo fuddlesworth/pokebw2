@@ -72,7 +72,7 @@ struct MusShotInfo {
     WaitIcon *waitIcon;
     PrintQueue *printQueue;
     AppTaskMenu *menu;
-    AppTaskMenuRes *menuRes;
+    AppTaskMenuRes *menuResource;
     // Overlay 211's communication work, or NULL
     MusCommWork *comm;
     CellActorUnit *clactUnit;
@@ -161,25 +161,25 @@ MusShotInfo *MusicalShotInfo_Create(MusicalShot *shot, MusicalSave *save, BOOL a
     }
     MusicalShotInfo_InitGraphics(info);
     MusicalShotInfo_InitMessage(info);
-    info->menuRes = AppTaskMenuRes_Create(4, 12, info->font, info->printQueue, info->heapId);
+    info->menuResource = AppTaskMenuResource_Create(4, 12, info->font, info->printQueue, info->heapId);
     GFL_NetSetIconScreen(FALSE, heapId);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     return info;
 }
 
 void MusicalShotInfo_Delete(MusShotInfo *info) {
-    AppTaskMenuRes_Free(info->menuRes);
+    AppTaskMenuResource_Free(info->menuResource);
     if (info->askSave == FALSE) {
-        ClActSys_FreePltt(info->returnPalette);
-        ClActSys_FreeChars(info->returnChars);
-        ClActSys_FreeCellAnims(info->returnCellAnims);
-        ClActor_Delete(info->returnButton);
+        CellActorSystem_FreePltt(info->returnPalette);
+        CellActorSystem_FreeChars(info->returnChars);
+        CellActorSystem_FreeCellAnims(info->returnCellAnims);
+        CellActor_Delete(info->returnButton);
     }
-    ClActUnit_Delete(info->clactUnit);
+    CellActorUnit_Delete(info->clactUnit);
     MusicalShotInfo_ExitMessage(info);
-    GFL_BGSysReleaseBG(4);
-    GFL_BGSysReleaseBG(6);
-    GFL_BGSysReleaseBG(7);
+    GFL_BGSystemReleaseBG(4);
+    GFL_BGSystemReleaseBG(6);
+    GFL_BGSystemReleaseBG(7);
     GFL_HeapFree(info);
 }
 
@@ -189,7 +189,7 @@ void MusicalShotInfo_Main(MusShotInfo *info) {
     switch (info->state) {
     case MUSICAL_SHOT_INFO_STATE_START:
         info->state = MUSICAL_SHOT_INFO_STATE_WAIT_WIPE;
-        GFL_SndSEPlay(SEQ_SE_MSCL_14);
+        GFL_SoundSEPlay(SEQ_SE_MSCL_14);
         // fallthrough
     case MUSICAL_SHOT_INFO_STATE_WAIT_WIPE:
         if (GFL_WipeIsFinished() == TRUE) {
@@ -210,14 +210,14 @@ void MusicalShotInfo_Main(MusShotInfo *info) {
     case MUSICAL_SHOT_INFO_STATE_MENU:
         AppTaskMenu_Update(info->menu);
         if (AppTaskMenu_IsFlashFinished(info->menu) == TRUE) {
-            pos = AppTaskMenu_GetCursorPos(info->menu);
+            pos = AppTaskMenu_GetCursorPosition(info->menu);
             AppTaskMenu_Free(info->menu);
             if (pos == 0) {
                 MI_CpuCopy8(info->shot, MusicalSave_GetShot(info->save), sizeof(MusicalShot));
             }
             if (info->comm != NULL) {
                 info->state = MUSICAL_SHOT_INFO_STATE_SYNC;
-                MusComm_SendTiming(info->comm, MUSICAL_SHOT_INFO_SYNC_ID);
+                MusicalComm_SendTiming(info->comm, MUSICAL_SHOT_INFO_SYNC_ID);
                 MusicalShotInfo_PrintMessageNow(info, 6);
             } else {
                 info->state = MUSICAL_SHOT_INFO_STATE_END;
@@ -228,7 +228,7 @@ void MusicalShotInfo_Main(MusShotInfo *info) {
         }
         break;
     case MUSICAL_SHOT_INFO_STATE_SYNC:
-        if (MusComm_IsTimingReached(info->comm, MUSICAL_SHOT_INFO_SYNC_ID) == TRUE) {
+        if (MusicalComm_IsTimingReached(info->comm, MUSICAL_SHOT_INFO_SYNC_ID) == TRUE) {
             info->state = MUSICAL_SHOT_INFO_STATE_END;
         } else if (GFL_NetErrCheck()) {
             info->state = MUSICAL_SHOT_INFO_STATE_END;
@@ -237,14 +237,14 @@ void MusicalShotInfo_Main(MusShotInfo *info) {
     case MUSICAL_SHOT_INFO_STATE_WAIT_RETURN:
         if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) ||
             GFL_HIDGetTouchPressedRect(MUSICAL_SHOT_INFO_RETURN_RECT) == 0) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             info->state = MUSICAL_SHOT_INFO_STATE_RETURN;
-            ClActor_SetSequence(info->returnButton, 9);
-            ClActor_SetAutoAnim(info->returnButton, TRUE);
+            CellActor_SetSequence(info->returnButton, 9);
+            CellActor_SetAutoAnim(info->returnButton, TRUE);
         }
         break;
     case MUSICAL_SHOT_INFO_STATE_RETURN:
-        if (ClActor_IsAnimActive(info->returnButton) == FALSE) {
+        if (CellActor_IsAnimActive(info->returnButton) == FALSE) {
             info->state = MUSICAL_SHOT_INFO_STATE_END;
         }
         break;
@@ -260,14 +260,14 @@ void MusicalShotInfo_Main(MusShotInfo *info) {
     if (info->printing == TRUE && PrintQueue_IsEmpty(info->printQueue) == TRUE) {
         info->printing = FALSE;
         info->waitIcon = WaitIcon_CreateTCBEx(info->tcbManager, info->msgWin, 15, 16, info->heapId);
-        BmpWin_FlushChar(info->msgWin);
+        BmpWindow_FlushChar(info->msgWin);
     }
-    GFL_TCBExMgrUpdate(info->tcbManager);
+    GFL_TCBExManagerUpdate(info->tcbManager);
     info->scrollTimer++;
     if (info->scrollTimer > 1) {
         info->scrollTimer = 0;
-        GFL_BGSysMoveBGReq(7, BG_MOVE_RIGHT, 1);
-        GFL_BGSysMoveBGReq(7, BG_MOVE_UP, 1);
+        GFL_BGSystemMoveBGRequest(7, BG_MOVE_RIGHT, 1);
+        GFL_BGSystemMoveBGRequest(7, BG_MOVE_UP, 1);
     }
 }
 
@@ -284,31 +284,31 @@ static void MusicalShotInfo_InitGraphics(MusShotInfo *info) {
     MusicalShotInfo_InitBG(&MUSICAL_SHOT_INFO_BG4_SETUP, 4, 0);
     MusicalShotInfo_InitBG(&MUSICAL_SHOT_INFO_BG6_SETUP, 6, 0);
     MusicalShotInfo_InitBG(&MUSICAL_SHOT_INFO_BG7_SETUP, 7, 0);
-    info->clactUnit = ClActUnit_Create(8, 0, info->heapId);
-    ClActUnit_UseSystemRenderer(info->clactUnit);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    info->clactUnit = CellActorUnit_Create(8, 0, info->heapId);
+    CellActorUnit_UseSystemRenderer(info->clactUnit);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_MUSICAL_SHOT, info->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_MUSICAL_SHOT, info->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 4, 4, 0, 0, info->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 7, 7, 0, 0, FALSE, info->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 12, 7, 0, 0, FALSE, info->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 7, 7, 0, 0, FALSE, info->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 12, 7, 0, 0, FALSE, info->heapId);
     GFL_ArcToolFree(arc);
 
     if (info->askSave == FALSE) {
-        ClActorSetup setup;
+        CellActorSetup setup;
 
-        arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), info->heapId);
+        arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), info->heapId);
         GFL_G2DIOLoadArcNCLRDefault(arc, AppMenuCommon_GetBarBgPaletteFile(), 4, 0x120, 0x20, info->heapId);
-        GFL_BGSysLoadArcNCGRStatic(arc, AppMenuCommon_GetBarBgCharFile(), 6, 0, 0, FALSE, info->heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(arc, AppMenuCommon_GetBarScreenFile(), 6, 0, 0, FALSE, info->heapId);
-        GFL_BGSysSetScrPaletteNo(6, 0, 21, 32, 3, 9);
-        GFL_BGSysLoadScr(6);
-        info->returnPalette =
-            ClActSys_LoadPlttRange(arc, AppMenuCommon_GetTouchBarPaletteFile(), CLACT_VRAM_SUB, 0, 0, 3, info->heapId);
-        info->returnChars =
-            ClActSys_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, CLACT_VRAM_SUB, info->heapId);
-        info->returnCellAnims = ClActSys_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(0),
-                                                       AppMenuCommon_GetTouchBarAnimFile(0), info->heapId);
+        GFL_BGSystemLoadArcNCGRStatic(arc, AppMenuCommon_GetBarBgCharFile(), 6, 0, 0, FALSE, info->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, AppMenuCommon_GetBarScreenFile(), 6, 0, 0, FALSE, info->heapId);
+        GFL_BGSystemSetScriptPaletteNumber(6, 0, 21, 32, 3, 9);
+        GFL_BGSystemLoadScript(6);
+        info->returnPalette = CellActorSystem_LoadPlttRange(arc, AppMenuCommon_GetTouchBarPaletteFile(),
+                                                            CELL_ACTOR_VRAM_SUB, 0, 0, 3, info->heapId);
+        info->returnChars = CellActorSystem_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE,
+                                                      CELL_ACTOR_VRAM_SUB, info->heapId);
+        info->returnCellAnims = CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(0),
+                                                              AppMenuCommon_GetTouchBarAnimFile(0), info->heapId);
         GFL_ArcToolFree(arc);
 
         setup.x = 232;
@@ -316,29 +316,29 @@ static void MusicalShotInfo_InitGraphics(MusShotInfo *info) {
         setup.sequence = 1;
         setup.bgPriority = 0;
         setup.priority = 0;
-        info->returnButton = ClActor_Create(info->clactUnit, info->returnChars, info->returnPalette,
-                                            info->returnCellAnims, &setup, CLACT_SURFACE_SUB, info->heapId);
+        info->returnButton = CellActor_Create(info->clactUnit, info->returnChars, info->returnPalette,
+                                              info->returnCellAnims, &setup, CELL_ACTOR_SURFACE_SUB, info->heapId);
     }
 }
 
 static void MusicalShotInfo_InitBG(const BGSetup *setup, u8 bg, u8 mode) {
-    GFL_BGSysCreateBG(bg, setup, mode);
-    GFL_BGSysSetBGEnabled(bg, TRUE);
-    GFL_BGSysClearBG(bg);
-    GFL_BGSysLoadScr(bg);
+    GFL_BGSystemCreateBG(bg, setup, mode);
+    GFL_BGSystemSetBGEnabled(bg, TRUE);
+    GFL_BGSystemClearBG(bg);
+    GFL_BGSystemLoadScript(bg);
 }
 
 static void MusicalShotInfo_InitMessage(MusShotInfo *info) {
-    info->msgWin = BmpWin_CreateDynamic(4, 1, 1, 30, 4, 10, TRUE);
-    BmpWin_FlushChar(info->msgWin);
-    BmpWin_FlushMap(info->msgWin);
-    GFL_BGSysLoadScr(4);
+    info->msgWin = BmpWindow_CreateDynamic(4, 1, 1, 30, 4, 10, TRUE);
+    BmpWindow_FlushChar(info->msgWin);
+    BmpWindow_FlushMap(info->msgWin);
+    GFL_BGSystemLoadScript(4);
     info->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, info->heapId);
-    info->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_PHOTO, info->heapId);
-    LoadSysMsgBox(4, 1, 11, 0, info->heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x140, 0x20, info->heapId);
+    info->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_PHOTO, info->heapId);
+    LoadSystemMessageBox(4, 1, 11, 0, info->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x140, 0x20, info->heapId);
     GFL_TextRndResetColorIndexLUT();
-    info->tcbManager = GFL_TCBExMgrCreate(info->heapId, info->heapId, 3, 0x100);
+    info->tcbManager = GFL_TCBExManagerCreate(info->heapId, info->heapId, 3, 0x100);
     info->stream = NULL;
     info->msgStr = NULL;
     info->printing = FALSE;
@@ -357,12 +357,12 @@ static void MusicalShotInfo_ExitMessage(MusShotInfo *info) {
         PrintStream_Delete(info->stream);
     }
     if (info->msgStr != NULL) {
-        GFL_StrBufFree(info->msgStr);
+        GFL_StringBufFree(info->msgStr);
     }
-    GFL_MsgDataFree(info->msgData);
-    BmpWin_Free(info->msgWin);
+    GFL_MessageDataFree(info->msgData);
+    BmpWindow_Free(info->msgWin);
     GFL_FontFree(info->font);
-    GFL_TCBExMgrFree(info->tcbManager);
+    GFL_TCBExManagerFree(info->tcbManager);
 }
 
 static void MusicalShotInfo_PrintMessage(MusShotInfo *info, u32 msgId) {
@@ -371,34 +371,34 @@ static void MusicalShotInfo_PrintMessage(MusShotInfo *info, u32 msgId) {
         info->stream = NULL;
     }
     if (info->msgStr != NULL) {
-        GFL_StrBufFree(info->msgStr);
+        GFL_StringBufFree(info->msgStr);
         info->msgStr = NULL;
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(info->msgWin), 15);
-    info->msgStr = GFL_MsgDataLoadStrbufNew(info->msgData, msgId);
+    GFL_BitmapFill(BmpWindow_GetBitmap(info->msgWin), 15);
+    info->msgStr = GFL_MessageDataLoadStringBufferNew(info->msgData, msgId);
     info->stream = PrintStream_Create(info->msgWin, 0, 0, info->msgStr, info->font, TextSpeed_GetCurrentWait(),
                                       info->tcbManager, 2, info->heapId, 0);
-    BmpWin_DrawFrame(info->msgWin, TRUE, 1, 11);
+    BmpWindow_DrawFrame(info->msgWin, TRUE, 1, 11);
 }
 
 static void MusicalShotInfo_PrintMessageNow(MusShotInfo *info, u32 msgId) {
     if (info->msgStr != NULL) {
-        GFL_StrBufFree(info->msgStr);
+        GFL_StringBufFree(info->msgStr);
         info->msgStr = NULL;
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(info->msgWin), 15);
-    info->msgStr = GFL_MsgDataLoadStrbufNew(info->msgData, msgId);
-    PrintQueue_Print(info->printQueue, BmpWin_GetBitmap(info->msgWin), 0, 0, info->msgStr, info->font);
+    GFL_BitmapFill(BmpWindow_GetBitmap(info->msgWin), 15);
+    info->msgStr = GFL_MessageDataLoadStringBufferNew(info->msgData, msgId);
+    PrintQueue_Print(info->printQueue, BmpWindow_GetBitmap(info->msgWin), 0, 0, info->msgStr, info->font);
     info->printing = TRUE;
-    BmpWin_DrawFrame(info->msgWin, TRUE, 1, 11);
+    BmpWindow_DrawFrame(info->msgWin, TRUE, 1, 11);
 }
 
 static void MusicalShotInfo_CreateMenu(MusShotInfo *info) {
     AppTaskMenuItem items[2];
     AppTaskMenuInit init;
 
-    items[0].str = GFL_MsgDataLoadStrbufNew(info->msgData, MusicalPhoto_Text_Yes);
-    items[1].str = GFL_MsgDataLoadStrbufNew(info->msgData, MusicalPhoto_Text_No);
+    items[0].str = GFL_MessageDataLoadStringBufferNew(info->msgData, MusicalPhoto_Text_Yes);
+    items[1].str = GFL_MessageDataLoadStringBufferNew(info->msgData, MusicalPhoto_Text_No);
     items[0].color = PRINT_COLOR(14, 15, 0);
     items[1].color = PRINT_COLOR(14, 15, 0);
     items[0].type = 0;
@@ -406,12 +406,12 @@ static void MusicalShotInfo_CreateMenu(MusShotInfo *info) {
     init.heapId = info->heapId;
     init.itemCount = 2;
     init.items = items;
-    init.posType = APP_TASKMENU_POS_TOP_LEFT;
+    init.positionType = APP_TASKMENU_POSITION_TOP_LEFT;
     init.x = 24;
     init.y = 6;
     init.width = 8;
     init.height = 3;
-    info->menu = AppTaskMenu_Create(&init, info->menuRes);
-    GFL_StrBufFree(items[0].str);
-    GFL_StrBufFree(items[1].str);
+    info->menu = AppTaskMenu_Create(&init, info->menuResource);
+    GFL_StringBufFree(items[0].str);
+    GFL_StringBufFree(items[1].str);
 }

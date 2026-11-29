@@ -70,7 +70,7 @@ typedef struct {
     HeapID heapId;
     MsgData *msgData;
     Font *font;
-    u32 scrollDir;
+    u32 scrollDirection;
     u32 cursorMoved;
     u32 showActors;
 } ShortcutMenuList;
@@ -82,14 +82,14 @@ struct ShortcutMenuApp {
     u16 chars;
     u16 cellAnims;
     CellActor *cellActorActors[ACTORS];
-    MsgData *menuMsgData;
+    MsgData *menuMessageData;
     Font *menuFont;
     PrintQueue *menuQueue;
     u16 state;
     u16 scroll;
     u32 code;
     u32 item;
-    ShortcutMenuPos *listPos;
+    ShortcutMenuPosition *listPosition;
     u32 scrolling;
     TCB *tcb;
 };
@@ -137,14 +137,14 @@ static void RedrawHighlight(BmpMenuList *list, u8 unused1, u8 unused2);
 static void OnCursorUp(ShortcutMenuList *menu, u16 value, u32 count, u32 *handled);
 static void OnCursorDown(ShortcutMenuList *menu, u16 value, u32 count, u32 *handled);
 static void ReadInput(ShortcutMenuList *menu);
-static void SetupMenu(ShortcutMenuList *menu, const ShortcutMenuPos *listPos, MsgData *msgData, Font *font,
+static void SetupMenu(ShortcutMenuList *menu, const ShortcutMenuPosition *listPosition, MsgData *msgData, Font *font,
                       PrintQueue *queue, ShortcutSave *shortcut, CellActor **actors, HeapID heapId);
-static void FreeMenu(ShortcutMenuList *menu, ShortcutMenuPos *listPos);
+static void FreeMenu(ShortcutMenuList *menu, ShortcutMenuPosition *listPosition);
 static GameEventReturnCode ReturnToField_Callback(GameEvent *event, u32 *state, void *data);
 
-ShortcutMenuApp *ShortcutMenu_Create(GameData *gameData, u32 mode, ShortcutMenuPos *listPos, HeapID menuHeapId,
-                                     HeapID heapId) {
-    ClActorSetup setup;
+ShortcutMenuApp *ShortcutMenu_Create(GameData *gameData, u32 mode, ShortcutMenuPosition *listPosition,
+                                     HeapID menuHeapId, HeapID heapId) {
+    CellActorSetup setup;
     ShortcutMenuApp *work;
     ShortcutSave *shortcut;
     ArcTool *arc;
@@ -154,21 +154,21 @@ ShortcutMenuApp *ShortcutMenu_Create(GameData *gameData, u32 mode, ShortcutMenuP
     MI_CpuFill8(work, 0, sizeof(*work));
     work->code = SHORTCUT_MENU_RESULT_NONE;
     work->item = 0xff;
-    work->listPos = listPos;
-    GFL_BGSysCreateBG(BG, &sBgSetup, BGMODE_TEXT);
-    GFL_BGSysClearBG(BG);
-    GFL_BGSysFillChar(BG, 0, 1, 0);
-    work->unit = ClActUnit_Create(8, 0, heapId);
+    work->listPosition = listPosition;
+    GFL_BGSystemCreateBG(BG, &sBgSetup, BGMODE_TEXT);
+    GFL_BGSystemClearBG(BG);
+    GFL_BGSystemFillChar(BG, 0, 1, 0);
+    work->unit = CellActorUnit_Create(8, 0, heapId);
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_SHORTCUT_MENU, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_SHORTCUT_MENU, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, 0, 0x160, 0x40, heapId);
-    work->palette = ClActSys_LoadPlttRange(arc, 4, 0, 0x40, 0, 1, heapId);
-    work->chars = ClActSys_LoadChars(arc, 3, FALSE, 0, heapId);
-    work->cellAnims = ClActSys_LoadCellAnims(arc, 2, 1, heapId);
+    work->palette = CellActorSystem_LoadPlttRange(arc, 4, 0, 0x40, 0, 1, heapId);
+    work->chars = CellActorSystem_LoadChars(arc, 3, FALSE, 0, heapId);
+    work->cellAnims = CellActorSystem_LoadCellAnims(arc, 2, 1, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 6, 0, 0x140, 0x20, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 5, BG, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 7, BG, 0, 0, FALSE, heapId);
-    GFL_BGSysSetScrPaletteNo(BG, 0, 0xb, 0x20, 1, 0xa);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 5, BG, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 7, BG, 0, 0, FALSE, heapId);
+    GFL_BGSystemSetScriptPaletteNumber(BG, 0, 0xb, 0x20, 1, 0xa);
     GFL_ArcToolFree(arc);
 
     MI_CpuFill8(&setup, 0, sizeof(setup));
@@ -177,29 +177,29 @@ ShortcutMenuApp *ShortcutMenu_Create(GameData *gameData, u32 mode, ShortcutMenuP
         setup.sequence = i;
         setup.x = sActorX[i];
         work->cellActorActors[i] =
-            ClActor_Create(work->unit, work->chars, work->palette, work->cellAnims, &setup, 0, heapId);
-        ClActor_SetVisible(work->cellActorActors[i], FALSE);
-        ClActor_SetAutoAnim(work->cellActorActors[i], TRUE);
+            CellActor_Create(work->unit, work->chars, work->palette, work->cellAnims, &setup, 0, heapId);
+        CellActor_SetVisible(work->cellActorActors[i], FALSE);
+        CellActor_SetAutoAnim(work->cellActorActors[i], TRUE);
     }
 
-    work->menuMsgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SHORTCUT_MENU, heapId);
+    work->menuMessageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SHORTCUT_MENU, heapId);
     work->menuFont = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, menuHeapId);
     work->menuQueue = PrintQueue_Create(0x1000, heapId);
     shortcut = SaveControl_GetShortcutSaveCore(GameData_GetSaveControl(gameData));
-    SetupMenu(&work->menu, work->listPos, work->menuMsgData, work->menuFont, work->menuQueue, shortcut,
+    SetupMenu(&work->menu, work->listPosition, work->menuMessageData, work->menuFont, work->menuQueue, shortcut,
               work->cellActorActors, menuHeapId);
-    GFL_BGSysQueueScrLoad(BG);
+    GFL_BGSystemQueueScriptLoad(BG);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG1, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_OBJ, 12, 4);
 
     switch (mode) {
     case SHORTCUT_MENU_START_CLOSED:
-        GFL_BGSysMoveBG(BG, BG_MOVE_SET_Y, -0xc0);
-        GFL_BGSysSetBGEnabled(BG, FALSE);
+        GFL_BGSystemMoveBG(BG, BG_MOVE_SET_Y, -0xc0);
+        GFL_BGSystemSetBGEnabled(BG, FALSE);
         work->state = STATE_CLOSED;
         break;
     case SHORTCUT_MENU_START_OPEN:
-        GFL_BGSysMoveBG(BG, BG_MOVE_SET_Y, 0);
-        GFL_BGSysSetBGEnabled(BG, TRUE);
+        GFL_BGSystemMoveBG(BG, BG_MOVE_SET_Y, 0);
+        GFL_BGSystemSetBGEnabled(BG, TRUE);
         work->state = STATE_INPUT;
         break;
     }
@@ -210,21 +210,21 @@ void ShortcutMenu_Delete(ShortcutMenuApp *work) {
     int i;
 
     G2_BlendNone();
-    GFL_BGSysSetBGEnabled(BG, FALSE);
-    FreeMenu(&work->menu, work->listPos);
+    GFL_BGSystemSetBGEnabled(BG, FALSE);
+    FreeMenu(&work->menu, work->listPosition);
     for (i = 0; i < ACTORS; i++) {
-        ClActor_Delete(work->cellActorActors[i]);
+        CellActor_Delete(work->cellActorActors[i]);
     }
     PrintQueue_Clear(work->menuQueue);
     PrintQueue_Free(work->menuQueue);
     GFL_FontFree(work->menuFont);
-    GFL_MsgDataFree(work->menuMsgData);
-    ClActSys_FreePltt(work->palette);
-    ClActSys_FreeChars(work->chars);
-    ClActSys_FreeCellAnims(work->cellAnims);
-    ClActUnit_Delete(work->unit);
-    GFL_BGSysFreeFilledChar(BG, 1, 0);
-    GFL_BGSysReleaseBG(BG);
+    GFL_MessageDataFree(work->menuMessageData);
+    CellActorSystem_FreePltt(work->palette);
+    CellActorSystem_FreeChars(work->chars);
+    CellActorSystem_FreeCellAnims(work->cellAnims);
+    CellActorUnit_Delete(work->unit);
+    GFL_BGSystemFreeFilledChar(BG, 1, 0);
+    GFL_BGSystemReleaseBG(BG);
     GFL_HeapFree(work);
 }
 
@@ -236,7 +236,7 @@ void ShortcutMenu_Main(ShortcutMenuApp *work) {
     }
     switch (work->state) {
     case STATE_OPENING:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         work->scroll = 0;
         work->scrolling = FALSE;
         work->tcb = GFL_VBlankTCBAdd(ScrollBgIn, work, 0);
@@ -269,13 +269,13 @@ void ShortcutMenu_Main(ShortcutMenuApp *work) {
     }
     case STATE_CLOSING:
         for (i = 0; i < ACTORS; i++) {
-            ClActor_SetVisible(work->cellActorActors[i], FALSE);
+            CellActor_SetVisible(work->cellActorActors[i], FALSE);
         }
         work->scroll = 4;
         work->state = STATE_SCROLL_OUT;
         break;
     case STATE_SCROLL_OUT:
-        GFL_BGSysMoveBG(BG, BG_MOVE_SET_Y, work->scroll * 0xc0 / 4 - 0xc0);
+        GFL_BGSystemMoveBG(BG, BG_MOVE_SET_Y, work->scroll * 0xc0 / 4 - 0xc0);
         if (work->scroll-- == 0) {
             work->state = STATE_CLOSED;
         }
@@ -292,7 +292,7 @@ void ShortcutMenu_Start(ShortcutMenuApp *work) {
     if (work->state == STATE_CLOSED) {
         work->code = SHORTCUT_MENU_RESULT_NONE;
         work->item = 0xff;
-        GFL_BGSysSetBGEnabled(BG, TRUE);
+        GFL_BGSystemSetBGEnabled(BG, TRUE);
         work->state = STATE_OPENING;
     }
 }
@@ -319,7 +319,7 @@ u32 ShortcutMenu_GetResult(ShortcutMenuApp *work, u32 *item) {
     return work->code;
 }
 
-static void SetupMenu(ShortcutMenuList *menu, const ShortcutMenuPos *listPos, MsgData *msgData, Font *font,
+static void SetupMenu(ShortcutMenuList *menu, const ShortcutMenuPosition *listPosition, MsgData *msgData, Font *font,
                       PrintQueue *queue, ShortcutSave *shortcut, CellActor **actors, HeapID heapId) {
     int i;
     BmpWin *window;
@@ -333,18 +333,18 @@ static void SetupMenu(ShortcutMenuList *menu, const ShortcutMenuPos *listPos, Ms
     for (i = 0; i < ACTORS; i++) {
         menu->actors[i] = actors[i];
     }
-    window = BmpWin_CreateDynamic(BG, 1, 0xc, 0x1e, 0xc, 0xb, TRUE);
+    window = BmpWindow_CreateDynamic(BG, 1, 0xc, 0x1e, 0xc, 0xb, TRUE);
     menu->window = window;
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
     PrintWindow_Init(&menu->printWindow, menu->window);
-    CreateList(menu, listPos->listTop, listPos->cursorRow, heapId);
+    CreateList(menu, listPosition->listTop, listPosition->cursorRow, heapId);
 }
 
-static void FreeMenu(ShortcutMenuList *menu, ShortcutMenuPos *listPos) {
-    FreeList(menu, &listPos->listTop, &listPos->cursorRow);
-    BmpWin_Free(menu->window);
+static void FreeMenu(ShortcutMenuList *menu, ShortcutMenuPosition *listPosition) {
+    FreeList(menu, &listPosition->listTop, &listPosition->cursorRow);
+    BmpWindow_Free(menu->window);
     MI_CpuFill8(menu, 0, sizeof(*menu));
 }
 
@@ -355,19 +355,19 @@ static void OnCursorUp(ShortcutMenuList *menu, u16 value, u32 count, u32 *handle
         FreeList(menu, NULL, NULL);
         CreateList(menu, (count - 1) - (maxShown - 1), maxShown - 1, menu->heapId);
         if (menu->mode == LIST_MODE_REORDER) {
-            menu->scrollDir = 1;
+            menu->scrollDirection = 1;
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         *handled = TRUE;
-    } else if (menu->scrollDir == 1 && menu->mode == LIST_MODE_REORDER) {
+    } else if (menu->scrollDirection == 1 && menu->mode == LIST_MODE_REORDER) {
         u16 cursorRow;
         u16 y;
 
-        BmpMenuList_GetPos(menu->list, NULL, &cursorRow);
+        BmpMenuList_GetPosition(menu->list, NULL, &cursorRow);
         y = BmpMenuList_GetRowY(menu->list, cursorRow) >> 3;
         SetActorsY(menu, (y + 12) * 8);
-        menu->scrollDir = 0;
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        menu->scrollDirection = 0;
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         *handled = TRUE;
     }
 }
@@ -378,19 +378,19 @@ static void OnCursorDown(ShortcutMenuList *menu, u16 value, u32 count, u32 *hand
             u16 cursorRow;
             u16 y;
 
-            BmpMenuList_GetPos(menu->list, NULL, &cursorRow);
+            BmpMenuList_GetPosition(menu->list, NULL, &cursorRow);
             y = BmpMenuList_GetRowY(menu->list, cursorRow + 1) >> 3;
             SetActorsY(menu, (y + 12) * 8);
-            menu->scrollDir ^= 1;
+            menu->scrollDirection ^= 1;
         }
-        if (menu->scrollDir == 0) {
+        if (menu->scrollDirection == 0) {
             FreeList(menu, NULL, NULL);
             CreateList(menu, 0, 0, menu->heapId);
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         *handled = TRUE;
     } else {
-        menu->scrollDir = 0;
+        menu->scrollDirection = 0;
     }
 }
 
@@ -421,15 +421,15 @@ static void ReadInput(ShortcutMenuList *menu) {
     if (result == BMPMENULIST_NULL) {
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_X) {
             result = BMPMENULIST_CANCEL;
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_Y) {
             BmpMenuList_GetCursorIndex(menu->list, &buttonIndex);
             result = BmpMenuList_GetOptionValue(menu->list, buttonIndex);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         } else if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) && menu->mode == LIST_MODE_REORDER) {
             BmpMenuList_GetCursorIndex(menu->list, &selectIndex);
             result = BmpMenuList_GetOptionValue(menu->list, selectIndex);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         }
     }
     if (menu->mode == LIST_MODE_SELECT) {
@@ -440,7 +440,7 @@ static void ReadInput(ShortcutMenuList *menu) {
         } else if (result != BMPMENULIST_NULL) {
             result = BmpMenuList_GetOptionValue(menu->list, menu->listTop + menu->cursorRow);
             BmpMenuList_GetCursorIndex(menu->list, &index);
-            if (menu->scrollDir != 0) {
+            if (menu->scrollDirection != 0) {
                 result = ShortcutSave_MoveItemToIndex(menu->shortcut, result, 0xff);
             } else {
                 result = ShortcutSave_MoveItemToIndex(menu->shortcut, result, (u8)index);
@@ -455,7 +455,7 @@ static void ReadInput(ShortcutMenuList *menu) {
     }
     if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) && menu->mode == LIST_MODE_SELECT &&
         (u32)BmpMenuList_GetParam(menu->list, BMPMENULIST_PARAM_COUNT) > 1) {
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         toggle = TRUE;
     }
     if (toggle) {
@@ -463,13 +463,13 @@ static void ReadInput(ShortcutMenuList *menu) {
         if (menu->mode == LIST_MODE_SELECT) {
             int i;
 
-            menu->scrollDir = 0;
+            menu->scrollDirection = 0;
             for (i = 0; i < ACTORS; i++) {
-                ClActor_SetVisible(menu->actors[i], FALSE);
+                CellActor_SetVisible(menu->actors[i], FALSE);
             }
             RedrawHighlight(menu->list, FALSE, FALSE);
         } else if (menu->mode == LIST_MODE_REORDER) {
-            BmpMenuList_GetPos(menu->list, &menu->listTop, &menu->cursorRow);
+            BmpMenuList_GetPosition(menu->list, &menu->listTop, &menu->cursorRow);
             menu->showActors = TRUE;
         }
     }
@@ -489,7 +489,7 @@ static BOOL PrintDone(ShortcutMenuList *menu) {
         }
         if (menu->showActors) {
             for (i = 0; i < ACTORS; i++) {
-                ClActor_SetVisible(menu->actors[i], TRUE);
+                CellActor_SetVisible(menu->actors[i], TRUE);
             }
             menu->showActors = FALSE;
         }
@@ -515,26 +515,26 @@ static void RedrawHighlight(BmpMenuList *list, u8 unused1, u8 unused2) {
     u32 rowHeight = (u32)BmpMenuList_GetParam(list, BMPMENULIST_PARAM_ROW_HEIGHT) >> 3;
 
     if (menu->mode == LIST_MODE_SELECT) {
-        GFL_BGSysSetScrPaletteNo(BG, 1, 0xc, 0x1e, 0xc, 0xb);
-        GFL_BGSysSetScrPaletteNo(BG, 1, cursorY + 0xc, 0x1e, rowHeight, 0xc);
-        GFL_BGSysSetScrPaletteNo(BG, 0, 0xb, 0x20, 1, 0xa);
-        GFL_BGSysQueueScrLoad(BG);
+        GFL_BGSystemSetScriptPaletteNumber(BG, 1, 0xc, 0x1e, 0xc, 0xb);
+        GFL_BGSystemSetScriptPaletteNumber(BG, 1, cursorY + 0xc, 0x1e, rowHeight, 0xc);
+        GFL_BGSystemSetScriptPaletteNumber(BG, 0, 0xb, 0x20, 1, 0xa);
+        GFL_BGSystemQueueScriptLoad(BG);
     } else if (menu->mode == LIST_MODE_REORDER) {
         u16 listTop;
         u16 cursorRow;
         u32 listY;
         u32 y;
 
-        GFL_BGSysSetScrPaletteNo(BG, 1, 0xc, 0x1e, 0xc, 0xb);
-        BmpMenuList_GetPos(list, &listTop, &cursorRow);
+        GFL_BGSystemSetScriptPaletteNumber(BG, 1, 0xc, 0x1e, 0xc, 0xb);
+        BmpMenuList_GetPosition(list, &listTop, &cursorRow);
         listY = BmpMenuList_GetParam(list, BMPMENULIST_PARAM_Y);
         y = listY +
             (menu->cursorRow + menu->listTop - listTop) * BmpMenuList_GetParam(list, BMPMENULIST_PARAM_ROW_HEIGHT);
-        GFL_BGSysSetScrPaletteNo(BG, 1, y / 8 + 0xc, 0x1e, rowHeight, 0xc);
-        GFL_BGSysSetScrPaletteNo(BG, 0, 0xb, 0x20, 1, 0xa);
-        GFL_BGSysQueueScrLoad(BG);
+        GFL_BGSystemSetScriptPaletteNumber(BG, 1, y / 8 + 0xc, 0x1e, rowHeight, 0xc);
+        GFL_BGSystemSetScriptPaletteNumber(BG, 0, 0xb, 0x20, 1, 0xa);
+        GFL_BGSystemQueueScriptLoad(BG);
     }
-    if (menu->scrollDir == 1) {
+    if (menu->scrollDirection == 1) {
         u16 maxShown = BmpMenuList_GetParam(menu->list, BMPMENULIST_PARAM_MAX_SHOWN);
         u16 rowY = BmpMenuList_GetRowY(menu->list, maxShown) >> 3;
 
@@ -571,7 +571,7 @@ static void CreateList(ShortcutMenuList *menu, u16 listTop, u16 cursorRow, HeapI
     for (i = 0; i < count; i++) {
         u32 value = ShortcutSave_GetRegistItem(menu->shortcut, (u8)i);
 
-        ListMenuCore_AppendMsgOption(menu->options, menu->msgData, value, value, heapId);
+        ListMenuCore_AppendMessageOption(menu->options, menu->msgData, value, value, heapId);
     }
     {
         u16 row = cursorRow;
@@ -615,17 +615,17 @@ static void ScrollBgIn(TCB *tcb, void *data) {
         y = 0;
         work->scrolling = TRUE;
     }
-    GFL_BGSysMoveBG(BG, BG_MOVE_SET_Y, y);
+    GFL_BGSystemMoveBG(BG, BG_MOVE_SET_Y, y);
 }
 
 static void SetActorsY(ShortcutMenuList *menu, u32 y) {
-    ClActorPos pos;
+    CellActorPosition pos;
     int i;
 
     for (i = 0; i < ACTORS; i++) {
-        ClActor_GetSurfacePos(menu->actors[i], &pos, 0);
+        CellActor_GetSurfacePosition(menu->actors[i], &pos, 0);
         pos.y = y;
-        ClActor_SetSurfacePos(menu->actors[i], &pos, 0);
+        CellActor_SetSurfacePosition(menu->actors[i], &pos, 0);
     }
 }
 

@@ -158,7 +158,7 @@ void FieldFlashAnimation_CommandInit(FieldFlash *flash) {
 void FieldFlashAnimation_CommandExpand(FieldFlash *flash) {
     flash->state = FIELD_FLASH_STATE_WIDENING;
     FieldFlashAnimation_Set(&flash->animation, 0x3000, 0xaa00, 0x1f, 0x1f, 0xf);
-    GFL_SndSEPlay(SEQ_SE_FLD_127);
+    GFL_SoundSEPlay(SEQ_SE_FLD_127);
 }
 
 void FieldFlashAnimation_ShowExpanded(FieldFlash *flash) {

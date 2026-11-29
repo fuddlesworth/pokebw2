@@ -43,16 +43,16 @@ static void ManualBG_Init(ManualBG *bg, HeapID heapId);
 static void ManualBG_Free(ManualBG *bg);
 static void ManualBG_Update(ManualBG *bg);
 static void ManualBG_VBlank(ManualBG *bg);
-static void ManualCellActor_Init(ManualCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void ManualCellActor_Init(ManualCellActor *cellActor, const BGSystemVRAMConfig *vramConfig, HeapID heapId);
 static void ManualCellActor_Free(ManualCellActor *cellActor);
 static void ManualCellActor_Update(ManualCellActor *cellActor);
 static void ManualCellActor_VBlank(ManualCellActor *cellActor);
 static CellActorUnit *ManualCellActor_GetUnit(ManualCellActor *cellActor);
 
-static const BGSysLCDConfig sManualLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_5, GX_BGMODE_0, GX_BG0_AS_2D };
-static const ClActSysSetup sManualCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const BGSystemLCDConfig sManualLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_5, GX_BGMODE_0, GX_BG0_AS_2D };
+static const CellActorSystemSetup sManualCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
 
-static const BGSysVRAMConfig sManualVRAMConfig = {
+static const BGSystemVRAMConfig sManualVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,        GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_0_D,   GX_VRAM_TEXPLTT_0_F,     GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -89,12 +89,12 @@ ManualGraphic *ManualGraphic_Create(u32 layout, HeapID heapId) {
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sManualVRAMConfig);
-    GFL_BGSysSetDisplayLayout(layout);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sManualVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(layout);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     ManualBG_Init(&graphic->bg, heapId);
     ManualCellActor_Init(&graphic->cellActor, &sManualVRAMConfig, heapId);
@@ -135,13 +135,13 @@ static void ManualBG_Init(ManualBG *bg, HeapID heapId) {
     u32 i;
 
     MI_CpuFill8(bg, 0, sizeof(ManualBG));
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sManualLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sManualLCDConfig);
     for (i = 0; i < NELEMS(sManualBGSetups); i++) {
-        GFL_BGSysCreateBG(sManualBGSetups[i].bg, &sManualBGSetups[i].setup, sManualBGSetups[i].mode);
-        GFL_BGSysClearBG(sManualBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sManualBGSetups[i].bg, sManualBGSetups[i].enabled);
+        GFL_BGSystemCreateBG(sManualBGSetups[i].bg, &sManualBGSetups[i].setup, sManualBGSetups[i].mode);
+        GFL_BGSystemClearBG(sManualBGSetups[i].bg);
+        GFL_BGSystemSetBGEnabled(sManualBGSetups[i].bg, sManualBGSetups[i].enabled);
     }
 }
 
@@ -149,10 +149,10 @@ static void ManualBG_Free(ManualBG *bg) {
     u32 i;
 
     for (i = 0; i < NELEMS(sManualBGSetups); i++) {
-        GFL_BGSysReleaseBG(sManualBGSetups[i].bg);
+        GFL_BGSystemReleaseBG(sManualBGSetups[i].bg);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     MI_CpuFill8(bg, 0, sizeof(ManualBG));
 }
 
@@ -160,30 +160,30 @@ static void ManualBG_Update(ManualBG *bg) {
 }
 
 static void ManualBG_VBlank(ManualBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
-static void ManualCellActor_Init(ManualCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+static void ManualCellActor_Init(ManualCellActor *cellActor, const BGSystemVRAMConfig *vramConfig, HeapID heapId) {
     MI_CpuFill8(cellActor, 0, sizeof(ManualCellActor));
-    ClActSys_Create(&sManualCellActorSetup, vramConfig, heapId);
-    cellActor->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(cellActor->unit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&sManualCellActorSetup, vramConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(128, 0, heapId);
+    CellActorUnit_UseSystemRenderer(cellActor->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void ManualCellActor_Free(ManualCellActor *cellActor) {
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(ManualCellActor));
 }
 
 static void ManualCellActor_Update(ManualCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void ManualCellActor_VBlank(ManualCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static CellActorUnit *ManualCellActor_GetUnit(ManualCellActor *cellActor) {

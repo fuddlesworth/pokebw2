@@ -105,28 +105,28 @@ void LeagueStatue_LoadScene(GimmickWork *work, Field *field) {
         matrix->translation.z = sActorPositions[i].z;
     }
     if (flags[0] && flags[1] && flags[2] && flags[3]) {
-        FieldExpObj_SetAnm(system, 0, 0, 0, TRUE);
-        FieldExpObj_SetAnm(system, 0, 1, 0, TRUE);
+        FieldExpObj_SetAnim(system, 0, 0, 0, TRUE);
+        FieldExpObj_SetAnim(system, 0, 1, 0, TRUE);
     }
     if (flags[0]) {
-        FieldExpObj_SetAnm(system, 0, 2, 1, TRUE);
+        FieldExpObj_SetAnim(system, 0, 2, 1, TRUE);
     } else {
-        FieldExpObj_SetAnm(system, 0, 2, 0, TRUE);
+        FieldExpObj_SetAnim(system, 0, 2, 0, TRUE);
     }
     if (flags[1]) {
-        FieldExpObj_SetAnm(system, 0, 3, 1, TRUE);
+        FieldExpObj_SetAnim(system, 0, 3, 1, TRUE);
     } else {
-        FieldExpObj_SetAnm(system, 0, 3, 0, TRUE);
+        FieldExpObj_SetAnim(system, 0, 3, 0, TRUE);
     }
     if (flags[2]) {
-        FieldExpObj_SetAnm(system, 0, 4, 1, TRUE);
+        FieldExpObj_SetAnim(system, 0, 4, 1, TRUE);
     } else {
-        FieldExpObj_SetAnm(system, 0, 4, 0, TRUE);
+        FieldExpObj_SetAnim(system, 0, 4, 0, TRUE);
     }
     if (flags[3]) {
-        FieldExpObj_SetAnm(system, 0, 5, 1, TRUE);
+        FieldExpObj_SetAnim(system, 0, 5, 1, TRUE);
     } else {
-        FieldExpObj_SetAnm(system, 0, 5, 0, TRUE);
+        FieldExpObj_SetAnim(system, 0, 5, 0, TRUE);
     }
 }
 

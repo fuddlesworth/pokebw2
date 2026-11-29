@@ -334,7 +334,7 @@ DowsingWork *Dowsing_Create(HeapID heapId, HeapID subscreenHeapId, FieldSubscree
     Dowsing_LoadSignalBG(work);
     Dowsing_InitIcons(work);
     Dowsing_InitButton(work);
-    work->signalMap = GFL_ArcSysReadHeapNewLZGetLen(ARCID_DOWSING, 13, FALSE, work->heapId, &size);
+    work->signalMap = GFL_ArcSystemReadHeapNewLZGetLen(ARCID_DOWSING, 13, FALSE, work->heapId, &size);
     work->vblankTCB = GFL_VBlankTCBAdd(Dowsing_VBlank, work, 1);
     work->frame = 0;
     work->active = TRUE;
@@ -424,7 +424,7 @@ void Dowsing_Update(DowsingWork *work, BOOL active) {
     } else {
         work->fadeCommand = FADE_COMMAND_OUT;
     }
-    InfoWin_Update();
+    InfoWindow_Update();
     if (!active) {
         return;
     }
@@ -436,7 +436,7 @@ void Dowsing_Update(DowsingWork *work, BOOL active) {
     }
 
     gsys = Field_GetGameSystem(work->field);
-    pos = PlayerState_GetWPos(GSYS_GetPlayerState(gsys));
+    pos = PlayerState_GetWPosition(GSYS_GetPlayerState(gsys));
     playerX = (pos->x >> 4) / 4096;
     playerY = (pos->y >> 4) / 4096;
     playerZ = (pos->z >> 4) / 4096;
@@ -538,7 +538,7 @@ void Dowsing_Update(DowsingWork *work, BOOL active) {
                 start = TRUE;
                 work->soundOn = TRUE;
             } else if (work->soundTimer == 6) {
-                if (!GFL_SndPlayerIsActive(work->soundPlayer)) {
+                if (!GFL_SoundPlayerIsActive(work->soundPlayer)) {
                     work->soundTimer--;
                 }
             } else if (work->soundTimer == 0) {
@@ -547,9 +547,9 @@ void Dowsing_Update(DowsingWork *work, BOOL active) {
                 work->soundTimer--;
             }
             if (start) {
-                work->soundPlayer = GFL_SndSeqGetPlayerIndex(SEQ_SE_FLD_120);
+                work->soundPlayer = GFL_SoundSequenceGetPlayerIndex(SEQ_SE_FLD_120);
                 GFL_SEPlayKeepVol(SEQ_SE_FLD_120, work->soundPlayer);
-                GFL_SndPlayerSetParams(work->soundPlayer, -1, 6 << 6, -1);
+                GFL_SoundPlayerSetParams(work->soundPlayer, -1, 6 << 6, -1);
                 work->soundTimer = 6;
                 work->restartIcon = TRUE;
             }
@@ -560,7 +560,7 @@ void Dowsing_Update(DowsingWork *work, BOOL active) {
 
         if (quiet && work->signal != SIGNAL_CLOSEST && work->hit.type != HIT_NONE) {
             if (Dowsing_HitMoved(work)) {
-                s32 player = GFL_SndSeqGetPlayerIndex(SEQ_SE_FLD_120);
+                s32 player = GFL_SoundSequenceGetPlayerIndex(SEQ_SE_FLD_120);
                 s32 pan = (sSignals[work->signal].pan - 8) * 16;
                 if (pan < -127) {
                     pan = -127;
@@ -568,13 +568,13 @@ void Dowsing_Update(DowsingWork *work, BOOL active) {
                     pan = 127;
                 }
                 GFL_SEPlayKeepVol(SEQ_SE_FLD_120, player);
-                GFL_SndPlayerSetParams(player, -1, -1, pan);
+                GFL_SoundPlayerSetParams(player, -1, -1, pan);
                 quiet = FALSE;
             }
         }
 
         if (quiet && work->previousSignal != work->signal) {
-            GFL_SndSEPlay(SEQ_SE_FLD_122);
+            GFL_SoundSEPlay(SEQ_SE_FLD_122);
         }
     }
 
@@ -588,22 +588,22 @@ void Dowsing_UpdateAltFrame(DowsingWork *work, BOOL active) {
     Dowsing_UpdateFade(work);
     if (active) {
         if (work->shownSignal != work->signal) {
-            ClActorPos pos;
-            ClActor_SetVisible(work->icons[ICON_DIRECTION].actor,
-                               work->signal != SIGNAL_CLOSEST && work->signal != SIGNAL_NONE);
-            ClActor_SetVisible(work->icons[ICON_CLOSEST].actor, work->signal == SIGNAL_CLOSEST);
+            CellActorPosition pos;
+            CellActor_SetVisible(work->icons[ICON_DIRECTION].actor,
+                                 work->signal != SIGNAL_CLOSEST && work->signal != SIGNAL_NONE);
+            CellActor_SetVisible(work->icons[ICON_CLOSEST].actor, work->signal == SIGNAL_CLOSEST);
             pos.x = sSignals[work->signal].x;
             pos.y = sSignals[work->signal].y;
-            ClActor_SetSurfacePos(work->icons[ICON_DIRECTION].actor, &pos, 1);
-            ClActor_SetSequence(work->icons[ICON_RING].actor, sSignals[work->signal].anims0);
-            ClActor_SetSequence(work->icons[ICON_DOT].actor, sSignals[work->signal].anims1);
-            ClActor_SetSequence(work->icons[ICON_DIRECTION].actor, sSignals[work->signal].anims2);
+            CellActor_SetSurfacePosition(work->icons[ICON_DIRECTION].actor, &pos, 1);
+            CellActor_SetSequence(work->icons[ICON_RING].actor, sSignals[work->signal].anims0);
+            CellActor_SetSequence(work->icons[ICON_DOT].actor, sSignals[work->signal].anims1);
+            CellActor_SetSequence(work->icons[ICON_DIRECTION].actor, sSignals[work->signal].anims2);
             work->shownSignal = work->signal;
         }
         if (work->signal == SIGNAL_CLOSEST && work->restartIcon) {
-            ClActor_SetSequence(work->icons[ICON_CLOSEST].actor, 0);
-            ClActor_SetAutoAnim(work->icons[ICON_CLOSEST].actor, TRUE);
-            ClActor_SetAnimTime(work->icons[ICON_CLOSEST].actor, 0);
+            CellActor_SetSequence(work->icons[ICON_CLOSEST].actor, 0);
+            CellActor_SetAutoAnim(work->icons[ICON_CLOSEST].actor, TRUE);
+            CellActor_SetAnimTime(work->icons[ICON_CLOSEST].actor, 0);
             work->restartIcon = FALSE;
         }
     }
@@ -624,83 +624,83 @@ static void Dowsing_InitBG(DowsingWork *work) {
     int i;
 
     for (i = 4; i <= 7; i++) {
-        GFL_BGSysSetBGEnabled(i, FALSE);
+        GFL_BGSystemSetBGEnabled(i, FALSE);
     }
     for (i = 0; i < NELEMS(sDowsingBGSetups); i++) {
         const DowsingBGSetup *bgSetup = &sDowsingBGSetups[i];
         u32 bg = bgSetup->bg;
-        GFL_BGSysCreateBG(bg, &bgSetup->setup, bgSetup->mode);
-        GFL_BGSysClearBG(bg);
-        GFL_BGSysSetBGEnabled(bg, bgSetup->enabled);
-        GFL_BGSysMoveBG(bg, BG_MOVE_SET_X, 0);
-        GFL_BGSysMoveBG(bg, BG_MOVE_SET_Y, 0);
+        GFL_BGSystemCreateBG(bg, &bgSetup->setup, bgSetup->mode);
+        GFL_BGSystemClearBG(bg);
+        GFL_BGSystemSetBGEnabled(bg, bgSetup->enabled);
+        GFL_BGSystemMoveBG(bg, BG_MOVE_SET_X, 0);
+        GFL_BGSystemMoveBG(bg, BG_MOVE_SET_Y, 0);
     }
-    work->unit = ClActUnit_Create(8, 0, work->heapId);
-    ClActUnit_UseSystemRenderer(work->unit);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    work->unit = CellActorUnit_Create(8, 0, work->heapId);
+    CellActorUnit_UseSystemRenderer(work->unit);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void Dowsing_ExitBG(DowsingWork *work) {
     int i;
 
-    ClActUnit_Delete(work->unit);
+    CellActorUnit_Delete(work->unit);
     for (i = 0; i < NELEMS(sDowsingBGSetups); i++) {
-        GFL_BGSysReleaseBG(sDowsingBGSetups[i].bg);
+        GFL_BGSystemReleaseBG(sDowsingBGSetups[i].bg);
     }
 }
 
 static void Dowsing_LoadSignalBG(DowsingWork *work) {
     u32 chars;
     HeapID heapId = work->subscreenHeapId;
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_DOWSING, heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_DOWSING, heapId);
 
     GFL_G2DIOLoadArcNCLR(arc, 0, PALTYPE_SUB_BG, 0, 0, 0x40, heapId);
-    chars = GFL_BGSysLoadArcNCGRDynamic(arc, 2, BG_SIGNAL, 0, FALSE, heapId);
-    GFL_G2DIOLoadNSCRSync(arc, 7, BG_SIGNAL, 0, CHAR_POS(chars), 0, FALSE, heapId);
+    chars = GFL_BGSystemLoadArcNCGRDynamic(arc, 2, BG_SIGNAL, 0, FALSE, heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 7, BG_SIGNAL, 0, CHAR_POSITION(chars), 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
-    GFL_BGSysSetScrPaletteNo(BG_SIGNAL, 0, 0, 32, 24, 1);
-    GFL_BGSysQueueScrLoad(BG_SIGNAL);
+    GFL_BGSystemSetScriptPaletteNumber(BG_SIGNAL, 0, 0, 32, 24, 1);
+    GFL_BGSystemQueueScriptLoad(BG_SIGNAL);
     work->signalChars = chars;
 }
 
 static void Dowsing_FreeSignalBG(DowsingWork *work) {
-    GFL_BGSysFreeCharMemory(BG_SIGNAL, CHAR_POS(work->signalChars), CHAR_SIZE(work->signalChars));
+    GFL_BGSystemFreeCharMemory(BG_SIGNAL, CHAR_POSITION(work->signalChars), CHAR_SIZE(work->signalChars));
 }
 
 static void Dowsing_InitIcons(DowsingWork *work) {
     u8 i;
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_DOWSING, work->subscreenHeapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_DOWSING, work->subscreenHeapId);
 
-    work->iconPalette = ClActSys_LoadPlttRange(arc, 1, 1, 0, 0, 1, work->heapId);
+    work->iconPalette = CellActorSystem_LoadPlttRange(arc, 1, 1, 0, 0, 1, work->heapId);
     for (i = 0; i < ICON_COUNT; i++) {
-        ClActorSetup setup = { 0, 0, 0, 0, 0 };
+        CellActorSetup setup = { 0, 0, 0, 0, 0 };
         if (i == ICON_DOT) {
             work->icons[i].chars = work->icons[ICON_RING].chars;
             work->icons[i].cellAnims = work->icons[ICON_RING].cellAnims;
         } else {
             const DowsingIconResource *res = &sIconResource[i];
-            work->icons[i].chars = ClActSys_LoadChars(arc, res->file, FALSE, 1, work->heapId);
-            work->icons[i].cellAnims = ClActSys_LoadCellAnims(arc, res->cellFile, res->animFile, work->heapId);
+            work->icons[i].chars = CellActorSystem_LoadChars(arc, res->file, FALSE, 1, work->heapId);
+            work->icons[i].cellAnims = CellActorSystem_LoadCellAnims(arc, res->cellFile, res->animFile, work->heapId);
         }
         setup.priority = i;
-        work->icons[i].actor = ClActor_Create(work->unit, work->icons[i].chars, work->iconPalette,
-                                              work->icons[i].cellAnims, &setup, 1, work->heapId);
-        ClActor_SetAutoAnim(work->icons[i].actor, TRUE);
-        ClActor_SetObjMode(work->icons[i].actor, 1);
+        work->icons[i].actor = CellActor_Create(work->unit, work->icons[i].chars, work->iconPalette,
+                                                work->icons[i].cellAnims, &setup, 1, work->heapId);
+        CellActor_SetAutoAnim(work->icons[i].actor, TRUE);
+        CellActor_SetObjMode(work->icons[i].actor, 1);
     }
     GFL_ArcToolFree(arc);
 
     {
-        ClActorPos pos;
+        CellActorPosition pos;
         pos.x = 0x50;
         pos.y = 0x60;
-        ClActor_SetSurfacePos(work->icons[ICON_RING].actor, &pos, 1);
+        CellActor_SetSurfacePosition(work->icons[ICON_RING].actor, &pos, 1);
         pos.x = 0xb0;
         pos.y = 0x60;
-        ClActor_SetSurfacePos(work->icons[ICON_DOT].actor, &pos, 1);
+        CellActor_SetSurfacePosition(work->icons[ICON_DOT].actor, &pos, 1);
         pos.x = 0x80;
         pos.y = 0x60;
-        ClActor_SetSurfacePos(work->icons[ICON_CLOSEST].actor, &pos, 1);
+        CellActor_SetSurfacePosition(work->icons[ICON_CLOSEST].actor, &pos, 1);
     }
 }
 
@@ -708,13 +708,13 @@ static void Dowsing_FreeIcons(DowsingWork *work) {
     u8 i;
 
     for (i = 0; i < ICON_COUNT; i++) {
-        ClActor_Delete(work->icons[i].actor);
+        CellActor_Delete(work->icons[i].actor);
         if (i != ICON_DOT) {
-            ClActSys_FreeCellAnims(work->icons[i].cellAnims);
-            ClActSys_FreeChars(work->icons[i].chars);
+            CellActorSystem_FreeCellAnims(work->icons[i].cellAnims);
+            CellActorSystem_FreeChars(work->icons[i].chars);
         }
     }
-    ClActSys_FreePltt(work->iconPalette);
+    CellActorSystem_FreePltt(work->iconPalette);
 }
 
 static void Dowsing_InitButton(DowsingWork *work) {
@@ -726,11 +726,12 @@ static void Dowsing_InitButton(DowsingWork *work) {
     u16 heapId = work->subscreenHeapId;
     ArcTool *arc;
 
-    InfoWin_Init(BG_INFOWIN, 3, GSYS_GetGameData(Field_GetGameSystem(work->field)), work->heapId);
-    ClActorSetup setup = { 0, 0, 0, 0, 0 };
-    arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), heapId);
+    InfoWindow_Init(BG_INFOWIN, 3, GSYS_GetGameData(Field_GetGameSystem(work->field)), work->heapId);
+    CellActorSetup setup = { 0, 0, 0, 0, 0 };
+    arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, AppMenuCommon_GetBarBgPaletteFile(), PALTYPE_SUB_BG, 0x40, 0x20, heapId);
-    work->barChars = GFL_BGSysLoadArcNCGRDynamic(arc, AppMenuCommon_GetBarBgCharFile(), BG_INFOWIN, 0, FALSE, heapId);
+    work->barChars =
+        GFL_BGSystemLoadArcNCGRDynamic(arc, AppMenuCommon_GetBarBgCharFile(), BG_INFOWIN, 0, FALSE, heapId);
     screenBuffer = GFL_G2DIOReadNSCRArc(arc, AppMenuCommon_GetBarScreenFile(), FALSE, &screen, heapId);
     chars = work->barChars;
     tiles = (u16 *)screen->rawData;
@@ -738,33 +739,33 @@ static void Dowsing_InitButton(DowsingWork *work) {
         tiles[i] &= 0xfff;
         tiles[i] = (chars + tiles[i]) | (2 << 12);
     }
-    GFL_BGSysLoadScrArea(BG_INFOWIN, 0, 0x15, 0x20, 3, screen->rawData, 0, 0x15, 0x20, 0x18);
-    GFL_BGSysQueueScrLoad(BG_INFOWIN);
+    GFL_BGSystemLoadScriptArea(BG_INFOWIN, 0, 0x15, 0x20, 3, screen->rawData, 0, 0x15, 0x20, 0x18);
+    GFL_BGSystemQueueScriptLoad(BG_INFOWIN);
     GFL_HeapFree(screenBuffer);
 
     work->buttonPalette =
-        ClActSys_LoadPlttRange(arc, AppMenuCommon_GetTouchBarPaletteFile(), 1, 0x20, 0, 3, work->heapId);
-    work->buttonChars = ClActSys_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, 1, work->heapId);
-    work->buttonCellAnims = ClActSys_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(0),
-                                                   AppMenuCommon_GetTouchBarAnimFile(0), work->heapId);
+        CellActorSystem_LoadPlttRange(arc, AppMenuCommon_GetTouchBarPaletteFile(), 1, 0x20, 0, 3, work->heapId);
+    work->buttonChars = CellActorSystem_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, 1, work->heapId);
+    work->buttonCellAnims = CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(0),
+                                                          AppMenuCommon_GetTouchBarAnimFile(0), work->heapId);
     setup.x = BUTTON_X;
     setup.y = BUTTON_Y;
-    work->button = ClActor_Create(work->unit, work->buttonChars, work->buttonPalette, work->buttonCellAnims, &setup, 1,
-                                  work->heapId);
-    ClActor_SetAutoAnim(work->button, TRUE);
-    ClActor_SetAutoAnimSpeed(work->button, 1 << 13);
-    ClActor_SetSequence(work->button, 0);
+    work->button = CellActor_Create(work->unit, work->buttonChars, work->buttonPalette, work->buttonCellAnims, &setup,
+                                    1, work->heapId);
+    CellActor_SetAutoAnim(work->button, TRUE);
+    CellActor_SetAutoAnimSpeed(work->button, 1 << 13);
+    CellActor_SetSequence(work->button, 0);
     GFL_ArcToolFree(arc);
     work->buttonState = BUTTON_WAIT;
 }
 
 static void Dowsing_ExitButton(DowsingWork *work) {
-    ClActor_Delete(work->button);
-    ClActSys_FreeCellAnims(work->buttonCellAnims);
-    ClActSys_FreeChars(work->buttonChars);
-    ClActSys_FreePltt(work->buttonPalette);
-    GFL_BGSysFreeCharMemory(BG_INFOWIN, CHAR_POS(work->barChars), CHAR_SIZE(work->barChars));
-    InfoWin_Exit();
+    CellActor_Delete(work->button);
+    CellActorSystem_FreeCellAnims(work->buttonCellAnims);
+    CellActorSystem_FreeChars(work->buttonChars);
+    CellActorSystem_FreePltt(work->buttonPalette);
+    GFL_BGSystemFreeCharMemory(BG_INFOWIN, CHAR_POSITION(work->barChars), CHAR_SIZE(work->barChars));
+    InfoWindow_Exit();
 }
 
 static void Dowsing_UpdateButton(DowsingWork *work) {
@@ -786,19 +787,19 @@ static void Dowsing_UpdateButton(DowsingWork *work) {
         }
         if (pressed) {
             work->buttonState = BUTTON_PRESSED;
-            ClActor_SetSequence(work->button, 8);
-            GFL_SndSEPlay(SEQ_SE_CLOSE1);
+            CellActor_SetSequence(work->button, 8);
+            GFL_SoundSEPlay(SEQ_SE_CLOSE1);
             return;
         }
         break;
     case BUTTON_PRESSED:
-        if (!ClActor_IsAnimActive(work->button)) {
+        if (!CellActor_IsAnimActive(work->button)) {
             work->buttonState = BUTTON_RELEASED;
-            ClActor_SetSequence(work->button, 0);
+            CellActor_SetSequence(work->button, 0);
         }
         break;
     case BUTTON_RELEASED:
-        FieldSubscreen_ReqChange(work->subscreen, 0);
+        FieldSubscreen_RequestChange(work->subscreen, 0);
         work->buttonState = BUTTON_DONE;
         break;
     case BUTTON_DONE:
@@ -809,8 +810,8 @@ static void Dowsing_UpdateButton(DowsingWork *work) {
 static void Dowsing_InitFade(DowsingWork *work) {
     u8 i;
 
-    work->tcbMemory = GFL_HeapAllocate(work->heapId, GFL_TCBMgrCalcAllocSize(2), TRUE, "dowsing.c", 1628);
-    work->tcbManager = GFL_TCBMgrCreate(2, work->tcbMemory);
+    work->tcbMemory = GFL_HeapAllocate(work->heapId, GFL_TCBManagerCalculationAllocSize(2), TRUE, "dowsing.c", 1628);
+    work->tcbManager = GFL_TCBManagerCreate(2, work->tcbMemory);
     work->paletteFade = PaletteFade_Create(work->heapId);
     PaletteFade_SetTransferAll(work->paletteFade, TRUE);
     PaletteFade_AllocBuffer(work->paletteFade, 1, 0x60, work->heapId);
@@ -825,7 +826,7 @@ static void Dowsing_FreeFade(DowsingWork *work) {
     PaletteFade_FreeBuffer(work->paletteFade, 1);
     PaletteFade_FreeBuffer(work->paletteFade, 3);
     PaletteFade_Free(work->paletteFade);
-    GFL_TCBMgrDelete(work->tcbManager);
+    GFL_TCBManagerDelete(work->tcbManager);
     GFL_HeapFree(work->tcbMemory);
 }
 
@@ -834,7 +835,7 @@ static void Dowsing_UpdateFade(DowsingWork *work) {
     u16 mask;
     u16 mask2;
 
-    GFL_TCBMgrUpdate(work->tcbManager);
+    GFL_TCBManagerUpdate(work->tcbManager);
     if (work->fadeCommand == FADE_COMMAND_NONE || PaletteFade_GetActiveMask(work->paletteFade) != 0) {
         return;
     }
@@ -854,7 +855,7 @@ static void Dowsing_UpdateFade(DowsingWork *work) {
             PaletteFade_StartFade(work->paletteFade, 8, mask2, 0, 0, 0, 0, work->tcbManager);
             work->fadeState = 0;
             for (i = 0; i < ICON_COUNT; i++) {
-                ClActor_StartAnim(work->icons[i].actor);
+                CellActor_StartAnim(work->icons[i].actor);
             }
         }
         break;
@@ -872,7 +873,7 @@ static void Dowsing_UpdateFade(DowsingWork *work) {
             PaletteFade_StartFade(work->paletteFade, 8, mask2, 0, 8, 8, 0, work->tcbManager);
             work->fadeState = 1;
             for (i = 0; i < ICON_COUNT; i++) {
-                ClActor_StopAnim(work->icons[i].actor);
+                CellActor_StopAnim(work->icons[i].actor);
             }
         }
         break;

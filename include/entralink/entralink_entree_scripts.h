@@ -6,6 +6,6 @@
 #include "types.h"
 #include "struct_decls.h"
 
-BOOL Scrcmd_Funfest_CallEntralinkWarpOut(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Funfest_CallEntralinkWarpOut(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_ENTRALINK_ENTRALINK_ENTREE_SCRIPTS_H

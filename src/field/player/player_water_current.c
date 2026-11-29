@@ -15,14 +15,14 @@
 
 typedef struct WaterCurrentTile {
     u16 tileClass;
-    u16 acmd;
+    u16 actionCommand;
     // The direction of the current, which nothing reads
     u16 dir;
 } WaterCurrentTile;
 
 typedef struct WaterCurrentTileActionCommand {
     u16 tileClass;
-    u16 acmd;
+    u16 actionCommand;
 } WaterCurrentTileActionCommand;
 
 typedef struct EventWaterCurrentMove {
@@ -120,7 +120,7 @@ GameEventReturnCode WaterCurrent_SlideTaskMain(GameEvent *event, u32 *state, voi
         break;
     case WATER_CURRENT_STATE_FLOW:
         WaterCurrent_SlidePlayLoopSe(work);
-        if (FldAct_CheckAcmdEnd(work->actor)) {
+        if (FieldActor_CheckActionCommandEnd(work->actor)) {
             WaterCurrent_SlideFinishBump(work);
             WaterCurrent_SlideSelectSlideEntry(work);
             WaterCurrent_SlideSelectBumpEntry(work);
@@ -151,9 +151,9 @@ GameEvent *EventWaterCurrentMove_Create(GameEvent *parent, GameSystem *gsys, Fie
     work->tile = NULL;
     work->flowTile = NULL;
     work->flowing = FALSE;
-    work->flowPlayer = GFL_SndSeqGetPlayerIndex(SEQ_SE_DANSA);
-    work->endPlayer = GFL_SndSeqGetPlayerIndex(SEQ_SE_FLD_83);
-    work->loopPlayer = GFL_SndSeqGetPlayerIndex(SEQ_SE_FLD_129);
+    work->flowPlayer = GFL_SoundSequenceGetPlayerIndex(SEQ_SE_DANSA);
+    work->endPlayer = GFL_SoundSequenceGetPlayerIndex(SEQ_SE_FLD_83);
+    work->loopPlayer = GFL_SoundSequenceGetPlayerIndex(SEQ_SE_FLD_129);
     return event;
 }
 
@@ -163,14 +163,14 @@ BOOL IsTileWaterCurrent(u32 tileClass) {
 
 u16 WaterCurrent_GetTileActionCommand(EventWaterCurrentMove *work) {
     if (work->tile) {
-        return work->tile->acmd;
+        return work->tile->actionCommand;
     }
     return 0;
 }
 
 u16 WaterCurrent_GetFlowActionCommand(EventWaterCurrentMove *work) {
     if (work->flowTile) {
-        return work->flowTile->acmd;
+        return work->flowTile->actionCommand;
     }
     return 0;
 }
@@ -178,17 +178,17 @@ u16 WaterCurrent_GetFlowActionCommand(EventWaterCurrentMove *work) {
 u16 WaterCurrent_GetTileClass(EventWaterCurrentMove *work) {
     VecFx32 pos;
 
-    FieldPlayer_GetWPos(work->player, &pos);
+    FieldPlayer_GetWPosition(work->player, &pos);
     return GetTileClass(GetTileTypeAtPosition(Field_GetG3DMapper(work->field), &pos));
 }
 
 void WaterCurrent_SlideStartStep(EventWaterCurrentMove *work) {
     if (work->flowTile) {
-        FldAct_SetAcmd(work->actor, WaterCurrent_GetFlowActionCommand(work));
+        FieldActor_SetActionCommand(work->actor, WaterCurrent_GetFlowActionCommand(work));
         WaterCurrent_SlidePlayBumpSe(work);
         work->flowing = TRUE;
     } else if (work->tile) {
-        FldAct_SetAcmd(work->actor, WaterCurrent_GetTileActionCommand(work));
+        FieldActor_SetActionCommand(work->actor, WaterCurrent_GetTileActionCommand(work));
     }
 }
 
@@ -201,7 +201,7 @@ void WaterCurrent_SlideFinishBump(EventWaterCurrentMove *work) {
         if (!FieldEffects_IsLoaded(effects, effectId)) {
             FieldEffects_Load(effects, &effectId, 1);
         }
-        FieldPlayer_GetWPos(work->player, &pos);
+        FieldPlayer_GetWPosition(work->player, &pos);
         FieldEffectSurfPokemonSplash_StartAtPosition(effects, 0, &pos);
         WaterCurrent_SlidePlayBumpEffectSe(work);
         work->flowTile = NULL;
@@ -223,24 +223,24 @@ void WaterCurrent_SlideShowSurfPokemon(EventWaterCurrentMove *work) {
 }
 
 void WaterCurrent_SlidePlayBumpSe(EventWaterCurrentMove *work) {
-    if (!GFL_SndIsLoadThreadRunning()) {
-        GFL_SndPlayerStop(work->loopPlayer);
+    if (!GFL_SoundIsLoadThreadRunning()) {
+        GFL_SoundPlayerStop(work->loopPlayer);
         GFL_SEPlayKeepVol(SEQ_SE_DANSA, work->flowPlayer);
     }
 }
 
 void WaterCurrent_SlidePlayBumpEffectSe(EventWaterCurrentMove *work) {
-    if (!GFL_SndIsLoadThreadRunning()) {
+    if (!GFL_SoundIsLoadThreadRunning()) {
         GFL_SEPlayKeepVol(SEQ_SE_FLD_83, work->endPlayer);
     }
 }
 
 void WaterCurrent_SlidePlayLoopSe(EventWaterCurrentMove *work) {
-    if (!GFL_SndIsLoadThreadRunning() && !work->flowing && !GFL_SndPlayerIsActive(work->loopPlayer)) {
+    if (!GFL_SoundIsLoadThreadRunning() && !work->flowing && !GFL_SoundPlayerIsActive(work->loopPlayer)) {
         GFL_SEPlayKeepVol(SEQ_SE_FLD_129, work->loopPlayer);
     }
 }
 
 void WaterCurrent_SlideStopLoopSe(EventWaterCurrentMove *work) {
-    GFL_SndPlayerStop(work->loopPlayer);
+    GFL_SoundPlayerStop(work->loopPlayer);
 }

@@ -164,31 +164,31 @@ static u32 BillboardActorSystem_LoadSingleUseTexMaterial(BillboardActorSystem *s
                                                          u32 atlasIdx) {
     u32 material = -1;
 
-    if (GFL_G3DResUploadTexData(resource) == TRUE) {
+    if (GFL_G3DResourceUploadTexData(resource) == TRUE) {
         BillboardActorScene *scene;
         const BillboardSize *size;
         NNSGfdTexKey texKey;
         NNSGfdPlttKey plttKey;
 
-        scene = BillboardActorSys_GetScene(sys);
+        scene = BillboardActorSystem_GetScene(sys);
         size = &ACTOR_BILLBOARD_SIZES_INT[sizeIdx];
-        texKey = GFL_G3DResGetTexVRAMHandle(resource);
-        plttKey = GFL_G3DResGetPltVRAMHandle(resource);
-        material = BillboardActorSys_AddTexMat(
+        texKey = GFL_G3DResourceGetTexVRAMHandle(resource);
+        plttKey = GFL_G3DResourceGetPltVRAMHandle(resource);
+        material = BillboardActorSystem_AddTexMat(
             sys,
             BillboardActorScene_AddMaterialExistTex(scene, texKey, plttKey, 0, ACTOR_TEXTURE_ATLAS_SIZE_BITS[atlasIdx],
                                                     size->width, size->height),
             NULL);
-        GFL_G3DResFree(resource);
+        GFL_G3DResourceFree(resource);
     }
     return material;
 }
 
 static void FieldBillboardActor_FreeSingleUseMaterial(BillboardActorSystem *sys, u32 texMat) {
-    u16 material = BillboardActorSys_GetTexMatMaterial(sys, texMat);
-    BillboardActorScene *scene = BillboardActorSys_GetScene(sys);
+    u16 material = BillboardActorSystem_GetTexMatMaterial(sys, texMat);
+    BillboardActorScene *scene = BillboardActorSystem_GetScene(sys);
 
-    BillboardActorSys_FreeTexMat(sys, texMat);
+    BillboardActorSystem_FreeTexMat(sys, texMat);
     BillboardActorScene_FreeMaterialVram(scene, material);
 }
 
@@ -206,7 +206,7 @@ void FieldActorSystem_InitBillboardActor(MMSys *system, BillboardActorSystem *sy
     FieldBillboardActor_InitMatCache(billboardActor, count);
     FieldBillboardActor_InitLoader(billboardActor);
     FieldBillboardActor_InitUnloader(billboardActor);
-    scene = BillboardActorSys_GetScene(sys);
+    scene = BillboardActorSystem_GetScene(sys);
     scale = BILLBOARD_ACTOR_SCENE_SCALE;
     BillboardActorScene_SetScale(scene, &scale);
     polyId = 0;
@@ -253,7 +253,7 @@ u8 FieldBillboardActor_GetEntryHookFlag(FieldActor *actor) {
     return billboardActor->callbackFlag;
 }
 
-void FldActSys_LoadStaticBillboardActor(MMSys *system, u16 objCode) {
+void FieldActorSystem_LoadStaticBillboardActor(MMSys *system, u16 objCode) {
     FieldBillboardActor *billboardActor = FieldActorSystem_GetFieldBillboardActor(system);
     FieldActorConfig config;
 
@@ -296,13 +296,13 @@ static u16 FieldActorSystem_AddBillboardActor(MMSys *system, VecFx32 *pos, u32 s
     request.lights = lights;
     request.callback = FieldBillboardActor_ActorCallback;
     request.callbackData = billboardActor;
-    actor = BillboardActorSys_ExecActorRequests(billboardActor->sys, billboardActor->firstMat, &request, 1, 0);
+    actor = BillboardActorSystem_ExecActorRequests(billboardActor->sys, billboardActor->firstMat, &request, 1, 0);
     anims = FieldBillboardActor_GetBillboardAnimSet(controlType);
     if (anims->animations != NULL) {
-        BillboardActorSys_SetActorAnims(billboardActor->sys, actor, anims->animations, anims->count);
+        BillboardActorSystem_SetActorAnims(billboardActor->sys, actor, anims->animations, anims->count);
         sys = billboardActor->sys;
-        BillboardActorSys_SetActorAnim(sys, actor, 0);
-        BillboardActorSys_SetActorAnimating(sys, actor, TRUE);
+        BillboardActorSystem_SetActorAnim(sys, actor, 0);
+        BillboardActorSystem_SetActorAnimating(sys, actor, TRUE);
     }
     return actor;
 }
@@ -312,7 +312,7 @@ static u16 FieldActor_InitBillboardActorWithMat(FieldActor *actor, u16 mat) {
     const FieldActorConfig *config = GetActorMdlInfo(actor);
     VecFx32 pos;
 
-    CopyActorPosAllAdd(actor, &pos);
+    CopyActorPositionAllAdd(actor, &pos);
     return FieldActorSystem_AddBillboardActorDefault(system, &pos, config->billboardSize, config->spriteControllerType,
                                                      mat);
 }
@@ -322,7 +322,7 @@ static u16 FieldActorSystem_AddBillboardActorWithPalette(MMSys *system, VecFx32 
     u16 actor = FieldActorSystem_AddBillboardActorDefault(system, pos, sizeIdx, controlType, mat);
 
     if (paletteMat != BILLBOARD_ACTOR_NONE) {
-        BillboardActorSys_ShareActorPltt(FieldActorSystem_GetFieldBillboardActor(system)->sys, actor, paletteMat);
+        BillboardActorSystem_ShareActorPltt(FieldActorSystem_GetFieldBillboardActor(system)->sys, actor, paletteMat);
     }
     return actor;
 }
@@ -332,7 +332,7 @@ static u16 FieldActor_InitBillboardActorWithPalette(FieldActor *actor, u16 mat, 
     const FieldActorConfig *config = GetActorMdlInfo(actor);
     VecFx32 pos;
 
-    CopyActorPosAllAdd(actor, &pos);
+    CopyActorPositionAllAdd(actor, &pos);
     return FieldActorSystem_AddBillboardActorWithPalette(system, &pos, config->billboardSize,
                                                          config->spriteControllerType, mat, paletteMat);
 }
@@ -366,8 +366,8 @@ static void FieldBillboardActor_UnbindActorObjCode(FieldBillboardActor *billboar
 
     if (FieldBillboardActor_FindCachedObjMat(billboardActor, objCode, &info[1], &info[0]) == TRUE) {
         if (info[0] & 2) {
-            BillboardActorSys_FreeMaterials(billboardActor->sys,
-                                            BillboardActorSys_GetMatByActor(billboardActor->sys, index), 1);
+            BillboardActorSystem_FreeMaterials(billboardActor->sys,
+                                               BillboardActorSystem_GetMatByActor(billboardActor->sys, index), 1);
         }
         if (info[0] & 1) {
             if (!FieldActor_CheckObjCodeShared(actor, objCode)) {
@@ -378,7 +378,7 @@ static void FieldBillboardActor_UnbindActorObjCode(FieldBillboardActor *billboar
 }
 
 void FieldBillboardActor_DeleteFieldActor(FieldActor *actor, u32 index) {
-    u16 objCode = FldAct_GetObjCode(actor);
+    u16 objCode = FieldActor_GetObjCode(actor);
     FieldBillboardActor *billboardActor = FieldActorSystem_GetFieldBillboardActor(GetActorMModelSystem(actor));
 
     if (index == BILLBOARD_ACTOR_NONE) {
@@ -387,7 +387,7 @@ void FieldBillboardActor_DeleteFieldActor(FieldActor *actor, u32 index) {
     }
     if (FieldBillboardActor_IsUnloadPending(billboardActor, actor, index) != TRUE) {
         FieldBillboardActor_UnbindActorObjCode(billboardActor, actor, index, objCode);
-        BillboardActorSys_DeleteActors(billboardActor->sys, (u16)index, 1);
+        BillboardActorSystem_DeleteActors(billboardActor->sys, (u16)index, 1);
     }
 }
 
@@ -413,10 +413,10 @@ void FieldBillboardActor_DeleteActorPosition(MMSys *system, u16 *out) {
 
     if (out[1] != BILLBOARD_ACTOR_NONE) {
         if (out[0] & 2) {
-            BillboardActorSys_FreeMaterials(billboardActor->sys,
-                                            BillboardActorSys_GetMatByActor(billboardActor->sys, out[1]), 1);
+            BillboardActorSystem_FreeMaterials(billboardActor->sys,
+                                               BillboardActorSystem_GetMatByActor(billboardActor->sys, out[1]), 1);
         }
-        BillboardActorSys_DeleteActors(billboardActor->sys, out[1], 1);
+        BillboardActorSystem_DeleteActors(billboardActor->sys, out[1], 1);
     }
     out[0] = 0;
     out[1] = BILLBOARD_ACTOR_NONE;
@@ -547,7 +547,7 @@ static void FieldBillboardActor_LoadConfigMaterial(FieldBillboardActor *billboar
                                                    u32 flags) {
     const FieldActorResourceGroup *group = GetNPCMdlInfoG2DRscGroup(config);
     G3DResource *resource =
-        GFL_G3DSysReadArcToolResource(GetMMSystemDataArcHandle(billboardActor->system), group->resource1);
+        GFL_G3DSystemReadArcToolResource(GetMMSystemDataArcHandle(billboardActor->system), group->resource1);
 
     FieldBillboardActor_LoadCachedMaterial(billboardActor, resource, config->uid, config->billboardSize,
                                            config->spriteAtlasSize, flags);
@@ -558,7 +558,7 @@ static void FieldBillboardActor_UnloadCachedMaterial(FieldBillboardActor *billbo
 
     FieldBillboardActor_FindCachedMat(&billboardActor->cache, objCode, &info[0], &info[1]);
     if (info[1] & 2) {
-        BillboardActorSys_FreeMaterials(billboardActor->sys, info[0], 1);
+        BillboardActorSystem_FreeMaterials(billboardActor->sys, info[0], 1);
     } else {
         FieldBillboardActor_FreeSingleUseMaterial(billboardActor->sys, info[0]);
     }
@@ -603,14 +603,14 @@ static void FieldBillboardActor_FreeLoader(FieldBillboardActor *billboardActor) 
         resource = loader->resources;
         for (i = 0; i < loader->resourceCount; i++, resource++) {
             if (resource->resource != NULL) {
-                GFL_G3DResFree(resource->resource);
+                GFL_G3DResourceFree(resource->resource);
             }
         }
         GFL_HeapFree(loader->resources);
         actor = loader->actors;
         for (i = 0; i < loader->actorCount; i++, actor++) {
             if (actor->index != NULL && actor->resource != NULL) {
-                GFL_G3DResFree(actor->resource);
+                GFL_G3DResourceFree(actor->resource);
             }
         }
         GFL_HeapFree(loader->actors);
@@ -715,7 +715,7 @@ static BOOL FieldBillboardActor_ExecAsyncRead(FieldBillboardActor *billboardActo
             resource->atlasIdx = atlasIdx;
             resource->flags = flags;
             resource->resource =
-                GFL_G3DSysReadArcToolResource(GetMMSystemDataArcHandle(billboardActor->system), fileId);
+                GFL_G3DSystemReadArcToolResource(GetMMSystemDataArcHandle(billboardActor->system), fileId);
             resource->state = 1;
             return TRUE;
         }
@@ -780,7 +780,7 @@ static BOOL FieldBillboardActor_CancelAsyncLoad(FieldBillboardActor *billboardAc
          j++, resource++) {
         if (resource->resource != NULL && resource->objCode == objCode) {
             resource->state = 0;
-            GFL_G3DResFree(resource->resource);
+            GFL_G3DResourceFree(resource->resource);
             resource->resource = NULL;
             return TRUE;
         }
@@ -903,7 +903,7 @@ static void FieldBillboardActor_CancelPendingActor(FieldBillboardActor *billboar
                 }
             }
             if (pending->resource != NULL) {
-                GFL_G3DResFree(pending->resource);
+                GFL_G3DResourceFree(pending->resource);
                 pending->resource = NULL;
             }
             FieldBillboardActor_ClearPendingActor(pending);
@@ -950,12 +950,12 @@ void FieldActor_SwapObjCode(FieldActor *actor, u16 newObjCode) {
     }
     entry->actor = actor;
     entry->index = index;
-    entry->objCode = FldAct_GetObjCode(actor);
+    entry->objCode = FieldActor_GetObjCode(actor);
     entry->newObjCode = newObjCode;
     FieldActor_UpdateBlInfoForNewObjCode(actor, newObjCode);
     if (FieldActor_GetBillboardActorIdx(actor, 0) != BILLBOARD_ACTOR_NONE) {
         FieldBillboardActor_UnbindActorObjCode(billboardActor, actor, entry->index, entry->objCode);
-        BillboardActorSys_DeleteActors(billboardActor->sys, entry->index, 1);
+        BillboardActorSystem_DeleteActors(billboardActor->sys, entry->index, 1);
         entry->actor = NULL;
     }
 }
@@ -972,7 +972,7 @@ static void FieldBillboardActor_FreeUnloader(FieldBillboardActor *billboardActor
     if (entry != NULL) {
         for (i = 0; i < 4; i++, entry++) {
             if (entry->actor != NULL) {
-                BillboardActorSys_DeleteActors(billboardActor->sys, entry->index, 1);
+                BillboardActorSystem_DeleteActors(billboardActor->sys, entry->index, 1);
                 entry->actor = NULL;
             }
         }
@@ -987,30 +987,30 @@ static void FieldBillboardActor_UpdateUnloadEntry(FieldBillboardActor *billboard
 
     if (index != BILLBOARD_ACTOR_NONE) {
         if (FieldActor_GetShadowGroup(actor) != 0) {
-            BillboardActorSys_SetActorLight(billboardActor->sys, index, TRUE, 3);
-            BillboardActorSys_SetActorLight(billboardActor->sys, index, FALSE, 0);
-            BillboardActorSys_SetActorLight(billboardActor->sys, index, FALSE, 1);
-            BillboardActorSys_SetActorLight(billboardActor->sys, index, FALSE, 2);
+            BillboardActorSystem_SetActorLight(billboardActor->sys, index, TRUE, 3);
+            BillboardActorSystem_SetActorLight(billboardActor->sys, index, FALSE, 0);
+            BillboardActorSystem_SetActorLight(billboardActor->sys, index, FALSE, 1);
+            BillboardActorSystem_SetActorLight(billboardActor->sys, index, FALSE, 2);
         } else {
-            BillboardActorSys_SetActorLight(billboardActor->sys, index, TRUE, 0);
-            BillboardActorSys_SetActorLight(billboardActor->sys, index, FALSE, 1);
-            BillboardActorSys_SetActorLight(billboardActor->sys, index, FALSE, 2);
-            BillboardActorSys_SetActorLight(billboardActor->sys, index, FALSE, 3);
+            BillboardActorSystem_SetActorLight(billboardActor->sys, index, TRUE, 0);
+            BillboardActorSystem_SetActorLight(billboardActor->sys, index, FALSE, 1);
+            BillboardActorSystem_SetActorLight(billboardActor->sys, index, FALSE, 2);
+            BillboardActorSystem_SetActorLight(billboardActor->sys, index, FALSE, 3);
         }
     }
-    if (!FldAct_IsInUse(actor)) {
+    if (!FieldActor_IsInUse(actor)) {
         FieldBillboardActor_UnbindActorObjCode(billboardActor, actor, entry->index, entry->objCode);
-        BillboardActorSys_DeleteActors(billboardActor->sys, entry->index, 1);
+        BillboardActorSystem_DeleteActors(billboardActor->sys, entry->index, 1);
         entry->actor = NULL;
         return;
     }
     index = FieldActor_GetBillboardActorIdx(actor, 0);
     if (index != BILLBOARD_ACTOR_NONE) {
         objCode = entry->objCode;
-        if (objCode != FldAct_GetObjCode(actor)) {
+        if (objCode != FieldActor_GetObjCode(actor)) {
             FieldBillboardActor_UnbindActorObjCode(billboardActor, actor, entry->index, objCode);
         }
-        BillboardActorSys_DeleteActors(billboardActor->sys, entry->index, 1);
+        BillboardActorSystem_DeleteActors(billboardActor->sys, entry->index, 1);
         entry->actor = NULL;
     }
 }
@@ -1061,5 +1061,5 @@ static u16 FieldBillboardActor_LoadMaterial(FieldBillboardActor *billboardActor,
     request.faceWidth = ACTOR_BILLBOARD_SIZES_INT[sizeIdx].width;
     request.faceHeight = size->height;
     request.mode = mode;
-    return BillboardActorSys_ExecMatLoadRequests(billboardActor->sys, &request, 1);
+    return BillboardActorSystem_ExecMatLoadRequests(billboardActor->sys, &request, 1);
 }

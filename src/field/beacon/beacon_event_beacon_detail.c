@@ -62,7 +62,7 @@ GameEventReturnCode EventBeaconDetail_Callback(GameEvent *event, u32 *state, voi
         (*state)++;
         break;
     case STEP_WAIT_SCREEN:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             GameEvent_ChainNext(event, EventBGMPop_CreateEx(gsys, 6, 60));
             (*state)++;
         }

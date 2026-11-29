@@ -25,7 +25,7 @@
 #define BONUS_OVER 0
 #define BONUS_RATE 1
 
-// The game a mission belongs to, FestMissionHeader's unk01. The values from 3 are missions no medal counts
+// The game a mission belongs to, FunfestMissionHeader's unk01. The values from 3 are missions no medal counts
 typedef enum {
     FUNFEST_MISSION_VERSION_BOTH,
     FUNFEST_MISSION_VERSION_WHITE2,
@@ -48,7 +48,7 @@ FMissionLogFApp *FMissionLogFApp_Create(HeapID heapId) {
     int i;
 
     for (i = 0; i < FUNFEST_MISSION_LOG_FAPP_COUNT; i++) {
-        accessor->entries[i].name = GFL_StrBufCreate(8, heapId);
+        accessor->entries[i].name = GFL_StringBufCreate(8, heapId);
     }
     accessor->count = 0;
     return accessor;
@@ -58,14 +58,14 @@ void FMissionLogFApp_Free(FMissionLogFApp *accessor) {
     int i;
 
     for (i = 0; i < FUNFEST_MISSION_LOG_FAPP_COUNT; i++) {
-        GFL_StrBufFree(accessor->entries[i].name);
+        GFL_StringBufFree(accessor->entries[i].name);
         accessor->entries[i].name = NULL;
     }
     accessor->count = 0;
     GFL_HeapFree(accessor);
 }
 
-BOOL FMissionLogFApp_Read(const FestMissionLog *log, FMissionLogFApp *accessor) {
+BOOL FMissionLogFApp_Read(const FunfestMissionLog *log, FMissionLogFApp *accessor) {
     int i;
 
     accessor->count = 0;
@@ -80,7 +80,7 @@ BOOL FMissionLogFApp_Read(const FestMissionLog *log, FMissionLogFApp *accessor) 
 
         entry->trainerId = log->entries[i].trainerId;
         entry->score = log->entries[i].score;
-        FestMissionLogEntry_GetName(&log->entries[i], entry->name);
+        FunfestMissionLogEntry_GetName(&log->entries[i], entry->name);
         accessor->count++;
         if (accessor->count >= FUNFEST_MISSION_LOG_FAPP_COUNT) {
             break;
@@ -90,14 +90,14 @@ BOOL FMissionLogFApp_Read(const FestMissionLog *log, FMissionLogFApp *accessor) 
 }
 
 static void FMissionLogFAppEntry_Clear(FMissionLogFAppEntry *entry) {
-    GFL_StrBufClear(entry->name);
+    GFL_StringBufClear(entry->name);
     entry->trainerId = 0;
     entry->score = 0;
 }
 
 void FMissionLogFApp_EndMission(LinkFestival *festival, FMissionAppResult *result) {
     SaveControl *save = GameData_GetSaveControl(festival->gameData);
-    FunfestSave *funfest = FestRecords_GetFromSave(save);
+    FunfestSave *funfest = FunfestRecords_GetFromSave(save);
     EventWork *eventWork = GameData_GetEventWork(festival->gameData);
     MedalBox *medalBox = SaveControl_GetMedalBox(save);
     int players;
@@ -108,13 +108,14 @@ void FMissionLogFApp_EndMission(LinkFestival *festival, FMissionAppResult *resul
     if (!festival->info->isSpecial) {
         if (festival->info->index == 0 && !EventWork_FlagGet(eventWork, EVENT_FLAG_0x0986)) {
             EventWork_FlagSet(eventWork, EVENT_FLAG_0x0986);
-            *EventWork_GetWkPtr(eventWork, EVENT_WORK_0x404d) = result->cleared + 2;
+            *EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x404d) = result->cleared + 2;
         }
-        result->newCount = FestRecords_UpdateMissionCount(funfest, (u8)festival->info->index, result->total);
-        result->newBest = FestRecords_UpdateMissionBest(funfest, (u8)festival->info->index, festival->config.missionId);
+        result->newCount = FunfestRecords_UpdateMissionCount(funfest, (u8)festival->info->index, result->total);
+        result->newBest =
+            FunfestRecords_UpdateMissionBest(funfest, (u8)festival->info->index, festival->config.missionId);
     }
     players = LinkFestival_GetMemberCount(festival);
-    FestRecords_UpdateMostParticipants(funfest, (u8)LinkFestival_GetMemberCount(festival));
+    FunfestRecords_UpdateMostParticipants(funfest, (u8)LinkFestival_GetMemberCount(festival));
     if (players >= 10) {
         MedalBox_GiveMedal(medalBox, 221);
         if (players >= 30) {
@@ -122,7 +123,7 @@ void FMissionLogFApp_EndMission(LinkFestival *festival, FMissionAppResult *resul
         }
     }
     if (players > 1 && LinkFestival_IsBestMine(festival)) {
-        FestRecords_AddTopScore(funfest);
+        FunfestRecords_AddTopScore(funfest);
     }
     result->seconds = festival->config.secondsLeftAtEnd;
     if (result->cleared) {
@@ -132,14 +133,14 @@ void FMissionLogFApp_EndMission(LinkFestival *festival, FMissionAppResult *resul
         u16 gained;
         PassPowerLevel *levels;
         fx32 rate;
-        FestMissionInfo *info;
+        FunfestMissionInfo *info;
         u32 points;
         u16 level;
         int quotient;
 
-        FestRecords_AddCompleted(funfest);
+        FunfestRecords_AddCompleted(funfest);
         if (!festival->info->isSpecial) {
-            FestRecords_UpdateMissionLevel(funfest, (u8)festival->info->index, festival->info->level + 1);
+            FunfestRecords_UpdateMissionLevel(funfest, (u8)festival->info->index, festival->info->level + 1);
             if (festival->missionHeader->clearFlag != 0) {
                 EventWork_FlagSet(eventWork, festival->missionHeader->clearFlag);
             }
@@ -192,7 +193,7 @@ void FMissionLogFApp_EndMission(LinkFestival *festival, FMissionAppResult *resul
             result->item2Count = festival->info->rewardItem2Count;
         }
         levels = GameData_GetMyPassPowerLevels(festival->gameData);
-        points = FestRecords_GetLevelPoints(funfest, festival->info->isBlack);
+        points = FunfestRecords_GetLevelPoints(funfest, festival->info->isBlack);
         points += result->total;
         if (points > 1000) {
             points = 1000;
@@ -226,7 +227,7 @@ void FMissionLogFApp_EndMission(LinkFestival *festival, FMissionAppResult *resul
         } else {
             result->levels = HighLinkSave_AddBlackLevel(levels, gained);
         }
-        FestRecords_SetLevelPoints(funfest, festival->info->isBlack, (u16)points);
+        FunfestRecords_SetLevelPoints(funfest, festival->info->isBlack, (u16)points);
         FMissionLogFApp_GiveMedals(festival, result, medalBox, funfest);
     }
 }
@@ -240,7 +241,7 @@ static void FMissionLogFApp_GiveMedals(LinkFestival *festival, FMissionAppResult
         }
     }
     if (result->cleared) {
-        u32 completed = FestRecords_GetCompleted(funfest);
+        u32 completed = FunfestRecords_GetCompleted(funfest);
         // The other game's missions don't count
         FunfestMissionVersion excluded;
         int i;
@@ -257,12 +258,12 @@ static void FMissionLogFApp_GiveMedals(LinkFestival *festival, FMissionAppResult
             excluded = FUNFEST_MISSION_VERSION_BLACK2;
         }
         for (i = 1; i < FEST_MISSION_COUNT; i++) {
-            u8 kind = ((FestMissionHeader *)festival->headers)[i].version;
+            u8 kind = ((FunfestMissionHeader *)festival->headers)[i].version;
 
             if (kind >= 3 || excluded == kind || i == 44) {
                 continue;
             }
-            if (!FestRecords_GetMissionLevel(funfest, i)) {
+            if (!FunfestRecords_GetMissionLevel(funfest, i)) {
                 break;
             }
         }

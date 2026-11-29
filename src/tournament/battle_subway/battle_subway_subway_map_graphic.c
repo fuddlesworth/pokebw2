@@ -46,7 +46,7 @@ static void SubwayMapBG_Init(SubwayMapBG *bg, HeapID heapId);
 static void SubwayMapBG_Free(SubwayMapBG *bg);
 static void SubwayMapBG_Update(SubwayMapBG *bg);
 static void SubwayMapBG_VBlank(SubwayMapBG *bg);
-static void SubwayMapCellActor_Init(SubwayMapCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void SubwayMapCellActor_Init(SubwayMapCellActor *cellActor, const BGSystemVRAMConfig *vramConfig, HeapID heapId);
 static void SubwayMapCellActor_Free(SubwayMapCellActor *cellActor);
 static void SubwayMapCellActor_Update(SubwayMapCellActor *cellActor);
 static void SubwayMapCellActor_VBlank(SubwayMapCellActor *cellActor);
@@ -57,8 +57,10 @@ static const VecFx32 sSubwayMapCameraTarget = { 0, FX32_ONE, 0 };
 static const VecFx32 sSubwayMapCameraPosition = { FX32_CONST(6.7), FX32_CONST(6.7), FX32_CONST(17.3) };
 static const VecFx32 sSubwayMapCameraUpVector = { 0, FX32_CONST(2.6), 0 };
 
-static const BGSysLCDConfig sSubwayMapLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
-static const ClActSysSetup sSubwayMapCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const BGSystemLCDConfig sSubwayMapLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
+static const CellActorSystemSetup sSubwayMapCellActorSetup = {
+    0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16
+};
 
 static const Light sSubwayMapLights[] = {
     { { 0, -FX16_ONE, 0 }, GX_RGB(16, 16, 16) },
@@ -67,7 +69,7 @@ static const Light sSubwayMapLights[] = {
     { { 0, -FX16_ONE, 0 }, GX_RGB(16, 16, 16) },
 };
 
-static const BGSysVRAMConfig sSubwayMapVRAMConfig = {
+static const BGSystemVRAMConfig sSubwayMapVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,        GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_0_D,   GX_VRAM_TEXPLTT_0_F,     GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -90,7 +92,7 @@ static const SubwayMapBGSetup sSubwayMapBGSetups[2] = {
 static void SubwayMapGraphic_G3DInit(void) {
     u32 i;
 
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
     G2_SetBG0Priority(0);
     G3X_SetShading(GX_SHADING_HIGHLIGHT);
     G3X_AntiAlias(FALSE);
@@ -101,9 +103,9 @@ static void SubwayMapGraphic_G3DInit(void) {
     G3X_SetClearColor(GX_RGB(0, 0, 0), 0, 0x7fff, 63, FALSE);
     G3_ViewPort(0, 0, 255, 191);
     for (i = 0; i < NELEMS(sSubwayMapLights); i++) {
-        GFL_G3DSysLightSet(i, &sSubwayMapLights[i]);
+        GFL_G3DSystemLightSet(i, &sSubwayMapLights[i]);
     }
-    GFL_G3DSysSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_Z);
+    GFL_G3DSystemSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_Z);
 }
 
 SubwayMapGraphic *SubwayMapGraphic_Create(u32 layout, HeapID heapId) {
@@ -114,12 +116,12 @@ SubwayMapGraphic *SubwayMapGraphic_Create(u32 layout, HeapID heapId) {
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sSubwayMapVRAMConfig);
-    GFL_BGSysSetDisplayLayout(layout);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sSubwayMapVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(layout);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     SubwayMapBG_Init(&graphic->bg, heapId);
     SubwayMapCellActor_Init(&graphic->cellActor, &sSubwayMapVRAMConfig, heapId);
@@ -158,13 +160,13 @@ static void SubwayMapBG_Init(SubwayMapBG *bg, HeapID heapId) {
     u32 i;
 
     MI_CpuFill8(bg, 0, sizeof(SubwayMapBG));
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sSubwayMapLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sSubwayMapLCDConfig);
     for (i = 0; i < NELEMS(sSubwayMapBGSetups); i++) {
-        GFL_BGSysCreateBG(sSubwayMapBGSetups[i].bg, &sSubwayMapBGSetups[i].setup, sSubwayMapBGSetups[i].mode);
-        GFL_BGSysClearBG(sSubwayMapBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sSubwayMapBGSetups[i].bg, sSubwayMapBGSetups[i].enabled);
+        GFL_BGSystemCreateBG(sSubwayMapBGSetups[i].bg, &sSubwayMapBGSetups[i].setup, sSubwayMapBGSetups[i].mode);
+        GFL_BGSystemClearBG(sSubwayMapBGSetups[i].bg);
+        GFL_BGSystemSetBGEnabled(sSubwayMapBGSetups[i].bg, sSubwayMapBGSetups[i].enabled);
     }
 }
 
@@ -172,10 +174,10 @@ static void SubwayMapBG_Free(SubwayMapBG *bg) {
     u32 i;
 
     for (i = 0; i < NELEMS(sSubwayMapBGSetups); i++) {
-        GFL_BGSysReleaseBG(sSubwayMapBGSetups[i].bg);
+        GFL_BGSystemReleaseBG(sSubwayMapBGSetups[i].bg);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     MI_CpuFill8(bg, 0, sizeof(SubwayMapBG));
 }
 
@@ -183,34 +185,35 @@ static void SubwayMapBG_Update(SubwayMapBG *bg) {
 }
 
 static void SubwayMapBG_VBlank(SubwayMapBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
-static void SubwayMapCellActor_Init(SubwayMapCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+static void SubwayMapCellActor_Init(SubwayMapCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
+                                    HeapID heapId) {
     MI_CpuFill8(cellActor, 0, sizeof(SubwayMapCellActor));
-    ClActSys_Create(&sSubwayMapCellActorSetup, vramConfig, heapId);
-    cellActor->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(cellActor->unit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&sSubwayMapCellActorSetup, vramConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(128, 0, heapId);
+    CellActorUnit_UseSystemRenderer(cellActor->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void SubwayMapCellActor_Free(SubwayMapCellActor *cellActor) {
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(SubwayMapCellActor));
 }
 
 static void SubwayMapCellActor_Update(SubwayMapCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void SubwayMapCellActor_VBlank(SubwayMapCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static void SubwayMapG3dSystem_Init(SubwayMapG3dSystem *g3d, HeapID heapId) {
-    GFL_G3DSysCreate(FALSE, 1, 0, 1, 0, heapId, SubwayMapGraphic_G3DInit);
+    GFL_G3DSystemCreate(FALSE, 1, 0, 1, 0, heapId, SubwayMapGraphic_G3DInit);
     // A 40 degree field of view
     g3d->camera =
         GFL_G3DCameraCreate(G3DCAM_PROJECTION_PERSPECTIVE, FX_SinIdx(DEG_TO_IDX(20)), FX_CosIdx(DEG_TO_IDX(20)),
@@ -220,5 +223,5 @@ static void SubwayMapG3dSystem_Init(SubwayMapG3dSystem *g3d, HeapID heapId) {
 
 static void SubwayMapG3dSystem_Free(SubwayMapG3dSystem *g3d) {
     GFL_G3DCameraFree(g3d->camera);
-    GFL_G3DSysFree();
+    GFL_G3DSystemFree();
 }

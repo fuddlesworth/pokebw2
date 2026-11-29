@@ -1,6 +1,6 @@
 // The ROM names this file enceff.c.
-// The encounter effects: EncEff_StartEvent starts an effect's event from enceff_data.c's table after loading the
-// overlays it needs, and the BGM and effect that a battle picks. The name is the ROM's own, from GFL_HeapAllocate's
+// The encounter effects: EncounterEffect_StartEvent starts an effect's event from enceff_data.c's table after loading
+// the overlays it needs, and the BGM and effect that a battle picks. The name is the ROM's own, from GFL_HeapAllocate's
 // file argument. Function and table names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 // Additional helper and table names are our descriptive guesses.
 #include "types.h"
@@ -94,7 +94,7 @@ void EncounterEffect_Free(EncEff *encEff) {
     GFL_HeapFree(encEff);
 }
 
-void EncEff_StartEvent(EncEff *encEff, GameEvent *event, s32 effect) {
+void EncounterEffect_StartEvent(EncEff *encEff, GameEvent *event, s32 effect) {
     GameEvent *effectEvent;
     GameSystem *gsys;
     Field *field = encEff->field;
@@ -104,7 +104,7 @@ void EncEff_StartEvent(EncEff *encEff, GameEvent *event, s32 effect) {
     if (effect >= ENCOUNTER_EFFECT_COUNT) {
         effect = 0;
     }
-    if (GFL_HeapGetHighestAllocatableSize(HEAPID_FIELDMAP) < ENCOUNTER_EFFECT_CONTROLLERS[effect].heapSize) {
+    if (GFL_HeapGetHighestAllocatableSize(HEAPID_FIELD_MAP) < ENCOUNTER_EFFECT_CONTROLLERS[effect].heapSize) {
         effect = 7;
     }
     if (ENCOUNTER_EFFECT_CONTROLLERS[effect].overlay != -1) {
@@ -390,15 +390,15 @@ static GameEventReturnCode CountTrainersEvent_Callback(GameEvent *event, u32 *st
 
 static int CountTrainersEvent_ScanParty(u32 playerId, GameData *gameData, TrainerIdList *ids) {
     PokeParty *party = GameData_GetParty(gameData);
-    int partyCount = PokeParty_GetPkmCount(party);
+    int partyCount = PokemonParty_GetPkmCount(party);
     int added = 0;
     int i;
 
     for (i = 0; i < partyCount; i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-        if (PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == 0) {
-            if (TrainerIdList_AddForeignId(playerId, PokeParty_GetParam(pkm, PKM_PARAM_ID, NULL), ids)) {
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == 0) {
+            if (TrainerIdList_AddForeignId(playerId, PokemonParty_GetParam(pkm, PKM_PARAM_ID, NULL), ids)) {
                 added++;
             }
         }

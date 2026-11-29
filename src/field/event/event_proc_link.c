@@ -62,19 +62,19 @@ enum {
 
 // clang-format off
 const FieldProcLink FIELD_PROC_LINK_LIST[FIELD_APP_MAX] = {
-    { OVERLAY_ID(165), &POKELIST_PROC_FUNCTIONS, FieldAppCall_CreatePokemonListParam, FieldAppCall_GetPokemonListResult, NULL, FieldProcLink_FreeParam },
+    { OVERLAY_ID(165), &PARTY_LIST_PROC_FUNCTIONS, FieldAppCall_CreatePokemonListParam, FieldAppCall_GetPokemonListResult, NULL, FieldProcLink_FreeParam },
     { OVERLAY_ID(302), &POKEDEX_PROC_FUNCTIONS, FieldAppCall_CreatePokedexParam, FieldAppCall_GetPokedexResult, NULL, FieldProcLink_FreeParam },
     { OVERLAY_ID(142), &BAG_PROC_FUNCTIONS, FieldAppCall_CreateBagParam, FieldAppCall_GetBagResult, NULL, FieldProcLink_FreeParam },
-    { OVERLAY_ID(186), &TRCARD_SYS_PROC_FUNCTIONS, FieldAppCall_CreateTrainerCardParam, FieldAppCall_GetTrainerCardResult, NULL, FieldProcLink_FreeParam },
+    { OVERLAY_ID(186), &TRAINER_CARD_SYSTEM_PROC_FUNCTIONS, FieldAppCall_CreateTrainerCardParam, FieldAppCall_GetTrainerCardResult, NULL, FieldProcLink_FreeParam },
     { 0, NULL, NULL, NULL, FieldAppCall_CallSave, FieldProcLink_FreeParam },
     { OVERLAY_ID(140), &CONFIG_PANEL_PROC_FUNCTIONS, FieldAppCall_CreateConfigParam, FieldAppCall_GetConfigResult, NULL, FieldProcLink_FreeParam },
     { 0, NULL, NULL, NULL, FieldProcLink_CallInfDungeonRetire, FieldProcLink_FreeParam },
     { OVERLAY_PSTATUS, &PSTATUS_PROC_FUNCTIONS, FieldAppCall_CreatePokemonStatusParam, FieldAppCall_GetPokemonStatusResult, NULL, FieldProcLink_FreeParam },
     { OVERLAY_ID(144), &TOWNMAP_PROC_FUNCTIONS, FieldAppCall_CreateTownMapParam, FieldAppCall_GetTownMapResult, NULL, FieldProcLink_FreeParam },
     { OVERLAY_ID(204), &WIFI_NOTE_PROC_FUNCTIONS, FieldAppCall_CreateWifiNoteParam, FieldAppCall_GetWifiNoteResult, NULL, FieldProcLink_FreeParam },
-    { OVERLAY_NONE, &MAILSYS_PROC_FUNCTIONS, FieldAppCall_CreateMailParam, FieldAppCall_GetMailResult, NULL, FieldAppCall_FreeMailParam },
+    { OVERLAY_NONE, &MAIL_SYSTEM_PROC_FUNCTIONS, FieldAppCall_CreateMailParam, FieldAppCall_GetMailResult, NULL, FieldAppCall_FreeMailParam },
     { OVERLAY_ID(284), &EVOLUTION_DEMO_PROC_FUNCTIONS, script_evo, FieldAppCall_GetEvolutionDemoResult, NULL, FieldProcLink_FreeParam },
-    { OVERLAY_ID(272), &BR_MAIN_PROC_FUNCTIONS, FieldAppCall_CreateBattleRecorderParam, FieldAppCall_GetBattleRecorderResult, NULL, FieldProcLink_FreeParam },
+    { OVERLAY_ID(272), &BATTLE_RECORDER_MAIN_PROC_FUNCTIONS, FieldAppCall_CreateBattleRecorderParam, FieldAppCall_GetBattleRecorderResult, NULL, FieldProcLink_FreeParam },
     { OVERLAY_ID(259), &XTRANSCEIVER_PROC_FUNCTIONS, FieldAppCall_CreateXtransceiverParam, FieldAppCall_GetXtransceiverResult, NULL, FieldProcLink_FreeParam },
     { OVERLAY_ID(145), &MEDALBOX_PROC_FUNCTIONS, FieldAppCall_CreateMedalBoxParam, FieldAppCall_GetMedalBoxResult, NULL, FieldProcLink_FreeParam },
 };
@@ -188,7 +188,7 @@ GameEventReturnCode EventFieldAppCall_Callback(GameEvent *event, u32 *state, voi
         }
         break;
     case FIELD_APP_CALL_STATE_WAIT_PROC:
-        if (GSYS_GetProcMgrState(work->input->gameSystem)) {
+        if (GSYS_GetProcManagerState(work->input->gameSystem)) {
             break;
         }
         *state = FIELD_APP_CALL_STATE_PROC_RESULT;
@@ -278,9 +278,9 @@ BOOL FieldAppCallParam_RunCallback2(FieldAppCallParam *param) {
 void *FieldAppCall_CreatePokemonListParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId,
                                           const void *previousParam) {
     GameData *gameData = GSYS_GetGameData(work->input->gameSystem);
-    PokeListParam *param = PokeListParam_Create(gameData, 0, GameData_GetParty(gameData), HEAPID_GAMEEVENT);
+    PokemonListParam *param = PokemonListParam_Create(gameData, 0, GameData_GetParty(gameData), HEAPID_GAMEEVENT);
     const BagProcessData *bag;
-    const PStatusParam *status;
+    const PokemonStatusParam *status;
     BOOL mailResult;
 
     param->action = work->action;
@@ -288,7 +288,7 @@ void *FieldAppCall_CreatePokemonListParam(FieldAppCallWork *work, s32 appParam, 
     param->move = 0;
     param->learnable = 0xff;
     param->zoneId = GameData_GetPlayerState(gameData)->zoneId;
-    if (GameData_IsShortcutRegistered(gameData, SHORTCUT_POKELIST) == TRUE) {
+    if (GameData_IsShortcutRegistered(gameData, SHORTCUT_PARTY_LIST) == TRUE) {
         param->keyItemRegistered = TRUE;
     } else {
         param->keyItemRegistered = FALSE;
@@ -387,7 +387,7 @@ void *FieldAppCall_CreatePokemonListParam(FieldAppCallWork *work, s32 appParam, 
 }
 
 u32 FieldAppCall_GetPokemonListResult(FieldAppCallWork *work, void *data) {
-    PokeListParam *param = data;
+    PokemonListParam *param = data;
     GameData *gameData;
 
     work->input->partySlot = param->index;
@@ -400,9 +400,9 @@ u32 FieldAppCall_GetPokemonListResult(FieldAppCallWork *work, void *data) {
     }
     gameData = GSYS_GetGameData(work->input->gameSystem);
     if (param->keyItemRegistered == TRUE) {
-        GameData_SetKeyItemRegistration(gameData, SHORTCUT_POKELIST, TRUE);
+        GameData_SetKeyItemRegistration(gameData, SHORTCUT_PARTY_LIST, TRUE);
     } else {
-        GameData_SetKeyItemRegistration(gameData, SHORTCUT_POKELIST, FALSE);
+        GameData_SetKeyItemRegistration(gameData, SHORTCUT_PARTY_LIST, FALSE);
     }
     switch (param->result) {
     case 0:
@@ -469,7 +469,7 @@ void *FieldAppCall_CreatePokedexParam(FieldAppCallWork *work, s32 appParam, s32 
     param->pokedex = GameData_GetPokedex(param->gameData);
     param->playerInfo = GetGameDataPlayerInfo(param->gameData);
     sound = GameData_GetFieldSoundSystem(param->gameData);
-    FieldSnd_DuckVolume(sound, GameSystem_GetISS(work->input->gameSystem));
+    FieldSound_DuckVolume(sound, GameSystem_GetInteractiveSound(work->input->gameSystem));
     if (appParam != -1) {
         param->start = appParam;
     } else {
@@ -482,7 +482,7 @@ u32 FieldAppCall_GetPokedexResult(FieldAppCallWork *work, void *data) {
     PokedexParam *param = data;
     FieldSound *sound = GameData_GetFieldSoundSystem(param->gameData);
 
-    FieldSnd_RestoreVolume(sound, GameSystem_GetISS(work->input->gameSystem));
+    FieldSound_RestoreVolume(sound, GameSystem_GetInteractiveSound(work->input->gameSystem));
     switch (param->result) {
     case 0:
         return FIELD_APP_RESULT_RETURN;
@@ -494,12 +494,12 @@ u32 FieldAppCall_GetPokedexResult(FieldAppCallWork *work, void *data) {
 // The summary screen
 void *FieldAppCall_CreatePokemonStatusParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId,
                                             const void *previousParam) {
-    PStatusParam *param =
-        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PStatusParam), TRUE, "event_field_proclink.c", 1362);
+    PokemonStatusParam *param =
+        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PokemonStatusParam), TRUE, "event_field_proclink.c", 1362);
     GameData *gameData = GSYS_GetGameData(work->input->gameSystem);
     SaveControl *save = GameData_GetSaveControl(gameData);
     PokeDexSave *pokedex = GameData_GetPokedex(gameData);
-    const PokeListParam *partyParam;
+    const PokemonListParam *partyParam;
     s32 i;
     PokeParty *party;
     PartyPkm *pkm;
@@ -507,7 +507,7 @@ void *FieldAppCall_CreatePokemonStatusParam(FieldAppCallWork *work, s32 appParam
     param->dataType = PSTATUS_DATA_PARTY;
     param->gameData = gameData;
     param->forceExit = FALSE;
-    param->isNationalDex = PokeDex_IsNationalObtained(pokedex);
+    param->isNationalDex = PokemonDex_IsNationalObtained(pokedex);
     if (previousAppId == FIELD_APP_PARTY_LIST) {
         PokeParty *listParty;
         TrainerDataSave *trainerData;
@@ -517,7 +517,7 @@ void *FieldAppCall_CreatePokemonStatusParam(FieldAppCallWork *work, s32 appParam
         trainerData = partyParam->trainerData;
         param->party = listParty;
         param->trainerData = trainerData;
-        param->partyCount = PokeParty_GetPkmCount(listParty);
+        param->partyCount = PokemonParty_GetPkmCount(listParty);
         param->partyIndex = partyParam->index;
         switch (partyParam->result) {
         case 4:
@@ -543,7 +543,7 @@ void *FieldAppCall_CreatePokemonStatusParam(FieldAppCallWork *work, s32 appParam
     } else if (previousAppId == FIELD_APP_POKESTATUS) {
         param->trainerData = getTrainerDataBlkAddress(save);
         param->party = GameData_GetParty(gameData);
-        param->partyCount = PokeParty_GetPkmCount(GameData_GetParty(gameData));
+        param->partyCount = PokemonParty_GetPkmCount(GameData_GetParty(gameData));
         param->partyIndex = 0;
         param->mode = PSTATUS_MODE_NORMAL;
         param->fromFieldMenu = TRUE;
@@ -551,20 +551,20 @@ void *FieldAppCall_CreatePokemonStatusParam(FieldAppCallWork *work, s32 appParam
             param->page = appParam;
             if (param->page == PSTATUS_PAGE_RIBBON) {
                 party = GameData_GetParty(gameData);
-                for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-                    pkm = PokeParty_GetPkm(party, i);
-                    if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL) && PokeParty_CheckAnyRibbon(pkm) &&
-                        !PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
+                for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
+                    pkm = PokemonParty_GetPkm(party, i);
+                    if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL) && PokemonParty_CheckAnyRibbon(pkm) &&
+                        !PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
                         param->partyIndex = i;
                         break;
                     }
                 }
             } else if (param->page == PSTATUS_PAGE_SKILL) {
                 party = GameData_GetParty(gameData);
-                for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-                    pkm = PokeParty_GetPkm(party, i);
-                    if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL) &&
-                        !PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
+                for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
+                    pkm = PokemonParty_GetPkm(party, i);
+                    if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL) &&
+                        !PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
                         param->partyIndex = i;
                         break;
                     }
@@ -578,7 +578,7 @@ void *FieldAppCall_CreatePokemonStatusParam(FieldAppCallWork *work, s32 appParam
 }
 
 u32 FieldAppCall_GetPokemonStatusResult(FieldAppCallWork *work, void *data) {
-    PStatusParam *param = data;
+    PokemonStatusParam *param = data;
 
     switch (param->result) {
     case PSTATUS_RESULT_FORGET:
@@ -611,7 +611,7 @@ u32 FieldAppCall_GetBagMode(GameSystem *gsys) {
 void *FieldAppCall_CreateBagParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId, const void *previousParam) {
     GameData *gameData = GSYS_GetGameData(work->input->gameSystem);
     BagProcessData *param;
-    const PokeListParam *partyParam = previousParam;
+    const PokemonListParam *partyParam = previousParam;
 
     switch (previousAppId) {
     case FIELD_APP_BAG:
@@ -691,8 +691,8 @@ u32 FieldAppCall_GetBagResult(FieldAppCallWork *work, void *data) {
         return FIELD_APP_RESULT_NEXT;
     case 18:
         gameData = GSYS_GetGameData(work->input->gameSystem);
-        if (PokeParty_GetParam(PokeParty_GetPkm(GameData_GetParty(gameData), work->input->partySlot), PKM_PARAM_ITEM,
-                               NULL)) {
+        if (PokemonParty_GetParam(PokemonParty_GetPkm(GameData_GetParty(gameData), work->input->partySlot),
+                                  PKM_PARAM_ITEM, NULL)) {
             work->nextAppId = FIELD_APP_PARTY_LIST;
         } else {
             work->nextAppId = FIELD_APP_MAIL;
@@ -722,7 +722,7 @@ void *FieldAppCall_CreateTrainerCardParam(FieldAppCallWork *work, s32 appParam, 
     FieldSound *sound = GameData_GetFieldSoundSystem(gameData);
     TrainerCardParam *param;
 
-    FieldSnd_DuckVolume(sound, GameSystem_GetISS(work->input->gameSystem));
+    FieldSound_DuckVolume(sound, GameSystem_GetInteractiveSound(work->input->gameSystem));
     if (GetZoneIsUnionRoom(zoneId) || IsZone150Or151(zoneId)) {
         canEdit = FALSE;
     }
@@ -737,7 +737,7 @@ u32 FieldAppCall_GetTrainerCardResult(FieldAppCallWork *work, void *data) {
     TrainerCardParam *param = data;
     FieldSound *sound = GameData_GetFieldSoundSystem(GSYS_GetGameData(work->input->gameSystem));
 
-    FieldSnd_RestoreVolume(sound, GameSystem_GetISS(work->input->gameSystem));
+    FieldSound_RestoreVolume(sound, GameSystem_GetInteractiveSound(work->input->gameSystem));
     if (param->result == 1) {
         return FIELD_APP_RESULT_EXIT;
     }
@@ -833,8 +833,9 @@ u32 FieldAppCall_GetConfigResult(FieldAppCallWork *work, void *data) {
 void FieldAppCall_CallSave(FieldAppCallWork *work, s32 appParam) {
     FieldAppCallInput *input = work->input;
 
-    GameEvent_ChainNext(work->event, EventSave_Create(input->gameSystem, input->field, work->code,
-                                                      Field_GetMsgBGSys(input->field), input->screenId, &work->result));
+    GameEvent_ChainNext(work->event,
+                        EventSave_Create(input->gameSystem, input->field, work->code,
+                                         Field_GetMessageBGSystem(input->field), input->screenId, &work->result));
 }
 
 void *FieldAppCall_CreateWifiNoteParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId,
@@ -867,7 +868,7 @@ u32 FieldAppCall_GetWifiNoteResult(FieldAppCallWork *work, void *data) {
 // The mail
 void *FieldAppCall_CreateMailParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId, const void *previousParam) {
     GameData *gameData = GSYS_GetGameData(work->input->gameSystem);
-    const PokeListParam *partyParam;
+    const PokemonListParam *partyParam;
     const BagProcessData *bag;
     PokeParty *party;
     void *param;
@@ -886,7 +887,7 @@ void *FieldAppCall_CreateMailParam(FieldAppCallWork *work, s32 appParam, s32 pre
             return MailTool_CreateWriteParam(gameData, 2, partyParam->index, PML_ItemGetMailID(item), HEAPID_GAMEEVENT);
         }
         work->subMode = 1;
-        return MailTool_CreatePokemonViewParam(gameData, PokeParty_GetPkm(party, slot), HEAPID_GAMEEVENT);
+        return MailTool_CreatePokemonViewParam(gameData, PokemonParty_GetPkm(party, slot), HEAPID_GAMEEVENT);
     }
     bag = previousParam;
     if (bag->mode == 2) {
@@ -904,7 +905,7 @@ u32 FieldAppCall_GetMailResult(FieldAppCallWork *work, void *param) {
     if (work->previousAppId == FIELD_APP_PARTY_LIST) {
         if (work->subMode == 0 || work->subMode == 2) {
             if (MailTool_IsWritten(param) == TRUE) {
-                MailTool_GiveMail(param, PokeParty_GetPkm(GameData_GetParty(gameData), work->partySlot));
+                MailTool_GiveMail(param, PokemonParty_GetPkm(GameData_GetParty(gameData), work->partySlot));
                 work->nextAppId = FIELD_APP_PARTY_LIST;
             } else if (work->subMode == 0) {
                 work->nextAppId = FIELD_APP_BAG;
@@ -919,7 +920,7 @@ u32 FieldAppCall_GetMailResult(FieldAppCallWork *work, void *param) {
     } else if (work->previousAppId == FIELD_APP_BAG) {
         if (work->subMode == 2) {
             if (MailTool_IsWritten(param) == TRUE) {
-                MailTool_GiveMail(param, PokeParty_GetPkm(GameData_GetParty(gameData), work->partySlot));
+                MailTool_GiveMail(param, PokemonParty_GetPkm(GameData_GetParty(gameData), work->partySlot));
                 work->nextAppId = FIELD_APP_PARTY_LIST;
             } else {
                 work->nextAppId = FIELD_APP_PARTY_LIST;
@@ -945,7 +946,7 @@ void FieldAppCall_FreeMailParam(void *param) {
 void *script_evo(FieldAppCallWork *work, s32 appParam, s32 previousAppId, const void *previousParam) {
     GameData *gameData = GSYS_GetGameData(work->input->gameSystem);
     EvolutionDemoParam *param = NULL;
-    const PokeListParam *partyParam = previousParam;
+    const PokemonListParam *partyParam = previousParam;
     PokeParty *party;
     PartyPkm *pkm;
     PlayerState *playerState;
@@ -956,12 +957,12 @@ void *script_evo(FieldAppCallWork *work, s32 appParam, s32 previousAppId, const 
         party = GameData_GetParty(gameData);
         if (partyParam->result == 8) {
             work->subMode = 3;
-            pkm = PokeParty_GetPkm(party, partyParam->index);
+            pkm = PokemonParty_GetPkm(party, partyParam->index);
             species = CheckEvolveSpecies(party, pkm, 3, partyParam->item, GameData_GetSeason(gameData), &method,
                                          HEAPID_GAMEEVENT);
         } else {
             work->subMode = 4;
-            pkm = PokeParty_GetPkm(party, partyParam->index);
+            pkm = PokemonParty_GetPkm(party, partyParam->index);
             playerState = GameData_GetPlayerState(gameData);
             species = CheckEvolveSpecies(party, pkm, 0, playerState->zoneId, GameData_GetSeason(gameData), &method,
                                          HEAPID_GAMEEVENT);
@@ -1029,7 +1030,7 @@ void *FieldAppCall_CreateXtransceiverParam(FieldAppCallWork *work, s32 appParam,
     LocalTvtParam *param =
         GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(LocalTvtParam), TRUE, "event_field_proclink.c", 2417);
 
-    param->mode = LOCAL_TVT_MODE_CALL;
+    param->mode = LOCAL_XTRANSCEIVER_MODE_CALL;
     param->scriptId = 4;
     param->gameData = GSYS_GetGameData(work->input->gameSystem);
     param->gsys = work->input->gameSystem;

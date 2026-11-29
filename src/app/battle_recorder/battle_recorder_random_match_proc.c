@@ -178,7 +178,7 @@ static BOOL BattleRecorderRndMatch_ProcInit(GameProc *proc, u32 *state, void *pa
 
     wk->bmpoam = BmpOam_Init(wk->heapId, p->unit);
     wk->que = PrintQueue_CreateDefault(wk->heapId);
-    wk->ballEffect = BattleRecorderBallEffect_Init(p->unit, p->res, CLACT_SURFACE_SUB, wk->heapId);
+    wk->ballEffect = BattleRecorderBallEffect_Init(p->unit, p->res, CELL_ACTOR_SURFACE_SUB, wk->heapId);
 
     BattleRecorderRndMatch_CreateTop(wk, p);
     BattleRecorderRndMatch_CreateMenu(wk, p);
@@ -191,8 +191,8 @@ static BOOL BattleRecorderRndMatch_ProcExit(GameProc *proc, u32 *state, void *pa
 
     BattleRecorderRndMatch_DeletePage(wk, p);
     BattleRecorderRndMatch_DeleteMenu(wk, p);
-    GFL_BGSysLoadScr(4);
-    GFL_BGSysLoadScr(1);
+    GFL_BGSystemLoadScript(4);
+    GFL_BGSystemLoadScript(1);
     BattleRecorderBallEffect_Exit(wk->ballEffect);
     PrintQueue_Free(wk->que);
     BmpOam_Exit(wk->bmpoam);
@@ -204,14 +204,14 @@ static BOOL BattleRecorderRndMatch_ProcMain(GameProc *proc, u32 *state, void *pa
     enum {
         SEQUENCE_FADEIN_START,
         SEQUENCE_FADEIN_WAIT,
-        SEQ_MAIN,
+        SEQUENCE_MAIN,
         SEQUENCE_CHANGE_FADEOUT_START,
         SEQUENCE_CHANGE_FADEOUT_WAIT,
         SEQUENCE_CHANGE,
         SEQUENCE_CHANGE_FADEIN_WAIT,
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
-        SEQ_END,
+        SEQUENCE_END,
     };
     BattleRecorderRndMatchProcParam *p = param;
     BattleRecorderRndMatchWork *wk = work;
@@ -225,10 +225,10 @@ static BOOL BattleRecorderRndMatch_ProcMain(GameProc *proc, u32 *state, void *pa
         break;
     case SEQUENCE_FADEIN_WAIT:
         if (BattleRecorderFade_IsEnd(p->fade)) {
-            *state = SEQ_MAIN;
+            *state = SEQUENCE_MAIN;
         }
         break;
-    case SEQ_MAIN: {
+    case SEQUENCE_MAIN: {
         u32 x;
         u32 y;
 
@@ -277,7 +277,7 @@ static BOOL BattleRecorderRndMatch_ProcMain(GameProc *proc, u32 *state, void *pa
         break;
     case SEQUENCE_CHANGE_FADEIN_WAIT:
         if (BattleRecorderFade_IsEnd(p->fade)) {
-            *state = SEQ_MAIN;
+            *state = SEQUENCE_MAIN;
         }
         break;
     case SEQUENCE_FADEOUT_START:
@@ -287,10 +287,10 @@ static BOOL BattleRecorderRndMatch_ProcMain(GameProc *proc, u32 *state, void *pa
         break;
     case SEQUENCE_FADEOUT_WAIT:
         if (BattleRecorderFade_IsEnd(p->fade)) {
-            *state = SEQ_END;
+            *state = SEQUENCE_END;
         }
         break;
-    case SEQ_END:
+    case SEQUENCE_END:
         BattleRecorderProcSystem_Pop(p->procSystem);
         return TRUE;
     }
@@ -345,43 +345,43 @@ static void BattleRecorderRndMatch_CreateRating(BattleRecorderRndMatchWork *wk, 
             break;
         case BATTLE_RECORDER_RANDOM_MATCH_RATING_ROW_SINGLE_VALUE:
             WordSetNumber(wordSet, 0,
-                          RndMatchData_GetParam(p->record, RNDMATCH_RECORD_RATING + 0, RNDMATCH_FIELD_RATING), 4, 1,
-                          TRUE);
+                          RndMatchData_GetParam(p->record, RANDOM_MATCH_RECORD_RATING + 0, RANDOM_MATCH_FIELD_RATING),
+                          4, 1, TRUE);
             break;
         case BATTLE_RECORDER_RANDOM_MATCH_RATING_ROW_DOUBLE_VALUE:
             WordSetNumber(wordSet, 0,
-                          RndMatchData_GetParam(p->record, RNDMATCH_RECORD_RATING + 1, RNDMATCH_FIELD_RATING), 4, 1,
-                          TRUE);
+                          RndMatchData_GetParam(p->record, RANDOM_MATCH_RECORD_RATING + 1, RANDOM_MATCH_FIELD_RATING),
+                          4, 1, TRUE);
             break;
         case BATTLE_RECORDER_RANDOM_MATCH_RATING_ROW_TRIPLE_VALUE:
             WordSetNumber(wordSet, 0,
-                          RndMatchData_GetParam(p->record, RNDMATCH_RECORD_RATING + 2, RNDMATCH_FIELD_RATING), 4, 1,
-                          TRUE);
+                          RndMatchData_GetParam(p->record, RANDOM_MATCH_RECORD_RATING + 2, RANDOM_MATCH_FIELD_RATING),
+                          4, 1, TRUE);
             break;
         case BATTLE_RECORDER_RANDOM_MATCH_RATING_ROW_ROTATION_VALUE:
             WordSetNumber(wordSet, 0,
-                          RndMatchData_GetParam(p->record, RNDMATCH_RECORD_RATING + 3, RNDMATCH_FIELD_RATING), 4, 1,
-                          TRUE);
+                          RndMatchData_GetParam(p->record, RANDOM_MATCH_RECORD_RATING + 3, RANDOM_MATCH_FIELD_RATING),
+                          4, 1, TRUE);
             break;
         case BATTLE_RECORDER_RANDOM_MATCH_RATING_ROW_LAUNCHER_VALUE:
             WordSetNumber(wordSet, 0,
-                          RndMatchData_GetParam(p->record, RNDMATCH_RECORD_RATING + 4, RNDMATCH_FIELD_RATING), 4, 1,
-                          TRUE);
+                          RndMatchData_GetParam(p->record, RANDOM_MATCH_RECORD_RATING + 4, RANDOM_MATCH_FIELD_RATING),
+                          4, 1, TRUE);
             break;
         default:
-            str = GFL_MsgDataLoadStrbufNew(msg, data->messageID);
+            str = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
             isFormat = FALSE;
             break;
         }
         if (isFormat) {
-            StrBuf *src = GFL_MsgDataLoadStrbufNew(msg, data->messageID);
+            StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
 
-            str = GFL_StrBufCreate(0x80, wk->heapId);
-            GFL_WordSetFormatStrbuf(wordSet, str, src);
-            GFL_StrBufFree(src);
+            str = GFL_StringBufCreate(0x80, wk->heapId);
+            GFL_WordSetFormatStringBuffer(wordSet, str, src);
+            GFL_StringBufFree(src);
         }
         BattleRecorderMessageWindow_PrintBuf(wk->msgWin[i], str, font, BATTLE_RECORDER_RANDOM_MATCH_PRINT_COLOR);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
     }
 }
 
@@ -409,29 +409,29 @@ static void BattleRecorderRndMatch_CreateRate(BattleRecorderRndMatchWork *wk, Ba
         if (BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_SINGLE_WINS <= i &&
             i <= BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_LAUNCHER_WINS) {
             value = RndMatchData_GetParam(
-                p->record, i - BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_SINGLE_WINS + RNDMATCH_RECORD_RATING,
-                RNDMATCH_FIELD_WIN);
+                p->record, i - BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_SINGLE_WINS + RANDOM_MATCH_RECORD_RATING,
+                RANDOM_MATCH_FIELD_WINDOW);
             isFormat = TRUE;
         } else if (BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_SINGLE_LOSSES <= i &&
                    i <= BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_LAUNCHER_LOSSES) {
             value = RndMatchData_GetParam(
-                p->record, i - BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_SINGLE_LOSSES + RNDMATCH_RECORD_RATING,
-                RNDMATCH_FIELD_LOSE);
+                p->record, i - BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_SINGLE_LOSSES + RANDOM_MATCH_RECORD_RATING,
+                RANDOM_MATCH_FIELD_LOSE);
             isFormat = TRUE;
         } else {
-            str = GFL_MsgDataLoadStrbufNew(msg, data->messageID);
+            str = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
             isFormat = FALSE;
         }
         if (isFormat) {
-            StrBuf *src = GFL_MsgDataLoadStrbufNew(msg, data->messageID);
+            StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
 
-            str = GFL_StrBufCreate(0x80, wk->heapId);
+            str = GFL_StringBufCreate(0x80, wk->heapId);
             WordSetNumber(wordSet, 0, value, 5, 1, TRUE);
-            GFL_WordSetFormatStrbuf(wordSet, str, src);
-            GFL_StrBufFree(src);
+            GFL_WordSetFormatStringBuffer(wordSet, str, src);
+            GFL_StringBufFree(src);
         }
         BattleRecorderMessageWindow_PrintBuf(wk->msgWin[i], str, font, BATTLE_RECORDER_RANDOM_MATCH_PRINT_COLOR);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
     }
 }
 
@@ -459,27 +459,27 @@ static void BattleRecorderRndMatch_CreateFree(BattleRecorderRndMatchWork *wk, Ba
         if (BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_SINGLE_WINS <= i &&
             i <= BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_LAUNCHER_WINS) {
             value = RndMatchData_GetParam(p->record, i - BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_SINGLE_WINS,
-                                          RNDMATCH_FIELD_WIN);
+                                          RANDOM_MATCH_FIELD_WINDOW);
             isFormat = TRUE;
         } else if (BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_SINGLE_LOSSES <= i &&
                    i <= BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_LAUNCHER_LOSSES) {
             value = RndMatchData_GetParam(p->record, i - BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_SINGLE_LOSSES,
-                                          RNDMATCH_FIELD_LOSE);
+                                          RANDOM_MATCH_FIELD_LOSE);
             isFormat = TRUE;
         } else {
-            str = GFL_MsgDataLoadStrbufNew(msg, data->messageID);
+            str = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
             isFormat = FALSE;
         }
         if (isFormat) {
-            StrBuf *src = GFL_MsgDataLoadStrbufNew(msg, data->messageID);
+            StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
 
-            str = GFL_StrBufCreate(0x80, wk->heapId);
+            str = GFL_StringBufCreate(0x80, wk->heapId);
             WordSetNumber(wordSet, 0, value, 5, 1, TRUE);
-            GFL_WordSetFormatStrbuf(wordSet, str, src);
-            GFL_StrBufFree(src);
+            GFL_WordSetFormatStringBuffer(wordSet, str, src);
+            GFL_StringBufFree(src);
         }
         BattleRecorderMessageWindow_PrintBuf(wk->msgWin[i], str, font, BATTLE_RECORDER_RANDOM_MATCH_PRINT_COLOR);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
     }
 }
 
@@ -504,7 +504,7 @@ static void BattleRecorderRndMatch_CreateMenu(BattleRecorderRndMatchWork *wk, Ba
     Font *font;
     WordSet *wordSet;
     MsgData *msg;
-    ClActorSetup setup;
+    CellActorSetup setup;
     BattleRecorderResourceObjData obj;
     StrBuf *src;
     StrBuf *str;
@@ -517,17 +517,17 @@ static void BattleRecorderRndMatch_CreateMenu(BattleRecorderRndMatchWork *wk, Ba
     msg = BattleRecorderResource_GetMessageData(p->res);
     wordSet = BattleRecorderResource_GetWordSet(p->res);
 
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     setup.x = 80;
     setup.y = 168;
     setup.sequence = 0;
     setup.priority = 1;
     BattleRecorderResource_GetObjData(p->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S, &obj);
-    wk->btn =
-        BattleRecorderButton_InitEx(&setup, 4, 96, CLACT_SURFACE_SUB, p->unit, wk->bmpoam, font, msg, &obj, wk->heapId);
+    wk->btn = BattleRecorderButton_InitEx(&setup, 4, 96, CELL_ACTOR_SURFACE_SUB, p->unit, wk->bmpoam, font, msg, &obj,
+                                          wk->heapId);
 
-    src = GFL_StrBufCreate(0x80, wk->heapId);
-    str = GFL_StrBufCreate(0x80, wk->heapId);
+    src = GFL_StringBufCreate(0x80, wk->heapId);
+    str = GFL_StringBufCreate(0x80, wk->heapId);
     player = GetGameDataPlayerInfo(p->gameData);
 
     for (i = 0; i < BATTLE_RECORDER_RANDOM_MATCH_MENU_MAX; i++) {
@@ -537,17 +537,17 @@ static void BattleRecorderRndMatch_CreateMenu(BattleRecorderRndMatchWork *wk, Ba
             BattleRecorderMessageWindow_Init(4, data->x, data->y, data->w, data->h, 14, wk->que, wk->heapId);
         if (i == BATTLE_RECORDER_RANDOM_MATCH_MENU_ROW_RATING) {
             // The player's name
-            GFL_MsgDataLoadStrbuf(msg, data->messageID, src);
+            GFL_MessageDataLoadStringBuffer(msg, data->messageID, src);
             copyVarForText(wordSet, 0, player);
-            GFL_WordSetFormatStrbuf(wordSet, str, src);
+            GFL_WordSetFormatStringBuffer(wordSet, str, src);
         } else {
-            GFL_MsgDataLoadStrbuf(msg, data->messageID, str);
+            GFL_MessageDataLoadStringBuffer(msg, data->messageID, str);
         }
         BattleRecorderMessageWindow_PrintBuf(wk->menuWin[i], str, font, BATTLE_RECORDER_RANDOM_MATCH_PRINT_COLOR);
     }
 
-    GFL_StrBufFree(src);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(src);
+    GFL_StringBufFree(str);
 }
 
 static void BattleRecorderRndMatch_DeleteMenu(BattleRecorderRndMatchWork *wk, BattleRecorderRndMatchProcParam *p) {
@@ -583,7 +583,7 @@ static u32 BattleRecorderRndMatch_GetTrgMenu(BattleRecorderRndMatchWork *wk, u32
                 pos.x = x;
                 pos.y = y;
                 BattleRecorderBallEffect_Start(wk->ballEffect, BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
-                GFL_SndSEPlay(SEQ_SE_BREC_06);
+                GFL_SoundSEPlay(SEQ_SE_BREC_06);
                 return i;
             }
         }

@@ -85,7 +85,7 @@ typedef struct {
     u16 knownMoves[BATTLE_POSITION_MAX][TRAI_MOVE_MAX];
     u8 knownAbilities[BATTLE_POSITION_MAX];
     u8 unk82[0x12];
-    u8 attackerPos;
+    u8 attackerPosition;
     u8 defenderPosition;
     u32 battleStyle;
     u32 battleType;
@@ -405,13 +405,13 @@ VM *TrainerAI_CreateVM(BtlMainModule *mainModule, BtlServerFlow *serverFlow, Btl
     wk->heapId = heapId;
     wk->commandReturn = TRUE;
     wk->aiFlags = aiFlags;
-    wk->scriptArc = GFL_ArcSysCreateFileHandle(ARCID_TRAI_SCRIPT, heapId);
+    wk->scriptArc = GFL_ArcSystemCreateFileHandle(ARCID_TRAI_SCRIPT, heapId);
     wk->itemArc = PML_ItemArcHandleCreate(heapId);
     wk->mainModule = mainModule;
     wk->serverFlow = serverFlow;
     wk->pokemonCon = pokemonCon;
-    wk->battleStyle = BtlSetup_GetBattleStyle(mainModule);
-    wk->battleType = BtlSetup_GetBattleType(mainModule);
+    wk->battleStyle = BattleSetup_GetBattleStyle(mainModule);
+    wk->battleType = BattleSetup_GetBattleType(mainModule);
     vm = VM_Create(heapId, &sTrainerAIVMInitParam);
     VM_ChangeEnv(vm, wk);
     if (!PML_MoveIsDataCachePresent()) {
@@ -428,7 +428,7 @@ BOOL TrainerAI_Think(VM *vm) {
     BOOL suspended;
 
     if (wk->battleStyle == BTL_STYLE_SINGLE) {
-        wk->defenderPosition = wk->attackerPos ^ 1;
+        wk->defenderPosition = wk->attackerPosition ^ 1;
         return TrainerAI_ChooseMove(vm, wk);
     }
     if (wk->battleStyle == BTL_STYLE_DOUBLE || wk->battleStyle == BTL_STYLE_TRIPLE) {
@@ -438,7 +438,7 @@ BOOL TrainerAI_Think(VM *vm) {
     // A rotation battle: think against a random opponent
     count = 0;
     for (wk->defenderPosition = 0; wk->defenderPosition < BATTLE_POSITION_MAX; wk->defenderPosition++) {
-        if (wk->defenderPosition != wk->attackerPos && (wk->defenderPosition & 1) != (wk->attackerPos & 1) &&
+        if (wk->defenderPosition != wk->attackerPosition && (wk->defenderPosition & 1) != (wk->attackerPosition & 1) &&
             IsFainted(TrainerAI_GetBattleMon(wk, wk->defenderPosition)) != TRUE) {
             targets[count++] = wk->defenderPosition;
         }
@@ -464,7 +464,7 @@ void TrainerAI_DeleteVM(VM *vm) {
     TrainerAI_FreeScriptCache();
 }
 
-void TrainerAI_Setup(VM *vm, const u8 *usableMoves, u8 attackerPos) {
+void TrainerAI_Setup(VM *vm, const u8 *usableMoves, u8 attackerPosition) {
     TrainerAIContext *wk = VM_GetEnv(vm);
     s32 i;
 
@@ -474,7 +474,7 @@ void TrainerAI_Setup(VM *vm, const u8 *usableMoves, u8 attackerPos) {
     wk->result = 0;
     wk->status = 0;
     wk->scriptIndex = 0;
-    wk->attackerPos = attackerPos;
+    wk->attackerPosition = attackerPosition;
     wk->flagsRemaining = wk->aiFlags;
     wk->unkC8 = 4;
     for (i = 0; i < TRAI_MOVE_MAX; i++) {
@@ -507,7 +507,7 @@ BOOL TrainerAI_ChooseMove(VM *vm, TrainerAIContext *wk) {
     s32 i;
     u8 move;
 
-    wk->attacker = TrainerAI_GetBattleMon(wk, wk->attackerPos);
+    wk->attacker = TrainerAI_GetBattleMon(wk, wk->attackerPosition);
     wk->defender = TrainerAI_GetBattleMon(wk, wk->defenderPosition);
     if (!(wk->status & TRAI_STATUS_SUSPENDED)) {
         TrainerAI_ResetScores(wk);
@@ -576,7 +576,7 @@ BOOL TrainerAI_ChooseMoveAndTarget(VM *vm, TrainerAIContext *wk) {
         wk->defenderPosition = 0;
     }
     for (; wk->defenderPosition < positionCount; wk->defenderPosition++) {
-        wk->attacker = TrainerAI_GetBattleMon(wk, wk->attackerPos);
+        wk->attacker = TrainerAI_GetBattleMon(wk, wk->attackerPosition);
         wk->defender = TrainerAI_GetBattleMon(wk, wk->defenderPosition);
         if (!(wk->status & TRAI_STATUS_SUSPENDED)) {
             if (wk->defender == NULL) {
@@ -584,7 +584,7 @@ BOOL TrainerAI_ChooseMoveAndTarget(VM *vm, TrainerAIContext *wk) {
                 wk->bestScores[wk->defenderPosition] = -1;
                 continue;
             }
-            if (wk->defenderPosition == wk->attackerPos || IsFainted(wk->defender) == TRUE) {
+            if (wk->defenderPosition == wk->attackerPosition || IsFainted(wk->defender) == TRUE) {
                 wk->bestMoves[wk->defenderPosition] = -1;
                 wk->bestScores[wk->defenderPosition] = -1;
                 continue;
@@ -635,7 +635,7 @@ BOOL TrainerAI_ChooseMoveAndTarget(VM *vm, TrainerAIContext *wk) {
         wk->bestMoves[wk->defenderPosition] = bestMoves[GFL_RandomMTRange(count)];
         wk->bestScores[wk->defenderPosition] = bestScores[0];
         // Don't target a partner unless the move scored at least the initial score
-        if (!AreClientsOnOppositeSides(wk->mainModule, GetClientIDFromPosition(wk->mainModule, wk->attackerPos),
+        if (!AreClientsOnOppositeSides(wk->mainModule, GetClientIDFromPosition(wk->mainModule, wk->attackerPosition),
                                        GetClientIDFromPosition(wk->mainModule, wk->defenderPosition)) &&
             wk->bestScores[wk->defenderPosition] < TRAI_SCORE_INITIAL) {
             wk->bestScores[wk->defenderPosition] = -1;
@@ -658,10 +658,10 @@ BOOL TrainerAI_ChooseMoveAndTarget(VM *vm, TrainerAIContext *wk) {
     wk->chosenTarget = targets[GFL_RandomMTRange(count)];
     wk->chosenMove = wk->bestMoves[wk->chosenTarget];
     if (GetMoveData(wk, MoveGetID(wk->attacker, wk->chosenMove), MOVE_PARAM_TARGET) == 1 && !(wk->chosenTarget & 1)) {
-        wk->chosenTarget = wk->attackerPos;
+        wk->chosenTarget = wk->attackerPosition;
     }
     move = MoveGetID(wk->attacker, wk->chosenMove);
-    if (wk->battleStyle == BTL_STYLE_TRIPLE && !IsAdjacentOpponent(wk->attackerPos, wk->chosenTarget) &&
+    if (wk->battleStyle == BTL_STYLE_TRIPLE && !IsAdjacentOpponent(wk->attackerPosition, wk->chosenTarget) &&
         !GetMoveFlag(wk, move, 11)) {
         wk->chosenTarget = (wk->chosenTarget & 1) + 2;
     }
@@ -684,7 +684,7 @@ void TrainerAI_RunScripts(VM *vm, TrainerAIContext *wk) {
         case TRAI_SEQUENCE_RUN_SCRIPT:
             // In a triple battle, skip moves that can't reach the defender
             if (wk->battleStyle == BTL_STYLE_TRIPLE && wk->moveId != 0 &&
-                !IsAdjacentOpponent(wk->attackerPos, wk->defenderPosition) && !GetMoveFlag(wk, wk->moveId, 11)) {
+                !IsAdjacentOpponent(wk->attackerPosition, wk->defenderPosition) && !GetMoveFlag(wk, wk->moveId, 11)) {
                 wk->moveId = 0;
                 VM_Halt(vm);
                 TrainerAI_ReleaseScript(wk);
@@ -1649,7 +1649,7 @@ void CheckTauntStatus(VM *vm, TrainerAIContext *wk, u32 op) {
 BOOL AIIfTargetIsAlly(VM *vm, void *work) {
     TrainerAIContext *wk = work;
 
-    AIConditionalJump(vm, AI_CMP_EQ, wk->attackerPos & 1, wk->defenderPosition & 1, VM_Read32(vm));
+    AIConditionalJump(vm, AI_CMP_EQ, wk->attackerPosition & 1, wk->defenderPosition & 1, VM_Read32(vm));
     return wk->commandReturn;
 }
 
@@ -1843,7 +1843,7 @@ BOOL AIIfPartyMemberDealsMoreDamage(VM *vm, void *work) {
     TrainerAIContext *wk = work;
     u32 damageRoll = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
-    u8 clientId = GetClientIDFromPosition(wk->mainModule, wk->attackerPos);
+    u8 clientId = GetClientIDFromPosition(wk->mainModule, wk->attackerPosition);
     BattleParty *party = GetClientParty(wk->pokemonCon, clientId);
     s32 i = GetClientBattlerCount(wk->mainModule, clientId);
     u32 damage = TrainerAI_GetMaxDamage(wk, wk->attacker, wk->defender, damageRoll);
@@ -1948,7 +1948,7 @@ BOOL AINop104(VM *vm, void *work) {
 BOOL AIGetHighestDamagingMoveWithPartners(VM *vm, void *work) {
     TrainerAIContext *wk = work;
     u32 damageRoll = VM_Read32(vm);
-    u8 clientId = GetClientIDFromPosition(wk->mainModule, wk->attackerPos);
+    u8 clientId = GetClientIDFromPosition(wk->mainModule, wk->attackerPosition);
     BattleParty *party = GetClientParty(wk->pokemonCon, clientId);
     s32 i;
     s32 attackerIndex;
@@ -2196,7 +2196,7 @@ u8 TrainerAI_GetTargetPosition(TrainerAIContext *wk, u32 side) {
 
     switch (side) {
     case AI_BATTLER_ATTACKER:
-        pos = wk->attackerPos;
+        pos = wk->attackerPosition;
         break;
     case AI_BATTLER_DEFENDER:
     default:
@@ -2206,19 +2206,19 @@ u8 TrainerAI_GetTargetPosition(TrainerAIContext *wk, u32 side) {
         switch (wk->battleStyle) {
         case BTL_STYLE_SINGLE:
         case BTL_STYLE_ROTATION:
-            pos = wk->attackerPos;
+            pos = wk->attackerPosition;
             break;
         case BTL_STYLE_DOUBLE:
-            pos = wk->attackerPos ^ 2;
+            pos = wk->attackerPosition ^ 2;
             break;
         case BTL_STYLE_TRIPLE:
-            slot = wk->attackerPos / 2;
+            slot = wk->attackerPosition / 2;
             if (slot != 2) {
                 slot++;
             } else {
                 slot = 1;
             }
-            pos = GetPositionOnSameSide(wk->attackerPos, slot);
+            pos = GetPositionOnSameSide(wk->attackerPosition, slot);
             break;
         }
         break;
@@ -2263,7 +2263,7 @@ u32 GuessAbility(TrainerAIContext *wk, u32 side, u8 pos) {
         return 0;
     }
     if (side == AI_BATTLER_DEFENDER || side == AI_BATTLER_DEFENDER_PARTNER) {
-        wk->knownAbilities[pos] = BtlvEffect_GetAbility(pos);
+        wk->knownAbilities[pos] = BattleViewEffect_GetAbility(pos);
         if (wk->knownAbilities[pos] != 0) {
             return wk->knownAbilities[pos];
         }

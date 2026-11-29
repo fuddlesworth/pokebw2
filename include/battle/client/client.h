@@ -21,7 +21,7 @@ BOOL BattleClient_IsGameTimeUp(BtlClient *client);
 BOOL BattleClient_IsRecordPlayCanceled(BtlClient *client);
 
 BtlClient *BattleClient_Create(BtlMainModule *mainModule, BtlPokeCon *pokemonCon, u8 commMode, NetHandle *netHandle,
-                               u16 clientId, u16 numberCoverPosition, u8 isAI, u32 commCompetitor, BOOL recPlay,
+                               u16 clientId, u16 numberCoverPosition, u8 isAI, u32 commCompetitor, BOOL recordPlay,
                                MATHRandContext32 *rand, HeapID heapId);
 void BattleClient_Delete(BtlClient *client);
 void BattleClient_SetRecordPlayData(BtlClient *client, BattleRecordReader *reader);

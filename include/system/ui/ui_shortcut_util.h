@@ -12,7 +12,7 @@ enum {
     SHORTCUT_BICYCLE,
     SHORTCUT_TOWN_MAP,
     SHORTCUT_VS_RECORDER,
-    SHORTCUT_PAL_PAD,
+    SHORTCUT_PALETTE_PAD,
     SHORTCUT_SUPER_ROD,
     SHORTCUT_DOWSING_MCHN,
     SHORTCUT_GRACIDEA,
@@ -45,7 +45,7 @@ enum {
     SHORTCUT_XTRANSCEIVER,
     SHORTCUT_MEDAL_BOX,
     // The party list, and the Pokédex opened on its awards (POKEDEX_START_AWARDS) and on its Habitat List
-    SHORTCUT_POKELIST,
+    SHORTCUT_PARTY_LIST,
     SHORTCUT_POKEDEX_AWARDS,
     SHORTCUT_POKEDEX_HABITAT,
     SHORTCUT_REVEAL_GLASS,
@@ -58,9 +58,9 @@ enum {
 typedef struct {
     u16 listTop;
     u16 cursorRow;
-} ShortcutMenuPos;
+} ShortcutMenuPosition;
 
-void ShortcutMenuPosition_Init(ShortcutMenuPos *pos);
+void ShortcutMenuPosition_Init(ShortcutMenuPosition *pos);
 // The shortcut that registers the key item to Y, or SHORTCUT_NONE
 u32 ShortcutUtil_GetItemShortcut(u16 item);
 

@@ -32,10 +32,10 @@ static GameEventReturnCode EventPokemonVoicePlay_Callback(GameEvent *event, u32 
 // Plays a cry with the save's Chatot recording, which Chatot's cry plays in place of its own. The callback reads the
 // species and form before it makes the recording's info, as the arguments of a call
 static inline u32 playChatterVoice(u32 species, u32 form) {
-    PokeVoiceChatterInfo chatterInfo;
+    PokemonVoiceChatterInfo chatterInfo;
 
-    PokeVoice_CreateChatterInfo(&chatterInfo);
-    return PokeVoice_Play(species, form, 64, 0, 0, 0, 0, &chatterInfo);
+    PokemonVoice_CreateChatterInfo(&chatterInfo);
+    return PokemonVoice_Play(species, form, 64, 0, 0, 0, 0, &chatterInfo);
 }
 
 BOOL ScriptCommand_Sound_BGMPlay(VM *vm, FieldScriptEnv *env) {
@@ -43,7 +43,8 @@ BOOL ScriptCommand_Sound_BGMPlay(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
     ScriptWork_CallEvent(work, EventBGMPlay_Create(gsys, VM_Read16(vm)));
-    FieldSnd_StopAmbienceAll(GameData_GetFieldSoundSystem(GSYS_GetGameData(gsys)), FIELD_SND_AMBIENCE_STOP_SCRIPT_BGM);
+    FieldSound_StopAmbienceAll(GameData_GetFieldSoundSystem(GSYS_GetGameData(gsys)),
+                               FIELD_SOUND_AMBIENCE_STOP_SCRIPT_BGM);
     FieldScriptSubEvent_Register(SCRIPT_SUB_EVENT_BGM_PLAY);
     return TRUE;
 }
@@ -55,7 +56,8 @@ BOOL ScriptCommand_Sound_BGMPlayEx(VM *vm, FieldScriptEnv *env) {
     u16 fadeOutFrames = VM_Read16(vm);
 
     ScriptWork_CallEvent(work, EventBGMPlayEx_Create(gsys, bgm, fadeOutFrames));
-    FieldSnd_StopAmbienceAll(GameData_GetFieldSoundSystem(GSYS_GetGameData(gsys)), FIELD_SND_AMBIENCE_STOP_SCRIPT_BGM);
+    FieldSound_StopAmbienceAll(GameData_GetFieldSoundSystem(GSYS_GetGameData(gsys)),
+                               FIELD_SOUND_AMBIENCE_STOP_SCRIPT_BGM);
     FieldScriptSubEvent_Register(SCRIPT_SUB_EVENT_BGM_PLAY);
     return TRUE;
 }
@@ -65,7 +67,8 @@ BOOL ScriptCommand_Sound_BGMFadeOutAll(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
     ScriptWork_CallEvent(work, CreateBGMFadeOutEvent(gsys, VM_Read16(vm)));
-    FieldSnd_StopAmbienceAll(GameData_GetFieldSoundSystem(GSYS_GetGameData(gsys)), FIELD_SND_AMBIENCE_STOP_SCRIPT_BGM);
+    FieldSound_StopAmbienceAll(GameData_GetFieldSoundSystem(GSYS_GetGameData(gsys)),
+                               FIELD_SOUND_AMBIENCE_STOP_SCRIPT_BGM);
     FieldScriptSubEvent_Register(SCRIPT_SUB_EVENT_BGM_PLAY);
     return TRUE;
 }
@@ -83,7 +86,7 @@ BOOL ScriptCommand_Sound_BGMIsPlaying(VM *vm, FieldScriptEnv *env) {
     VM_Read16(vm);
     u16 *result = ScriptReadVar(vm, env);
 
-    *result = GFL_SndBGMIsPlaying();
+    *result = GFL_SoundBGMIsPlaying();
     return FALSE;
 }
 
@@ -91,7 +94,7 @@ static BOOL isSequenceNotPlaying(VM *vm, void *env) {
     FieldScriptEnv_GetGameSystem(env);
     FieldScriptEnv_GetScriptWork(env);
 
-    if (GFL_SndBGMIsPlaying() == FALSE) {
+    if (GFL_SoundBGMIsPlaying() == FALSE) {
         return TRUE;
     }
     return FALSE;
@@ -112,7 +115,7 @@ BOOL ScriptCommand_Sound_FadeBgmVolume(VM *vm, FieldScriptEnv *env) {
     u16 frames = ScriptReadAny(vm, env);
 
     // The original narrows the frames to u8, though the fade takes a u16
-    FieldSnd_SetPlayerVolumeFade(fieldSound, volume, (u8)frames);
+    FieldSound_SetPlayerVolumeFade(fieldSound, volume, (u8)frames);
     FieldScriptSubEvent_Register(SCRIPT_SUB_EVENT_BGM_VOLUME);
     return FALSE;
 }
@@ -125,7 +128,7 @@ BOOL ScriptCommand_Sound_RestoreBgmVolume(VM *vm, FieldScriptEnv *env) {
     FieldSound *fieldSound = GameData_GetFieldSoundSystem(gameData);
     u16 frames = ScriptReadAny(vm, env);
 
-    FieldSnd_SetPlayerVolumeFade(fieldSound, SND_VOLUME_MAX, (u8)frames);
+    FieldSound_SetPlayerVolumeFade(fieldSound, SND_VOLUME_MAX, (u8)frames);
     FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_BGM_VOLUME);
     return FALSE;
 }
@@ -142,7 +145,7 @@ BOOL ScriptWork_RestoreBgmVolumeEvent(FinishScriptSubEventsWork *work, u32 *stat
 
     switch (*state) {
     case SOUND_FINISH_START:
-        FieldSnd_SetPlayerVolumeFade(fieldSound, SND_VOLUME_MAX, 0);
+        FieldSound_SetPlayerVolumeFade(fieldSound, SND_VOLUME_MAX, 0);
         (*state)++;
         break;
     case SOUND_FINISH_END:
@@ -161,7 +164,7 @@ BOOL ScriptCommand_Sound_BGMChangeMap(VM *vm, FieldScriptEnv *env) {
     u32 bgm = GetMapBGMIDByPlayerState2(gameData, Field_GetPlayerStateZoneID(field), season);
 
     ScriptWork_CallEvent(work, EventBGMChange_Create(gsys, bgm, 90, 60));
-    FieldSnd_ResumeAmbience(fieldSound, FIELD_SND_AMBIENCE_STOP_SCRIPT_BGM);
+    FieldSound_ResumeAmbience(fieldSound, FIELD_SOUND_AMBIENCE_STOP_SCRIPT_BGM);
     FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_BGM_PLAY);
     return TRUE;
 }
@@ -177,7 +180,7 @@ BOOL ScriptCommand_Sound_BGMChangeMapEx(VM *vm, FieldScriptEnv *env) {
     u32 bgm = GetMapBGMIDByPlayerState2(gameData, Field_GetPlayerStateZoneID(field), season);
 
     ScriptWork_CallEvent(work, EventBGMChange_Create(gsys, bgm, fadeOutFrames, 60));
-    FieldSnd_ResumeAmbience(fieldSound, FIELD_SND_AMBIENCE_STOP_SCRIPT_BGM);
+    FieldSound_ResumeAmbience(fieldSound, FIELD_SOUND_AMBIENCE_STOP_SCRIPT_BGM);
     FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_BGM_PLAY);
     return TRUE;
 }
@@ -230,16 +233,16 @@ BOOL FieldScriptSubEventFinish_MEPlayback(FinishScriptSubEventsWork *work, u32 *
 }
 
 BOOL ScriptCommand_Sound_BGMAmbienceResume(VM *vm, FieldScriptEnv *env) {
-    FieldSnd_ResumeAmbience(GameData_GetFieldSoundSystem(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env))),
-                            FIELD_SND_AMBIENCE_STOP_SCRIPT_BGM);
+    FieldSound_ResumeAmbience(GameData_GetFieldSoundSystem(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env))),
+                              FIELD_SOUND_AMBIENCE_STOP_SCRIPT_BGM);
     FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_BGM_PLAY);
     return FALSE;
 }
 
 // Finishes the sub event of the commands that play the BGM: the ambient sounds come back
 BOOL FieldScriptSubEventFinish_BGMPlayback(FinishScriptSubEventsWork *work, u32 *state) {
-    FieldSnd_ResumeAmbience(GameData_GetFieldSoundSystem(GSYS_GetGameData(work->gsys)),
-                            FIELD_SND_AMBIENCE_STOP_SCRIPT_BGM);
+    FieldSound_ResumeAmbience(GameData_GetFieldSoundSystem(GSYS_GetGameData(work->gsys)),
+                              FIELD_SOUND_AMBIENCE_STOP_SCRIPT_BGM);
     return TRUE;
 }
 
@@ -251,7 +254,7 @@ static void ScriptWork_SESyncStoppedPlayers(ScriptWork *work) {
     for (i = 0; i < SE_PLAYER_COUNT; i++) {
         int bit = 1 << i;
 
-        if ((*mask & bit) && GFL_SndPlayerIsActive(i) == FALSE) {
+        if ((*mask & bit) && GFL_SoundPlayerIsActive(i) == FALSE) {
             *mask &= (u8)~bit;
         }
     }
@@ -260,7 +263,7 @@ static void ScriptWork_SESyncStoppedPlayers(ScriptWork *work) {
 static void ScriptWork_SESetSoundBit(ScriptWork *work, u16 se) {
     u8 *mask = ScriptWork_GetSEBitMask(work);
 
-    *mask |= (u8)(1 << GFL_SndSeqGetPlayerIndex(se));
+    *mask |= (u8)(1 << GFL_SoundSequenceGetPlayerIndex(se));
 }
 
 // Returns TRUE while a sound effect of the script is playing
@@ -269,7 +272,7 @@ static BOOL ScriptWork_SEWait(ScriptWork *work) {
     u8 *mask = ScriptWork_GetSEBitMask(work);
 
     for (i = 0; i < SE_PLAYER_COUNT; i++) {
-        if ((*mask & (1 << i)) && GFL_SndPlayerIsActive(i) == TRUE) {
+        if ((*mask & (1 << i)) && GFL_SoundPlayerIsActive(i) == TRUE) {
             return TRUE;
         }
     }
@@ -283,7 +286,7 @@ static void ScriptWork_SEStop(ScriptWork *work) {
 
     for (i = 0; i < SE_PLAYER_COUNT; i++) {
         if (*mask & (1 << i)) {
-            GFL_SndPlayerStop(i);
+            GFL_SoundPlayerStop(i);
         }
     }
     *mask = 0;
@@ -294,7 +297,7 @@ BOOL ScriptCommand_Sound_SEPlay(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
     ScriptWork_SESyncStoppedPlayers(work);
-    GFL_SndSEPlay(se);
+    GFL_SoundSEPlay(se);
     ScriptWork_SESetSoundBit(work, se);
     return FALSE;
 }
@@ -330,7 +333,7 @@ static BOOL ScriptNative_MEWait(VM *vm, void *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     FieldSound *fieldSound = GameData_GetFieldSoundSystem(GSYS_GetGameData(gsys));
 
-    if (GFL_SndBGMIsPlaying() == FALSE && FieldSnd_IsBusy(fieldSound) == FALSE) {
+    if (GFL_SoundBGMIsPlaying() == FALSE && FieldSound_IsBusy(fieldSound) == FALSE) {
         ScriptWork_CallEvent(work, EventPushBGMFinish_Create(gsys, 0, 6));
         return TRUE;
     }
@@ -375,7 +378,7 @@ BOOL ScriptCommand_Sound_PokemonVoicePlay(VM *vm, FieldScriptEnv *env) {
 }
 
 static BOOL ScriptNative_VoiceWait(VM *vm, void *env) {
-    if (PokeVoice_IsPlaying(GetScriptEnvNowPkmVoice(env)) == FALSE) {
+    if (PokemonVoice_IsPlaying(GetScriptEnvNowPkmVoice(env)) == FALSE) {
         return TRUE;
     }
     return FALSE;
@@ -387,24 +390,27 @@ BOOL ScriptCommand_Sound_PVWait(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_Sound_InteractiveSoundSwitchEnable(VM *vm, FieldScriptEnv *env) {
-    ISSSwitchSys *switchSys = ISS_GetSwitchSys(GameSystem_GetISS(FieldScriptEnv_GetGameSystem(env)));
+    ISSSwitchSys *switchSystem =
+        InteractiveSound_GetSwitchSystem(GameSystem_GetInteractiveSound(FieldScriptEnv_GetGameSystem(env)));
 
-    ISSSwitchSys_ReqSwitchFadeIn(switchSys, ScriptReadAny(vm, env));
+    InteractiveSoundSwitchSystem_RequestSwitchFadeIn(switchSystem, ScriptReadAny(vm, env));
     return FALSE;
 }
 
 BOOL ScriptCommand_Sound_InteractiveSoundSwitchDisable(VM *vm, FieldScriptEnv *env) {
-    ISSSwitchSys *switchSys = ISS_GetSwitchSys(GameSystem_GetISS(FieldScriptEnv_GetGameSystem(env)));
+    ISSSwitchSys *switchSystem =
+        InteractiveSound_GetSwitchSystem(GameSystem_GetInteractiveSound(FieldScriptEnv_GetGameSystem(env)));
 
-    ISSSwitchSys_ReqSwitchFadeOut(switchSys, ScriptReadAny(vm, env));
+    InteractiveSoundSwitchSystem_RequestSwitchFadeOut(switchSystem, ScriptReadAny(vm, env));
     return FALSE;
 }
 
 BOOL ScriptCommand_Sound_InteractiveSoundSwitchQuery(VM *vm, FieldScriptEnv *env) {
-    ISSSwitchSys *switchSys = ISS_GetSwitchSys(GameSystem_GetISS(FieldScriptEnv_GetGameSystem(env)));
+    ISSSwitchSys *switchSystem =
+        InteractiveSound_GetSwitchSystem(GameSystem_GetInteractiveSound(FieldScriptEnv_GetGameSystem(env)));
     u16 *result = ScriptReadVar(vm, env);
 
-    *result = ISSSwitchSys_IsSwitchOn(switchSys, ScriptReadAny(vm, env));
+    *result = InteractiveSoundSwitchSystem_IsSwitchOn(switchSystem, ScriptReadAny(vm, env));
     return FALSE;
 }
 
@@ -413,13 +419,13 @@ static GameEventReturnCode EventPokemonVoicePlay_Callback(GameEvent *event, u32 
     PokemonVoiceEvent *voice = data;
     u32 handle;
 
-    if (GFL_SndIsLoadThreadRunning()) {
+    if (GFL_SoundIsLoadThreadRunning()) {
         return GAMEEVENT_CONTINUE;
     }
     if (voice->chatter) {
         handle = playChatterVoice(voice->species, voice->form);
     } else {
-        handle = PokeVoice_Play(voice->species, voice->form, 64, 0, 0, 0, 0, NULL);
+        handle = PokemonVoice_Play(voice->species, voice->form, 64, 0, 0, 0, 0, NULL);
     }
     SetScriptEnvNowPkmVoice(voice->env, handle);
     return GAMEEVENT_DONE;

@@ -10,23 +10,23 @@
 
 // The versions a downloaded tournament is for
 enum {
-    WBT_DOWNLOAD_KIND_WHITE2,
-    WBT_DOWNLOAD_KIND_BLACK2,
-    WBT_DOWNLOAD_KIND_BOTH,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_KIND_WHITE2,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_KIND_BLACK2,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_KIND_BOTH,
 };
 
 // The state of a downloaded tournament that can be used
-#define WBT_DOWNLOAD_STATE_VALID 2
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_STATE_VALID 2
 
-#define WBT_DOWNLOAD_NAME_LENGTH 37
-#define WBT_DOWNLOAD_AUTHOR_LENGTH 75
-#define WBT_DOWNLOAD_TEXT_LENGTH 111
-#define WBT_DOWNLOAD_SPECIES_BYTES 82
-#define WBT_DOWNLOAD_ITEM_BYTES 76
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_NAME_LENGTH 37
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_AUTHOR_LENGTH 75
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_TEXT_LENGTH 111
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_SPECIES_BYTES 82
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_ITEM_BYTES 76
 #define WORLD_TOURNAMENT_DOWNLOAD_NET_ROUNDS 4
 #define WORLD_TOURNAMENT_DOWNLOAD_NET_ENTRANT_SLOTS 7
 
-// A downloaded tournament's rules, which WbtSystem_GetRegulation copies
+// A downloaded tournament's rules, which WorldTournamentSystem_GetRegulation copies
 typedef struct {
     u8 minCount;
     u8 maxCount;
@@ -36,8 +36,8 @@ typedef struct {
     u8 allowSameSpecies;
     u8 allowSameItem;
     // Bitsets of the banned species and items
-    u8 bannedSpecies[WBT_DOWNLOAD_SPECIES_BYTES];
-    u8 bannedItems[WBT_DOWNLOAD_ITEM_BYTES];
+    u8 bannedSpecies[WORLD_TOURNAMENT_DOWNLOAD_NET_SPECIES_BYTES];
+    u8 bannedItems[WORLD_TOURNAMENT_DOWNLOAD_NET_ITEM_BYTES];
     // Never read or written; overlay 326's copy of the record left the same byte unnamed too
     u8 paddingA6;
     u8 battleType;
@@ -45,7 +45,7 @@ typedef struct {
     u8 isWcs;
     u8 requiredType;
     u16 bannedMove;
-} WbtDownloadRules;
+} WorldTournamentDownloadNetRules;
 
 // A Pokémon of a Trainer of a downloaded tournament, which becomes a party Pokémon
 typedef struct {
@@ -68,20 +68,20 @@ typedef struct {
         u32 attack : 5;
         u32 defense : 5;
         u32 speed : 5;
-        u32 spAttack : 5;
-        u32 spDefense : 5;
+        u32 specialAttack : 5;
+        u32 specialDefense : 5;
         u32 sex : 2;
     } ivs;
     u8 form;
     u8 ball;
     u8 level;
     u8 happiness;
-} WbtDownloadedPokemon;
+} WorldTournamentDownloadedPokemon;
 
 // A Trainer of a downloaded tournament: up to six Pokémon, and four lines of 74 characters that the Trainer says,
 // each unless its message set is 0 a message of that set of the Trainers' messages instead
 typedef struct {
-    WbtDownloadedPokemon pokemon[6];
+    WorldTournamentDownloadedPokemon pokemon[6];
     // The Trainer's name and Trainer class name
     u16 name[16];
     u16 className[0x16];
@@ -89,11 +89,11 @@ typedef struct {
     u8 classIndex;
     u8 messageSets[6];
     u8 padding3DB;
-    // WbtEntrant's aiBits
+    // WorldTournamentEntrant's aiBits
     u16 aiBits;
     // Tail padding to the struct's 0x3e0 size; no code reads or writes it
     u8 padding3DE[2];
-} WbtDownloadedTrainer;
+} WorldTournamentDownloadedTrainer;
 
 // An entrant slot of a downloaded tournament: its kind (overlay 135's WBT_SLOT_*), the entrant's rank, and the index
 // of the Trainer in its table or of the downloaded Trainer
@@ -101,7 +101,7 @@ typedef struct {
     u8 type;
     u8 rank;
     u16 index;
-} WbtDownloadEntrantSlot;
+} WorldTournamentDownloadNetEntrantSlot;
 
 // A downloaded tournament
 typedef struct {
@@ -109,20 +109,20 @@ typedef struct {
     u32 kind;
     // Never read or written; the file's header has three unnamed bytes between kind and state
     u8 padding4[3];
-    // WBT_DOWNLOAD_STATE_VALID for one that can be used
+    // WORLD_TOURNAMENT_DOWNLOAD_NET_STATE_VALID for one that can be used
     u8 state;
     // 0 for none
     u16 id;
-    u16 name[WBT_DOWNLOAD_NAME_LENGTH];
-    u16 author[WBT_DOWNLOAD_AUTHOR_LENGTH];
-    u16 text[WBT_DOWNLOAD_TEXT_LENGTH];
-    WbtDownloadRules rules;
+    u16 name[WORLD_TOURNAMENT_DOWNLOAD_NET_NAME_LENGTH];
+    u16 author[WORLD_TOURNAMENT_DOWNLOAD_NET_AUTHOR_LENGTH];
+    u16 text[WORLD_TOURNAMENT_DOWNLOAD_NET_TEXT_LENGTH];
+    WorldTournamentDownloadNetRules rules;
     // The Trainer of each round
-    WbtDownloadedTrainer trainers[WORLD_TOURNAMENT_DOWNLOAD_NET_ROUNDS];
-    WbtDownloadEntrantSlot entrantSlots[WORLD_TOURNAMENT_DOWNLOAD_NET_ENTRANT_SLOTS];
+    WorldTournamentDownloadedTrainer trainers[WORLD_TOURNAMENT_DOWNLOAD_NET_ROUNDS];
+    WorldTournamentDownloadNetEntrantSlot entrantSlots[WORLD_TOURNAMENT_DOWNLOAD_NET_ENTRANT_SLOTS];
     // getCRC16 of everything before it
     u32 crc;
-} WbtDownloadData; // size: 0x1214
+} WorldTournamentDownloadNetData; // size: 0x1214
 
 // The size of the block of 0xc8 bytes and its initial state
 u32 ExtraBlock20_GetSize(void);

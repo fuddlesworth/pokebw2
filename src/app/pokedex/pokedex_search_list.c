@@ -167,7 +167,7 @@ static const FrameListSetup sPokedexSearchShapeSetup = {
 };
 
 void PokedexSearchList_InitOrder(PokedexSearchWork *wk) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
     FrameListSetup setup = sPokedexSearchOrderSetup;
     u32 i;
 
@@ -181,12 +181,12 @@ void PokedexSearchList_InitOrder(PokedexSearchWork *wk) {
     GFL_ArcToolFree(arc);
     for (i = 0; i < ORDER_COUNT; i++) {
         FrameList_AddItem(wk->frameList, 0, i);
-        wk->itemNames[i] = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexSearchMain_Text_Number + i);
+        wk->itemNames[i] = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokedexSearchMain_Text_Number + i);
     }
 }
 
 void PokedexSearchList_InitInitial(PokedexSearchWork *wk) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
     FrameListSetup setup = sPokedexSearchInitialSetup;
     u32 i;
 
@@ -200,12 +200,12 @@ void PokedexSearchList_InitInitial(PokedexSearchWork *wk) {
     GFL_ArcToolFree(arc);
     for (i = 0; i < INITIAL_COUNT; i++) {
         FrameList_AddItem(wk->frameList, 0, i);
-        wk->itemNames[i] = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexSearchMain_Text_A + i);
+        wk->itemNames[i] = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokedexSearchMain_Text_A + i);
     }
 }
 
 void PokedexSearchList_InitType(PokedexSearchWork *wk) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
     FrameListSetup setup = sPokedexSearchTypeSetup;
     u32 i;
 
@@ -219,12 +219,13 @@ void PokedexSearchList_InitType(PokedexSearchWork *wk) {
     GFL_ArcToolFree(arc);
     for (i = 0; i <= POKEDEX_SEARCH_TYPE_COUNT - 1; i++) {
         FrameList_AddItem(wk->frameList, 0, i);
-        wk->itemNames[i] = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexSearchMain_GetListPositionTypeMessage(wk, i));
+        wk->itemNames[i] =
+            GFL_MessageDataLoadStringBufferNew(wk->msgData, PokedexSearchMain_GetListPositionTypeMessage(wk, i));
     }
 }
 
 void PokedexSearchList_InitColor(PokedexSearchWork *wk) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
     FrameListSetup setup = sPokedexSearchColorSetup;
     u32 i;
 
@@ -238,12 +239,12 @@ void PokedexSearchList_InitColor(PokedexSearchWork *wk) {
     GFL_ArcToolFree(arc);
     for (i = PokedexSearchMain_Text_Red; i <= PokedexSearchMain_Text_Pink; i++) {
         FrameList_AddItem(wk->frameList, 0, i - PokedexSearchMain_Text_Red);
-        wk->itemNames[i - PokedexSearchMain_Text_Red] = GFL_MsgDataLoadStrbufNew(wk->msgData, i);
+        wk->itemNames[i - PokedexSearchMain_Text_Red] = GFL_MessageDataLoadStringBufferNew(wk->msgData, i);
     }
 }
 
 void PokedexSearchList_InitShape(PokedexSearchWork *wk) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
     FrameListSetup setup = sPokedexSearchShapeSetup;
     u32 i;
 
@@ -267,7 +268,7 @@ void PokedexSearchList_Exit(PokedexSearchWork *wk) {
     wk->frameList = NULL;
     for (i = 0; i < POKEDEX_SEARCH_ITEM_NAME_COUNT; i++) {
         if (wk->itemNames[i] != NULL) {
-            GFL_StrBufFree(wk->itemNames[i]);
+            GFL_StringBufFree(wk->itemNames[i]);
             wk->itemNames[i] = NULL;
         }
     }

@@ -15,26 +15,26 @@
 
 BOOL BeaconView_GetMissionOffer(LinkFestival *festival, FestMissionConfig *dest, StrBuf *name) {
     int i;
-    FestMissionOffers *offers = &festival->offers;
+    FunfestMissionOffers *offers = &festival->offers;
 
     if (offers->count == 0) {
         return FALSE;
     }
     for (i = 0; i < offers->count; i++) {
-        if (offers->entries[i].config.info.isSpecial && FestMissionConfig_HasTimeLeft(&offers->entries[i].config)) {
-            GFL_StrBufLoadFixedString(name, offers->entries[i].name, 8);
+        if (offers->entries[i].config.info.isSpecial && FunfestMissionConfig_HasTimeLeft(&offers->entries[i].config)) {
+            GFL_StringBufLoadFixedString(name, offers->entries[i].name, 8);
             *dest = offers->entries[i].config;
             return TRUE;
         }
     }
     for (i = 0; i < offers->count; i++) {
-        if (FestMissionConfig_HasTimeLeft(&offers->entries[i].config)) {
-            GFL_StrBufLoadFixedString(name, offers->entries[i].name, 8);
+        if (FunfestMissionConfig_HasTimeLeft(&offers->entries[i].config)) {
+            GFL_StringBufLoadFixedString(name, offers->entries[i].name, 8);
             *dest = offers->entries[i].config;
             return TRUE;
         }
     }
-    GFL_StrBufClear(name);
+    GFL_StringBufClear(name);
     return FALSE;
 }
 
@@ -63,19 +63,19 @@ void BeaconStatus_PopRecord(BeaconStatus *status) {
 
 void BeaconStatus_SetGivenPassPower(BeaconStatus *status, u32 passPower, const StrBuf *name) {
     status->givenPassPower = passPower;
-    GFL_StrBufCopy(status->givenName, name);
+    GFL_StringBufCopy(status->givenName, name);
 }
 
 u32 BeaconStatus_GetGivenPassPower(BeaconStatus *status, StrBuf *name) {
     if (status->givenPassPower != PASS_POWER_NONE) {
-        GFL_StrBufCopy(name, status->givenName);
+        GFL_StringBufCopy(name, status->givenName);
         return status->givenPassPower;
     }
-    GFL_StrBufClear(name);
+    GFL_StringBufClear(name);
     return PASS_POWER_NONE;
 }
 
 void BeaconStatus_ClearGivenPassPower(BeaconStatus *status) {
     status->givenPassPower = PASS_POWER_NONE;
-    GFL_StrBufClear(status->givenName);
+    GFL_StringBufClear(status->givenName);
 }

@@ -116,7 +116,7 @@ enum {
     WEATHER_TASK_STATE_MAX,
 };
 
-static const ClActorSetup WEATHER_OBJ_SETUP = { 0, 0, 0, 0x40, 3 };
+static const CellActorSetup WEATHER_OBJ_SETUP = { 0, 0, 0, 0x40, 3 };
 static const u8 WEATHER_STATE_KINDS[WEATHER_TASK_STATE_MAX] = { 0, 1, 1, 1, 1, 2, 2, 1, 3, 4, 4, 5, 5 };
 
 static BOOL WeatherTask_HasFogChange(WeatherTask *task);
@@ -544,7 +544,7 @@ void WeatherTask_GetCameraScroll(WeatherTask *task, int *x, int *y) {
     }
     camera = FieldCamera_GetG3DCamera(task->camera);
     GFL_G3DCameraGetLookatTarget(camera, &target);
-    GFL_G3DCameraGetLookatPos(camera, &pos);
+    GFL_G3DCameraGetLookatPosition(camera, &pos);
     dx = target.x - task->lookAt.x;
     dz = target.z - task->lookAt.z;
     if (MATH_ABS(dx) > 0x3e8000 || MATH_ABS(dz) > 0x64000) {
@@ -588,11 +588,11 @@ void WeatherTask_ShiftParticles(WeatherTask *task, int x, int y) {
     if (obj != NULL) {
         do {
             CellActor *actor = WeatherTask_GetParticleActorPtr(obj);
-            ClActorPos pos;
-            ClActor_GetPos(actor, &pos);
+            CellActorPosition pos;
+            CellActor_GetPosition(actor, &pos);
             pos.x -= (s16)x;
             pos.y -= (s16)y;
-            ClActor_SetPos(actor, &pos);
+            CellActor_SetPosition(actor, &pos);
             obj = obj->next;
         } while (obj != task->objHead);
     }
@@ -607,21 +607,21 @@ void WeatherTask_StopSe(WeatherTask *task) {
 }
 
 void WeatherTask_PlaySeDirect(WeatherTask *task, u32 sound) {
-    if (!GFL_SndIsLoadThreadRunning()) {
+    if (!GFL_SoundIsLoadThreadRunning()) {
         if (task->sound.ambience != 0) {
-            FieldSnd_PlayAmbience(task->fieldSound, sound);
+            FieldSound_PlayAmbience(task->fieldSound, sound);
         } else {
-            GFL_SndSEPlay(sound);
+            GFL_SoundSEPlay(sound);
         }
     }
 }
 
 void WeatherTask_PlaySeWithVolume(WeatherTask *task, u32 sound, u32 volume) {
-    if (!GFL_SndIsLoadThreadRunning()) {
+    if (!GFL_SoundIsLoadThreadRunning()) {
         if (task->sound.ambience != 0) {
-            FieldSnd_PlayAmbienceEx(task->fieldSound, sound, volume);
+            FieldSound_PlayAmbienceEx(task->fieldSound, sound, volume);
         } else {
-            GFL_SndSEPlayEx(sound, volume);
+            GFL_SoundSEPlayEx(sound, volume);
         }
     }
 }
@@ -634,12 +634,12 @@ CellActor *WeatherTask_GetParticleActor(WeatherObj *obj) {
     return WeatherTask_GetParticleActorPtr(obj);
 }
 
-void WeatherTask_GetParticlePosition(WeatherObj *obj, ClActorPos *pos) {
-    ClActor_GetSurfacePos(WeatherTask_GetParticleActorPtr(obj), pos, 0);
+void WeatherTask_GetParticlePosition(WeatherObj *obj, CellActorPosition *pos) {
+    CellActor_GetSurfacePosition(WeatherTask_GetParticleActorPtr(obj), pos, 0);
 }
 
-void WeatherTask_SetParticlePositionWrapped(WeatherObj *obj, const ClActorPos *pos) {
-    ClActorPos wrapped = *pos;
+void WeatherTask_SetParticlePositionWrapped(WeatherObj *obj, const CellActorPosition *pos) {
+    CellActorPosition wrapped = *pos;
     if (wrapped.x > 0x140) {
         wrapped.x %= 0x140;
     } else if (wrapped.x < -0x40) {
@@ -650,11 +650,11 @@ void WeatherTask_SetParticlePositionWrapped(WeatherObj *obj, const ClActorPos *p
     } else if (wrapped.y < -0x40) {
         wrapped.y += 0x100;
     }
-    ClActor_SetSurfacePos(WeatherTask_GetParticleActorPtr(obj), &wrapped, 0);
+    CellActor_SetSurfacePosition(WeatherTask_GetParticleActorPtr(obj), &wrapped, 0);
 }
 
-void WeatherTask_SetParticlePosition(WeatherObj *obj, const ClActorPos *pos) {
-    ClActor_SetSurfacePos(WeatherTask_GetParticleActorPtr(obj), pos, 0);
+void WeatherTask_SetParticlePosition(WeatherObj *obj, const CellActorPosition *pos) {
+    CellActor_SetSurfacePosition(WeatherTask_GetParticleActorPtr(obj), pos, 0);
 }
 
 static void WeatherTask_Reset(WeatherTask *task) {
@@ -715,7 +715,7 @@ static void WeatherTask_LinkParticle(WeatherTask *task, WeatherObj *obj) {
     obj->next = last->next;
     last->next->prev = obj;
     last->next = obj;
-    ClActor_SetVisible(obj->actor, TRUE);
+    CellActor_SetVisible(obj->actor, TRUE);
 }
 
 static void WeatherTask_UnlinkParticle(WeatherTask *task, WeatherObj *obj) {
@@ -731,7 +731,7 @@ static void WeatherTask_UnlinkParticle(WeatherTask *task, WeatherObj *obj) {
     obj->prev->next = obj->next;
     obj->next = NULL;
     obj->prev = NULL;
-    ClActor_SetVisible(obj->actor, FALSE);
+    CellActor_SetVisible(obj->actor, FALSE);
 }
 
 static void WeatherTask_UpdateParticles(WeatherTask *task) {
@@ -808,7 +808,7 @@ static u8 WeatherTask_IsStarted(WeatherTask *task) {
 
 static void WeatherTask_LoadArchive(WeatherResource *res, const WeatherData *data, HeapID heapId) {
     if (data->graphics.hasObjs != 0 || data->graphics.bgCount != 0) {
-        res->arc = GFL_ArcSysCreateFileHandle(data->graphics.arcId, heapId);
+        res->arc = GFL_ArcSystemCreateFileHandle(data->graphics.arcId, heapId);
     }
 }
 
@@ -821,18 +821,19 @@ static void WeatherTask_FreeArchive(WeatherResource *res) {
 
 static void WeatherTask_LoadSpriteResources(WeatherResource *res, const WeatherData *data, HeapID heapId) {
     if (data->graphics.hasObjs != 0) {
-        res->chars = ClActSys_LoadChars(res->arc, data->graphics.charsFileId, FALSE, 0, heapId);
-        res->palette = ClActSys_LoadPlttRange(res->arc, data->graphics.paletteFileId, 0, 0, 0, 1, heapId);
-        res->cells = ClActSys_LoadCellAnims(res->arc, data->graphics.cellFileId, data->graphics.cellAnimFileId, heapId);
+        res->chars = CellActorSystem_LoadChars(res->arc, data->graphics.charsFileId, FALSE, 0, heapId);
+        res->palette = CellActorSystem_LoadPlttRange(res->arc, data->graphics.paletteFileId, 0, 0, 0, 1, heapId);
+        res->cells =
+            CellActorSystem_LoadCellAnims(res->arc, data->graphics.cellFileId, data->graphics.cellAnimFileId, heapId);
         res->loaded = 1;
     }
 }
 
 static void WeatherTask_FreeSpriteResources(WeatherResource *res) {
     if (res->loaded != 0) {
-        ClActSys_FreeChars(res->chars);
-        ClActSys_FreePltt(res->palette);
-        ClActSys_FreeCellAnims(res->cells);
+        CellActorSystem_FreeChars(res->chars);
+        CellActorSystem_FreePltt(res->palette);
+        CellActorSystem_FreeCellAnims(res->cells);
         res->loaded = 0;
     }
 }
@@ -950,14 +951,14 @@ static BOOL WeatherTask_IsParticleLinked(WeatherObj *obj) {
 static void WeatherTask_CreateParticleActor(WeatherObj *obj, WeatherTask *task, const WeatherResource *res,
                                             CellActorUnit *unit, HeapID heapId) {
     obj->task = task;
-    obj->actor = ClActor_Create(unit, res->chars, res->palette, res->cells, &WEATHER_OBJ_SETUP, 0, heapId);
-    ClActor_SetVisible(obj->actor, FALSE);
-    ClActor_SetDrawAnim(obj->actor, FALSE);
+    obj->actor = CellActor_Create(unit, res->chars, res->palette, res->cells, &WEATHER_OBJ_SETUP, 0, heapId);
+    CellActor_SetVisible(obj->actor, FALSE);
+    CellActor_SetDrawAnim(obj->actor, FALSE);
 }
 
 static void WeatherTask_DestroyParticleActor(WeatherObj *obj) {
     if (obj->actor != NULL) {
-        ClActor_Delete(obj->actor);
+        CellActor_Delete(obj->actor);
         obj->actor = NULL;
     }
 }
@@ -976,13 +977,13 @@ static void WeatherTask_SetSoundUseSoundSystem(WeatherSound *sound, u32 ambience
 
 static void WeatherTask_PlaySound(WeatherSound *sound, FieldSound *fieldSound, u32 se) {
     WeatherTask_StopSound(sound, fieldSound);
-    if (!GFL_SndIsLoadThreadRunning()) {
+    if (!GFL_SoundIsLoadThreadRunning()) {
         sound->state = WEATHER_SOUND_PLAYING;
         sound->se = se;
         if (sound->ambience != 0) {
-            FieldSnd_PlayAmbience(fieldSound, sound->se);
+            FieldSound_PlayAmbience(fieldSound, sound->se);
         } else {
-            GFL_SndSEPlay(sound->se);
+            GFL_SoundSEPlay(sound->se);
         }
     } else {
         sound->state = WEATHER_SOUND_WAIT_LOAD;
@@ -994,20 +995,20 @@ static void WeatherTask_StopSound(WeatherSound *sound, FieldSound *fieldSound) {
     if (sound->state == WEATHER_SOUND_PLAYING) {
         sound->state = WEATHER_SOUND_NONE;
         if (sound->ambience != 0) {
-            FieldSnd_StopAmbience(fieldSound, sound->se);
+            FieldSound_StopAmbience(fieldSound, sound->se);
         } else {
-            GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(sound->se));
+            GFL_SoundPlayerStop(GFL_SoundSequenceGetPlayerIndex(sound->se));
         }
     }
 }
 
 static void WeatherTask_ResumeSound(WeatherSound *sound, FieldSound *fieldSound) {
-    if (sound->state == WEATHER_SOUND_WAIT_LOAD && !GFL_SndIsLoadThreadRunning()) {
+    if (sound->state == WEATHER_SOUND_WAIT_LOAD && !GFL_SoundIsLoadThreadRunning()) {
         sound->state = WEATHER_SOUND_PLAYING;
         if (sound->ambience != 0) {
-            FieldSnd_PlayAmbience(fieldSound, sound->se);
+            FieldSound_PlayAmbience(fieldSound, sound->se);
         } else {
-            GFL_SndSEPlay(sound->se);
+            GFL_SoundSEPlay(sound->se);
         }
     }
 }

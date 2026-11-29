@@ -440,7 +440,7 @@ static void LocalXtransceiverCallMode_SequenceCall(LocalTvtSeq *seq, int *step, 
     case LOCAL_XTRANSCEIVER_CALL_CALL_WAIT_FACES:
         if (LocalXtransceiverCharacter_IsReady(mode->setup.chara)) {
             LocalXtransceiverCharacter_SetVisible(mode->setup.chara, TRUE);
-            GFL_SndSEPlay(SEQ_SE_SYS_72);
+            GFL_SoundSEPlay(SEQ_SE_SYS_72);
             (*step)++;
         }
         break;
@@ -458,7 +458,7 @@ static void LocalXtransceiverCallMode_SequenceCall(LocalTvtSeq *seq, int *step, 
         break;
     case LOCAL_XTRANSCEIVER_CALL_CALL_DELAY:
         if (mode->timer++ > 30) {
-            GFL_SndSEPlay(SEQ_SE_SYS_72);
+            GFL_SoundSEPlay(SEQ_SE_SYS_72);
             if (mode->setup.mode == LOCAL_XTRANSCEIVER_CALL_MODE_SELECT) {
                 LocalXtransceiverCharacter_SetVisible(mode->setup.chara, FALSE);
                 LocalXtransceiverSequence_SetNext(seq, LocalXtransceiverCallMode_SequenceSelect);
@@ -495,20 +495,20 @@ static void LocalXtransceiverCalling_Init(LocalTvtCalling *calling, LocalTvtMess
     MI_CpuFill8(calling, 0, sizeof(LocalTvtCalling));
     calling->message = message;
     calling->ringCount = ringCount;
-    window = BmpWin_CreateDynamic(4, 2, 9, 28, 2, 15, TRUE);
+    window = BmpWindow_CreateDynamic(4, 2, 9, 28, 2, 15, TRUE);
     calling->window = window;
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
     LocalXtransceiverMessage_SetColor(calling->message, PRINT_COLOR(1, 2, 15));
-    LoadSysMsgBox(4, 0x140, 9, 0, heapId);
+    LoadSystemMessageBox(4, 0x140, 9, 0, heapId);
     printMessage = calling->message;
     window = calling->window;
     LocalXtransceiverMessage_PrintMessage(printMessage, window,
                                           LocalXtransceiverMessage_GetTalkMessageData(printMessage), 2);
     LocalXtransceiverMessage_DrawFrame(calling->message, calling->window);
-    calling->icon = WaitIcon_Create(GFL_VBlankGetTCBMgr(), calling->window, 15, 16, heapId);
-    GFL_BGSysLoadScr(4);
+    calling->icon = WaitIcon_Create(GFL_VBlankGetTCBManager(), calling->window, 15, 16, heapId);
+    GFL_BGSystemLoadScript(4);
     GFL_SEPlayKeepVol(SEQ_SE_SYS_71, 2);
 }
 
@@ -518,9 +518,9 @@ static void LocalXtransceiverCalling_Exit(LocalTvtCalling *calling) {
     WaitIcon_Free(calling->icon);
     LocalXtransceiverMessage_ClearFrame(calling->message, calling->window);
     window = calling->window;
-    BmpWin_ClearScreen(window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
-    BmpWin_Free(calling->window);
+    BmpWindow_ClearScreen(window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
+    BmpWindow_Free(calling->window);
     MI_CpuFill8(calling, 0, sizeof(LocalTvtCalling));
 }
 
@@ -530,7 +530,7 @@ static void LocalXtransceiverCalling_Main(LocalTvtCalling *calling) {
             calling->timer = 0;
             calling->ring++;
             if (calling->ring >= calling->ringCount) {
-                GFL_SndStop();
+                GFL_SoundStop();
                 calling->finished = TRUE;
             } else {
                 GFL_SEPlayKeepVol(SEQ_SE_SYS_71, 2);

@@ -19,12 +19,12 @@ extern const int gSelectableCountryCount;
 // How many countries are divided into regions, counting the entry for an undivided country
 u32 Country_GetSubdividedCount(void);
 // The index of a country among those divided into regions, or 0 if it isn't divided
-u32 getSubdividedCountryArrayNum(u32 country);
+u32 getSubdividedCountryArrayNumber(u32 country);
 // The highest region number of a country, or 0 if it isn't divided into regions
 u32 CountryHasProvinces(u32 country);
 // The message file with the names of a country's regions
-u32 fetchFileNumOfDividedCountry(u32 country);
-u32 getFileNumForSubdividedRegion(u32 index);
+u32 fetchFileNumberOfDividedCountry(u32 country);
+u32 getFileNumberForSubdividedRegion(u32 index);
 u32 Country_GetSubdividedCountryCode(u32 index);
 u32 Country_GetPlaceDataID(u32 index);
 u32 Country_GetJapan(void);

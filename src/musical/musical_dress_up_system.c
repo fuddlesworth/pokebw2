@@ -29,7 +29,7 @@ static BOOL MusicalDressUpProc_Init(GameProc *proc, u32 *state, void *param, voi
 static BOOL MusicalDressUpProc_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL MusicalDressUpProc_Main(GameProc *proc, u32 *state, void *param, void *work);
 
-GameProcFunctions MUSICAL_DRESSUP_PROC_FUNCTIONS = {
+GameProcFunctions MUSICAL_DRESS_UP_PROC_FUNCTIONS = {
     MusicalDressUpProc_Init,
     MusicalDressUpProc_Main,
     MusicalDressUpProc_Exit,
@@ -42,10 +42,10 @@ static BOOL MusicalDressUpProc_Init(GameProc *proc, u32 *state, void *param, voi
     *state = MUSICAL_DRESS_UP_STEP_CREATE;
     GFL_OvlLoad(OVERLAY_ID(208));
     GFL_OvlLoad(OVERLAY_ID(209));
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_MUSICAL_DRESSUP, 0x40000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(MusicalDressUpWork), HEAPID_MUSICAL_DRESSUP);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_MUSICAL_DRESS_UP, 0x40000);
+    wk = GFL_ProcInitSubsystem(proc, sizeof(MusicalDressUpWork), HEAPID_MUSICAL_DRESS_UP);
     wk->dressUp =
-        GFL_HeapAllocate(HEAPID_MUSICAL_DRESSUP, sizeof(MusicalDressUpParam), FALSE, "musical_dressup_sys.c", 80);
+        GFL_HeapAllocate(HEAPID_MUSICAL_DRESS_UP, sizeof(MusicalDressUpParam), FALSE, "musical_dressup_sys.c", 80);
     wk->param = dressUp;
     wk->dressUp->comm = dressUp->comm;
     wk->dressUp->poke = dressUp->poke;
@@ -58,7 +58,7 @@ static BOOL MusicalDressUpProc_Exit(GameProc *proc, u32 *state, void *param, voi
 
     GFL_HeapFree(wk->dressUp);
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_MUSICAL_DRESSUP);
+    GFL_HeapDelete(HEAPID_MUSICAL_DRESS_UP);
     GFL_OvlUnload(OVERLAY_ID(209));
     GFL_OvlUnload(OVERLAY_ID(208));
     return TRUE;
@@ -70,21 +70,21 @@ static BOOL MusicalDressUpProc_Main(GameProc *proc, u32 *state, void *param, voi
 
     switch (*state) {
     case MUSICAL_DRESS_UP_STEP_CREATE:
-        wk->work = DupFitting_Create(wk->dressUp, HEAPID_MUSICAL_DRESSUP);
+        wk->work = DressUpFitting_Create(wk->dressUp, HEAPID_MUSICAL_DRESS_UP);
         *state = MUSICAL_DRESS_UP_STEP_MAIN;
         if (wk->param->comm != NULL && MusicalComm_IsParent(wk->param->comm) == TRUE) {
             MusicalComm_StartSendingSound(wk->param->comm);
         }
         break;
     case MUSICAL_DRESS_UP_STEP_MAIN:
-        result = DupFitting_Main(wk->work);
+        result = DressUpFitting_Main(wk->work);
         if (result != 0) {
             wk->result = result;
             *state = MUSICAL_DRESS_UP_STEP_FREE;
         }
         break;
     case MUSICAL_DRESS_UP_STEP_FREE:
-        DupFitting_Free(wk->work);
+        DressUpFitting_Free(wk->work);
         return TRUE;
     }
     return FALSE;

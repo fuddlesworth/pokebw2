@@ -85,17 +85,17 @@ static LocalTvtChelen *LocalXtransceiverCheren_Create(GameData *gameData, HeapID
     cheren->heapId = heapId;
     cheren->gameData = gameData;
     cheren->typeMessageData =
-        GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_XTRANSCEIVER_CALL_CHEREN_TYPE, heapId);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_XTRANSCEIVER_CALL_CHEREN_TYPE, heapId);
     cheren->abilityMessageData =
-        GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_XTRANSCEIVER_CALL_CHEREN_ABILITY, heapId);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_XTRANSCEIVER_CALL_CHEREN_ABILITY, heapId);
     return cheren;
 }
 
 static void LocalXtransceiverCheren_Free(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtChelen *cheren = work;
 
-    GFL_MsgDataFree(cheren->abilityMessageData);
-    GFL_MsgDataFree(cheren->typeMessageData);
+    GFL_MessageDataFree(cheren->abilityMessageData);
+    GFL_MessageDataFree(cheren->typeMessageData);
     GFL_HeapFree(cheren);
 }
 
@@ -202,8 +202,8 @@ static BOOL LocalXtransceiverCheren_Types(LocalTvtPerson *person, const LocalTvt
         return TRUE;
     case LOCAL_XTRANSCEIVER_CHEREN_EXPLAIN_EXPLAIN: {
         PartyPkm *pkm = LocalXtransceiverPokemonSelect_GetPkm(cheren->select);
-        u32 type1 = PokeParty_GetParam(pkm, PKM_PARAM_TYPE1, NULL);
-        u32 type2 = PokeParty_GetParam(pkm, PKM_PARAM_TYPE2, NULL);
+        u32 type1 = PokemonParty_GetParam(pkm, PKM_PARAM_TYPE1, NULL);
+        u32 type2 = PokemonParty_GetParam(pkm, PKM_PARAM_TYPE2, NULL);
         u16 messageId = LocalXtransceiverCheren_GetTypesMessage(type1, type2);
 
         LocalXtransceiverMessage_SetPlayerName(setup->message, cheren->gameData);
@@ -277,7 +277,7 @@ static BOOL LocalXtransceiverCheren_Ability(LocalTvtPerson *person, const LocalT
     case LOCAL_XTRANSCEIVER_CHEREN_EXPLAIN_EXPLAIN: {
         PartyPkm *pkm = LocalXtransceiverPokemonSelect_GetPkm(cheren->select);
 
-        messageId = PokeParty_GetParam(pkm, PKM_PARAM_ABILITY, NULL);
+        messageId = PokemonParty_GetParam(pkm, PKM_PARAM_ABILITY, NULL);
         LocalXtransceiverMessage_SetPlayerName(setup->message, cheren->gameData);
         LocalXtransceiverMessage_SetPokemonNickname(setup->message, pkm, 1);
         LocalXtransceiverFace_Talk(face, cheren->abilityMessageData, messageId);

@@ -65,9 +65,9 @@ order you write them.
   code shows what it is (see `docs/data.md`, Constant lists). `include/constants/` holds the hand-written ones,
   `HEAPID_*` and the like.
   A message file is a `TEXT_BANK_*` (system messages) or `SCRIPT_TEXT_*` (script messages), never its number:
-  `GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ITEM_NAMES, heapId)`.
+  `GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ITEM_NAMES, heapId)`.
   A message is its ID from the bank's header, `text/system/<bank>.h`, never its line number:
-  `GFL_MsgDataLoadStrbufNew(msgData, YesNo_Text_Yes)`.
+  `GFL_MessageDataLoadStringBufferNew(msgData, YesNo_Text_Yes)`.
 - Duplicates: once the boundaries are known, run `ninja report`,
   `.venv/bin/python tools/decomp/version_map.py b2_us w2_us -o build/version_map.tsv` (without it White 2 is not
   scanned) and `.venv/bin/python tools/decomp/find_duplicates.py -o build/duplicates.tsv`, then

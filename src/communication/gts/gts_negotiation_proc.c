@@ -106,7 +106,7 @@ enum {
 // The items of a yes/no menu
 enum {
     MENU_YES,
-    MENU_NO,
+    MENU_NUMBER,
 };
 
 typedef struct GtsNegotiationWork GtsNegotiationWork;
@@ -366,7 +366,7 @@ static BOOL GtsNegotiation_OnMainButton(int button, GtsNegotiationWork *wk) {
     wk->mode = button;
     GCTX_HIDSetUsingTouch(TRUE);
     if (wk->notEnoughPokemon == TRUE) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return TRUE;
     }
     if (button == GTS_NEGOTIATION_MODE_ANYONE) {
@@ -447,7 +447,7 @@ static int GtsNegotiation_PressArrow(int arrow, GtsNegotiationWork *wk) {
         break;
     }
     if (arrow >= 0 && arrow <= 5) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         GtsNegotiationDisplay_PressArrow(wk->disp, arrow);
     }
     return cursor;
@@ -458,7 +458,7 @@ static BOOL GtsNegotiation_OnSearchButton(int button, GtsNegotiationWork *wk) {
     int cursor;
 
     if (wk->button != NULL) {
-        AppTaskMenuWin_SetActive(wk->button, FALSE);
+        AppTaskMenuWindow_SetActive(wk->button, FALSE);
     }
     cursor = GtsNegotiation_PressArrow(button, wk);
     if (cursor != 0) {
@@ -578,12 +578,12 @@ static void GtsNegotiation_StateWaitNameCheck(GtsNegotiationWork *wk) {
     if (done) {
         if (bad) {
             MsgData *msgData =
-                GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, HEAPID_GTS_NEGOTIATION);
-            StrBuf *name = GFL_MsgDataLoadStrbufNew(msgData, GTS_NEGOTIATION_DEFAULT_NAME_MESSAGE);
+                GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, HEAPID_GTS_NEGOTIATION);
+            StrBuf *name = GFL_MessageDataLoadStringBufferNew(msgData, GTS_NEGOTIATION_DEFAULT_NAME_MESSAGE);
 
-            GFL_MsgDataFree(msgData);
-            copyTrainerNameFromStrbuf(partner, name);
-            GFL_StrBufFree(name);
+            GFL_MessageDataFree(msgData);
+            copyTrainerNameFromStringBuffer(partner, name);
+            GFL_StringBufFree(name);
         }
         PlayerInfo_Copy(partner, GameData_GetPlayerInfoByNetID(wk->gameData, 1 - NetSystem_GetNetId()));
         id = getIDAsUInt(partner);
@@ -598,17 +598,17 @@ static void GtsNegotiation_StateWaitNameCheck(GtsNegotiationWork *wk) {
 
 // Asks the server whether the partner's name has bad words
 static void GtsNegotiation_StateStartNameCheck(GtsNegotiationWork *wk) {
-    StrBuf *name = copyTrainerNameToNewStrbuf(wk->param->playerInfo2->name, HEAPID_GTS_NEGOTIATION);
+    StrBuf *name = copyTrainerNameToNewStringBuffer(wk->param->playerInfo2->name, HEAPID_GTS_NEGOTIATION);
     const u16 *chars;
     u32 i = 0;
 
     MI_CpuFill8(&wk->nameCheck, 0, sizeof(GtsNegotiationNameCheck));
     wk->nameCheck.heapId = HEAPID_GTS_NEGOTIATION;
-    chars = GFL_StrBufGetStringPtr(name);
-    for (; i < GFL_StrBufGetCharCount(name) + 1; i++) {
+    chars = GFL_StringBufGetStringPtr(name);
+    for (; i < GFL_StringBufGetCharCount(name) + 1; i++) {
         u16 c = chars[i];
 
-        if (c == GFL_StrBufGetTerminator()) {
+        if (c == GFL_StringBufGetTerminator()) {
             wk->nameCheck.name[i] = 0;
         } else {
             wk->nameCheck.name[i] = c;
@@ -617,7 +617,7 @@ static void GtsNegotiation_StateStartNameCheck(GtsNegotiationWork *wk) {
     wk->nameCheck.words = wk->nameCheck.name;
     wk->nameCheck.badCount = 0;
     DWC_CheckProfanityExAsync(&wk->nameCheck.words, 1, NULL, 0, &wk->nameCheck.result, &wk->nameCheck.badCount, 0x80);
-    GFL_StrBufFree(name);
+    GFL_StringBufFree(name);
     GtsNegotiation_ChangeState(wk, GtsNegotiation_StateWaitNameCheck, 768);
 }
 
@@ -677,7 +677,7 @@ static void GtsNegotiation_StateStartExchange(GtsNegotiationWork *wk) {
             param->requests[0].level = wk->level;
             param->requests[0].kind = wk->myKind;
             CGearPhrases_Get(cgear, 0, &wk->send.phrase);
-            wk->send.tradeCount = PalPadFriendList_GetTradeCount(GameData_GetPalPadFriendList(wk->gameData));
+            wk->send.tradeCount = PalettePadFriendList_GetTradeCount(GameData_GetPalettePadFriendList(wk->gameData));
             NetHandle_SendTimingPair(NetHandle_GetOwn(), 2, GTS_NEGOTIATION_TIMING_NUMBER);
             GtsNegotiation_ChangeState(wk, GtsNegotiation_StateSendRequest, 898);
         }
@@ -723,7 +723,7 @@ static void GtsNegotiation_StateSearching(GtsNegotiationWork *wk) {
             NetState_WifiDisconnect(TRUE);
         }
         GCTX_HIDSetUsingTouch(FALSE);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         GtsNegotiation_ChangeState(wk, GtsNegotiation_StateWaitCancelPressed, 974);
     }
     if (!GFL_NetIsInitialized()) {
@@ -760,7 +760,7 @@ static int GtsNegotiation_EvalMatch(int index, void *work) {
     if (wk->mode == GTS_NEGOTIATION_MODE_RENDEZVOUS) {
         if (level == GTS_NEGOTIATION_LEVEL_RENDEZVOUS) {
             if (wk->friendIndex == -1) {
-                if (PalPadFriendList_HasPlayer(getPalPadFriendListAddress(wk->save), id)) {
+                if (PalettePadFriendList_HasPlayer(getPalettePadFriendListAddress(wk->save), id)) {
                     score = 100;
                 }
             } else if (wk->friendId == id) {
@@ -768,7 +768,7 @@ static int GtsNegotiation_EvalMatch(int index, void *work) {
             }
         } else if (friendId == getIDAsUInt(GetGameDataPlayerInfo(param->gameData))) {
             if (wk->friendIndex == -1) {
-                if (PalPadFriendList_HasPlayer(getPalPadFriendListAddress(wk->save), id)) {
+                if (PalettePadFriendList_HasPlayer(getPalettePadFriendListAddress(wk->save), id)) {
                     score = 100;
                 }
             } else if (wk->friendId == id) {
@@ -869,10 +869,10 @@ static void GtsNegotiation_OnButton(u32 button, u32 event, void *work) {
 
 // Once the search button has flashed, shows the search
 static void GtsNegotiation_StateWaitSearchPressed(GtsNegotiationWork *wk) {
-    if (AppTaskMenuWin_IsFlashFinished(wk->button)) {
-        AppTaskMenuWin_Free(wk->button);
+    if (AppTaskMenuWindow_IsFlashFinished(wk->button)) {
+        AppTaskMenuWindow_Free(wk->button);
         wk->button = NULL;
-        GFL_BGSysQueueScrLoad(5);
+        GFL_BGSystemQueueScriptLoad(5);
         GtsNegotiationMessage_Print(wk->msg, GtsNegotiation_Text_SearchingRightPersonTrade);
         GtsNegotiationDisplay_ShowSearching(wk->disp);
         GtsNegotiationMessage_PrintTitle(wk->msg, GtsNegotiation_Text_TradeSearch);
@@ -906,23 +906,23 @@ static void GtsNegotiation_StateSearchMenu(GtsNegotiationWork *wk) {
             GtsNegotiation_PressArrowOfCursor(1, wk);
         }
         if (GCTX_HIDGetPressedKeys() == PAD_KEY_UP) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             moved = TRUE;
             if (wk->searchCursor != GTS_NEGOTIATION_CURSOR_LEVEL) {
                 wk->searchCursor--;
             }
         }
         if (GCTX_HIDGetPressedKeys() == PAD_KEY_DOWN) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             moved = TRUE;
             if (wk->searchCursor != GTS_NEGOTIATION_CURSOR_SEARCH) {
                 wk->searchCursor++;
             }
         }
         if (GCTX_HIDGetPressedKeys() == PAD_BUTTON_A && wk->searchCursor == GTS_NEGOTIATION_CURSOR_SEARCH) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             GtsNegotiationDisplay_PressCursor(wk->disp, wk->searchCursor);
-            AppTaskMenuWin_SetFlashing(wk->button, TRUE);
+            AppTaskMenuWindow_SetFlashing(wk->button, TRUE);
             GtsNegotiation_ChangeState(wk, GtsNegotiation_StateWaitSearchPressed, 1336);
             return;
         }
@@ -931,8 +931,8 @@ static void GtsNegotiation_StateSearchMenu(GtsNegotiationWork *wk) {
         }
         if (GFL_HIDGetTouchPressedRect(sGtsNegotiationSearchRect) == 0) {
             GCTX_HIDSetUsingTouch(TRUE);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
-            AppTaskMenuWin_SetFlashing(wk->button, TRUE);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
+            AppTaskMenuWindow_SetFlashing(wk->button, TRUE);
             GtsNegotiation_ChangeState(wk, GtsNegotiation_StateWaitSearchPressed, 1376);
             return;
         }
@@ -942,13 +942,13 @@ static void GtsNegotiation_StateSearchMenu(GtsNegotiationWork *wk) {
         back = TRUE;
     }
     if (back) {
-        GFL_BGSysSetBGEnabled(4, FALSE);
+        GFL_BGSystemSetBGEnabled(4, FALSE);
         GtsNegotiationDisplay_SetCursor(wk->disp, wk->button, GTS_NEGOTIATION_CURSOR_NONE);
         GtsNegotiationMessage_HideMenu(wk->msg);
         GtsNegotiationDisplay_HideSearchMenu(wk->disp);
-        AppTaskMenuWin_Free(wk->button);
+        AppTaskMenuWindow_Free(wk->button);
         wk->button = NULL;
-        GFL_BGSysQueueScrLoad(5);
+        GFL_BGSystemQueueScriptLoad(5);
         GtsNegotiation_ChangeState(wk, GtsNegotiation_StateOpenMainMenu, 1401);
     }
 }
@@ -965,27 +965,27 @@ static void GtsNegotiation_StateOpenSearchMenu(GtsNegotiationWork *wk) {
     if (!GCTX_HIDIsUsingTouch()) {
         GtsNegotiationDisplay_SetCursor(wk->disp, NULL, wk->searchCursor);
         if (wk->searchCursor == GTS_NEGOTIATION_CURSOR_SEARCH) {
-            AppTaskMenuWin_SetActive(wk->button, TRUE);
+            AppTaskMenuWindow_SetActive(wk->button, TRUE);
         }
     } else {
         GtsNegotiationDisplay_SetCursor(wk->disp, NULL, GTS_NEGOTIATION_CURSOR_NONE);
     }
-    GFL_BGSysQueueScrLoad(6);
+    GFL_BGSystemQueueScriptLoad(6);
     GtsNegotiation_ChangeState(wk, GtsNegotiation_StateSearchMenu, 1445);
 }
 
 PlayerInfo *GtsNegotiation_GetFriend(GameData *gameData, int index) {
-    int count = PalPadFriendList_CountPlayers(GameData_GetPalPadFriendList(gameData));
+    int count = PalettePadFriendList_CountPlayers(GameData_GetPalettePadFriendList(gameData));
 
     if (index >= count || index < 0) {
         return NULL;
     }
-    return PalPadFriendList_GetPlayer(GameData_GetPalPadFriendList(gameData), index);
+    return PalettePadFriendList_GetPlayer(GameData_GetPalettePadFriendList(gameData), index);
 }
 
 // The person at index, or the first or last when it is past the list's ends
 static PlayerInfo *GtsNegotiation_GetFriendClamped(GameData *gameData, int index) {
-    int count = PalPadFriendList_CountPlayers(GameData_GetPalPadFriendList(gameData));
+    int count = PalettePadFriendList_CountPlayers(GameData_GetPalettePadFriendList(gameData));
 
     if (index < 0) {
         index = 0;
@@ -993,12 +993,12 @@ static PlayerInfo *GtsNegotiation_GetFriendClamped(GameData *gameData, int index
     if (index >= count) {
         index = count - 1;
     }
-    return PalPadFriendList_GetPlayer(GameData_GetPalPadFriendList(gameData), index);
+    return PalettePadFriendList_GetPlayer(GameData_GetPalettePadFriendList(gameData), index);
 }
 
 static void GtsNegotiation_StateReturnToMainMenu(GtsNegotiationWork *wk) {
     GtsNegotiation_StateOpenMainMenu(wk);
-    GFL_BGSysSetEnabledBGsB(GX_PLANEMASK_ALL);
+    GFL_BGSystemSetEnabledBGsB(GX_PLANEMASK_ALL);
 }
 
 static void GtsNegotiation_StateResetScreens(GtsNegotiationWork *wk) {
@@ -1010,14 +1010,14 @@ static void GtsNegotiation_StateResetScreens(GtsNegotiationWork *wk) {
 // Once the cancel button has flashed, leaves the search
 static void GtsNegotiation_StateWaitCancelPressed(GtsNegotiationWork *wk) {
     if (GtsNegotiationMessage_IsCancelPressDone(wk->msg)) {
-        GFL_BGSysSetEnabledBGsB(GX_PLANEMASK_BG3);
+        GFL_BGSystemSetEnabledBGsB(GX_PLANEMASK_BG3);
         GtsNegotiationMessage_HideMenu(wk->msg);
         GtsNegotiationDisplay_HideSearchMenu(wk->disp);
         GtsNegotiationDisplay_SetDim(wk->disp, FALSE, GTS_NEGOTIATION_DIM_ALL);
         GtsNegotiationDisplay_SetCursor(wk->disp, NULL, GTS_NEGOTIATION_CURSOR_NONE);
-        GFL_BGSysQueueScrLoad(5);
+        GFL_BGSystemQueueScriptLoad(5);
         if (wk->mode == GTS_NEGOTIATION_MODE_RENDEZVOUS) {
-            GFL_BGSysSetBGEnabled(4, FALSE);
+            GFL_BGSystemSetBGEnabled(4, FALSE);
             GtsNegotiationDisplay_HideFriendList(wk->disp);
         }
         GtsNegotiation_ChangeState(wk, GtsNegotiation_StateResetScreens, 1611);
@@ -1033,7 +1033,7 @@ static void GtsNegotiation_OnCancelButton(u32 button, u32 event, void *work) {
             GtsNegotiationMessage_PressCancelButton(wk->msg);
             NetState_WifiDisconnect(TRUE);
             GCTX_HIDSetUsingTouch(TRUE);
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             GtsNegotiation_ChangeState(wk, GtsNegotiation_StateWaitCancelPressed, 1635);
         }
     }
@@ -1047,7 +1047,7 @@ static void GtsNegotiation_StateRecreateFriendButton(GtsNegotiationWork *wk) {
 // The answer to meeting the person picked: search, or back to the list
 static void GtsNegotiation_StateWaitFriendConfirm(GtsNegotiationWork *wk) {
     if (AppTaskMenu_IsFlashFinished(wk->menu)) {
-        int pos = AppTaskMenu_GetCursorPos(wk->menu);
+        int pos = AppTaskMenu_GetCursorPosition(wk->menu);
 
         GtsNegotiationMessage_FreeMenu(wk->menu);
         wk->menu = NULL;
@@ -1063,7 +1063,7 @@ static void GtsNegotiation_StateWaitFriendConfirm(GtsNegotiationWork *wk) {
             wk->param->result = GTS_NEGOTIATION_RESULT_RENDEZVOUS;
             GtsNegotiation_ChangeState(wk, GtsNegotiation_StateStartSearch, 1666);
             break;
-        case MENU_NO:
+        case MENU_NUMBER:
             GtsNegotiationDisplay_SetDim(wk->disp, FALSE, GTS_NEGOTIATION_DIM_ALL);
             GtsNegotiationMessage_Print(wk->msg, GtsNegotiation_Text_PleaseSelectWhoWish);
             if (!GCTX_HIDIsUsingTouch()) {
@@ -1098,7 +1098,7 @@ static void GtsNegotiation_StatePrintFriendChosen(GtsNegotiationWork *wk) {
 }
 
 static void GtsNegotiation_StateLeaveFriendList(GtsNegotiationWork *wk) {
-    GFL_BGSysSetBGEnabled(4, FALSE);
+    GFL_BGSystemSetBGEnabled(4, FALSE);
     GtsNegotiationDisplay_HideFriendList(wk->disp);
     GtsNegotiation_ChangeState(wk, GtsNegotiation_StateOpenMainMenu, 1724);
 }
@@ -1146,20 +1146,20 @@ static int GtsNegotiation_FriendListDown(GtsNegotiationWork *wk) {
 
 // Once the button for anyone of the list has flashed, asks to confirm
 static void GtsNegotiation_StateWaitAnyFriendPressed(GtsNegotiationWork *wk) {
-    if (AppTaskMenuWin_IsFlashFinished(wk->button)) {
-        AppTaskMenuWin_Free(wk->button);
+    if (AppTaskMenuWindow_IsFlashFinished(wk->button)) {
+        AppTaskMenuWindow_Free(wk->button);
         wk->button = NULL;
         wk->friendIndex = -1;
         GtsNegotiationDisplay_SetCursor(wk->disp, NULL, GTS_NEGOTIATION_CURSOR_NONE);
-        GFL_BGSysQueueScrLoad(5);
+        GFL_BGSystemQueueScriptLoad(5);
         GtsNegotiation_ChangeState(wk, GtsNegotiation_StatePrintFriendChosen, 1832);
     }
 }
 
 static void GtsNegotiation_FreeButton(GtsNegotiationWork *wk) {
     if (wk->button != NULL) {
-        AppTaskMenuWin_Free(wk->button);
-        GFL_BGSysQueueScrLoad(5);
+        AppTaskMenuWindow_Free(wk->button);
+        GFL_BGSystemQueueScriptLoad(5);
         wk->button = NULL;
     }
 }
@@ -1251,14 +1251,14 @@ static void GtsNegotiation_StateFriendList(GtsNegotiationWork *wk) {
             moved = GtsNegotiation_FriendListDown(wk);
         }
         if (moved) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             GtsNegotiationDisplay_SetKnob(wk->disp, wk->scroll.top + wk->friendCursor - GTS_NEGOTIATION_CURSOR_FRIEND_1,
                                           wk->scroll.count);
             GtsNegotiationDisplay_SetCursor(wk->disp, NULL, wk->friendCursor);
             return;
         }
         if (GCTX_HIDGetPressedKeys() == PAD_BUTTON_A) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             GtsNegotiationDisplay_PressCursor(wk->disp, wk->friendCursor);
             wk->friendIndex = wk->scroll.top + wk->friendCursor - GTS_NEGOTIATION_CURSOR_FRIEND_1;
             GtsNegotiation_FreeButton(wk);
@@ -1266,16 +1266,16 @@ static void GtsNegotiation_StateFriendList(GtsNegotiationWork *wk) {
             return;
         }
         if (GCTX_HIDGetPressedKeys() == PAD_BUTTON_START) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
-            AppTaskMenuWin_SetFlashing(wk->button, TRUE);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
+            AppTaskMenuWindow_SetFlashing(wk->button, TRUE);
             GtsNegotiation_ChangeState(wk, GtsNegotiation_StateWaitAnyFriendPressed, 2004);
             return;
         }
         touched = GFL_HIDGetTouchPressedRect(sGtsNegotiationFriendRects);
         switch (touched) {
         case FRIEND_RECT_BUTTON:
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
-            AppTaskMenuWin_SetFlashing(wk->button, TRUE);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
+            AppTaskMenuWindow_SetFlashing(wk->button, TRUE);
             GtsNegotiation_ChangeState(wk, GtsNegotiation_StateWaitAnyFriendPressed, 2014);
             return;
         case FRIEND_RECT_ROW_3:
@@ -1297,7 +1297,7 @@ static void GtsNegotiation_StateFriendList(GtsNegotiationWork *wk) {
             GtsNegotiationDisplay_SetScrollCursor(wk->disp, &wk->scroll, touched);
             GtsNegotiationDisplay_SetKnob(wk->disp, wk->scroll.top + wk->friendCursor - GTS_NEGOTIATION_CURSOR_FRIEND_1,
                                           wk->scroll.count);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             GtsNegotiation_FreeButton(wk);
             GtsNegotiation_ChangeState(wk, GtsNegotiation_StatePrintFriendChosen, 2041);
             return;
@@ -1311,7 +1311,7 @@ static void GtsNegotiation_StateFriendList(GtsNegotiationWork *wk) {
                     GtsNegotiationMessage_PrintFriends(wk->msg, wk->gameData, top - 2);
                     GtsNegotiationDisplay_SetFriendIcons(wk->disp, wk->gameData, wk->scroll.top - 2);
                     GtsNegotiationDisplay_DrawListRows(wk->disp, wk->gameData, wk->scroll.top - 2);
-                    GFL_SndSEPlay(SEQ_SE_SELECT1);
+                    GFL_SoundSEPlay(SEQ_SE_SELECT1);
                 }
             }
             return;
@@ -1319,8 +1319,8 @@ static void GtsNegotiation_StateFriendList(GtsNegotiationWork *wk) {
     }
     TouchBar_Main(GtsNegotiationDisplay_GetTouchBar(wk->disp));
     if (TouchBar_GetDecided(GtsNegotiationDisplay_GetTouchBar(wk->disp)) == TOUCHBAR_ICON_RETURN) {
-        GFL_BGSysSetBGEnabled(4, FALSE);
-        GFL_BGSysSetBGEnabled(6, FALSE);
+        GFL_BGSystemSetBGEnabled(4, FALSE);
+        GFL_BGSystemSetBGEnabled(6, FALSE);
         GtsNegotiation_FreeButton(wk);
         GtsNegotiationDisplay_SetCursor(wk->disp, wk->button, GTS_NEGOTIATION_CURSOR_NONE);
         GtsNegotiationDisplay_LeaveFriendList(wk->disp);
@@ -1346,7 +1346,7 @@ static void GtsNegotiation_StateWaitNoFriends(GtsNegotiationWork *wk) {
 
 static void GtsNegotiation_StateOpenFriendList(GtsNegotiationWork *wk) {
     BOOL scrollable = TRUE;
-    int count = PalPadFriendList_CountPlayers(GameData_GetPalPadFriendList(wk->gameData));
+    int count = PalettePadFriendList_CountPlayers(GameData_GetPalettePadFriendList(wk->gameData));
 
     wk->mode = GTS_NEGOTIATION_MODE_RENDEZVOUS;
     if (count == 0) {
@@ -1402,8 +1402,8 @@ static void GtsNegotiation_StateOpenMainMenu(GtsNegotiationWork *wk) {
     } else {
         GtsNegotiationMessage_Print(wk->msg, GtsNegotiation_Text_NeedLeastTwoPokemon);
     }
-    GFL_BGSysSetBGEnabled(4, TRUE);
-    GFL_BGSysSetBGEnabled(6, TRUE);
+    GFL_BGSystemSetBGEnabled(4, TRUE);
+    GFL_BGSystemSetBGEnabled(6, TRUE);
     GtsNegotiation_ChangeState(wk, GtsNegotiation_StateMainMenu, 2266);
 }
 
@@ -1411,7 +1411,7 @@ static void GtsNegotiation_StateOpenMainMenu(GtsNegotiationWork *wk) {
 static int GtsNegotiation_PressCursor(GtsNegotiationWork *wk, int cursor) {
     if (GtsNegotiationDisplay_PressCursor(wk->disp, cursor)) {
         TouchBar_SetVisible(GtsNegotiationDisplay_GetTouchBar(wk->disp), FALSE);
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return cursor;
     }
     return GTS_NEGOTIATION_CURSOR_NONE;
@@ -1431,7 +1431,7 @@ static void GtsNegotiation_StateWaitMainPressed(GtsNegotiationWork *wk) {
     if (cursor == GTS_NEGOTIATION_CURSOR_ANYONE) {
         GtsNegotiationDisplay_SetCursor(wk->disp, wk->button, GTS_NEGOTIATION_CURSOR_NONE);
         GtsNegotiationMessage_ClearLabels(wk->msg);
-        GFL_BGSysQueueScrLoad(6);
+        GFL_BGSystemQueueScriptLoad(6);
         GtsNegotiation_ChangeState(wk, GtsNegotiation_StateOpenSearchMenu, 2321);
     } else if (cursor == GTS_NEGOTIATION_CURSOR_RENDEZVOUS) {
         GtsNegotiationDisplay_SetCursor(wk->disp, wk->button, GTS_NEGOTIATION_CURSOR_NONE);
@@ -1442,7 +1442,7 @@ static void GtsNegotiation_StateWaitMainPressed(GtsNegotiationWork *wk) {
 // The answer to leaving: fade out, or back to the main menu
 static void GtsNegotiation_StateWaitExitConfirm(GtsNegotiationWork *wk) {
     if (AppTaskMenu_IsFlashFinished(wk->menu)) {
-        int pos = AppTaskMenu_GetCursorPos(wk->menu);
+        int pos = AppTaskMenu_GetCursorPosition(wk->menu);
 
         GtsNegotiationMessage_FreeMenu(wk->menu);
         wk->menu = NULL;
@@ -1452,7 +1452,7 @@ static void GtsNegotiation_StateWaitExitConfirm(GtsNegotiationWork *wk) {
             wk->timer = 0;
             GtsNegotiation_ChangeState(wk, GtsNegotiation_StateWaitThenFadeOut, 2339);
             break;
-        case MENU_NO:
+        case MENU_NUMBER:
             if (!wk->notEnoughPokemon) {
                 GtsNegotiationMessage_Print(wk->msg, GtsNegotiation_Text_PleaseSelectHowTrade);
             } else {
@@ -1499,16 +1499,16 @@ static void GtsNegotiation_StateMainMenu(GtsNegotiationWork *wk) {
                 GtsNegotiation_ChangeState(wk, GtsNegotiation_StateWaitMainPressed, 2402);
                 return;
             }
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         }
         if (GCTX_HIDGetPressedKeys() == PAD_KEY_UP) {
             moved = TRUE;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             wk->mainCursor = GTS_NEGOTIATION_CURSOR_ANYONE;
         }
         if (GCTX_HIDGetPressedKeys() == PAD_KEY_DOWN) {
             moved = TRUE;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             wk->mainCursor = GTS_NEGOTIATION_CURSOR_RENDEZVOUS;
         }
         if (moved) {
@@ -1534,7 +1534,7 @@ static void GtsNegotiation_HandleDisconnect(GtsNegotiationWork *wk) {
         GFL_NetSetDisconnectError(FALSE);
         GtsNegotiationMessage_FreeEasyChatDraw(wk->msg);
         GtsNegotiationDisplay_SetDim(wk->disp, FALSE, GTS_NEGOTIATION_DIM_ALL);
-        GFL_BGSysSetBGEnabled(4, FALSE);
+        GFL_BGSystemSetBGEnabled(4, FALSE);
         GtsNegotiationDisplay_Reset(wk->disp);
         GtsNegotiationMessage_ClearWindow(wk->msg);
         GtsNegotiationMessage_Reset(wk->msg);
@@ -1574,7 +1574,7 @@ static BOOL GtsNegotiationProc_Init(GameProc *proc, u32 *state, void *param, voi
                             wk);
     }
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, wk->heapId);
-    GFL_SndBGMPlay(SEQ_BGM_GTS, 0xffff);
+    GFL_SoundBGMPlay(SEQ_BGM_GTS, 0xffff);
     GFL_NetSetIconScreen(TRUE, wk->heapId);
     GFL_NetErrSetKeepDark(TRUE);
     GtsNegotiation_ChangeState(wk, GtsNegotiation_StateOpenMainMenu, 2520);
@@ -1596,7 +1596,7 @@ static BOOL GtsNegotiationProc_Main(GameProc *proc, u32 *state, void *param, voi
         TouchBar *bar = GtsNegotiationDisplay_GetTouchBar(wk->disp);
 
         if (bar == NULL || !TouchBar_IsTouching(bar)) {
-            AppTaskMenuWin_Update(wk->button);
+            AppTaskMenuWindow_Update(wk->button);
         }
     }
     if (wk->menu != NULL) {
@@ -1639,7 +1639,7 @@ static BOOL GtsNegotiationProc_Exit(GameProc *proc, u32 *state, void *param, voi
         NetCommand_RemoveTable(GTS_NEGOTIATION_NET_COMMAND_BASE);
     }
     if (wk->button != NULL) {
-        AppTaskMenuWin_Free(wk->button);
+        AppTaskMenuWindow_Free(wk->button);
     }
     if (wk->menu != NULL) {
         AppTaskMenu_Free(wk->menu);

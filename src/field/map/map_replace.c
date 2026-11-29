@@ -33,7 +33,7 @@ MapReplace *MapReplace_Create(HeapID heapId, GameSystem *gsys) {
     MapReplace *replace = GFL_HeapAllocate(heapId, sizeof(MapReplace), TRUE, "map_replace.c", 0x77);
 
     replace->heapId = heapId;
-    replace->arc = GFL_ArcSysCreateFileHandle(ARCID_MAP_REPLACE, heapId);
+    replace->arc = GFL_ArcSystemCreateFileHandle(ARCID_MAP_REPLACE, heapId);
     replace->entryCount = (u16)GFL_ArcToolGetDataLength(replace->arc, 0) / sizeof(MapReplaceEntry);
     MapReplace_LoadVariables(&replace->variables, gsys);
     return replace;
@@ -102,12 +102,12 @@ int MapReplace_GetEventByCond(u8 condition) {
 
 void MapReplace_LoadVariables(MapReplaceVariables *variables, GameSystem *gsys) {
     EventWork *eventWork = GameData_GetEventWork(GSYS_GetGameData(gsys));
-    GameCommSys *commSys = GSYS_GetGameCommSystem(gsys);
+    GameCommSys *commSystem = GSYS_GetGameCommSystem(gsys);
     u8 season = GameSystem_GetSeason(gsys);
     s32 i;
 
     variables->season = season;
-    if (getGameOrigin(commSys) == VERSION_BLACK || getGameOrigin(commSys) == VERSION_BLACK2) {
+    if (getGameOrigin(commSystem) == VERSION_BLACK || getGameOrigin(commSystem) == VERSION_BLACK2) {
         variables->version = 0;
     } else {
         variables->version = 1;
@@ -118,7 +118,7 @@ void MapReplace_LoadVariables(MapReplaceVariables *variables, GameSystem *gsys) 
         variables->versionSeason = season + 1;
     }
     for (i = 0; i < 10; i++) {
-        u16 value = *EventWork_GetWkPtr(eventWork, EVENT_MAP_REPLACE_TABLE[i].workId);
+        u16 value = *EventWork_GetWorkPtr(eventWork, EVENT_MAP_REPLACE_TABLE[i].workId);
 
         if (value == EVENT_MAP_REPLACE_TABLE[i].expectedValue) {
             variables->events[i] = 1;
@@ -146,7 +146,7 @@ void GameData_SetEventMapReplace(GameData *gameData, u16 uid, BOOL set) {
     u16 *work;
 
     if (event != NULL) {
-        work = EventWork_GetWkPtr(GameData_GetEventWork(gameData), event->workId);
+        work = EventWork_GetWorkPtr(GameData_GetEventWork(gameData), event->workId);
         if (set != 0) {
             *work = event->expectedValue;
         } else {
@@ -159,7 +159,7 @@ BOOL GameData_IsMapReplaceEventSet(GameData *gameData, u16 uid) {
     const MapReplaceEvent *event = MapReplace_GetEventByUID(gameData, uid);
 
     if (event != NULL) {
-        if (event->expectedValue == *EventWork_GetWkPtr(GameData_GetEventWork(gameData), event->workId)) {
+        if (event->expectedValue == *EventWork_GetWorkPtr(GameData_GetEventWork(gameData), event->workId)) {
             return TRUE;
         }
         return FALSE;
@@ -167,6 +167,6 @@ BOOL GameData_IsMapReplaceEventSet(GameData *gameData, u16 uid) {
     return FALSE;
 }
 
-u32 GetLeaguePokeCenReturnLocationIdx(void) {
+u32 GetLeaguePokemonCenReturnLocationIdx(void) {
     return 1;
 }

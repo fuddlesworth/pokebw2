@@ -43,7 +43,7 @@ void StageBg_UpdateSystem(StaActBg *bg) {
 
     if (bg->mdlRes != NULL) {
         for (i = 0; i < 3; i++) {
-            GFL_G3DActorStepAnmFrameLoop(bg->actor, i, FX32_ONE);
+            GFL_G3DActorStepAnimFrameLoop(bg->actor, i, FX32_ONE);
         }
     }
 }
@@ -51,7 +51,7 @@ void StageBg_UpdateSystem(StaActBg *bg) {
 void StageBg_DrawSystem(StaActBg *bg) {
     if (bg->mdlRes != NULL) {
         MTX_Identity33_(&sStageBgMatrix.rotation);
-        GFL_G3DSysDrawObj(bg->actor, &sStageBgMatrix);
+        GFL_G3DSystemDrawObj(bg->actor, &sStageBgMatrix);
     }
 }
 
@@ -61,18 +61,18 @@ void StageBg_LoadBg(StaActBg *bg, u8 bgNo) {
     if (bg->mdlRes != NULL) {
         StageBg_UnloadBg(bg);
     }
-    bg->mdlRes = GFL_G3DSysReadArcSysResource(ARCID_MUSICAL, bgNo + STAGE_BG_FILE_MODEL);
-    bg->anmRes[0] = GFL_G3DSysReadArcSysResource(ARCID_MUSICAL, bgNo + STAGE_BG_FILE_ANIM1);
-    bg->anmRes[1] = GFL_G3DSysReadArcSysResource(ARCID_MUSICAL, bgNo + STAGE_BG_FILE_ANIM2);
-    bg->anmRes[2] = GFL_G3DSysReadArcSysResource(ARCID_MUSICAL, bgNo + STAGE_BG_FILE_ANIM3);
-    if (GFL_G3DResUploadTexData(bg->mdlRes)) {
+    bg->mdlRes = GFL_G3DSystemReadArcSystemResource(ARCID_MUSICAL, bgNo + STAGE_BG_FILE_MODEL);
+    bg->anmRes[0] = GFL_G3DSystemReadArcSystemResource(ARCID_MUSICAL, bgNo + STAGE_BG_FILE_ANIM1);
+    bg->anmRes[1] = GFL_G3DSystemReadArcSystemResource(ARCID_MUSICAL, bgNo + STAGE_BG_FILE_ANIM2);
+    bg->anmRes[2] = GFL_G3DSystemReadArcSystemResource(ARCID_MUSICAL, bgNo + STAGE_BG_FILE_ANIM3);
+    if (GFL_G3DResourceUploadTexData(bg->mdlRes)) {
         bg->mdl = GFL_G3DMdlCreate(bg->mdlRes, 0, bg->mdlRes);
         for (i = 0; i < 3; i++) {
-            bg->anms[i] = GFL_G3DAnmCreate(bg->mdl, bg->anmRes[i], 0);
+            bg->anms[i] = GFL_G3DAnimCreate(bg->mdl, bg->anmRes[i], 0);
         }
         bg->actor = GFL_G3DActorCreate(bg->mdl, bg->anms, 3);
         for (i = 0; i < 3; i++) {
-            GFL_G3DActorBindAnm(bg->actor, i);
+            GFL_G3DActorBindAnim(bg->actor, i);
         }
     }
 }
@@ -82,14 +82,14 @@ static void StageBg_UnloadBg(StaActBg *bg) {
 
     GFL_G3DActorFree(bg->actor);
     for (i = 0; i < 3; i++) {
-        GFL_G3DAnmFree(bg->anms[i]);
+        GFL_G3DAnimFree(bg->anms[i]);
     }
     GFL_G3DMdlFree(bg->mdl);
     for (i = 0; i < 3; i++) {
-        GFL_G3DResFree(bg->anmRes[i]);
+        GFL_G3DResourceFree(bg->anmRes[i]);
     }
-    GFL_G3DResFreeTexData(bg->mdlRes);
-    GFL_G3DResFree(bg->mdlRes);
+    GFL_G3DResourceFreeTexData(bg->mdlRes);
+    GFL_G3DResourceFree(bg->mdlRes);
     bg->mdlRes = NULL;
 }
 

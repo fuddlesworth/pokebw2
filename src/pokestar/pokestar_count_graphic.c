@@ -46,17 +46,19 @@ static void PokestarCountBG_Init(PokestarCountBG *bg, HeapID heapId);
 static void PokestarCountBG_Free(PokestarCountBG *bg);
 static void PokestarCountBG_Update(PokestarCountBG *bg);
 static void PokestarCountBG_VBlank(PokestarCountBG *bg);
-static void PokestarCountCellActor_Init(PokestarCountCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+static void PokestarCountCellActor_Init(PokestarCountCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
                                         HeapID heapId);
 static void PokestarCountCellActor_Free(PokestarCountCellActor *cellActor);
 static void PokestarCountCellActor_Update(PokestarCountCellActor *cellActor);
 static void PokestarCountCellActor_VBlank(PokestarCountCellActor *cellActor);
 static CellActorUnit *PokestarCountCellActor_GetUnit(PokestarCountCellActor *cellActor);
 
-static const BGSysLCDConfig sPokestarCountLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
-static const ClActSysSetup sPokestarCountCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const BGSystemLCDConfig sPokestarCountLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                           GX_BG0_AS_2D };
+static const CellActorSystemSetup sPokestarCountCellActorSetup = { 0, 0,  0,  512, 4,  124, 4, 124,
+                                                                   0, 32, 32, 32,  32, 16,  16 };
 
-static const BGSysVRAMConfig sPokestarCountVRAMConfig = {
+static const BGSystemVRAMConfig sPokestarCountVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -114,12 +116,12 @@ PokestarCountGraphic *PokestarCountGraphic_Create(u32 layout, HeapID heapId) {
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sPokestarCountVRAMConfig);
-    GFL_BGSysSetDisplayLayout(layout);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sPokestarCountVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(layout);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     PokestarCountBG_Init(&graphic->bg, heapId);
     PokestarCountCellActor_Init(&graphic->cellActor, &sPokestarCountVRAMConfig, heapId);
@@ -173,14 +175,14 @@ static void PokestarCountBG_Init(PokestarCountBG *bg, HeapID heapId) {
     u32 i;
 
     MI_CpuFill8(bg, 0, sizeof(PokestarCountBG));
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sPokestarCountLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sPokestarCountLCDConfig);
     for (i = 0; i < NELEMS(sPokestarCountBGSetups); i++) {
-        GFL_BGSysCreateBG(sPokestarCountBGSetups[i].bg, &sPokestarCountBGSetups[i].setup,
-                          sPokestarCountBGSetups[i].mode);
-        GFL_BGSysClearBG(sPokestarCountBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sPokestarCountBGSetups[i].bg, sPokestarCountBGSetups[i].enabled);
+        GFL_BGSystemCreateBG(sPokestarCountBGSetups[i].bg, &sPokestarCountBGSetups[i].setup,
+                             sPokestarCountBGSetups[i].mode);
+        GFL_BGSystemClearBG(sPokestarCountBGSetups[i].bg);
+        GFL_BGSystemSetBGEnabled(sPokestarCountBGSetups[i].bg, sPokestarCountBGSetups[i].enabled);
     }
 }
 
@@ -188,10 +190,10 @@ static void PokestarCountBG_Free(PokestarCountBG *bg) {
     u32 i;
 
     for (i = 0; i < NELEMS(sPokestarCountBGSetups); i++) {
-        GFL_BGSysReleaseBG(sPokestarCountBGSetups[i].bg);
+        GFL_BGSystemReleaseBG(sPokestarCountBGSetups[i].bg);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     MI_CpuFill8(bg, 0, sizeof(PokestarCountBG));
 }
 
@@ -199,31 +201,31 @@ static void PokestarCountBG_Update(PokestarCountBG *bg) {
 }
 
 static void PokestarCountBG_VBlank(PokestarCountBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
-static void PokestarCountCellActor_Init(PokestarCountCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+static void PokestarCountCellActor_Init(PokestarCountCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
                                         HeapID heapId) {
     MI_CpuFill8(cellActor, 0, sizeof(PokestarCountCellActor));
-    ClActSys_Create(&sPokestarCountCellActorSetup, vramConfig, heapId);
-    cellActor->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(cellActor->unit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&sPokestarCountCellActorSetup, vramConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(128, 0, heapId);
+    CellActorUnit_UseSystemRenderer(cellActor->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void PokestarCountCellActor_Free(PokestarCountCellActor *cellActor) {
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(PokestarCountCellActor));
 }
 
 static void PokestarCountCellActor_Update(PokestarCountCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void PokestarCountCellActor_VBlank(PokestarCountCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static CellActorUnit *PokestarCountCellActor_GetUnit(PokestarCountCellActor *cellActor) {

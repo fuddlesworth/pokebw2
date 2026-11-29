@@ -73,7 +73,7 @@ void Wifi2DMap_ScreenDrawSystemExit(WIFI_2D_MAP_SCRDRAW *sys) {
 void Wifi2DMap_ScreenDrawSystemMain(WIFI_2D_MAP_SCRDRAW *sys, const WIFI_2D_MAP_SCROLL *scroll) {
     s16 top;
     s16 left;
-    ClActorPos pos;
+    CellActorPosition pos;
 
     top = Wifi2DMap_SCROLLSystemTopGet(scroll);
     left = Wifi2DMap_SCROLLSystemLeftGet(scroll);
@@ -81,10 +81,10 @@ void Wifi2DMap_ScreenDrawSystemMain(WIFI_2D_MAP_SCRDRAW *sys, const WIFI_2D_MAP_
     pos.x = left;
     pos.y = top;
     if (sys->surface == 0) {
-        ClActRenderer_SetSurfacePos(sys->renderer, 0, &pos);
+        CellActorRenderer_SetSurfacePosition(sys->renderer, 0, &pos);
     } else {
         pos.y += 192;
-        ClActRenderer_SetSurfacePos(sys->renderer, 1, &pos);
+        CellActorRenderer_SetSurfacePosition(sys->renderer, 1, &pos);
     }
 
     Wifi2DMap_ScreenDrawSystemBGScroll(sys, left, top);
@@ -101,9 +101,9 @@ static void Wifi2DMap_ScreenDrawSystemBGInit(void *unused, u32 bg, const WIFI_2D
     setup.areaOverflow = 0;
     setup.mosaic = init->mosaic;
 
-    GFL_BGSysReleaseBG(bg);
-    GFL_BGSysCreateBG(bg, &setup, BGMODE_TEXT);
-    GFL_BGSysSetBGEnabled(bg, TRUE);
+    GFL_BGSystemReleaseBG(bg);
+    GFL_BGSystemCreateBG(bg, &setup, BGMODE_TEXT);
+    GFL_BGSystemSetBGEnabled(bg, TRUE);
 }
 
 // Scrolls the BG within a character, and writes its screen again when the map moves by a character
@@ -122,11 +122,11 @@ static void Wifi2DMap_ScreenDrawSystemBGScroll(WIFI_2D_MAP_SCRDRAW *sys, s16 x, 
         sys->scrnX = scrnX;
         sys->scrnY = scrnY;
         Wifi2DMap_ScreenDrawSystemScrnWrite(sys->unused, sys->bg, sys->scrn, -scrnX, -scrnY);
-        GFL_BGSysQueueScrLoad(sys->bg);
+        GFL_BGSystemQueueScriptLoad(sys->bg);
     }
 
-    GFL_BGSysMoveBGReq(sys->bg, BG_MOVE_SET_X, ofsX);
-    GFL_BGSysMoveBGReq(sys->bg, BG_MOVE_SET_Y, ofsY);
+    GFL_BGSystemMoveBGRequest(sys->bg, BG_MOVE_SET_X, ofsX);
+    GFL_BGSystemMoveBGRequest(sys->bg, BG_MOVE_SET_Y, ofsY);
 }
 
 // Writes the map with its top left corner at character (x, y) of the BG, which is negative when the map is scrolled
@@ -167,12 +167,12 @@ static void Wifi2DMap_ScreenDrawSystemScrnWrite(void *unused, u32 bg, const NNSG
         height -= (s16)(srcY + height - scrnHeight);
     }
 
-    GFL_BGSysFillScrArea(bg, 0, 0, 0, WIFI_2D_MAP_SCRDRAW_WIDTH, WIFI_2D_MAP_SCRDRAW_HEIGHT, 17);
+    GFL_BGSystemFillScriptArea(bg, 0, 0, 0, WIFI_2D_MAP_SCRDRAW_WIDTH, WIFI_2D_MAP_SCRDRAW_HEIGHT, 17);
     Wifi2DMap_ScreenDrawSystemScrnAreaWrite(unused, bg, x, y, width, height, scrn->rawData, srcX, srcY, scrnWidth,
                                             scrnHeight);
 }
 
-// GFL_BGSysLoadScrArea for a source of any size: a source stored as blocks is written block by block
+// GFL_BGSystemLoadScriptArea for a source of any size: a source stored as blocks is written block by block
 static void Wifi2DMap_ScreenDrawSystemScrnAreaWrite(void *unused, u8 bg, u8 x, u8 y, u8 width, u8 height,
                                                     const void *buff, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight) {
     s8 restHeight;
@@ -191,7 +191,7 @@ static void Wifi2DMap_ScreenDrawSystemScrnAreaWrite(void *unused, u8 bg, u8 x, u
 
     type = Wifi2DMap_ScreenDrawSystemScrnTypeGet(srcWidth, srcHeight);
     if (type == WIFI_2D_MAP_SCRDRAW_SCRN_SMALL) {
-        GFL_BGSysLoadScrArea(bg, x, y, width, height, buff, srcX, srcY, srcWidth, srcHeight);
+        GFL_BGSystemLoadScriptArea(bg, x, y, width, height, buff, srcX, srcY, srcWidth, srcHeight);
         return;
     }
 
@@ -222,8 +222,8 @@ static void Wifi2DMap_ScreenDrawSystemScrnAreaWrite(void *unused, u8 bg, u8 x, u
             blockX = readX / WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE;
 
             blockBuff = Wifi2DMap_ScreenDrawSystemBlockBuffGet(buff, blockX, blockY, type, srcWidth, srcHeight, &size);
-            GFL_BGSysLoadScrArea(bg, writeX, y, writeWidth, writeHeight, blockBuff, ofsX, ofsY, size.width,
-                                 size.height);
+            GFL_BGSystemLoadScriptArea(bg, writeX, y, writeWidth, writeHeight, blockBuff, ofsX, ofsY, size.width,
+                                       size.height);
 
             readX += writeWidth;
             writeX += writeWidth;

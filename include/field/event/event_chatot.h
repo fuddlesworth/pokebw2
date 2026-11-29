@@ -22,7 +22,7 @@ struct ChatotEventWork {
     MsgData *msgData;
     FieldMsgBG *messageBGSystem;
     FieldMsgWin *talkWindow;
-    ListMenuUI *yesNo;
+    ListMenuUI *yesNumber;
     WordSet *wordSet;
     StrBuf *stringBuffer;
     BmpWin *window;

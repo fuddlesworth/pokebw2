@@ -42,13 +42,13 @@ u16 CheckEvolveSpecies(PokeParty *party, PartyPkm *pkm, u32 mode, u32 param, u8 
     u16 result = 0;
     u32 dummy;
 
-    if (PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
         return 0;
     }
-    species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    item = PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
-    pid = PokeParty_GetParam(pkm, PKM_PARAM_PID, NULL);
-    beauty = PokeParty_GetParam(pkm, PKM_PARAM_CONTEST_BEAUTY, NULL);
+    species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    item = PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
+    pid = PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL);
+    beauty = PokemonParty_GetParam(pkm, PKM_PARAM_CONTEST_BEAUTY, NULL);
     pidHigh = (pid & 0xffff0000) >> 16;
     holdEffect = GetItemParam(item, ITEM_PARAM_HOLD_EFFECT, heapId);
     // Kadabra evolves even with an Everstone
@@ -62,8 +62,8 @@ u16 CheckEvolveSpecies(PokeParty *party, PartyPkm *pkm, u32 mode, u32 param, u8 
     getEvolutionInfoFile(species, evo);
     switch (mode) {
     case EVO_CHECK_LEVEL_UP:
-        level = PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
-        friendship = PokeParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL);
+        level = PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+        friendship = PokemonParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL);
         for (i = 0; i < EVOLUTION_COUNT; i++) {
             switch (evo[i].method) {
             case EVO_METHOD_FRIENDSHIP:
@@ -92,20 +92,20 @@ u16 CheckEvolveSpecies(PokeParty *party, PartyPkm *pkm, u32 mode, u32 param, u8 
             case EVO_METHOD_ITEM:
                 break;
             case EVO_METHOD_LEVEL_ATK_GT_DEF:
-                if (evo[i].param <= level && PokeParty_GetParam(pkm, PKM_PARAM_ATTACK, NULL) >
-                                                 PokeParty_GetParam(pkm, PKM_PARAM_DEFENSE, NULL)) {
+                if (evo[i].param <= level && PokemonParty_GetParam(pkm, PKM_PARAM_ATTACK, NULL) >
+                                                 PokemonParty_GetParam(pkm, PKM_PARAM_DEFENSE, NULL)) {
                     result = evo[i].species;
                 }
                 break;
             case EVO_METHOD_LEVEL_ATK_EQ_DEF:
-                if (evo[i].param <= level && PokeParty_GetParam(pkm, PKM_PARAM_ATTACK, NULL) ==
-                                                 PokeParty_GetParam(pkm, PKM_PARAM_DEFENSE, NULL)) {
+                if (evo[i].param <= level && PokemonParty_GetParam(pkm, PKM_PARAM_ATTACK, NULL) ==
+                                                 PokemonParty_GetParam(pkm, PKM_PARAM_DEFENSE, NULL)) {
                     result = evo[i].species;
                 }
                 break;
             case EVO_METHOD_LEVEL_ATK_LT_DEF:
-                if (evo[i].param <= level && PokeParty_GetParam(pkm, PKM_PARAM_ATTACK, NULL) <
-                                                 PokeParty_GetParam(pkm, PKM_PARAM_DEFENSE, NULL)) {
+                if (evo[i].param <= level && PokemonParty_GetParam(pkm, PKM_PARAM_ATTACK, NULL) <
+                                                 PokemonParty_GetParam(pkm, PKM_PARAM_DEFENSE, NULL)) {
                     result = evo[i].species;
                 }
                 break;
@@ -156,12 +156,12 @@ u16 CheckEvolveSpecies(PokeParty *party, PartyPkm *pkm, u32 mode, u32 param, u8 
                 }
                 break;
             case EVO_METHOD_LEVEL_MALE:
-                if (PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL) == 0 && evo[i].param <= level) {
+                if (PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL) == 0 && evo[i].param <= level) {
                     result = evo[i].species;
                 }
                 break;
             case EVO_METHOD_LEVEL_FEMALE:
-                if (PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL) == 1 && evo[i].param <= level) {
+                if (PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL) == 1 && evo[i].param <= level) {
                     result = evo[i].species;
                 }
                 break;
@@ -217,12 +217,13 @@ u16 CheckEvolveSpecies(PokeParty *party, PartyPkm *pkm, u32 mode, u32 param, u8 
                 break;
             case EVO_METHOD_TRADE_WITH_SPECIES:
                 // Karrablast and Shelmet evolve when traded for each other, unless the partner holds an Everstone
-                if (GetItemParam(PokeParty_GetParam((PartyPkm *)param, PKM_PARAM_ITEM, NULL), ITEM_PARAM_HOLD_EFFECT,
+                if (GetItemParam(PokemonParty_GetParam((PartyPkm *)param, PKM_PARAM_ITEM, NULL), ITEM_PARAM_HOLD_EFFECT,
                                  heapId) != HOLD_EFFECT_NO_EVOLVE) {
-                    if ((PokeParty_GetParam(pkm, PKM_PARAM_LEGAL_SPECIES, NULL) == SPECIES_KARRABLAST &&
-                         PokeParty_GetParam((PartyPkm *)param, PKM_PARAM_LEGAL_SPECIES, NULL) == SPECIES_SHELMET) ||
-                        (PokeParty_GetParam((PartyPkm *)param, PKM_PARAM_LEGAL_SPECIES, NULL) == SPECIES_KARRABLAST &&
-                         PokeParty_GetParam(pkm, PKM_PARAM_LEGAL_SPECIES, NULL) == SPECIES_SHELMET)) {
+                    if ((PokemonParty_GetParam(pkm, PKM_PARAM_LEGAL_SPECIES, NULL) == SPECIES_KARRABLAST &&
+                         PokemonParty_GetParam((PartyPkm *)param, PKM_PARAM_LEGAL_SPECIES, NULL) == SPECIES_SHELMET) ||
+                        (PokemonParty_GetParam((PartyPkm *)param, PKM_PARAM_LEGAL_SPECIES, NULL) ==
+                             SPECIES_KARRABLAST &&
+                         PokemonParty_GetParam(pkm, PKM_PARAM_LEGAL_SPECIES, NULL) == SPECIES_SHELMET)) {
                         result = evo[i].species;
                     }
                 }
@@ -240,11 +241,11 @@ u16 CheckEvolveSpecies(PokeParty *party, PartyPkm *pkm, u32 mode, u32 param, u8 
             if (evo[i].method == EVO_METHOD_ITEM && param == evo[i].param) {
                 result = evo[i].species;
             }
-            if (evo[i].method == EVO_METHOD_ITEM_MALE && PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL) == 0 &&
+            if (evo[i].method == EVO_METHOD_ITEM_MALE && PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL) == 0 &&
                 param == evo[i].param) {
                 result = evo[i].species;
             }
-            if (evo[i].method == EVO_METHOD_ITEM_FEMALE && PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL) == 1 &&
+            if (evo[i].method == EVO_METHOD_ITEM_FEMALE && PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL) == 1 &&
                 param == evo[i].param) {
                 result = evo[i].species;
             }
@@ -260,7 +261,7 @@ u16 CheckEvolveSpecies(PokeParty *party, PartyPkm *pkm, u32 mode, u32 param, u8 
 }
 
 ArcTool *loadEvolutionFile(HeapID heapId) {
-    return GFL_ArcSysCreateFileHandle(ARCID_EVOLUTIONS, heapId);
+    return GFL_ArcSystemCreateFileHandle(ARCID_EVOLUTIONS, heapId);
 }
 
 // A field, EVOLUTION_FIELD_*, of one of a species' evolutions
@@ -280,7 +281,7 @@ BOOL getEvolutionInfoParam(ArcTool *evoFile, u16 species, u16 index, u16 field) 
 }
 
 static void getEvolutionInfoFile(u16 species, Evolution *dest) {
-    GFL_ArcSysRead(dest, ARCID_EVOLUTIONS, species);
+    GFL_ArcSystemRead(dest, ARCID_EVOLUTIONS, species);
 }
 
 static BOOL CheckPokemonMoveLearned(PartyPkm *pkm, u16 move) {
@@ -288,7 +289,7 @@ static BOOL CheckPokemonMoveLearned(PartyPkm *pkm, u16 move) {
     int i;
 
     for (i = PKM_PARAM_MOVE1; i < PKM_PARAM_MOVE1 + 4; i++) {
-        if (move == PokeParty_GetParam(pkm, i, NULL)) {
+        if (move == PokemonParty_GetParam(pkm, i, NULL)) {
             learned = TRUE;
             break;
         }

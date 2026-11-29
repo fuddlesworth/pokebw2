@@ -283,7 +283,7 @@ static const LightSetupList sLightSetupList = { sLightSetups, NELEMS(sLightSetup
 // The animations of each actor
 static const s32 sAnimationCounts[] = { 1, 1, 2 };
 
-static const BGSysLCDConfig sLCDConfig = { GX_DISPMODE_VRAM_D, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
+static const BGSystemLCDConfig sLCDConfig = { GX_DISPMODE_VRAM_D, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
 
 static const SRTMatrix sTransform = {
     { 0, 0, 0 },
@@ -292,7 +292,7 @@ static const SRTMatrix sTransform = {
 };
 
 // clang-format off
-static const BGSysVRAMConfig sVRAMConfig = {
+static const BGSystemVRAMConfig sVRAMConfig = {
     GX_VRAM_BG_32_FG,
     GX_VRAM_BGEXTPLTT_NONE,
     GX_VRAM_SUB_BG_128_C,
@@ -318,17 +318,17 @@ static BOOL Title_Init(GameProc *proc, u32 *state, void *param, void *work) {
     wk = GFL_ProcInitSubsystem(proc, sizeof(TitleWork), HEAPID_TITLE);
     MI_CpuFill8(wk, 0, sizeof(TitleWork));
     wk->heapId = HEAPID_TITLE;
-    GFL_SndStreamInit(HEAPID_TITLE);
+    GFL_SoundStreamInit(HEAPID_TITLE);
     return TRUE;
 }
 
 static void Title_UpdateTimer(TitleWork *wk) {
     if (wk->frames == HIDE_LAYERS_FRAMES) {
         GFL_FadeSet(FADE_ENGINE_A_WHITE | FADE_ENGINE_B_WHITE, 16, 0, 3);
-        GFL_BGSysSetDisplayLayout(GX_DISP_SELECT_MAIN_SUB);
-        GFL_BGSysSetBGEnabled(6, FALSE);
-        GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
-        GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG3, FALSE);
+        GFL_BGSystemSetDisplayLayout(GX_DISP_SELECT_MAIN_SUB);
+        GFL_BGSystemSetBGEnabled(6, FALSE);
+        GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
+        GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG3, FALSE);
         wk->layers = LAYERS_HIDDEN;
     }
     if (wk->layers == LAYERS_BACK && GFL_G3DCurveGetNowFrame(wk->g3d.curve) == CURVE_END_FRAME * FX32_ONE) {
@@ -342,10 +342,10 @@ static void Title_UpdateTimer(TitleWork *wk) {
 
 static void Title_HandleInput(TitleWork *wk) {
     if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_START)) && wk->layers == LAYERS_HIDDEN) {
-        GFL_BGSysSetDisplayLayout(GX_DISP_SELECT_SUB_MAIN);
-        GFL_BGSysSetBGEnabled(6, TRUE);
-        GFL_BGSysSetBGEnabled(3, TRUE);
-        GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+        GFL_BGSystemSetDisplayLayout(GX_DISP_SELECT_SUB_MAIN);
+        GFL_BGSystemSetBGEnabled(6, TRUE);
+        GFL_BGSystemSetBGEnabled(3, TRUE);
+        GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
         TitleG3D_SetFrame(&wk->g3d, CURVE_LOOP_FRAME);
         wk->layers = LAYERS_BACK;
         return;
@@ -353,13 +353,13 @@ static void Title_HandleInput(TitleWork *wk) {
     if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_START)) {
         wk->next = NEXT_START_MENU;
         wk->state = STATE_WAIT_CRY;
-        wk->cry = PokeVoice_Play(SPECIES_KYUREM, KYUREM_FORM, 64, 0, 0, 0, 0, 0);
+        wk->cry = PokemonVoice_Play(SPECIES_KYUREM, KYUREM_FORM, 64, 0, 0, 0, 0, 0);
         TitleG3D_SetFrame(&wk->g3d, CURVE_LEAVE_FRAME);
-        GFL_BGSysSetDisplayLayout(GX_DISP_SELECT_SUB_MAIN);
-        GFL_BGSysSetBGEnabled(6, TRUE);
-        GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
+        GFL_BGSystemSetDisplayLayout(GX_DISP_SELECT_SUB_MAIN);
+        GFL_BGSystemSetBGEnabled(6, TRUE);
+        GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
         GFL_FadeSet(FADE_ENGINE_A_WHITE | FADE_ENGINE_B_WHITE, 16, 0, 3);
-        GFL_SndStreamFadeStop(4);
+        GFL_SoundStreamFadeStop(4);
         TitleSystem_SetCaptureBlend(&wk->sys, 8, 8);
         return;
     }
@@ -377,7 +377,7 @@ static void Title_HandleInput(TitleWork *wk) {
 static BOOL Title_Main(GameProc *proc, u32 *state, void *param, void *work) {
     TitleWork *wk = work;
 
-    GFL_SndStreamUpdate();
+    GFL_SoundStreamUpdate();
     switch (wk->state) {
     case STATE_INIT_DISPLAY:
         Title_ResetDisplay();
@@ -392,7 +392,7 @@ static BOOL Title_Main(GameProc *proc, u32 *state, void *param, void *work) {
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 2);
         wk->frames = 0;
         wk->state = STATE_WAIT_FADE_IN;
-        GFL_SndStreamPlay(0);
+        GFL_SoundStreamPlay(0);
         wk->vblankCount = OS_GetVBlankCount();
         break;
     case STATE_WAIT_FADE_IN:
@@ -407,7 +407,7 @@ static BOOL Title_Main(GameProc *proc, u32 *state, void *param, void *work) {
         Title_UpdateTimer(wk);
         break;
     case STATE_WAIT_CRY:
-        if (!PokeVoice_IsPlaying(wk->cry)) {
+        if (!PokemonVoice_IsPlaying(wk->cry)) {
             wk->state = STATE_FADE_OUT;
         }
         Title_Update(wk);
@@ -416,11 +416,11 @@ static BOOL Title_Main(GameProc *proc, u32 *state, void *param, void *work) {
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 2);
         wk->state = STATE_WAIT_FADE_OUT;
         Title_Update(wk);
-        GFL_SndStreamFadeStop(16);
+        GFL_SoundStreamFadeStop(16);
         break;
     case STATE_WAIT_FADE_OUT:
-        if (!GFL_FadeIsRunning() && !GFL_SndStreamIsPlaying()) {
-            GFL_SndStreamStop();
+        if (!GFL_FadeIsRunning() && !GFL_SoundStreamIsPlaying()) {
+            GFL_SoundStreamStop();
             wk->state = STATE_FREE;
         }
         Title_Update(wk);
@@ -441,15 +441,15 @@ static BOOL Title_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     TitleWork *wk = work;
     u32 next = wk->next;
 
-    GFL_SndStreamFree();
+    GFL_SoundStreamFree();
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_TITLE);
     if (next == NEXT_START_MENU) {
-        GCTX_ProcMgrReplaceProc(OVERLAY_ID(162), &START_MENU_PROC_FUNCTIONS, NULL);
+        GCTX_ProcManagerReplaceProc(OVERLAY_ID(162), &START_MENU_PROC_FUNCTIONS, NULL);
     } else if (next == NEXT_DELETE_SAVE) {
-        GCTX_ProcMgrReplaceProc(OVERLAY_ID(162), &DELETE_SAVE_PROC_FUNCTIONS, NULL);
+        GCTX_ProcManagerReplaceProc(OVERLAY_ID(162), &DELETE_SAVE_PROC_FUNCTIONS, NULL);
     } else if (next == NEXT_MICROPHONE_TEST) {
-        GCTX_ProcMgrReplaceProc(OVERLAY_ID(253), &MIC_TEST_PROC_FUNCTIONS, NULL);
+        GCTX_ProcManagerReplaceProc(OVERLAY_ID(253), &MIC_TEST_PROC_FUNCTIONS, NULL);
     }
     return TRUE;
 }
@@ -457,8 +457,8 @@ static BOOL Title_Exit(GameProc *proc, u32 *state, void *param, void *work) {
 static void Title_ResetDisplay(void) {
     GX_SetMasterBrightness(-16);
     GXS_SetMasterBrightness(-16);
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
@@ -466,8 +466,8 @@ static void Title_ResetDisplay(void) {
 }
 
 static void Title_SetBanks(void) {
-    GFL_BGSysSetVRAMBanks(&sVRAMConfig);
-    GFL_BGSysSetLCDConfig(&sLCDConfig);
+    GFL_BGSystemSetVRAMBanks(&sVRAMConfig);
+    GFL_BGSystemSetLCDConfig(&sLCDConfig);
 }
 
 // Steps the camera once for each VBlank since the last update, so that it keeps its speed when frames are dropped
@@ -488,36 +488,36 @@ static void Title_Update(TitleWork *wk) {
 static void TitleSystem_VBlank(TCB *tcb, void *data) {
     TitleSystem *sys = data;
 
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
     GX_SetCapture(GX_CAPTURE_SIZE_256x192, GX_CAPTURE_MODE_AB, GX_CAPTURE_SRCA_2D3D, GX_CAPTURE_SRCB_VRAM_0x00000,
                   GX_CAPTURE_DEST_VRAM_D_0x00000, sys->captureEva, sys->captureEvb);
 }
 
 static void TitleSystem_Init(TitleSystem *sys, HeapID heapId) {
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_G3DSysCreate(FALSE, 2, 0, 2, 0x1000, heapId, NULL);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_G3DSystemCreate(FALSE, 2, 0, 2, 0x1000, heapId, NULL);
     GFL_TextRndInitColorIndexLUT();
-    sys->tcbManager = GFL_TCBExMgrCreate(heapId, heapId, 4, 32);
+    sys->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 4, 32);
     sys->vblankTask = GFL_VBlankTCBAdd(TitleSystem_VBlank, sys, 5);
-    GFL_BGSysSetDisplayLayout(GX_DISP_SELECT_SUB_MAIN);
-    GFL_BGSysEnableEngines();
+    GFL_BGSystemSetDisplayLayout(GX_DISP_SELECT_SUB_MAIN);
+    GFL_BGSystemEnableEngines();
     sys->captureEva = 12;
     sys->captureEvb = 4;
 }
 
 static void TitleSystem_Update(TitleSystem *sys, HeapID heapId) {
-    GFL_TCBExMgrUpdate(sys->tcbManager);
+    GFL_TCBExManagerUpdate(sys->tcbManager);
 }
 
 static void TitleSystem_Free(TitleSystem *sys) {
-    GFL_BGSysSetDisplayLayout(GX_DISP_SELECT_MAIN_SUB);
-    GFL_BGSysEnableEngines();
+    GFL_BGSystemSetDisplayLayout(GX_DISP_SELECT_MAIN_SUB);
+    GFL_BGSystemEnableEngines();
     GFL_TCBRemove(sys->vblankTask);
-    GFL_TCBExMgrFree(sys->tcbManager);
-    GFL_G3DSysFree();
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    GFL_TCBExManagerFree(sys->tcbManager);
+    GFL_G3DSystemFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
 }
 
 static void TitleSystem_SetCaptureBlend(TitleSystem *sys, s16 eva, s16 evb) {
@@ -529,37 +529,37 @@ static void TitleSystem_SetCaptureBlend(TitleSystem *sys, s16 eva, s16 evb) {
 static void TitleBG_Init(TitleBG *bg, HeapID heapId) {
     s32 width;
 
-    GFL_BGSysCreateBG(3, &sBGSetupMain3, BGMODE_TEXT);
-    GFL_BGSysCreateBG(5, &sBGSetupSub1, BGMODE_TEXT);
-    GFL_BGSysCreateBG(7, &sBGSetupSub3, BGMODE_TEXT);
-    GFL_BGSysCreateBG(6, &sBGSetupSub2, BGMODE_TEXT);
-    GFL_BGSysLoadNCGRStatic(ARCID_TITLE, 9, 3, 0, 0, TRUE, heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_TITLE, 10, 3, 0, 0, TRUE, heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_TITLE, 8, 0, 0, 0, heapId);
-    GFL_BGSysLoadScr(3);
-    GFL_BGSysSetBGEnabled(3, TRUE);
-    GFL_BGSysLoadNCGRStatic(ARCID_TITLE, 0, 7, 0, 0x8000, TRUE, heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_TITLE, 1, 7, 0, 0, TRUE, heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_TITLE, 2, 4, 0, 0, heapId);
-    GFL_BGSysLoadScr(7);
-    GFL_BGSysSetBGEnabled(7, TRUE);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_TITLE, 3, 6, 0, 0, TRUE, heapId);
-    GFL_BGSysSetBGEnabled(6, TRUE);
-    GFL_BGSysFillChar(5, 0, 1, 0);
-    GFL_BGSysFillScrArea(5, 0, 0, 0, 32, 32, 17);
-    bg->window = BmpWin_CreateDynamic(5, 0, 19, 32, 2, 10, 0);
-    bg->bitmap = BmpWin_GetBitmap(bg->window);
+    GFL_BGSystemCreateBG(3, &sBGSetupMain3, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(5, &sBGSetupSub1, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(7, &sBGSetupSub3, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(6, &sBGSetupSub2, BGMODE_TEXT);
+    GFL_BGSystemLoadNCGRStatic(ARCID_TITLE, 9, 3, 0, 0, TRUE, heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_TITLE, 10, 3, 0, 0, TRUE, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_TITLE, 8, 0, 0, 0, heapId);
+    GFL_BGSystemLoadScript(3);
+    GFL_BGSystemSetBGEnabled(3, TRUE);
+    GFL_BGSystemLoadNCGRStatic(ARCID_TITLE, 0, 7, 0, 0x8000, TRUE, heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_TITLE, 1, 7, 0, 0, TRUE, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_TITLE, 2, 4, 0, 0, heapId);
+    GFL_BGSystemLoadScript(7);
+    GFL_BGSystemSetBGEnabled(7, TRUE);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_TITLE, 3, 6, 0, 0, TRUE, heapId);
+    GFL_BGSystemSetBGEnabled(6, TRUE);
+    GFL_BGSystemFillChar(5, 0, 1, 0);
+    GFL_BGSystemFillScriptArea(5, 0, 0, 0, 32, 32, 17);
+    bg->window = BmpWindow_CreateDynamic(5, 0, 19, 32, 2, 10, 0);
+    bg->bitmap = BmpWindow_GetBitmap(bg->window);
     GFL_BitmapFill(bg->bitmap, 0);
-    BmpWin_FlushMap(bg->window);
-    BmpWin_FlushChar(bg->window);
+    BmpWindow_FlushMap(bg->window);
+    BmpWindow_FlushChar(bg->window);
     bg->print.window = bg->window;
     bg->print.flushPending = FALSE;
-    GFL_BGSysLoadScr(5);
+    GFL_BGSystemLoadScript(5);
     bg->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, heapId);
     bg->printQueue = PrintQueue_CreateDefault(heapId);
-    bg->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TITLE, heapId);
-    bg->stringBuffer = GFL_StrBufCreate(64, heapId);
-    GFL_MsgDataLoadStrbuf(bg->msgData, Title_Text_Empty_2, bg->stringBuffer);
+    bg->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TITLE, heapId);
+    bg->stringBuffer = GFL_StringBufCreate(64, heapId);
+    GFL_MessageDataLoadStringBuffer(bg->msgData, Title_Text_Empty_2, bg->stringBuffer);
     width = GFL_FontGetBlockWidth(bg->stringBuffer, bg->font, 0);
     PrintQueue_PrintColor(bg->printQueue, bg->bitmap, 128 - width / 2, 0, bg->stringBuffer, bg->font,
                           PRINT_COLOR(1, 2, 0));
@@ -567,8 +567,8 @@ static void TitleBG_Init(TitleBG *bg, HeapID heapId) {
 }
 
 static void TitleBG_Update(TitleBG *bg, HeapID heapId) {
-    GFL_BGSysSetBGEnabled(5, FALSE);
-    GFL_BGSysMoveBGReq(6, BG_MOVE_SET_X, bg->scroll / 2);
+    GFL_BGSystemSetBGEnabled(5, FALSE);
+    GFL_BGSystemMoveBGRequest(6, BG_MOVE_SET_X, bg->scroll / 2);
     if (getGameVersion() == VERSION_BLACK2) {
         bg->scroll++;
     } else {
@@ -577,11 +577,11 @@ static void TitleBG_Update(TitleBG *bg, HeapID heapId) {
 }
 
 static void TitleBG_Free(TitleBG *bg) {
-    GFL_StrBufFree(bg->stringBuffer);
-    GFL_MsgDataFree(bg->msgData);
+    GFL_StringBufFree(bg->stringBuffer);
+    GFL_MessageDataFree(bg->msgData);
     PrintQueue_Free(bg->printQueue);
     GFL_FontFree(bg->font);
-    BmpWin_Free(bg->window);
+    BmpWindow_Free(bg->window);
 }
 
 // The camera's frustum, for a 60 degree field of view and a 4:3 aspect
@@ -600,13 +600,13 @@ static void TitleG3D_Init(TitleG3D *g3d, HeapID heapId) {
     fx32 left;
     fx32 right;
 
-    g3d->manager = GFL_G3DMgrCreate(7, 3, heapId);
-    g3d->scene = GFL_G3DMgrNewScene(g3d->manager, &sSceneSetup);
-    firstActor = GFL_G3DMgrGetSceneFirstActorIdx(g3d->manager, g3d->scene);
+    g3d->manager = GFL_G3DManagerCreate(7, 3, heapId);
+    g3d->scene = GFL_G3DManagerNewScene(g3d->manager, &sSceneSetup);
+    firstActor = GFL_G3DManagerGetSceneFirstActorIdx(g3d->manager, g3d->scene);
     for (i = 0; i < 3; i++) {
         count = sAnimationCounts[i];
         for (j = 0; j < count; j++) {
-            GFL_G3DActorBindAnm(GFL_G3DMgrGetActor(g3d->manager, firstActor + i), j);
+            GFL_G3DActorBindAnim(GFL_G3DManagerGetActor(g3d->manager, firstActor + i), j);
         }
     }
     sin = FX_SinIdx(DEG_TO_IDX(30));
@@ -622,7 +622,7 @@ static void TitleG3D_Init(TitleG3D *g3d, HeapID heapId) {
     g3d->curve = GFL_G3DCurveLoadFileAll(heapId, ARCID_DEMO3D_RESOURCE, CURVE_FILE);
     g3d->light = GFL_G3DLightCreate(&sLightSetupList, heapId);
     GFL_G3DLightFlush(g3d->light);
-    GFL_BGSysSet3DBGPriority(1);
+    GFL_BGSystemSet3DBGPriority(1);
     G3X_AntiAlias(TRUE);
     G3X_AlphaTest(FALSE, 0);
     G3X_AlphaBlend(TRUE);
@@ -640,20 +640,20 @@ static void TitleG3D_Draw(TitleG3D *g3d, HeapID heapId) {
     s32 j;
     G3DActor *actor;
 
-    firstActor = GFL_G3DMgrGetSceneFirstActorIdx(g3d->manager, g3d->scene);
+    firstActor = GFL_G3DManagerGetSceneFirstActorIdx(g3d->manager, g3d->scene);
     GFL_G3DCurveApplyCamera(g3d->camera, g3d->curve);
     GFL_G3DCameraFlush(g3d->camera);
-    GFL_G3DSysReset();
-    GFL_G3DSysMtxViewFlush();
+    GFL_G3DSystemReset();
+    GFL_G3DSystemMtxViewFlush();
     for (i = 0; i < 3; i++) {
-        GFL_G3DSysDrawObj(GFL_G3DMgrGetActor(g3d->manager, firstActor + i), &sTransform);
+        GFL_G3DSystemDrawObj(GFL_G3DManagerGetActor(g3d->manager, firstActor + i), &sTransform);
     }
-    GFL_G3DSysReqSwapBuffers();
+    GFL_G3DSystemRequestSwapBuffers();
     for (k = 0; k < 3; k++) {
         count = sAnimationCounts[k];
-        actor = GFL_G3DMgrGetActor(g3d->manager, firstActor + k);
+        actor = GFL_G3DManagerGetActor(g3d->manager, firstActor + k);
         for (j = 0; j < count; j++) {
-            GFL_G3DActorStepAnmFrameLoop(actor, j, FX32_ONE);
+            GFL_G3DActorStepAnimFrameLoop(actor, j, FX32_ONE);
         }
     }
 }
@@ -662,8 +662,8 @@ static void TitleG3D_Free(TitleG3D *g3d) {
     GFL_G3DCurveFree(g3d->curve);
     GFL_G3DCameraFree(g3d->camera);
     GFL_G3DLightFree(g3d->light);
-    GFL_G3DMgrDeleteScene(g3d->manager, g3d->scene);
-    GFL_G3DMgrFree(g3d->manager);
+    GFL_G3DManagerDeleteScene(g3d->manager, g3d->scene);
+    GFL_G3DManagerFree(g3d->manager);
 }
 
 // Moves the camera and every animation to a frame
@@ -676,45 +676,45 @@ static void TitleG3D_SetFrame(TitleG3D *g3d, u32 frame) {
     G3DActor *actor;
 
     GFL_G3DCurveFrameSet(g3d->curve, frameFx);
-    firstActor = GFL_G3DMgrGetSceneFirstActorIdx(g3d->manager, g3d->scene);
+    firstActor = GFL_G3DManagerGetSceneFirstActorIdx(g3d->manager, g3d->scene);
     for (i = 0; i < 3; i++) {
         count = sAnimationCounts[i];
-        actor = GFL_G3DMgrGetActor(g3d->manager, firstActor + i);
+        actor = GFL_G3DManagerGetActor(g3d->manager, firstActor + i);
         for (j = 0; j < count; j++) {
-            GFL_G3DActorSetAnmFrame(actor, j, &frameFx);
+            GFL_G3DActorSetAnimFrame(actor, j, &frameFx);
         }
     }
 }
 
 static void TitleObj_Init(TitleObj *obj, HeapID heapId) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_TITLE, heapId);
-    ClActorSetup setup;
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_TITLE, heapId);
+    CellActorSetup setup;
 
-    ClActSys_Create(&gClActSysSetupSplitScreens, &sVRAMConfig, heapId);
-    obj->unit = ClActUnit_Create(64, 0, heapId);
-    ClActUnit_UseSystemRenderer(obj->unit);
-    obj->chars = ClActSys_LoadChars(arc, 5, 1, 1, heapId);
-    obj->palette = ClActSys_LoadPltt(arc, 4, 1, 0, heapId);
-    obj->cellAnims = ClActSys_LoadCellAnims(arc, 6, 7, heapId);
+    CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, &sVRAMConfig, heapId);
+    obj->unit = CellActorUnit_Create(64, 0, heapId);
+    CellActorUnit_UseSystemRenderer(obj->unit);
+    obj->chars = CellActorSystem_LoadChars(arc, 5, 1, 1, heapId);
+    obj->palette = CellActorSystem_LoadPltt(arc, 4, 1, 0, heapId);
+    obj->cellAnims = CellActorSystem_LoadCellAnims(arc, 6, 7, heapId);
     setup.x = 128;
     setup.y = 96;
     setup.sequence = 0;
     setup.bgPriority = 0;
     setup.priority = 0;
-    obj->actor = ClActor_Create(obj->unit, obj->chars, obj->palette, obj->cellAnims, &setup, 1, heapId);
-    ClActor_SetAutoAnim(obj->actor, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    obj->actor = CellActor_Create(obj->unit, obj->chars, obj->palette, obj->cellAnims, &setup, 1, heapId);
+    CellActor_SetAutoAnim(obj->actor, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     GFL_ArcToolFree(arc);
 }
 
 static void TitleObj_Update(TitleObj *obj, HeapID heapId) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void TitleObj_Free(TitleObj *obj) {
-    ClActSys_FreeChars(obj->chars);
-    ClActSys_FreePltt(obj->palette);
-    ClActSys_FreeCellAnims(obj->cellAnims);
-    ClActUnit_Delete(obj->unit);
-    ClActSys_Delete();
+    CellActorSystem_FreeChars(obj->chars);
+    CellActorSystem_FreePltt(obj->palette);
+    CellActorSystem_FreeCellAnims(obj->cellAnims);
+    CellActorUnit_Delete(obj->unit);
+    CellActorSystem_Delete();
 }

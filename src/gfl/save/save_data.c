@@ -87,7 +87,7 @@ static void SaveData_BuildTable(SaveDataTable *svdt, u32 blockFooterSize) {
     }
     svdt->total_size = svdt->footerSize + (offset + svdt->extraSize);
     // clang-format off
-    GFL_ASSERT_MSG(svdt->total_size <= svdt->savearea_size, "SaveDataSize=0x%08xbytes, SaveAreaSize=0x%08xbytes",
+    GFL_ASSERT_MESSAGE(svdt->total_size <= svdt->savearea_size, "SaveDataSize=0x%08xbytes, SaveAreaSize=0x%08xbytes",
         svdt->total_size, svdt->savearea_size);
     // clang-format on
 }

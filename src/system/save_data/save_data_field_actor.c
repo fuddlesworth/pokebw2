@@ -60,22 +60,22 @@ static void ActorSave_SaveActor(FieldActor *actor, FieldActorSaveEntry *entry) {
     entry->evType = actor->evType;
     entry->spawnFlag = actor->spawnFlag;
     entry->scrId = actor->scrId;
-    entry->defaultDir = actor->defaultDir;
+    entry->defaultDirection = actor->defaultDirection;
     entry->faceDir = actor->faceDir;
-    entry->motionDir = actor->motionDir;
+    entry->motionDirection = actor->motionDirection;
     entry->userParam0 = actor->userParam0;
     entry->userParam1 = actor->userParam1;
     entry->userParam2 = actor->userParam2;
     entry->areaW = actor->areaW;
     entry->areaH = actor->areaH;
-    entry->defaultGPositionX = actor->defaultGPos.x;
-    entry->defaultGPositionY = actor->defaultGPos.y;
-    entry->defaultGPositionZ = actor->defaultGPos.z;
+    entry->defaultGPositionX = actor->defaultGPosition.x;
+    entry->defaultGPositionY = actor->defaultGPosition.y;
+    entry->defaultGPositionZ = actor->defaultGPosition.z;
     entry->gPositionX = actor->gPos.x;
     entry->gPositionY = actor->gPos.y;
     entry->gPositionZ = actor->gPos.z;
-    entry->wPositionY = actor->wPos.y;
-    MI_CpuCopy8(&actor->defaultRailPos, entry->railPos, sizeof(entry->railPos));
+    entry->wPositionY = actor->wPosition.y;
+    MI_CpuCopy8(&actor->defaultRailPosition, entry->railPos, sizeof(entry->railPos));
     MI_CpuCopy8(actor->moveSubProcWork, entry->moveSubProcWork, sizeof(entry->moveSubProcWork));
 }
 
@@ -83,13 +83,13 @@ static void ActorSave_SaveActor(FieldActor *actor, FieldActorSaveEntry *entry) {
 static inline void ActorSave_SetActorPosition(FieldActor *actor, const FieldActorSaveEntry *entry) {
     VecFx32 pos = { 0, 0, 0 };
 
-    actor->initGPos.x = actor->gPos.x;
+    actor->initGPosition.x = actor->gPos.x;
     pos.x = GRID_CENTER(actor->gPos.x);
-    actor->initGPos.y = actor->gPos.y;
+    actor->initGPosition.y = actor->gPos.y;
     pos.y = entry->wPositionY;
-    actor->initGPos.z = actor->gPos.z;
+    actor->initGPosition.z = actor->gPos.z;
     pos.z = GRID_CENTER(actor->gPos.z);
-    actor->wPos = pos;
+    actor->wPosition = pos;
 }
 
 static void ActorSave_LoadActor(FieldActor *actor, const FieldActorSaveEntry *entry, MMSys *system) {
@@ -106,21 +106,21 @@ static void ActorSave_LoadActor(FieldActor *actor, const FieldActorSaveEntry *en
     actor->evType = entry->evType;
     actor->spawnFlag = entry->spawnFlag;
     actor->scrId = entry->scrId;
-    actor->defaultDir = entry->defaultDir;
+    actor->defaultDirection = entry->defaultDirection;
     actor->faceDir = entry->faceDir;
-    actor->motionDir = entry->motionDir;
+    actor->motionDirection = entry->motionDirection;
     actor->userParam0 = entry->userParam0;
     actor->userParam1 = entry->userParam1;
     actor->userParam2 = entry->userParam2;
     actor->areaW = entry->areaW;
     actor->areaH = entry->areaH;
-    actor->defaultGPos.x = entry->defaultGPositionX;
-    actor->defaultGPos.y = entry->defaultGPositionY;
-    actor->defaultGPos.z = entry->defaultGPositionZ;
+    actor->defaultGPosition.x = entry->defaultGPositionX;
+    actor->defaultGPosition.y = entry->defaultGPositionY;
+    actor->defaultGPosition.z = entry->defaultGPositionZ;
     actor->gPos.x = entry->gPositionX;
     actor->gPos.y = entry->gPositionY;
     actor->gPos.z = entry->gPositionZ;
-    MI_CpuCopy8(entry->railPos, &actor->defaultRailPos, sizeof(entry->railPos));
+    MI_CpuCopy8(entry->railPos, &actor->defaultRailPosition, sizeof(entry->railPos));
     MI_CpuCopy8(entry->moveSubProcWork, actor->moveSubProcWork, sizeof(entry->moveSubProcWork));
     actor->actorSystem = system;
 
@@ -130,9 +130,9 @@ static void ActorSave_LoadActor(FieldActor *actor, const FieldActorSaveEntry *en
     GetNPCMdlInfoForOBJCODE(system, actor->modelId, &actor->config);
     actor->flags |= 1;
     config = &actor->config;
-    actor->modelPosOffsetX = config->wPosOffsetX;
-    actor->modelPosOffsetY = config->wPosOffsetY;
-    actor->modelPosOffsetZ = config->wPosOffsetZ;
+    actor->modelPositionOffsetX = config->wPositionOffsetX;
+    actor->modelPositionOffsetY = config->wPositionOffsetY;
+    actor->modelPositionOffsetZ = config->wPositionOffsetZ;
 
     actor->flags |= 1;
     actor->movementFlags |= 0x800;

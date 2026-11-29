@@ -46,10 +46,10 @@ enum {
     BATTLE_SEMI_INVULN_UNDERGROUND = 5,
 };
 
-// The battle's terrain, BtlFieldEnv.terrain: a stage of the background's data, which a wild battle's tile class picks
-// (ov036's GetTileEncounterType) and which special battles set by hand, 14 by the PWT, the films and the link battles
-// and 18 and 19 by Black 2's tower and White 2's tree hollow. Its values keep their numbers until that data names them:
-// 15 and 16 are set nowhere. See HandlerCamouflage, CommonSecretPowerGetParams and HandlerNaturePower.
+// The battle's terrain, BattleFieldEnv.terrain: a stage of the background's data, which a wild battle's tile class
+// picks (ov036's GetTileEncounterType) and which special battles set by hand, 14 by the PWT, the films and the link
+// battles and 18 and 19 by Black 2's tower and White 2's tree hollow. Its values keep their numbers until that data
+// names them: 15 and 16 are set nowhere. See HandlerCamouflage, CommonSecretPowerGetParams and HandlerNaturePower.
 
 static BOOL DoesMoveEventExist(u8 monId, u16 move, u8 *found);
 static void RemoveHandlerForce(u8 monId, u16 move);
@@ -2244,7 +2244,7 @@ static void HandlerSpitUpPower(BattleEventItem *item, BtlServerFlow *flow, u8 mo
 static void HandlerSpitUpResetStats(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
     BattleMon *mon;
     u8 defense;
-    u8 spDefense;
+    u8 specialDefense;
     u8 count;
     BattleHandlerStatChangeParam *stat;
     BattleHandlerSetCounterParam *counter;
@@ -2253,7 +2253,7 @@ static void HandlerSpitUpResetStats(BattleEventItem *item, BtlServerFlow *flow, 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         mon = GetBattleMon(flow, monId);
         defense = GetConditionCount(mon, 1);
-        spDefense = GetConditionCount(mon, 2);
+        specialDefense = GetConditionCount(mon, 2);
         count = GetConditionCount(mon, 0);
         if (defense != 0) {
             stat = BattleHandler_PushWork(flow, BATTLE_HANDLER_STAT_CHANGE, monId);
@@ -2268,12 +2268,12 @@ static void HandlerSpitUpResetStats(BattleEventItem *item, BtlServerFlow *flow, 
             counter->value = 0;
             BattleHandler_PopWork(flow, counter);
         }
-        if (spDefense != 0) {
+        if (specialDefense != 0) {
             stat = BattleHandler_PushWork(flow, BATTLE_HANDLER_STAT_CHANGE, monId);
             stat->count = 1;
             stat->monIds[0] = monId;
             stat->stat = BATTLEMON_SP_DEFENSE_STAGE;
-            stat->change = -spDefense;
+            stat->change = -specialDefense;
             BattleHandler_PopWork(flow, stat);
             counter = BattleHandler_PushWork(flow, BATTLE_HANDLER_SET_COUNTER, monId);
             counter->monIndex = monId;
@@ -2418,8 +2418,8 @@ static void CommonCounterSetTarget(BtlServerFlow *flow, u8 monId, s32 *work, u32
         targetId = record.attackerId;
         if (BattleServerFlow_GetMonBattlePosition(flow, targetId) == BATTLE_POSITION_NONE) {
             targetId = BATTLE_MONID_NONE;
-            if (record.attackerPos != BATTLE_POSITION_NONE) {
-                targetId = BattleServerFlow_GetMonIDAtPosition(flow, record.attackerPos);
+            if (record.attackerPosition != BATTLE_POSITION_NONE) {
+                targetId = BattleServerFlow_GetMonIDAtPosition(flow, record.attackerPosition);
             }
             if (targetId == BATTLE_POSITION_POKEMON_NO_MON) {
                 pos = BattleServerFlow_GetMoveTargetPosition(flow, monId, 1);
@@ -3382,7 +3382,7 @@ static void HandlerReturn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, 
     u32 power;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
-        power = PokeParty_GetParam(GetSrcData(GetBattleMon(flow, monId)), 9, NULL) * 10 / 25;
+        power = PokemonParty_GetParam(GetSrcData(GetBattleMon(flow, monId)), 9, NULL) * 10 / 25;
         if (power == 0) {
             power = 1;
         }
@@ -3403,7 +3403,7 @@ static void HandlerFrustration(BattleEventItem *item, BtlServerFlow *flow, u8 mo
     u32 power;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
-        power = (255 - PokeParty_GetParam(GetSrcData(GetBattleMon(flow, monId)), 9, NULL)) * 10 / 25;
+        power = (255 - PokemonParty_GetParam(GetSrcData(GetBattleMon(flow, monId)), 9, NULL)) * 10 / 25;
         if (power == 0) {
             power = 1;
         }
@@ -5480,8 +5480,8 @@ static void HandlerPsychUp(BattleEventItem *item, BtlServerFlow *flow, u8 monId,
         param->monIndex = monId;
         param->attack = GetBattleMonStat(target, BATTLEMON_ATTACK_STAGE);
         param->defense = GetBattleMonStat(target, BATTLEMON_DEFENSE_STAGE);
-        param->spAttack = GetBattleMonStat(target, BATTLEMON_SP_ATTACK_STAGE);
-        param->spDefense = GetBattleMonStat(target, BATTLEMON_SP_DEFENSE_STAGE);
+        param->specialAttack = GetBattleMonStat(target, BATTLEMON_SP_ATTACK_STAGE);
+        param->specialDefense = GetBattleMonStat(target, BATTLEMON_SP_DEFENSE_STAGE);
         param->speed = GetBattleMonStat(target, BATTLEMON_SPEED_STAGE);
         param->accuracy = GetBattleMonStat(target, BATTLEMON_ACCURACY_STAGE);
         param->evasion = GetBattleMonStat(target, BATTLEMON_EVASION_STAGE);
@@ -5526,8 +5526,8 @@ static void HandlerHeartSwap(BattleEventItem *item, BtlServerFlow *flow, u8 monI
         param->monIndex = monId;
         param->attack = GetBattleMonStat(target, BATTLEMON_ATTACK_STAGE);
         param->defense = GetBattleMonStat(target, BATTLEMON_DEFENSE_STAGE);
-        param->spAttack = GetBattleMonStat(target, BATTLEMON_SP_ATTACK_STAGE);
-        param->spDefense = GetBattleMonStat(target, BATTLEMON_SP_DEFENSE_STAGE);
+        param->specialAttack = GetBattleMonStat(target, BATTLEMON_SP_ATTACK_STAGE);
+        param->specialDefense = GetBattleMonStat(target, BATTLEMON_SP_DEFENSE_STAGE);
         param->speed = GetBattleMonStat(target, BATTLEMON_SPEED_STAGE);
         param->accuracy = GetBattleMonStat(target, BATTLEMON_ACCURACY_STAGE);
         param->evasion = GetBattleMonStat(target, BATTLEMON_EVASION_STAGE);
@@ -5537,8 +5537,8 @@ static void HandlerHeartSwap(BattleEventItem *item, BtlServerFlow *flow, u8 monI
         param->monIndex = targetId;
         param->attack = stages[0];
         param->defense = stages[1];
-        param->spAttack = stages[2];
-        param->spDefense = stages[3];
+        param->specialAttack = stages[2];
+        param->specialDefense = stages[3];
         param->speed = stages[4];
         param->accuracy = stages[5];
         param->evasion = stages[6];
@@ -5565,7 +5565,7 @@ static void HandlerPowerSwap(BattleEventItem *item, BtlServerFlow *flow, u8 monI
     BattleMon *target;
     BattleMon *mon;
     u32 attack;
-    u32 spAttack;
+    u32 specialAttack;
     BattleHandlerSetStatStageParam *param;
     BattleHandlerMessageParam *msg;
 
@@ -5574,14 +5574,14 @@ static void HandlerPowerSwap(BattleEventItem *item, BtlServerFlow *flow, u8 monI
         target = GetBattleMon(flow, targetId);
         mon = GetBattleMon(flow, monId);
         attack = GetBattleMonStat(mon, BATTLEMON_ATTACK_STAGE);
-        spAttack = GetBattleMonStat(mon, BATTLEMON_SP_ATTACK_STAGE);
+        specialAttack = GetBattleMonStat(mon, BATTLEMON_SP_ATTACK_STAGE);
 
         param = BattleHandler_PushWork(flow, BATTLE_HANDLER_SET_STAT_STAGE, monId);
         param->monIndex = monId;
         param->attack = GetBattleMonStat(target, BATTLEMON_ATTACK_STAGE);
-        param->spAttack = GetBattleMonStat(target, BATTLEMON_SP_ATTACK_STAGE);
+        param->specialAttack = GetBattleMonStat(target, BATTLEMON_SP_ATTACK_STAGE);
         param->defense = GetBattleMonStat(mon, BATTLEMON_DEFENSE_STAGE);
-        param->spDefense = GetBattleMonStat(mon, BATTLEMON_SP_DEFENSE_STAGE);
+        param->specialDefense = GetBattleMonStat(mon, BATTLEMON_SP_DEFENSE_STAGE);
         param->speed = GetBattleMonStat(mon, BATTLEMON_SPEED_STAGE);
         param->accuracy = GetBattleMonStat(mon, BATTLEMON_ACCURACY_STAGE);
         param->evasion = GetBattleMonStat(mon, BATTLEMON_EVASION_STAGE);
@@ -5590,9 +5590,9 @@ static void HandlerPowerSwap(BattleEventItem *item, BtlServerFlow *flow, u8 monI
         param = BattleHandler_PushWork(flow, BATTLE_HANDLER_SET_STAT_STAGE, monId);
         param->monIndex = targetId;
         param->attack = attack;
-        param->spAttack = spAttack;
+        param->specialAttack = specialAttack;
         param->defense = GetBattleMonStat(target, BATTLEMON_DEFENSE_STAGE);
-        param->spDefense = GetBattleMonStat(target, BATTLEMON_SP_DEFENSE_STAGE);
+        param->specialDefense = GetBattleMonStat(target, BATTLEMON_SP_DEFENSE_STAGE);
         param->speed = GetBattleMonStat(target, BATTLEMON_SPEED_STAGE);
         param->accuracy = GetBattleMonStat(target, BATTLEMON_ACCURACY_STAGE);
         param->evasion = GetBattleMonStat(target, BATTLEMON_EVASION_STAGE);
@@ -5619,7 +5619,7 @@ static void HandlerGuardSwap(BattleEventItem *item, BtlServerFlow *flow, u8 monI
     BattleMon *target;
     BattleMon *mon;
     u32 defense;
-    u32 spDefense;
+    u32 specialDefense;
     BattleHandlerSetStatStageParam *param;
     BattleHandlerMessageParam *msg;
 
@@ -5628,14 +5628,14 @@ static void HandlerGuardSwap(BattleEventItem *item, BtlServerFlow *flow, u8 monI
         target = GetBattleMon(flow, targetId);
         mon = GetBattleMon(flow, monId);
         defense = GetBattleMonStat(mon, BATTLEMON_DEFENSE_STAGE);
-        spDefense = GetBattleMonStat(mon, BATTLEMON_SP_DEFENSE_STAGE);
+        specialDefense = GetBattleMonStat(mon, BATTLEMON_SP_DEFENSE_STAGE);
 
         param = BattleHandler_PushWork(flow, BATTLE_HANDLER_SET_STAT_STAGE, monId);
         param->monIndex = monId;
         param->attack = GetBattleMonStat(mon, BATTLEMON_ATTACK_STAGE);
-        param->spAttack = GetBattleMonStat(mon, BATTLEMON_SP_ATTACK_STAGE);
+        param->specialAttack = GetBattleMonStat(mon, BATTLEMON_SP_ATTACK_STAGE);
         param->defense = GetBattleMonStat(target, BATTLEMON_DEFENSE_STAGE);
-        param->spDefense = GetBattleMonStat(target, BATTLEMON_SP_DEFENSE_STAGE);
+        param->specialDefense = GetBattleMonStat(target, BATTLEMON_SP_DEFENSE_STAGE);
         param->speed = GetBattleMonStat(mon, BATTLEMON_SPEED_STAGE);
         param->accuracy = GetBattleMonStat(mon, BATTLEMON_ACCURACY_STAGE);
         param->evasion = GetBattleMonStat(mon, BATTLEMON_EVASION_STAGE);
@@ -5644,9 +5644,9 @@ static void HandlerGuardSwap(BattleEventItem *item, BtlServerFlow *flow, u8 monI
         param = BattleHandler_PushWork(flow, BATTLE_HANDLER_SET_STAT_STAGE, monId);
         param->monIndex = targetId;
         param->attack = GetBattleMonStat(target, BATTLEMON_ATTACK_STAGE);
-        param->spAttack = GetBattleMonStat(target, BATTLEMON_SP_ATTACK_STAGE);
+        param->specialAttack = GetBattleMonStat(target, BATTLEMON_SP_ATTACK_STAGE);
         param->defense = defense;
-        param->spDefense = spDefense;
+        param->specialDefense = specialDefense;
         param->speed = GetBattleMonStat(target, BATTLEMON_SPEED_STAGE);
         param->accuracy = GetBattleMonStat(target, BATTLEMON_ACCURACY_STAGE);
         param->evasion = GetBattleMonStat(target, BATTLEMON_EVASION_STAGE);
@@ -5706,7 +5706,7 @@ static void HandlerPowerSplit(BattleEventItem *item, BtlServerFlow *flow, u8 mon
     BattleMon *mon;
     BattleMon *target;
     int attack;
-    int spAttack;
+    int specialAttack;
     BattleHandlerSetStatusParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
@@ -5714,12 +5714,13 @@ static void HandlerPowerSplit(BattleEventItem *item, BtlServerFlow *flow, u8 mon
         mon = GetBattleMon(flow, monId);
         target = GetBattleMon(flow, targetId);
         attack = (RawBattleMonStat(mon, BATTLEMON_ATTACK) + RawBattleMonStat(target, BATTLEMON_ATTACK)) / 2;
-        spAttack = (RawBattleMonStat(mon, BATTLEMON_SP_ATTACK) + RawBattleMonStat(target, BATTLEMON_SP_ATTACK)) / 2;
+        specialAttack =
+            (RawBattleMonStat(mon, BATTLEMON_SP_ATTACK) + RawBattleMonStat(target, BATTLEMON_SP_ATTACK)) / 2;
 
         param = BattleHandler_PushWork(flow, BATTLE_HANDLER_SET_STATUS, monId);
         param->monIndex = targetId;
         param->attack = attack;
-        param->spAttack = spAttack;
+        param->specialAttack = specialAttack;
         param->setAttack = 1;
         param->setSpecialAttack = 1;
         BattleHandler_PopWork(flow, param);
@@ -5727,7 +5728,7 @@ static void HandlerPowerSplit(BattleEventItem *item, BtlServerFlow *flow, u8 mon
         param = BattleHandler_PushWork(flow, BATTLE_HANDLER_SET_STATUS, monId);
         param->monIndex = monId;
         param->attack = attack;
-        param->spAttack = spAttack;
+        param->specialAttack = specialAttack;
         param->setAttack = 1;
         param->setSpecialAttack = 1;
         BattleHandler_StringSetup(&param->string, 2, 0x448);
@@ -5750,7 +5751,7 @@ static void HandlerGuardSplit(BattleEventItem *item, BtlServerFlow *flow, u8 mon
     BattleMon *mon;
     BattleMon *target;
     int defense;
-    int spDefense;
+    int specialDefense;
     BattleHandlerSetStatusParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
@@ -5758,12 +5759,13 @@ static void HandlerGuardSplit(BattleEventItem *item, BtlServerFlow *flow, u8 mon
         mon = GetBattleMon(flow, monId);
         target = GetBattleMon(flow, targetId);
         defense = (RawBattleMonStat(mon, BATTLEMON_DEFENSE) + RawBattleMonStat(target, BATTLEMON_DEFENSE)) / 2;
-        spDefense = (RawBattleMonStat(mon, BATTLEMON_SP_DEFENSE) + RawBattleMonStat(target, BATTLEMON_SP_DEFENSE)) / 2;
+        specialDefense =
+            (RawBattleMonStat(mon, BATTLEMON_SP_DEFENSE) + RawBattleMonStat(target, BATTLEMON_SP_DEFENSE)) / 2;
 
         param = BattleHandler_PushWork(flow, BATTLE_HANDLER_SET_STATUS, monId);
         param->monIndex = targetId;
         param->defense = defense;
-        param->spDefense = spDefense;
+        param->specialDefense = specialDefense;
         param->setDefense = 1;
         param->setSpecialDefense = 1;
         BattleHandler_PopWork(flow, param);
@@ -5771,7 +5773,7 @@ static void HandlerGuardSplit(BattleEventItem *item, BtlServerFlow *flow, u8 mon
         param = BattleHandler_PushWork(flow, BATTLE_HANDLER_SET_STATUS, monId);
         param->monIndex = monId;
         param->defense = defense;
-        param->spDefense = spDefense;
+        param->specialDefense = specialDefense;
         param->setDefense = 1;
         param->setSpecialDefense = 1;
         BattleHandler_StringSetup(&param->string, 2, 0x44b);
@@ -6228,7 +6230,7 @@ static void HandlerUturn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s
 
         effect = BattleHandler_PushWork(flow, BATTLE_HANDLER_EFFECT_AT_POSITION, monId);
         effect->effect = BattleEventItem_GetSubID(item) == MOVE_U_TURN ? 0x283 : 0x284;
-        effect->pos1 = BattleServerFlow_MonIDToPosition(flow, monId);
+        effect->position1 = BattleServerFlow_MonIDToPosition(flow, monId);
         effect->pos2 = 6;
         effect->header.checkPreviousResult = 1;
         BattleHandler_PopWork(flow, effect);
@@ -7213,7 +7215,7 @@ static void HandlerFocuspunch(BattleEventItem *item, BtlServerFlow *flow, u8 mon
         if (!IsSemiInvulnMove(GetBattleMon(flow, monId))) {
             effect = BattleHandler_PushWork(flow, BATTLE_HANDLER_EFFECT_AT_POSITION, monId);
             effect->effect = 0x272;
-            effect->pos1 = BattleServerFlow_MonIDToPosition(flow, monId);
+            effect->position1 = BattleServerFlow_MonIDToPosition(flow, monId);
             effect->pos2 = 6;
             effect->hideMessageWindow = 1;
             BattleHandler_PopWork(flow, effect);
@@ -8485,7 +8487,7 @@ static void HandlerAllySwitch(BattleEventItem *item, BtlServerFlow *flow, u8 mon
     allyId = monId;
     switch (BattleServerFlow_GetBattleStyle(flow)) {
     case BTL_STYLE_DOUBLE:
-        if (BattleServerFlow_GetAllyClientID(flow, GetClientIDFromMonID(monId)) == BTL_CLIENT_NONE) {
+        if (BattleServerFlow_GetAllyClientID(flow, GetClientIDFromMonID(monId)) == BATTLE_CLIENT_NONE) {
             allyPosition = GetPositionOnSameSide(pos, 0);
             if (allyPosition == pos) {
                 allyPosition = GetPositionOnSameSide(pos, 1);
@@ -8964,7 +8966,7 @@ static void HandlerWaterPledgeFieldEffect(BattleEventItem *item, BtlServerFlow *
                 pos = BattleServerFlow_GetPositionOfMon(flow, positionMonId);
                 if (pos != BATTLE_POSITION_NONE) {
                     positionParam = BattleHandler_PushWork(flow, BATTLE_HANDLER_EFFECT_AT_POSITION, monId);
-                    positionParam->pos1 = pos;
+                    positionParam->position1 = pos;
                     positionParam->pos2 = 6;
                     positionParam->effect = positionEffect;
                     BattleHandler_PopWork(flow, positionParam);

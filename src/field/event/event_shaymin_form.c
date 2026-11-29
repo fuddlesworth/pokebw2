@@ -11,18 +11,18 @@
 #define SHAYMIN_FORM_SKY 1
 
 static void RevertPartyShaymin(GameData *gameData, PokeParty *party) {
-    int count = PokeParty_GetPkmCount(party);
+    int count = PokemonParty_GetPkmCount(party);
     int i;
     PartyPkm *pkm;
     u32 species;
     u32 form;
 
     for (i = 0; i < count; i++) {
-        pkm = PokeParty_GetPkm(party, i);
-        species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-        form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+        pkm = PokemonParty_GetPkm(party, i);
+        species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+        form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
         if (species == SPECIES_SHAYMIN && form == SHAYMIN_FORM_SKY) {
-            PokeParty_ChangeForme(pkm, 0);
+            PokemonParty_ChangeForme(pkm, 0);
         }
     }
 }
@@ -75,15 +75,15 @@ void ShayminForm_RevertPartyAndRegister(GameData *gameData, PokeParty *party) {
     u32 species;
     u32 form;
 
-    count = PokeParty_GetPkmCount(party);
+    count = PokemonParty_GetPkmCount(party);
     for (i = 0; i < count; i++) {
-        pkm = PokeParty_GetPkm(party, i);
-        species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-        form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+        pkm = PokemonParty_GetPkm(party, i);
+        species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+        form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
         if (species == SPECIES_SHAYMIN && form == SHAYMIN_FORM_SKY) {
-            PokeParty_ChangeForme(pkm, 0);
+            PokemonParty_ChangeForme(pkm, 0);
             if (!registered) {
-                PokeDex_RegistPkm(pokedex, pkm);
+                PokemonDex_RegistPkm(pokedex, pkm);
                 registered = TRUE;
             }
         }

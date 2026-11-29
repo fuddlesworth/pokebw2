@@ -16,7 +16,7 @@ static const ItemShortcut sItemShortcuts[] = {
     { ITEM_SUPER_ROD, SHORTCUT_SUPER_ROD },
     { ITEM_TOWN_MAP, SHORTCUT_TOWN_MAP },
     { ITEM_VS_RECORDER, SHORTCUT_VS_RECORDER },
-    { ITEM_PAL_PAD, SHORTCUT_PAL_PAD },
+    { ITEM_PAL_PAD, SHORTCUT_PALETTE_PAD },
     { ITEM_DOWSING_MCHN, SHORTCUT_DOWSING_MCHN },
     { ITEM_GRACIDEA, SHORTCUT_GRACIDEA },
     { ITEM_XTRANSCEIVER_MALE, SHORTCUT_XTRANSCEIVER },
@@ -27,8 +27,8 @@ static const ItemShortcut sItemShortcuts[] = {
     { ITEM_REVEAL_GLASS, SHORTCUT_REVEAL_GLASS },
 };
 
-void ShortcutMenuPosition_Init(ShortcutMenuPos *pos) {
-    MI_CpuFill8(pos, 0, sizeof(ShortcutMenuPos));
+void ShortcutMenuPosition_Init(ShortcutMenuPosition *pos) {
+    MI_CpuFill8(pos, 0, sizeof(ShortcutMenuPosition));
 }
 
 u32 ShortcutUtil_GetItemShortcut(u16 item) {

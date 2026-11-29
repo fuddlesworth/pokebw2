@@ -8,7 +8,7 @@
 // The functions that fill in the files of a Pokémon's or a trainer's sprite for MULTI_CELL_SPRITE, and Spinda's spots.
 // They follow mcss.c and are taken as a file of their own, whose name is a guess: the `.data` has mcss.c's name before
 // this file's table of spots, where a file's literals come after its tables. SetupPokemonLoaderByBoxData,
-// SetupPokemonLoaderFSTool and GetTrainerSpriteResIDs are swan's names
+// SetupPokemonLoaderFSTool and GetTrainerSpriteResourceIDs are swan's names
 
 // A pixel of a spot in the sprite's 64x64 body, from the spot's place in the personality value
 typedef struct {
@@ -26,8 +26,9 @@ typedef struct {
 #define SPINDA_ROW_SIZE 0x80
 #define SPINDA_FRAME_ROWS 40
 
-static void SetupPokemonLoaderByBoxData(BoxPkm *pkm, MCSSLoadInfo *info, u32 dir);
-static BOOL MultiCellSprite_SpindaLoadCallback(const MCSSLoadInfo *info, MultiCellSpriteLoad *load, u32 personality);
+static void SetupPokemonLoaderByBoxData(BoxPkm *pkm, MultiCellSpriteLoadInfo *info, u32 dir);
+static BOOL MultiCellSprite_SpindaLoadCallback(const MultiCellSpriteLoadInfo *info, MultiCellSpriteLoad *load,
+                                               u32 personality);
 static void MultiCellSprite_RestartOnAnimationEnd(u32 param, fx32 frame);
 
 static const SpindaSpotPixel sMultiCellSpriteSpindaSpot0[] = {
@@ -76,11 +77,11 @@ static const SpindaSpotPixel *sMultiCellSpriteSpindaSpots[SPINDA_SPOT_COUNT] = {
     sMultiCellSpriteSpindaSpot3,
 };
 
-void SetupPokemonLoaderByPartyPkm(PartyPkm *pkm, MCSSLoadInfo *info, u32 dir) {
-    SetupPokemonLoaderByBoxData(PokeParty_ToBoxPkm(pkm), info, dir);
+void SetupPokemonLoaderByPartyPkm(PartyPkm *pkm, MultiCellSpriteLoadInfo *info, u32 dir) {
+    SetupPokemonLoaderByBoxData(PokemonParty_ToBoxPkm(pkm), info, dir);
 }
 
-static void SetupPokemonLoaderByBoxData(BoxPkm *pkm, MCSSLoadInfo *info, u32 dir) {
+static void SetupPokemonLoaderByBoxData(BoxPkm *pkm, MultiCellSpriteLoadInfo *info, u32 dir) {
     u32 species = PML_PkmGetParam(pkm, PKM_PARAM_SPECIES, NULL);
     u32 form = PML_PkmGetParam(pkm, PKM_PARAM_FORM, NULL);
     u32 sex = PML_PkmGetParam(pkm, PKM_PARAM_SEX, NULL);
@@ -89,50 +90,53 @@ static void SetupPokemonLoaderByBoxData(BoxPkm *pkm, MCSSLoadInfo *info, u32 dir
     SetupPokemonLoaderFSTool(species, form, sex, rare, PML_PkmGetParam(pkm, PKM_PARAM_IS_EGG, NULL), info, dir);
 }
 
-void SetupPokemonLoaderFSTool(u32 species, u32 form, u32 sex, BOOL rare, BOOL egg, MCSSLoadInfo *info, u32 dir) {
+void SetupPokemonLoaderFSTool(u32 species, u32 form, u32 sex, BOOL rare, BOOL egg, MultiCellSpriteLoadInfo *info,
+                              u32 dir) {
     info->arcId = GetPokemonGraphicsARCID();
     info->character = GetPokemonCharacterDataNumber(info->arcId, species, form, sex, rare, dir, egg);
-    info->palette = GetPokemonPaletteDataNo(info->arcId, species, form, sex, rare, dir, egg);
+    info->palette = GetPokemonPaletteDataNumber(info->arcId, species, form, sex, rare, dir, egg);
     info->cells = GetPokemonCellsDataNumber(info->arcId, species, form, sex, rare, dir, egg);
     info->cellAnime = GetPokemonCellAnimDataNumber(info->arcId, species, form, sex, rare, dir, egg);
     info->multiCells = GetPokemonMultiCellsDataNumber(info->arcId, species, form, sex, rare, dir, egg);
-    info->multiCellAnime = GetPokemonMultiCellAnimDataNumber(info->arcId, species, form, sex, rare, dir, egg);
+    info->multiCellAnim = GetPokemonMultiCellAnimDataNumber(info->arcId, species, form, sex, rare, dir, egg);
     info->bin = GetPokemonBinFileDataNumber(info->arcId, species, form, sex, rare, dir, egg);
     info->unk20 = 0;
 }
 
-void GetTrainerSpriteResIDs(u32 trainerType, MCSSLoadInfo *info, BOOL back) {
+void GetTrainerSpriteResourceIDs(u32 trainerType, MultiCellSpriteLoadInfo *info, BOOL back) {
     info->arcId = GetTrainerSpriteARCID(back);
     info->character = GetTrainerSpriteCharacter2DataID(trainerType, back);
     info->palette = GetTrainerSpritePaletteDataID(trainerType, back);
     info->cells = GetTrainerSpriteCellDataID(trainerType, back);
     info->cellAnime = GetTrainerSpriteCellAnimDataID(trainerType, back);
     info->multiCells = GetTrainerSpriteMultiCellDataID(trainerType, back);
-    info->multiCellAnime = GetTrainerSpriteMultiCellAnimDataID(trainerType, back);
+    info->multiCellAnim = GetTrainerSpriteMultiCellAnimDataID(trainerType, back);
     info->bin = GetTrainerSpriteBinDataID(trainerType, back);
     info->unk20 = 1;
 }
 
-MULTI_CELL_SPRITE *MCSSSys_AddPartyPkm(MultiCellSpriteSystem *system, PartyPkm *pkm, u32 dir, fx32 x, fx32 y, fx32 z) {
-    MCSSLoadInfo info;
+MULTI_CELL_SPRITE *MultiCellSpriteSystem_AddPartyPkm(MultiCellSpriteSystem *system, PartyPkm *pkm, u32 dir, fx32 x,
+                                                     fx32 y, fx32 z) {
+    MultiCellSpriteLoadInfo info;
 
-    MCSSSys_SetSpindaLoadCallback(system, PokeParty_GetParam(pkm, PKM_PARAM_PID, NULL));
+    MultiCellSpriteSystem_SetSpindaLoadCallback(system, PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL));
     SetupPokemonLoaderByPartyPkm(pkm, &info, dir);
-    return MCSSSys_Add(system, x, y, z, &info);
+    return MultiCellSpriteSystem_Add(system, x, y, z, &info);
 }
 
-void MCSSSys_SetSpindaLoadCallback(MultiCellSpriteSystem *system, u32 personality) {
+void MultiCellSpriteSystem_SetSpindaLoadCallback(MultiCellSpriteSystem *system, u32 personality) {
     MultiCellSpriteSystem_SetLoadCallback(system, MultiCellSprite_SpindaLoadCallback, personality);
 }
 
-static BOOL MultiCellSprite_SpindaLoadCallback(const MCSSLoadInfo *info, MultiCellSpriteLoad *load, u32 personality) {
+static BOOL MultiCellSprite_SpindaLoadCallback(const MultiCellSpriteLoadInfo *info, MultiCellSpriteLoad *load,
+                                               u32 personality) {
     if (info->bin == POKEMON_GRAPHIC_SPINDA_BIN) {
-        MCSS_DrawSpindaSpots(load->chars->pRawData, personality);
+        MultiCellSprite_DrawSpindaSpots(load->chars->pRawData, personality);
     }
     return TRUE;
 }
 
-void MCSS_DrawSpindaSpots(void *chars, u32 personality) {
+void MultiCellSprite_DrawSpindaSpots(void *chars, u32 personality) {
     u8 *pixels = chars;
     const SpindaSpotPixel *spot;
     int i;
@@ -167,10 +171,11 @@ void MCSS_DrawSpindaSpots(void *chars, u32 personality) {
 }
 
 // Restarts the sprite's animation each time it ends
-void MCSS_SetLoopAnimation(MULTI_CELL_SPRITE *mcss) {
-    MCSS_SetAnimationEndCallback(mcss, (u32)mcss, MultiCellSprite_RestartOnAnimationEnd, 1);
+void MultiCellSprite_SetLoopAnimation(MULTI_CELL_SPRITE *multiCellSprite) {
+    MultiCellSprite_SetAnimationEndCallback(multiCellSprite, (u32)multiCellSprite,
+                                            MultiCellSprite_RestartOnAnimationEnd, 1);
 }
 
 static void MultiCellSprite_RestartOnAnimationEnd(u32 param, fx32 frame) {
-    MCSS_RequestRestart((MULTI_CELL_SPRITE *)param);
+    MultiCellSprite_RequestRestart((MULTI_CELL_SPRITE *)param);
 }

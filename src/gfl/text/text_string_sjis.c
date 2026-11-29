@@ -4,7 +4,7 @@
 
 static BOOL CharUnicodeToSjis(const u16 *src, char *dest, BOOL *end);
 
-void StrUnicodeToSjis(const u16 *src, char *dest, u32 length) {
+void StringUnicodeToSjis(const u16 *src, char *dest, u32 length) {
     u32 i = 0;
     u32 j = 0;
 
@@ -37,7 +37,7 @@ static BOOL CharUnicodeToSjis(const u16 *src, char *dest, BOOL *end) {
     BOOL twoBytes = FALSE;
     u16 sjis;
 
-    if (c == GFL_StrBufGetTerminator()) {
+    if (c == GFL_StringBufGetTerminator()) {
         *dest = '\0';
         if (end != NULL) {
             *end = TRUE;

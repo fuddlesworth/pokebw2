@@ -55,7 +55,7 @@ static GameEventReturnCode EventFieldMenuReturn_Callback(GameEvent *event, u32 *
             gameData = GSYS_GetGameData(GameEvent_GetGameSystem(event));
             DisableAllActorsMovement(actorSystem);
             GameData_SetFieldMenuItem(gameData, FIELD_MENU_ITEM_POKEMON);
-            FieldSubscreen_ReqChange(Field_GetSubscreen(work->field), work->screenId);
+            FieldSubscreen_RequestChange(Field_GetSubscreen(work->field), work->screenId);
             work->seq++;
         }
         break;

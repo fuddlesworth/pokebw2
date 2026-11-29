@@ -92,13 +92,13 @@ BOOL ScriptCommand_ProcField_CallPC(VM *vm, FieldScriptEnv *env) {
     param->bag = GameData_GetBag(gameData);
     param->playerInfo = GetGameDataPlayerInfo(gameData);
     param->trainerData = getTrainerDataBlkAddress(save);
-    param->isNationalDex = PokeDex_IsNationalObtained(pokedex);
+    param->isNationalDex = PokemonDex_IsNationalObtained(pokedex);
     param->mode = mode;
     param->battleBoxLocked = FALSE;
     if (mode == BOX2_MODE_BATTLE_BOX) {
         BattleBoxSave *battleBox = getBattleBox(save);
 
-        param->party = convertBoxedPokeSetToParty(battleBox, HEAPID_GAMEEVENT);
+        param->party = convertBoxedPokemonSetToParty(battleBox, HEAPID_GAMEEVENT);
         param->battleBoxLocked = BattleBoxSave_CheckFlags(battleBox, 3);
     }
     callWork = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PCCallWork), FALSE, "scrcmd_proc_fld.c", 150);
@@ -211,7 +211,7 @@ BOOL ScriptCommand_ProcField_CallXTransceiver(VM *vm, FieldScriptEnv *env) {
     u16 swapPalette = VM_Read16(vm);
     LocalTvtParam *param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(LocalTvtParam), TRUE, "scrcmd_proc_fld.c", 401);
 
-    param->mode = LOCAL_TVT_MODE_SCRIPT;
+    param->mode = LOCAL_XTRANSCEIVER_MODE_SCRIPT;
     param->swapPalette = swapPalette;
     param->scriptId = scriptId;
     param->gameData = FieldScriptEnv_GetGameData(env);
@@ -232,7 +232,7 @@ BOOL ScriptCommand_ProcField_CallXTransceiverSecret(VM *vm, FieldScriptEnv *env)
     getHollow_RivalBlk(GameData_GetSaveControl(GSYS_GetGameData(gsys)));
     swapPalette = ScriptReadAny(vm, env);
     param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(LocalTvtParam), TRUE, "scrcmd_proc_fld.c", 437);
-    param->mode = LOCAL_TVT_MODE_CALL_SECRET;
+    param->mode = LOCAL_XTRANSCEIVER_MODE_CALL_SECRET;
     param->swapPalette = swapPalette;
     param->gameData = FieldScriptEnv_GetGameData(env);
     param->gsys = gsys;
@@ -295,7 +295,8 @@ BOOL ScriptCommand_ProcField_CallWordSetPokemonNameInput(VM *vm, FieldScriptEnv 
     u16 species = ScriptReadAny(vm, env);
     u16 form = ScriptReadAny(vm, env);
 
-    ScriptWork_CallEvent(work, EventPokeNameWordSetInput_Create(gsys, species, form, ScriptReadVar(vm, env), wordSet));
+    ScriptWork_CallEvent(work,
+                         EventPokemonNameWordSetInput_Create(gsys, species, form, ScriptReadVar(vm, env), wordSet));
     return TRUE;
 }
 

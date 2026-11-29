@@ -26,7 +26,7 @@ void GFL_G3DLightFlush(G3DLight *lights) {
     int i;
 
     for (i = 0; i < G3D_LIGHT_MAX; i++) {
-        GFL_G3DSysLightSet(i, &lights->lights[i]);
+        GFL_G3DSystemLightSet(i, &lights->lights[i]);
     }
 }
 
@@ -34,7 +34,7 @@ void GFL_G3DLightGetDirectionVector(G3DLight *lights, u8 lightId, VecFx16 *direc
     *direction = lights->lights[lightId].direction;
 }
 
-void GFL_G3DLightSetDirVector(G3DLight *lights, u8 lightId, const VecFx16 *direction) {
+void GFL_G3DLightSetDirectionVector(G3DLight *lights, u8 lightId, const VecFx16 *direction) {
     lights->lights[lightId].direction = *direction;
 }
 

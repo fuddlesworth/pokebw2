@@ -17,27 +17,27 @@
 
 #define BEACON_STATUS_GREETING_SIZE 9
 
-BeaconStatus *BeaconStatus_Create(HeapID heapId, HeapID msgHeapId) {
+BeaconStatus *BeaconStatus_Create(HeapID heapId, HeapID messageHeapId) {
     BeaconStatus *status = GFL_HeapAllocate(heapId, sizeof(BeaconStatus), TRUE, "beacon_status.c", 33);
     MsgData *msgData;
     StrBuf *greeting;
     u16 buf[BEACON_STATUS_GREETING_SIZE];
 
-    status->greeting = GFL_StrBufCreate(BEACON_STATUS_GREETING_SIZE, heapId);
-    status->givenName = GFL_StrBufCreate(0x10, heapId);
+    status->greeting = GFL_StringBufCreate(BEACON_STATUS_GREETING_SIZE, heapId);
+    status->givenName = GFL_StringBufCreate(0x10, heapId);
     status->givenPassPower = PASS_POWER_NONE;
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_GAME_BEACON, msgHeapId);
-    greeting = GFL_MsgDataLoadStrbufNew(msgData, MESSAGE_GAME_BEACON_DEFAULT_GREETING);
-    GFL_StrBufStoreString(greeting, buf, BEACON_STATUS_GREETING_SIZE);
-    GFL_StrBufLoadString(status->greeting, buf);
-    GFL_StrBufFree(greeting);
-    GFL_MsgDataFree(msgData);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_GAME_BEACON, messageHeapId);
+    greeting = GFL_MessageDataLoadStringBufferNew(msgData, MESSAGE_GAME_BEACON_DEFAULT_GREETING);
+    GFL_StringBufStoreString(greeting, buf, BEACON_STATUS_GREETING_SIZE);
+    GFL_StringBufLoadString(status->greeting, buf);
+    GFL_StringBufFree(greeting);
+    GFL_MessageDataFree(msgData);
     return status;
 }
 
 void BeaconStatus_Free(BeaconStatus *status) {
-    GFL_StrBufFree(status->givenName);
-    GFL_StrBufFree(status->greeting);
+    GFL_StringBufFree(status->givenName);
+    GFL_StringBufFree(status->greeting);
     MI_CpuFill8(status, 0, sizeof(BeaconStatus));
     GFL_HeapFree(status);
 }

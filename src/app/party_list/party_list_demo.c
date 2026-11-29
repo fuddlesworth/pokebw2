@@ -51,7 +51,7 @@ static const u8 sParticleResources[8][2] = {
 
 void PokemonListDemo_Start(PokeListWork *wk) {
     wk->demoTimer = 0;
-    GFL_BGSysSetBGEnabled(0, FALSE);
+    GFL_BGSystemSetBGEnabled(0, FALSE);
     PokemonList_ReleaseBG0(wk);
     PokemonList_Init3D(wk);
     PokemonListDemo_Setup(wk);
@@ -106,24 +106,24 @@ void PokemonListDemo_Update(PokeListWork *wk) {
         wk->state = PARTY_LIST_STATE_DEMO_END;
     }
     Particle_UpdateAll();
-    GFL_G3DSysReset();
-    GFL_G3DSysMtxViewFlush();
+    GFL_G3DSystemReset();
+    GFL_G3DSystemMtxViewFlush();
     Particle_DrawAll();
-    GFL_G3DSysReqSwapBuffers();
+    GFL_G3DSystemRequestSwapBuffers();
 }
 
 // Starts particle effect type in particle slot 0 or 1, over the plate's Pokémon
 static void PokemonListDemo_CreateParticles(PokeListWork *wk, int slot, int type, int plate) {
     const u8 *res = sParticleResources[type];
     void *resource = Particle_ReadResource(0x4b, res[0], wk->heapId);
-    ClActorPos pos;
+    CellActorPosition pos;
     VecFx32 vec;
     u8 i;
     u8 count;
 
     wk->particleHeaps[slot] = allocConfigDSSoftwareFeature(wk->heapId, 0x5000, "plist_demo.c", 196);
     wk->particles[slot] = Particle_CreateSystem(wk->particleHeaps[slot], 0x5000, FALSE, wk->heapId);
-    Particle_SetResource(wk->particles[slot], resource, FALSE, GFL_VBlankGetTCBMgr());
+    Particle_SetResource(wk->particles[slot], resource, FALSE, GFL_VBlankGetTCBManager());
     PokemonListPlate_GetCursorPosition(wk, wk->plates[plate], &pos);
     pos.x -= 40;
     pos.y += 4;
@@ -171,7 +171,8 @@ static void PokemonListDemo_Setup(PokeListWork *wk) {
     case PARTY_LIST_DEMO_KYUREM_SEPARATE: {
         int zekrom = FALSE;
 
-        if (PokeParty_GetParam(ReshZekSave_GetPkm(wk->param->reshZek), PKM_PARAM_SPECIES, NULL) == SPECIES_ZEKROM) {
+        if (PokemonParty_GetParam(ReshiramZekromSave_GetPkm(wk->param->reshiramZekrom), PKM_PARAM_SPECIES, NULL) ==
+            SPECIES_ZEKROM) {
             zekrom = TRUE;
         }
         PokemonListDemo_CreateParticles(wk, 0, zekrom + 5, wk->cursorPos);
@@ -204,8 +205,8 @@ static void PokemonListDemo_FreeParticles(PokeListWork *wk) {
 static BOOL PokemonListDemo_UpdateForm(PokeListWork *wk) {
     switch (wk->demoStep) {
     case PARTY_LIST_FORM_STEP_START:
-        GFL_BGSysSetBGEnabled(0, TRUE);
-        GFL_SndSEPlay(wk->demoSe);
+        GFL_BGSystemSetBGEnabled(0, TRUE);
+        GFL_SoundSEPlay(wk->demoSe);
         wk->demoStep++;
     case PARTY_LIST_FORM_STEP_WAIT_DELAY:
         wk->demoTimer++;
@@ -215,14 +216,14 @@ static BOOL PokemonListDemo_UpdateForm(PokeListWork *wk) {
         }
         break;
     case PARTY_LIST_FORM_STEP_WAIT_EFFECT:
-        if (Particle_GetEmitterCount(wk->particles[0]) <= 0 && GFL_SndPlayerIsActiveAny() == FALSE) {
-            wk->voice = PokeVoice_Play(PokeParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL),
-                                       PokeParty_GetParam(wk->pkm, PKM_PARAM_FORM, NULL), 64, 0, 0, 0, 0, NULL);
+        if (Particle_GetEmitterCount(wk->particles[0]) <= 0 && GFL_SoundPlayerIsActiveAny() == FALSE) {
+            wk->voice = PokemonVoice_Play(PokemonParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL),
+                                          PokemonParty_GetParam(wk->pkm, PKM_PARAM_FORM, NULL), 64, 0, 0, 0, 0, NULL);
             wk->demoStep++;
         }
         break;
     case PARTY_LIST_FORM_STEP_WAIT_CRY:
-        if (PokeVoice_IsPlaying(wk->voice) == FALSE) {
+        if (PokemonVoice_IsPlaying(wk->voice) == FALSE) {
             return TRUE;
         }
         break;
@@ -238,14 +239,14 @@ static BOOL PokemonListDemo_UpdateFusion(PokeListWork *wk) {
 
     switch (wk->demoStep) {
     case PARTY_LIST_FUSION_STEP_START:
-        GFL_BGSysSetBGEnabled(0, TRUE);
+        GFL_BGSystemSetBGEnabled(0, TRUE);
         GFL_SEPlayKeepVol(wk->demoSe, 1);
         wk->demoStep++;
     case PARTY_LIST_FUSION_STEP_WAIT_DELAY:
         wk->demoTimer++;
         if (wk->demoTimer > wk->demoLength) {
             if (wk->demoForm != PARTY_LIST_FUSION_PARTNER_SEPARATE) {
-                GFL_SndSEPlay(SEQ_SE_SW_KYUREM_04);
+                GFL_SoundSEPlay(SEQ_SE_SW_KYUREM_04);
             }
             GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0x7fff, 12, 1, wk->heapId);
             wk->demoStep++;
@@ -254,7 +255,7 @@ static BOOL PokemonListDemo_UpdateFusion(PokeListWork *wk) {
     case PARTY_LIST_FUSION_STEP_APPLY: {
         int count;
 
-        if (GFL_WipeIsFinished() == FALSE || GFL_SndPlayerIsActiveAny() == TRUE) {
+        if (GFL_WipeIsFinished() == FALSE || GFL_SoundPlayerIsActiveAny() == TRUE) {
             break;
         }
         for (i = 0; i < 2; i++) {
@@ -275,15 +276,15 @@ static BOOL PokemonListDemo_UpdateFusion(PokeListWork *wk) {
         if (wk->cursorPos < wk->selectPosition) {
             wk->selectPosition--;
             wk->cursorPos = wk->selectPosition;
-            wk->pkm = PokeParty_GetPkm(wk->param->party, wk->selectPosition);
+            wk->pkm = PokemonParty_GetPkm(wk->param->party, wk->selectPosition);
         }
-        count = PokeParty_GetPkmCount(wk->param->party);
+        count = PokemonParty_GetPkmCount(wk->param->party);
         wk->enteredCount = 0;
         for (i = 0; i < PARTY_LIST_PLATE_COUNT; i++) {
             PokemonListPlate_ClearSlid(wk, wk->plates[i], 0);
             PokemonListPlate_Free(wk, wk->plates[i]);
             if (i < count) {
-                wk->plates[i] = PokemonListPlate_Create(wk, i, PokeParty_GetPkm(wk->param->party, i));
+                wk->plates[i] = PokemonListPlate_Create(wk, i, PokemonParty_GetPkm(wk->param->party, i));
             } else {
                 wk->plates[i] = PokemonListPlate_CreateEmpty(wk, i);
             }
@@ -291,8 +292,8 @@ static BOOL PokemonListDemo_UpdateFusion(PokeListWork *wk) {
                 wk->enteredCount++;
             }
         }
-        ClActor_SetVisible(wk->cursor, FALSE);
-        ClActor_SetVisible(wk->subCursor, FALSE);
+        CellActor_SetVisible(wk->cursor, FALSE);
+        CellActor_SetVisible(wk->subCursor, FALSE);
         wk->demoStep++;
         break;
     }
@@ -314,14 +315,14 @@ static BOOL PokemonListDemo_UpdateFusion(PokeListWork *wk) {
         if (printing > 0) {
             break;
         }
-        pkm = PokeParty_GetPkm(wk->param->party, wk->selectPosition);
-        wk->voice = PokeVoice_Play(PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL),
-                                   PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL), 64, 0, 0, 0, 0, NULL);
+        pkm = PokemonParty_GetPkm(wk->param->party, wk->selectPosition);
+        wk->voice = PokemonVoice_Play(PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL),
+                                      PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL), 64, 0, 0, 0, 0, NULL);
         wk->demoStep++;
         break;
     }
     case PARTY_LIST_FUSION_STEP_WAIT_CRY:
-        if (PokeVoice_IsPlaying(wk->voice) == FALSE) {
+        if (PokemonVoice_IsPlaying(wk->voice) == FALSE) {
             GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0x7fff, 12, 1, wk->heapId);
             wk->demoStep++;
         }
@@ -341,20 +342,20 @@ static BOOL PokemonListDemo_UpdateFusion(PokeListWork *wk) {
 BOOL PokemonListDemo_CanBecomeOrigin(PokeListWork *wk, PartyPkm *pkm) {
     BOOL result = FALSE;
 
-    if (PokeParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_GIRATINA) {
+    if (PokemonParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_GIRATINA) {
         return result;
     }
-    if (PokeParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL) != ITEM_GRISEOUS_ORB) {
+    if (PokemonParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL) != ITEM_GRISEOUS_ORB) {
         return result;
     }
-    if (PokeParty_GetParam(wk->pkm, PKM_PARAM_FORM, NULL) == 0) {
+    if (PokemonParty_GetParam(wk->pkm, PKM_PARAM_FORM, NULL) == 0) {
         result = TRUE;
     }
     return result;
 }
 
 void PokemonListDemo_SetOrigin(PokeListWork *wk, PartyPkm *pkm) {
-    PokeParty_ChangeForme(pkm, 1);
+    PokemonParty_ChangeForme(pkm, 1);
     addPkmToDex(wk->param->pokedex, pkm);
 }
 
@@ -362,20 +363,20 @@ void PokemonListDemo_SetOrigin(PokeListWork *wk, PartyPkm *pkm) {
 BOOL PokemonListDemo_CanBecomeAltered(PokeListWork *wk, PartyPkm *pkm) {
     BOOL result = FALSE;
 
-    if (PokeParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL) == ITEM_GRISEOUS_ORB) {
+    if (PokemonParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL) == ITEM_GRISEOUS_ORB) {
         return result;
     }
-    if (PokeParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_GIRATINA) {
+    if (PokemonParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_GIRATINA) {
         return result;
     }
-    if (PokeParty_GetParam(wk->pkm, PKM_PARAM_FORM, NULL) == 1) {
+    if (PokemonParty_GetParam(wk->pkm, PKM_PARAM_FORM, NULL) == 1) {
         result = TRUE;
     }
     return result;
 }
 
 void PokemonListDemo_SetAltered(PokeListWork *wk, PartyPkm *pkm) {
-    PokeParty_ChangeForme(pkm, 0);
+    PokemonParty_ChangeForme(pkm, 0);
     addPkmToDex(wk->param->pokedex, pkm);
 }
 
@@ -386,13 +387,13 @@ BOOL PokemonListDemo_CanBecomeSky(PokeListWork *wk, PartyPkm *pkm) {
     u8 end;
     RTCTime time;
 
-    if (PokeParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_SHAYMIN) {
+    if (PokemonParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_SHAYMIN) {
         return result;
     }
-    if (PokeParty_GetParam(wk->pkm, PKM_PARAM_FORM, NULL) != 0) {
+    if (PokemonParty_GetParam(wk->pkm, PKM_PARAM_FORM, NULL) != 0) {
         return result;
     }
-    if (PokeParty_GetParam(wk->pkm, PKM_PARAM_FATEFUL_ENCOUNTER, NULL) != TRUE) {
+    if (PokemonParty_GetParam(wk->pkm, PKM_PARAM_FATEFUL_ENCOUNTER, NULL) != TRUE) {
         return result;
     }
     // BUG: The status condition is a number, not the bits of Diamond and Pearl, where 0x20 was freeze, so a frozen
@@ -415,20 +416,20 @@ BOOL PokemonListDemo_CanBecomeSky(PokeListWork *wk, PartyPkm *pkm) {
 }
 
 void PokemonListDemo_SetSky(PokeListWork *wk, PartyPkm *pkm) {
-    PokeParty_ChangeForme(pkm, 1);
+    PokemonParty_ChangeForme(pkm, 1);
     addPkmToDex(wk->param->pokedex, pkm);
 }
 
 u32 PokemonListDemo_CheckFuse(PokeListWork *wk, PartyPkm *pkm) {
     u32 result = PARTY_LIST_FUSION_CHECK_CAN_FUSE;
 
-    if (PokeParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_KYUREM) {
+    if (PokemonParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_KYUREM) {
         return PARTY_LIST_FUSION_CHECK_NOT_KYUREM;
     }
-    if (PokeParty_GetParam(wk->pkm, PKM_PARAM_FORM, NULL) != 0) {
+    if (PokemonParty_GetParam(wk->pkm, PKM_PARAM_FORM, NULL) != 0) {
         return PARTY_LIST_FUSION_CHECK_WRONG_FORM;
     }
-    if (PokeParty_GetParam(wk->pkm, PKM_PARAM_HP, NULL) == 0) {
+    if (PokemonParty_GetParam(wk->pkm, PKM_PARAM_HP, NULL) == 0) {
         result = PARTY_LIST_FUSION_CHECK_FAINTED;
     }
     return result;
@@ -437,13 +438,13 @@ u32 PokemonListDemo_CheckFuse(PokeListWork *wk, PartyPkm *pkm) {
 u32 PokemonListDemo_CheckSeparate(PokeListWork *wk, PartyPkm *pkm) {
     u32 result = PARTY_LIST_FUSION_CHECK_PARTY_FULL;
 
-    if (PokeParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_KYUREM) {
+    if (PokemonParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_KYUREM) {
         return PARTY_LIST_FUSION_CHECK_NOT_KYUREM;
     }
-    if (PokeParty_GetParam(wk->pkm, PKM_PARAM_FORM, NULL) == 0) {
+    if (PokemonParty_GetParam(wk->pkm, PKM_PARAM_FORM, NULL) == 0) {
         return PARTY_LIST_FUSION_CHECK_WRONG_FORM;
     }
-    if (PokeParty_GetPkmCount(wk->param->party) != 6) {
+    if (PokemonParty_GetPkmCount(wk->param->party) != 6) {
         result = PARTY_LIST_FUSION_CHECK_CAN_SEPARATE;
     }
     return result;
@@ -451,22 +452,22 @@ u32 PokemonListDemo_CheckSeparate(PokeListWork *wk, PartyPkm *pkm) {
 
 // Kyurem takes form 1 (White) or 2 (Black) from the partner, which leaves the party for the save
 static void PokemonListDemo_Fuse(PokeListWork *wk, int form, int kyuremPosition, int partnerPosition) {
-    PartyPkm *kyurem = PokeParty_GetPkm(wk->param->party, kyuremPosition);
+    PartyPkm *kyurem = PokemonParty_GetPkm(wk->param->party, kyuremPosition);
 
-    ReshZekSave_SetPkm(wk->param->reshZek, PokeParty_GetPkm(wk->param->party, partnerPosition));
+    ReshiramZekromSave_SetPkm(wk->param->reshiramZekrom, PokemonParty_GetPkm(wk->param->party, partnerPosition));
     PokemonListDemo_ChangeKyuremMoves(kyurem, 0, form + 1);
-    // PokeParty_ChangeForme takes a u16
-    PokeParty_ChangeForme(kyurem, form + 1);
+    // PokemonParty_ChangeForme takes a u16
+    PokemonParty_ChangeForme(kyurem, form + 1);
     addPkmToDex(wk->param->pokedex, kyurem);
-    PokeParty_RemovePkm(wk->param->party, partnerPosition);
+    PokemonParty_RemovePkm(wk->param->party, partnerPosition);
     BagSave_SwitchOwnedDNASplicers(wk->param->bag, 0);
     ShortcutSave_SwitchDNASplicers(wk->param->shortcut, 7);
 }
 
 static void PokemonListDemo_Separate(PokeListWork *wk, PartyPkm *kyurem) {
-    PokemonListDemo_ChangeKyuremMoves(kyurem, PokeParty_GetParam(kyurem, PKM_PARAM_FORM, NULL), 0);
-    PokeParty_ChangeForme(kyurem, 0);
-    PokeParty_AddPkm(wk->param->party, ReshZekSave_GetPkm(wk->param->reshZek));
+    PokemonListDemo_ChangeKyuremMoves(kyurem, PokemonParty_GetParam(kyurem, PKM_PARAM_FORM, NULL), 0);
+    PokemonParty_ChangeForme(kyurem, 0);
+    PokemonParty_AddPkm(wk->param->party, ReshiramZekromSave_GetPkm(wk->param->reshiramZekrom));
     BagSave_SwitchOwnedDNASplicers(wk->param->bag, 1);
     ShortcutSave_SwitchDNASplicers(wk->param->shortcut, 8);
 }
@@ -477,8 +478,8 @@ static void PokemonListDemo_ChangeKyuremMoves(PartyPkm *pkm, u8 from, u8 to) {
     int j;
 
     for (i = 0; i < 4; i++) {
-        u16 move = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL);
-        u16 pp = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1_PP + i, NULL);
+        u16 move = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL);
+        u16 pp = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1_PP + i, NULL);
 
         if (move == MOVE_NONE) {
             continue;
@@ -488,10 +489,10 @@ static void PokemonListDemo_ChangeKyuremMoves(PartyPkm *pkm, u8 from, u8 to) {
                 u32 maxPP;
 
                 move = sKyuremMoves[j][to];
-                maxPP = PML_MoveGetMaxPP(move, PokeParty_GetParam(pkm, PKM_PARAM_MOVE1_PP_UP + i, NULL));
-                PokeParty_SetParam(pkm, PKM_PARAM_MOVE1 + i, move);
+                maxPP = PML_MoveGetMaxPP(move, PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1_PP_UP + i, NULL));
+                PokemonParty_SetParam(pkm, PKM_PARAM_MOVE1 + i, move);
                 if (maxPP < pp) {
-                    PokeParty_SetParam(pkm, PKM_PARAM_MOVE1_PP + i, maxPP);
+                    PokemonParty_SetParam(pkm, PKM_PARAM_MOVE1_PP + i, maxPP);
                 }
                 break;
             }
@@ -502,7 +503,7 @@ static void PokemonListDemo_ChangeKyuremMoves(PartyPkm *pkm, u8 from, u8 to) {
 // The Reveal Glass, used on Tornadus, Thundurus or Landorus
 BOOL PokemonListDemo_CanBecomeTherian(PokeListWork *wk, PartyPkm *pkm) {
     BOOL result = FALSE;
-    u16 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    u16 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
 
     if (species != SPECIES_TORNADUS && species != SPECIES_THUNDURUS && species != SPECIES_LANDORUS) {
         return result;
@@ -511,8 +512,8 @@ BOOL PokemonListDemo_CanBecomeTherian(PokeListWork *wk, PartyPkm *pkm) {
 }
 
 void PokemonListDemo_ToggleTherian(PokeListWork *wk, PartyPkm *pkm) {
-    u16 form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    u16 form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
 
-    PokeParty_ChangeForme(pkm, form ^ 1);
+    PokemonParty_ChangeForme(pkm, form ^ 1);
     addPkmToDex(wk->param->pokedex, pkm);
 }

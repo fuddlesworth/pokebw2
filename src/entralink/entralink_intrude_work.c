@@ -7,25 +7,25 @@
 #include "system/net/net_game_comm.h"
 
 BOOL Intrude_CanBootGameComm(GameSystem *gsys) {
-    GameCommSys *commSys = GSYS_GetGameCommSystem(gsys);
+    GameCommSys *commSystem = GSYS_GetGameCommSystem(gsys);
 
-    if (GameData_IsForceSeasonSync(GSYS_GetGameData(gsys)) == TRUE && GameCommSys_GetCounter(commSys)) {
+    if (GameData_IsForceSeasonSync(GSYS_GetGameData(gsys)) == TRUE && GameCommSystem_GetCounter(commSystem)) {
         return FALSE;
     }
     return TRUE;
 }
 
-void *Intrude_GetCommWork(GameCommSys *commSys) {
-    void *work = GameCommSys_GetWork(commSys);
+void *Intrude_GetCommWork(GameCommSys *commSystem) {
+    void *work = GameCommSystem_GetWork(commSystem);
 
-    if (GFL_NetErrCheck() || GameCommSys_BootCheck(commSys) != GAME_COMM_NO_INTRUDE ||
-        GameCommSys_IsTransitioning(commSys) == TRUE || work == NULL) {
+    if (GFL_NetErrCheck() || GameCommSystem_BootCheck(commSystem) != GAME_COMM_NO_INTRUDE ||
+        GameCommSystem_IsTransitioning(commSystem) == TRUE || work == NULL) {
         return NULL;
     }
     return work;
 }
 
-u32 getGameOrigin(GameCommSys *commSys) {
+u32 getGameOrigin(GameCommSys *commSystem) {
 #ifdef BLACK2
     return VERSION_BLACK2;
 #else
@@ -33,36 +33,36 @@ u32 getGameOrigin(GameCommSys *commSys) {
 #endif
 }
 
-u8 getSeasonFromPlayerData(GameCommSys *commSys) {
-    return GameData_GetSeason(getBasePlayerBlk(commSys));
+u8 getSeasonFromPlayerData(GameCommSys *commSystem) {
+    return GameData_GetSeason(getBasePlayerBlk(commSystem));
 }
 
-u32 Intrude_GetAreaOwnerVersionClass(GameCommSys *commSys, GameData *gameData) {
+u32 Intrude_GetAreaOwnerVersionClass(GameCommSys *commSystem, GameData *gameData) {
     return 0;
 }
 
-u32 Intrude_GetVisitProgress(GameCommSys *commSys) {
+u32 Intrude_GetVisitProgress(GameCommSys *commSystem) {
     return 0;
 }
 
-void Intrude_SetCompleted(GameCommSys *commSys) {
+void Intrude_SetCompleted(GameCommSys *commSystem) {
 }
 
-u32 Intrude_GetAlertState(GameCommSys *commSys) {
+u32 Intrude_GetAlertState(GameCommSys *commSystem) {
     return 0;
 }
 
-u32 Intrude_CountEventPeers(GameCommSys *commSys) {
+u32 Intrude_CountEventPeers(GameCommSys *commSystem) {
     return 0;
 }
 
-BOOL Intrude_GetRequesterStatus(GameCommSys *commSys, StrBuf *name) {
+BOOL Intrude_GetRequesterStatus(GameCommSys *commSystem, StrBuf *name) {
     return 0;
 }
 
-u32 Intrude_IsSessionEndPending(GameCommSys *commSys) {
+u32 Intrude_IsSessionEndPending(GameCommSys *commSystem) {
     return 0;
 }
 
-void Intrude_OnZoneChange(GameCommSys *commSys) {
+void Intrude_OnZoneChange(GameCommSys *commSystem) {
 }

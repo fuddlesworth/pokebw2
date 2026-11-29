@@ -385,7 +385,7 @@ struct KeySystemWork {
     // The last choice of a list or menu, or the result of an exchange
     u32 choice;
     u32 timer;
-    StrBuf *strBuf;
+    StrBuf *stringBuf;
     // Whether B can't cancel the exchange
     BOOL noCancel;
     // Whether this game is the parent of the exchange, which receives first
@@ -553,7 +553,7 @@ void KeySystemScene_Start(KeySystemScene *scene, const KeySystemSceneFuncs *func
 void KeySystemScene_RequestEnd(KeySystemScene *scene);
 BOOL KeySystemScene_IsIdle(KeySystemScene *scene);
 void KeySystemScene_Abort(KeySystemScene *scene);
-KeySystemOamText *KeySystemOamText_Create(const ClActorSetup *setup, u16 width, u16 height, u32 palette,
+KeySystemOamText *KeySystemOamText_Create(const CellActorSetup *setup, u16 width, u16 height, u32 palette,
                                           u8 paletteOffset, u32 surface, BmpOamSys *oamSystem, HeapID heapId);
 void KeySystemOamText_Free(KeySystemOamText *text);
 void KeySystemOamText_Print(KeySystemOamText *text, MsgData *msgData, u32 msgId, Font *font);
@@ -565,11 +565,11 @@ void KeySystemTween_Init(KeySystemTween *tween, const KeySystemPosition *start, 
                          int frames);
 // Returns TRUE once the move is done
 BOOL KeySystemTween_Update(KeySystemTween *tween);
-void KeySystemTween_GetPosition(const KeySystemTween *tween, ClActorPos *pos);
+void KeySystemTween_GetPosition(const KeySystemTween *tween, CellActorPosition *pos);
 void KeySystemAccelMove_Init(KeySystemAccelMove *move, const KeySystemPosition *start, const KeySystemPosition *end,
                              fx32 speed, int frames);
 BOOL KeySystemAccelMove_Update(KeySystemAccelMove *move);
-void KeySystemAccelMove_GetPosition(const KeySystemAccelMove *move, ClActorPos *pos);
+void KeySystemAccelMove_GetPosition(const KeySystemAccelMove *move, CellActorPosition *pos);
 KeySystemScrollList *KeySystemScrollList_Create(const KeySystemScrollListSetup *setup, HeapID heapId);
 void KeySystemScrollList_Free(KeySystemScrollList *list);
 // Returns the value of the chosen item, or FRAMELIST_NONE

@@ -17,7 +17,7 @@ typedef enum {
 
 struct GameSystemProcData {
     GameEntryPoint entryPoint;
-    VecFx32 spawnPos;
+    VecFx32 spawnPosition;
     u16 zoneId;
     // The player's facing direction when continuing the game
     u16 rotation;
@@ -29,7 +29,7 @@ struct GameSystem {
     HeapID heapId;
     GameSystemProcData *procData;
     GameProcManager *procManager;
-    // What GFL_ProcMgrUpdate returned last: 0 with no process left
+    // What GFL_ProcManagerUpdate returned last: 0 with no process left
     u32 procManagerState;
     // Asked for a new event each frame that none runs
     GameEventProvider eventProvider;
@@ -40,7 +40,7 @@ struct GameSystem {
     Field *field;
     GameCommSys *comm;
     u32 padding28;
-    ISS *iss;
+    ISS *interactiveSound;
     LinkFestival *festival;
     // Set when a communication error is found, so that the field shows it, and cleared with the error
     u8 netErrorPending;
@@ -55,7 +55,8 @@ struct GameSystem {
 extern const GameProcFunctions GAMESYSTEM_PROC_FUNCTIONS;
 extern GameSystem *g_GameSystem;
 
-GameSystemProcData *GameSystem_CreateProcData(GameEntryPoint entryPoint, u16 zoneId, VecFx32 *spawnPos, s16 rotation);
+GameSystemProcData *GameSystem_CreateProcData(GameEntryPoint entryPoint, u16 zoneId, VecFx32 *spawnPosition,
+                                              s16 rotation);
 Field *GSYS_GetField(GameSystem *gsys);
 // A VBlank task that draws from the random generator, which the anti-piracy checks add when they fail, and how many
 // they added
@@ -67,7 +68,7 @@ PlayerState *GSYS_GetPlayerState(GameSystem *gsys);
 GameCommSys *GSYS_GetGameCommSystem(GameSystem *gsys);
 GameData *GSYS_GetGameData(GameSystem *gsys);
 LinkFestival *GSYS_GetLinkFestival(GameSystem *gsys);
-BOOL GSYS_GetProcMgrState(GameSystem *gsys);
+BOOL GSYS_GetProcManagerState(GameSystem *gsys);
 BOOL GSYS_GetEventRunningFlag(GameSystem *gsys);
 // Whether an event is running
 BOOL GSYS_CheckNowEvent(GameSystem *gsys);
@@ -81,8 +82,8 @@ u8 GSYS_IsGameCommPaused(GameSystem *gsys);
 u32 GSYS_IsCGearOn(GameSystem *gsys);
 void GSYS_SetCGearOn(GameSystem *gsys, u32 value);
 BOOL GSYS_IsLowBatteryCGearOff(GameSystem *gsys);
-ISS *GameSystem_GetISS(GameSystem *gsys);
-u32 getStatusOfFesMission(LinkFestival *festival);
+ISS *GameSystem_GetInteractiveSound(GameSystem *gsys);
+u32 getStatusOfFunfestMission(LinkFestival *festival);
 
 void GSYS_SetEventProvider(GameSystem *gsys, GameEventProvider provider, void *data);
 GameEvent *GSYS_GetNowEvent(GameSystem *gsys);
@@ -92,6 +93,6 @@ void GSYS_ClearLowBatteryCGearOff(GameSystem *gsys);
 void GSYS_SetField(GameSystem *gsys, Field *field);
 
 // Overlay 36's field map process (fieldmap_proc.c), declared here until its header has it
-extern const GameProcFunctions FIELDMAP_PROC_FUNCS;
+extern const GameProcFunctions FIELD_MAP_PROC_FUNCS;
 
 #endif // POKEBW2_SYSTEM_GAME_GAME_SYSTEM_H

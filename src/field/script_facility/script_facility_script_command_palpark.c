@@ -40,10 +40,10 @@ static BOOL ScriptCommand_Palpark_GetInfo(VM *vm, FieldScriptEnv *env) {
 
     switch (info) {
     case PALETTE_PARK_INFO_RESULT:
-        *var = TrainerGameInfo_GetPalParkResult(gameInfo);
+        *var = TrainerGameInfo_GetPaletteParkResult(gameInfo);
         break;
     case PALETTE_PARK_INFO_HIGH_SCORE:
-        *var = TrainerGameInfo_GetPalParkHighScore(gameInfo);
+        *var = TrainerGameInfo_GetPaletteParkHighScore(gameInfo);
         break;
     }
     return FALSE;

@@ -30,13 +30,13 @@ FieldTradeInput *FieldTradeInput_Create(u32 heapId, u32 offerIndex) {
     input = GFL_HeapAllocate(heapId, sizeof(FieldTradeInput), TRUE, "fld_trade.c", 0x5f);
     input->heapId = heapId;
     input->offerIndex = offerIndex;
-    input->offerData = GFL_ArcSysReadHeapNewRange(0xa3, offerIndex, heapId, 0, sizeof(FieldTradeOfferData));
+    input->offerData = GFL_ArcSystemReadHeapNewRange(0xa3, offerIndex, heapId, 0, sizeof(FieldTradeOfferData));
     input->tradeData = GFL_HeapAllocate(heapId, sizeof(PartyPkm), FALSE, "fld_trade.c", 0x67);
     input->trainer = PlayerInfo_Create(heapId);
     PlayerInfo_Init(input->trainer);
     nameBuf = FieldTradeInput_LoadName(heapId, input->offerData->nameMessageId);
-    GFL_StrBufStoreString(nameBuf, name, 0x80);
-    GFL_StrBufFree(nameBuf);
+    GFL_StringBufStoreString(nameBuf, name, 0x80);
+    GFL_StringBufFree(nameBuf);
     copyTrainerName(input->trainer, name);
     setTrainerGender(input->trainer, input->offerData->trainerGender);
     return input;
@@ -65,9 +65,9 @@ StrBuf *FieldTradeInput_LoadName(u32 heapId, u32 messageId) {
     MsgData *msgData;
     StrBuf *name;
 
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TRADE_NAMES, heapId);
-    name = GFL_MsgDataLoadStrbufNew(msgData, messageId);
-    GFL_MsgDataFree(msgData);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TRADE_NAMES, heapId);
+    name = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
+    GFL_MessageDataFree(msgData);
     return name;
 }
 
@@ -82,91 +82,91 @@ void EventFieldTrade_CreatePkm(GameData *gameData, HeapID heapId, PartyPkm *pkm,
     }
     pid = PML_GenPID(offer->trainerId, (u16)offer->species, (u16)offer->form, sexMode, offer->abilitySlot,
                      PID_RARE_NEVER);
-    PokeParty_CreatePkm(pkm, (u16)offer->species, (u16)offer->level, offer->trainerId, PKM_IVS_RANDOM, pid);
-    PokeParty_SetParam(pkm, PKM_PARAM_FORM, offer->form);
+    PokemonParty_CreatePkm(pkm, (u16)offer->species, (u16)offer->level, offer->trainerId, PKM_IVS_RANDOM, pid);
+    PokemonParty_SetParam(pkm, PKM_PARAM_FORM, offer->form);
     EventFieldTrade_DebugLogPkm(pkm);
 
     name = FieldTradeInput_LoadName(heapId, offer->nicknameMessageId);
-    PokeParty_SetParam(pkm, PKM_PARAM_NICKNAME, (u32)name);
-    GFL_StrBufFree(name);
+    PokemonParty_SetParam(pkm, PKM_PARAM_NICKNAME, (u32)name);
+    GFL_StringBufFree(name);
 
     if (offer->ivs[0] != FIELD_TRADE_VALUE_RANDOM) {
-        PokeParty_SetParam(pkm, PKM_PARAM_IV_HP, offer->ivs[0]);
+        PokemonParty_SetParam(pkm, PKM_PARAM_IV_HP, offer->ivs[0]);
     }
     if (offer->ivs[1] != FIELD_TRADE_VALUE_RANDOM) {
-        PokeParty_SetParam(pkm, PKM_PARAM_IV_ATTACK, offer->ivs[1]);
+        PokemonParty_SetParam(pkm, PKM_PARAM_IV_ATTACK, offer->ivs[1]);
     }
     if (offer->ivs[2] != FIELD_TRADE_VALUE_RANDOM) {
-        PokeParty_SetParam(pkm, PKM_PARAM_IV_DEFENSE, offer->ivs[2]);
+        PokemonParty_SetParam(pkm, PKM_PARAM_IV_DEFENSE, offer->ivs[2]);
     }
     if (offer->ivs[3] != FIELD_TRADE_VALUE_RANDOM) {
-        PokeParty_SetParam(pkm, PKM_PARAM_IV_SPEED, offer->ivs[3]);
+        PokemonParty_SetParam(pkm, PKM_PARAM_IV_SPEED, offer->ivs[3]);
     }
     if (offer->ivs[4] != FIELD_TRADE_VALUE_RANDOM) {
-        PokeParty_SetParam(pkm, PKM_PARAM_IV_SP_ATTACK, offer->ivs[4]);
+        PokemonParty_SetParam(pkm, PKM_PARAM_IV_SP_ATTACK, offer->ivs[4]);
     }
     if (offer->ivs[5] != FIELD_TRADE_VALUE_RANDOM) {
-        PokeParty_SetParam(pkm, PKM_PARAM_IV_SP_DEFENSE, offer->ivs[5]);
+        PokemonParty_SetParam(pkm, PKM_PARAM_IV_SP_DEFENSE, offer->ivs[5]);
     }
     if (offer->abilitySlot == ABILITY_SLOT_HIDDEN) {
-        PokeParty_SetHiddenAbil(pkm, offer->species, offer->form);
+        PokemonParty_SetHiddenAbil(pkm, offer->species, offer->form);
     }
     if (offer->nature != FIELD_TRADE_VALUE_RANDOM) {
-        PokeParty_SetParam(pkm, PKM_PARAM_NATURE, offer->nature);
+        PokemonParty_SetParam(pkm, PKM_PARAM_NATURE, offer->nature);
     }
 
-    PokeParty_SetParam(pkm, PKM_PARAM_CONTEST_COOL, offer->contest[0]);
-    PokeParty_SetParam(pkm, PKM_PARAM_CONTEST_BEAUTY, offer->contest[1]);
-    PokeParty_SetParam(pkm, PKM_PARAM_CONTEST_CUTE, offer->contest[2]);
-    PokeParty_SetParam(pkm, PKM_PARAM_CONTEST_SMART, offer->contest[3]);
-    PokeParty_SetParam(pkm, PKM_PARAM_CONTEST_TOUGH, offer->contest[4]);
-    PokeParty_SetParam(pkm, PKM_PARAM_ITEM, offer->heldItem);
+    PokemonParty_SetParam(pkm, PKM_PARAM_CONTEST_COOL, offer->contest[0]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_CONTEST_BEAUTY, offer->contest[1]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_CONTEST_CUTE, offer->contest[2]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_CONTEST_SMART, offer->contest[3]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_CONTEST_TOUGH, offer->contest[4]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, offer->heldItem);
 
     name = FieldTradeInput_LoadName(heapId, offer->nameMessageId);
-    PokeParty_SetParam(pkm, PKM_PARAM_OT_NAME, (u32)name);
-    GFL_StrBufFree(name);
-    PokeParty_SetParam(pkm, PKM_PARAM_OT_GENDER, offer->trainerGender);
-    PokeParty_SetParam(pkm, PKM_PARAM_REGION, offer->region);
-    PokeParty_SetupMetData(pkm, 1, GetGameDataPlayerInfo(gameData), 0x7532, heapId);
-    PokeParty_SetParam(pkm, PKM_PARAM_HAPPINESS, 0x46);
+    PokemonParty_SetParam(pkm, PKM_PARAM_OT_NAME, (u32)name);
+    GFL_StringBufFree(name);
+    PokemonParty_SetParam(pkm, PKM_PARAM_OT_GENDER, offer->trainerGender);
+    PokemonParty_SetParam(pkm, PKM_PARAM_REGION, offer->region);
+    PokemonParty_SetupMetData(pkm, 1, GetGameDataPlayerInfo(gameData), 0x7532, heapId);
+    PokemonParty_SetParam(pkm, PKM_PARAM_HAPPINESS, 0x46);
     EventFieldTrade_DebugLogPkm(pkm);
-    PokeParty_RecalcStats(pkm);
+    PokemonParty_RecalcStats(pkm);
 }
 
 void EventFieldTrade_DebugLogPkm(PartyPkm *pkm) {
-    PokeParty_GetParam(pkm, PKM_PARAM_PID, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_ID, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_EXP, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_ABILITY, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_NATURE, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_MARKINGS, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_REGION, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_EV_HP, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_EV_ATTACK, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_EV_DEFENSE, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_EV_SPEED, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_EV_SP_ATTACK, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_EV_SP_DEFENSE, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_CONTEST_COOL, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_CONTEST_BEAUTY, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_CONTEST_CUTE, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_CONTEST_SMART, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_CONTEST_TOUGH, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_CONTEST_SHEEN, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_IV_HP, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_IV_ATTACK, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_IV_DEFENSE, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_IV_SPEED, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_IV_SP_ATTACK, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_IV_SP_DEFENSE, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_OT_GENDER, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
-    PokeParty_GetParam(pkm, PKM_PARAM_EGG_LOCATION, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_ID, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_EXP, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_ABILITY, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_NATURE, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_MARKINGS, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_REGION, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_EV_HP, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_EV_ATTACK, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_EV_DEFENSE, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_EV_SPEED, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_EV_SP_ATTACK, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_EV_SP_DEFENSE, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_CONTEST_COOL, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_CONTEST_BEAUTY, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_CONTEST_CUTE, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_CONTEST_SMART, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_CONTEST_TOUGH, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_CONTEST_SHEEN, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_IV_HP, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_IV_ATTACK, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_IV_DEFENSE, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_IV_SPEED, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_IV_SP_ATTACK, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_IV_SP_DEFENSE, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_OT_GENDER, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_EGG_LOCATION, NULL);
 }
 
 void FieldTradeInput_DumpTradeData(FieldTradeOfferData *param) {
@@ -198,7 +198,7 @@ GameEventReturnCode EventFieldTrade_Callback(GameEvent *event, u32 *state, void 
     gameData = work->gameData;
     party = work->party;
     field = GSYS_GetField(gsys);
-    pkm = PokeParty_GetPkm(party, work->partyIndex);
+    pkm = PokemonParty_GetPkm(party, work->partyIndex);
 
     switch (*state) {
     case FIELD_TRADE_STEP_CREATE_OFFER:
@@ -217,14 +217,14 @@ GameEventReturnCode EventFieldTrade_Callback(GameEvent *event, u32 *state, void 
         work->tradeTrainer = work->input->trainer;
         work->tradePkm = work->input->tradeData;
         GameEvent_ChainNext(event, EventFieldSubprocessTransition_Create(gsys, field, OVERLAY_ID(194),
-                                                                         &POKEMONTRADE_IRCDEMO_PROC_FUNCTIONS,
+                                                                         &POKEMON_TRADE_IRCDEMO_PROC_FUNCTIONS,
                                                                          work->subprocessData));
         *state = FIELD_TRADE_STEP_UPDATE_PARTY;
         break;
     case FIELD_TRADE_STEP_UPDATE_PARTY:
         copyPkmIntoPartyBlk(party, work->partyIndex, work->input->tradeData);
         pokedex = GameData_GetPokedex(gameData);
-        PokeDex_RegistPkm(pokedex, work->input->tradeData);
+        PokemonDex_RegistPkm(pokedex, work->input->tradeData);
         addPkmToDex(pokedex, work->input->tradeData);
         *state = FIELD_TRADE_STEP_FINISH;
         break;

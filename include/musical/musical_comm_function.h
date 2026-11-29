@@ -11,23 +11,23 @@
 
 // mus_comm_func.c, overlay 211, which the ROM names: the musical's communication between the players of a show
 
-void MusComm_Boot(HeapID heapId, GameSystem *gsys, GameCommSys *comm, u16 value);
-void MusComm_Quit(MusCommWork *comm);
-void MusComm_UpdateRole(MusCommWork *comm);
-void MusComm_RegisterCommands(MusCommWork *comm);
+void MusicalComm_Boot(HeapID heapId, GameSystem *gsys, GameCommSys *comm, u16 value);
+void MusicalComm_Quit(MusCommWork *comm);
+void MusicalComm_UpdateRole(MusCommWork *comm);
+void MusicalComm_RegisterCommands(MusCommWork *comm);
 void MusicalComm_SetUp(MusCommWork *comm, PlayerInfo *info, BoxPkm *pkm, GameCommSys *gameComm, Ov210Work *ov210,
                        HeapID heapId);
 // Sends a timing number to synchronize on, and whether the others reached it (or the connection failed)
-void MusComm_SendTiming(MusCommWork *comm, u8 timing);
-BOOL MusComm_IsTimingReached(MusCommWork *comm, u8 timing);
+void MusicalComm_SendTiming(MusCommWork *comm, u8 timing);
+BOOL MusicalComm_IsTimingReached(MusCommWork *comm, u8 timing);
 void MusicalComm_StartSendingSound(MusCommWork *comm);
 // Whether the sound data has all arrived
-BOOL MusComm_IsSoundReceived(MusCommWork *comm);
-PlayerInfo *MusComm_GetPlayerInfo(MusCommWork *comm, u8 index);
+BOOL MusicalComm_IsSoundReceived(MusCommWork *comm);
+PlayerInfo *MusicalComm_GetPlayerInfo(MusCommWork *comm, u8 index);
 BoxPkm *MusicalComm_GetPlayerPkm(MusCommWork *comm, u8 index);
 MusicalPoke *MusicalComm_GetPokemonByPosition(MusCommWork *comm, u8 index);
 BOOL MusicalComm_IsProgramReceived(MusCommWork *comm);
-BOOL MusComm_IsScriptReceived(MusCommWork *comm);
+BOOL MusicalComm_IsScriptReceived(MusCommWork *comm);
 u8 MusicalComm_GetSelfPosition(MusCommWork *comm);
 // The players' props on the stage: asks to use one, and whether it was sent; the prop each Pokémon uses (10 for
 // none), which is then cleared; the position of the Pokémon in the limelight (4 or more for none), cleared with
@@ -43,7 +43,7 @@ u8 MusicalComm_GetPlayerPosition(MusCommWork *comm, u8 index);
 u16 *MusicalComm_GetPlayerMusicalId(MusCommWork *comm, u8 index);
 BOOL MusicalComm_IsParent(MusCommWork *comm);
 BOOL MusicalComm_AreAllInfoReceived(MusCommWork *comm);
-BOOL MusComm_AreAllPokesReceived(MusCommWork *comm);
+BOOL MusicalComm_AreAllPokesReceived(MusCommWork *comm);
 void MusicalComm_BeginDataTiming(MusCommWork *comm, u32 programPoints, u32 programNpcs);
 void MusicalComm_BeginProgramTiming(MusCommWork *comm);
 void MusicalComm_BeginSendPokemon(MusCommWork *comm, MusicalPoke *poke);
@@ -51,11 +51,11 @@ u32 MusicalComm_GetProgramPoints(MusCommWork *comm);
 u32 MusicalComm_GetProgramNpcs(MusCommWork *comm);
 u8 MusicalComm_GetPlayerEquip(MusCommWork *comm, u8 index, u8 equip);
 // The network init data, which overlay 174 gets as a number
-const GFLNetInitData *MusComm_GetNetInitData(GameData *gameData);
+const GFLNetInitData *MusicalComm_GetNetInitData(GameData *gameData);
 // Its GameCommSys callbacks for GAME_COMM_NO_MUSICAL (see game_comm.c)
-void *MusComm_Init(u32 *seq, void *param);
-BOOL MusComm_Exit(u32 *seq, void *param, void *work);
-BOOL MusComm_ExitWait(u32 *seq, void *param, void *work);
-void MusComm_Update(u32 *seq, void *param, void *work);
+void *MusicalComm_Init(u32 *seq, void *param);
+BOOL MusicalComm_Exit(u32 *seq, void *param, void *work);
+BOOL MusicalComm_ExitWait(u32 *seq, void *param, void *work);
+void MusicalComm_Update(u32 *seq, void *param, void *work);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_COMM_FUNCTION_H

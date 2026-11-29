@@ -33,7 +33,7 @@ TwoChoiceMenu *TwoChoiceMenu_Create(HeapID heapId, u32 textBg, u32 priority, u32
     ArcTool *arc;
     void *file;
     NNSG2dPaletteData *paletteData;
-    UIObjResSetup setup;
+    UIObjResourceSetup setup;
     u16 *colors;
     u32 palType = PALTYPE_MAIN_BG;
     BOOL isSub;
@@ -62,13 +62,13 @@ TwoChoiceMenu *TwoChoiceMenu_Create(HeapID heapId, u32 textBg, u32 priority, u32
     }
     menu->isSub = isSub;
     menu->objPalette = objPalette;
-    GFL_BGSysClearBG(menu->frameBg);
-    GFL_BGSysClearBG(menu->textBg);
+    GFL_BGSystemClearBG(menu->frameBg);
+    GFL_BGSystemClearBG(menu->textBg);
     menu->state = TWO_CHOICE_MENU_STATE_CLOSED;
     menu->result = TWO_CHOICE_MENU_NONE;
     menu->cursor = 0;
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_APP_MENU_COMMON, menu->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_APP_MENU_COMMON, menu->heapId);
     file = GFL_HeapAllocate(menu->heapId, GFL_ArcToolGetDataLength(arc, 163), FALSE, "yesno_menu.c", 269);
     GFL_ArcToolRead(arc, 163, file);
     NNS_G2dGetUnpackedPaletteData(file, &paletteData);
@@ -80,23 +80,23 @@ TwoChoiceMenu *TwoChoiceMenu_Create(HeapID heapId, u32 textBg, u32 priority, u32
     }
     GFL_HeapFree(file);
     GFL_G2DIOLoadArcNCLRDefault(arc, 163, menu->palType, menu->framePalette * 32, 0x40, menu->heapId);
-    menu->frameChars = GFL_BGSysLoadArcNCGRDynamic(arc, 164, menu->frameBg, 0x1a0, FALSE, menu->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 165, menu->frameBg, CHAR_POS(menu->frameChars), 0x600, FALSE,
-                                           menu->heapId);
-    GFL_BGSysSetScrPaletteNo(menu->frameBg, 0, 0, 32, 11, menu->framePalette);
-    GFL_BGSysSetScrPaletteNo(menu->frameBg, 0, 11, 32, 13, menu->framePalette2);
-    GFL_BGSysLoadScr(menu->frameBg);
+    menu->frameChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 164, menu->frameBg, 0x1a0, FALSE, menu->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 165, menu->frameBg, CHAR_POSITION(menu->frameChars), 0x600, FALSE,
+                                              menu->heapId);
+    GFL_BGSystemSetScriptPaletteNumber(menu->frameBg, 0, 0, 32, 11, menu->framePalette);
+    GFL_BGSystemSetScriptPaletteNumber(menu->frameBg, 0, 11, 32, 13, menu->framePalette2);
+    GFL_BGSystemLoadScript(menu->frameBg);
     GFL_ArcToolFree(arc);
     TwoChoiceMenu_LoadPalette(menu->palType, menu->framePalette, menu->palettes[0]);
     TwoChoiceMenu_LoadPalette(menu->palType, menu->framePalette2, menu->palettes[0]);
-    GFL_BGSysSetBGEnabled(menu->frameBg, FALSE);
+    GFL_BGSystemSetBGEnabled(menu->frameBg, FALSE);
 
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, menu->palType, menu->textPalette * 32, 0x20, menu->heapId);
-    menu->firstWindow = BmpWin_CreateDynamic(menu->textBg, 0, 5, 32, 6, menu->textPalette, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(menu->firstWindow), 0);
-    menu->secondWindow = BmpWin_CreateDynamic(menu->textBg, 0, 11, 32, 6, menu->textPalette, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(menu->secondWindow), 0);
-    GFL_BGSysSetBGEnabled(menu->textBg, FALSE);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, menu->palType, menu->textPalette * 32, 0x20, menu->heapId);
+    menu->firstWindow = BmpWindow_CreateDynamic(menu->textBg, 0, 5, 32, 6, menu->textPalette, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(menu->firstWindow), 0);
+    menu->secondWindow = BmpWindow_CreateDynamic(menu->textBg, 0, 11, 32, 6, menu->textPalette, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(menu->secondWindow), 0);
+    GFL_BGSystemSetBGEnabled(menu->textBg, FALSE);
 
     setup.vramType = menu->isSub;
     setup.flags = 0;
@@ -108,19 +108,19 @@ TwoChoiceMenu *TwoChoiceMenu_Create(HeapID heapId, u32 textBg, u32 priority, u32
     setup.paletteOffset = menu->objPalette;
     setup.paletteStart = 0;
     setup.paletteCount = 5;
-    UIObjRes_Load(&menu->objRes, &setup, menu->unit, menu->heapId);
+    UIObjResource_Load(&menu->objResource, &setup, menu->unit, menu->heapId);
     for (i = 0; i < TWO_CHOICE_MENU_ACTORS; i++) {
-        menu->actors[i] =
-            UIObjRes_CreateActor(&menu->objRes, menu->unit, TwoChoiceMenu_GetActorPosition(menu->cursor, i, 0),
-                                 TwoChoiceMenu_GetActorPosition(menu->cursor, i, 1), i, menu->heapId);
-        ClActor_SetBgPriority(menu->actors[i], menu->actorPriority);
-        ClActor_SetVisible(menu->actors[i], FALSE);
-        ClActor_SetAutoAnim(menu->actors[i], FALSE);
+        menu->actors[i] = UIObjResource_CreateActor(
+            &menu->objResource, menu->unit, TwoChoiceMenu_GetActorPosition(menu->cursor, i, 0),
+            TwoChoiceMenu_GetActorPosition(menu->cursor, i, 1), i, menu->heapId);
+        CellActor_SetBgPriority(menu->actors[i], menu->actorPriority);
+        CellActor_SetVisible(menu->actors[i], FALSE);
+        CellActor_SetAutoAnim(menu->actors[i], FALSE);
     }
     if (menu->isSub == FALSE) {
-        GFL_BGSysSetBGEnabledA(0x10, TRUE);
+        GFL_BGSystemSetBGEnabledA(0x10, TRUE);
     } else {
-        GFL_BGSysSetBGEnabledB(0x10, TRUE);
+        GFL_BGSystemSetBGEnabledB(0x10, TRUE);
     }
     return menu;
 }
@@ -129,12 +129,12 @@ void TwoChoiceMenu_Free(TwoChoiceMenu *menu) {
     u8 i;
 
     for (i = 0; i < TWO_CHOICE_MENU_ACTORS; i++) {
-        ClActor_Delete(menu->actors[i]);
+        CellActor_Delete(menu->actors[i]);
     }
-    UIObjRes_Free(&menu->objRes);
-    BmpWin_Free(menu->firstWindow);
-    BmpWin_Free(menu->secondWindow);
-    GFL_BGSysFreeCharMemory(menu->frameBg, CHAR_POS(menu->frameChars), CHAR_SIZE(menu->frameChars));
+    UIObjResource_Free(&menu->objResource);
+    BmpWindow_Free(menu->firstWindow);
+    BmpWindow_Free(menu->secondWindow);
+    GFL_BGSystemFreeCharMemory(menu->frameBg, CHAR_POSITION(menu->frameChars), CHAR_SIZE(menu->frameChars));
     GFL_HeapFree(menu);
 }
 
@@ -147,41 +147,41 @@ void TwoChoiceMenu_Open(TwoChoiceMenu *menu, StrBuf *first, StrBuf *second) {
     menu->result = TWO_CHOICE_MENU_NONE;
     menu->cursor = 0;
     for (i = 0; i < TWO_CHOICE_MENU_ACTORS; i++) {
-        ClActorPos pos;
+        CellActorPosition pos;
 
         pos.x = TwoChoiceMenu_GetActorPosition(menu->cursor, i, 0);
         pos.y = TwoChoiceMenu_GetActorPosition(menu->cursor, i, 1);
-        ClActor_SetSurfacePos(menu->actors[i], &pos, menu->isSub);
+        CellActor_SetSurfacePosition(menu->actors[i], &pos, menu->isSub);
     }
     TwoChoiceMenu_LoadPalette(menu->palType, menu->framePalette, menu->palettes[0]);
     TwoChoiceMenu_LoadPalette(menu->palType, menu->framePalette2, menu->palettes[0]);
-    GFL_BGSysSetBGEnabled(menu->frameBg, TRUE);
+    GFL_BGSystemSetBGEnabled(menu->frameBg, TRUE);
 
-    GFL_BitmapFill(BmpWin_GetBitmap(menu->firstWindow), 0);
-    GFL_BitmapFill(BmpWin_GetBitmap(menu->secondWindow), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(menu->firstWindow), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(menu->secondWindow), 0);
     width = GFL_FontGetBlockWidth(first, menu->font, 0);
     x = (256 - width) / 2;
-    PrintQueue_PrintColor(menu->queue, BmpWin_GetBitmap(menu->firstWindow), x, 16, first, menu->font,
+    PrintQueue_PrintColor(menu->queue, BmpWindow_GetBitmap(menu->firstWindow), x, 16, first, menu->font,
                           PRINT_COLOR(15, 2, 0));
     width = GFL_FontGetBlockWidth(second, menu->font, 0);
     x = (256 - width) / 2;
-    PrintQueue_PrintColor(menu->queue, BmpWin_GetBitmap(menu->secondWindow), x, 16, second, menu->font,
+    PrintQueue_PrintColor(menu->queue, BmpWindow_GetBitmap(menu->secondWindow), x, 16, second, menu->font,
                           PRINT_COLOR(15, 2, 0));
     menu->firstSent = FALSE;
     menu->secondSent = FALSE;
-    GFL_BGSysSetBGEnabled(menu->textBg, TRUE);
-    if (!menu->firstSent && !PrintQueue_IsBitmapPending(menu->queue, BmpWin_GetBitmap(menu->firstWindow))) {
-        BmpWin_Transfer(menu->firstWindow);
+    GFL_BGSystemSetBGEnabled(menu->textBg, TRUE);
+    if (!menu->firstSent && !PrintQueue_IsBitmapPending(menu->queue, BmpWindow_GetBitmap(menu->firstWindow))) {
+        BmpWindow_Transfer(menu->firstWindow);
         menu->firstSent = TRUE;
     }
-    if (!menu->secondSent && !PrintQueue_IsBitmapPending(menu->queue, BmpWin_GetBitmap(menu->secondWindow))) {
-        BmpWin_Transfer(menu->secondWindow);
+    if (!menu->secondSent && !PrintQueue_IsBitmapPending(menu->queue, BmpWindow_GetBitmap(menu->secondWindow))) {
+        BmpWindow_Transfer(menu->secondWindow);
         menu->secondSent = TRUE;
     }
     if (!GCTX_HIDIsUsingTouch()) {
         for (i = 0; i < TWO_CHOICE_MENU_ACTORS; i++) {
-            ClActor_SetVisible(menu->actors[i], TRUE);
-            ClActor_SetAutoAnim(menu->actors[i], TRUE);
+            CellActor_SetVisible(menu->actors[i], TRUE);
+            CellActor_SetAutoAnim(menu->actors[i], TRUE);
         }
     }
 }
@@ -189,15 +189,15 @@ void TwoChoiceMenu_Open(TwoChoiceMenu *menu, StrBuf *first, StrBuf *second) {
 void TwoChoiceMenu_Close(TwoChoiceMenu *menu) {
     u8 i;
 
-    GFL_BGSysSetBGEnabled(menu->frameBg, FALSE);
-    GFL_BGSysSetBGEnabled(menu->textBg, FALSE);
-    GFL_BitmapFill(BmpWin_GetBitmap(menu->firstWindow), 0);
-    GFL_BitmapFill(BmpWin_GetBitmap(menu->secondWindow), 0);
-    BmpWin_Transfer(menu->firstWindow);
-    BmpWin_Transfer(menu->secondWindow);
+    GFL_BGSystemSetBGEnabled(menu->frameBg, FALSE);
+    GFL_BGSystemSetBGEnabled(menu->textBg, FALSE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(menu->firstWindow), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(menu->secondWindow), 0);
+    BmpWindow_Transfer(menu->firstWindow);
+    BmpWindow_Transfer(menu->secondWindow);
     for (i = 0; i < TWO_CHOICE_MENU_ACTORS; i++) {
-        ClActor_SetVisible(menu->actors[i], FALSE);
-        ClActor_SetAutoAnim(menu->actors[i], FALSE);
+        CellActor_SetVisible(menu->actors[i], FALSE);
+        CellActor_SetAutoAnim(menu->actors[i], FALSE);
     }
     menu->state = TWO_CHOICE_MENU_STATE_CLOSED;
 }
@@ -223,7 +223,7 @@ void TwoChoiceMenu_Main(TwoChoiceMenu *menu) {
         BOOL decided = FALSE;
 
         if (keys & PAD_BUTTON_B) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL2);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL2);
             menu->result = TWO_CHOICE_MENU_SECOND;
             decided = TRUE;
             GCTX_HIDSetUsingTouch(FALSE);
@@ -233,10 +233,10 @@ void TwoChoiceMenu_Main(TwoChoiceMenu *menu) {
 
             if (keys & PAD_BUTTON_A) {
                 if (menu->cursor == 0) {
-                    GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                    GFL_SoundSEPlay(SEQ_SE_DECIDE2);
                     menu->result = TWO_CHOICE_MENU_FIRST;
                 } else {
-                    GFL_SndSEPlay(SEQ_SE_CANCEL2);
+                    GFL_SoundSEPlay(SEQ_SE_CANCEL2);
                     menu->result = TWO_CHOICE_MENU_SECOND;
                 }
                 decided = TRUE;
@@ -253,13 +253,13 @@ void TwoChoiceMenu_Main(TwoChoiceMenu *menu) {
             }
             if (moved) {
                 for (i = 0; i < TWO_CHOICE_MENU_ACTORS; i++) {
-                    ClActorPos pos;
+                    CellActorPosition pos;
 
                     pos.x = TwoChoiceMenu_GetActorPosition(menu->cursor, i, 0);
                     pos.y = TwoChoiceMenu_GetActorPosition(menu->cursor, i, 1);
-                    ClActor_SetSurfacePos(menu->actors[i], &pos, menu->isSub);
+                    CellActor_SetSurfacePosition(menu->actors[i], &pos, menu->isSub);
                 }
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
         }
         if (!decided && touched) {
@@ -272,10 +272,10 @@ void TwoChoiceMenu_Main(TwoChoiceMenu *menu) {
 
             if (hit != TOUCH_RECT_NONE) {
                 if (hit == 0) {
-                    GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                    GFL_SoundSEPlay(SEQ_SE_DECIDE2);
                     menu->result = TWO_CHOICE_MENU_FIRST;
                 } else if (hit == 1) {
-                    GFL_SndSEPlay(SEQ_SE_CANCEL2);
+                    GFL_SoundSEPlay(SEQ_SE_CANCEL2);
                     menu->result = TWO_CHOICE_MENU_SECOND;
                 }
                 decided = TRUE;
@@ -284,16 +284,16 @@ void TwoChoiceMenu_Main(TwoChoiceMenu *menu) {
         }
         if (!decided && GCTX_HIDIsUsingTouch() == TRUE && keys != 0) {
             for (i = 0; i < TWO_CHOICE_MENU_ACTORS; i++) {
-                ClActor_SetVisible(menu->actors[i], TRUE);
-                ClActor_SetAutoAnim(menu->actors[i], TRUE);
+                CellActor_SetVisible(menu->actors[i], TRUE);
+                CellActor_SetAutoAnim(menu->actors[i], TRUE);
             }
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             GCTX_HIDSetUsingTouch(FALSE);
         }
         if (decided) {
             for (i = 0; i < TWO_CHOICE_MENU_ACTORS; i++) {
-                ClActor_SetVisible(menu->actors[i], FALSE);
-                ClActor_SetAutoAnim(menu->actors[i], FALSE);
+                CellActor_SetVisible(menu->actors[i], FALSE);
+                CellActor_SetAutoAnim(menu->actors[i], FALSE);
             }
             menu->state = TWO_CHOICE_MENU_STATE_FLASHING;
             menu->flashPalette = 0;
@@ -319,12 +319,12 @@ void TwoChoiceMenu_Main(TwoChoiceMenu *menu) {
     }
 
     if (menu->state != TWO_CHOICE_MENU_STATE_CLOSED) {
-        if (!menu->firstSent && !PrintQueue_IsBitmapPending(menu->queue, BmpWin_GetBitmap(menu->firstWindow))) {
-            BmpWin_Transfer(menu->firstWindow);
+        if (!menu->firstSent && !PrintQueue_IsBitmapPending(menu->queue, BmpWindow_GetBitmap(menu->firstWindow))) {
+            BmpWindow_Transfer(menu->firstWindow);
             menu->firstSent = TRUE;
         }
-        if (!menu->secondSent && !PrintQueue_IsBitmapPending(menu->queue, BmpWin_GetBitmap(menu->secondWindow))) {
-            BmpWin_Transfer(menu->secondWindow);
+        if (!menu->secondSent && !PrintQueue_IsBitmapPending(menu->queue, BmpWindow_GetBitmap(menu->secondWindow))) {
+            BmpWindow_Transfer(menu->secondWindow);
             menu->secondSent = TRUE;
         }
     }

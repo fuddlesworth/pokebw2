@@ -60,7 +60,7 @@ enum {
 // The directions of turning the page
 enum {
     PAGE_NEXT,
-    PAGE_PREV,
+    PAGE_PREVIOUS,
 };
 
 // Where LoadPalette loads colors
@@ -220,7 +220,7 @@ u32 BeaconDetailSub_Input(BeaconDetailWork *work) {
         return BEACON_DETAIL_SEQUENCE_FADE_OUT;
     }
     if (touched == TOUCHBAR_ICON_UP && work->index != 0) {
-        BeaconDetailSub_TurnPage(work, PAGE_PREV);
+        BeaconDetailSub_TurnPage(work, PAGE_PREVIOUS);
         return BEACON_DETAIL_SEQUENCE_WAIT;
     }
     if (touched == TOUCHBAR_ICON_DOWN && work->index < work->count - 1) {
@@ -256,7 +256,7 @@ static BOOL BeaconDetailSub_IsMarkerTouched(BeaconDetailWork *work) {
 }
 
 static void BeaconDetailSub_PlaySE(u32 se) {
-    GFL_SndSEPlay(se);
+    GFL_SoundSEPlay(se);
 }
 
 static void BeaconDetailSub_LoadPalette(const void *src, u32 dest, u16 offset, u32 count) {
@@ -327,8 +327,8 @@ static void BeaconDetailSub_SetRecentWords(const GameBeacon *beacon, WordSet *wo
     case GAME_BEACON_RECENT_TRAINER: {
         u16 trainer = GameBeacon_GetRecentTrainer(beacon);
 
-        loadTrainerTypeToStrbuf(wordSet, 0, trainer);
-        loadTrainerNamesToStrbuf(wordSet, 1, trainer);
+        loadTrainerTypeToStringBuffer(wordSet, 0, trainer);
+        loadTrainerNamesToStringBuffer(wordSet, 1, trainer);
         break;
     }
     case GAME_BEACON_RECENT_LEADER:
@@ -341,36 +341,36 @@ static void BeaconDetailSub_SetRecentWords(const GameBeacon *beacon, WordSet *wo
         if (zone >= ZONE_COUNT) {
             zone = ZONE_ROUTE_1;
         }
-        loadLocationNameToStrbuf(wordSet, 0, GetZoneLocationNameIdx(zone, version));
+        loadLocationNameToStringBuffer(wordSet, 0, GetZoneLocationNameIdx(zone, version));
         break;
     }
     }
 }
 
 static void BeaconDetailSub_SetActorAnim(CellActor *actor, u8 anim) {
-    ClActor_SetSequence(actor, anim);
-    ClActor_RestartAnim(actor);
+    CellActor_SetSequence(actor, anim);
+    CellActor_RestartAnim(actor);
 }
 
 static void BeaconDetailSub_SetActorPosition(CellActor *actor, s16 x, s16 y, u16 surface) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
     pos.x = x;
     pos.y = y;
-    ClActor_SetSurfacePos(actor, &pos, surface);
+    CellActor_SetSurfacePosition(actor, &pos, surface);
 }
 
 // Loads a message into the text buffer, with the words set
 static void BeaconDetailSub_FormatMessage(BeaconDetailWork *work, u8 messageId) {
-    GFL_MsgDataLoadStrbuf(work->msgData, messageId, work->formatBuf);
-    GFL_WordSetFormatStrbuf(work->wordSet, work->textBuf, work->formatBuf);
+    GFL_MessageDataLoadStringBuffer(work->msgData, messageId, work->formatBuf);
+    GFL_WordSetFormatStringBuffer(work->wordSet, work->textBuf, work->formatBuf);
 }
 
 // Gives the map's trainer the characters and the palette of a view
 static void BeaconDetailSub_SetMapTrainer(BeaconDetailWork *work, u8 view) {
     u8 color;
 
-    ClActSys_ReplaceCharData(work->unionResource.chars, work->unionChars[view].data);
+    CellActorSystem_ReplaceCharData(work->unionResource.chars, work->unionChars[view].data);
     color = sBeaconDetailUnionPalettes[view] * 16;
     BeaconDetailSub_LoadPalette(&work->unionPalette.raw[color], PALETTE_OBJ_MAIN, 10 * 16, 16);
 }
@@ -380,32 +380,32 @@ static void BeaconDetailSub_DrawLabels(BeaconDetailWork *work) {
     int j;
 
     for (i = 0; i < 4; i++) {
-        GFL_MsgDataLoadStrbuf(work->msgData, BeaconDetail_Text_Name + i, work->formatBuf);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BeaconDetail_Text_Name + i, work->formatBuf);
         for (j = 0; j < BEACON_DETAIL_PANEL_COUNT; j++) {
             BeaconDetailPanel *panel = &work->panels[j];
 
             GFL_BitmapFill(panel->windows[i].bitmap, sBeaconDetailRowStyles[i % 2].background);
             BeaconDetailSub_Print(work, &panel->windows[i], 0, 0, work->formatBuf, sBeaconDetailRowStyles[i % 2].color);
-            BmpWin_TransferNow(panel->windows[i].window);
+            BmpWindow_TransferNow(panel->windows[i].window);
         }
     }
-    GFL_MsgDataLoadStrbuf(work->msgData, BeaconDetail_Text_From, work->formatBuf);
+    GFL_MessageDataLoadStringBuffer(work->msgData, BeaconDetail_Text_From, work->formatBuf);
     for (i = 0; i < BEACON_DETAIL_PANEL_COUNT; i++) {
         BeaconDetailPanel *panel = &work->panels[i];
 
         GFL_BitmapFill(panel->windows[BEACON_DETAIL_WINDOW_FROM].bitmap, 3);
         BeaconDetailSub_Print(work, &panel->windows[BEACON_DETAIL_WINDOW_FROM], 0, 0, work->formatBuf,
                               PRINT_COLOR(15, 14, 3));
-        BmpWin_TransferNow(panel->windows[BEACON_DETAIL_WINDOW_FROM].window);
+        BmpWindow_TransferNow(panel->windows[BEACON_DETAIL_WINDOW_FROM].window);
     }
-    GFL_MsgDataLoadStrbuf(work->msgData, BeaconDetail_Text_NumberTimesThankedNumber, work->formatBuf);
+    GFL_MessageDataLoadStringBuffer(work->msgData, BeaconDetail_Text_NumberTimesThankedNumber, work->formatBuf);
     for (i = 0; i < BEACON_DETAIL_PANEL_COUNT; i++) {
         BeaconDetailPanel *panel = &work->panels[i];
 
         GFL_BitmapFill(panel->windows[BEACON_DETAIL_WINDOW_COUNTS].bitmap, 3);
         BeaconDetailSub_Print(work, &panel->windows[BEACON_DETAIL_WINDOW_COUNTS], 0, 0, work->formatBuf,
                               PRINT_COLOR(15, 14, 3));
-        BmpWin_TransferNow(panel->windows[BEACON_DETAIL_WINDOW_COUNTS].window);
+        BmpWindow_TransferNow(panel->windows[BEACON_DETAIL_WINDOW_COUNTS].window);
     }
 }
 
@@ -414,26 +414,26 @@ static void BeaconDetailSub_DrawRow(BeaconDetailWork *work, BeaconDetailWindow *
                                     u8 x, u8 width, u8 height, u8 style) {
     GFL_BitmapFillArea(window->bitmap, clearX * 8, 0, width * 8, height * 8, sBeaconDetailRowStyles[style].background);
     BeaconDetailSub_Print(work, window, x, 0, stringBuffer, sBeaconDetailRowStyles[style].color);
-    BmpWin_TransferNow(window->window);
+    BmpWindow_TransferNow(window->window);
 }
 
 static void BeaconDetailSub_SetPanelVisible(BeaconDetailWork *work, u8 page, BOOL visible) {
     BeaconDetailPanel *panel = &work->panels[page];
 
-    ClActor_SetVisible(panel->trainerActor, visible);
+    CellActor_SetVisible(panel->trainerActor, visible);
     if (panel->rankShown) {
-        ClActor_SetVisible(panel->rankActor, visible);
+        CellActor_SetVisible(panel->rankActor, visible);
     }
-    if (PMSDraw_IsDrawn(work->pmsDraw, page)) {
-        PMSDraw_SetVisible(work->pmsDraw, page, visible);
+    if (EasyChatDraw_IsDrawn(work->easyChatDraw, page)) {
+        EasyChatDraw_SetVisible(work->easyChatDraw, page, visible);
     }
-    GFL_BGSysSetBGEnabled(panel->bg, visible);
+    GFL_BGSystemSetBGEnabled(panel->bg, visible);
 }
 
 static void BeaconDetailSub_ScrollPanel(BeaconDetailPanel *panel, s16 y) {
-    GFL_BGSysMoveBG(panel->bg, BG_MOVE_SET_Y, -y);
-    BeaconDetailSub_SetActorPosition(panel->trainerActor, 220, y + 44, CLACT_SURFACE_SUB);
-    BeaconDetailSub_SetActorPosition(panel->rankActor, 200, y + 80, CLACT_SURFACE_SUB);
+    GFL_BGSystemMoveBG(panel->bg, BG_MOVE_SET_Y, -y);
+    BeaconDetailSub_SetActorPosition(panel->trainerActor, 220, y + 44, CELL_ACTOR_SURFACE_SUB);
+    BeaconDetailSub_SetActorPosition(panel->rankActor, 200, y + 80, CELL_ACTOR_SURFACE_SUB);
 }
 
 // Draws a beacon's profile into a panel
@@ -461,18 +461,18 @@ static void BeaconDetailSub_DrawPanel(BeaconDetailWork *work, GameBeacon *beacon
 
     answer = GameBeacon_GetJob(beacon);
     if (answer == BEACON_ANSWER_NONE) {
-        GFL_StrBufClear(work->textBuf);
+        GFL_StringBufClear(work->textBuf);
     } else {
-        loadJobAnswerToStrbuf(work->wordSet, 0, answer);
+        loadJobAnswerToStringBuffer(work->wordSet, 0, answer);
         BeaconDetailSub_FormatMessage(work, BeaconDetail_Text_Empty_2);
     }
     BeaconDetailSub_DrawRow(work, &panel->windows[BEACON_DETAIL_WINDOW_JOB], work->textBuf, 6, 48, 13, 2, 1);
 
     answer = GameBeacon_GetHobby(beacon);
     if (answer == BEACON_ANSWER_NONE) {
-        GFL_StrBufClear(work->textBuf);
+        GFL_StringBufClear(work->textBuf);
     } else {
-        loadHobbyNameToStrbuf(work->wordSet, 0, answer);
+        loadHobbyNameToStringBuffer(work->wordSet, 0, answer);
         BeaconDetailSub_FormatMessage(work, BeaconDetail_Text_Empty);
     }
     BeaconDetailSub_DrawRow(work, &panel->windows[BEACON_DETAIL_WINDOW_HOBBY], work->textBuf, 6, 48, 13, 2, 0);
@@ -484,8 +484,8 @@ static void BeaconDetailSub_DrawPanel(BeaconDetailWork *work, GameBeacon *beacon
     BeaconDetailSub_DrawRow(work, &panel->windows[BEACON_DETAIL_WINDOW_TIME], work->textBuf, 6, 0, 5, 2, 1);
 
     country = GameBeacon_GetCountry(beacon);
-    loadCountryToStrbuf(work->wordSet, 0, country);
-    loadCountryAreaToStrbuf(work->wordSet, 1, country, GameBeacon_GetRegion(beacon));
+    loadCountryToStringBuffer(work->wordSet, 0, country);
+    loadCountryAreaToStringBuffer(work->wordSet, 1, country, GameBeacon_GetRegion(beacon));
     BeaconDetailSub_FormatMessage(work, BeaconDetail_Text_Empty_4);
     BeaconDetailSub_DrawRow(work, &panel->windows[BEACON_DETAIL_WINDOW_HOME], work->textBuf, 0, 0, 28, 4, 0);
 
@@ -494,22 +494,23 @@ static void BeaconDetailSub_DrawPanel(BeaconDetailWork *work, GameBeacon *beacon
     BeaconDetailSub_FormatMessage(work, BeaconDetail_Text_Empty_5);
     BeaconDetailSub_DrawRow(work, &panel->windows[BEACON_DETAIL_WINDOW_COUNTS], work->textBuf, 21, 0, 6, 4, 0);
 
-    if (PMSDraw_IsDrawn(work->pmsDraw, page)) {
-        PMSDraw_Clear(work->pmsDraw, page, TRUE);
+    if (EasyChatDraw_IsDrawn(work->easyChatDraw, page)) {
+        EasyChatDraw_Clear(work->easyChatDraw, page, TRUE);
     }
     GameBeacon_GetCGearRecord(beacon, &record);
-    PMSDraw_Print(work->pmsDraw, panel->recordWindow, &record, page);
+    EasyChatDraw_Print(work->easyChatDraw, panel->recordWindow, &record, page);
 
     panel->trainerView = GameBeacon_GetTrainerViewWithGender(beacon);
-    TrGra_ReplaceClActCharsAndPalette(work->trainerArc, UnionView_GetTrainerClass(panel->trainerView),
-                                      work->trainerRes[page].chars, work->trainerRes[page].palette, work->tailHeapId);
+    TrainerGraphic_ReplaceCellActorCharsAndPalette(work->trainerArc, UnionView_GetTrainerClass(panel->trainerView),
+                                                   work->trainerResource[page].chars,
+                                                   work->trainerResource[page].palette, work->tailHeapId);
 
     rank = GameBeacon_GetSurveyRank(beacon);
     if (rank == 0) {
-        ClActor_SetVisible(panel->rankActor, FALSE);
+        CellActor_SetVisible(panel->rankActor, FALSE);
     } else {
         BeaconDetailSub_SetActorAnim(panel->rankActor, rank + 1);
-        ClActor_SetVisible(panel->rankActor, TRUE);
+        CellActor_SetVisible(panel->rankActor, TRUE);
     }
 }
 
@@ -533,8 +534,8 @@ static void BeaconDetailSub_DrawMap(BeaconDetailWork *work) {
         work->hasPlace = FALSE;
         work->markerY = 0;
         work->markerX = work->markerY;
-        ClActor_SetVisible(work->actors[BEACON_DETAIL_ACTOR_TRAINER], FALSE);
-        ClActor_SetVisible(work->actors[BEACON_DETAIL_ACTOR_RECENT], FALSE);
+        CellActor_SetVisible(work->actors[BEACON_DETAIL_ACTOR_TRAINER], FALSE);
+        CellActor_SetVisible(work->actors[BEACON_DETAIL_ACTOR_RECENT], FALSE);
     } else {
         work->hasPlace = TRUE;
         work->markerX = TownMapData_GetParam(work->townMapData, place, TOWNMAP_PARAM_X);
@@ -550,8 +551,8 @@ static void BeaconDetailSub_DrawMap(BeaconDetailWork *work) {
             work->markerX = 240;
         }
         BeaconDetailSub_SetActorPosition(work->actors[BEACON_DETAIL_ACTOR_TRAINER], work->markerX, work->markerY,
-                                         CLACT_SURFACE_MAIN);
-        ClActor_SetVisible(work->actors[BEACON_DETAIL_ACTOR_TRAINER], TRUE);
+                                         CELL_ACTOR_SURFACE_MAIN);
+        CellActor_SetVisible(work->actors[BEACON_DETAIL_ACTOR_TRAINER], TRUE);
         if (recent->icon) {
             // To the trainer's left, or to the right at the map's left edge
             int x = work->markerX - 24;
@@ -560,10 +561,10 @@ static void BeaconDetailSub_DrawMap(BeaconDetailWork *work) {
                 x = work->markerX + 24;
             }
             BeaconDetailSub_SetActorPosition(work->actors[BEACON_DETAIL_ACTOR_RECENT], x, work->markerY,
-                                             CLACT_SURFACE_MAIN);
+                                             CELL_ACTOR_SURFACE_MAIN);
             BeaconDetailSub_SetActorAnim(work->actors[BEACON_DETAIL_ACTOR_RECENT], recent->icon - 1);
         }
-        ClActor_SetVisible(work->actors[BEACON_DETAIL_ACTOR_RECENT], recent->icon != 0);
+        CellActor_SetVisible(work->actors[BEACON_DETAIL_ACTOR_RECENT], recent->icon != 0);
     }
 
     GFL_BitmapFill(work->infoWindow.bitmap, 15);
@@ -576,13 +577,13 @@ static void BeaconDetailSub_DrawMap(BeaconDetailWork *work) {
     BeaconDetailSub_SetRecentWords(work->beacon, work->wordSet);
     BeaconDetailSub_FormatMessage(work, recent->message);
     BeaconDetailSub_Print(work, &work->infoWindow, 0, 16, work->textBuf, PRINT_COLOR(7, 8, 15));
-    BmpWin_TransferNow(work->infoWindow.window);
+    BmpWindow_TransferNow(work->infoWindow.window);
 }
 
 // Slides the touch screen's info window up over the map, or back down
 static void BeaconDetailSub_StartMapSlide(BeaconDetailWork *work, u8 out, int *taskCount) {
     BeaconDetailMapSlideTask *slide =
-        GFL_TCBExGetData(GFL_TCBExMgrAddTask(work->tcbManager, BeaconDetailSub_MapSlideTask, sizeof(*slide), 0));
+        GFL_TCBExGetData(GFL_TCBExManagerAddTask(work->tcbManager, BeaconDetailSub_MapSlideTask, sizeof(*slide), 0));
 
     MI_CpuFill8(slide, 0, sizeof(*slide));
     slide->out = out;
@@ -604,7 +605,7 @@ static void BeaconDetailSub_MapSlideTask(TCBEx *task, void *data) {
 
     if (slide->frame++ < slide->frames) {
         slide->y += slide->speed;
-        GFL_BGSysMoveBG(1, BG_MOVE_SET_Y, slide->y);
+        GFL_BGSystemMoveBG(1, BG_MOVE_SET_Y, slide->y);
     } else {
         (*slide->taskCount)--;
         GFL_TCBExRequestEnd(task);
@@ -617,7 +618,7 @@ static void BeaconDetailSub_StartPopup(BeaconDetailWork *work) {
 
 static void BeaconDetailSub_StartPopupTask(BeaconDetailWork *work, int *taskCount) {
     BeaconDetailPopupTask *popup =
-        GFL_TCBExGetData(GFL_TCBExMgrAddTask(work->tcbManager, BeaconDetailSub_PopupTask, sizeof(*popup), 0));
+        GFL_TCBExGetData(GFL_TCBExManagerAddTask(work->tcbManager, BeaconDetailSub_PopupTask, sizeof(*popup), 0));
 
     MI_CpuFill8(popup, 0, sizeof(*popup));
     popup->work = work;
@@ -678,7 +679,7 @@ static void BeaconDetailSub_PopupTask(TCBEx *task, void *data) {
 
 static void BeaconDetailSub_StartPanelSlide(BeaconDetailWork *work, u8 page, int from, u8 direction, int *taskCount) {
     BeaconDetailPanelSlideTask *slide =
-        GFL_TCBExGetData(GFL_TCBExMgrAddTask(work->tcbManager, BeaconDetailSub_PanelSlideTask, sizeof(*slide), 0));
+        GFL_TCBExGetData(GFL_TCBExManagerAddTask(work->tcbManager, BeaconDetailSub_PanelSlideTask, sizeof(*slide), 0));
 
     MI_CpuFill8(slide, 0, sizeof(*slide));
     slide->panel = &work->panels[page];
@@ -722,7 +723,7 @@ static void BeaconDetailSub_TurnPage(BeaconDetailWork *work, u8 direction) {
 // Draws the next or the previous beacon into the hidden panel, to slide it in once it is printed
 static void BeaconDetailSub_StartPageTask(BeaconDetailWork *work, u8 direction, int *taskCount) {
     BeaconDetailPageTask *page =
-        GFL_TCBExGetData(GFL_TCBExMgrAddTask(work->tcbManager, BeaconDetailSub_PageTask, sizeof(*page), 0));
+        GFL_TCBExGetData(GFL_TCBExManagerAddTask(work->tcbManager, BeaconDetailSub_PageTask, sizeof(*page), 0));
 
     MI_CpuFill8(page, 0, sizeof(*page));
     page->direction = direction;
@@ -772,8 +773,8 @@ static void BeaconDetailSub_PageTask(TCBEx *task, void *data) {
                                         &page->taskCount);
         BeaconDetailSub_StartPanelSlide(page->work, page->work->page ^ 1, sBeaconDetailSlideFrom[page->direction],
                                         page->direction, &page->taskCount);
-        ClActor_SetVisible(page->work->actors[BEACON_DETAIL_ACTOR_TRAINER], FALSE);
-        ClActor_SetVisible(page->work->actors[BEACON_DETAIL_ACTOR_RECENT], FALSE);
+        CellActor_SetVisible(page->work->actors[BEACON_DETAIL_ACTOR_TRAINER], FALSE);
+        CellActor_SetVisible(page->work->actors[BEACON_DETAIL_ACTOR_RECENT], FALSE);
         page->seq++;
         break;
     case PAGE_STEP_WAIT_SLIDE:
@@ -802,7 +803,7 @@ static void BeaconDetailSub_Print(BeaconDetailWork *work, BeaconDetailWindow *wi
 
 static void BeaconDetailSub_StartFlushTask(BeaconDetailWork *work, BeaconDetailWindow *window, int *taskCount) {
     BeaconDetailFlushTask *flush =
-        GFL_TCBExGetData(GFL_TCBExMgrAddTask(work->tcbManager, BeaconDetailSub_FlushTask, sizeof(*flush), 0));
+        GFL_TCBExGetData(GFL_TCBExManagerAddTask(work->tcbManager, BeaconDetailSub_FlushTask, sizeof(*flush), 0));
 
     MI_CpuFill8(flush, 0, sizeof(*flush));
     flush->work = work;

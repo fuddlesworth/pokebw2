@@ -17,7 +17,7 @@ typedef struct {
     Font *font;
     MsgData *msgData;
     IntroCommand *cmd;
-    IntroMultiCellSprite *mcss;
+    IntroMultiCellSprite *multiCellSprite;
     IntroG3d *g3d;
     IntroParticle *particle;
 } IntroWork;
@@ -45,11 +45,11 @@ BOOL IntroProc_Init(GameProc *proc, u32 *state, void *param, void *work) {
     wk->param = param;
     wk->graphic = IntroGraphic_Create(GX_DISP_SELECT_MAIN_SUB, wk->param->mode, wk->heapId);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, wk->heapId);
-    wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MIC_TEST, wk->heapId);
-    wk->mcss = IntroMultiCellSprite_Create(wk->heapId, wk->param->mode);
+    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MIC_TEST, wk->heapId);
+    wk->multiCellSprite = IntroMultiCellSprite_Create(wk->heapId, wk->param->mode);
     wk->g3d = IntroG3d_Create(wk->graphic, wk->param->mode, wk->heapId);
     wk->particle = IntroParticle_Create(wk->graphic, wk->heapId);
-    wk->cmd = IntroCommand_Create(wk->g3d, wk->particle, wk->mcss, wk->param, wk->graphic, wk->heapId);
+    wk->cmd = IntroCommand_Create(wk->g3d, wk->particle, wk->multiCellSprite, wk->param, wk->graphic, wk->heapId);
     return TRUE;
 }
 
@@ -58,9 +58,9 @@ BOOL IntroProc_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     HeapID heapId;
 
     IntroParticle_Free(wk->particle);
-    IntroMultiCellSprite_Free(wk->mcss);
+    IntroMultiCellSprite_Free(wk->multiCellSprite);
     IntroG3d_Free(wk->g3d);
-    GFL_MsgDataFree(wk->msgData);
+    GFL_MessageDataFree(wk->msgData);
     GFL_FontFree(wk->font);
     IntroCommand_Free(wk->cmd);
     IntroGraphic_Free(wk->graphic);
@@ -79,8 +79,8 @@ BOOL IntroProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
     }
     IntroGraphic_Update(wk->graphic);
     IntroGraphic_Begin3D(wk->graphic);
-    IntroMultiCellSprite_Update(wk->mcss);
-    IntroMultiCellSprite_Draw(wk->mcss);
+    IntroMultiCellSprite_Update(wk->multiCellSprite);
+    IntroMultiCellSprite_Draw(wk->multiCellSprite);
     IntroParticle_Update(wk->particle);
     IntroG3d_Draw(wk->g3d);
     IntroGraphic_End3D(wk->graphic);

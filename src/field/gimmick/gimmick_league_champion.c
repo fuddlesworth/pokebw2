@@ -163,10 +163,10 @@ static void GimmickChampion_ShowSavedState(ChampionRoomWork *work) {
         FieldCamera_SetDefaultsIndex(Field_GetCameraSystem(work->field), CHANGED_CAMERA_INDEX);
     }
     if (open == TRUE) {
-        FieldExpObj_SetAnm(work->expObj, 0, MODEL_3, 1, TRUE);
-        FieldExpObj_SetAnm(work->expObj, 0, MODEL_3, 2, TRUE);
-        FieldExpObj_SetAnmFrame(work->expObj, 0, MODEL_3, 1, 0);
-        FieldExpObj_SetAnmFrame(work->expObj, 0, MODEL_3, 2, 0);
+        FieldExpObj_SetAnim(work->expObj, 0, MODEL_3, 1, TRUE);
+        FieldExpObj_SetAnim(work->expObj, 0, MODEL_3, 2, TRUE);
+        FieldExpObj_SetAnimFrame(work->expObj, 0, MODEL_3, 1, 0);
+        FieldExpObj_SetAnimFrame(work->expObj, 0, MODEL_3, 2, 0);
     } else {
         GimmickChampion_PlayAnimation(work->expObj, MODEL_3, 0, 0, TRUE);
     }
@@ -205,31 +205,31 @@ static void GimmickChampion_InitModel(FieldExpObjSystem *expObj, u16 model, int 
     FieldExpObj_SetActorHidden(expObj, 0, model, hidden);
     if (animCount != 0) {
         for (i = 0; i < animCount; i++) {
-            anm = FieldExpObj_GetAnmInfo(expObj, 0, model, i);
-            FieldExpObjAnm_SetLooped(anm, FALSE);
-            FieldExpObjAnm_SetPaused(anm, TRUE);
-            FieldExpObj_SetAnm(expObj, 0, model, i, FALSE);
+            anm = FieldExpObj_GetAnimInfo(expObj, 0, model, i);
+            FieldExpObjAnim_SetLooped(anm, FALSE);
+            FieldExpObjAnim_SetPaused(anm, TRUE);
+            FieldExpObj_SetAnim(expObj, 0, model, i, FALSE);
         }
     }
 }
 
 // Plays the animation from the frame
 static void GimmickChampion_PlayAnimation(FieldExpObjSystem *expObj, u16 model, u16 anm, fx32 frame, BOOL looped) {
-    FieldExpObjAnm *anmInfo = FieldExpObj_GetAnmInfo(expObj, 0, model, anm);
+    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
-    FieldExpObjAnm_SetPaused(anmInfo, FALSE);
-    FieldExpObjAnm_SetLooped(anmInfo, looped);
-    FieldExpObj_SetAnm(expObj, 0, model, anm, TRUE);
-    FieldExpObj_SetAnmFrame(expObj, 0, model, anm, frame);
+    FieldExpObjAnim_SetPaused(animInfo, FALSE);
+    FieldExpObjAnim_SetLooped(animInfo, looped);
+    FieldExpObj_SetAnim(expObj, 0, model, anm, TRUE);
+    FieldExpObj_SetAnimFrame(expObj, 0, model, anm, frame);
 }
 
 // Stops the animation at its first frame
 static void GimmickChampion_StopAnimation(FieldExpObjSystem *expObj, u16 model, u16 anm) {
-    FieldExpObjAnm *anmInfo = FieldExpObj_GetAnmInfo(expObj, 0, model, anm);
+    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
-    FieldExpObjAnm_SetPaused(anmInfo, TRUE);
-    FieldExpObj_SetAnm(expObj, 0, model, anm, FALSE);
-    FieldExpObj_SetAnmFrame(expObj, 0, model, anm, 0);
+    FieldExpObjAnim_SetPaused(animInfo, TRUE);
+    FieldExpObj_SetAnim(expObj, 0, model, anm, FALSE);
+    FieldExpObj_SetAnimFrame(expObj, 0, model, anm, 0);
 }
 
 // Shows model 4 and plays its two animations
@@ -259,9 +259,9 @@ static void GimmickChampion_ShowModel4End(ChampionRoomWork *work) {
 
     FieldExpObj_SetActorHidden(work->expObj, 0, MODEL_4, FALSE);
     for (i = 0; i < 2; i++) {
-        anm = FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_4, i);
-        FieldExpObj_SetAnm(work->expObj, 0, MODEL_4, i, TRUE);
-        FieldExpObj_SetAnmFrame(work->expObj, 0, MODEL_4, i, FieldExpObjAnim_GetLastFrame(anm));
+        anm = FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_4, i);
+        FieldExpObj_SetAnim(work->expObj, 0, MODEL_4, i, TRUE);
+        FieldExpObj_SetAnimFrame(work->expObj, 0, MODEL_4, i, FieldExpObjAnim_GetLastFrame(anm));
     }
 }
 
@@ -301,7 +301,7 @@ static GameEventReturnCode GimmickChampion_ChangeEvent(GameEvent *event, u32 *st
         FieldExpObj_SetActorHidden(work->expObj, 0, MODEL_1, FALSE);
         FieldExpObj_SetActorHidden(work->expObj, 0, MODEL_2, TRUE);
         FieldExpObj_SetActorHidden(work->expObj, 0, MODEL_3, FALSE);
-        FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_2, 0);
+        FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_2, 0);
         GimmickChampion_PlayAnimation(work->expObj, MODEL_3, 0, FieldExpObj_GetAnimFrame(work->expObj, 0, MODEL_2, 0),
                                       TRUE);
         GimmickChampion_StopAnimation(work->expObj, MODEL_2, 0);

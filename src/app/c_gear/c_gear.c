@@ -217,7 +217,7 @@ struct CGearSw {
     CGearSettings *settings;
     ArcTool *arc;
     // The palette, the two character sets, and their two cell sets
-    u32 objRes[5];
+    u32 objResource[5];
     CellActorUnit *unit;
     CellActorRenderer *renderer;
     CGearSwTouchEffect touchEffects[TOUCH_EFFECT_COUNT];
@@ -385,7 +385,7 @@ static void CGearSw_UpdateTouch(CGearSw *work);
 static void CGearSw_SetEditing(CGearSw *work, BOOL editing);
 static CellActor *CGearSw_AddActor(CGearSw *work, s16 x, s16 y, u8 anim, u8 bgPriority, u8 priority, u8 res);
 static void CGearSw_SetMarkerMode(CGearSw *work, int marker, int mode);
-static void CGearSw_GetMarkerPosition(CGearSw *work, int marker, ClActorPos *pos);
+static void CGearSw_GetMarkerPosition(CGearSw *work, int marker, CellActorPosition *pos);
 static void CGearSw_SetMarkerPosition(CGearSw *work, int marker, s16 x, s16 y);
 static void CGearSw_SetMarkerVisible(CGearSw *work, int marker, BOOL visible);
 static void CGearSw_SetActorPosition(CellActor *actor, s16 x, s16 y);
@@ -544,8 +544,8 @@ static void CGearSw_AddTouchEffect(CGearSw *work, int x, int y) {
         CGearSw_SetActorPosition(effect->actor, x, y);
     } else {
         effect->actor = CGearSw_AddActor(work, x, y, work->marker + 28, 2, 3, 0);
-        ClActor_SetVisible(effect->actor, TRUE);
-        ClActor_SetDrawAnim(effect->actor, TRUE);
+        CellActor_SetVisible(effect->actor, TRUE);
+        CellActor_SetDrawAnim(effect->actor, TRUE);
     }
 }
 
@@ -563,8 +563,8 @@ static CGearSwTouchEffect *CGearSw_GetFreeTouchEffect(CGearSw *work) {
         if (work->touchEffects[i].actor == NULL) {
             return &work->touchEffects[i];
         }
-        frame = ClActor_GetAnimFrame(work->touchEffects[i].actor);
-        time = ClActor_GetAnimTime(work->touchEffects[i].actor);
+        frame = CellActor_GetAnimFrame(work->touchEffects[i].actor);
+        time = CellActor_GetAnimTime(work->touchEffects[i].actor);
         if (frame > oldestFrame || (frame == oldestFrame && time > oldestTime)) {
             oldestFrame = frame;
             oldestTime = time;
@@ -579,12 +579,12 @@ static BOOL CGearSw_UpdateTouchEffect(CGearSw *work) {
     case EFFECT_STEP_START:
         CGearSw_SetActorPosition(work->actors[ACTOR_TOUCH], work->touchX, work->touchY);
         CGearSw_SetActorAnim(work->actors[ACTOR_TOUCH], work->marker + 28);
-        ClActor_SetVisible(work->actors[ACTOR_TOUCH], TRUE);
+        CellActor_SetVisible(work->actors[ACTOR_TOUCH], TRUE);
         work->effectSequence++;
         break;
     case EFFECT_STEP_WAIT:
-        if (!ClActor_IsAnimActive(work->actors[ACTOR_TOUCH])) {
-            ClActor_SetVisible(work->actors[ACTOR_TOUCH], FALSE);
+        if (!CellActor_IsAnimActive(work->actors[ACTOR_TOUCH])) {
+            CellActor_SetVisible(work->actors[ACTOR_TOUCH], FALSE);
             work->effectSequence = EFFECT_STEP_START;
             return TRUE;
         }
@@ -667,7 +667,7 @@ static void CGearSw_SetLampPattern(CGearSw *work, int pattern, int lamp, BOOL in
         slow = LAMP_PATTERN_QUICK;
         light = LAMP_PATTERN_QUICK;
     }
-    bits = WihDwc_GetStatus(GameData_GetWifiList(work->gameData));
+    bits = WirelessScanDwc_GetStatus(GameData_GetWifiList(work->gameData));
     intrude = Intrude_GetAlertState(comm);
     if (alert) {
         if (intrude == INTRUDE_ALERT_ASKED) {
@@ -976,7 +976,7 @@ static void CGearSw_SetDark(CGearSw *work, BOOL dark) {
         animate = FALSE;
     }
     for (; i < NELEMS(sDarkActors); i++) {
-        ClActor_SetAutoAnim(work->actors[sDarkActors[i]], animate);
+        CellActor_SetAutoAnim(work->actors[sDarkActors[i]], animate);
     }
     PaletteFade_BlendPalettes(work->fade, PALFADE_BUFFER_SUB_OBJ, 0x3fff, fraction, sDarkColors[work->gender]);
     PaletteFade_BlendPalettes(work->fade, PALFADE_BUFFER_SUB_BG, 0x3e, fraction, sDarkColors[work->gender]);
@@ -989,8 +989,8 @@ static void CGearSw_ShowAlert(CGearSw *work, BOOL alert) {
     if (alert) {
         fraction = 8;
         CGearSw_SetActorAnim(work->actors[ACTOR_RADAR], 14);
-        ClActor_SetPalette(work->actors[ACTOR_NOTICE], 1, 0);
-        ClActor_SetAutoAnim(work->actors[ACTOR_NOTICE], FALSE);
+        CellActor_SetPalette(work->actors[ACTOR_NOTICE], 1, 0);
+        CellActor_SetAutoAnim(work->actors[ACTOR_NOTICE], FALSE);
     } else {
         fraction = 0;
         if (work->radarNotice) {
@@ -998,8 +998,8 @@ static void CGearSw_ShowAlert(CGearSw *work, BOOL alert) {
         } else {
             CGearSw_SetActorAnim(work->actors[ACTOR_RADAR], 12);
         }
-        ClActor_SetPalette(work->actors[ACTOR_NOTICE], 0, 0);
-        ClActor_SetAutoAnim(work->actors[ACTOR_NOTICE], TRUE);
+        CellActor_SetPalette(work->actors[ACTOR_NOTICE], 0, 0);
+        CellActor_SetAutoAnim(work->actors[ACTOR_NOTICE], TRUE);
     }
     PaletteFade_BlendPalettes(work->fade, PALFADE_BUFFER_SUB_OBJ, 0x20, fraction, sDarkColors[work->gender]);
 }
@@ -1045,27 +1045,27 @@ static void CGearSw_LoadBG(CGearSw *work, int gender, int skin, BOOL palettes) {
         }
         GFL_HeapFree(file);
     }
-    GFL_BGSysLoadArcNCGRStatic(work->arc, 8, 4, 0, 0, FALSE, HEAPID_TAIL(HEAPID_FIELD_MENU));
-    GFL_BGSysClearChar(5);
-    loadBGScrToVramByFileNoReserveNegAlign(work->arc, 9, 4, 0, 0x800, FALSE, HEAPID_TAIL(HEAPID_FIELD_MENU));
+    GFL_BGSystemLoadArcNCGRStatic(work->arc, 8, 4, 0, 0, FALSE, HEAPID_TAIL(HEAPID_FIELD_MENU));
+    GFL_BGSystemClearChar(5);
+    loadBGScreenToVramByFileNoReserveNegAlign(work->arc, 9, 4, 0, 0x800, FALSE, HEAPID_TAIL(HEAPID_FIELD_MENU));
     if (work->beacons) {
-        loadBGScrToVramByFileNoReserveNegAlign(work->arc, 11, 6, 0, 0x800, FALSE, HEAPID_TAIL(HEAPID_FIELD_MENU));
+        loadBGScreenToVramByFileNoReserveNegAlign(work->arc, 11, 6, 0, 0x800, FALSE, HEAPID_TAIL(HEAPID_FIELD_MENU));
     } else {
-        loadBGScrToVramByFileNoReserveNegAlign(work->arc, 10, 6, 0, 0x800, FALSE, HEAPID_TAIL(HEAPID_FIELD_MENU));
+        loadBGScreenToVramByFileNoReserveNegAlign(work->arc, 10, 6, 0, 0x800, FALSE, HEAPID_TAIL(HEAPID_FIELD_MENU));
     }
-    loadBGScrToVramByFileNoReserveNegAlign(work->arc, 12, 7, 0, 0x800, FALSE, HEAPID_TAIL(HEAPID_FIELD_MENU));
+    loadBGScreenToVramByFileNoReserveNegAlign(work->arc, 12, 7, 0, 0x800, FALSE, HEAPID_TAIL(HEAPID_FIELD_MENU));
 }
 
 static void CGearSw_LoadObjResource(CGearSw *work, int gender) {
     NNSG2dPaletteData *palette;
     void *file;
 
-    work->objRes[0] = ClActSys_LoadPltt(work->arc, work->gender + 14, 1, 0, work->heapId);
-    work->objRes[1] = ClActSys_LoadChars(work->arc, 16, FALSE, 1, work->heapId);
-    work->objRes[2] =
-        ClActSys_LoadChars(work->arc, work->gender * SKIN_COUNT + work->skin + 19, FALSE, 1, work->heapId);
-    work->objRes[3] = ClActSys_LoadCellAnims(work->arc, 17, 18, work->heapId);
-    work->objRes[4] = ClActSys_LoadCellAnims(work->arc, 29, 30, work->heapId);
+    work->objResource[0] = CellActorSystem_LoadPltt(work->arc, work->gender + 14, 1, 0, work->heapId);
+    work->objResource[1] = CellActorSystem_LoadChars(work->arc, 16, FALSE, 1, work->heapId);
+    work->objResource[2] =
+        CellActorSystem_LoadChars(work->arc, work->gender * SKIN_COUNT + work->skin + 19, FALSE, 1, work->heapId);
+    work->objResource[3] = CellActorSystem_LoadCellAnims(work->arc, 17, 18, work->heapId);
+    work->objResource[4] = CellActorSystem_LoadCellAnims(work->arc, 29, 30, work->heapId);
 
     file = GFL_G2DIOReadNCLRArc(work->arc, 13, &palette, work->heapId);
     MIi_CpuCopy16(&((u16 *)palette->pRawData)[9 * 16], work->beaconColors, sizeof(work->beaconColors));
@@ -1081,7 +1081,7 @@ static void CGearSw_LoadSkinChars(CGearSw *work) {
         GFL_ArcToolReadHeapNew(work->arc, work->gender * SKIN_COUNT + work->skin + 19, HEAPID_TAIL(work->heapId));
 
     NNS_G2dGetUnpackedCharacterData(file, &character);
-    ClActSys_ReplaceCharData(work->objRes[2], character);
+    CellActorSystem_ReplaceCharData(work->objResource[2], character);
     GFL_HeapFree(file);
 }
 
@@ -1089,7 +1089,7 @@ static void CGearSw_InitBG(CGearSw *work) {
     int bg;
 
     for (bg = 4; bg <= 7; bg++) {
-        GFL_BGSysSetBGEnabled(bg, FALSE);
+        GFL_BGSystemSetBGEnabled(bg, FALSE);
     }
     {
         BGSetup setup = {
@@ -1108,11 +1108,11 @@ static void CGearSw_InitBG(CGearSw *work) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(7, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(7, TRUE);
-        GFL_BGSysSetBGPriority(7, 3);
-        GFL_BGSysFillScrArea(7, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
-        GFL_BGSysLoadScr(7);
+        GFL_BGSystemCreateBG(7, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(7, TRUE);
+        GFL_BGSystemSetBGPriority(7, 3);
+        GFL_BGSystemFillScriptArea(7, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemLoadScript(7);
     }
     {
         BGSetup setup = {
@@ -1131,11 +1131,11 @@ static void CGearSw_InitBG(CGearSw *work) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(6, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(6, TRUE);
-        GFL_BGSysSetBGPriority(6, 2);
-        GFL_BGSysFillScrArea(6, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
-        GFL_BGSysLoadScr(6);
+        GFL_BGSystemCreateBG(6, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(6, TRUE);
+        GFL_BGSystemSetBGPriority(6, 2);
+        GFL_BGSystemFillScriptArea(6, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemLoadScript(6);
     }
     {
         BGSetup setup = {
@@ -1154,11 +1154,11 @@ static void CGearSw_InitBG(CGearSw *work) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(4, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(4, TRUE);
-        GFL_BGSysSetBGPriority(4, 0);
-        GFL_BGSysFillScrArea(4, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
-        GFL_BGSysLoadScr(4);
+        GFL_BGSystemCreateBG(4, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(4, TRUE);
+        GFL_BGSystemSetBGPriority(4, 0);
+        GFL_BGSystemFillScriptArea(4, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemLoadScript(4);
     }
     {
         // The skin's
@@ -1178,11 +1178,11 @@ static void CGearSw_InitBG(CGearSw *work) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(5, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(5, TRUE);
-        GFL_BGSysSetBGPriority(5, 1);
-        GFL_BGSysFillScrArea(5, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
-        GFL_BGSysLoadScr(5);
+        GFL_BGSystemCreateBG(5, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(5, TRUE);
+        GFL_BGSystemSetBGPriority(5, 1);
+        GFL_BGSystemFillScriptArea(5, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemLoadScript(5);
     }
     G2S_BlendNone();
     GXS_SetVisibleWnd(0);
@@ -1196,7 +1196,7 @@ static void CGearSw_SetSkinBlend(CGearSw *work) {
 // The markers and the buttons. Without the beacons only the Xtransceiver's marker can be touched
 static int CGearSw_GetTouchedButton(CGearSw *work) {
     TouchRect rects[MARKER_COUNT + NELEMS(sCGearSwButtonRects) + 1];
-    ClActorPos pos;
+    CellActorPosition pos;
     int i;
     int touched;
 
@@ -1252,7 +1252,7 @@ static void CGearSw_DragMarker(CGearSw *work) {
 }
 
 static void CGearSw_UpdateTouch(CGearSw *work) {
-    ClActorPos pos;
+    CellActorPosition pos;
     int touched;
 
     if (CGearSw_IsDark(work) || work->touchAction != ACTION_NONE) {
@@ -1288,7 +1288,7 @@ static void CGearSw_UpdateTouch(CGearSw *work) {
         }
         break;
     case TOUCH_EDIT:
-        GFL_SndSEPlay(SEQ_SE_MSCL_07);
+        GFL_SoundSEPlay(SEQ_SE_MSCL_07);
         work->editing ^= TRUE;
         CGearSw_SetEditing(work, work->editing);
         break;
@@ -1305,7 +1305,7 @@ static void CGearSw_UpdateTouch(CGearSw *work) {
         work->touchAction = ACTION_POWER_OFF;
         break;
     case TOUCH_SKIN:
-        GFL_SndSEPlay(SEQ_SE_MSCL_07);
+        GFL_SoundSEPlay(SEQ_SE_MSCL_07);
         work->skin++;
         work->skin %= SKIN_COUNT;
         CGearSettings_SetSkin(work->settings, work->skin);
@@ -1319,7 +1319,7 @@ static void CGearSw_UpdateTouch(CGearSw *work) {
     case TOUCH_COLOR + 5: {
         u8 panel = touched - TOUCH_COLOR;
 
-        GFL_SndSEPlay(SEQ_SE_MSCL_07);
+        GFL_SoundSEPlay(SEQ_SE_MSCL_07);
         work->panels[panel]++;
         work->panels[panel] %= 6;
         CGearSettings_SetPanel(work->settings, panel, work->panels[panel]);
@@ -1373,13 +1373,13 @@ static const CGearSwMarkerPosition sMarkerPositions[MARKER_POSITION_COUNT] = {
     { 152, 56, 1 },  { 160, 36, 2 },  { 172, 20, 3 },  { 128, 48, 1 },  { 32, 40, 4 },   { 224, 40, 4 },
 };
 
-static const ClActSurfaceSetup sSurfaceSetup = { 0, 0, 256, 192, 1, 2 };
+static const CellActorSurfaceSetup sSurfaceSetup = { 0, 0, 256, 192, 1, 2 };
 
 // The battery icon's frame, by the DSi's battery level
 static u8 sBatteryFrames[8] = { 0, 0, 1, 1, 2, 3 };
 
 static CellActor *CGearSw_AddActor(CGearSw *work, s16 x, s16 y, u8 anim, u8 bgPriority, u8 priority, u8 res) {
-    ClActorSetup setup;
+    CellActorSetup setup;
     CellActor *actor;
 
     setup.x = x;
@@ -1387,11 +1387,11 @@ static CellActor *CGearSw_AddActor(CGearSw *work, s16 x, s16 y, u8 anim, u8 bgPr
     setup.sequence = anim;
     setup.priority = priority;
     setup.bgPriority = bgPriority;
-    actor = ClActor_Create(work->unit, work->objRes[1 + res], work->objRes[0], work->objRes[3 + res], &setup, 0,
-                           work->heapId);
-    ClActor_SetVisible(actor, FALSE);
-    ClActor_SetAutoAnim(actor, TRUE);
-    ClActor_SetDrawAnim(actor, FALSE);
+    actor = CellActor_Create(work->unit, work->objResource[1 + res], work->objResource[0], work->objResource[3 + res],
+                             &setup, 0, work->heapId);
+    CellActor_SetVisible(actor, FALSE);
+    CellActor_SetAutoAnim(actor, TRUE);
+    CellActor_SetDrawAnim(actor, FALSE);
     return actor;
 }
 
@@ -1402,32 +1402,32 @@ static void CGearSw_SetMarkerMode(CGearSw *work, int marker, int mode) {
     switch (mode) {
     case MARKER_NORMAL:
         CGearSw_SetActorAnim(work->actors[actor], marker);
-        ClActor_SetVisible(work->actors[actor], TRUE);
+        CellActor_SetVisible(work->actors[actor], TRUE);
         CGearSw_SetActorAnim(work->actors[actor + 1], marker + 22);
-        ClActor_SetPriority(work->actors[actor + 1], 6);
-        ClActor_SetDrawAnim(work->actors[actor + 1], FALSE);
-        ClActor_SetVisible(work->actors[actor + 1], TRUE);
+        CellActor_SetPriority(work->actors[actor + 1], 6);
+        CellActor_SetDrawAnim(work->actors[actor + 1], FALSE);
+        CellActor_SetVisible(work->actors[actor + 1], TRUE);
         break;
     case MARKER_EDIT:
         CGearSw_SetActorAnim(work->actors[actor], marker);
-        ClActor_SetVisible(work->actors[actor], TRUE);
+        CellActor_SetVisible(work->actors[actor], TRUE);
         CGearSw_SetActorAnim(work->actors[actor + 1], marker + 25);
-        ClActor_SetPriority(work->actors[actor + 1], 6);
-        ClActor_SetDrawAnim(work->actors[actor + 1], TRUE);
-        ClActor_SetVisible(work->actors[actor + 1], TRUE);
+        CellActor_SetPriority(work->actors[actor + 1], 6);
+        CellActor_SetDrawAnim(work->actors[actor + 1], TRUE);
+        CellActor_SetVisible(work->actors[actor + 1], TRUE);
         break;
     case MARKER_DRAG:
-        ClActor_SetVisible(work->actors[actor], FALSE);
+        CellActor_SetVisible(work->actors[actor], FALSE);
         CGearSw_SetActorAnim(work->actors[actor + 1], marker + 25);
-        ClActor_SetPriority(work->actors[actor + 1], 0);
-        ClActor_SetDrawAnim(work->actors[actor + 1], TRUE);
-        ClActor_SetVisible(work->actors[actor + 1], TRUE);
+        CellActor_SetPriority(work->actors[actor + 1], 0);
+        CellActor_SetDrawAnim(work->actors[actor + 1], TRUE);
+        CellActor_SetVisible(work->actors[actor + 1], TRUE);
         break;
     }
 }
 
-static void CGearSw_GetMarkerPosition(CGearSw *work, int marker, ClActorPos *pos) {
-    ClActor_GetSurfacePos(work->actors[ACTOR_MARKER + marker * 2], pos, 0);
+static void CGearSw_GetMarkerPosition(CGearSw *work, int marker, CellActorPosition *pos) {
+    CellActor_GetSurfacePosition(work->actors[ACTOR_MARKER + marker * 2], pos, 0);
 }
 
 static void CGearSw_SetMarkerPosition(CGearSw *work, int marker, s16 x, s16 y) {
@@ -1442,44 +1442,44 @@ static void CGearSw_SetMarkerVisible(CGearSw *work, int marker, BOOL visible) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        ClActor_SetVisible(work->actors[ACTOR_MARKER + marker * 2 + i], visible);
+        CellActor_SetVisible(work->actors[ACTOR_MARKER + marker * 2 + i], visible);
     }
 }
 
 static void CGearSw_SetActorPosition(CellActor *actor, s16 x, s16 y) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
     pos.x = x;
     pos.y = y;
-    ClActor_SetSurfacePos(actor, &pos, 0);
+    CellActor_SetSurfacePosition(actor, &pos, 0);
 }
 
 static void CGearSw_SetActorAnim(CellActor *actor, u32 anim) {
-    ClActor_SetSequence(actor, anim);
-    ClActor_RestartAnim(actor);
+    CellActor_SetSequence(actor, anim);
+    CellActor_RestartAnim(actor);
 }
 
 static void CGearSw_AddActors(CGearSw *work) {
     int i;
     int x;
 
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     x = 33;
     for (i = 0; i < 4; i++) {
         x += sClockDigitSteps[i];
         work->actors[ACTOR_CLOCK_DIGIT + i] = CGearSw_AddActor(work, x, 18, 0, 1, 1, 0);
-        ClActor_SetAutoAnim(work->actors[ACTOR_CLOCK_DIGIT + i], FALSE);
+        CellActor_SetAutoAnim(work->actors[ACTOR_CLOCK_DIGIT + i], FALSE);
     }
     for (i = 0; i < ACTOR_COUNT - ACTOR_CLOCK; i++) {
         work->actors[ACTOR_CLOCK + i] =
             CGearSw_AddActor(work, sActorData[i].x, sActorData[i].y, sActorData[i].anim, sActorData[i].bgPriority,
                              sActorData[i].priority, sActorData[i].res);
     }
-    ClActor_SetAutoAnim(work->actors[ACTOR_CLOCK], FALSE);
+    CellActor_SetAutoAnim(work->actors[ACTOR_CLOCK], FALSE);
     if (OS_IsRunOnTwl()) {
         CGearSw_SetActorAnim(work->actors[ACTOR_BATTERY], 4);
     }
-    ClActor_SetDrawAnim(work->actors[ACTOR_TOUCH], TRUE);
+    CellActor_SetDrawAnim(work->actors[ACTOR_TOUCH], TRUE);
     CGearSw_UpdateClock(work);
 }
 
@@ -1488,7 +1488,7 @@ static void CGearSw_SetActorsVisible(CGearSw *work, BOOL visible) {
 
     for (i = 0; i < TOUCH_EFFECT_COUNT; i++) {
         if (work->touchEffects[i].actor != NULL) {
-            ClActor_SetVisible(work->touchEffects[i].actor, visible);
+            CellActor_SetVisible(work->touchEffects[i].actor, visible);
         }
     }
     for (i = 0; i < ACTOR_TOUCH; i++) {
@@ -1496,15 +1496,15 @@ static void CGearSw_SetActorsVisible(CGearSw *work, BOOL visible) {
             // Without the beacons only the clock, the battery and the power button show
             if (i > ACTOR_POWER) {
                 if (work->beacons || !visible) {
-                    ClActor_SetVisible(work->actors[i], visible);
+                    CellActor_SetVisible(work->actors[i], visible);
                 }
             } else {
-                ClActor_SetVisible(work->actors[i], visible);
+                CellActor_SetVisible(work->actors[i], visible);
             }
         }
     }
     if (!work->noticeShown) {
-        ClActor_SetVisible(work->actors[ACTOR_NOTICE], FALSE);
+        CellActor_SetVisible(work->actors[ACTOR_NOTICE], FALSE);
     }
     if (visible == TRUE) {
         CGearSw_UpdateClock(work);
@@ -1519,7 +1519,7 @@ static void CGearSw_HidePanels(CGearSw *work) {
 
 static void CGearSw_ShowPanels(CGearSw *work) {
     CGearSw_SetNotice(work, NOTICE_NONE);
-    GFL_TCBExMgrFreeTasks(work->tcbExMgr);
+    GFL_TCBExManagerFreeTasks(work->tcbExMgr);
     CGearSw_SetActorsVisible(work, TRUE);
     CGearSw_LoadColors(work);
 }
@@ -1575,7 +1575,7 @@ static BOOL CGearSw_OpenPanels(CGearSw *work) {
 
 static void CGearSw_AddPanelTask(CGearSw *work, u8 appear, u8 panel, u8 color, u8 delay, u32 *counter) {
     CGearSwPanelTask *task =
-        GFL_TCBExGetData(GFL_TCBExMgrAddTask(work->tcbExMgr, CGearSw_PanelTask, sizeof(CGearSwPanelTask), 0));
+        GFL_TCBExGetData(GFL_TCBExManagerAddTask(work->tcbExMgr, CGearSw_PanelTask, sizeof(CGearSwPanelTask), 0));
 
     MI_CpuFill8(task, 0, sizeof(CGearSwPanelTask));
     task->work = work;
@@ -1659,7 +1659,7 @@ static void CGearSw_StartNoticeGlow(CGearSw *work) {
         work->newNotice = TRUE;
         return;
     }
-    task = GFL_TCBExMgrAddTask(work->tcbExMgr, CGearSw_NoticeTask, sizeof(CGearSwNoticeTask), 0);
+    task = GFL_TCBExManagerAddTask(work->tcbExMgr, CGearSw_NoticeTask, sizeof(CGearSwNoticeTask), 0);
     noticeTask = GFL_TCBExGetData(task);
     MI_CpuFill8(noticeTask, 0, sizeof(CGearSwNoticeTask));
     noticeTask->work = work;
@@ -1708,10 +1708,10 @@ static void CGearSw_UpdateBeacons(CGearSw *work) {
     if (CGearSw_IsCalled(work)) {
         return;
     }
-    beaconNo = GameBeaconSys_GetReceiveCount();
+    beaconNo = GameBeaconSystem_GetReceiveCount();
     if (!work->newBeacon) {
         index = 0;
-        if (GameBeaconSys_GetNextNew(&index) != GAME_BEACON_LOG_MAX) {
+        if (GameBeaconSystem_GetNextNew(&index) != GAME_BEACON_LOG_MAX) {
             work->newBeacon = TRUE;
         }
     }
@@ -1724,14 +1724,14 @@ static void CGearSw_UpdateBeacons(CGearSw *work) {
             PaletteFade_LoadData(work->fade, &work->beaconColors[16], PALFADE_BUFFER_SUB_OBJ, 0x51 + shown, 2);
             shown++;
         } else {
-            GameBeacon *beacon = GameBeaconSys_GetRecent(beaconNo);
+            GameBeacon *beacon = GameBeaconSystem_GetRecent(beaconNo);
 
             if (beacon != NULL) {
                 PaletteFade_LoadData(work->fade, &work->beaconColors[GameBeacon_GetFavoriteColor(beacon)],
                                      PALFADE_BUFFER_SUB_OBJ, 0x51 + shown, 2);
                 if (!work->noticeShown) {
                     work->noticeShown = TRUE;
-                    ClActor_SetVisible(work->actors[ACTOR_NOTICE], TRUE);
+                    CellActor_SetVisible(work->actors[ACTOR_NOTICE], TRUE);
                 }
                 shown++;
             }
@@ -1809,14 +1809,14 @@ static void CGearSw_SetPanelVisible(CGearSw *work, int panel, BOOL visible) {
     switch (panel) {
     case PANEL_LOGO:
         if (work->beacons) {
-            ClActor_SetVisible(work->actors[ACTOR_LOGO], visible);
+            CellActor_SetVisible(work->actors[ACTOR_LOGO], visible);
             if (work->noticeShown) {
-                ClActor_SetVisible(work->actors[ACTOR_NOTICE], visible);
+                CellActor_SetVisible(work->actors[ACTOR_NOTICE], visible);
             }
         }
         break;
     case PANEL_TITLE:
-        ClActor_SetVisible(work->actors[ACTOR_TITLE], visible);
+        CellActor_SetVisible(work->actors[ACTOR_TITLE], visible);
         break;
     case PANEL_BUTTONS:
         for (i = 0; i <= ACTOR_RADAR; i++) {
@@ -1826,7 +1826,7 @@ static void CGearSw_SetPanelVisible(CGearSw *work, int panel, BOOL visible) {
             if (!work->beacons && i > ACTOR_POWER) {
                 continue;
             }
-            ClActor_SetVisible(work->actors[i], visible);
+            CellActor_SetVisible(work->actors[i], visible);
         }
         break;
     }
@@ -1891,7 +1891,7 @@ static fx32 CGearSw_GetDistance(int x1, int y1, int x2, int y2) {
 
 // Whether another marker is too close to a point for this one to be there
 static BOOL CGearSw_IsMarkerNear(CGearSw *work, int marker, int x, int y) {
-    ClActorPos pos;
+    CellActorPosition pos;
     int i;
 
     for (i = 0; i < MARKER_COUNT; i++) {
@@ -1957,10 +1957,10 @@ static void CGearSw_InitGraphics(CGearSw *work, BOOL startup) {
     for (i = 0; i < PANEL_COUNT + 1; i++) {
         work->panels[i] = CGearSettings_GetPanel(work->settings, (u8)i);
     }
-    work->unit = ClActUnit_Create(84, 0, work->heapId);
-    work->renderer = ClActRenderer_Create(&sSurfaceSetup, 1, work->heapId);
-    ClActUnit_SetRenderer(work->unit, work->renderer);
-    ClActUnit_SetVisibleAnimOnly(work->unit, TRUE);
+    work->unit = CellActorUnit_Create(84, 0, work->heapId);
+    work->renderer = CellActorRenderer_Create(&sSurfaceSetup, 1, work->heapId);
+    CellActorUnit_SetRenderer(work->unit, work->renderer);
+    CellActorUnit_SetVisibleAnimOnly(work->unit, TRUE);
     CGearSw_LoadBG(work, work->gender, work->skin, TRUE);
     CGearSw_LoadObjResource(work, work->gender);
     CGearSw_AddActors(work);
@@ -1977,35 +1977,35 @@ static void CGearSw_FreeObjects(CGearSw *work) {
     CGearSw_ShowPanels(work);
     for (i = 0; i < ACTOR_COUNT; i++) {
         if (work->actors[i] != NULL) {
-            ClActor_Delete(work->actors[i]);
+            CellActor_Delete(work->actors[i]);
             work->actors[i] = NULL;
         }
     }
     for (i = 0; i < TOUCH_EFFECT_COUNT; i++) {
         if (work->touchEffects[i].actor != NULL) {
-            ClActor_Delete(work->touchEffects[i].actor);
+            CellActor_Delete(work->touchEffects[i].actor);
             work->touchEffects[i].actor = NULL;
         }
     }
-    ClActSys_FreeCellAnims(work->objRes[4]);
-    ClActSys_FreeCellAnims(work->objRes[3]);
-    ClActSys_FreeChars(work->objRes[2]);
-    ClActSys_FreeChars(work->objRes[1]);
-    ClActSys_FreePltt(work->objRes[0]);
+    CellActorSystem_FreeCellAnims(work->objResource[4]);
+    CellActorSystem_FreeCellAnims(work->objResource[3]);
+    CellActorSystem_FreeChars(work->objResource[2]);
+    CellActorSystem_FreeChars(work->objResource[1]);
+    CellActorSystem_FreePltt(work->objResource[0]);
 }
 
 static void CGearSw_ExitGraphics(CGearSw *work) {
     CGearSw_FreeObjects(work);
-    ClActRenderer_Delete(work->renderer);
-    ClActUnit_Delete(work->unit);
-    GFL_BGSysSetBGEnabled(7, FALSE);
-    GFL_BGSysSetBGEnabled(6, FALSE);
-    GFL_BGSysSetBGEnabled(5, FALSE);
-    GFL_BGSysSetBGEnabled(4, FALSE);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(4);
-    GFL_BGSysReleaseBG(6);
-    GFL_BGSysReleaseBG(7);
+    CellActorRenderer_Delete(work->renderer);
+    CellActorUnit_Delete(work->unit);
+    GFL_BGSystemSetBGEnabled(7, FALSE);
+    GFL_BGSystemSetBGEnabled(6, FALSE);
+    GFL_BGSystemSetBGEnabled(5, FALSE);
+    GFL_BGSystemSetBGEnabled(4, FALSE);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(4);
+    GFL_BGSystemReleaseBG(6);
+    GFL_BGSystemReleaseBG(7);
 }
 
 static u8 CGearSw_GetBatteryFrame(void) {
@@ -2019,45 +2019,45 @@ static void CGearSw_UpdateClock(CGearSw *work) {
 
     RTC_GetCachedTime(&time);
     frame = time.hour / 12 + 1;
-    if (frame != ClActor_GetSequence(work->actors[ACTOR_CLOCK])) {
+    if (frame != CellActor_GetSequence(work->actors[ACTOR_CLOCK])) {
         CGearSw_SetActorAnim(work->actors[ACTOR_CLOCK], frame);
     }
     actor = work->actors[ACTOR_CLOCK_DIGIT];
     frame = time.hour / 10;
-    if (frame != ClActor_GetAnimFrame(actor)) {
-        ClActor_SetAnimFrame(actor, frame);
+    if (frame != CellActor_GetAnimFrame(actor)) {
+        CellActor_SetAnimFrame(actor, frame);
     }
     actor = work->actors[ACTOR_CLOCK_DIGIT + 1];
     frame = time.hour % 10;
-    if (frame != ClActor_GetAnimFrame(actor)) {
-        ClActor_SetAnimFrame(actor, frame);
+    if (frame != CellActor_GetAnimFrame(actor)) {
+        CellActor_SetAnimFrame(actor, frame);
     }
     // The colon blinks
     frame = time.second & 1;
     actor = work->actors[ACTOR_CLOCK];
-    if (frame != ClActor_GetAnimFrame(actor)) {
-        ClActor_SetAnimFrame(actor, frame);
+    if (frame != CellActor_GetAnimFrame(actor)) {
+        CellActor_SetAnimFrame(actor, frame);
     }
     actor = work->actors[ACTOR_CLOCK_DIGIT + 2];
     frame = time.minute / 10;
-    if (frame != ClActor_GetAnimFrame(actor)) {
-        ClActor_SetAnimFrame(actor, frame);
+    if (frame != CellActor_GetAnimFrame(actor)) {
+        CellActor_SetAnimFrame(actor, frame);
     }
     actor = work->actors[ACTOR_CLOCK_DIGIT + 3];
     frame = time.minute % 10;
-    if (frame != ClActor_GetAnimFrame(actor)) {
-        ClActor_SetAnimFrame(actor, frame);
+    if (frame != CellActor_GetAnimFrame(actor)) {
+        CellActor_SetAnimFrame(actor, frame);
     }
     actor = work->actors[ACTOR_BATTERY];
     if (OS_IsRunOnTwl()) {
         frame = CGearSw_GetBatteryFrame();
-        if (frame != ClActor_GetAnimFrame(actor)) {
-            ClActor_SetAnimFrame(actor, frame);
+        if (frame != CellActor_GetAnimFrame(actor)) {
+            CellActor_SetAnimFrame(actor, frame);
         }
     } else {
         frame = GCTX_HIDGetBatteryLevel() == 5 ? 1 : 0;
-        if (frame != ClActor_GetAnimFrame(actor)) {
-            ClActor_SetAnimFrame(actor, frame);
+        if (frame != CellActor_GetAnimFrame(actor)) {
+            CellActor_SetAnimFrame(actor, frame);
         }
     }
 }
@@ -2128,11 +2128,11 @@ static BOOL CGearSw_LoadSkin(CGearSw *work, GameSystem *gsys) {
         if (crc == CGearSettings_GetSkinCrc(CGearSettings_GetFromSave(save))) {
             if (CGearPictureSave_IsValid(picture)) {
                 loaded = TRUE;
-                GFL_BGSysLoadChar(5, picture, 0x1fe0, 0);
-                GFL_BGSysUploadStdPalette(5, &picture->chars[0x1fe0], 0x20, 13 * 0x20);
-                GFL_BGSysBufferScrDefault(5, picture->screen, sizeof(picture->screen));
-                GFL_BGSysSetScrPaletteNo(5, 0, 0, 32, 24, 13);
-                GFL_BGSysLoadScr(5);
+                GFL_BGSystemLoadChar(5, picture, 0x1fe0, 0);
+                GFL_BGSystemUploadStdPalette(5, &picture->chars[0x1fe0], 0x20, 13 * 0x20);
+                GFL_BGSystemBufferScriptDefault(5, picture->screen, sizeof(picture->screen));
+                GFL_BGSystemSetScriptPaletteNumber(5, 0, 0, 32, 24, 13);
+                GFL_BGSystemLoadScript(5);
                 CGearSw_SetSkinBlend(work);
             }
         }
@@ -2146,10 +2146,10 @@ static void CGearSw_SleepCallback(void *data) {
     CGearSw *work = data;
 
     CGearSw_SetNotice(work, NOTICE_NONE);
-    GFL_TCBExMgrFreeTasks(work->tcbExMgr);
+    GFL_TCBExManagerFreeTasks(work->tcbExMgr);
     CGearSw_StopFade(work);
     if (work->tcbMgr != NULL) {
-        GFL_TCBMgrUpdate(work->tcbMgr);
+        GFL_TCBManagerUpdate(work->tcbMgr);
     }
     CGearSw_HidePanels(work);
     work->sleep = SLEEP_ASLEEP;
@@ -2184,10 +2184,11 @@ static void CGearSw_Init(CGearSw *work, CGearSettings *settings, FieldSubscreen 
     work->unk30d = TRUE;
     work->touchAction = ACTION_NONE;
     work->action = ACTION_NONE;
-    work->arc = GFL_ArcSysCreateFileHandle(ARCID_C_GEAR, work->heapId);
-    work->tcbExMgr = GFL_TCBExMgrCreate(work->heapId, work->heapId, 16, 0x80);
-    work->tcbManagerBuffer = GFL_HeapAllocate(work->heapId, GFL_TCBMgrCalcAllocSize(4), TRUE, "c_gear_sw.c", 4088);
-    work->tcbMgr = GFL_TCBMgrCreate(4, work->tcbManagerBuffer);
+    work->arc = GFL_ArcSystemCreateFileHandle(ARCID_C_GEAR, work->heapId);
+    work->tcbExMgr = GFL_TCBExManagerCreate(work->heapId, work->heapId, 16, 0x80);
+    work->tcbManagerBuffer =
+        GFL_HeapAllocate(work->heapId, GFL_TCBManagerCalculationAllocSize(4), TRUE, "c_gear_sw.c", 4088);
+    work->tcbMgr = GFL_TCBManagerCreate(4, work->tcbManagerBuffer);
     if (startup) {
         CGearSw_SetStateDebug(work, CGearSw_StateFlash, 4092);
     } else {
@@ -2240,18 +2241,18 @@ static void CGearSw_Exit(CGearSw *work) {
     CGearSwFlash_Exit(&work->flash);
     GCTX_HIDSetSleepCallback(NULL, NULL);
     GCTX_HIDSetWakeCallback(NULL, NULL);
-    GFL_NetResetIconPos();
+    GFL_NetResetIconPosition();
     GFL_NetSetIconScreen(FALSE, work->heapId);
     GFL_TCBRemove(work->vblankTcb);
-    GFL_TCBMgrDelete(work->tcbMgr);
+    GFL_TCBManagerDelete(work->tcbMgr);
     GFL_HeapFree(work->tcbManagerBuffer);
-    GFL_TCBExMgrFreeTasks(work->tcbExMgr);
-    GFL_TCBExMgrFree(work->tcbExMgr);
+    GFL_TCBExManagerFreeTasks(work->tcbExMgr);
+    GFL_TCBExManagerFree(work->tcbExMgr);
     PaletteFade_FreeBuffer(work->fade, PALFADE_BUFFER_SUB_OBJ);
     PaletteFade_FreeBuffer(work->fade, PALFADE_BUFFER_SUB_BG);
     PaletteFade_Free(work->fade);
     if (work->action != ACTION_XTRANSCEIVER) {
-        FieldSnd_StopRingtone(GameData_GetFieldSoundSystem(work->gameData));
+        FieldSound_StopRingtone(GameData_GetFieldSoundSystem(work->gameData));
     }
     GFL_ArcToolFree(work->arc);
     CGearSw_ExitGraphics(work);
@@ -2312,10 +2313,10 @@ void CGearSw_Update(CGearSw *work, BOOL active) {
         work->state(work);
     }
     if (work->tcbExMgr != NULL) {
-        GFL_TCBExMgrUpdate(work->tcbExMgr);
+        GFL_TCBExManagerUpdate(work->tcbExMgr);
     }
     if (work->tcbMgr != NULL) {
-        GFL_TCBMgrUpdate(work->tcbMgr);
+        GFL_TCBManagerUpdate(work->tcbMgr);
     }
 }
 
@@ -2355,31 +2356,31 @@ GameEvent *CGearSw_CheckEvent(CGearSw *work, BOOL enabled, FieldSubscreen *subsc
     case ACTION_IRC:
     case ACTION_GAME_SYNC:
         if (!CGearSw_IsCalled(work)) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE3);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE3);
             event = CGearSw_CreateEvent(work, work->touchAction);
         } else {
             // The lamps are busy with the call
-            GFL_SndSEPlay(SEQ_SE_SYS_100);
+            GFL_SoundSEPlay(SEQ_SE_SYS_100);
             CGearSw_StartTouchEffect(work);
             CGearSw_SetStateDebug(work, CGearSw_StateRefused, 4425);
         }
         break;
     case ACTION_XTRANSCEIVER:
-        GFL_SndSEPlay(SEQ_SE_DECIDE3);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE3);
         event = CGearSw_CreateEvent(work, work->touchAction);
         break;
     case ACTION_HELP:
     case ACTION_POWER_OFF:
-        GFL_SndSEPlay(SEQ_SE_MSCL_07);
+        GFL_SoundSEPlay(SEQ_SE_MSCL_07);
         event = CGearSw_CreateEvent(work, work->touchAction);
         break;
     case ACTION_LOG:
     case ACTION_RADAR:
         if (!CGearSw_IsCalled(work)) {
-            GFL_SndSEPlay(SEQ_SE_MSCL_07);
+            GFL_SoundSEPlay(SEQ_SE_MSCL_07);
             event = CGearSw_CreateEvent(work, work->touchAction);
         } else {
-            GFL_SndSEPlay(SEQ_SE_SYS_100);
+            GFL_SoundSEPlay(SEQ_SE_SYS_100);
         }
         break;
     }
@@ -2391,7 +2392,7 @@ GameEvent *CGearSw_CheckEvent(CGearSw *work, BOOL enabled, FieldSubscreen *subsc
     return event;
 }
 
-BOOL CGearSw_IsStartingTvt(CGearSw *work) {
+BOOL CGearSw_IsStartingXtransceiver(CGearSw *work) {
     if (work == NULL) {
         return FALSE;
     }
@@ -2412,14 +2413,14 @@ static BOOL CGearSw_UpdateButtonAnim(CGearSw *work) {
     switch (work->effectSequence) {
     case EFFECT_STEP_START:
         CGearSw_SetActorAnim(work->actors[work->buttonActor], work->buttonAnim);
-        ClActor_SetAutoAnim(work->actors[work->buttonActor], TRUE);
-        ClActor_SetAutoAnim(work->actors[work->buttonActor + 1], TRUE);
+        CellActor_SetAutoAnim(work->actors[work->buttonActor], TRUE);
+        CellActor_SetAutoAnim(work->actors[work->buttonActor + 1], TRUE);
         work->effectSequence++;
         break;
     case EFFECT_STEP_WAIT:
-        ClActor_SetAutoAnim(work->actors[work->buttonActor], TRUE);
-        ClActor_SetAutoAnim(work->actors[work->buttonActor + 1], TRUE);
-        if (!ClActor_IsAnimActive(work->actors[work->buttonActor])) {
+        CellActor_SetAutoAnim(work->actors[work->buttonActor], TRUE);
+        CellActor_SetAutoAnim(work->actors[work->buttonActor + 1], TRUE);
+        if (!CellActor_IsAnimActive(work->actors[work->buttonActor])) {
             work->effectSequence = EFFECT_STEP_START;
             return TRUE;
         }
@@ -2627,14 +2628,14 @@ static GameEventReturnCode CGearSw_EventMain(GameEvent *event, u32 *state, void 
         next = CallIRC(work->gsys, field, NULL, TRUE);
         break;
     case ACTION_XTRANSCEIVER:
-        next = GameEvent_CreateOverlayDelegate(work->gsys, OVERLAY_ID(17), EventCommTvt_Create, NULL);
+        next = GameEvent_CreateOverlayDelegate(work->gsys, OVERLAY_ID(17), EventCommXtransceiver_Create, NULL);
         break;
     case ACTION_RADAR:
         next = GameEvent_CreateOverlayDelegate(work->gsys, OVERLAY_ID(18), (GameEventProvider)EventResearchRadar_Create,
                                                field);
         break;
     case ACTION_LOG:
-        GameBeaconSys_ClearNotice(1);
+        GameBeaconSystem_ClearNotice(1);
         GameData_SetCGearPowerRequest(work->gameData, 1);
         next = EventFieldMenuReturn_Create(work->gsys, field, 4);
         break;
@@ -2665,7 +2666,7 @@ static void CGearSw_FreeTouchEffects(CGearSw *work) {
 
     for (i = 0; i < TOUCH_EFFECT_COUNT; i++) {
         if (work->touchEffects[i].actor != NULL) {
-            ClActor_Delete(work->touchEffects[i].actor);
+            CellActor_Delete(work->touchEffects[i].actor);
             work->touchEffects[i].actor = NULL;
         }
     }
@@ -2676,7 +2677,7 @@ static BOOL CGearSw_AreTouchEffectsFinished(CGearSw *work) {
     int i;
 
     for (i = 0; i < TOUCH_EFFECT_COUNT; i++) {
-        if (work->touchEffects[i].actor != NULL && ClActor_IsAnimActive(work->touchEffects[i].actor)) {
+        if (work->touchEffects[i].actor != NULL && CellActor_IsAnimActive(work->touchEffects[i].actor)) {
             finished = FALSE;
             break;
         }
@@ -2723,7 +2724,7 @@ static void CGearSw_UpdateIntrudeAlert(CGearSw *work, u32 state) {
 // Rings while the Xtransceiver is called
 static void CGearSw_UpdateCallAlert(CGearSw *work, u32 state) {
     if (state == 0) {
-        u32 bits = WihDwc_GetStatus(GameData_GetWifiList(work->gameData));
+        u32 bits = WirelessScanDwc_GetStatus(GameData_GetWifiList(work->gameData));
         FieldSound *fieldSound = GameData_GetFieldSoundSystem(work->gameData);
 
         if (bits & 8) {
@@ -2731,10 +2732,10 @@ static void CGearSw_UpdateCallAlert(CGearSw *work, u32 state) {
                 work->ringing = TRUE;
                 CGearSw_SetAlert(work, TRUE, TRUE);
             }
-            FieldSnd_RingRingtone(fieldSound);
+            FieldSound_RingRingtone(fieldSound);
         } else if (!(bits & 8)) {
             if (work->ringing) {
-                FieldSnd_StopRingtone(fieldSound);
+                FieldSound_StopRingtone(fieldSound);
                 work->ringing = FALSE;
                 CGearSw_SetAlert(work, FALSE, FALSE);
             }
@@ -2768,7 +2769,7 @@ static void CGearSw_UpdateNotices(CGearSw *work) {
     if (!CGearSw_IsIdle(work)) {
         return;
     }
-    if (GameBeaconSys_CheckNotice(0)) {
+    if (GameBeaconSystem_CheckNotice(0)) {
         if (!work->radarNotice) {
             CGearSw_SetActorAnim(work->actors[ACTOR_RADAR], 15);
             work->radarNotice = TRUE;
@@ -2777,11 +2778,11 @@ static void CGearSw_UpdateNotices(CGearSw *work) {
         CGearSw_SetActorAnim(work->actors[ACTOR_RADAR], 12);
         work->radarNotice = FALSE;
     }
-    if (GameBeaconSys_CheckNotice(2)) {
+    if (GameBeaconSystem_CheckNotice(2)) {
         if (!work->newNotice) {
             CGearSw_SetNotice(work, NOTICE_NEW);
         }
-    } else if (GameBeaconSys_CheckNotice(1)) {
+    } else if (GameBeaconSystem_CheckNotice(1)) {
         if (!work->logNotice) {
             CGearSw_SetNotice(work, NOTICE_LOG);
         }

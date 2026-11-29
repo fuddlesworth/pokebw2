@@ -1,5 +1,5 @@
 BeaconView_PlaySE kind:function(thumb,size=0x8) addr:0x021ea860
-BeaconView_SetActorPos kind:function(thumb,size=0x12) addr:0x021ea868
+BeaconView_SetActorPosition kind:function(thumb,size=0x12) addr:0x021ea868
 BeaconView_SetActorAnim kind:function(thumb,size=0x10) addr:0x021ea87c
 BeaconView_SetPrintTimeLimit kind:function(thumb,size=0x1e) addr:0x021ea88c
 BeaconViewMenu_Create kind:function(thumb,size=0x7c) addr:0x021ea8ac
@@ -13,8 +13,8 @@ BeaconView_WaitTimerOrTouch kind:function(thumb,size=0x5c) addr:0x021eaadc
 BeaconView_GetTypeMessageId kind:function(thumb,size=0x16) addr:0x021eab38
 BeaconViewOam_Init kind:function(thumb,size=0x1c) addr:0x021eab50
 BeaconViewOam_Free kind:function(thumb,size=0x24) addr:0x021eab6c
-BeaconViewWin_PrintEx kind:function(thumb,size=0x86) addr:0x021eab90
-BeaconViewWin_Print kind:function(thumb,size=0x22) addr:0x021eac18
+BeaconViewWindow_PrintEx kind:function(thumb,size=0x86) addr:0x021eab90
+BeaconViewWindow_Print kind:function(thumb,size=0x22) addr:0x021eac18
 BeaconViewWindow_StartFlushTask kind:function(thumb,size=0x34) addr:0x021eac3c
 BeaconViewWindow_FlushTask kind:function(thumb,size=0x5c) addr:0x021eac70
 BeaconViewOam_PrintEx kind:function(thumb,size=0x5c) addr:0x021eaccc

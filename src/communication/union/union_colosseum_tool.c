@@ -67,8 +67,8 @@ BOOL UnionEffect_GetEntrySpot(Field *field, u32 playerCount, u32 *index) {
 
     *index = 0;
     actor = FieldPlayer_GetActor(player);
-    x = GetGPosX(actor);
-    z = GetGPosZ(actor);
+    x = GetGPositionX(actor);
+    z = GetGPositionZ(actor);
     if (playerCount == 2) {
         for (i = 0; i < 2; i++) {
             if (x == spotsTwo[i][0] && z == spotsTwo[i][1]) {
@@ -133,7 +133,7 @@ BOOL UnionEffect_IsOnSeatSpot(Field *field) {
     int i;
     int count;
 
-    FieldPlayer_GetWPos(Field_GetPlayer(field), &pos);
+    FieldPlayer_GetWPosition(Field_GetPlayer(field), &pos);
     pos.x >>= 12;
     pos.z >>= 12;
     if (Field_GetPlayerStateZoneID(field) == ZONE_UNION_ROOM_COLOSSEUM) {

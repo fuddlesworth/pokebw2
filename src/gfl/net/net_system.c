@@ -61,9 +61,9 @@ typedef struct {
     // The packets sent to each machine that have not come back
     int sends[GFL_NET_MACHINE_MAX];
     u8 mpSequence;
-    u8 sendSeq;
+    u8 sendSequence;
     u8 serverSequence;
-    u8 recvSeq[GFL_NET_MACHINE_MAX];
+    u8 recvSequence[GFL_NET_MACHINE_MAX];
     int recvSize;
     u16 connectBits;
     u8 padding1E6;
@@ -169,12 +169,12 @@ static int NetSystem_GetParentPacketSize(void) {
     if (sys->aNetInit.bMPMode && sys->aNetInit.parentPacketSize) {
         return sys->aNetInit.parentPacketSize;
     }
-    return GFL_NetGetMaxSendSize() * GFL_NetGetMaxConnectNum();
+    return GFL_NetGetMaxSendSize() * GFL_NetGetMaxConnectNumber();
 }
 
 static BOOL NetSystem_Alloc(int size, HeapID heapId, BOOL useSystemSize) {
     if (sNetSystem == NULL) {
-        int machineMax = GFL_NetGetMaxConnectNum();
+        int machineMax = GFL_NetGetMaxConnectNumber();
         int sendSize = NetSystem_GetParentPacketSize();
 
         sNetSystem = GFL_HeapAllocate(heapId, sizeof(NetSystem), TRUE, "net_system.c", 221);
@@ -202,7 +202,7 @@ static BOOL NetSystem_Alloc(int size, HeapID heapId, BOOL useSystemSize) {
 
 static void NetSystem_ResetBuffers(void) {
     int i;
-    int machineMax = GFL_NetGetMaxConnectNum();
+    int machineMax = GFL_NetGetMaxConnectNumber();
     int sendSize = NetSystem_GetParentPacketSize();
     int dataSize = GFL_NetGetMaxSendSize();
 
@@ -210,7 +210,7 @@ static void NetSystem_ResetBuffers(void) {
     for (i = 0; i < machineMax; i++) {
         NetRingBuff_Init(&sNetSystem->recvRings[i], sNetSystem->recvData + i * sNetSystem->recvSize,
                          sNetSystem->recvSize);
-        sNetSystem->recvSeq[i] = 0;
+        sNetSystem->recvSequence[i] = 0;
     }
     MI_CpuFill8(sNetSystem->mpRingData, 0, (u32)sendSize * 2);
     NetRingBuff_Init(&sNetSystem->mpRing, sNetSystem->mpRingData, sendSize * 2);
@@ -246,7 +246,7 @@ static void NetSystem_ResetMachine(int netID) {
     sNetSystem->sends[netID] = 0;
     NetRingBuff_Init(&sNetSystem->recvRings[netID], sNetSystem->recvData + netID * sNetSystem->recvSize,
                      sNetSystem->recvSize);
-    sNetSystem->recvSeq[netID] = 0;
+    sNetSystem->recvSequence[netID] = 0;
     NetRecvState_Reset(&sNetSystem->recvStates[netID]);
 }
 
@@ -472,16 +472,16 @@ static BOOL NetSystem_BuildSendPacket(BOOL server) {
         if (net->serverSends > 0) {
             return result;
         }
-        if (NetSystem_WritePacket(net->sendData, &net->sendQueue, GFL_NetGetMaxSendSize(), net->sendSeq)) {
-            sNetSystem->sendSeq++;
+        if (NetSystem_WritePacket(net->sendData, &net->sendQueue, GFL_NetGetMaxSendSize(), net->sendSequence)) {
+            sNetSystem->sendSequence++;
         }
         sState.recvState = NET_SYSTEM_PACKET_BUILT;
         result = TRUE;
     } else {
         NetSystem *net = sNetSystem;
 
-        if (NetSystem_WritePacket(net->sendData, &net->sendQueue, GFL_NetGetMaxSendSize(), net->sendSeq)) {
-            sNetSystem->sendSeq++;
+        if (NetSystem_WritePacket(net->sendData, &net->sendQueue, GFL_NetGetMaxSendSize(), net->sendSequence)) {
+            sNetSystem->sendSequence++;
             sState.recvState = NET_SYSTEM_PACKET_BUILT;
             result = TRUE;
         }
@@ -524,7 +524,7 @@ static void NetSystem_UpdateDataSharing(void) {
             sState.recvState = NET_SYSTEM_PACKET_IDLE;
             sNetSystem->dataShareOk = TRUE;
             dataSize = GFL_NetGetMaxSendSize();
-            machineMax = GFL_NetGetMaxConnectNum();
+            machineMax = GFL_NetGetMaxConnectNumber();
             for (i = 0; i < machineMax; i++) {
                 NetSystem_RecvPacket(i, sys->pDevTable->getRecvData(i), dataSize);
             }
@@ -569,10 +569,10 @@ static BOOL NetSystem_RecvInfraredPacket(u16 netId, u8 *data, u16 size) {
     if (data[PACKET_CRC_LO] != (u8)crc || (crc & 0xff00) >> 8 != data[PACKET_CRC_HI]) {
         return FALSE;
     }
-    if (sNetSystem->recvSeq[netId] != 0 && (u8)(data[PACKET_SEQUENCE] - 1) != sNetSystem->recvSeq[netId]) {
+    if (sNetSystem->recvSequence[netId] != 0 && (u8)(data[PACKET_SEQUENCE] - 1) != sNetSystem->recvSequence[netId]) {
         return FALSE;
     }
-    sNetSystem->recvSeq[netId] = data[PACKET_SEQUENCE];
+    sNetSystem->recvSequence[netId] = data[PACKET_SEQUENCE];
     len = data[PACKET_SIZE];
     if (data[PACKET_FLAGS] & PACKET_FLAG_LONG) {
         len += 0xff;
@@ -609,7 +609,7 @@ static void NetSystem_UpdateWifiSend(void) {
     net = sNetSystem;
     if (net->wifiConnected) {
         if (!net->wifiPacketReady) {
-            if (NetSystem_WritePacket(net->sendData, &net->sendQueue, GFL_NetGetMaxSendSize(), net->sendSeq)) {
+            if (NetSystem_WritePacket(net->sendData, &net->sendQueue, GFL_NetGetMaxSendSize(), net->sendSequence)) {
                 sNetSystem->wifiPacketReady = TRUE;
             }
         }
@@ -635,7 +635,7 @@ static void NetSystem_UpdateOwnSend(void) {
 static void NetSystem_UpdateMPSendStep(void) {
     GFLNetSys *sys = GFL_NetGetSystem();
 
-    GFL_NetGetMaxConnectNum();
+    GFL_NetGetMaxConnectNumber();
     if (sState.sendState == NET_SYSTEM_MP_SEND_WRITTEN && NetSystem_CountConnected() > 1) {
         NetSystem_SetSendState(NET_SYSTEM_MP_SEND_SENT, 1130);
         if (sys->pDevTable->isConnected()) {
@@ -680,7 +680,7 @@ static BOOL NetSystem_AllSendsReturned(void) {
 
 static void NetSystem_CountSends(void) {
     int i;
-    int machineMax = GFL_NetGetMaxConnectNum();
+    int machineMax = GFL_NetGetMaxConnectNumber();
 
     for (i = 0; i < machineMax; i++) {
         if (NetSystem_IsMachineConnected(i)) {
@@ -751,11 +751,11 @@ static BOOL NetSystem_RecvPacket(u16 netId, u8 *data, u16 size) {
         NET_ERROR(1010);
         return FALSE;
     }
-    if (sNetSystem->recvSeq[netId] != 0 && (u8)(data[PACKET_SEQUENCE] - 1) != sNetSystem->recvSeq[netId]) {
+    if (sNetSystem->recvSequence[netId] != 0 && (u8)(data[PACKET_SEQUENCE] - 1) != sNetSystem->recvSequence[netId]) {
         NET_ERROR(1011);
         return FALSE;
     }
-    sNetSystem->recvSeq[netId] = data[PACKET_SEQUENCE];
+    sNetSystem->recvSequence[netId] = data[PACKET_SEQUENCE];
     len = data[PACKET_SIZE];
     if (data[PACKET_FLAGS] & PACKET_FLAG_LONG) {
         len += 0xff;
@@ -810,7 +810,7 @@ static BOOL NetSystem_OnSendDone(BOOL ok) {
 
 static BOOL NetSystem_OnMPSendDone(BOOL ok) {
     GFL_NetGetMaxSendSize();
-    GFL_NetGetMaxConnectNum();
+    GFL_NetGetMaxConnectNumber();
     GFL_NetGetInitData();
     if (ok) {
         NetSystem_SetSendState(NET_SYSTEM_MP_SEND_IDLE, 1492);
@@ -1021,7 +1021,7 @@ static void NetSystem_ReadRecvRings(void) {
     int j;
 
     if (sNetSystem != NULL) {
-        machineMax = GFL_NetGetMaxConnectNum();
+        machineMax = GFL_NetGetMaxConnectNumber();
 
         for (i = 0; i < machineMax; i++) {
             NetRingBuff_Commit(&sNetSystem->recvRings[i]);

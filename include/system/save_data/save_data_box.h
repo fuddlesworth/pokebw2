@@ -10,11 +10,11 @@
 // The PC boxes, save blocks 0 (the main block) and 1 to 24 (the boxes). The names of the limits are the ones the
 // assertions of box_savedata.c keep
 #define BOX_MAX_TRAY 24
-#define BOX_MAX_POS 30
+#define BOX_MAX_POSITION 30
 
 // A box's block: its Pokémon
 typedef struct {
-    BoxPkm pkm[BOX_MAX_POS];
+    BoxPkm pkm[BOX_MAX_POSITION];
 } BoxTraySave;
 #define BOX_NAME_LENGTH 20
 // The box that is open, where a function takes a box
@@ -43,11 +43,11 @@ u32 BoxSaveAccessor_CountEmptySlots(BoxSaveAccessor *boxes);
 u32 countEmptySlotsInBox(BoxSaveAccessor *boxes, u32 box);
 void saveLastOpenedBoxIdx(BoxSaveAccessor *boxes, u32 box);
 // A box's wallpaper
-u32 getBoxNumFromIdx(BoxSaveAccessor *boxes, u32 box);
+u32 getBoxNumberFromIdx(BoxSaveAccessor *boxes, u32 box);
 void BoxSaveAccessor_SetWallpaper(BoxSaveAccessor *boxes, u32 box, u32 wallpaper);
 // Copies a box's name into a string, and back
-void loadBoxNameToStrbuf(BoxSaveAccessor *boxes, u32 box, StrBuf *str);
-void getBoxNameFromStrbuf(BoxSaveAccessor *boxes, u32 box, StrBuf *name);
+void loadBoxNameToStringBuffer(BoxSaveAccessor *boxes, u32 box, StrBuf *str);
+void getBoxNameFromStringBuffer(BoxSaveAccessor *boxes, u32 box, StrBuf *name);
 u32 howManyPokesInGeneralAreInBox(BoxSaveAccessor *boxes, u32 box);
 u32 howManyTotalPokesAreInBoxes(BoxSaveAccessor *boxes);
 // Without the eggs
@@ -68,7 +68,7 @@ void BoxSaveAccessor_SetFlags(BoxSaveAccessor *boxes, u32 flags);
 // Whether a set of extra wallpapers (1 or 2) is unlocked
 BOOL BoxSaveAccessor_CheckFlags(BoxSaveAccessor *boxes, u32 set);
 // The size of a box
-u32 getSizeofPokeBox(void);
+u32 getSizeofPokemonBox(void);
 BoxSaveAccessor *BoxSaveAccessor_Create(HeapID heapId, SaveControl *save);
 void BoxSaveAccessor_Free(BoxSaveAccessor *boxes);
 // A box's block: its size, its init and its pointer
@@ -92,7 +92,7 @@ u32 BattleBoxSave_GetSize(void);
 void BattleBoxSave_Init(BattleBoxSave *battleBox);
 BattleBoxSave *getBattleBox(SaveControl *save);
 // Allocates a party of the battle box's Pokémon
-PokeParty *convertBoxedPokeSetToParty(BattleBoxSave *battleBox, HeapID heapId);
+PokeParty *convertBoxedPokemonSetToParty(BattleBoxSave *battleBox, HeapID heapId);
 // Store the party in the Battle Box
 void copySelectedPkmToBattleBlk(BattleBoxSave *battleBox, PokeParty *party);
 // Whether the battle box has a Pokémon

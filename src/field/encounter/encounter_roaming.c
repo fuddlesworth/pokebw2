@@ -26,7 +26,7 @@ BOOL EncounterData_Load(EncData *encounterData, ArcTool *arc, u16 zoneId, u8 sea
     u32 count;
 
     MI_CpuFill8(encounterData, 0, sizeof(EncData));
-    fileId = GetZoneEncID(zoneId);
+    fileId = GetZoneEncounterID(zoneId);
     if (fileId == 0x1fff) {
         return FALSE;
     }
@@ -42,37 +42,37 @@ BOOL EncounterData_Load(EncData *encounterData, ArcTool *arc, u16 zoneId, u8 sea
     return TRUE;
 }
 
-EncountState *EncountState_Create(HeapID heapId) {
+EncountState *EncounterState_Create(HeapID heapId) {
     EncountState *state = GFL_HeapAllocate(heapId, sizeof(EncountState), TRUE, "field_encount_st.c", 0x2d);
     EncounterState_SetTerrain(state, 0xff);
     return state;
 }
 
-void EncountState_Free(EncountState *state) {
+void EncounterState_Free(EncountState *state) {
     GFL_HeapFree(state);
 }
 
 void GameData_LoadEncounterZone(GameData *gameData, Field *field) {
-    EncountSystem *system = Field_GetEncountSystem(field);
+    EncountSystem *system = Field_GetEncounterSystem(field);
     FieldPlayer *player;
     EncountState *state;
     u32 terrain;
 
     player = Field_GetPlayer(field);
     EffectEncounter_LoadSetting(system, system->effectEncounterState);
-    state = GameData_GetEncountState(gameData);
+    state = GameData_GetEncounterState(gameData);
     terrain = FieldPlayer_GetTileTypeUnder(player);
     EncounterState_SetTerrain(state, terrain);
 }
 
 void GameData_ResetPhenomenonSteps(GameData *gameData) {
-    EncountState *state = GameData_GetEncountState(gameData);
+    EncountState *state = GameData_GetEncounterState(gameData);
     state->phenomenonSteps = 0;
 }
 
-void GameData_InitEncountTerrain(GameData *gameData, Field *field) {
+void GameData_InitEncounterTerrain(GameData *gameData, Field *field) {
     FieldPlayer *player = Field_GetPlayer(field);
-    EncountState *state = GameData_GetEncountState(gameData);
+    EncountState *state = GameData_GetEncounterState(gameData);
     u32 terrain = FieldPlayer_GetTileTypeUnder(player);
     EncounterState_SetTerrain(state, terrain);
 }
@@ -96,7 +96,7 @@ static const u16 ROAMING_POKEMON_ZONES[17] = {
 };
 
 u16 EncounterSave_GetRoamingPkmZone(EncountSave *save, u8 slot) {
-    u32 clock = EncountSave_GetRoamingPkmZoneClock(save, slot);
+    u32 clock = EncounterSave_GetRoamingPkmZoneClock(save, slot);
     if (clock > 16) {
         return ZONE_ROUTE_2;
     }
@@ -121,6 +121,6 @@ u32 GetDefaultWeatherValue(GameData *gameData, u16 zoneId) {
     return WEATHER_NONE;
 }
 
-BOOL EncountSave_IsAnyEntryActive(GameData *gameData) {
+BOOL EncounterSave_IsAnyEntryActive(GameData *gameData) {
     return FALSE;
 }

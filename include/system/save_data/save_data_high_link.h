@@ -150,7 +150,7 @@ u32 PassPower_ApplyExploringChance(u32 chance);
 // The chance that a Hidden Grotto fills, in percent, and a number of the Hidden Grottoes that it adds 2 to
 u32 PassPower_ApplyGrotto(u32 chance);
 u32 PassPower_ApplyGrottoVolume(u32 volume);
-u32 PassPower_ApplyLuckyEncProb(u32 row);
+u32 PassPower_ApplyLuckyEncounterProb(u32 row);
 u32 PassPower_ApplyLuckyShiny(u32 rolls);
 
 // Two levels of what GameData_GetMyPassPowerLevels returns, which the pass powers need

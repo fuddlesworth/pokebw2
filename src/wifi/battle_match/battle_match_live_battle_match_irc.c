@@ -274,7 +274,7 @@ BOOL LiveBattleMatchIrc_SendPlayerData(LiveBattleMatchIrc *irc, WifiBattleMatchP
     NetHandle *handle = NetHandle_GetOwn();
 
     return GFL_NetSendCommandToMachine(handle, partnerId, LIVEBATTLEMATCH_IRC_COMMAND_PLAYER_DATA,
-                                       PokeParty_GetSaveDataSize() + sizeof(WifiBattleMatchPlayer), data, TRUE, TRUE,
+                                       PokemonParty_GetSaveDataSize() + sizeof(WifiBattleMatchPlayer), data, TRUE, TRUE,
                                        TRUE);
 }
 
@@ -293,7 +293,7 @@ BOOL LiveBattleMatchIrc_SendParty(LiveBattleMatchIrc *irc, PokeParty *party) {
     NetHandle *handle = NetHandle_GetOwn();
 
     return GFL_NetSendCommandToMachine(handle, partnerId, LIVEBATTLEMATCH_IRC_COMMAND_PARTY,
-                                       PokeParty_GetSaveDataSize(), party, TRUE, TRUE, TRUE);
+                                       PokemonParty_GetSaveDataSize(), party, TRUE, TRUE, TRUE);
 }
 
 BOOL LiveBattleMatchIrc_TakeParty(LiveBattleMatchIrc *irc, PokeParty *party) {
@@ -301,7 +301,7 @@ BOOL LiveBattleMatchIrc_TakeParty(LiveBattleMatchIrc *irc, PokeParty *party) {
 
     if (arrived) {
         irc->partyArrived = FALSE;
-        MI_CpuCopy8(irc->buffer, party, PokeParty_GetSaveDataSize());
+        MI_CpuCopy8(irc->buffer, party, PokemonParty_GetSaveDataSize());
     }
     return arrived;
 }
@@ -323,7 +323,7 @@ BOOL LiveBattleMatchIrc_TakeReady(LiveBattleMatchIrc *irc, u32 *flag) {
     return arrived;
 }
 
-void LiveBattleMatchIrc_StartDelivery(LiveBattleMatchIrc *p_wk, TournamentEntry *buffer) {
+void LiveBattleMatchIrc_StartDelivery(LiveBattleMatchIrc *p_work, TournamentEntry *buffer) {
     DeliveryIrcInit init;
 
     MI_CpuFill8(&init, 0, sizeof(DeliveryIrcInit));
@@ -331,13 +331,16 @@ void LiveBattleMatchIrc_StartDelivery(LiveBattleMatchIrc *p_wk, TournamentEntry 
     init.data[0].datasize = LIVEBATTLEMATCH_IRC_DELIVERY_SIZE;
     init.data[0].pData = (u8 *)buffer;
     init.unk04 = 0;
-    init.heapId = p_wk->heapId;
+    init.heapId = p_work->heapId;
     init.data[0].region = region;
     init.data[0].mask = LIVEBATTLEMATCH_VERSION_MASK;
     init.dataNum = 1;
-    GFL_ASSERT(p_wk->p_delivery == NULL);
-    p_wk->p_delivery = DeliveryIrc_Init(&init);
-    p_wk->state = LIVE_IR_DELIVERY_START;
+    // GFL_ASSERT written out: the game prints the names this code had before, for p_work (p_wk)
+    if (!(p_work->p_delivery == NULL)) {
+        GFL_DebugAssertFail("", 0, "p_wk->p_delivery == NULL");
+    }
+    p_work->p_delivery = DeliveryIrc_Init(&init);
+    p_work->state = LIVE_IR_DELIVERY_START;
 }
 
 int LiveBattleMatchIrc_StepDelivery(LiveBattleMatchIrc *irc) {

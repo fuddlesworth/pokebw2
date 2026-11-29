@@ -64,13 +64,13 @@ struct BtlvCore {
     u32 monId;
     u32 result;
     BattleBagParam ov286;
-    BPlistParam ov287;
+    BattlePartyListParam ov287;
     BattleScenarioParam ov288;
     BattleChoiceParam ov289;
     BtlvPokeSelectParam *selectParam;
     BattleViewInputRecorderParam recorderParam;
     BtlvSelectTargetParam *rotationParam;
-    u8 subSeq;
+    u8 subSequence;
     // Set for a mon that chooses after the first one this turn (BtlvScd's slot)
     u8 laterMon;
     u8 padding1B6[6]; // Never read or written; six bytes before tcbManager
@@ -115,7 +115,7 @@ typedef struct BattleViewSwapWork {
     u8 viewPosition2;
     u8 slot1;
     u8 slot2;
-    u8 pos1;
+    u8 position1;
     u8 pos2;
 } BattleViewSwapWork;
 
@@ -132,11 +132,11 @@ const BattleViewCommandEntry BATTLE_VIEW_COMMAND_PROCS[2] = {
     { BATTLE_VIEW_COMMAND_CAPTURE_DEMO, BattleViewCore_CommandCaptureDemo },
 };
 
-const BGSysLCDConfig BATTLE_VIEW_LCD_CONFIG = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_3, GX_BG0_AS_3D };
+const BGSystemLCDConfig BATTLE_VIEW_LCD_CONFIG = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_3, GX_BG0_AS_3D };
 
-const ClActSysSetup BATTLE_VIEW_CELL_ACTOR_SETUP = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 56, 48, 48, 48, 16, 16 };
+const CellActorSystemSetup BATTLE_VIEW_CELL_ACTOR_SETUP = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 56, 48, 48, 48, 16, 16 };
 
-const BGSysVRAMConfig BATTLE_VIEW_VRAM_CONFIG = {
+const BGSystemVRAMConfig BATTLE_VIEW_VRAM_CONFIG = {
     GX_VRAM_BG_128_D,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_64_E,  GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_01_AB, GX_VRAM_TEXPLTT_01_FG,   GX_OBJVRAMMODE_CHAR_1D_64K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -192,16 +192,16 @@ void BattleViewCore_ResetGraphics(HeapID heapId) {
 }
 
 void BattleViewCore_InitGraphics(HeapID heapId) {
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
     GFL_TextRndInitColorIndexLUT();
-    GFL_BGSysSetVRAMBanks(&BATTLE_VIEW_VRAM_CONFIG);
+    GFL_BGSystemSetVRAMBanks(&BATTLE_VIEW_VRAM_CONFIG);
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
-    GFL_BGSysSetLCDConfig(&BATTLE_VIEW_LCD_CONFIG);
-    GFL_G3DSysCreate(FALSE, 2, 0, 1, 0, heapId, NULL);
-    GFL_G3DSysSetSwapBufferParams(1, 0);
+    GFL_BGSystemSetLCDConfig(&BATTLE_VIEW_LCD_CONFIG);
+    GFL_G3DSystemCreate(FALSE, 2, 0, 1, 0, heapId, NULL);
+    GFL_G3DSystemSetSwapBufferParams(1, 0);
     G3X_AlphaBlend(TRUE);
     G3X_EdgeMarking(FALSE);
     G3X_AntiAlias(TRUE);
@@ -211,15 +211,15 @@ void BattleViewCore_InitGraphics(HeapID heapId) {
                        GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 |
                            GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD,
                        0x1f, 3);
-    ClActSys_Create(&BATTLE_VIEW_CELL_ACTOR_SETUP, &BATTLE_VIEW_VRAM_CONFIG, heapId);
+    CellActorSystem_Create(&BATTLE_VIEW_CELL_ACTOR_SETUP, &BATTLE_VIEW_VRAM_CONFIG, heapId);
 }
 
 void BattleViewCore_ExitGraphics(void) {
-    BtlvEffect_Exit();
-    ClActSys_Delete();
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
-    GFL_G3DSysFree();
+    BattleViewEffect_Exit();
+    CellActorSystem_Delete();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
+    GFL_G3DSystemFree();
 }
 
 BtlvCore *BattleViewCore_Create(BtlMainModule *mainModule, BtlClient *client, BtlPokeCon *pokemonCon,
@@ -233,17 +233,17 @@ BtlvCore *BattleViewCore_Create(BtlMainModule *mainModule, BtlClient *client, Bt
     core->clientId = BattleClient_GetClientId(client);
     core->cmd = BTLV_CMD_NONE;
     core->heapId = heapId;
-    core->stringBuffer = GFL_StrBufCreate(0x300, heapId);
+    core->stringBuffer = GFL_StringBufCreate(0x300, heapId);
     core->font = GFL_FontCreate(0x17, 0, 0, 0, heapId);
     core->font2 = GFL_FontCreate(0x17, 2, 0, 0, heapId);
-    core->tcbManager = GFL_TCBExMgrCreate(heapId, heapId, 0x40, 0x80);
+    core->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 0x40, 0x80);
     core->upperScreen = BattleViewUpperScreen_Create(core, core->mainModule, pokemonCon, core->tcbManager, core->font,
                                                      core->font2, core->clientId, heapId);
     core->lowerScreen = BattleViewLowerScreen_Create(core, core->mainModule, pokemonCon, core->tcbManager, core->font,
                                                      core->client, commCompetitor, heapId);
     core->mainProc = NULL;
     core->seq = 0;
-    core->subSeq = 0;
+    core->subSequence = 0;
     BattleString_Init(mainModule, core->clientId, pokemonCon, heapId);
     return core;
 }
@@ -252,16 +252,16 @@ void BattleViewCore_Delete(BtlvCore *core) {
     BattleString_Exit();
     BattleViewLowerScreen_Delete(core->lowerScreen);
     BattleViewUpperScreen_Delete(core->upperScreen);
-    GFL_TCBExMgrFree(core->tcbManager);
-    GFL_StrBufFree(core->stringBuffer);
+    GFL_TCBExManagerFree(core->tcbManager);
+    GFL_StringBufFree(core->stringBuffer);
     GFL_FontFree(core->font);
     GFL_FontFree(core->font2);
     GFL_HeapFree(core);
 }
 
 void BattleViewCore_Update(BtlvCore *core) {
-    GFL_TCBExMgrUpdate(core->tcbManager);
-    BtlvEffect_Main();
+    GFL_TCBExManagerUpdate(core->tcbManager);
+    BattleViewEffect_Main();
 }
 
 void BattleViewCore_StartCommand(BtlvCore *core, u32 cmd) {
@@ -306,8 +306,8 @@ BOOL BattleViewCore_CommandBattleStart(BtlvCore *core, s32 *seq, void *work) {
 
     switch (*seq) {
     case BATTLE_VIEW_CORE_BATTLE_START_SEQUENCE_SETUP:
-        data = BtlvEffect_CreateSetup(core->mainModule, core->upperScreen, core->heapId);
-        BtlvEffect_Init(data, core->font2, core->heapId);
+        data = BattleViewEffect_CreateSetup(core->mainModule, core->upperScreen, core->heapId);
+        BattleViewEffect_Init(data, core->font2, core->heapId);
         GFL_HeapFree(data);
         BattleViewUpperScreen_Setup(core->upperScreen);
         BattleViewLowerScreen_CreateInput(core->lowerScreen);
@@ -369,15 +369,15 @@ BOOL BattleViewCore_CommandCaptureDemo(BtlvCore *core, s32 *seq, void *work) {
 
     switch (*seq) {
     case BATTLE_VIEW_CORE_CAPTURE_DEMO_SEQUENCE_SETUP:
-        data = BtlvEffect_CreateSetup(core->mainModule, core->upperScreen, core->heapId);
-        BtlvEffect_Init(data, core->font2, core->heapId);
+        data = BattleViewEffect_CreateSetup(core->mainModule, core->upperScreen, core->heapId);
+        BattleViewEffect_Init(data, core->font2, core->heapId);
         GFL_HeapFree(data);
         keys = BattleViewLowerScreen_GetKeyCursorFlag(core->lowerScreen);
         wk->savedKeys = *keys;
         *keys = 0;
         BattleViewUpperScreen_Setup(core->upperScreen);
         BattleViewLowerScreen_CreateInput(core->lowerScreen);
-        wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_VIEW_CORE, core->heapId);
+        wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_VIEW_CORE, core->heapId);
         wk->wait = 0;
         (*seq)++;
         break;
@@ -429,8 +429,8 @@ BOOL BattleViewCore_CommandCaptureDemo(BtlvCore *core, s32 *seq, void *work) {
     case BATTLE_VIEW_CORE_CAPTURE_DEMO_SEQUENCE_DAMAGE_TACKLE:
         if (BattleViewUpperScreen_WaitMoveEffect(core->upperScreen)) {
             mon = BattleViewCore_GetMonAtViewPosition(core, 1);
-            BtlvEffect_CalcGaugeHP(1, (s32)GetBattleMonStat(mon, BATTLEMON_MAX_HP) / 6);
-            BtlvEffect_StartDamage(1, 0x21);
+            BattleViewEffect_CalculationGaugeHP(1, (s32)GetBattleMonStat(mon, BATTLEMON_MAX_HP) / 6);
+            BattleViewEffect_StartDamage(1, 0x21);
             BattleViewCore_PlaySE(core, 0x564);
             (*seq)++;
         }
@@ -470,7 +470,7 @@ BOOL BattleViewCore_CommandCaptureDemo(BtlvCore *core, s32 *seq, void *work) {
         break;
     case BATTLE_VIEW_CORE_CAPTURE_DEMO_SEQUENCE_MESSAGE_BALL_HINT:
         if (BattleViewCore_WaitMessage(core)) {
-            GFL_MsgDataLoadStrbuf(wk->msgData, BattleViewCore_Text_JustHaveUsePoke, core->stringBuffer);
+            GFL_MessageDataLoadStringBuffer(wk->msgData, BattleViewCore_Text_JustHaveUsePoke, core->stringBuffer);
             BattleViewCore_StartMessageString(core, core->stringBuffer, 0, NULL);
             wk->wait = 60;
             (*seq)++;
@@ -490,20 +490,20 @@ BOOL BattleViewCore_CommandCaptureDemo(BtlvCore *core, s32 *seq, void *work) {
         break;
     case BATTLE_VIEW_CORE_CAPTURE_DEMO_SEQUENCE_MESSAGE_BIANCA_BALL:
         if (BattleViewCore_WaitItemSelect(core)) {
-            GFL_MsgDataLoadStrbuf(wk->msgData, BattleViewCore_Text_BiancaUsedPokeBall, core->stringBuffer);
+            GFL_MessageDataLoadStringBuffer(wk->msgData, BattleViewCore_Text_BiancaUsedPokeBall, core->stringBuffer);
             BattleViewCore_StartMessageString(core, core->stringBuffer, 0, NULL);
             BattleViewLowerScreen_ResetScreen(core->lowerScreen);
             (*seq)++;
         }
         break;
     case BATTLE_VIEW_CORE_CAPTURE_DEMO_SEQUENCE_THROW_BALL:
-        if (BattleViewCore_WaitMessage(core) && !BtlvEffect_IsBusy()) {
-            BtlvEffect_StartBallThrow(1, 4, 3, 1, 0);
+        if (BattleViewCore_WaitMessage(core) && !BattleViewEffect_IsBusy()) {
+            BattleViewEffect_StartBallThrow(1, 4, 3, 1, 0);
             (*seq)++;
         }
         break;
     case BATTLE_VIEW_CORE_CAPTURE_DEMO_SEQUENCE_MESSAGE_CAUGHT:
-        if (!BtlvEffect_IsBusy()) {
+        if (!BattleViewEffect_IsBusy()) {
             BtlvStringParam param;
 
             mon = BattleViewCore_GetMonAtViewPosition(core, 1);
@@ -515,16 +515,16 @@ BOOL BattleViewCore_CommandCaptureDemo(BtlvCore *core, s32 *seq, void *work) {
         break;
     case BATTLE_VIEW_CORE_CAPTURE_DEMO_SEQUENCE_PLAY_CAUGHT_BGM:
         if (BattleViewCore_IsMessageJustDone(core)) {
-            GFL_SndBGMPlay(0x518, 0xffff);
+            GFL_SoundBGMPlay(0x518, 0xffff);
         }
         if (BattleViewCore_WaitMessage(core)) {
             (*seq)++;
         }
         break;
     case BATTLE_VIEW_CORE_CAPTURE_DEMO_SEQUENCE_WAIT_BGM_END:
-        if (!GFL_SndBGMIsPlaying()) {
-            BtlvEffect_Resume();
-            GFL_MsgDataFree(wk->msgData);
+        if (!GFL_SoundBGMIsPlaying()) {
+            BattleViewEffect_Resume();
+            GFL_MessageDataFree(wk->msgData);
             (*seq)++;
         }
         break;
@@ -685,7 +685,7 @@ void BattleViewCore_StopTargetSelect(BtlvCore *core) {
 }
 
 void BattleViewCore_CancelSelect(BtlvCore *core) {
-    BtlvEffect_StopIdleEffect();
+    BattleViewEffect_StopIdleEffect();
     BattleViewLowerScreen_CancelProcs(core->lowerScreen);
     BattleViewCore_ClearMainProc(core);
 }
@@ -705,8 +705,8 @@ BOOL BattleViewCore_IsScreenIdle(BtlvCore *core) {
 // Whether the party list plays its sound effects: in a communication battle, only in a net battle against two
 // trainers
 BOOL BattleViewCore_CanPlayListSE(BtlvCore *core) {
-    if (BtlSetup_GetBattleType(core->mainModule) == BTL_TYPE_COMM) {
-        if (GetMultiMode(core->mainModule) == BTL_MULTI_MODE_NET_VS_AI) {
+    if (BattleSetup_GetBattleType(core->mainModule) == BTL_TYPE_COMM) {
+        if (GetMultiMode(core->mainModule) == BATTLE_MULTI_MODE_NET_VS_AI) {
             return TRUE;
         }
         return FALSE;
@@ -714,7 +714,8 @@ BOOL BattleViewCore_CanPlayListSE(BtlvCore *core) {
     return TRUE;
 }
 
-void BattleViewCore_SetupPokemonListParam(BtlvCore *core, BPlistParam *param, u8 mode, u8 partyIndex, u32 move) {
+void BattleViewCore_SetupPokemonListParam(BtlvCore *core, BattlePartyListParam *param, u8 mode, u8 partyIndex,
+                                          u32 move) {
     u8 clientId;
     u8 trainerIndex;
     u8 index;
@@ -731,13 +732,13 @@ void BattleViewCore_SetupPokemonListParam(BtlvCore *core, BPlistParam *param, u8
     }
     param->mode = mode;
     param->multiTrainerIndex = trainerIndex;
-    if (BtlSetup_GetBattleStyle(core->mainModule) != BTL_STYLE_ROTATION) {
+    if (BattleSetup_GetBattleStyle(core->mainModule) != BTL_STYLE_ROTATION) {
         param->battlePositionCount = GetClientBattlerCount(core->mainModule, clientId);
     } else {
         param->battlePositionCount = 3;
     }
     switch (mode) {
-    case BPLIST_MODE_FORGET_MOVE:
+    case BATTLE_PARTY_LIST_MODE_FORGET_MOVE:
     case BATTLE_PARTY_LIST_MODE_MOVE_INFO:
         index = partyIndex;
         break;
@@ -751,10 +752,10 @@ void BattleViewCore_SetupPokemonListParam(BtlvCore *core, BPlistParam *param, u8
     param->slot = 0;
     param->heapId = core->heapId;
     param->font = core->font;
-    param->battleStyle = BtlSetup_GetBattleStyle(core->mainModule);
+    param->battleStyle = BattleSetup_GetBattleStyle(core->mainModule);
     param->usingKeys = BattleViewLowerScreen_GetKeyCursorFlag(core->lowerScreen);
-    param->tcbManager = BtlvEffect_GetTCBManager();
-    param->paletteFade = BtlvEffect_GetPaletteFade();
+    param->tcbManager = BattleViewEffect_GetTCBManager();
+    param->paletteFade = BattleViewEffect_GetPaletteFade();
     param->gameData = GetGameData(core->mainModule);
     param->quit = 0;
     param->playSound = BattleViewCore_CanPlayListSE(core);
@@ -792,7 +793,7 @@ void BattleClientCommand_StartPokemonList(BtlvCore *core, const BtlvPokeListCmd 
     }
     select->selecting = TRUE;
     core->selectParam = select;
-    core->subSeq = BATTLE_VIEW_CORE_POKEMON_SELECT_SEQUENCE_FADE_OUT;
+    core->subSequence = BATTLE_VIEW_CORE_POKEMON_SELECT_SEQUENCE_FADE_OUT;
 }
 
 void BattleClientCommand_QuitPokemonSelect(BtlvCore *core) {
@@ -802,7 +803,7 @@ void BattleClientCommand_QuitPokemonSelect(BtlvCore *core) {
 BOOL BattleClientCommand_WaitPokemonSelect(BtlvCore *core) {
     u32 i;
 
-    switch (core->subSeq) {
+    switch (core->subSequence) {
     case BATTLE_VIEW_CORE_POKEMON_SELECT_SEQUENCE_FADE_OUT:
         if (core->ov287.mode == BATTLE_PARTY_LIST_MODE_MID_TURN || core->ov287.mode == BATTLE_PARTY_LIST_MODE_FAINTED) {
             BattleViewLowerScreen_StartFadeOut(core->lowerScreen, 0);
@@ -810,14 +811,14 @@ BOOL BattleClientCommand_WaitPokemonSelect(BtlvCore *core) {
             BattleViewLowerScreen_StartFadeOut(core->lowerScreen, 1);
         }
         GFL_OvlLoad(OVERLAY_ID(285));
-        core->subSeq++;
+        core->subSequence++;
         break;
     case BATTLE_VIEW_CORE_POKEMON_SELECT_SEQUENCE_START_LIST:
         if (BattleViewLowerScreen_IsFadeDone(core->lowerScreen)) {
             BattleViewLowerScreen_OnFadeOutDone(core->lowerScreen);
             GFL_OvlLoad(OVERLAY_ID(287));
-            BPlistMain_Start(&core->ov287);
-            core->subSeq++;
+            BattlePartyListMain_Start(&core->ov287);
+            core->subSequence++;
         }
         break;
     case BATTLE_VIEW_CORE_POKEMON_SELECT_SEQUENCE_LIST_DONE:
@@ -834,17 +835,17 @@ BOOL BattleClientCommand_WaitPokemonSelect(BtlvCore *core) {
             GFL_OvlUnload(OVERLAY_ID(287));
             BattleViewLowerScreen_StartFadeIn(core->lowerScreen);
             BattleViewLowerScreen_OnFadeInStart(core->lowerScreen);
-            core->subSeq++;
+            core->subSequence++;
         }
         break;
     case BATTLE_VIEW_CORE_POKEMON_SELECT_SEQUENCE_FADE_IN_DONE:
         if (BattleViewLowerScreen_IsFadeDone(core->lowerScreen)) {
-            core->subSeq++;
+            core->subSequence++;
         }
         break;
     default:
         GFL_OvlUnload(OVERLAY_ID(285));
-        core->subSeq = BATTLE_VIEW_CORE_POKEMON_SELECT_SEQUENCE_FADE_OUT;
+        core->subSequence = BATTLE_VIEW_CORE_POKEMON_SELECT_SEQUENCE_FADE_OUT;
         return TRUE;
     }
     return FALSE;
@@ -853,7 +854,7 @@ BOOL BattleClientCommand_WaitPokemonSelect(BtlvCore *core) {
 void BattleClientCommand_StartMoveInfoView(BtlvCore *core, u8 partyIndex, u8 slot) {
     BattleViewCore_SetupPokemonListParam(core, &core->ov287, BATTLE_PARTY_LIST_MODE_MOVE_INFO, partyIndex, 0);
     core->ov287.slot = slot;
-    core->subSeq = BATTLE_VIEW_CORE_POKEMON_SELECT_SEQUENCE_FADE_OUT;
+    core->subSequence = BATTLE_VIEW_CORE_POKEMON_SELECT_SEQUENCE_FADE_OUT;
 }
 
 // The steps of the bag: fade out, the bag, the item it returned and the party list when the item is used on a mon,
@@ -876,7 +877,7 @@ void BattleClientCommand_StartItemSelect(BtlvCore *core, u32 mode, u8 shooterEne
     u32 count;
     u32 i;
 
-    if (core->subSeq == 0) {
+    if (core->subSequence == 0) {
         core->ov286.bag = GetBagSave(core->mainModule);
         core->ov286.bagCursor = GetBagCursor(core->mainModule);
         core->ov286.mode = mode;
@@ -889,13 +890,13 @@ void BattleClientCommand_StartItemSelect(BtlvCore *core, u32 mode, u8 shooterEne
         core->ov286.quit = 0;
         core->ov286.shooterDisabled = GetShooterSettings(core->mainModule);
         kind = 0;
-        if (BtlSetup_GetBattleType(core->mainModule) != BTL_TYPE_COMM) {
+        if (BattleSetup_GetBattleType(core->mainModule) != BTL_TYPE_COMM) {
             kind = 1;
         }
         core->ov286.playSound = kind;
         kind = 0;
         core->ov286.abort = 0;
-        if (BtlSetup_GetBattleType(core->mainModule) == BTL_TYPE_WILD) {
+        if (BattleSetup_GetBattleType(core->mainModule) == BTL_TYPE_WILD) {
             kind = 1;
         }
         core->ov286.isWild = kind;
@@ -903,10 +904,10 @@ void BattleClientCommand_StartItemSelect(BtlvCore *core, u32 mode, u8 shooterEne
         core->ov286.done = FALSE;
         if (!canUseItems) {
             kind = BATTLE_BAG_BALL_NOT_FOCUSED;
-        } else if (BtlSetup_IsBattleType(core->mainModule, BTL_SETUP_FLAG_BOXES_FULL)) {
+        } else if (BattleSetup_IsBattleType(core->mainModule, BATTLE_SETUP_FLAG_BOXES_FULL)) {
             kind = BATTLE_BAG_BALL_BOXES_FULL;
         } else {
-            switch (BtlSetup_GetBattleType(core->mainModule)) {
+            switch (BattleSetup_GetBattleType(core->mainModule)) {
             case BTL_TYPE_WILD:
                 if (PokemonCon_GetClientAliveCount(core->pokemonCon, 1) > 1) {
                     kind = BATTLE_BAG_BALL_TWO_TARGETS;
@@ -918,7 +919,7 @@ void BattleClientCommand_StartItemSelect(BtlvCore *core, u32 mode, u8 shooterEne
                 }
                 // fallthrough
             default:
-                if (BtlSetup_IsBattleType(core->mainModule, BTL_SETUP_FLAG_NO_BALLS)) {
+                if (BattleSetup_IsBattleType(core->mainModule, BATTLE_SETUP_FLAG_NO_BALLS)) {
                     kind = BATTLE_BAG_BALL_BLOCKED;
                 }
                 break;
@@ -934,7 +935,7 @@ void BattleClientCommand_StartItemSelect(BtlvCore *core, u32 mode, u8 shooterEne
         for (; i < 6; i++) {
             core->ov287.embargo[i] = 0;
         }
-        core->subSeq = BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_FADE_OUT;
+        core->subSequence = BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_FADE_OUT;
     }
 }
 
@@ -944,29 +945,29 @@ void BattleViewCore_QuitItemSelect(BtlvCore *core) {
 }
 
 BOOL BattleViewCore_WaitItemSelect(BtlvCore *core) {
-    switch (core->subSeq) {
+    switch (core->subSequence) {
     case BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_IDLE:
         break;
     case BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_FADE_OUT:
         BattleViewLowerScreen_StartFadeOut(core->lowerScreen, 1);
         GFL_OvlLoad(OVERLAY_ID(285));
-        core->subSeq = BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_START_BAG;
+        core->subSequence = BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_START_BAG;
         break;
     case BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_START_BAG:
         if (BattleViewLowerScreen_IsFadeDone(core->lowerScreen)) {
             BattleViewLowerScreen_OnFadeOutDone(core->lowerScreen);
             GFL_OvlLoad(OVERLAY_ID(286));
             BattleBagMain_Start(&core->ov286);
-            core->subSeq = BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_BAG_DONE;
+            core->subSequence = BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_BAG_DONE;
         }
         break;
     case BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_BAG_DONE:
         if (core->ov286.done) {
             GFL_OvlUnload(OVERLAY_ID(286));
             if (core->ov286.quit == 0) {
-                core->subSeq = BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_ITEM_CHOSEN;
+                core->subSequence = BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_ITEM_CHOSEN;
             } else {
-                core->subSeq = BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_FADE_IN;
+                core->subSequence = BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_FADE_IN;
             }
         }
         break;
@@ -974,27 +975,27 @@ BOOL BattleViewCore_WaitItemSelect(BtlvCore *core) {
         if (core->ov286.item != 0 && core->ov286.pocket != BATTLE_BAG_POCKET_BALLS && !IsEscapeItem(core->ov286.item)) {
             core->ov287.item = core->ov286.item;
             GFL_OvlLoad(OVERLAY_ID(287));
-            BPlistMain_Start(&core->ov287);
-            core->subSeq = BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_PARTY_LIST_DONE;
+            BattlePartyListMain_Start(&core->ov287);
+            core->subSequence = BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_PARTY_LIST_DONE;
         } else {
-            core->subSeq = BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_FADE_IN;
+            core->subSequence = BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_FADE_IN;
         }
         break;
     case BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_PARTY_LIST_DONE:
         if (core->ov287.done) {
             GFL_OvlUnload(OVERLAY_ID(287));
-            core->subSeq = BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_FADE_IN;
+            core->subSequence = BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_FADE_IN;
         }
         break;
     case BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_FADE_IN:
         BattleViewLowerScreen_StartFadeIn(core->lowerScreen);
         BattleViewLowerScreen_OnFadeInStart(core->lowerScreen);
-        core->subSeq = BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_FADE_IN_DONE;
+        core->subSequence = BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_FADE_IN_DONE;
         break;
     case BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_FADE_IN_DONE:
         if (BattleViewLowerScreen_IsFadeDone(core->lowerScreen)) {
             GFL_OvlUnload(OVERLAY_ID(285));
-            core->subSeq = BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_IDLE;
+            core->subSequence = BATTLE_VIEW_CORE_ITEM_SELECT_SEQUENCE_IDLE;
             return TRUE;
         }
         break;
@@ -1043,7 +1044,7 @@ enum {
 };
 
 void BattleViewCore_StartScenario(BtlvCore *core, u32 scene) {
-    if (core->subSeq == 0) {
+    if (core->subSequence == 0) {
         core->ov288.done = FALSE;
         core->ov288.heapId = core->heapId;
         core->ov288.font = core->font;
@@ -1052,7 +1053,7 @@ void BattleViewCore_StartScenario(BtlvCore *core, u32 scene) {
         core->ov288.party = GetClientPokemonParty(core->mainModule, 1);
         core->ov288.scenario = GetStudioMovieId(core->mainModule);
         core->ov288.scene = scene;
-        core->subSeq = BATTLE_VIEW_CORE_SCENARIO_SEQUENCE_FADE_OUT;
+        core->subSequence = BATTLE_VIEW_CORE_SCENARIO_SEQUENCE_FADE_OUT;
     }
 }
 
@@ -1061,37 +1062,37 @@ void BattleViewCore_QuitScenario(BtlvCore *core) {
 }
 
 BOOL BattleViewCore_WaitScenario(BtlvCore *core) {
-    switch (core->subSeq) {
+    switch (core->subSequence) {
     case BATTLE_VIEW_CORE_SCENARIO_SEQUENCE_IDLE:
         break;
     case BATTLE_VIEW_CORE_SCENARIO_SEQUENCE_FADE_OUT:
         BattleViewLowerScreen_StartFadeOut(core->lowerScreen, 1);
         GFL_OvlLoad(OVERLAY_ID(285));
-        core->subSeq = BATTLE_VIEW_CORE_SCENARIO_SEQUENCE_START_SCENARIO;
+        core->subSequence = BATTLE_VIEW_CORE_SCENARIO_SEQUENCE_START_SCENARIO;
         break;
     case BATTLE_VIEW_CORE_SCENARIO_SEQUENCE_START_SCENARIO:
         if (BattleViewLowerScreen_IsFadeDone(core->lowerScreen)) {
             BattleViewLowerScreen_OnFadeOutDone(core->lowerScreen);
             GFL_OvlLoad(OVERLAY_ID(288));
             BattleScenarioMain_Start(&core->ov288);
-            core->subSeq = BATTLE_VIEW_CORE_SCENARIO_SEQUENCE_SCENARIO_DONE;
+            core->subSequence = BATTLE_VIEW_CORE_SCENARIO_SEQUENCE_SCENARIO_DONE;
         }
         break;
     case BATTLE_VIEW_CORE_SCENARIO_SEQUENCE_SCENARIO_DONE:
         if (core->ov288.done) {
             GFL_OvlUnload(OVERLAY_ID(288));
-            core->subSeq = BATTLE_VIEW_CORE_SCENARIO_SEQUENCE_FADE_IN;
+            core->subSequence = BATTLE_VIEW_CORE_SCENARIO_SEQUENCE_FADE_IN;
         }
         break;
     case BATTLE_VIEW_CORE_SCENARIO_SEQUENCE_FADE_IN:
         BattleViewLowerScreen_StartFadeIn(core->lowerScreen);
         BattleViewLowerScreen_OnFadeInStart(core->lowerScreen);
-        core->subSeq = BATTLE_VIEW_CORE_SCENARIO_SEQUENCE_FADE_IN_DONE;
+        core->subSequence = BATTLE_VIEW_CORE_SCENARIO_SEQUENCE_FADE_IN_DONE;
         break;
     case BATTLE_VIEW_CORE_SCENARIO_SEQUENCE_FADE_IN_DONE:
         if (BattleViewLowerScreen_IsFadeDone(core->lowerScreen)) {
             GFL_OvlUnload(OVERLAY_ID(285));
-            core->subSeq = BATTLE_VIEW_CORE_SCENARIO_SEQUENCE_IDLE;
+            core->subSequence = BATTLE_VIEW_CORE_SCENARIO_SEQUENCE_IDLE;
             return TRUE;
         }
         break;
@@ -1110,12 +1111,12 @@ enum {
 };
 
 void BattleViewCore_StartChoice(BtlvCore *core) {
-    if (core->subSeq == 0) {
+    if (core->subSequence == 0) {
         core->ov289.done = FALSE;
         core->ov289.heapId = core->heapId;
         core->ov289.font = core->font;
         core->ov289.skip = 0;
-        core->subSeq = BATTLE_VIEW_CORE_CHOICE_SEQUENCE_FADE_OUT;
+        core->subSequence = BATTLE_VIEW_CORE_CHOICE_SEQUENCE_FADE_OUT;
     }
 }
 
@@ -1129,37 +1130,37 @@ void BattleViewCore_SetChoiceString(BtlvCore *core, u32 index, StrBuf *value) {
 }
 
 BOOL BattleViewCore_WaitChoice(BtlvCore *core) {
-    switch (core->subSeq) {
+    switch (core->subSequence) {
     case BATTLE_VIEW_CORE_CHOICE_SEQUENCE_IDLE:
         break;
     case BATTLE_VIEW_CORE_CHOICE_SEQUENCE_FADE_OUT:
         BattleViewLowerScreen_StartFadeOut(core->lowerScreen, 0);
         GFL_OvlLoad(OVERLAY_ID(285));
-        core->subSeq = BATTLE_VIEW_CORE_CHOICE_SEQUENCE_START_CHOICE;
+        core->subSequence = BATTLE_VIEW_CORE_CHOICE_SEQUENCE_START_CHOICE;
         break;
     case BATTLE_VIEW_CORE_CHOICE_SEQUENCE_START_CHOICE:
         if (BattleViewLowerScreen_IsFadeDone(core->lowerScreen)) {
             BattleViewLowerScreen_OnFadeOutDone(core->lowerScreen);
             GFL_OvlLoad(OVERLAY_ID(289));
             BattleChoiceMain_Start(&core->ov289);
-            core->subSeq = BATTLE_VIEW_CORE_CHOICE_SEQUENCE_CHOICE_DONE;
+            core->subSequence = BATTLE_VIEW_CORE_CHOICE_SEQUENCE_CHOICE_DONE;
         }
         break;
     case BATTLE_VIEW_CORE_CHOICE_SEQUENCE_CHOICE_DONE:
         if (core->ov289.done) {
             GFL_OvlUnload(OVERLAY_ID(289));
-            core->subSeq = BATTLE_VIEW_CORE_CHOICE_SEQUENCE_FADE_IN;
+            core->subSequence = BATTLE_VIEW_CORE_CHOICE_SEQUENCE_FADE_IN;
         }
         break;
     case BATTLE_VIEW_CORE_CHOICE_SEQUENCE_FADE_IN:
         BattleViewLowerScreen_StartFadeIn(core->lowerScreen);
         BattleViewLowerScreen_OnFadeInStart(core->lowerScreen);
-        core->subSeq = BATTLE_VIEW_CORE_CHOICE_SEQUENCE_FADE_IN_DONE;
+        core->subSequence = BATTLE_VIEW_CORE_CHOICE_SEQUENCE_FADE_IN_DONE;
         break;
     case BATTLE_VIEW_CORE_CHOICE_SEQUENCE_FADE_IN_DONE:
         if (BattleViewLowerScreen_IsFadeDone(core->lowerScreen)) {
             GFL_OvlUnload(OVERLAY_ID(285));
-            core->subSeq = BATTLE_VIEW_CORE_CHOICE_SEQUENCE_IDLE;
+            core->subSequence = BATTLE_VIEW_CORE_CHOICE_SEQUENCE_IDLE;
             return TRUE;
         }
         break;
@@ -1167,12 +1168,12 @@ BOOL BattleViewCore_WaitChoice(BtlvCore *core) {
     return FALSE;
 }
 
-void BattleViewCore_StartMoveEffect(BtlvCore *core, u8 attackerPos, u8 targetPos, u16 move, s32 moveTarget, u32 variant,
-                                    u8 effectParam2) {
+void BattleViewCore_StartMoveEffect(BtlvCore *core, u8 attackerPosition, u8 targetPos, u16 move, s32 moveTarget,
+                                    u32 variant, u8 effectParam2) {
     u8 attacker;
     u8 target;
 
-    attacker = BattlePositionToViewPosition(core->mainModule, attackerPos);
+    attacker = BattlePositionToViewPosition(core->mainModule, attackerPosition);
     if (targetPos != BATTLE_POSITION_NONE) {
         target = BattlePositionToViewPosition(core->mainModule, targetPos);
     } else {
@@ -1335,11 +1336,11 @@ void BattleViewCore_PlayDamageSE(BtlvCore *core, u32 type) {
 }
 
 void BattleViewCore_SetMonVisible(BtlvCore *core, u8 pos, u32 visible) {
-    if (BtlvEffect_CheckExist(pos) && visible != BtlvEffect_CheckExistPokemon(pos)) {
+    if (BattleViewEffect_CheckExist(pos) && visible != BattleViewEffect_CheckExistPokemon(pos)) {
         if (visible == 1) {
-            BtlvEffect_StartEffect285(pos);
+            BattleViewEffect_StartEffect285(pos);
         } else {
-            BtlvEffect_StartEffect286(pos);
+            BattleViewEffect_StartEffect286(pos);
         }
     }
 }
@@ -1357,23 +1358,23 @@ BOOL BattleViewCore_WaitGaugeHP(BtlvCore *core) {
 
 void BattleViewCore_StartPositionEffect(BtlvCore *core, u32 pos, u16 effect) {
     if (!BattleClient_IsChapterSkipping(core->client)) {
-        BtlvEffect_StartPos(pos, effect);
+        BattleViewEffect_StartPosition(pos, effect);
     }
 }
 
 BOOL BattleViewCore_WaitPositionEffect(BtlvCore *core) {
-    if (!BtlvEffect_IsBusy()) {
+    if (!BattleViewEffect_IsBusy()) {
         return TRUE;
     }
     return FALSE;
 }
 
-void BattleViewCore_StartAtkDefEffect(BtlvCore *core, u32 atkPos, u32 defPos, u16 effect) {
-    BtlvEffect_StartAtkDef(atkPos, defPos, effect);
+void BattleViewCore_StartAtkDefEffect(BtlvCore *core, u32 atkPosition, u32 defPosition, u16 effect) {
+    BattleViewEffect_StartAtkDef(atkPosition, defPosition, effect);
 }
 
 BOOL BattleViewCore_WaitAtkDefEffect(BtlvCore *core) {
-    if (!BtlvEffect_IsBusy()) {
+    if (!BattleViewEffect_IsBusy()) {
         return TRUE;
     }
     return FALSE;
@@ -1479,7 +1480,7 @@ void BattleViewCore_MakeString(const BtlvStringParam *param, StrBuf *stringBuffe
 }
 
 void BattleViewCore_CopyMessageString(BtlvCore *core, const StrBuf *src) {
-    GFL_StrBufCopy(core->stringBuffer, src);
+    GFL_StringBufCopy(core->stringBuffer, src);
 }
 
 void BattleViewCore_MakeMessage(BtlvCore *core, const BtlvStringParam *param) {
@@ -1517,8 +1518,8 @@ void BattleViewCore_StartMessageSet(BtlvCore *core, u16 message, const u32 *args
 }
 
 BOOL BattleViewCore_StartMessageTrainer(BtlvCore *core, u32 trainerId, u32 msgId) {
-    if (TrainerMsg_CheckExists(trainerId, msgId, core->heapId)) {
-        TrainerMsg_Load(trainerId, msgId, core->stringBuffer, core->heapId);
+    if (TrainerMessage_CheckExists(trainerId, msgId, core->heapId)) {
+        TrainerMessage_Load(trainerId, msgId, core->stringBuffer, core->heapId);
         BattleViewCore_StartMessageString(core, core->stringBuffer, 0x50, NULL);
     } else {
         return FALSE;
@@ -1575,22 +1576,22 @@ BOOL BattleViewCore_WaitUpdateAbilityWindow(BtlvCore *core, u8 pos) {
 }
 
 void BattleViewCore_StartRankDownEffect(BtlvCore *core, u32 pos) {
-    BtlvEffect_StartPos(pos, 0x262);
+    BattleViewEffect_StartPosition(pos, 0x262);
 }
 
 void BattleViewCore_StartRankUpEffect(BtlvCore *core, u32 pos) {
-    BtlvEffect_StartPos(pos, 0x261);
+    BattleViewEffect_StartPosition(pos, 0x261);
 }
 
 BOOL BattleViewCore_WaitRankEffect(BtlvCore *core, u32 pos) {
-    if (!BtlvEffect_IsBusy()) {
+    if (!BattleViewEffect_IsBusy()) {
         return TRUE;
     }
     return FALSE;
 }
 
 void BattleViewCore_StartWaitMessage(BtlvCore *core) {
-    BtlvEffect_SetIdleEffectMode(BTLV_IDLE_EFFECT_WAIT_MSG);
+    BattleViewEffect_SetIdleEffectMode(BATTLE_VIEW_IDLE_EFFECT_WAIT_MESSAGE);
     BattleViewUpperScreen_StartWaitMessage(core->upperScreen);
 }
 
@@ -1599,7 +1600,7 @@ BOOL BattleViewCore_IsWaitMessageDone(BtlvCore *core) {
 }
 
 void BattleViewCore_EndWaitMessage(BtlvCore *core) {
-    BtlvEffect_StopIdleEffect();
+    BattleViewEffect_StopIdleEffect();
     BattleViewUpperScreen_HideWaitMessage(core->upperScreen);
 }
 
@@ -1656,7 +1657,7 @@ void BattleViewCore_StartSwapPokemon(BtlvCore *core, u8 clientId, u8 viewPositio
     work->viewPosition2 = viewPosition2;
     work->slot1 = slot1;
     work->slot2 = slot2;
-    work->pos1 = GetClientBattlePosition(core->mainModule, clientId, slot1);
+    work->position1 = GetClientBattlePosition(core->mainModule, clientId, slot1);
     work->pos2 = GetClientBattlePosition(core->mainModule, clientId, slot2);
     BattleViewCore_SetSubProc(core, BattleViewCore_ProcSwapPokemon);
 }
@@ -1679,18 +1680,18 @@ BOOL BattleViewCore_ProcSwapPokemon(s32 *seq, void *arg) {
     work = BattleViewCore_GetWork(core, sizeof(BattleViewSwapWork));
     switch (*seq) {
     case BATTLE_VIEW_CORE_SWAP_POKEMON_SEQUENCE_START:
-        BtlvEffect_SwapPokemon(work->viewPosition1, work->viewPosition2);
+        BattleViewEffect_SwapPokemon(work->viewPosition1, work->viewPosition2);
         BattleViewCore_PlaySE(core, 0x57b);
         (*seq)++;
         break;
     case BATTLE_VIEW_CORE_SWAP_POKEMON_SEQUENCE_HIDE_GAUGE:
-        if (!BtlvEffect_IsBusy()) {
-            BattleViewUpperScreen_HideGaugePair(core->upperScreen, work->pos1, work->pos2);
+        if (!BattleViewEffect_IsBusy()) {
+            BattleViewUpperScreen_HideGaugePair(core->upperScreen, work->position1, work->pos2);
             (*seq)++;
         }
         break;
     case BATTLE_VIEW_CORE_SWAP_POKEMON_SEQUENCE_SHOW_GAUGE:
-        if (BattleViewUpperScreen_ShowGaugePair(core->upperScreen, work->pos1, work->pos2)) {
+        if (BattleViewUpperScreen_ShowGaugePair(core->upperScreen, work->position1, work->pos2)) {
             return TRUE;
         }
         break;
@@ -1720,7 +1721,7 @@ void BattleViewCore_HideRotationScreen(BtlvCore *core) {
 void BattleViewCore_StartRotation(BtlvCore *core, u8 clientId, u8 dir) {
     BattleViewRotateWork *work;
 
-    if (dir != BTLV_EFFECT_ROTATE_NONE) {
+    if (dir != BATTLE_VIEW_EFFECT_ROTATE_NONE) {
         work = BattleViewCore_GetWork(core, sizeof(BattleViewRotateWork));
         work->clientId = clientId;
         work->dir = dir;
@@ -1753,11 +1754,12 @@ BOOL BattleViewCore_ProcRotation(s32 *seq, void *arg) {
     work = BattleViewCore_GetWork(core, sizeof(BattleViewRotateWork));
     switch (*seq) {
     case BATTLE_VIEW_CORE_ROTATION_SEQUENCE_START:
-        BtlvEffect_StartRotation(work->dir, work->viewPosition[0] & 1, !BattleClient_IsChapterSkipping(core->client));
+        BattleViewEffect_StartRotation(work->dir, work->viewPosition[0] & 1,
+                                       !BattleClient_IsChapterSkipping(core->client));
         (*seq)++;
         break;
     case BATTLE_VIEW_CORE_ROTATION_SEQUENCE_HIDE_GAUGE:
-        if (!BtlvEffect_IsBusy()) {
+        if (!BattleViewEffect_IsBusy()) {
             BattleViewUpperScreen_HideGauge(core->upperScreen, work->pos[0]);
             BattleViewUpperScreen_HideGauge(core->upperScreen, work->pos[1]);
             BattleViewUpperScreen_HideGauge(core->upperScreen, work->pos[2]);
@@ -1785,11 +1787,11 @@ BOOL BattleViewCore_ProcRotation(s32 *seq, void *arg) {
 
 void BattleViewCore_ShowYesNumber(BtlvCore *core, const BtlvStringParam *yes, const BtlvStringParam *no,
                                   u32 canCancel) {
-    BtlvInputYesNoParam *work;
+    BattleViewInputYesNoParam *work;
 
-    work = BattleViewCore_GetWork(core, sizeof(BtlvInputYesNoParam));
-    work->strs[0] = GFL_StrBufCreate(0x20, HEAPID_TAIL(core->heapId));
-    work->strs[1] = GFL_StrBufCreate(0x20, HEAPID_TAIL(core->heapId));
+    work = BattleViewCore_GetWork(core, sizeof(BattleViewInputYesNoParam));
+    work->strs[0] = GFL_StringBufCreate(0x20, HEAPID_TAIL(core->heapId));
+    work->strs[1] = GFL_StringBufCreate(0x20, HEAPID_TAIL(core->heapId));
     work->canCancel = canCancel;
     BattleViewCore_MakeString(yes, work->strs[0]);
     BattleViewCore_MakeString(no, work->strs[1]);
@@ -1812,23 +1814,23 @@ enum {
 };
 
 void BattleViewCore_StartForgetMoveSelect(BtlvCore *core, u8 partyIndex, u16 move) {
-    BattleViewCore_SetupPokemonListParam(core, &core->ov287, BPLIST_MODE_FORGET_MOVE, partyIndex, move);
-    core->subSeq = BATTLE_VIEW_CORE_FORGET_MOVE_SEQUENCE_FADE_OUT;
+    BattleViewCore_SetupPokemonListParam(core, &core->ov287, BATTLE_PARTY_LIST_MODE_FORGET_MOVE, partyIndex, move);
+    core->subSequence = BATTLE_VIEW_CORE_FORGET_MOVE_SEQUENCE_FADE_OUT;
 }
 
 BOOL BattleViewCore_WaitForgetMoveSelect(BtlvCore *core, u8 *slot) {
-    switch (core->subSeq) {
+    switch (core->subSequence) {
     case BATTLE_VIEW_CORE_FORGET_MOVE_SEQUENCE_FADE_OUT:
         BattleViewLowerScreen_StartFadeOut(core->lowerScreen, 0);
         GFL_OvlLoad(OVERLAY_ID(285));
-        core->subSeq++;
+        core->subSequence++;
         break;
     case BATTLE_VIEW_CORE_FORGET_MOVE_SEQUENCE_START_LIST:
         if (BattleViewLowerScreen_IsFadeDone(core->lowerScreen)) {
             BattleViewLowerScreen_OnFadeOutDone(core->lowerScreen);
             GFL_OvlLoad(OVERLAY_ID(287));
-            BPlistMain_Start(&core->ov287);
-            core->subSeq++;
+            BattlePartyListMain_Start(&core->ov287);
+            core->subSequence++;
         }
         break;
     case BATTLE_VIEW_CORE_FORGET_MOVE_SEQUENCE_LIST_DONE:
@@ -1836,18 +1838,18 @@ BOOL BattleViewCore_WaitForgetMoveSelect(BtlvCore *core, u8 *slot) {
             GFL_OvlUnload(OVERLAY_ID(287));
             BattleViewLowerScreen_StartFadeIn(core->lowerScreen);
             BattleViewLowerScreen_OnFadeInStart(core->lowerScreen);
-            core->subSeq++;
+            core->subSequence++;
         }
         break;
     case BATTLE_VIEW_CORE_FORGET_MOVE_SEQUENCE_FADE_IN_DONE:
         if (BattleViewLowerScreen_IsFadeDone(core->lowerScreen)) {
-            core->subSeq++;
+            core->subSequence++;
         }
         break;
     default:
         *slot = core->ov287.slot;
         GFL_OvlUnload(OVERLAY_ID(285));
-        core->subSeq = BATTLE_VIEW_CORE_FORGET_MOVE_SEQUENCE_FADE_OUT;
+        core->subSequence = BATTLE_VIEW_CORE_FORGET_MOVE_SEQUENCE_FADE_OUT;
         return TRUE;
     }
     return FALSE;
@@ -1929,7 +1931,7 @@ void BattleViewCore_ShowRecorderMessage(BtlvCore *core, u32 chapter, u32 mode) {
 
 void BattleViewCore_PlaySE(BtlvCore *core, u32 se) {
     if (!BattleClient_IsChapterSkipping(core->client)) {
-        GFL_SndSEPlay(se);
+        GFL_SoundSEPlay(se);
     }
 }
 
@@ -1962,19 +1964,19 @@ void BattleView_StringParam_SetWait(BtlvStringParam *param, u8 mode) {
 
 void BattleViewCore_SetCellActorGauge(BtlvCore *core, u32 count, u32 pos) {
     if (GetStudioMode(core->mainModule) == BTL_STUDIO_MODE_FILM) {
-        BtlvClact_SetGauge(BtlvEffect_GetClact(), count, pos);
+        BattleViewCellActor_SetGauge(BattleViewEffect_GetCellActor(), count, pos);
     }
 }
 
 void BattleViewCore_ShowCellActorPopup(BtlvCore *core, u32 number) {
     if (GetStudioMode(core->mainModule) == BTL_STUDIO_MODE_FILM) {
-        BattleViewCellActor_ShowPopup(BtlvEffect_GetClact(), number, core->font);
+        BattleViewCellActor_ShowPopup(BattleViewEffect_GetCellActor(), number, core->font);
     }
 }
 
 BOOL BattleViewCore_IsCellActorPopupShowing(BtlvCore *core) {
     if (GetStudioMode(core->mainModule) == BTL_STUDIO_MODE_FILM) {
-        return BattleViewCellActor_IsPopupShowing(BtlvEffect_GetClact());
+        return BattleViewCellActor_IsPopupShowing(BattleViewEffect_GetCellActor());
     }
     return FALSE;
 }

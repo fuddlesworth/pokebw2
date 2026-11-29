@@ -34,7 +34,7 @@ typedef struct {
 
 typedef struct BattleRecorderSidebarWork BattleRecorderSidebarWork;
 
-typedef void (*BattleRecorderSidebarMoveFunction)(BattleRecorderSidebarWork *p_wk);
+typedef void (*BattleRecorderSidebarMoveFunction)(BattleRecorderSidebarWork *p_work);
 
 struct BattleRecorderSidebarWork {
     BOOL is_use;
@@ -65,129 +65,129 @@ enum {
     BATTLE_RECORDER_SIDEBAR_MOVE_CLOSE,
 };
 
-static void BattleRecorderSidebarWork_Init(BattleRecorderSidebarWork *p_wk, CellActorUnit *unit, BrRes *res,
+static void BattleRecorderSidebarWork_Init(BattleRecorderSidebarWork *p_work, CellActorUnit *unit, BrRes *res,
                                            const BattleRecorderSidebarData *cp_data, HeapID heapId);
-static void BattleRecorderSidebarWork_Exit(BattleRecorderSidebarWork *p_wk);
-static void BattleRecorderSidebarWork_Main(BattleRecorderSidebarWork *p_wk);
+static void BattleRecorderSidebarWork_Exit(BattleRecorderSidebarWork *p_work);
+static void BattleRecorderSidebarWork_Main(BattleRecorderSidebarWork *p_work);
 static BOOL BattleRecorderSidebarWork_IsUse(const BattleRecorderSidebarWork *cp_work);
-static void BattleRecorderSidebarWork_SetVisible(BattleRecorderSidebarWork *p_wk, BOOL isVisible);
-static void BattleRecorderSidebarWork_StartMove(BattleRecorderSidebarWork *p_wk, u32 type);
-static void BattleRecorderSidebarWork_SetEndPosition(BattleRecorderSidebarWork *p_wk);
-static void BattleRecorderSidebarWork_Move_Open(BattleRecorderSidebarWork *p_wk);
-static void BattleRecorderSidebarWork_Move_Bound(BattleRecorderSidebarWork *p_wk);
-static void BattleRecorderSidebarWork_Move_Close(BattleRecorderSidebarWork *p_wk);
+static void BattleRecorderSidebarWork_SetVisible(BattleRecorderSidebarWork *p_work, BOOL isVisible);
+static void BattleRecorderSidebarWork_StartMove(BattleRecorderSidebarWork *p_work, u32 type);
+static void BattleRecorderSidebarWork_SetEndPosition(BattleRecorderSidebarWork *p_work);
+static void BattleRecorderSidebarWork_Move_Open(BattleRecorderSidebarWork *p_work);
+static void BattleRecorderSidebarWork_Move_Bound(BattleRecorderSidebarWork *p_work);
+static void BattleRecorderSidebarWork_Move_Close(BattleRecorderSidebarWork *p_work);
 
 static const BattleRecorderSidebarData sc_sidebar_data[BATTLE_RECORDER_SIDEBAR_MAX] = {
-    { 82, 96, 0x1666, 6, 6, 96, 90, 4, CLACT_SURFACE_MAIN, FALSE },
-    { 178, 96, 0x1ccd, 4, 5, 96, 135, -4, CLACT_SURFACE_MAIN, FALSE },
-    { 118, 96, 0x2000, 14, 10, 96, 270, 4, CLACT_SURFACE_MAIN, FALSE },
-    { 42, 96, 0x199a, 8, 246, 96, 90, 4, CLACT_SURFACE_MAIN, TRUE },
-    { 150, 96, 0x1666, 4, 244, 96, 135, -4, CLACT_SURFACE_MAIN, TRUE },
-    { 210, 96, 0x199a, 14, 249, 96, 270, 4, CLACT_SURFACE_MAIN, TRUE },
-    { 82, 96, 0x1666, 6, 6, 96, 90, 4, CLACT_SURFACE_SUB, FALSE },
-    { 178, 96, 0x1ccd, 4, 5, 96, 135, -4, CLACT_SURFACE_SUB, FALSE },
-    { 118, 96, 0x2000, 14, 10, 96, 270, 4, CLACT_SURFACE_SUB, FALSE },
-    { 42, 96, 0x199a, 8, 246, 96, 90, 4, CLACT_SURFACE_SUB, TRUE },
-    { 150, 96, 0x1666, 4, 244, 96, 135, -4, CLACT_SURFACE_SUB, TRUE },
-    { 210, 96, 0x199a, 14, 249, 96, 270, 4, CLACT_SURFACE_SUB, TRUE },
+    { 82, 96, 0x1666, 6, 6, 96, 90, 4, CELL_ACTOR_SURFACE_MAIN, FALSE },
+    { 178, 96, 0x1ccd, 4, 5, 96, 135, -4, CELL_ACTOR_SURFACE_MAIN, FALSE },
+    { 118, 96, 0x2000, 14, 10, 96, 270, 4, CELL_ACTOR_SURFACE_MAIN, FALSE },
+    { 42, 96, 0x199a, 8, 246, 96, 90, 4, CELL_ACTOR_SURFACE_MAIN, TRUE },
+    { 150, 96, 0x1666, 4, 244, 96, 135, -4, CELL_ACTOR_SURFACE_MAIN, TRUE },
+    { 210, 96, 0x199a, 14, 249, 96, 270, 4, CELL_ACTOR_SURFACE_MAIN, TRUE },
+    { 82, 96, 0x1666, 6, 6, 96, 90, 4, CELL_ACTOR_SURFACE_SUB, FALSE },
+    { 178, 96, 0x1ccd, 4, 5, 96, 135, -4, CELL_ACTOR_SURFACE_SUB, FALSE },
+    { 118, 96, 0x2000, 14, 10, 96, 270, 4, CELL_ACTOR_SURFACE_SUB, FALSE },
+    { 42, 96, 0x199a, 8, 246, 96, 90, 4, CELL_ACTOR_SURFACE_SUB, TRUE },
+    { 150, 96, 0x1666, 4, 244, 96, 135, -4, CELL_ACTOR_SURFACE_SUB, TRUE },
+    { 210, 96, 0x199a, 14, 249, 96, 270, 4, CELL_ACTOR_SURFACE_SUB, TRUE },
 };
 
 BrSidebar *BattleRecorderSidebar_Init(CellActorUnit *unit, BrFade *fade, BrRes *res, HeapID heapId) {
-    BrSidebar *p_wk;
+    BrSidebar *p_work;
     int i;
 
-    p_wk = GFL_HeapAllocate(heapId, sizeof(BrSidebar), FALSE, "br_sidebar.c", 306);
-    MI_CpuFill8(p_wk, 0, sizeof(BrSidebar));
+    p_work = GFL_HeapAllocate(heapId, sizeof(BrSidebar), FALSE, "br_sidebar.c", 306);
+    MI_CpuFill8(p_work, 0, sizeof(BrSidebar));
     BattleRecorderResource_LoadOBJ(res, BATTLE_RECORDER_RESOURCE_OBJ_SIDEBAR_M, heapId);
     BattleRecorderResource_LoadOBJ(res, BATTLE_RECORDER_RESOURCE_OBJ_SIDEBAR_S, heapId);
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
-        BattleRecorderSidebarWork_Init(&p_wk->wk[i], unit, res, &sc_sidebar_data[i], heapId);
+        BattleRecorderSidebarWork_Init(&p_work->wk[i], unit, res, &sc_sidebar_data[i], heapId);
     }
-    return p_wk;
+    return p_work;
 }
 
-void BattleRecorderSidebar_Exit(BrSidebar *p_wk, BrRes *res) {
+void BattleRecorderSidebar_Exit(BrSidebar *p_work, BrRes *res) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
-        if (BattleRecorderSidebarWork_IsUse(&p_wk->wk[i])) {
-            BattleRecorderSidebarWork_Exit(&p_wk->wk[i]);
+        if (BattleRecorderSidebarWork_IsUse(&p_work->wk[i])) {
+            BattleRecorderSidebarWork_Exit(&p_work->wk[i]);
         }
     }
     BattleRecorderResource_UnloadOBJ(res, BATTLE_RECORDER_RESOURCE_OBJ_SIDEBAR_M);
     BattleRecorderResource_UnloadOBJ(res, BATTLE_RECORDER_RESOURCE_OBJ_SIDEBAR_S);
-    GFL_HeapFree(p_wk);
+    GFL_HeapFree(p_work);
 }
 
-void BattleRecorderSidebar_Main(BrSidebar *p_wk) {
+void BattleRecorderSidebar_Main(BrSidebar *p_work) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
-        if (BattleRecorderSidebarWork_IsUse(&p_wk->wk[i])) {
-            BattleRecorderSidebarWork_Main(&p_wk->wk[i]);
+        if (BattleRecorderSidebarWork_IsUse(&p_work->wk[i])) {
+            BattleRecorderSidebarWork_Main(&p_work->wk[i]);
         }
     }
 }
 
-void BattleRecorderSidebar_StartOpen(BrSidebar *p_wk) {
+void BattleRecorderSidebar_StartOpen(BrSidebar *p_work) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
-        if (BattleRecorderSidebarWork_IsUse(&p_wk->wk[i])) {
-            BattleRecorderSidebarWork_StartMove(&p_wk->wk[i], BATTLE_RECORDER_SIDEBAR_MOVE_OPEN);
+        if (BattleRecorderSidebarWork_IsUse(&p_work->wk[i])) {
+            BattleRecorderSidebarWork_StartMove(&p_work->wk[i], BATTLE_RECORDER_SIDEBAR_MOVE_OPEN);
         }
     }
 }
 
-void BattleRecorderSidebar_StartBound(BrSidebar *p_wk) {
+void BattleRecorderSidebar_StartBound(BrSidebar *p_work) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
-        if (BattleRecorderSidebarWork_IsUse(&p_wk->wk[i])) {
-            BattleRecorderSidebarWork_StartMove(&p_wk->wk[i], BATTLE_RECORDER_SIDEBAR_MOVE_BOUND);
+        if (BattleRecorderSidebarWork_IsUse(&p_work->wk[i])) {
+            BattleRecorderSidebarWork_StartMove(&p_work->wk[i], BATTLE_RECORDER_SIDEBAR_MOVE_BOUND);
         }
     }
 }
 
-void BattleRecorderSidebar_StartClose(BrSidebar *p_wk) {
+void BattleRecorderSidebar_StartClose(BrSidebar *p_work) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
-        if (BattleRecorderSidebarWork_IsUse(&p_wk->wk[i])) {
-            BattleRecorderSidebarWork_StartMove(&p_wk->wk[i], BATTLE_RECORDER_SIDEBAR_MOVE_CLOSE);
+        if (BattleRecorderSidebarWork_IsUse(&p_work->wk[i])) {
+            BattleRecorderSidebarWork_StartMove(&p_work->wk[i], BATTLE_RECORDER_SIDEBAR_MOVE_CLOSE);
         }
     }
 }
 
-void BattleRecorderSidebar_SetEndPosition(BrSidebar *p_wk) {
+void BattleRecorderSidebar_SetEndPosition(BrSidebar *p_work) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
-        if (BattleRecorderSidebarWork_IsUse(&p_wk->wk[i])) {
-            BattleRecorderSidebarWork_SetEndPosition(&p_wk->wk[i]);
+        if (BattleRecorderSidebarWork_IsUse(&p_work->wk[i])) {
+            BattleRecorderSidebarWork_SetEndPosition(&p_work->wk[i]);
         }
     }
 }
 
-void BattleRecorderSidebar_SetVisible(BrSidebar *p_wk, u32 display, BOOL isVisible) {
+void BattleRecorderSidebar_SetVisible(BrSidebar *p_work, u32 display, BOOL isVisible) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
         if (display == sc_sidebar_data[i].display) {
-            BattleRecorderSidebarWork_SetVisible(&p_wk->wk[i], isVisible);
+            BattleRecorderSidebarWork_SetVisible(&p_work->wk[i], isVisible);
         }
     }
 }
 
-static void BattleRecorderSidebarWork_Init(BattleRecorderSidebarWork *p_wk, CellActorUnit *unit, BrRes *res,
+static void BattleRecorderSidebarWork_Init(BattleRecorderSidebarWork *p_work, CellActorUnit *unit, BrRes *res,
                                            const BattleRecorderSidebarData *cp_data, HeapID heapId) {
-    ClActorSetup setup;
+    CellActorSetup setup;
     BattleRecorderResourceObjData obj;
     BOOL ret;
     u32 objID;
 
-    MI_CpuFill8(p_wk, 0, sizeof(BattleRecorderSidebarWork));
-    p_wk->data = *cp_data;
+    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderSidebarWork));
+    p_work->data = *cp_data;
     objID = BATTLE_RECORDER_RESOURCE_OBJ_SIDEBAR_M;
     if (cp_data->display) {
         objID = BATTLE_RECORDER_RESOURCE_OBJ_SIDEBAR_S;
@@ -195,29 +195,29 @@ static void BattleRecorderSidebarWork_Init(BattleRecorderSidebarWork *p_wk, Cell
     ret = BattleRecorderResource_GetObjData(res, objID, &obj);
     GFL_ASSERT(ret);
 
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     setup.x = cp_data->x;
     setup.y = cp_data->y;
     setup.bgPriority = 1;
-    p_wk->x = FX32_CONST(setup.x);
-    p_wk->y = FX32_CONST(setup.y);
-    p_wk->scale = cp_data->scale;
-    p_wk->cellActorWork = ClActor_Create(unit, obj.chr, obj.plt, obj.cell, &setup, p_wk->data.display, heapId);
-    ClActor_SetAffineMode(p_wk->cellActorWork, 2);
-    ClActor_SetScaleAxis(p_wk->cellActorWork, p_wk->scale, 0);
-    ClActor_SetObjMode(p_wk->cellActorWork, 0);
-    ClActor_SetVisible(p_wk->cellActorWork, FALSE);
-    p_wk->is_use = TRUE;
+    p_work->x = FX32_CONST(setup.x);
+    p_work->y = FX32_CONST(setup.y);
+    p_work->scale = cp_data->scale;
+    p_work->cellActorWork = CellActor_Create(unit, obj.chr, obj.plt, obj.cell, &setup, p_work->data.display, heapId);
+    CellActor_SetAffineMode(p_work->cellActorWork, 2);
+    CellActor_SetScaleAxis(p_work->cellActorWork, p_work->scale, 0);
+    CellActor_SetObjMode(p_work->cellActorWork, 0);
+    CellActor_SetVisible(p_work->cellActorWork, FALSE);
+    p_work->is_use = TRUE;
 }
 
-static void BattleRecorderSidebarWork_Exit(BattleRecorderSidebarWork *p_wk) {
-    ClActor_Delete(p_wk->cellActorWork);
-    MI_CpuFill8(p_wk, 0, sizeof(BattleRecorderSidebarWork));
+static void BattleRecorderSidebarWork_Exit(BattleRecorderSidebarWork *p_work) {
+    CellActor_Delete(p_work->cellActorWork);
+    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderSidebarWork));
 }
 
-static void BattleRecorderSidebarWork_Main(BattleRecorderSidebarWork *p_wk) {
-    if (p_wk->move_function != NULL) {
-        p_wk->move_function(p_wk);
+static void BattleRecorderSidebarWork_Main(BattleRecorderSidebarWork *p_work) {
+    if (p_work->move_function != NULL) {
+        p_work->move_function(p_work);
     }
 }
 
@@ -225,32 +225,32 @@ static BOOL BattleRecorderSidebarWork_IsUse(const BattleRecorderSidebarWork *cp_
     return cp_work->is_use;
 }
 
-static void BattleRecorderSidebarWork_SetVisible(BattleRecorderSidebarWork *p_wk, BOOL isVisible) {
-    ClActor_SetVisible(p_wk->cellActorWork, isVisible);
+static void BattleRecorderSidebarWork_SetVisible(BattleRecorderSidebarWork *p_work, BOOL isVisible) {
+    CellActor_SetVisible(p_work->cellActorWork, isVisible);
 }
 
-static void BattleRecorderSidebarWork_StartMove(BattleRecorderSidebarWork *p_wk, u32 type) {
+static void BattleRecorderSidebarWork_StartMove(BattleRecorderSidebarWork *p_work, u32 type) {
     switch (type) {
     case BATTLE_RECORDER_SIDEBAR_MOVE_NONE:
-        p_wk->move_function = NULL;
+        p_work->move_function = NULL;
         break;
     case BATTLE_RECORDER_SIDEBAR_MOVE_OPEN:
-        p_wk->move_function = BattleRecorderSidebarWork_Move_Open;
+        p_work->move_function = BattleRecorderSidebarWork_Move_Open;
         break;
     case BATTLE_RECORDER_SIDEBAR_MOVE_BOUND:
-        p_wk->move_function = BattleRecorderSidebarWork_Move_Bound;
+        p_work->move_function = BattleRecorderSidebarWork_Move_Bound;
         break;
     case BATTLE_RECORDER_SIDEBAR_MOVE_CLOSE:
-        p_wk->move_function = BattleRecorderSidebarWork_Move_Close;
+        p_work->move_function = BattleRecorderSidebarWork_Move_Close;
         break;
     }
-    p_wk->seq = 0;
+    p_work->seq = 0;
 }
 
-static void BattleRecorderSidebarWork_SetEndPosition(BattleRecorderSidebarWork *p_wk) {
-    p_wk->scale = BATTLE_RECORDER_SIDEBAR_SCALE_END;
-    ClActor_SetSurfacePosAxis(p_wk->cellActorWork, p_wk->data.end_x, p_wk->data.display, 0);
-    ClActor_SetScaleAxis(p_wk->cellActorWork, p_wk->scale, 0);
+static void BattleRecorderSidebarWork_SetEndPosition(BattleRecorderSidebarWork *p_work) {
+    p_work->scale = BATTLE_RECORDER_SIDEBAR_SCALE_END;
+    CellActor_SetSurfacePositionAxis(p_work->cellActorWork, p_work->data.end_x, p_work->data.display, 0);
+    CellActor_SetScaleAxis(p_work->cellActorWork, p_work->scale, 0);
 }
 
 // The sign of a sidebar's sway: 1 when its data's dir is set, otherwise -1
@@ -272,70 +272,72 @@ enum {
     BATTLE_RECORDER_SIDEBAR_OPEN_STEP_BOUND = 4,
 };
 
-static void BattleRecorderSidebarWork_Move_Open(BattleRecorderSidebarWork *p_wk) {
-    p_wk->wait = (p_wk->wait + 1) % 2;
-    if (p_wk->wait != 0) {
+static void BattleRecorderSidebarWork_Move_Open(BattleRecorderSidebarWork *p_work) {
+    p_work->wait = (p_work->wait + 1) % 2;
+    if (p_work->wait != 0) {
         return;
     }
 
-    switch (p_wk->seq) {
+    switch (p_work->seq) {
     case BATTLE_RECORDER_SIDEBAR_OPEN_STEP_INIT:
-        ClActor_SetVisible(p_wk->cellActorWork, TRUE);
-        p_wk->cnt = 0;
-        p_wk->scale = p_wk->data.scale;
-        p_wk->seq = BATTLE_RECORDER_SIDEBAR_OPEN_STEP_WAIT;
+        CellActor_SetVisible(p_work->cellActorWork, TRUE);
+        p_work->cnt = 0;
+        p_work->scale = p_work->data.scale;
+        p_work->seq = BATTLE_RECORDER_SIDEBAR_OPEN_STEP_WAIT;
         break;
     case BATTLE_RECORDER_SIDEBAR_OPEN_STEP_WAIT:
-        if (p_wk->cnt == 3) {
-            p_wk->seq = BATTLE_RECORDER_SIDEBAR_OPEN_STEP_SHAKE;
-            p_wk->now_x = FX32_CONST(ClActor_GetSurfacePosAxis(p_wk->cellActorWork, p_wk->data.display, 0));
-            p_wk->cnt = 0;
+        if (p_work->cnt == 3) {
+            p_work->seq = BATTLE_RECORDER_SIDEBAR_OPEN_STEP_SHAKE;
+            p_work->now_x =
+                FX32_CONST(CellActor_GetSurfacePositionAxis(p_work->cellActorWork, p_work->data.display, 0));
+            p_work->cnt = 0;
         } else {
-            p_wk->cnt++;
+            p_work->cnt++;
         }
         break;
     case BATTLE_RECORDER_SIDEBAR_OPEN_STEP_SHAKE: {
-        s8 dir = BattleRecorderSidebar_GetDirection(p_wk->data.dir);
+        s8 dir = BattleRecorderSidebar_GetDirection(p_work->data.dir);
 
-        if (p_wk->cnt == 4) {
-            p_wk->seq = BATTLE_RECORDER_SIDEBAR_OPEN_STEP_SLIDE;
-            p_wk->cnt = 0;
+        if (p_work->cnt == 4) {
+            p_work->seq = BATTLE_RECORDER_SIDEBAR_OPEN_STEP_SLIDE;
+            p_work->cnt = 0;
         } else {
-            u16 rot = 0xffff * p_wk->theta / 360;
+            u16 rot = 0xffff * p_work->theta / 360;
 
-            p_wk->now_x += -dir * GFL_MathSinDegWrap(rot);
-            p_wk->theta += 32;
-            p_wk->theta %= 360;
-            ClActor_SetSurfacePosAxis(p_wk->cellActorWork, p_wk->now_x >> FX32_SHIFT, p_wk->data.display, 0);
-            p_wk->cnt++;
+            p_work->now_x += -dir * GFL_MathSinDegWrap(rot);
+            p_work->theta += 32;
+            p_work->theta %= 360;
+            CellActor_SetSurfacePositionAxis(p_work->cellActorWork, p_work->now_x >> FX32_SHIFT, p_work->data.display,
+                                             0);
+            p_work->cnt++;
         }
         break;
     }
     case BATTLE_RECORDER_SIDEBAR_OPEN_STEP_SLIDE: {
-        s16 x = ClActor_GetSurfacePosAxis(p_wk->cellActorWork, p_wk->data.display, 0);
+        s16 x = CellActor_GetSurfacePositionAxis(p_work->cellActorWork, p_work->data.display, 0);
 
-        if (p_wk->cnt == 0) {
-            p_wk->dx = p_wk->data.end_x - x;
-            p_wk->dx /= p_wk->data.sync;
-            p_wk->cnt++;
-        } else if (p_wk->cnt == p_wk->data.sync + 1) {
-            x = p_wk->data.end_x;
-            p_wk->seq = BATTLE_RECORDER_SIDEBAR_OPEN_STEP_BOUND;
+        if (p_work->cnt == 0) {
+            p_work->dx = p_work->data.end_x - x;
+            p_work->dx /= p_work->data.sync;
+            p_work->cnt++;
+        } else if (p_work->cnt == p_work->data.sync + 1) {
+            x = p_work->data.end_x;
+            p_work->seq = BATTLE_RECORDER_SIDEBAR_OPEN_STEP_BOUND;
         } else {
-            x += (s16)p_wk->dx;
-            p_wk->cnt++;
+            x += (s16)p_work->dx;
+            p_work->cnt++;
         }
-        ClActor_SetSurfacePosAxis(p_wk->cellActorWork, x, p_wk->data.display, 0);
+        CellActor_SetSurfacePositionAxis(p_work->cellActorWork, x, p_work->data.display, 0);
         break;
     }
     case BATTLE_RECORDER_SIDEBAR_OPEN_STEP_BOUND:
-        BattleRecorderSidebarWork_StartMove(p_wk, BATTLE_RECORDER_SIDEBAR_MOVE_BOUND);
+        BattleRecorderSidebarWork_StartMove(p_work, BATTLE_RECORDER_SIDEBAR_MOVE_BOUND);
         break;
     }
 
-    if (p_wk->seq == BATTLE_RECORDER_SIDEBAR_OPEN_STEP_SLIDE && p_wk->scale > BATTLE_RECORDER_SIDEBAR_SCALE_END) {
-        p_wk->scale -= BATTLE_RECORDER_SIDEBAR_SCALE_END;
-        ClActor_SetScaleAxis(p_wk->cellActorWork, p_wk->scale, 0);
+    if (p_work->seq == BATTLE_RECORDER_SIDEBAR_OPEN_STEP_SLIDE && p_work->scale > BATTLE_RECORDER_SIDEBAR_SCALE_END) {
+        p_work->scale -= BATTLE_RECORDER_SIDEBAR_SCALE_END;
+        CellActor_SetScaleAxis(p_work->cellActorWork, p_work->scale, 0);
     }
 }
 
@@ -345,37 +347,37 @@ enum {
     BATTLE_RECORDER_SIDEBAR_BOUND_STEP_SWAY = 1,
 };
 
-static void BattleRecorderSidebarWork_Move_Bound(BattleRecorderSidebarWork *p_wk) {
-    p_wk->wait = (p_wk->wait + 1) % 2;
-    if (p_wk->wait != 0) {
+static void BattleRecorderSidebarWork_Move_Bound(BattleRecorderSidebarWork *p_work) {
+    p_work->wait = (p_work->wait + 1) % 2;
+    if (p_work->wait != 0) {
         return;
     }
 
-    switch (p_wk->seq) {
+    switch (p_work->seq) {
     case BATTLE_RECORDER_SIDEBAR_BOUND_STEP_INIT:
-        ClActor_SetVisible(p_wk->cellActorWork, TRUE);
-        ClActor_SetSurfacePosAxis(p_wk->cellActorWork, p_wk->data.end_x, p_wk->data.display, 0);
-        p_wk->now_x = FX32_CONST(p_wk->data.end_x);
-        p_wk->theta = p_wk->data.theta;
-        p_wk->seq = BATTLE_RECORDER_SIDEBAR_BOUND_STEP_SWAY;
+        CellActor_SetVisible(p_work->cellActorWork, TRUE);
+        CellActor_SetSurfacePositionAxis(p_work->cellActorWork, p_work->data.end_x, p_work->data.display, 0);
+        p_work->now_x = FX32_CONST(p_work->data.end_x);
+        p_work->theta = p_work->data.theta;
+        p_work->seq = BATTLE_RECORDER_SIDEBAR_BOUND_STEP_SWAY;
         break;
     case BATTLE_RECORDER_SIDEBAR_BOUND_STEP_SWAY: {
-        s8 dir = BattleRecorderSidebar_GetDirection(p_wk->data.dir);
+        s8 dir = BattleRecorderSidebar_GetDirection(p_work->data.dir);
         u16 rot;
         fx32 x;
 
-        rot = 0xffff * p_wk->theta / 360;
-        x = p_wk->now_x + -dir * (GFL_MathSinDegWrap(rot) * 3);
-        p_wk->theta += p_wk->data.theta_add;
-        p_wk->theta %= 360;
-        ClActor_SetSurfacePosAxis(p_wk->cellActorWork, x >> FX32_SHIFT, p_wk->data.display, 0);
+        rot = 0xffff * p_work->theta / 360;
+        x = p_work->now_x + -dir * (GFL_MathSinDegWrap(rot) * 3);
+        p_work->theta += p_work->data.theta_add;
+        p_work->theta %= 360;
+        CellActor_SetSurfacePositionAxis(p_work->cellActorWork, x >> FX32_SHIFT, p_work->data.display, 0);
         break;
     }
     }
 
-    if (p_wk->scale > BATTLE_RECORDER_SIDEBAR_SCALE_END) {
-        p_wk->scale -= BATTLE_RECORDER_SIDEBAR_SCALE_END;
-        ClActor_SetScaleAxis(p_wk->cellActorWork, p_wk->scale, 0);
+    if (p_work->scale > BATTLE_RECORDER_SIDEBAR_SCALE_END) {
+        p_work->scale -= BATTLE_RECORDER_SIDEBAR_SCALE_END;
+        CellActor_SetScaleAxis(p_work->cellActorWork, p_work->scale, 0);
     }
 }
 
@@ -386,43 +388,43 @@ enum {
     BATTLE_RECORDER_SIDEBAR_CLOSE_STEP_STOP = 2,
 };
 
-static void BattleRecorderSidebarWork_Move_Close(BattleRecorderSidebarWork *p_wk) {
-    p_wk->wait = (p_wk->wait + 1) % 2;
-    if (p_wk->wait != 0) {
+static void BattleRecorderSidebarWork_Move_Close(BattleRecorderSidebarWork *p_work) {
+    p_work->wait = (p_work->wait + 1) % 2;
+    if (p_work->wait != 0) {
         return;
     }
 
-    switch (p_wk->seq) {
+    switch (p_work->seq) {
     case BATTLE_RECORDER_SIDEBAR_CLOSE_STEP_INIT:
-        ClActor_SetVisible(p_wk->cellActorWork, TRUE);
-        p_wk->cnt = 0;
-        p_wk->seq = BATTLE_RECORDER_SIDEBAR_CLOSE_STEP_SLIDE;
+        CellActor_SetVisible(p_work->cellActorWork, TRUE);
+        p_work->cnt = 0;
+        p_work->seq = BATTLE_RECORDER_SIDEBAR_CLOSE_STEP_SLIDE;
         break;
     case BATTLE_RECORDER_SIDEBAR_CLOSE_STEP_SLIDE: {
-        s16 x = ClActor_GetSurfacePosAxis(p_wk->cellActorWork, p_wk->data.display, 0);
-        fx32 scale = ClActor_GetScaleAxis(p_wk->cellActorWork, 0);
+        s16 x = CellActor_GetSurfacePositionAxis(p_work->cellActorWork, p_work->data.display, 0);
+        fx32 scale = CellActor_GetScaleAxis(p_work->cellActorWork, 0);
 
-        if (p_wk->cnt == 0) {
-            p_wk->dx = p_wk->data.x - x;
-            p_wk->dx /= p_wk->data.sync;
-            p_wk->cnt++;
-            p_wk->dscale = p_wk->data.scale - scale;
-            p_wk->dscale /= p_wk->data.sync;
-        } else if (p_wk->cnt == p_wk->data.sync + 1) {
-            x = p_wk->data.x;
-            scale = p_wk->data.scale;
-            p_wk->seq = BATTLE_RECORDER_SIDEBAR_CLOSE_STEP_STOP;
+        if (p_work->cnt == 0) {
+            p_work->dx = p_work->data.x - x;
+            p_work->dx /= p_work->data.sync;
+            p_work->cnt++;
+            p_work->dscale = p_work->data.scale - scale;
+            p_work->dscale /= p_work->data.sync;
+        } else if (p_work->cnt == p_work->data.sync + 1) {
+            x = p_work->data.x;
+            scale = p_work->data.scale;
+            p_work->seq = BATTLE_RECORDER_SIDEBAR_CLOSE_STEP_STOP;
         } else {
-            x += (s16)p_wk->dx;
-            scale += p_wk->dscale;
-            p_wk->cnt++;
+            x += (s16)p_work->dx;
+            scale += p_work->dscale;
+            p_work->cnt++;
         }
-        ClActor_SetSurfacePosAxis(p_wk->cellActorWork, x, p_wk->data.display, 0);
-        ClActor_SetScaleAxis(p_wk->cellActorWork, scale, 0);
+        CellActor_SetSurfacePositionAxis(p_work->cellActorWork, x, p_work->data.display, 0);
+        CellActor_SetScaleAxis(p_work->cellActorWork, scale, 0);
         break;
     }
     case BATTLE_RECORDER_SIDEBAR_CLOSE_STEP_STOP:
-        BattleRecorderSidebarWork_StartMove(p_wk, BATTLE_RECORDER_SIDEBAR_MOVE_NONE);
+        BattleRecorderSidebarWork_StartMove(p_work, BATTLE_RECORDER_SIDEBAR_MOVE_NONE);
         break;
     }
 }

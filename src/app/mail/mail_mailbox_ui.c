@@ -7,10 +7,10 @@
 // The mailbox screen's input: the touch screen's buttons, the cursor over the list and the keys. The ROM doesn't name
 // this file; the name is a guess, after box2_ui.c
 
-static void MailBox_CursorOn(void *work, int pos, int prevPos);
-static void MailBox_CursorOff(void *work, int pos, int prevPos);
-static void MailBox_CursorMoved(void *work, int pos, int prevPos);
-static void MailBox_CursorTouched(void *work, int pos, int prevPos);
+static void MailBox_CursorOn(void *work, int pos, int previousPosition);
+static void MailBox_CursorOff(void *work, int pos, int previousPosition);
+static void MailBox_CursorMoved(void *work, int pos, int previousPosition);
+static void MailBox_CursorTouched(void *work, int pos, int previousPosition);
 
 // The touch screen's page and return buttons, and the return button of the mail
 // clang-format off
@@ -71,17 +71,17 @@ void MailBox_FreeCursor(MailBoxWork *work) {
     CursorMove_Delete(work->view->cursor);
 }
 
-static void MailBox_CursorOn(void *work, int pos, int prevPos) {
+static void MailBox_CursorOn(void *work, int pos, int previousPosition) {
 }
 
-static void MailBox_CursorOff(void *work, int pos, int prevPos) {
+static void MailBox_CursorOff(void *work, int pos, int previousPosition) {
 }
 
-static void MailBox_CursorMoved(void *work, int pos, int prevPos) {
+static void MailBox_CursorMoved(void *work, int pos, int previousPosition) {
     MailBox_UpdateCursor(work, pos);
 }
 
-static void MailBox_CursorTouched(void *work, int pos, int prevPos) {
+static void MailBox_CursorTouched(void *work, int pos, int previousPosition) {
     MailBox_UpdateCursor(work, pos);
 }
 

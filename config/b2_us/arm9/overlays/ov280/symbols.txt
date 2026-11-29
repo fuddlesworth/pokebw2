@@ -155,7 +155,7 @@ NAME_ENTRY_PROC_FUNCTIONS kind:data(any) addr:0x021dd940 ambiguous
 NAME_ENTRY_SOUNDS kind:data(any) addr:0x021dd94c ambiguous
 sGameSyncIdChars kind:data(any) addr:0x021dd964
 sLCDConfig kind:data(any) addr:0x021dd9a4
-sClActSysSetup kind:data(any) addr:0x021dd9b4
+sCellActorSystemSetup kind:data(any) addr:0x021dd9b4
 sVRAMConfig kind:data(any) addr:0x021dd9d0
 sBGSetups kind:data(any) addr:0x021dda00
 sKeyBlinkStep kind:data(any) addr:0x021ddb80

@@ -37,7 +37,7 @@ struct BlinkPalAnm {
     HeapID heapId;
 };
 
-BlinkPalAnm *BlinkPalAnm_Create(u16 offset, u16 count, u16 palette, HeapID heapId) {
+BlinkPalAnm *BlinkPaletteAnim_Create(u16 offset, u16 count, u16 palette, HeapID heapId) {
     BlinkPalAnm *anm = GFL_HeapAllocate(heapId, sizeof(BlinkPalAnm), FALSE, "blink_palanm.c", 62);
 
     anm->colors = GFL_HeapAllocate(heapId, count * sizeof(u16), FALSE, "blink_palanm.c", 63);
@@ -58,7 +58,7 @@ BlinkPalAnm *BlinkPalAnm_Create(u16 offset, u16 count, u16 palette, HeapID heapI
     return anm;
 }
 
-void BlinkPalAnm_SetPalBufferArc(BlinkPalAnm *anm, u32 arcId, u32 fileId, u32 startPos, u32 endPos) {
+void BlinkPaletteAnim_SetPaletteBufferArc(BlinkPalAnm *anm, u32 arcId, u32 fileId, u32 startPos, u32 endPosition) {
     NNSG2dPaletteData *palette;
     void *file;
     u16 *colors;
@@ -68,11 +68,12 @@ void BlinkPalAnm_SetPalBufferArc(BlinkPalAnm *anm, u32 arcId, u32 fileId, u32 st
     file = GFL_G2DIOReadNCLR(arcId, fileId, &palette, anm->heapId);
     colors = palette->pRawData;
     MI_CpuCopy8(&colors[startPos], anm->startColors, anm->count * sizeof(u16));
-    MI_CpuCopy8(&colors[endPos], anm->endColors, anm->count * sizeof(u16));
+    MI_CpuCopy8(&colors[endPosition], anm->endColors, anm->count * sizeof(u16));
     GFL_HeapFree(file);
 }
 
-void BlinkPalAnm_SetPalBufferArcTool(BlinkPalAnm *anm, ArcTool *arc, u32 fileId, u32 startPos, u32 endPos) {
+void BlinkPaletteAnim_SetPaletteBufferArcTool(BlinkPalAnm *anm, ArcTool *arc, u32 fileId, u32 startPos,
+                                              u32 endPosition) {
     NNSG2dPaletteData *palette;
     void *file;
     u16 *colors;
@@ -82,18 +83,18 @@ void BlinkPalAnm_SetPalBufferArcTool(BlinkPalAnm *anm, ArcTool *arc, u32 fileId,
     file = GFL_G2DIOReadNCLRArc(arc, fileId, &palette, anm->heapId);
     colors = palette->pRawData;
     MI_CpuCopy8(&colors[startPos], anm->startColors, anm->count * sizeof(u16));
-    MI_CpuCopy8(&colors[endPos], anm->endColors, anm->count * sizeof(u16));
+    MI_CpuCopy8(&colors[endPosition], anm->endColors, anm->count * sizeof(u16));
     GFL_HeapFree(file);
 }
 
-void BlinkPalAnm_Free(BlinkPalAnm *anm) {
+void BlinkPaletteAnim_Free(BlinkPalAnm *anm) {
     GFL_HeapFree(anm->endColors);
     GFL_HeapFree(anm->startColors);
     GFL_HeapFree(anm->colors);
     GFL_HeapFree(anm);
 }
 
-void BlinkPalAnm_Main(BlinkPalAnm *anm) {
+void BlinkPaletteAnim_Main(BlinkPalAnm *anm) {
     // Whether each step of the blinking shows the start colors
     BOOL blinkStart[] = { FALSE, TRUE, FALSE, TRUE, FALSE, TRUE };
     fx32 ratio;
@@ -130,22 +131,22 @@ void BlinkPalAnm_Main(BlinkPalAnm *anm) {
                                        anm->count * sizeof(u16));
 }
 
-void BlinkPalAnm_InitAnime(BlinkPalAnm *anm) {
+void BlinkPaletteAnim_InitAnim(BlinkPalAnm *anm) {
     anm->animeCount = 0;
     anm->mode = BLINK_PALANM_MODE_FADE;
 }
 
-void BlinkPalAnm_SetAnimeCount(BlinkPalAnm *anm, u16 count) {
+void BlinkPaletteAnim_SetAnimCount(BlinkPalAnm *anm, u16 count) {
     anm->animeCount = count;
     anm->mode = BLINK_PALANM_MODE_FADE;
 }
 
-void BlinkPalAnm_StartBlink(BlinkPalAnm *anm) {
+void BlinkPaletteAnim_StartBlink(BlinkPalAnm *anm) {
     anm->animeCount = 0;
     anm->mode = BLINK_PALANM_MODE_BLINK;
 }
 
-BOOL BlinkPalAnm_IsBlinkEnd(BlinkPalAnm *anm) {
+BOOL BlinkPaletteAnim_IsBlinkEnd(BlinkPalAnm *anm) {
     if (anm->mode >= BLINK_PALANM_MODE_BLINK && anm->animeCount == BLINK_FRAMES) {
         return TRUE;
     }

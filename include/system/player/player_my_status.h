@@ -47,7 +47,7 @@ void copyTrainerName(PlayerInfo *info, const u16 *name);
 void PlayerInfo_Copy(const PlayerInfo *src, PlayerInfo *dest);
 // Whether the name is empty (all 8 characters 0)
 BOOL PlayerInfo_IsNameEmpty(const PlayerInfo *info);
-void copyTrainerNameFromStrbuf(PlayerInfo *info, const StrBuf *name);
+void copyTrainerNameFromStringBuffer(PlayerInfo *info, const StrBuf *name);
 void setIDAsUInt(PlayerInfo *info, u32 id);
 // A new game sets this to a random 0 to 7, plus 8 for a female player
 void PlayerInfo_SetUnionView(PlayerInfo *info, u8 value);

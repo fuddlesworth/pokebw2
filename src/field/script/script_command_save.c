@@ -32,7 +32,7 @@ typedef struct {
     FieldSaveAnime *saveIcon;
     // Set to whether the save succeeded
     u16 *result;
-    BOOL pokewood;
+    BOOL pokestar;
 } SaveEvent;
 
 static GameEventReturnCode EventSaveData_Callback(GameEvent *event, u32 *state, void *data) {
@@ -46,16 +46,16 @@ static GameEventReturnCode EventSaveData_Callback(GameEvent *event, u32 *state, 
     case SAVE_STATE_START:
         save->saveIcon = FieldSaveanime_Create(heapId, field);
         FieldSaveanime_Start(save->saveIcon);
-        if (FieldSubscreen_GetScreenID(subscreen) == FLD_SUBSCREEN_ID_SAVE_REPORT) {
+        if (FieldSubscreen_GetScreenID(subscreen) == FIELD_SUBSCREEN_ID_SAVE_REPORT) {
             FieldSubscreen_Report_InitSave(subscreen);
             FieldSubscreen_Report_StartBar(subscreen);
         }
         RecordAddOne(GameData_GetRecords(gameData), 1);
-        if (!save->pokewood) {
+        if (!save->pokestar) {
             GameData_StartSave(gameData);
             *state = SAVE_STATE_WAIT_SAVE;
         } else {
-            GameEvent_ChainNext(event, EventPokewoodSave_Create(save->gsys, save->result));
+            GameEvent_ChainNext(event, EventPokestarSave_Create(save->gsys, save->result));
             *state = SAVE_STATE_STOP_BAR;
         }
         break;
@@ -76,13 +76,13 @@ static GameEventReturnCode EventSaveData_Callback(GameEvent *event, u32 *state, 
         }
         break;
     case SAVE_STATE_STOP_BAR:
-        if (*save->result == FALSE && FieldSubscreen_GetScreenID(subscreen) == FLD_SUBSCREEN_ID_SAVE_REPORT) {
+        if (*save->result == FALSE && FieldSubscreen_GetScreenID(subscreen) == FIELD_SUBSCREEN_ID_SAVE_REPORT) {
             FieldSubscreen_Report_StopBar(subscreen);
         }
         *state = SAVE_STATE_WAIT_BAR;
         break;
     case SAVE_STATE_WAIT_BAR:
-        if (FieldSubscreen_GetScreenID(subscreen) != FLD_SUBSCREEN_ID_SAVE_REPORT ||
+        if (FieldSubscreen_GetScreenID(subscreen) != FIELD_SUBSCREEN_ID_SAVE_REPORT ||
             FieldSubscreen_Report_IsBarFull(subscreen)) {
             *state = SAVE_STATE_END;
         }
@@ -101,15 +101,15 @@ static GameEventReturnCode EventSaveData_Callback(GameEvent *event, u32 *state, 
 static GameEvent *EventSaveData_Create(GameSystem *gsys, u16 *result) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventSaveData_Callback, sizeof(SaveEvent));
     SaveEvent *save = GameEvent_GetData(event);
-    PokewoodSystem **pokewood;
+    PokewoodSystem **pokestar;
 
     save->gsys = gsys;
     save->saveIcon = NULL;
     save->result = result;
-    save->pokewood = FALSE;
-    pokewood = GameData_GetPokewoodSystemPtr(GSYS_GetGameData(gsys));
-    if (pokewood != NULL && *pokewood != NULL) {
-        save->pokewood = TRUE;
+    save->pokestar = FALSE;
+    pokestar = GameData_GetPokestarSystemPtr(GSYS_GetGameData(gsys));
+    if (pokestar != NULL && *pokestar != NULL) {
+        save->pokestar = TRUE;
     }
     return event;
 }

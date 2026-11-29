@@ -125,8 +125,8 @@ COMMANDS = [
     ([("unused0", "value"), ("unused1", "value"), ("alpha", "value"), ("unused3", "value"), ("unused4", "value"),
       ("unused5", "value")], ""),
     ([("fade", "value"), ("evy", "value"), ("target_evy", "value"), ("wait", "value"), ("color", "value")],
-     "Fades the stage's, the field's or the palettes' colors (BtlvEffect_StartPaletteFade)"),
-    ([("what", "value"), ("hide", "value")], "Hides or shows the stage, the field or BG 3 (BtlvEffect_SetVanish)"),
+     "Fades the stage's, the field's or the palettes' colors (BattleViewEffect_StartPaletteFade)"),
+    ([("what", "value"), ("hide", "value")], "Hides or shows the stage, the field or BG 3 (BattleViewEffect_SetVanish)"),
     ([("dir", "value"), ("win_h", "value"), ("win_v", "value"), ("win_in_out", "value"), ("count", "value"),
       ("wait", "value"), ("keep_window", "value")], "Opens or closes window 0 step by step"),
     ([("index", "value"), ("file", "value"), ("target", "target"), ("offset_x", "fx"), ("offset_y", "fx"),
@@ -206,7 +206,7 @@ CODES = {
 }
 # The variables: the name, the first ID, the number of IDs (8 for one per position) and whether it is a flag
 VARIABLES = [
-    ("EFFECT_VM_VAR_WEIGHT", 0, 8, False),  # BtlvMcss_GetWeight
+    ("EFFECT_VM_VAR_WEIGHT", 0, 8, False),  # BattleViewMultiCellSprite_GetWeight
     ("EFFECT_VM_VAR_ATTACKER_WEIGHT", 8, 1, False),
     ("EFFECT_VM_VAR_TARGET", 9, 1, False),  # BattleViewEffectVMParam's fields, which SetVar sets
     ("EFFECT_VM_VAR_VARIANT", 10, 1, False),
@@ -219,23 +219,23 @@ VARIABLES = [
     ("EFFECT_VM_VAR_ATTACKER", 17, 1, False),
     ("EFFECT_VM_VAR_ATTACKER_VANISH", 18, 1, True),
     ("EFFECT_VM_VAR_ATTACKER_SIDE", 19, 1, False),
-    ("EFFECT_VM_VAR_RARE", 20, 8, True),  # BTLV_MCSS_FLAG_RARE
+    ("EFFECT_VM_VAR_RARE", 20, 8, True),  # BATTLE_VIEW_MULTI_CELL_SPRITE_FLAG_RARE
     ("EFFECT_VM_VAR_ATTACKER_RARE", 28, 1, True),
-    ("EFFECT_VM_VAR_NO_BOUNCE", 29, 8, True),  # BtlvMcss_IsNoBounce
+    ("EFFECT_VM_VAR_NO_BOUNCE", 29, 8, True),  # BattleViewMultiCellSprite_IsNoBounce
     ("EFFECT_VM_VAR_ATTACKER_NO_BOUNCE", 37, 1, True),
     ("EFFECT_VM_VAR_IS_MULTI", 38, 1, True),
     ("EFFECT_VM_VAR_BATTLE_STYLE", 39, 1, False),
     ("EFFECT_VM_VAR_TRAINER_TYPE", 40, 4, False),  # BattleViewEffect_GetTrainerType of each trainer
-    ("EFFECT_VM_VAR_STOP_CELL_FLAGS", 44, 8, False),  # BtlvMcss_GetStopCellFlags, a bitset
+    ("EFFECT_VM_VAR_STOP_CELL_FLAGS", 44, 8, False),  # BattleViewMultiCellSprite_GetStopCellFlags, a bitset
     ("EFFECT_VM_VAR_ATTACKER_STOP_CELL_FLAGS", 52, 1, False),
     ("EFFECT_VM_VAR_MULTI_CELL_SPRITE_SCALED", 53, 1, True),
     ("EFFECT_VM_VAR_CAMERA_SAVED", 54, 1, True),
     ("EFFECT_VM_VAR_MESSAGE_IDLE_RESTORE", 55, 1, True),
     ("EFFECT_VM_VAR_CAMERA_LOCKED", 56, 1, True),
     ("EFFECT_VM_VAR_DEFENDER", 57, 1, False),
-    ("EFFECT_VM_VAR_N_POKEMON", 58, 8, True),  # BTLV_MCSS_FLAG_N_POKEMON
+    ("EFFECT_VM_VAR_N_POKEMON", 58, 8, True),  # BATTLE_VIEW_MULTI_CELL_SPRITE_FLAG_N_POKEMON
     ("EFFECT_VM_VAR_ATTACKER_N_POKEMON", 66, 1, True),
-    ("EFFECT_VM_VAR_FAMOUS", 67, 8, True),  # BTLV_MCSS_FLAG_FAMOUS
+    ("EFFECT_VM_VAR_FAMOUS", 67, 8, True),  # BATTLE_VIEW_MULTI_CELL_SPRITE_FLAG_FAMOUS
     ("EFFECT_VM_VAR_ATTACKER_FAMOUS", 75, 1, True),
 ]
 

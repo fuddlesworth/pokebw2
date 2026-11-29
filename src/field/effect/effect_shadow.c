@@ -63,7 +63,7 @@ void *FieldEffect_Shadow_Create(FieldEffects *effects, HeapID heapId) {
     shadow->scale = SHADOW_SCALE;
     field = FieldEffects_GetField(effects);
     shadow->billboardActor = Field_GetEffectBillboardActor(field);
-    shadow->scene = BillboardActorSys_GetScene(shadow->billboardActor);
+    shadow->scene = BillboardActorSystem_GetScene(shadow->billboardActor);
     shadow->postFx = Field_GetColorPostFX(field);
     FieldEffectShadow_CreateSlot(shadow);
     return shadow;
@@ -76,7 +76,7 @@ void FieldEffect_Shadow_Free(FieldEffects *effects, void *data) {
 
 static void FieldEffectShadow_CreateSlot(FieldEffectShadow *shadow) {
     BillboardActorMatRequest request;
-    G3DResource *texture = GFL_G3DSysReadArcToolResource(FieldEffects_GetArc(shadow->effects), 47);
+    G3DResource *texture = GFL_G3DSystemReadArcToolResource(FieldEffects_GetArc(shadow->effects), 47);
 
     FieldColorPostFX_Apply(shadow->postFx, texture);
     request.texResource = texture;
@@ -85,11 +85,11 @@ static void FieldEffectShadow_CreateSlot(FieldEffectShadow *shadow) {
     request.faceWidth = 16;
     request.faceHeight = 16;
     request.mode = BILLBOARD_ACTOR_LOAD_TRIM;
-    shadow->matIndex = BillboardActorSys_ExecMatLoadRequests(shadow->billboardActor, &request, 1);
+    shadow->matIndex = BillboardActorSystem_ExecMatLoadRequests(shadow->billboardActor, &request, 1);
 }
 
 static void FieldEffectShadow_DeleteSlot(FieldEffectShadow *shadow) {
-    BillboardActorSys_FreeMaterials(shadow->billboardActor, shadow->matIndex, 1);
+    BillboardActorSystem_FreeMaterials(shadow->billboardActor, shadow->matIndex, 1);
 }
 
 // Give the actor a shadow
@@ -119,8 +119,8 @@ static void FieldEffectShadow_Init(FieldEffectTask *task, void *work) {
     request.pos = (VecFx32){ 0, 0, 0 };
     request.callback = NULL;
     request.callbackData = shadowTask;
-    shadowTask->actorIndex = BillboardActorSys_ExecActorRequests(shadowTask->shadow->billboardActor,
-                                                                 shadowTask->shadow->matIndex, &request, 1, 3);
+    shadowTask->actorIndex = BillboardActorSystem_ExecActorRequests(shadowTask->shadow->billboardActor,
+                                                                    shadowTask->shadow->matIndex, &request, 1, 3);
     if (shadowTask->actorIndex == BILLBOARD_ACTOR_NONE) {
         FieldEffects_DeleteObject(task);
         return;
@@ -134,7 +134,7 @@ static void FieldEffectShadow_Exit(FieldEffectTask *task, void *work) {
     ShadowTask *shadowTask = work;
 
     if (shadowTask->actorIndex != BILLBOARD_ACTOR_NONE) {
-        BillboardActorSys_DeleteActors(shadowTask->shadow->billboardActor, (u16)shadowTask->actorIndex, 1);
+        BillboardActorSystem_DeleteActors(shadowTask->shadow->billboardActor, (u16)shadowTask->actorIndex, 1);
     }
 }
 
@@ -169,7 +169,7 @@ static void FieldEffectShadow_Draw(FieldEffectTask *task, void *work) {
 
     if (!shadowTask->hidden) {
         visible = TRUE;
-        CopyActorWPos(shadowTask->actor, &pos);
+        CopyActorWPosition(shadowTask->actor, &pos);
         CopyActorPositionOffset(shadowTask->actor, &offset);
         VEC_Add(&pos, &offset, &pos);
         if (config->sceneNodeType == 10 || config->sceneNodeType == 11) {
@@ -188,7 +188,7 @@ static void FieldEffectShadow_Draw(FieldEffectTask *task, void *work) {
         }
         BillboardActorScene_SetActorHidden(shadowTask->shadow->scene, actorIndex, &visible);
         pos.y += FX32_ONE;
-        BillboardActorScene_SetActorPos(shadowTask->shadow->scene, actorIndex, &pos);
+        BillboardActorScene_SetActorPosition(shadowTask->shadow->scene, actorIndex, &pos);
     } else {
         BOOL hidden = FALSE;
 

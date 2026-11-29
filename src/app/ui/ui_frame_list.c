@@ -122,7 +122,7 @@ FrameList *FrameList_Create(const FrameListSetup *setup, HeapID heapId) {
     list->touchY = -1;
     list->previousTouchY = -1;
     list->printQueue = PrintQueue_Create(0x800, heapId);
-    list->blinkAnim = BlinkPalAnm_Create(list->setup.layout.palette << 4, 16, list->setup.layout.bg, list->heapId);
+    list->blinkAnim = BlinkPaletteAnim_Create(list->setup.layout.palette << 4, 16, list->setup.layout.bg, list->heapId);
     list->items = GFL_HeapAllocate(list->heapId, list->setup.count * sizeof(FrameListItem), TRUE, "frame_list.c", 265);
     if (list->setup.screenCount != 0) {
         list->screens =
@@ -137,24 +137,24 @@ FrameList *FrameList_Create(const FrameListSetup *setup, HeapID heapId) {
     if (list->setup.layout.bg2 != FRAMELIST_BG_NONE) {
         list->rowCount = list->rowCount * 2;
     }
-    list->frames = BGWinFrame_Create(BGWINFRAME_TRANSFER_VBLANK, list->rowCount, list->heapId);
+    list->frames = BGWindowFrame_Create(BGWINFRAME_TRANSFER_VBLANK, list->rowCount, list->heapId);
     list->printWindows =
         GFL_HeapAllocate(list->heapId, list->rowCount * sizeof(PrintWindow), FALSE, "frame_list.c", 284);
     for (i = 0; i < list->rowCount; i++) {
         BmpWin *window;
 
         if (list->setup.layout.bg2 != FRAMELIST_BG_NONE && list->rowsPerBG <= i) {
-            BGWinFrame_InitFrame(list->frames, i, list->setup.layout.bg2, list->setup.layout.width,
-                                 list->setup.layout.rowHeight);
-            window = BmpWin_CreateDynamic(list->setup.layout.bg2, list->setup.layout.windowX,
-                                          list->setup.layout.windowY, list->setup.layout.windowWidth,
-                                          list->setup.layout.windowHeight, list->setup.layout.windowPalette, TRUE);
+            BGWindowFrame_InitFrame(list->frames, i, list->setup.layout.bg2, list->setup.layout.width,
+                                    list->setup.layout.rowHeight);
+            window = BmpWindow_CreateDynamic(list->setup.layout.bg2, list->setup.layout.windowX,
+                                             list->setup.layout.windowY, list->setup.layout.windowWidth,
+                                             list->setup.layout.windowHeight, list->setup.layout.windowPalette, TRUE);
         } else {
-            BGWinFrame_InitFrame(list->frames, i, list->setup.layout.bg, list->setup.layout.width,
-                                 list->setup.layout.rowHeight);
-            window = BmpWin_CreateDynamic(list->setup.layout.bg, list->setup.layout.windowX, list->setup.layout.windowY,
-                                          list->setup.layout.windowWidth, list->setup.layout.windowHeight,
-                                          list->setup.layout.windowPalette, TRUE);
+            BGWindowFrame_InitFrame(list->frames, i, list->setup.layout.bg, list->setup.layout.width,
+                                    list->setup.layout.rowHeight);
+            window = BmpWindow_CreateDynamic(list->setup.layout.bg, list->setup.layout.windowX,
+                                             list->setup.layout.windowY, list->setup.layout.windowWidth,
+                                             list->setup.layout.windowHeight, list->setup.layout.windowPalette, TRUE);
         }
         list->printWindows[i].window = window;
     }
@@ -186,10 +186,10 @@ void FrameList_Free(FrameList *list) {
         GFL_HeapFree(list->touchRects);
     }
     for (i = 0; i < list->rowCount; i++) {
-        BmpWin_Free(list->printWindows[i].window);
+        BmpWindow_Free(list->printWindows[i].window);
     }
     GFL_HeapFree(list->printWindows);
-    BGWinFrame_Delete(list->frames);
+    BGWindowFrame_Delete(list->frames);
     if (list->setup.screenCount != 0) {
         for (i = 0; i < list->setup.screenCount; i++) {
             GFL_HeapFree(list->screens[i]);
@@ -197,7 +197,7 @@ void FrameList_Free(FrameList *list) {
         GFL_HeapFree(list->screens);
     }
     GFL_HeapFree(list->items);
-    BlinkPalAnm_Free(list->blinkAnim);
+    BlinkPaletteAnim_Free(list->blinkAnim);
     PrintQueue_Free(list->printQueue);
     GFL_HeapFree(list);
 }
@@ -229,7 +229,7 @@ void FrameList_LoadScreenPalette(FrameList *list, ArcTool *arc, u32 fileId, BOOL
 }
 
 void FrameList_LoadCursorPalette(FrameList *list, ArcTool *arc, u32 fileId, u32 palette, u32 count) {
-    BlinkPalAnm_SetPalBufferArcTool(list->blinkAnim, arc, fileId, palette << 4, count << 4);
+    BlinkPaletteAnim_SetPaletteBufferArcTool(list->blinkAnim, arc, fileId, palette << 4, count << 4);
 }
 
 BOOL FrameList_Draw(FrameList *list) {
@@ -289,7 +289,7 @@ u32 FrameList_Main(FrameList *list) {
         break;
     }
     list->previousTouchY = list->touchY;
-    BlinkPalAnm_Main(list->blinkAnim);
+    BlinkPaletteAnim_Main(list->blinkAnim);
     FlushWindows(list);
     return result;
 }
@@ -318,7 +318,7 @@ static void DrawAll(FrameList *list, BOOL moved) {
     s16 item;
     s8 y;
 
-    GFL_BGSysMoveBGReq(list->setup.layout.bg, BG_MOVE_SET_Y, 0);
+    GFL_BGSystemMoveBGRequest(list->setup.layout.bg, BG_MOVE_SET_Y, 0);
     list->bgOffset = 0;
     item = list->scroll;
     y = list->setup.layout.y;
@@ -341,7 +341,7 @@ static void DrawAll(FrameList *list, BOOL moved) {
     }
     list->shownRows = list->firstRow;
     if (list->setup.layout.bg2 != FRAMELIST_BG_NONE) {
-        GFL_BGSysMoveBGReq(list->setup.layout.bg2, BG_MOVE_SET_Y, 0);
+        GFL_BGSystemMoveBGRequest(list->setup.layout.bg2, BG_MOVE_SET_Y, 0);
         y = list->setup.layout.y + LIST_SCREEN_ROWS - list->setup.layout.rowHeight;
         item = list->scroll - 1;
         while (TRUE) {
@@ -386,20 +386,20 @@ static int TouchEvent(FrameList *list) {
         if (touched >= list->rows) {
             return LIST_EVENT_BLANK;
         }
-        list->prevCursor = list->cursor;
+        list->previousCursor = list->cursor;
         list->cursor = touched;
         return LIST_EVENT_DECIDE;
     case FRAMELIST_TOUCH_ITEM:
         if (touched >= list->rows) {
             return LIST_EVENT_BLANK;
         }
-        list->prevCursor = list->cursor;
+        list->previousCursor = list->cursor;
         list->cursor = touched;
         return LIST_EVENT_TOUCH_ITEM;
     case FRAMELIST_TOUCH_BAR:
         if (list->count > list->rows) {
             list->barIndex = touched;
-            list->prevCursor = list->cursor;
+            list->previousCursor = list->cursor;
             return LIST_EVENT_BAR;
         }
         GCTX_HIDSetUsingTouch(touchMode);
@@ -421,7 +421,7 @@ static int TouchEvent(FrameList *list) {
             return LIST_EVENT_PAGE_UP;
         }
         if (list->cursor != 0) {
-            list->prevCursor = list->cursor;
+            list->previousCursor = list->cursor;
             list->cursor = 0;
             return LIST_EVENT_CURSOR_TOP;
         }
@@ -431,7 +431,7 @@ static int TouchEvent(FrameList *list) {
             return LIST_EVENT_PAGE_DOWN;
         }
         if (list->cursor < list->rows - 1) {
-            list->prevCursor = list->cursor;
+            list->previousCursor = list->cursor;
             list->cursor = list->rows - 1;
             return LIST_EVENT_CURSOR_BOTTOM;
         }
@@ -454,7 +454,7 @@ static int TouchEvent(FrameList *list) {
 static int KeyEvent(FrameList *list) {
     if ((GetKeyTrigger(list) & 0x3f1) && GCTX_HIDIsUsingTouch() == TRUE) {
         GCTX_HIDSetUsingTouch(FALSE);
-        list->prevCursor = LIST_CURSOR_NONE;
+        list->previousCursor = LIST_CURSOR_NONE;
         list->cursorDelay = 8;
         return LIST_EVENT_CURSOR_SHOWN;
     }
@@ -465,7 +465,7 @@ static int KeyEvent(FrameList *list) {
     if (GetKeyRepeat(list) & PAD_KEY_UP) {
         GCTX_HIDSetUsingTouch(FALSE);
         if (list->cursor != 0) {
-            list->prevCursor = list->cursor;
+            list->previousCursor = list->cursor;
             list->cursor--;
             list->cursorDelay = 8;
             return LIST_EVENT_CURSOR_MOVE;
@@ -480,7 +480,7 @@ static int KeyEvent(FrameList *list) {
     if (GetKeyRepeat(list) & PAD_KEY_DOWN) {
         GCTX_HIDSetUsingTouch(FALSE);
         if (list->cursor < list->rows - 1) {
-            list->prevCursor = list->cursor;
+            list->previousCursor = list->cursor;
             list->cursor++;
             list->cursorDelay = 8;
             return LIST_EVENT_CURSOR_MOVE;
@@ -499,7 +499,7 @@ static int KeyEvent(FrameList *list) {
             return LIST_EVENT_PAGE_UP;
         }
         if (list->cursor != 0) {
-            list->prevCursor = list->cursor;
+            list->previousCursor = list->cursor;
             list->cursor = 0;
             list->cursorDelay = 4;
             return LIST_EVENT_CURSOR_TOP;
@@ -513,7 +513,7 @@ static int KeyEvent(FrameList *list) {
             return LIST_EVENT_PAGE_DOWN;
         }
         if (list->cursor < list->rows - 1) {
-            list->prevCursor = list->cursor;
+            list->previousCursor = list->cursor;
             list->cursor = list->rows - 1;
             list->cursorDelay = 4;
             return LIST_EVENT_CURSOR_BOTTOM;
@@ -555,14 +555,14 @@ static int HandleEvent(FrameList *list) {
         }
         switch (event) {
         case LIST_EVENT_CURSOR_SHOWN:
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
-            SetCursorRow(list, list->cursor, list->prevCursor);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
+            SetCursorRow(list, list->cursor, list->previousCursor);
             list->setup.callbacks->select(list->setup.work, list->cursor + list->scroll, TRUE);
             list->state = LIST_STATE_CURSOR_WAIT;
             return FRAMELIST_CURSOR_SHOWN;
         case LIST_EVENT_CURSOR_MOVE:
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
-            SetCursorRow(list, list->cursor, list->prevCursor);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
+            SetCursorRow(list, list->cursor, list->previousCursor);
             list->setup.callbacks->select(list->setup.work, list->cursor + list->scroll, TRUE);
             list->state = LIST_STATE_CURSOR_WAIT;
             return FRAMELIST_CURSOR_MOVE;
@@ -574,35 +574,35 @@ static int HandleEvent(FrameList *list) {
             return FRAMELIST_SCROLL;
         case LIST_EVENT_PAGE_UP:
             rows = list->rows;
-            list->prevCursor = list->cursor;
+            list->previousCursor = list->cursor;
             if (list->scroll - rows < 0) {
                 list->cursor = 0;
                 rows = list->scroll;
             }
-            SetCursorRow(list, LIST_CURSOR_NONE, list->prevCursor);
+            SetCursorRow(list, LIST_CURSOR_NONE, list->previousCursor);
             StartScroll(list, -list->setup.layout.speed[0], rows, LIST_STATE_CURSOR_WAIT, FALSE);
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return FRAMELIST_PAGE_UP;
         case LIST_EVENT_PAGE_DOWN:
             rows = list->rows;
-            list->prevCursor = list->cursor;
+            list->previousCursor = list->cursor;
             if (list->scroll + rows > list->maxScroll) {
                 list->cursor = list->rows - 1;
                 rows = list->maxScroll - list->scroll;
             }
-            SetCursorRow(list, LIST_CURSOR_NONE, list->prevCursor);
+            SetCursorRow(list, LIST_CURSOR_NONE, list->previousCursor);
             StartScroll(list, list->setup.layout.speed[0], rows, LIST_STATE_CURSOR_WAIT, FALSE);
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return FRAMELIST_PAGE_DOWN;
         case LIST_EVENT_CURSOR_TOP:
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
-            SetCursorRow(list, list->cursor, list->prevCursor);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
+            SetCursorRow(list, list->cursor, list->previousCursor);
             list->setup.callbacks->select(list->setup.work, list->cursor + list->scroll, TRUE);
             list->state = LIST_STATE_CURSOR_WAIT;
             return FRAMELIST_CURSOR_TOP;
         case LIST_EVENT_CURSOR_BOTTOM:
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
-            SetCursorRow(list, list->cursor, list->prevCursor);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
+            SetCursorRow(list, list->cursor, list->previousCursor);
             list->setup.callbacks->select(list->setup.work, list->cursor + list->scroll, TRUE);
             list->state = LIST_STATE_CURSOR_WAIT;
             return FRAMELIST_CURSOR_BOTTOM;
@@ -610,28 +610,28 @@ static int HandleEvent(FrameList *list) {
             list->cursor = 0;
             list->scroll = 0;
             DrawAll(list, TRUE);
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return FRAMELIST_JUMP_TOP;
         case LIST_EVENT_JUMP_BOTTOM:
             list->cursor = list->rows - 1;
             list->scroll = list->maxScroll;
             DrawAll(list, TRUE);
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return FRAMELIST_JUMP_BOTTOM;
         case LIST_EVENT_BAR:
-            SetCursorRow(list, LIST_CURSOR_NONE, list->prevCursor);
+            SetCursorRow(list, LIST_CURSOR_NONE, list->previousCursor);
             StartBar(list, list->barIndex);
-            GFL_SndSEPlay(SEQ_SE_SYS_06);
+            GFL_SoundSEPlay(SEQ_SE_SYS_06);
             return FRAMELIST_BAR;
         case LIST_EVENT_TOUCH_ITEM:
-            SetCursorRow(list, LIST_CURSOR_NONE, list->prevCursor);
+            SetCursorRow(list, LIST_CURSOR_NONE, list->previousCursor);
             list->setup.callbacks->select(list->setup.work, list->cursor + list->scroll, TRUE);
             StartDrag(list, list->cursor);
-            GFL_SndSEPlay(SEQ_SE_SYS_06);
+            GFL_SoundSEPlay(SEQ_SE_SYS_06);
             return FRAMELIST_DRAG;
         case LIST_EVENT_DECIDE:
             if (GCTX_HIDIsUsingTouch() == TRUE) {
-                SetCursorRow(list, list->cursor, list->prevCursor);
+                SetCursorRow(list, list->cursor, list->previousCursor);
                 list->setup.callbacks->select(list->setup.work, list->cursor + list->scroll, TRUE);
             }
             return list->cursor;
@@ -681,7 +681,7 @@ static u32 GetScrollRoom(FrameList *list, s32 dir) {
 
 // Starts scrolling count rows, step pixels a frame, and goes on to nextState
 static void StartScroll(FrameList *list, s8 step, u8 count, u16 nextState, BOOL playSE) {
-    list->scrollDir = step;
+    list->scrollDirection = step;
     list->scrollStep = count;
     list->scrollFrames = 0;
     list->nextState = nextState;
@@ -735,7 +735,7 @@ static BOOL UpdateScroll(FrameList *list) {
                 u32 available;
 
                 list->flags.scrolledByDrag = 0;
-                available = GetScrollRoom(list, list->scrollDir);
+                available = GetScrollRoom(list, list->scrollDirection);
                 if (available != 0) {
                     int diff = list->dragItem - touched;
 
@@ -768,7 +768,7 @@ static BOOL UpdateScroll(FrameList *list) {
         SetCursorRow(list, LIST_CURSOR_NONE, list->cursor);
         if (list->nextState == LIST_STATE_DRAG) {
             if (list->flicking == 0) {
-                if (list->scrollDir < 0) {
+                if (list->scrollDirection < 0) {
                     list->cursor = list->cursor + 1;
                 } else {
                     list->cursor = list->cursor - 1;
@@ -796,14 +796,14 @@ static BOOL UpdateScroll(FrameList *list) {
                     return FALSE;
                 }
                 if (list->scrollStep == 1) {
-                    u32 available = GetScrollRoom(list, list->scrollDir);
+                    u32 available = GetScrollRoom(list, list->scrollDirection);
 
                     list->speedIndex++;
                     if (list->speedIndex != 6) {
-                        if (list->scrollDir < 0) {
-                            list->scrollDir = -list->setup.layout.speed[list->speedIndex];
+                        if (list->scrollDirection < 0) {
+                            list->scrollDirection = -list->setup.layout.speed[list->speedIndex];
                         } else {
-                            list->scrollDir = list->setup.layout.speed[list->speedIndex];
+                            list->scrollDirection = list->setup.layout.speed[list->speedIndex];
                         }
                         list->scrollStep = sFlickRows[list->speedIndex];
                     }
@@ -813,9 +813,9 @@ static BOOL UpdateScroll(FrameList *list) {
                 }
             }
         }
-        list->scrollFrames = GetScrollFrames(list, list->scrollDir);
+        list->scrollFrames = GetScrollFrames(list, list->scrollDirection);
         list->scrollStep--;
-        if (list->scrollDir < 0) {
+        if (list->scrollDirection < 0) {
             list->scroll--;
             PrintRow(list, list->scroll, GetOffscreenRowY(list, -1));
             list->firstRow = WrapRow(list->firstRow, list->shownRows, -1);
@@ -831,18 +831,18 @@ static BOOL UpdateScroll(FrameList *list) {
         list->setup.callbacks->select(list->setup.work, list->cursor + list->scroll, TRUE);
         if (list->playSE == TRUE) {
             if (list->nextState == LIST_STATE_BAR || list->nextState == LIST_STATE_DRAG) {
-                GFL_SndSEPlay(SEQ_SE_SYS_06);
+                GFL_SoundSEPlay(SEQ_SE_SYS_06);
             } else {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
         }
     }
-    list->bgOffset = list->bgOffset + list->scrollDir;
-    GFL_BGSysMoveBGReq(list->setup.layout.bg, BG_MOVE_SET_Y, list->bgOffset);
+    list->bgOffset = list->bgOffset + list->scrollDirection;
+    GFL_BGSystemMoveBGRequest(list->setup.layout.bg, BG_MOVE_SET_Y, list->bgOffset);
     if (list->setup.layout.bg2 != FRAMELIST_BG_NONE) {
-        GFL_BGSysMoveBGReq(list->setup.layout.bg2, BG_MOVE_SET_Y, list->bgOffset);
+        GFL_BGSystemMoveBGRequest(list->setup.layout.bg2, BG_MOVE_SET_Y, list->bgOffset);
     }
-    list->setup.callbacks->scroll(list->setup.work, list->scrollDir);
+    list->setup.callbacks->scroll(list->setup.work, list->scrollDirection);
     list->scrollFrames--;
     return TRUE;
 }
@@ -927,10 +927,10 @@ u32 FrameList_GetBarPosition(FrameList *list) {
     u8 bottom;
 
     GetBarRange(list, &top, &bottom);
-    return ScrollBar_GetPos(list->maxScroll, list->scroll, top, bottom, list->setup.layout.barSize);
+    return ScrollBar_GetPosition(list->maxScroll, list->scroll, top, bottom, list->setup.layout.barSize);
 }
 
-int FrameList_ClampBarPos(FrameList *list, int y) {
+int FrameList_ClampBarPosition(FrameList *list, int y) {
     u8 top;
     u8 bottom;
     u32 x;
@@ -946,11 +946,11 @@ int FrameList_ClampBarPos(FrameList *list, int y) {
         return y;
     }
     GetBarRange(list, &top, &bottom);
-    start = ScrollBar_GetPos(list->maxScroll, list->scroll, top, bottom, list->setup.layout.barSize);
+    start = ScrollBar_GetPosition(list->maxScroll, list->scroll, top, bottom, list->setup.layout.barSize);
     if (list->maxScroll == list->scroll) {
         end = bottom;
     } else {
-        end = ScrollBar_GetPos(list->maxScroll, list->scroll + 1, top, bottom, list->setup.layout.barSize);
+        end = ScrollBar_GetPosition(list->maxScroll, list->scroll + 1, top, bottom, list->setup.layout.barSize);
     }
     if (y >= start && y < end) {
         return y;
@@ -1201,15 +1201,15 @@ static void DrawItemFrame(FrameList *list, int item, int row) {
     u8 i;
     u8 j;
 
-    tiles = Particle_GetBGCharPtr(GetBgNumber(BGWinFrame_GetBG(list->frames, row)));
-    BGWinFrame_SetScreen(list->frames, row, screen);
-    BGWinFrame_WriteBmpWin(list->frames, row, window);
+    tiles = Particle_GetBGCharPtr(GetBgNumber(BGWindowFrame_GetBG(list->frames, row)));
+    BGWindowFrame_SetScreen(list->frames, row, screen);
+    BGWindowFrame_WriteBmpWindow(list->frames, row, window);
     screenWidth = list->setup.layout.width;
-    width = BmpWin_GetWidth1(window);
-    height = BmpWin_GetHeight2(window);
-    x = BmpWin_GetPosX(window);
-    y = BmpWin_GetPosY(window);
-    pixels = GFL_BitmapGetPixelData(BmpWin_GetBitmap(window));
+    width = BmpWindow_GetWidth1(window);
+    height = BmpWindow_GetHeight2(window);
+    x = BmpWindow_GetPositionX(window);
+    y = BmpWindow_GetPositionY(window);
+    pixels = GFL_BitmapGetPixelData(BmpWindow_GetBitmap(window));
     for (j = 0; j < height; j++) {
         for (i = 0; i < width; i++) {
             u16 entry = screen[x + (j + y) * screenWidth + i];
@@ -1221,8 +1221,8 @@ static void DrawItemFrame(FrameList *list, int item, int row) {
 
 // Puts a row's frame on its BG at y
 static void LoadRowScreen(FrameList *list, int row, s8 y) {
-    u16 *screen = BGWinFrame_GetScreen(list->frames, row);
-    u32 bg = BGWinFrame_GetBG(list->frames, row);
+    u16 *screen = BGWindowFrame_GetScreen(list->frames, row);
+    u32 bg = BGWindowFrame_GetBG(list->frames, row);
     u16 i;
 
     for (i = 0; i < list->setup.layout.rowHeight; i++) {
@@ -1231,12 +1231,12 @@ static void LoadRowScreen(FrameList *list, int row, s8 y) {
         } else if (y >= LIST_BG_ROWS) {
             y -= LIST_BG_ROWS;
         }
-        GFL_BGSysLoadScrArea(bg, list->setup.layout.x, y, list->setup.layout.width, 1, screen, 0, i,
-                             list->setup.layout.width, list->setup.layout.rowHeight);
+        GFL_BGSystemLoadScriptArea(bg, list->setup.layout.x, y, list->setup.layout.width, 1, screen, 0, i,
+                                   list->setup.layout.width, list->setup.layout.rowHeight);
         y++;
     }
     if (!list->waiting) {
-        GFL_BGSysQueueScrLoad(bg);
+        GFL_BGSystemQueueScriptLoad(bg);
     }
 }
 
@@ -1250,11 +1250,11 @@ static void ClearRow(FrameList *list, u8 bg, s8 y) {
         } else if (y >= LIST_BG_ROWS) {
             y -= LIST_BG_ROWS;
         }
-        GFL_BGSysFillScrArea(bg, 0, list->setup.layout.x, y, list->setup.layout.width, 1, 0);
+        GFL_BGSystemFillScriptArea(bg, 0, list->setup.layout.x, y, list->setup.layout.width, 1, 0);
         y++;
     }
     if (!list->waiting) {
-        GFL_BGSysQueueScrLoad(bg);
+        GFL_BGSystemQueueScriptLoad(bg);
     }
 }
 
@@ -1319,11 +1319,12 @@ void FrameList_SetRowPalette(FrameList *list, u32 row, u32 palette) {
         } else if (y >= LIST_BG_ROWS) {
             y -= LIST_BG_ROWS;
         }
-        GFL_BGSysSetScrPaletteNo(list->setup.layout.bg, list->setup.layout.x, y, list->setup.layout.width, 1, palette);
+        GFL_BGSystemSetScriptPaletteNumber(list->setup.layout.bg, list->setup.layout.x, y, list->setup.layout.width, 1,
+                                           palette);
         y++;
     }
     if (!list->waiting) {
-        GFL_BGSysQueueScrLoad(list->setup.layout.bg);
+        GFL_BGSystemQueueScriptLoad(list->setup.layout.bg);
     }
 }
 
@@ -1335,7 +1336,7 @@ static void SetCursorRow(FrameList *list, u16 newCursor, u16 oldCursor) {
         FrameList_SetRowPalette(list, oldCursor, palette);
     }
     if (newCursor < list->rows && !GCTX_HIDIsUsingTouch()) {
-        BlinkPalAnm_InitAnime(list->blinkAnim);
+        BlinkPaletteAnim_InitAnim(list->blinkAnim);
         FrameList_SetRowPalette(list, newCursor, list->setup.layout.palette);
     }
 }
@@ -1385,9 +1386,9 @@ BOOL FrameList_CanScrollDown(FrameList *list) {
 }
 
 void FrameList_SetCursor(FrameList *list, int pos) {
-    list->prevCursor = list->cursor;
+    list->previousCursor = list->cursor;
     list->cursor = pos;
-    SetCursorRow(list, list->cursor, list->prevCursor);
+    SetCursorRow(list, list->cursor, list->previousCursor);
     list->setup.callbacks->select(list->setup.work, list->cursor + list->scroll, TRUE);
 }
 
@@ -1424,6 +1425,6 @@ u32 FrameList_GetScrollFrames(FrameList *list) {
     return list->scrollFrames;
 }
 
-BlinkPalAnm *FrameList_GetBlinkAnm(FrameList *list) {
+BlinkPalAnm *FrameList_GetBlinkAnim(FrameList *list) {
     return list->blinkAnim;
 }

@@ -16,6 +16,6 @@ enum {
 
 // A parameter of the entrance of a Hidden Grotto
 u32 GetHiddenHollowEntranceParam(u8 hollow, u32 param);
-BOOL Scrcmd_HiddenHollow_HiddenHollowSetPeriod(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_HiddenHollow_HiddenHollowSetPeriod(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_ENTRALINK_HIDDEN_HOLLOW_HIDDEN_HOLLOW_H

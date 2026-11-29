@@ -89,7 +89,7 @@ void UpdateWeatherToDefault(GameData *gameData, u32 zoneId) {
 
     if (weather != WEATHER_NONE) {
         SetNowWeather(gameData, weather);
-    } else if ((nowWeather == 6 || nowWeather == 7) && EncountSave_IsAnyEntryActive(gameData) == TRUE) {
+    } else if ((nowWeather == 6 || nowWeather == 7) && EncounterSave_IsAnyEntryActive(gameData) == TRUE) {
         weather = GetZoneEnvFlagsWeather(zoneId);
         SetNowWeather(gameData, weather);
     }
@@ -98,19 +98,19 @@ void UpdateWeatherToDefault(GameData *gameData, u32 zoneId) {
 // The Entralink's forest zones take the weather of the connected game, White's or Black's, in one of two kinds
 static u32 GetEntralinkWeatherIfApplicable(GameSystem *gsys, GameData *gameData, u32 zoneId) {
     EventWork *eventWork = GameData_GetEventWork(gameData);
-    GameCommSys *commSys = GSYS_GetGameCommSystem(gsys);
+    GameCommSys *commSystem = GSYS_GetGameCommSystem(gsys);
     u32 i;
 
-    if (GetZoneIsEntralinkAny(zoneId) && commSys != NULL) {
+    if (GetZoneIsEntralinkAny(zoneId) && commSystem != NULL) {
         for (i = 0; i < 25; i++) {
             if (zoneId == ENTRALINK_WEATHER_FLAG_ZONE_LOOKUP[i].zoneId) {
                 if (!EventWork_FlagGet(eventWork, ENTRALINK_WEATHER_FLAG_ZONE_LOOKUP[i].flag)) {
-                    if (getGameOrigin(commSys) == VERSION_WHITE || getGameOrigin(commSys) == VERSION_WHITE2) {
+                    if (getGameOrigin(commSystem) == VERSION_WHITE || getGameOrigin(commSystem) == VERSION_WHITE2) {
                         return 13;
                     }
                     return 14;
                 }
-                if (getGameOrigin(commSys) == VERSION_WHITE || getGameOrigin(commSys) == VERSION_WHITE2) {
+                if (getGameOrigin(commSystem) == VERSION_WHITE || getGameOrigin(commSystem) == VERSION_WHITE2) {
                     return 10;
                 }
                 return 11;

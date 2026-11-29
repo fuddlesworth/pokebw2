@@ -74,7 +74,7 @@ static const u32 CDEMO_SCRIPT_1[] = { CDEMO_COMMAND_FADE_IN_BLACK,
                                       CDEMO_COMMAND_WAIT_FADE,
                                       CDEMO_COMMAND_END };
 static const u32 *const CDEMO_SCRIPTS[] = { CDEMO_SCRIPT_GF_LOGO, CDEMO_SCRIPT_1, CDEMO_SCRIPT_OPENING };
-static const BGSysVRAMConfig CDEMO_VRAM_CONFIG = { 6, 0x10, 0x80, 0, 1, 0, 0x100, 0, 0, 0, 0, 0 };
+static const BGSystemVRAMConfig CDEMO_VRAM_CONFIG = { 6, 0x10, 0x80, 0, 1, 0, 0x100, 0, 0, 0, 0, 0 };
 
 static BOOL CDemo_Init(GameProc *proc, u32 *state, void *param, void *unused) {
     CDemoWork *work;
@@ -94,7 +94,7 @@ static BOOL CDemo_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     return TRUE;
 }
 void CDemo_ConfigureVRAM(void) {
-    GFL_BGSysSetVRAMBanks(&CDEMO_VRAM_CONFIG);
+    GFL_BGSystemSetVRAMBanks(&CDEMO_VRAM_CONFIG);
 }
 void CDemo_InitGraphics(CDemoWork *work) {
     MtxFx22 matrix;
@@ -109,11 +109,11 @@ void CDemo_InitGraphics(CDemoWork *work) {
     GX_LoadBG2Scr(screen, 0, 0x18000);
     GX_LoadBG3Scr(screen, 0, 0x18000);
     GFL_HeapFree(screen);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_OBJ, FALSE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_OBJ, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, TRUE);
 }
 void CDemo_DisableGraphics(void) {
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, FALSE);
 }
 void CDemo_InitScript(CDemoWork *work) {
     const u32 *script = CDEMO_SCRIPTS[work->param->demo];

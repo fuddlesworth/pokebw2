@@ -157,7 +157,7 @@ static BOOL MonolithTop_Init(GameProc *proc, u32 *state, void *param, void *work
     MonolithTop_InitCursor(screen, mtw);
     MonolithTop_CreateTexts(screen, mtw);
     MonolithTop_CreateReturnButton(screen, mtw);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     return TRUE;
 }
 
@@ -180,10 +180,10 @@ static BOOL MonolithTop_Main(GameProc *proc, u32 *state, void *param, void *work
     case MONOLITH_TOP_SEQUENCE_PICKED:
         if (mtw->picked != MONOLITH_TOP_RETURN) {
             MonolithTool_SetTextPicked(screen, mtw->texts, MONOLITH_TOP_ITEM_COUNT, mtw->cursor, MONOLITH_TOP_PANEL);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         } else {
             MonolithTool_PressReturnButton(&mtw->returnButton);
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         }
         (*state)++;
         break;
@@ -202,7 +202,7 @@ static BOOL MonolithTop_Main(GameProc *proc, u32 *state, void *param, void *work
         if (MonolithTop_UpdateMessage(screen->work, mtw) == TRUE &&
             (GFL_HIDIsTouchPressed() || (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)))) {
             MonolithTop_ClearMessage(mtw);
-            GFL_SndSEPlay(SEQ_SE_MESSAGE);
+            GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             *state = MONOLITH_TOP_SEQUENCE_INPUT;
         }
         break;
@@ -217,12 +217,12 @@ static BOOL MonolithTop_Exit(GameProc *proc, u32 *state, void *param, void *work
     if (PrintQueue_IsEmpty(screen->work->printQueue) == FALSE) {
         return FALSE;
     }
-    GFL_BGSysSetEnabledBGsB(GX_PLANEMASK_BG3);
+    GFL_BGSystemSetEnabledBGsB(GX_PLANEMASK_BG3);
     if (mtw->print_stream != NULL) {
         PrintStream_Delete(mtw->print_stream);
     }
     if (mtw->msgStr != NULL) {
-        GFL_StrBufFree(mtw->msgStr);
+        GFL_StringBufFree(mtw->msgStr);
     }
     MonolithTop_DeleteTexts(mtw);
     MonolithTop_DeleteReturnButton(mtw);
@@ -283,45 +283,45 @@ static void MonolithTop_UpdateReturnButton(MonolithTopWork *mtw) {
 }
 
 static void MonolithTop_CreateBG(void) {
-    GFL_BGSysCreateBG(MONOLITH_TOP_BG, &sMonolithTopBGSetup, BGMODE_TEXT);
-    GFL_BGSysFillScrArea(MONOLITH_TOP_BG, 0, 0, 0, 32, 32, 17);
-    GFL_BGSysSetBGEnabled(MONOLITH_TOP_BG, FALSE);
+    GFL_BGSystemCreateBG(MONOLITH_TOP_BG, &sMonolithTopBGSetup, BGMODE_TEXT);
+    GFL_BGSystemFillScriptArea(MONOLITH_TOP_BG, 0, 0, 0, 32, 32, 17);
+    GFL_BGSystemSetBGEnabled(MONOLITH_TOP_BG, FALSE);
 }
 
 static void MonolithTop_ReleaseBG(void) {
-    GFL_BGSysSetBGEnabled(MONOLITH_TOP_BG, FALSE);
-    GFL_BGSysReleaseBG(MONOLITH_TOP_BG);
+    GFL_BGSystemSetBGEnabled(MONOLITH_TOP_BG, FALSE);
+    GFL_BGSystemReleaseBG(MONOLITH_TOP_BG);
 }
 
 static void MonolithTop_CreateMessageWindow(MonolithTopWork *mtw, MonolithWork *wk) {
-    LoadSysMsgBoxBGChar(MONOLITH_TOP_BG, 1, 0, HEAPID_MONOLITH);
-    PaletteFade_LoadNCLREx(wk->fade, ARCID_WINFRAME, GetSysMsgBoxPaletteDatID(0), HEAPID_MONOLITH,
+    LoadSystemMessageBoxBGChar(MONOLITH_TOP_BG, 1, 0, HEAPID_MONOLITH);
+    PaletteFade_LoadNCLREx(wk->fade, ARCID_WINFRAME, GetSystemMessageBoxPaletteDataID(0), HEAPID_MONOLITH,
                            PALFADE_BUFFER_SUB_BG, 0x20, 11 * 0x10, 0);
-    mtw->msgWindow = BmpWin_CreateDynamic(MONOLITH_TOP_BG, 1, 19, 30, 4, 13, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(mtw->msgWindow), 0xff);
-    BmpWin_FlushMap(mtw->msgWindow);
-    BmpWin_DrawFrame(mtw->msgWindow, FALSE, 1, 11);
+    mtw->msgWindow = BmpWindow_CreateDynamic(MONOLITH_TOP_BG, 1, 19, 30, 4, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(mtw->msgWindow), 0xff);
+    BmpWindow_FlushMap(mtw->msgWindow);
+    BmpWindow_DrawFrame(mtw->msgWindow, FALSE, 1, 11);
 }
 
 static void MonolithTop_FreeMessageWindow(MonolithTopWork *mtw) {
-    BmpWin_Free(mtw->msgWindow);
+    BmpWindow_Free(mtw->msgWindow);
 }
 
 static BOOL MonolithTop_UpdateMessage(MonolithWork *wk, MonolithTopWork *mtw) {
-    return AppPrintsysCommon_Update(&wk->printsys, mtw->print_stream);
+    return AppPrintSystemCommon_Update(&wk->printSystem, mtw->print_stream);
 }
 
 static void MonolithTop_ClearMessage(MonolithTopWork *mtw) {
-    GFLBitmap *bitmap = BmpWin_GetBitmap(mtw->msgWindow);
+    GFLBitmap *bitmap = BmpWindow_GetBitmap(mtw->msgWindow);
 
     GFL_ASSERT(mtw->print_stream != NULL);
     PrintStream_Delete(mtw->print_stream);
     mtw->print_stream = NULL;
-    GFL_StrBufFree(mtw->msgStr);
+    GFL_StringBufFree(mtw->msgStr);
     mtw->msgStr = NULL;
-    GFL_BGSysSetBGEnabled(MONOLITH_TOP_BG, FALSE);
+    GFL_BGSystemSetBGEnabled(MONOLITH_TOP_BG, FALSE);
     GFL_BitmapFill(bitmap, 0xff);
-    BmpWin_FlushChar(mtw->msgWindow);
+    BmpWindow_FlushChar(mtw->msgWindow);
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
 }
 
@@ -340,7 +340,7 @@ static BOOL MonolithTop_Input(MonolithScreenParam *screen, MonolithTopWork *mtw)
             picked = TRUE;
         } else {
             MonolithTool_SetTextCursor(screen, mtw->texts, MONOLITH_TOP_ITEM_COUNT, mtw->cursor, MONOLITH_TOP_PANEL);
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         }
     } else {
         typed = GCTX_HIDGetTypedKeys();
@@ -349,13 +349,13 @@ static BOOL MonolithTop_Input(MonolithScreenParam *screen, MonolithTopWork *mtw)
             GCTX_HIDSetUsingTouch(FALSE);
             mtw->touching = FALSE;
             MonolithTool_SetTextCursor(screen, mtw->texts, MONOLITH_TOP_ITEM_COUNT, mtw->cursor, MONOLITH_TOP_PANEL);
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
         } else if (pressed & PAD_BUTTON_A) {
             if (sMonolithTopEnabled[mtw->mode * MONOLITH_TOP_ENABLED_ROW + mtw->cursor] == TRUE) {
                 mtw->picked = mtw->cursor;
                 picked = TRUE;
             } else {
-                GFL_SndSEPlay(SEQ_SE_BEEP);
+                GFL_SoundSEPlay(SEQ_SE_BEEP);
             }
         } else if (pressed & PAD_BUTTON_B) {
             mtw->picked = MONOLITH_TOP_RETURN;
@@ -366,14 +366,14 @@ static BOOL MonolithTop_Input(MonolithScreenParam *screen, MonolithTopWork *mtw)
                 mtw->cursor = 0;
             }
             MonolithTool_SetTextCursor(screen, mtw->texts, MONOLITH_TOP_ITEM_COUNT, mtw->cursor, MONOLITH_TOP_PANEL);
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
         } else if (typed & PAD_KEY_UP) {
             mtw->cursor--;
             if (mtw->cursor < 0) {
                 mtw->cursor = MONOLITH_TOP_ITEM_COUNT - 1;
             }
             MonolithTool_SetTextCursor(screen, mtw->texts, MONOLITH_TOP_ITEM_COUNT, mtw->cursor, MONOLITH_TOP_PANEL);
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
         }
     }
     return picked;
@@ -385,7 +385,7 @@ static void MonolithTop_InitCursor(MonolithScreenParam *screen, MonolithTopWork 
     if (EventWork_FlagGet(eventWork, MONOLITH_FLAG_VISITED) == FALSE) {
         mtw->mode = MONOLITH_TOP_MODE_MISSION_ONLY;
     }
-    if (*EventWork_GetWkPtr(eventWork, MONOLITH_SCENE_WORK) == MONOLITH_SCENE_FIRST_POWER) {
+    if (*EventWork_GetWorkPtr(eventWork, MONOLITH_SCENE_WORK) == MONOLITH_SCENE_FIRST_POWER) {
         mtw->mode = MONOLITH_TOP_MODE_POWER_ONLY;
     }
     mtw->cursor = screen->state->menuCursor;

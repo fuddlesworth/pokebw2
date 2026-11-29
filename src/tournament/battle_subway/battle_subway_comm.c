@@ -137,9 +137,10 @@ static void BSubwayComm_SetMembersData(BSubwayScrWork *bsw, GameData *gameData) 
 
     bsw->sendBuf[0] = getTrainerGender(info);
     for (i = 0; i < 2; i++) {
-        bsw->sendBuf[1 + i] = PokeParty_GetParam(PokeParty_GetPkm(party, bsw->memberSlots[i]), PKM_PARAM_SPECIES, NULL);
+        bsw->sendBuf[1 + i] =
+            PokemonParty_GetParam(PokemonParty_GetPkm(party, bsw->memberSlots[i]), PKM_PARAM_SPECIES, NULL);
     }
-    bsw->sendBuf[3] = BattleSubwayScript_GetStageNumber(BsubwayScr_GetWinCount(bsw));
+    bsw->sendBuf[3] = BattleSubwayScript_GetStageNumber(BattleSubwayScript_GetWinCount(bsw));
 }
 
 static void BSubwayComm_SetTrainersData(BSubwayScrWork *bsw) {

@@ -38,7 +38,7 @@ static const s32 DIRECTION_VEC_Z[4] = { -1, 1, 0, 0 };
 static const u32 INV_DIRECTION_TABLE[4] = { DIR_DOWN, DIR_UP, DIR_RIGHT, DIR_LEFT };
 
 // The quarter turn of each sixteenth of a turn, and each direction turned by a number of quarters, for
-// RotateDirByAngle
+// RotateDirectionByAngle
 static const u8 ANGLE_SECTOR_QUARTERS[16] = { 0, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 3, 3, 3, 0 };
 
 static const u8 ROTATED_DIRECTION_TABLE[4][4] = {
@@ -530,14 +530,14 @@ u32 ActorRouteCollCheckCore(FieldActor *actor, const VecFx32 *position, s16 x, s
 u32 ActorRouteCollCheck(FieldActor *actor, s16 x, s16 y, s16 z, u16 dir) {
     VecFx32 position;
 
-    CopyActorWPos(actor, &position);
+    CopyActorWPosition(actor, &position);
     return ActorRouteCollCheckCore(actor, &position, x, y, z, dir);
 }
 
 u32 ActorRouteCollCheckOneTileInDirection(FieldActor *actor, u16 dir) {
-    s16 x = GetGPosX(actor) + GetDirectionVectorCompX(dir);
+    s16 x = GetGPositionX(actor) + GetDirectionVectorCompX(dir);
     s16 y = FieldActor_GetGPositionY(actor);
-    s16 z = GetGPosZ(actor) + GetDirectionVectorCompZ(dir);
+    s16 z = GetGPositionZ(actor) + GetDirectionVectorCompZ(dir);
 
     return ActorRouteCollCheck(actor, x, y, z, dir);
 }
@@ -585,8 +585,8 @@ BOOL CheckActorNewPositionOtherActorCollision(const FieldActor *actor, s16 x, s1
             if (dy < 1 && CheckAreaOverActor(other, &other->gPos, x, maxX, minZ, z)) {
                 return TRUE;
             }
-            dy = MATH_ABS(y - other->initGPos.y);
-            if (dy < 1 && CheckAreaOverActor(other, &other->initGPos, x, maxX, minZ, z)) {
+            dy = MATH_ABS(y - other->initGPosition.y);
+            if (dy < 1 && CheckAreaOverActor(other, &other->initGPosition, x, maxX, minZ, z)) {
                 return TRUE;
             }
         }
@@ -598,7 +598,7 @@ BOOL CheckActorVolumeOverGPosition(FieldActor *actor, s16 x, s16 z, BOOL checkIn
     if (CheckAreaOverActor(actor, &actor->gPos, x, x, z, z)) {
         return TRUE;
     }
-    if (checkInit == TRUE && CheckAreaOverActor(actor, &actor->initGPos, x, x, z, z)) {
+    if (checkInit == TRUE && CheckAreaOverActor(actor, &actor->initGPosition, x, x, z, z)) {
         return TRUE;
     }
     return FALSE;
@@ -710,22 +710,22 @@ void FieldActor_StepGPositionInDirection(FieldActor *actor, u16 dir) {
     fx32 height;
     VecFx32 position;
 
-    SetActorInitialGPositionX(actor, GetGPosX(actor));
+    SetActorInitialGPositionX(actor, GetGPositionX(actor));
     SetActorInitialGPositionY(actor, FieldActor_GetGPositionY(actor));
-    SetActorInitialGPositionZ(actor, GetGPosZ(actor));
+    SetActorInitialGPositionZ(actor, GetGPositionZ(actor));
     adjustXPosition(actor, GetDirectionVectorCompX(dir));
     adjustYPosition(actor, GetDirectionVectorCompZ(dir));
     height = 0;
-    ConvGXZToVector(GetGPosX(actor), GetGPosZ(actor), &position);
+    ConvGXZToVector(GetGPositionX(actor), GetGPositionZ(actor), &position);
     position.y = GetActorPositionY(actor);
     GetHeightFromMap(actor, &position, &height);
     SetActorGPositionY(actor, HEIGHT_TO_GRID(height));
 }
 
 void SetActorInitialGPositionToNowGPosition(FieldActor *actor) {
-    SetActorInitialGPositionX(actor, GetGPosX(actor));
+    SetActorInitialGPositionX(actor, GetGPositionX(actor));
     SetActorInitialGPositionY(actor, FieldActor_GetGPositionY(actor));
-    SetActorInitialGPositionZ(actor, GetGPosZ(actor));
+    SetActorInitialGPositionZ(actor, GetGPositionZ(actor));
 }
 
 u32 FieldActor_GetTileTypeInDirection(FieldActor *actor, u16 dir) {
@@ -733,7 +733,7 @@ u32 FieldActor_GetTileTypeInDirection(FieldActor *actor, u16 dir) {
     VecFx32 position;
 
     tileType = TILE_TYPE_NONE;
-    ConvGXZToVector(GetGPosX(actor), GetGPosZ(actor), &position);
+    ConvGXZToVector(GetGPositionX(actor), GetGPositionZ(actor), &position);
     position.y = GetActorPositionY(actor);
     ExpandVecInGridDirection(dir, &position, FX32_CONST(16));
     GetTileTypeAtPositionByActor(actor, &position, &tileType);
@@ -743,7 +743,7 @@ u32 FieldActor_GetTileTypeInDirection(FieldActor *actor, u16 dir) {
 void FieldActor_AddWPosition(FieldActor *actor, const VecFx32 *offset) {
     VecFx32 position;
 
-    CopyActorWPos(actor, &position);
+    CopyActorWPosition(actor, &position);
     position.x += offset->x;
     position.y += offset->y;
     position.z += offset->z;
@@ -753,7 +753,7 @@ void FieldActor_AddWPosition(FieldActor *actor, const VecFx32 *offset) {
 void FieldActor_MoveWPositionInDirection(FieldActor *actor, u16 dir, fx32 distance) {
     VecFx32 position;
 
-    CopyActorWPos(actor, &position);
+    CopyActorWPosition(actor, &position);
     switch (dir) {
     case DIR_UP:
         position.z -= distance;
@@ -777,7 +777,7 @@ BOOL CheckRecalcActorY(FieldActor *actor) {
     VecFx32 position;
     VecFx32 terrainPosition;
 
-    CopyActorWPos(actor, &position);
+    CopyActorWPosition(actor, &position);
     terrainPosition = position;
     if (CheckActorFlag(actor, ACTOR_FLAG_RAIL)) {
         return FALSE;
@@ -821,8 +821,8 @@ BOOL FieldActor_CacheTerrainInfo(FieldActor *actor) {
         position.y = y << 16;
         position.z = z << 16;
         foundOrigY = GetTileTypeAtPositionByActor(actor, &position, &tileTypeOrigY);
-        x = GetGPosX(actor);
-        z = GetGPosZ(actor);
+        x = GetGPositionX(actor);
+        z = GetGPositionZ(actor);
         ConvGXZToVector((s16)x, (s16)z, &position);
         position.y = GetActorPositionY(actor);
         found = GetTileTypeAtPositionByActor(actor, &position, &tileType);
@@ -921,7 +921,7 @@ void ConvGXZToVector(s16 x, s16 z, VecFx32 *position) {
     position->z = (z << 16) + 0x8000;
 }
 
-void VecGPosToWPos(s32 x, s32 y, s32 z, VecFx32 *position) {
+void VecGPositionToWPosition(s32 x, s32 y, s32 z, VecFx32 *position) {
     position->x = x << 16;
     position->y = y << 16;
     position->z = z << 16;
@@ -931,7 +931,7 @@ u16 GetInverseDirection(u32 direction) {
     return INV_DIRECTION_TABLE[direction];
 }
 
-u16 GetDirFromPosToPos(s32 x1, s32 z1, s32 x2, s32 z2) {
+u16 GetDirectionFromPositionToPosition(s32 x1, s32 z1, s32 x2, s32 z2) {
     s32 direction;
 
     if (x1 > x2) {
@@ -947,7 +947,7 @@ u16 GetDirFromPosToPos(s32 x1, s32 z1, s32 x2, s32 z2) {
     return direction;
 }
 
-u8 RotateDirByAngle(u32 direction, u16 angle) {
+u8 RotateDirectionByAngle(u32 direction, u16 angle) {
     u16 rotated = DIRECTION_ANGLES[direction] + angle;
 
     return ROTATED_DIRECTION_TABLE[ANGLE_SECTOR_QUARTERS[rotated / 0x1000]][DIR_DOWN];
@@ -964,9 +964,9 @@ void InitRailActor(FieldActor *actor, const ZoneNPC *npc) {
     position.componentId = npc->pos.rail.railIndex;
     position.componentIsLine = TRUE;
     rail = &npc->pos.rail;
-    position.railDirection = ConvDirToRailDir((s16)npc->direction);
-    position.posFront = rail->frontPos;
-    position.posSide = rail->sidePos;
+    position.railDirection = ConvDirectionToRailDirection((s16)npc->direction);
+    position.positionFront = rail->frontPosition;
+    position.positionSide = rail->sidePosition;
     if (CheckMMSystemFlag(GetActorMModelSystem(actor), 0x10)) {
         SetActorInitedPositionRail(actor, &position);
         return;

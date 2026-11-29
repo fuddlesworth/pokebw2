@@ -191,7 +191,7 @@ static void WmIcon_LoadGraphics(u32 engine, u32 type, HeapID heapId) {
     WmIconFiles files;
     u32 pltt;
 
-    arc = GFL_ArcSysCreateFileHandle(getWifiIconNarcIdxNum(), HEAPID_TAIL(heapId));
+    arc = GFL_ArcSystemCreateFileHandle(getWifiIconNarcIdxNumber(), HEAPID_TAIL(heapId));
     WmIconFiles_Init(&files);
     if (engine == 1) {
         pltt = 1;
@@ -266,7 +266,7 @@ void WmIcon_Hide(void) {
     }
 }
 
-void WmIcon_SetPos(u16 x, u16 y) {
+void WmIcon_SetPosition(u16 x, u16 y) {
     sWmIcon.x = x;
     sWmIcon.y = y;
 }

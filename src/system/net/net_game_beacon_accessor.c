@@ -143,7 +143,7 @@ int GameBeaconInfoTable_TakeNew(GameBeaconInfoTable *table) {
     GameBeacon *beacon;
 
     for (;;) {
-        found = GameBeaconSys_GetNextNew(&index);
+        found = GameBeaconSystem_GetNextNew(&index);
         if (found == GAME_BEACON_LOG_MAX) {
             break;
         }
@@ -317,7 +317,7 @@ BOOL GameBeacon_IsGiftType(const GameBeacon *beacon) {
 }
 
 void GameBeacon_GetName(const GameBeacon *beacon, StrBuf *dest) {
-    GFL_StrBufLoadFixedString(dest, beacon->name, 8);
+    GFL_StringBufLoadFixedString(dest, beacon->name, 8);
 }
 
 u32 GameBeacon_GetVersion(const GameBeacon *beacon) {
@@ -425,24 +425,24 @@ u8 GameBeacon_GetMedalCount(const GameBeacon *beacon) {
 }
 
 void GameBeacon_GetGreeting(const GameBeacon *beacon, StrBuf *dest) {
-    GFL_StrBufClear(dest);
-    GFL_StrBufLoadFixedString(dest, beacon->greeting, 9);
+    GFL_StringBufClear(dest);
+    GFL_StringBufLoadFixedString(dest, beacon->greeting, 9);
 }
 
 void GameBeacon_GetMessage(const GameBeacon *beacon, StrBuf *dest) {
     if (beacon->type != GAME_BEACON_TYPE_THANKS) {
-        GFL_StrBufClear(dest);
+        GFL_StringBufClear(dest);
         return;
     }
-    GFL_StrBufLoadString(dest, beacon->payload.message.text);
+    GFL_StringBufLoadString(dest, beacon->payload.message.text);
 }
 
 void GameBeacon_GetTextMessage(const GameBeacon *beacon, StrBuf *dest) {
     if (beacon->type != GAME_BEACON_TYPE_PHRASE) {
-        GFL_StrBufClear(dest);
+        GFL_StringBufClear(dest);
         return;
     }
-    GFL_StrBufLoadString(dest, beacon->payload.text);
+    GFL_StringBufLoadString(dest, beacon->payload.text);
 }
 
 u32 GameBeacon_GetRecentKind(const GameBeacon *beacon) {
@@ -550,8 +550,8 @@ u16 GameBeacon_GetGiftPassPower(const GameBeacon *beacon) {
 // a nickname, and GAME_BEACON_TYPE_UNION_ROOM_RECEPTION is a guess, since the code only shows that the types from
 // GAME_BEACON_TYPE_LEVEL_UP to GAME_BEACON_TYPE_EGG_HATCHED are dense
 static void GameBeacon_GetNickname(const GameBeacon *beacon, StrBuf *dest) {
-    GFL_StrBufClear(dest);
-    GFL_StrBufLoadFixedString(dest, beacon->payload.text, GAME_BEACON_TEXT_LEN + 1);
+    GFL_StringBufClear(dest);
+    GFL_StringBufLoadFixedString(dest, beacon->payload.text, GAME_BEACON_TEXT_LEN + 1);
     switch (beacon->type) {
     case GAME_BEACON_TYPE_LEVEL_UP:
     case GAME_BEACON_TYPE_EVOLUTION:
@@ -677,19 +677,19 @@ void GameBeacon_SetMessageWords(const GameBeacon *beacon, WordSet *wordSet, Heap
     u16 zoneId;
 
     GFL_WordSetClearAll(wordSet);
-    str = GFL_StrBufCreate(0x21, heapId);
+    str = GFL_StringBufCreate(0x21, heapId);
     if (str == NULL) {
         return;
     }
     GameBeacon_GetName(beacon, str);
-    GFL_WordSetSetStrbuf(wordSet, 0, str, 0, 1, 2);
+    GFL_WordSetSetStringBuffer(wordSet, 0, str, 0, 1, 2);
     format = GameBeacon_GetTypeFormat(GameBeacon_GetType(beacon));
     switch (format) {
     case BEACON_FORMAT_TRAINER: {
         u16 trainerId = GameBeacon_GetTrainerID(beacon);
 
-        loadTrainerTypeToStrbuf(wordSet, 1, trainerId);
-        loadTrainerNamesToStrbuf(wordSet, 2, trainerId);
+        loadTrainerTypeToStringBuffer(wordSet, 1, trainerId);
+        loadTrainerNamesToStringBuffer(wordSet, 2, trainerId);
         break;
     }
     case BEACON_FORMAT_SPECIES:
@@ -701,10 +701,10 @@ void GameBeacon_SetMessageWords(const GameBeacon *beacon, WordSet *wordSet, Heap
         // fallthrough
     case BEACON_FORMAT_NICKNAME:
         GameBeacon_GetNickname(beacon, str);
-        GFL_WordSetSetStrbuf(wordSet, 2, str, 0, 1, 2);
+        GFL_WordSetSetStringBuffer(wordSet, 2, str, 0, 1, 2);
         break;
     case BEACON_FORMAT_ITEM:
-        loadItemTextNameToStrbuf(wordSet, 1, GameBeacon_GetItem(beacon));
+        loadItemTextNameToStringBuffer(wordSet, 1, GameBeacon_GetItem(beacon));
         break;
     case BEACON_FORMAT_NUMBER3:
         WordSetNumber(wordSet, 1, GameBeacon_GetNumber3(beacon), 3, 0, TRUE);
@@ -716,10 +716,10 @@ void GameBeacon_SetMessageWords(const GameBeacon *beacon, WordSet *wordSet, Heap
         WordSet_LoadSpeciesName(wordSet, 1, GameBeacon_GetGiftSpecies(beacon));
         break;
     case BEACON_FORMAT_GIFT_ITEM:
-        loadItemNameToStrbuf(wordSet, 1, GameBeacon_GetGiftItem(beacon));
+        loadItemNameToStringBuffer(wordSet, 1, GameBeacon_GetGiftItem(beacon));
         break;
     case BEACON_FORMAT_MOVE:
-        loadMoveNameToStrbuf(wordSet, 1, GameBeacon_GetMove(beacon));
+        loadMoveNameToStringBuffer(wordSet, 1, GameBeacon_GetMove(beacon));
         break;
     case BEACON_FORMAT_NUMBER1:
         WordSetNumber(wordSet, 1, GameBeacon_GetNumber1(beacon), 1, 0, TRUE);
@@ -728,14 +728,14 @@ void GameBeacon_SetMessageWords(const GameBeacon *beacon, WordSet *wordSet, Heap
         loadBattleInstituteMessageForDisplay(wordSet, 1, GameBeacon_GetBattleInstitute(beacon));
         break;
     case BEACON_FORMAT_PASS_POWER:
-        loadPassPowerToStrbuf(wordSet, 1, GameBeacon_GetPassPowerArg(beacon));
+        loadPassPowerToStringBuffer(wordSet, 1, GameBeacon_GetPassPowerArg(beacon));
         break;
     case BEACON_FORMAT_TEXT:
         GameBeacon_GetTextMessage(beacon, str);
-        GFL_WordSetSetStrbuf(wordSet, 1, str, GameBeacon_GetGender(beacon), 1, 2);
+        GFL_WordSetSetStringBuffer(wordSet, 1, str, GameBeacon_GetGender(beacon), 1, 2);
         break;
     case BEACON_FORMAT_POKESTAR:
-        loadPokewoodLineToStrbuf(wordSet, 1, GameBeacon_GetPokestarLine(beacon));
+        loadPokestarLineToStringBuffer(wordSet, 1, GameBeacon_GetPokestarLine(beacon));
         break;
     case BEACON_FORMAT_TOURNAMENT:
         GameBeacon_GetTournamentRound(beacon, &tournament, &round);
@@ -745,12 +745,12 @@ void GameBeacon_SetMessageWords(const GameBeacon *beacon, WordSet *wordSet, Heap
     case BEACON_FORMAT_ZONE: {
         u8 number = GameBeacon_GetZoneAndNumber(beacon, &zoneId);
 
-        loadLocationNameToStrbuf(wordSet, 1, ZoneData_GetPlaceNameID(zoneId));
+        loadLocationNameToStringBuffer(wordSet, 1, ZoneData_GetPlaceNameID(zoneId));
         WordSetNumber(wordSet, 2, number, 2, 0, TRUE);
         break;
     }
     }
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
 }
 
 // The checks of a beacon's payload, by format: whether it is invalid

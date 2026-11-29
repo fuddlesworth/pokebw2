@@ -101,11 +101,11 @@ enum {
 };
 
 enum {
-    OBJ_RES_PALETTE,
-    OBJ_RES_CHARS,
+    OBJ_RESOURCE_PALETTE,
+    OBJ_RESOURCE_CHARS,
     OBJ_RESOURCE_CELL,
     OBJ_RESOURCE_ANIM,
-    OBJ_RES_COUNT,
+    OBJ_RESOURCE_COUNT,
 };
 
 enum {
@@ -167,7 +167,7 @@ typedef struct {
 typedef struct {
     u16 heapId;
     u32 bg;
-    u32 objRes[OBJ_RES_COUNT - 1];
+    u32 objResource[OBJ_RESOURCE_COUNT - 1];
     CellActor *actors[ACTOR_COUNT];
     WorldTournamentListGraphic *graphic;
     Font *font;
@@ -175,7 +175,7 @@ typedef struct {
     MsgData *msgData;
     MsgData *unk7C;
     u8 trainerActorCount;
-    UIObjRes trainerRes;
+    UIObjResource trainerResource;
     CellActor *trainerActors[ENTRANT_COUNT];
     WorldTournamentSetup *setup;
     BmpOamSys *bmpOam;
@@ -186,7 +186,7 @@ typedef struct {
     TCBExManager *tcbManager;
     StrBuf *stringBuffer;
     KeyCursor *keyCursor;
-    AppPrintsysCommon printCommon;
+    AppPrintSystemCommon printCommon;
     s32 mode;
     s32 state;
     s32 step;
@@ -354,9 +354,9 @@ static const WorldTournamentListWindowSetup sWorldTournamentListWindows[WINDOW_C
 // clang-format on
 
 // clang-format off
-static const WorldTournamentListObjResourceSetup sWorldTournamentListObjResource[OBJ_RES_COUNT] = {
-    { 2, OBJ_RES_PALETTE, 0, 6 },
-    { 5, OBJ_RES_CHARS, 0, 0 },
+static const WorldTournamentListObjResourceSetup sWorldTournamentListObjResource[OBJ_RESOURCE_COUNT] = {
+    { 2, OBJ_RESOURCE_PALETTE, 0, 6 },
+    { 5, OBJ_RESOURCE_CHARS, 0, 0 },
     { 6, OBJ_RESOURCE_CELL, 0, 0 },
     { 11, -1, 0, 0 }
 };
@@ -453,10 +453,11 @@ static BOOL WorldTournamentListProc_Init(GameProc *proc, u32 *state, void *param
     list->setup = param;
     list->graphic = WorldTournamentListGraphic_Create(1, list->heapId);
     list->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, list->heapId);
-    list->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_LIST, list->heapId);
+    list->msgData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_LIST, list->heapId);
     list->unk7C = NULL;
     list->queue = PrintQueue_CreateDefault(list->heapId);
-    list->tcbManager = GFL_TCBExMgrCreate(list->heapId, list->heapId, 32, 32);
+    list->tcbManager = GFL_TCBExManagerCreate(list->heapId, list->heapId, 32, 32);
     list->stream = NULL;
     list->stringBuffer = NULL;
     WorldTournamentList_LoadBG(&list->bg, list->heapId);
@@ -472,14 +473,14 @@ static BOOL WorldTournamentListProc_Exit(GameProc *proc, u32 *state, void *param
     WorldTournamentList_FreeView(list);
     WorldTournamentList_FreeTrainerActors(list);
     if (list->msgData != NULL) {
-        GFL_MsgDataFree(list->msgData);
+        GFL_MessageDataFree(list->msgData);
     }
     if (list->unk7C != NULL) {
-        GFL_MsgDataFree(list->unk7C);
+        GFL_MessageDataFree(list->unk7C);
     }
     PrintQueue_Free(list->queue);
     GFL_FontFree(list->font);
-    GFL_TCBExMgrFree(list->tcbManager);
+    GFL_TCBExManagerFree(list->tcbManager);
     WorldTournamentListGraphic_Free(list->graphic);
     heapId = list->heapId;
     GFL_ProcReleaseSubsystem(proc);
@@ -513,7 +514,7 @@ static BOOL WorldTournamentListProc_Main(GameProc *proc, u32 *state, void *param
         break;
     }
     WorldTournamentList_Main(list);
-    GFL_TCBExMgrUpdate(list->tcbManager);
+    GFL_TCBExManagerUpdate(list->tcbManager);
     WorldTournamentList_FlushWindows(list);
     WorldTournamentListGraphic_Update(list->graphic);
     WorldTournamentListGraphic_Begin3D(list->graphic);
@@ -522,16 +523,16 @@ static BOOL WorldTournamentListProc_Main(GameProc *proc, u32 *state, void *param
 }
 
 static void WorldTournamentList_LoadBG(u32 *bg, HeapID heapId) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_WBT_SUBSCREEN, heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WBT_SUBSCREEN, heapId);
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, PALTYPE_MAIN_BG, 0, 0xa0, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, PALTYPE_SUB_BG, 0, 0x60, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 3, 6, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 7, 6, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 8, 5, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 4, 3, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 9, 3, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 10, 2, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 3, 6, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 7, 6, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 8, 5, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 4, 3, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 9, 3, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 10, 2, 0, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
 }
 
@@ -542,7 +543,7 @@ static void WorldTournamentList_CreateTrainerActors(WorldTournamentList *work,
     u32 i;
 
     for (i = 0; i < ENTRANT_COUNT; i++) {
-        UIObjResSetup resSetup;
+        UIObjResourceSetup resourceSetup;
         u32 position;
         s32 x;
         s32 y;
@@ -550,25 +551,26 @@ static void WorldTournamentList_CreateTrainerActors(WorldTournamentList *work,
         if (setups->unk0 == 0xff) {
             break;
         }
-        resSetup.vramType = CLACT_VRAM_MAIN;
-        resSetup.flags = 0;
-        resSetup.arcId = getUINarcIdx();
-        resSetup.paletteFile = AppMenuCommon_GetMModelIconPaletteFile();
-        resSetup.charFile = AppMenuCommon_GetMModelIconCharFile();
-        resSetup.cellFile = AppMenuCommon_GetMModelIconCellFile(2);
-        resSetup.animFile = AppMenuCommon_GetMModelIconAnimFile(2);
-        resSetup.paletteOffset = setups->palette;
-        resSetup.paletteStart = 0;
-        resSetup.paletteCount = 1;
-        UIObjRes_Load(&work->trainerRes, &resSetup, unit, work->heapId);
+        resourceSetup.vramType = CELL_ACTOR_VRAM_MAIN;
+        resourceSetup.flags = 0;
+        resourceSetup.arcId = getUINarcIdx();
+        resourceSetup.paletteFile = AppMenuCommon_GetMModelIconPaletteFile();
+        resourceSetup.charFile = AppMenuCommon_GetMModelIconCharFile();
+        resourceSetup.cellFile = AppMenuCommon_GetMModelIconCellFile(2);
+        resourceSetup.animFile = AppMenuCommon_GetMModelIconAnimFile(2);
+        resourceSetup.paletteOffset = setups->palette;
+        resourceSetup.paletteStart = 0;
+        resourceSetup.paletteCount = 1;
+        UIObjResource_Load(&work->trainerResource, &resourceSetup, unit, work->heapId);
         position = setups->position * 2;
         x = WorldTournamentList_GetPosition(work, position);
         y = WorldTournamentList_GetPosition(work, position + 1);
-        work->trainerActors[i] = UIObjRes_CreateActor(&work->trainerRes, unit, x, y, 0, work->heapId);
-        NsbtxToClwk_LoadTexture(work->trainerActors[i], ARCID_MMODEL_GRA, work->setup->entrants[i].resIndex,
-                                work->setup->entrants[i].face, 4, 4, 0, resSetup.vramType, work->heapId);
+        work->trainerActors[i] = UIObjResource_CreateActor(&work->trainerResource, unit, x, y, 0, work->heapId);
+        NsbtxToCellActorWork_LoadTexture(work->trainerActors[i], ARCID_MMODEL_GRA,
+                                         work->setup->entrants[i].resourceIndex, work->setup->entrants[i].face, 4, 4, 0,
+                                         resourceSetup.vramType, work->heapId);
         work->trainerActorCount++;
-        ClActor_SetPriority(work->trainerActors[i], setups->priority);
+        CellActor_SetPriority(work->trainerActors[i], setups->priority);
         setups++;
     }
 }
@@ -577,9 +579,9 @@ static void WorldTournamentList_FreeTrainerActors(WorldTournamentList *work) {
     u32 i;
 
     for (i = 0; i < work->trainerActorCount; i++) {
-        ClActor_Delete(work->trainerActors[i]);
+        CellActor_Delete(work->trainerActors[i]);
     }
-    UIObjRes_Free(&work->trainerRes);
+    UIObjResource_Free(&work->trainerResource);
 }
 
 static void WorldTournamentList_InitView(WorldTournamentList *work) {
@@ -587,7 +589,7 @@ static void WorldTournamentList_InitView(WorldTournamentList *work) {
     ArcTool *arc;
 
     WorldTournamentList_Stub(work);
-    work->stringBuffer = GFL_StrBufCreate(200, work->heapId);
+    work->stringBuffer = GFL_StringBufCreate(200, work->heapId);
     work->mode = work->setup->mode;
     work->state = STATE_START;
     work->step = 0;
@@ -603,7 +605,7 @@ static void WorldTournamentList_InitView(WorldTournamentList *work) {
     for (i = 0; i < TIMER_COUNT; i++) {
         work->timers[i] = 0;
     }
-    work->positions = GFL_ArcSysReadHeapNew(ARCID_WBT_SUBSCREEN, 12, work->heapId);
+    work->positions = GFL_ArcSystemReadHeapNew(ARCID_WBT_SUBSCREEN, 12, work->heapId);
     WorldTournamentList_CreateWindows(work);
     WorldTournamentList_PrintTitle(work, WINDOW_TITLE, sWorldTournamentListTitleX[WINDOW_TITLE], 0,
                                    work->setup->tournamentName);
@@ -612,21 +614,21 @@ static void WorldTournamentList_InitView(WorldTournamentList *work) {
     WorldTournamentList_InitObjects(work);
     for (i = 0; i < ENTRANT_COUNT; i++) {
         GFL_BitmapFill(work->nameBitmaps[i], 0);
-        GFL_StrBufClear(work->stringBuffer);
-        GFL_StrBufUncompress(work->stringBuffer, work->setup->entrants[i].name);
+        GFL_StringBufClear(work->stringBuffer);
+        GFL_StringBufUncompress(work->stringBuffer, work->setup->entrants[i].name);
         GFL_TextRendererDrawToBitmapEx(work->nameBitmaps[i], 0, 0, work->stringBuffer, work->font, TEXT_COLOR);
         BmpOam_ActorBmpTrans(work->nameActors[i]);
     }
     WorldTournamentList_InitEntrants(work);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_FONT, work->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_FONT, work->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 6, PALTYPE_MAIN_BG, 9 * 0x20, 0x20, work->heapId);
     GFL_ArcToolFree(arc);
-    LoadSysMsgBox(0, 1, 8, 0, work->heapId);
-    BmpWin_DrawFrame(work->windows[WINDOW_MESSAGE].window, FALSE, 1, 8);
-    BmpWin_FlushMap(work->windows[WINDOW_MESSAGE].window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(work->windows[WINDOW_MESSAGE].window));
+    LoadSystemMessageBox(0, 1, 8, 0, work->heapId);
+    BmpWindow_DrawFrame(work->windows[WINDOW_MESSAGE].window, FALSE, 1, 8);
+    BmpWindow_FlushMap(work->windows[WINDOW_MESSAGE].window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(work->windows[WINDOW_MESSAGE].window));
     WorldTournamentList_ClearMessage(work);
-    AppPrintsysCommon_Init(&work->printCommon, APP_PRINTSYS_COMMON_KEYS);
+    AppPrintSystemCommon_Init(&work->printCommon, APP_PRINT_SYSTEM_COMMON_KEYS);
     work->keyCursor = KeyCursor_Create(15, TRUE, FALSE, work->heapId);
 }
 
@@ -668,7 +670,7 @@ static void WorldTournamentList_SequenceStep(WorldTournamentList *work) {
             work->state = STATE_OPENING_MESSAGE;
             WorldTournamentList_PrintMessage(work, WorldTournamentList_GetMessage(work));
         } else {
-            GFL_SndSEPlay(SEQ_SE_SW_WBT_06);
+            GFL_SoundSEPlay(SEQ_SE_SW_WBT_06);
         }
         break;
     case STATE_OPENING_MESSAGE:
@@ -678,7 +680,7 @@ static void WorldTournamentList_SequenceStep(WorldTournamentList *work) {
             work->state = STATE_SLIDE_IN;
             WorldTournamentList_SlideColumns(work, FALSE);
             WorldTournamentList_ClearMessage(work);
-            GFL_SndSEPlay(SEQ_SE_SW_WBT_06);
+            GFL_SoundSEPlay(SEQ_SE_SW_WBT_06);
         }
         break;
     case STATE_SLIDE_IN:
@@ -698,12 +700,12 @@ static void WorldTournamentList_SequenceStep(WorldTournamentList *work) {
             work->state = STATE_OPENING_SLIDE_OUT;
             WorldTournamentList_SlideColumns(work, TRUE);
             WorldTournamentList_ClearMessage(work);
-            GFL_SndSEPlay(SEQ_SE_SW_WBT_09);
+            GFL_SoundSEPlay(SEQ_SE_SW_WBT_09);
         } else {
             work->state = STATE_SLIDE_OUT;
             WorldTournamentList_SlideColumns(work, TRUE);
             WorldTournamentList_ClearMessage(work);
-            GFL_SndSEPlay(SEQ_SE_SW_WBT_09);
+            GFL_SoundSEPlay(SEQ_SE_SW_WBT_09);
         }
         break;
     case STATE_SLIDE_OUT:
@@ -745,7 +747,7 @@ static void WorldTournamentList_SequenceStep(WorldTournamentList *work) {
         WorldTournamentList_ShowLineJoint(work);
         winner = WorldTournamentList_GetMatchValue(work, MATCH_WINNER, -1);
         WorldTournamentList_SetActorAnim(work, ACTOR_PANEL + winner, winner >= COLUMN_SIZE ? 16 : 15);
-        GFL_SndSEPlay(SEQ_SE_SW_WBT_05);
+        GFL_SoundSEPlay(SEQ_SE_SW_WBT_05);
         break;
     case STATE_LINE:
         WorldTournamentList_TickTimer(work, TIMER_LINE);
@@ -758,7 +760,7 @@ static void WorldTournamentList_SequenceStep(WorldTournamentList *work) {
         WorldTournamentList_ShowLine(work, line, 1, side);
         winner = WorldTournamentList_GetMatchValue(work, MATCH_WINNER, -1);
         WorldTournamentList_SetActorAnim(work, ACTOR_PANEL + winner, winner >= COLUMN_SIZE ? 4 : 0);
-        GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(SEQ_SE_SW_WBT_05));
+        GFL_SoundPlayerStop(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_SW_WBT_05));
         break;
     case STATE_LINE_WAIT:
         if (WorldTournamentList_TickTimer(work, TIMER_LINE) > 0) {
@@ -766,7 +768,7 @@ static void WorldTournamentList_SequenceStep(WorldTournamentList *work) {
         }
         work->state = STATE_NEXT_SLIDE_IN;
         WorldTournamentList_SlideColumns(work, FALSE);
-        GFL_SndSEPlay(SEQ_SE_SW_WBT_06);
+        GFL_SoundSEPlay(SEQ_SE_SW_WBT_06);
         break;
     case STATE_NEXT_SLIDE_IN:
         WorldTournamentList_MoveColumns(work);
@@ -785,7 +787,7 @@ static void WorldTournamentList_SequenceStep(WorldTournamentList *work) {
         } else {
             WorldTournamentList_SlideColumns(work, TRUE);
             WorldTournamentList_ClearMessage(work);
-            GFL_SndSEPlay(SEQ_SE_SW_WBT_09);
+            GFL_SoundSEPlay(SEQ_SE_SW_WBT_09);
         }
         break;
     case STATE_END:
@@ -818,26 +820,26 @@ static void WorldTournamentList_CreateWindows(WorldTournamentList *work) {
             break;
         }
         work->windows[i].window =
-            BmpWin_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, TRUE);
+            BmpWindow_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, TRUE);
         setup++;
     }
 }
 
 static void WorldTournamentList_PrintTitle(WorldTournamentList *work, s32 window, s32 x, s32 y, StrBuf *stringBuffer) {
-    PrintStrAligned(&work->windows[window], work->queue, x, y, stringBuffer, work->font, TEXT_COLOR,
-                    PRINT_ALIGN_CENTER);
-    BmpWin_FlushMap(work->windows[window].window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(work->windows[window].window));
+    PrintStringAligned(&work->windows[window], work->queue, x, y, stringBuffer, work->font, TEXT_COLOR,
+                       PRINT_ALIGN_CENTER);
+    BmpWindow_FlushMap(work->windows[window].window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(work->windows[window].window));
 }
 
 static void WorldTournamentList_FreeWindows(WorldTournamentList *work) {
     s32 i;
 
     for (i = 0; i < WINDOW_COUNT; i++) {
-        BmpWin_Free(work->windows[i].window);
+        BmpWindow_Free(work->windows[i].window);
     }
     if (work->stringBuffer != NULL) {
-        GFL_StrBufFree(work->stringBuffer);
+        GFL_StringBufFree(work->stringBuffer);
     }
     if (work->stream != NULL) {
         PrintStream_Delete(work->stream);
@@ -848,28 +850,28 @@ static void WorldTournamentList_FreeWindows(WorldTournamentList *work) {
 static void WorldTournamentList_InitObjects(WorldTournamentList *work) {
     CellActorUnit *unit = WorldTournamentListGraphic_GetCellActorUnit(work->graphic);
 
-    WorldTournamentList_LoadObjResources(work, CLACT_VRAM_MAIN, sWorldTournamentListObjResource);
-    WorldTournamentList_CreateActors(work, CLACT_VRAM_MAIN, sWorldTournamentListActors,
+    WorldTournamentList_LoadObjResources(work, CELL_ACTOR_VRAM_MAIN, sWorldTournamentListObjResource);
+    WorldTournamentList_CreateActors(work, CELL_ACTOR_VRAM_MAIN, sWorldTournamentListActors,
                                      sWorldTournamentListObjResource);
     work->bmpOam = BmpOam_Init(work->heapId, unit);
-    WorldTournamentList_CreateNameActors(work, CLACT_VRAM_MAIN, sWorldTournamentListNames,
+    WorldTournamentList_CreateNameActors(work, CELL_ACTOR_VRAM_MAIN, sWorldTournamentListNames,
                                          sWorldTournamentListObjResource);
     WorldTournamentList_CreateTrainerActors(work, sWorldTournamentListTrainers);
-    WorldTournamentList_SavePalettes(work, PALETTE_COUNT, TRAINER_PALETTE, CLACT_VRAM_MAIN);
+    WorldTournamentList_SavePalettes(work, PALETTE_COUNT, TRAINER_PALETTE, CELL_ACTOR_VRAM_MAIN);
     GFL_NetSetIconScreen(FALSE, work->heapId);
 }
 
 static void WorldTournamentList_LoadObjResources(WorldTournamentList *work, u32 vramType,
                                                  const WorldTournamentListObjResourceSetup *resourceSetups) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_WBT_SUBSCREEN, work->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WBT_SUBSCREEN, work->heapId);
 
     WorldTournamentListGraphic_GetCellActorUnit(work->graphic);
-    work->objRes[resourceSetups[OBJ_RES_PALETTE].index] = ClActSys_LoadPlttRange(
-        arc, resourceSetups[OBJ_RES_PALETTE].fileId, vramType, resourceSetups[OBJ_RES_PALETTE].offset, 0,
-        resourceSetups[OBJ_RES_PALETTE].count, work->heapId);
-    work->objRes[resourceSetups[OBJ_RES_CHARS].index] =
-        ClActSys_LoadChars(arc, resourceSetups[OBJ_RES_CHARS].fileId, FALSE, vramType, work->heapId);
-    work->objRes[resourceSetups[OBJ_RESOURCE_CELL].index] = ClActSys_LoadCellAnims(
+    work->objResource[resourceSetups[OBJ_RESOURCE_PALETTE].index] = CellActorSystem_LoadPlttRange(
+        arc, resourceSetups[OBJ_RESOURCE_PALETTE].fileId, vramType, resourceSetups[OBJ_RESOURCE_PALETTE].offset, 0,
+        resourceSetups[OBJ_RESOURCE_PALETTE].count, work->heapId);
+    work->objResource[resourceSetups[OBJ_RESOURCE_CHARS].index] =
+        CellActorSystem_LoadChars(arc, resourceSetups[OBJ_RESOURCE_CHARS].fileId, FALSE, vramType, work->heapId);
+    work->objResource[resourceSetups[OBJ_RESOURCE_CELL].index] = CellActorSystem_LoadCellAnims(
         arc, resourceSetups[OBJ_RESOURCE_CELL].fileId, resourceSetups[OBJ_RESOURCE_ANIM].fileId, work->heapId);
     GFL_ArcToolFree(arc);
 }
@@ -879,9 +881,9 @@ static void WorldTournamentList_CreateActors(WorldTournamentList *work, u32 vram
                                              const WorldTournamentListObjResourceSetup *resourceSetups) {
     s32 i;
     CellActorUnit *unit = WorldTournamentListGraphic_GetCellActorUnit(work->graphic);
-    ClActorSetup setup;
+    CellActorSetup setup;
 
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     for (i = 0; i < ACTOR_COUNT; i++) {
         u32 position;
         s32 x;
@@ -900,25 +902,25 @@ static void WorldTournamentList_CreateActors(WorldTournamentList *work, u32 vram
         setup.sequence = setups->sequence;
         setup.priority = setups->priority;
         setup.bgPriority = setups->bgPriority;
-        work->actors[i] =
-            ClActor_Create(unit, work->objRes[resourceSetups[OBJ_RES_CHARS].index],
-                           work->objRes[resourceSetups[OBJ_RES_PALETTE].index],
-                           work->objRes[resourceSetups[OBJ_RESOURCE_CELL].index], &setup, vramType, work->heapId);
+        work->actors[i] = CellActor_Create(unit, work->objResource[resourceSetups[OBJ_RESOURCE_CHARS].index],
+                                           work->objResource[resourceSetups[OBJ_RESOURCE_PALETTE].index],
+                                           work->objResource[resourceSetups[OBJ_RESOURCE_CELL].index], &setup, vramType,
+                                           work->heapId);
         visible = FALSE;
         if (setups->visible == TRUE) {
             visible = TRUE;
         }
-        ClActor_SetVisible(work->actors[i], visible);
+        CellActor_SetVisible(work->actors[i], visible);
         animate = FALSE;
         if (setups->flags & ACTOR_FLAG_ANIMATE) {
             animate = TRUE;
         }
-        ClActor_SetAutoAnim(work->actors[i], animate);
+        CellActor_SetAutoAnim(work->actors[i], animate);
         if (setups->flags & ACTOR_FLAG_FLIP_Y) {
-            ClActor_SetFlip(work->actors[i], 1, TRUE);
+            CellActor_SetFlip(work->actors[i], 1, TRUE);
         }
         if (setups->flags & ACTOR_FLAG_FLIP_X) {
-            ClActor_SetFlip(work->actors[i], 0, TRUE);
+            CellActor_SetFlip(work->actors[i], 0, TRUE);
         }
         setups++;
     }
@@ -947,7 +949,7 @@ static void WorldTournamentList_CreateNameActors(WorldTournamentList *work, u32 
         setup.bitmap = work->nameBitmaps[i];
         setup.x = x;
         setup.y = y;
-        setup.palette = work->objRes[resourceSetups[OBJ_RES_PALETTE].index];
+        setup.palette = work->objResource[resourceSetups[OBJ_RESOURCE_PALETTE].index];
         setup.priority = setups->priority;
         setup.bgPriority = setups->bgPriority;
         setup.paletteOffset = setups->paletteOffset;
@@ -970,12 +972,12 @@ static void WorldTournamentList_FreeObjects(WorldTournamentList *work) {
 
     for (i = 0; i < ACTOR_COUNT; i++) {
         if (work->actors[i] != NULL) {
-            ClActor_Delete(work->actors[i]);
+            CellActor_Delete(work->actors[i]);
         }
     }
-    ClActSys_FreePltt(work->objRes[OBJ_RES_PALETTE]);
-    ClActSys_FreeChars(work->objRes[OBJ_RES_CHARS]);
-    ClActSys_FreeCellAnims(work->objRes[OBJ_RESOURCE_CELL]);
+    CellActorSystem_FreePltt(work->objResource[OBJ_RESOURCE_PALETTE]);
+    CellActorSystem_FreeChars(work->objResource[OBJ_RESOURCE_CHARS]);
+    CellActorSystem_FreeCellAnims(work->objResource[OBJ_RESOURCE_CELL]);
     for (i = 0; i < ENTRANT_COUNT; i++) {
         BmpOam_ActorDel(work->nameActors[i]);
         GFL_BitmapFree(work->nameBitmaps[i]);
@@ -984,18 +986,18 @@ static void WorldTournamentList_FreeObjects(WorldTournamentList *work) {
 }
 
 static void WorldTournamentList_SetActorAnim(WorldTournamentList *work, s32 actor, s32 sequence) {
-    ClActor_SetSequence(work->actors[actor], sequence);
-    ClActor_SetAutoAnim(work->actors[actor], TRUE);
+    CellActor_SetSequence(work->actors[actor], sequence);
+    CellActor_SetAutoAnim(work->actors[actor], TRUE);
 }
 
 static void WorldTournamentList_SetActorVisible(WorldTournamentList *work, s32 actor, BOOL visible) {
-    ClActor_SetVisible(work->actors[actor], visible);
+    CellActor_SetVisible(work->actors[actor], visible);
 }
 
 static BOOL WorldTournamentList_IsActorAnimating(WorldTournamentList *work, s32 actor) {
     BOOL animating = TRUE;
 
-    if (!ClActor_IsAnimActive(work->actors[actor])) {
+    if (!CellActor_IsAnimActive(work->actors[actor])) {
         animating = FALSE;
     }
     return animating;
@@ -1124,7 +1126,7 @@ static void WorldTournamentList_PlaceEntrant(WorldTournamentList *work, s32 entr
     s32 nameX;
     s32 nameY;
     CellActor **plates;
-    ClActorPos pos;
+    CellActorPosition pos;
 
     if (!hidden) {
         left = sWorldTournamentListColumnX[0][1];
@@ -1138,13 +1140,13 @@ static void WorldTournamentList_PlaceEntrant(WorldTournamentList *work, s32 entr
         nameY = WorldTournamentList_GetPosition(work, 91);
     }
     plates = &work->actors[ACTOR_PLATE];
-    ClActor_GetSurfacePos(plates[entrant], &pos, 0);
+    CellActor_GetSurfacePosition(plates[entrant], &pos, 0);
     pos.x = right;
     if (entrant < COLUMN_SIZE) {
         pos.x = left;
     }
-    ClActor_SetSurfacePos(plates[entrant], &pos, 0);
-    BmpOam_ActorSetPos(work->nameActors[entrant], pos.x + nameX, pos.y + nameY);
+    CellActor_SetSurfacePosition(plates[entrant], &pos, 0);
+    BmpOam_ActorSetPosition(work->nameActors[entrant], pos.x + nameX, pos.y + nameY);
 }
 
 // Moves the plates and names of the step's entrants with their columns
@@ -1156,18 +1158,18 @@ static void WorldTournamentList_MoveColumns(WorldTournamentList *work) {
     s32 leftNameY;
     s32 leftNameX;
     s16 rightX;
-    ClActorPos rightPos;
-    ClActorPos leftPos;
+    CellActorPosition rightPosition;
+    CellActorPosition leftPosition;
 
     leftX = WorldTournamentList_UpdateSlide(work, 0);
     leftNameX = WorldTournamentList_GetPosition(work, 88);
     leftNameY = WorldTournamentList_GetPosition(work, 89);
     for (i = 0; i < COLUMN_SIZE; i++) {
         if (work->mask & (1 << i)) {
-            ClActor_GetSurfacePos(work->actors[ACTOR_PLATE + i], &leftPos, 0);
-            leftPos.x = leftX;
-            ClActor_SetSurfacePos(work->actors[ACTOR_PLATE + i], &leftPos, 0);
-            BmpOam_ActorSetPos(work->nameActors[i], leftPos.x + leftNameX, leftPos.y + leftNameY);
+            CellActor_GetSurfacePosition(work->actors[ACTOR_PLATE + i], &leftPosition, 0);
+            leftPosition.x = leftX;
+            CellActor_SetSurfacePosition(work->actors[ACTOR_PLATE + i], &leftPosition, 0);
+            BmpOam_ActorSetPosition(work->nameActors[i], leftPosition.x + leftNameX, leftPosition.y + leftNameY);
         }
     }
     rightX = WorldTournamentList_UpdateSlide(work, 1);
@@ -1175,10 +1177,11 @@ static void WorldTournamentList_MoveColumns(WorldTournamentList *work) {
     rightNameY = WorldTournamentList_GetPosition(work, 91);
     for (i = 0; i < COLUMN_SIZE; i++) {
         if (work->mask & (1 << (i + COLUMN_SIZE))) {
-            ClActor_GetSurfacePos(work->actors[ACTOR_PLATE + COLUMN_SIZE + i], &rightPos, 0);
-            rightPos.x = rightX;
-            ClActor_SetSurfacePos(work->actors[ACTOR_PLATE + COLUMN_SIZE + i], &rightPos, 0);
-            BmpOam_ActorSetPos(work->nameActors[COLUMN_SIZE + i], rightPos.x + rightNameX, rightPos.y + rightNameY);
+            CellActor_GetSurfacePosition(work->actors[ACTOR_PLATE + COLUMN_SIZE + i], &rightPosition, 0);
+            rightPosition.x = rightX;
+            CellActor_SetSurfacePosition(work->actors[ACTOR_PLATE + COLUMN_SIZE + i], &rightPosition, 0);
+            BmpOam_ActorSetPosition(work->nameActors[COLUMN_SIZE + i], rightPosition.x + rightNameX,
+                                    rightPosition.y + rightNameY);
         }
     }
 }
@@ -1199,8 +1202,8 @@ static void WorldTournamentList_PrintMessage(WorldTournamentList *work, u32 mess
         words = 2;
     }
     if (work->mode == MODE_OPENING && words == 1) {
-        GFL_WordSetSetStrbuf(wordSet, 0, work->setup->tournamentName, 0, 1, 2);
-        GFL_WordSetSetStrbuf(wordSet, 1, work->setup->styleName, 0, 1, 2);
+        GFL_WordSetSetStringBuffer(wordSet, 0, work->setup->tournamentName, 0, 1, 2);
+        GFL_WordSetSetStringBuffer(wordSet, 1, work->setup->styleName, 0, 1, 2);
     } else {
         first = WorldTournamentList_GetMatchValue(work, MATCH_FIRST, 0);
         second = WorldTournamentList_GetMatchValue(work, MATCH_SECOND, 0);
@@ -1208,28 +1211,28 @@ static void WorldTournamentList_PrintMessage(WorldTournamentList *work, u32 mess
             first = WorldTournamentList_GetMatchValue(work, MATCH_WINNER, 0);
         }
         if (words == 2) {
-            GFL_WordSetSetStrbuf(wordSet, 0, work->setup->tournamentName, 0, 1, 2);
-            GFL_WordSetSetStrbuf(wordSet, 1, work->setup->styleName, 0, 1, 2);
+            GFL_WordSetSetStringBuffer(wordSet, 0, work->setup->tournamentName, 0, 1, 2);
+            GFL_WordSetSetStringBuffer(wordSet, 1, work->setup->styleName, 0, 1, 2);
         } else {
-            GFL_WordSetSetStrbuf(wordSet, 0, work->setup->entrants[first].name, 0, 1, 2);
-            GFL_WordSetSetStrbuf(wordSet, 1, work->setup->entrants[second].name, 0, 1, 2);
+            GFL_WordSetSetStringBuffer(wordSet, 0, work->setup->entrants[first].name, 0, 1, 2);
+            GFL_WordSetSetStringBuffer(wordSet, 1, work->setup->entrants[second].name, 0, 1, 2);
         }
     }
     if (work->stream != NULL) {
         PrintStream_Delete(work->stream);
     }
     if (work->stringBuffer != NULL) {
-        GFL_StrBufFree(work->stringBuffer);
-        work->stringBuffer = GFL_StrBufCreate(200, work->heapId);
+        GFL_StringBufFree(work->stringBuffer);
+        work->stringBuffer = GFL_StringBufCreate(200, work->heapId);
     }
-    src = GFL_MsgDataLoadStrbufNew(work->msgData, messageId);
-    GFL_WordSetFormatStrbuf(wordSet, work->stringBuffer, src);
+    src = GFL_MessageDataLoadStringBufferNew(work->msgData, messageId);
+    GFL_WordSetFormatStringBuffer(wordSet, work->stringBuffer, src);
     work->stream = PrintStream_Create(work->windows[WINDOW_MESSAGE].window, 0, 0, work->stringBuffer, work->font,
                                       TextSpeed_GetCurrentWait(), work->tcbManager, 4, work->heapId, 15);
     window = work->windows[WINDOW_MESSAGE].window;
-    BmpWin_TransferNow(window);
+    BmpWindow_TransferNow(window);
     GFL_WordSetSystemFree(wordSet);
-    GFL_StrBufFree(src);
+    GFL_StringBufFree(src);
 }
 
 // Returns whether the step's messages are still going. After a message that isn't the step's last comes one of the
@@ -1242,7 +1245,7 @@ static BOOL WorldTournamentList_UpdateMessage(WorldTournamentList *work) {
         return FALSE;
     }
     KeyCursor_Update(work->keyCursor, work->stream, work->windows[WINDOW_MESSAGE].window);
-    if (AppPrintsysCommon_Update(&work->printCommon, work->stream) == TRUE) {
+    if (AppPrintSystemCommon_Update(&work->printCommon, work->stream) == TRUE) {
         if (work->messageFlags & MESSAGE_FLAG_LAST) {
             return FALSE;
         }
@@ -1296,8 +1299,8 @@ static u32 WorldTournamentList_GetMessage(WorldTournamentList *work) {
 }
 
 static void WorldTournamentList_ClearMessage(WorldTournamentList *work) {
-    GFL_BitmapFill(BmpWin_GetBitmap(work->windows[WINDOW_MESSAGE].window), 15);
-    BmpWin_FlushChar(work->windows[WINDOW_MESSAGE].window);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_MESSAGE].window), 15);
+    BmpWindow_FlushChar(work->windows[WINDOW_MESSAGE].window);
 }
 
 static s32 WorldTournamentList_GetPosition(WorldTournamentList *work, u32 index) {
@@ -1312,28 +1315,28 @@ static void WorldTournamentList_ShowLine(WorldTournamentList *work, int line, s3
     s32 index = line * 2 * LINE_VALUE_COUNT;
     s16 position;
     s16 flags;
-    ClActorPos pos;
+    CellActorPosition pos;
 
     index += side * LINE_VALUE_COUNT;
-    ClActor_SetSequence(work->actors[ACTOR_LINE + line], sWorldTournamentListLines[drawn + (index + LINE_SEQUENCE)]);
-    ClActor_SetVisible(work->actors[ACTOR_LINE + line], TRUE);
-    ClActor_SetAutoAnim(work->actors[ACTOR_LINE + line], TRUE);
+    CellActor_SetSequence(work->actors[ACTOR_LINE + line], sWorldTournamentListLines[drawn + (index + LINE_SEQUENCE)]);
+    CellActor_SetVisible(work->actors[ACTOR_LINE + line], TRUE);
+    CellActor_SetAutoAnim(work->actors[ACTOR_LINE + line], TRUE);
     position = sWorldTournamentListLines[index + LINE_POSITION];
     // The sum's order folds the column into the load's base, as *(data + pos + 1) does
     flags = *(sWorldTournamentListLines + index + LINE_FLAGS);
     if (flags & ACTOR_FLAG_FLIP_Y) {
-        ClActor_SetFlip(work->actors[ACTOR_LINE + line], 1, TRUE);
+        CellActor_SetFlip(work->actors[ACTOR_LINE + line], 1, TRUE);
     } else {
-        ClActor_SetFlip(work->actors[ACTOR_LINE + line], 1, FALSE);
+        CellActor_SetFlip(work->actors[ACTOR_LINE + line], 1, FALSE);
     }
     if (flags & ACTOR_FLAG_FLIP_X) {
-        ClActor_SetFlip(work->actors[ACTOR_LINE + line], 0, TRUE);
+        CellActor_SetFlip(work->actors[ACTOR_LINE + line], 0, TRUE);
     } else {
-        ClActor_SetFlip(work->actors[ACTOR_LINE + line], 0, FALSE);
+        CellActor_SetFlip(work->actors[ACTOR_LINE + line], 0, FALSE);
     }
     pos.x = WorldTournamentList_GetPosition(work, position * 2);
     pos.y = WorldTournamentList_GetPosition(work, position * 2 + 1);
-    ClActor_SetSurfacePos(work->actors[ACTOR_LINE + line], &pos, 0);
+    CellActor_SetSurfacePosition(work->actors[ACTOR_LINE + line], &pos, 0);
 }
 
 static BOOL WorldTournamentList_IsLineAnimating(WorldTournamentList *work, s32 line) {

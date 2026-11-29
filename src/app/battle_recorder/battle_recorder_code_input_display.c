@@ -21,7 +21,7 @@
 
 // The digits' animations: the ten large digits after an empty place, then the same small. The bar follows
 #define SEQUENCE_SMALL 11
-#define SEQ_BAR 22
+#define SEQUENCE_BAR 22
 // The animation of the cursor that flashes on a pressed key
 #define SEQUENCE_CURSOR_PRESS 3
 
@@ -46,18 +46,18 @@ void BattleRecorderCodeInputDisplay_GetResources(BattleRecorderCodeInputWork *wk
 
     ret = BattleRecorderResource_GetObjData(wk->param.res, BATTLE_RECORDER_RESOURCE_OBJ_CODE_INPUT_CODE, &data);
     GFL_ASSERT(ret);
-    wk->plttRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE] = data.plt;
-    wk->charRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE] = data.chr;
+    wk->plttResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE] = data.plt;
+    wk->charResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE] = data.chr;
     wk->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE] = data.cell;
     ret = BattleRecorderResource_GetObjData(wk->param.res, BATTLE_RECORDER_RESOURCE_OBJ_CODE_INPUT_CURSOR, &data);
     GFL_ASSERT(ret);
-    wk->plttRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR] = data.plt;
-    wk->charRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR] = data.chr;
+    wk->plttResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR] = data.plt;
+    wk->charResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR] = data.chr;
     wk->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR] = data.cell;
     ret = BattleRecorderResource_GetObjData(wk->param.res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S, &data);
     GFL_ASSERT(ret);
-    wk->plttRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON] = data.plt;
-    wk->charRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON] = data.chr;
+    wk->plttResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON] = data.plt;
+    wk->charResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON] = data.chr;
     wk->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON] = data.cell;
 }
 
@@ -65,14 +65,14 @@ void BattleRecorderCodeInputDisplay_Free(BattleRecorderCodeInputWork *wk) {
     int i;
 
     for (i = 0; i < wk->codeMax; i++) {
-        ClActor_Delete(wk->code[i].actor);
+        CellActor_Delete(wk->code[i].actor);
     }
     for (i = 0; i < BATTLE_RECORDER_CODE_INPUT_BAR_COUNT; i++) {
-        ClActor_Delete(wk->bar[i].actor);
-        ClActor_Delete(wk->btn[i].actor);
+        CellActor_Delete(wk->bar[i].actor);
+        CellActor_Delete(wk->btn[i].actor);
     }
     for (i = 0; i < BATTLE_RECORDER_CODE_INPUT_CURSOR_COUNT; i++) {
-        ClActor_Delete(wk->cur[i].actor);
+        CellActor_Delete(wk->cur[i].actor);
     }
     BattleRecorderCodeInputDisplay_FreeBmpOam(wk);
 }
@@ -83,7 +83,7 @@ void BattleRecorderCodeInputDisplay_AddCodeActors(BattleRecorderCodeInputWork *w
     int bar;
     int digit = 0;
     CellActorUnit *unit = wk->unit;
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     setup.x = 0;
     setup.y = 0;
@@ -95,23 +95,23 @@ void BattleRecorderCodeInputDisplay_AddCodeActors(BattleRecorderCodeInputWork *w
         if (i == wk->bar[bar].state + bar + 1) {
             setup.x = CODE_X + i * 8;
             setup.y = CODE_Y;
-            setup.sequence = SEQ_BAR;
-            wk->bar[bar].actor = ClActor_Create(unit, wk->charRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE],
-                                                wk->plttRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE],
-                                                wk->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE], &setup,
-                                                CLACT_SURFACE_SUB, wk->heapId);
-            ClActor_SetObjMode(wk->bar[bar].actor, GX_OAM_MODE_XLU);
+            setup.sequence = SEQUENCE_BAR;
+            wk->bar[bar].actor = CellActor_Create(unit, wk->charResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE],
+                                                  wk->plttResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE],
+                                                  wk->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE],
+                                                  &setup, CELL_ACTOR_SURFACE_SUB, wk->heapId);
+            CellActor_SetObjMode(wk->bar[bar].actor, GX_OAM_MODE_XLU);
             bar++;
         } else {
             setup.x = CODE_X + i * 8;
             setup.y = CODE_Y;
             setup.sequence =
                 BattleRecorderCodeInputDisplay_GetCodeSequence(wk->code[digit].state, wk->code[digit].size);
-            wk->code[digit].actor = ClActor_Create(unit, wk->charRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE],
-                                                   wk->plttRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE],
-                                                   wk->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE],
-                                                   &setup, CLACT_SURFACE_SUB, wk->heapId);
-            ClActor_SetObjMode(wk->code[digit].actor, GX_OAM_MODE_XLU);
+            wk->code[digit].actor = CellActor_Create(unit, wk->charResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE],
+                                                     wk->plttResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE],
+                                                     wk->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE],
+                                                     &setup, CELL_ACTOR_SURFACE_SUB, wk->heapId);
+            CellActor_SetObjMode(wk->code[digit].actor, GX_OAM_MODE_XLU);
             digit++;
         }
     }
@@ -119,100 +119,100 @@ void BattleRecorderCodeInputDisplay_AddCodeActors(BattleRecorderCodeInputWork *w
 
 void BattleRecorderCodeInputDisplay_AddCursorActors(BattleRecorderCodeInputWork *wk) {
     CellActorUnit *unit = wk->unit;
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     setup.x = 0;
     setup.y = 0;
     setup.sequence = 0;
     setup.priority = 0;
     setup.bgPriority = 0;
-    wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_CODE].actor = ClActor_Create(
-        unit, wk->charRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR],
-        wk->plttRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR],
-        wk->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR], &setup, CLACT_SURFACE_SUB, wk->heapId);
-    ClActor_SetObjMode(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_CODE].actor, GX_OAM_MODE_XLU);
-    wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].actor = ClActor_Create(
-        unit, wk->charRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR],
-        wk->plttRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR],
-        wk->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR], &setup, CLACT_SURFACE_SUB, wk->heapId);
-    ClActor_SetObjMode(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].actor, GX_OAM_MODE_XLU);
-    wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_PRESS].actor = ClActor_Create(
-        unit, wk->charRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR],
-        wk->plttRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR],
-        wk->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR], &setup, CLACT_SURFACE_SUB, wk->heapId);
-    ClActor_SetObjMode(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_PRESS].actor, GX_OAM_MODE_XLU);
+    wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_CODE].actor = CellActor_Create(
+        unit, wk->charResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR],
+        wk->plttResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR],
+        wk->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR], &setup, CELL_ACTOR_SURFACE_SUB, wk->heapId);
+    CellActor_SetObjMode(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_CODE].actor, GX_OAM_MODE_XLU);
+    wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].actor = CellActor_Create(
+        unit, wk->charResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR],
+        wk->plttResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR],
+        wk->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR], &setup, CELL_ACTOR_SURFACE_SUB, wk->heapId);
+    CellActor_SetObjMode(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].actor, GX_OAM_MODE_XLU);
+    wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_PRESS].actor = CellActor_Create(
+        unit, wk->charResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR],
+        wk->plttResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR],
+        wk->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR], &setup, CELL_ACTOR_SURFACE_SUB, wk->heapId);
+    CellActor_SetObjMode(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_PRESS].actor, GX_OAM_MODE_XLU);
     BattleRecorderCodeInputDisplay_SetCodeCursor(wk, 0);
-    ClActor_SetSequence(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_CODE].actor, 0);
-    ClActor_SetAutoAnim(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_CODE].actor, TRUE);
+    CellActor_SetSequence(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_CODE].actor, 0);
+    CellActor_SetAutoAnim(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_CODE].actor, TRUE);
     wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].move.x = 0;
     wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].move.y = 0;
     wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].state = 1;
     BattleRecorderCodeInputDisplay_SetKeyCursor(wk, 0);
-    ClActor_SetSequence(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].actor,
-                        wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].state);
-    ClActor_SetAutoAnim(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].actor, TRUE);
-    ClActor_SetObjMode(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].actor, GX_OAM_MODE_XLU);
+    CellActor_SetSequence(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].actor,
+                          wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].state);
+    CellActor_SetAutoAnim(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].actor, TRUE);
+    CellActor_SetObjMode(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].actor, GX_OAM_MODE_XLU);
     wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_PRESS].move.x = 0;
     wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_PRESS].move.y = 0;
     wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_PRESS].state = 1;
     BattleRecorderCodeInputDisplay_SetKeyCursor(wk, 0);
-    ClActor_SetSequence(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_PRESS].actor,
-                        wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_PRESS].state);
-    ClActor_SetObjMode(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_PRESS].actor, GX_OAM_MODE_XLU);
-    ClActor_SetAutoAnim(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_PRESS].actor, TRUE);
+    CellActor_SetSequence(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_PRESS].actor,
+                          wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_PRESS].state);
+    CellActor_SetObjMode(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_PRESS].actor, GX_OAM_MODE_XLU);
+    CellActor_SetAutoAnim(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_PRESS].actor, TRUE);
     BattleRecorderCodeInputDisplay_SetCursorVisible(wk, BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY, FALSE);
     BattleRecorderCodeInputDisplay_SetCursorVisible(wk, BATTLE_RECORDER_CODE_INPUT_CURSOR_PRESS, FALSE);
 }
 
 void BattleRecorderCodeInputDisplay_AddButtonActors(BattleRecorderCodeInputWork *wk) {
     CellActorUnit *unit = wk->unit;
-    ClActorSetup setup;
-    ClActorPos pos;
+    CellActorSetup setup;
+    CellActorPosition pos;
 
     setup.x = 0;
     setup.y = 0;
     setup.sequence = 0;
     setup.priority = CODE_PRIORITY;
     setup.bgPriority = 0;
-    wk->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK].actor = ClActor_Create(
-        unit, wk->charRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON],
-        wk->plttRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON],
-        wk->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON], &setup, CLACT_SURFACE_SUB, wk->heapId);
-    ClActor_SetObjMode(wk->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK].actor, GX_OAM_MODE_XLU);
+    wk->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK].actor = CellActor_Create(
+        unit, wk->charResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON],
+        wk->plttResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON],
+        wk->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON], &setup, CELL_ACTOR_SURFACE_SUB, wk->heapId);
+    CellActor_SetObjMode(wk->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK].actor, GX_OAM_MODE_XLU);
     setup.sequence = 1;
-    wk->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].actor = ClActor_Create(
-        unit, wk->charRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON],
-        wk->plttRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON],
-        wk->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON], &setup, CLACT_SURFACE_SUB, wk->heapId);
-    ClActor_SetObjMode(wk->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].actor, GX_OAM_MODE_XLU);
+    wk->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].actor = CellActor_Create(
+        unit, wk->charResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON],
+        wk->plttResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON],
+        wk->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON], &setup, CELL_ACTOR_SURFACE_SUB, wk->heapId);
+    CellActor_SetObjMode(wk->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].actor, GX_OAM_MODE_XLU);
     pos.x = wk->rects[BATTLE_RECORDER_CODE_INPUT_RECT_BACK].left;
     pos.y = wk->rects[BATTLE_RECORDER_CODE_INPUT_RECT_BACK].top + 16;
-    ClActor_SetSurfacePos(wk->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK].actor, &pos, CLACT_SURFACE_SUB);
-    ClActor_SetSequence(wk->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK].actor, 0);
+    CellActor_SetSurfacePosition(wk->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK].actor, &pos, CELL_ACTOR_SURFACE_SUB);
+    CellActor_SetSequence(wk->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK].actor, 0);
     pos.x = wk->rects[BATTLE_RECORDER_CODE_INPUT_RECT_OK].left;
     pos.y = wk->rects[BATTLE_RECORDER_CODE_INPUT_RECT_OK].top + 16;
-    ClActor_SetSurfacePos(wk->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].actor, &pos, CLACT_SURFACE_SUB);
-    ClActor_SetSequence(wk->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].actor, 1);
+    CellActor_SetSurfacePosition(wk->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].actor, &pos, CELL_ACTOR_SURFACE_SUB);
+    CellActor_SetSequence(wk->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].actor, 1);
 }
 
 void BattleRecorderCodeInputDisplay_SetCursorVisible(BattleRecorderCodeInputWork *wk, int cursor, BOOL visible) {
-    ClActor_SetVisible(wk->cur[cursor].actor, visible);
+    CellActor_SetVisible(wk->cur[cursor].actor, visible);
 }
 
 // Puts the code's cursor under a digit
 void BattleRecorderCodeInputDisplay_SetCodeCursor(BattleRecorderCodeInputWork *wk, int digit) {
-    ClActorPos pos;
+    CellActorPosition pos;
     CellActor *actor = wk->code[digit].actor;
 
     wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_CODE].state = digit;
-    ClActor_GetSurfacePos(actor, &pos, CLACT_SURFACE_SUB);
+    CellActor_GetSurfacePosition(actor, &pos, CELL_ACTOR_SURFACE_SUB);
     pos.y += 16;
-    ClActor_SetSurfacePos(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_CODE].actor, &pos, CLACT_SURFACE_SUB);
+    CellActor_SetSurfacePosition(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_CODE].actor, &pos, CELL_ACTOR_SURFACE_SUB);
 }
 
 // Puts the keys' cursor on a key and restarts its animation
 void BattleRecorderCodeInputDisplay_SetKeyCursor(BattleRecorderCodeInputWork *wk, int key) {
-    ClActorPos pos;
+    CellActorPosition pos;
     int height = wk->rects[BATTLE_RECORDER_CODE_INPUT_RECT_KEYS + key].bottom -
                  wk->rects[BATTLE_RECORDER_CODE_INPUT_RECT_KEYS + key].top;
     int width = wk->rects[BATTLE_RECORDER_CODE_INPUT_RECT_KEYS + key].right -
@@ -220,8 +220,8 @@ void BattleRecorderCodeInputDisplay_SetKeyCursor(BattleRecorderCodeInputWork *wk
 
     pos.x = width / 2 + wk->rects[BATTLE_RECORDER_CODE_INPUT_RECT_KEYS + key].left;
     pos.y = height / 2 + wk->rects[BATTLE_RECORDER_CODE_INPUT_RECT_KEYS + key].top;
-    ClActor_SetSurfacePos(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].actor, &pos, CLACT_SURFACE_SUB);
-    ClActor_SetAnimTime(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].actor, 0);
+    CellActor_SetSurfacePosition(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].actor, &pos, CELL_ACTOR_SURFACE_SUB);
+    CellActor_SetAnimTime(wk->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY].actor, 0);
 }
 
 // Gives the keys' cursors their animations, and hides the keys' cursor while a press flashes or the touch screen is
@@ -230,11 +230,11 @@ void BattleRecorderCodeInputDisplay_UpdateCursors(BattleRecorderCodeInputWork *w
     int i;
 
     for (i = BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY; i < BATTLE_RECORDER_CODE_INPUT_CURSOR_COUNT; i++) {
-        int sequence = ClActor_GetSequence(wk->cur[i].actor);
+        int sequence = CellActor_GetSequence(wk->cur[i].actor);
 
         if (sequence == SEQUENCE_CURSOR_PRESS) {
-            if (!ClActor_IsAnimActive(wk->cur[i].actor)) {
-                ClActor_SetSequence(wk->cur[i].actor, wk->cur[i].state);
+            if (!CellActor_IsAnimActive(wk->cur[i].actor)) {
+                CellActor_SetSequence(wk->cur[i].actor, wk->cur[i].state);
                 if (wk->touchMode == TRUE) {
                     BattleRecorderCodeInputDisplay_SetCursorVisible(wk, BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY, FALSE);
                 } else {
@@ -244,9 +244,9 @@ void BattleRecorderCodeInputDisplay_UpdateCursors(BattleRecorderCodeInputWork *w
             }
         } else {
             if (sequence != wk->cur[i].state) {
-                ClActor_SetSequence(wk->cur[i].actor, wk->cur[i].state);
+                CellActor_SetSequence(wk->cur[i].actor, wk->cur[i].state);
             }
-            if (ClActor_GetSequence(wk->cur[i].actor) != SEQUENCE_CURSOR_PRESS) {
+            if (CellActor_GetSequence(wk->cur[i].actor) != SEQUENCE_CURSOR_PRESS) {
                 if (wk->touchMode == TRUE) {
                     BattleRecorderCodeInputDisplay_SetCursorVisible(wk, BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY, FALSE);
                 } else {
@@ -282,8 +282,8 @@ void BattleRecorderCodeInputDisplay_SetCodePositions(BattleRecorderCodeInputWork
     int i;
     s16 x = wk->focusX[wk->focus];
     int bar = 0;
-    ClActorPos pos;
-    ClActorPos barPosition;
+    CellActorPosition pos;
+    CellActorPosition barPosition;
 
     for (i = 0; i < wk->codeMax; i++) {
         if (i >= wk->largeStart && i < wk->largeEnd) {
@@ -299,10 +299,10 @@ void BattleRecorderCodeInputDisplay_SetCodePositions(BattleRecorderCodeInputWork
                 x += 8;
             }
         }
-        ClActor_GetSurfacePos(wk->code[i].actor, &pos, CLACT_SURFACE_SUB);
+        CellActor_GetSurfacePosition(wk->code[i].actor, &pos, CELL_ACTOR_SURFACE_SUB);
         if (!move) {
             pos.x = x;
-            ClActor_SetSurfacePos(wk->code[i].actor, &pos, CLACT_SURFACE_SUB);
+            CellActor_SetSurfacePosition(wk->code[i].actor, &pos, CELL_ACTOR_SURFACE_SUB);
         } else {
             wk->code[i].move.x = (x - pos.x) / 4;
             wk->code[i].move.y = 0;
@@ -310,7 +310,7 @@ void BattleRecorderCodeInputDisplay_SetCodePositions(BattleRecorderCodeInputWork
             wk->code[i].move.scale = 0;
         }
         if (i == wk->bar[bar].state && bar != BATTLE_RECORDER_CODE_INPUT_BAR_COUNT) {
-            ClActor_GetSurfacePos(wk->bar[bar].actor, &barPosition, CLACT_SURFACE_SUB);
+            CellActor_GetSurfacePosition(wk->bar[bar].actor, &barPosition, CELL_ACTOR_SURFACE_SUB);
             if (wk->largeStart == wk->largeEnd) {
                 x += 8;
             } else if (i > wk->largeStart && i < wk->largeEnd) {
@@ -320,7 +320,7 @@ void BattleRecorderCodeInputDisplay_SetCodePositions(BattleRecorderCodeInputWork
             }
             if (!move) {
                 barPosition.x = x;
-                ClActor_SetSurfacePos(wk->bar[bar].actor, &barPosition, CLACT_SURFACE_SUB);
+                CellActor_SetSurfacePosition(wk->bar[bar].actor, &barPosition, CELL_ACTOR_SURFACE_SUB);
             } else {
                 wk->bar[bar].move.x = (x - barPosition.x) / 4;
                 wk->bar[bar].move.y = 0;
@@ -336,7 +336,7 @@ void BattleRecorderCodeInputDisplay_UpdateCodeRects(BattleRecorderCodeInputWork 
     int i;
     int halfWidth;
     int halfHeight;
-    ClActorPos pos;
+    CellActorPosition pos;
 
     for (i = 0; i < wk->codeMax; i++) {
         if (i >= wk->largeStart && i < wk->largeEnd) {
@@ -346,7 +346,7 @@ void BattleRecorderCodeInputDisplay_UpdateCodeRects(BattleRecorderCodeInputWork 
             halfWidth = 4;
             halfHeight = 8;
         }
-        ClActor_GetSurfacePos(wk->code[i].actor, &pos, CLACT_SURFACE_SUB);
+        CellActor_GetSurfacePosition(wk->code[i].actor, &pos, CELL_ACTOR_SURFACE_SUB);
         wk->code[i].rect->top = pos.y - halfHeight;
         wk->code[i].rect->left = pos.x - halfWidth;
         wk->code[i].rect->bottom = pos.y + halfHeight;
@@ -367,7 +367,7 @@ static void BattleRecorderCodeInputDisplay_FreeBmpOam(BattleRecorderCodeInputWor
 // What is left of codein_disp.c's function, which loads the font's palette for the buttons' names: the names use the
 // buttons' palette
 static void BattleRecorderCodeInputDisplay_LoadButtonTextPltt(BattleRecorderCodeInputWork *wk) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_FONT, wk->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_FONT, wk->heapId);
 
     GFL_ArcToolFree(arc);
 }
@@ -383,7 +383,7 @@ static void BattleRecorderCodeInputDisplay_AddButtonText(BattleRecorderCodeInput
                                                          int unused) {
     BmpOamActorSetup setup;
     MsgData *msgData = BattleRecorderResource_GetMessageData(wk->param.res);
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(msgData, sBattleRecorderCodeInputButtonMessages[button]);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(msgData, sBattleRecorderCodeInputButtonMessages[button]);
     GFLBitmap *bitmap = GFL_BitmapCreate(10, 2, 0x20, wk->heapId);
     int left;
     int top;
@@ -394,15 +394,15 @@ static void BattleRecorderCodeInputDisplay_AddButtonText(BattleRecorderCodeInput
     setup.bitmap = bitmap;
     setup.x = left + x;
     setup.y = top + y;
-    setup.palette = wk->plttRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON];
+    setup.palette = wk->plttResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON];
     setup.paletteOffset = 0;
     setup.priority = 0;
     setup.bgPriority = 0;
-    setup.surface = CLACT_SURFACE_SUB;
-    setup.vramType = CLACT_VRAM_SUB;
+    setup.surface = CELL_ACTOR_SURFACE_SUB;
+    setup.vramType = CELL_ACTOR_VRAM_SUB;
     wk->btnText[button] = BmpOam_ActorAdd(wk->bmpOam, &setup);
     BmpOam_ActorBmpTrans(wk->btnText[button]);
     BmpOam_ActorSetObjMode(wk->btnText[button], GX_OAM_MODE_XLU);
     GFL_BitmapFree(bitmap);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
 }

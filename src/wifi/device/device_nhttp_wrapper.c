@@ -112,7 +112,7 @@ static BOOL NHttpRap_CreateRequest(u32 index, NHttpRap *wrapper) {
     wrapper->connection = handle;
     result = NHTTPSetRootCA(handle, sRootCertificates, 1);
     if (result < 0) {
-        GFL_ASSERT_MSG(0, " NHTTP_SetRootCA(%d)\n", result);
+        GFL_ASSERT_MESSAGE(0, " NHTTP_SetRootCA(%d)\n", result);
         return FALSE;
     }
     if (NHTTPAddHeaderField(handle, "Accept", "*/*") != 0) {
@@ -305,13 +305,13 @@ BOOL NHttpRap_SendValidate(NHttpRap *wrapper) {
     if (request == 0) {
         int error = NHTTPGetError();
 
-        GFL_ASSERT_MSG(request != 0, "Connection\x82\xaaNULL!, error=%d\n", error);
+        GFL_ASSERT_MESSAGE(request != 0, "Connection\x82\xaaNULL!, error=%d\n", error);
         return FALSE;
     }
     wrapper->connection = request;
     result = NHTTPSetRootCA(request, sRootCertificates, 1);
     if (result < 0) {
-        GFL_ASSERT_MSG(0, " NHTTP_SetRootCA(%d)\n", result);
+        GFL_ASSERT_MESSAGE(0, " NHTTP_SetRootCA(%d)\n", result);
         return FALSE;
     }
     NHTTPSetPostDataRaw(request, wrapper->data, wrapper->size);

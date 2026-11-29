@@ -124,11 +124,11 @@ u16 *WifiList_GetFriendName(WifiList *wifiList, u32 index) {
 }
 
 void WifiList_LoadFriendName(WifiList *wifiList, u32 index, StrBuf *dest) {
-    GFL_StrBufLoadFixedString(dest, wifiList->friends[index].name, 16);
+    GFL_StringBufLoadFixedString(dest, wifiList->friends[index].name, 16);
 }
 
 void WifiList_StoreFriendName(WifiList *wifiList, u32 index, const StrBuf *src) {
-    GFL_StrBufStoreString(src, wifiList->friends[index].name, 16);
+    GFL_StringBufStoreString(src, wifiList->friends[index].name, 16);
 }
 
 BOOL WifiList_IsFriendValid(WifiList *wifiList, u32 index) {
@@ -307,12 +307,12 @@ BOOL WifiList_FindFriend(WifiList *wifiList, const u16 *name, u32 id, u32 gender
     return FALSE;
 }
 
-u32 PalPadFriendList_GetSize(void) {
+u32 PalettePadFriendList_GetSize(void) {
     return sizeof(PalPadFriendList);
 }
 
 void PalettePadFriendList_Init(PalPadFriendList *list) {
-    MI_CpuFill8(list, 0, PalPadFriendList_GetSize());
+    MI_CpuFill8(list, 0, PalettePadFriendList_GetSize());
 }
 
 s32 PalettePadFriendList_FindPlayer(PalPadFriendList *list, u32 id) {
@@ -326,7 +326,7 @@ s32 PalettePadFriendList_FindPlayer(PalPadFriendList *list, u32 id) {
     return -1;
 }
 
-void PalPadFriendList_AddPlayer(PalPadFriendList *list, PlayerInfo *info) {
+void PalettePadFriendList_AddPlayer(PalPadFriendList *list, PlayerInfo *info) {
     u32 id = getIDAsUInt(info);
     u32 size = PlayerInfo_GetSize();
     s32 index;
@@ -350,7 +350,7 @@ u32 PalettePadFriendList_GetPlayerId(PalPadFriendList *list, u32 index) {
     return getIDAsUInt(&list->players[index]);
 }
 
-PlayerInfo *PalPadFriendList_GetPlayer(PalPadFriendList *list, u32 index) {
+PlayerInfo *PalettePadFriendList_GetPlayer(PalPadFriendList *list, u32 index) {
     if (index >= PALETTE_PAD_PLAYER_MAX) {
         return NULL;
     }
@@ -360,14 +360,14 @@ PlayerInfo *PalPadFriendList_GetPlayer(PalPadFriendList *list, u32 index) {
     return &list->players[index];
 }
 
-BOOL PalPadFriendList_HasPlayer(PalPadFriendList *list, u32 id) {
+BOOL PalettePadFriendList_HasPlayer(PalPadFriendList *list, u32 id) {
     if (PalettePadFriendList_FindPlayer(list, id) != -1) {
         return TRUE;
     }
     return FALSE;
 }
 
-u32 PalPadFriendList_CountPlayers(PalPadFriendList *list) {
+u32 PalettePadFriendList_CountPlayers(PalPadFriendList *list) {
     s32 i;
 
     for (i = 0; i < PALETTE_PAD_PLAYER_MAX; i++) {
@@ -378,17 +378,17 @@ u32 PalPadFriendList_CountPlayers(PalPadFriendList *list) {
     return i;
 }
 
-u32 PalPadFriendList_GetTradeCount(PalPadFriendList *list) {
+u32 PalettePadFriendList_GetTradeCount(PalPadFriendList *list) {
     return list->tradeCount;
 }
 
-void PalPadFriendList_IncrementTradeCount(PalPadFriendList *list) {
+void PalettePadFriendList_IncrementTradeCount(PalPadFriendList *list) {
     list->tradeCount++;
     if (list->tradeCount > PALETTE_PAD_TRADE_COUNT_MAX) {
         list->tradeCount = PALETTE_PAD_TRADE_COUNT_MAX;
     }
 }
 
-PalPadFriendList *getPalPadFriendListAddress(SaveControl *save) {
+PalPadFriendList *getPalettePadFriendListAddress(SaveControl *save) {
     return SaveControl_GetBlockPtr(save, SAVE_BLOCK_PALETTE_PAD);
 }

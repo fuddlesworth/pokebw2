@@ -42,18 +42,21 @@ static void BoxSearchBG_Create(BoxSearchBG *bg, HeapID heapId);
 static void BoxSearchBG_Delete(BoxSearchBG *bg);
 static void BoxSearchBG_Update(BoxSearchBG *bg);
 static void BoxSearchBG_VBlank(BoxSearchBG *bg);
-static void BoxSearchCellActor_Create(BoxSearchCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void BoxSearchCellActor_Create(BoxSearchCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
+                                      HeapID heapId);
 static void BoxSearchCellActor_Delete(BoxSearchCellActor *cellActor);
 static void BoxSearchCellActor_Update(BoxSearchCellActor *cellActor);
 static void BoxSearchCellActor_VBlank(BoxSearchCellActor *cellActor);
 static CellActorUnit *BoxSearchCellActor_GetUnit(BoxSearchCellActor *cellActor);
 
-static const BGSysLCDConfig sBoxSearchLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static const BGSystemLCDConfig sBoxSearchLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
-static const ClActSysSetup sBoxSearchCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const CellActorSystemSetup sBoxSearchCellActorSetup = {
+    0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16
+};
 
 // clang-format off
-static const BGSysVRAMConfig sBoxSearchVRAMConfig = {
+static const BGSystemVRAMConfig sBoxSearchVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE, GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_0_D,   GX_VRAM_TEXPLTT_0_F,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -103,12 +106,12 @@ BoxSearchGraphic *BoxSearchGraphic_Create(u32 layout, HeapID heapId) {
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sBoxSearchVRAMConfig);
-    GFL_BGSysSetDisplayLayout(layout);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sBoxSearchVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(layout);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     BoxSearchBG_Create(&graphic->bg, heapId);
     BoxSearchCellActor_Create(&graphic->cellActor, &sBoxSearchVRAMConfig, heapId);
@@ -155,13 +158,13 @@ static void BoxSearchBG_Create(BoxSearchBG *bg, HeapID heapId) {
     u32 i;
 
     MI_CpuFill8(bg, 0, sizeof(BoxSearchBG));
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sBoxSearchLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sBoxSearchLCDConfig);
     for (i = 0; i < NELEMS(sBoxSearchBGSetups); i++) {
-        GFL_BGSysCreateBG(sBoxSearchBGSetups[i].bg, &sBoxSearchBGSetups[i].setup, sBoxSearchBGSetups[i].mode);
-        GFL_BGSysClearBG(sBoxSearchBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sBoxSearchBGSetups[i].bg, sBoxSearchBGSetups[i].enabled);
+        GFL_BGSystemCreateBG(sBoxSearchBGSetups[i].bg, &sBoxSearchBGSetups[i].setup, sBoxSearchBGSetups[i].mode);
+        GFL_BGSystemClearBG(sBoxSearchBGSetups[i].bg);
+        GFL_BGSystemSetBGEnabled(sBoxSearchBGSetups[i].bg, sBoxSearchBGSetups[i].enabled);
     }
 }
 
@@ -169,10 +172,10 @@ static void BoxSearchBG_Delete(BoxSearchBG *bg) {
     u32 i;
 
     for (i = 0; i < NELEMS(sBoxSearchBGSetups); i++) {
-        GFL_BGSysReleaseBG(sBoxSearchBGSetups[i].bg);
+        GFL_BGSystemReleaseBG(sBoxSearchBGSetups[i].bg);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     MI_CpuFill8(bg, 0, sizeof(BoxSearchBG));
 }
 
@@ -180,30 +183,31 @@ static void BoxSearchBG_Update(BoxSearchBG *bg) {
 }
 
 static void BoxSearchBG_VBlank(BoxSearchBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
-static void BoxSearchCellActor_Create(BoxSearchCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+static void BoxSearchCellActor_Create(BoxSearchCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
+                                      HeapID heapId) {
     MI_CpuFill8(cellActor, 0, sizeof(BoxSearchCellActor));
-    ClActSys_Create(&sBoxSearchCellActorSetup, vramConfig, heapId);
-    cellActor->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(cellActor->unit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&sBoxSearchCellActorSetup, vramConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(128, 0, heapId);
+    CellActorUnit_UseSystemRenderer(cellActor->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void BoxSearchCellActor_Delete(BoxSearchCellActor *cellActor) {
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(BoxSearchCellActor));
 }
 
 static void BoxSearchCellActor_Update(BoxSearchCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void BoxSearchCellActor_VBlank(BoxSearchCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static CellActorUnit *BoxSearchCellActor_GetUnit(BoxSearchCellActor *cellActor) {

@@ -75,9 +75,10 @@ static void BattleRecorderNet_OnDownloadVideoEnd(void *work, const GdsWrapperRes
 static void BattleRecorderNet_OnFavoriteVideoEnd(void *work, const GdsWrapperResult *result);
 static BattleRecorderNetSequence *BattleRecorderNetSequence_Init(BrNet *net, BattleRecorderNetSequenceFunction func,
                                                                  HeapID heapId);
-static void BattleRecorderNetSequence_Exit(BattleRecorderNetSequence *p_wk);
-static void BattleRecorderNetSequence_Main(BattleRecorderNetSequence *p_wk);
-static void BattleRecorderNetSequence_SetNext(BattleRecorderNetSequence *p_wk, BattleRecorderNetSequenceFunction func);
+static void BattleRecorderNetSequence_Exit(BattleRecorderNetSequence *p_work);
+static void BattleRecorderNetSequence_Main(BattleRecorderNetSequence *p_work);
+static void BattleRecorderNetSequence_SetNext(BattleRecorderNetSequence *p_work,
+                                              BattleRecorderNetSequenceFunction func);
 static BOOL BattleRecorderNetSequence_IsComp(const BattleRecorderNetSequence *cp_work,
                                              BattleRecorderNetSequenceFunction func);
 static u32 BattleRecorderNet_EventFunction(void *work, int code, int errorType, int error);
@@ -281,22 +282,22 @@ BOOL BattleRecorderNet_GetResultMessage(BrNet *net, u32 *messageID) {
                 if (result->detail != 0) {
                     switch (result->detail) {
                     case GDS_WRAPPER_HTTP_ERROR_BAD_REQUEST:
-                        GFL_SndStop();
+                        GFL_SoundStop();
                         GFL_NetErrRecordWifi(0x41);
                         ret = BATTLE_RECORDER_NET_RESULT_FATAL_ERROR;
                         break;
                     case GDS_WRAPPER_HTTP_ERROR_UNAUTHORIZED:
-                        GFL_SndStop();
+                        GFL_SoundStop();
                         GFL_NetErrRecordWifi(0x42);
                         ret = BATTLE_RECORDER_NET_RESULT_FATAL_ERROR;
                         break;
                     case GDS_WRAPPER_HTTP_ERROR_TIMEOUT:
-                        GFL_SndStop();
+                        GFL_SoundStop();
                         GFL_NetErrRecordWifi(0x44);
                         ret = BATTLE_RECORDER_NET_RESULT_FATAL_ERROR;
                         break;
                     case GDS_WRAPPER_HTTP_ERROR_OTHER:
-                        GFL_SndStop();
+                        GFL_SoundStop();
                         GFL_NetErrRecordWifi(0x43);
                         ret = BATTLE_RECORDER_NET_RESULT_FATAL_ERROR;
                         break;
@@ -351,14 +352,14 @@ u32 BattleRecorderNet_CheckError(BrNet *net) {
     ret = TRUE;
     switch (DWCRapCommon_CheckError(TRUE, FALSE)) {
     case DWCRAP_RESULT_DISCONNECTED:
-        GFL_SndStop();
+        GFL_SoundStop();
         return ret;
     case DWCRAP_RESULT_FAILED:
-        GFL_SndStop();
+        GFL_SoundStop();
         net->isFailed = ret;
         return BATTLE_RECORDER_NET_ERROR_FAILED;
     case DWCRAP_RESULT_NET_ERROR:
-        GFL_SndStop();
+        GFL_SoundStop();
         GFL_NetErrShowFatal();
         break;
     }
@@ -485,28 +486,29 @@ static void BattleRecorderNet_OnFavoriteVideoEnd(void *work, const GdsWrapperRes
 
 static BattleRecorderNetSequence *BattleRecorderNetSequence_Init(BrNet *net, BattleRecorderNetSequenceFunction func,
                                                                  HeapID heapId) {
-    BattleRecorderNetSequence *p_wk =
+    BattleRecorderNetSequence *p_work =
         GFL_HeapAllocate(heapId, sizeof(BattleRecorderNetSequence), FALSE, "br_net.c", 1103);
 
-    MI_CpuFill8(p_wk, 0, sizeof(BattleRecorderNetSequence));
-    p_wk->net = net;
-    BattleRecorderNetSequence_SetNext(p_wk, func);
-    return p_wk;
+    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderNetSequence));
+    p_work->net = net;
+    BattleRecorderNetSequence_SetNext(p_work, func);
+    return p_work;
 }
 
-static void BattleRecorderNetSequence_Exit(BattleRecorderNetSequence *p_wk) {
-    GFL_HeapFree(p_wk);
+static void BattleRecorderNetSequence_Exit(BattleRecorderNetSequence *p_work) {
+    GFL_HeapFree(p_work);
 }
 
-static void BattleRecorderNetSequence_Main(BattleRecorderNetSequence *p_wk) {
-    if (p_wk->func != NULL) {
-        p_wk->func(p_wk, &p_wk->seq, p_wk->net);
+static void BattleRecorderNetSequence_Main(BattleRecorderNetSequence *p_work) {
+    if (p_work->func != NULL) {
+        p_work->func(p_work, &p_work->seq, p_work->net);
     }
 }
 
-static void BattleRecorderNetSequence_SetNext(BattleRecorderNetSequence *p_wk, BattleRecorderNetSequenceFunction func) {
-    p_wk->func = func;
-    p_wk->seq = 0;
+static void BattleRecorderNetSequence_SetNext(BattleRecorderNetSequence *p_work,
+                                              BattleRecorderNetSequenceFunction func) {
+    p_work->func = func;
+    p_work->seq = 0;
 }
 
 static BOOL BattleRecorderNetSequence_IsComp(const BattleRecorderNetSequence *cp_work,

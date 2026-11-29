@@ -25,8 +25,8 @@ typedef struct {
 
 // The argument of the colosseum's party select: the party list, then the summary of a Pokémon in it, and the battle
 typedef struct {
-    PokeListParam list;
-    PStatusParam status;
+    PokemonListParam list;
+    PokemonStatusParam status;
     ColosseumBattleParam *battle;
 } UnionColosseumParam;
 

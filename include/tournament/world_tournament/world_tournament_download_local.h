@@ -200,7 +200,7 @@ struct TDownloadWork {
     CellActor *buttons[WORLD_TOURNAMENT_DOWNLOAD_BUTTON_COUNT];
     CellActor *actors[WORLD_TOURNAMENT_DOWNLOAD_OBJ_COUNT];
     WorldTournamentDownloadGraphic *graphic;
-    WbtOv326Param2 *param;
+    WorldTournamentOv326Param2 *param;
     Font *font;
     PrintQueue *printQueue;
     MsgData *msgData[2];
@@ -209,11 +209,11 @@ struct TDownloadWork {
     TCBExManager *tcbEx;
     StrBuf *streamString;
     KeyCursor *keyCursor;
-    AppPrintsysCommon printWait;
+    AppPrintSystemCommon printWait;
     WordSet *wordSet;
     AppTaskMenu *taskMenu;
     AppTaskMenuItem menuItems[3];
-    AppTaskMenuRes *taskMenuRes;
+    AppTaskMenuRes *taskMenuResource;
     WaitIcon *waitIcon;
     // The step of the screen's sequence, and the screen
     int seq;
@@ -247,7 +247,7 @@ struct TDownloadWork {
     FrameList *list;
     int listCount;
     // The list's item, cursor and scroll, live in [0] and kept in [2] while the details are shown
-    int listPos[3];
+    int listPosition[3];
     int listCursor[3];
     int listScroll[3];
     int lastSlot;
@@ -255,11 +255,11 @@ struct TDownloadWork {
     int itemCount[WORLD_TOURNAMENT_DOWNLOAD_TABS];
     int pageCount[WORLD_TOURNAMENT_DOWNLOAD_TABS];
     int page[WORLD_TOURNAMENT_DOWNLOAD_TABS];
-    s16 *objPos;
+    s16 *objPosition;
     void *unk284;
-    WbtDownloadData *record;
-    WbtDownloadData *savedData[WORLD_TOURNAMENT_DOWNLOAD_SAVE_SLOTS];
-    WbtDownloadData *receivedData[WORLD_TOURNAMENT_DOWNLOAD_RECEIVED_MAX];
+    WorldTournamentDownloadNetData *record;
+    WorldTournamentDownloadNetData *savedData[WORLD_TOURNAMENT_DOWNLOAD_SAVE_SLOTS];
+    WorldTournamentDownloadNetData *receivedData[WORLD_TOURNAMENT_DOWNLOAD_RECEIVED_MAX];
 };
 
 #endif // POKEBW2_TOURNAMENT_WORLD_TOURNAMENT_WORLD_TOURNAMENT_DOWNLOAD_LOCAL_H

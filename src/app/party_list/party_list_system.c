@@ -150,7 +150,7 @@ static const u16 sHMMoves[] = {
 };
 
 BOOL PokemonList_Init(PokeListWork *wk) {
-    u8 count = PokeParty_GetPkmCount(wk->param->party);
+    u8 count = PokemonParty_GetPkmCount(wk->param->party);
     u8 i;
 
     wk->touch = GCTX_HIDIsUsingTouch();
@@ -191,7 +191,7 @@ BOOL PokemonList_Init(PokeListWork *wk) {
     } else {
         wk->wasTutorMode = FALSE;
     }
-    if (wk->param->mode == POKELIST_MODE_NETWORK_TEAM) {
+    if (wk->param->mode == PARTY_LIST_MODE_NETWORK_TEAM) {
         wk->param->mode = PARTY_LIST_MODE_BATTLE_TEAM;
         wk->wasNetworkTeamMode = TRUE;
     } else {
@@ -205,7 +205,7 @@ BOOL PokemonList_Init(PokeListWork *wk) {
     PokemonList_InitText(wk);
     for (i = 0; i < PARTY_LIST_PLATE_COUNT; i++) {
         if (i < count) {
-            PartyPkm *pkm = PokeParty_GetPkm(wk->param->party, i);
+            PartyPkm *pkm = PokemonParty_GetPkm(wk->param->party, i);
 
             wk->plates[i] = PokemonListPlate_Create(wk, i, pkm);
         } else {
@@ -215,7 +215,7 @@ BOOL PokemonList_Init(PokeListWork *wk) {
             wk->enteredCount++;
         }
     }
-    wk->taskMenuRes = AppTaskMenuRes_Create(0, 1, wk->font, wk->printQueue, wk->heapId);
+    wk->taskMenuResource = AppTaskMenuResource_Create(0, 1, wk->font, wk->printQueue, wk->heapId);
     PokemonList_CreateActors(wk);
     if (PokemonList_IsBattle(wk) == TRUE) {
         PokemonListBattle_Init(wk);
@@ -224,9 +224,9 @@ BOOL PokemonList_Init(PokeListWork *wk) {
     wk->message = PokemonListMessage_Create(wk);
     wk->menu = PokemonListMenu_Create(wk);
     PokemonList_InitMode(wk);
-    GFL_BGSysQueueScrLoad(3);
-    GFL_BGSysQueueScrLoad(2);
-    GFL_BGSysQueueScrLoad(7);
+    GFL_BGSystemQueueScriptLoad(3);
+    GFL_BGSystemQueueScriptLoad(2);
+    GFL_BGSystemQueueScriptLoad(7);
     GFL_NetSetIconScreen(TRUE, wk->heapId);
     return TRUE;
 }
@@ -244,12 +244,12 @@ BOOL PokemonList_Exit(PokeListWork *wk) {
     PokemonListMenu_Free(wk, wk->menu);
     PokemonListMessage_Free(wk, wk->message);
     if (wk->statsWindow != NULL) {
-        BmpWin_Free(wk->statsWindow);
+        BmpWindow_Free(wk->statsWindow);
     }
     for (i = 0; i < PARTY_LIST_PLATE_COUNT; i++) {
         PokemonListPlate_Free(wk, wk->plates[i]);
     }
-    AppTaskMenuRes_Free(wk->taskMenuRes);
+    AppTaskMenuResource_Free(wk->taskMenuResource);
     PokemonList_ExitText(wk);
     if (PokemonList_IsBattle(wk) == TRUE) {
         PokemonListBattle_Exit(wk);
@@ -267,7 +267,7 @@ BOOL PokemonList_Exit(PokeListWork *wk) {
         wk->param->mode = PARTY_LIST_MODE_SELECT_EGG_PROMPT;
     }
     if (wk->wasNetworkTeamMode == TRUE) {
-        wk->param->mode = POKELIST_MODE_NETWORK_TEAM;
+        wk->param->mode = PARTY_LIST_MODE_NETWORK_TEAM;
     }
     GCTX_HIDSetUsingTouch(wk->touch);
     return TRUE;
@@ -311,7 +311,7 @@ BOOL PokemonList_Main(PokeListWork *wk) {
         PokemonListPlate_StartHpChange(wk, wk->plates[wk->cursorPos]);
         if (wk->playHealSe == TRUE) {
             wk->playHealSe = FALSE;
-            GFL_SndSEPlay(SEQ_SE_RECOVERY);
+            GFL_SoundSEPlay(SEQ_SE_RECOVERY);
         }
         wk->state = PARTY_LIST_STATE_HP_CHANGE;
         // fallthrough
@@ -371,7 +371,7 @@ BOOL PokemonList_Main(PokeListWork *wk) {
         wk->state = PARTY_LIST_STATE_EXIT_WAIT_WIPE;
         break;
     case PARTY_LIST_STATE_EXIT_WAIT_BUTTON:
-        if (wk->pressedButton == NULL || ClActor_IsAnimActive(wk->pressedButton) == FALSE) {
+        if (wk->pressedButton == NULL || CellActor_IsAnimActive(wk->pressedButton) == FALSE) {
             GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, wk->heapId);
             wk->state = PARTY_LIST_STATE_EXIT_WAIT_WIPE;
         }
@@ -393,7 +393,7 @@ BOOL PokemonList_Main(PokeListWork *wk) {
         PokemonListMenu_UpdateButton(wk->buttons[1]);
     }
     PrintQueue_Main(wk->printQueue);
-    ClActSys_Draw();
+    CellActorSystem_Draw();
     return FALSE;
 }
 
@@ -477,11 +477,11 @@ static void PokemonList_VBlank(TCB *tcb, void *data) {
     } else {
         GX_SetVisibleWnd(GX_WNDMASK_NONE);
     }
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static void PokemonList_InitGraphics(PokeListWork *wk) {
-    static const BGSysLCDConfig sLCDConfig = { 1, 0, 0, 0 };
+    static const BGSystemLCDConfig sLCDConfig = { 1, 0, 0, 0 };
     static const BGSetup sBG1Setup = { 0, 0, 0x1000, 0, 3, GX_BG_COLORMODE_16, 0xa, 2, 0x8000, 0, 1, 0, 0 };
     static const BGSetup sBG2Setup = { 0, 0, 0x1000, 0, 3, GX_BG_COLORMODE_16, 0xc, 4, 0x8000, 0, 2, 1, 0 };
     static const BGSetup sBG3Setup = { 0, 0, 0x800, 0, 1, GX_BG_COLORMODE_16, 0xe, 0, 0x5000, 1, 3, 0, 0 };
@@ -489,12 +489,12 @@ static void PokemonList_InitGraphics(PokeListWork *wk) {
     static const BGSetup sBG5Setup = { 0, 0, 0x800, 0, 1, GX_BG_COLORMODE_16, 0xe, 4, 0x8000, 1, 1, 0, 0 };
     static const BGSetup sBG6Setup = { 0, 0, 0x800, 0, 1, GX_BG_COLORMODE_16, 0xd, 2, 0x8000, 1, 2, 0, 0 };
     static const BGSetup sBG7Setup = { 0, 0, 0x800, 0, 1, GX_BG_COLORMODE_16, 0xc, 0, 0x6000, 1, 3, 0, 0 };
-    BGSysVRAMConfig vramConfig = {
+    BGSystemVRAMConfig vramConfig = {
         GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
         GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_NONE,        GX_VRAM_SUB_OBJEXTPLTT_NONE,
         GX_VRAM_TEX_0_D,   GX_VRAM_TEXPLTT_0_F,     GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
     };
-    ClActSysSetup clactSetup;
+    CellActorSystemSetup clactSetup;
 
     if (PokemonList_IsBattle(wk) == TRUE) {
         vramConfig.objSub = GX_VRAM_SUB_OBJ_128_D;
@@ -502,8 +502,8 @@ static void PokemonList_InitGraphics(PokeListWork *wk) {
     } else {
         vramConfig.objSub = GX_VRAM_SUB_OBJ_16_I;
     }
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
     Wipe_SetScreenCovered(0, 0);
@@ -511,10 +511,10 @@ static void PokemonList_InitGraphics(PokeListWork *wk) {
     Wipe_HideWindows(0);
     Wipe_HideWindows(1);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
-    GFL_BGSysSetVRAMBanks(&vramConfig);
-    GFL_BGSysCreate(wk->heapId);
-    BmpWin_InitAllocator(wk->heapId);
-    GFL_BGSysSetLCDConfig(&sLCDConfig);
+    GFL_BGSystemSetVRAMBanks(&vramConfig);
+    GFL_BGSystemCreate(wk->heapId);
+    BmpWindow_InitAllocator(wk->heapId);
+    GFL_BGSystemSetLCDConfig(&sLCDConfig);
     PokemonList_CreateBG(&sBG3Setup, 3, 0);
     PokemonList_CreateBG(&sBG2Setup, 2, 0);
     PokemonList_CreateBG(&sBG1Setup, 1, 0);
@@ -525,12 +525,12 @@ static void PokemonList_InitGraphics(PokeListWork *wk) {
     PokemonList_CreateBG0(wk);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, GX_PLANEMASK_BG3, 16, 10);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_PLANEMASK_BG2, GX_PLANEMASK_BG3, 16, 10);
-    GFL_BGSysMoveBG(2, BG_MOVE_SET_X, 128);
-    GFL_BGSysMoveBG(1, BG_MOVE_SET_X, 128);
-    clactSetup = gClActSysSetupSplitScreens;
-    ClActSys_Create(&clactSetup, &vramConfig, wk->heapId);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemMoveBG(2, BG_MOVE_SET_X, 128);
+    GFL_BGSystemMoveBG(1, BG_MOVE_SET_X, 128);
+    clactSetup = gCellActorSystemSetupSplitScreens;
+    CellActorSystem_Create(&clactSetup, &vramConfig, wk->heapId);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     NNS_GfdClearVramTransferManagerTask();
 }
 
@@ -548,7 +548,7 @@ void PokemonList_Init3D(PokeListWork *wk) {
     static const GXRgb sEdgeColors[8] = { 0 };
 
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
-    GFL_G3DSysCreate(FALSE, 1, FALSE, 1, 0, wk->heapId, NULL);
+    GFL_G3DSystemCreate(FALSE, 1, FALSE, 1, 0, wk->heapId, NULL);
     G2_SetBG0Priority(0);
     G3X_EdgeMarking(TRUE);
     G3X_AntiAlias(TRUE);
@@ -563,98 +563,98 @@ void PokemonList_Init3D(PokeListWork *wk) {
 
 static void PokemonList_ExitGraphics(PokeListWork *wk) {
     NNS_GfdClearVramTransferManagerTask();
-    ClActSys_Delete();
+    CellActorSystem_Delete();
     PokemonList_ReleaseBG0(wk);
-    GFL_BGSysReleaseBG(3);
-    GFL_BGSysReleaseBG(2);
-    GFL_BGSysReleaseBG(1);
-    GFL_BGSysReleaseBG(7);
-    GFL_BGSysReleaseBG(6);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(4);
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    GFL_BGSystemReleaseBG(3);
+    GFL_BGSystemReleaseBG(2);
+    GFL_BGSystemReleaseBG(1);
+    GFL_BGSystemReleaseBG(7);
+    GFL_BGSystemReleaseBG(6);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(4);
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
 }
 
 void PokemonList_ReleaseBG0(PokeListWork *wk) {
-    GFL_BGSysReleaseBG(0);
+    GFL_BGSystemReleaseBG(0);
 }
 
 void PokemonList_Exit3D(PokeListWork *wk) {
     Particle_Free();
     GFL_G3DCameraFree(wk->camera);
-    GFL_G3DSysFree();
-    GFL_BGSysReleaseBG(0);
+    GFL_G3DSystemFree();
+    GFL_BGSystemReleaseBG(0);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, GX_PLANEMASK_BG3, 16, 10);
 }
 
 static void PokemonList_CreateBG(const BGSetup *setup, u8 bg, u8 mode) {
-    GFL_BGSysCreateBG(bg, setup, mode);
-    GFL_BGSysSetBGEnabled(bg, TRUE);
-    GFL_BGSysClearBG(bg);
-    GFL_BGSysLoadScr(bg);
+    GFL_BGSystemCreateBG(bg, setup, mode);
+    GFL_BGSystemSetBGEnabled(bg, TRUE);
+    GFL_BGSystemClearBG(bg);
+    GFL_BGSystemLoadScript(bg);
 }
 
 static void PokemonList_CreateActors(PokeListWork *wk) {
-    ClActorSetup cursorSetup;
-    ClActorSetup setup;
+    CellActorSetup cursorSetup;
+    CellActorSetup setup;
 
-    wk->actorUnit = ClActUnit_Create(10, 8, wk->heapId);
-    ClActUnit_UseSystemRenderer(wk->actorUnit);
+    wk->actorUnit = CellActorUnit_Create(10, 8, wk->heapId);
+    CellActorUnit_UseSystemRenderer(wk->actorUnit);
     cursorSetup.x = 0;
     cursorSetup.y = 0;
     cursorSetup.sequence = CURSOR_ANIM_FIRST;
     cursorSetup.priority = 10;
     cursorSetup.bgPriority = 3;
     wk->cursor =
-        ClActor_Create(wk->actorUnit, wk->clResources[CELL_RESOURCE_CHAR(0)], wk->clResources[CELL_RESOURCE_PLTT(0)],
-                       wk->clResources[CELL_RESOURCE_CELL(0)], &cursorSetup, 0, wk->heapId);
+        CellActor_Create(wk->actorUnit, wk->clResources[CELL_RESOURCE_CHAR(0)], wk->clResources[CELL_RESOURCE_PLTT(0)],
+                         wk->clResources[CELL_RESOURCE_CELL(0)], &cursorSetup, 0, wk->heapId);
     wk->subCursor =
-        ClActor_Create(wk->actorUnit, wk->clResources[CELL_RESOURCE_CHAR(0)], wk->clResources[CELL_RESOURCE_PLTT(0)],
-                       wk->clResources[CELL_RESOURCE_CELL(0)], &cursorSetup, 0, wk->heapId);
-    ClActor_SetAutoAnim(wk->cursor, TRUE);
-    ClActor_SetAutoAnim(wk->subCursor, TRUE);
-    ClActor_SetVisible(wk->cursor, FALSE);
-    ClActor_SetVisible(wk->subCursor, FALSE);
+        CellActor_Create(wk->actorUnit, wk->clResources[CELL_RESOURCE_CHAR(0)], wk->clResources[CELL_RESOURCE_PLTT(0)],
+                         wk->clResources[CELL_RESOURCE_CELL(0)], &cursorSetup, 0, wk->heapId);
+    CellActor_SetAutoAnim(wk->cursor, TRUE);
+    CellActor_SetAutoAnim(wk->subCursor, TRUE);
+    CellActor_SetVisible(wk->cursor, FALSE);
+    CellActor_SetVisible(wk->subCursor, FALSE);
     setup.x = 224;
     setup.y = 168;
     setup.sequence = TOUCHBAR_ANIM_BACK;
     setup.priority = 0;
     setup.bgPriority = 0;
     wk->backButton =
-        ClActor_Create(wk->actorUnit, wk->clResources[CELL_RESOURCE_CHAR(2)], wk->clResources[CELL_RESOURCE_PLTT(1)],
-                       wk->clResources[CELL_RESOURCE_CELL(2)], &setup, 0, wk->heapId);
-    ClActor_SetAutoAnim(wk->backButton, TRUE);
+        CellActor_Create(wk->actorUnit, wk->clResources[CELL_RESOURCE_CHAR(2)], wk->clResources[CELL_RESOURCE_PLTT(1)],
+                         wk->clResources[CELL_RESOURCE_CELL(2)], &setup, 0, wk->heapId);
+    CellActor_SetAutoAnim(wk->backButton, TRUE);
     setup.x = 204;
     setup.sequence = TOUCHBAR_ANIM_CLOSE;
     wk->closeButton =
-        ClActor_Create(wk->actorUnit, wk->clResources[CELL_RESOURCE_CHAR(2)], wk->clResources[CELL_RESOURCE_PLTT(1)],
-                       wk->clResources[CELL_RESOURCE_CELL(2)], &setup, 0, wk->heapId);
-    ClActor_SetAutoAnim(wk->closeButton, TRUE);
+        CellActor_Create(wk->actorUnit, wk->clResources[CELL_RESOURCE_CHAR(2)], wk->clResources[CELL_RESOURCE_PLTT(1)],
+                         wk->clResources[CELL_RESOURCE_CELL(2)], &setup, 0, wk->heapId);
+    CellActor_SetAutoAnim(wk->closeButton, TRUE);
     setup.y = 172;
     setup.x = 184;
     setup.sequence = TOUCHBAR_ANIM_SHORTCUT_OFF;
     wk->shortcutMark =
-        ClActor_Create(wk->actorUnit, wk->clResources[CELL_RESOURCE_CHAR(2)], wk->clResources[CELL_RESOURCE_PLTT(1)],
-                       wk->clResources[CELL_RESOURCE_CELL(2)], &setup, 0, wk->heapId);
-    ClActor_SetAutoAnim(wk->shortcutMark, TRUE);
+        CellActor_Create(wk->actorUnit, wk->clResources[CELL_RESOURCE_CHAR(2)], wk->clResources[CELL_RESOURCE_PLTT(1)],
+                         wk->clResources[CELL_RESOURCE_CELL(2)], &setup, 0, wk->heapId);
+    CellActor_SetAutoAnim(wk->shortcutMark, TRUE);
 }
 
 static void PokemonList_FreeActors(PokeListWork *wk) {
-    ClActor_Delete(wk->backButton);
-    ClActor_Delete(wk->closeButton);
-    ClActor_Delete(wk->shortcutMark);
-    ClActor_Delete(wk->cursor);
-    ClActor_Delete(wk->subCursor);
-    ClActUnit_Delete(wk->actorUnit);
+    CellActor_Delete(wk->backButton);
+    CellActor_Delete(wk->closeButton);
+    CellActor_Delete(wk->shortcutMark);
+    CellActor_Delete(wk->cursor);
+    CellActor_Delete(wk->subCursor);
+    CellActorUnit_Delete(wk->actorUnit);
 }
 
 static void PokemonList_InitText(PokeListWork *wk) {
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, wk->heapId);
     wk->smallFont = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, wk->heapId);
-    wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PARTY_LIST, wk->heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1c0, 0x20, wk->heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1c0, 0x20, wk->heapId);
+    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PARTY_LIST, wk->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1c0, 0x20, wk->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1c0, 0x20, wk->heapId);
     wk->printQueue = PrintQueue_Create(0x1800, wk->heapId);
     GFL_TextRndResetColorIndexLUT();
 }
@@ -662,76 +662,77 @@ static void PokemonList_InitText(PokeListWork *wk) {
 static void PokemonList_ExitText(PokeListWork *wk) {
     PrintQueue_Clear(wk->printQueue);
     PrintQueue_Free(wk->printQueue);
-    GFL_MsgDataFree(wk->msgData);
+    GFL_MessageDataFree(wk->msgData);
     GFL_FontFree(wk->smallFont);
     GFL_FontFree(wk->font);
 }
 
 static void PokemonList_LoadResources(PokeListWork *wk) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_PLIST, wk->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_PLIST, wk->heapId);
     ArcTool *iconArc;
     ArcTool *commonArc;
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 6, 0, 0, 0, wk->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, 0, 0x1a0, 0x20, wk->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 0xf, 3, 0, 0, FALSE, wk->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 0x14, 3, 0, 0, FALSE, wk->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 0xc, 2, 0, 0, FALSE, wk->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 0xf, 3, 0, 0, FALSE, wk->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 0x14, 3, 0, 0, FALSE, wk->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 0xc, 2, 0, 0, FALSE, wk->heapId);
     wk->plateScreenFile = GFL_G2DIOReadNSCRArc(arc, 0x12, FALSE, &wk->plateScreen, wk->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 5, 4, 0, 0, wk->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 0xe, 7, 0, 0, FALSE, wk->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 0x13, 7, 0, 0, FALSE, wk->heapId);
-    wk->clResources[CELL_RESOURCE_PLTT(0)] = ClActSys_LoadPlttRange(arc, 4, 0, 0, 0, 3, wk->heapId);
-    wk->clResources[CELL_RESOURCE_CHAR(0)] = ClActSys_LoadChars(arc, 0xb, FALSE, 0, wk->heapId);
-    wk->clResources[CELL_RESOURCE_CHAR(1)] = ClActSys_LoadChars(arc, 8, FALSE, 0, wk->heapId);
-    wk->clResources[CELL_RESOURCE_CELL(0)] = ClActSys_LoadCellAnims(arc, 0x17, 0x1a, wk->heapId);
-    wk->clResources[CELL_RESOURCE_CELL(1)] = ClActSys_LoadCellAnims(arc, 0x16, 0x19, wk->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 0xe, 7, 0, 0, FALSE, wk->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 0x13, 7, 0, 0, FALSE, wk->heapId);
+    wk->clResources[CELL_RESOURCE_PLTT(0)] = CellActorSystem_LoadPlttRange(arc, 4, 0, 0, 0, 3, wk->heapId);
+    wk->clResources[CELL_RESOURCE_CHAR(0)] = CellActorSystem_LoadChars(arc, 0xb, FALSE, 0, wk->heapId);
+    wk->clResources[CELL_RESOURCE_CHAR(1)] = CellActorSystem_LoadChars(arc, 8, FALSE, 0, wk->heapId);
+    wk->clResources[CELL_RESOURCE_CELL(0)] = CellActorSystem_LoadCellAnims(arc, 0x17, 0x1a, wk->heapId);
+    wk->clResources[CELL_RESOURCE_CELL(1)] = CellActorSystem_LoadCellAnims(arc, 0x16, 0x19, wk->heapId);
     GFL_ArcToolFree(arc);
 
-    iconArc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, wk->heapId);
+    iconArc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, wk->heapId);
     wk->clResources[CELL_RESOURCE_PLTT(6)] =
-        ClActSys_LoadPlttEx(iconArc, PokeIcon_GetPaletteFile(), 0, 0xc0, wk->heapId);
+        CellActorSystem_LoadPlttEx(iconArc, PokemonIcon_GetPaletteFile(), 0, 0xc0, wk->heapId);
     wk->clResources[CELL_RESOURCE_CELL(7)] =
-        ClActSys_LoadCellAnims(iconArc, PokeIcon_GetCellFile_Main(), getOBJTileMapping_MainEng(), wk->heapId);
+        CellActorSystem_LoadCellAnims(iconArc, PokemonIcon_GetCellFile_Main(), getOBJTileMapping_MainEng(), wk->heapId);
     GFL_ArcToolFree(iconArc);
 
-    commonArc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), wk->heapId);
+    commonArc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), wk->heapId);
     // BUG: The BG of the common bar is loaded from the closed handle of the first archive, rather than the common
     // archive's, which works as long as the handle's memory is given to the new handle
 #ifdef BUGFIX
     GFL_G2DIOLoadArcNCLRDefault(commonArc, AppMenuCommon_GetBarBgPaletteFile(), 0, 0x160, 0x20, wk->heapId);
-    GFL_BGSysLoadArcNCGRStatic(commonArc, AppMenuCommon_GetBarBgCharFile(), 1, 0, 0, FALSE, wk->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(commonArc, AppMenuCommon_GetStatusExtraFileId(), 1, 0, 0, FALSE, wk->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(commonArc, AppMenuCommon_GetBarBgCharFile(), 1, 0, 0, FALSE, wk->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(commonArc, AppMenuCommon_GetStatusExtraFileId(), 1, 0, 0, FALSE,
+                                              wk->heapId);
 #else
     GFL_G2DIOLoadArcNCLRDefault(arc, AppMenuCommon_GetBarBgPaletteFile(), 0, 0x160, 0x20, wk->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, AppMenuCommon_GetBarBgCharFile(), 1, 0, 0, FALSE, wk->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, AppMenuCommon_GetStatusExtraFileId(), 1, 0, 0, FALSE, wk->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, AppMenuCommon_GetBarBgCharFile(), 1, 0, 0, FALSE, wk->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, AppMenuCommon_GetStatusExtraFileId(), 1, 0, 0, FALSE, wk->heapId);
 #endif
-    GFL_BGSysSetScrPaletteNo(1, 0, 0, 0x40, 0x20, 0xb);
+    GFL_BGSystemSetScriptPaletteNumber(1, 0, 0, 0x40, 0x20, 0xb);
     wk->clResources[CELL_RESOURCE_PLTT(5)] =
-        ClActSys_LoadPlttRange(commonArc, AppMenuCommon_GetHpBarPaletteFile(), 0, 0xa0, 0, 1, wk->heapId);
+        CellActorSystem_LoadPlttRange(commonArc, AppMenuCommon_GetHpBarPaletteFile(), 0, 0xa0, 0, 1, wk->heapId);
     wk->clResources[CELL_RESOURCE_CHAR(6)] =
-        ClActSys_LoadChars(commonArc, AppMenuCommon_GetHpBarCharFile(2), FALSE, 0, wk->heapId);
-    wk->clResources[CELL_RESOURCE_CELL(6)] = ClActSys_LoadCellAnims(commonArc, AppMenuCommon_GetHpBarCellFile(2),
-                                                                    AppMenuCommon_GetHpBarAnimFile(2), wk->heapId);
+        CellActorSystem_LoadChars(commonArc, AppMenuCommon_GetHpBarCharFile(2), FALSE, 0, wk->heapId);
+    wk->clResources[CELL_RESOURCE_CELL(6)] = CellActorSystem_LoadCellAnims(
+        commonArc, AppMenuCommon_GetHpBarCellFile(2), AppMenuCommon_GetHpBarAnimFile(2), wk->heapId);
     wk->clResources[CELL_RESOURCE_PLTT(1)] =
-        ClActSys_LoadPlttRange(commonArc, AppMenuCommon_GetTouchBarPaletteFile(), 0, 0x120, 0, 3, wk->heapId);
+        CellActorSystem_LoadPlttRange(commonArc, AppMenuCommon_GetTouchBarPaletteFile(), 0, 0x120, 0, 3, wk->heapId);
     wk->clResources[CELL_RESOURCE_CHAR(2)] =
-        ClActSys_LoadChars(commonArc, AppMenuCommon_GetTouchBarCharFile(), FALSE, 0, wk->heapId);
-    wk->clResources[CELL_RESOURCE_CELL(2)] = ClActSys_LoadCellAnims(commonArc, AppMenuCommon_GetTouchBarCellFile(2),
-                                                                    AppMenuCommon_GetTouchBarAnimFile(2), wk->heapId);
+        CellActorSystem_LoadChars(commonArc, AppMenuCommon_GetTouchBarCharFile(), FALSE, 0, wk->heapId);
+    wk->clResources[CELL_RESOURCE_CELL(2)] = CellActorSystem_LoadCellAnims(
+        commonArc, AppMenuCommon_GetTouchBarCellFile(2), AppMenuCommon_GetTouchBarAnimFile(2), wk->heapId);
     wk->clResources[CELL_RESOURCE_PLTT(2)] =
-        ClActSys_LoadPlttRange(commonArc, AppMenuCommon_GetItemIconPaletteFile(), 0, 0x60, 0, 1, wk->heapId);
+        CellActorSystem_LoadPlttRange(commonArc, AppMenuCommon_GetItemIconPaletteFile(), 0, 0x60, 0, 1, wk->heapId);
     wk->clResources[CELL_RESOURCE_CHAR(3)] =
-        ClActSys_LoadChars(commonArc, AppMenuCommon_GetItemIconCharFile(), FALSE, 0, wk->heapId);
-    wk->clResources[CELL_RESOURCE_CELL(3)] = ClActSys_LoadCellAnims(commonArc, AppMenuCommon_GetItemIconCellFile(2),
-                                                                    AppMenuCommon_GetItemIconAnimFile(2), wk->heapId);
+        CellActorSystem_LoadChars(commonArc, AppMenuCommon_GetItemIconCharFile(), FALSE, 0, wk->heapId);
+    wk->clResources[CELL_RESOURCE_CELL(3)] = CellActorSystem_LoadCellAnims(
+        commonArc, AppMenuCommon_GetItemIconCellFile(2), AppMenuCommon_GetItemIconAnimFile(2), wk->heapId);
     wk->clResources[CELL_RESOURCE_PLTT(4)] =
-        ClActSys_LoadPlttRange(commonArc, AppMenuCommon_GetStatusIconPaletteFile(), 0, 0x80, 0, 1, wk->heapId);
+        CellActorSystem_LoadPlttRange(commonArc, AppMenuCommon_GetStatusIconPaletteFile(), 0, 0x80, 0, 1, wk->heapId);
     wk->clResources[CELL_RESOURCE_CHAR(5)] =
-        ClActSys_LoadChars(commonArc, AppMenuCommon_GetStatusIconCharFile(), FALSE, 0, wk->heapId);
-    wk->clResources[CELL_RESOURCE_CELL(5)] = ClActSys_LoadCellAnims(commonArc, AppMenuCommon_GetStatusIconCellFile(2),
-                                                                    AppMenuCommon_GetStatusIconAnimFile(2), wk->heapId);
+        CellActorSystem_LoadChars(commonArc, AppMenuCommon_GetStatusIconCharFile(), FALSE, 0, wk->heapId);
+    wk->clResources[CELL_RESOURCE_CELL(5)] = CellActorSystem_LoadCellAnims(
+        commonArc, AppMenuCommon_GetStatusIconCellFile(2), AppMenuCommon_GetStatusIconAnimFile(2), wk->heapId);
     GFL_ArcToolFree(commonArc);
     MIi_CpuCopy16((void *)(HW_BG_PLTT + 0xc0), wk->baseColors, sizeof(wk->baseColors));
 }
@@ -742,17 +743,17 @@ static void PokemonList_FreeResources(PokeListWork *wk) {
     GFL_HeapFree(wk->plateScreenFile);
     for (i = 0; i < CELL_RESOURCE_PLTT_COUNT; i++) {
         if (wk->clResources[i] != CELL_RESOURCE_NONE) {
-            ClActSys_FreePltt(wk->clResources[i]);
+            CellActorSystem_FreePltt(wk->clResources[i]);
         }
     }
     for (i = CELL_RESOURCE_CHAR(0); i < CELL_RESOURCE_CHAR(CELL_RESOURCE_CHAR_COUNT); i++) {
         if (wk->clResources[i] != CELL_RESOURCE_NONE) {
-            ClActSys_FreeChars(wk->clResources[i]);
+            CellActorSystem_FreeChars(wk->clResources[i]);
         }
     }
     for (i = CELL_RESOURCE_CELL(0); i < CELL_RESOURCE_CELL(CELL_RESOURCE_CELL_COUNT); i++) {
         if (wk->clResources[i] != CELL_RESOURCE_NONE) {
-            ClActSys_FreeCellAnims(wk->clResources[i]);
+            CellActorSystem_FreeCellAnims(wk->clResources[i]);
         }
     }
 }
@@ -764,8 +765,8 @@ static void PokemonList_InitMode(PokeListWork *wk) {
         PokemonList_ShowModeMessage(wk);
         wk->nextState = PARTY_LIST_STATE_SELECT;
         break;
-    case POKELIST_MODE_BATTLE_TEAM_CANCEL:
-    case POKELIST_MODE_BATTLE_INSTITUTE:
+    case PARTY_LIST_MODE_BATTLE_TEAM_CANCEL:
+    case PARTY_LIST_MODE_BATTLE_INSTITUTE:
         wk->buttons[0] = PokemonListMenu_CreateButton(wk, wk->menu, PartyList_Text_Confirm, 12, 21, 0);
         wk->buttons[1] = PokemonListMenu_CreateButton(wk, wk->menu, PartyList_Text_Cancel, 22, 21, 1);
         PokemonList_ShowModeMessage(wk);
@@ -794,7 +795,7 @@ static void PokemonList_InitMode(PokeListWork *wk) {
 
             if (pos != -1) {
                 wk->cursorPos = pos;
-                wk->pkm = PokeParty_GetPkm(wk->param->party, pos);
+                wk->pkm = PokemonParty_GetPkm(wk->param->party, pos);
                 PokemonList_ShowItemResult(wk, 0);
                 StatusRecover_UseItem(wk->pkm, wk->param->item, 0, wk->param->zoneId, wk->heapId);
                 PokemonListPlate_Redraw(wk, wk->plates[wk->cursorPos]);
@@ -824,9 +825,9 @@ static void PokemonList_InitMode(PokeListWork *wk) {
     case PARTY_LIST_MODE_REPLACE_TM_MOVE:
     case PARTY_LIST_MODE_REPLACE_LEVEL_MOVE:
         wk->cursorPos = wk->param->index;
-        wk->pkm = PokeParty_GetPkm(wk->param->party, wk->param->index);
+        wk->pkm = PokemonParty_GetPkm(wk->param->party, wk->param->index);
         if (wk->param->moveSlot < 4) {
-            u32 move = PokeParty_GetParam(wk->pkm, PKM_PARAM_MOVE1 + wk->param->moveSlot, NULL);
+            u32 move = PokemonParty_GetParam(wk->pkm, PKM_PARAM_MOVE1 + wk->param->moveSlot, NULL);
 
             PokemonListMessage_CreateWordSet(wk, wk->message);
             PokemonListMessage_SetPkmName(wk, wk->message, 0, wk->pkm);
@@ -846,13 +847,13 @@ static void PokemonList_InitMode(PokeListWork *wk) {
         break;
     case PARTY_LIST_MODE_GIVE_FROM_BAG:
         wk->cursorPos = wk->param->index;
-        wk->pkm = PokeParty_GetPkm(wk->param->party, wk->param->index);
+        wk->pkm = PokemonParty_GetPkm(wk->param->party, wk->param->index);
         if (wk->param->item == 0) {
             wk->param->mode = PARTY_LIST_MODE_FIELD;
             PokemonList_ShowModeMessage(wk);
             wk->nextState = PARTY_LIST_STATE_SELECT;
         } else {
-            u32 heldItem = PokeParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL);
+            u32 heldItem = PokemonParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL);
 
             if (heldItem == 0) {
                 PokemonList_SetHeldItem(wk, wk->pkm, wk->param->item);
@@ -890,8 +891,8 @@ static void PokemonList_InitMode(PokeListWork *wk) {
         u32 msg;
 
         wk->cursorPos = wk->param->index;
-        wk->pkm = PokeParty_GetPkm(wk->param->party, wk->param->index);
-        heldItem = PokeParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL);
+        wk->pkm = PokemonParty_GetPkm(wk->param->party, wk->param->index);
+        heldItem = PokemonParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL);
         PokemonListMessage_CreateWordSet(wk, wk->message);
         if (heldItem == 0) {
             msg = PartyList_Text_GivenHold;
@@ -931,7 +932,7 @@ static void PokemonList_InitMode(PokeListWork *wk) {
 }
 
 static void PokemonList_ShowModeMessage(PokeListWork *wk) {
-    GFL_BGSysLoadScr(0);
+    GFL_BGSystemLoadScript(0);
     switch (wk->param->mode) {
     case PARTY_LIST_MODE_FIELD:
         PokemonListMessage_Open(wk, wk->message, PARTY_LIST_MESSAGE_WINDOW_SHORT);
@@ -940,11 +941,11 @@ static void PokemonList_ShowModeMessage(PokeListWork *wk) {
         break;
     case PARTY_LIST_MODE_BATTLE_TEAM:
         PokemonListBattle_ShowMessage(wk);
-        ClActor_SetVisible(wk->backButton, FALSE);
+        CellActor_SetVisible(wk->backButton, FALSE);
         wk->showCloseAndShortcut = FALSE;
         break;
-    case POKELIST_MODE_BATTLE_TEAM_CANCEL:
-    case POKELIST_MODE_BATTLE_INSTITUTE:
+    case PARTY_LIST_MODE_BATTLE_TEAM_CANCEL:
+    case PARTY_LIST_MODE_BATTLE_INSTITUTE:
         wk->showCloseAndShortcut = FALSE;
         break;
     case PARTY_LIST_MODE_USE_ITEM:
@@ -982,7 +983,7 @@ static void PokemonList_ShowModeMessage(PokeListWork *wk) {
     case PARTY_LIST_MODE_SELECT_EGG_PROMPT:
         PokemonListMessage_Open(wk, wk->message, PARTY_LIST_MESSAGE_WINDOW_SHORT);
         PokemonListMessage_Print(wk, wk->message, PartyList_Text_PleaseSelectEgg);
-        ClActor_SetVisible(wk->backButton, FALSE);
+        CellActor_SetVisible(wk->backButton, FALSE);
         wk->showCloseAndShortcut = FALSE;
         break;
     }
@@ -1000,11 +1001,11 @@ static void PokemonList_SelectPokemon(PokeListWork *wk) {
     case PARTY_LIST_MODE_BATTLE_TEAM:
     case PARTY_LIST_MODE_DAY_CARE:
     case PARTY_LIST_MODE_SELECT_EGG:
-    case POKELIST_MODE_BATTLE_TEAM_CANCEL:
-    case POKELIST_MODE_BATTLE_INSTITUTE:
+    case PARTY_LIST_MODE_BATTLE_TEAM_CANCEL:
+    case PARTY_LIST_MODE_BATTLE_INSTITUTE:
     case PARTY_LIST_MODE_MUSICAL:
         PokemonList_BeginMenu(wk);
-        GFL_BGSysLoadScr(0);
+        GFL_BGSystemLoadScript(0);
         PokemonList_OpenMenu(wk);
         break;
     case PARTY_LIST_MODE_USE_ITEM:
@@ -1026,7 +1027,7 @@ static void PokemonList_SelectPokemon(PokeListWork *wk) {
                 } else {
                     PokemonListPlate_Redraw(wk, wk->plates[wk->cursorPos]);
                 }
-                GFL_SndSEPlay(SEQ_SE_RECOVERY);
+                GFL_SoundSEPlay(SEQ_SE_RECOVERY);
             }
             PokemonList_SubFromBag(wk, wk->param->item);
         } else if (wk->param->item == ITEM_GRACIDEA && PokemonListDemo_CanBecomeSky(wk, wk->pkm) == TRUE) {
@@ -1087,7 +1088,7 @@ static void PokemonList_SelectPokemon(PokeListWork *wk) {
         }
         break;
     case PARTY_LIST_MODE_GIVE_ITEM: {
-        u32 heldItem = PokeParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL);
+        u32 heldItem = PokemonParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL);
 
         if (heldItem == 0) {
             if (PML_ItemIsMail(wk->param->item) == TRUE) {
@@ -1125,12 +1126,12 @@ static void PokemonList_SelectPokemon(PokeListWork *wk) {
         break;
     }
     case PARTY_LIST_MODE_GIVE_MAIL:
-        if (PokeParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL) == 0) {
+        if (PokemonParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL) == 0) {
             MailData *mail = MailBox_CopyMail(wk->param->mailbox, 0, wk->param->mailboxSlot, wk->heapId);
 
-            PokeParty_SetParam(wk->pkm, PKM_PARAM_MAIL, (u32)mail);
+            PokemonParty_SetParam(wk->pkm, PKM_PARAM_MAIL, (u32)mail);
             GFL_HeapFree(mail);
-            PokeParty_SetParam(wk->pkm, PKM_PARAM_ITEM, wk->param->item);
+            PokemonParty_SetParam(wk->pkm, PKM_PARAM_ITEM, wk->param->item);
             MailBox_ResetMail(wk->param->mailbox, 0, wk->param->mailboxSlot);
             PokemonList_ShowMessage(wk, PartyList_Text_MailTransferredFromMailbox, TRUE, PokemonList_MessageDoneExit);
         } else {
@@ -1178,7 +1179,7 @@ static void PokemonList_SelectPokemon(PokeListWork *wk) {
     case PARTY_LIST_MODE_SELECT_EGG_PROMPT:
         wk->state = PARTY_LIST_STATE_EXIT_WAIT_BUTTON;
         wk->param->index = wk->cursorPos;
-        wk->param->result = POKELIST_RESULT_DONE;
+        wk->param->result = PARTY_LIST_RESULT_DONE;
         break;
     default:
         PokemonList_BeginMenu(wk);
@@ -1191,7 +1192,7 @@ static void PokemonList_SelectPokemon(PokeListWork *wk) {
 static void PokemonList_OpenMenu(PokeListWork *wk) {
     u32 items[8];
 
-    GFL_BGSysLoadScr(0);
+    GFL_BGSystemLoadScript(0);
     switch (wk->param->mode) {
     case PARTY_LIST_MODE_FIELD:
         if (PokemonListPlate_IsEgg(wk, wk->plates[wk->cursorPos]) == TRUE) {
@@ -1206,7 +1207,7 @@ static void PokemonList_OpenMenu(PokeListWork *wk) {
             items[3] = PARTY_LIST_MENU_ITEM;
             items[4] = PARTY_LIST_MENU_BACK;
             items[5] = PARTY_LIST_MENU_END;
-            if (PML_ItemIsMail(PokeParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL)) == TRUE) {
+            if (PML_ItemIsMail(PokemonParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL)) == TRUE) {
                 items[3] = PARTY_LIST_MENU_MAIL;
             }
         }
@@ -1217,8 +1218,8 @@ static void PokemonList_OpenMenu(PokeListWork *wk) {
         PokemonListMessage_FreeWordSet(wk, wk->message);
         break;
     case PARTY_LIST_MODE_BATTLE_TEAM:
-    case POKELIST_MODE_BATTLE_TEAM_CANCEL:
-    case POKELIST_MODE_BATTLE_INSTITUTE:
+    case PARTY_LIST_MODE_BATTLE_TEAM_CANCEL:
+    case PARTY_LIST_MODE_BATTLE_INSTITUTE:
         if (PokemonListPlate_IsEgg(wk, wk->plates[wk->cursorPos]) == TRUE) {
             items[0] = PARTY_LIST_MENU_SUMMARY;
             items[1] = PARTY_LIST_MENU_BACK;
@@ -1354,7 +1355,7 @@ static void PokemonList_RefreshCursor(PokeListWork *wk) {
             PokemonListMenu_SetButtonActive(wk->buttons[(u8)(wk->cursorPos - 6)], TRUE);
         }
     } else {
-        ClActor_SetVisible(wk->cursor, FALSE);
+        CellActor_SetVisible(wk->cursor, FALSE);
         if (wk->cursorPos <= 5) {
             if (wk->state == PARTY_LIST_STATE_SELECT_SWAP || wk->state == PARTY_LIST_STATE_SELECT_ITEM_SWAP ||
                 wk->state == PARTY_LIST_STATE_SELECT_FUSION) {
@@ -1366,13 +1367,13 @@ static void PokemonList_RefreshCursor(PokeListWork *wk) {
             PokemonListMenu_SetButtonActive(wk->buttons[(u8)(wk->cursorPos - 6)], FALSE);
         }
     }
-    ClActor_SetVisible(wk->closeButton, wk->showCloseAndShortcut);
-    ClActor_SetVisible(wk->shortcutMark, wk->showCloseAndShortcut);
-    ClActor_SetSequence(wk->shortcutMark, wk->param->keyItemRegistered + TOUCHBAR_ANIM_SHORTCUT_OFF);
+    CellActor_SetVisible(wk->closeButton, wk->showCloseAndShortcut);
+    CellActor_SetVisible(wk->shortcutMark, wk->showCloseAndShortcut);
+    CellActor_SetSequence(wk->shortcutMark, wk->param->keyItemRegistered + TOUCHBAR_ANIM_SHORTCUT_OFF);
     if (PokemonList_IsBattle(wk) == TRUE || PokemonList_HasBackButton(wk) == FALSE) {
-        ClActor_SetVisible(wk->backButton, FALSE);
+        CellActor_SetVisible(wk->backButton, FALSE);
     } else {
-        ClActor_SetVisible(wk->backButton, TRUE);
+        CellActor_SetVisible(wk->backButton, TRUE);
     }
 }
 
@@ -1381,7 +1382,7 @@ static void PokemonList_HandleSelectionInput(PokeListWork *wk) {
 
     PokemonListMessage_Close(wk, wk->message);
     if (PokemonList_IsBattle(wk) == TRUE) {
-        GFL_BGSysFillScrArea(0, 0, 0, 21, 32, 3, BGSYS_FILL_KEEP_PALETTE);
+        GFL_BGSystemFillScriptArea(0, 0, 0, 21, 32, 3, BGSYS_FILL_KEEP_PALETTE);
         for (i = 0; i < 6; i++) {
             wk->param->picked[i] = 0;
         }
@@ -1395,10 +1396,10 @@ static void PokemonList_HandleSelectionInput(PokeListWork *wk) {
     }
     switch (wk->input) {
     case PARTY_LIST_INPUT_SELECT_POKEMON:
-        ClActor_SetVisible(wk->cursor, FALSE);
-        wk->pkm = PokeParty_GetPkm(wk->param->party, wk->cursorPos);
+        CellActor_SetVisible(wk->cursor, FALSE);
+        wk->pkm = PokemonParty_GetPkm(wk->param->party, wk->cursorPos);
         wk->param->index = wk->cursorPos;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         PokemonList_SelectPokemon(wk);
         break;
     case PARTY_LIST_INPUT_CONFIRM:
@@ -1406,41 +1407,41 @@ static void PokemonList_HandleSelectionInput(PokeListWork *wk) {
             PokemonList_ConfirmBattleTeam(wk);
         } else {
             wk->state = PARTY_LIST_STATE_EXIT_WAIT_BUTTON;
-            wk->param->index = POKELIST_CURSOR_CONFIRM;
-            wk->param->result = POKELIST_RESULT_DONE;
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            wk->param->index = PARTY_LIST_CURSOR_CONFIRM;
+            wk->param->result = PARTY_LIST_RESULT_DONE;
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         }
         break;
     case PARTY_LIST_INPUT_CANCEL:
         if (wk->cursorPos <= 5) {
             PokemonListPlate_SetSelected(wk, wk->plates[wk->cursorPos], FALSE);
-            ClActor_SetVisible(wk->cursor, FALSE);
+            CellActor_SetVisible(wk->cursor, FALSE);
         }
         if (PokemonList_IsBattle(wk) == TRUE) {
             PokemonListMenu_SetButtonActive(wk->buttons[0], FALSE);
             PokemonListMenu_SetButtonPressed(wk->buttons[1], 1);
             wk->state = PARTY_LIST_STATE_WAIT_TEAM_BUTTON;
-            wk->cursorPos = POKELIST_CURSOR_CANCEL;
+            wk->cursorPos = PARTY_LIST_CURSOR_CANCEL;
         } else {
             wk->state = PARTY_LIST_STATE_EXIT_WAIT_BUTTON;
             wk->pressedButton = wk->backButton;
-            ClActor_SetSequence(wk->pressedButton, TOUCHBAR_ANIM_BACK_PRESS);
+            CellActor_SetSequence(wk->pressedButton, TOUCHBAR_ANIM_BACK_PRESS);
         }
-        wk->param->index = POKELIST_CURSOR_CANCEL;
-        wk->param->result = POKELIST_RESULT_DONE;
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        wk->param->index = PARTY_LIST_CURSOR_CANCEL;
+        wk->param->result = PARTY_LIST_RESULT_DONE;
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         break;
     case PARTY_LIST_INPUT_CLOSE:
         if (wk->cursorPos <= 5) {
             PokemonListPlate_SetSelected(wk, wk->plates[wk->cursorPos], FALSE);
-            ClActor_SetVisible(wk->cursor, FALSE);
+            CellActor_SetVisible(wk->cursor, FALSE);
         }
         wk->state = PARTY_LIST_STATE_EXIT_WAIT_BUTTON;
-        wk->param->index = POKELIST_CURSOR_CLOSE;
-        wk->param->result = POKELIST_RESULT_DONE;
-        GFL_SndSEPlay(SEQ_SE_CLOSE1);
+        wk->param->index = PARTY_LIST_CURSOR_CLOSE;
+        wk->param->result = PARTY_LIST_RESULT_DONE;
+        GFL_SoundSEPlay(SEQ_SE_CLOSE1);
         wk->pressedButton = wk->closeButton;
-        ClActor_SetSequence(wk->pressedButton, TOUCHBAR_ANIM_CLOSE_PRESS);
+        CellActor_SetSequence(wk->pressedButton, TOUCHBAR_ANIM_CLOSE_PRESS);
         break;
     }
 }
@@ -1459,21 +1460,22 @@ static void PokemonList_HandleSwapSelection(PokeListWork *wk) {
         wk->state = PARTY_LIST_STATE_SELECT;
         PokemonList_ShowCursor(wk, wk->cursorPos);
         PokemonListPlate_SetSelected(wk, wk->plates[wk->selectPosition], FALSE);
-        ClActor_SetVisible(wk->subCursor, FALSE);
+        CellActor_SetVisible(wk->subCursor, FALSE);
         wk->selectPosition = PARTY_LIST_CURSOR_NONE;
         wk->param->index = wk->cursorPos;
         PokemonList_ShowModeMessage(wk);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         break;
     }
 }
 
 static int PokemonList_CheckFusionPartner(PokeListWork *wk, u8 pos) {
-    PartyPkm *pkm = PokeParty_GetPkm(wk->param->party, pos);
-    u16 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    u16 hp = PokeParty_GetParam(pkm, PKM_PARAM_HP, NULL);
+    PartyPkm *pkm = PokemonParty_GetPkm(wk->param->party, pos);
+    u16 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    u16 hp = PokemonParty_GetParam(pkm, PKM_PARAM_HP, NULL);
 
-    if (PokeParty_GetParam(pkm, PKM_PARAM_BAD_EGG, NULL) != 0 || PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) != 0) {
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_BAD_EGG, NULL) != 0 ||
+        PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) != 0) {
         return PARTY_LIST_FUSION_PARTNER_EGG;
     }
     if (species == SPECIES_RESHIRAM) {
@@ -1498,15 +1500,15 @@ static void PokemonList_HandleFusionSelection(PokeListWork *wk) {
         wk->state = PARTY_LIST_STATE_SELECT;
         PokemonList_ShowCursor(wk, wk->cursorPos);
         PokemonListPlate_SetSelected(wk, wk->plates[wk->selectPosition], FALSE);
-        ClActor_SetVisible(wk->subCursor, FALSE);
+        CellActor_SetVisible(wk->subCursor, FALSE);
         wk->selectPosition = PARTY_LIST_CURSOR_NONE;
         wk->param->index = wk->cursorPos;
         PokemonList_ShowModeMessage(wk);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
     } else {
         int form;
 
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         form = PokemonList_CheckFusionPartner(wk, wk->cursorPos);
         if (form == PARTY_LIST_FUSION_PARTNER_RESHIRAM || form == PARTY_LIST_FUSION_PARTNER_ZEKROM) {
             wk->param->result = PARTY_LIST_RESULT_ITEM_DONE;
@@ -1518,7 +1520,7 @@ static void PokemonList_HandleFusionSelection(PokeListWork *wk) {
             PokemonList_ShowCursor(wk, wk->cursorPos);
             PokemonListPlate_SetSelected(wk, wk->plates[wk->selectPosition], FALSE);
             PokemonListPlate_SetSelected(wk, wk->plates[wk->cursorPos], FALSE);
-            ClActor_SetVisible(wk->subCursor, FALSE);
+            CellActor_SetVisible(wk->subCursor, FALSE);
             wk->param->index = wk->cursorPos;
         }
     }
@@ -1531,15 +1533,15 @@ static void PokemonList_HandleHpShareSelection(PokeListWork *wk) {
         u32 hp;
         u32 maxHp;
 
-        wk->pkm = PokeParty_GetPkm(wk->param->party, wk->cursorPos);
-        hp = PokeParty_GetParam(wk->pkm, PKM_PARAM_HP, NULL);
-        maxHp = PokeParty_GetParam(wk->pkm, PKM_PARAM_MAX_HP, NULL);
+        wk->pkm = PokemonParty_GetPkm(wk->param->party, wk->cursorPos);
+        hp = PokemonParty_GetParam(wk->pkm, PKM_PARAM_HP, NULL);
+        maxHp = PokemonParty_GetParam(wk->pkm, PKM_PARAM_MAX_HP, NULL);
         if (wk->cursorPos == wk->selectPosition2 || hp == 0 || maxHp == hp) {
             PokemonList_ShowMessage(wk, PartyList_Text_CantUsedPokemon, TRUE, PokemonList_MessageDoneSelect);
             PokemonList_ShowCursor(wk, wk->cursorPos);
             PokemonListPlate_SetSelected(wk, wk->plates[wk->selectPosition2], FALSE);
             PokemonListPlate_SetSelected(wk, wk->plates[wk->cursorPos], FALSE);
-            ClActor_SetVisible(wk->subCursor, FALSE);
+            CellActor_SetVisible(wk->subCursor, FALSE);
             wk->param->index = wk->cursorPos;
         } else {
             PartyPkm *user;
@@ -1548,37 +1550,37 @@ static void PokemonList_HandleHpShareSelection(PokeListWork *wk) {
             u32 amount;
 
             PokemonListPlate_Redraw(wk, wk->plates[wk->cursorPos]);
-            wk->pkm = PokeParty_GetPkm(wk->param->party, wk->cursorPos);
+            wk->pkm = PokemonParty_GetPkm(wk->param->party, wk->cursorPos);
             wk->state = PARTY_LIST_STATE_HP_CHANGE_START;
             wk->previousHp = PokemonListPlate_GetHp(wk, wk->plates[wk->cursorPos]);
             wk->hpDoneFunction = PokemonList_ShareHpDone;
             PokemonList_ShowCursor(wk, wk->cursorPos);
             PokemonListPlate_SetSelected(wk, wk->plates[wk->selectPosition2], FALSE);
-            ClActor_SetVisible(wk->subCursor, FALSE);
-            user = PokeParty_GetPkm(wk->param->party, wk->selectPosition2);
-            userMaxHp = PokeParty_GetParam(user, PKM_PARAM_MAX_HP, NULL);
-            userHp = PokeParty_GetParam(user, PKM_PARAM_HP, NULL);
+            CellActor_SetVisible(wk->subCursor, FALSE);
+            user = PokemonParty_GetPkm(wk->param->party, wk->selectPosition2);
+            userMaxHp = PokemonParty_GetParam(user, PKM_PARAM_MAX_HP, NULL);
+            userHp = PokemonParty_GetParam(user, PKM_PARAM_HP, NULL);
             amount = userMaxHp / 5;
             if (hp + amount > maxHp) {
-                PokeParty_SetParam(user, PKM_PARAM_HP, userHp - (maxHp - hp));
+                PokemonParty_SetParam(user, PKM_PARAM_HP, userHp - (maxHp - hp));
             } else {
-                PokeParty_SetParam(user, PKM_PARAM_HP, userHp - amount);
+                PokemonParty_SetParam(user, PKM_PARAM_HP, userHp - amount);
             }
             wk->param->index = wk->cursorPos;
             wk->cursorPos = wk->selectPosition2;
             PokemonListPlate_Redraw(wk, wk->plates[wk->cursorPos]);
-            GFL_SndSEPlay(SEQ_SE_RECOVERY);
+            GFL_SoundSEPlay(SEQ_SE_RECOVERY);
         }
     } else {
         wk->pkm = NULL;
         wk->state = PARTY_LIST_STATE_SELECT;
         PokemonList_ShowCursor(wk, wk->cursorPos);
         PokemonListPlate_SetSelected(wk, wk->plates[wk->selectPosition2], FALSE);
-        ClActor_SetVisible(wk->subCursor, FALSE);
+        CellActor_SetVisible(wk->subCursor, FALSE);
         wk->selectPosition2 = PARTY_LIST_CURSOR_NONE;
         wk->param->index = wk->cursorPos;
         PokemonList_ShowModeMessage(wk);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
     }
 }
 
@@ -1586,14 +1588,14 @@ static void PokemonList_HandleHpShareSelection(PokeListWork *wk) {
 static void PokemonList_ConfirmBattleTeam(PokeListWork *wk) {
     Regulation *regulation = wk->param->regulation;
 
-    if (wk->cursorPos != POKELIST_CURSOR_CONFIRM) {
+    if (wk->cursorPos != PARTY_LIST_CURSOR_CONFIRM) {
         if (wk->cursorPos <= 5) {
             PokemonListPlate_SetSelected(wk, wk->plates[wk->cursorPos], FALSE);
-            ClActor_SetVisible(wk->cursor, FALSE);
+            CellActor_SetVisible(wk->cursor, FALSE);
         }
-        wk->cursorPos = POKELIST_CURSOR_CONFIRM;
+        wk->cursorPos = PARTY_LIST_CURSOR_CONFIRM;
     }
-    wk->param->index = POKELIST_CURSOR_CONFIRM;
+    wk->param->index = PARTY_LIST_CURSOR_CONFIRM;
     {
         u8 picked[6] = { 0 };
         u8 i;
@@ -1606,33 +1608,33 @@ static void PokemonList_ConfirmBattleTeam(PokeListWork *wk) {
                 picked[entry] = i + 1;
             }
         }
-        result = PokeRegulation_CheckPicked(regulation, wk->param->party, picked);
+        result = PokemonRegulation_CheckPicked(regulation, wk->param->party, picked);
         if (regulation->minCount > wk->enteredCount) {
             PokemonList_ShowMessage(wk, regulation->minCount + PartyList_Text_EggCannotHoldItem, TRUE,
                                     PokemonList_MessageDoneSelect);
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         } else if (regulation->maxCount < wk->enteredCount) {
             PokemonList_ShowMessage(wk, regulation->maxCount + PartyList_Text_SixPokemonNeeded, TRUE,
                                     PokemonList_MessageDoneSelect);
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         } else if (result == REGULATION_RESULT_LEVEL_TOTAL) {
             PokemonListMessage_CreateWordSet(wk, wk->message);
             PokemonListMessage_SetNumber(wk, wk->message, 0, regulation->maxLevelTotal, 3);
             PokemonList_ShowMessage(wk, PartyList_Text_TotalAllPartyMembers, TRUE, PokemonList_MessageDoneSelect);
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
             PokemonListMessage_FreeWordSet(wk, wk->message);
         } else if (result == REGULATION_RESULT_REQUIRED) {
             PokemonList_ShowMessage(wk, PartyList_Text_PokemonWhichMustParticipate, TRUE,
                                     PokemonList_MessageDoneSelect);
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         } else {
             PokemonListMenu_SetButtonActive(wk->buttons[1], FALSE);
             PokemonListMenu_SetButtonPressed(wk->buttons[0], 1);
             wk->state = PARTY_LIST_STATE_WAIT_TEAM_BUTTON;
-            wk->param->index = POKELIST_CURSOR_CONFIRM;
-            wk->param->result = POKELIST_RESULT_DONE;
+            wk->param->index = PARTY_LIST_CURSOR_CONFIRM;
+            wk->param->result = PARTY_LIST_RESULT_DONE;
             wk->decided = TRUE;
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         }
     }
 }
@@ -1646,11 +1648,11 @@ static void PokemonList_MoveHeldItem(PokeListWork *wk, PartyPkm *from, PartyPkm 
         MailData *mail = CreateMailData(wk->heapId);
         MailData *blank = CreateMailData(wk->heapId);
 
-        PokeParty_GetParam(from, PKM_PARAM_MAIL, mail);
-        PokeParty_SetParam(to, PKM_PARAM_MAIL, (u32)mail);
-        PokeParty_SetParam(to, PKM_PARAM_ITEM, item);
-        PokeParty_SetParam(from, PKM_PARAM_MAIL, (u32)blank);
-        PokeParty_SetParam(from, PKM_PARAM_ITEM, 0);
+        PokemonParty_GetParam(from, PKM_PARAM_MAIL, mail);
+        PokemonParty_SetParam(to, PKM_PARAM_MAIL, (u32)mail);
+        PokemonParty_SetParam(to, PKM_PARAM_ITEM, item);
+        PokemonParty_SetParam(from, PKM_PARAM_MAIL, (u32)blank);
+        PokemonParty_SetParam(from, PKM_PARAM_ITEM, 0);
         GFL_HeapFree(blank);
         GFL_HeapFree(mail);
     }
@@ -1663,27 +1665,27 @@ static void PokemonList_SwapHeldItems(PokeListWork *wk, PartyPkm *pkmA, PartyPkm
     MailData *blank = CreateMailData(wk->heapId);
 
     if (PML_ItemIsMail(itemA) == FALSE && PML_ItemIsMail(itemB) == FALSE) {
-        PokeParty_SetParam(pkmA, PKM_PARAM_ITEM, itemB);
-        PokeParty_SetParam(pkmB, PKM_PARAM_ITEM, itemA);
+        PokemonParty_SetParam(pkmA, PKM_PARAM_ITEM, itemB);
+        PokemonParty_SetParam(pkmB, PKM_PARAM_ITEM, itemA);
     } else if (PML_ItemIsMail(itemA) == TRUE && PML_ItemIsMail(itemB) == FALSE) {
-        PokeParty_GetParam(pkmA, PKM_PARAM_MAIL, mailA);
-        PokeParty_SetParam(pkmB, PKM_PARAM_ITEM, itemA);
-        PokeParty_SetParam(pkmB, PKM_PARAM_MAIL, (u32)mailA);
-        PokeParty_SetParam(pkmA, PKM_PARAM_MAIL, (u32)blank);
-        PokeParty_SetParam(pkmA, PKM_PARAM_ITEM, itemB);
+        PokemonParty_GetParam(pkmA, PKM_PARAM_MAIL, mailA);
+        PokemonParty_SetParam(pkmB, PKM_PARAM_ITEM, itemA);
+        PokemonParty_SetParam(pkmB, PKM_PARAM_MAIL, (u32)mailA);
+        PokemonParty_SetParam(pkmA, PKM_PARAM_MAIL, (u32)blank);
+        PokemonParty_SetParam(pkmA, PKM_PARAM_ITEM, itemB);
     } else if (PML_ItemIsMail(itemA) == FALSE && PML_ItemIsMail(itemB) == TRUE) {
-        PokeParty_GetParam(pkmB, PKM_PARAM_MAIL, mailB);
-        PokeParty_SetParam(pkmA, PKM_PARAM_ITEM, itemB);
-        PokeParty_SetParam(pkmA, PKM_PARAM_MAIL, (u32)mailB);
-        PokeParty_SetParam(pkmB, PKM_PARAM_MAIL, (u32)blank);
-        PokeParty_SetParam(pkmB, PKM_PARAM_ITEM, itemA);
+        PokemonParty_GetParam(pkmB, PKM_PARAM_MAIL, mailB);
+        PokemonParty_SetParam(pkmA, PKM_PARAM_ITEM, itemB);
+        PokemonParty_SetParam(pkmA, PKM_PARAM_MAIL, (u32)mailB);
+        PokemonParty_SetParam(pkmB, PKM_PARAM_MAIL, (u32)blank);
+        PokemonParty_SetParam(pkmB, PKM_PARAM_ITEM, itemA);
     } else if (PML_ItemIsMail(itemA) == TRUE && PML_ItemIsMail(itemB) == TRUE) {
-        PokeParty_GetParam(pkmA, PKM_PARAM_MAIL, mailA);
-        PokeParty_GetParam(pkmB, PKM_PARAM_MAIL, mailB);
-        PokeParty_SetParam(pkmA, PKM_PARAM_ITEM, itemB);
-        PokeParty_SetParam(pkmA, PKM_PARAM_MAIL, (u32)mailB);
-        PokeParty_SetParam(pkmB, PKM_PARAM_ITEM, itemA);
-        PokeParty_SetParam(pkmB, PKM_PARAM_MAIL, (u32)mailA);
+        PokemonParty_GetParam(pkmA, PKM_PARAM_MAIL, mailA);
+        PokemonParty_GetParam(pkmB, PKM_PARAM_MAIL, mailB);
+        PokemonParty_SetParam(pkmA, PKM_PARAM_ITEM, itemB);
+        PokemonParty_SetParam(pkmA, PKM_PARAM_MAIL, (u32)mailB);
+        PokemonParty_SetParam(pkmB, PKM_PARAM_ITEM, itemA);
+        PokemonParty_SetParam(pkmB, PKM_PARAM_MAIL, (u32)mailA);
     }
     GFL_HeapFree(blank);
     GFL_HeapFree(mailB);
@@ -1698,14 +1700,14 @@ static void PokemonList_UpdateSwappedItemForms(PartyPkm *pkmA, PartyPkm *pkmB) {
 
     pkms[0] = pkmA;
     pkms[1] = pkmB;
-    items[0] = PokeParty_GetParam(pkmA, PKM_PARAM_ITEM, NULL);
-    items[1] = PokeParty_GetParam(pkmB, PKM_PARAM_ITEM, NULL);
+    items[0] = PokemonParty_GetParam(pkmA, PKM_PARAM_ITEM, NULL);
+    items[1] = PokemonParty_GetParam(pkmB, PKM_PARAM_ITEM, NULL);
     for (i = 0; i < 2; i++) {
         // BUG: The first Pokémon's stats are calculated again each time, and the second's never are
 #ifdef BUGFIX
-        PokeParty_RecalcStats(pkms[i]);
+        PokemonParty_RecalcStats(pkms[i]);
 #else
-        PokeParty_RecalcStats(pkmA);
+        PokemonParty_RecalcStats(pkmA);
 #endif
         PokemonList_UpdateArceusForm(NULL, pkms[i], items[i]);
         PokemonList_UpdateGenesectForm(NULL, pkms[i], items[i]);
@@ -1713,23 +1715,23 @@ static void PokemonList_UpdateSwappedItemForms(PartyPkm *pkmA, PartyPkm *pkmB) {
 }
 
 static void PokemonList_ShowItemSwapError(PokeListWork *wk, u32 msgId) {
-    GFL_SndSEPlay(SEQ_SE_BEEP);
+    GFL_SoundSEPlay(SEQ_SE_BEEP);
     PokemonList_ShowCursor(wk, wk->cursorPos);
     PokemonListPlate_SetSelected(wk, wk->plates[wk->selectPosition], FALSE);
     PokemonListPlate_SetSelected(wk, wk->plates[wk->cursorPos], FALSE);
-    ClActor_SetVisible(wk->subCursor, FALSE);
+    CellActor_SetVisible(wk->subCursor, FALSE);
     PokemonList_ShowMessage(wk, msgId, TRUE, PokemonList_MessageDoneSelect);
 }
 
 // Gives the item of the Pokémon picked first to the one picked now, swapping their items
 static void PokemonList_HandleItemSwapSelection(PokeListWork *wk) {
     if (wk->input == PARTY_LIST_INPUT_SELECT_POKEMON) {
-        PartyPkm *src = PokeParty_GetPkm(wk->param->party, wk->selectPosition);
-        PartyPkm *dst = PokeParty_GetPkm(wk->param->party, wk->cursorPos);
-        u16 srcSpecies = PokeParty_GetParam(src, PKM_PARAM_LEGAL_SPECIES, NULL);
-        u16 dstSpecies = PokeParty_GetParam(dst, PKM_PARAM_LEGAL_SPECIES, NULL);
-        u16 srcItem = PokeParty_GetParam(src, PKM_PARAM_ITEM, NULL);
-        u16 dstItem = PokeParty_GetParam(dst, PKM_PARAM_ITEM, NULL);
+        PartyPkm *src = PokemonParty_GetPkm(wk->param->party, wk->selectPosition);
+        PartyPkm *dst = PokemonParty_GetPkm(wk->param->party, wk->cursorPos);
+        u16 srcSpecies = PokemonParty_GetParam(src, PKM_PARAM_LEGAL_SPECIES, NULL);
+        u16 dstSpecies = PokemonParty_GetParam(dst, PKM_PARAM_LEGAL_SPECIES, NULL);
+        u16 srcItem = PokemonParty_GetParam(src, PKM_PARAM_ITEM, NULL);
+        u16 dstItem = PokemonParty_GetParam(dst, PKM_PARAM_ITEM, NULL);
 
         PokemonListMessage_Close(wk, wk->message);
         if ((dstSpecies == SPECIES_GIRATINA && srcItem == ITEM_GRISEOUS_ORB) ||
@@ -1755,7 +1757,7 @@ static void PokemonList_HandleItemSwapSelection(PokeListWork *wk) {
             PokemonList_ShowCursor(wk, wk->cursorPos);
             PokemonListPlate_SetSelected(wk, wk->plates[wk->selectPosition], FALSE);
             PokemonListPlate_SetSelected(wk, wk->plates[wk->cursorPos], FALSE);
-            ClActor_SetVisible(wk->subCursor, FALSE);
+            CellActor_SetVisible(wk->subCursor, FALSE);
             if (dstItem == 0) {
                 PokemonList_ShowMessage(wk, PartyList_Text_GivenHold, TRUE, PokemonList_MessageDoneSelect);
             } else {
@@ -1771,7 +1773,7 @@ static void PokemonList_HandleItemSwapSelection(PokeListWork *wk) {
         PokemonList_ShowCursor(wk, wk->cursorPos);
         PokemonListPlate_SetSelected(wk, wk->plates[wk->selectPosition], FALSE);
         PokemonListPlate_SetSelected(wk, wk->plates[wk->cursorPos], FALSE);
-        ClActor_SetVisible(wk->subCursor, FALSE);
+        CellActor_SetVisible(wk->subCursor, FALSE);
         // BUG: The selection of the Pokémon giving its item is kept, and that of Soft-Boiled's user is cleared instead
 #ifdef BUGFIX
         wk->selectPosition = PARTY_LIST_CURSOR_NONE;
@@ -1780,7 +1782,7 @@ static void PokemonList_HandleItemSwapSelection(PokeListWork *wk) {
 #endif
         wk->param->index = wk->cursorPos;
         PokemonList_ShowModeMessage(wk);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
     }
 }
 
@@ -1800,14 +1802,14 @@ static void PokemonList_ReadSelectionInput(PokeListWork *wk) {
 
 // A was pressed
 static void PokemonList_HandleConfirmKey(PokeListWork *wk) {
-    if (wk->cursorPos == POKELIST_CURSOR_CONFIRM) {
+    if (wk->cursorPos == PARTY_LIST_CURSOR_CONFIRM) {
         wk->input = PARTY_LIST_INPUT_CONFIRM;
-    } else if (wk->cursorPos == POKELIST_CURSOR_CANCEL) {
+    } else if (wk->cursorPos == PARTY_LIST_CURSOR_CANCEL) {
         wk->input = PARTY_LIST_INPUT_CANCEL;
     } else if (wk->allowEggs == FALSE && PokemonListPlate_IsEgg(wk, wk->plates[wk->cursorPos]) == TRUE) {
-        GFL_SndSEPlay(SEQ_SE_BEEP);
+        GFL_SoundSEPlay(SEQ_SE_BEEP);
     } else if (wk->state == PARTY_LIST_STATE_SELECT_ITEM_SWAP && wk->cursorPos == wk->selectPosition) {
-        GFL_SndSEPlay(SEQ_SE_BEEP);
+        GFL_SoundSEPlay(SEQ_SE_BEEP);
     } else {
         wk->input = PARTY_LIST_INPUT_SELECT_POKEMON;
     }
@@ -1820,16 +1822,16 @@ static void PokemonList_ReadCursorKeys(PokeListWork *wk) {
     u32 trg = GCTX_HIDGetPressedKeys();
     u32 rep = GCTX_HIDGetTypedKeys();
 
-    if (wk->touch == TRUE && ClActor_IsVisible(wk->cursor) == FALSE) {
+    if (wk->touch == TRUE && CellActor_IsVisible(wk->cursor) == FALSE) {
         if (trg != 0 && !(trg & (PAD_BUTTON_B | PAD_BUTTON_X))) {
             if (wk->cursorPos <= 5) {
                 PokemonList_ShowCursor(wk, wk->cursorPos);
                 PokemonListPlate_SetSelected(wk, wk->plates[wk->cursorPos], TRUE);
             } else {
                 PokemonListMenu_SetButtonActive(wk->buttons[(u8)(wk->cursorPos - 6)], TRUE);
-                ClActor_SetVisible(wk->cursor, FALSE);
+                CellActor_SetVisible(wk->cursor, FALSE);
             }
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             wk->touch = FALSE;
         }
     } else {
@@ -1850,30 +1852,31 @@ static void PokemonList_ReadCursorKeys(PokeListWork *wk) {
             PokemonList_HandleConfirmKey(wk);
         }
         if (dir != 0) {
-            s32 prevPos = wk->cursorPos;
+            s32 previousPosition = wk->cursorPos;
             BOOL done = FALSE;
             s32 last;
 
             if (PokemonList_IsBattle(wk) == TRUE) {
                 if (PokemonList_HasBattleCancelButton(wk) == TRUE) {
-                    last = POKELIST_CURSOR_CANCEL;
+                    last = PARTY_LIST_CURSOR_CANCEL;
                 } else {
-                    last = POKELIST_CURSOR_CONFIRM;
+                    last = PARTY_LIST_CURSOR_CONFIRM;
                 }
             } else {
                 last = 5;
             }
-            if ((wk->cursorPos == POKELIST_CURSOR_CONFIRM || wk->cursorPos == POKELIST_CURSOR_CANCEL) &&
+            if ((wk->cursorPos == PARTY_LIST_CURSOR_CONFIRM || wk->cursorPos == PARTY_LIST_CURSOR_CANCEL) &&
                 (rep & (PAD_KEY_UP | PAD_KEY_DOWN))) {
-                u8 count = PokeParty_GetPkmCount(wk->param->party);
+                u8 count = PokemonParty_GetPkmCount(wk->param->party);
 
                 if (rep & PAD_KEY_UP) {
-                    if (wk->cursorPos == POKELIST_CURSOR_CANCEL || PokemonList_HasBattleCancelButton(wk) == FALSE) {
+                    if (wk->cursorPos == PARTY_LIST_CURSOR_CANCEL || PokemonList_HasBattleCancelButton(wk) == FALSE) {
                         wk->cursorPos = sUpFromButtons[count - 1];
                     } else {
                         wk->cursorPos = sUpFromButtonsTwo[count - 1];
                     }
-                } else if (wk->cursorPos == POKELIST_CURSOR_CANCEL || PokemonList_HasBattleCancelButton(wk) == FALSE) {
+                } else if (wk->cursorPos == PARTY_LIST_CURSOR_CANCEL ||
+                           PokemonList_HasBattleCancelButton(wk) == FALSE) {
                     if (count > 1) {
                         wk->cursorPos = 1;
                     } else {
@@ -1887,13 +1890,14 @@ static void PokemonList_ReadCursorKeys(PokeListWork *wk) {
                     s32 next = wk->cursorPos + dir;
 
                     if (next > last) {
-                        if (last == POKELIST_CURSOR_CONFIRM && dir > 1 && prevPos != POKELIST_CURSOR_CONFIRM) {
+                        if (last == PARTY_LIST_CURSOR_CONFIRM && dir > 1 &&
+                            previousPosition != PARTY_LIST_CURSOR_CONFIRM) {
                             wk->cursorPos = last;
                         } else {
                             wk->cursorPos = next - (last + 1);
                         }
                     } else if (next < 0) {
-                        if (last == POKELIST_CURSOR_CONFIRM && dir < 1) {
+                        if (last == PARTY_LIST_CURSOR_CONFIRM && dir < 1) {
                             wk->cursorPos = last;
                         } else {
                             wk->cursorPos = wk->cursorPos + (last + 1) + dir;
@@ -1906,22 +1910,22 @@ static void PokemonList_ReadCursorKeys(PokeListWork *wk) {
                     }
                 } while (done == FALSE);
             }
-            if (prevPos != wk->cursorPos) {
+            if (previousPosition != wk->cursorPos) {
                 if (wk->cursorPos <= 5) {
                     PokemonList_ShowCursor(wk, wk->cursorPos);
                     PokemonListPlate_SetSelected(wk, wk->plates[wk->cursorPos], TRUE);
                 } else {
                     PokemonListMenu_SetButtonActive(wk->buttons[(u8)(wk->cursorPos - 6)], TRUE);
-                    ClActor_SetVisible(wk->cursor, FALSE);
+                    CellActor_SetVisible(wk->cursor, FALSE);
                 }
-                if (prevPos <= 5) {
-                    PokemonListPlate_SetSelected(wk, wk->plates[prevPos], FALSE);
+                if (previousPosition <= 5) {
+                    PokemonListPlate_SetSelected(wk, wk->plates[previousPosition], FALSE);
                 } else {
-                    PokemonListMenu_SetButtonActive(wk->buttons[(u8)(prevPos - 6)], FALSE);
+                    PokemonListMenu_SetButtonActive(wk->buttons[(u8)(previousPosition - 6)], FALSE);
                 }
                 wk->flashTimer = 12;
             }
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
         }
     }
     if (trg & PAD_BUTTON_B) {
@@ -1929,21 +1933,21 @@ static void PokemonList_ReadCursorKeys(PokeListWork *wk) {
             PokemonList_HasBackButton(wk) == TRUE) {
             wk->input = PARTY_LIST_INPUT_CANCEL;
             wk->pressedButton = wk->backButton;
-            ClActor_SetSequence(wk->pressedButton, TOUCHBAR_ANIM_BACK_PRESS);
+            CellActor_SetSequence(wk->pressedButton, TOUCHBAR_ANIM_BACK_PRESS);
             wk->touch = FALSE;
         }
     } else if (trg & PAD_BUTTON_X) {
         if (wk->showCloseAndShortcut == TRUE) {
             wk->input = PARTY_LIST_INPUT_CLOSE;
             wk->pressedButton = wk->closeButton;
-            ClActor_SetSequence(wk->pressedButton, TOUCHBAR_ANIM_CLOSE_PRESS);
+            CellActor_SetSequence(wk->pressedButton, TOUCHBAR_ANIM_CLOSE_PRESS);
             wk->touch = FALSE;
         }
     } else if (trg & PAD_BUTTON_Y) {
         if (wk->showCloseAndShortcut == TRUE) {
             wk->param->keyItemRegistered ^= 1;
-            ClActor_SetSequence(wk->shortcutMark, wk->param->keyItemRegistered + TOUCHBAR_ANIM_SHORTCUT_OFF);
-            GFL_SndSEPlay(SEQ_SE_SYS_07);
+            CellActor_SetSequence(wk->shortcutMark, wk->param->keyItemRegistered + TOUCHBAR_ANIM_SHORTCUT_OFF);
+            GFL_SoundSEPlay(SEQ_SE_SYS_07);
             wk->touch = FALSE;
         }
     }
@@ -1968,25 +1972,25 @@ static void PokemonList_HandleTouch(PokeListWork *wk) {
     hit = GFL_HIDGetTouchPressedRect(plateRects);
     if (hit != TOUCH_RECT_NONE) {
         if (wk->allowEggs == FALSE && hit <= 5 && PokemonListPlate_IsEgg(wk, wk->plates[hit]) == TRUE) {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         } else if (wk->state == PARTY_LIST_STATE_SELECT_ITEM_SWAP && hit <= 5 && hit == wk->selectPosition) {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         } else {
-            s32 prevPos;
+            s32 previousPosition;
 
             wk->input = PARTY_LIST_INPUT_SELECT_POKEMON;
-            prevPos = wk->cursorPos;
+            previousPosition = wk->cursorPos;
             wk->cursorPos = slots[hit];
-            if (prevPos <= 5) {
-                PokemonListPlate_SetSelected(wk, wk->plates[prevPos], FALSE);
+            if (previousPosition <= 5) {
+                PokemonListPlate_SetSelected(wk, wk->plates[previousPosition], FALSE);
             } else {
-                PokemonListMenu_SetButtonActive(wk->buttons[(u8)(prevPos - 6)], FALSE);
+                PokemonListMenu_SetButtonActive(wk->buttons[(u8)(previousPosition - 6)], FALSE);
             }
             if (wk->cursorPos <= 5) {
                 PokemonListPlate_SetSelected(wk, wk->plates[wk->cursorPos], TRUE);
             } else {
                 PokemonListMenu_SetButtonActive(wk->buttons[(u8)(wk->cursorPos - 6)], TRUE);
-                ClActor_SetVisible(wk->cursor, FALSE);
+                CellActor_SetVisible(wk->cursor, FALSE);
             }
             wk->flashTimer = 12;
         }
@@ -2035,7 +2039,7 @@ static void PokemonList_HandleTouch(PokeListWork *wk) {
             wk->input = hit;
             wk->touch = TRUE;
             if (hit == PARTY_LIST_INPUT_CANCEL) {
-                ClActor_SetSequence(wk->backButton, TOUCHBAR_ANIM_BACK_PRESS);
+                CellActor_SetSequence(wk->backButton, TOUCHBAR_ANIM_BACK_PRESS);
             }
         }
     }
@@ -2051,8 +2055,8 @@ static void PokemonList_HandleTouch(PokeListWork *wk) {
         markRects[0].right = 208;
         if (GFL_HIDGetTouchPressedRect(markRects) != TOUCH_RECT_NONE) {
             wk->param->keyItemRegistered ^= 1;
-            ClActor_SetSequence(wk->shortcutMark, wk->param->keyItemRegistered + TOUCHBAR_ANIM_SHORTCUT_OFF);
-            GFL_SndSEPlay(SEQ_SE_SYS_07);
+            CellActor_SetSequence(wk->shortcutMark, wk->param->keyItemRegistered + TOUCHBAR_ANIM_SHORTCUT_OFF);
+            GFL_SoundSEPlay(SEQ_SE_SYS_07);
             wk->touch = TRUE;
         }
     }
@@ -2060,31 +2064,31 @@ static void PokemonList_HandleTouch(PokeListWork *wk) {
 
 // Shows the cursor on a plate
 static void PokemonList_ShowCursor(PokeListWork *wk, s32 pos) {
-    ClActorPos actorPos;
+    CellActorPosition actorPos;
 
     PokemonListPlate_GetCursorPosition(wk, wk->plates[pos], &actorPos);
-    ClActor_SetSurfacePos(wk->cursor, &actorPos, 0);
-    ClActor_SetVisible(wk->cursor, TRUE);
-    ClActor_SetBgPriority(wk->cursor, 3);
+    CellActor_SetSurfacePosition(wk->cursor, &actorPos, 0);
+    CellActor_SetVisible(wk->cursor, TRUE);
+    CellActor_SetBgPriority(wk->cursor, 3);
     if (pos == 0) {
-        ClActor_SetSequence(wk->cursor, CURSOR_ANIM_FIRST);
+        CellActor_SetSequence(wk->cursor, CURSOR_ANIM_FIRST);
     } else {
-        ClActor_SetSequence(wk->cursor, CURSOR_ANIM_OTHER);
+        CellActor_SetSequence(wk->cursor, CURSOR_ANIM_OTHER);
     }
 }
 
 // Shows the second cursor on a plate, which marks the Pokémon picked first
 static void PokemonList_ShowSubCursor(PokeListWork *wk, s32 pos) {
-    ClActorPos actorPos;
+    CellActorPosition actorPos;
 
     PokemonListPlate_GetCursorPosition(wk, wk->plates[pos], &actorPos);
-    ClActor_SetSurfacePos(wk->subCursor, &actorPos, 0);
-    ClActor_SetVisible(wk->subCursor, TRUE);
-    ClActor_SetBgPriority(wk->subCursor, 2);
+    CellActor_SetSurfacePosition(wk->subCursor, &actorPos, 0);
+    CellActor_SetVisible(wk->subCursor, TRUE);
+    CellActor_SetBgPriority(wk->subCursor, 2);
     if (pos == 0) {
-        ClActor_SetSequence(wk->subCursor, CURSOR_ANIM_SUB_FIRST);
+        CellActor_SetSequence(wk->subCursor, CURSOR_ANIM_SUB_FIRST);
     } else {
-        ClActor_SetSequence(wk->subCursor, CURSOR_ANIM_SUB_OTHER);
+        CellActor_SetSequence(wk->subCursor, CURSOR_ANIM_SUB_OTHER);
     }
 }
 
@@ -2127,10 +2131,10 @@ static void PokemonList_BeginMenu(PokeListWork *wk) {
     G2_SetWndOutsidePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ,
                           TRUE);
     wk->glowPaused = TRUE;
-    ClActor_SetVisible(wk->closeButton, FALSE);
-    ClActor_SetVisible(wk->backButton, FALSE);
-    ClActor_SetVisible(wk->shortcutMark, FALSE);
-    GFL_BGSysQueueScrLoad(0);
+    CellActor_SetVisible(wk->closeButton, FALSE);
+    CellActor_SetVisible(wk->backButton, FALSE);
+    CellActor_SetVisible(wk->shortcutMark, FALSE);
+    GFL_BGSystemQueueScriptLoad(0);
     GCTX_HIDSetUsingTouch(wk->touch);
 }
 
@@ -2138,15 +2142,15 @@ static void PokemonList_EndMenu(PokeListWork *wk) {
     PokemonListMenu_Close(wk, wk->menu);
     PokemonListMessage_Close(wk, wk->message);
     if (PokemonList_IsBattle(wk) == TRUE || PokemonList_HasBackButton(wk) == FALSE) {
-        ClActor_SetVisible(wk->backButton, FALSE);
+        CellActor_SetVisible(wk->backButton, FALSE);
     } else {
-        ClActor_SetVisible(wk->backButton, TRUE);
+        CellActor_SetVisible(wk->backButton, TRUE);
     }
     if (wk->menuItem != PARTY_LIST_MENU_ITEM && wk->menuItem != PARTY_LIST_MENU_MAIL) {
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, GX_PLANEMASK_BG3, 16, 10);
         wk->glowPaused = FALSE;
     }
-    GFL_BGSysFillScrAsync(0, 0);
+    GFL_BGSystemFillScriptAsync(0, 0);
     wk->touch = GCTX_HIDIsUsingTouch();
 }
 
@@ -2175,9 +2179,9 @@ static void PokemonList_DoMenuItem(PokeListWork *wk) {
         PokemonList_RefreshCursor(wk);
         break;
     case PARTY_LIST_MENU_ITEM: {
-        PartyPkm *pkm = PokeParty_GetPkm(wk->param->party, wk->cursorPos);
-        u16 item = PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
-        u16 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+        PartyPkm *pkm = PokemonParty_GetPkm(wk->param->party, wk->cursorPos);
+        u16 item = PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
+        u16 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
         u32 itemMenus[2][5] = {
             { PARTY_LIST_MENU_GIVE, PARTY_LIST_MENU_TAKE, PARTY_LIST_MENU_MOVE_ITEM, PARTY_LIST_MENU_BACK,
               PARTY_LIST_MENU_END },
@@ -2192,7 +2196,7 @@ static void PokemonList_DoMenuItem(PokeListWork *wk) {
         } else {
             PokemonListMenu_Open(wk, wk->menu, itemMenus[0]);
         }
-        GFL_BGSysLoadScr(0);
+        GFL_BGSystemLoadScript(0);
         break;
     }
     case PARTY_LIST_MENU_MAIL: {
@@ -2203,13 +2207,13 @@ static void PokemonList_DoMenuItem(PokeListWork *wk) {
         PokemonListMessage_Open(wk, wk->message, PARTY_LIST_MESSAGE_WINDOW_MENU);
         PokemonListMessage_Print(wk, wk->message, PartyList_Text_WhatItem);
         PokemonListMenu_Open(wk, wk->menu, mailMenu);
-        GFL_BGSysLoadScr(0);
+        GFL_BGSystemLoadScript(0);
         break;
     }
     case PARTY_LIST_MENU_SUMMARY:
         wk->state = PARTY_LIST_STATE_EXIT_WAIT_BUTTON;
         wk->param->index = wk->cursorPos;
-        wk->param->result = POKELIST_RESULT_SUMMARY;
+        wk->param->result = PARTY_LIST_RESULT_SUMMARY;
         break;
     case PARTY_LIST_MENU_ENTER: {
         Regulation *regulation = wk->param->regulation;
@@ -2227,23 +2231,23 @@ static void PokemonList_DoMenuItem(PokeListWork *wk) {
         } else if (result == PARTY_LIST_ENTRY_CHECK_SAME_SPECIES) {
             PokemonList_ShowMessage(wk, PartyList_Text_IdenticalPokemonNotPermitted, TRUE,
                                     PokemonList_MessageDoneSelect);
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         } else if (result == PARTY_LIST_ENTRY_CHECK_SAME_ITEM) {
             PokemonList_ShowMessage(wk, PartyList_Text_SomePokemonHoldingIdentical, TRUE,
                                     PokemonList_MessageDoneSelect);
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         } else if (result == PARTY_LIST_ENTRY_CHECK_FULL) {
             PokemonList_ShowMessage(wk, regulation->maxCount + PartyList_Text_SixPokemonNeeded, TRUE,
                                     PokemonList_MessageDoneSelect);
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         }
         wk->pkm = NULL;
         if (full == TRUE) {
             PokemonListPlate_SetSelected(wk, wk->plates[wk->cursorPos], FALSE);
-            wk->cursorPos = POKELIST_CURSOR_CONFIRM;
+            wk->cursorPos = PARTY_LIST_CURSOR_CONFIRM;
             if (wk->touch == FALSE) {
                 PokemonListMenu_SetButtonActive(wk->buttons[(u8)(wk->cursorPos - 6)], TRUE);
-                ClActor_SetVisible(wk->cursor, FALSE);
+                CellActor_SetVisible(wk->cursor, FALSE);
             }
         } else if (wk->touch == FALSE) {
             PokemonList_ShowCursor(wk, wk->cursorPos);
@@ -2272,7 +2276,7 @@ static void PokemonList_DoMenuItem(PokeListWork *wk) {
         break;
     }
     case PARTY_LIST_MENU_TAKE: {
-        u32 item = PokeParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL);
+        u32 item = PokemonParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL);
 
         PokemonList_UpdateArceusForm(wk, wk->pkm, 0);
         PokemonList_UpdateGenesectForm(wk, wk->pkm, 0);
@@ -2302,7 +2306,7 @@ static void PokemonList_DoMenuItem(PokeListWork *wk) {
     }
     case PARTY_LIST_MENU_MOVE_ITEM:
     case PARTY_LIST_MENU_MOVE_MAIL: {
-        u32 item = PokeParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL);
+        u32 item = PokemonParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL);
 
         PokemonList_UpdateArceusForm(wk, wk->pkm, 0);
         PokemonList_UpdateGenesectForm(wk, wk->pkm, 0);
@@ -2331,7 +2335,7 @@ static void PokemonList_DoMenuItem(PokeListWork *wk) {
     case PARTY_LIST_MENU_CHOOSE:
         wk->state = PARTY_LIST_STATE_EXIT_WAIT_BUTTON;
         wk->param->index = wk->cursorPos;
-        wk->param->result = POKELIST_RESULT_DONE;
+        wk->param->result = PARTY_LIST_RESULT_DONE;
         break;
     case PARTY_LIST_MENU_GIVE:
         wk->state = PARTY_LIST_STATE_EXIT_WAIT_BUTTON;
@@ -2349,7 +2353,7 @@ static void PokemonList_DoMenuItem(PokeListWork *wk) {
     case PARTY_LIST_MENU_SELECT:
         wk->state = PARTY_LIST_STATE_EXIT_WAIT_BUTTON;
         wk->param->index = wk->cursorPos;
-        wk->param->result = POKELIST_RESULT_DONE;
+        wk->param->result = PARTY_LIST_RESULT_DONE;
         break;
     case PARTY_LIST_MENU_MOVE1:
     case PARTY_LIST_MENU_MOVE2:
@@ -2358,15 +2362,15 @@ static void PokemonList_DoMenuItem(PokeListWork *wk) {
         if (wk->param->mode == PARTY_LIST_MODE_USE_ITEM) {
             if (StatusRecover_CanUseItem(wk->pkm, wk->param->item, wk->menuItem - PARTY_LIST_MENU_MOVE1, wk->heapId) ==
                 TRUE) {
-                u32 move = PokeParty_GetParam(wk->pkm, PKM_PARAM_MOVE1 + wk->menuItem - PARTY_LIST_MENU_MOVE1, NULL);
+                u32 move = PokemonParty_GetParam(wk->pkm, PKM_PARAM_MOVE1 + wk->menuItem - PARTY_LIST_MENU_MOVE1, NULL);
 
-                GFL_BGSysLoadScr(0);
+                GFL_BGSystemLoadScript(0);
                 PokemonList_ShowItemResult(wk, move);
                 StatusRecover_UseItem(wk->pkm, wk->param->item, wk->menuItem - PARTY_LIST_MENU_MOVE1, wk->param->zoneId,
                                       wk->heapId);
                 PokemonListPlate_Redraw(wk, wk->plates[wk->cursorPos]);
                 PokemonList_SubFromBag(wk, wk->param->item);
-                GFL_SndSEPlay(SEQ_SE_RECOVERY);
+                GFL_SoundSEPlay(SEQ_SE_RECOVERY);
             } else {
                 PokemonList_ShowItemUseless(wk);
             }
@@ -2377,8 +2381,8 @@ static void PokemonList_DoMenuItem(PokeListWork *wk) {
                 if (IsZoneNormal(wk->param->zoneId) == FALSE) {
                     PokemonList_ShowMessage(wk, PartyList_Text_CantUseHere, TRUE, PokemonList_MessageDoneSelect);
                 } else {
-                    u32 maxHp = PokeParty_GetParam(wk->pkm, PKM_PARAM_MAX_HP, NULL);
-                    u32 hp = PokeParty_GetParam(wk->pkm, PKM_PARAM_HP, NULL);
+                    u32 maxHp = PokemonParty_GetParam(wk->pkm, PKM_PARAM_MAX_HP, NULL);
+                    u32 hp = PokemonParty_GetParam(wk->pkm, PKM_PARAM_HP, NULL);
 
                     if (hp > maxHp / 5) {
                         PokemonList_ShowCursor(wk, wk->cursorPos);
@@ -2396,25 +2400,25 @@ static void PokemonList_DoMenuItem(PokeListWork *wk) {
                 }
             } else {
                 switch (CheckAllowHMEvent(hm - PARTY_LIST_RESULT_CUT, &wk->param->action)) {
-                case POKELIST_HM_CHECK_ALLOWED:
+                case PARTY_LIST_HM_CHECK_ALLOWED:
                     wk->state = PARTY_LIST_STATE_EXIT_WAIT_BUTTON;
                     wk->param->index = wk->cursorPos;
                     wk->param->result = hm;
                     break;
-                case POKELIST_HM_CHECK_UNAVAILABLE:
+                case PARTY_LIST_HM_CHECK_UNAVAILABLE:
                     PokemonList_ShowMessage(wk, PartyList_Text_CantUseHere, TRUE, PokemonList_MessageDoneSelect);
                     break;
                 case PARTY_LIST_HM_CHECK_BADGE_REQUIRED:
                     PokemonList_ShowMessage(wk, PartyList_Text_CantUsedUntilNew, TRUE, PokemonList_MessageDoneSelect);
                     break;
-                case POKELIST_HM_CHECK_WITH_PARTNER:
+                case PARTY_LIST_HM_CHECK_WITH_PARTNER:
                     PokemonListMessage_CreateWordSet(wk, wk->message);
                     PokemonListMessage_SetMoveName(wk, wk->message, 0, *(sHMMoves + hm - PARTY_LIST_RESULT_CUT));
                     PokemonList_ShowMessage(wk, PartyList_Text_CannotUsedWhenSomeone, TRUE,
                                             PokemonList_MessageDoneSelect);
                     PokemonListMessage_FreeWordSet(wk, wk->message);
                     break;
-                case POKELIST_HM_CHECK_ALREADY_SURFING:
+                case PARTY_LIST_HM_CHECK_ALREADY_SURFING:
                     PokemonList_ShowMessage(wk, PartyList_Text_YoureAlreadySurfing, TRUE,
                                             PokemonList_MessageDoneSelect);
                     break;
@@ -2450,9 +2454,9 @@ void PokemonList_ShowMessage(PokeListWork *wk, u32 msgId, BOOL waitInput, void (
     wk->messageDoneFunction = doneFunction;
     PokemonListMessage_Open(wk, wk->message, PARTY_LIST_MESSAGE_WINDOW_WIDE);
     PokemonListMessage_PrintStream(wk, wk->message, msgId, waitInput);
-    ClActor_SetVisible(wk->backButton, FALSE);
-    ClActor_SetVisible(wk->closeButton, FALSE);
-    ClActor_SetVisible(wk->shortcutMark, FALSE);
+    CellActor_SetVisible(wk->backButton, FALSE);
+    CellActor_SetVisible(wk->closeButton, FALSE);
+    CellActor_SetVisible(wk->shortcutMark, FALSE);
 }
 
 static void PokemonList_UpdateSubMenu(PokeListWork *wk) {
@@ -2482,13 +2486,13 @@ static void PokemonList_UpdateSwap(PokeListWork *wk) {
         PokemonListPlate_DrawSlid(wk, wk->plates[wk->cursorPos], wk->swapStep);
         PokemonListPlate_DrawSlid(wk, wk->plates[wk->selectPosition], wk->swapStep);
         if (wk->swapStep >= 16) {
-            PokeParty_SwapPkms(wk->param->party, wk->cursorPos, wk->selectPosition, wk->heapId);
-            PokemonListPlate_SetPkm(wk, wk->plates[wk->cursorPos], PokeParty_GetPkm(wk->param->party, wk->cursorPos),
+            PokemonParty_SwapPkms(wk->param->party, wk->cursorPos, wk->selectPosition, wk->heapId);
+            PokemonListPlate_SetPkm(wk, wk->plates[wk->cursorPos], PokemonParty_GetPkm(wk->param->party, wk->cursorPos),
                                     wk->swapStep);
             PokemonListPlate_SetPkm(wk, wk->plates[wk->selectPosition],
-                                    PokeParty_GetPkm(wk->param->party, wk->selectPosition), wk->swapStep);
+                                    PokemonParty_GetPkm(wk->param->party, wk->selectPosition), wk->swapStep);
             wk->subState = PARTY_LIST_SUBSTATE_SWAP_IN;
-            GFL_SndSEPlay(SEQ_SE_SYS_03);
+            GFL_SoundSEPlay(SEQ_SE_SYS_03);
         }
         break;
     case PARTY_LIST_SUBSTATE_SWAP_IN:
@@ -2508,9 +2512,9 @@ static void PokemonList_StartSwap(PokeListWork *wk) {
     wk->state = PARTY_LIST_STATE_SWAP;
     wk->subState = PARTY_LIST_SUBSTATE_SWAP_OUT;
     wk->swapStep = 0;
-    GFL_SndSEPlay(SEQ_SE_SYS_02);
-    ClActor_SetVisible(wk->cursor, FALSE);
-    ClActor_SetVisible(wk->subCursor, FALSE);
+    GFL_SoundSEPlay(SEQ_SE_SYS_02);
+    CellActor_SetVisible(wk->cursor, FALSE);
+    CellActor_SetVisible(wk->subCursor, FALSE);
 }
 
 static void PokemonList_EndSwap(PokeListWork *wk) {
@@ -2518,7 +2522,7 @@ static void PokemonList_EndSwap(PokeListWork *wk) {
     wk->state = PARTY_LIST_STATE_SELECT;
     PokemonList_ShowCursor(wk, wk->cursorPos);
     PokemonListPlate_SetSelected(wk, wk->plates[wk->selectPosition], FALSE);
-    ClActor_SetVisible(wk->subCursor, FALSE);
+    CellActor_SetVisible(wk->subCursor, FALSE);
     wk->selectPosition = PARTY_LIST_CURSOR_NONE;
     wk->param->index = wk->cursorPos;
     PokemonList_ShowModeMessage(wk);
@@ -2526,7 +2530,7 @@ static void PokemonList_EndSwap(PokeListWork *wk) {
 
 // The result that a move used outside battle ends the list with, or 0 for a move that can't be
 u32 PokemonList_GetHMResult(PartyPkm *pkm, u8 slot) {
-    switch (PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + slot, NULL)) {
+    switch (PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + slot, NULL)) {
     case MOVE_CUT:
         return PARTY_LIST_RESULT_CUT;
     case MOVE_FLY:
@@ -2554,12 +2558,12 @@ u32 PokemonList_GetHMResult(PartyPkm *pkm, u8 slot) {
     case MOVE_SOFTBOILED:
         return PARTY_LIST_RESULT_SOFTBOILED;
     }
-    return POKELIST_RESULT_DONE;
+    return PARTY_LIST_RESULT_DONE;
 }
 
 BOOL PokemonList_IsBattle(PokeListWork *wk) {
-    if (wk->param->mode == PARTY_LIST_MODE_BATTLE_TEAM || wk->param->mode == POKELIST_MODE_BATTLE_TEAM_CANCEL ||
-        wk->param->mode == POKELIST_MODE_BATTLE_INSTITUTE) {
+    if (wk->param->mode == PARTY_LIST_MODE_BATTLE_TEAM || wk->param->mode == PARTY_LIST_MODE_BATTLE_TEAM_CANCEL ||
+        wk->param->mode == PARTY_LIST_MODE_BATTLE_INSTITUTE) {
         return TRUE;
     }
     return FALSE;
@@ -2605,7 +2609,7 @@ u32 PokemonList_CheckLearnMove(PokeListWork *wk, PartyPkm *pkm, u8 pos) {
             moveC = moveA;
         }
         for (i = 0; i < 4; i++) {
-            u32 move = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL);
+            u32 move = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL);
 
             if (move == moveA || move == moveB || move == moveC) {
                 return PARTY_LIST_LEARN_KNOWN;
@@ -2623,7 +2627,7 @@ u32 PokemonList_CheckLearnMove(PokeListWork *wk, PartyPkm *pkm, u8 pos) {
         return PARTY_LIST_LEARN_UNABLE;
     }
     for (i = 0; i < 4; i++) {
-        u32 move = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL);
+        u32 move = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL);
 
         if (move == wk->param->move) {
             return PARTY_LIST_LEARN_KNOWN;
@@ -2656,58 +2660,58 @@ BOOL PokemonList_CanEvolveWithItem(PokeListWork *wk, PartyPkm *pkm, u16 item) {
 }
 
 void PokemonList_PrintString(PokeListWork *wk, BmpWin *window, u16 msgId, u16 x, s16 y, u16 color) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->msgData, msgId);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(wk->msgData, msgId);
 
-    PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(window), x, y, str, wk->font, color);
-    GFL_StrBufFree(str);
+    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(window), x, y, str, wk->font, color);
+    GFL_StringBufFree(str);
 }
 
 void PokemonList_PrintStringSmall(PokeListWork *wk, BmpWin *window, u32 msgId, int x, s16 y, u16 color) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->msgData, msgId);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(wk->msgData, msgId);
 
-    PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(window), x, y, str, wk->smallFont, color);
-    GFL_StrBufFree(str);
+    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(window), x, y, str, wk->smallFont, color);
+    GFL_StringBufFree(str);
 }
 
 // Draws a string at once, without the print queue
 void PokemonList_DrawStringSmall(PokeListWork *wk, BmpWin *window, u32 msgId, int x, s16 y, u16 color) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->msgData, msgId);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(wk->msgData, msgId);
 
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(window), x, y, str, wk->smallFont, color);
-    GFL_StrBufFree(str);
+    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(window), x, y, str, wk->smallFont, color);
+    GFL_StringBufFree(str);
 }
 
 void PokemonList_PrintWordSetString(PokeListWork *wk, BmpWin *window, WordSet *wordSet, u32 msgId, s16 x, s16 y,
                                     u16 color) {
-    StrBuf *buf = GFL_StrBufCreate(16, wk->heapId);
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->msgData, msgId);
+    StrBuf *buf = GFL_StringBufCreate(16, wk->heapId);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(wk->msgData, msgId);
 
-    GFL_WordSetFormatStrbuf(wordSet, buf, str);
-    PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(window), x, y, buf, wk->font, color);
-    GFL_StrBufFree(str);
-    GFL_StrBufFree(buf);
+    GFL_WordSetFormatStringBuffer(wordSet, buf, str);
+    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(window), x, y, buf, wk->font, color);
+    GFL_StringBufFree(str);
+    GFL_StringBufFree(buf);
 }
 
 void PokemonList_PrintWordSetStringSmall(PokeListWork *wk, BmpWin *window, WordSet *wordSet, u32 msgId, s16 x, s16 y,
                                          u16 color) {
-    StrBuf *buf = GFL_StrBufCreate(16, wk->heapId);
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->msgData, msgId);
+    StrBuf *buf = GFL_StringBufCreate(16, wk->heapId);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(wk->msgData, msgId);
 
-    GFL_WordSetFormatStrbuf(wordSet, buf, str);
-    PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(window), x, y, buf, wk->smallFont, color);
-    GFL_StrBufFree(str);
-    GFL_StrBufFree(buf);
+    GFL_WordSetFormatStringBuffer(wordSet, buf, str);
+    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(window), x, y, buf, wk->smallFont, color);
+    GFL_StringBufFree(str);
+    GFL_StringBufFree(buf);
 }
 
 void PokemonList_DrawWordSetStringSmall(PokeListWork *wk, BmpWin *window, WordSet *wordSet, u32 msgId, s16 x, s16 y,
                                         u16 color) {
-    StrBuf *buf = GFL_StrBufCreate(16, wk->heapId);
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->msgData, msgId);
+    StrBuf *buf = GFL_StringBufCreate(16, wk->heapId);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(wk->msgData, msgId);
 
-    GFL_WordSetFormatStrbuf(wordSet, buf, str);
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(window), x, y, buf, wk->smallFont, color);
-    GFL_StrBufFree(str);
-    GFL_StrBufFree(buf);
+    GFL_WordSetFormatStringBuffer(wordSet, buf, str);
+    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(window), x, y, buf, wk->smallFont, color);
+    GFL_StringBufFree(str);
+    GFL_StringBufFree(buf);
 }
 
 // Called once a message is read: back to picking a Pokémon
@@ -2810,7 +2814,7 @@ static void PokemonList_AskSwapItem(PokeListWork *wk) {
 
 static void PokemonList_AnswerSwapItem(PokeListWork *wk, u32 item) {
     if (item == PARTY_LIST_MENU_YES) {
-        u32 heldItem = PokeParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL);
+        u32 heldItem = PokemonParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL);
 
         if (PokemonList_GetBagCount(wk, heldItem) == 999) {
             if (wk->param->mode == PARTY_LIST_MODE_GIVE_FROM_BAG) {
@@ -2881,19 +2885,19 @@ static void PokemonList_AnswerSwapItem(PokeListWork *wk, u32 item) {
 
 // The user's HP has gone down: the HP it shares is given to the Pokémon picked, whose HP goes up next
 static void PokemonList_ShareHpDone(PokeListWork *wk) {
-    PartyPkm *user = PokeParty_GetPkm(wk->param->party, wk->selectPosition2);
+    PartyPkm *user = PokemonParty_GetPkm(wk->param->party, wk->selectPosition2);
     // Read but not used
-    u32 userHp = PokeParty_GetParam(user, PKM_PARAM_HP, NULL);
-    u32 userMaxHp = PokeParty_GetParam(user, PKM_PARAM_MAX_HP, NULL);
-    PartyPkm *target = PokeParty_GetPkm(wk->param->party, wk->param->index);
-    u32 hp = PokeParty_GetParam(wk->pkm, PKM_PARAM_HP, NULL);
-    u32 maxHp = PokeParty_GetParam(wk->pkm, PKM_PARAM_MAX_HP, NULL);
+    u32 userHp = PokemonParty_GetParam(user, PKM_PARAM_HP, NULL);
+    u32 userMaxHp = PokemonParty_GetParam(user, PKM_PARAM_MAX_HP, NULL);
+    PartyPkm *target = PokemonParty_GetPkm(wk->param->party, wk->param->index);
+    u32 hp = PokemonParty_GetParam(wk->pkm, PKM_PARAM_HP, NULL);
+    u32 maxHp = PokemonParty_GetParam(wk->pkm, PKM_PARAM_MAX_HP, NULL);
 
     wk->cursorPos = wk->param->index;
     if (hp + userMaxHp / 5 > maxHp) {
-        PokeParty_SetParam(target, PKM_PARAM_HP, maxHp);
+        PokemonParty_SetParam(target, PKM_PARAM_HP, maxHp);
     } else {
-        PokeParty_SetParam(target, PKM_PARAM_HP, hp + userMaxHp / 5);
+        PokemonParty_SetParam(target, PKM_PARAM_HP, hp + userMaxHp / 5);
     }
     wk->hpDoneFunction = PokemonList_ShareHpEnd;
     wk->state = PARTY_LIST_STATE_HP_CHANGE_START;
@@ -2926,10 +2930,10 @@ static void PokemonList_AnswerTakeMail(PokeListWork *wk, u32 item) {
         if (slot >= 0) {
             MailData *mail = CreateMailData(wk->heapId);
 
-            PokeParty_GetParam(wk->pkm, PKM_PARAM_MAIL, mail);
+            PokemonParty_GetParam(wk->pkm, PKM_PARAM_MAIL, mail);
             MailBox_SetMail(wk->param->mailbox, 0, slot, mail);
             GFL_HeapFree(mail);
-            PokeParty_SetParam(wk->pkm, PKM_PARAM_ITEM, 0);
+            PokemonParty_SetParam(wk->pkm, PKM_PARAM_ITEM, 0);
             PokemonListPlate_Redraw(wk, wk->plates[wk->cursorPos]);
             PokemonList_ShowMessage(wk, PartyList_Text_MailSentPc, TRUE, PokemonList_MessageDoneSelect);
         } else {
@@ -2948,13 +2952,13 @@ static void PokemonList_AskDeleteMail(PokeListWork *wk) {
 static void PokemonList_AnswerDeleteMail(PokeListWork *wk, u32 item) {
     PokemonListMessage_Close(wk, wk->message);
     if (item == PARTY_LIST_MENU_YES) {
-        u32 heldItem = PokeParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL);
+        u32 heldItem = PokemonParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL);
 
         if (PokemonList_GetBagCount(wk, heldItem) == 999) {
             PokemonList_ShowMessage(wk, PartyList_Text_BagFull, TRUE, PokemonList_MessageDoneSelect);
         } else {
             PokemonList_AddToBag(wk, heldItem);
-            PokeParty_SetParam(wk->pkm, PKM_PARAM_ITEM, 0);
+            PokemonParty_SetParam(wk->pkm, PKM_PARAM_ITEM, 0);
             PokemonListPlate_Redraw(wk, wk->plates[wk->cursorPos]);
             PokemonList_ShowMessage(wk, PartyList_Text_MailTakenFromPokemon, TRUE, PokemonList_MessageDoneSelect);
         }
@@ -2981,8 +2985,8 @@ void PokemonList_TimeUp(PokeListWork *wk) {
         }
         wk->timeUp = TRUE;
         wk->state = wk->syncOnTimeUp == TRUE ? PARTY_LIST_STATE_SYNC_START : PARTY_LIST_STATE_EXIT_FADE;
-        wk->param->index = POKELIST_CURSOR_CONFIRM;
-        wk->param->result = POKELIST_RESULT_DONE;
+        wk->param->index = PARTY_LIST_CURSOR_CONFIRM;
+        wk->param->result = PARTY_LIST_RESULT_DONE;
         if (wk->decided == FALSE) {
             Regulation *regulation;
             u8 i;
@@ -2991,7 +2995,7 @@ void PokemonList_TimeUp(PokeListWork *wk) {
                 wk->param->picked[i] = 0;
             }
             regulation = wk->param->regulation;
-            if (PokeRegulation_PickTeam(regulation, wk->param->party, wk->param->picked) == 0) {
+            if (PokemonRegulation_PickTeam(regulation, wk->param->party, wk->param->picked) == 0) {
                 for (i = 0; i < 6; i++) {
                     wk->param->picked[i] = 0;
                 }
@@ -3005,32 +3009,32 @@ void PokemonList_TimeUp(PokeListWork *wk) {
 
 static void PokemonList_LearnMove(PokeListWork *wk, PartyPkm *pkm) {
     if (wk->param->mode == PARTY_LIST_MODE_USE_ITEM || wk->param->mode == PARTY_LIST_MODE_REPLACE_LEVEL_MOVE) {
-        PokeParty_LearnMove(pkm, wk->param->move);
+        PokemonParty_LearnMove(pkm, wk->param->move);
     } else {
-        PokeParty_LearnMoveTutor(pkm, wk->param->move);
+        PokemonParty_LearnMoveTutor(pkm, wk->param->move);
     }
 }
 
 static void PokemonList_SetMove(PokeListWork *wk, PartyPkm *pkm, u8 slot) {
     if (wk->param->mode == PARTY_LIST_MODE_USE_ITEM || wk->param->mode == PARTY_LIST_MODE_REPLACE_LEVEL_MOVE) {
-        PokeParty_SetMove(pkm, wk->param->move, slot);
+        PokemonParty_SetMove(pkm, wk->param->move, slot);
     } else {
-        PokeParty_SetMoveKeepPP(pkm, wk->param->move, slot);
+        PokemonParty_SetMoveKeepPP(pkm, wk->param->move, slot);
     }
 }
 
 static void PokemonList_RaiseFriendship(PokeListWork *wk, PartyPkm *pkm) {
-    FriendshipManagerCalc(pkm, 7, wk->param->zoneId, wk->heapId);
+    FriendshipManagerCalculation(pkm, 7, wk->param->zoneId, wk->heapId);
 }
 
 // Gives a Pokémon an item from the bag, putting the item it held back in the bag
 static void PokemonList_SetHeldItem(PokeListWork *wk, PartyPkm *pkm, u16 item) {
-    u32 heldItem = PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
+    u32 heldItem = PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
 
     if (heldItem != 0) {
         PokemonList_AddToBag(wk, heldItem);
     }
-    PokeParty_SetParam(pkm, PKM_PARAM_ITEM, item);
+    PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, item);
     if (item != 0) {
         PokemonList_SubFromBag(wk, item);
     }

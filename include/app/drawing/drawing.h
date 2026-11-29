@@ -207,7 +207,7 @@ typedef struct DrawingWork {
     MsgData *msgData;
     StrBuf *nameBufs[DRAWING_MEMBER_MAX];
     StrBuf *endBuf;
-    StrBuf *msgBuf;
+    StrBuf *messageBuf;
     u32 padding34;
     CellActorUnit *actorUnit;
     DrawingResource resources[DRAWING_RESOURCE_COUNT];
@@ -230,14 +230,14 @@ typedef struct DrawingWork {
     PrintQueue *printQueue;
     PrintStream *stream;
     TCBExManager *tcbManager;
-    AppTaskMenuRes *menuRes;
+    AppTaskMenuRes *menuResource;
     AppTaskMenu *menu;
     AppTaskMenuItem menuItems[2];
     // The proc's sequence, an DRAWING_PROC_SEQ_*
     int procSequence;
     // DRAWING_SEQ_*: the sequence, and the one that the next frame changes to
     int seq;
-    int nextSeq;
+    int nextSequence;
     u32 padding1A0;
     int wait;
     // How many members there were the frame before

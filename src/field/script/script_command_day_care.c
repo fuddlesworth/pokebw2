@@ -91,7 +91,7 @@ BOOL ScriptCommand_DayCare_DayCareGetSpecies(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     DayCare *dayCare = Field_GetDayCare(GSYS_GetField(gsys));
     PartyPkm *pkm = DayCare_GetPkm(dayCare, slot);
-    *result = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    *result = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
     return FALSE;
 }
 
@@ -101,7 +101,7 @@ BOOL ScriptCommand_DayCare_DayCareGetForme(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     DayCare *dayCare = Field_GetDayCare(GSYS_GetField(gsys));
     PartyPkm *pkm = DayCare_GetPkm(dayCare, slot);
-    *result = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    *result = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
     return FALSE;
 }
 
@@ -111,7 +111,7 @@ BOOL ScriptCommand_DayCare_DayCareGetSex(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     DayCare *dayCare = Field_GetDayCare(GSYS_GetField(gsys));
     PartyPkm *pkm = DayCare_GetPkm(dayCare, slot);
-    *result = PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
+    *result = PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
     return FALSE;
 }
 
@@ -160,10 +160,10 @@ BOOL ScriptCommand_DayCare_DayCareGetSexForNamePrint(VM *vm, FieldScriptEnv *env
 }
 
 u32 getNameGenderStatus(PartyPkm *pkm) {
-    u32 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    u32 sex = PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
+    u32 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    u32 sex = PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
     if (species == SPECIES_NIDORAN_M || species == SPECIES_NIDORAN_F) {
-        if (PokeParty_GetParam(pkm, PKM_PARAM_IS_NICKNAMED, NULL) == 0) {
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_NICKNAMED, NULL) == 0) {
             return 0;
         }
     }
@@ -204,7 +204,7 @@ GameEventReturnCode EventDayCarePokemonSelect_Callback(GameEvent *event, u32 *st
         *state = DAY_CARE_SELECT_STEP_POKEMON_LIST;
         break;
     case DAY_CARE_SELECT_STEP_POKEMON_LIST:
-        GameEvent_ChainNext(event, EventPokeList_Create(gsys, work->field, work->partyParam, work->summaryParam));
+        GameEvent_ChainNext(event, EventPokemonList_Create(gsys, work->field, work->partyParam, work->summaryParam));
         *state = DAY_CARE_SELECT_STEP_OPEN_FIELD;
         break;
     case DAY_CARE_SELECT_STEP_OPEN_FIELD:
@@ -229,9 +229,9 @@ GameEvent *EventDayCarePokemonSelect_Create(GameSystem *gsys, Field *field, u16 
     GameData *gameData = GSYS_GetGameData(gsys);
     PokeParty *party = GameData_GetParty(gameData);
     PokeDexSave *pokedex = GameData_GetPokedex(gameData);
-    PokeListParam *partyParam = PokeListParam_Create(gameData, 0x12, party, HEAPID_GAMEEVENT);
-    PStatusParam *summaryParam =
-        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PStatusParam), FALSE, "scrcmd_sodateya.c", 0x22e);
+    PokemonListParam *partyParam = PokemonListParam_Create(gameData, 0x12, party, HEAPID_GAMEEVENT);
+    PokemonStatusParam *summaryParam =
+        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PokemonStatusParam), FALSE, "scrcmd_sodateya.c", 0x22e);
     GameEvent *event;
     DayCarePokemonSelectWork *work;
 
@@ -239,11 +239,11 @@ GameEvent *EventDayCarePokemonSelect_Create(GameSystem *gsys, Field *field, u16 
     summaryParam->trainerData = partyParam->trainerData;
     summaryParam->gameData = gameData;
     summaryParam->dataType = PSTATUS_DATA_PARTY;
-    summaryParam->partyCount = PokeParty_GetPkmCount(party);
+    summaryParam->partyCount = PokemonParty_GetPkmCount(party);
     summaryParam->mode = PSTATUS_MODE_NORMAL;
     summaryParam->page = PSTATUS_PAGE_INFO;
     summaryParam->partyIndex = 0;
-    summaryParam->isNationalDex = PokeDex_IsNationalObtained(pokedex);
+    summaryParam->isNationalDex = PokemonDex_IsNationalObtained(pokedex);
     event = GameEvent_Create(gsys, NULL, EventDayCarePokemonSelect_Callback, sizeof(DayCarePokemonSelectWork));
     work = GameEvent_GetData(event);
     work->gsys = gsys;

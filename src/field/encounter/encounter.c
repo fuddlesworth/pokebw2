@@ -73,7 +73,7 @@ BOOL EncounterSystem_IsActive(EncountSystem *system, u32 unused) {
     if (system == NULL || system->encounterData == NULL || !system->encounterData->fishingEnable) {
         return FALSE;
     }
-    if (GetZoneEncID(Field_GetPlayerStateZoneID(system->field)) == 0x1fff) {
+    if (GetZoneEncounterID(Field_GetPlayerStateZoneID(system->field)) == 0x1fff) {
         MI_CpuFill8(system->encounterData, 0, sizeof(EncData));
         return FALSE;
     }
@@ -81,7 +81,7 @@ BOOL EncounterSystem_IsActive(EncountSystem *system, u32 unused) {
 }
 
 void EncounterSystem_Update(EncountSystem *system, BOOL moved, BOOL turned) {
-    EncountState *state = GameData_GetEncountState(system->gameData);
+    EncountState *state = GameData_GetEncounterState(system->gameData);
     FieldPlayer *player = Field_GetPlayer(system->field);
     u32 tileType;
 
@@ -112,7 +112,7 @@ GameEvent *EventWildBattleCall_CreateRandom(EncountSystem *system, u32 mode) {
     FieldPlayer *player;
 
     player = Field_GetPlayer(system->field);
-    state = GameData_GetEncountState(system->gameData);
+    state = GameData_GetEncounterState(system->gameData);
 
     if (mode == ENCOUNTER_MODE_EFFECT || mode == ENCOUNTER_MODE_SWEET_SCENT) {
         forced = TRUE;
@@ -141,10 +141,10 @@ GameEvent *EventWildBattleCall_CreateRandom(EncountSystem *system, u32 mode) {
         nIndex = FieldEncounter_RndCheckNPokemon(&manager, zoneId);
     }
     if (roamingPkm != NULL) {
-        setup = BtlSetup_Create(4);
+        setup = BattleSetup_Create(4);
         FieldEncounter_SetupRoaming(system, &manager, setup, 4, roamingPkm);
     } else if (nIndex != N_POKEMON_NONE) {
-        setup = BtlSetup_Create(4);
+        setup = BattleSetup_Create(4);
         FieldEncounter_SetupNPokemon(system, &manager, setup, 4, nIndex);
     } else {
         int count;
@@ -162,7 +162,7 @@ GameEvent *EventWildBattleCall_CreateRandom(EncountSystem *system, u32 mode) {
             manager.doubleBattle = FALSE;
             manager.pokeCount = count;
         }
-        setup = BtlSetup_Create(4);
+        setup = BattleSetup_Create(4);
         FieldEncounter_SetupNormal(system, &manager, setup, 4, params);
     }
     EncounterState_SyncToPlayer(state, player);
@@ -201,26 +201,26 @@ GameEvent *EventWildBattleCall_CreateStatic(EncountSystem *system, u16 species, 
     } else if (flags & STATIC_ENCOUNTER_FLAG_FEMALE) {
         param->sex = WILD_SEX_FEMALE;
     }
-    setup = BtlSetup_Create(4);
+    setup = BattleSetup_Create(4);
     FieldEncounter_SetupNormal(system, &manager, setup, 4, params);
     if (flags & 0x200) {
         setup->fieldSituation.env.terrain = 5;
         setup->fieldSituation.env.bgType = 6;
     }
     if (flags & 1) {
-        BtlSetup_SetFlag(setup, BTL_SETUP_FLAG_LEGENDARY);
+        BattleSetup_SetFlag(setup, BATTLE_SETUP_FLAG_LEGENDARY);
     } else if (flags & 0x80) {
-        BtlSetup_SetFlag(setup, BTL_SETUP_FLAG_80);
+        BattleSetup_SetFlag(setup, BATTLE_SETUP_FLAG_80);
     }
     if (flags & 0x100) {
-        BtlSetup_SetFlag(setup, BTL_SETUP_FLAG_200);
+        BattleSetup_SetFlag(setup, BATTLE_SETUP_FLAG_200);
     }
     if (flags & 0x400) {
-        BtlSetup_SetFlag(setup, BTL_SETUP_FLAG_DISGUISED);
+        BattleSetup_SetFlag(setup, BATTLE_SETUP_FLAG_DISGUISED);
     }
     if (flags & 0x800) {
         setup->fieldSituation.env.bgType = 0x14;
-        BtlSetup_SetFlag(setup, BTL_SETUP_FLAG_NO_BALLS);
+        BattleSetup_SetFlag(setup, BATTLE_SETUP_FLAG_NO_BALLS);
     }
     if (species == SPECIES_KYUREM) {
         setup->fieldSituation.env.bgType = 0x14;
@@ -260,14 +260,14 @@ BtlSetup *BattleSetup_CreateFishing(EncountSystem *system, BOOL rare) {
                                      params) < manager.pokeCount) {
         return NULL;
     }
-    setup = BtlSetup_Create(4);
+    setup = BattleSetup_Create(4);
     FieldEncounter_SetupNormal(system, &manager, setup, 4, params);
-    BtlSetup_SetFlag(setup, BTL_SETUP_FLAG_FISHING);
+    BattleSetup_SetFlag(setup, BATTLE_SETUP_FLAG_FISHING);
     setup->fieldSituation.env.terrain = 6;
     return setup;
 }
 
-void SaveBtlFieldStatus(BtlFieldStatus *status, GameData *gameData, Field *field) {
+void SaveBattleFieldStatus(BtlFieldStatus *status, GameData *gameData, Field *field) {
     u16 zoneId = Field_GetPlayerStateZoneID(field);
     FieldPlayer *player = Field_GetPlayer(field);
     RTCTime time;
@@ -342,24 +342,24 @@ static BOOL EncounterSystem_CheckRNGEncounter(EncountSystem *system, EncountStat
 
 static void FieldEncounter_SetupNormal(EncountSystem *system, EncounterManager *manager, BtlSetup *setup, HeapID heapId,
                                        WildPkmParam *params) {
-    PokeParty *party = PokeParty_Create(heapId);
-    PartyPkm *pkm = GFL_HeapAllocate(heapId, PokeParty_GetPkmRawSize(), TRUE, "field_encount.c", 648);
+    PokeParty *party = PokemonParty_Create(heapId);
+    PartyPkm *pkm = GFL_HeapAllocate(heapId, PokemonParty_GetPkmRawSize(), TRUE, "field_encount.c", 648);
     BtlFieldStatus status;
     int i;
 
     for (i = 0; i < (u8)manager->doubleBattle + 1; i++) {
         FieldEncounter_CreateWildPkm(pkm, manager, &params[i]);
-        PokeParty_AddPkm(party, pkm);
+        PokemonParty_AddPkm(party, pkm);
     }
-    SaveBtlFieldStatus(&status, system->gameData, system->field);
+    SaveBattleFieldStatus(&status, system->gameData, system->field);
     if (manager->pairActive) {
-        BtlSetup_SetWildMulti(setup, system->gameData, party, GetNowFollowerAllyTrainerID(system->gameData), &status,
-                              heapId);
+        BattleSetup_SetWildMulti(setup, system->gameData, party, GetNowFollowerAllyTrainerID(system->gameData), &status,
+                                 heapId);
     } else {
-        BtlSetup_SetWildNormal(setup, system->gameData, party, &status, manager->doubleBattle, heapId);
+        BattleSetup_SetWildNormal(setup, system->gameData, party, &status, manager->doubleBattle, heapId);
     }
     if (manager->encType == ENCTYPE_GRASS_RARE) {
-        BtlSetup_SetFlag(setup, BTL_SETUP_FLAG_DARK_GRASS);
+        BattleSetup_SetFlag(setup, BATTLE_SETUP_FLAG_DARK_GRASS);
     }
     GFL_HeapFree(pkm);
     GFL_HeapFree(party);
@@ -367,30 +367,30 @@ static void FieldEncounter_SetupNormal(EncountSystem *system, EncounterManager *
 
 static void FieldEncounter_SetupRoaming(EncountSystem *system, EncounterManager *manager, BtlSetup *setup,
                                         HeapID heapId, RoamingPkm *roamingPkm) {
-    PokeParty *party = PokeParty_Create(heapId);
-    PartyPkm *pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokeParty_GetPkmRawSize(), TRUE, "field_encount.c", 684);
+    PokeParty *party = PokemonParty_Create(heapId);
+    PartyPkm *pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokemonParty_GetPkmRawSize(), TRUE, "field_encount.c", 684);
     BtlFieldStatus status;
 
     FieldEncounter_GenRoamingPkm(pkm, manager, roamingPkm);
-    PokeParty_AddPkm(party, pkm);
-    SaveBtlFieldStatus(&status, system->gameData, system->field);
-    BtlSetup_SetWildNormal(setup, system->gameData, party, &status, FALSE, heapId);
-    BtlSetup_SetFlag(setup, BTL_SETUP_FLAG_ROAMING);
+    PokemonParty_AddPkm(party, pkm);
+    SaveBattleFieldStatus(&status, system->gameData, system->field);
+    BattleSetup_SetWildNormal(setup, system->gameData, party, &status, FALSE, heapId);
+    BattleSetup_SetFlag(setup, BATTLE_SETUP_FLAG_ROAMING);
     GFL_HeapFree(pkm);
     GFL_HeapFree(party);
 }
 
 static void FieldEncounter_SetupNPokemon(EncountSystem *system, EncounterManager *manager, BtlSetup *setup,
                                          HeapID heapId, u8 index) {
-    PokeParty *party = PokeParty_Create(heapId);
-    PartyPkm *pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokeParty_GetPkmRawSize(), TRUE, "field_encount.c", 712);
+    PokeParty *party = PokemonParty_Create(heapId);
+    PartyPkm *pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokemonParty_GetPkmRawSize(), TRUE, "field_encount.c", 712);
     BtlFieldStatus status;
 
     makeNPokemonFromData(pkm, index);
-    PokeParty_AddPkm(party, pkm);
-    SaveBtlFieldStatus(&status, system->gameData, system->field);
-    BtlSetup_SetWildNormal(setup, system->gameData, party, &status, FALSE, heapId);
-    BtlSetup_SetFlag(setup, BTL_SETUP_FLAG_N_POKEMON);
+    PokemonParty_AddPkm(party, pkm);
+    SaveBattleFieldStatus(&status, system->gameData, system->field);
+    BattleSetup_SetWildNormal(setup, system->gameData, party, &status, FALSE, heapId);
+    BattleSetup_SetFlag(setup, BATTLE_SETUP_FLAG_N_POKEMON);
     GFL_HeapFree(pkm);
     GFL_HeapFree(party);
 }
@@ -401,8 +401,8 @@ void BattleSetup_SetTrainerLocal(EncountSystem *encounterSystem, BtlSetup *setup
     u32 terrain;
     BtlFieldStatus status;
 
-    BtlSetup_Reset(setup);
-    SaveBtlFieldStatus(&status, encounterSystem->gameData, encounterSystem->field);
+    BattleSetup_Reset(setup);
+    SaveBattleFieldStatus(&status, encounterSystem->gameData, encounterSystem->field);
     terrain = GetTrainerClassBattlePedestal(TrainerData_GetParam(trainerId, TRAINER_PARAM_CLASS));
     if (terrain != TRAINER_PEDESTAL_NONE) {
         status.terrain = terrain;
@@ -411,23 +411,23 @@ void BattleSetup_SetTrainerLocal(EncountSystem *encounterSystem, BtlSetup *setup
     switch (style) {
     case BTL_STYLE_DOUBLE:
         if (partnerId) {
-            BtlSetup_SetTrainer2v2(setup, gameData, &status, partnerId, trainerId, trainerId2, heapId);
+            BattleSetup_SetTrainer2v2(setup, gameData, &status, partnerId, trainerId, trainerId2, heapId);
             return;
         }
-        BtlSetup_SetTrainer1v1Double(setup, gameData, &status, trainerId, heapId);
+        BattleSetup_SetTrainer1v1Double(setup, gameData, &status, trainerId, heapId);
         return;
     case BTL_STYLE_SINGLE:
         if (trainerId2) {
-            BtlSetup_SetTrainer1v2(setup, gameData, &status, trainerId, trainerId2, heapId);
+            BattleSetup_SetTrainer1v2(setup, gameData, &status, trainerId, trainerId2, heapId);
             return;
         }
-        BtlSetup_SetTrainer1v1Single(setup, gameData, &status, trainerId, heapId);
+        BattleSetup_SetTrainer1v1Single(setup, gameData, &status, trainerId, heapId);
         return;
     case BTL_STYLE_TRIPLE:
-        BtlSetup_SetTrainer3v3(setup, gameData, &status, trainerId, heapId);
+        BattleSetup_SetTrainer3v3(setup, gameData, &status, trainerId, heapId);
         return;
     case BTL_STYLE_ROTATION:
-        BtlSetup_SetTrainerRotation(setup, gameData, &status, trainerId, heapId);
+        BattleSetup_SetTrainerRotation(setup, gameData, &status, trainerId, heapId);
         break;
     }
 }
@@ -453,9 +453,9 @@ static void EncounterState_SyncToPlayer(EncountState *state, FieldPlayer *player
     FieldActor *actor = FieldPlayer_GetActor(player);
 
     MI_CpuFill8(state, 0, 0x14);
-    state->x = GetGPosX(actor);
+    state->x = GetGPositionX(actor);
     state->y = FieldActor_GetGPositionY(actor);
-    state->z = GetGPosZ(actor);
+    state->z = GetGPositionZ(actor);
     EncounterState_SetTerrain(state, FieldPlayer_GetTileTypeUnder(player));
 }
 

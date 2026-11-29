@@ -83,8 +83,8 @@ struct EncData {
 extern const char data_ov012_0216e240[];
 
 BOOL EncounterData_Load(EncData *encounterData, ArcTool *arc, u16 zoneId, u8 season);
-EncountState *EncountState_Create(HeapID heapId);
-void EncountState_Free(EncountState *state);
+EncountState *EncounterState_Create(HeapID heapId);
+void EncounterState_Free(EncountState *state);
 void EncounterState_SetTerrain(EncountState *state, u32 terrain);
 // Loads the zone's effect encounters and the terrain under the player, after a seamless zone change
 void GameData_LoadEncounterZone(GameData *gameData, Field *field);
@@ -99,7 +99,7 @@ void EncounterSave_SpawnPendingEntries(GameData *gameData);
 // A weather that overrides the zone's, which is always WEATHER_NONE
 u32 GetDefaultWeatherValue(GameData *gameData, u16 zoneId);
 // Whether weathers 6 and 7 go back to the zone's own, which is always FALSE
-BOOL EncountSave_IsAnyEntryActive(GameData *gameData);
+BOOL EncounterSave_IsAnyEntryActive(GameData *gameData);
 // The phenomena (shaking grass, dust clouds, rippling water and flying shadows) of effect_encount.c
 EffectEncountState *EffectEncounterState_Create(HeapID heapId);
 void EffectEncounterState_Free(EffectEncountState *state);
@@ -142,7 +142,7 @@ void EventBattleCall_DecideEnvWild(s32 species, s32 form, s32 encounterMode, BOO
                                    u32 *encEffect, u16 *bgm);
 void EventBattleCall_DecideEnvTrainer(u32 trainerId, Field *field, u32 *encEffect, u16 *bgm);
 
-void EncountSystem_CancelPhenomenon(EncountSystem *encounterSystem);
+void EncounterSystem_CancelPhenomenon(EncountSystem *encounterSystem);
 BOOL EncounterState_CheckSpecialEncounterPosition(EncountSystem *encounter, const s16 *gridPosition);
 // The setup of the wild battle on the fishing rod, or NULL for none; rare is for rippling water
 BtlSetup *BattleSetup_CreateFishing(EncountSystem *encounter, BOOL rare);

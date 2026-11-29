@@ -57,7 +57,7 @@ enum {
     MONOLITH_SEQUENCE_END,
 };
 
-// What GFL_ProcMgrUpdate returns while a proc runs
+// What GFL_ProcManagerUpdate returns while a proc runs
 #define PROCMGR_RUNNING 1
 
 typedef struct {
@@ -89,9 +89,9 @@ static void Monolith_UpdateScene(MonolithParam *param);
 
 const GameProcFunctions MONOLITH_PROC_FUNCTIONS = { Monolith_Init, Monolith_Main, Monolith_Exit };
 
-static const BGSysLCDConfig sMonolithLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static const BGSystemLCDConfig sMonolithLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
-static const BGSysVRAMConfig sMonolithVRAMConfig = {
+static const BGSystemVRAMConfig sMonolithVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE, GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_0_F, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,   GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -142,20 +142,20 @@ static BOOL Monolith_Init(GameProc *proc, u32 *state, void *param, void *work) {
 
     GX_SetMasterBrightness(-16);
     GXS_SetMasterBrightness(-16);
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG3, 15, 15);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG3, 15, 15);
-    GFL_BGSysSetDisplayLayout(1);
+    GFL_BGSystemSetDisplayLayout(1);
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_MONOLITH, 0x100000);
     wk = GFL_ProcInitSubsystem(proc, sizeof(MonolithWork), HEAPID_MONOLITH);
     MI_CpuFill8(wk, 0, sizeof(MonolithWork));
     wk->state.focusPower = HIGH_LINK_POWER_NONE;
-    wk->arc = GFL_ArcSysCreateFileHandle(ARCID_MONOLITH, HEAPID_MONOLITH);
+    wk->arc = GFL_ArcSystemCreateFileHandle(ARCID_MONOLITH, HEAPID_MONOLITH);
     Monolith_InitVRAM();
     Monolith_InitBmpWindow();
     Monolith_CreatePaletteFade(wk);
@@ -167,7 +167,7 @@ static BOOL Monolith_Init(GameProc *proc, u32 *state, void *param, void *work) {
     wk->passPowerData = PassPowerData_Create(HEAPID_MONOLITH);
     wk->topProcManager = CreateGameProcManager(HEAPID_MONOLITH);
     wk->bottomProcManager = CreateGameProcManager(HEAPID_MONOLITH);
-    AppPrintsysCommon_Init(&wk->printsys, APP_PRINTSYS_COMMON_KEYS | APP_PRINTSYS_COMMON_TOUCH);
+    AppPrintSystemCommon_Init(&wk->printSystem, APP_PRINT_SYSTEM_COMMON_KEYS | APP_PRINT_SYSTEM_COMMON_TOUCH);
     wk->vblankTask = GFL_VBlankTCBAdd(Monolith_VBlank, wk, 10);
     GFL_NetSetIconScreen(FALSE, HEAPID_MONOLITH);
     wk->screen.param = param;
@@ -209,14 +209,14 @@ static BOOL Monolith_Main(GameProc *proc, u32 *state, void *param, void *work) {
                 wk->bottomStarted = TRUE;
             }
         }
-        bottom = GFL_ProcMgrUpdate(wk->bottomProcManager);
+        bottom = GFL_ProcManagerUpdate(wk->bottomProcManager);
         if (wk->screen.next == MONOLITH_SCREEN_EXIT || (bottom != PROCMGR_RUNNING && wk->screen.exiting == TRUE)) {
             wk->screen.endTop = TRUE;
         } else if (wk->current != wk->screen.next &&
                    sMonolithScreens[wk->current].top != sMonolithScreens[wk->screen.next].top) {
             wk->screen.endTop = TRUE;
         }
-        top = GFL_ProcMgrUpdate(wk->topProcManager);
+        top = GFL_ProcManagerUpdate(wk->topProcManager);
         if (top == PROCMGR_RUNNING && bottom == PROCMGR_RUNNING) {
             break;
         }
@@ -251,9 +251,9 @@ static BOOL Monolith_Main(GameProc *proc, u32 *state, void *param, void *work) {
     case MONOLITH_SEQUENCE_END:
         return TRUE;
     }
-    GFL_TCBExMgrUpdate(wk->tcbMgr);
+    GFL_TCBExManagerUpdate(wk->tcbMgr);
     PrintQueue_Main(wk->printQueue);
-    ClActSys_Draw();
+    CellActorSystem_Draw();
     return FALSE;
 }
 
@@ -282,9 +282,9 @@ static BOOL Monolith_Exit(GameProc *proc, u32 *state, void *param, void *work) {
 }
 
 static void Monolith_InitVRAM(void) {
-    GFL_BGSysSetVRAMBanks(&sMonolithVRAMConfig);
-    GFL_BGSysCreate(HEAPID_MONOLITH);
-    GFL_BGSysSetLCDConfig(&sMonolithLCDConfig);
+    GFL_BGSystemSetVRAMBanks(&sMonolithVRAMConfig);
+    GFL_BGSystemCreate(HEAPID_MONOLITH);
+    GFL_BGSystemSetLCDConfig(&sMonolithLCDConfig);
     MIi_CpuClear32(0, (void *)HW_BG_VRAM, HW_BG_VRAM_SIZE);
     MIi_CpuClear32(0, (void *)HW_DB_BG_VRAM, HW_DB_BG_VRAM_SIZE);
     MIi_CpuClear32(0, (void *)HW_OBJ_VRAM, HW_OBJ_VRAM_SIZE);
@@ -292,15 +292,15 @@ static void Monolith_InitVRAM(void) {
 }
 
 static void Monolith_FreeBGSystem(void) {
-    GFL_BGSysFree();
+    GFL_BGSystemFree();
 }
 
 static void Monolith_InitBmpWindow(void) {
-    BmpWin_InitAllocator(HEAPID_MONOLITH);
+    BmpWindow_InitAllocator(HEAPID_MONOLITH);
 }
 
 static void Monolith_FreeBmpWindow(void) {
-    BmpWin_FreeAllocator();
+    BmpWindow_FreeAllocator();
 }
 
 static void Monolith_CreatePaletteFade(MonolithWork *wk) {
@@ -323,23 +323,23 @@ static void Monolith_FreePaletteFade(MonolithWork *wk) {
 static void Monolith_CreateBGs(void) {
     int i;
 
-    GFL_BGSysCreateBG(MONOLITH_BG_MAIN, &sMonolithBGSetupMain, BGMODE_TEXT);
-    GFL_BGSysCreateBG(MONOLITH_BG_SUB, &sMonolithBGSetupSub, BGMODE_TEXT);
-    GFL_BGSysFillScrArea(MONOLITH_BG_MAIN, 0, 0, 0, 32, 32, 17);
-    GFL_BGSysFillScrArea(MONOLITH_BG_SUB, 0, 0, 0, 32, 32, 17);
+    GFL_BGSystemCreateBG(MONOLITH_BG_MAIN, &sMonolithBGSetupMain, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(MONOLITH_BG_SUB, &sMonolithBGSetupSub, BGMODE_TEXT);
+    GFL_BGSystemFillScriptArea(MONOLITH_BG_MAIN, 0, 0, 0, 32, 32, 17);
+    GFL_BGSystemFillScriptArea(MONOLITH_BG_SUB, 0, 0, 0, 32, 32, 17);
     // Every BG of both engines
     for (i = 0; i <= 7; i++) {
-        GFL_BGSysSetBGEnabled(i, FALSE);
+        GFL_BGSystemSetBGEnabled(i, FALSE);
     }
-    GFL_BGSysSetBGEnabled(MONOLITH_BG_MAIN, TRUE);
-    GFL_BGSysSetBGEnabled(MONOLITH_BG_SUB, TRUE);
+    GFL_BGSystemSetBGEnabled(MONOLITH_BG_MAIN, TRUE);
+    GFL_BGSystemSetBGEnabled(MONOLITH_BG_SUB, TRUE);
 }
 
 static void Monolith_ReleaseBGs(void) {
-    GFL_BGSysSetBGEnabled(MONOLITH_BG_MAIN, FALSE);
-    GFL_BGSysSetBGEnabled(MONOLITH_BG_SUB, FALSE);
-    GFL_BGSysReleaseBG(MONOLITH_BG_MAIN);
-    GFL_BGSysReleaseBG(MONOLITH_BG_SUB);
+    GFL_BGSystemSetBGEnabled(MONOLITH_BG_MAIN, FALSE);
+    GFL_BGSystemSetBGEnabled(MONOLITH_BG_SUB, FALSE);
+    GFL_BGSystemReleaseBG(MONOLITH_BG_MAIN);
+    GFL_BGSystemReleaseBG(MONOLITH_BG_SUB);
 }
 
 static void Monolith_LoadBGGraphics(MonolithWork *wk, MonolithWork *res) {
@@ -347,54 +347,57 @@ static void Monolith_LoadBGGraphics(MonolithWork *wk, MonolithWork *res) {
 
     PaletteFade_LoadArcNCLREx(res->fade, res->arc, 18, HEAPID_MONOLITH, PALFADE_BUFFER_MAIN_BG, 14 * 0x20, 0, 0);
     PaletteFade_LoadArcNCLREx(res->fade, res->arc, 19, HEAPID_MONOLITH, PALFADE_BUFFER_SUB_BG, 14 * 0x20, 0, 0);
-    GFL_BGSysLoadArcNCGRStatic(res->arc, 17, MONOLITH_BG_MAIN, 0, 0, TRUE, HEAPID_MONOLITH);
-    loadBGScrToVramByFileNoReserveNegAlign(res->arc, 11, MONOLITH_BG_MAIN, 0, 0, TRUE, HEAPID_MONOLITH);
-    GFL_BGSysLoadArcNCGRStatic(res->arc, 16, MONOLITH_BG_SUB, 0, 0, TRUE, HEAPID_MONOLITH);
-    loadBGScrToVramByFileNoReserveNegAlign(res->arc, 4, MONOLITH_BG_SUB, 0, 0, TRUE, HEAPID_MONOLITH);
+    GFL_BGSystemLoadArcNCGRStatic(res->arc, 17, MONOLITH_BG_MAIN, 0, 0, TRUE, HEAPID_MONOLITH);
+    loadBGScreenToVramByFileNoReserveNegAlign(res->arc, 11, MONOLITH_BG_MAIN, 0, 0, TRUE, HEAPID_MONOLITH);
+    GFL_BGSystemLoadArcNCGRStatic(res->arc, 16, MONOLITH_BG_SUB, 0, 0, TRUE, HEAPID_MONOLITH);
+    loadBGScreenToVramByFileNoReserveNegAlign(res->arc, 4, MONOLITH_BG_SUB, 0, 0, TRUE, HEAPID_MONOLITH);
     PaletteFade_LoadNCLREx(res->fade, ARCID_FONT, 5, HEAPID_MONOLITH, PALFADE_BUFFER_MAIN_BG, 0, 13 * 0x10, 0);
     PaletteFade_LoadNCLREx(res->fade, ARCID_FONT, 5, HEAPID_MONOLITH, PALFADE_BUFFER_SUB_BG, 0, 13 * 0x10, 0);
-    menuArc = GFL_ArcSysCreateFileHandle(ARCID_APP_MENU_COMMON, HEAPID_MONOLITH);
-    wk->barChar = GFL_BGSysAllocChar(MONOLITH_BG_SUB, 0x80, TRUE);
-    GFL_BGSysLoadArcNCGRStatic(menuArc, 28, MONOLITH_BG_SUB, wk->barChar, 0x80, FALSE, HEAPID_MONOLITH);
+    menuArc = GFL_ArcSystemCreateFileHandle(ARCID_APP_MENU_COMMON, HEAPID_MONOLITH);
+    wk->barChar = GFL_BGSystemAllocChar(MONOLITH_BG_SUB, 0x80, TRUE);
+    GFL_BGSystemLoadArcNCGRStatic(menuArc, 28, MONOLITH_BG_SUB, wk->barChar, 0x80, FALSE, HEAPID_MONOLITH);
     AppMenuCommon_LoadBarScreen(menuArc, MONOLITH_BG_SUB, HEAPID_MONOLITH, wk->barChar, 12);
     PaletteFade_LoadArcNCLR(res->fade, menuArc, 27, HEAPID_MONOLITH, PALFADE_BUFFER_SUB_BG, 0x20, 12 * 0x10);
     GFL_ArcToolFree(menuArc);
-    GFL_BGSysLoadScr(MONOLITH_BG_SUB);
-    GFL_BGSysLoadScr(MONOLITH_BG_MAIN);
-    GFL_BGSysLoadScr(MONOLITH_BG_SUB);
+    GFL_BGSystemLoadScript(MONOLITH_BG_SUB);
+    GFL_BGSystemLoadScript(MONOLITH_BG_MAIN);
+    GFL_BGSystemLoadScript(MONOLITH_BG_SUB);
 }
 
 static void Monolith_FreeBarChar(MonolithWork *wk) {
-    GFL_BGSysFreeCharMemory(MONOLITH_BG_SUB, wk->barChar, 0x80);
+    GFL_BGSystemFreeCharMemory(MONOLITH_BG_SUB, wk->barChar, 0x80);
 }
 
 static void Monolith_CreateText(MonolithWork *wk) {
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
-    wk->tcbMgr = GFL_TCBExMgrCreate(HEAPID_MONOLITH, HEAPID_MONOLITH, 4, 0x20);
+    wk->tcbMgr = GFL_TCBExManagerCreate(HEAPID_MONOLITH, HEAPID_MONOLITH, 4, 0x20);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 1, FALSE, HEAPID_MONOLITH);
     wk->printQueue = PrintQueue_CreateDefault(HEAPID_MONOLITH);
     wk->wordSet = GFL_WordSetSystemCreate(4, 64, HEAPID_MONOLITH);
-    wk->messageBlank = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MONOLITH_BLANK, HEAPID_MONOLITH);
-    wk->messagePowerNames = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PASS_POWERS, HEAPID_MONOLITH);
+    wk->messageBlank =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MONOLITH_BLANK, HEAPID_MONOLITH);
+    wk->messagePowerNames =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PASS_POWERS, HEAPID_MONOLITH);
     wk->messagePowerInfo =
-        GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MONOLITH_POWER_INFO, HEAPID_MONOLITH);
-    wk->messageMonolith = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MONOLITH_MENU, HEAPID_MONOLITH);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MONOLITH_POWER_INFO, HEAPID_MONOLITH);
+    wk->messageMonolith =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MONOLITH_MENU, HEAPID_MONOLITH);
 }
 
 static void Monolith_FreeText(MonolithWork *wk) {
-    GFL_MsgDataFree(wk->messageBlank);
-    GFL_MsgDataFree(wk->messagePowerNames);
-    GFL_MsgDataFree(wk->messagePowerInfo);
-    GFL_MsgDataFree(wk->messageMonolith);
+    GFL_MessageDataFree(wk->messageBlank);
+    GFL_MessageDataFree(wk->messagePowerNames);
+    GFL_MessageDataFree(wk->messagePowerInfo);
+    GFL_MessageDataFree(wk->messageMonolith);
     GFL_WordSetSystemFree(wk->wordSet);
     PrintQueue_Clear(wk->printQueue);
     PrintQueue_Free(wk->printQueue);
     GFL_FontFree(wk->font);
-    GFL_TCBExMgrFree(wk->tcbMgr);
+    GFL_TCBExManagerFree(wk->tcbMgr);
 }
 
 static void Monolith_CreateActors(MonolithWork *wk) {
-    ClActSysSetup setup = gClActSysSetupSplitScreens;
+    CellActorSystemSetup setup = gCellActorSystemSetupSplitScreens;
 
     setup.oamStartMain = 4;
     setup.oamCountMain = 124;
@@ -402,24 +405,24 @@ static void Monolith_CreateActors(MonolithWork *wk) {
     setup.oamCountSub = 124;
     setup.charCount = 96;
     setup.cellAnimCount = 64;
-    ClActSys_Create(&setup, &sMonolithVRAMConfig, HEAPID_MONOLITH);
-    wk->clactUnit = ClActUnit_Create(96, 0, HEAPID_MONOLITH);
-    ClActUnit_UseSystemRenderer(wk->clactUnit);
-    wk->paletteSlots = ActorTool_CreatePalSlots(HEAPID_MONOLITH, 16, 16);
+    CellActorSystem_Create(&setup, &sMonolithVRAMConfig, HEAPID_MONOLITH);
+    wk->clactUnit = CellActorUnit_Create(96, 0, HEAPID_MONOLITH);
+    CellActorUnit_UseSystemRenderer(wk->clactUnit);
+    wk->paletteSlots = ActorTool_CreatePaletteSlots(HEAPID_MONOLITH, 16, 16);
     wk->bmpOam = BmpOam_Init(HEAPID_MONOLITH, wk->clactUnit);
 }
 
 static void Monolith_FreeActors(MonolithWork *wk) {
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
     BmpOam_Exit(wk->bmpOam);
-    ClActUnit_Delete(wk->clactUnit);
-    ClActSys_Delete();
-    ActorTool_DeletePalSlots(wk->paletteSlots);
+    CellActorUnit_Delete(wk->clactUnit);
+    CellActorSystem_Delete();
+    ActorTool_DeletePaletteSlots(wk->paletteSlots);
 }
 
 static void Monolith_LoadActorResources(MonolithWork *wk) {
-    ArcTool *fontArc = GFL_ArcSysCreateFileHandle(ARCID_FONT, HEAPID_MONOLITH);
+    ArcTool *fontArc = GFL_ArcSystemCreateFileHandle(ARCID_FONT, HEAPID_MONOLITH);
     int i;
 
     for (i = 0; i < 2; i++) {
@@ -430,8 +433,8 @@ static void Monolith_LoadActorResources(MonolithWork *wk) {
         }
         wk->actorResource[i].palette =
             ActorTool_LoadPalettesFade(wk->fade, wk->paletteSlots, wk->arc, 3, sub, 5, HEAPID_MONOLITH);
-        wk->actorResource[i].chars = ClActSys_LoadChars(wk->arc, 0, TRUE, sub, HEAPID_MONOLITH);
-        wk->actorResource[i].cellAnims = ClActSys_LoadCellAnims(wk->arc, 1, 2, HEAPID_MONOLITH);
+        wk->actorResource[i].chars = CellActorSystem_LoadChars(wk->arc, 0, TRUE, sub, HEAPID_MONOLITH);
+        wk->actorResource[i].cellAnims = CellActorSystem_LoadCellAnims(wk->arc, 1, 2, HEAPID_MONOLITH);
         wk->actorResource[i].fontPalette =
             ActorTool_LoadPaletteFade(wk->fade, wk->paletteSlots, fontArc, 5, sub, 1, HEAPID_MONOLITH);
     }
@@ -448,8 +451,8 @@ static void Monolith_FreeActorResources(MonolithWork *wk) {
             sub = TRUE;
         }
         ActorTool_FreePalette(wk->paletteSlots, wk->actorResource[i].palette, sub);
-        ClActSys_FreeChars(wk->actorResource[i].chars);
-        ClActSys_FreeCellAnims(wk->actorResource[i].cellAnims);
+        CellActorSystem_FreeChars(wk->actorResource[i].chars);
+        CellActorSystem_FreeCellAnims(wk->actorResource[i].cellAnims);
         ActorTool_FreePalette(wk->paletteSlots, wk->actorResource[i].fontPalette, sub);
     }
 }
@@ -457,7 +460,7 @@ static void Monolith_FreeActorResources(MonolithWork *wk) {
 static void Monolith_VBlank(TCB *tcb, void *data) {
     MonolithWork *wk = data;
 
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
     PaletteFade_Transfer(wk->fade);
 }
 
@@ -467,7 +470,7 @@ static void Monolith_UpdateScene(MonolithParam *param) {
     EventWork *eventWork = GameData_GetEventWork(gameData);
     HighLinkSave *highLink = getHighLinkBlockAddress(GameData_GetSaveControl(gameData));
     BOOL found = FALSE;
-    u16 *scene = EventWork_GetWkPtr(eventWork, MONOLITH_SCENE_WORK);
+    u16 *scene = EventWork_GetWorkPtr(eventWork, MONOLITH_SCENE_WORK);
     int i;
 
     if (*scene == MONOLITH_SCENE_FIRST_POWER) {

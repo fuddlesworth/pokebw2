@@ -107,42 +107,67 @@ static const G3DSceneAnimationSetup sSwordAnims[7] = { { 14, 0 }, { 15, 0 }, { 1
                                                        { 18, 0 }, { 19, 0 }, { 20, 0 } };
 
 static const G3DSceneResourceSetup sResourcesA[8] = {
-    { ARCID_SP_POKE_ACTORS, 4, 0, G3D_SCENE_RES_ARCSYS }, { ARCID_SP_POKE_ACTORS, 0, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_ACTORS, 5, 0, G3D_SCENE_RES_ARCSYS }, { ARCID_SP_POKE_ACTORS, 7, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_ACTORS, 6, 0, G3D_SCENE_RES_ARCSYS }, { ARCID_SP_POKE_ACTORS, 1, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_ACTORS, 3, 0, G3D_SCENE_RES_ARCSYS }, { ARCID_SP_POKE_ACTORS, 2, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 4, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 0, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 5, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 7, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 6, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 1, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 3, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 2, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const G3DSceneResourceSetup sResourcesB[11] = {
-    { ARCID_SP_POKE_ACTORS, 4, 0, G3D_SCENE_RES_ARCSYS }, { ARCID_SP_POKE_ACTORS, 0, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_ACTORS, 5, 0, G3D_SCENE_RES_ARCSYS }, { ARCID_SP_POKE_ACTORS, 7, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_ACTORS, 6, 0, G3D_SCENE_RES_ARCSYS }, { ARCID_SP_POKE_ACTORS, 1, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_ACTORS, 3, 0, G3D_SCENE_RES_ARCSYS }, { ARCID_SP_POKE_ACTORS, 2, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_CURVE, 0, 0, G3D_SCENE_RES_ARCSYS },  { ARCID_SP_POKE_CURVE, 1, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_CURVE, 2, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 4, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 0, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 5, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 7, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 6, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 1, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 3, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 2, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_CURVE, 0, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_CURVE, 1, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_CURVE, 2, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const G3DSceneResourceSetup sResourcesC[12] = {
-    { ARCID_SP_POKE_ACTORS, 4, 0, G3D_SCENE_RES_ARCSYS },  { ARCID_SP_POKE_ACTORS, 0, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_ACTORS, 5, 0, G3D_SCENE_RES_ARCSYS },  { ARCID_SP_POKE_ACTORS, 7, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_ACTORS, 6, 0, G3D_SCENE_RES_ARCSYS },  { ARCID_SP_POKE_ACTORS, 1, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_ACTORS, 3, 0, G3D_SCENE_RES_ARCSYS },  { ARCID_SP_POKE_ACTORS, 2, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_SCENE_C, 0, 0, G3D_SCENE_RES_ARCSYS }, { ARCID_SP_POKE_SCENE_C, 1, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_SCENE_C, 3, 0, G3D_SCENE_RES_ARCSYS }, { ARCID_SP_POKE_SCENE_C, 2, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 4, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 0, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 5, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 7, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 6, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 1, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 3, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 2, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_SCENE_C, 0, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_SCENE_C, 1, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_SCENE_C, 3, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_SCENE_C, 2, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const G3DSceneResourceSetup sResourcesD[21] = {
-    { ARCID_SP_POKE_ACTORS, 4, 0, G3D_SCENE_RES_ARCSYS },   { ARCID_SP_POKE_ACTORS, 0, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_ACTORS, 5, 0, G3D_SCENE_RES_ARCSYS },   { ARCID_SP_POKE_ACTORS, 7, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_ACTORS, 6, 0, G3D_SCENE_RES_ARCSYS },   { ARCID_SP_POKE_ACTORS, 1, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_ACTORS, 3, 0, G3D_SCENE_RES_ARCSYS },   { ARCID_SP_POKE_ACTORS, 2, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_SCENE_D, 0, 0, G3D_SCENE_RES_ARCSYS },  { ARCID_SP_POKE_SCENE_D, 1, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_SCENE_D, 2, 0, G3D_SCENE_RES_ARCSYS },  { ARCID_SP_POKE_SCENE_D, 3, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_SCENE_D, 4, 0, G3D_SCENE_RES_ARCSYS },  { ARCID_SP_POKE_SCENE_D, 5, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_SCENE_D, 6, 0, G3D_SCENE_RES_ARCSYS },  { ARCID_SP_POKE_SCENE_D, 7, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_SCENE_D, 8, 0, G3D_SCENE_RES_ARCSYS },  { ARCID_SP_POKE_SCENE_D, 9, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_SCENE_D, 10, 0, G3D_SCENE_RES_ARCSYS }, { ARCID_SP_POKE_SCENE_D, 11, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SP_POKE_SCENE_D, 12, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 4, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 0, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 5, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 7, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 6, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 1, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 3, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_ACTORS, 2, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_SCENE_D, 0, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_SCENE_D, 1, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_SCENE_D, 2, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_SCENE_D, 3, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_SCENE_D, 4, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_SCENE_D, 5, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_SCENE_D, 6, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_SCENE_D, 7, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_SCENE_D, 8, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_SCENE_D, 9, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_SCENE_D, 10, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_SCENE_D, 11, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SP_POKE_SCENE_D, 12, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const G3DSceneActorSetup sActorsA[2] = {
@@ -187,11 +212,11 @@ static const VecFx32 sActorPositions[6] = {
 
 // Sets up an animation of a scene 0 actor to start paused and not looping, at its first frame
 static inline void SpecialPokemonGimmick_InitAnimation(FieldExpObjSystem *system, u16 actor, u16 anm) {
-    FieldExpObjAnm *info = FieldExpObj_GetAnmInfo(system, 0, actor, anm);
+    FieldExpObjAnm *info = FieldExpObj_GetAnimInfo(system, 0, actor, anm);
 
-    FieldExpObjAnm_SetLooped(info, FALSE);
-    FieldExpObjAnm_SetPaused(info, TRUE);
-    FieldExpObj_SetAnm(system, 0, actor, anm, FALSE);
+    FieldExpObjAnim_SetLooped(info, FALSE);
+    FieldExpObjAnim_SetPaused(info, TRUE);
+    FieldExpObj_SetAnim(system, 0, actor, anm, FALSE);
 }
 
 void SpecialPokemonGimmickA_Init(Field *field) {
@@ -278,7 +303,7 @@ void SpecialPokemonGimmickB_Update(Field *field) {
                 SRTMatrix *matrix = FieldExpObj_GetActorMatrixPtr(system, 0, 2);
                 VecFx32 actorPos;
 
-                CopyActorWPos(curve->actor, &actorPos);
+                CopyActorWPosition(curve->actor, &actorPos);
                 matrix->translation = actorPos;
                 if (FieldExpObj_GetAnimFrame(system, 0, 2, 0) == FX32_CONST(12)) {
                     if (curve->phase == CURVE_PHASE_TO_SWORD) {
@@ -288,7 +313,7 @@ void SpecialPokemonGimmickB_Update(Field *field) {
                     }
                     SetActorMovementFlag(curve->actor, ACTOR_MOVEMENT_FLAG_SPECIAL_POKEMON);
                 }
-                if (FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(system, 0, 2, 0)) == TRUE) {
+                if (FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(system, 0, 2, 0)) == TRUE) {
                     FieldExpObj_SetActorHidden(system, 0, 2, TRUE);
                     curve->phase = CURVE_PHASE_NONE;
                 }
@@ -300,15 +325,15 @@ void SpecialPokemonGimmickB_Update(Field *field) {
                 // fall through
             case 835:
                 curve->phase++;
-                CopyActorWPos(curve->actor, &FieldExpObj_GetActorMatrixPtr(system, 0, 2)->translation);
+                CopyActorWPosition(curve->actor, &FieldExpObj_GetActorMatrixPtr(system, 0, 2)->translation);
                 FieldExpObj_SetActorHidden(system, 0, 2, FALSE);
                 for (i = 0; i < 2; i++) {
-                    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(system, 0, 2, i);
+                    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(system, 0, 2, i);
 
-                    FieldExpObjAnm_SetLooped(anm, FALSE);
-                    FieldExpObjAnm_SetPaused(anm, FALSE);
-                    FieldExpObj_SetAnm(system, 0, 2, i, TRUE);
-                    FieldExpObj_SetAnmFrame(system, 0, 2, i, 0);
+                    FieldExpObjAnim_SetLooped(anm, FALSE);
+                    FieldExpObjAnim_SetPaused(anm, FALSE);
+                    FieldExpObj_SetAnim(system, 0, 2, i, TRUE);
+                    FieldExpObj_SetAnimFrame(system, 0, 2, i, 0);
                 }
                 break;
             }
@@ -333,7 +358,7 @@ void SpecialPokemonGimmick_StartChase(Field *field, u16 actorId) {
     curve->actor = FindFieldActor(Field_GetActorSystem(field), actorId);
     if (curve->actor != NULL) {
         SetActorMovementFlag(curve->actor, ACTOR_MOVEMENT_FLAG_SPECIAL_POKEMON);
-        CopyActorWPos(curve->actor, &curve->basePos);
+        CopyActorWPosition(curve->actor, &curve->basePos);
         GFL_G3DCurveGetNowTranslation(curve->curve, &pos);
         VEC_Add(&pos, &curve->basePos, &pos);
         SetActorWPositionValue(curve->actor, &pos);
@@ -368,7 +393,7 @@ static void SpecialPokemonGimmick_StartDrop(SpecialPokemonGimmickCurve *curve, F
     FieldTask *task;
     SpecialPokemonDropTask *drop;
 
-    CopyActorWPos(curve->actor, &pos);
+    CopyActorWPosition(curve->actor, &pos);
     height = 0;
     ground.x = GRID_CENTER(5);
     ground.y = 0;
@@ -388,7 +413,7 @@ static BOOL SpecialPokemonGimmick_DropTask(void *data) {
     SpecialPokemonDropTask *drop = data;
     VecFx32 pos;
 
-    CopyActorWPos(drop->actor, &pos);
+    CopyActorWPosition(drop->actor, &pos);
     if (pos.y > drop->end.y) {
         pos.y -= FX32_ONE;
         SetActorWPositionValue(drop->actor, &pos);
@@ -396,7 +421,7 @@ static BOOL SpecialPokemonGimmick_DropTask(void *data) {
         pos.y = drop->end.y;
         pos.x = drop->end.x;
         pos.z = drop->end.z;
-        SetActorWPositionAll(drop->actor, &pos, GetActorFaceDir(drop->actor));
+        SetActorWPositionAll(drop->actor, &pos, GetActorFaceDirection(drop->actor));
         ClearActorMovementFlag(drop->actor, ACTOR_MOVEMENT_FLAG_SPECIAL_POKEMON);
         return TRUE;
     }
@@ -489,11 +514,11 @@ static void SpecialPokemonGimmick_InitScene(SpecialPokemonGimmickWork *work) {
         FieldExpObj_SetActorCulling(work->system, 0, actor, 1);
         FieldExpObj_SetActorHidden(work->system, 0, actor, TRUE);
         for (anm = 0; anm < anmCount; anm++) {
-            FieldExpObjAnm *info = FieldExpObj_GetAnmInfo(work->system, 0, actor, anm);
+            FieldExpObjAnm *info = FieldExpObj_GetAnimInfo(work->system, 0, actor, anm);
 
-            FieldExpObjAnm_SetLooped(info, FALSE);
-            FieldExpObjAnm_SetPaused(info, TRUE);
-            FieldExpObj_SetAnm(work->system, 0, actor, anm, FALSE);
+            FieldExpObjAnim_SetLooped(info, FALSE);
+            FieldExpObjAnim_SetPaused(info, TRUE);
+            FieldExpObj_SetAnim(work->system, 0, actor, anm, FALSE);
         }
     }
 }
@@ -508,17 +533,17 @@ static void SpecialPokemonGimmick_StepAnimations(SpecialPokemonGimmickWork *work
 
 // Starts an animation at its first frame, played once
 static void SpecialPokemonGimmick_PlayAnimation(FieldExpObjSystem *system, u16 actor, u16 anm) {
-    FieldExpObjAnm *info = FieldExpObj_GetAnmInfo(system, 0, actor, anm);
+    FieldExpObjAnm *info = FieldExpObj_GetAnimInfo(system, 0, actor, anm);
 
-    FieldExpObjAnm_SetLooped(info, FALSE);
-    FieldExpObjAnm_SetPaused(info, FALSE);
-    FieldExpObj_SetAnm(system, 0, actor, anm, TRUE);
-    FieldExpObj_SetAnmFrame(system, 0, actor, anm, 0);
+    FieldExpObjAnim_SetLooped(info, FALSE);
+    FieldExpObjAnim_SetPaused(info, FALSE);
+    FieldExpObj_SetAnim(system, 0, actor, anm, TRUE);
+    FieldExpObj_SetAnimFrame(system, 0, actor, anm, 0);
 }
 
 static void SpecialPokemonGimmick_PauseAnimation(FieldExpObjSystem *system, u16 actor, u16 anm) {
-    FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(system, 0, actor, anm), TRUE);
-    FieldExpObj_SetAnm(system, 0, actor, anm, FALSE);
+    FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(system, 0, actor, anm), TRUE);
+    FieldExpObj_SetAnim(system, 0, actor, anm, FALSE);
 }
 
 // Shows an actor, stopping its animations but animations 0 and 1, which play
@@ -534,10 +559,10 @@ static void SpecialPokemonGimmick_ShowAndPlay01(FieldExpObjSystem *system, u16 a
 }
 
 static BOOL SpecialPokemonGimmick_IsAnimation01Done(FieldExpObjSystem *system, u16 actor) {
-    if (!FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(system, 0, actor, 0))) {
+    if (!FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(system, 0, actor, 0))) {
         return FALSE;
     }
-    if (!FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(system, 0, actor, 1))) {
+    if (!FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(system, 0, actor, 1))) {
         return FALSE;
     }
     return TRUE;
@@ -567,13 +592,13 @@ static void SpecialPokemonGimmick_PlayAnimation456(FieldExpObjSystem *system, u1
 }
 
 static BOOL SpecialPokemonGimmick_IsAnimation456Done(FieldExpObjSystem *system, u16 actor) {
-    if (!FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(system, 0, actor, 4))) {
+    if (!FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(system, 0, actor, 4))) {
         return FALSE;
     }
-    if (!FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(system, 0, actor, 5))) {
+    if (!FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(system, 0, actor, 5))) {
         return FALSE;
     }
-    if (FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(system, 0, actor, 6))) {
+    if (FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(system, 0, actor, 6))) {
         return TRUE;
     }
     return FALSE;
@@ -606,7 +631,7 @@ static GameEventReturnCode SpecialPokemonGimmick_FormEvent(GameEvent *event, u32
         for (i = 0; i < 2; i++) {
             SpecialPokemonGimmick_PlayAnimation(work->system, 2, i);
         }
-        GFL_SndSEPlay(SEQ_SE_SW_KERTIO_FORM_01);
+        GFL_SoundSEPlay(SEQ_SE_SW_KERTIO_FORM_01);
         work->timer = 60;
         *state = FORM_STEP_WAIT_TIMER;
         break;
@@ -617,7 +642,7 @@ static GameEventReturnCode SpecialPokemonGimmick_FormEvent(GameEvent *event, u32
         break;
     case FORM_STEP_SHOW_FIRST:
         SpecialPokemonGimmick_ShowAndPlay01(work->system, 5);
-        GFL_SndSEPlay(SEQ_SE_SW_KERTIO_FORM_02);
+        GFL_SoundSEPlay(SEQ_SE_SW_KERTIO_FORM_02);
         *state = FORM_STEP_WAIT_FIRST;
         break;
     case FORM_STEP_WAIT_FIRST:
@@ -628,7 +653,7 @@ static GameEventReturnCode SpecialPokemonGimmick_FormEvent(GameEvent *event, u32
         break;
     case FORM_STEP_SHOW_SECOND:
         SpecialPokemonGimmick_ShowAndPlay01(work->system, 3);
-        GFL_SndSEPlay(SEQ_SE_SW_KERTIO_FORM_02);
+        GFL_SoundSEPlay(SEQ_SE_SW_KERTIO_FORM_02);
         *state = FORM_STEP_WAIT_SECOND;
         break;
     case FORM_STEP_WAIT_SECOND:
@@ -639,7 +664,7 @@ static GameEventReturnCode SpecialPokemonGimmick_FormEvent(GameEvent *event, u32
         break;
     case FORM_STEP_SHOW_THIRD:
         SpecialPokemonGimmick_ShowAndPlay01(work->system, 4);
-        GFL_SndSEPlay(SEQ_SE_SW_KERTIO_FORM_02);
+        GFL_SoundSEPlay(SEQ_SE_SW_KERTIO_FORM_02);
         *state = FORM_STEP_WAIT_THIRD;
         break;
     case FORM_STEP_WAIT_THIRD:
@@ -654,7 +679,7 @@ static GameEventReturnCode SpecialPokemonGimmick_FormEvent(GameEvent *event, u32
             SpecialPokemonGimmick_PlayAnimation456(work->system, 5);
             SpecialPokemonGimmick_PlayAnimation456(work->system, 3);
             SpecialPokemonGimmick_PlayAnimation456(work->system, 4);
-            GFL_SndSEPlay(SEQ_SE_SW_KERTIO_FORM_06);
+            GFL_SoundSEPlay(SEQ_SE_SW_KERTIO_FORM_06);
             *state = FORM_STEP_WAIT_LEFT;
         }
         break;

@@ -22,19 +22,19 @@
 
 static inline u16 BSubwayScript_PickTrainerInRanges(BSubwayScrWork *bsw, const BSubwayTrainerRange *ranges, u16 level);
 
-BtlSetup *BsubwayScr_CreateBtlSetup(BSubwayScrWork *bsw, GameSystem *gsys) {
+BtlSetup *BattleSubwayScript_CreateBattleSetup(BSubwayScrWork *bsw, GameSystem *gsys) {
     PokeParty *party;
     PokeParty *source;
     PartyPkm *pkm;
     BtlSetup *result;
     s32 i;
 
-    party = PokeParty_Create(0x8004);
+    party = PokemonParty_Create(0x8004);
     source = BattleSubwayScript_GetParty(bsw);
-    PokeParty_InitCore(party, bsw->memberCount);
+    PokemonParty_InitCore(party, bsw->memberCount);
     for (i = 0; i < bsw->memberCount; i++) {
-        pkm = PokeParty_GetPkm(source, bsw->memberSlots[i]);
-        PokeParty_AddPkm(party, pkm);
+        pkm = PokemonParty_GetPkm(source, bsw->memberSlots[i]);
+        PokemonParty_AddPkm(party, pkm);
     }
     result = SetupTrialHouseBattle(gsys, party, bsw->playMode, bsw->trainers, &bsw->partners[bsw->partnerIndex],
                                    bsw->memberCount);
@@ -43,7 +43,7 @@ BtlSetup *BsubwayScr_CreateBtlSetup(BSubwayScrWork *bsw, GameSystem *gsys) {
 }
 
 // The legacy getter forwards opaque storage to the wireless-battle proc, which currently ignores it.
-void *BsubwayScr_GetNameInputEncounterWork(BSubwayScrWork *bsw) {
+void *BattleSubwayScript_GetNameInputEncounterWork(BSubwayScrWork *bsw) {
     return bsw->nameInputEncounterWork;
 }
 
@@ -97,10 +97,10 @@ u16 BattleSubwayScreen_DrawTrainerNumber(BSubwayScrWork *bsw, u16 level, u8 inde
     super = FALSE;
     boss = -1;
     switch (mode) {
-    case BSUBWAY_MODE_SUPER_SINGLE:
-    case BSUBWAY_MODE_SUPER_DOUBLE:
-    case BSUBWAY_MODE_SUPER_MULTI:
-    case BSUBWAY_MODE_SUPER_COMM_MULTI:
+    case BATTLE_SUBWAY_MODE_SUPER_SINGLE:
+    case BATTLE_SUBWAY_MODE_SUPER_DOUBLE:
+    case BATTLE_SUBWAY_MODE_SUPER_MULTI:
+    case BATTLE_SUBWAY_MODE_SUPER_COMM_MULTI:
         super = TRUE;
         break;
     }
@@ -115,26 +115,26 @@ u16 BattleSubwayScreen_DrawTrainerNumber(BSubwayScrWork *bsw, u16 level, u8 inde
     }
     if (boss != -1) {
         switch (mode) {
-        case BSUBWAY_MODE_SINGLE:
-        case BSUBWAY_MODE_SUPER_SINGLE:
+        case BATTLE_SUBWAY_MODE_SINGLE:
+        case BATTLE_SUBWAY_MODE_SUPER_SINGLE:
             if (boss == 0) {
                 trainerId = 0x132;
             } else if (boss == 1) {
                 trainerId = 0x133;
             }
             break;
-        case BSUBWAY_MODE_DOUBLE:
-        case BSUBWAY_MODE_SUPER_DOUBLE:
+        case BATTLE_SUBWAY_MODE_DOUBLE:
+        case BATTLE_SUBWAY_MODE_SUPER_DOUBLE:
             if (boss == 0) {
                 trainerId = 0x134;
             } else if (boss == 1) {
                 trainerId = 0x135;
             }
             break;
-        case BSUBWAY_MODE_MULTI:
-        case BSUBWAY_MODE_COMM_MULTI:
-        case BSUBWAY_MODE_SUPER_MULTI:
-        case BSUBWAY_MODE_SUPER_COMM_MULTI:
+        case BATTLE_SUBWAY_MODE_MULTI:
+        case BATTLE_SUBWAY_MODE_COMM_MULTI:
+        case BATTLE_SUBWAY_MODE_SUPER_MULTI:
+        case BATTLE_SUBWAY_MODE_SUPER_COMM_MULTI:
             if (boss == 0) {
                 if (side == 0) {
                     trainerId = 0x137;
@@ -173,7 +173,7 @@ u16 BattleSubwayScreen_DrawTrainerNumber(BSubwayScrWork *bsw, u16 level, u8 inde
 
 BOOL BattleSubwayScript_CreateTrainer(BSubwayScrWork *bsw, BSubwayTrainer *trainer, u16 trainerId, u32 count,
                                       const u16 *species, const u16 *items, BSubwayTeamConfig *config, HeapID heapId) {
-    return BtlInst_MakeRomTrainerAndTeam(trainer, trainerId, count, species, items, config, heapId);
+    return BattleInst_MakeRomTrainerAndTeam(trainer, trainerId, count, species, items, config, heapId);
 }
 
 u8 BattleSubwayScript_GetMonIv(u32 value) {
@@ -207,11 +207,11 @@ void BattleSubwayScript_CreatePartnerMons(BSubwayScrWork *bsw, BSubwayTrainer *t
     void *temp;
     s32 i;
 
-    temp = BtlInst_MakeRomTrainer(trainer, 0xd4, trainerId, 15, heapId);
+    temp = BattleInst_MakeRomTrainer(trainer, 0xd4, trainerId, 15, heapId);
     iv = BattleSubwayScript_GetMonIv(trainerId);
     for (i = 0; i < 2; i++) {
-        BtlInst_MakeRomPokemon(&trainer->pokemon[i], 0xd3, config->files[i], config->id, config->pids[i], iv, i, count,
-                               heapId);
+        BattleInst_MakeRomPokemon(&trainer->pokemon[i], 0xd3, config->files[i], config->id, config->pids[i], iv, i,
+                                  count, heapId);
     }
     GFL_HeapFree(temp);
 }

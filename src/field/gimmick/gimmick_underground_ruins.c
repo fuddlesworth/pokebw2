@@ -82,13 +82,13 @@ void UndergroundRuins_SetAnimEnd(GameSystem *gsys, u16 atEnd) {
     gameData = GSYS_GetGameData(gsys);
     work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), 1);
     for (i = 0; i < NELEMS(sAnimations); i++) {
-        anm = FieldExpObj_GetAnmInfo(work->expObj, 0, 0, i);
-        FieldExpObj_SetAnm(work->expObj, 0, 0, i, TRUE);
+        anm = FieldExpObj_GetAnimInfo(work->expObj, 0, 0, i);
+        FieldExpObj_SetAnim(work->expObj, 0, 0, i, TRUE);
         lastFrame = FieldExpObjAnim_GetLastFrame(anm);
         if (atEnd == 1) {
-            FieldExpObj_SetAnmFrame(work->expObj, 0, 0, i, lastFrame);
+            FieldExpObj_SetAnimFrame(work->expObj, 0, 0, i, lastFrame);
         } else {
-            FieldExpObj_SetAnmFrame(work->expObj, 0, 0, i, 0);
+            FieldExpObj_SetAnimFrame(work->expObj, 0, 0, i, 0);
         }
     }
 }
@@ -102,15 +102,15 @@ void UndergroundRuins_PlayAnim(GameSystem *gsys, u16 forward) {
     gameData = GSYS_GetGameData(gsys);
     work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), 1);
     for (i = 0; i < NELEMS(sAnimations); i++) {
-        anm = FieldExpObj_GetAnmInfo(work->expObj, 0, 0, i);
-        FieldExpObj_SetAnm(work->expObj, 0, 0, i, TRUE);
+        anm = FieldExpObj_GetAnimInfo(work->expObj, 0, 0, i);
+        FieldExpObj_SetAnim(work->expObj, 0, 0, i, TRUE);
         if (forward == 1) {
             FieldExpObjAnim_SetFrameStep(anm, FX32_ONE);
         } else {
             FieldExpObjAnim_SetFrameStep(anm, -FX32_ONE);
         }
-        FieldExpObjAnm_SetLooped(anm, FALSE);
-        FieldExpObjAnm_SetPaused(anm, FALSE);
+        FieldExpObjAnim_SetLooped(anm, FALSE);
+        FieldExpObjAnim_SetPaused(anm, FALSE);
     }
 }
 
@@ -126,11 +126,11 @@ static void UndergroundRuins_LoadScene(GimmickWork *work) {
     FieldExpObj_SetActorCulling(work->expObj, 0, 0, 1);
     FieldExpObj_SetActorHidden(work->expObj, 0, 0, FALSE);
     for (i = 0; i < NELEMS(sAnimations); i++) {
-        FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, 0, i);
+        FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, 0, i);
 
-        FieldExpObjAnm_SetLooped(anm, FALSE);
-        FieldExpObjAnm_SetPaused(anm, TRUE);
-        FieldExpObj_SetAnm(work->expObj, 0, 0, i, FALSE);
+        FieldExpObjAnim_SetLooped(anm, FALSE);
+        FieldExpObjAnim_SetPaused(anm, TRUE);
+        FieldExpObj_SetAnim(work->expObj, 0, 0, i, FALSE);
     }
     for (i = 1; i <= 4; i++) {
         u16 actor = i;

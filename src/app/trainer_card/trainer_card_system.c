@@ -66,7 +66,7 @@ typedef struct {
     u32 heapId;
     u32 unk04;
     GameProcManager *procMgr;
-    PMSSelectParam greeting;
+    EasyChatSelectParam greeting;
     TrainerCardMedalParam medal;
     TrainerCardParam *param;
     // The card's unionView when the screen opened
@@ -80,13 +80,13 @@ static BOOL TrainerCardSystem_Init(GameProc *proc, u32 *state, void *param, void
 static BOOL TrainerCardSystem_Exit(GameProc *proc, u32 *state, void *param, void *work);
 
 // The order of the declarations gives the order of the tables, which MWCC sorts by size
-const GameProcFunctions TRCARD_SYS_PROC_FUNCTIONS = {
+const GameProcFunctions TRAINER_CARD_SYSTEM_PROC_FUNCTIONS = {
     TrainerCardSystem_Init,
     TrainerCardSystem_Main,
     TrainerCardSystem_Exit,
 };
 
-const GameProcFunctions TRCARD_SYS_VIEW_PROC_FUNCTIONS = {
+const GameProcFunctions TRAINER_CARD_SYSTEM_VIEW_PROC_FUNCTIONS = {
     TrainerCardSystem_InitView,
     TrainerCardSystem_Main,
     TrainerCardSystem_ExitView,
@@ -124,7 +124,7 @@ static u32 TrainerCardData_SumRecords(GameRecords *records, u32 row, u32 max);
 
 // Runs the screen's proc manager, and frees it when the screen has ended
 static BOOL TrainerCardSystem_UpdateProcManager(GameProcManager **procMgr) {
-    if (*procMgr != NULL && GFL_ProcMgrUpdate(*procMgr) == FALSE) {
+    if (*procMgr != NULL && GFL_ProcManagerUpdate(*procMgr) == FALSE) {
         FreeGameProcManager(*procMgr);
         *procMgr = NULL;
         return TRUE;
@@ -205,7 +205,7 @@ static BOOL TrainerCardSystem_Exit(GameProc *proc, u32 *state, void *param, void
         u32 value = PlayerInfo_GetUnionView(GetGameDataPlayerInfo(cardParam->gameData));
 
         if (wk->startUnionView != value) {
-            GameBeaconSys_SetTrainerView(value);
+            GameBeaconSystem_SetTrainerView(value);
         }
     }
     cardParam->result = wk->param->result;
@@ -229,11 +229,11 @@ static u32 TrainerCardSystem_SequenceStart(TrainerCardSystemWork *wk, TrainerCar
     switch (param->appParam) {
     case TRAINER_CARD_START_DEFAULT:
         break;
-    case TRCARD_START_FRONT:
+    case TRAINER_CARD_START_FRONT:
         return TRAINER_CARD_SEQUENCE_CARD;
-    case TRCARD_START_BACK:
+    case TRAINER_CARD_START_BACK:
         return TRAINER_CARD_SEQUENCE_CARD;
-    case TRCARD_START_BADGES:
+    case TRAINER_CARD_START_BADGES:
         return TRAINER_CARD_SEQUENCE_OTHER;
     }
     return TRAINER_CARD_SEQUENCE_CARD;
@@ -268,7 +268,7 @@ static u32 TrainerCardSystem_SequenceGreeting(TrainerCardSystemWork *wk) {
         wk->procMgr = CreateGameProcManager(wk->heapId);
     }
     wk->greeting.save = GameData_GetSaveControl(wk->param->gameData);
-    QueueGameProc(wk->procMgr, OVERLAY_ID(185), &PMS_SELECT_PROC_FUNCTIONS, &wk->greeting);
+    QueueGameProc(wk->procMgr, OVERLAY_ID(185), &EASY_CHAT_SELECT_PROC_FUNCTIONS, &wk->greeting);
     return TRAINER_CARD_SEQUENCE_GREETING_WAIT;
 }
 
@@ -282,7 +282,7 @@ static u32 TrainerCardSystem_SequenceGreetingWait(TrainerCardSystemWork *wk) {
         cgear = getCGearDataBlkAddress(GameData_GetSaveControl(wk->param->gameData));
         wk->param->shownData->greeting = *wk->greeting.result;
         CGearPhrases_Set(cgear, 0, wk->greeting.result);
-        GameBeaconSys_SetCGearRecord(wk->greeting.result);
+        GameBeaconSystem_SetCGearRecord(wk->greeting.result);
     }
     return TRAINER_CARD_SEQUENCE_CARD;
 }
@@ -309,7 +309,7 @@ static u32 TrainerCardSystem_SequenceOtherWait(TrainerCardSystemWork *wk) {
 void TrainerCardData_FillExtras(TrainerCardData *data, GameData *gameData, HeapID heapId) {
     SaveControl *save;
     MedalBox *box;
-    WbtSave *wbt;
+    WbtSave *worldTournament;
     JoinAvenueInfo *avenue;
     GameRecords *records;
     FunfestSave *funfest;
@@ -322,10 +322,10 @@ void TrainerCardData_FillExtras(TrainerCardData *data, GameData *gameData, HeapI
 
     save = GameData_GetSaveControl(gameData);
     box = SaveControl_GetMedalBox(save);
-    wbt = TrialHouseSave_GetWbtSave(save);
+    worldTournament = TrialHouseSave_GetWorldTournamentSave(save);
     avenue = JoinAvenue_GetInfo(SaveControl_GetJoinAvenue(save));
     records = getTrainerCardInfoBlkAddress(save);
-    funfest = FestRecords_GetFromSave(save);
+    funfest = FunfestRecords_GetFromSave(save);
     data->lastMedal = MedalBox_GetLastMedal(box);
     data->medalCount = MedalBox_GetObtainedCount(box, 0);
     data->medalRank = MedalBox_GetRank(box);
@@ -336,7 +336,7 @@ void TrainerCardData_FillExtras(TrainerCardData *data, GameData *gameData, HeapI
         data->medalDay = day;
     }
     for (i = 0; i < 29; i++) {
-        wins += WbtSave_GetCount(wbt, i);
+        wins += WorldTournamentSave_GetCount(worldTournament, i);
     }
     if (wins > 9999) {
         wins = 9999;
@@ -345,7 +345,7 @@ void TrainerCardData_FillExtras(TrainerCardData *data, GameData *gameData, HeapI
     data->movieShoots = RecordGet(records, 0x83);
     JoinAvenue_GetParam(avenue, JOIN_AVE_INFO_NAME, data->avenueName);
     data->recommendedCustomers = RecordGet(records, 0x7f);
-    data->funfestMissions = FestRecords_GetCompleted(funfest);
+    data->funfestMissions = FunfestRecords_GetCompleted(funfest);
     eventWork = GameData_GetEventWork(gameData);
     if (data->pwtWins != 0) {
         data->showPwtWins = TRUE;
@@ -371,8 +371,8 @@ static u32 TrainerCardSystem_SequenceMedal(TrainerCardSystemWork *wk) {
     }
     wk->medal.mode = 1;
     wk->medal.heapId = wk->heapId;
-    wk->medal.name = GFL_StrBufCreate(16, wk->heapId);
-    GFL_StrBufLoadString(wk->medal.name, wk->param->shownData->name);
+    wk->medal.name = GFL_StringBufCreate(16, wk->heapId);
+    GFL_StringBufLoadString(wk->medal.name, wk->param->shownData->name);
     wk->medal.medal = wk->param->data->lastMedal;
     wk->medal.medalCount = wk->param->data->medalCount;
     wk->medal.rank = wk->param->data->medalRank;
@@ -387,7 +387,7 @@ static u32 TrainerCardSystem_SequenceMedalWait(TrainerCardSystemWork *wk) {
     if (!TrainerCardSystem_UpdateProcManager(&wk->procMgr)) {
         return TRAINER_CARD_SEQUENCE_MEDAL_WAIT;
     }
-    GFL_StrBufFree(wk->medal.name);
+    GFL_StringBufFree(wk->medal.name);
     if (wk->medal.result == 1) {
         wk->param->result = 1;
         return TRAINER_CARD_SEQUENCE_END;
@@ -438,7 +438,7 @@ void TrainerCardData_Fill(TrainerCardData *data, GameData *gameData, BOOL isSnap
         data->name[3] = 'a';
         data->name[4] = 'm';
         data->name[5] = 'e';
-        data->name[6] = GFL_StrBufGetTerminator();
+        data->name[6] = GFL_StringBufGetTerminator();
     }
     data->stars = TrainerCard_CountStars(gameData);
     data->gender = getTrainerGender(playerInfo);
@@ -505,7 +505,7 @@ void TrainerCardData_Fill(TrainerCardData *data, GameData *gameData, BOOL isSnap
         GetUnlockedPassPowerCount(passPowerData, GameData_GetMyPassPowerLevels(gameData), passPowerFlags);
     PassPowerData_Free(passPowerData);
     data->musicalPerformances = TrainerCardData_SumRecords(records, 8, 9999);
-    data->palParkHighScore = TrainerGameInfo_GetPalParkHighScore(card);
+    data->paletteParkHighScore = TrainerGameInfo_GetPaletteParkHighScore(card);
     data->battleTestHighScore = RecordGetTrialHousePoints(records);
     data->battleTestRank = RecordGetTrialHouseRank(records);
     data->cgearOn = CGearSettings_IsOn(CGearSettings_GetFromGameData(gameData));
@@ -560,22 +560,22 @@ u32 TrainerCard_CountStars(GameData *gameData) {
     BSubwayScoreData *battleSubway = GameData_GetBSubwayScoreData(gameData);
     MusicalSave *musical = getMusicalInfoBlkAddress(gameData);
     PassPowerLevel *levels = GameData_GetMyPassPowerLevels(gameData);
-    PokewoodSave *pokewood = PokewoodSave_Get(gameData);
-    WbtSave *wbt = TrialHouseSave_GetWbtSave(save);
+    PokewoodSave *pokestar = PokestarSave_Get(gameData);
+    WbtSave *worldTournament = TrialHouseSave_GetWorldTournamentSave(save);
 
     if (EventWork_FlagGet(GameData_GetEventWork(gameData), 0x960)) {
         stars++;
     }
-    if (PokeDex_IsCompleteNational(GameData_GetPokedex(gameData))) {
+    if (PokemonDex_IsCompleteNational(GameData_GetPokedex(gameData))) {
         stars++;
     }
     if (PassPowerLevel_GetWhite(levels) >= 30 && PassPowerLevel_GetBlack(levels) >= 30) {
         stars++;
     }
-    if (WbtSave_GetCount(wbt, 17) != 0) {
+    if (WorldTournamentSave_GetCount(worldTournament, 17) != 0) {
         stars++;
     }
-    if ((int)PokewoodSave_CountFlags(pokewood, POKEWOOD_FLAG_LIST_UNLOCKED) >= POKEWOOD_MOVIE_COUNT) {
+    if ((int)PokestarSave_CountFlags(pokestar, POKESTAR_FLAG_LIST_UNLOCKED) >= POKESTAR_MOVIE_COUNT) {
         stars++;
     }
     return stars;

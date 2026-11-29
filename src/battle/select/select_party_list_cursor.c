@@ -9,10 +9,10 @@
 
 static void BattlePartyListCursor_SetVisible(BPlistWork *work, BOOL visible);
 static void BattlePartyListCursor_Put(BPlistWork *work, int pos);
-static void BattlePartyListCursor_CallbackCursorOn(void *work, int pos, int prevPos);
-static void BattlePartyListCursor_CallbackCursorOff(void *work, int pos, int prevPos);
-static void BattlePartyListCursor_CallbackTouch(void *work, int pos, int prevPos);
-static void BattlePartyListCursor_CallbackMove(void *work, int pos, int prevPos);
+static void BattlePartyListCursor_CallbackCursorOn(void *work, int pos, int previousPosition);
+static void BattlePartyListCursor_CallbackCursorOff(void *work, int pos, int previousPosition);
+static void BattlePartyListCursor_CallbackTouch(void *work, int pos, int previousPosition);
+static void BattlePartyListCursor_CallbackMove(void *work, int pos, int previousPosition);
 
 // The positions of each page; pages 0 and 8 share the party's
 static const CursorMoveData sBattlePartyListPartyCursorPositions[8] = {
@@ -457,19 +457,19 @@ static void BattlePartyListCursor_Put(BPlistWork *work, int pos) {
     BattleAppCursor_SetPosition(work->cursor, CursorMove_GetData(work->cursorMove, pos));
 }
 
-static void BattlePartyListCursor_CallbackCursorOn(void *work, int pos, int prevPos) {
+static void BattlePartyListCursor_CallbackCursorOn(void *work, int pos, int previousPosition) {
     BattlePartyListCursor_Put(work, pos);
     BattlePartyListCursor_SetVisible(work, TRUE);
 }
 
-static void BattlePartyListCursor_CallbackCursorOff(void *work, int pos, int prevPos) {
+static void BattlePartyListCursor_CallbackCursorOff(void *work, int pos, int previousPosition) {
     BattlePartyListCursor_SetVisible(work, FALSE);
 }
 
-static void BattlePartyListCursor_CallbackTouch(void *work, int pos, int prevPos) {
+static void BattlePartyListCursor_CallbackTouch(void *work, int pos, int previousPosition) {
     BattlePartyListCursor_SetVisible(work, FALSE);
 }
 
-static void BattlePartyListCursor_CallbackMove(void *work, int pos, int prevPos) {
+static void BattlePartyListCursor_CallbackMove(void *work, int pos, int previousPosition) {
     BattlePartyListCursor_Put(work, pos);
 }

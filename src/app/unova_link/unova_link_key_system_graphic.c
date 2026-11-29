@@ -51,7 +51,7 @@ static void KeySystemGraphicBG_Init(KeySystemGraphicBG *bg, HeapID heapId);
 static void KeySystemGraphicBG_Free(KeySystemGraphicBG *bg);
 static void KeySystemGraphicBG_Update(KeySystemGraphicBG *bg);
 static void KeySystemGraphicBG_VBlank(KeySystemGraphicBG *bg);
-static void KeySystemGraphicCellActor_Init(KeySystemGraphicCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+static void KeySystemGraphicCellActor_Init(KeySystemGraphicCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
                                            HeapID heapId);
 static void KeySystemGraphicCellActor_Free(KeySystemGraphicCellActor *cellActor);
 static void KeySystemGraphicCellActor_Update(KeySystemGraphicCellActor *cellActor);
@@ -66,10 +66,10 @@ static const VecFx32 sCameraTarget = { 0, 0, 0 };
 static const VecFx32 sCameraUpVector = { 0, FX32_ONE, 0 };
 static const VecFx32 sCameraPosition = { 0, 0, FX32_CONST(70) };
 
-static const BGSysLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
-static const ClActSysSetup sClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const BGSystemLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static const CellActorSystemSetup sCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
 
-static const ClActSurfaceSetup sSurfaceSetups[] = {
+static const CellActorSurfaceSetup sSurfaceSetups[] = {
     { 0, 0, 256, 192, 0, 0 },
     { 0, 0, 256, 192, 1, 0 },
 };
@@ -81,7 +81,7 @@ static const Light sLights[] = {
     { { 0, -FX16_ONE, 0 }, GX_RGB(16, 16, 16) },
 };
 
-static const BGSysVRAMConfig sVRAMConfig = {
+static const BGSystemVRAMConfig sVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,        GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_0_D,   GX_VRAM_TEXPLTT_0_F,     GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -129,7 +129,7 @@ static const KeySystemBGSetup sBGSetups[] = {
 static void KeySystemGraphic_G3DInit(void) {
     u32 i;
 
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
     G2_SetBG0Priority(0);
     G3X_SetShading(GX_SHADING_HIGHLIGHT);
     G3X_AntiAlias(FALSE);
@@ -140,9 +140,9 @@ static void KeySystemGraphic_G3DInit(void) {
     G3X_SetClearColor(GX_RGB(0, 0, 0), 0, 0x7fff, 63, FALSE);
     G3_ViewPort(0, 0, 255, 191);
     for (i = 0; i < NELEMS(sLights); i++) {
-        GFL_G3DSysLightSet(i, &sLights[i]);
+        GFL_G3DSystemLightSet(i, &sLights[i]);
     }
-    GFL_G3DSysSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_Z);
+    GFL_G3DSystemSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_Z);
 }
 
 KeySystemGraphic *KeySystemGraphic_Create(u32 layout, HeapID heapId) {
@@ -154,12 +154,12 @@ KeySystemGraphic *KeySystemGraphic_Create(u32 layout, HeapID heapId) {
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sVRAMConfig);
-    GFL_BGSysSetDisplayLayout(layout);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(layout);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     KeySystemGraphicBG_Init(&graphic->bg, heapId);
     KeySystemGraphicCellActor_Init(&graphic->cellActor, &sVRAMConfig, heapId);
@@ -198,17 +198,17 @@ CellActorUnit *KeySystemGraphic_GetCellActorUnit(KeySystemGraphic *graphic) {
 }
 
 void KeySystemGraphic_Set3D(KeySystemGraphic *graphic, u32 mode) {
-    BGSysLCDConfig lcdConfig;
+    BGSystemLCDConfig lcdConfig;
 
     switch (mode) {
     case KEY_SYSTEM_GRAPHIC_3D_OFF:
         KeySystemG3dSystem_Free(&graphic->g3d);
-        GFL_BGSysSetLCDConfig(&sLCDConfig);
+        GFL_BGSystemSetLCDConfig(&sLCDConfig);
         break;
     case KEY_SYSTEM_GRAPHIC_3D_ON:
         lcdConfig = sLCDConfig;
         lcdConfig.bg0Is3D = GX_BG0_AS_3D;
-        GFL_BGSysSetLCDConfig(&lcdConfig);
+        GFL_BGSystemSetLCDConfig(&lcdConfig);
         KeySystemG3dSystem_Init(&graphic->g3d, graphic->heapId);
         break;
     }
@@ -225,13 +225,13 @@ static void KeySystemGraphicBG_Init(KeySystemGraphicBG *bg, HeapID heapId) {
     u32 i;
 
     MI_CpuFill8(bg, 0, sizeof(KeySystemGraphicBG));
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sLCDConfig);
     for (i = 0; i < NELEMS(sBGSetups); i++) {
-        GFL_BGSysCreateBG(sBGSetups[i].bg, &sBGSetups[i].setup, sBGSetups[i].mode);
-        GFL_BGSysClearBG(sBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sBGSetups[i].bg, sBGSetups[i].enabled);
+        GFL_BGSystemCreateBG(sBGSetups[i].bg, &sBGSetups[i].setup, sBGSetups[i].mode);
+        GFL_BGSystemClearBG(sBGSetups[i].bg);
+        GFL_BGSystemSetBGEnabled(sBGSetups[i].bg, sBGSetups[i].enabled);
     }
 }
 
@@ -239,10 +239,10 @@ static void KeySystemGraphicBG_Free(KeySystemGraphicBG *bg) {
     u32 i;
 
     for (i = 0; i < NELEMS(sBGSetups); i++) {
-        GFL_BGSysReleaseBG(sBGSetups[i].bg);
+        GFL_BGSystemReleaseBG(sBGSetups[i].bg);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     MI_CpuFill8(bg, 0, sizeof(KeySystemGraphicBG));
 }
 
@@ -250,34 +250,34 @@ static void KeySystemGraphicBG_Update(KeySystemGraphicBG *bg) {
 }
 
 static void KeySystemGraphicBG_VBlank(KeySystemGraphicBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
-static void KeySystemGraphicCellActor_Init(KeySystemGraphicCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+static void KeySystemGraphicCellActor_Init(KeySystemGraphicCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
                                            HeapID heapId) {
     MI_CpuFill8(cellActor, 0, sizeof(KeySystemGraphicCellActor));
-    ClActSys_Create(&sClActSetup, vramConfig, heapId);
-    cellActor->unit = ClActUnit_Create(32, 0, heapId);
-    cellActor->renderer = ClActRenderer_Create(sSurfaceSetups, NELEMS(sSurfaceSetups), heapId);
-    ClActUnit_SetRenderer(cellActor->unit, cellActor->renderer);
-    ClActRenderer_SetCulling(cellActor->renderer, TRUE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&sCellActorSetup, vramConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(32, 0, heapId);
+    cellActor->renderer = CellActorRenderer_Create(sSurfaceSetups, NELEMS(sSurfaceSetups), heapId);
+    CellActorUnit_SetRenderer(cellActor->unit, cellActor->renderer);
+    CellActorRenderer_SetCulling(cellActor->renderer, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void KeySystemGraphicCellActor_Free(KeySystemGraphicCellActor *cellActor) {
-    ClActRenderer_Delete(cellActor->renderer);
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorRenderer_Delete(cellActor->renderer);
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(KeySystemGraphicCellActor));
 }
 
 static void KeySystemGraphicCellActor_Update(KeySystemGraphicCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void KeySystemGraphicCellActor_VBlank(KeySystemGraphicCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static CellActorUnit *KeySystemGraphicCellActor_GetUnit(KeySystemGraphicCellActor *cellActor) {
@@ -286,7 +286,7 @@ static CellActorUnit *KeySystemGraphicCellActor_GetUnit(KeySystemGraphicCellActo
 
 static void KeySystemG3dSystem_Init(KeySystemG3dSystem *g3d, HeapID heapId) {
     MI_CpuFill8(g3d, 0, sizeof(KeySystemG3dSystem));
-    GFL_G3DSysCreate(FALSE, 1, 0, 1, 0, heapId, KeySystemGraphic_G3DInit);
+    GFL_G3DSystemCreate(FALSE, 1, 0, 1, 0, heapId, KeySystemGraphic_G3DInit);
     g3d->camera =
         GFL_G3DCameraCreate(G3DCAM_PROJECTION_ORTHO, FX32_CONST(24), -FX32_CONST(24), -FX32_CONST(32), FX32_CONST(32),
                             FX32_ONE, FX32_CONST(1024), 0, &sCameraPosition, &sCameraUpVector, &sCameraTarget, heapId);
@@ -297,21 +297,21 @@ static void KeySystemG3dSystem_Init(KeySystemG3dSystem *g3d, HeapID heapId) {
 static void KeySystemG3dSystem_Free(KeySystemG3dSystem *g3d) {
     Particle_Free();
     GFL_G3DCameraFree(g3d->camera);
-    GFL_G3DSysFree();
+    GFL_G3DSystemFree();
     MI_CpuFill8(g3d, 0, sizeof(KeySystemG3dSystem));
 }
 
 static void KeySystemG3dSystem_Begin(KeySystemG3dSystem *g3d) {
     if (g3d->active) {
-        GFL_G3DSysReset();
+        GFL_G3DSystemReset();
         GFL_G3DCameraFlush(g3d->camera);
-        GFL_G3DSysMtxViewFlush();
+        GFL_G3DSystemMtxViewFlush();
         Particle_DrawAndUpdateAll();
     }
 }
 
 static void KeySystemG3dSystem_End(KeySystemG3dSystem *g3d) {
     if (g3d->active) {
-        GFL_G3DSysReqSwapBuffers();
+        GFL_G3DSystemRequestSwapBuffers();
     }
 }

@@ -427,7 +427,7 @@ u32 TrainerData_GetParam(int trainerId, TrainerDataParam param) {
     return value;
 }
 
-BOOL TrainerMsg_CheckExists(int trainerId, u32 msgId, HeapID heapId) {
+BOOL TrainerMessage_CheckExists(int trainerId, u32 msgId, HeapID heapId) {
     ArcTool *handle;
     u32 size;
     u16 offset;
@@ -435,9 +435,9 @@ BOOL TrainerMsg_CheckExists(int trainerId, u32 msgId, HeapID heapId) {
     BOOL exists = FALSE;
 
     if (TrainerUtil_IsIDBattleInst(trainerId) == FALSE) {
-        size = GFL_ArcSysGetDataLength(ARCID_TRTBL, 0);
-        GFL_ArcSysReadRange(&offset, ARCID_TRTBLOFS, 0, trainerId * 2, sizeof(offset));
-        handle = GFL_ArcSysCreateFileHandle(ARCID_TRTBL, heapId);
+        size = GFL_ArcSystemGetDataLength(ARCID_TRTBL, 0);
+        GFL_ArcSystemReadRange(&offset, ARCID_TRTBLOFS, 0, trainerId * 2, sizeof(offset));
+        handle = GFL_ArcSystemCreateFileHandle(ARCID_TRTBL, heapId);
         while (offset != size) {
             GFL_ArcToolReadRange(handle, 0, offset, sizeof(pair), pair);
             if (pair[0] == trainerId && pair[1] == msgId) {
@@ -456,7 +456,7 @@ BOOL TrainerMsg_CheckExists(int trainerId, u32 msgId, HeapID heapId) {
     return exists;
 }
 
-void TrainerMsg_Load(int trainerId, u32 msgId, StrBuf *stringBuffer, HeapID heapId) {
+void TrainerMessage_Load(int trainerId, u32 msgId, StrBuf *stringBuffer, HeapID heapId) {
     ArcTool *handle;
     MsgData *msgData;
     u32 size;
@@ -466,63 +466,63 @@ void TrainerMsg_Load(int trainerId, u32 msgId, StrBuf *stringBuffer, HeapID heap
     u8 battleInst = TrainerUtil_IsIDBattleInst(trainerId);
 
     if (battleInst == FALSE) {
-        msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TRMSG_FILE, heapId);
-        size = GFL_ArcSysGetDataLength(ARCID_TRTBL, 0);
-        offsetsSize = GFL_ArcSysGetDataLength(ARCID_TRTBLOFS, 0);
+        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TRMSG_FILE, heapId);
+        size = GFL_ArcSystemGetDataLength(ARCID_TRTBL, 0);
+        offsetsSize = GFL_ArcSystemGetDataLength(ARCID_TRTBLOFS, 0);
         if (offsetsSize < trainerId * 2) {
-            GFL_StrBufClear(stringBuffer);
-            GFL_MsgDataFree(msgData);
+            GFL_StringBufClear(stringBuffer);
+            GFL_MessageDataFree(msgData);
             return;
         }
-        GFL_ArcSysReadRange(&offset, ARCID_TRTBLOFS, 0, trainerId * 2, sizeof(offset));
-        handle = GFL_ArcSysCreateFileHandle(ARCID_TRTBL, heapId);
+        GFL_ArcSystemReadRange(&offset, ARCID_TRTBLOFS, 0, trainerId * 2, sizeof(offset));
+        handle = GFL_ArcSystemCreateFileHandle(ARCID_TRTBL, heapId);
         while (offset != size) {
             GFL_ArcToolReadRange(handle, 0, offset, sizeof(pair), pair);
             if (pair[0] == trainerId && pair[1] == msgId) {
-                GFL_MsgDataLoadStrbuf(msgData, offset / sizeof(pair), stringBuffer);
+                GFL_MessageDataLoadStringBuffer(msgData, offset / sizeof(pair), stringBuffer);
                 break;
             }
             offset += sizeof(pair);
         }
         GFL_ArcToolFree(handle);
-        GFL_MsgDataFree(msgData);
+        GFL_MessageDataFree(msgData);
         if (offset == size) {
-            GFL_StrBufClear(stringBuffer);
+            GFL_StringBufClear(stringBuffer);
         }
     } else if (battleInst == TRUE) {
         msgData = NULL;
         switch (msgId) {
         case TRMSG_START:
-            msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TRMSG_BATTLE_INST_START_FILE, heapId);
+            msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TRMSG_BATTLE_INST_START_FILE, heapId);
             break;
         case TRMSG_LOSE:
-            msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TRMSG_BATTLE_INST_LOSE_FILE, heapId);
+            msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TRMSG_BATTLE_INST_LOSE_FILE, heapId);
             break;
         }
         if (msgData != NULL) {
-            GFL_MsgDataLoadStrbuf(msgData, trainerId - TRAINER_ID_BATTLE_INST_START, stringBuffer);
-            GFL_MsgDataFree(msgData);
+            GFL_MessageDataLoadStringBuffer(msgData, trainerId - TRAINER_ID_BATTLE_INST_START, stringBuffer);
+            GFL_MessageDataFree(msgData);
         }
     }
 }
 
 static void TrainerData_ReadTrainerData(int trainerId, TrainerData *data) {
     if (trainerId < TRAINER_ID_BATTLE_INST_START) {
-        GFL_ArcSysRead(data, ARCID_TRDATA, trainerId);
+        GFL_ArcSystemRead(data, ARCID_TRDATA, trainerId);
     } else {
         int id = trainerId - TRAINER_ID_BATTLE_INST_START;
 
         if (id >= TRDATA_BATTLE_INST_GROUP_START &&
             id < TRDATA_BATTLE_INST_GROUP_START + TRDATA_BATTLE_INST_GROUP_COUNT) {
-            GFL_ArcSysRead(data, ARCID_TRDATA, TRDATA_BATTLE_INST_GROUP_FILE);
+            GFL_ArcSystemRead(data, ARCID_TRDATA, TRDATA_BATTLE_INST_GROUP_FILE);
         } else {
-            GFL_ArcSysRead(data, ARCID_TRDATA, TRDATA_BATTLE_INST_FILE);
+            GFL_ArcSystemRead(data, ARCID_TRDATA, TRDATA_BATTLE_INST_FILE);
         }
     }
 }
 
 static void TrainerData_ReadParty(int trainerId, void *party) {
-    GFL_ArcSysRead(party, ARCID_TRPOKE, trainerId);
+    GFL_ArcSystemRead(party, ARCID_TRPOKE, trainerId);
 }
 
 u8 TrainerClass_GetSex(u32 trainerClass) {
@@ -600,16 +600,17 @@ void TrainerUtil_LoadTrainer(GameData *gameData, int trainerId, BtlSetupTrainer 
     trainer->trainerClass = data->trainerClass;
     trainer->aiFlags = data->aiFlags;
     if (trainer->trainerClass == TRAINER_CLASS_PKMN_TRAINER_RIVAL) {
-        GFL_StrBufLoadString(trainer->name, getPtrToRivalName(getHollow_RivalData(GameData_GetSaveControl(gameData))));
+        GFL_StringBufLoadString(trainer->name,
+                                getPtrToRivalName(getHollow_RivalData(GameData_GetSaveControl(gameData))));
     } else {
-        MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TRNAME_FILE, heapId);
+        MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TRNAME_FILE, heapId);
 
-        GFL_MsgDataLoadStrbuf(msgData, trainerId, trainer->name);
-        GFL_MsgDataFree(msgData);
+        GFL_MessageDataLoadStringBuffer(msgData, trainerId, trainer->name);
+        GFL_MessageDataFree(msgData);
     }
     MIi_CpuCopy16(data->items, trainer->items, sizeof(trainer->items));
-    PMSData_Clear(&trainer->winWords);
-    PMSData_Clear(&trainer->loseWords);
+    EasyChatData_Clear(&trainer->windowWords);
+    EasyChatData_Clear(&trainer->loseWords);
     GFL_HeapFree(data);
 }
 
@@ -627,10 +628,10 @@ void TrainerUtil_LoadParty(int trainerId, PokeParty *party, HeapID heapId) {
     int i;
     int j;
 
-    PokeParty_InitCore(party, 6);
+    PokemonParty_InitCore(party, 6);
     data = GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(TrainerData), FALSE, "tr_tool.c", 573);
     pokes = GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(TrainerPokemonItemMoves) * 6, FALSE, "tr_tool.c", 574);
-    pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokeParty_GetPkmRawSize(), FALSE, "tr_tool.c", 575);
+    pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokemonParty_GetPkmRawSize(), FALSE, "tr_tool.c", 575);
     TrainerData_ReadTrainerData(trainerId, data);
     TrainerData_ReadParty(trainerId, pokes);
     // BUG: TrainerUtil_CalculationBasePID only changes the PID base for a Pokémon that asks for a sex or an ability,
@@ -657,10 +658,10 @@ void TrainerUtil_LoadParty(int trainerId, PokeParty *party, HeapID heapId) {
             }
             rnd = (rnd << 8) + pidBase;
             iv = poke[i].difficulty * 31 / 255;
-            PokeParty_CreatePkm(pkm, poke[i].species, poke[i].level, PKM_ID_NOT_SHINY, PACK_IVS(iv, iv, iv, iv, iv, iv),
-                                rnd);
+            PokemonParty_CreatePkm(pkm, poke[i].species, poke[i].level, PKM_ID_NOT_SHINY,
+                                   PACK_IVS(iv, iv, iv, iv, iv, iv), rnd);
             TrainerUtil_SetupPkm(trainerId, pkm, poke[i].form, poke[i].genderAbility);
-            PokeParty_AddPkm(party, pkm);
+            PokemonParty_AddPkm(party, pkm);
         }
         break;
     }
@@ -680,13 +681,13 @@ void TrainerUtil_LoadParty(int trainerId, PokeParty *party, HeapID heapId) {
             }
             rnd = (rnd << 8) + pidBase;
             iv = poke[i].base.difficulty * 31 / 255;
-            PokeParty_CreatePkm(pkm, poke[i].base.species, poke[i].base.level, PKM_ID_NOT_SHINY,
-                                PACK_IVS(iv, iv, iv, iv, iv, iv), rnd);
+            PokemonParty_CreatePkm(pkm, poke[i].base.species, poke[i].base.level, PKM_ID_NOT_SHINY,
+                                   PACK_IVS(iv, iv, iv, iv, iv, iv), rnd);
             for (j = 0; j < 4; j++) {
-                PokeParty_SetMove(pkm, poke[i].moves[j], j);
+                PokemonParty_SetMove(pkm, poke[i].moves[j], j);
             }
             TrainerUtil_SetupPkm(trainerId, pkm, poke[i].base.form, poke[i].base.genderAbility);
-            PokeParty_AddPkm(party, pkm);
+            PokemonParty_AddPkm(party, pkm);
         }
         break;
     }
@@ -706,11 +707,11 @@ void TrainerUtil_LoadParty(int trainerId, PokeParty *party, HeapID heapId) {
             }
             rnd = (rnd << 8) + pidBase;
             iv = poke[i].base.difficulty * 31 / 255;
-            PokeParty_CreatePkm(pkm, poke[i].base.species, poke[i].base.level, PKM_ID_NOT_SHINY,
-                                PACK_IVS(iv, iv, iv, iv, iv, iv), rnd);
-            PokeParty_SetParam(pkm, PKM_PARAM_ITEM, poke[i].item);
+            PokemonParty_CreatePkm(pkm, poke[i].base.species, poke[i].base.level, PKM_ID_NOT_SHINY,
+                                   PACK_IVS(iv, iv, iv, iv, iv, iv), rnd);
+            PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, poke[i].item);
             TrainerUtil_SetupPkm(trainerId, pkm, poke[i].base.form, poke[i].base.genderAbility);
-            PokeParty_AddPkm(party, pkm);
+            PokemonParty_AddPkm(party, pkm);
         }
         break;
     }
@@ -730,14 +731,14 @@ void TrainerUtil_LoadParty(int trainerId, PokeParty *party, HeapID heapId) {
             }
             rnd = (rnd << 8) + pidBase;
             iv = poke[i].base.difficulty * 31 / 255;
-            PokeParty_CreatePkm(pkm, poke[i].base.species, poke[i].base.level, PKM_ID_NOT_SHINY,
-                                PACK_IVS(iv, iv, iv, iv, iv, iv), rnd);
-            PokeParty_SetParam(pkm, PKM_PARAM_ITEM, poke[i].item);
+            PokemonParty_CreatePkm(pkm, poke[i].base.species, poke[i].base.level, PKM_ID_NOT_SHINY,
+                                   PACK_IVS(iv, iv, iv, iv, iv, iv), rnd);
+            PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, poke[i].item);
             for (j = 0; j < 4; j++) {
-                PokeParty_SetMove(pkm, poke[i].moves[j], j);
+                PokemonParty_SetMove(pkm, poke[i].moves[j], j);
             }
             TrainerUtil_SetupPkm(trainerId, pkm, poke[i].base.form, poke[i].base.genderAbility);
-            PokeParty_AddPkm(party, pkm);
+            PokemonParty_AddPkm(party, pkm);
         }
         break;
     }
@@ -779,27 +780,27 @@ static void TrainerUtil_SetupPkm(int trainerId, PartyPkm *pkm, u32 form, u8 gend
     int i;
     u32 ability;
 
-    species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
     for (i = 0; i < 4; i++) {
-        if (PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL) == MOVE_FRUSTRATION) {
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL) == MOVE_FRUSTRATION) {
             happiness = 0;
         }
     }
-    PokeParty_SetParam(pkm, PKM_PARAM_HAPPINESS, happiness);
-    PokeParty_SetParam(pkm, PKM_PARAM_FORM, form);
+    PokemonParty_SetParam(pkm, PKM_PARAM_HAPPINESS, happiness);
+    PokemonParty_SetParam(pkm, PKM_PARAM_FORM, form);
 
     ability = genderAbility & 0xf0;
     if (ability == 0x30) {
-        PokeParty_SetHiddenAbil(pkm, species, form);
+        PokemonParty_SetHiddenAbil(pkm, species, form);
     } else if (ability != 0) {
         u32 param = PERSONAL_ABILITY_1;
 
         if (PML_PersonalGetParamSingle(species, form, PERSONAL_ABILITY_2) != 0 && ability == 0x20) {
             param = PERSONAL_ABILITY_2;
         }
-        PokeParty_SetParam(pkm, PKM_PARAM_ABILITY, PML_PersonalGetParamSingle(species, form, param));
+        PokemonParty_SetParam(pkm, PKM_PARAM_ABILITY, PML_PersonalGetParamSingle(species, form, param));
     }
-    PokeParty_SetNature(pkm, (u8)(((int)PokeParty_GetParam(pkm, PKM_PARAM_PID, NULL) >> 8) % 25));
+    PokemonParty_SetNature(pkm, (u8)(((int)PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL) >> 8) % 25));
 }
 
 static u8 TrainerUtil_IsIDBattleInst(int trainerId) {

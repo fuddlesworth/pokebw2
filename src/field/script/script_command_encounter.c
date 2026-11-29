@@ -45,7 +45,7 @@ BOOL ScriptCommand_Encounter_CallWildBattle(VM *vm, FieldScriptEnv *env) {
     ScriptWork_GetGameSystem(work);
     fieldWork = ScriptWork_GetFieldWork(work);
     ScriptWork_CallEvent(
-        work, EventWildBattleCall_CreateStatic(Field_GetEncountSystem(fieldWork->field), species, level, 0, flags));
+        work, EventWildBattleCall_CreateStatic(Field_GetEncounterSystem(fieldWork->field), species, level, 0, flags));
     return TRUE;
 }
 
@@ -59,8 +59,8 @@ BOOL ScriptCommand_Encounter_CallWildBattleEx(VM *vm, FieldScriptEnv *env) {
 
     ScriptWork_GetGameSystem(work);
     fieldWork = ScriptWork_GetFieldWork(work);
-    ScriptWork_CallEvent(
-        work, EventWildBattleCall_CreateStatic(Field_GetEncountSystem(fieldWork->field), species, level, form, flags));
+    ScriptWork_CallEvent(work, EventWildBattleCall_CreateStatic(Field_GetEncounterSystem(fieldWork->field), species,
+                                                                level, form, flags));
     return TRUE;
 }
 
@@ -85,16 +85,16 @@ BOOL ScriptCommand_Encounter_PhenomenonGetItemID(VM *vm, FieldScriptEnv *env) {
     Field *field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
     u16 *result = ScriptReadVar(vm, env);
 
-    *result = EffectEncounter_GetItemId(Field_GetEncountSystem(field));
+    *result = EffectEncounter_GetItemId(Field_GetEncounterSystem(field));
     return FALSE;
 }
 
 BOOL ScriptCommand_Encounter_SpawnMovePokemonIfInactive(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    EncountSave *save = SaveControl_GetEncountSave(GameData_GetSaveControl(gameData));
+    EncountSave *save = SaveControl_GetEncounterSave(GameData_GetSaveControl(gameData));
     u8 slot = ScriptReadAny(vm, env);
 
-    if (EncountSave_GetRoamingPkmStatus(save, slot) == FALSE) {
+    if (EncounterSave_GetRoamingPkmStatus(save, slot) == FALSE) {
         EncounterSave_SpawnEntry(gameData, slot);
     }
     return FALSE;
@@ -127,8 +127,8 @@ BOOL ScriptCommand_Encounter_FishingChallengeGetRandomPkm(VM *vm, FieldScriptEnv
 
     result = ScriptReadVar(vm, env);
     season = GameData_GetSeason(gameData);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_ENCOUNTDATA, HEAPID_TAIL(HEAPID_FIELDMAP));
-    species = GFL_HeapAllocate(HEAPID_TAIL(HEAPID_FIELDMAP), 120, TRUE, "scrcmd_encount.c", 261);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_ENCOUNTDATA, HEAPID_TAIL(HEAPID_FIELD_MAP));
+    species = GFL_HeapAllocate(HEAPID_TAIL(HEAPID_FIELD_MAP), 120, TRUE, "scrcmd_encount.c", 261);
     for (i = 0; i < FISHING_CHALLENGE_ZONE_COUNT; i++) {
         if (EncounterData_Load(&encounterData, arc, CHALLENGE_FISHING_ZONES[i], season)) {
             if (encounterData.userData[ENCTYPE_FISHING] != 0) {
@@ -153,21 +153,21 @@ BOOL ScriptCommand_Encounter_FishingChallengeGetRandomPkm(VM *vm, FieldScriptEnv
 BOOL ScriptCommand_Encounter_RepelRearm(VM *vm, FieldScriptEnv *env) {
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    EncountSave *save = SaveControl_GetEncountSave(GameData_GetSaveControl(gameData));
+    EncountSave *save = SaveControl_GetEncounterSave(GameData_GetSaveControl(gameData));
     BagSave *bag = GameData_GetBag(gameData);
-    u16 repel = EncountSave_GetUsedRepelItemID(save);
+    u16 repel = EncounterSave_GetUsedRepelItemID(save);
     u16 *result = ScriptReadVar(vm, env);
 
     if (repel != ITEM_MAX_REPEL && repel != ITEM_SUPER_REPEL && repel != ITEM_REPEL) {
         return FALSE;
     }
-    if (EncountSave_IsRepelDepleted(save)) {
+    if (EncounterSave_IsRepelDepleted(save)) {
         u8 steps = GetItemParam(repel, ITEM_PARAM_HOLD_PARAM, heapId);
 
-        EncountSave_SetRepelSteps(save, steps);
+        EncounterSave_SetRepelSteps(save, steps);
         BagSave_SubItem(bag, repel, 1, heapId);
-        GameBeaconSys_SendItemUse(repel);
-        GFL_SndSEPlay(SEQ_SE_SYS_92);
+        GameBeaconSystem_SendItemUse(repel);
+        GFL_SoundSEPlay(SEQ_SE_SYS_92);
         *result = repel;
     }
     return FALSE;

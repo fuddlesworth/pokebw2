@@ -12,7 +12,7 @@
 #include "system/save_data/save_data_battle_subway.h"
 #include "system/system_easy_chat.h"
 
-// The Battle Subway's work while the player is on the subway, which GameData_GetBSubwayScrWork returns. Overlay 33's
+// The Battle Subway's work while the player is on the subway, which GameData_GetBSubwayScriptWork returns. Overlay 33's
 // bsubway_scr.c and overlay 12 keep it, and script plugin 1 (overlay 50) drives it
 
 // A Pokémon of a Battle Subway Trainer, which genSubwayBattleInstitutePokemon makes a party Pokémon of. The fields are
@@ -31,8 +31,8 @@ struct BSubwayPokemon {
             u32 attack : 5;
             u32 defense : 5;
             u32 speed : 5;
-            u32 spAttack : 5;
-            u32 spDefense : 5;
+            u32 specialAttack : 5;
+            u32 specialDefense : 5;
             u32 unk30 : 2;
         } stat;
     } ivs;
@@ -66,7 +66,7 @@ struct BSubwayTrainer {
     // What the Trainer says before the battle, or a sentence type of 0xffff and a message of file 0x178
     PMSData message;
     // What the Trainer says on winning and on losing
-    u16 winWords[4];
+    u16 windowWords[4];
     u16 loseWords[4];
     BSubwayPokemon pokemon[4];
 };
@@ -123,7 +123,7 @@ struct BSubwayScrWork {
     u16 videoSaveDisabled : 1;
     u16 paddingC_13 : 3;
     u16 winCount;
-    // The header's counter, for BattleRec_FinishAndSaveSlot
+    // The header's counter, for BattleRecord_FinishAndSaveSlot
     u16 videoCounter;
     // The BSUBWAY_COMM_* command to send
     u16 sendCommand;
@@ -144,8 +144,8 @@ struct BSubwayScrWork {
     // Each member's chosen party slot plus 1
     u8 memberChoices[6];
     // The party screen's last index and result
-    u16 pokeSelectIndex;
-    u16 pokeSelectResult;
+    u16 pokemonSelectIndex;
+    u16 pokemonSelectResult;
     u8 pad86[2];
     BSubwayTrainer trainers[2];
     // The partners to pick from on a multi train, their teams, and whether each team was made with rental items
@@ -172,15 +172,15 @@ struct BSubwayScrWork {
     // The script variable that a wait for a timing or a command gets its result in
     u16 resultVarId;
     PlayerInfo partner;
-    // Opaque work the wireless-battle proc ignores (BsubwayScr_GetNameInputEncounterWork)
+    // Opaque work the wireless-battle proc ignores (BattleSubwayScript_GetNameInputEncounterWork)
     u8 nameInputEncounterWork[0x58];
     IrcBattleMatchParam ircMatchParam;
     PokeParty *allocatedBuffer;
     BtlSetup *btlSetup;
-    BtlRecSelParam ov306Param;
-    // BattleRec_FinishAndSaveSlot's steps
-    u16 videoSeq;
-    u16 videoSaveSeq;
+    BattleRecordSelectParam ov306Param;
+    // BattleRecord_FinishAndSaveSlot's steps
+    u16 videoSequence;
+    u16 videoSaveSequence;
 };
 
 // Overlay 12's bsubway_comm.c
@@ -196,58 +196,58 @@ void BSubwayComm_SetRecvMode(BSubwayScrWork *bsw, u8 mode);
 BOOL BSubwayComm_CheckRecv(BSubwayScrWork *bsw, u16 *var);
 // Overlay 12
 // Makes a party of count Pokémon at the level
-void BtlInst_MakeParty(PokeParty *party, const BSubwayPokemon *pkms, u16 level, int count, HeapID heapId);
+void BattleInst_MakeParty(PokeParty *party, const BSubwayPokemon *pkms, u16 level, int count, HeapID heapId);
 // Makes a Pokémon from the file of the Battle Subway's Pokémon arc, with the personality, or one made from id when it
 // is 0, the IVs and, when rentalItem is set, the rental item of the index. Returns the personality
-u32 BtlInst_MakeRomPokemon(BSubwayPokemon *pkm, u32 arcId, u16 file, u32 id, u32 pid, u8 iv, u8 index, BOOL rentalItem,
-                           HeapID heapId);
-void *BtlInst_MakeRomTrainer(BSubwayTrainer *trainer, u32 arcId, u16 trainerId, u16 msgFile, HeapID heapId);
+u32 BattleInst_MakeRomPokemon(BSubwayPokemon *pkm, u32 arcId, u16 file, u32 id, u32 pid, u8 iv, u8 index,
+                              BOOL rentalItem, HeapID heapId);
+void *BattleInst_MakeRomTrainer(BSubwayTrainer *trainer, u32 arcId, u16 trainerId, u16 msgFile, HeapID heapId);
 // Overlay 12's event_bsubway.c
 // The party screen for picking the Pokémon to enter, from the rental party when rental is set
-GameEvent *EventBSubwayPokeSelect_Create(BSubwayScrWork *bsw, GameSystem *gsys, u8 rental);
+GameEvent *EventBSubwayPokemonSelect_Create(BSubwayScrWork *bsw, GameSystem *gsys, u8 rental);
 GameEvent *EventBSubwayBattle_Create(BSubwayScrWork *bsw, GameSystem *gsys, Field *field);
 // The message of a trainer of the train in a balloon over the actor
-GameEvent *EventBSubwayTrainerMsg_Create(BSubwayScrWork *bsw, GameSystem *gsys, int index, u16 actorId, u8 winPos);
+GameEvent *EventBSubwayTrainerMessage_Create(BSubwayScrWork *bsw, GameSystem *gsys, int index, u16 actorId, u8 winPos);
 GameEvent *EventBSubwayRecords_Create(GameSystem *gsys);
 // The message of a saved leader in a balloon over the actor
-GameEvent *EventBSubwayLeaderMsg_Create(GameSystem *gsys, u16 index, u16 actorId);
+GameEvent *EventBSubwayLeaderMessage_Create(GameSystem *gsys, u16 index, u16 actorId);
 
 // Overlay 33's bsubway_scr.c
-void BsubwayScr_ClearWorkPtr(GameSystem *gsys);
-BSubwayScrWork *BsubwayScr_CreateWork(GameSystem *gsys, u16 resume, u16 playMode);
-void BsubwayScr_DeleteWork(GameSystem *gsys, BSubwayScrWork *bsw);
-void BsubwayScr_ChangeCommMultiMode(BSubwayScrWork *bsw);
-void BsubwayScr_SaveRestPlayData(BSubwayScrWork *bsw);
-void BsubwayScr_LoadMembers(BSubwayScrWork *bsw, GameSystem *gsys);
-void BsubwayScr_SavePlayDataMembers(BSubwayScrWork *bsw);
-u16 BsubwayScr_ResetSavedPlay(GameSystem *gsys);
-void BsubwayScr_SetLoseScore(GameSystem *gsys, BSubwayScrWork *bsw);
-u16 BsubwayScr_AddBattlePoints(BSubwayScrWork *bsw);
-void BsubwayScr_DrawTrainerNos(BSubwayScrWork *bsw);
-u16 BsubwayScr_SetSelectedMembers(BSubwayScrWork *bsw, GameSystem *gsys);
-BOOL BsubwayScr_IsWinMax(BSubwayScrWork *bsw);
-void BsubwayScr_SetClearScore(BSubwayScrWork *bsw, GameSystem *gsys);
-void BsubwayScr_ClearStateBits(BSubwayScrWork *bsw, GameSystem *gsys);
-void BsubwayScr_CreateRoundTrainers(BSubwayScrWork *bsw);
-u32 BsubwayScr_GetTrainerObjCode(BSubwayScrWork *bsw, u16 index);
-u16 BsubwayScr_UpdateStageRank(BSubwayScoreData *score, GameSystem *gsys, u32 op);
-void BsubwayScr_LoadPartyCopy(BSubwayScrWork *bsw);
+void BattleSubwayScript_ClearWorkPtr(GameSystem *gsys);
+BSubwayScrWork *BattleSubwayScript_CreateWork(GameSystem *gsys, u16 resume, u16 playMode);
+void BattleSubwayScript_DeleteWork(GameSystem *gsys, BSubwayScrWork *bsw);
+void BattleSubwayScript_ChangeCommMultiMode(BSubwayScrWork *bsw);
+void BattleSubwayScript_SaveRestPlayData(BSubwayScrWork *bsw);
+void BattleSubwayScript_LoadMembers(BSubwayScrWork *bsw, GameSystem *gsys);
+void BattleSubwayScript_SavePlayDataMembers(BSubwayScrWork *bsw);
+u16 BattleSubwayScript_ResetSavedPlay(GameSystem *gsys);
+void BattleSubwayScript_SetLoseScore(GameSystem *gsys, BSubwayScrWork *bsw);
+u16 BattleSubwayScript_AddBattlePoints(BSubwayScrWork *bsw);
+void BattleSubwayScreen_DrawTrainerNos(BSubwayScrWork *bsw);
+u16 BattleSubwayScript_SetSelectedMembers(BSubwayScrWork *bsw, GameSystem *gsys);
+BOOL BattleSubwayScript_IsWinMax(BSubwayScrWork *bsw);
+void BattleSubwayScript_SetClearScore(BSubwayScrWork *bsw, GameSystem *gsys);
+void BattleSubwayScript_ClearStateBits(BSubwayScrWork *bsw, GameSystem *gsys);
+void BattleSubwayScript_CreateRoundTrainers(BSubwayScrWork *bsw);
+u32 BattleSubwayScript_GetTrainerObjCode(BSubwayScrWork *bsw, u16 index);
+u16 BattleSubwayScript_UpdateStageRank(BSubwayScoreData *score, GameSystem *gsys, u32 op);
+void BattleSubwayScript_LoadPartyCopy(BSubwayScrWork *bsw);
 PokeParty *BattleSubwayScript_GetParty(BSubwayScrWork *bsw);
 BOOL BattleSubwayScript_IsTrainerNoUsed(const u16 *list, u16 value, u16 count);
 u16 BattleSubwayScript_GetStageNumber(s32 value);
-u16 BsubwayScr_GetWinCount(BSubwayScrWork *bsw);
-void BsubwayScr_IncWinCount(BSubwayScrWork *bsw);
+u16 BattleSubwayScript_GetWinCount(BSubwayScrWork *bsw);
+void BattleSubwayScript_IncWinCount(BSubwayScrWork *bsw);
 void BattleSubwayScript_SetWinCount(BSubwayScrWork *bsw, u32 score);
 void BattleSubwayScript_SaveRecordParty(BSubwayScrWork *bsw, SaveControl *save, u32 a2, u32 winCount);
 void BattleSubwayScript_SaveMemberParty(BSubwayScrWork *bsw, SaveControl *save, u32 value);
-void BsubwayScr_ClearWinCount(BSubwayScrWork *bsw);
+void BattleSubwayScript_ClearWinCount(BSubwayScrWork *bsw);
 void BattleSubwayScript_SetWinCountFromRound(BSubwayScrWork *bsw, u32 count, u32 extra);
-u16 BsubwayScr_GetMemberNum(u16 mode);
-void BsubwayScr_CreatePartners(BSubwayScrWork *bsw, u8 variant);
-void BsubwayScr_DrawTrainerNos(BSubwayScrWork *bsw);
+u16 BattleSubwayScript_GetMemberNumber(u16 mode);
+void BattleSubwayScript_CreatePartners(BSubwayScrWork *bsw, u8 variant);
+void BattleSubwayScreen_DrawTrainerNos(BSubwayScrWork *bsw);
 void BattleSubwayScript_PackBattleMon(BSubwayPokemon *dest, PartyPkm *pkm);
-void *BsubwayScr_GetNameInputEncounterWork(BSubwayScrWork *bsw);
-BtlSetup *BsubwayScr_CreateBtlSetup(BSubwayScrWork *bsw, GameSystem *gsys);
+void *BattleSubwayScript_GetNameInputEncounterWork(BSubwayScrWork *bsw);
+BtlSetup *BattleSubwayScript_CreateBattleSetup(BSubwayScrWork *bsw, GameSystem *gsys);
 BOOL BattleSubwayScript_CreateTrainer(BSubwayScrWork *bsw, BSubwayTrainer *trainer, u16 trainerId, u32 count,
                                       const u16 *species, const u16 *items, BSubwayTeamConfig *config, HeapID heapId);
 u16 BattleSubwayScreen_DrawTrainerNumber(BSubwayScrWork *bsw, u16 level, u8 index, u32 mode, u8 side);
@@ -263,11 +263,11 @@ typedef struct {
     u16 max;
 } BSubwayTrainerRange;
 
-// Operations of BsubwayScr_UpdateStageRank.
+// Operations of BattleSubwayScript_UpdateStageRank.
 enum {
-    BSUBWAY_RANK_GET = 0,
-    BSUBWAY_RANK_PROMOTE = 3,
-    BSUBWAY_RANK_CHECK_DEMOTION = 4,
+    BATTLE_SUBWAY_RANK_GET = 0,
+    BATTLE_SUBWAY_RANK_PROMOTE = 3,
+    BATTLE_SUBWAY_RANK_CHECK_DEMOTION = 4,
 };
 
 #endif // POKEBW2_TOURNAMENT_BATTLE_SUBWAY_BATTLE_SUBWAY_SCRIPT_H

@@ -28,7 +28,7 @@ void WorldTradeData_SetFlag(WorldTradeData *data, u16 flag) {
 }
 
 void WorldTradeData_GetPkm(WorldTradeData *data, PartyPkm *pkm) {
-    MI_CpuCopy8(&data->pkm, pkm, PokeParty_GetPkmRawSize());
+    MI_CpuCopy8(&data->pkm, pkm, PokemonParty_GetPkmRawSize());
 }
 
 PartyPkm *WorldTradeData_GetPkmPtr(WorldTradeData *data) {
@@ -36,7 +36,7 @@ PartyPkm *WorldTradeData_GetPkmPtr(WorldTradeData *data) {
 }
 
 void WorldTradeData_SetPkm(WorldTradeData *data, PartyPkm *pkm, u32 box) {
-    MI_CpuCopy8(pkm, &data->pkm, PokeParty_GetPkmRawSize());
+    MI_CpuCopy8(pkm, &data->pkm, PokemonParty_GetPkmRawSize());
 }
 
 void WorldTradeData_SetDepositTradeDate(WorldTradeData *data, u32 value) {

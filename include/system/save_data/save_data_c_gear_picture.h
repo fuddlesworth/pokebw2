@@ -8,7 +8,7 @@
 
 typedef struct {
     u8 chars[0x2000];
-    // The skin's screen map, which GFL_BGSysBufferScrDefault loads
+    // The skin's screen map, which GFL_BGSystemBufferScriptDefault loads
     u8 screen[0x600];
 } CGearPictureSave; // size: 0x2600
 

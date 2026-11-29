@@ -96,14 +96,14 @@ typedef struct {
     TCB *hblankTask;
     PaletteFade *paletteFade;
     int seq;
-    int subSeq;
+    int subSequence;
     // The sequences after the page's end or the list's scroll, and after a button's animation
-    int nextSeq;
+    int nextSequence;
     int buttonNextSequence;
     BGWinFrame *bgWindowFrame;
     CellActorUnit *actorUnit;
     CellActor *actors[POKEDEX_SEARCH_OBJ_COUNT];
-    u32 charRes[POKEDEX_SEARCH_CHAR_RESOURCE_COUNT];
+    u32 charResource[POKEDEX_SEARCH_CHAR_RESOURCE_COUNT];
     u32 paletteRes[POKEDEX_SEARCH_PALETTE_RESOURCE_COUNT];
     u32 cellRes[POKEDEX_SEARCH_CELL_RESOURCE_COUNT];
     PrintWindow windows[POKEDEX_SEARCH_WIN_COUNT];
@@ -126,7 +126,7 @@ typedef struct {
     // A button's animation: of the cursor's palette (0) or of an actor (1), which one, and its progress
     u8 buttonIsActor;
     u8 buttonId;
-    u8 buttonSeq;
+    u8 buttonSequence;
     u8 buttonTimer;
     int scrollTimer;
     // The touch bar's slide: the pixels left and the pixels a frame
@@ -141,7 +141,7 @@ void PokedexSearchMain_ExitVBlank(PokedexSearchWork *wk);
 void PokedexSearchMain_InitHBlank(PokedexSearchWork *wk);
 void PokedexSearchMain_ExitHBlank(PokedexSearchWork *wk);
 void PokedexSearchMain_InitVRAM(void);
-const BGSysVRAMConfig *PokedexSearchMain_GetVRAMConfig(void);
+const BGSystemVRAMConfig *PokedexSearchMain_GetVRAMConfig(void);
 void PokedexSearchMain_InitBG(void);
 void PokedexSearchMain_ExitBG(void);
 // Put the main page's frame over its text, or a list's text over its frame

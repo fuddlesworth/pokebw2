@@ -389,7 +389,7 @@ static void DataConvert_SequenceWireless(KeySystemSequence *seq, int *state, voi
         break;
     case MEMORY_WIRELESS_STEP_PRINT_PROMPT:
         KeySystem_CreateMessageWindow(wk, HEAPID_KEY_SYSTEM);
-        GFL_BGSysQueueScrLoad(0);
+        GFL_BGSystemQueueScriptLoad(0);
         KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_LaunchDsWirelessCommunications,
                                             KEY_SYSTEM_MESSAGE_STREAM);
         (*state)++;
@@ -402,7 +402,7 @@ static void DataConvert_SequenceWireless(KeySystemSequence *seq, int *state, voi
         break;
     case MEMORY_WIRELESS_STEP_WAIT_MENU_DRAW:
         if (KeySystemMenu_UpdatePrint(wk->menu)) {
-            GFL_BGSysQueueScrLoad(0);
+            GFL_BGSystemQueueScriptLoad(0);
             (*state)++;
         }
         break;
@@ -428,27 +428,27 @@ static void DataConvert_SequenceWireless(KeySystemSequence *seq, int *state, voi
         wk->wbData = NULL;
         hasSave = SaveControl_IsDataAlreadyPresent(GameData_GetSaveControl(wk->param->gameData));
         if (wk->messageStrs[0] != NULL) {
-            GFL_StrBufFree(wk->messageStrs[0]);
+            GFL_StringBufFree(wk->messageStrs[0]);
             wk->messageStrs[0] = NULL;
         }
         if (wk->messageStrs[1] != NULL) {
-            GFL_StrBufFree(wk->messageStrs[1]);
+            GFL_StringBufFree(wk->messageStrs[1]);
             wk->messageStrs[1] = NULL;
         }
-        wk->messageStrs[0] = GFL_StrBufCreate(128, HEAPID_KEY_SYSTEM);
+        wk->messageStrs[0] = GFL_StringBufCreate(128, HEAPID_KEY_SYSTEM);
 #ifdef BLACK2
-        wk->messageStrs[1] = GFL_MsgDataLoadStrbufNew(wk->msgData, KeySystem_Text_PokemonBlackVersion2);
+        wk->messageStrs[1] = GFL_MessageDataLoadStringBufferNew(wk->msgData, KeySystem_Text_PokemonBlackVersion2);
 #else
-        wk->messageStrs[1] = GFL_MsgDataLoadStrbufNew(wk->msgData, KeySystem_Text_PokemonWhiteVersion2);
+        wk->messageStrs[1] = GFL_MessageDataLoadStringBufferNew(wk->msgData, KeySystem_Text_PokemonWhiteVersion2);
 #endif
         if (hasSave) {
             WordSetNumber(wk->wordSet, 0, getTrainerID(GetGameDataPlayerInfo(wk->param->gameData)), 5, 2, TRUE);
-            str = GFL_MsgDataLoadStrbufNew(wk->msgData, KeySystem_Text_MemoryLinkId);
+            str = GFL_MessageDataLoadStringBufferNew(wk->msgData, KeySystem_Text_MemoryLinkId);
         } else {
-            str = GFL_MsgDataLoadStrbufNew(wk->msgData, KeySystem_Text_MemoryLink_3);
+            str = GFL_MessageDataLoadStringBufferNew(wk->msgData, KeySystem_Text_MemoryLink_3);
         }
-        GFL_WordSetFormatStrbuf(wk->wordSet, wk->messageStrs[0], str);
-        GFL_StrBufFree(str);
+        GFL_WordSetFormatStringBuffer(wk->wordSet, wk->messageStrs[0], str);
+        GFL_StringBufFree(str);
         KeySystemSequence_Push(seq, DataConvert_SequenceStartLinkScene);
         (*state)++;
         break;
@@ -528,7 +528,7 @@ static void DataConvert_SequenceWireless(KeySystemSequence *seq, int *state, voi
         wk->msgWin = KeySystemMessageWindow_Create(0, 2, 4, 28, 12, 14, wk->font, HEAPID_KEY_SYSTEM);
         KeySystemMessageWindow_SetColor(wk->msgWin, PRINT_COLOR(1, 2, 15));
         KeySystemMessageWindow_DrawFrame(wk->msgWin, 1, 15);
-        GFL_BGSysQueueScrLoad(0);
+        GFL_BGSystemQueueScriptLoad(0);
         KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_SavedGameFileTrying,
                                             KEY_SYSTEM_MESSAGE_STREAM);
         *state = MEMORY_WIRELESS_STEP_CREATE_REPLACE_MENU;
@@ -552,7 +552,7 @@ static void DataConvert_SequenceWireless(KeySystemSequence *seq, int *state, voi
             setup.cancelValue = KEY_SYSTEM_YES_NO_NUMBER;
             setup.cursor = 0;
             wk->menu = KeySystemMenu_CreateAt(&setup, 21, 19, 10, 4, HEAPID_KEY_SYSTEM);
-            GFL_BGSysQueueScrLoad(0);
+            GFL_BGSystemQueueScriptLoad(0);
             (*state)++;
         }
         break;
@@ -743,7 +743,7 @@ static void DataConvert_SequenceWifi(KeySystemSequence *seq, int *state, void *w
             int i;
             int j;
 
-            chars = GFL_StrBufGetStringPtr(wk->enteredCode);
+            chars = GFL_StringBufGetStringPtr(wk->enteredCode);
             for (i = 0; i < GAME_SYNC_ID_LENGTH; i++) {
                 value = 0xffffffff;
                 for (j = 0; j < NELEMS(sIdChars); j++) {
@@ -817,7 +817,7 @@ static void DataConvert_SequenceWifi(KeySystemSequence *seq, int *state, void *w
         wk->msgWin = KeySystemMessageWindow_Create(0, 2, 4, 28, 12, 14, wk->font, HEAPID_KEY_SYSTEM);
         KeySystemMessageWindow_SetColor(wk->msgWin, PRINT_COLOR(1, 2, 15));
         KeySystemMessageWindow_DrawFrame(wk->msgWin, 1, 15);
-        GFL_BGSysQueueScrLoad(0);
+        GFL_BGSystemQueueScriptLoad(0);
         KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_SavedGameFileTrying,
                                             KEY_SYSTEM_MESSAGE_STREAM);
         *state = MEMORY_WIFI_STEP_CREATE_REPLACE_MENU;
@@ -841,7 +841,7 @@ static void DataConvert_SequenceWifi(KeySystemSequence *seq, int *state, void *w
             setup.cancelValue = KEY_SYSTEM_YES_NO_NUMBER;
             setup.cursor = 0;
             wk->menu = KeySystemMenu_CreateAt(&setup, 21, 19, 10, 4, HEAPID_KEY_SYSTEM);
-            GFL_BGSysQueueScrLoad(0);
+            GFL_BGSystemQueueScriptLoad(0);
             (*state)++;
         }
         break;
@@ -984,7 +984,7 @@ static void DataConvert_SequenceSave(KeySystemSequence *seq, int *state, void *w
         (*state)++;
         break;
     case MEMORY_SAVE_STEP_PLAY_SOUND:
-        GFL_SndSEPlay(SEQ_SE_SAVE);
+        GFL_SoundSEPlay(SEQ_SE_SAVE);
         *state = MEMORY_SAVE_STEP_NEXT_FRAME;
         break;
     case MEMORY_SAVE_STEP_NEXT_FRAME:
@@ -996,7 +996,7 @@ static void DataConvert_SequenceSave(KeySystemSequence *seq, int *state, void *w
         *state = MEMORY_SAVE_STEP_WAIT_DONE;
         break;
     case MEMORY_SAVE_STEP_WAIT_DONE:
-        if (KeySystemMessageWindow_IsDone(wk->msgWin) && !GFL_SndPlayerIsActiveAny()) {
+        if (KeySystemMessageWindow_IsDone(wk->msgWin) && !GFL_SoundPlayerIsActiveAny()) {
             *state = MEMORY_SAVE_STEP_END;
         }
         break;
@@ -1245,8 +1245,8 @@ static void DataConvert_SequenceWifiLogin(KeySystemSequence *seq, int *state, vo
         KeySystem_Teardown(wk, FALSE);
         param = GFL_HeapAllocate(HEAPID_KEY_SYSTEM, sizeof(WifiLoginParam), TRUE, "data_convert_flow.c", 1705);
         param->gameData = wk->param->gameData;
-        param->displayStyle = WIFILOGIN_DISP_STYLE_PDWACC;
-        param->messageStyle = WIFILOGIN_MESSAGE_STYLE_GSYNC;
+        param->displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
+        param->messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
         param->buffer = wk->loginBuffer;
         param->keepBgm = 0;
         param->serviceId = WIFILOGIN_SERVICE_MEMORY_LINK;
@@ -1256,7 +1256,7 @@ static void DataConvert_SequenceWifiLogin(KeySystemSequence *seq, int *state, vo
             param->mode = WIFILOGIN_MODE_NO_SAVE;
         }
         wk->subProcParam = param;
-        GCTX_ProcMgrQueueProc(OVERLAY_ID(190), &WIFILOGIN_PROC_FUNCTIONS, param);
+        GCTX_ProcManagerQueueProc(OVERLAY_ID(190), &WIFILOGIN_PROC_FUNCTIONS, param);
         (*state)++;
         break;
     case MEMORY_LOGIN_STEP_NEXT_FRAME:
@@ -1291,12 +1291,12 @@ static void DataConvert_SequenceWifiLogout(KeySystemSequence *seq, int *state, v
         KeySystem_Teardown(wk, FALSE);
         param = GFL_HeapAllocate(HEAPID_KEY_SYSTEM, sizeof(WifiLogoutParam), TRUE, "data_convert_flow.c", 1789);
         param->gameData = wk->param->gameData;
-        param->displayStyle = WIFILOGIN_DISP_STYLE_PDWACC;
-        param->messageStyle = WIFILOGIN_MESSAGE_STYLE_GSYNC;
+        param->displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
+        param->messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
         param->keepBgm = 0;
         param->wipeFlags = 0;
         wk->subProcParam = param;
-        GCTX_ProcMgrQueueProc(OVERLAY_ID(190), &WIFILOGOUT_PROC_FUNCTIONS, param);
+        GCTX_ProcManagerQueueProc(OVERLAY_ID(190), &WIFILOGOUT_PROC_FUNCTIONS, param);
         (*state)++;
         break;
     case MEMORY_LOGOUT_STEP_NEXT_FRAME:
@@ -1328,9 +1328,9 @@ static void DataConvert_SequenceEnterId(KeySystemSequence *seq, int *state, void
         param->mode = NAME_ENTRY_GAME_SYNC_ID;
         param->maxLength = GAME_SYNC_ID_LENGTH;
         param->skipChecks = NAME_ENTRY_SKIP_DIGIT_AND_PROFANITY_CHECKS;
-        param->name = GFL_StrBufCreate(GAME_SYNC_ID_LENGTH + 1, HEAPID_KEY_SYSTEM);
+        param->name = GFL_StringBufCreate(GAME_SYNC_ID_LENGTH + 1, HEAPID_KEY_SYSTEM);
         wk->subProcParam = param;
-        GCTX_ProcMgrQueueProc(OVERLAY_ID(280), &NAME_ENTRY_PROC_FUNCTIONS, param);
+        GCTX_ProcManagerQueueProc(OVERLAY_ID(280), &NAME_ENTRY_PROC_FUNCTIONS, param);
         (*state)++;
         break;
     case MEMORY_ENTER_ID_STEP_NEXT_FRAME:
@@ -1340,16 +1340,16 @@ static void DataConvert_SequenceEnterId(KeySystemSequence *seq, int *state, void
         param = wk->subProcParam;
         if (param->canceled) {
             if (wk->enteredCode != NULL) {
-                GFL_StrBufFree(wk->enteredCode);
+                GFL_StringBufFree(wk->enteredCode);
                 wk->enteredCode = NULL;
             }
         } else {
             if (wk->enteredCode == NULL) {
-                wk->enteredCode = GFL_StrBufCreate(GAME_SYNC_ID_LENGTH + 1, HEAPID_KEY_SYSTEM);
+                wk->enteredCode = GFL_StringBufCreate(GAME_SYNC_ID_LENGTH + 1, HEAPID_KEY_SYSTEM);
             }
-            GFL_StrBufCopy(wk->enteredCode, param->name);
+            GFL_StringBufCopy(wk->enteredCode, param->name);
         }
-        GFL_StrBufFree(param->name);
+        GFL_StringBufFree(param->name);
         GFL_HeapFree(param);
         wk->subProcParam = NULL;
         KeySystem_Setup(wk, HEAPID_KEY_SYSTEM);
@@ -1415,9 +1415,9 @@ static BOOL DataConvert_MenuSceneMain(void *work) {
     infoDone = KeySystemMessageWindow_IsDone(wk->infoWin);
     listDone = KeySystemList_IsPrinted(wk->list);
     if (infoDone && listDone) {
-        GFL_BGSysQueueScrLoad(0);
-        GFL_BGSysQueueScrLoad(1);
-        GFL_BGSysQueueScrLoad(4);
+        GFL_BGSystemQueueScriptLoad(0);
+        GFL_BGSystemQueueScriptLoad(1);
+        GFL_BGSystemQueueScriptLoad(4);
         return TRUE;
     }
     return FALSE;
@@ -1430,8 +1430,8 @@ static void DataConvert_MenuSceneExit(void *work) {
     wk->list = NULL;
     KeySystemMessageWindow_Clear(wk->titleWin);
     KeySystem_FreeInfoWindow(wk);
-    GFL_BGSysQueueScrLoad(0);
-    GFL_BGSysQueueScrLoad(1);
+    GFL_BGSystemQueueScriptLoad(0);
+    GFL_BGSystemQueueScriptLoad(1);
 }
 
 // What to do on the other system, with the Memory Link ID, and the picture of two systems
@@ -1447,22 +1447,22 @@ static void DataConvert_LinkSceneInit(void *work, HeapID heapId) {
                                             KEY_SYSTEM_MESSAGE_PRINT);
     } else {
         PlayerInfo *player = GetGameDataPlayerInfo(wk->param->gameData);
-        StrBuf *src = GFL_MsgDataLoadStrbufNew(wk->msgData, KeySystem_Text_PleaseInsertPokemonBlack);
-        StrBuf *dest = GFL_StrBufCreate(337, heapId);
+        StrBuf *src = GFL_MessageDataLoadStringBufferNew(wk->msgData, KeySystem_Text_PleaseInsertPokemonBlack);
+        StrBuf *dest = GFL_StringBufCreate(337, heapId);
 
         WordSetNumber(wk->wordSet, 0, getTrainerID(player), 5, 2, TRUE);
-        GFL_WordSetFormatStrbuf(wk->wordSet, dest, src);
+        GFL_WordSetFormatStringBuffer(wk->wordSet, dest, src);
         KeySystemMessageWindow_PrintString(wk->msgWin, dest, KEY_SYSTEM_MESSAGE_PRINT);
-        GFL_StrBufFree(dest);
-        GFL_StrBufFree(src);
+        GFL_StringBufFree(dest);
+        GFL_StringBufFree(src);
     }
-    arc = GFL_ArcSysCreateFileHandle(ARCID_DATA_CONVERT, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_DATA_CONVERT, heapId);
     GFL_G2DIOLoadArcNCLR(arc, 2, 4, 0x120, 0x120, 0x60, heapId);
     GFL_G2DIOLoadArcNCLR(arc, 3, 4, 0x1a0, 0x1a0, 0x20, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 7, 4, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 6, 6, 0, 0x6000, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 11, 4, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 10, 6, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 7, 4, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 6, 6, 0, 0x6000, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 11, 4, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 10, 6, 0, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
 }
 
@@ -1470,9 +1470,9 @@ static BOOL DataConvert_LinkSceneMain(void *work) {
     KeySystemWork *wk = work;
 
     if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
-        GFL_BGSysQueueScrLoad(0);
-        GFL_BGSysQueueScrLoad(4);
-        GFL_BGSysQueueScrLoad(6);
+        GFL_BGSystemQueueScriptLoad(0);
+        GFL_BGSystemQueueScriptLoad(4);
+        GFL_BGSystemQueueScriptLoad(6);
         return TRUE;
     }
     return FALSE;
@@ -1480,16 +1480,16 @@ static BOOL DataConvert_LinkSceneMain(void *work) {
 
 static void DataConvert_LinkSceneExit(void *work) {
     KeySystemWork *wk = work;
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_KEY_SYSTEM, HEAPID_KEY_SYSTEM);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_KEY_SYSTEM, HEAPID_KEY_SYSTEM);
 
-    GFL_BGSysLoadArcNCGRStatic(arc, 3, 6, 0, 0, FALSE, HEAPID_KEY_SYSTEM);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 3, 6, 0, 0, FALSE, HEAPID_KEY_SYSTEM);
     GFL_ArcToolFree(arc);
-    LoadSysMsgBox(4, 1, 15, 0, HEAPID_KEY_SYSTEM);
+    LoadSystemMessageBox(4, 1, 15, 0, HEAPID_KEY_SYSTEM);
     KeySystem_FreeMessageWindow(wk);
-    GFL_BGSysClearScr(4);
-    GFL_BGSysClearScr(6);
-    GFL_BGSysQueueScrLoad(4);
-    GFL_BGSysQueueScrLoad(6);
+    GFL_BGSystemClearScript(4);
+    GFL_BGSystemClearScript(6);
+    GFL_BGSystemQueueScriptLoad(4);
+    GFL_BGSystemQueueScriptLoad(6);
 }
 
 static void DataConvert_WifiSceneInit(void *work, HeapID heapId) {
@@ -1509,7 +1509,7 @@ static BOOL DataConvert_WifiSceneMain(void *work) {
     BOOL titleDone = KeySystemMessageWindow_IsDone(wk->titleWin);
 
     if (messageDone && titleDone) {
-        GFL_BGSysQueueScrLoad(0);
+        GFL_BGSystemQueueScriptLoad(0);
         return TRUE;
     }
     return FALSE;
@@ -1566,8 +1566,8 @@ static BOOL DataConvert_MemoryListSceneMain(void *work) {
 
     // The list is shown two frames after it is drawn
     if (started && titleDone && wk->timer++ > 1) {
-        GFL_BGSysQueueScrLoad(0);
-        GFL_BGSysQueueScrLoad(1);
+        GFL_BGSystemQueueScriptLoad(0);
+        GFL_BGSystemQueueScriptLoad(1);
         GX_SetVisiblePlane(GX_PLANEMASK_ALL);
         return TRUE;
     }
@@ -1585,8 +1585,8 @@ static void DataConvert_MemoryListSceneExit(void *work) {
     }
     KeySystemCellActor_Delete(&wk->cellActor, KEY_SYSTEM_ACTOR_SCROLL_UP);
     KeySystemCellActor_Delete(&wk->cellActor, KEY_SYSTEM_ACTOR_SCROLL_DOWN);
-    GFL_BGSysClearScr(1);
-    GFL_BGSysQueueScrLoad(1);
+    GFL_BGSystemClearScript(1);
+    GFL_BGSystemQueueScriptLoad(1);
 }
 
 static void DataConvert_MessageSceneInit(void *work, HeapID heapId) {
@@ -1600,7 +1600,7 @@ static BOOL DataConvert_MessageSceneMain(void *work) {
     KeySystemWork *wk = work;
 
     if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
-        GFL_BGSysQueueScrLoad(0);
+        GFL_BGSystemQueueScriptLoad(0);
         return TRUE;
     }
     return FALSE;
@@ -1608,14 +1608,14 @@ static BOOL DataConvert_MessageSceneMain(void *work) {
 
 static void DataConvert_MessageSceneExit(void *work) {
     KeySystem_FreeMessageWindow(work);
-    GFL_BGSysQueueScrLoad(0);
+    GFL_BGSystemQueueScriptLoad(0);
 }
 
 static void DataConvert_OnNetError(void *work) {
     KeySystemWork *wk = work;
 
     KeySystemMessageWindow_ClearFrame(wk->msgWin);
-    GFL_BGSysLoadScr(0);
+    GFL_BGSystemLoadScript(0);
 }
 
 // Always FALSE: only ov331's save is written
@@ -1650,7 +1650,7 @@ static BOOL DataConvert_HasMemories(KeySystemWork *wk) {
 static BOOL DataConvert_IsMemorySeen(KeySystemWork *wk, u32 memory) {
     EventWork *eventWork = getConstDataBlock(GameData_GetSaveControl(wk->param->gameData));
 
-    if (*EventWork_GetWkPtr(eventWork, MemoryLink_GetMemoryEventWork(memory)) == 1) {
+    if (*EventWork_GetWorkPtr(eventWork, MemoryLink_GetMemoryEventWork(memory)) == 1) {
         return TRUE;
     }
     return FALSE;

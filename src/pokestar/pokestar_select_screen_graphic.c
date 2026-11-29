@@ -47,18 +47,18 @@ static void PokestarSelectScreenBG_Free(PokestarSelectScreenBG *bg);
 static void PokestarSelectScreenBG_Update(PokestarSelectScreenBG *bg);
 static void PokestarSelectScreenBG_VBlank(PokestarSelectScreenBG *bg);
 static void PokestarSelectScreenCellActor_Init(PokestarSelectScreenCellActor *cellActor,
-                                               const BGSysVRAMConfig *vramConfig, HeapID heapId);
+                                               const BGSystemVRAMConfig *vramConfig, HeapID heapId);
 static void PokestarSelectScreenCellActor_Free(PokestarSelectScreenCellActor *cellActor);
 static void PokestarSelectScreenCellActor_Update(PokestarSelectScreenCellActor *cellActor);
 static void PokestarSelectScreenCellActor_VBlank(PokestarSelectScreenCellActor *cellActor);
 static CellActorUnit *PokestarSelectScreenCellActor_GetUnit(PokestarSelectScreenCellActor *cellActor);
 
-static const BGSysLCDConfig sPokestarSelectScreenLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
-                                                               GX_BG0_AS_2D };
-static const ClActSysSetup sPokestarSelectScreenCellActorSetup = { 0, 0,  0,  512, 4,  124, 4, 124,
-                                                                   0, 32, 32, 32,  32, 16,  16 };
+static const BGSystemLCDConfig sPokestarSelectScreenLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                                  GX_BG0_AS_2D };
+static const CellActorSystemSetup sPokestarSelectScreenCellActorSetup = { 0, 0,  0,  512, 4,  124, 4, 124,
+                                                                          0, 32, 32, 32,  32, 16,  16 };
 
-static const BGSysVRAMConfig sPokestarSelectScreenVRAMConfig = {
+static const BGSystemVRAMConfig sPokestarSelectScreenVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -116,12 +116,12 @@ PokestarSelectScreenGraphic *PokestarSelectScreenGraphic_Create(u32 layout, Heap
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sPokestarSelectScreenVRAMConfig);
-    GFL_BGSysSetDisplayLayout(layout);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sPokestarSelectScreenVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(layout);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     PokestarSelectScreenBG_Init(&graphic->bg, heapId);
     PokestarSelectScreenCellActor_Init(&graphic->cellActor, &sPokestarSelectScreenVRAMConfig, heapId);
@@ -162,14 +162,14 @@ static void PokestarSelectScreenBG_Init(PokestarSelectScreenBG *bg, HeapID heapI
     u32 i;
 
     MI_CpuFill8(bg, 0, sizeof(PokestarSelectScreenBG));
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sPokestarSelectScreenLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sPokestarSelectScreenLCDConfig);
     for (i = 0; i < NELEMS(sPokestarSelectScreenBGSetups); i++) {
-        GFL_BGSysCreateBG(sPokestarSelectScreenBGSetups[i].bg, &sPokestarSelectScreenBGSetups[i].setup,
-                          sPokestarSelectScreenBGSetups[i].mode);
-        GFL_BGSysClearBG(sPokestarSelectScreenBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sPokestarSelectScreenBGSetups[i].bg, sPokestarSelectScreenBGSetups[i].enabled);
+        GFL_BGSystemCreateBG(sPokestarSelectScreenBGSetups[i].bg, &sPokestarSelectScreenBGSetups[i].setup,
+                             sPokestarSelectScreenBGSetups[i].mode);
+        GFL_BGSystemClearBG(sPokestarSelectScreenBGSetups[i].bg);
+        GFL_BGSystemSetBGEnabled(sPokestarSelectScreenBGSetups[i].bg, sPokestarSelectScreenBGSetups[i].enabled);
     }
 }
 
@@ -177,10 +177,10 @@ static void PokestarSelectScreenBG_Free(PokestarSelectScreenBG *bg) {
     u32 i;
 
     for (i = 0; i < NELEMS(sPokestarSelectScreenBGSetups); i++) {
-        GFL_BGSysReleaseBG(sPokestarSelectScreenBGSetups[i].bg);
+        GFL_BGSystemReleaseBG(sPokestarSelectScreenBGSetups[i].bg);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     MI_CpuFill8(bg, 0, sizeof(PokestarSelectScreenBG));
 }
 
@@ -188,31 +188,31 @@ static void PokestarSelectScreenBG_Update(PokestarSelectScreenBG *bg) {
 }
 
 static void PokestarSelectScreenBG_VBlank(PokestarSelectScreenBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
 static void PokestarSelectScreenCellActor_Init(PokestarSelectScreenCellActor *cellActor,
-                                               const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+                                               const BGSystemVRAMConfig *vramConfig, HeapID heapId) {
     MI_CpuFill8(cellActor, 0, sizeof(PokestarSelectScreenCellActor));
-    ClActSys_Create(&sPokestarSelectScreenCellActorSetup, vramConfig, heapId);
-    cellActor->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(cellActor->unit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&sPokestarSelectScreenCellActorSetup, vramConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(128, 0, heapId);
+    CellActorUnit_UseSystemRenderer(cellActor->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void PokestarSelectScreenCellActor_Free(PokestarSelectScreenCellActor *cellActor) {
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(PokestarSelectScreenCellActor));
 }
 
 static void PokestarSelectScreenCellActor_Update(PokestarSelectScreenCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void PokestarSelectScreenCellActor_VBlank(PokestarSelectScreenCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static CellActorUnit *PokestarSelectScreenCellActor_GetUnit(PokestarSelectScreenCellActor *cellActor) {

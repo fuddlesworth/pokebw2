@@ -46,21 +46,21 @@ static void WorldTournamentDownloadNetBG_Free(WorldTournamentDownloadNetBG *bg);
 static void WorldTournamentDownloadNetBG_Update(WorldTournamentDownloadNetBG *bg);
 static void WorldTournamentDownloadNetBG_VBlank(WorldTournamentDownloadNetBG *bg);
 static void WorldTournamentDownloadNetCellActor_Init(WorldTournamentDownloadNetCellActor *cellActor,
-                                                     const BGSysVRAMConfig *vramConfig, HeapID heapId);
+                                                     const BGSystemVRAMConfig *vramConfig, HeapID heapId);
 static void WorldTournamentDownloadNetCellActor_Free(WorldTournamentDownloadNetCellActor *cellActor);
 static void WorldTournamentDownloadNetCellActor_Update(WorldTournamentDownloadNetCellActor *cellActor);
 static void WorldTournamentDownloadNetCellActor_VBlank(WorldTournamentDownloadNetCellActor *cellActor);
 
-static const BGSysLCDConfig sWorldTournamentDownloadNetLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
-                                                                     GX_BG0_AS_2D };
-static const ClActSysSetup sWorldTournamentDownloadNetCellActorSetup = { 0, 0,  0,  512, 4,  124, 4, 124,
-                                                                         0, 32, 32, 32,  32, 16,  16 };
-static const ClActSurfaceSetup sWorldTournamentDownloadNetSurfaceSetups[2] = {
-    { 0, 0, 256, 192, CLACT_SURFACE_MAIN, 0 },
-    { 0, 0, 256, 192, CLACT_SURFACE_SUB, 0 },
+static const BGSystemLCDConfig sWorldTournamentDownloadNetLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                                        GX_BG0_AS_2D };
+static const CellActorSystemSetup sWorldTournamentDownloadNetCellActorSetup = { 0, 0,  0,  512, 4,  124, 4, 124,
+                                                                                0, 32, 32, 32,  32, 16,  16 };
+static const CellActorSurfaceSetup sWorldTournamentDownloadNetSurfaceSetups[2] = {
+    { 0, 0, 256, 192, CELL_ACTOR_SURFACE_MAIN, 0 },
+    { 0, 0, 256, 192, CELL_ACTOR_SURFACE_SUB, 0 },
 };
 
-static const BGSysVRAMConfig sWorldTournamentDownloadNetVRAMConfig = {
+static const BGSystemVRAMConfig sWorldTournamentDownloadNetVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,        GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_0_D,   GX_VRAM_TEXPLTT_0_F,     GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -118,12 +118,12 @@ WorldTournamentDownloadNetGraphic *WorldTournamentDownloadNetGraphic_Create(u32 
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sWorldTournamentDownloadNetVRAMConfig);
-    GFL_BGSysSetDisplayLayout(layout);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sWorldTournamentDownloadNetVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(layout);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     WorldTournamentDownloadNetBG_Init(&graphic->bg, heapId);
     WorldTournamentDownloadNetCellActor_Init(&graphic->cellActor, &sWorldTournamentDownloadNetVRAMConfig, heapId);
@@ -160,15 +160,15 @@ static void WorldTournamentDownloadNetBG_Init(WorldTournamentDownloadNetBG *bg, 
     u32 i;
 
     MI_CpuFill8(bg, 0, sizeof(WorldTournamentDownloadNetBG));
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sWorldTournamentDownloadNetLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sWorldTournamentDownloadNetLCDConfig);
     for (i = 0; i < NELEMS(sWorldTournamentDownloadNetBGSetups); i++) {
-        GFL_BGSysCreateBG(sWorldTournamentDownloadNetBGSetups[i].bg, &sWorldTournamentDownloadNetBGSetups[i].setup,
-                          sWorldTournamentDownloadNetBGSetups[i].mode);
-        GFL_BGSysClearBG(sWorldTournamentDownloadNetBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sWorldTournamentDownloadNetBGSetups[i].bg,
-                              sWorldTournamentDownloadNetBGSetups[i].enabled);
+        GFL_BGSystemCreateBG(sWorldTournamentDownloadNetBGSetups[i].bg, &sWorldTournamentDownloadNetBGSetups[i].setup,
+                             sWorldTournamentDownloadNetBGSetups[i].mode);
+        GFL_BGSystemClearBG(sWorldTournamentDownloadNetBGSetups[i].bg);
+        GFL_BGSystemSetBGEnabled(sWorldTournamentDownloadNetBGSetups[i].bg,
+                                 sWorldTournamentDownloadNetBGSetups[i].enabled);
     }
 }
 
@@ -176,10 +176,10 @@ static void WorldTournamentDownloadNetBG_Free(WorldTournamentDownloadNetBG *bg) 
     u32 i;
 
     for (i = 0; i < NELEMS(sWorldTournamentDownloadNetBGSetups); i++) {
-        GFL_BGSysReleaseBG(sWorldTournamentDownloadNetBGSetups[i].bg);
+        GFL_BGSystemReleaseBG(sWorldTournamentDownloadNetBGSetups[i].bg);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     MI_CpuFill8(bg, 0, sizeof(WorldTournamentDownloadNetBG));
 }
 
@@ -187,33 +187,33 @@ static void WorldTournamentDownloadNetBG_Update(WorldTournamentDownloadNetBG *bg
 }
 
 static void WorldTournamentDownloadNetBG_VBlank(WorldTournamentDownloadNetBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
 static void WorldTournamentDownloadNetCellActor_Init(WorldTournamentDownloadNetCellActor *cellActor,
-                                                     const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+                                                     const BGSystemVRAMConfig *vramConfig, HeapID heapId) {
     MI_CpuFill8(cellActor, 0, sizeof(WorldTournamentDownloadNetCellActor));
-    ClActSys_Create(&sWorldTournamentDownloadNetCellActorSetup, vramConfig, heapId);
-    cellActor->unit = ClActUnit_Create(32, 0, heapId);
-    cellActor->renderer = ClActRenderer_Create(sWorldTournamentDownloadNetSurfaceSetups,
-                                               NELEMS(sWorldTournamentDownloadNetSurfaceSetups), heapId);
-    ClActUnit_SetRenderer(cellActor->unit, cellActor->renderer);
-    ClActRenderer_SetCulling(cellActor->renderer, TRUE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&sWorldTournamentDownloadNetCellActorSetup, vramConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(32, 0, heapId);
+    cellActor->renderer = CellActorRenderer_Create(sWorldTournamentDownloadNetSurfaceSetups,
+                                                   NELEMS(sWorldTournamentDownloadNetSurfaceSetups), heapId);
+    CellActorUnit_SetRenderer(cellActor->unit, cellActor->renderer);
+    CellActorRenderer_SetCulling(cellActor->renderer, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void WorldTournamentDownloadNetCellActor_Free(WorldTournamentDownloadNetCellActor *cellActor) {
-    ClActRenderer_Delete(cellActor->renderer);
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorRenderer_Delete(cellActor->renderer);
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(WorldTournamentDownloadNetCellActor));
 }
 
 static void WorldTournamentDownloadNetCellActor_Update(WorldTournamentDownloadNetCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void WorldTournamentDownloadNetCellActor_VBlank(WorldTournamentDownloadNetCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }

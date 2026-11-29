@@ -19,7 +19,7 @@ enum {
 u8 GameSystem_GetSeason(GameSystem *gsys);
 // The season the game data has and the season of the date, which are the same while the season is kept in sync with
 // another player; returns whether they differ
-BOOL GameData_GetSeasons(GameData *gameData, u16 *prevSeason, u16 *season);
+BOOL GameData_GetSeasons(GameData *gameData, u16 *previousSeason, u16 *season);
 u8 Season_GetNext(u8 season);
 u8 Season_GetPrevious(u8 season);
 // The season of the date: spring in January, May and September, and so on

@@ -12,13 +12,13 @@
 
 // Saves the loaded video to a slot, a step each call: 0 while it runs, then the save's result (2 or 3). The first
 // step encrypts the body again, after marking the video as one that may be uploaded if secure is set
-u32 BattleRecordOv_SaveVideo(GameData *gameData, u32 slot, BOOL secure, u16 *seq, u16 *saveSeq, HeapID heapId);
+u32 BattleRecordOv_SaveVideo(GameData *gameData, u32 slot, BOOL secure, u16 *seq, u16 *saveSequence, HeapID heapId);
 // Encrypts the loaded video's body
 void BattleRecordOv_EncryptBody(SaveControl *save);
 // Gives the loaded video the number that the server gave it, and saves it to the player's own slot, a step each call
-u32 BattleRecordOv_SaveDataNumber(GameData *gameData, u64 dataNumber, u16 *seq, u16 *saveSeq, HeapID heapId);
+u32 BattleRecordOv_SaveDataNumber(GameData *gameData, u64 dataNumber, u16 *seq, u16 *saveSequence, HeapID heapId);
 // Saves the loaded video to a slot as one that may be uploaded, a step each call
-u32 BattleRecordOv_SaveSecureVideo(GameData *gameData, u32 slot, u16 *seq, u16 *saveSeq, HeapID heapId);
+u32 BattleRecordOv_SaveSecureVideo(GameData *gameData, u32 slot, u16 *seq, u16 *saveSequence, HeapID heapId);
 // Starts clearing the video of an extra save block, and runs the save, a step each call: the save's result
 void BattleRecordOv_StartDeleteVideo(GameData *gameData, HeapID heapId, u32 block);
 u32 BattleRecordOv_DeleteVideoMain(GameData *gameData, u32 block);

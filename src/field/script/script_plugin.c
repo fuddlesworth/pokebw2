@@ -31,11 +31,11 @@ const ScriptPluginEntry SCRIPT_PLUGIN_TABLE[] = {
     { POKEMON_LEAGUE_SCRIPT_COMMANDS, OVL52_ZONES, NELEMS(OVL52_ZONES), OVERLAY_ID(52), OVERLAY_NONE },
     { PALETTE_PARK_SCRIPT_COMMANDS, OVL53_ZONES, NELEMS(OVL53_ZONES), OVERLAY_ID(53), OVERLAY_NONE },
     { ABYSSAL_RUINS_SCRIPT_COMMANDS, OVL54_ZONES, NELEMS(OVL54_ZONES), OVERLAY_ID(54), OVERLAY_NONE },
-    { WBT_SCRIPT_COMMANDS, OVL55_56_ZONES, NELEMS(OVL55_56_ZONES), OVERLAY_ID(55), OVERLAY_ID(56) },
-    { WBT_SCRIPT_COMMANDS, OVL55_57_ZONES, NELEMS(OVL55_57_ZONES), OVERLAY_ID(55), OVERLAY_ID(57) },
+    { WORLD_TOURNAMENT_SCRIPT_COMMANDS, OVL55_56_ZONES, NELEMS(OVL55_56_ZONES), OVERLAY_ID(55), OVERLAY_ID(56) },
+    { WORLD_TOURNAMENT_SCRIPT_COMMANDS, OVL55_57_ZONES, NELEMS(OVL55_57_ZONES), OVERLAY_ID(55), OVERLAY_ID(57) },
     { JOIN_AVENUE_SCRIPT_COMMANDS, OVL58_59_ZONES, NELEMS(OVL58_59_ZONES), OVERLAY_ID(58), OVERLAY_ID(59) },
     { BLACK_TOWER_SCRIPT_COMMANDS, OVL61_ZONES, NELEMS(OVL61_ZONES), OVERLAY_ID(61), OVERLAY_NONE },
-    { POKEWOOD_SCRIPT_COMMANDS, OVL62_ZONES, NELEMS(OVL62_ZONES), OVERLAY_ID(62), OVERLAY_NONE },
+    { POKESTAR_SCRIPT_COMMANDS, OVL62_ZONES, NELEMS(OVL62_ZONES), OVERLAY_ID(62), OVERLAY_NONE },
     { BADGE_GATE_SCRIPT_COMMANDS, OVL63_ZONES, NELEMS(OVL63_ZONES), OVERLAY_ID(63), OVERLAY_NONE },
     { PLASMA_FRIGATE_SCRIPT_COMMANDS, OVL64_ZONES, NELEMS(OVL64_ZONES), OVERLAY_ID(64), OVERLAY_NONE },
     { POKEMON_CENTER_SCRIPT_COMMANDS, OVL65_ZONES, NELEMS(OVL65_ZONES), OVERLAY_ID(65), OVERLAY_NONE },
@@ -52,7 +52,7 @@ void SetScriptPluginByZone(GameData *gameData, u16 zoneId) {
         if (i != 0) {
             for (j = 0; j < SCRIPT_PLUGIN_TABLE[i].zoneCount; j++) {
                 if (zoneId == SCRIPT_PLUGIN_TABLE[i].zones[j]) {
-                    SetScrPluginNo(gameData, i);
+                    SetScriptPluginNumber(gameData, i);
                     return;
                 }
             }
@@ -61,45 +61,45 @@ void SetScriptPluginByZone(GameData *gameData, u16 zoneId) {
 }
 
 void LoadScriptPluginOverlays(GameData *gameData) {
-    u32 pluginNo = GetScrPluginNo(gameData);
+    u32 pluginNumber = GetScriptPluginNumber(gameData);
 
-    if (pluginNo != 0) {
-        if (SCRIPT_PLUGIN_TABLE[pluginNo].overlay0 != -1) {
-            GFL_OvlLoad(SCRIPT_PLUGIN_TABLE[pluginNo].overlay0);
+    if (pluginNumber != 0) {
+        if (SCRIPT_PLUGIN_TABLE[pluginNumber].overlay0 != -1) {
+            GFL_OvlLoad(SCRIPT_PLUGIN_TABLE[pluginNumber].overlay0);
         }
-        if (SCRIPT_PLUGIN_TABLE[pluginNo].overlay1 != -1) {
-            GFL_OvlLoad(SCRIPT_PLUGIN_TABLE[pluginNo].overlay1);
+        if (SCRIPT_PLUGIN_TABLE[pluginNumber].overlay1 != -1) {
+            GFL_OvlLoad(SCRIPT_PLUGIN_TABLE[pluginNumber].overlay1);
         }
     }
 }
 
 void UnloadScriptPluginOverlays(GameData *gameData) {
-    u32 pluginNo = GetScrPluginNo(gameData);
+    u32 pluginNumber = GetScriptPluginNumber(gameData);
 
-    if (pluginNo != 0) {
-        if (SCRIPT_PLUGIN_TABLE[pluginNo].overlay1 != -1) {
-            GFL_OvlUnload(SCRIPT_PLUGIN_TABLE[pluginNo].overlay1);
+    if (pluginNumber != 0) {
+        if (SCRIPT_PLUGIN_TABLE[pluginNumber].overlay1 != -1) {
+            GFL_OvlUnload(SCRIPT_PLUGIN_TABLE[pluginNumber].overlay1);
         }
-        if (SCRIPT_PLUGIN_TABLE[pluginNo].overlay0 != -1) {
-            GFL_OvlUnload(SCRIPT_PLUGIN_TABLE[pluginNo].overlay0);
+        if (SCRIPT_PLUGIN_TABLE[pluginNumber].overlay0 != -1) {
+            GFL_OvlUnload(SCRIPT_PLUGIN_TABLE[pluginNumber].overlay0);
         }
-        SetScrPluginNo(gameData, 0);
+        SetScriptPluginNumber(gameData, 0);
     }
 }
 
 const FieldScriptCommand *GetCurrentScriptPluginTable(GameData *gameData) {
-    u32 pluginNo = GetScrPluginNo(gameData);
+    u32 pluginNumber = GetScriptPluginNumber(gameData);
 
-    if (pluginNo == 0) {
+    if (pluginNumber == 0) {
         return NULL;
     }
-    return SCRIPT_PLUGIN_TABLE[pluginNo].commands;
+    return SCRIPT_PLUGIN_TABLE[pluginNumber].commands;
 }
 
 u32 GetCurrentScriptPluginCommandCount(GameData *gameData) {
     u32 count;
 
-    if (GetScrPluginNo(gameData) == 0 || GetCurrentScriptPluginTable(gameData) == NULL) {
+    if (GetScriptPluginNumber(gameData) == 0 || GetCurrentScriptPluginTable(gameData) == NULL) {
         return 0;
     }
     count = 0;

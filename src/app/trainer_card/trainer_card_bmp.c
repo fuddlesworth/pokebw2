@@ -94,17 +94,17 @@ void TrainerCardBmp_Init(TrainerCardWork *wk) {
     const TrainerCardBmpWindowDef *defs = sTrainerCardBmpWindowDefs;
     u8 i;
 
-    BmpWin_InitAllocator(wk->heapId);
+    BmpWindow_InitAllocator(wk->heapId);
     for (i = 0; i < TRAINER_CARD_WIN_COUNT; i++) {
-        wk->win[i] =
-            BmpWin_CreateDynamic(defs[i].bg, defs[i].x, defs[i].y, defs[i].width, defs[i].height, defs[i].palette, 1);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->win[i]), 0);
+        wk->win[i] = BmpWindow_CreateDynamic(defs[i].bg, defs[i].x, defs[i].y, defs[i].width, defs[i].height,
+                                             defs[i].palette, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->win[i]), 0);
     }
-    GFL_BGSysFillChar(7, 0, 1, 0);
-    LoadSysMsgBox(4, 49, 13, wk->frameType, wk->heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1c0, 0x20, wk->heapId);
-    GFL_BGSysQueueScrLoad(7);
-    GFL_BGSysQueueScrLoad(4);
+    GFL_BGSystemFillChar(7, 0, 1, 0);
+    LoadSystemMessageBox(4, 49, 13, wk->frameType, wk->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1c0, 0x20, wk->heapId);
+    GFL_BGSystemQueueScriptLoad(7);
+    GFL_BGSystemQueueScriptLoad(4);
     wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
 }
 
@@ -113,9 +113,9 @@ void TrainerCardBmp_Exit(TrainerCardWork *wk) {
 
     PrintQueue_Free(wk->printQueue);
     for (i = 0; i < TRAINER_CARD_WIN_COUNT; i++) {
-        BmpWin_Free(wk->win[i]);
+        BmpWindow_Free(wk->win[i]);
     }
-    BmpWin_FreeAllocator();
+    BmpWindow_FreeAllocator();
 }
 
 // The front: the name, the Pokédex count, the union room appearance, the personality, the money and the greeting
@@ -124,13 +124,13 @@ void TrainerCardBmp_DrawFront(TrainerCardWork *wk, BmpWin **win, const TrainerCa
     StrBuf *tmp;
 
     for (i = 0; i < 5; i++) {
-        GFL_BitmapFill(BmpWin_GetBitmap(win[i]), 0);
+        GFL_BitmapFill(BmpWindow_GetBitmap(win[i]), 0);
         if (i != TRAINER_CARD_WINDOW_POKEDEX || (i == TRAINER_CARD_WINDOW_POKEDEX && data->hasPokedex)) {
-            GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(win[i]), 0, 0, wk->labels[i], wk->font);
+            GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(win[i]), 0, 0, wk->labels[i], wk->font);
         }
     }
     tmp = wk->tmpBuf;
-    GFL_StrBufLoadString(wk->nameBuf, data->name);
+    GFL_StringBufLoadString(wk->nameBuf, data->name);
     TrainerCardBmp_PrintRight(wk, win[TRAINER_CARD_WINDOW_NAME], 136, 8, 0, wk->nameBuf);
     if (data->hasPokedex) {
         TrainerCardBmp_PrintSeenCount(wk, win[TRAINER_CARD_WINDOW_POKEDEX], 136, 8, 0, tmp, data->seenCount, 1,
@@ -140,51 +140,52 @@ void TrainerCardBmp_DrawFront(TrainerCardWork *wk, BmpWin **win, const TrainerCa
     TrainerCardBmp_DrawPersonality(wk, data->personality, FALSE);
     TrainerCardBmp_PrintMoney(wk, win[TRAINER_CARD_WINDOW_MONEY], 216, 8, 0, tmp, data->money, 7, 1, 1,
                               TRAINER_CARD_LIST_COLOR_NORMAL);
-    PMSDraw_SetBackColor(wk->pmsDraw, 0);
-    PMSDraw_Print(wk->pmsDraw, win[TRAINER_CARD_WINDOW_GREETING], &wk->data->greeting, 0);
+    EasyChatDraw_SetBackColor(wk->easyChatDraw, 0);
+    EasyChatDraw_Print(wk->easyChatDraw, win[TRAINER_CARD_WINDOW_GREETING], &wk->data->greeting, 0);
     if (wk->side != TRAINER_CARD_SIDE_FRONT) {
-        PMSDraw_SetVisible(wk->pmsDraw, 0, FALSE);
+        EasyChatDraw_SetVisible(wk->easyChatDraw, 0, FALSE);
     }
 }
 
 // The name of the union room appearance's trainer class
 void TrainerCardBmp_DrawUnionView(TrainerCardWork *wk, u32 view, BOOL flush) {
-    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TRAINER_CLASS_NAMES, wk->heapId);
+    MsgData *msgData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TRAINER_CLASS_NAMES, wk->heapId);
     StrBuf *stringBuffer;
     u32 width;
 
     if (TimeSigSave_IsUnionViewChanged(getTimeSigSaveBlock(wk->param->gameData))) {
-        stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, UnionView_GetClassNameId(view));
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, UnionView_GetClassNameId(view));
     } else {
-        stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, 0);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, 0);
     }
     width = GFL_FontGetBlockWidth(stringBuffer, wk->font, 0);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->win[TRAINER_CARD_WINDOW_UNION]), 0);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->win[TRAINER_CARD_WINDOW_UNION]), 128 - width, 0, stringBuffer,
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->win[TRAINER_CARD_WINDOW_UNION]), 0);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(wk->win[TRAINER_CARD_WINDOW_UNION]), 128 - width, 0, stringBuffer,
                                  wk->font);
-    GFL_StrBufFree(stringBuffer);
-    GFL_MsgDataFree(msgData);
+    GFL_StringBufFree(stringBuffer);
+    GFL_MessageDataFree(msgData);
     if (flush) {
-        BmpWin_FlushMap(wk->win[TRAINER_CARD_WINDOW_UNION]);
-        BmpWin_FlushChar(wk->win[TRAINER_CARD_WINDOW_UNION]);
-        GFL_BGSysQueueScrLoad(7);
+        BmpWindow_FlushMap(wk->win[TRAINER_CARD_WINDOW_UNION]);
+        BmpWindow_FlushChar(wk->win[TRAINER_CARD_WINDOW_UNION]);
+        GFL_BGSystemQueueScriptLoad(7);
     }
 }
 
 void TrainerCardBmp_DrawPersonality(TrainerCardWork *wk, u32 personality, BOOL flush) {
-    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, personality + 35);
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData, personality + 35);
     u32 width = GFL_FontGetBlockWidth(stringBuffer, wk->font, 0);
 
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->win[TRAINER_CARD_WINDOW_PERSONALITY]), 0);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->win[TRAINER_CARD_WINDOW_PERSONALITY]), 0, 0,
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->win[TRAINER_CARD_WINDOW_PERSONALITY]), 0);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(wk->win[TRAINER_CARD_WINDOW_PERSONALITY]), 0, 0,
                                  wk->labels[TRAINER_CARD_WINDOW_PERSONALITY], wk->font);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->win[TRAINER_CARD_WINDOW_PERSONALITY]), 128 - width, 0,
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(wk->win[TRAINER_CARD_WINDOW_PERSONALITY]), 128 - width, 0,
                                  stringBuffer, wk->font);
-    GFL_StrBufFree(stringBuffer);
+    GFL_StringBufFree(stringBuffer);
     if (flush) {
-        BmpWin_FlushMap(wk->win[TRAINER_CARD_WINDOW_PERSONALITY]);
-        BmpWin_FlushChar(wk->win[TRAINER_CARD_WINDOW_PERSONALITY]);
-        GFL_BGSysQueueScrLoad(7);
+        BmpWindow_FlushMap(wk->win[TRAINER_CARD_WINDOW_PERSONALITY]);
+        BmpWindow_FlushChar(wk->win[TRAINER_CARD_WINDOW_PERSONALITY]);
+        GFL_BGSystemQueueScriptLoad(7);
     }
 }
 
@@ -193,18 +194,18 @@ void TrainerCardBmp_Flush(TrainerCardWork *wk, BmpWin **win) {
     int i;
 
     if (wk->side != TRAINER_CARD_SIDE_FRONT) {
-        BmpWin_FlushMap(win[TRAINER_CARD_WINDOW_LIST]);
-        BmpWin_FlushChar(win[TRAINER_CARD_WINDOW_LIST]);
+        BmpWindow_FlushMap(win[TRAINER_CARD_WINDOW_LIST]);
+        BmpWindow_FlushChar(win[TRAINER_CARD_WINDOW_LIST]);
     } else {
         for (i = 0; i <= TRAINER_CARD_WINDOW_GREETING; i++) {
             if (sTrainerCardBmpFrontWins[i]) {
-                BmpWin_FlushMap(win[i]);
-                BmpWin_FlushChar(win[i]);
+                BmpWindow_FlushMap(win[i]);
+                BmpWindow_FlushChar(win[i]);
             }
         }
     }
-    GFL_BGSysQueueScrLoad(7);
-    GFL_BGSysQueueScrLoad(4);
+    GFL_BGSystemQueueScriptLoad(7);
+    GFL_BGSystemQueueScriptLoad(4);
 }
 
 void TrainerCardBmp_DrawBack(TrainerCardWork *wk, BmpWin **win, TrainerCardData *data) {
@@ -212,17 +213,18 @@ void TrainerCardBmp_DrawBack(TrainerCardWork *wk, BmpWin **win, TrainerCardData 
 }
 
 static void TrainerCardBmp_Print(BmpWin *win, TrainerCardWork *wk, int x, int y, StrBuf *stringBuffer, int color) {
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(win), x, y, stringBuffer, wk->font, sTrainerCardBmpColors[color]);
+    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(win), x, y, stringBuffer, wk->font,
+                                   sTrainerCardBmpColors[color]);
 }
 
 // A label that names the player's Join Avenue
 static void TrainerCardBmp_FormatAvenueLabel(TrainerCardWork *wk, StrBuf *dest, int label) {
-    StrBuf *name = GFL_StrBufCreate(21, wk->heapId);
+    StrBuf *name = GFL_StringBufCreate(21, wk->heapId);
 
-    GFL_StrBufLoadFixedString(name, wk->ownData->avenueName, 21);
-    GFL_WordSetSetStrbuf(wk->wordSet, 7, name, 0, 0, 0);
-    GFL_WordSetFormatStrbuf(wk->wordSet, dest, wk->labels[label]);
-    GFL_StrBufFree(name);
+    GFL_StringBufLoadFixedString(name, wk->ownData->avenueName, 21);
+    GFL_WordSetSetStringBuffer(wk->wordSet, 7, name, 0, 0, 0);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, dest, wk->labels[label]);
+    GFL_StringBufFree(name);
 }
 
 static void TrainerCardBmp_DrawRow(TrainerCardWork *wk, BmpWin *win, u32 row, int y, int color) {
@@ -324,7 +326,7 @@ static void TrainerCardBmp_DrawRow(TrainerCardWork *wk, BmpWin *win, u32 row, in
         break;
     case TRAINER_CARD_ROW_PALETTE_PARK:
         TrainerCardBmp_Print(win, wk, 0, y, wk->labels[20], color);
-        TrainerCardBmp_PrintNumber(wk, win, 216, 8, y, tmp, data->palParkHighScore, 3, 1, color);
+        TrainerCardBmp_PrintNumber(wk, win, 216, 8, y, tmp, data->paletteParkHighScore, 3, 1, color);
         break;
     case TRAINER_CARD_ROW_BATTLE_TEST:
         TrainerCardBmp_Print(win, wk, 0, y, wk->labels[21], color);
@@ -383,16 +385,16 @@ void TrainerCardBmp_DrawList(TrainerCardWork *wk, int scroll, BOOL flush, int co
     int y;
     int top;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(win), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win), 0);
     y = scroll % TRAINER_CARD_ROW_HEIGHT;
     top = -(scroll / TRAINER_CARD_ROW_HEIGHT);
     for (i = 0; i < 5; i++) {
         TrainerCardBmp_DrawRow(wk, win, wk->rows[top + i], y + i * TRAINER_CARD_ROW_HEIGHT, color);
     }
     if (flush) {
-        BmpWin_FlushChar(win);
-        BmpWin_FlushMap(win);
-        GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(win));
+        BmpWindow_FlushChar(win);
+        BmpWindow_FlushMap(win);
+        GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(win));
     }
 }
 
@@ -403,7 +405,7 @@ static void TrainerCardBmp_PrintNumber(TrainerCardWork *wk, BmpWin *win, int x, 
 
     GFL_WordSetFormatNumber(tmp, value, digits, pad, TRUE);
     width = GFL_FontGetBlockWidth(tmp, wk->font, 0);
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(win), x - (width + margin), y, tmp, wk->font,
+    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(win), x - (width + margin), y, tmp, wk->font,
                                    sTrainerCardBmpColors[color]);
 }
 
@@ -412,9 +414,9 @@ static void TrainerCardBmp_PrintMoney(TrainerCardWork *wk, BmpWin *win, int x, i
     u32 width;
 
     WordSetNumber(wk->wordSet, 0, value, digits, pad, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, tmp, wk->formats[format]);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, tmp, wk->formats[format]);
     width = GFL_FontGetBlockWidth(tmp, wk->font, 0);
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(win), x - (width + margin), y, tmp, wk->font,
+    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(win), x - (width + margin), y, tmp, wk->font,
                                    sTrainerCardBmpColors[color]);
 }
 
@@ -426,9 +428,9 @@ static void TrainerCardBmp_PrintStartDate(TrainerCardWork *wk, BmpWin *win, int 
     WordSetNumber(wk->wordSet, 0, wk->data->startYear + 2000, 4, pad, TRUE);
     WordSetNumber(wk->wordSet, 1, wk->data->startMonth, 2, pad, TRUE);
     WordSetNumber(wk->wordSet, 2, wk->data->startDay, 2, pad, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, tmp, wk->formats[2]);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, tmp, wk->formats[2]);
     width = GFL_FontGetBlockWidth(tmp, wk->font, 0);
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(win), x - (width + margin), y, tmp, wk->font,
+    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(win), x - (width + margin), y, tmp, wk->font,
                                    sTrainerCardBmpColors[color]);
 }
 
@@ -442,9 +444,9 @@ static void TrainerCardBmp_PrintClearDate(TrainerCardWork *wk, BmpWin *win, int 
     WordSetNumber(wk->wordSet, 2, wk->data->clearDay, 2, pad, TRUE);
     WordSetNumber(wk->wordSet, 3, wk->data->clearHour, 2, 2, TRUE);
     WordSetNumber(wk->wordSet, 4, wk->data->clearMinute, 2, 2, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, tmp, wk->formats[3]);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, tmp, wk->formats[3]);
     width = GFL_FontGetBlockWidth(tmp, wk->font, 0);
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(win), x - (width + margin), y, tmp, wk->font,
+    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(win), x - (width + margin), y, tmp, wk->font,
                                    sTrainerCardBmpColors[color]);
 }
 
@@ -453,9 +455,9 @@ static void TrainerCardBmp_PrintSeenCount(TrainerCardWork *wk, BmpWin *win, int 
     u32 width;
 
     WordSetNumber(wk->wordSet, 0, value, 3, pad, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, tmp, wk->formats[4]);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, tmp, wk->formats[4]);
     width = GFL_FontGetBlockWidth(tmp, wk->font, 0);
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(win), x - (width + margin), y, tmp, wk->font,
+    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(win), x - (width + margin), y, tmp, wk->font,
                                    sTrainerCardBmpColors[color]);
 }
 
@@ -466,7 +468,7 @@ static void TrainerCardBmp_PrintTimeNumber(TrainerCardWork *wk, BmpWin *win, int
 
     GFL_WordSetFormatNumber(tmp, value, digits, pad, TRUE);
     width = GFL_FontGetBlockWidth(tmp, wk->font, 0);
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(win), x - (width + margin), y, tmp, wk->font,
+    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(win), x - (width + margin), y, tmp, wk->font,
                                    sTrainerCardBmpColors[color]);
 }
 
@@ -474,7 +476,7 @@ static void TrainerCardBmp_PrintRight(TrainerCardWork *wk, BmpWin *win, int x, i
                                       StrBuf *stringBuffer) {
     u32 width = GFL_FontGetBlockWidth(stringBuffer, wk->font, 0);
 
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(win), x - (width + margin), y, stringBuffer, wk->font);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(win), x - (width + margin), y, stringBuffer, wk->font);
 }
 
 // The play time, which keeps running on the player's own card
@@ -485,7 +487,7 @@ static void TrainerCardBmp_PrintPlayTime(TrainerCardWork *wk, BmpWin *win, int y
     if (data->playTime == NULL) {
         TrainerCardBmp_PrintTimeNumber(wk, win, 216, 0, y, tmp, data->playMinutes, 2, 2, 208, 16, color);
         TrainerCardBmp_PrintTimeNumber(wk, win, 216, 19, y, tmp, data->playHours, 3, 1, 173, 27, color);
-        GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(win), 198, y, wk->colonBuf, wk->font,
+        GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(win), 198, y, wk->colonBuf, wk->font,
                                        sTrainerCardBmpColors[color]);
     } else {
         hours = PlayTime_GetHours(data->playTime);
@@ -495,7 +497,7 @@ static void TrainerCardBmp_PrintPlayTime(TrainerCardWork *wk, BmpWin *win, int y
         TrainerCardBmp_PrintTimeNumber(wk, win, 216, 0, y, tmp, PlayTime_GetMinutes(data->playTime), 2, 2, 208, 16,
                                        color);
         TrainerCardBmp_PrintTimeNumber(wk, win, 216, 19, y, tmp, hours, 3, 1, 173, 27, color);
-        GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(win), 198, y, wk->colonBuf, wk->font,
+        GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(win), 198, y, wk->colonBuf, wk->font,
                                        sTrainerCardBmpColors[color]);
     }
 }

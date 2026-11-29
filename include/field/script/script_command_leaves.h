@@ -46,7 +46,7 @@ extern const HabitatListHeader HABITAT_LIST_HEADERS[57];
 
 void LeavesEffect_Start(LeavesEffectArgs *args);
 void LeavesEffect_UpdateTCB(TCB *tcb, void *data);
-u8 GetPWTSeason(const WbtSystem *wbt);
+u8 GetPWTSeason(const WbtSystem *worldTournament);
 BOOL CheckHabitatList(const HabitatList *list, PokeDexSave *pokedex, u8 time, u32 caught);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_COMMAND_LEAVES_H

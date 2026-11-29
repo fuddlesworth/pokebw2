@@ -209,9 +209,10 @@ static u32 Input_SequenceSexExit(WorldTradeInputWork *wk);
 static u32 Input_SequenceLevelInit(WorldTradeInputWork *wk);
 static u32 Input_SequenceLevelMain(WorldTradeInputWork *wk);
 static u32 Input_SequenceLevelExit(WorldTradeInputWork *wk);
-static void Input_SystemPrint(BGWinFrame *frm, MsgData *messageManager, BmpWin *win, int msgNo, int x, u16 color,
-                              WorldTradePrint *print);
-static void Input_TouchPrint(BGWinFrame *frm, MsgData *messageManager, BmpWin *win, int msgNo, WorldTradePrint *print);
+static void Input_SystemPrint(BGWinFrame *frm, MsgData *messageManager, BmpWin *win, int messageNumber, int x,
+                              u16 color, WorldTradePrint *print);
+static void Input_TouchPrint(BGWinFrame *frm, MsgData *messageManager, BmpWin *win, int messageNumber,
+                             WorldTradePrint *print);
 static void Input_PagePrint(BGWinFrame *frm, WorldTradeNumberFont *numberFont, BmpWin *win, int page, int max);
 static int Input_PokemonSeeCountInitial(WorldTradeInputWork *wk, int initial);
 static BOOL Input_PokemonSeeCountCategory(WorldTradeInputWork *wk, int select);
@@ -360,80 +361,80 @@ static u32 (*sInputFunctionTable[])(WorldTradeInputWork *wk) = {
 static void Input_SelectBmpWindowAdd(WorldTradeInputWork *wk, int mode) {
     int i;
 
-    GFL_BGSysFillChar(wk->bgFrame, 0, 1, 0);
+    GFL_BGSystemFillChar(wk->bgFrame, 0, 1, 0);
     switch (mode) {
     case INPUT_MODE_HEADWORD_1:
-        wk->menuWin[14] = BmpWin_CreateDynamic(wk->bgFrame, 9, 17, 6, 2, 1, 1);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[14]), 10);
+        wk->menuWin[14] = BmpWindow_CreateDynamic(wk->bgFrame, 9, 17, 6, 2, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[14]), 10);
         for (i = 0; i < 9; i++) {
-            wk->menuWin[i] =
-                BmpWin_CreateDynamic(wk->bgFrame, sHead1WindowPosition[i][0], sHead1WindowPosition[i][1], 3, 2, 1, 1);
-            GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[i]), 10);
+            wk->menuWin[i] = BmpWindow_CreateDynamic(wk->bgFrame, sHead1WindowPosition[i][0],
+                                                     sHead1WindowPosition[i][1], 3, 2, 1, 1);
+            GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[i]), 10);
         }
         break;
     case INPUT_MODE_HEADWORD_2:
-        wk->menuWin[14] = BmpWin_CreateDynamic(wk->bgFrame, 9, 17, 6, 2, 1, 1);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[14]), 10);
-        wk->menuWin[0] = BmpWin_CreateDynamic(wk->bgFrame, 2, 2, 3, 2, 1, 1);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[0]), 7);
+        wk->menuWin[14] = BmpWindow_CreateDynamic(wk->bgFrame, 9, 17, 6, 2, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[14]), 10);
+        wk->menuWin[0] = BmpWindow_CreateDynamic(wk->bgFrame, 2, 2, 3, 2, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[0]), 7);
         for (i = 1; i < 4; i++) {
-            wk->menuWin[i] = BmpWin_CreateDynamic(wk->bgFrame, sHead1WindowPosition[i - 1][0],
-                                                  sHead1WindowPosition[i - 1][1], 2, 2, 1, 1);
-            GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[i]), 10);
+            wk->menuWin[i] = BmpWindow_CreateDynamic(wk->bgFrame, sHead1WindowPosition[i - 1][0],
+                                                     sHead1WindowPosition[i - 1][1], 2, 2, 1, 1);
+            GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[i]), 10);
         }
         break;
     case INPUT_MODE_POKEMON_NAME:
-        wk->menuWin[14] = BmpWin_CreateDynamic(wk->bgFrame, 9, 17, 6, 2, 1, 1);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[14]), 10);
+        wk->menuWin[14] = BmpWindow_CreateDynamic(wk->bgFrame, 9, 17, 6, 2, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[14]), 10);
         for (i = 0; i < 4; i++) {
             wk->menuWin[i] =
-                BmpWin_CreateDynamic(wk->bgFrame, sNameWindowPosition[i][0], sNameWindowPosition[i][1], 8, 2, 1, 1);
-            GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[i]), 10);
+                BmpWindow_CreateDynamic(wk->bgFrame, sNameWindowPosition[i][0], sNameWindowPosition[i][1], 8, 2, 1, 1);
+            GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[i]), 10);
         }
-        wk->menuWin[4] = BmpWin_CreateDynamic(wk->bgFrame, 5, 14, 5, 1, 1, 1);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[4]), 8);
+        wk->menuWin[4] = BmpWindow_CreateDynamic(wk->bgFrame, 5, 14, 5, 1, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[4]), 8);
         break;
     case INPUT_MODE_NATION_HEAD1:
-        wk->menuWin[14] = BmpWin_CreateDynamic(wk->bgFrame, 9, 17, 6, 2, 1, 1);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[14]), 10);
+        wk->menuWin[14] = BmpWindow_CreateDynamic(wk->bgFrame, 9, 17, 6, 2, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[14]), 10);
         for (i = 0; i < 9; i++) {
-            wk->menuWin[i] =
-                BmpWin_CreateDynamic(wk->bgFrame, sHead1WindowPosition[i][0], sHead1WindowPosition[i][1], 3, 2, 1, 1);
-            GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[i]), 10);
+            wk->menuWin[i] = BmpWindow_CreateDynamic(wk->bgFrame, sHead1WindowPosition[i][0],
+                                                     sHead1WindowPosition[i][1], 3, 2, 1, 1);
+            GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[i]), 10);
         }
-        wk->menuWin[15] = BmpWin_CreateDynamic(wk->bgFrame, 1, 2, 9, 2, 1, 1);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[15]), 10);
+        wk->menuWin[15] = BmpWindow_CreateDynamic(wk->bgFrame, 1, 2, 9, 2, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[15]), 10);
         break;
     case INPUT_MODE_NATION:
-        wk->menuWin[14] = BmpWin_CreateDynamic(wk->bgFrame, 24, 17, 6, 2, 1, 1);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[14]), 10);
+        wk->menuWin[14] = BmpWindow_CreateDynamic(wk->bgFrame, 24, 17, 6, 2, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[14]), 10);
         for (i = 0; i < 5; i++) {
-            wk->menuWin[i] = BmpWin_CreateDynamic(wk->bgFrame, sNationWindowPosition[i][0], sNationWindowPosition[i][1],
-                                                  23, 2, 1, 1);
-            GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[i]), 10);
+            wk->menuWin[i] = BmpWindow_CreateDynamic(wk->bgFrame, sNationWindowPosition[i][0],
+                                                     sNationWindowPosition[i][1], 23, 2, 1, 1);
+            GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[i]), 10);
         }
-        wk->menuWin[5] = BmpWin_CreateDynamic(wk->bgFrame, 13, 16, 5, 1, 1, 1);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[5]), 10);
+        wk->menuWin[5] = BmpWindow_CreateDynamic(wk->bgFrame, 13, 16, 5, 1, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[5]), 10);
         break;
     case INPUT_MODE_SEX:
-        wk->menuWin[14] = BmpWin_CreateDynamic(wk->bgFrame, 9, 17, 6, 2, 1, 1);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[14]), 10);
+        wk->menuWin[14] = BmpWindow_CreateDynamic(wk->bgFrame, 9, 17, 6, 2, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[14]), 10);
         for (i = 0; i < 3; i++) {
             wk->menuWin[i] =
-                BmpWin_CreateDynamic(wk->bgFrame, sSexWindowPosition[i][0], sSexWindowPosition[i][1], 9, 2, 1, 1);
-            GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[i]), 10);
+                BmpWindow_CreateDynamic(wk->bgFrame, sSexWindowPosition[i][0], sSexWindowPosition[i][1], 9, 2, 1, 1);
+            GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[i]), 10);
         }
         break;
     case INPUT_MODE_LEVEL:
-        wk->menuWin[14] = BmpWin_CreateDynamic(wk->bgFrame, 9, 17, 6, 2, 1, 1);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[14]), 10);
+        wk->menuWin[14] = BmpWindow_CreateDynamic(wk->bgFrame, 9, 17, 6, 2, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[14]), 10);
         for (i = 0; i < 4; i++) {
-            wk->menuWin[i] =
-                BmpWin_CreateDynamic(wk->bgFrame, sLevelWindowPosition[i][0], sLevelWindowPosition[i][1], 11, 2, 1, 1);
-            GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[i]), 10);
+            wk->menuWin[i] = BmpWindow_CreateDynamic(wk->bgFrame, sLevelWindowPosition[i][0],
+                                                     sLevelWindowPosition[i][1], 11, 2, 1, 1);
+            GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[i]), 10);
         }
-        wk->menuWin[4] = BmpWin_CreateDynamic(wk->bgFrame, 5, 14, 5, 1, 1, 1);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[4]), 8);
+        wk->menuWin[4] = BmpWindow_CreateDynamic(wk->bgFrame, 5, 14, 5, 1, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[4]), 8);
         break;
     }
 }
@@ -441,16 +442,16 @@ static void Input_SelectBmpWindowAdd(WorldTradeInputWork *wk, int mode) {
 // Clears the windows' characters, and the frame's edge when the window was moved to its place
 static inline void Input_ClearFrameEdge(s8 x) {
     if (x == 16) {
-        GFL_BGSysFillScrArea(INPUT_FRAME_BG, 5, 16, 1, 1, 15, 16);
-        GFL_BGSysFillScrArea(INPUT_FRAME_BG, 6, 17, 1, 15, 15, 16);
-        GFL_BGSysLoadScr(INPUT_FRAME_BG);
+        GFL_BGSystemFillScriptArea(INPUT_FRAME_BG, 5, 16, 1, 1, 15, 16);
+        GFL_BGSystemFillScriptArea(INPUT_FRAME_BG, 6, 17, 1, 15, 15, 16);
+        GFL_BGSystemLoadScript(INPUT_FRAME_BG);
     }
 }
 
 static inline void Input_ClearMenuWindow(WorldTradeInputWork *wk, int i) {
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[i]), 10);
-    BmpWin_FlushChar(wk->menuWin[i]);
-    BmpWin_Free(wk->menuWin[i]);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[i]), 10);
+    BmpWindow_FlushChar(wk->menuWin[i]);
+    BmpWindow_Free(wk->menuWin[i]);
 }
 
 static void Input_SelectBmpWindowDel(WorldTradeInputWork *wk, int mode) {
@@ -458,57 +459,57 @@ static void Input_SelectBmpWindowDel(WorldTradeInputWork *wk, int mode) {
     s8 x;
     s8 y;
 
-    BGWinFrame_GetPos(wk->bgWindowFrm, 0, &x, &y);
+    BGWindowFrame_GetPosition(wk->bgWindowFrm, 0, &x, &y);
     switch (mode) {
     case INPUT_MODE_HEADWORD_1:
         for (i = 0; i < 9; i++) {
             Input_ClearMenuWindow(wk, i);
         }
         Input_ClearFrameEdge(x);
-        BmpWin_Free(wk->menuWin[14]);
+        BmpWindow_Free(wk->menuWin[14]);
         break;
     case INPUT_MODE_HEADWORD_2:
         for (i = 0; i < 4; i++) {
             Input_ClearMenuWindow(wk, i);
         }
         Input_ClearFrameEdge(x);
-        BmpWin_Free(wk->menuWin[14]);
+        BmpWindow_Free(wk->menuWin[14]);
         break;
     case INPUT_MODE_POKEMON_NAME:
         for (i = 0; i < 5; i++) {
             Input_ClearMenuWindow(wk, i);
         }
         Input_ClearFrameEdge(x);
-        BmpWin_Free(wk->menuWin[14]);
+        BmpWindow_Free(wk->menuWin[14]);
         break;
     case INPUT_MODE_NATION_HEAD1:
         for (i = 0; i < 9; i++) {
             Input_ClearMenuWindow(wk, i);
         }
         Input_ClearFrameEdge(x);
-        BmpWin_Free(wk->menuWin[14]);
-        BmpWin_Free(wk->menuWin[15]);
+        BmpWindow_Free(wk->menuWin[14]);
+        BmpWindow_Free(wk->menuWin[15]);
         break;
     case INPUT_MODE_NATION:
         for (i = 0; i < 6; i++) {
             Input_ClearMenuWindow(wk, i);
         }
-        BmpWin_Free(wk->menuWin[14]);
+        BmpWindow_Free(wk->menuWin[14]);
         break;
     case INPUT_MODE_SEX:
         for (i = 0; i < 3; i++) {
-            BmpWin_Free(wk->menuWin[i]);
+            BmpWindow_Free(wk->menuWin[i]);
         }
-        BmpWin_Free(wk->menuWin[14]);
+        BmpWindow_Free(wk->menuWin[14]);
         break;
     case INPUT_MODE_LEVEL:
         for (i = 0; i < 5; i++) {
-            BmpWin_Free(wk->menuWin[i]);
+            BmpWindow_Free(wk->menuWin[i]);
         }
-        BmpWin_Free(wk->menuWin[14]);
+        BmpWindow_Free(wk->menuWin[14]);
         break;
     }
-    GFL_BGSysFreeFilledChar(wk->bgFrame, 1, 0);
+    GFL_BGSystemFreeFilledChar(wk->bgFrame, 1, 0);
 }
 
 WorldTradeInputWork *WorldTrade_Input_Init(WorldTradeInputHeader *header, int frame, int situation) {
@@ -538,12 +539,12 @@ WorldTradeInputWork *WorldTrade_Input_Init(WorldTradeInputHeader *header, int fr
     wk->listposBackupX = 0;
     wk->seq = WI_SEQUENCE_NONE;
 
-    wk->bgWindowFrm = BGWinFrame_Create(BGWINFRAME_TRANSFER_VBLANK, 1, HEAPID_WORLDTRADE);
-    BGWinFrame_InitFrame(wk->bgWindowFrm, 0, 2, 32, 20);
+    wk->bgWindowFrm = BGWindowFrame_Create(BGWINFRAME_TRANSFER_VBLANK, 1, HEAPID_WORLDTRADE);
+    BGWindowFrame_InitFrame(wk->bgWindowFrm, 0, 2, 32, 20);
     WorldTrade_CellActor_PositionChange(wk->cursorAct, 144, 40);
-    ClActor_SetSequence(wk->cursorAct, 4);
-    ClActor_SetAutoAnim(wk->cursorAct, TRUE);
-    ClActor_SetVisible(wk->cursorAct, FALSE);
+    CellActor_SetSequence(wk->cursorAct, 4);
+    CellActor_SetAutoAnim(wk->cursorAct, TRUE);
+    CellActor_SetVisible(wk->cursorAct, FALSE);
     wk->numberFont = WorldTrade_NumberFontCreate(15, 14, 2, HEAPID_WORLDTRADE);
     WorldTrade_PrintInit(&wk->print, header->config);
     return wk;
@@ -582,14 +583,14 @@ void WorldTrade_Input_Start(WorldTradeInputWork *wk, int type) {
 void WorldTrade_Input_Exit(WorldTradeInputWork *wk) {
     WorldTrade_PrintExit(&wk->print);
     WorldTrade_NumberFontDelete(wk->numberFont);
-    BGWinFrame_Delete(wk->bgWindowFrm);
+    BGWindowFrame_Delete(wk->bgWindowFrm);
     GFL_HeapFree(wk);
 }
 
 u32 WorldTrade_Input_Main(WorldTradeInputWork *wk) {
     u32 ret = sInputFunctionTable[wk->seq](wk);
 
-    BGWinFrame_UpdateMoves(wk->bgWindowFrm);
+    BGWindowFrame_UpdateMoves(wk->bgWindowFrm);
     WorldTrade_PrintMain(&wk->print);
     WorldTrade_NumberFontMain(wk->numberFont);
     return ret;
@@ -623,9 +624,9 @@ static u32 Input_WordHeadSelectMain(WorldTradeInputWork *wk, u8 *seeCheck) {
         wk->listposBackupX = pos;
     }
     if (GCTX_HIDGetPressedKeys() != 0 && GCTX_HIDIsUsingTouch() == TRUE) {
-        ClActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
         GCTX_HIDSetUsingTouch(FALSE);
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return INPUT_NULL;
     }
     if (GCTX_HIDIsUsingTouch() == FALSE) {
@@ -654,13 +655,13 @@ static u32 Input_WordHeadSelectMain(WorldTradeInputWork *wk, u8 *seeCheck) {
         }
     }
     if (pos != wk->listpos) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         WorldTrade_CellActor_PositionChange(wk->cursorAct, (sHead1CursorPosition[wk->listpos][0] + 16) * 8,
                                             sHead1CursorPosition[wk->listpos][1] * 8);
         if (wk->listpos == INPUT_HEAD_CANCEL) {
-            ClActor_SetSequence(wk->cursorAct, 5);
+            CellActor_SetSequence(wk->cursorAct, 5);
         } else {
-            ClActor_SetSequence(wk->cursorAct, 18);
+            CellActor_SetSequence(wk->cursorAct, 18);
         }
     }
 
@@ -670,20 +671,20 @@ static u32 Input_WordHeadSelectMain(WorldTradeInputWork *wk, u8 *seeCheck) {
         WorldTrade_CellActor_PositionChange(wk->cursorAct, (sHead1CursorPosition[hit][0] + 16) * 8,
                                             sHead1CursorPosition[hit][1] * 8);
         if (hit == INPUT_HEAD_CANCEL) {
-            ClActor_SetSequence(wk->cursorAct, 5);
+            CellActor_SetSequence(wk->cursorAct, 5);
         } else {
             wk->listpos = hit;
-            ClActor_SetSequence(wk->cursorAct, 18);
+            CellActor_SetSequence(wk->cursorAct, 18);
         }
         if (hit == INPUT_HEAD_CANCEL) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             ret = INPUT_CANCEL;
         } else if (seeCheck == NULL || seeCheck[hit] != 0) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             ret = hit;
         }
         if (ret == INPUT_NULL && GCTX_HIDIsUsingTouch() == FALSE) {
-            ClActor_SetVisible(wk->cursorAct, FALSE);
+            CellActor_SetVisible(wk->cursorAct, FALSE);
         }
         GCTX_HIDSetUsingTouch(TRUE);
         return ret;
@@ -691,17 +692,17 @@ static u32 Input_WordHeadSelectMain(WorldTradeInputWork *wk, u8 *seeCheck) {
 
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
         if (wk->listpos == INPUT_HEAD_CANCEL) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             return INPUT_CANCEL;
         }
         GFL_ASSERT(wk->listpos < INPUT_HEAD_CANCEL);
         if (seeCheck == NULL || seeCheck[wk->listpos] != 0) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             return wk->listpos;
         }
     } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
-        ClActor_SetSequence(wk->cursorAct, 5);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
+        CellActor_SetSequence(wk->cursorAct, 5);
         WorldTrade_CellActor_PositionChange(wk->cursorAct, 192, 136);
         return INPUT_CANCEL;
     }
@@ -729,9 +730,9 @@ static u32 Input_WordHead2SelectMain(WorldTradeInputWork *wk, u8 *seeCheck) {
         wk->listposBackupX = pos;
     }
     if (GCTX_HIDGetPressedKeys() != 0 && GCTX_HIDIsUsingTouch() == TRUE) {
-        ClActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
         GCTX_HIDSetUsingTouch(FALSE);
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return INPUT_NULL;
     }
     if (GCTX_HIDIsUsingTouch() == FALSE) {
@@ -749,14 +750,14 @@ static u32 Input_WordHead2SelectMain(WorldTradeInputWork *wk, u8 *seeCheck) {
         wk->listpos = wk->listposBackupX;
     }
     if (pos != wk->listpos) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         if (wk->listpos == INPUT_HEAD2_BACK) {
             WorldTrade_CellActor_PositionChange(wk->cursorAct, 192, 136);
-            ClActor_SetSequence(wk->cursorAct, 5);
+            CellActor_SetSequence(wk->cursorAct, 5);
         } else {
             WorldTrade_CellActor_PositionChange(wk->cursorAct, (sHead1CursorPosition[wk->listpos][0] + 16) * 8,
                                                 sHead1CursorPosition[wk->listpos][1] * 8);
-            ClActor_SetSequence(wk->cursorAct, 4);
+            CellActor_SetSequence(wk->cursorAct, 4);
         }
     }
 
@@ -764,22 +765,22 @@ static u32 Input_WordHead2SelectMain(WorldTradeInputWork *wk, u8 *seeCheck) {
     if (hit != (u32)TOUCH_RECT_NONE) {
         if (hit == INPUT_HEAD2_BACK) {
             WorldTrade_CellActor_PositionChange(wk->cursorAct, 192, 136);
-            ClActor_SetSequence(wk->cursorAct, 5);
+            CellActor_SetSequence(wk->cursorAct, 5);
         } else {
             wk->listpos = hit;
             WorldTrade_CellActor_PositionChange(wk->cursorAct, (sHead1CursorPosition[hit][0] + 16) * 8,
                                                 sHead1CursorPosition[hit][1] * 8);
-            ClActor_SetSequence(wk->cursorAct, 4);
+            CellActor_SetSequence(wk->cursorAct, 4);
         }
         hit = Input_Head2DecideFunction(wk, hit);
         if (hit == INPUT_CANCEL) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         } else if (seeCheck == NULL || seeCheck[sHeadOffset[wk->head1] + hit] != 0) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         } else {
             hit = INPUT_NULL;
             if (GCTX_HIDIsUsingTouch() == FALSE) {
-                ClActor_SetVisible(wk->cursorAct, FALSE);
+                CellActor_SetVisible(wk->cursorAct, FALSE);
             }
         }
         GCTX_HIDSetUsingTouch(TRUE);
@@ -792,16 +793,16 @@ static u32 Input_WordHead2SelectMain(WorldTradeInputWork *wk, u8 *seeCheck) {
             return hit;
         }
         if (hit == INPUT_CANCEL) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             return hit;
         }
         if (seeCheck == NULL || seeCheck[sHeadOffset[wk->head1] + hit] != 0) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             return hit;
         }
     } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
-        ClActor_SetSequence(wk->cursorAct, 5);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
+        CellActor_SetSequence(wk->cursorAct, 5);
         WorldTrade_CellActor_PositionChange(wk->cursorAct, 192, 136);
         return INPUT_CANCEL;
     }
@@ -829,7 +830,7 @@ static u32 Input_NameDecideFunction(WorldTradeInputWork *wk, int decide) {
         int index = decide + wk->page * 4;
 
         if (index < wk->listMax) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             return wk->nameList[index].value;
         }
         return INPUT_NULL;
@@ -844,18 +845,18 @@ static void Input_NamePageRefresh(WorldTradeInputWork *wk, int move) {
         return;
     }
     if (move < 0) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
-        ClActor_SetAutoAnim(wk->arrowActor[1], TRUE);
-        ClActor_SetSequence(wk->arrowActor[1], 39);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
+        CellActor_SetAutoAnim(wk->arrowActor[1], TRUE);
+        CellActor_SetSequence(wk->arrowActor[1], 39);
         if (wk->page != 0) {
             wk->page--;
         } else {
             wk->page = max;
         }
     } else {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
-        ClActor_SetAutoAnim(wk->arrowActor[0], TRUE);
-        ClActor_SetSequence(wk->arrowActor[0], 38);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
+        CellActor_SetAutoAnim(wk->arrowActor[0], TRUE);
+        CellActor_SetSequence(wk->arrowActor[0], 38);
         if (wk->page < max) {
             wk->page++;
         } else {
@@ -871,9 +872,9 @@ static u32 Input_PokemonNameSelectMain(WorldTradeInputWork *wk) {
     u32 hit;
 
     if (GCTX_HIDGetPressedKeys() != 0 && GCTX_HIDIsUsingTouch() == TRUE) {
-        ClActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
         GCTX_HIDSetUsingTouch(FALSE);
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return INPUT_NULL;
     }
     if (GCTX_HIDIsUsingTouch() == FALSE) {
@@ -896,13 +897,13 @@ static u32 Input_PokemonNameSelectMain(WorldTradeInputWork *wk) {
         }
     }
     if (pos != wk->listpos) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         WorldTrade_CellActor_PositionChange(wk->cursorAct, sNameCursorPosition[wk->listpos][0],
                                             sNameCursorPosition[wk->listpos][1]);
         if (wk->listpos == INPUT_LIST_BACK) {
-            ClActor_SetSequence(wk->cursorAct, 5);
+            CellActor_SetSequence(wk->cursorAct, 5);
         } else {
-            ClActor_SetSequence(wk->cursorAct, 6);
+            CellActor_SetSequence(wk->cursorAct, 6);
         }
     }
 
@@ -912,15 +913,15 @@ static u32 Input_PokemonNameSelectMain(WorldTradeInputWork *wk) {
             WorldTrade_CellActor_PositionChange(wk->cursorAct, sNameCursorPosition[hit][0],
                                                 sNameCursorPosition[hit][1]);
             if (hit == INPUT_LIST_BACK) {
-                ClActor_SetSequence(wk->cursorAct, 5);
+                CellActor_SetSequence(wk->cursorAct, 5);
             } else {
                 wk->listpos = hit;
-                ClActor_SetSequence(wk->cursorAct, 6);
+                CellActor_SetSequence(wk->cursorAct, 6);
             }
         }
         hit = Input_NameDecideFunction(wk, hit);
         if (hit == INPUT_NULL && GCTX_HIDIsUsingTouch() == FALSE) {
-            ClActor_SetVisible(wk->cursorAct, FALSE);
+            CellActor_SetVisible(wk->cursorAct, FALSE);
         }
         GCTX_HIDSetUsingTouch(TRUE);
         return hit;
@@ -931,8 +932,8 @@ static u32 Input_PokemonNameSelectMain(WorldTradeInputWork *wk) {
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
         WorldTrade_CellActor_PositionChange(wk->cursorAct, 192, 136);
-        ClActor_SetSequence(wk->cursorAct, 5);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        CellActor_SetSequence(wk->cursorAct, 5);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return INPUT_CANCEL;
     }
     return INPUT_NULL;
@@ -944,9 +945,9 @@ static u32 Input_SexSelectMain(WorldTradeInputWork *wk) {
     u32 ret;
 
     if (GCTX_HIDGetPressedKeys() != 0 && GCTX_HIDIsUsingTouch() == TRUE) {
-        ClActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
         GCTX_HIDSetUsingTouch(FALSE);
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return INPUT_NULL;
     }
     if (GCTX_HIDIsUsingTouch() == FALSE) {
@@ -965,13 +966,13 @@ static u32 Input_SexSelectMain(WorldTradeInputWork *wk) {
         }
     }
     if (pos != wk->listpos) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         WorldTrade_CellActor_PositionChange(wk->cursorAct, sSexCursorPosition[wk->listpos][0],
                                             sSexCursorPosition[wk->listpos][1]);
         if (wk->listpos == INPUT_SEX_BACK) {
-            ClActor_SetSequence(wk->cursorAct, 5);
+            CellActor_SetSequence(wk->cursorAct, 5);
         } else {
-            ClActor_SetSequence(wk->cursorAct, 6);
+            CellActor_SetSequence(wk->cursorAct, 6);
         }
     }
 
@@ -980,31 +981,31 @@ static u32 Input_SexSelectMain(WorldTradeInputWork *wk) {
         GCTX_HIDSetUsingTouch(TRUE);
         WorldTrade_CellActor_PositionChange(wk->cursorAct, sSexCursorPosition[hit][0], sSexCursorPosition[hit][1]);
         if (hit == INPUT_SEX_BACK) {
-            ClActor_SetSequence(wk->cursorAct, 5);
+            CellActor_SetSequence(wk->cursorAct, 5);
         } else {
-            ClActor_SetSequence(wk->cursorAct, 6);
+            CellActor_SetSequence(wk->cursorAct, 6);
         }
         ret = sSexSelectTable[hit];
         if (ret == INPUT_CANCEL) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         } else {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         }
         return ret;
     }
 
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
         if (sSexSelectTable[wk->listpos] == INPUT_CANCEL) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         } else {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         }
         return sSexSelectTable[wk->listpos];
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         WorldTrade_CellActor_PositionChange(wk->cursorAct, 192, 136);
-        ClActor_SetSequence(wk->cursorAct, 5);
+        CellActor_SetSequence(wk->cursorAct, 5);
         return INPUT_CANCEL;
     }
     return INPUT_NULL;
@@ -1012,18 +1013,18 @@ static u32 Input_SexSelectMain(WorldTradeInputWork *wk) {
 
 static void Input_LevelPageRefresh(WorldTradeInputWork *wk, int move) {
     if (move < 0) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
-        ClActor_SetAutoAnim(wk->arrowActor[1], TRUE);
-        ClActor_SetSequence(wk->arrowActor[1], 39);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
+        CellActor_SetAutoAnim(wk->arrowActor[1], TRUE);
+        CellActor_SetSequence(wk->arrowActor[1], 39);
         if (wk->page != 0) {
             wk->page--;
         } else {
             wk->page = 2;
         }
     } else {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
-        ClActor_SetAutoAnim(wk->arrowActor[0], TRUE);
-        ClActor_SetSequence(wk->arrowActor[0], 38);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
+        CellActor_SetAutoAnim(wk->arrowActor[0], TRUE);
+        CellActor_SetSequence(wk->arrowActor[0], 38);
         if (wk->page < 2) {
             wk->page++;
         } else {
@@ -1037,7 +1038,7 @@ static void Input_LevelPageRefresh(WorldTradeInputWork *wk, int move) {
 static u32 Input_LevelDecideFunction(WorldTradeInputWork *wk, int decide) {
     switch (decide) {
     case INPUT_LIST_BACK:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return INPUT_CANCEL;
     case INPUT_LIST_PREVIOUS_PAGE:
         Input_LevelPageRefresh(wk, -1);
@@ -1047,7 +1048,7 @@ static u32 Input_LevelDecideFunction(WorldTradeInputWork *wk, int decide) {
         return INPUT_NULL;
     default:
         if (decide + wk->page * 4 < wk->listMax) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             return wk->nameList[decide].value;
         }
         return INPUT_NULL;
@@ -1059,9 +1060,9 @@ static u32 Input_LevelSelectMain(WorldTradeInputWork *wk) {
     u32 hit;
 
     if (GCTX_HIDGetPressedKeys() != 0 && GCTX_HIDIsUsingTouch() == TRUE) {
-        ClActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
         GCTX_HIDSetUsingTouch(FALSE);
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return INPUT_NULL;
     }
     if (GCTX_HIDIsUsingTouch() == FALSE) {
@@ -1084,13 +1085,13 @@ static u32 Input_LevelSelectMain(WorldTradeInputWork *wk) {
         }
     }
     if (pos != wk->listpos) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         WorldTrade_CellActor_PositionChange(wk->cursorAct, sLevelCursorPosition[wk->listpos][0],
                                             sLevelCursorPosition[wk->listpos][1]);
         if (wk->listpos == INPUT_LIST_BACK) {
-            ClActor_SetSequence(wk->cursorAct, 5);
+            CellActor_SetSequence(wk->cursorAct, 5);
         } else {
-            ClActor_SetSequence(wk->cursorAct, 6);
+            CellActor_SetSequence(wk->cursorAct, 6);
         }
     }
 
@@ -1100,15 +1101,15 @@ static u32 Input_LevelSelectMain(WorldTradeInputWork *wk) {
             WorldTrade_CellActor_PositionChange(wk->cursorAct, sLevelCursorPosition[hit][0],
                                                 sLevelCursorPosition[hit][1]);
             if (hit == INPUT_LIST_BACK) {
-                ClActor_SetSequence(wk->cursorAct, 5);
+                CellActor_SetSequence(wk->cursorAct, 5);
             } else {
                 wk->listpos = hit;
-                ClActor_SetSequence(wk->cursorAct, 6);
+                CellActor_SetSequence(wk->cursorAct, 6);
             }
         }
         hit = Input_LevelDecideFunction(wk, hit);
         if (hit == INPUT_NULL && GCTX_HIDIsUsingTouch() == FALSE) {
-            ClActor_SetVisible(wk->cursorAct, FALSE);
+            CellActor_SetVisible(wk->cursorAct, FALSE);
         }
         GCTX_HIDSetUsingTouch(TRUE);
         return hit;
@@ -1119,8 +1120,8 @@ static u32 Input_LevelSelectMain(WorldTradeInputWork *wk) {
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
         WorldTrade_CellActor_PositionChange(wk->cursorAct, 192, 136);
-        ClActor_SetSequence(wk->cursorAct, 5);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        CellActor_SetSequence(wk->cursorAct, 5);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return INPUT_CANCEL;
     }
     return INPUT_NULL;
@@ -1144,9 +1145,9 @@ static u32 Input_NationHead1SelectMain(WorldTradeInputWork *wk, u8 *seeCheck) {
         wk->listposBackupX = pos;
     }
     if (GCTX_HIDGetPressedKeys() != 0 && GCTX_HIDIsUsingTouch() == TRUE) {
-        ClActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
         GCTX_HIDSetUsingTouch(FALSE);
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return INPUT_NULL;
     }
     if (GCTX_HIDIsUsingTouch() == FALSE) {
@@ -1174,18 +1175,18 @@ static u32 Input_NationHead1SelectMain(WorldTradeInputWork *wk, u8 *seeCheck) {
         }
     }
     if (pos != wk->listpos) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         WorldTrade_CellActor_PositionChange(wk->cursorAct, (sNationHead1CursorPosition[wk->listpos][0] + 16) * 8,
                                             sNationHead1CursorPosition[wk->listpos][1] * 8);
         switch (wk->listpos) {
         case INPUT_HEAD_CANCEL:
-            ClActor_SetSequence(wk->cursorAct, 5);
+            CellActor_SetSequence(wk->cursorAct, 5);
             break;
         case INPUT_NATION_ANY:
-            ClActor_SetSequence(wk->cursorAct, 6);
+            CellActor_SetSequence(wk->cursorAct, 6);
             break;
         default:
-            ClActor_SetSequence(wk->cursorAct, 18);
+            CellActor_SetSequence(wk->cursorAct, 18);
             break;
         }
     }
@@ -1196,26 +1197,26 @@ static u32 Input_NationHead1SelectMain(WorldTradeInputWork *wk, u8 *seeCheck) {
                                             sNationHead1CursorPosition[hit][1] * 8);
         switch (hit) {
         case INPUT_HEAD_CANCEL:
-            ClActor_SetSequence(wk->cursorAct, 5);
+            CellActor_SetSequence(wk->cursorAct, 5);
             break;
         case INPUT_NATION_ANY:
-            ClActor_SetSequence(wk->cursorAct, 6);
+            CellActor_SetSequence(wk->cursorAct, 6);
             break;
         default:
-            ClActor_SetSequence(wk->cursorAct, 18);
+            CellActor_SetSequence(wk->cursorAct, 18);
             wk->listpos = hit;
             break;
         }
         hit = Input_NationHead1DecideFunction(wk, hit);
         if (hit == INPUT_CANCEL) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         } else if (hit == INPUT_NATION_ANY || seeCheck == NULL || seeCheck[hit] != 0) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         } else {
             hit = INPUT_NULL;
         }
         if (hit == INPUT_NULL && GCTX_HIDIsUsingTouch() == FALSE) {
-            ClActor_SetVisible(wk->cursorAct, FALSE);
+            CellActor_SetVisible(wk->cursorAct, FALSE);
         }
         GCTX_HIDSetUsingTouch(TRUE);
         return hit;
@@ -1224,17 +1225,17 @@ static u32 Input_NationHead1SelectMain(WorldTradeInputWork *wk, u8 *seeCheck) {
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
         hit = Input_NationHead1DecideFunction(wk, wk->listpos);
         if (hit == INPUT_CANCEL) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             return hit;
         }
         if (hit == INPUT_NATION_ANY || seeCheck == NULL || seeCheck[hit] != 0) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             return hit;
         }
     } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
         WorldTrade_CellActor_PositionChange(wk->cursorAct, 192, 136);
-        ClActor_SetSequence(wk->cursorAct, 5);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        CellActor_SetSequence(wk->cursorAct, 5);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return INPUT_CANCEL;
     }
     return INPUT_NULL;
@@ -1243,7 +1244,7 @@ static u32 Input_NationHead1SelectMain(WorldTradeInputWork *wk, u8 *seeCheck) {
 static u32 Input_NationDecideFunction(WorldTradeInputWork *wk, int decide) {
     switch (decide) {
     case INPUT_NATION_BACK:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return INPUT_CANCEL;
     case INPUT_NATION_PREVIOUS_PAGE:
         Input_NationPageRefresh(wk, -1);
@@ -1255,7 +1256,7 @@ static u32 Input_NationDecideFunction(WorldTradeInputWork *wk, int decide) {
         int index = decide + wk->page * 5;
 
         if (index < wk->listMax) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             return wk->nameList[index].value;
         }
         return INPUT_NULL;
@@ -1270,18 +1271,18 @@ static void Input_NationPageRefresh(WorldTradeInputWork *wk, int move) {
         return;
     }
     if (move < 0) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
-        ClActor_SetAutoAnim(wk->arrowActor[1], TRUE);
-        ClActor_SetSequence(wk->arrowActor[1], 39);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
+        CellActor_SetAutoAnim(wk->arrowActor[1], TRUE);
+        CellActor_SetSequence(wk->arrowActor[1], 39);
         if (wk->page != 0) {
             wk->page--;
         } else {
             wk->page = max;
         }
     } else {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
-        ClActor_SetAutoAnim(wk->arrowActor[0], TRUE);
-        ClActor_SetSequence(wk->arrowActor[0], 38);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
+        CellActor_SetAutoAnim(wk->arrowActor[0], TRUE);
+        CellActor_SetSequence(wk->arrowActor[0], 38);
         if (wk->page < max) {
             wk->page++;
         } else {
@@ -1297,9 +1298,9 @@ static u32 Input_NationSelectMain(WorldTradeInputWork *wk) {
     u32 hit;
 
     if (GCTX_HIDGetPressedKeys() != 0 && GCTX_HIDIsUsingTouch() == TRUE) {
-        ClActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
         GCTX_HIDSetUsingTouch(FALSE);
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return INPUT_NULL;
     }
     if (GCTX_HIDIsUsingTouch() == FALSE) {
@@ -1322,13 +1323,13 @@ static u32 Input_NationSelectMain(WorldTradeInputWork *wk) {
         }
     }
     if (pos != wk->listpos) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         WorldTrade_CellActor_PositionChange(wk->cursorAct, sNationCursorPosition[wk->listpos][0],
                                             sNationCursorPosition[wk->listpos][1]);
         if (wk->listpos == INPUT_NATION_BACK) {
-            ClActor_SetSequence(wk->cursorAct, 5);
+            CellActor_SetSequence(wk->cursorAct, 5);
         } else {
-            ClActor_SetSequence(wk->cursorAct, 7);
+            CellActor_SetSequence(wk->cursorAct, 7);
         }
     }
 
@@ -1338,15 +1339,15 @@ static u32 Input_NationSelectMain(WorldTradeInputWork *wk) {
             WorldTrade_CellActor_PositionChange(wk->cursorAct, sNationCursorPosition[hit][0],
                                                 sNationCursorPosition[hit][1]);
             if (hit == INPUT_NATION_BACK) {
-                ClActor_SetSequence(wk->cursorAct, 5);
+                CellActor_SetSequence(wk->cursorAct, 5);
             } else {
                 wk->listpos = hit;
-                ClActor_SetSequence(wk->cursorAct, 7);
+                CellActor_SetSequence(wk->cursorAct, 7);
             }
         }
         hit = Input_NationDecideFunction(wk, hit);
         if (hit == INPUT_NULL && GCTX_HIDIsUsingTouch() == FALSE) {
-            ClActor_SetVisible(wk->cursorAct, FALSE);
+            CellActor_SetVisible(wk->cursorAct, FALSE);
         }
         GCTX_HIDSetUsingTouch(TRUE);
         return hit;
@@ -1356,9 +1357,9 @@ static u32 Input_NationSelectMain(WorldTradeInputWork *wk) {
         return Input_NationDecideFunction(wk, wk->listpos);
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         WorldTrade_CellActor_PositionChange(wk->cursorAct, 192, 136);
-        ClActor_SetSequence(wk->cursorAct, 5);
+        CellActor_SetSequence(wk->cursorAct, 5);
         return INPUT_CANCEL;
     }
     return INPUT_NULL;
@@ -1369,13 +1370,13 @@ static void Input_HeadWord1Init(WorldTradeInputWork *wk, int type, int x) {
     StrBuf *str;
     u16 color;
 
-    BGWinFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, type == INPUT_MODE_NATION_HEAD1 ? 0x1b : 0x1c, TRUE);
-    BGWinFrame_GetScreen(wk->bgWindowFrm, 0);
+    BGWindowFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, type == INPUT_MODE_NATION_HEAD1 ? 0x1b : 0x1c, TRUE);
+    BGWindowFrame_GetScreen(wk->bgWindowFrm, 0);
     Input_SelectBmpWindowAdd(wk, type);
     Input_TouchPrint(wk->bgWindowFrm, wk->messageManager, wk->menuWin[14], 0x4a, &wk->print);
     MI_CpuFill8(wk->seeCheck, 1, sizeof(wk->seeCheck));
     for (i = 0; i < 9; i++) {
-        str = GFL_MsgDataLoadStrbufNew(wk->messageManager, i + 0x74);
+        str = GFL_MessageDataLoadStringBufferNew(wk->messageManager, i + 0x74);
         if (type == INPUT_MODE_HEADWORD_1) {
             if (Input_PokemonSeeCountCategory(wk, i) == TRUE) {
                 color = INPUT_COLOR_NORMAL;
@@ -1394,38 +1395,38 @@ static void Input_HeadWord1Init(WorldTradeInputWork *wk, int type, int x) {
             }
         }
         Input_SysPrint(wk->bgWindowFrm, wk->menuWin[i], str, 2, color, &wk->print);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
     }
     if (type == INPUT_MODE_NATION_HEAD1) {
-        str = GFL_MsgDataLoadStrbufNew(wk->messageManager, 0xbc);
+        str = GFL_MessageDataLoadStringBufferNew(wk->messageManager, 0xbc);
         Input_SysPrint(wk->bgWindowFrm, wk->menuWin[15], str, 2, INPUT_COLOR_NORMAL, &wk->print);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
     }
-    BGWinFrame_Put(wk->bgWindowFrm, 0, x, 0);
-    BGWinFrame_Show(wk->bgWindowFrm, 0);
+    BGWindowFrame_Put(wk->bgWindowFrm, 0, x, 0);
+    BGWindowFrame_Show(wk->bgWindowFrm, 0);
 }
 
 static void Input_SexSelectInit(WorldTradeInputWork *wk) {
     int i;
     StrBuf *str;
 
-    BGWinFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x19, TRUE);
-    BGWinFrame_GetScreen(wk->bgWindowFrm, 0);
+    BGWindowFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x19, TRUE);
+    BGWindowFrame_GetScreen(wk->bgWindowFrm, 0);
     Input_SelectBmpWindowAdd(wk, INPUT_MODE_SEX);
     for (i = 0; i < 3; i++) {
-        str = GFL_MsgDataLoadStrbufNew(wk->messageManager, i + 0x82);
+        str = GFL_MessageDataLoadStringBufferNew(wk->messageManager, i + 0x82);
         Input_SysPrint(wk->bgWindowFrm, wk->menuWin[i], str, 2, INPUT_COLOR_NORMAL, &wk->print);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
     }
     Input_TouchPrint(wk->bgWindowFrm, wk->messageManager, wk->menuWin[14], 0x4a, &wk->print);
-    BGWinFrame_Put(wk->bgWindowFrm, 0, 32, 0);
-    BGWinFrame_Show(wk->bgWindowFrm, 0);
-    BGWinFrame_StartMove(wk->bgWindowFrm, 0, -4, 0, 4);
+    BGWindowFrame_Put(wk->bgWindowFrm, 0, 32, 0);
+    BGWindowFrame_Show(wk->bgWindowFrm, 0);
+    BGWindowFrame_StartMove(wk->bgWindowFrm, 0, -4, 0, 4);
 }
 
 static void Input_LevelSelectInit(WorldTradeInputWork *wk) {
-    BGWinFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x1d, TRUE);
-    BGWinFrame_GetScreen(wk->bgWindowFrm, 0);
+    BGWindowFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x1d, TRUE);
+    BGWindowFrame_GetScreen(wk->bgWindowFrm, 0);
     Input_SelectBmpWindowAdd(wk, INPUT_MODE_LEVEL);
     if (wk->situation == INPUT_SITUATION_SEARCH) {
         wk->listMax = WorldTrade_LevelListAdd(&wk->nameList, wk->messageManager, LEVEL_PRINT_TABLE_SEARCH);
@@ -1436,21 +1437,21 @@ static void Input_LevelSelectInit(WorldTradeInputWork *wk) {
     wk->page = 0;
     Input_PagePrint(wk->bgWindowFrm, wk->numberFont, wk->menuWin[4], wk->page, Input_ListPageNumber(wk->listMax, 4));
     Input_TouchPrint(wk->bgWindowFrm, wk->messageManager, wk->menuWin[14], 0x4a, &wk->print);
-    BGWinFrame_Put(wk->bgWindowFrm, 0, 32, 0);
-    ClActor_SetSequence(wk->cursorAct, 6);
+    BGWindowFrame_Put(wk->bgWindowFrm, 0, 32, 0);
+    CellActor_SetSequence(wk->cursorAct, 6);
     wk->listposBackupX = 0;
     wk->listpos = 0;
     WorldTrade_CellActor_PositionChange(wk->cursorAct, sNameCursorPosition[wk->listpos][0],
                                         sNameCursorPosition[wk->listpos][1]);
-    BGWinFrame_Show(wk->bgWindowFrm, 0);
-    BGWinFrame_StartMove(wk->bgWindowFrm, 0, -4, 0, 4);
+    BGWindowFrame_Show(wk->bgWindowFrm, 0);
+    BGWindowFrame_StartMove(wk->bgWindowFrm, 0, -4, 0, 4);
     wk->seq = WI_SEQUENCE_LEVEL_MAIN;
 }
 
 static void Input_SysPrint(BGWinFrame *frm, BmpWin *win, StrBuf *str, int x, u16 color, WorldTradePrint *print) {
     WorldTrade_PrintColor(win, 0, str, x, 0, 0, color, print);
-    BmpWin_FlushChar(win);
-    BGWinFrame_WriteBmpWin(frm, 0, win);
+    BmpWindow_FlushChar(win);
+    BGWindowFrame_WriteBmpWindow(frm, 0, win);
 }
 
 static u32 Input_SequenceNone(WorldTradeInputWork *wk) {
@@ -1458,21 +1459,21 @@ static u32 Input_SequenceNone(WorldTradeInputWork *wk) {
 }
 
 static u32 Input_SequenceWindowIn(WorldTradeInputWork *wk) {
-    if (BGWinFrame_IsMoving(wk->bgWindowFrm, 0) == FALSE) {
+    if (BGWindowFrame_IsMoving(wk->bgWindowFrm, 0) == FALSE) {
         if (GCTX_HIDIsUsingTouch() == TRUE) {
-            ClActor_SetVisible(wk->cursorAct, FALSE);
+            CellActor_SetVisible(wk->cursorAct, FALSE);
         } else {
-            ClActor_SetVisible(wk->cursorAct, TRUE);
+            CellActor_SetVisible(wk->cursorAct, TRUE);
         }
         if (wk->type == INPUT_MODE_LEVEL) {
-            ClActor_SetAutoAnim(wk->arrowActor[0], FALSE);
-            ClActor_SetAutoAnim(wk->arrowActor[1], FALSE);
-            ClActor_SetSequence(wk->arrowActor[0], 38);
-            ClActor_SetSequence(wk->arrowActor[1], 39);
+            CellActor_SetAutoAnim(wk->arrowActor[0], FALSE);
+            CellActor_SetAutoAnim(wk->arrowActor[1], FALSE);
+            CellActor_SetSequence(wk->arrowActor[0], 38);
+            CellActor_SetSequence(wk->arrowActor[1], 39);
             WorldTrade_CellActor_PositionChange(wk->arrowActor[0], 228, 120);
             WorldTrade_CellActor_PositionChange(wk->arrowActor[1], 154, 120);
-            ClActor_SetVisible(wk->arrowActor[0], TRUE);
-            ClActor_SetVisible(wk->arrowActor[1], TRUE);
+            CellActor_SetVisible(wk->arrowActor[0], TRUE);
+            CellActor_SetVisible(wk->arrowActor[1], TRUE);
         }
         wk->seq = wk->next;
     }
@@ -1480,53 +1481,53 @@ static u32 Input_SequenceWindowIn(WorldTradeInputWork *wk) {
 }
 
 static u32 Input_SequenceWindowWait(WorldTradeInputWork *wk) {
-    if (BGWinFrame_IsMoving(wk->bgWindowFrm, 0) == FALSE) {
+    if (BGWindowFrame_IsMoving(wk->bgWindowFrm, 0) == FALSE) {
         wk->seq = wk->next;
     }
     return INPUT_NULL;
 }
 
 static u32 Input_SequenceWindowOut(WorldTradeInputWork *wk) {
-    if (ClActor_IsAnimActive(wk->cursorAct)) {
+    if (CellActor_IsAnimActive(wk->cursorAct)) {
         return INPUT_NULL;
     }
-    ClActor_SetVisible(wk->cursorAct, FALSE);
-    ClActor_SetVisible(wk->arrowActor[0], FALSE);
-    ClActor_SetVisible(wk->arrowActor[1], FALSE);
+    CellActor_SetVisible(wk->cursorAct, FALSE);
+    CellActor_SetVisible(wk->arrowActor[0], FALSE);
+    CellActor_SetVisible(wk->arrowActor[1], FALSE);
     if (wk->type == INPUT_MODE_NATION && wk->next == WI_SEQUENCE_NATION_CANCEL_EXIT) {
-        BGWinFrame_StartMove(wk->bgWindowFrm, 0, 6, 0, 6);
+        BGWindowFrame_StartMove(wk->bgWindowFrm, 0, 6, 0, 6);
     } else {
-        BGWinFrame_StartMove(wk->bgWindowFrm, 0, 4, 0, 4);
+        BGWindowFrame_StartMove(wk->bgWindowFrm, 0, 4, 0, 4);
     }
     wk->seq = WI_SEQUENCE_WINOFF;
     return INPUT_NULL;
 }
 
 static u32 Input_SequenceWindowOff(WorldTradeInputWork *wk) {
-    if (BGWinFrame_IsMoving(wk->bgWindowFrm, 0) == FALSE) {
-        BGWinFrame_Hide(wk->bgWindowFrm, 0);
+    if (BGWindowFrame_IsMoving(wk->bgWindowFrm, 0) == FALSE) {
+        BGWindowFrame_Hide(wk->bgWindowFrm, 0);
         wk->seq = wk->next;
     }
     return INPUT_NULL;
 }
 
 static u32 Input_SequenceWindowOutAll(WorldTradeInputWork *wk) {
-    if (ClActor_IsAnimActive(wk->cursorAct)) {
+    if (CellActor_IsAnimActive(wk->cursorAct)) {
         return INPUT_NULL;
     }
-    ClActor_SetVisible(wk->cursorAct, FALSE);
-    ClActor_SetVisible(wk->arrowActor[0], FALSE);
-    ClActor_SetVisible(wk->arrowActor[1], FALSE);
-    BGWinFrame_StartMove(wk->bgWindowFrm, 0, 4, 0, 4);
+    CellActor_SetVisible(wk->cursorAct, FALSE);
+    CellActor_SetVisible(wk->arrowActor[0], FALSE);
+    CellActor_SetVisible(wk->arrowActor[1], FALSE);
+    BGWindowFrame_StartMove(wk->bgWindowFrm, 0, 4, 0, 4);
     wk->seq = WI_SEQUENCE_WINWAIT;
     return INPUT_NULL;
 }
 
 static u32 Input_SequenceHead1Init(WorldTradeInputWork *wk) {
     Input_HeadWord1Init(wk, INPUT_MODE_HEADWORD_1, 32);
-    ClActor_SetSequence(wk->cursorAct, 18);
+    CellActor_SetSequence(wk->cursorAct, 18);
     WorldTrade_CellActor_PositionChange(wk->cursorAct, 144, 40);
-    BGWinFrame_StartMove(wk->bgWindowFrm, 0, -4, 0, 4);
+    BGWindowFrame_StartMove(wk->bgWindowFrm, 0, -4, 0, 4);
     wk->seq = WI_SEQUENCE_WININ;
     wk->next = WI_SEQUENCE_HEAD1_MAIN;
     wk->head1 = -1;
@@ -1538,14 +1539,14 @@ static u32 Input_SequenceHead1Main(WorldTradeInputWork *wk) {
 
     if (ret != INPUT_CANCEL) {
         if (ret <= 8) {
-            ClActor_SetVisible(wk->cursorAct, TRUE);
-            ClActor_SetSequence(wk->cursorAct, 19);
+            CellActor_SetVisible(wk->cursorAct, TRUE);
+            CellActor_SetSequence(wk->cursorAct, 19);
             wk->seq = WI_SEQUENCE_HEAD1_EXIT;
             wk->head1 = ret;
         }
     } else {
-        ClActor_SetVisible(wk->cursorAct, TRUE);
-        ClActor_SetSequence(wk->cursorAct, ClActor_GetSequence(wk->cursorAct) + 9);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetSequence(wk->cursorAct, CellActor_GetSequence(wk->cursorAct) + 9);
         wk->seq = WI_SEQUENCE_WINOUT;
         wk->next = WI_SEQUENCE_HEAD1_EXIT;
         wk->head1 = -1;
@@ -1554,11 +1555,11 @@ static u32 Input_SequenceHead1Main(WorldTradeInputWork *wk) {
 }
 
 static u32 Input_SequenceHead1Exit(WorldTradeInputWork *wk) {
-    if (ClActor_IsAnimActive(wk->cursorAct)) {
+    if (CellActor_IsAnimActive(wk->cursorAct)) {
         return INPUT_NULL;
     }
     Input_SelectBmpWindowDel(wk, INPUT_MODE_HEADWORD_1);
-    ClActor_SetVisible(wk->cursorAct, FALSE);
+    CellActor_SetVisible(wk->cursorAct, FALSE);
     if (wk->head1 >= 0) {
         if (sHeadwordRange[wk->head1].count != 1) {
             wk->seq = WI_SEQUENCE_HEAD2_INIT;
@@ -1577,13 +1578,13 @@ static u32 Input_SequenceHead1Return(WorldTradeInputWork *wk) {
     StrBuf *str;
     u16 color;
 
-    BGWinFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x1c, TRUE);
-    BGWinFrame_GetScreen(wk->bgWindowFrm, 0);
+    BGWindowFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x1c, TRUE);
+    BGWindowFrame_GetScreen(wk->bgWindowFrm, 0);
     Input_SelectBmpWindowAdd(wk, INPUT_MODE_HEADWORD_1);
     Input_TouchPrint(wk->bgWindowFrm, wk->messageManager, wk->menuWin[14], 0x4a, &wk->print);
     MI_CpuFill8(wk->seeCheck, 1, sizeof(wk->seeCheck));
     for (i = 0; i < 9; i++) {
-        str = GFL_MsgDataLoadStrbufNew(wk->messageManager, i + 0x74);
+        str = GFL_MessageDataLoadStringBufferNew(wk->messageManager, i + 0x74);
         if (Input_PokemonSeeCountCategory(wk, i) == TRUE) {
             color = INPUT_COLOR_NORMAL;
             wk->seeCheck[i] = 1;
@@ -1592,20 +1593,20 @@ static u32 Input_SequenceHead1Return(WorldTradeInputWork *wk) {
             wk->seeCheck[i] = 0;
         }
         Input_SysPrint(wk->bgWindowFrm, wk->menuWin[i], str, 2, color, &wk->print);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
     }
-    BGWinFrame_Put(wk->bgWindowFrm, 0, 16, 0);
-    BGWinFrame_Show(wk->bgWindowFrm, 0);
-    ClActor_SetSequence(wk->cursorAct, 18);
+    BGWindowFrame_Put(wk->bgWindowFrm, 0, 16, 0);
+    BGWindowFrame_Show(wk->bgWindowFrm, 0);
+    CellActor_SetSequence(wk->cursorAct, 18);
     WorldTrade_CellActor_PositionChange(wk->cursorAct, (sHead1CursorPosition[wk->head1][0] + 16) * 8,
                                         sHead1CursorPosition[wk->head1][1] * 8);
     wk->listpos = wk->head1;
-    ClActor_SetVisible(wk->cursorAct, TRUE);
+    CellActor_SetVisible(wk->cursorAct, TRUE);
     wk->seq = WI_SEQUENCE_HEAD1_MAIN;
     if (GCTX_HIDIsUsingTouch() == TRUE) {
-        ClActor_SetVisible(wk->cursorAct, FALSE);
+        CellActor_SetVisible(wk->cursorAct, FALSE);
     } else {
-        ClActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
     }
     return INPUT_NULL;
 }
@@ -1614,8 +1615,8 @@ static u32 Input_SequenceHead2Init(WorldTradeInputWork *wk) {
     int i;
     u16 color;
 
-    BGWinFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x1a, TRUE);
-    BGWinFrame_GetScreen(wk->bgWindowFrm, 0);
+    BGWindowFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x1a, TRUE);
+    BGWindowFrame_GetScreen(wk->bgWindowFrm, 0);
     Input_SelectBmpWindowAdd(wk, INPUT_MODE_HEADWORD_2);
     MI_CpuFill8(wk->seeCheck, 1, sizeof(wk->seeCheck));
     Input_SystemPrint(wk->bgWindowFrm, wk->messageManager, wk->menuWin[0], wk->head1 + 0x74, 2, INPUT_COLOR_NORMAL,
@@ -1632,8 +1633,8 @@ static u32 Input_SequenceHead2Init(WorldTradeInputWork *wk) {
                           sHeadwordMessage[sHeadwordRange[wk->head1].start + i - 1], 5, color, &wk->print);
     }
     Input_TouchPrint(wk->bgWindowFrm, wk->messageManager, wk->menuWin[14], 0x4a, &wk->print);
-    BGWinFrame_Put(wk->bgWindowFrm, 0, 16, 0);
-    ClActor_SetSequence(wk->cursorAct, 4);
+    BGWindowFrame_Put(wk->bgWindowFrm, 0, 16, 0);
+    CellActor_SetSequence(wk->cursorAct, 4);
     if (wk->head2 < 0) {
         wk->listpos = 0;
     } else {
@@ -1642,9 +1643,9 @@ static u32 Input_SequenceHead2Init(WorldTradeInputWork *wk) {
     WorldTrade_CellActor_PositionChange(wk->cursorAct, (sHead1CursorPosition[wk->listpos][0] + 16) * 8,
                                         sHead1CursorPosition[wk->listpos][1] * 8);
     if (GCTX_HIDIsUsingTouch() == TRUE) {
-        ClActor_SetVisible(wk->cursorAct, FALSE);
+        CellActor_SetVisible(wk->cursorAct, FALSE);
     } else {
-        ClActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
     }
     wk->seq = WI_SEQUENCE_HEAD2_MAIN;
     return INPUT_NULL;
@@ -1659,14 +1660,14 @@ static u32 Input_SequenceHead2Main(WorldTradeInputWork *wk) {
     case 2:
     case 3:
     case 4:
-        ClActor_SetVisible(wk->cursorAct, TRUE);
-        ClActor_SetSequence(wk->cursorAct, ClActor_GetSequence(wk->cursorAct) + 9);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetSequence(wk->cursorAct, CellActor_GetSequence(wk->cursorAct) + 9);
         wk->seq = WI_SEQUENCE_HEAD2_EXIT;
         wk->head2 = ret;
         break;
     case INPUT_CANCEL:
-        ClActor_SetVisible(wk->cursorAct, TRUE);
-        ClActor_SetSequence(wk->cursorAct, ClActor_GetSequence(wk->cursorAct) + 9);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetSequence(wk->cursorAct, CellActor_GetSequence(wk->cursorAct) + 9);
         wk->seq = WI_SEQUENCE_HEAD2_EXIT;
         wk->head2 = -1;
         break;
@@ -1675,10 +1676,10 @@ static u32 Input_SequenceHead2Main(WorldTradeInputWork *wk) {
 }
 
 static u32 Input_SequenceHead2Exit(WorldTradeInputWork *wk) {
-    if (ClActor_IsAnimActive(wk->cursorAct)) {
+    if (CellActor_IsAnimActive(wk->cursorAct)) {
         return INPUT_NULL;
     }
-    ClActor_SetVisible(wk->cursorAct, FALSE);
+    CellActor_SetVisible(wk->cursorAct, FALSE);
     Input_SelectBmpWindowDel(wk, INPUT_MODE_HEADWORD_2);
     if (wk->head2 >= 0) {
         wk->seq = WI_SEQUENCE_POKENAME_INIT;
@@ -1690,9 +1691,9 @@ static u32 Input_SequenceHead2Exit(WorldTradeInputWork *wk) {
 
 static u32 Input_SequenceHead2Return(WorldTradeInputWork *wk) {
     if (GCTX_HIDIsUsingTouch() == TRUE) {
-        ClActor_SetVisible(wk->cursorAct, FALSE);
+        CellActor_SetVisible(wk->cursorAct, FALSE);
     } else {
-        ClActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
     }
     wk->seq = WI_SEQUENCE_HEAD2_INIT;
     return INPUT_NULL;
@@ -1703,7 +1704,7 @@ static int Input_PokemonNameCountSeen(u8 *sinnoh, PokeDexSave *dex, int num, u16
     int count = 0;
 
     for (i = start; i < end; i++) {
-        if (PokeDex_IsSeen(dex, sortList[i])) {
+        if (PokemonDex_IsSeen(dex, sortList[i])) {
             count++;
         }
     }
@@ -1724,8 +1725,8 @@ static int Input_PokemonNameListMake(ListMenuOption **menulist, MsgData *monsNam
     count = Input_PokemonNameCountSeen(sinnoh, dex, num, sortList, start, end);
     *menulist = ListMenuCore_CreateOptionList(count + 1, HEAPID_WORLDTRADE);
     for (i = start; i < end; i++) {
-        if (PokeDex_IsSeen(dex, sortList[i])) {
-            ListMenuCore_AppendMsgOption(*menulist, monsNameManager, sortList[i], sortList[i], HEAPID_WORLDTRADE);
+        if (PokemonDex_IsSeen(dex, sortList[i])) {
+            ListMenuCore_AppendMessageOption(*menulist, monsNameManager, sortList[i], sortList[i], HEAPID_WORLDTRADE);
         }
     }
     GFL_HeapFree(sortList);
@@ -1736,13 +1737,13 @@ static void Input_PokemonNameListPrint(WorldTradeInputWork *wk, int page, int ma
     int i;
 
     for (i = 0; i < 4; i++) {
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[i]), 10);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[i]), 10);
         if (i + page * 4 < max) {
             Input_SysPrint(wk->bgWindowFrm, wk->menuWin[i], wk->nameList[i + page * 4].text, 0, INPUT_COLOR_NORMAL,
                            &wk->print);
         } else {
-            BmpWin_FlushChar(wk->menuWin[i]);
-            BGWinFrame_WriteBmpWin(wk->bgWindowFrm, 0, wk->menuWin[i]);
+            BmpWindow_FlushChar(wk->menuWin[i]);
+            BGWindowFrame_WriteBmpWindow(wk->bgWindowFrm, 0, wk->menuWin[i]);
         }
     }
 }
@@ -1751,13 +1752,13 @@ static void Input_NationListPrint(WorldTradeInputWork *wk, int page, int max) {
     int i;
 
     for (i = 0; i < 5; i++) {
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->menuWin[i]), 10);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[i]), 10);
         if (i + page * 5 < max) {
             Input_SysPrint(wk->bgWindowFrm, wk->menuWin[i], wk->nameList[i + page * 5].text, 0, INPUT_COLOR_NORMAL,
                            &wk->print);
         } else {
-            BmpWin_FlushChar(wk->menuWin[i]);
-            BGWinFrame_WriteBmpWin(wk->bgWindowFrm, 0, wk->menuWin[i]);
+            BmpWindow_FlushChar(wk->menuWin[i]);
+            BGWindowFrame_WriteBmpWindow(wk->bgWindowFrm, 0, wk->menuWin[i]);
         }
     }
 }
@@ -1765,8 +1766,8 @@ static void Input_NationListPrint(WorldTradeInputWork *wk, int page, int max) {
 static u32 Input_SequencePokemonNameInit(WorldTradeInputWork *wk) {
     u8 pageMax;
 
-    BGWinFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x1d, TRUE);
-    BGWinFrame_GetScreen(wk->bgWindowFrm, 0);
+    BGWindowFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x1d, TRUE);
+    BGWindowFrame_GetScreen(wk->bgWindowFrm, 0);
     Input_SelectBmpWindowAdd(wk, INPUT_MODE_POKEMON_NAME);
     wk->listMax = Input_PokemonNameListMake(&wk->nameList, wk->monsNameManager, wk->messageManager, wk->sinnohTable,
                                             wk->head2 + sHeadOffset[wk->head1], wk->dex);
@@ -1775,29 +1776,29 @@ static u32 Input_SequencePokemonNameInit(WorldTradeInputWork *wk) {
     pageMax = Input_ListPageNumber(wk->listMax, 4);
     Input_PagePrint(wk->bgWindowFrm, wk->numberFont, wk->menuWin[4], wk->page, pageMax);
     Input_TouchPrint(wk->bgWindowFrm, wk->messageManager, wk->menuWin[14], 0x4a, &wk->print);
-    BGWinFrame_Put(wk->bgWindowFrm, 0, 16, 0);
-    ClActor_SetSequence(wk->cursorAct, 6);
+    BGWindowFrame_Put(wk->bgWindowFrm, 0, 16, 0);
+    CellActor_SetSequence(wk->cursorAct, 6);
     wk->listpos = 0;
     WorldTrade_CellActor_PositionChange(wk->cursorAct, sNameCursorPosition[wk->listpos][0],
                                         sNameCursorPosition[wk->listpos][1]);
     WorldTrade_CellActor_PositionChange(wk->arrowActor[0], 228, 120);
     WorldTrade_CellActor_PositionChange(wk->arrowActor[1], 154, 120);
     if (GCTX_HIDIsUsingTouch() == TRUE) {
-        ClActor_SetVisible(wk->cursorAct, FALSE);
+        CellActor_SetVisible(wk->cursorAct, FALSE);
     } else {
-        ClActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
     }
     if (pageMax == 1) {
-        ClActor_SetSequence(wk->arrowActor[0], 61);
-        ClActor_SetSequence(wk->arrowActor[1], 62);
+        CellActor_SetSequence(wk->arrowActor[0], 61);
+        CellActor_SetSequence(wk->arrowActor[1], 62);
     } else {
-        ClActor_SetSequence(wk->arrowActor[0], 38);
-        ClActor_SetSequence(wk->arrowActor[1], 39);
+        CellActor_SetSequence(wk->arrowActor[0], 38);
+        CellActor_SetSequence(wk->arrowActor[1], 39);
     }
-    ClActor_SetAutoAnim(wk->arrowActor[0], FALSE);
-    ClActor_SetAutoAnim(wk->arrowActor[1], FALSE);
-    ClActor_SetVisible(wk->arrowActor[0], TRUE);
-    ClActor_SetVisible(wk->arrowActor[1], TRUE);
+    CellActor_SetAutoAnim(wk->arrowActor[0], FALSE);
+    CellActor_SetAutoAnim(wk->arrowActor[1], FALSE);
+    CellActor_SetVisible(wk->arrowActor[0], TRUE);
+    CellActor_SetVisible(wk->arrowActor[1], TRUE);
     wk->seq = WI_SEQUENCE_POKENAME_MAIN;
     return INPUT_NULL;
 }
@@ -1807,17 +1808,17 @@ static u32 Input_SequencePokemonNameMain(WorldTradeInputWork *wk) {
 
     switch (ret) {
     case INPUT_CANCEL:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
-        ClActor_SetVisible(wk->cursorAct, TRUE);
-        ClActor_SetSequence(wk->cursorAct, ClActor_GetSequence(wk->cursorAct) + 9);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetSequence(wk->cursorAct, CellActor_GetSequence(wk->cursorAct) + 9);
         wk->seq = WI_SEQUENCE_POKENAME_CANCEL_EXIT;
         wk->poke = -1;
         break;
     case INPUT_NULL:
         break;
     default:
-        ClActor_SetVisible(wk->cursorAct, TRUE);
-        ClActor_SetSequence(wk->cursorAct, ClActor_GetSequence(wk->cursorAct) + 9);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetSequence(wk->cursorAct, CellActor_GetSequence(wk->cursorAct) + 9);
         wk->seq = WI_SEQUENCE_WINOUT;
         wk->next = WI_SEQUENCE_POKENAME_EXIT;
         wk->poke = ret;
@@ -1827,12 +1828,12 @@ static u32 Input_SequencePokemonNameMain(WorldTradeInputWork *wk) {
 }
 
 static u32 Input_SequencePokemonNameCancelExit(WorldTradeInputWork *wk) {
-    if (ClActor_IsAnimActive(wk->cursorAct)) {
+    if (CellActor_IsAnimActive(wk->cursorAct)) {
         return INPUT_NULL;
     }
-    ClActor_SetVisible(wk->cursorAct, FALSE);
-    ClActor_SetVisible(wk->arrowActor[0], FALSE);
-    ClActor_SetVisible(wk->arrowActor[1], FALSE);
+    CellActor_SetVisible(wk->cursorAct, FALSE);
+    CellActor_SetVisible(wk->arrowActor[0], FALSE);
+    CellActor_SetVisible(wk->arrowActor[1], FALSE);
     Input_SelectBmpWindowDel(wk, INPUT_MODE_POKEMON_NAME);
     ListMenuCore_FreeOptionList(wk->nameList);
     if (sHeadwordRange[wk->head1].count != 1) {
@@ -1844,10 +1845,10 @@ static u32 Input_SequencePokemonNameCancelExit(WorldTradeInputWork *wk) {
 }
 
 static u32 Input_SequencePokemonNameExit(WorldTradeInputWork *wk) {
-    if (ClActor_IsAnimActive(wk->cursorAct)) {
+    if (CellActor_IsAnimActive(wk->cursorAct)) {
         return INPUT_NULL;
     }
-    ClActor_SetVisible(wk->cursorAct, FALSE);
+    CellActor_SetVisible(wk->cursorAct, FALSE);
     Input_SelectBmpWindowDel(wk, INPUT_MODE_POKEMON_NAME);
     ListMenuCore_FreeOptionList(wk->nameList);
     return wk->poke;
@@ -1855,15 +1856,15 @@ static u32 Input_SequencePokemonNameExit(WorldTradeInputWork *wk) {
 
 static u32 Input_SequenceNationHead1Init(WorldTradeInputWork *wk) {
     Input_HeadWord1Init(wk, INPUT_MODE_NATION_HEAD1, 32);
-    ClActor_SetSequence(wk->cursorAct, 18);
-    BGWinFrame_StartMove(wk->bgWindowFrm, 0, -4, 0, 4);
+    CellActor_SetSequence(wk->cursorAct, 18);
+    BGWindowFrame_StartMove(wk->bgWindowFrm, 0, -4, 0, 4);
     wk->seq = WI_SEQUENCE_WININ;
     wk->next = WI_SEQUENCE_NATION_HEAD1_MAIN;
     wk->listpos = INPUT_NATION_ANY;
     wk->head1 = -1;
     WorldTrade_CellActor_PositionChange(wk->cursorAct, (sNationHead1CursorPosition[wk->listpos][0] + 16) * 8,
                                         sNationHead1CursorPosition[wk->listpos][1] * 8);
-    ClActor_SetSequence(wk->cursorAct, 6);
+    CellActor_SetSequence(wk->cursorAct, 6);
     return INPUT_NULL;
 }
 
@@ -1872,15 +1873,15 @@ static u32 Input_SequenceNationHead1Main(WorldTradeInputWork *wk) {
 
     switch (ret) {
     case INPUT_CANCEL:
-        ClActor_SetVisible(wk->cursorAct, TRUE);
-        ClActor_SetSequence(wk->cursorAct, ClActor_GetSequence(wk->cursorAct) + 9);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetSequence(wk->cursorAct, CellActor_GetSequence(wk->cursorAct) + 9);
         wk->seq = WI_SEQUENCE_WINOUT;
         wk->next = WI_SEQUENCE_NATION_HEAD1_EXIT;
         wk->head1 = -1;
         break;
     case INPUT_NATION_ANY:
-        ClActor_SetVisible(wk->cursorAct, TRUE);
-        ClActor_SetSequence(wk->cursorAct, ClActor_GetSequence(wk->cursorAct) + 9);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetSequence(wk->cursorAct, CellActor_GetSequence(wk->cursorAct) + 9);
         wk->seq = WI_SEQUENCE_WINOUT;
         wk->next = WI_SEQUENCE_NATION_HEAD1_EXIT;
         wk->head1 = -2;
@@ -1888,8 +1889,8 @@ static u32 Input_SequenceNationHead1Main(WorldTradeInputWork *wk) {
     case INPUT_NULL:
         break;
     default:
-        ClActor_SetVisible(wk->cursorAct, TRUE);
-        ClActor_SetSequence(wk->cursorAct, 19);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetSequence(wk->cursorAct, 19);
         wk->head1 = ret;
         wk->seq = WI_SEQUENCE_NATION_HEAD1_EXIT;
         break;
@@ -1898,10 +1899,10 @@ static u32 Input_SequenceNationHead1Main(WorldTradeInputWork *wk) {
 }
 
 static u32 Input_SequenceNationHead1Exit(WorldTradeInputWork *wk) {
-    if (ClActor_IsAnimActive(wk->cursorAct)) {
+    if (CellActor_IsAnimActive(wk->cursorAct)) {
         return INPUT_NULL;
     }
-    ClActor_SetVisible(wk->cursorAct, FALSE);
+    CellActor_SetVisible(wk->cursorAct, FALSE);
     Input_SelectBmpWindowDel(wk, INPUT_MODE_NATION_HEAD1);
     if (wk->head1 < 0) {
         if (wk->head1 == -1) {
@@ -1916,13 +1917,13 @@ static u32 Input_SequenceNationHead1Exit(WorldTradeInputWork *wk) {
     } else {
         // Only one initial: straight to the countries
         wk->head2 = 0;
-        BGWinFrame_StartMove(wk->bgWindowFrm, 0, -4, 0, 3);
+        BGWindowFrame_StartMove(wk->bgWindowFrm, 0, -4, 0, 3);
         if (wk->searchCursorActor != NULL) {
-            ClActor_SetVisible(wk->searchCursorActor, FALSE);
+            CellActor_SetVisible(wk->searchCursorActor, FALSE);
         }
-        ClActor_SetSequence(wk->cursorAct, 7);
+        CellActor_SetSequence(wk->cursorAct, 7);
         wk->seq = WI_SEQUENCE_WINWAIT;
-        BGWinFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x18, TRUE);
+        BGWindowFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x18, TRUE);
         wk->next = WI_SEQUENCE_NATION_INIT;
     }
     return INPUT_NULL;
@@ -1930,15 +1931,15 @@ static u32 Input_SequenceNationHead1Exit(WorldTradeInputWork *wk) {
 
 static u32 Input_SequenceNationHead1Return(WorldTradeInputWork *wk) {
     Input_HeadWord1Init(wk, INPUT_MODE_NATION_HEAD1, 16);
-    ClActor_SetSequence(wk->cursorAct, 18);
-    ClActor_SetVisible(wk->cursorAct, TRUE);
+    CellActor_SetSequence(wk->cursorAct, 18);
+    CellActor_SetVisible(wk->cursorAct, TRUE);
     wk->listpos = wk->head1;
     WorldTrade_CellActor_PositionChange(wk->cursorAct, (sNationHead1CursorPosition[wk->listpos][0] + 16) * 8,
                                         sNationHead1CursorPosition[wk->listpos][1] * 8);
     if (GCTX_HIDIsUsingTouch() == TRUE) {
-        ClActor_SetVisible(wk->cursorAct, FALSE);
+        CellActor_SetVisible(wk->cursorAct, FALSE);
     } else {
-        ClActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
     }
     wk->seq = WI_SEQUENCE_NATION_HEAD1_MAIN;
     return INPUT_NULL;
@@ -1948,8 +1949,8 @@ static u32 Input_SequenceNationHead2Init(WorldTradeInputWork *wk) {
     int i;
     u16 color;
 
-    BGWinFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x1a, TRUE);
-    BGWinFrame_GetScreen(wk->bgWindowFrm, 0);
+    BGWindowFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x1a, TRUE);
+    BGWindowFrame_GetScreen(wk->bgWindowFrm, 0);
     Input_SelectBmpWindowAdd(wk, INPUT_MODE_HEADWORD_2);
     MI_CpuFill8(wk->seeCheck, 1, sizeof(wk->seeCheck));
     Input_SystemPrint(wk->bgWindowFrm, wk->messageManager, wk->menuWin[0], wk->head1 + 0x74, 2, INPUT_COLOR_NORMAL,
@@ -1966,8 +1967,8 @@ static u32 Input_SequenceNationHead2Init(WorldTradeInputWork *wk) {
                           sHeadwordMessage[sHeadwordRange[wk->head1].start + i - 1], 5, color, &wk->print);
     }
     Input_TouchPrint(wk->bgWindowFrm, wk->messageManager, wk->menuWin[14], 0x4a, &wk->print);
-    BGWinFrame_Put(wk->bgWindowFrm, 0, 16, 0);
-    ClActor_SetSequence(wk->cursorAct, 4);
+    BGWindowFrame_Put(wk->bgWindowFrm, 0, 16, 0);
+    CellActor_SetSequence(wk->cursorAct, 4);
     if (wk->head2 < 0) {
         wk->listpos = 0;
     } else {
@@ -1976,12 +1977,12 @@ static u32 Input_SequenceNationHead2Init(WorldTradeInputWork *wk) {
     WorldTrade_CellActor_PositionChange(wk->cursorAct, (sHead1CursorPosition[wk->listpos][0] + 16) * 8,
                                         sHead1CursorPosition[wk->listpos][1] * 8);
     if (GCTX_HIDIsUsingTouch() == TRUE) {
-        ClActor_SetVisible(wk->cursorAct, FALSE);
+        CellActor_SetVisible(wk->cursorAct, FALSE);
     } else {
-        ClActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
     }
     if (wk->searchCursorActor != NULL) {
-        ClActor_SetVisible(wk->searchCursorActor, TRUE);
+        CellActor_SetVisible(wk->searchCursorActor, TRUE);
     }
     wk->seq = WI_SEQUENCE_NATION_HEAD2_MAIN;
     return INPUT_NULL;
@@ -1996,14 +1997,14 @@ static u32 Input_SequenceNationHead2Main(WorldTradeInputWork *wk) {
     case 2:
     case 3:
     case 4:
-        ClActor_SetVisible(wk->cursorAct, TRUE);
-        ClActor_SetSequence(wk->cursorAct, ClActor_GetSequence(wk->cursorAct) + 9);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetSequence(wk->cursorAct, CellActor_GetSequence(wk->cursorAct) + 9);
         wk->seq = WI_SEQUENCE_NATION_HEAD2_EXIT;
         wk->head2 = ret;
         break;
     case INPUT_CANCEL:
-        ClActor_SetVisible(wk->cursorAct, TRUE);
-        ClActor_SetSequence(wk->cursorAct, ClActor_GetSequence(wk->cursorAct) + 9);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetSequence(wk->cursorAct, CellActor_GetSequence(wk->cursorAct) + 9);
         wk->seq = WI_SEQUENCE_NATION_HEAD2_EXIT;
         wk->head2 = -1;
         break;
@@ -2012,21 +2013,21 @@ static u32 Input_SequenceNationHead2Main(WorldTradeInputWork *wk) {
 }
 
 static u32 Input_SequenceNationHead2Exit(WorldTradeInputWork *wk) {
-    if (ClActor_IsAnimActive(wk->cursorAct)) {
+    if (CellActor_IsAnimActive(wk->cursorAct)) {
         return INPUT_NULL;
     }
-    ClActor_SetVisible(wk->cursorAct, FALSE);
+    CellActor_SetVisible(wk->cursorAct, FALSE);
     Input_SelectBmpWindowDel(wk, INPUT_MODE_HEADWORD_2);
     if (wk->head2 < 0) {
         wk->seq = WI_SEQUENCE_NATION_HEAD1_RETURN;
     } else {
-        BGWinFrame_StartMove(wk->bgWindowFrm, 0, -4, 0, 3);
+        BGWindowFrame_StartMove(wk->bgWindowFrm, 0, -4, 0, 3);
         if (wk->searchCursorActor != NULL) {
-            ClActor_SetVisible(wk->searchCursorActor, FALSE);
+            CellActor_SetVisible(wk->searchCursorActor, FALSE);
         }
-        ClActor_SetSequence(wk->cursorAct, 7);
+        CellActor_SetSequence(wk->cursorAct, 7);
         wk->seq = WI_SEQUENCE_WINWAIT;
-        BGWinFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x18, TRUE);
+        BGWindowFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x18, TRUE);
         wk->next = WI_SEQUENCE_NATION_INIT;
     }
     return INPUT_NULL;
@@ -2036,9 +2037,9 @@ static u32 Input_SequenceNationHead2Return(WorldTradeInputWork *wk) {
     wk->seq = WI_SEQUENCE_NATION_HEAD2_INIT;
     wk->listpos = wk->head2;
     if (GCTX_HIDIsUsingTouch() == TRUE) {
-        ClActor_SetVisible(wk->cursorAct, FALSE);
+        CellActor_SetVisible(wk->cursorAct, FALSE);
     } else {
-        ClActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
     }
     return INPUT_NULL;
 }
@@ -2046,7 +2047,7 @@ static u32 Input_SequenceNationHead2Return(WorldTradeInputWork *wk) {
 static u32 Input_SequenceNationInit(WorldTradeInputWork *wk) {
     u8 pageMax;
 
-    BGWinFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x18, TRUE);
+    BGWindowFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x18, TRUE);
     Input_SelectBmpWindowAdd(wk, INPUT_MODE_NATION);
     wk->listMax =
         WorldTrade_NationSortListMake(&wk->nameList, wk->countryNameManager, wk->head2 + sHeadOffset[wk->head1]);
@@ -2055,28 +2056,28 @@ static u32 Input_SequenceNationInit(WorldTradeInputWork *wk) {
     pageMax = Input_ListPageNumber(wk->listMax, 5);
     Input_PagePrint(wk->bgWindowFrm, wk->numberFont, wk->menuWin[5], wk->page, pageMax);
     Input_TouchPrint(wk->bgWindowFrm, wk->messageManager, wk->menuWin[14], 0x4a, &wk->print);
-    BGWinFrame_Put(wk->bgWindowFrm, 0, 1, 0);
+    BGWindowFrame_Put(wk->bgWindowFrm, 0, 1, 0);
     wk->listpos = 0;
     WorldTrade_CellActor_PositionChange(wk->cursorAct, sNationCursorPosition[wk->listpos][0],
                                         sNationCursorPosition[wk->listpos][1]);
     WorldTrade_CellActor_PositionChange(wk->arrowActor[0], 176, 136);
     WorldTrade_CellActor_PositionChange(wk->arrowActor[1], 88, 136);
     if (GCTX_HIDIsUsingTouch() == TRUE) {
-        ClActor_SetVisible(wk->cursorAct, FALSE);
+        CellActor_SetVisible(wk->cursorAct, FALSE);
     } else {
-        ClActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
     }
     if (pageMax == 1) {
-        ClActor_SetSequence(wk->arrowActor[0], 61);
-        ClActor_SetSequence(wk->arrowActor[1], 62);
+        CellActor_SetSequence(wk->arrowActor[0], 61);
+        CellActor_SetSequence(wk->arrowActor[1], 62);
     } else {
-        ClActor_SetSequence(wk->arrowActor[0], 38);
-        ClActor_SetSequence(wk->arrowActor[1], 39);
+        CellActor_SetSequence(wk->arrowActor[0], 38);
+        CellActor_SetSequence(wk->arrowActor[1], 39);
     }
-    ClActor_SetAutoAnim(wk->arrowActor[0], FALSE);
-    ClActor_SetAutoAnim(wk->arrowActor[1], FALSE);
-    ClActor_SetVisible(wk->arrowActor[0], TRUE);
-    ClActor_SetVisible(wk->arrowActor[1], TRUE);
+    CellActor_SetAutoAnim(wk->arrowActor[0], FALSE);
+    CellActor_SetAutoAnim(wk->arrowActor[1], FALSE);
+    CellActor_SetVisible(wk->arrowActor[0], TRUE);
+    CellActor_SetVisible(wk->arrowActor[1], TRUE);
     wk->seq = WI_SEQUENCE_NATION_MAIN;
     return INPUT_NULL;
 }
@@ -2086,17 +2087,17 @@ static u32 Input_SequenceNationMain(WorldTradeInputWork *wk) {
 
     switch (ret) {
     case INPUT_CANCEL:
-        ClActor_SetVisible(wk->cursorAct, TRUE);
-        ClActor_SetSequence(wk->cursorAct, ClActor_GetSequence(wk->cursorAct) + 9);
-        BGWinFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x18, TRUE);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetSequence(wk->cursorAct, CellActor_GetSequence(wk->cursorAct) + 9);
+        BGWindowFrame_LoadScreen(wk->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x18, TRUE);
         wk->seq = WI_SEQUENCE_WINOUT_ALL;
         wk->next = WI_SEQUENCE_NATION_CANCEL_EXIT;
         break;
     case INPUT_NULL:
         break;
     default:
-        ClActor_SetVisible(wk->cursorAct, TRUE);
-        ClActor_SetSequence(wk->cursorAct, ClActor_GetSequence(wk->cursorAct) + 9);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetSequence(wk->cursorAct, CellActor_GetSequence(wk->cursorAct) + 9);
         wk->seq = WI_SEQUENCE_WINOUT;
         wk->next = WI_SEQUENCE_NATION_EXIT;
         wk->nation = ret;
@@ -2106,12 +2107,12 @@ static u32 Input_SequenceNationMain(WorldTradeInputWork *wk) {
 }
 
 static u32 Input_SequenceNationCancelExit(WorldTradeInputWork *wk) {
-    if (ClActor_IsAnimActive(wk->cursorAct)) {
+    if (CellActor_IsAnimActive(wk->cursorAct)) {
         return INPUT_NULL;
     }
-    ClActor_SetVisible(wk->cursorAct, FALSE);
-    ClActor_SetVisible(wk->arrowActor[0], FALSE);
-    ClActor_SetVisible(wk->arrowActor[1], FALSE);
+    CellActor_SetVisible(wk->cursorAct, FALSE);
+    CellActor_SetVisible(wk->arrowActor[0], FALSE);
+    CellActor_SetVisible(wk->arrowActor[1], FALSE);
     Input_SelectBmpWindowDel(wk, INPUT_MODE_NATION);
     ListMenuCore_FreeOptionList(wk->nameList);
     if (sHeadwordRange[wk->head1].count != 1) {
@@ -2123,12 +2124,12 @@ static u32 Input_SequenceNationCancelExit(WorldTradeInputWork *wk) {
 }
 
 static u32 Input_SequenceNationExit(WorldTradeInputWork *wk) {
-    if (ClActor_IsAnimActive(wk->cursorAct)) {
+    if (CellActor_IsAnimActive(wk->cursorAct)) {
         return INPUT_NULL;
     }
-    ClActor_SetVisible(wk->cursorAct, FALSE);
-    ClActor_SetVisible(wk->arrowActor[0], FALSE);
-    ClActor_SetVisible(wk->arrowActor[1], FALSE);
+    CellActor_SetVisible(wk->cursorAct, FALSE);
+    CellActor_SetVisible(wk->arrowActor[0], FALSE);
+    CellActor_SetVisible(wk->arrowActor[1], FALSE);
     Input_SelectBmpWindowDel(wk, INPUT_MODE_NATION);
     ListMenuCore_FreeOptionList(wk->nameList);
     return wk->nation;
@@ -2137,7 +2138,7 @@ static u32 Input_SequenceNationExit(WorldTradeInputWork *wk) {
 static u32 Input_SequenceSexInit(WorldTradeInputWork *wk) {
     wk->listpos = 0;
     Input_SexSelectInit(wk);
-    ClActor_SetSequence(wk->cursorAct, 6);
+    CellActor_SetSequence(wk->cursorAct, 6);
     WorldTrade_CellActor_PositionChange(wk->cursorAct, sSexCursorPosition[wk->listpos][0],
                                         sSexCursorPosition[wk->listpos][1]);
     wk->seq = WI_SEQUENCE_WININ;
@@ -2150,8 +2151,8 @@ static u32 Input_SequenceSexMain(WorldTradeInputWork *wk) {
 
     switch (ret) {
     case INPUT_CANCEL:
-        ClActor_SetVisible(wk->cursorAct, TRUE);
-        ClActor_SetSequence(wk->cursorAct, ClActor_GetSequence(wk->cursorAct) + 9);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetSequence(wk->cursorAct, CellActor_GetSequence(wk->cursorAct) + 9);
         wk->seq = WI_SEQUENCE_WINOUT;
         wk->next = WI_SEQUENCE_SEX_EXIT;
         wk->sex = INPUT_CANCEL;
@@ -2159,8 +2160,8 @@ static u32 Input_SequenceSexMain(WorldTradeInputWork *wk) {
     case INPUT_NULL:
         break;
     default:
-        ClActor_SetVisible(wk->cursorAct, TRUE);
-        ClActor_SetSequence(wk->cursorAct, ClActor_GetSequence(wk->cursorAct) + 9);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetSequence(wk->cursorAct, CellActor_GetSequence(wk->cursorAct) + 9);
         wk->seq = WI_SEQUENCE_WINOUT;
         wk->next = WI_SEQUENCE_SEX_EXIT;
         wk->sex = ret;
@@ -2170,10 +2171,10 @@ static u32 Input_SequenceSexMain(WorldTradeInputWork *wk) {
 }
 
 static u32 Input_SequenceSexExit(WorldTradeInputWork *wk) {
-    if (ClActor_IsAnimActive(wk->cursorAct)) {
+    if (CellActor_IsAnimActive(wk->cursorAct)) {
         return INPUT_NULL;
     }
-    ClActor_SetVisible(wk->cursorAct, FALSE);
+    CellActor_SetVisible(wk->cursorAct, FALSE);
     Input_SelectBmpWindowDel(wk, INPUT_MODE_SEX);
     return wk->sex;
 }
@@ -2181,7 +2182,7 @@ static u32 Input_SequenceSexExit(WorldTradeInputWork *wk) {
 static u32 Input_SequenceLevelInit(WorldTradeInputWork *wk) {
     wk->listpos = 0;
     Input_LevelSelectInit(wk);
-    ClActor_SetSequence(wk->cursorAct, 6);
+    CellActor_SetSequence(wk->cursorAct, 6);
     WorldTrade_CellActor_PositionChange(wk->cursorAct, sLevelCursorPosition[wk->listpos][0],
                                         sLevelCursorPosition[wk->listpos][1]);
     wk->seq = WI_SEQUENCE_WININ;
@@ -2194,8 +2195,8 @@ static u32 Input_SequenceLevelMain(WorldTradeInputWork *wk) {
 
     switch (ret) {
     case INPUT_CANCEL:
-        ClActor_SetVisible(wk->cursorAct, TRUE);
-        ClActor_SetSequence(wk->cursorAct, ClActor_GetSequence(wk->cursorAct) + 9);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetSequence(wk->cursorAct, CellActor_GetSequence(wk->cursorAct) + 9);
         wk->seq = WI_SEQUENCE_WINOUT;
         wk->next = WI_SEQUENCE_LEVEL_EXIT;
         wk->level = INPUT_CANCEL;
@@ -2203,8 +2204,8 @@ static u32 Input_SequenceLevelMain(WorldTradeInputWork *wk) {
     case INPUT_NULL:
         break;
     default:
-        ClActor_SetVisible(wk->cursorAct, TRUE);
-        ClActor_SetSequence(wk->cursorAct, ClActor_GetSequence(wk->cursorAct) + 9);
+        CellActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetSequence(wk->cursorAct, CellActor_GetSequence(wk->cursorAct) + 9);
         wk->seq = WI_SEQUENCE_WINOUT;
         wk->next = WI_SEQUENCE_LEVEL_EXIT;
         wk->level = wk->nameList[ret + wk->page * 4].value;
@@ -2214,39 +2215,40 @@ static u32 Input_SequenceLevelMain(WorldTradeInputWork *wk) {
 }
 
 static u32 Input_SequenceLevelExit(WorldTradeInputWork *wk) {
-    if (ClActor_IsAnimActive(wk->cursorAct)) {
+    if (CellActor_IsAnimActive(wk->cursorAct)) {
         return INPUT_NULL;
     }
-    ClActor_SetVisible(wk->cursorAct, FALSE);
+    CellActor_SetVisible(wk->cursorAct, FALSE);
     Input_SelectBmpWindowDel(wk, INPUT_MODE_LEVEL);
     ListMenuCore_FreeOptionList(wk->nameList);
     return wk->level;
 }
 
-static void Input_SystemPrint(BGWinFrame *frm, MsgData *messageManager, BmpWin *win, int msgNo, int x, u16 color,
-                              WorldTradePrint *print) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(messageManager, msgNo);
+static void Input_SystemPrint(BGWinFrame *frm, MsgData *messageManager, BmpWin *win, int messageNumber, int x,
+                              u16 color, WorldTradePrint *print) {
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, messageNumber);
 
     Input_SysPrint(frm, win, str, x, color, print);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
 }
 
-static void Input_TouchPrint(BGWinFrame *frm, MsgData *messageManager, BmpWin *win, int msgNo, WorldTradePrint *print) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(messageManager, msgNo);
+static void Input_TouchPrint(BGWinFrame *frm, MsgData *messageManager, BmpWin *win, int messageNumber,
+                             WorldTradePrint *print) {
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, messageNumber);
 
     WorldTrade_PrintColor(win, 0, str, 0, 0, 0, INPUT_COLOR_NORMAL, print);
-    BmpWin_FlushChar(win);
-    BGWinFrame_WriteBmpWin(frm, 0, win);
-    GFL_StrBufFree(str);
+    BmpWindow_FlushChar(win);
+    BGWindowFrame_WriteBmpWindow(frm, 0, win);
+    GFL_StringBufFree(str);
 }
 
 static void Input_PagePrint(BGWinFrame *frm, WorldTradeNumberFont *numberFont, BmpWin *win, int page, int max) {
-    GFL_BitmapFill(BmpWin_GetBitmap(win), 8);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win), 8);
     WorldTrade_NumberFontPrintNumber(numberFont, page + 1, 2, 1, win, 0, 0);
     WorldTrade_NumberFontPrintSlash(numberFont, 0, win, 16, 0);
     WorldTrade_NumberFontPrintNumber(numberFont, max, 2, 0, win, 24, 0);
-    BmpWin_FlushChar(win);
-    BGWinFrame_WriteBmpWin(frm, 0, win);
+    BmpWindow_FlushChar(win);
+    BGWindowFrame_WriteBmpWindow(frm, 0, win);
 }
 
 static int Input_PokemonSeeCountInitial(WorldTradeInputWork *wk, int initial) {

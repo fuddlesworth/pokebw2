@@ -328,7 +328,7 @@ static void InfinityDungeonRoomChange_CreateTrainerActor(const InfinityDungeonRo
 
 void InfinityDungeon_CreateCurrentWalls(GameSystem *gsys, InfinityDungeon *dungeon) {
     InfinityDungeonRoomChange *roomChange = GFL_HeapAllocate(
-        HEAPID_TAIL(HEAPID_FIELDMAP), sizeof(InfinityDungeonRoomChange), TRUE, "infinity_dungeon.c", 1095);
+        HEAPID_TAIL(HEAPID_FIELD_MAP), sizeof(InfinityDungeonRoomChange), TRUE, "infinity_dungeon.c", 1095);
 
     roomChange->dungeon = dungeon;
     InfinityDungeonRoomChange_Init(roomChange, gsys);
@@ -369,7 +369,7 @@ void InfinityDungeonRoomChange_CreateNpcs(InfinityDungeonRoomChange *roomChange,
 
             if (trainerId != INFINITY_DUNGEON_TRAINER_NONE) {
                 u16 objCode =
-                    BtlInst_GetRomTrainerObjCode(INFINITY_DUNGEON_ARC_TRAINERS, trainerId, roomChange->heapId);
+                    BattleInst_GetRomTrainerObjCode(INFINITY_DUNGEON_ARC_TRAINERS, trainerId, roomChange->heapId);
                 FieldActor *actor =
                     CreateNewActorByParam(roomChange->actorSystem, roomNpc->x, roomNpc->y, npc->direction, 176 + slot,
                                           objCode, npc->moveCode, destination->zoneId);
@@ -380,7 +380,7 @@ void InfinityDungeonRoomChange_CreateNpcs(InfinityDungeonRoomChange *roomChange,
                 SetActorAreaW(actor, npc->areaW);
                 SetActorAreaH(actor, npc->areaH);
                 SetActorSCRID(actor, INFINITY_DUNGEON_TRAINER_SCRIPT);
-                ChangeActorMoveCodeSeq(actor, npc->moveCode);
+                ChangeActorMoveCodeSequence(actor, npc->moveCode);
             }
         }
     }
@@ -405,17 +405,17 @@ GameEvent *InfinityDungeon_CreateBattleEvent(GameSystem *gsys, Field *field, u8 
     u8 partyCount;
 
     MATH_InitRand32(&rand, seed);
-    trainerData = BtlInst_MakeRomTrainer(&trainer, INFINITY_DUNGEON_ARC_TRAINERS, trainerId, 0x35, HEAPID_FIELDMAP);
-    BtlInst_MakeRomTeam(trainerData, trainerId, trainer.pokemon, 2, INFINITY_DUNGEON_ARC_POKEMON, NULL, NULL, NULL,
-                        &rand, InfinityDungeon_GetIvs(mode), HEAPID_FIELDMAP);
+    trainerData = BattleInst_MakeRomTrainer(&trainer, INFINITY_DUNGEON_ARC_TRAINERS, trainerId, 0x35, HEAPID_FIELD_MAP);
+    BattleInst_MakeRomTeam(trainerData, trainerId, trainer.pokemon, 2, INFINITY_DUNGEON_ARC_POKEMON, NULL, NULL, NULL,
+                           &rand, InfinityDungeon_GetIvs(mode), HEAPID_FIELD_MAP);
     GFL_HeapFree(trainerData);
     levels = InfinityDungeon_GetLevelRange(mode);
     party = GameData_GetParty(GSYS_GetGameData(gsys));
-    partyCount = PokeParty_GetPkmCount(party);
-    battleParty = PokeParty_Create(HEAPID_TAIL(HEAPID_FIELDMAP));
-    PokeParty_InitCore(battleParty, partyCount);
+    partyCount = PokemonParty_GetPkmCount(party);
+    battleParty = PokemonParty_Create(HEAPID_TAIL(HEAPID_FIELD_MAP));
+    PokemonParty_InitCore(battleParty, partyCount);
     for (i = 0; i < partyCount; i++) {
-        PokeParty_AddPkm(battleParty, PokeParty_GetPkm(party, i));
+        PokemonParty_AddPkm(battleParty, PokemonParty_GetPkm(party, i));
     }
     setup = SetupInfinityDungeonBattle(gsys, battleParty, partyCount, 0, 2, &trainer, 0, 0x500, levels->maxLevel,
                                        levels->minLevel, 0, version, mode, field, &rand);
@@ -433,7 +433,7 @@ void InfinityDungeon_Setup(KeyDataSave *keyData, InfinityDungeon *dungeon) {
         InfinityDungeon_GetFloorSize(rank, &width, &height);
         floorCount = KeyDataSave_GetAreaFloorCount(rank);
         InfinityDungeon_LayoutFloors(dungeon, rank, dungeon->layoutSeed, width, height, floorCount);
-        InfinityDungeonCreator_Create(dungeon, rank, dungeon->trainerSeed, floorCount, HEAPID_FIELDMAP);
+        InfinityDungeonCreator_Create(dungeon, rank, dungeon->trainerSeed, floorCount, HEAPID_FIELD_MAP);
     } else {
         InfinityDungeon_SetFixedTrainers(keyData, dungeon);
     }
@@ -822,10 +822,10 @@ static u32 InfinityDungeonNpcScript_TargetTrainerCount(InfinityDungeonNpcScriptA
 
 static u32 InfinityDungeonNpcScript_TargetTrainerSex(InfinityDungeonNpcScriptArg *arg) {
     BSubwayTrainer trainer;
-    u16 *trainerData = BtlInst_MakeRomTrainer(
+    u16 *trainerData = BattleInst_MakeRomTrainer(
         &trainer, INFINITY_DUNGEON_ARC_TRAINERS,
         InfinityDungeon_GetTrainerId(arg->dungeon, arg->dungeon->targetFloor, arg->dungeon->targetSlot), 0x35,
-        HEAPID_FIELDMAP);
+        HEAPID_FIELD_MAP);
     u16 trainerClass = trainerData[0];
 
     GFL_HeapFree(trainerData);

@@ -75,17 +75,17 @@ u8 *FieldPalaceSystem_GetLuminanceTable(FieldPalaceSystem *sys) {
 }
 
 void FieldPalaceSystem_InitPostFX(FieldPalaceSystem *sys, u16 zoneId, HeapID heapId) {
-    GameCommSys *commSys;
+    GameCommSys *commSystem;
     GameData *gameData;
     BOOL flag;
     u16 fileId;
     u32 state;
 
-    commSys = GSYS_GetGameCommSystem(sys->gsys);
-    if (GetZoneIsEntralinkAny(zoneId) == TRUE && commSys != NULL) {
+    commSystem = GSYS_GetGameCommSystem(sys->gsys);
+    if (GetZoneIsEntralinkAny(zoneId) == TRUE && commSystem != NULL) {
         gameData = GSYS_GetGameData(sys->gsys);
         flag = FieldPalaceSystem_CheckEventFlag(gameData, zoneId);
-        state = Intrude_GetAreaOwnerVersionClass(commSys, gameData);
+        state = Intrude_GetAreaOwnerVersionClass(commSystem, gameData);
         fileId = LUMINANCE_FILE_NONE;
         if (state == 2) {
             if (flag == TRUE) {
@@ -101,7 +101,7 @@ void FieldPalaceSystem_InitPostFX(FieldPalaceSystem *sys, u16 zoneId, HeapID hea
             }
         }
         if (fileId != LUMINANCE_FILE_NONE) {
-            FieldPalaceSystem_LoadLuminanceTable(sys, fileId, zoneId, getSeasonFromPlayerData(commSys), heapId);
+            FieldPalaceSystem_LoadLuminanceTable(sys, fileId, zoneId, getSeasonFromPlayerData(commSystem), heapId);
         }
     }
 }
@@ -117,7 +117,7 @@ typedef struct {
 void FieldPalaceSystem_LoadLuminanceTable(FieldPalaceSystem *sys, u32 fileId, u16 zoneId, u32 season, HeapID heapId) {
     u32 i;
     BOOL found = FALSE;
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_FIELD_PALACE_SYS, HEAPID_TAIL(heapId));
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_FIELD_PALACE_SYS, HEAPID_TAIL(heapId));
     u16 area = (ZoneData_GetAreaID(zoneId) - 2) / 4 + 1;
     u32 size;
     PalaceLuminanceEntry *entries = GFL_ArcToolReadHeapNewLZGetLen(arc, fileId, FALSE, HEAPID_TAIL(heapId), &size);

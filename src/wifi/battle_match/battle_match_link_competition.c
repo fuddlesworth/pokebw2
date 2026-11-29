@@ -419,7 +419,7 @@ typedef struct {
     u32 timer;
     u32 opponentValidationErrors;
     u32 peerValidationErrors;
-    u32 cancelSeq;
+    u32 cancelSequence;
     u32 idleTimer;
     u32 exchangeResult;
     u32 exchangeDone;
@@ -515,8 +515,8 @@ static BOOL WifiBattleMatchLink_CompetitionInit(GameProc *proc, u32 *state, void
     link->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, HEAPID_WIFIBATTLEMATCH_LINK);
     link->smallFont = GFL_FontCreate(ARCID_FONT, 3, 0, 0, HEAPID_WIFIBATTLEMATCH_LINK);
     link->printQueue = PrintQueue_CreateDefault(HEAPID_WIFIBATTLEMATCH_LINK);
-    link->msgData =
-        GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_BATTLE_MATCH, HEAPID_WIFIBATTLEMATCH_LINK);
+    link->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_BATTLE_MATCH,
+                                              HEAPID_WIFIBATTLEMATCH_LINK);
     link->wordSet = GFL_WordSetSystemCreate(8, 0x40, HEAPID_WIFIBATTLEMATCH_LINK);
     link->net = WifiBattleMatchNet_Create(link->param->netData, linkParam->param->gameData, linkParam->loginBuffer,
                                           HEAPID_WIFIBATTLEMATCH_LINK);
@@ -528,7 +528,7 @@ static BOOL WifiBattleMatchLink_CompetitionInit(GameProc *proc, u32 *state, void
     link->linkIcon = WifiBattleMatchLinkIcon_Create(WifiBattleMatchGraphic_GetCellActorUnit(link->graphic), link->res,
                                                     HEAPID_WIFIBATTLEMATCH_LINK);
     WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
-    link->party = PokeParty_Create(HEAPID_WIFIBATTLEMATCH_LINK);
+    link->party = PokemonParty_Create(HEAPID_WIFIBATTLEMATCH_LINK);
     WifiBattleMatchNet_ShowIcon(link->net, TRUE);
     return TRUE;
 }
@@ -550,7 +550,7 @@ static BOOL WifiBattleMatchLink_CompetitionExit(GameProc *proc, u32 *state, void
     WifiBattleMatchLink_CompetitionDeleteCard(link);
     WifiBattleMatchLink_CompetitionDeleteMenu(link);
     GFL_WordSetSystemFree(link->wordSet);
-    GFL_MsgDataFree(link->msgData);
+    GFL_MessageDataFree(link->msgData);
     PrintQueue_Free(link->printQueue);
     GFL_FontFree(link->smallFont);
     GFL_FontFree(link->font);
@@ -1144,9 +1144,9 @@ static void WifiBattleMatchLink_CompetitionTaskEntry(WifiBattleMatchTask *task, 
         MI_CpuCopy8(&link->serverEntry, link->entry, sizeof(link->serverEntry));
         BattleBoxSave_ClearFlags(battleBox, 1);
         TournamentEntry_SetField(link->entry, TOURNAMENT_FIELD_REGISTRATION_STATE, WBM_REGISTRATION_TEAM_REQUIRED);
-        RndMatchData_SetParam(param->record, RNDMATCH_RECORD_COMPETITION, RNDMATCH_FIELD_RATING, 0);
-        RndMatchData_SetParam(param->record, RNDMATCH_RECORD_COMPETITION, RNDMATCH_FIELD_WIN, 0);
-        RndMatchData_SetParam(param->record, RNDMATCH_RECORD_COMPETITION, RNDMATCH_FIELD_LOSE, 0);
+        RndMatchData_SetParam(param->record, RANDOM_MATCH_RECORD_COMPETITION, RANDOM_MATCH_FIELD_RATING, 0);
+        RndMatchData_SetParam(param->record, RANDOM_MATCH_RECORD_COMPETITION, RANDOM_MATCH_FIELD_WINDOW, 0);
+        RndMatchData_SetParam(param->record, RANDOM_MATCH_RECORD_COMPETITION, RANDOM_MATCH_FIELD_LOSE, 0);
         TournamentTeam_Clear(previous);
         GameData_StartSave(param->param->gameData);
         *seq = COMPETITION_ENTRY_WAIT_NEW_COMPETITION_SAVE;
@@ -1196,7 +1196,7 @@ static void WifiBattleMatchLink_CompetitionTaskEntry(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_ENTRY_COMPARE_RECORD_RATING:
         if (link->param->ranking->rating !=
-            RndMatchData_GetParam(param->record, RNDMATCH_RECORD_COMPETITION, RNDMATCH_FIELD_RATING)) {
+            RndMatchData_GetParam(param->record, RANDOM_MATCH_RECORD_COMPETITION, RANDOM_MATCH_FIELD_RATING)) {
             *seq = COMPETITION_ENTRY_SHOW_RECORD_UPDATE_MESSAGE;
         } else {
             *seq = COMPETITION_ENTRY_END;
@@ -1360,8 +1360,8 @@ static void WifiBattleMatchLink_CompetitionTaskRegister(WifiBattleMatchTask *tas
         }
         invalidFlags = 0;
         regulation = TournamentEntry_GetRegulation(link->entry);
-        invalid = PokeRegulation_CheckParty(regulation, (PokeParty *)player->partyData, &invalidFlags);
-        otherInvalid = PokeRegulation_PartyHasEgg(regulation, (PokeParty *)player->partyData);
+        invalid = PokemonRegulation_CheckParty(regulation, (PokeParty *)player->partyData, &invalidFlags);
+        otherInvalid = PokemonRegulation_PartyHasEgg(regulation, (PokeParty *)player->partyData);
         if (invalid == 0 && otherInvalid == 0) {
             *seq = COMPETITION_REGISTER_HIDE_CHECKED_TEAM;
         } else {
@@ -1401,7 +1401,7 @@ static void WifiBattleMatchLink_CompetitionTaskRegister(WifiBattleMatchTask *tas
     case COMPETITION_REGISTER_WAIT_SERVER_CHECK:
         ret = WifiBattleMatchNet_PokemonCheckMain(link->net, &link->signature);
         if (ret == WBM_NET_SUCCESS) {
-            count = PokeParty_GetPkmCount((PokeParty *)param->player->partyData);
+            count = PokemonParty_GetPkmCount((PokeParty *)param->player->partyData);
             zeroCount = 0;
             for (i = 0; i < count; i++) {
                 if (link->signature.result[i] == WBM_POKEMON_VALIDATION_OK) {
@@ -1459,7 +1459,7 @@ static void WifiBattleMatchLink_CompetitionTaskRegister(WifiBattleMatchTask *tas
         save = GameData_GetSaveControl(param->param->gameData);
         battleBox = getBattleBox(save);
         previous = TournamentBlock_GetTeam(getTournamentBlockAddress(save), 0);
-        party = convertBoxedPokeSetToParty(battleBox, HEAPID_TAIL(HEAPID_WIFIBATTLEMATCH));
+        party = convertBoxedPokemonSetToParty(battleBox, HEAPID_TAIL(HEAPID_WIFIBATTLEMATCH));
         BattleBoxSave_SetFlags(battleBox, 1);
         TournamentEntry_SetField(link->entry, TOURNAMENT_FIELD_REGISTRATION_STATE, WBM_REGISTRATION_COMPLETE);
         TournamentTeam_SetFromParty(previous, party);
@@ -1561,7 +1561,7 @@ static void WifiBattleMatchLink_CompetitionTaskMenu(WifiBattleMatchTask *task, u
         }
         break;
     case COMPETITION_MENU_FLOW_SHOW_BATTLE_PROMPT:
-        GFL_BGSysSetBGEnabled(0, TRUE);
+        GFL_BGSystemSetBGEnabled(0, TRUE);
         WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData,
                                         WifiBattleMatch_Text_PokemonCompetitionOverNintendo,
                                         WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
@@ -1797,7 +1797,7 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
         }
         break;
     case COMPETITION_MATCH_SHOW_SEARCH_MESSAGE:
-        link->cancelSeq = COMPETITION_SEARCH_CANCEL_IDLE;
+        link->cancelSequence = COMPETITION_SEARCH_CANCEL_IDLE;
         WifiBattleMatchLinkIcon_SetShown(link->linkIcon, TRUE);
         WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_SearchingOpponent_2,
                                         WIFIBATTLEMATCH_MESSAGE_QUEUE);
@@ -1845,7 +1845,7 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
             switch (WifiBattleMatchNet_CheckError(link->net, FALSE, TRUE)) {
             case WBM_RESULT_DISCONNECTED:
             case WBM_RESULT_TIMEOUT:
-                link->cancelSeq = COMPETITION_SEARCH_CANCEL_IDLE;
+                link->cancelSequence = COMPETITION_SEARCH_CANCEL_IDLE;
                 WifiBattleMatchLink_CompetitionDeleteMenu(link);
                 WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
                 WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskContinue);
@@ -1861,12 +1861,12 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_MATCH_RECEIVE_PLAYER_INFO:
         if (WifiBattleMatchNet_TakePlayerInfo(link->net, &received)) {
-            MI_CpuCopy8(received, param->otherPlayer, PokeParty_GetSaveDataSize() + sizeof(WifiBattleMatchPlayer));
+            MI_CpuCopy8(received, param->otherPlayer, PokemonParty_GetSaveDataSize() + sizeof(WifiBattleMatchPlayer));
             otherPlayer = param->otherPlayer;
             fixCount = 0;
             noTerminator = TRUE;
             for (i = 0; i < 8; i++) {
-                if (otherPlayer->info.name[i] == GFL_StrBufGetTerminator()) {
+                if (otherPlayer->info.name[i] == GFL_StringBufGetTerminator()) {
                     noTerminator = FALSE;
                 }
             }
@@ -1875,12 +1875,12 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
                 StrBuf *name;
 
                 fixCount++;
-                msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_BATTLE_MATCH,
-                                             HEAPID_TAIL(HEAPID_WIFIBATTLEMATCH_LINK));
-                name = GFL_MsgDataLoadStrbufNew(msgData, HEAPID_TAIL(HEAPID_WIFIBATTLEMATCH_LINK));
-                GFL_StrBufStoreString(name, otherPlayer->info.name, 8);
-                GFL_StrBufFree(name);
-                GFL_MsgDataFree(msgData);
+                msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_BATTLE_MATCH,
+                                                    HEAPID_TAIL(HEAPID_WIFIBATTLEMATCH_LINK));
+                name = GFL_MessageDataLoadStringBufferNew(msgData, HEAPID_TAIL(HEAPID_WIFIBATTLEMATCH_LINK));
+                GFL_StringBufStoreString(name, otherPlayer->info.name, 8);
+                GFL_StringBufFree(name);
+                GFL_MessageDataFree(msgData);
             }
             if (otherPlayer->info.gender != GENDER_MALE && otherPlayer->info.gender != GENDER_FEMALE) {
                 otherPlayer->info.gender = GENDER_MALE;
@@ -1896,12 +1896,12 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
                 otherPlayer->info.province = 0;
                 fixCount++;
             }
-            if (!PMSData_IsValid(&otherPlayer->sentence, HEAPID_TAIL(HEAPID_WIFIBATTLEMATCH_LINK))) {
-                PMSData_Init(&otherPlayer->sentence, 1);
+            if (!EasyChatData_IsValid(&otherPlayer->sentence, HEAPID_TAIL(HEAPID_WIFIBATTLEMATCH_LINK))) {
+                EasyChatData_Init(&otherPlayer->sentence, 1);
                 fixCount++;
             }
             if (fixCount == 0) {
-                getPalPadFriendListAddress(GameData_GetSaveControl(param->param->gameData));
+                getPalettePadFriendListAddress(GameData_GetSaveControl(param->param->gameData));
             }
             *seq = COMPETITION_MATCH_CHECK_COMPETITION_ID;
         }
@@ -1909,16 +1909,16 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_MATCH_CHECK_COMPETITION_ID:
         player = param->player;
-        StrUnicodeToSjis(player->info.name, ownName, 8);
+        StringUnicodeToSjis(player->info.name, ownName, 8);
         party = (PokeParty *)player->partyData;
-        for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-            PokeParty_GetPkm(party, i);
+        for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
+            PokemonParty_GetPkm(party, i);
         }
         otherPlayer = param->otherPlayer;
-        StrUnicodeToSjis(otherPlayer->info.name, otherName, 8);
+        StringUnicodeToSjis(otherPlayer->info.name, otherName, 8);
         party = (PokeParty *)otherPlayer->partyData;
-        for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-            PokeParty_GetPkm(party, i);
+        for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
+            PokemonParty_GetPkm(party, i);
         }
         if (param->player->entryField2 == param->otherPlayer->entryField2 &&
             param->player->checksum == param->otherPlayer->checksum) {
@@ -1930,7 +1930,7 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
     case COMPETITION_MATCH_CHECK_OPPONENT_TEAM:
         flags = 0;
         regulation = TournamentEntry_GetRegulation(link->entry);
-        if (PokeRegulation_CheckParty(regulation, (PokeParty *)param->otherPlayer->partyData, &flags) == 0) {
+        if (PokemonRegulation_CheckParty(regulation, (PokeParty *)param->otherPlayer->partyData, &flags) == 0) {
             *seq = COMPETITION_MATCH_DOWNLOAD_OPPONENT_TEAM;
         } else {
             link->opponentValidationErrors++;
@@ -2009,7 +2009,7 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
             switch (WifiBattleMatchNet_CheckError(link->net, FALSE, TRUE)) {
             case WBM_RESULT_DISCONNECTED:
             case WBM_RESULT_TIMEOUT:
-                link->cancelSeq = COMPETITION_SEARCH_CANCEL_IDLE;
+                link->cancelSequence = COMPETITION_SEARCH_CANCEL_IDLE;
                 WifiBattleMatchLink_CompetitionDeleteMenu(link);
                 WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
                 WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskContinue);
@@ -2085,7 +2085,7 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_MATCH_SHOW_OPPONENT_FOUND:
         WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
-        GFL_SndSEPlay(SEQ_SE_SYS_74);
+        GFL_SoundSEPlay(SEQ_SE_SYS_74);
         WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_OpponentHasBeenFound_2,
                                         WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
         *seq = COMPETITION_MATCH_WAIT_MESSAGE;
@@ -2095,7 +2095,7 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
     case COMPETITION_MATCH_WAIT_OPPONENT_FOUND_DELAY:
         if (link->timer++ > 120) {
             link->timer = 0;
-            GFL_BGSysSetBGEnabled(0, FALSE);
+            GFL_BGSystemSetBGEnabled(0, FALSE);
             WifiBattleMatchLink_CompetitionCreatePartnerCard(link, param->otherPlayer);
             *seq = COMPETITION_MATCH_WAIT_PARTNER_CARD;
         }
@@ -2151,7 +2151,7 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_MATCH_SHOW_TEAM_SELECTION_MESSAGE:
         DWCRapCommon_EndSubHeap();
-        GFL_BGSysSetBGEnabled(0, TRUE);
+        GFL_BGSystemSetBGEnabled(0, TRUE);
         WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_PleaseChoosePokemon,
                                         WIFIBATTLEMATCH_MESSAGE_QUEUE_WAIT_ICON);
         *seq = COMPETITION_MATCH_WAIT_MESSAGE;
@@ -2537,7 +2537,7 @@ static void WifiBattleMatchLink_CompetitionTaskContinue(WifiBattleMatchTask *tas
         }
         break;
     case COMPETITION_CONTINUE_SHOW_BATTLE_PROMPT:
-        GFL_BGSysSetBGEnabled(0, TRUE);
+        GFL_BGSystemSetBGEnabled(0, TRUE);
         WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_PokemonWiFiCompetition,
                                         WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
         *seq = COMPETITION_CONTINUE_WAIT_MESSAGE;
@@ -3089,10 +3089,11 @@ static void WifiBattleMatchLink_CompetitionCreateCard(WifiBattleMatchLinkCompeti
                                                  TournamentEntry_GetField(entry, TOURNAMENT_FIELD_END_MONTH),
                                                  TournamentEntry_GetField(entry, TOURNAMENT_FIELD_END_DAY));
     info.look = PlayerInfo_GetUnionView(playerInfo);
-    info.rating = RndMatchData_GetParam(link->param->record, RNDMATCH_RECORD_COMPETITION, RNDMATCH_FIELD_RATING);
-    wins = RndMatchData_GetParam(link->param->record, RNDMATCH_RECORD_COMPETITION, RNDMATCH_FIELD_WIN);
+    info.rating =
+        RndMatchData_GetParam(link->param->record, RANDOM_MATCH_RECORD_COMPETITION, RANDOM_MATCH_FIELD_RATING);
+    wins = RndMatchData_GetParam(link->param->record, RANDOM_MATCH_RECORD_COMPETITION, RANDOM_MATCH_FIELD_WINDOW);
     info.matchCount =
-        wins + RndMatchData_GetParam(link->param->record, RNDMATCH_RECORD_COMPETITION, RNDMATCH_FIELD_LOSE);
+        wins + RndMatchData_GetParam(link->param->record, RANDOM_MATCH_RECORD_COMPETITION, RANDOM_MATCH_FIELD_LOSE);
     info.variant = TournamentEntry_GetField(entry, TOURNAMENT_FIELD_VARIANT);
     if (info.matchCount == 0 && info.rating == 0) {
         info.rating = 1500;
@@ -3277,10 +3278,10 @@ static void WifiBattleMatchLink_CompetitionFillBattleBoxParty(WifiBattleMatchPla
     PokeParty *party;
 
     MI_CpuFill8(player, 0, sizeof(WifiBattleMatchPlayer));
-    party = convertBoxedPokeSetToParty(getBattleBox(GameData_GetSaveControl(link->param->param->gameData)),
-                                       HEAPID_WIFIBATTLEMATCH_LINK);
-    PokeParty_Init((PokeParty *)player->partyData);
-    MI_CpuCopy8(party, player->partyData, PokeParty_GetSaveDataSize());
+    party = convertBoxedPokemonSetToParty(getBattleBox(GameData_GetSaveControl(link->param->param->gameData)),
+                                          HEAPID_WIFIBATTLEMATCH_LINK);
+    PokemonParty_Init((PokeParty *)player->partyData);
+    MI_CpuCopy8(party, player->partyData, PokemonParty_GetSaveDataSize());
     GFL_HeapFree(party);
     player->battleRecordVersion = 100;
 }
@@ -3315,28 +3316,30 @@ static BOOL WifiBattleMatchLink_CompetitionCheckSignature(WifiBattleMatchPlayer 
     int i;
     BOOL result;
 
-    array = NHttpRapEvilCheck_AllocArray(PokeParty_GetPkmRawSize(), PokeParty_GetPkmCount(party), HEAPID_TAIL(heapId));
-    for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
+    array = NHttpRapEvilCheck_AllocArray(PokemonParty_GetPkmRawSize(), PokemonParty_GetPkmCount(party),
+                                         HEAPID_TAIL(heapId));
+    for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-        NHttpRapEvilCheck_SetElement(array, pkm, PokeParty_GetPkmRawSize(), i);
+        NHttpRapEvilCheck_SetElement(array, pkm, PokemonParty_GetPkmRawSize(), i);
     }
-    result = NHttpRapEvilCheck_Sign(array, PokeParty_GetPkmRawSize(), PokeParty_GetPkmCount(party), player->signature,
-                                    HEAPID_TAIL(heapId));
+    result = NHttpRapEvilCheck_Sign(array, PokemonParty_GetPkmRawSize(), PokemonParty_GetPkmCount(party),
+                                    player->signature, HEAPID_TAIL(heapId));
     NHttpRapEvilCheck_FreeArray(array);
     return result;
 }
 
 static BOOL WifiBattleMatchLink_CompetitionCompareParties(PokeParty *party, PokeParty *otherParty) {
-    u32 count = PokeParty_GetPkmCount(party);
+    u32 count = PokemonParty_GetPkmCount(party);
     u32 i;
 
-    if (count == PokeParty_GetPkmCount(otherParty)) {
+    if (count == PokemonParty_GetPkmCount(otherParty)) {
         for (i = 0; i < count; i++) {
-            PartyPkm *pkm = PokeParty_GetPkm(party, i);
-            PartyPkm *otherPkm = PokeParty_GetPkm(otherParty, i);
+            PartyPkm *pkm = PokemonParty_GetPkm(party, i);
+            PartyPkm *otherPkm = PokemonParty_GetPkm(otherParty, i);
 
-            if (GFL_STD_MemCmp(PokeParty_GetBoxPkm(pkm), PokeParty_GetBoxPkm(otherPkm), PML_GetPkmRawSize()) != 0) {
+            if (GFL_STD_MemCmp(PokemonParty_GetBoxPkm(pkm), PokemonParty_GetBoxPkm(otherPkm), PML_GetPkmRawSize()) !=
+                0) {
                 return FALSE;
             }
         }
@@ -3349,27 +3352,27 @@ static u32 WifiBattleMatchLink_CompetitionUpdateCancel(WifiBattleMatchLinkCompet
                                                        BOOL canDisconnect) {
     s32 selected;
 
-    switch (link->cancelSeq) {
+    switch (link->cancelSequence) {
     case COMPETITION_SEARCH_CANCEL_IDLE:
         if (canCancel && (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B)) {
-            GFL_SndSEPlay(SEQ_SE_MESSAGE);
-            link->cancelSeq++;
+            GFL_SoundSEPlay(SEQ_SE_MESSAGE);
+            link->cancelSequence++;
         }
         break;
     case COMPETITION_SEARCH_CANCEL_SHOW_QUIT_PROMPT:
         WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData,
                                         WifiBattleMatch_Text_QuitSearchingSomeoneBattle,
                                         WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
-        link->cancelSeq++;
+        link->cancelSequence++;
         break;
     case COMPETITION_SEARCH_CANCEL_WAIT_QUIT_PROMPT:
         if (WifiBattleMatchMessageBox_IsDone(link->messageBox)) {
-            link->cancelSeq++;
+            link->cancelSequence++;
         }
         break;
     case COMPETITION_SEARCH_CANCEL_CREATE_MENU:
         WifiBattleMatchLink_CompetitionCreateMenu(link, COMPETITION_MENU_YES_NUMBER);
-        link->cancelSeq++;
+        link->cancelSequence++;
         break;
     case COMPETITION_SEARCH_CANCEL_WAIT_MENU:
         selected = WifiBattleMatchLink_CompetitionGetMenuSelection(link);
@@ -3379,12 +3382,12 @@ static u32 WifiBattleMatchLink_CompetitionUpdateCancel(WifiBattleMatchLinkCompet
         WifiBattleMatchLink_CompetitionDeleteMenu(link);
         switch (selected) {
         case WBM_MENU_YES:
-            link->cancelSeq = COMPETITION_SEARCH_CANCEL_SHOW_DISCONNECT_MESSAGE;
+            link->cancelSequence = COMPETITION_SEARCH_CANCEL_SHOW_DISCONNECT_MESSAGE;
             break;
         case WBM_MENU_NUMBER:
             WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_SearchingOpponent,
                                             WIFIBATTLEMATCH_MESSAGE_QUEUE);
-            link->cancelSeq = COMPETITION_SEARCH_CANCEL_IDLE;
+            link->cancelSequence = COMPETITION_SEARCH_CANCEL_IDLE;
             return CANCEL_DECLINED;
             break;
         }
@@ -3393,12 +3396,12 @@ static u32 WifiBattleMatchLink_CompetitionUpdateCancel(WifiBattleMatchLinkCompet
         WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData,
                                         WifiBattleMatch_Text_AwaitingCommunicationPleaseStand,
                                         WIFIBATTLEMATCH_MESSAGE_QUEUE_WAIT_ICON);
-        link->cancelSeq++;
+        link->cancelSequence++;
         break;
     case COMPETITION_SEARCH_CANCEL_DISCONNECT:
         if (canDisconnect) {
             WifiBattleMatchNet_SendCancelSearch(link->net);
-            link->cancelSeq++;
+            link->cancelSequence++;
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
             WifiBattleMatchNet_CancelMatch(link->net);
             if (!GFL_NetErrCheck() && GFL_NetIsInitialized()) {
@@ -3407,14 +3410,14 @@ static u32 WifiBattleMatchLink_CompetitionUpdateCancel(WifiBattleMatchLinkCompet
         }
         break;
     case COMPETITION_SEARCH_CANCEL_CONFIRMED:
-        link->cancelSeq = COMPETITION_SEARCH_CANCEL_IDLE;
+        link->cancelSequence = COMPETITION_SEARCH_CANCEL_IDLE;
         return CANCEL_CONFIRMED;
     }
-    return link->cancelSeq == COMPETITION_SEARCH_CANCEL_IDLE ? CANCEL_NONE : CANCEL_BUSY;
+    return link->cancelSequence == COMPETITION_SEARCH_CANCEL_IDLE ? CANCEL_NONE : CANCEL_BUSY;
 }
 
 static void WifiBattleMatchLink_CompetitionResetCancel(WifiBattleMatchLinkCompetition *link) {
-    link->cancelSeq = COMPETITION_SEARCH_CANCEL_IDLE;
+    link->cancelSequence = COMPETITION_SEARCH_CANCEL_IDLE;
     WifiBattleMatchLink_CompetitionDeleteMenu(link);
 }
 
@@ -3423,14 +3426,18 @@ static BOOL WifiBattleMatchLink_CompetitionUpdateRecord(WifiBattleMatchLinkCompe
     BOOL changed = FALSE;
 
     if (ranking->rating !=
-            RndMatchData_GetParam(link->param->record, RNDMATCH_RECORD_COMPETITION, RNDMATCH_FIELD_RATING) ||
-        ranking->wins != RndMatchData_GetParam(link->param->record, RNDMATCH_RECORD_COMPETITION, RNDMATCH_FIELD_WIN) ||
+            RndMatchData_GetParam(link->param->record, RANDOM_MATCH_RECORD_COMPETITION, RANDOM_MATCH_FIELD_RATING) ||
+        ranking->wins !=
+            RndMatchData_GetParam(link->param->record, RANDOM_MATCH_RECORD_COMPETITION, RANDOM_MATCH_FIELD_WINDOW) ||
         ranking->losses !=
-            RndMatchData_GetParam(link->param->record, RNDMATCH_RECORD_COMPETITION, RNDMATCH_FIELD_LOSE)) {
+            RndMatchData_GetParam(link->param->record, RANDOM_MATCH_RECORD_COMPETITION, RANDOM_MATCH_FIELD_LOSE)) {
         changed = TRUE;
     }
-    RndMatchData_SetParam(link->param->record, RNDMATCH_RECORD_COMPETITION, RNDMATCH_FIELD_RATING, ranking->rating);
-    RndMatchData_SetParam(link->param->record, RNDMATCH_RECORD_COMPETITION, RNDMATCH_FIELD_WIN, ranking->wins);
-    RndMatchData_SetParam(link->param->record, RNDMATCH_RECORD_COMPETITION, RNDMATCH_FIELD_LOSE, ranking->losses);
+    RndMatchData_SetParam(link->param->record, RANDOM_MATCH_RECORD_COMPETITION, RANDOM_MATCH_FIELD_RATING,
+                          ranking->rating);
+    RndMatchData_SetParam(link->param->record, RANDOM_MATCH_RECORD_COMPETITION, RANDOM_MATCH_FIELD_WINDOW,
+                          ranking->wins);
+    RndMatchData_SetParam(link->param->record, RANDOM_MATCH_RECORD_COMPETITION, RANDOM_MATCH_FIELD_LOSE,
+                          ranking->losses);
     return changed;
 }

@@ -308,7 +308,7 @@ static GFLNetInitData sMusicalCommInitData = {
 
 // clang-format on
 
-void MusComm_Boot(HeapID heapId, GameSystem *gsys, GameCommSys *comm, u16 value) {
+void MusicalComm_Boot(HeapID heapId, GameSystem *gsys, GameCommSys *comm, u16 value) {
     MusCommWork *work = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(MusCommWork), TRUE, "mus_comm_func.c", 332);
 
     work->netMode = value;
@@ -317,15 +317,15 @@ void MusComm_Boot(HeapID heapId, GameSystem *gsys, GameCommSys *comm, u16 value)
     work->comm = comm;
     work->error = FALSE;
     work->ready = FALSE;
-    GameCommSys_Boot(comm, GAME_COMM_NO_MUSICAL, work);
+    GameCommSystem_Boot(comm, GAME_COMM_NO_MUSICAL, work);
 }
 
-void MusComm_Quit(MusCommWork *comm) {
+void MusicalComm_Quit(MusCommWork *comm) {
     MusicalComm_Free(comm);
-    GameCommSys_ExitReq(comm->comm);
+    GameCommSystem_ExitRequest(comm->comm);
 }
 
-void *MusComm_Init(u32 *seq, void *param) {
+void *MusicalComm_Init(u32 *seq, void *param) {
     MusCommWork *work = param;
 
     work->playerInfo = GetGameDataPlayerInfo(work->gameData);
@@ -349,7 +349,7 @@ enum {
     MUSICAL_COMM_EXIT_ERROR = 10,
 };
 
-BOOL MusComm_Exit(u32 *seq, void *param, void *work_) {
+BOOL MusicalComm_Exit(u32 *seq, void *param, void *work_) {
     MusCommWork *work = param;
 
     switch ((int)*seq) {
@@ -363,14 +363,14 @@ BOOL MusComm_Exit(u32 *seq, void *param, void *work_) {
         }
         if (work->ready == 1) {
             GFL_NetSetDisconnectError(FALSE);
-            MusComm_SendTiming(work, MUSICAL_COMM_TIMING_START);
+            MusicalComm_SendTiming(work, MUSICAL_COMM_TIMING_START);
             *seq = MUSICAL_COMM_EXIT_WAIT_TIMING;
         } else {
             *seq = MUSICAL_COMM_EXIT_LEAVE;
         }
         break;
     case MUSICAL_COMM_EXIT_WAIT_TIMING:
-        if (MusComm_IsTimingReached(work, MUSICAL_COMM_TIMING_START) == TRUE) {
+        if (MusicalComm_IsTimingReached(work, MUSICAL_COMM_TIMING_START) == TRUE) {
             *seq = MUSICAL_COMM_EXIT_LEAVE;
         }
         if (GFL_NetGetNegotiatedCount() <= 1 || GFL_NetErrCheck()) {
@@ -404,7 +404,7 @@ BOOL MusComm_Exit(u32 *seq, void *param, void *work_) {
     return FALSE;
 }
 
-BOOL MusComm_ExitWait(u32 *seq, void *param, void *work) {
+BOOL MusicalComm_ExitWait(u32 *seq, void *param, void *work) {
     if (GFL_NetIsEnded() == 1) {
         GFL_HeapFree(work);
         return TRUE;
@@ -412,11 +412,11 @@ BOOL MusComm_ExitWait(u32 *seq, void *param, void *work) {
     return FALSE;
 }
 
-void MusComm_Update(u32 *seq, void *param, void *work) {
+void MusicalComm_Update(u32 *seq, void *param, void *work) {
     MusicalComm_Main(work);
 }
 
-void MusComm_UpdateRole(MusCommWork *comm) {
+void MusicalComm_UpdateRole(MusCommWork *comm) {
     if (GFL_NetIsParent() == 1) {
         comm->role = MUSICAL_COMM_ROLE_PARENT;
     } else {
@@ -424,7 +424,7 @@ void MusComm_UpdateRole(MusCommWork *comm) {
     }
 }
 
-void MusComm_RegisterCommands(MusCommWork *comm) {
+void MusicalComm_RegisterCommands(MusCommWork *comm) {
     NetCommand_AddTable(MUSICAL_COMM_COMMAND_MESSAGE, sMusicalCommCommands, NELEMS(sMusicalCommCommands), comm);
     if (GFL_NetIsParent() == 1) {
         comm->role = MUSICAL_COMM_ROLE_PARENT;
@@ -451,11 +451,11 @@ void MusicalComm_SetUp(MusCommWork *comm, PlayerInfo *info, BoxPkm *pkm, GameCom
         comm->players[i].equipRequested = FALSE;
         comm->players[i].equipRequest = MUSICAL_COMM_EQUIP_NONE;
         comm->players[i].equipUsed = MUSICAL_COMM_EQUIP_NONE;
-        comm->players[i].poke = GFL_HeapAllocate(comm->heapId, PokeParty_GetPkmRawSize() + sizeof(MusicalPoke), FALSE,
-                                                 "mus_comm_func.c", 526);
+        comm->players[i].poke = GFL_HeapAllocate(comm->heapId, PokemonParty_GetPkmRawSize() + sizeof(MusicalPoke),
+                                                 FALSE, "mus_comm_func.c", 526);
         comm->players[i].data = GFL_HeapAllocate(comm->heapId, PlayerInfo_GetSize() + 4 + PML_GetPkmRawSize(), FALSE,
                                                  "mus_comm_func.c", 527);
-        pokemonSize = PokeParty_GetPkmRawSize() + sizeof(MusicalPoke);
+        pokemonSize = PokemonParty_GetPkmRawSize() + sizeof(MusicalPoke);
         MI_CpuFill8(comm->players[i].poke, 0, pokemonSize);
         dataSize = PlayerInfo_GetSize() + 4 + PML_GetPkmRawSize();
         MI_CpuFill8(comm->players[i].data, 0, dataSize);
@@ -471,8 +471,8 @@ void MusicalComm_SetUp(MusCommWork *comm, PlayerInfo *info, BoxPkm *pkm, GameCom
     comm->pkm = pkm;
     comm->playerData = NULL;
     comm->pokemonData = NULL;
-    comm->allPokemonData = GFL_HeapAllocate(comm->heapId, (PokeParty_GetPkmRawSize() + sizeof(MusicalPoke)) * 4, FALSE,
-                                            "mus_comm_func.c", 545);
+    comm->allPokemonData = GFL_HeapAllocate(comm->heapId, (PokemonParty_GetPkmRawSize() + sizeof(MusicalPoke)) * 4,
+                                            FALSE, "mus_comm_func.c", 545);
     comm->allPlayerData = GFL_HeapAllocate(comm->heapId, (PlayerInfo_GetSize() + 4 + PML_GetPkmRawSize()) * 4, FALSE,
                                            "mus_comm_func.c", 546);
     comm->unk1C = 0;
@@ -556,11 +556,11 @@ static void MusicalComm_Main(MusCommWork *work) {
         return;
     case MUSICAL_COMM_STATE_BOOT:
         GFL_NetSetDisconnectError(TRUE);
-        MusComm_SendTiming(work, MUSICAL_COMM_TIMING_BOOT);
+        MusicalComm_SendTiming(work, MUSICAL_COMM_TIMING_BOOT);
         work->state = MUSICAL_COMM_STATE_BOOT_WAIT;
         break;
     case MUSICAL_COMM_STATE_BOOT_WAIT:
-        if (MusComm_IsTimingReached(work, MUSICAL_COMM_TIMING_BOOT) == 1 && MusicalComm_SendPlayerData(work) == 1) {
+        if (MusicalComm_IsTimingReached(work, MUSICAL_COMM_TIMING_BOOT) == 1 && MusicalComm_SendPlayerData(work) == 1) {
             if (work->role == MUSICAL_COMM_ROLE_PARENT) {
                 work->state = MUSICAL_COMM_STATE_SEND_POSITIONS;
             } else {
@@ -587,7 +587,7 @@ static void MusicalComm_Main(MusCommWork *work) {
     case MUSICAL_COMM_STATE_WAIT_REQUEST:
         break;
     case MUSICAL_COMM_STATE_DATA_TIMING:
-        if (MusComm_IsTimingReached(work, MUSICAL_COMM_TIMING_DATA) == 1) {
+        if (MusicalComm_IsTimingReached(work, MUSICAL_COMM_TIMING_DATA) == 1) {
             if (work->role == MUSICAL_COMM_ROLE_PARENT) {
                 work->state = MUSICAL_COMM_STATE_SEND_PROGRAM_POINTS;
             } else {
@@ -618,7 +618,7 @@ static void MusicalComm_Main(MusCommWork *work) {
     case MUSICAL_COMM_STATE_WAIT_PROGRAM:
         break;
     case MUSICAL_COMM_STATE_PROGRAM_TIMING:
-        if (MusComm_IsTimingReached(work, MUSICAL_COMM_TIMING_PROGRAM) == 1) {
+        if (MusicalComm_IsTimingReached(work, MUSICAL_COMM_TIMING_PROGRAM) == 1) {
             if (work->role == MUSICAL_COMM_ROLE_PARENT) {
                 if (MusicalComm_SendMessageArcSize(work) == 1) {
                     work->state = MUSICAL_COMM_STATE_SEND_MESSAGE_ARC_SIZE;
@@ -648,7 +648,7 @@ static void MusicalComm_Main(MusCommWork *work) {
         break;
     case MUSICAL_COMM_STATE_SHOW:
         if (work->scriptReceived == 1) {
-            MusComm_IsSoundReceived(work);
+            MusicalComm_IsSoundReceived(work);
         }
         break;
     case MUSICAL_COMM_STATE_SEND_POKEMON:
@@ -732,11 +732,11 @@ static void MusicalComm_Main(MusCommWork *work) {
     MusicalComm_SendSoundData(work);
 }
 
-void MusComm_SendTiming(MusCommWork *comm, u8 timing) {
+void MusicalComm_SendTiming(MusCommWork *comm, u8 timing) {
     NetHandle_SendTimingPair(NetHandle_GetOwn(), timing, 0x11);
 }
 
-BOOL MusComm_IsTimingReached(MusCommWork *comm, u8 timing) {
+BOOL MusicalComm_IsTimingReached(MusCommWork *comm, u8 timing) {
     if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), timing, 0x11) == 1) {
         return TRUE;
     }
@@ -746,7 +746,7 @@ BOOL MusComm_IsTimingReached(MusCommWork *comm, u8 timing) {
     return FALSE;
 }
 
-PlayerInfo *MusComm_GetPlayerInfo(MusCommWork *comm, u8 index) {
+PlayerInfo *MusicalComm_GetPlayerInfo(MusCommWork *comm, u8 index) {
     if (comm->state != 0 && comm->players[index].hasInfo == 1) {
         return comm->players[index].info;
     }
@@ -899,9 +899,9 @@ static void MusicalComm_RecvMessage(int netId, int size, const void *data, void 
             }
         }
         if (result == MUSICAL_COMM_EQUIP_RESULT_PLAIN) {
-            GFL_SndSEPlay(SEQ_SE_MSCL_11);
+            GFL_SoundSEPlay(SEQ_SE_MSCL_11);
         } else if (result == MUSICAL_COMM_EQUIP_RESULT_GOOD) {
-            GFL_SndSEPlay(SEQ_SE_MSCL_10);
+            GFL_SoundSEPlay(SEQ_SE_MSCL_10);
         }
         break;
     }
@@ -990,13 +990,13 @@ static BOOL MusicalComm_SendPokemon(MusCommWork *work, MusicalPoke *poke) {
     if (work->pokemonData != NULL) {
         GFL_HeapFree(work->pokemonData);
     }
-    data =
-        GFL_HeapAllocate(work->heapId, PokeParty_GetPkmRawSize() + sizeof(MusicalPoke), FALSE, "mus_comm_func.c", 1470);
+    data = GFL_HeapAllocate(work->heapId, PokemonParty_GetPkmRawSize() + sizeof(MusicalPoke), FALSE, "mus_comm_func.c",
+                            1470);
     work->pokemonData = data;
     MI_CpuCopy8(poke, data, sizeof(MusicalPoke));
-    MI_CpuCopy8(poke->pkm, data + sizeof(MusicalPoke), PokeParty_GetPkmRawSize());
+    MI_CpuCopy8(poke->pkm, data + sizeof(MusicalPoke), PokemonParty_GetPkmRawSize());
     return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0xff, MUSICAL_COMM_COMMAND_POKEMON,
-                                       PokeParty_GetPkmRawSize() + sizeof(MusicalPoke), work->pokemonData, 1, FALSE,
+                                       PokemonParty_GetPkmRawSize() + sizeof(MusicalPoke), work->pokemonData, 1, FALSE,
                                        TRUE);
 }
 
@@ -1018,14 +1018,14 @@ static BOOL MusicalComm_SendAllPokes(MusCommWork *work) {
     u8 i;
 
     for (i = 0; i < MUSICAL_COMM_PLAYER_MAX; i++) {
-        u8 *dest = work->allPokemonData + i * (PokeParty_GetPkmRawSize() + sizeof(MusicalPoke));
-        u32 size = PokeParty_GetPkmRawSize() + sizeof(MusicalPoke);
+        u8 *dest = work->allPokemonData + i * (PokemonParty_GetPkmRawSize() + sizeof(MusicalPoke));
+        u32 size = PokemonParty_GetPkmRawSize() + sizeof(MusicalPoke);
 
         MI_CpuCopy8(work->players[i].poke, dest, size);
     }
     return GFL_NetSendCommandToMachine(NetHandle_Get(0xff), 0xff, MUSICAL_COMM_COMMAND_ALL_POKES,
-                                       (PokeParty_GetPkmRawSize() + sizeof(MusicalPoke)) * 4, work->allPokemonData, 1,
-                                       FALSE, TRUE);
+                                       (PokemonParty_GetPkmRawSize() + sizeof(MusicalPoke)) * 4, work->allPokemonData,
+                                       1, FALSE, TRUE);
 }
 
 static void MusicalComm_RecvAllPokes(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -1035,8 +1035,8 @@ static void MusicalComm_RecvAllPokes(int netId, int size, const void *data, void
     for (i = 0; i < MUSICAL_COMM_PLAYER_MAX; i++) {
 
         if (PlayerInfo_IsNameEmpty(comm->players[i].info) == 0) {
-            u8 *src = comm->allPokemonData + i * (PokeParty_GetPkmRawSize() + sizeof(MusicalPoke));
-            u32 pokemonSize = PokeParty_GetPkmRawSize() + sizeof(MusicalPoke);
+            u8 *src = comm->allPokemonData + i * (PokemonParty_GetPkmRawSize() + sizeof(MusicalPoke));
+            u32 pokemonSize = PokemonParty_GetPkmRawSize() + sizeof(MusicalPoke);
 
             MI_CpuCopy8(src, comm->players[i].poke, pokemonSize);
             comm->players[i].poke->pkm = (PartyPkm *)(comm->players[i].poke + 1);
@@ -1143,7 +1143,7 @@ static void *MusicalComm_GetSoundBuffer(int netId, void *work, int size) {
     return (u8 *)comm->ov210->soundData + comm->soundChunk * MUSICAL_COMM_SOUND_CHUNK_SIZE;
 }
 
-BOOL MusComm_IsSoundReceived(MusCommWork *comm) {
+BOOL MusicalComm_IsSoundReceived(MusCommWork *comm) {
     if (comm->ov210->soundDataSize / MUSICAL_COMM_SOUND_CHUNK_SIZE < comm->soundChunk) {
         return TRUE;
     }
@@ -1232,7 +1232,7 @@ BOOL MusicalComm_IsProgramReceived(MusCommWork *comm) {
     return comm->programReceived;
 }
 
-BOOL MusComm_IsScriptReceived(MusCommWork *comm) {
+BOOL MusicalComm_IsScriptReceived(MusCommWork *comm) {
     return comm->scriptReceived;
 }
 
@@ -1284,19 +1284,19 @@ BOOL MusicalComm_AreAllInfoReceived(MusCommWork *comm) {
     return comm->allInfoReceived;
 }
 
-BOOL MusComm_AreAllPokesReceived(MusCommWork *comm) {
+BOOL MusicalComm_AreAllPokesReceived(MusCommWork *comm) {
     return comm->allPokesReceived;
 }
 
 void MusicalComm_BeginDataTiming(MusCommWork *comm, u32 programPoints, u32 programNpcs) {
-    MusComm_SendTiming(comm, MUSICAL_COMM_TIMING_DATA);
+    MusicalComm_SendTiming(comm, MUSICAL_COMM_TIMING_DATA);
     comm->state = MUSICAL_COMM_STATE_DATA_TIMING;
     comm->programPoints = programPoints;
     comm->programNpcs = programNpcs;
 }
 
 void MusicalComm_BeginProgramTiming(MusCommWork *comm) {
-    MusComm_SendTiming(comm, MUSICAL_COMM_TIMING_PROGRAM);
+    MusicalComm_SendTiming(comm, MUSICAL_COMM_TIMING_PROGRAM);
     comm->state = MUSICAL_COMM_STATE_PROGRAM_TIMING;
 }
 
@@ -1372,7 +1372,7 @@ void MusicalComm_QueueEquipResult(MusCommWork *comm, u8 pos, u8 equip, u32 resul
     }
 }
 
-const GFLNetInitData *MusComm_GetNetInitData(GameData *gameData) {
+const GFLNetInitData *MusicalComm_GetNetInitData(GameData *gameData) {
     return &sMusicalCommInitData;
 }
 

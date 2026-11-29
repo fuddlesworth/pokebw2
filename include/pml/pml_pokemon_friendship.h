@@ -6,10 +6,10 @@
 #include "struct_decls.h"
 
 // The changes of a Pokémon's friendship (poke_friendship.c, a guessed name: the ROM has no string for it).
-// FriendshipManagerCalc, FriendshipManagerCalcItem and FriendshipManagerCalcParty are declared in
+// FriendshipManagerCalculation, FriendshipManagerCalculationItem and FriendshipManagerCalculationParty are declared in
 // pml/pml_pokemon_party.h. The names are swan's (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 
-// The reasons of FriendshipManagerCalc, rows of its table. Only those the code shows are named
+// The reasons of FriendshipManagerCalculation, rows of its table. Only those the code shows are named
 enum {
     FRIENDSHIP_REASON_LEVEL_UP_PARTY = 2,
     FRIENDSHIP_REASON_WALK,

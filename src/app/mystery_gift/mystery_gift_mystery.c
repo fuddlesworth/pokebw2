@@ -366,7 +366,7 @@ typedef struct {
     MysteryCardView *cardView;
     MysteryEffect effect;
     MysteryBgScroll scroll;
-    MysteryYesNo *yesNo;
+    MysteryYesNo *yesNumber;
     MysteryOamMessage oamMessage;
     MysteryList *list;
     u32 listCursors[4];
@@ -379,7 +379,7 @@ typedef struct {
     MysteryGraphic *graphic;
     Font *font;
     PrintQueue *queue;
-    MsgData *scriptMsgData;
+    MsgData *scriptMessageData;
     MsgData *msgData;
     WordSet *wordSet;
     u32 receiveMode;
@@ -482,8 +482,9 @@ static BOOL MysteryProc_Init(GameProc *proc, u32 *state, void *param, void *work
     MysteryActors_Init(&wk->actors, MysteryGraphic_GetCellActorUnit(wk->graphic), HEAPID_MYSTERY);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_MYSTERY);
     wk->queue = PrintQueue_CreateDefault(HEAPID_MYSTERY);
-    wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MYSTERY_GIFT, HEAPID_MYSTERY);
-    wk->scriptMsgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, HEAPID_MYSTERY);
+    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MYSTERY_GIFT, HEAPID_MYSTERY);
+    wk->scriptMessageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, HEAPID_MYSTERY);
     wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_MYSTERY);
     wk->seq = MysterySequence_Create(wk, MysterySequence_Start, HEAPID_MYSTERY);
     wk->msgWin = MysteryMessageWindow_Create(1, 15, wk->queue, wk->font, HEAPID_MYSTERY);
@@ -492,7 +493,7 @@ static BOOL MysteryProc_Init(GameProc *proc, u32 *state, void *param, void *work
     MysteryBgScroll_Init(&wk->scroll, &wk->actors, HEAPID_MYSTERY);
     MysteryBgScroll_SetSpeed(&wk->scroll, MYSTERY_SCROLL_SLOW);
     MysteryBgScroll_SetEnabled(&wk->scroll, TRUE);
-    GFL_SndBGMPlay(SEQ_BGM_WIFI_PRESENT, 0xffff);
+    GFL_SoundBGMPlay(SEQ_BGM_WIFI_PRESENT, 0xffff);
     return TRUE;
 }
 
@@ -506,8 +507,8 @@ static BOOL MysteryProc_Exit(GameProc *proc, u32 *state, void *param, void *work
     }
     MysterySequence_Delete(wk->seq);
     GFL_WordSetSystemFree(wk->wordSet);
-    GFL_MsgDataFree(wk->scriptMsgData);
-    GFL_MsgDataFree(wk->msgData);
+    GFL_MessageDataFree(wk->scriptMessageData);
+    GFL_MessageDataFree(wk->msgData);
     PrintQueue_Free(wk->queue);
     GFL_FontFree(wk->font);
     MysteryActors_Exit(&wk->actors);
@@ -519,7 +520,7 @@ static BOOL MysteryProc_Exit(GameProc *proc, u32 *state, void *param, void *work
     GFL_HeapDelete(HEAPID_MYSTERY);
     OS_ResetSystem(0);
     GFL_OvlUnload(OVERLAY_ID(189));
-    GFL_SndBGMStopImmediate();
+    GFL_SoundBGMStopImmediate();
     return TRUE;
 }
 
@@ -557,7 +558,7 @@ static void MysteryBg_Init(MysteryBg *bg, HeapID heapId) {
     MI_CpuFill8(bg, 0, sizeof(MysteryBg));
     bg->heapId = heapId;
     MysteryBg_Load(bg, MYSTERY_BG_MENU);
-    GFL_BGSysSetBGEnabled(6, TRUE);
+    GFL_BGSystemSetBGEnabled(6, TRUE);
 }
 
 static void MysteryBg_Exit(MysteryBg *bg) {
@@ -569,35 +570,35 @@ static void MysteryBg_Load(MysteryBg *bg, u32 mode) {
 
     switch (mode) {
     case MYSTERY_BG_MENU:
-        arc = GFL_ArcSysCreateFileHandle(ARCID_MYSTERY, heapId);
+        arc = GFL_ArcSystemCreateFileHandle(ARCID_MYSTERY, heapId);
         GFL_G2DIOLoadArcNCLRDefault(arc, 6, sBgPaletteTypes[0], 0, 0, heapId);
         GFL_G2DIOLoadArcNCLRDefault(arc, 6, sBgPaletteTypes[1], 0, 0x80, heapId);
         GFL_G2DIOLoadArcNCLRDefault(arc, 7, sBgPaletteTypes[1], 0x20, 0x20, heapId);
-        GFL_BGSysLoadArcNCGRStatic(arc, 15, 3, 0, 0, FALSE, heapId);
-        GFL_BGSysLoadArcNCGRStatic(arc, 15, 7, 0, 0, FALSE, heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(arc, 31, 3, 0, 0, FALSE, heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(arc, 31, 7, 0, 0, FALSE, heapId);
+        GFL_BGSystemLoadArcNCGRStatic(arc, 15, 3, 0, 0, FALSE, heapId);
+        GFL_BGSystemLoadArcNCGRStatic(arc, 15, 7, 0, 0, FALSE, heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, 31, 3, 0, 0, FALSE, heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, 31, 7, 0, 0, FALSE, heapId);
         GFL_ArcToolFree(arc);
-        arc = GFL_ArcSysCreateFileHandle(ARCID_FONT, heapId);
+        arc = GFL_ArcSystemCreateFileHandle(ARCID_FONT, heapId);
         GFL_G2DIOLoadArcNCLRDefault(arc, 5, sBgPaletteTypes[0], 15 * 0x20, 0x20, heapId);
         GFL_G2DIOLoadArcNCLRDefault(arc, 5, sBgPaletteTypes[1], 15 * 0x20, 0x20, heapId);
         GFL_ArcToolFree(arc);
-        LoadSysMsgBox(1, 10, 14, 0, heapId);
-        LoadSysMsgBox(0, 1, 13, 0, heapId);
-        GFL_BGSysClearCharCore(1, 0x20, 0, heapId);
-        GFL_BGSysClearCharCore(0, 0x20, 0, heapId);
+        LoadSystemMessageBox(1, 10, 14, 0, heapId);
+        LoadSystemMessageBox(0, 1, 13, 0, heapId);
+        GFL_BGSystemClearCharCore(1, 0x20, 0, heapId);
+        GFL_BGSystemClearCharCore(0, 0x20, 0, heapId);
         break;
     case MYSTERY_BG_CARD_TEXT:
-        arc = GFL_ArcSysCreateFileHandle(ARCID_MYSTERY, heapId);
+        arc = GFL_ArcSystemCreateFileHandle(ARCID_MYSTERY, heapId);
         GFL_G2DIOLoadArcNCLRDefault(arc, 6, sBgPaletteTypes[1], 0, 0xc0, heapId);
-        GFL_BGSysLoadArcNCGRStatic(arc, 15, 6, 0, 0, FALSE, heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(arc, 21, 6, 0, 0, FALSE, heapId);
+        GFL_BGSystemLoadArcNCGRStatic(arc, 15, 6, 0, 0, FALSE, heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, 21, 6, 0, 0, FALSE, heapId);
         GFL_ArcToolFree(arc);
         break;
     case MYSTERY_BG_EFFECT:
-        arc = GFL_ArcSysCreateFileHandle(ARCID_MYSTERY, heapId);
-        GFL_BGSysLoadArcNCGRStatic(arc, 11, 2, 0, 0, FALSE, heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(arc, 28, 2, 0, 0, FALSE, heapId);
+        arc = GFL_ArcSystemCreateFileHandle(ARCID_MYSTERY, heapId);
+        GFL_BGSystemLoadArcNCGRStatic(arc, 11, 2, 0, 0, FALSE, heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, 28, 2, 0, 0, FALSE, heapId);
         GFL_ArcToolFree(arc);
         break;
     }
@@ -608,13 +609,13 @@ static void MysteryActors_Init(MysteryActors *actors, CellActorUnit *unit, HeapI
     NNSG2dPaletteData *palette;
     void *buffer;
     u16 *colors;
-    ClActorSetup setup;
+    CellActorSetup setup;
     int i;
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_MYSTERY, heapId);
-    actors->palette = ClActSys_LoadPltt(arc, 8, CLACT_VRAM_BOTH, 0, heapId);
-    actors->cellAnims = ClActSys_LoadCellAnims(arc, 34, 37, heapId);
-    actors->chars = ClActSys_LoadChars(arc, 16, FALSE, CLACT_VRAM_BOTH, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_MYSTERY, heapId);
+    actors->palette = CellActorSystem_LoadPltt(arc, 8, CELL_ACTOR_VRAM_BOTH, 0, heapId);
+    actors->cellAnims = CellActorSystem_LoadCellAnims(arc, 34, 37, heapId);
+    actors->chars = CellActorSystem_LoadChars(arc, 16, FALSE, CELL_ACTOR_VRAM_BOTH, heapId);
     buffer = GFL_G2DIOReadNCLRArc(arc, 8, &palette, heapId);
     colors = palette->pRawData;
     MI_CpuCopy8(colors, actors->fromColors, sizeof(actors->fromColors));
@@ -624,16 +625,16 @@ static void MysteryActors_Init(MysteryActors *actors, CellActorUnit *unit, HeapI
     GFL_ArcToolFree(arc);
     MI_CpuFill8(&setup, 0, sizeof(setup));
     actors->actors[ACTOR_CURSOR] =
-        ClActor_Create(unit, actors->chars, actors->palette, actors->cellAnims, &setup, 0, heapId);
-    ClActor_SetVisible(actors->actors[ACTOR_CURSOR], FALSE);
+        CellActor_Create(unit, actors->chars, actors->palette, actors->cellAnims, &setup, 0, heapId);
+    CellActor_SetVisible(actors->actors[ACTOR_CURSOR], FALSE);
     for (i = 0; i < STAR_COUNT; i++) {
         setup.x = GFL_RandomLCAlt(256);
         setup.y = GFL_RandomLCAlt(256) - 272;
         setup.bgPriority = 3;
         setup.sequence = GFL_RandomLCAlt(6) + 3;
         actors->actors[ACTOR_STARS + i] =
-            ClActor_Create(unit, actors->chars, actors->palette, actors->cellAnims, &setup, 0, heapId);
-        ClActor_SetVisible(actors->actors[ACTOR_STARS + i], FALSE);
+            CellActor_Create(unit, actors->chars, actors->palette, actors->cellAnims, &setup, 0, heapId);
+        CellActor_SetVisible(actors->actors[ACTOR_STARS + i], FALSE);
     }
     setup.x = 128;
     setup.y = 177;
@@ -641,8 +642,8 @@ static void MysteryActors_Init(MysteryActors *actors, CellActorUnit *unit, HeapI
     setup.priority = 1;
     setup.sequence = 9;
     actors->actors[ACTOR_HINT] =
-        ClActor_Create(unit, actors->chars, actors->palette, actors->cellAnims, &setup, 0, heapId);
-    ClActor_SetVisible(actors->actors[ACTOR_HINT], FALSE);
+        CellActor_Create(unit, actors->chars, actors->palette, actors->cellAnims, &setup, 0, heapId);
+    CellActor_SetVisible(actors->actors[ACTOR_HINT], FALSE);
 }
 
 static void MysteryActors_Exit(MysteryActors *actors) {
@@ -650,12 +651,12 @@ static void MysteryActors_Exit(MysteryActors *actors) {
 
     for (i = 0; i < 35; i++) {
         if (actors->actors[i] != NULL) {
-            ClActor_Delete(actors->actors[i]);
+            CellActor_Delete(actors->actors[i]);
         }
     }
-    ClActSys_FreePltt(actors->palette);
-    ClActSys_FreeChars(actors->chars);
-    ClActSys_FreeCellAnims(actors->cellAnims);
+    CellActorSystem_FreePltt(actors->palette);
+    CellActorSystem_FreeChars(actors->chars);
+    CellActorSystem_FreeCellAnims(actors->cellAnims);
 }
 
 static CellActor *MysteryActors_GetActor(const MysteryActors *actors, u32 index) {
@@ -666,7 +667,7 @@ static void MysteryActors_LoadPalette(MysteryActors *actors, HeapID heapId) {
     NNSG2dPaletteData *palette;
     void *buffer = GFL_G2DIOReadNCLR(ARCID_MYSTERY, 8, &palette, heapId);
 
-    ClActSys_ReplacePlttData(actors->palette, palette, 7);
+    CellActorSystem_ReplacePlttData(actors->palette, palette, 7);
     GFL_HeapFree(buffer);
 }
 
@@ -741,7 +742,7 @@ static void MysterySequence_FadeOut(MysterySeq *seq, u32 *state, void *work) {
     switch (*state) {
     case FADE_OUT_STATE_START:
         GFL_FadeSet(FADE_ENGINE_A_WHITE | FADE_ENGINE_B_WHITE, 0, 16, 0);
-        GFL_SndBGMFadeOut(8);
+        GFL_SoundBGMFadeOut(8);
         *state = FADE_OUT_STATE_WAIT;
         break;
     case FADE_OUT_STATE_WAIT:
@@ -827,7 +828,7 @@ static void MysterySequence_Top(MysterySeq *seq, u32 *state, void *work) {
         *state = TOP_STATE_WAIT_RECEIVE_CONFIRM;
         break;
     case TOP_STATE_WAIT_RECEIVE_CONFIRM:
-        ret = MysteryYesNo_Update(wk->yesNo);
+        ret = MysteryYesNo_Update(wk->yesNumber);
         if (ret == MYSTERY_MENU_NONE) {
             break;
         }
@@ -903,7 +904,7 @@ static void MysterySequence_Top(MysterySeq *seq, u32 *state, void *work) {
         *state = TOP_STATE_WAIT_METHOD_CONFIRM;
         break;
     case TOP_STATE_WAIT_METHOD_CONFIRM:
-        ret = MysteryYesNo_Update(wk->yesNo);
+        ret = MysteryYesNo_Update(wk->yesNumber);
         if (ret == MYSTERY_MENU_NONE) {
             break;
         }
@@ -952,7 +953,7 @@ static void MysterySequence_Top(MysterySeq *seq, u32 *state, void *work) {
         *state = TOP_STATE_WAIT_FULL_CONFIRM;
         break;
     case TOP_STATE_WAIT_FULL_CONFIRM:
-        ret = MysteryYesNo_Update(wk->yesNo);
+        ret = MysteryYesNo_Update(wk->yesNumber);
         if (ret == MYSTERY_MENU_NONE) {
             break;
         }
@@ -1131,7 +1132,7 @@ static void MysterySequence_Receive(MysterySeq *seq, u32 *state, void *work) {
         *state = RECEIVE_STATE_WAIT_ACCEPT_CONFIRM;
         break;
     case RECEIVE_STATE_WAIT_ACCEPT_CONFIRM:
-        ret = MysteryYesNo_Update(wk->yesNo);
+        ret = MysteryYesNo_Update(wk->yesNumber);
         if (ret == MYSTERY_MENU_NONE) {
             break;
         }
@@ -1156,7 +1157,7 @@ static void MysterySequence_Receive(MysterySeq *seq, u32 *state, void *work) {
         *state = RECEIVE_STATE_WAIT_CANCEL_CONFIRM;
         break;
     case RECEIVE_STATE_WAIT_CANCEL_CONFIRM:
-        ret = MysteryYesNo_Update(wk->yesNo);
+        ret = MysteryYesNo_Update(wk->yesNumber);
         if (ret == MYSTERY_MENU_NONE) {
             break;
         }
@@ -1198,8 +1199,8 @@ static void MysterySequence_Received(MysterySeq *seq, u32 *state, void *work) {
     switch (*state) {
     case RECEIVED_STATE_START_EFFECT:
         MysteryGraphic_Start3D(wk->graphic);
-        GFL_BGSysSetBGEnabled(1, TRUE);
-        GFL_BGSysSetBGEnabled(3, TRUE);
+        GFL_BGSystemSetBGEnabled(1, TRUE);
+        GFL_BGSystemSetBGEnabled(3, TRUE);
         MysteryEffect_Init(&wk->effect, MysteryGraphic_GetCellActorUnit(wk->graphic), &wk->recv, wk->gameData,
                            &wk->actors, &wk->bg, &wk->scroll, HEAPID_MYSTERY);
         MysteryEffect_Start(&wk->effect, MYSTERY_EFFECT_FALL);
@@ -1207,7 +1208,7 @@ static void MysterySequence_Received(MysterySeq *seq, u32 *state, void *work) {
         *state = RECEIVED_STATE_ENABLE_EFFECT_BG;
         break;
     case RECEIVED_STATE_ENABLE_EFFECT_BG:
-        GFL_BGSysSetBGEnabled(0, TRUE);
+        GFL_BGSystemSetBGEnabled(0, TRUE);
         *state = RECEIVED_STATE_WAIT_MESSAGE;
         break;
     case RECEIVED_STATE_WAIT_MESSAGE:
@@ -1256,18 +1257,18 @@ static void MysterySequence_Received(MysterySeq *seq, u32 *state, void *work) {
         Mystery_DeleteList(wk);
         G2_BlendNone();
         MysteryGraphic_End3D(wk->graphic);
-        GFL_BGSysSetBGEnabled(1, TRUE);
-        GFL_BGSysSetBGEnabled(3, TRUE);
+        GFL_BGSystemSetBGEnabled(1, TRUE);
+        GFL_BGSystemSetBGEnabled(3, TRUE);
         *state = RECEIVED_STATE_RESTORE_MENU_BG;
         break;
     case RECEIVED_STATE_RESTORE_MENU_BG:
-        GFL_BGSysSetBGEnabled(0, TRUE);
+        GFL_BGSystemSetBGEnabled(0, TRUE);
         *state = RECEIVED_STATE_CREATE_ALBUM;
         break;
     case RECEIVED_STATE_CREATE_ALBUM: {
         MysteryCardResourceSetup setup;
 
-        GFL_BGSysSetBGEnabled(1, FALSE);
+        GFL_BGSystemSetBGEnabled(1, FALSE);
         MI_CpuFill8(&setup, 0, sizeof(setup));
         setup.bg = 2;
         setup.textBg = 0;
@@ -1301,7 +1302,7 @@ static void MysterySequence_Received(MysterySeq *seq, u32 *state, void *work) {
         break;
     case RECEIVED_STATE_WAIT_KEY:
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             *state = RECEIVED_STATE_FINISH;
         }
         if (wk->wait++ > 240) {
@@ -1318,7 +1319,7 @@ static void MysterySequence_Received(MysterySeq *seq, u32 *state, void *work) {
     case RECEIVED_STATE_WAIT_KEY_HINT:
         MysteryOamMessage_Update(&wk->oamMessage);
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             MysteryOamMessage_Exit(&wk->oamMessage);
             *state = RECEIVED_STATE_FINISH;
         }
@@ -1513,8 +1514,8 @@ static void MysterySequence_WifiLogin(MysterySeq *seq, u32 *state, void *work) {
         wk->loginParam = GFL_HeapAllocate(HEAPID_MYSTERY, sizeof(WifiLoginParam), FALSE, "mystery.c", 2666);
         MI_CpuFill8(wk->loginParam, 0, sizeof(WifiLoginParam));
         wk->loginParam->gameData = wk->gameData;
-        wk->loginParam->displayStyle = WIFILOGIN_DISP_STYLE_PDWACC;
-        wk->loginParam->messageStyle = WIFILOGIN_MESSAGE_STYLE_GSYNC;
+        wk->loginParam->displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
+        wk->loginParam->messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
         wk->loginParam->buffer = NULL;
         wk->loginParam->keepBgm = 0;
         wk->loginParam->serviceId = WIFILOGIN_SERVICE_MYSTERY_GIFT;
@@ -1523,7 +1524,7 @@ static void MysterySequence_WifiLogin(MysterySeq *seq, u32 *state, void *work) {
         } else {
             wk->loginParam->mode = WIFILOGIN_MODE_NORMAL;
         }
-        GCTX_ProcMgrQueueProc(OVERLAY_WIFILOGIN, &WIFILOGIN_PROC_FUNCTIONS, wk->loginParam);
+        GCTX_ProcManagerQueueProc(OVERLAY_WIFILOGIN, &WIFILOGIN_PROC_FUNCTIONS, wk->loginParam);
         *state = WIFI_LOGIN_STATE_CREATE_GRAPHICS;
         break;
     case WIFI_LOGIN_STATE_CREATE_GRAPHICS:
@@ -1534,7 +1535,7 @@ static void MysterySequence_WifiLogin(MysterySeq *seq, u32 *state, void *work) {
         MysteryMessageWindow_DrawFrame(wk->msgWin, 10, 14);
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 4, 0x18, 15, 3);
         GFL_NetSetIconScreen(TRUE, HEAPID_MYSTERY);
-        GFL_SndBGMPlay(SEQ_BGM_WIFI_PRESENT, 0xffff);
+        GFL_SoundBGMPlay(SEQ_BGM_WIFI_PRESENT, 0xffff);
         MysteryBgScroll_SetEnabled(&wk->scroll, TRUE);
         *state = WIFI_LOGIN_STATE_RESUME;
         break;
@@ -1579,7 +1580,7 @@ static void MysterySequence_WirelessOff(MysterySeq *seq, u32 *state, void *work)
 
     switch (*state) {
     case WIRELESS_OFF_STATE_SHOW_MESSAGE:
-        MysteryMessageWindow_Print(wk->msgWin, wk->scriptMsgData, 0x16, MYSTERY_PRINT_STREAM);
+        MysteryMessageWindow_Print(wk->msgWin, wk->scriptMessageData, 0x16, MYSTERY_PRINT_STREAM);
         *state = WIRELESS_OFF_STATE_WAIT_MESSAGE;
         break;
     case WIRELESS_OFF_STATE_WAIT_MESSAGE:
@@ -1593,7 +1594,7 @@ static void MysterySequence_WirelessOff(MysterySeq *seq, u32 *state, void *work)
 static void Mystery_CreateYesNumber(MysteryWork *wk, u32 unused, HeapID heapId) {
     MysteryYesNoSetup setup;
 
-    if (wk->yesNo == NULL) {
+    if (wk->yesNumber == NULL) {
         MI_CpuFill8(&setup, 0, sizeof(setup));
         setup.msgData = wk->msgData;
         setup.font = wk->font;
@@ -1605,14 +1606,14 @@ static void Mystery_CreateYesNumber(MysteryWork *wk, u32 unused, HeapID heapId) 
         setup.palette = 15;
         setup.framePalette = 14;
         setup.frameChar = 1;
-        wk->yesNo = MysteryYesNo_Create(&setup, heapId);
+        wk->yesNumber = MysteryYesNo_Create(&setup, heapId);
     }
 }
 
 static void Mystery_DeleteYesNumber(MysteryWork *wk) {
-    if (wk->yesNo != NULL) {
-        MysteryYesNo_Delete(wk->yesNo);
-        wk->yesNo = NULL;
+    if (wk->yesNumber != NULL) {
+        MysteryYesNo_Delete(wk->yesNumber);
+        wk->yesNumber = NULL;
     }
 }
 
@@ -1655,8 +1656,8 @@ static void Mystery_CreateList(MysteryWork *wk, u32 type, HeapID heapId) {
             break;
         case LIST_RECEIVED:
             setup.msgData = NULL;
-            setup.items[RECEIVED_CHOICE_CARD] = (u32)GFL_StrBufCreate(37, heapId);
-            GFL_StrBufLoadFixedString((StrBuf *)setup.items[RECEIVED_CHOICE_CARD], wk->recv.gift.title, 37);
+            setup.items[RECEIVED_CHOICE_CARD] = (u32)GFL_StringBufCreate(37, heapId);
+            GFL_StringBufLoadFixedString((StrBuf *)setup.items[RECEIVED_CHOICE_CARD], wk->recv.gift.title, 37);
             setup.count = RECEIVED_CHOICE_MAX;
             setup.offsetY = -1;
             setup.offsetX = -2;
@@ -1671,23 +1672,23 @@ static void Mystery_CreateList(MysteryWork *wk, u32 type, HeapID heapId) {
             setup.count = ABOUT_CHOICE_MAX;
             break;
         }
-        arc = GFL_ArcSysCreateFileHandle(ARCID_MYSTERY, heapId);
+        arc = GFL_ArcSystemCreateFileHandle(ARCID_MYSTERY, heapId);
         GFL_G2DIOLoadArcNCLRDefault(arc, 6, 0, 0, 0xa0, heapId);
-        GFL_BGSysLoadArcNCGRStatic(arc, 15, 2, 0, 0, FALSE, heapId);
+        GFL_BGSystemLoadArcNCGRStatic(arc, 15, 2, 0, 0, FALSE, heapId);
         if (type == LIST_RECEIVED) {
-            loadBGScrToVramByNarcNoReserveNegAlign(ARCID_MYSTERY, 30, 2, 0, 0, FALSE, heapId);
+            loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_MYSTERY, 30, 2, 0, 0, FALSE, heapId);
         } else {
-            loadBGScrToVramByNarcNoReserveNegAlign(ARCID_MYSTERY, 29, 2, 0, 0, FALSE, heapId);
+            loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_MYSTERY, 29, 2, 0, 0, FALSE, heapId);
         }
         GFL_ArcToolFree(arc);
-        GFL_BGSysSetScrPaletteNo(2, 0, 0, 32, 24, 4);
-        GFL_BGSysLoadScr(2);
-        GFL_BGSysSetBGEnabled(2, TRUE);
+        GFL_BGSystemSetScriptPaletteNumber(2, 0, 0, 32, 24, 4);
+        GFL_BGSystemLoadScript(2);
+        GFL_BGSystemSetBGEnabled(2, TRUE);
         wk->list = MysteryList_Create(&setup, heapId);
         if (setup.msgData == NULL) {
             for (i = 0; i < 4; i++) {
                 if (setup.items[i] != 0) {
-                    GFL_StrBufFree((StrBuf *)setup.items[i]);
+                    GFL_StringBufFree((StrBuf *)setup.items[i]);
                 }
             }
         }
@@ -1698,9 +1699,9 @@ static void Mystery_CreateList(MysteryWork *wk, u32 type, HeapID heapId) {
 
 static void Mystery_DeleteList(MysteryWork *wk) {
     if (wk->list != NULL) {
-        GFL_BGSysClearScr(2);
-        GFL_BGSysLoadScr(2);
-        GFL_BGSysSetBGEnabled(2, FALSE);
+        GFL_BGSystemClearScript(2);
+        GFL_BGSystemLoadScript(2);
+        GFL_BGSystemSetBGEnabled(2, FALSE);
         MysteryList_Delete(wk->list);
         wk->list = NULL;
     }
@@ -1726,16 +1727,16 @@ static void Mystery_CreateCardWindow(MysteryWork *wk, HeapID heapId) {
             { 2, 6, 28, 15, 0, NULL, FALSE, 0, 4, PRINT_COLOR(15, 2, 0) },
         };
 
-        entries[0].str = GFL_StrBufCreate(37, heapId);
-        GFL_StrBufLoadFixedString(entries[0].str, wk->recv.gift.title, 37);
-        entries[1].str = GFL_StrBufCreate(253, heapId);
-        GFL_StrBufLoadFixedString(entries[1].str, wk->recv.text, 253);
+        entries[0].str = GFL_StringBufCreate(37, heapId);
+        GFL_StringBufLoadFixedString(entries[0].str, wk->recv.gift.title, 37);
+        entries[1].str = GFL_StringBufCreate(253, heapId);
+        GFL_StringBufLoadFixedString(entries[1].str, wk->recv.text, 253);
         wk->cardWindow = MysteryTextWindow_Create(0, entries, 2, 4, 15, wk->queue, wk->msgData, wk->font, heapId);
-        GFL_StrBufFree(entries[0].str);
-        GFL_StrBufFree(entries[1].str);
+        GFL_StringBufFree(entries[0].str);
+        GFL_StringBufFree(entries[1].str);
         MysteryBg_Load(&wk->bg, MYSTERY_BG_CARD_TEXT);
-        GFL_BGSysLoadScr(6);
-        GFL_BGSysSetBGEnabled(6, TRUE);
+        GFL_BGSystemLoadScript(6);
+        GFL_BGSystemSetBGEnabled(6, TRUE);
         G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, 4, 0x18, 15, 3);
     }
 }
@@ -1746,8 +1747,8 @@ static void Mystery_DeleteCardWindow(MysteryWork *wk) {
         MysteryTextWindow_Clear(wk->cardWindow);
         MysteryTextWindow_Delete(wk->cardWindow);
         wk->cardWindow = NULL;
-        GFL_BGSysLoadScr(4);
-        GFL_BGSysSetBGEnabled(6, FALSE);
+        GFL_BGSystemLoadScript(4);
+        GFL_BGSystemSetBGEnabled(6, FALSE);
     }
 }
 
@@ -1762,7 +1763,7 @@ static void MysteryEffect_Init(MysteryEffect *effect, CellActorUnit *unit, const
     PartyPkm *pkm;
     ArcTool *arc;
     s16 height;
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     MI_CpuFill8(effect, 0, sizeof(MysteryEffect));
     effect->scroll = scroll;
@@ -1782,41 +1783,42 @@ static void MysteryEffect_Init(MysteryEffect *effect, CellActorUnit *unit, const
     MI_CpuCopy8(colors + palNo * 16, effect->kindColors, sizeof(effect->kindColors));
     GFL_HeapFree(buffer);
     for (i = 0; i < STAR_COUNT; i++) {
-        ClActor_SetPalette(MysteryActors_GetActor(actors, ACTOR_STARS + i), (u8)palNo, 0);
+        CellActor_SetPalette(MysteryActors_GetActor(actors, ACTOR_STARS + i), (u8)palNo, 0);
     }
     switch (recv->gift.kind) {
     case MYSTERY_GIFT_KIND_NONE:
         break;
     case MYSTERY_GIFT_KIND_POKEMON:
         pkm = Mystery_CreateGiftPokemon(&recv->gift, HEAPID_TAIL(heapId), gameData);
-        arc = MakePokeGraArcHandle(heapId);
-        effect->palette =
-            PokeGra_LoadClActPaletteByBoxData(arc, PokeParty_ToBoxPkm(pkm), POKEGRA_DIR_FRONT, 0, 0x1c0, heapId);
-        effect->cellAnims =
-            PokeGra_LoadClActCellAnimsByBoxData(PokeParty_ToBoxPkm(pkm), POKEGRA_DIR_FRONT, 2, 0, heapId);
-        effect->chars = PokeGra_LoadClActCharsByBoxData(arc, PokeParty_ToBoxPkm(pkm), POKEGRA_DIR_FRONT, 0, heapId);
-        effect->height = Mystery_GetSpriteBottom(PokeParty_ToBoxPkm(pkm), heapId) - 48;
+        arc = MakePokemonGraphicArcHandle(heapId);
+        effect->palette = PokemonGraphic_LoadCellActorPaletteByBoxData(
+            arc, PokemonParty_ToBoxPkm(pkm), POKEMON_GRAPHIC_DIRECTION_FRONT, 0, 0x1c0, heapId);
+        effect->cellAnims = PokemonGraphic_LoadCellActorCellAnimsByBoxData(
+            PokemonParty_ToBoxPkm(pkm), POKEMON_GRAPHIC_DIRECTION_FRONT, 2, 0, heapId);
+        effect->chars = PokemonGraphic_LoadCellActorCharsByBoxData(arc, PokemonParty_ToBoxPkm(pkm),
+                                                                   POKEMON_GRAPHIC_DIRECTION_FRONT, 0, heapId);
+        effect->height = Mystery_GetSpriteBottom(PokemonParty_ToBoxPkm(pkm), heapId) - 48;
         effect->height = MATH_CLAMP(effect->height, 0, 48);
         GFL_ArcToolFree(arc);
         GFL_HeapFree(pkm);
         break;
     case MYSTERY_GIFT_KIND_ITEM:
-        arc = GFL_ArcSysCreateFileHandle(ARCID_ITEMGRA, heapId);
-        effect->palette = ClActSys_LoadPltt(arc, GetItemGraphicsDatID(recv->gift.value, ITEM_FILE_ICON_PLTT),
-                                            CLACT_VRAM_MAIN, 0x1c0, heapId);
-        effect->cellAnims = ClActSys_LoadCellAnims(arc, 1, 0, heapId);
-        effect->chars = ClActSys_LoadChars(arc, GetItemGraphicsDatID(recv->gift.value, ITEM_FILE_ICON_CHAR), FALSE,
-                                           CLACT_VRAM_MAIN, heapId);
+        arc = GFL_ArcSystemCreateFileHandle(ARCID_ITEMGRA, heapId);
+        effect->palette = CellActorSystem_LoadPltt(arc, GetItemGraphicsDataID(recv->gift.value, ITEM_FILE_ICON_PLTT),
+                                                   CELL_ACTOR_VRAM_MAIN, 0x1c0, heapId);
+        effect->cellAnims = CellActorSystem_LoadCellAnims(arc, 1, 0, heapId);
+        effect->chars = CellActorSystem_LoadChars(arc, GetItemGraphicsDataID(recv->gift.value, ITEM_FILE_ICON_CHAR),
+                                                  FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
         GFL_ArcToolFree(arc);
         effect->offsetX = 4;
         effect->height = 8;
         break;
     case MYSTERY_GIFT_KIND_PASS_POWER:
     case MYSTERY_GIFT_KIND_ONE_SHOT:
-        arc = GFL_ArcSysCreateFileHandle(ARCID_MYSTERY, heapId);
-        effect->palette = ClActSys_LoadPltt(arc, 3, CLACT_VRAM_MAIN, 0x1c0, heapId);
-        effect->cellAnims = ClActSys_LoadCellAnims(arc, 33, 36, heapId);
-        effect->chars = ClActSys_LoadChars(arc, 12, FALSE, CLACT_VRAM_MAIN, heapId);
+        arc = GFL_ArcSystemCreateFileHandle(ARCID_MYSTERY, heapId);
+        effect->palette = CellActorSystem_LoadPltt(arc, 3, CELL_ACTOR_VRAM_MAIN, 0x1c0, heapId);
+        effect->cellAnims = CellActorSystem_LoadCellAnims(arc, 33, 36, heapId);
+        effect->chars = CellActorSystem_LoadChars(arc, 12, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
         GFL_ArcToolFree(arc);
         effect->height = 8;
         break;
@@ -1830,10 +1832,10 @@ static void MysteryEffect_Init(MysteryEffect *effect, CellActorUnit *unit, const
     setup.x = effect->offsetX + 128;
     setup.y = -96;
     setup.bgPriority = 2;
-    effect->actor = ClActor_Create(unit, effect->chars, effect->palette, effect->cellAnims, &setup, 0, heapId);
-    ClActor_SetVisible(effect->actor, FALSE);
+    effect->actor = CellActor_Create(unit, effect->chars, effect->palette, effect->cellAnims, &setup, 0, heapId);
+    CellActor_SetVisible(effect->actor, FALSE);
     if (recv->special) {
-        ClActor_SetObjMode(effect->actor, 1);
+        CellActor_SetObjMode(effect->actor, 1);
     }
 }
 
@@ -1864,11 +1866,11 @@ static void MysteryEffect_Exit(MysteryEffect *effect) {
     if (MysteryParticle_IsActive(&effect->particle)) {
         MysteryParticle_Exit(&effect->particle);
     }
-    GFL_BGSysSetBGEnabled(2, FALSE);
-    ClActor_Delete(effect->actor);
-    ClActSys_FreePltt(effect->palette);
-    ClActSys_FreeChars(effect->chars);
-    ClActSys_FreeCellAnims(effect->cellAnims);
+    GFL_BGSystemSetBGEnabled(2, FALSE);
+    CellActor_Delete(effect->actor);
+    CellActorSystem_FreePltt(effect->palette);
+    CellActorSystem_FreeChars(effect->chars);
+    CellActorSystem_FreeCellAnims(effect->cellAnims);
     MI_CpuFill8(effect, 0, sizeof(MysteryEffect));
 }
 
@@ -1895,13 +1897,13 @@ static void MysteryEffect_Fall(MysteryEffect *effect) {
 
     switch (effect->state) {
     case FALL_STATE_LOAD_BG:
-        GFL_BGSysSetBGEnabled(2, FALSE);
+        GFL_BGSystemSetBGEnabled(2, FALSE);
         MysteryBg_Load(effect->bg, MYSTERY_BG_EFFECT);
         effect->state = FALL_STATE_SHOW_BG;
         break;
     case FALL_STATE_SHOW_BG:
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 4, 8, 0, 16);
-        GFL_BGSysSetBGEnabled(2, TRUE);
+        GFL_BGSystemSetBGEnabled(2, TRUE);
         effect->frame = 0;
         effect->state = FALL_STATE_FADE_BG;
         break;
@@ -1926,12 +1928,12 @@ static void MysteryEffect_Fall(MysteryEffect *effect) {
         break;
     case FALL_STATE_FALL_ICON:
         y = (214 - effect->height) * effect->frame / 60 - 96;
-        ClActor_SetSurfacePosAxis(effect->actor, y, 0, 1);
+        CellActor_SetSurfacePositionAxis(effect->actor, y, 0, 1);
         if (y >= -48 && y <= 192) {
-            ClActor_SetVisible(effect->actor, TRUE);
+            CellActor_SetVisible(effect->actor, TRUE);
         }
         if (effect->frame++ >= 60) {
-            GFL_SndSEPlay(SEQ_SE_SYS_50);
+            GFL_SoundSEPlay(SEQ_SE_SYS_50);
             MysteryBgScroll_SetSpeed(effect->scroll, MYSTERY_SCROLL_SLOW);
             effect->frame = 0;
             effect->state = FALL_STATE_WAIT_END;
@@ -1951,19 +1953,19 @@ static void MysteryEffect_Fall(MysteryEffect *effect) {
 
 static void MysteryEffect_FallSpecial(MysteryEffect *effect) {
     u32 alpha;
-    ClActorPos pos;
+    CellActorPosition pos;
 
     switch (effect->state) {
     case SPECIAL_FALL_STATE_LOAD_PARTICLES:
         MysteryParticle_Init(&effect->particle, effect->heapId);
         MysteryParticle_Load(&effect->particle, ARCID_MYSTERY, 38, effect->heapId);
-        GFL_BGSysSetBGEnabled(2, FALSE);
+        GFL_BGSystemSetBGEnabled(2, FALSE);
         MysteryBg_Load(effect->bg, MYSTERY_BG_EFFECT);
         effect->state = SPECIAL_FALL_STATE_SHOW_BG;
         break;
     case SPECIAL_FALL_STATE_SHOW_BG:
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 4, 8, 0, 16);
-        GFL_BGSysSetBGEnabled(2, TRUE);
+        GFL_BGSystemSetBGEnabled(2, TRUE);
         effect->frame = 0;
         effect->state = SPECIAL_FALL_STATE_FADE_BG;
         break;
@@ -1987,12 +1989,12 @@ static void MysteryEffect_FallSpecial(MysteryEffect *effect) {
             MysteryParticle_Emit(&effect->particle, 0);
             MysteryParticle_Emit(&effect->particle, 1);
             MysteryParticle_Emit(&effect->particle, 2);
-            GFL_SndSEPlay(SEQ_SE_SYS_88);
+            GFL_SoundSEPlay(SEQ_SE_SYS_88);
         }
         break;
     case SPECIAL_FALL_STATE_WAIT_PARTICLES:
         if (effect->frame++ > 120) {
-            GFL_SndSEPlay(SEQ_SE_SYS_89);
+            GFL_SoundSEPlay(SEQ_SE_SYS_89);
             effect->frame = 0;
             effect->state = SPECIAL_FALL_STATE_SHOW_ICON;
             MysteryBgScroll_SetSpeed(effect->scroll, MYSTERY_SCROLL_FAST);
@@ -2001,8 +2003,8 @@ static void MysteryEffect_FallSpecial(MysteryEffect *effect) {
     case SPECIAL_FALL_STATE_SHOW_ICON:
         pos.x = 128;
         pos.y = 118 - effect->height;
-        ClActor_SetSurfacePos(effect->actor, &pos, 0);
-        ClActor_SetVisible(effect->actor, TRUE);
+        CellActor_SetSurfacePosition(effect->actor, &pos, 0);
+        CellActor_SetVisible(effect->actor, TRUE);
         effect->subFrame = 0;
         effect->state = SPECIAL_FALL_STATE_FADE_ICON;
         break;
@@ -2039,7 +2041,7 @@ static void MysteryEffect_FallSpecial(MysteryEffect *effect) {
         break;
     case SPECIAL_FALL_STATE_WAIT_END:
         if (effect->frame++ > 60) {
-            GFL_SndSEPlay(SEQ_SE_SYS_50);
+            GFL_SoundSEPlay(SEQ_SE_SYS_50);
             effect->frame = 0;
             effect->state = SPECIAL_FALL_STATE_END;
         }
@@ -2073,7 +2075,7 @@ static void MysteryEffect_FadeBack(MysteryEffect *effect) {
 
 static void MysteryBgScroll_Init(MysteryBgScroll *scroll, MysteryActors *actors, HeapID heapId) {
     int i;
-    ClActorPos pos;
+    CellActorPosition pos;
 
     MI_CpuFill8(scroll, 0, sizeof(MysteryBgScroll));
     scroll->speed = -FX32_CONST(0.2);
@@ -2081,7 +2083,7 @@ static void MysteryBgScroll_Init(MysteryBgScroll *scroll, MysteryActors *actors,
     scroll->startSpeed = -FX32_CONST(0.2);
     scroll->heapId = heapId;
     for (i = 0; i < STAR_COUNT; i++) {
-        ClActor_GetPos(MysteryActors_GetActor(scroll->actors, ACTOR_STARS + i), &pos);
+        CellActor_GetPosition(MysteryActors_GetActor(scroll->actors, ACTOR_STARS + i), &pos);
         scroll->starY[i] = pos.y << FX32_SHIFT;
         scroll->starSpeed[i] = GFL_RandomLCAlt(FX32_ONE) + FX32_CONST(1.6);
     }
@@ -2118,7 +2120,7 @@ static void MysteryBgScroll_SetEnabled(MysteryBgScroll *scroll, BOOL enabled) {
 static void MysteryBgScroll_Slow(MysteryBgScroll *scroll) {
     int i;
     CellActor *actor;
-    ClActorPos pos;
+    CellActorPosition pos;
 
     if (scroll->speed != -FX32_CONST(0.2)) {
         scroll->speed = scroll->startSpeed + (-FX32_CONST(0.2) - scroll->startSpeed) * scroll->frame / 60;
@@ -2128,27 +2130,27 @@ static void MysteryBgScroll_Slow(MysteryBgScroll *scroll) {
     }
     for (i = 0; i < STAR_COUNT; i++) {
         actor = MysteryActors_GetActor(scroll->actors, ACTOR_STARS + i);
-        if (ClActor_IsVisible(actor)) {
+        if (CellActor_IsVisible(actor)) {
             scroll->starY[i] += scroll->starSpeed[i];
-            ClActor_GetPos(actor, &pos);
+            CellActor_GetPosition(actor, &pos);
             pos.y = scroll->starY[i] >> FX32_SHIFT;
-            ClActor_SetPos(actor, &pos);
+            CellActor_SetPosition(actor, &pos);
             if (pos.y >= 0 && pos.y <= 208) {
-                ClActor_SetVisible(actor, TRUE);
+                CellActor_SetVisible(actor, TRUE);
             } else {
-                ClActor_SetVisible(actor, FALSE);
+                CellActor_SetVisible(actor, FALSE);
             }
         }
     }
     scroll->pos += scroll->speed;
-    GFL_BGSysMoveBGReq(3, BG_MOVE_SET_Y, scroll->pos >> FX32_SHIFT);
-    GFL_BGSysMoveBGReq(7, BG_MOVE_SET_Y, scroll->pos >> FX32_SHIFT);
+    GFL_BGSystemMoveBGRequest(3, BG_MOVE_SET_Y, scroll->pos >> FX32_SHIFT);
+    GFL_BGSystemMoveBGRequest(7, BG_MOVE_SET_Y, scroll->pos >> FX32_SHIFT);
 }
 
 static void MysteryBgScroll_Fast(MysteryBgScroll *scroll) {
     int i;
     CellActor *actor;
-    ClActorPos pos;
+    CellActorPosition pos;
 
     if (scroll->speed != -FX32_CONST(4)) {
         scroll->speed = scroll->startSpeed + (-FX32_CONST(4) - scroll->startSpeed) * scroll->frame / 60;
@@ -2162,23 +2164,23 @@ static void MysteryBgScroll_Fast(MysteryBgScroll *scroll) {
             scroll->starY[i] = -FX32_CONST(16);
         }
         actor = MysteryActors_GetActor(scroll->actors, ACTOR_STARS + i);
-        ClActor_GetPos(actor, &pos);
+        CellActor_GetPosition(actor, &pos);
         pos.y = scroll->starY[i] >> FX32_SHIFT;
-        ClActor_SetPos(actor, &pos);
+        CellActor_SetPosition(actor, &pos);
         if (pos.y >= 0 && pos.y <= 208) {
-            ClActor_SetVisible(actor, TRUE);
+            CellActor_SetVisible(actor, TRUE);
         } else {
-            ClActor_SetVisible(actor, FALSE);
+            CellActor_SetVisible(actor, FALSE);
         }
     }
     scroll->pos += scroll->speed;
-    GFL_BGSysMoveBGReq(3, BG_MOVE_SET_Y, scroll->pos >> FX32_SHIFT);
-    GFL_BGSysMoveBGReq(7, BG_MOVE_SET_Y, scroll->pos >> FX32_SHIFT);
+    GFL_BGSystemMoveBGRequest(3, BG_MOVE_SET_Y, scroll->pos >> FX32_SHIFT);
+    GFL_BGSystemMoveBGRequest(7, BG_MOVE_SET_Y, scroll->pos >> FX32_SHIFT);
 }
 
 static void MysteryOamMessage_Init(MysteryOamMessage *msg, const MysteryActors *actors, CellActorUnit *unit,
                                    PrintQueue *queue, MsgData *msgData, u32 msgId, Font *font, HeapID heapId) {
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     MI_CpuFill8(msg, 0, sizeof(MysteryOamMessage));
     msg->actors = actors;
@@ -2192,12 +2194,12 @@ static void MysteryOamMessage_Init(MysteryOamMessage *msg, const MysteryActors *
     MysteryOamText_SetColor(msg->text, PRINT_COLOR(1, 3, 0));
     MysteryOamText_SetAlign(msg->text, 0, 0, 1);
     MysteryOamText_Print(msg->text, msgData, msgId, font);
-    ClActor_SetVisible(MysteryActors_GetActor(actors, ACTOR_HINT), TRUE);
+    CellActor_SetVisible(MysteryActors_GetActor(actors, ACTOR_HINT), TRUE);
 }
 
 static void MysteryOamMessage_Exit(MysteryOamMessage *msg) {
     MysteryOamText_Clear(msg->text);
-    ClActor_SetVisible(MysteryActors_GetActor(msg->actors, ACTOR_HINT), FALSE);
+    CellActor_SetVisible(MysteryActors_GetActor(msg->actors, ACTOR_HINT), FALSE);
     MysteryOamText_Delete(msg->text);
     BmpOam_Exit(msg->bmpOam);
     MI_CpuFill8(msg, 0, sizeof(MysteryOamMessage));
@@ -2218,8 +2220,9 @@ static u32 Mystery_GetSpriteBottom(BoxPkm *pkm, HeapID heapId) {
     int y;
     u32 *tile;
 
-    buffer = LoadSingleCellSpindaGraphicsByBoxData(&charData, pkm, POKEGRA_DIR_FRONT, HEAPID_TAIL(heapId));
-    PokeGra_CellCharsToImage(charData, HEAPID_TAIL(heapId));
+    buffer =
+        LoadSingleCellSpindaGraphicsByBoxData(&charData, pkm, POKEMON_GRAPHIC_DIRECTION_FRONT, HEAPID_TAIL(heapId));
+    PokemonGraphic_CellCharsToImage(charData, HEAPID_TAIL(heapId));
     for (row = 11; row >= 0; row--) {
         for (col = 0; col < 12; col++) {
             tile = (u32 *)charData->pRawData + (row * 12 + col) * 8;

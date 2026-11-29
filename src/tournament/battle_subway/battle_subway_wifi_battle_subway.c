@@ -78,9 +78,9 @@
 
 // The name the player gets when the server finds a bad word in theirs
 #ifdef BLACK2
-#define DEFAULT_NAME_MSG NameInput_Text_Kuro
+#define DEFAULT_NAME_MESSAGE NameInput_Text_Kuro
 #else
-#define DEFAULT_NAME_MSG NameInput_Text_Shiro
+#define DEFAULT_NAME_MESSAGE NameInput_Text_Shiro
 #endif
 
 #define TEAM_POKEMON_COUNT 3
@@ -287,7 +287,7 @@ typedef struct {
     WifiBSubwayGraphic *graphic;
     WifiBSubwayPaletteCycle cycle;
     BmpWin *window;
-    BmpMenu *yesNo;
+    BmpMenu *yesNumber;
     // The frames' characters, of the message window's BG and of the yes/no menu's
     u32 messageFrameChars;
     u32 yesNoFrameChars;
@@ -367,7 +367,7 @@ typedef struct {
     WifiBSubwayRoom room;
     WifiBSubwayUpload upload;
     WifiBSubwayError error;
-    CodeInParam *codeIn;
+    CodeInParam *codeInput;
     GameData *gameData;
     AdventureSave *adventure;
     WifiList *wifiList;
@@ -462,8 +462,8 @@ const GameProcFunctions WIFI_BATTLE_SUBWAY_PROC_FUNCTIONS = {
 
 static ConfirmDialogSetup sWifiBSubwayYesNoSetup = { YES_NO_BG, 24, 13, 12, 0 };
 // The groups of digits of a train's number, whose length depends on how many trains there are, and of a rank
-static int sWifiBSubwayRoomBlocks[CODEIN_BLOCK_COUNT] = { 3, 0, 0 };
-static int sWifiBSubwayRankBlocks[CODEIN_BLOCK_COUNT] = { 2, 0, 0 };
+static int sWifiBSubwayRoomBlocks[CODE_INPUT_BLOCK_COUNT] = { 3, 0, 0 };
+static int sWifiBSubwayRankBlocks[CODE_INPUT_BLOCK_COUNT] = { 2, 0, 0 };
 
 static BOOL WifiBSubway_ProcInit(GameProc *proc, u32 *state, void *paramPtr, void *work) {
     WifiBSubwayParam *param = paramPtr;
@@ -501,15 +501,15 @@ static BOOL WifiBSubway_ProcMain(GameProc *proc, u32 *state, void *param, void *
     }
     switch (*state) {
     case STATE_BGM_FADE_OUT:
-        GFL_SndBGMFadeOut(6);
+        GFL_SoundBGMFadeOut(6);
         (*state)++;
         break;
     case STATE_BGM_START:
-        if (!GFL_SndBGMIsFading()) {
-            GFL_SndBGMSetPaused(TRUE);
-            GFL_SndBGMPush();
-            GFL_SndBGMPlay(SEQ_BGM_WIFI_ACCESS, SND_CHANNEL_MASK_ALL);
-            GFL_SndBGMFadeIn(6);
+        if (!GFL_SoundBGMIsFading()) {
+            GFL_SoundBGMSetPaused(TRUE);
+            GFL_SoundBGMPush();
+            GFL_SoundBGMPlay(SEQ_BGM_WIFI_ACCESS, SND_CHANNEL_MASK_ALL);
+            GFL_SoundBGMFadeIn(6);
             (*state)++;
         }
         break;
@@ -599,11 +599,11 @@ static BOOL WifiBSubway_ProcMain(GameProc *proc, u32 *state, void *param, void *
         (*state)++;
         break;
     case STATE_BGM_END:
-        GFL_SndBGMFadeOut(6);
+        GFL_SoundBGMFadeOut(6);
         (*state)++;
         break;
     case STATE_BGM_END_WAIT:
-        if (!GFL_SndBGMIsFading()) {
+        if (!GFL_SoundBGMIsFading()) {
             (*state)++;
         }
         break;
@@ -641,9 +641,9 @@ static BOOL WifiBSubway_ProcExit(GameProc *proc, u32 *state, void *param, void *
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_WIFI_BATTLE_SUBWAY);
     GFL_OvlUnload(OVERLAY_ID(189));
-    GFL_SndBGMPop();
-    GFL_SndBGMSetPaused(FALSE);
-    GFL_SndBGMFadeIn(60);
+    GFL_SoundBGMPop();
+    GFL_SoundBGMSetPaused(FALSE);
+    GFL_SoundBGMFadeIn(60);
     return TRUE;
 }
 
@@ -771,12 +771,12 @@ static void WifiBSubwayUpload_CheckName(WifiBSubwayUpload *upload, GameData *gam
     u32 i;
 
     PlayerInfo_Copy(GetGameDataPlayerInfo(gameData), upload->playerInfo);
-    name = copyTrainerNameToNewStrbuf(upload->playerInfo->name, heapId);
+    name = copyTrainerNameToNewStringBuffer(upload->playerInfo->name, heapId);
     MI_CpuFill8(&upload->nameCheck, 0, sizeof(WifiBSubwayNameCheck));
     upload->nameCheck.heapId = heapId;
-    chars = GFL_StrBufGetStringPtr(name);
-    for (i = 0; i < GFL_StrBufGetCharCount(name) + 1; i++) {
-        if (chars[i] == GFL_StrBufGetTerminator()) {
+    chars = GFL_StringBufGetStringPtr(name);
+    for (i = 0; i < GFL_StringBufGetCharCount(name) + 1; i++) {
+        if (chars[i] == GFL_StringBufGetTerminator()) {
             upload->nameCheck.name[i] = 0;
         } else {
             upload->nameCheck.name[i] = chars[i];
@@ -786,7 +786,7 @@ static void WifiBSubwayUpload_CheckName(WifiBSubwayUpload *upload, GameData *gam
     upload->nameCheck.badWordCount = 0;
     DWC_CheckProfanityExAsync(&upload->nameCheck.words, 1, NULL, 0, &upload->nameCheck.result,
                               &upload->nameCheck.badWordCount, sizeof(upload->sign));
-    GFL_StrBufFree(name);
+    GFL_StringBufFree(name);
 }
 
 // Returns 0 until the check ends, 1 once it does, and 2 when the name was replaced
@@ -801,12 +801,12 @@ static u32 WifiBSubwayUpload_WaitCheckName(WifiBSubwayUpload *upload, HeapID hea
         return NAME_CHECK_WAIT;
     }
     if (done == TRUE && bad == TRUE) {
-        MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, heapId);
-        StrBuf *name = GFL_MsgDataLoadStrbufNew(msgData, DEFAULT_NAME_MSG);
+        MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, heapId);
+        StrBuf *name = GFL_MessageDataLoadStringBufferNew(msgData, DEFAULT_NAME_MESSAGE);
 
-        GFL_MsgDataFree(msgData);
-        copyTrainerNameFromStrbuf(upload->playerInfo, name);
-        GFL_StrBufFree(name);
+        GFL_MessageDataFree(msgData);
+        copyTrainerNameFromStringBuffer(upload->playerInfo, name);
+        GFL_StringBufFree(name);
         return NAME_CHECK_REPLACED;
     }
     return NAME_CHECK_DONE;
@@ -948,8 +948,8 @@ static u32 WifiBSubwayUpload_WaitCheckPokemon(WifiBSubwayUpload *upload, WifiBSu
 static void WifiBSubwayUpload_ResetNickname(WifiBSubwayUpload *upload, int index) {
     BSubwayPokemon *pokemon = (BSubwayPokemon *)upload->player.pokemon;
 
-    GFL_MsgDataLoadRawStr(g_PMLSpeciesNamesResident, pokemon[index].species, pokemon[index].nickname,
-                          NELEMS(pokemon[index].nickname));
+    GFL_MessageDataLoadRawString(g_PMLSpeciesNamesResident, pokemon[index].species, pokemon[index].nickname,
+                                 NELEMS(pokemon[index].nickname));
 }
 
 static void WifiBSubwayUpload_CancelCheck(WifiBSubwayUpload *upload) {
@@ -1147,28 +1147,28 @@ static void WifiBSubwayError_CountHttp(WifiBSubwayError *error) {
 // Opens the code input screen for a train's number
 static void WifiBSubway_CallRoomInput(WifiBSubwayWork *wk, HeapID heapId) {
     sWifiBSubwayRoomBlocks[0] = WifiBSubwayRoom_GetCountDigits(&wk->room);
-    wk->codeIn =
-        CodeInParam_Create(heapId, CODEIN_MODE_TRAIN, WifiBSubwayRoom_GetCount(&wk->room), 3, sWifiBSubwayRoomBlocks);
-    GSYS_QueueProc(wk->param->gsys, OVERLAY_CODEIN, &CODEIN_PROC_FUNCTIONS, wk->codeIn);
+    wk->codeInput = CodeInputParam_Create(heapId, CODE_INPUT_MODE_TRAIN, WifiBSubwayRoom_GetCount(&wk->room), 3,
+                                          sWifiBSubwayRoomBlocks);
+    GSYS_QueueProc(wk->param->gsys, OVERLAY_CODE_INPUT, &CODE_INPUT_PROC_FUNCTIONS, wk->codeInput);
 }
 
 // Opens the code input screen for a rank
 static void WifiBSubway_CallRankInput(WifiBSubwayWork *wk, HeapID heapId) {
-    wk->codeIn = CodeInParam_Create(heapId, CODEIN_MODE_RANK, RANK_MAX, 2, sWifiBSubwayRankBlocks);
-    GSYS_QueueProc(wk->param->gsys, OVERLAY_CODEIN, &CODEIN_PROC_FUNCTIONS, wk->codeIn);
+    wk->codeInput = CodeInputParam_Create(heapId, CODE_INPUT_MODE_RANK, RANK_MAX, 2, sWifiBSubwayRankBlocks);
+    GSYS_QueueProc(wk->param->gsys, OVERLAY_CODE_INPUT, &CODE_INPUT_PROC_FUNCTIONS, wk->codeInput);
 }
 
 static void WifiBSubway_FreeCodeInput(WifiBSubwayWork *wk) {
-    if (wk->codeIn != NULL) {
-        CodeInParam_Free(wk->codeIn);
-        wk->codeIn = NULL;
+    if (wk->codeInput != NULL) {
+        CodeInputParam_Free(wk->codeInput);
+        wk->codeInput = NULL;
     }
 }
 
 // The number typed, from ASCII or full-width digits
 static u32 WifiBSubway_GetCodeInputNumber(WifiBSubwayWork *wk) {
-    u16 terminator = GFL_StrBufGetTerminator();
-    const u16 *chars = GFL_StrBufGetStringPtr(wk->codeIn->str);
+    u16 terminator = GFL_StringBufGetTerminator();
+    const u16 *chars = GFL_StringBufGetStringPtr(wk->codeInput->str);
     u32 number = 0;
     u16 i;
 
@@ -1186,9 +1186,9 @@ static u32 WifiBSubway_GetCodeInputNumber(WifiBSubwayWork *wk) {
 
 static void WifiBSubway_CallLogin(WifiBSubwayWork *wk) {
     wk->login.gameData = wk->gameData;
-    wk->login.displayStyle = WIFILOGIN_DISP_STYLE_PDWACC;
+    wk->login.displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
     wk->login.keepBgm = TRUE;
-    wk->login.messageStyle = WIFILOGIN_MESSAGE_STYLE_GSYNC;
+    wk->login.messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
     wk->login.serviceId = WIFILOGIN_SERVICE_BATTLE_SUBWAY;
     wk->login.buffer = wk->loginBuffer;
     GSYS_QueueProc(wk->param->gsys, OVERLAY_WIFILOGIN, &WIFILOGIN_PROC_FUNCTIONS, &wk->login);
@@ -1203,8 +1203,8 @@ static u32 WifiBSubway_GetLoginResult(const WifiBSubwayWork *wk) {
 
 static void WifiBSubway_CallLogout(WifiBSubwayWork *wk) {
     wk->logout.gameData = wk->gameData;
-    wk->logout.displayStyle = WIFILOGIN_DISP_STYLE_PDWACC;
-    wk->logout.messageStyle = WIFILOGIN_MESSAGE_STYLE_GSYNC;
+    wk->logout.displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
+    wk->logout.messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
     wk->logout.keepBgm = TRUE;
     GSYS_QueueProc(wk->param->gsys, OVERLAY_WIFILOGIN, &WIFILOGOUT_PROC_FUNCTIONS, &wk->logout);
 }
@@ -1263,7 +1263,7 @@ static u32 WifiBSubway_UploadMain(WifiBSubwayWork *wk, HeapID heapId) {
         }
         break;
     case UPLOAD_SAVE_SENT_RECORD:
-        BSubwayScoreData_SetFlag(wk->score, 1, BSUBWAY_FLAG_RESET);
+        BSubwayScoreData_SetFlag(wk->score, 1, BATTLE_SUBWAY_FLAG_RESET);
         WifiBSubway_StartSave(wk);
         wk->seq++;
         break;
@@ -1641,21 +1641,21 @@ static void WifiBSubwayView_Init(WifiBSubwayView *view, HeapID heapId) {
     view->graphic = WifiBSubwayGraphic_Create(1, heapId);
     view->heapId = heapId;
     WifiBSubwayView_LoadGraphics(view, heapId);
-    view->window = BmpWin_CreateDynamic(MESSAGE_BG, 1, 19, 30, 4, 12, TRUE);
-    BmpWin_DrawFrame(view->window, 1, view->messageFrameChars, FRAME_PALETTE);
-    GFL_BitmapFill(BmpWin_GetBitmap(view->window), 15);
-    BmpWin_FlushMap(view->window);
-    BmpWin_FlushChar(view->window);
-    GFL_BGSysQueueScrLoad(MESSAGE_BG);
-    view->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_BATTLE_SUBWAY, heapId);
+    view->window = BmpWindow_CreateDynamic(MESSAGE_BG, 1, 19, 30, 4, 12, TRUE);
+    BmpWindow_DrawFrame(view->window, 1, view->messageFrameChars, FRAME_PALETTE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(view->window), 15);
+    BmpWindow_FlushMap(view->window);
+    BmpWindow_FlushChar(view->window);
+    GFL_BGSystemQueueScriptLoad(MESSAGE_BG);
+    view->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_BATTLE_SUBWAY, heapId);
     view->wordSet = GFL_WordSetSystemCreateDefault(heapId);
     view->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
-    view->message = GFL_StrBufCreate(0x80, heapId);
-    view->expanded = GFL_StrBufCreate(0x80, heapId);
-    view->tcbManager = GFL_TCBExMgrCreate(heapId, heapId, 1, 0);
+    view->message = GFL_StringBufCreate(0x80, heapId);
+    view->expanded = GFL_StringBufCreate(0x80, heapId);
+    view->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 1, 0);
     view->initialized = TRUE;
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     GFL_NetSetIconScreen(TRUE, heapId);
 }
 
@@ -1664,19 +1664,19 @@ static void WifiBSubwayView_Free(WifiBSubwayView *view) {
         if (view->stream != NULL) {
             PrintStream_Delete(view->stream);
         }
-        GFL_TCBExMgrFree(view->tcbManager);
-        GFL_MsgDataFree(view->msgData);
+        GFL_TCBExManagerFree(view->tcbManager);
+        GFL_MessageDataFree(view->msgData);
         GFL_WordSetSystemFree(view->wordSet);
         GFL_FontFree(view->font);
-        GFL_StrBufFree(view->message);
-        GFL_StrBufFree(view->expanded);
+        GFL_StringBufFree(view->message);
+        GFL_StringBufFree(view->expanded);
         WifiBSubwayView_FreeGraphics(view);
         WifiBSubwayView_StopWaitIcon(view);
-        if (view->yesNo != NULL) {
-            ConfirmDialog_Free(view->yesNo);
-            view->yesNo = NULL;
+        if (view->yesNumber != NULL) {
+            ConfirmDialog_Free(view->yesNumber);
+            view->yesNumber = NULL;
         }
-        BmpWin_Free(view->window);
+        BmpWindow_Free(view->window);
         WifiBSubwayGraphic_Free(view->graphic);
         GFL_TextRndResetColorIndexLUT();
         MI_CpuFill8(view, 0, sizeof(WifiBSubwayView));
@@ -1685,7 +1685,7 @@ static void WifiBSubwayView_Free(WifiBSubwayView *view) {
 
 static void WifiBSubwayView_Update(WifiBSubwayView *view) {
     if (view->initialized) {
-        GFL_TCBExMgrUpdate(view->tcbManager);
+        GFL_TCBExManagerUpdate(view->tcbManager);
     }
 }
 
@@ -1740,24 +1740,24 @@ static inline void WifiBSubwayView_InitCycle(WifiBSubwayView *view, ArcTool *arc
 
 // Loads the Wi-Fi login screen's BGs and the frames of the message window and the yes/no menu
 static void WifiBSubwayView_LoadGraphics(WifiBSubwayView *view, HeapID heapId) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_PDWACC, heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_PDWACC, heapId);
     u32 chars;
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 3, PALTYPE_SUB_BG, 0, 0, heapId);
-    chars = GFL_BGSysLoadArcNCGRDynamic(arc, 4, 4, 0, FALSE, heapId);
+    chars = GFL_BGSystemLoadArcNCGRDynamic(arc, 4, 4, 0, FALSE, heapId);
     GFL_G2DIOLoadNSCRSync(arc, 6, 4, 0, (u16)chars, 0, FALSE, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 3, PALTYPE_MAIN_BG, 0, 0, heapId);
-    chars = GFL_BGSysLoadArcNCGRDynamic(arc, 4, 0, 0, FALSE, heapId);
+    chars = GFL_BGSystemLoadArcNCGRDynamic(arc, 4, 0, 0, FALSE, heapId);
     GFL_G2DIOLoadNSCRSync(arc, 5, 0, 0, (u16)chars, 0, FALSE, heapId);
-    chars = GFL_BGSysLoadArcNCGRDynamic(arc, 4, 3, 0, FALSE, heapId);
+    chars = GFL_BGSystemLoadArcNCGRDynamic(arc, 4, 3, 0, FALSE, heapId);
     GFL_G2DIOLoadNSCRSync(arc, 7, 3, 0, (u16)chars, 0, FALSE, heapId);
     WifiBSubwayView_InitCycle(view, arc, heapId);
     GFL_ArcToolFree(arc);
-    GFL_BGSysAllocChar(MESSAGE_BG, BGSYS_TILE_SIZE_16, FALSE);
-    GFL_BGSysAllocChar(YES_NO_BG, BGSYS_TILE_SIZE_16, FALSE);
+    GFL_BGSystemAllocChar(MESSAGE_BG, BGSYS_TILE_SIZE_16, FALSE);
+    GFL_BGSystemAllocChar(YES_NO_BG, BGSYS_TILE_SIZE_16, FALSE);
     view->messageFrameChars = LoadCursorImageEndOfHeap(MESSAGE_BG, FRAME_PALETTE, 0, heapId);
     view->yesNoFrameChars = LoadCursorImageEndOfHeap(YES_NO_BG, FRAME_PALETTE, 0, heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 12 * 0x20, 0x20, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 12 * 0x20, 0x20, heapId);
 }
 
 static void WifiBSubwayView_CyclePalette(TCB *task, void *work) {
@@ -1772,14 +1772,14 @@ static void WifiBSubwayView_CyclePalette(TCB *task, void *work) {
             if (cycle->frame >= PALETTE_COUNT * BLEND_STEPS) {
                 cycle->frame = 0;
             }
-            GFL_BGSysMoveBG(cycle->scrollBg, BG_MOVE_LEFT, 7);
+            GFL_BGSystemMoveBG(cycle->scrollBg, BG_MOVE_LEFT, 7);
         }
     }
 }
 
 static void WifiBSubwayView_FreeGraphics(WifiBSubwayView *view) {
-    GFL_BGSysFreeCharMemory(MESSAGE_BG, CHAR_POS(view->messageFrameChars), CHAR_SIZE(view->messageFrameChars));
-    GFL_BGSysFreeCharMemory(YES_NO_BG, CHAR_POS(view->yesNoFrameChars), CHAR_SIZE(view->yesNoFrameChars));
+    GFL_BGSystemFreeCharMemory(MESSAGE_BG, CHAR_POSITION(view->messageFrameChars), CHAR_SIZE(view->messageFrameChars));
+    GFL_BGSystemFreeCharMemory(YES_NO_BG, CHAR_POSITION(view->yesNoFrameChars), CHAR_SIZE(view->yesNoFrameChars));
     if (view->cycle.task != NULL) {
         GFL_TCBRemove(view->cycle.task);
         view->cycle.task = NULL;
@@ -1794,14 +1794,14 @@ static void WifiBSubwayView_Print(WifiBSubwayView *view, u32 message) {
         PrintStream_Delete(view->stream);
         view->stream = NULL;
     }
-    GFL_MsgDataLoadStrbuf(view->msgData, message, view->message);
-    GFL_WordSetFormatStrbuf(view->wordSet, view->expanded, view->message);
-    GFL_BitmapFill(BmpWin_GetBitmap(view->window), 15);
+    GFL_MessageDataLoadStringBuffer(view->msgData, message, view->message);
+    GFL_WordSetFormatStringBuffer(view->wordSet, view->expanded, view->message);
+    GFL_BitmapFill(BmpWindow_GetBitmap(view->window), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
     view->stream = PrintStream_Create(view->window, 0, 0, view->expanded, view->font, TextSpeed_GetCurrentWait(),
                                       view->tcbManager, 2, view->heapId, 15);
-    BmpWin_DrawFrame(view->window, 1, view->messageFrameChars, FRAME_PALETTE);
-    BmpWin_FlushChar(view->window);
+    BmpWindow_DrawFrame(view->window, 1, view->messageFrameChars, FRAME_PALETTE);
+    BmpWindow_FlushChar(view->window);
 }
 
 // Returns whether the message is printed, going on at the A Button or a touch where it waits
@@ -1831,7 +1831,7 @@ static void WifiBSubwayView_SetNumber(WifiBSubwayView *view, u32 index, u32 numb
 
 static void WifiBSubwayView_StartYesNumber(WifiBSubwayView *view) {
     sWifiBSubwayYesNoSetup.frameChar = view->yesNoFrameChars;
-    view->yesNo =
+    view->yesNumber =
         ShopUI_CreateConfirmDialog(&sWifiBSubwayYesNoSetup, view->yesNoFrameChars, FRAME_PALETTE, 0, view->heapId);
 }
 
@@ -1839,17 +1839,17 @@ static void WifiBSubwayView_StartYesNumber(WifiBSubwayView *view) {
 static u32 WifiBSubwayView_UpdateYesNumber(WifiBSubwayView *view) {
     u32 result = BMPMENU_CANCEL;
 
-    if (view->yesNo != NULL) {
-        result = ConfirmDialog_Update(view->yesNo);
+    if (view->yesNumber != NULL) {
+        result = ConfirmDialog_Update(view->yesNumber);
         if (result != BMPMENU_NULL) {
-            view->yesNo = NULL;
+            view->yesNumber = NULL;
         }
     }
     return result;
 }
 
 static void WifiBSubwayView_StartWaitIcon(WifiBSubwayView *view) {
-    view->waitIcon = WaitIcon_Create(GFL_VBlankGetTCBMgr(), view->window, 15, 16, view->heapId);
+    view->waitIcon = WaitIcon_Create(GFL_VBlankGetTCBManager(), view->window, 15, 16, view->heapId);
 }
 
 static void WifiBSubwayView_StopWaitIcon(WifiBSubwayView *view) {

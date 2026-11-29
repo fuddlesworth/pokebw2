@@ -2,7 +2,7 @@
 
 The permuter mutates the source at random and keeps what scores better. Here it is a hint generator for scheduling
 and register differences. Its output is never committed as it is: find the plain change it points at. For example,
-`GFL_BGSysAllocChar` matched once its tile size, a `u8` from a call, was held in an `int`. Other projects removed
+`GFL_BGSystemAllocChar` matched once its tile size, a `u8` from a call, was held in an `int`. Other projects removed
 the permuter from their agent loops because its odd output sent the model in circles. Use it in the background, and
 time-box it.
 

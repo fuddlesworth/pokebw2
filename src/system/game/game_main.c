@@ -64,7 +64,7 @@ void main(void) {
         GFLAppUpdate();
         GameUpdate();
         GflUse_NoOpFrameHook();
-        GFL_G3DSysCheckSwapBuffers();
+        GFL_G3DSystemCheckSwapBuffers();
 
         // The ARM9 has the main memory first while it waits for the VBlank, and the sound thread waits with it
         priority = IsMainMemoryPriorityFree();
@@ -132,20 +132,20 @@ static void GameInit(void) {
     GFL_NetBoot(1, 0, 1, 12);
     setupDownloadPlayConfig(12);
     downloadPlayConfigForWifi();
-    GCTX_ProcMgrQueueProc(OVERLAY_NONE, &EVENT_TITLE_FUNCS, NULL);
+    GCTX_ProcManagerQueueProc(OVERLAY_NONE, &EVENT_TITLE_FUNCS, NULL);
 
     SaveControl_Create(7);
-    Config_ApplyMsgLanguage(&getTrainerDataBlkAddress(SaveControl_GetInstance())->config);
+    Config_ApplyMessageLanguage(&getTrainerDataBlkAddress(SaveControl_GetInstance())->config);
     saveMainSaveAreaAddress(SaveControl_GetInstance());
     setImportantJABlockAddresses(SaveControl_GetInstance());
 
     GFL_NetHeapInit();
     GFL_NetErrInit(8);
-    GFL_DebugSetAssertFailCallback(AssertFailErrorDisp);
+    GFL_DebugSetAssertFailCallback(AssertFailErrorDisplay);
     PML_SpeciesNamesResidentInit(0);
     PML_PersonalInit(0);
-    GFL_SndInit();
-    PokeVoice_Init(1, getResIDFunc, getWaveInfoFunc);
+    GFL_SoundInit();
+    PokemonVoice_Init(1, getResourceIDFunction, getWaveInfoFunction);
     setMonoSound(&getTrainerDataBlkAddress(SaveControl_GetInstance())->config);
     initKeyBlk();
     GameBeaconSystem_Create(1);
@@ -157,7 +157,7 @@ static void GameUpdate(void) {
     GFL_WipeMain();
     GFL_NetErrUpdate();
     GFL_SoundUpdate();
-    PokeVoice_Update();
+    PokemonVoice_Update();
     GameBeaconSystem_Update();
     PassPower_Update();
 }
@@ -165,8 +165,8 @@ static void GameUpdate(void) {
 // Sets the sound's output from the options
 static void setMonoSound(const Config *config) {
     if (getSoundFlags(config) == 0) {
-        GFL_SndSetStereo(TRUE);
+        GFL_SoundSetStereo(TRUE);
     } else {
-        GFL_SndSetStereo(FALSE);
+        GFL_SoundSetStereo(FALSE);
     }
 }

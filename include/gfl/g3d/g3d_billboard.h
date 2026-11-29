@@ -154,7 +154,7 @@ u32 BillboardActorScene_AddNewActor(BillboardActorScene *scene, u32 material, s1
 void BillboardActorScene_ClearActorMaterial(BillboardActorScene *scene, u32 actor);
 void BillboardActorScene_GetActorMaterial(BillboardActorScene *scene, u32 actor, u16 *material);
 void BillboardActorScene_SetActorMaterial(BillboardActorScene *scene, u32 actor, const u16 *material);
-void BillboardActorScene_SetActorPos(BillboardActorScene *scene, u32 actor, const VecFx32 *pos);
+void BillboardActorScene_SetActorPosition(BillboardActorScene *scene, u32 actor, const VecFx32 *pos);
 void BillboardActorScene_GetActorFace(BillboardActorScene *scene, u32 actor, u16 *face);
 void BillboardActorScene_SetActorFace(BillboardActorScene *scene, u32 actor, const u16 *face);
 void BillboardActorScene_SetActorScale(BillboardActorScene *scene, u32 actor, const s16 *scaleX, const s16 *scaleY);
@@ -178,10 +178,10 @@ void BillboardActorScene_Draw(BillboardActorScene *scene, G3DCamera *camera, G3D
 
 // An animation's step: show a face for wait frames, or, when face is one of these, a command with arg
 enum {
-    BILLBOARD_ACTOR_ANIM_CMD_GOTO = 0x3ffc,
+    BILLBOARD_ACTOR_ANIM_COMMAND_GOTO = 0x3ffc,
     BILLBOARD_ACTOR_ANIM_COMMAND_LOOP,
     BILLBOARD_ACTOR_ANIM_COMMAND_CHANGE,
-    BILLBOARD_ACTOR_ANIM_CMD_END,
+    BILLBOARD_ACTOR_ANIM_COMMAND_END,
 };
 
 typedef struct {
@@ -261,40 +261,41 @@ typedef struct {
     void *callbackData;
 } BillboardActorRequest;
 
-BillboardActorSystem *BillboardActorSys_Create(u16 texMatCount, u16 handleCount,
-                                               BillboardActorTransferFunction transfer, HeapID heapId);
-void BillboardActorSys_Free(BillboardActorSystem *sys);
-BillboardActorScene *BillboardActorSys_GetScene(BillboardActorSystem *sys);
+BillboardActorSystem *BillboardActorSystem_Create(u16 texMatCount, u16 handleCount,
+                                                  BillboardActorTransferFunction transfer, HeapID heapId);
+void BillboardActorSystem_Free(BillboardActorSystem *sys);
+BillboardActorScene *BillboardActorSystem_GetScene(BillboardActorSystem *sys);
 // Load materials or actors and return the first's index, or BILLBOARD_ACTOR_NONE for actors that do not fit
-u16 BillboardActorSys_ExecMatLoadRequests(BillboardActorSystem *sys, const BillboardActorMatRequest *requests,
-                                          u32 count);
+u16 BillboardActorSystem_ExecMatLoadRequests(BillboardActorSystem *sys, const BillboardActorMatRequest *requests,
+                                             u32 count);
 // Bind a scene material to a new texture material and return its index. The material is stored as a u16, but
 // field_actor_billboard.c passes BillboardActorScene_AddMaterialExistTex's u32 result without narrowing it
-u16 BillboardActorSys_AddTexMat(BillboardActorSystem *sys, u32 material, G3DResource *texResource);
-void BillboardActorSys_FreeMaterials(BillboardActorSystem *sys, u16 first, u32 count);
-void BillboardActorSys_FreeTexMat(BillboardActorSystem *sys, u32 texMat);
-u16 BillboardActorSys_GetTexMatMaterial(BillboardActorSystem *sys, u32 texMat);
-u16 BillboardActorSys_ExecActorRequests(BillboardActorSystem *sys, u16 firstTexMat,
-                                        const BillboardActorRequest *requests, u32 count, u32 type);
-void BillboardActorSys_DeleteActors(BillboardActorSystem *sys, u32 first, u32 count);
-void BillboardActorSys_UpdateActors(BillboardActorSystem *sys);
-void BillboardActorSys_Draw(BillboardActorSystem *sys, G3DCamera *camera, G3DLight *lights);
-void BillboardActorSys_SetActorVisible(BillboardActorSystem *sys, u32 actor, BOOL visible);
-// A u16 index, which fldeff_reflect.c's u32 index is narrowed to at each call, as for BillboardActorSys_GetSceneActor
-BOOL BillboardActorSys_IsActorVisible(BillboardActorSystem *sys, u16 actor);
-void BillboardActorSys_SetActorLight(BillboardActorSystem *sys, u32 actor, BOOL enable, u32 light);
-void BillboardActorSys_SetActorAnimating(BillboardActorSystem *sys, u32 actor, BOOL animate);
-void BillboardActorSys_SetActorAnims(BillboardActorSystem *sys, u32 actor, const BillboardActorAnimStep *const *anims,
-                                     u16 animCount);
-void BillboardActorSys_SetActorAnim(BillboardActorSystem *sys, u32 actor, u16 anim);
-u16 BillboardActorSys_GetActorAnim(BillboardActorSystem *sys, u32 actor);
-void BillboardActorSys_SetActorStep(BillboardActorSystem *sys, u32 actor, u16 step);
-u16 BillboardActorSys_GetActorStep(BillboardActorSystem *sys, u32 actor);
+u16 BillboardActorSystem_AddTexMat(BillboardActorSystem *sys, u32 material, G3DResource *texResource);
+void BillboardActorSystem_FreeMaterials(BillboardActorSystem *sys, u16 first, u32 count);
+void BillboardActorSystem_FreeTexMat(BillboardActorSystem *sys, u32 texMat);
+u16 BillboardActorSystem_GetTexMatMaterial(BillboardActorSystem *sys, u32 texMat);
+u16 BillboardActorSystem_ExecActorRequests(BillboardActorSystem *sys, u16 firstTexMat,
+                                           const BillboardActorRequest *requests, u32 count, u32 type);
+void BillboardActorSystem_DeleteActors(BillboardActorSystem *sys, u32 first, u32 count);
+void BillboardActorSystem_UpdateActors(BillboardActorSystem *sys);
+void BillboardActorSystem_Draw(BillboardActorSystem *sys, G3DCamera *camera, G3DLight *lights);
+void BillboardActorSystem_SetActorVisible(BillboardActorSystem *sys, u32 actor, BOOL visible);
+// A u16 index, which fldeff_reflect.c's u32 index is narrowed to at each call, as for
+// BillboardActorSystem_GetSceneActor
+BOOL BillboardActorSystem_IsActorVisible(BillboardActorSystem *sys, u16 actor);
+void BillboardActorSystem_SetActorLight(BillboardActorSystem *sys, u32 actor, BOOL enable, u32 light);
+void BillboardActorSystem_SetActorAnimating(BillboardActorSystem *sys, u32 actor, BOOL animate);
+void BillboardActorSystem_SetActorAnims(BillboardActorSystem *sys, u32 actor,
+                                        const BillboardActorAnimStep *const *anims, u16 animCount);
+void BillboardActorSystem_SetActorAnim(BillboardActorSystem *sys, u32 actor, u16 anim);
+u16 BillboardActorSystem_GetActorAnim(BillboardActorSystem *sys, u32 actor);
+void BillboardActorSystem_SetActorStep(BillboardActorSystem *sys, u32 actor, u16 step);
+u16 BillboardActorSystem_GetActorStep(BillboardActorSystem *sys, u32 actor);
 // Make the actor's material use another's palette
-void BillboardActorSys_ShareActorPltt(BillboardActorSystem *sys, u32 actor, u32 texMat);
-u32 BillboardActorSys_GetSceneActor(BillboardActorSystem *sys, u16 actor);
-u16 BillboardActorSys_GetMatByActor(BillboardActorSystem *sys, u32 actor);
+void BillboardActorSystem_ShareActorPltt(BillboardActorSystem *sys, u32 actor, u32 texMat);
+u32 BillboardActorSystem_GetSceneActor(BillboardActorSystem *sys, u16 actor);
+u16 BillboardActorSystem_GetMatByActor(BillboardActorSystem *sys, u32 actor);
 // The last command the actor's animation ran, and whether it was one
-BOOL BillboardActorSys_GetActorLastCmd(BillboardActorSystem *sys, u16 actor, u16 *cmd);
+BOOL BillboardActorSystem_GetActorLastCommand(BillboardActorSystem *sys, u16 actor, u16 *cmd);
 
 #endif // POKEBW2_GFL_G3D_G3D_BILLBOARD_H

@@ -117,11 +117,11 @@ struct FrameList {
     s32 previousTouchY;
     s16 cursor;
     u16 rows;
-    u16 prevCursor;
+    u16 previousCursor;
     s16 scroll;
     u16 maxScroll;
     s8 bgOffset;
-    s8 scrollDir;
+    s8 scrollDirection;
     u8 scrollStep;
     u8 scrollFrames;
     BOOL playSE;
@@ -170,7 +170,7 @@ u32 FrameList_Main(FrameList *list);
 u32 FrameList_GetBarPosition(FrameList *list);
 void FrameList_RedrawCursor(FrameList *list);
 // Where the scroll bar goes, from its y
-int FrameList_ClampBarPos(FrameList *list, int y);
+int FrameList_ClampBarPosition(FrameList *list, int y);
 // Sets the palette of an item's row
 void FrameList_SetRowPalette(FrameList *list, u32 row, u32 palette);
 PrintQueue *FrameList_GetPrintQueue(FrameList *list);
@@ -188,6 +188,6 @@ void FrameList_SetShownRows(FrameList *list, int shownRows);
 void FrameList_SetKeyMask(FrameList *list, u32 keyMask);
 void FrameList_ScrollBlocking(FrameList *list, int count);
 u32 FrameList_GetScrollFrames(FrameList *list);
-BlinkPalAnm *FrameList_GetBlinkAnm(FrameList *list);
+BlinkPalAnm *FrameList_GetBlinkAnim(FrameList *list);
 
 #endif // POKEBW2_APP_UI_UI_FRAME_LIST_H

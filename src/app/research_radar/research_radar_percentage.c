@@ -72,52 +72,52 @@ void Percentage_SetVisible(Percentage *percentage, BOOL visible) {
 
 // The hundreds are shown only when they aren't 0, and the tens only when they or the hundreds aren't
 static void Percentage_SetVisibleCore(Percentage *percentage, BOOL visible) {
-    ClActor_SetVisible(percentage->actors[ACTOR_PERCENT], visible);
+    CellActor_SetVisible(percentage->actors[ACTOR_PERCENT], visible);
     if (Percentage_GetHundreds(percentage)) {
-        ClActor_SetVisible(percentage->actors[ACTOR_HUNDREDS], visible);
+        CellActor_SetVisible(percentage->actors[ACTOR_HUNDREDS], visible);
     }
     if (Percentage_GetHundreds(percentage) || Percentage_GetTens(percentage)) {
-        ClActor_SetVisible(percentage->actors[ACTOR_TENS], visible);
+        CellActor_SetVisible(percentage->actors[ACTOR_TENS], visible);
     }
-    ClActor_SetVisible(percentage->actors[ACTOR_ONES], visible);
+    CellActor_SetVisible(percentage->actors[ACTOR_ONES], visible);
 }
 
 static void Percentage_UpdateActors(Percentage *percentage) {
-    ClActorPos pos;
+    CellActorPosition pos;
     CellActor *actor = percentage->actors[ACTOR_PERCENT];
     PercentageResources *resources = &percentage->resources;
 
     pos.x = percentage->x;
     pos.y = percentage->y;
-    ClActor_SetSurfacePos(actor, &pos, resources->surface);
-    ClActor_SetSequence(actor, resources->percentSequence);
-    ClActor_SetAnimTime(actor, 0);
-    ClActor_StopAnim(actor);
-    ClActor_SetVisible(actor, FALSE);
+    CellActor_SetSurfacePosition(actor, &pos, resources->surface);
+    CellActor_SetSequence(actor, resources->percentSequence);
+    CellActor_SetAnimTime(actor, 0);
+    CellActor_StopAnim(actor);
+    CellActor_SetVisible(actor, FALSE);
 
     actor = percentage->actors[ACTOR_HUNDREDS];
     Percentage_GetHundredsPosition(percentage, &pos.x, &pos.y);
-    ClActor_SetSurfacePos(actor, &pos, resources->surface);
-    ClActor_SetSequence(actor, resources->digitSequence);
-    ClActor_SetAnimTime(actor, Percentage_GetHundreds(percentage) * FX32_ONE);
-    ClActor_StopAnim(actor);
-    ClActor_SetVisible(actor, FALSE);
+    CellActor_SetSurfacePosition(actor, &pos, resources->surface);
+    CellActor_SetSequence(actor, resources->digitSequence);
+    CellActor_SetAnimTime(actor, Percentage_GetHundreds(percentage) * FX32_ONE);
+    CellActor_StopAnim(actor);
+    CellActor_SetVisible(actor, FALSE);
 
     actor = percentage->actors[ACTOR_TENS];
     Percentage_GetTensPosition(percentage, &pos.x, &pos.y);
-    ClActor_SetSurfacePos(actor, &pos, resources->surface);
-    ClActor_SetSequence(actor, resources->digitSequence);
-    ClActor_SetAnimTime(actor, Percentage_GetTens(percentage) * FX32_ONE);
-    ClActor_StopAnim(actor);
-    ClActor_SetVisible(actor, FALSE);
+    CellActor_SetSurfacePosition(actor, &pos, resources->surface);
+    CellActor_SetSequence(actor, resources->digitSequence);
+    CellActor_SetAnimTime(actor, Percentage_GetTens(percentage) * FX32_ONE);
+    CellActor_StopAnim(actor);
+    CellActor_SetVisible(actor, FALSE);
 
     actor = percentage->actors[ACTOR_ONES];
     Percentage_GetOnesPosition(percentage, &pos.x, &pos.y);
-    ClActor_SetSurfacePos(actor, &pos, resources->surface);
-    ClActor_SetSequence(actor, resources->digitSequence);
-    ClActor_SetAnimTime(actor, Percentage_GetOnes(percentage) * FX32_ONE);
-    ClActor_StopAnim(actor);
-    ClActor_SetVisible(actor, FALSE);
+    CellActor_SetSurfacePosition(actor, &pos, resources->surface);
+    CellActor_SetSequence(actor, resources->digitSequence);
+    CellActor_SetAnimTime(actor, Percentage_GetOnes(percentage) * FX32_ONE);
+    CellActor_StopAnim(actor);
+    CellActor_SetVisible(actor, FALSE);
 }
 
 static void Percentage_SetValueCore(Percentage *percentage, u8 value) {
@@ -190,7 +190,7 @@ static void Percentage_SetUnit(Percentage *percentage, CellActorUnit *unit) {
 }
 
 static void Percentage_CreateActors(Percentage *percentage) {
-    ClActorSetup setup;
+    CellActorSetup setup;
     PercentageResources *resources = &percentage->resources;
     int i;
 
@@ -200,8 +200,8 @@ static void Percentage_CreateActors(Percentage *percentage) {
     setup.priority = 0;
     setup.bgPriority = 0;
     for (i = 0; i < ACTOR_COUNT; i++) {
-        percentage->actors[i] = ClActor_Create(percentage->unit, resources->chars, resources->palette,
-                                               resources->cellAnims, &setup, resources->surface, percentage->heapId);
+        percentage->actors[i] = CellActor_Create(percentage->unit, resources->chars, resources->palette,
+                                                 resources->cellAnims, &setup, resources->surface, percentage->heapId);
     }
 }
 
@@ -209,7 +209,7 @@ static void Percentage_DeleteActors(Percentage *percentage) {
     int i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
-        ClActor_Delete(percentage->actors[i]);
+        CellActor_Delete(percentage->actors[i]);
     }
 }
 

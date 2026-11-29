@@ -39,7 +39,7 @@ typedef struct {
     FesMissionZone zones[6];
     u32 speciesCount;
     u16 species[640];
-} FesMissionWork;
+} FunfestMissionWork;
 
 // Targets of a people mission, the ones that the gimmick and the people's parameters tell apart
 enum {
@@ -61,7 +61,7 @@ typedef struct {
     u16 choices[5];
 } FunfestMissionQuiz;
 
-// Overlay 36's Funfest gimmick, as Field_GetFesGimmick returns it. Overlays 26, 71 and 73 take it too
+// Overlay 36's Funfest gimmick, as Field_GetFunfestGimmick returns it. Overlays 26, 71 and 73 take it too
 struct FesGimmick {
     GameSystem *gsys;
     GameData *gameData;
@@ -89,10 +89,10 @@ struct FesGimmick {
 // The festival's total, at most 9999
 int LinkFestival_GetTotalScore(LinkFestival *festival);
 
-void FunfestMissionGimmick_LoadActorResource(FesGimmick *gimmick, FesMissionWork *work);
-void FunfestMissionGimmick_RemoveBlockedPeople(FesGimmick *gimmick, FesMissionWork *work);
-void FunfestMissionGimmick_RemovePerson(FesGimmick *gimmick, FesMissionWork *work, u16 zoneId, int index);
-BOOL FunfestMissionGimmick_End(FesGimmick *gimmick, FesMissionWork *work);
+void FunfestMissionGimmick_LoadActorResource(FesGimmick *gimmick, FunfestMissionWork *work);
+void FunfestMissionGimmick_RemoveBlockedPeople(FesGimmick *gimmick, FunfestMissionWork *work);
+void FunfestMissionGimmick_RemovePerson(FesGimmick *gimmick, FunfestMissionWork *work, u16 zoneId, int index);
+BOOL FunfestMissionGimmick_End(FesGimmick *gimmick, FunfestMissionWork *work);
 void FunfestMissionGimmick_BoostPartyLevels(FesGimmick *gimmick, PokeParty *party);
 void FunfestMissionGimmick_GetItemExchangeInfo(FesGimmick *gimmick, FieldActor *actor, u16 slot0, u16 slot1, u16 *item0,
                                                u16 *item1);

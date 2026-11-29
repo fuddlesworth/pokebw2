@@ -39,7 +39,7 @@ static LandPatchBuildings *GetLandDataPatchBMDataPtr(LandDataPatch *patch);
 LandDataPatch *ReadLandDataPatchA154Data(u16 fileId, HeapID heapId) {
     LandDataPatch *patch = GFL_HeapAllocate(heapId, sizeof(LandDataPatch), TRUE, "land_data_patch.c", 79);
 
-    patch->data = GFL_ArcSysReadHeapNewLZ(ARCID_LAND_DATA_PATCH, fileId, FALSE, heapId);
+    patch->data = GFL_ArcSystemReadHeapNewLZ(ARCID_LAND_DATA_PATCH, fileId, FALSE, heapId);
     return patch;
 }
 

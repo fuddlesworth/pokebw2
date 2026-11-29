@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "The Join Avenue's tables: res/join_avenue/<table>.json",
-    "description": "One of the 13 tables of ARCID_RESORT_BINARY (a/2/4/4), rows of u16 columns that ResortBinary_Load reads (system/resort_binary.h), as a list of its rows in order. Some meanings are inferred from the code's use. tools/data/join_avenue_data.py packs them.",
+    "description": "One of the 13 tables of ARCID_RESORT_BINARY (a/2/4/4), rows of u16 columns that JoinAvenueBinary_Load reads (system/resort_binary.h), as a list of its rows in order. Some meanings are inferred from the code's use. tools/data/join_avenue_data.py packs them.",
     "type": "object",
     "additionalProperties": false,
     "properties": {
@@ -11,7 +11,7 @@
         },
         "person_scripts": {
             "type": "array",
-            "description": "File 0: the script of a person, which ResortBinary_FindRow finds by its first three columns (resort_people.c)",
+            "description": "File 0: the script of a person, which JoinAvenueBinary_FindRow finds by its first three columns (resort_people.c)",
             "items": {
                 "type": "object",
                 "additionalProperties": false,
@@ -46,7 +46,7 @@
         },
         "shops": {
             "type": "array",
-            "description": "File 1: the shops, by shop ID, which ResortShopData_Load reads with the goods; row 0 isn't a shop (ResortShopData_FindShop searches from 1)",
+            "description": "File 1: the shops, by shop ID, which JoinAvenueShopData_Load reads with the goods; row 0 isn't a shop (JoinAvenueShopData_FindShop searches from 1)",
             "items": {
                 "type": "object",
                 "additionalProperties": false,
@@ -73,7 +73,7 @@
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 65535,
-                        "description": "A key of ResortShopData_FindShop that a level up keeps (resort_sys.c's AddShopExperience)"
+                        "description": "A key of JoinAvenueShopData_FindShop that a level up keeps (resort_sys.c's AddShopExperience)"
                     },
                     "level": {
                         "type": "integer",
@@ -459,7 +459,7 @@
         },
         "ranks": {
             "type": "array",
-            "description": "File 7: the avenue's ranks, ranges that ResortBinary_FindRange finds the avenue's rank in (resort_sys.c)",
+            "description": "File 7: the avenue's ranks, ranges that JoinAvenueBinary_FindRange finds the avenue's rank in (resort_sys.c)",
             "items": {
                 "type": "object",
                 "additionalProperties": false,

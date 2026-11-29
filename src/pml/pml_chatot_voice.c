@@ -11,7 +11,7 @@
 
 // The Chatot's recorded cry (Perap is Chatot's Japanese name). The name is the ROM's string. Block 0x24.
 
-u32 PerapVoice_GetSize(void) {
+u32 ChatotVoice_GetSize(void) {
     return sizeof(PerapVoice);
 }
 
@@ -69,12 +69,12 @@ void ChatotVoice_Decode(s8 *dest, const s8 *src) {
         }
         pos += 8;
     }
-    for (i = CHATOT_VOICE_DECODED_SAMPLES; i < PERAP_VOICE_DECODED_SIZE; i++) {
+    for (i = CHATOT_VOICE_DECODED_SAMPLES; i < CHATOT_VOICE_DECODED_SIZE; i++) {
         dest[i] = 0;
     }
 }
 
-void PerapVoice_Encode(PerapVoice *chatter, const s8 *src) {
+void ChatotVoice_Encode(PerapVoice *chatter, const s8 *src) {
     int i;
     int pos = 0;
     s8 sample;
@@ -97,17 +97,17 @@ void moveChatter(PerapVoice *dest, const PerapVoice *src) {
 
 void checkChatotInParty(PerapVoice *chatter, PokeParty *party) {
     int i;
-    int count = PokeParty_GetPkmCount(party);
+    int count = PokemonParty_GetPkmCount(party);
 
     for (i = 0; i < count; i++) {
-        if (PokeParty_GetParam(PokeParty_GetPkm(party, i), PKM_PARAM_SPECIES, NULL) == SPECIES_CHATOT) {
+        if (PokemonParty_GetParam(PokemonParty_GetPkm(party, i), PKM_PARAM_SPECIES, NULL) == SPECIES_CHATOT) {
             return;
         }
     }
     setChatotNotPresent(chatter);
 }
 
-u8 PerapVoice_GetChatterEffect(PerapVoice *chatter) {
+u8 ChatotVoice_GetChatterEffect(PerapVoice *chatter) {
     u8 value;
 
     if (doesChatotExist(chatter) == TRUE) {

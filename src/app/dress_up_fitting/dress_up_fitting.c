@@ -139,7 +139,7 @@ struct DressUpFittingWork {
     s32 holdKind;
     DressUpFittingPoint holdOrigin;
     // The prop that shows what the held prop looks like when it is worn, as a shadow
-    MusItemDraw *shadowDraw;
+    MusicalItemDraw *shadowDraw;
     u16 shadowItemId;
     u32 shadowMaterial;
     u32 badgeMaterial;
@@ -173,9 +173,9 @@ struct DressUpFittingWork {
     CellActor *buttons[2];
     CellActor *hand;
     // The palettes, characters and cells of the actors
-    u32 clactRes[9];
-    MusPokeDrawSys *pokeSys;
-    MusPokeDraw *poke;
+    u32 cellActorResource[9];
+    MusPokeDrawSys *pokemonSystem;
+    MusicalPokemonDraw *poke;
     MusItemDrawSys *itemSystem;
     G3DCamera *camera;
     BillboardActorScene *billboardActor;
@@ -226,7 +226,7 @@ static BOOL DressUpFitting_SelectCategory(DressUpFittingWork *work);
 static void DressUpFitting_UpdateAutoScroll(DressUpFittingWork *work);
 static void DressUpFitting_UpdateTilt(DressUpFittingWork *work);
 static BOOL DressUpFitting_HasWornInCategory(DressUpFittingWork *work, s32 pos);
-static s32 DressUpFitting_FindNearestEquipPosition(DressUpFittingWork *work, MusItemDraw *draw, const s32 *pos,
+static s32 DressUpFitting_FindNearestEquipPosition(DressUpFittingWork *work, MusicalItemDraw *draw, const s32 *pos,
                                                    u16 *distance);
 static void DressUpFitting_UpdateReturning(DressUpFittingWork *work);
 static void DressUpFitting_UpdateShadow(DressUpFittingWork *work);
@@ -274,7 +274,7 @@ static inline u16 DressUpFitting_GetRingIndex(DressUpFittingWork *work, u32 offs
     return DressUpFitting_GetRingIndexAt(work, work->carouselPosition + offset);
 }
 
-DressUpFittingWork *DupFitting_Create(MusicalDressUpParam *param, HeapID heapId) {
+DressUpFittingWork *DressUpFitting_Create(MusicalDressUpParam *param, HeapID heapId) {
     DressUpFittingWork *work = GFL_HeapAllocate(heapId, sizeof(DressUpFittingWork), TRUE, "dup_fitting.c", 480);
     u32 pos;
 
@@ -289,7 +289,7 @@ DressUpFittingWork *DupFitting_Create(MusicalDressUpParam *param, HeapID heapId)
     work->holdState = DRESS_UP_FITTING_HOLD_NONE;
     work->holdKind = DRESS_UP_FITTING_FROM_NONE;
     work->autoScroll = FALSE;
-    work->category = DUP_FITTING_CATEGORY_ORIGINAL;
+    work->category = DRESS_UP_FITTING_CATEGORY_ORIGINAL;
     work->angle = 0;
     work->tilt = 0;
     work->tiltSpeed = 0;
@@ -314,8 +314,8 @@ DressUpFittingWork *DupFitting_Create(MusicalDressUpParam *param, HeapID heapId)
     GFL_WipeSet(WIPE_MODE_SUB_FIRST, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_WHITE, 18, 1, work->heapId);
     pos = work->carouselPosition + 6 * 0x4000;
     work->soundCooldown = 10;
-    DressUpFitting_SortEntries(work, DUP_FITTING_CATEGORY_ORIGINAL, DressUpFitting_GetRingIndexAt(work, pos));
-    work->category = DUP_FITTING_CATEGORY_ORIGINAL;
+    DressUpFitting_SortEntries(work, DRESS_UP_FITTING_CATEGORY_ORIGINAL, DressUpFitting_GetRingIndexAt(work, pos));
+    work->category = DRESS_UP_FITTING_CATEGORY_ORIGINAL;
     work->autoScroll = TRUE;
     work->scrolled = 0;
     work->scrollTarget = work->angle % DRESS_UP_FITTING_RING_STEP + 0x10000;
@@ -325,65 +325,65 @@ DressUpFittingWork *DupFitting_Create(MusicalDressUpParam *param, HeapID heapId)
     } else {
         work->showDemo = FALSE;
     }
-    GFL_SndBGMPlay(SEQ_BGM_MSL_DRESSUP, 0xffff);
+    GFL_SoundBGMPlay(SEQ_BGM_MSL_DRESSUP, 0xffff);
     GFL_NetSetIconScreen(FALSE, work->heapId);
     return work;
 }
 
-void DupFitting_Free(DressUpFittingWork *work) {
+void DressUpFitting_Free(DressUpFittingWork *work) {
     u8 i;
 
     GCTX_HIDSetUsingTouch(TRUE);
     MusicalSave_ClearNewProps(work->param->save);
-    GFL_SndBGMStopImmediate();
+    GFL_SoundBGMStopImmediate();
     DressUpFitting_FreeMessages(work);
     DressUpFitting_FreeSparkles(work);
-    ClActor_Delete(work->buttons[0]);
-    ClActor_Delete(work->buttons[1]);
-    ClActor_Delete(work->hand);
+    CellActor_Delete(work->buttons[0]);
+    CellActor_Delete(work->buttons[1]);
+    CellActor_Delete(work->hand);
     for (i = 0; i <= 2; i++) {
-        ClActSys_FreePltt(work->clactRes[i]);
+        CellActorSystem_FreePltt(work->cellActorResource[i]);
     }
     for (i = 3; i <= 5; i++) {
-        ClActSys_FreeChars(work->clactRes[i]);
+        CellActorSystem_FreeChars(work->cellActorResource[i]);
     }
     for (i = 6; i <= 8; i++) {
-        ClActSys_FreeCellAnims(work->clactRes[i]);
+        CellActorSystem_FreeCellAnims(work->cellActorResource[i]);
     }
     if (work->bmpWin != NULL) {
-        BmpWin_Free(work->bmpWin);
+        BmpWindow_Free(work->bmpWin);
     }
-    ClActUnit_Delete(work->clactUnit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(work->clactUnit);
+    CellActorSystem_Delete();
     DressUpFitting_FreeItems(work);
-    MusPokeDraw_DelPoke(work->pokeSys, work->poke);
-    MusPokeDraw_TermSystem(work->pokeSys);
+    MusicalPokemonDraw_DelPokemon(work->pokemonSystem, work->poke);
+    MusicalPokemonDraw_TermSystem(work->pokemonSystem);
     GFL_TCBRemove(work->vblankTcb);
     BillboardActorScene_Delete(work->billboardActor);
     GFL_G3DCameraFree(work->camera);
-    GFL_G3DSysFree();
-    GFL_BGSysReleaseBG(0);
-    GFL_BGSysReleaseBG(1);
-    GFL_BGSysReleaseBG(2);
-    GFL_BGSysReleaseBG(3);
-    GFL_BGSysReleaseBG(4);
-    GFL_BGSysReleaseBG(6);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(7);
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    GFL_G3DSystemFree();
+    GFL_BGSystemReleaseBG(0);
+    GFL_BGSystemReleaseBG(1);
+    GFL_BGSystemReleaseBG(2);
+    GFL_BGSystemReleaseBG(3);
+    GFL_BGSystemReleaseBG(4);
+    GFL_BGSystemReleaseBG(6);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(7);
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     GFL_HeapFree(work);
 }
 
 static inline void DressUpFitting_SlideMessageBGs(DressUpFittingWork *work) {
-    GFL_BGSysMoveBGReq(6, BG_MOVE_SET_X, 128 - work->messageSlide);
-    GFL_BGSysMoveBGReq(5, BG_MOVE_SET_X, work->messageSlide - 128);
+    GFL_BGSystemMoveBGRequest(6, BG_MOVE_SET_X, 128 - work->messageSlide);
+    GFL_BGSystemMoveBGRequest(5, BG_MOVE_SET_X, work->messageSlide - 128);
 }
 
-u32 DupFitting_Main(DressUpFittingWork *work) {
+u32 DressUpFitting_Main(DressUpFittingWork *work) {
     switch (work->state) {
     case DRESS_UP_FITTING_STATE_START:
-        GFL_SndSEPlay(SEQ_SE_DECIDE3);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE3);
         work->state = DRESS_UP_FITTING_STATE_FADE_IN;
         // fallthrough
     case DRESS_UP_FITTING_STATE_FADE_IN:
@@ -399,7 +399,7 @@ u32 DupFitting_Main(DressUpFittingWork *work) {
         }
         break;
     case DRESS_UP_FITTING_STATE_FADE_OUT:
-        if (GFL_WipeIsFinished() == TRUE && GFL_SndBGMIsFading() == FALSE) {
+        if (GFL_WipeIsFinished() == TRUE && GFL_SoundBGMIsFading() == FALSE) {
             return 2;
         }
         break;
@@ -433,7 +433,7 @@ u32 DupFitting_Main(DressUpFittingWork *work) {
         if (DressUpFitting_UpdateConfirm(work) == DRESS_UP_FITTING_CONFIRM_ACCEPTED) {
             work->state = DRESS_UP_FITTING_STATE_DONE_WAIT;
             work->confirmTimer = 0;
-            ClActor_SetVisible(work->okMark, TRUE);
+            CellActor_SetVisible(work->okMark, TRUE);
         }
         break;
     case DRESS_UP_FITTING_STATE_DONE_WAIT:
@@ -443,25 +443,25 @@ u32 DupFitting_Main(DressUpFittingWork *work) {
             if (work->param->comm == NULL) {
                 GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_WHITE, 18, 1,
                             work->heapId);
-                GFL_SndBGMFadeOut(60);
+                GFL_SoundBGMFadeOut(60);
                 work->state = DRESS_UP_FITTING_STATE_FADE_OUT;
                 work->messageClosed = TRUE;
             } else {
                 DressUpFitting_PrintMessage(work, MusicalDressingRoom_Text_WaitingOtherParticipantsDress, NULL);
-                MusComm_SendTiming(work->param->comm, 0x45);
+                MusicalComm_SendTiming(work->param->comm, 0x45);
                 work->state = DRESS_UP_FITTING_STATE_WAIT_TIMING;
             }
         }
         break;
     case DRESS_UP_FITTING_STATE_WAIT_TIMING:
-        if (MusComm_IsTimingReached(work->param->comm, 0x45) == TRUE) {
+        if (MusicalComm_IsTimingReached(work->param->comm, 0x45) == TRUE) {
             work->state = DRESS_UP_FITTING_STATE_WAIT_SOUND;
         }
         break;
     case DRESS_UP_FITTING_STATE_WAIT_SOUND:
-        if (MusComm_IsSoundReceived(work->param->comm) == TRUE) {
+        if (MusicalComm_IsSoundReceived(work->param->comm) == TRUE) {
             GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_WHITE, 18, 1, work->heapId);
-            GFL_SndBGMFadeOut(60);
+            GFL_SoundBGMFadeOut(60);
             work->state = DRESS_UP_FITTING_STATE_FADE_OUT;
             work->messageClosed = TRUE;
         }
@@ -469,19 +469,19 @@ u32 DupFitting_Main(DressUpFittingWork *work) {
     }
     DressUpFitting_UpdateSparkles(work);
     DressUpFitting_UpdateReturning(work);
-    MusPokeDraw_UpdateSystem(work->pokeSys);
-    MusItemDraw_UpdateSystem(work->itemSystem);
-    ClActSys_Draw();
-    GFL_G3DSysReset();
-    GFL_G3DSysMtxViewFlush();
-    MusPokeDraw_DrawSystem(work->pokeSys);
+    MusicalPokemonDraw_UpdateSystem(work->pokemonSystem);
+    MusicalItemDraw_UpdateSystem(work->itemSystem);
+    CellActorSystem_Draw();
+    GFL_G3DSystemReset();
+    GFL_G3DSystemMtxViewFlush();
+    MusicalPokemonDraw_DrawSystem(work->pokemonSystem);
     BillboardActorScene_Draw(work->billboardActor, work->camera, NULL);
-    GFL_G3DSysReqSwapBuffers();
+    GFL_G3DSystemRequestSwapBuffers();
     work->bgScrollFrame++;
     if (work->bgScrollFrame > 1) {
         work->bgScrollFrame = 0;
-        GFL_BGSysMoveBGReq(3, BG_MOVE_RIGHT, 1);
-        GFL_BGSysMoveBGReq(3, BG_MOVE_UP, 1);
+        GFL_BGSystemMoveBGRequest(3, BG_MOVE_RIGHT, 1);
+        GFL_BGSystemMoveBGRequest(3, BG_MOVE_UP, 1);
     }
     if (work->messageClosed == FALSE) {
         if (work->messageSlide < 128) {
@@ -489,28 +489,28 @@ u32 DupFitting_Main(DressUpFittingWork *work) {
             DressUpFitting_SlideMessageBGs(work);
         } else if (work->messagePhase == FALSE) {
             work->messagePhase = TRUE;
-            GFL_BGSysFillScr(7, 0);
-            work->bmpWin = BmpWin_CreateDynamic(7, 1, 19, 30, 4, 14, TRUE);
+            GFL_BGSystemFillScript(7, 0);
+            work->bmpWin = BmpWindow_CreateDynamic(7, 1, 19, 30, 4, 14, TRUE);
             if (work->showDemo == FALSE) {
                 DressUpFitting_PrintPokemonName(work);
             } else {
                 DressUpFitting_PrintMessage(work, MusicalDressingRoom_Text_CanPullOutProps, NULL);
             }
-            BmpWin_DrawFrame(work->bmpWin, WINFRAME_TRANSFER_VBLANK, 0x80, 12);
+            BmpWindow_DrawFrame(work->bmpWin, WINFRAME_TRANSFER_VBLANK, 0x80, 12);
         }
     } else if (work->messagePhase == TRUE) {
         DressUpFitting_Trace(work, 2);
         work->messagePhase = FALSE;
-        GFL_BGSysSetBGPriority(7, 3);
-        GFL_BGSysSetBGPriority(4, 0);
-        GFL_BGSysSetBGPriority(5, 1);
-        GFL_BGSysSetBGPriority(6, 2);
+        GFL_BGSystemSetBGPriority(7, 3);
+        GFL_BGSystemSetBGPriority(4, 0);
+        GFL_BGSystemSetBGPriority(5, 1);
+        GFL_BGSystemSetBGPriority(6, 2);
         DressUpFitting_Trace(work, 4);
-        loadBGScrToVramByNarcNoReserveNegAlign(ARCID_MUSICAL_SHOT, 13, 7, 0, 0, FALSE, work->heapId);
-        GFL_BGSysQueueScrLoad(7);
+        loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_MUSICAL_SHOT, 13, 7, 0, 0, FALSE, work->heapId);
+        GFL_BGSystemQueueScriptLoad(7);
         work->printing = FALSE;
         PrintQueue_Clear(work->printQueue);
-        BmpWin_Free(work->bmpWin);
+        BmpWindow_Free(work->bmpWin);
         work->bmpWin = NULL;
         DressUpFitting_Trace(work, 6);
     } else if (work->messageSlide != 0) {
@@ -531,11 +531,11 @@ u32 DupFitting_Main(DressUpFittingWork *work) {
     DressUpFitting_Trace(work, 10);
     if (work->printing == TRUE && PrintQueue_IsEmpty(work->printQueue) == TRUE) {
         work->printing = FALSE;
-        BmpWin_Transfer(work->bmpWin);
-        GFL_BGSysSetBGPriority(4, 1);
-        GFL_BGSysSetBGPriority(5, 2);
-        GFL_BGSysSetBGPriority(6, 3);
-        GFL_BGSysSetBGPriority(7, 0);
+        BmpWindow_Transfer(work->bmpWin);
+        GFL_BGSystemSetBGPriority(4, 1);
+        GFL_BGSystemSetBGPriority(5, 2);
+        GFL_BGSystemSetBGPriority(6, 3);
+        GFL_BGSystemSetBGPriority(7, 0);
     }
     DressUpFitting_Trace(work, 12);
     if (work->printQueue != NULL) {
@@ -551,7 +551,7 @@ u32 DupFitting_Main(DressUpFittingWork *work) {
         if (GFL_NetErrCheck()) {
             DressUpFitting_Trace(work, 0x22);
             GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_WHITE, 18, 1, work->heapId);
-            GFL_SndBGMFadeOut(60);
+            GFL_SoundBGMFadeOut(60);
             DressUpFitting_Trace(work, 0x24);
             work->state = DRESS_UP_FITTING_STATE_FADE_OUT;
             DressUpFitting_Trace(work, 0x26);
@@ -587,7 +587,7 @@ static void DressUpFitting_VBlank(TCB *tcb, void *data) {
         DressUpFittingItemEntry *entry = DressUpFittingItemNode_GetEntry(work->heldNode);
 
         if (work->shadowItemId != entry->itemId) {
-            MusItemData *items = MusItemDraw_GetItemData(work->itemSystem);
+            MusItemData *items = MusicalItemDraw_GetItemData(work->itemSystem);
             NNSGfdPlttKey plttKey;
             NNSGfdTexKey texKey;
             u16 width;
@@ -599,17 +599,17 @@ static void DressUpFitting_VBlank(TCB *tcb, void *data) {
             BillboardActorScene_GetMaterialPlttKey(work->billboardActor, work->shadowMaterial, &plttKey);
             BillboardActorScene_GetMaterialTexKey(work->billboardActor, entry->material, &texKey);
             BillboardActorScene_SetMaterialTexKey(work->billboardActor, work->shadowMaterial, texKey);
-            size = MusItemData_GetTexSize(MusItemData_GetItem(items, work->shadowItemId));
+            size = MusicalItemData_GetTexSize(MusicalItemData_GetItem(items, work->shadowItemId));
             BillboardActor_GetTexDimensions(size, &width, &height);
             material =
                 BillboardActorScene_AddMaterialExistTex(work->billboardActor, texKey, plttKey, 0, size, width, height);
-            MusItemDraw_ChangeItem(work->itemSystem, work->shadowDraw, work->shadowItemId, material);
+            MusicalItemDraw_ChangeItem(work->itemSystem, work->shadowDraw, work->shadowItemId, material);
             BillboardActorScene_FreeMaterialVramIfTex(work->billboardActor, work->shadowMaterial);
             work->shadowMaterial = material;
         }
     }
-    ClActSys_VBlank();
-    MusItemDraw_DrawSystem(work->itemSystem);
+    CellActorSystem_VBlank();
+    MusicalItemDraw_DrawSystem(work->itemSystem);
 }
 
 // The data are defined in the order that gives the ROM's .rodata layout under MWCC's size sort (see
@@ -634,7 +634,7 @@ static const BGSetup DRESS_UP_FITTING_BG7_SETUP = {
     FALSE,
 };
 
-static const BGSysVRAMConfig DRESS_UP_FITTING_VRAM_CONFIG = {
+static const BGSystemVRAMConfig DRESS_UP_FITTING_VRAM_CONFIG = {
     GX_VRAM_BG_64_E,
     GX_VRAM_BGEXTPLTT_NONE,
     GX_VRAM_SUB_BG_128_C,
@@ -653,8 +653,8 @@ static const VecFx32 DRESS_UP_FITTING_CAMERA_POSITION = { 0, 0, 301 * FX32_ONE }
 static const VecFx32 DRESS_UP_FITTING_CAMERA_TARGET = { 0, 0, 0 };
 static const GXRgb DRESS_UP_FITTING_EDGE_COLORS[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
 static const VecFx32 DRESS_UP_FITTING_CAMERA_UP = { 0, FX32_ONE, 0 };
-static const BGSysLCDConfig DRESS_UP_FITTING_LCD_CONFIG = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
-                                                            GX_BG0_AS_3D };
+static const BGSystemLCDConfig DRESS_UP_FITTING_LCD_CONFIG = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                               GX_BG0_AS_3D };
 
 static const BGSetup DRESS_UP_FITTING_BG1_SETUP = {
     0,
@@ -748,10 +748,10 @@ static const BGSetup DRESS_UP_FITTING_BG6_SETUP = {
 };
 
 static void DressUpFitting_InitGraphics(DressUpFittingWork *work) {
-    ClActSysSetup clactSetup;
+    CellActorSystemSetup clactSetup;
 
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
     Wipe_SetScreenCovered(0, 0);
@@ -761,20 +761,20 @@ static void DressUpFitting_InitGraphics(DressUpFittingWork *work) {
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
-    GFL_BGSysSetVRAMBanks(&DRESS_UP_FITTING_VRAM_CONFIG);
-    GFL_G3DSysCreate(FALSE, 2, FALSE, 1, 0, work->heapId, NULL);
-    GFL_G3DSysSetSwapBufferParams(0, 1);
+    GFL_BGSystemSetVRAMBanks(&DRESS_UP_FITTING_VRAM_CONFIG);
+    GFL_G3DSystemCreate(FALSE, 2, FALSE, 1, 0, work->heapId, NULL);
+    GFL_G3DSystemSetSwapBufferParams(0, 1);
     work->camera = GFL_G3DCameraCreate(G3DCAM_PROJECTION_ORTHO, FX32_CONST(12), 0, 0, FX32_CONST(16), FX32_ONE,
                                        FX32_CONST(1000), 0, &DRESS_UP_FITTING_CAMERA_POSITION,
                                        &DRESS_UP_FITTING_CAMERA_UP, &DRESS_UP_FITTING_CAMERA_TARGET, work->heapId);
     GFL_G3DCameraFlush(work->camera);
     G3X_SetEdgeColorTable(DRESS_UP_FITTING_EDGE_COLORS);
     G3X_EdgeMarking(FALSE);
-    GFL_G3DSysSetSwapBufferParams(0, 0);
-    GFL_BGSysCreate(work->heapId);
-    BmpWin_InitAllocator(work->heapId);
-    GFL_BGSysSetLCDConfig(&DRESS_UP_FITTING_LCD_CONFIG);
-    GFL_BGSysSet3DBGPriority(1);
+    GFL_G3DSystemSetSwapBufferParams(0, 0);
+    GFL_BGSystemCreate(work->heapId);
+    BmpWindow_InitAllocator(work->heapId);
+    GFL_BGSystemSetLCDConfig(&DRESS_UP_FITTING_LCD_CONFIG);
+    GFL_BGSystemSet3DBGPriority(1);
     DressUpFitting_InitBG(&DRESS_UP_FITTING_BG1_SETUP, 1);
     DressUpFitting_InitBG(&DRESS_UP_FITTING_BG2_SETUP, 2);
     DressUpFitting_InitBG(&DRESS_UP_FITTING_BG3_SETUP, 3);
@@ -782,16 +782,16 @@ static void DressUpFitting_InitGraphics(DressUpFittingWork *work) {
     DressUpFitting_InitBG(&DRESS_UP_FITTING_BG4_SETUP, 4);
     DressUpFitting_InitBG(&DRESS_UP_FITTING_BG5_SETUP, 5);
     DressUpFitting_InitBG(&DRESS_UP_FITTING_BG6_SETUP, 6);
-    GFL_BGSysSetBGEnabled(0, TRUE);
+    GFL_BGSystemSetBGEnabled(0, TRUE);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, 0, 0xf, 4, 16);
-    clactSetup = gClActSysSetupSplitScreens;
+    clactSetup = gCellActorSystemSetupSplitScreens;
     clactSetup.oamStartMain = 16;
     clactSetup.oamCountMain = 112;
-    ClActSys_Create(&clactSetup, &DRESS_UP_FITTING_VRAM_CONFIG, work->heapId);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    work->clactUnit = ClActUnit_Create(24, 0, work->heapId);
-    ClActUnit_UseSystemRenderer(work->clactUnit);
+    CellActorSystem_Create(&clactSetup, &DRESS_UP_FITTING_VRAM_CONFIG, work->heapId);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    work->clactUnit = CellActorUnit_Create(24, 0, work->heapId);
+    CellActorUnit_UseSystemRenderer(work->clactUnit);
     {
         BillboardActorSceneSetup billboardActorSetup = { 0x200, 0xa0, { FX32_ONE, FX32_ONE, 0 },    0, 0, 0,
                                                          0,     0x3f, BILLBOARD_ACTOR_ORIGIN_CENTER };
@@ -801,81 +801,81 @@ static void DressUpFitting_InitGraphics(DressUpFittingWork *work) {
 }
 
 static void DressUpFitting_LoadResources(DressUpFittingWork *work) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_MUSICAL_SHOT, work->heapId);
-    ClActorSetup setup;
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_MUSICAL_SHOT, work->heapId);
+    CellActorSetup setup;
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 4, PALTYPE_MAIN_BG, 0, 0, work->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 7, 3, 0, 0, FALSE, work->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 12, 3, 0, 0, FALSE, work->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 11, 2, 0, 0, FALSE, work->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 7, 3, 0, 0, FALSE, work->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 12, 3, 0, 0, FALSE, work->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 11, 2, 0, 0, FALSE, work->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 3, PALTYPE_SUB_BG, 0, 0, work->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 10, 4, 0, 0, FALSE, work->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 9, 7, 0, 0, FALSE, work->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 16, 4, 0, 0, FALSE, work->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 15, 6, 0, 0, FALSE, work->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 14, 5, 0, 0, FALSE, work->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 13, 7, 0, 0, FALSE, work->heapId);
-    GFL_BGSysMoveBGReq(6, BG_MOVE_SET_X, 128);
-    GFL_BGSysMoveBGReq(5, BG_MOVE_SET_X, -128);
-    work->clactRes[0] = ClActSys_LoadPltt(arc, 2, CLACT_VRAM_MAIN, 0, work->heapId);
-    work->clactRes[3] = ClActSys_LoadChars(arc, 8, FALSE, CLACT_VRAM_MAIN, work->heapId);
-    work->clactRes[6] = ClActSys_LoadCellAnims(arc, 20, 24, work->heapId);
-    work->clactRes[2] = ClActSys_LoadPltt(arc, 1, CLACT_VRAM_SUB, 0, work->heapId);
-    work->clactRes[5] = ClActSys_LoadChars(arc, 6, FALSE, CLACT_VRAM_SUB, work->heapId);
-    work->clactRes[8] = ClActSys_LoadCellAnims(arc, 19, 23, work->heapId);
-    work->clactRes[1] = ClActSys_LoadPltt(arc, 0, CLACT_VRAM_MAIN, 0x40, work->heapId);
-    work->clactRes[4] = ClActSys_LoadChars(arc, 5, FALSE, CLACT_VRAM_MAIN, work->heapId);
-    work->clactRes[7] = ClActSys_LoadCellAnims(arc, 17, 21, work->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 10, 4, 0, 0, FALSE, work->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 9, 7, 0, 0, FALSE, work->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 16, 4, 0, 0, FALSE, work->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 15, 6, 0, 0, FALSE, work->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 14, 5, 0, 0, FALSE, work->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 13, 7, 0, 0, FALSE, work->heapId);
+    GFL_BGSystemMoveBGRequest(6, BG_MOVE_SET_X, 128);
+    GFL_BGSystemMoveBGRequest(5, BG_MOVE_SET_X, -128);
+    work->cellActorResource[0] = CellActorSystem_LoadPltt(arc, 2, CELL_ACTOR_VRAM_MAIN, 0, work->heapId);
+    work->cellActorResource[3] = CellActorSystem_LoadChars(arc, 8, FALSE, CELL_ACTOR_VRAM_MAIN, work->heapId);
+    work->cellActorResource[6] = CellActorSystem_LoadCellAnims(arc, 20, 24, work->heapId);
+    work->cellActorResource[2] = CellActorSystem_LoadPltt(arc, 1, CELL_ACTOR_VRAM_SUB, 0, work->heapId);
+    work->cellActorResource[5] = CellActorSystem_LoadChars(arc, 6, FALSE, CELL_ACTOR_VRAM_SUB, work->heapId);
+    work->cellActorResource[8] = CellActorSystem_LoadCellAnims(arc, 19, 23, work->heapId);
+    work->cellActorResource[1] = CellActorSystem_LoadPltt(arc, 0, CELL_ACTOR_VRAM_MAIN, 0x40, work->heapId);
+    work->cellActorResource[4] = CellActorSystem_LoadChars(arc, 5, FALSE, CELL_ACTOR_VRAM_MAIN, work->heapId);
+    work->cellActorResource[7] = CellActorSystem_LoadCellAnims(arc, 17, 21, work->heapId);
     setup.x = 32;
     setup.y = 224;
     setup.sequence = 0;
     setup.priority = 0;
     setup.bgPriority = 2;
-    work->buttons[0] = ClActor_Create(work->clactUnit, work->clactRes[3], work->clactRes[0], work->clactRes[6], &setup,
-                                      CLACT_SURFACE_MAIN, work->heapId);
+    work->buttons[0] = CellActor_Create(work->clactUnit, work->cellActorResource[3], work->cellActorResource[0],
+                                        work->cellActorResource[6], &setup, CELL_ACTOR_SURFACE_MAIN, work->heapId);
     setup.x = 224;
     setup.y = 224;
     setup.sequence = 1;
-    work->buttons[1] = ClActor_Create(work->clactUnit, work->clactRes[3], work->clactRes[0], work->clactRes[6], &setup,
-                                      CLACT_SURFACE_MAIN, work->heapId);
+    work->buttons[1] = CellActor_Create(work->clactUnit, work->cellActorResource[3], work->cellActorResource[0],
+                                        work->cellActorResource[6], &setup, CELL_ACTOR_SURFACE_MAIN, work->heapId);
     setup.x = 128;
     setup.y = 96;
     setup.sequence = 2;
     setup.priority = 0;
     setup.bgPriority = 0;
-    work->hand = ClActor_Create(work->clactUnit, work->clactRes[3], work->clactRes[0], work->clactRes[6], &setup,
-                                CLACT_SURFACE_MAIN, work->heapId);
-    ClActor_SetVisible(work->buttons[0], TRUE);
-    ClActor_SetVisible(work->buttons[1], TRUE);
-    ClActor_SetVisible(work->hand, FALSE);
+    work->hand = CellActor_Create(work->clactUnit, work->cellActorResource[3], work->cellActorResource[0],
+                                  work->cellActorResource[6], &setup, CELL_ACTOR_SURFACE_MAIN, work->heapId);
+    CellActor_SetVisible(work->buttons[0], TRUE);
+    CellActor_SetVisible(work->buttons[1], TRUE);
+    CellActor_SetVisible(work->hand, FALSE);
     GFL_ArcToolFree(arc);
-    GFL_BGSysLoadScr(3);
-    GFL_BGSysLoadScr(2);
-    GFL_BGSysLoadScr(7);
+    GFL_BGSystemLoadScript(3);
+    GFL_BGSystemLoadScript(2);
+    GFL_BGSystemLoadScript(7);
 }
 
 static void DressUpFitting_InitBG(const BGSetup *setup, u8 bg) {
-    GFL_BGSysCreateBG(bg, setup, BGMODE_TEXT);
-    GFL_BGSysSetBGEnabled(bg, TRUE);
-    GFL_BGSysClearBG(bg);
-    GFL_BGSysLoadScr(bg);
+    GFL_BGSystemCreateBG(bg, setup, BGMODE_TEXT);
+    GFL_BGSystemSetBGEnabled(bg, TRUE);
+    GFL_BGSystemClearBG(bg);
+    GFL_BGSystemLoadScript(bg);
 }
 
 static void DressUpFitting_InitPokemon(DressUpFittingWork *work) {
     VecFx32 *mark;
     VecFx32 pos;
 
-    work->pokeSys = MusPokeDraw_InitSystem(work->heapId);
-    MusPokeDraw_SetTexBase(work->pokeSys, 0x50000);
-    MusPokeDraw_SetPlttBase(work->pokeSys, 0x3fe0);
-    work->poke = MusPokeDraw_AddPoke(work->pokeSys, work->param->poke, FALSE);
-    MusPokeDraw_UpdateSystem(work->pokeSys);
-    MusPokeDraw_DrawSystem(work->pokeSys);
-    mark = MusPokeDraw_GetMarkPos4(work->poke);
+    work->pokemonSystem = MusicalPokemonDraw_InitSystem(work->heapId);
+    MusicalPokemonDraw_SetTexBase(work->pokemonSystem, 0x50000);
+    MusicalPokemonDraw_SetPlttBase(work->pokemonSystem, 0x3fe0);
+    work->poke = MusicalPokemonDraw_AddPokemon(work->pokemonSystem, work->param->poke, FALSE);
+    MusicalPokemonDraw_UpdateSystem(work->pokemonSystem);
+    MusicalPokemonDraw_DrawSystem(work->pokemonSystem);
+    mark = MusicalPokemonDraw_GetMarkPosition4(work->poke);
     pos.x = (0x80000 - mark->x) / 16;
     pos.y = (0xc0000 - (0x70000 - mark->y)) / 16;
     pos.z = 0x50000 / 2;
-    MusPokeDraw_SetPosition(work->poke, &pos);
+    MusicalPokemonDraw_SetPosition(work->poke, &pos);
 }
 
 static void DressUpFitting_InitItems(DressUpFittingWork *work) {
@@ -908,8 +908,8 @@ static void DressUpFitting_InitItems(DressUpFittingWork *work) {
         work->entries[work->entryCount].isNew = TRUE;
 #endif
     }
-    work->itemSystem = MusItemDraw_InitSystem(work->billboardActor, 0x98, work->heapId);
-    items = MusItemDraw_GetItemData(work->itemSystem);
+    work->itemSystem = MusicalItemDraw_InitSystem(work->billboardActor, 0x98, work->heapId);
+    items = MusicalItemDraw_GetItemData(work->itemSystem);
     for (n = 0; n < work->entryCount; n++) {
         G3DResource *res;
         NNSGfdTexKey texKey;
@@ -924,17 +924,17 @@ static void DressUpFitting_InitItems(DressUpFittingWork *work) {
         u16 height;
         u8 j;
 
-        res = MusItemDraw_LoadTexResource(work->entries[n].itemId);
-        GFL_G3DResUploadTexData(res);
-        texKey = GFL_G3DResGetTexVRAMHandle(res);
-        plttKey = GFL_G3DResGetPltVRAMHandle(res);
+        res = MusicalItemDraw_LoadTexResource(work->entries[n].itemId);
+        GFL_G3DResourceUploadTexData(res);
+        texKey = GFL_G3DResourceGetTexVRAMHandle(res);
+        plttKey = GFL_G3DResourceGetPltVRAMHandle(res);
         plttSize = NNS_GfdGetPlttKeySize(plttKey);
         dimPlttKey = NNS_GfdAllocPlttVram(plttSize, FALSE, 0);
-        size = MusItemData_GetTexSize(MusItemData_GetItem(items, work->entries[n].itemId));
+        size = MusicalItemData_GetTexSize(MusicalItemData_GetItem(items, work->entries[n].itemId));
         BillboardActor_GetTexDimensions(size, &width, &height);
         work->entries[n].material =
             BillboardActorScene_AddMaterialExistTex(work->billboardActor, texKey, plttKey, 0, size, width, height);
-        palette = GFL_G3DResGetTexPaletteData(res);
+        palette = GFL_G3DResourceGetTexPaletteData(res);
         for (j = 0; j < plttSize / 2; j++) {
             u16 color = palette[j];
             u8 b = (color & GX_RGB_B_MASK) >> GX_RGB_B_SHIFT;
@@ -946,16 +946,16 @@ static void DressUpFitting_InitItems(DressUpFittingWork *work) {
             g >>= 3;
             palette[j] = GX_RGB(r, g, b);
         }
-        file = GFL_G3DResGetResData(res);
-        tex = GFL_G3DResGetTexData(res);
+        file = GFL_G3DResourceGetResourceData(res);
+        tex = GFL_G3DResourceGetTexData(res);
         NNS_G3dPlttSetPlttKey(tex, dimPlttKey);
         DC_FlushRange(file, file->fileSize);
         NNS_G3dPlttLoad(tex, TRUE);
         work->entries[n].dimMaterial =
             BillboardActorScene_AddMaterialExistTex(work->billboardActor, texKey, dimPlttKey, 0, size, width, height);
-        MusItemDraw_FreeTexResource(res);
+        MusicalItemDraw_FreeTexResource(res);
     }
-    DressUpFitting_SortEntries(work, DUP_FITTING_CATEGORY_ORIGINAL, 0);
+    DressUpFitting_SortEntries(work, DRESS_UP_FITTING_CATEGORY_ORIGINAL, 0);
     work->carouselList = DressUpFittingItemList_Create(work->heapId, DRESS_UP_FITTING_RING_PROPS);
     work->stageList = DressUpFittingItemList_Create(work->heapId, 128);
     work->wornList = DressUpFittingItemList_Create(work->heapId, 9);
@@ -966,7 +966,7 @@ static void DressUpFitting_InitItems(DressUpFittingWork *work) {
             DressUpFittingItemNode_Create(work->heapId, work->itemSystem, &work->entries[k], &pos);
 
         DressUpFittingItemList_AddTail(work->carouselList, node);
-        MusItemDraw_SetUseOffset(work->itemSystem, DressUpFittingItemNode_GetDraw(node), FALSE);
+        MusicalItemDraw_SetUseOffset(work->itemSystem, DressUpFittingItemNode_GetDraw(node), FALSE);
     }
     {
         VecFx32 pos = { 0, 0, 0 };
@@ -976,19 +976,19 @@ static void DressUpFitting_InitItems(DressUpFittingWork *work) {
         G3DResource *res;
 
         work->shadowItemId = 0;
-        size = MusItemData_GetTexSize(MusItemData_GetItem(items, work->shadowItemId));
+        size = MusicalItemData_GetTexSize(MusicalItemData_GetItem(items, work->shadowItemId));
         BillboardActor_GetTexDimensions(size, &width, &height);
-        res = MusItemDraw_LoadTexResource(work->shadowItemId);
-        GFL_G3DResUploadTexData(res);
+        res = MusicalItemDraw_LoadTexResource(work->shadowItemId);
+        GFL_G3DResourceUploadTexData(res);
         work->shadowMaterial =
-            BillboardActorScene_AddMaterialExistTex(work->billboardActor, GFL_G3DResGetTexVRAMHandle(res),
-                                                    GFL_G3DResGetPltVRAMHandle(res), 0, size, width, height);
+            BillboardActorScene_AddMaterialExistTex(work->billboardActor, GFL_G3DResourceGetTexVRAMHandle(res),
+                                                    GFL_G3DResourceGetPltVRAMHandle(res), 0, size, width, height);
         work->shadowDraw =
-            MusItemDraw_AddItemWithMaterial(work->itemSystem, work->shadowItemId, work->shadowMaterial, &pos);
-        MusItemDraw_SetVisible(work->itemSystem, work->shadowDraw, FALSE);
-        MusItemDraw_SetSize(work->itemSystem, work->shadowDraw, FX32_ONE, FX32_ONE);
-        MusItemDraw_SetShadowPalette(work->itemSystem, work->shadowDraw, res);
-        MusItemDraw_FreeTexResource(res);
+            MusicalItemDraw_AddItemWithMaterial(work->itemSystem, work->shadowItemId, work->shadowMaterial, &pos);
+        MusicalItemDraw_SetVisible(work->itemSystem, work->shadowDraw, FALSE);
+        MusicalItemDraw_SetSize(work->itemSystem, work->shadowDraw, FX32_ONE, FX32_ONE);
+        MusicalItemDraw_SetShadowPalette(work->itemSystem, work->shadowDraw, res);
+        MusicalItemDraw_FreeTexResource(res);
     }
     work->badgeMaterial =
         BillboardActorScene_AddMaterialArcTex(work->billboardActor, ARCID_MUSICAL_SHOT, 25, 2, 0x22, 32, 32);
@@ -1036,7 +1036,7 @@ static void DressUpFitting_AddStageItem(DressUpFittingWork *work, u16 itemId) {
         node = DressUpFittingItemNode_Create(work->heapId, work->itemSystem, entry, &vec);
         DressUpFittingItemList_AddTail(work->stageList, node);
         DressUpFittingItemNode_SetPosition(node, &pos);
-        MusItemDraw_SetSize(work->itemSystem, DressUpFittingItemNode_GetDraw(node), FX32_ONE, FX32_ONE);
+        MusicalItemDraw_SetSize(work->itemSystem, DressUpFittingItemNode_GetDraw(node), FX32_ONE, FX32_ONE);
         entry->used = TRUE;
     }
 }
@@ -1073,7 +1073,7 @@ static void DressUpFitting_FreeItems(DressUpFittingWork *work) {
         BillboardActorScene_ClearActorMaterial(work->billboardActor, work->badgeActors[i]);
     }
     BillboardActorScene_FreeMaterial(work->billboardActor, work->badgeMaterial);
-    MusItemDraw_DelItem(work->itemSystem, work->shadowDraw);
+    MusicalItemDraw_DelItem(work->itemSystem, work->shadowDraw);
     BillboardActorScene_FreeMaterial(work->billboardActor, work->shadowMaterial);
     for (i = 0; i < work->entryCount; i++) {
         BillboardActorScene_FreeMaterial(work->billboardActor, work->entries[i].material);
@@ -1083,7 +1083,7 @@ static void DressUpFitting_FreeItems(DressUpFittingWork *work) {
     DressUpFittingItemList_Free(work->stageList);
     DressUpFittingItemList_Free(work->wornList);
     DressUpFittingItemList_Free(work->returnList);
-    MusItemDraw_TermSystem(work->itemSystem);
+    MusicalItemDraw_TermSystem(work->itemSystem);
 }
 
 static void DressUpFitting_UpdateDress(DressUpFittingWork *work) {
@@ -1130,11 +1130,11 @@ static DressUpFittingItemNode *DressUpFitting_UpdateCarousel(DressUpFittingWork 
     if (delta > 2500 || delta < -2500) {
         if (work->soundCooldown == 0) {
             work->soundCooldown = 30;
-            GFL_SndSEPlay(SEQ_SE_MSCL_03);
+            GFL_SoundSEPlay(SEQ_SE_MSCL_03);
         }
     }
     for (; node != NULL; node = DressUpFittingItemNode_GetNext(node), i++) {
-        MusItemDraw *draw;
+        MusicalItemDraw *draw;
         u16 a;
         s32 x;
         s32 y;
@@ -1183,26 +1183,26 @@ static DressUpFittingItemNode *DressUpFitting_UpdateCarousel(DressUpFittingWork 
         vec.y = y + offsetY;
         // The cast keeps the two constants apart, as the original has them
         vec.z = (fx32)(0x8000 - a) + 0x14000;
-        MusItemDraw_SetPosition(work->itemSystem, draw, &vec);
-        MusItemDraw_SetRotation(work->itemSystem, draw, tilt);
+        MusicalItemDraw_SetPosition(work->itemSystem, draw, &vec);
+        MusicalItemDraw_SetRotation(work->itemSystem, draw, tilt);
         DressUpFittingItemNode_SetPosition(node, &pt);
         if (a < DRESS_UP_FITTING_SCALE_ANGLES[0]) {
             scale = FX32_ONE;
-            MusItemDraw_SetSize(work->itemSystem, draw, FX32_ONE, FX32_ONE);
-            MusItemDraw_SetVisible(work->itemSystem, draw, TRUE);
+            MusicalItemDraw_SetSize(work->itemSystem, draw, FX32_ONE, FX32_ONE);
+            MusicalItemDraw_SetVisible(work->itemSystem, draw, TRUE);
             DressUpFittingItemNode_SetScale(node, FX32_ONE);
         } else if (a < DRESS_UP_FITTING_SCALE_ANGLES[1]) {
             scale = ((u16)(DRESS_UP_FITTING_SCALE_ANGLES[1] - a) << 11) / 0x2e00 + 0x800;
-            MusItemDraw_SetSize(work->itemSystem, draw, scale, scale);
-            MusItemDraw_SetVisible(work->itemSystem, draw, TRUE);
+            MusicalItemDraw_SetSize(work->itemSystem, draw, scale, scale);
+            MusicalItemDraw_SetVisible(work->itemSystem, draw, TRUE);
             DressUpFittingItemNode_SetScale(node, scale);
         } else if (a < DRESS_UP_FITTING_SCALE_ANGLES[2]) {
             scale = ((u16)(DRESS_UP_FITTING_SCALE_ANGLES[2] - a) << 11) / 0xae0;
-            MusItemDraw_SetSize(work->itemSystem, draw, scale, scale);
-            MusItemDraw_SetVisible(work->itemSystem, draw, TRUE);
+            MusicalItemDraw_SetSize(work->itemSystem, draw, scale, scale);
+            MusicalItemDraw_SetVisible(work->itemSystem, draw, TRUE);
             DressUpFittingItemNode_SetScale(node, scale);
         } else {
-            MusItemDraw_SetVisible(work->itemSystem, draw, FALSE);
+            MusicalItemDraw_SetVisible(work->itemSystem, draw, FALSE);
             DressUpFittingItemNode_SetScale(node, 0);
             scale = 0;
         }
@@ -1213,7 +1213,7 @@ static DressUpFittingItemNode *DressUpFitting_UpdateCarousel(DressUpFittingWork 
             badgePosition.x = vec.x / 16;
             badgePosition.y = (192 * FX32_ONE - (vec.y + 0x8000)) / 16;
             badgePosition.z = vec.z + 192 * FX32_ONE / 512;
-            BillboardActorScene_SetActorPos(work->billboardActor, work->badgeActors[i], &badgePosition);
+            BillboardActorScene_SetActorPosition(work->billboardActor, work->badgeActors[i], &badgePosition);
             BillboardActorScene_SetActorScale(work->billboardActor, work->badgeActors[i], &scale, &scale);
             BillboardActorScene_SetActorHidden(work->billboardActor, work->badgeActors[i], &shown);
         } else {
@@ -1229,12 +1229,12 @@ static void DressUpFitting_RefreshCarouselItems(DressUpFittingWork *work) {
     for (node = DressUpFittingItemList_GetHead(work->carouselList); node != NULL;
          node = DressUpFittingItemNode_GetNext(node)) {
         DressUpFittingItemEntry *entry = DressUpFittingItemNode_GetEntry(node);
-        MusItemDraw *draw = DressUpFittingItemNode_GetDraw(node);
+        MusicalItemDraw *draw = DressUpFittingItemNode_GetDraw(node);
 
         if (entry->used == TRUE) {
-            MusItemDraw_ChangeItem(work->itemSystem, draw, entry->itemId, entry->dimMaterial);
+            MusicalItemDraw_ChangeItem(work->itemSystem, draw, entry->itemId, entry->dimMaterial);
         } else {
-            MusItemDraw_ChangeItem(work->itemSystem, draw, entry->itemId, entry->material);
+            MusicalItemDraw_ChangeItem(work->itemSystem, draw, entry->itemId, entry->material);
         }
     }
 }
@@ -1295,7 +1295,7 @@ static void DressUpFitting_UpdateInput(DressUpFittingWork *work) {
             work->touchX < 160) {
             work->state = DRESS_UP_FITTING_STATE_CONFIRM_IN;
             work->transition = 0;
-            GFL_SndSEPlay(SEQ_SE_MSCL_01);
+            GFL_SoundSEPlay(SEQ_SE_MSCL_01);
             DressUpFitting_ShowTouchEffect(work);
         }
     } else {
@@ -1377,7 +1377,7 @@ static void DressUpFitting_UpdateCarouselDrag(DressUpFittingWork *work, s16 x, s
         }
         if (work->touchStart == TRUE && hit == TRUE && work->heldNode == NULL) {
             work->holdState = DRESS_UP_FITTING_HOLD_RING;
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         }
     }
     if (work->dragging == TRUE) {
@@ -1426,7 +1426,7 @@ static BOOL DressUpFitting_PickFromList(DressUpFittingWork *work, DressUpFitting
 
             work->holdState = DRESS_UP_FITTING_HOLD_PULLED;
             work->heldNode = node;
-            GFL_SndSEPlay(SEQ_SE_MSCL_02);
+            GFL_SoundSEPlay(SEQ_SE_MSCL_02);
             work->holdKind = kind;
             work->holdOrigin.x = pos->x;
             work->holdOrigin.y = pos->y;
@@ -1439,7 +1439,7 @@ static BOOL DressUpFitting_PickFromList(DressUpFittingWork *work, DressUpFitting
 static void DressUpFitting_UpdateHeldItem(DressUpFittingWork *work, BOOL playSound) {
     u16 distance = 12;
     VecFx32 vec = { 0, 0, FX32_CONST(70) };
-    MusItemDraw *draw;
+    MusicalItemDraw *draw;
     s32 oldHover = work->hoverPosition;
     DressUpFittingPoint target;
     DressUpFittingPoint touch;
@@ -1452,13 +1452,13 @@ static void DressUpFitting_UpdateHeldItem(DressUpFittingWork *work, BOOL playSou
     touch.y = work->touchY - 112;
     work->hoverPosition = DressUpFitting_FindNearestEquipPosition(work, draw, &touch.x, &distance);
     if (work->hoverPosition != DRESS_UP_FITTING_EQUIP_NONE) {
-        MusPokeDrawEquipPos *equip = MusPokeDraw_GetEquipPos(work->poke, work->hoverPosition);
+        MusicalPokemonDrawEquipPosition *equip = MusicalPokemonDraw_GetEquipPosition(work->poke, work->hoverPosition);
 
         target.x = (s32)FX_FX32_TO_F32(equip->info.pos.x + equip->info.offset.x) + 128;
         target.y = (s32)FX_FX32_TO_F32(equip->info.pos.y + equip->info.offset.y) + 96;
         rotation = equip->info.cellRotation;
-        MusItemDraw_SetUseOffset(work->itemSystem, draw, TRUE);
-        if (MusItemDraw_UsesLowerDrawDepth(draw) == TRUE) {
+        MusicalItemDraw_SetUseOffset(work->itemSystem, draw, TRUE);
+        if (MusicalItemDraw_UsesLowerDrawDepth(draw) == TRUE) {
             vec.z = 26 * FX32_ONE;
         }
         if (DressUpFitting_HasWornInCategory(work, work->hoverPosition) == FALSE) {
@@ -1468,20 +1468,20 @@ static void DressUpFitting_UpdateHeldItem(DressUpFittingWork *work, BOOL playSou
         }
         DressUpFittingItemNode_SetEquipPosition(work->heldNode, work->hoverPosition);
         if (oldHover != work->hoverPosition && playSound == TRUE) {
-            GFL_SndSEPlay(SEQ_SE_MSCL_06);
+            GFL_SoundSEPlay(SEQ_SE_MSCL_06);
         }
     } else {
         work->hoverPosition = DRESS_UP_FITTING_EQUIP_NONE;
         target.x = work->touchX;
         target.y = work->touchY;
-        MusItemDraw_SetUseOffset(work->itemSystem, draw, FALSE);
+        MusicalItemDraw_SetUseOffset(work->itemSystem, draw, FALSE);
     }
     vec.x = FX32_CONST(target.x);
     vec.y = FX32_CONST(target.y);
-    MusItemDraw_SetPosition(work->itemSystem, draw, &vec);
+    MusicalItemDraw_SetPosition(work->itemSystem, draw, &vec);
     DressUpFittingItemNode_SetPosition(work->heldNode, &target);
-    MusItemDraw_SetRotation(work->itemSystem, DressUpFittingItemNode_GetDraw(work->heldNode), rotation);
-    MusItemDraw_GetSize(work->itemSystem, draw, &scaleX, &scaleY);
+    MusicalItemDraw_SetRotation(work->itemSystem, DressUpFittingItemNode_GetDraw(work->heldNode), rotation);
+    MusicalItemDraw_GetSize(work->itemSystem, draw, &scaleX, &scaleY);
     if (scaleX < FX32_ONE || scaleY < FX32_ONE) {
         scaleX += 0x19a;
         scaleY += 0x19a;
@@ -1491,7 +1491,7 @@ static void DressUpFitting_UpdateHeldItem(DressUpFittingWork *work, BOOL playSou
         if (scaleY > FX32_ONE) {
             scaleY = FX32_ONE;
         }
-        MusItemDraw_SetSize(work->itemSystem, draw, scaleX, scaleY);
+        MusicalItemDraw_SetSize(work->itemSystem, draw, scaleX, scaleY);
     }
 }
 
@@ -1500,8 +1500,8 @@ static void DressUpFitting_PullOffCopy(DressUpFittingWork *work) {
     DressUpFittingItemEntry *entry = DressUpFittingItemNode_GetEntry(work->heldNode);
     DressUpFittingPoint touch;
     DressUpFittingItemNode *node;
-    MusItemDraw *srcDraw;
-    MusItemDraw *newDraw;
+    MusicalItemDraw *srcDraw;
+    MusicalItemDraw *newDraw;
     s16 size[2];
     DressUpFittingPoint *origin;
 
@@ -1514,9 +1514,9 @@ static void DressUpFitting_PullOffCopy(DressUpFittingWork *work) {
     DressUpFittingItemNode_SetPosition(node, &touch);
     srcDraw = DressUpFittingItemNode_GetDraw(work->heldNode);
     newDraw = DressUpFittingItemNode_GetDraw(node);
-    MusItemDraw_GetSize(work->itemSystem, srcDraw, &size[1], &size[0]);
-    MusItemDraw_SetSize(work->itemSystem, newDraw, size[1], size[0]);
-    MusItemDraw_SetUseOffset(work->itemSystem, newDraw, FALSE);
+    MusicalItemDraw_GetSize(work->itemSystem, srcDraw, &size[1], &size[0]);
+    MusicalItemDraw_SetSize(work->itemSystem, newDraw, size[1], size[0]);
+    MusicalItemDraw_SetUseOffset(work->itemSystem, newDraw, FALSE);
     origin = DressUpFittingItemNode_GetPosition(work->heldNode);
     work->holdKind = DRESS_UP_FITTING_FROM_RING;
     work->holdOrigin.x = origin->x;
@@ -1526,25 +1526,25 @@ static void DressUpFitting_PullOffCopy(DressUpFittingWork *work) {
     work->holdKind = DRESS_UP_FITTING_FROM_RING;
     entry->used = TRUE;
     DressUpFitting_RefreshCarouselItems(work);
-    GFL_SndSEPlay(SEQ_SE_MSCL_04);
+    GFL_SoundSEPlay(SEQ_SE_MSCL_04);
 }
 
 static void DressUpFitting_RaiseHeldItem(DressUpFittingWork *work) {
     s32 z = 10 * FX32_ONE;
-    MusItemDraw *draw = DressUpFittingItemNode_GetDraw(work->heldNode);
+    MusicalItemDraw *draw = DressUpFittingItemNode_GetDraw(work->heldNode);
     DressUpFittingItemNode *node;
     VecFx32 pos;
 
     DressUpFittingItemList_Remove(work->stageList, work->heldNode);
     DressUpFittingItemList_AddHead(work->stageList, work->heldNode);
-    MusItemDraw_SetSize(work->itemSystem, draw, FX32_ONE, FX32_ONE);
+    MusicalItemDraw_SetSize(work->itemSystem, draw, FX32_ONE, FX32_ONE);
     for (node = DressUpFittingItemList_GetHead(work->stageList); node != NULL;
          node = DressUpFittingItemNode_GetNext(node)) {
-        MusItemDraw *nodeDraw = DressUpFittingItemNode_GetDraw(node);
+        MusicalItemDraw *nodeDraw = DressUpFittingItemNode_GetDraw(node);
 
-        MusItemDraw_GetPosition(work->itemSystem, nodeDraw, &pos);
+        MusicalItemDraw_GetPosition(work->itemSystem, nodeDraw, &pos);
         pos.z = z;
-        MusItemDraw_SetPosition(work->itemSystem, nodeDraw, &pos);
+        MusicalItemDraw_SetPosition(work->itemSystem, nodeDraw, &pos);
         z -= FX32_ONE / 4;
     }
 }
@@ -1554,7 +1554,7 @@ static void DressUpFitting_StartReturn(DressUpFittingWork *work, BOOL unused) {
     DressUpFittingItemEntry *entry;
     DressUpFittingItemNode *node;
     DressUpFittingItemNode *found;
-    MusItemDraw *draw;
+    MusicalItemDraw *draw;
 
     DressUpFittingItemNode_GetDraw(work->heldNode);
     draw = DressUpFittingItemNode_GetDraw(work->heldNode);
@@ -1568,8 +1568,8 @@ static void DressUpFitting_StartReturn(DressUpFittingWork *work, BOOL unused) {
     vec.x = FX32_CONST(work->holdOrigin.x);
     vec.y = FX32_CONST(work->holdOrigin.y);
     DressUpFittingItemNode_SetOrigin(work->heldNode, &touch);
-    MusItemDraw_SetPosition(work->itemSystem, draw, &vec);
-    MusItemDraw_SetSize(work->itemSystem, draw, FX32_ONE, FX32_ONE);
+    MusicalItemDraw_SetPosition(work->itemSystem, draw, &vec);
+    MusicalItemDraw_SetSize(work->itemSystem, draw, FX32_ONE, FX32_ONE);
     DressUpFittingItemNode_SetScale(work->heldNode, FX32_ONE);
     found = NULL;
     for (node = DressUpFittingItemList_GetHead(work->carouselList); node != NULL && found == NULL;
@@ -1592,7 +1592,7 @@ static void DressUpFitting_StartReturn(DressUpFittingWork *work, BOOL unused) {
     DressUpFittingItemNode_SetFrames(work->heldNode, 10);
     entry->used = FALSE;
     DressUpFitting_RefreshCarouselItems(work);
-    GFL_SndSEPlay(SEQ_SE_MSCL_05);
+    GFL_SoundSEPlay(SEQ_SE_MSCL_05);
 }
 
 // Sets how deep a worn prop is drawn: its layer, and its place among the worn props
@@ -1601,67 +1601,67 @@ static inline void DressUpFitting_SetWornDepth(VecFx32 *pos, s32 z, s32 layer) {
 }
 
 static void DressUpFitting_WearItem(DressUpFittingWork *work) {
-    MusItemDraw *heldDraw;
+    MusicalItemDraw *heldDraw;
     DressUpFittingItemNode *node;
     s32 z;
 
     DressUpFittingItemNode_GetDraw(work->heldNode);
     heldDraw = DressUpFittingItemNode_GetDraw(work->heldNode);
     if (DressUpFitting_HasWornInCategory(work, work->hoverPosition) == TRUE) {
-        s32 category = MusItemData_GetPosGroup(work->hoverPosition);
+        s32 category = MusicalItemData_GetPositionGroup(work->hoverPosition);
         DressUpFittingItemNode *other;
 
         for (other = DressUpFittingItemList_GetHead(work->wornList); other != NULL;
              other = DressUpFittingItemNode_GetNext(other)) {
-            if (category == MusItemData_GetPosGroup(DressUpFittingItemNode_GetEquipPosition(other))) {
+            if (category == MusicalItemData_GetPositionGroup(DressUpFittingItemNode_GetEquipPosition(other))) {
                 break;
             }
         }
         if (other != NULL) {
             VecFx32 vec = { 0, 0, FX32_CONST(70) };
-            MusItemDraw *otherDraw = DressUpFittingItemNode_GetDraw(other);
+            MusicalItemDraw *otherDraw = DressUpFittingItemNode_GetDraw(other);
             DressUpFittingPoint pt;
             s32 offset[2];
-            DressUpFittingPoint *prevPos;
+            DressUpFittingPoint *previousPosition;
             VecFx32 nodePosition;
 
-            MusItemDraw_GetItemOffset(otherDraw, offset);
+            MusicalItemDraw_GetItemOffset(otherDraw, offset);
             DressUpFitting_GetRandomStagePosition(work, &pt);
             pt.x += offset[0];
             pt.y += offset[1];
             DressUpFittingItemList_Remove(work->wornList, other);
             DressUpFittingItemList_AddHead(work->stageList, other);
-            prevPos = DressUpFittingItemNode_GetPosition(other);
+            previousPosition = DressUpFittingItemNode_GetPosition(other);
             vec.x = FX32_CONST(pt.x);
             vec.y = FX32_CONST(pt.y);
-            DressUpFittingItemNode_SetOrigin(other, prevPos);
-            MusItemDraw_SetPosition(work->itemSystem, otherDraw, &vec);
-            MusItemDraw_SetRotation(work->itemSystem, otherDraw, 0);
+            DressUpFittingItemNode_SetOrigin(other, previousPosition);
+            MusicalItemDraw_SetPosition(work->itemSystem, otherDraw, &vec);
+            MusicalItemDraw_SetRotation(work->itemSystem, otherDraw, 0);
             DressUpFittingItemNode_SetPosition(other, &pt);
             DressUpFittingItemNode_SetFrames(other, 10);
             z = 0;
             for (node = DressUpFittingItemList_GetHead(work->stageList); node != NULL;
                  node = DressUpFittingItemNode_GetNext(node)) {
-                MusItemDraw *nodeDraw = DressUpFittingItemNode_GetDraw(node);
+                MusicalItemDraw *nodeDraw = DressUpFittingItemNode_GetDraw(node);
 
-                MusItemDraw_GetPosition(work->itemSystem, nodeDraw, &nodePosition);
+                MusicalItemDraw_GetPosition(work->itemSystem, nodeDraw, &nodePosition);
                 nodePosition.z = z;
-                MusItemDraw_SetPosition(work->itemSystem, nodeDraw, &nodePosition);
+                MusicalItemDraw_SetPosition(work->itemSystem, nodeDraw, &nodePosition);
                 z -= FX32_ONE / 4;
             }
         }
     }
     DressUpFittingItemList_Remove(work->stageList, work->heldNode);
     DressUpFittingItemList_AddHead(work->wornList, work->heldNode);
-    MusItemDraw_SetSize(work->itemSystem, heldDraw, FX32_ONE, FX32_ONE);
+    MusicalItemDraw_SetSize(work->itemSystem, heldDraw, FX32_ONE, FX32_ONE);
     DressUpFittingItemNode_SetEquipPosition(work->heldNode, work->hoverPosition);
     for (node = DressUpFittingItemList_GetHead(work->wornList), z = 0; node != NULL;
          node = DressUpFittingItemNode_GetNext(node)) {
-        MusItemDraw *nodeDraw = DressUpFittingItemNode_GetDraw(node);
+        MusicalItemDraw *nodeDraw = DressUpFittingItemNode_GetDraw(node);
         VecFx32 nodePosition;
 
-        MusItemDraw_GetPosition(work->itemSystem, nodeDraw, &nodePosition);
-        if (MusItemDraw_UsesLowerDrawDepth(nodeDraw) == TRUE) {
+        MusicalItemDraw_GetPosition(work->itemSystem, nodeDraw, &nodePosition);
+        if (MusicalItemDraw_UsesLowerDrawDepth(nodeDraw) == TRUE) {
             DressUpFitting_SetWornDepth(&nodePosition, z, 0x66);
         } else if (DressUpFittingItemNode_GetEquipPosition(node) == 7 ||
                    DressUpFittingItemNode_GetEquipPosition(node) == 8) {
@@ -1669,7 +1669,7 @@ static void DressUpFitting_WearItem(DressUpFittingWork *work) {
         } else {
             DressUpFitting_SetWornDepth(&nodePosition, z, 0xca);
         }
-        MusItemDraw_SetPosition(work->itemSystem, nodeDraw, &nodePosition);
+        MusicalItemDraw_SetPosition(work->itemSystem, nodeDraw, &nodePosition);
         z -= FX32_ONE / 4;
     }
 }
@@ -1677,7 +1677,7 @@ static void DressUpFitting_WearItem(DressUpFittingWork *work) {
 static void DressUpFitting_ReleaseHeld(DressUpFittingWork *work) {
     if (work->holdKind == DRESS_UP_FITTING_FROM_STAGE) {
         VecFx32 vec = { 0, 0, FX32_CONST(70) };
-        MusItemDraw *draw = DressUpFittingItemNode_GetDraw(work->heldNode);
+        MusicalItemDraw *draw = DressUpFittingItemNode_GetDraw(work->heldNode);
         DressUpFittingPoint touch;
 
         touch.x = work->touchX;
@@ -1685,15 +1685,15 @@ static void DressUpFitting_ReleaseHeld(DressUpFittingWork *work) {
         vec.x = FX32_CONST(work->holdOrigin.x);
         vec.y = FX32_CONST(work->holdOrigin.y);
         DressUpFittingItemNode_SetOrigin(work->heldNode, &touch);
-        MusItemDraw_SetPosition(work->itemSystem, draw, &vec);
+        MusicalItemDraw_SetPosition(work->itemSystem, draw, &vec);
         DressUpFittingItemNode_SetPosition(work->heldNode, &work->holdOrigin);
         DressUpFittingItemNode_SetFrames(work->heldNode, 10);
         DressUpFitting_RaiseHeldItem(work);
     } else if (work->holdKind == DRESS_UP_FITTING_FROM_POKEMON) {
         VecFx32 vec;
-        MusItemDraw *draw = DressUpFittingItemNode_GetDraw(work->heldNode);
+        MusicalItemDraw *draw = DressUpFittingItemNode_GetDraw(work->heldNode);
         s32 pos = DressUpFittingItemNode_GetEquipPosition(work->heldNode);
-        MusPokeDrawEquipPos *equip = MusPokeDraw_GetEquipPos(work->poke, pos);
+        MusicalPokemonDrawEquipPosition *equip = MusicalPokemonDraw_GetEquipPosition(work->poke, pos);
         DressUpFittingPoint touch;
         DressUpFittingPoint target;
         u16 rotation;
@@ -1703,7 +1703,7 @@ static void DressUpFitting_ReleaseHeld(DressUpFittingWork *work) {
         target.y = (s32)FX_FX32_TO_F32(equip->info.pos.y + equip->info.offset.y) + 96;
         vec.x = FX32_CONST(target.x);
         vec.y = FX32_CONST(target.y);
-        if (MusItemDraw_UsesLowerDrawDepth(draw) == TRUE) {
+        if (MusicalItemDraw_UsesLowerDrawDepth(draw) == TRUE) {
             base = 0x66;
         } else if (DressUpFittingItemNode_GetEquipPosition(work->heldNode) == 7 ||
                    DressUpFittingItemNode_GetEquipPosition(work->heldNode) == 8) {
@@ -1713,9 +1713,9 @@ static void DressUpFitting_ReleaseHeld(DressUpFittingWork *work) {
         }
         vec.z = base << 10;
         rotation = equip->info.cellRotation;
-        MusItemDraw_SetUseOffset(work->itemSystem, draw, TRUE);
-        MusItemDraw_SetPosition(work->itemSystem, draw, &vec);
-        MusItemDraw_SetRotation(work->itemSystem, DressUpFittingItemNode_GetDraw(work->heldNode), rotation);
+        MusicalItemDraw_SetUseOffset(work->itemSystem, draw, TRUE);
+        MusicalItemDraw_SetPosition(work->itemSystem, draw, &vec);
+        MusicalItemDraw_SetRotation(work->itemSystem, DressUpFittingItemNode_GetDraw(work->heldNode), rotation);
         DressUpFittingItemNode_SetPosition(work->heldNode, &target);
         touch.x = work->touchX;
         touch.y = work->touchY;
@@ -1725,7 +1725,7 @@ static void DressUpFitting_ReleaseHeld(DressUpFittingWork *work) {
         DressUpFitting_WearItem(work);
         work->hoverPosition = DRESS_UP_FITTING_EQUIP_NONE;
     } else if (work->holdKind == DRESS_UP_FITTING_FROM_RING) {
-        MusItemDraw *draw;
+        MusicalItemDraw *draw;
         DressUpFittingPoint touch;
 
         DressUpFittingItemNode_GetOrigin(work->heldNode);
@@ -1738,7 +1738,7 @@ static void DressUpFitting_ReleaseHeld(DressUpFittingWork *work) {
         vec.x = FX32_CONST(work->holdOrigin.x);
         vec.y = FX32_CONST(work->holdOrigin.y);
         DressUpFittingItemNode_SetOrigin(work->heldNode, &touch);
-        MusItemDraw_SetPosition(work->itemSystem, draw, &vec);
+        MusicalItemDraw_SetPosition(work->itemSystem, draw, &vec);
         DressUpFitting_StartReturn(work, TRUE);
     } else {
         DressUpFitting_StartReturn(work, FALSE);
@@ -1757,13 +1757,13 @@ static BOOL DressUpFitting_SelectCategory(DressUpFittingWork *work) {
     touch[1] = work->touchY - 112;
     pos = DressUpFitting_FindNearestEquipPosition(work, NULL, touch, &distance);
     if (pos != DRESS_UP_FITTING_EQUIP_NONE) {
-        category = MusItemData_GetPosGroup(pos);
-        if (category == DUP_FITTING_CATEGORY_ARM_2) {
-            category = DUP_FITTING_CATEGORY_ARM;
+        category = MusicalItemData_GetPositionGroup(pos);
+        if (category == DRESS_UP_FITTING_CATEGORY_ARM_2) {
+            category = DRESS_UP_FITTING_CATEGORY_ARM;
         }
         if (category == work->category) {
-            DressUpFitting_SortEntries(work, DUP_FITTING_CATEGORY_ORIGINAL, index);
-            work->category = DUP_FITTING_CATEGORY_ORIGINAL;
+            DressUpFitting_SortEntries(work, DRESS_UP_FITTING_CATEGORY_ORIGINAL, index);
+            work->category = DRESS_UP_FITTING_CATEGORY_ORIGINAL;
         } else {
             DressUpFitting_SortEntries(work, category, index);
             work->category = category;
@@ -1776,7 +1776,7 @@ static BOOL DressUpFitting_SelectCategory(DressUpFittingWork *work) {
             work->scrollTarget += DRESS_UP_FITTING_RING_STEP;
         }
         DressUpFitting_UpdateCarousel(work, work->angle, 0, 72, 48);
-        GFL_SndSEPlay(SEQ_SE_MSCL_07);
+        GFL_SoundSEPlay(SEQ_SE_MSCL_07);
         return TRUE;
     }
     return category;
@@ -1834,19 +1834,19 @@ static void DressUpFitting_UpdateTilt(DressUpFittingWork *work) {
 }
 
 static BOOL DressUpFitting_HasWornInCategory(DressUpFittingWork *work, s32 pos) {
-    s32 category = MusItemData_GetPosGroup(pos);
+    s32 category = MusicalItemData_GetPositionGroup(pos);
     DressUpFittingItemNode *node;
 
     for (node = DressUpFittingItemList_GetHead(work->wornList); node != NULL;
          node = DressUpFittingItemNode_GetNext(node)) {
-        if (category == MusItemData_GetPosGroup(DressUpFittingItemNode_GetEquipPosition(node))) {
+        if (category == MusicalItemData_GetPositionGroup(DressUpFittingItemNode_GetEquipPosition(node))) {
             return TRUE;
         }
     }
     return FALSE;
 }
 
-static s32 DressUpFitting_FindNearestEquipPosition(DressUpFittingWork *work, MusItemDraw *draw, const s32 *pos,
+static s32 DressUpFitting_FindNearestEquipPosition(DressUpFittingWork *work, MusicalItemDraw *draw, const s32 *pos,
                                                    u16 *distance) {
     u16 best = *distance * *distance;
     DressUpFittingEquipPosition result = DRESS_UP_FITTING_EQUIP_NONE;
@@ -1854,14 +1854,14 @@ static s32 DressUpFitting_FindNearestEquipPosition(DressUpFittingWork *work, Mus
 
     for (i = DRESS_UP_FITTING_EQUIP_FIRST; i < DRESS_UP_FITTING_EQUIP_MAX; i++) {
         BOOL canEquip;
-        MusPokeDrawEquipPos *equip;
+        MusicalPokemonDrawEquipPosition *equip;
 
         if (draw == NULL) {
             canEquip = TRUE;
         } else {
-            canEquip = MusItemDraw_CanEquipPos(draw, i);
+            canEquip = MusicalItemDraw_CanEquipPosition(draw, i);
         }
-        equip = MusPokeDraw_GetEquipPos(work->poke, i);
+        equip = MusicalPokemonDraw_GetEquipPosition(work->poke, i);
         if (equip->valid == TRUE && canEquip == TRUE) {
             // The position's screen coordinates (+128, +96), relative to the touch origin the callers subtract
             // (128, 112). The folded +0 is the original's `adds r0, r0, #0`
@@ -1902,7 +1902,7 @@ static void DressUpFitting_UpdateReturning(DressUpFittingWork *work) {
     DressUpFittingItemNode *node;
     u16 frames;
     DressUpFittingItemNode *cur;
-    MusItemDraw *draw;
+    MusicalItemDraw *draw;
     DressUpFittingPoint *origin;
     DressUpFittingPoint *pos;
     s16 baseScale;
@@ -1924,11 +1924,11 @@ static void DressUpFitting_UpdateReturning(DressUpFittingWork *work) {
             s16 scale = baseScale + (FX32_ONE - baseScale) * frames / 10;
             VecFx32 vec;
 
-            MusItemDraw_SetSize(work->itemSystem, draw, scale, scale);
-            MusItemDraw_GetPosition(work->itemSystem, draw, &vec);
+            MusicalItemDraw_SetSize(work->itemSystem, draw, scale, scale);
+            MusicalItemDraw_GetPosition(work->itemSystem, draw, &vec);
             DressUpFitting_GetMovePosition(&vec, origin, pos, (s32)frames);
             vec.z = FX32_CONST(70);
-            MusItemDraw_SetPosition(work->itemSystem, draw, &vec);
+            MusicalItemDraw_SetPosition(work->itemSystem, draw, &vec);
             DressUpFittingItemNode_SetFrames(cur, frames);
         } else {
             DressUpFittingItemList_Remove(work->returnList, cur);
@@ -1951,16 +1951,16 @@ static void DressUpFitting_UpdateReturning(DressUpFittingWork *work) {
             if (next != 0) {
                 VecFx32 vec;
 
-                MusItemDraw_GetPosition(work->itemSystem, draw, &vec);
+                MusicalItemDraw_GetPosition(work->itemSystem, draw, &vec);
                 DressUpFitting_GetMovePosition(&vec, from, pos, next);
-                MusItemDraw_SetPosition(work->itemSystem, draw, &vec);
+                MusicalItemDraw_SetPosition(work->itemSystem, draw, &vec);
             } else {
                 VecFx32 vec;
 
-                MusItemDraw_GetPosition(work->itemSystem, draw, &vec);
+                MusicalItemDraw_GetPosition(work->itemSystem, draw, &vec);
                 vec.x = FX32_CONST(pos->x);
                 vec.y = FX32_CONST(pos->y);
-                MusItemDraw_SetPosition(work->itemSystem, draw, &vec);
+                MusicalItemDraw_SetPosition(work->itemSystem, draw, &vec);
                 DressUpFittingItemNode_SetOrigin(node, pos);
             }
             DressUpFittingItemNode_SetFrames(node, next);
@@ -1975,12 +1975,13 @@ static void DressUpFitting_UpdateReturning(DressUpFittingWork *work) {
 
 static void DressUpFitting_UpdateShadow(DressUpFittingWork *work) {
     if (work->heldNode == NULL) {
-        MusItemDraw_SetVisible(work->itemSystem, work->shadowDraw, FALSE);
+        MusicalItemDraw_SetVisible(work->itemSystem, work->shadowDraw, FALSE);
         return;
     }
     if (work->shadowItemId == DressUpFittingItemNode_GetEntry(work->heldNode)->itemId) {
-        MusItemDraw_SetVisible(work->itemSystem, work->shadowDraw, TRUE);
-        MusItemDraw_CopyShadowPos(work->itemSystem, DressUpFittingItemNode_GetDraw(work->heldNode), work->shadowDraw);
+        MusicalItemDraw_SetVisible(work->itemSystem, work->shadowDraw, TRUE);
+        MusicalItemDraw_CopyShadowPosition(work->itemSystem, DressUpFittingItemNode_GetDraw(work->heldNode),
+                                           work->shadowDraw);
     }
 }
 
@@ -2028,8 +2029,8 @@ static void DressUpFitting_SortEntries(DressUpFittingWork *work, s32 category, u
 }
 
 static u16 DressUpFitting_GetSortKey(DressUpFittingWork *work, DressUpFittingItemEntry *entry, s32 pos) {
-    BOOL ofPosition = MusItemDraw_IsItemOfPos(work->itemSystem, entry->itemId, pos);
-    BOOL canEquip = MusItemDraw_ItemCanEquipPos(work->itemSystem, entry->itemId, pos);
+    BOOL ofPosition = MusicalItemDraw_IsItemOfPosition(work->itemSystem, entry->itemId, pos);
+    BOOL canEquip = MusicalItemDraw_ItemCanEquipPosition(work->itemSystem, entry->itemId, pos);
     s32 key;
 
     if (ofPosition == TRUE) {
@@ -2054,7 +2055,7 @@ static u16 DressUpFitting_GetSortKey(DressUpFittingWork *work, DressUpFittingIte
 
 static void DressUpFitting_UpdateTransition(DressUpFittingWork *work) {
     DressUpFittingItemNode *node;
-    ClActorPos pos;
+    CellActorPosition pos;
     s32 y;
     s32 t = work->transition;
 
@@ -2062,7 +2063,7 @@ static void DressUpFitting_UpdateTransition(DressUpFittingWork *work) {
     for (node = DressUpFittingItemList_GetHead(work->stageList); node != NULL;
          node = DressUpFittingItemNode_GetNext(node)) {
         DressUpFittingPoint *nodePosition = DressUpFittingItemNode_GetPosition(node);
-        MusItemDraw *draw = DressUpFittingItemNode_GetDraw(node);
+        MusicalItemDraw *draw = DressUpFittingItemNode_GetDraw(node);
         s16 dx = nodePosition->x - 128;
         s16 dy = nodePosition->y - 80;
         fx32 dist = FX_Sqrt(FX32_CONST(dx * dx + dy * dy));
@@ -2070,28 +2071,28 @@ static void DressUpFitting_UpdateTransition(DressUpFittingWork *work) {
         VecFx32 vec;
         fx32 radius;
 
-        MusItemDraw_GetPosition(work->itemSystem, draw, &vec);
+        MusicalItemDraw_GetPosition(work->itemSystem, draw, &vec);
         radius = dist + FX32_CONST(work->transition);
         vec.x = FX_Mul(FX_CosIdx(angle), radius) + 128 * FX32_ONE;
         radius = dist + FX32_CONST(work->transition * (2.0f / 3.0f));
         vec.y = FX_Mul(FX_SinIdx(angle), radius) + 80 * FX32_ONE;
-        MusItemDraw_SetPosition(work->itemSystem, draw, &vec);
+        MusicalItemDraw_SetPosition(work->itemSystem, draw, &vec);
     }
-    GFL_BGSysMoveBG(2, BG_MOVE_SET_Y, -work->transition);
+    GFL_BGSystemMoveBG(2, BG_MOVE_SET_Y, -work->transition);
     pos.x = 32;
     y = 192 - work->transition;
     if (y >= 64) {
         y = 64;
     }
     pos.y = y + 160;
-    ClActor_SetSurfacePos(work->buttons[0], &pos, CLACT_SURFACE_MAIN);
+    CellActor_SetSurfacePosition(work->buttons[0], &pos, CELL_ACTOR_SURFACE_MAIN);
     pos.x = 224;
     y = 192 - work->transition;
     if (y >= 64) {
         y = 64;
     }
     pos.y = y + 160;
-    ClActor_SetSurfacePos(work->buttons[1], &pos, CLACT_SURFACE_MAIN);
+    CellActor_SetSurfacePosition(work->buttons[1], &pos, CELL_ACTOR_SURFACE_MAIN);
 }
 
 static u32 DressUpFitting_UpdateConfirm(DressUpFittingWork *work) {
@@ -2107,7 +2108,7 @@ static u32 DressUpFitting_UpdateConfirm(DressUpFittingWork *work) {
     switch (hit) {
     case DRESS_UP_FITTING_CONFIRM_BUTTON_OK:
         DressUpFitting_SaveWornItems(work);
-        GFL_SndSEPlay(SEQ_SE_DECIDE3);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE3);
         DressUpFitting_ShowTouchEffect(work);
         return DRESS_UP_FITTING_CONFIRM_ACCEPTED;
     case DRESS_UP_FITTING_CONFIRM_BUTTON_BACK: {
@@ -2115,10 +2116,10 @@ static u32 DressUpFitting_UpdateConfirm(DressUpFittingWork *work) {
 
         work->state = DRESS_UP_FITTING_STATE_CONFIRM_OUT;
         work->transition = 192;
-        GFL_SndSEPlay(SEQ_SE_MSCL_21);
+        GFL_SoundSEPlay(SEQ_SE_MSCL_21);
         DressUpFitting_ResetRotations(work);
         wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-        loadPokemonNicknameToStrbuf(wordSet, 0, work->param->poke->pkm);
+        loadPokemonNicknameToStringBuffer(wordSet, 0, work->param->poke->pkm);
         DressUpFitting_PrintMessage(work, MusicalDressingRoom_Text_LetsDressUpProps, wordSet);
         GFL_WordSetSystemFree(wordSet);
         DressUpFitting_ShowTouchEffect(work);
@@ -2142,9 +2143,9 @@ static void DressUpFitting_ResetRotations(DressUpFittingWork *work) {
     for (node = DressUpFittingItemList_GetHead(work->wornList); node != NULL;
          node = DressUpFittingItemNode_GetNext(node)) {
         u16 pos = DressUpFittingItemNode_GetEquipPosition(node);
-        MusPokeDrawEquipPos *equip = MusPokeDraw_GetEquipPos(work->poke, pos);
+        MusicalPokemonDrawEquipPosition *equip = MusicalPokemonDraw_GetEquipPosition(work->poke, pos);
 
-        MusItemDraw_SetRotation(work->itemSystem, DressUpFittingItemNode_GetDraw(node), equip->info.cellRotation);
+        MusicalItemDraw_SetRotation(work->itemSystem, DressUpFittingItemNode_GetDraw(node), equip->info.cellRotation);
     }
 }
 
@@ -2182,7 +2183,7 @@ static void DressUpFitting_UpdateConfirmTouch(DressUpFittingWork *work) {
 
 static void DressUpFitting_RotateHeld(DressUpFittingWork *work) {
     u16 pos = DressUpFittingItemNode_GetEquipPosition(work->heldNode);
-    MusPokeDrawEquipPos *equip = MusPokeDraw_GetEquipPos(work->poke, pos);
+    MusicalPokemonDrawEquipPosition *equip = MusicalPokemonDraw_GetEquipPosition(work->poke, pos);
     DressUpFittingPoint *nodePosition;
     u16 angle;
     s32 x;
@@ -2210,10 +2211,10 @@ static void DressUpFitting_RotateHeld(DressUpFittingWork *work) {
         work->rotateAccum += (s16)(oldRotation - rotation);
         if (MATH_ABS(work->rotateAccum) > 0x71c) {
             work->rotateAccum = 0;
-            GFL_SndSEPlay(SEQ_SE_MSCL_08);
+            GFL_SoundSEPlay(SEQ_SE_MSCL_08);
         }
-        MusItemDraw_SetRotation(work->itemSystem, DressUpFittingItemNode_GetDraw(work->heldNode),
-                                equip->info.cellRotation + rotation);
+        MusicalItemDraw_SetRotation(work->itemSystem, DressUpFittingItemNode_GetDraw(work->heldNode),
+                                    equip->info.cellRotation + rotation);
         work->param->poke->equips[pos].rotation = rotation;
     }
     work->previousAngle = angle;
@@ -2230,7 +2231,7 @@ static void DressUpFitting_SaveWornItems(DressUpFittingWork *work) {
          node = DressUpFittingItemNode_GetNext(node), i++) {
         u16 pos = DressUpFittingItemNode_GetEquipPosition(node);
 
-        MusPokeDraw_GetEquipPos(work->poke, pos);
+        MusicalPokemonDraw_GetEquipPosition(work->poke, pos);
         saved[i].pos = pos;
         saved[i].itemId = DressUpFittingItemNode_GetEntry(node)->itemId;
         saved[i].rotation = work->param->poke->equips[pos].rotation;
@@ -2240,7 +2241,7 @@ static void DressUpFitting_SaveWornItems(DressUpFittingWork *work) {
 }
 
 static void DressUpFitting_UpdateButtons(DressUpFittingWork *work) {
-    ClActorPos pos;
+    CellActorPosition pos;
     u8 palette;
 
     pos.x = 32;
@@ -2248,19 +2249,19 @@ static void DressUpFitting_UpdateButtons(DressUpFittingWork *work) {
     if (pos.y >= 224) {
         pos.y = 224;
     }
-    ClActor_SetSurfacePos(work->buttons[0], &pos, CLACT_SURFACE_MAIN);
+    CellActor_SetSurfacePosition(work->buttons[0], &pos, CELL_ACTOR_SURFACE_MAIN);
     pos.x = 224;
     pos.y = work->confirmTimer * 2 + 160;
     if (pos.y >= 224) {
         pos.y = 224;
     }
-    ClActor_SetSurfacePos(work->buttons[1], &pos, CLACT_SURFACE_MAIN);
+    CellActor_SetSurfacePosition(work->buttons[1], &pos, CELL_ACTOR_SURFACE_MAIN);
     palette = 24 * work->confirmTimer / 60 + 4;
     if (palette >= 11) {
         palette = 3;
     }
-    GFL_BGSysSetScrPaletteNo(2, 10, 44, 12, 12, palette);
-    GFL_BGSysQueueScrLoad(2);
+    GFL_BGSystemSetScriptPaletteNumber(2, 10, 44, 12, 12, palette);
+    GFL_BGSystemQueueScriptLoad(2);
 }
 
 static void DressUpFitting_StartDemo(DressUpFittingWork *work) {
@@ -2290,7 +2291,7 @@ static void DressUpFitting_StartDemo(DressUpFittingWork *work) {
 static void DressUpFitting_EndDemo(DressUpFittingWork *work) {
     work->demo = FALSE;
     work->state = DRESS_UP_FITTING_STATE_DRESS;
-    ClActor_SetVisible(work->hand, FALSE);
+    CellActor_SetVisible(work->hand, FALSE);
     DressUpFitting_PrintPokemonName(work);
 }
 
@@ -2341,11 +2342,11 @@ static void DressUpFitting_UpdateDemo(DressUpFittingWork *work) {
         return;
     }
     {
-        ClActorPos pos;
+        CellActorPosition pos;
 
         pos.x = work->touchX;
         pos.y = work->touchY;
-        ClActor_SetSurfacePos(work->hand, &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(work->hand, &pos, CELL_ACTOR_SURFACE_MAIN);
     }
     DressUpFitting_UpdateDress(work);
 }
@@ -2356,7 +2357,7 @@ static void DressUpFitting_DemoRotate(DressUpFittingWork *work, u16 target, s32 
 
     work->touching = FALSE;
     work->touchStart = FALSE;
-    ClActor_SetVisible(work->hand, TRUE);
+    CellActor_SetVisible(work->hand, TRUE);
     step = total / frames;
     angle = (target - step * work->demoFrame + 0x10000) % 0x10000;
     work->touchX = FX_FX32_TO_F32(72 * FX_SinIdx(angle) + 128 * FX32_ONE);
@@ -2374,7 +2375,7 @@ static void DressUpFitting_DemoWait(DressUpFittingWork *work, u16 frames) {
     work->touching = FALSE;
     work->touchStart = FALSE;
     work->demoFrame++;
-    ClActor_SetVisible(work->hand, FALSE);
+    CellActor_SetVisible(work->hand, FALSE);
     if (work->demoFrame > frames) {
         work->demoFrame = 0;
         work->demoStage++;
@@ -2394,7 +2395,7 @@ static void DressUpFitting_DemoMoveHand(DressUpFittingWork *work, const DressUpF
     y = from->y + (to->y - from->y) * work->demoFrame / frames;
     work->touchX = from->x + (to->x - from->x) * work->demoFrame / frames;
     work->touchY = y;
-    ClActor_SetVisible(work->hand, TRUE);
+    CellActor_SetVisible(work->hand, TRUE);
     work->demoFrame++;
     if (work->demoFrame > frames) {
         work->demoFrame = 0;
@@ -2404,63 +2405,67 @@ static void DressUpFitting_DemoMoveHand(DressUpFittingWork *work, const DressUpF
 
 static void DressUpFitting_InitMessages(DressUpFittingWork *work) {
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
-    work->dressMessage = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_DRESSING_ROOM, work->heapId);
-    work->itemMessage = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_PROP_NAMES, work->heapId);
-    work->categoryMessage = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_INFO_WORDS, work->heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x1c0, 0x20, work->heapId);
+    work->dressMessage =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_DRESSING_ROOM, work->heapId);
+    work->itemMessage =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_PROP_NAMES, work->heapId);
+    work->categoryMessage =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_INFO_WORDS, work->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x1c0, 0x20, work->heapId);
     work->printQueue = PrintQueue_CreateDefault(work->heapId);
-    LoadSysMsgBox(7, 0x80, 12, 0, work->heapId);
+    LoadSystemMessageBox(7, 0x80, 12, 0, work->heapId);
 }
 
 static void DressUpFitting_FreeMessages(DressUpFittingWork *work) {
     PrintQueue_Free(work->printQueue);
-    GFL_MsgDataFree(work->itemMessage);
-    GFL_MsgDataFree(work->categoryMessage);
-    GFL_MsgDataFree(work->dressMessage);
+    GFL_MessageDataFree(work->itemMessage);
+    GFL_MessageDataFree(work->categoryMessage);
+    GFL_MessageDataFree(work->dressMessage);
     GFL_FontFree(work->font);
 }
 
 static void DressUpFitting_PrintMessage(DressUpFittingWork *work, u32 messageId, WordSet *wordSet) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(work->dressMessage, messageId);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->dressMessage, messageId);
 
     PrintQueue_Clear(work->printQueue);
-    GFL_BitmapFill(BmpWin_GetBitmap(work->bmpWin), 15);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->bmpWin), 15);
     if (wordSet != NULL) {
-        StrBuf *formatted = GFL_StrBufCreate(128, work->heapId);
+        StrBuf *formatted = GFL_StringBufCreate(128, work->heapId);
 
-        GFL_WordSetFormatStrbuf(wordSet, formatted, str);
-        GFL_StrBufFree(str);
+        GFL_WordSetFormatStringBuffer(wordSet, formatted, str);
+        GFL_StringBufFree(str);
         str = formatted;
     }
-    PrintQueue_PrintColor(work->printQueue, BmpWin_GetBitmap(work->bmpWin), 2, 2, str, work->font,
+    PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(work->bmpWin), 2, 2, str, work->font,
                           PRINT_COLOR(1, 2, 0));
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
     work->printing = TRUE;
 }
 
 static void DressUpFitting_PrintPokemonName(DressUpFittingWork *work) {
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
 
-    loadPokemonNicknameToStrbuf(wordSet, 0, work->param->poke->pkm);
+    loadPokemonNicknameToStringBuffer(wordSet, 0, work->param->poke->pkm);
     DressUpFitting_PrintMessage(work, MusicalDressingRoom_Text_LetsDressUpProps, wordSet);
     GFL_WordSetSystemFree(wordSet);
 }
 
 static void DressUpFitting_PrintItemName(DressUpFittingWork *work, DressUpFittingItemNode *node) {
-    MusItemData *items = MusItemDraw_GetItemData(work->itemSystem);
+    MusItemData *items = MusicalItemDraw_GetItemData(work->itemSystem);
     DressUpFittingItemEntry *entry = DressUpFittingItemNode_GetEntry(node);
-    s32 category = MusItemData_GetCategory(items, entry->itemId);
+    s32 category = MusicalItemData_GetCategory(items, entry->itemId);
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    StrBuf *itemName = GFL_MsgDataLoadStrbufNew(work->itemMessage, entry->itemId + MusicalPropNames_Text_PinkBarrette);
+    StrBuf *itemName =
+        GFL_MessageDataLoadStringBufferNew(work->itemMessage, entry->itemId + MusicalPropNames_Text_PinkBarrette);
     StrBuf *categoryName;
 
     category += MusicalInfoWords_Text_Ear;
-    categoryName = GFL_MsgDataLoadStrbufNew(work->categoryMessage, category);
-    GFL_WordSetSetStrbuf(wordSet, 0, itemName, 0, 1, 2);
-    GFL_WordSetSetStrbuf(wordSet, 1, categoryName, 0, 1, 2);
+    categoryName = GFL_MessageDataLoadStringBufferNew(work->categoryMessage, category);
+    GFL_WordSetSetStringBuffer(wordSet, 0, itemName, 0, 1, 2);
+    GFL_WordSetSetStringBuffer(wordSet, 1, categoryName, 0, 1, 2);
     DressUpFitting_PrintMessage(work, MusicalDressingRoom_Text_PropLooksNice, wordSet);
-    GFL_StrBufFree(categoryName);
-    GFL_StrBufFree(itemName);
+    GFL_StringBufFree(categoryName);
+    GFL_StringBufFree(itemName);
     GFL_WordSetSystemFree(wordSet);
 }
 
@@ -2469,44 +2474,44 @@ static void DressUpFitting_PrintCategory(DressUpFittingWork *work, s32 category)
     WordSet *wordSet;
     StrBuf *name;
 
-    if (category == DUP_FITTING_CATEGORY_ORIGINAL) {
+    if (category == DRESS_UP_FITTING_CATEGORY_ORIGINAL) {
         DressUpFitting_PrintMessage(work, MusicalDressingRoom_Text_OrderPropsRestoredOriginal, NULL);
         return;
     }
     messageId = 0;
     switch (category) {
-    case DUP_FITTING_CATEGORY_EAR:
-    case DUP_FITTING_CATEGORY_EAR_2:
+    case DRESS_UP_FITTING_CATEGORY_EAR:
+    case DRESS_UP_FITTING_CATEGORY_EAR_2:
         messageId = MusicalInfoWords_Text_Ear;
         break;
-    case DUP_FITTING_CATEGORY_HEAD:
+    case DRESS_UP_FITTING_CATEGORY_HEAD:
         messageId = MusicalInfoWords_Text_Head;
         break;
-    case DUP_FITTING_CATEGORY_FACE:
+    case DRESS_UP_FITTING_CATEGORY_FACE:
         messageId = MusicalInfoWords_Text_Face_3;
         break;
-    case DUP_FITTING_CATEGORY_BODY:
+    case DRESS_UP_FITTING_CATEGORY_BODY:
         messageId = MusicalInfoWords_Text_Body;
         break;
-    case DUP_FITTING_CATEGORY_WAIST:
+    case DRESS_UP_FITTING_CATEGORY_WAIST:
         messageId = MusicalInfoWords_Text_Waist;
         break;
-    case DUP_FITTING_CATEGORY_ARM:
-    case DUP_FITTING_CATEGORY_ARM_2:
+    case DRESS_UP_FITTING_CATEGORY_ARM:
+    case DRESS_UP_FITTING_CATEGORY_ARM_2:
         messageId = MusicalInfoWords_Text_Arm;
         break;
     }
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    name = GFL_MsgDataLoadStrbufNew(work->categoryMessage, messageId);
-    GFL_WordSetSetStrbuf(wordSet, 0, name, 0, 1, 2);
+    name = GFL_MessageDataLoadStringBufferNew(work->categoryMessage, messageId);
+    GFL_WordSetSetStringBuffer(wordSet, 0, name, 0, 1, 2);
     DressUpFitting_PrintMessage(work, MusicalDressingRoom_Text_PropsLookNiceWere, wordSet);
-    GFL_StrBufFree(name);
+    GFL_StringBufFree(name);
     GFL_WordSetSystemFree(wordSet);
 }
 
 static void DressUpFitting_InitSparkles(DressUpFittingWork *work) {
-    ClActorSetup sparkle;
-    ClActorSetup setup;
+    CellActorSetup sparkle;
+    CellActorSetup setup;
     u8 i;
 
     for (i = 0; i < 8; i++) {
@@ -2515,11 +2520,12 @@ static void DressUpFitting_InitSparkles(DressUpFittingWork *work) {
         sparkle.sequence = 0;
         sparkle.priority = 0;
         sparkle.bgPriority = 0;
-        work->sparkles[i] = ClActor_Create(work->clactUnit, work->clactRes[2], work->clactRes[5], work->clactRes[8],
-                                           &sparkle, CLACT_SURFACE_SUB, work->heapId);
-        ClActor_SetVisible(work->sparkles[i], TRUE);
-        ClActor_SetAutoAnim(work->sparkles[i], TRUE);
-        ClActor_SetObjMode(work->sparkles[i], 0);
+        work->sparkles[i] =
+            CellActor_Create(work->clactUnit, work->cellActorResource[2], work->cellActorResource[5],
+                             work->cellActorResource[8], &sparkle, CELL_ACTOR_SURFACE_SUB, work->heapId);
+        CellActor_SetVisible(work->sparkles[i], TRUE);
+        CellActor_SetAutoAnim(work->sparkles[i], TRUE);
+        CellActor_SetObjMode(work->sparkles[i], 0);
         work->sparkleTimer[i] = 0;
     }
     setup.x = 128;
@@ -2527,64 +2533,64 @@ static void DressUpFitting_InitSparkles(DressUpFittingWork *work) {
     setup.sequence = 0;
     setup.priority = 0;
     setup.bgPriority = 0;
-    work->okMark = ClActor_Create(work->clactUnit, work->clactRes[1], work->clactRes[4], work->clactRes[7], &setup,
-                                  CLACT_SURFACE_MAIN, work->heapId);
-    ClActor_SetVisible(work->okMark, FALSE);
-    ClActor_SetAutoAnim(work->okMark, TRUE);
+    work->okMark = CellActor_Create(work->clactUnit, work->cellActorResource[1], work->cellActorResource[4],
+                                    work->cellActorResource[7], &setup, CELL_ACTOR_SURFACE_MAIN, work->heapId);
+    CellActor_SetVisible(work->okMark, FALSE);
+    CellActor_SetAutoAnim(work->okMark, TRUE);
     setup.sequence = 2;
-    work->touchEffect = ClActor_Create(work->clactUnit, work->clactRes[1], work->clactRes[4], work->clactRes[7], &setup,
-                                       CLACT_SURFACE_MAIN, work->heapId);
-    ClActor_SetVisible(work->touchEffect, FALSE);
-    ClActor_SetAutoAnim(work->touchEffect, TRUE);
+    work->touchEffect = CellActor_Create(work->clactUnit, work->cellActorResource[1], work->cellActorResource[4],
+                                         work->cellActorResource[7], &setup, CELL_ACTOR_SURFACE_MAIN, work->heapId);
+    CellActor_SetVisible(work->touchEffect, FALSE);
+    CellActor_SetAutoAnim(work->touchEffect, TRUE);
 }
 
 static void DressUpFitting_FreeSparkles(DressUpFittingWork *work) {
     u8 i;
 
     for (i = 0; i < 8; i++) {
-        ClActor_Delete(work->sparkles[i]);
+        CellActor_Delete(work->sparkles[i]);
     }
-    ClActor_Delete(work->touchEffect);
-    ClActor_Delete(work->okMark);
+    CellActor_Delete(work->touchEffect);
+    CellActor_Delete(work->okMark);
 }
 
 static void DressUpFitting_UpdateSparkles(DressUpFittingWork *work) {
-    ClActorPos pos;
+    CellActorPosition pos;
     u8 i;
 
     for (i = 0; i < 8; i++) {
-        ClActor_SetBgPriority(work->sparkles[i], GFL_BGSysGetBGPriority(4));
-        ClActor_SetObjMode(work->sparkles[i], 0);
+        CellActor_SetBgPriority(work->sparkles[i], GFL_BGSystemGetBGPriority(4));
+        CellActor_SetObjMode(work->sparkles[i], 0);
         if (work->sparkleTimer[i] == 0) {
             pos.x = GFL_RandomMTRange(56);
             if (GFL_RandomMTRange(2) == 1) {
                 pos.x = 256 - pos.x;
             }
             pos.y = GFL_RandomMTRange(192);
-            ClActor_SetSurfacePos(work->sparkles[i], &pos, CLACT_SURFACE_SUB);
+            CellActor_SetSurfacePosition(work->sparkles[i], &pos, CELL_ACTOR_SURFACE_SUB);
             if (pos.y > 90) {
-                ClActor_SetSequence(work->sparkles[i], GFL_RandomMTRange(2));
+                CellActor_SetSequence(work->sparkles[i], GFL_RandomMTRange(2));
             } else {
-                ClActor_SetSequence(work->sparkles[i], GFL_RandomMTRange(2) + 2);
+                CellActor_SetSequence(work->sparkles[i], GFL_RandomMTRange(2) + 2);
             }
             work->sparkleTimer[i] = GFL_RandomMTRange(200) + 400;
         } else {
             work->sparkleTimer[i]--;
         }
     }
-    if (ClActor_IsVisible(work->touchEffect) == TRUE && ClActor_IsAnimActive(work->touchEffect) == FALSE) {
-        ClActor_SetVisible(work->touchEffect, FALSE);
+    if (CellActor_IsVisible(work->touchEffect) == TRUE && CellActor_IsAnimActive(work->touchEffect) == FALSE) {
+        CellActor_SetVisible(work->touchEffect, FALSE);
     }
 }
 
 static void DressUpFitting_ShowTouchEffect(DressUpFittingWork *work) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
     pos.x = work->touchX;
     pos.y = work->touchY;
-    ClActor_RestartAnim(work->touchEffect);
-    ClActor_SetVisible(work->touchEffect, TRUE);
-    ClActor_SetSurfacePos(work->touchEffect, &pos, CLACT_SURFACE_MAIN);
+    CellActor_RestartAnim(work->touchEffect);
+    CellActor_SetVisible(work->touchEffect, TRUE);
+    CellActor_SetSurfacePosition(work->touchEffect, &pos, CELL_ACTOR_SURFACE_MAIN);
 }
 
 static void DressUpFitting_Trace(DressUpFittingWork *work, u8 id) {

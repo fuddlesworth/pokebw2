@@ -37,8 +37,8 @@ static BOOL NetDevWireless_Close(BOOL requestClose, int unused);
 static BOOL NetDevWireless_IsDataSharing(void);
 static BOOL NetDevWireless_StepDataSharing(u8 *data);
 static u8 *NetDevWireless_GetRecvData(int netId);
-static BOOL NetDevWireless_Send(u8 *data, int size, int unused, GFLNetSendDoneFunc callback);
-static BOOL NetDevWireless_SetRecvCallback(GFLNetRecvFunc callback);
+static BOOL NetDevWireless_Send(u8 *data, int size, int unused, GFLNetSendDoneFunction callback);
+static BOOL NetDevWireless_SetRecvCallback(GFLNetRecvFunction callback);
 static BOOL NetDevWireless_IsRunning(void);
 static BOOL NetDevWireless_IsConnected(void);
 static BOOL NetDevWireless_IsEnded(void);
@@ -226,11 +226,11 @@ static u8 *NetDevWireless_GetRecvData(int netId) {
     return WH_GetSharedDataAdr(netId);
 }
 
-static BOOL NetDevWireless_Send(u8 *data, int size, int unused, GFLNetSendDoneFunc callback) {
+static BOOL NetDevWireless_Send(u8 *data, int size, int unused, GFLNetSendDoneFunction callback) {
     return NetWhpipe_SendData(data, size, callback);
 }
 
-static BOOL NetDevWireless_SetRecvCallback(GFLNetRecvFunc callback) {
+static BOOL NetDevWireless_SetRecvCallback(GFLNetRecvFunction callback) {
     NetWhpipe_SetRecvCallback(callback);
     return TRUE;
 }
@@ -274,7 +274,7 @@ static int NetDevWireless_GetNetId(void) {
 
 static int NetDevWireless_GetSignalLevel(void) {
     if (GFL_NetGetGameCommandBase() == 3) {
-        return 3 - WihDwc_GetLinkLevel();
+        return 3 - WirelessScanDwc_GetLinkLevel();
     }
     return 3 - WM_GetLinkLevel();
 }

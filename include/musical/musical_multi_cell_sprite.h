@@ -40,25 +40,25 @@ MusicalMcssSys *MusicalMultiCellSprite_InitSystem(u32 count, HeapID heapId);
 void MusicalMultiCellSprite_TermSystem(MusicalMcssSys *sys);
 void MusicalMultiCellSprite_UpdateSystem(MusicalMcssSys *sys);
 void MusicalMultiCellSprite_DrawSystem(MusicalMcssSys *sys, MusicalMultiCellSpriteCellCallback callback);
-MusicalMcss *MusicalMultiCellSprite_Add(MusicalMcssSys *sys, fx32 x, fx32 y, fx32 z, MCSSLoadInfo *info, void *work,
-                                        BOOL loadAtVBlank);
-void MusicalMultiCellSprite_Del(MusicalMcssSys *sys, MusicalMcss *mcss);
+MusicalMcss *MusicalMultiCellSprite_Add(MusicalMcssSys *sys, fx32 x, fx32 y, fx32 z, MultiCellSpriteLoadInfo *info,
+                                        void *work, BOOL loadAtVBlank);
+void MusicalMultiCellSprite_Del(MusicalMcssSys *sys, MusicalMcss *multiCellSprite);
 // Draws the sprites with an orthographic projection of their own
 void MusicalMultiCellSprite_SetOrthoMode(MusicalMcssSys *sys);
 // Where the sprites' characters and palettes go in texture VRAM
 void MusicalMultiCellSprite_SetTexBase(MusicalMcssSys *sys, u32 base);
 void MusicalMultiCellSprite_SetPlttBase(MusicalMcssSys *sys, u32 base);
-void MusicalMultiCellSprite_SetPosition(MusicalMcss *mcss, VecFx32 *pos);
-void MusicalMultiCellSprite_SetScale(MusicalMcss *mcss, VecFx32 *scale);
-void MusicalMultiCellSprite_SetRotation(MusicalMcss *mcss, u16 rotation);
-void MusicalMultiCellSprite_SetFlip(MusicalMcss *mcss);
-void MusicalMultiCellSprite_ResetFlip(MusicalMcss *mcss);
-void MusicalMultiCellSprite_StopAnim(MusicalMcss *mcss);
-void MusicalMultiCellSprite_StartAnim(MusicalMcss *mcss);
-void MusicalMultiCellSprite_ChangeAnim(MusicalMcss *mcss, u16 anime);
-BOOL MusicalMultiCellSprite_IsHidden(MusicalMcss *mcss);
-void MusicalMultiCellSprite_Hide(MusicalMcss *mcss);
-void MusicalMultiCellSprite_Show(MusicalMcss *mcss);
+void MusicalMultiCellSprite_SetPosition(MusicalMcss *multiCellSprite, VecFx32 *pos);
+void MusicalMultiCellSprite_SetScale(MusicalMcss *multiCellSprite, VecFx32 *scale);
+void MusicalMultiCellSprite_SetRotation(MusicalMcss *multiCellSprite, u16 rotation);
+void MusicalMultiCellSprite_SetFlip(MusicalMcss *multiCellSprite);
+void MusicalMultiCellSprite_ResetFlip(MusicalMcss *multiCellSprite);
+void MusicalMultiCellSprite_StopAnim(MusicalMcss *multiCellSprite);
+void MusicalMultiCellSprite_StartAnim(MusicalMcss *multiCellSprite);
+void MusicalMultiCellSprite_ChangeAnim(MusicalMcss *multiCellSprite, u16 anime);
+BOOL MusicalMultiCellSprite_IsHidden(MusicalMcss *multiCellSprite);
+void MusicalMultiCellSprite_Hide(MusicalMcss *multiCellSprite);
+void MusicalMultiCellSprite_Show(MusicalMcss *multiCellSprite);
 // Gives dst src's position, scale, flags and the rest of its placing
 void MusicalMultiCellSprite_CopyState(MusicalMcss *src, MusicalMcss *dst);
 

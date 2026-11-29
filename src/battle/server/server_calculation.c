@@ -583,13 +583,13 @@ u32 BattleCalculation_GetPrizeMoney(BtlSetup *setup) {
 // A trainer's prize money: their base money times four times the level of their last Pokémon
 u32 BattleCalculation_GetTrainerPrizeMoney(BtlSetupTrainer *trainer, PokeParty *party) {
     if (party != NULL) {
-        u8 count = PokeParty_GetPkmCount(party);
+        u8 count = PokemonParty_GetPkmCount(party);
 
         if (count != 0) {
-            PartyPkm *pkm = PokeParty_GetPkm(party, count - 1);
+            PartyPkm *pkm = PokemonParty_GetPkm(party, count - 1);
             u32 baseMoney = TrainerData_GetParam(trainer->trainerId, TRAINER_PARAM_MONEY);
 
-            return PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL) * baseMoney * 4;
+            return PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL) * baseMoney * 4;
         }
     }
     return 0;
@@ -656,7 +656,7 @@ u32 BattleCalculation_GetCurseTarget(BattleMon *mon) {
 }
 
 u8 DecideMoveTargetAuto(BtlMainModule *mainModule, BtlPokeCon *pokemonCon, BattleMon *mon, u16 move) {
-    u32 battleStyle = BtlSetup_GetBattleStyle(mainModule);
+    u32 battleStyle = BattleSetup_GetBattleStyle(mainModule);
     u8 pos = MonIDToBattlePosition(mainModule, pokemonCon, GetMonID(mon));
     u32 target = PML_MoveGetParam(move, MOVE_PARAM_TARGET);
     u8 monIds[6];
@@ -747,7 +747,7 @@ void BattleClientIDList_Init(BattleClientIDList *list) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        list->clientIds[i] = BTL_CLIENT_NONE;
+        list->clientIds[i] = BATTLE_CLIENT_NONE;
     }
     list->count = 0;
 }
@@ -759,7 +759,7 @@ void BattleClientIDList_Add(BattleClientIDList *list, u8 clientId) {
         if (clientId == list->clientIds[i]) {
             return;
         }
-        if (list->clientIds[i] == BTL_CLIENT_NONE) {
+        if (list->clientIds[i] == BATTLE_CLIENT_NONE) {
             list->clientIds[i] = clientId;
             list->count++;
             return;
@@ -785,9 +785,9 @@ u32 BattleClientIDList_GetEscapeResult(BattleClientIDList *list, u8 clientId, u3
     }
     if (hasAlly && hasOpponent) {
         if (value <= 1) {
-            return BTL_RESULT_FLEE;
+            return BATTLE_RESULT_FLEE;
         }
-        return BTL_RESULT_DRAW;
+        return BATTLE_RESULT_DRAW;
     }
-    return hasAlly ? BTL_RESULT_FLEE : BTL_RESULT_FLEE_FOE;
+    return hasAlly ? BATTLE_RESULT_FLEE : BATTLE_RESULT_FLEE_FOE;
 }

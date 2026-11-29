@@ -63,7 +63,7 @@ void MedalBoxDataSystem_Init(MedalBoxDataSystem *data, GameData *gameData, HeapI
     data->entries = GFL_HeapAllocate(heapId, data->count * sizeof(MedalBoxEntry), FALSE, "medalbox_data_sys.c", 45);
     MI_CpuFill8(data->entries, 0, data->count * sizeof(MedalBoxEntry));
     MedalBoxDataSystem_ClearOrder(data);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_MEDAL_DEF, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_MEDAL_DEF, heapId);
     for (i = 0; i < MEDAL_COUNT; i++) {
         u8 status = MedalBox_GetMedalStatus(box, i);
 

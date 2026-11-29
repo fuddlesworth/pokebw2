@@ -1,6 +1,6 @@
-DupFitting_Create kind:function(thumb,size=0x194) addr:0x021998c0
-DupFitting_Free kind:function(thumb,size=0x128) addr:0x02199a54
-DupFitting_Main kind:function(thumb,size=0x4c8) addr:0x02199b7c
+DressUpFitting_Create kind:function(thumb,size=0x194) addr:0x021998c0
+DressUpFitting_Free kind:function(thumb,size=0x128) addr:0x02199a54
+DressUpFitting_Main kind:function(thumb,size=0x4c8) addr:0x02199b7c
 DressUpFitting_VBlank kind:function(thumb,size=0x128) addr:0x0219a044
 DressUpFitting_InitGraphics kind:function(thumb,size=0x1f8) addr:0x0219a16c
 DressUpFitting_LoadResources kind:function(thumb,size=0x2a8) addr:0x0219a364

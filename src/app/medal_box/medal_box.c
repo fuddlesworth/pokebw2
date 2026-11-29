@@ -106,15 +106,15 @@ enum {
     RESOURCE_MEDAL_CELLS,
     RESOURCE_MEDAL_PALETTE,
     RESOURCE_MEDAL_CHARS,
-    RES_CELLS,
-    RES_PALETTE,
-    RES_CHARS,
-    RES_COMMON_CELLS,
-    RES_COMMON_PALETTE,
-    RES_COMMON_CHARS,
-    RES_BAR_CHARS,
-    RES_BAR_CELLS,
-    RES_COUNT,
+    RESOURCE_CELLS,
+    RESOURCE_PALETTE,
+    RESOURCE_CHARS,
+    RESOURCE_COMMON_CELLS,
+    RESOURCE_COMMON_PALETTE,
+    RESOURCE_COMMON_CHARS,
+    RESOURCE_BAR_CHARS,
+    RESOURCE_BAR_CELLS,
+    RESOURCE_COUNT,
 };
 
 enum {
@@ -169,15 +169,15 @@ enum {
 #define COLOR_MENU PRINT_COLOR(14, 15, 3)
 
 enum {
-    SEQ_START,
-    SEQ_MAIN,
-    SEQ_SCROLL,
+    SEQUENCE_START,
+    SEQUENCE_MAIN,
+    SEQUENCE_SCROLL,
     SEQUENCE_SLIDER,
     SEQUENCE_MENU,
     SEQUENCE_SORT,
     SEQUENCE_CHANGE_VIEW,
-    SEQ_RETURN,
-    SEQ_EXIT,
+    SEQUENCE_RETURN,
+    SEQUENCE_EXIT,
     SEQUENCE_FAVORITE,
     SEQUENCE_MANUAL,
 };
@@ -208,12 +208,12 @@ typedef struct {
     TCB *vblankTask;
     CellActorUnit *unit;
     CellActor *actors[ACTOR_COUNT];
-    u32 resources[RES_COUNT];
+    u32 resources[RESOURCE_COUNT];
     BmpWin *windows[WINDOW_COUNT];
     BmpWin *messageWindow;
     Font *font;
     MsgData *msgData[MESSAGE_COUNT];
-    u8 subSeq;
+    u8 subSequence;
     int view;
     int seq;
     MedalBoxDataSystem data;
@@ -221,16 +221,16 @@ typedef struct {
     u16 column;
     u16 nextColumn;
     fx32 scrollX;
-    int scrollDir;
+    int scrollDirection;
     int scrollCount;
     u32 scrollSpeed;
     MedalBoxColumn shown[SHOWN_MAX];
     // The medal under the cursor, counted from the second shown column, and where the cursor returns to
     u8 cursor;
-    u8 prevCursor;
+    u8 previousCursor;
     int cursorMode;
     u32 sliderX;
-    AppTaskMenuRes *menuRes;
+    AppTaskMenuRes *menuResource;
     AppTaskMenuItem menuItems[APP_TASKMENU_ITEM_MAX];
     AppTaskMenu *menu;
     int menuItemCount;
@@ -244,7 +244,7 @@ typedef struct {
     BOOL dragging;
     BlinkPalAnm *blinkAnim;
     TCBExManager *tcbManager;
-    AppPrintsysCommon printCommon;
+    AppPrintSystemCommon printCommon;
     PrintQueue *printQueue;
     PrintStream *stream;
     KeyCursor *keyCursor;
@@ -275,8 +275,8 @@ static void MedalBoxApp_FreeWindows(MedalBoxApp *work);
 static void MedalBoxApp_VBlank(TCB *tcb, void *data);
 static void MedalBoxApp_InitColumn(MedalBoxApp *work);
 static void MedalBoxApp_DrawColumn(MedalBoxApp *work, u8 column, u8 shown, BOOL names);
-static void MedalBoxApp_GetMedalPosition(int index, ClActorPos *pos);
-static void MedalBoxApp_GetFavoritePosition(int slot, ClActorPos *pos);
+static void MedalBoxApp_GetMedalPosition(int index, CellActorPosition *pos);
+static void MedalBoxApp_GetFavoritePosition(int slot, CellActorPosition *pos);
 static int MedalBoxApp_GetWindowActor(int index);
 static void MedalBoxApp_UpdateBGScroll(MedalBoxApp *work);
 static void MedalBoxApp_SetSequence(MedalBoxApp *work, int seq);
@@ -305,7 +305,7 @@ static u16 MedalBoxApp_GetInfoColor(void);
 static void MedalBoxApp_GetMedalRects(MedalBoxApp *work, TouchRect *rects);
 static void MedalBoxApp_GetNameRects(MedalBoxApp *work, TouchRect *rects);
 static void MedalBoxApp_GetFavoriteRects(MedalBoxApp *work, TouchRect *rects);
-static void MedalBoxApp_GetCursorPosition(MedalBoxApp *work, u8 cursor, ClActorPos *pos);
+static void MedalBoxApp_GetCursorPosition(MedalBoxApp *work, u8 cursor, CellActorPosition *pos);
 static BOOL MedalBoxApp_HandleKeys(MedalBoxApp *work);
 static void MedalBoxApp_ScrollRight(MedalBoxApp *work);
 static void MedalBoxApp_ScrollLeft(MedalBoxApp *work);
@@ -331,7 +331,7 @@ static BOOL MedalBoxApp_SequenceManual(MedalBoxApp *work);
 static void MedalBoxApp_ShowMessage(MedalBoxApp *work, StrBuf *str);
 static void MedalBoxApp_CloseMessage(MedalBoxApp *work);
 
-static const BGSysLCDConfig sMedalBoxLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static const BGSystemLCDConfig sMedalBoxLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
 static const TouchRect sMedalBoxButtonRects[] = {
     { 0xa8, 0xc0, 0x00, 0x18 }, { 0xa8, 0xc0, 0x20, 0x38 }, { 0xa8, 0xc0, 0xb0, 0xc8 },
@@ -357,7 +357,7 @@ static const MedalBoxPosition sMedalBoxNumberPosition[MEDALBOX_COLUMN_SIZE] = {
     { 8, 2 }, { 2, 6 }, { 8, 10 }, { 2, 14 }, { 8, 18 },
 };
 
-static const BGSysVRAMConfig sMedalBoxVRAMConfig = {
+static const BGSystemVRAMConfig sMedalBoxVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,        GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -437,9 +437,9 @@ static BOOL MedalBoxApp_ProcInit(GameProc *proc, u32 *state, void *param, void *
     MedalBoxApp_InitActors(work);
     MedalBoxApp_InitWindows(work);
     MedalBoxApp_InitColumn(work);
-    work->blinkAnim = BlinkPalAnm_Create(0x60, 0x10, BLINK_PALANM_OBJ_MAIN, work->heapId);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_MEDALBOX, work->heapId);
-    BlinkPalAnm_SetPalBufferArcTool(work->blinkAnim, arc, 2, 0, 0x10);
+    work->blinkAnim = BlinkPaletteAnim_Create(0x60, 0x10, BLINK_PALANM_OBJ_MAIN, work->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_MEDALBOX, work->heapId);
+    BlinkPaletteAnim_SetPaletteBufferArcTool(work->blinkAnim, arc, 2, 0, 0x10);
     GFL_ArcToolFree(arc);
     GFL_NetSetIconScreen(TRUE, work->heapId);
     MedalBoxApp_DrawInfo(work, NULL, FALSE);
@@ -456,13 +456,13 @@ static BOOL MedalBoxApp_ProcMain(GameProc *proc, u32 *state, void *param, void *
         return TRUE;
     }
     switch (work->seq) {
-    case SEQ_START:
+    case SEQUENCE_START:
         result = MedalBoxApp_SequenceStart(work);
         break;
-    case SEQ_MAIN:
+    case SEQUENCE_MAIN:
         result = MedalBoxApp_SequenceMain(work);
         break;
-    case SEQ_SCROLL:
+    case SEQUENCE_SCROLL:
         result = MedalBoxApp_SequenceScroll(work);
         break;
     case SEQUENCE_SLIDER:
@@ -471,10 +471,10 @@ static BOOL MedalBoxApp_ProcMain(GameProc *proc, u32 *state, void *param, void *
     case SEQUENCE_CHANGE_VIEW:
         result = MedalBoxApp_SequenceChangeView(work);
         break;
-    case SEQ_RETURN:
+    case SEQUENCE_RETURN:
         result = MedalBoxApp_SequenceReturn(work);
         break;
-    case SEQ_EXIT:
+    case SEQUENCE_EXIT:
         result = MedalBoxApp_SequenceExit(work);
         break;
     case SEQUENCE_MENU:
@@ -503,7 +503,7 @@ static BOOL MedalBoxApp_ProcMain(GameProc *proc, u32 *state, void *param, void *
             work->printing = TRUE;
         }
     }
-    ClActSys_Draw();
+    CellActorSystem_Draw();
     return result;
 }
 
@@ -516,7 +516,7 @@ static BOOL MedalBoxApp_ProcExit(GameProc *proc, u32 *state, void *param, void *
         return TRUE;
     }
     MedalBoxDataSystem_SaveFavorite(&work->data, work->param->gameData, work->heapId);
-    BlinkPalAnm_Free(work->blinkAnim);
+    BlinkPaletteAnim_Free(work->blinkAnim);
     GFL_TCBRemove(work->vblankTask);
     MedalBoxApp_FreeWindows(work);
     MedalBoxApp_FreeObj(work);
@@ -535,11 +535,13 @@ static void MedalBoxApp_InitData(MedalBoxApp *work) {
 
     work->medalBox = SaveControl_GetMedalBox(GameData_GetSaveControl(work->param->gameData));
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
-    work->msgData[MESSAGE_UI] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEDAL_BOX, heapId);
-    work->msgData[MESSAGE_MEDAL_NAMES] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEDAL_NAMES, heapId);
+    work->msgData[MESSAGE_UI] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEDAL_BOX, heapId);
+    work->msgData[MESSAGE_MEDAL_NAMES] =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEDAL_NAMES, heapId);
     work->msgData[MESSAGE_MEDAL_DESCRIPTIONS] =
-        GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEDAL_DESCRIPTIONS, heapId);
-    work->msgData[MESSAGE_MEDAL_HINTS] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEDAL_HINTS, heapId);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEDAL_DESCRIPTIONS, heapId);
+    work->msgData[MESSAGE_MEDAL_HINTS] =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEDAL_HINTS, heapId);
     MedalBoxDataSystem_Init(&work->data, work->param->gameData, work->heapId);
     MedalBoxDataSystem_Sort(&work->data, MEDALBOX_SORT_OLDEST);
     work->caseY = FX32_CONST(-160);
@@ -549,10 +551,10 @@ static void MedalBoxApp_InitData(MedalBoxApp *work) {
 
 static void MedalBoxApp_FreeData(MedalBoxApp *work) {
     MedalBoxDataSystem_Free(&work->data);
-    GFL_MsgDataFree(work->msgData[MESSAGE_UI]);
-    GFL_MsgDataFree(work->msgData[MESSAGE_MEDAL_HINTS]);
-    GFL_MsgDataFree(work->msgData[MESSAGE_MEDAL_DESCRIPTIONS]);
-    GFL_MsgDataFree(work->msgData[MESSAGE_MEDAL_NAMES]);
+    GFL_MessageDataFree(work->msgData[MESSAGE_UI]);
+    GFL_MessageDataFree(work->msgData[MESSAGE_MEDAL_HINTS]);
+    GFL_MessageDataFree(work->msgData[MESSAGE_MEDAL_DESCRIPTIONS]);
+    GFL_MessageDataFree(work->msgData[MESSAGE_MEDAL_NAMES]);
     GFL_FontFree(work->font);
 }
 
@@ -567,15 +569,15 @@ static void MedalBoxApp_InitGraphics(MedalBoxApp *work) {
                           TRUE);
     GX_SetVisibleWnd(GX_WNDMASK_OW);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sMedalBoxVRAMConfig);
-    GFL_BGSysSetDisplayLayout(0);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sMedalBoxVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(0);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
     GFL_TextRndInitColorIndexLUT();
     MedalBoxApp_InitBG(work);
     MedalBoxApp_InitObj(work);
-    AppPrintsysCommon_Init(&work->printCommon, 6);
+    AppPrintSystemCommon_Init(&work->printCommon, 6);
     work->vblankTask = GFL_VBlankTCBAdd(MedalBoxApp_VBlank, work, 0);
 }
 
@@ -589,35 +591,35 @@ static void MedalBoxApp_InitBG(MedalBoxApp *work) {
     ArcTool *arc;
     int i;
 
-    GFL_BGSysCreate(heapId);
-    GFL_BGSysSetLCDConfig(&sMedalBoxLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    GFL_BGSystemSetLCDConfig(&sMedalBoxLCDConfig);
     for (i = 0; i < BG_COUNT; i++) {
         int bg = sMedalBoxBGs[i].bg;
 
-        GFL_BGSysCreateBG(bg, &sMedalBoxBGs[i].setup, sMedalBoxBGs[i].mode);
-        GFL_BGSysSetBGEnabled(bg, TRUE);
+        GFL_BGSystemCreateBG(bg, &sMedalBoxBGs[i].setup, sMedalBoxBGs[i].mode);
+        GFL_BGSystemSetBGEnabled(bg, TRUE);
     }
-    arc = GFL_ArcSysCreateFileHandle(ARCID_MEDALBOX, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_MEDALBOX, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, 0, 0, 0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 3, MedalBoxApp_GetBG(BG_MAIN_BACK), 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 6, MedalBoxApp_GetBG(BG_MAIN_NUMBER), 0, 0, FALSE, heapId);
-    GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_MAIN_NUMBER), BG_MOVE_SET_X, COLUMN_WIDTH);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 7, MedalBoxApp_GetBG(BG_MAIN_BACK), 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 3, MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 8, MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 3, MedalBoxApp_GetBG(BG_MAIN_BACK), 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 6, MedalBoxApp_GetBG(BG_MAIN_NUMBER), 0, 0, FALSE, heapId);
+    GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_MAIN_NUMBER), BG_MOVE_SET_X, COLUMN_WIDTH);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 7, MedalBoxApp_GetBG(BG_MAIN_BACK), 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 3, MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 8, MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 0, 0, FALSE, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, 4, 0, 0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 4, MedalBoxApp_GetBG(BG_SUB_CASE), 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 10, MedalBoxApp_GetBG(BG_SUB_CASE), 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 11, MedalBoxApp_GetBG(BG_SUB_CASE_BACK), 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 9, MedalBoxApp_GetBG(BG_SUB_BACK), 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 4, MedalBoxApp_GetBG(BG_SUB_CASE), 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 10, MedalBoxApp_GetBG(BG_SUB_CASE), 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 11, MedalBoxApp_GetBG(BG_SUB_CASE_BACK), 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 9, MedalBoxApp_GetBG(BG_SUB_BACK), 0, 0, FALSE, heapId);
     // The case's color is the rank's
     GFL_G2DIOLoadArcNCLR(arc, 0, 0, (MedalBoxApp_GetRankPalette(work->medalBox) + 1) * 0x20, 0x20, 0x20, heapId);
     GFL_ArcToolFree(arc);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 0x160, 0x20, work->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x160, 0x20, work->heapId);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, 2, 0x1d, 15, 15);
-    GFL_BGSysSetBGPriority(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 2);
-    GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_SUB_CASE), BG_MOVE_SET_Y, work->caseY >> FX32_SHIFT);
-    GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_SUB_CASE_BACK), BG_MOVE_SET_Y, work->caseY >> FX32_SHIFT);
+    GFL_BGSystemSetBGPriority(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 2);
+    GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_SUB_CASE), BG_MOVE_SET_Y, work->caseY >> FX32_SHIFT);
+    GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_SUB_CASE_BACK), BG_MOVE_SET_Y, work->caseY >> FX32_SHIFT);
 }
 
 // The palette of a rank's case. The last rank has one for each version, Black 2's after White 2's
@@ -633,10 +635,10 @@ static int MedalBoxApp_GetRankPalette(MedalBox *box) {
 
 // Loads the BG that the menu and the messages drew over again
 static void MedalBoxApp_ReloadMenuBG(MedalBoxApp *work) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_MEDALBOX, work->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_MEDALBOX, work->heapId);
 
-    GFL_BGSysLoadArcNCGRStatic(arc, 3, MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 0, 0, FALSE, work->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 8, MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 0, 0, FALSE, work->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 3, MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 0, 0, FALSE, work->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 8, MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 0, 0, FALSE, work->heapId);
     GFL_ArcToolFree(arc);
 }
 
@@ -646,56 +648,57 @@ static void MedalBoxApp_FreeBG(MedalBoxApp *work) {
     for (i = 0; i < BG_COUNT; i++) {
         int bg = sMedalBoxBGs[i].bg;
 
-        GFL_BGSysClearBG(bg);
-        GFL_BGSysReleaseBG(bg);
+        GFL_BGSystemClearBG(bg);
+        GFL_BGSystemReleaseBG(bg);
     }
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, 0, 0, 31, 0);
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
 }
 
 static void MedalBoxApp_InitObj(MedalBoxApp *work) {
     HeapID heapId = work->heapId;
-    ClActSysSetup setup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+    CellActorSystemSetup setup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
     ArcTool *arcs[3];
-    ClActorPos pos;
-    ClActorSetup actorSetup;
-    ClActorPos windowPos;
-    ClActorSetup windowSetup;
+    CellActorPosition pos;
+    CellActorSetup actorSetup;
+    CellActorPosition windowPos;
+    CellActorSetup windowSetup;
     u32 *resources;
     int paletteOffset;
     int i;
     int j;
 
-    ClActSys_Create(&setup, &sMedalBoxVRAMConfig, heapId);
-    work->unit = ClActUnit_Create(0x80, 1, heapId);
-    ClActUnit_UseSystemRenderer(work->unit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&setup, &sMedalBoxVRAMConfig, heapId);
+    work->unit = CellActorUnit_Create(0x80, 1, heapId);
+    CellActorUnit_UseSystemRenderer(work->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     resources = work->resources;
-    arcs[0] = GFL_ArcSysCreateFileHandle(ARCID_MEDALBOX, heapId);
-    arcs[1] = GFL_ArcSysCreateFileHandle(ARCID_APP_MENU_COMMON, heapId);
-    arcs[2] = GFL_ArcSysCreateFileHandle(ARCID_MEDAL, heapId);
-    work->resources[RESOURCE_MEDAL_CELLS] = ClActSys_LoadCellAnims(arcs[2], 2, 3, heapId);
-    resources[RESOURCE_MEDAL_PALETTE] = ClActSys_LoadPlttRange(arcs[2], 0, 2, 0, 0, 6, heapId);
-    resources[RESOURCE_MEDAL_CHARS] = ClActSys_LoadChars(arcs[2], 1, FALSE, 2, heapId);
-    resources[RES_CELLS] = ClActSys_LoadCellAnims(arcs[0], 12, 13, heapId);
+    arcs[0] = GFL_ArcSystemCreateFileHandle(ARCID_MEDALBOX, heapId);
+    arcs[1] = GFL_ArcSystemCreateFileHandle(ARCID_APP_MENU_COMMON, heapId);
+    arcs[2] = GFL_ArcSystemCreateFileHandle(ARCID_MEDAL, heapId);
+    work->resources[RESOURCE_MEDAL_CELLS] = CellActorSystem_LoadCellAnims(arcs[2], 2, 3, heapId);
+    resources[RESOURCE_MEDAL_PALETTE] = CellActorSystem_LoadPlttRange(arcs[2], 0, 2, 0, 0, 6, heapId);
+    resources[RESOURCE_MEDAL_CHARS] = CellActorSystem_LoadChars(arcs[2], 1, FALSE, 2, heapId);
+    resources[RESOURCE_CELLS] = CellActorSystem_LoadCellAnims(arcs[0], 12, 13, heapId);
     paletteOffset = 0xc0;
-    resources[RES_PALETTE] = ClActSys_LoadPlttRange(arcs[0], 2, 0, paletteOffset, 0, 4, heapId);
+    resources[RESOURCE_PALETTE] = CellActorSystem_LoadPlttRange(arcs[0], 2, 0, paletteOffset, 0, 4, heapId);
     // The rank's palette for the top screen's medal case
     paletteOffset += 0x60;
-    ClActSys_LoadPlttRange(arcs[0], 2, 0, paletteOffset, MedalBoxApp_GetRankPalette(work->medalBox) + 3, 1, heapId);
-    resources[RES_CHARS] = ClActSys_LoadChars(arcs[0], 5, FALSE, 0, heapId);
-    resources[RES_COMMON_CELLS] = ClActSys_LoadCellAnims(arcs[1], 23, 26, heapId);
-    resources[RES_COMMON_PALETTE] = ClActSys_LoadPlttRange(arcs[1], 19, 0, 0x140, 0, 4, heapId);
-    resources[RES_COMMON_CHARS] = ClActSys_LoadChars(arcs[1], 20, FALSE, 0, heapId);
-    resources[RES_BAR_CHARS] = ClActSys_LoadChars(arcs[1], 175, FALSE, 0, heapId);
-    resources[RES_BAR_CELLS] = ClActSys_LoadCellAnims(arcs[1], 174, 173, heapId);
+    CellActorSystem_LoadPlttRange(arcs[0], 2, 0, paletteOffset, MedalBoxApp_GetRankPalette(work->medalBox) + 3, 1,
+                                  heapId);
+    resources[RESOURCE_CHARS] = CellActorSystem_LoadChars(arcs[0], 5, FALSE, 0, heapId);
+    resources[RESOURCE_COMMON_CELLS] = CellActorSystem_LoadCellAnims(arcs[1], 23, 26, heapId);
+    resources[RESOURCE_COMMON_PALETTE] = CellActorSystem_LoadPlttRange(arcs[1], 19, 0, 0x140, 0, 4, heapId);
+    resources[RESOURCE_COMMON_CHARS] = CellActorSystem_LoadChars(arcs[1], 20, FALSE, 0, heapId);
+    resources[RESOURCE_BAR_CHARS] = CellActorSystem_LoadChars(arcs[1], 175, FALSE, 0, heapId);
+    resources[RESOURCE_BAR_CELLS] = CellActorSystem_LoadCellAnims(arcs[1], 174, 173, heapId);
     for (i = 0; i < 3; i++) {
         GFL_ArcToolFree(arcs[i]);
     }
 
-    MI_CpuFill8(&actorSetup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&actorSetup, 0, sizeof(CellActorSetup));
     for (i = ACTOR_MEDAL; i < ACTOR_MEDAL + MEDAL_ACTOR_COUNT; i++) {
         MedalBoxApp_GetMedalPosition(i, &pos);
         actorSetup.x = pos.x;
@@ -703,40 +706,41 @@ static void MedalBoxApp_InitObj(MedalBoxApp *work) {
         actorSetup.bgPriority = 3;
         actorSetup.priority = 3;
         work->actors[i] =
-            ClActor_Create(work->unit, work->resources[RESOURCE_MEDAL_CHARS], work->resources[RESOURCE_MEDAL_PALETTE],
-                           work->resources[RESOURCE_MEDAL_CELLS], &actorSetup, 0, heapId);
-        ClActor_SetSequence(work->actors[i], 0);
-        ClActor_SetVisible(work->actors[i], FALSE);
+            CellActor_Create(work->unit, work->resources[RESOURCE_MEDAL_CHARS], work->resources[RESOURCE_MEDAL_PALETTE],
+                             work->resources[RESOURCE_MEDAL_CELLS], &actorSetup, 0, heapId);
+        CellActor_SetSequence(work->actors[i], 0);
+        CellActor_SetVisible(work->actors[i], FALSE);
     }
     for (i = ACTOR_SLIDER; i < ACTOR_RETURN; i++) {
-        MI_CpuFill8(&actorSetup, 0, sizeof(ClActorSetup));
-        actorSetup.bgPriority = 2;
-        actorSetup.priority = 2;
-        work->actors[i] = ClActor_Create(work->unit, work->resources[RES_CHARS], work->resources[RES_PALETTE],
-                                         work->resources[RES_CELLS], &actorSetup, 0, heapId);
-        ClActor_SetSequence(work->actors[i], 0);
-        ClActor_SetVisible(work->actors[i], TRUE);
-    }
-    for (i = ACTOR_RETURN; i < ACTOR_MENU; i++) {
-        MI_CpuFill8(&actorSetup, 0, sizeof(ClActorSetup));
+        MI_CpuFill8(&actorSetup, 0, sizeof(CellActorSetup));
         actorSetup.bgPriority = 2;
         actorSetup.priority = 2;
         work->actors[i] =
-            ClActor_Create(work->unit, work->resources[RES_COMMON_CHARS], work->resources[RES_COMMON_PALETTE],
-                           work->resources[RES_COMMON_CELLS], &actorSetup, 0, heapId);
-        ClActor_SetSequence(work->actors[i], 0);
-        ClActor_SetVisible(work->actors[i], TRUE);
+            CellActor_Create(work->unit, work->resources[RESOURCE_CHARS], work->resources[RESOURCE_PALETTE],
+                             work->resources[RESOURCE_CELLS], &actorSetup, 0, heapId);
+        CellActor_SetSequence(work->actors[i], 0);
+        CellActor_SetVisible(work->actors[i], TRUE);
     }
-    MI_CpuFill8(&actorSetup, 0, sizeof(ClActorSetup));
+    for (i = ACTOR_RETURN; i < ACTOR_MENU; i++) {
+        MI_CpuFill8(&actorSetup, 0, sizeof(CellActorSetup));
+        actorSetup.bgPriority = 2;
+        actorSetup.priority = 2;
+        work->actors[i] = CellActor_Create(work->unit, work->resources[RESOURCE_COMMON_CHARS],
+                                           work->resources[RESOURCE_COMMON_PALETTE],
+                                           work->resources[RESOURCE_COMMON_CELLS], &actorSetup, 0, heapId);
+        CellActor_SetSequence(work->actors[i], 0);
+        CellActor_SetVisible(work->actors[i], TRUE);
+    }
+    MI_CpuFill8(&actorSetup, 0, sizeof(CellActorSetup));
     actorSetup.bgPriority = 2;
     actorSetup.priority = 2;
     work->actors[ACTOR_MENU] =
-        ClActor_Create(work->unit, work->resources[RES_BAR_CHARS], work->resources[RES_COMMON_PALETTE],
-                       work->resources[RES_BAR_CELLS], &actorSetup, 0, heapId);
-    ClActor_SetSequence(work->actors[ACTOR_MENU], 0);
-    ClActor_SetVisible(work->actors[ACTOR_MENU], TRUE);
+        CellActor_Create(work->unit, work->resources[RESOURCE_BAR_CHARS], work->resources[RESOURCE_COMMON_PALETTE],
+                         work->resources[RESOURCE_BAR_CELLS], &actorSetup, 0, heapId);
+    CellActor_SetSequence(work->actors[ACTOR_MENU], 0);
+    CellActor_SetVisible(work->actors[ACTOR_MENU], TRUE);
 
-    MI_CpuFill8(&windowSetup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&windowSetup, 0, sizeof(CellActorSetup));
     for (j = ACTOR_MEDAL_WINDOW; j <= ACTOR_MEDAL_WINDOW + MEDAL_ACTOR_COUNT - 1; j++) {
         MedalBoxApp_GetMedalPosition(j - ACTOR_MEDAL_WINDOW, &windowPos);
         windowSetup.x = windowPos.x;
@@ -744,21 +748,21 @@ static void MedalBoxApp_InitObj(MedalBoxApp *work) {
         windowSetup.bgPriority = 3;
         windowSetup.priority = 3;
         work->actors[j] =
-            ClActor_Create(work->unit, work->resources[RESOURCE_MEDAL_CHARS], work->resources[RESOURCE_MEDAL_PALETTE],
-                           work->resources[RESOURCE_MEDAL_CELLS], &windowSetup, 0, heapId);
-        ClActor_SetSequence(work->actors[j], 0);
-        ClActor_SetVisible(work->actors[j], TRUE);
-        ClActor_SetObjMode(work->actors[j], GX_OAM_MODE_OBJWND);
+            CellActor_Create(work->unit, work->resources[RESOURCE_MEDAL_CHARS], work->resources[RESOURCE_MEDAL_PALETTE],
+                             work->resources[RESOURCE_MEDAL_CELLS], &windowSetup, 0, heapId);
+        CellActor_SetSequence(work->actors[j], 0);
+        CellActor_SetVisible(work->actors[j], TRUE);
+        CellActor_SetObjMode(work->actors[j], GX_OAM_MODE_OBJWND);
     }
 
     actorSetup.x = 0x2c;
     actorSetup.y = 0x46;
     actorSetup.bgPriority = 1;
     work->actors[ACTOR_INFO_MEDAL] =
-        ClActor_Create(work->unit, work->resources[RESOURCE_MEDAL_CHARS], work->resources[RESOURCE_MEDAL_PALETTE],
-                       work->resources[RESOURCE_MEDAL_CELLS], &actorSetup, 1, heapId);
-    ClActor_SetSequence(work->actors[ACTOR_INFO_MEDAL], 0);
-    ClActor_SetVisible(work->actors[ACTOR_INFO_MEDAL], FALSE);
+        CellActor_Create(work->unit, work->resources[RESOURCE_MEDAL_CHARS], work->resources[RESOURCE_MEDAL_PALETTE],
+                         work->resources[RESOURCE_MEDAL_CELLS], &actorSetup, 1, heapId);
+    CellActor_SetSequence(work->actors[ACTOR_INFO_MEDAL], 0);
+    CellActor_SetVisible(work->actors[ACTOR_INFO_MEDAL], FALSE);
 }
 
 static void MedalBoxApp_FreeObj(MedalBoxApp *work) {
@@ -766,101 +770,101 @@ static void MedalBoxApp_FreeObj(MedalBoxApp *work) {
 
     for (i = 0; i < ACTOR_COUNT; i++) {
         if (work->actors[i] != NULL) {
-            ClActor_Delete(work->actors[i]);
+            CellActor_Delete(work->actors[i]);
         }
     }
-    ClActSys_FreeCellAnims(work->resources[RESOURCE_MEDAL_CELLS]);
-    ClActSys_FreeChars(work->resources[RESOURCE_MEDAL_CHARS]);
-    ClActSys_FreePltt(work->resources[RESOURCE_MEDAL_PALETTE]);
-    ClActSys_FreeCellAnims(work->resources[RES_CELLS]);
-    ClActSys_FreeChars(work->resources[RES_CHARS]);
-    ClActSys_FreePltt(work->resources[RES_PALETTE]);
-    ClActSys_FreeCellAnims(work->resources[RES_COMMON_CELLS]);
-    ClActSys_FreeChars(work->resources[RES_COMMON_CHARS]);
-    ClActSys_FreePltt(work->resources[RES_COMMON_PALETTE]);
-    ClActSys_FreeChars(work->resources[RES_BAR_CHARS]);
-    ClActSys_FreeCellAnims(work->resources[RES_BAR_CELLS]);
+    CellActorSystem_FreeCellAnims(work->resources[RESOURCE_MEDAL_CELLS]);
+    CellActorSystem_FreeChars(work->resources[RESOURCE_MEDAL_CHARS]);
+    CellActorSystem_FreePltt(work->resources[RESOURCE_MEDAL_PALETTE]);
+    CellActorSystem_FreeCellAnims(work->resources[RESOURCE_CELLS]);
+    CellActorSystem_FreeChars(work->resources[RESOURCE_CHARS]);
+    CellActorSystem_FreePltt(work->resources[RESOURCE_PALETTE]);
+    CellActorSystem_FreeCellAnims(work->resources[RESOURCE_COMMON_CELLS]);
+    CellActorSystem_FreeChars(work->resources[RESOURCE_COMMON_CHARS]);
+    CellActorSystem_FreePltt(work->resources[RESOURCE_COMMON_PALETTE]);
+    CellActorSystem_FreeChars(work->resources[RESOURCE_BAR_CHARS]);
+    CellActorSystem_FreeCellAnims(work->resources[RESOURCE_BAR_CELLS]);
     if (work->unit != NULL) {
-        ClActUnit_Delete(work->unit);
+        CellActorUnit_Delete(work->unit);
     }
-    ClActSys_Delete();
+    CellActorSystem_Delete();
 }
 
 static void MedalBoxApp_InitActors(MedalBoxApp *work) {
     CellActor **actors = work->actors;
-    ClActorPos pos;
+    CellActorPosition pos;
     int i;
 
     pos.x = SLIDER_X;
     pos.y = SLIDER_Y;
-    ClActor_SetSurfacePos(actors[ACTOR_SLIDER], &pos, 0);
-    ClActor_SetSequence(actors[ACTOR_SLIDER], 0);
+    CellActor_SetSurfacePosition(actors[ACTOR_SLIDER], &pos, 0);
+    CellActor_SetSequence(actors[ACTOR_SLIDER], 0);
     pos.x = 0x74;
     pos.y = SLIDER_Y;
-    ClActor_SetSurfacePos(actors[ACTOR_SLIDER_BAR], &pos, 0);
-    ClActor_SetSequence(actors[ACTOR_SLIDER_BAR], 1);
-    ClActor_SetSurfacePos(actors[ACTOR_CURSOR], &pos, 0);
-    ClActor_SetSequence(actors[ACTOR_CURSOR], 2);
-    ClActor_SetBgPriority(actors[ACTOR_CURSOR], 3);
+    CellActor_SetSurfacePosition(actors[ACTOR_SLIDER_BAR], &pos, 0);
+    CellActor_SetSequence(actors[ACTOR_SLIDER_BAR], 1);
+    CellActor_SetSurfacePosition(actors[ACTOR_CURSOR], &pos, 0);
+    CellActor_SetSequence(actors[ACTOR_CURSOR], 2);
+    CellActor_SetBgPriority(actors[ACTOR_CURSOR], 3);
     MedalBoxApp_GetFavoritePosition(0, &pos);
-    ClActor_SetSurfacePos(actors[ACTOR_FAVORITE], &pos, 0);
-    ClActor_SetSequence(actors[ACTOR_FAVORITE], 3);
+    CellActor_SetSurfacePosition(actors[ACTOR_FAVORITE], &pos, 0);
+    CellActor_SetSequence(actors[ACTOR_FAVORITE], 3);
     pos.x = 0;
     pos.y = 0;
     for (i = 0; i < SPARKLE_COUNT; i++) {
-        ClActor_SetSurfacePos(actors[ACTOR_SPARKLE + i], &pos, 0);
-        ClActor_SetSequence(actors[ACTOR_SPARKLE + i], 4);
-        ClActor_SetVisible(work->actors[ACTOR_SPARKLE + i], FALSE);
-        ClActor_SetBgPriority(actors[ACTOR_SPARKLE + i], 3);
-        ClActor_SetAutoAnim(actors[ACTOR_SPARKLE + i], TRUE);
-        ClActor_SetPriority(actors[ACTOR_SPARKLE + i], 1);
+        CellActor_SetSurfacePosition(actors[ACTOR_SPARKLE + i], &pos, 0);
+        CellActor_SetSequence(actors[ACTOR_SPARKLE + i], 4);
+        CellActor_SetVisible(work->actors[ACTOR_SPARKLE + i], FALSE);
+        CellActor_SetBgPriority(actors[ACTOR_SPARKLE + i], 3);
+        CellActor_SetAutoAnim(actors[ACTOR_SPARKLE + i], TRUE);
+        CellActor_SetPriority(actors[ACTOR_SPARKLE + i], 1);
     }
     pos.x = 0x80;
     pos.y = 0x60;
-    ClActor_SetPriority(actors[ACTOR_COVER], 0);
-    ClActor_SetSurfacePos(actors[ACTOR_COVER], &pos, 0);
-    ClActor_SetSequence(actors[ACTOR_COVER], 5);
+    CellActor_SetPriority(actors[ACTOR_COVER], 0);
+    CellActor_SetSurfacePosition(actors[ACTOR_COVER], &pos, 0);
+    CellActor_SetSequence(actors[ACTOR_COVER], 5);
     pos.x = 0;
     pos.y = 0xa8;
-    ClActor_SetSurfacePos(actors[ACTOR_MENU], &pos, 0);
-    ClActor_SetSequence(actors[ACTOR_MENU], 0);
+    CellActor_SetSurfacePosition(actors[ACTOR_MENU], &pos, 0);
+    CellActor_SetSequence(actors[ACTOR_MENU], 0);
     pos.x = 0xd0;
     pos.y = 0xa8;
-    ClActor_SetSurfacePos(actors[ACTOR_EXIT], &pos, 0);
-    ClActor_SetSequence(actors[ACTOR_EXIT], 0);
+    CellActor_SetSurfacePosition(actors[ACTOR_EXIT], &pos, 0);
+    CellActor_SetSequence(actors[ACTOR_EXIT], 0);
     pos.x = 0xe8;
     pos.y = 0xa8;
-    ClActor_SetSurfacePos(actors[ACTOR_RETURN], &pos, 0);
-    ClActor_SetSequence(actors[ACTOR_RETURN], 1);
+    CellActor_SetSurfacePosition(actors[ACTOR_RETURN], &pos, 0);
+    CellActor_SetSequence(actors[ACTOR_RETURN], 1);
     pos.x = 0xb0;
     pos.y = 0xa8;
-    ClActor_SetSurfacePos(actors[ACTOR_RIGHT], &pos, 0);
-    ClActor_SetSequence(actors[ACTOR_RIGHT], 5);
+    CellActor_SetSurfacePosition(actors[ACTOR_RIGHT], &pos, 0);
+    CellActor_SetSequence(actors[ACTOR_RIGHT], 5);
     pos.x = 0x20;
     pos.y = 0xa8;
-    ClActor_SetSurfacePos(actors[ACTOR_LEFT], &pos, 0);
-    ClActor_SetSequence(actors[ACTOR_LEFT], 4);
+    CellActor_SetSurfacePosition(actors[ACTOR_LEFT], &pos, 0);
+    CellActor_SetSequence(actors[ACTOR_LEFT], 4);
 }
 
 static void MedalBoxApp_InitWindows(MedalBoxApp *work) {
-    BmpWin_InitAllocator(work->heapId);
-    work->windows[WINDOW_NAMES] = BmpWin_CreateDynamic(MedalBoxApp_GetBG(BG_MAIN_TEXT), 0, 0, 32, 24, 15, 1);
-    BmpWin_FlushMap(work->windows[WINDOW_NAMES]);
-    work->windows[WINDOW_INFO] = BmpWin_CreateDynamic(MedalBoxApp_GetBG(BG_SUB_TEXT), 0, 0, 32, 24, 15, 1);
-    BmpWin_FlushMap(work->windows[WINDOW_INFO]);
-    GFL_BGSysQueueScrLoad(MedalBoxApp_GetBG(BG_MAIN_TEXT));
-    GFL_BGSysQueueScrLoad(MedalBoxApp_GetBG(BG_SUB_TEXT));
+    BmpWindow_InitAllocator(work->heapId);
+    work->windows[WINDOW_NAMES] = BmpWindow_CreateDynamic(MedalBoxApp_GetBG(BG_MAIN_TEXT), 0, 0, 32, 24, 15, 1);
+    BmpWindow_FlushMap(work->windows[WINDOW_NAMES]);
+    work->windows[WINDOW_INFO] = BmpWindow_CreateDynamic(MedalBoxApp_GetBG(BG_SUB_TEXT), 0, 0, 32, 24, 15, 1);
+    BmpWindow_FlushMap(work->windows[WINDOW_INFO]);
+    GFL_BGSystemQueueScriptLoad(MedalBoxApp_GetBG(BG_MAIN_TEXT));
+    GFL_BGSystemQueueScriptLoad(MedalBoxApp_GetBG(BG_SUB_TEXT));
     PrintWindow_Init(&work->printWindows[WINDOW_NAMES], work->windows[WINDOW_NAMES]);
     PrintWindow_Init(&work->printWindows[WINDOW_INFO], work->windows[WINDOW_INFO]);
 }
 
 static void MedalBoxApp_FreeWindows(MedalBoxApp *work) {
-    BmpWin_Free(work->windows[WINDOW_NAMES]);
-    BmpWin_Free(work->windows[WINDOW_INFO]);
+    BmpWindow_Free(work->windows[WINDOW_NAMES]);
+    BmpWindow_Free(work->windows[WINDOW_INFO]);
 }
 
 static void MedalBoxApp_VBlank(TCB *tcb, void *data) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 // Starts at the column of the medal the cursor was on the last time
@@ -895,12 +899,12 @@ static void MedalBoxApp_DrawColumn(MedalBoxApp *work, u8 column, u8 shown, BOOL 
 
             switch (medals->medals[i]->status) {
             case MEDAL_STATUS_OBTAINED:
-                ClActor_SetSequence(work->actors[ACTOR_MEDAL + actor], medals->medals[i]->sequence);
+                CellActor_SetSequence(work->actors[ACTOR_MEDAL + actor], medals->medals[i]->sequence);
                 break;
             case MEDAL_STATUS_DISCOVERED:
                 // A hint medal is the cell's last sequence
-                ClActor_SetSequence(work->actors[ACTOR_MEDAL + actor],
-                                    ClActor_GetSequenceCount(work->actors[ACTOR_MEDAL + actor]) - 1);
+                CellActor_SetSequence(work->actors[ACTOR_MEDAL + actor],
+                                      CellActor_GetSequenceCount(work->actors[ACTOR_MEDAL + actor]) - 1);
                 break;
             }
             if (shown == 1 && work->view == VIEW_NAMES) {
@@ -914,11 +918,11 @@ static void MedalBoxApp_DrawColumn(MedalBoxApp *work, u8 column, u8 shown, BOOL 
                     }
                 }
                 if (work->data.favoriteMedal == medals->medals[i]->id && work->view == VIEW_NAMES) {
-                    ClActorPos pos;
+                    CellActorPosition pos;
 
                     MedalBoxApp_GetFavoritePosition(actor % MEDALBOX_COLUMN_SIZE, &pos);
-                    ClActor_SetSurfacePos(work->actors[ACTOR_FAVORITE], &pos, 0);
-                    ClActor_SetVisible(work->actors[ACTOR_FAVORITE], TRUE);
+                    CellActor_SetSurfacePosition(work->actors[ACTOR_FAVORITE], &pos, 0);
+                    CellActor_SetVisible(work->actors[ACTOR_FAVORITE], TRUE);
                     favorite = TRUE;
                 }
             }
@@ -935,42 +939,42 @@ static void MedalBoxApp_DrawColumn(MedalBoxApp *work, u8 column, u8 shown, BOOL 
                     palette = 0;
                 }
                 if (digit == 0) {
-                    GFL_BGSysFillScrArea(MedalBoxApp_GetBG(BG_MAIN_NUMBER), 10, x, y, 1, 1, palette);
+                    GFL_BGSystemFillScriptArea(MedalBoxApp_GetBG(BG_MAIN_NUMBER), 10, x, y, 1, 1, palette);
                 } else {
-                    GFL_BGSysFillScrArea(MedalBoxApp_GetBG(BG_MAIN_NUMBER), digit, x, y, 1, 1, palette);
+                    GFL_BGSystemFillScriptArea(MedalBoxApp_GetBG(BG_MAIN_NUMBER), digit, x, y, 1, 1, palette);
                 }
                 number -= digit * divisor;
                 divisor /= 10;
             }
             window = MedalBoxApp_GetWindowActor(actor);
-            ClActor_SetVisible(work->actors[ACTOR_MEDAL + actor], TRUE);
-            ClActor_SetVisible(work->actors[window], TRUE);
+            CellActor_SetVisible(work->actors[ACTOR_MEDAL + actor], TRUE);
+            CellActor_SetVisible(work->actors[window], TRUE);
         } else {
             int window = MedalBoxApp_GetWindowActor(actor);
             int j;
 
-            ClActor_SetVisible(work->actors[ACTOR_MEDAL + actor], FALSE);
-            ClActor_SetVisible(work->actors[window], FALSE);
+            CellActor_SetVisible(work->actors[ACTOR_MEDAL + actor], FALSE);
+            CellActor_SetVisible(work->actors[window], FALSE);
             for (j = 0; j < 3; j++) {
-                GFL_BGSysFillScrArea(MedalBoxApp_GetBG(BG_MAIN_NUMBER), 10,
-                                     sMedalBoxNumberPosition[i].x + shown * 10 - (2 - j), sMedalBoxNumberPosition[i].y,
-                                     1, 1, 0);
+                GFL_BGSystemFillScriptArea(MedalBoxApp_GetBG(BG_MAIN_NUMBER), 10,
+                                           sMedalBoxNumberPosition[i].x + shown * 10 - (2 - j),
+                                           sMedalBoxNumberPosition[i].y, 1, 1, 0);
             }
         }
     }
     if (!favorite && work->view == VIEW_NAMES && shown == 1) {
-        ClActor_SetVisible(work->actors[ACTOR_FAVORITE], FALSE);
+        CellActor_SetVisible(work->actors[ACTOR_FAVORITE], FALSE);
     }
-    GFL_BGSysQueueScrLoad(MedalBoxApp_GetBG(BG_MAIN_NUMBER));
+    GFL_BGSystemQueueScriptLoad(MedalBoxApp_GetBG(BG_MAIN_NUMBER));
 }
 
 // Where a medal's actor goes, with the second shown column at the screen's left edge
-static void MedalBoxApp_GetMedalPosition(int index, ClActorPos *pos) {
+static void MedalBoxApp_GetMedalPosition(int index, CellActorPosition *pos) {
     pos->x = sMedalBoxMedalPosition[index % MEDALBOX_COLUMN_SIZE].x + (index / MEDALBOX_COLUMN_SIZE - 1) * COLUMN_WIDTH;
     pos->y = sMedalBoxMedalPosition[index % MEDALBOX_COLUMN_SIZE].y;
 }
 
-static void MedalBoxApp_GetFavoritePosition(int slot, ClActorPos *pos) {
+static void MedalBoxApp_GetFavoritePosition(int slot, CellActorPosition *pos) {
     pos->x = sMedalBoxFavoritePosition[slot].x;
     pos->y = sMedalBoxFavoritePosition[slot].y;
 }
@@ -982,21 +986,21 @@ static int MedalBoxApp_GetWindowActor(int index) {
 // Lets a shine run over the touch screen every now and then
 static void MedalBoxApp_UpdateBGScroll(MedalBoxApp *work) {
     switch (work->seq) {
-    case SEQ_START:
-    case SEQ_MAIN:
-    case SEQ_SCROLL:
+    case SEQUENCE_START:
+    case SEQUENCE_MAIN:
+    case SEQUENCE_SCROLL:
     case SEQUENCE_SLIDER:
     case SEQUENCE_SORT:
     case SEQUENCE_CHANGE_VIEW:
-    case SEQ_RETURN:
-    case SEQ_EXIT:
+    case SEQUENCE_RETURN:
+    case SEQUENCE_EXIT:
         if (work->shining == TRUE) {
-            if (GFL_BGSysGetBGOffsetX(MedalBoxApp_GetBG(BG_MAIN_MESSAGE)) <= -0x200) {
+            if (GFL_BGSystemGetBGOffsetX(MedalBoxApp_GetBG(BG_MAIN_MESSAGE)) <= -0x200) {
                 work->shineWait = GFL_RandomMTRange(40) + 100;
                 work->shining = FALSE;
-                GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), BG_MOVE_SET_X, 0);
+                GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), BG_MOVE_SET_X, 0);
             } else {
-                GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), BG_MOVE_LEFT, 10);
+                GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), BG_MOVE_LEFT, 10);
             }
         } else {
             work->shineWait--;
@@ -1010,30 +1014,30 @@ static void MedalBoxApp_UpdateBGScroll(MedalBoxApp *work) {
 
 static void MedalBoxApp_SetSequence(MedalBoxApp *work, int seq) {
     work->seq = seq;
-    work->subSeq = 0;
+    work->subSequence = 0;
     work->dragging = FALSE;
 }
 
 static void MedalBoxApp_InitPrint(MedalBoxApp *work) {
     work->stream = NULL;
-    work->tcbManager = GFL_TCBExMgrCreate(work->heapId, work->heapId, 1, 0);
+    work->tcbManager = GFL_TCBExManagerCreate(work->heapId, work->heapId, 1, 0);
     work->printQueue = PrintQueue_CreateDefault(work->heapId);
     work->keyCursor = KeyCursor_Create(15, TRUE, TRUE, work->heapId);
 }
 
 // Runs the message, which a button or a touch ends once it is printed
 static void MedalBoxApp_UpdatePrint(MedalBoxApp *work) {
-    GFL_TCBExMgrUpdate(work->tcbManager);
+    GFL_TCBExManagerUpdate(work->tcbManager);
     if (work->stream != NULL) {
         KeyCursor_Update(work->keyCursor, work->stream, work->messageWindow);
-        if (AppPrintsysCommon_Update(&work->printCommon, work->stream) == TRUE) {
+        if (AppPrintSystemCommon_Update(&work->printCommon, work->stream) == TRUE) {
             if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed() == TRUE) {
-                GFL_SndSEPlay(SEQ_SE_MESSAGE);
+                GFL_SoundSEPlay(SEQ_SE_MESSAGE);
                 PrintStream_Delete(work->stream);
                 work->stream = NULL;
             } else {
-                KeyCursor_Draw(work->keyCursor, BmpWin_GetBitmap(work->messageWindow), 15);
-                BmpWin_FlushChar(work->messageWindow);
+                KeyCursor_Draw(work->keyCursor, BmpWindow_GetBitmap(work->messageWindow), 15);
+                BmpWindow_FlushChar(work->messageWindow);
             }
         }
     }
@@ -1044,7 +1048,7 @@ static void MedalBoxApp_FreePrint(MedalBoxApp *work) {
     PrintQueue_Clear(work->printQueue);
     PrintQueue_Free(work->printQueue);
     work->printQueue = NULL;
-    GFL_TCBExMgrFree(work->tcbManager);
+    GFL_TCBExManagerFree(work->tcbManager);
 }
 
 static int MedalBoxApp_GetBG(int index) {
@@ -1059,29 +1063,29 @@ enum {
 
 // Fades in, then lets the cover slide off the medals while the case comes down on the top screen
 static BOOL MedalBoxApp_SequenceStart(MedalBoxApp *work) {
-    switch (work->subSeq) {
+    switch (work->subSequence) {
     case START_STEP_INIT: {
-        ClActorPos pos;
+        CellActorPosition pos;
 
         GFL_FadeSet(3, 16, 0, 0);
         pos.x = 0x2c;
         pos.y = 0x46 - (work->caseY >> FX32_SHIFT);
-        GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_SUB_CASE), BG_MOVE_SET_Y, work->caseY >> FX32_SHIFT);
-        GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_SUB_CASE_BACK), BG_MOVE_SET_Y, work->caseY >> FX32_SHIFT);
-        GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_SUB_TEXT), BG_MOVE_SET_Y, work->caseY >> FX32_SHIFT);
-        ClActor_SetSurfacePos(work->actors[ACTOR_INFO_MEDAL], &pos, 1);
-        work->subSeq++;
+        GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_SUB_CASE), BG_MOVE_SET_Y, work->caseY >> FX32_SHIFT);
+        GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_SUB_CASE_BACK), BG_MOVE_SET_Y, work->caseY >> FX32_SHIFT);
+        GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_SUB_TEXT), BG_MOVE_SET_Y, work->caseY >> FX32_SHIFT);
+        CellActor_SetSurfacePosition(work->actors[ACTOR_INFO_MEDAL], &pos, 1);
+        work->subSequence++;
         break;
     }
     case START_STEP_FADE_IN:
         if (!GFL_FadeIsRunning()) {
-            GFL_SndSEPlay(SEQ_SE_MD_01);
-            work->subSeq++;
+            GFL_SoundSEPlay(SEQ_SE_MD_01);
+            work->subSequence++;
         }
         break;
     case START_STEP_UNCOVER: {
-        ClActorPos coverPosition;
-        ClActorPos pos;
+        CellActorPosition coverPosition;
+        CellActorPosition pos;
         BOOL coverDone = FALSE;
         BOOL caseDone = FALSE;
 
@@ -1099,18 +1103,18 @@ static BOOL MedalBoxApp_SequenceStart(MedalBoxApp *work) {
             work->caseY = 0;
             caseDone = TRUE;
         }
-        ClActor_SetSurfacePos(work->actors[ACTOR_COVER], &coverPosition, 0);
-        GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_SUB_CASE), BG_MOVE_SET_Y, work->caseY >> FX32_SHIFT);
-        GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_SUB_CASE_BACK), BG_MOVE_SET_Y, work->caseY >> FX32_SHIFT);
-        GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_SUB_TEXT), BG_MOVE_SET_Y, work->caseY >> FX32_SHIFT);
+        CellActor_SetSurfacePosition(work->actors[ACTOR_COVER], &coverPosition, 0);
+        GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_SUB_CASE), BG_MOVE_SET_Y, work->caseY >> FX32_SHIFT);
+        GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_SUB_CASE_BACK), BG_MOVE_SET_Y, work->caseY >> FX32_SHIFT);
+        GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_SUB_TEXT), BG_MOVE_SET_Y, work->caseY >> FX32_SHIFT);
         pos.x = 0x2c;
         pos.y = 0x46 - (work->caseY >> FX32_SHIFT);
-        ClActor_SetSurfacePos(work->actors[ACTOR_INFO_MEDAL], &pos, 1);
+        CellActor_SetSurfacePosition(work->actors[ACTOR_INFO_MEDAL], &pos, 1);
         if (coverDone && caseDone) {
             // The first time, a manual falls out of the case
             if (MedalBox_IsManualShown(work->medalBox) == TRUE) {
                 MedalBoxApp_RestoreCursor(work);
-                MedalBoxApp_SetSequence(work, SEQ_MAIN);
+                MedalBoxApp_SetSequence(work, SEQUENCE_MAIN);
             } else {
                 MedalBoxApp_SetSequence(work, SEQUENCE_MANUAL);
             }
@@ -1140,7 +1144,7 @@ static BOOL MedalBoxApp_SequenceMain(MedalBoxApp *work) {
         MedalBoxApp_HandleInput(work);
     }
     MedalBoxApp_UpdateSparkles(work);
-    BlinkPalAnm_Main(work->blinkAnim);
+    BlinkPaletteAnim_Main(work->blinkAnim);
     return FALSE;
 }
 
@@ -1156,7 +1160,7 @@ static void MedalBoxApp_HandleInput(MedalBoxApp *work) {
         MedalBoxApp_SetScrollSpeed(work, FX32_CONST(7));
         MedalBoxApp_SetScrollCount(work, 1);
         MedalBoxApp_SetScrollDirection(work, -1);
-        MedalBoxApp_SetSequence(work, SEQ_SCROLL);
+        MedalBoxApp_SetSequence(work, SEQUENCE_SCROLL);
         work->drag = 0;
         GCTX_HIDSetUsingTouch(TRUE);
         return;
@@ -1165,7 +1169,7 @@ static void MedalBoxApp_HandleInput(MedalBoxApp *work) {
         MedalBoxApp_SetScrollSpeed(work, FX32_CONST(7));
         MedalBoxApp_SetScrollCount(work, 1);
         MedalBoxApp_SetScrollDirection(work, 1);
-        MedalBoxApp_SetSequence(work, SEQ_SCROLL);
+        MedalBoxApp_SetSequence(work, SEQUENCE_SCROLL);
         work->drag = 0;
         GCTX_HIDSetUsingTouch(TRUE);
         return;
@@ -1202,12 +1206,12 @@ static void MedalBoxApp_HandleInput(MedalBoxApp *work) {
         }
     }
     if (pressed & PAD_BUTTON_X) {
-        MedalBoxApp_SetSequence(work, SEQ_EXIT);
+        MedalBoxApp_SetSequence(work, SEQUENCE_EXIT);
         GCTX_HIDSetUsingTouch(FALSE);
         return;
     }
     if (pressed & PAD_BUTTON_B) {
-        MedalBoxApp_SetSequence(work, SEQ_RETURN);
+        MedalBoxApp_SetSequence(work, SEQUENCE_RETURN);
         GCTX_HIDSetUsingTouch(FALSE);
         return;
     }
@@ -1220,22 +1224,22 @@ static void MedalBoxApp_HandleInput(MedalBoxApp *work) {
         MedalBoxApp_SetScrollSpeed(work, FX32_CONST(7));
         MedalBoxApp_SetScrollCount(work, 1);
         MedalBoxApp_SetScrollDirection(work, -1);
-        MedalBoxApp_SetSequence(work, SEQ_SCROLL);
+        MedalBoxApp_SetSequence(work, SEQUENCE_SCROLL);
         GCTX_HIDSetUsingTouch(TRUE);
         return;
     case BUTTON_RIGHT:
         MedalBoxApp_SetScrollSpeed(work, FX32_CONST(7));
         MedalBoxApp_SetScrollCount(work, 1);
         MedalBoxApp_SetScrollDirection(work, 1);
-        MedalBoxApp_SetSequence(work, SEQ_SCROLL);
+        MedalBoxApp_SetSequence(work, SEQUENCE_SCROLL);
         GCTX_HIDSetUsingTouch(TRUE);
         return;
     case BUTTON_RETURN:
-        MedalBoxApp_SetSequence(work, SEQ_RETURN);
+        MedalBoxApp_SetSequence(work, SEQUENCE_RETURN);
         GCTX_HIDSetUsingTouch(TRUE);
         return;
     case BUTTON_EXIT:
-        MedalBoxApp_SetSequence(work, SEQ_EXIT);
+        MedalBoxApp_SetSequence(work, SEQUENCE_EXIT);
         GCTX_HIDSetUsingTouch(TRUE);
         return;
     default: {
@@ -1315,33 +1319,33 @@ enum {
 
 // Scrolls the columns by scrollCount columns
 static BOOL MedalBoxApp_SequenceScroll(MedalBoxApp *work) {
-    switch (work->subSeq) {
+    switch (work->subSequence) {
     case SCROLL_STEP_START:
         MedalBoxApp_ClearNames(work);
         MedalBoxApp_SetCursorMode(work, CURSOR_HIDDEN, 0xff);
-        if (work->scrollDir == 1) {
-            ClActor_SetSequence(work->actors[ACTOR_RIGHT], 13);
-            ClActor_SetAutoAnim(work->actors[ACTOR_RIGHT], TRUE);
+        if (work->scrollDirection == 1) {
+            CellActor_SetSequence(work->actors[ACTOR_RIGHT], 13);
+            CellActor_SetAutoAnim(work->actors[ACTOR_RIGHT], TRUE);
         } else {
-            ClActor_SetSequence(work->actors[ACTOR_LEFT], 12);
-            ClActor_SetAutoAnim(work->actors[ACTOR_LEFT], TRUE);
+            CellActor_SetSequence(work->actors[ACTOR_LEFT], 12);
+            CellActor_SetAutoAnim(work->actors[ACTOR_LEFT], TRUE);
         }
-        GFL_SndSEPlay(SEQ_SE_MD_02);
-        work->subSeq++;
+        GFL_SoundSEPlay(SEQ_SE_MD_02);
+        work->subSequence++;
         // fallthrough
     case SCROLL_STEP_MOVE:
-        if (MedalBoxApp_Scroll(work, work->scrollSpeed * work->scrollDir)) {
+        if (MedalBoxApp_Scroll(work, work->scrollSpeed * work->scrollDirection)) {
             work->scrollCount--;
             if (work->scrollCount <= 0) {
-                work->subSeq++;
+                work->subSequence++;
             } else {
-                GFL_SndSEPlay(SEQ_SE_MD_02);
+                GFL_SoundSEPlay(SEQ_SE_MD_02);
             }
         }
         break;
     case SCROLL_STEP_FINISH: {
         u8 top = work->cursor / MEDALBOX_COLUMN_SIZE * MEDALBOX_COLUMN_SIZE;
-        ClActorPos pos;
+        CellActorPosition pos;
 
         if (!GCTX_HIDIsUsingTouch()) {
             switch (work->cursorEdge) {
@@ -1356,7 +1360,7 @@ static BOOL MedalBoxApp_SequenceScroll(MedalBoxApp *work) {
                 break;
             }
         } else {
-            work->prevCursor = work->cursor;
+            work->previousCursor = work->cursor;
             MedalBoxApp_SetCursorMode(work, CURSOR_TOUCH, 0xff);
         }
         work->cursorEdge = CURSOR_EDGE_NONE;
@@ -1366,9 +1370,9 @@ static BOOL MedalBoxApp_SequenceScroll(MedalBoxApp *work) {
                         FX32_SHIFT;
         pos.x = work->sliderX + SLIDER_X;
         pos.y = SLIDER_Y;
-        ClActor_SetSurfacePos(work->actors[ACTOR_SLIDER], &pos, 0);
+        CellActor_SetSurfacePosition(work->actors[ACTOR_SLIDER], &pos, 0);
         MedalBoxApp_FlushNames(work);
-        MedalBoxApp_SetSequence(work, SEQ_MAIN);
+        MedalBoxApp_SetSequence(work, SEQUENCE_MAIN);
         break;
     }
     }
@@ -1376,7 +1380,7 @@ static BOOL MedalBoxApp_SequenceScroll(MedalBoxApp *work) {
 }
 
 static void MedalBoxApp_SetScrollDirection(MedalBoxApp *work, int dir) {
-    work->scrollDir = dir;
+    work->scrollDirection = dir;
 }
 
 // Moves the columns, and returns whether they went a whole column, which then is the next one
@@ -1385,10 +1389,10 @@ static BOOL MedalBoxApp_Scroll(MedalBoxApp *work, fx32 speed) {
 
     work->scrollX += speed;
     if (MATH_ABS(work->scrollX >> FX32_SHIFT) >= COLUMN_WIDTH) {
-        if (work->column == 0 && work->scrollDir < 0) {
+        if (work->column == 0 && work->scrollDirection < 0) {
             work->column = work->data.columnCount - 1;
         } else {
-            work->column += work->scrollDir;
+            work->column += work->scrollDirection;
             work->column %= (u32)work->data.columnCount;
         }
         work->scrollX = 0;
@@ -1404,7 +1408,7 @@ static void MedalBoxApp_MoveMedals(MedalBoxApp *work) {
     int x = work->scrollX >> FX32_SHIFT;
     s16 actorX;
     int bgX;
-    ClActorPos pos;
+    CellActorPosition pos;
     int i;
 
     bgX = x + COLUMN_WIDTH;
@@ -1412,9 +1416,9 @@ static void MedalBoxApp_MoveMedals(MedalBoxApp *work) {
     for (i = 0; i < MEDAL_ACTOR_COUNT; i++) {
         MedalBoxApp_GetMedalPosition(i, &pos);
         pos.x -= actorX;
-        GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_MAIN_NUMBER), BG_MOVE_SET_X, bgX);
-        ClActor_SetSurfacePos(work->actors[ACTOR_MEDAL + i], &pos, 0);
-        ClActor_SetSurfacePos(work->actors[MedalBoxApp_GetWindowActor(i)], &pos, 0);
+        GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_MAIN_NUMBER), BG_MOVE_SET_X, bgX);
+        CellActor_SetSurfacePosition(work->actors[ACTOR_MEDAL + i], &pos, 0);
+        CellActor_SetSurfacePosition(work->actors[MedalBoxApp_GetWindowActor(i)], &pos, 0);
     }
 }
 
@@ -1422,12 +1426,12 @@ static void MedalBoxApp_MoveSparkles(MedalBoxApp *work, s16 x) {
     int i;
 
     for (i = 0; i < SPARKLE_COUNT; i++) {
-        if (ClActor_IsAnimActive(work->actors[ACTOR_SPARKLE + i]) == TRUE) {
-            ClActorPos pos;
+        if (CellActor_IsAnimActive(work->actors[ACTOR_SPARKLE + i]) == TRUE) {
+            CellActorPosition pos;
 
-            ClActor_GetSurfacePos(work->actors[ACTOR_SPARKLE + i], &pos, 0);
+            CellActor_GetSurfacePosition(work->actors[ACTOR_SPARKLE + i], &pos, 0);
             pos.x -= x;
-            ClActor_SetSurfacePos(work->actors[ACTOR_SPARKLE + i], &pos, 0);
+            CellActor_SetSurfacePosition(work->actors[ACTOR_SPARKLE + i], &pos, 0);
         }
     }
 }
@@ -1445,7 +1449,7 @@ static void MedalBoxApp_DrawColumns(MedalBoxApp *work, BOOL names, BOOL slider) 
     if (names) {
         MedalBoxApp_ClearNames(work);
     }
-    ClActor_SetVisible(work->actors[ACTOR_FAVORITE], FALSE);
+    CellActor_SetVisible(work->actors[ACTOR_FAVORITE], FALSE);
     for (i = 0; i < count; i++) {
         int column = work->column + i - 1;
 
@@ -1461,14 +1465,14 @@ static void MedalBoxApp_DrawColumns(MedalBoxApp *work, BOOL names, BOOL slider) 
         MedalBoxApp_FlushNames(work);
     }
     if (slider == TRUE) {
-        ClActorPos pos;
+        CellActorPosition pos;
 
         work->sliderX = FX_Mul(FX_Div(work->column << FX32_SHIFT, (work->data.columnCount - 1) << FX32_SHIFT),
                                FX32_CONST(SLIDER_WIDTH)) >>
                         FX32_SHIFT;
         pos.x = work->sliderX + SLIDER_X;
         pos.y = SLIDER_Y;
-        ClActor_SetSurfacePos(work->actors[ACTOR_SLIDER], &pos, 0);
+        CellActor_SetSurfacePosition(work->actors[ACTOR_SLIDER], &pos, 0);
     }
 }
 
@@ -1476,17 +1480,17 @@ static void MedalBoxApp_PrintName(MedalBoxApp *work, u32 medal, u8 slot) {
     u16 color = MedalBoxApp_GetNameColor();
 
     if (work->view == VIEW_NAMES) {
-        StrBuf *str = GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_MEDAL_NAMES], medal);
+        StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_MEDAL_NAMES], medal);
 
         PrintWindow_Print(&work->printWindows[WINDOW_NAMES], work->printQueue, sMedalBoxNamePosition[slot].x,
                           sMedalBoxNamePosition[slot].y, str, work->font, color);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
     }
 }
 
 static void MedalBoxApp_FlushNames(MedalBoxApp *work) {
-    BmpWin_FlushChar(work->windows[WINDOW_NAMES]);
-    GFL_BGSysQueueScrLoad(MedalBoxApp_GetBG(BG_MAIN_TEXT));
+    BmpWindow_FlushChar(work->windows[WINDOW_NAMES]);
+    GFL_BGSystemQueueScriptLoad(MedalBoxApp_GetBG(BG_MAIN_TEXT));
 }
 
 // Draws the top screen: a medal with its name, date and description, or the goal of the rank without one
@@ -1507,36 +1511,36 @@ static void MedalBoxApp_DrawInfo(MedalBoxApp *work, MedalBoxEntry *medal, BOOL s
     actor = work->actors[ACTOR_INFO_MEDAL];
     if (show == TRUE) {
         if (medal->status == MEDAL_STATUS_OBTAINED) {
-            ClActor_SetSequence(actor, medal->sequence);
+            CellActor_SetSequence(actor, medal->sequence);
         } else {
-            ClActor_SetSequence(actor, ClActor_GetSequenceCount(actor) - 1);
+            CellActor_SetSequence(actor, CellActor_GetSequenceCount(actor) - 1);
         }
-        ClActor_SetVisible(actor, TRUE);
+        CellActor_SetVisible(actor, TRUE);
     } else {
-        ClActor_SetVisible(actor, FALSE);
+        CellActor_SetVisible(actor, FALSE);
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(work->windows[WINDOW_INFO]), color & 0x1f);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_INFO]), color & 0x1f);
     if (show == FALSE && rank != MEDAL_RANK_MAX) {
-        StrBuf *str = GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_UI], MedalBox_Text_MedalCollectionGoal);
+        StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_MedalCollectionGoal);
 
         PrintWindow_Print(&work->printWindows[WINDOW_INFO], work->printQueue, 8, 8, str, work->font, color);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
     }
     if (show == TRUE) {
         if (medal->status == MEDAL_STATUS_OBTAINED) {
-            str = GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_UI], MedalBox_Text_MedalsCollected);
+            str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_MedalsCollected);
         } else {
-            str = GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_UI], MedalBox_Text_HintMedals);
+            str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_HintMedals);
         }
         PrintWindow_Print(&work->printWindows[WINDOW_INFO], work->printQueue, 8, 8, str, work->font, color);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
     }
     obtained = MedalBox_GetObtainedCount(work->medalBox, FALSE);
     total = MedalBox_GetObtainedCount(work->medalBox, TRUE);
     goal = MedalBox_GetNextRankRequirement(work->medalBox) + 1;
     if (show == TRUE) {
-        buf = GFL_StrBufCreate(20, work->heapId);
-        str = GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_UI], MedalBox_Text_Empty_2);
+        buf = GFL_StringBufCreate(20, work->heapId);
+        str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_Empty_2);
         if (medal->status == MEDAL_STATUS_OBTAINED) {
             WordSetNumber(wordSet, 0, obtained, 3, 1, TRUE);
             WordSetNumber(wordSet, 1, total, 3, 1, TRUE);
@@ -1544,65 +1548,65 @@ static void MedalBoxApp_DrawInfo(MedalBoxApp *work, MedalBoxEntry *medal, BOOL s
             WordSetNumber(wordSet, 0, total - obtained, 3, 1, TRUE);
             WordSetNumber(wordSet, 1, total, 3, 1, TRUE);
         }
-        GFL_WordSetFormatStrbuf(wordSet, buf, str);
+        GFL_WordSetFormatStringBuffer(wordSet, buf, str);
         PrintWindow_Print(&work->printWindows[WINDOW_INFO], work->printQueue, 200, 8, buf, work->font, color);
-        GFL_StrBufFree(str);
-        GFL_StrBufFree(buf);
+        GFL_StringBufFree(str);
+        GFL_StringBufFree(buf);
     }
     if (show == FALSE && rank != MEDAL_RANK_MAX) {
-        StrBuf *buf = GFL_StrBufCreate(20, work->heapId);
-        StrBuf *format = GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_UI], MedalBox_Text_Empty);
+        StrBuf *buf = GFL_StringBufCreate(20, work->heapId);
+        StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_Empty);
 
         WordSetNumber(wordSet, 0, goal, 3, 1, TRUE);
-        GFL_WordSetFormatStrbuf(wordSet, buf, format);
+        GFL_WordSetFormatStringBuffer(wordSet, buf, format);
         PrintWindow_Print(&work->printWindows[WINDOW_INFO], work->printQueue, 200, 8, buf, work->font, color);
-        GFL_StrBufFree(format);
-        GFL_StrBufFree(buf);
+        GFL_StringBufFree(format);
+        GFL_StringBufFree(buf);
     }
     if (show == TRUE) {
         u32 width;
 
         if (medal->status == MEDAL_STATUS_OBTAINED) {
-            str = GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_MEDAL_NAMES], medal->id);
+            str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_MEDAL_NAMES], medal->id);
         } else {
-            str = GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_MEDAL_NAMES], MEDAL_NAME_NONE);
+            str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_MEDAL_NAMES], MEDAL_NAME_NONE);
         }
         width = GFL_FontGetBlockWidth(str, work->font, 0);
         PrintWindow_Print(&work->printWindows[WINDOW_INFO], work->printQueue, 232 - width, 48, str, work->font, color);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
     }
     if (show == TRUE) {
-        StrBuf *buf = GFL_StrBufCreate(30, work->heapId);
+        StrBuf *buf = GFL_StringBufCreate(30, work->heapId);
         StrBuf *format;
 
         WordSetNumber(wordSet, 0, medal->year, 2, 2, TRUE);
         WordSetNumber(wordSet, 1, medal->month, 3, 0, TRUE);
         WordSetNumber(wordSet, 2, medal->day, 3, 0, TRUE);
         if (medal->status == MEDAL_STATUS_OBTAINED) {
-            str = GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_UI], MedalBox_Text_DateObtained);
+            str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_DateObtained);
         } else {
-            str = GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_UI], MedalBox_Text_DateReceived);
+            str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_DateReceived);
         }
         PrintWindow_Print(&work->printWindows[WINDOW_INFO], work->printQueue, 232, 80, str, work->font, color);
-        GFL_StrBufFree(str);
-        format = GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_UI], MedalBox_Text_20);
-        GFL_WordSetFormatStrbuf(wordSet, buf, format);
+        GFL_StringBufFree(str);
+        format = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_20);
+        GFL_WordSetFormatStringBuffer(wordSet, buf, format);
         PrintWindow_Print(&work->printWindows[WINDOW_INFO], work->printQueue, 232, 96, buf, work->font, color);
-        GFL_StrBufFree(format);
-        GFL_StrBufFree(buf);
+        GFL_StringBufFree(format);
+        GFL_StringBufFree(buf);
     }
     if (show == TRUE) {
         if (medal->status == MEDAL_STATUS_OBTAINED) {
-            str = GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_MEDAL_DESCRIPTIONS], medal->id);
+            str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_MEDAL_DESCRIPTIONS], medal->id);
         } else {
-            str = GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_MEDAL_HINTS], medal->id);
+            str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_MEDAL_HINTS], medal->id);
         }
         PrintWindow_Print(&work->printWindows[WINDOW_INFO], work->printQueue, 20, 128, str, work->font, color);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
     }
     if (show == FALSE && rank == MEDAL_RANK_MAX) {
-        BmpWin_FlushChar(work->windows[WINDOW_INFO]);
-        GFL_BGSysQueueScrLoad(MedalBoxApp_GetBG(BG_SUB_TEXT));
+        BmpWindow_FlushChar(work->windows[WINDOW_INFO]);
+        GFL_BGSystemQueueScriptLoad(MedalBoxApp_GetBG(BG_SUB_TEXT));
     }
     GFL_WordSetSystemFree(wordSet);
     // The medal has been looked at now
@@ -1614,9 +1618,9 @@ static void MedalBoxApp_DrawInfo(MedalBoxApp *work, MedalBoxEntry *medal, BOOL s
 static void MedalBoxApp_ClearNames(MedalBoxApp *work) {
     u16 color = MedalBoxApp_GetNameColor();
 
-    GFL_BitmapFill(BmpWin_GetBitmap(work->windows[WINDOW_NAMES]), 0);
-    BmpWin_FlushChar(work->windows[WINDOW_NAMES]);
-    GFL_BGSysQueueScrLoad(MedalBoxApp_GetBG(BG_MAIN_TEXT));
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_NAMES]), 0);
+    BmpWindow_FlushChar(work->windows[WINDOW_NAMES]);
+    GFL_BGSystemQueueScriptLoad(MedalBoxApp_GetBG(BG_MAIN_TEXT));
 }
 
 static u16 MedalBoxApp_GetNameColor(void) {
@@ -1629,7 +1633,7 @@ static u16 MedalBoxApp_GetInfoColor(void) {
 
 // The medals of the three columns on the screen
 static void MedalBoxApp_GetMedalRects(MedalBoxApp *work, TouchRect *rects) {
-    ClActorPos pos;
+    CellActorPosition pos;
     u8 i;
 
     for (i = 0; i < 3 * MEDALBOX_COLUMN_SIZE; i++) {
@@ -1664,7 +1668,7 @@ static void MedalBoxApp_GetNameRects(MedalBoxApp *work, TouchRect *rects) {
 }
 
 static void MedalBoxApp_GetFavoriteRects(MedalBoxApp *work, TouchRect *rects) {
-    ClActorPos pos;
+    CellActorPosition pos;
     u8 i;
 
     for (i = 0; i < MEDALBOX_COLUMN_SIZE; i++) {
@@ -1680,7 +1684,7 @@ static void MedalBoxApp_GetFavoriteRects(MedalBoxApp *work, TouchRect *rects) {
     rects[i].right = 0;
 }
 
-static void MedalBoxApp_GetCursorPosition(MedalBoxApp *work, u8 cursor, ClActorPos *pos) {
+static void MedalBoxApp_GetCursorPosition(MedalBoxApp *work, u8 cursor, CellActorPosition *pos) {
     MedalBoxApp_GetMedalPosition(cursor + MEDALBOX_COLUMN_SIZE, pos);
     pos->y -= 4;
 }
@@ -1724,8 +1728,8 @@ static BOOL MedalBoxApp_HandleKeys(MedalBoxApp *work) {
             (pressed & PAD_KEY_RIGHT) || (pressed & PAD_BUTTON_L) || (pressed & PAD_BUTTON_R) ||
             (pressed & PAD_BUTTON_A)) {
             GCTX_HIDSetUsingTouch(FALSE);
-            MedalBoxApp_SetCursor(work, work->prevCursor, TRUE);
-            work->prevCursor = 0;
+            MedalBoxApp_SetCursor(work, work->previousCursor, TRUE);
+            work->previousCursor = 0;
             return TRUE;
         }
     } else if (typed & PAD_KEY_UP) {
@@ -1770,14 +1774,14 @@ static BOOL MedalBoxApp_HandleKeys(MedalBoxApp *work) {
         MedalBoxApp_SetScrollSpeed(work, FX32_CONST(20));
         MedalBoxApp_SetScrollCount(work, 3);
         MedalBoxApp_SetScrollDirection(work, 1);
-        MedalBoxApp_SetSequence(work, SEQ_SCROLL);
+        MedalBoxApp_SetSequence(work, SEQUENCE_SCROLL);
         GCTX_HIDSetUsingTouch(FALSE);
         return TRUE;
     } else if (typed & PAD_BUTTON_L) {
         MedalBoxApp_SetScrollSpeed(work, FX32_CONST(20));
         MedalBoxApp_SetScrollCount(work, 3);
         MedalBoxApp_SetScrollDirection(work, -1);
-        MedalBoxApp_SetSequence(work, SEQ_SCROLL);
+        MedalBoxApp_SetSequence(work, SEQUENCE_SCROLL);
         GCTX_HIDSetUsingTouch(FALSE);
         return TRUE;
     } else if (pressed & PAD_BUTTON_A) {
@@ -1809,7 +1813,7 @@ static void MedalBoxApp_ScrollRight(MedalBoxApp *work) {
     MedalBoxApp_SetScrollSpeed(work, FX32_CONST(7));
     MedalBoxApp_SetScrollCount(work, 1);
     MedalBoxApp_SetScrollDirection(work, 1);
-    MedalBoxApp_SetSequence(work, SEQ_SCROLL);
+    MedalBoxApp_SetSequence(work, SEQUENCE_SCROLL);
     GCTX_HIDSetUsingTouch(FALSE);
 }
 
@@ -1817,7 +1821,7 @@ static void MedalBoxApp_ScrollLeft(MedalBoxApp *work) {
     MedalBoxApp_SetScrollSpeed(work, FX32_CONST(7));
     MedalBoxApp_SetScrollCount(work, 1);
     MedalBoxApp_SetScrollDirection(work, -1);
-    MedalBoxApp_SetSequence(work, SEQ_SCROLL);
+    MedalBoxApp_SetSequence(work, SEQUENCE_SCROLL);
     GCTX_HIDSetUsingTouch(FALSE);
 }
 
@@ -1827,7 +1831,7 @@ static void MedalBoxApp_SetCursor(MedalBoxApp *work, u8 cursor, BOOL keys) {
     u8 column;
     u8 slot;
     MedalBoxEntry *medal;
-    ClActorPos pos;
+    CellActorPosition pos;
 
     if (prev == cursor && work->cursorMode == CURSOR_SHOWN) {
         return;
@@ -1842,12 +1846,12 @@ static void MedalBoxApp_SetCursor(MedalBoxApp *work, u8 cursor, BOOL keys) {
     medal = work->shown[column].medals[slot];
     if (medal != NULL) {
         MedalBoxApp_GetCursorPosition(work, cursor, &pos);
-        ClActor_SetSurfacePos(work->actors[ACTOR_CURSOR], &pos, 0);
+        CellActor_SetSurfacePosition(work->actors[ACTOR_CURSOR], &pos, 0);
         MedalBoxApp_DrawInfo(work, medal, TRUE);
         MedalBoxApp_SetCursorMode(work, CURSOR_SHOWN, medal->id);
     } else {
         MedalBoxApp_GetCursorPosition(work, cursor, &pos);
-        ClActor_SetSurfacePos(work->actors[ACTOR_CURSOR], &pos, 0);
+        CellActor_SetSurfacePosition(work->actors[ACTOR_CURSOR], &pos, 0);
         MedalBoxApp_SetCursorMode(work, CURSOR_SHOWN, 0xff);
         MedalBoxApp_DrawInfo(work, medal, FALSE);
     }
@@ -1860,14 +1864,14 @@ static void MedalBoxApp_SetCursorMode(MedalBoxApp *work, int mode, u8 medal) {
     switch (work->cursorMode) {
     case CURSOR_TOUCH:
         MedalBoxApp_DrawInfo(work, NULL, FALSE);
-        ClActor_SetVisible(work->actors[ACTOR_CURSOR], FALSE);
+        CellActor_SetVisible(work->actors[ACTOR_CURSOR], FALSE);
         break;
     case CURSOR_HIDDEN:
-        ClActor_SetVisible(work->actors[ACTOR_CURSOR], FALSE);
+        CellActor_SetVisible(work->actors[ACTOR_CURSOR], FALSE);
         break;
     case CURSOR_SHOWN:
-        GFL_SndSEPlay(SEQ_SE_MD_03);
-        ClActor_SetVisible(work->actors[ACTOR_CURSOR], TRUE);
+        GFL_SoundSEPlay(SEQ_SE_MD_03);
+        CellActor_SetVisible(work->actors[ACTOR_CURSOR], TRUE);
         break;
     }
 }
@@ -1875,11 +1879,11 @@ static void MedalBoxApp_SetCursorMode(MedalBoxApp *work, int mode, u8 medal) {
 // Lets the medals that were not looked at yet sparkle
 static void MedalBoxApp_UpdateSparkles(MedalBoxApp *work) {
     CellActor **actors = work->actors;
-    ClActorPos pos;
+    CellActorPosition pos;
     int i;
 
     for (i = 0; i < SPARKLE_COUNT; i++) {
-        if (GFL_RandomMTRange(10) == 0 && !ClActor_IsAnimActive(actors[ACTOR_SPARKLE + i])) {
+        if (GFL_RandomMTRange(10) == 0 && !CellActor_IsAnimActive(actors[ACTOR_SPARKLE + i])) {
             u8 shown = GFL_RandomMTRange(4) + 1;
             MedalBoxColumn *medals = &work->shown[shown];
             u8 slot = GFL_RandomMTRange(MEDALBOX_COLUMN_SIZE);
@@ -1891,15 +1895,15 @@ static void MedalBoxApp_UpdateSparkles(MedalBoxApp *work) {
                 MedalBoxApp_GetMedalPosition(slot + shown * MEDALBOX_COLUMN_SIZE, &pos);
                 pos.x -= (s16)(work->scrollX + (GFL_RandomMTRange(26) - 13));
                 pos.y -= (s16)(work->scrollX + (GFL_RandomMTRange(26) - 13));
-                ClActor_SetSequence(actors[ACTOR_SPARKLE + i], 4);
-                ClActor_SetSurfacePos(actors[ACTOR_SPARKLE + i], &pos, 0);
-                ClActor_SetVisible(work->actors[ACTOR_SPARKLE + i], TRUE);
-                ClActor_SetAutoAnim(actors[ACTOR_SPARKLE + i], TRUE);
+                CellActor_SetSequence(actors[ACTOR_SPARKLE + i], 4);
+                CellActor_SetSurfacePosition(actors[ACTOR_SPARKLE + i], &pos, 0);
+                CellActor_SetVisible(work->actors[ACTOR_SPARKLE + i], TRUE);
+                CellActor_SetAutoAnim(actors[ACTOR_SPARKLE + i], TRUE);
             } else {
-                ClActor_SetSequence(actors[ACTOR_SPARKLE + i], 4);
-                ClActor_SetSurfacePos(actors[ACTOR_SPARKLE + i], &pos, 0);
-                ClActor_SetVisible(work->actors[ACTOR_SPARKLE + i], FALSE);
-                ClActor_SetAutoAnim(actors[ACTOR_SPARKLE + i], TRUE);
+                CellActor_SetSequence(actors[ACTOR_SPARKLE + i], 4);
+                CellActor_SetSurfacePosition(actors[ACTOR_SPARKLE + i], &pos, 0);
+                CellActor_SetVisible(work->actors[ACTOR_SPARKLE + i], FALSE);
+                CellActor_SetAutoAnim(actors[ACTOR_SPARKLE + i], TRUE);
             }
         }
     }
@@ -1936,21 +1940,21 @@ enum {
 static BOOL MedalBoxApp_SequenceExit(MedalBoxApp *work) {
     CellActor *button = work->actors[ACTOR_EXIT];
 
-    switch (work->subSeq) {
+    switch (work->subSequence) {
     case EXIT_STEP_PRESS:
-        ClActor_SetSequence(button, 8);
-        ClActor_SetAutoAnim(button, TRUE);
-        GFL_SndSEPlay(SEQ_SE_CLOSE1);
-        work->subSeq++;
+        CellActor_SetSequence(button, 8);
+        CellActor_SetAutoAnim(button, TRUE);
+        GFL_SoundSEPlay(SEQ_SE_CLOSE1);
+        work->subSequence++;
         break;
     case EXIT_STEP_PRESS_WAIT:
-        if (!ClActor_IsAnimActive(button)) {
-            work->subSeq++;
+        if (!CellActor_IsAnimActive(button)) {
+            work->subSequence++;
         }
         break;
     case EXIT_STEP_FADE_OUT:
         GFL_FadeSet(3, 0, 16, 0);
-        work->subSeq++;
+        work->subSequence++;
         break;
     case EXIT_STEP_FADE_WAIT:
         if (!GFL_FadeIsRunning()) {
@@ -1972,21 +1976,21 @@ enum {
 static BOOL MedalBoxApp_SequenceReturn(MedalBoxApp *work) {
     CellActor *button = work->actors[ACTOR_RETURN];
 
-    switch (work->subSeq) {
+    switch (work->subSequence) {
     case RETURN_STEP_PRESS:
-        ClActor_SetSequence(button, 9);
-        ClActor_SetAutoAnim(button, TRUE);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
-        work->subSeq++;
+        CellActor_SetSequence(button, 9);
+        CellActor_SetAutoAnim(button, TRUE);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
+        work->subSequence++;
         break;
     case RETURN_STEP_PRESS_WAIT:
-        if (!ClActor_IsAnimActive(button)) {
-            work->subSeq++;
+        if (!CellActor_IsAnimActive(button)) {
+            work->subSequence++;
         }
         break;
     case RETURN_STEP_FADE_OUT:
         GFL_FadeSet(3, 0, 16, 0);
-        work->subSeq++;
+        work->subSequence++;
         break;
     case RETURN_STEP_FADE_WAIT:
         if (!GFL_FadeIsRunning()) {
@@ -2009,12 +2013,12 @@ static BOOL MedalBoxApp_SequenceSlider(MedalBoxApp *work) {
     u32 x;
     u32 y;
 
-    switch (work->subSeq) {
+    switch (work->subSequence) {
     case SLIDER_STEP_START:
         MedalBoxApp_ClearNames(work);
         MedalBoxApp_SetCursorMode(work, CURSOR_HIDDEN, 0xff);
         work->scrollSpeed = FX32_CONST(9);
-        work->subSeq++;
+        work->subSequence++;
         // fallthrough
     case SLIDER_STEP_HELD:
         if (GFL_HIDGetTouchHeldPoint(&x, &y)) {
@@ -2032,14 +2036,14 @@ static BOOL MedalBoxApp_SequenceSlider(MedalBoxApp *work) {
             }
             MedalBoxApp_UpdateSlider(work);
         } else {
-            work->subSeq++;
+            work->subSequence++;
         }
         break;
     case SLIDER_STEP_SETTLE:
         if (MedalBoxApp_UpdateSlider(work) == TRUE) {
-            work->prevCursor = work->cursor;
+            work->previousCursor = work->cursor;
             MedalBoxApp_SetCursorMode(work, CURSOR_TOUCH, 0xff);
-            MedalBoxApp_SetSequence(work, SEQ_MAIN);
+            MedalBoxApp_SetSequence(work, SEQUENCE_MAIN);
         }
         break;
     }
@@ -2048,7 +2052,7 @@ static BOOL MedalBoxApp_SequenceSlider(MedalBoxApp *work) {
 
 // Scrolls toward the slider's column, faster while it is far, and returns whether the columns are there
 static BOOL MedalBoxApp_UpdateSlider(MedalBoxApp *work) {
-    ClActorPos pos;
+    CellActorPosition pos;
     u32 distance;
     fx32 target;
 
@@ -2056,7 +2060,7 @@ static BOOL MedalBoxApp_UpdateSlider(MedalBoxApp *work) {
                     FX_Div(work->sliderX << FX32_SHIFT, FX32_CONST(SLIDER_WIDTH)));
     pos.x = work->sliderX + SLIDER_X;
     pos.y = SLIDER_Y;
-    ClActor_SetSurfacePos(work->actors[ACTOR_SLIDER], &pos, 0);
+    CellActor_SetSurfacePosition(work->actors[ACTOR_SLIDER], &pos, 0);
     if ((target >> FX32_SHIFT) < work->column) {
         MedalBoxApp_SetScrollDirection(work, -1);
     } else if ((target >> FX32_SHIFT) > work->column) {
@@ -2080,8 +2084,8 @@ static BOOL MedalBoxApp_UpdateSlider(MedalBoxApp *work) {
             work->scrollSpeed = FX32_CONST(9);
         }
     }
-    if (MedalBoxApp_Scroll(work, work->scrollSpeed * work->scrollDir)) {
-        GFL_SndSEPlay(SEQ_SE_MD_02);
+    if (MedalBoxApp_Scroll(work, work->scrollSpeed * work->scrollDirection)) {
+        GFL_SoundSEPlay(SEQ_SE_MD_02);
         // At full speed, columns are skipped
         if (work->scrollSpeed == FX32_CONST(32)) {
             u16 skip = distance / 3;
@@ -2107,39 +2111,39 @@ enum {
 
 // The menu of the view and the orders
 static BOOL MedalBoxApp_SequenceMenu(MedalBoxApp *work) {
-    switch (work->subSeq) {
+    switch (work->subSequence) {
     case MENU_STEP_PRESS: {
         u8 column = MedalBoxApp_GetCursorColumn(work);
 
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
-        GFL_BGSysSetBGEnabled(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), FALSE);
-        ClActor_SetSequence(work->actors[ACTOR_MENU], 1);
-        ClActor_SetAutoAnim(work->actors[ACTOR_MENU], TRUE);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
+        GFL_BGSystemSetBGEnabled(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), FALSE);
+        CellActor_SetSequence(work->actors[ACTOR_MENU], 1);
+        CellActor_SetAutoAnim(work->actors[ACTOR_MENU], TRUE);
         // A change of the view keeps the cursor's column
         if (work->shown[column].count != 0 && work->cursorMode == CURSOR_SHOWN) {
             work->nextColumn = work->shown[column].column;
         } else {
             work->nextColumn = 0;
         }
-        work->prevCursor = work->cursor;
+        work->previousCursor = work->cursor;
         MedalBoxApp_SetCursorMode(work, CURSOR_TOUCH, 0xff);
-        work->subSeq++;
+        work->subSequence++;
         break;
     }
     case MENU_STEP_PRESS_WAIT:
-        if (!ClActor_IsAnimActive(work->actors[ACTOR_MENU])) {
-            work->subSeq++;
+        if (!CellActor_IsAnimActive(work->actors[ACTOR_MENU])) {
+            work->subSequence++;
         }
         break;
     case MENU_STEP_OPEN:
         GX_SetVisibleWnd(GX_WNDMASK_NONE);
-        GFL_BGSysSetBGPriority(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 0);
-        GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), BG_MOVE_SET_X, 0);
+        GFL_BGSystemSetBGPriority(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 0);
+        GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), BG_MOVE_SET_X, 0);
         G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 0x1d, -8);
-        GFL_BGSysClearBG(MedalBoxApp_GetBG(BG_MAIN_MESSAGE));
+        GFL_BGSystemClearBG(MedalBoxApp_GetBG(BG_MAIN_MESSAGE));
         MedalBoxApp_OpenMenu(work);
-        GFL_BGSysSetBGEnabled(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), TRUE);
-        work->subSeq++;
+        GFL_BGSystemSetBGEnabled(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), TRUE);
+        work->subSequence++;
         break;
     case MENU_STEP_CHOOSE: {
         u8 pos;
@@ -2148,17 +2152,17 @@ static BOOL MedalBoxApp_SequenceMenu(MedalBoxApp *work) {
         if (!AppTaskMenu_IsFlashFinished(work->menu)) {
             break;
         }
-        pos = AppTaskMenu_GetCursorPos(work->menu);
+        pos = AppTaskMenu_GetCursorPosition(work->menu);
         AppTaskMenu_Free(work->menu);
-        GFL_BitmapFill(BmpWin_GetBitmap(work->messageWindow), 0);
-        AppTaskMenuRes_Free(work->menuRes);
-        BmpWin_Free(work->messageWindow);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 0);
+        AppTaskMenuResource_Free(work->menuResource);
+        BmpWindow_Free(work->messageWindow);
         MedalBoxApp_ReloadMenuBG(work);
         G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 0, 0);
         work->menuItemCount = 0;
         GX_SetVisibleWnd(GX_WNDMASK_OW);
-        GFL_BGSysSetBGPriority(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 2);
-        work->subSeq++;
+        GFL_BGSystemSetBGPriority(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 2);
+        work->subSequence++;
         switch (sMedalBoxMenuItems[work->data.sort][pos]) {
         case MedalBox_Text_Browser:
         case MedalBox_Text_Columns:
@@ -2193,9 +2197,9 @@ static BOOL MedalBoxApp_SequenceMenu(MedalBoxApp *work) {
             if (!GCTX_HIDIsUsingTouch()) {
                 MedalBoxApp_SetCursor(work, work->cursor, TRUE);
             } else {
-                work->prevCursor = work->cursor;
+                work->previousCursor = work->cursor;
             }
-            MedalBoxApp_SetSequence(work, SEQ_MAIN);
+            MedalBoxApp_SetSequence(work, SEQUENCE_MAIN);
             break;
         }
         break;
@@ -2218,14 +2222,14 @@ static void MedalBoxApp_OpenMenu(MedalBoxApp *work) {
             if (i == 0) {
                 if (work->view == VIEW_NAMES) {
                     work->menuItems[work->menuItemCount].str =
-                        GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_UI], MedalBox_Text_Browser);
+                        GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_Browser);
                 } else {
                     work->menuItems[work->menuItemCount].str =
-                        GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_UI], MedalBox_Text_Columns);
+                        GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_Columns);
                 }
             } else {
                 work->menuItems[work->menuItemCount].str =
-                    GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_UI], sMedalBoxMenuItems[sort][i]);
+                    GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], sMedalBoxMenuItems[sort][i]);
             }
             work->menuItems[work->menuItemCount].color = COLOR_MENU;
             work->menuItems[work->menuItemCount].type = 0;
@@ -2236,27 +2240,27 @@ static void MedalBoxApp_OpenMenu(MedalBoxApp *work) {
     init.heapId = work->heapId;
     init.itemCount = work->menuItemCount;
     init.items = work->menuItems;
-    init.posType = APP_TASKMENU_POS_BOTTOM_RIGHT;
+    init.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
     init.x = 32;
     init.y = 24;
     init.width = 13;
     init.height = 3;
-    work->menuRes =
-        AppTaskMenuRes_Create(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 13, work->font, work->printQueue, work->heapId);
-    work->menu = AppTaskMenu_Create(&init, work->menuRes);
-    work->messageWindow = BmpWin_CreateDynamic(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 1, 19, 17, 4, 11, 1);
-    BmpWin_FlushMap(work->messageWindow);
-    LoadSysMsgBox(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 1, 12, 0, work->heapId);
-    BmpWin_DrawFrame(work->messageWindow, 1, 1, 12);
-    str = GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_UI], MedalBox_Text_HowShouldMedalsDisplayed);
-    GFL_BitmapFill(BmpWin_GetBitmap(work->messageWindow), 15);
-    BmpWin_FlushChar(work->messageWindow);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(work->messageWindow), 0, 0, str, work->font);
-    BmpWin_FlushChar(work->messageWindow);
-    GFL_BGSysQueueScrLoad(MedalBoxApp_GetBG(BG_MAIN_MESSAGE));
-    GFL_StrBufFree(str);
+    work->menuResource =
+        AppTaskMenuResource_Create(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 13, work->font, work->printQueue, work->heapId);
+    work->menu = AppTaskMenu_Create(&init, work->menuResource);
+    work->messageWindow = BmpWindow_CreateDynamic(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 1, 19, 17, 4, 11, 1);
+    BmpWindow_FlushMap(work->messageWindow);
+    LoadSystemMessageBox(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 1, 12, 0, work->heapId);
+    BmpWindow_DrawFrame(work->messageWindow, 1, 1, 12);
+    str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_HowShouldMedalsDisplayed);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
+    BmpWindow_FlushChar(work->messageWindow);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(work->messageWindow), 0, 0, str, work->font);
+    BmpWindow_FlushChar(work->messageWindow);
+    GFL_BGSystemQueueScriptLoad(MedalBoxApp_GetBG(BG_MAIN_MESSAGE));
+    GFL_StringBufFree(str);
     for (i = 0; i < work->menuItemCount; i++) {
-        GFL_StrBufFree(work->menuItems[i].str);
+        GFL_StringBufFree(work->menuItems[i].str);
     }
 }
 
@@ -2270,15 +2274,15 @@ enum {
 
 // Changes the view behind the cover: with five columns the touch screen's back moves aside
 static BOOL MedalBoxApp_SequenceChangeView(MedalBoxApp *work) {
-    switch (work->subSeq) {
+    switch (work->subSequence) {
     case VIEW_STEP_START:
-        GFL_SndSEPlay(SEQ_SE_MD_04);
+        GFL_SoundSEPlay(SEQ_SE_MD_04);
         MedalBoxApp_ClearNames(work);
-        ClActor_SetVisible(work->actors[ACTOR_FAVORITE], FALSE);
-        work->subSeq++;
+        CellActor_SetVisible(work->actors[ACTOR_FAVORITE], FALSE);
+        work->subSequence++;
         // fallthrough
     case VIEW_STEP_COVER: {
-        ClActorPos pos;
+        CellActorPosition pos;
         BOOL backDone = TRUE;
         BOOL coverDone = FALSE;
 
@@ -2291,7 +2295,7 @@ static BOOL MedalBoxApp_SequenceChangeView(MedalBoxApp *work) {
             pos.y = 0x60;
             coverDone = TRUE;
         }
-        ClActor_SetSurfacePos(work->actors[ACTOR_COVER], &pos, 0);
+        CellActor_SetSurfacePosition(work->actors[ACTOR_COVER], &pos, 0);
         if (work->view == VIEW_COLUMNS) {
             backDone = FALSE;
             work->backX += 0x8ccc;
@@ -2299,11 +2303,11 @@ static BOOL MedalBoxApp_SequenceChangeView(MedalBoxApp *work) {
                 work->backX = 0;
                 backDone = TRUE;
             }
-            GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_MAIN_BACK), BG_MOVE_SET_X, work->backX >> FX32_SHIFT);
-            GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_MAIN_TEXT), BG_MOVE_SET_X, work->backX >> FX32_SHIFT);
+            GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_MAIN_BACK), BG_MOVE_SET_X, work->backX >> FX32_SHIFT);
+            GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_MAIN_TEXT), BG_MOVE_SET_X, work->backX >> FX32_SHIFT);
         }
         if (coverDone && backDone) {
-            work->subSeq++;
+            work->subSequence++;
         }
         break;
     }
@@ -2316,18 +2320,18 @@ static BOOL MedalBoxApp_SequenceChangeView(MedalBoxApp *work) {
         work->column = work->nextColumn;
         MedalBoxApp_DrawColumns(work, FALSE, TRUE);
         MedalBoxApp_ClearNames(work);
-        ClActor_SetVisible(work->actors[ACTOR_FAVORITE], FALSE);
+        CellActor_SetVisible(work->actors[ACTOR_FAVORITE], FALSE);
         work->wait = 0;
-        work->subSeq++;
+        work->subSequence++;
         break;
     case VIEW_STEP_WAIT:
         work->wait++;
         if (work->wait > 6) {
-            work->subSeq++;
+            work->subSequence++;
         }
         break;
     case VIEW_STEP_UNCOVER: {
-        ClActorPos pos;
+        CellActorPosition pos;
         BOOL coverDone = FALSE;
         BOOL backDone = TRUE;
 
@@ -2340,7 +2344,7 @@ static BOOL MedalBoxApp_SequenceChangeView(MedalBoxApp *work) {
             pos.x = (work->coverX >> FX32_SHIFT) + 0x80;
             pos.y = 0x60;
         }
-        ClActor_SetSurfacePos(work->actors[ACTOR_COVER], &pos, 0);
+        CellActor_SetSurfacePosition(work->actors[ACTOR_COVER], &pos, 0);
         if (work->view == VIEW_COLUMNS) {
             backDone = FALSE;
             work->backX -= 0x8ccc;
@@ -2348,8 +2352,8 @@ static BOOL MedalBoxApp_SequenceChangeView(MedalBoxApp *work) {
                 work->backX = FX32_CONST(-0xb8);
                 backDone = TRUE;
             }
-            GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_MAIN_BACK), BG_MOVE_SET_X, work->backX >> FX32_SHIFT);
-            GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_MAIN_TEXT), BG_MOVE_SET_X, work->backX >> FX32_SHIFT);
+            GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_MAIN_BACK), BG_MOVE_SET_X, work->backX >> FX32_SHIFT);
+            GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_MAIN_TEXT), BG_MOVE_SET_X, work->backX >> FX32_SHIFT);
         }
         if (work->view == VIEW_NAMES) {
             work->cursor %= MEDALBOX_COLUMN_SIZE;
@@ -2359,9 +2363,9 @@ static BOOL MedalBoxApp_SequenceChangeView(MedalBoxApp *work) {
             if (!GCTX_HIDIsUsingTouch()) {
                 MedalBoxApp_SetCursor(work, work->cursor, TRUE);
             } else {
-                work->prevCursor = work->cursor;
+                work->previousCursor = work->cursor;
             }
-            MedalBoxApp_SetSequence(work, SEQ_MAIN);
+            MedalBoxApp_SetSequence(work, SEQUENCE_MAIN);
         }
         break;
     }
@@ -2380,46 +2384,48 @@ enum {
 static BOOL MedalBoxApp_SequenceFavorite(MedalBoxApp *work) {
     StrBuf *str;
 
-    switch (work->subSeq) {
+    switch (work->subSequence) {
     case FAVORITE_STEP_START:
-        GFL_BGSysSetBGEnabled(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), FALSE);
+        GFL_BGSystemSetBGEnabled(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), FALSE);
         GX_SetVisibleWnd(GX_WNDMASK_NONE);
-        GFL_BGSysSetBGPriority(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 0);
-        GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), BG_MOVE_SET_X, 0);
-        work->subSeq++;
+        GFL_BGSystemSetBGPriority(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 0);
+        GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), BG_MOVE_SET_X, 0);
+        work->subSequence++;
         break;
     case FAVORITE_STEP_SHOW:
         if (work->favoriteResult != FAVORITE_HINT) {
-            GFL_SndSEPlay(SEQ_SE_SAVE);
+            GFL_SoundSEPlay(SEQ_SE_SAVE);
         } else {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         }
         switch (work->favoriteResult) {
         case FAVORITE_SET:
-            str = GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_UI], MedalBox_Text_RegisteringFavoriteMedalWill);
+            str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI],
+                                                     MedalBox_Text_RegisteringFavoriteMedalWill);
             break;
         case FAVORITE_REMOVED:
-            str = GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_UI], MedalBox_Text_Removed);
+            str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_Removed);
             break;
         case FAVORITE_HINT:
-            str = GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_UI], MedalBox_Text_HintMedalCannotRegistered);
+            str =
+                GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_HintMedalCannotRegistered);
             break;
         }
         MedalBoxApp_ShowMessage(work, str);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
         MedalBoxApp_DrawColumns(work, FALSE, TRUE);
-        GFL_BGSysSetBGEnabled(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), TRUE);
-        work->subSeq++;
+        GFL_BGSystemSetBGEnabled(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), TRUE);
+        work->subSequence++;
         break;
     case FAVORITE_STEP_WAIT: {
         int i;
 
         for (i = 0; i < 4; i++) {
-            BlinkPalAnm_Main(work->blinkAnim);
+            BlinkPaletteAnim_Main(work->blinkAnim);
         }
         if (work->stream == NULL) {
-            GFL_BGSysSetBGEnabled(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), FALSE);
-            work->subSeq++;
+            GFL_BGSystemSetBGEnabled(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), FALSE);
+            work->subSequence++;
         }
         break;
     }
@@ -2427,10 +2433,10 @@ static BOOL MedalBoxApp_SequenceFavorite(MedalBoxApp *work) {
         MedalBoxApp_CloseMessage(work);
         MedalBoxApp_ReloadMenuBG(work);
         GX_SetVisibleWnd(GX_WNDMASK_OW);
-        GFL_BGSysSetBGPriority(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 2);
-        GFL_BGSysSetBGEnabled(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), TRUE);
-        MedalBoxApp_SetSequence(work, SEQ_MAIN);
-        work->subSeq++;
+        GFL_BGSystemSetBGPriority(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 2);
+        GFL_BGSystemSetBGEnabled(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), TRUE);
+        MedalBoxApp_SetSequence(work, SEQUENCE_MAIN);
+        work->subSequence++;
         break;
     }
     return FALSE;
@@ -2441,10 +2447,10 @@ static void MedalBoxApp_SetFavorite(MedalBoxApp *work, u16 medal, int result) {
     work->favoriteResult = result;
     if (result == FAVORITE_SET) {
         work->data.favoriteMedal = medal;
-        GameBeaconSys_SetFavoriteMedal(medal);
+        GameBeaconSystem_SetFavoriteMedal(medal);
     } else if (result == FAVORITE_REMOVED) {
         work->data.favoriteMedal = 0xff;
-        GameBeaconSys_SetFavoriteMedal(0xff);
+        GameBeaconSystem_SetFavoriteMedal(0xff);
     }
 }
 
@@ -2458,15 +2464,15 @@ enum {
 
 // Shows the medals in their new order from the first column, behind the cover
 static BOOL MedalBoxApp_SequenceSort(MedalBoxApp *work) {
-    switch (work->subSeq) {
+    switch (work->subSequence) {
     case SORT_STEP_START:
-        GFL_SndSEPlay(SEQ_SE_MD_04);
+        GFL_SoundSEPlay(SEQ_SE_MD_04);
         MedalBoxApp_ClearNames(work);
-        ClActor_SetVisible(work->actors[ACTOR_FAVORITE], FALSE);
-        work->subSeq++;
+        CellActor_SetVisible(work->actors[ACTOR_FAVORITE], FALSE);
+        work->subSequence++;
         // fallthrough
     case SORT_STEP_COVER: {
-        ClActorPos pos;
+        CellActorPosition pos;
         BOOL backDone = TRUE;
         BOOL coverDone = FALSE;
 
@@ -2479,7 +2485,7 @@ static BOOL MedalBoxApp_SequenceSort(MedalBoxApp *work) {
             pos.y = 0x60;
             coverDone = TRUE;
         }
-        ClActor_SetSurfacePos(work->actors[ACTOR_COVER], &pos, 0);
+        CellActor_SetSurfacePosition(work->actors[ACTOR_COVER], &pos, 0);
         if (work->view == VIEW_COLUMNS) {
             backDone = FALSE;
             work->backX += 0x8ccc;
@@ -2487,11 +2493,11 @@ static BOOL MedalBoxApp_SequenceSort(MedalBoxApp *work) {
                 work->backX = 0;
                 backDone = TRUE;
             }
-            GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_MAIN_BACK), BG_MOVE_SET_X, work->backX >> FX32_SHIFT);
-            GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_MAIN_TEXT), BG_MOVE_SET_X, work->backX >> FX32_SHIFT);
+            GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_MAIN_BACK), BG_MOVE_SET_X, work->backX >> FX32_SHIFT);
+            GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_MAIN_TEXT), BG_MOVE_SET_X, work->backX >> FX32_SHIFT);
         }
         if (coverDone && backDone) {
-            work->subSeq++;
+            work->subSequence++;
         }
         break;
     }
@@ -2499,18 +2505,18 @@ static BOOL MedalBoxApp_SequenceSort(MedalBoxApp *work) {
         work->column = 0;
         MedalBoxApp_DrawColumns(work, FALSE, TRUE);
         MedalBoxApp_ClearNames(work);
-        ClActor_SetVisible(work->actors[ACTOR_FAVORITE], FALSE);
+        CellActor_SetVisible(work->actors[ACTOR_FAVORITE], FALSE);
         work->wait = 0;
-        work->subSeq++;
+        work->subSequence++;
         break;
     case SORT_STEP_WAIT:
         work->wait++;
         if (work->wait > 6) {
-            work->subSeq++;
+            work->subSequence++;
         }
         break;
     case SORT_STEP_UNCOVER: {
-        ClActorPos pos;
+        CellActorPosition pos;
         BOOL coverDone = FALSE;
         BOOL backDone = TRUE;
 
@@ -2523,7 +2529,7 @@ static BOOL MedalBoxApp_SequenceSort(MedalBoxApp *work) {
             pos.x = (work->coverX >> FX32_SHIFT) + 0x80;
             pos.y = 0x60;
         }
-        ClActor_SetSurfacePos(work->actors[ACTOR_COVER], &pos, 0);
+        CellActor_SetSurfacePosition(work->actors[ACTOR_COVER], &pos, 0);
         if (work->view == VIEW_COLUMNS) {
             backDone = FALSE;
             work->backX -= 0x8ccc;
@@ -2531,17 +2537,17 @@ static BOOL MedalBoxApp_SequenceSort(MedalBoxApp *work) {
                 work->backX = FX32_CONST(-0xb8);
                 backDone = TRUE;
             }
-            GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_MAIN_BACK), BG_MOVE_SET_X, work->backX >> FX32_SHIFT);
-            GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_MAIN_TEXT), BG_MOVE_SET_X, work->backX >> FX32_SHIFT);
+            GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_MAIN_BACK), BG_MOVE_SET_X, work->backX >> FX32_SHIFT);
+            GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_MAIN_TEXT), BG_MOVE_SET_X, work->backX >> FX32_SHIFT);
         }
         if (coverDone && backDone) {
             if (!GCTX_HIDIsUsingTouch()) {
                 MedalBoxApp_SetCursor(work, 0, TRUE);
             } else {
-                work->prevCursor = 0;
+                work->previousCursor = 0;
             }
             MedalBoxApp_DrawColumns(work, TRUE, TRUE);
-            MedalBoxApp_SetSequence(work, SEQ_MAIN);
+            MedalBoxApp_SetSequence(work, SEQUENCE_MAIN);
         }
         break;
     }
@@ -2558,59 +2564,60 @@ enum {
 
 // The message of the manual, the first time the box is opened
 static BOOL MedalBoxApp_SequenceManual(MedalBoxApp *work) {
-    switch (work->subSeq) {
+    switch (work->subSequence) {
     case MANUAL_STEP_START:
-        GFL_BGSysSetBGEnabled(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), FALSE);
+        GFL_BGSystemSetBGEnabled(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), FALSE);
         GX_SetVisibleWnd(GX_WNDMASK_NONE);
-        GFL_BGSysSetBGPriority(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 0);
-        GFL_BGSysMoveBGReq(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), BG_MOVE_SET_X, 0);
-        work->subSeq++;
+        GFL_BGSystemSetBGPriority(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 0);
+        GFL_BGSystemMoveBGRequest(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), BG_MOVE_SET_X, 0);
+        work->subSequence++;
         break;
     case MANUAL_STEP_SHOW: {
-        StrBuf *str = GFL_MsgDataLoadStrbufNew(work->msgData[MESSAGE_UI], MedalBox_Text_ManualWedgedInsideMedal);
+        StrBuf *str =
+            GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_ManualWedgedInsideMedal);
 
         MedalBoxApp_ShowMessage(work, str);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
         MedalBoxApp_DrawColumns(work, FALSE, TRUE);
-        GFL_BGSysSetBGEnabled(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), TRUE);
-        work->subSeq++;
+        GFL_BGSystemSetBGEnabled(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), TRUE);
+        work->subSequence++;
         break;
     }
     case MANUAL_STEP_WAIT:
-        BlinkPalAnm_Main(work->blinkAnim);
+        BlinkPaletteAnim_Main(work->blinkAnim);
         if (work->stream == NULL) {
-            GFL_BGSysSetBGEnabled(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), FALSE);
-            work->subSeq++;
+            GFL_BGSystemSetBGEnabled(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), FALSE);
+            work->subSequence++;
         }
         break;
     case MANUAL_STEP_CLOSE:
         MedalBoxApp_CloseMessage(work);
         MedalBoxApp_ReloadMenuBG(work);
         GX_SetVisibleWnd(GX_WNDMASK_OW);
-        GFL_BGSysSetBGPriority(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 2);
-        GFL_BGSysSetBGEnabled(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), TRUE);
+        GFL_BGSystemSetBGPriority(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 2);
+        GFL_BGSystemSetBGEnabled(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), TRUE);
         MedalBox_SetManualShown(work->medalBox);
         MedalBoxApp_RestoreCursor(work);
-        MedalBoxApp_SetSequence(work, SEQ_MAIN);
-        work->subSeq++;
+        MedalBoxApp_SetSequence(work, SEQUENCE_MAIN);
+        work->subSequence++;
         break;
     }
     return FALSE;
 }
 
 static void MedalBoxApp_ShowMessage(MedalBoxApp *work, StrBuf *str) {
-    work->messageWindow = BmpWin_CreateDynamic(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 2, 18, 28, 4, 11, 1);
-    BmpWin_FlushMap(work->messageWindow);
-    LoadSysMsgBox(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 1, 12, 0, work->heapId);
-    BmpWin_DrawFrame(work->messageWindow, 1, 1, 12);
-    GFL_BitmapFill(BmpWin_GetBitmap(work->messageWindow), 15);
-    BmpWin_FlushChar(work->messageWindow);
+    work->messageWindow = BmpWindow_CreateDynamic(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 2, 18, 28, 4, 11, 1);
+    BmpWindow_FlushMap(work->messageWindow);
+    LoadSystemMessageBox(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 1, 12, 0, work->heapId);
+    BmpWindow_DrawFrame(work->messageWindow, 1, 1, 12);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
+    BmpWindow_FlushChar(work->messageWindow);
     work->stream = PrintStream_Create(work->messageWindow, 0, 0, str, work->font, TextSpeed_GetCurrentWait(),
                                       work->tcbManager, 0, work->heapId, 15);
-    BmpWin_FlushChar(work->messageWindow);
-    GFL_BGSysQueueScrLoad(MedalBoxApp_GetBG(BG_MAIN_MESSAGE));
+    BmpWindow_FlushChar(work->messageWindow);
+    GFL_BGSystemQueueScriptLoad(MedalBoxApp_GetBG(BG_MAIN_MESSAGE));
 }
 
 static void MedalBoxApp_CloseMessage(MedalBoxApp *work) {
-    BmpWin_Free(work->messageWindow);
+    BmpWindow_Free(work->messageWindow);
 }

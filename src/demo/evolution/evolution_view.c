@@ -125,7 +125,7 @@ typedef struct {
     VecFx32 target;
     s32 state;
     VecFx32 pos;
-    VecFx32 prevPos;
+    VecFx32 previousPosition;
 } SpritePiece;
 
 typedef struct {
@@ -210,7 +210,7 @@ struct EvolutionDemoView {
     u8 current;
     MultiCellSpriteSystem *mcssSystem;
     // The old and new forms
-    MULTI_CELL_SPRITE *mcss[2];
+    MULTI_CELL_SPRITE *multiCellSprite[2];
     PiecesManager *pieces;
     // FALSE while the pieces are drawn instead of the sprites
     BOOL multiCellSpriteVisible;
@@ -287,7 +287,7 @@ EvolutionDemoView *EvolutionDemoView_Create(HeapID heapId, BOOL played, PartyPkm
     view->species = species;
     view->evolved = NULL;
     if (played == FALSE) {
-        view->evolved = GFL_HeapAllocate(view->heapId, PokeParty_GetPkmRawSize(), TRUE, "shinka_demo_view.c", 531);
+        view->evolved = GFL_HeapAllocate(view->heapId, PokemonParty_GetPkmRawSize(), TRUE, "shinka_demo_view.c", 531);
         copyPartyPkm(view->pkm, view->evolved);
         setChangedPkmSpecies(view->evolved, view->species);
     }
@@ -334,12 +334,12 @@ void EvolutionDemoView_Update(EvolutionDemoView *view) {
     case VIEW_WAIT_START:
         if (view->started) {
             view->state = VIEW_WAIT_CRY;
-            PokeVoice_Play(PokeParty_GetParam(view->pkm, PKM_PARAM_SPECIES, NULL),
-                           PokeParty_GetParam(view->pkm, PKM_PARAM_FORM, NULL), 64, 0, 0, 0, 0, 0);
+            PokemonVoice_Play(PokemonParty_GetParam(view->pkm, PKM_PARAM_SPECIES, NULL),
+                              PokemonParty_GetParam(view->pkm, PKM_PARAM_FORM, NULL), 64, 0, 0, 0, 0, 0);
         }
         break;
     case VIEW_WAIT_CRY:
-        if (PokeVoice_IsPlayingAny() == FALSE) {
+        if (PokemonVoice_IsPlayingAny() == FALSE) {
             view->state = VIEW_WAIT_EVOLVE;
             view->cryDone = TRUE;
         }
@@ -351,13 +351,13 @@ void EvolutionDemoView_Update(EvolutionDemoView *view) {
         break;
     case VIEW_WHITEN:
         view->state = VIEW_WAIT_WHITE;
-        MCSS_StartFade(view->mcss[view->current], 0, 16, 0, GX_RGB(31, 31, 31));
-        MCSS_StartFade(view->mcss[EvolutionDemoView_OtherMultiCellSprite(view->current)], 16, 16, 0,
-                       GX_RGB(31, 31, 31));
-        MCSS_PauseAnimation(view->mcss[view->current]);
+        MultiCellSprite_StartFade(view->multiCellSprite[view->current], 0, 16, 0, GX_RGB(31, 31, 31));
+        MultiCellSprite_StartFade(view->multiCellSprite[EvolutionDemoView_OtherMultiCellSprite(view->current)], 16, 16,
+                                  0, GX_RGB(31, 31, 31));
+        MultiCellSprite_PauseAnimation(view->multiCellSprite[view->current]);
         break;
     case VIEW_WAIT_WHITE:
-        if (MCSS_IsFading(view->mcss[view->current]) == FALSE) {
+        if (MultiCellSprite_IsFading(view->multiCellSprite[view->current]) == FALSE) {
             view->state = VIEW_WAIT_PIECES;
         }
         break;
@@ -374,7 +374,7 @@ void EvolutionDemoView_Update(EvolutionDemoView *view) {
         EvolutionDemoView_SetMultiCellSpriteX(view, FX32_CONST(256));
         EvolutionDemoView_SetPiecesPosition(view, 0, FX32_CONST(-0.5), 0);
         view->multiCellSpriteVisible = FALSE;
-        NNS_G2dRestartMCAnimation(MCSS_GetMultiCellAnimation(view->mcss[view->current]));
+        NNS_G2dRestartMCAnimation(MultiCellSprite_GetMultiCellAnimation(view->multiCellSprite[view->current]));
         break;
     case VIEW_UNUSED_7:
         if (view->frame >= 1) {
@@ -428,8 +428,8 @@ void EvolutionDemoView_Update(EvolutionDemoView *view) {
             view->frame = 0;
         } else {
             view->current = EvolutionDemoView_OtherMultiCellSprite(view->current);
-            MCSS_Show(view->mcss[view->current]);
-            MCSS_Hide(view->mcss[EvolutionDemoView_OtherMultiCellSprite(view->current)]);
+            MultiCellSprite_Show(view->multiCellSprite[view->current]);
+            MultiCellSprite_Hide(view->multiCellSprite[EvolutionDemoView_OtherMultiCellSprite(view->current)]);
             view->frame = 30;
         }
         EvolutionDemoView_SetMultiCellSpriteX(view, 0);
@@ -443,12 +443,12 @@ void EvolutionDemoView_Update(EvolutionDemoView *view) {
         break;
     case VIEW_FADE_IN:
         view->state = VIEW_WAIT_FADE;
-        MCSS_StartFade(view->mcss[view->current], 16, 0, 1, GX_RGB(31, 31, 31));
+        MultiCellSprite_StartFade(view->multiCellSprite[view->current], 16, 0, 1, GX_RGB(31, 31, 31));
         break;
     case VIEW_WAIT_FADE:
-        if (MCSS_IsFading(view->mcss[view->current]) == FALSE) {
+        if (MultiCellSprite_IsFading(view->multiCellSprite[view->current]) == FALSE) {
             view->state = VIEW_WAIT_CRY_START;
-            MCSS_ResumeAnimation(view->mcss[view->current]);
+            MultiCellSprite_ResumeAnimation(view->multiCellSprite[view->current]);
         }
         break;
     case VIEW_WAIT_CRY_START:
@@ -466,11 +466,11 @@ void EvolutionDemoView_Update(EvolutionDemoView *view) {
         } else {
             pkm = view->evolved;
         }
-        PokeVoice_Play(PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL), PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL),
-                       64, 0, 0, 0, 0, 0);
+        PokemonVoice_Play(PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL),
+                          PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL), 64, 0, 0, 0, 0, 0);
         break;
     case VIEW_WAIT_CRY_END:
-        if (PokeVoice_IsPlayingAny() == FALSE) {
+        if (PokemonVoice_IsPlayingAny() == FALSE) {
             view->state = VIEW_DONE;
             view->frame = 0;
             view->done = TRUE;
@@ -481,14 +481,14 @@ void EvolutionDemoView_Update(EvolutionDemoView *view) {
         break;
     }
     if (view->multiCellSpriteVisible) {
-        MCSSSys_Update(view->mcssSystem);
+        MultiCellSpriteSystem_Update(view->mcssSystem);
     }
     EvolutionDemoView_UpdatePieces(view);
 }
 
 void EvolutionDemoView_Draw(EvolutionDemoView *view) {
     if (view->multiCellSpriteVisible) {
-        MCSSSys_Draw(view->mcssSystem);
+        MultiCellSpriteSystem_Draw(view->mcssSystem);
     } else {
         EvolutionDemoView_DrawPieces(view);
     }
@@ -541,17 +541,17 @@ BOOL EvolutionDemoView_Cancel(EvolutionDemoView *view) {
 }
 
 static void EvolutionDemoView_InitMultiCellSprite(EvolutionDemoView *view) {
-    view->mcssSystem = MCSSSys_Create(2, view->heapId);
-    MCSSSys_SetTexBase(view->mcssSystem, 0x30000);
-    MCSSSys_EnableOrtho(view->mcssSystem);
+    view->mcssSystem = MultiCellSpriteSystem_Create(2, view->heapId);
+    MultiCellSpriteSystem_SetTexBase(view->mcssSystem, 0x30000);
+    MultiCellSpriteSystem_EnableOrtho(view->mcssSystem);
 }
 
 static void EvolutionDemoView_FreeMultiCellSprite(EvolutionDemoView *view) {
-    MCSSSys_Free(view->mcssSystem);
+    MultiCellSpriteSystem_Free(view->mcssSystem);
 }
 
 static fx32 EvolutionDemoView_GetSpriteY(PartyPkm *pkm) {
-    u32 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    u32 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
     fx32 y = FX32_CONST(-18);
 
     switch (species) {
@@ -572,35 +572,38 @@ static void EvolutionDemoView_AddMultiCellSprite(EvolutionDemoView *view) {
     u8 i;
     VecFx32 scale;
 
-    for (i = 0; i < NELEMS(view->mcss); i++) {
-        view->mcss[i] = NULL;
+    for (i = 0; i < NELEMS(view->multiCellSprite); i++) {
+        view->multiCellSprite[i] = NULL;
     }
     scale.x = FX32_CONST(view->scale);
     scale.y = FX32_CONST(view->scale);
     scale.z = FX32_ONE;
     if (view->played == FALSE) {
-        for (i = 0; i < NELEMS(view->mcss); i++) {
+        for (i = 0; i < NELEMS(view->multiCellSprite); i++) {
             if (i == SPRITE_BEFORE) {
-                view->mcss[i] = MCSSSys_AddPartyPkm(view->mcssSystem, view->pkm, POKEGRA_DIR_FRONT, 0,
-                                                    EvolutionDemoView_GetSpriteY(view->pkm), 0);
+                view->multiCellSprite[i] =
+                    MultiCellSpriteSystem_AddPartyPkm(view->mcssSystem, view->pkm, POKEMON_GRAPHIC_DIRECTION_FRONT, 0,
+                                                      EvolutionDemoView_GetSpriteY(view->pkm), 0);
             } else {
-                view->mcss[i] = MCSSSys_AddPartyPkm(view->mcssSystem, view->evolved, POKEGRA_DIR_FRONT, 0,
-                                                    EvolutionDemoView_GetSpriteY(view->evolved), 0);
+                view->multiCellSprite[i] =
+                    MultiCellSpriteSystem_AddPartyPkm(view->mcssSystem, view->evolved, POKEMON_GRAPHIC_DIRECTION_FRONT,
+                                                      0, EvolutionDemoView_GetSpriteY(view->evolved), 0);
             }
-            MCSS_SetNoShadow(view->mcss[i], 1);
-            MCSS_SetLoopAnimation(view->mcss[i]);
-            MCSS_SetScale(view->mcss[i], &scale);
+            MultiCellSprite_SetNoShadow(view->multiCellSprite[i], 1);
+            MultiCellSprite_SetLoopAnimation(view->multiCellSprite[i]);
+            MultiCellSprite_SetScale(view->multiCellSprite[i], &scale);
             if (i != SPRITE_BEFORE) {
-                MCSS_Hide(view->mcss[i]);
-                MCSS_PauseAnimation(view->mcss[i]);
+                MultiCellSprite_Hide(view->multiCellSprite[i]);
+                MultiCellSprite_PauseAnimation(view->multiCellSprite[i]);
             }
         }
     } else {
-        view->mcss[SPRITE_AFTER] = MCSSSys_AddPartyPkm(view->mcssSystem, view->pkm, POKEGRA_DIR_FRONT, 0,
-                                                       EvolutionDemoView_GetSpriteY(view->pkm), 0);
-        MCSS_SetNoShadow(view->mcss[SPRITE_AFTER], 1);
-        MCSS_SetLoopAnimation(view->mcss[SPRITE_AFTER]);
-        MCSS_SetScale(view->mcss[SPRITE_AFTER], &scale);
+        view->multiCellSprite[SPRITE_AFTER] =
+            MultiCellSpriteSystem_AddPartyPkm(view->mcssSystem, view->pkm, POKEMON_GRAPHIC_DIRECTION_FRONT, 0,
+                                              EvolutionDemoView_GetSpriteY(view->pkm), 0);
+        MultiCellSprite_SetNoShadow(view->multiCellSprite[SPRITE_AFTER], 1);
+        MultiCellSprite_SetLoopAnimation(view->multiCellSprite[SPRITE_AFTER]);
+        MultiCellSprite_SetScale(view->multiCellSprite[SPRITE_AFTER], &scale);
     }
     EvolutionDemoView_SetMultiCellSpriteOffsets(view);
 }
@@ -608,10 +611,10 @@ static void EvolutionDemoView_AddMultiCellSprite(EvolutionDemoView *view) {
 static void EvolutionDemoView_RemoveMultiCellSprite(EvolutionDemoView *view) {
     u8 i;
 
-    for (i = 0; i < NELEMS(view->mcss); i++) {
-        if (view->mcss[i] != NULL) {
-            MCSS_Hide(view->mcss[i]);
-            MCSSSys_Remove(view->mcssSystem, view->mcss[i]);
+    for (i = 0; i < NELEMS(view->multiCellSprite); i++) {
+        if (view->multiCellSprite[i] != NULL) {
+            MultiCellSprite_Hide(view->multiCellSprite[i]);
+            MultiCellSpriteSystem_Remove(view->mcssSystem, view->multiCellSprite[i]);
         }
     }
 }
@@ -627,11 +630,11 @@ static void EvolutionDemoView_SetMultiCellSpriteOffsets(EvolutionDemoView *view)
     f32 left;
     VecFx32 offset;
 
-    for (i = 0; i < NELEMS(view->mcss); i++) {
-        if (view->mcss[i] != NULL) {
-            height = MCSS_GetHeight(view->mcss[i]);
-            top = MCSS_GetOffsetY(view->mcss[i]);
-            left = MCSS_GetOffsetX(view->mcss[i]);
+    for (i = 0; i < NELEMS(view->multiCellSprite); i++) {
+        if (view->multiCellSprite[i] != NULL) {
+            height = MultiCellSprite_GetHeight(view->multiCellSprite[i]);
+            top = MultiCellSprite_GetOffsetY(view->multiCellSprite[i]);
+            left = MultiCellSprite_GetOffsetX(view->multiCellSprite[i]);
             height *= view->scale / 16.0f;
             if (height > 96.0f) {
                 height = 96.0f;
@@ -643,7 +646,7 @@ static void EvolutionDemoView_SetMultiCellSpriteOffsets(EvolutionDemoView *view)
             offset.x = FX32_CONST(left);
             offset.y = FX32_CONST(height);
             offset.z = 0;
-            MCSS_SetPositionOffset(view->mcss[i], &offset);
+            MultiCellSprite_SetPositionOffset(view->multiCellSprite[i], &offset);
         }
     }
 }
@@ -652,11 +655,11 @@ static void EvolutionDemoView_SetMultiCellSpriteX(EvolutionDemoView *view, fx32 
     u8 i;
     VecFx32 pos;
 
-    for (i = 0; i < NELEMS(view->mcss); i++) {
-        if (view->mcss[i] != NULL) {
-            MCSS_GetPosition(view->mcss[i], &pos);
+    for (i = 0; i < NELEMS(view->multiCellSprite); i++) {
+        if (view->multiCellSprite[i] != NULL) {
+            MultiCellSprite_GetPosition(view->multiCellSprite[i], &pos);
             pos.x = x;
-            MCSS_SetPosition(view->mcss[i], &pos);
+            MultiCellSprite_SetPosition(view->multiCellSprite[i], &pos);
         }
     }
 }
@@ -679,12 +682,12 @@ static void EvolutionDemoView_InitPieces(EvolutionDemoView *view) {
     } else {
         manager->state = MANAGER_PLAYED;
     }
-    species = PokeParty_GetParam(view->pkm, PKM_PARAM_SPECIES, NULL);
-    form = PokeParty_GetParam(view->pkm, PKM_PARAM_FORM, NULL);
-    sex = PokeParty_GetSex(view->pkm);
-    rare = PokeParty_IsRare(view->pkm);
-    pieces = manager->pieces[0] =
-        EvolutionDemoPieces_Create(species, form, sex, rare, POKEGRA_DIR_FRONT, FALSE, 0x26000, 0x960, view->heapId);
+    species = PokemonParty_GetParam(view->pkm, PKM_PARAM_SPECIES, NULL);
+    form = PokemonParty_GetParam(view->pkm, PKM_PARAM_FORM, NULL);
+    sex = PokemonParty_GetSex(view->pkm);
+    rare = PokemonParty_IsRare(view->pkm);
+    pieces = manager->pieces[0] = EvolutionDemoPieces_Create(species, form, sex, rare, POKEMON_GRAPHIC_DIRECTION_FRONT,
+                                                             FALSE, 0x26000, 0x960, view->heapId);
     if (view->played == FALSE) {
         EvolutionDemoPieces_Init(pieces, view->heapId);
         pieces->state = PIECES_WHITE;
@@ -693,12 +696,12 @@ static void EvolutionDemoView_InitPieces(EvolutionDemoView *view) {
         EvolutionDemoPieces_Layout(pieces, view->heapId);
     }
     if (view->played == FALSE) {
-        species = PokeParty_GetParam(view->evolved, PKM_PARAM_SPECIES, NULL);
-        form = PokeParty_GetParam(view->evolved, PKM_PARAM_FORM, NULL);
-        sex = PokeParty_GetSex(view->evolved);
-        rare = PokeParty_IsRare(view->evolved);
-        pieces = manager->pieces[1] = EvolutionDemoPieces_Create(species, form, sex, rare, POKEGRA_DIR_FRONT, FALSE,
-                                                                 0x28000, 0x980, view->heapId);
+        species = PokemonParty_GetParam(view->evolved, PKM_PARAM_SPECIES, NULL);
+        form = PokemonParty_GetParam(view->evolved, PKM_PARAM_FORM, NULL);
+        sex = PokemonParty_GetSex(view->evolved);
+        rare = PokemonParty_IsRare(view->evolved);
+        pieces = manager->pieces[1] = EvolutionDemoPieces_Create(
+            species, form, sex, rare, POKEMON_GRAPHIC_DIRECTION_FRONT, FALSE, 0x28000, 0x980, view->heapId);
         EvolutionDemoPieces_Init(pieces, view->heapId);
         pieces->state = PIECES_WHITE;
         EvolutionDemoPieces_SetFade(pieces, view->heapId, GX_RGB(31, 31, 31), 31, 31, 0, 31);
@@ -774,8 +777,8 @@ static void EvolutionDemoView_DrawPieces(EvolutionDemoView *view) {
     FxLookAt lookAt;
     u8 i;
 
-    GFL_G3DSysMtxGetProjection(&projection);
-    GFL_G3DSysMtxGetViewLookAt(&lookAt);
+    GFL_G3DSystemMtxGetProjection(&projection);
+    GFL_G3DSystemMtxGetViewLookAt(&lookAt);
     {
         VecFx32 scale = { FX32_ONE, FX32_ONE, FX32_ONE };
         MtxFx33 rot;
@@ -787,7 +790,7 @@ static void EvolutionDemoView_DrawPieces(EvolutionDemoView *view) {
         NNS_G3dGlbSetBaseScale(&scale);
     }
     GFL_G3DCameraFlush(manager->camera);
-    GFL_G3DSysMtxViewFlush();
+    GFL_G3DSystemMtxViewFlush();
     NNS_G3dGeFlushBuffer();
     G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();
@@ -802,9 +805,9 @@ static void EvolutionDemoView_DrawPieces(EvolutionDemoView *view) {
     if (manager->rest != NULL) {
         EvolutionDemoRest_Draw(manager->rest, view->heapId);
     }
-    GFL_G3DSysMtxSetProjection(&projection);
-    GFL_G3DSysMtxSetViewLookAt(&lookAt);
-    GFL_G3DSysMtxViewFlush();
+    GFL_G3DSystemMtxSetProjection(&projection);
+    GFL_G3DSystemMtxSetViewLookAt(&lookAt);
+    GFL_G3DSystemMtxViewFlush();
     NNS_G3dGeFlushBuffer();
 }
 
@@ -913,8 +916,9 @@ static SpritePieces *EvolutionDemoPieces_Create(u32 species, u32 form, u32 sex, 
     pieces->bitmap = GFL_BitmapCreate(16, 16, 32, heapId);
     pieces->texAddr = texAddr;
     pieces->plttAddr = plttAddr;
-    characterNo = GetPokemonSingleCellCharacterDataNo(GetPokemonGraphicsARCID(), species, form, sex, rare, dir, egg);
-    paletteNo = GetPokemonPaletteDataNo(GetPokemonGraphicsARCID(), species, form, sex, rare, dir, egg);
+    characterNo =
+        GetPokemonSingleCellCharacterDataNumber(GetPokemonGraphicsARCID(), species, form, sex, rare, dir, egg);
+    paletteNo = GetPokemonPaletteDataNumber(GetPokemonGraphicsARCID(), species, form, sex, rare, dir, egg);
     character = 0;
     pieces->character = NULL;
     pieces->palette = NULL;
@@ -1114,7 +1118,7 @@ static void EvolutionDemoPieces_Layout(SpritePieces *pieces, HeapID heapId) {
         piece->t0 = FX32_CONST(row * pixels + 16.0f - margin);
         piece->s1 = piece->s0 + FX32_CONST(pixels + 2.0f * margin);
         piece->t1 = piece->t0 + FX32_CONST(pixels + 2.0f * margin);
-        piece->prevPos = piece->pos;
+        piece->previousPosition = piece->pos;
     }
 }
 
@@ -1279,7 +1283,7 @@ static void EvolutionDemoPieces_Move(SpritePieces *pieces, HeapID heapId) {
     for (row = 0; row < PIECE_ROWS; row++) {
         for (col = 0; col < PIECE_COLUMNS; col++) {
             piece = &pieces->pieces[row][col];
-            piece->prevPos = piece->pos;
+            piece->previousPosition = piece->pos;
         }
     }
     switch (pieces->moveState) {
@@ -1357,11 +1361,11 @@ static void EvolutionDemoPieces_Move(SpritePieces *pieces, HeapID heapId) {
                                 invDistance = FX_InvSqrt(distanceSqXZ);
                                 gatherPiece->pos.x =
                                     gatherPiece->pos.x +
-                                    FX_Mul(gatherPiece->pos.x - gatherPiece->prevPos.x, FX32_ONE / 10) +
+                                    FX_Mul(gatherPiece->pos.x - gatherPiece->previousPosition.x, FX32_ONE / 10) +
                                     FX_Mul(FX_Mul(delta.x, invDistance), FX32_CONST(0.875));
                                 gatherPiece->pos.z =
                                     gatherPiece->pos.z +
-                                    FX_Mul(gatherPiece->pos.z - gatherPiece->prevPos.z, FX32_ONE / 10) +
+                                    FX_Mul(gatherPiece->pos.z - gatherPiece->previousPosition.z, FX32_ONE / 10) +
                                     FX_Mul(FX_Mul(delta.z, invDistance), FX32_CONST(0.875));
                             }
                             if (nearY) {
@@ -1374,7 +1378,7 @@ static void EvolutionDemoPieces_Move(SpritePieces *pieces, HeapID heapId) {
                                 }
                                 gatherPiece->pos.y =
                                     gatherPiece->pos.y +
-                                    FX_Mul(gatherPiece->pos.y - gatherPiece->prevPos.y, FX32_ONE / 10) +
+                                    FX_Mul(gatherPiece->pos.y - gatherPiece->previousPosition.y, FX32_ONE / 10) +
                                     FX_Mul(sign, FX32_CONST(0.875));
                             }
                             gatherPiece->frame++;
@@ -1491,9 +1495,9 @@ static void EvolutionDemoPieces_Move(SpritePieces *pieces, HeapID heapId) {
                         returnStartVector.z = 0;
                         MTX_MultVec43(&returnStartVector, &returnStartMatrix, &piece->pos);
                         piece->pos.y = piece->height;
-                        delta.x = piece->pos.x - piece->prevPos.x;
-                        delta.y = piece->pos.y - piece->prevPos.y;
-                        delta.z = piece->pos.z - piece->prevPos.z;
+                        delta.x = piece->pos.x - piece->previousPosition.x;
+                        delta.y = piece->pos.y - piece->previousPosition.y;
+                        delta.z = piece->pos.z - piece->previousPosition.z;
                         distanceSqXZ = FX_Mul(delta.x, delta.x) + FX_Mul(delta.z, delta.z);
                         distanceSqY = FX_Mul(delta.y, delta.y);
                         if (distanceSqXZ > FX32_ONE) {

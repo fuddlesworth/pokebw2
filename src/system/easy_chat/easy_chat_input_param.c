@@ -27,14 +27,14 @@ struct PMSIParam {
     PokeDexSave *pokedex;
     PMSWordSave *wordSave;
     PMSData sentence;
-    u16 words[PMS_SENTENCE_WORD_MAX];
+    u16 words[EASY_CHAT_SENTENCE_WORD_MAX];
     u32 padding1C;
 };
 
 static BOOL IsSameAsStart(const PMSIParam *param, const u16 *words, const PMSData *sentence);
 
-PMSIParam *PMSIParam_Create(u32 mode, u32 unused, const PMSData *sentence, BOOL hasNumbers, SaveControl *save,
-                            u32 heapId) {
+PMSIParam *EasyChatInputParam_Create(u32 mode, u32 unused, const PMSData *sentence, BOOL hasNumbers, SaveControl *save,
+                                     u32 heapId) {
     PMSIParam *param = GFL_HeapAllocate(heapId, sizeof(PMSIParam), TRUE, "pmsi_param.c", 86);
     int i;
 
@@ -46,88 +46,88 @@ PMSIParam *PMSIParam_Create(u32 mode, u32 unused, const PMSData *sentence, BOOL 
     param->canceled = TRUE;
     param->changed = FALSE;
     param->hasNumbers = hasNumbers;
-    if (mode == PMSI_MODE_SENTENCE) {
+    if (mode == EASY_CHAT_INPUT_MODE_SENTENCE) {
         if (sentence == NULL) {
-            PMSData_Init(&param->sentence, 0);
+            EasyChatData_Init(&param->sentence, 0);
         } else {
             MI_CpuCopy8(sentence, &param->sentence, sizeof(PMSData));
             param->hasStartSentence = TRUE;
         }
     } else {
-        for (i = 0; i < PMS_SENTENCE_WORD_MAX; i++) {
-            param->words[i] = PMS_WORD_NULL;
+        for (i = 0; i < EASY_CHAT_SENTENCE_WORD_MAX; i++) {
+            param->words[i] = EASY_CHAT_WORD_NULL;
         }
     }
     return param;
 }
 
-void PMSIParam_Free(PMSIParam *param) {
+void EasyChatInputParam_Free(PMSIParam *param) {
     GFL_HeapFree(param);
 }
 
-void PMSIParam_SetWord(PMSIParam *param, u16 word) {
+void EasyChatInputParam_SetWord(PMSIParam *param, u16 word) {
     param->words[0] = word;
 }
 
-void PMSIParam_SetSentence(PMSIParam *param, const PMSData *sentence) {
+void EasyChatInputParam_SetSentence(PMSIParam *param, const PMSData *sentence) {
     param->sentence = *sentence;
 }
 
-BOOL PMSIParam_IsCanceled(const PMSIParam *param) {
+BOOL EasyChatInputParam_IsCanceled(const PMSIParam *param) {
     return param->canceled;
 }
 
-BOOL PMSIParam_IsChanged(const PMSIParam *param) {
+BOOL EasyChatInputParam_IsChanged(const PMSIParam *param) {
     return param->changed;
 }
 
-u16 PMSIParam_GetWord(const PMSIParam *param) {
+u16 EasyChatInputParam_GetWord(const PMSIParam *param) {
     return param->words[0];
 }
 
-void PMSIParam_GetWords(const PMSIParam *param, u16 *words) {
+void EasyChatInputParam_GetWords(const PMSIParam *param, u16 *words) {
     words[0] = param->words[0];
     words[1] = param->words[1];
 }
 
-void PMSIParam_GetSentence(const PMSIParam *param, PMSData *sentence) {
-    PMSData_Copy(sentence, &param->sentence);
+void EasyChatInputParam_GetSentence(const PMSIParam *param, PMSData *sentence) {
+    EasyChatData_Copy(sentence, &param->sentence);
 }
 
-u32 PMSIParam_GetMode(const PMSIParam *param) {
+u32 EasyChatInputParam_GetMode(const PMSIParam *param) {
     return param->mode;
 }
 
-PokeDexSave *PMSIParam_GetPokeDex(const PMSIParam *param) {
+PokeDexSave *EasyChatInputParam_GetPokemonDex(const PMSIParam *param) {
     return param->pokedex;
 }
 
-PMSWordSave *PMSIParam_GetWordSave(const PMSIParam *param) {
+PMSWordSave *EasyChatInputParam_GetWordSave(const PMSIParam *param) {
     return param->wordSave;
 }
 
-BOOL PMSIParam_AreMovesEnabled(const PMSIParam *param) {
+BOOL EasyChatInputParam_AreMovesEnabled(const PMSIParam *param) {
     return param->movesEnabled;
 }
 
-BOOL PMSIParam_HasStartSentence(const PMSIParam *param) {
+BOOL EasyChatInputParam_HasStartSentence(const PMSIParam *param) {
     return param->hasStartSentence;
 }
 
-BOOL PMSIParam_HasNumbers(const PMSIParam *param) {
+BOOL EasyChatInputParam_HasNumbers(const PMSIParam *param) {
     return param->hasNumbers;
 }
 
-void PMSIParam_GetResult(const PMSIParam *param, u16 *words, PMSData *sentence) {
+void EasyChatInputParam_GetResult(const PMSIParam *param, u16 *words, PMSData *sentence) {
     switch (param->mode) {
-    case PMSI_MODE_WORD:
+    case EASY_CHAT_INPUT_MODE_WORD:
         words[0] = param->words[0];
         break;
-    case PMSI_MODE_DOUBLE_WORD:
+    case EASY_CHAT_INPUT_MODE_DOUBLE_WORD:
         words[0] = param->words[0];
         words[1] = param->words[1];
         break;
-    case PMSI_MODE_SENTENCE:
+    case EASY_CHAT_INPUT_MODE_SENTENCE:
         *sentence = param->sentence;
         break;
     }
@@ -135,37 +135,37 @@ void PMSIParam_GetResult(const PMSIParam *param, u16 *words, PMSData *sentence) 
 
 static BOOL IsSameAsStart(const PMSIParam *param, const u16 *words, const PMSData *sentence) {
     switch (param->mode) {
-    case PMSI_MODE_WORD:
+    case EASY_CHAT_INPUT_MODE_WORD:
         if (words[0] == param->words[0]) {
             return TRUE;
         }
         return FALSE;
-    case PMSI_MODE_DOUBLE_WORD:
+    case EASY_CHAT_INPUT_MODE_DOUBLE_WORD:
         if (words[0] == param->words[0] && words[1] == param->words[1]) {
             return TRUE;
         }
         return FALSE;
-    case PMSI_MODE_SENTENCE:
+    case EASY_CHAT_INPUT_MODE_SENTENCE:
     default:
         return EasyChatData_Equals(&param->sentence, sentence);
     }
 }
 
-void PMSIParam_SetResult(PMSIParam *param, const u16 *words, const PMSData *sentence) {
+void EasyChatInputParam_SetResult(PMSIParam *param, const u16 *words, const PMSData *sentence) {
     int i;
 
     param->changed = !IsSameAsStart(param, words, sentence);
     param->canceled = FALSE;
-    for (i = 0; i < PMS_SENTENCE_WORD_MAX; i++) {
+    for (i = 0; i < EASY_CHAT_SENTENCE_WORD_MAX; i++) {
         param->words[i] = words[i];
     }
     param->sentence = *sentence;
 }
 
-BOOL PMSIParam_IsUsingTouch(const PMSIParam *param) {
+BOOL EasyChatInputParam_IsUsingTouch(const PMSIParam *param) {
     return GCTX_HIDIsUsingTouch();
 }
 
-void PMSIParam_SetUsingTouch(PMSIParam *param, BOOL touch) {
+void EasyChatInputParam_SetUsingTouch(PMSIParam *param, BOOL touch) {
     GCTX_HIDSetUsingTouch(touch);
 }

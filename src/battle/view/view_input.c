@@ -77,7 +77,7 @@ struct BtlvInput {
     u32 subTaskCount : 3;   // bits 1-3: running sub tasks
     u32 laterPokemon : 1;   // bit 4: not the first mon to choose this turn
     u32 cursor : 4;         // bits 5-8: current button
-    u32 prevCursor : 4;     // bits 9-12: initialised to 0xf
+    u32 previousCursor : 4; // bits 9-12: initialised to 0xf
     u32 cursorRefresh : 1;  // bit 13
     u32 secondRow : 1;      // bit 14
     u32 fadeMode : 2;       // bits 15-16
@@ -270,7 +270,7 @@ typedef struct {
 } BattleViewInputScroll;
 
 typedef struct {
-    ClActorPos pos[6];
+    CellActorPosition pos[6];
     u32 sequences[2];
 } BattleViewInputTileSet;
 
@@ -439,18 +439,18 @@ static const u8 ROTATION_SWITCH_SLOTS[3][2] = { { 2, 1 }, { 0, 3 }, { 3, 0 } };
 // Which of the two extra buttons of the move screen each party slot gets
 static const u8 ROTATE_BUTTONS_ENABLED[3][2] = { { 1, 1 }, { 1, 0 }, { 0, 1 } };
 // The type icons' template, which BattleViewInput_LoadTypeIcons places and gives a priority per icon
-static const ClActorSetup TYPE_ICON_SETUP = { 0, 0, 0, 2, 1 };
+static const CellActorSetup TYPE_ICON_SETUP = { 0, 0, 0, 2, 1 };
 // The other palette lists of the type icons' animations
 static const s16 TYPE_ANIM_PALETTES_1[4] = { 0, 0, 0, 0 };
 static const s16 TYPE_ANIM_PALETTES_0[4] = { 1, 2, 1, 0 };
 // The template of most actors, all zero: each actor is placed and animated after it is created
-static const ClActorSetup ACTOR_SETUP = { 0, 0, 0, 0, 0 };
+static const CellActorSetup ACTOR_SETUP = { 0, 0, 0, 0, 0 };
 static const BattleViewInputTypeAnim TYPE_ANIMS[3] = { { 4, 4 }, { 4, 4 }, { 2, 2 } };
 // The party icons' heights, by row and direction
 static const int PARTY_ICON_SLIDE_Y[2][2] = { { 136, 136 }, { 24, 48 } };
 // Where each move tile's type icon goes
-static const ClActorPos MOVE_TYPE_ICON_POSITION[4] = { { 34, 65 }, { 162, 65 }, { 34, 113 }, { 162, 113 } };
-static const BGSysLCDConfig LCD_CONFIG = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_3, GX_BG0_AS_3D };
+static const CellActorPosition MOVE_TYPE_ICON_POSITION[4] = { { 34, 65 }, { 162, 65 }, { 34, 113 }, { 162, 113 } };
+static const BGSystemLCDConfig LCD_CONFIG = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_3, GX_BG0_AS_3D };
 static const u32 ROTATION_SWITCH_EFFECTS[3][2] = { { 0x247, 0x246 }, { 0x245, 0 }, { 0, 0x245 } };
 static const s32 MOVE_FLASH_ROWS[7] = { 0x200, 0x400, 0x800, 0x1000, 0x10, 0x4, 0x8 };
 static const s32 NO_MOVE_BUTTON_FLAGS[7] = { 0, 0, 0, 0, BATTLE_VIEW_INPUT_FLAG_CANCEL, 0, 0 };
@@ -460,11 +460,12 @@ static const TouchRect NO_MOVE_TOUCH_RECTS[8] = {
     { 0x90, 0xc0, 0xb0, 0xff }, { 0x98, 0xc0, 0x00, 0x50 }, { 0x98, 0xc0, 0x50, 0xa0 }, { TOUCH_RECT_END, 0, 0, 0 },
 };
 // The move screen's buttons, without a usable move and with one
-static const BtlvInputButtonSet NO_MOVE_BUTTONS = { NO_MOVE_TOUCH_RECTS, NO_MOVE_BUTTON_FLAGS, NO_MOVE_FLASH_ROWS };
+static const BattleViewInputButtonSet NO_MOVE_BUTTONS = { NO_MOVE_TOUCH_RECTS, NO_MOVE_BUTTON_FLAGS,
+                                                          NO_MOVE_FLASH_ROWS };
 static const s32 MOVE_BUTTON_FLAGS[7] = { 0, 0, 0, 0, BATTLE_VIEW_INPUT_FLAG_CANCEL, 0, 0 };
 static const BattleViewInputScroll FIELD_FRAME_SCROLLS[2][2] = { { { 256, 0 }, { 0, 192 } }, { { 256, 0 }, { 0, 0 } } };
 // Where each party icon goes, by rule
-static const ClActorPos PARTY_ICON_POSITION[4][3] = {
+static const CellActorPosition PARTY_ICON_POSITION[4][3] = {
     { { 128, 112 }, { -1, -1 }, { -1, -1 } },
     { { 104, 112 }, { 152, 112 }, { -1, -1 } },
     { { 88, 112 }, { 128, 112 }, { 168, 112 } },
@@ -483,7 +484,7 @@ static const s32 MOVE_NAME_POSITION[4][2] = { { 64, 10 }, { 192, 10 }, { 64, 58 
 static const u32 MOVE_TYPE_TILE_PALETTES[17] ATTRIBUTE_ALIGN(4) = {
     464, 470, 473, 471, 472, 476, 475, 477, 479, 465, 466, 468, 467, 469, 478, 474, 480,
 };
-static const BtlvInputButtonSet MOVE_BUTTONS = { MOVE_TOUCH_RECTS, MOVE_BUTTON_FLAGS, MOVE_FLASH_ROWS };
+static const BattleViewInputButtonSet MOVE_BUTTONS = { MOVE_TOUCH_RECTS, MOVE_BUTTON_FLAGS, MOVE_FLASH_ROWS };
 // The scroll of BG 4 for the button rise of each slot
 static const BattleViewInputScroll BUTTON_RISE_SCROLLS[4] = { { 256, 448 }, { 256, 192 }, { 0, 192 }, { 0, 448 } };
 // The key cursor's stops of the move screen, without a usable move and with one, per slot
@@ -589,8 +590,8 @@ static void BattleViewInput_InitGraphics(BtlvInput *work);
 static void BattleViewInput_FreeGraphics(BtlvInput *work);
 static void BattleViewInput_CreateBGs(BtlvInput *work);
 static void BattleViewInput_ReleaseBGs(void);
-static s32 BattleViewInput_CheckRecorderInput(BtlvInput *work, const BtlvInputButtonSet *set, s32 unused);
-static s32 BattleViewInput_CheckRecorderCancel(BtlvInput *work, const BtlvInputButtonSet *set, s32 unused);
+static s32 BattleViewInput_CheckRecorderInput(BtlvInput *work, const BattleViewInputButtonSet *set, s32 unused);
+static s32 BattleViewInput_CheckRecorderCancel(BtlvInput *work, const BattleViewInputButtonSet *set, s32 unused);
 static u32 BattleViewInput_FileId(u32 fileId, BtlvInput *work);
 static void BattleViewInput_LoadGraphics(BtlvInput *work);
 static void BattleViewInput_StandbyToCommandTask(TCB *tcb, void *data);
@@ -651,7 +652,7 @@ static void BattleViewInput_GetStringWidth(const StrBuf *stringBuffer, Font *fon
 static void BattleViewInput_DrawMoveTiles(BtlvInput *work, const BattleViewInputMoveParam *param);
 static void BattleViewInput_DrawTargetPanels(BtlvInput *work, BattleViewInputScreenTask *task,
                                              const BattleViewInputTargetParam *param);
-static void BattleViewInput_DrawYesNumber(BtlvInput *work, const BtlvInputYesNoParam *param);
+static void BattleViewInput_DrawYesNumber(BtlvInput *work, const BattleViewInputYesNoParam *param);
 static void BattleViewInput_SetupMoveScreen(BtlvInput *work);
 static void BattleViewInput_DrawRecorderCount(BtlvInput *work, const BattleViewInputRecorderParam *param);
 static void BattleViewInput_ClearScreen(BtlvInput *work);
@@ -668,7 +669,7 @@ static void BattleViewInput_DeleteCursorActors(BtlvInput *work);
 static void BattleViewInput_DeleteMoveTypeIcons(BtlvInput *work);
 static void BattleViewInput_CreateStruggleActor(BtlvInput *work);
 static void BattleViewInput_DeleteStruggleActor(BtlvInput *work);
-static s32 BattleViewInput_KeyInput(BtlvInput *work, const BtlvInputButtonSet *set, const BtlvInputKeyStop *stops,
+static s32 BattleViewInput_KeyInput(BtlvInput *work, const BattleViewInputButtonSet *set, const BtlvInputKeyStop *stops,
                                     const u8 *lastStops, s32 result, BOOL noMoveInfo);
 static s32 BattleViewInput_YesNoKeyInput(BtlvInput *work);
 static void BattleViewInput_UpdateKeyCursorActors(BtlvInput *work, const TouchRect *rects,
@@ -679,12 +680,12 @@ static void BattleViewInput_PressFlashEnd(TCB *tcb);
 static void BattleViewInput_PrintLauncherPoints(BtlvInput *work, BattleViewInputCommandParam *param);
 static void BattleViewInput_StartFingerCursor(BtlvInput *work);
 static void BattleViewInput_ForgetCursorOnPokemonChange(BtlvInput *work);
-static void BattleViewInput_AddTask(BtlvInput *work, TCB *task, void (*endFunc)(TCB *tcb));
+static void BattleViewInput_AddTask(BtlvInput *work, TCB *task, void (*endFunction)(TCB *tcb));
 static int BattleViewInput_FindTask(BtlvInput *work, TCB *task);
 static void BattleViewInput_EndTask(BtlvInput *work, TCB *task);
 static int BattleViewInput_FreeTaskSlot(BtlvInput *work);
 static void BattleViewInput_EndAllTasks(BtlvInput *work);
-static BOOL BattleViewInput_IsCancelButton(BtlvInput *work, const BtlvInputButtonSet *set, u32 index);
+static BOOL BattleViewInput_IsCancelButton(BtlvInput *work, const BattleViewInputButtonSet *set, u32 index);
 static void BattleViewInput_RestoreKeyCursor(BtlvInput *work);
 static void BattleViewInput_LoadDarkPalette(BtlvInput *work);
 static void BattleViewInput_RestoreSavedPalette(BtlvInput *work);
@@ -698,8 +699,8 @@ static void BattleViewInput_PlayRotationSE(BtlvInput *work);
 static void BattleViewInput_PlayDecideSE2(BtlvInput *work);
 static void BattleViewInput_PlayBeepSE(BtlvInput *work);
 
-BtlvInput *BtlvInput_CreateSimple(GameData *gameData, u32 rule, PaletteFade *paletteFade, Font *font, u8 *keyCursorFlag,
-                                  HeapID heapId) {
+BtlvInput *BattleViewInput_CreateSimple(GameData *gameData, u32 rule, PaletteFade *paletteFade, Font *font,
+                                        u8 *keyCursorFlag, HeapID heapId) {
     return BattleViewInput_Create(gameData, rule, 0, paletteFade, font, keyCursorFlag, 0, FALSE, 0, 0, 0, 0, FALSE,
                                   heapId);
 }
@@ -721,16 +722,16 @@ static BtlvInput *BattleViewInput_Create(GameData *gameData, u32 rule, u32 battl
 
     work = GFL_HeapAllocate(heapId, sizeof(BtlvInput), TRUE, "btlv_input.c", 0x409);
     work->heapId = heapId;
-    work->tcbManagerBuf =
-        GFL_HeapAllocate(work->heapId, GFL_TCBMgrCalcAllocSize(INPUT_TASK_CAPACITY), TRUE, "btlv_input.c", 0x40d);
-    work->tcbMgr = GFL_TCBMgrCreate(INPUT_TASK_CAPACITY, work->tcbManagerBuf);
+    work->tcbManagerBuf = GFL_HeapAllocate(work->heapId, GFL_TCBManagerCalculationAllocSize(INPUT_TASK_CAPACITY), TRUE,
+                                           "btlv_input.c", 0x40d);
+    work->tcbMgr = GFL_TCBManagerCreate(INPUT_TASK_CAPACITY, work->tcbManagerBuf);
     work->gameData = gameData;
     work->font = font;
     work->rule = rule;
     work->battleType = battleType;
     work->multiMode = multiMode;
     work->keyCursorFlag = keyCursorFlag;
-    work->prevCursor = INPUT_CURSOR_UNSET;
+    work->previousCursor = INPUT_CURSOR_UNSET;
     work->inBattle = inBattle;
     work->studioMode = studioMode;
     work->typeCount = typeCount;
@@ -752,7 +753,7 @@ static BtlvInput *BattleViewInput_Create(GameData *gameData, u32 rule, u32 battl
     for (i = 0; i < 4; i++) {
         work->moveChars[i] = -1;
     }
-    work->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_VIEW_INPUT, work->heapId);
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_VIEW_INPUT, work->heapId);
     work->pressedButton = -1;
     work->typeLoaded = FALSE;
     work->typePaletteBuf = NULL;
@@ -768,73 +769,73 @@ static BtlvInput *BattleViewInput_Create(GameData *gameData, u32 rule, u32 battl
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewInputSimpleTask), FALSE, "btlv_input.c", 0x449);
     coreTask->work = work;
     coreTask->value = lowerScreenState;
-    BattleViewInput_AddTask(work, GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_SetLowerScreenStateTask, coreTask, 0),
-                            NULL);
+    BattleViewInput_AddTask(
+        work, GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_SetLowerScreenStateTask, coreTask, 0), NULL);
     return work;
 }
 
-void BtlvInput_Delete(BtlvInput *work) {
+void BattleViewInput_Delete(BtlvInput *work) {
     if (work != NULL) {
         BattleViewInput_EndAllTasks(work);
         BattleViewInput_FreeGraphics(work);
-        GFL_MsgDataFree(work->msgData);
+        GFL_MessageDataFree(work->msgData);
         if (work->fingerCursor != NULL) {
             BattleViewFingerCursor_Delete(work->fingerCursor);
         }
-        GFL_TCBMgrDelete(work->tcbMgr);
+        GFL_TCBManagerDelete(work->tcbMgr);
         GFL_HeapFree(work->tcbManagerBuf);
         GFL_HeapFree(work);
     }
 }
 
-void BtlvInput_Update(BtlvInput *work) {
-    GFL_TCBMgrUpdate(work->tcbMgr);
-    InfoWin_Update();
+void BattleViewInput_Update(BtlvInput *work) {
+    GFL_TCBManagerUpdate(work->tcbMgr);
+    InfoWindow_Update();
 }
 
 static void BattleViewInput_CoreTask(TCB *tcb, void *data) {
     BtlvInput *work = data;
 
-    GFL_TCBMgrUpdate(work->tcbMgr);
-    InfoWin_Update();
+    GFL_TCBManagerUpdate(work->tcbMgr);
+    InfoWindow_Update();
     BattleViewInput_UpdateTypePaletteAnim(work);
 }
 
 static void BattleViewInput_InitGraphics(BtlvInput *work) {
-    GFL_BGSysSetLCDConfigForEngine(&LCD_CONFIG, BGSYS_ENGINE_SUB);
-    work->arc = GFL_ArcSysCreateFileHandle(ARCID_BTLV, work->heapId);
-    work->moveUnit = ClActUnit_Create(4, 2, work->heapId);
-    work->pokemonUnit = ClActUnit_Create(12, 2, work->heapId);
-    work->cursorUnit = ClActUnit_Create(6, 0, work->heapId);
-    work->iconUnit = ClActUnit_Create(3, 2, work->heapId);
-    work->ballSlideUnit = ClActUnit_Create(2, 2, work->heapId);
-    work->struggleUnit = ClActUnit_Create(1, 1, work->heapId);
-    work->typeUnit = ClActUnit_Create(22, 1, work->heapId);
+    GFL_BGSystemSetLCDConfigForEngine(&LCD_CONFIG, BGSYS_ENGINE_SUB);
+    work->arc = GFL_ArcSystemCreateFileHandle(ARCID_BTLV, work->heapId);
+    work->moveUnit = CellActorUnit_Create(4, 2, work->heapId);
+    work->pokemonUnit = CellActorUnit_Create(12, 2, work->heapId);
+    work->cursorUnit = CellActorUnit_Create(6, 0, work->heapId);
+    work->iconUnit = CellActorUnit_Create(3, 2, work->heapId);
+    work->ballSlideUnit = CellActorUnit_Create(2, 2, work->heapId);
+    work->struggleUnit = CellActorUnit_Create(1, 1, work->heapId);
+    work->typeUnit = CellActorUnit_Create(22, 1, work->heapId);
     BattleViewInput_CreateBGs(work);
     BattleViewInput_LoadGraphics(work);
     BattleViewInput_CreateCursorActors(work);
 
-    work->msgWin = BmpWin_CreateDynamic(6, 0, 4, 32, 12, 13, TRUE);
-    work->messageBitmap = BmpWin_GetBitmap(work->msgWin);
-    work->subWin = BmpWin_CreateDynamic(6, 3, 22, 3, 2, 13, TRUE);
-    work->subBitmap = BmpWin_GetBitmap(work->subWin);
+    work->msgWin = BmpWindow_CreateDynamic(6, 0, 4, 32, 12, 13, TRUE);
+    work->messageBitmap = BmpWindow_GetBitmap(work->msgWin);
+    work->subWin = BmpWindow_CreateDynamic(6, 3, 22, 3, 2, 13, TRUE);
+    work->subBitmap = BmpWindow_GetBitmap(work->subWin);
     GFL_BitmapFill(work->messageBitmap, 0);
     GFL_BitmapFill(work->subBitmap, 0);
-    BmpWin_FlushChar(work->msgWin);
-    BmpWin_FlushChar(work->subWin);
-    BmpWin_FlushMap(work->msgWin);
-    BmpWin_FlushMap(work->subWin);
-    GFL_BGSysLoadScr(6);
-    InfoWin_Init(6, 15, work->gameData, work->heapId);
-    GFL_BGSysSetBGEnabled(6, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    BmpWindow_FlushChar(work->msgWin);
+    BmpWindow_FlushChar(work->subWin);
+    BmpWindow_FlushMap(work->msgWin);
+    BmpWindow_FlushMap(work->subWin);
+    GFL_BGSystemLoadScript(6);
+    InfoWindow_Init(6, 15, work->gameData, work->heapId);
+    GFL_BGSystemSetBGEnabled(6, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     GFL_NetSetIconScreen(FALSE, work->heapId);
     PaletteFade_LoadFromVRAM(work->paletteFade, PALFADE_VRAM_SUB_OBJ, 0xe0, 0x20);
     work->cursorRefresh = TRUE;
     if (work->inBattle == TRUE) {
-        work->coreTask = GFL_TCBMgrAddTask(BtlvEffect_GetTCBManager(), BattleViewInput_CoreTask, work, 0);
+        work->coreTask = GFL_TCBManagerAddTask(BattleViewEffect_GetTCBManager(), BattleViewInput_CoreTask, work, 0);
     }
-    BtlvInput_SetScreen(work, BTLV_INPUT_SCREEN_STANDBY, NULL);
+    BattleViewInput_SetScreen(work, BATTLE_VIEW_INPUT_SCREEN_STANDBY, NULL);
 }
 
 static void BattleViewInput_FreeGraphics(BtlvInput *work) {
@@ -846,37 +847,37 @@ static void BattleViewInput_FreeGraphics(BtlvInput *work) {
     BattleViewInput_DeletePartyIcons(work);
     BattleViewInput_DeleteBallSlideActors(work);
     if (work->chars != -1) {
-        ClActSys_FreeChars(work->chars);
+        CellActorSystem_FreeChars(work->chars);
         work->chars = -1;
     }
     if (work->palette != -1) {
-        ClActSys_FreePltt(work->palette);
+        CellActorSystem_FreePltt(work->palette);
         work->palette = -1;
     }
     if (work->cellAnims != -1) {
-        ClActSys_FreeCellAnims(work->cellAnims);
+        CellActorSystem_FreeCellAnims(work->cellAnims);
         work->cellAnims = -1;
     }
     if (work->chars2 != -1) {
-        ClActSys_FreeChars(work->chars2);
+        CellActorSystem_FreeChars(work->chars2);
         work->chars2 = -1;
     }
     if (work->cellAnims2 != -1) {
-        ClActSys_FreeCellAnims(work->cellAnims2);
+        CellActorSystem_FreeCellAnims(work->cellAnims2);
         work->cellAnims2 = -1;
     }
     for (i = 0; i < 4; i++) {
         if (work->moveChars[i] != -1) {
-            ClActSys_FreeChars(work->moveChars[i]);
+            CellActorSystem_FreeChars(work->moveChars[i]);
             work->moveChars[i] = -1;
         }
     }
     if (work->moveCellAnims != -1) {
-        ClActSys_FreeCellAnims(work->moveCellAnims);
+        CellActorSystem_FreeCellAnims(work->moveCellAnims);
         work->moveCellAnims = -1;
     }
     if (work->movePalette != -1) {
-        ClActSys_FreePltt(work->movePalette);
+        CellActorSystem_FreePltt(work->movePalette);
         work->movePalette = -1;
     }
     if (work->typeLoaded) {
@@ -884,31 +885,31 @@ static void BattleViewInput_FreeGraphics(BtlvInput *work) {
         work->typeLoaded = FALSE;
     }
     if (work->moveUnit != NULL) {
-        ClActUnit_Delete(work->moveUnit);
+        CellActorUnit_Delete(work->moveUnit);
         work->moveUnit = NULL;
     }
     if (work->pokemonUnit != NULL) {
-        ClActUnit_Delete(work->pokemonUnit);
+        CellActorUnit_Delete(work->pokemonUnit);
         work->pokemonUnit = NULL;
     }
     if (work->cursorUnit != NULL) {
-        ClActUnit_Delete(work->cursorUnit);
+        CellActorUnit_Delete(work->cursorUnit);
         work->cursorUnit = NULL;
     }
     if (work->iconUnit != NULL) {
-        ClActUnit_Delete(work->iconUnit);
+        CellActorUnit_Delete(work->iconUnit);
         work->iconUnit = NULL;
     }
     if (work->ballSlideUnit != NULL) {
-        ClActUnit_Delete(work->ballSlideUnit);
+        CellActorUnit_Delete(work->ballSlideUnit);
         work->ballSlideUnit = NULL;
     }
     if (work->struggleUnit != NULL) {
-        ClActUnit_Delete(work->struggleUnit);
+        CellActorUnit_Delete(work->struggleUnit);
         work->struggleUnit = NULL;
     }
     if (work->typeUnit != NULL) {
-        ClActUnit_Delete(work->typeUnit);
+        CellActorUnit_Delete(work->typeUnit);
     }
     if (work->typePaletteBuf != NULL) {
         GFL_HeapFree(work->typePaletteBuf);
@@ -919,14 +920,14 @@ static void BattleViewInput_FreeGraphics(BtlvInput *work) {
         work->typePaletteBuf2 = NULL;
     }
     if (work->msgWin != NULL) {
-        BmpWin_Free(work->msgWin);
+        BmpWindow_Free(work->msgWin);
         work->msgWin = NULL;
     }
     if (work->subWin != NULL) {
-        BmpWin_Free(work->subWin);
+        BmpWindow_Free(work->subWin);
         work->subWin = NULL;
     }
-    InfoWin_Exit();
+    InfoWindow_Exit();
     BattleViewInput_ReleaseBGs();
     if (work->coreTask != NULL) {
         GFL_TCBRemove(work->coreTask);
@@ -936,15 +937,15 @@ static void BattleViewInput_FreeGraphics(BtlvInput *work) {
         GFL_ArcToolFree(work->arc);
         work->arc = NULL;
     }
-    work->screen = BTLV_INPUT_SCREEN_STANDBY;
+    work->screen = BATTLE_VIEW_INPUT_SCREEN_STANDBY;
 }
 
 static void BattleViewInput_CreateBGs(BtlvInput *work) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        GFL_BGSysCreateBG(i + 4, &BG_SETUPS[i].setup, BG_SETUPS[i].mode);
-        GFL_BGSysFillScr(i + 4, 0x3ff);
+        GFL_BGSystemCreateBG(i + 4, &BG_SETUPS[i].setup, BG_SETUPS[i].mode);
+        GFL_BGSystemFillScript(i + 4, 0x3ff);
         BattleViewInput_StartSetLayers(work, i + 4, 0, 0, INPUT_LAYER_KEEP, INPUT_LAYER_KEEP, INPUT_LAYER_KEEP,
                                        INPUT_LAYER_KEEP);
     }
@@ -954,8 +955,8 @@ static void BattleViewInput_ReleaseBGs(void) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        GFL_BGSysSetBGEnabled(i + 4, FALSE);
-        GFL_BGSysReleaseBG(i + 4);
+        GFL_BGSystemSetBGEnabled(i + 4, FALSE);
+        GFL_BGSystemReleaseBG(i + 4);
     }
 }
 
@@ -970,7 +971,7 @@ void BattleViewInput_StartPaletteFade(BtlvInput *work, u32 mode) {
     }
     work->fadeMode = BATTLE_VIEW_INPUT_FADE_OUT;
     task->work = work;
-    BattleViewInput_AddTask(work, GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_FadeWaitTask, task, 0),
+    BattleViewInput_AddTask(work, GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_FadeWaitTask, task, 0),
                             BattleViewInput_FadeWaitEnd);
 }
 
@@ -986,7 +987,7 @@ void BattleViewInput_StartFadeInWithGraphics(BtlvInput *work) {
     BattleViewInput_InitGraphics(work);
     work->fadeMode = BATTLE_VIEW_INPUT_FADE_IN;
     task->work = work;
-    BattleViewInput_AddTask(work, GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_FadeWaitTask, task, 0),
+    BattleViewInput_AddTask(work, GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_FadeWaitTask, task, 0),
                             BattleViewInput_FadeWaitEnd);
 }
 
@@ -997,17 +998,17 @@ BOOL BattleViewInput_IsFading(BtlvInput *work) {
     return FALSE;
 }
 
-void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
+void BattleViewInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
     BattleViewInput_ClearScreen(work);
     work->fingerSequence = INPUT_FINGER_DEMO_START;
     work->canCancel = TRUE;
 
     switch (screen) {
-    case BTLV_INPUT_SCREEN_STANDBY: {
+    case BATTLE_VIEW_INPUT_SCREEN_STANDBY: {
         BattleViewInputScreenTask *task;
 
         work->pressedButton = -1;
-        if (work->screen == BTLV_INPUT_SCREEN_STANDBY) {
+        if (work->screen == BATTLE_VIEW_INPUT_SCREEN_STANDBY) {
             BattleViewInput_StartBallScale(work, 0x3000, 0x3000, 0, 0x98);
             BattleViewInput_StartSetLayers(work, -1, 0, 0, 0, 0, INPUT_LAYER_KEEP, 1);
             if (work->studioMode == BTL_STUDIO_MODE_PLAYBACK) {
@@ -1021,26 +1022,27 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
             work->busy = TRUE;
             task->work = work;
             if (work->inBattle == TRUE) {
-                BtlvEffect_StopIdleEffect();
+                BattleViewEffect_StopIdleEffect();
             }
             BattleViewInput_DeletePokemonListIcons(work);
             BattleViewInput_DeletePartyIcons(work);
-            if (work->screen == BATTLE_VIEW_INPUT_SCREEN_COMMAND || work->screen == BTLV_INPUT_SCREEN_YES_NO) {
-                BattleViewInput_AddTask(work,
-                                        GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_CommandToStandbyTask, task, 1),
-                                        BattleViewInput_ScreenTaskEnd);
+            if (work->screen == BATTLE_VIEW_INPUT_SCREEN_COMMAND ||
+                work->screen == BATTLE_VIEW_INPUT_SCREEN_YES_NUMBER) {
+                BattleViewInput_AddTask(
+                    work, GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_CommandToStandbyTask, task, 1),
+                    BattleViewInput_ScreenTaskEnd);
             } else {
                 task->previousScreen = work->screen;
-                BattleViewInput_AddTask(work,
-                                        GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_OtherToStandbyTask, task, 1),
-                                        BattleViewInput_ScreenTaskEnd);
+                BattleViewInput_AddTask(
+                    work, GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_OtherToStandbyTask, task, 1),
+                    BattleViewInput_ScreenTaskEnd);
             }
             PaletteFade_RestartFade(work->paletteFade, 2, 3, 1, 0, 12, 0x842, work->tcbMgr);
-            if (ClActUnit_IsActive(work->cursorUnit)) {
+            if (CellActorUnit_IsActive(work->cursorUnit)) {
                 work->cursor = 0;
-                work->prevCursor = INPUT_CURSOR_UNSET;
+                work->previousCursor = INPUT_CURSOR_UNSET;
                 work->cursorRefresh = TRUE;
-                ClActUnit_SetActive(work->cursorUnit, FALSE);
+                CellActorUnit_SetActive(work->cursorUnit, FALSE);
             }
         }
         break;
@@ -1054,7 +1056,7 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
             GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewInputScreenTask), TRUE, "btlv_input.c", 0x60e);
         work->pokemonPosition = cmd->pokemonPosition;
         BattleViewInput_StartFingerCursor(work);
-        BtlvEffect_SetIdleEffectMode(BTLV_IDLE_EFFECT_COMMAND);
+        BattleViewEffect_SetIdleEffectMode(BATTLE_VIEW_IDLE_EFFECT_COMMAND);
         if (cmd->pokemonPosition >= 2) {
             cmd->pokemonPosition = (cmd->pokemonPosition - 2) / 2;
         }
@@ -1063,7 +1065,7 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
         task->work = work;
         task->pos = cmd->pokemonPosition;
         work->pokemonIndex = cmd->pokemonPosition;
-        if (work->screen == BTLV_INPUT_SCREEN_STANDBY) {
+        if (work->screen == BATTLE_VIEW_INPUT_SCREEN_STANDBY) {
             BattleViewInput_ForgetCursorOnPokemonChange(work);
         }
         for (i = 0; i < 6; i++) {
@@ -1073,7 +1075,7 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
         for (i = 0; i < 4; i++) {
             work->buttonEnabled[i] = TRUE;
         }
-        work->buttonEnabled[1] = BtlvEffect_IsBagEnabled();
+        work->buttonEnabled[1] = BattleViewEffect_IsBagEnabled();
         BattleViewInput_DeletePartyIcons(work);
         BattleViewInput_CreatePartyIcons(work, cmd);
         BattleViewInput_CreateBallSlideActors(work, cmd->ballSlide);
@@ -1084,7 +1086,8 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
             if (task->work->iconActors[0].actor != NULL) {
                 BattleViewInput_StartClearBlend(work);
             }
-            BattleViewInput_AddTask(work, GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_MovesToCommandTask, task, 1),
+            BattleViewInput_AddTask(work,
+                                    GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_MovesToCommandTask, task, 1),
                                     BattleViewInput_ScreenTaskEnd);
         } else {
             BattleViewInput_CreatePokemonListIcons(work, FALSE);
@@ -1093,7 +1096,7 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
             }
             work->secondRow = cmd->secondRow;
             BattleViewInput_AddTask(work,
-                                    GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_StandbyToCommandTask, task, 1),
+                                    GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_StandbyToCommandTask, task, 1),
                                     BattleViewInput_ScreenTaskEnd);
         }
         break;
@@ -1115,22 +1118,25 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
             work->moves[i] = mv->moves[i];
         }
         if (work->inBattle == TRUE && (work->rule == BTL_STYLE_DOUBLE || work->rule == BTL_STYLE_TRIPLE)) {
-            BtlvEffect_RestartIdleEffect(BTLV_IDLE_EFFECT_COMMAND);
-            BtlvEffect_Start(0x244);
+            BattleViewEffect_RestartIdleEffect(BATTLE_VIEW_IDLE_EFFECT_COMMAND);
+            BattleViewEffect_Start(0x244);
         }
         if (work->screen == BATTLE_VIEW_INPUT_SCREEN_TARGET) {
-            BattleViewInput_AddTask(work, GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_TargetToMovesTask, task, 1),
+            BattleViewInput_AddTask(work,
+                                    GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_TargetToMovesTask, task, 1),
                                     BattleViewInput_ScreenTaskEnd);
-        } else if (work->screen == BTLV_INPUT_SCREEN_STANDBY) {
+        } else if (work->screen == BATTLE_VIEW_INPUT_SCREEN_STANDBY) {
             BattleViewInput_CreatePokemonListIcons(work, FALSE);
             if (work->secondRow) {
                 BattleViewInput_CreatePokemonListIcons(work, TRUE);
             }
-            BattleViewInput_AddTask(work, GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_StandbyToMovesTask, task, 1),
+            BattleViewInput_AddTask(work,
+                                    GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_StandbyToMovesTask, task, 1),
                                     BattleViewInput_ScreenTaskEnd);
         } else {
             BattleViewInput_DeletePartyIcons(work);
-            BattleViewInput_AddTask(work, GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_CommandToMovesTask, task, 1),
+            BattleViewInput_AddTask(work,
+                                    GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_CommandToMovesTask, task, 1),
                                     BattleViewInput_ScreenTaskEnd);
         }
         break;
@@ -1144,22 +1150,22 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
         BattleViewInput_DrawTargetPanels(work, task, target);
         work->busy = TRUE;
         task->work = work;
-        task->pos = target->attackerPos;
-        BattleViewInput_AddTask(work, GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_ToTargetTask, task, 1),
+        task->pos = target->attackerPosition;
+        BattleViewInput_AddTask(work, GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_ToTargetTask, task, 1),
                                 BattleViewInput_ScreenTaskEnd);
         break;
     }
-    case BTLV_INPUT_SCREEN_YES_NO: {
+    case BATTLE_VIEW_INPUT_SCREEN_YES_NUMBER: {
         BattleViewInputScreenTask *task;
-        const BtlvInputYesNoParam *yesNo = param;
+        const BattleViewInputYesNoParam *yesNumber = param;
 
         task =
             GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewInputScreenTask), TRUE, "btlv_input.c", 0x69b);
-        BattleViewInput_DrawYesNumber(work, yesNo);
+        BattleViewInput_DrawYesNumber(work, yesNumber);
         work->busy = TRUE;
         task->work = work;
-        work->canCancel = yesNo->canCancel;
-        BattleViewInput_AddTask(work, GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_YesNoTask, task, 1),
+        work->canCancel = yesNumber->canCancel;
+        BattleViewInput_AddTask(work, GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_YesNoTask, task, 1),
                                 BattleViewInput_ScreenTaskEnd);
         break;
     }
@@ -1171,7 +1177,7 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
 
         task =
             GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewInputScreenTask), TRUE, "btlv_input.c", 0x6a8);
-        if (work->screen != BTLV_INPUT_SCREEN_STANDBY) {
+        if (work->screen != BATTLE_VIEW_INPUT_SCREEN_STANDBY) {
             work->unused68_17 = 0;
             work->pokemonSlot = 0;
         }
@@ -1184,16 +1190,17 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
         BattleViewInput_SetupMoveScreen(work);
         work->busy = TRUE;
         task->work = work;
-        if (work->screen == BTLV_INPUT_SCREEN_STANDBY) {
+        if (work->screen == BATTLE_VIEW_INPUT_SCREEN_STANDBY) {
             BattleViewInput_CreatePokemonListIcons(work, FALSE);
             if (work->secondRow) {
                 BattleViewInput_CreatePokemonListIcons(work, TRUE);
             }
-            BattleViewInput_AddTask(work,
-                                    GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_StandbyToMovesSlotTask, task, 1),
-                                    BattleViewInput_ScreenTaskEnd);
+            BattleViewInput_AddTask(
+                work, GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_StandbyToMovesSlotTask, task, 1),
+                BattleViewInput_ScreenTaskEnd);
         } else {
-            BattleViewInput_AddTask(work, GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_RotationScreenTask, task, 1),
+            BattleViewInput_AddTask(work,
+                                    GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_RotationScreenTask, task, 1),
                                     BattleViewInput_ScreenTaskEnd);
         }
         break;
@@ -1206,7 +1213,7 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
         BOOL studioPlayback = FALSE;
         int i;
 
-        if (GetStudioMode(BtlvEffect_GetMainModule()) == BTL_STUDIO_MODE_PLAYBACK) {
+        if (GetStudioMode(BattleViewEffect_GetMainModule()) == BTL_STUDIO_MODE_PLAYBACK) {
             studioPlayback = TRUE;
         }
         for (i = 0; i < 3; i++) {
@@ -1222,10 +1229,11 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
         case BATTLE_VIEW_RECORDER_MESSAGE_DATA_CORRUPTED:
         case BATTLE_VIEW_RECORDER_MESSAGE_SKIPPING:
             GFL_TextRndUpdateColorIndexLUT(1, 2, 0);
-            stringBuffer = GFL_MsgDataLoadStrbufNew(work->msgData, recorder->mode + BattleViewInput_Text_Empty_8);
+            stringBuffer =
+                GFL_MessageDataLoadStringBufferNew(work->msgData, recorder->mode + BattleViewInput_Text_Empty_8);
             break;
         }
-        if (work->screen == BTLV_INPUT_SCREEN_STANDBY) {
+        if (work->screen == BATTLE_VIEW_INPUT_SCREEN_STANDBY) {
             task = GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewInputScreenTask), TRUE, "btlv_input.c",
                                     0x70a);
             work->busy = TRUE;
@@ -1239,7 +1247,7 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
             }
             task->stringBuffer = stringBuffer;
             BattleViewInput_AddTask(work,
-                                    GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_StandbyToMessageTask, task, 1),
+                                    GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_StandbyToMessageTask, task, 1),
                                     BattleViewInput_ScreenTaskEnd);
         } else {
             if (!studioPlayback) {
@@ -1253,11 +1261,11 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
             }
             if (stringBuffer != NULL) {
                 GFL_TextRendererDrawToBitmap(work->messageBitmap, 24, 56, stringBuffer, work->font);
-                GFL_StrBufFree(stringBuffer);
+                GFL_StringBufFree(stringBuffer);
             }
-            BmpWin_FlushMap(work->msgWin);
-            GFL_BGSysLoadScr(6);
-            BmpWin_FlushChar(work->msgWin);
+            BmpWindow_FlushMap(work->msgWin);
+            GFL_BGSystemLoadScript(6);
+            BmpWindow_FlushChar(work->msgWin);
         }
         break;
     }
@@ -1268,7 +1276,7 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
             GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewInputScreenTask), TRUE, "btlv_input.c", 0x73a);
         work->busy = TRUE;
         task->work = work;
-        BattleViewInput_AddTask(work, GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_RecorderOpenTask, task, 1),
+        BattleViewInput_AddTask(work, GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_RecorderOpenTask, task, 1),
                                 BattleViewInput_ScreenTaskEnd);
         work->buttonEnabled[0] = TRUE;
         work->buttonEnabled[1] = TRUE;
@@ -1278,7 +1286,7 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
     work->screen = screen;
 }
 
-static s32 BattleViewInput_CheckRecorderInput(BtlvInput *work, const BtlvInputButtonSet *set, s32 unused) {
+static s32 BattleViewInput_CheckRecorderInput(BtlvInput *work, const BattleViewInputButtonSet *set, s32 unused) {
     s32 button = GFL_HIDGetTouchPressedRect(set->rects);
 
     if (button != -1) {
@@ -1298,7 +1306,7 @@ static s32 BattleViewInput_CheckRecorderInput(BtlvInput *work, const BtlvInputBu
     return button;
 }
 
-static s32 BattleViewInput_CheckRecorderCancel(BtlvInput *work, const BtlvInputButtonSet *set, s32 unused) {
+static s32 BattleViewInput_CheckRecorderCancel(BtlvInput *work, const BattleViewInputButtonSet *set, s32 unused) {
     u32 keys = GCTX_HIDGetTypedKeys();
     s32 button = -1;
 
@@ -1309,7 +1317,7 @@ static s32 BattleViewInput_CheckRecorderCancel(BtlvInput *work, const BtlvInputB
     return button;
 }
 
-s32 BtlvInput_CheckInput(BtlvInput *work, const BtlvInputButtonSet *set, const BtlvInputKeyStop *stops) {
+s32 BattleViewInput_CheckInput(BtlvInput *work, const BattleViewInputButtonSet *set, const BtlvInputKeyStop *stops) {
     s32 button;
     s32 touched;
     u32 keys;
@@ -1327,7 +1335,7 @@ s32 BtlvInput_CheckInput(BtlvInput *work, const BtlvInputButtonSet *set, const B
     if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_START) &&
         (work->screen == BATTLE_VIEW_INPUT_SCREEN_COMMAND || work->screen == BATTLE_VIEW_INPUT_SCREEN_MOVES ||
          work->screen == BATTLE_VIEW_INPUT_SCREEN_TARGET)) {
-        BtlvEffect_SetGaugeFlag();
+        BattleViewEffect_SetGaugeFlag();
     }
     if (work->screen == BATTLE_VIEW_INPUT_SCREEN_RECORDER) {
         if (work->studioMode != BTL_STUDIO_MODE_PLAYBACK) {
@@ -1443,7 +1451,7 @@ BOOL BattleViewInput_MoveScreenMain(BtlvInput *work, u8 *outSlot, s32 *outButton
         return FALSE;
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_START) {
-        BtlvEffect_SetGaugeFlag();
+        BattleViewEffect_SetGaugeFlag();
     }
     if (work->pressedButton != -1) {
         button = work->pressedButton & ~BATTLE_VIEW_INPUT_MOVE_INFO_FLAG;
@@ -1553,34 +1561,35 @@ static void BattleViewInput_LoadGraphics(BtlvInput *work) {
 
     if (work->studioMode != BTL_STUDIO_MODE_PLAYBACK) {
         palFile = BattleViewInput_FileId(BATTLE_VIEW_INPUT_BG_PALETTE_FILE, work);
-        GFL_BGSysLoadArcNCGRStatic(work->arc, BattleViewInput_FileId(0x166, work), 4, 0, 0, FALSE, work->heapId);
-        GFL_BGSysLoadArcNCGRStatic(work->arc, BattleViewInput_FileId(0x17d, work), 7, 0, 0x8000, FALSE, work->heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(work->arc, BattleViewInput_FileId(0x17e, work), 7, 0, 0, FALSE,
-                                               work->heapId);
+        GFL_BGSystemLoadArcNCGRStatic(work->arc, BattleViewInput_FileId(0x166, work), 4, 0, 0, FALSE, work->heapId);
+        GFL_BGSystemLoadArcNCGRStatic(work->arc, BattleViewInput_FileId(0x17d, work), 7, 0, 0x8000, FALSE,
+                                      work->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(work->arc, BattleViewInput_FileId(0x17e, work), 7, 0, 0, FALSE,
+                                                  work->heapId);
         PaletteFade_LoadArcNCLR(work->paletteFade, work->arc, palFile, work->heapId, PALFADE_BUFFER_SUB_BG, 0x1e0, 0);
         if (work->inBattle == TRUE) {
-            MIi_CpuCopy16(PaletteFade_GetUnfadedBuffer(BtlvEffect_GetPaletteFade(), PALFADE_BUFFER_SUB_BG) + 0x20,
+            MIi_CpuCopy16(PaletteFade_GetUnfadedBuffer(BattleViewEffect_GetPaletteFade(), PALFADE_BUFFER_SUB_BG) + 0x20,
                           work->savedPalette, 0x20);
         }
     }
-    work->chars = ClActSys_LoadChars(work->arc, 0x1a4, FALSE, CLACT_VRAM_SUB, work->heapId);
-    work->cellAnims = ClActSys_LoadCellAnims(work->arc, 0x1a6, 0x1a7, work->heapId);
-    work->palette = ClActSys_LoadPltt(work->arc, 0x1a5, CLACT_VRAM_SUB, 0, work->heapId);
-    PaletteFade_LoadFromVRAM(work->paletteFade, PALFADE_VRAM_SUB_OBJ, ClActSys_GetPlttVramAddr(work->palette, TRUE) / 2,
-                             0x100);
-    work->chars2 = ClActSys_LoadChars(work->arc, 0x1a8, FALSE, CLACT_VRAM_SUB, work->heapId);
-    work->cellAnims2 = ClActSys_LoadCellAnims(work->arc, 0x1a9, 0x1aa, work->heapId);
-
-    arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), HEAPID_TAIL(work->heapId));
-    work->moveCellAnims = ClActSys_LoadCellAnims(arc, AppMenuCommon_GetTypeIconCellFile(0),
-                                                 AppMenuCommon_GetTypeIconAnimFile(0), work->heapId);
-    work->movePalette =
-        ClActSys_LoadPltt(arc, AppMenuCommon_GetTypeIconPaletteFile(), CLACT_VRAM_SUB, 0x100, work->heapId);
+    work->chars = CellActorSystem_LoadChars(work->arc, 0x1a4, FALSE, CELL_ACTOR_VRAM_SUB, work->heapId);
+    work->cellAnims = CellActorSystem_LoadCellAnims(work->arc, 0x1a6, 0x1a7, work->heapId);
+    work->palette = CellActorSystem_LoadPltt(work->arc, 0x1a5, CELL_ACTOR_VRAM_SUB, 0, work->heapId);
     PaletteFade_LoadFromVRAM(work->paletteFade, PALFADE_VRAM_SUB_OBJ,
-                             ClActSys_GetPlttVramAddr(work->movePalette, TRUE) / 2, 0x60);
+                             CellActorSystem_GetPlttVramAddr(work->palette, TRUE) / 2, 0x100);
+    work->chars2 = CellActorSystem_LoadChars(work->arc, 0x1a8, FALSE, CELL_ACTOR_VRAM_SUB, work->heapId);
+    work->cellAnims2 = CellActorSystem_LoadCellAnims(work->arc, 0x1a9, 0x1aa, work->heapId);
+
+    arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), HEAPID_TAIL(work->heapId));
+    work->moveCellAnims = CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetTypeIconCellFile(0),
+                                                        AppMenuCommon_GetTypeIconAnimFile(0), work->heapId);
+    work->movePalette =
+        CellActorSystem_LoadPltt(arc, AppMenuCommon_GetTypeIconPaletteFile(), CELL_ACTOR_VRAM_SUB, 0x100, work->heapId);
+    PaletteFade_LoadFromVRAM(work->paletteFade, PALFADE_VRAM_SUB_OBJ,
+                             CellActorSystem_GetPlttVramAddr(work->movePalette, TRUE) / 2, 0x60);
     for (i = 0; i < 4; i++) {
-        work->moveChars[i] =
-            ClActSys_LoadChars(arc, AppMenuCommon_GetTypeIconCharFile(0), FALSE, CLACT_VRAM_SUB, work->heapId);
+        work->moveChars[i] = CellActorSystem_LoadChars(arc, AppMenuCommon_GetTypeIconCharFile(0), FALSE,
+                                                       CELL_ACTOR_VRAM_SUB, work->heapId);
     }
     GFL_ArcToolFree(arc);
 }
@@ -1591,26 +1600,27 @@ static void BattleViewInput_StandbyToCommandTask(TCB *tcb, void *data) {
 
     switch (param->seq) {
     case INPUT_COMMAND_OPEN_START:
-        loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, param->mapFile, 4, 0, 0, FALSE, param->work->heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x174, param->work), 5, 0, 0,
-                                               FALSE, param->work->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, param->mapFile, 4, 0, 0, FALSE,
+                                                  param->work->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x174, param->work), 5, 0, 0,
+                                                  FALSE, param->work->heapId);
         BattleViewInput_PlayOpenSE(param->work);
         BattleViewInput_StartSetLayers(param->work, 5, 0, 0, 1, 0, INPUT_LAYER_KEEP, 1);
         BattleViewInput_StartBallScale(param->work, 0x3000, 0x1000, -0x400, 0x98);
         BattleViewInput_StartButtonRise(param->work, 0, 0x1c0, 8, 8);
         BattleViewInput_LoadDarkPalette(param->work);
-        BmpWin_FlushMap(param->work->subWin);
-        GFL_BGSysLoadScr(6);
+        BmpWindow_FlushMap(param->work->subWin);
+        GFL_BGSystemLoadScript(6);
         PaletteFade_RestartFade(param->work->paletteFade, 2, 3, 1, 12, 0, 0x842, param->work->tcbMgr);
         param->seq++;
         break;
     case INPUT_COMMAND_OPEN_WAIT_ANIMATION:
     default:
         if (param->work->subTaskCount == 0) {
-            BmpWin_FlushChar(param->work->subWin);
-            GFL_BGSysSetBGEnabled(4, 1);
-            GFL_BGSysSetBGEnabled(5, 1);
-            GFL_BGSysSetBGEnabled(7, 0);
+            BmpWindow_FlushChar(param->work->subWin);
+            GFL_BGSystemSetBGEnabled(4, 1);
+            GFL_BGSystemSetBGEnabled(5, 1);
+            GFL_BGSystemSetBGEnabled(7, 0);
             BattleViewInput_EndTask(param->work, tcb);
         }
         break;
@@ -1623,14 +1633,14 @@ static void BattleViewInput_StandbyToMovesTask(TCB *tcb, void *data) {
 
     switch (param->seq) {
     case INPUT_MOVES_OPEN_START_BALL:
-        loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x169, param->work), 4, 0, 0,
-                                               FALSE, param->work->heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x17b, param->work), 5, 0, 0,
-                                               FALSE, param->work->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x169, param->work), 4, 0, 0,
+                                                  FALSE, param->work->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x17b, param->work), 5, 0, 0,
+                                                  FALSE, param->work->heapId);
         BattleViewInput_PlayOpenSE(param->work);
         BattleViewInput_StartSetLayers(param->work, 5, 0, 0, 0, 0, INPUT_LAYER_KEEP, 1);
         BattleViewInput_StartBallScale(param->work, 0x3000, 0x1000, -0x400, 0x98);
-        GFL_BGSysLoadScr(6);
+        GFL_BGSystemLoadScript(6);
         PaletteFade_RestartFade(param->work->paletteFade, 2, 3, 1, 12, 0, 0x842, param->work->tcbMgr);
         param->seq++;
         break;
@@ -1638,15 +1648,15 @@ static void BattleViewInput_StandbyToMovesTask(TCB *tcb, void *data) {
         if (param->work->subTaskCount != 0) {
             break;
         }
-        if (param->work->rule == BTL_STYLE_TRIPLE && param->pos != BTLV_MCSS_POS_PLAYER_2) {
-            loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x16a, param->work), 4, 0,
-                                                   0, FALSE, param->work->heapId);
+        if (param->work->rule == BTL_STYLE_TRIPLE && param->pos != BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_PLAYER_2) {
+            loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x16a, param->work), 4,
+                                                      0, 0, FALSE, param->work->heapId);
         } else {
-            loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x169, param->work), 4, 0,
-                                                   0, FALSE, param->work->heapId);
+            loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x169, param->work), 4,
+                                                      0, 0, FALSE, param->work->heapId);
         }
-        BmpWin_FlushMap(param->work->msgWin);
-        GFL_BGSysLoadScr(6);
+        BmpWindow_FlushMap(param->work->msgWin);
+        GFL_BGSystemLoadScript(6);
         BattleViewInput_StartButtonRise(param->work, 0x100, 0x1c0, 8, 8);
         BattleViewInput_StartFieldFrames(param->work, 0, INPUT_SLIDE_TO_MOVES);
         BattleViewInput_StartActorSlide(param->work, INPUT_SLIDE_TO_MOVES);
@@ -1664,8 +1674,8 @@ static void BattleViewInput_StandbyToMovesTask(TCB *tcb, void *data) {
     case INPUT_MOVES_OPEN_WAIT_ANIMATION:
     default:
         if (param->work->subTaskCount == 0) {
-            BmpWin_FlushChar(param->work->msgWin);
-            ClActUnit_SetActive(param->work->moveUnit, TRUE);
+            BmpWindow_FlushChar(param->work->msgWin);
+            CellActorUnit_SetActive(param->work->moveUnit, TRUE);
             BattleViewInput_StartSetLayers(param->work, 5, 0x100, 0xc0, INPUT_LAYER_KEEP, INPUT_LAYER_KEEP,
                                            INPUT_LAYER_KEEP, INPUT_LAYER_KEEP);
             BattleViewInput_EndTask(param->work, tcb);
@@ -1680,9 +1690,10 @@ static void BattleViewInput_CommandToMovesTask(TCB *tcb, void *data) {
 
     switch (param->seq) {
     case INPUT_MOVES_ENTER_START_BUTTONS:
-        loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, param->mapFile, 4, 0, 0, FALSE, param->work->heapId);
-        BmpWin_FlushMap(param->work->msgWin);
-        GFL_BGSysLoadScr(6);
+        loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, param->mapFile, 4, 0, 0, FALSE,
+                                                  param->work->heapId);
+        BmpWindow_FlushMap(param->work->msgWin);
+        GFL_BGSystemLoadScript(6);
         BattleViewInput_StartButtonRise(param->work, 0x100, 0x1c0, 8, 8);
         BattleViewInput_StartFieldFrames(param->work, 0, INPUT_SLIDE_TO_MOVES);
         BattleViewInput_StartActorSlide(param->work, INPUT_SLIDE_TO_MOVES);
@@ -1701,8 +1712,8 @@ static void BattleViewInput_CommandToMovesTask(TCB *tcb, void *data) {
     case INPUT_MOVES_ENTER_WAIT_ANIMATION:
     default:
         if (param->work->subTaskCount == 0) {
-            BmpWin_FlushChar(param->work->msgWin);
-            ClActUnit_SetActive(param->work->moveUnit, TRUE);
+            BmpWindow_FlushChar(param->work->msgWin);
+            CellActorUnit_SetActive(param->work->moveUnit, TRUE);
             BattleViewInput_StartSetLayers(param->work, 5, 0x100, 0xc0, INPUT_LAYER_KEEP, INPUT_LAYER_KEEP,
                                            INPUT_LAYER_KEEP, INPUT_LAYER_KEEP);
             BattleViewInput_EndTask(param->work, tcb);
@@ -1717,12 +1728,13 @@ static void BattleViewInput_MovesToCommandTask(TCB *tcb, void *data) {
 
     switch (param->seq) {
     case INPUT_COMMAND_RETURN_LOAD_MAPS:
-        loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, param->mapFile, 4, 0, 0, FALSE, param->work->heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x174, param->work), 5, 0, 0,
-                                               FALSE, param->work->heapId);
-        BmpWin_FlushMap(param->work->subWin);
+        loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, param->mapFile, 4, 0, 0, FALSE,
+                                                  param->work->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x174, param->work), 5, 0, 0,
+                                                  FALSE, param->work->heapId);
+        BmpWindow_FlushMap(param->work->subWin);
         BattleViewInput_LoadDarkPalette(param->work);
-        GFL_BGSysLoadScr(6);
+        GFL_BGSystemLoadScript(6);
         BattleViewInput_StartSetLayers(param->work, 5, 0, 0xc0, 1, 1, INPUT_LAYER_KEEP, 0);
         param->seq++;
         break;
@@ -1747,7 +1759,7 @@ static void BattleViewInput_MovesToCommandTask(TCB *tcb, void *data) {
             if (param->work->iconActors[0].actor != NULL) {
                 G2x_SetBlendBrightness_(REG_DB_BLDCNT_ADDR, GX_PLANEMASK_OBJ, -8);
             }
-            BmpWin_FlushChar(param->work->subWin);
+            BmpWindow_FlushChar(param->work->subWin);
             BattleViewInput_EndTask(param->work, tcb);
         }
         break;
@@ -1758,20 +1770,20 @@ static void BattleViewInput_MovesToCommandTask(TCB *tcb, void *data) {
 static void BattleViewInput_ToTargetTask(TCB *tcb, void *data) {
     BattleViewInputScreenTask *param = data;
 
-    loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x169, param->work), 4, 0, 0, FALSE,
-                                           param->work->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, param->mapFile, 4, 0x440, 0x380, FALSE,
-                                           param->work->heapId);
-    BmpWin_FlushMap(param->work->msgWin);
-    GFL_BGSysLoadScr(6);
+    loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x169, param->work), 4, 0, 0,
+                                              FALSE, param->work->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, param->mapFile, 4, 0x440, 0x380, FALSE,
+                                              param->work->heapId);
+    BmpWindow_FlushMap(param->work->msgWin);
+    GFL_BGSystemLoadScript(6);
     if (param->work->rule == BTL_STYLE_TRIPLE) {
-        loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x176, param->work), 5, 0, 0,
-                                               FALSE, param->work->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x176, param->work), 5, 0, 0,
+                                                  FALSE, param->work->heapId);
     } else {
-        loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x175, param->work), 5, 0, 0,
-                                               FALSE, param->work->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x175, param->work), 5, 0, 0,
+                                                  FALSE, param->work->heapId);
     }
-    BmpWin_FlushChar(param->work->msgWin);
+    BmpWindow_FlushChar(param->work->msgWin);
     BattleViewInput_EndTask(param->work, tcb);
 }
 
@@ -1781,18 +1793,19 @@ static void BattleViewInput_TargetToMovesTask(TCB *tcb, void *data) {
 
     switch (param->seq) {
     case INPUT_TARGET_RETURN_LOAD_MAP:
-        loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, param->mapFile, 4, 0, 0, FALSE, param->work->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, param->mapFile, 4, 0, 0, FALSE,
+                                                  param->work->heapId);
         BattleViewInput_StartSetLayers(param->work, 5, 0, 0xc0, INPUT_LAYER_KEEP, INPUT_LAYER_KEEP, INPUT_LAYER_KEEP,
                                        INPUT_LAYER_KEEP);
         param->seq++;
         break;
     case INPUT_TARGET_RETURN_DRAW_MOVES:
-        BmpWin_FlushMap(param->work->msgWin);
-        GFL_BGSysLoadScr(6);
-        loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x174, param->work), 5, 0, 0,
-                                               FALSE, param->work->heapId);
-        BmpWin_FlushChar(param->work->msgWin);
-        ClActUnit_SetActive(param->work->moveUnit, TRUE);
+        BmpWindow_FlushMap(param->work->msgWin);
+        GFL_BGSystemLoadScript(6);
+        loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x174, param->work), 5, 0, 0,
+                                                  FALSE, param->work->heapId);
+        BmpWindow_FlushChar(param->work->msgWin);
+        CellActorUnit_SetActive(param->work->moveUnit, TRUE);
         BattleViewInput_StartSetLayers(param->work, 5, 0x100, 0xc0, INPUT_LAYER_KEEP, INPUT_LAYER_KEEP,
                                        INPUT_LAYER_KEEP, INPUT_LAYER_KEEP);
         BattleViewInput_EndTask(param->work, tcb);
@@ -1810,9 +1823,9 @@ static void BattleViewInput_CommandToStandbyTask(TCB *tcb, void *data) {
         param->seq++;
         break;
     case INPUT_COMMAND_CLOSE_HIDE_LAYERS:
-        GFL_BGSysSetBGEnabled(4, 0);
-        GFL_BGSysSetBGEnabled(5, 0);
-        GFL_BGSysSetBGEnabled(7, 1);
+        GFL_BGSystemSetBGEnabled(4, 0);
+        GFL_BGSystemSetBGEnabled(5, 0);
+        GFL_BGSystemSetBGEnabled(7, 1);
         param->seq++;
         break;
     case INPUT_COMMAND_CLOSE_WAIT_ANIMATION:
@@ -1830,10 +1843,10 @@ static void BattleViewInput_OtherToStandbyTask(TCB *tcb, void *data) {
 
     switch (param->seq) {
     case INPUT_SCREEN_CLOSE_LOAD_MAPS:
-        loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x169, param->work), 4, 0, 0,
-                                               FALSE, param->work->heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x17a, param->work), 5, 0, 0,
-                                               FALSE, param->work->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x169, param->work), 4, 0, 0,
+                                                  FALSE, param->work->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x17a, param->work), 5, 0, 0,
+                                                  FALSE, param->work->heapId);
         BattleViewInput_StartSetLayers(param->work, 5, 0, 0xc0, 1, 1, INPUT_LAYER_KEEP, 0);
         param->seq++;
         break;
@@ -1859,9 +1872,9 @@ static void BattleViewInput_OtherToStandbyTask(TCB *tcb, void *data) {
         }
         break;
     case INPUT_SCREEN_CLOSE_HIDE_LAYERS:
-        GFL_BGSysSetBGEnabled(4, 0);
-        GFL_BGSysSetBGEnabled(5, 0);
-        GFL_BGSysSetBGEnabled(7, 1);
+        GFL_BGSystemSetBGEnabled(4, 0);
+        GFL_BGSystemSetBGEnabled(5, 0);
+        GFL_BGSystemSetBGEnabled(7, 1);
         param->seq++;
         break;
     case INPUT_SCREEN_CLOSE_WAIT_BALL:
@@ -1889,17 +1902,17 @@ static void BattleViewInput_YesNoTask(TCB *tcb, void *data) {
     case INPUT_YES_NO_OPEN_WAIT_BALL:
         if (param->work->subTaskCount == 0) {
             BattleViewInput_StartFieldFrames(param->work, 0, INPUT_SLIDE_TO_MOVES);
-            GFL_BGSysSetBGEnabled(5, 1);
-            GFL_BGSysSetBGEnabled(7, 0);
+            GFL_BGSystemSetBGEnabled(5, 1);
+            GFL_BGSystemSetBGEnabled(7, 0);
             param->seq++;
         }
         break;
     case INPUT_YES_NO_OPEN_WAIT_FRAMES:
     default:
         if (param->work->subTaskCount == 0) {
-            BmpWin_FlushMap(param->work->msgWin);
-            GFL_BGSysLoadScr(6);
-            BmpWin_FlushChar(param->work->msgWin);
+            BmpWindow_FlushMap(param->work->msgWin);
+            GFL_BGSystemLoadScript(6);
+            BmpWindow_FlushChar(param->work->msgWin);
             BattleViewInput_StartSetLayers(param->work, 5, 0x100, 0xc0, INPUT_LAYER_KEEP, INPUT_LAYER_KEEP,
                                            INPUT_LAYER_KEEP, INPUT_LAYER_KEEP);
             BattleViewInput_EndTask(param->work, tcb);
@@ -1914,14 +1927,14 @@ static void BattleViewInput_StandbyToMovesSlotTask(TCB *tcb, void *data) {
 
     switch (param->seq) {
     case INPUT_SLOT_OPEN_START_BALL:
-        loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x169, param->work), 4, 0, 0,
-                                               FALSE, param->work->heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x17b, param->work), 5, 0, 0,
-                                               FALSE, param->work->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x169, param->work), 4, 0, 0,
+                                                  FALSE, param->work->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x17b, param->work), 5, 0, 0,
+                                                  FALSE, param->work->heapId);
         BattleViewInput_PlayOpenSE(param->work);
         BattleViewInput_StartSetLayers(param->work, 5, 0, 0, 0, 0, INPUT_LAYER_KEEP, 1);
         BattleViewInput_StartBallScale(param->work, 0x3000, 0x1000, -0x400, 0x98);
-        GFL_BGSysLoadScr(6);
+        GFL_BGSystemLoadScript(6);
         PaletteFade_RestartFade(param->work->paletteFade, 2, 3, 1, 12, 0, 0x842, param->work->tcbMgr);
         param->seq++;
         break;
@@ -1929,10 +1942,10 @@ static void BattleViewInput_StandbyToMovesSlotTask(TCB *tcb, void *data) {
         if (param->work->subTaskCount != 0) {
             break;
         }
-        loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x170, param->work), 4, 0, 0,
-                                               FALSE, param->work->heapId);
-        BmpWin_FlushMap(param->work->msgWin);
-        GFL_BGSysLoadScr(6);
+        loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x170, param->work), 4, 0, 0,
+                                                  FALSE, param->work->heapId);
+        BmpWindow_FlushMap(param->work->msgWin);
+        GFL_BGSystemLoadScript(6);
         BattleViewInput_StartButtonRise(param->work, BUTTON_RISE_SCROLLS[param->work->pokemonSlot].x,
                                         BUTTON_RISE_SCROLLS[param->work->pokemonSlot].y, 8, 8);
         BattleViewInput_StartFieldFrames(param->work, 0, INPUT_SLIDE_TO_MOVES);
@@ -1951,8 +1964,8 @@ static void BattleViewInput_StandbyToMovesSlotTask(TCB *tcb, void *data) {
     case INPUT_SLOT_OPEN_WAIT_ANIMATION:
     default:
         if (param->work->subTaskCount == 0) {
-            BmpWin_FlushChar(param->work->msgWin);
-            ClActUnit_SetActive(param->work->moveUnit, TRUE);
+            BmpWindow_FlushChar(param->work->msgWin);
+            CellActorUnit_SetActive(param->work->moveUnit, TRUE);
             BattleViewInput_StartSetLayers(param->work, 5, 0x100, 0xc0, INPUT_LAYER_KEEP, INPUT_LAYER_KEEP,
                                            INPUT_LAYER_KEEP, INPUT_LAYER_KEEP);
             BattleViewInput_EndTask(param->work, tcb);
@@ -1966,16 +1979,16 @@ static void BattleViewInput_StandbyToMessageTask(TCB *tcb, void *data) {
     BattleViewInputScreenTask *param = data;
     BOOL studioPlayback = FALSE;
 
-    if (GetStudioMode(BtlvEffect_GetMainModule()) == BTL_STUDIO_MODE_PLAYBACK) {
+    if (GetStudioMode(BattleViewEffect_GetMainModule()) == BTL_STUDIO_MODE_PLAYBACK) {
         studioPlayback = TRUE;
     }
     switch (param->seq) {
     case INPUT_MESSAGE_OPEN_START:
         if (!studioPlayback) {
-            loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x16e, param->work), 4, 0,
-                                                   0, FALSE, param->work->heapId);
-            loadBGScrToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x179, param->work), 5, 0,
-                                                   0, FALSE, param->work->heapId);
+            loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x16e, param->work), 4,
+                                                      0, 0, FALSE, param->work->heapId);
+            loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x179, param->work), 5,
+                                                      0, 0, FALSE, param->work->heapId);
             BattleViewInput_PlayOpenSE(param->work);
             BattleViewInput_StartSetLayers(param->work, 5, 0, 0, 1, 0, INPUT_LAYER_KEEP, 1);
             BattleViewInput_StartBallScale(param->work, 0x3000, 0x1000, -0x400, 0x98);
@@ -1990,16 +2003,16 @@ static void BattleViewInput_StandbyToMessageTask(TCB *tcb, void *data) {
             if (param->stringBuffer != NULL) {
                 GFL_TextRendererDrawToBitmap(param->work->messageBitmap, 0x18, 0x38, param->stringBuffer,
                                              param->work->font);
-                GFL_StrBufFree(param->stringBuffer);
+                GFL_StringBufFree(param->stringBuffer);
             }
-            BmpWin_FlushMap(param->work->msgWin);
-            GFL_BGSysLoadScr(6);
-            BmpWin_FlushChar(param->work->msgWin);
+            BmpWindow_FlushMap(param->work->msgWin);
+            GFL_BGSystemLoadScript(6);
+            BmpWindow_FlushChar(param->work->msgWin);
             if (!studioPlayback) {
                 BattleViewInput_StartSetLayers(param->work, 4, param->x, param->y, 1, 1, INPUT_LAYER_KEEP, 0);
             }
             BattleViewInput_EndTask(param->work, tcb);
-            GetStudioMode(BtlvEffect_GetMainModule());
+            GetStudioMode(BattleViewEffect_GetMainModule());
         }
         break;
     }
@@ -2009,14 +2022,14 @@ static void BattleViewInput_StandbyToMessageTask(TCB *tcb, void *data) {
 static void BattleViewInput_LoadTypeIcons(BtlvInput *work) {
     NNSG2dCharacterData *character;
     void *buf;
-    ClActorSetup s;
-    ClActorSetup setup;
+    CellActorSetup s;
+    CellActorSetup setup;
     int i;
 
-    work->typeCellAnims = ClActSys_LoadCellAnims(work->arc, 0x238, 0x239, work->heapId);
-    work->typePalette = ClActSys_LoadPlttRange(work->arc, 0x23a, CLACT_VRAM_SUB, 0, 0, 4, work->heapId);
+    work->typeCellAnims = CellActorSystem_LoadCellAnims(work->arc, 0x238, 0x239, work->heapId);
+    work->typePalette = CellActorSystem_LoadPlttRange(work->arc, 0x23a, CELL_ACTOR_VRAM_SUB, 0, 0, 4, work->heapId);
     buf = GFL_G2DIOReadOBJNCGRArc(work->arc, 0x237, FALSE, &character, work->heapId);
-    ClActSys_ReplaceCharData(work->chars, character);
+    CellActorSystem_ReplaceCharData(work->chars, character);
     GFL_HeapFree(buf);
     PaletteFade_LoadFromVRAM(work->paletteFade, PALFADE_VRAM_SUB_OBJ, 0, 0x1e0);
 
@@ -2026,11 +2039,11 @@ static void BattleViewInput_LoadTypeIcons(BtlvInput *work) {
         s.x = TYPE_ICON_POSITION[i].x;
         s.y = TYPE_ICON_POSITION[i].y;
         s.priority = 0x80 - i;
-        work->typeActors[i] = ClActor_Create(work->typeUnit, work->chars, work->typePalette, work->typeCellAnims, &s,
-                                             CLACT_SURFACE_SUB, work->heapId);
-        ClActor_SetAutoAnim(work->typeActors[i], FALSE);
-        ClActor_SetVisible(work->typeActors[i], TRUE);
-        ClActor_SetPalette(work->typeActors[i], TYPE_ICON_POSITION[i].palette, 1);
+        work->typeActors[i] = CellActor_Create(work->typeUnit, work->chars, work->typePalette, work->typeCellAnims, &s,
+                                               CELL_ACTOR_SURFACE_SUB, work->heapId);
+        CellActor_SetAutoAnim(work->typeActors[i], FALSE);
+        CellActor_SetVisible(work->typeActors[i], TRUE);
+        CellActor_SetPalette(work->typeActors[i], TYPE_ICON_POSITION[i].palette, 1);
     }
     work->typeLoaded = TRUE;
     BattleViewInput_LoadTypePalettes(work);
@@ -2042,12 +2055,12 @@ static void BattleViewInput_FreeTypeIcons(BtlvInput *work) {
 
     for (i = 0; i < BATTLE_VIEW_INPUT_TYPE_COUNT; i++) {
         if (work->typeActors[i] != NULL) {
-            ClActor_Delete(work->typeActors[i]);
+            CellActor_Delete(work->typeActors[i]);
             work->typeActors[i] = NULL;
         }
     }
-    ClActSys_FreeCellAnims(work->typeCellAnims);
-    ClActSys_FreePltt(work->typePalette);
+    CellActorSystem_FreeCellAnims(work->typeCellAnims);
+    CellActorSystem_FreePltt(work->typePalette);
 }
 
 static BOOL BattleViewInput_TestTypeBit(u32 mask, int bit) {
@@ -2081,31 +2094,31 @@ static void BattleViewInput_ShowTypeScreen(BtlvInput *work) {
     }
     BattleViewInput_LoadTypeIcons(work);
     BattleViewInput_ApplyTypeMask(work);
-    GFL_BGSysSetBGEnabled(4, FALSE);
-    GFL_BGSysSetBGEnabled(5, TRUE);
-    GFL_BGSysSetBGEnabled(6, TRUE);
-    GFL_BGSysSetBGEnabled(7, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysLoadArcNCGRStatic(work->arc, 0x231, 5, 0, 0, FALSE, work->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(work->arc, 0x235, 5, 0, 0, FALSE, work->heapId);
+    GFL_BGSystemSetBGEnabled(4, FALSE);
+    GFL_BGSystemSetBGEnabled(5, TRUE);
+    GFL_BGSystemSetBGEnabled(6, TRUE);
+    GFL_BGSystemSetBGEnabled(7, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemLoadArcNCGRStatic(work->arc, 0x231, 5, 0, 0, FALSE, work->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(work->arc, 0x235, 5, 0, 0, FALSE, work->heapId);
     GFL_G2DIOLoadArcNCLRDefault(work->arc, 0x230, 4, 0, 0xa0, work->heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 7, 4, 0x1a0, 0x20, work->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 7, 4, 0x1a0, 0x20, work->heapId);
     PaletteFade_LoadFromVRAM(work->paletteFade, PALFADE_VRAM_SUB_BG, 0, 0x1e0);
     BattleViewInput_StartSetLayers(work, -1, 0, 0, FALSE, TRUE, TRUE, FALSE);
 }
 
 // Shows or hides one type icon, with its animation
 void BattleViewInput_SetTypeIconVisible(BtlvInput *work, BOOL visible, int index, int sequence) {
-    ClActor_SetVisible(work->typeActors[index], visible);
+    CellActor_SetVisible(work->typeActors[index], visible);
     if (visible) {
-        ClActor_SetSequence(work->typeActors[index], sequence);
-        ClActor_SetAutoAnim(work->typeActors[index], TRUE);
-        ClActor_SetPalette(work->typeActors[index], TYPE_ICON_POSITION[index].palette, 1);
+        CellActor_SetSequence(work->typeActors[index], sequence);
+        CellActor_SetAutoAnim(work->typeActors[index], TRUE);
+        CellActor_SetPalette(work->typeActors[index], TYPE_ICON_POSITION[index].palette, 1);
     }
 }
 
 void BattleViewInput_StartTypeIconAnim(BtlvInput *work, int index) {
-    ClActor_SetAutoAnim(work->typeActors[index], TRUE);
+    CellActor_SetAutoAnim(work->typeActors[index], TRUE);
 }
 
 u32 BattleViewInput_GetTypeMask(BtlvInput *work) {
@@ -2208,10 +2221,10 @@ static void BattleViewInput_RecorderOpenTask(TCB *tcb, void *data) {
 
     switch (task->seq) {
     case INPUT_RECORDER_OPEN_START:
-        loadBGScrToVramByFileNoReserveNegAlign(task->work->arc, BattleViewInput_FileId(0x16f, task->work), 4, 0, 0,
-                                               FALSE, task->work->heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(task->work->arc, BattleViewInput_FileId(0x177, task->work), 5, 0, 0,
-                                               FALSE, task->work->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(task->work->arc, BattleViewInput_FileId(0x16f, task->work), 4, 0, 0,
+                                                  FALSE, task->work->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(task->work->arc, BattleViewInput_FileId(0x177, task->work), 5, 0, 0,
+                                                  FALSE, task->work->heapId);
         BattleViewInput_PlayOpenSE(task->work);
         BattleViewInput_StartSetLayers(task->work, 5, 0, 0, TRUE, FALSE, INPUT_LAYER_KEEP, TRUE);
         BattleViewInput_StartBallScale(task->work, FX32_CONST(3), FX32_ONE, -FX32_CONST(0.25), 152);
@@ -2222,9 +2235,9 @@ static void BattleViewInput_RecorderOpenTask(TCB *tcb, void *data) {
     case INPUT_RECORDER_OPEN_WAIT_ANIMATION:
     default:
         if (task->work->subTaskCount == 0) {
-            GFL_BGSysSetBGEnabled(4, TRUE);
-            GFL_BGSysSetBGEnabled(5, TRUE);
-            GFL_BGSysSetBGEnabled(7, FALSE);
+            GFL_BGSystemSetBGEnabled(4, TRUE);
+            GFL_BGSystemSetBGEnabled(5, TRUE);
+            GFL_BGSystemSetBGEnabled(7, FALSE);
             BattleViewInput_EndTask(task->work, tcb);
         }
         break;
@@ -2237,16 +2250,16 @@ static void BattleViewInput_RotationScreenTask(TCB *tcb, void *data) {
 
     switch (task->seq) {
     case INPUT_ROTATION_OPEN_START_BUTTONS:
-        if (BtlvEffect_GetState() == 1) {
-            loadBGScrToVramByFileNoReserveNegAlign(task->work->arc, BattleViewInput_FileId(0x23b, task->work), 4, 0, 0,
-                                                   FALSE, task->work->heapId);
+        if (BattleViewEffect_GetState() == 1) {
+            loadBGScreenToVramByFileNoReserveNegAlign(task->work->arc, BattleViewInput_FileId(0x23b, task->work), 4, 0,
+                                                      0, FALSE, task->work->heapId);
         } else {
-            loadBGScrToVramByFileNoReserveNegAlign(task->work->arc, BattleViewInput_FileId(0x170, task->work), 4, 0, 0,
-                                                   FALSE, task->work->heapId);
+            loadBGScreenToVramByFileNoReserveNegAlign(task->work->arc, BattleViewInput_FileId(0x170, task->work), 4, 0,
+                                                      0, FALSE, task->work->heapId);
         }
-        BmpWin_FlushMap(task->work->msgWin);
+        BmpWindow_FlushMap(task->work->msgWin);
         BattleViewInput_RestoreSavedPalette(task->work);
-        GFL_BGSysLoadScr(6);
+        GFL_BGSystemLoadScript(6);
         BattleViewInput_StartButtonRise(task->work, BUTTON_RISE_SCROLLS[task->work->pokemonSlot].x,
                                         BUTTON_RISE_SCROLLS[task->work->pokemonSlot].y, 8, 8);
         BattleViewInput_StartFieldFrames(task->work, 0, INPUT_SLIDE_TO_MOVES);
@@ -2265,8 +2278,8 @@ static void BattleViewInput_RotationScreenTask(TCB *tcb, void *data) {
     case INPUT_ROTATION_OPEN_WAIT_ANIMATION:
     default:
         if (task->work->subTaskCount == 0) {
-            BmpWin_FlushChar(task->work->msgWin);
-            ClActUnit_SetActive(task->work->moveUnit, TRUE);
+            BmpWindow_FlushChar(task->work->msgWin);
+            CellActorUnit_SetActive(task->work->moveUnit, TRUE);
             BattleViewInput_StartSetLayers(task->work, 5, 256, 192, INPUT_LAYER_KEEP, INPUT_LAYER_KEEP,
                                            INPUT_LAYER_KEEP, INPUT_LAYER_KEEP);
             BattleViewInput_EndTask(task->work, tcb);
@@ -2286,8 +2299,8 @@ static void BattleViewInput_RotationSwitchTask(TCB *tcb, void *data) {
         break;
     case INPUT_ROTATION_SWITCH_DRAW_MOVES:
         BattleViewInput_SetupMoveScreen(task->work);
-        BmpWin_FlushMap(task->work->msgWin);
-        GFL_BGSysLoadScr(6);
+        BmpWindow_FlushMap(task->work->msgWin);
+        GFL_BGSystemLoadScript(6);
         BattleViewInput_StartButtonRise(task->work, BUTTON_RISE_SCROLLS[task->work->pokemonSlot].x,
                                         BUTTON_RISE_SCROLLS[task->work->pokemonSlot].y, 8, 8);
         BattleViewInput_StartSetLayers(task->work, -1, 0, 0, TRUE, TRUE, INPUT_LAYER_KEEP, FALSE);
@@ -2296,8 +2309,8 @@ static void BattleViewInput_RotationSwitchTask(TCB *tcb, void *data) {
     case INPUT_ROTATION_SWITCH_WAIT_ANIMATION:
     default:
         if (task->work->subTaskCount == 0) {
-            BmpWin_FlushChar(task->work->msgWin);
-            ClActUnit_SetActive(task->work->moveUnit, TRUE);
+            BmpWindow_FlushChar(task->work->msgWin);
+            CellActorUnit_SetActive(task->work->moveUnit, TRUE);
             BattleViewInput_StartSetLayers(task->work, 5, 256, 192, INPUT_LAYER_KEEP, INPUT_LAYER_KEEP,
                                            INPUT_LAYER_KEEP, INPUT_LAYER_KEEP);
             BattleViewInput_EndTask(task->work, tcb);
@@ -2337,8 +2350,8 @@ static void BattleViewInput_BallScaleTask(TCB *tcb, void *data) {
         param->y += 2;
     }
     MTX_Scale22_(&mtx, param->scale, param->scale);
-    GFL_BGSysSetBGTransformEx(7, BG_MOVE_SET_X, 128, &mtx, 256, 256);
-    GFL_BGSysSetBGTransformEx(7, BG_MOVE_SET_Y, param->y, &mtx, 256, 256);
+    GFL_BGSystemSetBGTransformEx(7, BG_MOVE_SET_X, 128, &mtx, 256, 256);
+    GFL_BGSystemSetBGTransformEx(7, BG_MOVE_SET_Y, param->y, &mtx, 256, 256);
     if (param->scale == param->target) {
         BattleViewInput_EndTask(param->work, tcb);
     }
@@ -2368,13 +2381,13 @@ static void BattleViewInput_ButtonRiseTask(TCB *tcb, void *data) {
     BattleViewInputButtonRise *param = data;
 
     if (param->state == INPUT_BUTTON_RISE_POSITION) {
-        GFL_BGSysMoveBG(4, BG_MOVE_SET_X, param->x);
-        GFL_BGSysMoveBG(4, BG_MOVE_SET_Y, param->y);
+        GFL_BGSystemMoveBG(4, BG_MOVE_SET_X, param->x);
+        GFL_BGSystemMoveBG(4, BG_MOVE_SET_Y, param->y);
         param->state++;
         return;
     }
     param->y += param->step;
-    GFL_BGSysMoveBG(4, BG_MOVE_SET_Y, param->y);
+    GFL_BGSystemMoveBG(4, BG_MOVE_SET_Y, param->y);
     param->count--;
     if (param->count == 0) {
         BattleViewInput_EndTask(param->work, tcb);
@@ -2407,8 +2420,8 @@ static void BattleViewInput_FieldFramesTask(TCB *tcb, void *data) {
         return;
     }
     param->wait = 2;
-    GFL_BGSysMoveBG(5, BG_MOVE_SET_X, FIELD_FRAME_SCROLLS[param->dir][param->step].x);
-    GFL_BGSysMoveBG(5, BG_MOVE_SET_Y, FIELD_FRAME_SCROLLS[param->dir][param->step++].y);
+    GFL_BGSystemMoveBG(5, BG_MOVE_SET_X, FIELD_FRAME_SCROLLS[param->dir][param->step].x);
+    GFL_BGSystemMoveBG(5, BG_MOVE_SET_Y, FIELD_FRAME_SCROLLS[param->dir][param->step++].y);
     if (param->step >= 2) {
         BattleViewInput_EndTask(param->work, tcb);
     }
@@ -2423,24 +2436,24 @@ static void BattleViewInput_FieldFramesEnd(TCB *tcb) {
 static void BattleViewInput_StartTileAnim(BtlvInput *work, int set, int which) {
     BattleViewInputTileAnim *param =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewInputTileAnim), FALSE, "btlv_input.c", 4007);
-    ClActorSetup setup = { 0, 0, 0, 0, 2 };
+    CellActorSetup setup = { 0, 0, 0, 0, 2 };
     int i;
 
     param->work = work;
-    param->unit = ClActUnit_Create(6, 0, work->heapId);
+    param->unit = CellActorUnit_Create(6, 0, work->heapId);
     for (i = 0; i < 6; i++) {
         if (TILE_SETS[set].pos[i].x == -1) {
             param->actors[i] = NULL;
             continue;
         }
-        param->actors[i] = ClActor_Create(param->unit, work->chars, work->palette, work->cellAnims, &setup,
-                                          CLACT_SURFACE_SUB, work->heapId);
-        ClActor_SetSurfacePos(param->actors[i], &TILE_SETS[set].pos[i], CLACT_SURFACE_SUB);
-        ClActor_SetAffineMode(param->actors[i], 2);
-        ClActor_SetAutoAnim(param->actors[i], TRUE);
-        ClActor_SetSequence(param->actors[i], TILE_SETS[set].sequences[which]);
+        param->actors[i] = CellActor_Create(param->unit, work->chars, work->palette, work->cellAnims, &setup,
+                                            CELL_ACTOR_SURFACE_SUB, work->heapId);
+        CellActor_SetSurfacePosition(param->actors[i], &TILE_SETS[set].pos[i], CELL_ACTOR_SURFACE_SUB);
+        CellActor_SetAffineMode(param->actors[i], 2);
+        CellActor_SetAutoAnim(param->actors[i], TRUE);
+        CellActor_SetSequence(param->actors[i], TILE_SETS[set].sequences[which]);
     }
-    BattleViewInput_AddTask(work, GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_TileAnimTask, param, 0),
+    BattleViewInput_AddTask(work, GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_TileAnimTask, param, 0),
                             BattleViewInput_TileAnimEnd);
     work->subTaskCount++;
 }
@@ -2450,7 +2463,7 @@ static void BattleViewInput_TileAnimTask(TCB *tcb, void *data) {
     int i;
 
     for (i = 0; i < 6; i++) {
-        if (param->actors[i] != NULL && ClActor_IsAnimActive(param->actors[i])) {
+        if (param->actors[i] != NULL && CellActor_IsAnimActive(param->actors[i])) {
             return;
         }
     }
@@ -2463,10 +2476,10 @@ static void BattleViewInput_TileAnimEnd(TCB *tcb) {
 
     for (i = 0; i < 6; i++) {
         if (param->actors[i] != NULL) {
-            ClActor_Delete(param->actors[i]);
+            CellActor_Delete(param->actors[i]);
         }
     }
-    ClActUnit_Delete(param->unit);
+    CellActorUnit_Delete(param->unit);
     param->work->subTaskCount--;
 }
 
@@ -2476,7 +2489,7 @@ static void BattleViewInput_StartActorSlide(BtlvInput *work, int dir) {
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewInputActorSlide), FALSE, "btlv_input.c", 4125);
     param->work = work;
     param->dir = dir;
-    BattleViewInput_AddTask(work, GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_ActorSlideTask, param, 0),
+    BattleViewInput_AddTask(work, GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_ActorSlideTask, param, 0),
                             BattleViewInput_ActorSlideEnd);
     work->subTaskCount++;
 }
@@ -2487,7 +2500,7 @@ static void BattleViewInput_ActorSlideTask(TCB *tcb, void *data) {
     BOOL moving = FALSE;
     BattleViewInputActor *actors;
     int i;
-    ClActorPos pos;
+    CellActorPosition pos;
 
     for (row = 0; row < 2; row++) {
         int target = PARTY_ICON_SLIDE_Y[row][param->dir];
@@ -2500,7 +2513,7 @@ static void BattleViewInput_ActorSlideTask(TCB *tcb, void *data) {
             break;
         }
         for (i = 0; i < 6; i++) {
-            ClActor_GetSurfacePos(actors[i].actor, &pos, CLACT_SURFACE_SUB);
+            CellActor_GetSurfacePosition(actors[i].actor, &pos, CELL_ACTOR_SURFACE_SUB);
             if (pos.y > target) {
                 pos.y -= 4;
                 moving = TRUE;
@@ -2508,7 +2521,7 @@ static void BattleViewInput_ActorSlideTask(TCB *tcb, void *data) {
                 pos.y += 4;
                 moving = TRUE;
             }
-            ClActor_SetSurfacePos(actors[i].actor, &pos, CLACT_SURFACE_SUB);
+            CellActor_SetSurfacePosition(actors[i].actor, &pos, CELL_ACTOR_SURFACE_SUB);
         }
     }
     if (!moving) {
@@ -2540,20 +2553,20 @@ static void BattleViewInput_SetLayersTask(TCB *tcb, void *data) {
     BattleViewInputSetLayers *param = data;
 
     if (param->bg != -1) {
-        GFL_BGSysMoveBG(param->bg, BG_MOVE_SET_X, param->x);
-        GFL_BGSysMoveBG(param->bg, BG_MOVE_SET_Y, param->y);
+        GFL_BGSystemMoveBG(param->bg, BG_MOVE_SET_X, param->x);
+        GFL_BGSystemMoveBG(param->bg, BG_MOVE_SET_Y, param->y);
     }
     if (param->bg4 != INPUT_LAYER_KEEP) {
-        GFL_BGSysSetBGEnabled(4, param->bg4);
+        GFL_BGSystemSetBGEnabled(4, param->bg4);
     }
     if (param->bg5 != INPUT_LAYER_KEEP) {
-        GFL_BGSysSetBGEnabled(5, param->bg5);
+        GFL_BGSystemSetBGEnabled(5, param->bg5);
     }
     if (param->bg6 != INPUT_LAYER_KEEP) {
-        GFL_BGSysSetBGEnabled(6, param->bg6);
+        GFL_BGSystemSetBGEnabled(6, param->bg6);
     }
     if (param->bg7 != INPUT_LAYER_KEEP) {
-        GFL_BGSysSetBGEnabled(7, param->bg7);
+        GFL_BGSystemSetBGEnabled(7, param->bg7);
     }
     BattleViewInput_EndTask(param->work, tcb);
 }
@@ -2578,14 +2591,14 @@ static void BattleViewInput_FadeWaitEnd(TCB *tcb) {
 // Slides the two actors left eight pixels a frame until they reach x 224
 static void BattleViewInput_SlideActorsLeftTask(TCB *tcb, void *data) {
     BattleViewInputWorkTask *param = data;
-    ClActorPos pos;
+    CellActorPosition pos;
 
-    ClActor_GetSurfacePos(param->work->ballSlideActors[0], &pos, CLACT_SURFACE_SUB);
+    CellActor_GetSurfacePosition(param->work->ballSlideActors[0], &pos, CELL_ACTOR_SURFACE_SUB);
     pos.x -= 8;
-    ClActor_SetSurfacePos(param->work->ballSlideActors[0], &pos, CLACT_SURFACE_SUB);
-    ClActor_GetSurfacePos(param->work->ballSlideActors[1], &pos, CLACT_SURFACE_SUB);
+    CellActor_SetSurfacePosition(param->work->ballSlideActors[0], &pos, CELL_ACTOR_SURFACE_SUB);
+    CellActor_GetSurfacePosition(param->work->ballSlideActors[1], &pos, CELL_ACTOR_SURFACE_SUB);
     pos.x -= 8;
-    ClActor_SetSurfacePos(param->work->ballSlideActors[1], &pos, CLACT_SURFACE_SUB);
+    CellActor_SetSurfacePosition(param->work->ballSlideActors[1], &pos, CELL_ACTOR_SURFACE_SUB);
     if (pos.x == 224) {
         BattleViewInput_EndTask(param->work, tcb);
     }
@@ -2606,18 +2619,18 @@ static void BattleViewInput_StartRotationSwitch(BtlvInput *work, int button) {
     work->pokemonSlot = ROTATION_SWITCH_SLOTS[slot][index];
     work->busy = TRUE;
     task->work = work;
-    BattleViewInput_AddTask(work, GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_RotationSwitchTask, task, 1),
+    BattleViewInput_AddTask(work, GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_RotationSwitchTask, task, 1),
                             BattleViewInput_ScreenTaskEnd);
-    BtlvEffect_RestartIdleEffect(BTLV_IDLE_EFFECT_COMMAND);
-    BtlvEffect_Start(ROTATION_SWITCH_EFFECTS[slot][index]);
+    BattleViewEffect_RestartIdleEffect(BATTLE_VIEW_IDLE_EFFECT_COMMAND);
+    BattleViewEffect_Start(ROTATION_SWITCH_EFFECTS[slot][index]);
 }
 
 // Waits for the touch screen's work and sets its state
 static void BattleViewInput_SetLowerScreenStateTask(TCB *tcb, void *data) {
     BattleViewInputSimpleTask *param = data;
 
-    if (BtlvEffect_GetWork()) {
-        BtlvEffect_SetState(param->value);
+    if (BattleViewEffect_GetWork()) {
+        BattleViewEffect_SetState(param->value);
         BattleViewInput_EndTask(param->work, tcb);
     }
 }
@@ -2715,45 +2728,46 @@ static void BattleViewInput_DrawMoveTiles(BtlvInput *work, const BattleViewInput
     StrBuf *ppFmt;
     StrBuf *ppLabel;
     void *charBuf;
-    void *palBuf;
+    void *paletteBuf;
     s32 type;
     s32 color;
     int i;
 
-    nameBuf = GFL_StrBufCreate(16, work->heapId);
-    nameFmt = GFL_MsgDataLoadStrbufNew(work->msgData, BattleViewInput_Text_Empty);
-    ppLabel = GFL_MsgDataLoadStrbufNew(work->msgData, BattleViewInput_Text_Pp);
+    nameBuf = GFL_StringBufCreate(16, work->heapId);
+    nameFmt = GFL_MessageDataLoadStringBufferNew(work->msgData, BattleViewInput_Text_Empty);
+    ppLabel = GFL_MessageDataLoadStringBufferNew(work->msgData, BattleViewInput_Text_Pp);
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    ppBuf = GFL_StrBufCreate(16, work->heapId);
-    ppFmt = GFL_MsgDataLoadStrbufNew(work->msgData, BattleViewInput_Text_Empty_2);
-    ClActUnit_SetActive(work->moveUnit, FALSE);
+    ppBuf = GFL_StringBufCreate(16, work->heapId);
+    ppFmt = GFL_MessageDataLoadStringBufferNew(work->msgData, BattleViewInput_Text_Empty_2);
+    CellActorUnit_SetActive(work->moveUnit, FALSE);
 
     for (i = 0; i < 4; i++) {
         if (param->moves[i] != MOVE_NONE) {
             type = PML_MoveGetParam(param->moves[i], MOVE_PARAM_TYPE);
             palette = MOVE_TYPE_TILE_PALETTES[type];
-            work->moveActors[i] = ClActor_Create(work->moveUnit, work->moveChars[i], work->movePalette,
-                                                 work->moveCellAnims, &ACTOR_SETUP, CLACT_SURFACE_SUB, work->heapId);
-            ClActor_SetSurfacePos(work->moveActors[i], &MOVE_TYPE_ICON_POSITION[i], CLACT_SURFACE_SUB);
+            work->moveActors[i] =
+                CellActor_Create(work->moveUnit, work->moveChars[i], work->movePalette, work->moveCellAnims,
+                                 &ACTOR_SETUP, CELL_ACTOR_SURFACE_SUB, work->heapId);
+            CellActor_SetSurfacePosition(work->moveActors[i], &MOVE_TYPE_ICON_POSITION[i], CELL_ACTOR_SURFACE_SUB);
             charBuf = GFL_G2DIOReadOBJNCGR(getUINarcIdx(), AppMenuCommon_GetTypeIconCharFile(type), FALSE, &character,
                                            BattleViewInput_TempHeapId(work));
-            ClActor_SetPalette(work->moveActors[i], AppMenuCommon_GetTypeIconPaletteIndex(type), 1);
-            ClActor_GetImageProxy(work->moveActors[i], &proxy);
+            CellActor_SetPalette(work->moveActors[i], AppMenuCommon_GetTypeIconPaletteIndex(type), 1);
+            CellActor_GetImageProxy(work->moveActors[i], &proxy);
             MI_CpuCopy16(character->pRawData,
                          (u8 *)G2S_GetOBJCharPtr() + proxy.vramLocation.baseAddrOfVram[NNS_G2D_VRAM_TYPE_2DSUB], 0x100);
             GFL_HeapFree(charBuf);
 
             GFL_TextRndGetGlobalColors(&letter, &shadow, &background);
             GFL_TextRndUpdateColorIndexLUT(1, 2, 0);
-            loadMoveNameToStrbuf(wordSet, 0, param->moves[i]);
-            GFL_WordSetFormatStrbuf(wordSet, nameBuf, nameFmt);
+            loadMoveNameToStringBuffer(wordSet, 0, param->moves[i]);
+            GFL_WordSetFormatStringBuffer(wordSet, nameBuf, nameFmt);
             BattleViewInput_GetStringWidth(nameBuf, work->font, &width, &blocks);
             GFL_TextRendererDrawToBitmap(work->messageBitmap, MOVE_NAME_POSITION[i][0] - width / 2,
                                          MOVE_NAME_POSITION[i][1], nameBuf, work->font);
 
             WordSetNumber(wordSet, 0, param->pp[i], 2, 1, TRUE);
             WordSetNumber(wordSet, 1, param->maxPP[i], 2, 1, TRUE);
-            GFL_WordSetFormatStrbuf(wordSet, ppBuf, ppFmt);
+            GFL_WordSetFormatStringBuffer(wordSet, ppBuf, ppFmt);
             color = BattleViewInput_GetPPColor(param->pp[i], param->maxPP[i]);
             GFL_TextRndUpdateColorIndexLUT(BattleViewInput_ColorLetter(color), BattleViewInput_ColorShadow(color),
                                            BattleViewInput_ColorBackground(color));
@@ -2769,9 +2783,9 @@ static void BattleViewInput_DrawMoveTiles(BtlvInput *work, const BattleViewInput
         } else {
             palette = 463;
         }
-        palBuf = GFL_G2DIOReadNCLR(ARCID_BTLV, palette, &paletteData, BattleViewInput_TempHeapId(work));
+        paletteBuf = GFL_G2DIOReadNCLR(ARCID_BTLV, palette, &paletteData, BattleViewInput_TempHeapId(work));
         PaletteFade_LoadData(work->paletteFade, paletteData->pRawData, PALFADE_BUFFER_SUB_BG, i * 16 + 0x90, 0x20);
-        GFL_HeapFree(palBuf);
+        GFL_HeapFree(paletteBuf);
     }
     work->buttonEnabled[i] = TRUE;
     if (work->rule == BTL_STYLE_TRIPLE) {
@@ -2779,11 +2793,11 @@ static void BattleViewInput_DrawMoveTiles(BtlvInput *work, const BattleViewInput
     }
 
     GFL_WordSetSystemFree(wordSet);
-    GFL_StrBufFree(nameBuf);
-    GFL_StrBufFree(ppLabel);
-    GFL_StrBufFree(nameFmt);
-    GFL_StrBufFree(ppFmt);
-    GFL_StrBufFree(ppBuf);
+    GFL_StringBufFree(nameBuf);
+    GFL_StringBufFree(ppLabel);
+    GFL_StringBufFree(nameFmt);
+    GFL_StringBufFree(ppFmt);
+    GFL_StringBufFree(ppBuf);
 }
 
 // Draws the target panels' names, picks the screen's layout and loads the panel palettes
@@ -2798,7 +2812,7 @@ static void BattleViewInput_DrawTargetPanels(BtlvInput *work, BattleViewInputScr
     StrBuf *buf;
     StrBuf *fmt;
     WordSet *wordSet;
-    void *palBuf;
+    void *paletteBuf;
     int count;
     BOOL triple;
     int attacker;
@@ -2807,45 +2821,46 @@ static void BattleViewInput_DrawTargetPanels(BtlvInput *work, BattleViewInputScr
     count = (work->rule == BTL_STYLE_TRIPLE) ? 6 : 4;
     triple = (work->rule == BTL_STYLE_TRIPLE) ? TRUE : FALSE;
     GFL_TextRndGetGlobalColors(&letter, &shadow, &background);
-    buf = GFL_StrBufCreate(12, HEAPID_TAIL(work->heapId));
+    buf = GFL_StringBufCreate(12, HEAPID_TAIL(work->heapId));
     wordSet = GFL_WordSetSystemCreateDefault(HEAPID_TAIL(work->heapId));
     GFL_TextRndUpdateColorIndexLUT(1, 2, 0);
     for (i = 0; i < count; i++) {
         if (param->mons[i].hp != 0) {
-            fmt = GFL_MsgDataLoadStrbufNew(work->msgData, param->mons[i].messageForm + BattleViewInput_Text_Empty_3);
-            loadPokemonNicknameToStrbuf(wordSet, 0, param->mons[i].pkm);
-            GFL_WordSetFormatStrbuf(wordSet, buf, fmt);
+            fmt = GFL_MessageDataLoadStringBufferNew(work->msgData,
+                                                     param->mons[i].messageForm + BattleViewInput_Text_Empty_3);
+            loadPokemonNicknameToStringBuffer(wordSet, 0, param->mons[i].pkm);
+            GFL_WordSetFormatStringBuffer(wordSet, buf, fmt);
             BattleViewInput_GetStringWidth(buf, work->font, &width, &blocks);
             GFL_TextRendererDrawToBitmap(work->messageBitmap, TARGET_NAME_POSITION[triple][i][0] - width / 2,
                                          TARGET_NAME_POSITION[triple][i][1], buf, work->font);
-            GFL_StrBufFree(fmt);
+            GFL_StringBufFree(fmt);
         }
         work->buttonEnabled[i] = param->mons[i].selectable;
     }
     work->buttonEnabled[i] = TRUE;
     GFL_TextRndUpdateColorIndexLUT(letter, shadow, background);
     GFL_WordSetSystemFree(wordSet);
-    GFL_StrBufFree(buf);
+    GFL_StringBufFree(buf);
 
-    attacker = (param->attackerPos - 2) / 2;
+    attacker = (param->attackerPosition - 2) / 2;
     work->targetRange = param->range;
     task->mapFile = BattleViewInput_FileId(TARGET_MAPS[triple][attacker][param->range], work);
 
     count = (work->rule == BTL_STYLE_TRIPLE) ? 3 : 2;
     for (i = 0; i < count; i++) {
-        palBuf = GFL_G2DIOReadNCLR(ARCID_BTLV, 481, &paletteData, HEAPID_TAIL(work->heapId));
+        paletteBuf = GFL_G2DIOReadNCLR(ARCID_BTLV, 481, &paletteData, HEAPID_TAIL(work->heapId));
         PaletteFade_LoadData(work->paletteFade, paletteData->pRawData, PALFADE_BUFFER_SUB_BG, i * 16 + 0x70, 0x20);
-        GFL_HeapFree(palBuf);
+        GFL_HeapFree(paletteBuf);
     }
     for (; i < count * 2; i++) {
-        palBuf = GFL_G2DIOReadNCLR(ARCID_BTLV, 482, &paletteData, HEAPID_TAIL(work->heapId));
+        paletteBuf = GFL_G2DIOReadNCLR(ARCID_BTLV, 482, &paletteData, HEAPID_TAIL(work->heapId));
         PaletteFade_LoadData(work->paletteFade, paletteData->pRawData, PALFADE_BUFFER_SUB_BG, i * 16 + 0x70, 0x20);
-        GFL_HeapFree(palBuf);
+        GFL_HeapFree(paletteBuf);
     }
 }
 
 // Draws the two strings of the Yes / No screen and loads its BG screen
-static void BattleViewInput_DrawYesNumber(BtlvInput *work, const BtlvInputYesNoParam *param) {
+static void BattleViewInput_DrawYesNumber(BtlvInput *work, const BattleViewInputYesNoParam *param) {
     s32 width;
     s32 blocks;
 
@@ -2856,7 +2871,8 @@ static void BattleViewInput_DrawYesNumber(BtlvInput *work, const BtlvInputYesNoP
     GFL_TextRendererDrawToBitmap(work->messageBitmap, 128 - width / 2, 64, param->strs[1], work->font);
     work->buttonEnabled[0] = TRUE;
     work->buttonEnabled[1] = TRUE;
-    loadBGScrToVramByFileNoReserveNegAlign(work->arc, BattleViewInput_FileId(375, work), 5, 0, 0, FALSE, work->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(work->arc, BattleViewInput_FileId(375, work), 5, 0, 0, FALSE,
+                                              work->heapId);
 }
 
 // Draws the move screen for the current mon and starts its fade
@@ -2911,29 +2927,29 @@ static void BattleViewInput_DrawRecorderCount(BtlvInput *work, const BattleViewI
     StrBuf *label;
 
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    buf = GFL_StrBufCreate(8, work->heapId);
-    fmt = GFL_MsgDataLoadStrbufNew(work->msgData, BattleViewInput_Text_Empty_6);
+    buf = GFL_StringBufCreate(8, work->heapId);
+    fmt = GFL_MessageDataLoadStringBufferNew(work->msgData, BattleViewInput_Text_Empty_6);
     GFL_TextRndGetGlobalColors(&letter, &shadow, &background);
     GFL_TextRndUpdateColorIndexLUT(9, 10, 0);
     WordSetNumber(wordSet, 0, param->maxChapter, 3, 2, TRUE);
-    GFL_WordSetFormatStrbuf(wordSet, buf, fmt);
+    GFL_WordSetFormatStringBuffer(wordSet, buf, fmt);
     GFL_TextRendererDrawToBitmap(work->messageBitmap, 140, 8, buf, work->font);
     if (param->chapter != param->targetChapter) {
         GFL_TextRndUpdateColorIndexLUT(7, 8, 0);
     }
     WordSetNumber(wordSet, 0, param->targetChapter, 3, 2, TRUE);
-    GFL_WordSetFormatStrbuf(wordSet, buf, fmt);
+    GFL_WordSetFormatStringBuffer(wordSet, buf, fmt);
     GFL_TextRendererDrawToBitmap(work->messageBitmap, 96, 8, buf, work->font);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 0);
-    label = GFL_MsgDataLoadStrbufNew(work->msgData, BattleViewInput_Text_Empty_7);
+    label = GFL_MessageDataLoadStringBufferNew(work->msgData, BattleViewInput_Text_Empty_7);
     GFL_TextRendererDrawToBitmap(work->messageBitmap, 124, 8, label, work->font);
-    GFL_StrBufFree(label);
+    GFL_StringBufFree(label);
     GFL_TextRndUpdateColorIndexLUT(letter, shadow, background);
     GFL_WordSetSystemFree(wordSet);
-    GFL_StrBufFree(fmt);
-    GFL_StrBufFree(buf);
+    GFL_StringBufFree(fmt);
+    GFL_StringBufFree(buf);
     PaletteFade_LoadData(work->paletteFade,
-                         PaletteFade_GetUnfadedBuffer(BtlvEffect_GetPaletteFade(), PALFADE_BUFFER_SUB_BG) + 0x20,
+                         PaletteFade_GetUnfadedBuffer(BattleViewEffect_GetPaletteFade(), PALFADE_BUFFER_SUB_BG) + 0x20,
                          PALFADE_BUFFER_SUB_BG, 0x70, 0x20);
 }
 
@@ -2949,13 +2965,13 @@ static void BattleViewInput_ClearScreen(BtlvInput *work) {
         work->moveExists[i] = FALSE;
     }
     GFL_BitmapFill(work->messageBitmap, 0);
-    BmpWin_FlushChar(work->msgWin);
+    BmpWindow_FlushChar(work->msgWin);
     GFL_BitmapFill(work->subBitmap, 0);
-    BmpWin_FlushChar(work->subWin);
+    BmpWindow_FlushChar(work->subWin);
     BattleViewInput_DeleteMoveTypeIcons(work);
     BattleViewInput_DeleteStruggleActor(work);
     BattleViewInput_DeleteBallSlideActors(work);
-    GFL_BGSysFillScrArea(4, 0, 32, 2, 32, 32, 0);
+    GFL_BGSystemFillScriptArea(4, 0, 32, 2, 32, 32, 0);
     PaletteFade_RestartFade(work->paletteFade, 2, 0x3e00, 0, 0, 0, 0, work->tcbMgr);
     PaletteFade_RestartFade(work->paletteFade, 8, 0x700, 0, 0, 0, 0, work->tcbMgr);
 }
@@ -3005,12 +3021,13 @@ static void BattleViewInput_CreatePartyIcons(BtlvInput *work, const BattleViewIn
     if (work->rule == BTL_STYLE_SINGLE || work->rule == BTL_STYLE_ROTATION) {
         return;
     }
-    arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, HEAPID_TAIL(work->heapId));
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, HEAPID_TAIL(work->heapId));
     work->iconCellAnims =
-        ClActSys_LoadCellAnims(arc, PokeIcon_GetCellFile_Sub(), getOBJTileMapping_SubEng(), work->heapId);
-    work->iconPalette = ClActSys_LoadPlttEx(arc, PokeIcon_GetPaletteFile(), CLACT_VRAM_SUB, 0x160, work->heapId);
+        CellActorSystem_LoadCellAnims(arc, PokemonIcon_GetCellFile_Sub(), getOBJTileMapping_SubEng(), work->heapId);
+    work->iconPalette =
+        CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetPaletteFile(), CELL_ACTOR_VRAM_SUB, 0x160, work->heapId);
     PaletteFade_LoadFromVRAM(work->paletteFade, PALFADE_VRAM_SUB_OBJ,
-                             (u16)(ClActSys_GetPlttVramAddr(work->iconPalette, TRUE) >> 1), 0x60);
+                             (u16)(CellActorSystem_GetPlttVramAddr(work->iconPalette, TRUE) >> 1), 0x60);
     G2S_SetWnd0Position(1, 0, 0, 0);
     G2S_SetWnd1Position(1, 0, 0, 0);
     if (count > 1) {
@@ -3024,15 +3041,17 @@ static void BattleViewInput_CreatePartyIcons(BtlvInput *work, const BattleViewIn
         if (param->species[i] == 0) {
             continue;
         }
-        work->iconChars[i] =
-            ClActSys_LoadChars(arc, PokeParty_GetIconIndex(param->species[i], param->forms[i], param->sexes[i], FALSE),
-                               FALSE, CLACT_VRAM_SUB, work->heapId);
-        work->iconActors[i].actor = ClActor_Create(work->iconUnit, work->iconChars[i], work->iconPalette,
-                                                   work->iconCellAnims, &ACTOR_SETUP, CLACT_SURFACE_SUB, work->heapId);
-        ClActor_SetSurfacePos(work->iconActors[i].actor, &PARTY_ICON_POSITION[work->rule][i], CLACT_SURFACE_SUB);
-        ClActor_SetAutoAnim(work->iconActors[i].actor, TRUE);
+        work->iconChars[i] = CellActorSystem_LoadChars(
+            arc, PokemonParty_GetIconIndex(param->species[i], param->forms[i], param->sexes[i], FALSE), FALSE,
+            CELL_ACTOR_VRAM_SUB, work->heapId);
+        work->iconActors[i].actor =
+            CellActor_Create(work->iconUnit, work->iconChars[i], work->iconPalette, work->iconCellAnims, &ACTOR_SETUP,
+                             CELL_ACTOR_SURFACE_SUB, work->heapId);
+        CellActor_SetSurfacePosition(work->iconActors[i].actor, &PARTY_ICON_POSITION[work->rule][i],
+                                     CELL_ACTOR_SURFACE_SUB);
+        CellActor_SetAutoAnim(work->iconActors[i].actor, TRUE);
         if (param->pokemonPosition == i) {
-            ClActor_SetSequence(work->iconActors[i].actor, 1);
+            CellActor_SetSequence(work->iconActors[i].actor, 1);
         } else if (windows == 0) {
             x = PARTY_ICON_POSITION[work->rule][i].x;
             y = PARTY_ICON_POSITION[work->rule][i].y;
@@ -3043,8 +3062,8 @@ static void BattleViewInput_CreatePartyIcons(BtlvInput *work, const BattleViewIn
             y = PARTY_ICON_POSITION[work->rule][i].y;
             G2S_SetWnd1Position(x - 16, y - 16, x + 16, y + 16);
         }
-        ClActor_SetPalette(work->iconActors[i].actor,
-                           PokeIcon_GetPalette(param->species[i], param->forms[i], param->sexes[i], FALSE), 0);
+        CellActor_SetPalette(work->iconActors[i].actor,
+                             PokemonIcon_GetPalette(param->species[i], param->forms[i], param->sexes[i], FALSE), 0);
     }
     GFL_ArcToolFree(arc);
 }
@@ -3058,19 +3077,19 @@ static void BattleViewInput_DeletePartyIcons(BtlvInput *work) {
     none = TRUE;
     for (i = 0; i < 3; i++) {
         if (work->iconActors[i].actor != NULL) {
-            ClActor_Delete(work->iconActors[i].actor);
-            ClActSys_FreeChars(work->iconChars[i]);
+            CellActor_Delete(work->iconActors[i].actor);
+            CellActorSystem_FreeChars(work->iconChars[i]);
             work->iconActors[i].actor = NULL;
             work->iconChars[i] = -1;
             none = FALSE;
         }
     }
     if (work->iconCellAnims != -1) {
-        ClActSys_FreeCellAnims(work->iconCellAnims);
+        CellActorSystem_FreeCellAnims(work->iconCellAnims);
         work->iconCellAnims = -1;
     }
     if (work->iconPalette != -1) {
-        ClActSys_FreePltt(work->iconPalette);
+        CellActorSystem_FreePltt(work->iconPalette);
         work->iconPalette = -1;
     }
     if (!none) {
@@ -3083,7 +3102,7 @@ static void BattleViewInput_DeletePartyIcons(BtlvInput *work) {
 
 // Shows or hides the party icons
 static void BattleViewInput_SetPartyIconsActive(BtlvInput *work, BOOL active) {
-    ClActUnit_SetActive(work->iconUnit, active);
+    CellActorUnit_SetActive(work->iconUnit, active);
 }
 
 // Creates the two actors of the ball count's slide for the ball index and starts its task
@@ -3091,30 +3110,30 @@ static void BattleViewInput_CreateBallSlideActors(BtlvInput *work, int index) {
     const u32 palettes[5] = { 0, 1, 3, 2, 1 };
     const u32 xs[5] = { 5, 5, 1, 1, 1 };
     const u32 ys[5] = { -12, -12, -8, -8, -12 };
-    ClActorPos pos;
+    CellActorPosition pos;
     BattleViewInputWorkTask *data;
 
     if (index == 0) {
         return;
     }
-    work->ballSlideActors[0] = ClActor_Create(work->ballSlideUnit, work->chars, work->palette, work->cellAnims,
-                                              &ACTOR_SETUP, CLACT_SURFACE_SUB, work->heapId);
+    work->ballSlideActors[0] = CellActor_Create(work->ballSlideUnit, work->chars, work->palette, work->cellAnims,
+                                                &ACTOR_SETUP, CELL_ACTOR_SURFACE_SUB, work->heapId);
     pos.x = xs[index - 1] + 304;
     pos.y = ys[index - 1] + 32;
-    ClActor_SetSurfacePos(work->ballSlideActors[0], &pos, CLACT_SURFACE_SUB);
-    ClActor_SetAutoAnim(work->ballSlideActors[0], TRUE);
-    ClActor_SetSequence(work->ballSlideActors[0], index + 14);
-    work->ballSlideActors[1] = ClActor_Create(work->ballSlideUnit, work->chars, work->palette, work->cellAnims,
-                                              &ACTOR_SETUP, CLACT_SURFACE_SUB, work->heapId);
+    CellActor_SetSurfacePosition(work->ballSlideActors[0], &pos, CELL_ACTOR_SURFACE_SUB);
+    CellActor_SetAutoAnim(work->ballSlideActors[0], TRUE);
+    CellActor_SetSequence(work->ballSlideActors[0], index + 14);
+    work->ballSlideActors[1] = CellActor_Create(work->ballSlideUnit, work->chars, work->palette, work->cellAnims,
+                                                &ACTOR_SETUP, CELL_ACTOR_SURFACE_SUB, work->heapId);
     pos.x = 304;
     pos.y = 32;
-    ClActor_SetSurfacePos(work->ballSlideActors[1], &pos, CLACT_SURFACE_SUB);
-    ClActor_SetAutoAnim(work->ballSlideActors[1], TRUE);
-    ClActor_SetSequence(work->ballSlideActors[1], 14);
-    ClActor_SetPalette(work->ballSlideActors[1], (u8)palettes[index - 1], 0);
+    CellActor_SetSurfacePosition(work->ballSlideActors[1], &pos, CELL_ACTOR_SURFACE_SUB);
+    CellActor_SetAutoAnim(work->ballSlideActors[1], TRUE);
+    CellActor_SetSequence(work->ballSlideActors[1], 14);
+    CellActor_SetPalette(work->ballSlideActors[1], (u8)palettes[index - 1], 0);
     data = GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewInputWorkTask), FALSE, "btlv_input.c", 5461);
     data->work = work;
-    BattleViewInput_AddTask(work, GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_SlideActorsLeftTask, data, 0),
+    BattleViewInput_AddTask(work, GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_SlideActorsLeftTask, data, 0),
                             BattleViewInput_SlideActorsLeftEnd);
     work->subTaskCount++;
 }
@@ -3125,7 +3144,7 @@ static void BattleViewInput_DeleteBallSlideActors(BtlvInput *work) {
 
     for (i = 0; i < 2; i++) {
         if (work->ballSlideActors[i] != NULL) {
-            ClActor_Delete(work->ballSlideActors[i]);
+            CellActor_Delete(work->ballSlideActors[i]);
             work->ballSlideActors[i] = NULL;
         }
     }
@@ -3134,7 +3153,7 @@ static void BattleViewInput_DeleteBallSlideActors(BtlvInput *work) {
 // Creates the six party icons of one side of the party screen, in a row
 static void BattleViewInput_CreatePokemonListIcons(BtlvInput *work, int side) {
     BattleViewInputActor *actors;
-    ClActorPos pos;
+    CellActorPosition pos;
     int step;
     int base;
     int i;
@@ -3153,11 +3172,11 @@ static void BattleViewInput_CreatePokemonListIcons(BtlvInput *work, int side) {
         base = 0;
     }
     for (i = 0; i < 6; i++) {
-        actors[i].actor = ClActor_Create(work->pokemonUnit, work->chars, work->palette, work->cellAnims, &ACTOR_SETUP,
-                                         CLACT_SURFACE_SUB, work->heapId);
-        ClActor_SetSurfacePos(actors[i].actor, &pos, CLACT_SURFACE_SUB);
-        ClActor_SetAutoAnim(actors[i].actor, TRUE);
-        ClActor_SetSequence(actors[i].actor, base + work->pokemonEntries[side][i].iconAnim);
+        actors[i].actor = CellActor_Create(work->pokemonUnit, work->chars, work->palette, work->cellAnims, &ACTOR_SETUP,
+                                           CELL_ACTOR_SURFACE_SUB, work->heapId);
+        CellActor_SetSurfacePosition(actors[i].actor, &pos, CELL_ACTOR_SURFACE_SUB);
+        CellActor_SetAutoAnim(actors[i].actor, TRUE);
+        CellActor_SetSequence(actors[i].actor, base + work->pokemonEntries[side][i].iconAnim);
         pos.x += step;
     }
 }
@@ -3172,7 +3191,7 @@ static void BattleViewInput_DeletePokemonListIcons(BtlvInput *work) {
         actors = (side != 0) ? work->pokemonActors[1] : work->pokemonActors[0];
         for (i = 0; i < 6; i++) {
             if (actors[i].actor != NULL) {
-                ClActor_Delete(actors[i].actor);
+                CellActor_Delete(actors[i].actor);
                 actors[i].actor = NULL;
             }
         }
@@ -3185,11 +3204,11 @@ static void BattleViewInput_CreateCursorActors(BtlvInput *work) {
     int i;
 
     for (i = 0; i < 6; i++) {
-        work->cursorActors[i].actor = ClActor_Create(work->cursorUnit, work->chars2, work->palette, work->cellAnims2,
-                                                     &ACTOR_SETUP, CLACT_SURFACE_SUB, work->heapId);
-        ClActor_SetAutoAnim(work->cursorActors[i].actor, TRUE);
-        ClActor_SetSequence(work->cursorActors[i].actor, sequences[i]);
-        ClActor_SetVisible(work->cursorActors[i].actor, FALSE);
+        work->cursorActors[i].actor = CellActor_Create(work->cursorUnit, work->chars2, work->palette, work->cellAnims2,
+                                                       &ACTOR_SETUP, CELL_ACTOR_SURFACE_SUB, work->heapId);
+        CellActor_SetAutoAnim(work->cursorActors[i].actor, TRUE);
+        CellActor_SetSequence(work->cursorActors[i].actor, sequences[i]);
+        CellActor_SetVisible(work->cursorActors[i].actor, FALSE);
     }
 }
 
@@ -3199,7 +3218,7 @@ static void BattleViewInput_DeleteCursorActors(BtlvInput *work) {
 
     for (i = 0; i < 6; i++) {
         if (work->cursorActors[i].actor != NULL) {
-            ClActor_Delete(work->cursorActors[i].actor);
+            CellActor_Delete(work->cursorActors[i].actor);
             work->cursorActors[i].actor = NULL;
         }
     }
@@ -3211,14 +3230,14 @@ static void BattleViewInput_DeleteMoveTypeIcons(BtlvInput *work) {
 
     for (i = 0; i < 4; i++) {
         if (work->moveActors[i] != NULL) {
-            ClActor_Delete(work->moveActors[i]);
+            CellActor_Delete(work->moveActors[i]);
             work->moveActors[i] = NULL;
         }
     }
 }
 
 static void BattleViewInput_CreateStruggleActor(BtlvInput *work) {
-    ClActorPos pos;
+    CellActorPosition pos;
     NNSG2dImageProxy proxy;
     u8 letter, shadow, background;
     s32 width, tiles;
@@ -3230,29 +3249,29 @@ static void BattleViewInput_CreateStruggleActor(BtlvInput *work) {
     int i;
     void *vram = G2S_GetOBJCharPtr();
 
-    work->struggleActor = ClActor_Create(work->struggleUnit, work->chars, work->palette, work->cellAnims, &ACTOR_SETUP,
-                                         CLACT_SURFACE_SUB, work->heapId);
+    work->struggleActor = CellActor_Create(work->struggleUnit, work->chars, work->palette, work->cellAnims,
+                                           &ACTOR_SETUP, CELL_ACTOR_SURFACE_SUB, work->heapId);
     pos.x = 128;
     pos.y = 80;
-    ClActor_SetSurfacePos(work->struggleActor, &pos, CLACT_SURFACE_SUB);
-    ClActor_SetAutoAnim(work->struggleActor, TRUE);
-    ClActor_SetSequence(work->struggleActor, 20);
+    CellActor_SetSurfacePosition(work->struggleActor, &pos, CELL_ACTOR_SURFACE_SUB);
+    CellActor_SetAutoAnim(work->struggleActor, TRUE);
+    CellActor_SetSequence(work->struggleActor, 20);
 
-    stringBuffer = GFL_StrBufCreate(16, work->heapId);
-    src = GFL_MsgDataLoadStrbufNew(work->msgData, BattleViewInput_Text_Empty);
+    stringBuffer = GFL_StringBufCreate(16, work->heapId);
+    src = GFL_MessageDataLoadStringBufferNew(work->msgData, BattleViewInput_Text_Empty);
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
     bitmap = GFL_BitmapCreate(14, 4, 0x20, work->heapId);
     GFL_BitmapFill(bitmap, 0);
     GFL_TextRndGetGlobalColors(&letter, &shadow, &background);
     GFL_TextRndUpdateColorIndexLUT(14, 10, 0);
-    loadMoveNameToStrbuf(wordSet, 0, MOVE_STRUGGLE);
-    GFL_WordSetFormatStrbuf(wordSet, stringBuffer, src);
+    loadMoveNameToStringBuffer(wordSet, 0, MOVE_STRUGGLE);
+    GFL_WordSetFormatStringBuffer(wordSet, stringBuffer, src);
     BattleViewInput_GetStringWidth(stringBuffer, work->font, &width, &tiles);
     GFL_TextRendererDrawToBitmap(bitmap, 56 - width / 2, 8, stringBuffer, work->font);
     GFL_TextRndUpdateColorIndexLUT(letter, shadow, background);
 
     pixels = GFL_BitmapGetPixelData(bitmap);
-    ClActor_GetImageProxy(work->struggleActor, &proxy);
+    CellActor_GetImageProxy(work->struggleActor, &proxy);
     for (i = 0; i < 4; i++) {
         MI_CpuCopy16(
             &pixels[i * 0x1c0],
@@ -3268,15 +3287,15 @@ static void BattleViewInput_CreateStruggleActor(BtlvInput *work) {
             0x40);
     }
 
-    GFL_StrBufFree(stringBuffer);
-    GFL_StrBufFree(src);
+    GFL_StringBufFree(stringBuffer);
+    GFL_StringBufFree(src);
     GFL_WordSetSystemFree(wordSet);
     GFL_BitmapFree(bitmap);
 }
 
 static void BattleViewInput_DeleteStruggleActor(BtlvInput *work) {
     if (work->struggleActor != NULL) {
-        ClActor_Delete(work->struggleActor);
+        CellActor_Delete(work->struggleActor);
         work->struggleActor = NULL;
     }
 }
@@ -3284,7 +3303,7 @@ static void BattleViewInput_DeleteStruggleActor(BtlvInput *work) {
 // Reads the keys for a screen: moves the cursor along its stops and returns the stop's result when A or B is
 // pressed, or result as it came in. lastStops lists the stops the cursor may come back to. noMoveInfo says that a
 // move's information can't be shown with L held
-static s32 BattleViewInput_KeyInput(BtlvInput *work, const BtlvInputButtonSet *set, const BtlvInputKeyStop *stops,
+static s32 BattleViewInput_KeyInput(BtlvInput *work, const BattleViewInputButtonSet *set, const BtlvInputKeyStop *stops,
                                     const u8 *lastStops, s32 result, BOOL noMoveInfo) {
     int pressed = GCTX_HIDGetPressedKeys();
     u32 held = GCTX_HIDGetHeldKeys();
@@ -3298,12 +3317,12 @@ static s32 BattleViewInput_KeyInput(BtlvInput *work, const BtlvInputButtonSet *s
         work->cursorRefresh = 0;
         BattleViewInput_RestoreKeyCursor(work);
         BattleViewInput_UpdateKeyCursorActors(work, set->rects, stops);
-        ClActUnit_SetActive(work->cursorUnit, TRUE);
+        CellActorUnit_SetActive(work->cursorUnit, TRUE);
     }
     if (result != -1) {
         *work->keyCursorFlag = 0;
         work->cursor = 0;
-        work->prevCursor = INPUT_CURSOR_UNSET;
+        work->previousCursor = INPUT_CURSOR_UNSET;
         BattleViewInput_UpdateKeyCursorActors(work, set->rects, stops);
         return result;
     }
@@ -3360,8 +3379,8 @@ static s32 BattleViewInput_KeyInput(BtlvInput *work, const BtlvInputButtonSet *s
             } else if (next != KEY_CURSOR_NONE) {
                 BattleViewInput_PlayCursorSE(work);
                 if (next < 0) {
-                    if (-next != work->prevCursor && work->prevCursor != INPUT_CURSOR_UNSET) {
-                        next = work->prevCursor;
+                    if (-next != work->previousCursor && work->previousCursor != INPUT_CURSOR_UNSET) {
+                        next = work->previousCursor;
                     } else {
                         next *= -1;
                     }
@@ -3370,13 +3389,13 @@ static s32 BattleViewInput_KeyInput(BtlvInput *work, const BtlvInputButtonSet *s
 
                     next &= ~KEY_CURSOR_LAST;
                     for (; lastStops[i] != INPUT_RETURN_STOPS_END; i++) {
-                        if (work->prevCursor == lastStops[i]) {
-                            next = work->prevCursor;
+                        if (work->previousCursor == lastStops[i]) {
+                            next = work->previousCursor;
                             break;
                         }
                     }
                 }
-                work->prevCursor = work->cursor;
+                work->previousCursor = work->cursor;
                 work->cursor = next;
                 if (pressed == PAD_BUTTON_B) {
                     if (next != INPUT_CURSOR_UNSET) {
@@ -3417,9 +3436,9 @@ static s32 BattleViewInput_KeyInput(BtlvInput *work, const BtlvInputButtonSet *s
             break;
         }
         work->cursor = 0;
-        work->prevCursor = INPUT_CURSOR_UNSET;
+        work->previousCursor = INPUT_CURSOR_UNSET;
         work->cursorRefresh = 1;
-        ClActUnit_SetActive(work->cursorUnit, FALSE);
+        CellActorUnit_SetActive(work->cursorUnit, FALSE);
     }
     return result;
 }
@@ -3446,7 +3465,7 @@ static s32 BattleViewInput_YesNoKeyInput(BtlvInput *work) {
 // Puts the cursor actors on the corners of the current stop's rectangles
 static void BattleViewInput_UpdateKeyCursorActors(BtlvInput *work, const TouchRect *rects,
                                                   const BtlvInputKeyStop *stops) {
-    ClActorPos pos;
+    CellActorPosition pos;
     int i;
 
     for (i = 0; i < 6; i++) {
@@ -3481,10 +3500,10 @@ static void BattleViewInput_UpdateKeyCursorActors(BtlvInput *work, const TouchRe
                 pos.y = rect->bottom;
                 break;
             }
-            ClActor_SetVisible(work->cursorActors[i].actor, *work->keyCursorFlag);
-            ClActor_SetSurfacePos(work->cursorActors[i].actor, &pos, CLACT_SURFACE_SUB);
+            CellActor_SetVisible(work->cursorActors[i].actor, *work->keyCursorFlag);
+            CellActor_SetSurfacePosition(work->cursorActors[i].actor, &pos, CELL_ACTOR_SURFACE_SUB);
         } else {
-            ClActor_SetVisible(work->cursorActors[i].actor, FALSE);
+            CellActor_SetVisible(work->cursorActors[i].actor, FALSE);
         }
     }
 }
@@ -3520,7 +3539,7 @@ static s32 BattleViewInput_StartPressFlash(BtlvInput *work, s32 index, s32 rows)
     } else {
         flash->objOnly = FALSE;
     }
-    task = GFL_TCBMgrAddTask(work->tcbMgr, BattleViewInput_PressFlashTask, flash, 0);
+    task = GFL_TCBManagerAddTask(work->tcbMgr, BattleViewInput_PressFlashTask, flash, 0);
     BattleViewInput_AddTask(work, task, BattleViewInput_PressFlashEnd);
     return -1;
 }
@@ -3569,34 +3588,35 @@ static void BattleViewInput_PrintLauncherPoints(BtlvInput *work, BattleViewInput
     StrBuf *stringBuffer;
     StrBuf *src;
 
-    if (!BtlvEffect_IsShooterEnabled()) {
+    if (!BattleViewEffect_IsShooterEnabled()) {
         return;
     }
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    stringBuffer = GFL_StrBufCreate(6, work->heapId);
-    src = GFL_MsgDataLoadStrbufNew(work->msgData, BattleViewInput_Text_Empty_8);
+    stringBuffer = GFL_StringBufCreate(6, work->heapId);
+    src = GFL_MessageDataLoadStringBufferNew(work->msgData, BattleViewInput_Text_Empty_8);
     GFL_TextRndGetGlobalColors(&letter, &shadow, &background);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 0);
     WordSetNumber(wordSet, 0, param->launcherPoints, 2, 0, TRUE);
-    GFL_WordSetFormatStrbuf(wordSet, stringBuffer, src);
+    GFL_WordSetFormatStringBuffer(wordSet, stringBuffer, src);
     BattleViewInput_GetStringWidth(stringBuffer, work->font, &width, &tiles);
     GFL_TextRendererDrawToBitmap(work->subBitmap, 12 - width / 2, 0, stringBuffer, work->font);
     GFL_TextRndUpdateColorIndexLUT(letter, shadow, background);
     GFL_WordSetSystemFree(wordSet);
-    GFL_StrBufFree(src);
-    GFL_StrBufFree(stringBuffer);
+    GFL_StringBufFree(src);
+    GFL_StringBufFree(stringBuffer);
 }
 
 static void BattleViewInput_StartFingerCursor(BtlvInput *work) {
-    BtlvEffect_RestartIdleEffect(BTLV_IDLE_EFFECT_COMMAND);
-    BtlvEffect_ZoomCamera(work->pokemonPosition, BTLV_EFFECT_ZOOM_MOVE, 10, 0, 8);
+    BattleViewEffect_RestartIdleEffect(BATTLE_VIEW_IDLE_EFFECT_COMMAND);
+    BattleViewEffect_ZoomCamera(work->pokemonPosition, BATTLE_VIEW_EFFECT_ZOOM_MOVE, 10, 0, 8);
 }
 
 // Forgets the Pokémon's cursor stops when it changed
 static void BattleViewInput_ForgetCursorOnPokemonChange(BtlvInput *work) {
-    BOOL changed = BattleViewGauge_CheckChanged(BtlvEffect_GetGauge(), work->pokemonPosition);
+    BOOL changed = BattleViewGauge_CheckChanged(BattleViewEffect_GetGauge(), work->pokemonPosition);
 
-    if ((changed | BattleViewMultiCellSprite_CheckChanged(BtlvEffect_GetMcss(), work->pokemonPosition)) == TRUE) {
+    if ((changed | BattleViewMultiCellSprite_CheckChanged(BattleViewEffect_GetMultiCellSprite(),
+                                                          work->pokemonPosition)) == TRUE) {
         int i;
 
         for (i = 0; i < 8; i++) {
@@ -3605,11 +3625,11 @@ static void BattleViewInput_ForgetCursorOnPokemonChange(BtlvInput *work) {
     }
 }
 
-static void BattleViewInput_AddTask(BtlvInput *work, TCB *task, void (*endFunc)(TCB *tcb)) {
+static void BattleViewInput_AddTask(BtlvInput *work, TCB *task, void (*endFunction)(TCB *tcb)) {
     int slot = BattleViewInput_FreeTaskSlot(work);
 
     work->tasks[slot] = task;
-    work->taskEndFuncs[slot] = endFunc;
+    work->taskEndFuncs[slot] = endFunction;
 }
 
 static int BattleViewInput_FindTask(BtlvInput *work, TCB *task) {
@@ -3669,7 +3689,7 @@ static void BattleViewInput_EndAllTasks(BtlvInput *work) {
 }
 
 // Whether a rectangle is a cancel, which forgets the cursor stop of a later Pokémon's command screen
-static BOOL BattleViewInput_IsCancelButton(BtlvInput *work, const BtlvInputButtonSet *set, u32 index) {
+static BOOL BattleViewInput_IsCancelButton(BtlvInput *work, const BattleViewInputButtonSet *set, u32 index) {
     BOOL cancel;
 
     if (!work->laterPokemon || work->screen != BATTLE_VIEW_INPUT_SCREEN_COMMAND) {
@@ -3712,15 +3732,16 @@ static void BattleViewInput_RestoreKeyCursor(BtlvInput *work) {
 static void BattleViewInput_LoadDarkPalette(BtlvInput *work) {
     u16 colors[16];
 
-    if (BtlSetup_GetBattleType(BtlvEffect_GetMainModule()) != BTL_TYPE_CAPTURE_DEMO && !BtlvEffect_IsBagEnabled()) {
+    if (BattleSetup_GetBattleType(BattleViewEffect_GetMainModule()) != BTL_TYPE_CAPTURE_DEMO &&
+        !BattleViewEffect_IsBagEnabled()) {
         BlendColors(work->savedPalette, colors, 16, 8, 0);
-        PaletteFade_LoadData(BtlvEffect_GetPaletteFade(), colors, PALFADE_BUFFER_SUB_BG, 0x20, 0x20);
+        PaletteFade_LoadData(BattleViewEffect_GetPaletteFade(), colors, PALFADE_BUFFER_SUB_BG, 0x20, 0x20);
     }
 }
 
 static void BattleViewInput_RestoreSavedPalette(BtlvInput *work) {
     if (work->inBattle == 1) {
-        PaletteFade_LoadData(BtlvEffect_GetPaletteFade(), work->savedPalette, PALFADE_BUFFER_SUB_BG, 0x20, 0x20);
+        PaletteFade_LoadData(BattleViewEffect_GetPaletteFade(), work->savedPalette, PALFADE_BUFFER_SUB_BG, 0x20, 0x20);
     }
 }
 
@@ -3729,29 +3750,29 @@ static void BattleViewInput_RestoreSavedPalette(BtlvInput *work) {
 static u32 BattleViewInput_ChooseButtonMap(BtlvInput *work) {
     if (!work->laterPokemon) {
         if (work->rule == BTL_STYLE_TRIPLE) {
-            if (BtlvEffect_GetState() == 1) {
-                if (work->pokemonPosition == BTLV_MCSS_POS_PLAYER_2) {
+            if (BattleViewEffect_GetState() == 1) {
+                if (work->pokemonPosition == BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_PLAYER_2) {
                     return BattleViewInput_FileId(369, work);
                 }
                 return BattleViewInput_FileId(363, work);
             }
-            if (work->pokemonPosition == BTLV_MCSS_POS_PLAYER_2) {
+            if (work->pokemonPosition == BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_PLAYER_2) {
                 return BattleViewInput_FileId(361, work);
             }
             return BattleViewInput_FileId(362, work);
         }
-        if (BtlvEffect_GetState() == 1) {
+        if (BattleViewEffect_GetState() == 1) {
             return BattleViewInput_FileId(369, work);
         }
         return BattleViewInput_FileId(361, work);
     }
-    if (work->rule == BTL_STYLE_TRIPLE && work->pokemonPosition != BTLV_MCSS_POS_PLAYER_2) {
-        if (BtlvEffect_GetState() == 1) {
+    if (work->rule == BTL_STYLE_TRIPLE && work->pokemonPosition != BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_PLAYER_2) {
+        if (BattleViewEffect_GetState() == 1) {
             return BattleViewInput_FileId(371, work);
         }
         return BattleViewInput_FileId(365, work);
     }
-    if (BtlvEffect_GetState() == 1) {
+    if (BattleViewEffect_GetState() == 1) {
         return BattleViewInput_FileId(370, work);
     }
     return BattleViewInput_FileId(364, work);
@@ -3760,7 +3781,7 @@ static u32 BattleViewInput_ChooseButtonMap(BtlvInput *work) {
 // Whether sounds play
 static BOOL BattleViewInput_SoundsEnabled(BtlvInput *work) {
     if (work->screen != BATTLE_VIEW_INPUT_SCREEN_RECORDER && work->battleType == BTL_TYPE_COMM) {
-        if (work->multiMode == BTL_MULTI_MODE_NET_VS_AI) {
+        if (work->multiMode == BATTLE_MULTI_MODE_NET_VS_AI) {
             return TRUE;
         }
         return FALSE;
@@ -3770,42 +3791,42 @@ static BOOL BattleViewInput_SoundsEnabled(BtlvInput *work) {
 
 static void BattleViewInput_PlayOpenSE(BtlvInput *work) {
     if (BattleViewInput_SoundsEnabled(work)) {
-        GFL_SndSEPlay(SEQ_SE_OPEN2);
+        GFL_SoundSEPlay(SEQ_SE_OPEN2);
     }
 }
 
 static void BattleViewInput_PlayCursorSE(BtlvInput *work) {
     if (BattleViewInput_SoundsEnabled(work)) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
     }
 }
 
 static void BattleViewInput_PlayDecideSE(BtlvInput *work) {
     if (BattleViewInput_SoundsEnabled(work)) {
-        GFL_SndSEPlay(SEQ_SE_DECIDE2);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE2);
     }
 }
 
 static void BattleViewInput_PlayCancelSE(BtlvInput *work) {
     if (BattleViewInput_SoundsEnabled(work)) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL2);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL2);
     }
 }
 
 static void BattleViewInput_PlayRotationSE(BtlvInput *work) {
     if (BattleViewInput_SoundsEnabled(work)) {
-        GFL_SndSEPlay(SEQ_SE_ROTATION_S);
+        GFL_SoundSEPlay(SEQ_SE_ROTATION_S);
     }
 }
 
 static void BattleViewInput_PlayDecideSE2(BtlvInput *work) {
     if (BattleViewInput_SoundsEnabled(work)) {
-        GFL_SndSEPlay(SEQ_SE_DECIDE2);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE2);
     }
 }
 
 static void BattleViewInput_PlayBeepSE(BtlvInput *work) {
     if (BattleViewInput_SoundsEnabled(work)) {
-        GFL_SndSEPlay(SEQ_SE_BEEP);
+        GFL_SoundSEPlay(SEQ_SE_BEEP);
     }
 }

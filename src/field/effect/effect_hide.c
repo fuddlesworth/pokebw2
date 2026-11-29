@@ -117,7 +117,7 @@ void HideTask_RequestEnd(FieldEffectTask *task) {
         HideTask *hideTask = FieldEffects_GetObjectWork(task);
 
         hideTask->soundPlayed = TRUE;
-        GFL_SndSEPlay(HIDE_SE_IDS[hideTask->params.kind]);
+        GFL_SoundSEPlay(HIDE_SE_IDS[hideTask->params.kind]);
     }
 }
 
@@ -157,7 +157,7 @@ static void HideTask_UpdatePosition(FieldEffectTask *task, void *work) {
         FieldEffects_DeleteObject(task);
         return;
     }
-    CopyActorWPos(hideTask->params.actor, &pos);
+    CopyActorWPosition(hideTask->params.actor, &pos);
     if (GetHeightFromMap(hideTask->params.actor, &pos, &height) == TRUE) {
         pos.y = height;
     }

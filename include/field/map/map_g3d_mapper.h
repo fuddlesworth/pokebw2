@@ -162,7 +162,7 @@ FieldPropSystem *FieldG3DMapper_GetBMSystem(FieldG3DMapper *mapper);
 void FieldG3DMapper_SetupBlackCityWhiteForest(FieldG3DMapper *mapper, CityState *city, BOOL isOther);
 ResortMapCreateWork *FieldG3DMapper_GetJoinAvenueMap(FieldG3DMapper *mapper);
 FieldTerrainAnimator *FieldG3DMapper_CreateTerrainAnimator(u16 chunkCapacity, G3DResource *mapTextures,
-                                                           const FieldTerrainAnimInfo *anmInfo, u32 heapId);
+                                                           const FieldTerrainAnimInfo *animInfo, u32 heapId);
 BOOL FieldChunkContext_HasAnimator(FieldChunkContext *context);
 FieldTerrainSRTAnimatorChunkState *FieldChunkContext_GetSRTAnimatorState(FieldChunkContext *context);
 FieldPropSystem *FieldChunkContext_GetPropSystem(FieldChunkContext *context);

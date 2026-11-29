@@ -59,7 +59,7 @@ enum {
     FUNFEST_MISSION_VIEW_BUTTON_STATE_COUNT,
 };
 
-// The screens a button leaves the view for, which the field asks for with FMissionView_CheckEvent
+// The screens a button leaves the view for, which the field asks for with FunfestMissionView_CheckEvent
 enum {
     FUNFEST_MISSION_VIEW_EVENT_NONE,
     FUNFEST_MISSION_VIEW_EVENT_MENU,
@@ -107,9 +107,9 @@ enum {
     FUNFEST_MISSION_VIEW_RESOURCE_COUNT,
 };
 
-// A window of the view. The view's windows are 0x20 bytes apart, four more than beacon_view_common.h's BeaconViewWin
+// A window of the view. The view's windows are 0x20 bytes apart, four more than beacon_view_common.h's BeaconViewWindow
 typedef struct {
-    BeaconViewWin win;
+    BeaconViewWindow win;
     u32 unk1C;
 } FMissionViewWindow;
 
@@ -172,12 +172,12 @@ struct FMissionView {
     FieldDispControl *dispControl;
     TrainerCardSave *trainerCard;
     BagSave *bag;
-    GameCommSys *commSys;
+    GameCommSys *commSystem;
     WifiList *wifiList;
     LinkFestival *festival;
     FestMissionConfig *config;
     PassPowerData *passPowerData;
-    FestivalText *festText;
+    FestivalText *funfestText;
     // The Pass Power of the player's first slot
     u32 passPower;
     u32 trainerId;
@@ -186,24 +186,24 @@ struct FMissionView {
     u8 version;
     BeaconStatus *beaconStatus;
     // The festival's queue of new entries, the log the view shows, and the Pass Powers the players gave
-    FestMissionLog *newLog;
-    FestMissionLog *log;
-    FestMissionPassPowers *passPowers;
+    FunfestMissionLog *newLog;
+    FunfestMissionLog *log;
+    FunfestMissionPassPowers *passPowers;
     // Buffers for an entry: one for drawing and one for the entry being added
-    FestMissionLogEntry *entry;
-    FestMissionLogEntry *unk54;
-    FestMissionLogEntry *newEntry;
+    FunfestMissionLogEntry *entry;
+    FunfestMissionLogEntry *unk54;
+    FunfestMissionLogEntry *newEntry;
     u32 unk5C;
     // Where the new entry is in the log: its offset from the newest, and its index
     u8 newOffset;
     u8 newIndex;
     u8 unk62;
-    u8 prevCount;
+    u8 previousCount;
     u32 unk64;
     BOOL active;
     u32 unk6C;
     int seq;
-    int subSeq;
+    int subSequence;
     // The FMISSION_VIEW_EVENT_ that is asked for, whether its event runs, and whether it has run
     u16 eventRequest;
     u8 eventRunning;
@@ -230,7 +230,7 @@ struct FMissionView {
     u8 scrolling;
     u8 scrollEnd;
     u8 scrollNextSequence;
-    int scrollDir;
+    int scrollDirection;
     int scrollFrames;
     u32 unkC4[2];
     HeapID fieldHeapId;
@@ -254,7 +254,7 @@ struct FMissionView {
     StrBuf *message;
     StrBuf *messageCopy;
     BmpOamSys *bmpOam;
-    CellActorUnit *clUnit;
+    CellActorUnit *cellUnit;
     CellActorRenderer *renderer;
     u32 unk120;
     FMissionViewResource res[FUNFEST_MISSION_VIEW_RESOURCE_COUNT];

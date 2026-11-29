@@ -21,7 +21,7 @@ and a global that no code refers to with a trailing `!`, as in UNK:4!. Tentative
 go last, in the reverse of their declarations (libVCT's vct_audio.c).
 
 The list must be complete, or the prediction is silently wrong: every function-local initializer counts, down to an
-8-byte struct (btlv_input.c's layout was declared unreachable until BattleViewInput_StartTileAnim's ClActorSetup was
+8-byte struct (btlv_input.c's layout was declared unreachable until BattleViewInput_StartTileAnim's CellActorSetup was
 listed), and a table referenced only from another table's initializer is referenced (the initializer relocates to
 it), so it is a plain entry, never `!`. `--from-object` prints every data object of a compiled object file, such as
 the build's own (build/b2_us/src/ov168/btlv_input.o), so nothing is forgotten, with the layout the compiler actually

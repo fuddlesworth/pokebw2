@@ -73,9 +73,9 @@ void GdsProfile_SetFromGameData(GdsProfile *profile, GameData *gameData) {
     profile->country = UnityTowerVisitor_GetCountry(playerInfo);
     profile->region = UnityTowerVisitor_GetProvince(playerInfo);
     for (i = 0; i < GDS_PROFILE_INTRODUCTION_LENGTH; i++) {
-        profile->introduction.text[i] = GFL_StrBufGetTerminator();
+        profile->introduction.text[i] = GFL_StringBufGetTerminator();
     }
-    CGearPhrases_Get(cgear, 0, &profile->introduction.pms);
+    CGearPhrases_Get(cgear, 0, &profile->introduction.easyChat);
     profile->birthMonth = ownerInfo.birthday.month;
     profile->unionView = PlayerInfo_GetUnionView(playerInfo);
     profile->version = GAME_VERSION;
@@ -83,10 +83,10 @@ void GdsProfile_SetFromGameData(GdsProfile *profile, GameData *gameData) {
     profile->crc = getCRC16(profile, offsetof(GdsProfile, crc));
 }
 
-StrBuf *GdsProfile_CreateNameStrBuf(GdsProfile *profile, u32 heapId) {
-    StrBuf *name = GFL_StrBufCreate(15, heapId);
+StrBuf *GdsProfile_CreateNameStringBuf(GdsProfile *profile, u32 heapId) {
+    StrBuf *name = GFL_StringBufCreate(15, heapId);
 
-    GFL_StrBufLoadFixedString(name, profile->name, 15);
+    GFL_StringBufLoadFixedString(name, profile->name, 15);
     return name;
 }
 
@@ -133,33 +133,36 @@ u32 GdsProfile_GetRegion(GdsProfile *profile) {
     return Country_GetValidRegion(profile->country, profile->region, getValidLanguage(profile));
 }
 
-StrBuf *GdsProfile_GetIntroduction(GdsProfile *profile, PMSData *pms, u32 heapId) {
+StrBuf *GdsProfile_GetIntroduction(GdsProfile *profile, PMSData *easyChat, u32 heapId) {
     int errors = 0;
 
     if (!profile->introductionIsText) {
         u32 category;
         u32 index;
 
-        *pms = profile->introduction.pms;
-        if (pms->type >= GDS_PROFILE_EASY_CHAT_TYPE_END) {
+        *easyChat = profile->introduction.easyChat;
+        if (easyChat->type >= GDS_PROFILE_EASY_CHAT_TYPE_END) {
             errors++;
-        } else if (pms->id > GDS_PROFILE_EASY_CHAT_ID_MAX) {
+        } else if (easyChat->id > GDS_PROFILE_EASY_CHAT_ID_MAX) {
             errors++;
-        } else if ((pms->words[0] != PMS_WORD_NULL && !EasyChatWord_GetMessage(pms->words[0], &category, &index)) ||
-                   (pms->words[1] != PMS_WORD_NULL && !EasyChatWord_GetMessage(pms->words[1], &category, &index))) {
+        } else if ((easyChat->words[0] != EASY_CHAT_WORD_NULL &&
+                    !EasyChatWord_GetMessage(easyChat->words[0], &category, &index)) ||
+                   (easyChat->words[1] != EASY_CHAT_WORD_NULL &&
+                    !EasyChatWord_GetMessage(easyChat->words[1], &category, &index))) {
             errors++;
         }
         if (errors > 0) {
-            PMSData_Init(pms, GDS_PROFILE_DEFAULT_EASY_CHAT_TYPE);
-            pms->id = 0;
-            pms->words[0] = PMSWord_FromMessage(TEXT_BANK_PMS_WORDS_TRAINER, GDS_PROFILE_DEFAULT_EASY_CHAT_WORD);
-            pms->words[1] = PMS_WORD_NULL;
+            EasyChatData_Init(easyChat, GDS_PROFILE_DEFAULT_EASY_CHAT_TYPE);
+            easyChat->id = 0;
+            easyChat->words[0] =
+                EasyChatWord_FromMessage(TEXT_BANK_PMS_WORDS_TRAINER, GDS_PROFILE_DEFAULT_EASY_CHAT_WORD);
+            easyChat->words[1] = EASY_CHAT_WORD_NULL;
         }
         return NULL;
     } else {
-        StrBuf *text = GFL_StrBufCreate(GDS_PROFILE_INTRODUCTION_LENGTH, heapId);
+        StrBuf *text = GFL_StringBufCreate(GDS_PROFILE_INTRODUCTION_LENGTH, heapId);
 
-        GFL_StrBufLoadFixedString(text, profile->introduction.text, GDS_PROFILE_INTRODUCTION_LENGTH);
+        GFL_StringBufLoadFixedString(text, profile->introduction.text, GDS_PROFILE_INTRODUCTION_LENGTH);
         return text;
     }
 }

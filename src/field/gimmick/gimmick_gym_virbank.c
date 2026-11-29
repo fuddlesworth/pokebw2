@@ -26,7 +26,7 @@
 // The music: its switches follow the event variables and its volume where the player stands
 typedef struct {
     Field *field;
-    ISSSwitchSys *switchSys;
+    ISSSwitchSys *switchSystem;
     // Which of the volumes the music has now, or 0xff before the first one
     u8 volumeIndex;
 } VirbankMusic;
@@ -126,8 +126,8 @@ void GymVirbank_Init(Field *field) {
 void GymVirbank_End(Field *field) {
     VirbankWork *work = Field_GetGimmickWorkBlock(field, GIMMICK_WORK_ID);
 
-    ISSSwitchSys_ResetMuteStateChangeRequests(work->music.switchSys);
-    ISSSwitchSys_ResetMasterVolumeChangeRequest(work->music.switchSys);
+    InteractiveSoundSwitchSystem_ResetMuteStateChangeRequests(work->music.switchSystem);
+    InteractiveSoundSwitchSystem_ResetMasterVolumeChangeRequest(work->music.switchSystem);
     GymVirbank_FreeModels(work);
     Field_DeleteGimmickWorkBlock(field, GIMMICK_WORK_ID);
 }
@@ -142,12 +142,12 @@ void GymVirbank_Update(Field *field) {
 void GymVirbank_StopModelAnimations(GameSystem *gsys, int model) {
     VirbankWork *work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), GIMMICK_WORK_ID);
     u16 modelId = model;
-    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, modelId, 0);
+    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, modelId, 0);
 
-    FieldExpObj_SetAnm(work->expObj, 0, modelId, 0, FALSE);
-    FieldExpObj_SetAnm(work->expObj, 0, modelId, 1, FALSE);
-    FieldExpObjAnm_SetPaused(anm, TRUE);
-    FieldExpObjAnm_SetLooped(anm, FALSE);
+    FieldExpObj_SetAnim(work->expObj, 0, modelId, 0, FALSE);
+    FieldExpObj_SetAnim(work->expObj, 0, modelId, 1, FALSE);
+    FieldExpObjAnim_SetPaused(anm, TRUE);
+    FieldExpObjAnim_SetLooped(anm, FALSE);
 }
 
 void GymVirbank_SetActorFlag(GameSystem *gsys, int actorId) {
@@ -175,11 +175,11 @@ static void GymVirbank_PlaceModels(VirbankWork *work, BOOL hidden) {
         matrix->translation.z = positions[i].z;
         FieldExpObj_SetActorCulling(work->expObj, 0, i, 1);
         FieldExpObj_SetActorHidden(work->expObj, 0, i, hidden);
-        anm = FieldExpObj_GetAnmInfo(work->expObj, 0, i, 0);
-        FieldExpObj_SetAnm(work->expObj, 0, i, 0, TRUE);
-        FieldExpObj_SetAnm(work->expObj, 0, i, 1, TRUE);
-        FieldExpObjAnm_SetLooped(anm, TRUE);
-        FieldExpObjAnm_SetPaused(anm, FALSE);
+        anm = FieldExpObj_GetAnimInfo(work->expObj, 0, i, 0);
+        FieldExpObj_SetAnim(work->expObj, 0, i, 0, TRUE);
+        FieldExpObj_SetAnim(work->expObj, 0, i, 1, TRUE);
+        FieldExpObjAnim_SetLooped(anm, TRUE);
+        FieldExpObjAnim_SetPaused(anm, FALSE);
     }
 }
 
@@ -196,17 +196,17 @@ static void GymVirbank_InitMusic(VirbankMusic *music, Field *field) {
     BOOL unmuteSwitch1 = TRUE;
     VirbankWork *work = Field_GetGimmickWorkBlock(field, GIMMICK_WORK_ID);
     EventWork *eventWork = GameData_GetEventWork(GSYS_GetGameData(Field_GetGameSystem(field)));
-    u16 *switch1Var = EventWork_GetWkPtr(eventWork, EVENT_WORK_0x4000);
-    u16 *switch2Var = EventWork_GetWkPtr(eventWork, EVENT_WORK_0x4001);
-    u16 *switch3Var = EventWork_GetWkPtr(eventWork, EVENT_WORK_0x4002);
-    u16 *switch4Var = EventWork_GetWkPtr(eventWork, EVENT_WORK_0x4003);
+    u16 *switch1Var = EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x4000);
+    u16 *switch2Var = EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x4001);
+    u16 *switch3Var = EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x4002);
+    u16 *switch4Var = EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x4003);
     BOOL unmuteSwitch2;
     u8 i;
     FieldExpObjAnm *anm;
     u32 volumeIndex;
 
     music->field = field;
-    music->switchSys = ISS_GetSwitchSys(GameSystem_GetISS(Field_GetGameSystem(field)));
+    music->switchSystem = InteractiveSound_GetSwitchSystem(GameSystem_GetInteractiveSound(Field_GetGameSystem(field)));
     music->volumeIndex = 0xff;
     if (*switch1Var != 0) {
         unmuteSwitch1 = FALSE;
@@ -214,24 +214,24 @@ static void GymVirbank_InitMusic(VirbankMusic *music, Field *field) {
     unmuteSwitch2 = (*switch2Var == 0) ? TRUE : FALSE;
     BOOL unmuteSwitch3 = (*switch3Var == 0) ? TRUE : FALSE;
     BOOL unmuteSwitch4 = (*switch4Var == 0) ? TRUE : FALSE;
-    ISSSwitch_ReqSwitchMuteStateChange(music->switchSys, 3, unmuteSwitch3, SEQ_BGM_POISONE_GYM_01);
-    ISSSwitch_ReqSwitchMuteStateChange(music->switchSys, 2, unmuteSwitch2, SEQ_BGM_POISONE_GYM_01);
-    ISSSwitch_ReqSwitchMuteStateChange(music->switchSys, 1, unmuteSwitch1, SEQ_BGM_POISONE_GYM_01);
-    ISSSwitch_ReqSwitchMuteStateChange(music->switchSys, 4, unmuteSwitch4, SEQ_BGM_POISONE_GYM_01);
+    InteractiveSoundSwitch_RequestSwitchMuteStateChange(music->switchSystem, 3, unmuteSwitch3, SEQ_BGM_POISONE_GYM_01);
+    InteractiveSoundSwitch_RequestSwitchMuteStateChange(music->switchSystem, 2, unmuteSwitch2, SEQ_BGM_POISONE_GYM_01);
+    InteractiveSoundSwitch_RequestSwitchMuteStateChange(music->switchSystem, 1, unmuteSwitch1, SEQ_BGM_POISONE_GYM_01);
+    InteractiveSoundSwitch_RequestSwitchMuteStateChange(music->switchSystem, 4, unmuteSwitch4, SEQ_BGM_POISONE_GYM_01);
     if (*switch3Var == 1) {
         for (i = 0; i < MODEL_COUNT; i++) {
-            anm = FieldExpObj_GetAnmInfo(work->expObj, 0, i, 0);
-            FieldExpObj_SetAnm(work->expObj, 0, i, 0, FALSE);
-            FieldExpObj_SetAnm(work->expObj, 0, i, 1, FALSE);
-            FieldExpObjAnm_SetPaused(anm, TRUE);
-            FieldExpObjAnm_SetLooped(anm, FALSE);
+            anm = FieldExpObj_GetAnimInfo(work->expObj, 0, i, 0);
+            FieldExpObj_SetAnim(work->expObj, 0, i, 0, FALSE);
+            FieldExpObj_SetAnim(work->expObj, 0, i, 1, FALSE);
+            FieldExpObjAnim_SetPaused(anm, TRUE);
+            FieldExpObjAnim_SetLooped(anm, FALSE);
         }
     }
     const int volumes[4] = { 127, 78, 38, 12 };
     volumeIndex = GymVirbank_GetVolumeIndex(music);
     if (volumeIndex != NO_VOLUME_INDEX) {
-        ISSSwitchSys_ReqMasterVolumeChange(music->switchSys, volumes[volumeIndex], VOLUME_FADE_FRAMES,
-                                           SEQ_BGM_POISONE_GYM_01);
+        InteractiveSoundSwitchSystem_RequestMasterVolumeChange(music->switchSystem, volumes[volumeIndex],
+                                                               VOLUME_FADE_FRAMES, SEQ_BGM_POISONE_GYM_01);
     }
 }
 
@@ -247,7 +247,8 @@ static BOOL GymVirbank_UpdateMusicVolume(VirbankMusic *music) {
         const int volumes[4] = { 127, 78, 38, 12 };
 
         music->volumeIndex = volumeIndex;
-        ISSSwitchSys_SeqMasterVolumeFade(music->switchSys, volumes[music->volumeIndex], VOLUME_FADE_FRAMES);
+        InteractiveSoundSwitchSystem_SequenceMasterVolumeFade(music->switchSystem, volumes[music->volumeIndex],
+                                                              VOLUME_FADE_FRAMES);
         return TRUE;
     }
     return FALSE;
@@ -261,7 +262,7 @@ static u32 GymVirbank_GetVolumeIndex(VirbankMusic *music) {
     FieldPlayer *player = Field_GetPlayer(music->field);
     u32 volumeIndex = 0;
 
-    FieldPlayer_GetGPos(player, &x, &y, &z);
+    FieldPlayer_GetGPosition(player, &x, &y, &z);
     switch (Field_GetPlayerStateZoneID(music->field)) {
     case ZONE_VIRBANK_CITY_GYM:
         if (z >= sGridSizes[0][0] || x >= sGridSizes[0][1]) {

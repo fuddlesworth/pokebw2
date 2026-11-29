@@ -31,8 +31,8 @@ void AreaData_Free(AreaData *areaData);
 u16 AreaData_GetPropBundleID(AreaData *areaData);
 u32 AreaData_GetTexSetID(AreaData *areaData);
 // -1 if the area has none
-u32 AreaData_GetSRTAnmID(AreaData *areaData);
-u32 AreaData_GetPatAnmID(AreaData *areaData);
+u32 AreaData_GetSRTAnimID(AreaData *areaData);
+u32 AreaData_GetPatAnimID(AreaData *areaData);
 BOOL AreaData_IsExterior(AreaData *areaData);
 u8 AreaData_GetLightsID(AreaData *areaData);
 u8 AreaData_GetEdgeColorTableID(AreaData *areaData);
@@ -43,7 +43,7 @@ BOOL AreaData_HasSeasons(u16 areaId);
 // Areas whose record is picked by something other than the season
 BOOL AreaData_IsInfinityDungeon(u16 areaId);
 BOOL AreaData_IsJoinAvenue(u16 areaId);
-BOOL AreaData_IsWbt(u16 areaId);
+BOOL AreaData_IsWorldTournament(u16 areaId);
 BOOL AreaData_IsHiddenGrotto(u16 areaId);
 
 #endif // POKEBW2_SYSTEM_ZONE_ZONE_AREA_DATA_H

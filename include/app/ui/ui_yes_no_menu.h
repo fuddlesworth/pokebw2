@@ -55,7 +55,7 @@ struct TwoChoiceMenu {
     // TWO_CHOICE_MENU_FIRST, _SECOND or _NONE
     u32 result;
     CellActor *actors[TWO_CHOICE_MENU_ACTORS];
-    UIObjRes objRes;
+    UIObjResource objResource;
     // The choice that the cursor is on
     u32 cursor;
     u8 flashPalette;

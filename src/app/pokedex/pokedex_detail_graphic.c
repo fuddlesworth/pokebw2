@@ -40,7 +40,7 @@ static void PokedexDetailBG_Init(PokedexDetailBG *bg, HeapID heapId);
 static void PokedexDetailBG_Free(PokedexDetailBG *bg);
 static void PokedexDetailBG_Update(PokedexDetailBG *bg);
 static void PokedexDetailBG_VBlank(PokedexDetailBG *bg);
-static void PokedexDetailCellActor_Init(PokedexDetailCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+static void PokedexDetailCellActor_Init(PokedexDetailCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
                                         HeapID heapId);
 static void PokedexDetailCellActor_Free(PokedexDetailCellActor *cellActor);
 static void PokedexDetailCellActor_Update(PokedexDetailCellActor *cellActor);
@@ -51,7 +51,7 @@ static void PokedexDetailG3dSystem_Free(PokedexDetailG3dSystem *g3d);
 static void PokedexDetailG3dSystem_Begin(PokedexDetailG3dSystem *g3d);
 static void PokedexDetailG3dSystem_End(PokedexDetailG3dSystem *g3d);
 
-static const BGSysVRAMConfig sVRAMConfig = {
+static const BGSystemVRAMConfig sVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_23_G,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,        GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_0_D,   GX_VRAM_TEXPLTT_0123_E,  GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -111,14 +111,14 @@ static const Light sLights[] = {
     { { 0, -FX16_ONE, 0 }, GX_RGB(16, 16, 16) },
 };
 
-static const BGSysLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
-static const ClActSysSetup sClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const BGSystemLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static const CellActorSystemSetup sCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
 
 // The 3D system calls this once it is set up
 static void PokedexDetailGraphic_G3DInit(void) {
     u32 i;
 
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
     G2_SetBG0Priority(1);
     G3X_SetShading(GX_SHADING_HIGHLIGHT);
     G3X_AntiAlias(FALSE);
@@ -129,9 +129,9 @@ static void PokedexDetailGraphic_G3DInit(void) {
     G3X_SetClearColor(GX_RGB(0, 0, 0), 0, 0x7fff, 63, FALSE);
     G3_ViewPort(0, 0, 255, 191);
     for (i = 0; i < NELEMS(sLights); i++) {
-        GFL_G3DSysLightSet(i, &sLights[i]);
+        GFL_G3DSystemLightSet(i, &sLights[i]);
     }
-    GFL_G3DSysSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_Z);
+    GFL_G3DSystemSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_Z);
 }
 
 PokedexDetailGraphic *PokedexDetailGraphic_Create(u32 layout, HeapID heapId, BOOL with3D) {
@@ -143,12 +143,12 @@ PokedexDetailGraphic *PokedexDetailGraphic_Create(u32 layout, HeapID heapId, BOO
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sVRAMConfig);
-    GFL_BGSysSetDisplayLayout(layout);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(layout);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     graphic->g3dCreated = FALSE;
     PokedexDetailBG_Init(&graphic->bg, heapId);
@@ -220,13 +220,13 @@ static void PokedexDetailBG_Init(PokedexDetailBG *bg, HeapID heapId) {
     u32 i;
 
     MI_CpuFill8(bg, 0, sizeof(PokedexDetailBG));
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sLCDConfig);
     for (i = 0; i < NELEMS(sBGSetups); i++) {
-        GFL_BGSysCreateBG(sBGSetups[i].bg, &sBGSetups[i].setup, sBGSetups[i].mode);
-        GFL_BGSysClearBG(sBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sBGSetups[i].bg, sBGSetups[i].enabled);
+        GFL_BGSystemCreateBG(sBGSetups[i].bg, &sBGSetups[i].setup, sBGSetups[i].mode);
+        GFL_BGSystemClearBG(sBGSetups[i].bg);
+        GFL_BGSystemSetBGEnabled(sBGSetups[i].bg, sBGSetups[i].enabled);
     }
 }
 
@@ -234,10 +234,10 @@ static void PokedexDetailBG_Free(PokedexDetailBG *bg) {
     u32 i;
 
     for (i = 0; i < NELEMS(sBGSetups); i++) {
-        GFL_BGSysReleaseBG(sBGSetups[i].bg);
+        GFL_BGSystemReleaseBG(sBGSetups[i].bg);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     MI_CpuFill8(bg, 0, sizeof(PokedexDetailBG));
 }
 
@@ -245,31 +245,31 @@ static void PokedexDetailBG_Update(PokedexDetailBG *bg) {
 }
 
 static void PokedexDetailBG_VBlank(PokedexDetailBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
-static void PokedexDetailCellActor_Init(PokedexDetailCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+static void PokedexDetailCellActor_Init(PokedexDetailCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
                                         HeapID heapId) {
     MI_CpuFill8(cellActor, 0, sizeof(PokedexDetailCellActor));
-    ClActSys_Create(&sClActSetup, vramConfig, heapId);
-    cellActor->unit = ClActUnit_Create(96, 0, heapId);
-    ClActUnit_UseSystemRenderer(cellActor->unit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&sCellActorSetup, vramConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(96, 0, heapId);
+    CellActorUnit_UseSystemRenderer(cellActor->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void PokedexDetailCellActor_Free(PokedexDetailCellActor *cellActor) {
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(PokedexDetailCellActor));
 }
 
 static void PokedexDetailCellActor_Update(PokedexDetailCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void PokedexDetailCellActor_VBlank(PokedexDetailCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static CellActorUnit *PokedexDetailCellActor_GetUnit(PokedexDetailCellActor *cellActor) {
@@ -277,7 +277,7 @@ static CellActorUnit *PokedexDetailCellActor_GetUnit(PokedexDetailCellActor *cel
 }
 
 static void PokedexDetailG3dSystem_Init(PokedexDetailG3dSystem *g3d, HeapID heapId) {
-    GFL_G3DSysCreate(FALSE, 1, 0, 2, 0, heapId, PokedexDetailGraphic_G3DInit);
+    GFL_G3DSystemCreate(FALSE, 1, 0, 2, 0, heapId, PokedexDetailGraphic_G3DInit);
     // A 40 degree field of view
     g3d->camera = GFL_G3DCameraCreate(G3DCAM_PROJECTION_PERSPECTIVE, FX_SinIdx(DEG_TO_IDX(20)),
                                       FX_CosIdx(DEG_TO_IDX(20)), FX32_CONST(4.0 / 3.0), 0, 0x107c20, FX32_CONST(1024),
@@ -286,15 +286,15 @@ static void PokedexDetailG3dSystem_Init(PokedexDetailG3dSystem *g3d, HeapID heap
 
 static void PokedexDetailG3dSystem_Free(PokedexDetailG3dSystem *g3d) {
     GFL_G3DCameraFree(g3d->camera);
-    GFL_G3DSysFree();
+    GFL_G3DSystemFree();
 }
 
 static void PokedexDetailG3dSystem_Begin(PokedexDetailG3dSystem *g3d) {
-    GFL_G3DSysReset();
+    GFL_G3DSystemReset();
     GFL_G3DCameraFlush(g3d->camera);
-    GFL_G3DSysMtxViewFlush();
+    GFL_G3DSystemMtxViewFlush();
 }
 
 static void PokedexDetailG3dSystem_End(PokedexDetailG3dSystem *g3d) {
-    GFL_G3DSysReqSwapBuffers();
+    GFL_G3DSystemRequestSwapBuffers();
 }

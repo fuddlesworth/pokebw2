@@ -126,7 +126,7 @@ static BOOL EventBattleReturn_Init(GameProc *proc, u32 *state, void *param, void
 
     GFL_HeapCreateChild(1, HEAPID_BATTLE_RETURN, 0x1000);
     wk = GFL_ProcInitSubsystem(proc, sizeof(EventBattleReturnWork), HEAPID_BATTLE_RETURN);
-    wk->name = GFL_StrBufCreate(32, HEAPID_BATTLE_RETURN);
+    wk->name = GFL_StringBufCreate(32, HEAPID_BATTLE_RETURN);
     wk->nameEntry = NULL;
     wk->pkm = NULL;
     wk->boxMessage = NULL;
@@ -144,9 +144,9 @@ static BOOL EventBattleReturn_Exit(GameProc *proc, u32 *state, void *param, void
 
     FreeGameProcManager(wk->procManager);
     if (wk->boxMessage != NULL) {
-        GFL_StrBufFree(wk->boxMessage);
+        GFL_StringBufFree(wk->boxMessage);
     }
-    GFL_StrBufFree(wk->name);
+    GFL_StringBufFree(wk->name);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_BATTLE_RETURN);
     return TRUE;
@@ -176,7 +176,7 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
     u32 method;
     EvolutionDemoParam *demo;
 
-    procRunning = GFL_ProcMgrUpdate(wk->procManager);
+    procRunning = GFL_ProcManagerUpdate(wk->procManager);
     if (procRunning == TRUE) {
         return FALSE;
     }
@@ -190,10 +190,10 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
         wk->evolveMask = 0;
         if (prm->setup->battleType <= BTL_TYPE_TRAINER) {
             EventBattleReturn_CheckLevelUps(wk, prm);
-            PokeParty_Copy(prm->setup->party[0], party);
+            PokemonParty_Copy(prm->setup->party[0], party);
             pokerusHandler(party);
             pokerusSpread(party);
-            if (prm->setup->result == BTL_RESULT_VICTORY) {
+            if (prm->setup->result == BATTLE_RESULT_VICTORY) {
                 EventBattleReturn_PickupItems(party);
             }
             EventBattleReturn_BurmyForms(prm, party,
@@ -207,34 +207,34 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
             }
         }
         EventBattleReturn_NaturalCure(party);
-        if (prm->setup->result == BTL_RESULT_CAPTURE) {
-            wk->pkm = PokeParty_GetPkm(prm->setup->party[1], prm->setup->capturedSlot);
-            if (PokeParty_GetPkmCount(party) >= PokeParty_GetCapacity(party)) {
+        if (prm->setup->result == BATTLE_RESULT_CAPTURE) {
+            wk->pkm = PokemonParty_GetPkm(prm->setup->party[1], prm->setup->capturedSlot);
+            if (PokemonParty_GetPkmCount(party) >= PokemonParty_GetCapacity(party)) {
                 box = BoxSaveAccessor_GetLastOpenedBox(boxes);
                 slot = 0;
                 BoxSaveAccessor_GetNextFreeBoxSlot(boxes, &box, &slot);
                 wk->box = box;
-                msgData =
-                    GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL, HEAPID_BATTLE_RETURN);
-                wk->boxMessage = GFL_MsgDataLoadStrbufNew(
+                msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL,
+                                                    HEAPID_BATTLE_RETURN);
+                wk->boxMessage = GFL_MessageDataLoadStringBufferNew(
                     msgData, EventWork_FlagGet(GameData_GetEventWork(prm->gameData), FLAG_BATTLE_RETURN_BOX_MESSAGE)
                                  ? 0xb2
                                  : 0xb1);
-                GFL_MsgDataFree(msgData);
+                GFL_MessageDataFree(msgData);
             }
             playerState = GameData_GetPlayerState(prm->gameData);
             metKind = 0;
-            if (PokeParty_GetParam(wk->pkm, PKM_PARAM_N_POKEMON, NULL)) {
+            if (PokemonParty_GetParam(wk->pkm, PKM_PARAM_N_POKEMON, NULL)) {
                 metKind = 7;
             }
-            PokeParty_SetupMetData(wk->pkm, metKind, playerInfo,
-                                   ZoneData_GetPlaceNameID(PlayerState_GetZoneID(playerState)), wk->heapId);
-            nationalDex = PokeDex_IsNationalObtained(pokedex);
+            PokemonParty_SetupMetData(wk->pkm, metKind, playerInfo,
+                                      ZoneData_GetPlaceNameID(PlayerState_GetZoneID(playerState)), wk->heapId);
+            nationalDex = PokemonDex_IsNationalObtained(pokedex);
             firstCatch = FALSE;
-            if (!PokeDex_IsCaught(pokedex, PokeParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL))) {
+            if (!PokemonDex_IsCaught(pokedex, PokemonParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL))) {
                 firstCatch = TRUE;
             }
-            PokeDex_RegistPkm(pokedex, wk->pkm);
+            PokemonDex_RegistPkm(pokedex, wk->pkm);
             addPkmToDex(pokedex, wk->pkm);
             wk->dex.pkm = wk->pkm;
             wk->dex.nationalDex = nationalDex;
@@ -275,14 +275,14 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
     case STEP_WAIT_NAME_ENTRY:
         if (procRunning != TRUE) {
             if (NameEntryParam_IsCanceled(wk->nameEntry) == FALSE) {
-                oldName = GFL_StrBufCreate(32, wk->heapId);
+                oldName = GFL_StringBufCreate(32, wk->heapId);
                 NameEntryParam_GetName(wk->nameEntry, wk->name);
-                PokeParty_GetParam(wk->pkm, PKM_PARAM_NICKNAME, oldName);
-                PokeParty_SetParam(wk->pkm, PKM_PARAM_NICKNAME, (u32)wk->name);
+                PokemonParty_GetParam(wk->pkm, PKM_PARAM_NICKNAME, oldName);
+                PokemonParty_SetParam(wk->pkm, PKM_PARAM_NICKNAME, (u32)wk->name);
                 if (NameEntryParam_CompareName(wk->nameEntry, oldName) == FALSE) {
                     RecordAddOne(GameData_GetRecords(prm->gameData), 0x1e);
                 }
-                GFL_StrBufFree(oldName);
+                GFL_StringBufFree(oldName);
             }
             NameEntryParam_Free(wk->nameEntry);
             wk->nameEntry = NULL;
@@ -295,20 +295,20 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
         party = GameData_GetParty(prm->gameData);
         EventBattleReturn_HealBall(wk->pkm);
         if (wk->boxMessage == NULL) {
-            PokeParty_AddPkm(party, wk->pkm);
+            PokemonParty_AddPkm(party, wk->pkm);
         } else {
-            BoxSaveAccessor_InsertPkm(GameData_GetBoxSaveAccessor(prm->gameData), PokeParty_GetBoxPkm(wk->pkm));
+            BoxSaveAccessor_InsertPkm(GameData_GetBoxSaveAccessor(prm->gameData), PokemonParty_GetBoxPkm(wk->pkm));
         }
         (*state)++;
         break;
     case STEP_CHECK_EVOLUTIONS:
         if (!wk->musicDone) {
-            if (prm->setup->result == BTL_RESULT_CAPTURE && wk->evolveMask != 0) {
+            if (prm->setup->result == BATTLE_RESULT_CAPTURE && wk->evolveMask != 0) {
                 if (!wk->musicFading) {
-                    GFL_SndBGMFadeOut(30);
+                    GFL_SoundBGMFadeOut(30);
                     wk->musicFading = TRUE;
-                } else if (!GFL_SndBGMIsFading()) {
-                    GFL_SndBGMStopImmediate();
+                } else if (!GFL_SoundBGMIsFading()) {
+                    GFL_SoundBGMStopImmediate();
                     wk->musicDone = TRUE;
                 }
             } else {
@@ -320,7 +320,7 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
             *state = STEP_END;
             while (wk->evolveMask != 0) {
                 if (wk->evolveMask & 1) {
-                    pkm = PokeParty_GetPkm(party, wk->evolveSlot);
+                    pkm = PokemonParty_GetPkm(party, wk->evolveSlot);
                     species = CheckEvolveSpecies(party, pkm, 0, prm->setup->fieldSituation.env.zoneId,
                                                  GameData_GetSeason(prm->gameData), &method, wk->heapId);
                     evolveSlot = wk->evolveSlot;
@@ -376,20 +376,20 @@ static void EventBattleReturn_CheckLevelUps(EventBattleReturnWork *wk, EventBatt
     u32 levelBefore;
 
     switch (setup->result) {
-    case BTL_RESULT_VICTORY:
-    case BTL_RESULT_FLEE:
-    case BTL_RESULT_CAPTURE:
+    case BATTLE_RESULT_VICTORY:
+    case BATTLE_RESULT_FLEE:
+    case BATTLE_RESULT_CAPTURE:
         switch (setup->battleType) {
         case BTL_TYPE_WILD:
         case BTL_TYPE_TRAINER:
             party = GameData_GetParty(prm->gameData);
-            count = PokeParty_GetPkmCount(party);
+            count = PokemonParty_GetPkmCount(party);
             for (i = 0; i < count; i++) {
-                PartyPkm *before = PokeParty_GetPkm(party, i);
-                PartyPkm *after = PokeParty_GetPkm(prm->setup->party[0], i);
+                PartyPkm *before = PokemonParty_GetPkm(party, i);
+                PartyPkm *after = PokemonParty_GetPkm(prm->setup->party[0], i);
 
-                levelBefore = PokeParty_GetParam(before, PKM_PARAM_LEVEL, NULL);
-                if (levelBefore < PokeParty_GetParam(after, PKM_PARAM_LEVEL, NULL)) {
+                levelBefore = PokemonParty_GetParam(before, PKM_PARAM_LEVEL, NULL);
+                if (levelBefore < PokemonParty_GetParam(after, PKM_PARAM_LEVEL, NULL)) {
                     wk->evolveMask |= 1 << i;
                 }
             }
@@ -412,23 +412,23 @@ static void EventBattleReturn_PickupItems(PokeParty *party) {
     u8 level;
     int level10;
 
-    for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-        pkm = PokeParty_GetPkm(party, i);
-        species = PokeParty_GetParam(pkm, PKM_PARAM_LEGAL_SPECIES, NULL);
-        item = PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
-        ability = PokeParty_GetParam(pkm, PKM_PARAM_ABILITY, NULL);
+    for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
+        pkm = PokemonParty_GetPkm(party, i);
+        species = PokemonParty_GetParam(pkm, PKM_PARAM_LEGAL_SPECIES, NULL);
+        item = PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
+        ability = PokemonParty_GetParam(pkm, PKM_PARAM_ABILITY, NULL);
         if (ability == ABILITY_PICKUP && species != 0 && species != SPECIES_EGG && item == 0 && GFL_RandomLC(10) == 0) {
             rand = GFL_RandomLC(100);
-            levelSlot = (PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL) - 1) / 10;
+            levelSlot = (PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL) - 1) / 10;
             if (levelSlot >= 10) {
                 levelSlot = 9;
             }
             for (j = 0; j < 9; j++) {
                 if (sPickupChances[j] > rand) {
-                    PokeParty_SetParam(pkm, PKM_PARAM_ITEM, sPickupItems[levelSlot + j]);
+                    PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, sPickupItems[levelSlot + j]);
                     break;
                 } else if (rand >= 98 && rand <= 99) {
-                    PokeParty_SetParam(pkm, PKM_PARAM_ITEM, sPickupRareItems[levelSlot + (99 - rand)]);
+                    PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, sPickupRareItems[levelSlot + (99 - rand)]);
                     break;
                 }
             }
@@ -436,13 +436,13 @@ static void EventBattleReturn_PickupItems(PokeParty *party) {
         if (ability == ABILITY_HONEY_GATHER && species != 0 && species != SPECIES_EGG && item == 0) {
             j = 0;
             level10 = 10;
-            level = PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+            level = PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
             while (level10 < level) {
                 level10 += 10;
                 j++;
             }
             if (GFL_RandomLC(100) < sHoneyGatherChances[j]) {
-                PokeParty_SetParam(pkm, PKM_PARAM_ITEM, ITEM_HONEY);
+                PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, ITEM_HONEY);
             }
         }
     }
@@ -455,12 +455,12 @@ static void EventBattleReturn_NaturalCure(PokeParty *party) {
     u16 species;
     u8 ability;
 
-    for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-        pkm = PokeParty_GetPkm(party, i);
-        species = PokeParty_GetParam(pkm, PKM_PARAM_LEGAL_SPECIES, NULL);
-        ability = PokeParty_GetParam(pkm, PKM_PARAM_ABILITY, NULL);
+    for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
+        pkm = PokemonParty_GetPkm(party, i);
+        species = PokemonParty_GetParam(pkm, PKM_PARAM_LEGAL_SPECIES, NULL);
+        ability = PokemonParty_GetParam(pkm, PKM_PARAM_ABILITY, NULL);
         if (ability == ABILITY_NATURAL_CURE && species != 0 && species != SPECIES_EGG) {
-            PokeParty_SetStatusCond(pkm, 0);
+            PokemonParty_SetStatusCond(pkm, 0);
         }
     }
 }
@@ -472,16 +472,16 @@ static void EventBattleReturn_BurmyForms(EventBattleReturnParam *prm, PokeParty 
     if (prm->setup->battleType == BTL_TYPE_FACILITY || prm->setup->battleType == BTL_TYPE_COMM) {
         return;
     }
-    for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
+    for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
         if (prm->setup->appeared[i]) {
-            burmyTransform(prm->gameData, PokeParty_GetPkm(party, i), terrain);
+            burmyTransform(prm->gameData, PokemonParty_GetPkm(party, i), terrain);
         }
     }
 }
 
 // The terrain Burmy changes its form for, from the battle's background
 static u8 EventBattleReturn_GetBurmyTerrain(BtlFieldSituation *situation, HeapID heapId) {
-    BattleBgData *data = GFL_ArcSysReadHeapNew(ARCID_BATTLE_BG_DATA, 0, heapId);
+    BattleBgData *data = GFL_ArcSystemReadHeapNew(ARCID_BATTLE_BG_DATA, 0, heapId);
     u8 terrain = data[situation->env.bgType].burmyTerrain[situation->env.terrain];
 
     GFL_HeapFree(data);
@@ -496,11 +496,11 @@ static void EventBattleReturn_ShayminForms(EventBattleReturnParam *prm, PokePart
     switch (prm->setup->battleType) {
     case BTL_TYPE_WILD:
     case BTL_TYPE_TRAINER:
-        for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
+        for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
             if (prm->setup->appeared[i]) {
-                pkm = PokeParty_GetPkm(party, i);
-                if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) == SPECIES_SHAYMIN) {
-                    PokeDex_RegistPkm(GameData_GetPokedex(prm->gameData), pkm);
+                pkm = PokemonParty_GetPkm(party, i);
+                if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) == SPECIES_SHAYMIN) {
+                    PokemonDex_RegistPkm(GameData_GetPokedex(prm->gameData), pkm);
                 }
             }
         }
@@ -510,11 +510,11 @@ static void EventBattleReturn_ShayminForms(EventBattleReturnParam *prm, PokePart
 
 // A Pokémon caught in a Heal Ball comes out healed
 static void EventBattleReturn_HealBall(PartyPkm *pkm) {
-    BOOL wasEncrypted = PokeParty_DecryptPkm(pkm);
+    BOOL wasEncrypted = PokemonParty_DecryptPkm(pkm);
 
-    if (PokeParty_GetParam(pkm, PKM_PARAM_POKEBALL, NULL) == ITEM_HEAL_BALL) {
-        PokeParty_SetParam(pkm, PKM_PARAM_HP, PokeParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL));
-        PokeParty_SetStatusCond(pkm, 0);
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_POKEBALL, NULL) == ITEM_HEAL_BALL) {
+        PokemonParty_SetParam(pkm, PKM_PARAM_HP, PokemonParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL));
+        PokemonParty_SetStatusCond(pkm, 0);
     }
-    PokeParty_EncryptPkm(pkm, wasEncrypted);
+    PokemonParty_EncryptPkm(pkm, wasEncrypted);
 }

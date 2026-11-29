@@ -27,7 +27,7 @@ struct FieldExpObjAnm {
     fx32 frameStep;
     // What the last step returned: FALSE once an animation that doesn't loop has reached its end
     BOOL playing;
-    // The actor's animation, from GFL_G3DActorGetAnm
+    // The actor's animation, from GFL_G3DActorGetAnim
     G3DAnimation *anm;
 };
 
@@ -61,12 +61,12 @@ struct FieldExpObjSystem {
 static void FieldExpObj_AllocAnimSet(FieldExpObjAnimSet *set, int count, u32 heapId);
 
 // The LCD setup of field_transition.c's building entrance effect, which the ROM has in this file's .rodata
-const BGSysLCDConfig gEnterBuildingLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_5, GX_BGMODE_0, GX_BG0_AS_3D };
+const BGSystemLCDConfig gEnterBuildingLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_5, GX_BGMODE_0, GX_BG0_AS_3D };
 
 FieldExpObjSystem *FieldExpObj_Create(u32 resourceLimit, u32 actorLimit, u32 heapId) {
     FieldExpObjSystem *system = GFL_HeapAllocate(heapId, sizeof(FieldExpObjSystem), TRUE, "fld_exp_obj.c", 76);
 
-    system->g3d = GFL_G3DMgrCreate(resourceLimit, actorLimit, heapId);
+    system->g3d = GFL_G3DManagerCreate(resourceLimit, actorLimit, heapId);
     system->heapId = heapId;
     return system;
 }
@@ -79,12 +79,12 @@ void FieldExpObj_Free(FieldExpObjSystem *system) {
             FieldExpObj_FreeScene(system, i);
         }
     }
-    GFL_G3DMgrFree(system->g3d);
+    GFL_G3DManagerFree(system->g3d);
     GFL_HeapFree(system);
 }
 
 void FieldExpObj_AddScene(FieldExpObjSystem *system, const G3DSceneSetup *setup, u16 scene) {
-    u16 sceneId = GFL_G3DMgrNewSceneFast(system->g3d, setup);
+    u16 sceneId = GFL_G3DManagerNewSceneFast(system->g3d, setup);
     FieldExpObjActor *actors;
     u16 actorCount;
     u16 i;
@@ -114,7 +114,7 @@ void FieldExpObj_AddScene(FieldExpObjSystem *system, const G3DSceneSetup *setup,
         g3dActor = FieldExpObj_GetActor(system, scene, i);
         set = &system->scenes[scene].animSets[i];
         for (j = 0; j < set->count; j++) {
-            set->anms[j].anm = GFL_G3DActorGetAnm(g3dActor, j);
+            set->anms[j].anm = GFL_G3DActorGetAnim(g3dActor, j);
         }
     }
 }
@@ -133,7 +133,7 @@ void FieldExpObj_FreeScene(FieldExpObjSystem *system, u16 scene) {
         }
         GFL_HeapFree(system->scenes[scene].animSets);
         GFL_HeapFree(system->scenes[scene].actors);
-        GFL_G3DMgrDeleteScene(system->g3d, system->scenes[scene].scene);
+        GFL_G3DManagerDeleteScene(system->g3d, system->scenes[scene].scene);
         system->scenes[scene].active = FALSE;
     }
 }
@@ -189,8 +189,8 @@ G3DActor *FieldExpObj_GetActor(FieldExpObjSystem *system, u16 scene, u16 actor) 
         return NULL;
     }
 #endif
-    first = GFL_G3DMgrGetSceneFirstActorIdx(system->g3d, system->scenes[scene].scene);
-    return GFL_G3DMgrGetActor(system->g3d, first + actor);
+    first = GFL_G3DManagerGetSceneFirstActorIdx(system->g3d, system->scenes[scene].scene);
+    return GFL_G3DManagerGetActor(system->g3d, first + actor);
 }
 
 void FieldExpObj_SetSceneFrameStep(FieldExpObjSystem *system, u16 scene, fx32 frameStep) {
@@ -220,17 +220,17 @@ void FieldExpObj_Draw(FieldExpObjSystem *system) {
     for (i = 0; i < FIELD_EXP_OBJ_SCENE_MAX; i++) {
         if (system->scenes[i].active == TRUE) {
             u8 j;
-            int firstActor = GFL_G3DMgrGetSceneFirstActorIdx(system->g3d, system->scenes[i].scene);
+            int firstActor = GFL_G3DManagerGetSceneFirstActorIdx(system->g3d, system->scenes[i].scene);
             int actorCount = GFL_G3DSceneGetNodeActorCount(system->g3d, system->scenes[i].scene);
 
             for (j = 0; j < actorCount; j++) {
                 if (!system->scenes[i].actors[j].hidden) {
-                    G3DActor *g3dActor = GFL_G3DMgrGetActor(system->g3d, firstActor + j);
+                    G3DActor *g3dActor = GFL_G3DManagerGetActor(system->g3d, firstActor + j);
 
                     if (system->scenes[i].actors[j].cullByBBox) {
-                        GFL_G3DSysDrawObjBBoxCull(g3dActor, &system->scenes[i].actors[j].matrix);
+                        GFL_G3DSystemDrawObjBBoxCull(g3dActor, &system->scenes[i].actors[j].matrix);
                     } else {
-                        GFL_G3DSysDrawObj(g3dActor, &system->scenes[i].actors[j].matrix);
+                        GFL_G3DSystemDrawObj(g3dActor, &system->scenes[i].actors[j].matrix);
                     }
                 }
             }
@@ -255,9 +255,9 @@ void FieldExpObj_StepAllAnimations(FieldExpObjSystem *system) {
                     anm = &system->scenes[i].animSets[j].anms[k];
                     if (anm->active && !anm->paused) {
                         if (anm->looped) {
-                            anm->playing = GFL_G3DActorStepAnmFrameLoop(g3dActor, k, anm->frameStep);
+                            anm->playing = GFL_G3DActorStepAnimFrameLoop(g3dActor, k, anm->frameStep);
                         } else {
-                            anm->playing = GFL_G3DActorStepAnmFrame(g3dActor, k, anm->frameStep);
+                            anm->playing = GFL_G3DActorStepAnimFrame(g3dActor, k, anm->frameStep);
                         }
                     }
                 }
@@ -280,7 +280,7 @@ static void FieldExpObj_AllocAnimSet(FieldExpObjAnimSet *set, int count, u32 hea
     }
 }
 
-FieldExpObjAnm *FieldExpObj_GetAnmInfo(FieldExpObjSystem *system, u16 scene, u16 actor, u16 anm) {
+FieldExpObjAnm *FieldExpObj_GetAnimInfo(FieldExpObjSystem *system, u16 scene, u16 actor, u16 anm) {
     FieldExpObjAnm *anms;
 
     if (!system->scenes[scene].active) {
@@ -300,7 +300,7 @@ void FieldExpObjAnim_SetFrameStep(FieldExpObjAnm *anm, fx32 step) {
     anm->frameStep = step;
 }
 
-void FieldExpObjAnm_SetPaused(FieldExpObjAnm *anm, u8 paused) {
+void FieldExpObjAnim_SetPaused(FieldExpObjAnm *anm, u8 paused) {
     anm->paused = paused;
 }
 
@@ -308,55 +308,55 @@ u8 FieldExpObjAnim_IsPaused(FieldExpObjAnm *anm) {
     return anm->paused;
 }
 
-void FieldExpObjAnm_SetLooped(FieldExpObjAnm *anm, u8 looped) {
+void FieldExpObjAnim_SetLooped(FieldExpObjAnm *anm, u8 looped) {
     anm->looped = looped;
 }
 
-BOOL FieldExpObjAnm_IsPlaybackFinished(FieldExpObjAnm *anm) {
+BOOL FieldExpObjAnim_IsPlaybackFinished(FieldExpObjAnm *anm) {
     return !anm->playing;
 }
 
-void FieldExpObj_SetAnmFrame(FieldExpObjSystem *system, u16 scene, u16 actor, u16 anm, fx32 frame) {
+void FieldExpObj_SetAnimFrame(FieldExpObjSystem *system, u16 scene, u16 actor, u16 anm, fx32 frame) {
     // The frame is copied into a local, whose address is passed
     fx32 value = frame;
 
-    GFL_G3DActorSetAnmFrame(FieldExpObj_GetActor(system, scene, actor), anm, &value);
+    GFL_G3DActorSetAnimFrame(FieldExpObj_GetActor(system, scene, actor), anm, &value);
 }
 
 fx32 FieldExpObj_GetAnimFrame(FieldExpObjSystem *system, u16 scene, u16 actor, u16 anm) {
     fx32 frame;
 
-    GFL_G3DActorGetAnmFrame(FieldExpObj_GetActor(system, scene, actor), anm, &frame);
+    GFL_G3DActorGetAnimFrame(FieldExpObj_GetActor(system, scene, actor), anm, &frame);
     return frame;
 }
 
-void FieldExpObj_SetAnm(FieldExpObjSystem *system, u16 scene, u16 actor, u16 anm, BOOL bind) {
+void FieldExpObj_SetAnim(FieldExpObjSystem *system, u16 scene, u16 actor, u16 anm, BOOL bind) {
     G3DActor *g3dActor = FieldExpObj_GetActor(system, scene, actor);
-    FieldExpObjAnm *info = FieldExpObj_GetAnmInfo(system, scene, actor, anm);
+    FieldExpObjAnm *info = FieldExpObj_GetAnimInfo(system, scene, actor, anm);
 
     if (info != NULL) {
         if (bind) {
             if (info->active) {
                 return;
             }
-            GFL_G3DActorBindAnm(g3dActor, anm);
+            GFL_G3DActorBindAnim(g3dActor, anm);
         } else {
             if (!info->active) {
                 return;
             }
-            GFL_G3DActorUnbindAnm(g3dActor, anm);
+            GFL_G3DActorUnbindAnim(g3dActor, anm);
         }
         info->active = bind;
     }
 }
 
 fx32 FieldExpObjAnim_GetLastFrame(FieldExpObjAnm *anm) {
-    return NNS_G3dAnmObjGetNumFrame(GFL_G3DAnmGetRenderObj(anm->anm)) - FX32_ONE;
+    return NNS_G3dAnmObjGetNumFrame(GFL_G3DAnimGetRenderObj(anm->anm)) - FX32_ONE;
 }
 
 void LoadFieldExpandObjData(FieldExpObjSystem *system, const G3DSceneSetup *setup, u16 scene) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(setup->resources->arcId, HEAPID_TAIL((HeapID)system->heapId));
-    u16 sceneId = GFL_G3DMgrNewSceneFastEx(system->g3d, setup, arc);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(setup->resources->arcId, HEAPID_TAIL((HeapID)system->heapId));
+    u16 sceneId = GFL_G3DManagerNewSceneFastEx(system->g3d, setup, arc);
     FieldExpObjActor *actors;
     u16 actorCount;
     u16 i;
@@ -387,7 +387,7 @@ void LoadFieldExpandObjData(FieldExpObjSystem *system, const G3DSceneSetup *setu
         g3dActor = FieldExpObj_GetActor(system, scene, i);
         set = &system->scenes[scene].animSets[i];
         for (j = 0; j < set->count; j++) {
-            set->anms[j].anm = GFL_G3DActorGetAnm(g3dActor, j);
+            set->anms[j].anm = GFL_G3DActorGetAnim(g3dActor, j);
         }
     }
 }

@@ -39,7 +39,7 @@ void FieldRailTilemap_Load(RailAttribute *attr, u32 fileId, u32 heapId) {
     u32 i = 0;
     u32 offset;
 
-    attr->data = GFL_ArcSysReadHeapNewLZGetLen(ARCID_RAIL_HEADERS, fileId, FALSE, heapId, &attr->size);
+    attr->data = GFL_ArcSystemReadHeapNewLZGetLen(ARCID_RAIL_HEADERS, fileId, FALSE, heapId, &attr->size);
     attr->count = *(u32 *)attr->data;
     attr->tilemaps = GFL_HeapAllocate(heapId, attr->count * sizeof(RailTilemap *), TRUE, "rail_attr.c", 134);
     offset = sizeof(u32);
@@ -65,8 +65,8 @@ u32 FieldRailTilemap_GetTileAtPosition(RailAttribute *attr, const RailPosition *
 
     if (pos->componentIsLine == TRUE && attr->count > pos->componentId) {
         RailTilemap *tilemap = attr->tilemaps[pos->componentId];
-        int x = pos->posSide + tilemap->width / 2;
-        int z = pos->posFront;
+        int x = pos->positionSide + tilemap->width / 2;
+        int z = pos->positionFront;
 
         if (tilemap->width > x && tilemap->length > z && x >= 0 && z >= 0) {
             tile = tilemap->tiles[x + tilemap->width * z];

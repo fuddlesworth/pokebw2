@@ -15,7 +15,7 @@
 #include "system/save_data/save_data_reshiram_zekrom.h"
 #include "system/ui/ui_print_system.h"
 
-// Overlay 165's party list, which EventPokeList_Create runs, showing overlay 207's summary screen for a Pokémon
+// Overlay 165's party list, which EventPokemonList_Create runs, showing overlay 207's summary screen for a Pokémon
 // when asked to. Its files: pokelist.c (the proc), plist_sys.c (the screen), plist_plate.c (a Pokémon's plate),
 // plist_message.c, plist_menu.c, plist_item.c (using an item), plist_battle.c (the partners' teams and the timer of
 // a link battle's team selection), plist_demo.c (form changes) and status_rcv.c (an item's effect on a Pokémon)
@@ -27,14 +27,14 @@ typedef struct {
     u8 gender;
 } PokemonListPartnerParam;
 
-// 0xa8 bytes, which PokeListParam_Setup (plist_data_setup.c) fills in
+// 0xa8 bytes, which PokemonListParam_Setup (plist_data_setup.c) fills in
 typedef struct {
     PokeParty *party;
     BagSave *bag;
     MailData *mailbox;
     TrainerDataSave *trainerData;
     // The Pokémon fused with Kyurem (getReshiramZekromBlkAddress)
-    ReshZekSave *reshZek;
+    ReshZekSave *reshiramZekrom;
     Regulation *regulation;
     void *extraRule;
     PokeDexSave *pokedex;
@@ -74,11 +74,11 @@ typedef struct {
     PokemonListPartnerParam partners[3];
     BOOL showPartners;
     BOOL timerEnabled;
-    u8 battleMsg;
+    u8 battleMessage;
     // Whether key item 0x1e is registered to Y, and whether it is to be, once the screen is done
     u8 keyItemRegistered;
     u8 paddingA6[2];
-} PokeListParam;
+} PokemonListParam;
 
 // The party-icon and held-item resource sequences shared with the partner teams
 enum {
@@ -125,18 +125,18 @@ enum {
     PARTY_LIST_MODE_EVOLUTION_ITEM = 16,
     PARTY_LIST_MODE_DAY_CARE = 18,
     PARTY_LIST_MODE_SELECT_EGG = 21,
-    POKELIST_MODE_BATTLE_TEAM_CANCEL = 22,
-    POKELIST_MODE_BATTLE_INSTITUTE = 23,
+    PARTY_LIST_MODE_BATTLE_TEAM_CANCEL = 22,
+    PARTY_LIST_MODE_BATTLE_INSTITUTE = 23,
     PARTY_LIST_MODE_MOVE_TUTOR = 24,
     PARTY_LIST_MODE_MUSICAL = 25,
-    POKELIST_MODE_NETWORK_TEAM = 26,
+    PARTY_LIST_MODE_NETWORK_TEAM = 26,
     PARTY_LIST_MODE_SELECT_EGG_PROMPT = 27,
 };
 
 // Which other trainers' teams are shown beside the player's
 enum {
-    POKELIST_PARTNER_LAYOUT_ONE_TEAM = 1,
-    POKELIST_PARTNER_LAYOUT_THREE_TEAMS = 2,
+    PARTY_LIST_PARTNER_LAYOUT_ONE_TEAM = 1,
+    PARTY_LIST_PARTNER_LAYOUT_THREE_TEAMS = 2,
 };
 
 // The party list screen states
@@ -187,9 +187,9 @@ enum {
 
 // Cursor and returned button positions after the party slots
 enum {
-    POKELIST_CURSOR_CONFIRM = 6,
-    POKELIST_CURSOR_CANCEL = 7,
-    POKELIST_CURSOR_CLOSE = 8,
+    PARTY_LIST_CURSOR_CONFIRM = 6,
+    PARTY_LIST_CURSOR_CANCEL = 7,
+    PARTY_LIST_CURSOR_CLOSE = 8,
     PARTY_LIST_CURSOR_NONE = 9,
 };
 
@@ -225,8 +225,8 @@ enum {
 
 // What the party list returns to its caller
 enum {
-    POKELIST_RESULT_DONE = 0,
-    POKELIST_RESULT_SUMMARY = 1,
+    PARTY_LIST_RESULT_DONE = 0,
+    PARTY_LIST_RESULT_SUMMARY = 1,
     PARTY_LIST_RESULT_GIVE_ITEM = 3,
     PARTY_LIST_RESULT_REPLACE_TM_MOVE = 4,
     PARTY_LIST_RESULT_REPLACE_LEVEL_MOVE = 5,
@@ -365,11 +365,11 @@ enum {
 
 // Why a field move cannot be used
 enum {
-    POKELIST_HM_CHECK_ALLOWED = 0,
-    POKELIST_HM_CHECK_UNAVAILABLE = 1,
+    PARTY_LIST_HM_CHECK_ALLOWED = 0,
+    PARTY_LIST_HM_CHECK_UNAVAILABLE = 1,
     PARTY_LIST_HM_CHECK_BADGE_REQUIRED = 2,
-    POKELIST_HM_CHECK_WITH_PARTNER = 3,
-    POKELIST_HM_CHECK_ALREADY_SURFING = 4,
+    PARTY_LIST_HM_CHECK_WITH_PARTNER = 3,
+    PARTY_LIST_HM_CHECK_ALREADY_SURFING = 4,
 };
 
 // The party plate palettes
@@ -495,7 +495,7 @@ struct PokeListWork {
     u16 timerColors[16];
     u16 timerBlink;
     BOOL timeUp;
-    AppTaskMenuRes *taskMenuRes;
+    AppTaskMenuRes *taskMenuResource;
     G3DCamera *camera;
     void *particleHeaps[2];
     ParticleSystem *particles[2];
@@ -510,15 +510,16 @@ struct PokeListWork {
     // Whether PokemonList_TimeUp waits for network sync before exit; this overlay leaves it FALSE.
     BOOL syncOnTimeUp;
     u32 padding288;
-    PokeListParam *param;
+    PokemonListParam *param;
 };
 
-extern GameProcFunctions POKELIST_PROC_FUNCTIONS;
+extern GameProcFunctions PARTY_LIST_PROC_FUNCTIONS;
 
-void PokeListParam_Setup(PokeListParam *param, GameData *gameData, u32 mode, PokeParty *party);
-// Allocates the parameters and fills them in with PokeListParam_Setup
-PokeListParam *PokeListParam_Create(GameData *gameData, u32 mode, PokeParty *party, HeapID heapId);
-GameEvent *EventPokeList_Create(GameSystem *gsys, Field *field, PokeListParam *param, PStatusParam *summaryParam);
+void PokemonListParam_Setup(PokemonListParam *param, GameData *gameData, u32 mode, PokeParty *party);
+// Allocates the parameters and fills them in with PokemonListParam_Setup
+PokemonListParam *PokemonListParam_Create(GameData *gameData, u32 mode, PokeParty *party, HeapID heapId);
+GameEvent *EventPokemonList_Create(GameSystem *gsys, Field *field, PokemonListParam *param,
+                                   PokemonStatusParam *summaryParam);
 
 // plist_sys.c
 BOOL PokemonList_Init(PokeListWork *wk);
@@ -564,7 +565,7 @@ void PokemonListPlate_Redraw(PokeListWork *wk, PokeListPlate *plate);
 void PokemonListPlate_StartHpChange(PokeListWork *wk, PokeListPlate *plate);
 BOOL PokemonListPlate_UpdateHpChange(PokeListWork *wk, PokeListPlate *plate);
 BOOL PokemonListPlate_IsValid(PokeListWork *wk, PokeListPlate *plate);
-void PokemonListPlate_GetCursorPosition(PokeListWork *wk, PokeListPlate *plate, ClActorPos *pos);
+void PokemonListPlate_GetCursorPosition(PokeListWork *wk, PokeListPlate *plate, CellActorPosition *pos);
 void PokemonListPlate_GetTouchRect(PokeListWork *wk, PokeListPlate *plate, TouchRect *rect);
 int PokemonListPlate_GetEntry(PokeListPlate *plate);
 void PokemonListPlate_SetEntry(PokeListWork *wk, PokeListPlate *plate, int entry);

@@ -8,7 +8,7 @@
 
 // Overlay 139's OBJ resources, and the actor made of them
 struct PokemonTradeSprite {
-    UIObjRes res;
+    UIObjResource res;
     CellActor *actor;
 };
 

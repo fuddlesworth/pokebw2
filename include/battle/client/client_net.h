@@ -38,7 +38,7 @@ PlayerInfo *BattleNet_GetPlayerInfo(u8 clientId);
 BOOL BattleNet_SendTrainer(BtlSetupTrainer *trainer);
 BOOL BattleNet_IsTrainerReceived(void);
 // The trainer that arrived, until BattleNet_FreeTrainer
-BtlCommTrainerData *BattleNet_GetTrainer(void);
+BattleCommTrainerData *BattleNet_GetTrainer(void);
 void BattleNet_FreeTrainer(void);
 void BattleNet_EndTrainerExchange(void);
 void BattleNet_StartTiming(u8 id);
@@ -56,6 +56,6 @@ void BattleNet_FreePartyPacket(BtlNetPartyPacket *packet);
 void BattleNet_SetPartyPacket(BtlNetPartyPacket *packet, PokeParty *party, u8 clientId);
 
 // The link battle's commands, registered from 0x100 by the events that start one
-extern const NetCommand BTL_NET_COMMANDS[9];
+extern const NetCommand BATTLE_NET_COMMANDS[9];
 
 #endif // POKEBW2_BATTLE_CLIENT_CLIENT_NET_H

@@ -66,7 +66,7 @@ void GFL_G3DDual3DFree(void) {
     sDual3D = NULL;
 }
 
-BOOL GFL_G3DDual3DGetRenderDisp(void) {
+BOOL GFL_G3DDual3DGetRenderDisplay(void) {
     return sDual3D->renderBottom;
 }
 

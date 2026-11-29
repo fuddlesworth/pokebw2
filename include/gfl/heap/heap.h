@@ -25,26 +25,26 @@ enum {
     HEAPID_DWC_UTILITY = 0xf,
     // Not from swan: the battle's heap, which overlay 167 allocates its Pokémon and parties from
     HEAPID_BATTLE = 0x12,
-    HEAPID_FIELDMAP = 0x15,
+    HEAPID_FIELD_MAP = 0x15,
     HEAPID_TITLE = 0x16,
-    HEAPID_POKELIST = 0x17,
+    HEAPID_PARTY_LIST = 0x17,
     // Mystery Gift's (not from swan)
     HEAPID_MYSTERY = 0x1d,
     HEAPID_NAME_INPUT = 0x1e,
     HEAPID_IRC_BATTLE_MENU = 0x1f,
     HEAPID_TRAINER_CARD = 0x26,
-    HEAPID_PMS_INPUT_SYS = 0x29,
-    HEAPID_PMS_INPUT = 0x2a,
+    HEAPID_EASY_CHAT_INPUT_SYSTEM = 0x29,
+    HEAPID_EASY_CHAT_INPUT = 0x2a,
     HEAPID_MUSICAL_EVENT = 0x2c,
-    HEAPID_MUSICAL_DRESSUP = 0x2d,
+    HEAPID_MUSICAL_DRESS_UP = 0x2d,
     HEAPID_MUSICAL = 0x2e,
     HEAPID_DEBUG_GENDER_SELECT = 0x39,
     // Not from swan: the compatibility result's, overlay 179
-    HEAPID_IRC_COMPAT = 0x3c,
+    HEAPID_IRC_COMPATIBILITY = 0x3c,
     // The Union Room's, a child of HEAPID_GAMEEVENT (union_comm.c)
     HEAPID_UNION = 0x41,
     // Not from swan: the summary screen's heap
-    HEAPID_P_STATUS = 0x42,
+    HEAPID_POKEMON_STATUS = 0x42,
     // Not from swan: the Global Trade Station's heap
     HEAPID_WORLDTRADE = 0x48,
     HEAPID_MICTEST = 0x49,
@@ -54,15 +54,15 @@ enum {
     HEAPID_BOX2_APP = 0x4c,
     HEAPID_FIELD_PARTICLE = 0x50,
     // Not from swan: the phrase select's heap
-    HEAPID_PMS_SELECT = 0x51,
+    HEAPID_EASY_CHAT_SELECT = 0x51,
     HEAPID_BATTLE_RETURN = 0x52,
     // Not from swan: the heap of the Hall of Fame's save screen and of the lost battle's message, overlay 295
     HEAPID_GAME_CLEAR_SAVE = 0x54,
     // Not from swan: the Battle Recorder's heaps, br_main.c's and the one its screens share
-    HEAPID_BATTLE_RECORDER_SYS = 0x59,
+    HEAPID_BATTLE_RECORDER_SYSTEM = 0x59,
     HEAPID_BATTLE_RECORDER = 0x5a,
     // Not from swan: the DS Download Play parent's heap, overlay 181
-    HEAPID_MB_PARENT = 0x5d,
+    HEAPID_MULTIBOOT_PARENT = 0x5d,
     // Not from swan: the Entralink monolith's heap
     HEAPID_MONOLITH = 0x61,
     HEAPID_GAMESYNC = 0x67,
@@ -74,8 +74,8 @@ enum {
     HEAPID_POKEDEX_REGISTRATION = 0x6a,
     HEAPID_DEMO3D = 0x6c,
     // Not from swan: the Xtransceiver's heap, and the heap of its camera
-    HEAPID_COMM_TVT = 0x6d,
-    HEAPID_CTVT_CAMERA = 0x6e,
+    HEAPID_COMM_XTRANSCEIVER = 0x6d,
+    HEAPID_XTRANSCEIVER_COMM_CAMERA = 0x6e,
     HEAPID_INTRO = 0x6f,
     HEAPID_FIELD_MENU = 0x70,
     // Not from swan: the heap of the multi battle's list of both teams (overlay 171)
@@ -84,12 +84,12 @@ enum {
     HEAPID_WIFILOGIN = 0x78,
     HEAPID_WIFILOGOUT = 0x79,
     // Not from swan: the Unity Tower's floor select, overlay 311
-    HEAPID_UN_SELECT = 0x7a,
+    HEAPID_UNITY_TOWER_FLOOR_SELECT = 0x7a,
     // Not from swan: the Pokédex opening's
     HEAPID_POKEDEX_OPEN = 0x7e,
     HEAPID_CDEMO = 0x7f,
     // Not from swan: the heap of the Battle Subway's records screen (overlay 141)
-    HEAPID_BSUBWAY_RECORDS = 0x80,
+    HEAPID_BATTLE_SUBWAY_RECORDS = 0x80,
     HEAPID_SAVEDATA_DELETE = 0x81,
     // Not from swan: the heap of the diplomas, overlays 313 to 315
     HEAPID_AWARD = 0x83,
@@ -98,7 +98,7 @@ enum {
     // run together
     HEAPID_THE_END = 0x88,
     HEAPID_SUBWAY_MAP = 0x88,
-    HEAPID_FIELD_CLACT = 0x89,
+    HEAPID_FIELD_CELL_ACTOR = 0x89,
     // Not from swan: the C-Gear's help screens' heap, overlay 200
     HEAPID_CG_HELP = 0x8a,
     // Not from swan: the credits' heap, overlay 266
@@ -114,16 +114,16 @@ enum {
     HEAPID_BOX_SEARCH = 0x98,
     HEAPID_MEDAL_INFO = 0x99,
     // Not from swan: the heap of the Pokéstar Studios movie's opening, overlay 321
-    HEAPID_PKWD_COUNT = 0x9a,
+    HEAPID_POKESTAR_COUNT = 0x9a,
     // Unova Link's (not from swan)
     HEAPID_KEY_SYSTEM = 0x9b,
     // Not from swan: the Opelucid City gym's, overlay 99
     HEAPID_GYM_OPELUCID = 0x9c,
     // Not from swan: the heap of the Pokémon World Tournament's win record and downloaded tournaments, overlay 326
-    HEAPID_WBT_RECORD = 0x9e,
+    HEAPID_WORLD_TOURNAMENT_RECORD = 0x9e,
     // Not from swan: the tournament download's, overlay 327: the process's own and the one of its Wi-Fi download
-    HEAPID_WBT_DOWNLOAD = 0xa2,
-    HEAPID_WBT_DOWNLOAD_NET = 0xa3,
+    HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET = 0xa2,
+    HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET = 0xa3,
     // Not from swan: the Marine Tube board's
     HEAPID_MARINE_TUBE_BOARD = 0xa8,
 };

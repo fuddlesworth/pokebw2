@@ -30,27 +30,27 @@ void PokemonTrade_CreateTouchBar(PokemonTradeWork *wk) {
     setup.vramType = 2;
     setup.bg = 4;
 
-    items[1].charRes = wk->objRes[TRADE_OBJRES_CHAR_SUB];
-    items[1].plttRes = wk->objRes[TRADE_OBJRES_PLTT_SUB];
-    items[1].cellRes = wk->objRes[TRADE_OBJRES_CELL_SUB];
+    items[1].charResource = wk->objResource[TRADE_OBJRES_CHAR_SUB];
+    items[1].plttResource = wk->objResource[TRADE_OBJRES_PLTT_SUB];
+    items[1].cellRes = wk->objResource[TRADE_OBJRES_CELL_SUB];
     items[1].anims[0] = 6;
     items[1].anims[1] = 5;
     items[1].anims[2] = 4;
     items[1].key = 0;
     items[1].se = SEQ_SE_DECIDE1;
 
-    items[2].charRes = wk->objRes[TRADE_OBJRES_CHAR_SUB];
-    items[2].plttRes = wk->objRes[TRADE_OBJRES_PLTT_SUB];
-    items[2].cellRes = wk->objRes[TRADE_OBJRES_CELL_SUB];
+    items[2].charResource = wk->objResource[TRADE_OBJRES_CHAR_SUB];
+    items[2].plttResource = wk->objResource[TRADE_OBJRES_PLTT_SUB];
+    items[2].cellRes = wk->objResource[TRADE_OBJRES_CELL_SUB];
     items[2].anims[0] = 9;
     items[2].anims[1] = 8;
     items[2].anims[2] = 7;
     items[2].key = PAD_BUTTON_START;
     items[2].se = SEQ_SE_DECIDE1;
 
-    items[3].charRes = wk->objRes[TRADE_OBJRES_CHAR_SUB];
-    items[3].plttRes = wk->objRes[TRADE_OBJRES_PLTT_SUB];
-    items[3].cellRes = wk->objRes[TRADE_OBJRES_CELL_SUB];
+    items[3].charResource = wk->objResource[TRADE_OBJRES_CHAR_SUB];
+    items[3].plttResource = wk->objResource[TRADE_OBJRES_PLTT_SUB];
+    items[3].cellRes = wk->objResource[TRADE_OBJRES_CELL_SUB];
     items[3].anims[0] = 22;
     items[3].anims[1] = 21;
     items[3].anims[2] = 20;

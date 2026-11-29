@@ -291,9 +291,9 @@ void BattleScenarioMain_Start(BattleScenarioParam *param) {
     BattleScenarioWork *work =
         GFL_HeapAllocate(param->heapId, sizeof(BattleScenarioWork), TRUE, "b_scenario_main.c", 356);
 
-    GFL_TCBMgrAddTask(BtlvEffect_GetTCBManager(), BattleScenarioMain_Task, work, 100);
+    GFL_TCBManagerAddTask(BattleViewEffect_GetTCBManager(), BattleScenarioMain_Task, work, 100);
     work->param = param;
-    work->paletteFade = BtlvEffect_GetPaletteFade();
+    work->paletteFade = BattleViewEffect_GetPaletteFade();
     work->step = STEP_INIT;
     work->pageSequence = PAGE_SEQUENCE_SUMMARY;
     work->nextPageSequence = -2;
@@ -308,7 +308,7 @@ void BattleScenarioMain_Start(BattleScenarioParam *param) {
     work->summaryCursor = 0;
     work->scriptCursor = 0;
     work->castIndex = 0;
-    work->castCount = PokeParty_GetPkmCount(work->param->party);
+    work->castCount = PokemonParty_GetPkmCount(work->param->party);
     work->castCursor = 0;
     for (i = 0; i < 2; i++) {
         work->flashFrame[i] = 0;
@@ -341,7 +341,7 @@ static void BattleScenarioMain_Task(TCB *tcb, void *data) {
             return;
         }
     }
-    GFL_TCBExMgrUpdate(work->tcbManager);
+    GFL_TCBExManagerUpdate(work->tcbManager);
     BattleScenarioGraphic_UpdatePrint(work);
     BattleScenarioMain_ApplyPage(work);
 }
@@ -365,10 +365,10 @@ static BOOL BattleScenarioMain_Finish(TCB *tcb, BattleScenarioWork *work) {
     }
     BattleScenarioGraphic_FreeActors(work);
     BattleScenarioMain_FreeBG(work);
-    GFL_TCBExMgrFree(work->tcbManager);
+    GFL_TCBExManagerFree(work->tcbManager);
     for (i = 0; i < 2; i++) {
         if (work->msgData[i] != NULL) {
-            GFL_MsgDataFree(work->msgData[i]);
+            GFL_MessageDataFree(work->msgData[i]);
             work->msgData[i] = NULL;
         }
     }
@@ -414,15 +414,16 @@ static void BattleScenarioMain_Step(BattleScenarioWork *work) {
 static void BattleScenarioMain_Init(BattleScenarioWork *work) {
     G2S_BlendNone();
     GXS_SetMasterBrightness(-16);
-    work->tcbManager = GFL_TCBExMgrCreate(work->param->heapId, work->param->heapId, 1, 4);
+    work->tcbManager = GFL_TCBExManagerCreate(work->param->heapId, work->param->heapId, 1, 4);
     work->smallFont = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, work->param->heapId);
     work->printQueue = PrintQueue_Create(0x800, work->param->heapId);
     work->wordSet = GFL_WordSetSystemCreateDefault(work->param->heapId);
-    work->positions = GFL_ArcSysReadHeapNew(ARCID_PKWD, FILE_POSITIONS, work->param->heapId);
-    work->msgData[0] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_LINES, work->param->heapId);
+    work->positions = GFL_ArcSystemReadHeapNew(ARCID_PKWD, FILE_POSITIONS, work->param->heapId);
+    work->msgData[0] =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_LINES, work->param->heapId);
     // The films' scripts are the 41 message files from 314
-    work->msgData[1] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_B_SCENARIO_MOVIE_00 + work->scenario,
-                                          work->param->heapId);
+    work->msgData[1] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE,
+                                                 TEXT_BANK_B_SCENARIO_MOVIE_00 + work->scenario, work->param->heapId);
     BattleScenarioMain_InitBG(work);
     BattleScenarioMain_LoadBG(work);
     BattleScenarioMain_CountScriptLines(work);
@@ -454,7 +455,7 @@ static BOOL BattleScenarioMain_IsWiping(void) {
 }
 
 static void BattleScenarioMain_StartFadeOut(BattleScenarioWork *work) {
-    PaletteFade_StartFade(work->paletteFade, 10, 0xffff, 0, 0, 16, 0, BtlvEffect_GetTCBManager());
+    PaletteFade_StartFade(work->paletteFade, 10, 0xffff, 0, 0, 16, 0, BattleViewEffect_GetTCBManager());
 }
 
 static BOOL BattleScenarioMain_IsFading(BattleScenarioWork *work) {
@@ -467,9 +468,9 @@ static BOOL BattleScenarioMain_IsFading(BattleScenarioWork *work) {
 }
 
 static void BattleScenarioMain_InitBG(BattleScenarioWork *work) {
-    BGSysLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
+    BGSystemLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
 
-    GFL_BGSysSetLCDConfigForEngine(&lcdConfig, BGSYS_ENGINE_SUB);
+    GFL_BGSystemSetLCDConfigForEngine(&lcdConfig, BGSYS_ENGINE_SUB);
     BGSetup bgPages = { 0,
                         0,
                         0x2000,
@@ -483,7 +484,7 @@ static void BattleScenarioMain_InitBG(BattleScenarioWork *work) {
                         3,
                         GX_BG_AREAOVER_XLU,
                         FALSE };
-    GFL_BGSysCreateBG(BG_PAGES, &bgPages, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(BG_PAGES, &bgPages, BGMODE_TEXT);
     BGSetup bgFlash = { 0,
                         0,
                         0x800,
@@ -497,7 +498,7 @@ static void BattleScenarioMain_InitBG(BattleScenarioWork *work) {
                         2,
                         GX_BG_AREAOVER_XLU,
                         FALSE };
-    GFL_BGSysCreateBG(BG_FLASH, &bgFlash, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(BG_FLASH, &bgFlash, BGMODE_TEXT);
     BGSetup bgButtons = { 0,
                           0,
                           0x800,
@@ -511,8 +512,8 @@ static void BattleScenarioMain_InitBG(BattleScenarioWork *work) {
                           1,
                           GX_BG_AREAOVER_XLU,
                           FALSE };
-    GFL_BGSysCreateBG(BG_BUTTONS, &bgButtons, BGMODE_TEXT);
-    GFL_BGSysClearScr(BG_BUTTONS);
+    GFL_BGSystemCreateBG(BG_BUTTONS, &bgButtons, BGMODE_TEXT);
+    GFL_BGSystemClearScript(BG_BUTTONS);
     BGSetup bgFrame = { 0,
                         0,
                         0x800,
@@ -526,21 +527,21 @@ static void BattleScenarioMain_InitBG(BattleScenarioWork *work) {
                         0,
                         GX_BG_AREAOVER_XLU,
                         FALSE };
-    GFL_BGSysCreateBG(BG_FRAME, &bgFrame, BGMODE_TEXT);
-    GFL_BGSysClearScr(BG_FRAME);
-    GFL_BGSysClearCharCore(BG_BUTTONS, 0x20, 0, work->param->heapId);
-    GFL_BGSysClearCharCore(BG_FRAME, 0x20, 0, work->param->heapId);
-    GFL_BGSysQueueScrLoad(BG_BUTTONS);
-    GFL_BGSysQueueScrLoad(BG_FRAME);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_ALL, TRUE);
+    GFL_BGSystemCreateBG(BG_FRAME, &bgFrame, BGMODE_TEXT);
+    GFL_BGSystemClearScript(BG_FRAME);
+    GFL_BGSystemClearCharCore(BG_BUTTONS, 0x20, 0, work->param->heapId);
+    GFL_BGSystemClearCharCore(BG_FRAME, 0x20, 0, work->param->heapId);
+    GFL_BGSystemQueueScriptLoad(BG_BUTTONS);
+    GFL_BGSystemQueueScriptLoad(BG_FRAME);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_ALL, TRUE);
 }
 
 static void BattleScenarioMain_FreeBG(BattleScenarioWork *work) {
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_ALL, FALSE);
-    GFL_BGSysReleaseBG(BG_FRAME);
-    GFL_BGSysReleaseBG(BG_BUTTONS);
-    GFL_BGSysReleaseBG(BG_FLASH);
-    GFL_BGSysReleaseBG(BG_PAGES);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_ALL, FALSE);
+    GFL_BGSystemReleaseBG(BG_FRAME);
+    GFL_BGSystemReleaseBG(BG_BUTTONS);
+    GFL_BGSystemReleaseBG(BG_FLASH);
+    GFL_BGSystemReleaseBG(BG_PAGES);
 }
 
 static void BattleScenarioMain_InitPalettes(BattleScenarioWork *work) {
@@ -554,7 +555,7 @@ static void BattleScenarioMain_InitPalettes(BattleScenarioWork *work) {
                          1, 0x60, 0xa0);
     GFL_NetSetIconScreen(FALSE, work->param->heapId);
     PaletteFade_LoadFromVRAM(work->paletteFade, 3, 0, 0x1e0);
-    PaletteFade_StartFade(work->paletteFade, 10, 0xffff, 0, 16, 0, 0, BtlvEffect_GetTCBManager());
+    PaletteFade_StartFade(work->paletteFade, 10, 0xffff, 0, 16, 0, 0, BattleViewEffect_GetTCBManager());
 }
 
 // Sets the BG and the actors of a page that was entered
@@ -670,7 +671,7 @@ static void BattleScenarioMain_SummaryInput(BattleScenarioWork *work) {
             if (work->flags & BATTLE_SCENARIO_FLAG_KEYS) {
                 if (input == INPUT_LEFT) {
                     if (work->summaryCursor != 0) {
-                        GFL_SndSEPlay(SEQ_SE_SELECT1);
+                        GFL_SoundSEPlay(SEQ_SE_SELECT1);
                     }
                     work->summaryCursor--;
                     if (work->summaryCursor < 0) {
@@ -679,7 +680,7 @@ static void BattleScenarioMain_SummaryInput(BattleScenarioWork *work) {
                     refresh = TRUE;
                 } else if (input == INPUT_RIGHT) {
                     if (work->summaryCursor != SUMMARY_CURSOR_BACK) {
-                        GFL_SndSEPlay(SEQ_SE_SELECT1);
+                        GFL_SoundSEPlay(SEQ_SE_SELECT1);
                     }
                     work->summaryCursor++;
                     if (work->summaryCursor > 2) {
@@ -691,30 +692,30 @@ static void BattleScenarioMain_SummaryInput(BattleScenarioWork *work) {
                         BattleScenarioGraphic_StartFlash(work, 0);
                         work->pageStep = PAGE_STEP_FLASH;
                         work->scriptCursor = 0;
-                        GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                        GFL_SoundSEPlay(SEQ_SE_DECIDE2);
                     } else if (work->summaryCursor == SUMMARY_CURSOR_CAST) {
                         BattleScenarioGraphic_StartFlash(work, 1);
                         work->pageStep = PAGE_STEP_FLASH_CAST;
                         // The touch screen's way clears the cast page's cursor instead
                         work->scriptCursor = 0;
-                        GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                        GFL_SoundSEPlay(SEQ_SE_DECIDE2);
                     } else {
                         BattleScenarioGraphic_SetButtonAnim(work, BATTLE_SCENARIO_BUTTON_BACK, 1);
                         work->pageStep = PAGE_STEP_BACK;
                         work->flags |= BATTLE_SCENARIO_FLAG_KEY_CLOSE;
-                        GFL_SndSEPlay(SEQ_SE_CANCEL2);
+                        GFL_SoundSEPlay(SEQ_SE_CANCEL2);
                     }
                 } else if (input == INPUT_BACK) {
                     BattleScenarioGraphic_SetButtonAnim(work, BATTLE_SCENARIO_BUTTON_BACK, 1);
                     work->pageStep = PAGE_STEP_BACK;
                     work->flags |= BATTLE_SCENARIO_FLAG_KEY_CLOSE;
-                    GFL_SndSEPlay(SEQ_SE_CANCEL2);
+                    GFL_SoundSEPlay(SEQ_SE_CANCEL2);
                 }
             } else {
                 work->flags |= BATTLE_SCENARIO_FLAG_KEYS;
                 work->summaryCursor = 0;
                 refresh = TRUE;
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
         } else {
             work->flags &= ~BATTLE_SCENARIO_FLAG_KEYS;
@@ -722,17 +723,17 @@ static void BattleScenarioMain_SummaryInput(BattleScenarioWork *work) {
             if (input == INPUT_BACK) {
                 BattleScenarioGraphic_SetButtonAnim(work, BATTLE_SCENARIO_BUTTON_BACK, 1);
                 work->pageStep = PAGE_STEP_BACK;
-                GFL_SndSEPlay(SEQ_SE_CANCEL2);
+                GFL_SoundSEPlay(SEQ_SE_CANCEL2);
             } else if (input == INPUT_TOUCH) {
                 BattleScenarioGraphic_StartFlash(work, 1);
                 work->pageStep = PAGE_STEP_FLASH_CAST;
                 work->castCursor = 0;
-                GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE2);
             } else if (input == INPUT_TOUCH + 1) {
                 BattleScenarioGraphic_StartFlash(work, 0);
                 work->pageStep = PAGE_STEP_FLASH;
                 work->scriptCursor = 0;
-                GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE2);
             }
         }
     }
@@ -758,9 +759,9 @@ static void BattleScenarioMain_PrintSummary(BattleScenarioWork *work, BOOL updat
             align = PRINT_ALIGN_CENTER;
             x = TEXT_X_CENTER;
         }
-        str = GFL_MsgDataLoadStrbufNew(work->msgData[0], scenario + sBattleScenarioSummaryMessages[i]);
+        str = GFL_MessageDataLoadStringBufferNew(work->msgData[0], scenario + sBattleScenarioSummaryMessages[i]);
         BattleScenarioGraphic_Print(work, i + 3, x, 0, str, align, TEXT_COLOR, FALSE, FALSE);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
     }
     work->flags |= BATTLE_SCENARIO_FLAG_PAGE;
 }
@@ -871,7 +872,7 @@ static void BattleScenarioMain_ScriptInput(BattleScenarioWork *work) {
             if (work->flags & BATTLE_SCENARIO_FLAG_KEYS) {
                 if (input == INPUT_LEFT) {
                     if (work->scriptCursor != 0) {
-                        GFL_SndSEPlay(SEQ_SE_SELECT1);
+                        GFL_SoundSEPlay(SEQ_SE_SELECT1);
                     }
                     work->scriptCursor--;
                     if (work->scriptCursor < 0) {
@@ -880,7 +881,7 @@ static void BattleScenarioMain_ScriptInput(BattleScenarioWork *work) {
                     refresh = TRUE;
                 } else if (input == INPUT_RIGHT) {
                     if (work->scriptCursor != SCRIPT_CURSOR_BACK) {
-                        GFL_SndSEPlay(SEQ_SE_SELECT1);
+                        GFL_SoundSEPlay(SEQ_SE_SELECT1);
                     }
                     work->scriptCursor++;
                     if (work->scriptCursor > 3) {
@@ -891,10 +892,10 @@ static void BattleScenarioMain_ScriptInput(BattleScenarioWork *work) {
                     if (work->scriptCursor == SCRIPT_CURSOR_CAST) {
                         BattleScenarioGraphic_StartFlash(work, 2);
                         work->pageStep = PAGE_STEP_FLASH;
-                        GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                        GFL_SoundSEPlay(SEQ_SE_DECIDE2);
                     } else if (work->scriptCursor == SCRIPT_CURSOR_PREVIOUS) {
                         if (work->scriptPage != 0) {
-                            GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                            GFL_SoundSEPlay(SEQ_SE_DECIDE2);
                         }
                         work->scriptPage--;
                         if (work->scriptPage < 0) {
@@ -913,7 +914,7 @@ static void BattleScenarioMain_ScriptInput(BattleScenarioWork *work) {
                         int pages = BattleScenarioMain_GetScriptPageCount(work);
 
                         if (work->scriptPage != pages - 1) {
-                            GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                            GFL_SoundSEPlay(SEQ_SE_DECIDE2);
                         }
                         work->scriptPage++;
                         if (work->scriptPage > pages - 1) {
@@ -933,20 +934,20 @@ static void BattleScenarioMain_ScriptInput(BattleScenarioWork *work) {
                         work->pageStep = PAGE_STEP_BACK;
                         work->scriptCursor = 0;
                         work->summaryCursor = 0;
-                        GFL_SndSEPlay(SEQ_SE_CANCEL2);
+                        GFL_SoundSEPlay(SEQ_SE_CANCEL2);
                     }
                 } else if (input == INPUT_BACK) {
                     BattleScenarioGraphic_SetButtonAnim(work, BATTLE_SCENARIO_BUTTON_BACK, 1);
                     work->pageStep = PAGE_STEP_BACK;
                     work->scriptCursor = 0;
                     work->summaryCursor = 0;
-                    GFL_SndSEPlay(SEQ_SE_CANCEL2);
+                    GFL_SoundSEPlay(SEQ_SE_CANCEL2);
                 }
             } else {
                 work->flags |= BATTLE_SCENARIO_FLAG_KEYS;
                 work->scriptCursor = 0;
                 refresh = TRUE;
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
         } else {
             if (input == INPUT_BACK) {
@@ -955,16 +956,16 @@ static void BattleScenarioMain_ScriptInput(BattleScenarioWork *work) {
                 work->flags &= ~BATTLE_SCENARIO_FLAG_KEYS;
                 work->scriptCursor = 0;
                 work->summaryCursor = 0;
-                GFL_SndSEPlay(SEQ_SE_CANCEL2);
+                GFL_SoundSEPlay(SEQ_SE_CANCEL2);
             } else if (input == INPUT_TOUCH) {
                 BattleScenarioGraphic_StartFlash(work, 2);
                 work->pageStep = PAGE_STEP_FLASH;
                 work->flags &= ~BATTLE_SCENARIO_FLAG_KEYS;
                 work->scriptCursor = 0;
-                GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE2);
             } else if (input == INPUT_TOUCH + 1) {
                 if (work->scriptPage != 0) {
-                    GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                    GFL_SoundSEPlay(SEQ_SE_DECIDE2);
                 }
                 work->scriptPage--;
                 if (work->scriptPage < 0) {
@@ -984,7 +985,7 @@ static void BattleScenarioMain_ScriptInput(BattleScenarioWork *work) {
                 int pages = BattleScenarioMain_GetScriptPageCount(work);
 
                 if (work->scriptPage != pages - 1) {
-                    GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                    GFL_SoundSEPlay(SEQ_SE_DECIDE2);
                 }
                 work->scriptPage++;
                 if (work->scriptPage > pages - 1) {
@@ -1020,31 +1021,33 @@ static void BattleScenarioMain_PrintScript(BattleScenarioWork *work, BOOL update
 
     if (!update) {
         BattleScenarioMain_PrintLabels(work, PAGE_SCRIPT);
-        str = GFL_MsgDataLoadStrbufNew(work->msgData[0], sBattleScenarioCastMessages[CAST_MESSAGE_SLASH]);
+        str = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sBattleScenarioCastMessages[CAST_MESSAGE_SLASH]);
         BattleScenarioGraphic_Print(work, sBattleScenarioScriptWindowIndices[SCRIPT_WINDOW_SLASH], 0, 0, str,
                                     PRINT_ALIGN_LEFT, TEXT_COLOR, TRUE, FALSE);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
         work->flags |= BATTLE_SCENARIO_FLAG_PAGE;
     }
-    str = GFL_MsgDataLoadStrbufNew(work->msgData[1], work->scriptPage * SCRIPT_PAGE_LINES +
-                                                         sBattleScenarioScriptMessages[SCRIPT_MESSAGE_SCENES]);
+    str = GFL_MessageDataLoadStringBufferNew(
+        work->msgData[1], work->scriptPage * SCRIPT_PAGE_LINES + sBattleScenarioScriptMessages[SCRIPT_MESSAGE_SCENES]);
     BattleScenarioGraphic_Print(work, 1, 0, 0, str, PRINT_ALIGN_LEFT, TEXT_COLOR, FALSE, FALSE);
-    GFL_StrBufFree(str);
-    str = GFL_MsgDataLoadStrbufNew(work->msgData[1], work->scriptPage * SCRIPT_PAGE_LINES +
-                                                         sBattleScenarioScriptMessages[SCRIPT_MESSAGE_ORDERS]);
+    GFL_StringBufFree(str);
+    str = GFL_MessageDataLoadStringBufferNew(
+        work->msgData[1], work->scriptPage * SCRIPT_PAGE_LINES + sBattleScenarioScriptMessages[SCRIPT_MESSAGE_ORDERS]);
     BattleScenarioGraphic_Print(work, sBattleScenarioScriptWindowIndices[SCRIPT_WINDOW_ORDERS], 0, 0, str,
                                 PRINT_ALIGN_LEFT, TEXT_COLOR, FALSE, FALSE);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
     if (work->scriptPage * SCRIPT_PAGE_LINES + 1 < work->scriptLines) {
-        str = GFL_MsgDataLoadStrbufNew(work->msgData[1], work->scriptPage * SCRIPT_PAGE_LINES +
-                                                             sBattleScenarioScriptMessages[SCRIPT_MESSAGE_SCENES] + 1);
+        str = GFL_MessageDataLoadStringBufferNew(work->msgData[1],
+                                                 work->scriptPage * SCRIPT_PAGE_LINES +
+                                                     sBattleScenarioScriptMessages[SCRIPT_MESSAGE_SCENES] + 1);
         BattleScenarioGraphic_Print(work, 2, 0, 0, str, PRINT_ALIGN_LEFT, TEXT_COLOR, FALSE, FALSE);
-        GFL_StrBufFree(str);
-        str = GFL_MsgDataLoadStrbufNew(work->msgData[1], work->scriptPage * SCRIPT_PAGE_LINES +
-                                                             sBattleScenarioScriptMessages[SCRIPT_MESSAGE_ORDERS] + 1);
+        GFL_StringBufFree(str);
+        str = GFL_MessageDataLoadStringBufferNew(work->msgData[1],
+                                                 work->scriptPage * SCRIPT_PAGE_LINES +
+                                                     sBattleScenarioScriptMessages[SCRIPT_MESSAGE_ORDERS] + 1);
         BattleScenarioGraphic_Print(work, sBattleScenarioScriptWindowIndices[SCRIPT_WINDOW_ORDERS] + 1, 0, 0, str,
                                     PRINT_ALIGN_LEFT, TEXT_COLOR, FALSE, FALSE);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
     } else {
         BattleScenarioGraphic_ClearWindow(work, 2);
         BattleScenarioGraphic_ClearWindow(work, sBattleScenarioScriptWindowIndices[SCRIPT_WINDOW_ORDERS] + 1);
@@ -1159,7 +1162,7 @@ static void BattleScenarioMain_CastInput(BattleScenarioWork *work) {
             if (work->flags & BATTLE_SCENARIO_FLAG_KEYS) {
                 if (input == INPUT_LEFT) {
                     if (work->castCursor != 0) {
-                        GFL_SndSEPlay(SEQ_SE_SELECT1);
+                        GFL_SoundSEPlay(SEQ_SE_SELECT1);
                     }
                     work->castCursor--;
                     if (work->castCursor < 0) {
@@ -1168,7 +1171,7 @@ static void BattleScenarioMain_CastInput(BattleScenarioWork *work) {
                     refresh = TRUE;
                 } else if (input == INPUT_RIGHT) {
                     if (work->castCursor != CAST_CURSOR_BACK) {
-                        GFL_SndSEPlay(SEQ_SE_SELECT1);
+                        GFL_SoundSEPlay(SEQ_SE_SELECT1);
                     }
                     work->castCursor++;
                     if (work->castCursor > 3) {
@@ -1179,10 +1182,10 @@ static void BattleScenarioMain_CastInput(BattleScenarioWork *work) {
                     if (work->castCursor == CAST_CURSOR_SCRIPT) {
                         BattleScenarioGraphic_StartFlash(work, 3);
                         work->pageStep = PAGE_STEP_FLASH;
-                        GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                        GFL_SoundSEPlay(SEQ_SE_DECIDE2);
                     } else if (work->castCursor == CAST_CURSOR_PREVIOUS) {
                         if (!(work->flags & BATTLE_SCENARIO_FLAG_PREVIOUS_END)) {
-                            GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                            GFL_SoundSEPlay(SEQ_SE_DECIDE2);
                             work->castIndex--;
                             if (work->castIndex < 0) {
                                 work->castIndex = work->castCount - 1;
@@ -1193,7 +1196,7 @@ static void BattleScenarioMain_CastInput(BattleScenarioWork *work) {
                         }
                     } else if (work->castCursor == CAST_CURSOR_NEXT) {
                         if (!(work->flags & BATTLE_SCENARIO_FLAG_NEXT_END)) {
-                            GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                            GFL_SoundSEPlay(SEQ_SE_DECIDE2);
                             work->castIndex++;
                             if (work->castIndex >= work->castCount) {
                                 work->castIndex = 0;
@@ -1207,20 +1210,20 @@ static void BattleScenarioMain_CastInput(BattleScenarioWork *work) {
                         work->pageStep = PAGE_STEP_BACK;
                         work->castCursor = 0;
                         work->summaryCursor = 0;
-                        GFL_SndSEPlay(SEQ_SE_CANCEL2);
+                        GFL_SoundSEPlay(SEQ_SE_CANCEL2);
                     }
                 } else if (input == INPUT_BACK) {
                     BattleScenarioGraphic_SetButtonAnim(work, BATTLE_SCENARIO_BUTTON_BACK, 1);
                     work->pageStep = PAGE_STEP_BACK;
                     work->castCursor = 0;
                     work->summaryCursor = 0;
-                    GFL_SndSEPlay(SEQ_SE_CANCEL2);
+                    GFL_SoundSEPlay(SEQ_SE_CANCEL2);
                 }
             } else {
                 work->flags |= BATTLE_SCENARIO_FLAG_KEYS;
                 work->castCursor = 0;
                 refresh = TRUE;
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
         } else {
             if (input == INPUT_BACK) {
@@ -1229,13 +1232,13 @@ static void BattleScenarioMain_CastInput(BattleScenarioWork *work) {
                 work->flags &= ~BATTLE_SCENARIO_FLAG_KEYS;
                 work->castCursor = 0;
                 work->summaryCursor = 0;
-                GFL_SndSEPlay(SEQ_SE_CANCEL2);
+                GFL_SoundSEPlay(SEQ_SE_CANCEL2);
             } else if (input == INPUT_TOUCH) {
                 BattleScenarioGraphic_StartFlash(work, 3);
                 work->pageStep = PAGE_STEP_FLASH;
                 work->flags &= ~BATTLE_SCENARIO_FLAG_KEYS;
                 work->castCursor = 0;
-                GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE2);
             } else if (input == INPUT_TOUCH + 1) {
                 if (!(work->flags & BATTLE_SCENARIO_FLAG_PREVIOUS_END)) {
                     work->castIndex--;
@@ -1243,7 +1246,7 @@ static void BattleScenarioMain_CastInput(BattleScenarioWork *work) {
                         work->castIndex = work->castCount - 1;
                     }
                     redraw = TRUE;
-                    GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                    GFL_SoundSEPlay(SEQ_SE_DECIDE2);
                     work->flags &= ~BATTLE_SCENARIO_FLAG_KEYS;
                     refresh = TRUE;
                     BattleScenarioGraphic_SetButtonAnim(work, BATTLE_SCENARIO_BUTTON_PREVIOUS, 4);
@@ -1256,7 +1259,7 @@ static void BattleScenarioMain_CastInput(BattleScenarioWork *work) {
                         work->castIndex = 0;
                     }
                     redraw = TRUE;
-                    GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                    GFL_SoundSEPlay(SEQ_SE_DECIDE2);
                     work->flags &= ~BATTLE_SCENARIO_FLAG_KEYS;
                     refresh = TRUE;
                     BattleScenarioGraphic_SetButtonAnim(work, BATTLE_SCENARIO_BUTTON_NEXT, 7);
@@ -1283,16 +1286,16 @@ static void BattleScenarioMain_PrintCast(BattleScenarioWork *work, BOOL update) 
         BattleScenarioMain_PrintLabels(work, PAGE_CAST);
         work->flags |= BATTLE_SCENARIO_FLAG_PAGE;
     }
-    PokeParty_GetPkm(work->param->party, work->castIndex);
-    buffer = GFL_StrBufCreate(0x80, work->param->heapId);
+    PokemonParty_GetPkm(work->param->party, work->castIndex);
+    buffer = GFL_StringBufCreate(0x80, work->param->heapId);
 
     int species = work->mons[work->castIndex].species;
     StrBuf *speciesString =
-        GFL_MsgDataLoadStrbufNew(work->msgData[0], sBattleScenarioCastMessages[CAST_MESSAGE_SPECIES]);
+        GFL_MessageDataLoadStringBufferNew(work->msgData[0], sBattleScenarioCastMessages[CAST_MESSAGE_SPECIES]);
     WordSet_LoadSpeciesName(work->wordSet, 0, (u16)species);
-    GFL_WordSetFormatStrbuf(work->wordSet, buffer, speciesString);
+    GFL_WordSetFormatStringBuffer(work->wordSet, buffer, speciesString);
     BattleScenarioGraphic_Print(work, 1, 0, 0, buffer, PRINT_ALIGN_LEFT, TEXT_COLOR, FALSE, FALSE);
-    GFL_StrBufFree(speciesString);
+    GFL_StringBufFree(speciesString);
 
     int sexMessage = CAST_MESSAGE_MALE;
     u32 color = TEXT_COLOR_MALE;
@@ -1302,37 +1305,40 @@ static void BattleScenarioMain_PrintCast(BattleScenarioWork *work, BOOL update) 
         color = TEXT_COLOR_FEMALE;
     }
     if (sex != GENDER_UNKNOWN) {
-        StrBuf *sexStr = GFL_MsgDataLoadStrbufNew(work->msgData[0], sBattleScenarioCastMessages[sexMessage]);
+        StrBuf *sexString =
+            GFL_MessageDataLoadStringBufferNew(work->msgData[0], sBattleScenarioCastMessages[sexMessage]);
 
-        BattleScenarioGraphic_Print(work, 1, 0x3e, 0, sexStr, PRINT_ALIGN_LEFT, color, FALSE, TRUE);
-        GFL_StrBufFree(sexStr);
+        BattleScenarioGraphic_Print(work, 1, 0x3e, 0, sexString, PRINT_ALIGN_LEFT, color, FALSE, TRUE);
+        GFL_StringBufFree(sexString);
     }
 
     int level = work->mons[work->castIndex].level;
-    StrBuf *levelStr = GFL_MsgDataLoadStrbufNew(work->msgData[0], sBattleScenarioCastMessages[CAST_MESSAGE_LEVEL]);
+    StrBuf *levelString =
+        GFL_MessageDataLoadStringBufferNew(work->msgData[0], sBattleScenarioCastMessages[CAST_MESSAGE_LEVEL]);
     WordSetNumber(work->wordSet, 0, level, 3, 0, TRUE);
-    GFL_WordSetFormatStrbuf(work->wordSet, buffer, levelStr);
+    GFL_WordSetFormatStringBuffer(work->wordSet, buffer, levelString);
     BattleScenarioGraphic_Print(work, 2, 0, 0, buffer, PRINT_ALIGN_LEFT, TEXT_COLOR, FALSE, FALSE);
-    GFL_StrBufFree(levelStr);
+    GFL_StringBufFree(levelString);
 
     int item = work->mons[work->castIndex].item;
-    StrBuf *itemString = GFL_MsgDataLoadStrbufNew(work->msgData[0], sBattleScenarioCastMessages[CAST_MESSAGE_ITEM]);
-    loadItemNameToStrbuf(work->wordSet, 0, item);
-    GFL_WordSetFormatStrbuf(work->wordSet, buffer, itemString);
+    StrBuf *itemString =
+        GFL_MessageDataLoadStringBufferNew(work->msgData[0], sBattleScenarioCastMessages[CAST_MESSAGE_ITEM]);
+    loadItemNameToStringBuffer(work->wordSet, 0, item);
+    GFL_WordSetFormatStringBuffer(work->wordSet, buffer, itemString);
     BattleScenarioGraphic_Print(work, 4, 0, 0, buffer, PRINT_ALIGN_LEFT, TEXT_COLOR, FALSE, FALSE);
-    GFL_StrBufFree(itemString);
+    GFL_StringBufFree(itemString);
 
     for (i = 0; i < 4; i++) {
         int move = work->mons[work->castIndex].moves[i];
 
         if (move != 0) {
-            StrBuf *moveString =
-                GFL_MsgDataLoadStrbufNew(work->msgData[0], sBattleScenarioCastMessages[CAST_MESSAGE_MOVES + i]);
+            StrBuf *moveString = GFL_MessageDataLoadStringBufferNew(
+                work->msgData[0], sBattleScenarioCastMessages[CAST_MESSAGE_MOVES + i]);
 
-            loadMoveNameToStrbuf(work->wordSet, 0, move);
-            GFL_WordSetFormatStrbuf(work->wordSet, buffer, moveString);
+            loadMoveNameToStringBuffer(work->wordSet, 0, move);
+            GFL_WordSetFormatStringBuffer(work->wordSet, buffer, moveString);
             BattleScenarioGraphic_Print(work, i + 5, 0, 0, buffer, PRINT_ALIGN_LEFT, TEXT_COLOR, FALSE, FALSE);
-            GFL_StrBufFree(moveString);
+            GFL_StringBufFree(moveString);
         } else {
             BattleScenarioGraphic_ClearWindow(work, i + 5);
         }
@@ -1340,12 +1346,12 @@ static void BattleScenarioMain_PrintCast(BattleScenarioWork *work, BOOL update) 
 
     int ability = work->mons[work->castIndex].ability;
     StrBuf *abilityString =
-        GFL_MsgDataLoadStrbufNew(work->msgData[0], sBattleScenarioCastMessages[CAST_MESSAGE_ABILITY]);
-    loadAbilityNameToStrbuf(work->wordSet, 0, ability);
-    GFL_WordSetFormatStrbuf(work->wordSet, buffer, abilityString);
+        GFL_MessageDataLoadStringBufferNew(work->msgData[0], sBattleScenarioCastMessages[CAST_MESSAGE_ABILITY]);
+    loadAbilityNameToStringBuffer(work->wordSet, 0, ability);
+    GFL_WordSetFormatStringBuffer(work->wordSet, buffer, abilityString);
     BattleScenarioGraphic_Print(work, 10, 0, 0, buffer, PRINT_ALIGN_LEFT, TEXT_COLOR, FALSE, FALSE);
-    GFL_StrBufFree(abilityString);
-    GFL_StrBufFree(buffer);
+    GFL_StringBufFree(abilityString);
+    GFL_StringBufFree(buffer);
 }
 
 // Shows the icon of the shown Pokémon, and the icons of its types and of its moves' types
@@ -1354,7 +1360,7 @@ static void BattleScenarioMain_UpdateCastActors(BattleScenarioWork *work, BOOL u
     int type1;
     BOOL visible;
 
-    PokeParty_GetPkm(work->param->party, work->castIndex);
+    PokemonParty_GetPkm(work->param->party, work->castIndex);
     for (i = 0; i < 6; i++) {
         BOOL shown;
 
@@ -1442,17 +1448,17 @@ static void BattleScenarioMain_ReadCast(BattleScenarioWork *work) {
         }
     }
     for (i = 0; i < work->castCount; i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(work->param->party, i);
+        PartyPkm *pkm = PokemonParty_GetPkm(work->param->party, i);
 
-        work->mons[i].species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-        work->mons[i].sex = PokeParty_GetSex(pkm);
-        work->mons[i].level = PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
-        work->mons[i].item = PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
-        work->mons[i].ability = PokeParty_GetParam(pkm, PKM_PARAM_ABILITY, NULL);
-        work->mons[i].type1 = PokeParty_GetParam(pkm, PKM_PARAM_TYPE1, NULL);
-        work->mons[i].type2 = PokeParty_GetParam(pkm, PKM_PARAM_TYPE2, NULL);
+        work->mons[i].species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+        work->mons[i].sex = PokemonParty_GetSex(pkm);
+        work->mons[i].level = PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+        work->mons[i].item = PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
+        work->mons[i].ability = PokemonParty_GetParam(pkm, PKM_PARAM_ABILITY, NULL);
+        work->mons[i].type1 = PokemonParty_GetParam(pkm, PKM_PARAM_TYPE1, NULL);
+        work->mons[i].type2 = PokemonParty_GetParam(pkm, PKM_PARAM_TYPE2, NULL);
         for (j = 0; j < 4; j++) {
-            work->mons[i].moves[j] = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + j, NULL);
+            work->mons[i].moves[j] = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + j, NULL);
             if (work->mons[i].moves[j] != 0) {
                 work->mons[i].moveTypes[j] = PML_MoveGetParam(work->mons[i].moves[j], MOVE_PARAM_TYPE);
             }
@@ -1488,30 +1494,30 @@ static void BattleScenarioMain_PrintLabels(BattleScenarioWork *work, int page) {
             align = PRINT_ALIGN_CENTER;
             x = TEXT_X_CENTER;
         }
-        str = GFL_MsgDataLoadStrbufNew(work->msgData[msgData], sBattleScenarioLabelMessages[label]);
+        str = GFL_MessageDataLoadStringBufferNew(work->msgData[msgData], sBattleScenarioLabelMessages[label]);
         BattleScenarioGraphic_Print(work, window, x, 0, str, align, color, FALSE, FALSE);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
     }
 }
 
 // Counts the script's scenes, which end at the first that asks for nothing
 static void BattleScenarioMain_CountScriptLines(BattleScenarioWork *work) {
-    StrBuf *end = GFL_MsgDataLoadStrbufNew(work->msgData[1], SCRIPT_MESSAGE_END);
+    StrBuf *end = GFL_MessageDataLoadStringBufferNew(work->msgData[1], SCRIPT_MESSAGE_END);
     int i;
     int count = 0;
 
     for (i = 0; i < SCRIPT_LINE_MAX; i++, count++) {
-        StrBuf *str =
-            GFL_MsgDataLoadStrbufNew(work->msgData[1], i + sBattleScenarioScriptMessages[SCRIPT_MESSAGE_ORDERS]);
+        StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData[1],
+                                                         i + sBattleScenarioScriptMessages[SCRIPT_MESSAGE_ORDERS]);
 
-        if (GFL_StrBufCmp(end, str) == TRUE) {
-            GFL_StrBufFree(str);
+        if (GFL_StringBufCmp(end, str) == TRUE) {
+            GFL_StringBufFree(str);
             break;
         }
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
     }
     work->scriptLines = count;
-    GFL_StrBufFree(end);
+    GFL_StringBufFree(end);
 }
 
 // Greys out the arrows that lead nowhere from the page shown; apply sets their animations at once

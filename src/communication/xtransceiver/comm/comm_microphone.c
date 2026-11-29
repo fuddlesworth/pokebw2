@@ -176,7 +176,7 @@ u32 XtransceiverCommMicrophone_Decode(CtvtMic *work, const s8 *src, s16 *dst, u3
 static void XtransceiverCommMicrophone_AllocChannel(CtvtMic *work, HeapID heapId) {
     work->channel = NNS_SndWaveOutAllocChannel(XTRANSCEIVER_COMM_MICROPHONE_WAVE_CHANNEL);
     // "Failed to get a wave handle!!"
-    GFL_ASSERT_MSG(
+    GFL_ASSERT_MESSAGE(
         work->channel != NULL,
         "Wave\x83\x6e\x83\x93\x83\x68\x83\x8b\x82\xcc\x8a\x6d\x95\xdb\x82\xc9\x8e\xb8\x94\x73\x81\x49\x81\x49\n");
     work->playing = FALSE;

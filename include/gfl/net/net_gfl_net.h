@@ -65,10 +65,10 @@ typedef struct {
     // Where the wireless signal icon is
     u16 iconX;
     u16 iconY;
-    u8 maxConnectNum;
+    u8 maxConnectNumber;
     // The largest packet
     u8 maxSendSize;
-    // A general count, not one meaning: GflNet_GetFriendListNum returns it as the Wi-Fi friend list's size,
+    // A general count, not one meaning: GflNet_GetFriendListNumber returns it as the Wi-Fi friend list's size,
     // and wih_dwc.c loops over the beacons by it. The games set 2, 4, 8, 10 or 16, so no single name fits
     u8 unk62;
     u8 padding63;
@@ -127,10 +127,10 @@ enum {
 };
 
 // What the network device does, wireless or Wi-Fi; the code calls each through GFLNetSys
-typedef BOOL (*GFLNetRecvFunc)(u16 netId, u8 *data, u16 size);
+typedef BOOL (*GFLNetRecvFunction)(u16 netId, u8 *data, u16 size);
 // Whether the infrared device links with a machine of the peer's game code
 typedef BOOL (*GFLNetPeerFilter)(int gameCode, int peerGameCode);
-typedef BOOL (*GFLNetSendDoneFunc)(BOOL ok);
+typedef BOOL (*GFLNetSendDoneFunction)(BOOL ok);
 
 typedef struct {
     // Prepares the device before its heap is made (the Wi-Fi library's start)
@@ -168,8 +168,8 @@ typedef struct {
     BOOL (*isDataSharing)(void);
     BOOL (*stepDataSharing)(u8 *data);
     u8 *(*getRecvData)(int netId);
-    BOOL (*send)(u8 *data, int size, int unused, GFLNetSendDoneFunc callback);
-    BOOL (*setRecvCallback)(GFLNetRecvFunc callback);
+    BOOL (*send)(u8 *data, int size, int unused, GFLNetSendDoneFunction callback);
+    BOOL (*setRecvCallback)(GFLNetRecvFunction callback);
     BOOL (*isRunning)(void);
     BOOL (*isConnected)(void);
     // Whether the device has ended, and whether it is idle, ready to start again
@@ -243,9 +243,9 @@ BOOL NetCommand_IsForThisMachine(int netId);
 // wfc_user_info_warning.c's and error_window_screen.c's window) and in ARCID_ASSERT_WINDOW_GRA (net_err.c's for a
 // failed assertion)
 enum {
-    ERROR_WINDOW_GRA_PLTT,
-    ERROR_WINDOW_GRA_CHAR,
-    ERROR_WINDOW_GRA_SCRN,
+    ERROR_WINDOW_GRAPHIC_PLTT,
+    ERROR_WINDOW_GRAPHIC_CHAR,
+    ERROR_WINDOW_GRAPHIC_SCRN,
 };
 
 // Creates the network's heap, and the buffers the error screen saves the display in
@@ -283,27 +283,27 @@ void GFL_NetErrShowScreen(void);
 // Whether the error was handled, after shutting the connection down
 BOOL GFL_NetErrShutdown(void);
 void GFL_NetErrClear(void);
-// WihDwc_GetStatus found a friend invitation.
+// WirelessScanDwc_GetStatus found a friend invitation.
 #define WIHDWC_STATUS_FRIEND_INVITE 0x8
 // The state of the wireless connections, as bits: 0x2 a local wireless one, 0x3c the signal, 0x3c0 Wi-Fi
-u32 WihDwc_GetStatus(WifiList *wifiList);
-WihDwcWork *WihDwc_Create(int num, HeapID heapId);
-void WihDwc_Destroy(WihDwcWork *work);
-void WihDwc_TickTimers(void);
+u32 WirelessScanDwc_GetStatus(WifiList *wifiList);
+WihDwcWork *WirelessScanDwc_Create(int num, HeapID heapId);
+void WirelessScanDwc_Destroy(WihDwcWork *work);
+void WirelessScanDwc_TickTimers(void);
 void GFL_NetErrAbort(void);
 void GFL_NetErrRecord(void);
 // Shows the error screen for an assertion that failed
-void AssertFailErrorDisp(void);
+void AssertFailErrorDisplay(void);
 // The wireless signal level of the DS Download Play, and the record of the best level a scan saw, which it sets and
 // clears
-u16 WihDwc_GetLinkLevel(void);
-void WihDwc_SetBestLinkLevel(u8 linkLevel);
-void WihDwc_OnParentNotFound(void);
+u16 WirelessScanDwc_GetLinkLevel(void);
+void WirelessScanDwc_SetBestLinkLevel(u8 linkLevel);
+void WirelessScanDwc_OnParentNotFound(void);
 
 // The device table for a GFL_NET_TYPE_*, from outside the library
 const GFLNetDevTable *NetDefine_LoadDevice(int type);
 void NetDefine_UnloadDevice(int type);
-// GFL_SndBGMSetVolume, unless a connection is up and overlay 11's DWCRap_IsVoiceChatEnabled returns TRUE
+// GFL_SoundBGMSetVolume, unless a connection is up and overlay 11's DWCRap_IsVoiceChatEnabled returns TRUE
 void NetBgmVolume_Set(u16 trackMask, s32 volume);
 
 // net.c: starts and ends the network, and passes calls to the device and the other parts of the library
@@ -369,13 +369,13 @@ u8 GFL_NetGetGameCommandBase(void);
 BOOL GflNet_IsWifiGameKind(void);
 int GFL_NetGetUserData(void);
 int GFL_NetGetFriendData(void);
-u8 GflNet_GetFriendListNum(void);
+u8 GflNet_GetFriendListNumber(void);
 void GFL_NetSetMPSendEnabled(BOOL enabled);
 // The game's work, which the callbacks get
 void *GFL_NetGetWork(void);
 void GFL_NetSetWork(void *work);
 // The number of machines, and the size of each machine's data in a packet
-int GFL_NetGetMaxConnectNum(void);
+int GFL_NetGetMaxConnectNumber(void);
 int GFL_NetGetMaxSendSize(void);
 u16 GFL_NetGetParentPacketSize(void);
 void GFL_NetNotifyChildConnect(void);
@@ -394,7 +394,7 @@ void GFL_NetSetInitData(const GFLNetInitData *pNetInit);
 void GFL_NetClearCallbacks(void);
 BOOL GFL_NetHasError(void);
 void GFL_NetMoveIcon(int x, int y);
-void GFL_NetResetIconPos(void);
+void GFL_NetResetIconPosition(void);
 void GFL_NetSetRejectNegotiated(BOOL reject);
 
 #endif // POKEBW2_GFL_NET_NET_GFL_NET_H

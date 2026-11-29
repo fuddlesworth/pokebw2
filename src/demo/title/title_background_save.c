@@ -101,19 +101,19 @@ u32 SaveControlInterrupt_Update(SaveControlInterrupt *interrupt) {
     return SAVE_RESULT_CONTINUE;
 }
 
-void SaveControlIntr_Pause(SaveControlInterrupt *interrupt) {
+void SaveControlInterrupt_Pause(SaveControlInterrupt *interrupt) {
     if (interrupt->state != STATE_DONE) {
         interrupt->pauseRequested = TRUE;
     }
 }
 
-void SaveControlIntr_Resume(SaveControlInterrupt *interrupt) {
+void SaveControlInterrupt_Resume(SaveControlInterrupt *interrupt) {
     if (interrupt->state != STATE_DONE) {
         interrupt->pauseRequested = FALSE;
     }
 }
 
-BOOL SaveControlIntr_IsPausedOrDone(SaveControlInterrupt *interrupt) {
+BOOL SaveControlInterrupt_IsPausedOrDone(SaveControlInterrupt *interrupt) {
     if (interrupt->disabled == TRUE || interrupt->state == STATE_DONE) {
         return TRUE;
     }

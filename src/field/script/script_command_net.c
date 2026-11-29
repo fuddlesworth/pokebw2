@@ -66,7 +66,7 @@ BOOL ScriptCommand_Net_NetConnectGTSNegotiation(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
-    ScriptWork_CallEvent(
-        work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_ID(1), EventGtsNego_CreateFromArgs, GSYS_GetField(gsys)));
+    ScriptWork_CallEvent(work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_ID(1), EventGtsNegotiation_CreateFromArgs,
+                                                               GSYS_GetField(gsys)));
     return TRUE;
 }

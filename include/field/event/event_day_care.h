@@ -12,8 +12,8 @@
 typedef struct {
     GameSystem *gsys;
     Field *field;
-    PokeListParam *partyParam;
-    PStatusParam *summaryParam;
+    PokemonListParam *partyParam;
+    PokemonStatusParam *summaryParam;
     u16 *result;
 } DayCarePokemonSelectWork;
 

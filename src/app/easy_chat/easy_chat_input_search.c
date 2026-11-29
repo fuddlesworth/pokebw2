@@ -53,20 +53,20 @@ PMSISearch *EasyChatInputSearch_Create(const PMSInputWork *mwk, const PMSInputDa
     EasyChatInputSearch_Reset(ss);
     for (i = 0; i < EASY_CHAT_INPUT_INITIAL_COUNT; i++) {
         ss->msgData[i] =
-            GFL_MsgSysLoadData(TRUE, ARCID_SYSTEM_MESSAGE, sEasyChatInputSearchInitialMessageFiles[i], heapId);
+            GFL_MessageSystemLoadData(TRUE, ARCID_SYSTEM_MESSAGE, sEasyChatInputSearchInitialMessageFiles[i], heapId);
     }
     ss->search = MessageSearch_Create(ss->msgData, EASY_CHAT_INPUT_INITIAL_COUNT, ss->heapId);
-    ss->inputString = GFL_StrBufCreate(27, heapId);
+    ss->inputString = GFL_StringBufCreate(27, heapId);
     return ss;
 }
 
 void EasyChatInputSearch_Delete(PMSISearch *ss) {
     int i;
 
-    GFL_StrBufFree(ss->inputString);
+    GFL_StringBufFree(ss->inputString);
     MessageSearch_Free(ss->search);
     for (i = 0; i < EASY_CHAT_INPUT_INITIAL_COUNT; i++) {
-        GFL_MsgDataFree(ss->msgData[i]);
+        GFL_MessageDataFree(ss->msgData[i]);
     }
     GFL_HeapFree(ss);
 }
@@ -111,13 +111,13 @@ void EasyChatInputSearch_GetInputString(PMSISearch *ss, StrBuf *buf) {
 
     for (i = 0; i < EASY_CHAT_INPUT_SEARCH_INPUT_MAX; i++) {
         if (ss->input[i] == EASY_CHAT_INPUT_SEARCH_INPUT_NONE) {
-            str[i] = GFL_StrBufGetTerminator();
+            str[i] = GFL_StringBufGetTerminator();
             break;
         }
         str[i] = EasyChatInputInitial_GetCode(ss->input[i]);
     }
-    str[EASY_CHAT_INPUT_SEARCH_INPUT_MAX] = GFL_StrBufGetTerminator();
-    GFL_StrBufLoadString(buf, str);
+    str[EASY_CHAT_INPUT_SEARCH_INPUT_MAX] = GFL_StringBufGetTerminator();
+    GFL_StringBufLoadString(buf, str);
 }
 
 BOOL EasyChatInputSearch_Search(PMSISearch *ss) {
@@ -130,10 +130,10 @@ BOOL EasyChatInputSearch_Search(PMSISearch *ss) {
         ss->resultCount = 0;
         return FALSE;
     }
-    GFL_StrBufClear(ss->inputString);
+    GFL_StringBufClear(ss->inputString);
     EasyChatInputSearch_GetInputString(ss, ss->inputString);
     if (initial == EASY_CHAT_INPUT_INITIAL_COUNT - 1) {
-        count = GFL_MsgDataGetLineCount(ss->msgData[initial]);
+        count = GFL_MessageDataGetLineCount(ss->msgData[initial]);
         u32 n = 0;
         u16 words[EASY_CHAT_INPUT_SEARCH_RESULT_MAX + 1] = { 0 };
 

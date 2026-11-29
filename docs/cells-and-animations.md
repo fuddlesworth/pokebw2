@@ -219,7 +219,7 @@ The quads that MULTI_CELL_SPRITE draws for each cell, and which nodes keep movin
 | `quad` | Where the cell is drawn (`x`, `y`, `width`, `height`) and where it is in `front.png` or `back.png` (`s`, `t`, the top left corner) |
 | `quad2` | A second quad, drawn before the first, or after it when the sprite is drawn reversed; left out when it is all 0 |
 | `idle_nodes` | The nodes that keep animating during the idle animation, or `null` for none at all |
-| `unknown` | A byte that `MCSSSys_GetStopCellFlags` returns to the battle, whose meaning isn't known yet |
+| `unknown` | A byte that `MultiCellSpriteSystem_GetStopCellFlags` returns to the battle, whose meaning isn't known yet |
 
 The image is 256×128 pixels, so `s` and `t` stay below 1048576 and 524288.
 

@@ -37,7 +37,7 @@ typedef struct {
     s16 wait;
 } ActorWaitWork;
 
-#define RES_NONE 0xffff
+#define RESOURCE_NONE 0xffff
 
 static void FieldActorG3DSystem_InitEntries(ActorG3DSystem *sys, HeapID heapId);
 static void FieldActorG3DSystem_FreeEntries(ActorG3DSystem *sys);
@@ -109,7 +109,7 @@ static void FieldActorG3DSystem_InitEntries(ActorG3DSystem *sys, HeapID heapId) 
 
     sys->entries = GFL_HeapAllocate(heapId, sys->count * sizeof(ActorG3DEntry), TRUE, "fldmmdl_g3dobj.c", 127);
     for (i = 0; i < sys->count; i++) {
-        sys->entries[i].objCode = RES_NONE;
+        sys->entries[i].objCode = RESOURCE_NONE;
     }
 }
 
@@ -118,7 +118,7 @@ static void FieldActorG3DSystem_FreeEntries(ActorG3DSystem *sys) {
     ActorG3DEntry *entry = sys->entries;
 
     for (i = 0; i < sys->count; i++, entry++) {
-        if (entry->objCode != RES_NONE) {
+        if (entry->objCode != RESOURCE_NONE) {
             FieldG3DObjSystem_FreeResourceGroup(sys->objSystem, entry->resourceGroup);
         }
     }
@@ -130,7 +130,7 @@ static u16 FieldActorG3DSystem_RegistObj(ActorG3DSystem *sys, u16 objCode, u16 r
     ActorG3DEntry *entry = sys->entries;
 
     for (i = 0; i < sys->count; i++, entry++) {
-        if (entry->objCode == RES_NONE) {
+        if (entry->objCode == RESOURCE_NONE) {
             entry->objCode = objCode;
             entry->resourceGroup = resourceGroup;
             return i;
@@ -148,7 +148,7 @@ static u16 FieldActorG3DSystem_FindResourceGroup(ActorG3DSystem *sys, u16 objCod
             return entry->resourceGroup;
         }
     }
-    return RES_NONE;
+    return RESOURCE_NONE;
 }
 
 static u16 FieldActorSystem_SetupG3DObj(MMSys *system, ActorG3DSystem *sys, u16 objCode,
@@ -159,15 +159,15 @@ static u16 FieldActorSystem_SetupG3DObj(MMSys *system, ActorG3DSystem *sys, u16 
     u16 resourceGroup;
 
     FieldG3DObjResourceRequest_Clear(&req);
-    if (group->resource1 != RES_NONE) {
+    if (group->resource1 != RESOURCE_NONE) {
         FieldG3DObjResourceRequest_SetModel(&req, arc, group->resource1);
     }
-    if (group->resource2 != RES_NONE) {
+    if (group->resource2 != RESOURCE_NONE) {
         FieldG3DObjResourceRequest_SetModel(&req, arc, group->resource2);
     }
     FieldG3DObjResourceRequest_SetAnimArc(&req, arc);
     for (i = 0; i < 3; i++) {
-        if (group->animations[i] != RES_NONE) {
+        if (group->animations[i] != RESOURCE_NONE) {
             FieldG3DObjResourceRequest_AddAnim(&req, group->animations[i]);
         }
     }
@@ -183,7 +183,7 @@ static void FieldActorG3DSystem_UnloadObjCode(ActorG3DSystem *sys, u16 objCode) 
     for (i = 0; i < sys->count; i++, entry++) {
         if (entry->objCode == objCode) {
             FieldG3DObjSystem_FreeResourceGroup(sys->objSystem, entry->resourceGroup);
-            entry->objCode = RES_NONE;
+            entry->objCode = RESOURCE_NONE;
             return;
         }
     }
@@ -195,7 +195,7 @@ u16 FieldActorG3DSystem_AddObj(FieldActor *actor) {
     ActorG3DSystem *sys = FieldActorSystem_GetActorG3DSystem(system);
     u16 resourceGroup = FieldActorG3DSystem_FindResourceGroup(sys, info->uid);
 
-    if (resourceGroup == RES_NONE) {
+    if (resourceGroup == RESOURCE_NONE) {
         resourceGroup = FieldActorSystem_SetupG3DObj(system, sys, info->uid, GetNPCMdlInfoG3DRscGroup(info));
     }
     return FieldG3DObjSystem_AddObj(sys->objSystem, resourceGroup, 0, NULL);
@@ -203,7 +203,7 @@ u16 FieldActorG3DSystem_AddObj(FieldActor *actor) {
 
 void FieldActorG3DSystem_DelObj(FieldActor *actor, u16 objIdx) {
     ActorG3DSystem *sys = FieldActorSystem_GetActorG3DSystem(GetActorMModelSystem(actor));
-    u16 objCode = FldAct_GetObjCode(actor);
+    u16 objCode = FieldActor_GetObjCode(actor);
 
     FieldG3DObjSystem_FreeObj(sys->objSystem, objIdx);
     if (!FieldActor_CheckObjCodeShared(actor, objCode)) {
@@ -240,7 +240,7 @@ u8 RailActor_GetDirectionByAngle(FieldActor *actor, int angle) {
     VecFx16 vec;
     int diff;
 
-    RailActor_GetDrawOffsetByDirection(actor, GetActorFaceDir(actor), &vec);
+    RailActor_GetDrawOffsetByDirection(actor, GetActorFaceDirection(actor), &vec);
     vec.y = 0;
     VEC_Fx16Normalize(&vec, &vec);
     diff = FX_Atan2Idx(vec.x, vec.z) - angle;
@@ -751,7 +751,7 @@ static void RailActorActionCommand_InitJump(FieldActor *actor, u32 dir, u32 spee
     FieldActor_SetDrawStatus(actor, drawStatus);
     FieldActor_NextActionCommandState(actor);
     if (se != 0) {
-        GFL_SndSEPlay(se);
+        GFL_SoundSEPlay(se);
     }
 }
 

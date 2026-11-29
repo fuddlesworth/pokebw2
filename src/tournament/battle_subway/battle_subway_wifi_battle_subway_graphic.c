@@ -39,9 +39,9 @@ static void WifiBSubwayBG_Init(WifiBSubwayBG *bg, HeapID heapId);
 static void WifiBSubwayBG_Free(WifiBSubwayBG *bg);
 static void WifiBSubwayBG_VBlank(WifiBSubwayBG *bg);
 
-static const BGSysLCDConfig sWifiBSubwayLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static const BGSystemLCDConfig sWifiBSubwayLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
-static const BGSysVRAMConfig sWifiBSubwayVRAMConfig = {
+static const BGSystemVRAMConfig sWifiBSubwayVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -99,12 +99,12 @@ WifiBSubwayGraphic *WifiBSubwayGraphic_Create(u32 layout, HeapID heapId) {
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sWifiBSubwayVRAMConfig);
-    GFL_BGSysSetDisplayLayout(layout);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sWifiBSubwayVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(layout);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     WifiBSubwayBG_Init(&graphic->bg, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(WifiBSubwayGraphic_VBlank, graphic, 0);
@@ -133,13 +133,13 @@ static void WifiBSubwayBG_Init(WifiBSubwayBG *bg, HeapID heapId) {
     u32 i;
 
     MI_CpuFill8(bg, 0, sizeof(WifiBSubwayBG));
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sWifiBSubwayLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sWifiBSubwayLCDConfig);
     for (i = 0; i < NELEMS(sWifiBSubwayBGSetups); i++) {
-        GFL_BGSysCreateBG(sWifiBSubwayBGSetups[i].bg, &sWifiBSubwayBGSetups[i].setup, sWifiBSubwayBGSetups[i].mode);
-        GFL_BGSysClearBG(sWifiBSubwayBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sWifiBSubwayBGSetups[i].bg, sWifiBSubwayBGSetups[i].enabled);
+        GFL_BGSystemCreateBG(sWifiBSubwayBGSetups[i].bg, &sWifiBSubwayBGSetups[i].setup, sWifiBSubwayBGSetups[i].mode);
+        GFL_BGSystemClearBG(sWifiBSubwayBGSetups[i].bg);
+        GFL_BGSystemSetBGEnabled(sWifiBSubwayBGSetups[i].bg, sWifiBSubwayBGSetups[i].enabled);
     }
 }
 
@@ -147,13 +147,13 @@ static void WifiBSubwayBG_Free(WifiBSubwayBG *bg) {
     u32 i;
 
     for (i = 0; i < NELEMS(sWifiBSubwayBGSetups); i++) {
-        GFL_BGSysReleaseBG(sWifiBSubwayBGSetups[i].bg);
+        GFL_BGSystemReleaseBG(sWifiBSubwayBGSetups[i].bg);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     MI_CpuFill8(bg, 0, sizeof(WifiBSubwayBG));
 }
 
 static void WifiBSubwayBG_VBlank(WifiBSubwayBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }

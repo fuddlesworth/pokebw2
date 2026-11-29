@@ -161,7 +161,7 @@ static BOOL WifiLogin_IsInputPressed(WifiLoginWork *work) {
     if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
         return TRUE;
     }
-    if (work->param->displayStyle != WIFILOGIN_DISP_STYLE_PDWACC && GFL_HIDIsTouchPressed()) {
+    if (work->param->displayStyle != WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT && GFL_HIDIsTouchPressed()) {
         return TRUE;
     }
     return FALSE;
@@ -224,7 +224,7 @@ static void WifiLogin_StateWaitMessageEnd(WifiLoginWork *work) {
 static void WifiLogin_StateWaitInputThenExit(WifiLoginWork *work) {
     if (WifiLogin_IsInputPressed(work)) {
         WifiLoginMessage_ClearNotice(work->msg);
-        if (work->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC) {
+        if (work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
             WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MESSAGE);
         }
         if (work->param->buffer != NULL) {
@@ -331,7 +331,7 @@ static void WifiLogin_StateWaitConfirmStart(WifiLoginWork *work) {
             WifiLogin_SetState(work, WifiLogin_StateRunCallback);
         }
         WifiLoginMessage_ClearNotice(work->msg);
-        if (work->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC) {
+        if (work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
             WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MESSAGE);
         }
         WifiLoginMessage_FreeMenu(work->menu);
@@ -352,7 +352,7 @@ static void WifiLogin_StateWaitConfirmRetry(WifiLoginWork *work) {
         WifiLoginMessage_ClearWindow(work->msg);
         WifiLoginMessage_FreeMenu(work->menu);
         work->menu = NULL;
-        if (work->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC) {
+        if (work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
             WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MESSAGE);
         }
     }
@@ -361,7 +361,7 @@ static void WifiLogin_StateWaitConfirmRetry(WifiLoginWork *work) {
 static void WifiLogin_StateOpenConfirmStart(WifiLoginWork *work) {
     if (GFL_WipeIsFinished() && WifiLoginMessage_IsDone(work->msg)) {
         work->menu = WifiLoginMessage_CreateMenu(work->msg, WIFILOGIN_MENU_LAYOUT_LOW,
-                                                 work->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC, 0);
+                                                 work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT, 0);
         WifiLogin_SetState(work, WifiLogin_StateWaitConfirmStart);
     }
 }
@@ -370,7 +370,7 @@ static void WifiLogin_StateOpenConfirmError(WifiLoginWork *work) {
     if (GFL_WipeIsFinished()) {
         WifiLoginMessage_ClearTitle(work->msg);
         work->menu = WifiLoginMessage_CreateMenu(work->msg, WIFILOGIN_MENU_LAYOUT_LOW,
-                                                 work->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC, 0);
+                                                 work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT, 0);
         WifiLogin_SetState(work, WifiLogin_StateWaitConfirmRetry);
     }
 }
@@ -410,7 +410,7 @@ static BOOL WifiLogin_CheckNetError(WifiLoginWork *work) {
 static void WifiLogin_StateOpenYesNumber(WifiLoginWork *work) {
     if (GFL_WipeIsFinished() && WifiLoginMessage_IsDone(work->msg)) {
         work->menu = WifiLoginMessage_CreateMenu(work->msg, WIFILOGIN_MENU_LAYOUT_HIGH,
-                                                 work->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC, 0);
+                                                 work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT, 0);
         WifiLogin_SetState(work, WifiLogin_StateWaitConfirmRetry);
     }
 }
@@ -431,7 +431,7 @@ static void WifiLogin_StateWaitResetConfirm(WifiLoginWork *work) {
             WifiLogin_SetState(work, WifiLogin_StateCheckStart);
         }
         WifiLoginMessage_ClearNotice(work->msg);
-        if (work->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC) {
+        if (work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
             WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MESSAGE);
         }
         WifiLoginMessage_FreeMenu(work->menu);
@@ -441,7 +441,7 @@ static void WifiLogin_StateWaitResetConfirm(WifiLoginWork *work) {
 
 static void WifiLogin_StateOpenResetConfirm(WifiLoginWork *work) {
     work->menu = WifiLoginMessage_CreateMenu(work->msg, WIFILOGIN_MENU_LAYOUT_LOW,
-                                             work->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC, 1);
+                                             work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT, 1);
     WifiLogin_SetState(work, WifiLogin_StateWaitResetConfirm);
 }
 
@@ -450,7 +450,7 @@ static void WifiLogin_StateWaitProfileConfirm(WifiLoginWork *work) {
         u8 answer = WifiLoginMessage_GetMenuAnswer(work->menu);
 
         WifiLoginMessage_ClearNotice(work->msg);
-        if (work->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC) {
+        if (work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
             WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MESSAGE);
         }
         WifiLoginMessage_FreeMenu(work->menu);
@@ -479,7 +479,7 @@ static void WifiLogin_StateWaitProfileConfirm(WifiLoginWork *work) {
 
 static void WifiLogin_StateOpenProfileConfirm(WifiLoginWork *work) {
     work->menu = WifiLoginMessage_CreateMenu(work->msg, WIFILOGIN_MENU_LAYOUT_LOW,
-                                             work->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC, 1);
+                                             work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT, 1);
     WifiLogin_SetState(work, WifiLogin_StateWaitProfileConfirm);
 }
 
@@ -493,7 +493,7 @@ static void WifiLogin_StateWaitFixConfirm(WifiLoginWork *work) {
         } else {
             work->param->result = WIFILOGIN_RESULT_FAILED;
             WifiLoginMessage_ClearNotice(work->msg);
-            if (work->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC) {
+            if (work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
                 WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MESSAGE);
             }
             WifiLogin_SetState(work, WifiLogin_StateRunCallback);
@@ -505,7 +505,7 @@ static void WifiLogin_StateWaitFixConfirm(WifiLoginWork *work) {
 
 static void WifiLogin_StateOpenFixConfirm(WifiLoginWork *work) {
     work->menu = WifiLoginMessage_CreateMenu(work->msg, WIFILOGIN_MENU_LAYOUT_LOW,
-                                             work->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC, 1);
+                                             work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT, 1);
     WifiLogin_SetState(work, WifiLogin_StateWaitFixConfirm);
 }
 
@@ -615,8 +615,8 @@ static void WifiLogin_StateRunCallback(WifiLoginWork *work) {
 
 static void WifiLogin_StateStartFadeOut(WifiLoginWork *work) {
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, work->heapId);
-    if (work->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC && work->param->keepBgm == 0) {
-        GFL_SndBGMFadeOut(8);
+    if (work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT && work->param->keepBgm == 0) {
+        GFL_SoundBGMFadeOut(8);
     }
     WifiLogin_SetState(work, WifiLogin_StateWaitFadeOut);
 }
@@ -653,9 +653,9 @@ static BOOL WifiLoginProc_Init(GameProc *proc, u32 *state, void *param, void *wo
     WifiLoginParam *loginParam = param;
     WifiLoginWork *wk;
 
-    GFL_ASSERT_MSG(loginParam->serviceId != WIFILOGIN_SERVICE_NONE,
-                   "\x83\x51\x81\x5b\x83\x80\x83\x54\x81\x5b\x83\x72\x83\x58ID\x82\xf0\x93\xfc"
-                   "\x82\xea\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\n");
+    GFL_ASSERT_MESSAGE(loginParam->serviceId != WIFILOGIN_SERVICE_NONE,
+                       "\x83\x51\x81\x5b\x83\x80\x83\x54\x81\x5b\x83\x72\x83\x58ID\x82\xf0\x93\xfc"
+                       "\x82\xea\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\n");
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFILOGIN, 0x18000);
     wk = GFL_ProcInitSubsystem(proc, sizeof(WifiLoginWork), HEAPID_WIFILOGIN);
     MI_CpuFill8(wk, 0, sizeof(WifiLoginWork));
@@ -674,13 +674,13 @@ static BOOL WifiLoginProc_Init(GameProc *proc, u32 *state, void *param, void *wo
         GFL_NetErrClear();
     }
     WifiLogin_SetState(wk, WifiLogin_StateCheckStart);
-    if (wk->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC) {
+    if (wk->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
         WifiLoginMessage_PrintTitle(wk->msg, WIFILOGIN_TITLE_MESSAGE);
         if (wk->param->keepBgm == 0) {
-            GFL_SndBGMPlay(SEQ_BGM_WIFI_ACCESS, SND_CHANNEL_MASK_ALL);
+            GFL_SoundBGMPlay(SEQ_BGM_WIFI_ACCESS, SND_CHANNEL_MASK_ALL);
         }
     } else if (wk->param->keepBgm == 0) {
-        GFL_SndBGMPlay(SEQ_BGM_GAME_SYNC, SND_CHANNEL_MASK_ALL);
+        GFL_SoundBGMPlay(SEQ_BGM_GAME_SYNC, SND_CHANNEL_MASK_ALL);
     }
     return TRUE;
 }
@@ -704,7 +704,7 @@ static BOOL WifiLoginProc_Main(GameProc *proc, u32 *state, void *param, void *wo
 static BOOL WifiLoginProc_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     WifiLoginWork *wk = work;
 
-    GFL_BGSysReleaseBG(7);
+    GFL_BGSystemReleaseBG(7);
     WifiLoginMessage_Free(wk->msg);
     WifiLoginDisplay_Free(wk->disp);
     GFL_ProcReleaseSubsystem(proc);

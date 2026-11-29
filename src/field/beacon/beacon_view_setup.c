@@ -133,14 +133,14 @@ BeaconViewWork *BeaconView_Create(GameSystem *gsys, FieldSubscreen *parent) {
     work->gsys = gsys;
     work->gameData = GSYS_GetGameData(gsys);
     work->field = GSYS_GetField(gsys);
-    work->dispControl = FieldG2D_GetDispControl(work->field);
+    work->dispControl = FieldG2D_GetDisplayControl(work->field);
     work->festival = GSYS_GetLinkFestival(gsys);
-    work->missionConfig = GetFestMissionCfg(work->festival);
+    work->missionConfig = GetFunfestMissionCfg(work->festival);
     work->parent = parent;
     work->heapId = HEAPID_FIELD_MENU;
-    work->resourceHeapId = HEAPID_FIELDMAP;
+    work->resourceHeapId = HEAPID_FIELD_MAP;
     work->tmpHeapId = HEAPID_FIELD_MENU | HEAPID_TAIL_BIT;
-    work->arc = GFL_ArcSysCreateFileHandle(ARCID_BEACON, work->heapId);
+    work->arc = GFL_ArcSystemCreateFileHandle(ARCID_BEACON, work->heapId);
     BeaconView_InitData(work);
     BeaconView_InitSystems(work);
     BeaconView_InitBG(work, work->arc);
@@ -152,7 +152,7 @@ BeaconViewWork *BeaconView_Create(GameSystem *gsys, FieldSubscreen *parent) {
 }
 
 void BeaconView_Free(BeaconViewWork *work) {
-    GFL_TCBExMgrFreeTasks(work->tcbManager);
+    GFL_TCBExManagerFreeTasks(work->tcbManager);
     BeaconView_FreeWins(work);
     BeaconView_FreeActors(work);
     BeaconView_FreeResources(work);
@@ -180,7 +180,7 @@ GameEvent *BeaconView_CreateEvent(BeaconViewWork *work, BOOL enabled) {
     }
     switch (work->eventRequest) {
     case BEACON_VIEW_EVENT_MENU_COMM:
-        Intrude_SetCompleted(work->commSys);
+        Intrude_SetCompleted(work->commSystem);
         // fallthrough
     case BEACON_VIEW_EVENT_MENU:
     case BEACON_VIEW_EVENT_MENU_WIFI:
@@ -254,11 +254,11 @@ GameEvent *BeaconView_CreateEvent(BeaconViewWork *work, BOOL enabled) {
         MI_CpuFill8(&args, 0, sizeof(args));
         args.config = work->mission;
         args.joined = TRUE;
-        event =
-            GameEvent_CreateOverlayDelegate(work->gsys, OVERLAY_FUNFEST_MISSION, EventFestMissionStart_Create, &args);
+        event = GameEvent_CreateOverlayDelegate(work->gsys, OVERLAY_FUNFEST_MISSION, EventFunfestMissionStart_Create,
+                                                &args);
         event = BeaconView_CreateWaitEvent(work, event, EVENT_WAIT_MENU_BUTTON,
                                            (u32)BeaconViewMenu_GetButton(work->menu, BEACON_VIEW_MISSION_JOIN));
-        ClearFesMissionCfg(&work->mission);
+        ClearFunfestMissionCfg(&work->mission);
         break;
     }
     case BEACON_VIEW_EVENT_MISSION_MESSAGE: {
@@ -268,15 +268,15 @@ GameEvent *BeaconView_CreateEvent(BeaconViewWork *work, BOOL enabled) {
         args.config = work->mission;
         args.joined = TRUE;
         args.messageType = work->missionRefusal;
-        event =
-            GameEvent_CreateOverlayDelegate(work->gsys, OVERLAY_FUNFEST_MISSION, EventFestMissionMessage_Create, &args);
+        event = GameEvent_CreateOverlayDelegate(work->gsys, OVERLAY_FUNFEST_MISSION, EventFunfestMissionMessage_Create,
+                                                &args);
         event = BeaconView_CreateWaitEvent(work, event, EVENT_WAIT_MENU_BUTTON,
                                            (u32)BeaconViewMenu_GetButton(work->menu, work->missionButton));
-        ClearFesMissionCfg(&work->mission);
+        ClearFunfestMissionCfg(&work->mission);
         break;
     }
     case BEACON_VIEW_EVENT_MISSION_INFO:
-        event = GameEvent_CreateOverlayDelegate(work->gsys, OVERLAY_FUNFEST_MISSION, EventFestMissionInfo_Create,
+        event = GameEvent_CreateOverlayDelegate(work->gsys, OVERLAY_FUNFEST_MISSION, EventFunfestMissionInfo_Create,
                                                 &work->mission);
         event = BeaconView_CreateWaitEvent(work, event, EVENT_WAIT_MENU_BUTTON,
                                            (u32)BeaconViewMenu_GetButton(work->menu, BEACON_VIEW_MISSION_CHECK));
@@ -350,7 +350,7 @@ static BOOL BeaconView_WaitButton(BeaconViewWork *work, BeaconViewEvent *event) 
 }
 
 static BOOL BeaconView_WaitTasks(BeaconViewWork *work, BeaconViewEvent *event) {
-    GFL_TCBExMgrUpdate(work->tcbManager);
+    GFL_TCBExManagerUpdate(work->tcbManager);
     if (work->pending == 0) {
         return TRUE;
     }
@@ -367,13 +367,13 @@ static BOOL BeaconView_WaitMenuButton(BeaconViewWork *work, BeaconViewEvent *eve
 
     switch (event->seq) {
     case STEP_START_FLASH:
-        AppTaskMenuWin_SetFlashing(win, TRUE);
+        AppTaskMenuWindow_SetFlashing(win, TRUE);
         event->seq++;
         break;
     case STEP_WAIT_FLASH:
-        AppTaskMenuWin_Update(win);
-        if (AppTaskMenuWin_IsFlashFinished(win)) {
-            AppTaskMenuWin_ResetFlash(win);
+        AppTaskMenuWindow_Update(win);
+        if (AppTaskMenuWindow_IsFlashFinished(win)) {
+            AppTaskMenuWindow_ResetFlash(win);
             return TRUE;
         }
         break;
@@ -393,7 +393,7 @@ static BOOL BeaconView_WaitMedal(BeaconViewWork *work, BeaconViewEvent *event) {
         event->seq++;
         return FALSE;
     case STEP_WAIT_MEDAL_ANIM:
-        if (ClActor_IsAnimActive(work->panels[event->param].medal)) {
+        if (CellActor_IsAnimActive(work->panels[event->param].medal)) {
             return FALSE;
         }
         break;
@@ -425,7 +425,7 @@ static void BeaconView_InitData(BeaconViewWork *work) {
     work->usePassPower = PASS_POWER_NONE;
     save = GameData_GetSaveControl(work->gameData);
     work->passPower = HighLinkSave_GetPassPower(getHighLinkBlockAddress(save), 0);
-    work->commSys = GSYS_GetGameCommSystem(work->gsys);
+    work->commSystem = GSYS_GetGameCommSystem(work->gsys);
     work->wifiList = GameData_GetWifiList(work->gameData);
     work->bag = GameData_GetBag(work->gameData);
     work->trainerCard = getTrainerCardData_wrapper(save);
@@ -440,13 +440,13 @@ static void BeaconView_InitData(BeaconViewWork *work) {
     work->countBeacon = GameBeacon_Alloc(work->heapId);
     work->newBeacon = GameBeacon_Alloc(work->heapId);
     work->passPowerData = PassPowerData_Create(work->heapId);
-    work->festText = getTextFileForFestMissions(work->heapId);
+    work->funfestText = getTextFileForFunfestMissions(work->heapId);
     BeaconView_CountOthers(work, &work->otherGenderCount, &work->otherVersionCount);
 }
 
 static void BeaconView_FreeData(BeaconViewWork *work) {
     GameBeaconInfoTable_MarkAllNew(work->newTable);
-    FestivalText_Free(work->festText);
+    FestivalText_Free(work->funfestText);
     PassPowerData_Free(work->passPowerData);
     GFL_HeapFree(work->newBeacon);
     GFL_HeapFree(work->countBeacon);
@@ -455,7 +455,7 @@ static void BeaconView_FreeData(BeaconViewWork *work) {
 }
 
 static void BeaconView_InitSystems(BeaconViewWork *work) {
-    work->tcbManager = GFL_TCBExMgrCreate(work->heapId, work->heapId, 16, 0x80);
+    work->tcbManager = GFL_TCBExManagerCreate(work->heapId, work->heapId, 16, 0x80);
     work->vblankTask = GFL_VBlankTCBAdd(BeaconView_VBlankTask, work, 0);
     work->paletteFade = PaletteFade_Create(work->heapId);
     PaletteFade_AllocBuffer(work->paletteFade, 1, 0x1c0, work->heapId);
@@ -463,20 +463,20 @@ static void BeaconView_InitSystems(BeaconViewWork *work) {
     work->printQueue = PrintQueue_CreateDefault(work->heapId);
     PrintQueue_SetQueueAlways(work->printQueue, TRUE);
     PrintQueue_SetTimeLimit(work->printQueue, 500);
-    work->font = MsgBGPrinter_GetFont(Field_GetMsgBGSys(work->field));
+    work->font = MessageBGPrinter_GetFont(Field_GetMessageBGSystem(work->field));
     GFL_TextRndResetColorIndexLUT();
     work->wordSet = GFL_WordSetSystemCreate(8, 64, work->heapId);
-    work->msgData = GFL_MsgSysLoadData(TRUE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_BEACON, work->heapId);
-    work->stringTemplate = GFL_StrBufCreate(217, work->heapId);
-    work->stringExpand = GFL_StrBufCreate(217, work->heapId);
-    work->stringMessage = GFL_StrBufCreate(217, work->heapId);
+    work->msgData = GFL_MessageSystemLoadData(TRUE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_BEACON, work->heapId);
+    work->stringTemplate = GFL_StringBufCreate(217, work->heapId);
+    work->stringExpand = GFL_StringBufCreate(217, work->heapId);
+    work->stringMessage = GFL_StringBufCreate(217, work->heapId);
 }
 
 static void BeaconView_FreeSystems(BeaconViewWork *work) {
-    GFL_StrBufFree(work->stringMessage);
-    GFL_StrBufFree(work->stringExpand);
-    GFL_StrBufFree(work->stringTemplate);
-    GFL_MsgDataFree(work->msgData);
+    GFL_StringBufFree(work->stringMessage);
+    GFL_StringBufFree(work->stringExpand);
+    GFL_StringBufFree(work->stringTemplate);
+    GFL_MessageDataFree(work->msgData);
     GFL_WordSetSystemFree(work->wordSet);
     PrintQueue_Clear(work->printQueue);
     PrintQueue_Free(work->printQueue);
@@ -486,7 +486,7 @@ static void BeaconView_FreeSystems(BeaconViewWork *work) {
     PaletteFade_Free(work->paletteFade);
     work->paletteFade = NULL;
     GFL_TCBRemove(work->vblankTask);
-    GFL_TCBExMgrFree(work->tcbManager);
+    GFL_TCBExManagerFree(work->tcbManager);
 }
 
 static void BeaconView_InitBG(BeaconViewWork *work, ArcTool *arc) {
@@ -497,36 +497,36 @@ static void BeaconView_InitBG(BeaconViewWork *work, ArcTool *arc) {
         { 0, 0, 0x800, 0, 1, 0, 12, 0, 0x6000, 0, 3, 0, 0 },
     };
 
-    GFL_BGSysCreateBG(4, &sBeaconViewBGSetups[0], BGMODE_TEXT);
-    GFL_BGSysCreateBG(5, &sBeaconViewBGSetups[1], BGMODE_TEXT);
-    GFL_BGSysCreateBG(6, &sBeaconViewBGSetups[2], BGMODE_TEXT);
-    GFL_BGSysCreateBG(7, &sBeaconViewBGSetups[3], BGMODE_TEXT);
+    GFL_BGSystemCreateBG(4, &sBeaconViewBGSetups[0], BGMODE_TEXT);
+    GFL_BGSystemCreateBG(5, &sBeaconViewBGSetups[1], BGMODE_TEXT);
+    GFL_BGSystemCreateBG(6, &sBeaconViewBGSetups[2], BGMODE_TEXT);
+    GFL_BGSystemCreateBG(7, &sBeaconViewBGSetups[3], BGMODE_TEXT);
     MI_CpuClear32((void *)HW_DB_BG_VRAM, 0x20000);
     GXS_SetVisibleWnd(0);
     G2S_BlendNone();
     PaletteFade_LoadArcNCLR(work->paletteFade, arc, 19, work->tmpHeapId, 1, 0x1a0, 0);
     PaletteFade_LoadNCLR(work->paletteFade, ARCID_FONT, 5, work->tmpHeapId, 1, 0x20, 0xd0);
-    GFL_BGSysLoadArcNCGRStatic(arc, 20, 7, 0, 0, TRUE, work->tmpHeapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 21, 5, 0, 0x800, TRUE, work->tmpHeapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 22, 6, 0, 0x800, TRUE, work->tmpHeapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 23, 7, 0, 0x800, TRUE, work->tmpHeapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 20, 7, 0, 0, TRUE, work->tmpHeapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 21, 5, 0, 0x800, TRUE, work->tmpHeapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 22, 6, 0, 0x800, TRUE, work->tmpHeapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 23, 7, 0, 0x800, TRUE, work->tmpHeapId);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, 4, 0x1e, 13, 3);
-    GFL_BGSysSetBGEnabled(4, TRUE);
-    GFL_BGSysSetBGEnabled(5, TRUE);
-    GFL_BGSysSetBGEnabled(6, TRUE);
-    GFL_BGSysSetBGEnabled(7, TRUE);
+    GFL_BGSystemSetBGEnabled(4, TRUE);
+    GFL_BGSystemSetBGEnabled(5, TRUE);
+    GFL_BGSystemSetBGEnabled(6, TRUE);
+    GFL_BGSystemSetBGEnabled(7, TRUE);
 }
 
 static void BeaconView_FreeBG(BeaconViewWork *work) {
-    GFL_BGSysSetBGEnabled(4, FALSE);
-    GFL_BGSysSetBGEnabled(5, FALSE);
-    GFL_BGSysSetBGEnabled(6, FALSE);
-    GFL_BGSysSetBGEnabled(7, FALSE);
+    GFL_BGSystemSetBGEnabled(4, FALSE);
+    GFL_BGSystemSetBGEnabled(5, FALSE);
+    GFL_BGSystemSetBGEnabled(6, FALSE);
+    GFL_BGSystemSetBGEnabled(7, FALSE);
     G2S_BlendNone();
-    GFL_BGSysReleaseBG(4);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(6);
-    GFL_BGSysReleaseBG(7);
+    GFL_BGSystemReleaseBG(4);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(6);
+    GFL_BGSystemReleaseBG(7);
 }
 
 static void BeaconView_InitMenu(BeaconViewWork *work) {
@@ -541,7 +541,7 @@ static void BeaconView_FreeMenu(BeaconViewWork *work) {
 
 static void BeaconView_LoadResources(BeaconViewWork *work, ArcTool *arc) {
     int i;
-    ArcTool *trainerArc = GFL_ArcSysCreateFileHandle(ARCID_WIFI_UNIONCHAR, work->tmpHeapId);
+    ArcTool *trainerArc = GFL_ArcSystemCreateFileHandle(ARCID_WIFI_UNIONCHAR, work->tmpHeapId);
 
     {
         BeaconViewResourceSetup setup = { { { 1, 0 }, { 1, 1 }, { 1, 2 } } };
@@ -597,32 +597,32 @@ static void BeaconView_FreeResources(BeaconViewWork *work) {
 static void BeaconView_InitActors(BeaconViewWork *work, ArcTool *arc) {
     int i;
 
-    work->clUnit = ClActUnit_Create(64, 0, work->resourceHeapId);
+    work->cellUnit = CellActorUnit_Create(64, 0, work->resourceHeapId);
     {
-        ClActSurfaceSetup surface = { 0, 0, 256, 192, 1, 2 };
+        CellActorSurfaceSetup surface = { 0, 0, 256, 192, 1, 2 };
 
-        work->renderer = ClActRenderer_Create(&surface, 1, work->heapId);
+        work->renderer = CellActorRenderer_Create(&surface, 1, work->heapId);
     }
-    ClActUnit_SetRenderer(work->clUnit, work->renderer);
-    work->bmpOam = BmpOam_Init(work->heapId, work->clUnit);
+    CellActorUnit_SetRenderer(work->cellUnit, work->renderer);
+    work->bmpOam = BmpOam_Init(work->heapId, work->cellUnit);
     BeaconView_AddScreenActors(work);
     for (i = 0; i < BEACON_VIEW_PANEL_MAX; i++) {
         BeaconView_InitPanel(work, i);
     }
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void BeaconView_FreeActors(BeaconViewWork *work) {
     int i;
 
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
     for (i = 0; i < BEACON_VIEW_PANEL_MAX; i++) {
         BeaconView_FreePanel(work, i);
     }
     BeaconView_DeleteScreenActors(work);
     BmpOam_Exit(work->bmpOam);
-    ClActRenderer_Delete(work->renderer);
-    ClActUnit_Delete(work->clUnit);
+    CellActorRenderer_Delete(work->renderer);
+    CellActorUnit_Delete(work->cellUnit);
 }
 
 static void BeaconView_InitWindow(BeaconViewWork *work, BeaconViewWindowSlot *slot, u8 bg, u8 palette, u8 x, u8 y,
@@ -632,13 +632,13 @@ static void BeaconView_InitWindow(BeaconViewWork *work, BeaconViewWindowSlot *sl
     slot->win.font = work->font;
     slot->win.queue = work->printQueue;
     slot->win.tcbManager = work->tcbManager;
-    slot->win.window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, TRUE);
-    slot->win.bitmap = BmpWin_GetBitmap(slot->win.window);
+    slot->win.window = BmpWindow_CreateDynamic(bg, x, y, width, height, palette, TRUE);
+    slot->win.bitmap = BmpWindow_GetBitmap(slot->win.window);
     PrintWindow_Init(&slot->win.printWindow, slot->win.window);
     window = slot->win.window;
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
 }
 
 static void BeaconView_InitWins(BeaconViewWork *work) {
@@ -654,7 +654,7 @@ static void BeaconView_InitWins(BeaconViewWork *work) {
     setup.priority = 0;
     setup.bgPriority = 3;
     setup.surface = 0;
-    setup.vramType = CLACT_VRAM_SUB;
+    setup.vramType = CELL_ACTOR_VRAM_SUB;
     BeaconViewOam_Init(&work->countOam, &setup, work->bmpOam, work->printQueue, work->font, work->tcbManager);
 }
 
@@ -664,7 +664,7 @@ static void BeaconView_FreeWins(BeaconViewWork *work) {
     BeaconViewOam_Free(&work->countOam);
     for (i = 0; i < BEACON_VIEW_WIN_COUNT; i++) {
         if (work->wins[i].win.window != NULL) {
-            BmpWin_Free(work->wins[i].win.window);
+            BmpWindow_Free(work->wins[i].win.window);
         }
     }
 }
@@ -682,17 +682,17 @@ static void BeaconView_LoadResource(BeaconViewWork *work, BeaconViewResource *re
         }
     }
     for (i = 0; i < res->lists[BEACON_VIEW_RESOURCE_PALETTE].count; i++) {
-        res->lists[BEACON_VIEW_RESOURCE_PALETTE].ids[i] = ClActSys_LoadPltt(
-            arc, setup->lists[BEACON_VIEW_RESOURCE_PALETTE].fileId + i, CLACT_VRAM_SUB, 0, work->resourceHeapId);
+        res->lists[BEACON_VIEW_RESOURCE_PALETTE].ids[i] = CellActorSystem_LoadPltt(
+            arc, setup->lists[BEACON_VIEW_RESOURCE_PALETTE].fileId + i, CELL_ACTOR_VRAM_SUB, 0, work->resourceHeapId);
     }
     for (i = 0; i < res->lists[BEACON_VIEW_RESOURCE_CHARS].count; i++) {
-        res->lists[BEACON_VIEW_RESOURCE_CHARS].ids[i] = ClActSys_LoadChars(
-            arc, setup->lists[BEACON_VIEW_RESOURCE_CHARS].fileId + i, FALSE, CLACT_VRAM_SUB, work->resourceHeapId);
+        res->lists[BEACON_VIEW_RESOURCE_CHARS].ids[i] = CellActorSystem_LoadChars(
+            arc, setup->lists[BEACON_VIEW_RESOURCE_CHARS].fileId + i, FALSE, CELL_ACTOR_VRAM_SUB, work->resourceHeapId);
     }
     for (i = 0; i < res->lists[BEACON_VIEW_RESOURCE_CELLS].count; i++) {
-        res->lists[BEACON_VIEW_RESOURCE_CELLS].ids[i] =
-            ClActSys_LoadCellAnims(arc, setup->lists[BEACON_VIEW_RESOURCE_CELLS].fileId + i * 2,
-                                   setup->lists[BEACON_VIEW_RESOURCE_CELLS].fileId + 1 + i * 2, work->resourceHeapId);
+        res->lists[BEACON_VIEW_RESOURCE_CELLS].ids[i] = CellActorSystem_LoadCellAnims(
+            arc, setup->lists[BEACON_VIEW_RESOURCE_CELLS].fileId + i * 2,
+            setup->lists[BEACON_VIEW_RESOURCE_CELLS].fileId + 1 + i * 2, work->resourceHeapId);
     }
 }
 
@@ -700,13 +700,13 @@ static void BeaconView_FreeResource(BeaconViewWork *work, BeaconViewResource *re
     int i;
 
     for (i = 0; i < res->lists[BEACON_VIEW_RESOURCE_CELLS].count; i++) {
-        ClActSys_FreeCellAnims(res->lists[BEACON_VIEW_RESOURCE_CELLS].ids[i]);
+        CellActorSystem_FreeCellAnims(res->lists[BEACON_VIEW_RESOURCE_CELLS].ids[i]);
     }
     for (i = 0; i < res->lists[BEACON_VIEW_RESOURCE_CHARS].count; i++) {
-        ClActSys_FreeChars(res->lists[BEACON_VIEW_RESOURCE_CHARS].ids[i]);
+        CellActorSystem_FreeChars(res->lists[BEACON_VIEW_RESOURCE_CHARS].ids[i]);
     }
     for (i = 0; i < res->lists[BEACON_VIEW_RESOURCE_PALETTE].count; i++) {
-        ClActSys_FreePltt(res->lists[BEACON_VIEW_RESOURCE_PALETTE].ids[i]);
+        CellActorSystem_FreePltt(res->lists[BEACON_VIEW_RESOURCE_PALETTE].ids[i]);
     }
     for (i = 0; i < BEACON_VIEW_RESOURCE_KINDS; i++) {
         if (res->lists[i].ids != NULL) {
@@ -717,7 +717,7 @@ static void BeaconView_FreeResource(BeaconViewWork *work, BeaconViewResource *re
 
 static CellActor *BeaconView_AddActor(BeaconViewWork *work, u32 chars, u32 palette, u32 cellAnims, s16 x, s16 y,
                                       u8 sequence, u8 bgPriority, u8 priority) {
-    ClActorSetup setup;
+    CellActorSetup setup;
     CellActor *actor;
 
     setup.x = x;
@@ -725,9 +725,9 @@ static CellActor *BeaconView_AddActor(BeaconViewWork *work, u32 chars, u32 palet
     setup.sequence = sequence;
     setup.bgPriority = bgPriority;
     setup.priority = priority;
-    actor = ClActor_Create(work->clUnit, chars, palette, cellAnims, &setup, 0, work->resourceHeapId);
-    ClActor_SetAutoAnim(actor, FALSE);
-    ClActor_SetDrawAnim(actor, FALSE);
+    actor = CellActor_Create(work->cellUnit, chars, palette, cellAnims, &setup, 0, work->resourceHeapId);
+    CellActor_SetAutoAnim(actor, FALSE);
+    CellActor_SetDrawAnim(actor, FALSE);
     return actor;
 }
 
@@ -745,8 +745,8 @@ static void BeaconView_AddScreenActors(BeaconViewWork *work) {
                                 work->res[BEACON_VIEW_RESOURCE_COMMON].lists[BEACON_VIEW_RESOURCE_CELLS].ids[0],
                                 sBeaconViewActorSetups[i].x, sBeaconViewActorSetups[i].y,
                                 sBeaconViewActorSetups[i].sequence, sBeaconViewActorSetups[i].bgPriority, 2);
-        ClActor_SetVisible(work->actors[i], TRUE);
-        ClActor_SetAutoAnim(work->actors[i], i < BEACON_VIEW_ACTOR_UP ? TRUE : FALSE);
+        CellActor_SetVisible(work->actors[i], TRUE);
+        CellActor_SetAutoAnim(work->actors[i], i < BEACON_VIEW_ACTOR_UP ? TRUE : FALSE);
     }
 }
 
@@ -754,8 +754,8 @@ static void BeaconView_DeleteScreenActors(BeaconViewWork *work) {
     int i;
 
     for (i = 0; i < BEACON_VIEW_ACTOR_COUNT; i++) {
-        ClActor_SetVisible(work->actors[i], FALSE);
-        ClActor_Delete(work->actors[i]);
+        CellActor_SetVisible(work->actors[i], FALSE);
+        CellActor_Delete(work->actors[i]);
     }
 }
 
@@ -776,13 +776,13 @@ static void BeaconView_InitPanel(BeaconViewWork *work, u8 id) {
                             work->res[BEACON_VIEW_RESOURCE_COMMON].lists[BEACON_VIEW_RESOURCE_PALETTE].ids[0],
                             work->res[BEACON_VIEW_RESOURCE_COMMON].lists[BEACON_VIEW_RESOURCE_CELLS].ids[0], panel->x,
                             panel->y, 0, 3, id + 31);
-    ClActor_SetPalette(panel->base, id, 0);
+    CellActor_SetPalette(panel->base, id, 0);
     panel->trainer =
         BeaconView_AddActor(work, work->res[BEACON_VIEW_RESOURCE_TRAINER].lists[BEACON_VIEW_RESOURCE_CHARS].ids[id],
                             work->res[BEACON_VIEW_RESOURCE_COMMON].lists[BEACON_VIEW_RESOURCE_PALETTE].ids[0],
                             work->res[BEACON_VIEW_RESOURCE_TRAINER].lists[BEACON_VIEW_RESOURCE_CELLS].ids[0],
                             panel->x + 24, panel->y + 24, 0, 3, id + 21);
-    ClActor_SetPalette(panel->trainer, (u8)(id + 9), 1);
+    CellActor_SetPalette(panel->trainer, (u8)(id + 9), 1);
     panel->icon =
         BeaconView_AddActor(work, work->res[BEACON_VIEW_RESOURCE_ICON].lists[BEACON_VIEW_RESOURCE_CHARS].ids[id],
                             work->res[BEACON_VIEW_RESOURCE_COMMON].lists[BEACON_VIEW_RESOURCE_PALETTE].ids[0],
@@ -793,15 +793,15 @@ static void BeaconView_InitPanel(BeaconViewWork *work, u8 id) {
                             work->res[BEACON_VIEW_RESOURCE_COMMON].lists[BEACON_VIEW_RESOURCE_PALETTE].ids[0],
                             work->res[BEACON_VIEW_RESOURCE_COMMON].lists[BEACON_VIEW_RESOURCE_CELLS].ids[0],
                             panel->x + 188, panel->y + 12, 22, 3, id + 11);
-    ClActor_SetAutoAnim(panel->medal, TRUE);
+    CellActor_SetAutoAnim(panel->medal, TRUE);
     for (i = 0; i < BEACON_VIEW_PANEL_DIGITS; i++) {
         panel->digits[i] =
             BeaconView_AddActor(work, work->res[BEACON_VIEW_RESOURCE_COMMON].lists[BEACON_VIEW_RESOURCE_CHARS].ids[0],
                                 work->res[BEACON_VIEW_RESOURCE_COMMON].lists[BEACON_VIEW_RESOURCE_PALETTE].ids[0],
                                 work->res[BEACON_VIEW_RESOURCE_COMMON].lists[BEACON_VIEW_RESOURCE_CELLS].ids[0],
                                 panel->x + 200 - i * 8, panel->y + 28, 25, 3, id + 6);
-        ClActor_SetPalette(panel->digits[i], id, 0);
-        ClActor_SetVisible(panel->digits[i], FALSE);
+        CellActor_SetPalette(panel->digits[i], id, 0);
+        CellActor_SetVisible(panel->digits[i], FALSE);
     }
     setup.bitmap = GFL_BitmapCreate(12, 2, 0x20, work->heapId);
     setup.x = panel->x + 72;
@@ -811,37 +811,37 @@ static void BeaconView_InitPanel(BeaconViewWork *work, u8 id) {
     setup.priority = 1;
     setup.bgPriority = 3;
     setup.surface = 0;
-    setup.vramType = CLACT_VRAM_SUB;
+    setup.vramType = CELL_ACTOR_VRAM_SUB;
     BeaconViewOam_Init(&panel->oam, &setup, work->bmpOam, work->printQueue, work->font, work->tcbManager);
-    panel->greeting = GFL_StrBufCreate(11, work->heapId);
-    panel->name = GFL_StrBufCreate(8, work->heapId);
+    panel->greeting = GFL_StringBufCreate(11, work->heapId);
+    panel->name = GFL_StringBufCreate(8, work->heapId);
     GFL_BitmapFill(panel->oam.bitmap, 0);
     BmpOam_ActorBmpTrans(panel->oam.actor);
     BmpOam_ActorSetDrawEnable(panel->oam.actor, FALSE);
-    ClActor_SetVisible(panel->base, FALSE);
-    ClActor_SetVisible(panel->trainer, FALSE);
-    ClActor_SetVisible(panel->icon, FALSE);
-    ClActor_SetVisible(panel->medal, FALSE);
+    CellActor_SetVisible(panel->base, FALSE);
+    CellActor_SetVisible(panel->trainer, FALSE);
+    CellActor_SetVisible(panel->icon, FALSE);
+    CellActor_SetVisible(panel->medal, FALSE);
 }
 
 static void BeaconView_FreePanel(BeaconViewWork *work, u8 id) {
     int i;
     BeaconViewPanel *panel = &work->panels[id];
 
-    GFL_StrBufFree(panel->name);
-    GFL_StrBufFree(panel->greeting);
+    GFL_StringBufFree(panel->name);
+    GFL_StringBufFree(panel->greeting);
     BeaconViewOam_Free(&panel->oam);
     for (i = 0; i < BEACON_VIEW_PANEL_DIGITS; i++) {
-        ClActor_SetVisible(panel->digits[i], FALSE);
-        ClActor_Delete(panel->digits[i]);
+        CellActor_SetVisible(panel->digits[i], FALSE);
+        CellActor_Delete(panel->digits[i]);
     }
-    ClActor_SetVisible(panel->medal, FALSE);
-    ClActor_Delete(panel->medal);
-    ClActor_SetVisible(panel->icon, FALSE);
-    ClActor_Delete(panel->icon);
-    ClActor_SetVisible(panel->trainer, FALSE);
-    ClActor_Delete(panel->trainer);
-    ClActor_SetVisible(panel->base, FALSE);
-    ClActor_Delete(panel->base);
+    CellActor_SetVisible(panel->medal, FALSE);
+    CellActor_Delete(panel->medal);
+    CellActor_SetVisible(panel->icon, FALSE);
+    CellActor_Delete(panel->icon);
+    CellActor_SetVisible(panel->trainer, FALSE);
+    CellActor_Delete(panel->trainer);
+    CellActor_SetVisible(panel->base, FALSE);
+    CellActor_Delete(panel->base);
     MI_CpuFill8(panel, 0, sizeof(BeaconViewPanel));
 }

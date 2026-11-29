@@ -47,7 +47,7 @@ struct CommPlayerSys {
     CommPlayerSent last;
     u32 pad88;
     u16 heapId;
-    // FldCommActSys_Create's count and allowRun
+    // FieldCommActorSystem_Create's count and allowRun
     u8 count;
     // Set while the player's own status is not to be sent
     u8 updateStopped;

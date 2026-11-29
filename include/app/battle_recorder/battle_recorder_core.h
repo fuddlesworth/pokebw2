@@ -98,8 +98,8 @@ typedef struct {
     u32 recordMode;
     BrRecordInfo recordInfo;
     BattleRecorderButtonRecovery buttonRecovery;
-    // Set from the battle setup's recReadComplete when the video has played
-    u32 recReadComplete;
+    // Set from the battle setup's recordReadComplete when the video has played
+    u32 recordReadComplete;
     BattleRecorderListPosition battleVideoRankListPosition;
     u32 battleVideoRankMode;
 } BattleRecorderData;
@@ -168,7 +168,7 @@ typedef struct {
     BattleRecorderOutlineData *outline;
     BOOL isRecovery;
     BrRecordInfo *recordInfo;
-    u32 *recReadComplete;
+    u32 *recordReadComplete;
 } BattleRecorderRecordProcParam;
 
 typedef struct {
@@ -201,7 +201,7 @@ typedef struct {
     // What BATTLE_RECORDER_BATTLE_VIDEO_RANK_MODE_SEARCH searches for
     BattleRecorderNetVideoSearchData search;
     // Where the list was scrolled to, kept while a video of it is shown
-    BattleRecorderListPosition *listPos;
+    BattleRecorderListPosition *listPosition;
 } BattleRecorderBattleVideoRankProcParam;
 
 typedef struct {

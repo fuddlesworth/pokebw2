@@ -206,25 +206,25 @@ void XtransceiverCommCall_Delete(CommTvtWork *sys, CtvtCall *call) {
 
 // The resources of the actors are the system's: characters, palette and cells
 static inline void XtransceiverCommCall_CreateActor(CommTvtWork *sys, CellActor **actor, int chars, int palette,
-                                                    int cells, const ClActorSetup *setup, HeapID heapId) {
-    *actor = ClActor_Create(CommXtransceiver_GetCellActorUnit(sys), CommXtransceiver_GetObjResource(sys, chars),
-                            CommXtransceiver_GetObjResource(sys, palette), CommXtransceiver_GetObjResource(sys, cells),
-                            setup, 1, heapId);
+                                                    int cells, const CellActorSetup *setup, HeapID heapId) {
+    *actor = CellActor_Create(CommXtransceiver_GetCellActorUnit(sys), CommXtransceiver_GetObjResource(sys, chars),
+                              CommXtransceiver_GetObjResource(sys, palette),
+                              CommXtransceiver_GetObjResource(sys, cells), setup, 1, heapId);
 }
 
 void XtransceiverCommCall_Enter(CommTvtWork *sys, CtvtCall *call) {
     HeapID heapId = CommXtransceiver_GetHeapId(sys);
     ArcTool *arc = CommXtransceiver_GetArc(sys);
     CommTvtParam *param = CommXtransceiver_GetParam(sys);
-    ClActorSetup setup;
+    CellActorSetup setup;
     u8 i;
     u8 j;
 
-    if (param->startMode != COMM_XTRANSCEIVER_START_ANSWER && param->startMode != COMM_TVT_START_EXISTING &&
+    if (param->startMode != COMM_XTRANSCEIVER_START_ANSWER && param->startMode != COMM_XTRANSCEIVER_START_EXISTING &&
         CommXtransceiver_CanExchangePhotos(sys) == FALSE) {
-        GFL_BGSysLoadArcNCGRStatic(arc, 12, 4, 0, 0x2800, FALSE, heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(arc, 18, 4, 0, 0, FALSE, heapId);
-        GFL_BGSysLoadScr(4);
+        GFL_BGSystemLoadArcNCGRStatic(arc, 12, 4, 0, 0x2800, FALSE, heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, 18, 4, 0, 0, FALSE, heapId);
+        GFL_BGSystemLoadScript(4);
     }
 
     setup.bgPriority = 3;
@@ -234,20 +234,20 @@ void XtransceiverCommCall_Enter(CommTvtWork *sys, CtvtCall *call) {
         setup.sequence = 8;
         setup.priority = 32;
         XtransceiverCommCall_CreateActor(sys, &call->rows[i].frame, 5, 1, 9, &setup, heapId);
-        ClActor_SetVisible(call->rows[i].frame, FALSE);
-        ClActor_SetAutoAnim(call->rows[i].frame, TRUE);
+        CellActor_SetVisible(call->rows[i].frame, FALSE);
+        CellActor_SetAutoAnim(call->rows[i].frame, TRUE);
 
         setup.x = 18;
         setup.sequence = CALL_CHECK_OFF;
         setup.priority = 16;
         XtransceiverCommCall_CreateActor(sys, &call->rows[i].check, 5, 1, 9, &setup, heapId);
-        ClActor_SetVisible(call->rows[i].check, FALSE);
+        CellActor_SetVisible(call->rows[i].check, FALSE);
 
         setup.x = 200;
         setup.sequence = 18;
         setup.priority = 16;
         XtransceiverCommCall_CreateActor(sys, &call->rows[i].camera, 5, 1, 9, &setup, heapId);
-        ClActor_SetVisible(call->rows[i].camera, FALSE);
+        CellActor_SetVisible(call->rows[i].camera, FALSE);
     }
 
     setup.x = 224;
@@ -260,14 +260,14 @@ void XtransceiverCommCall_Enter(CommTvtWork *sys, CtvtCall *call) {
     setup.priority = 0;
     setup.bgPriority = 0;
     XtransceiverCommCall_CreateActor(sys, &call->returnButton, 6, 2, 10, &setup, heapId);
-    ClActor_SetVisible(call->returnButton, TRUE);
-    ClActor_SetAutoAnim(call->returnButton, TRUE);
+    CellActor_SetVisible(call->returnButton, TRUE);
+    CellActor_SetAutoAnim(call->returnButton, TRUE);
 
     setup.x = 248;
     setup.y = 24;
     setup.sequence = 12;
     XtransceiverCommCall_CreateActor(sys, &call->scrollBar, 5, 1, 9, &setup, heapId);
-    ClActor_SetVisible(call->scrollBar, FALSE);
+    CellActor_SetVisible(call->scrollBar, FALSE);
 
     for (j = 0; j < XTRANSCEIVER_COMM_CALL_ENTRIES; j++) {
         call->entries[j].active = FALSE;
@@ -283,10 +283,10 @@ void XtransceiverCommCall_Enter(CommTvtWork *sys, CtvtCall *call) {
         call->rows[i].needsDraw = FALSE;
         call->rows[i].printPending = FALSE;
         call->rows[i].entry = XTRANSCEIVER_COMM_CALL_NONE;
-        call->rows[i].window = BmpWin_CreateDynamic(6, 3, i * 4 + 1, 25, 2, 10, TRUE);
+        call->rows[i].window = BmpWindow_CreateDynamic(6, 3, i * 4 + 1, 25, 2, 10, TRUE);
     }
-    call->msgWin = BmpWin_CreateDynamic(4, 1, 21, 21, 2, 10, TRUE);
-    call->infoWin = BmpWin_CreateDynamic(4, 2, 9, 28, 2, 10, TRUE);
+    call->msgWin = BmpWindow_CreateDynamic(4, 1, 21, 21, 2, 10, TRUE);
+    call->infoWin = BmpWindow_CreateDynamic(4, 2, 9, 28, 2, 10, TRUE);
 
     call->showInfo = FALSE;
     call->ringTimer = 0;
@@ -309,11 +309,11 @@ void XtransceiverCommCall_Enter(CommTvtWork *sys, CtvtCall *call) {
     call->state = CALL_STATE_FADE_IN;
     call->waitTimer = 0;
     call->photoTimer = 0;
-    GFL_BGSysMoveBGReq(6, BG_MOVE_SET_Y, 0);
+    GFL_BGSystemMoveBGRequest(6, BG_MOVE_SET_Y, 0);
 
-    if ((param->startMode == COMM_XTRANSCEIVER_START_ANSWER || param->startMode == COMM_TVT_START_EXISTING) &&
+    if ((param->startMode == COMM_XTRANSCEIVER_START_ANSWER || param->startMode == COMM_XTRANSCEIVER_START_EXISTING) &&
         CommXtransceiver_CanExchangePhotos(sys) == FALSE) {
-        ClActor_SetSequence(call->returnButton, 15);
+        CellActor_SetSequence(call->returnButton, 15);
         XtransceiverCommCall_PrintInfo(sys, call, 24);
         call->showInfo = TRUE;
         call->menuMode = CALL_MENU_WAIT;
@@ -321,43 +321,43 @@ void XtransceiverCommCall_Enter(CommTvtWork *sys, CtvtCall *call) {
 }
 
 static inline void XtransceiverCommCall_ClearWindow(BmpWin *window) {
-    BmpWin_ClearScreen(window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
+    BmpWindow_ClearScreen(window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
 }
 
 static inline void XtransceiverCommCall_ClearWindowQueued(BmpWin *window) {
-    BmpWin_ClearScreen(window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
+    BmpWindow_ClearScreen(window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
 }
 
 void XtransceiverCommCall_Leave(CommTvtWork *sys, CtvtCall *call) {
     u8 i;
 
     if (call->menu != NULL) {
-        AppTaskMenuWin_Free(call->menu);
+        AppTaskMenuWindow_Free(call->menu);
         call->menu = NULL;
     }
     XtransceiverCommCall_ClearWindow(call->msgWin);
-    BmpWin_Free(call->msgWin);
+    BmpWindow_Free(call->msgWin);
     XtransceiverCommCall_ClearWindow(call->infoWin);
-    BmpWin_Free(call->infoWin);
-    ClActor_Delete(call->scrollBar);
-    ClActor_Delete(call->returnButton);
+    BmpWindow_Free(call->infoWin);
+    CellActor_Delete(call->scrollBar);
+    CellActor_Delete(call->returnButton);
     for (i = 0; i < XTRANSCEIVER_COMM_CALL_ROWS; i++) {
-        BmpWin_Free(call->rows[i].window);
-        ClActor_Delete(call->rows[i].camera);
-        ClActor_Delete(call->rows[i].check);
-        ClActor_Delete(call->rows[i].frame);
+        BmpWindow_Free(call->rows[i].window);
+        CellActor_Delete(call->rows[i].camera);
+        CellActor_Delete(call->rows[i].check);
+        CellActor_Delete(call->rows[i].frame);
     }
     for (i = 0; i < XTRANSCEIVER_COMM_CALL_ENTRIES; i++) {
         GFL_HeapFree(call->entries[i].beacon);
     }
-    GFL_BGSysClearScr(6);
-    GFL_BGSysLoadScr(6);
-    GFL_BGSysMoveBGReq(6, BG_MOVE_SET_Y, 0);
-    GFL_BGSysClearScr(4);
-    GFL_BGSysLoadScr(4);
-    GFL_BGSysMoveBGReq(4, BG_MOVE_SET_Y, 0);
+    GFL_BGSystemClearScript(6);
+    GFL_BGSystemLoadScript(6);
+    GFL_BGSystemMoveBGRequest(6, BG_MOVE_SET_Y, 0);
+    GFL_BGSystemClearScript(4);
+    GFL_BGSystemLoadScript(4);
+    GFL_BGSystemMoveBGRequest(4, BG_MOVE_SET_Y, 0);
 }
 
 int XtransceiverCommCall_Main(CommTvtWork *sys, CtvtCall *call) {
@@ -380,7 +380,7 @@ int XtransceiverCommCall_Main(CommTvtWork *sys, CtvtCall *call) {
             if (CommXtransceiver_CanExchangePhotos(sys) == TRUE) {
                 call->state = CALL_STATE_PHOTO_NOTICE;
             } else if (param->startMode == COMM_XTRANSCEIVER_START_ANSWER ||
-                       param->startMode == COMM_TVT_START_EXISTING) {
+                       param->startMode == COMM_XTRANSCEIVER_START_EXISTING) {
                 call->state = CALL_STATE_WAITING;
             } else {
                 call->state = CALL_STATE_LIST;
@@ -413,12 +413,12 @@ int XtransceiverCommCall_Main(CommTvtWork *sys, CtvtCall *call) {
         break;
     case CALL_STATE_DECIDED:
         if (call->menuMode == CALL_MENU_NONE || call->menuMode == CALL_MENU_BACK) {
-            if (ClActor_IsAnimActive(call->returnButton) == FALSE) {
+            if (CellActor_IsAnimActive(call->returnButton) == FALSE) {
                 XtransceiverCommCamera_StopCamera(sys, CommXtransceiver_GetCamera(sys));
                 call->menuMode = CALL_MENU_NONE;
                 call->state = CALL_STATE_LEAVE;
             }
-        } else if (AppTaskMenuWin_IsFlashFinished(call->menu) == TRUE) {
+        } else if (AppTaskMenuWindow_IsFlashFinished(call->menu) == TRUE) {
             if (call->menuMode == CALL_MENU_JOIN) {
                 CtvtComm *comm = CommXtransceiver_GetComm(sys);
 
@@ -429,7 +429,7 @@ int XtransceiverCommCall_Main(CommTvtWork *sys, CtvtCall *call) {
                 call->state = CALL_STATE_JOINING;
                 call->waitTimer = 0;
                 call->ringTimer = 0;
-                AppTaskMenuWin_Free(call->menu);
+                AppTaskMenuWindow_Free(call->menu);
                 call->menu = NULL;
             } else {
                 CtvtComm *comm = CommXtransceiver_GetComm(sys);
@@ -441,7 +441,7 @@ int XtransceiverCommCall_Main(CommTvtWork *sys, CtvtCall *call) {
                 call->showInfo = TRUE;
                 call->ringTimer = 0;
                 XtransceiverCommComm_SetNextConnectType(sys, comm, XTRANSCEIVER_COMM_CONNECT_SCAN);
-                AppTaskMenuWin_Free(call->menu);
+                AppTaskMenuWindow_Free(call->menu);
                 call->menu = NULL;
                 beacon = XtransceiverCommComm_GetBeacon(sys, comm);
                 for (i = 0; i < XTRANSCEIVER_COMM_CALL_INVITES; i++) {
@@ -458,7 +458,7 @@ int XtransceiverCommCall_Main(CommTvtWork *sys, CtvtCall *call) {
                 beacon->inviteOnly = TRUE;
                 XtransceiverCommComm_StartInviteTimer(sys, comm);
             }
-            ClActor_SetSequence(call->returnButton, 15);
+            CellActor_SetSequence(call->returnButton, 15);
         }
         break;
     case CALL_STATE_JOINING:
@@ -470,8 +470,8 @@ int XtransceiverCommCall_Main(CommTvtWork *sys, CtvtCall *call) {
             if (call->recordingStarted == FALSE) {
                 CtvtCamera *camera = CommXtransceiver_GetCamera(sys);
 
-                GFL_SndStop();
-                GFL_SndSEPlay(SEQ_SE_SYS_72);
+                GFL_SoundStop();
+                GFL_SoundSEPlay(SEQ_SE_SYS_72);
                 XtransceiverCommCamera_StartRecording(sys, camera);
             }
             call->state = CALL_STATE_FADE_OUT;
@@ -515,39 +515,40 @@ int XtransceiverCommCall_Main(CommTvtWork *sys, CtvtCall *call) {
                 }
                 call->state = CALL_STATE_LIST;
                 call->joinTarget = XTRANSCEIVER_COMM_CALL_NONE;
-                BmpWin_ClearFrame(call->infoWin, 1);
+                BmpWindow_ClearFrame(call->infoWin, 1);
                 XtransceiverCommCall_ClearWindow(call->infoWin);
                 CommXtransceiver_DeleteTimeIcon(sys);
-                ClActor_SetSequence(call->returnButton, 1);
+                CellActor_SetSequence(call->returnButton, 1);
                 call->menuMode = CALL_MENU_RESET;
             }
         }
         break;
     case CALL_STATE_PHOTO_NOTICE:
-        BmpWin_Free(call->msgWin);
-        call->msgWin = BmpWin_CreateDynamic(4, 2, 5, 28, 14, 10, TRUE);
+        BmpWindow_Free(call->msgWin);
+        call->msgWin = BmpWindow_CreateDynamic(4, 2, 5, 28, 14, 10, TRUE);
         XtransceiverCommCall_PrintMessage(sys, call, 41);
         call->state = CALL_STATE_WAIT_PHOTO_NOTICE;
         call->photoTimer = XTRANSCEIVER_COMM_CALL_PHOTO_NOTICE_FRAMES;
         break;
     case CALL_STATE_WAIT_PHOTO_NOTICE:
         if (CommXtransceiver_GetMemberCount(sys) >= 2 && call->recordingStarted == FALSE) {
-            GFL_SndStop();
+            GFL_SoundStop();
             call->recordingStarted = TRUE;
-            GFL_SndSEPlay(SEQ_SE_SYS_72);
+            GFL_SoundSEPlay(SEQ_SE_SYS_72);
         }
         if (call->photoTimer > 0) {
             call->photoTimer--;
         }
         if (GFL_HIDIsTouchPressed() == TRUE || CommXtransceiver_GetEndRequested(sys) == TRUE || call->photoTimer <= 0) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
-            BmpWin_ClearFrame(call->msgWin, 1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
+            BmpWindow_ClearFrame(call->msgWin, 1);
             XtransceiverCommCall_ClearWindow(call->msgWin);
-            BmpWin_Free(call->msgWin);
-            call->msgWin = BmpWin_CreateDynamic(4, 1, 21, 21, 2, 10, TRUE);
+            BmpWindow_Free(call->msgWin);
+            call->msgWin = BmpWindow_CreateDynamic(4, 1, 21, 21, 2, 10, TRUE);
             CommXtransceiver_ClearCanExchangePhotos(sys);
-            if (param->startMode == COMM_XTRANSCEIVER_START_ANSWER || param->startMode == COMM_TVT_START_EXISTING) {
-                ClActor_SetSequence(call->returnButton, 15);
+            if (param->startMode == COMM_XTRANSCEIVER_START_ANSWER ||
+                param->startMode == COMM_XTRANSCEIVER_START_EXISTING) {
+                CellActor_SetSequence(call->returnButton, 15);
                 if (CommXtransceiver_GetMemberCount(sys) < 2) {
                     XtransceiverCommCall_PrintInfo(sys, call, 24);
                 }
@@ -560,26 +561,26 @@ int XtransceiverCommCall_Main(CommTvtWork *sys, CtvtCall *call) {
 
                 call->state = CALL_STATE_LIST;
                 call->menuMode = CALL_MENU_RESET;
-                ClActor_SetSequence(call->returnButton, 1);
+                CellActor_SetSequence(call->returnButton, 1);
                 heapId = CommXtransceiver_GetHeapId(sys);
                 arc = CommXtransceiver_GetArc(sys);
-                GFL_BGSysLoadArcNCGRStatic(arc, 12, 4, 0, 0x2800, FALSE, heapId);
-                loadBGScrToVramByFileNoReserveNegAlign(arc, 18, 4, 0, 0, FALSE, heapId);
-                GFL_BGSysLoadScr(4);
+                GFL_BGSystemLoadArcNCGRStatic(arc, 12, 4, 0, 0x2800, FALSE, heapId);
+                loadBGScreenToVramByFileNoReserveNegAlign(arc, 18, 4, 0, 0, FALSE, heapId);
+                GFL_BGSystemLoadScript(4);
             }
         }
         break;
     }
 
-    if (param->startMode != COMM_TVT_START_EXISTING && CommXtransceiver_CanExchangePhotos(sys) == FALSE) {
+    if (param->startMode != COMM_XTRANSCEIVER_START_EXISTING && CommXtransceiver_CanExchangePhotos(sys) == FALSE) {
         u8 i;
 
         XtransceiverCommCall_Scan(sys, call);
         for (i = 0; i < XTRANSCEIVER_COMM_CALL_ROWS; i++) {
             if (call->rows[i].printPending == TRUE &&
                 !PrintQueue_IsBitmapPending(CommXtransceiver_GetPrintQueue(sys),
-                                            BmpWin_GetBitmap(call->rows[i].window))) {
-                BmpWin_Transfer(call->rows[i].window);
+                                            BmpWindow_GetBitmap(call->rows[i].window))) {
+                BmpWindow_Transfer(call->rows[i].window);
                 call->rows[i].printPending = FALSE;
             }
         }
@@ -589,7 +590,7 @@ int XtransceiverCommCall_Main(CommTvtWork *sys, CtvtCall *call) {
             for (i = 0; i < XTRANSCEIVER_COMM_CALL_ROWS; i++) {
                 XtransceiverCommCall_UpdateRowActors(sys, call, &call->rows[i], i);
             }
-            GFL_BGSysMoveBGReq(6, BG_MOVE_SET_Y, call->scrollY);
+            GFL_BGSystemMoveBGRequest(6, BG_MOVE_SET_Y, call->scrollY);
             for (i = 0; i < XTRANSCEIVER_COMM_CALL_INVITES; i++) {
                 if (call->invites[i] != XTRANSCEIVER_COMM_CALL_NONE) {
                     inviteCount++;
@@ -602,17 +603,17 @@ int XtransceiverCommCall_Main(CommTvtWork *sys, CtvtCall *call) {
                     if (call->entries[i].selected == TRUE &&
                         call->entries[i].memberCount < XTRANSCEIVER_COMM_CALL_MEMBERS_MAX &&
                         (call->joinTarget == XTRANSCEIVER_COMM_CALL_NONE || call->joinTarget == i)) {
-                        ClActor_SetSequence(row->check, CALL_CHECK_ON);
+                        CellActor_SetSequence(row->check, CALL_CHECK_ON);
                     } else if (inviteCount == XTRANSCEIVER_COMM_CALL_INVITES ||
                                call->joinTarget != XTRANSCEIVER_COMM_CALL_NONE ||
                                call->entries[i].memberCount == XTRANSCEIVER_COMM_CALL_MEMBERS_MAX) {
-                        ClActor_SetSequence(row->check, CALL_CHECK_DISABLED);
+                        CellActor_SetSequence(row->check, CALL_CHECK_DISABLED);
                     } else {
-                        ClActor_SetSequence(row->check, CALL_CHECK_OFF);
+                        CellActor_SetSequence(row->check, CALL_CHECK_OFF);
                     }
                     if (call->entries[i].changed == TRUE) {
                         call->entries[i].changed = FALSE;
-                        ClActor_SetSequence(row->frame, 34);
+                        CellActor_SetSequence(row->frame, 34);
                     }
                 }
             }
@@ -621,17 +622,17 @@ int XtransceiverCommCall_Main(CommTvtWork *sys, CtvtCall *call) {
     }
 
     if (call->messageWindowPending == TRUE &&
-        !PrintQueue_IsBitmapPending(CommXtransceiver_GetPrintQueue(sys), BmpWin_GetBitmap(call->msgWin))) {
-        BmpWin_FlushChar(call->msgWin);
-        BmpWin_FlushMap(call->msgWin);
-        GFL_BGSysLoadScr(4);
+        !PrintQueue_IsBitmapPending(CommXtransceiver_GetPrintQueue(sys), BmpWindow_GetBitmap(call->msgWin))) {
+        BmpWindow_FlushChar(call->msgWin);
+        BmpWindow_FlushMap(call->msgWin);
+        GFL_BGSystemLoadScript(4);
         call->messageWindowPending = FALSE;
     }
     if (call->infoWindowPending == TRUE &&
-        !PrintQueue_IsBitmapPending(CommXtransceiver_GetPrintQueue(sys), BmpWin_GetBitmap(call->infoWin))) {
-        BmpWin_FlushChar(call->infoWin);
-        BmpWin_FlushMap(call->infoWin);
-        GFL_BGSysLoadScr(4);
+        !PrintQueue_IsBitmapPending(CommXtransceiver_GetPrintQueue(sys), BmpWindow_GetBitmap(call->infoWin))) {
+        BmpWindow_FlushChar(call->infoWin);
+        BmpWindow_FlushMap(call->infoWin);
+        GFL_BGSystemLoadScript(4);
         call->infoWindowPending = FALSE;
         if (call->showInfo == TRUE) {
             call->showInfo = FALSE;
@@ -639,7 +640,7 @@ int XtransceiverCommCall_Main(CommTvtWork *sys, CtvtCall *call) {
         }
     }
     if (call->menu != NULL) {
-        AppTaskMenuWin_Update(call->menu);
+        AppTaskMenuWindow_Update(call->menu);
     }
     return COMM_XTRANSCEIVER_MODE_CALL;
 }
@@ -694,14 +695,14 @@ static void XtransceiverCommCall_UpdateTouch(CommTvtWork *sys, CtvtCall *call) {
                             entry->selected = TRUE;
                             entry->changed = TRUE;
                             call->listDirty = TRUE;
-                            GFL_SndSEPlay(SEQ_SE_SYS_69);
+                            GFL_SoundSEPlay(SEQ_SE_SYS_69);
                         } else {
                             call->joinTarget = XTRANSCEIVER_COMM_CALL_NONE;
                             entry->selected = FALSE;
                             changed = TRUE;
                             entry->changed = TRUE;
                             call->listDirty = TRUE;
-                            GFL_SndSEPlay(SEQ_SE_SYS_70);
+                            GFL_SoundSEPlay(SEQ_SE_SYS_70);
                         }
                     } else if (call->joinTarget == XTRANSCEIVER_COMM_CALL_NONE) {
                         u8 j;
@@ -718,7 +719,7 @@ static void XtransceiverCommCall_UpdateTouch(CommTvtWork *sys, CtvtCall *call) {
                                 entry->selected = TRUE;
                                 entry->changed = TRUE;
                                 call->listDirty = TRUE;
-                                GFL_SndSEPlay(SEQ_SE_SYS_69);
+                                GFL_SoundSEPlay(SEQ_SE_SYS_69);
                             }
                         } else {
                             for (j = 0; j < XTRANSCEIVER_COMM_CALL_INVITES; j++) {
@@ -731,7 +732,7 @@ static void XtransceiverCommCall_UpdateTouch(CommTvtWork *sys, CtvtCall *call) {
                             changed = TRUE;
                             entry->changed = TRUE;
                             call->listDirty = TRUE;
-                            GFL_SndSEPlay(SEQ_SE_SYS_70);
+                            GFL_SoundSEPlay(SEQ_SE_SYS_70);
                         }
                     }
                 }
@@ -742,8 +743,8 @@ static void XtransceiverCommCall_UpdateTouch(CommTvtWork *sys, CtvtCall *call) {
         } else if (tapX >= 236 && tapX <= 260 && tapY >= call->scrollBarY + 12 && tapY <= call->scrollBarY + 36 &&
                    call->rowCount > XTRANSCEIVER_COMM_CALL_VISIBLE_ROWS) {
             call->scrollBarHeld = TRUE;
-            ClActor_SetSequence(call->scrollBar, 13);
-            GFL_SndSEPlay(SEQ_SE_SYS_45);
+            CellActor_SetSequence(call->scrollBar, 13);
+            GFL_SoundSEPlay(SEQ_SE_SYS_45);
         }
     }
 
@@ -751,7 +752,7 @@ static void XtransceiverCommCall_UpdateTouch(CommTvtWork *sys, CtvtCall *call) {
         if (touchX >= 236 && touchX <= 260 && touchY >= 12 && touchY <= 156) {
             u32 range = (call->rowCount - XTRANSCEIVER_COMM_CALL_VISIBLE_ROWS) * XTRANSCEIVER_COMM_CALL_ROW_HEIGHT;
             int y = touchY - 24;
-            ClActorPos pos;
+            CellActorPosition pos;
 
             if (y < 0) {
                 y = 0;
@@ -761,19 +762,19 @@ static void XtransceiverCommCall_UpdateTouch(CommTvtWork *sys, CtvtCall *call) {
             call->scrollBarY = y;
             pos.x = 248;
             pos.y = call->scrollBarY + 24;
-            ClActor_SetSurfacePos(call->scrollBar, &pos, 1);
+            CellActor_SetSurfacePosition(call->scrollBar, &pos, 1);
             call->scrollY = call->scrollBarY * range / XTRANSCEIVER_COMM_CALL_SCROLL_BAR_RANGE;
             call->listDirty = TRUE;
         }
     } else {
         call->scrollBarHeld = FALSE;
-        ClActor_SetSequence(call->scrollBar, 12);
+        CellActor_SetSequence(call->scrollBar, 12);
     }
 
-    if (call->menu != NULL && AppTaskMenuWin_IsTouched(call->menu) == TRUE) {
-        AppTaskMenuWin_SetFlashing(call->menu, TRUE);
+    if (call->menu != NULL && AppTaskMenuWindow_IsTouched(call->menu) == TRUE) {
+        AppTaskMenuWindow_SetFlashing(call->menu, TRUE);
         call->state = CALL_STATE_DECIDED;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         if (call->menuMode == CALL_MENU_CALL) {
             GFL_SEPlayKeepVol(SEQ_SE_SYS_71, 2);
         }
@@ -781,8 +782,8 @@ static void XtransceiverCommCall_UpdateTouch(CommTvtWork *sys, CtvtCall *call) {
     if (GFL_HIDGetTouchPressedRect(sReturnButton) == 0 || (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B)) {
         call->state = CALL_STATE_DECIDED;
         call->menuMode = CALL_MENU_BACK;
-        ClActor_SetSequence(call->returnButton, 9);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        CellActor_SetSequence(call->returnButton, 9);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
     }
 }
 
@@ -984,20 +985,20 @@ static void XtransceiverCommCall_DrawRows(CommTvtWork *sys, CtvtCall *call) {
         if (count > XTRANSCEIVER_COMM_CALL_VISIBLE_ROWS) {
             u32 range = (count - XTRANSCEIVER_COMM_CALL_VISIBLE_ROWS) * XTRANSCEIVER_COMM_CALL_ROW_HEIGHT;
 
-            ClActor_SetVisible(call->scrollBar, TRUE);
+            CellActor_SetVisible(call->scrollBar, TRUE);
             if (call->scrollY > range) {
                 call->scrollY = range;
             }
             call->scrollBarY = call->scrollY * XTRANSCEIVER_COMM_CALL_SCROLL_BAR_RANGE / range;
             if (call->scrollBarHeld == FALSE) {
-                ClActorPos pos;
+                CellActorPosition pos;
 
                 pos.x = 248;
                 pos.y = call->scrollBarY + 24;
-                ClActor_SetSurfacePos(call->scrollBar, &pos, 1);
+                CellActor_SetSurfacePosition(call->scrollBar, &pos, 1);
             }
         } else {
-            ClActor_SetVisible(call->scrollBar, FALSE);
+            CellActor_SetVisible(call->scrollBar, FALSE);
             call->scrollY = 0;
             call->listDirty = TRUE;
         }
@@ -1028,27 +1029,27 @@ static void XtransceiverCommCall_DrawRow(CommTvtWork *sys, CtvtCall *call, Xtran
         entry = &call->entries[row->entry];
         wordSet = GFL_WordSetSystemCreateDefault(heapId);
 
-        GFL_BitmapFill(BmpWin_GetBitmap(row->window), 0);
-        name = GFL_StrBufCreate(32, heapId);
+        GFL_BitmapFill(BmpWindow_GetBitmap(row->window), 0);
+        name = GFL_StringBufCreate(32, heapId);
         if (entry->gameServiceId == XTRANSCEIVER_COMM_CALL_SERVICE_XTRANSCEIVER_COMM) {
-            GFL_StrBufLoadFixedString(name, CtvtBeacon_GetPlayerName(entry->beacon), 8);
+            GFL_StringBufLoadFixedString(name, XtransceiverCommBeacon_GetPlayerName(entry->beacon), 8);
         } else {
-            GFL_StrBufLoadFixedString(name, ((XtransceiverCommCallFieldBeacon *)entry->beacon)->beacon.name, 8);
+            GFL_StringBufLoadFixedString(name, ((XtransceiverCommCallFieldBeacon *)entry->beacon)->beacon.name, 8);
         }
-        PrintQueue_PrintColor(queue, BmpWin_GetBitmap(row->window), 6, 0, name, font, 0x3c40);
-        GFL_StrBufFree(name);
+        PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(row->window), 6, 0, name, font, 0x3c40);
+        GFL_StringBufFree(name);
 
-        format = GFL_MsgDataLoadStrbufNew(msgData, 14);
-        str = GFL_StrBufCreate(32, heapId);
+        format = GFL_MessageDataLoadStringBufferNew(msgData, 14);
+        str = GFL_StringBufCreate(32, heapId);
         if (entry->gameServiceId == XTRANSCEIVER_COMM_CALL_SERVICE_XTRANSCEIVER_COMM) {
-            WordSetNumber(wordSet, 0, CtvtBeacon_GetTrainerID(entry->beacon), 5, 2, TRUE);
+            WordSetNumber(wordSet, 0, XtransceiverCommBeacon_GetTrainerID(entry->beacon), 5, 2, TRUE);
         } else {
             WordSetNumber(wordSet, 0, ((XtransceiverCommCallFieldBeacon *)entry->beacon)->beacon.trainerId, 5, 2, TRUE);
         }
-        GFL_WordSetFormatStrbuf(wordSet, str, format);
-        GFL_StrBufFree(format);
-        PrintQueue_PrintColor(queue, BmpWin_GetBitmap(row->window), 80, 0, str, font, 0x3c40);
-        GFL_StrBufFree(str);
+        GFL_WordSetFormatStringBuffer(wordSet, str, format);
+        GFL_StringBufFree(format);
+        PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(row->window), 80, 0, str, font, 0x3c40);
+        GFL_StringBufFree(str);
 
         if (entry->gameServiceId == XTRANSCEIVER_COMM_CALL_SERVICE_XTRANSCEIVER_COMM) {
             StrBuf *memberFormat;
@@ -1056,13 +1057,13 @@ static void XtransceiverCommCall_DrawRow(CommTvtWork *sys, CtvtCall *call, Xtran
 
             beacon = entry->beacon;
             entry->memberCount = beacon->memberCount;
-            memberFormat = GFL_MsgDataLoadStrbufNew(msgData, 16);
-            members = GFL_StrBufCreate(32, heapId);
+            memberFormat = GFL_MessageDataLoadStringBufferNew(msgData, 16);
+            members = GFL_StringBufCreate(32, heapId);
             WordSetNumber(wordSet, 0, beacon->memberCount, 1, 0, TRUE);
-            GFL_WordSetFormatStrbuf(wordSet, members, memberFormat);
-            GFL_StrBufFree(memberFormat);
-            PrintQueue_PrintColor(queue, BmpWin_GetBitmap(row->window), 144, 0, members, font, 0x3c40);
-            GFL_StrBufFree(members);
+            GFL_WordSetFormatStringBuffer(wordSet, members, memberFormat);
+            GFL_StringBufFree(memberFormat);
+            PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(row->window), 144, 0, members, font, 0x3c40);
+            GFL_StringBufFree(members);
         } else {
             entry->memberCount = 0;
         }
@@ -1091,9 +1092,9 @@ static void XtransceiverCommCall_DrawRow(CommTvtWork *sys, CtvtCall *call, Xtran
 }
 
 static inline void XtransceiverCommCall_HideRow(XtransceiverCommCallRow *row) {
-    ClActor_SetVisible(row->frame, FALSE);
-    ClActor_SetVisible(row->check, FALSE);
-    ClActor_SetVisible(row->camera, FALSE);
+    CellActor_SetVisible(row->frame, FALSE);
+    CellActor_SetVisible(row->check, FALSE);
+    CellActor_SetVisible(row->camera, FALSE);
 }
 
 static void XtransceiverCommCall_UpdateRowActors(CommTvtWork *sys, CtvtCall *call, XtransceiverCommCallRow *row,
@@ -1106,22 +1107,22 @@ static void XtransceiverCommCall_UpdateRowActors(CommTvtWork *sys, CtvtCall *cal
     }
     y = index * XTRANSCEIVER_COMM_CALL_ROW_HEIGHT - call->scrollY;
     if (y >= -XTRANSCEIVER_COMM_CALL_ROW_HEIGHT && y <= 160) {
-        ClActorPos pos;
+        CellActorPosition pos;
 
         pos.x = 128;
         pos.y = y + 16;
-        ClActor_SetSurfacePos(row->frame, &pos, 1);
-        ClActor_SetVisible(row->frame, TRUE);
+        CellActor_SetSurfacePosition(row->frame, &pos, 1);
+        CellActor_SetVisible(row->frame, TRUE);
         pos.x = 18;
-        ClActor_SetSurfacePos(row->check, &pos, 1);
-        ClActor_SetVisible(row->check, TRUE);
+        CellActor_SetSurfacePosition(row->check, &pos, 1);
+        CellActor_SetVisible(row->check, TRUE);
         pos.x = 200;
-        ClActor_SetSurfacePos(row->camera, &pos, 1);
+        CellActor_SetSurfacePosition(row->camera, &pos, 1);
         if (call->entries[row->entry].cameraEnabled == TRUE) {
-            ClActor_SetSequence(call->rows[index].camera, 18);
-            ClActor_SetVisible(row->camera, TRUE);
+            CellActor_SetSequence(call->rows[index].camera, 18);
+            CellActor_SetVisible(row->camera, TRUE);
         } else {
-            ClActor_SetVisible(row->camera, FALSE);
+            CellActor_SetVisible(row->camera, FALSE);
         }
     } else {
         XtransceiverCommCall_HideRow(row);
@@ -1145,16 +1146,16 @@ static void XtransceiverCommCall_UpdateMenu(CommTvtWork *sys, CtvtCall *call) {
             AppTaskMenuItem item = { 0 };
 
             XtransceiverCommCall_ClearWindowQueued(call->msgWin);
-            BmpWin_ClearFrame(call->msgWin, 1);
+            BmpWindow_ClearFrame(call->msgWin, 1);
             if (call->menu != NULL) {
-                AppTaskMenuWin_Free(call->menu);
+                AppTaskMenuWindow_Free(call->menu);
                 call->menu = NULL;
             }
-            item.str = GFL_MsgDataLoadStrbufNew(msgData, 19);
+            item.str = GFL_MessageDataLoadStringBufferNew(msgData, 19);
             item.color = 0x39e3;
             item.type = 0;
-            call->menu = AppTaskMenuWin_Create(res, &item, 0, 21, 21, heapId);
-            GFL_StrBufFree(item.str);
+            call->menu = AppTaskMenuWindow_Create(res, &item, 0, 21, 21, heapId);
+            GFL_StringBufFree(item.str);
             call->menuMode = CALL_MENU_JOIN;
         }
     } else if (inviteCount != 0) {
@@ -1162,21 +1163,21 @@ static void XtransceiverCommCall_UpdateMenu(CommTvtWork *sys, CtvtCall *call) {
             AppTaskMenuItem item = { 0 };
 
             XtransceiverCommCall_ClearWindowQueued(call->msgWin);
-            BmpWin_ClearFrame(call->msgWin, 1);
+            BmpWindow_ClearFrame(call->msgWin, 1);
             if (call->menu != NULL) {
-                AppTaskMenuWin_Free(call->menu);
+                AppTaskMenuWindow_Free(call->menu);
                 call->menu = NULL;
             }
-            item.str = GFL_MsgDataLoadStrbufNew(msgData, 18);
+            item.str = GFL_MessageDataLoadStringBufferNew(msgData, 18);
             item.color = 0x39e3;
             item.type = 0;
-            call->menu = AppTaskMenuWin_Create(res, &item, 0, 21, 21, heapId);
-            GFL_StrBufFree(item.str);
+            call->menu = AppTaskMenuWindow_Create(res, &item, 0, 21, 21, heapId);
+            GFL_StringBufFree(item.str);
             call->menuMode = CALL_MENU_CALL;
         }
     } else if (call->menuMode != CALL_MENU_NONE) {
         if (call->menu != NULL) {
-            AppTaskMenuWin_Free(call->menu);
+            AppTaskMenuWindow_Free(call->menu);
             call->menu = NULL;
         }
         if (call->rowCount != 0) {
@@ -1193,11 +1194,11 @@ static void XtransceiverCommCall_UpdateFoundMessage(CommTvtWork *sys, CtvtCall *
             XtransceiverCommCall_PrintInfo(sys, call, 28);
             call->showInfo = TRUE;
             XtransceiverCommCall_ClearWindowQueued(call->msgWin);
-            BmpWin_ClearFrame(call->msgWin, 1);
+            BmpWindow_ClearFrame(call->msgWin, 1);
         } else if (call->previousRowCount == 0 && call->rowCount != 0) {
             XtransceiverCommCall_PrintMessage(sys, call, 17);
             CommXtransceiver_DeleteTimeIcon(sys);
-            BmpWin_ClearFrame(call->infoWin, 1);
+            BmpWindow_ClearFrame(call->infoWin, 1);
             XtransceiverCommCall_ClearWindow(call->infoWin);
         }
         call->previousRowCount = call->rowCount;
@@ -1214,11 +1215,11 @@ static void XtransceiverCommCall_PrintMessage(CommTvtWork *sys, CtvtCall *call, 
     PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
     StrBuf *str;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(call->msgWin), 15);
-    str = GFL_MsgDataLoadStrbufNew(msgData, msgId);
-    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(call->msgWin), 0, 0, str, font, 0x440);
-    GFL_StrBufFree(str);
-    BmpWin_DrawFrame(call->msgWin, 2, 0x140, 9);
+    GFL_BitmapFill(BmpWindow_GetBitmap(call->msgWin), 15);
+    str = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+    PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(call->msgWin), 0, 0, str, font, 0x440);
+    GFL_StringBufFree(str);
+    BmpWindow_DrawFrame(call->msgWin, 2, 0x140, 9);
     call->messageWindowPending = TRUE;
 }
 
@@ -1228,11 +1229,11 @@ static void XtransceiverCommCall_PrintInfo(CommTvtWork *sys, CtvtCall *call, u32
     PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
     StrBuf *str;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(call->infoWin), 15);
-    str = GFL_MsgDataLoadStrbufNew(msgData, msgId);
-    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(call->infoWin), 0, 0, str, font, 0x440);
-    GFL_StrBufFree(str);
-    BmpWin_DrawFrame(call->infoWin, 2, 0x140, 9);
+    GFL_BitmapFill(BmpWindow_GetBitmap(call->infoWin), 15);
+    str = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+    PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(call->infoWin), 0, 0, str, font, 0x440);
+    GFL_StringBufFree(str);
+    BmpWindow_DrawFrame(call->infoWin, 2, 0x140, 9);
     call->infoWindowPending = TRUE;
     call->showInfo = FALSE;
     CommXtransceiver_DeleteTimeIcon(sys);

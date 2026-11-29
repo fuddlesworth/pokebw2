@@ -79,23 +79,24 @@ PdwPostmanItemWindow *PdwPostman_CreateListWindow(Field *field, PdwPostmanItem *
     work->field = field;
     work->items = items;
     work->count = count;
-    work->messages = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10390, heapId);
+    work->messages = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10390, heapId);
     work->wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    work->first = GFL_StrBufCreate(0x80, heapId);
-    work->second = GFL_StrBufCreate(0x80, heapId);
+    work->first = GFL_StringBufCreate(0x80, heapId);
+    work->second = GFL_StringBufCreate(0x80, heapId);
     height = ((14 * (s32)count + 7) & ~7) / 8;
-    work->window = FieldMsgBG_CreateMoneyWin(Field_GetMsgBGSys(field), work->messages, 1, 1, 0x15, height);
+    work->window =
+        FieldMessageBG_CreateMoneyWindow(Field_GetMessageBGSystem(field), work->messages, 1, 1, 0x15, height);
     return work;
 }
 
 void PdwPostman_DeleteListWindow(PdwPostmanItemWindow *work) {
-    MsgBGPrinter_ClearMsgWin(work->window);
-    MsgBGPrinter_DeleteMsgWin(work->window);
-    GFL_BGSysLoadScr(1);
-    GFL_StrBufFree(work->first);
-    GFL_StrBufFree(work->second);
+    MessageBGPrinter_ClearMessageWindow(work->window);
+    MessageBGPrinter_DeleteMessageWindow(work->window);
+    GFL_BGSystemLoadScript(1);
+    GFL_StringBufFree(work->first);
+    GFL_StringBufFree(work->second);
     GFL_WordSetSystemFree(work->wordSet);
-    GFL_MsgDataFree(work->messages);
+    GFL_MessageDataFree(work->messages);
     GFL_HeapFree(work);
 }
 
@@ -103,17 +104,17 @@ void PdwPostman_PrintListWindow(PdwPostmanItemWindow *work) {
     MsgData *messages;
     s32 i;
 
-    messages = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ITEM_NAMES, HEAPID_TAIL(work->heapId));
+    messages = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ITEM_NAMES, HEAPID_TAIL(work->heapId));
     for (i = 0; i < work->count; i++) {
-        GFL_MsgDataLoadStrbuf(messages, work->items[i].item, work->first);
-        MsgBGPrinter_MsgWinPrintStr(work->window, 0, 14 * i, work->first);
-        GFL_MsgDataLoadStrbuf(work->messages, Global10390_Text_X, work->first);
+        GFL_MessageDataLoadStringBuffer(messages, work->items[i].item, work->first);
+        MessageBGPrinter_MessageWindowPrintString(work->window, 0, 14 * i, work->first);
+        GFL_MessageDataLoadStringBuffer(work->messages, Global10390_Text_X, work->first);
         WordSetNumber(work->wordSet, 0, work->items[i].quantity, 2, 1, 1);
-        GFL_WordSetFormatStrbuf(work->wordSet, work->second, work->first);
-        MsgBGPrinter_MsgWinPrintStr(work->window, 0x6c, 14 * i, work->second);
+        GFL_WordSetFormatStringBuffer(work->wordSet, work->second, work->first);
+        MessageBGPrinter_MessageWindowPrintString(work->window, 0x6c, 14 * i, work->second);
     }
-    GFL_MsgDataFree(messages);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(MsgBGPrinter_GetMsgWinBmpWin(work->window)));
+    GFL_MessageDataFree(messages);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(MessageBGPrinter_GetMessageWindowBmpWindow(work->window)));
 }
 
 // The steps of the list: print a page of up to 7 items, wait for it to be shown and for a key, close it, and go on to
@@ -140,27 +141,27 @@ GameEventReturnCode PdwPostman_ListEvent(GameEvent *unused, u32 *state, void *da
         }
         event->window = PdwPostman_CreateListWindow(event->field, &event->items[event->index], remaining);
         PdwPostman_PrintListWindow(event->window);
-        event->window->cursor = MsgBGPrinter_CreateCursor(Field_GetMsgBGSys(event->field));
+        event->window->cursor = MessageBGPrinter_CreateCursor(Field_GetMessageBGSystem(event->field));
         (*state)++;
         break;
     case PDW_POSTMAN_LIST_STEP_WAIT_PRINT:
-        if (MsgBGPrinter_IsMsgWinTransDone(event->window->window) != TRUE) {
+        if (MessageBGPrinter_IsMessageWindowTransDone(event->window->window) != TRUE) {
             break;
         }
         (*state)++;
         break;
     case PDW_POSTMAN_LIST_STEP_WAIT_KEY:
-        bitmapWindow = MsgBGPrinter_GetMsgWinBmpWin(event->window->window);
-        MsgBGPrinter_AnimateCursor(event->window->cursor, BmpWin_GetBitmap(bitmapWindow), 15);
-        BmpWin_FlushChar(bitmapWindow);
+        bitmapWindow = MessageBGPrinter_GetMessageWindowBmpWindow(event->window->window);
+        MessageBGPrinter_AnimateCursor(event->window->cursor, BmpWindow_GetBitmap(bitmapWindow), 15);
+        BmpWindow_FlushChar(bitmapWindow);
         if (!(GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B))) {
             break;
         }
-        GFL_SndSEPlay(SEQ_SE_MESSAGE);
+        GFL_SoundSEPlay(SEQ_SE_MESSAGE);
         (*state)++;
         break;
     case PDW_POSTMAN_LIST_STEP_CLOSE:
-        MsgBGPrinter_DeleteCursor(event->window->cursor);
+        MessageBGPrinter_DeleteCursor(event->window->cursor);
         PdwPostman_DeleteListWindow(event->window);
         (*state)++;
         break;
@@ -277,8 +278,8 @@ GameEvent *PdwPostman_CreateListEvent(GameSystem *gsys) {
     return event;
 }
 
-// What Scrcmd_PdwPostman_MysteryGifts does: whether a card's gift waits, whether it can be received, set the words
-// of its messages, receive it, find the delivery man, and what the gift is
+// What ScriptCommand_PdwPostman_MysteryGifts does: whether a card's gift waits, whether it can be received, set the
+// words of its messages, receive it, find the delivery man, and what the gift is
 enum {
     MYSTERY_GIFTS_HAS_GIFT,
     MYSTERY_GIFTS_CAN_RECEIVE,
@@ -290,7 +291,7 @@ enum {
     MYSTERY_GIFTS_GET_RECEIVE_TYPE,
 };
 
-BOOL Scrcmd_PdwPostman_MysteryGifts(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PdwPostman_MysteryGifts(VM *vm, FieldScriptEnv *env) {
     u16 mode = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
@@ -419,7 +420,7 @@ FieldActor *FindMysteryGiftDeliveryManActor(Field *field) {
     MMSys *actorSystem = Field_GetActorSystem(field);
 
     while (NextActor(actorSystem, &actor, &index) == TRUE) {
-        if (FldAct_GetObjCode(actor) == MYSTERY_GIFT_DELIVERY_MAN_OBJ_CODE) {
+        if (FieldActor_GetObjCode(actor) == MYSTERY_GIFT_DELIVERY_MAN_OBJ_CODE) {
             return actor;
         }
     }
@@ -469,7 +470,7 @@ u32 ScriptCommandPokemonField_IsLandorusTherianGift(FieldScriptEnv *env, Mystery
         pkm = ScriptCommandPokemonField_CreateGiftMon(env, gift);
         if (pkm != NULL) {
             playerInfo = GetGameDataPlayerInfo(FieldScriptEnv_GetGameData(env));
-            result = PokeParty_IsSpecialTransfer(pkm, 8, playerInfo);
+            result = PokemonParty_IsSpecialTransfer(pkm, 8, playerInfo);
             GFL_HeapFree(pkm);
             return result;
         }
@@ -487,7 +488,7 @@ PartyPkm *ScriptCommandPokemonField_CreateGiftMon(FieldScriptEnv *env, MysteryGi
 }
 
 BOOL doesPartyHaveSpace(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
-    return PokeParty_GetPkmCount(GameData_GetParty(gameData)) < 6;
+    return PokemonParty_GetPkmCount(GameData_GetParty(gameData)) < 6;
 }
 
 void ScriptCommandPokemonField_ReceiveGiftMon(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
@@ -496,8 +497,8 @@ void ScriptCommandPokemonField_ReceiveGiftMon(FieldScriptEnv *env, GameData *gam
 
     party = GameData_GetParty(gameData);
     pkm = ScriptCommandPokemonField_CreateGiftMon(env, gift);
-    if (PokeParty_GetPkmCount(party) < 6 && pkm != NULL) {
-        PokeParty_AddPkm(party, pkm);
+    if (PokemonParty_GetPkmCount(party) < 6 && pkm != NULL) {
+        PokemonParty_AddPkm(party, pkm);
         addPkmToDex(GameData_GetPokedex(gameData), pkm);
         GFL_HeapFree(pkm);
     }
@@ -511,7 +512,7 @@ u32 ScriptCommandPokemonField_GetGiftMonReceiveType(FieldScriptEnv *env, GameDat
     if (pkm == NULL) {
         return PDW_POSTMAN_RECEIVE_TYPE_POKEMON;
     }
-    isEgg = PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL);
+    isEgg = PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL);
     GFL_HeapFree(pkm);
     if (isEgg == TRUE) {
         return PDW_POSTMAN_RECEIVE_TYPE_EGG;
@@ -529,12 +530,12 @@ u32 ScriptCommandPokemonField_PrepareGiftMonMessage(WordSet *wordSet, MysteryGif
     result = 5;
     copyVarForText(wordSet, 0, playerInfo);
     if (pkm == NULL) {
-        loadPokemonTextNameToStrbuf(wordSet, 1, 0);
+        loadPokemonTextNameToStringBuffer(wordSet, 1, 0);
     } else {
-        if (PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == TRUE) {
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == TRUE) {
             result = 11;
         } else {
-            loadPokemonSpeciesTextNameToStrbuf(wordSet, 1, pkm);
+            loadPokemonSpeciesTextNameToStringBuffer(wordSet, 1, pkm);
         }
         GFL_HeapFree(pkm);
     }
@@ -576,12 +577,12 @@ u32 ScriptCommandPokemonField_PrepareGiftItemMessage(WordSet *wordSet, MysteryGi
     playerInfo = GetGameDataPlayerInfo(FieldScriptEnv_GetGameData(env));
     item = gift->value;
     copyVarForText(wordSet, 0, playerInfo);
-    loadItemNameToStrbuf(wordSet, 1, item);
+    loadItemNameToStringBuffer(wordSet, 1, item);
     return 7;
 }
 
 u32 ScriptCommandPokemonField_PrepareGiftItemFollowUpMessage(WordSet *wordSet, MysteryGift *gift, FieldScriptEnv *env) {
-    loadItemNameToStrbuf(wordSet, 0, (u16)gift->value);
+    loadItemNameToStringBuffer(wordSet, 0, (u16)gift->value);
     return 8;
 }
 
@@ -607,7 +608,7 @@ u32 ScriptCommandPokemonField_PrepareGiftFlagMessage(WordSet *wordSet, MysteryGi
     playerInfo = GetGameDataPlayerInfo(gameData);
     passPower = gift->value;
     copyVarForText(wordSet, 0, playerInfo);
-    loadPassPowerToStrbuf(wordSet, 1, passPower);
+    loadPassPowerToStringBuffer(wordSet, 1, passPower);
     return 9;
 }
 
@@ -674,7 +675,7 @@ u32 ScriptCommandPokemonField_PrepareGiftOneShotFollowUpMessage(WordSet *wordSet
     playerInfo = GetGameDataPlayerInfo(FieldScriptEnv_GetGameData(env));
     value = ScriptCommandPokemonField_GetGiftOneShotPower(gift);
     copyVarForText(wordSet, 0, playerInfo);
-    loadPassPowerToStrbuf(wordSet, 1, value);
+    loadPassPowerToStringBuffer(wordSet, 1, value);
     return 13;
 }
 

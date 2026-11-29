@@ -32,14 +32,14 @@ static const FunfestMissionHollowPerson sFunfestMissionHollowPeople[] = {
 // clang-format on
 
 void FunfestMissionHollow_Setup(FesGimmick *gimmick) {
-    FestMissionConfig *mission = GetFestMissionCfg(gimmick->festival);
+    FestMissionConfig *mission = GetFunfestMissionCfg(gimmick->festival);
     RivalEntry *entries = LinkFestival_GetMissionWork(gimmick->festival)->hollows;
     MATHRandContext32 rand;
     u8 hollows[20];
     int i;
 
     MI_CpuFill8(entries, 0, sizeof(RivalEntry) * 10);
-    FestMission_InitRand(mission->seed, 0, &rand);
+    FunfestMission_InitRand(mission->seed, 0, &rand);
     for (i = 0; i < 20; i++) {
         hollows[i] = i;
     }
@@ -65,12 +65,12 @@ void FunfestMissionHollow_Setup(FesGimmick *gimmick) {
 }
 
 static u16 FunfestMissionHollow_GetPersonSpecies(FesGimmick *gimmick) {
-    FestMissionConfig *mission = GetFestMissionCfg(gimmick->festival);
+    FestMissionConfig *mission = GetFunfestMissionCfg(gimmick->festival);
     return sFunfestMissionHollowPeople[mission->info.targetVariant].species;
 }
 
 static u8 FunfestMissionHollow_GetPersonForm(FesGimmick *gimmick) {
-    FestMissionConfig *mission = GetFestMissionCfg(gimmick->festival);
+    FestMissionConfig *mission = GetFunfestMissionCfg(gimmick->festival);
     return sFunfestMissionHollowPeople[mission->info.targetVariant].form;
 }
 
@@ -87,7 +87,7 @@ static void FunfestMissionHollow_Shuffle(u8 *list, int count, MATHRandContext32 
 }
 
 BOOL FunfestMissionHollow_IsActive(FesGimmick *gimmick) {
-    FestMissionConfig *mission = GetFestMissionCfg(gimmick->festival);
+    FestMissionConfig *mission = GetFunfestMissionCfg(gimmick->festival);
     if (mission->info.target == FUNFEST_MISSION_TARGET_HOLLOW && mission->info.targetVariant != 0) {
         return TRUE;
     }

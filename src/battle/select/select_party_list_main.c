@@ -100,10 +100,10 @@ static BOOL BattlePartyListMain_IsBattlePosition(BPlistWork *work, u8 pos);
 static BOOL BattlePartyListMain_IsChosen(BPlistWork *work, u8 pos);
 static void BattlePartyListMain_InitPageCursor(BPlistWork *work, u8 page);
 static void BattlePartyListMain_InitOrder(BPlistWork *work);
-static void BattlePartyListMain_SwapOrder(BPlistWork *work, u8 pos1, u8 pos2);
+static void BattlePartyListMain_SwapOrder(BPlistWork *work, u8 position1, u8 pos2);
 static BOOL BattlePartyListMain_IsSlotChosen(BPlistWork *work, u8 slot);
 static void BattlePartyListMain_SetChosenSlot(BPlistWork *work, u8 idx, u8 pos);
-static void BattlePartyListMain_PushSwap(BPlistWork *work, u8 pos1, u8 pos2);
+static void BattlePartyListMain_PushSwap(BPlistWork *work, u8 position1, u8 pos2);
 static int BattlePartyListMain_StateToSwitchPositionPage(BPlistWork *work);
 static BOOL BattlePartyListMain_CanPlace(BPlistWork *work);
 static int BattlePartyListMain_StatePositionPage(BPlistWork *work);
@@ -205,14 +205,14 @@ static int (*const sBattlePartyListStateFunctions[])(BPlistWork *work) = {
     BattlePartyListMain_StateWaitFadeOut,
 };
 
-void BPlistMain_Start(BPlistParam *param) {
+void BattlePartyListMain_Start(BattlePartyListParam *param) {
     BPlistWork *work;
 
     if (param->partyIndex > 5) {
         param->partyIndex = 0;
     }
     work = GFL_HeapAllocate(param->heapId, sizeof(BPlistWork), TRUE, "b_plist_main.c", 304);
-    GFL_TCBMgrAddTask(param->tcbManager, BattlePartyListMain_Task, work, 100);
+    GFL_TCBManagerAddTask(param->tcbManager, BattlePartyListMain_Task, work, 100);
     work->param = param;
     if (param->mode != BATTLE_PARTY_LIST_MODE_MOVE_INFO) {
         param->slot = 0;
@@ -238,7 +238,7 @@ static void BattlePartyListMain_Task(TCB *tcb, void *data) {
     if (work->seq == BATTLE_PARTY_LIST_STATE_EXIT && BattlePartyListMain_Exit(tcb, work) == TRUE) {
         return;
     }
-    GFL_TCBExMgrUpdate(work->tcbExMgr);
+    GFL_TCBExManagerUpdate(work->tcbExMgr);
     BattlePartyListObj_UpdatePokemonIconAnims(work);
     BattlePartyListAnim_MainButtonAnim(work);
     BattlePartyListBmp_FlushWindows(work);
@@ -247,8 +247,8 @@ static void BattlePartyListMain_Task(TCB *tcb, void *data) {
 static int BattlePartyListMain_StateInit(BPlistWork *work) {
     G2S_BlendNone();
     GXS_SetMasterBrightness(-16);
-    work->tcbExMgr = GFL_TCBExMgrCreate(work->param->heapId, work->param->heapId, 1, 4);
-    if (work->param->mode == BPLIST_MODE_FORGET_MOVE) {
+    work->tcbExMgr = GFL_TCBExManagerCreate(work->param->heapId, work->param->heapId, 1, 4);
+    if (work->param->mode == BATTLE_PARTY_LIST_MODE_FORGET_MOVE) {
         work->page = BATTLE_PARTY_LIST_PAGE_FORGET_MOVE;
     } else if (work->param->mode == BATTLE_PARTY_LIST_MODE_MOVE_INFO) {
         work->page = BATTLE_PARTY_LIST_PAGE_MOVE_INFO;
@@ -304,7 +304,7 @@ static int BattlePartyListMain_StateStartWipe(BPlistWork *work) {
 
 static int BattlePartyListMain_StateWaitWipe(BPlistWork *work) {
     if (GFL_WipeIsFinished() == TRUE) {
-        if (work->param->mode == BPLIST_MODE_FORGET_MOVE) {
+        if (work->param->mode == BATTLE_PARTY_LIST_MODE_FORGET_MOVE) {
             return BATTLE_PARTY_LIST_STATE_FORGET_PAGE;
         }
         if (work->param->mode == BATTLE_PARTY_LIST_MODE_MOVE_INFO) {
@@ -316,7 +316,7 @@ static int BattlePartyListMain_StateWaitWipe(BPlistWork *work) {
 }
 
 static int BattlePartyListMain_StatePartyPage(BPlistWork *work) {
-    u8 pos1;
+    u8 position1;
     u8 pos2;
 
     if (PaletteFade_GetActiveMask(work->paletteFade) != 0) {
@@ -328,13 +328,13 @@ static int BattlePartyListMain_StatePartyPage(BPlistWork *work) {
     if (BattlePartyListMain_UpdatePartyCursor(work) == TRUE) {
         if (work->param->partyIndex == BATTLE_PARTY_LIST_PARTY_CANCEL) {
             if (work->param->mode == BATTLE_PARTY_LIST_MODE_FAINTED) {
-                if (BattlePartyListMain_PopSwap(work, &pos1, &pos2, TRUE) == TRUE) {
-                    if (pos1 < pos2) {
-                        work->param->chosen[pos1] = BATTLE_PARTY_LIST_NONE;
+                if (BattlePartyListMain_PopSwap(work, &position1, &pos2, TRUE) == TRUE) {
+                    if (position1 < pos2) {
+                        work->param->chosen[position1] = BATTLE_PARTY_LIST_NONE;
                     } else {
                         work->param->chosen[pos2] = BATTLE_PARTY_LIST_NONE;
                     }
-                    work->swapAnimPosition[0] = pos1;
+                    work->swapAnimPosition[0] = position1;
                     work->swapAnimPosition[1] = pos2;
                     work->animSeq = 0;
                     BattlePartyListMain_PlaySE(work, SEQ_SE_CANCEL2);
@@ -352,7 +352,7 @@ static int BattlePartyListMain_StatePartyPage(BPlistWork *work) {
             if (work->param->mode == BATTLE_PARTY_LIST_MODE_ITEM) {
                 return BattlePartyListMain_SelectItemTarget(work);
             }
-            work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_SELECTED;
+            work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_SELECTED;
             return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
         }
     }
@@ -360,13 +360,13 @@ static int BattlePartyListMain_StatePartyPage(BPlistWork *work) {
 }
 
 static int BattlePartyListMain_SelectItemTarget(BPlistWork *work) {
-    BPlistParam *param = work->param;
+    BattlePartyListParam *param = work->param;
 
     if (work->pokemon[BattlePartyListMain_GetPartySlot(work, param->partyIndex)].isEgg) {
-        GFL_MsgDataLoadStrbuf(work->msgData, BattlePartyList_Text_WontHaveAnyEffect, work->strBuf);
+        GFL_MessageDataLoadStringBuffer(work->msgData, BattlePartyList_Text_WontHaveAnyEffect, work->stringBuf);
         BattlePartyListBmp_OpenMessage(work);
         work->param->partyIndex = BATTLE_PARTY_LIST_PARTY_CANCEL;
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_START_EXIT;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_START_EXIT;
         BattlePartyListMain_ClearChosen(work);
         return BATTLE_PARTY_LIST_STATE_PRINT_MESSAGE;
     }
@@ -374,13 +374,13 @@ static int BattlePartyListMain_SelectItemTarget(BPlistWork *work) {
         BattlePartyListBmp_SetEmbargoMessage(work);
         BattlePartyListBmp_OpenMessage(work);
         work->param->partyIndex = BATTLE_PARTY_LIST_PARTY_CANCEL;
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_START_EXIT;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_START_EXIT;
         BattlePartyListMain_ClearChosen(work);
         return BATTLE_PARTY_LIST_STATE_PRINT_MESSAGE;
     }
     if (GetItemParam(param->item, ITEM_PARAM_PP_RESTORE, param->heapId) != 0 &&
         GetItemParam(param->item, ITEM_PARAM_PP_RESTORE_ALL, param->heapId) == 0) {
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_PP_RESTORE;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_PP_RESTORE;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     }
     param->chosen[0] = BattlePartyListMain_GetPartySlot(work, param->partyIndex);
@@ -388,7 +388,7 @@ static int BattlePartyListMain_SelectItemTarget(BPlistWork *work) {
 }
 
 static int BattlePartyListMain_StateSelectedPage(BPlistWork *work) {
-    BPlistParam *param;
+    BattlePartyListParam *param;
 
     if (BattlePartyListMain_CheckQuit(work) == TRUE) {
         return BATTLE_PARTY_LIST_STATE_START_EXIT;
@@ -407,10 +407,10 @@ static int BattlePartyListMain_StateSelectedPage(BPlistWork *work) {
                 BattlePartyListMain_ChooseFaintedPosition(work);
                 return BATTLE_PARTY_LIST_STATE_START_EXIT;
             }
-            work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_POSITION;
+            work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_POSITION;
             return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
         }
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_OPEN_SWITCH_MESSAGE;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_OPEN_SWITCH_MESSAGE;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case BATTLE_PARTY_LIST_SELECTED_CURSOR_SUMMARY:
         if (BattlePartyListMain_IsEgg(work) == TRUE) {
@@ -418,7 +418,7 @@ static int BattlePartyListMain_StateSelectedPage(BPlistWork *work) {
         }
         BattlePartyListMain_PlaySE(work, SEQ_SE_DECIDE2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_SELECTED_SUMMARY);
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_SUMMARY;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_SUMMARY;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case BATTLE_PARTY_LIST_SELECTED_CURSOR_MOVES:
         if (BattlePartyListMain_IsEgg(work) == TRUE) {
@@ -426,17 +426,17 @@ static int BattlePartyListMain_StateSelectedPage(BPlistWork *work) {
         }
         BattlePartyListMain_PlaySE(work, SEQ_SE_DECIDE2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_SELECTED_MOVES);
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_MOVES;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_MOVES;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case BATTLE_PARTY_LIST_SELECTED_CURSOR_BACK:
         BattlePartyListMain_PlaySE(work, SEQ_SE_CANCEL2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_BACK);
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_PARTY;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_PARTY;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case CURSOR_MOVE_CANCEL:
         BattlePartyListMain_PlaySE(work, SEQ_SE_CANCEL2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_BACK);
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_PARTY;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_PARTY;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case CURSOR_MOVE_MOVED:
     case CURSOR_MOVE_CURSOR_ON:
@@ -467,7 +467,7 @@ static int BattlePartyListMain_StateSummaryPage(BPlistWork *work) {
         work->param->partyIndex = pos;
         BattlePartyListMain_PlaySE(work, SEQ_SE_DECIDE2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_PREVIOUS_POKEMON);
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_REDRAW_PAGE;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_REDRAW_PAGE;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case BATTLE_PARTY_LIST_SUMMARY_CURSOR_NEXT:
         pos = BattlePartyListMain_GetNextPosition(work, work->param->partyIndex, 1);
@@ -477,24 +477,24 @@ static int BattlePartyListMain_StateSummaryPage(BPlistWork *work) {
         work->param->partyIndex = pos;
         BattlePartyListMain_PlaySE(work, SEQ_SE_DECIDE2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_NEXT_POKEMON);
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_REDRAW_PAGE;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_REDRAW_PAGE;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case BATTLE_PARTY_LIST_SUMMARY_CURSOR_MOVES:
         BattlePartyListMain_PlaySE(work, SEQ_SE_DECIDE2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_SUMMARY_MOVES);
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_MOVES;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_MOVES;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case BATTLE_PARTY_LIST_SUMMARY_CURSOR_BACK:
         BattlePartyListMain_PlaySE(work, SEQ_SE_CANCEL2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_BACK);
         work->page1Position = BATTLE_PARTY_LIST_SELECTED_CURSOR_SUMMARY;
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_SELECTED;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_SELECTED;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case CURSOR_MOVE_CANCEL:
         BattlePartyListMain_PlaySE(work, SEQ_SE_CANCEL2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_BACK);
         work->page1Position = BATTLE_PARTY_LIST_SELECTED_CURSOR_SUMMARY;
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_SELECTED;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_SELECTED;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case CURSOR_MOVE_MOVED:
     case CURSOR_MOVE_CURSOR_ON:
@@ -529,7 +529,7 @@ static int BattlePartyListMain_StateMovesPage(BPlistWork *work) {
         BattlePartyListMain_PlaySE(work, SEQ_SE_DECIDE2);
         BattlePartyListAnim_StartButtonAnim(work, ret + BATTLE_PARTY_LIST_BUTTON_MOVE_INFO_0);
         work->param->slot = ret;
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_MOVE_INFO;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_MOVE_INFO;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case BATTLE_PARTY_LIST_MOVES_CURSOR_PREVIOUS:
         pos = BattlePartyListMain_GetNextPosition(work, work->param->partyIndex, -1);
@@ -539,7 +539,7 @@ static int BattlePartyListMain_StateMovesPage(BPlistWork *work) {
         work->param->partyIndex = pos;
         BattlePartyListMain_PlaySE(work, SEQ_SE_DECIDE2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_PREVIOUS_POKEMON);
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_REDRAW_PAGE;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_REDRAW_PAGE;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case BATTLE_PARTY_LIST_MOVES_CURSOR_NEXT:
         pos = BattlePartyListMain_GetNextPosition(work, work->param->partyIndex, 1);
@@ -549,24 +549,24 @@ static int BattlePartyListMain_StateMovesPage(BPlistWork *work) {
         work->param->partyIndex = pos;
         BattlePartyListMain_PlaySE(work, SEQ_SE_DECIDE2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_NEXT_POKEMON);
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_REDRAW_PAGE;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_REDRAW_PAGE;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case BATTLE_PARTY_LIST_MOVES_CURSOR_SUMMARY:
         BattlePartyListMain_PlaySE(work, SEQ_SE_DECIDE2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_MOVES_SUMMARY);
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_SUMMARY;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_SUMMARY;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case BATTLE_PARTY_LIST_MOVES_CURSOR_BACK:
         BattlePartyListMain_PlaySE(work, SEQ_SE_CANCEL2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_BACK);
         work->page1Position = BATTLE_PARTY_LIST_SELECTED_CURSOR_MOVES;
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_SELECTED;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_SELECTED;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case CURSOR_MOVE_CANCEL:
         BattlePartyListMain_PlaySE(work, SEQ_SE_CANCEL2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_BACK);
         work->page1Position = BATTLE_PARTY_LIST_SELECTED_CURSOR_MOVES;
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_SELECTED;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_SELECTED;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case CURSOR_MOVE_MOVED:
     case CURSOR_MOVE_CURSOR_ON:
@@ -606,12 +606,12 @@ static int BattlePartyListMain_StateMoveInfoPage(BPlistWork *work) {
     case BATTLE_PARTY_LIST_MOVE_CURSOR_BACK:
         BattlePartyListMain_PlaySE(work, SEQ_SE_CANCEL2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_BACK);
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_MOVES;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_MOVES;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case CURSOR_MOVE_CANCEL:
         BattlePartyListMain_PlaySE(work, SEQ_SE_CANCEL2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_BACK);
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_MOVES;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_MOVES;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case CURSOR_MOVE_MOVED:
     case CURSOR_MOVE_CURSOR_ON:
@@ -690,7 +690,7 @@ static int BattlePartyListMain_StateForgetPage(BPlistWork *work) {
         work->page6Position = ret;
         BattlePartyListMain_PlaySE(work, SEQ_SE_DECIDE2);
         BattlePartyListAnim_StartButtonAnim(work, ret + BATTLE_PARTY_LIST_BUTTON_FORGET_0);
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_CONFIRM;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_CONFIRM;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case BATTLE_PARTY_LIST_FORGET_CURSOR_BACK:
         BattlePartyListMain_PlaySE(work, SEQ_SE_CANCEL2);
@@ -722,22 +722,22 @@ static int BattlePartyListMain_StateConfirmPage(BPlistWork *work) {
         BattlePartyListMain_PlaySE(work, SEQ_SE_DECIDE2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_CONFIRM_FORGET);
         if (BattlePartyListMain_IsHMMove(work) == FALSE) {
-            work->nextSeq = BATTLE_PARTY_LIST_STATE_START_EXIT;
+            work->nextSequence = BATTLE_PARTY_LIST_STATE_START_EXIT;
         } else {
-            work->nextSeq = BATTLE_PARTY_LIST_STATE_HM_MESSAGE;
+            work->nextSequence = BATTLE_PARTY_LIST_STATE_HM_MESSAGE;
         }
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case BATTLE_PARTY_LIST_CONFIRM_CURSOR_BACK:
         BattlePartyListMain_PlaySE(work, SEQ_SE_CANCEL2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_BACK);
         work->page7Position = BATTLE_PARTY_LIST_CONFIRM_CURSOR_CONFIRM;
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_FORGET;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_FORGET;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case CURSOR_MOVE_CANCEL:
         BattlePartyListMain_PlaySE(work, SEQ_SE_CANCEL2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_BACK);
         work->page7Position = BATTLE_PARTY_LIST_CONFIRM_CURSOR_CONFIRM;
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_FORGET;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_FORGET;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case CURSOR_MOVE_MOVED:
     case CURSOR_MOVE_CURSOR_ON:
@@ -756,7 +756,7 @@ static int BattlePartyListMain_StateConfirmPage(BPlistWork *work) {
 static int BattlePartyListMain_StateHMMessage(BPlistWork *work) {
     BattlePartyListBmp_PrintMessage(work);
     work->messageWindowOpen = TRUE;
-    work->nextSeq = BATTLE_PARTY_LIST_STATE_CONFIRM_PAGE;
+    work->nextSequence = BATTLE_PARTY_LIST_STATE_CONFIRM_PAGE;
     return BATTLE_PARTY_LIST_STATE_PRINT_MESSAGE;
 }
 
@@ -785,12 +785,12 @@ static int BattlePartyListMain_StatePPRestorePage(BPlistWork *work) {
     case BATTLE_PARTY_LIST_MOVE_CURSOR_BACK:
         BattlePartyListMain_PlaySE(work, SEQ_SE_CANCEL2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_BACK);
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_PARTY;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_PARTY;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case CURSOR_MOVE_CANCEL:
         BattlePartyListMain_PlaySE(work, SEQ_SE_CANCEL2);
         BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_BACK);
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_PARTY;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_PARTY;
         return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
     case CURSOR_MOVE_MOVED:
     case CURSOR_MOVE_CURSOR_ON:
@@ -878,12 +878,12 @@ static int BattlePartyListMain_StateRedrawPage(BPlistWork *work) {
 
 static int BattlePartyListMain_StateOpenSwitchMessage(BPlistWork *work) {
     BattlePartyListBmp_OpenMessage(work);
-    work->nextSeq = BATTLE_PARTY_LIST_STATE_CLOSE_MESSAGE;
+    work->nextSequence = BATTLE_PARTY_LIST_STATE_CLOSE_MESSAGE;
     return BATTLE_PARTY_LIST_STATE_PRINT_MESSAGE;
 }
 
 static int BattlePartyListMain_StateCloseMessage(BPlistWork *work) {
-    BmpWin_ClearFrame(work->messageWins[1].window, 0);
+    BmpWindow_ClearFrame(work->messageWins[1].window, 0);
     return BATTLE_PARTY_LIST_STATE_SELECTED_PAGE;
 }
 
@@ -918,17 +918,17 @@ static int BattlePartyListMain_StateWaitMessageKey(BPlistWork *work) {
     }
     if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed() == TRUE) {
         if (work->messageWindowOpen == TRUE) {
-            BmpWin_ClearFrame(work->messageWins[1].window, 0);
+            BmpWindow_ClearFrame(work->messageWins[1].window, 0);
             work->messageWindowOpen = FALSE;
         }
-        return work->nextSeq;
+        return work->nextSequence;
     }
     return BATTLE_PARTY_LIST_STATE_WAIT_MESSAGE_KEY;
 }
 
 static int BattlePartyListMain_StateWaitButtonAnim(BPlistWork *work) {
     if (work->animActive == FALSE) {
-        return work->nextSeq;
+        return work->nextSequence;
     }
     return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
 }
@@ -968,13 +968,13 @@ static BOOL BattlePartyListMain_Exit(TCB *tcb, BPlistWork *work) {
             PrintStream_Delete(work->printStream);
         }
         if (work->plateFrames != NULL) {
-            BGWinFrame_Delete(work->plateFrames);
+            BGWindowFrame_Delete(work->plateFrames);
         }
         BattlePartyListMain_ExitText(work);
         BattlePartyListObj_Exit(work);
         BattlePartyListBmp_Exit(work);
         BattlePartyListMain_ExitBG();
-        GFL_TCBExMgrFree(work->tcbExMgr);
+        GFL_TCBExManagerFree(work->tcbExMgr);
         BattlePartyListCursor_Delete(work);
         BattleAppCursor_Delete(work->cursor);
         if (work->cursorVisible == TRUE) {
@@ -991,9 +991,9 @@ static BOOL BattlePartyListMain_Exit(TCB *tcb, BPlistWork *work) {
 
 static void BattlePartyListMain_InitBG(BPlistWork *work) {
     {
-        BGSysLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
+        BGSystemLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
 
-        GFL_BGSysSetLCDConfigForEngine(&lcdConfig, BGSYS_ENGINE_SUB);
+        GFL_BGSystemSetLCDConfigForEngine(&lcdConfig, BGSYS_ENGINE_SUB);
     }
     {
         BGSetup setup = {
@@ -1012,7 +1012,7 @@ static void BattlePartyListMain_InitBG(BPlistWork *work) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(7, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(7, &setup, BGMODE_TEXT);
     }
     {
         BGSetup setup = {
@@ -1031,7 +1031,7 @@ static void BattlePartyListMain_InitBG(BPlistWork *work) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(6, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(6, &setup, BGMODE_TEXT);
     }
     {
         BGSetup setup = {
@@ -1050,8 +1050,8 @@ static void BattlePartyListMain_InitBG(BPlistWork *work) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(5, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(5);
+        GFL_BGSystemCreateBG(5, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(5);
     }
     {
         BGSetup setup = {
@@ -1070,23 +1070,23 @@ static void BattlePartyListMain_InitBG(BPlistWork *work) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(4, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(4);
+        GFL_BGSystemCreateBG(4, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(4);
     }
-    GFL_BGSysClearCharCore(5, BGSYS_TILE_SIZE_16, 0, work->param->heapId);
-    GFL_BGSysClearCharCore(4, BGSYS_TILE_SIZE_16, 0, work->param->heapId);
-    GFL_BGSysQueueScrLoad(5);
-    GFL_BGSysQueueScrLoad(4);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, TRUE);
+    GFL_BGSystemClearCharCore(5, BGSYS_TILE_SIZE_16, 0, work->param->heapId);
+    GFL_BGSystemClearCharCore(4, BGSYS_TILE_SIZE_16, 0, work->param->heapId);
+    GFL_BGSystemQueueScriptLoad(5);
+    GFL_BGSystemQueueScriptLoad(4);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, TRUE);
 }
 
 static void BattlePartyListMain_ExitBG(void) {
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ,
-                           FALSE);
-    GFL_BGSysReleaseBG(4);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(6);
-    GFL_BGSysReleaseBG(7);
+    GFL_BGSystemSetBGEnabledB(
+        GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ, FALSE);
+    GFL_BGSystemReleaseBG(4);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(6);
+    GFL_BGSystemReleaseBG(7);
 }
 
 static void BattlePartyListMain_LoadGraphics(BPlistWork *work) {
@@ -1094,8 +1094,8 @@ static void BattlePartyListMain_LoadGraphics(BPlistWork *work) {
     NNSG2dScreenData *scrn;
     void *buf;
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_B_PLIST, HEAPID_TAIL(work->param->heapId));
-    GFL_BGSysLoadArcNCGRStatic(arc, 18, 7, 0, 0, TRUE, work->param->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_B_PLIST, HEAPID_TAIL(work->param->heapId));
+    GFL_BGSystemLoadArcNCGRStatic(arc, 18, 7, 0, 0, TRUE, work->param->heapId);
     buf = GFL_G2DIOReadNSCRArc(arc, 16, TRUE, &scrn, work->param->heapId);
     BattlePartyListAnim_CutButtonScrn(work, scrn->rawData);
     GFL_HeapFree(buf);
@@ -1110,25 +1110,26 @@ static void BattlePartyListMain_LoadGraphics(BPlistWork *work) {
     GFL_ArcToolFree(arc);
     MI_CpuCopy8(PaletteFade_GetUnfadedBuffer(work->paletteFade, PALFADE_BUFFER_SUB_BG) + 0xc0, work->savedPalette,
                 sizeof(work->savedPalette));
-    LoadSysMsgBox(4, 1, 14, 0, work->param->heapId);
+    LoadSystemMessageBox(4, 1, 14, 0, work->param->heapId);
     PaletteFade_LoadFromVRAM(work->paletteFade, PALFADE_VRAM_SUB_BG, 0xe0, 0x20);
     PaletteFade_LoadNCLR(work->paletteFade, ARCID_FONT, 5, work->param->heapId, PALFADE_BUFFER_SUB_BG, 0x20, 0xd0);
 }
 
 static void BattlePartyListMain_InitText(BPlistWork *work) {
-    work->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_PARTY_LIST, work->param->heapId);
+    work->msgData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_PARTY_LIST, work->param->heapId);
     work->smallFont = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, work->param->heapId);
     work->wordSet = GFL_WordSetSystemCreateDefault(work->param->heapId);
     work->printQueue = PrintQueue_Create(0x800, work->param->heapId);
-    work->strBuf = GFL_StrBufCreate(0x200, work->param->heapId);
+    work->stringBuf = GFL_StringBufCreate(0x200, work->param->heapId);
 }
 
 static void BattlePartyListMain_ExitText(BPlistWork *work) {
-    GFL_MsgDataFree(work->msgData);
+    GFL_MessageDataFree(work->msgData);
     GFL_FontFree(work->smallFont);
     GFL_WordSetSystemFree(work->wordSet);
     PrintQueue_Free(work->printQueue);
-    GFL_StrBufFree(work->strBuf);
+    GFL_StringBufFree(work->stringBuf);
 }
 
 static void BattlePartyListMain_SetPokemon(BPlistWork *work, PartyPkm *pkm, BPlistPokemon *row) {
@@ -1140,32 +1141,32 @@ static void BattlePartyListMain_SetPokemon(BPlistWork *work, PartyPkm *pkm, BPli
         row->species = 0;
         return;
     }
-    row->species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    row->species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
     if (row->species == 0) {
         return;
     }
-    row->attack = PokeParty_GetParam(row->pkm, PKM_PARAM_ATTACK, NULL);
-    row->defense = PokeParty_GetParam(row->pkm, PKM_PARAM_DEFENSE, NULL);
-    row->speed = PokeParty_GetParam(row->pkm, PKM_PARAM_SPEED, NULL);
-    row->spAttack = PokeParty_GetParam(row->pkm, PKM_PARAM_SP_ATTACK, NULL);
-    row->spDefense = PokeParty_GetParam(row->pkm, PKM_PARAM_SP_DEFENSE, NULL);
-    row->hp = PokeParty_GetParam(row->pkm, PKM_PARAM_HP, NULL);
-    row->maxHp = PokeParty_GetParam(row->pkm, PKM_PARAM_MAX_HP, NULL);
-    row->type1 = PokeParty_GetParam(row->pkm, PKM_PARAM_TYPE1, NULL);
-    row->type2 = PokeParty_GetParam(row->pkm, PKM_PARAM_TYPE2, NULL);
-    row->level = PokeParty_GetParam(row->pkm, PKM_PARAM_LEVEL, NULL);
-    if (PokeParty_GetParam(row->pkm, PKM_PARAM_SHOW_SEX, NULL) == TRUE) {
+    row->attack = PokemonParty_GetParam(row->pkm, PKM_PARAM_ATTACK, NULL);
+    row->defense = PokemonParty_GetParam(row->pkm, PKM_PARAM_DEFENSE, NULL);
+    row->speed = PokemonParty_GetParam(row->pkm, PKM_PARAM_SPEED, NULL);
+    row->specialAttack = PokemonParty_GetParam(row->pkm, PKM_PARAM_SP_ATTACK, NULL);
+    row->specialDefense = PokemonParty_GetParam(row->pkm, PKM_PARAM_SP_DEFENSE, NULL);
+    row->hp = PokemonParty_GetParam(row->pkm, PKM_PARAM_HP, NULL);
+    row->maxHp = PokemonParty_GetParam(row->pkm, PKM_PARAM_MAX_HP, NULL);
+    row->type1 = PokemonParty_GetParam(row->pkm, PKM_PARAM_TYPE1, NULL);
+    row->type2 = PokemonParty_GetParam(row->pkm, PKM_PARAM_TYPE2, NULL);
+    row->level = PokemonParty_GetParam(row->pkm, PKM_PARAM_LEVEL, NULL);
+    if (PokemonParty_GetParam(row->pkm, PKM_PARAM_SHOW_SEX, NULL) == TRUE) {
         row->hideSex = FALSE;
     } else {
         row->hideSex = TRUE;
     }
-    row->sex = PokeParty_GetSex(row->pkm);
+    row->sex = PokemonParty_GetSex(row->pkm);
     row->status = (u8)AppMenuCommon_GetStatusIcon(row->pkm);
-    row->isEgg = (u8)PokeParty_GetParam(row->pkm, PKM_PARAM_IS_EGG, NULL);
-    row->ability = PokeParty_GetParam(row->pkm, PKM_PARAM_ABILITY, NULL);
-    row->item = PokeParty_GetParam(row->pkm, PKM_PARAM_ITEM, NULL);
-    row->form = PokeParty_GetParam(row->pkm, PKM_PARAM_FORM, NULL);
-    row->exp = PokeParty_GetParam(row->pkm, PKM_PARAM_EXP, NULL);
+    row->isEgg = (u8)PokemonParty_GetParam(row->pkm, PKM_PARAM_IS_EGG, NULL);
+    row->ability = PokemonParty_GetParam(row->pkm, PKM_PARAM_ABILITY, NULL);
+    row->item = PokemonParty_GetParam(row->pkm, PKM_PARAM_ITEM, NULL);
+    row->form = PokemonParty_GetParam(row->pkm, PKM_PARAM_FORM, NULL);
+    row->exp = PokemonParty_GetParam(row->pkm, PKM_PARAM_EXP, NULL);
     row->levelExp = getExpForPkm_Wrapper(row->pkm);
     if (row->level == 100) {
         row->nextLevelExp = row->levelExp;
@@ -1174,12 +1175,12 @@ static void BattlePartyListMain_SetPokemon(BPlistWork *work, PartyPkm *pkm, BPli
     }
     for (i = 0; i < 4; i++) {
         move = &row->moves[i];
-        move->move = PokeParty_GetParam(row->pkm, PKM_PARAM_MOVE1 + i, NULL);
+        move->move = PokemonParty_GetParam(row->pkm, PKM_PARAM_MOVE1 + i, NULL);
         if (move->move == 0) {
             continue;
         }
-        move->pp = PokeParty_GetParam(row->pkm, PKM_PARAM_MOVE1_PP + i, NULL);
-        move->maxPp = PokeParty_GetParam(row->pkm, PKM_PARAM_MOVE1_PP_UP + i, NULL);
+        move->pp = PokemonParty_GetParam(row->pkm, PKM_PARAM_MOVE1_PP + i, NULL);
+        move->maxPp = PokemonParty_GetParam(row->pkm, PKM_PARAM_MOVE1_PP_UP + i, NULL);
         move->maxPp = PML_MoveGetMaxPP(move->move, move->maxPp);
         move->type = PML_MoveGetParam(move->move, MOVE_PARAM_TYPE);
         move->category = PML_MoveGetParam(move->move, MOVE_PARAM_CATEGORY);
@@ -1197,21 +1198,21 @@ static void BattlePartyListMain_InitPokemon(BPlistWork *work) {
 
     if (work->param->isMulti == FALSE) {
         for (i = 0; i < 6; i++) {
-            if (i < PokeParty_GetPkmCount(work->param->party)) {
-                BattlePartyListMain_SetPokemon(work, PokeParty_GetPkm(work->param->party, i), &work->pokemon[i]);
+            if (i < PokemonParty_GetPkmCount(work->param->party)) {
+                BattlePartyListMain_SetPokemon(work, PokemonParty_GetPkm(work->param->party, i), &work->pokemon[i]);
             } else {
                 BattlePartyListMain_SetPokemon(work, NULL, &work->pokemon[i]);
             }
         }
     } else {
         for (i = 0; i < 3; i++) {
-            if (i < PokeParty_GetPkmCount(work->param->party)) {
-                BattlePartyListMain_SetPokemon(work, PokeParty_GetPkm(work->param->party, i), &work->pokemon[i]);
+            if (i < PokemonParty_GetPkmCount(work->param->party)) {
+                BattlePartyListMain_SetPokemon(work, PokemonParty_GetPkm(work->param->party, i), &work->pokemon[i]);
             } else {
                 BattlePartyListMain_SetPokemon(work, NULL, &work->pokemon[i]);
             }
-            if (i < PokeParty_GetPkmCount(work->param->allyParty)) {
-                BattlePartyListMain_SetPokemon(work, PokeParty_GetPkm(work->param->allyParty, i),
+            if (i < PokemonParty_GetPkmCount(work->param->allyParty)) {
+                BattlePartyListMain_SetPokemon(work, PokemonParty_GetPkm(work->param->allyParty, i),
                                                &work->pokemon[i + 3]);
             } else {
                 BattlePartyListMain_SetPokemon(work, NULL, &work->pokemon[i + 3]);
@@ -1339,14 +1340,14 @@ static void BattlePartyListMain_DrawExpBar(BPlistWork *work, u8 page) {
         } else {
             tile = fill + 0x16;
         }
-        GFL_BGSysFillScrArea(7, tile, i + 10, 8, 1, 1, 16);
+        GFL_BGSystemFillScriptArea(7, tile, i + 10, 8, 1, 1, 16);
         if (fill < 8) {
             fill = 0;
         } else {
             fill -= 8;
         }
     }
-    GFL_BGSysQueueScrLoad(7);
+    GFL_BGSystemQueueScriptLoad(7);
 }
 
 enum {
@@ -1367,8 +1368,8 @@ static BOOL BattlePartyListMain_ChangePage(BPlistWork *work, u8 page) {
     case STEP_PAGE_SHOW:
         if (PrintQueue_IsEmpty(work->printQueue) == TRUE) {
             BattlePartyListMain_LoadPageScrn(work, page);
-            GFL_BGSysFillScrAsync(4, 0);
-            GFL_BGSysFillScrAsync(5, 0);
+            GFL_BGSystemFillScriptAsync(4, 0);
+            GFL_BGSystemFillScriptAsync(5, 0);
             BattlePartyListBmp_TransferPage(work);
             BattlePartyListMain_DrawExpBar(work, page);
             BattlePartyListObj_SetPage(work, page);
@@ -1392,8 +1393,8 @@ static void BattlePartyListMain_LoadPageScrn(BPlistWork *work, u8 page) {
     for (i = 0; i < 2; i++) {
         buf = GFL_G2DIOReadNSCR(ARCID_B_PLIST, sBattlePartyListPageScreenFiles[page][i], TRUE, &scrn,
                                 work->param->heapId);
-        GFL_BGSysLoadScrAreaAll(i + 6, scrn->rawData, 0, 0, 32, 24);
-        GFL_BGSysQueueScrLoad(i + 6);
+        GFL_BGSystemLoadScriptAreaAll(i + 6, scrn->rawData, 0, 0, 32, 24);
+        GFL_BGSystemQueueScriptLoad(i + 6);
         GFL_HeapFree(buf);
     }
 }
@@ -1429,33 +1430,33 @@ static BOOL BattlePartyListMain_CanSwitch(BPlistWork *work) {
 
     switch (BattlePartyListMain_GetSwitchError(work)) {
     case BATTLE_PARTY_LIST_SWITCH_PARTNER:
-        str = GFL_MsgDataLoadStrbufNew(work->msgData, BattlePartyList_Text_CannotDecidePartner);
+        str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_CannotDecidePartner);
         break;
     case BATTLE_PARTY_LIST_SWITCH_FAINTED:
-        str = GFL_MsgDataLoadStrbufNew(work->msgData, BattlePartyList_Text_HasNoEnergyLeft);
-        loadPokemonNicknameToStrbuf(work->wordSet, 0, row->pkm);
+        str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_HasNoEnergyLeft);
+        loadPokemonNicknameToStringBuffer(work->wordSet, 0, row->pkm);
         break;
     case BATTLE_PARTY_LIST_SWITCH_IN_BATTLE:
-        str = GFL_MsgDataLoadStrbufNew(work->msgData, BattlePartyList_Text_AlreadyBattle);
-        loadPokemonNicknameToStrbuf(work->wordSet, 0, row->pkm);
+        str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_AlreadyBattle);
+        loadPokemonNicknameToStringBuffer(work->wordSet, 0, row->pkm);
         break;
     case BATTLE_PARTY_LIST_SWITCH_CHOSEN:
-        str = GFL_MsgDataLoadStrbufNew(work->msgData, BattlePartyList_Text_HasAlreadyBeenSelected);
-        loadPokemonNicknameToStrbuf(work->wordSet, 0, row->pkm);
+        str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_HasAlreadyBeenSelected);
+        loadPokemonNicknameToStringBuffer(work->wordSet, 0, row->pkm);
         break;
     case BATTLE_PARTY_LIST_SWITCH_EGG:
-        str = GFL_MsgDataLoadStrbufNew(work->msgData, BattlePartyList_Text_EggCantBattle);
+        str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_EggCantBattle);
         break;
     case BATTLE_PARTY_LIST_SWITCH_TRAPPED:
         row = &work->pokemon[work->param->switchOutPosition];
-        str = GFL_MsgDataLoadStrbufNew(work->msgData, BattlePartyList_Text_CantSwitchedOut);
-        loadPokemonNicknameToStrbuf(work->wordSet, 0, row->pkm);
+        str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_CantSwitchedOut);
+        loadPokemonNicknameToStringBuffer(work->wordSet, 0, row->pkm);
         break;
     case BATTLE_PARTY_LIST_SWITCH_OK:
         return TRUE;
     }
-    GFL_WordSetFormatStrbuf(work->wordSet, work->strBuf, str);
-    GFL_StrBufFree(str);
+    GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuf, str);
+    GFL_StringBufFree(str);
     return FALSE;
 }
 
@@ -1475,7 +1476,7 @@ BOOL BattlePartyListMain_IsPartnerSlot(BPlistWork *work, u32 idx) {
 }
 
 static BOOL BattlePartyListMain_IsHMMove(BPlistWork *work) {
-    BPlistParam *param = work->param;
+    BattlePartyListParam *param = work->param;
 
     if (param->slot == BATTLE_PARTY_LIST_MOVE_SLOT_NONE) {
         return FALSE;
@@ -1507,7 +1508,7 @@ static BOOL BattlePartyListMain_IsBattlePosition(BPlistWork *work, u8 pos) {
 
 static BOOL BattlePartyListMain_IsChosen(BPlistWork *work, u8 pos) {
     u8 slot = BattlePartyListMain_GetPartySlot(work, pos);
-    BPlistParam *param = work->param;
+    BattlePartyListParam *param = work->param;
 
     if (param->battlePositionCount != 1) {
         if (slot == param->alreadyChosen[0] || slot == param->alreadyChosen[1]) {
@@ -1571,10 +1572,10 @@ static void BattlePartyListMain_InitOrder(BPlistWork *work) {
     }
 }
 
-static void BattlePartyListMain_SwapOrder(BPlistWork *work, u8 pos1, u8 pos2) {
-    u8 tmp = work->partyOrder[pos1];
+static void BattlePartyListMain_SwapOrder(BPlistWork *work, u8 position1, u8 pos2) {
+    u8 tmp = work->partyOrder[position1];
 
-    work->partyOrder[pos1] = work->partyOrder[pos2];
+    work->partyOrder[position1] = work->partyOrder[pos2];
     work->partyOrder[pos2] = tmp;
 }
 
@@ -1597,24 +1598,24 @@ static void BattlePartyListMain_SetChosenSlot(BPlistWork *work, u8 idx, u8 pos) 
     work->param->chosen[idx] = BattlePartyListMain_GetPartySlot(work, pos);
 }
 
-static void BattlePartyListMain_PushSwap(BPlistWork *work, u8 pos1, u8 pos2) {
+static void BattlePartyListMain_PushSwap(BPlistWork *work, u8 position1, u8 pos2) {
     u8 i;
 
     for (i = 0; i < 2; i++) {
         if (work->swaps[i][0] == BATTLE_PARTY_LIST_NONE) {
-            work->swaps[i][0] = pos1;
+            work->swaps[i][0] = position1;
             work->swaps[i][1] = pos2;
             return;
         }
     }
 }
 
-BOOL BattlePartyListMain_PopSwap(BPlistWork *work, u8 *pos1, u8 *pos2, BOOL clear) {
+BOOL BattlePartyListMain_PopSwap(BPlistWork *work, u8 *position1, u8 *pos2, BOOL clear) {
     int i;
 
     for (i = 1; i >= 0; i--) {
         if (work->swaps[i][0] != BATTLE_PARTY_LIST_NONE) {
-            *pos1 = work->swaps[i][0];
+            *position1 = work->swaps[i][0];
             *pos2 = work->swaps[i][1];
             if (clear == TRUE) {
                 work->swaps[i][0] = BATTLE_PARTY_LIST_NONE;
@@ -1640,34 +1641,34 @@ static BOOL BattlePartyListMain_CanPlace(BPlistWork *work) {
     BPlistPokemon *row = &work->pokemon[slot];
 
     if (BattlePartyListMain_IsPartnerSlot(work, slot) == TRUE) {
-        str = GFL_MsgDataLoadStrbufNew(work->msgData, BattlePartyList_Text_CannotDecidePartner);
-        GFL_WordSetFormatStrbuf(work->wordSet, work->strBuf, str);
-        GFL_StrBufFree(str);
+        str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_CannotDecidePartner);
+        GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuf, str);
+        GFL_StringBufFree(str);
         return FALSE;
     }
     if (BattlePartyListMain_IsBattlePosition(work, work->param->partyIndex) == FALSE) {
         if (BattlePartyListMain_IsBattlePosition(work, slot) == TRUE) {
-            str = GFL_MsgDataLoadStrbufNew(work->msgData, BattlePartyList_Text_AlreadySwitchedOut);
+            str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_AlreadySwitchedOut);
         } else {
-            str = GFL_MsgDataLoadStrbufNew(work->msgData, BattlePartyList_Text_CantSwitchedOut_2);
+            str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_CantSwitchedOut_2);
         }
-        loadPokemonNicknameToStrbuf(work->wordSet, 0, row->pkm);
-        GFL_WordSetFormatStrbuf(work->wordSet, work->strBuf, str);
-        GFL_StrBufFree(str);
+        loadPokemonNicknameToStringBuffer(work->wordSet, 0, row->pkm);
+        GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuf, str);
+        GFL_StringBufFree(str);
         return FALSE;
     }
     if (BattlePartyListMain_IsChosen(work, work->param->partyIndex) == TRUE) {
-        str = GFL_MsgDataLoadStrbufNew(work->msgData, BattlePartyList_Text_AlreadyBattle);
-        loadPokemonNicknameToStrbuf(work->wordSet, 0, row->pkm);
-        GFL_WordSetFormatStrbuf(work->wordSet, work->strBuf, str);
-        GFL_StrBufFree(str);
+        str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_AlreadyBattle);
+        loadPokemonNicknameToStringBuffer(work->wordSet, 0, row->pkm);
+        GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuf, str);
+        GFL_StringBufFree(str);
         return FALSE;
     }
     if (row->hp != 0) {
-        str = GFL_MsgDataLoadStrbufNew(work->msgData, BattlePartyList_Text_AlreadyBattle);
-        loadPokemonNicknameToStrbuf(work->wordSet, 0, row->pkm);
-        GFL_WordSetFormatStrbuf(work->wordSet, work->strBuf, str);
-        GFL_StrBufFree(str);
+        str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_AlreadyBattle);
+        loadPokemonNicknameToStringBuffer(work->wordSet, 0, row->pkm);
+        GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuf, str);
+        GFL_StringBufFree(str);
         return FALSE;
     }
     return TRUE;
@@ -1685,7 +1686,7 @@ static int BattlePartyListMain_StatePositionPage(BPlistWork *work) {
             BattlePartyListMain_PlaySE(work, SEQ_SE_CANCEL2);
             BattlePartyListAnim_StartButtonAnim(work, BATTLE_PARTY_LIST_BUTTON_BACK);
             work->param->partyIndex = work->swapPosition;
-            work->nextSeq = BATTLE_PARTY_LIST_STATE_TO_SELECTED;
+            work->nextSequence = BATTLE_PARTY_LIST_STATE_TO_SELECTED;
             return BATTLE_PARTY_LIST_STATE_WAIT_BUTTON_ANIM;
         }
         if (work->param->partyIndex == work->swapPosition) {
@@ -1700,14 +1701,14 @@ static int BattlePartyListMain_StatePositionPage(BPlistWork *work) {
             return BATTLE_PARTY_LIST_STATE_SWAP_ANIM;
         }
         BattlePartyListBmp_OpenMessage(work);
-        work->nextSeq = BATTLE_PARTY_LIST_STATE_CLOSE_SWAP_MESSAGE;
+        work->nextSequence = BATTLE_PARTY_LIST_STATE_CLOSE_SWAP_MESSAGE;
         return BATTLE_PARTY_LIST_STATE_PRINT_MESSAGE;
     }
     return BATTLE_PARTY_LIST_STATE_POSITION_PAGE;
 }
 
 static int BattlePartyListMain_StateCloseSwapMessage(BPlistWork *work) {
-    BmpWin_ClearFrame(work->messageWins[1].window, 0);
+    BmpWindow_ClearFrame(work->messageWins[1].window, 0);
     BattlePartyListBmp_PrintChooseSwitchPositionPrompt(work);
     BattlePartyListBmp_DrawInfoFrame(work);
     return BATTLE_PARTY_LIST_STATE_POSITION_PAGE;
@@ -1719,7 +1720,7 @@ static void BattlePartyListMain_GetPlatePosition(u8 *x, u8 *y, u8 pos) {
 }
 
 static void BattlePartyListMain_CopyPlateScrn(u16 *buf, u8 bg, u8 pos) {
-    u16 *scrn = GFL_BGSysIsScrHeapExists(bg);
+    u16 *scrn = GFL_BGSystemIsScriptHeapExists(bg);
     u8 x;
     u8 y;
     u8 i;
@@ -1773,95 +1774,95 @@ static BOOL BattlePartyListMain_SwapPlatesAnim(BPlistWork *work) {
 
     switch (work->animSeq) {
     case STEP_SWAP_CREATE:
-        work->plateFrames = BGWinFrame_Create(BGWINFRAME_TRANSFER_VBLANK, 4, work->param->heapId);
-        BGWinFrame_InitFrame(work->plateFrames, 0, 5, 16, 6);
-        BGWinFrame_InitFrame(work->plateFrames, 1, 6, 16, 6);
-        BGWinFrame_InitFrame(work->plateFrames, 2, 5, 16, 6);
-        BGWinFrame_InitFrame(work->plateFrames, 3, 6, 16, 6);
+        work->plateFrames = BGWindowFrame_Create(BGWINFRAME_TRANSFER_VBLANK, 4, work->param->heapId);
+        BGWindowFrame_InitFrame(work->plateFrames, 0, 5, 16, 6);
+        BGWindowFrame_InitFrame(work->plateFrames, 1, 6, 16, 6);
+        BGWindowFrame_InitFrame(work->plateFrames, 2, 5, 16, 6);
+        BGWindowFrame_InitFrame(work->plateFrames, 3, 6, 16, 6);
         buf = GFL_HeapAllocate(HEAPID_TAIL(work->param->heapId), 16 * 6 * sizeof(u16), FALSE, "b_plist_main.c", 2971);
         BattlePartyListMain_CopyPlateScrn(buf, 5, work->swapAnimPosition[0]);
-        BGWinFrame_SetScreen(work->plateFrames, 0, buf);
+        BGWindowFrame_SetScreen(work->plateFrames, 0, buf);
         BattlePartyListMain_CopyPlateScrn(buf, 6, work->swapAnimPosition[0]);
-        BGWinFrame_SetScreen(work->plateFrames, 1, buf);
+        BGWindowFrame_SetScreen(work->plateFrames, 1, buf);
         BattlePartyListMain_CopyPlateScrn(buf, 5, work->swapAnimPosition[1]);
-        BGWinFrame_SetScreen(work->plateFrames, 2, buf);
+        BGWindowFrame_SetScreen(work->plateFrames, 2, buf);
         BattlePartyListMain_CopyPlateScrn(buf, 6, work->swapAnimPosition[1]);
-        BGWinFrame_SetScreen(work->plateFrames, 3, buf);
+        BGWindowFrame_SetScreen(work->plateFrames, 3, buf);
         GFL_HeapFree(buf);
         BattlePartyListMain_GetPlatePosition(&x, &y, work->swapAnimPosition[0]);
-        BGWinFrame_Put(work->plateFrames, 0, x, y);
-        BGWinFrame_Put(work->plateFrames, 1, x, y);
+        BGWindowFrame_Put(work->plateFrames, 0, x, y);
+        BGWindowFrame_Put(work->plateFrames, 1, x, y);
         BattlePartyListMain_GetPlatePosition(&x, &y, work->swapAnimPosition[1]);
-        BGWinFrame_Put(work->plateFrames, 2, x, y);
-        BGWinFrame_Put(work->plateFrames, 3, x, y);
-        BGWinFrame_UpdateMoves(work->plateFrames);
+        BGWindowFrame_Put(work->plateFrames, 2, x, y);
+        BGWindowFrame_Put(work->plateFrames, 3, x, y);
+        BGWindowFrame_UpdateMoves(work->plateFrames);
         work->animSeq++;
         break;
     case STEP_SWAP_START_MOVE:
         if (work->swapAnimPosition[0] & 1) {
-            BGWinFrame_StartMove(work->plateFrames, 0, 1, 0, 16);
-            BGWinFrame_StartMove(work->plateFrames, 1, 1, 0, 16);
+            BGWindowFrame_StartMove(work->plateFrames, 0, 1, 0, 16);
+            BGWindowFrame_StartMove(work->plateFrames, 1, 1, 0, 16);
         } else {
-            BGWinFrame_StartMove(work->plateFrames, 0, -1, 0, 16);
-            BGWinFrame_StartMove(work->plateFrames, 1, -1, 0, 16);
+            BGWindowFrame_StartMove(work->plateFrames, 0, -1, 0, 16);
+            BGWindowFrame_StartMove(work->plateFrames, 1, -1, 0, 16);
         }
         if (work->swapAnimPosition[1] & 1) {
-            BGWinFrame_StartMove(work->plateFrames, 2, 1, 0, 16);
-            BGWinFrame_StartMove(work->plateFrames, 3, 1, 0, 16);
+            BGWindowFrame_StartMove(work->plateFrames, 2, 1, 0, 16);
+            BGWindowFrame_StartMove(work->plateFrames, 3, 1, 0, 16);
         } else {
-            BGWinFrame_StartMove(work->plateFrames, 2, -1, 0, 16);
-            BGWinFrame_StartMove(work->plateFrames, 3, -1, 0, 16);
+            BGWindowFrame_StartMove(work->plateFrames, 2, -1, 0, 16);
+            BGWindowFrame_StartMove(work->plateFrames, 3, -1, 0, 16);
         }
         work->animSeq++;
         break;
     case STEP_SWAP_WAIT_MOVE:
-        BGWinFrame_UpdateMoves(work->plateFrames);
+        BGWindowFrame_UpdateMoves(work->plateFrames);
         BattlePartyListMain_MovePlateIcons(work, work->swapAnimPosition[0], FALSE);
         BattlePartyListMain_MovePlateIcons(work, work->swapAnimPosition[1], FALSE);
-        BGWinFrame_GetPos(work->plateFrames, 0, &x1, &y1);
-        BGWinFrame_GetPos(work->plateFrames, 2, &x2, &y2);
-        if (BGWinFrame_IsMoving(work->plateFrames, 0)) {
+        BGWindowFrame_GetPosition(work->plateFrames, 0, &x1, &y1);
+        BGWindowFrame_GetPosition(work->plateFrames, 2, &x2, &y2);
+        if (BGWindowFrame_IsMoving(work->plateFrames, 0)) {
             break;
         }
         BattlePartyListMain_SwapOrder(work, work->swapAnimPosition[0], work->swapAnimPosition[1]);
-        BGWinFrame_Put(work->plateFrames, 0, x2, y2);
-        BGWinFrame_Put(work->plateFrames, 1, x2, y2);
-        BGWinFrame_Put(work->plateFrames, 2, x1, y1);
-        BGWinFrame_Put(work->plateFrames, 3, x1, y1);
+        BGWindowFrame_Put(work->plateFrames, 0, x2, y2);
+        BGWindowFrame_Put(work->plateFrames, 1, x2, y2);
+        BGWindowFrame_Put(work->plateFrames, 2, x1, y1);
+        BGWindowFrame_Put(work->plateFrames, 3, x1, y1);
         BattlePartyListObj_SwapPlates(work, work->swapAnimPosition[0], work->swapAnimPosition[1]);
         work->animSeq++;
         break;
     case STEP_SWAP_START_RETURN:
-        BGWinFrame_UpdateMoves(work->plateFrames);
+        BGWindowFrame_UpdateMoves(work->plateFrames);
         if (work->swapAnimPosition[1] & 1) {
-            BGWinFrame_StartMove(work->plateFrames, 0, -1, 0, 16);
-            BGWinFrame_StartMove(work->plateFrames, 1, -1, 0, 16);
+            BGWindowFrame_StartMove(work->plateFrames, 0, -1, 0, 16);
+            BGWindowFrame_StartMove(work->plateFrames, 1, -1, 0, 16);
         } else {
-            BGWinFrame_StartMove(work->plateFrames, 0, 1, 0, 16);
-            BGWinFrame_StartMove(work->plateFrames, 1, 1, 0, 16);
+            BGWindowFrame_StartMove(work->plateFrames, 0, 1, 0, 16);
+            BGWindowFrame_StartMove(work->plateFrames, 1, 1, 0, 16);
         }
         if (work->swapAnimPosition[0] & 1) {
-            BGWinFrame_StartMove(work->plateFrames, 2, -1, 0, 16);
-            BGWinFrame_StartMove(work->plateFrames, 3, -1, 0, 16);
+            BGWindowFrame_StartMove(work->plateFrames, 2, -1, 0, 16);
+            BGWindowFrame_StartMove(work->plateFrames, 3, -1, 0, 16);
         } else {
-            BGWinFrame_StartMove(work->plateFrames, 2, 1, 0, 16);
-            BGWinFrame_StartMove(work->plateFrames, 3, 1, 0, 16);
+            BGWindowFrame_StartMove(work->plateFrames, 2, 1, 0, 16);
+            BGWindowFrame_StartMove(work->plateFrames, 3, 1, 0, 16);
         }
         work->animSeq++;
         break;
     case STEP_SWAP_WAIT_RETURN:
-        BGWinFrame_UpdateMoves(work->plateFrames);
+        BGWindowFrame_UpdateMoves(work->plateFrames);
         BattlePartyListMain_MovePlateIcons(work, work->swapAnimPosition[0], TRUE);
         BattlePartyListMain_MovePlateIcons(work, work->swapAnimPosition[1], TRUE);
-        BGWinFrame_GetPos(work->plateFrames, 0, &x3, &y3);
-        BGWinFrame_GetPos(work->plateFrames, 2, &x4, &y4);
-        if (BGWinFrame_IsMoving(work->plateFrames, 0)) {
+        BGWindowFrame_GetPosition(work->plateFrames, 0, &x3, &y3);
+        BGWindowFrame_GetPosition(work->plateFrames, 2, &x4, &y4);
+        if (BGWindowFrame_IsMoving(work->plateFrames, 0)) {
             break;
         }
         work->animSeq++;
         break;
     case STEP_SWAP_DELETE:
-        BGWinFrame_Delete(work->plateFrames);
+        BGWindowFrame_Delete(work->plateFrames);
         work->plateFrames = NULL;
         work->animSeq = STEP_SWAP_CREATE;
         return FALSE;
@@ -1959,12 +1960,12 @@ static BOOL BattlePartyListMain_CheckQuit(BPlistWork *work) {
 
 static void BattlePartyListMain_PlaySE(BPlistWork *work, u32 se) {
     if (work->param->playSound == 1) {
-        GFL_SndSEPlay(se);
+        GFL_SoundSEPlay(se);
     }
 }
 
 static void BattlePartyListMain_PlayMessageSE(BPlistWork *work, u32 se) {
     if (work->param->playSound == 1) {
-        GFL_SndSEPlay(se);
+        GFL_SoundSEPlay(se);
     }
 }

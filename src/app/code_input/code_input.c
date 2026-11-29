@@ -32,9 +32,9 @@ static BOOL CodeInput_ProcExit(GameProc *proc, u32 *state, void *param, void *wo
 static void CodeInput_InitBG(void);
 static void CodeInput_VBlank(TCB *tcb, void *data);
 
-const GameProcFunctions CODEIN_PROC_FUNCTIONS = { CodeInput_ProcInit, CodeInput_ProcMain, CodeInput_ProcExit };
+const GameProcFunctions CODE_INPUT_PROC_FUNCTIONS = { CodeInput_ProcInit, CodeInput_ProcMain, CodeInput_ProcExit };
 
-static BGSysVRAMConfig sCodeInputVRAMConfig = {
+static BGSystemVRAMConfig sCodeInputVRAMConfig = {
     GX_VRAM_BG_128_A,
     GX_VRAM_BGEXTPLTT_NONE,
     GX_VRAM_H,
@@ -56,25 +56,26 @@ static BOOL CodeInput_ProcInit(GameProc *proc, u32 *state, void *param, void *wo
     wk = GFL_ProcInitSubsystem(proc, sizeof(CodeInputWork), HEAPID_CODE_INPUT);
     MI_CpuFill8(wk, 0, sizeof(CodeInputWork));
     if (param == NULL) {
-        int blocks[CODEIN_BLOCK_COUNT];
+        int blocks[CODE_INPUT_BLOCK_COUNT];
         CodeInParam *friendCode;
 
         blocks[0] = CODE_INPUT_FRIEND_CODE_BLOCK;
         blocks[1] = CODE_INPUT_FRIEND_CODE_BLOCK;
         blocks[2] = CODE_INPUT_FRIEND_CODE_BLOCK;
-        friendCode = CodeInParam_Create(HEAPID_CODE_INPUT, CODEIN_MODE_FRIEND_CODE, 0, FRIEND_CODE_LENGTH, blocks);
+        friendCode =
+            CodeInputParam_Create(HEAPID_CODE_INPUT, CODE_INPUT_MODE_FRIEND_CODE, 0, FRIEND_CODE_LENGTH, blocks);
         wk->param = *friendCode;
         GFL_HeapFree(friendCode);
     } else {
         wk->param = *(CodeInParam *)param;
     }
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
-    wk->arc = GFL_ArcSysCreateFileHandle(ARCID_CODEIN, HEAPID_CODE_INPUT);
-    GFL_BGSysCreate(HEAPID_CODE_INPUT);
-    BmpWin_InitAllocator(HEAPID_CODE_INPUT);
+    wk->arc = GFL_ArcSystemCreateFileHandle(ARCID_CODEIN, HEAPID_CODE_INPUT);
+    GFL_BGSystemCreate(HEAPID_CODE_INPUT);
+    BmpWindow_InitAllocator(HEAPID_CODE_INPUT);
     wk->fade = PaletteFade_Create(HEAPID_CODE_INPUT);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_CODE_INPUT);
     PaletteFade_SetTransferAll(wk->fade, TRUE);
@@ -93,7 +94,7 @@ static BOOL CodeInput_ProcInit(GameProc *proc, u32 *state, void *param, void *wo
 static BOOL CodeInput_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
     BOOL done = CodeInput_Main(work);
 
-    ClActSys_Draw();
+    CellActorSystem_Draw();
     if (done) {
         return TRUE;
     }
@@ -106,30 +107,30 @@ static BOOL CodeInput_ProcExit(GameProc *proc, u32 *state, void *param, void *wo
     GFL_TCBRemove(wk->vblankTask);
     GFL_FontFree(wk->font);
     CodeInputDisplay_Free(wk);
-    BmpWin_FreeAllocator();
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG1, FALSE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG2, FALSE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG3, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG1, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG2, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG3, FALSE);
-    GFL_BGSysReleaseBG(1);
-    GFL_BGSysReleaseBG(2);
-    GFL_BGSysReleaseBG(3);
-    GFL_BGSysReleaseBG(4);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(6);
-    GFL_BGSysReleaseBG(7);
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG2, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG3, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG0, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG1, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG2, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG3, FALSE);
+    GFL_BGSystemReleaseBG(1);
+    GFL_BGSystemReleaseBG(2);
+    GFL_BGSystemReleaseBG(3);
+    GFL_BGSystemReleaseBG(4);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(6);
+    GFL_BGSystemReleaseBG(7);
+    GFL_BGSystemFree();
     PaletteFade_FreeBuffer(wk->fade, 0);
     PaletteFade_Free(wk->fade);
     GFL_ArcToolFree(wk->arc);
     GFL_BMN_Delete(wk->buttons);
     // The screen's own parameter was freed without its string
     if (param == NULL) {
-        GFL_StrBufFree(wk->param.str);
+        GFL_StringBufFree(wk->param.str);
     }
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_CODE_INPUT);
@@ -137,8 +138,8 @@ static BOOL CodeInput_ProcExit(GameProc *proc, u32 *state, void *param, void *wo
 }
 
 static void CodeInput_InitBG(void) {
-    GFL_BGSysDisableAllA();
-    GFL_BGSysSetVRAMBanks(&sCodeInputVRAMConfig);
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemSetVRAMBanks(&sCodeInputVRAMConfig);
     MIi_CpuClear32(0, (void *)HW_BG_VRAM, HW_BG_VRAM_SIZE);
     MIi_CpuClear32(0, (void *)HW_DB_BG_VRAM, HW_DB_BG_VRAM_SIZE);
     MIi_CpuClear32(0, (void *)HW_OBJ_VRAM, HW_OBJ_VRAM_SIZE);
@@ -153,17 +154,17 @@ static void CodeInput_InitBG(void) {
               0x8000, GX_BG_EXTPLTT_01, 3, GX_BG_AREAOVER_XLU, FALSE },
         };
 
-        GFL_BGSysCreateBG(1, &setups[0], BGMODE_TEXT);
-        GFL_BGSysCreateBG(2, &setups[1], BGMODE_TEXT);
-        GFL_BGSysCreateBG(3, &setups[2], BGMODE_TEXT);
-        GFL_BGSysClearScr(1);
-        GFL_BGSysClearScr(2);
-        GFL_BGSysClearScr(3);
+        GFL_BGSystemCreateBG(1, &setups[0], BGMODE_TEXT);
+        GFL_BGSystemCreateBG(2, &setups[1], BGMODE_TEXT);
+        GFL_BGSystemCreateBG(3, &setups[2], BGMODE_TEXT);
+        GFL_BGSystemClearScript(1);
+        GFL_BGSystemClearScript(2);
+        GFL_BGSystemClearScript(3);
     }
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG1, TRUE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG2, FALSE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG3, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG2, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG3, FALSE);
     {
         BGSetup setups[] = {
             { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE(0x6800), GX_BG_CHARBASE(0x00000), 0x4000,
@@ -174,27 +175,27 @@ static void CodeInput_InitBG(void) {
             { 0 },
         };
 
-        GFL_BGSysCreateBG(4, &setups[0], BGMODE_TEXT);
-        GFL_BGSysCreateBG(5, &setups[1], BGMODE_TEXT);
-        GFL_BGSysCreateBG(6, &setups[2], BGMODE_TEXT);
-        GFL_BGSysCreateBG(7, &setups[3], BGMODE_TEXT);
-        GFL_BGSysClearScr(4);
-        GFL_BGSysClearScr(5);
-        GFL_BGSysClearScr(6);
-        GFL_BGSysClearScr(7);
+        GFL_BGSystemCreateBG(4, &setups[0], BGMODE_TEXT);
+        GFL_BGSystemCreateBG(5, &setups[1], BGMODE_TEXT);
+        GFL_BGSystemCreateBG(6, &setups[2], BGMODE_TEXT);
+        GFL_BGSystemCreateBG(7, &setups[3], BGMODE_TEXT);
+        GFL_BGSystemClearScript(4);
+        GFL_BGSystemClearScript(5);
+        GFL_BGSystemClearScript(6);
+        GFL_BGSystemClearScript(7);
     }
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG1, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG2, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG3, FALSE);
-    GFL_BGSysSetDisplayLayout(0);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG0, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG1, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG2, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG3, FALSE);
+    GFL_BGSystemSetDisplayLayout(0);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void CodeInput_VBlank(TCB *tcb, void *data) {
     CodeInputWork *wk = data;
 
     PaletteFade_Transfer(wk->fade);
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }

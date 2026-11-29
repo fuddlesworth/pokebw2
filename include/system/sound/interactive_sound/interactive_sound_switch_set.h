@@ -9,9 +9,9 @@
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except InteractiveSoundSwitchSet_ResetState and
 // InteractiveSoundSwitchSet_ApplyVolume
 
-// A switch of the zone's music. The Battle Subway only fades in switches below ISS_SWITCH_COUNT
+// A switch of the zone's music. The Battle Subway only fades in switches below INTERACTIVE_SOUND_SWITCH_COUNT
 typedef enum {
-    ISS_SWITCH_COUNT = 9,
+    INTERACTIVE_SOUND_SWITCH_COUNT = 9,
 } InteractiveSoundSwitchIndex;
 
 ISSSwitchSet *InteractiveSoundSwitchSet_Create(HeapID heapId);

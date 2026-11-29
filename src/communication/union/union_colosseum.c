@@ -35,7 +35,7 @@ UnionColosseum *Colosseum_Create(GameData *gameData, GameSystem *gsys, const Pla
     for (i = 0; i < COLOSSEUM_MEMBER_MAX; i++) {
         colosseum->card[i] = GFL_HeapAllocate(HEAPID_UNION, sizeof(TrainerCardData), TRUE, "colosseum.c", 56);
         colosseum->cardCheck[i] = colosseum->card[i];
-        colosseum->party[i] = PokeParty_Create(HEAPID_UNION);
+        colosseum->party[i] = PokemonParty_Create(HEAPID_UNION);
     }
     for (i = 0; i < COLOSSEUM_MEMBER_MAX; i++) {
         colosseum->vote[i] = COLOSSEUM_VOTE_NONE;
@@ -43,7 +43,7 @@ UnionColosseum *Colosseum_Create(GameData *gameData, GameSystem *gsys, const Pla
     }
     colosseum->myVote = COLOSSEUM_VOTE_NONE;
     colosseum->myVoteReply = COLOSSEUM_VOTE_REPLY_NONE;
-    PokeParty_Copy(GameData_GetParty(gameData), colosseum->party[self]);
+    PokemonParty_Copy(GameData_GetParty(gameData), colosseum->party[self]);
     member = &colosseum->members[self];
     PlayerInfo_Copy(info, &member->info);
     OS_GetMacAddress(member->mac);
@@ -53,7 +53,7 @@ UnionColosseum *Colosseum_Create(GameData *gameData, GameSystem *gsys, const Pla
         value = 0;
     }
     member->autoAccept = value;
-    member->battleRecordVersion = BATTLE_REC_VERSION;
+    member->battleRecordVersion = BATTLE_RECORD_VERSION;
     TrainerCardData_Fill(colosseum->cardCheck[self], gameData, TRUE, FALSE, HEAPID_UNION);
     TrainerCardData_FillExtras(colosseum->card[self], gameData, HEAPID_UNION);
     colosseum->cardReady[self] = TRUE;
@@ -196,7 +196,7 @@ void Colosseum_ClearParties(UnionColosseum *colosseum, BOOL keepOwn) {
 
     for (i = 0; i < COLOSSEUM_MEMBER_MAX; i++) {
         if (!keepOwn || self != i) {
-            PokeParty_Init(colosseum->party[i]);
+            PokemonParty_Init(colosseum->party[i]);
         }
         colosseum->partyReady[i] = FALSE;
     }
@@ -211,10 +211,10 @@ void Colosseum_BuildBattlePlayers(UnionColosseum *colosseum, GameSystem *gsys, C
     int slot;
 
     MI_CpuFill8(players, 0, sizeof(ColosseumPlayers));
-    players->battle.demoType = COMM_BTL_DEMO_TYPE_MULTI_START;
+    players->battle.demoType = COMM_BATTLE_DEMO_TYPE_MULTI_START;
     for (i = 0; i < COLOSSEUM_MEMBER_MAX; i++) {
         if (colosseum->partyReady[i] == 0) {
-            players->battle.demoType = COMM_BTL_DEMO_TYPE_SINGLE_START;
+            players->battle.demoType = COMM_BATTLE_DEMO_TYPE_SINGLE_START;
             break;
         }
         member_max++;
@@ -227,7 +227,7 @@ void Colosseum_BuildBattlePlayers(UnionColosseum *colosseum, GameSystem *gsys, C
 
         if ((team & 1) == (selfTeam & 1)) {
             slot = 0;
-        } else if (players->battle.demoType == COMM_BTL_DEMO_TYPE_SINGLE_START) {
+        } else if (players->battle.demoType == COMM_BATTLE_DEMO_TYPE_SINGLE_START) {
             slot = 1;
         } else {
             slot = 2;

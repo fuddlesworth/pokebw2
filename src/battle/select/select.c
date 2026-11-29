@@ -37,8 +37,8 @@ enum {
 
 typedef struct {
     u32 state;
-    PokeListParam pokeList;
-    PStatusParam status;
+    PokemonListParam pokemonList;
+    PokemonStatusParam status;
     // Frames counted toward the next second of the party list's time limit
     u8 frames;
     u32 lastVBlankCount;
@@ -52,8 +52,9 @@ static void BattleSelect_RecvParty(int netId, int size, const void *data, void *
 static BOOL BattleSelect_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleSelect_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleSelect_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void BattleSelect_SetupPokemonList(BattleSelectParam *param, BattleSelectWork *wk, PokeListParam *pokeList);
-static void BattleSelect_SetupStatus(BattleSelectParam *param, BattleSelectWork *wk, PStatusParam *status);
+static void BattleSelect_SetupPokemonList(BattleSelectParam *param, BattleSelectWork *wk,
+                                          PokemonListParam *pokemonList);
+static void BattleSelect_SetupStatus(BattleSelectParam *param, BattleSelectWork *wk, PokemonStatusParam *status);
 
 static const NetCommand sBattleSelectNetCommands[] = {
     { BattleSelect_RecvParty, BattleSelect_GetPartyBuffer },
@@ -86,7 +87,7 @@ static BOOL BattleSelect_Init(GameProc *proc, u32 *state, void *param, void *wor
     wk->heapId = HEAPID_GAMEEVENT;
     wk->procManager = CreateGameProcManager(wk->heapId);
     NetCommand_AddTable(BATTLE_SELECT_NET_COMMAND_BASE, sBattleSelectNetCommands, NELEMS(sBattleSelectNetCommands), wk);
-    BattleSelect_SetupPokemonList(param, wk, &wk->pokeList);
+    BattleSelect_SetupPokemonList(param, wk, &wk->pokemonList);
     BattleSelect_SetupStatus(param, wk, &wk->status);
     wk->frames = 0;
     wk->lastVBlankCount = OS_GetVBlankCount();
@@ -96,7 +97,7 @@ static BOOL BattleSelect_Init(GameProc *proc, u32 *state, void *param, void *wor
 
 static BOOL BattleSelect_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     BattleSelectWork *wk = work;
-    NetSync_Exit((NetSyncWork *)&wk->pokeList);
+    NetSync_Exit((NetSyncWork *)&wk->pokemonList);
     GFL_OvlUnload(OVERLAY_ID(164));
     FreeGameProcManager(wk->procManager);
     GFL_ProcReleaseSubsystem(proc);
@@ -108,32 +109,32 @@ static BOOL BattleSelect_Main(GameProc *proc, u32 *state, void *param, void *wor
     BattleSelectParam *select = param;
     u8 i;
 
-    if (wk->pokeList.timerEnabled == TRUE && wk->pokeList.timeLeft != 0) {
+    if (wk->pokemonList.timerEnabled == TRUE && wk->pokemonList.timeLeft != 0) {
         u32 vblankCount = OS_GetVBlankCount();
         wk->frames += (u8)(vblankCount - wk->lastVBlankCount);
         wk->lastVBlankCount = vblankCount;
         if (wk->frames > 60) {
-            wk->pokeList.timeLeft--;
+            wk->pokemonList.timeLeft--;
             wk->frames -= 60;
         }
     }
-    NetSync_Update((NetSyncWork *)&wk->pokeList);
+    NetSync_Update((NetSyncWork *)&wk->pokemonList);
 
     switch (wk->state) {
     case STEP_OPEN_LIST:
         GFL_OvlLoad(OVERLAY_ID(165));
-        QueueGameProc(wk->procManager, OVERLAY_NONE, &POKELIST_PROC_FUNCTIONS, &wk->pokeList);
+        QueueGameProc(wk->procManager, OVERLAY_NONE, &PARTY_LIST_PROC_FUNCTIONS, &wk->pokemonList);
         wk->state = STEP_LIST;
         break;
     case STEP_LIST:
-        if (!GFL_ProcMgrUpdate(wk->procManager)) {
+        if (!GFL_ProcManagerUpdate(wk->procManager)) {
             wk->state = STEP_LIST_DONE;
         }
         break;
     case STEP_LIST_DONE:
         GFL_OvlUnload(OVERLAY_ID(165));
-        if (wk->pokeList.result == 1) {
-            wk->status.partyIndex = wk->pokeList.index;
+        if (wk->pokemonList.result == 1) {
+            wk->status.partyIndex = wk->pokemonList.index;
             wk->state = STEP_OPEN_STATUS;
         } else {
             select->result = 0;
@@ -142,15 +143,16 @@ static BOOL BattleSelect_Main(GameProc *proc, u32 *state, void *param, void *wor
         break;
     case STEP_COPY_PICKED:
         for (i = 0; i < 6; i++) {
-            if (wk->pokeList.picked[i] != 0) {
-                PokeParty_AddPkm(select->pickedParty, PokeParty_GetPkm(select->party, wk->pokeList.picked[i] - 1));
+            if (wk->pokemonList.picked[i] != 0) {
+                PokemonParty_AddPkm(select->pickedParty,
+                                    PokemonParty_GetPkm(select->party, wk->pokemonList.picked[i] - 1));
             }
         }
         wk->state = STEP_SEND;
         break;
     case STEP_SEND:
         if (GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0xff, BATTLE_SELECT_NET_COMMAND_BASE,
-                                        PokeParty_GetSaveDataSize(), select->pickedParty, 0, FALSE, TRUE)) {
+                                        PokemonParty_GetSaveDataSize(), select->pickedParty, 0, FALSE, TRUE)) {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), 20, 0x2f);
             wk->state = STEP_WAIT_SYNC;
         }
@@ -166,19 +168,19 @@ static BOOL BattleSelect_Main(GameProc *proc, u32 *state, void *param, void *wor
         wk->state = STEP_STATUS;
         break;
     case STEP_STATUS:
-        if (wk->pokeList.timerEnabled == TRUE && wk->pokeList.timeLeft == 0) {
+        if (wk->pokemonList.timerEnabled == TRUE && wk->pokemonList.timeLeft == 0) {
             wk->status.forceExit = TRUE;
         }
         if (GFL_NetErrCheck()) {
             wk->status.forceExit = TRUE;
         }
-        if (!GFL_ProcMgrUpdate(wk->procManager)) {
+        if (!GFL_ProcManagerUpdate(wk->procManager)) {
             wk->state = STEP_STATUS_DONE;
         }
         break;
     case STEP_STATUS_DONE:
         GFL_OvlUnload(OVERLAY_PSTATUS);
-        wk->pokeList.index = wk->status.partyIndex;
+        wk->pokemonList.index = wk->status.partyIndex;
         wk->state = STEP_OPEN_LIST;
         break;
     }
@@ -194,64 +196,65 @@ static BOOL BattleSelect_Main(GameProc *proc, u32 *state, void *param, void *wor
     return FALSE;
 }
 
-static void BattleSelect_SetupPokemonList(BattleSelectParam *param, BattleSelectWork *wk, PokeListParam *pokeList) {
+static void BattleSelect_SetupPokemonList(BattleSelectParam *param, BattleSelectWork *wk,
+                                          PokemonListParam *pokemonList) {
     Regulation *regulation = param->regulation;
     u8 i;
 
     GameData_GetSaveControl(param->gameData);
-    PokeListParam_Setup(pokeList, param->gameData, POKELIST_MODE_NETWORK_TEAM, param->party);
-    PokeRegulation_ApplyLevelToParty(regulation, pokeList->party);
-    pokeList->regulation = regulation;
+    PokemonListParam_Setup(pokemonList, param->gameData, PARTY_LIST_MODE_NETWORK_TEAM, param->party);
+    PokemonRegulation_ApplyLevelToParty(regulation, pokemonList->party);
+    pokemonList->regulation = regulation;
     switch (regulation->battleType) {
     case 0:
-        pokeList->unk48 = 0;
-        pokeList->partnerLayout = POKELIST_PARTNER_LAYOUT_ONE_TEAM;
+        pokemonList->unk48 = 0;
+        pokemonList->partnerLayout = PARTY_LIST_PARTNER_LAYOUT_ONE_TEAM;
         break;
     case 1:
-        pokeList->unk48 = 1;
-        pokeList->partnerLayout = POKELIST_PARTNER_LAYOUT_ONE_TEAM;
+        pokemonList->unk48 = 1;
+        pokemonList->partnerLayout = PARTY_LIST_PARTNER_LAYOUT_ONE_TEAM;
         break;
     case 2:
-        pokeList->unk48 = 1;
-        pokeList->partnerLayout = POKELIST_PARTNER_LAYOUT_ONE_TEAM;
+        pokemonList->unk48 = 1;
+        pokemonList->partnerLayout = PARTY_LIST_PARTNER_LAYOUT_ONE_TEAM;
         break;
     case 3:
-        pokeList->unk48 = 1;
-        pokeList->partnerLayout = POKELIST_PARTNER_LAYOUT_ONE_TEAM;
+        pokemonList->unk48 = 1;
+        pokemonList->partnerLayout = PARTY_LIST_PARTNER_LAYOUT_ONE_TEAM;
         break;
     case 4:
-        pokeList->unk48 = 2;
-        pokeList->partnerLayout = POKELIST_PARTNER_LAYOUT_THREE_TEAMS;
+        pokemonList->unk48 = 2;
+        pokemonList->partnerLayout = PARTY_LIST_PARTNER_LAYOUT_THREE_TEAMS;
         break;
     }
-    pokeList->item = 0;
-    pokeList->move = 0;
-    pokeList->moveSlot = 0;
-    pokeList->index = 0;
-    pokeList->result = 0;
+    pokemonList->item = 0;
+    pokemonList->move = 0;
+    pokemonList->moveSlot = 0;
+    pokemonList->index = 0;
+    pokemonList->result = 0;
     for (i = 0; i < 6; i++) {
-        pokeList->picked[i] = 0;
+        pokemonList->picked[i] = 0;
     }
-    pokeList->unk64 = 0;
-    pokeList->learnIndex = 0;
-    pokeList->unk68 = 0;
-    pokeList->partners[1].party = param->otherParty;
-    pokeList->partners[1].name = param->otherName;
-    pokeList->partners[1].gender = param->otherGender;
-    pokeList->showPartners = regulation->showPartners;
+    pokemonList->unk64 = 0;
+    pokemonList->learnIndex = 0;
+    pokemonList->unk68 = 0;
+    pokemonList->partners[1].party = param->otherParty;
+    pokemonList->partners[1].name = param->otherName;
+    pokemonList->partners[1].gender = param->otherGender;
+    pokemonList->showPartners = regulation->showPartners;
     if (regulation->timeLimit != 0) {
-        pokeList->timerEnabled = TRUE;
-        pokeList->timeLeft = regulation->timeLimit;
+        pokemonList->timerEnabled = TRUE;
+        pokemonList->timeLeft = regulation->timeLimit;
     } else {
-        pokeList->timerEnabled = FALSE;
-        pokeList->timeLeft = 0;
+        pokemonList->timerEnabled = FALSE;
+        pokemonList->timeLeft = 0;
     }
-    pokeList->battleMsg = 0;
+    pokemonList->battleMessage = 0;
     GFL_OvlLoad(OVERLAY_ID(164));
-    NetSync_Init((NetSyncWork *)pokeList);
+    NetSync_Init((NetSyncWork *)pokemonList);
 }
 
-static void BattleSelect_SetupStatus(BattleSelectParam *param, BattleSelectWork *wk, PStatusParam *status) {
+static void BattleSelect_SetupStatus(BattleSelectParam *param, BattleSelectWork *wk, PokemonStatusParam *status) {
     SaveControl *save = GameData_GetSaveControl(param->gameData);
     PokeDexSave *pokedex;
 
@@ -262,13 +265,13 @@ static void BattleSelect_SetupStatus(BattleSelectParam *param, BattleSelectWork 
     status->trainerData = getTrainerDataBlkAddress(save);
     status->dataType = PSTATUS_DATA_PARTY;
     status->mode = PSTATUS_MODE_1;
-    status->partyCount = PokeParty_GetPkmCount(param->party);
+    status->partyCount = PokemonParty_GetPkmCount(param->party);
     status->partyIndex = 0;
     status->page = PSTATUS_PAGE_INFO;
     status->slot = 0;
     status->result = 0;
     status->move = 0;
-    status->isNationalDex = PokeDex_IsNationalObtained(pokedex);
+    status->isNationalDex = PokemonDex_IsNationalObtained(pokedex);
     status->fromFieldMenu = FALSE;
     status->forceExit = FALSE;
 }

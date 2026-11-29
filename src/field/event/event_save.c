@@ -11,14 +11,14 @@
 #include "system/game/game_event.h"
 #include "system/game/game_system.h"
 
-GameEvent *EventSave_Create(GameSystem *gsys, Field *field, u16 heapId, FieldMsgBG *msgBgSys, u32 screenId,
+GameEvent *EventSave_Create(GameSystem *gsys, Field *field, u16 heapId, FieldMsgBG *messageBgSystem, u32 screenId,
                             u32 *result) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventSave_Callback, sizeof(EventSaveWork));
     EventSaveWork *work = GameEvent_GetData(event);
     GameData *gameData;
 
     MI_CpuFill8(work, 0, sizeof(EventSaveWork));
-    work->msgBgSys = msgBgSys;
+    work->messageBgSystem = messageBgSystem;
     work->heapId = heapId;
     work->gameSystem = gsys;
     work->field = field;
@@ -85,7 +85,7 @@ GameEventReturnCode EventPrepareResidentActors_Callback(GameEvent *event, u32 *s
         actor = FindActorByMoveCode(actorSystem, MOVE_CODE_FOLLOW_PLAYER);
         work->movingActors = 0;
         DisableAllActorsMovement(actorSystem);
-        if (!FldAct_CheckAcmdEnd(player)) {
+        if (!FieldActor_CheckActionCommandEnd(player)) {
             work->movingActors |= RESIDENT_ACTOR_PLAYER;
             EnableActorMovement(player);
         }
@@ -104,7 +104,7 @@ GameEventReturnCode EventPrepareResidentActors_Callback(GameEvent *event, u32 *s
     case PREPARE_RESIDENT_ACTORS_STEP_WAIT_STOPPED:
         actorSystem = Field_GetActorSystem(field);
         player = FindPlayerFieldActor(actorSystem);
-        if ((work->movingActors & RESIDENT_ACTOR_PLAYER) && FldAct_CheckAcmdEnd(player) == TRUE) {
+        if ((work->movingActors & RESIDENT_ACTOR_PLAYER) && FieldActor_CheckActionCommandEnd(player) == TRUE) {
             DisableActorMovement(player);
             work->movingActors &= ~RESIDENT_ACTOR_PLAYER;
         }

@@ -19,7 +19,7 @@
 // wifilogin_disp.h
 enum {
     WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT = 0,
-    WIFILOGIN_MESSAGE_STYLE_GSYNC = 1,
+    WIFILOGIN_MESSAGE_STYLE_GAME_SYNC = 1,
 };
 
 // Where the yes/no menu goes on the screen
@@ -52,7 +52,7 @@ typedef struct WifiLoginMessage {
     BmpWin *noticeWindow;
     BmpWin *titleWin;
     PrintStream *stream;
-    AppPrintsysCommon printsys;
+    AppPrintSystemCommon printSystem;
     TCBExManager *tcbManager;
     PrintQueue *printQueue;
     u16 heapId;
@@ -66,14 +66,14 @@ void WifiLoginMessage_Update(WifiLoginMessage *msg);
 void WifiLoginMessage_Free(WifiLoginMessage *msg);
 // Print a message of the loaded bank (WifiLoginMessage_PrintFrom: of msgData), and wait for it with
 // WifiLoginMessage_IsDone
-void WifiLoginMessage_Print(WifiLoginMessage *msg, u32 msgNo);
-void WifiLoginMessage_PrintFrom(WifiLoginMessage *msg, MsgData *msgData, u32 msgNo);
+void WifiLoginMessage_Print(WifiLoginMessage *msg, u32 messageNumber);
+void WifiLoginMessage_PrintFrom(WifiLoginMessage *msg, MsgData *msgData, u32 messageNumber);
 // The same, then with the wait icon on the window
-void WifiLoginMessage_PrintWaiting(WifiLoginMessage *msg, u32 msgNo);
+void WifiLoginMessage_PrintWaiting(WifiLoginMessage *msg, u32 messageNumber);
 BOOL WifiLoginMessage_IsDone(WifiLoginMessage *msg);
 // Clears the message window
 void WifiLoginMessage_ClearWindow(WifiLoginMessage *msg);
-void WifiLoginMessage_PrintTitle(WifiLoginMessage *msg, u32 msgNo);
+void WifiLoginMessage_PrintTitle(WifiLoginMessage *msg, u32 messageNumber);
 void WifiLoginMessage_ClearTitle(WifiLoginMessage *msg);
 WifiLoginMessageMenu *WifiLoginMessage_CreateMenu(WifiLoginMessage *msg, u32 layout, BOOL dimTopScreen, u32 cursorPos);
 void WifiLoginMessage_FreeMenu(WifiLoginMessageMenu *menu);
@@ -84,7 +84,7 @@ void WifiLoginMessage_UpdateMenu(WifiLoginMessageMenu *menu);
 BOOL WifiLoginMessage_IsMenuAnswered(WifiLoginMessageMenu *menu);
 u8 WifiLoginMessage_GetMenuAnswer(WifiLoginMessageMenu *menu);
 // Prints a message in the window of the notices, and clears the window
-void WifiLoginMessage_PrintNotice(WifiLoginMessage *msg, u32 msgNo);
+void WifiLoginMessage_PrintNotice(WifiLoginMessage *msg, u32 messageNumber);
 void WifiLoginMessage_ClearNotice(WifiLoginMessage *msg);
 u8 WifiLoginMessage_GetMessageBG(u32 style);
 u8 WifiLoginMessage_GetNoticeBG(u32 style);

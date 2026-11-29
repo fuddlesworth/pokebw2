@@ -67,20 +67,20 @@ IntroMessage *IntroMessage_Create(HeapID heapId) {
     msg->heapId = heapId;
     msg->wordSet = GFL_WordSetSystemCreateDefault(heapId);
     msg->printQueue = PrintQueue_CreateDefault(heapId);
-    msg->tcbManager = GFL_TCBExMgrCreate(msg->heapId, msg->heapId, 2, 0);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, WINDOW_PALETTE * 0x20, 0x20, heapId);
-    LoadSysMsgBox(1, FRAME_0_CHAR, FRAME_0_PALETTE, 0, heapId);
-    LoadSysMsgBox(1, FRAME_1_CHAR, FRAME_1_PALETTE, 1, heapId);
+    msg->tcbManager = GFL_TCBExManagerCreate(msg->heapId, msg->heapId, 2, 0);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, WINDOW_PALETTE * 0x20, 0x20, heapId);
+    LoadSystemMessageBox(1, FRAME_0_CHAR, FRAME_0_PALETTE, 0, heapId);
+    LoadSystemMessageBox(1, FRAME_1_CHAR, FRAME_1_PALETTE, 1, heapId);
     msg->font = GFL_FontCreate(ARCID_FONT, 0, 1, 0, msg->heapId);
-    msg->stringBuffer = GFL_StrBufCreate(STRING_BUFFER_SIZE, msg->heapId);
-    msg->expanded = GFL_StrBufCreate(STRING_BUFFER_SIZE, msg->heapId);
-    msg->menuWindow = BmpWin_CreateDynamic(1, 22, 13, 9, 4, WINDOW_PALETTE, 1);
-    GFL_BitmapFill(BmpWin_GetBitmap(msg->menuWindow), 0);
+    msg->stringBuffer = GFL_StringBufCreate(STRING_BUFFER_SIZE, msg->heapId);
+    msg->expanded = GFL_StringBufCreate(STRING_BUFFER_SIZE, msg->heapId);
+    msg->menuWindow = BmpWindow_CreateDynamic(1, 22, 13, 9, 4, WINDOW_PALETTE, 1);
+    GFL_BitmapFill(BmpWindow_GetBitmap(msg->menuWindow), 0);
     window = msg->menuWindow;
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
-    msg->window = BmpWin_CreateDynamic(1, 1, 19, 30, 4, WINDOW_PALETTE, 1);
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
+    msg->window = BmpWindow_CreateDynamic(1, 1, 19, 30, 4, WINDOW_PALETTE, 1);
     msg->keyCursor = KeyCursor_Create(15, TRUE, TRUE, msg->heapId);
     msg->waitIcon = WaitIcon_Alloc(msg->heapId);
     return msg;
@@ -89,20 +89,20 @@ IntroMessage *IntroMessage_Create(HeapID heapId) {
 void IntroMessage_Free(IntroMessage *msg) {
     IntroMessage_HideWaitIcon(msg);
     KeyCursor_Free(msg->keyCursor);
-    GFL_StrBufFree(msg->stringBuffer);
-    GFL_StrBufFree(msg->expanded);
+    GFL_StringBufFree(msg->stringBuffer);
+    GFL_StringBufFree(msg->expanded);
     GFL_FontFree(msg->font);
     if (msg->printStream != NULL) {
         PrintStream_Delete(msg->printStream);
     }
-    BmpWin_Free(msg->window);
+    BmpWindow_Free(msg->window);
     if (msg->menuWindow != NULL) {
-        BmpWin_Free(msg->menuWindow);
+        BmpWindow_Free(msg->menuWindow);
     }
-    GFL_TCBExMgrFree(msg->tcbManager);
+    GFL_TCBExManagerFree(msg->tcbManager);
     PrintQueue_Free(msg->printQueue);
     if (msg->msgData != NULL) {
-        GFL_MsgDataFree(msg->msgData);
+        GFL_MessageDataFree(msg->msgData);
     }
     GFL_WordSetSystemFree(msg->wordSet);
     GFL_HeapFree(msg);
@@ -110,13 +110,13 @@ void IntroMessage_Free(IntroMessage *msg) {
 
 void IntroMessage_LoadMessages(IntroMessage *msg, BOOL preload, u16 fileId) {
     if (msg->msgData != NULL) {
-        GFL_MsgDataFree(msg->msgData);
+        GFL_MessageDataFree(msg->msgData);
     }
-    msg->msgData = GFL_MsgSysLoadData(preload, ARCID_SYSTEM_MESSAGE, fileId, msg->heapId);
+    msg->msgData = GFL_MessageSystemLoadData(preload, ARCID_SYSTEM_MESSAGE, fileId, msg->heapId);
 }
 
 void IntroMessage_Update(IntroMessage *msg) {
-    GFL_TCBExMgrUpdate(msg->tcbManager);
+    GFL_TCBExManagerUpdate(msg->tcbManager);
     PrintQueue_Main(msg->printQueue);
 }
 
@@ -124,24 +124,24 @@ void IntroMessage_Print(IntroMessage *msg, u32 messageId, BOOL frame) {
     s32 wait = TextSpeed_GetCurrentWait();
     BmpWin *window = msg->window;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    GFL_MsgDataLoadStrbuf(msg->msgData, messageId, msg->stringBuffer);
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->expanded, msg->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(msg->msgData, messageId, msg->stringBuffer);
+    GFL_WordSetFormatStringBuffer(msg->wordSet, msg->expanded, msg->stringBuffer);
     msg->printStream =
         PrintStream_Create(window, 4, 0, msg->expanded, msg->font, wait, msg->tcbManager, 0xffff, msg->heapId, 15);
     if (!frame) {
-        BmpWin_DrawFrame(window, WINFRAME_TRANSFER_VBLANK, FRAME_0_CHAR, FRAME_0_PALETTE);
+        BmpWindow_DrawFrame(window, WINFRAME_TRANSFER_VBLANK, FRAME_0_CHAR, FRAME_0_PALETTE);
     } else {
-        BmpWin_DrawFrame(window, WINFRAME_TRANSFER_VBLANK, FRAME_1_CHAR, FRAME_1_PALETTE);
+        BmpWindow_DrawFrame(window, WINFRAME_TRANSFER_VBLANK, FRAME_1_CHAR, FRAME_1_PALETTE);
     }
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
 }
 
 void IntroMessage_Clear(IntroMessage *msg) {
-    BmpWin_ClearFrame(msg->window, WINFRAME_TRANSFER_NOW);
+    BmpWindow_ClearFrame(msg->window, WINFRAME_TRANSFER_NOW);
 }
 
 u32 IntroMessage_GetPrintState(IntroMessage *msg) {
@@ -164,7 +164,7 @@ BOOL IntroMessage_UpdatePrint(IntroMessage *msg) {
             if (GCTX_HIDGetPressedKeys() == PAD_BUTTON_A || GCTX_HIDGetPressedKeys() == PAD_BUTTON_B ||
                 GFL_HIDIsTouchPressed()) {
                 PrintStream_Continue(msg->printStream);
-                GFL_SndSEPlay(SEQ_SE_MESSAGE);
+                GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             }
             break;
         case PRINT_STREAM_RUNNING:
@@ -199,8 +199,8 @@ void IntroMessage_OpenMenu(IntroMessage *msg, const IntroMenuItem *items, u32 co
     menu->options = ListMenuCore_CreateOptionList(count, heapId);
     for (i = 0; i < count; i++) {
         item = &items[i];
-        GFL_MsgDataLoadStrbuf(msg->msgData, item->message, msg->stringBuffer);
-        ListMenuCore_AppendStrBufOption(&menu->options[i], msg->stringBuffer, item->value, heapId);
+        GFL_MessageDataLoadStringBuffer(msg->msgData, item->message, msg->stringBuffer);
+        ListMenuCore_AppendStringBufOption(&menu->options[i], msg->stringBuffer, item->value, heapId);
     }
     MI_CpuFill8(&header, 0, sizeof(BmpMenuListHeader));
     header.options = menu->options;
@@ -228,10 +228,10 @@ void IntroMessage_OpenMenu(IntroMessage *msg, const IntroMenuItem *items, u32 co
     header.wait = 20;
     menu->list = BmpMenuList_Create(&header, 0, 0, heapId);
     BmpMenuList_LoadCursor(menu->list, heapId);
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
-    BmpWin_DrawFrame(window, WINFRAME_TRANSFER_VBLANK, FRAME_0_CHAR, FRAME_0_PALETTE);
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
+    BmpWindow_DrawFrame(window, WINFRAME_TRANSFER_VBLANK, FRAME_0_CHAR, FRAME_0_PALETTE);
     if (cancelable) {
         BmpMenuList_SetCancelDisabled(menu->list, 0);
     } else {
@@ -242,9 +242,9 @@ void IntroMessage_OpenMenu(IntroMessage *msg, const IntroMenuItem *items, u32 co
 void IntroMessage_CloseMenu(IntroMessage *msg) {
     IntroMenu *menu = &msg->menu;
 
-    BmpWin_ClearFrame(msg->menuWindow, WINFRAME_TRANSFER_NOW);
-    GFL_BitmapFill(BmpWin_GetBitmap(msg->menuWindow), 0);
-    BmpWin_FlushChar(msg->menuWindow);
+    BmpWindow_ClearFrame(msg->menuWindow, WINFRAME_TRANSFER_NOW);
+    GFL_BitmapFill(BmpWindow_GetBitmap(msg->menuWindow), 0);
+    BmpWindow_FlushChar(msg->menuWindow);
     BmpMenuList_Free(msg->menu.list, NULL, NULL);
     ListMenuCore_FreeOptionList(menu->options);
     MI_CpuFill8(menu, 0, sizeof(IntroMenu));
@@ -276,7 +276,7 @@ WordSet *IntroMessage_GetWordSet(IntroMessage *msg) {
 }
 
 void IntroMessage_ShowWaitIcon(IntroMessage *msg) {
-    WaitIcon_Start(msg->waitIcon, GFL_VBlankGetTCBMgr(), msg->window, 15, 16);
+    WaitIcon_Start(msg->waitIcon, GFL_VBlankGetTCBManager(), msg->window, 15, 16);
 }
 
 void IntroMessage_HideWaitIcon(IntroMessage *msg) {

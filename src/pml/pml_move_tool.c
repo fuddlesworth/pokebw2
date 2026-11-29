@@ -68,7 +68,7 @@ static inline MoveData *PML_MoveGetData(u16 move) {
         for (i = 0; i < sMoveDataCache->count; i++) {
             if (sMoveDataCache->moves[i] == MOVE_NONE) {
                 sMoveDataCache->moves[i] = move;
-                GFL_ArcSysRead(sMoveDataCache->data[i], ARCID_MOVE_INFO, move);
+                GFL_ArcSystemRead(sMoveDataCache->data[i], ARCID_MOVE_INFO, move);
                 break;
             }
             if (move == sMoveDataCache->moves[i]) {
@@ -78,11 +78,11 @@ static inline MoveData *PML_MoveGetData(u16 move) {
         if (i == sMoveDataCache->count) {
             i--;
             sMoveDataCache->moves[i] = move;
-            GFL_ArcSysRead(sMoveDataCache->data[i], ARCID_MOVE_INFO, move);
+            GFL_ArcSystemRead(sMoveDataCache->data[i], ARCID_MOVE_INFO, move);
         }
         return sMoveDataCache->data[i];
     }
-    GFL_ArcSysRead(&sMoveData, ARCID_MOVE_INFO, move);
+    GFL_ArcSystemRead(&sMoveData, ARCID_MOVE_INFO, move);
     return &sMoveData;
 }
 

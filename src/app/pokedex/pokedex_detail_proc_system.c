@@ -18,7 +18,7 @@ PokedexDetailProcSystem *PokedexDetailProcSystem_Create(const PokedexDetailProcF
         GFL_HeapAllocate(heapId, sizeof(PokedexDetailProcSystem), FALSE, "zukan_detail_procsys.c", 79);
     sys->funcs = funcs;
     sys->seq = PROC_SYSTEM_INIT;
-    sys->subSeq = 0;
+    sys->subSequence = 0;
     sys->param = param;
     sys->work = NULL;
     return sys;
@@ -34,25 +34,25 @@ BOOL PokedexDetailProcSystem_Main(PokedexDetailProcSystem *sys, PokedexDetailCom
     switch (sys->seq) {
     case PROC_SYSTEM_INIT:
         if (sys->funcs->init != NULL) {
-            done = sys->funcs->init(sys, &sys->subSeq, sys->param, sys->work, common);
+            done = sys->funcs->init(sys, &sys->subSequence, sys->param, sys->work, common);
         }
         if (done == TRUE) {
             sys->seq = PROC_SYSTEM_MAIN;
-            sys->subSeq = 0;
+            sys->subSequence = 0;
         }
         break;
     case PROC_SYSTEM_MAIN:
         if (sys->funcs->main != NULL) {
-            done = sys->funcs->main(sys, &sys->subSeq, sys->param, sys->work, common);
+            done = sys->funcs->main(sys, &sys->subSequence, sys->param, sys->work, common);
         }
         if (done == TRUE) {
             sys->seq = PROC_SYSTEM_EXIT;
-            sys->subSeq = 0;
+            sys->subSequence = 0;
         }
         break;
     case PROC_SYSTEM_EXIT:
         if (sys->funcs->exit != NULL) {
-            done = sys->funcs->exit(sys, &sys->subSeq, sys->param, sys->work, common);
+            done = sys->funcs->exit(sys, &sys->subSequence, sys->param, sys->work, common);
         }
         if (done == TRUE) {
             return TRUE;
@@ -64,13 +64,13 @@ BOOL PokedexDetailProcSystem_Main(PokedexDetailProcSystem *sys, PokedexDetailCom
 
 void PokedexDetailProcSystem_Command(PokedexDetailProcSystem *sys, PokedexDetailCommon *common, int command) {
     if (sys->funcs->command != NULL) {
-        sys->funcs->command(sys, &sys->subSeq, sys->param, sys->work, common, command);
+        sys->funcs->command(sys, &sys->subSequence, sys->param, sys->work, common, command);
     }
 }
 
 void PokedexDetailProcSystem_Draw(PokedexDetailProcSystem *sys, PokedexDetailCommon *common) {
     if (sys->funcs->draw != NULL) {
-        sys->funcs->draw(sys, &sys->subSeq, sys->param, sys->work, common);
+        sys->funcs->draw(sys, &sys->subSequence, sys->param, sys->work, common);
     }
 }
 

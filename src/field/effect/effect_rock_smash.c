@@ -72,11 +72,11 @@ static void FieldEffectRockSmash_LoadResources(FieldEffectRockSmash *effect) {
     int i;
     ArcTool *arc = FieldEffects_GetArc(effect->effects);
 
-    effect->mdlRes = GFL_G3DSysReadArcToolResource(arc, 77);
-    GFL_G3DResSetupTexData(effect->mdlRes);
+    effect->mdlRes = GFL_G3DSystemReadArcToolResource(arc, 77);
+    GFL_G3DResourceSetupTexData(effect->mdlRes);
     effect->uploadTcb = GFL_VBlankTCBAdd(FieldEffectRockSmash_UploadTexturesTask, effect, 0);
     for (i = 0; i < ROCK_SMASH_ANIM_COUNT; i++) {
-        effect->anmRes[i] = GFL_G3DSysReadArcToolResource(arc, ROCK_SMASH_ANIM_IDS[i]);
+        effect->anmRes[i] = GFL_G3DSystemReadArcToolResource(arc, ROCK_SMASH_ANIM_IDS[i]);
     }
 }
 
@@ -84,10 +84,10 @@ static void FieldEffectRockSmash_FreeResources(FieldEffectRockSmash *effect) {
     int i;
 
     for (i = 0; i < ROCK_SMASH_ANIM_COUNT; i++) {
-        GFL_G3DResFree(effect->anmRes[i]);
+        GFL_G3DResourceFree(effect->anmRes[i]);
     }
-    GFL_G3DResFreeTexData(effect->mdlRes);
-    GFL_G3DResFree(effect->mdlRes);
+    GFL_G3DResourceFreeTexData(effect->mdlRes);
+    GFL_G3DResourceFree(effect->mdlRes);
     GFL_TCBRemove(effect->uploadTcb);
 }
 
@@ -96,7 +96,7 @@ static void FieldEffectRockSmash_UploadTexturesTask(TCB *tcb, void *data) {
     FieldEffectRockSmash *effect = data;
 
     if (!effect->uploaded) {
-        GFL_G3DResUploadTexDataCore(effect->mdlRes);
+        GFL_G3DResourceUploadTexDataCore(effect->mdlRes);
         effect->uploaded = TRUE;
     }
 }
@@ -107,7 +107,7 @@ void FieldEffectRockSmash_Start(FieldActor *actor, FieldEffects *effects) {
     RockSmashTaskParams params;
     u32 id;
 
-    CopyActorWPos(actor, &pos);
+    CopyActorWPosition(actor, &pos);
     pos.y += FX32_ONE;
     pos.z += FX32_CONST(12);
     if (!FieldEffects_IsLoaded(effects, FIELD_EFFECT_ROCK_SMASH)) {
@@ -128,11 +128,11 @@ static void FieldEffectRockSmash_Init(FieldEffectTask *task, void *work) {
     FieldEffects_SetObjectPosition(task, &params->pos);
     rockTask->mdl = GFL_G3DMdlCreate(rockTask->effect->mdlRes, 0, rockTask->effect->mdlRes);
     for (i = 0; i < ROCK_SMASH_ANIM_COUNT; i++) {
-        rockTask->anms[i] = GFL_G3DAnmCreate(rockTask->mdl, rockTask->effect->anmRes[i], 0);
+        rockTask->anms[i] = GFL_G3DAnimCreate(rockTask->mdl, rockTask->effect->anmRes[i], 0);
     }
     rockTask->actor = GFL_G3DActorCreate(rockTask->mdl, rockTask->anms, ROCK_SMASH_ANIM_COUNT);
     for (i = 0; i < ROCK_SMASH_ANIM_COUNT; i++) {
-        GFL_G3DActorBindAnm(rockTask->actor, i);
+        GFL_G3DActorBindAnim(rockTask->actor, i);
     }
 }
 
@@ -141,7 +141,7 @@ static void FieldEffectRockSmash_Exit(FieldEffectTask *task, void *work) {
     RockSmashTask *rockTask = work;
 
     for (i = 0; i < ROCK_SMASH_ANIM_COUNT; i++) {
-        GFL_G3DAnmFree(rockTask->anms[i]);
+        GFL_G3DAnimFree(rockTask->anms[i]);
     }
     GFL_G3DActorFree(rockTask->actor);
     GFL_G3DMdlFree(rockTask->mdl);
@@ -154,7 +154,7 @@ static void FieldEffectRockSmash_Update(FieldEffectTask *task, void *work) {
     BOOL done = TRUE;
 
     for (i = 0; i < ROCK_SMASH_ANIM_COUNT; i++) {
-        if (GFL_G3DActorStepAnmFrame(rockTask->actor, i, FX32_ONE) == TRUE) {
+        if (GFL_G3DActorStepAnimFrame(rockTask->actor, i, FX32_ONE) == TRUE) {
             done = FALSE;
         }
     }
@@ -169,5 +169,5 @@ static void FieldEffectRockSmash_Draw(FieldEffectTask *task, void *work) {
 
     MTX_Identity33_(&srt.rotation);
     FieldEffects_GetObjectPosition(task, &srt.translation);
-    GFL_G3DSysDrawObjBBoxCull(rockTask->actor, &srt);
+    GFL_G3DSystemDrawObjBBoxCull(rockTask->actor, &srt);
 }

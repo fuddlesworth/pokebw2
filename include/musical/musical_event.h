@@ -34,7 +34,7 @@ void GameData_SetMusicalCommWork(GameData *gameData, MusicalCommWork *work);
 // Overlay 12's musical_event.c
 GameEvent *MusicalEvent_Create(GameSystem *gsys, GameData *gameData, u8 slot, BOOL online, MusicalCommWork *comm);
 // The position of the player's Pokémon on the stage
-u8 MusicalEvent_GetPlayerPos(MusicalEventWork *work);
+u8 MusicalEvent_GetPlayerPosition(MusicalEventWork *work);
 // The entry order of the Pokémon at a stage position
 u8 MusicalEvent_GetEntryIndex(MusicalEventWork *work, u8 pos);
 u8 MusicalEvent_GetTopPropKind(MusicalEventWork *work);
@@ -45,13 +45,13 @@ u8 MusicalEvent_GetPoints(MusicalEventWork *work, u8 pos);
 u16 MusicalEvent_GetMaxPoints(MusicalEventWork *work);
 u16 MusicalEvent_GetMinPoints(MusicalEventWork *work);
 // The stage position that finished at a rank
-u8 MusicalEvent_GetPosAtRank(MusicalEventWork *work, u8 rank);
+u8 MusicalEvent_GetPositionAtRank(MusicalEventWork *work, u8 rank);
 u8 MusicalEvent_GetBestPropKind(MusicalEventWork *work, u8 pos);
 // The trainer class shown for the owner of the Pokémon at a stage position
 u8 MusicalEvent_GetOwnerTrainerClass(MusicalEventWork *work, u8 pos);
 // Sets a word to the owner's name, or to the Pokémon's
 void MusicalEvent_WordSetOwnerName(MusicalEventWork *work, u8 pos, WordSet *wordSet, u32 wordIndex);
-void MusicalEvent_WordSetPokeName(MusicalEventWork *work, u8 pos, WordSet *wordSet, u32 wordIndex);
+void MusicalEvent_WordSetPokemonName(MusicalEventWork *work, u8 pos, WordSet *wordSet, u32 wordIndex);
 void MusicalEvent_CheckNetError(MusicalEventWork *work);
 // Whether the connection was lost
 BOOL MusicalEvent_IsNetError(MusicalEventWork *work);

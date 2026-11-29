@@ -328,7 +328,7 @@ void GymMistralton_End(Field *field) {
 
     MistraltonSave_SetStarted(work->save, work->started);
     MistraltonSave_SetFrames(work->save, work->frames);
-    FieldSnd_StopAmbience(work->sound, SEQ_SE_GYM_H02);
+    FieldSound_StopAmbience(work->sound, SEQ_SE_GYM_H02);
     Mistralton_FreeScene(work);
     Field_DeleteGimmickWorkBlock(field, WORK_BLOCK);
 }
@@ -362,8 +362,8 @@ void GymMistralton_Update(Field *field) {
             if (work->alpha[i] < 0) {
                 work->alpha[i] = 0;
                 FieldExpObj_SetActorHidden(work->system, SCENE, ACTOR_EFFECT_FIRST + 1 + i, TRUE);
-                FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(work->system, SCENE, ACTOR_EFFECT_FIRST + 1 + i, 0),
-                                         TRUE);
+                FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(work->system, SCENE, ACTOR_EFFECT_FIRST + 1 + i, 0),
+                                          TRUE);
                 if (i == 0) {
                     work->fadingOut = 0;
                 }
@@ -387,7 +387,7 @@ GameEvent *GymMistralton_CheckStep(GameSystem *gsys) {
     s16 z;
     u32 stage;
 
-    FieldPlayer_GetGPos(player, &x, &y, &z);
+    FieldPlayer_GetGPosition(player, &x, &y, &z);
     if (work == NULL) {
         return NULL;
     }
@@ -446,7 +446,7 @@ static BOOL MistraltonLerpTask_Run(void *taskData) {
 
     switch (data->state) {
     case LERP_START:
-        CopyActorWPos(data->actor, &data->start);
+        CopyActorWPosition(data->actor, &data->start);
         data->state++;
         break;
     case LERP_RUN:
@@ -474,7 +474,7 @@ static FieldTask *Mistralton_CreateBobTask(Field *field, FieldActor *actor, u16 
     data->field = field;
     data->unused08 = 0;
     data->actor = actor;
-    CopyActorWPos(actor, &data->unused0c);
+    CopyActorWPosition(actor, &data->unused0c);
     data->amplitude = amplitude;
     data->period = period;
     data->count = count;
@@ -586,10 +586,10 @@ static void Mistralton_SetStage(Field *field, int stage) {
             FieldExpObjAnm *anm;
 
             FieldExpObj_SetActorHidden(work->system, SCENE, actor, FALSE);
-            anm = FieldExpObj_GetAnmInfo(work->system, SCENE, actor, 0);
+            anm = FieldExpObj_GetAnimInfo(work->system, SCENE, actor, 0);
             if (FieldExpObjAnim_IsPaused(anm) == TRUE) {
-                FieldExpObj_SetAnmFrame(work->system, SCENE, actor, 0, 0);
-                FieldExpObjAnm_SetPaused(anm, FALSE);
+                FieldExpObj_SetAnimFrame(work->system, SCENE, actor, 0, 0);
+                FieldExpObjAnim_SetPaused(anm, FALSE);
             }
             work->fadingIn[actor - (ACTOR_EFFECT_FIRST + 1) + i] = 1;
         }
@@ -606,7 +606,7 @@ static GameEvent *Mistralton_CreateRideEvent(GameEvent *parent, GameSystem *gsys
     s16 y;
     s16 z;
 
-    FieldPlayer_GetGPos(player, &x, &y, &z);
+    FieldPlayer_GetGPosition(player, &x, &y, &z);
     if (sMistraltonGrid[z][x] != GRID_FREE) {
         event = GameEvent_Create(gsys, parent, MistraltonBumpEvent_Run, sizeof(RideEvent));
     } else {
@@ -622,7 +622,7 @@ static GameEvent *Mistralton_CreateRideEvent(GameEvent *parent, GameSystem *gsys
     data->startTimer = 0;
     data->turns = 0;
     if (sMistraltonGrid[z + 1][x] == GRID_WALL ||
-        GetFirstActorOnGPos(Field_GetActorSystem(field), x, z + 1, FALSE) != NULL) {
+        GetFirstActorOnGPosition(Field_GetActorSystem(field), x, z + 1, FALSE) != NULL) {
         data->blocked = TRUE;
     } else {
         data->blocked = FALSE;
@@ -647,22 +647,22 @@ static GameEventReturnCode MistraltonTravelEvent_Run(GameEvent *event, u32 *stat
     work = Field_GetGimmickWorkBlock(data->field, WORK_BLOCK);
     switch (*state) {
     case TRAVEL_BUBBLE:
-        if (FldAct_CheckAcmdEnd(data->actor)) {
-            FldAct_SetAcmd(data->actor, ACTION_COMMAND_EMOTION_BUBBLE);
-            GFL_SndSEPlay(SEQ_SE_GYM_H07);
+        if (FieldActor_CheckActionCommandEnd(data->actor)) {
+            FieldActor_SetActionCommand(data->actor, ACTION_COMMAND_EMOTION_BUBBLE);
+            GFL_SoundSEPlay(SEQ_SE_GYM_H07);
             *state = TRAVEL_WAIT_SOUND;
         }
         break;
     case TRAVEL_WAIT_SOUND:
-        if (!GFL_SndPlayerIsActive(GFL_SndSeqGetPlayerIndex(SEQ_SE_GYM_H05))) {
-            GFL_SndSEPlay(SEQ_SE_GYM_H05);
+        if (!GFL_SoundPlayerIsActive(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_GYM_H05))) {
+            GFL_SoundSEPlay(SEQ_SE_GYM_H05);
             *state = TRAVEL_SPIN;
         }
         break;
     case TRAVEL_SPIN:
-        if (FldAct_CheckAcmdEnd(data->actor)) {
-            dir = (s32)FieldPlayer_GetFaceDir(data->player) % 4;
-            FldAct_SetAcmd(data->actor, ACTION_COMMAND_STAY_WALK_4F + dir);
+        if (FieldActor_CheckActionCommandEnd(data->actor)) {
+            dir = (s32)FieldPlayer_GetFaceDirection(data->player) % 4;
+            FieldActor_SetActionCommand(data->actor, ACTION_COMMAND_STAY_WALK_4F + dir);
             data->turns++;
             if (data->turns >= 4) {
                 *state = TRAVEL_LAUNCH;
@@ -670,10 +670,10 @@ static GameEventReturnCode MistraltonTravelEvent_Run(GameEvent *event, u32 *stat
         }
         break;
     case TRAVEL_LAUNCH:
-        if (FldAct_CheckAcmdEnd(data->actor)) {
-            FieldPlayer_GetGPos(data->player, &x, &y, &z);
+        if (FieldActor_CheckActionCommandEnd(data->actor)) {
+            FieldPlayer_GetGPosition(data->player, &x, &y, &z);
             distance = Mistralton_CountFreeCells(data->field, &data->stopReason, x, z);
-            FieldPlayer_GetWPos(data->player, &pos);
+            FieldPlayer_GetWPosition(data->player, &pos);
             pos.z += distance << 16;
             task = FieldPlayerMoveTask_Create(data->field, distance * 3, &pos);
             FieldTaskManager_AddTask(Field_GetTaskManager(data->field), task, 0);
@@ -691,28 +691,28 @@ static GameEventReturnCode MistraltonTravelEvent_Run(GameEvent *event, u32 *stat
                 FieldTaskManager_AddTask(Field_GetTaskManager(data->field), task, 0);
             }
             if (!data->blocked) {
-                GFL_SndSEPlay(SEQ_SE_GYM_H01);
+                GFL_SoundSEPlay(SEQ_SE_GYM_H01);
             }
             *state = TRAVEL_RIDE;
         }
         break;
     case TRAVEL_RIDE:
-        if (FldAct_CheckAcmdEnd(data->actor)) {
-            dir = FieldPlayer_GetFaceDir(data->player) + 1;
+        if (FieldActor_CheckActionCommandEnd(data->actor)) {
+            dir = FieldPlayer_GetFaceDirection(data->player) + 1;
             dir = dir % 4;
-            FldAct_SetAcmd(data->actor, ACMD_FACE + dir);
+            FieldActor_SetActionCommand(data->actor, ACTION_COMMAND_FACE + dir);
         }
         if (FieldTaskManager_GetActiveTaskCount(Field_GetTaskManager(data->field)) <= 1) {
             if (!data->blocked) {
-                GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(SEQ_SE_GYM_H01));
+                GFL_SoundPlayerStop(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_GYM_H01));
             }
             if (!data->blocked) {
                 switch (data->stopReason) {
                 case STOP_WALL:
-                    GFL_SndSEPlay(SEQ_SE_GYM_H08);
+                    GFL_SoundSEPlay(SEQ_SE_GYM_H08);
                     break;
                 case STOP_ACTOR:
-                    GFL_SndSEPlay(SEQ_SE_GYM_H03);
+                    GFL_SoundSEPlay(SEQ_SE_GYM_H03);
                     break;
                 }
             }
@@ -722,10 +722,10 @@ static GameEventReturnCode MistraltonTravelEvent_Run(GameEvent *event, u32 *stat
     case TRAVEL_WAIT_END: {
         BOOL ready = FALSE;
 
-        if (FldAct_CheckAcmdEnd(data->actor)) {
-            dir = FieldPlayer_GetFaceDir(data->player) + 1;
+        if (FieldActor_CheckActionCommandEnd(data->actor)) {
+            dir = FieldPlayer_GetFaceDirection(data->player) + 1;
             dir = dir % 4;
-            FldAct_SetAcmd(data->actor, ACMD_FACE + dir);
+            FieldActor_SetActionCommand(data->actor, ACTION_COMMAND_FACE + dir);
         }
         if (data->timer >= sEndFrames[1]) {
             ready = TRUE;
@@ -743,10 +743,10 @@ static GameEventReturnCode MistraltonTravelEvent_Run(GameEvent *event, u32 *stat
         break;
     }
     case TRAVEL_WAIT_SOUND_END:
-        if (!GFL_SndPlayerIsActive(GFL_SndSeqGetPlayerIndex(SEQ_SE_GYM_H08))) {
+        if (!GFL_SoundPlayerIsActive(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_GYM_H08))) {
             *state = TRAVEL_FINISH;
         }
-        if (!GFL_SndPlayerIsActive(GFL_SndSeqGetPlayerIndex(SEQ_SE_GYM_H03))) {
+        if (!GFL_SoundPlayerIsActive(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_GYM_H03))) {
             *state = TRAVEL_FINISH;
         }
         break;
@@ -754,15 +754,15 @@ static GameEventReturnCode MistraltonTravelEvent_Run(GameEvent *event, u32 *stat
         ClearActorFlag(data->actor, 0x200);
         if (data->stopReason == STOP_ACTOR && !data->blocked) {
             if (Mistralton_StopTrainerAhead(data->field, data->player) == TRUE) {
-                FldAct_SetAcmd(data->actor, 1);
+                FieldActor_SetActionCommand(data->actor, 1);
             } else {
-                FldAct_SetAcmd(data->actor, 0);
+                FieldActor_SetActionCommand(data->actor, 0);
             }
         } else {
-            FldAct_SetAcmd(data->actor, 0);
+            FieldActor_SetActionCommand(data->actor, 0);
         }
-        GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(SEQ_SE_GYM_H05));
-        GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(SEQ_SE_GYM_H07));
+        GFL_SoundPlayerStop(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_GYM_H05));
+        GFL_SoundPlayerStop(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_GYM_H07));
         return GAMEEVENT_DONE;
     }
     data->timer++;
@@ -778,22 +778,22 @@ static GameEventReturnCode MistraltonBumpEvent_Run(GameEvent *event, u32 *state,
     Field_GetGimmickWorkBlock(data->field, WORK_BLOCK);
     switch (*state) {
     case BUMP_BUBBLE:
-        if (FldAct_CheckAcmdEnd(data->actor)) {
-            FldAct_SetAcmd(data->actor, ACTION_COMMAND_EMOTION_BUBBLE);
-            GFL_SndSEPlay(SEQ_SE_GYM_H07);
+        if (FieldActor_CheckActionCommandEnd(data->actor)) {
+            FieldActor_SetActionCommand(data->actor, ACTION_COMMAND_EMOTION_BUBBLE);
+            GFL_SoundSEPlay(SEQ_SE_GYM_H07);
             *state = BUMP_WAIT_SOUND;
         }
         break;
     case BUMP_WAIT_SOUND:
-        if (!GFL_SndPlayerIsActive(GFL_SndSeqGetPlayerIndex(SEQ_SE_GYM_H05))) {
-            GFL_SndSEPlay(SEQ_SE_GYM_H05);
+        if (!GFL_SoundPlayerIsActive(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_GYM_H05))) {
+            GFL_SoundSEPlay(SEQ_SE_GYM_H05);
             *state = BUMP_SET_RIDING;
         }
         break;
     case BUMP_SET_RIDING:
-        if (FldAct_CheckAcmdEnd(data->actor)) {
+        if (FieldActor_CheckActionCommandEnd(data->actor)) {
             code = FieldPlayer_GetObjCodeByForme(FieldPlayer_GetSex(data->player), FORME_RIDING);
-            if (code != FldAct_GetObjCode(data->actor)) {
+            if (code != FieldActor_GetObjCode(data->actor)) {
                 FieldPlayer_ForceObjCode(data->player, code);
             }
             data->startTimer = data->timer;
@@ -818,12 +818,12 @@ static GameEventReturnCode MistraltonBumpEvent_Run(GameEvent *event, u32 *state,
         break;
     case BUMP_FINISH:
         code = FieldPlayer_GetObjCodeByForme(FieldPlayer_GetSex(data->player), 0);
-        if (code != FldAct_GetObjCode(data->actor)) {
+        if (code != FieldActor_GetObjCode(data->actor)) {
             FieldPlayer_ForceObjCode(data->player, code);
             FieldPlayer_ClearObjCode(data->player);
         }
-        GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(SEQ_SE_GYM_H05));
-        GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(SEQ_SE_GYM_H07));
+        GFL_SoundPlayerStop(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_GYM_H05));
+        GFL_SoundPlayerStop(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_GYM_H07));
         return GAMEEVENT_DONE;
     }
     data->timer++;
@@ -851,22 +851,22 @@ static GameEventReturnCode MistraltonCannonEvent_Run(GameEvent *event, u32 *stat
     work = Field_GetGimmickWorkBlock(data->field, WORK_BLOCK);
     switch (*state) {
     case CANNON_SLOW_EFFECTS:
-        FieldExpObjAnim_SetFrameStep(FieldExpObj_GetAnmInfo(work->system, SCENE, ACTOR_EFFECT_FIRST + 1, 0),
+        FieldExpObjAnim_SetFrameStep(FieldExpObj_GetAnimInfo(work->system, SCENE, ACTOR_EFFECT_FIRST + 1, 0),
                                      FX32_CONST(1.5));
-        FieldExpObjAnim_SetFrameStep(FieldExpObj_GetAnmInfo(work->system, SCENE, ACTOR_EFFECT_FIRST + 2, 0),
+        FieldExpObjAnim_SetFrameStep(FieldExpObj_GetAnimInfo(work->system, SCENE, ACTOR_EFFECT_FIRST + 2, 0),
                                      FX32_CONST(1.5));
         *state = CANNON_BUBBLE;
         break;
     case CANNON_BUBBLE:
-        if (FldAct_CheckAcmdEnd(data->actor)) {
-            FldAct_SetAcmd(data->actor, ACTION_COMMAND_EMOTION_BUBBLE);
-            GFL_SndSEPlay(SEQ_SE_GYM_H07);
+        if (FieldActor_CheckActionCommandEnd(data->actor)) {
+            FieldActor_SetActionCommand(data->actor, ACTION_COMMAND_EMOTION_BUBBLE);
+            GFL_SoundSEPlay(SEQ_SE_GYM_H07);
             *state = CANNON_WAIT_SOUND;
         }
         break;
     case CANNON_WAIT_SOUND:
-        if (!GFL_SndPlayerIsActive(GFL_SndSeqGetPlayerIndex(SEQ_SE_GYM_H05))) {
-            GFL_SndSEPlay(SEQ_SE_GYM_H05);
+        if (!GFL_SoundPlayerIsActive(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_GYM_H05))) {
+            GFL_SoundSEPlay(SEQ_SE_GYM_H05);
             *state = CANNON_SPEED_UP;
         }
         break;
@@ -891,10 +891,10 @@ static GameEventReturnCode MistraltonCannonEvent_Run(GameEvent *event, u32 *stat
         }
         break;
     case CANNON_SPIN:
-        if (FldAct_CheckAcmdEnd(data->actor)) {
-            u16 dir = (s32)FieldPlayer_GetFaceDir(data->player) % 4;
+        if (FieldActor_CheckActionCommandEnd(data->actor)) {
+            u16 dir = (s32)FieldPlayer_GetFaceDirection(data->player) % 4;
 
-            FldAct_SetAcmd(data->actor, ACTION_COMMAND_STAY_WALK_4F + dir);
+            FieldActor_SetActionCommand(data->actor, ACTION_COMMAND_STAY_WALK_4F + dir);
             data->turns++;
             if (FieldTaskManager_IsIdle(Field_GetTaskManager(data->field)) && data->turns >= 4) {
                 *state = CANNON_LAUNCH;
@@ -902,7 +902,7 @@ static GameEventReturnCode MistraltonCannonEvent_Run(GameEvent *event, u32 *stat
         }
         break;
     case CANNON_LAUNCH:
-        if (FldAct_CheckAcmdEnd(data->actor)) {
+        if (FieldActor_CheckActionCommandEnd(data->actor)) {
             VecFx32 pos;
             FieldTask *moveTask;
             FieldTask *spinTask;
@@ -912,9 +912,9 @@ static GameEventReturnCode MistraltonCannonEvent_Run(GameEvent *event, u32 *stat
             u8 distance;
             int duration;
 
-            FieldPlayer_GetGPos(data->player, &x, &y, &z);
+            FieldPlayer_GetGPosition(data->player, &x, &y, &z);
             distance = 50 - z;
-            FieldPlayer_GetWPos(data->player, &pos);
+            FieldPlayer_GetWPosition(data->player, &pos);
             pos.z += distance << 16;
             duration = distance * 2;
             moveTask = FieldPlayerMoveTask_Create(data->field, duration, &pos);
@@ -923,7 +923,7 @@ static GameEventReturnCode MistraltonCannonEvent_Run(GameEvent *event, u32 *stat
             spinTask = FieldActorSpinTask_CreatePlayer(data->field, duration, duration / 4);
             FieldTaskManager_AddTask(Field_GetTaskManager(data->field), spinTask, 0);
             SetActorFlag(data->actor, 0x200);
-            GFL_SndSEPlay(SEQ_SE_GYM_H01);
+            GFL_SoundSEPlay(SEQ_SE_GYM_H01);
             *state = CANNON_RIDE;
         }
         break;
@@ -933,26 +933,26 @@ static GameEventReturnCode MistraltonCannonEvent_Run(GameEvent *event, u32 *stat
         s16 y;
         s16 z;
 
-        FieldPlayer_GetGPos(data->player, &x, &y, &z);
+        FieldPlayer_GetGPosition(data->player, &x, &y, &z);
         if (z == 26) {
-            anm = FieldExpObj_GetAnmInfo(work->system, SCENE, ACTOR_DOOR_FIRST, 0);
+            anm = FieldExpObj_GetAnimInfo(work->system, SCENE, ACTOR_DOOR_FIRST, 0);
             if (FieldExpObjAnim_IsPaused(anm) == TRUE) {
-                FieldExpObj_SetAnmFrame(work->system, SCENE, ACTOR_DOOR_FIRST, 0, 0);
-                FieldExpObjAnm_SetPaused(anm, FALSE);
-                GFL_SndSEPlay(SEQ_SE_GYM_H06);
+                FieldExpObj_SetAnimFrame(work->system, SCENE, ACTOR_DOOR_FIRST, 0, 0);
+                FieldExpObjAnim_SetPaused(anm, FALSE);
+                GFL_SoundSEPlay(SEQ_SE_GYM_H06);
             }
         }
         if (z == 36) {
-            anm = FieldExpObj_GetAnmInfo(work->system, SCENE, ACTOR_DOOR_FIRST + 1, 0);
+            anm = FieldExpObj_GetAnimInfo(work->system, SCENE, ACTOR_DOOR_FIRST + 1, 0);
             if (FieldExpObjAnim_IsPaused(anm) == TRUE) {
-                FieldExpObj_SetAnmFrame(work->system, SCENE, ACTOR_DOOR_FIRST + 1, 0, 0);
-                FieldExpObjAnm_SetPaused(anm, FALSE);
-                GFL_SndSEPlay(SEQ_SE_GYM_H06);
+                FieldExpObj_SetAnimFrame(work->system, SCENE, ACTOR_DOOR_FIRST + 1, 0, 0);
+                FieldExpObjAnim_SetPaused(anm, FALSE);
+                GFL_SoundSEPlay(SEQ_SE_GYM_H06);
             }
         }
         if (FieldTaskManager_GetActiveTaskCount(Field_GetTaskManager(data->field)) <= 1) {
-            GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(SEQ_SE_GYM_H01));
-            GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(SEQ_SE_GYM_H01 + 4));
+            GFL_SoundPlayerStop(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_GYM_H01));
+            GFL_SoundPlayerStop(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_GYM_H01 + 4));
             ClearActorFlag(data->actor, 0x200);
             *state = CANNON_WARP;
         }
@@ -967,9 +967,10 @@ static GameEventReturnCode MistraltonCannonEvent_Run(GameEvent *event, u32 *stat
 
         gsys = Field_GetGameSystem(data->field);
         eventDataBase = GameData_GetEventData(GSYS_GetGameData(gsys));
-        FieldPlayer_GetWPos(data->player, &pos);
+        FieldPlayer_GetWPosition(data->player, &pos);
         warp = GetZoneWarpByID(eventDataBase, GetWarpAtPosition(eventDataBase, &pos));
-        next = EventMapChangeWarp_CreateFromEntity(gsys, data->field, warp, ZoneWarp_CalcPosWeightBitsGrid(warp, &pos));
+        next = EventMapChangeWarp_CreateFromEntity(gsys, data->field, warp,
+                                                   ZoneWarp_CalculationPositionWeightBitsGrid(warp, &pos));
         GameEvent_Replace(event, next);
         *state = CANNON_DONE;
         break;
@@ -1005,14 +1006,14 @@ static GameEventReturnCode MistraltonTriggerEvent_Run(GameEvent *event, u32 *sta
     work = Field_GetGimmickWorkBlock(data->field, WORK_BLOCK);
     switch (*state) {
     case TRIGGER_WAIT_ACTOR:
-        if (FldAct_CheckAcmdEnd(data->actor)) {
-            GFL_SndSEPlay(SEQ_SE_GYM_H07);
+        if (FieldActor_CheckActionCommandEnd(data->actor)) {
+            GFL_SoundSEPlay(SEQ_SE_GYM_H07);
             *state = TRIGGER_DELAY;
         }
         break;
     case TRIGGER_DELAY:
         if (data->timer++ > 20) {
-            GFL_SndSEPlay(SEQ_SE_GYM_H05);
+            GFL_SoundSEPlay(SEQ_SE_GYM_H05);
             *state = TRIGGER_SPEED_UP;
         }
         break;
@@ -1027,12 +1028,12 @@ static GameEventReturnCode MistraltonTriggerEvent_Run(GameEvent *event, u32 *sta
         }
         break;
     case TRIGGER_LAUNCH:
-        if (FldAct_CheckAcmdEnd(data->actor)) {
+        if (FieldActor_CheckActionCommandEnd(data->actor)) {
             FieldTask *task;
             VecFx32 pos;
             FieldCameraShakeSetup shake;
 
-            CopyActorWPos(data->actor, &pos);
+            CopyActorWPosition(data->actor, &pos);
             pos.z += 10 << 16;
             task = Mistralton_CreateLerpTask(data->field, data->actor, 30, &pos);
             FieldTaskManager_AddTask(Field_GetTaskManager(data->field), task, 0);
@@ -1047,20 +1048,20 @@ static GameEventReturnCode MistraltonTriggerEvent_Run(GameEvent *event, u32 *sta
             shake.mode = 1;
             task = FieldCameraShakeTask_Create(data->field, &shake);
             FieldTaskManager_AddTask(Field_GetTaskManager(data->field), task, 0);
-            GFL_SndSEPlay(SEQ_SE_GYM_H01);
+            GFL_SoundSEPlay(SEQ_SE_GYM_H01);
             *state = TRIGGER_WAIT_END;
         }
         break;
     case TRIGGER_WAIT_END:
-        if (FldAct_CheckAcmdEnd(data->actor)) {
-            u16 dir = GetActorFaceDir(data->actor) + 1;
+        if (FieldActor_CheckActionCommandEnd(data->actor)) {
+            u16 dir = GetActorFaceDirection(data->actor) + 1;
 
             dir = dir % 4;
-            FldAct_SetAcmd(data->actor, ACMD_FACE + dir);
+            FieldActor_SetActionCommand(data->actor, ACTION_COMMAND_FACE + dir);
         }
         if (FieldTaskManager_GetActiveTaskCount(Field_GetTaskManager(data->field)) <= 1) {
-            GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(SEQ_SE_GYM_H01));
-            GFL_SndSEPlay(SEQ_SE_GYM_H03);
+            GFL_SoundPlayerStop(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_GYM_H01));
+            GFL_SoundSEPlay(SEQ_SE_GYM_H03);
             Mistralton_SetStage(data->field, STAGE_SLOW);
             *state = TRIGGER_STEP_FORWARD;
         }
@@ -1069,7 +1070,7 @@ static GameEventReturnCode MistraltonTriggerEvent_Run(GameEvent *event, u32 *sta
         FieldTask *task;
         VecFx32 pos;
 
-        FieldPlayer_GetWPos(data->player, &pos);
+        FieldPlayer_GetWPosition(data->player, &pos);
         pos.z += 1 << 16;
         task = FieldPlayerMoveTask_Create(data->field, 2, &pos);
         FieldTaskManager_AddTask(Field_GetTaskManager(data->field), task, 0);
@@ -1085,10 +1086,10 @@ static GameEventReturnCode MistraltonTriggerEvent_Run(GameEvent *event, u32 *sta
         VecFx32 pos;
 
         ClearActorFlag(data->actor, 0x200);
-        CopyActorWPos(data->actor, &pos);
+        CopyActorWPosition(data->actor, &pos);
         SetActorWPositionAll(data->actor, &pos, TRUE);
-        GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(SEQ_SE_GYM_H05));
-        GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(SEQ_SE_GYM_H07));
+        GFL_SoundPlayerStop(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_GYM_H05));
+        GFL_SoundPlayerStop(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_GYM_H07));
         return GAMEEVENT_DONE;
     }
     }
@@ -1104,7 +1105,7 @@ static u8 Mistralton_CountFreeCells(Field *field, int *stopReason, s16 x, s16 z)
             *stopReason = STOP_WALL;
             break;
         }
-        if (GetFirstActorOnGPos(Field_GetActorSystem(field), x, z, TRUE) != NULL) {
+        if (GetFirstActorOnGPosition(Field_GetActorSystem(field), x, z, TRUE) != NULL) {
             *stopReason = STOP_ACTOR;
             break;
         }
@@ -1119,14 +1120,14 @@ static BOOL Mistralton_StopTrainerAhead(Field *field, FieldPlayer *player) {
     s16 z;
     FieldActor *actor;
 
-    FieldPlayer_GetGPos(player, &x, &y, &z);
+    FieldPlayer_GetGPosition(player, &x, &y, &z);
     z++;
-    actor = GetFirstActorOnGPos(Field_GetActorSystem(field), x, z, TRUE);
+    actor = GetFirstActorOnGPosition(Field_GetActorSystem(field), x, z, TRUE);
     if (actor != NULL) {
         EventWork *eventWork = GameData_GetEventWork(GSYS_GetGameData(Field_GetGameSystem(field)));
 
         if (!TrainerFlagGet(eventWork, GetNPCTrainerID(actor))) {
-            FldAct_SetAcmd(actor, 0);
+            FieldActor_SetActionCommand(actor, 0);
             return TRUE;
         }
     }
@@ -1147,10 +1148,10 @@ static void Mistralton_LoadScene(MistraltonWork *work) {
     matrix->translation.z = 0;
     FieldExpObj_SetActorCulling(work->system, SCENE, ACTOR_CENTER, TRUE);
     FieldExpObj_SetActorHidden(work->system, SCENE, ACTOR_CENTER, FALSE);
-    anm = FieldExpObj_GetAnmInfo(work->system, SCENE, ACTOR_CENTER, 0);
-    FieldExpObj_SetAnm(work->system, SCENE, ACTOR_CENTER, 0, TRUE);
-    FieldExpObjAnm_SetLooped(anm, TRUE);
-    FieldExpObjAnm_SetPaused(anm, FALSE);
+    anm = FieldExpObj_GetAnimInfo(work->system, SCENE, ACTOR_CENTER, 0);
+    FieldExpObj_SetAnim(work->system, SCENE, ACTOR_CENTER, 0, TRUE);
+    FieldExpObjAnim_SetLooped(anm, TRUE);
+    FieldExpObjAnim_SetPaused(anm, FALSE);
     FieldExpObjAnim_SetFrameStep(anm, work->centerAnim.speed);
 
     {
@@ -1170,10 +1171,10 @@ static void Mistralton_LoadScene(MistraltonWork *work) {
             matrix->translation.z = FX32_CONST(fanPositions[i].z * 16);
             FieldExpObj_SetActorCulling(work->system, SCENE, actor, TRUE);
             FieldExpObj_SetActorHidden(work->system, SCENE, actor, FALSE);
-            anm = FieldExpObj_GetAnmInfo(work->system, SCENE, actor, 0);
-            FieldExpObj_SetAnm(work->system, SCENE, actor, 0, TRUE);
-            FieldExpObjAnm_SetLooped(anm, TRUE);
-            FieldExpObjAnm_SetPaused(anm, FALSE);
+            anm = FieldExpObj_GetAnimInfo(work->system, SCENE, actor, 0);
+            FieldExpObj_SetAnim(work->system, SCENE, actor, 0, TRUE);
+            FieldExpObjAnim_SetLooped(anm, TRUE);
+            FieldExpObjAnim_SetPaused(anm, FALSE);
             FieldExpObjAnim_SetFrameStep(anm, work->fanAnim.speed);
         }
     }
@@ -1191,10 +1192,10 @@ static void Mistralton_LoadScene(MistraltonWork *work) {
             matrix->translation.z = FX32_CONST(doorPositions[j].z * 16);
             FieldExpObj_SetActorCulling(work->system, SCENE, actor, TRUE);
             FieldExpObj_SetActorHidden(work->system, SCENE, actor, FALSE);
-            anm = FieldExpObj_GetAnmInfo(work->system, SCENE, actor, 0);
-            FieldExpObj_SetAnm(work->system, SCENE, actor, 0, TRUE);
-            FieldExpObjAnm_SetLooped(anm, FALSE);
-            FieldExpObjAnm_SetPaused(anm, TRUE);
+            anm = FieldExpObj_GetAnimInfo(work->system, SCENE, actor, 0);
+            FieldExpObj_SetAnim(work->system, SCENE, actor, 0, TRUE);
+            FieldExpObjAnim_SetLooped(anm, FALSE);
+            FieldExpObjAnim_SetPaused(anm, TRUE);
         }
     }
 
@@ -1211,10 +1212,10 @@ static void Mistralton_LoadScene(MistraltonWork *work) {
         } else {
             FieldExpObj_SetActorHidden(work->system, SCENE, j, TRUE);
         }
-        anm = FieldExpObj_GetAnmInfo(work->system, SCENE, j, 0);
-        FieldExpObj_SetAnm(work->system, SCENE, j, 0, TRUE);
-        FieldExpObjAnm_SetLooped(anm, TRUE);
-        FieldExpObjAnm_SetPaused(anm, FALSE);
+        anm = FieldExpObj_GetAnimInfo(work->system, SCENE, j, 0);
+        FieldExpObj_SetAnim(work->system, SCENE, j, 0, TRUE);
+        FieldExpObjAnim_SetLooped(anm, TRUE);
+        FieldExpObjAnim_SetPaused(anm, FALSE);
     }
 }
 
@@ -1241,7 +1242,7 @@ static void Mistralton_StepCenterAnim(AnimSpeed *anm) {
                 anm->speed = anm->targetSpeed;
             }
         }
-        FieldExpObjAnim_SetFrameStep(FieldExpObj_GetAnmInfo(anm->system, SCENE, ACTOR_CENTER, 0), anm->speed);
+        FieldExpObjAnim_SetFrameStep(FieldExpObj_GetAnimInfo(anm->system, SCENE, ACTOR_CENTER, 0), anm->speed);
     }
 }
 
@@ -1268,7 +1269,7 @@ static void Mistralton_StepFanAnim(AnimSpeed *anm) {
             }
         }
         for (i = 0; i < FAN_COUNT; i++) {
-            FieldExpObjAnim_SetFrameStep(FieldExpObj_GetAnmInfo(anm->system, SCENE, ACTOR_FAN_FIRST + i, 0),
+            FieldExpObjAnim_SetFrameStep(FieldExpObj_GetAnimInfo(anm->system, SCENE, ACTOR_FAN_FIRST + i, 0),
                                          anm->speed);
         }
     }
@@ -1295,7 +1296,7 @@ static void Mistralton_StepFanPitch(FanPitch *pitch, u16 frames) {
             }
         }
     }
-    GFL_SndPlayerSetParams(GFL_SndSeqGetPlayerIndex(SEQ_SE_GYM_H02), -1, pitch->pitch, -1);
+    GFL_SoundPlayerSetParams(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_GYM_H02), -1, pitch->pitch, -1);
 }
 
 static void Mistralton_SetFanPitchTarget(FanPitch *pitch, u32 stage) {

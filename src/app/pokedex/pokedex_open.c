@@ -134,7 +134,7 @@ static BOOL PokedexOpen_RunStep(PokedexOpenWork *work) {
 }
 
 static void PokedexOpen_SetVRAM(void) {
-    BGSysVRAMConfig config = {
+    BGSystemVRAMConfig config = {
         GX_VRAM_BG_128_A,
         GX_VRAM_E,
         GX_VRAM_SUB_BG_128_C,
@@ -149,12 +149,12 @@ static void PokedexOpen_SetVRAM(void) {
         GX_OBJVRAMMODE_CHAR_1D_128K,
     };
 
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&config);
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&config);
 }
 
 static void PokedexOpen_VBlank(TCB *tcb, void *data) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
     OS_SetIrqCheckFlag(OS_IE_V_BLANK);
 }
 
@@ -180,8 +180,8 @@ static inline void PokedexOpen_InitCoverTopBG(void) {
                          2,
                          GX_BG_AREAOVER_REPEAT,
                          FALSE };
-    GFL_BGSysCreateBG(BG_COVER_TOP, &coverTop, BGMODE_EXTENDED);
-    GFL_BGSysClearScr(BG_COVER_TOP);
+    GFL_BGSystemCreateBG(BG_COVER_TOP, &coverTop, BGMODE_EXTENDED);
+    GFL_BGSystemClearScript(BG_COVER_TOP);
 }
 
 static inline void PokedexOpen_InitCoverBackBG(void) {
@@ -198,9 +198,9 @@ static inline void PokedexOpen_InitCoverBackBG(void) {
                           1,
                           GX_BG_AREAOVER_REPEAT,
                           FALSE };
-    GFL_BGSysCreateBG(BG_COVER_BACK, &coverBack, BGMODE_TEXT);
-    GFL_BGSysClearCharCore(BG_COVER_BACK, BGSYS_TILE_SIZE_16, 0x7fe0, HEAPID_TAIL(HEAPID_POKEDEX_OPEN));
-    GFL_BGSysFillScrAsync(BG_COVER_BACK, 0x7fe0 / BGSYS_TILE_SIZE_16);
+    GFL_BGSystemCreateBG(BG_COVER_BACK, &coverBack, BGMODE_TEXT);
+    GFL_BGSystemClearCharCore(BG_COVER_BACK, BGSYS_TILE_SIZE_16, 0x7fe0, HEAPID_TAIL(HEAPID_POKEDEX_OPEN));
+    GFL_BGSystemFillScriptAsync(BG_COVER_BACK, 0x7fe0 / BGSYS_TILE_SIZE_16);
 }
 
 static inline void PokedexOpen_InitCoverFrontBG(void) {
@@ -217,21 +217,21 @@ static inline void PokedexOpen_InitCoverFrontBG(void) {
                            0,
                            GX_BG_AREAOVER_REPEAT,
                            FALSE };
-    GFL_BGSysCreateBG(BG_COVER_FRONT, &coverFront, BGMODE_TEXT);
-    GFL_BGSysClearScr(BG_COVER_FRONT);
+    GFL_BGSystemCreateBG(BG_COVER_FRONT, &coverFront, BGMODE_TEXT);
+    GFL_BGSystemClearScript(BG_COVER_FRONT);
 }
 
 static void PokedexOpen_InitBG(void) {
-    GFL_BGSysCreate(HEAPID_POKEDEX_OPEN);
-    BGSysLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_3, GX_BGMODE_3, FALSE };
-    GFL_BGSysSetLCDConfig(&lcdConfig);
+    GFL_BGSystemCreate(HEAPID_POKEDEX_OPEN);
+    BGSystemLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_3, GX_BGMODE_3, FALSE };
+    GFL_BGSystemSetLCDConfig(&lcdConfig);
     PokedexOpen_InitCoverTopBG();
     PokedexOpen_InitCoverBackBG();
     PokedexOpen_InitCoverFrontBG();
     PokedexOpen_InitSubTopBG();
     PokedexOpen_InitCoverSubBG();
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3, TRUE);
 }
 
 static inline void PokedexOpen_InitSubTopBG(void) {
@@ -248,8 +248,8 @@ static inline void PokedexOpen_InitSubTopBG(void) {
                        1,
                        GX_BG_AREAOVER_REPEAT,
                        FALSE };
-    GFL_BGSysCreateBG(BG_SUB_TOP, &subTop, BGMODE_EXTENDED);
-    GFL_BGSysClearScr(BG_SUB_TOP);
+    GFL_BGSystemCreateBG(BG_SUB_TOP, &subTop, BGMODE_EXTENDED);
+    GFL_BGSystemClearScript(BG_SUB_TOP);
 }
 
 static inline void PokedexOpen_InitCoverSubBG(void) {
@@ -266,23 +266,23 @@ static inline void PokedexOpen_InitCoverSubBG(void) {
                          0,
                          GX_BG_AREAOVER_REPEAT,
                          FALSE };
-    GFL_BGSysCreateBG(BG_COVER_SUB, &coverSub, BGMODE_TEXT);
-    GFL_BGSysClearScr(BG_COVER_SUB);
+    GFL_BGSystemCreateBG(BG_COVER_SUB, &coverSub, BGMODE_TEXT);
+    GFL_BGSystemClearScript(BG_COVER_SUB);
 }
 
 static void PokedexOpen_FreeBG(void) {
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3, FALSE);
-    GFL_BGSysReleaseBG(BG_COVER_SUB);
-    GFL_BGSysReleaseBG(BG_SUB_TOP);
-    GFL_BGSysReleaseBG(BG_COVER_FRONT);
-    GFL_BGSysReleaseBG(BG_COVER_BACK);
-    GFL_BGSysReleaseBG(BG_COVER_TOP);
-    GFL_BGSysFree();
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3, FALSE);
+    GFL_BGSystemReleaseBG(BG_COVER_SUB);
+    GFL_BGSystemReleaseBG(BG_SUB_TOP);
+    GFL_BGSystemReleaseBG(BG_COVER_FRONT);
+    GFL_BGSystemReleaseBG(BG_COVER_BACK);
+    GFL_BGSystemReleaseBG(BG_COVER_TOP);
+    GFL_BGSystemFree();
 }
 
 static void PokedexOpen_LoadGraphics(PokedexOpenWork *work) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_TAIL(HEAPID_POKEDEX_OPEN));
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_TAIL(HEAPID_POKEDEX_OPEN));
 
     if (getTrainerGender(work->param->playerInfo) == GENDER_MALE) {
         GFL_G2DIOLoadArcNCLRDefault(arc, 0x68, PALTYPE_MAIN_BG_EX, 0x4000, 0, HEAPID_POKEDEX_OPEN);
@@ -295,13 +295,13 @@ static void PokedexOpen_LoadGraphics(PokedexOpenWork *work) {
         GFL_G2DIOLoadArcNCLRDefault(arc, 0x69, PALTYPE_SUB_BG_EX, 0x4000, 0, HEAPID_POKEDEX_OPEN);
         GFL_G2DIOLoadArcNCLRDefault(arc, 0x69, PALTYPE_SUB_BG_EX, 0x6000, 0, HEAPID_POKEDEX_OPEN);
     }
-    GFL_BGSysLoadArcNCGRStatic(arc, 0x6b, BG_COVER_FRONT, 0, 0, FALSE, HEAPID_POKEDEX_OPEN);
-    GFL_BGSysLoadArcNCGRStatic(arc, 0x6b, BG_COVER_SUB, 0, 0, FALSE, HEAPID_POKEDEX_OPEN);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 0x6e, BG_COVER_TOP, 0, 0, FALSE, HEAPID_POKEDEX_OPEN);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 0x71, BG_COVER_BACK, 0, 0, FALSE, HEAPID_POKEDEX_OPEN);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 0x70, BG_COVER_FRONT, 0, 0, FALSE, HEAPID_POKEDEX_OPEN);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 0x72, BG_SUB_TOP, 0, 0, FALSE, HEAPID_POKEDEX_OPEN);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 0x6f, BG_COVER_SUB, 0, 0, FALSE, HEAPID_POKEDEX_OPEN);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 0x6b, BG_COVER_FRONT, 0, 0, FALSE, HEAPID_POKEDEX_OPEN);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 0x6b, BG_COVER_SUB, 0, 0, FALSE, HEAPID_POKEDEX_OPEN);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 0x6e, BG_COVER_TOP, 0, 0, FALSE, HEAPID_POKEDEX_OPEN);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 0x71, BG_COVER_BACK, 0, 0, FALSE, HEAPID_POKEDEX_OPEN);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 0x70, BG_COVER_FRONT, 0, 0, FALSE, HEAPID_POKEDEX_OPEN);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 0x72, BG_SUB_TOP, 0, 0, FALSE, HEAPID_POKEDEX_OPEN);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 0x6f, BG_COVER_SUB, 0, 0, FALSE, HEAPID_POKEDEX_OPEN);
     GFL_ArcToolFree(arc);
 }
 
@@ -317,9 +317,9 @@ static void PokedexOpen_LoadSkin(PokedexOpenWork *work) {
         if (block != NULL && PokedexSkinSave_IsValid(block) == TRUE) {
             characters = PokedexSkinSave_GetChars(block);
             palette = PokedexSkinSave_GetPalette(block);
-            GFL_BGSysLoadChar(BG_COVER_BACK, characters, SKIN_CHAR_SIZE, 0);
-            GFL_BGSysUploadStdPalette(BG_COVER_BACK, palette, SKIN_PALETTE_SIZE, 0);
-            GFL_BGSysUploadStdPalette(BG_COVER_SUB, palette, SKIN_PALETTE_SIZE, 0);
+            GFL_BGSystemLoadChar(BG_COVER_BACK, characters, SKIN_CHAR_SIZE, 0);
+            GFL_BGSystemUploadStdPalette(BG_COVER_BACK, palette, SKIN_PALETTE_SIZE, 0);
+            GFL_BGSystemUploadStdPalette(BG_COVER_SUB, palette, SKIN_PALETTE_SIZE, 0);
             DC_FlushRange(palette, SKIN_PALETTE_SIZE);
             GX_BeginLoadBGExtPltt();
             GX_LoadBGExtPltt(palette, 0x4000, SKIN_PALETTE_SIZE);
@@ -335,17 +335,17 @@ static void PokedexOpen_LoadSkin(PokedexOpenWork *work) {
 }
 
 static u32 PokedexOpen_StepSetup(PokedexOpenWork *work) {
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     G2_BlendNone();
     G2S_BlendNone();
-    GFL_BGSysSetDisplayLayout(0);
+    GFL_BGSystemSetDisplayLayout(0);
     PokedexOpen_SetVRAM();
     PokedexOpen_InitBG();
     PokedexOpen_LoadGraphics(work);
     PokedexOpen_LoadSkin(work);
     GFL_NetSetIconScreen(TRUE, HEAPID_POKEDEX_OPEN);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     PokedexOpen_AddVBlank(work);
     PokedexCommon_WipeIn(HEAPID_POKEDEX_OPEN);
     return STEP_WAIT_WIPE_IN;
@@ -356,8 +356,8 @@ static u32 PokedexOpen_StepEnd(PokedexOpenWork *work) {
     PokedexOpen_FreeBG();
     G2_BlendNone();
     G2S_BlendNone();
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     return STEP_DONE;
 }
 
@@ -409,24 +409,24 @@ static u32 PokedexOpen_StepOpen(PokedexOpenWork *work) {
     switch (work->part) {
     case OPEN_SLIDE:
         if (work->frame == 26) {
-            GFL_SndSEPlay(SEQ_SE_SYS_76);
+            GFL_SoundSEPlay(SEQ_SE_SYS_76);
             work->frame = 0;
             work->part++;
         } else {
-            GFL_BGSysMoveBGReq(BG_COVER_TOP, BG_MOVE_UP, 8);
-            GFL_BGSysMoveBGReq(BG_COVER_BACK, BG_MOVE_UP, 8);
-            GFL_BGSysMoveBGReq(BG_COVER_FRONT, BG_MOVE_UP, 8);
-            GFL_BGSysMoveBGReq(BG_COVER_SUB, BG_MOVE_UP, 8);
+            GFL_BGSystemMoveBGRequest(BG_COVER_TOP, BG_MOVE_UP, 8);
+            GFL_BGSystemMoveBGRequest(BG_COVER_BACK, BG_MOVE_UP, 8);
+            GFL_BGSystemMoveBGRequest(BG_COVER_FRONT, BG_MOVE_UP, 8);
+            GFL_BGSystemMoveBGRequest(BG_COVER_SUB, BG_MOVE_UP, 8);
             work->frame++;
         }
         break;
     case OPEN_ZOOM_START:
         if (work->frame == 32) {
-            GFL_SndSEPlay(SEQ_SE_SYS_77);
-            GFL_BGSysAdjustBGOriginReq(BG_COVER_TOP, BG_CENTER_SET_X, 0x80);
-            GFL_BGSysAdjustBGOriginReq(BG_COVER_TOP, BG_CENTER_SET_Y, 0x78);
-            GFL_BGSysAdjustBGOriginReq(BG_SUB_TOP, BG_CENTER_SET_X, 0x80);
-            GFL_BGSysAdjustBGOriginReq(BG_SUB_TOP, BG_CENTER_SET_Y, 0x60);
+            GFL_SoundSEPlay(SEQ_SE_SYS_77);
+            GFL_BGSystemAdjustBGOriginRequest(BG_COVER_TOP, BG_CENTER_SET_X, 0x80);
+            GFL_BGSystemAdjustBGOriginRequest(BG_COVER_TOP, BG_CENTER_SET_Y, 0x78);
+            GFL_BGSystemAdjustBGOriginRequest(BG_SUB_TOP, BG_CENTER_SET_X, 0x80);
+            GFL_BGSystemAdjustBGOriginRequest(BG_SUB_TOP, BG_CENTER_SET_Y, 0x60);
             work->frame = 0;
             work->part++;
         } else {
@@ -457,8 +457,8 @@ static u32 PokedexOpen_StepOpen(PokedexOpenWork *work) {
 
 // Grows the cover and the sub screen's, a little each frame
 static void PokedexOpen_ZoomCover(void) {
-    GFL_BGSysScaleBGReq(BG_COVER_TOP, BG_SCALE_ADD_X, 0x80);
-    GFL_BGSysScaleBGReq(BG_COVER_TOP, BG_SCALE_ADD_Y, 0x80);
-    GFL_BGSysScaleBGReq(BG_SUB_TOP, BG_SCALE_ADD_X, 0x80);
-    GFL_BGSysScaleBGReq(BG_SUB_TOP, BG_SCALE_ADD_Y, 0x80);
+    GFL_BGSystemScaleBGRequest(BG_COVER_TOP, BG_SCALE_ADD_X, 0x80);
+    GFL_BGSystemScaleBGRequest(BG_COVER_TOP, BG_SCALE_ADD_Y, 0x80);
+    GFL_BGSystemScaleBGRequest(BG_SUB_TOP, BG_SCALE_ADD_X, 0x80);
+    GFL_BGSystemScaleBGRequest(BG_SUB_TOP, BG_SCALE_ADD_Y, 0x80);
 }

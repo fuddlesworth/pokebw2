@@ -52,7 +52,7 @@ void Demo3DCommandSystem_Free(Demo3DCommandSystem *sys) {
         cmd++;
     }
     sys->ending = TRUE;
-    GFL_TCBExMgrUpdate(sys->tcbMgr);
+    GFL_TCBExManagerUpdate(sys->tcbMgr);
     Demo3DCommandSystem_Exit(sys);
     GFL_HeapFree(sys);
 }
@@ -63,7 +63,7 @@ void Demo3DCommandSystem_Main(Demo3DCommandSystem *sys, fx32 frame, u32 droppedF
     int i;
 
     sys->droppedFrame = droppedFrame != 0;
-    GFL_TCBExMgrUpdate(sys->tcbMgr);
+    GFL_TCBExManagerUpdate(sys->tcbMgr);
     if (sys->finished || frame == -FX32_ONE) {
         return;
     }
@@ -84,9 +84,9 @@ void Demo3DCommandSystem_Main(Demo3DCommandSystem *sys, fx32 frame, u32 droppedF
 }
 
 static void Demo3DCommandSystem_Init(Demo3DCommandSystem *sys) {
-    sys->tcbMgr = GFL_TCBExMgrCreate(sys->heapId, sys->heapId, 16, 0x80);
+    sys->tcbMgr = GFL_TCBExManagerCreate(sys->heapId, sys->heapId, 16, 0x80);
     sys->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, sys->heapId);
-    sys->arc = GFL_ArcSysCreateFileHandle(ARCID_DEMO3D_2D, sys->heapId);
+    sys->arc = GFL_ArcSystemCreateFileHandle(ARCID_DEMO3D_2D, sys->heapId);
     sys->textSpeed = TextSpeed_GetCurrentWait();
 }
 
@@ -94,15 +94,15 @@ static void Demo3DCommandSystem_Exit(Demo3DCommandSystem *sys) {
     if (sys->capture != NULL) {
         Demo3DCapture_Stop(sys->capture);
     }
-    GFL_TCBExMgrFreeTasks(sys->tcbMgr);
+    GFL_TCBExManagerFreeTasks(sys->tcbMgr);
     if (sys->bgmPushed) {
-        GFL_SndBGMPop();
-        GFL_SndBGMSetPaused(FALSE);
-        GFL_SndBGMFadeIn(60);
+        GFL_SoundBGMPop();
+        GFL_SoundBGMSetPaused(FALSE);
+        GFL_SoundBGMFadeIn(60);
     }
     GFL_ArcToolFree(sys->arc);
     GFL_FontFree(sys->font);
-    GFL_TCBExMgrFree(sys->tcbMgr);
+    GFL_TCBExManagerFree(sys->tcbMgr);
 }
 
 // Runs the commands of the demo's start, and finds the first command at or after the frame the demo starts at.

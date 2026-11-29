@@ -68,10 +68,10 @@ struct GtsNegotiationMessage {
     TCBExManager *tcbManager;
     PrintQueue *printQueue;
     AppTaskMenuItem items[2];
-    AppTaskMenuRes *menuRes;
+    AppTaskMenuRes *menuResource;
     AppTaskMenuWin *cancelButton;
     HeapID heapId;
-    PMSDraw *pmsDraw;
+    PMSDraw *easyChatDraw;
 };
 
 static void GtsNegotiationMessage_FreeButtons(GtsNegotiationMessage *msg);
@@ -114,48 +114,48 @@ GtsNegotiationMessage *GtsNegotiationMessage_Create(HeapID heapId, u32 bank) {
         GFL_HeapAllocate(heapId, sizeof(GtsNegotiationMessage), TRUE, "gtsnego_message.c", 169);
 
     msg->heapId = heapId;
-    BmpWin_InitAllocator(msg->heapId);
+    BmpWindow_InitAllocator(msg->heapId);
     GFL_TextRndInitColorIndexLUT();
-    msg->tcbManager = GFL_TCBExMgrCreate(msg->heapId, msg->heapId, 1, 0);
+    msg->tcbManager = GFL_TCBExManagerCreate(msg->heapId, msg->heapId, 1, 0);
     msg->printQueue = PrintQueue_CreateDefault(msg->heapId);
-    msg->messageStringBuffer = GFL_StrBufCreate(240, msg->heapId);
-    msg->stringBuffer = GFL_StrBufCreate(240, msg->heapId);
-    msg->formatStringBuffer = GFL_StrBufCreate(240, msg->heapId);
+    msg->messageStringBuffer = GFL_StringBufCreate(240, msg->heapId);
+    msg->stringBuffer = GFL_StringBufCreate(240, msg->heapId);
+    msg->formatStringBuffer = GFL_StringBufCreate(240, msg->heapId);
     msg->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, msg->heapId);
-    msg->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, bank, msg->heapId);
+    msg->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, bank, msg->heapId);
     msg->wordSet = GFL_WordSetSystemCreate(6, 64, msg->heapId);
-    msg->menuRes = AppTaskMenuRes_Create(5, 9, msg->font, msg->printQueue, msg->heapId);
+    msg->menuResource = AppTaskMenuResource_Create(5, 9, msg->font, msg->printQueue, msg->heapId);
     msg->mainFrameChars = LoadCursorImageEndOfHeap(1, 12, 0, msg->heapId);
     msg->subFrameChars = LoadCursorImageEndOfHeap(6, 12, 0, msg->heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x160, 0x20, msg->heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x160, 0x20, msg->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x160, 0x20, msg->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x160, 0x20, msg->heapId);
     return msg;
 }
 
 void GtsNegotiationMessage_Update(GtsNegotiationMessage *msg) {
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    GFL_TCBExMgrUpdate(msg->tcbManager);
+    GFL_TCBExManagerUpdate(msg->tcbManager);
     PrintQueue_Main(msg->printQueue);
     if (msg->cancelButton != NULL) {
-        AppTaskMenuWin_Update(msg->cancelButton);
+        AppTaskMenuWindow_Update(msg->cancelButton);
     }
-    if (msg->pmsDraw != NULL) {
-        PMSDraw_Main(msg->pmsDraw);
+    if (msg->easyChatDraw != NULL) {
+        EasyChatDraw_Main(msg->easyChatDraw);
     }
 }
 
 void GtsNegotiationMessage_Free(GtsNegotiationMessage *msg) {
     int i;
 
-    GFL_BGSysFreeCharMemory(1, CHAR_POS(msg->mainFrameChars), CHAR_SIZE(msg->mainFrameChars));
-    GFL_BGSysFreeCharMemory(6, CHAR_POS(msg->subFrameChars), CHAR_SIZE(msg->subFrameChars));
+    GFL_BGSystemFreeCharMemory(1, CHAR_POSITION(msg->mainFrameChars), CHAR_SIZE(msg->mainFrameChars));
+    GFL_BGSystemFreeCharMemory(6, CHAR_POSITION(msg->subFrameChars), CHAR_SIZE(msg->subFrameChars));
     GtsNegotiationMessage_FreeButtons(msg);
     GFL_TextRndResetColorIndexLUT();
-    GFL_MsgDataFree(msg->msgData);
+    GFL_MessageDataFree(msg->msgData);
     GFL_FontFree(msg->font);
-    GFL_StrBufFree(msg->stringBuffer);
-    GFL_StrBufFree(msg->messageStringBuffer);
-    GFL_StrBufFree(msg->formatStringBuffer);
+    GFL_StringBufFree(msg->stringBuffer);
+    GFL_StringBufFree(msg->messageStringBuffer);
+    GFL_StringBufFree(msg->formatStringBuffer);
     GtsNegotiationMessage_FreeEasyChatDraw(msg);
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
@@ -163,86 +163,86 @@ void GtsNegotiationMessage_Free(GtsNegotiationMessage *msg) {
     }
     GFL_WordSetSystemFree(msg->wordSet);
     if (msg->cancelButton != NULL) {
-        AppTaskMenuWin_Free(msg->cancelButton);
+        AppTaskMenuWindow_Free(msg->cancelButton);
         msg->cancelButton = NULL;
     }
-    AppTaskMenuRes_Free(msg->menuRes);
-    GFL_TCBExMgrFree(msg->tcbManager);
+    AppTaskMenuResource_Free(msg->menuResource);
+    GFL_TCBExManagerFree(msg->tcbManager);
     PrintQueue_Clear(msg->printQueue);
     PrintQueue_Free(msg->printQueue);
     if (msg->messageWin != NULL) {
-        BmpWin_Free(msg->messageWin);
+        BmpWindow_Free(msg->messageWin);
     }
     if (msg->locationWindow != NULL) {
-        BmpWin_Free(msg->locationWindow);
+        BmpWindow_Free(msg->locationWindow);
     }
     if (msg->nameWin != NULL) {
-        BmpWin_Free(msg->nameWin);
+        BmpWindow_Free(msg->nameWin);
     }
     if (msg->tradesWindow != NULL) {
-        BmpWin_Free(msg->tradesWindow);
+        BmpWindow_Free(msg->tradesWindow);
     }
     if (msg->tradesLabelWindow != NULL) {
-        BmpWin_Free(msg->tradesLabelWindow);
+        BmpWindow_Free(msg->tradesLabelWindow);
     }
     if (msg->headingWindow != NULL) {
-        BmpWin_Free(msg->headingWindow);
+        BmpWindow_Free(msg->headingWindow);
     }
     if (msg->phraseWindow != NULL) {
-        BmpWin_Free(msg->phraseWindow);
+        BmpWindow_Free(msg->phraseWindow);
     }
     if (msg->unk34 != NULL) {
-        BmpWin_Free(msg->unk34);
+        BmpWindow_Free(msg->unk34);
     }
     if (msg->titleWin != NULL) {
-        BmpWin_Free(msg->titleWin);
+        BmpWindow_Free(msg->titleWin);
     }
     for (i = 0; i < GTS_NEGOTIATION_LABEL_COUNT; i++) {
         if (msg->labels[i] != NULL) {
-            BmpWin_Free(msg->labels[i]);
+            BmpWindow_Free(msg->labels[i]);
         }
     }
     for (i = 0; i < GTS_NEGOTIATION_LIST_ROWS; i++) {
         if (msg->friendWins[i] != NULL) {
-            BmpWin_Free(msg->friendWins[i]);
+            BmpWindow_Free(msg->friendWins[i]);
         }
     }
-    BmpWin_FreeAllocator();
+    BmpWindow_FreeAllocator();
     GFL_HeapFree(msg);
 }
 
-void GtsNegotiationMessage_Print(GtsNegotiationMessage *msg, u32 msgNo) {
+void GtsNegotiationMessage_Print(GtsNegotiationMessage *msg, u32 messageNumber) {
     BmpWin *window;
 
-    GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->messageStringBuffer);
+    GFL_MessageDataLoadStringBuffer(msg->msgData, messageNumber, msg->messageStringBuffer);
     if (msg->messageWin == NULL) {
-        msg->messageWin = BmpWin_CreateDynamic(1, 1, 19, 30, 4, 11, TRUE);
+        msg->messageWin = BmpWindow_CreateDynamic(1, 1, 19, 30, 4, 11, TRUE);
     }
     window = msg->messageWin;
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, msg->messageStringBuffer, msg->font);
-    BmpWin_DrawFrame(window, WINFRAME_TRANSFER_VBLANK, msg->mainFrameChars, 12);
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysQueueScrLoad(1);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 0, msg->messageStringBuffer, msg->font);
+    BmpWindow_DrawFrame(window, WINFRAME_TRANSFER_VBLANK, msg->mainFrameChars, 12);
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemQueueScriptLoad(1);
 }
 
-void GtsNegotiationMessage_PrintShort(GtsNegotiationMessage *msg, u32 msgNo) {
+void GtsNegotiationMessage_PrintShort(GtsNegotiationMessage *msg, u32 messageNumber) {
     BmpWin *window;
 
-    GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(msg->msgData, messageNumber, msg->stringBuffer);
     if (msg->messageWin == NULL) {
-        msg->messageWin = BmpWin_CreateDynamic(1, 1, 21, 30, 2, 11, TRUE);
+        msg->messageWin = BmpWindow_CreateDynamic(1, 1, 21, 30, 2, 11, TRUE);
     }
     window = msg->messageWin;
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, msg->stringBuffer, msg->font);
-    BmpWin_DrawFrame(window, WINFRAME_TRANSFER_VBLANK, msg->mainFrameChars, 12);
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysQueueScrLoad(1);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 0, msg->stringBuffer, msg->font);
+    BmpWindow_DrawFrame(window, WINFRAME_TRANSFER_VBLANK, msg->mainFrameChars, 12);
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemQueueScriptLoad(1);
 }
 
 // Whether no message is being printed a character at a time, which A continues
@@ -266,10 +266,10 @@ BOOL GtsNegotiationMessage_IsDone(GtsNegotiationMessage *msg) {
 
 void GtsNegotiationMessage_ClearWindow(GtsNegotiationMessage *msg) {
     if (msg->messageWin != NULL) {
-        BmpWin_ClearFrame(msg->messageWin, WINFRAME_TRANSFER_NONE);
-        BmpWin_ClearScreen(msg->messageWin);
-        GFL_BGSysQueueScrLoad(1);
-        BmpWin_Free(msg->messageWin);
+        BmpWindow_ClearFrame(msg->messageWin, WINFRAME_TRANSFER_NONE);
+        BmpWindow_ClearScreen(msg->messageWin);
+        GFL_BGSystemQueueScriptLoad(1);
+        BmpWindow_Free(msg->messageWin);
         msg->messageWin = NULL;
     }
 }
@@ -285,25 +285,25 @@ AppTaskMenu *GtsNegotiationMessage_CreateYesNumber(GtsNegotiationMessage *msg, u
     case GTS_NEGOTIATION_MENU_HIGH:
         init.x = 32;
         init.y = 14;
-        init.posType = APP_TASKMENU_POS_BOTTOM_RIGHT;
+        init.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
         break;
     case GTS_NEGOTIATION_MENU_LOW:
         init.x = 32;
         init.y = 24;
-        init.posType = APP_TASKMENU_POS_BOTTOM_RIGHT;
+        init.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
         break;
     }
     init.width = 13;
     init.height = 3;
-    msg->items[0].str = GFL_StrBufCreate(100, msg->heapId);
-    GFL_MsgDataLoadStrbuf(msg->msgData, GtsNegotiation_Text_Yes, msg->items[0].str);
+    msg->items[0].str = GFL_StringBufCreate(100, msg->heapId);
+    GFL_MessageDataLoadStringBuffer(msg->msgData, GtsNegotiation_Text_Yes, msg->items[0].str);
     msg->items[0].color = GTS_NEGOTIATION_MENU_COLOR;
-    msg->items[1].str = GFL_StrBufCreate(100, msg->heapId);
-    GFL_MsgDataLoadStrbuf(msg->msgData, GtsNegotiation_Text_No, msg->items[1].str);
+    msg->items[1].str = GFL_StringBufCreate(100, msg->heapId);
+    GFL_MessageDataLoadStringBuffer(msg->msgData, GtsNegotiation_Text_No, msg->items[1].str);
     msg->items[1].color = GTS_NEGOTIATION_MENU_COLOR;
-    menu = AppTaskMenu_Create(&init, msg->menuRes);
-    GFL_StrBufFree(msg->items[0].str);
-    GFL_StrBufFree(msg->items[1].str);
+    menu = AppTaskMenu_Create(&init, msg->menuResource);
+    GFL_StringBufFree(msg->items[0].str);
+    GFL_StringBufFree(msg->items[1].str);
     return menu;
 }
 
@@ -316,7 +316,7 @@ void GtsNegotiationMessage_FreeLabels(GtsNegotiationMessage *msg) {
 
     for (i = 0; i < GTS_NEGOTIATION_LABEL_COUNT; i++) {
         if (msg->labels[i] != NULL) {
-            BmpWin_Free(msg->labels[i]);
+            BmpWindow_Free(msg->labels[i]);
             msg->labels[i] = NULL;
         }
     }
@@ -324,43 +324,43 @@ void GtsNegotiationMessage_FreeLabels(GtsNegotiationMessage *msg) {
 }
 
 // Adds a label of a line on a BG, returning which it is
-int GtsNegotiationMessage_AddLabel(GtsNegotiationMessage *msg, u32 msgNo, int x, int y, int width, int bg) {
+int GtsNegotiationMessage_AddLabel(GtsNegotiationMessage *msg, u32 messageNumber, int x, int y, int width, int bg) {
     int i;
 
     for (i = 0; i < GTS_NEGOTIATION_LABEL_COUNT; i++) {
         if (msg->labels[i] == NULL) {
             BmpWin *window;
 
-            msg->labels[i] = BmpWin_CreateDynamic(bg, x, y, width, 2, 11, TRUE);
+            msg->labels[i] = BmpWindow_CreateDynamic(bg, x, y, width, 2, 11, TRUE);
             window = msg->labels[i];
-            GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
-            GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->stringBuffer);
-            GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 2, 2, msg->stringBuffer, msg->font);
-            BmpWin_FlushChar(window);
-            BmpWin_FlushMap(window);
+            GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
+            GFL_MessageDataLoadStringBuffer(msg->msgData, messageNumber, msg->stringBuffer);
+            GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 2, 2, msg->stringBuffer, msg->font);
+            BmpWindow_FlushChar(window);
+            BmpWindow_FlushMap(window);
             return i;
         }
     }
     return 0;
 }
 
-int GtsNegotiationMessage_AddMenuLabel(GtsNegotiationMessage *msg, u32 msgNo, int x, int y) {
-    return GtsNegotiationMessage_AddLabel(msg, msgNo, x, y, 20, 6);
+int GtsNegotiationMessage_AddMenuLabel(GtsNegotiationMessage *msg, u32 messageNumber, int x, int y) {
+    return GtsNegotiationMessage_AddLabel(msg, messageNumber, x, y, 20, 6);
 }
 
-void GtsNegotiationMessage_SetLabel(GtsNegotiationMessage *msg, u32 msgNo, int label) {
+void GtsNegotiationMessage_SetLabel(GtsNegotiationMessage *msg, u32 messageNumber, int label) {
     BmpWin *window = msg->labels[label];
 
     if (window != NULL) {
-        GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
-        GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->stringBuffer);
-        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 2, 2, msg->stringBuffer, msg->font);
-        BmpWin_FlushChar(window);
+        GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
+        GFL_MessageDataLoadStringBuffer(msg->msgData, messageNumber, msg->stringBuffer);
+        GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 2, 2, msg->stringBuffer, msg->font);
+        BmpWindow_FlushChar(window);
     }
 }
 
 void GtsNegotiationMessage_QueueLabelsLoad(GtsNegotiationMessage *msg) {
-    GFL_BGSysQueueScrLoad(6);
+    GFL_BGSystemQueueScriptLoad(6);
 }
 
 void GtsNegotiationMessage_ClearLabels(GtsNegotiationMessage *msg) {
@@ -368,14 +368,14 @@ void GtsNegotiationMessage_ClearLabels(GtsNegotiationMessage *msg) {
 
     for (i = 0; i < GTS_NEGOTIATION_LABEL_COUNT; i++) {
         if (msg->labels[i] != NULL) {
-            GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(msg->labels[i]));
-            BmpWin_ClearFrame(msg->labels[i], WINFRAME_TRANSFER_NONE);
-            BmpWin_ClearScreen(msg->labels[i]);
+            GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(msg->labels[i]));
+            BmpWindow_ClearFrame(msg->labels[i], WINFRAME_TRANSFER_NONE);
+            BmpWindow_ClearScreen(msg->labels[i]);
         }
     }
 }
 
-void GtsNegotiationMessage_ShowMainMenu(GtsNegotiationMessage *msg, ButtonManCallback callback, void *work) {
+void GtsNegotiationMessage_ShowMainMenu(GtsNegotiationMessage *msg, ButtonManagerCallback callback, void *work) {
     GtsNegotiationMessage_FreeLabels(msg);
     GtsNegotiationMessage_AddLabel(msg, GtsNegotiation_Text_TradeAnyone, 8, 7, 16, 6);
     GtsNegotiationMessage_AddLabel(msg, GtsNegotiation_Text_TradeRendezvous, 8, 13, 16, 6);
@@ -384,8 +384,8 @@ void GtsNegotiationMessage_ShowMainMenu(GtsNegotiationMessage *msg, ButtonManCal
     msg->buttons = GFL_BMN_Create(sGtsNegotiationMessageMainRects, callback, work, msg->heapId);
 }
 
-void GtsNegotiationMessage_ShowSearchMenu(GtsNegotiationMessage *msg, ButtonManCallback callback, void *work, int level,
-                                          int myKind, int wantKind) {
+void GtsNegotiationMessage_ShowSearchMenu(GtsNegotiationMessage *msg, ButtonManagerCallback callback, void *work,
+                                          int level, int myKind, int wantKind) {
     GtsNegotiationMessage_FreeLabels(msg);
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
     GtsNegotiationMessage_AddMenuLabel(msg, GtsNegotiation_Text_TradeWanted, 0, 0);
@@ -419,34 +419,34 @@ void GtsNegotiationMessage_HideMenu(GtsNegotiationMessage *msg) {
 }
 
 // A button as wide as its text, centered
-AppTaskMenuWin *GtsNegotiationMessage_CreateButton(GtsNegotiationMessage *msg, u32 msgNo) {
+AppTaskMenuWin *GtsNegotiationMessage_CreateButton(GtsNegotiationMessage *msg, u32 messageNumber) {
     AppTaskMenuWin *button;
     int width;
 
-    msg->items[0].str = GFL_StrBufCreate(100, msg->heapId);
-    GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->items[0].str);
+    msg->items[0].str = GFL_StringBufCreate(100, msg->heapId);
+    GFL_MessageDataLoadStringBuffer(msg->msgData, messageNumber, msg->items[0].str);
     msg->items[0].color = GTS_NEGOTIATION_BUTTON_COLOR;
     msg->items[0].type = 0;
     width = ((int)GFL_FontGetBlockWidth(msg->items[0].str, msg->font, 0) + 32) / 16;
-    button =
-        AppTaskMenuWin_CreateEx(msg->menuRes, &msg->items[0], 16 - width, 21, width * 2, 3, FALSE, TRUE, msg->heapId);
-    GFL_StrBufFree(msg->items[0].str);
+    button = AppTaskMenuWindow_CreateEx(msg->menuResource, &msg->items[0], 16 - width, 21, width * 2, 3, FALSE, TRUE,
+                                        msg->heapId);
+    GFL_StringBufFree(msg->items[0].str);
     return button;
 }
 
-void GtsNegotiationMessage_PrintHeading(GtsNegotiationMessage *msg, u32 msgNo) {
+void GtsNegotiationMessage_PrintHeading(GtsNegotiationMessage *msg, u32 messageNumber) {
     BmpWin *window;
 
-    GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(msg->msgData, messageNumber, msg->stringBuffer);
     if (msg->headingWindow == NULL) {
-        msg->headingWindow = BmpWin_CreateDynamic(1, 1, 13, 14, 3, 4, TRUE);
+        msg->headingWindow = BmpWindow_CreateDynamic(1, 1, 13, 14, 3, 4, TRUE);
     }
     window = msg->headingWindow;
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
     GFL_TextRndUpdateColorIndexLUT(15, 14, 0);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 2, 3, msg->stringBuffer, msg->font);
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 2, 3, msg->stringBuffer, msg->font);
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
 }
 
 // Prints where the partner lives, or nowhere when the place is not a valid one
@@ -458,34 +458,34 @@ void GtsNegotiationMessage_PrintLocation(GtsNegotiationMessage *msg, PlayerInfo 
     u8 validProvince = Country_GetValidRegion(country, province, TrainerInfo_GetRegion(partner));
 
     if (country == validCountry && province == validProvince) {
-        loadCountryToStrbuf(msg->wordSet, 0, UnityTowerVisitor_GetCountry(partner));
-        loadCountryAreaToStrbuf(msg->wordSet, 1, UnityTowerVisitor_GetCountry(partner),
-                                UnityTowerVisitor_GetProvince(partner));
+        loadCountryToStringBuffer(msg->wordSet, 0, UnityTowerVisitor_GetCountry(partner));
+        loadCountryAreaToStringBuffer(msg->wordSet, 1, UnityTowerVisitor_GetCountry(partner),
+                                      UnityTowerVisitor_GetProvince(partner));
     } else {
-        loadCountryToStrbuf(msg->wordSet, 0, 0);
-        loadCountryAreaToStrbuf(msg->wordSet, 1, 0, 0);
+        loadCountryToStringBuffer(msg->wordSet, 0, 0);
+        loadCountryAreaToStringBuffer(msg->wordSet, 1, 0, 0);
     }
-    GFL_MsgDataLoadStrbuf(msg->msgData, GtsNegotiation_Text_Empty_3, msg->formatStringBuffer);
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, msg->formatStringBuffer);
+    GFL_MessageDataLoadStringBuffer(msg->msgData, GtsNegotiation_Text_Empty_3, msg->formatStringBuffer);
+    GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, msg->formatStringBuffer);
     if (msg->locationWindow == NULL) {
-        msg->locationWindow = BmpWin_CreateDynamic(1, 1, 15, 30, 5, 11, TRUE);
+        msg->locationWindow = BmpWindow_CreateDynamic(1, 1, 15, 30, 5, 11, TRUE);
     }
     window = msg->locationWindow;
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 5, 5, msg->stringBuffer, msg->font);
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysQueueScrLoad(1);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 5, 5, msg->stringBuffer, msg->font);
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemQueueScriptLoad(1);
 }
 
 void GtsNegotiationMessage_ClearLocation(GtsNegotiationMessage *msg) {
     if (msg->locationWindow != NULL) {
-        GFL_BitmapFill(BmpWin_GetBitmap(msg->locationWindow), 0);
-        BmpWin_FlushChar(msg->locationWindow);
-        BmpWin_ClearScreen(msg->locationWindow);
-        GFL_BGSysQueueScrLoad(1);
-        BmpWin_Free(msg->locationWindow);
+        GFL_BitmapFill(BmpWindow_GetBitmap(msg->locationWindow), 0);
+        BmpWindow_FlushChar(msg->locationWindow);
+        BmpWindow_ClearScreen(msg->locationWindow);
+        GFL_BGSystemQueueScriptLoad(1);
+        BmpWindow_Free(msg->locationWindow);
         msg->locationWindow = NULL;
     }
 }
@@ -495,21 +495,21 @@ int GtsNegotiationMessage_PrintFriend(GtsNegotiationMessage *msg, PlayerInfo *fr
     BmpWin *window;
 
     if (msg->friendWins[row] == NULL) {
-        msg->friendWins[row] = BmpWin_CreateDynamic(6, 6, row * 6 + 1, 24, 4, 11, TRUE);
+        msg->friendWins[row] = BmpWindow_CreateDynamic(6, 6, row * 6 + 1, 24, 4, 11, TRUE);
     }
     window = msg->friendWins[row];
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
-    GFL_StrBufClear(msg->formatStringBuffer);
-    GFL_StrBufClear(msg->stringBuffer);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
+    GFL_StringBufClear(msg->formatStringBuffer);
+    GFL_StringBufClear(msg->stringBuffer);
     copyVarForText(msg->wordSet, 0, friend);
     WordSetNumber(msg->wordSet, 1, getTrainerID(friend), 5, 2, TRUE);
-    loadCountryToStrbuf(msg->wordSet, 2, UnityTowerVisitor_GetCountry(friend));
-    GFL_MsgDataLoadStrbuf(msg->msgData, GtsNegotiation_Text_Id, msg->formatStringBuffer);
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, msg->formatStringBuffer);
+    loadCountryToStringBuffer(msg->wordSet, 2, UnityTowerVisitor_GetCountry(friend));
+    GFL_MessageDataLoadStringBuffer(msg->msgData, GtsNegotiation_Text_Id, msg->formatStringBuffer);
+    GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, msg->formatStringBuffer);
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, msg->stringBuffer, msg->font);
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 0, msg->stringBuffer, msg->font);
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
     return 0;
 }
 
@@ -526,12 +526,12 @@ void GtsNegotiationMessage_ShowFriendList(GtsNegotiationMessage *msg, GameData *
             GtsNegotiationMessage_PrintFriend(msg, friend, i + 2);
         }
     }
-    GFL_BGSysQueueScrLoad(5);
+    GFL_BGSystemQueueScriptLoad(5);
 }
 
 void GtsNegotiationMessage_PrintLastFriend(GtsNegotiationMessage *msg, GameData *gameData, int index) {
     GtsNegotiationMessage_PrintFriend(msg, GtsNegotiation_GetFriend(gameData, index), GTS_NEGOTIATION_LIST_ROWS - 1);
-    GFL_BGSysQueueScrLoad(6);
+    GFL_BGSystemQueueScriptLoad(6);
 }
 
 // Moves the names a row up, the first row's going away
@@ -539,16 +539,16 @@ void GtsNegotiationMessage_ShiftFriendsUp(GtsNegotiationMessage *msg) {
     int i;
 
     if (msg->friendWins[0] != NULL) {
-        BmpWin_Free(msg->friendWins[0]);
+        BmpWindow_Free(msg->friendWins[0]);
         msg->friendWins[0] = NULL;
     }
     for (i = 1; i < GTS_NEGOTIATION_LIST_ROWS; i++) {
         if (msg->friendWins[i] != NULL) {
-            BmpWin_SetPosY(msg->friendWins[i], BmpWin_GetPosY(msg->friendWins[i]) - 6);
-            BmpWin_FlushMap(msg->friendWins[i]);
+            BmpWindow_SetPositionY(msg->friendWins[i], BmpWindow_GetPositionY(msg->friendWins[i]) - 6);
+            BmpWindow_FlushMap(msg->friendWins[i]);
         }
     }
-    GFL_BGSysQueueScrLoad(6);
+    GFL_BGSystemQueueScriptLoad(6);
     for (i = 0; i < GTS_NEGOTIATION_LIST_ROWS - 1; i++) {
         msg->friendWins[i] = msg->friendWins[i + 1];
     }
@@ -567,12 +567,12 @@ void GtsNegotiationMessage_PrintFriends(GtsNegotiationMessage *msg, GameData *ga
             }
         }
     }
-    GFL_BGSysQueueScrLoad(6);
+    GFL_BGSystemQueueScriptLoad(6);
 }
 
 void GtsNegotiationMessage_PrintFirstFriend(GtsNegotiationMessage *msg, GameData *gameData, int index) {
     GtsNegotiationMessage_PrintFriend(msg, GtsNegotiation_GetFriend(gameData, index), 0);
-    GFL_BGSysQueueScrLoad(6);
+    GFL_BGSystemQueueScriptLoad(6);
 }
 
 // Moves the names a row down, the last row's going away
@@ -580,16 +580,16 @@ void GtsNegotiationMessage_ShiftFriendsDown(GtsNegotiationMessage *msg) {
     int i;
 
     if (msg->friendWins[GTS_NEGOTIATION_LIST_ROWS - 1] != NULL) {
-        BmpWin_Free(msg->friendWins[GTS_NEGOTIATION_LIST_ROWS - 1]);
+        BmpWindow_Free(msg->friendWins[GTS_NEGOTIATION_LIST_ROWS - 1]);
         msg->friendWins[GTS_NEGOTIATION_LIST_ROWS - 1] = NULL;
     }
     for (i = 0; i < GTS_NEGOTIATION_LIST_ROWS; i++) {
         if (msg->friendWins[i] != NULL) {
-            BmpWin_SetPosY(msg->friendWins[i], BmpWin_GetPosY(msg->friendWins[i]) + 6);
-            BmpWin_FlushMap(msg->friendWins[i]);
+            BmpWindow_SetPositionY(msg->friendWins[i], BmpWindow_GetPositionY(msg->friendWins[i]) + 6);
+            BmpWindow_FlushMap(msg->friendWins[i]);
         }
     }
-    GFL_BGSysQueueScrLoad(6);
+    GFL_BGSystemQueueScriptLoad(6);
     for (i = GTS_NEGOTIATION_LIST_ROWS - 1; i > 0; i--) {
         msg->friendWins[i] = msg->friendWins[i - 1];
     }
@@ -607,27 +607,27 @@ AppTaskMenu *GtsNegotiationMessage_CreateConfirm(GtsNegotiationMessage *msg, u32
     case GTS_NEGOTIATION_MENU_HIGH:
         init.x = 32;
         init.y = 14;
-        init.posType = APP_TASKMENU_POS_BOTTOM_RIGHT;
+        init.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
         break;
     case GTS_NEGOTIATION_MENU_LOW:
         init.x = 32;
         init.y = 24;
-        init.posType = APP_TASKMENU_POS_BOTTOM_RIGHT;
+        init.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
         break;
     }
     init.width = 13;
     init.height = 3;
-    msg->items[0].str = GFL_StrBufCreate(100, msg->heapId);
-    GFL_MsgDataLoadStrbuf(msg->msgData, GtsNegotiation_Text_Yes_2, msg->items[0].str);
+    msg->items[0].str = GFL_StringBufCreate(100, msg->heapId);
+    GFL_MessageDataLoadStringBuffer(msg->msgData, GtsNegotiation_Text_Yes_2, msg->items[0].str);
     msg->items[0].color = GTS_NEGOTIATION_MENU_COLOR;
     msg->items[0].type = 0;
-    msg->items[1].str = GFL_StrBufCreate(100, msg->heapId);
-    GFL_MsgDataLoadStrbuf(msg->msgData, GtsNegotiation_Text_Cancel_2, msg->items[1].str);
+    msg->items[1].str = GFL_StringBufCreate(100, msg->heapId);
+    GFL_MessageDataLoadStringBuffer(msg->msgData, GtsNegotiation_Text_Cancel_2, msg->items[1].str);
     msg->items[1].color = GTS_NEGOTIATION_MENU_COLOR;
     msg->items[1].type = 0;
-    menu = AppTaskMenu_Create(&init, msg->menuRes);
-    GFL_StrBufFree(msg->items[0].str);
-    GFL_StrBufFree(msg->items[1].str);
+    menu = AppTaskMenu_Create(&init, msg->menuResource);
+    GFL_StringBufFree(msg->items[0].str);
+    GFL_StringBufFree(msg->items[1].str);
     return menu;
 }
 
@@ -639,51 +639,51 @@ void GtsNegotiationMessage_FreeMenu(AppTaskMenu *menu) {
 }
 
 void GtsNegotiationMessage_CreateEasyChatDraw(GtsNegotiationMessage *msg, GtsNegotiationDisplay *disp) {
-    if (msg->pmsDraw == NULL) {
-        msg->pmsDraw = PMSDraw_Create(GtsNegotiationDisplay_GetCellActorUnit(disp), CLACT_VRAM_MAIN, msg->printQueue,
-                                      msg->font, 8, 4, msg->heapId);
+    if (msg->easyChatDraw == NULL) {
+        msg->easyChatDraw = EasyChatDraw_Create(GtsNegotiationDisplay_GetCellActorUnit(disp), CELL_ACTOR_VRAM_MAIN,
+                                                msg->printQueue, msg->font, 8, 4, msg->heapId);
     }
 }
 
 void GtsNegotiationMessage_FreeEasyChatDraw(GtsNegotiationMessage *msg) {
-    if (msg->pmsDraw != NULL) {
-        PMSDraw_Delete(msg->pmsDraw);
-        msg->pmsDraw = NULL;
+    if (msg->easyChatDraw != NULL) {
+        EasyChatDraw_Delete(msg->easyChatDraw);
+        msg->easyChatDraw = NULL;
     }
 }
 
 void GtsNegotiationMessage_PrintPhrase(GtsNegotiationMessage *msg, PMSData *phrase) {
-    PMSDrawPos pos = { 5, 5 };
+    EasyChatDrawPosition pos = { 5, 5 };
     BmpWin *window;
 
     if (msg->phraseWindow == NULL) {
-        msg->phraseWindow = BmpWin_CreateDynamic(1, 1, 15, 30, 5, 11, TRUE);
+        msg->phraseWindow = BmpWindow_CreateDynamic(1, 1, 15, 30, 5, 11, TRUE);
     }
     window = msg->phraseWindow;
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
-    PMSDraw_SetBackColor(msg->pmsDraw, 0);
-    PMSDraw_SetColor(msg->pmsDraw, PRINT_COLOR(15, 2, 0));
-    PMSDraw_PrintEx(msg->pmsDraw, window, phrase, 0, &pos);
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysQueueScrLoad(1);
+    EasyChatDraw_SetBackColor(msg->easyChatDraw, 0);
+    EasyChatDraw_SetColor(msg->easyChatDraw, PRINT_COLOR(15, 2, 0));
+    EasyChatDraw_PrintEx(msg->easyChatDraw, window, phrase, 0, &pos);
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemQueueScriptLoad(1);
 }
 
-void GtsNegotiationMessage_PrintTitle(GtsNegotiationMessage *msg, u32 msgNo) {
+void GtsNegotiationMessage_PrintTitle(GtsNegotiationMessage *msg, u32 messageNumber) {
     BmpWin *window;
 
-    GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(msg->msgData, messageNumber, msg->stringBuffer);
     if (msg->titleWin == NULL) {
-        msg->titleWin = BmpWin_CreateDynamic(1, 0, 0, 14, 2, 11, TRUE);
+        msg->titleWin = BmpWindow_CreateDynamic(1, 0, 0, 14, 2, 11, TRUE);
     }
     window = msg->titleWin;
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 2, 2, msg->stringBuffer, msg->font);
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysQueueScrLoad(1);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 2, 2, msg->stringBuffer, msg->font);
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemQueueScriptLoad(1);
 }
 
 // The search's cancel button
@@ -692,81 +692,82 @@ static const TouchRect sGtsNegotiationMessageCancelRect[] = {
     { TOUCH_RECT_END, 0, 0, 0 },
 };
 
-void GtsNegotiationMessage_CreateCancelButton(GtsNegotiationMessage *msg, ButtonManCallback callback, void *work) {
-    msg->items[0].str = GFL_StrBufCreate(100, msg->heapId);
-    GFL_MsgDataLoadStrbuf(msg->msgData, GtsNegotiation_Text_Cancel, msg->items[0].str);
+void GtsNegotiationMessage_CreateCancelButton(GtsNegotiationMessage *msg, ButtonManagerCallback callback, void *work) {
+    msg->items[0].str = GFL_StringBufCreate(100, msg->heapId);
+    GFL_MessageDataLoadStringBuffer(msg->msgData, GtsNegotiation_Text_Cancel, msg->items[0].str);
     msg->items[0].color = GTS_NEGOTIATION_BUTTON_COLOR;
     msg->items[0].type = 0;
-    msg->cancelButton = AppTaskMenuWin_CreateEx(msg->menuRes, &msg->items[0], 10, 21, 12, 3, FALSE, TRUE, msg->heapId);
+    msg->cancelButton =
+        AppTaskMenuWindow_CreateEx(msg->menuResource, &msg->items[0], 10, 21, 12, 3, FALSE, TRUE, msg->heapId);
     if (!GCTX_HIDIsUsingTouch()) {
-        AppTaskMenuWin_SetActive(msg->cancelButton, TRUE);
+        AppTaskMenuWindow_SetActive(msg->cancelButton, TRUE);
     }
-    GFL_StrBufFree(msg->items[0].str);
+    GFL_StringBufFree(msg->items[0].str);
     GtsNegotiationMessage_FreeButtons(msg);
     msg->buttons = GFL_BMN_Create(sGtsNegotiationMessageCancelRect, callback, work, msg->heapId);
 }
 
 void GtsNegotiationMessage_PressCancelButton(GtsNegotiationMessage *msg) {
-    AppTaskMenuWin_SetFlashing(msg->cancelButton, TRUE);
+    AppTaskMenuWindow_SetFlashing(msg->cancelButton, TRUE);
 }
 
 void GtsNegotiationMessage_FreeCancelButton(GtsNegotiationMessage *msg) {
-    AppTaskMenuWin_Free(msg->cancelButton);
-    GFL_BGSysQueueScrLoad(5);
+    AppTaskMenuWindow_Free(msg->cancelButton);
+    GFL_BGSystemQueueScriptLoad(5);
     msg->cancelButton = NULL;
 }
 
 BOOL GtsNegotiationMessage_IsCancelPressDone(GtsNegotiationMessage *msg) {
-    if (AppTaskMenuWin_IsFlashFinished(msg->cancelButton)) {
+    if (AppTaskMenuWindow_IsFlashFinished(msg->cancelButton)) {
         GtsNegotiationMessage_FreeCancelButton(msg);
         return TRUE;
     }
     return FALSE;
 }
 
-// Prints how many trades the partner has made, under its label. msgNo is not used
-void GtsNegotiationMessage_PrintTradeCount(GtsNegotiationMessage *msg, u32 msgNo, int count) {
+// Prints how many trades the partner has made, under its label. messageNumber is not used
+void GtsNegotiationMessage_PrintTradeCount(GtsNegotiationMessage *msg, u32 messageNumber, int count) {
     BmpWin *window;
 
-    GFL_MsgDataLoadStrbuf(msg->msgData, GtsNegotiation_Text_NoTrades, msg->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(msg->msgData, GtsNegotiation_Text_NoTrades, msg->stringBuffer);
     if (msg->tradesLabelWindow == NULL) {
-        msg->tradesLabelWindow = BmpWin_CreateDynamic(1, 21, 4, 10, 2, 4, TRUE);
+        msg->tradesLabelWindow = BmpWindow_CreateDynamic(1, 21, 4, 10, 2, 4, TRUE);
     }
     window = msg->tradesLabelWindow;
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
     GFL_TextRndUpdateColorIndexLUT(15, 14, 0);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 3, msg->stringBuffer, msg->font);
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 3, msg->stringBuffer, msg->font);
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
     WordSetNumber(msg->wordSet, 0, count, 5, 1, TRUE);
-    GFL_MsgDataLoadStrbuf(msg->msgData, GtsNegotiation_Text_Empty_4, msg->formatStringBuffer);
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, msg->formatStringBuffer);
+    GFL_MessageDataLoadStringBuffer(msg->msgData, GtsNegotiation_Text_Empty_4, msg->formatStringBuffer);
+    GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, msg->formatStringBuffer);
     if (msg->tradesWindow == NULL) {
-        msg->tradesWindow = BmpWin_CreateDynamic(1, 21, 6, 10, 3, 11, TRUE);
+        msg->tradesWindow = BmpWindow_CreateDynamic(1, 21, 6, 10, 3, 11, TRUE);
     }
     window = msg->tradesWindow;
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 5, msg->stringBuffer, msg->font);
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 5, msg->stringBuffer, msg->font);
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
 }
 
 void GtsNegotiationMessage_PrintPartnerName(GtsNegotiationMessage *msg, PlayerInfo *partner) {
     BmpWin *window;
 
     copyVarForText(msg->wordSet, 0, partner);
-    GFL_MsgDataLoadStrbuf(msg->msgData, GtsNegotiation_Text_Empty_5, msg->formatStringBuffer);
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, msg->formatStringBuffer);
+    GFL_MessageDataLoadStringBuffer(msg->msgData, GtsNegotiation_Text_Empty_5, msg->formatStringBuffer);
+    GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, msg->formatStringBuffer);
     if (msg->nameWin == NULL) {
-        msg->nameWin = BmpWin_CreateDynamic(1, 11, 10, 10, 3, 11, TRUE);
+        msg->nameWin = BmpWindow_CreateDynamic(1, 11, 10, 10, 3, 11, TRUE);
     }
     window = msg->nameWin;
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 0);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, msg->stringBuffer, msg->font);
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 0, msg->stringBuffer, msg->font);
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
 }
 
 void GtsNegotiationMessage_ShowPartner(GtsNegotiationMessage *msg, PlayerInfo *partner, int count) {
@@ -782,25 +783,25 @@ void GtsNegotiationMessage_Reset(GtsNegotiationMessage *msg) {
     int i;
 
     if (msg->titleWin != NULL) {
-        BmpWin_ClearFrame(msg->titleWin, WINFRAME_TRANSFER_NONE);
-        BmpWin_ClearScreen(msg->titleWin);
-        GFL_BGSysQueueScrLoad(1);
-        BmpWin_Free(msg->titleWin);
+        BmpWindow_ClearFrame(msg->titleWin, WINFRAME_TRANSFER_NONE);
+        BmpWindow_ClearScreen(msg->titleWin);
+        GFL_BGSystemQueueScriptLoad(1);
+        BmpWindow_Free(msg->titleWin);
         msg->titleWin = NULL;
     }
     if (msg->cancelButton != NULL) {
-        AppTaskMenuWin_Free(msg->cancelButton);
+        AppTaskMenuWindow_Free(msg->cancelButton);
         msg->cancelButton = NULL;
     }
     for (i = 0; i < GTS_NEGOTIATION_LIST_ROWS; i++) {
         if (msg->friendWins[i] != NULL) {
-            BmpWin_ClearScreen(msg->friendWins[i]);
-            BmpWin_Free(msg->friendWins[i]);
+            BmpWindow_ClearScreen(msg->friendWins[i]);
+            BmpWindow_Free(msg->friendWins[i]);
             msg->friendWins[i] = NULL;
         }
     }
     GtsNegotiationMessage_ClearLabels(msg);
     GtsNegotiationMessage_FreeLabels(msg);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x160, 0x20, msg->heapId);
-    GFL_BGSysQueueScrLoad(5);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x160, 0x20, msg->heapId);
+    GFL_BGSystemQueueScriptLoad(5);
 }

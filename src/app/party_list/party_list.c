@@ -20,7 +20,7 @@ static BOOL PokemonListProc_Main(GameProc *proc, u32 *state, void *param, void *
 // Frames since the time left was last counted down
 static u8 sTimerFrames;
 
-GameProcFunctions POKELIST_PROC_FUNCTIONS = {
+GameProcFunctions PARTY_LIST_PROC_FUNCTIONS = {
     PokemonListProc_Init,
     PokemonListProc_Main,
     PokemonListProc_Exit,
@@ -31,9 +31,9 @@ static BOOL PokemonListProc_Init(GameProc *proc, u32 *state, void *param, void *
 
     switch (*state) {
     case PARTY_LIST_PROC_INIT_ALLOCATE:
-        GFL_HeapCreateChild(HEAPID_USER, HEAPID_POKELIST, 0x30000);
-        wk = GFL_ProcInitSubsystem(proc, sizeof(PokeListWork), HEAPID_POKELIST);
-        wk->heapId = HEAPID_POKELIST;
+        GFL_HeapCreateChild(HEAPID_USER, HEAPID_PARTY_LIST, 0x30000);
+        wk = GFL_ProcInitSubsystem(proc, sizeof(PokeListWork), HEAPID_PARTY_LIST);
+        wk->heapId = HEAPID_PARTY_LIST;
         wk->param = param;
         *state = PARTY_LIST_PROC_INIT_SCREEN;
     case PARTY_LIST_PROC_INIT_SCREEN:
@@ -77,7 +77,7 @@ static BOOL PokemonListProc_Exit(GameProc *proc, u32 *state, void *param, void *
         GFL_HeapFree(wk->param);
     }
     GFL_ProcReleaseSubsystem(proc);
-    heapId = HEAPID_POKELIST;
+    heapId = HEAPID_PARTY_LIST;
     result = TRUE;
     DSPROT_CHECKED_RUN(ret, DSProt_CallRunChecks, DSProt_CallCrash, PokemonListProc_DeleteHeap, &heapId, &result);
     return *ret;

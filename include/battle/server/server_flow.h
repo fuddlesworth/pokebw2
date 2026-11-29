@@ -183,7 +183,7 @@ void ServerEvent_ChangeAbilityBefore(BtlServerFlow *handler, u8 monIndex, u16 ol
 void ServerControl_UnnerveAction(BtlServerFlow *handler, BattleMon *mon);
 BOOL ServerControl_DrainCore(BtlServerFlow *handler, BattleMon *mon, BattleMon *source, u16 amount);
 BOOL ServerControl_CheckSimpleDamageEnabled(BtlServerFlow *handler, BattleMon *mon, u32 damage);
-void ServerControl_ViewEffect(BtlServerFlow *handler, u16 effect, u8 pos1, u8 pos2, BOOL reserved, u32 reserve);
+void ServerControl_ViewEffect(BtlServerFlow *handler, u16 effect, u8 position1, u8 pos2, BOOL reserved, u32 reserve);
 BOOL ServerControl_SimpleDamageCore(BtlServerFlow *handler, BattleMon *mon, u32 damage, BattleHandlerString *string);
 void ServerControl_FaintPokemon(BtlServerFlow *handler, BattleMon *mon);
 
@@ -539,7 +539,7 @@ void ServerControl_DamageAddCondition(BtlServerFlow *flow, const BattleFlowMoveP
 void ServerControl_Endure(BtlServerFlow *flow, BattleMon *mon, u32 cause);
 void ServerControl_BeforeDamageDisplay(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker, u8 count,
                                        BattleMon **mons);
-void ServerControl_RecordDamage(BtlServerFlow *flow, u8 attackerPos, BattleMon *attacker, BattleMon *target,
+void ServerControl_RecordDamage(BtlServerFlow *flow, u8 attackerPosition, BattleMon *attacker, BattleMon *target,
                                 BattleFlowMoveParam *param, u16 damage);
 void ServerControl_DamageAdditionalEffect(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker,
                                           BattleMon *target, u16 damage, BOOL flag);

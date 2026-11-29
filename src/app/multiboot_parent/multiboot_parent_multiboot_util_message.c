@@ -57,14 +57,14 @@ struct MBUtilMsg {
     MsgData *msgData;
     StrBuf *stringBuffer;
     WordSet *wordSet;
-    AppPrintsysCommon printCommon;
+    AppPrintSystemCommon printCommon;
     PrintQueue *queue;
     BOOL queued;
     BOOL mapShown;
     BmpWin *queuedSubWindow;
     u8 subQueued;
     AppTaskMenu *menu;
-    AppTaskMenuRes *menuRes;
+    AppTaskMenuRes *menuResource;
     KeyCursor *cursor;
     ConfirmDialogSetup confirmSetup;
     BmpMenu *confirm;
@@ -86,25 +86,25 @@ MBUtilMsg *MBUtilMsg_Create(HeapID heapId, u8 messageBg, u8 menuBg, u32 fileId, 
     msg->useKeys = keyCursorUseKeys;
     msg->window = NULL;
     msg->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, msg->heapId);
-    msg->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, fileId, msg->heapId);
-    LoadSysMsgBox(messageBg, 1, 13, 0, msg->heapId);
+    msg->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, fileId, msg->heapId);
+    LoadSystemMessageBox(messageBg, 1, 13, 0, msg->heapId);
     if (messageBg < 4) {
-        GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1c0, 0x20, msg->heapId);
+        GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1c0, 0x20, msg->heapId);
     } else {
-        GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1c0, 0x20, msg->heapId);
+        GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1c0, 0x20, msg->heapId);
     }
     GFL_TextRndResetColorIndexLUT();
-    msg->tcbManager = GFL_TCBExMgrCreate(msg->heapId, msg->heapId, 3, 0x100);
+    msg->tcbManager = GFL_TCBExManagerCreate(msg->heapId, msg->heapId, 3, 0x100);
     msg->stream = NULL;
     msg->stringBuffer = NULL;
     msg->wordSet = NULL;
     msg->queue = PrintQueue_CreateDefault(msg->heapId);
-    msg->menuRes = AppTaskMenuRes_Create(msg->menuBg, 10, msg->font, msg->queue, msg->heapId);
+    msg->menuResource = AppTaskMenuResource_Create(msg->menuBg, 10, msg->font, msg->queue, msg->heapId);
     msg->menu = NULL;
     msg->confirm = NULL;
     msg->cursor = KeyCursor_Create(15, keyCursorUseKeys, TRUE, msg->heapId);
     if (useTalkWindow == TRUE) {
-        TalkMsgWinSetup setup;
+        TalkMessageWindowSetup setup;
 
         GFL_OvlLoad(OVERLAY_ID(36));
         setup.heapId = heapId;
@@ -114,7 +114,7 @@ MBUtilMsg *MBUtilMsg_Create(HeapID heapId, u8 messageBg, u8 menuBg, u32 fileId, 
         setup.bg = messageBg;
         setup.framePalette = 12;
         setup.winPalette = 14;
-        msg->talkWin = TalkMsgWinSys_Create(&setup);
+        msg->talkWin = TalkMessageWindowSystem_Create(&setup);
     } else {
         msg->talkWin = NULL;
     }
@@ -127,7 +127,7 @@ MBUtilMsg *MBUtilMsg_Create(HeapID heapId, u8 messageBg, u8 menuBg, u32 fileId, 
 
 void MBUtilMsg_Delete(MBUtilMsg *msg) {
     if (msg->talkWin != NULL) {
-        TalkMsgWinSys_Free(msg->talkWin);
+        TalkMessageWindowSystem_Free(msg->talkWin);
         GFL_OvlUnload(OVERLAY_ID(36));
     }
     if (msg->menu != NULL) {
@@ -141,31 +141,31 @@ void MBUtilMsg_Delete(MBUtilMsg *msg) {
         msg->waitIcon = NULL;
     }
     KeyCursor_Free(msg->cursor);
-    AppTaskMenuRes_Free(msg->menuRes);
+    AppTaskMenuResource_Free(msg->menuResource);
     PrintQueue_Free(msg->queue);
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
     }
     if (msg->stringBuffer != NULL) {
-        GFL_StrBufFree(msg->stringBuffer);
+        GFL_StringBufFree(msg->stringBuffer);
     }
     if (msg->wordSet != NULL) {
         MBUtilMsg_FreeWordSet(msg);
     }
-    GFL_MsgDataFree(msg->msgData);
+    GFL_MessageDataFree(msg->msgData);
     if (msg->window != NULL) {
-        BmpWin_Free(msg->window);
+        BmpWindow_Free(msg->window);
     }
     MBUtilMsg_FreeSubWindow(msg);
     GFL_FontFree(msg->font);
-    GFL_TCBExMgrFree(msg->tcbManager);
+    GFL_TCBExManagerFree(msg->tcbManager);
     GFL_HeapFree(msg);
 }
 
 void MBUtilMsg_Update(MBUtilMsg *msg) {
-    GFL_TCBExMgrUpdate(msg->tcbManager);
+    GFL_TCBExManagerUpdate(msg->tcbManager);
     if (msg->stream != NULL) {
-        BOOL done = AppPrintsysCommon_Update(&msg->printCommon, msg->stream);
+        BOOL done = AppPrintSystemCommon_Update(&msg->printCommon, msg->stream);
 
         KeyCursor_Update(msg->cursor, msg->stream, msg->window);
         if (done == TRUE) {
@@ -177,13 +177,13 @@ void MBUtilMsg_Update(MBUtilMsg *msg) {
     if (msg->queuedSubWindow != NULL) {
         PrintQueue *queue = msg->queue;
 
-        if (msg->subQueued && !PrintQueue_IsBitmapPending(queue, BmpWin_GetBitmap(msg->queuedSubWindow))) {
-            BmpWin_FlushChar(msg->queuedSubWindow);
+        if (msg->subQueued && !PrintQueue_IsBitmapPending(queue, BmpWindow_GetBitmap(msg->queuedSubWindow))) {
+            BmpWindow_FlushChar(msg->queuedSubWindow);
             msg->subQueued = FALSE;
         }
     }
-    if (msg->queued == TRUE && !PrintQueue_IsBitmapPending(msg->queue, BmpWin_GetBitmap(msg->window))) {
-        BmpWin_FlushChar(msg->window);
+    if (msg->queued == TRUE && !PrintQueue_IsBitmapPending(msg->queue, BmpWindow_GetBitmap(msg->window))) {
+        BmpWindow_FlushChar(msg->window);
         msg->queued = FALSE;
         if (msg->showWaitIcon == TRUE) {
             msg->showWaitIcon = FALSE;
@@ -198,41 +198,41 @@ void MBUtilMsg_Update(MBUtilMsg *msg) {
 void MBUtilMsg_SetWindow(MBUtilMsg *msg, u32 type) {
     if (msg->windowType != type) {
         if (msg->window != NULL) {
-            BmpWin_Free(msg->window);
+            BmpWindow_Free(msg->window);
             msg->window = NULL;
         }
         switch (type) {
         case MB_UTIL_MSG_WINDOW_NONE:
             break;
         case MB_UTIL_MSG_WINDOW_MIDDLE:
-            msg->window = BmpWin_CreateDynamic(msg->messageBg, 3, 8, 26, 8, 14, TRUE);
+            msg->window = BmpWindow_CreateDynamic(msg->messageBg, 3, 8, 26, 8, 14, TRUE);
             break;
         case MB_UTIL_MSG_WINDOW_TALL:
-            msg->window = BmpWin_CreateDynamic(msg->messageBg, 3, 2, 26, 18, 14, TRUE);
+            msg->window = BmpWindow_CreateDynamic(msg->messageBg, 3, 2, 26, 18, 14, TRUE);
             break;
         case MB_UTIL_MSG_WINDOW_TALLER:
-            msg->window = BmpWin_CreateDynamic(msg->messageBg, 3, 2, 26, 20, 14, TRUE);
+            msg->window = BmpWindow_CreateDynamic(msg->messageBg, 3, 2, 26, 20, 14, TRUE);
             break;
         case MB_UTIL_MSG_WINDOW_BOTTOM_2:
-            msg->window = BmpWin_CreateDynamic(msg->messageBg, 1, 21, 30, 2, 14, TRUE);
+            msg->window = BmpWindow_CreateDynamic(msg->messageBg, 1, 21, 30, 2, 14, TRUE);
             break;
         case MB_UTIL_MSG_WINDOW_BOTTOM_4:
         case MB_UTIL_MSG_WINDOW_TALK:
-            msg->window = BmpWin_CreateDynamic(msg->messageBg, 1, 19, 30, 4, 14, TRUE);
+            msg->window = BmpWindow_CreateDynamic(msg->messageBg, 1, 19, 30, 4, 14, TRUE);
             break;
         case MB_UTIL_MSG_WINDOW_BOTTOM_6:
-            msg->window = BmpWin_CreateDynamic(msg->messageBg, 1, 17, 30, 6, 14, TRUE);
+            msg->window = BmpWindow_CreateDynamic(msg->messageBg, 1, 17, 30, 6, 14, TRUE);
             break;
         case MB_UTIL_MSG_WINDOW_TOP_4:
-            msg->window = BmpWin_CreateDynamic(msg->messageBg, 1, 1, 30, 4, 14, TRUE);
+            msg->window = BmpWindow_CreateDynamic(msg->messageBg, 1, 1, 30, 4, 14, TRUE);
             break;
         }
         msg->windowType = type;
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(msg->window), 0);
-    BmpWin_FlushChar(msg->window);
-    BmpWin_FlushMap(msg->window);
-    GFL_BGSysLoadScr(msg->messageBg);
+    GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), 0);
+    BmpWindow_FlushChar(msg->window);
+    BmpWindow_FlushMap(msg->window);
+    GFL_BGSystemLoadScript(msg->messageBg);
 }
 
 void MBUtilMsg_Print(MBUtilMsg *msg, u32 msgId, s32 wait) {
@@ -247,29 +247,29 @@ void MBUtilMsg_Print(MBUtilMsg *msg, u32 msgId, s32 wait) {
     msg->mapShown = FALSE;
     msg->showWaitIcon = FALSE;
     if (msg->stringBuffer != NULL) {
-        GFL_StrBufFree(msg->stringBuffer);
+        GFL_StringBufFree(msg->stringBuffer);
         msg->stringBuffer = NULL;
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(msg->window), 15);
-    msg->stringBuffer = GFL_MsgDataLoadStrbufNew(msg->msgData, msgId);
+    GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), 15);
+    msg->stringBuffer = GFL_MessageDataLoadStringBufferNew(msg->msgData, msgId);
     if (msg->wordSet != NULL) {
-        StrBuf *stringBuffer = GFL_StrBufCreate(379, msg->heapId);
+        StrBuf *stringBuffer = GFL_StringBufCreate(379, msg->heapId);
 
-        GFL_WordSetFormatStrbuf(msg->wordSet, stringBuffer, msg->stringBuffer);
-        GFL_StrBufFree(msg->stringBuffer);
+        GFL_WordSetFormatStringBuffer(msg->wordSet, stringBuffer, msg->stringBuffer);
+        GFL_StringBufFree(msg->stringBuffer);
         msg->stringBuffer = stringBuffer;
     }
     msg->stream =
         PrintStream_Create(msg->window, 0, 0, msg->stringBuffer, msg->font, wait, msg->tcbManager, 2, msg->heapId, 15);
     if (msg->windowType == MB_UTIL_MSG_WINDOW_TALK) {
-        TalkMsgWin_DrawWindowFrame(msg->talkWin, msg->window, TALKMSG_WIN_FRAME_NORMAL);
+        TalkMessageWindow_DrawWindowFrame(msg->talkWin, msg->window, TALKMSG_WINDOW_FRAME_NORMAL);
     } else {
-        BmpWin_DrawFrame(msg->window, TRUE, 1, 13);
+        BmpWindow_DrawFrame(msg->window, TRUE, 1, 13);
     }
     if (msg->useKeys == TRUE) {
-        AppPrintsysCommon_Init(&msg->printCommon, APP_PRINTSYS_COMMON_KEYS | APP_PRINTSYS_COMMON_TOUCH);
+        AppPrintSystemCommon_Init(&msg->printCommon, APP_PRINT_SYSTEM_COMMON_KEYS | APP_PRINT_SYSTEM_COMMON_TOUCH);
     } else {
-        AppPrintsysCommon_Init(&msg->printCommon, APP_PRINTSYS_COMMON_TOUCH);
+        AppPrintSystemCommon_Init(&msg->printCommon, APP_PRINT_SYSTEM_COMMON_TOUCH);
     }
 }
 
@@ -283,35 +283,35 @@ void MBUtilMsg_PrintAtOnce(MBUtilMsg *msg, u32 msgId) {
         msg->waitIcon = NULL;
     }
     if (msg->stringBuffer != NULL) {
-        GFL_StrBufFree(msg->stringBuffer);
+        GFL_StringBufFree(msg->stringBuffer);
         msg->stringBuffer = NULL;
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(msg->window), 15);
-    msg->stringBuffer = GFL_MsgDataLoadStrbufNew(msg->msgData, msgId);
+    GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), 15);
+    msg->stringBuffer = GFL_MessageDataLoadStringBufferNew(msg->msgData, msgId);
     if (msg->wordSet != NULL) {
-        StrBuf *stringBuffer = GFL_StrBufCreate(379, msg->heapId);
+        StrBuf *stringBuffer = GFL_StringBufCreate(379, msg->heapId);
 
-        GFL_WordSetFormatStrbuf(msg->wordSet, stringBuffer, msg->stringBuffer);
-        GFL_StrBufFree(msg->stringBuffer);
+        GFL_WordSetFormatStringBuffer(msg->wordSet, stringBuffer, msg->stringBuffer);
+        GFL_StringBufFree(msg->stringBuffer);
         msg->stringBuffer = stringBuffer;
     }
-    PrintQueue_Print(msg->queue, BmpWin_GetBitmap(msg->window), 0, 0, msg->stringBuffer, msg->font);
+    PrintQueue_Print(msg->queue, BmpWindow_GetBitmap(msg->window), 0, 0, msg->stringBuffer, msg->font);
     msg->queued = TRUE;
     if (msg->windowType == MB_UTIL_MSG_WINDOW_TALK) {
-        TalkMsgWin_DrawWindowFrame(msg->talkWin, msg->window, TALKMSG_WIN_FRAME_NORMAL);
-        GFL_BGSysLoadScr(msg->messageBg);
+        TalkMessageWindow_DrawWindowFrame(msg->talkWin, msg->window, TALKMSG_WINDOW_FRAME_NORMAL);
+        GFL_BGSystemLoadScript(msg->messageBg);
     } else {
-        BmpWin_DrawFrame(msg->window, TRUE, 1, 13);
+        BmpWindow_DrawFrame(msg->window, TRUE, 1, 13);
     }
 }
 
 void MBUtilMsg_ClearWindow(MBUtilMsg *msg) {
-    GFL_BitmapFill(BmpWin_GetBitmap(msg->window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), 0);
     if (msg->windowType == MB_UTIL_MSG_WINDOW_TALK) {
-        TalkMsgWin_ClearWindowFrame(msg->talkWin, msg->window);
-        GFL_BGSysLoadScr(msg->messageBg);
+        TalkMessageWindow_ClearWindowFrame(msg->talkWin, msg->window);
+        GFL_BGSystemLoadScript(msg->messageBg);
     } else {
-        BmpWin_ClearFrame(msg->window, TRUE);
+        BmpWindow_ClearFrame(msg->window, TRUE);
     }
     if (msg->waitIcon != NULL) {
         WaitIcon_Free(msg->waitIcon);
@@ -344,8 +344,8 @@ void MBUtilMsg_CreateYesNoMenu(MBUtilMsg *msg, u32 pos) {
     AppTaskMenuItem items[2];
     AppTaskMenuInit init;
 
-    items[0].str = GFL_MsgDataLoadStrbufNew(msg->msgData, 0x12);
-    items[1].str = GFL_MsgDataLoadStrbufNew(msg->msgData, 0x13);
+    items[0].str = GFL_MessageDataLoadStringBufferNew(msg->msgData, 0x12);
+    items[1].str = GFL_MessageDataLoadStringBufferNew(msg->msgData, 0x13);
     items[0].color = 0x39e3;
     items[1].color = 0x39e3;
     items[0].type = 0;
@@ -353,7 +353,7 @@ void MBUtilMsg_CreateYesNoMenu(MBUtilMsg *msg, u32 pos) {
     init.heapId = msg->heapId;
     init.itemCount = 2;
     init.items = items;
-    init.posType = 0;
+    init.positionType = 0;
     switch (pos) {
     case 0:
         init.x = 24;
@@ -370,9 +370,9 @@ void MBUtilMsg_CreateYesNoMenu(MBUtilMsg *msg, u32 pos) {
     }
     init.width = 8;
     init.height = 3;
-    msg->menu = AppTaskMenu_Create(&init, msg->menuRes);
-    GFL_StrBufFree(items[0].str);
-    GFL_StrBufFree(items[1].str);
+    msg->menu = AppTaskMenu_Create(&init, msg->menuResource);
+    GFL_StringBufFree(items[0].str);
+    GFL_StringBufFree(items[1].str);
 }
 
 void MBUtilMsg_FreeMenu(MBUtilMsg *msg) {
@@ -382,7 +382,7 @@ void MBUtilMsg_FreeMenu(MBUtilMsg *msg) {
 
 int MBUtilMsg_GetMenuResult(MBUtilMsg *msg) {
     if (AppTaskMenu_IsFlashFinished(msg->menu) == TRUE) {
-        return AppTaskMenu_GetCursorPos(msg->menu) + 1;
+        return AppTaskMenu_GetCursorPosition(msg->menu) + 1;
     }
     return MB_UTIL_MSG_WAIT;
 }
@@ -415,7 +415,7 @@ int MBUtilMsg_UpdateConfirm(MBUtilMsg *msg) {
 }
 
 void MBUtilMsg_PrintNoWireless(MBUtilMsg *msg, s32 wait) {
-    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, msg->heapId);
+    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, msg->heapId);
 
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
@@ -424,19 +424,19 @@ void MBUtilMsg_PrintNoWireless(MBUtilMsg *msg, s32 wait) {
     msg->mapShown = FALSE;
     msg->showWaitIcon = FALSE;
     if (msg->stringBuffer != NULL) {
-        GFL_StrBufFree(msg->stringBuffer);
+        GFL_StringBufFree(msg->stringBuffer);
         msg->stringBuffer = NULL;
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(msg->window), 15);
-    msg->stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, Global10520_Text_WirelessCommunicationsTurnedOff);
+    GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), 15);
+    msg->stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, Global10520_Text_WirelessCommunicationsTurnedOff);
     msg->stream =
         PrintStream_Create(msg->window, 0, 0, msg->stringBuffer, msg->font, wait, msg->tcbManager, 2, msg->heapId, 15);
-    BmpWin_DrawFrame(msg->window, TRUE, 1, 13);
-    GFL_MsgDataFree(msgData);
+    BmpWindow_DrawFrame(msg->window, TRUE, 1, 13);
+    GFL_MessageDataFree(msgData);
     if (msg->useKeys == TRUE) {
-        AppPrintsysCommon_Init(&msg->printCommon, APP_PRINTSYS_COMMON_KEYS | APP_PRINTSYS_COMMON_TOUCH);
+        AppPrintSystemCommon_Init(&msg->printCommon, APP_PRINT_SYSTEM_COMMON_KEYS | APP_PRINT_SYSTEM_COMMON_TOUCH);
     } else {
-        AppPrintsysCommon_Init(&msg->printCommon, APP_PRINTSYS_COMMON_TOUCH);
+        AppPrintSystemCommon_Init(&msg->printCommon, APP_PRINT_SYSTEM_COMMON_TOUCH);
     }
 }
 
@@ -465,8 +465,8 @@ BOOL MBUtilMsg_IsPrintDone(MBUtilMsg *msg) {
 
 void MBUtilMsg_ShowWindow(MBUtilMsg *msg, BOOL shown) {
     msg->mapShown = shown;
-    BmpWin_FlushMap(msg->window);
-    GFL_BGSysLoadScr(msg->messageBg);
+    BmpWindow_FlushMap(msg->window);
+    GFL_BGSystemLoadScript(msg->messageBg);
 }
 
 void MBUtilMsg_SetShowWaitIcon(MBUtilMsg *msg, BOOL show) {
@@ -475,7 +475,7 @@ void MBUtilMsg_SetShowWaitIcon(MBUtilMsg *msg, BOOL show) {
 
 static void MBUtilMsg_FreeSubWindow(MBUtilMsg *msg) {
     if (msg->subWindow != NULL) {
-        BmpWin_Free(msg->subWindow);
+        BmpWindow_Free(msg->subWindow);
         msg->subWindow = NULL;
         msg->queuedSubWindow = NULL;
     }

@@ -55,7 +55,8 @@ void FieldDisplayControl_RequestSetAlphaA(FieldDispControl *control, u32 alpha, 
                                           u32 complement);
 void FieldDisplayControl_RequestSetAllA(FieldDispControl *control, u32 alpha, u32 beta, u32 planeMask, u32 complement,
                                         u32 all);
-void FieldDispControl_ReqSetAlphaB(FieldDispControl *control, u32 alpha, u32 beta, u32 planeMask, u32 complement);
+void FieldDisplayControl_RequestSetAlphaB(FieldDispControl *control, u32 alpha, u32 beta, u32 planeMask,
+                                          u32 complement);
 void FieldDisplayControl_RequestSetBGEnabled(FieldDispControl *control, u32 bgId, BOOL enabled);
 
 #endif // POKEBW2_FIELD_EFFECT_EFFECT_VBLANK_REQUEST_H

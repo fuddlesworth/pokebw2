@@ -31,7 +31,7 @@ enum {
 // the second's ends itself. Then whether a bubble is done, which a NULL one is
 FieldEffectTask *FieldEffectEmotionBubble_SetActor(FieldEffects *effects, FieldActor *actor, u32 kind, BOOL playSE);
 FieldEffectTask *FieldEffectEmotionBubble_StartHeld(FieldEffects *effects, FieldActor *actor, u32 kind, BOOL playSE);
-BOOL FldeffEmotionBubble_IsFinished(FieldEffectTask *task);
+BOOL FieldEffectEmotionBubble_IsFinished(FieldEffectTask *task);
 // Chargestone Cave's stones (field_gimmick_d06.c): the effect over a stone at pos for actor, and the one at a mark
 // at pos. Then lighting a stone's effect, starting and the state of its other animation, and stopping a mark's
 FieldEffectTask *StoneTask_StartFollow(FieldEffects *effects, const VecFx32 *pos, FieldActor *actor);
@@ -46,12 +46,12 @@ void FieldEffectRockSmash_Start(FieldActor *actor, FieldEffects *effects);
 FieldEffectTask *FieldEffectFishing_Start(FieldEffects *effects, const VecFx32 *pos, u32 dir, u32 sameHeight);
 void FieldEffectFishing_SetAnimSpeed(FieldEffectTask *task, u16 speed);
 // The festival's sparkles: start their task, show one at pos, hide one or all, and whether one shows and its value
-FieldEffectTask *FldeffFesSparkle_Start(FieldEffects *effects);
-void FldeffFesSparkle_Show(FieldEffectTask *task, u8 idx, u16 value, const VecFx32 *pos);
-void FldeffFesSparkle_Hide(FieldEffectTask *task, u8 idx);
-void FldeffFesSparkle_HideAll(FieldEffectTask *task);
-u16 FldeffFesSparkle_IsShown(FieldEffectTask *task, u8 idx);
-u16 FldeffFesSparkle_GetValue(FieldEffectTask *task, u8 idx);
+FieldEffectTask *FieldEffectFunfestSparkle_Start(FieldEffects *effects);
+void FieldEffectFunfestSparkle_Show(FieldEffectTask *task, u8 idx, u16 value, const VecFx32 *pos);
+void FieldEffectFunfestSparkle_Hide(FieldEffectTask *task, u8 idx);
+void FieldEffectFunfestSparkle_HideAll(FieldEffectTask *task);
+u16 FieldEffectFunfestSparkle_IsShown(FieldEffectTask *task, u8 idx);
+u16 FieldEffectFunfestSparkle_GetValue(FieldEffectTask *task, u8 idx);
 // The field effect of a phenomenon, which fldeff_encount.c plays
 FieldEffectTask *EncounterTask_Start(EncountSystem *system, FieldEffects *effects, u16 x, u16 z, fx32 height, u32 kind);
 // Pause and hide a phenomenon

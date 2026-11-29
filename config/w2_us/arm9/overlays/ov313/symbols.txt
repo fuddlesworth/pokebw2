@@ -32,7 +32,7 @@ sTrialHouseAwardIconPositionsSingle kind:data(any) addr:0x0219dc38
 sTrialHouseAwardRankIconPositions kind:data(any) addr:0x0219dc48
 sTrialHouseAwardWindowSetups kind:data(any) addr:0x0219dc64
 sTrialHouseAwardSubBGSetups kind:data(any) addr:0x0219dc80
-TH_AWARD_PROC_FUNCTIONS kind:data(any) addr:0x0219dcac ambiguous
+TRIAL_HOUSE_AWARD_PROC_FUNCTIONS kind:data(any) addr:0x0219dcac ambiguous
 sTrialHouseAwardRankInfos kind:data(any) addr:0x0219dcb8
 data_ov313_0219dc7c kind:data(any) addr:0x0219dcbc
 data_ov313_0219dc80 kind:data(any) addr:0x0219dcc0

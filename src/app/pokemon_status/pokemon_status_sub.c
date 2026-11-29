@@ -72,7 +72,7 @@ typedef struct {
 } PokemonStatusSubGesture;
 
 struct PStaSubWork {
-    MULTI_CELL_SPRITE *mcss[2];
+    MULTI_CELL_SPRITE *multiCellSprite[2];
     u32 state;
     BOOL frontShown;
     BOOL noBounce;
@@ -135,8 +135,8 @@ static void PokemonStatusSub_AdjustForSpecies(PStatusWork *wk, PStaSubWork *sub,
 PStaSubWork *PokemonStatusSub_Create(PStatusWork *wk) {
     PStaSubWork *sub = GFL_HeapAllocate(wk->heapId, sizeof(PStaSubWork), TRUE, "p_sta_sub.c", 280);
 
-    sub->mcss[0] = NULL;
-    sub->mcss[1] = NULL;
+    sub->multiCellSprite[0] = NULL;
+    sub->multiCellSprite[1] = NULL;
     sub->isTouching = FALSE;
     sub->frontShown = TRUE;
     sub->state = PSTA_SUB_FRONT;
@@ -161,8 +161,8 @@ void PokemonStatusSub_Main(PStatusWork *wk, PStaSubWork *sub) {
 
         sub->turnTimer++;
         if (sub->turnTimer > 5 && sub->frontShown == FALSE) {
-            MCSS_Show(sub->mcss[0]);
-            MCSS_Hide(sub->mcss[1]);
+            MultiCellSprite_Show(sub->multiCellSprite[0]);
+            MultiCellSprite_Hide(sub->multiCellSprite[1]);
             sub->frontShown = TRUE;
         }
         if (sub->turnTimer >= 10) {
@@ -176,10 +176,10 @@ void PokemonStatusSub_Main(PStatusWork *wk, PStaSubWork *sub) {
             }
             PokemonStatusSub_SetBounce(wk, sub, offset.y);
         }
-        MCSS_SetPositionOffset(sub->mcss[0], &offset);
-        MCSS_SetPositionOffset(sub->mcss[1], &offset);
-        MCSS_SetShadowScale(sub->mcss[0], &scale);
-        GFL_G3DCameraSetLookatPos(wk->camera, &target);
+        MultiCellSprite_SetPositionOffset(sub->multiCellSprite[0], &offset);
+        MultiCellSprite_SetPositionOffset(sub->multiCellSprite[1], &offset);
+        MultiCellSprite_SetShadowScale(sub->multiCellSprite[0], &scale);
+        GFL_G3DCameraSetLookatPosition(wk->camera, &target);
         GFL_G3DCameraFlush(wk->camera);
     } else if (sub->state == PSTA_SUB_TURN_TO_BACK) {
         VecFx32 target = { FX32_CONST(-66), 0, FX32_CONST(101) };
@@ -195,14 +195,14 @@ void PokemonStatusSub_Main(PStatusWork *wk, PStaSubWork *sub) {
             scale.x = scaleXs[frame];
             scale.y = scaleYs[frame];
             target.x = targetXs[frame];
-            GFL_G3DCameraSetLookatPos(wk->camera, &target);
+            GFL_G3DCameraSetLookatPosition(wk->camera, &target);
             GFL_G3DCameraFlush(wk->camera);
-            MCSS_SetShadowScale(sub->mcss[0], &scale);
+            MultiCellSprite_SetShadowScale(sub->multiCellSprite[0], &scale);
         } else {
-            MCSS_Hide(sub->mcss[0]);
-            MCSS_Show(sub->mcss[1]);
-            MCSS_SetShadowScale(sub->mcss[1], &scale);
-            GFL_G3DCameraSetLookatPos(wk->camera, &target);
+            MultiCellSprite_Hide(sub->multiCellSprite[0]);
+            MultiCellSprite_Show(sub->multiCellSprite[1]);
+            MultiCellSprite_SetShadowScale(sub->multiCellSprite[1], &scale);
+            GFL_G3DCameraSetLookatPosition(wk->camera, &target);
             GFL_G3DCameraFlush(wk->camera);
             sub->frontShown = FALSE;
             sub->state = PSTA_SUB_BACK;
@@ -212,7 +212,7 @@ void PokemonStatusSub_Main(PStatusWork *wk, PStaSubWork *sub) {
 }
 
 void PokemonStatusSub_LoadResources(PStatusWork *wk, PStaSubWork *sub, ArcTool *arc) {
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 64, 2, 0, 0, FALSE, wk->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 64, 2, 0, 0, FALSE, wk->heapId);
 }
 
 void PokemonStatusSub_FreeResources(PStatusWork *wk, PStaSubWork *sub) {
@@ -226,10 +226,10 @@ static const u8 sIconSequences[PSTA_SUB_ICON_COUNT] = { 0, 2, 4, 6, 8, 10, 12, 1
 void PokemonStatusSub_CreateActors(PStatusWork *wk, PStaSubWork *sub) {
     static const u8 iconY = 127;
     static const u8 defaultSequence = 0;
-    ClActorSetup ballSetup;
-    ClActorSetup iconSetup;
-    ClActorSetup pokerusSetup;
-    ClActorSetup statusSetup;
+    CellActorSetup ballSetup;
+    CellActorSetup iconSetup;
+    CellActorSetup pokerusSetup;
+    CellActorSetup statusSetup;
     u8 i;
 
     ballSetup.x = 168;
@@ -238,19 +238,19 @@ void PokemonStatusSub_CreateActors(PStatusWork *wk, PStaSubWork *sub) {
     ballSetup.bgPriority = 1;
     ballSetup.sequence = defaultSequence;
     sub->ballIcon =
-        ClActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(2)], wk->clResources[PSTA_RESOURCE_PLTT(1)],
-                       wk->clResources[PSTA_RESOURCE_CELL(2)], &ballSetup, 0, wk->heapId);
-    ClActor_SetVisible(sub->ballIcon, FALSE);
+        CellActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(2)], wk->clResources[PSTA_RESOURCE_PLTT(1)],
+                         wk->clResources[PSTA_RESOURCE_CELL(2)], &ballSetup, 0, wk->heapId);
+    CellActor_SetVisible(sub->ballIcon, FALSE);
     iconSetup.y = iconY;
     iconSetup.priority = 10;
     iconSetup.bgPriority = 1;
     for (i = 0; i < PSTA_SUB_ICON_COUNT; i++) {
         iconSetup.x = sIconXs[i];
         iconSetup.sequence = sIconSequences[i];
-        sub->icons[i] = ClActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(3)],
-                                       wk->clResources[PSTA_RESOURCE_PLTT(2)], wk->clResources[PSTA_RESOURCE_CELL(3)],
-                                       &iconSetup, 0, wk->heapId);
-        ClActor_SetVisible(sub->icons[i], TRUE);
+        sub->icons[i] = CellActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(3)],
+                                         wk->clResources[PSTA_RESOURCE_PLTT(2)], wk->clResources[PSTA_RESOURCE_CELL(3)],
+                                         &iconSetup, 0, wk->heapId);
+        CellActor_SetVisible(sub->icons[i], TRUE);
     }
     pokerusSetup.x = 236;
     pokerusSetup.y = 26;
@@ -258,29 +258,29 @@ void PokemonStatusSub_CreateActors(PStatusWork *wk, PStaSubWork *sub) {
     pokerusSetup.bgPriority = 1;
     pokerusSetup.sequence = defaultSequence;
     sub->pokerusIcon =
-        ClActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(10)], wk->clResources[PSTA_RESOURCE_PLTT(9)],
-                       wk->clResources[PSTA_RESOURCE_CELL(9)], &pokerusSetup, 0, wk->heapId);
-    ClActor_SetVisible(sub->pokerusIcon, FALSE);
+        CellActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(10)], wk->clResources[PSTA_RESOURCE_PLTT(9)],
+                         wk->clResources[PSTA_RESOURCE_CELL(9)], &pokerusSetup, 0, wk->heapId);
+    CellActor_SetVisible(sub->pokerusIcon, FALSE);
     statusSetup.x = 241;
     statusSetup.y = 31;
     statusSetup.priority = 10;
     statusSetup.bgPriority = 1;
     statusSetup.sequence = defaultSequence;
-    sub->statusIcon =
-        ClActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(11)], wk->clResources[PSTA_RESOURCE_PLTT(10)],
-                       wk->clResources[PSTA_RESOURCE_CELL(10)], &statusSetup, 0, wk->heapId);
-    ClActor_SetVisible(sub->statusIcon, FALSE);
+    sub->statusIcon = CellActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(11)],
+                                       wk->clResources[PSTA_RESOURCE_PLTT(10)], wk->clResources[PSTA_RESOURCE_CELL(10)],
+                                       &statusSetup, 0, wk->heapId);
+    CellActor_SetVisible(sub->statusIcon, FALSE);
 }
 
 void PokemonStatusSub_FreeActors(PStatusWork *wk, PStaSubWork *sub) {
     u8 i;
 
-    ClActor_Delete(sub->statusIcon);
-    ClActor_Delete(sub->pokerusIcon);
+    CellActor_Delete(sub->statusIcon);
+    CellActor_Delete(sub->pokerusIcon);
     for (i = 0; i < PSTA_SUB_ICON_COUNT; i++) {
-        ClActor_Delete(sub->icons[i]);
+        CellActor_Delete(sub->icons[i]);
     }
-    ClActor_Delete(sub->ballIcon);
+    CellActor_Delete(sub->ballIcon);
 }
 
 void PokemonStatusSub_Load(PStatusWork *wk, PStaSubWork *sub) {
@@ -289,7 +289,7 @@ void PokemonStatusSub_Load(PStatusWork *wk, PStaSubWork *sub) {
     PersonalData *personal;
 
     if (wk->param->dataType == PSTATUS_DATA_PARTY) {
-        sub->frontShown = PokeParty_GetSlotExists(wk->param->party, wk->partyIndex);
+        sub->frontShown = PokemonParty_GetSlotExists(wk->param->party, wk->partyIndex);
     } else {
         sub->frontShown = TRUE;
     }
@@ -307,8 +307,8 @@ void PokemonStatusSub_Load(PStatusWork *wk, PStaSubWork *sub) {
         sub->noBounce = FALSE;
         sub->weight = 0;
     }
-    sub->nameWindow = BmpWin_CreateDynamic(1, 19, 0, 13, 4, 14, 1);
-    sub->itemWindow = BmpWin_CreateDynamic(1, 19, 17, 13, 4, 14, 1);
+    sub->nameWindow = BmpWindow_CreateDynamic(1, 19, 0, 13, 4, 14, 1);
+    sub->itemWindow = BmpWindow_CreateDynamic(1, 19, 17, 13, 4, 14, 1);
     PokemonStatusSub_PrintInfo(wk, sub, pkm);
 }
 
@@ -326,40 +326,40 @@ void PokemonStatusSub_Draw(PStatusWork *wk, PStaSubWork *sub) {
 
     PokemonStatusSub_CreateSprites(wk, sub, boxPkm);
     window = sub->nameWindow;
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
     window = sub->itemWindow;
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
 
     ball = PML_PkmGetParam(boxPkm, PKM_PARAM_POKEBALL, NULL);
     file = GFL_G2DIOReadNCLR(getUINarcIdx(), AppMenuCommon_GetBallPaletteFile(ball), &palette, wk->heapId);
-    ClActSys_ReplacePlttData(wk->clResources[PSTA_RESOURCE_PLTT(1)], palette, 1);
+    CellActorSystem_ReplacePlttData(wk->clResources[PSTA_RESOURCE_PLTT(1)], palette, 1);
     GFL_HeapFree(file);
     file = GFL_G2DIOReadBGNCGR(getUINarcIdx(), AppMenuCommon_GetBallCharFile(ball), FALSE, &chars, wk->heapId);
-    ClActSys_ReplaceCharData(wk->clResources[PSTA_RESOURCE_CHAR(2)], chars);
+    CellActorSystem_ReplaceCharData(wk->clResources[PSTA_RESOURCE_CHAR(2)], chars);
     GFL_HeapFree(file);
-    ClActor_SetVisible(sub->ballIcon, TRUE);
+    CellActor_SetVisible(sub->ballIcon, TRUE);
 
     markings = PML_PkmGetParam(boxPkm, PKM_PARAM_MARKINGS, NULL);
     for (i = 0, bit = 1; i < MARKING_COUNT; bit <<= 1, i++) {
         if (markings & bit) {
-            ClActor_SetSequence(sub->icons[i], i * 2 + 1);
+            CellActor_SetSequence(sub->icons[i], i * 2 + 1);
         } else {
-            ClActor_SetSequence(sub->icons[i], i * 2);
+            CellActor_SetSequence(sub->icons[i], i * 2);
         }
     }
-    if (doesPokeHavePokerus(boxPkm) == TRUE) {
-        ClActor_SetVisible(sub->icons[PSTA_SUB_ICON_POKERUS], TRUE);
+    if (doesPokemonHavePokerus(boxPkm) == TRUE) {
+        CellActor_SetVisible(sub->icons[PSTA_SUB_ICON_POKERUS], TRUE);
     } else {
-        ClActor_SetVisible(sub->icons[PSTA_SUB_ICON_POKERUS], FALSE);
+        CellActor_SetVisible(sub->icons[PSTA_SUB_ICON_POKERUS], FALSE);
     }
     if (PML_PkmIsRare(boxPkm) == TRUE && wk->isEgg == FALSE) {
-        ClActor_SetVisible(sub->icons[PSTA_SUB_ICON_SHINY], TRUE);
+        CellActor_SetVisible(sub->icons[PSTA_SUB_ICON_SHINY], TRUE);
     } else {
-        ClActor_SetVisible(sub->icons[PSTA_SUB_ICON_SHINY], FALSE);
+        CellActor_SetVisible(sub->icons[PSTA_SUB_ICON_SHINY], FALSE);
     }
 
     if (sub->frontShown == TRUE) {
@@ -368,10 +368,10 @@ void PokemonStatusSub_Draw(PStatusWork *wk, PStaSubWork *sub) {
         VecFx32 offset = { 0, 0, 0 };
         VecFx32 pos = { FX32_CONST(4.7), 0, FX32_CONST(-32) };
 
-        MCSS_SetPositionOffset(sub->mcss[0], &offset);
+        MultiCellSprite_SetPositionOffset(sub->multiCellSprite[0], &offset);
         PokemonStatusSub_SetSpritePosition(wk, sub, &pos);
-        MCSS_SetShadowScale(sub->mcss[0], &scale);
-        GFL_G3DCameraSetLookatPos(wk->camera, &target);
+        MultiCellSprite_SetShadowScale(sub->multiCellSprite[0], &scale);
+        GFL_G3DCameraSetLookatPosition(wk->camera, &target);
         GFL_G3DCameraFlush(wk->camera);
         sub->state = PSTA_SUB_FRONT;
     } else {
@@ -380,32 +380,32 @@ void PokemonStatusSub_Draw(PStatusWork *wk, PStaSubWork *sub) {
         VecFx32 offset = { 0, 0, 0 };
         VecFx32 pos = { FX32_CONST(4.7), 0, FX32_CONST(-32) };
 
-        MCSS_SetPositionOffset(sub->mcss[0], &offset);
+        MultiCellSprite_SetPositionOffset(sub->multiCellSprite[0], &offset);
         PokemonStatusSub_SetSpritePosition(wk, sub, &pos);
-        MCSS_SetShadowScale(sub->mcss[1], &scale);
-        GFL_G3DCameraSetLookatPos(wk->camera, &target);
+        MultiCellSprite_SetShadowScale(sub->multiCellSprite[1], &scale);
+        GFL_G3DCameraSetLookatPosition(wk->camera, &target);
         GFL_G3DCameraFlush(wk->camera);
         sub->state = PSTA_SUB_BACK;
     }
 
     if ((u8)GetStatusCond(pkm) != 0) {
-        ClActor_SetSequence(sub->statusIcon, AppMenuCommon_GetStatusIcon(pkm));
-        ClActor_SetVisible(sub->statusIcon, TRUE);
-        ClActor_SetVisible(sub->pokerusIcon, FALSE);
+        CellActor_SetSequence(sub->statusIcon, AppMenuCommon_GetStatusIcon(pkm));
+        CellActor_SetVisible(sub->statusIcon, TRUE);
+        CellActor_SetVisible(sub->pokerusIcon, FALSE);
     } else {
-        ClActor_SetVisible(sub->statusIcon, FALSE);
+        CellActor_SetVisible(sub->statusIcon, FALSE);
         if (doesPokerusHaveDuration(boxPkm) == TRUE) {
-            ClActor_SetVisible(sub->pokerusIcon, TRUE);
+            CellActor_SetVisible(sub->pokerusIcon, TRUE);
         } else {
-            ClActor_SetVisible(sub->pokerusIcon, FALSE);
+            CellActor_SetVisible(sub->pokerusIcon, FALSE);
         }
     }
 
     {
         VecFx32 offset = { 0, 0, 0 };
 
-        MCSS_SetPositionOffset(sub->mcss[0], &offset);
-        MCSS_SetPositionOffset(sub->mcss[1], &offset);
+        MultiCellSprite_SetPositionOffset(sub->multiCellSprite[0], &offset);
+        MultiCellSprite_SetPositionOffset(sub->multiCellSprite[1], &offset);
     }
     sub->swipeX.count = 0;
     sub->swipeX.frames = 0;
@@ -419,77 +419,77 @@ void PokemonStatusSub_Draw(PStatusWork *wk, PStaSubWork *sub) {
 
 void PokemonStatusSub_Unload(PStatusWork *wk, PStaSubWork *sub) {
     if (wk->param->dataType == PSTATUS_DATA_PARTY) {
-        PokeParty_SetSlotExists(wk->param->party, wk->shownPartyIndex, sub->frontShown);
+        PokemonParty_SetSlotExists(wk->param->party, wk->shownPartyIndex, sub->frontShown);
     }
-    BmpWin_Free(sub->itemWindow);
-    BmpWin_Free(sub->nameWindow);
+    BmpWindow_Free(sub->itemWindow);
+    BmpWindow_Free(sub->nameWindow);
 }
 
 void PokemonStatusSub_Clear(PStatusWork *wk, PStaSubWork *sub) {
     PokemonStatusSub_RemoveSprites(wk, sub);
-    ClActor_SetVisible(sub->ballIcon, FALSE);
+    CellActor_SetVisible(sub->ballIcon, FALSE);
 }
 
 static void PokemonStatusSub_PrintInfo(PStatusWork *wk, PStaSubWork *sub, BoxPkm *pkm) {
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
-    StrBuf *str = GFL_StrBufCreate(32, wk->heapId);
-    StrBuf *name = GFL_StrBufCreate(32, wk->heapId);
+    StrBuf *str = GFL_StringBufCreate(32, wk->heapId);
+    StrBuf *name = GFL_StringBufCreate(32, wk->heapId);
     StrBuf *format;
     u32 sex;
 
     PML_PkmGetParam(pkm, PKM_PARAM_NICKNAME, name);
-    GFL_WordSetSetStrbuf(wordSet, 0, name, 0, 1, 2);
-    format = GFL_MsgDataLoadStrbufNew(wk->msgData, 0);
-    GFL_WordSetFormatStrbuf(wordSet, str, format);
-    PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(sub->nameWindow), 25, 1, str, wk->font,
+    GFL_WordSetSetStringBuffer(wordSet, 0, name, 0, 1, 2);
+    format = GFL_MessageDataLoadStringBufferNew(wk->msgData, 0);
+    GFL_WordSetFormatStringBuffer(wordSet, str, format);
+    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(sub->nameWindow), 25, 1, str, wk->font,
                           PRINT_COLOR(1, 2, 0));
-    GFL_StrBufFree(name);
-    GFL_StrBufFree(format);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(name);
+    GFL_StringBufFree(format);
+    GFL_StringBufFree(str);
     GFL_WordSetSystemFree(wordSet);
 
     if (wk->isEgg == FALSE && PML_PkmGetParam(pkm, PKM_PARAM_SHOW_SEX, NULL) == TRUE) {
         sex = PML_PkmGetParam(pkm, PKM_PARAM_SEX, NULL);
         if (sex == GENDER_MALE) {
-            str = GFL_MsgDataLoadStrbufNew(wk->msgData, 1);
-            PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(sub->nameWindow), 89, 1, str, wk->font,
+            str = GFL_MessageDataLoadStringBufferNew(wk->msgData, 1);
+            PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(sub->nameWindow), 89, 1, str, wk->font,
                                   PRINT_COLOR(5, 6, 0));
-            GFL_StrBufFree(str);
+            GFL_StringBufFree(str);
         } else if (sex == GENDER_FEMALE) {
-            str = GFL_MsgDataLoadStrbufNew(wk->msgData, 2);
-            PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(sub->nameWindow), 89, 1, str, wk->font,
+            str = GFL_MessageDataLoadStringBufferNew(wk->msgData, 2);
+            PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(sub->nameWindow), 89, 1, str, wk->font,
                                   PRINT_COLOR(3, 4, 0));
-            GFL_StrBufFree(str);
+            GFL_StringBufFree(str);
         }
     }
 
     if (wk->isEgg == FALSE) {
         wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
-        str = GFL_StrBufCreate(16, wk->heapId);
+        str = GFL_StringBufCreate(16, wk->heapId);
         WordSetNumber(wordSet, 0, PML_PkmGetLevel(pkm), 3, 0, 1);
-        format = GFL_MsgDataLoadStrbufNew(wk->msgData, 3);
-        GFL_WordSetFormatStrbuf(wordSet, str, format);
-        PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(sub->nameWindow), 9, 17, str, wk->font,
+        format = GFL_MessageDataLoadStringBufferNew(wk->msgData, 3);
+        GFL_WordSetFormatStringBuffer(wordSet, str, format);
+        PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(sub->nameWindow), 9, 17, str, wk->font,
                               PRINT_COLOR(1, 2, 0));
-        GFL_StrBufFree(format);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(format);
+        GFL_StringBufFree(str);
         GFL_WordSetSystemFree(wordSet);
     }
 
-    str = GFL_MsgDataLoadStrbufNew(wk->msgData, 4);
-    PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(sub->itemWindow), 10, 1, str, wk->font,
+    str = GFL_MessageDataLoadStringBufferNew(wk->msgData, 4);
+    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(sub->itemWindow), 10, 1, str, wk->font,
                           PRINT_COLOR(1, 2, 0));
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
 
     wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
-    str = GFL_StrBufCreate(16, wk->heapId);
-    loadItemNameToStrbuf(wordSet, 0, PML_PkmGetParam(pkm, PKM_PARAM_ITEM, NULL));
-    format = GFL_MsgDataLoadStrbufNew(wk->msgData, 5);
-    GFL_WordSetFormatStrbuf(wordSet, str, format);
-    PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(sub->itemWindow), 6, 17, str, wk->font,
+    str = GFL_StringBufCreate(16, wk->heapId);
+    loadItemNameToStringBuffer(wordSet, 0, PML_PkmGetParam(pkm, PKM_PARAM_ITEM, NULL));
+    format = GFL_MessageDataLoadStringBufferNew(wk->msgData, 5);
+    GFL_WordSetFormatStringBuffer(wordSet, str, format);
+    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(sub->itemWindow), 6, 17, str, wk->font,
                           PRINT_COLOR(1, 2, 0));
-    GFL_StrBufFree(format);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(format);
+    GFL_StringBufFree(str);
     GFL_WordSetSystemFree(wordSet);
 }
 
@@ -539,7 +539,7 @@ static void PokemonStatusSub_UpdateAnim(PStatusWork *wk, PStaSubWork *sub) {
         break;
     case PSTA_SUB_ANIM_CIRCLE_END:
         if (PokemonStatusSub_AnimCircle(wk, sub, FALSE) == TRUE) {
-            MCSS_ResumeAnimation(sub->mcss[0]);
+            MultiCellSprite_ResumeAnimation(sub->multiCellSprite[0]);
             sub->anim = PSTA_SUB_ANIM_NONE;
         }
         break;
@@ -598,8 +598,8 @@ static BOOL PokemonStatusSub_AnimSwipeX(PStatusWork *wk, PStaSubWork *sub) {
         pos.x -= FX32_CONST(width - dist);
         break;
     }
-    MCSS_SetPosition(sub->mcss[0], &pos);
-    MCSS_SetPositionOffset(sub->mcss[0], &offset);
+    MultiCellSprite_SetPosition(sub->multiCellSprite[0], &pos);
+    MultiCellSprite_SetPositionOffset(sub->multiCellSprite[0], &offset);
     sub->animFrame++;
     if (sub->animFrame > 15) {
         sub->animFrame = 0;
@@ -621,7 +621,7 @@ static BOOL PokemonStatusSub_AnimSwipeY(PStatusWork *wk, PStaSubWork *sub) {
         offset.y = sin * 32 + FX32_CONST(wk->happiness >> 6);
         PokemonStatusSub_SetBounce(wk, sub, offset.y);
     }
-    MCSS_SetPositionOffset(sub->mcss[0], &offset);
+    MultiCellSprite_SetPositionOffset(sub->multiCellSprite[0], &offset);
     sub->animFrame++;
     if (sub->animFrame > 20) {
         sub->animFrame = 0;
@@ -676,8 +676,8 @@ static BOOL PokemonStatusSub_AnimCircle(PStatusWork *wk, PStaSubWork *sub, BOOL 
     }
     offset.y += FX32_CONST(sub->spinSpeed) / 16;
     PokemonStatusSub_SetBounce(wk, sub, offset.y);
-    MCSS_SetPositionOffset(sub->mcss[0], &offset);
-    MCSS_PauseAnimation(sub->mcss[0]);
+    MultiCellSprite_SetPositionOffset(sub->multiCellSprite[0], &offset);
+    MultiCellSprite_PauseAnimation(sub->multiCellSprite[0]);
     if (sub->spinSpeed == 0 && sub->spinTarget == 0) {
         return TRUE;
     }
@@ -771,9 +771,9 @@ static void PokemonStatusSub_HandleMarkings(PStatusWork *wk, PStaSubWork *sub) {
     PML_PkmSetParam(pkm, PKM_PARAM_MARKINGS, markings);
     for (i = 0; i < MARKING_COUNT; i++) {
         if (markings & bit) {
-            ClActor_SetSequence(sub->icons[i], i * 2 + 1);
+            CellActor_SetSequence(sub->icons[i], i * 2 + 1);
         } else {
-            ClActor_SetSequence(sub->icons[i], i * 2);
+            CellActor_SetSequence(sub->icons[i], i * 2);
         }
         bit <<= 1;
     }
@@ -902,36 +902,38 @@ static void PokemonStatusSub_CreateSprites(PStatusWork *wk, PStaSubWork *sub, Bo
     PartyPkm *pkm = PokemonStatus_GetPartyPkm(wk);
 
     PokemonStatusSub_AdjustForSpecies(wk, sub, &size, &scale);
-    sub->mcss[0] = MCSSSys_AddPartyPkm(wk->mcssSys, pkm, 0, FX32_CONST(216), FX32_CONST(72), 0);
-    MCSS_SetShadowAlpha(sub->mcss[0], 2);
-    MCSS_SetShadowRotX(sub->mcss[0], DEG_TO_IDX(300));
-    MCSS_SetShadowScale(sub->mcss[0], &scale);
-    MCSS_SetLoopAnimation(sub->mcss[0]);
-    MCSS_SetScaleOffset(sub->mcss[0], &size);
-    sub->mcss[1] = MCSSSys_AddPartyPkm(wk->mcssSys, pkm, 1, FX32_CONST(216), FX32_CONST(72), 0);
-    MCSS_SetShadowAlpha(sub->mcss[1], 2);
-    MCSS_SetShadowRotX(sub->mcss[1], DEG_TO_IDX(300));
-    MCSS_SetShadowScale(sub->mcss[1], &backScale);
-    MCSS_SetLoopAnimation(sub->mcss[1]);
-    MCSS_SetScaleOffset(sub->mcss[1], &size);
+    sub->multiCellSprite[0] =
+        MultiCellSpriteSystem_AddPartyPkm(wk->mcssSys, pkm, 0, FX32_CONST(216), FX32_CONST(72), 0);
+    MultiCellSprite_SetShadowAlpha(sub->multiCellSprite[0], 2);
+    MultiCellSprite_SetShadowRotX(sub->multiCellSprite[0], DEG_TO_IDX(300));
+    MultiCellSprite_SetShadowScale(sub->multiCellSprite[0], &scale);
+    MultiCellSprite_SetLoopAnimation(sub->multiCellSprite[0]);
+    MultiCellSprite_SetScaleOffset(sub->multiCellSprite[0], &size);
+    sub->multiCellSprite[1] =
+        MultiCellSpriteSystem_AddPartyPkm(wk->mcssSys, pkm, 1, FX32_CONST(216), FX32_CONST(72), 0);
+    MultiCellSprite_SetShadowAlpha(sub->multiCellSprite[1], 2);
+    MultiCellSprite_SetShadowRotX(sub->multiCellSprite[1], DEG_TO_IDX(300));
+    MultiCellSprite_SetShadowScale(sub->multiCellSprite[1], &backScale);
+    MultiCellSprite_SetLoopAnimation(sub->multiCellSprite[1]);
+    MultiCellSprite_SetScaleOffset(sub->multiCellSprite[1], &size);
     PokemonStatusSub_SetBounce(wk, sub, 0);
     PokemonStatusSub_SetSpritePosition(wk, sub, &pos);
     if (sub->frontShown == TRUE) {
-        MCSS_Show(sub->mcss[0]);
-        MCSS_Hide(sub->mcss[1]);
+        MultiCellSprite_Show(sub->multiCellSprite[0]);
+        MultiCellSprite_Hide(sub->multiCellSprite[1]);
     } else {
-        MCSS_Show(sub->mcss[1]);
-        MCSS_Hide(sub->mcss[0]);
+        MultiCellSprite_Show(sub->multiCellSprite[1]);
+        MultiCellSprite_Hide(sub->multiCellSprite[0]);
     }
 }
 
 static void PokemonStatusSub_RemoveSprites(PStatusWork *wk, PStaSubWork *sub) {
-    MCSS_Hide(sub->mcss[0]);
-    MCSS_Hide(sub->mcss[1]);
-    MCSSSys_Remove(wk->mcssSys, sub->mcss[0]);
-    MCSSSys_Remove(wk->mcssSys, sub->mcss[1]);
-    sub->mcss[0] = NULL;
-    sub->mcss[1] = NULL;
+    MultiCellSprite_Hide(sub->multiCellSprite[0]);
+    MultiCellSprite_Hide(sub->multiCellSprite[1]);
+    MultiCellSpriteSystem_Remove(wk->mcssSys, sub->multiCellSprite[0]);
+    MultiCellSpriteSystem_Remove(wk->mcssSys, sub->multiCellSprite[1]);
+    sub->multiCellSprite[0] = NULL;
+    sub->multiCellSprite[1] = NULL;
 }
 
 static void PokemonStatusSub_SetBounce(PStatusWork *wk, PStaSubWork *sub, fx32 bounce) {
@@ -947,8 +949,8 @@ static void PokemonStatusSub_SetSpritePosition(PStatusWork *wk, PStaSubWork *sub
     VecFx32 sum;
 
     VEC_Add(pos, &sub->bounceOffset, &sum);
-    MCSS_SetShadowOffset(sub->mcss[0], &sum);
-    MCSS_SetShadowOffset(sub->mcss[1], &sum);
+    MultiCellSprite_SetShadowOffset(sub->multiCellSprite[0], &sum);
+    MultiCellSprite_SetShadowOffset(sub->multiCellSprite[1], &sum);
 }
 
 static void PokemonStatusSub_AdjustForSpecies(PStatusWork *wk, PStaSubWork *sub, VecFx32 *size, VecFx32 *scale) {

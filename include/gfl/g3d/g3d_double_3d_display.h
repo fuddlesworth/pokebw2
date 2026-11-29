@@ -10,7 +10,7 @@
 void GFL_G3DDual3DInit(HeapID heapId);
 void GFL_G3DDual3DFree(void);
 // Whether the main engine renders to the bottom screen this frame
-BOOL GFL_G3DDual3DGetRenderDisp(void);
+BOOL GFL_G3DDual3DGetRenderDisplay(void);
 void GFL_G3DDual3DRaiseNeedRenderFlag(void);
 void GFL_G3DDual3DExecVBlank(void);
 

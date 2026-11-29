@@ -16,11 +16,11 @@
 // What the screen does
 enum {
     // Sends the player's record and team of the last Wi-Fi train
-    WIFI_BSUBWAY_MODE_UPLOAD,
+    WIFI_BATTLE_SUBWAY_MODE_UPLOAD,
     // Downloads the trainers of a train of the player's rank, to challenge it
-    WIFI_BSUBWAY_MODE_DOWNLOAD_TRAIN,
+    WIFI_BATTLE_SUBWAY_MODE_DOWNLOAD_TRAIN,
     // Downloads the leaders of a train of any rank, to look at them
-    WIFI_BSUBWAY_MODE_DOWNLOAD_LEADERS,
+    WIFI_BATTLE_SUBWAY_MODE_DOWNLOAD_LEADERS,
 };
 
 // How the screen ended

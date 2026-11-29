@@ -41,7 +41,7 @@ static int findFriendData(DWCFriendData *friendData, int *index) {
     int i;
     DWCUserData *userData = (DWCUserData *)GFL_NetGetUserData();
     DWCFriendData *friends = (DWCFriendData *)GFL_NetGetFriendData();
-    int count = GflNet_GetFriendListNum();
+    int count = GflNet_GetFriendListNumber();
 
     *index = -1;
     if (!DWC_IsValidFriendData(friendData)) {
@@ -110,10 +110,10 @@ BOOL DWCFriend_UpdateFriendData(DWCFriendData *friendData) {
 
 static void setFriendInfo(WifiList *wifiList, PlayerInfo *info, u32 index, u32 heapId, BOOL setName) {
     if (setName) {
-        StrBuf *name = copyTrainerNameToNewStrbuf(info->name, heapId);
+        StrBuf *name = copyTrainerNameToNewStringBuffer(info->name, heapId);
 
         WifiList_StoreFriendName(wifiList, index, name);
-        GFL_StrBufFree(name);
+        GFL_StringBufFree(name);
     }
     WifiList_SetFriendParam(wifiList, index, WIFI_LIST_FRIEND_GENDER, getTrainerGender(info));
     WifiList_SetFriendParam(wifiList, index, WIFI_LIST_FRIEND_ID, getIDAsUInt(info));

@@ -36,7 +36,7 @@ typedef struct {
     u8 bottom;
 } ResearchRect;
 
-// A cell actor of a screen: what goes in its ClActorSetup, its unit, and the indices of its resources in the screen's
+// A cell actor of a screen: what goes in its CellActorSetup, its unit, and the indices of its resources in the screen's
 // table
 typedef struct {
     s16 x;

@@ -24,8 +24,8 @@ struct SpinTradeCallWork {
     SpinTradeProcWork *g2p;
     GameData *gameData;
     u32 padding14;
-    PokeListParam *pokeList;
-    PStatusParam *pokemonStatus;
+    PokemonListParam *pokemonList;
+    PokemonStatusParam *pokemonStatus;
     GameProcManager *procManager;
 };
 
@@ -48,7 +48,7 @@ static SpinTradeProcWork *SpinTradeProcWork_Create(SpinTradeParam *param, u32 he
 static void SpinTradeProcWork_Free(SpinTradeProcWork *g2p);
 static BOOL SpinTradeProcWork_IsReceiptDone(SpinTradeProcWork *g2p);
 static BOOL SpinTradeSequence_StartReceipt(SpinTradeCallWork *wk);
-static PokeListParam *SpinTrade_CreatePokemonListParam(SpinTradeCallWork *wk, u32 mode, u32 index);
+static PokemonListParam *SpinTrade_CreatePokemonListParam(SpinTradeCallWork *wk, u32 mode, u32 index);
 static BOOL SpinTradeSequence_WaitReceipt(SpinTradeCallWork *wk);
 static BOOL SpinTradeSequence_WaitPokemonList(SpinTradeCallWork *wk);
 static BOOL SpinTradeSequence_WaitPokemonStatus(SpinTradeCallWork *wk);
@@ -93,7 +93,7 @@ static BOOL SpinTradeProc_Init(GameProc *proc, u32 *state, void *param, void *wo
 static BOOL SpinTradeProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
     SpinTradeCallWork *wk = work;
 
-    switch (GFL_ProcMgrUpdate(wk->procManager)) {
+    switch (GFL_ProcManagerUpdate(wk->procManager)) {
     case PROCMGR_DONE:
         if (sSpinTradeSequenceFuncs[wk->seq](wk) == TRUE) {
             return TRUE;
@@ -142,16 +142,16 @@ static BOOL SpinTradeSequence_StartReceipt(SpinTradeCallWork *wk) {
     return FALSE;
 }
 
-static PokeListParam *SpinTrade_CreatePokemonListParam(SpinTradeCallWork *wk, u32 mode, u32 index) {
-    PokeListParam *pokeList;
+static PokemonListParam *SpinTrade_CreatePokemonListParam(SpinTradeCallWork *wk, u32 mode, u32 index) {
+    PokemonListParam *pokemonList;
     int i;
 
-    pokeList = PokeListParam_Create(wk->gameData, mode, GameData_GetParty(wk->gameData), HEAPID_GAMEEVENT);
-    pokeList->index = index;
-    for (i = 0; i < PokeParty_GetPkmCount(pokeList->party); i++) {
-        PokeParty_GetPkm(pokeList->party, i);
+    pokemonList = PokemonListParam_Create(wk->gameData, mode, GameData_GetParty(wk->gameData), HEAPID_GAMEEVENT);
+    pokemonList->index = index;
+    for (i = 0; i < PokemonParty_GetPkmCount(pokemonList->party); i++) {
+        PokemonParty_GetPkm(pokemonList->party, i);
     }
-    return pokeList;
+    return pokemonList;
 }
 
 static BOOL SpinTradeSequence_WaitReceipt(SpinTradeCallWork *wk) {
@@ -159,8 +159,8 @@ static BOOL SpinTradeSequence_WaitReceipt(SpinTradeCallWork *wk) {
         wk->seq = SPIN_TRADE_SEQUENCE_END;
     } else {
         GflNet_SetAutoExit(TRUE);
-        wk->pokeList = SpinTrade_CreatePokemonListParam(wk, SPIN_TRADE_PARTY_LIST_MODE, 0);
-        QueueGameProc(wk->procManager, OVERLAY_ID(165), &POKELIST_PROC_FUNCTIONS, wk->pokeList);
+        wk->pokemonList = SpinTrade_CreatePokemonListParam(wk, SPIN_TRADE_PARTY_LIST_MODE, 0);
+        QueueGameProc(wk->procManager, OVERLAY_ID(165), &PARTY_LIST_PROC_FUNCTIONS, wk->pokemonList);
         wk->g2p->state = SPIN_TRADE_PROC_STATE_POKEMON_LIST;
         wk->seq = SPIN_TRADE_SEQUENCE_WAIT_POKEMON_LIST;
     }
@@ -168,28 +168,28 @@ static BOOL SpinTradeSequence_WaitReceipt(SpinTradeCallWork *wk) {
 }
 
 static BOOL SpinTradeSequence_WaitPokemonList(SpinTradeCallWork *wk) {
-    u32 result = wk->pokeList->result;
-    u32 index = wk->pokeList->index;
+    u32 result = wk->pokemonList->result;
+    u32 index = wk->pokemonList->index;
 
-    GFL_HeapFree(wk->pokeList);
-    if (result == POKELIST_RESULT_SUMMARY) {
+    GFL_HeapFree(wk->pokemonList);
+    if (result == PARTY_LIST_RESULT_SUMMARY) {
         PokeDexSave *pokedex;
         PokeParty *party;
 
         GetGameDataPlayerInfo(wk->gameData);
         pokedex = GameData_GetPokedex(wk->gameData);
-        wk->pokemonStatus = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PStatusParam), FALSE, "guru2.c", 0x147);
-        MI_CpuFill8(wk->pokemonStatus, 0, sizeof(PStatusParam));
+        wk->pokemonStatus = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PokemonStatusParam), FALSE, "guru2.c", 0x147);
+        MI_CpuFill8(wk->pokemonStatus, 0, sizeof(PokemonStatusParam));
         party = GameData_GetParty(wk->gameData);
         wk->pokemonStatus->party = party;
         wk->pokemonStatus->gameData = wk->gameData;
         wk->pokemonStatus->dataType = PSTATUS_DATA_PARTY;
-        wk->pokemonStatus->partyCount = PokeParty_GetPkmCount(party);
+        wk->pokemonStatus->partyCount = PokemonParty_GetPkmCount(party);
         wk->pokemonStatus->partyIndex = 0;
         wk->pokemonStatus->mode = PSTATUS_MODE_1;
         wk->pokemonStatus->move = 0;
         wk->pokemonStatus->page = PSTATUS_PAGE_INFO;
-        wk->pokemonStatus->isNationalDex = PokeDex_IsNationalObtained(pokedex);
+        wk->pokemonStatus->isNationalDex = PokemonDex_IsNationalObtained(pokedex);
         wk->partyIndex = index;
         wk->pokemonStatus->partyIndex = index;
         QueueGameProc(wk->procManager, OVERLAY_ID(207), &PSTATUS_PROC_FUNCTIONS, wk->pokemonStatus);
@@ -207,8 +207,8 @@ static BOOL SpinTradeSequence_WaitPokemonStatus(SpinTradeCallWork *wk) {
     u8 index = wk->pokemonStatus->partyIndex;
 
     GFL_HeapFree(wk->pokemonStatus);
-    wk->pokeList = SpinTrade_CreatePokemonListParam(wk, SPIN_TRADE_PARTY_LIST_MODE, index);
-    QueueGameProc(wk->procManager, OVERLAY_ID(165), &POKELIST_PROC_FUNCTIONS, wk->pokeList);
+    wk->pokemonList = SpinTrade_CreatePokemonListParam(wk, SPIN_TRADE_PARTY_LIST_MODE, index);
+    QueueGameProc(wk->procManager, OVERLAY_ID(165), &PARTY_LIST_PROC_FUNCTIONS, wk->pokemonList);
     wk->seq = SPIN_TRADE_SEQUENCE_WAIT_POKEMON_LIST;
     return FALSE;
 }

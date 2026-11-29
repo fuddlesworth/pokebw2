@@ -35,12 +35,12 @@ static const s8 sFriendshipDeltas[FRIENDSHIP_REASON_COUNT][FRIENDSHIP_TIER_COUNT
 
 // clang-format on
 
-void FriendshipManagerCalc(PartyPkm *pkm, u32 reason, u16 zoneId, u16 heapId) {
+void FriendshipManagerCalculation(PartyPkm *pkm, u32 reason, u16 zoneId, u16 heapId) {
     happinessIncrement(pkm, sFriendshipDeltas[reason], zoneId, heapId);
 }
 
 // The change of an item's use, which the item's data holds
-void FriendshipManagerCalcItem(PartyPkm *pkm, u16 item, u16 zoneId, HeapID heapId) {
+void FriendshipManagerCalculationItem(PartyPkm *pkm, u16 item, u16 zoneId, HeapID heapId) {
     s8 deltas[FRIENDSHIP_TIER_COUNT];
     int i;
 
@@ -57,11 +57,11 @@ void happinessAdd(PartyPkm *pkm, u16 zoneId, HeapID heapId) {
     happinessIncrement(pkm, sFriendshipDeltas[FRIENDSHIP_REASON_WALK], zoneId, heapId);
 }
 
-void FriendshipManagerCalcParty(PokeParty *party, u16 zoneId, HeapID heapId) {
+void FriendshipManagerCalculationParty(PokeParty *party, u16 zoneId, HeapID heapId) {
     int i;
 
-    for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-        happinessIncrement(PokeParty_GetPkm(party, i), sFriendshipDeltas[FRIENDSHIP_REASON_LEVEL_UP_PARTY], zoneId,
+    for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
+        happinessIncrement(PokemonParty_GetPkm(party, i), sFriendshipDeltas[FRIENDSHIP_REASON_LEVEL_UP_PARTY], zoneId,
                            heapId);
     }
 }
@@ -73,14 +73,14 @@ static void happinessIncrement(PartyPkm *pkm, const s8 *deltas, u16 zoneId, Heap
     int delta;
     u16 placeName = ZoneData_GetPlaceNameID(zoneId);
     u8 tier = 0;
-    u16 species = PokeParty_GetParam(pkm, PKM_PARAM_LEGAL_SPECIES, NULL);
+    u16 species = PokemonParty_GetParam(pkm, PKM_PARAM_LEGAL_SPECIES, NULL);
     u8 holdEffect;
 
     if (species == 0 || species == SPECIES_EGG) {
         return;
     }
-    holdEffect = GetItemParam(PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL), ITEM_PARAM_HOLD_EFFECT, heapId);
-    friendship = PokeParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL);
+    holdEffect = GetItemParam(PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL), ITEM_PARAM_HOLD_EFFECT, heapId);
+    friendship = PokemonParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL);
     if (friendship >= FRIENDSHIP_TIER_2) {
         tier++;
     }
@@ -88,10 +88,10 @@ static void happinessIncrement(PartyPkm *pkm, const s8 *deltas, u16 zoneId, Heap
         tier++;
     }
     delta = deltas[tier];
-    if (delta > 0 && PokeParty_GetParam(pkm, PKM_PARAM_POKEBALL, NULL) == ITEM_LUXURY_BALL) {
+    if (delta > 0 && PokemonParty_GetParam(pkm, PKM_PARAM_POKEBALL, NULL) == ITEM_LUXURY_BALL) {
         delta++;
     }
-    if (placeName != 0 && delta > 0 && placeName == PokeParty_GetParam(pkm, PKM_PARAM_MET_LOCATION, NULL)) {
+    if (placeName != 0 && delta > 0 && placeName == PokemonParty_GetParam(pkm, PKM_PARAM_MET_LOCATION, NULL)) {
         delta++;
     }
     if (delta > 0 && holdEffect == HOLD_EFFECT_FRIENDSHIP_UP) {
@@ -104,5 +104,5 @@ static void happinessIncrement(PartyPkm *pkm, const s8 *deltas, u16 zoneId, Heap
     if (friendship > FRIENDSHIP_MAX) {
         friendship = FRIENDSHIP_MAX;
     }
-    PokeParty_SetParam(pkm, PKM_PARAM_HAPPINESS, friendship);
+    PokemonParty_SetParam(pkm, PKM_PARAM_HAPPINESS, friendship);
 }

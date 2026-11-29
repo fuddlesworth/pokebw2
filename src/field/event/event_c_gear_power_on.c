@@ -34,13 +34,13 @@ static GameEventReturnCode EventCGearPowerOn_Callback(GameEvent *event, u32 *sta
 
     switch (*state) {
     case CGEAR_POWER_ON_STEP_STOP_COMM:
-        if (GameCommSys_BootCheck(comm)) {
-            GameCommSys_ExitReq(comm);
+        if (GameCommSystem_BootCheck(comm)) {
+            GameCommSystem_ExitRequest(comm);
         }
         (*state)++;
         break;
     case CGEAR_POWER_ON_STEP_WAIT_COMM_EXIT:
-        if (!GameCommSys_BootCheck(comm)) {
+        if (!GameCommSystem_BootCheck(comm)) {
             GSYS_SetCGearOn(gsys, 0);
             (*state)++;
         }

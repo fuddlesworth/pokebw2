@@ -71,8 +71,8 @@ typedef struct {
     u8 laneCount;
     u8 objCodeCount;
     u16 objCodes[4];
-    // The balloons show messages msgBase to msgBase + msgCount - 1
-    u8 msgBase;
+    // The balloons show messages messageBase to messageBase + msgCount - 1
+    u8 messageBase;
     u8 msgCount;
     // The frames that a passer-by takes for a step
     u8 stepFrames;
@@ -156,10 +156,10 @@ static void Passerby_StartTalker(CasteliaRushPasserby *passerby);
 static void Passerby_UpdateWalker(CasteliaRushPasserby *passerby, MMSys *actorSys, FieldPlayer *player);
 static void Passerby_UpdateTalker(CasteliaRushPasserby *passerby, MMSys *actorSys, FieldPlayer *player);
 static BOOL Passerby_FindActorAhead(CasteliaRushPasserby *passerby, MMSys *actorSys, FieldActor **found,
-                                    u16 maxDistance, u16 minDist);
+                                    u16 maxDistance, u16 minDistance);
 static BOOL Passerby_IsActorAhead(const CasteliaRushPasserby *passerby, FieldActor *actor, u16 maxDistance,
-                                  u16 minDist);
-static BOOL IsPositionAhead(s16 x, s16 z, s16 otherX, s16 otherZ, u16 maxDistance, u16 minDist, u16 dir);
+                                  u16 minDistance);
+static BOOL IsPositionAhead(s16 x, s16 z, s16 otherX, s16 otherZ, u16 maxDistance, u16 minDistance, u16 dir);
 static void CasteliaRushBalloons_Init(CasteliaRushBalloons *balloons, FieldMsgBG *messageBGSystem,
                                       const CasteliaRushConfig *config, u16 dayPeriod, HeapID heapId);
 static void CasteliaRushBalloons_Free(CasteliaRushBalloons *balloons);
@@ -167,7 +167,7 @@ static void CasteliaRushBalloons_Clear(CasteliaRushBalloons *balloons);
 static void CasteliaRushBalloons_Update(CasteliaRushBalloons *balloons, const CasteliaRushConfig *config, Field *field);
 static void CasteliaRushBalloon_Init(CasteliaRushBalloon *balloon, u16 index);
 static void CasteliaRushBalloon_Show(CasteliaRushBalloon *balloon, FieldMsgBG *messageBGSystem, MsgData *msgData,
-                                     u32 msgBase, u32 msgCount);
+                                     u32 messageBase, u32 msgCount);
 static void CasteliaRushBalloon_Update(CasteliaRushBalloon *balloon, FieldMsgBG *messageBGSystem);
 static void CasteliaRushBalloon_Reset(CasteliaRushBalloon *balloon);
 static void CasteliaRushBalloon_Hide(CasteliaRushBalloon *balloon, FieldMsgBG *messageBGSystem);
@@ -191,7 +191,7 @@ static void CasteliaRush_Init(FieldAsyncProc *proc, Field *field, void *data) {
     CasteliaRush *rush = data;
     HeapID heapId;
     int i;
-    FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(field);
+    FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(field);
     GameData *gameData = GSYS_GetGameData(Field_GetGameSystem(field));
     u16 zoneId;
     u16 dayPeriod;
@@ -262,24 +262,24 @@ static const CasteliaRushPasserby *CasteliaRush_FindTalkerAhead(const CasteliaRu
     int i;
     s16 dx;
     s16 dz;
-    s16 dirX;
+    s16 directionX;
     s16 directionZ;
 
     switch (dir) {
     case DIR_UP:
-        dirX = 0;
+        directionX = 0;
         directionZ = -1;
         break;
     case DIR_DOWN:
-        dirX = 0;
+        directionX = 0;
         directionZ = 1;
         break;
     case DIR_RIGHT:
-        dirX = 1;
+        directionX = 1;
         directionZ = 0;
         break;
     case DIR_LEFT:
-        dirX = -1;
+        directionX = -1;
         directionZ = 0;
         break;
     }
@@ -287,8 +287,8 @@ static const CasteliaRushPasserby *CasteliaRush_FindTalkerAhead(const CasteliaRu
     *occupied = FALSE;
     for (i = 0; i < PASSERBY_COUNT; i++) {
         if (rush->passersby[i].active && rush->passersby[i].type == PASSERBY_TALKER) {
-            s16 actorX = GetGPosX(rush->passersby[i].actor);
-            s16 actorZ = GetGPosZ(rush->passersby[i].actor);
+            s16 actorX = GetGPositionX(rush->passersby[i].actor);
+            s16 actorZ = GetGPositionZ(rush->passersby[i].actor);
 
             dx = actorX - x;
             dz = actorZ - z;
@@ -302,7 +302,7 @@ static const CasteliaRushPasserby *CasteliaRush_FindTalkerAhead(const CasteliaRu
                 *occupied = TRUE;
                 return &rush->passersby[i];
             }
-            if (dx == dirX && dz == directionZ) {
+            if (dx == directionX && dz == directionZ) {
                 return &rush->passersby[i];
             }
         }
@@ -362,10 +362,10 @@ static void Passerby_Start(CasteliaRushPasserby *passerby, MMSys *actorSys, Fiel
     passerby->active = TRUE;
     SetActorHidden(passerby->actor, FALSE);
     npc = sPasserbyTemplate;
-    npc.modelId = FldAct_GetObjCode(passerby->actor);
+    npc.modelId = FieldActor_GetObjCode(passerby->actor);
     npc.direction = dir;
     npc.uid = passerby->id;
-    ZoneNPC_SetGridPos(&npc, x, z, 0);
+    ZoneNPC_SetGridPosition(&npc, x, z, 0);
     FieldActor_Transplant(passerby->actor, &npc);
     passerby->type = type;
     passerby->dir = dir;
@@ -398,9 +398,9 @@ static void Passerby_End(CasteliaRushPasserby *passerby) {
 // Steps aside from an actor in the way, keeping the direction of the last step aside, and turning back at the lane's
 // edges
 static void Passerby_StepAside(CasteliaRushPasserby *passerby, FieldActor *obstacle) {
-    u16 dir = GetActorFaceDir(obstacle);
-    s16 x = GetGPosX(passerby->actor);
-    s16 z = GetGPosZ(passerby->actor);
+    u16 dir = GetActorFaceDirection(obstacle);
+    s16 x = GetGPositionX(passerby->actor);
+    s16 z = GetGPositionZ(passerby->actor);
 
     if (passerby->dodging) {
         dir = passerby->dodgeDirection;
@@ -425,13 +425,13 @@ static void Passerby_StepAside(CasteliaRushPasserby *passerby, FieldActor *obsta
             dir = GetInverseDirection(dir);
         }
     }
-    FldAct_SetAcmd(passerby->actor, passerby->walkActionCommand + dir);
+    FieldActor_SetActionCommand(passerby->actor, passerby->walkActionCommand + dir);
     passerby->dodging = TRUE;
     passerby->dodgeDirection = dir;
 }
 
 static void CasteliaRushConfig_Load(CasteliaRushConfig *config, u16 dayPeriod, u16 zoneId, HeapID heapId) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_CASTELIA_RUSH, HEAPID_TAIL(heapId));
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_CASTELIA_RUSH, HEAPID_TAIL(heapId));
     u32 *zones = GFL_ArcToolReadHeapNew(arc, CASTELIA_RUSH_FILE_ZONES, HEAPID_TAIL(heapId));
     u32 count = GFL_ArcToolGetDataLength(arc, CASTELIA_RUSH_FILE_ZONES) / sizeof(u32);
     u32 file;
@@ -573,7 +573,7 @@ static void Passerby_UpdateWalker(CasteliaRushPasserby *passerby, MMSys *actorSy
 
     switch (passerby->state) {
     case PASSERBY_STATE_WAIT:
-        if (!FldAct_CheckAcmdEnd(passerby->actor)) {
+        if (!FieldActor_CheckActionCommandEnd(passerby->actor)) {
             break;
         }
         passerby->state++;
@@ -585,7 +585,7 @@ static void Passerby_UpdateWalker(CasteliaRushPasserby *passerby, MMSys *actorSy
         if (Passerby_FindActorAhead(passerby, actorSys, &obstacle, 2, 0)) {
             Passerby_StepAside(passerby, obstacle);
         } else {
-            FldAct_SetAcmd(passerby->actor, passerby->walkActionCommand + passerby->dir);
+            FieldActor_SetActionCommand(passerby->actor, passerby->walkActionCommand + passerby->dir);
             passerby->steps--;
         }
         passerby->state = PASSERBY_STATE_WAIT;
@@ -601,7 +601,7 @@ static void Passerby_UpdateTalker(CasteliaRushPasserby *passerby, MMSys *actorSy
 
     switch (passerby->state) {
     case PASSERBY_STATE_WAIT:
-        if (!FldAct_CheckAcmdEnd(passerby->actor)) {
+        if (!FieldActor_CheckActionCommandEnd(passerby->actor)) {
             break;
         }
         passerby->state++;
@@ -619,7 +619,7 @@ static void Passerby_UpdateTalker(CasteliaRushPasserby *passerby, MMSys *actorSy
             SetActorSCRID(passerby->actor, SCRID_PASSERBY_NONE);
             Passerby_StopTalker(passerby);
         } else {
-            FldAct_SetAcmd(passerby->actor, passerby->walkActionCommand + passerby->dir);
+            FieldActor_SetActionCommand(passerby->actor, passerby->walkActionCommand + passerby->dir);
             passerby->steps--;
             SetActorSCRID(passerby->actor, SCRID_PASSERBY_NONE);
         }
@@ -633,13 +633,13 @@ static void Passerby_UpdateTalker(CasteliaRushPasserby *passerby, MMSys *actorSy
 
 // The first other visible actor ahead of the passer-by
 static BOOL Passerby_FindActorAhead(CasteliaRushPasserby *passerby, MMSys *actorSys, FieldActor **found,
-                                    u16 maxDistance, u16 minDist) {
+                                    u16 maxDistance, u16 minDistance) {
     u32 index = 0;
     FieldActor *actor;
 
     while (NextActor(actorSys, &actor, &index) == TRUE) {
         if (passerby->actor != actor && !CheckActorFlag(actor, 0x80) && !IsActorHidden(actor) &&
-            Passerby_IsActorAhead(passerby, actor, maxDistance, minDist)) {
+            Passerby_IsActorAhead(passerby, actor, maxDistance, minDistance)) {
             *found = actor;
             return TRUE;
         }
@@ -647,22 +647,22 @@ static BOOL Passerby_FindActorAhead(CasteliaRushPasserby *passerby, MMSys *actor
     return FALSE;
 }
 
-// Whether the actor or its starting place is ahead of the passer-by, between minDist and maxDistance tiles
+// Whether the actor or its starting place is ahead of the passer-by, between minDistance and maxDistance tiles
 static BOOL Passerby_IsActorAhead(const CasteliaRushPasserby *passerby, FieldActor *actor, u16 maxDistance,
-                                  u16 minDist) {
-    s16 actorX = GetGPosX(actor);
-    s16 actorZ = GetGPosZ(actor);
-    s16 x = GetGPosX(passerby->actor);
-    s16 z = GetGPosZ(passerby->actor);
+                                  u16 minDistance) {
+    s16 actorX = GetGPositionX(actor);
+    s16 actorZ = GetGPositionZ(actor);
+    s16 x = GetGPositionX(passerby->actor);
+    s16 z = GetGPositionZ(passerby->actor);
 
-    if (IsPositionAhead(x, z, actorX, actorZ, maxDistance, minDist, passerby->dir)) {
+    if (IsPositionAhead(x, z, actorX, actorZ, maxDistance, minDistance, passerby->dir)) {
         return TRUE;
     }
     return IsPositionAhead(x, z, FieldActor_GetInitGPositionX(actor), FieldActor_GetInitGPositionZ(actor), maxDistance,
-                           minDist, passerby->dir);
+                           minDistance, passerby->dir);
 }
 
-static BOOL IsPositionAhead(s16 x, s16 z, s16 otherX, s16 otherZ, u16 maxDistance, u16 minDist, u16 dir) {
+static BOOL IsPositionAhead(s16 x, s16 z, s16 otherX, s16 otherZ, u16 maxDistance, u16 minDistance, u16 dir) {
     int ahead;
     int side;
 
@@ -685,7 +685,7 @@ static BOOL IsPositionAhead(s16 x, s16 z, s16 otherX, s16 otherZ, u16 maxDistanc
         break;
     }
 
-    if (ahead <= maxDistance && ahead >= minDist && side == 0) {
+    if (ahead <= maxDistance && ahead >= minDistance && side == 0) {
         return TRUE;
     }
     return FALSE;
@@ -698,7 +698,7 @@ static void CasteliaRushBalloons_Init(CasteliaRushBalloons *balloons, FieldMsgBG
 
     balloons->timer = 0;
     balloons->interval = rand % config->intervals[dayPeriod] + BALLOON_FRAMES;
-    balloons->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10350, heapId);
+    balloons->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10350, heapId);
     balloons->messageBGSystem = messageBGSystem;
     balloons->next = rand % BALLOON_COUNT;
     for (i = 0; i < BALLOON_COUNT; i++) {
@@ -713,7 +713,7 @@ static void CasteliaRushBalloons_Free(CasteliaRushBalloons *balloons) {
         CasteliaRushBalloon_Hide(&balloons->balloons[i], balloons->messageBGSystem);
     }
     balloons->messageBGSystem = NULL;
-    GFL_MsgDataFree(balloons->msgData);
+    GFL_MessageDataFree(balloons->msgData);
     balloons->msgData = NULL;
 }
 
@@ -735,7 +735,7 @@ static void CasteliaRushBalloons_Update(CasteliaRushBalloons *balloons, const Ca
         balloons->timer++;
         if (balloons->timer >= balloons->interval) {
             CasteliaRushBalloon_Show(&balloons->balloons[balloons->next], balloons->messageBGSystem, balloons->msgData,
-                                     config->msgBase, config->msgCount);
+                                     config->messageBase, config->msgCount);
             balloons->timer = 0;
             balloons->next = (balloons->next + 1) % BALLOON_COUNT;
             balloons->interval = rand % config->intervals[dayPeriod] + BALLOON_FRAMES;
@@ -759,12 +759,12 @@ static void CasteliaRushBalloon_Init(CasteliaRushBalloon *balloon, u16 index) {
 }
 
 static void CasteliaRushBalloon_Show(CasteliaRushBalloon *balloon, FieldMsgBG *messageBGSystem, MsgData *msgData,
-                                     u32 msgBase, u32 msgCount) {
+                                     u32 messageBase, u32 msgCount) {
     u32 rand = GFL_RandomLC(0);
 
     balloon->active = TRUE;
     balloon->timer = 0;
-    MessageBGPrinter_AddSubMessageWindowMessage(messageBGSystem, msgData, msgBase + rand % msgCount, balloon->index,
+    MessageBGPrinter_AddSubMessageWindowMessage(messageBGSystem, msgData, messageBase + rand % msgCount, balloon->index,
                                                 balloon->x, balloon->y, 8, 2);
 }
 

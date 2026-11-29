@@ -136,7 +136,7 @@ static void AspertiaCity_LoadBG(GimmickWork *work) {
     ArcTool *arc;
 
     heapId = Field_GetHeapID(work->field);
-    GFL_BGSysReleaseBG(GIMMICK_BG);
+    GFL_BGSystemReleaseBG(GIMMICK_BG);
     {
         BGSetup setup = { 0,
                           0,
@@ -152,19 +152,19 @@ static void AspertiaCity_LoadBG(GimmickWork *work) {
                           GX_BG_AREAOVER_XLU,
                           FALSE };
 
-        GFL_BGSysCreateBG(GIMMICK_BG, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(GIMMICK_BG, &setup, BGMODE_TEXT);
     }
-    arc = GFL_ArcSysCreateFileHandle(ARCID_GIMMICK, HEAPID_TAIL(heapId));
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_GIMMICK, HEAPID_TAIL(heapId));
     GFL_G2DIOLoadArcNCLRDefault(arc, GIMMICK_BG_NCLR, 0, 0, 0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 6, GIMMICK_BG, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 7, GIMMICK_BG, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 6, GIMMICK_BG, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 7, GIMMICK_BG, 0, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
-    GFL_BGSysLoadScr(GIMMICK_BG);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG3, TRUE);
+    GFL_BGSystemLoadScript(GIMMICK_BG);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG3, TRUE);
 }
 
 static void AspertiaCity_FreeBG(GimmickWork *work) {
-    GFL_BGSysReleaseBG(GIMMICK_BG);
+    GFL_BGSystemReleaseBG(GIMMICK_BG);
 }
 
 // Loads the four models, hidden and with their animations stopped at their first frame
@@ -185,10 +185,10 @@ static void AspertiaCity_LoadModels(GimmickWork *work) {
         FieldExpObj_SetActorCulling(work->expObj, 0, i, 0);
         FieldExpObj_SetActorHidden(work->expObj, 0, i, TRUE);
         for (j = 0; j < count; j++) {
-            anm = FieldExpObj_GetAnmInfo(work->expObj, 0, i, j);
-            FieldExpObjAnm_SetLooped(anm, FALSE);
-            FieldExpObjAnm_SetPaused(anm, TRUE);
-            FieldExpObj_SetAnm(work->expObj, 0, i, j, FALSE);
+            anm = FieldExpObj_GetAnimInfo(work->expObj, 0, i, j);
+            FieldExpObjAnim_SetLooped(anm, FALSE);
+            FieldExpObjAnim_SetPaused(anm, TRUE);
+            FieldExpObj_SetAnim(work->expObj, 0, i, j, FALSE);
         }
     }
 }
@@ -210,10 +210,10 @@ static void AspertiaCity_ShowSeasonModel(FieldExpObjSystem *system, u8 season) {
     count = sAnimationCounts[season];
     FieldExpObj_SetActorHidden(system, 0, season, FALSE);
     for (i = 0; i < count; i++) {
-        anm = FieldExpObj_GetAnmInfo(system, 0, season, i);
-        FieldExpObj_SetAnm(system, 0, season, i, TRUE);
-        FieldExpObj_SetAnmFrame(system, 0, season, i, 0);
-        FieldExpObjAnm_SetLooped(anm, FALSE);
-        FieldExpObjAnm_SetPaused(anm, FALSE);
+        anm = FieldExpObj_GetAnimInfo(system, 0, season, i);
+        FieldExpObj_SetAnim(system, 0, season, i, TRUE);
+        FieldExpObj_SetAnimFrame(system, 0, season, i, 0);
+        FieldExpObjAnim_SetLooped(anm, FALSE);
+        FieldExpObjAnim_SetPaused(anm, FALSE);
     }
 }

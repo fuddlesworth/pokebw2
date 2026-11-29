@@ -3,7 +3,7 @@ InfraredCheck_WaitBusy kind:function(thumb,size=0x10) addr:0x0217ca64
 InfraredCheck_SetControl kind:function(thumb,size=0x10) addr:0x0217ca74
 InfraredCheck_SendByte kind:function(thumb,size=0x60) addr:0x0217ca84
 InfraredCheck_RecvByte kind:function(thumb,size=0x54) addr:0x0217cae4
-IrCheck_IsGenuineCard kind:function(thumb,size=0x16) addr:0x0217cb38
+InfraredCheck_IsGenuineCard kind:function(thumb,size=0x16) addr:0x0217cb38
 sLockId kind:data(any) addr:0x0217cb60
 sTransfer kind:bss addr:0x0217cb80
 sSendBuffer kind:bss addr:0x0217cb90

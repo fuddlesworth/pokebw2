@@ -19,10 +19,10 @@ BOOL UnionEffect_IsPlayerOnSpot(Field *field);
 int UnionEffect_GetKindStep(int activity);
 // Whether the beacon's player is one of the wifi list's friends
 BOOL UnionEffect_IsFriendBeacon(WifiList *wifiList, const UnionBeacon *beacon);
-UnionEffect *UnionEff_Create(HeapID heapId);
-void UnionEff_Free(UnionEffect *work);
-void UnionEff_Update(UnionEffect *work);
-void UnionEff_Draw(UnionEffect *work);
+UnionEffect *UnionEffect_Create(HeapID heapId);
+void UnionEffect_Free(UnionEffect *work);
+void UnionEffect_Update(UnionEffect *work);
+void UnionEffect_Draw(UnionEffect *work);
 // Focus on an actor
 void UnionEffect_AddFocus(UnionEffect *work, FieldActor *actor);
 // Put a mark over an actor, the played one when played is TRUE and else the friend one

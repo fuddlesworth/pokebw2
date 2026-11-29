@@ -140,7 +140,7 @@ BOOL ManualData_IsOpen(ManualData *data, u16 condition, GameData *gameData) {
         }
         break;
     case MANUAL_CONDITION_HABITAT_LIST:
-        if (PokeDex_IsHabitatListEnabled(GameData_GetPokedex(gameData)) == TRUE) {
+        if (PokemonDex_IsHabitatListEnabled(GameData_GetPokedex(gameData)) == TRUE) {
             open = TRUE;
         }
         break;

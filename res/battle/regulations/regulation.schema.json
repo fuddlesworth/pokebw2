@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "A battle regulation: res/battle/regulations/<n>.json",
-    "description": "Regulation n of ARCID_REGULATION (a/1/0/6; Regulation in regulation.h), which PokeRegulation_Load and PokeRegulation_LoadNew (poke_regulation.c) read by number, as the Union Room, the Wi-Fi and wireless battles, the Battle Subway and Pokéstar Studios (regulation 5) do, and which tools/data/regulation_data.py packs. A field the code doesn't read keeps its C name.",
+    "description": "Regulation n of ARCID_REGULATION (a/1/0/6; Regulation in regulation.h), which PokemonRegulation_Load and PokemonRegulation_LoadNew (poke_regulation.c) read by number, as the Union Room, the Wi-Fi and wireless battles, the Battle Subway and Pokéstar Studios (regulation 5) do, and which tools/data/regulation_data.py packs. A field the code doesn't read keeps its C name.",
     "type": "object",
     "additionalProperties": false,
     "required": [
@@ -38,7 +38,7 @@
         "name": {
             "type": "string",
             "pattern": "^BattleTypeNames_Text_",
-            "description": "The regulation's name, a message of res/text/system/battle_type_names.txt (makeStrbufLoadBattleTypeText)"
+            "description": "The regulation's name, a message of res/text/system/battle_type_names.txt (makeStringBufferLoadBattleTypeText)"
         },
         "unk1": {
             "type": "integer",

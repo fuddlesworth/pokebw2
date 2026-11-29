@@ -8,11 +8,11 @@
 
 static void BattleBagUi_SetCursorVisible(BBagWork *work, BOOL visible);
 static void BattleBagUi_PutCursor(BBagWork *work, int pos);
-static void BattleBagUi_CallbackCursorOn(void *work, int pos, int prevPos);
-static void BattleBagUi_CallbackCursorOff(void *work, int pos, int prevPos);
-static void BattleBagUi_CallbackTouch(void *work, int pos, int prevPos);
-static void BattleBagUi_CallbackMove(void *work, int pos, int prevPos);
-static void BattleBagUi_CallbackItemsCursorOn(void *work, int pos, int prevPos);
+static void BattleBagUi_CallbackCursorOn(void *work, int pos, int previousPosition);
+static void BattleBagUi_CallbackCursorOff(void *work, int pos, int previousPosition);
+static void BattleBagUi_CallbackTouch(void *work, int pos, int previousPosition);
+static void BattleBagUi_CallbackMove(void *work, int pos, int previousPosition);
+static void BattleBagUi_CallbackItemsCursorOn(void *work, int pos, int previousPosition);
 
 // The pockets
 static const CursorMoveData sBattleBagPocketCursorData[7] = {
@@ -208,29 +208,29 @@ static void BattleBagUi_PutCursor(BBagWork *work, int pos) {
     BattleAppCursor_SetPosition(work->cursor, CursorMove_GetData(work->cursorMove, pos));
 }
 
-static void BattleBagUi_CallbackCursorOn(void *work, int pos, int prevPos) {
+static void BattleBagUi_CallbackCursorOn(void *work, int pos, int previousPosition) {
     BattleBagUi_PutCursor(work, pos);
     BattleBagUi_SetCursorVisible(work, TRUE);
 }
 
-static void BattleBagUi_CallbackCursorOff(void *work, int pos, int prevPos) {
+static void BattleBagUi_CallbackCursorOff(void *work, int pos, int previousPosition) {
     BattleBagUi_SetCursorVisible(work, FALSE);
 }
 
-static void BattleBagUi_CallbackTouch(void *work, int pos, int prevPos) {
+static void BattleBagUi_CallbackTouch(void *work, int pos, int previousPosition) {
     BattleBagUi_SetCursorVisible(work, FALSE);
 }
 
-static void BattleBagUi_CallbackMove(void *work, int pos, int prevPos) {
+static void BattleBagUi_CallbackMove(void *work, int pos, int previousPosition) {
     BattleBagUi_PutCursor(work, pos);
 }
 
 // On the items page, the cursor shown on a page arrow goes to the first item
-static void BattleBagUi_CallbackItemsCursorOn(void *wk, int pos, int prevPos) {
+static void BattleBagUi_CallbackItemsCursorOn(void *wk, int pos, int previousPosition) {
     BBagWork *work = wk;
 
     if (pos == BATTLE_BAG_UI_ITEM_PREVIOUS_PAGE || pos == BATTLE_BAG_UI_ITEM_NEXT_PAGE) {
-        CursorMove_SetPos(work->cursorMove, 0);
+        CursorMove_SetPosition(work->cursorMove, 0);
         pos = 0;
     }
     BattleBagUi_PutCursor(work, pos);

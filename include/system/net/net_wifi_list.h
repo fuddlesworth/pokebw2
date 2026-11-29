@@ -9,7 +9,7 @@
 #include "system/player/player_my_status.h"
 
 // Names from swan: getSizeofWifiData, populateWifiList, copyWifilist, initWifi, WifiList and
-// getPalPadFriendListAddress. WifiList_GetMyGSID, WifiListFriend and PalPadFriendList are ours
+// getPalettePadFriendListAddress. WifiList_GetMyGSID, WifiListFriend and PalPadFriendList are ours
 
 #define WIFI_LIST_FRIEND_MAX 32
 #define WIFI_LIST_RECORD_MAX 9999
@@ -62,7 +62,7 @@ struct WifiList {
     u8 reserved[4];
 }; // size: 0x7c4
 
-// Block 0x1f (swan's getPalPadFriendListAddress): the players traded with, the latest first, and how many trades
+// Block 0x1f (swan's getPalettePadFriendListAddress): the players traded with, the latest first, and how many trades
 struct PalPadFriendList {
     PlayerInfo players[PALETTE_PAD_PLAYER_MAX];
     // Never read or written; the block is cleared, saved whole and copied to a backup
@@ -112,18 +112,18 @@ BOOL WifiList_FindFriendByPlayerInfo(WifiList *wifiList, PlayerInfo *info, u32 *
 // Finds a friend by ID and gender; the name is not compared
 BOOL WifiList_FindFriend(WifiList *wifiList, const u16 *name, u32 id, u32 gender, u32 *friendIndex);
 
-u32 PalPadFriendList_GetSize(void);
+u32 PalettePadFriendList_GetSize(void);
 void PalettePadFriendList_Init(PalPadFriendList *list);
 // The slot of the player with the ID, or -1
 s32 PalettePadFriendList_FindPlayer(PalPadFriendList *list, u32 id);
 // Records a trainer the player traded with
-void PalPadFriendList_AddPlayer(PalPadFriendList *list, PlayerInfo *info);
+void PalettePadFriendList_AddPlayer(PalPadFriendList *list, PlayerInfo *info);
 u32 PalettePadFriendList_GetPlayerId(PalPadFriendList *list, u32 index);
-PlayerInfo *PalPadFriendList_GetPlayer(PalPadFriendList *list, u32 index);
-BOOL PalPadFriendList_HasPlayer(PalPadFriendList *list, u32 id);
-u32 PalPadFriendList_CountPlayers(PalPadFriendList *list);
-u32 PalPadFriendList_GetTradeCount(PalPadFriendList *list);
-void PalPadFriendList_IncrementTradeCount(PalPadFriendList *list);
-PalPadFriendList *getPalPadFriendListAddress(SaveControl *save);
+PlayerInfo *PalettePadFriendList_GetPlayer(PalPadFriendList *list, u32 index);
+BOOL PalettePadFriendList_HasPlayer(PalPadFriendList *list, u32 id);
+u32 PalettePadFriendList_CountPlayers(PalPadFriendList *list);
+u32 PalettePadFriendList_GetTradeCount(PalPadFriendList *list);
+void PalettePadFriendList_IncrementTradeCount(PalPadFriendList *list);
+PalPadFriendList *getPalettePadFriendListAddress(SaveControl *save);
 
 #endif // POKEBW2_SYSTEM_NET_NET_WIFI_LIST_H

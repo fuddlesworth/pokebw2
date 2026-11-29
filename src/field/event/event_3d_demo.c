@@ -55,15 +55,15 @@ GameEventReturnCode Event3DDemo_Callback(GameEvent *event, u32 *state, void *dat
     case EVENT_3D_DEMO_STEP_PAUSE_COMM:
         work->savedState = GSYS_IsGameCommPaused(work->gameSystem);
         GSYS_SetGameCommPaused(work->gameSystem, 1);
-        if (!GameCommSys_BootCheck(work->gameCommSystem)) {
+        if (!GameCommSystem_BootCheck(work->gameCommSystem)) {
             *state += 2;
         } else {
-            GameCommSys_ExitReq(work->gameCommSystem);
+            GameCommSystem_ExitRequest(work->gameCommSystem);
             (*state)++;
         }
         break;
     case EVENT_3D_DEMO_STEP_WAIT_COMM_EXIT:
-        if (!GameCommSys_BootCheck(work->gameCommSystem)) {
+        if (!GameCommSystem_BootCheck(work->gameCommSystem)) {
             (*state)++;
         }
         break;
@@ -72,7 +72,7 @@ GameEventReturnCode Event3DDemo_Callback(GameEvent *event, u32 *state, void *dat
         (*state)++;
         break;
     case EVENT_3D_DEMO_STEP_WAIT_DEMO:
-        if (GSYS_GetProcMgrState(work->gameSystem)) {
+        if (GSYS_GetProcManagerState(work->gameSystem)) {
             break;
         }
         GSYS_SetGameCommPaused(work->gameSystem, work->savedState);

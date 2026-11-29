@@ -177,7 +177,7 @@ text to `grep -n` there. Entries without a key come from later work and still be
 - Variables of an inner block are allocated apart from the function's. (matching.md: "declared in an inner block")
 - A zeroed struct passed by value in a loop is copied from another zero variable: declaring it in a block around the
   loop changes which. (matching.md: "zeroed struct a loop passes by value")
-- A narrow type in a wider local: `GFL_BGSysAllocChar` only matched with a `u8` tile size held in an `int`.
+- A narrow type in a wider local: `GFL_BGSystemAllocChar` only matched with a `u8` tile size held in an `int`.
   (matching.md: "plain change")
 - Diagnose with `tools/decomp/locals.py`, which shows each variable's register.
 - A parameter spilled after a register copy, where the original spills it first: the callers narrow it, so it is a
@@ -612,7 +612,7 @@ text to `grep -n` there. Entries without a key come from later work and still be
   a dead initializer. (matching.md: "A float local initialized with a constant")
 - A stack parameter loaded again for one comparison (`add r0, sp, #N; ldrh r0, [r0]; cmp`) while its other uses
   share one load: declare the local compared with it `long`, the SDK's `s32`. (matching.md:
-  "`CalcWarpTransferAddend`")
+  "`CalculationWarpTransferAddend`")
 - A large offset derived from an earlier one (`subs r6, #0x80`) where the original builds it fresh (`movs; lsls`):
   a join just before it, or a pointer local to the earlier member, initialized at its declaration at the top.
   (matching.md: "rebuilt at each use in a scratch register")

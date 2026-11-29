@@ -38,7 +38,7 @@ static void FieldCommActor_SetMoveWork(FieldActor *actor, const u16 *dir, const 
                                        FieldCommActorEntry *entry);
 static u16 FieldCommActor_ConvertDirection(u16 dir);
 
-FldCommActSys *FldCommActSys_Create(u8 count, MMSys *actorSystem, HeapID heapId, BOOL allowRun) {
+FldCommActSys *FieldCommActorSystem_Create(u8 count, MMSys *actorSystem, HeapID heapId, BOOL allowRun) {
     FldCommActSys *sys = GFL_HeapAllocate(heapId, sizeof(FldCommActSys), TRUE, "field_comm_actor.c", 93);
 
     sys->count = count;
@@ -48,7 +48,7 @@ FldCommActSys *FldCommActSys_Create(u8 count, MMSys *actorSystem, HeapID heapId,
     return sys;
 }
 
-void FldCommActSys_Free(FldCommActSys *sys) {
+void FieldCommActorSystem_Free(FldCommActSys *sys) {
     u16 i;
     FieldCommActorEntry *entry = sys->entries;
 
@@ -61,8 +61,8 @@ void FldCommActSys_Free(FldCommActSys *sys) {
     GFL_HeapFree(sys);
 }
 
-void FldCommActSys_CreateActor(FldCommActSys *sys, u32 netId, u16 modelId, const u16 *dir, const VecFx32 *pos,
-                               const u32 *hidden) {
+void FieldCommActorSystem_CreateActor(FldCommActSys *sys, u32 netId, u16 modelId, const u16 *dir, const VecFx32 *pos,
+                                      const u32 *hidden) {
     u16 i;
     FieldCommActorEntry *entry = sys->entries;
 
@@ -77,7 +77,7 @@ void FldCommActSys_CreateActor(FldCommActSys *sys, u32 netId, u16 modelId, const
     }
 }
 
-void FldCommActSys_DeleteActor(FldCommActSys *sys, u32 netId) {
+void FieldCommActorSystem_DeleteActor(FldCommActSys *sys, u32 netId) {
     u16 i;
     FieldCommActorEntry *entry = sys->entries;
 
@@ -89,7 +89,7 @@ void FldCommActSys_DeleteActor(FldCommActSys *sys, u32 netId) {
     }
 }
 
-BOOL FldCommActSys_FindActor(FldCommActSys *sys, s16 x, s16 y, s16 z, u32 *netId, u32 *index) {
+BOOL FieldCommActorSystem_FindActor(FldCommActSys *sys, s16 x, s16 y, s16 z, u32 *netId, u32 *index) {
     u16 count = sys->count;
     FieldCommActorEntry *entry;
 
@@ -169,12 +169,12 @@ void FieldCommActor_Move(FieldActor *actor) {
 
     CheckSetActorFaceDirection(actor, FieldCommActor_ConvertDirection(*link->dir));
     state = DRAW_STATUS_STOP;
-    CopyActorWPos(actor, &pos);
+    CopyActorWPosition(actor, &pos);
     if (pos.x != link->pos->x || pos.y != link->pos->y || pos.z != link->pos->z) {
-        SetActorWPositionAll(actor, link->pos, GetActorFaceDir(actor));
+        SetActorWPositionAll(actor, link->pos, GetActorFaceDirection(actor));
         state = DRAW_STATUS_WALK_8F;
         if (link->entry->allowRun != 0) {
-            u16 objCode = FldAct_GetObjCode(actor);
+            u16 objCode = FieldActor_GetObjCode(actor);
 
             if (objCode == OBJ_CODE_HERO || objCode == OBJ_CODE_HEROINE) {
                 s32 dx;

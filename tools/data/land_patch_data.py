@@ -5,7 +5,7 @@ the ROM once, and pack builds ARCID_LAND_DATA_PATCH (a/1/5/4) from them, which t
     land_patch_data.py dump extract/b2_us/files res/field/land_patches
     land_patch_data.py pack res/field/land_patches ARCHIVE
 
-<n>.json is the archive's file n, which a Join Avenue shop's column 6 or 7 names (ResortShopData_GetShopParam, for the
+<n>.json is the archive's file n, which a Join Avenue shop's column 6 or 7 names (JoinAvenueShopData_GetShopParam, for the
 occupants at odd and even places): the tiles that resort_mapcreate.c writes over the avenue's terrain where the shop
 stands (LandDataPatch_OverwriteAttribute), an RD chunk's tiles with their two planes, and the props it adds there
 (LoadLandDataPatchBuildings).

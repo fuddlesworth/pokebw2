@@ -46,13 +46,13 @@ JoinAvenueNPC *JoinAvenueNPC_Create(const JoinAvenueNPCSetup *setup, HeapID heap
     npc->setup = *setup;
     npc->table = setup->table;
     npc->unk4 = 0;
-    npc->texts = ResortBinary_Load(6, 20, heapId);
+    npc->texts = JoinAvenueBinary_Load(6, 20, heapId);
     JoinAvenueNPC_CreateActors(npc);
     return npc;
 }
 
 void JoinAvenueNPC_Free(JoinAvenueNPC *npc) {
-    ResortBinary_Free(npc->texts);
+    JoinAvenueBinary_Free(npc->texts);
     GFL_HeapFree(npc);
 }
 
@@ -77,7 +77,7 @@ void JoinAvenueNPC_Update(JoinAvenueNPC *npc, Field *field) {
 
 FieldActor *JoinAvenueNPC_GetActor(JoinAvenueNPC *npc, u32 index) {
     u32 i;
-    for (i = 0; i < ResortBinary_GetRowCount(npc->table); i++) {
+    for (i = 0; i < JoinAvenueBinary_GetRowCount(npc->table); i++) {
         FieldActor *actor = FindFieldActor(npc->setup.mmSystem, i + JOIN_AVENUE_NPC_UID_FIRST);
         if (actor != NULL && i == index) {
             return actor;
@@ -95,31 +95,32 @@ void JoinAvenueNPC_SetVisible(JoinAvenueNPC *npc, BOOL visible) {
     FieldActor *actor;
     while (NextActor(npc->setup.mmSystem, &actor, &index) == TRUE) {
         if (JoinAvenueNPC_IsNPCUID(GetActorUID(actor)) &&
-            GetActorZoneID(actor) == ResortLayout_GetZoneId(npc->setup.zone)) {
+            GetActorZoneID(actor) == JoinAvenueLayout_GetZoneId(npc->setup.zone)) {
             SetActorHidden(actor, !visible);
         }
     }
 }
 
 u16 JoinAvenueNPC_GetTextEntry(JoinAvenueNPC *npc, u32 row, u32 column) {
-    return ResortBinary_Get(npc->texts, ResortBinary_Get(npc->table, row, JOIN_AVENUE_NPC_COL_TEXT_ROW), column);
+    return JoinAvenueBinary_Get(npc->texts, JoinAvenueBinary_Get(npc->table, row, JOIN_AVENUE_NPC_COL_TEXT_ROW),
+                                column);
 }
 
 static void JoinAvenueNPC_CreateActors(JoinAvenueNPC *npc) {
     u32 i;
-    for (i = 0; i < ResortBinary_GetRowCount(npc->table); i++) {
+    for (i = 0; i < JoinAvenueBinary_GetRowCount(npc->table); i++) {
         u16 rank = JoinAvenue_GetParam(npc->setup.info, JOIN_AVE_INFO_RANK, 0);
-        u32 minRank = ResortBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_RANK);
-        u32 zone = ResortBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_ZONE);
+        u32 minRank = JoinAvenueBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_RANK);
+        u32 zone = JoinAvenueBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_ZONE);
         FieldActor *actor = FindFieldActor(npc->setup.mmSystem, i + JOIN_AVENUE_NPC_UID_FIRST);
         if (minRank <= rank && actor == NULL && npc->setup.zone == zone) {
             ZoneNPC zoneNpc;
             MI_CpuFill8(&zoneNpc, 0, sizeof(ZoneNPC));
             zoneNpc.uid = i + JOIN_AVENUE_NPC_UID_FIRST;
-            zoneNpc.modelId = ResortBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_MODEL);
-            zoneNpc.moveCode = ResortBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_MOVE_CODE);
+            zoneNpc.modelId = JoinAvenueBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_MODEL);
+            zoneNpc.moveCode = JoinAvenueBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_MOVE_CODE);
             zoneNpc.direction = DIR_DOWN;
-            switch (ResortBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_SCRIPT)) {
+            switch (JoinAvenueBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_SCRIPT)) {
             case 1:
                 zoneNpc.scrId = 10695;
                 break;
@@ -127,11 +128,12 @@ static void JoinAvenueNPC_CreateActors(JoinAvenueNPC *npc) {
                 zoneNpc.scrId = 10694;
                 break;
             }
-            zoneNpc.areaW = ResortBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_AREA_W);
-            zoneNpc.areaH = ResortBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_AREA_H);
-            ZoneNPC_SetGridPos(&zoneNpc, ResortBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_X),
-                               ResortBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_Z), 0);
-            CreateNewActorByEntityNoWKOBJCODE(npc->setup.mmSystem, &zoneNpc, ResortLayout_GetZoneId(npc->setup.zone));
+            zoneNpc.areaW = JoinAvenueBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_AREA_W);
+            zoneNpc.areaH = JoinAvenueBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_AREA_H);
+            ZoneNPC_SetGridPosition(&zoneNpc, JoinAvenueBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_X),
+                                    JoinAvenueBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_Z), 0);
+            CreateNewActorByEntityNoWKOBJCODE(npc->setup.mmSystem, &zoneNpc,
+                                              JoinAvenueLayout_GetZoneId(npc->setup.zone));
             npc->count++;
         }
     }
@@ -143,7 +145,7 @@ static u32 JoinAvenueNPC_SetMovementStopped(JoinAvenueNPC *npc, BOOL stop) {
     u32 count = 0;
     while (NextActor(npc->setup.mmSystem, &actor, &index) == TRUE) {
         if (JoinAvenueNPC_IsNPCUID(GetActorUID(actor)) &&
-            GetActorZoneID(actor) == ResortLayout_GetZoneId(npc->setup.zone)) {
+            GetActorZoneID(actor) == JoinAvenueLayout_GetZoneId(npc->setup.zone)) {
             if (IsActorFlag16(actor)) {
                 count++;
             } else if (stop) {
@@ -157,7 +159,7 @@ static u32 JoinAvenueNPC_SetMovementStopped(JoinAvenueNPC *npc, BOOL stop) {
 }
 
 u16 JoinAvenueNPC_GetTextRow(JoinAvenueNPC *npc, u32 row) {
-    return ResortBinary_Get(npc->table, row, JOIN_AVENUE_NPC_COL_TEXT_ROW);
+    return JoinAvenueBinary_Get(npc->table, row, JOIN_AVENUE_NPC_COL_TEXT_ROW);
 }
 
 static BOOL JoinAvenueNPC_IsNPCUID(int uid) {

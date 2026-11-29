@@ -117,18 +117,18 @@ void CodeInput_InitParam(CodeInputWork *wk) {
     wk->range[2].start = wk->param.blocks[0] + wk->param.blocks[1];
     wk->range[2].end = wk->param.blocks[0] + wk->param.blocks[1] + wk->param.blocks[2];
     CodeInput_SetFocus(wk, 1);
-    for (i = 0; i < CODEIN_BLOCK_COUNT; i++) {
+    for (i = 0; i < CODE_INPUT_BLOCK_COUNT; i++) {
         wk->codeMax += wk->param.blocks[i];
     }
     {
         int kind = 0;
         // For a Friend Code and for a single number
-        int focusX[2][CODEIN_BLOCK_COUNT] = { { 56, 20, 8 }, { 56, 12, 0 } };
+        int focusX[2][CODE_INPUT_BLOCK_COUNT] = { { 56, 20, 8 }, { 56, 12, 0 } };
 
         if (wk->param.blocks[0] != CODE_INPUT_FRIEND_CODE_BLOCK) {
             kind = 1;
         }
-        for (i = 0; i < CODEIN_BLOCK_COUNT; i++) {
+        for (i = 0; i < CODE_INPUT_BLOCK_COUNT; i++) {
             wk->focusX[i] = focusX[kind][i];
         }
         wk->focusX[i] = focusX[kind][i - 1];
@@ -221,9 +221,9 @@ static BOOL CodeInput_StateInput(CodeInputWork *wk) {
 
 static BOOL CodeInput_StateMove(CodeInputWork *wk) {
     int i;
-    ClActorScale scale;
-    ClActorPos pos;
-    ClActorPos barPosition;
+    CellActorScale scale;
+    CellActorPosition pos;
+    CellActorPosition barPosition;
 
     switch (wk->seq) {
     case MOVE_SEQUENCE_MOVE:
@@ -232,21 +232,21 @@ static BOOL CodeInput_StateMove(CodeInputWork *wk) {
             if (wk->code[i].move.wait == 0) {
                 continue;
             }
-            ClActor_GetSurfacePos(wk->code[i].actor, &pos, 0);
+            CellActor_GetSurfacePosition(wk->code[i].actor, &pos, 0);
             pos.x += wk->code[i].move.x;
             pos.y += wk->code[i].move.y;
-            ClActor_SetSurfacePos(wk->code[i].actor, &pos, 0);
+            CellActor_SetSurfacePosition(wk->code[i].actor, &pos, 0);
             wk->code[i].move.wait--;
             if (i >= wk->largeStart && i < wk->largeEnd) {
                 scale.x = sCodeInputScalesLarge[wk->code[i].move.scale];
                 scale.y = sCodeInputScalesLarge[wk->code[i].move.scale];
-                ClActor_SetScale(wk->code[i].actor, &scale);
+                CellActor_SetScale(wk->code[i].actor, &scale);
                 wk->code[i].move.scale++;
             }
             if (i >= wk->smallStart && i < wk->smallEnd) {
                 scale.x = sCodeInputScalesSmall[wk->code[i].move.scale];
                 scale.y = sCodeInputScalesSmall[wk->code[i].move.scale];
-                ClActor_SetScale(wk->code[i].actor, &scale);
+                CellActor_SetScale(wk->code[i].actor, &scale);
                 wk->code[i].move.scale++;
             }
         }
@@ -254,20 +254,20 @@ static BOOL CodeInput_StateMove(CodeInputWork *wk) {
             if (wk->bar[i].move.wait == 0) {
                 continue;
             }
-            ClActor_GetSurfacePos(wk->bar[i].actor, &barPosition, 0);
+            CellActor_GetSurfacePosition(wk->bar[i].actor, &barPosition, 0);
             barPosition.x += wk->bar[i].move.x;
             barPosition.y += wk->bar[i].move.y;
-            ClActor_SetSurfacePos(wk->bar[i].actor, &barPosition, 0);
+            CellActor_SetSurfacePosition(wk->bar[i].actor, &barPosition, 0);
             wk->bar[i].move.wait--;
         }
         if (wk->code[0].move.wait == 0) {
             for (i = wk->largeStart; i < wk->largeEnd; i++) {
-                ClActor_SetSequence(wk->code[i].actor,
-                                    CodeInputDisplay_GetCodeSequence(wk->code[i].state, wk->code[i].size));
+                CellActor_SetSequence(wk->code[i].actor,
+                                      CodeInputDisplay_GetCodeSequence(wk->code[i].state, wk->code[i].size));
             }
             for (i = wk->smallStart; i < wk->smallEnd; i++) {
-                ClActor_SetSequence(wk->code[i].actor,
-                                    CodeInputDisplay_GetCodeSequence(wk->code[i].state, wk->code[i].size));
+                CellActor_SetSequence(wk->code[i].actor,
+                                      CodeInputDisplay_GetCodeSequence(wk->code[i].state, wk->code[i].size));
             }
             wk->seq++;
         }
@@ -280,7 +280,7 @@ static BOOL CodeInput_StateMove(CodeInputWork *wk) {
             }
             scale.x = sCodeInputScalesLarge[wk->code[i].move.scale];
             scale.y = sCodeInputScalesLarge[wk->code[i].move.scale];
-            ClActor_SetScale(wk->code[i].actor, &scale);
+            CellActor_SetScale(wk->code[i].actor, &scale);
             wk->code[i].move.scale++;
         }
         for (i = wk->smallStart; i < wk->smallEnd; i++) {
@@ -289,7 +289,7 @@ static BOOL CodeInput_StateMove(CodeInputWork *wk) {
             }
             scale.x = sCodeInputScalesSmall[wk->code[i].move.scale];
             scale.y = sCodeInputScalesSmall[wk->code[i].move.scale];
-            ClActor_SetScale(wk->code[i].actor, &scale);
+            CellActor_SetScale(wk->code[i].actor, &scale);
             wk->code[i].move.scale++;
         }
         wk->count++;
@@ -382,11 +382,11 @@ static void CodeInput_HandleKeys(CodeInputWork *wk) {
     } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
         if (key == CODE_INPUT_KEY_BACK) {
             CodeInput_Backspace(wk);
-            GFL_SndSEPlay(SEQ_SE_CANCEL3);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL3);
         } else if (key == CODE_INPUT_KEY_OK) {
             if (CodeInput_IsNumberValid(wk)) {
                 CodeInput_Confirm(wk);
-                GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE2);
             } else {
                 CodeInput_SetState(wk, CODE_INPUT_STATE_ERROR);
             }
@@ -404,9 +404,9 @@ static void CodeInput_HandleKeys(CodeInputWork *wk) {
             CodeInputDisplay_SetCursorVisible(wk, CODE_INPUT_CURSOR_KEY, FALSE);
             CodeInputDisplay_SetCursorVisible(wk, CODE_INPUT_CURSOR_PRESS, TRUE);
             CodeInputDisplay_SetCursorOnKey(wk, key, CODE_INPUT_CURSOR_PRESS);
-            ClActor_SetSequence(wk->code[digit].actor,
-                                CodeInputDisplay_GetCodeSequence(wk->code[digit].state, wk->code[digit].size));
-            ClActor_SetSequence(wk->cur[CODE_INPUT_CURSOR_PRESS].actor, CODE_INPUT_CURSOR_SEQUENCE_PRESS);
+            CellActor_SetSequence(wk->code[digit].actor,
+                                  CodeInputDisplay_GetCodeSequence(wk->code[digit].state, wk->code[digit].size));
+            CellActor_SetSequence(wk->cur[CODE_INPUT_CURSOR_PRESS].actor, CODE_INPUT_CURSOR_SEQUENCE_PRESS);
             group = wk->code[digit].group;
             next = digit + 1;
             if (next == wk->codeMax) {
@@ -424,12 +424,12 @@ static void CodeInput_HandleKeys(CodeInputWork *wk) {
                     wk->next = CODE_INPUT_NEXT_CURSOR;
                     wk->nextWork = next;
                 }
-                GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             }
         }
     } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
         CodeInput_Backspace(wk);
-        GFL_SndSEPlay(SEQ_SE_CANCEL3);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL3);
     } else if (GCTX_HIDGetTypedKeys() & PAD_BUTTON_L) {
         int digit;
 
@@ -447,7 +447,7 @@ static void CodeInput_HandleKeys(CodeInputWork *wk) {
             wk->nextWork = wk->code[digit].group;
             wk->nextLast = TRUE;
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
     } else if (GCTX_HIDGetTypedKeys() & PAD_BUTTON_R) {
         int digit;
 
@@ -464,10 +464,10 @@ static void CodeInput_HandleKeys(CodeInputWork *wk) {
             wk->next = CODE_INPUT_NEXT_FOCUS;
             wk->nextWork = wk->code[digit].group;
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
     }
     if (moved == TRUE) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         key = keys[wk->cur[CODE_INPUT_CURSOR_KEY].move.y][wk->cur[CODE_INPUT_CURSOR_KEY].move.x];
         CodeInputDisplay_SetKeyCursor(wk, key);
         if (key == CODE_INPUT_KEY_BACK || key == CODE_INPUT_KEY_OK) {
@@ -499,7 +499,7 @@ static int CodeInput_GetNumber(CodeInputWork *wk) {
 
 // Whether the number is at most the parameter's largest. A Friend Code always is
 static BOOL CodeInput_IsNumberValid(CodeInputWork *wk) {
-    if (wk->param.mode == CODEIN_MODE_FRIEND_CODE) {
+    if (wk->param.mode == CODE_INPUT_MODE_FRIEND_CODE) {
         return TRUE;
     }
     if (CodeInput_GetNumber(wk) <= wk->param.max) {
@@ -511,20 +511,20 @@ static BOOL CodeInput_IsNumberValid(CodeInputWork *wk) {
 // Writes the digits to the parameter's string, empty ones as 0, and ends the screen
 static void CodeInput_Confirm(CodeInputWork *wk) {
     int i;
-    StrBuf *digit = GFL_StrBufCreate(100, HEAPID_CODE_INPUT);
+    StrBuf *digit = GFL_StringBufCreate(100, HEAPID_CODE_INPUT);
 
     wk->btn[1].state = CODE_INPUT_BUTTON_PRESSED;
     wk->btn[1].move.wait = 0;
     for (i = 0; i < wk->codeMax; i++) {
         if (wk->code[i].state == 0) {
             wk->code[i].state = 1;
-            ClActor_SetSequence(wk->code[i].actor,
-                                CodeInputDisplay_GetCodeSequence(wk->code[i].state, wk->code[i].size));
+            CellActor_SetSequence(wk->code[i].actor,
+                                  CodeInputDisplay_GetCodeSequence(wk->code[i].state, wk->code[i].size));
         }
         GFL_WordSetFormatNumber(digit, wk->code[i].state - 1, 1, 1, TRUE);
-        GFL_StrBufConcat(wk->param.str, digit);
+        GFL_StringBufConcat(wk->param.str, digit);
     }
-    GFL_StrBufFree(digit);
+    GFL_StringBufFree(digit);
     CodeInput_SetState(wk, CODE_INPUT_STATE_END);
 }
 
@@ -546,12 +546,12 @@ static void CodeInput_Backspace(CodeInputWork *wk) {
     }
     digit = wk->cur[CODE_INPUT_CURSOR_CODE].state;
     wk->code[digit].state = 0;
-    ClActor_SetSequence(wk->code[digit].actor,
-                        CodeInputDisplay_GetCodeSequence(wk->code[digit].state, wk->code[digit].size));
+    CellActor_SetSequence(wk->code[digit].actor,
+                          CodeInputDisplay_GetCodeSequence(wk->code[digit].state, wk->code[digit].size));
     group = wk->code[digit].group;
     if (digit > 0) {
-        ClActor_SetSequence(wk->code[digit - 1].actor,
-                            CodeInputDisplay_GetCodeSequence(wk->code[digit - 1].state, wk->code[digit - 1].size));
+        CellActor_SetSequence(wk->code[digit - 1].actor,
+                              CodeInputDisplay_GetCodeSequence(wk->code[digit - 1].state, wk->code[digit - 1].size));
         previousGroup = wk->code[digit - 1].group;
         if (group != previousGroup) {
             wk->next = CODE_INPUT_NEXT_FOCUS;
@@ -613,18 +613,18 @@ static void CodeInput_ButtonCallback(u32 button, u32 event, void *work) {
                 wk->next = CODE_INPUT_NEXT_FOCUS;
                 wk->nextWork = wk->code[button].group;
             }
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
         } else if (button == CODE_INPUT_RECT_BACK) {
             wk->cur[CODE_INPUT_CURSOR_KEY].move.x = 0;
             wk->cur[CODE_INPUT_CURSOR_KEY].move.y = 2;
-            GFL_SndSEPlay(SEQ_SE_CANCEL3);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL3);
             CodeInput_Backspace(wk);
         } else if (button == CODE_INPUT_RECT_OK) {
             wk->cur[CODE_INPUT_CURSOR_KEY].move.x = 3;
             wk->cur[CODE_INPUT_CURSOR_KEY].move.y = 2;
             if (CodeInput_IsNumberValid(wk)) {
                 CodeInput_Confirm(wk);
-                GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE2);
             } else {
                 CodeInput_SetState(wk, CODE_INPUT_STATE_ERROR);
             }
@@ -636,18 +636,18 @@ static void CodeInput_ButtonCallback(u32 button, u32 event, void *work) {
             int nextGroup;
 
             if (wk->focus != 0) {
-                GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE1);
                 digit = wk->cur[CODE_INPUT_CURSOR_CODE].state;
                 wk->code[digit].state = button - CODE_INPUT_RECT_KEYS + 1;
-                ClActor_SetSequence(wk->code[digit].actor,
-                                    CodeInputDisplay_GetCodeSequence(wk->code[digit].state, wk->code[digit].size));
+                CellActor_SetSequence(wk->code[digit].actor,
+                                      CodeInputDisplay_GetCodeSequence(wk->code[digit].state, wk->code[digit].size));
                 CodeInputDisplay_SetCursorVisible(wk, CODE_INPUT_CURSOR_KEY, TRUE);
                 key = button - CODE_INPUT_RECT_KEYS;
                 CodeInputDisplay_SetKeyCursor(wk, key);
                 CodeInputDisplay_SetCursorVisible(wk, CODE_INPUT_CURSOR_KEY, FALSE);
                 CodeInputDisplay_SetCursorVisible(wk, CODE_INPUT_CURSOR_PRESS, TRUE);
                 CodeInputDisplay_SetCursorOnKey(wk, key, CODE_INPUT_CURSOR_PRESS);
-                ClActor_SetSequence(wk->cur[CODE_INPUT_CURSOR_PRESS].actor, CODE_INPUT_CURSOR_SEQUENCE_PRESS);
+                CellActor_SetSequence(wk->cur[CODE_INPUT_CURSOR_PRESS].actor, CODE_INPUT_CURSOR_SEQUENCE_PRESS);
                 group = wk->code[digit].group;
                 next = digit + 1;
                 if (next == wk->codeMax) {

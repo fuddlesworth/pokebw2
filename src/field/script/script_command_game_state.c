@@ -246,9 +246,9 @@ BOOL ScriptCommand_GameState_FieldSetTeleportZone(VM *vm, FieldScriptEnv *env) {
 BOOL ScriptCommand_GameState_FieldSetNextZoneHere(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     PlayerState *playerState = GameData_GetPlayerState(gameData);
-    VecFx32 *pos = PlayerState_GetWPos(playerState);
+    VecFx32 *pos = PlayerState_GetWPosition(playerState);
     u16 zone = PlayerState_GetZoneID(playerState);
-    u16 direction = PlayerState_CalcDirection(playerState);
+    u16 direction = PlayerState_CalculationDirection(playerState);
     ZoneSpawnInfo spawn;
 
     CreateZoneChangeData(&spawn, zone, direction, pos->x, pos->y, pos->z);
@@ -305,11 +305,11 @@ BOOL ScriptCommand_GameState_PokemonDexRegist(VM *vm, FieldScriptEnv *env) {
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
     u16 kind = ScriptReadAny(vm, env);
     u16 species = ScriptReadAny(vm, env);
-    PartyPkm *pkm = PokeParty_NewTempPkm(species, 1, 0xffffffff00000000ULL, heapId);
+    PartyPkm *pkm = PokemonParty_NewTempPkm(species, 1, 0xffffffff00000000ULL, heapId);
 
     switch (kind) {
     case POKEDEX_REGIST_SEEN:
-        PokeDex_RegistPkm(pokedex, pkm);
+        PokemonDex_RegistPkm(pokedex, pkm);
         break;
     case POKEDEX_REGIST_CAUGHT:
         break;
@@ -327,10 +327,10 @@ BOOL ScriptCommand_GameState_PokemonDexIsRegist(VM *vm, FieldScriptEnv *env) {
 
     switch (kind) {
     case POKEDEX_REGIST_SEEN:
-        *result = PokeDex_IsSeen(pokedex, species);
+        *result = PokemonDex_IsSeen(pokedex, species);
         break;
     case POKEDEX_REGIST_CAUGHT:
-        *result = PokeDex_IsCaught(pokedex, species);
+        *result = PokemonDex_IsCaught(pokedex, species);
         break;
     default:
         *result = FALSE;
@@ -346,10 +346,10 @@ BOOL ScriptCommand_GameState_PokemonDexGetCount(VM *vm, FieldScriptEnv *env) {
 
     switch (kind) {
     case POKEDEX_REGIST_SEEN:
-        *result = PokeDex_GetSeenNoNational(pokedex);
+        *result = PokemonDex_GetSeenNoNational(pokedex);
         break;
     case POKEDEX_REGIST_CAUGHT:
-        *result = PokeDex_GetCaughtNoNational(pokedex);
+        *result = PokemonDex_GetCaughtNoNational(pokedex);
         break;
     default:
         *result = 0;
@@ -360,15 +360,15 @@ BOOL ScriptCommand_GameState_PokemonDexGetCount(VM *vm, FieldScriptEnv *env) {
 
 BOOL ScriptCommand_GameState_PokemonDexGiveNational(VM *vm, FieldScriptEnv *env) {
     PokeDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
-    PokeDex_EnableHabitatList(pokedex);
-    PokeDex_SetNationalObtained(pokedex);
+    PokemonDex_EnableHabitatList(pokedex);
+    PokemonDex_SetNationalObtained(pokedex);
     return FALSE;
 }
 
 BOOL ScriptCommand_GameState_PokemonDexHaveNational(VM *vm, FieldScriptEnv *env) {
     u16 *value = ScriptReadVar(vm, env);
     PokeDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
-    *value = PokeDex_IsNationalObtained(pokedex);
+    *value = PokemonDex_IsNationalObtained(pokedex);
     return FALSE;
 }
 
@@ -380,7 +380,7 @@ BOOL ScriptCommand_GameState_PokemonDexEnable(VM *vm, FieldScriptEnv *env) {
 
 BOOL ScriptCommand_GameState_PokemonDexEnableHabitatList(VM *vm, FieldScriptEnv *env) {
     PokeDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
-    PokeDex_EnableHabitatList(pokedex);
+    PokemonDex_EnableHabitatList(pokedex);
     return FALSE;
 }
 
@@ -595,7 +595,7 @@ BOOL ScriptCommand_GameState_CallTrainerLose(VM *vm, FieldScriptEnv *env) {
 BOOL ScriptCommand_GameState_TrainerBattleIsVictory(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    u32 battleResult = GameData_GetLastBtlResult(gameData);
+    u32 battleResult = GameData_GetLastBattleResult(gameData);
     if (IsBattleResultDefeat(battleResult, 1) == TRUE) {
         *result = 0;
     } else {
@@ -615,7 +615,7 @@ BOOL ScriptCommand_GameState_CallWildLose(VM *vm, FieldScriptEnv *env) {
 BOOL ScriptCommand_GameState_WildBattleIsVictory(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    u32 battleResult = GameData_GetLastBtlResult(gameData);
+    u32 battleResult = GameData_GetLastBattleResult(gameData);
     if (IsBattleResultDefeat(battleResult, 0) == TRUE) {
         *result = 0;
     } else {
@@ -626,7 +626,7 @@ BOOL ScriptCommand_GameState_WildBattleIsVictory(VM *vm, FieldScriptEnv *env) {
 
 BOOL ScriptCommand_GameState_WildBattleGetResult(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    u32 battleResult = GameData_GetLastBtlResult(gameData);
+    u32 battleResult = GameData_GetLastBattleResult(gameData);
     u16 *result = ScriptReadVar(vm, env);
     *result = GetWildBattleResultByCombined(battleResult);
     return FALSE;

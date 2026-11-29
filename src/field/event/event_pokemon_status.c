@@ -25,9 +25,9 @@ enum {
 typedef struct {
     GameSystem *gsys;
     Field *field;
-    PokeListParam *listParam;
+    PokemonListParam *listParam;
     // The summary screen the list can show, or NULL
-    PStatusParam *summaryParam;
+    PokemonStatusParam *summaryParam;
     u16 *picked;
     u16 *index;
 } PokeSelectWork;
@@ -36,7 +36,7 @@ typedef struct {
 typedef struct {
     GameSystem *gsys;
     Field *field;
-    PStatusParam *summaryParam;
+    PokemonStatusParam *summaryParam;
     u16 *forgot;
     u16 *slot;
 } PokemonMoveReplaceWork;
@@ -47,8 +47,8 @@ static GameEventReturnCode EventPokemonMoveReplace_Callback(GameEvent *event, u3
 GameEvent *EventPokemonSelect_Create(GameSystem *gsys, void *args) {
     PokemonSelectArgs *selectArgs = args;
     GameData *gameData = GSYS_GetGameData(gsys);
-    PokeListParam *listParam =
-        PokeListParam_Create(gameData, selectArgs->mode, GameData_GetParty(gameData), HEAPID_GAMEEVENT);
+    PokemonListParam *listParam =
+        PokemonListParam_Create(gameData, selectArgs->mode, GameData_GetParty(gameData), HEAPID_GAMEEVENT);
     GameEvent *event = GameEvent_Create(gsys, NULL, EventPokemonSelect_Callback, sizeof(PokeSelectWork));
     PokeSelectWork *work = GameEvent_GetData(event);
 
@@ -64,7 +64,8 @@ GameEvent *EventPokemonSelect_Create(GameSystem *gsys, void *args) {
 GameEvent *EventMoveTutorPokemonSelect_Create(GameSystem *gsys, void *args) {
     MoveTutorPokemonSelectArgs *selectArgs = args;
     GameData *gameData = GSYS_GetGameData(gsys);
-    PokeListParam *listParam = PokeListParam_Create(gameData, 0x18, GameData_GetParty(gameData), HEAPID_GAMEEVENT);
+    PokemonListParam *listParam =
+        PokemonListParam_Create(gameData, 0x18, GameData_GetParty(gameData), HEAPID_GAMEEVENT);
     GameEvent *event;
     PokeSelectWork *work;
 
@@ -86,9 +87,9 @@ GameEvent *EventMusicalPokemonSelect_Create(GameSystem *gsys, void *args) {
     GameData *gameData = GSYS_GetGameData(gsys);
     PokeParty *party = GameData_GetParty(gameData);
     PokeDexSave *pokedex = GameData_GetPokedex(gameData);
-    PokeListParam *listParam = PokeListParam_Create(gameData, 0x19, party, HEAPID_GAMEEVENT);
-    PStatusParam *summaryParam =
-        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PStatusParam), TRUE, "event_poke_status.c", 138);
+    PokemonListParam *listParam = PokemonListParam_Create(gameData, 0x19, party, HEAPID_GAMEEVENT);
+    PokemonStatusParam *summaryParam =
+        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PokemonStatusParam), TRUE, "event_poke_status.c", 138);
     GameEvent *event;
     PokeSelectWork *work;
 
@@ -96,9 +97,9 @@ GameEvent *EventMusicalPokemonSelect_Create(GameSystem *gsys, void *args) {
     summaryParam->gameData = gameData;
     summaryParam->dataType = PSTATUS_DATA_PARTY;
     summaryParam->mode = PSTATUS_MODE_1;
-    summaryParam->partyCount = PokeParty_GetPkmCount(party);
+    summaryParam->partyCount = PokemonParty_GetPkmCount(party);
     summaryParam->page = PSTATUS_PAGE_INFO;
-    summaryParam->isNationalDex = PokeDex_IsNationalObtained(pokedex);
+    summaryParam->isNationalDex = PokemonDex_IsNationalObtained(pokedex);
     summaryParam->fromFieldMenu = FALSE;
     event = GameEvent_Create(gsys, NULL, EventPokemonSelect_Callback, sizeof(PokeSelectWork));
     work = GameEvent_GetData(event);
@@ -126,7 +127,7 @@ static GameEventReturnCode EventPokemonSelect_Callback(GameEvent *event, u32 *st
         *state = STEP_START_APP;
         break;
     case STEP_START_APP:
-        GameEvent_ChainNext(event, EventPokeList_Create(gsys, work->field, work->listParam, work->summaryParam));
+        GameEvent_ChainNext(event, EventPokemonList_Create(gsys, work->field, work->listParam, work->summaryParam));
         *state = STEP_OPEN_FIELD;
         break;
     case STEP_OPEN_FIELD:
@@ -139,7 +140,7 @@ static GameEventReturnCode EventPokemonSelect_Callback(GameEvent *event, u32 *st
         *state = STEP_END;
         break;
     case STEP_END:
-        // A signed compare: the index is an s32 in the original, which PokeListParam doesn't declare yet
+        // A signed compare: the index is an s32 in the original, which PokemonListParam doesn't declare yet
         if ((s32)work->listParam->index <= 5) {
             *work->index = work->listParam->index;
             *work->picked = TRUE;
@@ -160,14 +161,14 @@ GameEvent *EventPokemonMoveReplace_Create(GameSystem *gsys, void *args) {
     PokemonMoveReplaceArgs *replaceArgs = args;
     GameData *gameData = GSYS_GetGameData(gsys);
     PokeParty *party = GameData_GetParty(gameData);
-    PStatusParam *summaryParam =
-        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PStatusParam), TRUE, "event_poke_status.c", 269);
+    PokemonStatusParam *summaryParam =
+        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PokemonStatusParam), TRUE, "event_poke_status.c", 269);
     GameEvent *event;
     PokemonMoveReplaceWork *work;
 
     summaryParam->party = party;
     summaryParam->dataType = PSTATUS_DATA_PARTY;
-    summaryParam->partyCount = PokeParty_GetPkmCount(party);
+    summaryParam->partyCount = PokemonParty_GetPkmCount(party);
     summaryParam->partyIndex = replaceArgs->partyIndex;
     summaryParam->page = PSTATUS_PAGE_SKILL;
     summaryParam->move = replaceArgs->move;

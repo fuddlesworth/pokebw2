@@ -33,6 +33,6 @@ void EventFieldTrade_CreatePkm(GameData *gameData, HeapID heapId, PartyPkm *pkm,
 void EventFieldTrade_DebugLogPkm(PartyPkm *pkm);
 void FieldTradeInput_DumpTradeData(FieldTradeOfferData *param);
 
-extern const GameProcFunctions POKEMONTRADE_IRCDEMO_PROC_FUNCTIONS;
+extern const GameProcFunctions POKEMON_TRADE_IRCDEMO_PROC_FUNCTIONS;
 
 #endif // POKEBW2_FIELD_EVENT_EVENT_TRADE_H

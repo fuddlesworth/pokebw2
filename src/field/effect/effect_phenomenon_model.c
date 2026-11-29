@@ -179,11 +179,11 @@ static void EncounterEffectObj_Create(EncounterEffectObj *obj, FieldEffectEncoun
 
     obj->mdl = GFL_G3DMdlCreate(effect->mdlRes[variant], 0, effect->mdlRes[variant]);
     for (i = 0; i < effect->spec.anmCount; i++) {
-        obj->anms[i] = GFL_G3DAnmCreate(obj->mdl, effect->anmRes[variant * effect->spec.anmCount + i], 0);
+        obj->anms[i] = GFL_G3DAnimCreate(obj->mdl, effect->anmRes[variant * effect->spec.anmCount + i], 0);
     }
     obj->actor = GFL_G3DActorCreate(obj->mdl, obj->anms, effect->spec.anmCount);
     for (i = 0; i < effect->spec.anmCount; i++) {
-        GFL_G3DActorBindAnm(obj->actor, i);
+        GFL_G3DActorBindAnim(obj->actor, i);
     }
 }
 
@@ -191,7 +191,7 @@ static void EncounterEffectObj_Free(EncounterEffectObj *obj, FieldEffectEncounte
     int i;
 
     for (i = 0; i < effect->spec.anmCount; i++) {
-        GFL_G3DAnmFree(obj->anms[i]);
+        GFL_G3DAnimFree(obj->anms[i]);
     }
     GFL_G3DActorFree(obj->actor);
     GFL_G3DMdlFree(obj->mdl);
@@ -201,18 +201,18 @@ static void EncounterEffectObj_Free(EncounterEffectObj *obj, FieldEffectEncounte
 static void EncounterTask_LoadKind0Models(FieldEffectEncounter *effect, EncounterEffectSpec *spec, ArcTool *arc) {
     u32 season = FieldEffects_GetSeason(effect->effects);
 
-    effect->mdlRes[0] = GFL_G3DSysReadArcToolResource(arc, spec->mdlId + season);
-    GFL_G3DResUploadTexData(effect->mdlRes[0]);
-    effect->anmRes[0] = GFL_G3DSysReadArcToolResource(arc, spec->animIds[0] + season);
+    effect->mdlRes[0] = GFL_G3DSystemReadArcToolResource(arc, spec->mdlId + season);
+    GFL_G3DResourceUploadTexData(effect->mdlRes[0]);
+    effect->anmRes[0] = GFL_G3DSystemReadArcToolResource(arc, spec->animIds[0] + season);
     EncounterEffectObj_Create(&effect->objs[0], effect, 0);
     season += spec->variantStep;
-    effect->mdlRes[1] = GFL_G3DSysReadArcToolResource(arc, spec->mdlId + season);
-    GFL_G3DResUploadTexData(effect->mdlRes[1]);
-    effect->anmRes[1] = GFL_G3DSysReadArcToolResource(arc, spec->animIds[0] + season);
+    effect->mdlRes[1] = GFL_G3DSystemReadArcToolResource(arc, spec->mdlId + season);
+    GFL_G3DResourceUploadTexData(effect->mdlRes[1]);
+    effect->anmRes[1] = GFL_G3DSystemReadArcToolResource(arc, spec->animIds[0] + season);
     EncounterEffectObj_Create(&effect->objs[1], effect, 1);
-    effect->mdlRes[2] = GFL_G3DSysReadArcToolResource(arc, spec->mdlId);
-    GFL_G3DResUploadTexData(effect->mdlRes[2]);
-    effect->anmRes[2] = GFL_G3DSysReadArcToolResource(arc, spec->animIds[0]);
+    effect->mdlRes[2] = GFL_G3DSystemReadArcToolResource(arc, spec->mdlId);
+    GFL_G3DResourceUploadTexData(effect->mdlRes[2]);
+    effect->anmRes[2] = GFL_G3DSystemReadArcToolResource(arc, spec->animIds[0]);
     EncounterEffectObj_Create(&effect->objs[2], effect, 2);
 }
 
@@ -229,10 +229,11 @@ static void EncounterTask_LoadModels(FieldEffectEncounter *effect, EncounterEffe
     }
     for (i = 0; i < spec->variantCount; i++) {
         fileOffset = offset + i * spec->variantStep;
-        effect->mdlRes[i] = GFL_G3DSysReadArcToolResource(arc, spec->mdlId + fileOffset);
-        GFL_G3DResUploadTexData(effect->mdlRes[i]);
+        effect->mdlRes[i] = GFL_G3DSystemReadArcToolResource(arc, spec->mdlId + fileOffset);
+        GFL_G3DResourceUploadTexData(effect->mdlRes[i]);
         for (j = 0; j < spec->anmCount; j++) {
-            effect->anmRes[i * spec->anmCount + j] = GFL_G3DSysReadArcToolResource(arc, fileOffset + spec->animIds[j]);
+            effect->anmRes[i * spec->anmCount + j] =
+                GFL_G3DSystemReadArcToolResource(arc, fileOffset + spec->animIds[j]);
         }
         EncounterEffectObj_Create(&effect->objs[i], effect, i);
     }
@@ -245,11 +246,11 @@ static void EncounterEffect_FreeResources(FieldEffectEncounter *effect) {
         EncounterEffectObj_Free(&effect->objs[i], effect);
     }
     for (i = 0; i < effect->spec.anmCount * effect->spec.variantCount; i++) {
-        GFL_G3DResFree(effect->anmRes[i]);
+        GFL_G3DResourceFree(effect->anmRes[i]);
     }
     for (i = 0; i < effect->spec.variantCount; i++) {
-        GFL_G3DResFreeTexData(effect->mdlRes[i]);
-        GFL_G3DResFree(effect->mdlRes[i]);
+        GFL_G3DResourceFreeTexData(effect->mdlRes[i]);
+        GFL_G3DResourceFree(effect->mdlRes[i]);
     }
 }
 
@@ -327,7 +328,7 @@ static void EncounterTask_Update(FieldEffectTask *task, void *work) {
     if (Field_CheckMapLoadFinished(FieldEffects_GetField(effect->effects)) && !encounterTask->paused) {
         EncounterTask_PlaySound(encounterTask, effect);
         for (i = 0; i < effect->spec.anmCount; i++) {
-            GFL_G3DActorStepAnmFrameLoop(effect->objs[encounterTask->params.variant].actor, i, FX32_ONE);
+            GFL_G3DActorStepAnimFrameLoop(effect->objs[encounterTask->params.variant].actor, i, FX32_ONE);
         }
     }
 }
@@ -337,7 +338,7 @@ static void EncounterTask_PlaySound(EncounterTask *encounterTask, FieldEffectEnc
     u16 distance = 0;
     fx32 frame;
 
-    GFL_G3DActorGetAnmFrame(effect->objs[encounterTask->params.variant].actor, 0, &frame);
+    GFL_G3DActorGetAnimFrame(effect->objs[encounterTask->params.variant].actor, 0, &frame);
     if (frame == 0 && EffectEncounter_GetSpotDistance(encounterTask->system, &distance)) {
         u8 volume;
         u16 se;
@@ -350,7 +351,7 @@ static void EncounterTask_PlaySound(EncounterTask *encounterTask, FieldEffectEnc
         volume = ENCOUNTER_EFFECT_VOLUMES[distance];
         se = effect->spec.se;
         sound = GameData_GetFieldSoundSystem(encounterTask->system->gameData);
-        FieldSnd_PlayAmbienceEx(sound, se, volume);
+        FieldSound_PlayAmbienceEx(sound, se, volume);
     }
 }
 
@@ -362,6 +363,6 @@ static void EncounterTask_Draw(FieldEffectTask *task, void *work) {
     if (!encounterTask->hidden) {
         MTX_Identity33_(&srt.rotation);
         FieldEffects_GetObjectPosition(task, &srt.translation);
-        GFL_G3DSysDrawObjBBoxCull(effect->objs[encounterTask->params.variant].actor, &srt);
+        GFL_G3DSystemDrawObjBBoxCull(effect->objs[encounterTask->params.variant].actor, &srt);
     }
 }

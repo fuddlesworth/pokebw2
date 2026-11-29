@@ -57,7 +57,7 @@ enum {
 extern const u32 sUnusedKeyMoveFrames[3];
 
 // key_system_plate_frames.c
-extern const ClActorPos sEffectPosition;
+extern const CellActorPosition sEffectPosition;
 extern const u32 sUnusedPlateAndShowOutFrames[3];
 
 // key_system_anim_data.c

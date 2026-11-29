@@ -117,7 +117,7 @@ enum {
 };
 
 enum {
-    SEQ_INIT,
+    SEQUENCE_INIT,
     SEQUENCE_FADE_IN_WAIT,
     SEQUENCE_PARENT_WAIT_CHILDREN,
     SEQUENCE_PARENT_SEND_JOIN_SIGNAL,
@@ -169,7 +169,7 @@ enum {
     SEQUENCE_END_WAIT,
     SEQUENCE_FADE_OUT,
     SEQUENCE_FADE_OUT_WAIT,
-    SEQ_END,
+    SEQUENCE_END,
 };
 
 // What a sequence function returns: to wait a frame, to run the next one at once, or that the screen has ended
@@ -671,7 +671,7 @@ static void SpinTradeMain_PlayME(u32 me);
 static BOOL SpinTradeMain_IsMEPlaying(void);
 static void SpinTradeMain_ParentTurn(SpinTradeMainWork *g2m, fx32 angle);
 
-static const BGSysVRAMConfig sSpinTradeVRAMConfig = {
+static const BGSystemVRAMConfig sSpinTradeVRAMConfig = {
     GX_VRAM_BG_128_B,      GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_E | GX_VRAM_F, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_0_A,       GX_VRAM_TEXPLTT_0_G,     GX_OBJVRAMMODE_CHAR_1D_64K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -702,11 +702,11 @@ static const fx32 sDiscAngleOffsets[SPIN_TRADE_MEMBER_MAX + 1] = {
 };
 
 static const G3DSceneResourceSetup sEggResources[] = {
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_EGG_NSBMD, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_EGG_NSBMD, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const G3DSceneResourceSetup sDisc2Resources[] = {
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_DISC_2_NSBMD, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_DISC_2_NSBMD, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const GXRgb sEdgeColors[8] = {
@@ -748,16 +748,16 @@ static const u16 sEggAngles[SPIN_TRADE_MEMBER_MAX + 1][SPIN_TRADE_MEMBER_MAX] = 
 };
 
 static const G3DSceneResourceSetup sDisc4Resources[] = {
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_DISC_4_NSBMD, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_DISC_4_NSBMD, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const G3DSceneResourceSetup sCursor3Resources[] = {
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_3_NSBMD, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_3_ANIM, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_3_NSBMD, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_3_ANIM, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const G3DSceneResourceSetup sDisc5Resources[] = {
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_DISC_5_NSBMD, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_DISC_5_NSBMD, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const SpinTradeNameWindowData sNameWindows3[] = {
@@ -767,11 +767,11 @@ static const SpinTradeNameWindowData sNameWindows3[] = {
 };
 
 static const G3DSceneResourceSetup sShadowResources[] = {
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_SHADOW_NSBMD, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_SHADOW_NSBMD, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const G3DSceneResourceSetup sDisc3Resources[] = {
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_DISC_3_NSBMD, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_DISC_3_NSBMD, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const VecFx32 sSpinTradeCameraPosition = { 0, FX32_CONST(48), FX32_CONST(112) };
@@ -786,12 +786,12 @@ static const G3DSceneActorSetup sEggActors[] = {
 };
 
 static const G3DSceneResourceSetup sBGResources[] = {
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_BG_NSBMD, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_BG_NSBMD, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const G3DSceneResourceSetup sCursor0Resources[] = {
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_0_NSBMD, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_0_ANIM, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_0_NSBMD, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_0_ANIM, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const G3DSceneAnimationSetup sCursorAnimations[] = {
@@ -799,8 +799,8 @@ static const G3DSceneAnimationSetup sCursorAnimations[] = {
 };
 
 static const G3DSceneResourceSetup sCursor1Resources[] = {
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_1_NSBMD, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_1_ANIM, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_1_NSBMD, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_1_ANIM, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const G3DSceneActorSetup sShadowActors[] = {
@@ -808,8 +808,8 @@ static const G3DSceneActorSetup sShadowActors[] = {
 };
 
 static const G3DSceneResourceSetup sCursor4Resources[] = {
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_4_NSBMD, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_4_ANIM, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_4_NSBMD, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_4_ANIM, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 // By player count, from two
@@ -825,8 +825,8 @@ static const G3DSceneActorSetup sCursorActors[] = {
 };
 
 static const G3DSceneResourceSetup sCursor2Resources[] = {
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_2_NSBMD, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_2_ANIM, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_2_NSBMD, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_2_ANIM, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const G3DSceneSetup sBGScene = { sBGResources, NELEMS(sBGResources), sBGActors, NELEMS(sBGActors) };
@@ -915,10 +915,10 @@ BOOL SpinTradeMain_Init(GameProc *proc, u32 *state, void *param, void *work) {
     g2m->g2p = g2p;
     g2m->g2c = g2p->g2c;
     g2m->party = GameData_GetParty(g2m->g2p->param->gameData);
-    g2m->arc = GFL_ArcSysCreateFileHandle(ARCID_SPIN_TRADE, HEAPID_SPIN_TRADE);
+    g2m->arc = GFL_ArcSystemCreateFileHandle(ARCID_SPIN_TRADE, HEAPID_SPIN_TRADE);
     SpinTradeMain_InitGraphics(g2m);
     g2m->vblankTCB = GFL_VBlankTCBAdd(SpinTradeMain_VBlank, g2m, 1);
-    g2m->g3dManager = GFL_G3DMgrCreate(20, 11, HEAPID_SPIN_TRADE);
+    g2m->g3dManager = GFL_G3DManagerCreate(20, 11, HEAPID_SPIN_TRADE);
     SpinTradeMain_InitBG3D(g2m);
     SpinTradeMain_InitObjects(g2m);
     SpinTradeMain_InitDisc(g2m);
@@ -940,9 +940,9 @@ BOOL SpinTradeMain_Init(GameProc *proc, u32 *state, void *param, void *work) {
         disc->baseAngle = sPositionAngles[g2m->g2p->memberCount][position] << FX32_SHIFT;
     }
 
-    g2m->tcbBuffer =
-        GFL_HeapAllocate(HEAPID_TAIL(HEAPID_SPIN_TRADE), GFL_TCBMgrCalcAllocSize(32), FALSE, "guru2_main.c", 1260);
-    g2m->tcbManager = GFL_TCBMgrCreate(32, g2m->tcbBuffer);
+    g2m->tcbBuffer = GFL_HeapAllocate(HEAPID_TAIL(HEAPID_SPIN_TRADE), GFL_TCBManagerCalculationAllocSize(32), FALSE,
+                                      "guru2_main.c", 1260);
+    g2m->tcbManager = GFL_TCBManagerCreate(32, g2m->tcbBuffer);
     SpinTradeMain_InitEggJump(g2m);
     SpinTradeMain_InitEggSpin(g2m);
     SpinTradeMain_InitEggShake(g2m);
@@ -968,13 +968,13 @@ BOOL SpinTradeMain_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     SpinTradeMain_FreeDiscBump(g2m);
     SpinTradeMain_FreeButton(g2m);
     SpinTradeMain_FreeBonus(g2m);
-    GFL_TCBMgrDelete(g2m->tcbManager);
+    GFL_TCBManagerDelete(g2m->tcbManager);
     GFL_HeapFree(g2m->tcbBuffer);
     SpinTradeMain_FreeBG3D(g2m);
     SpinTradeMain_FreeDisc(g2m);
     SpinTradeMain_FreeObjects(g2m);
-    GFL_G3DMgrFree(g2m->g3dManager);
-    GFL_G3DSysFree();
+    GFL_G3DManagerFree(g2m->g3dManager);
+    GFL_G3DSystemFree();
     SpinTradeMain_FreeGraphics(g2m);
     GFL_TCBRemove(g2m->vblankTCB);
     GFL_ArcToolFree(g2m->arc);
@@ -999,7 +999,7 @@ BOOL SpinTradeMain_Main(GameProc *proc, u32 *state, void *param, void *work) {
     SpinTradeMain_UpdateObjects(g2m);
     SpinTradeMain_Draw(g2m);
     SpinTradeMain_ClearReceived(g2m);
-    GFL_TCBMgrUpdate(g2m->tcbManager);
+    GFL_TCBManagerUpdate(g2m->tcbManager);
     if (GFL_WipeIsFinished() && GFL_NetErrCheck()) {
         return TRUE;
     }
@@ -1208,7 +1208,7 @@ static int SpinTradeMainSequence_GameInit(SpinTradeMainWork *g2m) {
     SpinTradeMain_AddMetTrainers(g2m);
     g2m->disc.baseAngle = sequenceWork->angle << FX32_SHIFT;
     g2m->seq = SEQUENCE_EGG_FALL;
-    GFL_SndBGMPlay(SEQ_BGM_GURUGURU, 0xffff);
+    GFL_SoundBGMPlay(SEQ_BGM_GURUGURU, 0xffff);
     g2m->g2p->param->started = TRUE;
     SpinTradeMain_ClearMessage(g2m);
     return SEQUENCE_RESULT_CONTINUE;
@@ -1426,7 +1426,7 @@ static int SpinTradeMainSequence_GameEnd(SpinTradeMainWork *g2m) {
     } else {
         g2m->seq = SEQUENCE_SYNC_RESULT;
     }
-    GFL_SndSEPlay(SEQ_SE_SYS_55);
+    GFL_SoundSEPlay(SEQ_SE_SYS_55);
     return SEQUENCE_RESULT_CONTINUE;
 }
 
@@ -1751,7 +1751,7 @@ static int SpinTradeMainSequence_FadeOut(SpinTradeMainWork *g2m) {
 
 static int SpinTradeMainSequence_FadeOutWait(SpinTradeMainWork *g2m) {
     if (GFL_WipeIsFinished()) {
-        g2m->seq = SEQ_END;
+        g2m->seq = SEQUENCE_END;
         return SEQUENCE_RESULT_CONTINUE;
     }
     return SEQUENCE_RESULT_WAIT;
@@ -1765,8 +1765,8 @@ static void SpinTradeMain_VBlank(TCB *tcb, void *data) {
     SpinTradeMainWork *g2m = data;
 
     PaletteFade_Transfer(g2m->fade);
-    ClActSys_VBlank();
-    GFL_BGSysUpdate();
+    CellActorSystem_VBlank();
+    GFL_BGSystemUpdate();
 }
 
 static void SpinTradeMain_InitGraphics(SpinTradeMainWork *g2m) {
@@ -1795,9 +1795,9 @@ static void SpinTradeMain_Draw(SpinTradeMainWork *g2m) {
     fx32 far = FX32_CONST(4096);
 
     GFL_G3DCameraSetProjectionZFar(g2m->camera.camera, &far);
-    GFL_G3DSysReset();
+    GFL_G3DSystemReset();
     GFL_G3DCameraFlush(g2m->camera.camera);
-    GFL_G3DSysMtxViewFlush();
+    GFL_G3DSystemMtxViewFlush();
     NNS_G3dGlbLightVector(GX_LIGHTID_0, 0, -FX32_ONE, 0);
     NNS_G3dGlbLightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
     NNS_G3dGlbMaterialColorDiffAmb(GX_RGB(31, 31, 31), GX_RGB(31, 31, 31), FALSE);
@@ -1805,8 +1805,8 @@ static void SpinTradeMain_Draw(SpinTradeMainWork *g2m) {
     SpinTradeMain_DrawBG3D(g2m);
     SpinTradeMain_DrawDisc(g2m);
     SpinTradeMain_DrawObjects(g2m);
-    GFL_G3DSysReqSwapBuffers();
-    ClActSys_Draw();
+    GFL_G3DSystemRequestSwapBuffers();
+    CellActorSystem_Draw();
 
     PrintQueue_Main(g2m->msg.queue);
     PrintWindow_Flush(&g2m->msg.messagePrint, g2m->msg.queue);
@@ -1819,36 +1819,36 @@ static void SpinTradeMain_Draw(SpinTradeMainWork *g2m) {
 }
 
 static void SpinTradeMain_InitVRAM(SpinTradeMainWork *g2m) {
-    GFL_BGSysSetVRAMBanks(&sSpinTradeVRAMConfig);
-    BmpWin_InitAllocator(HEAPID_SPIN_TRADE);
+    GFL_BGSystemSetVRAMBanks(&sSpinTradeVRAMConfig);
+    BmpWindow_InitAllocator(HEAPID_SPIN_TRADE);
 }
 
 static void SpinTradeMain_ShowBGs(SpinTradeMainWork *g2m) {
-    GFL_BGSysSetBGEnabled(0, TRUE);
-    GFL_BGSysSetBGEnabled(1, TRUE);
-    GFL_BGSysSetBGEnabled(2, TRUE);
-    GFL_BGSysSetBGEnabled(3, TRUE);
-    GFL_BGSysSetBGEnabled(4, FALSE);
-    GFL_BGSysSetBGEnabled(5, FALSE);
-    GFL_BGSysSetBGEnabled(6, TRUE);
-    GFL_BGSysSetBGEnabled(7, TRUE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabled(0, TRUE);
+    GFL_BGSystemSetBGEnabled(1, TRUE);
+    GFL_BGSystemSetBGEnabled(2, TRUE);
+    GFL_BGSystemSetBGEnabled(3, TRUE);
+    GFL_BGSystemSetBGEnabled(4, FALSE);
+    GFL_BGSystemSetBGEnabled(5, FALSE);
+    GFL_BGSystemSetBGEnabled(6, TRUE);
+    GFL_BGSystemSetBGEnabled(7, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     G2_SetBG0Priority(1);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD, 11, 10);
 }
 
 static void SpinTradeMain_HideBGs(SpinTradeMainWork *g2m) {
-    GFL_BGSysSetBGEnabled(0, FALSE);
-    GFL_BGSysSetBGEnabled(1, FALSE);
-    GFL_BGSysSetBGEnabled(2, FALSE);
-    GFL_BGSysSetBGEnabled(3, FALSE);
-    GFL_BGSysSetBGEnabled(4, FALSE);
-    GFL_BGSysSetBGEnabled(5, FALSE);
-    GFL_BGSysSetBGEnabled(6, FALSE);
-    GFL_BGSysSetBGEnabled(7, FALSE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
+    GFL_BGSystemSetBGEnabled(0, FALSE);
+    GFL_BGSystemSetBGEnabled(1, FALSE);
+    GFL_BGSystemSetBGEnabled(2, FALSE);
+    GFL_BGSystemSetBGEnabled(3, FALSE);
+    GFL_BGSystemSetBGEnabled(4, FALSE);
+    GFL_BGSystemSetBGEnabled(5, FALSE);
+    GFL_BGSystemSetBGEnabled(6, FALSE);
+    GFL_BGSystemSetBGEnabled(7, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
 }
 
 static void SpinTradeMain_Setup3D(void) {
@@ -1865,8 +1865,8 @@ static void SpinTradeMain_Setup3D(void) {
 static void SpinTradeMain_Init3D(SpinTradeMainWork *g2m) {
     SpinTradeCameraWork *camera = &g2m->camera;
 
-    GFL_G3DSysCreate(FALSE, 1, FALSE, 1, 0, HEAPID_SPIN_TRADE, SpinTradeMain_Setup3D);
-    GFL_G3DSysSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_Z);
+    GFL_G3DSystemCreate(FALSE, 1, FALSE, 1, 0, HEAPID_SPIN_TRADE, SpinTradeMain_Setup3D);
+    GFL_G3DSystemSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_Z);
     {
         VecFx32 up = { 0, FX32_ONE, 0 };
 
@@ -1878,12 +1878,12 @@ static void SpinTradeMain_Init3D(SpinTradeMainWork *g2m) {
 }
 
 static void SpinTradeMain_InitBGs(SpinTradeMainWork *g2m) {
-    GFL_BGSysCreate(HEAPID_SPIN_TRADE);
+    GFL_BGSystemCreate(HEAPID_SPIN_TRADE);
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     {
-        BGSysLCDConfig config = { 1, 0, 0, TRUE };
+        BGSystemLCDConfig config = { 1, 0, 0, TRUE };
 
-        GFL_BGSysSetLCDConfig(&config);
+        GFL_BGSystemSetLCDConfig(&config);
     }
     {
         BGSetup setup = {
@@ -1902,9 +1902,9 @@ static void SpinTradeMain_InitBGs(SpinTradeMainWork *g2m) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(1, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(1);
-        GFL_BGSysClearCharCore(1, BGSYS_TILE_SIZE_16, 0, HEAPID_SPIN_TRADE);
+        GFL_BGSystemCreateBG(1, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(1);
+        GFL_BGSystemClearCharCore(1, BGSYS_TILE_SIZE_16, 0, HEAPID_SPIN_TRADE);
     }
     {
         BGSetup setup = {
@@ -1923,8 +1923,8 @@ static void SpinTradeMain_InitBGs(SpinTradeMainWork *g2m) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(2, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(2);
+        GFL_BGSystemCreateBG(2, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(2);
     }
     {
         BGSetup setup = {
@@ -1943,8 +1943,8 @@ static void SpinTradeMain_InitBGs(SpinTradeMainWork *g2m) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(3, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(3);
+        GFL_BGSystemCreateBG(3, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(3);
     }
     {
         BGSetup setup = {
@@ -1963,8 +1963,8 @@ static void SpinTradeMain_InitBGs(SpinTradeMainWork *g2m) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(6, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(6);
+        GFL_BGSystemCreateBG(6, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(6);
     }
     {
         BGSetup setup = {
@@ -1983,8 +1983,8 @@ static void SpinTradeMain_InitBGs(SpinTradeMainWork *g2m) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(7, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(7);
+        GFL_BGSystemCreateBG(7, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(7);
     }
 }
 
@@ -2004,60 +2004,60 @@ static void SpinTradeMain_LoadBGs(SpinTradeMainWork *g2m) {
 
     file = SpinTradeMain_LoadFile(g2m, NARC_SPIN_TRADE_BG_NCGR, FALSE);
     NNS_G2dGetUnpackedCharacterData(file, &g2m->charData);
-    GFL_BGSysLoadChar(3, g2m->charData->pRawData, g2m->charData->szByte, 0);
+    GFL_BGSystemLoadChar(3, g2m->charData->pRawData, g2m->charData->szByte, 0);
     GFL_HeapFree(file);
 
     file = SpinTradeMain_LoadFile(g2m, NARC_SPIN_TRADE_SUB_BG2_NCGR, FALSE);
     NNS_G2dGetUnpackedCharacterData(file, &g2m->charData);
-    GFL_BGSysLoadChar(6, g2m->charData->pRawData, g2m->charData->szByte, 0);
+    GFL_BGSystemLoadChar(6, g2m->charData->pRawData, g2m->charData->szByte, 0);
     GFL_HeapFree(file);
 
     file = SpinTradeMain_LoadFile(g2m, NARC_SPIN_TRADE_SUB_BG3_NCGR, FALSE);
     NNS_G2dGetUnpackedCharacterData(file, &g2m->charData);
-    GFL_BGSysLoadChar(7, g2m->charData->pRawData, g2m->charData->szByte, 0);
+    GFL_BGSystemLoadChar(7, g2m->charData->pRawData, g2m->charData->szByte, 0);
     GFL_HeapFree(file);
 
     file = SpinTradeMain_LoadFile(g2m, NARC_SPIN_TRADE_BG2_NSCR, FALSE);
     NNS_G2dGetUnpackedScreenData(file, &g2m->screenData);
-    GFL_BGSysBufferScrDefault(2, g2m->screenData->rawData, g2m->screenData->szByte);
-    GFL_BGSysLoadScr(2);
+    GFL_BGSystemBufferScriptDefault(2, g2m->screenData->rawData, g2m->screenData->szByte);
+    GFL_BGSystemLoadScript(2);
     GFL_HeapFree(file);
 
     file = SpinTradeMain_LoadFile(g2m, NARC_SPIN_TRADE_BG3_NSCR, FALSE);
     NNS_G2dGetUnpackedScreenData(file, &g2m->screenData);
-    GFL_BGSysBufferScrDefault(3, g2m->screenData->rawData, g2m->screenData->szByte);
-    GFL_BGSysLoadScr(3);
+    GFL_BGSystemBufferScriptDefault(3, g2m->screenData->rawData, g2m->screenData->szByte);
+    GFL_BGSystemLoadScript(3);
     GFL_HeapFree(file);
 
     file = SpinTradeMain_LoadFile(g2m, NARC_SPIN_TRADE_BUTTON_NSCR, FALSE);
     NNS_G2dGetUnpackedScreenData(file, &g2m->screenData);
-    GFL_BGSysBufferScrDefault(6, g2m->screenData->rawData, g2m->screenData->szByte);
-    GFL_BGSysLoadScr(6);
+    GFL_BGSystemBufferScriptDefault(6, g2m->screenData->rawData, g2m->screenData->szByte);
+    GFL_BGSystemLoadScript(6);
     GFL_HeapFree(file);
 
     file = SpinTradeMain_LoadFile(g2m, NARC_SPIN_TRADE_SUB_BG3_NSCR, FALSE);
     NNS_G2dGetUnpackedScreenData(file, &g2m->screenData);
-    GFL_BGSysBufferScrDefault(7, g2m->screenData->rawData, g2m->screenData->szByte);
-    GFL_BGSysLoadScr(7);
+    GFL_BGSystemBufferScriptDefault(7, g2m->screenData->rawData, g2m->screenData->szByte);
+    GFL_BGSystemLoadScript(7);
     GFL_HeapFree(file);
 }
 
 static void SpinTradeMain_FreeBGs(SpinTradeMainWork *g2m) {
-    BmpWin_FreeAllocator();
-    GFL_BGSysReleaseBG(1);
-    GFL_BGSysReleaseBG(2);
-    GFL_BGSysReleaseBG(3);
-    GFL_BGSysReleaseBG(6);
-    GFL_BGSysReleaseBG(7);
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemReleaseBG(1);
+    GFL_BGSystemReleaseBG(2);
+    GFL_BGSystemReleaseBG(3);
+    GFL_BGSystemReleaseBG(6);
+    GFL_BGSystemReleaseBG(7);
+    GFL_BGSystemFree();
 }
 
 static void SpinTradeMain_LoadButtonScreen(SpinTradeMainWork *g2m, u32 fileId) {
     void *file = SpinTradeMain_LoadFile(g2m, fileId, FALSE);
 
     NNS_G2dGetUnpackedScreenData(file, &g2m->screenData);
-    GFL_BGSysBufferScrDefault(6, g2m->screenData->rawData, g2m->screenData->szByte);
-    GFL_BGSysLoadScr(6);
+    GFL_BGSystemBufferScriptDefault(6, g2m->screenData->rawData, g2m->screenData->szByte);
+    GFL_BGSystemLoadScript(6);
     GFL_HeapFree(file);
 }
 
@@ -2092,42 +2092,42 @@ static void SpinTradeMain_SetSubFade(SpinTradeMainWork *g2m, int evy) {
 }
 
 static void SpinTradeMain_InitCellActor(SpinTradeMainWork *g2m) {
-    ClActSys_Create(&gClActSysSetupSplitScreens, &sSpinTradeVRAMConfig, HEAPID_SPIN_TRADE);
-    g2m->clactUnit = ClActUnit_Create(30, 1, HEAPID_SPIN_TRADE);
+    CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, &sSpinTradeVRAMConfig, HEAPID_SPIN_TRADE);
+    g2m->clactUnit = CellActorUnit_Create(30, 1, HEAPID_SPIN_TRADE);
 }
 
 static void SpinTradeMain_LoadCellActorResources(SpinTradeMainWork *g2m) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_SPIN_TRADE_OBJ, HEAPID_SPIN_TRADE);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_SPIN_TRADE_OBJ, HEAPID_SPIN_TRADE);
 
-    g2m->chars = ClActSys_LoadChars(arc, 6, FALSE, 0, HEAPID_SPIN_TRADE);
-    g2m->palette = ClActSys_LoadPltt(arc, 0, 0, 0, HEAPID_SPIN_TRADE);
-    g2m->cellAnims = ClActSys_LoadCellAnims(arc, 10, 14, HEAPID_SPIN_TRADE);
+    g2m->chars = CellActorSystem_LoadChars(arc, 6, FALSE, 0, HEAPID_SPIN_TRADE);
+    g2m->palette = CellActorSystem_LoadPltt(arc, 0, 0, 0, HEAPID_SPIN_TRADE);
+    g2m->cellAnims = CellActorSystem_LoadCellAnims(arc, 10, 14, HEAPID_SPIN_TRADE);
     GFL_ArcToolFree(arc);
     GFL_NetSetIconScreen(TRUE, HEAPID_SPIN_TRADE);
 }
 
 static void SpinTradeMain_FreeCellActor(SpinTradeMainWork *g2m) {
-    ClActSys_FreeChars(g2m->chars);
-    ClActSys_FreePltt(g2m->palette);
-    ClActSys_FreeCellAnims(g2m->cellAnims);
-    ClActUnit_Delete(g2m->clactUnit);
-    ClActSys_Delete();
+    CellActorSystem_FreeChars(g2m->chars);
+    CellActorSystem_FreePltt(g2m->palette);
+    CellActorSystem_FreeCellAnims(g2m->cellAnims);
+    CellActorUnit_Delete(g2m->clactUnit);
+    CellActorSystem_Delete();
 }
 
 static void SpinTradeMain_InitMessage(SpinTradeMainWork *g2m) {
     SpinTradeMessageWork *msg = &g2m->msg;
     int i;
 
-    LoadSysMsgBox(1, 1, 15, 0, HEAPID_SPIN_TRADE);
+    LoadSystemMessageBox(1, 1, 15, 0, HEAPID_SPIN_TRADE);
     PaletteFade_LoadNCLR(g2m->fade, ARCID_WINFRAME, 3, HEAPID_SPIN_TRADE, 0, 0x20, 14 * 16);
     PaletteFade_LoadNCLR(g2m->fade, ARCID_FONT, 5, HEAPID_SPIN_TRADE, 0, 0x20, 15 * 16);
     msg->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_SPIN_TRADE);
-    msg->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPIN_TRADE, HEAPID_SPIN_TRADE);
+    msg->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPIN_TRADE, HEAPID_SPIN_TRADE);
     msg->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_SPIN_TRADE);
-    msg->msgWindow = BmpWin_CreateDynamic(1, 2, 19, 26, 4, 15, TRUE);
-    msg->stringBuffer = GFL_StrBufCreate(0x100, HEAPID_SPIN_TRADE);
+    msg->msgWindow = BmpWindow_CreateDynamic(1, 2, 19, 26, 4, 15, TRUE);
+    msg->stringBuffer = GFL_StringBufCreate(0x100, HEAPID_SPIN_TRADE);
     for (i = 0; i < SPIN_TRADE_MEMBER_MAX; i++) {
-        g2m->names[i] = GFL_StrBufCreate(8, HEAPID_SPIN_TRADE);
+        g2m->names[i] = GFL_StringBufCreate(8, HEAPID_SPIN_TRADE);
     }
     PrintWindow_Init(&msg->messagePrint, msg->msgWindow);
     msg->queue = PrintQueue_CreateDefault(HEAPID_SPIN_TRADE);
@@ -2138,29 +2138,29 @@ static void SpinTradeMain_FreeMessage(SpinTradeMainWork *g2m) {
     SpinTradeMessageWork *msg = &g2m->msg;
     int i;
 
-    BmpWin_ClearScreenNow(msg->msgWindow);
-    BmpWin_Free(msg->msgWindow);
+    BmpWindow_ClearScreenNow(msg->msgWindow);
+    BmpWindow_Free(msg->msgWindow);
     SpinTradeMain_FreeNameWindows(g2m);
-    GFL_MsgDataFree(msg->msgData);
+    GFL_MessageDataFree(msg->msgData);
     GFL_WordSetSystemFree(msg->wordSet);
     GFL_FontFree(msg->font);
-    GFL_StrBufFree(msg->stringBuffer);
+    GFL_StringBufFree(msg->stringBuffer);
     for (i = 0; i < SPIN_TRADE_MEMBER_MAX; i++) {
-        GFL_StrBufFree(g2m->names[i]);
+        GFL_StringBufFree(g2m->names[i]);
     }
-    BmpWin_FreeAllocator();
+    BmpWindow_FreeAllocator();
 }
 
 static void SpinTradeMain_PrintMessage(SpinTradeMainWork *g2m, u32 messageId) {
     SpinTradeMessageWork *msg = &g2m->msg;
     BmpWin *window = msg->msgWindow;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
-    BmpWin_DrawFrame(window, 2, 1, 14);
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
-    GFL_MsgDataLoadStrbuf(msg->msgData, messageId, msg->stringBuffer);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
+    BmpWindow_DrawFrame(window, 2, 1, 14);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
+    GFL_MessageDataLoadStringBuffer(msg->msgData, messageId, msg->stringBuffer);
     PrintWindow_Print(&msg->messagePrint, msg->queue, 0, 0, msg->stringBuffer, msg->font, COLOR_NAME);
-    BmpWin_Transfer(window);
+    BmpWindow_Transfer(window);
 }
 
 // Prints a message with the player's name and another member's
@@ -2172,14 +2172,14 @@ static void SpinTradeMain_PrintEggMessage(SpinTradeMainWork *g2m, u32 messageId,
 
     copyVarForText(msg->wordSet, 1, &UnionApp_GetMember(app, NetSystem_GetNetId())->info);
     copyVarForText(msg->wordSet, 2, &member->info);
-    stringBuffer = GFL_StrBufCreate(0x100, HEAPID_SPIN_TRADE);
-    GFL_MsgDataLoadStrbuf(msg->msgData, messageId, stringBuffer);
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, stringBuffer);
-    GFL_StrBufFree(stringBuffer);
-    BmpWin_DrawFrame(window, 2, 1, 14);
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
+    stringBuffer = GFL_StringBufCreate(0x100, HEAPID_SPIN_TRADE);
+    GFL_MessageDataLoadStringBuffer(msg->msgData, messageId, stringBuffer);
+    GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, stringBuffer);
+    GFL_StringBufFree(stringBuffer);
+    BmpWindow_DrawFrame(window, 2, 1, 14);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
     PrintWindow_Print(&msg->messagePrint, msg->queue, 0, 0, msg->stringBuffer, msg->font, COLOR_NAME);
-    BmpWin_Transfer(window);
+    BmpWindow_Transfer(window);
 }
 
 static void SpinTradeMain_PrintItemMessage(SpinTradeMainWork *g2m, u32 messageId, u32 item) {
@@ -2187,23 +2187,23 @@ static void SpinTradeMain_PrintItemMessage(SpinTradeMainWork *g2m, u32 messageId
     BmpWin *window = msg->msgWindow;
     StrBuf *stringBuffer;
 
-    loadItemNameToStrbuf(msg->wordSet, 0, item);
-    stringBuffer = GFL_StrBufCreate(0x100, HEAPID_SPIN_TRADE);
-    GFL_MsgDataLoadStrbuf(msg->msgData, messageId, stringBuffer);
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, stringBuffer);
-    GFL_StrBufFree(stringBuffer);
-    BmpWin_DrawFrame(window, 2, 1, 14);
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
+    loadItemNameToStringBuffer(msg->wordSet, 0, item);
+    stringBuffer = GFL_StringBufCreate(0x100, HEAPID_SPIN_TRADE);
+    GFL_MessageDataLoadStringBuffer(msg->msgData, messageId, stringBuffer);
+    GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, stringBuffer);
+    GFL_StringBufFree(stringBuffer);
+    BmpWindow_DrawFrame(window, 2, 1, 14);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
     PrintWindow_Print(&msg->messagePrint, msg->queue, 0, 0, msg->stringBuffer, msg->font, COLOR_NAME);
-    BmpWin_Transfer(window);
+    BmpWindow_Transfer(window);
 }
 
 static void SpinTradeMain_ClearMessage(SpinTradeMainWork *g2m) {
     BmpWin *window = g2m->msg.msgWindow;
 
-    BmpWin_ClearFrame(window, 0);
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
-    BmpWin_Transfer(window);
+    BmpWindow_ClearFrame(window, 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
+    BmpWindow_Transfer(window);
 }
 
 static void SpinTradeMain_CreateNameWindows(SpinTradeMainWork *g2m, int count) {
@@ -2213,8 +2213,8 @@ static void SpinTradeMain_CreateNameWindows(SpinTradeMainWork *g2m, int count) {
 
     msg->nameWindowCount = count;
     for (i = 0; i < count; i++) {
-        msg->nameWindows[i] = BmpWin_CreateDynamic(data[i].bg, data[i].x, data[i].y, data[i].width, data[i].height,
-                                                   data[i].palette, TRUE);
+        msg->nameWindows[i] = BmpWindow_CreateDynamic(data[i].bg, data[i].x, data[i].y, data[i].width, data[i].height,
+                                                      data[i].palette, TRUE);
         PrintWindow_Init(&msg->namePrints[i], msg->nameWindows[i]);
     }
 }
@@ -2224,8 +2224,8 @@ static void SpinTradeMain_FreeNameWindows(SpinTradeMainWork *g2m) {
     SpinTradeMessageWork *msg = &g2m->msg;
 
     for (i = 0; i < msg->nameWindowCount; i++) {
-        BmpWin_ClearScreenNow(msg->nameWindows[i]);
-        BmpWin_Free(msg->nameWindows[i]);
+        BmpWindow_ClearScreenNow(msg->nameWindows[i]);
+        BmpWindow_Free(msg->nameWindows[i]);
     }
 }
 
@@ -2233,10 +2233,10 @@ static void SpinTradeMain_PrintNameColor(SpinTradeMainWork *g2m, StrBuf *name, i
     SpinTradeMessageWork *msg = &g2m->msg;
     BmpWin *window = msg->nameWindows[index];
 
-    BmpWin_DrawFrame(window, 2, 1, 14);
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
+    BmpWindow_DrawFrame(window, 2, 1, 14);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
     PrintWindow_Print(&msg->namePrints[index], msg->queue, 4, 1, name, msg->font, color);
-    BmpWin_Transfer(window);
+    BmpWindow_Transfer(window);
 }
 
 // Prints a member's name in a name window, the player's own in another color
@@ -2252,9 +2252,9 @@ static void SpinTradeMain_PrintName(SpinTradeMainWork *g2m, StrBuf *name, int in
 static void SpinTradeMain_ClearName(SpinTradeMainWork *g2m, int index) {
     BmpWin *window = g2m->msg.nameWindows[index];
 
-    BmpWin_ClearFrame(window, 0);
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
-    BmpWin_Transfer(window);
+    BmpWindow_ClearFrame(window, 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
+    BmpWindow_Transfer(window);
 }
 
 static void SpinTradeMain_FreeCamera(SpinTradeMainWork *g2m) {
@@ -2272,7 +2272,7 @@ static void SpinTradeMain_InitDisc(SpinTradeMainWork *g2m) {
     int count = g2m->g2p->memberCount;
     SpinTradeDisc *disc = &g2m->disc;
 
-    disc->scene = GFL_G3DMgrNewScene(g2m->g3dManager, &sDiscScenes[count - 2]);
+    disc->scene = GFL_G3DManagerNewScene(g2m->g3dManager, &sDiscScenes[count - 2]);
     disc->angle = 0;
     disc->angleOffset = sDiscAngleOffsets[count];
     VEC_Set(&disc->scale, FX32_ONE, FX32_ONE, FX32_ONE);
@@ -2284,7 +2284,7 @@ static void SpinTradeMain_InitDisc(SpinTradeMainWork *g2m) {
 }
 
 static void SpinTradeMain_FreeDisc(SpinTradeMainWork *g2m) {
-    GFL_G3DMgrDeleteScene(g2m->g3dManager, g2m->disc.scene);
+    GFL_G3DManagerDeleteScene(g2m->g3dManager, g2m->disc.scene);
 }
 
 static void SpinTradeMain_UpdateDisc(SpinTradeMainWork *g2m) {
@@ -2301,13 +2301,13 @@ static void SpinTradeMain_UpdateDisc(SpinTradeMainWork *g2m) {
 
 static void SpinTradeMain_DrawDisc(SpinTradeMainWork *g2m) {
     SpinTradeDisc *disc = &g2m->disc;
-    G3DActor *actor = GFL_G3DMgrGetActor(g2m->g3dManager, disc->scene);
+    G3DActor *actor = GFL_G3DManagerGetActor(g2m->g3dManager, disc->scene);
     SRTMatrix srt;
 
     VEC_Set(&srt.translation, disc->drawPosition.x, disc->drawPosition.y, disc->drawPosition.z);
     VEC_Set(&srt.scale, disc->scale.x, disc->scale.y, disc->scale.z);
     MAT3_RotationEulerZYX(disc->rotX, DEG_TO_IDX(1) * disc->rotY, disc->rotZ, &srt.rotation);
-    GFL_G3DSysDrawObj(actor, &srt);
+    GFL_G3DSystemDrawObj(actor, &srt);
 }
 
 static void SpinTradeDisc_Turn(SpinTradeDisc *disc, fx32 angle) {
@@ -2316,22 +2316,22 @@ static void SpinTradeDisc_Turn(SpinTradeDisc *disc, fx32 angle) {
 
 // The model behind the disc
 static void SpinTradeMain_InitBG3D(SpinTradeMainWork *g2m) {
-    g2m->bgScene = GFL_G3DMgrNewScene(g2m->g3dManager, &sBGScene);
+    g2m->bgScene = GFL_G3DManagerNewScene(g2m->g3dManager, &sBGScene);
     G3X_SetClearColor(GX_RGB(0, 0, 0), 0, 0x7fff, 0, FALSE);
 }
 
 static void SpinTradeMain_FreeBG3D(SpinTradeMainWork *g2m) {
-    GFL_G3DMgrDeleteScene(g2m->g3dManager, g2m->bgScene);
+    GFL_G3DManagerDeleteScene(g2m->g3dManager, g2m->bgScene);
 }
 
 static void SpinTradeMain_DrawBG3D(SpinTradeMainWork *g2m) {
-    G3DActor *actor = GFL_G3DMgrGetActor(g2m->g3dManager, g2m->bgScene);
+    G3DActor *actor = GFL_G3DManagerGetActor(g2m->g3dManager, g2m->bgScene);
     SRTMatrix srt;
 
     VEC_Set(&srt.translation, 0, 0, 0);
     VEC_Set(&srt.scale, FX32_ONE, FX32_ONE, FX32_ONE);
     MAT3_RotationEulerZYX(0, 0, 0, &srt.rotation);
-    GFL_G3DSysDrawObj(actor, &srt);
+    GFL_G3DSystemDrawObj(actor, &srt);
 }
 
 static const SpinTradeBonusArea sBonusAreas4[] = {
@@ -2376,10 +2376,10 @@ static void SpinTradeMain_InitObjects(SpinTradeMainWork *g2m) {
     SpinTradeObjects *objects = &g2m->objects;
     int i;
 
-    objects->eggScene = GFL_G3DMgrNewScene(g2m->g3dManager, &sEggScenes[0]);
-    objects->shadowScene = GFL_G3DMgrNewScene(g2m->g3dManager, &sEggScenes[1]);
+    objects->eggScene = GFL_G3DManagerNewScene(g2m->g3dManager, &sEggScenes[0]);
+    objects->shadowScene = GFL_G3DManagerNewScene(g2m->g3dManager, &sEggScenes[1]);
     for (i = 0; i < SPIN_TRADE_MEMBER_MAX; i++) {
-        objects->cursorScenes[i] = GFL_G3DMgrNewScene(g2m->g3dManager, &sCursorScenes[i]);
+        objects->cursorScenes[i] = GFL_G3DManagerNewScene(g2m->g3dManager, &sCursorScenes[i]);
     }
 }
 
@@ -2388,10 +2388,10 @@ static void SpinTradeMain_FreeObjects(SpinTradeMainWork *g2m) {
     SpinTradeObjects *objects = &g2m->objects;
 
     for (i = 0; i < SPIN_TRADE_MEMBER_MAX; i++) {
-        GFL_G3DMgrDeleteScene(g2m->g3dManager, objects->cursorScenes[i]);
+        GFL_G3DManagerDeleteScene(g2m->g3dManager, objects->cursorScenes[i]);
     }
-    GFL_G3DMgrDeleteScene(g2m->g3dManager, objects->eggScene);
-    GFL_G3DMgrDeleteScene(g2m->g3dManager, objects->shadowScene);
+    GFL_G3DManagerDeleteScene(g2m->g3dManager, objects->eggScene);
+    GFL_G3DManagerDeleteScene(g2m->g3dManager, objects->shadowScene);
 }
 
 static void SpinTradeMain_ShowEgg(SpinTradeMainWork *g2m, SpinTradeEgg *egg) {
@@ -2430,31 +2430,31 @@ static void SpinTradeMain_DrawObjects(SpinTradeMainWork *g2m) {
     egg = objects->eggs;
     for (; i < count; egg++, shadow++, cursor++, i++) {
         if (egg->visible) {
-            G3DActor *actor = GFL_G3DMgrGetActor(g2m->g3dManager, objects->eggScene);
+            G3DActor *actor = GFL_G3DManagerGetActor(g2m->g3dManager, objects->eggScene);
             SRTMatrix srt;
 
             VEC_Set(&srt.translation, egg->pos.x, egg->pos.y, egg->pos.z);
             VEC_Set(&srt.scale, egg->scale.x, egg->scale.y, egg->scale.z);
             MAT3_RotationEulerZYX(egg->rotX, egg->rotY, egg->rotZ, &srt.rotation);
-            GFL_G3DSysDrawObj(actor, &srt);
+            GFL_G3DSystemDrawObj(actor, &srt);
         }
         if (shadow->active) {
-            G3DActor *actor = GFL_G3DMgrGetActor(g2m->g3dManager, objects->shadowScene);
+            G3DActor *actor = GFL_G3DManagerGetActor(g2m->g3dManager, objects->shadowScene);
             SRTMatrix srt;
 
             VEC_Set(&srt.translation, shadow->pos.x, shadow->pos.y, shadow->pos.z);
             VEC_Set(&srt.scale, shadow->scale.x, shadow->scale.y, shadow->scale.z);
             MAT3_RotationEulerZYX(shadow->rotX, shadow->rotY, shadow->rotZ, &srt.rotation);
-            GFL_G3DSysDrawObj(actor, &srt);
+            GFL_G3DSystemDrawObj(actor, &srt);
         }
         if (cursor->active) {
-            G3DActor *actor = GFL_G3DMgrGetActor(g2m->g3dManager, objects->cursorScenes[i]);
+            G3DActor *actor = GFL_G3DManagerGetActor(g2m->g3dManager, objects->cursorScenes[i]);
             SRTMatrix srt;
 
             VEC_Set(&srt.translation, cursor->pos.x, cursor->pos.y, cursor->pos.z);
             VEC_Set(&srt.scale, FX32_ONE, FX32_ONE, FX32_ONE);
             MTX_Identity33_(&srt.rotation);
-            GFL_G3DSysDrawObj(actor, &srt);
+            GFL_G3DSystemDrawObj(actor, &srt);
         }
     }
 }
@@ -2567,11 +2567,11 @@ static void SpinTradeMain_AddEggCursor(SpinTradeMainWork *g2m, SpinTradeEgg *egg
 }
 
 static void SpinTradeMain_UpdateEggCursor(SpinTradeMainWork *g2m, SpinTradeEggCursor *cursor, int index) {
-    G3DActor *actor = GFL_G3DMgrGetActor(g2m->g3dManager, g2m->objects.cursorScenes[index]);
+    G3DActor *actor = GFL_G3DManagerGetActor(g2m->g3dManager, g2m->objects.cursorScenes[index]);
 
     cursor->pos = cursor->egg->pos;
     cursor->pos.y += FX32_CONST(20);
-    GFL_G3DActorStepAnmFrameLoop(actor, 0, FX32_ONE);
+    GFL_G3DActorStepAnimFrameLoop(actor, 0, FX32_ONE);
 }
 
 // Sets up a member's Egg and starts its drop onto the disc
@@ -2592,7 +2592,7 @@ static void SpinTradeMain_AddEgg(SpinTradeMainWork *g2m, int netId, int position
     MI_CpuFill8(task, 0, sizeof(SpinTradeEggFallTask));
     task->g2m = g2m;
     task->egg = egg;
-    GFL_TCBMgrAddTask(g2m->tcbManager, SpinTradeEggFallTask_Main, task, 0);
+    GFL_TCBManagerAddTask(g2m->tcbManager, SpinTradeEggFallTask_Main, task, 0);
 }
 
 static void SpinTradeEggFallTask_Main(TCB *tcb, void *data) {
@@ -2628,7 +2628,7 @@ static int SpinTradeEggFallTask_Fall(SpinTradeEggFallTask *task) {
     egg->offset.y -= task->speed;
     if (!task->sePlayed && egg->offset.y <= FX32_CONST(104)) {
         task->sePlayed = TRUE;
-        GFL_SndSEPlay(SEQ_SE_SYS_51);
+        GFL_SoundSEPlay(SEQ_SE_SYS_51);
     }
     if (egg->offset.y <= FX32_CONST(32)) {
         egg->offset.y = FX32_CONST(32);
@@ -2699,7 +2699,7 @@ static void SpinTradeEggJumpTask_Main(TCB *tcb, void *data) {
 
 static void SpinTradeMain_InitEggJump(SpinTradeMainWork *g2m) {
     MI_CpuFill8(g2m->jumpTasks, 0, sizeof(g2m->jumpTasks));
-    g2m->jumpTCB = GFL_TCBMgrAddTask(g2m->tcbManager, SpinTradeEggJumpTask_Main, g2m, 0x100);
+    g2m->jumpTCB = GFL_TCBManagerAddTask(g2m->tcbManager, SpinTradeEggJumpTask_Main, g2m, 0x100);
 }
 
 static void SpinTradeMain_FreeEggJump(SpinTradeMainWork *g2m) {
@@ -2780,7 +2780,7 @@ static void SpinTradeEggSpinTask_Main(TCB *tcb, void *data) {
 
 static void SpinTradeMain_InitEggSpin(SpinTradeMainWork *g2m) {
     MI_CpuFill8(g2m->spinTasks, 0, sizeof(g2m->spinTasks));
-    g2m->spinTCB = GFL_TCBMgrAddTask(g2m->tcbManager, SpinTradeEggSpinTask_Main, g2m, 0x101);
+    g2m->spinTCB = GFL_TCBManagerAddTask(g2m->tcbManager, SpinTradeEggSpinTask_Main, g2m, 0x101);
 }
 
 static void SpinTradeMain_FreeEggSpin(SpinTradeMainWork *g2m) {
@@ -2855,7 +2855,7 @@ static void SpinTradeEggShakeTask_Main(TCB *tcb, void *data) {
 
 static void SpinTradeMain_InitEggShake(SpinTradeMainWork *g2m) {
     MI_CpuFill8(g2m->shakeTasks, 0, sizeof(g2m->shakeTasks));
-    g2m->shakeTCB = GFL_TCBMgrAddTask(g2m->tcbManager, SpinTradeEggShakeTask_Main, g2m, 0x102);
+    g2m->shakeTCB = GFL_TCBManagerAddTask(g2m->tcbManager, SpinTradeEggShakeTask_Main, g2m, 0x102);
 }
 
 static void SpinTradeMain_FreeEggShake(SpinTradeMainWork *g2m) {
@@ -2909,7 +2909,7 @@ static void SpinTradeDiscBumpTask_Update(SpinTradeMainWork *g2m, SpinTradeDiscBu
             SpinTradeMain_StartEggJumps(g2m);
             task->jumping = TRUE;
             task->seq++;
-            GFL_SndSEPlay(SEQ_SE_DANSA);
+            GFL_SoundSEPlay(SEQ_SE_DANSA);
         }
         break;
     case SPIN_TRADE_DISC_BUMP_SEQUENCE_SHAKE:
@@ -2930,7 +2930,7 @@ static void SpinTradeDiscBumpTask_Update(SpinTradeMainWork *g2m, SpinTradeDiscBu
             task->active = FALSE;
             task->jumping = FALSE;
             task->seq = SPIN_TRADE_DISC_BUMP_SEQUENCE_IDLE;
-            GFL_SndSEPlay(SEQ_SE_SYS_83);
+            GFL_SoundSEPlay(SEQ_SE_SYS_83);
         }
         break;
     }
@@ -2944,7 +2944,7 @@ static void SpinTradeDiscBumpTask_Main(TCB *tcb, void *data) {
 
 static void SpinTradeMain_InitDiscBump(SpinTradeMainWork *g2m) {
     MI_CpuFill8(&g2m->bumpTask, 0, sizeof(SpinTradeDiscBumpTask));
-    g2m->bumpTCB = GFL_TCBMgrAddTask(g2m->tcbManager, SpinTradeDiscBumpTask_Main, g2m, 0xff);
+    g2m->bumpTCB = GFL_TCBManagerAddTask(g2m->tcbManager, SpinTradeDiscBumpTask_Main, g2m, 0xff);
 }
 
 static void SpinTradeMain_FreeDiscBump(SpinTradeMainWork *g2m) {
@@ -2978,17 +2978,17 @@ static void SpinTradeCountdownTask_Main(TCB *tcb, void *data) {
             task->wait--;
             if (task->wait <= 0) {
                 task->wait = 30;
-                GFL_SndSEPlay(se[task->count]);
+                GFL_SoundSEPlay(se[task->count]);
                 task->count++;
             }
         }
-        ClActor_SetAnimSpeed(task->actor, FX32_CONST(1.5));
-        if (!ClActor_IsAnimActive(task->actor)) {
+        CellActor_SetAnimSpeed(task->actor, FX32_CONST(1.5));
+        if (!CellActor_IsAnimActive(task->actor)) {
             task->seq++;
         }
         break;
     case SPIN_TRADE_COUNTDOWN_SEQUENCE_DELETE:
-        ClActor_Delete(task->actor);
+        CellActor_Delete(task->actor);
         GFL_HeapFree(task);
         GFL_TCBRemove(tcb);
         break;
@@ -2997,7 +2997,7 @@ static void SpinTradeCountdownTask_Main(TCB *tcb, void *data) {
 
 static void SpinTradeMain_StartCountdown(SpinTradeMainWork *g2m) {
     SpinTradeCountdownTask *task;
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     task =
         GFL_HeapAllocate(HEAPID_TAIL(HEAPID_SPIN_TRADE), sizeof(SpinTradeCountdownTask), FALSE, "guru2_main.c", 5638);
@@ -3008,10 +3008,10 @@ static void SpinTradeMain_StartCountdown(SpinTradeMainWork *g2m) {
     setup.bgPriority = 0;
     setup.priority = 0;
     task->actor =
-        ClActor_Create(g2m->clactUnit, g2m->chars, g2m->palette, g2m->cellAnims, &setup, 0, HEAPID_SPIN_TRADE);
-    ClActor_SetAnimSpeed(task->actor, FX32_ONE);
+        CellActor_Create(g2m->clactUnit, g2m->chars, g2m->palette, g2m->cellAnims, &setup, 0, HEAPID_SPIN_TRADE);
+    CellActor_SetAnimSpeed(task->actor, FX32_ONE);
     task->g2m = g2m;
-    GFL_TCBMgrAddTask(g2m->tcbManager, SpinTradeCountdownTask_Main, task, 0);
+    GFL_TCBManagerAddTask(g2m->tcbManager, SpinTradeCountdownTask_Main, task, 0);
 }
 
 // The button's push on the touch screen
@@ -3021,7 +3021,7 @@ static void SpinTradeButtonTask_Update(SpinTradeMainWork *g2m, SpinTradeButtonTa
         break;
     case SPIN_TRADE_BUTTON_SEQUENCE_START:
         SpinTradeMain_ShowButtonHalf(g2m);
-        GFL_SndSEPlay(SEQ_SE_SYS_54);
+        GFL_SoundSEPlay(SEQ_SE_SYS_54);
         task->frame = 0;
         task->seq++;
     case SPIN_TRADE_BUTTON_SEQUENCE_HALF_PRESS:
@@ -3059,7 +3059,7 @@ static void SpinTradeButtonTask_Main(TCB *tcb, void *data) {
 
 static void SpinTradeMain_InitButton(SpinTradeMainWork *g2m) {
     MI_CpuFill8(&g2m->buttonTask, 0, sizeof(SpinTradeButtonTask));
-    g2m->buttonTCB = GFL_TCBMgrAddTask(g2m->tcbManager, SpinTradeButtonTask_Main, g2m, 0x103);
+    g2m->buttonTCB = GFL_TCBManagerAddTask(g2m->tcbManager, SpinTradeButtonTask_Main, g2m, 0x103);
 }
 
 static void SpinTradeMain_FreeButton(SpinTradeMainWork *g2m) {
@@ -3112,7 +3112,7 @@ static void SpinTradeBonusTask_Main(TCB *tcb, void *data) {
 
 static void SpinTradeMain_InitBonus(SpinTradeMainWork *g2m) {
     MI_CpuFill8(g2m->bonusTasks, 0, sizeof(g2m->bonusTasks));
-    g2m->bonusTCB = GFL_TCBMgrAddTask(g2m->tcbManager, SpinTradeBonusTask_Main, g2m, 0x104);
+    g2m->bonusTCB = GFL_TCBManagerAddTask(g2m->tcbManager, SpinTradeBonusTask_Main, g2m, 0x104);
 }
 
 static void SpinTradeMain_FreeBonus(SpinTradeMainWork *g2m) {
@@ -3172,7 +3172,7 @@ static void SpinTradeMain_StartSubFade(SpinTradeMainWork *g2m, int out) {
     task->g2m = g2m;
     task->out = out;
     task->evy = start[out];
-    GFL_TCBMgrAddTask(g2m->tcbManager, SpinTradeFadeTask_Main, task, 0);
+    GFL_TCBManagerAddTask(g2m->tcbManager, SpinTradeFadeTask_Main, task, 0);
 }
 
 // Adds to an angle, which stays within a turn
@@ -3290,11 +3290,12 @@ static void SpinTradeMain_TradeEgg(SpinTradeMainWork *g2m, int netId) {
     PokeParty *party = g2m->party;
     PokeParty *otherParty = SpinTradeComm_GetBlock(g2m->g2c, netId);
     u32 otherIndex = g2m->partyIndices[netId];
-    PartyPkm *pkm = PokeParty_GetPkm(party, g2m->g2p->partyIndex);
-    PartyPkm *otherPkm = PokeParty_GetPkm(otherParty, otherIndex);
+    PartyPkm *pkm = PokemonParty_GetPkm(party, g2m->g2p->partyIndex);
+    PartyPkm *otherPkm = PokemonParty_GetPkm(otherParty, otherIndex);
     UnionApp *app = SpinTradeMain_GetUnionApp(g2m);
 
-    PokeParty_SetupMetData(otherPkm, 6, &UnionApp_GetMember(app, NetSystem_GetNetId())->info, 30002, HEAPID_SPIN_TRADE);
+    PokemonParty_SetupMetData(otherPkm, 6, &UnionApp_GetMember(app, NetSystem_GetNetId())->info, 30002,
+                              HEAPID_SPIN_TRADE);
     copyPartyPkm(otherPkm, pkm);
 }
 
@@ -3351,13 +3352,13 @@ static BOOL SpinTradeMain_IsBonusAngle(SpinTradeMainWork *g2m, fx32 angle, int p
 }
 
 static BOOL SpinTradeMain_PartyHasBadEgg(PokeParty *party) {
-    int count = PokeParty_GetPkmCount(party);
+    int count = PokemonParty_GetPkmCount(party);
     int i;
 
     for (i = 0; i < count; i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-        if (PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) && PokeParty_GetParam(pkm, PKM_PARAM_BAD_EGG, NULL)) {
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) && PokemonParty_GetParam(pkm, PKM_PARAM_BAD_EGG, NULL)) {
             return TRUE;
         }
     }
@@ -3400,16 +3401,16 @@ static BOOL SpinTradeMain_IsBadEggFound(SpinTradeMainWork *g2m) {
 
 // Plays a jingle over the music
 static void SpinTradeMain_PlayME(u32 me) {
-    GFL_SndBGMSetPaused(TRUE);
-    GFL_SndBGMPush();
-    GFL_SndBGMPlay(me, 0xffff);
+    GFL_SoundBGMSetPaused(TRUE);
+    GFL_SoundBGMPush();
+    GFL_SoundBGMPlay(me, 0xffff);
 }
 
 // Returns whether the jingle still plays, and brings the music back once it doesn't
 static BOOL SpinTradeMain_IsMEPlaying(void) {
-    if (!GFL_SndBGMIsPlaying()) {
-        GFL_SndBGMPop();
-        GFL_SndBGMSetPaused(FALSE);
+    if (!GFL_SoundBGMIsPlaying()) {
+        GFL_SoundBGMPop();
+        GFL_SoundBGMSetPaused(FALSE);
         return FALSE;
     }
     return TRUE;

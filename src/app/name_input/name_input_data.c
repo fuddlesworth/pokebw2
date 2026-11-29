@@ -22,7 +22,7 @@ static u16 NameInputData_ConvTableCount(const NameInputConvTable *table);
 static u16 NameInputData_ConvTableGet(const NameInputConvTable *table, u16 row, u16 column);
 
 static NameInputKeyboard *NameInputData_LoadKeyboard(u32 index, HeapID heapId) {
-    return GFL_ArcSysReadHeapNewLZ(ARCID_NAME_INPUT, NARC_NAME_INPUT_KEYBOARD_0 + index, FALSE, heapId);
+    return GFL_ArcSystemReadHeapNewLZ(ARCID_NAME_INPUT, NARC_NAME_INPUT_KEYBOARD_0 + index, FALSE, heapId);
 }
 
 static void NameInputData_FreeKeyboard(NameInputKeyboard *keyboard) {
@@ -66,7 +66,7 @@ u16 NameInputKeyboard_GetChar(const NameInputKeyboard *keyboard, u16 x, u16 y) {
 }
 
 NameInputWordTable *NameInputData_LoadWordTable(u32 index, HeapID heapId) {
-    return GFL_ArcSysReadHeapNewLZ(ARCID_NAME_INPUT, NARC_NAME_INPUT_WORD_TABLE_0 + index, FALSE, heapId);
+    return GFL_ArcSystemReadHeapNewLZ(ARCID_NAME_INPUT, NARC_NAME_INPUT_WORD_TABLE_0 + index, FALSE, heapId);
 }
 
 void NameInputData_FreeWordTable(NameInputWordTable *table) {
@@ -134,7 +134,7 @@ u16 NameInputWordTable_Find(const NameInputWordTable *table, const u16 *str) {
 }
 
 static BOOL NameInputData_WordMatches(const u16 *word, const u16 *str) {
-    u16 terminator = GFL_StrBufGetTerminator();
+    u16 terminator = GFL_StringBufGetTerminator();
     int i;
 
     for (i = 0; i < NAME_INPUT_WORD_CHARS; i++, word++, str++) {
@@ -152,7 +152,7 @@ static BOOL NameInputData_WordMatches(const u16 *word, const u16 *str) {
 }
 
 NameInputConvTable *NameInputData_LoadConvTable(HeapID heapId) {
-    return GFL_ArcSysReadHeapNewLZ(ARCID_NAME_INPUT, NARC_NAME_INPUT_CONV_TABLE, FALSE, heapId);
+    return GFL_ArcSystemReadHeapNewLZ(ARCID_NAME_INPUT, NARC_NAME_INPUT_CONV_TABLE, FALSE, heapId);
 }
 
 void NameInputData_FreeConvTable(NameInputConvTable *table) {
@@ -206,7 +206,7 @@ BOOL NameInputData_IsNameValid(const u16 *name, HeapID heapId) {
     conv = NameInputData_LoadConvTable(HEAPID_TAIL(heapId));
     valid = TRUE;
     pos = 0;
-    while (name[pos] != GFL_StrBufGetTerminator()) {
+    while (name[pos] != GFL_StringBufGetTerminator()) {
         found = FALSE;
         for (k = 0; k < 4; k++) {
             for (y = 0; y < NameInputKeyboard_GetHeight(keyboards[k]) && !found; y++) {

@@ -70,7 +70,7 @@ void Config_SetBattleStyle(Config *config, u32 value);
 // Also sets the message language
 void Config_SetKanji(Config *config, u32 value);
 u32 Config_GetKanji(const Config *config);
-void Config_ApplyMsgLanguage(const Config *config);
+void Config_ApplyMessageLanguage(const Config *config);
 u32 Config_GetSaveBeforeIR(const Config *config);
 void Config_SetSaveBeforeIR(Config *config, u32 value);
 u32 Config_GetCGearOn(const Config *config);

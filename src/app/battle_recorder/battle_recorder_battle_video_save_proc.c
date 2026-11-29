@@ -53,8 +53,8 @@ typedef struct BattleRecorderBattleVideoSaveWork BattleRecorderBattleVideoSaveWo
 
 // What makes and removes a page. Each is called once and then cleared
 typedef struct {
-    void (*create)(BattleRecorderBattleVideoSaveWork *p_wk, BattleRecorderBattleVideoSaveProcParam *p_param);
-    void (*delete)(BattleRecorderBattleVideoSaveWork *p_wk, BattleRecorderBattleVideoSaveProcParam *p_param);
+    void (*create)(BattleRecorderBattleVideoSaveWork *p_work, BattleRecorderBattleVideoSaveProcParam *p_param);
+    void (*delete)(BattleRecorderBattleVideoSaveWork *p_work, BattleRecorderBattleVideoSaveProcParam *p_param);
 } BattleRecorderBattleVideoSavePage;
 
 struct BattleRecorderBattleVideoSaveWork {
@@ -71,7 +71,7 @@ struct BattleRecorderBattleVideoSaveWork {
     BrBallEffect *ballEffect[2];
     u16 heapId;
     BattleRecorderBattleVideoSaveProcParam *p_param;
-    u16 saveSeq;
+    u16 saveSequence;
     u16 saveSequence2;
     u32 cnt;
     u32 netCount;
@@ -95,28 +95,28 @@ static void BattleRecorderBattleVideoSave_SequenceSelect(BrSeq *p_seqwk, u32 *p_
 static void BattleRecorderBattleVideoSave_SequenceConfirm(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
 static void BattleRecorderBattleVideoSave_SequenceSave(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
 static void BattleRecorderBattleVideoSave_CreatePage(BattleRecorderBattleVideoSavePage *page,
-                                                     BattleRecorderBattleVideoSaveWork *p_wk,
+                                                     BattleRecorderBattleVideoSaveWork *p_work,
                                                      BattleRecorderBattleVideoSaveProcParam *p_param);
 static void BattleRecorderBattleVideoSave_DeletePage(BattleRecorderBattleVideoSavePage *page,
-                                                     BattleRecorderBattleVideoSaveWork *p_wk,
+                                                     BattleRecorderBattleVideoSaveWork *p_work,
                                                      BattleRecorderBattleVideoSaveProcParam *p_param);
 static BattleRecorderBattleVideoSavePage BattleRecorderBattleVideoSave_GetConfirmPage(void);
-static void BattleRecorderBattleVideoSave_CreateConfirm(BattleRecorderBattleVideoSaveWork *p_wk,
+static void BattleRecorderBattleVideoSave_CreateConfirm(BattleRecorderBattleVideoSaveWork *p_work,
                                                         BattleRecorderBattleVideoSaveProcParam *p_param);
-static void BattleRecorderBattleVideoSave_DeleteConfirm(BattleRecorderBattleVideoSaveWork *p_wk,
+static void BattleRecorderBattleVideoSave_DeleteConfirm(BattleRecorderBattleVideoSaveWork *p_work,
                                                         BattleRecorderBattleVideoSaveProcParam *p_param);
 static BattleRecorderBattleVideoSavePage BattleRecorderBattleVideoSave_GetDownloadPage(void);
-static void BattleRecorderBattleVideoSave_CreateDownload(BattleRecorderBattleVideoSaveWork *p_wk,
+static void BattleRecorderBattleVideoSave_CreateDownload(BattleRecorderBattleVideoSaveWork *p_work,
                                                          BattleRecorderBattleVideoSaveProcParam *p_param);
-static void BattleRecorderBattleVideoSave_DeleteDownload(BattleRecorderBattleVideoSaveWork *p_wk,
+static void BattleRecorderBattleVideoSave_DeleteDownload(BattleRecorderBattleVideoSaveWork *p_work,
                                                          BattleRecorderBattleVideoSaveProcParam *p_param);
 static BattleRecorderBattleVideoSavePage BattleRecorderBattleVideoSave_GetSelectPage(void);
-static void BattleRecorderBattleVideoSave_CreateSelect(BattleRecorderBattleVideoSaveWork *p_wk,
+static void BattleRecorderBattleVideoSave_CreateSelect(BattleRecorderBattleVideoSaveWork *p_work,
                                                        BattleRecorderBattleVideoSaveProcParam *p_param);
-static void BattleRecorderBattleVideoSave_DeleteSelect(BattleRecorderBattleVideoSaveWork *p_wk,
+static void BattleRecorderBattleVideoSave_DeleteSelect(BattleRecorderBattleVideoSaveWork *p_work,
                                                        BattleRecorderBattleVideoSaveProcParam *p_param);
-static BOOL BattleRecorderBattleVideoSave_GetTrgYes(BattleRecorderBattleVideoSaveWork *p_wk, u32 x, u32 y);
-static BOOL BattleRecorderBattleVideoSave_GetTrgNumber(BattleRecorderBattleVideoSaveWork *p_wk, u32 x, u32 y);
+static BOOL BattleRecorderBattleVideoSave_GetTrgYes(BattleRecorderBattleVideoSaveWork *p_work, u32 x, u32 y);
+static BOOL BattleRecorderBattleVideoSave_GetTrgNumber(BattleRecorderBattleVideoSaveWork *p_work, u32 x, u32 y);
 
 const GameProcFunctions BATTLE_RECORDER_BATTLE_VIDEO_SAVE_PROC_FUNCTIONS = {
     BattleRecorderBattleVideoSave_ProcInit,
@@ -126,69 +126,69 @@ const GameProcFunctions BATTLE_RECORDER_BATTLE_VIDEO_SAVE_PROC_FUNCTIONS = {
 
 static BOOL BattleRecorderBattleVideoSave_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
     BattleRecorderBattleVideoSaveProcParam *p_param = param;
-    BattleRecorderBattleVideoSaveWork *p_wk;
+    BattleRecorderBattleVideoSaveWork *p_work;
     int i;
 
-    p_wk = GFL_ProcInitSubsystem(proc, sizeof(BattleRecorderBattleVideoSaveWork),
-                                 BattleRecorderProcSystem_GetHeapID(p_param->procSystem));
-    MI_CpuFill8(p_wk, 0, sizeof(BattleRecorderBattleVideoSaveWork));
-    p_wk->p_param = p_param;
-    p_wk->heapId = BattleRecorderProcSystem_GetHeapID(p_param->procSystem);
+    p_work = GFL_ProcInitSubsystem(proc, sizeof(BattleRecorderBattleVideoSaveWork),
+                                   BattleRecorderProcSystem_GetHeapID(p_param->procSystem));
+    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderBattleVideoSaveWork));
+    p_work->p_param = p_param;
+    p_work->heapId = BattleRecorderProcSystem_GetHeapID(p_param->procSystem);
 
-    p_wk->bmpoam = BmpOam_Init(p_wk->heapId, p_param->unit);
-    p_wk->seq = BattleRecorderSequence_Init(p_wk, BattleRecorderBattleVideoSave_SequenceDownload, p_wk->heapId);
-    p_wk->que = PrintQueue_CreateDefault(p_wk->heapId);
+    p_work->bmpoam = BmpOam_Init(p_work->heapId, p_param->unit);
+    p_work->seq = BattleRecorderSequence_Init(p_work, BattleRecorderBattleVideoSave_SequenceDownload, p_work->heapId);
+    p_work->que = PrintQueue_CreateDefault(p_work->heapId);
     for (i = 0; i < 2; i++) {
-        p_wk->ballEffect[i] = BattleRecorderBallEffect_Init(p_param->unit, p_param->res, i, p_wk->heapId);
+        p_work->ballEffect[i] = BattleRecorderBallEffect_Init(p_param->unit, p_param->res, i, p_work->heapId);
     }
     return TRUE;
 }
 
 static BOOL BattleRecorderBattleVideoSave_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
-    BattleRecorderBattleVideoSaveWork *p_wk = work;
+    BattleRecorderBattleVideoSaveWork *p_work = work;
     int i;
 
-    BattleRecorderBattleVideoSave_DeletePage(&p_wk->page, p_wk, p_wk->p_param);
+    BattleRecorderBattleVideoSave_DeletePage(&p_work->page, p_work, p_work->p_param);
     for (i = 0; i < 2; i++) {
-        BattleRecorderBallEffect_Exit(p_wk->ballEffect[i]);
+        BattleRecorderBallEffect_Exit(p_work->ballEffect[i]);
     }
-    if (p_wk->text != NULL) {
-        BattleRecorderText_Exit(p_wk->text, p_wk->p_param->res);
-        p_wk->text = NULL;
+    if (p_work->text != NULL) {
+        BattleRecorderText_Exit(p_work->text, p_work->p_param->res);
+        p_work->text = NULL;
     }
-    PrintQueue_Free(p_wk->que);
-    BattleRecorderSequence_Exit(p_wk->seq);
-    BmpOam_Exit(p_wk->bmpoam);
-    BattleRecorderProcSystem_Pop(p_wk->p_param->procSystem);
+    PrintQueue_Free(p_work->que);
+    BattleRecorderSequence_Exit(p_work->seq);
+    BmpOam_Exit(p_work->bmpoam);
+    BattleRecorderProcSystem_Pop(p_work->p_param->procSystem);
     GFL_ProcReleaseSubsystem(proc);
     return TRUE;
 }
 
 static BOOL BattleRecorderBattleVideoSave_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    BattleRecorderBattleVideoSaveWork *p_wk = work;
+    BattleRecorderBattleVideoSaveWork *p_work = work;
     int i;
 
-    if (!GameData_CheckEventsPaused(p_wk->p_param->gameData) &&
-        BattleRecorderNet_CheckError(p_wk->p_param->net) == BATTLE_RECORDER_NET_ERROR_FAILED) {
-        BattleRecorderProcSystem_Abort(p_wk->p_param->procSystem);
+    if (!GameData_CheckEventsPaused(p_work->p_param->gameData) &&
+        BattleRecorderNet_CheckError(p_work->p_param->net) == BATTLE_RECORDER_NET_ERROR_FAILED) {
+        BattleRecorderProcSystem_Abort(p_work->p_param->procSystem);
         return TRUE;
     }
 
-    BattleRecorderSequence_Main(p_wk->seq);
-    if (BattleRecorderSequence_IsEnd(p_wk->seq)) {
+    BattleRecorderSequence_Main(p_work->seq);
+    if (BattleRecorderSequence_IsEnd(p_work->seq)) {
         return TRUE;
     }
 
     for (i = 0; i < 2; i++) {
-        BattleRecorderBallEffect_Main(p_wk->ballEffect[i]);
+        BattleRecorderBallEffect_Main(p_work->ballEffect[i]);
     }
-    PrintQueue_Main(p_wk->que);
-    if (p_wk->text != NULL) {
-        BattleRecorderText_Main(p_wk->text);
+    PrintQueue_Main(p_work->que);
+    if (p_work->text != NULL) {
+        BattleRecorderText_Main(p_work->text);
     }
     for (i = 0; i < MSGWIN_MAX; i++) {
-        if (p_wk->msgWin[i] != NULL) {
-            BattleRecorderMessageWindow_Main(p_wk->msgWin[i]);
+        if (p_work->msgWin[i] != NULL) {
+            BattleRecorderMessageWindow_Main(p_work->msgWin[i]);
         }
     }
     return FALSE;
@@ -197,7 +197,7 @@ static BOOL BattleRecorderBattleVideoSave_ProcMain(GameProc *proc, u32 *state, v
 // Downloads the whole video, and goes on to the slots unless the video is saved already
 static void BattleRecorderBattleVideoSave_SequenceDownload(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
     enum {
-        SEQ_INIT,
+        SEQUENCE_INIT,
         SEQUENCE_FADEIN_START,
         SEQUENCE_FADEIN_WAIT,
         SEQUENCE_DOWNLOAD_START,
@@ -211,21 +211,21 @@ static void BattleRecorderBattleVideoSave_SequenceDownload(BrSeq *p_seqwk, u32 *
         SEQUENCE_ERROR_FADEOUT_WAIT,
         SEQUENCE_ERROR_END,
     };
-    BattleRecorderBattleVideoSaveWork *p_wk = p_work_adrs;
+    BattleRecorderBattleVideoSaveWork *p_work = p_work_adrs;
 
     switch (*p_sequence) {
-    case SEQ_INIT:
-        p_wk->page = BattleRecorderBattleVideoSave_GetDownloadPage();
-        BattleRecorderBattleVideoSave_CreatePage(&p_wk->page, p_wk, p_wk->p_param);
+    case SEQUENCE_INIT:
+        p_work->page = BattleRecorderBattleVideoSave_GetDownloadPage();
+        BattleRecorderBattleVideoSave_CreatePage(&p_work->page, p_work, p_work->p_param);
         *p_sequence = SEQUENCE_FADEIN_START;
         break;
     case SEQUENCE_FADEIN_START:
-        BattleRecorderFade_StartFade(p_wk->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_IN);
         *p_sequence = SEQUENCE_FADEIN_WAIT;
         break;
     case SEQUENCE_FADEIN_WAIT:
-        if (BattleRecorderFade_IsEnd(p_wk->p_param->fade)) {
+        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
             *p_sequence = SEQUENCE_DOWNLOAD_START;
         }
         break;
@@ -233,55 +233,55 @@ static void BattleRecorderBattleVideoSave_SequenceDownload(BrSeq *p_seqwk, u32 *
         BattleRecorderNetRequestParam req;
 
         MI_CpuFill8(&req, 0, sizeof(BattleRecorderNetRequestParam));
-        req.dataNumber = p_wk->p_param->videoNumber;
-        BattleRecorderNet_StartRequest(p_wk->p_param->net, BATTLE_RECORDER_NET_REQUEST_DOWNLOAD_VIDEO, &req);
-        p_wk->cnt = 0;
+        req.dataNumber = p_work->p_param->videoNumber;
+        BattleRecorderNet_StartRequest(p_work->p_param->net, BATTLE_RECORDER_NET_REQUEST_DOWNLOAD_VIDEO, &req);
+        p_work->cnt = 0;
         *p_sequence = SEQUENCE_DOWNLOAD_WAIT;
         break;
     }
     case SEQUENCE_DOWNLOAD_WAIT:
         // The balls turn for at least 96 frames
-        p_wk->cnt++;
-        if (BattleRecorderNet_IsRequestEnd(p_wk->p_param->net) && p_wk->cnt > 96) {
-            BattleRecorderBallEffect_Start(p_wk->ballEffect[CLACT_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_NONE,
-                                           NULL);
+        p_work->cnt++;
+        if (BattleRecorderNet_IsRequestEnd(p_work->p_param->net) && p_work->cnt > 96) {
+            BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_MAIN],
+                                           BATTLE_RECORDER_BALL_EFFECT_NONE, NULL);
             *p_sequence = SEQUENCE_DOWNLOAD_END;
         }
         break;
     case SEQUENCE_DOWNLOAD_END: {
         u32 messageID;
 
-        if (!BattleRecorderNet_GetResultMessage(p_wk->p_param->net, &messageID)) {
+        if (!BattleRecorderNet_GetResultMessage(p_work->p_param->net, &messageID)) {
             u32 value;
             BattleRecVideo *video;
 
-            if (BattleRecorderNet_GetDownloadVideo(p_wk->p_param->net, &video, &value)) {
+            if (BattleRecorderNet_GetDownloadVideo(p_work->p_param->net, &video, &value)) {
                 BOOL isSaved;
                 u64 number;
                 int i;
 
-                BattleRec_StoreDownloaded((GdsProfile *)video->profile, &video->header, &video->body,
-                                          GameData_GetSaveControl(p_wk->p_param->gameData));
+                BattleRecord_StoreDownloaded((GdsProfile *)video->profile, &video->header, &video->body,
+                                             GameData_GetSaveControl(p_work->p_param->gameData));
                 isSaved = FALSE;
-                number = BattleRec_GetHeaderValue(BattleRec_GetHeader(), BATTLE_REC_HEADER_DATA_NUMBER, 0);
+                number = BattleRecord_GetHeaderValue(BattleRecord_GetHeader(), BATTLE_RECORD_HEADER_DATA_NUMBER, 0);
                 for (i = BATTLE_RECORDER_RECORD_MODE_OTHER1; i <= BATTLE_RECORDER_RECORD_MODE_OTHER3; i++) {
-                    if (p_wk->p_param->recordInfo->videoNumber[i] == number) {
+                    if (p_work->p_param->recordInfo->videoNumber[i] == number) {
                         isSaved = TRUE;
                         break;
                     }
                 }
                 if (isSaved == TRUE) {
-                    BattleRecorderText_Print(p_wk->text, p_wk->p_param->res, 0x13c);
+                    BattleRecorderText_Print(p_work->text, p_work->p_param->res, 0x13c);
                     *p_sequence = SEQUENCE_MESSAGE_WAIT;
                 } else {
                     *p_sequence = SEQUENCE_FADEOUT_START;
                 }
             } else {
-                BattleRecorderText_Print(p_wk->text, p_wk->p_param->res, 0x153);
+                BattleRecorderText_Print(p_work->text, p_work->p_param->res, 0x153);
                 *p_sequence = SEQUENCE_MESSAGE_WAIT;
             }
         } else {
-            BattleRecorderText_Print(p_wk->text, p_wk->p_param->res, messageID);
+            BattleRecorderText_Print(p_work->text, p_work->p_param->res, messageID);
             *p_sequence = SEQUENCE_MESSAGE_WAIT;
         }
         break;
@@ -295,38 +295,38 @@ static void BattleRecorderBattleVideoSave_SequenceDownload(BrSeq *p_seqwk, u32 *
             GFL_HIDGetTouchPressedPoint(&x, &y);
             pos.x = x;
             pos.y = y;
-            BattleRecorderBallEffect_Start(p_wk->ballEffect[CLACT_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
-                                           &pos);
-            GFL_SndSEPlay(SEQ_SE_BREC_06);
+            BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_SUB],
+                                           BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
+            GFL_SoundSEPlay(SEQ_SE_BREC_06);
             *p_sequence = SEQUENCE_ERROR_FADEOUT_START;
         }
         break;
     case SEQUENCE_FADEOUT_START:
-        BattleRecorderFade_StartFade(p_wk->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         *p_sequence = SEQUENCE_FADEOUT_WAIT;
         break;
     case SEQUENCE_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(p_wk->p_param->fade)) {
+        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
             *p_sequence = SEQUENCE_NEXT;
         }
         break;
     case SEQUENCE_NEXT:
-        BattleRecorderBattleVideoSave_DeletePage(&p_wk->page, p_wk, p_wk->p_param);
+        BattleRecorderBattleVideoSave_DeletePage(&p_work->page, p_work, p_work->p_param);
         BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderBattleVideoSave_SequenceSelect);
         break;
     case SEQUENCE_ERROR_FADEOUT_START:
-        BattleRecorderFade_StartFade(p_wk->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         *p_sequence = SEQUENCE_ERROR_FADEOUT_WAIT;
         break;
     case SEQUENCE_ERROR_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(p_wk->p_param->fade)) {
+        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
             *p_sequence = SEQUENCE_ERROR_END;
         }
         break;
     case SEQUENCE_ERROR_END:
-        BattleRecorderBattleVideoSave_DeletePage(&p_wk->page, p_wk, p_wk->p_param);
+        BattleRecorderBattleVideoSave_DeletePage(&p_work->page, p_work, p_work->p_param);
         BattleRecorderSequence_End(p_seqwk);
         break;
     }
@@ -335,7 +335,7 @@ static void BattleRecorderBattleVideoSave_SequenceDownload(BrSeq *p_seqwk, u32 *
 // The player chooses a slot, or goes back
 static void BattleRecorderBattleVideoSave_SequenceSelect(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
     enum {
-        SEQ_INIT,
+        SEQUENCE_INIT,
         SEQUENCE_FADEIN_START,
         SEQUENCE_FADEIN_WAIT,
         SEQUENCE_INPUT,
@@ -349,21 +349,21 @@ static void BattleRecorderBattleVideoSave_SequenceSelect(BrSeq *p_seqwk, u32 *p_
         SEQUENCE_RETURN_FADEOUT_WAIT,
         SEQUENCE_RETURN_END,
     };
-    BattleRecorderBattleVideoSaveWork *p_wk = p_work_adrs;
+    BattleRecorderBattleVideoSaveWork *p_work = p_work_adrs;
 
     switch (*p_sequence) {
-    case SEQ_INIT:
-        p_wk->page = BattleRecorderBattleVideoSave_GetSelectPage();
-        BattleRecorderBattleVideoSave_CreatePage(&p_wk->page, p_wk, p_wk->p_param);
+    case SEQUENCE_INIT:
+        p_work->page = BattleRecorderBattleVideoSave_GetSelectPage();
+        BattleRecorderBattleVideoSave_CreatePage(&p_work->page, p_work, p_work->p_param);
         *p_sequence = SEQUENCE_FADEIN_START;
         break;
     case SEQUENCE_FADEIN_START:
-        BattleRecorderFade_StartFade(p_wk->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_IN);
         *p_sequence = SEQUENCE_FADEIN_WAIT;
         break;
     case SEQUENCE_FADEIN_WAIT:
-        if (BattleRecorderFade_IsEnd(p_wk->p_param->fade)) {
+        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
             *p_sequence = SEQUENCE_INPUT;
         }
         break;
@@ -375,74 +375,74 @@ static void BattleRecorderBattleVideoSave_SequenceSelect(BrSeq *p_seqwk, u32 *p_
             int i;
 
             for (i = BUTTON_SLOT1; i <= BUTTON_SLOT3; i++) {
-                if (BattleRecorderButton_GetTrg(p_wk->btn[i], x, y)) {
+                if (BattleRecorderButton_GetTrg(p_work->btn[i], x, y)) {
                     BattleRecorderPoint pos;
 
                     pos.x = x;
                     pos.y = y;
-                    BattleRecorderBallEffect_Start(p_wk->ballEffect[CLACT_SURFACE_SUB],
+                    BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_SUB],
                                                    BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
-                    p_wk->select = i;
+                    p_work->select = i;
                     // A slot that holds a video is asked about first
-                    if (p_wk->p_param->recordInfo->isValid[p_wk->select + 1]) {
+                    if (p_work->p_param->recordInfo->isValid[p_work->select + 1]) {
                         *p_sequence = SEQUENCE_CONFIRM_FADEOUT_START;
                     } else {
                         *p_sequence = SEQUENCE_SAVE_FADEOUT_START;
                     }
                 }
             }
-            if (BattleRecorderButton_GetTrg(p_wk->btn[BUTTON_RETURN], x, y)) {
+            if (BattleRecorderButton_GetTrg(p_work->btn[BUTTON_RETURN], x, y)) {
                 BattleRecorderPoint pos;
 
                 pos.x = x;
                 pos.y = y;
-                BattleRecorderBallEffect_Start(p_wk->ballEffect[CLACT_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
-                                               &pos);
+                BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_SUB],
+                                               BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
                 *p_sequence = SEQUENCE_RETURN_FADEOUT_START;
             }
         }
         break;
     }
     case SEQUENCE_SAVE_FADEOUT_START:
-        BattleRecorderFade_StartFade(p_wk->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         *p_sequence = SEQUENCE_SAVE_FADEOUT_WAIT;
         break;
     case SEQUENCE_SAVE_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(p_wk->p_param->fade)) {
+        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
             *p_sequence = SEQUENCE_SAVE_NEXT;
         }
         break;
     case SEQUENCE_SAVE_NEXT:
-        BattleRecorderBattleVideoSave_DeletePage(&p_wk->page, p_wk, p_wk->p_param);
-        BattleRecorderSequence_SetNext(p_wk->seq, BattleRecorderBattleVideoSave_SequenceSave);
+        BattleRecorderBattleVideoSave_DeletePage(&p_work->page, p_work, p_work->p_param);
+        BattleRecorderSequence_SetNext(p_work->seq, BattleRecorderBattleVideoSave_SequenceSave);
         break;
     case SEQUENCE_CONFIRM_FADEOUT_START:
-        BattleRecorderFade_StartFade(p_wk->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         (*p_sequence)++;
         break;
     case SEQUENCE_CONFIRM_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(p_wk->p_param->fade)) {
+        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
             (*p_sequence)++;
         }
         break;
     case SEQUENCE_CONFIRM_NEXT:
-        BattleRecorderBattleVideoSave_DeletePage(&p_wk->page, p_wk, p_wk->p_param);
-        BattleRecorderSequence_SetNext(p_wk->seq, BattleRecorderBattleVideoSave_SequenceConfirm);
+        BattleRecorderBattleVideoSave_DeletePage(&p_work->page, p_work, p_work->p_param);
+        BattleRecorderSequence_SetNext(p_work->seq, BattleRecorderBattleVideoSave_SequenceConfirm);
         break;
     case SEQUENCE_RETURN_FADEOUT_START:
-        BattleRecorderFade_StartFade(p_wk->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         *p_sequence = SEQUENCE_RETURN_FADEOUT_WAIT;
         break;
     case SEQUENCE_RETURN_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(p_wk->p_param->fade)) {
+        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
             *p_sequence = SEQUENCE_RETURN_END;
         }
         break;
     case SEQUENCE_RETURN_END:
-        BattleRecorderBattleVideoSave_DeletePage(&p_wk->page, p_wk, p_wk->p_param);
+        BattleRecorderBattleVideoSave_DeletePage(&p_work->page, p_work, p_work->p_param);
         BattleRecorderSequence_End(p_seqwk);
         break;
     }
@@ -451,7 +451,7 @@ static void BattleRecorderBattleVideoSave_SequenceSelect(BrSeq *p_seqwk, u32 *p_
 // Asks whether to overwrite the video of the chosen slot
 static void BattleRecorderBattleVideoSave_SequenceConfirm(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
     enum {
-        SEQ_INIT,
+        SEQUENCE_INIT,
         SEQUENCE_FADEIN_START,
         SEQUENCE_FADEIN_WAIT,
         SEQUENCE_INPUT,
@@ -462,21 +462,21 @@ static void BattleRecorderBattleVideoSave_SequenceConfirm(BrSeq *p_seqwk, u32 *p
         SEQUENCE_NO_FADEOUT_WAIT,
         SEQUENCE_NO_NEXT,
     };
-    BattleRecorderBattleVideoSaveWork *p_wk = p_work_adrs;
+    BattleRecorderBattleVideoSaveWork *p_work = p_work_adrs;
 
     switch (*p_sequence) {
-    case SEQ_INIT:
-        p_wk->page = BattleRecorderBattleVideoSave_GetConfirmPage();
-        BattleRecorderBattleVideoSave_CreatePage(&p_wk->page, p_wk, p_wk->p_param);
+    case SEQUENCE_INIT:
+        p_work->page = BattleRecorderBattleVideoSave_GetConfirmPage();
+        BattleRecorderBattleVideoSave_CreatePage(&p_work->page, p_work, p_work->p_param);
         (*p_sequence)++;
         break;
     case SEQUENCE_FADEIN_START:
-        BattleRecorderFade_StartFade(p_wk->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_IN);
         (*p_sequence)++;
         break;
     case SEQUENCE_FADEIN_WAIT:
-        if (BattleRecorderFade_IsEnd(p_wk->p_param->fade)) {
+        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
             (*p_sequence)++;
         }
         break;
@@ -485,41 +485,41 @@ static void BattleRecorderBattleVideoSave_SequenceConfirm(BrSeq *p_seqwk, u32 *p
         u32 y;
 
         if (GFL_HIDGetTouchPressedPoint(&x, &y)) {
-            if (BattleRecorderBattleVideoSave_GetTrgYes(p_wk, x, y)) {
+            if (BattleRecorderBattleVideoSave_GetTrgYes(p_work, x, y)) {
                 *p_sequence = SEQUENCE_YES_FADEOUT_START;
             }
-            if (BattleRecorderBattleVideoSave_GetTrgNumber(p_wk, x, y)) {
+            if (BattleRecorderBattleVideoSave_GetTrgNumber(p_work, x, y)) {
                 *p_sequence = SEQUENCE_NO_FADEOUT_START;
             }
         }
         break;
     }
     case SEQUENCE_YES_FADEOUT_START:
-        BattleRecorderFade_StartFade(p_wk->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         (*p_sequence)++;
         break;
     case SEQUENCE_YES_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(p_wk->p_param->fade)) {
+        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
             (*p_sequence)++;
         }
         break;
     case SEQUENCE_YES_NEXT:
-        BattleRecorderBattleVideoSave_DeletePage(&p_wk->page, p_wk, p_wk->p_param);
+        BattleRecorderBattleVideoSave_DeletePage(&p_work->page, p_work, p_work->p_param);
         BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderBattleVideoSave_SequenceSave);
         break;
     case SEQUENCE_NO_FADEOUT_START:
-        BattleRecorderFade_StartFade(p_wk->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         (*p_sequence)++;
         break;
     case SEQUENCE_NO_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(p_wk->p_param->fade)) {
+        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
             (*p_sequence)++;
         }
         break;
     case SEQUENCE_NO_NEXT:
-        BattleRecorderBattleVideoSave_DeletePage(&p_wk->page, p_wk, p_wk->p_param);
+        BattleRecorderBattleVideoSave_DeletePage(&p_work->page, p_work, p_work->p_param);
         BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderBattleVideoSave_SequenceSelect);
         break;
     }
@@ -537,69 +537,70 @@ static void BattleRecorderBattleVideoSave_SequenceSave(BrSeq *p_seqwk, u32 *p_se
         SEQUENCE_MESSAGE_WAIT,
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
-        SEQ_END,
+        SEQUENCE_END,
     };
-    BattleRecorderBattleVideoSaveWork *p_wk = p_work_adrs;
+    BattleRecorderBattleVideoSaveWork *p_work = p_work_adrs;
 
     switch (*p_sequence) {
     case SEQUENCE_FADEIN_START: {
         BattleRecorderPoint pos;
 
-        if (p_wk->text == NULL) {
-            p_wk->text = BattleRecorderText_Init(p_wk->p_param->res, p_wk->que, p_wk->heapId);
+        if (p_work->text == NULL) {
+            p_work->text = BattleRecorderText_Init(p_work->p_param->res, p_work->que, p_work->heapId);
         }
-        BattleRecorderText_Print(p_wk->text, p_wk->p_param->res, 0x13d);
+        BattleRecorderText_Print(p_work->text, p_work->p_param->res, 0x13d);
         pos.x = 0x80;
         pos.y = 0x60;
-        BattleRecorderBallEffect_Start(p_wk->ballEffect[CLACT_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_ROT, &pos);
-        BattleRecorderFade_StartFade(p_wk->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_ROT,
+                                       &pos);
+        BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_IN);
         (*p_sequence)++;
         break;
     }
     case SEQUENCE_FADEIN_WAIT:
-        if (BattleRecorderFade_IsEnd(p_wk->p_param->fade)) {
+        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
             (*p_sequence)++;
         }
         break;
     case SEQUENCE_SAVE_INIT:
-        p_wk->cnt = 0;
-        p_wk->saveSeq = 0;
-        p_wk->saveSequence2 = 0;
+        p_work->cnt = 0;
+        p_work->saveSequence = 0;
+        p_work->saveSequence2 = 0;
         (*p_sequence)++;
         break;
     case SEQUENCE_SAVE_MAIN: {
-        u32 ret = BattleRecordOv_SaveVideo(p_wk->p_param->gameData, p_wk->select + 1, (u8)p_wk->p_param->isSecure,
-                                           &p_wk->saveSeq, &p_wk->saveSequence2, p_wk->heapId);
+        u32 ret = BattleRecordOv_SaveVideo(p_work->p_param->gameData, p_work->select + 1, (u8)p_work->p_param->isSecure,
+                                           &p_work->saveSequence, &p_work->saveSequence2, p_work->heapId);
 
         if (ret == SAVE_RESULT_OK || ret == SAVE_RESULT_NG) {
-            p_wk->p_param->isSave = TRUE;
-            p_wk->p_param->saveSlot = p_wk->select + 1;
+            p_work->p_param->isSave = TRUE;
+            p_work->p_param->saveSlot = p_work->select + 1;
             (*p_sequence)++;
         }
-        p_wk->cnt++;
+        p_work->cnt++;
         break;
     }
     case SEQUENCE_NOTIFY_START: {
         BattleRecorderNetRequestParam req;
 
         MI_CpuFill8(&req, 0, sizeof(BattleRecorderNetRequestParam));
-        req.dataNumber = BattleRec_GetHeaderValue(BattleRec_GetHeader(), BATTLE_REC_HEADER_DATA_NUMBER, 0);
-        BattleRecorderNet_StartRequest(p_wk->p_param->net, BATTLE_RECORDER_NET_REQUEST_FAVORITE_VIDEO, &req);
-        BattleRecorderText_Print(p_wk->text, p_wk->p_param->res, 0x13f);
-        p_wk->netCount = 0;
-        p_wk->cnt++;
+        req.dataNumber = BattleRecord_GetHeaderValue(BattleRecord_GetHeader(), BATTLE_RECORD_HEADER_DATA_NUMBER, 0);
+        BattleRecorderNet_StartRequest(p_work->p_param->net, BATTLE_RECORDER_NET_REQUEST_FAVORITE_VIDEO, &req);
+        BattleRecorderText_Print(p_work->text, p_work->p_param->res, 0x13f);
+        p_work->netCount = 0;
+        p_work->cnt++;
         (*p_sequence)++;
         break;
     }
     case SEQUENCE_NOTIFY_WAIT:
         // The balls turn for at least 96 frames, and the second message shows for at least 60
-        p_wk->cnt++;
-        p_wk->netCount++;
-        if (BattleRecorderNet_IsRequestEnd(p_wk->p_param->net) && p_wk->cnt > 96 && p_wk->netCount > 60) {
-            BattleRecorderBallEffect_Start(p_wk->ballEffect[CLACT_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_NONE,
-                                           NULL);
-            BattleRecorderText_Print(p_wk->text, p_wk->p_param->res, 0x140);
+        p_work->cnt++;
+        p_work->netCount++;
+        if (BattleRecorderNet_IsRequestEnd(p_work->p_param->net) && p_work->cnt > 96 && p_work->netCount > 60) {
+            BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_MAIN],
+                                           BATTLE_RECORDER_BALL_EFFECT_NONE, NULL);
+            BattleRecorderText_Print(p_work->text, p_work->p_param->res, 0x140);
             (*p_sequence)++;
         }
         break;
@@ -612,26 +613,26 @@ static void BattleRecorderBattleVideoSave_SequenceSave(BrSeq *p_seqwk, u32 *p_se
             GFL_HIDGetTouchPressedPoint(&x, &y);
             pos.x = x;
             pos.y = y;
-            BattleRecorderBallEffect_Start(p_wk->ballEffect[CLACT_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
-                                           &pos);
-            GFL_SndSEPlay(SEQ_SE_BREC_06);
+            BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_SUB],
+                                           BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
+            GFL_SoundSEPlay(SEQ_SE_BREC_06);
             (*p_sequence)++;
         }
         break;
     case SEQUENCE_FADEOUT_START:
-        BattleRecorderFade_StartFade(p_wk->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         (*p_sequence)++;
         break;
     case SEQUENCE_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(p_wk->p_param->fade)) {
+        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
             (*p_sequence)++;
         }
         break;
-    case SEQ_END:
-        if (p_wk->text != NULL) {
-            BattleRecorderText_Exit(p_wk->text, p_wk->p_param->res);
-            p_wk->text = NULL;
+    case SEQUENCE_END:
+        if (p_work->text != NULL) {
+            BattleRecorderText_Exit(p_work->text, p_work->p_param->res);
+            p_work->text = NULL;
         }
         BattleRecorderSequence_End(p_seqwk);
         break;
@@ -639,19 +640,19 @@ static void BattleRecorderBattleVideoSave_SequenceSave(BrSeq *p_seqwk, u32 *p_se
 }
 
 static void BattleRecorderBattleVideoSave_CreatePage(BattleRecorderBattleVideoSavePage *page,
-                                                     BattleRecorderBattleVideoSaveWork *p_wk,
+                                                     BattleRecorderBattleVideoSaveWork *p_work,
                                                      BattleRecorderBattleVideoSaveProcParam *p_param) {
     if (page->create != NULL) {
-        page->create(p_wk, p_param);
+        page->create(p_work, p_param);
         page->create = NULL;
     }
 }
 
 static void BattleRecorderBattleVideoSave_DeletePage(BattleRecorderBattleVideoSavePage *page,
-                                                     BattleRecorderBattleVideoSaveWork *p_wk,
+                                                     BattleRecorderBattleVideoSaveWork *p_work,
                                                      BattleRecorderBattleVideoSaveProcParam *p_param) {
     if (page->delete != NULL) {
-        page->delete(p_wk, p_param);
+        page->delete(p_work, p_param);
         page->delete = NULL;
     }
 }
@@ -670,7 +671,7 @@ static const BattleRecorderBattleVideoSaveMessageWindowData sBattleRecorderBattl
     [MSGWIN_NUMBER] = { 18, 6, 9, 2, 0xa0 },
 };
 
-static void BattleRecorderBattleVideoSave_CreateConfirm(BattleRecorderBattleVideoSaveWork *p_wk,
+static void BattleRecorderBattleVideoSave_CreateConfirm(BattleRecorderBattleVideoSaveWork *p_work,
                                                         BattleRecorderBattleVideoSaveProcParam *p_param) {
     WordSet *wordSet;
     StrBuf *src;
@@ -679,47 +680,47 @@ static void BattleRecorderBattleVideoSave_CreateConfirm(BattleRecorderBattleVide
     MsgData *msg;
     int i;
 
-    if (p_wk->text == NULL) {
-        p_wk->text = BattleRecorderText_Init(p_param->res, p_wk->que, p_wk->heapId);
+    if (p_work->text == NULL) {
+        p_work->text = BattleRecorderText_Init(p_param->res, p_work->que, p_work->heapId);
     }
     wordSet = BattleRecorderResource_GetWordSet(p_param->res);
-    src = GFL_MsgDataLoadStrbufNew(BattleRecorderResource_GetMessageData(p_param->res), 0x141);
-    str = GFL_StrBufCreate(0x80, p_wk->heapId);
-    GFL_WordSetSetStrbuf(wordSet, 0, p_param->recordInfo->name[p_wk->select + 1],
-                         p_param->recordInfo->sex[p_wk->select + 1], 1, 2);
-    GFL_WordSetFormatStrbuf(wordSet, str, src);
-    BattleRecorderText_PrintBuf(p_wk->text, p_param->res, str);
-    GFL_StrBufFree(str);
-    GFL_StrBufFree(src);
+    src = GFL_MessageDataLoadStringBufferNew(BattleRecorderResource_GetMessageData(p_param->res), 0x141);
+    str = GFL_StringBufCreate(0x80, p_work->heapId);
+    GFL_WordSetSetStringBuffer(wordSet, 0, p_param->recordInfo->name[p_work->select + 1],
+                               p_param->recordInfo->sex[p_work->select + 1], 1, 2);
+    GFL_WordSetFormatStringBuffer(wordSet, str, src);
+    BattleRecorderText_PrintBuf(p_work->text, p_param->res, str);
+    GFL_StringBufFree(str);
+    GFL_StringBufFree(src);
 
-    BattleRecorderResource_LoadBG(p_param->res, BATTLE_RECORDER_RESOURCE_BG_CONFIRM, p_wk->heapId);
+    BattleRecorderResource_LoadBG(p_param->res, BATTLE_RECORDER_RESOURCE_BG_CONFIRM, p_work->heapId);
     font = BattleRecorderResource_GetFont(p_param->res);
     msg = BattleRecorderResource_GetMessageData(p_param->res);
     for (i = 0; i < MSGWIN_MAX; i++) {
         const BattleRecorderBattleVideoSaveMessageWindowData *data = &sBattleRecorderBattleVideoSaveConfirmWins[i];
 
-        p_wk->msgWin[i] =
-            BattleRecorderMessageWindow_Init(4, data->x, data->y, data->w, data->h, 14, p_wk->que, p_wk->heapId);
-        BattleRecorderMessageWindow_Print(p_wk->msgWin[i], msg, data->messageID, font,
+        p_work->msgWin[i] =
+            BattleRecorderMessageWindow_Init(4, data->x, data->y, data->w, data->h, 14, p_work->que, p_work->heapId);
+        BattleRecorderMessageWindow_Print(p_work->msgWin[i], msg, data->messageID, font,
                                           BATTLE_RECORDER_BATTLE_VIDEO_SAVE_PRINT_COLOR);
     }
 }
 
-static void BattleRecorderBattleVideoSave_DeleteConfirm(BattleRecorderBattleVideoSaveWork *p_wk,
+static void BattleRecorderBattleVideoSave_DeleteConfirm(BattleRecorderBattleVideoSaveWork *p_work,
                                                         BattleRecorderBattleVideoSaveProcParam *p_param) {
     int i;
 
     for (i = 0; i < MSGWIN_MAX; i++) {
-        if (p_wk->msgWin[i] != NULL) {
-            BattleRecorderMessageWindow_Exit(p_wk->msgWin[i]);
-            p_wk->msgWin[i] = NULL;
+        if (p_work->msgWin[i] != NULL) {
+            BattleRecorderMessageWindow_Exit(p_work->msgWin[i]);
+            p_work->msgWin[i] = NULL;
         }
     }
-    GFL_BGSysLoadScr(4);
+    GFL_BGSystemLoadScript(4);
     BattleRecorderResource_UnloadBG(p_param->res, BATTLE_RECORDER_RESOURCE_BG_CONFIRM);
-    if (p_wk->text != NULL) {
-        BattleRecorderText_Exit(p_wk->text, p_param->res);
-        p_wk->text = NULL;
+    if (p_work->text != NULL) {
+        BattleRecorderText_Exit(p_work->text, p_param->res);
+        p_work->text = NULL;
     }
 }
 
@@ -732,25 +733,25 @@ static BattleRecorderBattleVideoSavePage BattleRecorderBattleVideoSave_GetDownlo
     return sBattleRecorderBattleVideoSaveDownloadPage;
 }
 
-static void BattleRecorderBattleVideoSave_CreateDownload(BattleRecorderBattleVideoSaveWork *p_wk,
+static void BattleRecorderBattleVideoSave_CreateDownload(BattleRecorderBattleVideoSaveWork *p_work,
                                                          BattleRecorderBattleVideoSaveProcParam *p_param) {
     BattleRecorderPoint pos;
 
-    if (p_wk->text == NULL) {
-        p_wk->text = BattleRecorderText_Init(p_wk->p_param->res, p_wk->que, p_wk->heapId);
+    if (p_work->text == NULL) {
+        p_work->text = BattleRecorderText_Init(p_work->p_param->res, p_work->que, p_work->heapId);
     }
-    BattleRecorderText_Print(p_wk->text, p_wk->p_param->res, 0x14b);
+    BattleRecorderText_Print(p_work->text, p_work->p_param->res, 0x14b);
     pos.x = 0x80;
     pos.y = 0x60;
-    BattleRecorderBallEffect_Start(p_wk->ballEffect[CLACT_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_ROT, &pos);
+    BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_ROT, &pos);
 }
 
-static void BattleRecorderBattleVideoSave_DeleteDownload(BattleRecorderBattleVideoSaveWork *p_wk,
+static void BattleRecorderBattleVideoSave_DeleteDownload(BattleRecorderBattleVideoSaveWork *p_work,
                                                          BattleRecorderBattleVideoSaveProcParam *p_param) {
-    BattleRecorderBallEffect_Start(p_wk->ballEffect[CLACT_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_NONE, NULL);
-    if (p_wk->text != NULL) {
-        BattleRecorderText_Exit(p_wk->text, p_wk->p_param->res);
-        p_wk->text = NULL;
+    BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_NONE, NULL);
+    if (p_work->text != NULL) {
+        BattleRecorderText_Exit(p_work->text, p_work->p_param->res);
+        p_work->text = NULL;
     }
 }
 
@@ -763,14 +764,14 @@ static BattleRecorderBattleVideoSavePage BattleRecorderBattleVideoSave_GetSelect
     return sBattleRecorderBattleVideoSaveSelectPage;
 }
 
-static void BattleRecorderBattleVideoSave_CreateSelect(BattleRecorderBattleVideoSaveWork *p_wk,
+static void BattleRecorderBattleVideoSave_CreateSelect(BattleRecorderBattleVideoSaveWork *p_work,
                                                        BattleRecorderBattleVideoSaveProcParam *p_param) {
     Font *font;
     MsgData *msg;
     WordSet *wordSet;
     StrBuf *str;
     StrBuf *src;
-    ClActorSetup setup;
+    CellActorSetup setup;
     BattleRecorderResourceObjData obj;
     GdsProfile *profile;
     StrBuf *name;
@@ -779,69 +780,70 @@ static void BattleRecorderBattleVideoSave_CreateSelect(BattleRecorderBattleVideo
     font = BattleRecorderResource_GetFont(p_param->res);
     msg = BattleRecorderResource_GetMessageData(p_param->res);
     wordSet = BattleRecorderResource_GetWordSet(p_param->res);
-    str = GFL_StrBufCreate(0x80, p_wk->heapId);
-    src = GFL_StrBufCreate(0x80, p_wk->heapId);
+    str = GFL_StringBufCreate(0x80, p_work->heapId);
+    src = GFL_StringBufCreate(0x80, p_work->heapId);
 
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     setup.x = 48;
     setup.y = 40;
     setup.sequence = 11;
     setup.priority = 1;
-    BattleRecorderResource_LoadOBJ(p_param->res, BATTLE_RECORDER_RESOURCE_OBJ_BROWSE_BUTTON_S, p_wk->heapId);
+    BattleRecorderResource_LoadOBJ(p_param->res, BATTLE_RECORDER_RESOURCE_OBJ_BROWSE_BUTTON_S, p_work->heapId);
     BattleRecorderResource_GetObjData(p_param->res, BATTLE_RECORDER_RESOURCE_OBJ_BROWSE_BUTTON_S, &obj);
     for (i = BUTTON_SLOT1; i < BUTTON_RETURN; i++) {
         // The slot of the button
         int slot = BATTLE_RECORDER_RECORD_MODE_OTHER1 + i;
 
         if (p_param->recordInfo->isValid[slot]) {
-            GFL_MsgDataLoadStrbuf(msg, 0x1a, src);
-            GFL_WordSetSetStrbuf(wordSet, 0, p_param->recordInfo->name[slot], p_param->recordInfo->sex[slot], 1, 2);
-            GFL_WordSetFormatStrbuf(wordSet, str, src);
+            GFL_MessageDataLoadStringBuffer(msg, 0x1a, src);
+            GFL_WordSetSetStringBuffer(wordSet, 0, p_param->recordInfo->name[slot], p_param->recordInfo->sex[slot], 1,
+                                       2);
+            GFL_WordSetFormatStringBuffer(wordSet, str, src);
         } else {
-            GFL_MsgDataLoadStrbuf(msg, 9, str);
+            GFL_MessageDataLoadStringBuffer(msg, 9, str);
         }
-        p_wk->btn[i] = BattleRecorderButton_Init(&setup, str, 160, CLACT_SURFACE_SUB, p_param->unit, p_wk->bmpoam, font,
-                                                 &obj, p_wk->heapId);
+        p_work->btn[i] = BattleRecorderButton_Init(&setup, str, 160, CELL_ACTOR_SURFACE_SUB, p_param->unit,
+                                                   p_work->bmpoam, font, &obj, p_work->heapId);
         setup.y += 40;
     }
     setup.sequence = 1;
-    p_wk->btn[BUTTON_RETURN] = BattleRecorderButton_InitEx(&setup, 4, 160, CLACT_SURFACE_SUB, p_param->unit,
-                                                           p_wk->bmpoam, font, msg, &obj, p_wk->heapId);
+    p_work->btn[BUTTON_RETURN] = BattleRecorderButton_InitEx(&setup, 4, 160, CELL_ACTOR_SURFACE_SUB, p_param->unit,
+                                                             p_work->bmpoam, font, msg, &obj, p_work->heapId);
 
     // The text asks where to save the video of its player
     profile = getVSPlayerAllocation();
-    name = GdsProfile_CreateNameStrBuf(profile, HEAPID_TAIL(p_wk->heapId));
-    if (p_wk->text == NULL) {
-        p_wk->text = BattleRecorderText_Init(p_param->res, p_wk->que, p_wk->heapId);
+    name = GdsProfile_CreateNameStringBuf(profile, HEAPID_TAIL(p_work->heapId));
+    if (p_work->text == NULL) {
+        p_work->text = BattleRecorderText_Init(p_param->res, p_work->que, p_work->heapId);
     }
-    GFL_MsgDataLoadStrbuf(msg, 0x5c, src);
-    GFL_WordSetSetStrbuf(wordSet, 0, name, GdsProfile_GetSex(profile), 1, 2);
-    GFL_WordSetFormatStrbuf(wordSet, str, src);
-    BattleRecorderText_PrintBuf(p_wk->text, p_param->res, str);
-    GFL_StrBufFree(name);
-    GFL_StrBufFree(src);
-    GFL_StrBufFree(str);
+    GFL_MessageDataLoadStringBuffer(msg, 0x5c, src);
+    GFL_WordSetSetStringBuffer(wordSet, 0, name, GdsProfile_GetSex(profile), 1, 2);
+    GFL_WordSetFormatStringBuffer(wordSet, str, src);
+    BattleRecorderText_PrintBuf(p_work->text, p_param->res, str);
+    GFL_StringBufFree(name);
+    GFL_StringBufFree(src);
+    GFL_StringBufFree(str);
 }
 
-static void BattleRecorderBattleVideoSave_DeleteSelect(BattleRecorderBattleVideoSaveWork *p_wk,
+static void BattleRecorderBattleVideoSave_DeleteSelect(BattleRecorderBattleVideoSaveWork *p_work,
                                                        BattleRecorderBattleVideoSaveProcParam *p_param) {
     int i;
 
-    if (p_wk->text != NULL) {
-        BattleRecorderText_Exit(p_wk->text, p_param->res);
-        p_wk->text = NULL;
+    if (p_work->text != NULL) {
+        BattleRecorderText_Exit(p_work->text, p_param->res);
+        p_work->text = NULL;
     }
     for (i = 0; i < BUTTON_MAX; i++) {
-        if (p_wk->btn[i] != NULL) {
-            BattleRecorderButton_Exit(p_wk->btn[i]);
-            p_wk->btn[i] = NULL;
+        if (p_work->btn[i] != NULL) {
+            BattleRecorderButton_Exit(p_work->btn[i]);
+            p_work->btn[i] = NULL;
         }
     }
     BattleRecorderResource_UnloadOBJ(p_param->res, BATTLE_RECORDER_RESOURCE_OBJ_BROWSE_BUTTON_S);
 }
 
 // The answers of the question
-static BOOL BattleRecorderBattleVideoSave_GetTrgYes(BattleRecorderBattleVideoSaveWork *p_wk, u32 x, u32 y) {
+static BOOL BattleRecorderBattleVideoSave_GetTrgYes(BattleRecorderBattleVideoSaveWork *p_work, u32 x, u32 y) {
     BOOL ret = ((u32)(x - 32) <= (u32)(104 - 32)) & ((u32)(y - 48) <= (u32)(64 - 48));
 
     if (ret) {
@@ -849,13 +851,14 @@ static BOOL BattleRecorderBattleVideoSave_GetTrgYes(BattleRecorderBattleVideoSav
 
         pos.x = x;
         pos.y = y;
-        BattleRecorderBallEffect_Start(p_wk->ballEffect[CLACT_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
-        GFL_SndSEPlay(SEQ_SE_BREC_06);
+        BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
+                                       &pos);
+        GFL_SoundSEPlay(SEQ_SE_BREC_06);
     }
     return ret;
 }
 
-static BOOL BattleRecorderBattleVideoSave_GetTrgNumber(BattleRecorderBattleVideoSaveWork *p_wk, u32 x, u32 y) {
+static BOOL BattleRecorderBattleVideoSave_GetTrgNumber(BattleRecorderBattleVideoSaveWork *p_work, u32 x, u32 y) {
     BOOL ret = ((u32)(x - 144) <= (u32)(216 - 144)) & ((u32)(y - 48) <= (u32)(64 - 48));
 
     if (ret) {
@@ -863,8 +866,9 @@ static BOOL BattleRecorderBattleVideoSave_GetTrgNumber(BattleRecorderBattleVideo
 
         pos.x = x;
         pos.y = y;
-        BattleRecorderBallEffect_Start(p_wk->ballEffect[CLACT_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
-        GFL_SndSEPlay(SEQ_SE_BREC_06);
+        BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
+                                       &pos);
+        GFL_SoundSEPlay(SEQ_SE_BREC_06);
     }
     return ret;
 }

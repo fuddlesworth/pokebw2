@@ -17,10 +17,10 @@ enum {
 
 #define BMN_EVENT_NONE (-1)
 
-typedef void (*ButtonManCallback)(u32 button, u32 event, void *work);
+typedef void (*ButtonManagerCallback)(u32 button, u32 event, void *work);
 
 // Creates a manager of a button for each rectangle of a table ending with TOUCH_RECT_END
-ButtonMan *GFL_BMN_Create(const TouchRect *rects, ButtonManCallback callback, void *work, u32 heapId);
+ButtonMan *GFL_BMN_Create(const TouchRect *rects, ButtonManagerCallback callback, void *work, u32 heapId);
 void GFL_BMN_Delete(ButtonMan *mgr);
 // Reports the events of this frame to the callback, and returns whether a button was touched this frame
 BOOL GFL_BMN_Main(ButtonMan *mgr);

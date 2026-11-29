@@ -145,7 +145,7 @@ static BOOL MedalInfoBeacon_LogExit(GameProc *proc, u32 *state, void *param, voi
         BeaconStatus_SetLogTop(status, shownLast);
     }
     for (i = 0; i < logWork->viewerParam.count; i++) {
-        GFL_StrBufFree(logWork->viewerParam.entries[i].name);
+        GFL_StringBufFree(logWork->viewerParam.entries[i].name);
     }
     GFL_HeapFree(logWork->viewerParam.entries);
     GFL_ProcReleaseSubsystem(proc);
@@ -189,7 +189,7 @@ static void MedalInfoBeacon_LoadBeacons(MedalInfoBeaconWork *work) {
             if (GameBeacon_GetFavoriteMedal(beacon) != MEDAL_INFO_NO_MEDAL) {
                 MedalInfoEntry *entry = &work->viewerParam.entries[n];
 
-                entry->name = GFL_StrBufCreate(8, work->heapId);
+                entry->name = GFL_StringBufCreate(8, work->heapId);
                 GameBeacon_GetName(beacon, entry->name);
                 entry->medal = GameBeacon_GetFavoriteMedal(beacon);
                 entry->count = GameBeacon_GetMedalCount(beacon);

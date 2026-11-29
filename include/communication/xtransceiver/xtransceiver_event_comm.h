@@ -4,6 +4,6 @@
 #include "types.h"
 #include "struct_decls.h"
 
-GameEvent *EventCommTvt_Create(GameSystem *gsys, void *args);
+GameEvent *EventCommXtransceiver_Create(GameSystem *gsys, void *args);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_XTRANSCEIVER_EVENT_COMM_H

@@ -38,7 +38,7 @@ struct PokedexDetailHeadbar {
     BmpWin *window;
     // The bar's characters with the title printed on them, and where they are in the BG's characters
     GFLBitmap *bitmap;
-    u32 charPos;
+    u32 charPosition;
     u32 charSize;
     MsgData *msgData;
     TCB *vblankTcb;
@@ -61,8 +61,8 @@ PokedexDetailHeadbar *PokedexDetailHeadbar_Create(HeapID heapId, Font *font) {
     headbar->font = font;
     headbar->state = HEADBAR_HIDDEN;
     headbar->title = POKEDEX_DETAIL_HEADBAR_TITLE_COUNT;
-    GFL_BGSysMoveBG(HEADBAR_BG, BG_MOVE_SET_Y, HIDDEN_Y);
-    GFL_BGSysSetBGPriority(HEADBAR_BG, 0);
+    GFL_BGSystemMoveBG(HEADBAR_BG, BG_MOVE_SET_Y, HIDDEN_Y);
+    GFL_BGSystemSetBGPriority(HEADBAR_BG, 0);
     PokedexDetailHeadbar_InitBG(headbar);
     PokedexDetailHeadbar_PrintTitle(headbar);
     headbar->vblankTcb = GFL_VBlankTCBAdd(PokedexDetailHeadbar_VBlank, headbar, 1);
@@ -87,11 +87,11 @@ void PokedexDetailHeadbar_Update(PokedexDetailHeadbar *headbar) {
         break;
     case HEADBAR_APPEARING:
         if (headbar->wait == 0) {
-            if (GFL_BGSysGetBGOffsetY(HEADBAR_BG) <= 0) {
-                GFL_BGSysMoveBGReq(HEADBAR_BG, BG_MOVE_SET_Y, 0);
+            if (GFL_BGSystemGetBGOffsetY(HEADBAR_BG) <= 0) {
+                GFL_BGSystemMoveBGRequest(HEADBAR_BG, BG_MOVE_SET_Y, 0);
                 headbar->state = HEADBAR_SHOWN;
             } else {
-                GFL_BGSysMoveBGReq(HEADBAR_BG, BG_MOVE_UP, 3);
+                GFL_BGSystemMoveBGRequest(HEADBAR_BG, BG_MOVE_UP, 3);
                 headbar->wait = 0;
             }
         } else {
@@ -100,11 +100,11 @@ void PokedexDetailHeadbar_Update(PokedexDetailHeadbar *headbar) {
         break;
     case HEADBAR_DISAPPEARING:
         if (headbar->wait == 0) {
-            if (GFL_BGSysGetBGOffsetY(HEADBAR_BG) >= HIDDEN_Y) {
-                GFL_BGSysMoveBGReq(HEADBAR_BG, BG_MOVE_SET_Y, HIDDEN_Y);
+            if (GFL_BGSystemGetBGOffsetY(HEADBAR_BG) >= HIDDEN_Y) {
+                GFL_BGSystemMoveBGRequest(HEADBAR_BG, BG_MOVE_SET_Y, HIDDEN_Y);
                 headbar->state = HEADBAR_HIDDEN;
             } else {
-                GFL_BGSysMoveBGReq(HEADBAR_BG, BG_MOVE_DOWN, 3);
+                GFL_BGSystemMoveBGRequest(HEADBAR_BG, BG_MOVE_DOWN, 3);
                 headbar->wait = 0;
             }
         } else {
@@ -145,28 +145,30 @@ static void PokedexDetailHeadbar_VBlank(TCB *tcb, void *data) {
 }
 
 static void PokedexDetailHeadbar_InitBG(PokedexDetailHeadbar *headbar) {
-    headbar->window = BmpWin_CreateDynamic(HEADBAR_BG, 0, 0, 16, 1, 13, FALSE);
-    GFL_BitmapFill(BmpWin_GetBitmap(headbar->window), 0);
-    BmpWin_FlushChar(headbar->window);
+    headbar->window = BmpWindow_CreateDynamic(HEADBAR_BG, 0, 0, 16, 1, 13, FALSE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(headbar->window), 0);
+    BmpWindow_FlushChar(headbar->window);
     headbar->bitmap = GFL_G2DIOLoadBitmap(ARCID_POKEDEX_GRA, 14, FALSE, headbar->heapId);
-    headbar->charSize = GFL_BitmapCalcPixelDataSize(headbar->bitmap);
-    headbar->charPos = GFL_BGSysLoadCharDynamic(HEADBAR_BG, GFL_BitmapGetPixelData(headbar->bitmap), headbar->charSize);
-    loadBGScrToVramByNarcNoReserve(ARCID_POKEDEX_GRA, 38, HEADBAR_BG, 0, headbar->charPos, 0xc0, FALSE,
-                                   headbar->heapId);
-    GFL_BGSysSetScrPaletteNo(HEADBAR_BG, 0, 0, 32, 24, 13);
-    headbar->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL, headbar->heapId);
+    headbar->charSize = GFL_BitmapCalculationPixelDataSize(headbar->bitmap);
+    headbar->charPosition =
+        GFL_BGSystemLoadCharDynamic(HEADBAR_BG, GFL_BitmapGetPixelData(headbar->bitmap), headbar->charSize);
+    loadBGScreenToVramByNarcNoReserve(ARCID_POKEDEX_GRA, 38, HEADBAR_BG, 0, headbar->charPosition, 0xc0, FALSE,
+                                      headbar->heapId);
+    GFL_BGSystemSetScriptPaletteNumber(HEADBAR_BG, 0, 0, 32, 24, 13);
+    headbar->msgData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL, headbar->heapId);
 }
 
 static void PokedexDetailHeadbar_FreeBG(PokedexDetailHeadbar *headbar) {
-    GFL_MsgDataFree(headbar->msgData);
-    GFL_BGSysFreeCharMemory(HEADBAR_BG, headbar->charPos, headbar->charSize);
+    GFL_MessageDataFree(headbar->msgData);
+    GFL_BGSystemFreeCharMemory(HEADBAR_BG, headbar->charPosition, headbar->charSize);
     GFL_BitmapFree(headbar->bitmap);
-    BmpWin_Free(headbar->window);
+    BmpWindow_Free(headbar->window);
 }
 
 static void PokedexDetailHeadbar_PrintTitle(PokedexDetailHeadbar *headbar) {
     if (headbar->title >= 0 && headbar->title < POKEDEX_DETAIL_HEADBAR_TITLE_COUNT) {
-        ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, headbar->heapId);
+        ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, headbar->heapId);
         // The palette of each title's bar
         u32 palettes[POKEDEX_DETAIL_HEADBAR_TITLE_COUNT] = { 0, 2, 1, 3, 3 };
         GFLBitmap *bitmap;
@@ -177,10 +179,10 @@ static void PokedexDetailHeadbar_PrintTitle(PokedexDetailHeadbar *headbar) {
         bitmap = GFL_G2DIOLoadBitmap(ARCID_POKEDEX_GRA, 14, FALSE, headbar->heapId);
         GFL_BitmapCopy(bitmap, headbar->bitmap);
         GFL_BitmapFree(bitmap);
-        stringBuffer = GFL_MsgDataLoadStrbufNew(headbar->msgData, PokedexDetail_Text_Info + headbar->title);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(headbar->msgData, PokedexDetail_Text_Info + headbar->title);
         PrintQueue_PrintColor(headbar->printQueue, headbar->bitmap, 24, 5, stringBuffer, headbar->font,
                               PRINT_COLOR(15, 14, 0));
-        GFL_StrBufFree(stringBuffer);
+        GFL_StringBufFree(stringBuffer);
         headbar->transferPending = TRUE;
         PokedexDetailHeadbar_TransferTitle(headbar);
     }
@@ -192,8 +194,9 @@ static void PokedexDetailHeadbar_ClearTitle(PokedexDetailHeadbar *headbar) {
 // Loads the bar's characters once the title has been printed on them
 static void PokedexDetailHeadbar_TransferTitle(PokedexDetailHeadbar *headbar) {
     if (headbar->transferPending && !PrintQueue_IsBitmapPending(headbar->printQueue, headbar->bitmap)) {
-        GFL_BGSysLoadChar(HEADBAR_BG, GFL_BitmapGetPixelData(headbar->bitmap), headbar->charSize, headbar->charPos);
-        GFL_BGSysQueueScrLoad(HEADBAR_BG);
+        GFL_BGSystemLoadChar(HEADBAR_BG, GFL_BitmapGetPixelData(headbar->bitmap), headbar->charSize,
+                             headbar->charPosition);
+        GFL_BGSystemQueueScriptLoad(HEADBAR_BG);
         headbar->transferPending = FALSE;
     }
 }

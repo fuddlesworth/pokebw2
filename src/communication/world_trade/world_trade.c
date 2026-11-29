@@ -44,11 +44,11 @@ static BOOL WorldTradeProc_Init(GameProc *proc, u32 *state, void *param, void *w
 static BOOL WorldTradeProc_Main(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL WorldTradeProc_End(GameProc *proc, u32 *state, void *param, void *work);
 static void WorldTrade_VBlankFunction(TCB *tcb, void *data);
-static void WorldTrade_VramBankSet(const BGSysVRAMConfig *config);
+static void WorldTrade_VramBankSet(const BGSystemVRAMConfig *config);
 static void WorldTrade_InitWork(WorldTradeWork *wk, WorldTradeParam *param);
 static void WorldTrade_FreeWork(WorldTradeWork *wk);
 static void WorldTrade_WindowSetting(void);
-static void WorldTrade_InitCellActor(WorldTradeWork *wk, const BGSysVRAMConfig *vramConfig);
+static void WorldTrade_InitCellActor(WorldTradeWork *wk, const BGSystemVRAMConfig *vramConfig);
 static void WorldTrade_ShowOBJ(WorldTradeWork *wk);
 static int WorldTrade_WifiLinkLevel(void);
 static void WorldTrade_InitCLACT(WorldTradeWork *wk);
@@ -90,23 +90,28 @@ static BOOL WorldTradeProc_Init(GameProc *proc, u32 *state, void *param, void *w
 
     wk->demoPokemon = WorldTrade_AllocPartyPkm(HEAPID_WORLDTRADE);
     wk->procManager = CreateGameProcManager(HEAPID_WORLDTRADE);
-    wk->tcbBuffer = GFL_HeapAllocate(HEAPID_WORLDTRADE, GFL_TCBMgrCalcAllocSize(8), FALSE, "worldtrade.c", 161);
-    wk->tcbManager = GFL_TCBMgrCreate(8, wk->tcbBuffer);
+    wk->tcbBuffer =
+        GFL_HeapAllocate(HEAPID_WORLDTRADE, GFL_TCBManagerCalculationAllocSize(8), FALSE, "worldtrade.c", 161);
+    wk->tcbManager = GFL_TCBManagerCreate(8, wk->tcbBuffer);
     WorldTrade_PrintInit(&wk->print, wtParam->config);
 
     wk->wordSet = GFL_WordSetSystemCreate(11, 64, HEAPID_WORLDTRADE);
-    wk->messageManager = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLDTRADE, HEAPID_WORLDTRADE);
-    wk->lobbyMessageManager = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_CLUB, HEAPID_WORLDTRADE);
-    wk->systemMessageManager = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, HEAPID_WORLDTRADE);
-    wk->monsNameManager = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPECIES_NAMES, HEAPID_WORLDTRADE);
+    wk->messageManager =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLDTRADE, HEAPID_WORLDTRADE);
+    wk->lobbyMessageManager =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_CLUB, HEAPID_WORLDTRADE);
+    wk->systemMessageManager =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, HEAPID_WORLDTRADE);
+    wk->monsNameManager =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPECIES_NAMES, HEAPID_WORLDTRADE);
     wk->countryNameManager =
-        GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_COUNTRY_NAMES, HEAPID_WORLDTRADE);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_COUNTRY_NAMES, HEAPID_WORLDTRADE);
 
     WorldTrade_InitWork(wk, wtParam);
-    GFL_BGSysInitVRAM(0);
+    GFL_BGSystemInitVRAM(0);
     WorldTrade_InitGraphics(wk);
-    GFL_SndBGMSetPaused(FALSE);
-    GFL_SndBGMStopImmediate();
+    GFL_SoundBGMSetPaused(FALSE);
+    GFL_SoundBGMStopImmediate();
     return TRUE;
 }
 
@@ -118,8 +123,8 @@ static BOOL WorldTradeProc_Main(GameProc *proc, u32 *state, void *param, void *w
         WmIcon_SetStrength(WorldTrade_WifiLinkLevel());
     }
     DpwTr_Process();
-    wk->procResult = GFL_ProcMgrUpdate(wk->procManager);
-    GFL_TCBMgrUpdate(wk->tcbManager);
+    wk->procResult = GFL_ProcManagerUpdate(wk->procManager);
+    GFL_TCBManagerUpdate(wk->tcbManager);
     WorldTrade_PrintMain(&wk->print);
 
     switch (*state) {
@@ -154,7 +159,7 @@ static BOOL WorldTradeProc_Main(GameProc *proc, u32 *state, void *param, void *w
 
     WorldTrade_ServerWaitTimeFunction(wk);
     if (wk->clactUnit != NULL) {
-        ClActSys_Draw();
+        CellActorSystem_Draw();
     }
     if (wk->searchResultDelay > 0) {
         wk->searchResultDelay--;
@@ -165,18 +170,18 @@ static BOOL WorldTradeProc_Main(GameProc *proc, u32 *state, void *param, void *w
 static BOOL WorldTradeProc_End(GameProc *proc, u32 *state, void *param, void *work) {
     WorldTradeWork *wk = work;
 
-    GFL_SndBGMStopImmediate();
+    GFL_SoundBGMStopImmediate();
     WorldTrade_ExitGraphics(wk);
     WorldTrade_FreeWork(wk);
 
-    GFL_MsgDataFree(wk->monsNameManager);
-    GFL_MsgDataFree(wk->systemMessageManager);
-    GFL_MsgDataFree(wk->lobbyMessageManager);
-    GFL_MsgDataFree(wk->messageManager);
-    GFL_MsgDataFree(wk->countryNameManager);
+    GFL_MessageDataFree(wk->monsNameManager);
+    GFL_MessageDataFree(wk->systemMessageManager);
+    GFL_MessageDataFree(wk->lobbyMessageManager);
+    GFL_MessageDataFree(wk->messageManager);
+    GFL_MessageDataFree(wk->countryNameManager);
     GFL_WordSetSystemFree(wk->wordSet);
 
-    GFL_TCBMgrDelete(wk->tcbManager);
+    GFL_TCBManagerDelete(wk->tcbManager);
     GFL_HeapFree(wk->tcbBuffer);
     FreeGameProcManager(wk->procManager);
     GFL_HeapFree(wk->demoPokemon);
@@ -192,8 +197,8 @@ static BOOL WorldTradeProc_End(GameProc *proc, u32 *state, void *param, void *wo
 static void WorldTrade_VBlankFunction(TCB *tcb, void *data) {
     WorldTradeWork *wk = data;
 
-    GFL_BGSysUpdate();
-    ClActSys_VBlank();
+    GFL_BGSystemUpdate();
+    CellActorSystem_VBlank();
     if (wk->vfunc != NULL) {
         wk->vfunc(wk);
         wk->vfunc = NULL;
@@ -203,8 +208,8 @@ static void WorldTrade_VBlankFunction(TCB *tcb, void *data) {
     }
 }
 
-static void WorldTrade_VramBankSet(const BGSysVRAMConfig *config) {
-    GFL_BGSysSetVRAMBanks(config);
+static void WorldTrade_VramBankSet(const BGSystemVRAMConfig *config) {
+    GFL_BGSystemSetVRAMBanks(config);
 }
 
 static void WorldTrade_InitWork(WorldTradeWork *wk, WorldTradeParam *param) {
@@ -253,11 +258,11 @@ static void WorldTrade_WindowSetting(void) {
     G2_SetWnd0Position(256 - 16, 0, 255, 16);
 }
 
-static const ClActSysSetup sClActSysSetup = {
+static const CellActorSystemSetup sCellActorSystemSetup = {
     0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16,
 };
 
-static void WorldTrade_InitCellActor(WorldTradeWork *wk, const BGSysVRAMConfig *vramConfig) {
+static void WorldTrade_InitCellActor(WorldTradeWork *wk, const BGSystemVRAMConfig *vramConfig) {
     void *plttBuf;
     int animFile;
     int cellFile;
@@ -268,26 +273,26 @@ static void WorldTrade_InitCellActor(WorldTradeWork *wk, const BGSysVRAMConfig *
     u16 *colors;
     int i;
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLDTRADE);
-    ClActSys_Create(&sClActSysSetup, vramConfig, HEAPID_WORLDTRADE);
-    wk->clactUnit = ClActUnit_Create(96, 0, HEAPID_WORLDTRADE);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLDTRADE);
+    CellActorSystem_Create(&sCellActorSystemSetup, vramConfig, HEAPID_WORLDTRADE);
+    wk->clactUnit = CellActorUnit_Create(96, 0, HEAPID_WORLDTRADE);
 
-    wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR] =
-        ClActSys_LoadChars(arc, 0x11, TRUE, CLACT_VRAM_MAIN, HEAPID_WORLDTRADE);
-    wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT] =
-        ClActSys_LoadPltt(arc, 8, CLACT_VRAM_MAIN, 0, HEAPID_WORLDTRADE);
-    wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL] =
-        ClActSys_LoadCellAnims(arc, 0x12, 0x13, HEAPID_WORLDTRADE);
-    wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CHAR] =
-        ClActSys_LoadChars(arc, 0x27, TRUE, CLACT_VRAM_MAIN, HEAPID_WORLDTRADE);
-    wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CELL] =
-        ClActSys_LoadCellAnims(arc, 0x28, 0x29, HEAPID_WORLDTRADE);
-    wk->clactRes[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CHAR] =
-        ClActSys_LoadChars(arc, 0x24, TRUE, CLACT_VRAM_SUB, HEAPID_WORLDTRADE);
-    wk->clactRes[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_PLTT] =
-        ClActSys_LoadPltt(arc, 7, CLACT_VRAM_SUB, 0, HEAPID_WORLDTRADE);
-    wk->clactRes[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CELL] =
-        ClActSys_LoadCellAnims(arc, 0x25, 0x26, HEAPID_WORLDTRADE);
+    wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR] =
+        CellActorSystem_LoadChars(arc, 0x11, TRUE, CELL_ACTOR_VRAM_MAIN, HEAPID_WORLDTRADE);
+    wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT] =
+        CellActorSystem_LoadPltt(arc, 8, CELL_ACTOR_VRAM_MAIN, 0, HEAPID_WORLDTRADE);
+    wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL] =
+        CellActorSystem_LoadCellAnims(arc, 0x12, 0x13, HEAPID_WORLDTRADE);
+    wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CHAR] =
+        CellActorSystem_LoadChars(arc, 0x27, TRUE, CELL_ACTOR_VRAM_MAIN, HEAPID_WORLDTRADE);
+    wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CELL] =
+        CellActorSystem_LoadCellAnims(arc, 0x28, 0x29, HEAPID_WORLDTRADE);
+    wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CHAR] =
+        CellActorSystem_LoadChars(arc, 0x24, TRUE, CELL_ACTOR_VRAM_SUB, HEAPID_WORLDTRADE);
+    wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_PLTT] =
+        CellActorSystem_LoadPltt(arc, 7, CELL_ACTOR_VRAM_SUB, 0, HEAPID_WORLDTRADE);
+    wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CELL] =
+        CellActorSystem_LoadCellAnims(arc, 0x25, 0x26, HEAPID_WORLDTRADE);
     GFL_ArcToolFree(arc);
 
     // The Pokémon icons' palettes, and a copy at half brightness for icons that can't be chosen
@@ -314,19 +319,19 @@ static void WorldTrade_InitCellActor(WorldTradeWork *wk, const BGSysVRAMConfig *
         cellFile = 0xc;
         plttFile = 4;
     }
-    arc = GFL_ArcSysCreateFileHandle(ARCID_WIFI_2DCHAR, HEAPID_WORLDTRADE);
-    wk->clactRes[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_CHAR] =
-        ClActSys_LoadChars(arc, charFile, FALSE, CLACT_VRAM_SUB, HEAPID_WORLDTRADE);
-    wk->clactRes[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_PLTT] =
-        ClActSys_LoadPlttRange(arc, plttFile, CLACT_VRAM_SUB, 0, 0, 1, HEAPID_WORLDTRADE);
-    wk->clactRes[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_CELL] =
-        ClActSys_LoadCellAnims(arc, cellFile, animFile, HEAPID_WORLDTRADE);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_WIFI_2DCHAR, HEAPID_WORLDTRADE);
+    wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_CHAR] =
+        CellActorSystem_LoadChars(arc, charFile, FALSE, CELL_ACTOR_VRAM_SUB, HEAPID_WORLDTRADE);
+    wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_PLTT] =
+        CellActorSystem_LoadPlttRange(arc, plttFile, CELL_ACTOR_VRAM_SUB, 0, 0, 1, HEAPID_WORLDTRADE);
+    wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_CELL] =
+        CellActorSystem_LoadCellAnims(arc, cellFile, animFile, HEAPID_WORLDTRADE);
     GFL_ArcToolFree(arc);
 }
 
 static void WorldTrade_ShowOBJ(WorldTradeWork *wk) {
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 void WorldTrade_TouchWindowYesNoMake(WorldTradeWork *wk, int y, int cgx, int palette, u8 passive) {
@@ -341,7 +346,7 @@ void WorldTrade_TouchWindowYesNoMakeEx(WorldTradeWork *wk, int y, int cgx, int p
     GFL_ASSERT(wk->task_work == NULL);
 
     wk->task_resource =
-        AppTaskMenuRes_Create((u8)frame, (u8)palette, wk->print.font, wk->print.printQueue, HEAPID_WORLDTRADE);
+        AppTaskMenuResource_Create((u8)frame, (u8)palette, wk->print.font, wk->print.printQueue, HEAPID_WORLDTRADE);
     {
         AppTaskMenuItem items[2] = {
             { NULL, 0x39e3, 0 },
@@ -350,19 +355,19 @@ void WorldTrade_TouchWindowYesNoMakeEx(WorldTradeWork *wk, int y, int cgx, int p
         AppTaskMenuInit init;
 
         MI_CpuFill8(&init, 0, sizeof(AppTaskMenuInit));
-        items[0].str = GFL_MsgDataLoadStrbufNew(wk->messageManager, Worldtrade_Text_Yes);
-        items[1].str = GFL_MsgDataLoadStrbufNew(wk->messageManager, Worldtrade_Text_No);
+        items[0].str = GFL_MessageDataLoadStringBufferNew(wk->messageManager, Worldtrade_Text_Yes);
+        items[1].str = GFL_MessageDataLoadStringBufferNew(wk->messageManager, Worldtrade_Text_No);
         init.heapId = HEAPID_WORLDTRADE;
         init.itemCount = 2;
         init.items = items;
-        init.posType = APP_TASKMENU_POS_BOTTOM_RIGHT;
+        init.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
         init.x = 32;
         init.y = y;
         init.width = 8;
         init.height = 3;
         wk->task_work = AppTaskMenu_Create(&init, wk->task_resource);
-        GFL_StrBufFree(items[0].str);
-        GFL_StrBufFree(items[1].str);
+        GFL_StringBufFree(items[0].str);
+        GFL_StringBufFree(items[1].str);
     }
 
     if (passive) {
@@ -381,7 +386,7 @@ void WorldTrade_TouchWindowYesNoDel(WorldTradeWork *wk) {
         wk->task_work = NULL;
     }
     if (wk->task_resource != NULL) {
-        AppTaskMenuRes_Free(wk->task_resource);
+        AppTaskMenuResource_Free(wk->task_resource);
         wk->task_resource = NULL;
     }
 }
@@ -392,7 +397,7 @@ u32 WorldTrade_TouchSwMain(WorldTradeWork *wk) {
     if (wk->task_work != NULL) {
         AppTaskMenu_Update(wk->task_work);
         if (AppTaskMenu_IsFlashFinished(wk->task_work)) {
-            ret = AppTaskMenu_GetCursorPos(wk->task_work);
+            ret = AppTaskMenu_GetCursorPosition(wk->task_work);
             if (ret == 0) {
                 ret = WT_YESNO_YES;
             } else if (ret == 1) {
@@ -413,7 +418,7 @@ void WorldTrade_SelectBoxInit(WorldTradeWork *wk, u8 frame, int count, int y) {
     }
     GFL_ASSERT(wk->task_work == NULL);
 
-    wk->task_resource = AppTaskMenuRes_Create(frame, 10, wk->print.font, wk->print.printQueue, HEAPID_WORLDTRADE);
+    wk->task_resource = AppTaskMenuResource_Create(frame, 10, wk->print.font, wk->print.printQueue, HEAPID_WORLDTRADE);
     {
         AppTaskMenuItem itemWork[3] = {
             { NULL, 0x39e3, 0 },
@@ -433,7 +438,7 @@ void WorldTrade_SelectBoxInit(WorldTradeWork *wk, u8 frame, int count, int y) {
         init.heapId = HEAPID_WORLDTRADE;
         init.itemCount = count;
         init.items = itemWork;
-        init.posType = APP_TASKMENU_POS_BOTTOM_RIGHT;
+        init.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
         init.x = 32;
         init.y = y;
         init.width = 13;
@@ -449,7 +454,7 @@ int WorldTrade_SelectBoxMain(WorldTradeWork *wk) {
     if (wk->task_work != NULL) {
         AppTaskMenu_Update(wk->task_work);
         if (AppTaskMenu_IsFlashFinished(wk->task_work)) {
-            ret = AppTaskMenu_GetCursorPos(wk->task_work) + 1;
+            ret = AppTaskMenu_GetCursorPosition(wk->task_work) + 1;
             WorldTrade_ClearPassive();
         }
     }
@@ -462,23 +467,23 @@ void WorldTrade_SelectBoxEnd(WorldTradeWork *wk) {
         wk->task_work = NULL;
     }
     if (wk->task_resource != NULL) {
-        AppTaskMenuRes_Free(wk->task_resource);
+        AppTaskMenuResource_Free(wk->task_resource);
         wk->task_resource = NULL;
     }
     WorldTrade_ClearPassive();
 }
 
-void WorldTrade_SetNextSequence(WorldTradeWork *wk, int toSequence, int nextSeq) {
+void WorldTrade_SetNextSequence(WorldTradeWork *wk, int toSequence, int nextSequence) {
     wk->subprocessSequence = toSequence;
-    wk->subprocessNextSequence = nextSeq;
+    wk->subprocessNextSequence = nextSequence;
 }
 
 void WorldTrade_ActorPosition(CellActor *act, int x, int y) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
     pos.x = x;
     pos.y = y;
-    ClActor_SetSurfacePos(act, &pos, 1);
+    CellActor_SetSurfacePosition(act, &pos, 1);
 }
 
 static int WorldTrade_WifiLinkLevel(void) {
@@ -499,7 +504,7 @@ int WorldTrade_GetTalkSpeed(WorldTradeWork *wk) {
     return TextSpeed_GetCurrentWait();
 }
 
-static const BGSysVRAMConfig sWorldTradeVRAMConfig = {
+static const BGSystemVRAMConfig sWorldTradeVRAMConfig = {
     GX_VRAM_BG_128_D,   GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_256_AB, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,        GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,   GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -513,20 +518,20 @@ static void WorldTrade_InitCLACT(WorldTradeWork *wk) {
 
 static void WorldTrade_FreeCellActor(WorldTradeWork *wk) {
     WorldTrade_FreeFieldObjData(wk);
-    ClActSys_FreePltt(wk->clactRes[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_PLTT]);
-    ClActSys_FreeChars(wk->clactRes[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_CHAR]);
-    ClActSys_FreeCellAnims(wk->clactRes[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_CELL]);
-    ClActSys_FreePltt(wk->clactRes[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_PLTT]);
-    ClActSys_FreeChars(wk->clactRes[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CHAR]);
-    ClActSys_FreeCellAnims(wk->clactRes[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CELL]);
-    ClActSys_FreePltt(wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT]);
-    ClActSys_FreeChars(wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR]);
-    ClActSys_FreeCellAnims(wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL]);
-    ClActSys_FreeChars(wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CHAR]);
-    ClActSys_FreeCellAnims(wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CELL]);
-    ClActUnit_Delete(wk->clactUnit);
+    CellActorSystem_FreePltt(wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_PLTT]);
+    CellActorSystem_FreeChars(wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_CHAR]);
+    CellActorSystem_FreeCellAnims(wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_CELL]);
+    CellActorSystem_FreePltt(wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_PLTT]);
+    CellActorSystem_FreeChars(wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CHAR]);
+    CellActorSystem_FreeCellAnims(wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CELL]);
+    CellActorSystem_FreePltt(wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT]);
+    CellActorSystem_FreeChars(wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR]);
+    CellActorSystem_FreeCellAnims(wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL]);
+    CellActorSystem_FreeChars(wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CHAR]);
+    CellActorSystem_FreeCellAnims(wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CELL]);
+    CellActorUnit_Delete(wk->clactUnit);
     wk->clactUnit = NULL;
-    ClActSys_Delete();
+    CellActorSystem_Delete();
 }
 
 static void WorldTrade_ServerWaitTimeFunction(WorldTradeWork *wk) {
@@ -541,24 +546,24 @@ void WorldTrade_BoxPokemonNumberGetStart(WorldTradeWork *wk) {
 }
 
 void WorldTrade_TimeIconAdd(WorldTradeWork *wk) {
-    wk->timeWaitWork = WaitIcon_Create(GFL_VBlankGetTCBMgr(), wk->msgWin, 15, 16, HEAPID_WORLDTRADE);
+    wk->timeWaitWork = WaitIcon_Create(GFL_VBlankGetTCBManager(), wk->msgWin, 15, 16, HEAPID_WORLDTRADE);
 }
 
 void WorldTrade_TimeIconDel(WorldTradeWork *wk) {
     if (wk->timeWaitWork != NULL) {
         WaitIcon_Free(wk->timeWaitWork);
         wk->timeWaitWork = NULL;
-        BmpWin_FlushMap(wk->msgWin);
-        GFL_BGSysLoadScr(BmpWin_GetBGIndex(wk->msgWin));
+        BmpWindow_FlushMap(wk->msgWin);
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(wk->msgWin));
     }
 }
 
 void WorldTrade_CellActor_PositionChange(CellActor *act, int x, int y) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
     pos.x = x;
     pos.y = y;
-    ClActor_SetSurfacePos(act, &pos, 0);
+    CellActor_SetSurfacePosition(act, &pos, 0);
 }
 
 // Darkens a screen behind a menu
@@ -592,16 +597,16 @@ void WorldTrade_ClearPassive(void) {
 }
 
 void WorldTrade_InitGraphics(WorldTradeWork *wk) {
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     WorldTrade_InitCLACT(wk);
-    GFL_BGSysCreate(HEAPID_WORLDTRADE);
-    BmpWin_InitAllocator(HEAPID_WORLDTRADE);
+    GFL_BGSystemCreate(HEAPID_WORLDTRADE);
+    BmpWindow_InitAllocator(HEAPID_WORLDTRADE);
     {
-        BGSysLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
-        GFL_BGSysSetLCDConfig(&config);
+        BGSystemLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+        GFL_BGSystemSetLCDConfig(&config);
     }
     WorldTrade_WindowSetting();
     G2_BlendNone();
@@ -619,8 +624,8 @@ void WorldTrade_ExitGraphics(WorldTradeWork *wk) {
     G2_BlendNone();
     G2S_BlendNone();
     WorldTrade_FreeCellActor(wk);
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
 }

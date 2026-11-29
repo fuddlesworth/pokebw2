@@ -42,7 +42,7 @@ enum {
     INTRO_COMMAND_BGM_FADE_OUT,
     // frames
     INTRO_COMMAND_BGM_FADE_IN,
-    // Waits until GFL_SndBGMIsPlaying
+    // Waits until GFL_SoundBGMIsPlaying
     INTRO_COMMAND_WAIT_BGM_PLAYING,
     // sequence, volume, pan: volume and pan are only set when not 0
     INTRO_COMMAND_SE_PLAY,

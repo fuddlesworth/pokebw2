@@ -685,7 +685,7 @@ static void NetState_WifiConnect(NetState *state) {
     GFLNetSys *sys = GFL_NetGetSystem();
     GFLNetInitData *ini = GFL_NetGetInitData();
 
-    if (!sys->pDevTable->connectFriend(state->friendIndex, ini->maxConnectNum, 0)) {
+    if (!sys->pDevTable->connectFriend(state->friendIndex, ini->maxConnectNumber, 0)) {
         NetSystem_ResetBuffersIfAllocated();
         NetHandle_FreeAll(sys);
         NetHandle_InitAll(sys);

@@ -35,7 +35,7 @@ PartyPkm *DreamWorldSave_GetPkm(DreamWorldSave *dreamWorld) {
 }
 
 void DreamWorldSave_SetPkm(DreamWorldSave *dreamWorld, PartyPkm *pkm) {
-    MI_CpuCopy8(pkm, &dreamWorld->pkm, PokeParty_GetPkmRawSize());
+    MI_CpuCopy8(pkm, &dreamWorld->pkm, PokemonParty_GetPkmRawSize());
 }
 
 BOOL DreamWorldSave_TestSpeciesFlag(const u8 *flags, int species) {

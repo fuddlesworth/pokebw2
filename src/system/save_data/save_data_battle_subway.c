@@ -31,9 +31,9 @@ u32 BSubwayPlayData_GetSaveFlag(BSubwayPlayData *data) {
 
 u32 BSubwayPlayData_GetData(BSubwayPlayData *data, u32 id, void *buffer) {
     switch (id) {
-    case BSUBWAY_PLAY_MODE:
+    case BATTLE_SUBWAY_PLAY_MODE:
         return data->playMode;
-    case BSUBWAY_PLAY_ROUND:
+    case BATTLE_SUBWAY_PLAY_ROUND:
         return data->round;
     case BATTLE_SUBWAY_PLAY_WIFI_DOWN:
         return data->wifiDown;
@@ -41,22 +41,22 @@ u32 BSubwayPlayData_GetData(BSubwayPlayData *data, u32 id, void *buffer) {
         return data->wifiTurn;
     case BATTLE_SUBWAY_PLAY_WIFI_DAMAGE:
         return data->wifiDamage;
-    case BSUBWAY_PLAY_MEMBER_SLOTS:
+    case BATTLE_SUBWAY_PLAY_MEMBER_SLOTS:
         MI_CpuCopy8(data->memberSlots, buffer, sizeof(data->memberSlots));
         return 0;
-    case BSUBWAY_PLAY_PARTNER_CONFIG:
+    case BATTLE_SUBWAY_PLAY_PARTNER_CONFIG:
         MI_CpuCopy8(data->partnerConfig, buffer, sizeof(data->partnerConfig));
         return 0;
-    case BSUBWAY_PLAY_PARTNER_RENTAL_ITEM:
+    case BATTLE_SUBWAY_PLAY_PARTNER_RENTAL_ITEM:
         return data->partnerRentalItem;
-    case BSUBWAY_PLAY_TRAINER_NOS:
+    case BATTLE_SUBWAY_PLAY_TRAINER_NOS:
         MI_CpuCopy8(data->trainerNos, buffer, sizeof(data->trainerNos));
         return 0;
-    case BSUBWAY_PLAY_PARTNER_INDEX:
+    case BATTLE_SUBWAY_PLAY_PARTNER_INDEX:
         return data->partnerIndex;
-    case BSUBWAY_PLAY_USE_BATTLE_BOX:
+    case BATTLE_SUBWAY_PLAY_USE_BATTLE_BOX:
         return data->useBattleBox;
-    case BSUBWAY_PLAY_WIFI_RANKED_CHALLENGE:
+    case BATTLE_SUBWAY_PLAY_WIFI_RANKED_CHALLENGE:
         return data->wifiRankedChallenge;
     }
     return 0;
@@ -64,10 +64,10 @@ u32 BSubwayPlayData_GetData(BSubwayPlayData *data, u32 id, void *buffer) {
 
 void BSubwayPlayData_SetData(BSubwayPlayData *data, u32 id, const void *value) {
     switch (id) {
-    case BSUBWAY_PLAY_MODE:
+    case BATTLE_SUBWAY_PLAY_MODE:
         data->playMode = *(const u8 *)value;
         break;
-    case BSUBWAY_PLAY_ROUND:
+    case BATTLE_SUBWAY_PLAY_ROUND:
         data->round = *(const u8 *)value;
         break;
     case BATTLE_SUBWAY_PLAY_WIFI_DOWN:
@@ -79,25 +79,25 @@ void BSubwayPlayData_SetData(BSubwayPlayData *data, u32 id, const void *value) {
     case BATTLE_SUBWAY_PLAY_WIFI_DAMAGE:
         data->wifiDamage = *(const u16 *)value;
         break;
-    case BSUBWAY_PLAY_MEMBER_SLOTS:
+    case BATTLE_SUBWAY_PLAY_MEMBER_SLOTS:
         MI_CpuCopy8(value, data->memberSlots, sizeof(data->memberSlots));
         break;
-    case BSUBWAY_PLAY_PARTNER_CONFIG:
+    case BATTLE_SUBWAY_PLAY_PARTNER_CONFIG:
         MI_CpuCopy8(value, data->partnerConfig, sizeof(data->partnerConfig));
         break;
-    case BSUBWAY_PLAY_PARTNER_RENTAL_ITEM:
+    case BATTLE_SUBWAY_PLAY_PARTNER_RENTAL_ITEM:
         data->partnerRentalItem = *(const u8 *)value;
         break;
-    case BSUBWAY_PLAY_TRAINER_NOS:
+    case BATTLE_SUBWAY_PLAY_TRAINER_NOS:
         MI_CpuCopy8(value, data->trainerNos, sizeof(data->trainerNos));
         break;
-    case BSUBWAY_PLAY_PARTNER_INDEX:
+    case BATTLE_SUBWAY_PLAY_PARTNER_INDEX:
         data->partnerIndex = *(const u8 *)value;
         break;
-    case BSUBWAY_PLAY_USE_BATTLE_BOX:
+    case BATTLE_SUBWAY_PLAY_USE_BATTLE_BOX:
         data->useBattleBox = *(const u8 *)value;
         break;
-    case BSUBWAY_PLAY_WIFI_RANKED_CHALLENGE:
+    case BATTLE_SUBWAY_PLAY_WIFI_RANKED_CHALLENGE:
         data->wifiRankedChallenge = *(const u8 *)value;
         break;
     }
@@ -118,20 +118,20 @@ void BSubwayPlayData_AddWifiRecord(BSubwayPlayData *data, u8 down, u8 turn, u16 
 void BSubwayPlayData_ResetRound(BSubwayPlayData *data) {
     u8 round = 0;
 
-    BSubwayPlayData_SetData(data, BSUBWAY_PLAY_ROUND, &round);
+    BSubwayPlayData_SetData(data, BATTLE_SUBWAY_PLAY_ROUND, &round);
 }
 
 void BSubwayPlayData_IncRound(BSubwayPlayData *data) {
-    u8 round = BSubwayPlayData_GetData(data, BSUBWAY_PLAY_ROUND, NULL);
+    u8 round = BSubwayPlayData_GetData(data, BATTLE_SUBWAY_PLAY_ROUND, NULL);
 
     if (round < 0xff) {
         round++;
     }
-    BSubwayPlayData_SetData(data, BSUBWAY_PLAY_ROUND, &round);
+    BSubwayPlayData_SetData(data, BATTLE_SUBWAY_PLAY_ROUND, &round);
 }
 
 u16 BSubwayPlayData_GetRound(BSubwayPlayData *data) {
-    return BSubwayPlayData_GetData(data, BSUBWAY_PLAY_ROUND, NULL);
+    return BSubwayPlayData_GetData(data, BATTLE_SUBWAY_PLAY_ROUND, NULL);
 }
 
 u32 BSubwayScoreData_GetSize(void) {
@@ -233,20 +233,20 @@ BOOL BSubwayScoreData_SetFlag(BSubwayScoreData *score, int id, u32 op) {
         flag <<= 1;
     }
     switch (op) {
-    case BSUBWAY_FLAG_RESET:
+    case BATTLE_SUBWAY_FLAG_RESET:
         score->flags &= flag ^ 0xffffffff;
         break;
-    case BSUBWAY_FLAG_SET:
+    case BATTLE_SUBWAY_FLAG_SET:
         score->flags |= flag;
         break;
-    case BSUBWAY_FLAG_GET:
+    case BATTLE_SUBWAY_FLAG_GET:
         return (score->flags >> id) & 1;
     }
     return FALSE;
 }
 
 void BSubwayScoreData_IncWifiRank(BSubwayScoreData *score) {
-    if (score->wifiRank < BSUBWAY_WIFI_RANK_MAX) {
+    if (score->wifiRank < BATTLE_SUBWAY_WIFI_RANK_MAX) {
         score->wifiRank++;
     }
 }
@@ -263,17 +263,17 @@ u32 BSubwayScoreData_GetWifiRank(BSubwayScoreData *score) {
 
 u32 BSubwayScoreData_SetWifiLoseCount(BSubwayScoreData *score, u32 op) {
     switch (op) {
-    case BSUBWAY_FLAG_RESET:
-        BSubwayScoreData_SetFlag(score, 0, BSUBWAY_FLAG_RESET);
+    case BATTLE_SUBWAY_FLAG_RESET:
+        BSubwayScoreData_SetFlag(score, 0, BATTLE_SUBWAY_FLAG_RESET);
         score->wifiLoseCount = 0;
         break;
-    case BSUBWAY_FLAG_INC:
-        if (BSubwayScoreData_SetFlag(score, 0, BSUBWAY_FLAG_GET)) {
+    case BATTLE_SUBWAY_FLAG_INC:
+        if (BSubwayScoreData_SetFlag(score, 0, BATTLE_SUBWAY_FLAG_GET)) {
             if (score->wifiLoseCount < 0xff) {
                 score->wifiLoseCount++;
             }
         } else {
-            BSubwayScoreData_SetFlag(score, 0, BSUBWAY_FLAG_SET);
+            BSubwayScoreData_SetFlag(score, 0, BATTLE_SUBWAY_FLAG_SET);
             score->wifiLoseCount = 1;
         }
         break;
@@ -297,7 +297,7 @@ void BSubwayScoreData_GetTeam(BSubwayScoreData *score, u32 flag, void *team) {
     }
 }
 
-void BSubwayScoreData_CalcWifiScore(BSubwayScoreData *score, BSubwayPlayData *play) {
+void BSubwayScoreData_CalculationWifiScore(BSubwayScoreData *score, BSubwayPlayData *play) {
     u16 roundScore, recordScore, damageScore;
     u16 turnScore, downScore;
 
@@ -341,7 +341,7 @@ void BSubwayWifiData_SetRoomFlag(BSubwayWifiData *data, u8 rank, u8 room, const 
     if (room == 0 || room > BATTLE_SUBWAY_WIFI_ROOM_MAX) {
         return;
     }
-    if (rank == 0 || rank > BSUBWAY_WIFI_RANK_MAX) {
+    if (rank == 0 || rank > BATTLE_SUBWAY_WIFI_RANK_MAX) {
         return;
     }
     id = (room - 1) + (rank - 1) * BATTLE_SUBWAY_WIFI_ROOM_MAX;
@@ -378,7 +378,7 @@ BOOL BSubwayWifiData_GetRoomFlag(BSubwayWifiData *data, u8 rank, u8 room, const 
     u8 flag = 1;
     RTCDate date;
 
-    if (room > BATTLE_SUBWAY_WIFI_ROOM_MAX || rank > BSUBWAY_WIFI_RANK_MAX) {
+    if (room > BATTLE_SUBWAY_WIFI_ROOM_MAX || rank > BATTLE_SUBWAY_WIFI_RANK_MAX) {
         return FALSE;
     }
     date.year = (data->date >> 24) & 0xff;
@@ -429,7 +429,7 @@ void BSubwayWifiData_GetTrainer(BSubwayWifiData *data, BSubwayTrainer *trainer, 
     trainer->trainerId = player->trainerClass;
     MI_CpuCopy8(player->name, trainer->name, sizeof(player->name));
     MI_CpuCopy8(player->message, &trainer->message, sizeof(player->message));
-    MI_CpuCopy8(player->winWords, trainer->winWords, sizeof(player->winWords));
+    MI_CpuCopy8(player->windowWords, trainer->windowWords, sizeof(player->windowWords));
     MI_CpuCopy8(player->loseWords, trainer->loseWords, sizeof(player->loseWords));
     MI_CpuCopy8(player->pokemon, trainer->pokemon, sizeof(player->pokemon));
 }

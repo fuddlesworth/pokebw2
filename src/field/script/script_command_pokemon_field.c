@@ -35,34 +35,34 @@ void ScriptCommandPokemonField_SwapPartyMonWithBoxedLegend(FieldScriptEnv *env, 
     if (ScriptCommandPokemonField_FindBoxedLegend(gameData, VERSION_DRAGON, &box, &slot)) {
         HeapID heapId = FieldScriptEnv_GetHeapID(env);
         BoxSaveAccessor *boxes = GameData_GetBoxSaveAccessor(gameData);
-        PartyPkm *pkm = GFL_HeapAllocate(heapId, PokeParty_GetPkmRawSize(), TRUE, "scrcmd_pokemon_fld.c", 1179);
+        PartyPkm *pkm = GFL_HeapAllocate(heapId, PokemonParty_GetPkmRawSize(), TRUE, "scrcmd_pokemon_fld.c", 1179);
         PartyPkm *boxPkm;
-        u32 size = PokeParty_GetPkmRawSize();
+        u32 size = PokemonParty_GetPkmRawSize();
 
-        MI_CpuCopy8(PokeParty_GetPkm(party, partyIdx), pkm, size);
-        if (PML_ItemIsMail(PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL)) == TRUE) {
+        MI_CpuCopy8(PokemonParty_GetPkm(party, partyIdx), pkm, size);
+        if (PML_ItemIsMail(PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL)) == TRUE) {
             MailData *mails = MailBox_GetFromGameData(gameData);
             MailData *mail = CreateMailData(FieldScriptEnv_GetHeapID(env));
             s32 index = MailBox_GetFreeSlot(mails, 0);
 
-            PokeParty_GetParam(pkm, PKM_PARAM_MAIL, mail);
+            PokemonParty_GetParam(pkm, PKM_PARAM_MAIL, mail);
             GetGameDataPlayerInfo(gameData);
             if (index >= 0) {
                 MailBox_SetMail(mails, 0, index, mail);
             }
             ResetMailData(mail);
-            PokeParty_SetParam(pkm, PKM_PARAM_MAIL, (u32)mail);
-            PokeParty_SetParam(pkm, PKM_PARAM_ITEM, 0);
+            PokemonParty_SetParam(pkm, PKM_PARAM_MAIL, (u32)mail);
+            PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, 0);
             GFL_HeapFree(mail);
         }
-        if (PokeParty_GetParam(pkm, PKM_PARAM_LEGAL_SPECIES, NULL) == SPECIES_SHAYMIN) {
-            PokeParty_ChangeForme(pkm, 0);
-            PokeParty_RecalcStats(pkm);
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_LEGAL_SPECIES, NULL) == SPECIES_SHAYMIN) {
+            PokemonParty_ChangeForme(pkm, 0);
+            PokemonParty_RecalcStats(pkm);
         }
         boxPkm = boxPkmRegenToPartyPkm(BoxSaveAccessor_GetPkm(boxes, box, slot), heapId);
         copyPkmIntoPartyBlk(party, partyIdx, boxPkm);
         GFL_HeapFree(boxPkm);
-        BoxSaveAccessor_SetPkm(boxes, box, slot, PokeParty_GetBoxPkm(pkm));
+        BoxSaveAccessor_SetPkm(boxes, box, slot, PokemonParty_GetBoxPkm(pkm));
         GFL_HeapFree(pkm);
     }
 }
@@ -84,7 +84,7 @@ static BOOL ScriptCommandPokemonField_FindBoxedLegend(GameData *gameData, u16 sp
         s32 box = (i + lastBox) % BOX_MAX_TRAY;
         s32 slot;
 
-        for (slot = 0; slot < BOX_MAX_POS; slot++) {
+        for (slot = 0; slot < BOX_MAX_POSITION; slot++) {
             if (BoxSaveAccessor_GetPkmParam(boxes, box, slot, PKM_PARAM_SPECIES_VALID, NULL) != 0) {
                 if (id == BoxSaveAccessor_GetPkmParam(boxes, box, slot, PKM_PARAM_ID, NULL)) {
                     if (species == BoxSaveAccessor_GetPkmParam(boxes, box, slot, PKM_PARAM_SPECIES, NULL)) {
@@ -107,23 +107,23 @@ void ScriptCommandPokemonField_MoveLegendToFront(FieldScriptEnv *env) {
     int idx = GetOTZekromPartyIdx(gameData);
 
     if (idx >= 0) {
-        PokeParty_SwapPkms(party, idx, 0, FieldScriptEnv_GetHeapID(env));
+        PokemonParty_SwapPkms(party, idx, 0, FieldScriptEnv_GetHeapID(env));
     }
 }
 
 int GetOTZekromPartyIdx(GameData *gameData) {
     PokeParty *party = GameData_GetParty(gameData);
     PlayerInfo *player = GetGameDataPlayerInfo(gameData);
-    int count = PokeParty_GetPkmCount(party);
+    int count = PokemonParty_GetPkmCount(party);
     u32 id = getIDAsUInt(player);
     int i;
 
     for (i = 0; i < count; i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-        if (id == PokeParty_GetParam(pkm, PKM_PARAM_ID, NULL) &&
-            PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) == VERSION_DRAGON &&
-            PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == 0) {
+        if (id == PokemonParty_GetParam(pkm, PKM_PARAM_ID, NULL) &&
+            PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) == VERSION_DRAGON &&
+            PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == 0) {
             return i;
         }
     }

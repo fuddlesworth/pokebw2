@@ -15,32 +15,32 @@ typedef struct {
     u16 x;
     u16 y;
     // Which of the work's resources the actor uses: the card's own (0) or the touch bar's (1)
-    u8 charRes;
+    u8 charResource;
     u8 paletteRes;
     u8 cellRes;
     u8 bgPriority;
     u32 sequence;
 } TrainerCardObjActorDef;
 
-void TrainerCardObj_Init(TrainerCardObjWork *obj, const BGSysVRAMConfig *vram) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_TRAINER_CARD_GRA, obj->heapId);
+void TrainerCardObj_Init(TrainerCardObjWork *obj, const BGSystemVRAMConfig *vram) {
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_TRAINER_CARD_GRA, obj->heapId);
 
-    ClActSys_Create(&gClActSysSetupSplitScreens, vram, obj->heapId);
-    obj->unit = ClActUnit_Create(35, 0, obj->heapId);
-    obj->res[0].palette = ClActSys_LoadPlttRange(arc, 15, CLACT_VRAM_SUB, 0, 0, 5, obj->heapId);
-    obj->res[0].chars = ClActSys_LoadChars(arc, 34, FALSE, CLACT_VRAM_SUB, obj->heapId);
-    obj->res[0].cellAnims = ClActSys_LoadCellAnims(arc, 53, 55, obj->heapId);
+    CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, vram, obj->heapId);
+    obj->unit = CellActorUnit_Create(35, 0, obj->heapId);
+    obj->res[0].palette = CellActorSystem_LoadPlttRange(arc, 15, CELL_ACTOR_VRAM_SUB, 0, 0, 5, obj->heapId);
+    obj->res[0].chars = CellActorSystem_LoadChars(arc, 34, FALSE, CELL_ACTOR_VRAM_SUB, obj->heapId);
+    obj->res[0].cellAnims = CellActorSystem_LoadCellAnims(arc, 53, 55, obj->heapId);
     GFL_ArcToolFree(arc);
-    arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), obj->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), obj->heapId);
     obj->res[1].palette =
-        ClActSys_LoadPltt(arc, AppMenuCommon_GetTouchBarPaletteFile(), CLACT_VRAM_SUB, 0xa0, obj->heapId);
+        CellActorSystem_LoadPltt(arc, AppMenuCommon_GetTouchBarPaletteFile(), CELL_ACTOR_VRAM_SUB, 0xa0, obj->heapId);
     obj->res[1].chars =
-        ClActSys_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, CLACT_VRAM_SUB, obj->heapId);
-    obj->res[1].cellAnims = ClActSys_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(0),
-                                                   AppMenuCommon_GetTouchBarAnimFile(0), obj->heapId);
+        CellActorSystem_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, CELL_ACTOR_VRAM_SUB, obj->heapId);
+    obj->res[1].cellAnims = CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(0),
+                                                          AppMenuCommon_GetTouchBarAnimFile(0), obj->heapId);
     GFL_ArcToolFree(arc);
-    GFL_BGSysSetBGEnabledA(0x10, TRUE);
-    GFL_BGSysSetBGEnabledB(0x10, TRUE);
+    GFL_BGSystemSetBGEnabledA(0x10, TRUE);
+    GFL_BGSystemSetBGEnabledB(0x10, TRUE);
 }
 
 void TrainerCardObj_AddActors(TrainerCardObjWork *obj) {
@@ -52,7 +52,7 @@ void TrainerCardObj_AddActors(TrainerCardObjWork *obj) {
         { 236, 72, 0, 0, 0, 1, 27 },  { 224, 80, 0, 0, 0, 1, 28 },
     };
     int i;
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     for (i = 0; i < TRAINER_CARD_ACTOR_COUNT; i++) {
         setup.x = defs[i].x;
@@ -63,55 +63,55 @@ void TrainerCardObj_AddActors(TrainerCardObjWork *obj) {
         // are numbered from 0 in the order they are loaded in, so the indices are the same
 #ifdef BUGFIX
         obj->actors[i] =
-            ClActor_Create(obj->unit, obj->res[defs[i].charRes].chars, obj->res[defs[i].paletteRes].palette,
-                           obj->res[defs[i].cellRes].cellAnims, &setup, CLACT_SURFACE_SUB, obj->heapId);
+            CellActor_Create(obj->unit, obj->res[defs[i].charResource].chars, obj->res[defs[i].paletteRes].palette,
+                             obj->res[defs[i].cellRes].cellAnims, &setup, CELL_ACTOR_SURFACE_SUB, obj->heapId);
 #else
         obj->actors[i] =
-            ClActor_Create(obj->unit, obj->res[defs[i].paletteRes].palette, obj->res[defs[i].charRes].chars,
-                           obj->res[defs[i].cellRes].cellAnims, &setup, CLACT_SURFACE_SUB, obj->heapId);
+            CellActor_Create(obj->unit, obj->res[defs[i].paletteRes].palette, obj->res[defs[i].charResource].chars,
+                             obj->res[defs[i].cellRes].cellAnims, &setup, CELL_ACTOR_SURFACE_SUB, obj->heapId);
 #endif
-        ClActor_SetVisible(obj->actors[i], TRUE);
-        ClActor_SetAutoAnimSpeed(obj->actors[i], FX32_ONE);
-        ClActor_SetAutoAnim(obj->actors[i], TRUE);
+        CellActor_SetVisible(obj->actors[i], TRUE);
+        CellActor_SetAutoAnimSpeed(obj->actors[i], FX32_ONE);
+        CellActor_SetAutoAnim(obj->actors[i], TRUE);
         if (i == TRAINER_CARD_ACTOR_3) {
-            ClActor_SetVisible(obj->actors[i], FALSE);
+            CellActor_SetVisible(obj->actors[i], FALSE);
         }
     }
-    ClActor_SetVisible(obj->actors[TRAINER_CARD_ACTOR_BRUSH], FALSE);
+    CellActor_SetVisible(obj->actors[TRAINER_CARD_ACTOR_BRUSH], FALSE);
 }
 
 void TrainerCardObj_Exit(TrainerCardObjWork *obj) {
     u8 i;
 
     for (i = 0; i < 2; i++) {
-        ClActSys_FreePltt(obj->res[i].palette);
-        ClActSys_FreeChars(obj->res[i].chars);
-        ClActSys_FreeCellAnims(obj->res[i].cellAnims);
+        CellActorSystem_FreePltt(obj->res[i].palette);
+        CellActorSystem_FreeChars(obj->res[i].chars);
+        CellActorSystem_FreeCellAnims(obj->res[i].cellAnims);
     }
-    ClActUnit_Delete(obj->unit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(obj->unit);
+    CellActorSystem_Delete();
     GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
 }
 
 // Restarts an actor on an animation
 void TrainerCardObj_SetAnim(TrainerCardObjWork *obj, int actor, u8 sequence, u8 visible) {
-    ClActor_SetSequence(obj->actors[actor], sequence);
-    ClActor_RestartAnim(obj->actors[actor]);
-    ClActor_SetVisible(obj->actors[actor], visible);
+    CellActor_SetSequence(obj->actors[actor], sequence);
+    CellActor_RestartAnim(obj->actors[actor]);
+    CellActor_SetVisible(obj->actors[actor], visible);
 }
 
 // Changes an actor's animation and palette, unless it is already on the animation
 void TrainerCardObj_SetAnimPalette(TrainerCardObjWork *obj, int actor, u8 sequence, u8 visible, u8 palette) {
-    u16 old = ClActor_GetSequence(obj->actors[actor]);
+    u16 old = CellActor_GetSequence(obj->actors[actor]);
 
-    ClActor_SetVisible(obj->actors[actor], visible);
+    CellActor_SetVisible(obj->actors[actor], visible);
     if (old != sequence) {
-        ClActor_SetSequence(obj->actors[actor], sequence);
-        ClActor_RestartAnim(obj->actors[actor]);
-        ClActor_SetPalette(obj->actors[actor], palette, 0);
+        CellActor_SetSequence(obj->actors[actor], sequence);
+        CellActor_RestartAnim(obj->actors[actor]);
+        CellActor_SetPalette(obj->actors[actor], palette, 0);
     }
 }
 
 void TrainerCardObj_SetVisible(TrainerCardObjWork *obj, u8 actor, BOOL visible) {
-    ClActor_SetVisible(obj->actors[actor], visible);
+    CellActor_SetVisible(obj->actors[actor], visible);
 }

@@ -235,7 +235,7 @@ static u32 sTrainerCardPalettes[7][2] = {
     { 18, 8 }, { 19, 9 }, { 20, 10 }, { 21, 11 }, { 22, 12 }, { 23, 13 }, { 14, 14 },
 };
 
-static const BGSysVRAMConfig sTrainerCardVRAMConfig = {
+static const BGSystemVRAMConfig sTrainerCardVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -255,8 +255,8 @@ BOOL TrainerCard_Init(GameProc *proc, u32 *state, void *param, void *work) {
     int i;
     u16 bit;
 
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
     Wipe_SetScreenCovered(0, 0);
@@ -291,19 +291,19 @@ BOOL TrainerCard_Init(GameProc *proc, u32 *state, void *param, void *work) {
     if (GFL_NetGetNegotiatedCount() > 0) {
         wk->isOnline = TRUE;
     }
-    GFL_BGSysCreate(wk->heapId);
+    GFL_BGSystemCreate(wk->heapId);
     TrainerCard_LoadMessages(wk);
-    GFL_BGSysSetVRAMBanks(&sTrainerCardVRAMConfig);
+    GFL_BGSystemSetVRAMBanks(&sTrainerCardVRAMConfig);
     TrainerCard_SetupBG();
     TrainerCard_LoadGraphics(wk);
     TrainerCardObj_Init(&wk->obj, &sTrainerCardVRAMConfig);
     TrainerCardBmp_InitRows(wk, wk->param->shownData, wk->param->data);
     TrainerCardObj_AddActors(&wk->obj);
     TrainerCardBmp_Init(wk);
-    wk->pmsDraw =
-        PMSDraw_Create(wk->obj.unit, CLACT_VRAM_SUB, wk->printQueue, wk->font, 8, 1, HEAPID_TRAINER_CARD_SCREEN);
+    wk->easyChatDraw = EasyChatDraw_Create(wk->obj.unit, CELL_ACTOR_VRAM_SUB, wk->printQueue, wk->font, 8, 1,
+                                           HEAPID_TRAINER_CARD_SCREEN);
     TrainerCardBmp_Stub(wk, wk->win[TRAINER_CARD_WINDOW_MONEY], 1, wk->colonBuf);
-    if (wk->param->appParam == TRCARD_START_BACK) {
+    if (wk->param->appParam == TRAINER_CARD_START_BACK) {
         wk->param->appParam = TRAINER_CARD_START_DEFAULT;
         wk->side = TRAINER_CARD_SIDE_BACK;
     } else {
@@ -330,7 +330,7 @@ BOOL TrainerCard_Init(GameProc *proc, u32 *state, void *param, void *work) {
     TrainerCard_DrawSide(wk);
     TrainerCard_SetSideActors(wk, wk->side, wk->param->canEdit);
     wk->vblankTask = GFL_VBlankTCBAdd(TrainerCard_VBlank, wk, 1);
-    wk->tcbList = GFL_TCBExMgrCreate(wk->heapId, wk->heapId, 3, 0);
+    wk->tcbList = GFL_TCBExManagerCreate(wk->heapId, wk->heapId, 3, 0);
     GFL_NetSetIconScreen(TRUE, wk->heapId);
     GFL_WipeSet(WIPE_MODE_MAIN_FIRST, 3, 3, 0, 6, 1, wk->heapId);
     return TRUE;
@@ -352,9 +352,9 @@ static void TrainerCard_PlayPenSE(TrainerCardWork *wk, int count) {
     if (count > 5) {
         wk->seWait = 5;
         if (wk->brush == TRAINER_CARD_BRUSH_PEN) {
-            GFL_SndSEPlay(SEQ_SE_SW_CARD_08);
+            GFL_SoundSEPlay(SEQ_SE_SW_CARD_08);
         } else {
-            GFL_SndSEPlay(SEQ_SE_SW_CARD_09);
+            GFL_SoundSEPlay(SEQ_SE_SW_CARD_09);
         }
     }
 }
@@ -378,13 +378,13 @@ BOOL TrainerCard_Main(GameProc *proc, u32 *state, void *param, void *work) {
         }
         break;
     case TRAINER_CARD_SEQUENCE_RETURN:
-        if (!ClActor_IsAnimActive(wk->obj.actors[TRAINER_CARD_ACTOR_RETURN])) {
+        if (!CellActor_IsAnimActive(wk->obj.actors[TRAINER_CARD_ACTOR_RETURN])) {
             GFL_WipeSet(WIPE_MODE_SUB_FIRST, 4, 4, 0, 6, 1, wk->heapId);
             *state = TRAINER_CARD_SEQUENCE_FADE_OUT;
         }
         break;
     case TRAINER_CARD_SEQUENCE_EXIT:
-        if (!ClActor_IsAnimActive(wk->obj.actors[TRAINER_CARD_ACTOR_EXIT])) {
+        if (!CellActor_IsAnimActive(wk->obj.actors[TRAINER_CARD_ACTOR_EXIT])) {
             GFL_WipeSet(WIPE_MODE_SUB_FIRST, 4, 4, 0, 6, 1, wk->heapId);
             *state = TRAINER_CARD_SEQUENCE_FADE_OUT;
         }
@@ -410,14 +410,14 @@ BOOL TrainerCard_Main(GameProc *proc, u32 *state, void *param, void *work) {
         *state = TRAINER_CARD_SEQUENCE_FADE_OUT;
         break;
     case TRAINER_CARD_SEQUENCE_BADGES:
-        if (!ClActor_IsAnimActive(wk->obj.actors[TRAINER_CARD_ACTOR_BADGES])) {
+        if (!CellActor_IsAnimActive(wk->obj.actors[TRAINER_CARD_ACTOR_BADGES])) {
             GFL_WipeSet(WIPE_MODE_SUB_FIRST, 4, 4, 0, 6, 1, wk->heapId);
             wk->param->next = TRAINER_CARD_NEXT_BADGES;
             *state = TRAINER_CARD_SEQUENCE_FADE_OUT;
         }
         break;
     case TRAINER_CARD_SEQUENCE_MEDALS:
-        if (!ClActor_IsAnimActive(wk->obj.actors[TRAINER_CARD_ACTOR_RANK])) {
+        if (!CellActor_IsAnimActive(wk->obj.actors[TRAINER_CARD_ACTOR_RANK])) {
             GFL_WipeSet(WIPE_MODE_SUB_FIRST, 4, 4, 0, 6, 1, wk->heapId);
             wk->param->next = TRAINER_CARD_NEXT_MEDALS;
             *state = TRAINER_CARD_SEQUENCE_FADE_OUT;
@@ -430,11 +430,11 @@ BOOL TrainerCard_Main(GameProc *proc, u32 *state, void *param, void *work) {
     if (wk->frame >= 0x100) {
         wk->frame = 0;
     }
-    ClActSys_Draw();
-    PMSDraw_Main(wk->pmsDraw);
+    CellActorSystem_Draw();
+    EasyChatDraw_Main(wk->easyChatDraw);
     PrintQueue_Main(wk->printQueue);
     if (wk->tcbList != NULL) {
-        GFL_TCBExMgrUpdate(wk->tcbList);
+        GFL_TCBExManagerUpdate(wk->tcbList);
     }
     return FALSE;
 }
@@ -457,17 +457,17 @@ BOOL TrainerCard_Exit(GameProc *proc, u32 *state, void *param, void *work) {
         TimeSigSave_SetPersonality(timeSig, wk->data->personality);
         TimeSigSave_SetSignBlinks(timeSig, wk->data->signBlinks);
     }
-    PMSDraw_Delete(wk->pmsDraw);
+    EasyChatDraw_Delete(wk->easyChatDraw);
     TrainerCard_ResetAffine();
     TrainerCard_FreeMessages(wk);
     TrainerCardObj_Exit(&wk->obj);
-    GFL_HeapFree(wk->charRes);
+    GFL_HeapFree(wk->charResource);
     GFL_HeapFree(wk->scriptResource);
     GFL_HeapFree(wk->palRes);
     TrainerCardBmp_Exit(wk);
     TrainerCard_ReleaseBG();
     GFL_TCBRemove(wk->vblankTask);
-    GFL_TCBExMgrFree(wk->tcbList);
+    GFL_TCBExManagerFree(wk->tcbList);
     GCTX_HIDSetUsingTouch(wk->touchMode);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_TRAINER_CARD_SCREEN);
@@ -478,25 +478,25 @@ static void TrainerCard_LoadMessages(TrainerCardWork *wk) {
     int i;
 
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, wk->heapId);
-    wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TRAINER_CARD, wk->heapId);
-    wk->numberBuf = GFL_StrBufCreate(4, wk->heapId);
-    wk->nameBuf = GFL_StrBufCreate(32, wk->heapId);
-    wk->tmpBuf = GFL_StrBufCreate(33, wk->heapId);
-    wk->colonBuf = GFL_StrBufCreate(32, wk->heapId);
-    wk->noClearBuf = GFL_StrBufCreate(64, wk->heapId);
-    GFL_MsgDataLoadStrbuf(wk->msgData, 27, wk->colonBuf);
-    GFL_MsgDataLoadStrbuf(wk->msgData, 28, wk->noClearBuf);
+    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TRAINER_CARD, wk->heapId);
+    wk->numberBuf = GFL_StringBufCreate(4, wk->heapId);
+    wk->nameBuf = GFL_StringBufCreate(32, wk->heapId);
+    wk->tmpBuf = GFL_StringBufCreate(33, wk->heapId);
+    wk->colonBuf = GFL_StringBufCreate(32, wk->heapId);
+    wk->noClearBuf = GFL_StringBufCreate(64, wk->heapId);
+    GFL_MessageDataLoadStringBuffer(wk->msgData, 27, wk->colonBuf);
+    GFL_MessageDataLoadStringBuffer(wk->msgData, 28, wk->noClearBuf);
     for (i = 0; i < 3; i++) {
-        wk->headerText[i] = GFL_MsgDataLoadStrbufNew(wk->msgData, i + 30);
+        wk->headerText[i] = GFL_MessageDataLoadStringBufferNew(wk->msgData, i + 30);
     }
     for (i = 0; i < 2; i++) {
-        wk->footerText[i] = GFL_MsgDataLoadStrbufNew(wk->msgData, i + 33);
+        wk->footerText[i] = GFL_MessageDataLoadStringBufferNew(wk->msgData, i + 33);
     }
     for (i = 0; i < 27; i++) {
-        wk->labels[i] = GFL_MsgDataLoadStrbufNew(wk->msgData, i);
+        wk->labels[i] = GFL_MessageDataLoadStringBufferNew(wk->msgData, i);
     }
     for (i = 0; i < 5; i++) {
-        wk->formats[i] = GFL_MsgDataLoadStrbufNew(wk->msgData, i + 60);
+        wk->formats[i] = GFL_MessageDataLoadStringBufferNew(wk->msgData, i + 60);
     }
     wk->wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
 }
@@ -506,22 +506,22 @@ static void TrainerCard_FreeMessages(TrainerCardWork *wk) {
 
     GFL_WordSetSystemFree(wk->wordSet);
     for (i = 0; i < 5; i++) {
-        GFL_StrBufFree(wk->formats[i]);
+        GFL_StringBufFree(wk->formats[i]);
     }
     for (i = 0; i < 27; i++) {
-        GFL_StrBufFree(wk->labels[i]);
+        GFL_StringBufFree(wk->labels[i]);
     }
-    GFL_StrBufFree(wk->footerText[1]);
-    GFL_StrBufFree(wk->footerText[0]);
-    GFL_StrBufFree(wk->headerText[2]);
-    GFL_StrBufFree(wk->headerText[1]);
-    GFL_StrBufFree(wk->headerText[0]);
-    GFL_StrBufFree(wk->noClearBuf);
-    GFL_StrBufFree(wk->colonBuf);
-    GFL_StrBufFree(wk->tmpBuf);
-    GFL_StrBufFree(wk->nameBuf);
-    GFL_StrBufFree(wk->numberBuf);
-    GFL_MsgDataFree(wk->msgData);
+    GFL_StringBufFree(wk->footerText[1]);
+    GFL_StringBufFree(wk->footerText[0]);
+    GFL_StringBufFree(wk->headerText[2]);
+    GFL_StringBufFree(wk->headerText[1]);
+    GFL_StringBufFree(wk->headerText[0]);
+    GFL_StringBufFree(wk->noClearBuf);
+    GFL_StringBufFree(wk->colonBuf);
+    GFL_StringBufFree(wk->tmpBuf);
+    GFL_StringBufFree(wk->nameBuf);
+    GFL_StringBufFree(wk->numberBuf);
+    GFL_MessageDataFree(wk->msgData);
     GFL_FontFree(wk->font);
 }
 
@@ -537,28 +537,28 @@ static void TrainerCard_LoadCardPalette(TrainerCardWork *wk, int stars, u32 hasP
         stars = 6;
     }
     file = sTrainerCardPalettes[stars][color];
-    GFL_BGSysLoadNCLRDefault(ARCID_TRAINER_CARD_GRA, file, 4, 0, 0x200, wk->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_TRAINER_CARD_GRA, file, 4, 0, 0x200, wk->heapId);
     wk->palRes = GFL_G2DIOReadNCLR(ARCID_TRAINER_CARD_GRA, file, &wk->palData, wk->heapId);
 }
 
 static void TrainerCard_LoadUnionPalette(TrainerCardWork *wk, u32 view) {
-    GFL_BGSysLoadNCLRDefault(ARCID_TRAINER_CARD_UNION_GRA, sTrainerCardUnionGraphic[view].palette, 4, 0x80, 0x20,
-                             wk->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_TRAINER_CARD_UNION_GRA, sTrainerCardUnionGraphic[view].palette, 4, 0x80, 0x20,
+                                wk->heapId);
 }
 
 static void TrainerCard_SetupBG(void) {
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     {
-        BGSysLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_5, FALSE };
+        BGSystemLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_5, FALSE };
 
-        GFL_BGSysSetLCDConfig(&lcdConfig);
+        GFL_BGSystemSetLCDConfig(&lcdConfig);
     }
     {
         BGSetup setup = { 0, 0, 0x800, 0, 1, 1, 15, 4, 0x10000, 0, 1, 0, 0 };
 
-        GFL_BGSysCreateBG(7, &setup, BGMODE_EXTENDED);
-        GFL_BGSysClearBG(7);
-        GFL_BGSysSetBGEnabled(7, TRUE);
+        GFL_BGSystemCreateBG(7, &setup, BGMODE_EXTENDED);
+        GFL_BGSystemClearBG(7);
+        GFL_BGSystemSetBGEnabled(7, TRUE);
     }
     {
         BGSetup setups[2] = {
@@ -566,33 +566,33 @@ static void TrainerCard_SetupBG(void) {
             { 0, 0, 0x800, 0, 1, 0, 13, 1, 0x6000, 0, 3, 0, 0 },
         };
 
-        GFL_BGSysCreateBG(4, &setups[0], BGMODE_TEXT);
-        GFL_BGSysClearBG(4);
-        GFL_BGSysSetBGEnabled(4, TRUE);
-        GFL_BGSysCreateBG(5, &setups[1], BGMODE_TEXT);
-        GFL_BGSysClearBG(5);
-        GFL_BGSysSetBGEnabled(5, TRUE);
+        GFL_BGSystemCreateBG(4, &setups[0], BGMODE_TEXT);
+        GFL_BGSystemClearBG(4);
+        GFL_BGSystemSetBGEnabled(4, TRUE);
+        GFL_BGSystemCreateBG(5, &setups[1], BGMODE_TEXT);
+        GFL_BGSystemClearBG(5);
+        GFL_BGSystemSetBGEnabled(5, TRUE);
     }
     {
         BGSetup setup = { 0, 0, 0x800, 0, 1, 1, 14, 2, 0x8000, 0, 2, 0, 0 };
 
-        GFL_BGSysCreateBG(6, &setup, BGMODE_EXTENDED);
-        GFL_BGSysClearBG(6);
-        GFL_BGSysSetBGEnabled(6, TRUE);
+        GFL_BGSystemCreateBG(6, &setup, BGMODE_EXTENDED);
+        GFL_BGSystemClearBG(6);
+        GFL_BGSystemSetBGEnabled(6, TRUE);
     }
     {
         BGSetup setup = { 0, 0, 0x800, 0, 1, 0, 28, 0, 0x8000, 0, 2, 0, 0 };
 
-        GFL_BGSysCreateBG(2, &setup, BGMODE_TEXT);
-        GFL_BGSysClearBG(2);
-        GFL_BGSysSetBGEnabled(2, FALSE);
+        GFL_BGSystemCreateBG(2, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearBG(2);
+        GFL_BGSystemSetBGEnabled(2, FALSE);
     }
     {
         BGSetup setup = { 0, 0, 0x800, 0, 1, 0, 29, 4, 0x8000, 0, 3, 0, 0 };
 
-        GFL_BGSysCreateBG(3, &setup, BGMODE_TEXT);
-        GFL_BGSysClearBG(3);
-        GFL_BGSysSetBGEnabled(3, TRUE);
+        GFL_BGSystemCreateBG(3, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearBG(3);
+        GFL_BGSystemSetBGEnabled(3, TRUE);
     }
 }
 
@@ -613,51 +613,51 @@ static u32 TrainerCard_GetFrontScreenFile(u32 version) {
 static void TrainerCard_LoadGraphics(TrainerCardWork *wk) {
     TrainerCard_LoadCardPalette(wk, wk->data->stars, wk->data->hasPokedex);
     if (!wk->data->isOtherCard) {
-        wk->charRes = GFL_G2DIOReadBGNCGR(ARCID_TRAINER_CARD_GRA, 36, FALSE, &wk->charData, wk->heapId);
+        wk->charResource = GFL_G2DIOReadBGNCGR(ARCID_TRAINER_CARD_GRA, 36, FALSE, &wk->charData, wk->heapId);
         if (!wk->data->gender) {
             wk->scriptResource = GFL_G2DIOReadNSCR(ARCID_TRAINER_CARD_GRA, 50, FALSE, &wk->scrData, wk->heapId);
         } else {
             wk->scriptResource = GFL_G2DIOReadNSCR(ARCID_TRAINER_CARD_GRA, 51, FALSE, &wk->scrData, wk->heapId);
         }
     } else {
-        wk->charRes =
+        wk->charResource =
             GFL_G2DIOReadBGNCGR(ARCID_TRAINER_CARD_UNION_GRA, sTrainerCardUnionGraphic[wk->data->unionView].chars,
                                 FALSE, &wk->charData, wk->heapId);
         wk->scriptResource = GFL_G2DIOReadNSCR(ARCID_TRAINER_CARD_UNION_GRA, 32, FALSE, &wk->scrData, wk->heapId);
         TrainerCard_LoadUnionPalette(wk, wk->data->unionView);
     }
     TrainerCard_DrawTrainer(wk);
-    GFL_BGSysLoadNCGRStatic(ARCID_TRAINER_CARD_GRA, TrainerCard_GetFrontCharFile(wk->data->version), 6, 0, 0, FALSE,
-                            wk->heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_TRAINER_CARD_GRA, TrainerCard_GetFrontScreenFile(wk->data->version), 6,
-                                           0, 0, FALSE, wk->heapId);
-    GFL_BGSysLoadNCGRStatic(ARCID_TRAINER_CARD_GRA, 35, 5, 0, 0, FALSE, wk->heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_TRAINER_CARD_GRA, 47, 5, 0, 0, FALSE, wk->heapId);
-    GFL_BGSysLoadNCGRStatic(ARCID_TRAINER_CARD_GRA, 35, 3, 0, 0, FALSE, wk->heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_TRAINER_CARD_GRA, 47, 3, 0, 0, FALSE, wk->heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_TRAINER_CARD_GRA, 18, 0, 0, 0x20, wk->heapId);
+    GFL_BGSystemLoadNCGRStatic(ARCID_TRAINER_CARD_GRA, TrainerCard_GetFrontCharFile(wk->data->version), 6, 0, 0, FALSE,
+                               wk->heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_TRAINER_CARD_GRA, TrainerCard_GetFrontScreenFile(wk->data->version),
+                                              6, 0, 0, FALSE, wk->heapId);
+    GFL_BGSystemLoadNCGRStatic(ARCID_TRAINER_CARD_GRA, 35, 5, 0, 0, FALSE, wk->heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_TRAINER_CARD_GRA, 47, 5, 0, 0, FALSE, wk->heapId);
+    GFL_BGSystemLoadNCGRStatic(ARCID_TRAINER_CARD_GRA, 35, 3, 0, 0, FALSE, wk->heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_TRAINER_CARD_GRA, 47, 3, 0, 0, FALSE, wk->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_TRAINER_CARD_GRA, 18, 0, 0, 0x20, wk->heapId);
     TrainerCard_UnpackSign(wk->data->signature, wk->signPixels);
-    GFL_BGSysLoadNCGRStatic(getUINarcIdx(), AppMenuCommon_GetBarBgCharFile(), 4, 0, 0, FALSE, wk->heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(getUINarcIdx(), AppMenuCommon_GetBarScreenFile(), 4, 0, 0, FALSE,
-                                           wk->heapId);
-    GFL_BGSysSetScrPaletteNo(4, 0, 21, 32, 3, 12);
-    GFL_BGSysLoadScr(4);
+    GFL_BGSystemLoadNCGRStatic(getUINarcIdx(), AppMenuCommon_GetBarBgCharFile(), 4, 0, 0, FALSE, wk->heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(getUINarcIdx(), AppMenuCommon_GetBarScreenFile(), 4, 0, 0, FALSE,
+                                              wk->heapId);
+    GFL_BGSystemSetScriptPaletteNumber(4, 0, 21, 32, 3, 12);
+    GFL_BGSystemLoadScript(4);
 }
 
 static void TrainerCard_ReleaseBG(void) {
-    GFL_BGSysSetBGEnabledA(0x1f, FALSE);
-    GFL_BGSysSetBGEnabledB(0x1f, FALSE);
-    GFL_BGSysMoveBG(5, BG_MOVE_SET_X, 0);
-    GFL_BGSysMoveBG(5, BG_MOVE_SET_Y, 0);
-    GFL_BGSysMoveBG(3, BG_MOVE_SET_X, 0);
-    GFL_BGSysMoveBG(3, BG_MOVE_SET_Y, 0);
-    GFL_BGSysReleaseBG(7);
-    GFL_BGSysReleaseBG(6);
-    GFL_BGSysReleaseBG(4);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(2);
-    GFL_BGSysReleaseBG(3);
-    GFL_BGSysFree();
+    GFL_BGSystemSetBGEnabledA(0x1f, FALSE);
+    GFL_BGSystemSetBGEnabledB(0x1f, FALSE);
+    GFL_BGSystemMoveBG(5, BG_MOVE_SET_X, 0);
+    GFL_BGSystemMoveBG(5, BG_MOVE_SET_Y, 0);
+    GFL_BGSystemMoveBG(3, BG_MOVE_SET_X, 0);
+    GFL_BGSystemMoveBG(3, BG_MOVE_SET_Y, 0);
+    GFL_BGSystemReleaseBG(7);
+    GFL_BGSystemReleaseBG(6);
+    GFL_BGSystemReleaseBG(4);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(2);
+    GFL_BGSystemReleaseBG(3);
+    GFL_BGSystemFree();
 }
 
 // The back's screen, with the pen or the eraser chosen, in the version's color
@@ -670,8 +670,8 @@ static void TrainerCard_LoadBackScreen(TrainerCardWork *wk, u32 version) {
     } else {
         version = 1;
     }
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_TRAINER_CARD_GRA, files[wk->data->signBlinks][version], 6, 0, 0, FALSE,
-                                           wk->heapId);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_TRAINER_CARD_GRA, files[wk->data->signBlinks][version], 6, 0, 0,
+                                              FALSE, wk->heapId);
 }
 
 // The tables below are declared here, and in this order, for the order of the file's .rodata: MWCC's sort of them
@@ -772,20 +772,20 @@ static const TrainerCardArrowAnim sTrainerCardArrowAnimes[2][3] = {
 
 static void TrainerCard_LoadSideScreen(TrainerCardWork *wk) {
     if (wk->side == TRAINER_CARD_SIDE_FRONT) {
-        loadBGScrToVramByNarcNoReserveNegAlign(
+        loadBGScreenToVramByNarcNoReserveNegAlign(
             ARCID_TRAINER_CARD_GRA, TrainerCard_GetFrontScreenFile(wk->data->version), 6, 0, 0, FALSE, wk->heapId);
-        GFL_BGSysClearScr(7);
+        GFL_BGSystemClearScript(7);
     } else {
         TrainerCard_LoadBackScreen(wk, wk->data->version);
         TrainerCard_ClearSignArea(wk);
-        GFL_BGSysClearScr(7);
+        GFL_BGSystemClearScript(7);
     }
 }
 
 static void TrainerCard_DrawSide(TrainerCardWork *wk) {
     TrainerCard_LoadSideScreen(wk);
     TrainerCardBmp_DrawFront(wk, wk->win, wk->data);
-    PMSDraw_Main(wk->pmsDraw);
+    EasyChatDraw_Main(wk->easyChatDraw);
     if (wk->side == TRAINER_CARD_SIDE_FRONT) {
         TrainerCardBmp_DrawList(wk, wk->scroll, FALSE, TRAINER_CARD_LIST_COLOR_NORMAL);
         TrainerCard_DrawTrainer(wk);
@@ -896,23 +896,23 @@ enum {
 static BOOL TrainerCard_FlipSequence(TrainerCardWork *wk) {
     BOOL done = FALSE;
 
-    switch (wk->subSeq) {
+    switch (wk->subSequence) {
     case STEP_FLIP_START:
         wk->flipAngle = 0;
         wk->scaleX = TRAINER_CARD_SCALE;
         wk->scaleY = TRAINER_CARD_SCALE;
-        GFL_SndSEPlay(SEQ_SE_SW_CARD_06);
+        GFL_SoundSEPlay(SEQ_SE_SW_CARD_06);
         if (wk->side == TRAINER_CARD_SIDE_FRONT) {
-            PMSDraw_SetIconVisible(wk->pmsDraw, 0, FALSE);
+            EasyChatDraw_SetIconVisible(wk->easyChatDraw, 0, FALSE);
         }
         TrainerCard_SetSideActors(wk, TRAINER_CARD_SIDE_TRANSITION, wk->param->canEdit);
-        wk->subSeq++;
+        wk->subSequence++;
         break;
     case STEP_FLIP_NARROW:
         wk->scaleX = FX_Mul(FX_CosIdx(wk->flipAngle), TRAINER_CARD_SCALE);
         if (wk->scaleX <= 0x80) {
             wk->scaleX = 0x80;
-            wk->subSeq++;
+            wk->subSequence++;
         }
         wk->flipAngle += 0x400;
         if (wk->flipAngle >= 0x4000) {
@@ -923,7 +923,7 @@ static BOOL TrainerCard_FlipSequence(TrainerCardWork *wk) {
         wk->side ^= 1;
         TrainerCard_LoadSideScreen(wk);
         TrainerCard_SetButtons(wk, wk->side);
-        wk->subSeq++;
+        wk->subSequence++;
         break;
     case STEP_FLIP_DRAW_SIDE:
         if (wk->side == TRAINER_CARD_SIDE_FRONT) {
@@ -931,11 +931,11 @@ static BOOL TrainerCard_FlipSequence(TrainerCardWork *wk) {
         } else {
             TrainerCard_LoadSign(7, wk->signPixels, wk->blinkMode);
         }
-        wk->subSeq++;
+        wk->subSequence++;
         break;
     case STEP_FLIP_FLUSH:
         TrainerCardBmp_Flush(wk, wk->win);
-        wk->subSeq++;
+        wk->subSequence++;
         break;
     case STEP_FLIP_WIDEN:
         wk->flipAngle -= 0x400;
@@ -951,8 +951,8 @@ static BOOL TrainerCard_FlipSequence(TrainerCardWork *wk) {
             wk->scaleY = FX32_ONE;
             done = TRUE;
             if (wk->side == TRAINER_CARD_SIDE_FRONT) {
-                PMSDraw_SetVisible(wk->pmsDraw, 0, TRUE);
-                PMSDraw_SetIconVisible(wk->pmsDraw, 0, TRUE);
+                EasyChatDraw_SetVisible(wk->easyChatDraw, 0, TRUE);
+                EasyChatDraw_SetIconVisible(wk->easyChatDraw, 0, TRUE);
             }
             TrainerCard_SetSideActors(wk, wk->side, wk->param->canEdit);
         }
@@ -988,7 +988,7 @@ static void TrainerCard_SetSignWindow(int side) {
 // Zooms in to a half of the signature, out again, and slides between the halves. TRUE when a step that ends one is
 // done
 static BOOL TrainerCard_ZoomSequence(TrainerCardWork *wk) {
-    switch (wk->subSeq) {
+    switch (wk->subSequence) {
     case STEP_ZOOM_IN_START:
         if (wk->zoomSide == TRAINER_CARD_SIGN_HALF_LEFT) {
             wk->centerX = 32;
@@ -999,7 +999,7 @@ static BOOL TrainerCard_ZoomSequence(TrainerCardWork *wk) {
         }
         wk->scaleX = TRAINER_CARD_SCALE;
         wk->scaleY = TRAINER_CARD_SCALE;
-        wk->subSeq = STEP_ZOOM_IN_GROW;
+        wk->subSequence = STEP_ZOOM_IN_GROW;
         TrainerCard_SetSideActors(wk, TRAINER_CARD_SIDE_TRANSITION, wk->param->canEdit);
         break;
     case STEP_ZOOM_IN_GROW:
@@ -1008,7 +1008,7 @@ static BOOL TrainerCard_ZoomSequence(TrainerCardWork *wk) {
         if (wk->scaleX >= 2 * FX32_ONE) {
             wk->scaleX = 2 * FX32_ONE;
             wk->scaleY = 2 * FX32_ONE;
-            wk->subSeq = STEP_ZOOM_IN_END;
+            wk->subSequence = STEP_ZOOM_IN_END;
         }
         break;
     case STEP_ZOOM_IN_END:
@@ -1017,7 +1017,7 @@ static BOOL TrainerCard_ZoomSequence(TrainerCardWork *wk) {
         TrainerCard_SetSignWindow(wk->zoomSide);
         return TRUE;
     case STEP_ZOOM_OUT_START:
-        wk->subSeq = STEP_ZOOM_OUT_SHRINK;
+        wk->subSequence = STEP_ZOOM_OUT_SHRINK;
         break;
     case STEP_ZOOM_OUT_SHRINK:
         wk->scaleX -= 0x100;
@@ -1025,7 +1025,7 @@ static BOOL TrainerCard_ZoomSequence(TrainerCardWork *wk) {
         if (wk->scaleX <= FX32_ONE) {
             wk->scaleX = FX32_ONE;
             wk->scaleY = FX32_ONE;
-            wk->subSeq = STEP_ZOOM_OUT_END;
+            wk->subSequence = STEP_ZOOM_OUT_END;
         }
         break;
     case STEP_ZOOM_OUT_END:
@@ -1037,13 +1037,13 @@ static BOOL TrainerCard_ZoomSequence(TrainerCardWork *wk) {
         TrainerCard_SetSideActors(wk, TRAINER_CARD_SIDE_BACK, wk->param->canEdit);
         return TRUE;
     case STEP_ZOOM_SLIDE_LEFT_START:
-        wk->subSeq = STEP_ZOOM_SLIDE_LEFT;
+        wk->subSequence = STEP_ZOOM_SLIDE_LEFT;
         break;
     case STEP_ZOOM_SLIDE_LEFT:
         wk->centerX -= 8;
         if (wk->centerX < 32) {
             wk->centerX = 32;
-            wk->subSeq = STEP_ZOOM_SLIDE_LEFT_END;
+            wk->subSequence = STEP_ZOOM_SLIDE_LEFT_END;
         }
         break;
     case STEP_ZOOM_SLIDE_LEFT_END:
@@ -1052,16 +1052,16 @@ static BOOL TrainerCard_ZoomSequence(TrainerCardWork *wk) {
         return TRUE;
     case STEP_ZOOM_JUMP_LEFT:
         wk->centerX = 32;
-        wk->subSeq = STEP_ZOOM_SLIDE_LEFT_END;
+        wk->subSequence = STEP_ZOOM_SLIDE_LEFT_END;
         break;
     case STEP_ZOOM_SLIDE_RIGHT_START:
-        wk->subSeq = STEP_ZOOM_SLIDE_RIGHT;
+        wk->subSequence = STEP_ZOOM_SLIDE_RIGHT;
         break;
     case STEP_ZOOM_SLIDE_RIGHT:
         wk->centerX += 8;
         if (wk->centerX > 224) {
             wk->centerX = 224;
-            wk->subSeq = STEP_ZOOM_SLIDE_RIGHT_END;
+            wk->subSequence = STEP_ZOOM_SLIDE_RIGHT_END;
         }
         break;
     case STEP_ZOOM_SLIDE_RIGHT_END:
@@ -1070,7 +1070,7 @@ static BOOL TrainerCard_ZoomSequence(TrainerCardWork *wk) {
         return TRUE;
     case STEP_ZOOM_JUMP_RIGHT:
         wk->centerX = 224;
-        wk->subSeq = STEP_ZOOM_SLIDE_RIGHT_END;
+        wk->subSequence = STEP_ZOOM_SLIDE_RIGHT_END;
         break;
     }
     wk->affineDirty = TRUE;
@@ -1117,14 +1117,14 @@ static int TrainerCard_KeyInput(TrainerCardWork *wk) {
     if (keys & PAD_BUTTON_B) {
         if (wk->zoomed == 0) {
             TrainerCardObj_SetAnim(&wk->obj, TRAINER_CARD_ACTOR_RETURN, 9, TRUE);
-            GFL_SndSEPlay(SEQ_SE_SW_CARD_04);
+            GFL_SoundSEPlay(SEQ_SE_SW_CARD_04);
             GCTX_HIDSetUsingTouch(FALSE);
             return TRAINER_CARD_INPUT_RETURN;
         }
     } else if (keys & PAD_BUTTON_X) {
         if (wk->zoomed == 0 && !wk->data->isOtherCard) {
             TrainerCardObj_SetAnim(&wk->obj, TRAINER_CARD_ACTOR_EXIT, 8, TRUE);
-            GFL_SndSEPlay(SEQ_SE_SW_CARD_05);
+            GFL_SoundSEPlay(SEQ_SE_SW_CARD_05);
             return TRAINER_CARD_INPUT_EXIT;
         }
     } else if (keys & (PAD_KEY_LEFT | PAD_KEY_RIGHT)) {
@@ -1138,20 +1138,20 @@ static int TrainerCard_KeyInput(TrainerCardWork *wk) {
         }
     } else if (keys & PAD_BUTTON_A) {
         if (!wk->data->isOtherCard && wk->side == TRAINER_CARD_SIDE_FRONT) {
-            GFL_SndSEPlay(SEQ_SE_SW_CARD_01);
+            GFL_SoundSEPlay(SEQ_SE_SW_CARD_01);
             TrainerCardObj_SetAnim(&wk->obj, TRAINER_CARD_ACTOR_BADGES, 17, TRUE);
             return TRAINER_CARD_INPUT_BADGES;
         }
     } else if (keys & PAD_BUTTON_L) {
         if (!wk->data->isOtherCard && wk->zoomed == 1 && wk->zoomSide == TRAINER_CARD_SIGN_HALF_RIGHT) {
-            GFL_SndSEPlay(SEQ_SE_SW_CARD_02);
-            wk->subSeq = STEP_ZOOM_JUMP_LEFT;
+            GFL_SoundSEPlay(SEQ_SE_SW_CARD_02);
+            wk->subSequence = STEP_ZOOM_JUMP_LEFT;
             return TRAINER_CARD_INPUT_ZOOM;
         }
     } else if (keys & PAD_BUTTON_R) {
         if (!wk->data->isOtherCard && wk->zoomed == 1 && wk->zoomSide == TRAINER_CARD_SIGN_HALF_LEFT) {
-            GFL_SndSEPlay(SEQ_SE_SW_CARD_02);
-            wk->subSeq = STEP_ZOOM_JUMP_RIGHT;
+            GFL_SoundSEPlay(SEQ_SE_SW_CARD_02);
+            wk->subSequence = STEP_ZOOM_JUMP_RIGHT;
             return TRAINER_CARD_INPUT_ZOOM;
         }
     }
@@ -1162,7 +1162,7 @@ static int TrainerCard_KeyInput(TrainerCardWork *wk) {
 static void TrainerCard_ToggleShortcut(TrainerCardWork *wk) {
     BOOL registered;
 
-    GFL_SndSEPlay(SEQ_SE_SW_CARD_03);
+    GFL_SoundSEPlay(SEQ_SE_SW_CARD_03);
     if (wk->side == TRAINER_CARD_SIDE_FRONT) {
         registered = GameData_IsShortcutRegistered(wk->param->gameData, SHORTCUT_TRAINER_CARD_FRONT) ^ 1;
         TrainerCardObj_SetAnim(&wk->obj, TRAINER_CARD_ACTOR_SHORTCUT, registered + 6, TRUE);
@@ -1186,12 +1186,12 @@ static void TrainerCard_SetPenButton(TrainerCardWork *wk, int blink, int visible
 static void TrainerCard_PressPenButton(TrainerCardWork *wk, int blink) {
     if (blink == 0) {
         TrainerCardObj_SetAnim(&wk->obj, TRAINER_CARD_ACTOR_BADGES, 11, TRUE);
-        ClActor_SetVisible(wk->obj.actors[TRAINER_CARD_ACTOR_ZOOM], FALSE);
-        ClActor_SetVisible(wk->obj.actors[TRAINER_CARD_ACTOR_BRUSH], FALSE);
+        CellActor_SetVisible(wk->obj.actors[TRAINER_CARD_ACTOR_ZOOM], FALSE);
+        CellActor_SetVisible(wk->obj.actors[TRAINER_CARD_ACTOR_BRUSH], FALSE);
     } else {
         TrainerCardObj_SetAnim(&wk->obj, TRAINER_CARD_ACTOR_BADGES, 13, TRUE);
-        ClActor_SetVisible(wk->obj.actors[TRAINER_CARD_ACTOR_ZOOM], TRUE);
-        ClActor_SetVisible(wk->obj.actors[TRAINER_CARD_ACTOR_BRUSH], TRUE);
+        CellActor_SetVisible(wk->obj.actors[TRAINER_CARD_ACTOR_ZOOM], TRUE);
+        CellActor_SetVisible(wk->obj.actors[TRAINER_CARD_ACTOR_BRUSH], TRUE);
     }
 }
 
@@ -1219,12 +1219,12 @@ static int TrainerCard_TouchCard(TrainerCardWork *wk, int button) {
     switch (button) {
     case TRAINER_CARD_BUTTON_RETURN:
         TrainerCardObj_SetAnim(&wk->obj, TRAINER_CARD_ACTOR_RETURN, 9, TRUE);
-        GFL_SndSEPlay(SEQ_SE_SW_CARD_04);
+        GFL_SoundSEPlay(SEQ_SE_SW_CARD_04);
         GCTX_HIDSetUsingTouch(TRUE);
         return TRAINER_CARD_INPUT_RETURN;
     case TRAINER_CARD_BUTTON_EXIT:
         TrainerCardObj_SetAnim(&wk->obj, TRAINER_CARD_ACTOR_EXIT, 8, TRUE);
-        GFL_SndSEPlay(SEQ_SE_SW_CARD_05);
+        GFL_SoundSEPlay(SEQ_SE_SW_CARD_05);
         return TRAINER_CARD_INPUT_EXIT;
     case TRAINER_CARD_BUTTON_FLIP:
         GFL_HIDGetTouchHeldPoint(&wk->touchX, &wk->touchY);
@@ -1237,10 +1237,10 @@ static int TrainerCard_TouchCard(TrainerCardWork *wk, int button) {
                 wk->data->signBlinks ^= 1;
                 TrainerCard_LoadBackScreen(wk, wk->data->version);
                 TrainerCard_SetSignBlink(wk, wk->data->signBlinks);
-                GFL_SndSEPlay(SEQ_SE_SW_CARD_02);
+                GFL_SoundSEPlay(SEQ_SE_SW_CARD_02);
             }
         } else {
-            GFL_SndSEPlay(SEQ_SE_SW_CARD_01);
+            GFL_SoundSEPlay(SEQ_SE_SW_CARD_01);
             TrainerCardObj_SetAnim(&wk->obj, TRAINER_CARD_ACTOR_BADGES, 17, TRUE);
             return TRAINER_CARD_INPUT_BADGES;
         }
@@ -1249,19 +1249,19 @@ static int TrainerCard_TouchCard(TrainerCardWork *wk, int button) {
         if (wk->side != TRAINER_CARD_SIDE_FRONT && !wk->data->signBlinks && wk->param->shownData->canEdit) {
             if (wk->zoomed == 0) {
                 TrainerCardObj_SetAnim(&wk->obj, TRAINER_CARD_ACTOR_ZOOM, 19, TRUE);
-                GFL_SndSEPlay(SEQ_SE_SW_CARD_10);
-                wk->subSeq = STEP_ZOOM_IN_START;
+                GFL_SoundSEPlay(SEQ_SE_SW_CARD_10);
+                wk->subSequence = STEP_ZOOM_IN_START;
             } else {
                 TrainerCardObj_SetAnim(&wk->obj, TRAINER_CARD_ACTOR_ZOOM, 21, TRUE);
-                GFL_SndSEPlay(SEQ_SE_SW_CARD_11);
-                wk->subSeq = STEP_ZOOM_OUT_START;
+                GFL_SoundSEPlay(SEQ_SE_SW_CARD_11);
+                wk->subSequence = STEP_ZOOM_OUT_START;
             }
             return TRAINER_CARD_INPUT_ZOOM;
         }
         break;
     case TRAINER_CARD_BUTTON_BRUSH:
         if (wk->side != TRAINER_CARD_SIDE_FRONT && wk->param->shownData->canEdit && !wk->data->signBlinks) {
-            GFL_SndSEPlay(SEQ_SE_SW_CARD_02);
+            GFL_SoundSEPlay(SEQ_SE_SW_CARD_02);
             TrainerCardObj_SetAnim(&wk->obj, TRAINER_CARD_ACTOR_BRUSH, 9 - wk->brush * 2, TRUE);
             wk->brush ^= 1;
         }
@@ -1286,7 +1286,7 @@ static int TrainerCard_TouchCard(TrainerCardWork *wk, int button) {
         break;
     case TRAINER_CARD_BUTTON_MEDALS:
         if ((wk->rankFlags & TRAINER_CARD_RANK_FLAG_VISIBLE) && wk->side == TRAINER_CARD_SIDE_FRONT) {
-            GFL_SndSEPlay(SEQ_SE_SW_CARD_01);
+            GFL_SoundSEPlay(SEQ_SE_SW_CARD_01);
             TrainerCardObj_SetAnim(&wk->obj, TRAINER_CARD_ACTOR_RANK, sTrainerCardRankAnimes[wk->rank], TRUE);
             return TRAINER_CARD_INPUT_MEDALS;
         }
@@ -1304,14 +1304,14 @@ static int TrainerCard_TouchSign(TrainerCardWork *wk, int button) {
     case TRAINER_CARD_BUTTON_ZOOM:
         if (wk->side != TRAINER_CARD_SIDE_FRONT) {
             TrainerCardObj_SetAnim(&wk->obj, TRAINER_CARD_ACTOR_ZOOM, 21, TRUE);
-            GFL_SndSEPlay(SEQ_SE_SW_CARD_11);
-            wk->subSeq = STEP_ZOOM_OUT_START;
+            GFL_SoundSEPlay(SEQ_SE_SW_CARD_11);
+            wk->subSequence = STEP_ZOOM_OUT_START;
             return TRAINER_CARD_INPUT_ZOOM;
         }
         break;
     case TRAINER_CARD_BUTTON_BRUSH:
         if (wk->side != TRAINER_CARD_SIDE_FRONT) {
-            GFL_SndSEPlay(SEQ_SE_SW_CARD_02);
+            GFL_SoundSEPlay(SEQ_SE_SW_CARD_02);
             TrainerCardObj_SetAnim(&wk->obj, TRAINER_CARD_ACTOR_BRUSH, 9 - wk->brush * 2, TRUE);
             wk->brush ^= 1;
         }
@@ -1321,15 +1321,15 @@ static int TrainerCard_TouchSign(TrainerCardWork *wk, int button) {
         break;
     case TRAINER_CARD_BUTTON_SLIDE_RIGHT:
         if (wk->zoomSide == TRAINER_CARD_SIGN_HALF_LEFT) {
-            GFL_SndSEPlay(SEQ_SE_SW_CARD_02);
-            wk->subSeq = STEP_ZOOM_SLIDE_RIGHT_START;
+            GFL_SoundSEPlay(SEQ_SE_SW_CARD_02);
+            wk->subSequence = STEP_ZOOM_SLIDE_RIGHT_START;
             return TRAINER_CARD_INPUT_ZOOM;
         }
         break;
     case TRAINER_CARD_BUTTON_SLIDE_LEFT:
         if (wk->zoomSide == TRAINER_CARD_SIGN_HALF_RIGHT) {
-            GFL_SndSEPlay(SEQ_SE_SW_CARD_02);
-            wk->subSeq = STEP_ZOOM_SLIDE_LEFT_START;
+            GFL_SoundSEPlay(SEQ_SE_SW_CARD_02);
+            wk->subSequence = STEP_ZOOM_SLIDE_LEFT_START;
             return TRAINER_CARD_INPUT_ZOOM;
         }
         break;
@@ -1441,7 +1441,7 @@ static void TrainerCard_ScrollTouch(TrainerCardWork *wk) {
     if (wk->oldScroll != wk->scroll) {
         wk->scrolled = 1;
         TrainerCardBmp_DrawList(wk, wk->scroll, TRUE, TRAINER_CARD_LIST_COLOR_DRAGGED);
-        GFL_SndSEPlay(SEQ_SE_SW_CARD_07);
+        GFL_SoundSEPlay(SEQ_SE_SW_CARD_07);
         if (cont == TRAINER_CARD_SCROLL_TOUCH_LIST) {
             arrowMode = TRAINER_CARD_SCROLL_ARROWS_UP_HELD;
             if (wk->scroll < wk->oldScroll) {
@@ -1510,7 +1510,7 @@ static int TrainerCard_Input(TrainerCardWork *wk) {
 static void TrainerCard_HandleInput(TrainerCardWork *wk, int input, u32 *state) {
     switch (input) {
     case TRAINER_CARD_INPUT_FLIP:
-        wk->subSeq = STEP_FLIP_START;
+        wk->subSequence = STEP_FLIP_START;
         *state = TRAINER_CARD_SEQUENCE_FLIP;
         break;
     case TRAINER_CARD_INPUT_ZOOM:
@@ -1520,8 +1520,8 @@ static void TrainerCard_HandleInput(TrainerCardWork *wk, int input, u32 *state) 
         break;
     case TRAINER_CARD_INPUT_GREETING:
         if (wk->param->shownData->canEdit) {
-            GFL_SndSEPlay(SEQ_SE_SW_CARD_02);
-            wk->subSeq = 0;
+            GFL_SoundSEPlay(SEQ_SE_SW_CARD_02);
+            wk->subSequence = 0;
             *state = TRAINER_CARD_SEQUENCE_GREETING;
         }
         break;
@@ -1538,14 +1538,14 @@ static void TrainerCard_HandleInput(TrainerCardWork *wk, int input, u32 *state) 
     case TRAINER_CARD_INPUT_UNION_VIEW:
         if (wk->param->shownData->canEdit) {
             TimeSigSave_SetUnionViewChanged(getTimeSigSaveBlock(wk->param->gameData));
-            GFL_SndSEPlay(SEQ_SE_SW_CARD_02);
+            GFL_SoundSEPlay(SEQ_SE_SW_CARD_02);
             TrainerCard_NextUnionView(wk->data);
             TrainerCardBmp_DrawUnionView(wk, wk->data->unionView, TRUE);
         }
         break;
     case TRAINER_CARD_INPUT_PERSONALITY:
         if (wk->param->shownData->canEdit) {
-            GFL_SndSEPlay(SEQ_SE_SW_CARD_02);
+            GFL_SoundSEPlay(SEQ_SE_SW_CARD_02);
             wk->data->personality++;
             if (wk->data->personality > 24) {
                 wk->data->personality = 0;
@@ -1554,11 +1554,11 @@ static void TrainerCard_HandleInput(TrainerCardWork *wk, int input, u32 *state) 
         }
         break;
     case TRAINER_CARD_INPUT_BADGES:
-        wk->subSeq = 0;
+        wk->subSequence = 0;
         *state = TRAINER_CARD_SEQUENCE_BADGES;
         break;
     case TRAINER_CARD_INPUT_MEDALS:
-        wk->subSeq = 0;
+        wk->subSequence = 0;
         *state = TRAINER_CARD_SEQUENCE_MEDALS;
         break;
     }
@@ -1570,15 +1570,15 @@ static void TrainerCard_VBlank(TCB *tcb, void *data) {
 
     TrainerCard_AnimatePalette(wk);
     y = -(wk->frame / 2);
-    GFL_BGSysMoveBG(5, BG_MOVE_SET_X, y);
-    GFL_BGSysMoveBG(5, BG_MOVE_SET_Y, y);
-    GFL_BGSysMoveBG(3, BG_MOVE_SET_X, y);
-    GFL_BGSysMoveBG(3, BG_MOVE_SET_Y, y);
+    GFL_BGSystemMoveBG(5, BG_MOVE_SET_X, y);
+    GFL_BGSystemMoveBG(5, BG_MOVE_SET_Y, y);
+    GFL_BGSystemMoveBG(3, BG_MOVE_SET_X, y);
+    GFL_BGSystemMoveBG(3, BG_MOVE_SET_Y, y);
     if (wk->affineDirty) {
         TrainerCard_UpdateAffine(wk);
     }
-    GFL_BGSysUpdate();
-    ClActSys_VBlank();
+    GFL_BGSystemUpdate();
+    CellActorSystem_VBlank();
 }
 
 static void TrainerCard_ResetAffine(void) {
@@ -1599,14 +1599,14 @@ static void TrainerCard_ResetAffine(void) {
 
 // The trainer's picture on the front
 static void TrainerCard_DrawTrainer(TrainerCardWork *wk) {
-    GFL_BGSysLoadChar(7, wk->charData->pRawData, wk->charData->szByte, 0);
-    GFL_BGSysLoadScrArea(7, 21, 2, 10, 11, wk->scrData->rawData, 21, 2, wk->scrData->screenWidth / 8,
-                         wk->scrData->screenHeight / 8);
-    GFL_BGSysLoadScr(7);
+    GFL_BGSystemLoadChar(7, wk->charData->pRawData, wk->charData->szByte, 0);
+    GFL_BGSystemLoadScriptArea(7, 21, 2, 10, 11, wk->scrData->rawData, 21, 2, wk->scrData->screenWidth / 8,
+                               wk->scrData->screenHeight / 8);
+    GFL_BGSystemLoadScript(7);
 }
 
 static void TrainerCard_ClearSignArea(TrainerCardWork *wk) {
-    GFL_BGSysFillScrArea(7, 0, 20, 6, 6, 9, 16);
+    GFL_BGSystemFillScriptArea(7, 0, 20, 6, 6, 9, 16);
 }
 
 // The signature of the save, a bit for each pixel, as 8-bit characters
@@ -1640,7 +1640,7 @@ static void TrainerCard_PackSign(const u8 *src, u8 *dest) {
 // The screen of the signature's 24x8 characters: all of it (2), or only one of the two frames of the eraser's
 // blinking (0 and 1)
 static void TrainerCard_SetSignScreen(u32 bg, int mode) {
-    u16 *screen = GFL_BGSysIsScrHeapExists(bg);
+    u16 *screen = GFL_BGSystemIsScriptHeapExists(bg);
     u8 x;
     u8 y;
     u16 tile;
@@ -1680,11 +1680,11 @@ static void TrainerCard_SetSignScreen(u32 bg, int mode) {
         }
         break;
     }
-    GFL_BGSysQueueScrLoad(bg);
+    GFL_BGSystemQueueScriptLoad(bg);
 }
 
 static void TrainerCard_LoadSign(u32 bg, const u8 *pixels, u8 mode) {
-    GFL_BGSysLoadChar(bg, pixels, TRAINER_CARD_SIGN_PIXELS, 1);
+    GFL_BGSystemLoadChar(bg, pixels, TRAINER_CARD_SIGN_PIXELS, 1);
     TrainerCard_SetSignScreen(bg, mode);
 }
 
@@ -1929,7 +1929,7 @@ static int TrainerCard_DrawPen(u8 *pixels, TrainerCardPen *pen, TrainerCardPen *
         drawn = TRUE;
     }
     if (drawn && load) {
-        GFL_BGSysLoadChar(7, loadSrc, TRAINER_CARD_SIGN_PIXELS, 1);
+        GFL_BGSystemLoadChar(7, loadSrc, TRAINER_CARD_SIGN_PIXELS, 1);
     }
     TrainerCard_CopyPen(pen, old);
     pen->on = 0;

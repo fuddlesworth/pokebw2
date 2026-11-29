@@ -39,17 +39,18 @@ static void MarineTubeBoardBG_Init(MarineTubeBoardBG *bg, HeapID heapId);
 static void MarineTubeBoardBG_Free(MarineTubeBoardBG *bg);
 static void MarineTubeBoardBG_Update(MarineTubeBoardBG *bg);
 static void MarineTubeBoardBG_VBlank(MarineTubeBoardBG *bg);
-static void MarineTubeBoardCellActor_Init(MarineTubeBoardCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+static void MarineTubeBoardCellActor_Init(MarineTubeBoardCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
                                           HeapID heapId);
 static void MarineTubeBoardCellActor_Free(MarineTubeBoardCellActor *cellActor);
 static void MarineTubeBoardCellActor_Update(MarineTubeBoardCellActor *cellActor);
 static void MarineTubeBoardCellActor_VBlank(MarineTubeBoardCellActor *cellActor);
 
-static const BGSysLCDConfig sMarineTubeBoardLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
-                                                          GX_BG0_AS_3D };
-static const ClActSysSetup sMarineTubeBoardCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const BGSystemLCDConfig sMarineTubeBoardLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                             GX_BG0_AS_3D };
+static const CellActorSystemSetup sMarineTubeBoardCellActorSetup = { 0, 0,  0,  512, 4,  124, 4, 124,
+                                                                     0, 32, 32, 32,  32, 16,  16 };
 
-static const BGSysVRAMConfig sMarineTubeBoardVRAMConfig = {
+static const BGSystemVRAMConfig sMarineTubeBoardVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,        GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_0_D,   GX_VRAM_TEXPLTT_0_F,     GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -82,12 +83,12 @@ MarineTubeBoardGraphic *MarineTubeBoardGraphic_Create(u32 layout, HeapID heapId)
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sMarineTubeBoardVRAMConfig);
-    GFL_BGSysSetDisplayLayout(layout);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sMarineTubeBoardVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(layout);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     MarineTubeBoardBG_Init(&graphic->bg, heapId);
     MarineTubeBoardCellActor_Init(&graphic->cellActor, &sMarineTubeBoardVRAMConfig, heapId);
@@ -124,14 +125,14 @@ static void MarineTubeBoardBG_Init(MarineTubeBoardBG *bg, HeapID heapId) {
     u32 i;
 
     MI_CpuFill8(bg, 0, sizeof(MarineTubeBoardBG));
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sMarineTubeBoardLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sMarineTubeBoardLCDConfig);
     for (i = 0; i < NELEMS(sMarineTubeBoardBGSetups); i++) {
-        GFL_BGSysCreateBG(sMarineTubeBoardBGSetups[i].bg, &sMarineTubeBoardBGSetups[i].setup,
-                          sMarineTubeBoardBGSetups[i].mode);
-        GFL_BGSysClearBG(sMarineTubeBoardBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sMarineTubeBoardBGSetups[i].bg, sMarineTubeBoardBGSetups[i].enabled);
+        GFL_BGSystemCreateBG(sMarineTubeBoardBGSetups[i].bg, &sMarineTubeBoardBGSetups[i].setup,
+                             sMarineTubeBoardBGSetups[i].mode);
+        GFL_BGSystemClearBG(sMarineTubeBoardBGSetups[i].bg);
+        GFL_BGSystemSetBGEnabled(sMarineTubeBoardBGSetups[i].bg, sMarineTubeBoardBGSetups[i].enabled);
     }
 }
 
@@ -139,10 +140,10 @@ static void MarineTubeBoardBG_Free(MarineTubeBoardBG *bg) {
     u32 i;
 
     for (i = 0; i < NELEMS(sMarineTubeBoardBGSetups); i++) {
-        GFL_BGSysReleaseBG(sMarineTubeBoardBGSetups[i].bg);
+        GFL_BGSystemReleaseBG(sMarineTubeBoardBGSetups[i].bg);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     MI_CpuFill8(bg, 0, sizeof(MarineTubeBoardBG));
 }
 
@@ -150,29 +151,29 @@ static void MarineTubeBoardBG_Update(MarineTubeBoardBG *bg) {
 }
 
 static void MarineTubeBoardBG_VBlank(MarineTubeBoardBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
-static void MarineTubeBoardCellActor_Init(MarineTubeBoardCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+static void MarineTubeBoardCellActor_Init(MarineTubeBoardCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
                                           HeapID heapId) {
     MI_CpuFill8(cellActor, 0, sizeof(MarineTubeBoardCellActor));
-    ClActSys_Create(&sMarineTubeBoardCellActorSetup, vramConfig, heapId);
-    cellActor->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(cellActor->unit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&sMarineTubeBoardCellActorSetup, vramConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(128, 0, heapId);
+    CellActorUnit_UseSystemRenderer(cellActor->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void MarineTubeBoardCellActor_Free(MarineTubeBoardCellActor *cellActor) {
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(MarineTubeBoardCellActor));
 }
 
 static void MarineTubeBoardCellActor_Update(MarineTubeBoardCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void MarineTubeBoardCellActor_VBlank(MarineTubeBoardCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }

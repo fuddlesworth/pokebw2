@@ -46,7 +46,7 @@ BOOL ScriptCommand_Word_WordSetLoadRivalName(VM *vm, FieldScriptEnv *env) {
     WordSet *wordSet = ScriptWork_GetWordSet(work);
     u8 index = VM_Read8(vm);
 
-    GFL_WordSetLoadStr(wordSet, index, getPtrToRivalName(rival));
+    GFL_WordSetLoadString(wordSet, index, getPtrToRivalName(rival));
     return FALSE;
 }
 
@@ -59,11 +59,11 @@ static BOOL loadAllItemText(VM *vm, FieldScriptEnv *env, WordSetLoadFunction loa
 }
 
 BOOL ScriptCommand_Word_WordSetItemName(VM *vm, FieldScriptEnv *env) {
-    return loadAllItemText(vm, env, loadItemNameToStrbuf);
+    return loadAllItemText(vm, env, loadItemNameToStringBuffer);
 }
 
 BOOL ScriptCommand_Word_WordSetItemNameWithArticle(VM *vm, FieldScriptEnv *env) {
-    return loadAllItemText(vm, env, loadItemTextNameToStrbuf);
+    return loadAllItemText(vm, env, loadItemTextNameToStringBuffer);
 }
 
 // The item's name, plural when there are more than one, or with its article
@@ -75,11 +75,11 @@ BOOL ScriptCommand_Word_WordSetItemNameEx(VM *vm, FieldScriptEnv *env) {
     u8 withArticle = VM_Read8(vm);
 
     if (count > 1) {
-        loadItemsNameToStrbuf(wordSet, index, item);
+        loadItemsNameToStringBuffer(wordSet, index, item);
     } else if (withArticle) {
-        loadItemTextNameToStrbuf(wordSet, index, item);
+        loadItemTextNameToStringBuffer(wordSet, index, item);
     } else {
-        loadItemNameToStrbuf(wordSet, index, item);
+        loadItemNameToStringBuffer(wordSet, index, item);
     }
     return FALSE;
 }
@@ -88,7 +88,7 @@ BOOL ScriptCommand_Word_WordSetTMMoveName(VM *vm, FieldScriptEnv *env) {
     WordSet *wordSet = ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env));
     u8 index = VM_Read8(vm);
 
-    loadMoveNameToStrbuf(wordSet, index, PML_ItemGetTMMoveID(ScriptReadAny(vm, env)));
+    loadMoveNameToStringBuffer(wordSet, index, PML_ItemGetTMMoveID(ScriptReadAny(vm, env)));
     return FALSE;
 }
 
@@ -96,7 +96,7 @@ BOOL ScriptCommand_Word_WordSetMoveName(VM *vm, FieldScriptEnv *env) {
     WordSet *wordSet = ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env));
     u8 index = VM_Read8(vm);
 
-    loadMoveNameToStrbuf(wordSet, index, ScriptReadAny(vm, env));
+    loadMoveNameToStringBuffer(wordSet, index, ScriptReadAny(vm, env));
     return FALSE;
 }
 
@@ -104,7 +104,7 @@ BOOL ScriptCommand_Word_WordSetPokemonTypeName(VM *vm, FieldScriptEnv *env) {
     WordSet *wordSet = ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env));
     u8 index = VM_Read8(vm);
 
-    loadTypeTextToStrbuf(wordSet, index, ScriptReadAny(vm, env));
+    loadTypeTextToStringBuffer(wordSet, index, ScriptReadAny(vm, env));
     return FALSE;
 }
 
@@ -121,7 +121,7 @@ BOOL ScriptCommand_Word_WordSetPokemonSpecies(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_Word_WordSetPokemonSpeciesWithArticle(VM *vm, FieldScriptEnv *env) {
-    return loadAllPkmNameText(vm, env, loadPokemonTextNameToStrbuf);
+    return loadAllPkmNameText(vm, env, loadPokemonTextNameToStringBuffer);
 }
 
 BOOL ScriptCommand_Word_WordSetItemPocketName(VM *vm, FieldScriptEnv *env) {
@@ -130,8 +130,8 @@ BOOL ScriptCommand_Word_WordSetItemPocketName(VM *vm, FieldScriptEnv *env) {
     u16 item = ScriptReadAny(vm, env);
     FieldScriptEnv_GetHeapID(env);
 
-    loadBagPocketNameToStrbuf(wordSet, index,
-                              BagSave_GetActualItemPocket(GameData_GetBag(FieldScriptEnv_GetGameData(env)), item));
+    loadBagPocketNameToStringBuffer(
+        wordSet, index, BagSave_GetActualItemPocket(GameData_GetBag(FieldScriptEnv_GetGameData(env)), item));
     return FALSE;
 }
 
@@ -142,7 +142,7 @@ BOOL ScriptCommand_Word_WordSetPartyPokemonSpecies(VM *vm, FieldScriptEnv *env) 
     u8 index = VM_Read8(vm);
     u16 slot = ScriptReadAny(vm, env);
 
-    setPartyPokemonSpeciesNameToStrbuf(wordSet, index, PokeParty_GetPkm(GameData_GetParty(gameData), slot));
+    setPartyPokemonSpeciesNameToStringBuffer(wordSet, index, PokemonParty_GetPkm(GameData_GetParty(gameData), slot));
     return FALSE;
 }
 
@@ -153,7 +153,7 @@ BOOL ScriptCommand_Word_WordSetPartyPokemonName(VM *vm, FieldScriptEnv *env) {
     u8 index = VM_Read8(vm);
     u16 slot = ScriptReadAny(vm, env);
 
-    loadPokemonNicknameToStrbuf(wordSet, index, PokeParty_GetPkm(GameData_GetParty(gameData), slot));
+    loadPokemonNicknameToStringBuffer(wordSet, index, PokemonParty_GetPkm(GameData_GetParty(gameData), slot));
     return FALSE;
 }
 
@@ -162,7 +162,7 @@ BOOL ScriptCommand_Word_WordSetDaycarePokemonSpecies(VM *vm, FieldScriptEnv *env
     u8 index = VM_Read8(vm);
     u16 slot = ScriptReadAny(vm, env);
 
-    setPartyPokemonSpeciesNameToStrbuf(
+    setPartyPokemonSpeciesNameToStringBuffer(
         wordSet, index, DayCare_GetPkm(Field_GetDayCare(GSYS_GetField(FieldScriptEnv_GetGameSystem(env))), slot));
     return FALSE;
 }
@@ -172,7 +172,7 @@ BOOL ScriptCommand_Word_WordSetDaycarePokemonName(VM *vm, FieldScriptEnv *env) {
     u8 index = VM_Read8(vm);
     u16 slot = ScriptReadAny(vm, env);
 
-    loadPokemonNicknameToStrbuf(
+    loadPokemonNicknameToStringBuffer(
         wordSet, index, DayCare_GetPkm(Field_GetDayCare(GSYS_GetField(FieldScriptEnv_GetGameSystem(env))), slot));
     return FALSE;
 }
@@ -191,7 +191,7 @@ BOOL ScriptCommand_Word_WordSetPlaceName(VM *vm, FieldScriptEnv *env) {
     WordSet *wordSet = ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env));
     u8 index = VM_Read8(vm);
 
-    loadLocationNameToStrbuf(wordSet, index, ZoneData_GetPlaceNameID(ScriptReadAny(vm, env)));
+    loadLocationNameToStringBuffer(wordSet, index, ZoneData_GetPlaceNameID(ScriptReadAny(vm, env)));
     return FALSE;
 }
 
@@ -207,7 +207,7 @@ BOOL ScriptCommand_Word_WordSetCountry(VM *vm, FieldScriptEnv *env) {
     WordSet *wordSet = ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env));
     u8 index = VM_Read8(vm);
 
-    loadCountryToStrbuf(wordSet, index, ScriptReadAny(vm, env));
+    loadCountryToStringBuffer(wordSet, index, ScriptReadAny(vm, env));
     return FALSE;
 }
 
@@ -215,7 +215,7 @@ BOOL ScriptCommand_Word_WordSetHobbyName(VM *vm, FieldScriptEnv *env) {
     WordSet *wordSet = ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env));
     u8 index = VM_Read8(vm);
 
-    loadHobbyNameToStrbuf(wordSet, index, ScriptReadAny(vm, env));
+    loadHobbyNameToStringBuffer(wordSet, index, ScriptReadAny(vm, env));
     return FALSE;
 }
 
@@ -224,7 +224,7 @@ BOOL ScriptCommand_Word_WordSetSurveyAnswer(VM *vm, FieldScriptEnv *env) {
     u8 index = VM_Read8(vm);
     u16 answer = ScriptReadAny(vm, env);
 
-    loadQuestionnaireAnswerToStrbuf(wordSet, index, answer);
+    loadQuestionnaireAnswerToStringBuffer(wordSet, index, answer);
     return FALSE;
 }
 
@@ -232,7 +232,7 @@ BOOL ScriptCommand_Word_WordSetPassPowerName(VM *vm, FieldScriptEnv *env) {
     u8 index = VM_Read8(vm);
     u16 passPower = ScriptReadAny(vm, env);
 
-    loadPassPowerToStrbuf(ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env)), index, passPower);
+    loadPassPowerToStringBuffer(ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env)), index, passPower);
     return FALSE;
 }
 
@@ -249,7 +249,7 @@ BOOL ScriptCommand_Word_WordSetTrainerClassName(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_Word_WordSetTrainerClassNameWithArticle(VM *vm, FieldScriptEnv *env) {
-    return WordSet_LoadTrainerClassFromScript(vm, env, loadTrainerTypeWithArticleToStrbuf);
+    return WordSet_LoadTrainerClassFromScript(vm, env, loadTrainerTypeWithArticleToStringBuffer);
 }
 
 BOOL ScriptCommand_Word_WordSetPasserbyCount(VM *vm, FieldScriptEnv *env) {
@@ -277,7 +277,7 @@ BOOL ScriptCommand_Word_WordSetMedalName(VM *vm, FieldScriptEnv *env) {
     u8 index = VM_Read8(vm);
     u16 medal = ScriptReadAny(vm, env);
 
-    loadMedalNameToStrbuf(wordSet, index, medal);
+    loadMedalNameToStringBuffer(wordSet, index, medal);
     return FALSE;
 }
 
@@ -286,9 +286,9 @@ BOOL ScriptCommand_Word_WordSetMedalRank(VM *vm, FieldScriptEnv *env) {
     u8 index = VM_Read8(vm);
 
 #ifdef BLACK2
-    loadMedalRankToStrbuf(wordSet, index, ScriptReadAny(vm, env), 23);
+    loadMedalRankToStringBuffer(wordSet, index, ScriptReadAny(vm, env), 23);
 #else
-    loadMedalRankToStrbuf(wordSet, index, ScriptReadAny(vm, env), 22);
+    loadMedalRankToStringBuffer(wordSet, index, ScriptReadAny(vm, env), 22);
 #endif
     return FALSE;
 }
@@ -306,7 +306,7 @@ BOOL ScriptCommand_Word_WordSetLoadAbility(VM *vm, FieldScriptEnv *env) {
     WordSet *wordSet = ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env));
     u8 index = VM_Read8(vm);
 
-    loadAbilityNameToStrbuf(wordSet, index, ScriptReadAny(vm, env));
+    loadAbilityNameToStringBuffer(wordSet, index, ScriptReadAny(vm, env));
     return FALSE;
 }
 
@@ -314,7 +314,7 @@ BOOL ScriptCommand_Word_WordSetLoadNature(VM *vm, FieldScriptEnv *env) {
     WordSet *wordSet = ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env));
     u8 index = VM_Read8(vm);
 
-    loadNatureToStrbuf(wordSet, index, ScriptReadAny(vm, env));
+    loadNatureToStringBuffer(wordSet, index, ScriptReadAny(vm, env));
     return FALSE;
 }
 
@@ -330,7 +330,7 @@ BOOL ScriptCommand_Word_WordSetFunfestMission(VM *vm, FieldScriptEnv *env) {
 
 BOOL ScriptCommand_Word_WordSetLoadJoinAvenueName(VM *vm, FieldScriptEnv *env) {
     u16 name[22];
-    StrBuf *strBuf;
+    StrBuf *stringBuf;
     WordSet *wordSet = ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env));
     JoinAvenueInfo *info =
         JoinAvenue_GetInfo(SaveControl_GetJoinAvenue(GameData_GetSaveControl(FieldScriptEnv_GetGameData(env))));
@@ -338,9 +338,9 @@ BOOL ScriptCommand_Word_WordSetLoadJoinAvenueName(VM *vm, FieldScriptEnv *env) {
     u8 index = VM_Read8(vm);
 
     JoinAvenue_GetParam(info, JOIN_AVE_INFO_NAME, name);
-    strBuf = GFL_StrBufCreate(21, heapId);
-    GFL_StrBufLoadString(strBuf, name);
-    GFL_WordSetSetStrbuf(wordSet, index, strBuf, 2, 1, 2);
-    GFL_StrBufFree(strBuf);
+    stringBuf = GFL_StringBufCreate(21, heapId);
+    GFL_StringBufLoadString(stringBuf, name);
+    GFL_WordSetSetStringBuffer(wordSet, index, stringBuf, 2, 1, 2);
+    GFL_StringBufFree(stringBuf);
     return FALSE;
 }

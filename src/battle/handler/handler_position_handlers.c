@@ -156,7 +156,7 @@ static void HandlerPositionLunarDance(BattleEventItem *item, BtlServerFlow *flow
     if (needsHeal) {
         effect = BattleHandler_PushWork(flow, BATTLE_HANDLER_EFFECT_AT_POSITION, monId);
         effect->effect = 0x280;
-        effect->pos1 = pos;
+        effect->position1 = pos;
         effect->pos2 = 6;
         effect->hideMessageWindow = 1;
         BattleHandler_StringSetup(&effect->string, 2, 0x2b6);
@@ -224,7 +224,7 @@ static void HandlerPositionHealingWish(BattleEventItem *item, BtlServerFlow *flo
     if (needsHeal) {
         effect = BattleHandler_PushWork(flow, BATTLE_HANDLER_EFFECT_AT_POSITION, monId);
         effect->effect = 0x27f;
-        effect->pos1 = pos;
+        effect->position1 = pos;
         effect->pos2 = 6;
         BattleHandler_StringSetup(&effect->string, 2, 0x2b9);
         BattleHandler_AddArg(&effect->string, monId);

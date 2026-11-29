@@ -64,7 +64,7 @@ static const u32 sItemNames[] = {
 PokeListMenu *PokemonListMenu_Create(PokeListWork *wk) {
     PokeListMenu *menu = GFL_HeapAllocate(wk->heapId, sizeof(PokeListMenu), FALSE, "plist_menu.c", 99);
 
-    GFL_BGSysLoadNCLRDefault(getUINarcIdx(), 31, 0, 0x20, 0x40, wk->heapId);
+    GFL_BGSystemLoadNCLRDefault(getUINarcIdx(), 31, 0, 0x20, 0x40, wk->heapId);
     menu->charsFile = GFL_G2DIOReadBGNCGR(getUINarcIdx(), 32, FALSE, &menu->chars, wk->heapId);
     return menu;
 }
@@ -82,13 +82,13 @@ void PokemonListMenu_Open(PokeListWork *wk, PokeListMenu *menu, const u32 *items
     setup.heapId = wk->heapId;
     setup.itemCount = menu->count;
     setup.items = menu->entries;
-    setup.posType = APP_TASKMENU_POS_BOTTOM_RIGHT;
+    setup.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
     setup.x = 32;
     setup.y = 24;
     setup.width = 13;
     setup.height = 3;
     GCTX_HIDSetUsingTouch(wk->touch);
-    menu->taskMenu = AppTaskMenu_Create(&setup, wk->taskMenuRes);
+    menu->taskMenu = AppTaskMenu_Create(&setup, wk->taskMenuResource);
 }
 
 void PokemonListMenu_OpenYesNumber(PokeListWork *wk, PokeListMenu *menu) {
@@ -99,13 +99,13 @@ void PokemonListMenu_OpenYesNumber(PokeListWork *wk, PokeListMenu *menu) {
     setup.heapId = wk->heapId;
     setup.itemCount = menu->count;
     setup.items = menu->entries;
-    setup.posType = APP_TASKMENU_POS_BOTTOM_RIGHT;
+    setup.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
     setup.x = 32;
     setup.y = 18;
     setup.width = 8;
     setup.height = 3;
     GCTX_HIDSetUsingTouch(wk->touch);
-    menu->taskMenu = AppTaskMenu_Create(&setup, wk->taskMenuRes);
+    menu->taskMenu = AppTaskMenu_Create(&setup, wk->taskMenuResource);
 }
 
 void PokemonListMenu_Close(PokeListWork *wk, PokeListMenu *menu) {
@@ -113,7 +113,7 @@ void PokemonListMenu_Close(PokeListWork *wk, PokeListMenu *menu) {
 
     AppTaskMenu_Free(menu->taskMenu);
     for (i = 0; i < menu->count; i++) {
-        GFL_StrBufFree(menu->entries[i].str);
+        GFL_StringBufFree(menu->entries[i].str);
     }
     wk->touch = GCTX_HIDIsUsingTouch();
 }
@@ -127,7 +127,7 @@ u32 PokemonListMenu_GetPicked(PokeListWork *wk, PokeListMenu *menu) {
     if (AppTaskMenu_IsFlashFinished(menu->taskMenu) == FALSE) {
         return PARTY_LIST_MENU_NONE;
     }
-    return menu->items[AppTaskMenu_GetCursorPos(menu->taskMenu)];
+    return menu->items[AppTaskMenu_GetCursorPosition(menu->taskMenu)];
 }
 
 static void PokemonListMenu_SetItems(PokeListWork *wk, PokeListMenu *menu, const u32 *items) {
@@ -163,7 +163,7 @@ static void PokemonListMenu_SetItems(PokeListWork *wk, PokeListMenu *menu, const
             u8 slot;
 
             for (slot = 0; slot < 4; slot++) {
-                if (PokeParty_GetParam(wk->pkm, PKM_PARAM_MOVE1 + slot, NULL) != 0) {
+                if (PokemonParty_GetParam(wk->pkm, PKM_PARAM_MOVE1 + slot, NULL) != 0) {
                     menu->items[menu->count] = PARTY_LIST_MENU_MOVE1 + slot;
                     menu->count++;
                 }
@@ -256,13 +256,13 @@ static StrBuf *PokemonListMenu_GetItemName(PokeListWork *wk, PokeListMenu *menu,
     StrBuf *str;
 
     if (item >= PARTY_LIST_MENU_MOVE1 && item <= PARTY_LIST_MENU_MOVE1 + 3) {
-        u32 move = PokeParty_GetParam(wk->pkm, PKM_PARAM_MOVE1 + item - PARTY_LIST_MENU_MOVE1, NULL);
-        MsgData *moveNames = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_NAMES, wk->heapId);
+        u32 move = PokemonParty_GetParam(wk->pkm, PKM_PARAM_MOVE1 + item - PARTY_LIST_MENU_MOVE1, NULL);
+        MsgData *moveNames = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_NAMES, wk->heapId);
 
-        str = GFL_MsgDataLoadStrbufNew(moveNames, move);
-        GFL_MsgDataFree(moveNames);
+        str = GFL_MessageDataLoadStringBufferNew(moveNames, move);
+        GFL_MessageDataFree(moveNames);
     } else {
-        str = GFL_MsgDataLoadStrbufNew(wk->msgData, sItemNames[item]);
+        str = GFL_MessageDataLoadStringBufferNew(wk->msgData, sItemNames[item]);
     }
     return str;
 }
@@ -272,38 +272,38 @@ AppTaskMenuWin *PokemonListMenu_CreateButton(PokeListWork *wk, PokeListMenu *men
     AppTaskMenuItem item;
     AppTaskMenuWin *button;
 
-    item.str = GFL_MsgDataLoadStrbufNew(wk->msgData, msgId);
+    item.str = GFL_MessageDataLoadStringBufferNew(wk->msgData, msgId);
     item.color = 0x39e3;
     if (isBack == FALSE) {
         item.type = 0;
     } else {
         item.type = APP_TASKMENU_ITEM_RETURN;
     }
-    button = AppTaskMenuWin_Create(wk->taskMenuRes, &item, x, y, 10, wk->heapId);
-    GFL_StrBufFree(item.str);
+    button = AppTaskMenuWindow_Create(wk->taskMenuResource, &item, x, y, 10, wk->heapId);
+    GFL_StringBufFree(item.str);
     return button;
 }
 
 void PokemonListMenu_FreeButton(AppTaskMenuWin *button) {
     if (button != NULL) {
-        AppTaskMenuWin_Free(button);
+        AppTaskMenuWindow_Free(button);
     }
 }
 
 void PokemonListMenu_UpdateButton(AppTaskMenuWin *button) {
     if (button != NULL) {
-        AppTaskMenuWin_Update(button);
+        AppTaskMenuWindow_Update(button);
     }
 }
 
 void PokemonListMenu_SetButtonActive(AppTaskMenuWin *button, BOOL active) {
     if (button != NULL) {
-        AppTaskMenuWin_SetActive(button, active);
+        AppTaskMenuWindow_SetActive(button, active);
     }
 }
 
 void PokemonListMenu_SetButtonPressed(AppTaskMenuWin *button, BOOL pressed) {
     if (button != NULL) {
-        AppTaskMenuWin_SetFlashing(button, pressed);
+        AppTaskMenuWindow_SetFlashing(button, pressed);
     }
 }

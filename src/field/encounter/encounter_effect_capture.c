@@ -125,8 +125,8 @@ static GameEventReturnCode EncounterEffectCaptureFlash_Callback(GameEvent *event
         break;
     case FLASH_SEQUENCE_WAIT_CAPTURE:
         if (work->captured) {
-            GFL_BGSysSetBGPriority(0, 0);
-            GFL_BGSysSetBGPriority(2, 3);
+            GFL_BGSystemSetBGPriority(0, 0);
+            GFL_BGSystemSetBGPriority(2, 3);
             work->renderMode = Field_GetRenderMode(field);
             work->texBanks = GX_GetBankForTex();
             work->addedTexBank = FALSE;
@@ -141,11 +141,11 @@ static GameEventReturnCode EncounterEffectCaptureFlash_Callback(GameEvent *event
         }
         break;
     case FLASH_SEQUENCE_RUN_EFFECT:
-        GFL_BGSysSetBGEnabled(2, TRUE);
-        GFL_BGSysSetBGEnabled(0, TRUE);
+        GFL_BGSystemSetBGEnabled(2, TRUE);
+        GFL_BGSystemSetBGEnabled(0, TRUE);
         Field_SetRenderMode(field, 2);
         next = work->init(gsys);
-        work->effectWork = EncounterEffect_GetWorkArea(Field_GetEncEff(field));
+        work->effectWork = EncounterEffect_GetWorkArea(Field_GetEncounterEffect(field));
         GameEvent_ChainNext(event, next);
         (*state)++;
         break;
@@ -224,8 +224,8 @@ static GameEventReturnCode EncounterEffectCapture_Callback(GameEvent *event, u32
         break;
     case CAPTURE_SEQUENCE_WAIT_CAPTURE:
         if (work->captured) {
-            GFL_BGSysSetBGPriority(0, 0);
-            GFL_BGSysSetBGPriority(2, 3);
+            GFL_BGSystemSetBGPriority(0, 0);
+            GFL_BGSystemSetBGPriority(2, 3);
             work->renderMode = Field_GetRenderMode(field);
             work->texBanks = GX_GetBankForTex();
             work->addedTexBank = FALSE;
@@ -240,11 +240,11 @@ static GameEventReturnCode EncounterEffectCapture_Callback(GameEvent *event, u32
         }
         break;
     case CAPTURE_SEQUENCE_RUN_EFFECT:
-        GFL_BGSysSetBGEnabled(2, TRUE);
-        GFL_BGSysSetBGEnabled(0, TRUE);
+        GFL_BGSystemSetBGEnabled(2, TRUE);
+        GFL_BGSystemSetBGEnabled(0, TRUE);
         Field_SetRenderMode(field, 2);
         next = work->init(gsys);
-        work->effectWork = EncounterEffect_GetWorkArea(Field_GetEncEff(field));
+        work->effectWork = EncounterEffect_GetWorkArea(Field_GetEncounterEffect(field));
         GameEvent_ChainNext(event, next);
         (*state)++;
         break;

@@ -46,17 +46,19 @@ static void PokestarBookBG_Init(PokestarBookBG *bg, HeapID heapId);
 static void PokestarBookBG_Free(PokestarBookBG *bg);
 static void PokestarBookBG_Update(PokestarBookBG *bg);
 static void PokestarBookBG_VBlank(PokestarBookBG *bg);
-static void PokestarBookCellActor_Init(PokestarBookCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+static void PokestarBookCellActor_Init(PokestarBookCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
                                        HeapID heapId);
 static void PokestarBookCellActor_Free(PokestarBookCellActor *cellActor);
 static void PokestarBookCellActor_Update(PokestarBookCellActor *cellActor);
 static void PokestarBookCellActor_VBlank(PokestarBookCellActor *cellActor);
 static CellActorUnit *PokestarBookCellActor_GetUnit(PokestarBookCellActor *cellActor);
 
-static const BGSysLCDConfig sPokestarBookLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
-static const ClActSysSetup sPokestarBookCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const BGSystemLCDConfig sPokestarBookLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                          GX_BG0_AS_2D };
+static const CellActorSystemSetup sPokestarBookCellActorSetup = { 0, 0,  0,  512, 4,  124, 4, 124,
+                                                                  0, 32, 32, 32,  32, 16,  16 };
 
-static const BGSysVRAMConfig sPokestarBookVRAMConfig = {
+static const BGSystemVRAMConfig sPokestarBookVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -114,12 +116,12 @@ PokestarBookGraphic *PokestarBookGraphic_Create(u32 layout, HeapID heapId) {
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sPokestarBookVRAMConfig);
-    GFL_BGSysSetDisplayLayout(layout);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sPokestarBookVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(layout);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     PokestarBookBG_Init(&graphic->bg, heapId);
     PokestarBookCellActor_Init(&graphic->cellActor, &sPokestarBookVRAMConfig, heapId);
@@ -169,13 +171,14 @@ static void PokestarBookBG_Init(PokestarBookBG *bg, HeapID heapId) {
     u32 i;
 
     MI_CpuFill8(bg, 0, sizeof(PokestarBookBG));
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sPokestarBookLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sPokestarBookLCDConfig);
     for (i = 0; i < NELEMS(sPokestarBookBGSetups); i++) {
-        GFL_BGSysCreateBG(sPokestarBookBGSetups[i].bg, &sPokestarBookBGSetups[i].setup, sPokestarBookBGSetups[i].mode);
-        GFL_BGSysClearBG(sPokestarBookBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sPokestarBookBGSetups[i].bg, sPokestarBookBGSetups[i].enabled);
+        GFL_BGSystemCreateBG(sPokestarBookBGSetups[i].bg, &sPokestarBookBGSetups[i].setup,
+                             sPokestarBookBGSetups[i].mode);
+        GFL_BGSystemClearBG(sPokestarBookBGSetups[i].bg);
+        GFL_BGSystemSetBGEnabled(sPokestarBookBGSetups[i].bg, sPokestarBookBGSetups[i].enabled);
     }
 }
 
@@ -183,10 +186,10 @@ static void PokestarBookBG_Free(PokestarBookBG *bg) {
     u32 i;
 
     for (i = 0; i < NELEMS(sPokestarBookBGSetups); i++) {
-        GFL_BGSysReleaseBG(sPokestarBookBGSetups[i].bg);
+        GFL_BGSystemReleaseBG(sPokestarBookBGSetups[i].bg);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     MI_CpuFill8(bg, 0, sizeof(PokestarBookBG));
 }
 
@@ -194,31 +197,31 @@ static void PokestarBookBG_Update(PokestarBookBG *bg) {
 }
 
 static void PokestarBookBG_VBlank(PokestarBookBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
-static void PokestarBookCellActor_Init(PokestarBookCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+static void PokestarBookCellActor_Init(PokestarBookCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
                                        HeapID heapId) {
     MI_CpuFill8(cellActor, 0, sizeof(PokestarBookCellActor));
-    ClActSys_Create(&sPokestarBookCellActorSetup, vramConfig, heapId);
-    cellActor->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(cellActor->unit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&sPokestarBookCellActorSetup, vramConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(128, 0, heapId);
+    CellActorUnit_UseSystemRenderer(cellActor->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void PokestarBookCellActor_Free(PokestarBookCellActor *cellActor) {
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(PokestarBookCellActor));
 }
 
 static void PokestarBookCellActor_Update(PokestarBookCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void PokestarBookCellActor_VBlank(PokestarBookCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static CellActorUnit *PokestarBookCellActor_GetUnit(PokestarBookCellActor *cellActor) {

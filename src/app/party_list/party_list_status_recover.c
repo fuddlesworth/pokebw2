@@ -66,7 +66,7 @@ BOOL StatusRecover_CanUseItem(PartyPkm *pkm, u16 item, u16 pos, u32 heapId) {
         return TRUE;
     }
 
-    hp = PokeParty_GetParam(pkm, PKM_PARAM_HP, NULL);
+    hp = PokemonParty_GetParam(pkm, PKM_PARAM_HP, NULL);
     if ((PML_ItemGetParam(data, ITEM_PARAM_REVIVE) != 0 || PML_ItemGetParam(data, ITEM_PARAM_REVIVE_ALL) != 0) &&
         PML_ItemGetParam(data, ITEM_PARAM_LEVEL_UP) == 0) {
         if (hp == 0) {
@@ -74,47 +74,47 @@ BOOL StatusRecover_CanUseItem(PartyPkm *pkm, u16 item, u16 pos, u32 heapId) {
             return TRUE;
         }
     } else if (PML_ItemGetParam(data, ITEM_PARAM_HP_RESTORE) != 0 && hp != 0 &&
-               hp < PokeParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL)) {
+               hp < PokemonParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL)) {
         GFL_HeapFree(data);
         return TRUE;
     }
 
-    if (PML_ItemGetParam(data, ITEM_PARAM_LEVEL_UP) != 0 && PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL) < 100) {
+    if (PML_ItemGetParam(data, ITEM_PARAM_LEVEL_UP) != 0 && PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL) < 100) {
         GFL_HeapFree(data);
         return TRUE;
     }
 
     if ((PML_ItemGetParam(data, ITEM_PARAM_PP_UP) != 0 || PML_ItemGetParam(data, ITEM_PARAM_PP_MAX) != 0) &&
-        PokeParty_GetParam(pkm, PKM_PARAM_MOVE1_PP_UP + pos, NULL) < 3 &&
-        PML_MoveGetMaxPP(PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + pos, NULL), 0) >= 5) {
+        PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1_PP_UP + pos, NULL) < 3 &&
+        PML_MoveGetMaxPP(PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + pos, NULL), 0) >= 5) {
         GFL_HeapFree(data);
         return TRUE;
     }
 
-    if (PML_ItemGetParam(data, ITEM_PARAM_PP_RESTORE) != 0 && PokeParty_CheckPPNeedsReplenish(pkm, pos) == TRUE) {
+    if (PML_ItemGetParam(data, ITEM_PARAM_PP_RESTORE) != 0 && PokemonParty_CheckPPNeedsReplenish(pkm, pos) == TRUE) {
         GFL_HeapFree(data);
         return TRUE;
     }
     if (PML_ItemGetParam(data, ITEM_PARAM_PP_RESTORE_ALL) != 0) {
         for (i = 0; i < 4; i++) {
-            if (PokeParty_CheckPPNeedsReplenish(pkm, i) == TRUE) {
+            if (PokemonParty_CheckPPNeedsReplenish(pkm, i) == TRUE) {
                 GFL_HeapFree(data);
                 return TRUE;
             }
         }
     }
 
-    hpEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP, NULL);
-    atkEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 1, NULL);
-    defEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 2, NULL);
-    speedEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 3, NULL);
-    specialAtkEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 4, NULL);
-    specialDefEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 5, NULL);
+    hpEffort = PokemonParty_GetParam(pkm, PKM_PARAM_EV_HP, NULL);
+    atkEffort = PokemonParty_GetParam(pkm, PKM_PARAM_EV_HP + 1, NULL);
+    defEffort = PokemonParty_GetParam(pkm, PKM_PARAM_EV_HP + 2, NULL);
+    speedEffort = PokemonParty_GetParam(pkm, PKM_PARAM_EV_HP + 3, NULL);
+    specialAtkEffort = PokemonParty_GetParam(pkm, PKM_PARAM_EV_HP + 4, NULL);
+    specialDefEffort = PokemonParty_GetParam(pkm, PKM_PARAM_EV_HP + 5, NULL);
     noLimit = PML_ItemGetParam(data, ITEM_PARAM_FRIENDSHIP_UP_1);
 
     if (PML_ItemGetParam(data, ITEM_PARAM_HP_EV_UP) != 0) {
         effort = PML_ItemGetParam(data, ITEM_PARAM_HP_EV);
-        if (effort > 0 && PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_SHEDINJA) {
+        if (effort > 0 && PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_SHEDINJA) {
             if ((hpEffort < 100 || noLimit != 0) && hpEffort < 255 &&
                 hpEffort + atkEffort + defEffort + speedEffort + specialAtkEffort + specialDefEffort < 510) {
                 GFL_HeapFree(data);
@@ -188,8 +188,8 @@ BOOL StatusRecover_CanUseItem(PartyPkm *pkm, u16 item, u16 pos, u32 heapId) {
             }
         }
     }
-    if (PML_ItemGetParam(data, ITEM_PARAM_SP_ATTACK_EV_UP) != 0) {
-        effort = PML_ItemGetParam(data, ITEM_PARAM_SP_ATTACK_EV);
+    if (PML_ItemGetParam(data, ITEM_PARAM_SPECIAL_ATTACK_EV_UP) != 0) {
+        effort = PML_ItemGetParam(data, ITEM_PARAM_SPECIAL_ATTACK_EV);
         if (effort > 0) {
             if ((specialAtkEffort < 100 || noLimit != 0) && specialAtkEffort < 255 &&
                 hpEffort + atkEffort + defEffort + speedEffort + specialAtkEffort + specialDefEffort < 510) {
@@ -207,8 +207,8 @@ BOOL StatusRecover_CanUseItem(PartyPkm *pkm, u16 item, u16 pos, u32 heapId) {
             }
         }
     }
-    if (PML_ItemGetParam(data, ITEM_PARAM_SP_DEFENSE_EV_UP) != 0) {
-        effort = PML_ItemGetParam(data, ITEM_PARAM_SP_DEFENSE_EV);
+    if (PML_ItemGetParam(data, ITEM_PARAM_SPECIAL_DEFENSE_EV_UP) != 0) {
+        effort = PML_ItemGetParam(data, ITEM_PARAM_SPECIAL_DEFENSE_EV);
         if (effort > 0) {
             if ((specialDefEffort < 100 || noLimit != 0) && specialDefEffort < 255 &&
                 hpEffort + atkEffort + defEffort + speedEffort + specialAtkEffort + specialDefEffort < 510) {
@@ -259,7 +259,7 @@ BOOL StatusRecover_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 hea
     }
 
     hasEffect = FALSE;
-    status = PokeParty_GetParam(pkm, PKM_PARAM_STATUS, NULL);
+    status = PokemonParty_GetParam(pkm, PKM_PARAM_STATUS, NULL);
     newStatus = status;
     if (PML_ItemGetParam(data, ITEM_PARAM_SLEEP_HEAL) != 0) {
         newStatus = 0;
@@ -282,12 +282,12 @@ BOOL StatusRecover_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 hea
         hasEffect = TRUE;
     }
     if (status != newStatus) {
-        PokeParty_SetParam(pkm, PKM_PARAM_STATUS, newStatus);
+        PokemonParty_SetParam(pkm, PKM_PARAM_STATUS, newStatus);
         changed = TRUE;
     }
 
-    hp = PokeParty_GetParam(pkm, PKM_PARAM_HP, NULL);
-    maxHp = PokeParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL);
+    hp = PokemonParty_GetParam(pkm, PKM_PARAM_HP, NULL);
+    maxHp = PokemonParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL);
     if ((PML_ItemGetParam(data, ITEM_PARAM_REVIVE) != 0 || PML_ItemGetParam(data, ITEM_PARAM_REVIVE_ALL) != 0) &&
         PML_ItemGetParam(data, ITEM_PARAM_LEVEL_UP) == 0) {
         if (hp == 0) {
@@ -303,16 +303,16 @@ BOOL StatusRecover_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 hea
         hasEffect = TRUE;
     }
 
-    level = PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+    level = PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
     if (PML_ItemGetParam(data, ITEM_PARAM_LEVEL_UP) != 0) {
         if (level < 100) {
-            PokeParty_SetParam(pkm, PKM_PARAM_EXP,
-                               PML_UtilGetPkmLvExp(PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL),
-                                                   PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL), level + 1));
-            PokeParty_RecalcStats(pkm);
+            PokemonParty_SetParam(pkm, PKM_PARAM_EXP,
+                                  PML_UtilGetPkmLvExp(PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL),
+                                                      PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL), level + 1));
+            PokemonParty_RecalcStats(pkm);
             // A fainted Pokémon gets back the HP its maximum rose by
             if (hp == 0) {
-                u32 newMaxHp = PokeParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL);
+                u32 newMaxHp = PokemonParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL);
 
                 StatusRecover_RestoreHp(pkm, hp, newMaxHp, newMaxHp - maxHp);
             }
@@ -338,30 +338,30 @@ BOOL StatusRecover_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 hea
     }
 
     if (PML_ItemGetParam(data, ITEM_PARAM_PP_RESTORE) != 0) {
-        if (PokeParty_AddPP(pkm, pos, PML_ItemGetParam(data, ITEM_PARAM_PP_RESTORE_AMOUNT)) == TRUE) {
+        if (PokemonParty_AddPP(pkm, pos, PML_ItemGetParam(data, ITEM_PARAM_PP_RESTORE_AMOUNT)) == TRUE) {
             changed = TRUE;
         }
         hasEffect = TRUE;
     } else if (PML_ItemGetParam(data, ITEM_PARAM_PP_RESTORE_ALL) != 0) {
         for (i = 0; i < 4; i++) {
-            if (PokeParty_AddPP(pkm, i, PML_ItemGetParam(data, ITEM_PARAM_PP_RESTORE_AMOUNT)) == TRUE) {
+            if (PokemonParty_AddPP(pkm, i, PML_ItemGetParam(data, ITEM_PARAM_PP_RESTORE_AMOUNT)) == TRUE) {
                 changed = TRUE;
             }
         }
         hasEffect = TRUE;
     }
 
-    hpEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP, NULL);
-    atkEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 1, NULL);
-    defEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 2, NULL);
-    speedEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 3, NULL);
-    specialAtkEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 4, NULL);
-    specialDefEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 5, NULL);
+    hpEffort = PokemonParty_GetParam(pkm, PKM_PARAM_EV_HP, NULL);
+    atkEffort = PokemonParty_GetParam(pkm, PKM_PARAM_EV_HP + 1, NULL);
+    defEffort = PokemonParty_GetParam(pkm, PKM_PARAM_EV_HP + 2, NULL);
+    speedEffort = PokemonParty_GetParam(pkm, PKM_PARAM_EV_HP + 3, NULL);
+    specialAtkEffort = PokemonParty_GetParam(pkm, PKM_PARAM_EV_HP + 4, NULL);
+    specialDefEffort = PokemonParty_GetParam(pkm, PKM_PARAM_EV_HP + 5, NULL);
     noLimit = PML_ItemGetParam(data, ITEM_PARAM_FRIENDSHIP_UP_1);
 
     if (PML_ItemGetParam(data, ITEM_PARAM_HP_EV_UP) != 0) {
         add = PML_ItemGetParam(data, ITEM_PARAM_HP_EV);
-        if (add > 0 && PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) == SPECIES_SHEDINJA) {
+        if (add > 0 && PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) == SPECIES_SHEDINJA) {
             GFL_HeapFree(data);
             return FALSE;
         }
@@ -369,8 +369,8 @@ BOOL StatusRecover_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 hea
             hpEffort, atkEffort + defEffort + speedEffort + specialAtkEffort + specialDefEffort, add, noLimit);
         if (effort != -1) {
             hpEffort = effort;
-            PokeParty_SetParam(pkm, PKM_PARAM_EV_HP, hpEffort);
-            PokeParty_RecalcStats(pkm);
+            PokemonParty_SetParam(pkm, PKM_PARAM_EV_HP, hpEffort);
+            PokemonParty_RecalcStats(pkm);
             changed = TRUE;
         }
         if (add > 0) {
@@ -384,8 +384,8 @@ BOOL StatusRecover_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 hea
 
         if (effort != -1) {
             atkEffort = effort;
-            PokeParty_SetParam(pkm, PKM_PARAM_EV_HP + 1, atkEffort);
-            PokeParty_RecalcStats(pkm);
+            PokemonParty_SetParam(pkm, PKM_PARAM_EV_HP + 1, atkEffort);
+            PokemonParty_RecalcStats(pkm);
             changed = TRUE;
         }
         if (add > 0) {
@@ -399,8 +399,8 @@ BOOL StatusRecover_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 hea
 
         if (effort != -1) {
             defEffort = effort;
-            PokeParty_SetParam(pkm, PKM_PARAM_EV_HP + 2, defEffort);
-            PokeParty_RecalcStats(pkm);
+            PokemonParty_SetParam(pkm, PKM_PARAM_EV_HP + 2, defEffort);
+            PokemonParty_RecalcStats(pkm);
             changed = TRUE;
         }
         if (add > 0) {
@@ -414,38 +414,38 @@ BOOL StatusRecover_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 hea
 
         if (effort != -1) {
             speedEffort = effort;
-            PokeParty_SetParam(pkm, PKM_PARAM_EV_HP + 3, speedEffort);
-            PokeParty_RecalcStats(pkm);
+            PokemonParty_SetParam(pkm, PKM_PARAM_EV_HP + 3, speedEffort);
+            PokemonParty_RecalcStats(pkm);
             changed = TRUE;
         }
         if (add > 0) {
             hasEffect = TRUE;
         }
     }
-    if (PML_ItemGetParam(data, ITEM_PARAM_SP_ATTACK_EV_UP) != 0) {
-        add = PML_ItemGetParam(data, ITEM_PARAM_SP_ATTACK_EV);
+    if (PML_ItemGetParam(data, ITEM_PARAM_SPECIAL_ATTACK_EV_UP) != 0) {
+        add = PML_ItemGetParam(data, ITEM_PARAM_SPECIAL_ATTACK_EV);
         effort = StatusRecover_AddEffort(
             specialAtkEffort, hpEffort + atkEffort + defEffort + speedEffort + specialDefEffort, add, noLimit);
 
         if (effort != -1) {
             specialAtkEffort = effort;
-            PokeParty_SetParam(pkm, PKM_PARAM_EV_HP + 4, specialAtkEffort);
-            PokeParty_RecalcStats(pkm);
+            PokemonParty_SetParam(pkm, PKM_PARAM_EV_HP + 4, specialAtkEffort);
+            PokemonParty_RecalcStats(pkm);
             changed = TRUE;
         }
         if (add > 0) {
             hasEffect = TRUE;
         }
     }
-    if (PML_ItemGetParam(data, ITEM_PARAM_SP_DEFENSE_EV_UP) != 0) {
-        add = PML_ItemGetParam(data, ITEM_PARAM_SP_DEFENSE_EV);
+    if (PML_ItemGetParam(data, ITEM_PARAM_SPECIAL_DEFENSE_EV_UP) != 0) {
+        add = PML_ItemGetParam(data, ITEM_PARAM_SPECIAL_DEFENSE_EV);
         effort = StatusRecover_AddEffort(
             specialDefEffort, hpEffort + atkEffort + defEffort + speedEffort + specialAtkEffort, add, noLimit);
 
         if (effort != -1) {
             specialDefEffort = effort;
-            PokeParty_SetParam(pkm, PKM_PARAM_EV_HP + 5, specialDefEffort);
-            PokeParty_RecalcStats(pkm);
+            PokemonParty_SetParam(pkm, PKM_PARAM_EV_HP + 5, specialDefEffort);
+            PokemonParty_RecalcStats(pkm);
             changed = TRUE;
         }
         if (add > 0) {
@@ -458,7 +458,7 @@ BOOL StatusRecover_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 hea
         return FALSE;
     }
 
-    friendship = PokeParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL);
+    friendship = PokemonParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL);
     if (friendship < 100) {
         if (PML_ItemGetParam(data, ITEM_PARAM_FRIENDSHIP_UP_2) != 0) {
             StatusRecover_ChangeFriendship(pkm, friendship, PML_ItemGetParam(data, ITEM_PARAM_FRIENDSHIP_1), item,
@@ -493,15 +493,15 @@ static BOOL StatusRecover_PPUp(PartyPkm *pkm, u32 slot, u32 count) {
     u16 move;
     u32 maxPP;
 
-    ppUp = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1_PP_UP + slot, NULL);
+    ppUp = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1_PP_UP + slot, NULL);
     if (ppUp == 3) {
         return FALSE;
     }
-    move = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + slot, NULL);
+    move = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + slot, NULL);
     if (PML_MoveGetMaxPP(move, 0) < 5) {
         return FALSE;
     }
-    pp = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1_PP + slot, NULL);
+    pp = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1_PP + slot, NULL);
     maxPP = PML_MoveGetMaxPP(move, ppUp);
     if (ppUp + count > 3) {
         ppUp = 3;
@@ -509,8 +509,8 @@ static BOOL StatusRecover_PPUp(PartyPkm *pkm, u32 slot, u32 count) {
         ppUp = ppUp + count;
     }
     pp = pp + PML_MoveGetMaxPP(move, ppUp) - maxPP;
-    PokeParty_SetParam(pkm, PKM_PARAM_MOVE1_PP_UP + slot, ppUp);
-    PokeParty_SetParam(pkm, PKM_PARAM_MOVE1_PP + slot, pp);
+    PokemonParty_SetParam(pkm, PKM_PARAM_MOVE1_PP_UP + slot, ppUp);
+    PokemonParty_SetParam(pkm, PKM_PARAM_MOVE1_PP + slot, pp);
     return TRUE;
 }
 
@@ -529,7 +529,7 @@ static void StatusRecover_RestoreHp(PartyPkm *pkm, u32 hp, u32 maxHp, u32 amount
     if (hp > maxHp) {
         hp = maxHp;
     }
-    PokeParty_SetParam(pkm, PKM_PARAM_HP, hp);
+    PokemonParty_SetParam(pkm, PKM_PARAM_HP, hp);
 }
 
 // The effort value after adding add, within 0 to 255, 100 unless noLimit is set, and 510 for all of them with the
@@ -561,7 +561,7 @@ static s32 StatusRecover_AddEffort(s32 effort, s32 total, s32 add, s32 noLimit) 
 
 // Whether the item raises the Pokémon's friendship, by the amount for its range
 static BOOL StatusRecover_CanChangeFriendship(PartyPkm *pkm, ItemData *data) {
-    s32 friendship = PokeParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL);
+    s32 friendship = PokemonParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL);
 
     if (friendship >= 255) {
         return FALSE;
@@ -597,6 +597,6 @@ static BOOL StatusRecover_ChangeFriendship(PartyPkm *pkm, s32 friendship, s32 ad
     if (friendship == 0 && add < 0) {
         return FALSE;
     }
-    FriendshipManagerCalcItem(pkm, item, zoneId, heapId);
+    FriendshipManagerCalculationItem(pkm, item, zoneId, heapId);
     return TRUE;
 }

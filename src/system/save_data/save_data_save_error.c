@@ -90,7 +90,7 @@ static void displaySavegameError(u32 message) {
     G2_BG1Mosaic(FALSE);
     G2_SetBG1Offset(0, 0);
     G2_BlendNone();
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     GXS_DispOn();
     *(vu16 *)HW_DB_BG_PLTT = GX_RGB(10, 23, 31);
     displayLightBlueErrorWindow();
@@ -108,21 +108,21 @@ static void displayLightBlueErrorWindow(void) {
 
     MIi_CpuClear32(0, G2_GetBG1CharPtr(), 0x4000);
 
-    file = GFL_ArcSysReadHeapNewLZ(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRA_CHAR, FALSE, HEAPID_SAVEDATA);
+    file = GFL_ArcSystemReadHeapNewLZ(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRAPHIC_CHAR, FALSE, HEAPID_SAVEDATA);
     if (NNS_G2dGetUnpackedBGCharacterData(file, &chars)) {
         DC_FlushRange(chars->pRawData, chars->szByte);
         MI_CpuCopy16(chars->pRawData, G2_GetBG1CharPtr(), chars->szByte);
     }
     GFL_HeapFree(file);
 
-    file = GFL_ArcSysReadHeapNewLZ(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRA_SCRN, FALSE, HEAPID_SAVEDATA);
+    file = GFL_ArcSystemReadHeapNewLZ(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRAPHIC_SCRN, FALSE, HEAPID_SAVEDATA);
     if (NNS_G2dGetUnpackedScreenData(file, &screen)) {
         DC_FlushRange(screen->rawData, screen->szByte);
         MI_CpuCopy16(screen->rawData, G2_GetBG1ScrPtr(), screen->szByte);
     }
     GFL_HeapFree(file);
 
-    file = GFL_ArcSysReadHeapNewLZ(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRA_PLTT, FALSE, HEAPID_SAVEDATA);
+    file = GFL_ArcSystemReadHeapNewLZ(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRAPHIC_PLTT, FALSE, HEAPID_SAVEDATA);
     NNS_G2dGetUnpackedPaletteCompressInfo(file, &compressInfo);
     if (NNS_G2dGetUnpackedPaletteData(file, &palette)) {
         DC_FlushRange(palette->pRawData, 0x20);
@@ -155,11 +155,11 @@ static void loadDisplayPositionFont(u32 message) {
     bitmap = GFL_BitmapWrapVRAM((u8 *)G2_GetBG1CharPtr() + FIRST_TEXT_TILE * TILE_SIZE, TEXT_WIDTH, TEXT_HEIGHT,
                                 TILE_SIZE, HEAPID_SAVEDATA);
     font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_SAVEDATA);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_FILE_SAVE_ERROR, HEAPID_SAVEDATA);
-    str = GFL_MsgDataLoadStrbufNew(msgData, message);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_FILE_SAVE_ERROR, HEAPID_SAVEDATA);
+    str = GFL_MessageDataLoadStringBufferNew(msgData, message);
     GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, str, font, PRINT_COLOR(4, 11, TEXT_BACKGROUND));
-    GFL_StrBufFree(str);
-    GFL_MsgDataFree(msgData);
+    GFL_StringBufFree(str);
+    GFL_MessageDataFree(msgData);
     GFL_FontFree(font);
     GFL_BitmapFree(bitmap);
 }

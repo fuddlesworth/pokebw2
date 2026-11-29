@@ -21,8 +21,8 @@ StaActScriptSys *StageScript_InitSystem(HeapID heapId, StaActing *stage) {
 
     sys->heapId = heapId;
     sys->stage = stage;
-    sys->tcbWork = GFL_HeapAllocate(sys->heapId, GFL_TCBMgrCalcAllocSize(16), FALSE, "sta_act_script.c", 67);
-    sys->tcbMgr = GFL_TCBMgrCreate(16, sys->tcbWork);
+    sys->tcbWork = GFL_HeapAllocate(sys->heapId, GFL_TCBManagerCalculationAllocSize(16), FALSE, "sta_act_script.c", 67);
+    sys->tcbMgr = GFL_TCBManagerCreate(16, sys->tcbWork);
     NNS_FndInitList(&sys->tasks, 0);
     for (i = 0; i < STA_SCRIPT_MAX; i++) {
         sys->scripts[i] = NULL;
@@ -52,7 +52,7 @@ void StageScript_TermSystem(StaActScriptSys *sys) {
         StageScript_DelTask(sys, task);
         task = next;
     }
-    GFL_TCBMgrDelete(sys->tcbMgr);
+    GFL_TCBManagerDelete(sys->tcbMgr);
     GFL_HeapFree(sys->tcbWork);
     GFL_HeapFree(sys);
 }
@@ -84,7 +84,7 @@ void StageScript_UpdateSystem(StaActScriptSys *sys) {
                 }
             }
         }
-        GFL_TCBMgrUpdate(sys->tcbMgr);
+        GFL_TCBManagerUpdate(sys->tcbMgr);
     }
 }
 
@@ -153,10 +153,10 @@ u8 StageScript_GetScriptNumber(StaActScriptSys *sys) {
     return count;
 }
 
-StageScriptTask *StageScript_AddTask(StaActScriptSys *sys, TCBFunc func, void *work, u32 priority) {
+StageScriptTask *StageScript_AddTask(StaActScriptSys *sys, TCBFunction func, void *work, u32 priority) {
     StageScriptTask *task = GFL_HeapAllocate(sys->heapId, sizeof(StageScriptTask), FALSE, "sta_act_script.c", 277);
 
-    task->tcb = GFL_TCBMgrAddTask(sys->tcbMgr, func, work, priority);
+    task->tcb = GFL_TCBManagerAddTask(sys->tcbMgr, func, work, priority);
     if (task->tcb != NULL) {
         task->work = work;
         NNS_FndAppendListObject(&sys->tasks, task);

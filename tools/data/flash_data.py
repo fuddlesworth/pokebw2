@@ -6,8 +6,8 @@ builds ARCID_MAPEFF_SKILL_TBL (a/1/4/9) from it, which the build does.
     flash_data.py pack res/field/flash ARCHIVE
 
 The archive's one file is a table of zones and their Flash flags (ZoneValue), which GetZoneFlashFlags looks a zone up
-in (zonedata.c), 0 for a zone it doesn't list: whether Flash can be used there (FLD_FLASH_ALLOW), which
-GameData_UpdateFlashStatus turns into FLD_FLASH_ACTIVE once it has been, and FLD_FLASH_ACTIVE itself, which no zone
+in (zonedata.c), 0 for a zone it doesn't list: whether Flash can be used there (FIELD_FLASH_ALLOW), which
+GameData_UpdateFlashStatus turns into FIELD_FLASH_ACTIVE once it has been, and FIELD_FLASH_ACTIVE itself, which no zone
 has. A zone with neither forgets that Flash was used (ZoneChange_OnMapChange). Zones are their ZONE_* constants.
 
 Both versions have the same file. flash.schema.json describes the fields.
@@ -23,7 +23,7 @@ from tools.data.narc import read_narc, write_narc  # noqa: E402
 
 ARCHIVE = "a/1/4/9"
 ENTRY = struct.Struct("<HH")  # ZoneValue
-FLAGS = {"allow": 0x1, "active": 0x2}  # FLD_FLASH_ALLOW, FLD_FLASH_ACTIVE in include/field/field_status.h
+FLAGS = {"allow": 0x1, "active": 0x2}  # FIELD_FLASH_ALLOW, FIELD_FLASH_ACTIVE in include/field/field_status.h
 
 
 def dump(files: Path, output: Path):
@@ -33,7 +33,7 @@ def dump(files: Path, output: Path):
     zones = []
     for zone, flags in ENTRY.iter_unpack(members[0]):
         if flags & ~sum(FLAGS.values()):
-            raise ValueError(f"a zone's Flash flags {flags:#x} aren't FLD_FLASH_ALLOW and FLD_FLASH_ACTIVE")
+            raise ValueError(f"a zone's Flash flags {flags:#x} aren't FIELD_FLASH_ALLOW and FIELD_FLASH_ACTIVE")
         zones.append({"zone": name("ZONE_", zone), **{key: bool(flags & bit) for key, bit in FLAGS.items()}})
     write(output / "flash.json", {"$schema": "flash.schema.json", "zones": zones})
     print(f"wrote {len(zones)} zones to {output / 'flash.json'}")

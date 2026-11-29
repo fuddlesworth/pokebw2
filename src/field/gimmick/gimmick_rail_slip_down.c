@@ -77,7 +77,7 @@ RailSlipdown *RailSlipdown_Create(GameSystem *gsys, Field *field, FieldActor *ac
     FieldActor_SetMapAttributeDisabled(work->actor, TRUE);
     SetActorCollisionEnabled(work->actor, FALSE);
     DisableActorMovement(work->actor);
-    work->task = GFL_TCBMgrAddTask(Field_GetTCBManager(field), RailSlipdown_Task, work, 0);
+    work->task = GFL_TCBManagerAddTask(Field_GetTCBManager(field), RailSlipdown_Task, work, 0);
     return work;
 }
 
@@ -138,13 +138,13 @@ static void RailSlipdown_Task(TCB *tcb, void *data) {
         if (!(GetTileFlags(FieldNoGridMapper_GetTileAtPosition(work->mapper, &railPos)) & 1)) {
             found = TRUE;
         }
-        railPos.posSide += 2;
-        if (railPos.posSide > maxSide) {
-            railPos.posSide = maxSide;
+        railPos.positionSide += 2;
+        if (railPos.positionSide > maxSide) {
+            railPos.positionSide = maxSide;
         }
-        count = maxSide + railPos.posSide;
+        count = maxSide + railPos.positionSide;
         for (i = 0; i < count; i++) {
-            railPos.posSide--;
+            railPos.positionSide--;
             if (GetTileFlags(FieldNoGridMapper_GetTileAtPosition(work->mapper, &railPos)) & 1) {
                 break;
             }
@@ -156,7 +156,7 @@ static void RailSlipdown_Task(TCB *tcb, void *data) {
             return;
         }
 
-        FieldRailSystem_GetLocationPos(rail, &work->railPos, &work->end);
+        FieldRailSystem_GetLocationPosition(rail, &work->railPos, &work->end);
         VEC_Subtract(&work->end, &work->start, &diff);
         dist = VEC_Mag(&diff);
         VEC_Normalize(&diff, &diff);
@@ -202,7 +202,7 @@ static void RailSlipdown_Task(TCB *tcb, void *data) {
         work->state = SLIPDOWN_STATE_START;
         break;
     case SLIPDOWN_STATE_START:
-        GFL_SndSEPlay(SEQ_SE_FLD_92);
+        GFL_SoundSEPlay(SEQ_SE_FLD_92);
         work->state = SLIPDOWN_STATE_SLIDE;
         SetActorMovementFlag(work->actor, ACTOR_MOVEMENT_FLAG_HIDE_SHADOW);
         // fallthrough
@@ -246,7 +246,7 @@ static void RailSlipdown_Task(TCB *tcb, void *data) {
     case SLIPDOWN_STATE_END: {
         VecFx32 pos;
 
-        GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(SEQ_SE_FLD_92));
+        GFL_SoundPlayerStop(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_FLD_92));
         if (work->player != NULL) {
             FieldPlayer_SetRailPosition(work->player, &work->railPos);
             FieldPlayer_GetRailWorldPosition(work->player, &pos);

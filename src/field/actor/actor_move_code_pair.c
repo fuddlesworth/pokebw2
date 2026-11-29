@@ -214,8 +214,8 @@ static void FieldActorMove_StartPlayerTracking(FieldActor *actor, ActorFollowWor
     FieldActor *player = FindPlayerFieldActor(GetActorMModelSystem(actor));
 
     work->active = 1;
-    work->x = GetGPosX(player);
-    work->z = GetGPosZ(player);
+    work->x = GetGPositionX(player);
+    work->z = GetGPositionZ(player);
     work->unk6 = 0xff;
 }
 
@@ -223,8 +223,8 @@ static BOOL FieldActorMove_HasPlayerMoved(FieldActor *actor, ActorFollowWork *wo
     FieldActor *player = FindPlayerFieldActor(GetActorMModelSystem(actor));
 
     if (player != NULL) {
-        s32 x = GetGPosX(player);
-        s32 z = GetGPosZ(player);
+        s32 x = GetGPositionX(player);
+        s32 z = GetGPositionZ(player);
 
         if (x != work->x || z != work->z) {
             return TRUE;
@@ -236,14 +236,14 @@ static BOOL FieldActorMove_HasPlayerMoved(FieldActor *actor, ActorFollowWork *wo
 static void FieldActorMove_SavePlayerGridPosition(FieldActor *actor, ActorFollowWork *work) {
     FieldActor *player = FindPlayerFieldActor(GetActorMModelSystem(actor));
 
-    work->x = GetGPosX(player);
-    work->z = GetGPosZ(player);
+    work->x = GetGPositionX(player);
+    work->z = GetGPositionZ(player);
 }
 
 static u32 FieldActorMove_GetPlayerCopyActionCommand(FieldActor *actor) {
-    u16 acmd = FieldActor_GetActionCommand(FindPlayerFieldActor(GetActorMModelSystem(actor)));
+    u16 actionCommand = FieldActor_GetActionCommand(FindPlayerFieldActor(GetActorMModelSystem(actor)));
 
-    switch (acmd) {
+    switch (actionCommand) {
     case ACTION_COMMAND_DASH + DIR_UP:
         return ACTION_COMMAND_WALK_4F + DIR_UP;
     case ACTION_COMMAND_DASH + DIR_DOWN:
@@ -261,23 +261,24 @@ static u32 FieldActorMove_GetPlayerCopyActionCommand(FieldActor *actor) {
     case ACTION_COMMAND_DASH_UPHILL + DIR_RIGHT:
         return ACTION_COMMAND_WALK_UPHILL_4F + DIR_RIGHT;
     }
-    return acmd;
+    return actionCommand;
 }
 
 static BOOL FieldActorMove_StepToPlayerInitGrid(FieldActor *actor) {
     FieldActor *player = FindPlayerFieldActor(GetActorMModelSystem(actor));
-    s32 x = GetGPosX(actor);
-    s32 z = GetGPosZ(actor);
+    s32 x = GetGPositionX(actor);
+    s32 z = GetGPositionZ(actor);
     s32 playerInitX = FieldActor_GetInitGPositionX(player);
     s32 playerInitZ = FieldActor_GetInitGPositionZ(player);
-    u32 acmd;
+    u32 actionCommand;
 
     if (x != playerInitX || z != playerInitZ) {
-        acmd = FieldActorMove_GetPlayerCopyActionCommand(actor);
-        if (acmd == ACTION_COMMAND_NONE) {
+        actionCommand = FieldActorMove_GetPlayerCopyActionCommand(actor);
+        if (actionCommand == ACTION_COMMAND_NONE) {
             return FALSE;
         }
-        StartDirectionActionCommand(actor, GetDirFromPosToPos(x, z, playerInitX, playerInitZ), acmd);
+        StartDirectionActionCommand(actor, GetDirectionFromPositionToPosition(x, z, playerInitX, playerInitZ),
+                                    actionCommand);
         return TRUE;
     }
     return FALSE;
@@ -385,16 +386,16 @@ static BOOL FieldActorMove_UpdateFellowTracking(FieldActor *actor, ActorFollowWo
 
 static void FieldActorMove_StartFellowTracking(FieldActor *actor, ActorFollowWork *work, FieldActor *other) {
     work->active = 1;
-    work->x = GetGPosX(other);
-    work->z = GetGPosZ(other);
+    work->x = GetGPositionX(other);
+    work->z = GetGPositionZ(other);
     work->unk6 = 0xff;
     work->target = other;
 }
 
 static BOOL FieldActorMove_CanTurnToFellow(FieldActor *actor, ActorFollowWork *work) {
     FieldActor *target = work->target;
-    s32 x = GetGPosX(actor);
-    s32 z = GetGPosZ(actor);
+    s32 x = GetGPositionX(actor);
+    s32 z = GetGPositionZ(actor);
     s32 targetInitX = FieldActor_GetInitGPositionX(target);
     s32 targetInitZ = FieldActor_GetInitGPositionZ(target);
 
@@ -407,10 +408,10 @@ static BOOL FieldActorMove_CanTurnToFellow(FieldActor *actor, ActorFollowWork *w
 }
 
 static BOOL FieldActorMove_TurnToFellow(FieldActor *actor, ActorFollowWork *work) {
-    s32 x = GetGPosX(actor);
-    s32 z = GetGPosZ(actor);
-    s32 targetX = GetGPosX(work->target);
-    s32 targetZ = GetGPosZ(work->target);
+    s32 x = GetGPositionX(actor);
+    s32 z = GetGPositionZ(actor);
+    s32 targetX = GetGPositionX(work->target);
+    s32 targetZ = GetGPositionZ(work->target);
     s32 targetInitX = FieldActor_GetInitGPositionX(work->target);
     s32 targetInitZ = FieldActor_GetInitGPositionZ(work->target);
     s32 dir;
@@ -418,7 +419,7 @@ static BOOL FieldActorMove_TurnToFellow(FieldActor *actor, ActorFollowWork *work
     if (x == targetX && z == targetZ) {
         return FALSE;
     }
-    dir = GetDirFromPosToPos(x, z, targetInitX, targetInitZ);
+    dir = GetDirectionFromPositionToPosition(x, z, targetInitX, targetInitZ);
     x += GetDirectionVectorCompX(dir);
     z += GetDirectionVectorCompZ(dir);
     if (x != targetX || z != targetZ) {
@@ -580,9 +581,9 @@ void FieldActorMove_MoveFaceDirection(FieldActor *actor) {
 }
 
 static BOOL FieldActorMove_FaceDirectionTurnSelf(FieldActor *actor, ActorTurnWork *work) {
-    u32 dir = GetActorFaceDir(actor);
+    u32 dir = GetActorFaceDirection(actor);
 
-    StartDirectionActionCommand(actor, dir, ACMD_FACE);
+    StartDirectionActionCommand(actor, dir, ACTION_COMMAND_FACE);
     FieldActor_ClearMoving(actor);
     FieldActor_ClearMoveEnd(actor);
     work->state = FACE_DIRECTION_STEP_WAIT_TURN;
@@ -612,10 +613,10 @@ static BOOL FieldActorMove_FaceDirectionResolvePlayerDirection(FieldActor *actor
 }
 
 static BOOL FieldActorMove_FaceDirectionTurnPlayerDirection(FieldActor *actor, ActorTurnWork *work) {
-    u32 acmd = GetActionCommandForDirection(GetActorMotionDirection(FindPlayerFieldActor(GetActorMModelSystem(actor))),
-                                            ACMD_FACE);
+    u32 actionCommand = GetActionCommandForDirection(
+        GetActorMotionDirection(FindPlayerFieldActor(GetActorMModelSystem(actor))), ACTION_COMMAND_FACE);
 
-    FieldActor_SetLocalActionCommand(actor, acmd);
+    FieldActor_SetLocalActionCommand(actor, actionCommand);
     work->state = FACE_DIRECTION_STEP_WAIT_PLAYER_TURN;
     return TRUE;
 }
@@ -721,14 +722,14 @@ static BOOL FieldActorMove_IsWallBehindPosition(FieldActor *actor, const VecFx32
 static BOOL FieldActorMove_IsWallBeside(FieldActor *actor, u32 dir, u32 hand) {
     VecFx32 pos;
 
-    CopyActorWPos(actor, &pos);
+    CopyActorWPosition(actor, &pos);
     return FieldActorMove_IsWallBesidePosition(actor, &pos, dir, hand);
 }
 
 static BOOL FieldActorMove_IsWallBehind(FieldActor *actor, u32 dir, u32 hand) {
     VecFx32 pos;
 
-    CopyActorWPos(actor, &pos);
+    CopyActorWPosition(actor, &pos);
     return FieldActorMove_IsWallBehindPosition(actor, &pos, dir, hand);
 }
 
@@ -751,21 +752,21 @@ static u32 FieldActorMove_HitCheckWallWalkDirection(FieldActor *actor, u32 *dir,
 }
 
 static BOOL FieldActorMove_WallWalkStepOnce(FieldActor *actor, ActorWallWalkWork *work, u32 walkActionCommand) {
-    u32 acmd;
+    u32 actionCommand;
     u32 hand = work->hand;
     u32 dir = GetActorMotionDirection(actor);
     u32 result = FieldActorMove_HitCheckWallWalkDirection(actor, &dir, hand);
 
     if (dir == DIR_NONE) {
         dir = GetActorMotionDirection(actor);
-        acmd = GetActionCommandForDirection(dir, ACTION_COMMAND_STAY_WALK_16F);
-        FieldActor_SetLocalActionCommand(actor, acmd);
+        actionCommand = GetActionCommandForDirection(dir, ACTION_COMMAND_STAY_WALK_16F);
+        FieldActor_SetLocalActionCommand(actor, actionCommand);
         return FALSE;
     }
     if (result == 0) {
-        acmd = GetActionCommandForDirection(dir, walkActionCommand);
+        actionCommand = GetActionCommandForDirection(dir, walkActionCommand);
         FieldActor_SetMoving(actor);
-        FieldActor_SetLocalActionCommand(actor, acmd);
+        FieldActor_SetLocalActionCommand(actor, actionCommand);
         return TRUE;
     }
     if ((result & 1) && work->mode == WALL_WALK_REVERSING) {
@@ -775,14 +776,14 @@ static BOOL FieldActorMove_WallWalkStepOnce(FieldActor *actor, ActorWallWalkWork
         result = FieldActorMove_HitCheckWallWalkDirection(actor, &dir, hand);
         if (dir == DIR_NONE) {
             dir = GetActorMotionDirection(actor);
-            acmd = GetActionCommandForDirection(dir, ACTION_COMMAND_STAY_WALK_16F);
-            FieldActor_SetLocalActionCommand(actor, acmd);
+            actionCommand = GetActionCommandForDirection(dir, ACTION_COMMAND_STAY_WALK_16F);
+            FieldActor_SetLocalActionCommand(actor, actionCommand);
             return FALSE;
         }
         if (result == 0) {
-            acmd = GetActionCommandForDirection(dir, walkActionCommand);
+            actionCommand = GetActionCommandForDirection(dir, walkActionCommand);
             FieldActor_SetMoving(actor);
-            FieldActor_SetLocalActionCommand(actor, acmd);
+            FieldActor_SetLocalActionCommand(actor, actionCommand);
             return TRUE;
         }
     }
@@ -791,19 +792,19 @@ static BOOL FieldActorMove_WallWalkStepOnce(FieldActor *actor, ActorWallWalkWork
         result = FieldActorMove_HitCheckWallWalkDirection(actor, &dir, hand);
         if (dir == DIR_NONE) {
             dir = GetActorMotionDirection(actor);
-            acmd = GetActionCommandForDirection(dir, ACTION_COMMAND_STAY_WALK_16F);
-            FieldActor_SetLocalActionCommand(actor, acmd);
+            actionCommand = GetActionCommandForDirection(dir, ACTION_COMMAND_STAY_WALK_16F);
+            FieldActor_SetLocalActionCommand(actor, actionCommand);
             return FALSE;
         }
         if (result == 0) {
-            acmd = GetActionCommandForDirection(dir, walkActionCommand);
+            actionCommand = GetActionCommandForDirection(dir, walkActionCommand);
             FieldActor_SetMoving(actor);
-            FieldActor_SetLocalActionCommand(actor, acmd);
+            FieldActor_SetLocalActionCommand(actor, actionCommand);
             return TRUE;
         }
     }
     dir = GetActorMotionDirection(actor);
-    acmd = GetActionCommandForDirection(dir, ACTION_COMMAND_STAY_WALK_16F);
-    FieldActor_SetLocalActionCommand(actor, acmd);
+    actionCommand = GetActionCommandForDirection(dir, ACTION_COMMAND_STAY_WALK_16F);
+    FieldActor_SetLocalActionCommand(actor, actionCommand);
     return FALSE;
 }

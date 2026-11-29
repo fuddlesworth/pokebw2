@@ -13,7 +13,7 @@
 
 // 8 bytes that the festival keeps in three ways
 typedef union {
-    // Unused: index is FEST_MISSION_NONE
+    // Unused: index is FUNFEST_MISSION_NONE
     struct {
         u32 index : 7;
     } header;
@@ -53,8 +53,8 @@ typedef struct {
 // rivals, the people's places and actors, or the sparkles' places
 union FestMissionWork {
     RivalEntry hollows[224];
-    FesMissionWork people;
-    FestSparkleWork sparkle;
+    FunfestMissionWork people;
+    FunfestSparkleWork sparkle;
 };
 
 // The Funfest's work, which the game system holds (GSYS_GetLinkFestival)
@@ -80,22 +80,22 @@ struct LinkFestival {
     // The total that secondsGained was last raised for
     u16 lastTotal;
     ArcTool *archive;
-    // File 0 of the archive: every mission's FestMissionHeader (field/fest_mission_data.h)
-    FestMissionHeader *headers;
+    // File 0 of the archive: every mission's FunfestMissionHeader (field/fest_mission_data.h)
+    FunfestMissionHeader *headers;
     FestMissionConfig config;
     // The two parts of config
-    FestMissionInfo *info;
-    // config's FestMissionHeader
-    FestMissionHeader *missionHeader;
+    FunfestMissionInfo *info;
+    // config's FunfestMissionHeader
+    FunfestMissionHeader *missionHeader;
     FestMissionRecord records[LINK_FESTIVAL_RECORD_COUNT];
     // The current mission
     FestMissionRecord current;
     LinkFestivalBest *best;
     // The log that the mission viewer lists, which it moves the entries of log into
-    FestMissionLog viewLog;
-    FestMissionLog log;
-    FestMissionPassPowers passPowers;
-    FestMissionOffers offers;
+    FunfestMissionLog viewLog;
+    FunfestMissionLog log;
+    FunfestMissionPassPowers passPowers;
+    FunfestMissionOffers offers;
     FestMissionWork missionWork;
 };
 
@@ -106,44 +106,44 @@ struct FestMissionEntry {
     FestMissionRecord record;
 };
 
-FesGimmick *Field_GetFesGimmick(Field *field);
-BOOL FesGimmick_IsCurrent(FesGimmick *gimmick, u32 type);
+FesGimmick *Field_GetFunfestGimmick(Field *field);
+BOOL FunfestGimmick_IsCurrent(FesGimmick *gimmick, u32 type);
 // Whether the Hidden Grotto has a Funfest mission
-BOOL hollowFesMissions(FesGimmick *gimmick, u32 id);
+BOOL hollowFunfestMissions(FesGimmick *gimmick, u32 id);
 // Whether the Funfest mission keeps phenomena off the tile
-BOOL FesGimmick_IsSparkleOnTile(FesGimmick *gimmick, u16 x, u16 z, fx32 height);
+BOOL FunfestGimmick_IsSparkleOnTile(FesGimmick *gimmick, u16 x, u16 z, fx32 height);
 // Changes the party of a Funfest mission's battle, when gimmick 5 is current
-void FesGimmick_BoostPartyLevels(FesGimmick *gimmick, PokeParty *party);
+void FunfestGimmick_BoostPartyLevels(FesGimmick *gimmick, PokeParty *party);
 // The number the salesman's messages are offset by, when gimmick 5 is current
-u32 FesGimmick_IsOnSale(FesGimmick *gimmick);
+u32 FunfestGimmick_IsOnSale(FesGimmick *gimmick);
 void DeleteFunfestActor(FesGimmick *gimmick, u16 zoneId, u8 actorIndex);
-void FesGimmick_StartMission(FesGimmick *gimmick);
-BOOL FesGimmick_EndMission(FesGimmick *gimmick);
+void FunfestGimmick_StartMission(FesGimmick *gimmick);
+BOOL FunfestGimmick_EndMission(FesGimmick *gimmick);
 // The event of the Funfest mission at a grid or rail position, or NULL
-GameEvent *FesGimmick_CheckEventGrid(FesGimmick *gimmick, const VecFx32 *position);
-GameEvent *FesGimmick_CheckEventRail(FesGimmick *gimmick, const RailPosition *position);
+GameEvent *FunfestGimmick_CheckEventGrid(FesGimmick *gimmick, const VecFx32 *position);
+GameEvent *FunfestGimmick_CheckEventRail(FesGimmick *gimmick, const RailPosition *position);
 u32 LinkFestival_GetNormalChangeBGMID(LinkFestival *festival);
-FestMissionConfig *GetFestMissionCfg(LinkFestival *festival);
+FestMissionConfig *GetFunfestMissionCfg(LinkFestival *festival);
 // Overlay 12's fest_mission_field.c: the zone a mission uses in place of a zone, a random state seeded for the
 // mission, a random number below max that the list doesn't have, and the mission's work on entering a zone
-u16 FestMission_GetMissionZone(u16 zoneId);
-void FestMission_InitRand(u32 seed, int skip, MATHRandContext32 *rand);
-u32 FestMission_RandExcluding(MATHRandContext32 *rand, u32 max, const u32 *list, int count);
+u16 FunfestMission_GetMissionZone(u16 zoneId);
+void FunfestMission_InitRand(u32 seed, int skip, MATHRandContext32 *rand);
+u32 FunfestMission_RandExcluding(MATHRandContext32 *rand, u32 max, const u32 *list, int count);
 LinkFestival *CreateLinkFestival(HeapID heapId, GameSystem *gsys);
 void FreeLinkFestival(LinkFestival *festival);
 void LinkFestival_Update(LinkFestival *festival);
 // Copies the current mission's beacon data to info, with value
-void LinkFestival_FillMissionInfo(LinkFestival *festival, FestMissionInfo *info, u16 value);
+void LinkFestival_FillMissionInfo(LinkFestival *festival, FunfestMissionInfo *info, u16 value);
 // The player's score in the mission
 u16 LinkFestival_GetScore(LinkFestival *festival);
 // The mission's seconds left
 u16 LinkFestival_GetSecondsLeft(LinkFestival *festival);
 void LinkFestival_GetRanking(LinkFestival *festival, LinkFestivalRanking *ranking);
-FestMissionLog *LinkFestival_GetLog(LinkFestival *festival);
-FestMissionLog *LinkFestival_GetViewLog(LinkFestival *festival);
-FestMissionPassPowers *LinkFestival_GetPassPowers(LinkFestival *festival);
-// Copies a mission's FestMissionHeader to dest
-void FetchFunfestMissionCfgGimmickID(LinkFestival *festival, u8 index, FestMissionHeader *dest);
+FunfestMissionLog *LinkFestival_GetLog(LinkFestival *festival);
+FunfestMissionLog *LinkFestival_GetViewLog(LinkFestival *festival);
+FunfestMissionPassPowers *LinkFestival_GetPassPowers(LinkFestival *festival);
+// Copies a mission's FunfestMissionHeader to dest
+void FetchFunfestMissionCfgGimmickID(LinkFestival *festival, u8 index, FunfestMissionHeader *dest);
 void LinkFestival_StartMission(LinkFestival *festival, const FestMissionConfig *mission, u8 joined);
 void LinkFestival_SetState(LinkFestival *festival, u32 state);
 int LinkFestival_GetState(LinkFestival *festival);
@@ -175,16 +175,16 @@ void FunfestMissionEntry_Clear(FestMissionEntry *entry);
 int LinkFestival_UpdateMember(LinkFestival *festival, FestMissionEntry *entry, u32 *out);
 void LinkFestival_StartTimer(LinkFestival *festival, u32 unused);
 u32 Survey_GetRankMessageID(u32 rank);
-FieldFMissionInfo *FieldFMissionInfo_Create(GameSystem *gsys, HeapID heapId);
-void FieldFMissionInfo_Free(FieldFMissionInfo *work);
-void FieldFMissionInfo_Update(FieldFMissionInfo *work);
-void FieldFMissionInfo_UpdateDisplay(FieldFMissionInfo *work);
-FesGimmick *FesGimmick_Create(GameSystem *gsys, Field *field, HeapID heapId);
-void FesGimmick_Free(FesGimmick *gimmick);
-void FesGimmick_BindActorSystem(FesGimmick *gimmick, MMSys *actorSystem);
-void FesGimmick_BindPlayer(FesGimmick *gimmick, FieldEffects *effects, FieldPlayer *player);
-void FesGimmick_DeleteSparkles(FesGimmick *gimmick);
-void FesGimmick_OnZoneEnter(FesGimmick *gimmick);
+FieldFMissionInfo *FieldFunfestMissionInfo_Create(GameSystem *gsys, HeapID heapId);
+void FieldFunfestMissionInfo_Free(FieldFMissionInfo *work);
+void FieldFunfestMissionInfo_Update(FieldFMissionInfo *work);
+void FieldFunfestMissionInfo_UpdateDisplay(FieldFMissionInfo *work);
+FesGimmick *FunfestGimmick_Create(GameSystem *gsys, Field *field, HeapID heapId);
+void FunfestGimmick_Free(FesGimmick *gimmick);
+void FunfestGimmick_BindActorSystem(FesGimmick *gimmick, MMSys *actorSystem);
+void FunfestGimmick_BindPlayer(FesGimmick *gimmick, FieldEffects *effects, FieldPlayer *player);
+void FunfestGimmick_DeleteSparkles(FesGimmick *gimmick);
+void FunfestGimmick_OnZoneEnter(FesGimmick *gimmick);
 
 FestMissionWork *LinkFestival_GetMissionWork(LinkFestival *festival);
 

@@ -152,7 +152,7 @@ GameEvent *EventFaceUpStart_Create(u8 type, u8 unused, u16 endBlack, GameSystem 
     work->eyes.interval = 2;
 
     event = GameEvent_Create(gsys, NULL, EventFaceUpStart_Callback, 0);
-    work->tcb = GFL_TCBMgrAddTask(Field_GetTCBManager(field), FaceUp_Task, work, 0);
+    work->tcb = GFL_TCBManagerAddTask(Field_GetTCBManager(field), FaceUp_Task, work, 0);
     work->vblankTcb = GFL_VBlankTCBAdd(FaceUp_VBlankTask, work, 1);
     work->talkEnded = FALSE;
     work->waitingForMessage = TRUE;
@@ -196,7 +196,7 @@ static void FaceUp_LoadGraphics(FaceUpWork *work, Field *field) {
     FieldMsgBG *messageBGSystem;
     BGSetup setup;
     u32 charFile;
-    u32 scrFile;
+    u32 scriptFile;
     u32 palFile;
     void *file;
     NNSG2dCharacterData *character;
@@ -212,61 +212,61 @@ static void FaceUp_LoadGraphics(FaceUpWork *work, Field *field) {
                          GX_BG_CHARBASE(0x04000));
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG3, GX_PLANEMASK_BG2, 0, 16);
 
-    messageBGSystem = Field_GetMsgBGSys(field);
+    messageBGSystem = Field_GetMessageBGSystem(field);
     if (MessageBGPrinter_ReleaseSystemFrame(messageBGSystem)) {
         MessageBGPrinter_RequestSystemFrame(messageBGSystem);
     } else {
-        GFL_BGSysReleaseBG(FACEUP_BG_FACE);
+        GFL_BGSystemReleaseBG(FACEUP_BG_FACE);
     }
 
     setup = sFaceBGSetup;
-    GFL_BGSysCreateBG(FACEUP_BG_FACE, &setup, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(FACEUP_BG_FACE, &setup, BGMODE_TEXT);
 
     if (work->type == 0) {
         charFile = 4;
-        scrFile = 8;
+        scriptFile = 8;
         palFile = 0;
     } else if (work->type == 1) {
         charFile = 5;
-        scrFile = 9;
+        scriptFile = 9;
         palFile = 1;
     } else {
         charFile = 6;
-        scrFile = 10;
+        scriptFile = 10;
         palFile = 2;
     }
 
-    file = GFL_ArcSysReadHeapNew(ARCID_FLD_FACEUP, charFile, HEAPID_TAIL(HEAPID_FIELDMAP));
+    file = GFL_ArcSystemReadHeapNew(ARCID_FLD_FACEUP, charFile, HEAPID_TAIL(HEAPID_FIELD_MAP));
     NNS_G2dGetUnpackedBGCharacterData(file, &character);
-    GFL_BGSysLoadChar(FACEUP_BG_FACE, character->pRawData, character->szByte, 0);
+    GFL_BGSystemLoadChar(FACEUP_BG_FACE, character->pRawData, character->szByte, 0);
     GFL_HeapFree(file);
 
-    file = GFL_ArcSysReadHeapNew(ARCID_FLD_FACEUP, scrFile, HEAPID_TAIL(HEAPID_FIELDMAP));
+    file = GFL_ArcSystemReadHeapNew(ARCID_FLD_FACEUP, scriptFile, HEAPID_TAIL(HEAPID_FIELD_MAP));
     NNS_G2dGetUnpackedScreenData(file, &screen);
-    GFL_BGSysLoadScrCore(FACEUP_BG_FACE, screen->rawData, screen->szByte, 0);
+    GFL_BGSystemLoadScriptCore(FACEUP_BG_FACE, screen->rawData, screen->szByte, 0);
     GFL_HeapFree(file);
 
-    file = GFL_ArcSysReadHeapNew(ARCID_FLD_FACEUP, palFile, HEAPID_TAIL(HEAPID_FIELDMAP));
+    file = GFL_ArcSystemReadHeapNew(ARCID_FLD_FACEUP, palFile, HEAPID_TAIL(HEAPID_FIELD_MAP));
     NNS_G2dGetUnpackedPaletteData(file, &palette);
-    GFL_BGSysUploadStdPalette(FACEUP_BG_FACE, palette->pRawData, 0x140, 0);
+    GFL_BGSystemUploadStdPalette(FACEUP_BG_FACE, palette->pRawData, 0x140, 0);
     GFL_HeapFree(file);
 
-    file = GFL_ArcSysReadHeapNew(ARCID_FLD_FACEUP, 7, HEAPID_TAIL(HEAPID_FIELDMAP));
+    file = GFL_ArcSystemReadHeapNew(ARCID_FLD_FACEUP, 7, HEAPID_TAIL(HEAPID_FIELD_MAP));
     NNS_G2dGetUnpackedBGCharacterData(file, &partsCharacter);
-    GFL_BGSysLoadChar(FACEUP_BG_PARTS, partsCharacter->pRawData, partsCharacter->szByte, 0);
+    GFL_BGSystemLoadChar(FACEUP_BG_PARTS, partsCharacter->pRawData, partsCharacter->szByte, 0);
     GFL_HeapFree(file);
 
-    file = GFL_ArcSysReadHeapNew(ARCID_FLD_FACEUP, 11, HEAPID_TAIL(HEAPID_FIELDMAP));
+    file = GFL_ArcSystemReadHeapNew(ARCID_FLD_FACEUP, 11, HEAPID_TAIL(HEAPID_FIELD_MAP));
     NNS_G2dGetUnpackedScreenData(file, &partsScreen);
-    GFL_BGSysLoadScrCore(FACEUP_BG_PARTS, partsScreen->rawData, partsScreen->szByte, 0);
+    GFL_BGSystemLoadScriptCore(FACEUP_BG_PARTS, partsScreen->rawData, partsScreen->szByte, 0);
     GFL_HeapFree(file);
 
-    GFL_BGSysSetBGPriority(0, 3);
-    GFL_BGSysSetBGPriority(1, 0);
-    GFL_BGSysSetBGPriority(FACEUP_BG_FACE, 2);
-    GFL_BGSysSetBGPriority(FACEUP_BG_PARTS, 1);
-    GFL_BGSysSetBGEnabled(FACEUP_BG_FACE, TRUE);
-    GFL_BGSysSetBGEnabled(FACEUP_BG_PARTS, TRUE);
+    GFL_BGSystemSetBGPriority(0, 3);
+    GFL_BGSystemSetBGPriority(1, 0);
+    GFL_BGSystemSetBGPriority(FACEUP_BG_FACE, 2);
+    GFL_BGSystemSetBGPriority(FACEUP_BG_PARTS, 1);
+    GFL_BGSystemSetBGEnabled(FACEUP_BG_FACE, TRUE);
+    GFL_BGSystemSetBGEnabled(FACEUP_BG_PARTS, TRUE);
 }
 
 GameEvent *EventFaceUpEnd_Create(GameSystem *gsys) {
@@ -335,11 +335,11 @@ static GameEventReturnCode EventFaceUpEnd_Callback(GameEvent *event, u32 *state,
 static void FaceUp_Free(Field *field, FaceUpWork *work) {
     PlaceName *placeName = Field_GetPlaceName(field);
 
-    GFL_BGSysClearBG(FACEUP_BG_FACE);
+    GFL_BGSystemClearBG(FACEUP_BG_FACE);
     G2_SetBG3ControlText(work->bg3Control.screenSize, work->bg3Control.colorMode, work->bg3Control.screenBase,
                          work->bg3Control.charBase);
     PlaceName_RestoreWindow(placeName);
-    MessageBGPrinter_RequestSystemFrame(Field_GetMsgBGSys(field));
+    MessageBGPrinter_RequestSystemFrame(Field_GetMessageBGSystem(field));
     G2_BlendNone();
     FaceUp_RestoreBGPriorities(work);
     FaceUp_RestoreEnabledBGs(work);
@@ -351,24 +351,24 @@ static void FaceUp_SaveBGPriorities(FaceUpWork *work) {
     int i;
 
     for (i = 0; i < 4; i++) {
-        work->bgPriorities[i] = GFL_BGSysGetBGPriority(i);
+        work->bgPriorities[i] = GFL_BGSystemGetBGPriority(i);
     }
 }
 
 static void FaceUp_SaveEnabledBGs(FaceUpWork *work) {
-    work->enabledBGs = GFL_BGSysGetEnabledBGsA();
+    work->enabledBGs = GFL_BGSystemGetEnabledBGsA();
 }
 
 static void FaceUp_RestoreBGPriorities(FaceUpWork *work) {
     int i;
 
     for (i = 0; i < 4; i++) {
-        GFL_BGSysSetBGPriority((u8)i, work->bgPriorities[i]);
+        GFL_BGSystemSetBGPriority((u8)i, work->bgPriorities[i]);
     }
 }
 
 static void FaceUp_RestoreEnabledBGs(FaceUpWork *work) {
-    GFL_BGSysSetEnabledBGsA(work->enabledBGs);
+    GFL_BGSystemSetEnabledBGsA(work->enabledBGs);
 }
 
 static BOOL FaceUp_UpdateFadeIn(FaceUpWork *work) {
@@ -415,14 +415,14 @@ static void FaceUp_VBlankTask(TCB *tcb, void *data) {
     FaceUpAnim *mouth;
 
     if (eyes->updated) {
-        GFL_BGSysLoadScrCore(FACEUP_BG_PARTS, eyes->screen[0], sizeof(eyes->screen[0]), 0x10d);
-        GFL_BGSysLoadScrCore(FACEUP_BG_PARTS, eyes->screen[1], sizeof(eyes->screen[1]), 0x10d + 32);
+        GFL_BGSystemLoadScriptCore(FACEUP_BG_PARTS, eyes->screen[0], sizeof(eyes->screen[0]), 0x10d);
+        GFL_BGSystemLoadScriptCore(FACEUP_BG_PARTS, eyes->screen[1], sizeof(eyes->screen[1]), 0x10d + 32);
         eyes->updated = FALSE;
     }
     mouth = &work->mouth;
     if (mouth->updated) {
-        GFL_BGSysLoadScrCore(FACEUP_BG_PARTS, mouth->screen[0], 4 * sizeof(u16), 0x16e);
-        GFL_BGSysLoadScrCore(FACEUP_BG_PARTS, mouth->screen[1], 4 * sizeof(u16), 0x16e + 32);
+        GFL_BGSystemLoadScriptCore(FACEUP_BG_PARTS, mouth->screen[0], 4 * sizeof(u16), 0x16e);
+        GFL_BGSystemLoadScriptCore(FACEUP_BG_PARTS, mouth->screen[1], 4 * sizeof(u16), 0x16e + 32);
         mouth->updated = FALSE;
     }
 }

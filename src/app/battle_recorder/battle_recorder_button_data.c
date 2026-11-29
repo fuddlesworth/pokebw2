@@ -31,7 +31,7 @@ struct BrBtnDataSys {
     BattleRecorderButtonData data[];
 };
 
-static void BattleRecorderButtonData_Load(BrBtnDataSys *p_wk);
+static void BattleRecorderButtonData_Load(BrBtnDataSys *p_work);
 
 // Declared in the order that gives the ROM's layout, which MWCC sorts by size
 static const BattleRecorderButtonLink sc_link_menu00[] = {
@@ -262,7 +262,7 @@ static const BattleRecorderButtonDataTable sc_button_data_table[BATTLE_RECORDER_
 };
 
 BrBtnDataSys *BattleRecorderButtonData_Init(const BattleRecorderButtonDataSetup *cp_setup, HeapID heapId) {
-    BrBtnDataSys *p_wk;
+    BrBtnDataSys *p_work;
     u32 size;
     u32 num = 0;
     int i;
@@ -271,20 +271,20 @@ BrBtnDataSys *BattleRecorderButtonData_Init(const BattleRecorderButtonDataSetup 
         num += sc_button_data_table[i].max;
     }
     size = sizeof(BrBtnDataSys) + sizeof(BattleRecorderButtonData) * num;
-    p_wk = GFL_HeapAllocate(heapId, size, FALSE, "br_btn_data.c", 1065);
-    MI_CpuFill8(p_wk, 0, size);
-    p_wk->setup = *cp_setup;
-    BattleRecorderButtonData_Load(p_wk);
-    return p_wk;
+    p_work = GFL_HeapAllocate(heapId, size, FALSE, "br_btn_data.c", 1065);
+    MI_CpuFill8(p_work, 0, size);
+    p_work->setup = *cp_setup;
+    BattleRecorderButtonData_Load(p_work);
+    return p_work;
 }
 
-void BattleRecorderButtonData_Exit(BrBtnDataSys *p_wk) {
-    GFL_HeapFree(p_wk);
+void BattleRecorderButtonData_Exit(BrBtnDataSys *p_work) {
+    GFL_HeapFree(p_work);
 }
 
 // Copies the buttons and marks those of saved videos and photos valid when they are saved
-static void BattleRecorderButtonData_Load(BrBtnDataSys *p_wk) {
-    const BrRecordInfo *cp_info = p_wk->setup.recordInfo;
+static void BattleRecorderButtonData_Load(BrBtnDataSys *p_work) {
+    const BrRecordInfo *cp_info = p_work->setup.recordInfo;
     int i;
     u32 j;
     int idx = 0;
@@ -294,29 +294,29 @@ static void BattleRecorderButtonData_Load(BrBtnDataSys *p_wk) {
         const BattleRecorderButtonData *cp_data = sc_button_data_table[i].cp_data;
 
         for (j = 0; j < max; j++) {
-            p_wk->data[idx] = cp_data[j];
-            switch (p_wk->data[idx].param[BATTLE_RECORDER_BUTTON_DATA_PARAM_VALID_TYPE]) {
+            p_work->data[idx] = cp_data[j];
+            switch (p_work->data[idx].param[BATTLE_RECORDER_BUTTON_DATA_PARAM_VALID_TYPE]) {
             case BATTLE_RECORDER_BUTTON_VALID_TYPE_MINE:
-                p_wk->data[idx].param[BATTLE_RECORDER_BUTTON_DATA_PARAM_VALID] = cp_info->isValid[0];
+                p_work->data[idx].param[BATTLE_RECORDER_BUTTON_DATA_PARAM_VALID] = cp_info->isValid[0];
                 break;
             case BATTLE_RECORDER_BUTTON_VALID_TYPE_OTHER1:
             case BATTLE_RECORDER_BUTTON_VALID_TYPE_OTHER2:
             case BATTLE_RECORDER_BUTTON_VALID_TYPE_OTHER3: {
-                u32 id = p_wk->data[idx].param[BATTLE_RECORDER_BUTTON_DATA_PARAM_VALID_TYPE] -
+                u32 id = p_work->data[idx].param[BATTLE_RECORDER_BUTTON_DATA_PARAM_VALID_TYPE] -
                          BATTLE_RECORDER_BUTTON_VALID_TYPE_OTHER1;
 
                 GFL_ASSERT(id < 4);
-                p_wk->data[idx].param[BATTLE_RECORDER_BUTTON_DATA_PARAM_VALID] = cp_info->isValid[1 + id];
-                if (p_wk->data[idx].param[BATTLE_RECORDER_BUTTON_DATA_PARAM_VALID]) {
-                    p_wk->data[idx].param[BATTLE_RECORDER_BUTTON_DATA_PARAM_MSGID] = 26;
+                p_work->data[idx].param[BATTLE_RECORDER_BUTTON_DATA_PARAM_VALID] = cp_info->isValid[1 + id];
+                if (p_work->data[idx].param[BATTLE_RECORDER_BUTTON_DATA_PARAM_VALID]) {
+                    p_work->data[idx].param[BATTLE_RECORDER_BUTTON_DATA_PARAM_MSGID] = 26;
                 }
                 break;
             }
             case BATTLE_RECORDER_BUTTON_VALID_TYPE_MUSICAL:
-                p_wk->data[idx].param[BATTLE_RECORDER_BUTTON_DATA_PARAM_VALID] = cp_info->hasMusicalShot;
+                p_work->data[idx].param[BATTLE_RECORDER_BUTTON_DATA_PARAM_VALID] = cp_info->hasMusicalShot;
                 break;
             default:
-                p_wk->data[idx].param[BATTLE_RECORDER_BUTTON_DATA_PARAM_VALID] = TRUE;
+                p_work->data[idx].param[BATTLE_RECORDER_BUTTON_DATA_PARAM_VALID] = TRUE;
                 break;
             }
             idx++;
@@ -393,20 +393,20 @@ StrBuf *BattleRecorderButtonData_CreateString(const BrBtnDataSys *cp_work, const
     if (isName) {
         if (cp_work->setup.recordInfo->isValid[id]) {
             wordset = GFL_WordSetSystemCreateDefault(HEAPID_TAIL(heapId));
-            GFL_WordSetSetStrbuf(wordset, 0, cp_work->setup.recordInfo->name[id], cp_work->setup.recordInfo->sex[id],
-                                 TRUE, 2);
-            src = GFL_MsgDataLoadStrbufNew(
+            GFL_WordSetSetStringBuffer(wordset, 0, cp_work->setup.recordInfo->name[id],
+                                       cp_work->setup.recordInfo->sex[id], TRUE, 2);
+            src = GFL_MessageDataLoadStringBufferNew(
                 msg, BattleRecorderButtonData_GetParam(cp_data, BATTLE_RECORDER_BUTTON_DATA_PARAM_MSGID));
-            str = GFL_StrBufCreate(GFL_StrBufGetCharCount(src) + 7, heapId);
-            GFL_WordSetFormatStrbuf(wordset, str, src);
+            str = GFL_StringBufCreate(GFL_StringBufGetCharCount(src) + 7, heapId);
+            GFL_WordSetFormatStringBuffer(wordset, str, src);
             GFL_WordSetSystemFree(wordset);
-            GFL_StrBufFree(src);
+            GFL_StringBufFree(src);
         } else {
-            str = GFL_MsgDataLoadStrbufNew(
+            str = GFL_MessageDataLoadStringBufferNew(
                 msg, BattleRecorderButtonData_GetParam(cp_data, BATTLE_RECORDER_BUTTON_DATA_PARAM_MSGID));
         }
     } else {
-        str = GFL_MsgDataLoadStrbufNew(
+        str = GFL_MessageDataLoadStringBufferNew(
             msg, BattleRecorderButtonData_GetParam(cp_data, BATTLE_RECORDER_BUTTON_DATA_PARAM_MSGID));
     }
     return str;

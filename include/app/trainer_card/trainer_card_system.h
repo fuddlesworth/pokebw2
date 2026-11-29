@@ -31,7 +31,8 @@ typedef struct {
     // saved (TrainerCard_IsLocked)
     u8 isLocked : 1;
     u8 canEdit : 1;
-    // Set on a card that TRCARD_SYS_VIEW_PROC_FUNCTIONS shows, with the Union Room appearance and the other buttons
+    // Set on a card that TRAINER_CARD_SYSTEM_VIEW_PROC_FUNCTIONS shows, with the Union Room appearance and the other
+    // buttons
     u8 isOtherCard : 1;
     u8 padding5;
     // The player's Union Room appearance (PlayerInfo_GetUnionView)
@@ -72,7 +73,7 @@ typedef struct {
     u16 feelingChecks;
     u16 passPowerCount;
     u16 musicalPerformances;
-    u16 palParkHighScore;
+    u16 paletteParkHighScore;
     u16 battleTestHighScore;
     // The Battle Test rank
     u16 battleTestRank;
@@ -141,9 +142,9 @@ enum {
 // What the trainer card starts on: the card as it was last left, its front, its back, or the badges
 enum {
     TRAINER_CARD_START_DEFAULT,
-    TRCARD_START_FRONT,
-    TRCARD_START_BACK,
-    TRCARD_START_BADGES,
+    TRAINER_CARD_START_FRONT,
+    TRAINER_CARD_START_BACK,
+    TRAINER_CARD_START_BADGES,
 };
 
 void TrainerCardData_FillExtras(TrainerCardData *data, GameData *gameData, HeapID heapId);
@@ -156,9 +157,9 @@ u16 TrainerCardData_GetMedalCount(TrainerCardData *data);
 u8 TrainerCardData_GetMedalRank(TrainerCardData *data);
 
 // The proc of the player's own card, which FIELD_PROC_LINK_LIST opens
-extern const GameProcFunctions TRCARD_SYS_PROC_FUNCTIONS;
+extern const GameProcFunctions TRAINER_CARD_SYSTEM_PROC_FUNCTIONS;
 // The proc that shows a card it is given, which it frees
-extern const GameProcFunctions TRCARD_SYS_VIEW_PROC_FUNCTIONS;
+extern const GameProcFunctions TRAINER_CARD_SYSTEM_VIEW_PROC_FUNCTIONS;
 
 // Overlay 186, the trainer card screen
 BOOL TrainerCard_Init(GameProc *proc, u32 *state, void *param, void *work);

@@ -6,17 +6,17 @@
 #include "struct_decls.h"
 
 // The Join Avenue's values that GameData keeps (resort_work.c): the first eight are taken from the player's records
-// by ResortWork_UpdateRecords. Our names
+// by JoinAvenueWork_UpdateRecords. Our names
 
 #define JOIN_AVENUE_WORK_VALUE_COUNT 19
 
 // The values that overlay 137's visits use: the group of the day's visits and their count, then a flag for each of the
 // eight people who has had a visit
 enum {
-    RESORT_WORK_GROUP = 9,
-    RESORT_WORK_VISITS,
-    RESORT_WORK_MET_FIRST,
-    RESORT_WORK_MET_LAST = 18,
+    JOIN_AVENUE_WORK_GROUP = 9,
+    JOIN_AVENUE_WORK_VISITS,
+    JOIN_AVENUE_WORK_MET_FIRST,
+    JOIN_AVENUE_WORK_MET_LAST = 18,
 };
 // The records' sums are capped at this
 #define JOIN_AVENUE_WORK_RECORD_MAX 999999999
@@ -30,8 +30,8 @@ struct ResortWork {
 
 ResortWork *JoinAvenueWork_Create(HeapID heapId, SaveControl *save);
 void JoinAvenueWork_Free(ResortWork *work);
-void ResortWork_UpdateRecords(ResortWork *work, SaveControl *save);
-u32 ResortWork_Get(ResortWork *work, u32 index);
-void ResortWork_Set(ResortWork *work, u32 index, u32 value);
+void JoinAvenueWork_UpdateRecords(ResortWork *work, SaveControl *save);
+u32 JoinAvenueWork_Get(ResortWork *work, u32 index);
+void JoinAvenueWork_Set(ResortWork *work, u32 index, u32 value);
 
 #endif // POKEBW2_SYSTEM_JOIN_AVENUE_JOIN_AVENUE_WORK_H

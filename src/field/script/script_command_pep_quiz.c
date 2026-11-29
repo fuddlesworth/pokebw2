@@ -14,7 +14,7 @@ BOOL ScriptCommand_PepQuiz_PepQuizGenerate(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u16 hard = ScriptReadAny(vm, env);
     u16 *question = ScriptReadVar(vm, env);
-    u16 *answerMsg = ScriptReadVar(vm, env);
+    u16 *answerMessage = ScriptReadVar(vm, env);
     u16 *answer = ScriptReadVar(vm, env);
     u16 answers[31] = {
         0x6a1, 0x5d6, 0x699, 0x5fe, 0x687, 0x5a3, 0x624, 0x6a3, 0x61a, 0x6b5, 0x60b, 0x602, 0x6a0, 0x57d, 0x249, 0x20a,
@@ -27,13 +27,13 @@ BOOL ScriptCommand_PepQuiz_PepQuizGenerate(VM *vm, FieldScriptEnv *env) {
 
     if (day == getOSBirthdayDay(adventure) && month == birthMonth) {
         *question = 0x34;
-        *answerMsg = 0x53;
+        *answerMessage = 0x53;
         *answer = answers[30];
     } else {
         u32 index = GFL_RandomLC(hard ? 0x1e : 0x16);
 
         *question = index + 0x16;
-        *answerMsg = index + 0x35;
+        *answerMessage = index + 0x35;
         *answer = answers[index];
     }
     return FALSE;

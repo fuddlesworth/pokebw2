@@ -106,7 +106,7 @@ void BmpMenuList_SetColors(BmpMenuList *list, u8 fgColor, u8 bgColor, u8 shadowC
 void BmpMenuList_SetOverrideColors(BmpMenuList *list, u8 fgColor, u8 bgColor, u8 shadowColor);
 // The index of the option under the cursor
 void BmpMenuList_GetCursorIndex(BmpMenuList *list, u16 *index);
-void BmpMenuList_GetPos(BmpMenuList *list, u16 *listTop, u16 *cursorRow);
+void BmpMenuList_GetPosition(BmpMenuList *list, u16 *listTop, u16 *cursorRow);
 u16 BmpMenuList_GetCursorY(BmpMenuList *list);
 u16 BmpMenuList_GetRowY(BmpMenuList *list, u16 row);
 s32 BmpMenuList_GetOptionValue(BmpMenuList *list, u16 index);

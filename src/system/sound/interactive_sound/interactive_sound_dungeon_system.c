@@ -58,7 +58,7 @@ static void InteractiveSoundDungeonSystem_DisableCore(ISSDungeonSys *sys);
 static void InteractiveSoundDungeonSystem_ChangeZone(ISSDungeonSys *sys, u16 zoneId);
 
 static void InteractiveSoundDungeon_SetSeason(InteractiveSoundDungeonData *data, u8 season) {
-    GFL_SndBGMSetParams(SND_CHANNEL_MASK_ALL, data->tempo[season], -1, 0);
+    GFL_SoundBGMSetParams(SND_CHANNEL_MASK_ALL, data->tempo[season], -1, 0);
     NNS_SndPlayerSetTrackPitch(GFL_SoundBGMGetHandle(), INTERACTIVE_SOUND_DUNGEON_PITCH_TRACKS, data->pitch[season]);
 }
 
@@ -67,11 +67,11 @@ static InteractiveSoundDungeonList *InteractiveSoundDungeonSystem_LoadArcData(He
     InteractiveSoundDungeonList *list =
         GFL_HeapAllocate(heapId, sizeof(InteractiveSoundDungeonList), FALSE, "iss_dungeon_sys.c", 120);
 
-    list->count = GFL_ArcSysGetDataMax(ARCID_ISS_DUNGEON);
+    list->count = GFL_ArcSystemGetDataMax(ARCID_ISS_DUNGEON);
     list->data =
         GFL_HeapAllocate(heapId, sizeof(InteractiveSoundDungeonData) * list->count, FALSE, "iss_dungeon_sys.c", 122);
     for (i = 0; i < list->count; i++) {
-        GFL_ArcSysReadRange(&list->data[i], ARCID_ISS_DUNGEON, i, 0, sizeof(InteractiveSoundDungeonData));
+        GFL_ArcSystemReadRange(&list->data[i], ARCID_ISS_DUNGEON, i, 0, sizeof(InteractiveSoundDungeonData));
     }
     return list;
 }
@@ -133,11 +133,11 @@ void InteractiveSoundDungeonSystem_Disable(ISSDungeonSys *sys) {
     InteractiveSoundDungeonSystem_DisableCore(sys);
 }
 
-BOOL ISSDungeonSys_IsEnabled(ISSDungeonSys *sys) {
+BOOL InteractiveSoundDungeonSystem_IsEnabled(ISSDungeonSys *sys) {
     return sys->enabled;
 }
 
-BOOL ISSDungeonSys_IsZoneRegist(ISSDungeonSys *sys, u16 zoneId) {
+BOOL InteractiveSoundDungeonSystem_IsZoneRegist(ISSDungeonSys *sys, u16 zoneId) {
     if (sys->list == NULL) {
         return FALSE;
     }

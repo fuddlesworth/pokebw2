@@ -215,20 +215,20 @@ static BOOL Drawing_Init(GameProc *proc, u32 *state, void *param, void *work) {
 
     switch (*state) {
     case DRAWING_INIT_SETUP:
-        GFL_BGSysDisableAllA();
-        GFL_BGSysDisableAllB();
+        GFL_BGSystemDisableAllA();
+        GFL_BGSystemDisableAllB();
         GFL_HeapCreateChild(HEAPID_USER, HEAPID_DRAWING, 0x50000);
         wk = GFL_ProcInitSubsystem(proc, sizeof(DrawingWork), HEAPID_DRAWING);
         MI_CpuFill8(wk, 0, sizeof(DrawingWork));
-        GFL_BGSysCreate(HEAPID_DRAWING);
+        GFL_BGSystemCreate(HEAPID_DRAWING);
         wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_DRAWING);
-        wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_DRAWING_BOARD, HEAPID_DRAWING);
+        wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_DRAWING_BOARD, HEAPID_DRAWING);
         wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_DRAWING);
         Drawing_SetVRAMBanks();
         Drawing_InitBG();
         GFL_WipeSet(WIPE_MODE_BOTH, 9, 9, WIPE_COLOR_BLACK, 16, 1, HEAPID_DRAWING);
         wk->param = param;
-        arc = GFL_ArcSysCreateFileHandle(ARCID_DRAWING, HEAPID_DRAWING);
+        arc = GFL_ArcSystemCreateFileHandle(ARCID_DRAWING, HEAPID_DRAWING);
         Drawing_LoadGraphics(wk, arc);
         wk->vblankTcb = GFL_VBlankTCBAdd(Drawing_VBlank, wk, 0);
         Drawing_InitWork(wk);
@@ -301,8 +301,8 @@ static BOOL Drawing_Main(GameProc *proc, u32 *state, void *param, void *work) {
         break;
     }
     Drawing_SendRequest(wk);
-    ClActSys_Draw();
-    GFL_TCBExMgrUpdate(wk->tcbManager);
+    CellActorSystem_Draw();
+    GFL_TCBExManagerUpdate(wk->tcbManager);
     Drawing_FlushPrint(wk);
     if (GFL_WipeIsFinished() && GFL_NetErrCheck()) {
         return TRUE;
@@ -323,23 +323,23 @@ static BOOL Drawing_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     switch (*state) {
     case DRAWING_EXIT_FREE:
         GFL_TCBRemove(wk->vblankTcb);
-        ClActSys_FreeChars(wk->resources[DRAWING_RESOURCE_SUB].chars);
-        ClActSys_FreePltt(wk->resources[DRAWING_RESOURCE_SUB].palette);
-        ClActSys_FreeCellAnims(wk->resources[DRAWING_RESOURCE_SUB].cellAnims);
-        ClActSys_FreeChars(wk->resources[DRAWING_RESOURCE_COMMON].chars);
-        ClActSys_FreePltt(wk->resources[DRAWING_RESOURCE_COMMON].palette);
-        ClActSys_FreeCellAnims(wk->resources[DRAWING_RESOURCE_COMMON].cellAnims);
-        ClActSys_FreeChars(wk->resources[DRAWING_RESOURCE_MAIN].chars);
-        ClActSys_FreePltt(wk->resources[DRAWING_RESOURCE_MAIN].palette);
-        ClActSys_FreeCellAnims(wk->resources[DRAWING_RESOURCE_MAIN].cellAnims);
-        ClActUnit_Delete(wk->actorUnit);
-        ClActSys_Delete();
+        CellActorSystem_FreeChars(wk->resources[DRAWING_RESOURCE_SUB].chars);
+        CellActorSystem_FreePltt(wk->resources[DRAWING_RESOURCE_SUB].palette);
+        CellActorSystem_FreeCellAnims(wk->resources[DRAWING_RESOURCE_SUB].cellAnims);
+        CellActorSystem_FreeChars(wk->resources[DRAWING_RESOURCE_COMMON].chars);
+        CellActorSystem_FreePltt(wk->resources[DRAWING_RESOURCE_COMMON].palette);
+        CellActorSystem_FreeCellAnims(wk->resources[DRAWING_RESOURCE_COMMON].cellAnims);
+        CellActorSystem_FreeChars(wk->resources[DRAWING_RESOURCE_MAIN].chars);
+        CellActorSystem_FreePltt(wk->resources[DRAWING_RESOURCE_MAIN].palette);
+        CellActorSystem_FreeCellAnims(wk->resources[DRAWING_RESOURCE_MAIN].cellAnims);
+        CellActorUnit_Delete(wk->actorUnit);
+        CellActorSystem_Delete();
         if (wk->menu != NULL) {
             Drawing_FreeMenu(wk);
         }
         Drawing_FreeWindows(wk);
         Drawing_FreeBG();
-        GFL_MsgDataFree(wk->msgData);
+        GFL_MessageDataFree(wk->msgData);
         GFL_WordSetSystemFree(wk->wordSet);
         GFL_FontFree(wk->font);
         (*state)++;
@@ -366,8 +366,8 @@ static BOOL Drawing_Exit(GameProc *proc, u32 *state, void *param, void *work) {
 }
 
 static void Drawing_VBlank(TCB *tcb, void *data) {
-    ClActSys_VBlank();
-    GFL_BGSysUpdate();
+    CellActorSystem_VBlank();
+    GFL_BGSystemUpdate();
 }
 
 static void Drawing_OnJoin(u8 netId, UnionAppMember *member, void *work) {
@@ -382,21 +382,21 @@ static void Drawing_OnJoin(u8 netId, UnionAppMember *member, void *work) {
 static void Drawing_OnLeave(u8 netId, UnionAppMember *member, void *work) {
 }
 
-static const BGSysVRAMConfig sDrawingVRAMConfig = {
+static const BGSystemVRAMConfig sDrawingVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_32K, GX_OBJVRAMMODE_CHAR_1D_32K,
 };
 
 static void Drawing_SetVRAMBanks(void) {
-    GFL_BGSysSetVRAMBanks(&sDrawingVRAMConfig);
+    GFL_BGSystemSetVRAMBanks(&sDrawingVRAMConfig);
 }
 
 static void Drawing_InitBG(void) {
     {
-        BGSysLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+        BGSystemLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
-        GFL_BGSysSetLCDConfig(&config);
+        GFL_BGSystemSetLCDConfig(&config);
     }
     {
         BGSetup setup = {
@@ -415,8 +415,8 @@ static void Drawing_InitBG(void) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(0, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(0);
+        GFL_BGSystemCreateBG(0, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(0);
     }
     {
         BGSetup setup = {
@@ -435,8 +435,8 @@ static void Drawing_InitBG(void) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(1, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(1);
+        GFL_BGSystemCreateBG(1, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(1);
     }
     {
         BGSetup setup = {
@@ -455,7 +455,7 @@ static void Drawing_InitBG(void) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(2, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(2, &setup, BGMODE_TEXT);
     }
     {
         BGSetup setup = {
@@ -474,8 +474,8 @@ static void Drawing_InitBG(void) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(4, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(4);
+        GFL_BGSystemCreateBG(4, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(4);
     }
     {
         BGSetup setup = {
@@ -494,26 +494,26 @@ static void Drawing_InitBG(void) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(5, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(5, &setup, BGMODE_TEXT);
     }
-    GFL_BGSysClearCharCore(0, 0x20, 0, HEAPID_DRAWING);
-    GFL_BGSysClearCharCore(4, 0x20, 0, HEAPID_DRAWING);
-    GFL_BGSysClearCharCore(1, 0x20, 0, HEAPID_DRAWING);
-    GFL_BGSysClearCharCore(5, 0x20, 0, HEAPID_DRAWING);
+    GFL_BGSystemClearCharCore(0, 0x20, 0, HEAPID_DRAWING);
+    GFL_BGSystemClearCharCore(4, 0x20, 0, HEAPID_DRAWING);
+    GFL_BGSystemClearCharCore(1, 0x20, 0, HEAPID_DRAWING);
+    GFL_BGSystemClearCharCore(5, 0x20, 0, HEAPID_DRAWING);
 }
 
 static void Drawing_InitWork(DrawingWork *wk) {
     int i;
 
     for (i = 0; i < DRAWING_MEMBER_MAX; i++) {
-        wk->nameBufs[i] = GFL_StrBufCreate(8, HEAPID_DRAWING);
+        wk->nameBufs[i] = GFL_StringBufCreate(8, HEAPID_DRAWING);
         wk->allTouch[i].size = 0;
         wk->oldTouch[i].size = 0;
         wk->members[i].member = NULL;
         wk->members[i].old = NULL;
     }
-    wk->endBuf = GFL_StrBufCreate(10, HEAPID_DRAWING);
-    wk->msgBuf = GFL_StrBufCreate(80, HEAPID_DRAWING);
+    wk->endBuf = GFL_StringBufCreate(10, HEAPID_DRAWING);
+    wk->messageBuf = GFL_StringBufCreate(80, HEAPID_DRAWING);
     wk->color = 0;
     wk->brush = 1;
     wk->banFlag = DRAWING_BAN_NONE;
@@ -528,7 +528,7 @@ static void Drawing_InitWork(DrawingWork *wk) {
     wk->menu = NULL;
     NetSystem_GetNetId();
     Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_MAIN);
-    GFL_MsgDataLoadStrbuf(wk->msgData, DrawingBoard_Text_Empty, wk->endBuf);
+    GFL_MessageDataLoadStringBuffer(wk->msgData, DrawingBoard_Text_Empty, wk->endBuf);
     wk->buffer = GFL_HeapAllocate(HEAPID_DRAWING, 0x3c00, FALSE, "oekaki.c", 0x31d);
     wk->memberCount = 0;
 }
@@ -538,53 +538,53 @@ static void Drawing_FreeWork(DrawingWork *wk) {
 
     GFL_HeapFree(wk->buffer);
     for (i = 0; i < DRAWING_MEMBER_MAX; i++) {
-        GFL_StrBufFree(wk->nameBufs[i]);
+        GFL_StringBufFree(wk->nameBufs[i]);
     }
-    GFL_StrBufFree(wk->msgBuf);
-    GFL_StrBufFree(wk->endBuf);
+    GFL_StringBufFree(wk->messageBuf);
+    GFL_StringBufFree(wk->endBuf);
 }
 
 static void Drawing_FreeBG(void) {
     GX_SetMasterBrightness(-16);
     GXS_SetMasterBrightness(-16);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(4);
-    GFL_BGSysReleaseBG(2);
-    GFL_BGSysReleaseBG(1);
-    GFL_BGSysReleaseBG(0);
-    GFL_BGSysFree();
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(4);
+    GFL_BGSystemReleaseBG(2);
+    GFL_BGSystemReleaseBG(1);
+    GFL_BGSystemReleaseBG(0);
+    GFL_BGSystemFree();
 }
 
 static void Drawing_LoadGraphics(DrawingWork *wk, ArcTool *arc) {
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, PALTYPE_MAIN_BG, 0, 12 * 0x20, HEAPID_DRAWING);
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, PALTYPE_SUB_BG, 0, 12 * 0x20, HEAPID_DRAWING);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 13 * 0x20, 0x20, HEAPID_DRAWING);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 13 * 0x20, 0x20, HEAPID_DRAWING);
-    GFL_BGSysLoadArcNCGRStatic(arc, 2, 2, 0, 0x2000, FALSE, HEAPID_DRAWING);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 6, 2, 0, 0x600, FALSE, HEAPID_DRAWING);
-    GFL_BGSysLoadArcNCGRStatic(arc, 4, 5, 0, 0x2000, FALSE, HEAPID_DRAWING);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 7, 5, 0, 0x600, FALSE, HEAPID_DRAWING);
-    LoadSysMsgBox(0, 1, 10, 0, HEAPID_DRAWING);
-    LoadSysMsgBox(0, 31, 11, 0, HEAPID_DRAWING);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 13 * 0x20, 0x20, HEAPID_DRAWING);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 13 * 0x20, 0x20, HEAPID_DRAWING);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 2, 2, 0, 0x2000, FALSE, HEAPID_DRAWING);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 6, 2, 0, 0x600, FALSE, HEAPID_DRAWING);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 4, 5, 0, 0x2000, FALSE, HEAPID_DRAWING);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 7, 5, 0, 0x600, FALSE, HEAPID_DRAWING);
+    LoadSystemMessageBox(0, 1, 10, 0, HEAPID_DRAWING);
+    LoadSystemMessageBox(0, 31, 11, 0, HEAPID_DRAWING);
 }
 
 static void Drawing_LoadActorResources(DrawingWork *wk, ArcTool *arc) {
-    ArcTool *commonArc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), HEAPID_DRAWING);
+    ArcTool *commonArc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), HEAPID_DRAWING);
 
-    ClActSys_Create(&gClActSysSetupSplitScreens, &sDrawingVRAMConfig, HEAPID_DRAWING);
-    wk->actorUnit = ClActUnit_Create(53, 1, HEAPID_DRAWING);
-    wk->resources[DRAWING_RESOURCE_MAIN].chars = ClActSys_LoadChars(arc, 3, FALSE, 0, HEAPID_DRAWING);
-    wk->resources[DRAWING_RESOURCE_MAIN].palette = ClActSys_LoadPltt(arc, 0, 0, 0, HEAPID_DRAWING);
-    wk->resources[DRAWING_RESOURCE_MAIN].cellAnims = ClActSys_LoadCellAnims(arc, 5, 8, HEAPID_DRAWING);
+    CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, &sDrawingVRAMConfig, HEAPID_DRAWING);
+    wk->actorUnit = CellActorUnit_Create(53, 1, HEAPID_DRAWING);
+    wk->resources[DRAWING_RESOURCE_MAIN].chars = CellActorSystem_LoadChars(arc, 3, FALSE, 0, HEAPID_DRAWING);
+    wk->resources[DRAWING_RESOURCE_MAIN].palette = CellActorSystem_LoadPltt(arc, 0, 0, 0, HEAPID_DRAWING);
+    wk->resources[DRAWING_RESOURCE_MAIN].cellAnims = CellActorSystem_LoadCellAnims(arc, 5, 8, HEAPID_DRAWING);
     wk->resources[DRAWING_RESOURCE_COMMON].chars =
-        ClActSys_LoadChars(commonArc, AppMenuCommon_GetTouchBarCharFile(), FALSE, 0, HEAPID_DRAWING);
-    wk->resources[DRAWING_RESOURCE_COMMON].palette =
-        ClActSys_LoadPlttRange(commonArc, AppMenuCommon_GetTouchBarPaletteFile(), 0, 11 * 0x20, 0, 3, HEAPID_DRAWING);
-    wk->resources[DRAWING_RESOURCE_COMMON].cellAnims = ClActSys_LoadCellAnims(
+        CellActorSystem_LoadChars(commonArc, AppMenuCommon_GetTouchBarCharFile(), FALSE, 0, HEAPID_DRAWING);
+    wk->resources[DRAWING_RESOURCE_COMMON].palette = CellActorSystem_LoadPlttRange(
+        commonArc, AppMenuCommon_GetTouchBarPaletteFile(), 0, 11 * 0x20, 0, 3, HEAPID_DRAWING);
+    wk->resources[DRAWING_RESOURCE_COMMON].cellAnims = CellActorSystem_LoadCellAnims(
         commonArc, AppMenuCommon_GetTouchBarCellFile(0), AppMenuCommon_GetTouchBarAnimFile(0), HEAPID_DRAWING);
-    wk->resources[DRAWING_RESOURCE_SUB].chars = ClActSys_LoadChars(arc, 3, FALSE, 1, HEAPID_DRAWING);
-    wk->resources[DRAWING_RESOURCE_SUB].palette = ClActSys_LoadPltt(arc, 0, 1, 0, HEAPID_DRAWING);
-    wk->resources[DRAWING_RESOURCE_SUB].cellAnims = ClActSys_LoadCellAnims(arc, 5, 8, HEAPID_DRAWING);
+    wk->resources[DRAWING_RESOURCE_SUB].chars = CellActorSystem_LoadChars(arc, 3, FALSE, 1, HEAPID_DRAWING);
+    wk->resources[DRAWING_RESOURCE_SUB].palette = CellActorSystem_LoadPltt(arc, 0, 1, 0, HEAPID_DRAWING);
+    wk->resources[DRAWING_RESOURCE_SUB].cellAnims = CellActorSystem_LoadCellAnims(arc, 5, 8, HEAPID_DRAWING);
     GFL_ArcToolFree(commonArc);
 }
 
@@ -595,7 +595,7 @@ static const DrawingButtonData sButtonData[DRAWING_BUTTON_COUNT] = {
 };
 
 static void Drawing_CreateActors(DrawingWork *wk) {
-    ClActorSetup setup;
+    CellActorSetup setup;
     int i;
 
     setup.x = 0;
@@ -606,66 +606,66 @@ static void Drawing_CreateActors(DrawingWork *wk) {
     for (i = 0; i < DRAWING_MEMBER_MAX; i++) {
         setup.x = i * 40 + 24;
         setup.y = 64;
-        wk->cursors[i] = ClActor_Create(wk->actorUnit, wk->resources[DRAWING_RESOURCE_MAIN].chars,
-                                        wk->resources[DRAWING_RESOURCE_MAIN].palette,
-                                        wk->resources[DRAWING_RESOURCE_MAIN].cellAnims, &setup, 0, HEAPID_DRAWING);
-        ClActor_SetAutoAnim(wk->cursors[i], TRUE);
-        ClActor_SetSequence(wk->cursors[i], i);
-        ClActor_SetVisible(wk->cursors[i], FALSE);
+        wk->cursors[i] = CellActor_Create(wk->actorUnit, wk->resources[DRAWING_RESOURCE_MAIN].chars,
+                                          wk->resources[DRAWING_RESOURCE_MAIN].palette,
+                                          wk->resources[DRAWING_RESOURCE_MAIN].cellAnims, &setup, 0, HEAPID_DRAWING);
+        CellActor_SetAutoAnim(wk->cursors[i], TRUE);
+        CellActor_SetSequence(wk->cursors[i], i);
+        CellActor_SetVisible(wk->cursors[i], FALSE);
     }
     for (i = 0; i < DRAWING_BUTTON_COUNT; i++) {
         setup.x = sButtonData[i].x;
         setup.y = sButtonData[i].y;
-        wk->buttons[i] = ClActor_Create(wk->actorUnit, wk->resources[DRAWING_RESOURCE_MAIN].chars,
-                                        wk->resources[DRAWING_RESOURCE_MAIN].palette,
-                                        wk->resources[DRAWING_RESOURCE_MAIN].cellAnims, &setup, 0, HEAPID_DRAWING);
-        ClActor_SetAutoAnim(wk->buttons[i], TRUE);
-        ClActor_SetSequence(wk->buttons[i], sButtonData[i].sequence);
+        wk->buttons[i] = CellActor_Create(wk->actorUnit, wk->resources[DRAWING_RESOURCE_MAIN].chars,
+                                          wk->resources[DRAWING_RESOURCE_MAIN].palette,
+                                          wk->resources[DRAWING_RESOURCE_MAIN].cellAnims, &setup, 0, HEAPID_DRAWING);
+        CellActor_SetAutoAnim(wk->buttons[i], TRUE);
+        CellActor_SetSequence(wk->buttons[i], sButtonData[i].sequence);
         if (i >= DRAWING_BUTTON_END) {
-            ClActor_SetBgPriority(wk->buttons[i], 2);
+            CellActor_SetBgPriority(wk->buttons[i], 2);
         }
     }
-    ClActor_SetSequence(wk->buttons[0], 6);
+    CellActor_SetSequence(wk->buttons[0], 6);
     for (i = 0; i < DRAWING_MEMBER_MAX; i++) {
         setup.x = 24;
         setup.y = i * 32 + 32 + DRAWING_SUB_SURFACE_Y;
-        wk->nameActors[i] = ClActor_Create(wk->actorUnit, wk->resources[DRAWING_RESOURCE_SUB].chars,
-                                           wk->resources[DRAWING_RESOURCE_SUB].palette,
-                                           wk->resources[DRAWING_RESOURCE_SUB].cellAnims, &setup, 1, HEAPID_DRAWING);
-        ClActor_SetAutoAnim(wk->nameActors[i], TRUE);
-        ClActor_SetSequence(wk->nameActors[i], i);
-        ClActor_SetPriority(wk->nameActors[i], 1);
-        ClActor_SetVisible(wk->nameActors[i], FALSE);
+        wk->nameActors[i] = CellActor_Create(wk->actorUnit, wk->resources[DRAWING_RESOURCE_SUB].chars,
+                                             wk->resources[DRAWING_RESOURCE_SUB].palette,
+                                             wk->resources[DRAWING_RESOURCE_SUB].cellAnims, &setup, 1, HEAPID_DRAWING);
+        CellActor_SetAutoAnim(wk->nameActors[i], TRUE);
+        CellActor_SetSequence(wk->nameActors[i], i);
+        CellActor_SetPriority(wk->nameActors[i], 1);
+        CellActor_SetVisible(wk->nameActors[i], FALSE);
     }
     setup.x = 212;
     setup.y = 160;
-    wk->endButton = ClActor_Create(wk->actorUnit, wk->resources[DRAWING_RESOURCE_COMMON].chars,
-                                   wk->resources[DRAWING_RESOURCE_COMMON].palette,
-                                   wk->resources[DRAWING_RESOURCE_COMMON].cellAnims, &setup, 0, HEAPID_DRAWING);
-    ClActor_SetAutoAnim(wk->endButton, TRUE);
-    ClActor_SetSequence(wk->endButton, 1);
-    ClActor_SetVisible(wk->endButton, TRUE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    wk->endButton = CellActor_Create(wk->actorUnit, wk->resources[DRAWING_RESOURCE_COMMON].chars,
+                                     wk->resources[DRAWING_RESOURCE_COMMON].palette,
+                                     wk->resources[DRAWING_RESOURCE_COMMON].cellAnims, &setup, 0, HEAPID_DRAWING);
+    CellActor_SetAutoAnim(wk->endButton, TRUE);
+    CellActor_SetSequence(wk->endButton, 1);
+    CellActor_SetVisible(wk->endButton, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void Drawing_CreateWindows(DrawingWork *wk, GameProc *proc) {
     int i;
 
-    BmpWin_InitAllocator(HEAPID_DRAWING);
-    wk->msgWindow = BmpWin_CreateDynamic(0, 2, 1, 27, 4, 13, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->msgWindow), 15);
+    BmpWindow_InitAllocator(HEAPID_DRAWING);
+    wk->msgWindow = BmpWindow_CreateDynamic(0, 2, 1, 27, 4, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->msgWindow), 15);
     PrintWindow_Init(&wk->messagePrint, wk->msgWindow);
-    wk->drawWindow = BmpWin_CreateDynamic(1, 1, 2, 30, 15, 0, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->drawWindow), 2);
-    wk->tcbManager = GFL_TCBExMgrCreate(HEAPID_DRAWING, HEAPID_DRAWING, 32, 32);
+    wk->drawWindow = BmpWindow_CreateDynamic(1, 1, 2, 30, 15, 0, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->drawWindow), 2);
+    wk->tcbManager = GFL_TCBExManagerCreate(HEAPID_DRAWING, HEAPID_DRAWING, 32, 32);
     wk->nameQueue = PrintQueue_CreateDefault(HEAPID_DRAWING);
     wk->printQueue = PrintQueue_CreateDefault(HEAPID_DRAWING);
     for (i = 0; i < DRAWING_MEMBER_MAX; i++) {
-        wk->nameWindows[i] = BmpWin_CreateDynamic(4, 5, i * 4 + 3, 10, 2, 13, TRUE);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->nameWindows[i]), 0);
+        wk->nameWindows[i] = BmpWindow_CreateDynamic(4, 5, i * 4 + 3, 10, 2, 13, TRUE);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->nameWindows[i]), 0);
         PrintWindow_Init(&wk->namePrint[i], wk->nameWindows[i]);
-        BmpWin_TransferNow(wk->nameWindows[i]);
+        BmpWindow_TransferNow(wk->nameWindows[i]);
     }
     Drawing_PrintNames(wk->nameWindows, DRAWING_COLOR_TEXT, wk);
 }
@@ -673,27 +673,27 @@ static void Drawing_CreateWindows(DrawingWork *wk, GameProc *proc) {
 static void Drawing_FreeWindows(DrawingWork *wk) {
     int i;
 
-    GFL_TCBExMgrFreeTasks(wk->tcbManager);
-    GFL_TCBExMgrFree(wk->tcbManager);
+    GFL_TCBExManagerFreeTasks(wk->tcbManager);
+    GFL_TCBExManagerFree(wk->tcbManager);
     PrintQueue_Clear(wk->printQueue);
     PrintQueue_Free(wk->printQueue);
     PrintQueue_Clear(wk->nameQueue);
     PrintQueue_Free(wk->nameQueue);
     for (i = 0; i < DRAWING_MEMBER_MAX; i++) {
-        BmpWin_Free(wk->nameWindows[i]);
+        BmpWindow_Free(wk->nameWindows[i]);
     }
-    BmpWin_Free(wk->drawWindow);
-    BmpWin_Free(wk->msgWindow);
-    BmpWin_FreeAllocator();
+    BmpWindow_Free(wk->drawWindow);
+    BmpWindow_Free(wk->msgWindow);
+    BmpWindow_FreeAllocator();
 }
 
 // Puts a pen's tip at a point
 static void Drawing_SetCursorPosition(CellActor *actor, int x, int y) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
     pos.x = x;
     pos.y = y - 8;
-    ClActor_SetPos(actor, &pos);
+    CellActor_SetPosition(actor, &pos);
 }
 
 // The touch of a frame in which the pen is up
@@ -746,7 +746,7 @@ static void Drawing_UpdateTouch(DrawingWork *wk) {
             if (wk->color != button) {
                 wk->color = button;
                 Drawing_SetColorButtons(wk->buttons, button);
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
             break;
         case DRAWING_BUTTON_END:
@@ -754,25 +754,25 @@ static void Drawing_UpdateTouch(DrawingWork *wk) {
                 if (NetSystem_GetNetId() == 0) {
                     // Not while a member that joined has yet to get the picture
                     if (wk->shareBit != Drawing_GetJoined(wk)) {
-                        GFL_SndSEPlay(SEQ_SE_SELECT4);
+                        GFL_SoundSEPlay(SEQ_SE_SELECT4);
                     } else {
                         wk->banFlag = DRAWING_BAN_ON;
                         Drawing_PrintMessage(wk, DrawingBoard_Text_WouldLikeStopDrawing, TRUE);
                         endPressed = TRUE;
                         Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_END_SELECT_MESSAGE_WAIT);
                         Drawing_SetEndButton(wk->endButton, TRUE);
-                        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+                        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
                     }
                 } else {
                     // Nor while the parent has its menu open
                     if (wk->allTouch[0].banFlag == DRAWING_BAN_ON) {
-                        GFL_SndSEPlay(SEQ_SE_SELECT4);
+                        GFL_SoundSEPlay(SEQ_SE_SELECT4);
                     } else {
                         Drawing_PrintMessage(wk, DrawingBoard_Text_WouldLikeStopDrawing, TRUE);
                         endPressed = TRUE;
                         Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_END_SELECT_MESSAGE_WAIT);
                         Drawing_SetEndButton(wk->endButton, TRUE);
-                        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+                        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
                     }
                 }
             }
@@ -784,14 +784,14 @@ static void Drawing_UpdateTouch(DrawingWork *wk) {
 
             for (i = 0; i < DRAWING_BRUSH_COUNT; i++) {
                 if (button - DRAWING_BUTTON_BRUSH == i) {
-                    ClActor_SetSequence(wk->buttons[DRAWING_BUTTON_BRUSH + i], i * 2 + 30);
+                    CellActor_SetSequence(wk->buttons[DRAWING_BUTTON_BRUSH + i], i * 2 + 30);
                 } else {
-                    ClActor_SetSequence(wk->buttons[DRAWING_BUTTON_BRUSH + i], i * 2 + 29);
+                    CellActor_SetSequence(wk->buttons[DRAWING_BUTTON_BRUSH + i], i * 2 + 29);
                 }
             }
             if (wk->brush != button - DRAWING_BUTTON_BRUSH) {
                 wk->brush = button - DRAWING_BUTTON_BRUSH;
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
             break;
         }
@@ -800,11 +800,11 @@ static void Drawing_UpdateTouch(DrawingWork *wk) {
 
     // The player's own pen
     drawArea = GFL_HIDGetTouchHeldRect(sDrawAreaRects);
-    ClActor_SetVisible(wk->cursors[NetSystem_GetNetId()], FALSE);
+    CellActor_SetVisible(wk->cursors[NetSystem_GetNetId()], FALSE);
     if (drawArea != TOUCH_RECT_NONE) {
         GFL_HIDGetTouchHeldPoint(&cursorX, &cursorY);
         Drawing_SetCursorPosition(wk->cursors[NetSystem_GetNetId()], cursorX, cursorY);
-        ClActor_SetVisible(wk->cursors[NetSystem_GetNetId()], TRUE);
+        CellActor_SetVisible(wk->cursors[NetSystem_GetNetId()], TRUE);
     }
 
     x = 0;
@@ -841,18 +841,18 @@ static void Drawing_SetColorButtons(CellActor **buttons, int color) {
 
     for (i = 0; i < DRAWING_COLOR_COUNT; i++) {
         if (i == color) {
-            ClActor_SetSequence(buttons[i], sButtonData[i].sequence + 1);
+            CellActor_SetSequence(buttons[i], sButtonData[i].sequence + 1);
         } else {
-            ClActor_SetSequence(buttons[i], sButtonData[i].sequence);
+            CellActor_SetSequence(buttons[i], sButtonData[i].sequence);
         }
     }
 }
 
 static void Drawing_SetEndButton(CellActor *actor, BOOL pressed) {
     if (pressed == TRUE) {
-        ClActor_SetSequence(actor, 9);
+        CellActor_SetSequence(actor, 9);
     } else {
-        ClActor_SetSequence(actor, 1);
+        CellActor_SetSequence(actor, 1);
     }
 }
 
@@ -885,7 +885,7 @@ static int Drawing_SequenceNewcomer(DrawingWork *wk, int seq) {
     }
     Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_NEWCOMER_WAIT);
     Drawing_CloseMenu(wk);
-    GFL_SndSEPlay(SEQ_SE_DECIDE1);
+    GFL_SoundSEPlay(SEQ_SE_DECIDE1);
     G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3,
                             -6);
     Drawing_DrawOthers(wk);
@@ -897,7 +897,7 @@ static int Drawing_SequenceNewcomerWait(DrawingWork *wk, int seq) {
     int i;
 
     for (i = 0; i < DRAWING_MEMBER_MAX; i++) {
-        ClActor_SetVisible(wk->cursors[i], FALSE);
+        CellActor_SetVisible(wk->cursors[i], FALSE);
     }
     return seq;
 }
@@ -929,7 +929,7 @@ static int Drawing_SequenceEndSelect(DrawingWork *wk, int seq) {
         Drawing_DrawOthers(wk);
         AppTaskMenu_UpdateText(wk->menu);
         if (Drawing_IsMenuAreaTouched(wk)) {
-            GFL_SndSEPlay(SEQ_SE_SELECT4);
+            GFL_SoundSEPlay(SEQ_SE_SELECT4);
         }
         return seq;
     }
@@ -945,15 +945,15 @@ static int Drawing_SequenceEndSelect(DrawingWork *wk, int seq) {
             Drawing_PrintMessage(wk, DrawingBoard_Text_IfLeaderDropsOut, TRUE);
         } else {
             Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_END_REQUEST);
-            BmpWin_ClearFrame(wk->msgWindow, 2);
+            BmpWindow_ClearFrame(wk->msgWindow, 2);
         }
-        BmpWin_TransferNow(wk->drawWindow);
+        BmpWindow_TransferNow(wk->drawWindow);
         break;
     case DRAWING_MENU_NUMBER:
         Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_MAIN);
         Drawing_SetEndButton(wk->endButton, FALSE);
-        BmpWin_ClearFrame(wk->msgWindow, 2);
-        BmpWin_TransferNow(wk->drawWindow);
+        BmpWindow_ClearFrame(wk->msgWindow, 2);
+        BmpWindow_TransferNow(wk->drawWindow);
         if (NetSystem_GetNetId() == 0) {
             DrawingComm_LimitEntry(wk, 1);
             wk->banFlag = DRAWING_BAN_NONE;
@@ -1070,7 +1070,7 @@ static int Drawing_SequenceParentEndSelect(DrawingWork *wk, int seq) {
     case DRAWING_MENU_NUMBER:
         Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_MAIN);
         Drawing_SetEndButton(wk->endButton, FALSE);
-        BmpWin_ClearFrame(wk->msgWindow, 2);
+        BmpWindow_ClearFrame(wk->msgWindow, 2);
         if (NetSystem_GetNetId() == 0) {
             DrawingComm_LimitEntry(wk, 1);
             wk->banFlag = DRAWING_BAN_NONE;
@@ -1159,7 +1159,7 @@ static int Drawing_SequenceMemberLeft(DrawingWork *wk, int seq) {
     Drawing_PrintMessage(wk, DrawingBoard_Text_HasLeft, TRUE);
     Drawing_CloseMenu(wk);
     Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_MEMBER_LEFT_MESSAGE_WAIT);
-    GFL_SndSEPlay(SEQ_SE_DECIDE1);
+    GFL_SoundSEPlay(SEQ_SE_DECIDE1);
     if (NetSystem_GetNetId() == 0) {
         Drawing_SetEntry(wk, 0);
     }
@@ -1231,7 +1231,7 @@ void Drawing_SetStatus(DrawingWork *wk, int seq, int netId) {
         }
         if (wk->seq == DRAWING_SEQUENCE_END_SELECT || wk->seq == DRAWING_SEQUENCE_PARENT_END_SELECT) {
             Drawing_CloseMenu(wk);
-            BmpWin_TransferNow(wk->drawWindow);
+            BmpWindow_TransferNow(wk->drawWindow);
         }
         Drawing_SetEndButton(wk->endButton, FALSE);
         break;
@@ -1336,7 +1336,7 @@ static void Drawing_DrawBrush(BmpWin *window, const u8 *brush, int srcX, int src
         height -= clip;
     }
     bitmap = GFL_BitmapWrap((void *)brush, 8, 8, 0x20, HEAPID_DRAWING);
-    GFL_BitmapCopyArea(bitmap, BmpWin_GetBitmap(window), srcX, srcY, x, y, width, height, 0);
+    GFL_BitmapCopyArea(bitmap, BmpWindow_GetBitmap(window), srcX, srcY, x, y, width, height, 0);
     GFL_BitmapFree(bitmap);
 }
 
@@ -1458,7 +1458,7 @@ static void Drawing_DrawTouches(BmpWin *window, DrawingTouchInfo *touch, Drawing
         }
     }
     if (drawn && transfer) {
-        BmpWin_TransferNow(window);
+        BmpWindow_TransferNow(window);
     }
     Drawing_SaveOldTouch(touch, old);
     for (i = 0; i < DRAWING_MEMBER_MAX; i++) {
@@ -1474,10 +1474,10 @@ static void Drawing_UpdateCursors(DrawingWork *wk) {
     for (i = 0; i < DRAWING_MEMBER_MAX; i++) {
         if (i != NetSystem_GetNetId()) {
             if (touch[i].size != 0 && UnionApp_GetMember(wk->param->app, i) != NULL) {
-                ClActor_SetVisible(wk->cursors[i], TRUE);
+                CellActor_SetVisible(wk->cursors[i], TRUE);
                 Drawing_SetCursorPosition(wk->cursors[i], touch[i].x[touch[i].size - 1], touch[i].y[touch[i].size - 1]);
             } else {
-                ClActor_SetVisible(wk->cursors[i], FALSE);
+                CellActor_SetVisible(wk->cursors[i], FALSE);
             }
         }
     }
@@ -1517,14 +1517,14 @@ static void Drawing_PrintNames(BmpWin **windows, u16 color, DrawingWork *wk) {
     }
     for (i = 0; i < DRAWING_MEMBER_MAX; i++) {
         if (wk->members[i].member == NULL) {
-            ClActor_SetVisible(wk->nameActors[i], FALSE);
+            CellActor_SetVisible(wk->nameActors[i], FALSE);
         } else {
-            ClActor_SetVisible(wk->nameActors[i], TRUE);
+            CellActor_SetVisible(wk->nameActors[i], TRUE);
         }
     }
     PrintQueue_Clear(wk->nameQueue);
     for (i = 0; i < DRAWING_MEMBER_MAX; i++) {
-        GFL_BitmapFillArea(BmpWin_GetBitmap(windows[i]), 0, 0, 80, 16, 0);
+        GFL_BitmapFillArea(BmpWindow_GetBitmap(windows[i]), 0, 0, 80, 16, 0);
     }
     for (i = 0; i < DRAWING_MEMBER_MAX; i++) {
         if (wk->members[i].member != NULL) {
@@ -1536,7 +1536,7 @@ static void Drawing_PrintNames(BmpWin **windows, u16 color, DrawingWork *wk) {
                 PrintWindow_Print(&wk->namePrint[i], wk->nameQueue, 0, 0, wk->nameBufs[i], wk->font, color);
             }
         }
-        BmpWin_TransferNow(windows[i]);
+        BmpWindow_TransferNow(windows[i]);
     }
 }
 
@@ -1589,24 +1589,24 @@ static BOOL Drawing_UpdateMembers(DrawingWork *wk) {
 
 // Prints a message in the message window, at once or a character at a time
 static void Drawing_PrintMessage(DrawingWork *wk, int messageId, BOOL stream) {
-    StrBuf *format = GFL_StrBufCreate(80, HEAPID_DRAWING);
+    StrBuf *format = GFL_StringBufCreate(80, HEAPID_DRAWING);
 
-    GFL_MsgDataLoadStrbuf(wk->msgData, messageId, format);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->msgBuf, format);
-    GFL_StrBufFree(format);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->msgWindow), 15);
-    BmpWin_DrawFrame(wk->msgWindow, FALSE, 1, 10);
+    GFL_MessageDataLoadStringBuffer(wk->msgData, messageId, format);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, wk->messageBuf, format);
+    GFL_StringBufFree(format);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->msgWindow), 15);
+    BmpWindow_DrawFrame(wk->msgWindow, FALSE, 1, 10);
     if (wk->stream != NULL) {
         PrintStream_Delete(wk->stream);
         wk->stream = NULL;
     }
     if (!stream) {
-        PrintWindow_Print(&wk->messagePrint, wk->printQueue, 0, 0, wk->msgBuf, wk->font, DRAWING_COLOR_TEXT);
+        PrintWindow_Print(&wk->messagePrint, wk->printQueue, 0, 0, wk->messageBuf, wk->font, DRAWING_COLOR_TEXT);
     } else {
-        wk->stream = PrintStream_Create(wk->msgWindow, 0, 0, wk->msgBuf, wk->font, TextSpeed_GetCurrentWait(),
+        wk->stream = PrintStream_Create(wk->msgWindow, 0, 0, wk->messageBuf, wk->font, TextSpeed_GetCurrentWait(),
                                         wk->tcbManager, 1, HEAPID_DRAWING, 0xf0f);
     }
-    BmpWin_TransferNow(wk->msgWindow);
+    BmpWindow_TransferNow(wk->msgWindow);
 }
 
 static BOOL Drawing_IsMessageDone(DrawingWork *wk) {
@@ -1630,7 +1630,7 @@ static BOOL Drawing_IsMessageDone(DrawingWork *wk) {
 }
 
 static void Drawing_ClearMessage(DrawingWork *wk) {
-    BmpWin_ClearFrame(wk->msgWindow, 0);
+    BmpWindow_ClearFrame(wk->msgWindow, 0);
 }
 
 // The parent's: lets up to `limit` more players enter
@@ -1652,10 +1652,10 @@ static int Drawing_UpdateParent(DrawingWork *wk) {
             if (Drawing_GetJoined(wk) != 1) {
                 wk->waitAlone = TRUE;
             }
-            wk->nextSeq = DRAWING_SEQUENCE_NO_MEMBERS_MESSAGE;
+            wk->nextSequence = DRAWING_SEQUENCE_NO_MEMBERS_MESSAGE;
             if (wk->menuOpen) {
                 Drawing_CloseMenu(wk);
-                ClActor_SetSequence(wk->buttons[DRAWING_BUTTON_END], 21);
+                CellActor_SetSequence(wk->buttons[DRAWING_BUTTON_END], 21);
             }
             return DRAWING_PROC_SEQUENCE_END;
         }
@@ -1698,16 +1698,16 @@ static int Drawing_UpdateParent(DrawingWork *wk) {
 }
 
 static void Drawing_SetNextSequence(DrawingWork *wk, int seq) {
-    wk->nextSeq = seq;
+    wk->nextSequence = seq;
 }
 
 // Changes to the next sequence, which while the proc ends has to be one that runs then
 static void Drawing_UpdateSequence(DrawingWork *wk, int procSequence) {
-    if (wk->seq != wk->nextSeq) {
+    if (wk->seq != wk->nextSequence) {
         if (procSequence != DRAWING_PROC_SEQUENCE_END) {
-            wk->seq = wk->nextSeq;
-        } else if (sSequenceTable[wk->nextSeq].runsAtEnd) {
-            wk->seq = wk->nextSeq;
+            wk->seq = wk->nextSequence;
+        } else if (sSequenceTable[wk->nextSequence].runsAtEnd) {
+            wk->seq = wk->nextSequence;
         }
     }
 }
@@ -1770,13 +1770,13 @@ static u32 Drawing_GetJoined(DrawingWork *wk) {
 }
 
 static void Drawing_ShowScreens(void) {
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabled(0, TRUE);
-    GFL_BGSysSetBGEnabled(1, TRUE);
-    GFL_BGSysSetBGEnabled(2, TRUE);
-    GFL_BGSysSetBGEnabled(4, TRUE);
-    GFL_BGSysSetBGEnabled(5, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabled(0, TRUE);
+    GFL_BGSystemSetBGEnabled(1, TRUE);
+    GFL_BGSystemSetBGEnabled(2, TRUE);
+    GFL_BGSystemSetBGEnabled(4, TRUE);
+    GFL_BGSystemSetBGEnabled(5, TRUE);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
 }
 
@@ -1791,21 +1791,21 @@ static AppTaskMenu *Drawing_CreateMenu(DrawingWork *wk) {
     AppTaskMenu *menu;
     int i;
 
-    wk->menuRes = AppTaskMenuRes_Create(0, 2, wk->font, wk->printQueue, HEAPID_DRAWING);
+    wk->menuResource = AppTaskMenuResource_Create(0, 2, wk->font, wk->printQueue, HEAPID_DRAWING);
     for (i = 0; i < 2; i++) {
-        wk->menuItems[i].str = GFL_MsgDataLoadStrbufNew(wk->msgData, sDrawingMenuItems[i].messageId);
+        wk->menuItems[i].str = GFL_MessageDataLoadStringBufferNew(wk->msgData, sDrawingMenuItems[i].messageId);
         wk->menuItems[i].color = PRINT_COLOR(14, 15, 3);
         wk->menuItems[i].type = sDrawingMenuItems[i].type;
     }
     init.heapId = HEAPID_DRAWING;
     init.itemCount = 2;
     init.items = wk->menuItems;
-    init.posType = APP_TASKMENU_POS_TOP_LEFT;
+    init.positionType = APP_TASKMENU_POSITION_TOP_LEFT;
     init.x = 21;
     init.y = 7;
     init.width = 10;
     init.height = 3;
-    menu = AppTaskMenu_Create(&init, wk->menuRes);
+    menu = AppTaskMenu_Create(&init, wk->menuResource);
     wk->menuOpen = TRUE;
     return menu;
 }
@@ -1816,7 +1816,7 @@ static int Drawing_UpdateMenu(DrawingWork *wk) {
 
     AppTaskMenu_Update(wk->menu);
     if (AppTaskMenu_IsFlashFinished(wk->menu)) {
-        if (AppTaskMenu_GetCursorPos(wk->menu) == 0) {
+        if (AppTaskMenu_GetCursorPosition(wk->menu) == 0) {
             result = DRAWING_MENU_YES;
         } else {
             result = DRAWING_MENU_NUMBER;
@@ -1828,9 +1828,9 @@ static int Drawing_UpdateMenu(DrawingWork *wk) {
 
 static void Drawing_FreeMenu(DrawingWork *wk) {
     AppTaskMenu_Free(wk->menu);
-    GFL_StrBufFree(wk->menuItems[1].str);
-    GFL_StrBufFree(wk->menuItems[0].str);
-    AppTaskMenuRes_Free(wk->menuRes);
+    GFL_StringBufFree(wk->menuItems[1].str);
+    GFL_StringBufFree(wk->menuItems[0].str);
+    AppTaskMenuResource_Free(wk->menuResource);
     wk->menu = NULL;
 }
 

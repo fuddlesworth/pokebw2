@@ -77,7 +77,7 @@ typedef struct {
     Font *font;
     MsgData *msgData;
     PrintQueue *printQueue;
-    AppTaskMenuRes *taskMenuRes;
+    AppTaskMenuRes *taskMenuResource;
     AppTaskMenuWin *previousButton;
     AppTaskMenuWin *nextButton;
     AppTaskMenuWin *quitButton;
@@ -112,7 +112,7 @@ GameProcFunctions CG_HELP_PROC_FUNCTIONS = {
     CGHelp_Exit,
 };
 
-static const BGSysLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static const BGSystemLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
 // What a page shows: the animation of one of the two actors
 typedef struct {
@@ -189,7 +189,7 @@ static const BGSetup sBGSetupText = {
     FALSE,
 };
 
-static const BGSysVRAMConfig sVRAMConfig = {
+static const BGSystemVRAMConfig sVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,      GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_32K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -229,7 +229,7 @@ static BOOL CGHelp_Update(CGHelp *help) {
         }
         break;
     case STATE_CLOSE:
-        if (AppTaskMenuWin_IsFlashFinished(help->quitButton) == TRUE) {
+        if (AppTaskMenuWindow_IsFlashFinished(help->quitButton) == TRUE) {
             GFL_WipeSet(WIPE_MODE_SUB, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, help->heapId);
             help->state = STATE_WAIT_WIPE_OUT;
         }
@@ -246,52 +246,52 @@ static BOOL CGHelp_Update(CGHelp *help) {
         break;
     }
     PrintQueue_Main(help->printQueue);
-    ClActSys_Draw();
+    CellActorSystem_Draw();
     if (help->nextButton != NULL) {
-        AppTaskMenuWin_Update(help->nextButton);
+        AppTaskMenuWindow_Update(help->nextButton);
     }
     if (help->previousButton != NULL) {
-        AppTaskMenuWin_Update(help->previousButton);
+        AppTaskMenuWindow_Update(help->previousButton);
     }
-    AppTaskMenuWin_Update(help->quitButton);
+    AppTaskMenuWindow_Update(help->quitButton);
     if (help->printing == TRUE && PrintQueue_IsEmpty(help->printQueue) == TRUE) {
-        if (AppTaskMenuWin_IsFlashFinished(help->nextButton) == TRUE ||
-            AppTaskMenuWin_IsFlashFinished(help->previousButton) == TRUE || help->redraw == TRUE) {
-            BmpWin_FlushChar(help->textWindow);
-            BmpWin_FlushChar(help->titleWindow);
+        if (AppTaskMenuWindow_IsFlashFinished(help->nextButton) == TRUE ||
+            AppTaskMenuWindow_IsFlashFinished(help->previousButton) == TRUE || help->redraw == TRUE) {
+            BmpWindow_FlushChar(help->textWindow);
+            BmpWindow_FlushChar(help->titleWindow);
             help->printing = FALSE;
             help->redraw = FALSE;
             CGHelp_ShowAnimation(help, help->page);
             if (help->page == PAGE_COUNT - 1) {
-                AppTaskMenuWin_ResetFlash(help->nextButton);
-                AppTaskMenuWin_ClearScreen(help->nextButton);
+                AppTaskMenuWindow_ResetFlash(help->nextButton);
+                AppTaskMenuWindow_ClearScreen(help->nextButton);
             } else {
-                AppTaskMenuWin_FlushMap(help->nextButton);
-                AppTaskMenuWin_ResetFlash(help->nextButton);
+                AppTaskMenuWindow_FlushMap(help->nextButton);
+                AppTaskMenuWindow_ResetFlash(help->nextButton);
             }
             if (help->page == 0) {
-                AppTaskMenuWin_ResetFlash(help->previousButton);
-                AppTaskMenuWin_ClearScreen(help->previousButton);
+                AppTaskMenuWindow_ResetFlash(help->previousButton);
+                AppTaskMenuWindow_ClearScreen(help->previousButton);
             } else {
-                AppTaskMenuWin_FlushMap(help->previousButton);
-                AppTaskMenuWin_ResetFlash(help->previousButton);
+                AppTaskMenuWindow_FlushMap(help->previousButton);
+                AppTaskMenuWindow_ResetFlash(help->previousButton);
             }
         }
     }
-    GFL_BGSysMoveBG(BG_SCROLLING, BG_MOVE_UP, 1);
+    GFL_BGSystemMoveBG(BG_SCROLLING, BG_MOVE_UP, 1);
     return FALSE;
 }
 
 static void CGHelp_VBlank(TCB *tcb, void *data) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static void CGHelp_InitBGs(CGHelp *help) {
-    ClActSysSetup clActSetup;
+    CellActorSystemSetup clActSetup;
 
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
     Wipe_SetScreenCovered(0, 0);
@@ -299,60 +299,60 @@ static void CGHelp_InitBGs(CGHelp *help) {
     Wipe_HideWindows(0);
     Wipe_HideWindows(1);
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
-    GFL_BGSysSetVRAMBanks(&sVRAMConfig);
-    GFL_BGSysCreate(help->heapId);
-    BmpWin_InitAllocator(help->heapId);
-    GFL_BGSysSetLCDConfig(&sLCDConfig);
+    GFL_BGSystemSetVRAMBanks(&sVRAMConfig);
+    GFL_BGSystemCreate(help->heapId);
+    BmpWindow_InitAllocator(help->heapId);
+    GFL_BGSystemSetLCDConfig(&sLCDConfig);
     CGHelp_CreateBG(&sBGSetupText, BG_TEXT, BGMODE_TEXT);
     CGHelp_CreateBG(&sBGSetupMessage, BG_MESSAGE, BGMODE_TEXT);
     CGHelp_CreateBG(&sBGSetupFrame, BG_FRAME, BGMODE_TEXT);
     CGHelp_CreateBG(&sBGSetupScrolling, BG_SCROLLING, BGMODE_TEXT);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG3, 15, 4);
-    clActSetup = gClActSysSetupSplitScreens;
+    clActSetup = gCellActorSystemSetupSplitScreens;
     clActSetup.charCount = 0x40;
-    ClActSys_Create(&clActSetup, &sVRAMConfig, help->heapId);
-    help->clActUnit = ClActUnit_Create(0x30, 0, help->heapId);
-    ClActUnit_UseSystemRenderer(help->clActUnit);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&clActSetup, &sVRAMConfig, help->heapId);
+    help->clActUnit = CellActorUnit_Create(0x30, 0, help->heapId);
+    CellActorUnit_UseSystemRenderer(help->clActUnit);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void CGHelp_FreeBGs(CGHelp *help) {
-    ClActUnit_Delete(help->clActUnit);
-    ClActSys_Delete();
-    GFL_BGSysReleaseBG(BG_TEXT);
-    GFL_BGSysReleaseBG(BG_MESSAGE);
-    GFL_BGSysReleaseBG(BG_FRAME);
-    GFL_BGSysReleaseBG(BG_SCROLLING);
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    CellActorUnit_Delete(help->clActUnit);
+    CellActorSystem_Delete();
+    GFL_BGSystemReleaseBG(BG_TEXT);
+    GFL_BGSystemReleaseBG(BG_MESSAGE);
+    GFL_BGSystemReleaseBG(BG_FRAME);
+    GFL_BGSystemReleaseBG(BG_SCROLLING);
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
 }
 
 static void CGHelp_CreateBG(const BGSetup *setup, u8 bg, u8 mode) {
-    GFL_BGSysCreateBG(bg, setup, mode);
-    GFL_BGSysSetBGEnabled(bg, TRUE);
-    GFL_BGSysClearBG(bg);
-    GFL_BGSysLoadScr(bg);
+    GFL_BGSystemCreateBG(bg, setup, mode);
+    GFL_BGSystemSetBGEnabled(bg, TRUE);
+    GFL_BGSystemClearBG(bg);
+    GFL_BGSystemLoadScript(bg);
 }
 
 static void CGHelp_LoadGraphics(CGHelp *help) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_GSYNC_MENU, help->heapId);
-    ClActorSetup actorSetup;
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_GSYNC_MENU, help->heapId);
+    CellActorSetup actorSetup;
     u8 gender;
     int i;
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, 4, 0, 0, help->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 4, BG_FRAME, 0, 0, FALSE, help->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 10, BG_FRAME, 0, 0, FALSE, help->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 4, BG_SCROLLING, 0, 0, FALSE, help->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 9, BG_SCROLLING, 0, 0, FALSE, help->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 4, BG_FRAME, 0, 0, FALSE, help->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 10, BG_FRAME, 0, 0, FALSE, help->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 4, BG_SCROLLING, 0, 0, FALSE, help->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 9, BG_SCROLLING, 0, 0, FALSE, help->heapId);
     GFL_ArcToolFree(arc);
     gender = getTrainerGender(help->param->playerInfo) & 1;
-    arc = GFL_ArcSysCreateFileHandle(ARCID_C_GEAR, help->heapId);
-    help->palette = ClActSys_LoadPlttRange(arc, 14 + gender, CLACT_VRAM_SUB, 0, 0, 15, help->heapId);
-    help->chars[0] = ClActSys_LoadChars(arc, 16, FALSE, CLACT_VRAM_SUB, help->heapId);
-    help->cellAnims[0] = ClActSys_LoadCellAnims(arc, 17, 18, help->heapId);
-    help->chars[1] = ClActSys_LoadChars(arc, 19, FALSE, CLACT_VRAM_SUB, help->heapId);
-    help->cellAnims[1] = ClActSys_LoadCellAnims(arc, 29, 30, help->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_C_GEAR, help->heapId);
+    help->palette = CellActorSystem_LoadPlttRange(arc, 14 + gender, CELL_ACTOR_VRAM_SUB, 0, 0, 15, help->heapId);
+    help->chars[0] = CellActorSystem_LoadChars(arc, 16, FALSE, CELL_ACTOR_VRAM_SUB, help->heapId);
+    help->cellAnims[0] = CellActorSystem_LoadCellAnims(arc, 17, 18, help->heapId);
+    help->chars[1] = CellActorSystem_LoadChars(arc, 19, FALSE, CELL_ACTOR_VRAM_SUB, help->heapId);
+    help->cellAnims[1] = CellActorSystem_LoadCellAnims(arc, 29, 30, help->heapId);
     GFL_ArcToolFree(arc);
     actorSetup.x = 32;
     actorSetup.y = 48;
@@ -360,10 +360,10 @@ static void CGHelp_LoadGraphics(CGHelp *help) {
     actorSetup.bgPriority = 0;
     for (i = 0; i < ACTOR_COUNT; i++) {
         actorSetup.priority = i;
-        help->actors[i] = ClActor_Create(help->clActUnit, help->chars[i], help->palette, help->cellAnims[i],
-                                         &actorSetup, CLACT_SURFACE_SUB, help->heapId);
-        ClActor_SetVisible(help->actors[i], FALSE);
-        ClActor_SetAutoAnim(help->actors[i], FALSE);
+        help->actors[i] = CellActor_Create(help->clActUnit, help->chars[i], help->palette, help->cellAnims[i],
+                                           &actorSetup, CELL_ACTOR_SURFACE_SUB, help->heapId);
+        CellActor_SetVisible(help->actors[i], FALSE);
+        CellActor_SetAutoAnim(help->actors[i], FALSE);
     }
 }
 
@@ -371,13 +371,13 @@ static void CGHelp_FreeGraphics(CGHelp *help) {
     int i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
-        ClActor_Delete(help->actors[i]);
+        CellActor_Delete(help->actors[i]);
     }
-    ClActSys_FreeCellAnims(help->cellAnims[1]);
-    ClActSys_FreeChars(help->chars[1]);
-    ClActSys_FreeCellAnims(help->cellAnims[0]);
-    ClActSys_FreeChars(help->chars[0]);
-    ClActSys_FreePltt(help->palette);
+    CellActorSystem_FreeCellAnims(help->cellAnims[1]);
+    CellActorSystem_FreeChars(help->chars[1]);
+    CellActorSystem_FreeCellAnims(help->cellAnims[0]);
+    CellActorSystem_FreeChars(help->chars[0]);
+    CellActorSystem_FreePltt(help->palette);
 }
 
 static void CGHelp_InitText(CGHelp *help) {
@@ -385,54 +385,54 @@ static void CGHelp_InitText(CGHelp *help) {
 
     help->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, help->heapId);
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
-    help->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_C_GEAR_HELP, help->heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 15 * 32, 0x20, help->heapId);
-    LoadSysMsgBox(BG_MESSAGE, 1, 13, 0, help->heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_WINFRAME, GetSysMsgBoxPaletteDatID(0), 4, 13 * 32, 0x40, help->heapId);
+    help->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_C_GEAR_HELP, help->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 15 * 32, 0x20, help->heapId);
+    LoadSystemMessageBox(BG_MESSAGE, 1, 13, 0, help->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_WINFRAME, GetSystemMessageBoxPaletteDataID(0), 4, 13 * 32, 0x40, help->heapId);
     GFL_TextRndResetColorIndexLUT();
     help->printQueue = PrintQueue_CreateDefault(help->heapId);
-    help->taskMenuRes = AppTaskMenuRes_Create(BG_TEXT, 11, help->font, help->printQueue, help->heapId);
-    help->titleWindow = BmpWin_CreateDynamic(BG_MESSAGE, 2, 4, 28, 4, 15, 1);
-    help->textWindow = BmpWin_CreateDynamic(BG_MESSAGE, 2, 9, 28, 12, 15, 1);
-    GFL_BitmapFill(BmpWin_GetBitmap(help->titleWindow), 1);
-    BmpWin_FlushChar(help->titleWindow);
-    BmpWin_FlushMap(help->titleWindow);
-    BmpWin_DrawFrame(help->titleWindow, WINFRAME_TRANSFER_VBLANK, 1, 14);
-    GFL_BitmapFill(BmpWin_GetBitmap(help->textWindow), 0);
-    BmpWin_FlushChar(help->textWindow);
-    BmpWin_FlushMap(help->textWindow);
-    GFL_BGSysLoadScr(BG_MESSAGE);
-    GFL_BGSysLoadScr(BG_TEXT);
+    help->taskMenuResource = AppTaskMenuResource_Create(BG_TEXT, 11, help->font, help->printQueue, help->heapId);
+    help->titleWindow = BmpWindow_CreateDynamic(BG_MESSAGE, 2, 4, 28, 4, 15, 1);
+    help->textWindow = BmpWindow_CreateDynamic(BG_MESSAGE, 2, 9, 28, 12, 15, 1);
+    GFL_BitmapFill(BmpWindow_GetBitmap(help->titleWindow), 1);
+    BmpWindow_FlushChar(help->titleWindow);
+    BmpWindow_FlushMap(help->titleWindow);
+    BmpWindow_DrawFrame(help->titleWindow, WINFRAME_TRANSFER_VBLANK, 1, 14);
+    GFL_BitmapFill(BmpWindow_GetBitmap(help->textWindow), 0);
+    BmpWindow_FlushChar(help->textWindow);
+    BmpWindow_FlushMap(help->textWindow);
+    GFL_BGSystemLoadScript(BG_MESSAGE);
+    GFL_BGSystemLoadScript(BG_TEXT);
     help->printing = FALSE;
-    item.str = GFL_MsgDataLoadStrbufNew(help->msgData, CGearHelp_Text_Next);
+    item.str = GFL_MessageDataLoadStringBufferNew(help->msgData, CGearHelp_Text_Next);
     item.color = 0x39e3;
     item.type = 0;
-    help->nextButton = AppTaskMenuWin_Create(help->taskMenuRes, &item, 11, 21, 11, help->heapId);
-    GFL_StrBufFree(item.str);
-    item.str = GFL_MsgDataLoadStrbufNew(help->msgData, CGearHelp_Text_Previous);
-    help->previousButton = AppTaskMenuWin_Create(help->taskMenuRes, &item, 0, 21, 11, help->heapId);
-    GFL_StrBufFree(item.str);
-    item.str = GFL_MsgDataLoadStrbufNew(help->msgData, CGearHelp_Text_Quit);
+    help->nextButton = AppTaskMenuWindow_Create(help->taskMenuResource, &item, 11, 21, 11, help->heapId);
+    GFL_StringBufFree(item.str);
+    item.str = GFL_MessageDataLoadStringBufferNew(help->msgData, CGearHelp_Text_Previous);
+    help->previousButton = AppTaskMenuWindow_Create(help->taskMenuResource, &item, 0, 21, 11, help->heapId);
+    GFL_StringBufFree(item.str);
+    item.str = GFL_MessageDataLoadStringBufferNew(help->msgData, CGearHelp_Text_Quit);
     item.type = APP_TASKMENU_ITEM_RETURN;
-    help->quitButton = AppTaskMenuWin_Create(help->taskMenuRes, &item, 22, 21, 10, help->heapId);
-    GFL_StrBufFree(item.str);
-    AppTaskMenuWin_ClearScreen(help->previousButton);
+    help->quitButton = AppTaskMenuWindow_Create(help->taskMenuResource, &item, 22, 21, 10, help->heapId);
+    GFL_StringBufFree(item.str);
+    AppTaskMenuWindow_ClearScreen(help->previousButton);
     *(vu16 *)0x050005e2 = 0;
 }
 
 static void CGHelp_FreeText(CGHelp *help) {
     if (help->nextButton != NULL) {
-        AppTaskMenuWin_Free(help->nextButton);
+        AppTaskMenuWindow_Free(help->nextButton);
     }
     if (help->previousButton != NULL) {
-        AppTaskMenuWin_Free(help->previousButton);
+        AppTaskMenuWindow_Free(help->previousButton);
     }
-    AppTaskMenuWin_Free(help->quitButton);
-    AppTaskMenuRes_Free(help->taskMenuRes);
+    AppTaskMenuWindow_Free(help->quitButton);
+    AppTaskMenuResource_Free(help->taskMenuResource);
     PrintQueue_Free(help->printQueue);
-    BmpWin_Free(help->textWindow);
-    BmpWin_Free(help->titleWindow);
-    GFL_MsgDataFree(help->msgData);
+    BmpWindow_Free(help->textWindow);
+    BmpWindow_Free(help->titleWindow);
+    GFL_MessageDataFree(help->msgData);
     GFL_FontFree(help->font);
     GFL_TextRndResetColorIndexLUT();
 }
@@ -450,26 +450,26 @@ static void CGHelp_HandleInput(CGHelp *help) {
         if (help->page != 0) {
             help->page--;
             CGHelp_DrawPage(help, help->page);
-            AppTaskMenuWin_SetFlashing(help->previousButton, TRUE);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            AppTaskMenuWindow_SetFlashing(help->previousButton, TRUE);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         }
         break;
     case BUTTON_NEXT:
         if (help->page < PAGE_COUNT - 1) {
             help->page++;
             CGHelp_DrawPage(help, help->page);
-            AppTaskMenuWin_SetFlashing(help->nextButton, TRUE);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            AppTaskMenuWindow_SetFlashing(help->nextButton, TRUE);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         }
         break;
     case BUTTON_QUIT:
-        AppTaskMenuWin_SetFlashing(help->quitButton, TRUE);
+        AppTaskMenuWindow_SetFlashing(help->quitButton, TRUE);
         help->state = STATE_CLOSE;
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         break;
     }
     if (GSYS_IsLowBatteryCGearOff(help->param->gsys) == TRUE) {
-        AppTaskMenuWin_SetFlashing(help->quitButton, TRUE);
+        AppTaskMenuWindow_SetFlashing(help->quitButton, TRUE);
         help->state = STATE_CLOSE;
     }
 }
@@ -478,25 +478,25 @@ static void CGHelp_DrawPage(CGHelp *help, u8 page) {
     StrBuf *title;
     StrBuf *text;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(help->titleWindow), 1);
-    GFL_BitmapFill(BmpWin_GetBitmap(help->textWindow), 0);
-    title = GFL_MsgDataLoadStrbufNew(help->msgData, TITLE_MESSAGE(page));
-    PrintQueue_PrintColor(help->printQueue, BmpWin_GetBitmap(help->titleWindow), 40, 8, title, help->font,
+    GFL_BitmapFill(BmpWindow_GetBitmap(help->titleWindow), 1);
+    GFL_BitmapFill(BmpWindow_GetBitmap(help->textWindow), 0);
+    title = GFL_MessageDataLoadStringBufferNew(help->msgData, TITLE_MESSAGE(page));
+    PrintQueue_PrintColor(help->printQueue, BmpWindow_GetBitmap(help->titleWindow), 40, 8, title, help->font,
                           PRINT_COLOR(15, 2, 0));
-    GFL_StrBufFree(title);
-    text = GFL_MsgDataLoadStrbufNew(help->msgData, TEXT_MESSAGE(page));
-    PrintQueue_PrintColor(help->printQueue, BmpWin_GetBitmap(help->textWindow), 0, 0, text, help->font,
+    GFL_StringBufFree(title);
+    text = GFL_MessageDataLoadStringBufferNew(help->msgData, TEXT_MESSAGE(page));
+    PrintQueue_PrintColor(help->printQueue, BmpWindow_GetBitmap(help->textWindow), 0, 0, text, help->font,
                           PRINT_COLOR(15, 2, 0));
-    GFL_StrBufFree(text);
+    GFL_StringBufFree(text);
     help->printing = TRUE;
 }
 
 static void CGHelp_ShowAnimation(CGHelp *help, u8 page) {
     const PageAnimation *animation = &sPageAnimations[sPageAnimationIndex[page]];
 
-    ClActor_SetSequence(help->actors[animation->actor], animation->sequence);
-    ClActor_SetVisible(help->actors[animation->actor], TRUE);
-    ClActor_SetVisible(help->actors[animation->actor ^ 1], FALSE);
+    CellActor_SetSequence(help->actors[animation->actor], animation->sequence);
+    CellActor_SetVisible(help->actors[animation->actor], TRUE);
+    CellActor_SetVisible(help->actors[animation->actor ^ 1], FALSE);
 }
 
 static BOOL CGHelp_Init(GameProc *proc, u32 *state, void *param, void *work) {

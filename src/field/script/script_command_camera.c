@@ -107,7 +107,7 @@ BOOL ScriptCommand_Camera_EvCameraMoveToCommon(VM *vm, FieldScriptEnv *env) {
     u16 dataId = VM_Read16(vm);
     u16 frames = VM_Read16(vm);
 
-    GFL_ArcSysRead(&data, ARCID_SCRCMD_CAMERA, dataId);
+    GFL_ArcSystemRead(&data, ARCID_SCRCMD_CAMERA, dataId);
     setup.targetCoords.pitch = data.pitch;
     setup.targetCoords.yaw = data.yaw;
     setup.targetCoords.distance = data.distance;

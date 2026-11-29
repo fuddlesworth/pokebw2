@@ -88,11 +88,11 @@ void FieldLensFlare_Update(FieldLensFlare *lensFlare, FieldCamera *camera) {
         switch (lensFlare->state) {
         case LENS_FLARE_STATE_SHOW:
             for (i = 0; i < 4; i++) {
-                FieldExpObj_SetAnm(lensFlare->expObjSys, LENS_FLARE_SCENE, 0, i, TRUE);
-                anm = FieldExpObj_GetAnmInfo(lensFlare->expObjSys, LENS_FLARE_SCENE, 0, i);
-                FieldExpObjAnm_SetPaused(anm, TRUE);
-                FieldExpObj_SetAnmFrame(lensFlare->expObjSys, LENS_FLARE_SCENE, 0, i, 0);
-                FieldExpObjAnm_SetLooped(anm, FALSE);
+                FieldExpObj_SetAnim(lensFlare->expObjSys, LENS_FLARE_SCENE, 0, i, TRUE);
+                anm = FieldExpObj_GetAnimInfo(lensFlare->expObjSys, LENS_FLARE_SCENE, 0, i);
+                FieldExpObjAnim_SetPaused(anm, TRUE);
+                FieldExpObj_SetAnimFrame(lensFlare->expObjSys, LENS_FLARE_SCENE, 0, i, 0);
+                FieldExpObjAnim_SetLooped(anm, FALSE);
             }
             FieldExpObj_SetActorHidden(lensFlare->expObjSys, LENS_FLARE_SCENE, 0, FALSE);
             lensFlare->state++;
@@ -104,18 +104,18 @@ void FieldLensFlare_Update(FieldLensFlare *lensFlare, FieldCamera *camera) {
             break;
         case LENS_FLARE_STATE_PLAY:
             for (i = 0; i < 4; i++) {
-                FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(lensFlare->expObjSys, LENS_FLARE_SCENE, 0, i), FALSE);
+                FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(lensFlare->expObjSys, LENS_FLARE_SCENE, 0, i), FALSE);
             }
             lensFlare->state++;
             break;
         case LENS_FLARE_STATE_WAIT_END:
             finished = TRUE;
             for (i = 0; i < 4; i++) {
-                anm = FieldExpObj_GetAnmInfo(lensFlare->expObjSys, LENS_FLARE_SCENE, 0, i);
-                if (!FieldExpObjAnm_IsPlaybackFinished(anm)) {
+                anm = FieldExpObj_GetAnimInfo(lensFlare->expObjSys, LENS_FLARE_SCENE, 0, i);
+                if (!FieldExpObjAnim_IsPlaybackFinished(anm)) {
                     finished = FALSE;
                 } else {
-                    FieldExpObjAnm_SetPaused(anm, TRUE);
+                    FieldExpObjAnim_SetPaused(anm, TRUE);
                 }
             }
             if (finished) {
@@ -192,7 +192,7 @@ void FieldLensFlare_CalculationPosition(FieldLensFlare *lensFlare, G3DCamera *ca
     VecFx32 offset;
     SRTMatrix *matrix;
 
-    GFL_G3DCameraGetLookatPos(camera, &position);
+    GFL_G3DCameraGetLookatPosition(camera, &position);
     GFL_G3DCameraGetLookatUpVector(camera, &up);
     GFL_G3DCameraGetLookatTarget(camera, &target);
     VEC_Subtract(&target, &position, &offset);
@@ -219,7 +219,7 @@ void FieldLensFlare_Load(FieldExpObjSystem *expObjSys, FieldLensFlareData *data,
         if (resourceId != LENS_FLARE_RESOURCE_NONE) {
             resources[resourceCount].arcId = ARCID_FIELD_GOOUT_EFFECT;
             resources[resourceCount].fileId = resourceId;
-            resources[resourceCount].type = G3D_SCENE_RES_ARCSYS;
+            resources[resourceCount].type = G3D_SCENE_RESOURCE_ARCSYS;
             resourceIndices[resourceCount] = index;
             resourceCount++;
         }

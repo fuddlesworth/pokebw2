@@ -108,7 +108,7 @@ struct StaActing {
     MusPokeDrawSys *pokemonDraw;
     MusItemDrawSys *itemDraw;
     StaActBg *bg;
-    StaActPokeSys *pokeSys;
+    StaActPokeSys *pokemonSystem;
     StaActPoke *pokes[4];
     StaActObjSys *objSys;
     StageObj *objs[5];
@@ -200,7 +200,7 @@ static void StageActing_DrawDebug(StaActing *stage);
 // Read by StageActing_Main, which runs no script while it is set; nothing sets it
 static BOOL sStageActingPause;
 
-static const BGSysVRAMConfig STAGE_ACTING_VRAM_CONFIG = {
+static const BGSystemVRAMConfig STAGE_ACTING_VRAM_CONFIG = {
     GX_VRAM_BG_128_D,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_16_F,  GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_01_AB, GX_VRAM_TEXPLTT_0123_E,  GX_OBJVRAMMODE_CHAR_1D_32K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -212,7 +212,8 @@ static const VecFx32 STAGE_ACTING_CAMERA_POSITION = { 0, 0, FX32_CONST(301) };
 
 static const GXRgb STAGE_ACTING_EDGE_COLORS[8] = { 0 };
 
-static const BGSysLCDConfig STAGE_ACTING_LCD_CONFIG = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
+static const BGSystemLCDConfig STAGE_ACTING_LCD_CONFIG = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                           GX_BG0_AS_3D };
 
 static const BGSetup STAGE_ACTING_BG5_SETUP = {
     0,
@@ -377,7 +378,7 @@ StaActing *StageActing_Init(MusicalStageParam *param, HeapID heapId) {
         stage->handPropUsed[i][0] = FALSE;
         stage->handPropUsed[i][1] = FALSE;
     }
-    stage->arc = GFL_ArcSysCreateFileHandle(ARCID_MUSICAL, stage->heapId);
+    stage->arc = GFL_ArcSystemCreateFileHandle(ARCID_MUSICAL, stage->heapId);
     StageActing_InitGraphics(stage);
     StageActing_InitBg(stage);
     StageActing_InitMessage(stage);
@@ -400,13 +401,13 @@ StaActing *StageActing_Init(MusicalStageParam *param, HeapID heapId) {
 
 void StageActing_Term(StaActing *stage) {
     if (stage->bgmPlaying == TRUE) {
-        GFL_SndBGMStopImmediate();
+        GFL_SoundBGMStopImmediate();
     }
     if (stage->sequencePlaying == TRUE) {
-        GFL_SndBGMStopSeq();
+        GFL_SoundBGMStopSequence();
     }
     if (stage->streamPlaying == TRUE) {
-        GFL_SndBGMClearLoadedData();
+        GFL_SoundBGMClearLoadedData();
     }
     GX_SetMasterBrightness(-16);
     GXS_SetMasterBrightness(-16);
@@ -415,35 +416,35 @@ void StageActing_Term(StaActing *stage) {
     StageActing_TermAppealEffect(stage);
     StageScript_TermSystem(stage->scriptSystem);
     if (stage->msgStr != NULL) {
-        GFL_StrBufFree(stage->msgStr);
+        GFL_StringBufFree(stage->msgStr);
     }
     PrintQueue_Clear(stage->printQueue);
     PrintQueue_Free(stage->printQueue);
-    GFL_MsgDataFree(stage->msgData);
-    BmpWin_Free(stage->msgWin);
+    GFL_MessageDataFree(stage->msgData);
+    BmpWindow_Free(stage->msgWin);
     GFL_FontFree(stage->font);
-    GFL_TCBExMgrFree(stage->tcbExMgr);
+    GFL_TCBExManagerFree(stage->tcbExMgr);
     StageButton_TermSystem(stage->button);
     StageAudience_TermSystem(stage->audience);
     StageBg_TermSystem(stage->bg);
     StageLight_TermSystem(stage->lightSystem);
     StageEffect_TermSystem(stage->effectSystem);
     StageObj_TermSystem(stage->objSys);
-    StagePokemon_TermSystem(stage->pokeSys);
-    MusPokeDraw_TermSystem(stage->pokemonDraw);
-    MusItemDraw_TermSystem(stage->itemDraw);
-    ClActSys_Delete();
+    StagePokemon_TermSystem(stage->pokemonSystem);
+    MusicalPokemonDraw_TermSystem(stage->pokemonDraw);
+    MusicalItemDraw_TermSystem(stage->itemDraw);
+    CellActorSystem_Delete();
     BillboardActorScene_Delete(stage->billboardActor);
     GFL_G3DCameraFree(stage->camera);
-    GFL_G3DSysFree();
-    GFL_BGSysReleaseBG(0);
-    GFL_BGSysReleaseBG(1);
-    GFL_BGSysReleaseBG(2);
-    GFL_BGSysReleaseBG(3);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(7);
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    GFL_G3DSystemFree();
+    GFL_BGSystemReleaseBG(0);
+    GFL_BGSystemReleaseBG(1);
+    GFL_BGSystemReleaseBG(2);
+    GFL_BGSystemReleaseBG(3);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(7);
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     GFL_TCBRemove(stage->vblankTcb);
     GFL_ArcToolFree(stage->arc);
     GFL_HeapFree(stage);
@@ -464,14 +465,14 @@ BOOL StageActing_Main(StaActing *stage) {
         if (GFL_WipeIsFinished() == TRUE) {
             if (stage->param->comm != NULL) {
                 stage->seq = STAGE_ACTING_SEQUENCE_SYNC;
-                MusComm_SendTiming(stage->param->comm, 200);
+                MusicalComm_SendTiming(stage->param->comm, 200);
             } else {
                 stage->seq = STAGE_ACTING_SEQUENCE_WAIT;
             }
         }
         break;
     case STAGE_ACTING_SEQUENCE_FADE_OUT:
-        if (GFL_SndPlayerIsActiveAny() == FALSE) {
+        if (GFL_SoundPlayerIsActiveAny() == FALSE) {
             GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, stage->heapId);
             stage->seq = STAGE_ACTING_SEQUENCE_WAIT_FADE_OUT;
         }
@@ -504,7 +505,7 @@ BOOL StageActing_Main(StaActing *stage) {
         }
         break;
     case STAGE_ACTING_SEQUENCE_SYNC:
-        if (MusComm_IsTimingReached(stage->param->comm, 200) == TRUE) {
+        if (MusicalComm_IsTimingReached(stage->param->comm, 200) == TRUE) {
             stage->seq = STAGE_ACTING_SEQUENCE_WAIT;
         }
         break;
@@ -516,27 +517,27 @@ BOOL StageActing_Main(StaActing *stage) {
         StageScript_UpdateSystem(stage->scriptSystem);
     }
     StageBg_UpdateSystem(stage->bg);
-    StagePokemon_UpdateSystem(stage->pokeSys);
+    StagePokemon_UpdateSystem(stage->pokemonSystem);
     StageObj_UpdateSystem(stage->objSys);
     StageEffect_UpdateSystem(stage->effectSystem);
     StageActing_UpdateMessage(stage);
-    MusPokeDraw_UpdateSystem(stage->pokemonDraw);
+    MusicalPokemonDraw_UpdateSystem(stage->pokemonDraw);
     StageLight_UpdateSystem(stage->lightSystem);
     StageActing_UpdateAudience(stage);
     StageAudience_UpdateSystem(stage->audience);
     StageActing_UpdatePalette(stage);
-    GFL_G3DSysReset();
-    GFL_G3DSysMtxViewFlush();
+    GFL_G3DSystemReset();
+    GFL_G3DSystemMtxViewFlush();
     StageLight_DrawSystem(stage->lightSystem);
-    StagePokemon_DrawSystem(stage->pokeSys);
-    MusPokeDraw_DrawSystem(stage->pokemonDraw);
-    StagePokemon_UpdateSystem_Item(stage->pokeSys);
+    StagePokemon_DrawSystem(stage->pokemonSystem);
+    MusicalPokemonDraw_DrawSystem(stage->pokemonDraw);
+    StagePokemon_UpdateSystem_Item(stage->pokemonSystem);
     StageBg_DrawSystem(stage->bg);
     BillboardActorScene_Draw(stage->billboardActor, stage->camera, NULL);
     StageEffect_DrawSystem(stage->effectSystem);
     StageActing_DrawDebug(stage);
-    GFL_G3DSysReqSwapBuffers();
-    ClActSys_Draw();
+    GFL_G3DSystemRequestSwapBuffers();
+    CellActorSystem_Draw();
     if (stage->param->comm != NULL && stage->seq != STAGE_ACTING_SEQUENCE_FADE_IN &&
         stage->seq != STAGE_ACTING_SEQUENCE_WAIT_FADE_IN && stage->seq != STAGE_ACTING_SEQUENCE_FADE_OUT &&
         stage->seq != STAGE_ACTING_SEQUENCE_WAIT_FADE_OUT && GFL_NetErrCheck() != FALSE) {
@@ -546,12 +547,12 @@ BOOL StageActing_Main(StaActing *stage) {
 }
 
 static void StageActing_VBlank(TCB *tcb, void *work) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static void StageActing_InitGraphics(StaActing *stage) {
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
     Wipe_SetScreenCovered(0, WIPE_COLOR_BLACK);
@@ -559,10 +560,10 @@ static void StageActing_InitGraphics(StaActing *stage) {
     Wipe_HideWindows(0);
     Wipe_HideWindows(1);
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
-    GFL_BGSysSetVRAMBanks(&STAGE_ACTING_VRAM_CONFIG);
-    GFL_BGSysCreate(stage->heapId);
-    BmpWin_InitAllocator(stage->heapId);
-    GFL_BGSysSetLCDConfig(&STAGE_ACTING_LCD_CONFIG);
+    GFL_BGSystemSetVRAMBanks(&STAGE_ACTING_VRAM_CONFIG);
+    GFL_BGSystemCreate(stage->heapId);
+    BmpWindow_InitAllocator(stage->heapId);
+    GFL_BGSystemSetLCDConfig(&STAGE_ACTING_LCD_CONFIG);
     StageActing_InitBG(&STAGE_ACTING_BG1_SETUP, 1, 0);
     StageActing_InitBG(&STAGE_ACTING_BG2_SETUP, 2, 0);
     StageActing_InitBG(&STAGE_ACTING_BG3_SETUP, 3, 0);
@@ -570,10 +571,10 @@ static void StageActing_InitGraphics(StaActing *stage) {
     StageActing_InitBG(&STAGE_ACTING_BG6_SETUP, 6, 0);
     StageActing_InitBG(&STAGE_ACTING_BG4_SETUP, 4, 0);
     StageActing_InitBG(&STAGE_ACTING_BG7_SETUP, 7, 0);
-    GFL_BGSysSetBGEnabled(0, TRUE);
-    GFL_G3DSysCreate(FALSE, 2, FALSE, 4, 0, stage->heapId, NULL);
-    GFL_BGSysSet3DBGPriority(3);
-    GFL_G3DSysSetSwapBufferParams(0, 1);
+    GFL_BGSystemSetBGEnabled(0, TRUE);
+    GFL_G3DSystemCreate(FALSE, 2, FALSE, 4, 0, stage->heapId, NULL);
+    GFL_BGSystemSet3DBGPriority(3);
+    GFL_G3DSystemSetSwapBufferParams(0, 1);
     stage->camera = GFL_G3DCameraCreate(G3DCAM_PROJECTION_ORTHO, FX32_CONST(12), 0, 0, FX32_CONST(16), FX32_ONE,
                                         FX32_CONST(1000), 0, &STAGE_ACTING_CAMERA_POSITION, &STAGE_ACTING_CAMERA_UP,
                                         &STAGE_ACTING_CAMERA_TARGET, stage->heapId);
@@ -582,7 +583,7 @@ static void StageActing_InitGraphics(StaActing *stage) {
     G3X_EdgeMarking(FALSE);
     G3X_AntiAlias(TRUE);
     G3X_AlphaBlend(TRUE);
-    GFL_G3DSysSetSwapBufferParams(0, 0);
+    GFL_G3DSystemSetSwapBufferParams(0, 0);
     {
         BillboardActorSceneSetup setup = { 128, 128, { FX32_ONE, FX32_ONE, FX32_ONE }, 0, 0, 0, 0, 63, 0 };
         VecFx32 scale = { FX32_CONST(4), FX32_CONST(4), FX32_ONE };
@@ -590,9 +591,9 @@ static void StageActing_InitGraphics(StaActing *stage) {
         stage->billboardActor = BillboardActorScene_Create(&setup, stage->heapId);
         BillboardActorScene_SetScale(stage->billboardActor, &scale);
     }
-    ClActSys_Create(&gClActSysSetupSplitScreens, &STAGE_ACTING_VRAM_CONFIG, stage->heapId);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, &STAGE_ACTING_VRAM_CONFIG, stage->heapId);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG0, 0, 10);
     GX_SetVisibleWnd(GX_WNDMASK_OW);
     G2_SetWndOBJInsidePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, TRUE);
@@ -604,17 +605,17 @@ static void StageActing_InitBg(StaActing *stage) {
     u8 i;
 
     GFL_G2DIOLoadArcNCLR(stage->arc, 2, 0, 0x20, 0x20, 0x20, stage->heapId);
-    GFL_BGSysLoadArcNCGRStatic(stage->arc, 8, 3, 0, 0, FALSE, stage->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(stage->arc, 14, 3, 0, 0, FALSE, stage->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(stage->arc, 8, 3, 0, 0, FALSE, stage->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(stage->arc, 14, 3, 0, 0, FALSE, stage->heapId);
     GFL_G2DIOLoadArcNCLR(stage->arc, 3, 0, 0, 0, 0x20, stage->heapId);
-    GFL_BGSysLoadArcNCGRStatic(stage->arc, 9, 2, 0, 0, FALSE, stage->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(stage->arc, 15, 2, 0, 0, FALSE, stage->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(stage->arc, 9, 2, 0, 0, FALSE, stage->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(stage->arc, 15, 2, 0, 0, FALSE, stage->heapId);
     GFL_G2DIOLoadArcNCLRDefault(stage->arc, 5, 4, 0, 0, stage->heapId);
-    GFL_BGSysLoadArcNCGRStatic(stage->arc, 13, 5, 0, 0, FALSE, stage->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(stage->arc, 17, 5, 0, 0, FALSE, stage->heapId);
-    GFL_BGSysLoadArcNCGRStatic(stage->arc, 12, 6, 0, 0, FALSE, stage->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(stage->arc, 16, 6, 0, 0, FALSE, stage->heapId);
-    GFL_BGSysLoadArcNCGRStatic(stage->arc, 11, 4, 0, 0, FALSE, stage->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(stage->arc, 13, 5, 0, 0, FALSE, stage->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(stage->arc, 17, 5, 0, 0, FALSE, stage->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(stage->arc, 12, 6, 0, 0, FALSE, stage->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(stage->arc, 16, 6, 0, 0, FALSE, stage->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(stage->arc, 11, 4, 0, 0, FALSE, stage->heapId);
     // The sub screen's first palette shimmers toward its second
     MI_CpuCopy16((void *)HW_DB_BG_PLTT, stage->paletteBase, 0x20);
     MI_CpuCopy16((void *)(HW_DB_BG_PLTT + 0x20), palette, 0x20);
@@ -629,8 +630,8 @@ static void StageActing_InitBg(StaActing *stage) {
         stage->paletteDiffB[i] =
             (u8)((color & GX_RGB_B_MASK) >> GX_RGB_B_SHIFT) - (u8)((base & GX_RGB_B_MASK) >> GX_RGB_B_SHIFT);
     }
-    GFL_BGSysLoadScr(3);
-    GFL_BGSysLoadScr(5);
+    GFL_BGSystemLoadScript(3);
+    GFL_BGSystemLoadScript(5);
     stage->bg = StageBg_InitSystem(stage->heapId, stage);
 }
 
@@ -639,27 +640,27 @@ static void StageActing_LoadBg(StaActing *stage, u32 unused) {
 }
 
 static void StageActing_InitBG(const BGSetup *setup, u8 bg, u8 mode) {
-    GFL_BGSysCreateBG(bg, setup, mode);
-    GFL_BGSysSetBGEnabled(bg, TRUE);
-    GFL_BGSysClearBG(bg);
-    GFL_BGSysLoadScr(bg);
+    GFL_BGSystemCreateBG(bg, setup, mode);
+    GFL_BGSystemSetBGEnabled(bg, TRUE);
+    GFL_BGSystemClearBG(bg);
+    GFL_BGSystemLoadScript(bg);
 }
 
 static void StageActing_InitPokemon(StaActing *stage) {
     VecFx32 pos = { FX32_CONST(256), FX32_CONST(160), FX32_CONST(170) };
     u8 i;
 
-    stage->pokemonDraw = MusPokeDraw_InitSystem(stage->heapId);
-    MusPokeDraw_SetTexBase(stage->pokemonDraw, 0x20000);
-    stage->itemDraw = MusItemDraw_InitSystem(stage->billboardActor, 36, stage->heapId);
-    stage->pokeSys =
+    stage->pokemonDraw = MusicalPokemonDraw_InitSystem(stage->heapId);
+    MusicalPokemonDraw_SetTexBase(stage->pokemonDraw, 0x20000);
+    stage->itemDraw = MusicalItemDraw_InitSystem(stage->billboardActor, 36, stage->heapId);
+    stage->pokemonSystem =
         StagePokemon_InitSystem(stage->heapId, stage, stage->pokemonDraw, stage->itemDraw, stage->billboardActor);
     for (i = 0; i < 4; i++) {
         stage->pokes[i] = NULL;
     }
     for (i = 0; i < 4; i++) {
-        stage->pokes[i] = StagePokemon_CreatePokemon(stage->pokeSys, stage->param->pokes[i]);
-        StagePokemon_SetPosition(stage->pokeSys, stage->pokes[i], &pos);
+        stage->pokes[i] = StagePokemon_CreatePokemon(stage->pokemonSystem, stage->param->pokes[i]);
+        StagePokemon_SetPosition(stage->pokemonSystem, stage->pokes[i], &pos);
         pos.z -= FX32_CONST(30);
     }
 }
@@ -712,7 +713,7 @@ static void StageActing_UpdateScroll(StaActing *stage) {
                 followPosition = stage->playerPos;
             }
             if (stage->pokes[followPosition] != NULL) {
-                StagePokemon_GetPosition(stage->pokeSys, stage->pokes[followPosition], &pos);
+                StagePokemon_GetPosition(stage->pokemonSystem, stage->pokes[followPosition], &pos);
                 target = FX_FX32_TO_F32(pos.x) - 128.0f;
             }
         } else {
@@ -747,19 +748,19 @@ static void StageActing_UpdateScroll(StaActing *stage) {
         }
         camPos.x = FX_F32_TO_FX32(stage->scrollOffset / 16.0f);
         camTarget.x = FX_F32_TO_FX32(stage->scrollOffset / 16.0f);
-        GFL_G3DCameraSetLookatPos(stage->camera, &camPos);
+        GFL_G3DCameraSetLookatPosition(stage->camera, &camPos);
         GFL_G3DCameraSetLookatTarget(stage->camera, &camTarget);
         GFL_G3DCameraFlush(stage->camera);
-        GFL_BGSysMoveBG(2, BG_MOVE_SET_X, stage->scrollOffset);
+        GFL_BGSystemMoveBG(2, BG_MOVE_SET_X, stage->scrollOffset);
         StageBg_SetScrollOffset(stage->bg, stage->scrollOffset);
-        StagePokemon_SetScrollOffset(stage->pokeSys, stage->scrollOffset);
+        StagePokemon_SetScrollOffset(stage->pokemonSystem, stage->scrollOffset);
         StageObj_SetScrollOffset(stage->objSys, stage->scrollOffset);
         StageAudience_SetScrollOffset(stage->audience, stage->scrollOffset);
     }
     if (stage->curtainOffset == STAGE_ACTING_CURTAIN_OPEN) {
         stage->curtainClosed = FALSE;
     }
-    GFL_BGSysMoveBG(2, BG_MOVE_SET_Y, stage->curtainOffset);
+    GFL_BGSystemMoveBG(2, BG_MOVE_SET_Y, stage->curtainOffset);
 }
 
 // Read only by StageActing_GetUnused. Defined after StageActing_UpdateScroll, with STAGE_ACTING_VRAM_CONFIG first among
@@ -820,14 +821,14 @@ static void StageActing_UpdatePalette(StaActing *stage) {
 }
 
 static void StageActing_InitMessage(StaActing *stage) {
-    stage->msgWin = BmpWin_CreateDynamic(1, 4, 20, 24, 4, 15, 1);
-    BmpWin_FlushChar(stage->msgWin);
-    BmpWin_FlushMap(stage->msgWin);
-    GFL_BGSysLoadScr(1);
+    stage->msgWin = BmpWindow_CreateDynamic(1, 4, 20, 24, 4, 15, 1);
+    BmpWindow_FlushChar(stage->msgWin);
+    BmpWindow_FlushMap(stage->msgWin);
+    GFL_BGSystemLoadScript(1);
     stage->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, stage->heapId);
-    stage->msgData = GFL_MsgDataCreateFromHandle(stage->param->ov210->messageArc, stage->heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 15 * 0x20, 0x20, stage->heapId);
-    stage->tcbExMgr = GFL_TCBExMgrCreate(stage->heapId, stage->heapId, 3, 0x100);
+    stage->msgData = GFL_MessageDataCreateFromHandle(stage->param->ov210->messageArc, stage->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 15 * 0x20, 0x20, stage->heapId);
+    stage->tcbExMgr = GFL_TCBExManagerCreate(stage->heapId, stage->heapId, 3, 0x100);
     stage->printStream = NULL;
     stage->msgStr = NULL;
     stage->printing = FALSE;
@@ -835,7 +836,7 @@ static void StageActing_InitMessage(StaActing *stage) {
 }
 
 static void StageActing_UpdateMessage(StaActing *stage) {
-    GFL_TCBExMgrUpdate(stage->tcbExMgr);
+    GFL_TCBExManagerUpdate(stage->tcbExMgr);
     if (stage->printStream != NULL && PrintStream_GetState(stage->printStream) == PRINT_STREAM_DONE) {
         PrintStream_Delete(stage->printStream);
         stage->printStream = NULL;
@@ -843,7 +844,7 @@ static void StageActing_UpdateMessage(StaActing *stage) {
     if (stage->printing == TRUE) {
         PrintQueue_Main(stage->printQueue);
         if (PrintQueue_IsEmpty(stage->printQueue) == TRUE) {
-            BmpWin_FlushChar(stage->msgWin);
+            BmpWindow_FlushChar(stage->msgWin);
             stage->printing = FALSE;
         }
     }
@@ -855,18 +856,18 @@ void StageActing_PrintMessage(StaActing *stage, u16 msgId, u32 wait) {
         stage->printStream = NULL;
     }
     if (stage->msgStr != NULL) {
-        GFL_StrBufFree(stage->msgStr);
+        GFL_StringBufFree(stage->msgStr);
         stage->msgStr = NULL;
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(stage->msgWin), 0);
-    stage->msgStr = GFL_MsgDataLoadStrbufNew(stage->msgData, msgId);
+    GFL_BitmapFill(BmpWindow_GetBitmap(stage->msgWin), 0);
+    stage->msgStr = GFL_MessageDataLoadStringBufferNew(stage->msgData, msgId);
     if (wait != STAGE_ACTING_PRINT_NOW) {
         stage->printStream = PrintStream_Create(stage->msgWin, 0, 0, stage->msgStr, stage->font, wait, stage->tcbExMgr,
                                                 2, stage->heapId, 0);
     } else {
-        PrintQueue_Print(stage->printQueue, BmpWin_GetBitmap(stage->msgWin), 0, 0, stage->msgStr, stage->font);
+        PrintQueue_Print(stage->printQueue, BmpWindow_GetBitmap(stage->msgWin), 0, 0, stage->msgStr, stage->font);
         stage->printing = TRUE;
-        GFL_StrBufFree(stage->msgStr);
+        GFL_StringBufFree(stage->msgStr);
         stage->msgStr = NULL;
     }
 }
@@ -877,11 +878,11 @@ void StageActing_ClearMessage(StaActing *stage) {
         stage->printStream = NULL;
     }
     if (stage->msgStr != NULL) {
-        GFL_StrBufFree(stage->msgStr);
+        GFL_StringBufFree(stage->msgStr);
         stage->msgStr = NULL;
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(stage->msgWin), 0);
-    BmpWin_FlushChar(stage->msgWin);
+    GFL_BitmapFill(BmpWindow_GetBitmap(stage->msgWin), 0);
+    BmpWindow_FlushChar(stage->msgWin);
 }
 
 // The audience cheers the Pokémon in the limelight or in focus, or looks at the only light, or cheers the leaders
@@ -956,31 +957,31 @@ static void StageActing_UpdateRanks(StaActing *stage) {
 
 void StageActing_PlayStream(StaActing *stage, u16 seq) {
     stage->streamPlaying = TRUE;
-    GFL_SndBGMSetLoadedData(stage->sound[MUSICAL_SOUND_SEQUENCE], stage->sound[MUSICAL_SOUND_BANK], seq);
+    GFL_SoundBGMSetLoadedData(stage->sound[MUSICAL_SOUND_SEQUENCE], stage->sound[MUSICAL_SOUND_BANK], seq);
 }
 
 void StageActing_PlaySequence(StaActing *stage, u16 seq) {
     stage->sequencePlaying = TRUE;
-    GFL_SndBGMStartSeq(seq);
+    GFL_SoundBGMStartSequence(seq);
 }
 
 void StageActing_StopSequence(StaActing *stage) {
     stage->sequencePlaying = FALSE;
-    GFL_SndBGMStopSeq();
+    GFL_SoundBGMStopSequence();
 }
 
 void StageActing_PlayWave(StaActing *stage, u16 waveArc, u16 index, u16 srcIndex) {
-    GFL_SndReplaceWave(waveArc, index, stage->sound[MUSICAL_SOUND_WAVE_ARCHIVE], srcIndex);
+    GFL_SoundReplaceWave(waveArc, index, stage->sound[MUSICAL_SOUND_WAVE_ARCHIVE], srcIndex);
 }
 
 void StageActing_PlayBgm(StaActing *stage, u32 bgm) {
     stage->bgmPlaying = TRUE;
-    GFL_SndBGMPlay(bgm, SND_CHANNEL_MASK_ALL);
+    GFL_SoundBGMPlay(bgm, SND_CHANNEL_MASK_ALL);
 }
 
 void StageActing_StopBgm(StaActing *stage) {
     stage->bgmPlaying = FALSE;
-    GFL_SndBGMStopImmediate();
+    GFL_SoundBGMStopImmediate();
 }
 
 void StageActing_PlayApplause(StaActing *stage) {
@@ -995,20 +996,20 @@ void StageActing_PlayApplause(StaActing *stage) {
         }
     }
     if (minPoints >= 70) {
-        GFL_SndSEPlay(SEQ_SE_MSCL_09);
+        GFL_SoundSEPlay(SEQ_SE_MSCL_09);
     } else if (minPoints >= 30) {
-        GFL_SndSEPlay(SEQ_SE_MSCL_10);
+        GFL_SoundSEPlay(SEQ_SE_MSCL_10);
     } else if (minPoints >= 1) {
-        GFL_SndSEPlay(SEQ_SE_MSCL_11);
+        GFL_SoundSEPlay(SEQ_SE_MSCL_11);
     }
 }
 
-void StageActing_UseItem(StaActing *stage, u32 equipPos) {
+void StageActing_UseItem(StaActing *stage, u32 equipPosition) {
     if (stage->param->comm == NULL) {
-        StageActing_RequestItemUse(stage, stage->playerPos, equipPos);
+        StageActing_RequestItemUse(stage, stage->playerPos, equipPosition);
     } else {
         stage->commSendPending = TRUE;
-        stage->commSendEquip = equipPos;
+        stage->commSendEquip = equipPosition;
     }
 }
 
@@ -1022,7 +1023,7 @@ BOOL StageActing_IsUsingItem(StaActing *stage) {
 }
 
 static BOOL StageActing_IsPokemonUsingItem(StaActing *stage, u8 pos) {
-    if (StagePokemon_IsItemEffect(stage->pokeSys, stage->pokes[pos]) == TRUE) {
+    if (StagePokemon_IsItemEffect(stage->pokemonSystem, stage->pokes[pos]) == TRUE) {
         return TRUE;
     }
     return stage->useRequest[pos];
@@ -1042,7 +1043,7 @@ static void StageActing_UpdateItemUse(StaActing *stage) {
     if (stage->param->comm == NULL) {
         for (i = 0; i < 4; i++) {
             if (stage->useRequest[i] == TRUE) {
-                StagePokemon_StartItemEffect(stage->pokeSys, stage->pokes[i], stage->useEquip[i]);
+                StagePokemon_StartItemEffect(stage->pokemonSystem, stage->pokes[i], stage->useEquip[i]);
                 users[userCount] = i;
                 userCount++;
                 stage->useRequest[i] = FALSE;
@@ -1084,7 +1085,7 @@ static void StageActing_UpdateItemUse(StaActing *stage) {
             u8 equip = MusicalComm_GetEquipUsed(stage->param->comm, i);
 
             if (equip != STAGE_ACTING_EQUIP_NONE) {
-                StagePokemon_StartItemEffect(stage->pokeSys, stage->pokes[i], equip);
+                StagePokemon_StartItemEffect(stage->pokemonSystem, stage->pokes[i], equip);
                 MusicalComm_ClearEquipUsed(stage->param->comm, i);
                 if (equip == MUSICAL_POKEMON_DRAW_EQUIP_HAND_R) {
                     stage->handPropUsed[i][0] = TRUE;
@@ -1105,7 +1106,7 @@ static void StageActing_UpdateItemUse(StaActing *stage) {
                     u32 se = StageActing_ScoreItem(stage, stage->lightUpPosition, stage->lightUpEquip);
 
                     stage->param->pokes[stage->lightUpPosition]->likedEquips[stage->lightUpEquip] = TRUE;
-                    GFL_SndSEPlay(se);
+                    GFL_SoundSEPlay(se);
                 } else if (GFL_NetIsParent() == TRUE) {
                     if (StageActing_ScoreItem(stage, stage->lightUpPosition, stage->lightUpEquip) == SEQ_SE_MSCL_11) {
                         MusicalComm_QueueEquipResult(stage->param->comm, stage->lightUpPosition, stage->lightUpEquip,
@@ -1239,14 +1240,14 @@ void StageActing_StartAppealEffect(StaActing *stage, u8 pos) {
     VecFx32 pokemonPosition;
     u8 i;
 
-    StagePokemon_GetPosition(stage->pokeSys, stage->pokes[pos], &pokemonPosition);
+    StagePokemon_GetPosition(stage->pokemonSystem, stage->pokes[pos], &pokemonPosition);
     pokemonPosition.x = pokemonPosition.x / 16;
     pokemonPosition.y = (FX32_CONST(192) - (pokemonPosition.y - FX32_CONST(32))) / 16;
     pokemonPosition.z = FX32_CONST(180);
     for (i = 0; i < 3; i++) {
         StageEffect_CreateEmitter(stage->appealEffect, i, &pokemonPosition);
     }
-    GFL_SndSEPlay(SEQ_SE_MSCL_20);
+    GFL_SoundSEPlay(SEQ_SE_MSCL_20);
 }
 
 void StageActing_EnableButtons(StaActing *stage) {
@@ -1258,7 +1259,7 @@ void StageActing_DisableButtons(StaActing *stage) {
 }
 
 StaActPokeSys *StageActing_GetPokemonSystem(StaActing *stage) {
-    return stage->pokeSys;
+    return stage->pokemonSystem;
 }
 
 StaActPoke *StageActing_GetPokemon(StaActing *stage, u8 pos) {
@@ -1322,7 +1323,7 @@ void StageActing_SetScrollTarget(StaActing *stage, u16 target) {
 }
 
 MusItemData *StageActing_GetItemData(StaActing *stage) {
-    return MusItemDraw_GetItemData(stage->itemDraw);
+    return MusicalItemDraw_GetItemData(stage->itemDraw);
 }
 
 u8 StageActing_GetLightUpPokemon(StaActing *stage) {

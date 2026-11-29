@@ -24,7 +24,7 @@ static u32 ActorTool_LoadPalettes(ActorPalSlots *slots, ArcTool *arc, u32 fileId
 static u32 ActorTool_LoadPalette(ActorPalSlots *slots, ArcTool *arc, u32 fileId, BOOL sub, u32 count, u32 heapId);
 static u32 ActorTool_GetPaletteSlot(ActorPalSlots *slots, u32 palette, BOOL sub);
 
-ActorPalSlots *ActorTool_CreatePalSlots(HeapID heapId, u8 mainCount, u8 subCount) {
+ActorPalSlots *ActorTool_CreatePaletteSlots(HeapID heapId, u8 mainCount, u8 subCount) {
     ActorPalSlots *slots = GFL_HeapAllocate(heapId, sizeof(ActorPalSlots), TRUE, "actor_tool.c", 81);
     int i, j;
 
@@ -38,7 +38,7 @@ ActorPalSlots *ActorTool_CreatePalSlots(HeapID heapId, u8 mainCount, u8 subCount
     return slots;
 }
 
-void ActorTool_DeletePalSlots(ActorPalSlots *slots) {
+void ActorTool_DeletePaletteSlots(ActorPalSlots *slots) {
     GFL_HeapFree(slots);
 }
 
@@ -77,13 +77,13 @@ static void ActorPaletteSlots_Free(ActorPalSlots *slots, int first, BOOL sub) {
 static u32 ActorTool_LoadPalettes(ActorPalSlots *slots, ArcTool *arc, u32 fileId, BOOL sub, u32 count, u32 heapId) {
     int first = ActorPaletteSlots_Alloc(slots, count, sub);
 
-    return ClActSys_LoadPlttRange(arc, fileId, sub, first * 32, 0, count, heapId);
+    return CellActorSystem_LoadPlttRange(arc, fileId, sub, first * 32, 0, count, heapId);
 }
 
 static u32 ActorTool_LoadPalette(ActorPalSlots *slots, ArcTool *arc, u32 fileId, BOOL sub, u32 count, u32 heapId) {
     int first = ActorPaletteSlots_Alloc(slots, count, sub);
 
-    return ClActSys_LoadPlttEx(arc, fileId, sub, first * 32, heapId);
+    return CellActorSystem_LoadPlttEx(arc, fileId, sub, first * 32, heapId);
 }
 
 u32 ActorTool_LoadPalettesFade(PaletteFade *fade, ActorPalSlots *slots, ArcTool *arc, u32 fileId, BOOL sub, u32 count,
@@ -117,10 +117,10 @@ u32 ActorTool_LoadPaletteFade(PaletteFade *fade, ActorPalSlots *slots, ArcTool *
 }
 
 static u32 ActorTool_GetPaletteSlot(ActorPalSlots *slots, u32 palette, BOOL sub) {
-    return ClActSys_GetPlttVramAddr(palette, sub) / 32;
+    return CellActorSystem_GetPlttVramAddr(palette, sub) / 32;
 }
 
 void ActorTool_FreePalette(ActorPalSlots *slots, u32 palette, BOOL sub) {
     ActorPaletteSlots_Free(slots, ActorTool_GetPaletteSlot(slots, palette, sub), sub);
-    ClActSys_FreePltt(palette);
+    CellActorSystem_FreePltt(palette);
 }

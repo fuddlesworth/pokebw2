@@ -203,18 +203,18 @@ static void BattleViewGauge_PauseBgm(BOOL paused);
 static u32 BattleViewGauge_CalculationFill(u32 value, u32 max, u32 width);
 static void BattleViewGauge_ShowHpParts(BtlvGauge *gauge, int index, BOOL visible);
 
-BtlvGauge *BtlvGauge_Create(Font *font, u32 studioMode, HeapID heapId) {
+BtlvGauge *BattleViewGauge_Create(Font *font, u32 studioMode, HeapID heapId) {
     BtlvGauge *gauge = GFL_HeapAllocate(heapId, sizeof(BtlvGauge), TRUE, "btlv_gauge.c", 340);
     BattleViewGaugeFlashTask *flash;
 
     gauge->heapId = heapId;
-    gauge->arc = GFL_ArcSysCreateFileHandle(ARCID_BTLV, gauge->heapId);
-    gauge->unit = ClActUnit_Create(40, 0, gauge->heapId);
+    gauge->arc = GFL_ArcSystemCreateFileHandle(ARCID_BTLV, gauge->heapId);
+    gauge->unit = CellActorUnit_Create(40, 0, gauge->heapId);
     gauge->font = font;
-    gauge->bgm = GFL_SndBGMGetID();
+    gauge->bgm = GFL_SoundBGMGetID();
     flash = GFL_HeapAllocate(heapId, sizeof(BattleViewGaugeFlashTask), TRUE, "btlv_gauge.c", 355);
     flash->gauge = gauge;
-    gauge->flashTask = GFL_TCBMgrAddTask(BtlvEffect_GetTCBManager(), BattleViewGauge_FlashTask, flash, 0);
+    gauge->flashTask = GFL_TCBManagerAddTask(BattleViewEffect_GetTCBManager(), BattleViewGauge_FlashTask, flash, 0);
     gauge->studioMode = studioMode;
     if (studioMode != BTL_STUDIO_MODE_PLAYBACK) {
         BattleViewGauge_LoadResources(gauge);
@@ -224,25 +224,25 @@ BtlvGauge *BtlvGauge_Create(Font *font, u32 studioMode, HeapID heapId) {
     return gauge;
 }
 
-void BtlvGauge_Delete(BtlvGauge *gauge) {
+void BattleViewGauge_Delete(BtlvGauge *gauge) {
     BattleViewGauge_FreeResources(gauge);
     if (gauge->pinch) {
-        GFL_SndBGMPop();
+        GFL_SoundBGMPop();
         BattleViewGauge_PauseBgm(FALSE);
     }
-    ClActUnit_Delete(gauge->unit);
+    CellActorUnit_Delete(gauge->unit);
     GFL_ArcToolFree(gauge->arc);
     GFL_HeapFree(GFL_TCBGetData(gauge->flashTask));
     GFL_TCBRemove(gauge->flashTask);
     GFL_HeapFree(gauge);
 }
 
-void BtlvGauge_Update(BtlvGauge *gauge) {
+void BattleViewGauge_Update(BtlvGauge *gauge) {
     int i;
 
     GCTX_HIDGetPressedKeys();
     if (gauge->toggleRequest) {
-        u32 rule = BtlvEffect_GetBattleStyle();
+        u32 rule = BattleViewEffect_GetBattleStyle();
 
         gauge->toggleRequest = FALSE;
         if (rule != BTL_STYLE_SINGLE && rule != BTL_STYLE_DOUBLE) {
@@ -273,7 +273,7 @@ void BtlvGauge_Update(BtlvGauge *gauge) {
         }
         if (gauge->entries[i].mon.expMoving) {
             if (gauge->entries[i].mon.expSeFrames == 0) {
-                GFL_SndSEPlay(SEQ_SE_EXP);
+                GFL_SoundSEPlay(SEQ_SE_EXP);
             }
             BattleViewGauge_UpdateExp(gauge, i);
         }
@@ -282,7 +282,7 @@ void BtlvGauge_Update(BtlvGauge *gauge) {
                 gauge->entries[i].mon.expSeFrames++;
             }
             if (!gauge->entries[i].mon.expMoving && gauge->entries[i].mon.expSeFrames == 16) {
-                GFL_SndStop();
+                GFL_SoundStop();
                 gauge->entries[i].mon.expSeFrames++;
                 gauge->entries[i].mon.expSe = FALSE;
             }
@@ -296,14 +296,14 @@ void BtlvGauge_Update(BtlvGauge *gauge) {
         if (gauge->entries[i].damageActor != NULL && gauge->entries[i].mon.blinking) {
             if (gauge->entries[i].mon.blinkCount == 0 || !gauge->entries[i].mon.shown ||
                 !gauge->entries[i].mon.visible) {
-                ClActor_SetVisible(gauge->entries[i].damageActor, FALSE);
+                CellActor_SetVisible(gauge->entries[i].damageActor, FALSE);
                 gauge->entries[i].mon.blinking = FALSE;
             } else {
-                ClActor_SetVisible(gauge->entries[i].damageActor, gauge->entries[i].mon.blinkCount & 1);
+                CellActor_SetVisible(gauge->entries[i].damageActor, gauge->entries[i].mon.blinkCount & 1);
                 gauge->entries[i].mon.blinkCount--;
             }
             if (gauge->showNumbers && !(i & 1)) {
-                ClActor_SetVisible(gauge->entries[i].damageActor, FALSE);
+                CellActor_SetVisible(gauge->entries[i].damageActor, FALSE);
             }
         }
     }
@@ -312,7 +312,7 @@ void BtlvGauge_Update(BtlvGauge *gauge) {
     }
 }
 
-void BtlvGauge_SetBattleMon(BtlvGauge *gauge, BtlMainModule *mainModule, BattleMon *mon, u32 type, int index) {
+void BattleViewGauge_SetBattleMon(BtlvGauge *gauge, BtlMainModule *mainModule, BattleMon *mon, u32 type, int index) {
     u32 status;
 
     MIi_CpuClear16(0, &gauge->entries[index].mon, sizeof(BattleViewGaugeMon));
@@ -341,10 +341,10 @@ void BtlvGauge_SetBattleMon(BtlvGauge *gauge, BtlMainModule *mainModule, BattleM
     gauge->entries[index].mon.expDelta = 0;
     gauge->entries[index].mon.unused2e = 0;
     gauge->entries[index].mon.caught = IsMonCaught(mainModule, mon);
-    if (PokeParty_GetParam(BattleMon_GetViewSrcData(mon), PKM_PARAM_SHOW_SEX, NULL) == 0) {
+    if (PokemonParty_GetParam(BattleMon_GetViewSrcData(mon), PKM_PARAM_SHOW_SEX, NULL) == 0) {
         gauge->entries[index].mon.sex = GENDER_UNKNOWN;
     } else {
-        gauge->entries[index].mon.sex = PokeParty_GetSex(BattleMon_GetViewSrcData(mon));
+        gauge->entries[index].mon.sex = PokemonParty_GetSex(BattleMon_GetViewSrcData(mon));
     }
     if (Condition_IsBadlyPoisoned(GetConditionContinuationParam(mon, CONDITION_POISON)) == TRUE &&
         GetBattleMonStatus(mon) == CONDITION_POISON) {
@@ -352,31 +352,31 @@ void BtlvGauge_SetBattleMon(BtlvGauge *gauge, BtlMainModule *mainModule, BattleM
     } else {
         status = GetBattleMonStatus(mon);
     }
-    BtlvGauge_SetStatus(gauge, status, index);
-    BtlvGauge_SetPos(gauge, index, NULL);
+    BattleViewGauge_SetStatus(gauge, status, index);
+    BattleViewGauge_SetPosition(gauge, index, NULL);
     BattleViewGauge_ShowHpParts(gauge, index, TRUE);
     BattleViewGauge_CalculationHpDots(&gauge->entries[index]);
     BattleViewGauge_Show(gauge, type, index, BattleMon_GetViewSrcData(mon));
 }
 
-void BtlvGauge_SetPartyPkm(BtlvGauge *gauge, PokeDexSave *pokedex, PartyPkm *pkm, u32 type, int index) {
+void BattleViewGauge_SetPartyPkm(BtlvGauge *gauge, PokeDexSave *pokedex, PartyPkm *pkm, u32 type, int index) {
     u16 species;
 
     MIi_CpuClear16(0, &gauge->entries[index].mon, sizeof(BattleViewGaugeMon));
-    gauge->entries[index].mon.hp = PokeParty_GetParam(pkm, PKM_PARAM_HP, NULL);
-    gauge->entries[index].mon.maxHp = PokeParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL);
+    gauge->entries[index].mon.hp = PokemonParty_GetParam(pkm, PKM_PARAM_HP, NULL);
+    gauge->entries[index].mon.maxHp = PokemonParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL);
     gauge->entries[index].mon.hpAnim = GAUGE_ANIM_START;
     gauge->entries[index].mon.hpDelta = 0;
-    gauge->entries[index].mon.level = PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+    gauge->entries[index].mon.level = PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
     gauge->entries[index].mon.type = type;
     gauge->entries[index].mon.side = index & 1;
     gauge->entries[index].mon.changed = TRUE;
     if (gauge->entries[index].mon.level < 100) {
-        u32 monsno = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-        u32 form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+        u32 monsno = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+        u32 form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
         u32 base = PML_UtilGetPkmLvExp(monsno, form, gauge->entries[index].mon.level);
 
-        gauge->entries[index].mon.exp = PokeParty_GetParam(pkm, PKM_PARAM_EXP, NULL) - base;
+        gauge->entries[index].mon.exp = PokemonParty_GetParam(pkm, PKM_PARAM_EXP, NULL) - base;
         gauge->entries[index].mon.expMax =
             PML_UtilGetPkmLvExp(monsno, form, gauge->entries[index].mon.level + 1) - base;
     } else {
@@ -386,15 +386,15 @@ void BtlvGauge_SetPartyPkm(BtlvGauge *gauge, PokeDexSave *pokedex, PartyPkm *pkm
     gauge->entries[index].mon.expAnim = GAUGE_ANIM_START;
     gauge->entries[index].mon.expDelta = 0;
     gauge->entries[index].mon.unused2e = 0;
-    species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    gauge->entries[index].mon.caught = PokeDex_IsCaught(pokedex, species);
+    species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    gauge->entries[index].mon.caught = PokemonDex_IsCaught(pokedex, species);
     if (species != SPECIES_NIDORAN_M && species != SPECIES_NIDORAN_F) {
-        gauge->entries[index].mon.sex = PokeParty_GetSex(pkm);
+        gauge->entries[index].mon.sex = PokemonParty_GetSex(pkm);
     } else {
         gauge->entries[index].mon.sex = GENDER_UNKNOWN;
     }
-    BtlvGauge_SetStatus(gauge, GetStatusCond(pkm), index);
-    BtlvGauge_SetPos(gauge, index, NULL);
+    BattleViewGauge_SetStatus(gauge, GetStatusCond(pkm), index);
+    BattleViewGauge_SetPosition(gauge, index, NULL);
     BattleViewGauge_ShowHpParts(gauge, index, TRUE);
     BattleViewGauge_CalculationHpDots(&gauge->entries[index]);
     BattleViewGauge_Show(gauge, type, index, pkm);
@@ -414,29 +414,29 @@ static void BattleViewGauge_LoadResources(BtlvGauge *gauge) {
 
     gauge->loaded = TRUE;
     for (i = 0; i < 6; i++) {
-        gauge->palettes[i] =
-            ClActSys_LoadPltt(gauge->arc, BattleViewGauge_PaletteFile(), CLACT_VRAM_MAIN, i * 0x20, gauge->heapId);
-        PaletteFade_LoadFromVRAM(BtlvEffect_GetPaletteFade(), PALFADE_VRAM_MAIN_OBJ,
-                                 ClActSys_GetPlttVramAddr(gauge->palettes[i], FALSE) / 2, 0x20);
+        gauge->palettes[i] = CellActorSystem_LoadPltt(gauge->arc, BattleViewGauge_PaletteFile(), CELL_ACTOR_VRAM_MAIN,
+                                                      i * 0x20, gauge->heapId);
+        PaletteFade_LoadFromVRAM(BattleViewEffect_GetPaletteFade(), PALFADE_VRAM_MAIN_OBJ,
+                                 CellActorSystem_GetPlttVramAddr(gauge->palettes[i], FALSE) / 2, 0x20);
     }
-    arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), HEAPID_TAIL(gauge->heapId));
-    gauge->statusChars =
-        ClActSys_LoadChars(arc, AppMenuCommon_GetStatusIconCharFile(), FALSE, CLACT_VRAM_MAIN, gauge->heapId);
-    gauge->statusCellAnims = ClActSys_LoadCellAnims(arc, AppMenuCommon_GetStatusIconCellFile(1),
-                                                    AppMenuCommon_GetStatusIconAnimFile(1), gauge->heapId);
-    gauge->statusPalette =
-        ClActSys_LoadPltt(arc, AppMenuCommon_GetStatusIconPaletteFile(), CLACT_VRAM_MAIN, 0x100, gauge->heapId);
-    gauge->statusPaletteDark =
-        ClActSys_LoadPltt(arc, AppMenuCommon_GetStatusIconPaletteFile(), CLACT_VRAM_MAIN, 0x120, gauge->heapId);
-    PaletteFade_LoadFromVRAM(BtlvEffect_GetPaletteFade(), PALFADE_VRAM_MAIN_OBJ,
-                             ClActSys_GetPlttVramAddr(gauge->statusPalette, FALSE) / 2, 0x20);
-    PaletteFade_LoadFromVRAM(BtlvEffect_GetPaletteFade(), PALFADE_VRAM_MAIN_OBJ,
-                             ClActSys_GetPlttVramAddr(gauge->statusPaletteDark, FALSE) / 2, 0x20);
-    PaletteFade_BlendPalettes(BtlvEffect_GetPaletteFade(), PALFADE_BUFFER_MAIN_OBJ, 1 << 9, 8, 0);
+    arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), HEAPID_TAIL(gauge->heapId));
+    gauge->statusChars = CellActorSystem_LoadChars(arc, AppMenuCommon_GetStatusIconCharFile(), FALSE,
+                                                   CELL_ACTOR_VRAM_MAIN, gauge->heapId);
+    gauge->statusCellAnims = CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetStatusIconCellFile(1),
+                                                           AppMenuCommon_GetStatusIconAnimFile(1), gauge->heapId);
+    gauge->statusPalette = CellActorSystem_LoadPltt(arc, AppMenuCommon_GetStatusIconPaletteFile(), CELL_ACTOR_VRAM_MAIN,
+                                                    0x100, gauge->heapId);
+    gauge->statusPaletteDark = CellActorSystem_LoadPltt(arc, AppMenuCommon_GetStatusIconPaletteFile(),
+                                                        CELL_ACTOR_VRAM_MAIN, 0x120, gauge->heapId);
+    PaletteFade_LoadFromVRAM(BattleViewEffect_GetPaletteFade(), PALFADE_VRAM_MAIN_OBJ,
+                             CellActorSystem_GetPlttVramAddr(gauge->statusPalette, FALSE) / 2, 0x20);
+    PaletteFade_LoadFromVRAM(BattleViewEffect_GetPaletteFade(), PALFADE_VRAM_MAIN_OBJ,
+                             CellActorSystem_GetPlttVramAddr(gauge->statusPaletteDark, FALSE) / 2, 0x20);
+    PaletteFade_BlendPalettes(BattleViewEffect_GetPaletteFade(), PALFADE_BUFFER_MAIN_OBJ, 1 << 9, 8, 0);
     GFL_ArcToolFree(arc);
     gauge->charFile = GFL_G2DIOReadOBJNCGRArc(gauge->arc, 0x1b2, FALSE, &character, gauge->heapId);
     gauge->chars = character->pRawData;
-    switch (BtlvEffect_GetBattleStyle()) {
+    switch (BattleViewEffect_GetBattleStyle()) {
     case BTL_STYLE_SINGLE:
         start = 0;
         end = 1;
@@ -460,13 +460,13 @@ static void BattleViewGauge_LoadResources(BtlvGauge *gauge) {
         break;
     }
     for (i = start; i <= end; i++) {
-        ClActorPos pos = { 128, 0 };
+        CellActorPosition pos = { 128, 0 };
 
         if (i & 1) {
             pos.x *= -1;
         }
         BattleViewGauge_CreateActors(gauge, type, i);
-        BtlvGauge_SetPos(gauge, i, &pos);
+        BattleViewGauge_SetPosition(gauge, i, &pos);
     }
 }
 
@@ -476,16 +476,16 @@ static void BattleViewGauge_FreeResources(BtlvGauge *gauge) {
 
     if (gauge->loaded == TRUE) {
         for (pos = 0; pos < BATTLE_VIEW_GAUGE_POSITION_MAX; pos++) {
-            BtlvGauge_Hide(gauge, pos);
+            BattleViewGauge_Hide(gauge, pos);
             BattleViewGauge_DeleteActors(gauge, pos);
         }
         for (i = 0; i < 6; i++) {
-            ClActSys_FreePltt(gauge->palettes[i]);
+            CellActorSystem_FreePltt(gauge->palettes[i]);
         }
-        ClActSys_FreeChars(gauge->statusChars);
-        ClActSys_FreeCellAnims(gauge->statusCellAnims);
-        ClActSys_FreePltt(gauge->statusPalette);
-        ClActSys_FreePltt(gauge->statusPaletteDark);
+        CellActorSystem_FreeChars(gauge->statusChars);
+        CellActorSystem_FreeCellAnims(gauge->statusCellAnims);
+        CellActorSystem_FreePltt(gauge->statusPalette);
+        CellActorSystem_FreePltt(gauge->statusPaletteDark);
         GFL_HeapFree(gauge->charFile);
         gauge->loaded = FALSE;
     }
@@ -530,26 +530,31 @@ static void BattleViewGauge_CreateActors(BtlvGauge *gauge, u32 type, int index) 
             slot = index - 2;
         }
         paletteFile = index < 4 ? BattleViewGauge_PaletteFile() : BattleViewGauge_BackPaletteFile();
-        ClActSys_FreePltt(gauge->palettes[slot]);
-        gauge->palettes[slot] =
-            ClActSys_LoadPlttRange(gauge->arc, paletteFile, CLACT_VRAM_MAIN, slot * 0x20, 0, 1, gauge->heapId);
-        PaletteFade_LoadFromVRAM(BtlvEffect_GetPaletteFade(), PALFADE_VRAM_MAIN_OBJ,
-                                 ClActSys_GetPlttVramAddr(gauge->palettes[slot], FALSE) / 2, 0x20);
+        CellActorSystem_FreePltt(gauge->palettes[slot]);
+        gauge->palettes[slot] = CellActorSystem_LoadPlttRange(gauge->arc, paletteFile, CELL_ACTOR_VRAM_MAIN,
+                                                              slot * 0x20, 0, 1, gauge->heapId);
+        PaletteFade_LoadFromVRAM(BattleViewEffect_GetPaletteFade(), PALFADE_VRAM_MAIN_OBJ,
+                                 CellActorSystem_GetPlttVramAddr(gauge->palettes[slot], FALSE) / 2, 0x20);
     }
-    gauge->entries[index].nameChars = ClActSys_LoadChars(gauge->arc, charsFile, FALSE, CLACT_VRAM_MAIN, gauge->heapId);
-    gauge->entries[index].nameCellAnims = ClActSys_LoadCellAnims(gauge->arc, cellFile, animFile, gauge->heapId);
-    gauge->entries[index].hpNumberChars = ClActSys_LoadChars(gauge->arc, 0x1c8, FALSE, CLACT_VRAM_MAIN, gauge->heapId);
-    gauge->entries[index].hpNumberCellAnims = ClActSys_LoadCellAnims(gauge->arc, 0x1c9, 0x1ca, gauge->heapId);
-    gauge->entries[index].hpBarChars = ClActSys_LoadChars(gauge->arc, 0x1bf, FALSE, CLACT_VRAM_MAIN, gauge->heapId);
-    gauge->entries[index].hpBarCellAnims = ClActSys_LoadCellAnims(gauge->arc, 0x1c0, 0x1c1, gauge->heapId);
-    gauge->entries[index].damageChars = ClActSys_LoadChars(gauge->arc, 0x1c2, FALSE, CLACT_VRAM_MAIN, gauge->heapId);
-    gauge->entries[index].damageCellAnims = ClActSys_LoadCellAnims(gauge->arc, 0x1c3, 0x1c1, gauge->heapId);
+    gauge->entries[index].nameChars =
+        CellActorSystem_LoadChars(gauge->arc, charsFile, FALSE, CELL_ACTOR_VRAM_MAIN, gauge->heapId);
+    gauge->entries[index].nameCellAnims = CellActorSystem_LoadCellAnims(gauge->arc, cellFile, animFile, gauge->heapId);
+    gauge->entries[index].hpNumberChars =
+        CellActorSystem_LoadChars(gauge->arc, 0x1c8, FALSE, CELL_ACTOR_VRAM_MAIN, gauge->heapId);
+    gauge->entries[index].hpNumberCellAnims = CellActorSystem_LoadCellAnims(gauge->arc, 0x1c9, 0x1ca, gauge->heapId);
+    gauge->entries[index].hpBarChars =
+        CellActorSystem_LoadChars(gauge->arc, 0x1bf, FALSE, CELL_ACTOR_VRAM_MAIN, gauge->heapId);
+    gauge->entries[index].hpBarCellAnims = CellActorSystem_LoadCellAnims(gauge->arc, 0x1c0, 0x1c1, gauge->heapId);
+    gauge->entries[index].damageChars =
+        CellActorSystem_LoadChars(gauge->arc, 0x1c2, FALSE, CELL_ACTOR_VRAM_MAIN, gauge->heapId);
+    gauge->entries[index].damageCellAnims = CellActorSystem_LoadCellAnims(gauge->arc, 0x1c3, 0x1c1, gauge->heapId);
     if (!(index & 1)) {
-        gauge->entries[index].expChars = ClActSys_LoadChars(gauge->arc, 0x1c5, FALSE, CLACT_VRAM_MAIN, gauge->heapId);
-        gauge->entries[index].expCellAnims = ClActSys_LoadCellAnims(gauge->arc, 0x1c6, 0x1c7, gauge->heapId);
+        gauge->entries[index].expChars =
+            CellActorSystem_LoadChars(gauge->arc, 0x1c5, FALSE, CELL_ACTOR_VRAM_MAIN, gauge->heapId);
+        gauge->entries[index].expCellAnims = CellActorSystem_LoadCellAnims(gauge->arc, 0x1c6, 0x1c7, gauge->heapId);
     }
     {
-        ClActorSetup setup = { 0, 0, 0, 0, 1 };
+        CellActorSetup setup = { 0, 0, 0, 0, 1 };
         int slot = index;
         u8 priority;
 
@@ -565,64 +570,64 @@ static void BattleViewGauge_CreateActors(BtlvGauge *gauge, u32 type, int index) 
         }
         setup.priority = priority + 2;
         gauge->entries[index].nameActor =
-            ClActor_Create(gauge->unit, gauge->entries[index].nameChars, gauge->palettes[slot],
-                           gauge->entries[index].nameCellAnims, &setup, CLACT_SURFACE_MAIN, gauge->heapId);
+            CellActor_Create(gauge->unit, gauge->entries[index].nameChars, gauge->palettes[slot],
+                             gauge->entries[index].nameCellAnims, &setup, CELL_ACTOR_SURFACE_MAIN, gauge->heapId);
         setup.priority = priority + 1;
         gauge->entries[index].hpNumberActor =
-            ClActor_Create(gauge->unit, gauge->entries[index].hpNumberChars, gauge->palettes[slot],
-                           gauge->entries[index].hpNumberCellAnims, &setup, CLACT_SURFACE_MAIN, gauge->heapId);
+            CellActor_Create(gauge->unit, gauge->entries[index].hpNumberChars, gauge->palettes[slot],
+                             gauge->entries[index].hpNumberCellAnims, &setup, CELL_ACTOR_SURFACE_MAIN, gauge->heapId);
         gauge->entries[index].hpBarActor =
-            ClActor_Create(gauge->unit, gauge->entries[index].hpBarChars, gauge->palettes[slot],
-                           gauge->entries[index].hpBarCellAnims, &setup, CLACT_SURFACE_MAIN, gauge->heapId);
-        if (BtlvEffect_GetBattleStyle() == BTL_STYLE_ROTATION && index >= 4) {
+            CellActor_Create(gauge->unit, gauge->entries[index].hpBarChars, gauge->palettes[slot],
+                             gauge->entries[index].hpBarCellAnims, &setup, CELL_ACTOR_SURFACE_MAIN, gauge->heapId);
+        if (BattleViewEffect_GetBattleStyle() == BTL_STYLE_ROTATION && index >= 4) {
             gauge->entries[index].statusActor =
-                ClActor_Create(gauge->unit, gauge->statusChars, gauge->statusPaletteDark, gauge->statusCellAnims,
-                               &setup, CLACT_SURFACE_MAIN, gauge->heapId);
+                CellActor_Create(gauge->unit, gauge->statusChars, gauge->statusPaletteDark, gauge->statusCellAnims,
+                                 &setup, CELL_ACTOR_SURFACE_MAIN, gauge->heapId);
         } else {
             gauge->entries[index].statusActor =
-                ClActor_Create(gauge->unit, gauge->statusChars, gauge->statusPalette, gauge->statusCellAnims, &setup,
-                               CLACT_SURFACE_MAIN, gauge->heapId);
+                CellActor_Create(gauge->unit, gauge->statusChars, gauge->statusPalette, gauge->statusCellAnims, &setup,
+                                 CELL_ACTOR_SURFACE_MAIN, gauge->heapId);
         }
-        ClActor_SetAutoAnim(gauge->entries[index].statusActor, TRUE);
+        CellActor_SetAutoAnim(gauge->entries[index].statusActor, TRUE);
         setup.priority = priority;
         gauge->entries[index].damageActor =
-            ClActor_Create(gauge->unit, gauge->entries[index].damageChars, gauge->palettes[slot],
-                           gauge->entries[index].damageCellAnims, &setup, CLACT_SURFACE_MAIN, gauge->heapId);
-        ClActor_SetVisible(gauge->entries[index].damageActor, FALSE);
+            CellActor_Create(gauge->unit, gauge->entries[index].damageChars, gauge->palettes[slot],
+                             gauge->entries[index].damageCellAnims, &setup, CELL_ACTOR_SURFACE_MAIN, gauge->heapId);
+        CellActor_SetVisible(gauge->entries[index].damageActor, FALSE);
         if (!(index & 1) && type != BTL_STYLE_TRIPLE && type != BTL_STYLE_ROTATION) {
             gauge->entries[index].expActor =
-                ClActor_Create(gauge->unit, gauge->entries[index].expChars, gauge->palettes[slot],
-                               gauge->entries[index].expCellAnims, &setup, CLACT_SURFACE_MAIN, gauge->heapId);
+                CellActor_Create(gauge->unit, gauge->entries[index].expChars, gauge->palettes[slot],
+                                 gauge->entries[index].expCellAnims, &setup, CELL_ACTOR_SURFACE_MAIN, gauge->heapId);
         }
     }
 }
 
 static void BattleViewGauge_DeleteActors(BtlvGauge *gauge, int index) {
     if (gauge->entries[index].nameActor != NULL) {
-        ClActSys_FreeChars(gauge->entries[index].nameChars);
-        ClActSys_FreeChars(gauge->entries[index].hpNumberChars);
-        ClActSys_FreeChars(gauge->entries[index].hpBarChars);
-        ClActSys_FreeChars(gauge->entries[index].damageChars);
-        ClActSys_FreeCellAnims(gauge->entries[index].nameCellAnims);
-        ClActSys_FreeCellAnims(gauge->entries[index].hpNumberCellAnims);
-        ClActSys_FreeCellAnims(gauge->entries[index].hpBarCellAnims);
-        ClActSys_FreeCellAnims(gauge->entries[index].damageCellAnims);
-        ClActor_Delete(gauge->entries[index].nameActor);
-        ClActor_Delete(gauge->entries[index].hpNumberActor);
-        ClActor_Delete(gauge->entries[index].hpBarActor);
-        ClActor_Delete(gauge->entries[index].damageActor);
-        ClActor_Delete(gauge->entries[index].statusActor);
+        CellActorSystem_FreeChars(gauge->entries[index].nameChars);
+        CellActorSystem_FreeChars(gauge->entries[index].hpNumberChars);
+        CellActorSystem_FreeChars(gauge->entries[index].hpBarChars);
+        CellActorSystem_FreeChars(gauge->entries[index].damageChars);
+        CellActorSystem_FreeCellAnims(gauge->entries[index].nameCellAnims);
+        CellActorSystem_FreeCellAnims(gauge->entries[index].hpNumberCellAnims);
+        CellActorSystem_FreeCellAnims(gauge->entries[index].hpBarCellAnims);
+        CellActorSystem_FreeCellAnims(gauge->entries[index].damageCellAnims);
+        CellActor_Delete(gauge->entries[index].nameActor);
+        CellActor_Delete(gauge->entries[index].hpNumberActor);
+        CellActor_Delete(gauge->entries[index].hpBarActor);
+        CellActor_Delete(gauge->entries[index].damageActor);
+        CellActor_Delete(gauge->entries[index].statusActor);
         gauge->entries[index].nameActor = NULL;
         gauge->entries[index].hpNumberActor = NULL;
         gauge->entries[index].hpBarActor = NULL;
         gauge->entries[index].damageActor = NULL;
         gauge->entries[index].statusActor = NULL;
         if (!(index & 1)) {
-            ClActSys_FreeChars(gauge->entries[index].expChars);
-            ClActSys_FreeCellAnims(gauge->entries[index].expCellAnims);
+            CellActorSystem_FreeChars(gauge->entries[index].expChars);
+            CellActorSystem_FreeCellAnims(gauge->entries[index].expCellAnims);
         }
         if (gauge->entries[index].expActor != NULL) {
-            ClActor_Delete(gauge->entries[index].expActor);
+            CellActor_Delete(gauge->entries[index].expActor);
             gauge->entries[index].expActor = NULL;
         }
     }
@@ -641,13 +646,13 @@ static void BattleViewGauge_Show(BtlvGauge *gauge, u32 type, int index, PartyPkm
     BattleViewGauge_DrawSex(gauge, &gauge->entries[index]);
     BattleViewGauge_DrawHpNumbers(gauge, &gauge->entries[index], gauge->entries[index].mon.hp);
     BattleViewGauge_DrawLevel(gauge, &gauge->entries[index]);
-    if (gauge->entries[index].mon.side && !BtlvEffect_GetBattleType()) {
+    if (gauge->entries[index].mon.side && !BattleViewEffect_GetBattleType()) {
         BattleViewGauge_DrawCaughtMark(gauge, &gauge->entries[index]);
     }
     gauge->entries[index].mon.shown = TRUE;
     gauge->entries[index].mon.slideFrames = 2;
     gauge->entries[index].mon.slideTask =
-        GFL_TCBMgrAddTask(BtlvEffect_GetTCBManager(), BattleViewGauge_SlideInTask, &gauge->entries[index], 0);
+        GFL_TCBManagerAddTask(BattleViewEffect_GetTCBManager(), BattleViewGauge_SlideInTask, &gauge->entries[index], 0);
 }
 
 static void BattleViewGauge_CalculationHpDots(BattleViewGaugeEntry *entry) {
@@ -658,14 +663,14 @@ static void BattleViewGauge_CalculationHpDots(BattleViewGaugeEntry *entry) {
     }
 }
 
-void BtlvGauge_Hide(BtlvGauge *gauge, int index) {
+void BattleViewGauge_Hide(BtlvGauge *gauge, int index) {
     if (gauge->entries[index].mon.shown) {
-        ClActorPos pos = { 128, 0 };
+        CellActorPosition pos = { 128, 0 };
 
         if (index & 1) {
             pos.x *= -1;
         }
-        BtlvGauge_SetPos(gauge, index, &pos);
+        BattleViewGauge_SetPosition(gauge, index, &pos);
         gauge->entries[index].mon.shown = FALSE;
     }
     if (gauge->entries[index].mon.slideTask != NULL) {
@@ -674,15 +679,17 @@ void BtlvGauge_Hide(BtlvGauge *gauge, int index) {
     }
 }
 
-void BtlvGauge_SetPos(BtlvGauge *gauge, int index, const ClActorPos *offset) {
-    ClActorPos pos;
-    ClActorPos hpBarOffsets[2] = { { 8, 7 }, { 0, 7 } };
-    ClActorPos statusOffsets[2] = { { -30, 8 }, { -38, 8 } };
-    ClActorPos basePositions[6] = { { 216, 120 }, { 44, 40 }, { 216, 100 }, { 48, 28 }, { 220, 128 }, { 44, 52 } };
-    ClActorPos triplePositions[8] = {
+void BattleViewGauge_SetPosition(BtlvGauge *gauge, int index, const CellActorPosition *offset) {
+    CellActorPosition pos;
+    CellActorPosition hpBarOffsets[2] = { { 8, 7 }, { 0, 7 } };
+    CellActorPosition statusOffsets[2] = { { -30, 8 }, { -38, 8 } };
+    CellActorPosition basePositions[6] = {
+        { 216, 120 }, { 44, 40 }, { 216, 100 }, { 48, 28 }, { 220, 128 }, { 44, 52 }
+    };
+    CellActorPosition triplePositions[8] = {
         { 216, 120 }, { 44, 40 }, { 216, 98 }, { 48, 20 }, { 220, 117 }, { 44, 39 }, { 224, 136 }, { 40, 58 },
     };
-    ClActorPos rotationPositions[8] = {
+    CellActorPosition rotationPositions[8] = {
         { 216, 120 }, { 44, 40 }, { 220, 117 }, { 44, 39 }, { 216, 98 }, { 48, 20 }, { 224, 136 }, { 40, 58 },
     };
     int x;
@@ -706,53 +713,53 @@ void BtlvGauge_SetPos(BtlvGauge *gauge, int index, const ClActorPos *offset) {
     pos.x = x;
     pos.y = y;
     if (gauge->entries[index].nameActor != NULL) {
-        ClActor_SetSurfacePos(gauge->entries[index].nameActor, &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(gauge->entries[index].nameActor, &pos, CELL_ACTOR_SURFACE_MAIN);
     }
     side = index & 1;
     if (!side && gauge->entries[index].mon.type == BTL_STYLE_SINGLE && gauge->entries[index].hpNumberActor != NULL) {
         pos.x = x + 16;
         pos.y = y + 13;
-        ClActor_SetSurfacePos(gauge->entries[index].hpNumberActor, &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(gauge->entries[index].hpNumberActor, &pos, CELL_ACTOR_SURFACE_MAIN);
     } else if (!side && gauge->entries[index].mon.type != BTL_STYLE_DOUBLE &&
                gauge->entries[index].hpNumberActor != NULL) {
         pos.x = x + 16;
         pos.y = y + 7;
-        ClActor_SetSurfacePos(gauge->entries[index].hpNumberActor, &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(gauge->entries[index].hpNumberActor, &pos, CELL_ACTOR_SURFACE_MAIN);
     }
     if (gauge->entries[index].hpBarActor != NULL) {
         pos.x = x + hpBarOffsets[side].x;
         pos.y = y + hpBarOffsets[side].y;
-        ClActor_SetSurfacePos(gauge->entries[index].hpBarActor, &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(gauge->entries[index].hpBarActor, &pos, CELL_ACTOR_SURFACE_MAIN);
     }
     if (gauge->entries[index].statusActor != NULL) {
         pos.x = x + statusOffsets[side].x;
         pos.y = y + statusOffsets[side].y;
-        ClActor_SetSurfacePos(gauge->entries[index].statusActor, &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(gauge->entries[index].statusActor, &pos, CELL_ACTOR_SURFACE_MAIN);
     }
     if (gauge->entries[index].expActor != NULL) {
         pos.x = x + 8;
         pos.y = y + 21;
-        ClActor_SetSurfacePos(gauge->entries[index].expActor, &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(gauge->entries[index].expActor, &pos, CELL_ACTOR_SURFACE_MAIN);
     }
 }
 
-void BtlvGauge_StartHpChange(BtlvGauge *gauge, int index, s32 hp) {
+void BattleViewGauge_StartHpChange(BtlvGauge *gauge, int index, s32 hp) {
     BattleViewGauge_SetHpTarget(gauge, &gauge->entries[index], hp);
     gauge->entries[index].mon.hpSpeed = 1;
 }
 
-void BtlvGauge_SetHpAtOnce(BtlvGauge *gauge, int index, s32 hp) {
+void BattleViewGauge_SetHpAtOnce(BtlvGauge *gauge, int index, s32 hp) {
     BattleViewGauge_SetHpTarget(gauge, &gauge->entries[index], hp);
     gauge->entries[index].mon.hpSpeed = 0;
 }
 
-void BtlvGauge_StartExpGain(BtlvGauge *gauge, int index, s32 exp) {
+void BattleViewGauge_StartExpGain(BtlvGauge *gauge, int index, s32 exp) {
     gauge->entries[index].mon.expSeFrames = 0;
     gauge->entries[index].mon.expSe = TRUE;
     BattleViewGauge_SetExpTarget(&gauge->entries[index], exp);
 }
 
-void BtlvGauge_StartLevelUp(BtlvGauge *gauge, BattleMon *mon, int index) {
+void BattleViewGauge_StartLevelUp(BtlvGauge *gauge, BattleMon *mon, int index) {
     s32 exp = gauge->entries[index].mon.expMax - gauge->entries[index].mon.exp;
 
     gauge->entries[index].mon.hp = GetBattleMonStat(mon, BATTLEMON_HP);
@@ -787,7 +794,7 @@ void BtlvGauge_StartLevelUp(BtlvGauge *gauge, BattleMon *mon, int index) {
     BattleViewGauge_SetExpTarget(&gauge->entries[index], exp);
 }
 
-BOOL BtlvGauge_IsBusy(BtlvGauge *gauge) {
+BOOL BattleViewGauge_IsBusy(BtlvGauge *gauge) {
     int i;
 
     for (i = 0; i < 8; i++) {
@@ -799,31 +806,32 @@ BOOL BtlvGauge_IsBusy(BtlvGauge *gauge) {
     return FALSE;
 }
 
-void BtlvGauge_SetSideVisible(BtlvGauge *gauge, BOOL visible, u32 side) {
+void BattleViewGauge_SetSideVisible(BtlvGauge *gauge, BOOL visible, u32 side) {
     BattleViewGaugePosition i;
 
     for (i = 0; i < BATTLE_VIEW_GAUGE_POSITION_MAX; i++) {
-        if ((side == BTLV_GAUGE_SIDE_BOTH || side == gauge->entries[i].mon.side) && gauge->entries[i].mon.shown) {
-            BtlvGauge_SetVisible(gauge, visible, i);
+        if ((side == BATTLE_VIEW_GAUGE_SIDE_BOTH || side == gauge->entries[i].mon.side) &&
+            gauge->entries[i].mon.shown) {
+            BattleViewGauge_SetVisible(gauge, visible, i);
         }
     }
 }
 
-void BtlvGauge_SetVisible(BtlvGauge *gauge, BOOL visible, int index) {
+void BattleViewGauge_SetVisible(BtlvGauge *gauge, BOOL visible, int index) {
     gauge->entries[index].mon.visible = visible;
     if (gauge->entries[index].nameActor != NULL) {
-        ClActor_SetVisible(gauge->entries[index].nameActor, visible);
+        CellActor_SetVisible(gauge->entries[index].nameActor, visible);
         BattleViewGauge_ShowHpParts(gauge, index, visible);
     }
     if (gauge->entries[index].expActor != NULL) {
-        ClActor_SetVisible(gauge->entries[index].expActor, visible);
+        CellActor_SetVisible(gauge->entries[index].expActor, visible);
     }
-    if (gauge->entries[index].statusActor != NULL && ClActor_GetSequence(gauge->entries[index].statusActor) != 0) {
-        ClActor_SetVisible(gauge->entries[index].statusActor, visible);
+    if (gauge->entries[index].statusActor != NULL && CellActor_GetSequence(gauge->entries[index].statusActor) != 0) {
+        CellActor_SetVisible(gauge->entries[index].statusActor, visible);
     }
 }
 
-BOOL BtlvGauge_IsShown(BtlvGauge *gauge, int index) {
+BOOL BattleViewGauge_IsShown(BtlvGauge *gauge, int index) {
     if (gauge->entries[index].mon.shown) {
         return TRUE;
     }
@@ -843,7 +851,7 @@ BOOL BattleViewGauge_CheckChanged(BtlvGauge *gauge, int index) {
 }
 
 static void BattleViewGauge_SetHpTarget(BtlvGauge *gauge, BattleViewGaugeEntry *entry, s32 hp) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
     entry->mon.hpAnim = GAUGE_ANIM_START;
     entry->mon.hpDelta = entry->mon.hp - hp;
@@ -857,14 +865,14 @@ static void BattleViewGauge_SetHpTarget(BtlvGauge *gauge, BattleViewGaugeEntry *
     if (entry->mon.hpDelta > 0) {
         BattleViewGauge_CalculationHpDots(entry);
         if (entry->hpBarActor != NULL) {
-            ClActor_GetSurfacePos(entry->hpBarActor, &pos, CLACT_SURFACE_MAIN);
+            CellActor_GetSurfacePosition(entry->hpBarActor, &pos, CELL_ACTOR_SURFACE_MAIN);
         }
         pos.x -= 48 - entry->mon.hpDots;
         if (entry->damageActor != NULL) {
-            ClActor_SetSurfacePos(entry->damageActor, &pos, CLACT_SURFACE_MAIN);
+            CellActor_SetSurfacePosition(entry->damageActor, &pos, CELL_ACTOR_SURFACE_MAIN);
         }
         if (entry->damageActor != NULL) {
-            ClActor_SetVisible(entry->damageActor, TRUE);
+            CellActor_SetVisible(entry->damageActor, TRUE);
         }
         BattleViewGauge_DrawDamage(gauge, entry, entry->mon.hpDots);
     }
@@ -1062,7 +1070,7 @@ static s32 BattleViewGauge_DotDistance(s32 value, s32 delta, s32 max, u8 size) {
 }
 
 static void BattleViewGauge_DrawName(BtlvGauge *gauge, BattleViewGaugeEntry *entry, PartyPkm *pkm) {
-    StrBuf *name = GFL_StrBufCreate(12, HEAPID_TAIL(gauge->heapId));
+    StrBuf *name = GFL_StringBufCreate(12, HEAPID_TAIL(gauge->heapId));
     GFLBitmap *bitmap = GFL_BitmapCreate(8, 2, 0x20, HEAPID_TAIL(gauge->heapId));
     u8 letter;
     u8 shadow;
@@ -1072,7 +1080,7 @@ static void BattleViewGauge_DrawName(BtlvGauge *gauge, BattleViewGaugeEntry *ent
     void *vram = G2_GetOBJCharPtr();
 
     GFL_BitmapFill(bitmap, 0);
-    PokeParty_GetParam(pkm, PKM_PARAM_NICKNAME, name);
+    PokemonParty_GetParam(pkm, PKM_PARAM_NICKNAME, name);
     GFL_TextRndGetGlobalColors(&letter, &shadow, &background);
     GFL_TextRndUpdateColorIndexLUT(1, 4, 0);
     if ((s32)GFL_FontGetBlockWidth(name, gauge->font, 0) > 48) {
@@ -1083,7 +1091,7 @@ static void BattleViewGauge_DrawName(BtlvGauge *gauge, BattleViewGaugeEntry *ent
     GFL_TextRndUpdateColorIndexLUT(letter, shadow, background);
     if (entry->nameActor != NULL) {
         pixels = GFL_BitmapGetPixelData(bitmap);
-        ClActor_GetImageProxy(entry->nameActor, &proxy);
+        CellActor_GetImageProxy(entry->nameActor, &proxy);
         if (entry->mon.side) {
             MI_CpuCopy16(
                 pixels, (void *)((u32)vram + 0x40 + proxy.vramLocation.baseAddrOfVram[NNS_G2D_VRAM_TYPE_2DMAIN]), 0xc0);
@@ -1110,7 +1118,7 @@ static void BattleViewGauge_DrawName(BtlvGauge *gauge, BattleViewGaugeEntry *ent
                          0x20);
         }
     }
-    GFL_StrBufFree(name);
+    GFL_StringBufFree(name);
     GFL_BitmapFree(bitmap);
 }
 
@@ -1125,7 +1133,7 @@ static void BattleViewGauge_DrawSex(BtlvGauge *gauge, BattleViewGaugeEntry *entr
         bottom = GAUGE_TILE_BLANK;
     }
     if (entry->nameActor != NULL) {
-        ClActor_GetImageProxy(entry->nameActor, &proxy);
+        CellActor_GetImageProxy(entry->nameActor, &proxy);
         if (entry->mon.side) {
             MI_CpuCopy16(gauge->chars + top,
                          (void *)((u32)vram + 0x440 + proxy.vramLocation.baseAddrOfVram[NNS_G2D_VRAM_TYPE_2DMAIN]),
@@ -1163,7 +1171,7 @@ static void BattleViewGauge_DrawBar(BtlvGauge *gauge, int index, int bar) {
         if (gauge->showNumbers && !(index & 1)) {
             return;
         }
-        ClActor_GetImageProxy(entry->hpBarActor, &proxy);
+        CellActor_GetImageProxy(entry->hpBarActor, &proxy);
         dots = BattleViewGauge_CalculationBarTiles(entry->mon.maxHp, entry->mon.hp, entry->mon.hpDelta,
                                                    &entry->mon.hpAnim, tiles, 6);
         hp = entry->mon.hpAnim;
@@ -1196,7 +1204,7 @@ static void BattleViewGauge_DrawBar(BtlvGauge *gauge, int index, int bar) {
         if (entry->expActor == NULL) {
             return;
         }
-        ClActor_GetImageProxy(entry->expActor, &proxy);
+        CellActor_GetImageProxy(entry->expActor, &proxy);
         BattleViewGauge_CalculationBarTiles(entry->mon.expMax, entry->mon.exp, entry->mon.expDelta, &entry->mon.expAnim,
                                             tiles, 10);
         for (i = 0; i < 10; i++) {
@@ -1221,7 +1229,7 @@ static void BattleViewGauge_DrawHpNumbers(BtlvGauge *gauge, BattleViewGaugeEntry
     if (entry->hpNumberActor == NULL) {
         return;
     }
-    ClActor_GetImageProxy(entry->hpNumberActor, &proxy);
+    CellActor_GetImageProxy(entry->hpNumberActor, &proxy);
     for (i = 0; i < 3; i++) {
         hpTiles[i] = GAUGE_TILE_BLANK;
         maxTiles[i] = GAUGE_TILE_BLANK;
@@ -1259,7 +1267,7 @@ static void BattleViewGauge_DrawHpNumbers(BtlvGauge *gauge, BattleViewGaugeEntry
 }
 
 static void BattleViewGauge_DrawLevel(BtlvGauge *gauge, BattleViewGaugeEntry *entry) {
-    StrBuf *str = GFL_StrBufCreate(4, HEAPID_TAIL(gauge->heapId));
+    StrBuf *str = GFL_StringBufCreate(4, HEAPID_TAIL(gauge->heapId));
     GFLBitmap *bitmap = GFL_BitmapCreate(3, 2, 0x20, HEAPID_TAIL(gauge->heapId));
     u8 letter;
     u8 shadow;
@@ -1276,7 +1284,7 @@ static void BattleViewGauge_DrawLevel(BtlvGauge *gauge, BattleViewGaugeEntry *en
         GFL_TextRendererDrawToBitmap(bitmap, 0, 5, str, gauge->font);
         GFL_TextRndUpdateColorIndexLUT(letter, shadow, background);
         pixels = GFL_BitmapGetPixelData(bitmap);
-        ClActor_GetImageProxy(entry->nameActor, &proxy);
+        CellActor_GetImageProxy(entry->nameActor, &proxy);
         if (entry->mon.side) {
             MI_CpuCopy16(pixels,
                          (void *)((u32)vram + 0x480 + proxy.vramLocation.baseAddrOfVram[NNS_G2D_VRAM_TYPE_2DMAIN]),
@@ -1293,7 +1301,7 @@ static void BattleViewGauge_DrawLevel(BtlvGauge *gauge, BattleViewGaugeEntry *en
                          0x60);
         }
     }
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
     GFL_BitmapFree(bitmap);
 }
 
@@ -1306,7 +1314,7 @@ static void BattleViewGauge_DrawCaughtMark(BtlvGauge *gauge, BattleViewGaugeEntr
         if (!entry->mon.caught) {
             tile = GAUGE_TILE_BLANK;
         }
-        ClActor_GetImageProxy(entry->nameActor, &proxy);
+        CellActor_GetImageProxy(entry->nameActor, &proxy);
         MI_CpuCopy16(gauge->chars + tile,
                      (void *)((u32)vram + 0x120 + proxy.vramLocation.baseAddrOfVram[NNS_G2D_VRAM_TYPE_2DMAIN]), 0x20);
     }
@@ -1333,7 +1341,7 @@ static void BattleViewGauge_DrawDamage(BtlvGauge *gauge, BattleViewGaugeEntry *e
                 break;
             }
         }
-        ClActor_GetImageProxy(entry->damageActor, &proxy);
+        CellActor_GetImageProxy(entry->damageActor, &proxy);
         for (i = 0; i < 6; i++) {
             MI_CpuCopy16(gauge->chars + (tiles[i] * 0x20 + 0x6a0),
                          (void *)((u32)vram + i * 0x20 + proxy.vramLocation.baseAddrOfVram[NNS_G2D_VRAM_TYPE_2DMAIN]),
@@ -1348,7 +1356,7 @@ static void BattleViewGauge_UpdateLevelUp(BtlvGauge *gauge, int index) {
     if (!entry->mon.expMoving) {
         switch (entry->mon.levelUpSequence) {
         case LEVEL_UP_SEQUENCE_SOUND:
-            GFL_SndSEPlay(SEQ_SE_EXPMAX);
+            GFL_SoundSEPlay(SEQ_SE_EXPMAX);
             entry->mon.levelUpSequence++;
             break;
         case LEVEL_UP_SEQUENCE_WAIT:
@@ -1372,15 +1380,15 @@ static void BattleViewGauge_UpdateLevelUp(BtlvGauge *gauge, int index) {
 }
 
 static void BattleViewGauge_UpdateShake(BtlvGauge *gauge, int index) {
-    ClActorPos offset;
+    CellActorPosition offset;
 
     offset.x = -16;
     offset.y = FX_SinIdx(gauge->shakeAngle) / 0x800;
     gauge->shakeAngle += 0x400;
-    BtlvGauge_SetPos(gauge, index, &offset);
+    BattleViewGauge_SetPosition(gauge, index, &offset);
 }
 
-void BtlvGauge_SetStatus(BtlvGauge *gauge, u32 status, int index) {
+void BattleViewGauge_SetStatus(BtlvGauge *gauge, u32 status, int index) {
     const u32 sequences[7] = {
         BATTLE_VIEW_GAUGE_STATUS_NONE,       BATTLE_VIEW_GAUGE_STATUS_PARALYSIS, BATTLE_VIEW_GAUGE_STATUS_SLEEP,
         BATTLE_VIEW_GAUGE_STATUS_FREEZE,     BATTLE_VIEW_GAUGE_STATUS_BURN,      BATTLE_VIEW_GAUGE_STATUS_POISON,
@@ -1393,24 +1401,24 @@ void BtlvGauge_SetStatus(BtlvGauge *gauge, u32 status, int index) {
     }
     if (gauge->entries[index].statusActor != NULL) {
         if (status == 0) {
-            ClActor_SetVisible(gauge->entries[index].statusActor, FALSE);
-            ClActor_SetSequence(gauge->entries[index].statusActor, 0);
+            CellActor_SetVisible(gauge->entries[index].statusActor, FALSE);
+            CellActor_SetSequence(gauge->entries[index].statusActor, 0);
         } else {
-            ClActor_SetVisible(gauge->entries[index].statusActor, TRUE);
-            ClActor_SetSequence(gauge->entries[index].statusActor, sequences[status]);
+            CellActor_SetVisible(gauge->entries[index].statusActor, TRUE);
+            CellActor_SetSequence(gauge->entries[index].statusActor, sequences[status]);
         }
     }
 }
 
-void BtlvGauge_StartShake(BtlvGauge *gauge, int index) {
+void BattleViewGauge_StartShake(BtlvGauge *gauge, int index) {
     int i;
 
     for (i = 0; i < 8; i++) {
         if (gauge->entries[i].nameActor != NULL && gauge->entries[i].mon.shaking) {
-            ClActorPos pos = { -16, 0 };
+            CellActorPosition pos = { -16, 0 };
 
             gauge->entries[i].mon.shaking = FALSE;
-            BtlvGauge_SetPos(gauge, i, &pos);
+            BattleViewGauge_SetPosition(gauge, i, &pos);
         }
     }
     if (index != BATTLE_VIEW_GAUGE_SHAKE_STOP) {
@@ -1419,27 +1427,27 @@ void BtlvGauge_StartShake(BtlvGauge *gauge, int index) {
     }
 }
 
-BOOL BtlvGauge_IsPinch(BtlvGauge *gauge) {
+BOOL BattleViewGauge_IsPinch(BtlvGauge *gauge) {
     return gauge->pinch;
 }
 
-void BtlvGauge_SetPinch(BtlvGauge *gauge, BOOL pinch) {
+void BattleViewGauge_SetPinch(BtlvGauge *gauge, BOOL pinch) {
     gauge->pinch = pinch;
 }
 
-void BtlvGauge_SetBgm(BtlvGauge *gauge, u32 bgm) {
+void BattleViewGauge_SetBgm(BtlvGauge *gauge, u32 bgm) {
     gauge->bgm = bgm;
 }
 
-void BtlvGauge_SetBgmReplayed(BtlvGauge *gauge, BOOL replayed) {
+void BattleViewGauge_SetBgmReplayed(BtlvGauge *gauge, BOOL replayed) {
     gauge->bgmReplayed = replayed;
 }
 
-void BtlvGauge_SetNoPinchBgm(BtlvGauge *gauge, BOOL noPinchBgm) {
+void BattleViewGauge_SetNoPinchBgm(BtlvGauge *gauge, BOOL noPinchBgm) {
     gauge->noPinchBgm = noPinchBgm;
 }
 
-BOOL BtlvGauge_GetStatus(BtlvGauge *gauge, int index, u32 *color, u32 *status) {
+BOOL BattleViewGauge_GetStatus(BtlvGauge *gauge, int index, u32 *color, u32 *status) {
     if (gauge->studioMode == BTL_STUDIO_MODE_PLAYBACK && gauge->entries[index].mon.shown) {
         BattleViewGauge_ReadStatus(gauge, index, color, status, FALSE);
         return TRUE;
@@ -1458,7 +1466,7 @@ static void BattleViewGauge_ReadStatus(BtlvGauge *gauge, int index, u32 *color, 
     if (fromActor == FALSE) {
         *status = gauge->entries[index].mon.status;
     } else {
-        *status = ClActor_GetSequence(gauge->entries[index].statusActor);
+        *status = CellActor_GetSequence(gauge->entries[index].statusActor);
     }
     *color = HPGauge_GetColor(gauge->entries[index].mon.hp, gauge->entries[index].mon.maxHp);
     if (*status == 0) {
@@ -1471,7 +1479,7 @@ static void BattleViewGauge_InitStatusOnly(BtlvGauge *gauge) {
     gauge->entries[1].mon.status = BATTLE_VIEW_GAUGE_STATUS_NONE;
 }
 
-void BtlvGauge_RequestNumberToggle(BtlvGauge *gauge) {
+void BattleViewGauge_RequestNumberToggle(BtlvGauge *gauge) {
     gauge->toggleRequest = TRUE;
 }
 
@@ -1483,23 +1491,23 @@ void BattleViewGauge_HideStatus(BtlvGauge *gauge, int index) {
 
 static void BattleViewGauge_UpdatePinchBgm(BtlvGauge *gauge) {
     if (gauge->bgmFading) {
-        if (GFL_SndBGMIsFading()) {
+        if (GFL_SoundBGMIsFading()) {
             return;
         }
         gauge->bgmFading = FALSE;
         if (gauge->pinch) {
-            GFL_SndBGMPop();
-            if (!gauge->bgmReplayed && BtlvEffect_IsBgmChanged()) {
-                GFL_SndBGMPlay(gauge->bgm, 0xffff);
+            GFL_SoundBGMPop();
+            if (!gauge->bgmReplayed && BattleViewEffect_IsBgmChanged()) {
+                GFL_SoundBGMPlay(gauge->bgm, 0xffff);
                 gauge->bgmReplayed = TRUE;
             } else {
                 BattleViewGauge_PauseBgm(FALSE);
             }
-            GFL_SndBGMFadeIn(24);
+            GFL_SoundBGMFadeIn(24);
         } else {
             BattleViewGauge_PauseBgm(TRUE);
-            GFL_SndBGMPush();
-            GFL_SndBGMPlay(SEQ_BGM_BATTLEPINCH, 0xffff);
+            GFL_SoundBGMPush();
+            GFL_SoundBGMPlay(SEQ_BGM_BATTLEPINCH, 0xffff);
         }
         gauge->pinch ^= 1;
     } else {
@@ -1516,10 +1524,10 @@ static void BattleViewGauge_UpdatePinchBgm(BtlvGauge *gauge) {
                 low = TRUE;
             }
         }
-        if (gauge->pinch || GFL_SndBGMGetID() == gauge->bgm) {
+        if (gauge->pinch || GFL_SoundBGMGetID() == gauge->bgm) {
             if (!busy && ((gauge->pinch && !low) || (!gauge->pinch && low == TRUE))) {
                 gauge->bgmFading = TRUE;
-                GFL_SndBGMFadeOut(8);
+                GFL_SoundBGMFadeOut(8);
             }
         }
     }
@@ -1527,7 +1535,7 @@ static void BattleViewGauge_UpdatePinchBgm(BtlvGauge *gauge) {
 
 static void BattleViewGauge_SlideInTask(TCB *tcb, void *data) {
     BattleViewGaugeEntry *entry = data;
-    ClActorPos pos;
+    CellActorPosition pos;
     int dx;
 
     if (entry->mon.side) {
@@ -1536,25 +1544,25 @@ static void BattleViewGauge_SlideInTask(TCB *tcb, void *data) {
         dx = -8;
     }
     if (entry->nameActor != NULL) {
-        ClActor_GetSurfacePos(entry->nameActor, &pos, CLACT_SURFACE_MAIN);
+        CellActor_GetSurfacePosition(entry->nameActor, &pos, CELL_ACTOR_SURFACE_MAIN);
         pos.x += dx;
-        ClActor_SetSurfacePos(entry->nameActor, &pos, CLACT_SURFACE_MAIN);
-        ClActor_GetSurfacePos(entry->hpBarActor, &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(entry->nameActor, &pos, CELL_ACTOR_SURFACE_MAIN);
+        CellActor_GetSurfacePosition(entry->hpBarActor, &pos, CELL_ACTOR_SURFACE_MAIN);
         pos.x += dx;
-        ClActor_SetSurfacePos(entry->hpBarActor, &pos, CLACT_SURFACE_MAIN);
-        ClActor_GetSurfacePos(entry->statusActor, &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(entry->hpBarActor, &pos, CELL_ACTOR_SURFACE_MAIN);
+        CellActor_GetSurfacePosition(entry->statusActor, &pos, CELL_ACTOR_SURFACE_MAIN);
         pos.x += dx;
-        ClActor_SetSurfacePos(entry->statusActor, &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(entry->statusActor, &pos, CELL_ACTOR_SURFACE_MAIN);
         if (!entry->mon.side) {
-            ClActor_GetSurfacePos(entry->hpNumberActor, &pos, CLACT_SURFACE_MAIN);
+            CellActor_GetSurfacePosition(entry->hpNumberActor, &pos, CELL_ACTOR_SURFACE_MAIN);
             pos.x += dx;
-            ClActor_SetSurfacePos(entry->hpNumberActor, &pos, CLACT_SURFACE_MAIN);
+            CellActor_SetSurfacePosition(entry->hpNumberActor, &pos, CELL_ACTOR_SURFACE_MAIN);
         }
     }
     if (entry->expActor != NULL) {
-        ClActor_GetSurfacePos(entry->expActor, &pos, CLACT_SURFACE_MAIN);
+        CellActor_GetSurfacePosition(entry->expActor, &pos, CELL_ACTOR_SURFACE_MAIN);
         pos.x += dx;
-        ClActor_SetSurfacePos(entry->expActor, &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(entry->expActor, &pos, CELL_ACTOR_SURFACE_MAIN);
     }
     entry->mon.slideFrames--;
     if (entry->mon.slideFrames == 0) {
@@ -1577,20 +1585,20 @@ static void BattleViewGauge_FlashTask(TCB *tcb, void *data) {
             }
         }
         if (work->paletteMask != 0) {
-            PaletteFade_StartFade(BtlvEffect_GetPaletteFade(), 1 << PALFADE_BUFFER_MAIN_OBJ, work->paletteMask, 0, 0, 8,
-                                  0x10, BtlvEffect_GetTCBManager());
+            PaletteFade_StartFade(BattleViewEffect_GetPaletteFade(), 1 << PALFADE_BUFFER_MAIN_OBJ, work->paletteMask, 0,
+                                  0, 8, 0x10, BattleViewEffect_GetTCBManager());
             work->seq = FLASH_SEQUENCE_FADE_IN;
         }
         break;
     case FLASH_SEQUENCE_FADE_IN:
-        if (PaletteFade_GetActiveMask(BtlvEffect_GetPaletteFade()) == 0) {
-            PaletteFade_StartFade(BtlvEffect_GetPaletteFade(), 1 << PALFADE_BUFFER_MAIN_OBJ, work->paletteMask, 0, 8, 0,
-                                  0x10, BtlvEffect_GetTCBManager());
+        if (PaletteFade_GetActiveMask(BattleViewEffect_GetPaletteFade()) == 0) {
+            PaletteFade_StartFade(BattleViewEffect_GetPaletteFade(), 1 << PALFADE_BUFFER_MAIN_OBJ, work->paletteMask, 0,
+                                  8, 0, 0x10, BattleViewEffect_GetTCBManager());
             work->seq = FLASH_SEQUENCE_FADE_OUT;
         }
         break;
     case FLASH_SEQUENCE_FADE_OUT:
-        if (PaletteFade_GetActiveMask(BtlvEffect_GetPaletteFade()) == 0) {
+        if (PaletteFade_GetActiveMask(BattleViewEffect_GetPaletteFade()) == 0) {
             if (++work->count == 3) {
                 work->count = 0;
                 work->seq = FLASH_SEQUENCE_WAIT_HP;
@@ -1614,7 +1622,7 @@ static void BattleViewGauge_FlashTask(TCB *tcb, void *data) {
 
 static void BattleViewGauge_PauseBgm(BOOL paused) {
     if (GflNet_IsWifiGameKind() != TRUE) {
-        GFL_SndBGMSetPaused(paused);
+        GFL_SoundBGMSetPaused(paused);
     }
 }
 
@@ -1631,11 +1639,11 @@ static void BattleViewGauge_ShowHpParts(BtlvGauge *gauge, int index, BOOL visibl
     if ((gauge->entries[index].mon.type == BTL_STYLE_TRIPLE || gauge->entries[index].mon.type == BTL_STYLE_ROTATION) &&
         visible == TRUE && !(index & 1)) {
         if (gauge->entries[index].hpNumberActor != NULL) {
-            ClActor_SetVisible(gauge->entries[index].hpNumberActor, gauge->showNumbers);
-            ClActor_SetVisible(gauge->entries[index].hpBarActor, !gauge->showNumbers);
+            CellActor_SetVisible(gauge->entries[index].hpNumberActor, gauge->showNumbers);
+            CellActor_SetVisible(gauge->entries[index].hpBarActor, !gauge->showNumbers);
         }
     } else if (gauge->entries[index].hpNumberActor != NULL) {
-        ClActor_SetVisible(gauge->entries[index].hpNumberActor, visible);
-        ClActor_SetVisible(gauge->entries[index].hpBarActor, visible);
+        CellActor_SetVisible(gauge->entries[index].hpNumberActor, visible);
+        CellActor_SetVisible(gauge->entries[index].hpBarActor, visible);
     }
 }

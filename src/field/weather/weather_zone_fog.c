@@ -25,7 +25,7 @@ FieldFogCtrl *FieldFogControl_Create(HeapID heapId) {
     FieldFogCtrl *ctrl = GFL_HeapAllocate(heapId, sizeof(FieldFogCtrl), TRUE, "field_zonefog.c", 81);
 
     ctrl->staticLightIndex = FOG_NONE;
-    ctrl->arc = GFL_ArcSysCreateFileHandle(ARCID_ZONE_FOG_TABLE, heapId);
+    ctrl->arc = GFL_ArcSystemCreateFileHandle(ARCID_ZONE_FOG_TABLE, heapId);
     return ctrl;
 }
 

@@ -16,29 +16,29 @@
 // What the Pokémon quiz's answerChoice holds while the answer isn't among the choices
 #define QUIZ_NO_ANSWER_CHOICE 0xff
 
-// What GetTriggerSCRIDAtPosGrid and GetTriggerSCRIDAtPosRail return where no trigger is
+// What GetTriggerSCRIDAtPositionGrid and GetTriggerSCRIDAtPositionRail return where no trigger is
 #define SCRID_NONE 0xffff
 
 static BOOL FunfestMissionGimmick_IsInList(u16 value, const u16 *list, int count);
 static u16 FunfestMissionGimmick_RandomNotInList(u16 max, const u16 *list, int count);
-static BOOL FunfestMissionGimmick_DeleteBlockedPeople(FesGimmick *gimmick, FesMissionWork *work);
-static BOOL FunfestMissionGimmick_IsGridPlaceBlocked(FesGimmick *gimmick, FesMissionWork *work, int index,
+static BOOL FunfestMissionGimmick_DeleteBlockedPeople(FesGimmick *gimmick, FunfestMissionWork *work);
+static BOOL FunfestMissionGimmick_IsGridPlaceBlocked(FesGimmick *gimmick, FunfestMissionWork *work, int index,
                                                      const VecFx32 *position);
-static BOOL FunfestMissionGimmick_IsRailPlaceBlocked(FesGimmick *gimmick, FesMissionWork *work, int index,
+static BOOL FunfestMissionGimmick_IsRailPlaceBlocked(FesGimmick *gimmick, FunfestMissionWork *work, int index,
                                                      const RailPosition *position);
-static void FunfestMissionGimmick_DeletePersonActor(FesMissionWork *work, int index);
+static void FunfestMissionGimmick_DeletePersonActor(FunfestMissionWork *work, int index);
 
-void FunfestMissionGimmick_LoadActorResource(FesGimmick *gimmick, FesMissionWork *work) {
-    FldActSys_LoadStaticBillboardActor(gimmick->actors, FunfestMissionPeople_GetObjCode(work, gimmick->mission));
+void FunfestMissionGimmick_LoadActorResource(FesGimmick *gimmick, FunfestMissionWork *work) {
+    FieldActorSystem_LoadStaticBillboardActor(gimmick->actors, FunfestMissionPeople_GetObjCode(work, gimmick->mission));
 }
 
-void FunfestMissionGimmick_RemoveBlockedPeople(FesGimmick *gimmick, FesMissionWork *work) {
+void FunfestMissionGimmick_RemoveBlockedPeople(FesGimmick *gimmick, FunfestMissionWork *work) {
     if (work->actorCount != 0) {
         FunfestMissionGimmick_DeleteBlockedPeople(gimmick, work);
     }
 }
 
-void FunfestMissionGimmick_RemovePerson(FesGimmick *gimmick, FesMissionWork *work, u16 zoneId, int index) {
+void FunfestMissionGimmick_RemovePerson(FesGimmick *gimmick, FunfestMissionWork *work, u16 zoneId, int index) {
     if (work->actorCount != 0) {
         FunfestMissionPeople_GetZone(work, zoneId)->removed[index] = TRUE;
         SetActorHidden(work->actors[index], TRUE);
@@ -46,7 +46,7 @@ void FunfestMissionGimmick_RemovePerson(FesGimmick *gimmick, FesMissionWork *wor
     }
 }
 
-BOOL FunfestMissionGimmick_End(FesGimmick *gimmick, FesMissionWork *work) {
+BOOL FunfestMissionGimmick_End(FesGimmick *gimmick, FunfestMissionWork *work) {
     BOOL result = TRUE;
     int i;
 
@@ -58,7 +58,7 @@ BOOL FunfestMissionGimmick_End(FesGimmick *gimmick, FesMissionWork *work) {
             FunfestMissionGimmick_DeletePersonActor(work, i);
         }
     }
-    MI_CpuClear32(work, sizeof(FesMissionWork));
+    MI_CpuClear32(work, sizeof(FunfestMissionWork));
     return result;
 }
 
@@ -71,21 +71,22 @@ void FunfestMissionGimmick_BoostPartyLevels(FesGimmick *gimmick, PokeParty *part
     u32 species;
 
     if (gimmick->mission->info.target == FUNFEST_MISSION_TARGET_BATTLE) {
-        count = PokeParty_GetPkmCount(party);
+        count = PokemonParty_GetPkmCount(party);
         bonus = LinkFestival_GetTotalScore(gimmick->festival);
         if (bonus > 30) {
             bonus = 30;
         }
         for (i = 0; i < count; i++) {
-            pkm = PokeParty_GetPkm(party, i);
-            level = bonus + PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+            pkm = PokemonParty_GetPkm(party, i);
+            level = bonus + PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
             if (level > 100) {
                 level = 100;
             }
-            species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-            PokeParty_SetParam(pkm, PKM_PARAM_EXP,
-                               PML_UtilGetPkmLvExp(species, PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL), level));
-            PokeParty_RecalcStats(pkm);
+            species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+            PokemonParty_SetParam(
+                pkm, PKM_PARAM_EXP,
+                PML_UtilGetPkmLvExp(species, PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL), level));
+            PokemonParty_RecalcStats(pkm);
         }
     }
 }
@@ -130,7 +131,7 @@ void FunfestMissionGimmick_MakePokemonQuiz(FesGimmick *gimmick, u16 *count, u16 
     u16 picked[10];
     u8 order[10];
     FunfestMissionQuiz *quiz = &gimmick->quiz;
-    FesMissionWork *work = &gimmick->work->people;
+    FunfestMissionWork *work = &gimmick->work->people;
     u32 max;
     const u16 *species;
     u8 total;
@@ -211,7 +212,7 @@ static u16 FunfestMissionGimmick_RandomNotInList(u16 max, const u16 *list, int c
     return value;
 }
 
-static BOOL FunfestMissionGimmick_DeleteBlockedPeople(FesGimmick *gimmick, FesMissionWork *work) {
+static BOOL FunfestMissionGimmick_DeleteBlockedPeople(FesGimmick *gimmick, FunfestMissionWork *work) {
     FesMissionZone *zone = FunfestMissionPeople_GetZone(work, work->zoneId);
     int i;
 
@@ -222,7 +223,7 @@ static BOOL FunfestMissionGimmick_DeleteBlockedPeople(FesGimmick *gimmick, FesMi
             if (place->isRail == FALSE) {
                 VecFx32 position;
 
-                GetBGEntityCenterPosGrid(place, &position);
+                GetBGEntityCenterPositionGrid(place, &position);
                 if (FunfestMissionGimmick_IsGridPlaceBlocked(gimmick, work, i, &position)) {
                     zone->removed[i] = TRUE;
                     FunfestMissionGimmick_DeletePersonActor(work, i);
@@ -230,7 +231,7 @@ static BOOL FunfestMissionGimmick_DeleteBlockedPeople(FesGimmick *gimmick, FesMi
             } else {
                 RailPosition position;
 
-                GetBGEntityPosRail(place, &position);
+                GetBGEntityPositionRail(place, &position);
                 if (FunfestMissionGimmick_IsRailPlaceBlocked(gimmick, work, i, &position)) {
                     zone->removed[i] = TRUE;
                     FunfestMissionGimmick_DeletePersonActor(work, i);
@@ -241,35 +242,35 @@ static BOOL FunfestMissionGimmick_DeleteBlockedPeople(FesGimmick *gimmick, FesMi
     return TRUE;
 }
 
-static BOOL FunfestMissionGimmick_IsGridPlaceBlocked(FesGimmick *gimmick, FesMissionWork *work, int index,
+static BOOL FunfestMissionGimmick_IsGridPlaceBlocked(FesGimmick *gimmick, FunfestMissionWork *work, int index,
                                                      const VecFx32 *position) {
     BOOL result;
 
-    if (FindActorByGPos_(gimmick->actors, (position->x >> 4) / FX32_ONE, (position->z >> 4) / FX32_ONE, position->y,
-                         FX32_CONST(20), FALSE, work->actors[index]) != NULL) {
+    if (FindActorByGPosition_(gimmick->actors, (position->x >> 4) / FX32_ONE, (position->z >> 4) / FX32_ONE,
+                              position->y, FX32_CONST(20), FALSE, work->actors[index]) != NULL) {
         return TRUE;
     }
     result = FALSE;
-    if (GetTriggerSCRIDAtPosGrid(gimmick->eventData, gimmick->eventWork, position, 8) != SCRID_NONE) {
+    if (GetTriggerSCRIDAtPositionGrid(gimmick->eventData, gimmick->eventWork, position, 8) != SCRID_NONE) {
         result = TRUE;
     }
     return result;
 }
 
-static BOOL FunfestMissionGimmick_IsRailPlaceBlocked(FesGimmick *gimmick, FesMissionWork *work, int index,
+static BOOL FunfestMissionGimmick_IsRailPlaceBlocked(FesGimmick *gimmick, FunfestMissionWork *work, int index,
                                                      const RailPosition *position) {
     BOOL result = FALSE;
 
-    if (FindActorByRailPosExcluding(gimmick->actors, position, FALSE, work->actors[index]) != NULL) {
+    if (FindActorByRailPositionExcluding(gimmick->actors, position, FALSE, work->actors[index]) != NULL) {
         return TRUE;
     }
-    if (GetTriggerSCRIDAtPosRail(gimmick->eventData, gimmick->eventWork, position) != SCRID_NONE) {
+    if (GetTriggerSCRIDAtPositionRail(gimmick->eventData, gimmick->eventWork, position) != SCRID_NONE) {
         result = TRUE;
     }
     return result;
 }
 
-static void FunfestMissionGimmick_DeletePersonActor(FesMissionWork *work, int index) {
+static void FunfestMissionGimmick_DeletePersonActor(FunfestMissionWork *work, int index) {
     if (work->actors[index] != NULL) {
         DeleteActor(work->actors[index]);
         work->actors[index] = NULL;

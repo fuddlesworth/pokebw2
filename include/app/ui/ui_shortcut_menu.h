@@ -44,8 +44,8 @@ enum {
     SHORTCUT_MENU_START_CLOSED,
     SHORTCUT_MENU_START_OPEN,
 };
-ShortcutMenuApp *ShortcutMenu_Create(GameData *gameData, u32 mode, ShortcutMenuPos *listPos, HeapID menuHeapId,
-                                     HeapID heapId);
+ShortcutMenuApp *ShortcutMenu_Create(GameData *gameData, u32 mode, ShortcutMenuPosition *listPosition,
+                                     HeapID menuHeapId, HeapID heapId);
 void ShortcutMenu_Delete(ShortcutMenuApp *app);
 u32 ShortcutMenu_RunPrint(ShortcutMenuApp *app);
 void ShortcutMenu_Main(ShortcutMenuApp *app);

@@ -58,7 +58,7 @@ struct BtlServer {
         u16 playerClientId;
         u16 result;
     } exitData;
-    StrBuf *strBuf;
+    StrBuf *stringBuf;
     BattleClientIDList *clientIdList;
     BattleClientActions clientActions;
     u8 paddingE8[4];

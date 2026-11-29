@@ -121,10 +121,10 @@ void setHollowGender(RivalDataSave *data, u32 hollow, u16 gender) {
     data->hollows[hollow].gender = gender;
 }
 
-u8 getHollowNum(RivalDataSave *save) {
+u8 getHollowNumber(RivalDataSave *save) {
     return save->hollowNumber;
 }
 
-void setHollowNum(RivalDataSave *data, u8 num) {
+void setHollowNumber(RivalDataSave *data, u8 num) {
     data->hollowNumber = num;
 }

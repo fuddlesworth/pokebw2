@@ -252,13 +252,13 @@ void XtransceiverCommGameBalloon_Draw(CtvtGameBalloon *balloon) {
         SRTMatrix srt;
         fx32 scale;
 
-        actor = GFL_G3DMgrGetActor(
-            balloon->g3d, GFL_G3DMgrGetSceneFirstActorIdx(balloon->g3d, XTRANSCEIVER_COMM_GAME_BALLOON_POP_SCENE));
+        actor = GFL_G3DManagerGetActor(
+            balloon->g3d, GFL_G3DManagerGetSceneFirstActorIdx(balloon->g3d, XTRANSCEIVER_COMM_GAME_BALLOON_POP_SCENE));
         if (balloon->popAnimating == TRUE) {
-            GFL_G3DActorSetAnmFrame(actor, 0, &balloon->popFrame);
-            GFL_G3DActorSetAnmFrame(actor, 1, &balloon->popFrame);
+            GFL_G3DActorSetAnimFrame(actor, 0, &balloon->popFrame);
+            GFL_G3DActorSetAnimFrame(actor, 1, &balloon->popFrame);
             balloon->popFrame += FX32_ONE;
-            GFL_G3DActorGetAnmFrameCount(actor, 0, &frameCount);
+            GFL_G3DActorGetAnimFrameCount(actor, 0, &frameCount);
             if (balloon->popFrame >= frameCount) {
                 balloon->popAnimating = FALSE;
                 balloon->popShown = FALSE;
@@ -276,12 +276,12 @@ void XtransceiverCommGameBalloon_Draw(CtvtGameBalloon *balloon) {
         srt.translation.x = balloon->srt.translation.x;
         srt.translation.y = balloon->srt.translation.y;
         srt.translation.z = balloon->srt.translation.z;
-        GFL_G3DSysDrawObj(actor, &srt);
+        GFL_G3DSystemDrawObj(actor, &srt);
     }
-    first = GFL_G3DMgrGetSceneFirstActorIdx(balloon->g3d, balloon->netId);
-    actor = GFL_G3DMgrGetActor(balloon->g3d, first + balloon->stage);
+    first = GFL_G3DManagerGetSceneFirstActorIdx(balloon->g3d, balloon->netId);
+    actor = GFL_G3DManagerGetActor(balloon->g3d, first + balloon->stage);
     NNS_G3dMdlSetMdlAlphaAll(GFL_G3DMdlGetEngineModel(GFL_G3DActorGetMdl(actor))->resMdl, balloon->alpha);
-    GFL_G3DSysDrawObj(actor, &balloon->srt);
+    GFL_G3DSystemDrawObj(actor, &balloon->srt);
 }
 
 BOOL XtransceiverCommGameBalloon_Pump(CtvtGameBalloon *balloon) {
@@ -416,11 +416,11 @@ void XtransceiverCommGameShot_Draw(CtvtGameShot *shot) {
         fx32 frameCount;
         SRTMatrix srt;
 
-        actor = GFL_G3DMgrGetActor(
-            shot->g3d, GFL_G3DMgrGetSceneFirstActorIdx(shot->g3d, XTRANSCEIVER_COMM_GAME_BALLOON_POP_SCENE));
-        GFL_G3DActorSetAnmFrame(actor, 0, &shot->hitFrame);
+        actor = GFL_G3DManagerGetActor(
+            shot->g3d, GFL_G3DManagerGetSceneFirstActorIdx(shot->g3d, XTRANSCEIVER_COMM_GAME_BALLOON_POP_SCENE));
+        GFL_G3DActorSetAnimFrame(actor, 0, &shot->hitFrame);
         shot->hitFrame += FX32_ONE;
-        GFL_G3DActorGetAnmFrameCount(actor, 0, &frameCount);
+        GFL_G3DActorGetAnimFrameCount(actor, 0, &frameCount);
         if (shot->hitFrame >= frameCount) {
             shot->hitAnimating = FALSE;
         }
@@ -431,13 +431,13 @@ void XtransceiverCommGameShot_Draw(CtvtGameShot *shot) {
         srt.translation.x = shot->srt.translation.x;
         srt.translation.y = shot->srt.translation.y;
         srt.translation.z = shot->srt.translation.z - FX32_CONST(3);
-        GFL_G3DSysDrawObj(actor, &srt);
+        GFL_G3DSystemDrawObj(actor, &srt);
     }
-    index = GFL_G3DMgrGetSceneFirstActorIdx(shot->g3d, shot->scene);
+    index = GFL_G3DManagerGetSceneFirstActorIdx(shot->g3d, shot->scene);
     if (shot->hit == TRUE) {
         index++;
     }
-    actor = GFL_G3DMgrGetActor(shot->g3d, index);
+    actor = GFL_G3DManagerGetActor(shot->g3d, index);
     NNS_G3dMdlSetMdlAlphaAll(GFL_G3DMdlGetEngineModel(GFL_G3DActorGetMdl(actor))->resMdl, shot->alpha);
-    GFL_G3DSysDrawObj(actor, &shot->srt);
+    GFL_G3DSystemDrawObj(actor, &shot->srt);
 }

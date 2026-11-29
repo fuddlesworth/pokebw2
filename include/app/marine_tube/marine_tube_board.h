@@ -39,7 +39,7 @@ typedef struct {
     PrintQueue *printQueue;
     BmpWin *window;
     WordSet *wordSet;
-    StrBuf *strBuf;
+    StrBuf *stringBuf;
     // The background color index
     u16 color;
 } MarineTubeBoardMessageWindow;
@@ -51,7 +51,7 @@ typedef struct {
     u32 unk08;
     u16 unk0C;
     u16 unk0E;
-    AppPrintsysCommon printCommon;
+    AppPrintSystemCommon printCommon;
     KeyCursor *keyCursor;
 } MarineTubeBoardPrinter;
 

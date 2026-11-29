@@ -54,7 +54,7 @@ enum {
     MOVE_TUTOR_PLEDGE,
 };
 
-// The moves of PokeParty_CheckMoveTutorNormal's list
+// The moves of PokemonParty_CheckMoveTutorNormal's list
 enum {
     TUTOR_MOVE_GRASS_PLEDGE,
     TUTOR_MOVE_FIRE_PLEDGE,
@@ -135,10 +135,10 @@ BOOL ScriptCommand_PokemonMisc_TrainerCardSetFavePokemon(VM *vm, FieldScriptEnv 
 
     if (CheckGetPartyPokemon(env, index, &pkm) == TRUE) {
         TrainerGameInfoSave *info = getTrainerCardDataBlkAddress(FieldScriptEnv_GetGameData(env));
-        u16 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-        u16 form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-        u16 isEgg = PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL);
-        u16 sex = PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
+        u16 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+        u16 form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+        u16 isEgg = PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL);
+        u16 sex = PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
 
         SetFavePokemonData(info, species, form, isEgg, sex);
     }
@@ -156,11 +156,11 @@ BOOL ScriptCommand_PokemonMisc_TrainerCardSaveGymVictoryParty(VM *vm, FieldScrip
     for (i = 0; i < 6; i++) {
         species[i] = 0;
     }
-    for (i = 0, count = 0; i < PokeParty_GetPkmCount(party); i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
+    for (i = 0, count = 0; i < PokemonParty_GetPkmCount(party); i++) {
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-        if (PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == 0) {
-            species[count++] = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == 0) {
+            species[count++] = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
         }
     }
     SetGymDefeatPartyData(getTrainerCardDataBlkAddress(gameData), gym, species);
@@ -204,12 +204,12 @@ BOOL ScriptCommand_PokemonMisc_PokemonPartyGetIV(VM *vm, FieldScriptEnv *env) {
         return FALSE;
     }
     total = 0;
-    ivs[0] = PokeParty_GetParam(pkm, PKM_PARAM_IV_HP, NULL);
-    ivs[1] = PokeParty_GetParam(pkm, PKM_PARAM_IV_ATTACK, NULL);
-    ivs[2] = PokeParty_GetParam(pkm, PKM_PARAM_IV_DEFENSE, NULL);
-    ivs[3] = PokeParty_GetParam(pkm, PKM_PARAM_IV_SPEED, NULL);
-    ivs[4] = PokeParty_GetParam(pkm, PKM_PARAM_IV_SP_ATTACK, NULL);
-    ivs[5] = PokeParty_GetParam(pkm, PKM_PARAM_IV_SP_DEFENSE, NULL);
+    ivs[0] = PokemonParty_GetParam(pkm, PKM_PARAM_IV_HP, NULL);
+    ivs[1] = PokemonParty_GetParam(pkm, PKM_PARAM_IV_ATTACK, NULL);
+    ivs[2] = PokemonParty_GetParam(pkm, PKM_PARAM_IV_DEFENSE, NULL);
+    ivs[3] = PokemonParty_GetParam(pkm, PKM_PARAM_IV_SPEED, NULL);
+    ivs[4] = PokemonParty_GetParam(pkm, PKM_PARAM_IV_SP_ATTACK, NULL);
+    ivs[5] = PokemonParty_GetParam(pkm, PKM_PARAM_IV_SP_DEFENSE, NULL);
     highest = 0;
     for (i = 0; i < 6; i++) {
         total += ivs[i];
@@ -255,7 +255,7 @@ BOOL ScriptCommand_PokemonMisc_PokemonDexGetEvaluationParams(VM *vm, FieldScript
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
     PokeDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
 
-    PokeDex_GetEvaluationParams(pokedex, mode, heapId, message, count, jingle);
+    PokemonDex_GetEvaluationParams(pokedex, mode, heapId, message, count, jingle);
     return FALSE;
 }
 
@@ -267,13 +267,13 @@ BOOL ScriptCommand_PokemonMisc_PokemonDexIsComplete(VM *vm, FieldScriptEnv *env)
 
     switch (kind) {
     case POKEDEX_EVALUATION_NATIONAL_CAUGHT:
-        *result = PokeDex_IsCompleteNational(pokedex);
+        *result = PokemonDex_IsCompleteNational(pokedex);
         break;
     case POKEDEX_EVALUATION_REGIONAL_CAUGHT:
-        *result = PokeDex_IsCompleteUnova(pokedex, Field_GetHeapID(field));
+        *result = PokemonDex_IsCompleteUnova(pokedex, Field_GetHeapID(field));
         break;
     case POKEDEX_EVALUATION_REGIONAL_SEEN:
-        *result = PokeDex_IsSeenAllUnova(pokedex, Field_GetHeapID(field));
+        *result = PokemonDex_IsSeenAllUnova(pokedex, Field_GetHeapID(field));
         break;
     }
     return FALSE;
@@ -282,26 +282,26 @@ BOOL ScriptCommand_PokemonMisc_PokemonDexIsComplete(VM *vm, FieldScriptEnv *env)
 static u16 PokemonParty_GetTutorMoveID(PartyPkm *pkm, u32 tutor) {
     switch (tutor) {
     case MOVE_TUTOR_ULTIMATE:
-        if (PokeParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_FRENZY_PLANT)) {
+        if (PokemonParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_FRENZY_PLANT)) {
             return MOVE_FRENZY_PLANT;
         }
-        if (PokeParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_BLAST_BURN)) {
+        if (PokemonParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_BLAST_BURN)) {
             return MOVE_BLAST_BURN;
         }
-        if (PokeParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_HYDRO_CANNON)) {
+        if (PokemonParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_HYDRO_CANNON)) {
             return MOVE_HYDRO_CANNON;
         }
         break;
     case MOVE_TUTOR_DRACO_METEOR:
         return MOVE_DRACO_METEOR;
     case MOVE_TUTOR_PLEDGE:
-        if (PokeParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_GRASS_PLEDGE)) {
+        if (PokemonParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_GRASS_PLEDGE)) {
             return MOVE_GRASS_PLEDGE;
         }
-        if (PokeParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_FIRE_PLEDGE)) {
+        if (PokemonParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_FIRE_PLEDGE)) {
             return MOVE_FIRE_PLEDGE;
         }
-        if (PokeParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_WATER_PLEDGE)) {
+        if (PokemonParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_WATER_PLEDGE)) {
             return MOVE_WATER_PLEDGE;
         }
         break;
@@ -316,29 +316,29 @@ static u32 PML_PkmGetHapinessMax(u32 unused) {
 static BOOL PokemonParty_CheckTutorMoveCompatibility(PartyPkm *pkm, u32 tutor) {
     switch (tutor) {
     case MOVE_TUTOR_ULTIMATE:
-        if (PokeParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_FRENZY_PLANT)) {
+        if (PokemonParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_FRENZY_PLANT)) {
             return TRUE;
         }
-        if (PokeParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_BLAST_BURN)) {
+        if (PokemonParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_BLAST_BURN)) {
             return TRUE;
         }
-        if (PokeParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_HYDRO_CANNON)) {
+        if (PokemonParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_HYDRO_CANNON)) {
             return TRUE;
         }
         return FALSE;
     case MOVE_TUTOR_DRACO_METEOR:
-        if (PokeParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_DRACO_METEOR)) {
+        if (PokemonParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_DRACO_METEOR)) {
             return TRUE;
         }
         return FALSE;
     case MOVE_TUTOR_PLEDGE:
-        if (PokeParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_GRASS_PLEDGE)) {
+        if (PokemonParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_GRASS_PLEDGE)) {
             return TRUE;
         }
-        if (PokeParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_FIRE_PLEDGE)) {
+        if (PokemonParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_FIRE_PLEDGE)) {
             return TRUE;
         }
-        if (PokeParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_WATER_PLEDGE)) {
+        if (PokemonParty_CheckMoveTutorNormal(pkm, TUTOR_MOVE_WATER_PLEDGE)) {
             return TRUE;
         }
         return FALSE;
@@ -348,19 +348,20 @@ static BOOL PokemonParty_CheckTutorMoveCompatibility(PartyPkm *pkm, u32 tutor) {
 
 static u32 CheckPartyAllMoveTutor(VM *vm, FieldScriptEnv *env, u32 tutor, u8 *learnable, BOOL needMaxHappiness) {
     PokeParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
-    int count = PokeParty_GetPkmCount(party);
+    int count = PokemonParty_GetPkmCount(party);
     BOOL anyCompatible = FALSE;
     BOOL anyReady = FALSE;
     int i;
 
     *learnable = 0;
     for (i = 0; i < count; i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-        if (PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) != 1 &&
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) != 1 &&
             PokemonParty_CheckTutorMoveCompatibility(pkm, tutor)) {
             anyCompatible = TRUE;
-            if (needMaxHappiness && PokeParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL) < PML_PkmGetHapinessMax(tutor)) {
+            if (needMaxHappiness &&
+                PokemonParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL) < PML_PkmGetHapinessMax(tutor)) {
                 continue;
             }
             anyReady = TRUE;
@@ -413,7 +414,7 @@ BOOL ScriptCommand_PokemonMisc_MoveTutorCheckPkm(VM *vm, FieldScriptEnv *env) {
         *result = MOVE_TUTOR_CHECK_INCOMPATIBLE;
     } else if (CheckPokemonMoveLearned_NonEgg(pkm, PokemonParty_GetTutorMoveID(pkm, tutor)) == TRUE) {
         *result = MOVE_TUTOR_CHECK_KNOWN;
-    } else if (PokeParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL) < PML_PkmGetHapinessMax(tutor)) {
+    } else if (PokemonParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL) < PML_PkmGetHapinessMax(tutor)) {
         *result = MOVE_TUTOR_CHECK_NOT_FRIENDLY;
     } else {
         *result = MOVE_TUTOR_CHECK_OK;
@@ -466,9 +467,9 @@ BOOL ScriptCommand_PokemonMisc_PokemonPartyCheckPokerus(VM *vm, FieldScriptEnv *
     i = 0;
     *result = 0;
     party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
-    count = PokeParty_GetPkmCount(party);
+    count = PokemonParty_GetPkmCount(party);
     for (; i < count; i++) {
-        if (PokeParty_GetParam(PokeParty_GetPkm(party, i), PKM_PARAM_POKERUS, NULL) != 0) {
+        if (PokemonParty_GetParam(PokemonParty_GetPkm(party, i), PKM_PARAM_POKERUS, NULL) != 0) {
             *result = 1;
             break;
         }
@@ -536,12 +537,12 @@ BOOL ScriptCommand_PokemonMisc_CallEggHatch(VM *vm, FieldScriptEnv *env) {
     gameData = GSYS_GetGameData(gsys);
     GetGameDataPlayerInfo(gameData);
     party = GameData_GetParty(gameData);
-    count = PokeParty_GetPkmCount(party);
+    count = PokemonParty_GetPkmCount(party);
     for (i = 0; i < count; i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
-        u32 isEgg = PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL);
-        u32 isBadEgg = PokeParty_GetParam(pkm, PKM_PARAM_BAD_EGG, NULL);
-        u32 happiness = PokeParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL);
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
+        u32 isEgg = PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL);
+        u32 isBadEgg = PokemonParty_GetParam(pkm, PKM_PARAM_BAD_EGG, NULL);
+        u32 happiness = PokemonParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL);
 
         if (isEgg != 0 && isBadEgg == 0 && happiness == 0) {
             ScriptWork_CallEvent(work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_ID(16),
@@ -570,30 +571,30 @@ BOOL ScriptCommand_PokemonMisc_FieldTradeCheck(VM *vm, FieldScriptEnv *env) {
     result = ScriptReadVar(vm, env);
     offerIndex = ScriptReadAny(vm, env);
     partyIndex = ScriptReadAny(vm, env);
-    pkm = PokeParty_GetPkm(GameData_GetParty(gameData), partyIndex);
+    pkm = PokemonParty_GetPkm(GameData_GetParty(gameData), partyIndex);
     input = FieldTradeInput_Create(heapId, offerIndex);
 
     *result = FIELD_TRADE_CHECK_OK;
     if (*result == FIELD_TRADE_CHECK_OK) {
-        u32 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-        u32 form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+        u32 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+        u32 form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
 
-        if (PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == 1) {
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == 1) {
             *result = FIELD_TRADE_CHECK_UNTRADEABLE;
         }
         if (isKyuremTransformed(species, form) == 1) {
             *result = FIELD_TRADE_CHECK_UNTRADEABLE;
         }
     }
-    if (*result == FIELD_TRADE_CHECK_OK && PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == 1) {
+    if (*result == FIELD_TRADE_CHECK_OK && PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == 1) {
         *result = FIELD_TRADE_CHECK_EGG;
     }
     if (*result == FIELD_TRADE_CHECK_OK &&
-        PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) != FieldTradeInput_GetWantedSpecies(input)) {
+        PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) != FieldTradeInput_GetWantedSpecies(input)) {
         *result = FIELD_TRADE_CHECK_SPECIES;
     }
     if (*result == FIELD_TRADE_CHECK_OK && FieldTradeInput_GetWantedSex(input) != GENDER_UNKNOWN &&
-        PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL) != FieldTradeInput_GetWantedSex(input)) {
+        PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL) != FieldTradeInput_GetWantedSex(input)) {
         *result = FIELD_TRADE_CHECK_SEX;
     }
     FieldTradeInput_Free(input);
@@ -656,7 +657,7 @@ BOOL ScriptCommand_PokemonMisc_FieldTradeSavePokemon(VM *vm, FieldScriptEnv *env
     party = GameData_GetParty(gameData);
     partyIndex = ScriptReadAny(vm, env);
     slot = ScriptReadAny(vm, env);
-    SetTradedPokemonData(block, slot, PokeParty_GetPkm(party, partyIndex));
+    SetTradedPokemonData(block, slot, PokemonParty_GetPkm(party, partyIndex));
     return FALSE;
 }
 
@@ -665,18 +666,18 @@ BOOL ScriptCommand_PokemonMisc_WordSetLoadPastTradePkmName(VM *vm, FieldScriptEn
     TradedPokemonSave *block = GetTradedPokemonBlock(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
     u32 tradeIndex = ScriptReadAny(vm, env);
     u32 wordIndex = ScriptReadAny(vm, env);
-    StrBuf *buf = ScriptWork_GetAltStrBuf(work);
+    StrBuf *buf = ScriptWork_GetAltStringBuf(work);
     WordSet *wordSet = ScriptWork_GetWordSet(work);
 
     if (TradedPokemonSave_IsTraded(block, tradeIndex)) {
-        GFL_StrBufLoadString(buf, TradedPokemonSave_GetNickname(block, tradeIndex));
+        GFL_StringBufLoadString(buf, TradedPokemonSave_GetNickname(block, tradeIndex));
     } else {
         u16 empty[1] = { 0 };
 
-        empty[0] = GFL_StrBufGetTerminator();
-        GFL_StrBufLoadString(buf, empty);
+        empty[0] = GFL_StringBufGetTerminator();
+        GFL_StringBufLoadString(buf, empty);
     }
-    GFL_WordSetSetStrbuf(wordSet, wordIndex, buf, 0, 1, 2);
+    GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, 0, 1, 2);
     return FALSE;
 }
 

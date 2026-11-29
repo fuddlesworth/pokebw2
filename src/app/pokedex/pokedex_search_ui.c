@@ -16,10 +16,10 @@
 #define RESULT_FRAMES 90
 
 static void PokedexSearchUI_MoveCursor(PokedexSearchWork *wk, u32 pos);
-static void PokedexSearchUI_CursorOn(void *work, int pos, int prevPos);
-static void PokedexSearchUI_CursorOff(void *work, int pos, int prevPos);
-static void PokedexSearchUI_CursorMove(void *work, int pos, int prevPos);
-static void PokedexSearchUI_CursorTouch(void *work, int pos, int prevPos);
+static void PokedexSearchUI_CursorOn(void *work, int pos, int previousPosition);
+static void PokedexSearchUI_CursorOff(void *work, int pos, int previousPosition);
+static void PokedexSearchUI_CursorMove(void *work, int pos, int previousPosition);
+static void PokedexSearchUI_CursorTouch(void *work, int pos, int previousPosition);
 
 static const CursorMoveCallbacks sPokedexSearchCursorCallbacks = {
     PokedexSearchUI_CursorOn,
@@ -159,8 +159,8 @@ void PokedexSearchUI_SetCursorPalette(PokedexSearchWork *wk, u32 pos, u32 palett
     if (pos <= POKEDEX_SEARCH_UI_RESET) {
         const CursorMoveData *data = CursorMove_GetData(wk->cursorMove, pos);
 
-        GFL_BGSysSetScrPaletteNo(0, data->x, data->y, data->width, data->height, palette);
-        GFL_BGSysQueueScrLoad(0);
+        GFL_BGSystemSetScriptPaletteNumber(0, data->x, data->y, data->width, data->height, palette);
+        GFL_BGSystemQueueScriptLoad(0);
     }
 }
 
@@ -207,44 +207,44 @@ u32 PokedexSearchUI_Main(PokedexSearchWork *wk) {
 }
 
 static void PokedexSearchUI_MoveCursor(PokedexSearchWork *wk, u32 pos) {
-    PokedexSearchUI_SetCursorPalette(wk, CursorMove_GetPos(wk->cursorMove), POKEDEX_SEARCH_UI_PALETTE_OFF);
+    PokedexSearchUI_SetCursorPalette(wk, CursorMove_GetPosition(wk->cursorMove), POKEDEX_SEARCH_UI_PALETTE_OFF);
     PokedexSearchUI_SetCursorPalette(wk, pos, POKEDEX_SEARCH_UI_PALETTE_ON);
-    CursorMove_SetPos(wk->cursorMove, pos);
+    CursorMove_SetPosition(wk->cursorMove, pos);
 }
 
-static void PokedexSearchUI_CursorOn(void *work, int pos, int prevPos) {
+static void PokedexSearchUI_CursorOn(void *work, int pos, int previousPosition) {
     PokedexSearchWork *wk = work;
     u32 keys = GCTX_HIDGetPressedKeys();
 
     // B alone only shows the cursor
     if (!(keys & PAD_BUTTON_B) || (keys & (PAD_BUTTON_A | PAD_KEY_RIGHT | PAD_KEY_LEFT | PAD_KEY_UP | PAD_KEY_DOWN))) {
         PokedexSearchUI_SetCursorPalette(wk, pos, POKEDEX_SEARCH_UI_PALETTE_ON);
-        BlinkPalAnm_InitAnime(wk->blinkAnim);
+        BlinkPaletteAnim_InitAnim(wk->blinkAnim);
     }
 }
 
-static void PokedexSearchUI_CursorOff(void *work, int pos, int prevPos) {
+static void PokedexSearchUI_CursorOff(void *work, int pos, int previousPosition) {
     PokedexSearchWork *wk = work;
 
-    PokedexSearchUI_SetCursorPalette(wk, prevPos, POKEDEX_SEARCH_UI_PALETTE_OFF);
+    PokedexSearchUI_SetCursorPalette(wk, previousPosition, POKEDEX_SEARCH_UI_PALETTE_OFF);
     PokedexSearchUI_SetCursorPalette(wk, pos, POKEDEX_SEARCH_UI_PALETTE_OFF);
 }
 
-static void PokedexSearchUI_CursorMove(void *work, int pos, int prevPos) {
+static void PokedexSearchUI_CursorMove(void *work, int pos, int previousPosition) {
     PokedexSearchWork *wk = work;
 
-    PokedexSearchUI_SetCursorPalette(wk, prevPos, POKEDEX_SEARCH_UI_PALETTE_OFF);
+    PokedexSearchUI_SetCursorPalette(wk, previousPosition, POKEDEX_SEARCH_UI_PALETTE_OFF);
     PokedexSearchUI_SetCursorPalette(wk, pos, POKEDEX_SEARCH_UI_PALETTE_ON);
-    BlinkPalAnm_InitAnime(wk->blinkAnim);
+    BlinkPaletteAnim_InitAnim(wk->blinkAnim);
 }
 
 // The shortcut button doesn't take the cursor
-static void PokedexSearchUI_CursorTouch(void *work, int pos, int prevPos) {
+static void PokedexSearchUI_CursorTouch(void *work, int pos, int previousPosition) {
     PokedexSearchWork *wk = work;
 
-    PokedexSearchUI_SetCursorPalette(wk, prevPos, POKEDEX_SEARCH_UI_PALETTE_OFF);
+    PokedexSearchUI_SetCursorPalette(wk, previousPosition, POKEDEX_SEARCH_UI_PALETTE_OFF);
     if (pos == POKEDEX_SEARCH_UI_SHORTCUT) {
-        CursorMove_SetPos(wk->cursorMove, prevPos);
+        CursorMove_SetPosition(wk->cursorMove, previousPosition);
     }
 }
 

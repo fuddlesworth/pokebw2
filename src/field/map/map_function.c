@@ -40,11 +40,11 @@ FieldAsyncProcManager *FieldAsyncProcManager_Create(Field *field, HeapID heapId,
     manager->heapId = heapId;
     manager->count = count;
     manager->procs = GFL_HeapAllocate(heapId, sizeof(FieldAsyncProc) * count, TRUE, "fieldmap_func.c", 74);
-    size = GFL_TCBMgrCalcAllocSize(count);
+    size = GFL_TCBManagerCalculationAllocSize(count);
     manager->drawTasks = GFL_HeapAllocate(heapId, size, TRUE, "fieldmap_func.c", 86);
-    manager->drawTasks = GFL_TCBMgrCreate(count, manager->drawTasks);
+    manager->drawTasks = GFL_TCBManagerCreate(count, manager->drawTasks);
     manager->updateTasks = GFL_HeapAllocate(heapId, size, TRUE, "fieldmap_func.c", 89);
-    manager->updateTasks = GFL_TCBMgrCreate(count, manager->updateTasks);
+    manager->updateTasks = GFL_TCBManagerCreate(count, manager->updateTasks);
     return manager;
 }
 
@@ -61,11 +61,11 @@ void FieldAsyncProcManager_Free(FieldAsyncProcManager *manager) {
 }
 
 void FieldAsyncProcManager_Update(FieldAsyncProcManager *manager) {
-    GFL_TCBMgrUpdate(manager->updateTasks);
+    GFL_TCBManagerUpdate(manager->updateTasks);
 }
 
 void FieldAsyncProcManager_Draw(FieldAsyncProcManager *manager) {
-    GFL_TCBMgrUpdate(manager->drawTasks);
+    GFL_TCBManagerUpdate(manager->drawTasks);
 }
 
 static void FieldAsyncProc_TCBUpdate(TCB *tcb, void *data) {
@@ -95,8 +95,9 @@ FieldAsyncProc *FieldAsyncProcManager_AddProc(u32 overlayId, FieldAsyncProcManag
                 GFL_OvlLoad(overlayId);
             }
             proc->overlayId = overlayId;
-            proc->updateTask = GFL_TCBMgrAddTask(manager->updateTasks, FieldAsyncProc_TCBUpdate, proc, def->priority);
-            proc->drawTask = GFL_TCBMgrAddTask(manager->drawTasks, FieldAsyncProc_TCBDraw, proc, def->priority);
+            proc->updateTask =
+                GFL_TCBManagerAddTask(manager->updateTasks, FieldAsyncProc_TCBUpdate, proc, def->priority);
+            proc->drawTask = GFL_TCBManagerAddTask(manager->drawTasks, FieldAsyncProc_TCBDraw, proc, def->priority);
             proc->manager = manager;
             proc->def = def;
             if (def->workSize != 0) {

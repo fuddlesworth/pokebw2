@@ -31,7 +31,7 @@ enum {
 #define PLATFORM_TOP_Y FX32_CONST(352)
 #define PLATFORM_BOTTOM_Y FX32_CONST(192)
 
-#define POS_TO_GRID(pos) ((s16)(((pos) >> 4) / FX32_ONE))
+#define POSITION_TO_GRID(pos) ((s16)(((pos) >> 4) / FX32_ONE))
 
 // The steps of the platform's descent
 enum {
@@ -253,30 +253,30 @@ static void MarshalRoom_InitModel(FieldExpObjSystem *expObj, u16 model, int anmC
     FieldExpObj_SetActorCulling(expObj, 0, model, 1);
     FieldExpObj_SetActorHidden(expObj, 0, model, TRUE);
     for (i = 0; i < anmCount; i++) {
-        anm = FieldExpObj_GetAnmInfo(expObj, 0, model, i);
-        FieldExpObjAnm_SetLooped(anm, FALSE);
-        FieldExpObjAnm_SetPaused(anm, TRUE);
-        FieldExpObj_SetAnm(expObj, 0, model, i, FALSE);
+        anm = FieldExpObj_GetAnimInfo(expObj, 0, model, i);
+        FieldExpObjAnim_SetLooped(anm, FALSE);
+        FieldExpObjAnim_SetPaused(anm, TRUE);
+        FieldExpObj_SetAnim(expObj, 0, model, i, FALSE);
     }
 }
 
 // Plays the animation from its first frame
 static void MarshalRoom_PlayAnim(FieldExpObjSystem *expObj, u16 model, u16 anm, BOOL looped) {
-    FieldExpObjAnm *anmInfo = FieldExpObj_GetAnmInfo(expObj, 0, model, anm);
+    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
-    FieldExpObjAnm_SetPaused(anmInfo, FALSE);
-    FieldExpObjAnm_SetLooped(anmInfo, looped);
-    FieldExpObj_SetAnm(expObj, 0, model, anm, TRUE);
-    FieldExpObj_SetAnmFrame(expObj, 0, model, anm, 0);
+    FieldExpObjAnim_SetPaused(animInfo, FALSE);
+    FieldExpObjAnim_SetLooped(animInfo, looped);
+    FieldExpObj_SetAnim(expObj, 0, model, anm, TRUE);
+    FieldExpObj_SetAnimFrame(expObj, 0, model, anm, 0);
 }
 
 // Stops the animation at its first frame
 static void MarshalRoom_StopAnim(FieldExpObjSystem *expObj, u16 model, u16 anm) {
-    FieldExpObjAnm *anmInfo = FieldExpObj_GetAnmInfo(expObj, 0, model, anm);
+    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
-    FieldExpObjAnm_SetPaused(anmInfo, TRUE);
-    FieldExpObj_SetAnm(expObj, 0, model, anm, FALSE);
-    FieldExpObj_SetAnmFrame(expObj, 0, model, anm, 0);
+    FieldExpObjAnim_SetPaused(animInfo, TRUE);
+    FieldExpObj_SetAnim(expObj, 0, model, anm, FALSE);
+    FieldExpObj_SetAnimFrame(expObj, 0, model, anm, 0);
 }
 
 // Shows model 0 at the end of its animations
@@ -286,9 +286,9 @@ static void MarshalRoom_ShowModel0End(MarshalRoomWork *work) {
 
     FieldExpObj_SetActorHidden(work->expObj, 0, MODEL_0, FALSE);
     for (i = 0; i < 2; i++) {
-        anm = FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_0, i);
-        FieldExpObj_SetAnm(work->expObj, 0, MODEL_0, i, TRUE);
-        FieldExpObj_SetAnmFrame(work->expObj, 0, MODEL_0, i, FieldExpObjAnim_GetLastFrame(anm));
+        anm = FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_0, i);
+        FieldExpObj_SetAnim(work->expObj, 0, MODEL_0, i, TRUE);
+        FieldExpObj_SetAnimFrame(work->expObj, 0, MODEL_0, i, FieldExpObjAnim_GetLastFrame(anm));
     }
 }
 
@@ -299,9 +299,9 @@ static void MarshalRoom_ShowModel1End(MarshalRoomWork *work) {
 
     FieldExpObj_SetActorHidden(work->expObj, 0, MODEL_1, FALSE);
     for (i = 0; i < 3; i++) {
-        anm = FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_1, i);
-        FieldExpObj_SetAnm(work->expObj, 0, MODEL_1, i, TRUE);
-        FieldExpObj_SetAnmFrame(work->expObj, 0, MODEL_1, i, FieldExpObjAnim_GetLastFrame(anm));
+        anm = FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_1, i);
+        FieldExpObj_SetAnim(work->expObj, 0, MODEL_1, i, TRUE);
+        FieldExpObj_SetAnimFrame(work->expObj, 0, MODEL_1, i, FieldExpObjAnim_GetLastFrame(anm));
     }
 }
 
@@ -320,11 +320,11 @@ static void MarshalRoom_ShowModel3End(MarshalRoomWork *work) {
     FieldExpObjAnm *anm;
     fx32 frame;
 
-    anm = FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_3, 0);
-    FieldExpObj_SetAnm(work->expObj, 0, MODEL_3, 0, TRUE);
+    anm = FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_3, 0);
+    FieldExpObj_SetAnim(work->expObj, 0, MODEL_3, 0, TRUE);
     frame = FieldExpObjAnim_GetLastFrame(anm);
     FieldExpObj_SetActorHidden(work->expObj, 0, MODEL_3, FALSE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, MODEL_3, 0, frame);
+    FieldExpObj_SetAnimFrame(work->expObj, 0, MODEL_3, 0, frame);
 }
 
 static GameEvent *MarshalRoom_CreatePlatformEvent(GameSystem *gsys) {
@@ -335,7 +335,7 @@ static GameEvent *MarshalRoom_CreatePlatformEvent(GameSystem *gsys) {
     work->expObj = Field_GetExpObjSystem(field);
     work->field = field;
     work->player = FindFieldActor(Field_GetActorSystem(field), 0);
-    FldAct_SetAcmd(work->player, 100);
+    FieldActor_SetActionCommand(work->player, 100);
     SetActorFlag(work->player, 0x10);
     work->y = PLATFORM_TOP_Y;
     work->targetY = PLATFORM_BOTTOM_Y;
@@ -387,7 +387,7 @@ static GameEventReturnCode MarshalRoom_PlatformEvent(GameEvent *event, u32 *stat
         work->speed = FX_Mul(work->speed, 0x11a0);
         if (work->targetY >= work->y) {
             work->y = work->targetY;
-            GFL_SndSEPlay(SEQ_SE_SW_RENBU_04);
+            GFL_SoundSEPlay(SEQ_SE_SW_RENBU_04);
             *state = PLATFORM_STEP_BOUNCE;
         }
         MarshalRoom_SetPlatformY(work, work->y);
@@ -424,7 +424,7 @@ static void MarshalRoom_SetPlatformY(PlatformEventWork *work, fx32 y) {
     FieldExpObj_GetActorMatrixPtr(work->expObj, 0, MODEL_PLATFORM)->translation.y = y;
     pos = *GetMModelWPositionPtr(work->player);
     pos.y = y;
-    SetActorGPositionY(work->player, POS_TO_GRID(y));
+    SetActorGPositionY(work->player, POSITION_TO_GRID(y));
     SetActorWPositionValue(work->player, &pos);
 }
 

@@ -7,12 +7,12 @@
 // The file's name is a guess, from what it does: the ROM has no string for it. The function's name is swan's
 
 static const u8 DIRECTION_TO_RAIL_DIRECTION[] = {
-    [DIR_UP] = RAIL_DIR_UP,
-    [DIR_DOWN] = RAIL_DIR_DOWN,
-    [DIR_LEFT] = RAIL_DIR_LEFT,
-    [DIR_RIGHT] = RAIL_DIR_RIGHT,
+    [DIR_UP] = RAIL_DIRECTION_UP,
+    [DIR_DOWN] = RAIL_DIRECTION_DOWN,
+    [DIR_LEFT] = RAIL_DIRECTION_LEFT,
+    [DIR_RIGHT] = RAIL_DIRECTION_RIGHT,
 };
 
-u32 ConvDirToRailDir(u32 direction) {
+u32 ConvDirectionToRailDirection(u32 direction) {
     return DIRECTION_TO_RAIL_DIRECTION[direction];
 }

@@ -16,10 +16,10 @@
 static const u16 sMatchScoreMessages[] = { 8, 13, 18, 23, 28 };
 
 static void WorldTournamentSetup_SetEntrant(HeapID heapId, GameData *gameData, WorldTournamentSetupEntrant *dest,
-                                            const WbtEntrant *entrant);
+                                            const WorldTournamentEntrant *entrant);
 static void WorldTournamentSetup_SetMatches(WbtSystem *sys, WorldTournamentSetup *setup);
 static u8 WorldTournamentSetup_GetBillboardFace(u32 index);
-static void WorldTournamentSetup_LoadActorConfig(ArcTool *handle, u16 objCode, u8 *face, s16 *resIndex);
+static void WorldTournamentSetup_LoadActorConfig(ArcTool *handle, u16 objCode, u8 *face, s16 *resourceIndex);
 
 WorldTournamentSetup *WorldTournamentSetup_Create(HeapID heapId, GameSystem *gsys) {
     WorldTournamentSetup *setup = GFL_HeapAllocate(heapId, sizeof(WorldTournamentSetup), TRUE, "wbt_setup.c", 57);
@@ -27,13 +27,13 @@ WorldTournamentSetup *WorldTournamentSetup_Create(HeapID heapId, GameSystem *gsy
 
     setup->gsys = gsys;
     setup->mode = 0;
-    setup->tournamentName = GFL_StrBufCreate(40, heapId);
-    setup->styleName = GFL_StrBufCreate(40, heapId);
+    setup->tournamentName = GFL_StringBufCreate(40, heapId);
+    setup->styleName = GFL_StringBufCreate(40, heapId);
     for (i = 0; i < 8; i++) {
         WorldTournamentSetupEntrant *entrant = &setup->entrants[i];
 
-        entrant->name = GFL_StrBufCreate(16, heapId);
-        entrant->resIndex = 36;
+        entrant->name = GFL_StringBufCreate(16, heapId);
+        entrant->resourceIndex = 36;
         entrant->face = 2;
         entrant->gender = 0;
         entrant->rank = 1;
@@ -47,10 +47,10 @@ void WorldTournamentSetup_Free(WorldTournamentSetup *setup) {
     int i;
 
     for (i = 0; i < 8; i++) {
-        GFL_StrBufFree(setup->entrants[i].name);
+        GFL_StringBufFree(setup->entrants[i].name);
     }
-    GFL_StrBufFree(setup->tournamentName);
-    GFL_StrBufFree(setup->styleName);
+    GFL_StringBufFree(setup->tournamentName);
+    GFL_StringBufFree(setup->styleName);
     GFL_HeapFree(setup);
 }
 
@@ -61,13 +61,13 @@ void WorldTournamentSetup_Load(GameSystem *gsys, WbtSystem *sys, WorldTournament
     u32 round;
 
     for (i = 0; i < 8; i++) {
-        WorldTournamentSetup_SetEntrant(HEAPID_FIELDMAP, gameData, &setup->entrants[i],
+        WorldTournamentSetup_SetEntrant(HEAPID_FIELD_MAP, gameData, &setup->entrants[i],
                                         WorldTournamentSystem_GetEntrant(sys, i));
     }
     MATH_InitRand32(&rand, WorldTournamentSystem_GetSeed(sys));
     WorldTournamentSystem_PlayFirstRounds(sys, &rand);
     WorldTournamentSetup_SetMatches(sys, setup);
-    switch (WbtSystem_GetRound(sys)) {
+    switch (WorldTournamentSystem_GetRound(sys)) {
     default:
     case WORLD_TOURNAMENT_ROUND_PREVIEW:
         round = 0;
@@ -80,12 +80,12 @@ void WorldTournamentSetup_Load(GameSystem *gsys, WbtSystem *sys, WorldTournament
         break;
     }
     setup->mode = round;
-    WorldTournamentSystem_LoadTournamentName(sys, WbtSystem_GetTournament(sys), setup->tournamentName);
+    WorldTournamentSystem_LoadTournamentName(sys, WorldTournamentSystem_GetTournament(sys), setup->tournamentName);
     WorldTournamentStyle_LoadName(WorldTournamentSystem_GetStyle(sys), setup->styleName);
 }
 
 static void WorldTournamentSetup_SetEntrant(HeapID heapId, GameData *gameData, WorldTournamentSetupEntrant *dest,
-                                            const WbtEntrant *entrant) {
+                                            const WorldTournamentEntrant *entrant) {
     ArcTool *handle;
     u16 objCode;
 
@@ -95,8 +95,8 @@ static void WorldTournamentSetup_SetEntrant(HeapID heapId, GameData *gameData, W
     dest->gender = entrant->gender;
     WorldTournamentEntrant_GetName(entrant, dest->name);
     objCode = entrant->objCode;
-    handle = GFL_ArcSysCreateFileHandle(ARCID_MMODEL_TBL, heapId);
-    WorldTournamentSetup_LoadActorConfig(handle, objCode, &dest->face, &dest->resIndex);
+    handle = GFL_ArcSystemCreateFileHandle(ARCID_MMODEL_TBL, heapId);
+    WorldTournamentSetup_LoadActorConfig(handle, objCode, &dest->face, &dest->resourceIndex);
     GFL_ArcToolFree(handle);
 }
 
@@ -123,37 +123,40 @@ static u8 WorldTournamentSetup_GetBillboardFace(u32 index) {
     return FIELD_BILLBOARD_ANIM_SETS[index].animations[1]->face;
 }
 
-static void WorldTournamentSetup_LoadActorConfig(ArcTool *handle, u16 objCode, u8 *face, s16 *resIndex) {
+static void WorldTournamentSetup_LoadActorConfig(ArcTool *handle, u16 objCode, u8 *face, s16 *resourceIndex) {
     FieldActorConfig record;
     u32 offset = GetIndexOfObjID(objCode) * sizeof(FieldActorConfig) + 4;
 
     GFL_ArcToolReadRange(handle, 0, offset, sizeof(record), &record);
     *face = WorldTournamentSetup_GetBillboardFace(record.spriteControllerType);
-    *resIndex = record.rscIndices.resource1;
+    *resourceIndex = record.rscIndices.resource1;
 }
 
-WbtOv326Param *WbtSetup_CreateWinRecordParam(HeapID heapId, GameSystem *gsys, u16 *var) {
+WorldTournamentOv326Param *WorldTournamentSetup_CreateWinRecordParam(HeapID heapId, GameSystem *gsys, u16 *var) {
     GameData *gameData = GSYS_GetGameData(gsys);
-    WbtOv326Param *param = GFL_HeapAllocate(heapId, sizeof(WbtOv326Param), TRUE, "wbt_setup.c", 318);
+    WorldTournamentOv326Param *param =
+        GFL_HeapAllocate(heapId, sizeof(WorldTournamentOv326Param), TRUE, "wbt_setup.c", 318);
     int i;
 
     param->unk0 = 0;
-    param->save = GameData_GetWbtSave(gameData);
+    param->save = GameData_GetWorldTournamentSave(gameData);
     param->playerInfo = GetGameDataPlayerInfo(gameData);
-    for (i = 0; i < WBT_TOURNAMENT_COUNT; i++) {
-        param->open[i] = WbtTournament_IsOpen(gameData, WorldTournamentTournament_FromRecord(i));
+    for (i = 0; i < WORLD_TOURNAMENT_TOURNAMENT_COUNT; i++) {
+        param->open[i] = WorldTournamentTournament_IsOpen(gameData, WorldTournamentTournament_FromRecord(i));
     }
     param->closedWithXVar = var;
     return param;
 }
 
-void WorldTournamentSetup_FreeWinRecordParam(WbtOv326Param *param) {
+void WorldTournamentSetup_FreeWinRecordParam(WorldTournamentOv326Param *param) {
     GFL_HeapFree(param);
 }
 
-WbtOv326Param2 *WbtSetup_CreateDownloadParam(HeapID heapId, GameSystem *gsys, u32 mode, u16 *yesVar, u16 *slotVar) {
+WorldTournamentOv326Param2 *WorldTournamentSetup_CreateDownloadParam(HeapID heapId, GameSystem *gsys, u32 mode,
+                                                                     u16 *yesVar, u16 *slotVar) {
     GameData *gameData = GSYS_GetGameData(gsys);
-    WbtOv326Param2 *param = GFL_HeapAllocate(heapId, sizeof(WbtOv326Param2), TRUE, "wbt_setup.c", 390);
+    WorldTournamentOv326Param2 *param =
+        GFL_HeapAllocate(heapId, sizeof(WorldTournamentOv326Param2), TRUE, "wbt_setup.c", 390);
 
     param->gsys = gsys;
     param->mode = mode;
@@ -162,6 +165,6 @@ WbtOv326Param2 *WbtSetup_CreateDownloadParam(HeapID heapId, GameSystem *gsys, u3
     return param;
 }
 
-void WorldTournamentSetup_FreeDownloadParam(WbtOv326Param2 *param) {
+void WorldTournamentSetup_FreeDownloadParam(WorldTournamentOv326Param2 *param) {
     GFL_HeapFree(param);
 }

@@ -111,7 +111,7 @@ struct FieldPropPosition {
 };
 
 struct FieldPropInstance {
-    u32 resIndex;
+    u32 resourceIndex;
     FieldPropPosition pos;
 };
 
@@ -218,7 +218,7 @@ void FieldPropSystem_DrawAllHandles(FieldPropSystem *system);
 void FieldPropSystem_UnlinkChunk(FieldPropSystem *system, FieldChunk *chunk);
 s32 FieldPropSystem_InstantiateProps(FieldPropSystem *system, FieldChunk *chunk, const FieldPropSourceInfo *infos,
                                      s32 count);
-BOOL FieldPropSystem_CheckCreateDoorRequest(FieldPropSystem *system, u32 resId, VecFx32 *position, u32 *resIndex);
+BOOL FieldPropSystem_CheckCreateDoorRequest(FieldPropSystem *system, u32 resId, VecFx32 *position, u32 *resourceIndex);
 void FieldPropSystem_InstantiateFromInfo(FieldPropSystem *system, FieldChunk *chunk, const FieldPropSourceInfo *info,
                                          u32 propIndex);
 void FieldPropSystem_FreeResourceInstances(FieldPropSystem *system, FieldPropResBank *bank);

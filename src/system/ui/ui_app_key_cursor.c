@@ -107,11 +107,11 @@ void KeyCursor_Update(KeyCursor *cursor, PrintStream *stream, BmpWin *window) {
         if (pressed) {
             cursor->showWhenDone = FALSE;
             cursor->erased = TRUE;
-            KeyCursor_Erase(cursor, BmpWin_GetBitmap(window), cursor->bgColor);
-            BmpWin_FlushChar(window);
+            KeyCursor_Erase(cursor, BmpWindow_GetBitmap(window), cursor->bgColor);
+            BmpWindow_FlushChar(window);
         } else if (cursor->erased == FALSE) {
-            KeyCursor_Draw(cursor, BmpWin_GetBitmap(window), cursor->bgColor);
-            BmpWin_FlushChar(window);
+            KeyCursor_Draw(cursor, BmpWindow_GetBitmap(window), cursor->bgColor);
+            BmpWindow_FlushChar(window);
         }
         break;
     case PRINT_STREAM_RUNNING:
@@ -131,11 +131,11 @@ BOOL KeyCursor_UpdateWait(KeyCursor *cursor, BmpWin *window) {
     }
 
     if (pressed) {
-        KeyCursor_Erase(cursor, BmpWin_GetBitmap(window), cursor->bgColor);
+        KeyCursor_Erase(cursor, BmpWindow_GetBitmap(window), cursor->bgColor);
     } else {
-        KeyCursor_Draw(cursor, BmpWin_GetBitmap(window), cursor->bgColor);
+        KeyCursor_Draw(cursor, BmpWindow_GetBitmap(window), cursor->bgColor);
     }
-    BmpWin_FlushChar(window);
+    BmpWindow_FlushChar(window);
     return pressed;
 }
 

@@ -141,7 +141,8 @@ GameEvent *EventEncounterEffectCutin_Create26(GameSystem *gsys, Field *field, u3
 GameEvent *EventEncounterEffectCutin_Create(GameSystem *gsys, Field *field, u32 selection, u32 param) {
     EncounterCutinWork *work;
 
-    work = EncounterEffect_AllocWorkArea(Field_GetEncEff(GSYS_GetField(gsys)), sizeof(EncounterCutinWork), 0x50);
+    work =
+        EncounterEffect_AllocWorkArea(Field_GetEncounterEffect(GSYS_GetField(gsys)), sizeof(EncounterCutinWork), 0x50);
     work->flashes = 0;
     work->selection = selection;
     work->param = param;
@@ -156,7 +157,7 @@ GameEventReturnCode EventEncounterEffectCutin_Callback(GameEvent *event, u32 *st
 
     gsys = GameEvent_GetGameSystem(event);
     field = GSYS_GetField(gsys);
-    work = EncounterEffect_GetWorkArea(Field_GetEncEff(field));
+    work = EncounterEffect_GetWorkArea(Field_GetEncounterEffect(field));
 
     switch (*state) {
     case STEP_START_FLASH:

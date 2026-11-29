@@ -130,7 +130,7 @@ void GFLAppInit(void) {
     }
 
     initTableArea(0);
-    GFL_ArcSysInit(NARC_PATH_LIST, ARC_PATH_COUNT);
+    GFL_ArcSystemInit(NARC_PATH_LIST, ARC_PATH_COUNT);
     GFL_HIDInit(0, 0);
     if (OS_GetConsoleType() & CONSOLE_TYPE_DEBUG_MASK) {
         GFL_DebugSetVerboseAssertHandlers();
@@ -138,13 +138,15 @@ void GFLAppInit(void) {
         GFL_DebugSetAssertHandlers(NULL, NULL, finishFunction);
     }
     GFL_OvlManagerInit(0, 20, 4, 4);
-    GCTX_ProcMgrInit(0);
+    GCTX_ProcManagerInit(0);
 
     sWork = GFL_HeapAllocate(0, sizeof(GFLUseWork), FALSE, "gfl_use.c", 301);
-    sWork->hblankTCBWork = GFL_HeapAllocate(0, GFL_TCBMgrCalcAllocSize(HBLANK_TCB_COUNT), FALSE, "gfl_use.c", 303);
-    sWork->hblankTCBManager = GFL_TCBMgrCreate(HBLANK_TCB_COUNT, sWork->hblankTCBWork);
-    sWork->vblankTCBWork = GFL_HeapAllocate(0, GFL_TCBMgrCalcAllocSize(VBLANK_TCB_COUNT), FALSE, "gfl_use.c", 306);
-    sWork->vblankTCBManager = GFL_TCBMgrCreate(VBLANK_TCB_COUNT, sWork->vblankTCBWork);
+    sWork->hblankTCBWork =
+        GFL_HeapAllocate(0, GFL_TCBManagerCalculationAllocSize(HBLANK_TCB_COUNT), FALSE, "gfl_use.c", 303);
+    sWork->hblankTCBManager = GFL_TCBManagerCreate(HBLANK_TCB_COUNT, sWork->hblankTCBWork);
+    sWork->vblankTCBWork =
+        GFL_HeapAllocate(0, GFL_TCBManagerCalculationAllocSize(VBLANK_TCB_COUNT), FALSE, "gfl_use.c", 306);
+    sWork->vblankTCBManager = GFL_TCBManagerCreate(VBLANK_TCB_COUNT, sWork->vblankTCBWork);
 
     GFL_FadeCreate(0);
     mainBackupSystemInit(7, showSavegameMainError, showSavegameAltError);
@@ -153,14 +155,14 @@ void GFLAppInit(void) {
     GFL_RandomInit();
     sVBlankCount = 0;
     GFL_VBlankResetCallback();
-    GFL_SndSetVolumeControlCallbacks();
+    GFL_SoundSetVolumeControlCallbacks();
     GFL_FadeSetUpdateFreq(2);
 }
 
 void GFLAppUpdate(void) {
     GCTX_HIDUpdate();
     NetDefine_Update();
-    GCTX_ProcMgrUpdate();
+    GCTX_ProcManagerUpdate();
     RTCCache_Update();
 }
 
@@ -168,11 +170,11 @@ void GflUse_NoOpFrameHook(void) {
 }
 
 void GFL_HBlankTCBUpdate(void) {
-    GFL_TCBMgrUpdate(sWork->hblankTCBManager);
+    GFL_TCBManagerUpdate(sWork->hblankTCBManager);
 }
 
-TCB *GFL_HBlankTCBAdd(TCBFunc func, void *data, u32 priority) {
-    return GFL_TCBMgrAddTask(sWork->hblankTCBManager, func, data, priority);
+TCB *GFL_HBlankTCBAdd(TCBFunction func, void *data, u32 priority) {
+    return GFL_TCBManagerAddTask(sWork->hblankTCBManager, func, data, priority);
 }
 
 void GFL_VBlankExecCallback(void) {
@@ -196,18 +198,18 @@ void GFL_VBlankResetCallback(void) {
 }
 
 void GFL_VBlankUpdate(void) {
-    GFL_TCBMgrUpdate(sWork->vblankTCBManager);
-    GFL_BGSysUpdate();
+    GFL_TCBManagerUpdate(sWork->vblankTCBManager);
+    GFL_BGSystemUpdate();
     DMAVBlank_Update();
     GFL_FadeUpdate();
     sVBlankCount++;
 }
 
-TCB *GFL_VBlankTCBAdd(TCBFunc func, void *data, u32 priority) {
-    return GFL_TCBMgrAddTask(sWork->vblankTCBManager, func, data, priority);
+TCB *GFL_VBlankTCBAdd(TCBFunction func, void *data, u32 priority) {
+    return GFL_TCBManagerAddTask(sWork->vblankTCBManager, func, data, priority);
 }
 
-TCBManager *GFL_VBlankGetTCBMgr(void) {
+TCBManager *GFL_VBlankGetTCBManager(void) {
     return sWork->vblankTCBManager;
 }
 
@@ -231,7 +233,7 @@ u32 GFL_RandomLCAlt(u32 max) {
     return (u32)(((context->x >> 32) * max) >> 32);
 }
 
-const char *GFL_ArcSysGetResourcePath(u32 arcId) {
+const char *GFL_ArcSystemGetResourcePath(u32 arcId) {
     return NARC_PATH_LIST[arcId];
 }
 
@@ -256,11 +258,11 @@ void GFL_SoundSetMaxVol(void *work) {
     NNS_SndSetMasterVolume(127);
 }
 
-void GFL_SndSetVolumeControlCallbacks(void) {
+void GFL_SoundSetVolumeControlCallbacks(void) {
     GCTX_HIDSetLidCallbacks(GFL_SoundMute, GFL_SoundSetMaxVol, NULL);
 }
 
-BOOL GFL_SndIsVolumeControlCallbackSet(void) {
+BOOL GFL_SoundIsVolumeControlCallbackSet(void) {
     if (GCTX_HIDGetLidCloseCallback() == GFL_SoundMute) {
         return TRUE;
     }

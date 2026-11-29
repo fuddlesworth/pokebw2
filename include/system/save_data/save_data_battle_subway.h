@@ -11,64 +11,64 @@
 // The Battle Subway's save blocks (save_control.h's SAVE_BLOCK_BSUBWAY_*): the current play, the scores, which
 // include the Battle Points, and block 0x3a
 
-#define BSUBWAY_WIFI_RANK_MAX 10
+#define BATTLE_SUBWAY_WIFI_RANK_MAX 10
 #define BATTLE_SUBWAY_WIFI_ROOM_MAX 200
 #define BATTLE_SUBWAY_WIFI_PLAYER_MAX 7
 #define BATTLE_SUBWAY_WIFI_LEADER_MAX 30
 #define BATTLE_SUBWAY_BATTLE_POINTS_MAX 9999
 // The play modes the scores are kept for
-#define BSUBWAY_SCORE_MODE_MAX 9
+#define BATTLE_SUBWAY_SCORE_MODE_MAX 9
 
 // The play modes, a playMode: the kinds of train of the normal line, the Wi-Fi train, and those of the super line
 enum {
-    BSUBWAY_MODE_SINGLE,
-    BSUBWAY_MODE_DOUBLE,
-    // A multi train with one of the partners of BsubwayScr_CreatePartners
-    BSUBWAY_MODE_MULTI,
+    BATTLE_SUBWAY_MODE_SINGLE,
+    BATTLE_SUBWAY_MODE_DOUBLE,
+    // A multi train with one of the partners of BattleSubwayScript_CreatePartners
+    BATTLE_SUBWAY_MODE_MULTI,
     // A multi train with a partner over the wireless network
-    BSUBWAY_MODE_COMM_MULTI,
-    BSUBWAY_MODE_WIFI,
-    BSUBWAY_MODE_SUPER_SINGLE,
-    BSUBWAY_MODE_SUPER_DOUBLE,
-    BSUBWAY_MODE_SUPER_MULTI,
-    BSUBWAY_MODE_SUPER_COMM_MULTI,
+    BATTLE_SUBWAY_MODE_COMM_MULTI,
+    BATTLE_SUBWAY_MODE_WIFI,
+    BATTLE_SUBWAY_MODE_SUPER_SINGLE,
+    BATTLE_SUBWAY_MODE_SUPER_DOUBLE,
+    BATTLE_SUBWAY_MODE_SUPER_MULTI,
+    BATTLE_SUBWAY_MODE_SUPER_COMM_MULTI,
 };
 
 // The values of the current play, which BSubwayPlayData_GetData reads and BSubwayPlayData_SetData sets
 enum {
-    BSUBWAY_PLAY_MODE,
-    BSUBWAY_PLAY_ROUND,
+    BATTLE_SUBWAY_PLAY_MODE,
+    BATTLE_SUBWAY_PLAY_ROUND,
     BATTLE_SUBWAY_PLAY_WIFI_DOWN,
     BATTLE_SUBWAY_PLAY_WIFI_TURN,
     BATTLE_SUBWAY_PLAY_WIFI_DAMAGE,
-    BSUBWAY_PLAY_MEMBER_SLOTS,
-    BSUBWAY_PLAY_PARTNER_CONFIG,
-    BSUBWAY_PLAY_PARTNER_RENTAL_ITEM,
-    BSUBWAY_PLAY_TRAINER_NOS,
-    BSUBWAY_PLAY_PARTNER_INDEX,
-    BSUBWAY_PLAY_USE_BATTLE_BOX,
-    BSUBWAY_PLAY_WIFI_RANKED_CHALLENGE,
+    BATTLE_SUBWAY_PLAY_MEMBER_SLOTS,
+    BATTLE_SUBWAY_PLAY_PARTNER_CONFIG,
+    BATTLE_SUBWAY_PLAY_PARTNER_RENTAL_ITEM,
+    BATTLE_SUBWAY_PLAY_TRAINER_NOS,
+    BATTLE_SUBWAY_PLAY_PARTNER_INDEX,
+    BATTLE_SUBWAY_PLAY_USE_BATTLE_BOX,
+    BATTLE_SUBWAY_PLAY_WIFI_RANKED_CHALLENGE,
 };
 
 // Known score-flag IDs, separate from the play modes and flag operations.
 enum {
-    BSUBWAY_SCORE_FLAG_WIFI_RESULTS_PENDING = 1,
-    BSUBWAY_SCORE_FLAG_PARTNER_INTRO_SEEN = 10,
-    BSUBWAY_SCORE_FLAG_SINGLE_CLEARED = 4,
-    BSUBWAY_SCORE_FLAG_DOUBLE_CLEARED = 5,
-    BSUBWAY_SCORE_FLAG_MULTI_CLEARED = 6,
-    BSUBWAY_SCORE_FLAG_SUPER_SINGLE_CLEARED = 7,
-    BSUBWAY_SCORE_FLAG_SUPER_DOUBLE_CLEARED = 8,
-    BSUBWAY_SCORE_FLAG_SUPER_MULTI_CLEARED = 9,
+    BATTLE_SUBWAY_SCORE_FLAG_WIFI_RESULTS_PENDING = 1,
+    BATTLE_SUBWAY_SCORE_FLAG_PARTNER_INTRO_SEEN = 10,
+    BATTLE_SUBWAY_SCORE_FLAG_SINGLE_CLEARED = 4,
+    BATTLE_SUBWAY_SCORE_FLAG_DOUBLE_CLEARED = 5,
+    BATTLE_SUBWAY_SCORE_FLAG_MULTI_CLEARED = 6,
+    BATTLE_SUBWAY_SCORE_FLAG_SUPER_SINGLE_CLEARED = 7,
+    BATTLE_SUBWAY_SCORE_FLAG_SUPER_DOUBLE_CLEARED = 8,
+    BATTLE_SUBWAY_SCORE_FLAG_SUPER_MULTI_CLEARED = 9,
 };
 
 // What BSubwayScoreData_SetFlag does with a flag of the scores
 enum {
-    BSUBWAY_FLAG_GET,
-    BSUBWAY_FLAG_SET,
-    BSUBWAY_FLAG_RESET,
+    BATTLE_SUBWAY_FLAG_GET,
+    BATTLE_SUBWAY_FLAG_SET,
+    BATTLE_SUBWAY_FLAG_RESET,
     // Adds 1 to the count of BSubwayScoreData_SetWifiLoseCount
-    BSUBWAY_FLAG_INC,
+    BATTLE_SUBWAY_FLAG_INC,
 };
 
 // Block 0x38: the play the player saved in the middle of
@@ -103,9 +103,9 @@ struct BSubwayScoreData {
     u8 wifiRank;
     u32 flags;
     // By play mode: the current streak, the longest one, and a count that starts at 1 once the mode is played
-    u16 streaks[BSUBWAY_SCORE_MODE_MAX];
-    u16 maxStreaks[BSUBWAY_SCORE_MODE_MAX];
-    u16 stages[BSUBWAY_SCORE_MODE_MAX];
+    u16 streaks[BATTLE_SUBWAY_SCORE_MODE_MAX];
+    u16 maxStreaks[BATTLE_SUBWAY_SCORE_MODE_MAX];
+    u16 stages[BATTLE_SUBWAY_SCORE_MODE_MAX];
     u16 wifiScore;
     // Never accessed: the block is cleared and copied whole
     u8 padding40[4];
@@ -131,7 +131,7 @@ typedef struct {
     u8 : 6;
     u8 trainerClass;
     u16 message[4];
-    u16 winWords[4];
+    u16 windowWords[4];
     u16 loseWords[4];
     // The server's result, which an upload sets to the Wi-Fi score
     u16 result;
@@ -159,7 +159,7 @@ typedef struct {
     // The day the rooms were cleared on, packed as year, month, day and week bytes
     u32 date;
     // A bit for each room of each rank that was cleared on that day
-    u8 roomFlags[BSUBWAY_WIFI_RANK_MAX * BATTLE_SUBWAY_WIFI_ROOM_MAX / 8];
+    u8 roomFlags[BATTLE_SUBWAY_WIFI_RANK_MAX * BATTLE_SUBWAY_WIFI_ROOM_MAX / 8];
     u8 hasPlayers;
     u8 hasLeaders;
     u8 playerRoom;
@@ -206,12 +206,13 @@ BOOL BSubwayScoreData_SetFlag(BSubwayScoreData *score, int id, u32 op);
 void BSubwayScoreData_IncWifiRank(BSubwayScoreData *score);
 void BSubwayScoreData_DecWifiRank(BSubwayScoreData *score);
 u32 BSubwayScoreData_GetWifiRank(BSubwayScoreData *score);
-// Resets or counts the Wi-Fi plays lost in a row (BSUBWAY_FLAG_RESET or BSUBWAY_FLAG_INC), and returns the count
+// Resets or counts the Wi-Fi plays lost in a row (BATTLE_SUBWAY_FLAG_RESET or BATTLE_SUBWAY_FLAG_INC), and returns the
+// count
 u32 BSubwayScoreData_SetWifiLoseCount(BSubwayScoreData *score, u32 op);
 void BSubwayScoreData_SetTeam(BSubwayScoreData *score, u32 flag, const void *team);
 void BSubwayScoreData_GetTeam(BSubwayScoreData *score, u32 flag, void *team);
 // Scores a Wi-Fi play from its rounds and its record
-void BSubwayScoreData_CalcWifiScore(BSubwayScoreData *score, BSubwayPlayData *play);
+void BSubwayScoreData_CalculationWifiScore(BSubwayScoreData *score, BSubwayPlayData *play);
 u16 BSubwayScoreData_GetWifiScore(BSubwayScoreData *score);
 u8 BSubwayScoreData_GetWifiScoreRounds(BSubwayScoreData *score);
 

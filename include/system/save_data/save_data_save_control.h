@@ -52,9 +52,9 @@ enum {
     SAVE_BLOCK_HIGH_LINK,
     SAVE_BLOCK_POKEDEX,
     SAVE_BLOCK_ENCOUNTER,
-    SAVE_BLOCK_BSUBWAY_PLAY,
-    SAVE_BLOCK_BSUBWAY_SCORE,
-    SAVE_BLOCK_BSUBWAY_3A,
+    SAVE_BLOCK_BATTLE_SUBWAY_PLAY,
+    SAVE_BLOCK_BATTLE_SUBWAY_SCORE,
+    SAVE_BLOCK_BATTLE_SUBWAY_3A,
     SAVE_BLOCK_RECORD,
     SAVE_BLOCK_SYMBOL,
     SAVE_BLOCK_SURVEY,
@@ -74,17 +74,17 @@ enum {
 
 // The extra saves, each of one block. Only the Hall of Fame has a backup copy
 typedef enum {
-    SAVE_EXTRA_ID_BATTLE_REC_0,
-    SAVE_EXTRA_ID_BATTLE_REC_1,
-    SAVE_EXTRA_ID_BATTLE_REC_2,
-    SAVE_EXTRA_ID_BATTLE_REC_3,
+    SAVE_EXTRA_ID_BATTLE_RECORD_0,
+    SAVE_EXTRA_ID_BATTLE_RECORD_1,
+    SAVE_EXTRA_ID_BATTLE_RECORD_2,
+    SAVE_EXTRA_ID_BATTLE_RECORD_3,
     SAVE_EXTRA_ID_CGEAR_PICTURE,
     SAVE_EXTRA_ID_BATTLE_EXAMINATION,
-    SAVE_EXTRA_ID_MUSICAL_DIST,
+    SAVE_EXTRA_ID_MUSICAL_DISTRIBUTION,
     SAVE_EXTRA_ID_POKEDEX_SKIN,
     SAVE_EXTRA_ID_HALL_OF_FAME,
     // Eight films
-    SAVE_EXTRA_ID_POKEWOOD_0,
+    SAVE_EXTRA_ID_POKESTAR_0,
     // Three downloaded tournaments
     SAVE_EXTRA_ID_TOURNAMENT_0 = 17,
     SAVE_EXTRA_ID_TOURNAMENT_1,
@@ -130,7 +130,7 @@ SaveControl *SaveControl_Create(HeapID heapId);
 SaveControl *SaveControl_GetInstance(void);
 // Frees the save data and its control
 void SaveControl_Free(void);
-EncountSave *SaveControl_GetEncountSave(SaveControl *save);
+EncountSave *SaveControl_GetEncounterSave(SaveControl *save);
 u32 SaveControl_LoadExtraBlock(SaveControl *save, u32 block, HeapID heapId, void *buffer, u32 size);
 // The save data Game Sync uploads, and its size
 void *SaveControl_GetUploadData(SaveControl *save, u32 *size);
@@ -143,13 +143,13 @@ void *PokedexSkinSave_GetChars(PokedexSkinSave *block);
 void *PokedexSkinSave_GetPalette(PokedexSkinSave *block);
 BOOL PokedexSkinSave_IsValid(PokedexSkinSave *block);
 // Reads the downloaded musical's save block (6) into a new work, its archive and the archive's size, and frees it
-MusicalDistWork *MusicalDist_Load(GameData *gameData, HeapID heapId);
-void MusicalDist_Free(MusicalDistWork *work);
-void *MusicalDist_GetData(MusicalDistWork *work);
-u32 MusicalDist_GetDataSize(MusicalDistWork *work);
+MusicalDistWork *MusicalDistribution_Load(GameData *gameData, HeapID heapId);
+void MusicalDistribution_Free(MusicalDistWork *work);
+void *MusicalDistribution_GetData(MusicalDistWork *work);
+u32 MusicalDistribution_GetDataSize(MusicalDistWork *work);
 // Imports a downloaded musical, a step a frame until it returns TRUE
-MusicalDistWork *MusicalDist_StartWrite(GameData *gameData, void *data, u32 size, HeapID heapId);
-BOOL MusicalDist_WriteStep(MusicalDistWork *work);
+MusicalDistWork *MusicalDistribution_StartWrite(GameData *gameData, void *data, u32 size, HeapID heapId);
+BOOL MusicalDistribution_WriteStep(MusicalDistWork *work);
 void *getAddressOfExtraSaveBlk(SaveControl *save, u32 extraId, u32 block);
 void freeIntermediateSaveExtraBlksAfterLoad2(SaveControl *save, u32 block);
 u32 SaveControl_GetStatus(SaveControl *save);
@@ -177,21 +177,21 @@ u16 TrainerGameInfo_GetSurveyAnswer(TrainerGameInfoSave *info, u8 index);
 // Adds to a survey question's count, up to 0xffff
 void TrainerGameInfo_AddSurveyCount(TrainerGameInfoSave *info, u8 index, u16 count);
 // Poké Transfer's high score, 28 bits
-u32 TrainerGameInfo_GetPalParkHighScore(TrainerGameInfoSave *info);
-void TrainerGameInfo_SetPalParkHighScore(TrainerGameInfoSave *info, u32 score);
+u32 TrainerGameInfo_GetPaletteParkHighScore(TrainerGameInfoSave *info);
+void TrainerGameInfo_SetPaletteParkHighScore(TrainerGameInfoSave *info, u32 score);
 // How the last Poké Transfer session ended, 4 bits, which the Poké Transfer Lab's scripts react to: Pokémon were
 // transferred, with a new high score, or none; the connection failed, before or after some were; or the player quit,
 // which is also the value set when the session starts
 enum {
-    PAL_PARK_RESULT_TRANSFERRED,
-    PAL_PARK_RESULT_HIGH_SCORE,
-    PAL_PARK_RESULT_NONE_TRANSFERRED,
-    PAL_PARK_RESULT_ERROR,
-    PAL_PARK_RESULT_CANCELED,
-    PAL_PARK_RESULT_ERROR_AFTER_TRANSFER,
+    PALETTE_PARK_RESULT_TRANSFERRED,
+    PALETTE_PARK_RESULT_HIGH_SCORE,
+    PALETTE_PARK_RESULT_NONE_TRANSFERRED,
+    PALETTE_PARK_RESULT_ERROR,
+    PALETTE_PARK_RESULT_CANCELED,
+    PALETTE_PARK_RESULT_ERROR_AFTER_TRANSFER,
 };
-u8 TrainerGameInfo_GetPalParkResult(TrainerGameInfoSave *info);
-void TrainerGameInfo_SetPalParkResult(TrainerGameInfoSave *info, u8 result);
+u8 TrainerGameInfo_GetPaletteParkResult(TrainerGameInfoSave *info);
+void TrainerGameInfo_SetPaletteParkResult(TrainerGameInfoSave *info, u8 result);
 u32 getCash(TrainerGameInfoSave *info);
 u32 addCashToTotal(TrainerGameInfoSave *info, u32 amount);
 // Stops at 0
@@ -213,12 +213,12 @@ void SymbolSave_AddPokemon(AreaNPCSave *npcData, u16 species, u16 move, u8 sex, 
 
 // Returns a pointer to one of the save's blocks
 void *SaveControl_GetBlockPtr(SaveControl *save, u32 block);
-u32 BattleRec_IsSlotValid(SaveControl *save, HeapID heapId, u32 *result, u32 slot);
-u32 BattleRec_FinishAndSaveSlot(GameData *gameData, HeapID heapId, u32 modeIndex, u32 counter, u32 slot, u16 *seq,
-                                u16 *saveSeq);
-u32 BattleRec_IsVersionSupported(u8 version);
-void BattleRec_LoadToolOverlay(void);
-void BattleRec_UnloadToolOverlay(void);
+u32 BattleRecord_IsSlotValid(SaveControl *save, HeapID heapId, u32 *result, u32 slot);
+u32 BattleRecord_FinishAndSaveSlot(GameData *gameData, HeapID heapId, u32 modeIndex, u32 counter, u32 slot, u16 *seq,
+                                   u16 *saveSequence);
+u32 BattleRecord_IsVersionSupported(u8 version);
+void BattleRecord_LoadToolOverlay(void);
+void BattleRecord_UnloadToolOverlay(void);
 
 // Save block 0x45, which swan calls the key data. It keeps the Black Tower's and White Treehollow's progress, and the
 // Trainers there that have been defeated (CheckTrainerAlreadyDefeated)
@@ -310,29 +310,29 @@ DreamRadarSave *GetDreamRadarSaveBlock(SaveControl *save);
 JoinAvenueSave *SaveControl_GetJoinAvenue(SaveControl *save);
 EventWork *getConstDataBlock(SaveControl *save);
 PokeDexSave *getPokedexSaveAddress(SaveControl *save);
-PokeParty *SaveControl_GetPokePartySave(SaveControl *save);
+PokeParty *SaveControl_GetPokemonPartySave(SaveControl *save);
 WorldTradeData *SaveControl_GetWorldTradeData(SaveControl *save);
 DreamWorldSave *getDreamWorldStuffAddress(SaveControl *save);
 HighLinkSave *getHighLinkBlockAddress(SaveControl *save);
-FunfestSave *FestRecords_GetFromSave(SaveControl *save);
-// The Funfest mission records of FestRecords_GetFromSave's block: missions hosted, joined and completed, the most
+FunfestSave *FunfestRecords_GetFromSave(SaveControl *save);
+// The Funfest mission records of FunfestRecords_GetFromSave's block: missions hosted, joined and completed, the most
 // participants and the best score
-u16 FestRecords_GetHosted(FunfestSave *save);
-u16 FestRecords_GetJoined(FunfestSave *save);
+u16 FunfestRecords_GetHosted(FunfestSave *save);
+u16 FunfestRecords_GetJoined(FunfestSave *save);
 // Count one more mission hosted and joined, up to 9999, and return the new count
-u16 FestRecords_AddHosted(FunfestSave *records);
-u16 FestRecords_AddJoined(FunfestSave *records);
-u16 FestRecords_GetCompleted(FunfestSave *save);
-u8 FestRecords_GetMostParticipants(FunfestSave *save);
-u16 FestRecords_GetTopScores(FunfestSave *save);
-// A Funfest mission's record in FestRecords_GetFromSave's block, by the mission's index, which is 0 for an index past
-// the missions: a 14-bit count, another count, the highest level cleared (0 to 4) and whether the mission is new, which
-// FestRecords_ClearMissionNew clears
-u16 FestRecords_GetMissionCount(FunfestSave *records, u8 mission);
-u16 FestRecords_GetMissionBest(FunfestSave *records, u8 mission);
-u32 FestRecords_GetMissionLevel(FunfestSave *records, u8 mission);
-BOOL FestRecords_IsMissionNew(FunfestSave *records, u8 mission);
-void FestRecords_ClearMissionNew(FunfestSave *records, u8 mission);
+u16 FunfestRecords_AddHosted(FunfestSave *records);
+u16 FunfestRecords_AddJoined(FunfestSave *records);
+u16 FunfestRecords_GetCompleted(FunfestSave *save);
+u8 FunfestRecords_GetMostParticipants(FunfestSave *save);
+u16 FunfestRecords_GetTopScores(FunfestSave *save);
+// A Funfest mission's record in FunfestRecords_GetFromSave's block, by the mission's index, which is 0 for an index
+// past the missions: a 14-bit count, another count, the highest level cleared (0 to 4) and whether the mission is new,
+// which FunfestRecords_ClearMissionNew clears
+u16 FunfestRecords_GetMissionCount(FunfestSave *records, u8 mission);
+u16 FunfestRecords_GetMissionBest(FunfestSave *records, u8 mission);
+u32 FunfestRecords_GetMissionLevel(FunfestSave *records, u8 mission);
+BOOL FunfestRecords_IsMissionNew(FunfestSave *records, u8 mission);
+void FunfestRecords_ClearMissionNew(FunfestSave *records, u8 mission);
 KeyInfoSave *getKeyInfoSaveBlk(SaveControl *save);
 // Whether a key system key is unlocked
 BOOL KeyInfo_IsKeyUnlocked(KeyInfoSave *keyInfo, u32 key);

@@ -33,7 +33,7 @@ struct IrcAppBar {
     CellActor *actors[ACTOR_COUNT];
     u8 unk24[0xc];
     u32 palRes;
-    u32 charRes;
+    u32 charResource;
     u32 cellRes;
     u32 bg;
     u32 unk40;
@@ -78,23 +78,23 @@ IrcAppBar *IrcAppBar_Create(u32 unused0, CellActorUnit *unit, u8 bg, u8 palette,
         surface = 0;
     }
     IrcAppBar_LoadObjResource(bar, vramType, surface, unused5, palette, objPalette, heapId);
-    bar->res = AppTaskMenuRes_Create(bg, palette, font, queue, heapId);
-    IrcAppBar_CreateActor(bar, unit, unused0, isSub, GFL_BGSysGetBGPriority(bg), heapId);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_COMPAT_MENU, heapId);
+    bar->res = AppTaskMenuResource_Create(bg, palette, font, queue, heapId);
+    IrcAppBar_CreateActor(bar, unit, unused0, isSub, GFL_BGSystemGetBGPriority(bg), heapId);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_COMPAT_MENU, heapId);
     MI_CpuFill8(&item, 0, sizeof(AppTaskMenuItem));
     item.color = 0x39e3;
-    item.str = GFL_MsgDataLoadStrbufNew(msgData, IrCompatMenu_Text_Cancel);
+    item.str = GFL_MessageDataLoadStringBufferNew(msgData, IrCompatMenu_Text_Cancel);
     item.type = APP_TASKMENU_ITEM_RETURN;
-    bar->win = AppTaskMenuWin_Create(bar->res, &item, 19, 21, 13, heapId);
-    GFL_StrBufFree(item.str);
-    GFL_MsgDataFree(msgData);
+    bar->win = AppTaskMenuWindow_Create(bar->res, &item, 19, 21, 13, heapId);
+    GFL_StringBufFree(item.str);
+    GFL_MessageDataFree(msgData);
     return bar;
 }
 
 void IrcAppBar_Free(IrcAppBar *bar) {
-    AppTaskMenuWin_Free(bar->win);
+    AppTaskMenuWindow_Free(bar->win);
     IrcAppBar_FreeActors(bar);
-    AppTaskMenuRes_Free(bar->res);
+    AppTaskMenuResource_Free(bar->res);
     IrcAppBar_FreeObjResource(bar);
     GFL_HeapFree(bar);
 }
@@ -104,16 +104,16 @@ void IrcAppBar_Update(IrcAppBar *bar) {
         switch (bar->state) {
         case STATE_WAIT_TOUCH:
             bar->result = -1;
-            if (AppTaskMenuWin_IsTouched(bar->win)) {
-                GFL_SndSEPlay(SEQ_SE_CANCEL1);
-                AppTaskMenuWin_SetFlashing(bar->win, TRUE);
+            if (AppTaskMenuWindow_IsTouched(bar->win)) {
+                GFL_SoundSEPlay(SEQ_SE_CANCEL1);
+                AppTaskMenuWindow_SetFlashing(bar->win, TRUE);
                 bar->state = STATE_FLASH;
             }
             break;
         case STATE_FLASH:
-            if (AppTaskMenuWin_IsFlashFinished(bar->win)) {
-                AppTaskMenuWin_ResetFlash(bar->win);
-                AppTaskMenuWin_SetActive(bar->win, FALSE);
+            if (AppTaskMenuWindow_IsFlashFinished(bar->win)) {
+                AppTaskMenuWindow_ResetFlash(bar->win);
+                AppTaskMenuWindow_SetActive(bar->win, FALSE);
                 bar->state = STATE_PRESSED;
             }
             break;
@@ -121,7 +121,7 @@ void IrcAppBar_Update(IrcAppBar *bar) {
             bar->result = 1;
             break;
         }
-        AppTaskMenuWin_Update(bar->win);
+        AppTaskMenuWindow_Update(bar->win);
     }
 }
 
@@ -137,8 +137,8 @@ BOOL IrcAppBar_IsPressed(IrcAppBar *bar) {
 }
 
 void IrcAppBar_Reset(IrcAppBar *bar) {
-    AppTaskMenuWin_ResetFlash(bar->win);
-    AppTaskMenuWin_SetActive(bar->win, FALSE);
+    AppTaskMenuWindow_ResetFlash(bar->win);
+    AppTaskMenuWindow_SetActive(bar->win, FALSE);
     bar->state = STATE_WAIT_TOUCH;
 }
 
@@ -151,7 +151,7 @@ BOOL IrcAppBar_IsPressedOrDone(IrcAppBar *bar) {
 
 void IrcAppBar_SetVisible(IrcAppBar *bar, BOOL visible) {
     bar->active = visible;
-    GFL_BGSysSetBGEnabled(bar->bg, visible);
+    GFL_BGSystemSetBGEnabled(bar->bg, visible);
 }
 
 void IrcAppBar_SetActive(IrcAppBar *bar, BOOL active) {
@@ -164,15 +164,15 @@ void IrcAppBar_SetLabel(IrcAppBar *bar, int label) {
         MsgData *msgData;
         AppTaskMenuItem item;
 
-        AppTaskMenuWin_Free(bar->win);
-        msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_COMPAT_MENU, bar->heapId);
+        AppTaskMenuWindow_Free(bar->win);
+        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_COMPAT_MENU, bar->heapId);
         MI_CpuFill8(&item, 0, sizeof(AppTaskMenuItem));
         item.color = 0x39e3;
-        item.str = GFL_MsgDataLoadStrbufNew(msgData, IrCompatMenu_Text_Cancel + label);
+        item.str = GFL_MessageDataLoadStringBufferNew(msgData, IrCompatMenu_Text_Cancel + label);
         item.type = APP_TASKMENU_ITEM_RETURN;
-        bar->win = AppTaskMenuWin_Create(bar->res, &item, 19, 21, 13, bar->heapId);
-        GFL_StrBufFree(item.str);
-        GFL_MsgDataFree(msgData);
+        bar->win = AppTaskMenuWindow_Create(bar->res, &item, 19, 21, 13, bar->heapId);
+        GFL_StringBufFree(item.str);
+        GFL_MessageDataFree(msgData);
         bar->label = label;
         bar->state = STATE_WAIT_TOUCH;
         bar->result = -1;
@@ -181,30 +181,30 @@ void IrcAppBar_SetLabel(IrcAppBar *bar, int label) {
 
 static void IrcAppBar_LoadObjResource(IrcAppBar *bar, u32 vramType, u32 unused2, u32 unused3, u32 unused4,
                                       u8 objPalette, HeapID heapId) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(93, heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(93, heapId);
 
-    bar->palRes = ClActSys_LoadPlttRange(arc, 41, vramType, (u16)(objPalette << 5), 0, 1, heapId);
-    bar->charRes = ClActSys_LoadChars(arc, 40, FALSE, vramType, heapId);
-    bar->cellRes = ClActSys_LoadCellAnims(arc, 39, 38, heapId);
+    bar->palRes = CellActorSystem_LoadPlttRange(arc, 41, vramType, (u16)(objPalette << 5), 0, 1, heapId);
+    bar->charResource = CellActorSystem_LoadChars(arc, 40, FALSE, vramType, heapId);
+    bar->cellRes = CellActorSystem_LoadCellAnims(arc, 39, 38, heapId);
     GFL_ArcToolFree(arc);
 }
 
 static void IrcAppBar_FreeObjResource(IrcAppBar *bar) {
-    ClActSys_FreeCellAnims(bar->cellRes);
-    ClActSys_FreeChars(bar->charRes);
-    ClActSys_FreePltt(bar->palRes);
+    CellActorSystem_FreeCellAnims(bar->cellRes);
+    CellActorSystem_FreeChars(bar->charResource);
+    CellActorSystem_FreePltt(bar->palRes);
 }
 
 static void IrcAppBar_CreateActor(IrcAppBar *bar, CellActorUnit *unit, u32 unused2, u32 surface, u8 priority,
                                   HeapID heapId) {
-    ClActorSetup setup;
+    CellActorSetup setup;
 
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     setup.x = 128;
     setup.y = 96;
     setup.sequence = 0;
     setup.bgPriority = priority + 1;
-    bar->actors[0] = ClActor_Create(unit, bar->charRes, bar->palRes, bar->cellRes, &setup, surface, heapId);
+    bar->actors[0] = CellActor_Create(unit, bar->charResource, bar->palRes, bar->cellRes, &setup, surface, heapId);
 }
 
 static void IrcAppBar_FreeActors(IrcAppBar *bar) {
@@ -212,7 +212,7 @@ static void IrcAppBar_FreeActors(IrcAppBar *bar) {
 
     for (i = 0; i < ACTOR_COUNT; i++) {
         if (bar->actors[i] != NULL) {
-            ClActor_Delete(bar->actors[i]);
+            CellActor_Delete(bar->actors[i]);
         }
     }
 }

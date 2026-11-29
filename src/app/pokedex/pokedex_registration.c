@@ -80,7 +80,7 @@ typedef struct {
     PokedexNickname *nickname;
     TCB *vblankTask;
     BOOL coverLoaded;
-    // The characters of the cover, as GFL_BGSysLoadArcNCGRDynamic returns them
+    // The characters of the cover, as GFL_BGSystemLoadArcNCGRDynamic returns them
     u32 coverChars;
 } PokedexRegistrationWork;
 
@@ -273,20 +273,21 @@ static void PokedexRegistration_LoadCover(PokedexRegistrationWork *wk) {
     ArcTool *arc;
 
     wk->coverLoaded = TRUE;
-    GFL_BGSysClearScr(3);
-    GFL_BGSysSetBGPriority(1, 3);
-    GFL_BGSysSetBGPriority(3, 0);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, wk->heapId);
+    GFL_BGSystemClearScript(3);
+    GFL_BGSystemSetBGPriority(1, 3);
+    GFL_BGSystemSetBGPriority(3, 0);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, wk->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, FILE_COVER_PALETTE, 0, 0, 0x20, wk->heapId);
-    wk->coverChars = GFL_BGSysLoadArcNCGRDynamic(arc, FILE_COVER_CHARS, BG_COVER, COVER_CHARS_SIZE, FALSE, wk->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, FILE_COVER_SCREEN, BG_COVER, (u16)wk->coverChars, COVER_SCREEN_SIZE,
-                                           FALSE, wk->heapId);
+    wk->coverChars =
+        GFL_BGSystemLoadArcNCGRDynamic(arc, FILE_COVER_CHARS, BG_COVER, COVER_CHARS_SIZE, FALSE, wk->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, FILE_COVER_SCREEN, BG_COVER, (u16)wk->coverChars, COVER_SCREEN_SIZE,
+                                              FALSE, wk->heapId);
     GFL_ArcToolFree(arc);
-    GFL_BGSysLoadScr(BG_COVER);
+    GFL_BGSystemLoadScript(BG_COVER);
 }
 
 static void PokedexRegistration_FreeCover(PokedexRegistrationWork *wk) {
-    GFL_BGSysFreeCharMemory(BG_COVER, CHAR_POS(wk->coverChars), CHAR_SIZE(wk->coverChars));
+    GFL_BGSystemFreeCharMemory(BG_COVER, CHAR_POSITION(wk->coverChars), CHAR_SIZE(wk->coverChars));
 }
 
 // Hides the entry's BGs once the cover is loaded
@@ -294,8 +295,8 @@ static void PokedexRegistration_VBlank(TCB *tcb, void *data) {
     PokedexRegistrationWork *wk = data;
 
     if (wk->coverLoaded) {
-        GFL_BGSysSetBGEnabled(BG_ENTRY_TOP, FALSE);
-        GFL_BGSysSetBGEnabled(BG_ENTRY_BOTTOM, FALSE);
+        GFL_BGSystemSetBGEnabled(BG_ENTRY_TOP, FALSE);
+        GFL_BGSystemSetBGEnabled(BG_ENTRY_BOTTOM, FALSE);
         wk->coverLoaded = FALSE;
     }
 }

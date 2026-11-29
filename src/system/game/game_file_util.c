@@ -8,7 +8,7 @@
 // Reading archive files without their NARC structure
 
 void GFL_ArcSystemInitRawHandle(FSFile *file, u32 arcId) {
-    const char *path = GFL_ArcSysGetResourcePath(arcId);
+    const char *path = GFL_ArcSystemGetResourcePath(arcId);
 
     FS_InitFile(file);
     FS_OpenFile(file, path);

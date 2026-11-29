@@ -37,9 +37,9 @@ GameEventReturnCode EventBattleVideo_Callback(GameEvent *event, u32 *state, void
     switch (*state) {
     case STEP_WAIT_COMM_EXIT:
         // Wait for the comm system to shut down
-        if (!GameCommSys_BootCheck(GSYS_GetGameCommSystem(gsys))) {
-            wk->bgm = GFL_SndBGMGetID();
-            GFL_SndBGMFadeOut(6);
+        if (!GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
+            wk->bgm = GFL_SoundBGMGetID();
+            GFL_SoundBGMFadeOut(6);
             (*state)++;
         }
         break;
@@ -54,7 +54,7 @@ GameEventReturnCode EventBattleVideo_Callback(GameEvent *event, u32 *state, void
         (*state)++;
         break;
     case STEP_WAIT_BATTLE_VIDEO:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             (*state)++;
         }
         break;
@@ -62,8 +62,8 @@ GameEventReturnCode EventBattleVideo_Callback(GameEvent *event, u32 *state, void
         (*state)++;
         break;
     case STEP_OPEN_FIELD:
-        GFL_SndBGMPlay(wk->bgm, SND_CHANNEL_MASK_ALL);
-        GFL_SndBGMFadeIn(60);
+        GFL_SoundBGMPlay(wk->bgm, SND_CHANNEL_MASK_ALL);
+        GFL_SoundBGMFadeIn(60);
         GameEvent_ChainNext(event, EventFieldOpen_CreateHeadless(gsys));
         (*state)++;
         break;
@@ -77,8 +77,8 @@ GameEvent *EventBattleVideo_Create(GameSystem *gsys, Field *field, u32 mode) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventBattleVideo_Callback, sizeof(EventBattleVideo));
     EventBattleVideo *wk;
 
-    if (GameCommSys_BootCheck(GSYS_GetGameCommSystem(gsys))) {
-        GameCommSys_ExitReq(GSYS_GetGameCommSystem(gsys));
+    if (GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
+        GameCommSystem_ExitRequest(GSYS_GetGameCommSystem(gsys));
     }
 
     wk = GameEvent_GetData(event);

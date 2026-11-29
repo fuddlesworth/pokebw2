@@ -26,7 +26,7 @@ BOOL ScriptCommand_JoinAvenueStore_JoinAvenueStoreEnd(VM *vm, FieldScriptEnv *en
 BOOL ScriptCommand_JoinAvenueStore_PokestarGetLevel(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u32 level =
-        PokewoodSave_GetLevelOfPoints(PokewoodSave_GetLevelPoints(PokewoodSave_Get(FieldScriptEnv_GetGameData(env))));
+        PokestarSave_GetLevelOfPoints(PokestarSave_GetLevelPoints(PokestarSave_Get(FieldScriptEnv_GetGameData(env))));
 
     if (level >= 5) {
         level = 0;

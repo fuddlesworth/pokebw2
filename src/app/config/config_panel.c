@@ -326,7 +326,7 @@ typedef struct {
     PrintWindow printWindow;
     PrintQueue *queue;
     u32 mode;
-    AppPrintsysCommon common;
+    AppPrintSystemCommon common;
     u32 unk34;
 } ConfigPanelMessage;
 
@@ -410,7 +410,7 @@ static void ConfigPanelBg_PrintLabels(ConfigPanelBg *bg);
 static void ConfigPanelBg_ResetPulse(ConfigPanelBg *bg);
 static void ConfigPanelBg_VBlank(ConfigPanelBg *bg);
 static void ConfigPanel_PulseColor(u16 *dest, u16 *angle, u16 speed, u8 palette, u8 index, u16 from, u16 to);
-static void ConfigPanelObj_Init(ConfigPanelObj *obj, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void ConfigPanelObj_Init(ConfigPanelObj *obj, const BGSystemVRAMConfig *vramConfig, HeapID heapId);
 static void ConfigPanelObj_Exit(ConfigPanelObj *obj);
 static void ConfigPanelObj_Main(ConfigPanelObj *obj);
 static void ConfigPanelObj_VBlank(ConfigPanelObj *obj);
@@ -488,13 +488,13 @@ static BOOL ConfigPanel_IsInRect(const ConfigPanelRect *rect, const ConfigPanelP
 
 const GameProcFunctions CONFIG_PANEL_PROC_FUNCTIONS = { ConfigPanel_Init, ConfigPanel_Main, ConfigPanel_Exit };
 
-static const BGSysVRAMConfig sConfigPanelVRAMConfig = {
+static const BGSystemVRAMConfig sConfigPanelVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,        GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
 };
 
-static const BGSysLCDConfig sConfigPanelLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static const BGSystemLCDConfig sConfigPanelLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
 static const ConfigPanelBgSetup sConfigPanelBgSetups[BG_COUNT] = {
     { 0,
@@ -577,10 +577,10 @@ static BOOL ConfigPanel_Init(GameProc *proc, u32 *state, void *param, void *work
     ConfigPanelGraphic_Init(&wk->graphic, HEAPID_CONFIG_PANEL);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_CONFIG_PANEL);
     wk->queue = PrintQueue_CreateDefault(HEAPID_CONFIG_PANEL);
-    wk->buttonResource = AppTaskMenuRes_Create(BG_BAR, 13, wk->font, wk->queue, HEAPID_CONFIG_PANEL);
-    wk->confirmResource = AppTaskMenuRes_Create(BG_CONFIRM, 9, wk->font, wk->queue, HEAPID_CONFIG_PANEL);
-    wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_CONFIG_PANEL, HEAPID_CONFIG_PANEL);
-    wk->tcbManager = GFL_TCBExMgrCreate(HEAPID_CONFIG_PANEL, HEAPID_CONFIG_PANEL, 32, 32);
+    wk->buttonResource = AppTaskMenuResource_Create(BG_BAR, 13, wk->font, wk->queue, HEAPID_CONFIG_PANEL);
+    wk->confirmResource = AppTaskMenuResource_Create(BG_CONFIRM, 9, wk->font, wk->queue, HEAPID_CONFIG_PANEL);
+    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_CONFIG_PANEL, HEAPID_CONFIG_PANEL);
+    wk->tcbManager = GFL_TCBExManagerCreate(HEAPID_CONFIG_PANEL, HEAPID_CONFIG_PANEL, 32, 32);
     ConfigPanelOptions_Init(
         &wk->saved, (Config *)getTrainerDataBlkAddress(GameData_GetSaveControl(GSYS_GetGameData(wk->param->gsys))));
     ConfigPanelSequence_Init(&wk->seq, wk, ConfigPanelSequence_FadeIn);
@@ -606,10 +606,10 @@ static BOOL ConfigPanel_Exit(GameProc *proc, u32 *state, void *param, void *work
     ConfigPanelAppBar_Exit(&wk->appBar);
     ConfigPanelSequence_Exit(&wk->seq);
     ConfigPanelOptions_Exit(&wk->saved);
-    GFL_TCBExMgrFree(wk->tcbManager);
-    GFL_MsgDataFree(wk->msgData);
-    AppTaskMenuRes_Free(wk->confirmResource);
-    AppTaskMenuRes_Free(wk->buttonResource);
+    GFL_TCBExManagerFree(wk->tcbManager);
+    GFL_MessageDataFree(wk->msgData);
+    AppTaskMenuResource_Free(wk->confirmResource);
+    AppTaskMenuResource_Free(wk->buttonResource);
     PrintQueue_Free(wk->queue);
     GFL_FontFree(wk->font);
     ConfigPanelGraphic_Exit(&wk->graphic);
@@ -625,7 +625,7 @@ static BOOL ConfigPanel_Main(GameProc *proc, u32 *state, void *param, void *work
     ConfigPanelSequence_Main(&wk->seq);
     ConfigPanelGraphic_Main(&wk->graphic);
     PrintQueue_Main(wk->queue);
-    GFL_TCBExMgrUpdate(wk->tcbManager);
+    GFL_TCBExManagerUpdate(wk->tcbManager);
     ConfigPanelAppBar_UpdateButtons(&wk->appBar);
     if (ConfigPanelSequence_IsEnded(&wk->seq)) {
         return TRUE;
@@ -639,12 +639,12 @@ static void ConfigPanelGraphic_Init(ConfigPanelGraphic *graphic, HeapID heapId) 
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sConfigPanelVRAMConfig);
-    GFL_BGSysSetDisplayLayout(GX_DISP_SELECT_SUB_MAIN);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sConfigPanelVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(GX_DISP_SELECT_SUB_MAIN);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     GFL_TextRndUpdateColorIndexLUT(15, 14, 0);
     ConfigPanelBg_Init(&graphic->bg, heapId);
@@ -699,44 +699,44 @@ static void ConfigPanelBg_Init(ConfigPanelBg *bg, HeapID heapId) {
     void *buf;
 
     MI_CpuFill8(bg, 0, sizeof(ConfigPanelBg));
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sConfigPanelLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sConfigPanelLCDConfig);
     for (i = 0; i < BG_COUNT; i++) {
         u32 index = sConfigPanelBgSetups[i].bg;
 
-        GFL_BGSysCreateBG(index, &sConfigPanelBgSetups[i].setup, sConfigPanelBgSetups[i].mode);
-        GFL_BGSysClearBG(index);
-        GFL_BGSysSetBGEnabled(index, TRUE);
+        GFL_BGSystemCreateBG(index, &sConfigPanelBgSetups[i].setup, sConfigPanelBgSetups[i].mode);
+        GFL_BGSystemClearBG(index);
+        GFL_BGSystemSetBGEnabled(index, TRUE);
     }
-    GFL_BGSysSetBGEnabled(BG_CONFIRM, FALSE);
-    GFL_BGSysFillChar(BG_MESSAGE, 0, 1, 0);
-    GFL_BGSysFillChar(BG_CONFIRM, 0, 1, 0);
+    GFL_BGSystemSetBGEnabled(BG_CONFIRM, FALSE);
+    GFL_BGSystemFillChar(BG_MESSAGE, 0, 1, 0);
+    GFL_BGSystemFillChar(BG_CONFIRM, 0, 1, 0);
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_CONFIG_PANEL, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_CONFIG_PANEL, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, PALTYPE_MAIN_BG, 0, 0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 13, BG_BAR, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 14, BG_BAR, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 0, BG_ROWS, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 2, BG_ROWS, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 16, BG_CONFIRM, 1, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 13, BG_BAR, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 14, BG_BAR, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 0, BG_ROWS, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 2, BG_ROWS, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 16, BG_CONFIRM, 1, 0, FALSE, heapId);
     GFL_G2DIOLoadArcNCLR(arc, 8, PALTYPE_MAIN_BG, 4 * 0x20, 15 * 0x20, 0x20, heapId);
     bg->titleCharBuf = GFL_G2DIOReadBGNCGRArc(arc, 15, FALSE, &bg->titleChars, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 8, PALTYPE_SUB_BG, 0, 0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 7, 5, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 9, 5, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 16, BG_MESSAGE, 1, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 7, 5, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 9, 5, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 16, BG_MESSAGE, 1, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
 
     buf = GFL_G2DIOReadNCLR(ARCID_CONFIG_PANEL, 1, &palette, heapId);
     MI_CpuCopy8((u16 *)palette->pRawData + PALETTE_CURSOR * 16, bg->cursorPalette, sizeof(bg->cursorPalette));
     GFL_HeapFree(buf);
 
-    bg->windows[WINDOW_MESSAGE] = BmpWin_CreateDynamic(BG_MESSAGE, 1, 19, 30, 4, 4, TRUE);
-    bg->windows[WINDOW_CONFIRM] = BmpWin_CreateDynamic(BG_CONFIRM, 1, 1, 30, 4, 15, TRUE);
-    bg->windows[WINDOW_TITLE] = BmpWin_CreateDynamic(BG_BAR, 0, 0, 16, 3, 8, TRUE);
+    bg->windows[WINDOW_MESSAGE] = BmpWindow_CreateDynamic(BG_MESSAGE, 1, 19, 30, 4, 4, TRUE);
+    bg->windows[WINDOW_CONFIRM] = BmpWindow_CreateDynamic(BG_CONFIRM, 1, 1, 30, 4, 15, TRUE);
+    bg->windows[WINDOW_TITLE] = BmpWindow_CreateDynamic(BG_BAR, 0, 0, 16, 3, 8, TRUE);
     ConfigPanelBg_PrintLabels(bg);
-    GFL_BGSysSetBGEnabled(BG_MESSAGE, FALSE);
+    GFL_BGSystemSetBGEnabled(BG_MESSAGE, FALSE);
 }
 
 static void ConfigPanelBg_Exit(ConfigPanelBg *bg) {
@@ -744,17 +744,17 @@ static void ConfigPanelBg_Exit(ConfigPanelBg *bg) {
 
     for (i = 0; i < WINDOW_COUNT; i++) {
         if (bg->windows[i] != NULL) {
-            BmpWin_Free(bg->windows[i]);
+            BmpWindow_Free(bg->windows[i]);
         }
     }
     GFL_HeapFree(bg->titleCharBuf);
-    GFL_BGSysFreeFilledChar(BG_MESSAGE, 1, 0);
-    GFL_BGSysFreeFilledChar(BG_CONFIRM, 1, 0);
+    GFL_BGSystemFreeFilledChar(BG_MESSAGE, 1, 0);
+    GFL_BGSystemFreeFilledChar(BG_CONFIRM, 1, 0);
     for (i = 0; i < BG_COUNT; i++) {
-        GFL_BGSysReleaseBG(sConfigPanelBgSetups[i].bg);
+        GFL_BGSystemReleaseBG(sConfigPanelBgSetups[i].bg);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     MI_CpuFill8(bg, 0, sizeof(ConfigPanelBg));
 }
 
@@ -771,7 +771,8 @@ static BmpWin *ConfigPanelBg_GetWindow(ConfigPanelBg *bg, u32 index) {
 static void ConfigPanelBg_PrintLabels(ConfigPanelBg *bg) {
     int i;
     Font *font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_CONFIG_PANEL);
-    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_CONFIG_PANEL, HEAPID_CONFIG_PANEL);
+    MsgData *msgData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_CONFIG_PANEL, HEAPID_CONFIG_PANEL);
     StrBuf *str;
     int x;
     const void *chars;
@@ -793,28 +794,28 @@ static void ConfigPanelBg_PrintLabels(ConfigPanelBg *bg) {
             break;
         }
         label = &sConfigPanelLabels[i];
-        str = GFL_MsgDataLoadStrbufNew(msgData, sConfigPanelLabels[i].msgId);
+        str = GFL_MessageDataLoadStringBufferNew(msgData, sConfigPanelLabels[i].msgId);
         width = (x + GFL_FontGetBlockWidth(str, font, 0) + 7) / 8;
         label->width = width;
         bg->windows[i] =
-            BmpWin_CreateDynamic(BG_TEXT, label->x, label->y, width, label->height, PALETTE_TEXT_NORMAL, TRUE);
-        GFL_BitmapFill(BmpWin_GetBitmap(bg->windows[i]), 0);
-        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(bg->windows[i]), x, 0, str, font);
-        BmpWin_Transfer(bg->windows[i]);
-        GFL_StrBufFree(str);
+            BmpWindow_CreateDynamic(BG_TEXT, label->x, label->y, width, label->height, PALETTE_TEXT_NORMAL, TRUE);
+        GFL_BitmapFill(BmpWindow_GetBitmap(bg->windows[i]), 0);
+        GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(bg->windows[i]), x, 0, str, font);
+        BmpWindow_Transfer(bg->windows[i]);
+        GFL_StringBufFree(str);
     }
 
     // The title's window starts as the bar's graphic of it
     chars = bg->titleChars->pRawData;
-    MIi_CpuCopy32(chars, GFL_BitmapGetPixelData(BmpWin_GetBitmap(bg->windows[WINDOW_TITLE])), 16 * 3 * 0x20);
-    str = GFL_MsgDataLoadStrbufNew(msgData, ConfigPanel_Text_Options);
-    x = BmpWin_GetSizeX(bg->windows[WINDOW_TITLE]) * 4;
+    MIi_CpuCopy32(chars, GFL_BitmapGetPixelData(BmpWindow_GetBitmap(bg->windows[WINDOW_TITLE])), 16 * 3 * 0x20);
+    str = GFL_MessageDataLoadStringBufferNew(msgData, ConfigPanel_Text_Options);
+    x = BmpWindow_GetSizeX(bg->windows[WINDOW_TITLE]) * 4;
     x -= GFL_FontGetBlockWidth(str, font, 0) / 2;
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(bg->windows[WINDOW_TITLE]), x, 4, str, font,
+    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(bg->windows[WINDOW_TITLE]), x, 4, str, font,
                                    PRINT_COLOR(15, 14, 1));
-    BmpWin_Transfer(bg->windows[WINDOW_TITLE]);
-    GFL_StrBufFree(str);
-    GFL_MsgDataFree(msgData);
+    BmpWindow_Transfer(bg->windows[WINDOW_TITLE]);
+    GFL_StringBufFree(str);
+    GFL_MessageDataFree(msgData);
     GFL_FontFree(font);
 }
 
@@ -823,7 +824,7 @@ static void ConfigPanelBg_ResetPulse(ConfigPanelBg *bg) {
 }
 
 static void ConfigPanelBg_VBlank(ConfigPanelBg *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
 // Moves a color of a main engine BG palette between two colors, one way and back in a full turn of the angle
@@ -850,45 +851,45 @@ static void ConfigPanel_PulseColor(u16 *dest, u16 *angle, u16 speed, u8 palette,
     }
 }
 
-static void ConfigPanelObj_Init(ConfigPanelObj *obj, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+static void ConfigPanelObj_Init(ConfigPanelObj *obj, const BGSystemVRAMConfig *vramConfig, HeapID heapId) {
     int i;
     ArcTool *arc;
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     MI_CpuFill8(obj, 0, sizeof(ConfigPanelObj));
-    ClActSys_Create(&gClActSysSetupSplitScreens, vramConfig, heapId);
-    obj->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(obj->unit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, vramConfig, heapId);
+    obj->unit = CellActorUnit_Create(128, 0, heapId);
+    CellActorUnit_UseSystemRenderer(obj->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_CONFIG_PANEL, heapId);
-    obj->palette = ClActSys_LoadPltt(arc, 6, CLACT_VRAM_MAIN, 0, heapId);
-    obj->chars = ClActSys_LoadChars(arc, 5, FALSE, CLACT_VRAM_MAIN, heapId);
-    obj->cellAnims = ClActSys_LoadCellAnims(arc, 4, 3, heapId);
-    obj->knobChars = ClActSys_LoadChars(arc, 12, FALSE, CLACT_VRAM_MAIN, heapId);
-    obj->knobCellAnims = ClActSys_LoadCellAnims(arc, 11, 10, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_CONFIG_PANEL, heapId);
+    obj->palette = CellActorSystem_LoadPltt(arc, 6, CELL_ACTOR_VRAM_MAIN, 0, heapId);
+    obj->chars = CellActorSystem_LoadChars(arc, 5, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+    obj->cellAnims = CellActorSystem_LoadCellAnims(arc, 4, 3, heapId);
+    obj->knobChars = CellActorSystem_LoadChars(arc, 12, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+    obj->knobCellAnims = CellActorSystem_LoadCellAnims(arc, 11, 10, heapId);
     GFL_ArcToolFree(arc);
 
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     setup.bgPriority = 2;
     setup.priority = 2;
     for (i = ACTOR_ITEM; i < ACTOR_ITEM + ITEM_COUNT; i++) {
         setup.x = sConfigPanelItems[i - ACTOR_ITEM].x;
         setup.y = sConfigPanelItems[i - ACTOR_ITEM].y;
-        obj->actors[i] =
-            ClActor_Create(obj->unit, obj->chars, obj->palette, obj->cellAnims, &setup, CLACT_SURFACE_MAIN, heapId);
-        ClActor_SetAutoAnim(obj->actors[i], FALSE);
+        obj->actors[i] = CellActor_Create(obj->unit, obj->chars, obj->palette, obj->cellAnims, &setup,
+                                          CELL_ACTOR_SURFACE_MAIN, heapId);
+        CellActor_SetAutoAnim(obj->actors[i], FALSE);
     }
 
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     setup.x = 128;
     setup.y = 96;
     setup.bgPriority = 2;
     setup.priority = 1;
-    obj->actors[ACTOR_KNOB] =
-        ClActor_Create(obj->unit, obj->knobChars, obj->palette, obj->knobCellAnims, &setup, CLACT_SURFACE_MAIN, heapId);
-    ClActor_SetPalette(obj->actors[ACTOR_KNOB], 6, CLACT_PALETTE_REPLACE);
+    obj->actors[ACTOR_KNOB] = CellActor_Create(obj->unit, obj->knobChars, obj->palette, obj->knobCellAnims, &setup,
+                                               CELL_ACTOR_SURFACE_MAIN, heapId);
+    CellActor_SetPalette(obj->actors[ACTOR_KNOB], 6, CELL_ACTOR_PALETTE_REPLACE);
 
     if (GFL_NetIsInitialized()) {
         GFL_NetSetIconScreen(TRUE, heapId);
@@ -900,16 +901,16 @@ static void ConfigPanelObj_Exit(ConfigPanelObj *obj) {
 
     for (i = 0; i < ACTOR_COUNT; i++) {
         if (obj->actors[i] != NULL) {
-            ClActor_Delete(obj->actors[i]);
+            CellActor_Delete(obj->actors[i]);
         }
     }
-    ClActSys_FreePltt(obj->palette);
-    ClActSys_FreeChars(obj->chars);
-    ClActSys_FreeCellAnims(obj->cellAnims);
-    ClActSys_FreeChars(obj->knobChars);
-    ClActSys_FreeCellAnims(obj->knobCellAnims);
-    ClActUnit_Delete(obj->unit);
-    ClActSys_Delete();
+    CellActorSystem_FreePltt(obj->palette);
+    CellActorSystem_FreeChars(obj->chars);
+    CellActorSystem_FreeCellAnims(obj->cellAnims);
+    CellActorSystem_FreeChars(obj->knobChars);
+    CellActorSystem_FreeCellAnims(obj->knobCellAnims);
+    CellActorUnit_Delete(obj->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(obj, 0, sizeof(ConfigPanelObj));
 }
 
@@ -921,13 +922,13 @@ static void ConfigPanelObj_Main(ConfigPanelObj *obj) {
         obj->frame = 0;
     }
     for (i = ACTOR_ITEM; i < ACTOR_ITEM + ITEM_COUNT; i++) {
-        ClActor_SetAnimFrame(obj->actors[i], obj->frame / 12);
+        CellActor_SetAnimFrame(obj->actors[i], obj->frame / 12);
     }
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void ConfigPanelObj_VBlank(ConfigPanelObj *obj) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static CellActor *ConfigPanelObj_GetActor(ConfigPanelObj *obj, u32 index) {
@@ -977,7 +978,7 @@ static void ConfigPanelUi_Main(ConfigPanelUi *ui) {
     if (pressed != 0 && GCTX_HIDIsUsingTouch() == TRUE && !(pressed & (PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y))) {
         GCTX_HIDSetUsingTouch(FALSE);
         ui->input = INPUT_KEY_MODE;
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return;
     }
     if (pressed & PAD_BUTTON_A) {
@@ -1034,16 +1035,16 @@ static void ConfigPanelMessage_Init(ConfigPanelMessage *msg, BmpWin *window, Fon
     msg->heapId = heapId;
     msg->font = font;
     msg->msgData = msgData;
-    msg->stringBuffer = GFL_StrBufCreate(255, heapId);
+    msg->stringBuffer = GFL_StringBufCreate(255, heapId);
     msg->tcbManager = tcbManager;
     msg->stream = NULL;
     msg->queue = queue;
     msg->mode = MESSAGE_MODE_NONE;
-    AppPrintsysCommon_Init(&msg->common,
-                           APP_PRINTSYS_COMMON_KEYS | APP_PRINTSYS_COMMON_TOUCH | APP_PRINTSYS_COMMON_NO_SKIP);
-    BmpWin_DrawFrame(msg->window, 2, 1, BmpWin_GetPalette(window));
-    GFL_BitmapFill(BmpWin_GetBitmap(msg->window), msg->clearColor);
-    BmpWin_TransferNow(msg->window);
+    AppPrintSystemCommon_Init(&msg->common, APP_PRINT_SYSTEM_COMMON_KEYS | APP_PRINT_SYSTEM_COMMON_TOUCH |
+                                                APP_PRINT_SYSTEM_COMMON_NO_SKIP);
+    BmpWindow_DrawFrame(msg->window, 2, 1, BmpWindow_GetPalette(window));
+    GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), msg->clearColor);
+    BmpWindow_TransferNow(msg->window);
     PrintWindow_Init(&msg->printWindow, msg->window);
 }
 
@@ -1052,7 +1053,7 @@ static void ConfigPanelMessage_Exit(ConfigPanelMessage *msg) {
         PrintStream_Delete(msg->stream);
         msg->stream = NULL;
     }
-    GFL_StrBufFree(msg->stringBuffer);
+    GFL_StringBufFree(msg->stringBuffer);
     MI_CpuFill8(msg, 0, sizeof(ConfigPanelMessage));
 }
 
@@ -1062,8 +1063,8 @@ static void ConfigPanelMessage_Print(ConfigPanelMessage *msg, u32 msgId, s32 wai
 
 // Prints a message at once, or a character at a time with the wait
 static void ConfigPanelMessage_PrintFrom(ConfigPanelMessage *msg, MsgData *msgData, u32 msgId, s32 wait, BOOL stream) {
-    GFL_BitmapFill(BmpWin_GetBitmap(msg->window), msg->clearColor);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, msg->stringBuffer);
+    GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), msg->clearColor);
+    GFL_MessageDataLoadStringBuffer(msgData, msgId, msg->stringBuffer);
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
         msg->stream = NULL;
@@ -1087,7 +1088,7 @@ static BOOL ConfigPanelMessage_IsDone(ConfigPanelMessage *msg) {
         PrintWindow_Flush(&msg->printWindow, msg->queue);
         return PrintWindow_IsPrinted(&msg->printWindow);
     case MESSAGE_MODE_STREAM:
-        return AppPrintsysCommon_Update(&msg->common, msg->stream);
+        return AppPrintSystemCommon_Update(&msg->common, msg->stream);
     }
 }
 
@@ -1113,7 +1114,7 @@ static void ConfigPanelAppBar_Init(ConfigPanelAppBar *appBar, CellActorUnit *uni
         setup.count = 2;
         setup.unit = unit;
         setup.objPalette = 8;
-        setup.vramType = CLACT_VRAM_BOTH;
+        setup.vramType = CELL_ACTOR_VRAM_BOTH;
         setup.noBg = TRUE;
         appBar->touchBar = TouchBar_Create(&setup, heapId);
     }
@@ -1131,8 +1132,8 @@ static void ConfigPanelAppBar_Exit(ConfigPanelAppBar *appBar) {
 
     TouchBar_Free(appBar->touchBar);
     for (i = 0; i < 2; i++) {
-        GFL_StrBufFree(appBar->items[i].str);
-        AppTaskMenuWin_Free(appBar->wins[i]);
+        GFL_StringBufFree(appBar->items[i].str);
+        AppTaskMenuWindow_Free(appBar->wins[i]);
     }
     MI_CpuFill8(appBar, 0, sizeof(ConfigPanelAppBar));
 }
@@ -1157,8 +1158,8 @@ static void ConfigPanelAppBar_Main(ConfigPanelAppBar *appBar, ConfigPanelUi *ui,
     case INPUT_TOUCH:
         ConfigPanelUi_GetPoint(ui, POINT_START, &point);
         if (ConfigPanel_IsInRect(&sConfigPanelConfirmRect, &point) && appBar->button != BUTTON_CONFIRM) {
-            GFL_BGSysSetBGEnabled(BG_MESSAGE, FALSE);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_BGSystemSetBGEnabled(BG_MESSAGE, FALSE);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             appBar->button = BUTTON_CONFIRM;
             appBar->decided = TRUE;
             appBar->touched = TRUE;
@@ -1166,8 +1167,8 @@ static void ConfigPanelAppBar_Main(ConfigPanelAppBar *appBar, ConfigPanelUi *ui,
                 GCTX_HIDSetUsingTouch(TRUE);
             }
         } else if (ConfigPanel_IsInRect(&sConfigPanelQuitRect, &point) && appBar->button != BUTTON_QUIT) {
-            GFL_BGSysSetBGEnabled(BG_MESSAGE, FALSE);
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_BGSystemSetBGEnabled(BG_MESSAGE, FALSE);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             appBar->button = BUTTON_QUIT;
             appBar->decided = TRUE;
             appBar->touched = TRUE;
@@ -1201,21 +1202,21 @@ static void ConfigPanelAppBar_Main(ConfigPanelAppBar *appBar, ConfigPanelUi *ui,
     case INPUT_DECIDE:
         if (appBar->button != BUTTON_NONE) {
             if (appBar->button == BUTTON_QUIT) {
-                GFL_SndSEPlay(SEQ_SE_CANCEL1);
+                GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             } else {
-                GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             }
             update = TRUE;
             appBar->decided = TRUE;
         } else {
             appBar->button = BUTTON_CONFIRM;
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             update = TRUE;
             appBar->decided = TRUE;
         }
         break;
     case INPUT_CANCEL:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         update = TRUE;
         appBar->button = BUTTON_QUIT;
         appBar->decided = TRUE;
@@ -1224,16 +1225,16 @@ static void ConfigPanelAppBar_Main(ConfigPanelAppBar *appBar, ConfigPanelUi *ui,
 
     if (update) {
         if (appBar->button == BUTTON_NONE) {
-            AppTaskMenuWin_SetActive(appBar->wins[BUTTON_CONFIRM], FALSE);
-            AppTaskMenuWin_SetActive(appBar->wins[BUTTON_QUIT], FALSE);
+            AppTaskMenuWindow_SetActive(appBar->wins[BUTTON_CONFIRM], FALSE);
+            AppTaskMenuWindow_SetActive(appBar->wins[BUTTON_QUIT], FALSE);
         } else {
             if (appBar->decided) {
-                AppTaskMenuWin_SetActive(appBar->wins[appBar->button], FALSE);
-                AppTaskMenuWin_SetFlashing(appBar->wins[appBar->button], TRUE);
-                AppTaskMenuWin_SetActive(appBar->wins[appBar->button ^ 1], FALSE);
+                AppTaskMenuWindow_SetActive(appBar->wins[appBar->button], FALSE);
+                AppTaskMenuWindow_SetFlashing(appBar->wins[appBar->button], TRUE);
+                AppTaskMenuWindow_SetActive(appBar->wins[appBar->button ^ 1], FALSE);
             } else {
-                AppTaskMenuWin_SetActive(appBar->wins[appBar->button], TRUE);
-                AppTaskMenuWin_SetActive(appBar->wins[appBar->button ^ 1], FALSE);
+                AppTaskMenuWindow_SetActive(appBar->wins[appBar->button], TRUE);
+                AppTaskMenuWindow_SetActive(appBar->wins[appBar->button ^ 1], FALSE);
             }
         }
     }
@@ -1273,7 +1274,7 @@ static void ConfigPanelAppBar_UpdateButtons(ConfigPanelAppBar *appBar) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        AppTaskMenuWin_Update(appBar->wins[i]);
+        AppTaskMenuWindow_Update(appBar->wins[i]);
     }
 }
 
@@ -1289,7 +1290,7 @@ static BOOL ConfigPanelAppBar_IsFlashFinished(ConfigPanelAppBar *appBar) {
     BOOL finished = FALSE;
 
     if (appBar->decided && appBar->button != BUTTON_NONE) {
-        finished = AppTaskMenuWin_IsFlashFinished(appBar->wins[appBar->button]);
+        finished = AppTaskMenuWindow_IsFlashFinished(appBar->wins[appBar->button]);
         if (finished) {
             ConfigPanelAppBar_ResetButtons(appBar);
         }
@@ -1301,8 +1302,8 @@ static void ConfigPanelAppBar_ResetButtons(ConfigPanelAppBar *appBar) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        AppTaskMenuWin_ResetFlash(appBar->wins[i]);
-        AppTaskMenuWin_SetActive(appBar->wins[i], FALSE);
+        AppTaskMenuWindow_ResetFlash(appBar->wins[i]);
+        AppTaskMenuWindow_SetActive(appBar->wins[i], FALSE);
     }
 }
 
@@ -1311,15 +1312,15 @@ static void ConfigPanelAppBar_CreateButtons(ConfigPanelAppBar *appBar, u16 heapI
 
     for (i = 0; i < 2; i++) {
         if (appBar->items[i].str != NULL) {
-            GFL_StrBufFree(appBar->items[i].str);
+            GFL_StringBufFree(appBar->items[i].str);
         }
-        appBar->items[i].str = GFL_MsgDataLoadStrbufNew(appBar->msgData, ConfigPanel_Text_Confirm + i);
+        appBar->items[i].str = GFL_MessageDataLoadStringBufferNew(appBar->msgData, ConfigPanel_Text_Confirm + i);
         appBar->items[i].color = PRINT_COLOR(14, 15, 3);
         appBar->items[i].type = i;
         if (appBar->wins[i] != NULL) {
-            AppTaskMenuWin_Free(appBar->wins[i]);
+            AppTaskMenuWindow_Free(appBar->wins[i]);
         }
-        appBar->wins[i] = AppTaskMenuWin_Create(appBar->res, &appBar->items[i], 14 + i * 9, 21, 9, heapId);
+        appBar->wins[i] = AppTaskMenuWindow_Create(appBar->res, &appBar->items[i], 14 + i * 9, 21, 9, heapId);
     }
 }
 
@@ -1360,7 +1361,7 @@ static void ConfigPanelScroll_Main(ConfigPanelScroll *scroll, ConfigPanelUi *ui,
     u32 input = ConfigPanelUi_GetInput(ui);
     ConfigPanelPoint point;
 
-    GFL_BGSysGetBGOffsetY(scroll->rowsBg);
+    GFL_BGSystemGetBGOffsetY(scroll->rowsBg);
     switch (input) {
     case INPUT_KEY_MODE:
         scroll->cursor = MATH_CLAMP(scroll->cursor, 0, CURSOR_MAX);
@@ -1380,7 +1381,7 @@ static void ConfigPanelScroll_Main(ConfigPanelScroll *scroll, ConfigPanelUi *ui,
             scroll->cursor--;
         }
         scroll->update = TRUE;
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         ConfigPanelScroll_Draw(scroll, TRUE);
         ConfigPanelGraphic_ResetPulse(graphic);
         break;
@@ -1397,7 +1398,7 @@ static void ConfigPanelScroll_Main(ConfigPanelScroll *scroll, ConfigPanelUi *ui,
             scroll->cursor++;
         }
         scroll->update = TRUE;
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         ConfigPanelScroll_Draw(scroll, TRUE);
         ConfigPanelGraphic_ResetPulse(graphic);
         break;
@@ -1416,25 +1417,25 @@ static void ConfigPanelScroll_Main(ConfigPanelScroll *scroll, ConfigPanelUi *ui,
         break;
     case INPUT_RIGHT:
         if (scroll->cursor < OPTION_COUNT) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             ConfigPanelScroll_Step(scroll, 1);
             ConfigPanelScroll_Draw(scroll, TRUE);
             ConfigPanelGraphic_ResetPulse(graphic);
         } else if (scroll->cursor == CURSOR_CONFIRM) {
             scroll->cursor++;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             scroll->cursor = MATH_CLAMP(scroll->cursor, 0, CURSOR_MAX);
         }
         break;
     case INPUT_LEFT:
         if (scroll->cursor < OPTION_COUNT) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             ConfigPanelScroll_Step(scroll, -1);
             ConfigPanelScroll_Draw(scroll, TRUE);
             ConfigPanelGraphic_ResetPulse(graphic);
         } else if (scroll->cursor == CURSOR_QUIT) {
             scroll->cursor--;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             scroll->cursor = MATH_CLAMP(scroll->cursor, 0, CURSOR_MAX);
         }
         break;
@@ -1472,10 +1473,10 @@ static void ConfigPanelScroll_Main(ConfigPanelScroll *scroll, ConfigPanelUi *ui,
                 stream = FALSE;
                 wait = 0;
             }
-            GFL_BGSysSetBGEnabled(BG_MESSAGE, TRUE);
+            GFL_BGSystemSetBGEnabled(BG_MESSAGE, TRUE);
             ConfigPanelMessage_Print(msg, sConfigPanelOptions[scroll->cursor].msgId, wait, stream);
         } else {
-            GFL_BGSysSetBGEnabled(BG_MESSAGE, FALSE);
+            GFL_BGSystemSetBGEnabled(BG_MESSAGE, FALSE);
         }
         scroll->update = FALSE;
     }
@@ -1485,7 +1486,7 @@ static void ConfigPanelScroll_Main(ConfigPanelScroll *scroll, ConfigPanelUi *ui,
 
 static void ConfigPanelScroll_HideCursor(ConfigPanelScroll *scroll, ConfigPanelGraphic *graphic) {
     ConfigPanelScroll_Draw(scroll, FALSE);
-    GFL_BGSysSetBGEnabled(BG_MESSAGE, FALSE);
+    GFL_BGSystemSetBGEnabled(BG_MESSAGE, FALSE);
     ConfigPanelGraphic_ResetPulse(graphic);
 }
 
@@ -1517,61 +1518,64 @@ static void ConfigPanelScroll_Draw(ConfigPanelScroll *scroll, BOOL cursorVisible
     }
     scroll->cursorVisible = cursorVisible;
 
-    row = (GFL_BGSysGetBGOffsetY(scroll->rowsBg) + 20) / 24;
-    GFL_BGSysSetScrPaletteNo(scroll->rowsBg, 0, 0, 32, 32, 5);
+    row = (GFL_BGSystemGetBGOffsetY(scroll->rowsBg) + 20) / 24;
+    GFL_BGSystemSetScriptPaletteNumber(scroll->rowsBg, 0, 0, 32, 32, 5);
     for (j = 0; j < OPTION_COUNT; j++) {
-        GFL_BGSysSetScrPaletteNo(scroll->rowsBg, 0, (row + j) * 3 + 2, 32, 3, sConfigPanelRowPalettes[j]);
+        GFL_BGSystemSetScriptPaletteNumber(scroll->rowsBg, 0, (row + j) * 3 + 2, 32, 3, sConfigPanelRowPalettes[j]);
     }
 
     for (i = 0; i < ITEM_COUNT; i++) {
         if (scroll->cursor == sConfigPanelItems[i].option && cursorVisible) {
             if (ConfigPanelOptions_IsSet(&scroll->options, i)) {
-                GFL_BGSysSetScrPaletteNo(scroll->textBg, sConfigPanelLabels[i].x, sConfigPanelLabels[i].y,
-                                         sConfigPanelLabels[i].width, sConfigPanelLabels[i].height, PALETTE_CURSOR);
+                GFL_BGSystemSetScriptPaletteNumber(scroll->textBg, sConfigPanelLabels[i].x, sConfigPanelLabels[i].y,
+                                                   sConfigPanelLabels[i].width, sConfigPanelLabels[i].height,
+                                                   PALETTE_CURSOR);
             } else {
-                GFL_BGSysSetScrPaletteNo(scroll->textBg, sConfigPanelLabels[i].x, sConfigPanelLabels[i].y,
-                                         sConfigPanelLabels[i].width, sConfigPanelLabels[i].height,
-                                         PALETTE_VALUE_UNSET_CURSOR);
+                GFL_BGSystemSetScriptPaletteNumber(scroll->textBg, sConfigPanelLabels[i].x, sConfigPanelLabels[i].y,
+                                                   sConfigPanelLabels[i].width, sConfigPanelLabels[i].height,
+                                                   PALETTE_VALUE_UNSET_CURSOR);
             }
         } else {
             if (ConfigPanelOptions_IsSet(&scroll->options, i)) {
-                GFL_BGSysSetScrPaletteNo(scroll->textBg, sConfigPanelLabels[i].x, sConfigPanelLabels[i].y,
-                                         sConfigPanelLabels[i].width, sConfigPanelLabels[i].height,
-                                         PALETTE_TEXT_NORMAL);
+                GFL_BGSystemSetScriptPaletteNumber(scroll->textBg, sConfigPanelLabels[i].x, sConfigPanelLabels[i].y,
+                                                   sConfigPanelLabels[i].width, sConfigPanelLabels[i].height,
+                                                   PALETTE_TEXT_NORMAL);
             } else {
-                GFL_BGSysSetScrPaletteNo(scroll->textBg, sConfigPanelLabels[i].x, sConfigPanelLabels[i].y,
-                                         sConfigPanelLabels[i].width, sConfigPanelLabels[i].height,
-                                         PALETTE_VALUE_UNSET);
+                GFL_BGSystemSetScriptPaletteNumber(scroll->textBg, sConfigPanelLabels[i].x, sConfigPanelLabels[i].y,
+                                                   sConfigPanelLabels[i].width, sConfigPanelLabels[i].height,
+                                                   PALETTE_VALUE_UNSET);
             }
         }
     }
     for (i = WINDOW_OPTION; i < LABEL_COUNT; i++) {
         if (i - WINDOW_OPTION == scroll->cursor && cursorVisible) {
-            GFL_BGSysSetScrPaletteNo(scroll->textBg, sConfigPanelLabels[i].x, sConfigPanelLabels[i].y,
-                                     sConfigPanelLabels[i].width, sConfigPanelLabels[i].height, PALETTE_CURSOR);
+            GFL_BGSystemSetScriptPaletteNumber(scroll->textBg, sConfigPanelLabels[i].x, sConfigPanelLabels[i].y,
+                                               sConfigPanelLabels[i].width, sConfigPanelLabels[i].height,
+                                               PALETTE_CURSOR);
         } else {
-            GFL_BGSysSetScrPaletteNo(scroll->textBg, sConfigPanelLabels[i].x, sConfigPanelLabels[i].y,
-                                     sConfigPanelLabels[i].width, sConfigPanelLabels[i].height, PALETTE_TEXT_NORMAL);
+            GFL_BGSystemSetScriptPaletteNumber(scroll->textBg, sConfigPanelLabels[i].x, sConfigPanelLabels[i].y,
+                                               sConfigPanelLabels[i].width, sConfigPanelLabels[i].height,
+                                               PALETTE_TEXT_NORMAL);
         }
     }
     if (cursorVisible) {
-        GFL_BGSysSetScrPaletteNo(scroll->rowsBg, 0, scroll->cursor * 3 + 2, 32, 3, PALETTE_CURSOR);
+        GFL_BGSystemSetScriptPaletteNumber(scroll->rowsBg, 0, scroll->cursor * 3 + 2, 32, 3, PALETTE_CURSOR);
     }
-    GFL_BGSysQueueScrLoad(scroll->rowsBg);
-    GFL_BGSysQueueScrLoad(scroll->textBg);
+    GFL_BGSystemQueueScriptLoad(scroll->rowsBg);
+    GFL_BGSystemQueueScriptLoad(scroll->textBg);
 
     for (i = 0; i < ITEM_COUNT; i++) {
         if (scroll->cursor == sConfigPanelItems[i].option && cursorVisible) {
             if (ConfigPanelOptions_IsSet(&scroll->options, i)) {
-                ClActor_ChangeSequence(scroll->actors[i], FRAME_ANIM_SET_CURSOR);
+                CellActor_ChangeSequence(scroll->actors[i], FRAME_ANIM_SET_CURSOR);
             } else {
-                ClActor_ChangeSequence(scroll->actors[i], FRAME_ANIM_UNSET_CURSOR);
+                CellActor_ChangeSequence(scroll->actors[i], FRAME_ANIM_UNSET_CURSOR);
             }
         } else {
             if (ConfigPanelOptions_IsSet(&scroll->options, i)) {
-                ClActor_ChangeSequence(scroll->actors[i], FRAME_ANIM_SET);
+                CellActor_ChangeSequence(scroll->actors[i], FRAME_ANIM_SET);
             } else {
-                ClActor_ChangeSequence(scroll->actors[i], FRAME_ANIM_UNSET);
+                CellActor_ChangeSequence(scroll->actors[i], FRAME_ANIM_UNSET);
             }
         }
     }
@@ -1580,20 +1584,20 @@ static void ConfigPanelScroll_Draw(ConfigPanelScroll *scroll, BOOL cursorVisible
 // Scrolls the rows by dy, within min and max, and moves the values' frames with them
 static void ConfigPanelScroll_Move(ConfigPanelScroll *scroll, int dy, int min, int max) {
     int i;
-    ClActorPos pos;
-    int y = GFL_BGSysGetBGOffsetY(scroll->rowsBg);
+    CellActorPosition pos;
+    int y = GFL_BGSystemGetBGOffsetY(scroll->rowsBg);
 
     y += dy;
     y = MATH_CLAMP(y, min, max);
-    GFL_BGSysMoveBGReq(scroll->textBg, BG_MOVE_SET_Y, y + 20);
-    GFL_BGSysMoveBGReq(scroll->rowsBg, BG_MOVE_SET_Y, y);
+    GFL_BGSystemMoveBGRequest(scroll->textBg, BG_MOVE_SET_Y, y + 20);
+    GFL_BGSystemMoveBGRequest(scroll->rowsBg, BG_MOVE_SET_Y, y);
 
     scroll->y -= dy;
     scroll->y = MATH_CLAMP(scroll->y, 16 - max, 16 - min);
     for (i = 0; i < ITEM_COUNT; i++) {
         pos.x = sConfigPanelItems[i].x;
         pos.y = scroll->y + sConfigPanelItems[i].y;
-        ClActor_SetSurfacePos(scroll->actors[i], &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(scroll->actors[i], &pos, CELL_ACTOR_SURFACE_MAIN);
     }
 }
 
@@ -1609,7 +1613,7 @@ static void ConfigPanelScroll_TouchItems(ConfigPanelScroll *scroll, const Config
         rect.right = rect.left + sConfigPanelItems[i].hitWidth;
         if (rect.top >= ROWS_TOP && rect.top <= ROWS_BOTTOM && rect.bottom >= ROWS_TOP && rect.bottom <= ROWS_BOTTOM &&
             ConfigPanel_IsInRect(&rect, point)) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             ConfigPanelOptions_SetItem(&scroll->options, i);
             ConfigPanelScroll_ApplySound(scroll, scroll->options.values[OPTION_SOUND], FALSE);
             return;
@@ -1621,9 +1625,9 @@ static void ConfigPanelScroll_TouchItems(ConfigPanelScroll *scroll, const Config
 static void ConfigPanelScroll_ApplySound(ConfigPanelScroll *scroll, s8 sound, BOOL force) {
     if (scroll->cursor == OPTION_SOUND || force == TRUE) {
         if (sound == CONFIG_SOUND_STEREO) {
-            GFL_SndSetStereo(TRUE);
+            GFL_SoundSetStereo(TRUE);
         } else {
-            GFL_SndSetStereo(FALSE);
+            GFL_SoundSetStereo(FALSE);
         }
     }
 }
@@ -1637,7 +1641,7 @@ static void ConfigPanelScroll_Step(ConfigPanelScroll *scroll, int dir) {
 
 // The row at a point of the touch screen, or the cursor when it is on none
 static s32 ConfigPanelScroll_GetTouchedRow(ConfigPanelScroll *scroll, const ConfigPanelPoint *point) {
-    int y = GFL_BGSysGetBGOffsetY(scroll->rowsBg);
+    int y = GFL_BGSystemGetBGOffsetY(scroll->rowsBg);
     u32 row = (y + point->y - 16) / 24;
 
     if (row >= OPTION_COUNT) {
@@ -1659,14 +1663,14 @@ static void ConfigPanelConfirm_Init(ConfigPanelConfirm *confirm, BmpWin *window,
     confirm->res = res;
     ConfigPanelMessage_Init(&confirm->msg, window, font, msgData, tcbManager, queue, heapId);
     for (i = 0; i < 2; i++) {
-        confirm->items[i].str = GFL_MsgDataLoadStrbufNew(msgData, ConfigPanel_Text_Yes + i);
+        confirm->items[i].str = GFL_MessageDataLoadStringBufferNew(msgData, ConfigPanel_Text_Yes + i);
         confirm->items[i].color = PRINT_COLOR(14, 15, 3);
         confirm->items[i].type = 0;
     }
     confirm->init.heapId = heapId;
     confirm->init.itemCount = 2;
     confirm->init.items = confirm->items;
-    confirm->init.posType = APP_TASKMENU_POS_BOTTOM_RIGHT;
+    confirm->init.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
     confirm->init.x = 32;
     confirm->init.y = 12;
     confirm->init.width = 13;
@@ -1677,7 +1681,7 @@ static void ConfigPanelConfirm_Exit(ConfigPanelConfirm *confirm) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        GFL_StrBufFree(confirm->items[i].str);
+        GFL_StringBufFree(confirm->items[i].str);
     }
     ConfigPanelMessage_Exit(&confirm->msg);
     MI_CpuFill8(confirm, 0, sizeof(ConfigPanelConfirm));
@@ -1697,7 +1701,7 @@ static void ConfigPanelConfirm_Main(ConfigPanelConfirm *confirm) {
     case CONFIRM_WINDOW_WAIT_CHOICE:
         AppTaskMenu_Update(confirm->menu);
         if (AppTaskMenu_IsFlashFinished(confirm->menu)) {
-            confirm->result = AppTaskMenu_GetCursorPos(confirm->menu) + 1;
+            confirm->result = AppTaskMenu_GetCursorPosition(confirm->menu) + 1;
             confirm->state = CONFIRM_WINDOW_DONE;
             AppTaskMenu_Free(confirm->menu);
         }
@@ -1710,7 +1714,7 @@ static void ConfigPanelConfirm_Start(ConfigPanelConfirm *confirm, s32 wait) {
     G2x_SetBlendBrightness_(
         REG_BLDCNT_ADDR,
         GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_OBJ, 8);
-    GFL_BGSysSetBGEnabled(BG_CONFIRM, TRUE);
+    GFL_BGSystemSetBGEnabled(BG_CONFIRM, TRUE);
     ConfigPanelMessage_Print(&confirm->msg, ConfigPanel_Text_WouldLikeMakeThese, wait, FALSE);
 }
 
@@ -1725,25 +1729,25 @@ static void ConfigPanelConfirm_PrintScriptMessage(ConfigPanelConfirm *confirm, u
     G2x_SetBlendBrightness_(
         REG_BLDCNT_ADDR,
         GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_OBJ, 8);
-    GFL_BGSysSetBGEnabled(BG_CONFIRM, TRUE);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520,
-                                 HEAPID_CONFIG_PANEL | HEAPID_TAIL_BIT);
+    GFL_BGSystemSetBGEnabled(BG_CONFIRM, TRUE);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520,
+                                        HEAPID_CONFIG_PANEL | HEAPID_TAIL_BIT);
     ConfigPanelMessage_PrintFrom(&confirm->msg, msgData, msgId, wait, TRUE);
-    GFL_MsgDataFree(msgData);
+    GFL_MessageDataFree(msgData);
 }
 
 static void ConfigPanelConfirm_PrintMessage(ConfigPanelConfirm *confirm, u32 msgId, s32 wait) {
     G2x_SetBlendBrightness_(
         REG_BLDCNT_ADDR,
         GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_OBJ, 8);
-    GFL_BGSysSetBGEnabled(BG_CONFIRM, TRUE);
+    GFL_BGSystemSetBGEnabled(BG_CONFIRM, TRUE);
     ConfigPanelMessage_Print(&confirm->msg, msgId, wait, TRUE);
 }
 
 static BOOL ConfigPanelConfirm_IsMessageDone(ConfigPanelConfirm *confirm) {
     if (ConfigPanelMessage_IsDone(&confirm->msg)) {
         G2_BlendNone();
-        GFL_BGSysSetBGEnabled(BG_CONFIRM, FALSE);
+        GFL_BGSystemSetBGEnabled(BG_CONFIRM, FALSE);
         return TRUE;
     }
     return FALSE;
@@ -2017,7 +2021,7 @@ static void ConfigPanelSequence_Confirm(ConfigPanelSequence *seq, u32 *state, vo
 
         ConfigPanelScroll_GetOptions(&wk->scroll, &options);
         ConfigPanelConfirm_Start(&wk->confirm, ConfigPanelOptions_GetTextWait(&options));
-        GFL_BGSysSetBGEnabled(BG_MESSAGE, FALSE);
+        GFL_BGSystemSetBGEnabled(BG_MESSAGE, FALSE);
         *state = CONFIRM_STEP_WAIT_ANSWER;
         break;
     }
@@ -2056,7 +2060,7 @@ static void ConfigPanelSequence_Save(ConfigPanelSequence *seq, u32 *state, void 
 
     ConfigPanelScroll_GetOptions(&wk->scroll, &options);
     ConfigPanelOptions_Apply(&options);
-    GFL_SndSEPlay(SEQ_SE_SAVE);
+    GFL_SoundSEPlay(SEQ_SE_SAVE);
     ConfigPanelSequence_SetNext(seq, ConfigPanelSequence_FadeOut);
 }
 

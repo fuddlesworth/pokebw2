@@ -90,10 +90,10 @@ GameEvent *EventPassPowerActivate_Create(GameSystem *gsys, void *args) {
     u32 effect;
 
     gameData = GSYS_GetGameData(gsys);
-    data = PassPowerData_Create(HEAPID_TAIL(HEAPID_FIELDMAP));
+    data = PassPowerData_Create(HEAPID_TAIL(HEAPID_FIELD_MAP));
     passPower = params[0];
     effect = 0;
-    event = EventScriptCall_Create(gsys, 0x28c3, NULL, HEAPID_FIELDMAP);
+    event = EventScriptCall_Create(gsys, 0x28c3, NULL, HEAPID_FIELD_MAP);
     work = EventScriptCall_GetWork(event);
     if (!PassPower_IsIDValid(passPower)) {
         passPower = 0;
@@ -111,7 +111,7 @@ GameEvent *EventPassPowerActivate_Create(GameSystem *gsys, void *args) {
     PassPower_ApplyInstant(gsys, ScriptWork_GetWordSet(work), effect);
     if (params[1]) {
         u16 price = PassPowerData_GetPrice(data, passPower);
-        BagSave_SubItem(GameData_GetBag(gameData), ITEM_PASS_ORB, price, HEAPID_TAIL(HEAPID_FIELDMAP));
+        BagSave_SubItem(GameData_GetBag(gameData), ITEM_PASS_ORB, price, HEAPID_TAIL(HEAPID_FIELD_MAP));
         GameBeacon_BroadcastPassPower(passPower);
     } else {
         GameBeacon_BroadcastReceivedPassPower(passPower);
@@ -121,7 +121,7 @@ GameEvent *EventPassPowerActivate_Create(GameSystem *gsys, void *args) {
 }
 
 GameEvent *EventPassPowerDepleted_Create(GameSystem *gsys, void *args) {
-    return EventScriptCall_Create(gsys, 0x28c4, NULL, HEAPID_FIELDMAP);
+    return EventScriptCall_Create(gsys, 0x28c4, NULL, HEAPID_FIELD_MAP);
 }
 
 GameEvent *EventPassPowerFlash_Create(GameSystem *gsys) {
@@ -141,26 +141,26 @@ GameEvent *EventPassPowerList_Create(GameSystem *gsys, Field *field) {
 }
 
 static void PassPowerList_Init(PassPowerListWork *work, GameSystem *gsys, Field *field) {
-    work->heapId = HEAPID_FIELDMAP;
+    work->heapId = HEAPID_FIELD_MAP;
     work->tailHeapId = HEAPID_TAIL(work->heapId);
     work->field = field;
     work->gsys = gsys;
     work->gameData = GSYS_GetGameData(gsys);
-    work->messageBGSystem = Field_GetMsgBGSys(work->field);
+    work->messageBGSystem = Field_GetMessageBGSystem(work->field);
     work->actorSystem = Field_GetActorSystem(work->field);
     work->passPowerData = PassPowerData_Create(work->heapId);
-    work->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10435, work->heapId);
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10435, work->heapId);
     work->wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    work->stringBuffer = GFL_StrBufCreate(129, work->heapId);
-    work->formatted = GFL_StrBufCreate(129, work->heapId);
+    work->stringBuffer = GFL_StringBufCreate(129, work->heapId);
+    work->formatted = GFL_StringBufCreate(129, work->heapId);
     DisableAllActorsMovement(work->actorSystem);
 }
 
 static void PassPowerList_Exit(PassPowerListWork *work) {
-    GFL_StrBufFree(work->formatted);
-    GFL_StrBufFree(work->stringBuffer);
+    GFL_StringBufFree(work->formatted);
+    GFL_StringBufFree(work->stringBuffer);
     GFL_WordSetSystemFree(work->wordSet);
-    GFL_MsgDataFree(work->msgData);
+    GFL_MessageDataFree(work->msgData);
     PassPowerData_Free(work->passPowerData);
     EnableAllActorsMovement(work->actorSystem);
 }
@@ -169,7 +169,7 @@ static GameEventReturnCode EventPassPowerFlash_Callback(GameEvent *event, u32 *s
     switch (*state) {
     case FLASH_STEP_FADE_TO_WHITE:
         GFL_FadeSet(FADE_ENGINE_A_WHITE, 10, 16, 4);
-        GFL_SndSEPlay(SEQ_SE_W295_01);
+        GFL_SoundSEPlay(SEQ_SE_W295_01);
         (*state)++;
         break;
     case FLASH_STEP_WAIT_WHITE:
@@ -193,9 +193,9 @@ static GameEventReturnCode EventPassPowerFlash_Callback(GameEvent *event, u32 *s
 // Puts the first Pokémon able to battle in the word set, and applies the pass powers that act at once
 static void PassPower_ApplyInstant(GameSystem *gsys, WordSet *wordSet, u32 effect) {
     PokeParty *party = GameData_GetParty(GSYS_GetGameData(gsys));
-    u8 slot = PokeParty_GetFirstBattleReady(party);
+    u8 slot = PokemonParty_GetFirstBattleReady(party);
 
-    loadPokemonNicknameToStrbuf(wordSet, 1, PokeParty_GetPkm(party, slot));
+    loadPokemonNicknameToStringBuffer(wordSet, 1, PokemonParty_GetPkm(party, slot));
     switch (effect) {
     case PASS_POWER_EFFECT_HP_RESTORE:
         PassPower_ApplyHPRestore(party);
@@ -211,19 +211,19 @@ static GameEventReturnCode EventPassPowerList_Callback(GameEvent *event, u32 *st
 
     switch (*state) {
     case LIST_STEP_OPEN_MESSAGE:
-        work->msgWindow = MsgBGPrinter_CreateInfoSysWin(work->messageBGSystem, work->msgData, 19);
-        MsgBGPrinter_InfoSysWinPrintMsg(work->msgWindow, 0, 0, 3);
+        work->msgWindow = MessageBGPrinter_CreateInfoSystemWindow(work->messageBGSystem, work->msgData, 19);
+        MessageBGPrinter_InfoSystemWindowPrintMessage(work->msgWindow, 0, 0, 3);
         (*state)++;
         break;
     case LIST_STEP_WAIT_MESSAGE:
-        if (MsgBGPrinter_InfoSysWinMain(work->msgWindow)) {
-            MsgBGPrinter_DeleteInfoSysWin(work->msgWindow);
+        if (MessageBGPrinter_InfoSystemWindowMain(work->msgWindow)) {
+            MessageBGPrinter_DeleteInfoSystemWindow(work->msgWindow);
             (*state)++;
         }
         break;
     case LIST_STEP_SHOW_LIST:
-        work->listWindow = MsgBGPrinter_CreateInfoMsgWin(work->messageBGSystem, work->msgData, 4, 1, 24, 22);
-        MsgBGPrinter_ClearInfoMsgWin(work->listWindow);
+        work->listWindow = MessageBGPrinter_CreateInfoMessageWindow(work->messageBGSystem, work->msgData, 4, 1, 24, 22);
+        MessageBGPrinter_ClearInfoMessageWindow(work->listWindow);
         PassPowerList_Print(work);
         (*state)++;
         break;
@@ -233,8 +233,8 @@ static GameEventReturnCode EventPassPowerList_Callback(GameEvent *event, u32 *st
         }
         break;
     default:
-        MsgBGPrinter_ClearInfoMsgWin(work->listWindow);
-        MsgBGPrinter_DeleteInfoMsgWin(work->listWindow);
+        MessageBGPrinter_ClearInfoMessageWindow(work->listWindow);
+        MessageBGPrinter_DeleteInfoMessageWindow(work->listWindow);
         PassPowerList_Exit(work);
         return GAMEEVENT_DONE;
     }
@@ -243,11 +243,11 @@ static GameEventReturnCode EventPassPowerList_Callback(GameEvent *event, u32 *st
 
 // Prints a pass power's name and the minutes and seconds it has left on a row of the list
 static void PassPowerList_PrintRow(PassPowerListWork *work, StrBuf *format, u8 passPower, u16 seconds, u8 row) {
-    loadPassPowerToStrbuf(work->wordSet, 0, passPower);
-    WordSetNumber(work->wordSet, 1, seconds / 60, 2, NUM_PAD_SPACE, TRUE);
-    WordSetNumber(work->wordSet, 2, seconds % 60, 2, NUM_PAD_ZERO, TRUE);
-    GFL_WordSetFormatStrbuf(work->wordSet, work->formatted, format);
-    MsgBGPrinter_InfoMsgWinPrintStr(work->listWindow, 0, row * 16, work->formatted);
+    loadPassPowerToStringBuffer(work->wordSet, 0, passPower);
+    WordSetNumber(work->wordSet, 1, seconds / 60, 2, NUMBER_PAD_SPACE, TRUE);
+    WordSetNumber(work->wordSet, 2, seconds % 60, 2, NUMBER_PAD_ZERO, TRUE);
+    GFL_WordSetFormatStringBuffer(work->wordSet, work->formatted, format);
+    MessageBGPrinter_InfoMessageWindowPrintString(work->listWindow, 0, row * 16, work->formatted);
 }
 
 // Prints the pass powers in use, the one with the least time left first
@@ -263,9 +263,9 @@ static void PassPowerList_Print(PassPowerListWork *work) {
 
     // The High Link save is fetched and not used
     getHighLinkBlockAddress(GameData_GetSaveControl(work->gameData));
-    GFL_MsgDataLoadStrbuf(work->msgData, Global10435_Text_ActivePassPower, work->stringBuffer);
-    MsgBGPrinter_InfoMsgWinPrintStr(work->listWindow, 0, 0, work->stringBuffer);
-    GFL_MsgDataLoadStrbuf(work->msgData, Global10435_Text_Empty_3, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->msgData, Global10435_Text_ActivePassPower, work->stringBuffer);
+    MessageBGPrinter_InfoMessageWindowPrintString(work->listWindow, 0, 0, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->msgData, Global10435_Text_Empty_3, work->stringBuffer);
 
     for (effect = 0, count = 0; effect < PASS_POWER_EFFECT_COUNT; effect++) {
         order[effect] = effect;

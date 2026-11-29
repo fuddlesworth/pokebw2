@@ -108,7 +108,7 @@ BtlServer *BattleServer_Create(BtlMainModule *mainModule, const MATHRandContext3
     server->changeLock = 0;
     server->commCompetitor = commCompetitor;
     server->rand = *rand;
-    server->strBuf = GFL_StrBufCreate(0x20, heapId);
+    server->stringBuf = GFL_StringBufCreate(0x20, heapId);
     BattleCalculation_ResetRand(rand);
     for (i = 0; i < 4; i++) {
         ServerClient_Clear(&server->clients[i]);
@@ -152,7 +152,7 @@ void BattleServer_Start(BtlServer *server) {
 void BattleServer_Delete(BtlServer *server) {
     int i;
 
-    GFL_StrBufFree(server->strBuf);
+    GFL_StringBufFree(server->stringBuf);
     BattleServerFlow_Delete(server->flow);
     for (i = 0; i < 4; i++) {
         if (server->clients[i].clientId != BATTLE_SERVER_CLIENT_NONE && server->clients[i].adapter != NULL &&
@@ -197,7 +197,7 @@ BOOL BattleServer_ProcStart(BtlServer *server, int *seq) {
     case BATTLE_SERVER_START_SEQUENCE_WAIT_SETUP_VIEW:
         if (BattleServer_AllClientsReplied(server)) {
             BattleServer_FinishCommand(server);
-            if (BtlSetup_GetBattleType(server->mainModule) != BTL_TYPE_CAPTURE_DEMO) {
+            if (BattleSetup_GetBattleType(server->mainModule) != BTL_TYPE_CAPTURE_DEMO) {
                 BattleServer_SendRecordStartChunk(server, BattleServerFlow_StartBattle(server->flow));
                 (*seq)++;
             } else {
@@ -295,8 +295,8 @@ BOOL BattleServer_ProcSelectAction(BtlServer *server, int *seq) {
                 *seq = BATTLE_SERVER_ACTION_SEQUENCE_RUN_TURN;
                 break;
             case BATTLE_FLOW_RESULT_FAINT_SWITCH: {
-                u32 battleType = BtlSetup_GetBattleType(server->mainModule);
-                u32 battleStyle = BtlSetup_GetBattleStyle(server->mainModule);
+                u32 battleType = BattleSetup_GetBattleType(server->mainModule);
+                u32 battleStyle = BattleSetup_GetBattleStyle(server->mainModule);
 
                 if (battleType == BTL_TYPE_WILD && battleStyle == BTL_STYLE_SINGLE) {
                     BattleServer_SetProc(server, BattleServer_ProcAskEscape);
@@ -577,7 +577,7 @@ BOOL BattleServer_ProcBattleEnd(BtlServer *server, int *seq) {
 
     server->exitData.result = result;
     server->exitData.playerClientId = GetPlayerClientID(server->mainModule);
-    switch (BtlSetup_GetBattleType(server->mainModule)) {
+    switch (BattleSetup_GetBattleType(server->mainModule)) {
     case BTL_TYPE_TRAINER:
         BattleServer_SetProc(server, BattleServer_ProcTrainerEnd);
         break;
@@ -588,17 +588,17 @@ BOOL BattleServer_ProcBattleEnd(BtlServer *server, int *seq) {
         BattleServer_SetProc(server, BattleServer_ProcCommEnd);
         break;
     case BTL_TYPE_WILD:
-        if (result == BTL_RESULT_VICTORY) {
+        if (result == BATTLE_RESULT_VICTORY) {
             BattleServer_SetProc(server, BattleServer_ProcWildWindow);
-        } else if (result == BTL_RESULT_DEFEAT || result == BTL_RESULT_DRAW) {
+        } else if (result == BATTLE_RESULT_DEFEAT || result == BATTLE_RESULT_DRAW) {
             BattleServer_SetProc(server, BattleServer_ProcWildLose);
         } else {
             BattleServer_SetProc(server, BattleServer_ProcWaitExit);
         }
         break;
     default:
-        if (result == BTL_RESULT_VICTORY) {
-            GFL_SndBGMPlay(GetWindowBGM(server->mainModule), 0xffff);
+        if (result == BATTLE_RESULT_VICTORY) {
+            GFL_SoundBGMPlay(GetWindowBGM(server->mainModule), 0xffff);
         }
         BattleServer_SetProc(server, BattleServer_ProcWaitExit);
         break;
@@ -950,16 +950,16 @@ BattleAction ClientActions_GetAction(const BattleClientActions *clientActions, u
 }
 
 void BattleServer_SendNicknameBeacon(BtlServer *server, BattleMon *mon) {
-    PokeParty_GetParam(GetSrcData(mon), PKM_PARAM_NICKNAME, server->strBuf);
-    GameBeaconSys_SendNickname(server->strBuf);
+    PokemonParty_GetParam(GetSrcData(mon), PKM_PARAM_NICKNAME, server->stringBuf);
+    GameBeaconSystem_SendNickname(server->stringBuf);
 }
 
 void BattleServer_NotifyCapture(BtlServer *server, BattleMon *mon) {
-    u32 species = PokeParty_GetParam(GetSrcData(mon), PKM_PARAM_SPECIES, NULL);
-    BOOL a = BtlSetup_IsBattleType(server->mainModule, BTL_SETUP_FLAG_EFFECT_ENCOUNT);
-    BOOL b = BtlSetup_IsBattleType(server->mainModule, BTL_SETUP_FLAG_DISGUISED);
+    u32 species = PokemonParty_GetParam(GetSrcData(mon), PKM_PARAM_SPECIES, NULL);
+    BOOL a = BattleSetup_IsBattleType(server->mainModule, BATTLE_SETUP_FLAG_EFFECT_ENCOUNTER);
+    BOOL b = BattleSetup_IsBattleType(server->mainModule, BATTLE_SETUP_FLAG_DISGUISED);
 
-    GameBeaconSys_SendCapture(species, a, b);
+    GameBeaconSystem_SendCapture(species, a, b);
     IncRecord(server->mainModule, 7);
     IncRecord(server->mainModule, 0x54);
     JoinAvenue_RecordActivity(0x1f);

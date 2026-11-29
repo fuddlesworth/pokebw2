@@ -8,7 +8,7 @@
 #include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
-#define OVERLAY_POKEMONTRADE OVERLAY_ID(194)
+#define OVERLAY_POKEMON_TRADE OVERLAY_ID(194)
 
 // What to do after the trade
 #define TRADE_NEXT_EVOLVE 1
@@ -47,12 +47,12 @@ typedef struct {
 
 // For GTS Negotiation
 extern const GameProcFunctions POKEMON_TRADE_PROC_FUNCTIONS;
-extern const GameProcFunctions POKEMONTRADE_WIFICLUB_PROC_FUNCTIONS;
+extern const GameProcFunctions POKEMON_TRADE_WIFICLUB_PROC_FUNCTIONS;
 // For the infrared event
-extern const GameProcFunctions POKEMONTRADE_IRC_PROC_FUNCTIONS;
+extern const GameProcFunctions POKEMON_TRADE_IRC_PROC_FUNCTIONS;
 // The procs that only show the trade's animation: the infrared trade's, which the in-game trades show, and the Global
 // Trade Station's
-extern const GameProcFunctions POKEMONTRADE_IRCDEMO_PROC_FUNCTIONS;
+extern const GameProcFunctions POKEMON_TRADE_IRCDEMO_PROC_FUNCTIONS;
 extern const GameProcFunctions POKEMON_TRADE_GTS_WITHDRAW_PROC_FUNCTIONS;
 extern const GameProcFunctions POKEMON_TRADE_GTS_TRADE_PROC_FUNCTIONS;
 extern const GameProcFunctions POKEMON_TRADE_GTS_DEPOSIT_PROC_FUNCTIONS;

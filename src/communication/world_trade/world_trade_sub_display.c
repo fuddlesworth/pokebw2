@@ -67,8 +67,8 @@ static const TouchRect sSubLcdObjTouchRects[] = {
 };
 
 void WorldTrade_SubLcdActorAdd(WorldTradeWork *wk) {
-    ClActorSetup setup;
-    ClActorPos pos;
+    CellActorSetup setup;
+    CellActorPosition pos;
     int i;
 
     SubLcd_FieldObjLoad(wk);
@@ -78,49 +78,50 @@ void WorldTrade_SubLcdActorAdd(WorldTradeWork *wk) {
     setup.sequence = 0;
     setup.priority = 0;
     setup.bgPriority = 0;
-    wk->subActor[0] = ClActor_Create(
-        wk->clactUnit, wk->clactRes[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_CHAR],
-        wk->clactRes[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_PLTT],
-        wk->clactRes[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 1, HEAPID_WORLDTRADE);
-    ClActor_SetAutoAnim(wk->subActor[0], TRUE);
-    ClActor_SetBgPriority(wk->subActor[0], 2);
-    ClActor_SetSequence(wk->subActor[0], 3);
-    ClActor_SetVisible(wk->subActor[0], TRUE);
+    wk->subActor[0] = CellActor_Create(
+        wk->clactUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_CHAR],
+        wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_PLTT],
+        wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 1, HEAPID_WORLDTRADE);
+    CellActor_SetAutoAnim(wk->subActor[0], TRUE);
+    CellActor_SetBgPriority(wk->subActor[0], 2);
+    CellActor_SetSequence(wk->subActor[0], 3);
+    CellActor_SetVisible(wk->subActor[0], TRUE);
 
     for (i = 0; i < 7; i++) {
-        wk->subActor[1 + i] = ClActor_Create(
-            wk->clactUnit, wk->clactRes[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CHAR],
-            wk->clactRes[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_PLTT],
-            wk->clactRes[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 1, HEAPID_WORLDTRADE);
-        ClActor_SetAutoAnim(wk->subActor[1 + i], TRUE);
-        ClActor_SetSequence(wk->subActor[1 + i], i * 4 + 14);
-        ClActor_SetVisible(wk->subActor[1 + i], FALSE);
+        wk->subActor[1 + i] = CellActor_Create(
+            wk->clactUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CHAR],
+            wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_PLTT],
+            wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 1,
+            HEAPID_WORLDTRADE);
+        CellActor_SetAutoAnim(wk->subActor[1 + i], TRUE);
+        CellActor_SetSequence(wk->subActor[1 + i], i * 4 + 14);
+        CellActor_SetVisible(wk->subActor[1 + i], FALSE);
         SubLcd_ActorPosition(wk->subActor[1 + i], sSubLcdObjPosition[i].x, sSubLcdObjPosition[i].y);
-        ClActor_SetBgPriority(wk->subActor[1 + i], 2);
-        ClActor_SetPalette(wk->subActor[1 + i], (u8)(i + 2), 1);
+        CellActor_SetBgPriority(wk->subActor[1 + i], 2);
+        CellActor_SetPalette(wk->subActor[1 + i], (u8)(i + 2), 1);
     }
 
-    wk->partnerCursorActor = ClActor_Create(
-        wk->clactUnit, wk->clactRes[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CHAR],
-        wk->clactRes[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_PLTT],
-        wk->clactRes[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 1, HEAPID_WORLDTRADE);
-    ClActor_SetAutoAnim(wk->partnerCursorActor, TRUE);
-    ClActor_SetSequence(wk->partnerCursorActor, 43);
-    ClActor_SetVisible(wk->partnerCursorActor, FALSE);
+    wk->partnerCursorActor = CellActor_Create(
+        wk->clactUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CHAR],
+        wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_PLTT],
+        wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 1, HEAPID_WORLDTRADE);
+    CellActor_SetAutoAnim(wk->partnerCursorActor, TRUE);
+    CellActor_SetSequence(wk->partnerCursorActor, 43);
+    CellActor_SetVisible(wk->partnerCursorActor, FALSE);
     SubLcd_ActorPosition(wk->partnerCursorActor, 128, 82);
-    ClActor_SetBgPriority(wk->partnerCursorActor, 1);
+    CellActor_SetBgPriority(wk->partnerCursorActor, 1);
 
-    wk->promptDsActor = ClActor_Create(
-        wk->clactUnit, wk->clactRes[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CHAR],
-        wk->clactRes[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_PLTT],
-        wk->clactRes[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 1, HEAPID_WORLDTRADE);
-    ClActor_SetAutoAnim(wk->promptDsActor, TRUE);
-    ClActor_SetSequence(wk->promptDsActor, 42);
+    wk->promptDsActor = CellActor_Create(
+        wk->clactUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CHAR],
+        wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_PLTT],
+        wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 1, HEAPID_WORLDTRADE);
+    CellActor_SetAutoAnim(wk->promptDsActor, TRUE);
+    CellActor_SetSequence(wk->promptDsActor, 42);
     WorldTrade_ActorPosition(wk->promptDsActor, 55, wk->drawOffset + 168);
-    ClActor_SetVisible(wk->promptDsActor, FALSE);
+    CellActor_SetVisible(wk->promptDsActor, FALSE);
 
     for (i = 0; i < 8; i++) {
-        ClActor_GetSurfacePos(wk->subActor[i], &pos, 1);
+        CellActor_GetSurfacePosition(wk->subActor[i], &pos, 1);
         wk->subActorY[i][0] = pos.x;
         wk->subActorY[i][1] = pos.y;
     }
@@ -131,18 +132,18 @@ void WorldTrade_HeroDemo(WorldTradeWork *wk) {
 
     WorldTrade_SubLcdActorAdd(wk);
     wk->heroDemoWork = GFL_HeapAllocate(HEAPID_WORLDTRADE, sizeof(SubLcdHeroDemo), FALSE, "worldtrade_sublcd.c", 212);
-    wk->demoTask = GFL_TCBMgrAddTask(wk->tcbManager, SubLcd_HeroDemoTask, wk->heroDemoWork, 5);
+    wk->demoTask = GFL_TCBManagerAddTask(wk->tcbManager, SubLcd_HeroDemoTask, wk->heroDemoWork, 5);
     demo = GFL_TCBGetData(wk->demoTask);
     demo->seq = HERO_ENTER_WALK_TO_STOP;
     demo->y = -40;
     demo->wk = wk;
     wk->demoEnd = 0;
     SubLcd_HeroAnimSet(demo, 0);
-    GFL_SndSEPlay(SEQ_SE_SYS_86);
+    GFL_SoundSEPlay(SEQ_SE_SYS_86);
 }
 
 static void SubLcd_HeroAnimSet(SubLcdHeroDemo *demo, int seq) {
-    ClActor_SetSequence(demo->wk->subActor[0], seq);
+    CellActor_SetSequence(demo->wk->subActor[0], seq);
 }
 
 static void SubLcd_HeroDemoTask(TCB *tcb, void *data) {
@@ -160,7 +161,7 @@ static void SubLcd_HeroDemoTask(TCB *tcb, void *data) {
         SubLcd_ActorPosition(wk->subActor[0], 128, demo->y);
         break;
     case HERO_ENTER_WAIT_ANIMATION:
-        if (!ClActor_IsAnimActive(wk->subActor[0])) {
+        if (!CellActor_IsAnimActive(wk->subActor[0])) {
             SubLcd_HeroAnimSet(demo, 2);
             demo->seq = HERO_ENTER_WALK_TO_END;
         }
@@ -176,7 +177,7 @@ static void SubLcd_HeroDemoTask(TCB *tcb, void *data) {
         SubLcd_ActorPosition(wk->subActor[0], 128, demo->y);
         break;
     case HERO_ENTER_FINISH:
-        GFL_SndSEPlay(SEQ_SE_PC_LOGIN);
+        GFL_SoundSEPlay(SEQ_SE_PC_LOGIN);
         demo->wk->demoEnd = 1;
         GFL_HeapFree(demo);
         GFL_TCBRemove(tcb);
@@ -188,13 +189,13 @@ void WorldTrade_ReturnHeroDemo(WorldTradeWork *wk) {
     SubLcdHeroDemo *demo;
 
     wk->heroDemoWork = GFL_HeapAllocate(HEAPID_WORLDTRADE, sizeof(SubLcdHeroDemo), FALSE, "worldtrade_sublcd.c", 336);
-    wk->demoTask = GFL_TCBMgrAddTask(wk->tcbManager, SubLcd_ReturnHeroDemoTask, wk->heroDemoWork, 5);
+    wk->demoTask = GFL_TCBManagerAddTask(wk->tcbManager, SubLcd_ReturnHeroDemoTask, wk->heroDemoWork, 5);
     demo = GFL_TCBGetData(wk->demoTask);
     demo->seq = HERO_RETURN_WALK_TO_STOP;
     demo->y = 138;
     demo->wk = wk;
     SubLcd_HeroAnimSet(demo, 5);
-    GFL_SndSEPlay(SEQ_SE_PC_LOGOFF);
+    GFL_SoundSEPlay(SEQ_SE_PC_LOGOFF);
 }
 
 static void SubLcd_ReturnHeroDemoTask(TCB *tcb, void *data) {
@@ -212,10 +213,10 @@ static void SubLcd_ReturnHeroDemoTask(TCB *tcb, void *data) {
         SubLcd_ActorPosition(wk->subActor[0], 128, demo->y);
         break;
     case HERO_RETURN_WAIT_ANIMATION:
-        if (!ClActor_IsAnimActive(wk->subActor[0])) {
+        if (!CellActor_IsAnimActive(wk->subActor[0])) {
             SubLcd_HeroAnimSet(demo, 0);
             demo->seq = HERO_RETURN_WALK_OUT;
-            GFL_SndSEPlay(SEQ_SE_SYS_87);
+            GFL_SoundSEPlay(SEQ_SE_SYS_87);
         }
         break;
     case HERO_RETURN_WALK_OUT:
@@ -235,11 +236,11 @@ static void SubLcd_ReturnHeroDemoTask(TCB *tcb, void *data) {
 }
 
 static void SubLcd_ActorPosition(CellActor *act, int x, int y) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
     pos.x = x;
     pos.y = y - 8;
-    ClActor_SetSurfacePos(act, &pos, 1);
+    CellActor_SetSurfacePosition(act, &pos, 1);
 }
 
 int WorldTrade_SubLcdObjHitCheck(int count) {
@@ -255,20 +256,20 @@ void WorldTrade_SubLcdMatchObjAppear(WorldTradeWork *wk, int count, int appear) 
     int i;
 
     if (count != 0 && appear == 1) {
-        GFL_SndSEPlay(SEQ_SE_FLD_05);
+        GFL_SoundSEPlay(SEQ_SE_FLD_05);
     }
     for (i = 0; i < 7; i++) {
         if (i < count) {
             SubLcd_FieldObjTrans(wk->fieldObjCharacterData, wk->fieldObjPaletteData, i,
                                  wk->downloadPokemonData[i].trainerType, wk->downloadPokemonData[i].gender);
             if (appear) {
-                ClActor_SetSequence(wk->subActor[1 + i], i * 4 + 14);
+                CellActor_SetSequence(wk->subActor[1 + i], i * 4 + 14);
             } else {
-                ClActor_SetSequence(wk->subActor[1 + i], i * 4 + 17);
+                CellActor_SetSequence(wk->subActor[1 + i], i * 4 + 17);
             }
-            ClActor_SetVisible(wk->subActor[1 + i], TRUE);
+            CellActor_SetVisible(wk->subActor[1 + i], TRUE);
         } else {
-            ClActor_SetVisible(wk->subActor[1 + i], FALSE);
+            CellActor_SetVisible(wk->subActor[1 + i], FALSE);
         }
     }
 }
@@ -282,9 +283,9 @@ void WorldTrade_SubLcdMatchObjHide(WorldTradeWork *wk) {
 
     for (i = 0; i < 7; i++) {
         if (wk->subActor[1 + i] != NULL) {
-            if (ClActor_GetSequence(wk->subActor[1 + i]) != SubLcd_ObjAnimBase(i) + 1 &&
-                ClActor_IsVisible(wk->subActor[1 + i])) {
-                ClActor_SetSequence(wk->subActor[1 + i], SubLcd_ObjAnimBase(i) + 1);
+            if (CellActor_GetSequence(wk->subActor[1 + i]) != SubLcd_ObjAnimBase(i) + 1 &&
+                CellActor_IsVisible(wk->subActor[1 + i])) {
+                CellActor_SetSequence(wk->subActor[1 + i], SubLcd_ObjAnimBase(i) + 1);
             }
         }
     }

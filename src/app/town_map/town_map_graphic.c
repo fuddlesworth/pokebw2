@@ -49,7 +49,7 @@ static void TownMapGraphic_VBlank(TCB *tcb, void *data);
 static void TownMapBG_Init(TownMapBG *bg, HeapID heapId);
 static void TownMapBG_Free(TownMapBG *bg);
 static void TownMapBG_VBlank(TownMapBG *bg);
-static void TownMapCellActor_Init(TownMapCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void TownMapCellActor_Init(TownMapCellActor *cellActor, const BGSystemVRAMConfig *vramConfig, HeapID heapId);
 static void TownMapCellActor_Free(TownMapCellActor *cellActor);
 static void TownMapCellActor_Update(TownMapCellActor *cellActor);
 static void TownMapCellActor_VBlank(TownMapCellActor *cellActor);
@@ -57,10 +57,10 @@ static CellActor *TownMapCellActor_GetActor(TownMapCellActor *cellActor, u32 ind
 static CellActorUnit *TownMapCellActor_GetUnit(TownMapCellActor *cellActor, u32 index);
 static u32 TownMapCellActor_GetResource(TownMapCellActor *cellActor, u32 index);
 
-static const BGSysLCDConfig sTownMapLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_5, GX_BGMODE_0, GX_BG0_AS_2D };
+static const BGSystemLCDConfig sTownMapLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_5, GX_BGMODE_0, GX_BG0_AS_2D };
 
 // clang-format off
-static const BGSysVRAMConfig sTownMapVRAMConfig = {
+static const BGSystemVRAMConfig sTownMapVRAMConfig = {
     GX_VRAM_A | GX_VRAM_D, GX_VRAM_E,               GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B,     GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,        GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,      GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -145,11 +145,11 @@ static void TownMapGraphic_InitDisplay(void) {
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sTownMapVRAMConfig);
-    GFL_BGSysSetDisplayLayout(0);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sTownMapVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(0);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
     GFL_TextRndInitColorIndexLUT();
 }
 
@@ -165,84 +165,84 @@ static void TownMapBG_Init(TownMapBG *bg, HeapID heapId) {
     ArcTool *arc;
 
     MI_CpuFill8(bg, 0, sizeof(TownMapBG));
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sTownMapLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sTownMapLCDConfig);
     for (i = 0; i < TOWNMAP_BG_COUNT; i++) {
-        GFL_BGSysCreateBG(sTownMapBGSetups[i].bg, &sTownMapBGSetups[i].setup, sTownMapBGSetups[i].mode);
-        GFL_BGSysSetBGEnabled(sTownMapBGSetups[i].bg, TRUE);
+        GFL_BGSystemCreateBG(sTownMapBGSetups[i].bg, &sTownMapBGSetups[i].setup, sTownMapBGSetups[i].mode);
+        GFL_BGSystemSetBGEnabled(sTownMapBGSetups[i].bg, TRUE);
     }
-    arc = GFL_ArcSysCreateFileHandle(ARCID_TOWNMAP_GRA, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_TOWNMAP_GRA, heapId);
     // The map's 256-color palettes, in the slots of BG3 and BG2
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, 2, 0x6000, 0x2000, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, 2, 0x4000, 0x2000, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 5, 2, 0, 0x10000, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 7, 3, 0, 0x10000, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 17, 2, 0, 0x800, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 16, 3, 0, 0x800, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 5, 2, 0, 0x10000, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 7, 3, 0, 0x10000, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 17, 2, 0, 0x800, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 16, 3, 0, 0x800, FALSE, heapId);
     // The upper screen's background
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, 4, 0, 0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 6, 5, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 15, 5, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 6, 5, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 15, 5, 0, 0, FALSE, heapId);
     // The font's palette, as palette 14 of both screens
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 14 * 0x20, 0x20, heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 14 * 0x20, 0x20, heapId);
-    GFL_BGSysFillChar(1, 0, 1, 0);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 14 * 0x20, 0x20, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 14 * 0x20, 0x20, heapId);
+    GFL_BGSystemFillChar(1, 0, 1, 0);
     GFL_ArcToolFree(arc);
 }
 
 static void TownMapBG_Free(TownMapBG *bg) {
     int i;
 
-    GFL_BGSysFreeFilledChar(1, 1, 0);
+    GFL_BGSystemFreeFilledChar(1, 1, 0);
     for (i = 0; i < TOWNMAP_BG_COUNT; i++) {
-        GFL_BGSysClearBG(sTownMapBGSetups[i].bg);
-        GFL_BGSysReleaseBG(sTownMapBGSetups[i].bg);
+        GFL_BGSystemClearBG(sTownMapBGSetups[i].bg);
+        GFL_BGSystemReleaseBG(sTownMapBGSetups[i].bg);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     MI_CpuFill8(bg, 0, sizeof(TownMapBG));
 }
 
 static void TownMapBG_VBlank(TownMapBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
-static void TownMapCellActor_Init(TownMapCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+static void TownMapCellActor_Init(TownMapCellActor *cellActor, const BGSystemVRAMConfig *vramConfig, HeapID heapId) {
     int i;
     ArcTool *arc;
 
     MI_CpuFill8(cellActor, 0, sizeof(TownMapCellActor));
     {
-        ClActSysSetup setup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+        CellActorSystemSetup setup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
 
-        ClActSys_Create(&setup, vramConfig, heapId);
+        CellActorSystem_Create(&setup, vramConfig, heapId);
     }
-    cellActor->units[TOWNMAP_UNIT_MAIN] = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(cellActor->units[TOWNMAP_UNIT_MAIN]);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_TOWNMAP_GRA, heapId);
-    cellActor->res[TOWNMAP_RESOURCE_PLTT] = ClActSys_LoadPltt(arc, 2, CLACT_VRAM_MAIN, 0, heapId);
-    cellActor->res[TOWNMAP_RESOURCE_CHARS] = ClActSys_LoadChars(arc, 8, FALSE, CLACT_VRAM_MAIN, heapId);
-    cellActor->res[TOWNMAP_RESOURCE_CELL_ANIMS] = ClActSys_LoadCellAnims(arc, 12, 19, heapId);
+    cellActor->units[TOWNMAP_UNIT_MAIN] = CellActorUnit_Create(128, 0, heapId);
+    CellActorUnit_UseSystemRenderer(cellActor->units[TOWNMAP_UNIT_MAIN]);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_TOWNMAP_GRA, heapId);
+    cellActor->res[TOWNMAP_RESOURCE_PLTT] = CellActorSystem_LoadPltt(arc, 2, CELL_ACTOR_VRAM_MAIN, 0, heapId);
+    cellActor->res[TOWNMAP_RESOURCE_CHARS] = CellActorSystem_LoadChars(arc, 8, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+    cellActor->res[TOWNMAP_RESOURCE_CELL_ANIMS] = CellActorSystem_LoadCellAnims(arc, 12, 19, heapId);
     GFL_ArcToolFree(arc);
     {
-        ClActorSetup setup;
+        CellActorSetup setup;
 
-        MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+        MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
         for (i = 0; i < TOWNMAP_ACTOR_COUNT; i++) {
-            cellActor->actors[i] = ClActor_Create(
+            cellActor->actors[i] = CellActor_Create(
                 cellActor->units[TOWNMAP_UNIT_MAIN], cellActor->res[TOWNMAP_RESOURCE_CHARS],
                 cellActor->res[TOWNMAP_RESOURCE_PLTT], cellActor->res[TOWNMAP_RESOURCE_CELL_ANIMS], &setup, 1, heapId);
         }
     }
-    ClActor_SetSequence(cellActor->actors[TOWNMAP_ACTOR_NAME_PLATE], 0);
-    ClActor_SetSequence(cellActor->actors[TOWNMAP_ACTOR_CURSOR], 4);
-    ClActor_SetSequence(cellActor->actors[TOWNMAP_ACTOR_RING], 5);
-    ClActor_SetSequence(cellActor->actors[TOWNMAP_ACTOR_PLAYER], 6);
+    CellActor_SetSequence(cellActor->actors[TOWNMAP_ACTOR_NAME_PLATE], 0);
+    CellActor_SetSequence(cellActor->actors[TOWNMAP_ACTOR_CURSOR], 4);
+    CellActor_SetSequence(cellActor->actors[TOWNMAP_ACTOR_RING], 5);
+    CellActor_SetSequence(cellActor->actors[TOWNMAP_ACTOR_PLAYER], 6);
     for (i = 0; i < TOWNMAP_ACTOR_COUNT; i++) {
-        ClActor_SetVisible(cellActor->actors[i], FALSE);
+        CellActor_SetVisible(cellActor->actors[i], FALSE);
     }
 }
 
@@ -251,25 +251,25 @@ static void TownMapCellActor_Free(TownMapCellActor *cellActor) {
 
     for (i = 0; i < TOWNMAP_ACTOR_COUNT; i++) {
         if (cellActor->actors[i] != NULL) {
-            ClActor_Delete(cellActor->actors[i]);
+            CellActor_Delete(cellActor->actors[i]);
         }
     }
-    ClActSys_FreeCellAnims(cellActor->res[TOWNMAP_RESOURCE_CELL_ANIMS]);
-    ClActSys_FreeChars(cellActor->res[TOWNMAP_RESOURCE_CHARS]);
-    ClActSys_FreePltt(cellActor->res[TOWNMAP_RESOURCE_PLTT]);
+    CellActorSystem_FreeCellAnims(cellActor->res[TOWNMAP_RESOURCE_CELL_ANIMS]);
+    CellActorSystem_FreeChars(cellActor->res[TOWNMAP_RESOURCE_CHARS]);
+    CellActorSystem_FreePltt(cellActor->res[TOWNMAP_RESOURCE_PLTT]);
     if (cellActor->units[TOWNMAP_UNIT_MAIN] != NULL) {
-        ClActUnit_Delete(cellActor->units[TOWNMAP_UNIT_MAIN]);
+        CellActorUnit_Delete(cellActor->units[TOWNMAP_UNIT_MAIN]);
     }
-    ClActSys_Delete();
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(TownMapCellActor));
 }
 
 static void TownMapCellActor_Update(TownMapCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void TownMapCellActor_VBlank(TownMapCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static CellActor *TownMapCellActor_GetActor(TownMapCellActor *cellActor, u32 index) {

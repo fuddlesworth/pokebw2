@@ -9,7 +9,7 @@
 
 void NetIrc_Init(u32 timeout, u8 gameCode);
 void NetIrc_Exit(void);
-void NetIrc_SetRecvCallback(GFLNetRecvFunc callback);
+void NetIrc_SetRecvCallback(GFLNetRecvFunction callback);
 void NetIrc_SetInitialized(void);
 BOOL NetIrc_IsInitialized(void);
 u8 NetIrc_GetSendTurn(void);

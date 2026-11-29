@@ -84,8 +84,8 @@ static void PokemonTrade3D_DeleteIcaStreams(PokemonTrade3DWork *work);
 static void PokemonTrade3D_AddUnit(PokemonTradeWork *wk, int sceneId);
 static void PokemonTrade3D_RemoveUnit(PokemonTradeWork *wk);
 static void PokemonTrade3D_Draw3DScene(PokemonTradeWork *wk);
-static void PokemonTrade3D_SetMultiCellSpriteOffsetForSpecies(MULTI_CELL_SPRITE *mcss, const VecFx32 *scale, BOOL front,
-                                                              PartyPkm *pkm);
+static void PokemonTrade3D_SetMultiCellSpriteOffsetForSpecies(MULTI_CELL_SPRITE *multiCellSprite, const VecFx32 *scale,
+                                                              BOOL front, PartyPkm *pkm);
 static void PokemonTrade3D_EmitCubeVertex(int vertex);
 static void PokemonTrade3D_SetCubeNormal(int normal);
 static void PokemonTrade3D_SetCubeTexCoord(int texCoord);
@@ -117,33 +117,33 @@ static const VecFx32 sCameraUp = { 0, FX32_ONE, 0 };
 static const G3DSceneActorSetup sSceneActor = { 0, 0, 0, 0, sSceneAnimations, NELEMS(sSceneAnimations) };
 
 static const G3DSceneResourceSetup sScene1Resources[3] = {
-    { ARCID_POKEMONTRADE_DEMO, 0x17, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_POKEMONTRADE_DEMO, 0x16, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_POKEMONTRADE_DEMO, 0x18, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_POKEMONTRADE_DEMO, 0x17, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_POKEMONTRADE_DEMO, 0x16, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_POKEMONTRADE_DEMO, 0x18, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const G3DSceneResourceSetup sScene2Resources[3] = {
-    { ARCID_POKEMONTRADE_2D, 0x6, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_POKEMONTRADE_2D, 0x5, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_POKEMONTRADE_2D, 0x7, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_POKEMONTRADE_2D, 0x6, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_POKEMONTRADE_2D, 0x5, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_POKEMONTRADE_2D, 0x7, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const G3DSceneResourceSetup sScene3Resources[3] = {
-    { ARCID_POKEMONTRADE_DEMO, 0x2f, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_POKEMONTRADE_DEMO, 0x2e, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_POKEMONTRADE_DEMO, 0x30, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_POKEMONTRADE_DEMO, 0x2f, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_POKEMONTRADE_DEMO, 0x2e, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_POKEMONTRADE_DEMO, 0x30, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const G3DSceneResourceSetup sScene4Resources[3] = {
-    { ARCID_POKEMONTRADE_DEMO, 0x2c, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_POKEMONTRADE_DEMO, 0x2b, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_POKEMONTRADE_DEMO, 0x2d, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_POKEMONTRADE_DEMO, 0x2c, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_POKEMONTRADE_DEMO, 0x2b, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_POKEMONTRADE_DEMO, 0x2d, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const G3DSceneResourceSetup sScene5Resources[3] = {
-    { ARCID_POKEMONTRADE_DEMO, 0x21, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_POKEMONTRADE_DEMO, 0x20, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_POKEMONTRADE_DEMO, 0x22, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_POKEMONTRADE_DEMO, 0x21, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_POKEMONTRADE_DEMO, 0x20, 0, G3D_SCENE_RESOURCE_ARCSYS },
+    { ARCID_POKEMONTRADE_DEMO, 0x22, 0, G3D_SCENE_RESOURCE_ARCSYS },
 };
 
 static const Light sLights[4] = {
@@ -221,7 +221,7 @@ static void PokemonTradeSave_Init3DProjection(HeapID heapId) {
             FX32_CONST(400),
             0,
         };
-        GFL_G3DSysMtxSetProjection(&projection);
+        GFL_G3DSystemMtxSetProjection(&projection);
     }
 }
 
@@ -239,7 +239,7 @@ static void PokemonTradeSave_SetCameraSummary(PokemonTradeWork *wk) {
     vec.x = 0;
     vec.y = FX32_CONST(43);
     vec.z = 0;
-    GFL_G3DCameraSetLookatPos(wk->sceneCamera, &pos);
+    GFL_G3DCameraSetLookatPosition(wk->sceneCamera, &pos);
     GFL_G3DCameraSetLookatTarget(wk->sceneCamera, &vec);
     pos.z -= FX32_ONE;
     GFL_G3DCameraSetProjectionZFar(wk->sceneCamera, &pos.z);
@@ -263,7 +263,7 @@ static void PokemonTradeSave_SetCameraTrade(PokemonTradeWork *wk) {
     vec.x = 0;
     vec.y = 0;
     vec.z = 0;
-    GFL_G3DCameraSetLookatPos(wk->sceneCamera, &pos);
+    GFL_G3DCameraSetLookatPosition(wk->sceneCamera, &pos);
     GFL_G3DCameraSetLookatTarget(wk->sceneCamera, &vec);
     GFL_G3DCameraSetProjectionZNear(wk->sceneCamera, &near);
     GFL_G3DCameraSetProjectionZFar(wk->sceneCamera, &far);
@@ -290,7 +290,7 @@ static void PokemonTradeSave_Setup3DDrawState(PokemonTradeWork *wk, SRTMatrix *m
     MTX_Identity33_(&mtx->rotation);
     if (wk->work3D != NULL) {
         if (!wk->work3D->cameraPositionDone) {
-            GFL_G3DCurveApplyCameraPosTranslation(wk->sceneCamera, wk->work3D->cameraPositionPath);
+            GFL_G3DCurveApplyCameraPositionTranslation(wk->sceneCamera, wk->work3D->cameraPositionPath);
         }
         if (!wk->work3D->cameraTargetDone) {
             GFL_G3DCurveApplyCameraTgtTranslation(wk->sceneCamera, wk->work3D->cameraTargetPath);
@@ -306,7 +306,7 @@ static void PokemonTradeSave_Setup3DDrawState(PokemonTradeWork *wk, SRTMatrix *m
     G3X_SetClearColor(GX_RGB(0, 0, 0), 0, 0x7fff, 63, FALSE);
     G3_ViewPort(0, 0, 255, 191);
     for (i = 0; i < NELEMS(sLights); i++) {
-        GFL_G3DSysLightSet(i, &sLights[i]);
+        GFL_G3DSystemLightSet(i, &sLights[i]);
     }
     if (wk->work3D != NULL) {
         if (wk->work3D->emitters[0] != NULL) {
@@ -409,7 +409,7 @@ void PokemonTrade3D_SetupParticleSystemsLow(PokemonTrade3DWork *work) {
     work->resource = Particle_ReadResource(ARCID_POKEMONTRADE_DEMO, 0x35, HEAPID_TAIL(work->heapId));
     for (i = 0; i < 4; i++) {
         OS_WaitInterrupt(TRUE, OS_IE_V_BLANK);
-        Particle_SetExternalResource(work->systems[i], work->resource, TRUE, GFL_VBlankGetTCBMgr());
+        Particle_SetExternalResource(work->systems[i], work->resource, TRUE, GFL_VBlankGetTCBManager());
     }
 }
 
@@ -418,7 +418,7 @@ void PokemonTrade3D_SetupParticleSystemsHigh(PokemonTrade3DWork *work) {
 
     for (i = 4; i < 9; i++) {
         OS_WaitInterrupt(TRUE, OS_IE_V_BLANK);
-        Particle_SetExternalResource(work->systems[i], work->resource, TRUE, GFL_VBlankGetTCBMgr());
+        Particle_SetExternalResource(work->systems[i], work->resource, TRUE, GFL_VBlankGetTCBManager());
     }
 }
 
@@ -457,7 +457,7 @@ void PokemonTrade3D_Init3DScene(PokemonTradeWork *wk) {
     wk->scene = SCENE_NONE;
     wk->sceneId = -1;
     PokemonTradeSave_Init3DProjection(HEAPID_POKEMON_TRADE);
-    wk->sceneManager = GFL_G3DMgrCreate(20, 20, HEAPID_POKEMON_TRADE);
+    wk->sceneManager = GFL_G3DManagerCreate(20, 20, HEAPID_POKEMON_TRADE);
     if (wk->sceneCamera == NULL) {
         VecFx32 pos = { 0, 0, 0 };
         VecFx32 target = { 0, 0, 0 };
@@ -481,7 +481,7 @@ void PokemonTrade3D_Delete3DScene(PokemonTradeWork *wk) {
     if (wk->sceneCamera != NULL) {
         GFL_G3DCameraFree(wk->sceneCamera);
     }
-    GFL_G3DMgrFree(wk->sceneManager);
+    GFL_G3DManagerFree(wk->sceneManager);
     if (wk->work3D != NULL) {
         PokemonTrade3D_ExitParticleManager(wk->work3D, 6);
         PokemonTrade3D_FreeParticleResources(wk->work3D);
@@ -511,17 +511,17 @@ void PokemonTrade3D_RemoveCurrentUnit(PokemonTradeWork *wk) {
 
 static void PokemonTrade3D_AddUnit(PokemonTradeWork *wk, int sceneId) {
     if (sSceneSetups[sceneId].actorCount != 0) {
-        wk->scene = GFL_G3DMgrNewScene(wk->sceneManager, &sSceneSetups[sceneId]);
+        wk->scene = GFL_G3DManagerNewScene(wk->sceneManager, &sSceneSetups[sceneId]);
     } else {
         wk->scene = SCENE_NONE;
     }
     if (wk->scene != SCENE_NONE) {
-        G3DActor *actor = GFL_G3DMgrGetActor(wk->sceneManager, wk->scene);
+        G3DActor *actor = GFL_G3DManagerGetActor(wk->sceneManager, wk->scene);
         int i;
-        int count = GFL_G3DActorGetAnmCount(actor);
+        int count = GFL_G3DActorGetAnimCount(actor);
 
         for (i = 0; i < count; i++) {
-            GFL_G3DActorBindAnm(actor, i);
+            GFL_G3DActorBindAnim(actor, i);
         }
     }
     wk->sceneId = sceneId;
@@ -529,7 +529,7 @@ static void PokemonTrade3D_AddUnit(PokemonTradeWork *wk, int sceneId) {
 
 static void PokemonTrade3D_RemoveUnit(PokemonTradeWork *wk) {
     if (wk->scene != SCENE_NONE) {
-        GFL_G3DMgrDeleteScene(wk->sceneManager, wk->scene);
+        GFL_G3DManagerDeleteScene(wk->sceneManager, wk->scene);
     }
     wk->scene = SCENE_NONE;
 }
@@ -542,23 +542,23 @@ static void PokemonTrade3D_Draw3DScene(PokemonTradeWork *wk) {
             sSceneFuncs[wk->sceneId].draw(wk, &mtx);
         }
         if (wk->scene != SCENE_NONE) {
-            G3DActor *actor = GFL_G3DMgrGetActor(wk->sceneManager, wk->scene);
-            int count = GFL_G3DActorGetAnmCount(actor);
+            G3DActor *actor = GFL_G3DManagerGetActor(wk->sceneManager, wk->scene);
+            int count = GFL_G3DActorGetAnimCount(actor);
             int i;
 
             for (i = 0; i < count; i++) {
-                GFL_G3DActorStepAnmFrameLoop(actor, i, sCubeParams.step);
+                GFL_G3DActorStepAnimFrameLoop(actor, i, sCubeParams.step);
             }
         }
-        GFL_G3DSysReset();
+        GFL_G3DSystemReset();
         GFL_G3DCameraFlush(wk->sceneCamera);
-        GFL_G3DSysMtxViewFlush();
+        GFL_G3DSystemMtxViewFlush();
         if (wk->work3D != NULL) {
             Particle_DrawAll();
             Particle_UpdateAll();
         }
         if (wk->scene != SCENE_NONE) {
-            GFL_G3DSysDrawObj(GFL_G3DMgrGetActor(wk->sceneManager, wk->scene), &mtx);
+            GFL_G3DSystemDrawObj(GFL_G3DManagerGetActor(wk->sceneManager, wk->scene), &mtx);
         }
         if (wk->work3D != NULL) {
             if (wk->work3D->cameraPositionPath != NULL) {
@@ -582,14 +582,14 @@ static void PokemonTrade3D_Draw3DScene(PokemonTradeWork *wk) {
 }
 
 // Moves the sprite to where its species is drawn off centre, or else by a third of its width toward the middle
-static void PokemonTrade3D_SetMultiCellSpriteOffsetForSpecies(MULTI_CELL_SPRITE *mcss, const VecFx32 *scale, BOOL front,
-                                                              PartyPkm *pkm) {
+static void PokemonTrade3D_SetMultiCellSpriteOffsetForSpecies(MULTI_CELL_SPRITE *multiCellSprite, const VecFx32 *scale,
+                                                              BOOL front, PartyPkm *pkm) {
     VecFx32 offset;
     BOOL found;
     int dir = TRADE_SPRITE_DIRECTION_FRONT;
-    u32 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    u32 form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-    u32 sex = PokeParty_GetSex(pkm);
+    u32 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    u32 form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    u32 sex = PokemonParty_GetSex(pkm);
     u8 i;
 
     if (!front) {
@@ -615,8 +615,8 @@ static void PokemonTrade3D_SetMultiCellSpriteOffsetForSpecies(MULTI_CELL_SPRITE 
         f32 x;
 
         // The result is left unused
-        MCSS_GetWidth(mcss);
-        width = MCSS_GetOffsetX(mcss);
+        MultiCellSprite_GetWidth(multiCellSprite);
+        width = MultiCellSprite_GetOffsetX(multiCellSprite);
         if (scale->x < 0) {
             x = width * 0.33f;
         } else {
@@ -626,7 +626,7 @@ static void PokemonTrade3D_SetMultiCellSpriteOffsetForSpecies(MULTI_CELL_SPRITE 
         offset.y = 0;
         offset.z = 0;
     }
-    MCSS_SetPositionOffset(mcss, &offset);
+    MultiCellSprite_SetPositionOffset(multiCellSprite, &offset);
 }
 
 void PokemonTrade3D_AddPokemonMultiCellSprite(PokemonTradeWork *wk, int side, BOOL front, PartyPkm *pkm, BOOL mirror) {
@@ -634,8 +634,8 @@ void PokemonTrade3D_AddPokemonMultiCellSprite(PokemonTradeWork *wk, int side, BO
     fx32 x[4] = { FX32_CONST(-55), FX32_CONST(55), FX32_CONST(-55), FX32_CONST(55) };
 
     if (mirror) {
-        u16 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-        u16 form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+        u16 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+        u16 form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
         PersonalData *personal = PML_PersonalLoad(species, form, wk->heapId);
         // The species' flag that its sprite is never mirrored
         u32 noMirror = PML_PersonalGetParam(personal, PERSONAL_NO_FLIP);
@@ -649,17 +649,17 @@ void PokemonTrade3D_AddPokemonMultiCellSprite(PokemonTradeWork *wk, int side, BO
         DWCRap_SetMic(TRUE);
     }
     if (front) {
-        wk->mcss[side] = MCSSSys_AddPartyPkm(wk->mcssSys, pkm, 0, x[side], FX32_CONST(-28), 0);
+        wk->multiCellSprite[side] = MultiCellSpriteSystem_AddPartyPkm(wk->mcssSys, pkm, 0, x[side], FX32_CONST(-28), 0);
     } else {
-        wk->mcss[side] = MCSSSys_AddPartyPkm(wk->mcssSys, pkm, 1, x[side], FX32_CONST(-28), 0);
+        wk->multiCellSprite[side] = MultiCellSpriteSystem_AddPartyPkm(wk->mcssSys, pkm, 1, x[side], FX32_CONST(-28), 0);
     }
     if (wk->type == TRADE_TYPE_WIFICLUB) {
         DWCRap_SetMic(FALSE);
     }
-    MCSS_SetLoopAnimation(wk->mcss[side]);
-    MCSS_SetScale(wk->mcss[side], &scale);
-    MCSS_SetNoShadow(wk->mcss[side], 1);
-    PokemonTrade3D_SetMultiCellSpriteOffsetForSpecies(wk->mcss[side], &scale, front, pkm);
+    MultiCellSprite_SetLoopAnimation(wk->multiCellSprite[side]);
+    MultiCellSprite_SetScale(wk->multiCellSprite[side], &scale);
+    MultiCellSprite_SetNoShadow(wk->multiCellSprite[side], 1);
+    PokemonTrade3D_SetMultiCellSpriteOffsetForSpecies(wk->multiCellSprite[side], &scale, front, pkm);
 }
 
 void PokemonTrade3D_AddPokemonMultiCellSpriteFlipped(PokemonTradeWork *wk, int side, BOOL front, PartyPkm *pkm,
@@ -677,10 +677,10 @@ void PokemonTrade3D_AddPokemonMultiCellSpritePlain(PokemonTradeWork *wk, int sid
 }
 
 void PokemonTrade3D_DeleteMultiCellSpriteSlot(PokemonTradeWork *wk, int side) {
-    if (wk->mcss[side] != NULL) {
-        MCSS_Hide(wk->mcss[side]);
-        MCSSSys_Remove(wk->mcssSys, wk->mcss[side]);
-        wk->mcss[side] = NULL;
+    if (wk->multiCellSprite[side] != NULL) {
+        MultiCellSprite_Hide(wk->multiCellSprite[side]);
+        MultiCellSpriteSystem_Remove(wk->mcssSys, wk->multiCellSprite[side]);
+        wk->multiCellSprite[side] = NULL;
     }
 }
 
@@ -847,7 +847,7 @@ static void PokemonTrade3D_DrawRotatingCube(PokemonTradeWork *wk) {
 // Loads the palette of the box slots' colours, its first colour a dark grey, and keeps a copy
 static void PokemonTrade3D_LoadTexturePalette(PokemonTradeWork *wk) {
     NNSG2dPaletteData *palette;
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(0x75, wk->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(0x75, wk->heapId);
     void *file = GFL_G2DIOReadNCLRArc(arc, 0x48, &palette, wk->heapId);
     u16 *colors = palette->pRawData;
 

@@ -254,8 +254,8 @@ static void InfinityDungeonGimmick_SetupScene(InfinityDungeon *dungeon, Infinity
             matrix->translation.z = FX32_CONST(placements[j].z);
             FieldExpObj_SetActorHidden(object->expObj, 0, object->actor, FALSE);
             for (anm = 0; anm < SCENE_ANIM_COUNT; anm++) {
-                FieldExpObj_SetAnm(object->expObj, 0, object->actor, anm, TRUE);
-                FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(object->expObj, 0, object->actor, anm), TRUE);
+                FieldExpObj_SetAnim(object->expObj, 0, object->actor, anm, TRUE);
+                FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(object->expObj, 0, object->actor, anm), TRUE);
             }
         }
     }
@@ -287,11 +287,11 @@ static void InfinityDungeonGimmick_SetupScene(InfinityDungeon *dungeon, Infinity
             for (anm = 0; anm < count; anm++) {
                 FieldExpObjAnm *info;
 
-                FieldExpObj_SetAnm(lift->expObj, 0, lift->actor, anm, TRUE);
-                info = FieldExpObj_GetAnmInfo(lift->expObj, 0, lift->actor, anm);
-                FieldExpObjAnm_SetPaused(info, TRUE);
+                FieldExpObj_SetAnim(lift->expObj, 0, lift->actor, anm, TRUE);
+                info = FieldExpObj_GetAnimInfo(lift->expObj, 0, lift->actor, anm);
+                FieldExpObjAnim_SetPaused(info, TRUE);
                 if (done == TRUE) {
-                    FieldExpObj_SetAnmFrame(lift->expObj, 0, lift->actor, anm, FieldExpObjAnim_GetLastFrame(info));
+                    FieldExpObj_SetAnimFrame(lift->expObj, 0, lift->actor, anm, FieldExpObjAnim_GetLastFrame(info));
                 }
             }
         }
@@ -368,17 +368,17 @@ static GameEventReturnCode InfinityDungeonGimmick_DoorEvent(GameEvent *event, u3
     switch (*state) {
     case DOOR_EVENT_START_ANIMATION:
         for (anm = 0; anm < SCENE_ANIM_COUNT; anm++) {
-            FieldExpObjAnm *info = FieldExpObj_GetAnmInfo(object->expObj, 0, object->actor, anm);
-            FieldExpObj_SetAnmFrame(object->expObj, 0, object->actor, anm, startFrame);
-            FieldExpObjAnm_SetPaused(info, FALSE);
+            FieldExpObjAnm *info = FieldExpObj_GetAnimInfo(object->expObj, 0, object->actor, anm);
+            FieldExpObj_SetAnimFrame(object->expObj, 0, object->actor, anm, startFrame);
+            FieldExpObjAnim_SetPaused(info, FALSE);
         }
-        GFL_SndSEPlay(se);
+        GFL_SoundSEPlay(se);
         (*state)++;
         break;
     case DOOR_EVENT_WAIT_ANIMATION:
         if (FieldExpObj_GetAnimFrame(object->expObj, 0, object->actor, 0) >= endFrame) {
             for (anm = 0; anm < SCENE_ANIM_COUNT; anm++) {
-                FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(object->expObj, 0, object->actor, anm), TRUE);
+                FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(object->expObj, 0, object->actor, anm), TRUE);
             }
             (*state)++;
             return GAMEEVENT_DONE;
@@ -399,15 +399,15 @@ static GameEventReturnCode InfinityDungeonGimmick_MachineEvent(GameEvent *event,
     switch (*state) {
     case MACHINE_EVENT_START_ANIMATION:
         for (anm = 0; anm < SCENE_ANIM_COUNT; anm++) {
-            FieldExpObjAnm *info = FieldExpObj_GetAnmInfo(machineB->expObj, machineB->scene, machineB->actor, anm);
-            FieldExpObj_SetAnmFrame(machineB->expObj, machineB->scene, machineB->actor, anm, 0);
-            FieldExpObjAnm_SetPaused(info, FALSE);
+            FieldExpObjAnm *info = FieldExpObj_GetAnimInfo(machineB->expObj, machineB->scene, machineB->actor, anm);
+            FieldExpObj_SetAnimFrame(machineB->expObj, machineB->scene, machineB->actor, anm, 0);
+            FieldExpObjAnim_SetPaused(info, FALSE);
         }
-        GFL_SndSEPlay(SEQ_SE_SW_MDUN_BL_06);
+        GFL_SoundSEPlay(SEQ_SE_SW_MDUN_BL_06);
         (*state)++;
         break;
     case MACHINE_EVENT_WAIT_ANIMATION: {
-        if (FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(machineB->expObj, 0, machineB->actor, 0)) ==
+        if (FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(machineB->expObj, 0, machineB->actor, 0)) ==
             TRUE) {
             FieldExpObj_SetActorHidden(machineB->expObj, machineB->scene, machineB->actor, TRUE);
             FieldExpObj_SetActorHidden(machineA->expObj, machineA->scene, machineA->actor, FALSE);
@@ -416,7 +416,7 @@ static GameEventReturnCode InfinityDungeonGimmick_MachineEvent(GameEvent *event,
         break;
     }
     case MACHINE_EVENT_WAIT_SOUND:
-        if (!GFL_SndPlayerIsActiveAny()) {
+        if (!GFL_SoundPlayerIsActiveAny()) {
             return GAMEEVENT_DONE;
         }
         break;
@@ -483,14 +483,14 @@ static GameEventReturnCode InfinityDungeonGimmick_LiftEvent(GameEvent *event, u3
         }
         InfinityDungeonGimmick_StartLiftAnimations(lift);
         if (InfinityDungeon_GetVersion(lift->gimmick->dungeon) == VERSION_BLACK2) {
-            GFL_SndSEPlay(SEQ_SE_SW_MDUN_BL_07);
+            GFL_SoundSEPlay(SEQ_SE_SW_MDUN_BL_07);
         } else {
-            GFL_SndSEPlay(SEQ_SE_SW_MDUN_WH_07);
+            GFL_SoundSEPlay(SEQ_SE_SW_MDUN_WH_07);
         }
         (*state)++;
         break;
     case LIFT_EVENT_WAIT_ANIMATION:
-        if (!InfinityDungeonGimmick_LiftAnimationsFinished(lift) || GFL_SndPlayerIsActiveAny()) {
+        if (!InfinityDungeonGimmick_LiftAnimationsFinished(lift) || GFL_SoundPlayerIsActiveAny()) {
             break;
         }
         GFL_FadeSet(3, 0, 16, 4);
@@ -538,11 +538,11 @@ static void InfinityDungeonGimmick_ResetLiftAnimations(LiftEvent *data) {
     for (anm = 0; anm < count; anm++) {
         FieldExpObjAnm *info;
 
-        FieldExpObj_SetAnm(lift->expObj, 0, lift->actor, anm, TRUE);
-        info = FieldExpObj_GetAnmInfo(lift->expObj, 0, lift->actor, anm);
-        FieldExpObj_SetAnmFrame(lift->expObj, 0, lift->actor, anm, 0);
-        FieldExpObjAnm_SetPaused(info, TRUE);
-        FieldExpObjAnm_SetLooped(info, FALSE);
+        FieldExpObj_SetAnim(lift->expObj, 0, lift->actor, anm, TRUE);
+        info = FieldExpObj_GetAnimInfo(lift->expObj, 0, lift->actor, anm);
+        FieldExpObj_SetAnimFrame(lift->expObj, 0, lift->actor, anm, 0);
+        FieldExpObjAnim_SetPaused(info, TRUE);
+        FieldExpObjAnim_SetLooped(info, FALSE);
     }
 }
 
@@ -560,7 +560,7 @@ static void InfinityDungeonGimmick_StartLiftAnimations(LiftEvent *data) {
     FieldExpObj_SetActorHidden(lift->expObj, 0, lift->actor, FALSE);
     count = InfinityDungeonGimmick_GetLiftAnimationCount(dungeon);
     for (anm = 0; anm < count; anm++) {
-        FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(lift->expObj, 0, lift->actor, anm), FALSE);
+        FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(lift->expObj, 0, lift->actor, anm), FALSE);
     }
 }
 
@@ -571,7 +571,7 @@ static BOOL InfinityDungeonGimmick_LiftAnimationsFinished(LiftEvent *data) {
 
     count = InfinityDungeonGimmick_GetLiftAnimationCount(data->gimmick->dungeon);
     for (anm = 0; anm < count; anm++) {
-        if (!FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(lift->expObj, 0, lift->actor, anm))) {
+        if (!FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(lift->expObj, 0, lift->actor, anm))) {
             return FALSE;
         }
     }
@@ -682,7 +682,7 @@ static u8 InfinityDungeonGimmick_GetFloorInLevel(u8 floor, u8 level) {
 void InfinityDungeonRoomChange_Init(InfinityDungeonRoomChange *roomChange, GameSystem *gsys) {
     u8 version = InfinityDungeon_GetVersion(roomChange->dungeon);
 
-    roomChange->heapId = HEAPID_FIELDMAP;
+    roomChange->heapId = HEAPID_FIELD_MAP;
     roomChange->gsys = gsys;
     roomChange->field = GSYS_GetField(gsys);
     roomChange->gameData = GSYS_GetGameData(roomChange->gsys);

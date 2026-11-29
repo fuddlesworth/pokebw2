@@ -22,7 +22,7 @@ u16 TownMap_GetMapZone(GameData *gameData, u16 zoneId) {
         return GetZoneParentZone(GameData_GetNextZone(gameData)->zoneId);
     }
     if (parent == ZONE_PLASMA_FRIGATE) {
-        switch (*EventWork_GetWkPtr(GameData_GetEventWork(gameData), EVENT_WORK_PLASMA_FRIGATE_LOCATION)) {
+        switch (*EventWork_GetWorkPtr(GameData_GetEventWork(gameData), EVENT_WORK_PLASMA_FRIGATE_LOCATION)) {
         default:
         case 0:
             return ZONE_PWT;
@@ -36,7 +36,7 @@ u16 TownMap_GetMapZone(GameData *gameData, u16 zoneId) {
     }
     if (parent == ZONE_HIDDEN_GROTTO) {
         return GetZoneParentZone(GetHiddenHollowEntranceParam(
-            getHollowNum(getHollow_RivalData(GameData_GetSaveControl(gameData))), HIDDEN_HOLLOW_ENTRANCE_ZONE));
+            getHollowNumber(getHollow_RivalData(GameData_GetSaveControl(gameData))), HIDDEN_HOLLOW_ENTRANCE_ZONE));
     }
     if (parent == ZONE_WHITE_TREEHOLLOW || IsZoneBlackCityOrWhiteForestLobby(parent)) {
 #ifdef BLACK2
@@ -71,7 +71,7 @@ BOOL TownMap_CheckFlag(GameData *gameData, u16 flag) {
         }
         return result;
     case TOWNMAP_FLAG_PLASMA_FRIGATE:
-        if (*EventWork_GetWkPtr(eventWork, EVENT_WORK_PLASMA_FRIGATE_LOCATION) == 3) {
+        if (*EventWork_GetWorkPtr(eventWork, EVENT_WORK_PLASMA_FRIGATE_LOCATION) == 3) {
             return TRUE;
         }
         return FALSE;

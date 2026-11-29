@@ -41,6 +41,6 @@ struct PassPowerParam {
     u32 passPower;
 };
 
-extern const GameProcFunctions GPOWER_APP_PROC_FUNCTIONS;
+extern const GameProcFunctions PASS_POWER_APP_PROC_FUNCTIONS;
 
 #endif // POKEBW2_SYSTEM_PLAYER_PLAYER_PASS_POWER_H

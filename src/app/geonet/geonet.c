@@ -122,7 +122,7 @@ enum {
 #define GEONET_TOUCH_NONE 0xffff
 
 enum {
-    SEQ_INIT,
+    SEQUENCE_INIT,
     SEQUENCE_FADE_IN,
     SEQUENCE_WELCOME,
     SEQUENCE_MENU_MESSAGE,
@@ -143,7 +143,7 @@ enum {
     SEQUENCE_EARTH_ZOOM,
     SEQUENCE_EARTH_QUIT,
     SEQUENCE_FADE_OUT,
-    SEQ_END,
+    SEQUENCE_END,
 };
 
 enum {
@@ -227,7 +227,7 @@ typedef struct {
     GeonetWindow windows[WINDOW_COUNT];
     BmpMenuList *list;
     ListMenuOption *options;
-    BmpMenu *yesNo;
+    BmpMenu *yesNumber;
     AppTaskMenuRes *buttonResource;
     AppTaskMenuWin *buttons[BUTTON_COUNT];
     StrBuf *buttonText[BUTTON_COUNT];
@@ -279,7 +279,7 @@ typedef struct {
     G3DCamera *camera;
     G3DLight *light;
     G3DResource *earthResource;
-    G3DResource *markRes[MARK_COUNT];
+    G3DResource *markResource[MARK_COUNT];
     G3DModel *earthModel;
     G3DModel *markModels[MARK_COUNT];
     G3DActor *earthActor;
@@ -463,12 +463,12 @@ static BOOL GeonetProc_Init(GameProc *proc, u32 *state, void *param, void *procW
     Geonet_InitGraphics(work->heapId);
     work->wordSet = GFL_WordSetSystemCreate(8, 64, work->heapId);
     work->drawState = DRAW_NONE;
-    GFL_BGSysSetDisplayLayout(GX_DISP_SELECT_SUB_MAIN);
-    work->tcbManager = GFL_TCBExMgrCreate(work->heapId, work->heapId, 32, 32);
+    GFL_BGSystemSetDisplayLayout(GX_DISP_SELECT_SUB_MAIN);
+    work->tcbManager = GFL_TCBExManagerCreate(work->heapId, work->heapId, 32, 32);
     work->keyCursor = KeyCursor_Create(15, TRUE, FALSE, work->heapId);
     work->queue = PrintQueue_CreateDefault(work->heapId);
     GFL_NetSetIconScreen(TRUE, work->heapId);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     Geonet_LoadPlaces(work);
     return TRUE;
 }
@@ -477,7 +477,7 @@ static BOOL GeonetProc_Main(GameProc *proc, u32 *state, void *param, void *procW
     GeonetWork *work = procWork;
     BOOL result;
 
-    GFL_TCBExMgrUpdate(work->tcbManager);
+    GFL_TCBExManagerUpdate(work->tcbManager);
     result = Geonet_Main(work, state);
     if (work->earthActor != NULL) {
         Geonet_Draw(work);
@@ -491,19 +491,19 @@ static BOOL GeonetProc_Main(GameProc *proc, u32 *state, void *param, void *procW
 static void Geonet_PressButton(GeonetWork *work, int button) {
     if (work->buttons[button] != NULL) {
         if (button == BUTTON_VIEW) {
-            AppTaskMenuWin_SetActive(work->buttons[BUTTON_VIEW], TRUE);
+            AppTaskMenuWindow_SetActive(work->buttons[BUTTON_VIEW], TRUE);
         } else if (button == BUTTON_QUIT) {
-            AppTaskMenuWin_SetFlashing(work->buttons[BUTTON_QUIT], TRUE);
+            AppTaskMenuWindow_SetFlashing(work->buttons[BUTTON_QUIT], TRUE);
         }
     }
 }
 
 static void Geonet_UpdateButtons(GeonetWork *work) {
     if (work->buttons[BUTTON_VIEW] != NULL) {
-        AppTaskMenuWin_Update(work->buttons[BUTTON_VIEW]);
+        AppTaskMenuWindow_Update(work->buttons[BUTTON_VIEW]);
     }
     if (work->buttons[BUTTON_QUIT] != NULL) {
-        AppTaskMenuWin_Update(work->buttons[BUTTON_QUIT]);
+        AppTaskMenuWindow_Update(work->buttons[BUTTON_QUIT]);
     }
 }
 
@@ -524,20 +524,20 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
     }
 
     switch (*state) {
-    case SEQ_INIT: {
+    case SEQUENCE_INIT: {
         ArcTool *arc;
 
-        work->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GEONET, work->heapId);
-        arc = GFL_ArcSysCreateFileHandle(ARCID_GEONET, work->heapId);
+        work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GEONET, work->heapId);
+        arc = GFL_ArcSystemCreateFileHandle(ARCID_GEONET, work->heapId);
         Geonet_Load3D(work, arc);
         Geonet_LoadBG(work, arc);
         GFL_ArcToolFree(arc);
         work->unusedC314 = 0;
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, work->heapId);
-        GFL_BGSysSetBGEnabled(6, TRUE);
-        GFL_BGSysSetBGEnabled(2, TRUE);
-        GFL_BGSysSetBGEnabled(7, TRUE);
-        GFL_BGSysSetBGEnabled(3, TRUE);
+        GFL_BGSystemSetBGEnabled(6, TRUE);
+        GFL_BGSystemSetBGEnabled(2, TRUE);
+        GFL_BGSystemSetBGEnabled(7, TRUE);
+        GFL_BGSystemSetBGEnabled(3, TRUE);
         *state = SEQUENCE_FADE_IN;
         break;
     }
@@ -571,16 +571,16 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
                 default:
                 case MENU_SEE_LIST:
                     *state = SEQUENCE_EARTH_INIT;
-                    GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                    GFL_SoundSEPlay(SEQ_SE_DECIDE1);
                     break;
                 case MENU_REGISTER:
                     *state = SEQUENCE_REGISTER_MESSAGE;
-                    GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                    GFL_SoundSEPlay(SEQ_SE_DECIDE1);
                     break;
                 case MENU_CANCEL:
                 case BMPMENULIST_CANCEL:
                     *state = SEQUENCE_FADE_OUT;
-                    GFL_SndSEPlay(SEQ_SE_CANCEL1);
+                    GFL_SoundSEPlay(SEQ_SE_CANCEL1);
                     break;
                 }
             }
@@ -588,13 +588,13 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
         break;
     case SEQUENCE_REGISTER_MESSAGE:
         if (Geonet_PrintMessage(work, Geonet_Text_CanRegisterLocationInformation, TRUE) == TRUE) {
-            work->yesNo =
+            work->yesNumber =
                 ShopUI_CreateConfirmDialog(&sGeonetYesNoSetup, FRAME_MENU_CHAR, FRAME_MENU_PALETTE, 0, work->heapId);
             *state = SEQUENCE_REGISTER_CONFIRM;
         }
         break;
     case SEQUENCE_REGISTER_CONFIRM:
-        switch (ConfirmDialog_Update(work->yesNo)) {
+        switch (ConfirmDialog_Update(work->yesNumber)) {
         case CONFIRM_DIALOG_RESULT_YES:
             if (work->isJapan == TRUE) {
                 work->selectCountry = Country_GetJapan();
@@ -633,11 +633,11 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
                         work->selectRegion = 0;
                         *state = SEQUENCE_PLACE_SHOW;
                     }
-                    GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                    GFL_SoundSEPlay(SEQ_SE_DECIDE1);
                     break;
                 case BMPMENULIST_CANCEL:
                     *state = SEQUENCE_MENU_MESSAGE;
-                    GFL_SndSEPlay(SEQ_SE_CANCEL1);
+                    GFL_SoundSEPlay(SEQ_SE_CANCEL1);
                     break;
                 }
             }
@@ -650,7 +650,7 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
         work->selectRegion = 0;
         Country_GetRegionOrder(work->selectCountry, &order, &count);
         Geonet_CreateRegionList(work, &sGeonetListWindow, &sGeonetListHeader,
-                                fetchFileNumOfDividedCountry(work->selectCountry), order, count);
+                                fetchFileNumberOfDividedCountry(work->selectCountry), order, count);
         *state = SEQUENCE_REGION_MESSAGE;
         break;
     }
@@ -669,10 +669,10 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
                 default:
                     work->selectRegion = choice;
                     *state = SEQUENCE_PLACE_SHOW;
-                    GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                    GFL_SoundSEPlay(SEQ_SE_DECIDE1);
                     break;
                 case BMPMENULIST_CANCEL:
-                    GFL_SndSEPlay(SEQ_SE_CANCEL1);
+                    GFL_SoundSEPlay(SEQ_SE_CANCEL1);
                     if (work->isJapan == TRUE) {
                         *state = SEQUENCE_MENU_MESSAGE;
                     } else {
@@ -689,17 +689,17 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
         break;
     case SEQUENCE_PLACE_MESSAGE:
         if (Geonet_PrintMessage(work, Geonet_Text_MayNotChangeLocation, TRUE) == TRUE) {
-            work->yesNo =
+            work->yesNumber =
                 ShopUI_CreateConfirmDialog(&sGeonetYesNoSetup, FRAME_MENU_CHAR, FRAME_MENU_PALETTE, 0, work->heapId);
             *state = SEQUENCE_PLACE_CONFIRM;
         }
         break;
     case SEQUENCE_PLACE_CONFIRM:
-        switch (ConfirmDialog_Update(work->yesNo)) {
+        switch (ConfirmDialog_Update(work->yesNumber)) {
         case CONFIRM_DIALOG_RESULT_YES:
             Geonet_ClosePlaceWindow(work);
             UnityTower_SetOwnRegion(work->survey, work->playerInfo, work->selectCountry, work->selectRegion);
-            GameBeaconSys_SetCountryRegion(work->selectCountry, work->selectRegion);
+            GameBeaconSystem_SetCountryRegion(work->selectCountry, work->selectRegion);
             work->myCountry = work->selectCountry;
             work->myRegion = work->selectRegion;
             *state = SEQUENCE_EARTH_INIT;
@@ -719,8 +719,8 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
         Geonet_InitEarth(work);
         Geonet_MarkOwnPlace(work);
         Geonet_ResetCamera(work);
-        GFL_BitmapFill(BmpWin_GetBitmap(work->windows[WINDOW_INFO].window), 15);
-        BmpWin_FlushChar(work->windows[WINDOW_INFO].window);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_INFO].window), 15);
+        BmpWindow_FlushChar(work->windows[WINDOW_INFO].window);
         Geonet_CreateButton(work, BUTTON_QUIT);
         if (work->myCountry != COUNTRY_NONE) {
             Geonet_ShowRegisteredPlace(work);
@@ -746,9 +746,9 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
         if ((work->keysPressed & PAD_BUTTON_B) || (work->touchKeys & PAD_BUTTON_B)) {
             Geonet_FreeButton(work, BUTTON_VIEW);
             Geonet_PressButton(work, BUTTON_QUIT);
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
-            GFL_BitmapFill(BmpWin_GetBitmap(work->windows[WINDOW_INFO].window), 15);
-            BmpWin_FlushChar(work->windows[WINDOW_INFO].window);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
+            GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_INFO].window), 15);
+            BmpWindow_FlushChar(work->windows[WINDOW_INFO].window);
             *state = SEQUENCE_EARTH_QUIT;
             break;
         }
@@ -757,7 +757,7 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
             Geonet_PressButton(work, BUTTON_VIEW);
             Geonet_UpdateInfo(work);
             if (work->infoMode == TRUE) {
-                GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             }
             break;
         }
@@ -774,15 +774,15 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
         if (zoom != work->zoom) {
             *state = SEQUENCE_EARTH_ZOOM;
             if (work->zoom == FALSE) {
-                GFL_SndSEPlay(SEQ_SE_SYS_10);
+                GFL_SoundSEPlay(SEQ_SE_SYS_10);
             } else {
-                GFL_SndSEPlay(SEQ_SE_SYS_09);
+                GFL_SoundSEPlay(SEQ_SE_SYS_09);
             }
         }
         break;
     }
     case SEQUENCE_EARTH_QUIT:
-        if (AppTaskMenuWin_IsFlashFinished(work->buttons[BUTTON_QUIT])) {
+        if (AppTaskMenuWindow_IsFlashFinished(work->buttons[BUTTON_QUIT])) {
             if (work->myCountry == COUNTRY_NONE) {
                 work->drawState = DRAW_CLEAR;
                 *state = SEQUENCE_MENU_MESSAGE;
@@ -801,16 +801,16 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
     case SEQUENCE_FADE_OUT:
         work->unusedC314 = 0;
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, work->heapId);
-        *state = SEQ_END;
+        *state = SEQUENCE_END;
         break;
-    case SEQ_END:
+    case SEQUENCE_END:
         if (GFL_WipeIsFinished() == TRUE) {
             work->drawState = DRAW_EARTH;
             result = TRUE;
             Geonet_FreeBG(work);
             Geonet_Free3D(work);
-            GFL_MsgDataFree(work->msgData);
-            *state = SEQ_INIT;
+            GFL_MessageDataFree(work->msgData);
+            *state = SEQUENCE_INIT;
         }
         break;
     }
@@ -829,13 +829,13 @@ static BOOL GeonetProc_End(GameProc *proc, u32 *state, void *param, void *procWo
 
     PrintQueue_Clear(work->queue);
     PrintQueue_Free(work->queue);
-    GFL_BGSysSetBGEnabled(6, FALSE);
-    GFL_BGSysSetBGEnabled(2, FALSE);
-    GFL_BGSysSetBGEnabled(7, FALSE);
-    GFL_BGSysSetBGEnabled(3, FALSE);
-    GFL_BGSysSetDisplayLayout(GX_DISP_SELECT_MAIN_SUB);
+    GFL_BGSystemSetBGEnabled(6, FALSE);
+    GFL_BGSystemSetBGEnabled(2, FALSE);
+    GFL_BGSystemSetBGEnabled(7, FALSE);
+    GFL_BGSystemSetBGEnabled(3, FALSE);
+    GFL_BGSystemSetDisplayLayout(GX_DISP_SELECT_MAIN_SUB);
     KeyCursor_Free(work->keyCursor);
-    GFL_TCBExMgrFree(work->tcbManager);
+    GFL_TCBExManagerFree(work->tcbManager);
     GFL_WordSetSystemFree(work->wordSet);
     Geonet_FreeGraphics();
     GFL_ProcReleaseSubsystem(proc);
@@ -844,7 +844,7 @@ static BOOL GeonetProc_End(GameProc *proc, u32 *state, void *param, void *procWo
 }
 
 static void Geonet_SetVRAMBanks(void) {
-    BGSysVRAMConfig config = {
+    BGSystemVRAMConfig config = {
         GX_VRAM_C,    GX_VRAM_NONE,          GX_VRAM_H, GX_VRAM_NONE, GX_VRAM_F, GX_VRAM_NONE, GX_VRAM_I,
         GX_VRAM_NONE, GX_VRAM_A | GX_VRAM_B, GX_VRAM_E, 0x10,         0x10,
     };
@@ -856,29 +856,29 @@ static void Geonet_SetVRAMBanks(void) {
     MIi_CpuClearFast(0, (void *)HW_BG_PLTT, HW_PLTT_SIZE);
     MIi_CpuClearFast(0xc0, (void *)HW_DB_OAM, HW_OAM_SIZE);
     MIi_CpuClearFast(0, (void *)HW_DB_BG_PLTT, HW_PLTT_SIZE);
-    GFL_BGSysSetVRAMBanks(&config);
+    GFL_BGSystemSetVRAMBanks(&config);
 }
 
 static void Geonet_InitGraphics(HeapID heapId) {
-    BGSysLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, TRUE };
+    BGSystemLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, TRUE };
 
-    GFL_BGSysCreate(heapId);
-    GFL_BGSysSetLCDConfig(&config);
-    GFL_G3DSysCreate(FALSE, 3, FALSE, 2, 0, heapId, NULL);
-    GFL_BGSysSet3DBGPriority(1);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysEnableEngines();
+    GFL_BGSystemCreate(heapId);
+    GFL_BGSystemSetLCDConfig(&config);
+    GFL_G3DSystemCreate(FALSE, 3, FALSE, 2, 0, heapId, NULL);
+    GFL_BGSystemSet3DBGPriority(1);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemEnableEngines();
 }
 
 static void Geonet_FreeGraphics(void) {
-    BmpWin_FreeAllocator();
-    GFL_G3DSysFree();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_G3DSystemFree();
+    GFL_BGSystemFree();
 }
 
 // Reads where every country and region is on the globe. The first entry of each file is not a place
 static void Geonet_LoadPlaces(GeonetWork *work) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_GEONET_PLACE, work->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_GEONET_PLACE, work->heapId);
     u32 size;
     u32 regionSize;
     GeonetCountryPlace *countries;
@@ -949,7 +949,7 @@ static void Geonet_MarkOwnPlace(GeonetWork *work) {
 }
 
 static u32 Geonet_GetSubdividedIndex(u32 country) {
-    return getSubdividedCountryArrayNum(country);
+    return getSubdividedCountryArrayNumber(country);
 }
 
 // Turns the touch screen into keys: the buttons into X and B, dragging into the directions, and a tap into A
@@ -1017,7 +1017,7 @@ static void Geonet_ReadTouch(GeonetWork *work) {
 
 static void Geonet_GetTouchMove(GeonetWork *work, int previousX, int previousY, int *keysX, int *moveX, int *keysY,
                                 int *moveY) {
-    int dirX = 0;
+    int directionX = 0;
     int directionY = 0;
     int x = 0;
     int y = 0;
@@ -1026,12 +1026,12 @@ static void Geonet_GetTouchMove(GeonetWork *work, int previousX, int previousY, 
         x = work->touchX - previousX;
         if (x < 0) {
             x ^= -1;
-            dirX = PAD_KEY_RIGHT;
+            directionX = PAD_KEY_RIGHT;
         } else if (x > 0) {
-            dirX = PAD_KEY_LEFT;
+            directionX = PAD_KEY_LEFT;
         }
     }
-    *keysX = dirX;
+    *keysX = directionX;
     *moveX = x & 0x3f;
 
     if (work->touchY != GEONET_TOUCH_NONE) {
@@ -1049,11 +1049,11 @@ static void Geonet_GetTouchMove(GeonetWork *work, int previousX, int previousY, 
 
 static BmpWin *Geonet_CreateWindow(const GeonetWindowSetup *setup, int show) {
     BmpWin *window =
-        BmpWin_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, TRUE);
+        BmpWindow_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, TRUE);
 
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
     if (show == TRUE) {
-        BmpWin_FlushMap(window);
+        BmpWindow_FlushMap(window);
     }
     return window;
 }
@@ -1063,41 +1063,41 @@ static void Geonet_LoadBG(GeonetWork *work, ArcTool *arc) {
     GFL_TextRndGetGlobalColors(&work->textColors[0], &work->textColors[1], &work->textColors[2]);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
 
-    GFL_BGSysCreateBG(6, &sGeonetTextBGSetup, BGMODE_TEXT);
-    GFL_BGSysClearScr(6);
-    GFL_BGSysCreateBG(7, &sGeonetBackBGSetup, BGMODE_TEXT);
-    GFL_BGSysLoadArcNCGRStatic(arc, NARC_GEONET_BG_NCGR, 7, 0, 0, FALSE, work->heapId);
+    GFL_BGSystemCreateBG(6, &sGeonetTextBGSetup, BGMODE_TEXT);
+    GFL_BGSystemClearScript(6);
+    GFL_BGSystemCreateBG(7, &sGeonetBackBGSetup, BGMODE_TEXT);
+    GFL_BGSystemLoadArcNCGRStatic(arc, NARC_GEONET_BG_NCGR, 7, 0, 0, FALSE, work->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, NARC_GEONET_BG_NCLR, PALTYPE_SUB_BG, 0, 0x80, work->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, NARC_GEONET_BG_NSCR, 7, 0, 0, FALSE, work->heapId);
-    LoadSysMsgBox(6, FRAME_MESSAGE_CHAR, FRAME_MESSAGE_PALETTE, 0, work->heapId);
-    LoadSysMsgBox(6, FRAME_MENU_CHAR, FRAME_MENU_PALETTE, 0, work->heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x80, 0x20, work->heapId);
-    GFL_BGSysClearCharCore(6, 0x20, 0, work->heapId);
-    GFL_BGSysResetStdPalette(6, GX_RGB(19, 26, 17));
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, NARC_GEONET_BG_NSCR, 7, 0, 0, FALSE, work->heapId);
+    LoadSystemMessageBox(6, FRAME_MESSAGE_CHAR, FRAME_MESSAGE_PALETTE, 0, work->heapId);
+    LoadSystemMessageBox(6, FRAME_MENU_CHAR, FRAME_MENU_PALETTE, 0, work->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x80, 0x20, work->heapId);
+    GFL_BGSystemClearCharCore(6, 0x20, 0, work->heapId);
+    GFL_BGSystemResetStdPalette(6, GX_RGB(19, 26, 17));
     work->windows[WINDOW_INFO].window = Geonet_CreateWindow(&sGeonetInfoWindow, TRUE);
-    BmpWin_DrawFrame(work->windows[WINDOW_INFO].window, 0, FRAME_MESSAGE_CHAR, FRAME_MESSAGE_PALETTE);
-    BmpWin_FlushChar(work->windows[WINDOW_INFO].window);
+    BmpWindow_DrawFrame(work->windows[WINDOW_INFO].window, 0, FRAME_MESSAGE_CHAR, FRAME_MESSAGE_PALETTE);
+    BmpWindow_FlushChar(work->windows[WINDOW_INFO].window);
     work->messageState = MESSAGE_STATE_START;
 
-    GFL_BGSysCreateBG(2, &sGeonetTextBGSetup, BGMODE_TEXT);
-    GFL_BGSysClearScr(2);
-    GFL_BGSysSet3DBGPriority(1);
-    GFL_BGSysCreateBG(3, &sGeonetBackBGSetup, BGMODE_TEXT);
-    GFL_BGSysLoadArcNCGRStatic(arc, NARC_GEONET_BG_NCGR, 3, 0, 0, FALSE, work->heapId);
+    GFL_BGSystemCreateBG(2, &sGeonetTextBGSetup, BGMODE_TEXT);
+    GFL_BGSystemClearScript(2);
+    GFL_BGSystemSet3DBGPriority(1);
+    GFL_BGSystemCreateBG(3, &sGeonetBackBGSetup, BGMODE_TEXT);
+    GFL_BGSystemLoadArcNCGRStatic(arc, NARC_GEONET_BG_NCGR, 3, 0, 0, FALSE, work->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, NARC_GEONET_BG_NCLR, PALTYPE_MAIN_BG, 0, 0x80, work->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, NARC_GEONET_BG_NSCR, 3, 0, 0, FALSE, work->heapId);
-    LoadSysMsgBox(2, FRAME_MENU_CHAR, FRAME_MENU_PALETTE, 0, work->heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x80, 0x20, work->heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x100, 0x20, work->heapId);
-    GFL_BGSysClearCharCore(2, 0x20, 0, work->heapId);
-    GFL_BGSysResetStdPalette(2, GX_RGB(0, 0, 0));
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, NARC_GEONET_BG_NSCR, 3, 0, 0, FALSE, work->heapId);
+    LoadSystemMessageBox(2, FRAME_MENU_CHAR, FRAME_MENU_PALETTE, 0, work->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x80, 0x20, work->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x100, 0x20, work->heapId);
+    GFL_BGSystemClearCharCore(2, 0x20, 0, work->heapId);
+    GFL_BGSystemResetStdPalette(2, GX_RGB(0, 0, 0));
     Geonet_InitButtons(work);
 }
 
 static void Geonet_InitButtons(GeonetWork *work) {
-    work->buttonText[BUTTON_VIEW] = GFL_MsgDataLoadStrbufNew(work->msgData, Geonet_Text_View);
-    work->buttonText[BUTTON_QUIT] = GFL_MsgDataLoadStrbufNew(work->msgData, Geonet_Text_Quit);
-    work->buttonResource = AppTaskMenuRes_Create(2, 9, work->font, work->queue, work->heapId);
+    work->buttonText[BUTTON_VIEW] = GFL_MessageDataLoadStringBufferNew(work->msgData, Geonet_Text_View);
+    work->buttonText[BUTTON_QUIT] = GFL_MessageDataLoadStringBufferNew(work->msgData, Geonet_Text_Quit);
+    work->buttonResource = AppTaskMenuResource_Create(2, 9, work->font, work->queue, work->heapId);
     work->buttonItems[BUTTON_VIEW].str = work->buttonText[BUTTON_VIEW];
     work->buttonItems[BUTTON_VIEW].color = PRINT_COLOR(14, 15, 3);
     work->buttonItems[BUTTON_VIEW].type = 0;
@@ -1108,16 +1108,16 @@ static void Geonet_InitButtons(GeonetWork *work) {
 
 static void Geonet_CreateButton(GeonetWork *work, int button) {
     if (work->buttons[button] == NULL) {
-        work->buttons[button] =
-            AppTaskMenuWin_Create(work->buttonResource, &work->buttonItems[button], sGeonetButtonPosition[button].x,
-                                  sGeonetButtonPosition[button].y, sGeonetButtonPosition[button].width, work->heapId);
+        work->buttons[button] = AppTaskMenuWindow_Create(
+            work->buttonResource, &work->buttonItems[button], sGeonetButtonPosition[button].x,
+            sGeonetButtonPosition[button].y, sGeonetButtonPosition[button].width, work->heapId);
     }
 }
 
 static void Geonet_FreeButton(GeonetWork *work, int button) {
     if (work->buttons[button] != NULL) {
-        AppTaskMenuWin_Free(work->buttons[button]);
-        GFL_BGSysQueueScrLoad(2);
+        AppTaskMenuWindow_Free(work->buttons[button]);
+        GFL_BGSystemQueueScriptLoad(2);
         work->buttons[button] = NULL;
     }
 }
@@ -1125,16 +1125,16 @@ static void Geonet_FreeButton(GeonetWork *work, int button) {
 static void Geonet_FreeBG(GeonetWork *work) {
     Geonet_FreeButton(work, BUTTON_VIEW);
     Geonet_FreeButton(work, BUTTON_QUIT);
-    AppTaskMenuRes_Free(work->buttonResource);
-    GFL_StrBufFree(work->buttonText[BUTTON_VIEW]);
-    GFL_StrBufFree(work->buttonText[BUTTON_QUIT]);
+    AppTaskMenuResource_Free(work->buttonResource);
+    GFL_StringBufFree(work->buttonText[BUTTON_VIEW]);
+    GFL_StringBufFree(work->buttonText[BUTTON_QUIT]);
     work->buttons[BUTTON_VIEW] = NULL;
     work->buttons[BUTTON_QUIT] = NULL;
-    BmpWin_Free(work->windows[WINDOW_INFO].window);
-    GFL_BGSysReleaseBG(2);
-    GFL_BGSysReleaseBG(6);
-    GFL_BGSysReleaseBG(3);
-    GFL_BGSysReleaseBG(7);
+    BmpWindow_Free(work->windows[WINDOW_INFO].window);
+    GFL_BGSystemReleaseBG(2);
+    GFL_BGSystemReleaseBG(6);
+    GFL_BGSystemReleaseBG(3);
+    GFL_BGSystemReleaseBG(7);
     GFL_FontFree(work->font);
     GFL_TextRndUpdateColorIndexLUT(work->textColors[0], work->textColors[1], work->textColors[2]);
 }
@@ -1150,9 +1150,9 @@ static BOOL Geonet_PrintMessage(GeonetWork *work, u32 message, BOOL close) {
 
     switch (work->messageState) {
     case MESSAGE_STATE_START:
-        GFL_BitmapFill(BmpWin_GetBitmap(work->windows[WINDOW_INFO].window), 15);
-        work->message = GFL_StrBufCreate(0x400, work->heapId);
-        GFL_MsgDataLoadStrbuf(work->msgData, message, work->message);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_INFO].window), 15);
+        work->message = GFL_StringBufCreate(0x400, work->heapId);
+        GFL_MessageDataLoadStringBuffer(work->msgData, message, work->message);
         work->stream = PrintStream_Create(work->windows[WINDOW_INFO].window, 0, 0, work->message, work->font,
                                           TextSpeed_GetCurrentWait(), work->tcbManager, 0, work->heapId, 15);
         work->messageState = MESSAGE_STATE_PRINT;
@@ -1170,7 +1170,7 @@ static BOOL Geonet_PrintMessage(GeonetWork *work, u32 message, BOOL close) {
         case PRINT_STREAM_PAUSED:
             if ((work->keysPressed & PAD_BUTTON_A) || (work->keysPressed & PAD_BUTTON_B)) {
                 PrintStream_Continue(work->stream);
-                GFL_SndSEPlay(SEQ_SE_MESSAGE);
+                GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             }
             break;
         case PRINT_STREAM_DONE:
@@ -1181,7 +1181,7 @@ static BOOL Geonet_PrintMessage(GeonetWork *work, u32 message, BOOL close) {
     }
     case MESSAGE_STATE_WAIT:
         if (close || (work->keysPressed & PAD_BUTTON_A)) {
-            GFL_StrBufFree(work->message);
+            GFL_StringBufFree(work->message);
             PrintStream_Delete(work->stream);
             work->messageState = MESSAGE_STATE_START;
             done = TRUE;
@@ -1193,7 +1193,7 @@ static BOOL Geonet_PrintMessage(GeonetWork *work, u32 message, BOOL close) {
 
 static void Geonet_ListCursorCallback(BmpMenuList *list, s32 value, u8 init) {
     if (!init) {
-        GFL_SndSEPlay(SEQ_SE_MESSAGE);
+        GFL_SoundSEPlay(SEQ_SE_MESSAGE);
     }
 }
 
@@ -1205,7 +1205,7 @@ static void Geonet_CreateMenu(GeonetWork *work, const GeonetWindowSetup *setup, 
     work->listWindow = Geonet_CreateWindow(setup, TRUE);
     work->options = ListMenuCore_CreateOptionList(header->count, work->heapId);
     for (i = 0; i < header->count; i++) {
-        ListMenuCore_AppendMsgOption(work->options, work->msgData, items[i].message, items[i].value, work->heapId);
+        ListMenuCore_AppendMessageOption(work->options, work->msgData, items[i].message, items[i].value, work->heapId);
     }
     PrintWindow_Init(&work->listPrint, work->listWindow);
     listHeader = *header;
@@ -1219,8 +1219,8 @@ static void Geonet_CreateMenu(GeonetWork *work, const GeonetWindowSetup *setup, 
     listHeader.font = work->font;
     work->list = BmpMenuList_Create(&listHeader, 0, 0, work->heapId);
     BmpMenuList_LoadCursor(work->list, work->heapId);
-    BmpWin_DrawFrame(work->listWindow, 0, FRAME_MENU_CHAR, FRAME_MENU_PALETTE);
-    BmpWin_FlushChar(work->listWindow);
+    BmpWindow_DrawFrame(work->listWindow, 0, FRAME_MENU_CHAR, FRAME_MENU_PALETTE);
+    BmpWindow_FlushChar(work->listWindow);
 }
 
 // Makes the list of the options that a country or region list has gathered
@@ -1239,8 +1239,8 @@ static void Geonet_CreateList(GeonetWork *work, const BmpMenuListHeader *header,
     listHeader.font = work->font;
     work->list = BmpMenuList_Create(&listHeader, 0, 0, work->heapId);
     BmpMenuList_LoadCursor(work->list, work->heapId);
-    BmpWin_DrawFrame(work->listWindow, 0, FRAME_MENU_CHAR, FRAME_MENU_PALETTE);
-    BmpWin_FlushChar(work->listWindow);
+    BmpWindow_DrawFrame(work->listWindow, 0, FRAME_MENU_CHAR, FRAME_MENU_PALETTE);
+    BmpWindow_FlushChar(work->listWindow);
 }
 
 static void Geonet_CreateCountryList(GeonetWork *work, const GeonetWindowSetup *setup, const BmpMenuListHeader *header,
@@ -1250,14 +1250,14 @@ static void Geonet_CreateCountryList(GeonetWork *work, const GeonetWindowSetup *
     int i;
 
     work->listWindow = Geonet_CreateWindow(setup, TRUE);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, textBank, work->heapId);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, textBank, work->heapId);
     count = gSelectableCountryCount;
     work->options = ListMenuCore_CreateOptionList(count, work->heapId);
     for (i = 0; i < count; i++) {
-        ListMenuCore_AppendMsgOption(work->options, msgData, gSelectableCountries[i], gSelectableCountries[i],
-                                     work->heapId);
+        ListMenuCore_AppendMessageOption(work->options, msgData, gSelectableCountries[i], gSelectableCountries[i],
+                                         work->heapId);
     }
-    GFL_MsgDataFree(msgData);
+    GFL_MessageDataFree(msgData);
     Geonet_CreateList(work, header, count);
 }
 
@@ -1267,41 +1267,41 @@ static void Geonet_CreateRegionList(GeonetWork *work, const GeonetWindowSetup *s
     u32 i;
 
     work->listWindow = Geonet_CreateWindow(setup, TRUE);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, textBank, work->heapId);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, textBank, work->heapId);
     work->options = ListMenuCore_CreateOptionList(gSelectableCountryCount, work->heapId);
     for (i = 0; i < count; i++) {
-        ListMenuCore_AppendMsgOption(work->options, msgData, order[i], order[i], work->heapId);
+        ListMenuCore_AppendMessageOption(work->options, msgData, order[i], order[i], work->heapId);
     }
-    GFL_MsgDataFree(msgData);
+    GFL_MessageDataFree(msgData);
     Geonet_CreateList(work, header, count);
 }
 
 static void Geonet_FreeList(GeonetWork *work) {
-    BmpWin_ClearFrame(work->listWindow, 0);
-    BmpWin_Free(work->listWindow);
+    BmpWindow_ClearFrame(work->listWindow, 0);
+    BmpWindow_Free(work->listWindow);
     BmpMenuList_Free(work->list, NULL, NULL);
     ListMenuCore_FreeOptionList(work->options);
 }
 
 static void Geonet_ShowRegisteredPlace(GeonetWork *work) {
-    StrBuf *stringBuffer = GFL_StrBufCreate(0x400, work->heapId);
-    StrBuf *format = GFL_StrBufCreate(0x400, work->heapId);
+    StrBuf *stringBuffer = GFL_StringBufCreate(0x400, work->heapId);
+    StrBuf *format = GFL_StringBufCreate(0x400, work->heapId);
 
     work->windows[WINDOW_PLACE].window = Geonet_CreateWindow(&sGeonetPlaceWindow, TRUE);
-    loadCountryToStrbuf(work->wordSet, 0, work->myCountry);
-    loadCountryAreaToStrbuf(work->wordSet, 1, work->myCountry, work->myRegion);
-    GFL_MsgDataLoadStrbuf(work->msgData, Geonet_Text_RegisteredLocation, format);
-    GFL_WordSetFormatStrbuf(work->wordSet, stringBuffer, format);
+    loadCountryToStringBuffer(work->wordSet, 0, work->myCountry);
+    loadCountryAreaToStringBuffer(work->wordSet, 1, work->myCountry, work->myRegion);
+    GFL_MessageDataLoadStringBuffer(work->msgData, Geonet_Text_RegisteredLocation, format);
+    GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
     Geonet_Print(work, &work->windows[WINDOW_PLACE].print, work->windows[WINDOW_PLACE].window, stringBuffer, 0, 0);
-    GFL_StrBufFree(format);
-    GFL_StrBufFree(stringBuffer);
-    BmpWin_DrawFrame(work->windows[WINDOW_PLACE].window, 0, FRAME_MENU_CHAR, FRAME_MENU_PALETTE);
-    BmpWin_FlushChar(work->windows[WINDOW_PLACE].window);
+    GFL_StringBufFree(format);
+    GFL_StringBufFree(stringBuffer);
+    BmpWindow_DrawFrame(work->windows[WINDOW_PLACE].window, 0, FRAME_MENU_CHAR, FRAME_MENU_PALETTE);
+    BmpWindow_FlushChar(work->windows[WINDOW_PLACE].window);
 }
 
 static void Geonet_ShowSelectedPlace(GeonetWork *work, u32 country, u32 region) {
-    StrBuf *countryName = GFL_StrBufCreate(64, work->heapId);
-    StrBuf *regionName = GFL_StrBufCreate(64, work->heapId);
+    StrBuf *countryName = GFL_StringBufCreate(64, work->heapId);
+    StrBuf *regionName = GFL_StringBufCreate(64, work->heapId);
 
     work->windows[WINDOW_PLACE].window = Geonet_CreateWindow(&sGeonetPlaceWindow, TRUE);
     Geonet_LoadPlaceNames(country, region, countryName, regionName, work->heapId);
@@ -1309,15 +1309,15 @@ static void Geonet_ShowSelectedPlace(GeonetWork *work, u32 country, u32 region) 
         Geonet_Print(work, &work->windows[WINDOW_PLACE].print, work->windows[WINDOW_PLACE].window, regionName, 0, 16);
     }
     Geonet_Print(work, &work->windows[WINDOW_PLACE].print, work->windows[WINDOW_PLACE].window, countryName, 0, 0);
-    GFL_StrBufFree(regionName);
-    GFL_StrBufFree(countryName);
-    BmpWin_DrawFrame(work->windows[WINDOW_PLACE].window, 0, FRAME_MENU_CHAR, FRAME_MENU_PALETTE);
-    BmpWin_Transfer(work->windows[WINDOW_PLACE].window);
+    GFL_StringBufFree(regionName);
+    GFL_StringBufFree(countryName);
+    BmpWindow_DrawFrame(work->windows[WINDOW_PLACE].window, 0, FRAME_MENU_CHAR, FRAME_MENU_PALETTE);
+    BmpWindow_Transfer(work->windows[WINDOW_PLACE].window);
 }
 
 static void Geonet_ClosePlaceWindow(GeonetWork *work) {
-    BmpWin_ClearFrame(work->windows[WINDOW_PLACE].window, 0);
-    BmpWin_Free(work->windows[WINDOW_PLACE].window);
+    BmpWindow_ClearFrame(work->windows[WINDOW_PLACE].window, 0);
+    BmpWindow_Free(work->windows[WINDOW_PLACE].window);
 }
 
 // Finds the marked place nearest the middle of the screen, among those within 0x80 of it. Returns whether there is
@@ -1387,46 +1387,46 @@ static void Geonet_UpdateInfo(GeonetWork *work) {
     u32 index;
 
     if (work->infoMode == FALSE) {
-        StrBuf *stringBuffer = GFL_StrBufCreate(0x400, work->heapId);
+        StrBuf *stringBuffer = GFL_StringBufCreate(0x400, work->heapId);
 
-        GFL_BitmapFill(BmpWin_GetBitmap(work->windows[WINDOW_INFO].window), 15);
-        GFL_MsgDataLoadStrbuf(work->msgData, Geonet_Text_DisplayRegisteredLocationsLine, stringBuffer);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_INFO].window), 15);
+        GFL_MessageDataLoadStringBuffer(work->msgData, Geonet_Text_DisplayRegisteredLocationsLine, stringBuffer);
         Geonet_Print(work, &work->windows[WINDOW_INFO].print, work->windows[WINDOW_INFO].window, stringBuffer, 0, 0);
-        GFL_StrBufFree(stringBuffer);
+        GFL_StringBufFree(stringBuffer);
     } else if (Geonet_FindNearestPlace(work, &index)) {
-        StrBuf *countryName = GFL_StrBufCreate(64, work->heapId);
-        StrBuf *regionName = GFL_StrBufCreate(64, work->heapId);
+        StrBuf *countryName = GFL_StringBufCreate(64, work->heapId);
+        StrBuf *regionName = GFL_StringBufCreate(64, work->heapId);
 
-        GFL_BitmapFill(BmpWin_GetBitmap(work->windows[WINDOW_INFO].window), 15);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_INFO].window), 15);
         Geonet_LoadPlaceNames(work->places[index].country, work->places[index].region, countryName, regionName,
                               work->heapId);
         if (work->places[index].region != 0) {
             Geonet_Print(work, &work->windows[WINDOW_INFO].print, work->windows[WINDOW_INFO].window, regionName, 0, 16);
         }
         Geonet_Print(work, &work->windows[WINDOW_INFO].print, work->windows[WINDOW_INFO].window, countryName, 0, 0);
-        GFL_StrBufFree(regionName);
-        GFL_StrBufFree(countryName);
+        GFL_StringBufFree(regionName);
+        GFL_StringBufFree(countryName);
         work->rotation.x = work->places[index].x;
         work->rotation.y = work->places[index].y;
     } else {
         work->infoMode = FALSE;
     }
-    BmpWin_FlushChar(work->windows[WINDOW_INFO].window);
+    BmpWindow_FlushChar(work->windows[WINDOW_INFO].window);
 }
 
 static void Geonet_Load3D(GeonetWork *work, ArcTool *arc) {
     u32 i;
 
-    work->earthResource = GFL_G3DSysReadArcSysResource(ARCID_GEONET, NARC_GEONET_EARTH_NSBMD);
-    GFL_G3DResUploadTexData(work->earthResource);
+    work->earthResource = GFL_G3DSystemReadArcSystemResource(ARCID_GEONET, NARC_GEONET_EARTH_NSBMD);
+    GFL_G3DResourceUploadTexData(work->earthResource);
     work->earthModel = GFL_G3DMdlCreate(work->earthResource, 0, work->earthResource);
     work->earthActor = GFL_G3DActorCreate(work->earthModel, NULL, 0);
     for (i = 0; i < NELEMS(sGeonetMarkFiles); i++) {
         u16 mark = sGeonetMarkFiles[i].mark;
 
-        work->markRes[mark] = GFL_G3DSysReadArcSysResource(ARCID_GEONET, sGeonetMarkFiles[i].file);
-        GFL_G3DResUploadTexData(work->markRes[mark]);
-        work->markModels[mark] = GFL_G3DMdlCreate(work->markRes[mark], 0, work->markRes[mark]);
+        work->markResource[mark] = GFL_G3DSystemReadArcSystemResource(ARCID_GEONET, sGeonetMarkFiles[i].file);
+        GFL_G3DResourceUploadTexData(work->markResource[mark]);
+        work->markModels[mark] = GFL_G3DMdlCreate(work->markResource[mark], 0, work->markResource[mark]);
         work->markActors[mark] = GFL_G3DActorCreate(work->markModels[mark], NULL, 0);
     }
     Geonet_CreateCamera(work);
@@ -1440,15 +1440,15 @@ static void Geonet_Free3D(GeonetWork *work) {
     GFL_G3DLightFree(work->light);
     GFL_G3DActorFree(work->earthActor);
     GFL_G3DMdlFree(work->earthModel);
-    GFL_G3DResFreeTexData(work->earthResource);
-    GFL_G3DResFree(work->earthResource);
+    GFL_G3DResourceFreeTexData(work->earthResource);
+    GFL_G3DResourceFree(work->earthResource);
     for (i = 0; i < NELEMS(sGeonetMarkFiles); i++) {
         u16 mark = sGeonetMarkFiles[i].mark;
 
         GFL_G3DActorFree(work->markActors[mark]);
         GFL_G3DMdlFree(work->markModels[mark]);
-        GFL_G3DResFreeTexData(work->markRes[mark]);
-        GFL_G3DResFree(work->markRes[mark]);
+        GFL_G3DResourceFreeTexData(work->markResource[mark]);
+        GFL_G3DResourceFree(work->markResource[mark]);
     }
     work->earthActor = NULL;
 }
@@ -1484,7 +1484,7 @@ static void Geonet_ResetCamera(GeonetWork *work) {
     fx32 near = 0;
     fx32 far = FX32_ONE * 100;
 
-    GFL_G3DCameraSetLookatPos(work->camera, &sGeonetCameraPosition);
+    GFL_G3DCameraSetLookatPosition(work->camera, &sGeonetCameraPosition);
     GFL_G3DCameraSetLookatTarget(work->camera, &sGeonetCameraTarget);
     GFL_G3DCameraPerspectiveSetFOVSin(work->camera, FX_SinIdx(0x5c1));
     GFL_G3DCameraPerspectiveSetFOVCos(work->camera, FX_CosIdx(0x5c1));
@@ -1620,7 +1620,7 @@ static BOOL Geonet_MoveCamera(GeonetWork *work) {
     fx32 distance;
     BOOL done = FALSE;
 
-    GFL_G3DCameraGetLookatPos(work->camera, &pos);
+    GFL_G3DCameraGetLookatPosition(work->camera, &pos);
     GFL_G3DCameraGetLookatTarget(work->camera, &target);
     VEC_Subtract(&pos, &target, &direction);
     distance = VEC_Mag(&direction);
@@ -1650,7 +1650,7 @@ static BOOL Geonet_MoveCamera(GeonetWork *work) {
     }
 
     VEC_MultAdd(distance, &direction, &target, &pos);
-    GFL_G3DCameraSetLookatPos(work->camera, &pos);
+    GFL_G3DCameraSetLookatPosition(work->camera, &pos);
     return done;
 }
 
@@ -1663,34 +1663,34 @@ static void Geonet_Draw(GeonetWork *work) {
     case DRAW_NONE:
         break;
     case DRAW_CLEAR:
-        GFL_G3DSysReset();
-        GFL_G3DSysReqSwapBuffers();
+        GFL_G3DSystemReset();
+        GFL_G3DSystemRequestSwapBuffers();
         work->drawState = DRAW_NONE;
         break;
     case DRAW_EARTH:
         GFL_G3DLightFlush(work->light);
         GFL_G3DCameraFlush(work->camera);
-        GFL_G3DSysReset();
-        GFL_G3DSysMtxViewFlush();
+        GFL_G3DSystemReset();
+        GFL_G3DSystemMtxViewFlush();
 
         status.translation = work->translation;
         MTX_Identity33_(&status.rotation);
         status.scale = work->markScale;
-        GFL_G3DSysDrawObj(work->markActors[MARK_CURSOR], &status);
+        GFL_G3DSystemDrawObj(work->markActors[MARK_CURSOR], &status);
 
         status.scale = work->scale;
         Geonet_GetEarthRotation(&status.rotation, &work->rotation);
-        GFL_G3DSysDrawObj(work->earthActor, &status);
+        GFL_G3DSystemDrawObj(work->earthActor, &status);
 
         markStatus.translation = work->translation;
         markStatus.scale = work->markScale;
         for (i = 0; i < work->placeCount; i++) {
             MTX_Concat33(&work->places[i].rotation, &status.rotation, &markStatus.rotation);
             if (work->places[i].state != UNITY_TOWER_REGION_NONE) {
-                GFL_G3DSysDrawObj(work->markActors[work->places[i].state], &markStatus);
+                GFL_G3DSystemDrawObj(work->markActors[work->places[i].state], &markStatus);
             }
         }
-        GFL_G3DSysReqSwapBuffers();
+        GFL_G3DSystemRequestSwapBuffers();
         break;
     }
 }
@@ -1701,18 +1701,19 @@ static BOOL Geonet_LoadPlaceNames(u32 country, u32 region, StrBuf *countryName, 
     BOOL hasRegions = FALSE;
     MsgData *msgData;
 
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_COUNTRY_NAMES, heapId);
-    GFL_MsgDataLoadStrbuf(msgData, country, countryName);
-    GFL_MsgDataFree(msgData);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_COUNTRY_NAMES, heapId);
+    GFL_MessageDataLoadStringBuffer(msgData, country, countryName);
+    GFL_MessageDataFree(msgData);
     if (subdivided == 0) {
         subdivided = 1;
         region = 0;
     } else {
         hasRegions = TRUE;
     }
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, getFileNumForSubdividedRegion(subdivided), heapId);
-    GFL_MsgDataLoadStrbuf(msgData, region, regionName);
-    GFL_MsgDataFree(msgData);
+    msgData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, getFileNumberForSubdividedRegion(subdivided), heapId);
+    GFL_MessageDataLoadStringBuffer(msgData, region, regionName);
+    GFL_MessageDataFree(msgData);
     return hasRegions;
 }
 

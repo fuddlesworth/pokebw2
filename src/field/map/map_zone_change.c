@@ -11,7 +11,7 @@
 #include "system/zone/zone_field_status.h"
 
 void ZoneChange_OnSeamless(GameData *gameData, Field *field) {
-    SaveControl_GetEncountSave(GameData_GetSaveControl(gameData));
+    SaveControl_GetEncounterSave(GameData_GetSaveControl(gameData));
     Encounter_OnZoneChange(gameData);
     EventWork_FlagReset(GameData_GetEventWork(gameData), 0x964);
     GameData_LoadEncounterZone(gameData, field);
@@ -34,25 +34,25 @@ void ZoneChange_OnMapChange(GameData *gameData, u16 zoneId) {
 
 void ZoneChange_OnFly(GameData *gameData, u16 zoneId) {
     GameData_ResetPhenomenonSteps(gameData);
-    ZoneChange_ResetStrengthRocks(GameData_GetMMSys(gameData));
+    ZoneChange_ResetStrengthRocks(GameData_GetMMSystem(gameData));
     PlayerSave_EndStepCounter(SaveControl_GetPlayerSave(GameData_GetSaveControl(gameData)));
 }
 
 void ZoneChange_OnTeleport(GameData *gameData, u16 zoneId) {
     GameData_ResetPhenomenonSteps(gameData);
-    ZoneChange_ResetStrengthRocks(GameData_GetMMSys(gameData));
+    ZoneChange_ResetStrengthRocks(GameData_GetMMSystem(gameData));
     PlayerSave_EndStepCounter(SaveControl_GetPlayerSave(GameData_GetSaveControl(gameData)));
 }
 
 void ZoneChange_OnEscape(GameData *gameData, u16 zoneId) {
     GameData_ResetPhenomenonSteps(gameData);
-    ZoneChange_ResetStrengthRocks(GameData_GetMMSys(gameData));
+    ZoneChange_ResetStrengthRocks(GameData_GetMMSystem(gameData));
     PlayerSave_EndStepCounter(SaveControl_GetPlayerSave(GameData_GetSaveControl(gameData)));
 }
 
 void ZoneChange_OnBlackout(GameData *gameData, u16 zoneId) {
     GameData_ResetPhenomenonSteps(gameData);
-    ZoneChange_ResetStrengthRocks(GameData_GetMMSys(gameData));
+    ZoneChange_ResetStrengthRocks(GameData_GetMMSystem(gameData));
     PlayerSave_EndStepCounter(SaveControl_GetPlayerSave(GameData_GetSaveControl(gameData)));
 }
 

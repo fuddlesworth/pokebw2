@@ -33,18 +33,18 @@ struct TPokeData {
 static int GetFieldPokemonActorLUTIndex(TPokeData *data, u16 species, u16 sex, u16 form);
 static FieldActorConfig *GetIndexOfWalkingPokemonObjCode(TPokeData *data, u16 objCode);
 
-TPokeData *LoadTPokeData(HeapID heapId) {
+TPokeData *LoadWalkingPokemonData(HeapID heapId) {
     u32 size;
     TPokeData *data = GFL_HeapAllocate(heapId, sizeof(TPokeData), TRUE, "tpoke_data.c", 82);
 
-    data->entries = GFL_ArcSysReadHeapNewLZGetLen(ARCID_TPOKE, 0, FALSE, heapId, &size);
+    data->entries = GFL_ArcSystemReadHeapNewLZGetLen(ARCID_TPOKE, 0, FALSE, heapId, &size);
     data->count = size / sizeof(WalkingPokemonEntry);
-    data->mmodelTable = GFL_ArcSysReadHeapNew(ARCID_MMODEL_TBL, 0, heapId);
+    data->mmodelTable = GFL_ArcSystemReadHeapNew(ARCID_MMODEL_TBL, 0, heapId);
     data->configs = (FieldActorConfig *)((u8 *)data->mmodelTable + 4);
     return data;
 }
 
-void FreeTPokeData(TPokeData *data) {
+void FreeWalkingPokemonData(TPokeData *data) {
     GFL_HeapFree(data->mmodelTable);
     GFL_HeapFree(data->entries);
     GFL_HeapFree(data);
@@ -76,16 +76,16 @@ int GetFieldPokemonActorLUTIndex_(const TPokeData *data, u16 species, u16 sex, u
             return i;
         }
     }
-    return TPOKE_INDEX_NONE;
+    return WALKING_POKEMON_INDEX_NONE;
 }
 
 static int GetFieldPokemonActorLUTIndex(TPokeData *data, u16 species, u16 sex, u16 form) {
     int index = GetFieldPokemonActorLUTIndex_(data, species, sex, form);
 
-    // BUG: GetFieldPokemonActorLUTIndex_ returns TPOKE_INDEX_NONE, not a negative index, when no entry fits, so a
-    // Pokémon missing from the table reads entry 0xFFFF, past the end of the table, instead of entry 0
+    // BUG: GetFieldPokemonActorLUTIndex_ returns WALKING_POKEMON_INDEX_NONE, not a negative index, when no entry fits,
+    // so a Pokémon missing from the table reads entry 0xFFFF, past the end of the table, instead of entry 0
 #ifdef BUGFIX
-    if (index == TPOKE_INDEX_NONE) {
+    if (index == WALKING_POKEMON_INDEX_NONE) {
 #else
     if (index < 0) {
 #endif

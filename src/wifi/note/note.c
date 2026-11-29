@@ -249,7 +249,7 @@ typedef struct {
     u8 seq;
     // The screen and the sequence to go to when the current screen ends
     u8 nextMode;
-    u8 nextSeq;
+    u8 nextSequence;
     // The friend picked in the roster
     s8 friendPosition;
     u8 textSpeed;
@@ -309,7 +309,7 @@ typedef struct {
     u32 cursor;
     u32 padding4;
     // The flash of a picked button
-    u16 buttonSeq;
+    u16 buttonSequence;
     u16 buttonCount;
     PrintWindow menuWindow;
     void *screenBuffer;
@@ -318,7 +318,7 @@ typedef struct {
     u32 padding24[2];
     StrBuf *msgStr;
     AppTaskMenuItem yesNoItems[2];
-    AppTaskMenuRes *menuRes;
+    AppTaskMenuRes *menuResource;
     AppTaskMenu *menu;
 } WifiNoteModeSelect;
 
@@ -343,14 +343,14 @@ typedef struct {
     s16 page;
     s16 previousPage;
     s16 pos;
-    s16 prevPos;
-    u16 buttonSeq;
+    s16 previousPosition;
+    u16 buttonSequence;
     u16 buttonCount;
     WifiNoteListArea areas[FRIEND_LIST_AREA_COUNT];
     PrintWindow nameWindows[2];
     s16 scrollCount;
     // FRIEND_LIST_SCROLL_*
-    u16 scrollDir;
+    u16 scrollDirection;
     WIFI_2DCSYS *charSystem;
     PrintWindow msgWindow;
     StrBuf *msgStr;
@@ -358,7 +358,7 @@ typedef struct {
     // The menus of a friend met, and of one only registered by code
     AppTaskMenuItem menuItems[2][4];
     AppTaskMenuItem yesNoItems[2];
-    AppTaskMenuRes *menuRes;
+    AppTaskMenuRes *menuResource;
     AppTaskMenu *menu;
     u32 menuType;
     s32 wait;
@@ -406,7 +406,7 @@ typedef struct {
     s16 page;
     s32 scrollCount;
     // 0 for the friend before, 1 for the one after
-    u32 scrollDir;
+    u32 scrollDirection;
     u16 wait;
     // Whether a record was shown before this one
     u16 moved;
@@ -429,7 +429,7 @@ typedef struct {
     WifiNoteParam *param;
     WifiNoteModeSelect modeSelect;
     WifiNoteFriendList friendList;
-    WifiNoteCodeInput codeIn;
+    WifiNoteCodeInput codeInput;
     WifiNoteMyCode myCode;
     WifiNoteFriendInfo friendInfo;
     TCB *vblankTask;
@@ -470,7 +470,7 @@ enum {
 // What the yes and no menu returns
 enum {
     MENU_YES,
-    MENU_NO,
+    MENU_NUMBER,
 };
 
 // The frames a color of a picked button's flash lasts
@@ -607,9 +607,9 @@ static void WifiNoteListArea_DrawFriend(WifiNoteListArea *area, WIFI_2DCSYS *cha
                                         HeapID heapId);
 static void WifiNoteListArea_DrawFrame(WifiNoteListArea *area, WifiNoteDraw *draw, WifiNoteScreens *screens, s32 pos,
                                        HeapID heapId);
-static BOOL WifiNoteCodeInput_Main(WifiNoteCodeInput *codeIn, WifiNoteWork *wk, WifiNoteData *data, WifiNoteDraw *draw,
-                                   HeapID heapId);
-static NameEntryParam *WifiNoteCodeInput_CreateNameParam(WifiNoteCodeInput *codeIn, WifiNoteData *data, BOOL isNew,
+static BOOL WifiNoteCodeInput_Main(WifiNoteCodeInput *codeInput, WifiNoteWork *wk, WifiNoteData *data,
+                                   WifiNoteDraw *draw, HeapID heapId);
+static NameEntryParam *WifiNoteCodeInput_CreateNameParam(WifiNoteCodeInput *codeInput, WifiNoteData *data, BOOL isNew,
                                                          HeapID heapId);
 static void WifiNoteMyCode_Init(WifiNoteMyCode *myCode, WifiNoteData *data, WifiNoteDraw *draw, HeapID heapId);
 static BOOL WifiNoteMyCode_Main(WifiNoteMyCode *myCode, WifiNoteData *data, WifiNoteDraw *draw, HeapID heapId);
@@ -670,7 +670,7 @@ static BOOL WifiNoteModeSelect_UpdateButton(WifiNoteModeSelect *select);
 static void WifiNoteFriendList_SetButtonPalette(u32 pos, u32 palette);
 static void WifiNoteFriendList_ClearCursor(WifiNoteDraw *draw, u32 pos);
 static void WifiNoteFriendList_SetCursor(WifiNoteDraw *draw, u32 pos);
-static void WifiNoteFriendList_MoveCursor(WifiNoteDraw *draw, u32 pos, u32 prevPos);
+static void WifiNoteFriendList_MoveCursor(WifiNoteDraw *draw, u32 pos, u32 previousPosition);
 static void WifiNoteFriendList_DrawCursor(WifiNoteFriendList *list);
 static BOOL WifiNoteFriendList_UpdateButton(WifiNoteFriendList *list);
 static void WifiNoteDraw_StartReturnAnim(WifiNoteDraw *draw);
@@ -688,7 +688,7 @@ static void WifiNoteFriendInfo_FreeTrainer(WifiNoteFriendInfo *info);
 // still in the ROM's data, and only a table's element is compared as an int
 static const u8 sWifiNoteFriendKeyDigitsMax[1] = { 18 };
 
-static const BGSysVRAMConfig sWifiNoteVRAMConfig = {
+static const BGSystemVRAMConfig sWifiNoteVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,        GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -759,7 +759,7 @@ static const TouchRect sWifiNoteFriendInfoTouchRects[] = {
     { 168, 191, 200, 223 }, { TOUCH_RECT_END, 0, 0, 0 },
 };
 
-static ClActSurfaceSetup sWifiNoteSurfaceSetup = { 0, 0, 256, 192, 0, 0 };
+static CellActorSurfaceSetup sWifiNoteSurfaceSetup = { 0, 0, 256, 192, 0, 0 };
 
 static const TouchRect sWifiNoteModeSelectTouchRects[] = {
     { 42, 69, 19, 236 },    { 82, 109, 19, 236 },   { 122, 149, 19, 236 },
@@ -884,7 +884,7 @@ static WifiNoteScrollFunction sWifiNoteFriendListScrollFuncs[4] = { WifiNoteFrie
                                                                     WifiNoteFriendList_ScrollFunction2, NULL };
 
 // The up and down arrows, then the return and X buttons, with the menus' common graphics
-static ClActorSetup sWifiNoteButtonSetups[4] = {
+static CellActorSetup sWifiNoteButtonSetups[4] = {
     { 16, 168, 2, 8, 2 },
     { 48, 168, 3, 8, 2 },
     { 232, 168, 1, 0, 2 },
@@ -897,18 +897,18 @@ static const WifiNoteWindowRect *sWifiNoteFriendInfoRects[8] = {
 };
 
 static inline void WifiNote_HideWindow(BmpWin *window) {
-    BmpWin_ClearScreen(window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
+    BmpWindow_ClearScreen(window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
 }
 
 static inline void WifiNote_ShowWindowNow(BmpWin *window) {
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
 }
 
 static inline void WifiNote_LoadScreen(u8 bg, const NNSG2dScreenData *screen) {
-    GFL_BGSysLoadScrAreaAll(bg, screen->rawData, 0, 0, screen->screenWidth / 8, screen->screenHeight / 8);
+    GFL_BGSystemLoadScriptAreaAll(bg, screen->rawData, 0, 0, screen->screenWidth / 8, screen->screenHeight / 8);
 }
 
 static BOOL WifiNote_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
@@ -943,7 +943,7 @@ static BOOL WifiNote_ProcMain(GameProc *proc, u32 *state, void *param, void *wor
             done = WifiNoteFriendList_Main(&wk->friendList, &wk->data, &wk->draw, HEAPID_WIFI_NOTE);
             break;
         case WIFI_NOTE_MODE_CODE_INPUT:
-            done = WifiNoteCodeInput_Main(&wk->codeIn, wk, &wk->data, &wk->draw, HEAPID_WIFI_NOTE);
+            done = WifiNoteCodeInput_Main(&wk->codeInput, wk, &wk->data, &wk->draw, HEAPID_WIFI_NOTE);
             break;
         case WIFI_NOTE_MODE_MY_CODE:
             done = WifiNoteMyCode_Main(&wk->myCode, &wk->data, &wk->draw, HEAPID_WIFI_NOTE);
@@ -960,7 +960,7 @@ static BOOL WifiNote_ProcMain(GameProc *proc, u32 *state, void *param, void *wor
         }
         if (done == TRUE) {
             wk->mode = wk->data.nextMode;
-            wk->data.seq = wk->data.nextSeq;
+            wk->data.seq = wk->data.nextSequence;
             wk->wait = 4;
             *state = STATE_WAIT;
         }
@@ -1013,16 +1013,16 @@ static void WifiNote_ExitDraw(WifiNoteWork *wk) {
 // charOffset is not used
 static void WifiNote_CreateWindow(WifiNoteDraw *draw, PrintWindow *window, u8 bg, u8 x, u8 y, u8 width, u8 height,
                                   u8 palette, u32 charOffset, u8 color) {
-    window->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, 1);
-    GFL_BitmapFill(BmpWin_GetBitmap(window->window), color);
-    BmpWin_FlushChar(window->window);
+    window->window = BmpWindow_CreateDynamic(bg, x, y, width, height, palette, 1);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window->window), color);
+    BmpWindow_FlushChar(window->window);
     WifiNoteDraw_AddPrintWindow(draw, window);
 }
 
 static void WifiNoteData_Init(WifiNoteData *data, WifiNoteParam *param, HeapID heapId) {
     data->gameData = param->gameData;
-    data->name = GFL_StrBufCreate(128, heapId);
-    data->code = GFL_StrBufCreate(128, heapId);
+    data->name = GFL_StringBufCreate(128, heapId);
+    data->code = GFL_StringBufCreate(128, heapId);
     data->touch = GCTX_HIDIsUsingTouch();
     data->textSpeed = TextSpeed_GetCurrentWait();
     data->frameType = 0;
@@ -1031,21 +1031,21 @@ static void WifiNoteData_Init(WifiNoteData *data, WifiNoteParam *param, HeapID h
 
 static void WifiNoteData_Exit(WifiNoteData *data, WifiNoteParam *param) {
     GCTX_HIDSetUsingTouch(data->touch);
-    GFL_StrBufFree(data->name);
-    GFL_StrBufFree(data->code);
+    GFL_StringBufFree(data->name);
+    GFL_StringBufFree(data->code);
 }
 
 static void WifiNoteData_SetNext(WifiNoteData *data, u8 mode, u8 seq) {
     data->nextMode = mode;
-    data->nextSeq = seq;
+    data->nextSequence = seq;
 }
 
 static void WifiNoteData_SetEntered(WifiNoteData *data, const StrBuf *name, const StrBuf *code) {
     if (name != NULL) {
-        GFL_StrBufCopy(data->name, name);
+        GFL_StringBufCopy(data->name, name);
     }
     if (code != NULL) {
-        GFL_StrBufCopy(data->code, code);
+        GFL_StringBufCopy(data->code, code);
     }
 }
 
@@ -1110,14 +1110,14 @@ static void WifiNoteData_MakeFriends(WifiNoteData *data) {
 }
 
 static void WifiNoteDraw_Init(WifiNoteDraw *draw, WifiNoteData *data, HeapID heapId) {
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetMasterBrightness(-16);
     GXS_SetMasterBrightness(-16);
-    GFL_BGSysSetDisplayLayout(0);
-    draw->arc = GFL_ArcSysCreateFileHandle(ARCID_WIFI_NOTE, heapId);
+    GFL_BGSystemSetDisplayLayout(0);
+    draw->arc = GFL_ArcSystemCreateFileHandle(ARCID_WIFI_NOTE, heapId);
     draw->heapId = heapId;
     WifiNoteDraw_InitVRAM();
     WifiNoteDraw_InitBG(draw, heapId);
@@ -1128,8 +1128,8 @@ static void WifiNoteDraw_Init(WifiNoteDraw *draw, WifiNoteData *data, HeapID hea
     WifiNoteDraw_LoadScreens(draw, heapId);
     WifiNoteDraw_InitBlink(draw, heapId);
     GFL_NetSetIconScreen(TRUE, HEAPID_WIFI_NOTE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void WifiNoteDraw_Main(WifiNoteDraw *draw) {
@@ -1138,13 +1138,13 @@ static void WifiNoteDraw_Main(WifiNoteDraw *draw) {
         WifiNoteDraw_FlushPrintWindows(draw);
     }
     if (draw->tcbManager != NULL) {
-        GFL_TCBExMgrUpdate(draw->tcbManager);
+        GFL_TCBExManagerUpdate(draw->tcbManager);
     }
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void WifiNoteDraw_VBlank(WifiNoteDraw *draw) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static void WifiNoteDraw_Exit(WifiNoteDraw *draw) {
@@ -1159,62 +1159,64 @@ static void WifiNoteDraw_Exit(WifiNoteDraw *draw) {
 }
 
 static void WifiNoteDraw_InitVRAM(void) {
-    GFL_BGSysSetVRAMBanks(&sWifiNoteVRAMConfig);
+    GFL_BGSystemSetVRAMBanks(&sWifiNoteVRAMConfig);
 }
 
 static void WifiNoteDraw_InitBG(WifiNoteDraw *draw, HeapID heapId) {
     int i;
 
-    GFL_BGSysCreate(heapId);
+    GFL_BGSystemCreate(heapId);
     {
-        BGSysLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+        BGSystemLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
-        GFL_BGSysSetLCDConfig(&config);
+        GFL_BGSystemSetLCDConfig(&config);
     }
     for (i = 0; i < 5; i++) {
-        GFL_BGSysCreateBG(i, &sWifiNoteBGSetups[i], BGMODE_TEXT);
-        GFL_BGSysClearCharCore(i, BGSYS_TILE_SIZE_16, 0, heapId);
-        GFL_BGSysFillScr(i, 0);
-        GFL_BGSysSetBGEnabled(i, TRUE);
+        GFL_BGSystemCreateBG(i, &sWifiNoteBGSetups[i], BGMODE_TEXT);
+        GFL_BGSystemClearCharCore(i, BGSYS_TILE_SIZE_16, 0, heapId);
+        GFL_BGSystemFillScript(i, 0);
+        GFL_BGSystemSetBGEnabled(i, TRUE);
     }
     GFL_G2DIOLoadArcNCLRDefault(draw->arc, 0, 0, 0, 0xc0, heapId);
     GFL_G2DIOLoadArcNCLRDefault(draw->arc, 0, 4, 0, 0xc0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(draw->arc, 3, 0, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(draw->arc, 3, 2, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(draw->arc, 3, 4, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(draw->arc, 5, 0, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(draw->arc, 14, 4, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(draw->arc, 3, 0, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(draw->arc, 3, 2, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(draw->arc, 3, 4, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(draw->arc, 5, 0, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(draw->arc, 14, 4, 0, 0, FALSE, heapId);
 }
 
 static void WifiNoteDraw_ExitBG(WifiNoteDraw *draw) {
     int i;
 
     for (i = 0; i < 5; i++) {
-        GFL_BGSysReleaseBG(i);
+        GFL_BGSystemReleaseBG(i);
     }
-    GFL_BGSysFree();
+    GFL_BGSystemFree();
 }
 
 static void WifiNoteDraw_InitCellActor(WifiNoteDraw *draw, HeapID heapId) {
-    ClActSysSetup setup = gClActSysSetupSplitScreens;
+    CellActorSystemSetup setup = gCellActorSystemSetupSplitScreens;
     ArcTool *arc;
 
     setup.oamStartMain = 16;
     setup.oamCountMain = 112;
-    ClActSys_Create(&setup, &sWifiNoteVRAMConfig, heapId);
-    draw->unit = ClActUnit_Create(32, 0, heapId);
-    ClActUnit_UseSystemRenderer(draw->unit);
-    draw->renderer = ClActRenderer_Create(&sWifiNoteSurfaceSetup, 1, heapId);
-    draw->scrollUnit = ClActUnit_Create(18, 1, heapId);
-    ClActUnit_SetRenderer(draw->scrollUnit, draw->renderer);
-    draw->chars[0] = ClActSys_LoadChars(draw->arc, 4, FALSE, CLACT_VRAM_MAIN, heapId);
-    draw->palettes[0] = ClActSys_LoadPltt(draw->arc, 1, CLACT_VRAM_MAIN, 0, heapId);
-    draw->cellAnims[0] = ClActSys_LoadCellAnims(draw->arc, 15, 16, heapId);
-    arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), heapId);
-    draw->chars[1] = ClActSys_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, CLACT_VRAM_MAIN, heapId);
-    draw->palettes[1] = ClActSys_LoadPltt(arc, AppMenuCommon_GetTouchBarPaletteFile(), CLACT_VRAM_MAIN, 0x60, heapId);
-    draw->cellAnims[1] =
-        ClActSys_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(2), AppMenuCommon_GetTouchBarAnimFile(2), heapId);
+    CellActorSystem_Create(&setup, &sWifiNoteVRAMConfig, heapId);
+    draw->unit = CellActorUnit_Create(32, 0, heapId);
+    CellActorUnit_UseSystemRenderer(draw->unit);
+    draw->renderer = CellActorRenderer_Create(&sWifiNoteSurfaceSetup, 1, heapId);
+    draw->scrollUnit = CellActorUnit_Create(18, 1, heapId);
+    CellActorUnit_SetRenderer(draw->scrollUnit, draw->renderer);
+    draw->chars[0] = CellActorSystem_LoadChars(draw->arc, 4, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+    draw->palettes[0] = CellActorSystem_LoadPltt(draw->arc, 1, CELL_ACTOR_VRAM_MAIN, 0, heapId);
+    draw->cellAnims[0] = CellActorSystem_LoadCellAnims(draw->arc, 15, 16, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), heapId);
+    draw->chars[1] =
+        CellActorSystem_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+    draw->palettes[1] =
+        CellActorSystem_LoadPltt(arc, AppMenuCommon_GetTouchBarPaletteFile(), CELL_ACTOR_VRAM_MAIN, 0x60, heapId);
+    draw->cellAnims[1] = CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(2),
+                                                       AppMenuCommon_GetTouchBarAnimFile(2), heapId);
     GFL_ArcToolFree(arc);
 }
 
@@ -1222,26 +1224,26 @@ static void WifiNoteDraw_ExitCellActor(WifiNoteDraw *draw) {
     u32 i;
 
     for (i = 0; i < 2; i++) {
-        ClActSys_FreeChars(draw->chars[i]);
+        CellActorSystem_FreeChars(draw->chars[i]);
     }
     for (i = 0; i < 2; i++) {
-        ClActSys_FreePltt(draw->palettes[i]);
+        CellActorSystem_FreePltt(draw->palettes[i]);
     }
     for (i = 0; i < 2; i++) {
-        ClActSys_FreeCellAnims(draw->cellAnims[i]);
+        CellActorSystem_FreeCellAnims(draw->cellAnims[i]);
     }
-    ClActUnit_Delete(draw->scrollUnit);
-    ClActRenderer_Delete(draw->renderer);
-    ClActUnit_Delete(draw->unit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(draw->scrollUnit);
+    CellActorRenderer_Delete(draw->renderer);
+    CellActorUnit_Delete(draw->unit);
+    CellActorSystem_Delete();
 }
 
 static void WifiNoteDraw_InitMessage(WifiNoteDraw *draw, HeapID heapId) {
     GFL_TextRndResetColorIndexLUT();
     draw->wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    draw->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_NOTE, heapId);
+    draw->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_NOTE, heapId);
     draw->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
-    draw->tcbManager = GFL_TCBExMgrCreate(heapId, heapId, 3, 0x100);
+    draw->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 3, 0x100);
     draw->stream = NULL;
     draw->queue = PrintQueue_CreateDefault(heapId);
 }
@@ -1254,32 +1256,32 @@ static void WifiNoteDraw_ExitMessage(WifiNoteDraw *draw) {
         PrintStream_Delete(draw->stream);
         draw->stream = NULL;
     }
-    GFL_TCBExMgrFree(draw->tcbManager);
+    GFL_TCBExManagerFree(draw->tcbManager);
     draw->tcbManager = NULL;
     GFL_FontFree(draw->font);
-    GFL_MsgDataFree(draw->msgData);
+    GFL_MessageDataFree(draw->msgData);
     GFL_WordSetSystemFree(draw->wordSet);
 }
 
 static void WifiNoteDraw_InitTitle(WifiNoteDraw *draw, const WifiNoteData *data, HeapID heapId) {
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 0x140, 0x20, heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1c0, 0x20, heapId);
-    LoadSysMsgBox(1, 70, 11, data->frameType, heapId);
-    BmpWin_InitAllocator(heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x140, 0x20, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1c0, 0x20, heapId);
+    LoadSystemMessageBox(1, 70, 11, data->frameType, heapId);
+    BmpWindow_InitAllocator(heapId);
     WifiNote_CreateWindow(draw, &draw->title, 1, 1, 0, 24, 3, 10, 100, 0);
-    draw->titleStr = GFL_StrBufCreate(128, heapId);
-    draw->titleTemp = GFL_StrBufCreate(128, heapId);
-    draw->str = GFL_StrBufCreate(128, heapId);
-    draw->temp = GFL_StrBufCreate(128, heapId);
+    draw->titleStr = GFL_StringBufCreate(128, heapId);
+    draw->titleTemp = GFL_StringBufCreate(128, heapId);
+    draw->str = GFL_StringBufCreate(128, heapId);
+    draw->temp = GFL_StringBufCreate(128, heapId);
 }
 
 static void WifiNoteDraw_ExitTitle(WifiNoteDraw *draw) {
-    GFL_StrBufFree(draw->str);
-    GFL_StrBufFree(draw->temp);
-    GFL_StrBufFree(draw->titleStr);
-    GFL_StrBufFree(draw->titleTemp);
-    BmpWin_Free(draw->title.window);
-    BmpWin_FreeAllocator();
+    GFL_StringBufFree(draw->str);
+    GFL_StringBufFree(draw->temp);
+    GFL_StringBufFree(draw->titleStr);
+    GFL_StringBufFree(draw->titleTemp);
+    BmpWindow_Free(draw->title.window);
+    BmpWindow_FreeAllocator();
 }
 
 static void WifiNoteDraw_LoadScreens(WifiNoteDraw *draw, HeapID heapId) {
@@ -1300,11 +1302,11 @@ static void WifiNoteDraw_FreeScreens(WifiNoteDraw *draw) {
 }
 
 static void WifiNoteDraw_PrintTitle(WifiNoteDraw *draw, PrintWindow *window, u32 msg) {
-    GFL_BitmapFill(BmpWin_GetBitmap(window->window), 0);
-    BmpWin_FlushChar(window->window);
-    GFL_MsgDataLoadStrbuf(draw->msgData, msg, draw->titleTemp);
-    GFL_WordSetFormatStrbuf(draw->wordSet, draw->titleStr, draw->titleTemp);
-    PrintStrAligned(window, draw->queue, 0, 4, draw->titleStr, draw->font, WIFI_NOTE_COLOR_WHITE, PRINT_ALIGN_LEFT);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window->window), 0);
+    BmpWindow_FlushChar(window->window);
+    GFL_MessageDataLoadStringBuffer(draw->msgData, msg, draw->titleTemp);
+    GFL_WordSetFormatStringBuffer(draw->wordSet, draw->titleStr, draw->titleTemp);
+    PrintStringAligned(window, draw->queue, 0, 4, draw->titleStr, draw->font, WIFI_NOTE_COLOR_WHITE, PRINT_ALIGN_LEFT);
     WifiNote_ShowWindow(window->window);
 }
 
@@ -1323,11 +1325,11 @@ static void WifiNoteDraw_SetFriendCode(WifiNoteDraw *draw, u64 code) {
 static void WifiNoteDraw_SetFriendName(WifiNoteDraw *draw, WifiNoteData *data, u32 index, HeapID heapId) {
     WifiList *wifiList = GameData_GetWifiList(data->gameData);
     PlayerInfo *playerInfo = PlayerInfo_Create(heapId);
-    StrBuf *name = GFL_StrBufCreate(10, heapId);
+    StrBuf *name = GFL_StringBufCreate(10, heapId);
 
-    GFL_StrBufLoadString(name, WifiList_GetFriendName(wifiList, index));
-    copyTrainerNameFromStrbuf(playerInfo, name);
-    GFL_StrBufFree(name);
+    GFL_StringBufLoadString(name, WifiList_GetFriendName(wifiList, index));
+    copyTrainerNameFromStringBuffer(playerInfo, name);
+    GFL_StringBufFree(name);
     copyVarForText(draw->wordSet, 0, playerInfo);
     GFL_HeapFree(playerInfo);
 }
@@ -1358,26 +1360,26 @@ static void WifiNoteDraw_InitActors(WifiNoteDraw *draw, HeapID heapId) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        draw->arrows[i] = ClActor_Create(draw->unit, draw->chars[1], draw->palettes[1], draw->cellAnims[1],
-                                         &sWifiNoteButtonSetups[i], 0, heapId);
-        ClActor_SetAutoAnim(draw->arrows[i], TRUE);
-        ClActor_SetVisible(draw->arrows[i], FALSE);
+        draw->arrows[i] = CellActor_Create(draw->unit, draw->chars[1], draw->palettes[1], draw->cellAnims[1],
+                                           &sWifiNoteButtonSetups[i], 0, heapId);
+        CellActor_SetAutoAnim(draw->arrows[i], TRUE);
+        CellActor_SetVisible(draw->arrows[i], FALSE);
     }
-    draw->returnButton = ClActor_Create(draw->unit, draw->chars[1], draw->palettes[1], draw->cellAnims[1],
-                                        &sWifiNoteButtonSetups[2], 0, heapId);
-    ClActor_SetVisible(draw->returnButton, TRUE);
-    draw->exitButton = ClActor_Create(draw->unit, draw->chars[1], draw->palettes[1], draw->cellAnims[1],
-                                      &sWifiNoteButtonSetups[3], 0, heapId);
-    ClActor_SetVisible(draw->exitButton, TRUE);
+    draw->returnButton = CellActor_Create(draw->unit, draw->chars[1], draw->palettes[1], draw->cellAnims[1],
+                                          &sWifiNoteButtonSetups[2], 0, heapId);
+    CellActor_SetVisible(draw->returnButton, TRUE);
+    draw->exitButton = CellActor_Create(draw->unit, draw->chars[1], draw->palettes[1], draw->cellAnims[1],
+                                        &sWifiNoteButtonSetups[3], 0, heapId);
+    CellActor_SetVisible(draw->exitButton, TRUE);
 }
 
 static void WifiNoteDraw_ExitActors(WifiNoteDraw *draw) {
     int i;
 
-    ClActor_Delete(draw->exitButton);
-    ClActor_Delete(draw->returnButton);
+    CellActor_Delete(draw->exitButton);
+    CellActor_Delete(draw->returnButton);
     for (i = 0; i < 2; i++) {
-        ClActor_Delete(draw->arrows[i]);
+        CellActor_Delete(draw->arrows[i]);
     }
 }
 
@@ -1385,7 +1387,7 @@ static void WifiNoteDraw_SetArrowsVisible(WifiNoteDraw *draw, BOOL visible) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        ClActor_SetVisible(draw->arrows[i], visible);
+        CellActor_SetVisible(draw->arrows[i], visible);
     }
 }
 
@@ -1393,14 +1395,14 @@ static void WifiNoteDraw_SetArrowsAnimating(WifiNoteDraw *draw, BOOL animating) 
     int i;
 
     for (i = 0; i < 2; i++) {
-        ClActor_SetAutoAnim(draw->arrows[i], animating);
+        CellActor_SetAutoAnim(draw->arrows[i], animating);
     }
 }
 
 static void WifiNoteDraw_StartArrowAnim(WifiNoteDraw *draw, u32 arrow, u16 sequence) {
-    ClActor_SetAutoAnim(draw->arrows[arrow], TRUE);
-    ClActor_SetSequence(draw->arrows[arrow], sequence);
-    ClActor_RestartAnim(draw->arrows[arrow]);
+    CellActor_SetAutoAnim(draw->arrows[arrow], TRUE);
+    CellActor_SetSequence(draw->arrows[arrow], sequence);
+    CellActor_RestartAnim(draw->arrows[arrow]);
 }
 
 // A yes/no menu at the bottom right, above the message window if low
@@ -1410,7 +1412,7 @@ static AppTaskMenu *WifiNote_CreateYesNoMenu(AppTaskMenuItem *items, AppTaskMenu
     init.heapId = heapId;
     init.itemCount = 2;
     init.items = items;
-    init.posType = APP_TASKMENU_POS_BOTTOM_RIGHT;
+    init.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
     init.x = 32;
     if (low == TRUE) {
         init.y = 18;
@@ -1426,7 +1428,7 @@ static AppTaskMenu *WifiNote_CreateYesNoMenu(AppTaskMenuItem *items, AppTaskMenu
 static s32 WifiNote_UpdateMenu(AppTaskMenu *menu) {
     AppTaskMenu_Update(menu);
     if (AppTaskMenu_IsFlashFinished(menu) == TRUE) {
-        s32 pos = AppTaskMenu_GetCursorPos(menu);
+        s32 pos = AppTaskMenu_GetCursorPosition(menu);
 
         AppTaskMenu_Free(menu);
         return pos;
@@ -1460,7 +1462,7 @@ static BOOL WifiNoteModeSelect_Main(WifiNoteModeSelect *select, WifiNoteData *da
         data->seq = MODE_SELECT_SEQUENCE_MAIN;
         break;
     case MODE_SELECT_SEQUENCE_MAIN:
-        BlinkPalAnm_Main(draw->blink[0]);
+        BlinkPaletteAnim_Main(draw->blink[0]);
         result = WifiNoteModeSelect_Input(select, data, draw);
         if (result) {
             if (select->cursor == MODE_SELECT_RETURN) {
@@ -1468,18 +1470,18 @@ static BOOL WifiNoteModeSelect_Main(WifiNoteModeSelect *select, WifiNoteData *da
             } else if (select->cursor == MODE_SELECT_EXIT) {
                 WifiNoteDraw_StartExitAnim(draw);
             } else {
-                select->buttonSeq = 0;
+                select->buttonSequence = 0;
             }
             data->seq = MODE_SELECT_SEQUENCE_BUTTON;
         }
         break;
     case MODE_SELECT_SEQUENCE_BUTTON:
         if (select->cursor == MODE_SELECT_RETURN) {
-            if (ClActor_IsAnimActive(draw->returnButton) == TRUE) {
+            if (CellActor_IsAnimActive(draw->returnButton) == TRUE) {
                 break;
             }
         } else if (select->cursor == MODE_SELECT_EXIT) {
-            if (ClActor_IsAnimActive(draw->exitButton) == TRUE) {
+            if (CellActor_IsAnimActive(draw->exitButton) == TRUE) {
                 break;
             }
         } else if (WifiNoteModeSelect_UpdateButton(select) == TRUE) {
@@ -1524,7 +1526,7 @@ static BOOL WifiNoteModeSelect_Main(WifiNoteModeSelect *select, WifiNoteData *da
             PlayerInfo *playerInfo = PlayerInfo_Create(heapId);
             u64 code;
 
-            copyTrainerNameFromStrbuf(playerInfo, data->name);
+            copyTrainerNameFromStringBuffer(playerInfo, data->name);
             copyVarForText(draw->wordSet, 0, playerInfo);
             GFL_HeapFree(playerInfo);
             code = WifiNote_StringToFriendKey(data->code, &result);
@@ -1540,7 +1542,7 @@ static BOOL WifiNoteModeSelect_Main(WifiNoteModeSelect *select, WifiNoteData *da
         break;
     case MODE_SELECT_SEQUENCE_CODE_MESSAGE:
         if (WifiNoteModeSelect_IsMessageDone(select, data, draw)) {
-            select->menu = WifiNote_CreateYesNoMenu(select->yesNoItems, &select->menuRes, TRUE, heapId);
+            select->menu = WifiNote_CreateYesNoMenu(select->yesNoItems, &select->menuResource, TRUE, heapId);
             data->seq = MODE_SELECT_SEQUENCE_CODE_YES_NUMBER;
         }
         break;
@@ -1561,7 +1563,7 @@ static BOOL WifiNoteModeSelect_Main(WifiNoteModeSelect *select, WifiNoteData *da
             }
             break;
         }
-        case MENU_NO:
+        case MENU_NUMBER:
             data->touch = GCTX_HIDIsUsingTouch();
             WifiNoteModeSelect_ClearMessage(select, draw);
             WifiNoteModeSelect_DrawCursor(select);
@@ -1594,60 +1596,60 @@ static void WifiNoteModeSelect_InitDraw(WifiNoteModeSelect *select, WifiNoteData
 
     WifiNote_CreateWindow(draw, &select->menuWindow, 3, 4, 5, 24, 20, 10, 1, 0);
     WifiNote_CreateWindow(draw, &select->msgWindow, 1, 2, 19, 27, 4, 10, 172, 0);
-    select->msgStr = GFL_StrBufCreate(128, heapId);
-    str = GFL_StrBufCreate(128, heapId);
-    temp = GFL_StrBufCreate(128, heapId);
+    select->msgStr = GFL_StringBufCreate(128, heapId);
+    str = GFL_StringBufCreate(128, heapId);
+    temp = GFL_StringBufCreate(128, heapId);
     copyVarForText(draw->wordSet, 0, GetGameDataPlayerInfo(data->gameData));
     for (i = 0; i < 3; i++) {
         u32 width;
 
-        GFL_MsgDataLoadStrbuf(draw->msgData, WifiNote_Text_CheckFriendRoster + i, temp);
-        GFL_WordSetFormatStrbuf(draw->wordSet, str, temp);
+        GFL_MessageDataLoadStringBuffer(draw->msgData, WifiNote_Text_CheckFriendRoster + i, temp);
+        GFL_WordSetFormatStringBuffer(draw->wordSet, str, temp);
         width = GFL_FontGetBlockWidth(str, draw->font, 0);
-        PrintStrAligned(&select->menuWindow, draw->queue, (192 - width) / 2, i * 40 + 8, str, draw->font,
-                        WIFI_NOTE_COLOR_BLACK, PRINT_ALIGN_LEFT);
+        PrintStringAligned(&select->menuWindow, draw->queue, (192 - width) / 2, i * 40 + 8, str, draw->font,
+                           WIFI_NOTE_COLOR_BLACK, PRINT_ALIGN_LEFT);
     }
     WifiNote_ShowWindow(select->menuWindow.window);
-    GFL_StrBufFree(str);
-    GFL_StrBufFree(temp);
+    GFL_StringBufFree(str);
+    GFL_StringBufFree(temp);
     select->screenBuffer = GFL_G2DIOReadNSCRArc(draw->arc, 13, FALSE, &select->screen, heapId);
-    select->yesNoItems[0].str = GFL_MsgDataLoadStrbufNew(draw->msgData, WifiNote_Text_Yes);
+    select->yesNoItems[0].str = GFL_MessageDataLoadStringBufferNew(draw->msgData, WifiNote_Text_Yes);
     select->yesNoItems[0].color = WIFI_NOTE_MENU_COLOR;
     select->yesNoItems[0].type = 0;
-    select->yesNoItems[1].str = GFL_MsgDataLoadStrbufNew(draw->msgData, WifiNote_Text_No);
+    select->yesNoItems[1].str = GFL_MessageDataLoadStringBufferNew(draw->msgData, WifiNote_Text_No);
     select->yesNoItems[1].color = WIFI_NOTE_MENU_COLOR;
     select->yesNoItems[1].type = 0;
-    select->menuRes = AppTaskMenuRes_Create(1, 14, draw->font, draw->queue, heapId);
+    select->menuResource = AppTaskMenuResource_Create(1, 14, draw->font, draw->queue, heapId);
 }
 
 static void WifiNoteModeSelect_ExitDraw(WifiNoteModeSelect *select, WifiNoteData *data, WifiNoteDraw *draw) {
     WifiNoteDraw_ClearPrintWindows(draw);
     WifiNoteDraw_AddPrintWindow(draw, &draw->title);
-    AppTaskMenuRes_Free(select->menuRes);
-    GFL_StrBufFree(select->yesNoItems[0].str);
-    GFL_StrBufFree(select->yesNoItems[1].str);
-    GFL_StrBufFree(select->msgStr);
-    BmpWin_Free(select->msgWindow.window);
-    BmpWin_Free(select->menuWindow.window);
+    AppTaskMenuResource_Free(select->menuResource);
+    GFL_StringBufFree(select->yesNoItems[0].str);
+    GFL_StringBufFree(select->yesNoItems[1].str);
+    GFL_StringBufFree(select->msgStr);
+    BmpWindow_Free(select->msgWindow.window);
+    BmpWindow_Free(select->menuWindow.window);
     GFL_HeapFree(select->screenBuffer);
 }
 
 static void WifiNoteModeSelect_Show(WifiNoteModeSelect *select, WifiNoteData *data, WifiNoteDraw *draw) {
     WifiNoteDraw_PrintTitle(draw, &draw->title, WifiNote_Text_PalPad);
     WifiNote_LoadScreen(2, select->screen);
-    GFL_BGSysMoveBG(2, BG_MOVE_SET_X, 0);
-    GFL_BGSysMoveBG(2, BG_MOVE_SET_Y, 0);
+    GFL_BGSystemMoveBG(2, BG_MOVE_SET_X, 0);
+    GFL_BGSystemMoveBG(2, BG_MOVE_SET_Y, 0);
     if (data->touch == FALSE) {
         WifiNoteModeSelect_SetCursor(draw, select->cursor);
     } else {
-        GFL_BGSysQueueScrLoad(2);
+        GFL_BGSystemQueueScriptLoad(2);
     }
 }
 
 // Returns whether a button was picked
 static BOOL WifiNoteModeSelect_Keys(WifiNoteModeSelect *select, WifiNoteData *data, WifiNoteDraw *draw) {
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         WifiNoteModeSelect_ClearCursor(draw, select->cursor);
         GCTX_HIDSetUsingTouch(FALSE);
         data->touch = FALSE;
@@ -1655,7 +1657,7 @@ static BOOL WifiNoteModeSelect_Keys(WifiNoteModeSelect *select, WifiNoteData *da
         return TRUE;
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_X) {
-        GFL_SndSEPlay(SEQ_SE_CLOSE1);
+        GFL_SoundSEPlay(SEQ_SE_CLOSE1);
         WifiNoteModeSelect_ClearCursor(draw, select->cursor);
         GCTX_HIDSetUsingTouch(FALSE);
         data->touch = FALSE;
@@ -1664,7 +1666,7 @@ static BOOL WifiNoteModeSelect_Keys(WifiNoteModeSelect *select, WifiNoteData *da
     }
     if (data->touch == TRUE) {
         if (GCTX_HIDGetPressedKeys() & WIFI_NOTE_KEYS) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             WifiNoteModeSelect_MoveCursor(draw, select->cursor, select->cursor);
             GCTX_HIDSetUsingTouch(FALSE);
             data->touch = FALSE;
@@ -1672,20 +1674,20 @@ static BOOL WifiNoteModeSelect_Keys(WifiNoteModeSelect *select, WifiNoteData *da
         return FALSE;
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
-        BlinkPalAnm_InitAnime(draw->blink[0]);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
+        BlinkPaletteAnim_InitAnim(draw->blink[0]);
         return TRUE;
     }
     if (GCTX_HIDGetTypedKeys() & PAD_KEY_UP) {
         if (select->cursor != 0) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             WifiNoteModeSelect_MoveCursor(draw, select->cursor - 1, select->cursor);
             select->cursor--;
             return FALSE;
         }
     } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_DOWN) {
         if (select->cursor < MODE_SELECT_MY_CODE) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             WifiNoteModeSelect_MoveCursor(draw, select->cursor + 1, select->cursor);
             select->cursor++;
             return FALSE;
@@ -1699,13 +1701,13 @@ static s32 WifiNoteModeSelect_Touch(WifiNoteModeSelect *select, WifiNoteData *da
 
     if (hit != TOUCH_RECT_NONE) {
         if (hit == MODE_SELECT_RETURN) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             WifiNoteModeSelect_ClearCursor(draw, select->cursor);
         } else if (hit == MODE_SELECT_EXIT) {
-            GFL_SndSEPlay(SEQ_SE_CLOSE1);
+            GFL_SoundSEPlay(SEQ_SE_CLOSE1);
             WifiNoteModeSelect_ClearCursor(draw, select->cursor);
         } else {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             WifiNoteModeSelect_MoveCursor(draw, hit, select->cursor);
         }
         select->cursor = hit;
@@ -1728,10 +1730,10 @@ static void WifiNoteModeSelect_SetNext(WifiNoteModeSelect *select, WifiNoteData 
 
 static void WifiNoteModeSelect_Hide(WifiNoteModeSelect *select, WifiNoteDraw *draw) {
     WifiNoteDraw_HideTitle(draw);
-    GFL_BGSysFillScrArea(2, 0, 0, 0, 32, 24, 16);
-    GFL_BGSysQueueScrLoad(2);
-    GFL_BGSysFillScrArea(3, 0, 0, 0, 32, 24, 16);
-    GFL_BGSysQueueScrLoad(3);
+    GFL_BGSystemFillScriptArea(2, 0, 0, 0, 32, 24, 16);
+    GFL_BGSystemQueueScriptLoad(2);
+    GFL_BGSystemFillScriptArea(3, 0, 0, 0, 32, 24, 16);
+    GFL_BGSystemQueueScriptLoad(3);
     WifiNote_HideWindow(select->menuWindow.window);
 }
 
@@ -1742,15 +1744,15 @@ static void WifiNoteModeSelect_StartMessage(WifiNoteModeSelect *select, WifiNote
         PrintStream_Delete(draw->stream);
         draw->stream = NULL;
     }
-    temp = GFL_StrBufCreate(128, heapId);
-    GFL_BitmapFill(BmpWin_GetBitmap(select->msgWindow.window), 15);
-    GFL_MsgDataLoadStrbuf(draw->msgData, msg, temp);
-    GFL_WordSetFormatStrbuf(draw->wordSet, select->msgStr, temp);
+    temp = GFL_StringBufCreate(128, heapId);
+    GFL_BitmapFill(BmpWindow_GetBitmap(select->msgWindow.window), 15);
+    GFL_MessageDataLoadStringBuffer(draw->msgData, msg, temp);
+    GFL_WordSetFormatStringBuffer(draw->wordSet, select->msgStr, temp);
     draw->stream = PrintStream_Create(select->msgWindow.window, 0, 0, select->msgStr, draw->font,
                                       TextSpeed_GetCurrentWait(), draw->tcbManager, 10, draw->heapId, 0);
-    BmpWin_DrawFrame(select->msgWindow.window, 2, 70, 11);
+    BmpWindow_DrawFrame(select->msgWindow.window, 2, 70, 11);
     WifiNote_ShowWindowNow(select->msgWindow.window);
-    GFL_StrBufFree(temp);
+    GFL_StringBufFree(temp);
     WifiNote_SetBrightness(FALSE);
 }
 
@@ -1767,7 +1769,7 @@ static BOOL WifiNote_UpdateStream(PrintStream *stream, BOOL *paused) {
     case STREAM_WAITING:
         if (*paused == FALSE) {
             if (GFL_HIDIsTouchPressed() == TRUE || (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B))) {
-                GFL_SndSEPlay(SEQ_SE_MESSAGE);
+                GFL_SoundSEPlay(SEQ_SE_MESSAGE);
                 PrintStream_Continue(stream);
                 *paused = TRUE;
             }
@@ -1791,7 +1793,7 @@ static BOOL WifiNoteModeSelect_IsMessageDone(WifiNoteModeSelect *select, WifiNot
 
 static void WifiNoteModeSelect_ClearMessage(WifiNoteModeSelect *select, WifiNoteDraw *draw) {
     WifiNote_SetBrightness(TRUE);
-    BmpWin_ClearFrame(select->msgWindow.window, 0);
+    BmpWindow_ClearFrame(select->msgWindow.window, 0);
     WifiNote_HideWindow(select->msgWindow.window);
 }
 
@@ -1822,7 +1824,7 @@ static BOOL WifiNoteFriendList_Main(WifiNoteFriendList *list, WifiNoteData *data
         list->page = 0;
         list->previousPage = 0;
         list->pos = 0;
-        list->prevPos = 0;
+        list->previousPosition = 0;
         // fallthrough
     case FRIEND_LIST_SEQUENCE_INIT_KEEP_POSITION:
         WifiNoteFriendList_Init(list, data, draw, HEAPID_WIFI_NOTE);
@@ -1831,22 +1833,22 @@ static BOOL WifiNoteFriendList_Main(WifiNoteFriendList *list, WifiNoteData *data
         data->seq = FRIEND_LIST_SEQUENCE_MAIN;
         break;
     case FRIEND_LIST_SEQUENCE_MAIN:
-        BlinkPalAnm_Main(draw->blink[0]);
-        BlinkPalAnm_Main(draw->blink[1]);
+        BlinkPaletteAnim_Main(draw->blink[0]);
+        BlinkPaletteAnim_Main(draw->blink[1]);
         switch (WifiNoteFriendList_Input(list, data, draw)) {
         case FRIEND_LIST_INPUT_NONE:
             break;
         case FRIEND_LIST_INPUT_PREVIOUS_PAGE:
             WifiNoteFriendList_RequestScroll(list, data, FRIEND_LIST_SCROLL_PREVIOUS);
             WifiNoteFriendList_SetPageCursor(list, list->page);
-            BlinkPalAnm_InitAnime(draw->blink[1]);
-            BlinkPalAnm_Main(draw->blink[1]);
+            BlinkPaletteAnim_InitAnim(draw->blink[1]);
+            BlinkPaletteAnim_Main(draw->blink[1]);
             break;
         case FRIEND_LIST_INPUT_NEXT_PAGE:
             WifiNoteFriendList_RequestScroll(list, data, FRIEND_LIST_SCROLL_NEXT);
             WifiNoteFriendList_SetPageCursor(list, list->page);
-            BlinkPalAnm_InitAnime(draw->blink[1]);
-            BlinkPalAnm_Main(draw->blink[1]);
+            BlinkPaletteAnim_InitAnim(draw->blink[1]);
+            BlinkPaletteAnim_Main(draw->blink[1]);
             break;
         case FRIEND_LIST_INPUT_RETURN:
             data->seq = FRIEND_LIST_SEQUENCE_RETURN;
@@ -1960,7 +1962,7 @@ static BOOL WifiNoteFriendList_Main(WifiNoteFriendList *list, WifiNoteData *data
             WifiNoteFriendList_ClearMessage(list, draw);
             data->seq = FRIEND_LIST_SEQUENCE_DELETE_START;
             break;
-        case MENU_NO:
+        case MENU_NUMBER:
             data->touch = GCTX_HIDIsUsingTouch();
             WifiNoteFriendList_ClearMessage(list, draw);
             data->seq = FRIEND_LIST_SEQUENCE_MAIN;
@@ -2001,7 +2003,7 @@ static BOOL WifiNoteFriendList_Main(WifiNoteFriendList *list, WifiNoteData *data
         }
         break;
     case FRIEND_LIST_SEQUENCE_RETURN:
-        if (ClActor_IsAnimActive(draw->returnButton) != TRUE) {
+        if (CellActor_IsAnimActive(draw->returnButton) != TRUE) {
             WifiNoteFriendList_Hide(list, data, draw);
             WifiNoteData_SetNext(data, WIFI_NOTE_MODE_SELECT, MODE_SELECT_SEQUENCE_INIT_NO_FADE);
             WifiNoteFriendList_Exit(list, data, draw);
@@ -2009,7 +2011,7 @@ static BOOL WifiNoteFriendList_Main(WifiNoteFriendList *list, WifiNoteData *data
         }
         break;
     case FRIEND_LIST_SEQUENCE_EXIT:
-        if (ClActor_IsAnimActive(draw->exitButton) != TRUE) {
+        if (CellActor_IsAnimActive(draw->exitButton) != TRUE) {
             data->seq = FRIEND_LIST_SEQUENCE_FADE_OUT;
         }
         break;
@@ -2047,38 +2049,40 @@ static void WifiNoteFriendList_InitDraw(WifiNoteFriendList *list, WifiNoteData *
     list->areas[2].nameWindow = &list->nameWindows[1];
     list->areas[1].nameWindow = &list->nameWindows[1];
     list->charSystem = Wifi_2DC_SystemInit(draw->scrollUnit, NULL, 16, heapId);
-    Wifi_2DC_UnionResourceSet(list->charSystem, CLACT_VRAM_MAIN, 2, 0xe0, heapId);
+    Wifi_2DC_UnionResourceSet(list->charSystem, CELL_ACTOR_VRAM_MAIN, 2, 0xe0, heapId);
     for (i = 0; i < 4; i++) {
-        list->menuItems[0][i].str = GFL_MsgDataLoadStrbufNew(draw->msgData, sWifiNoteFriendListMenu[0][i].msg);
+        list->menuItems[0][i].str =
+            GFL_MessageDataLoadStringBufferNew(draw->msgData, sWifiNoteFriendListMenu[0][i].msg);
         list->menuItems[0][i].color = WIFI_NOTE_MENU_COLOR;
         list->menuItems[0][i].type = 0;
-        list->menuItems[1][i].str = GFL_MsgDataLoadStrbufNew(draw->msgData, sWifiNoteFriendListMenu[1][i].msg);
+        list->menuItems[1][i].str =
+            GFL_MessageDataLoadStringBufferNew(draw->msgData, sWifiNoteFriendListMenu[1][i].msg);
         list->menuItems[1][i].color = WIFI_NOTE_MENU_COLOR;
         list->menuItems[1][i].type = 0;
     }
     list->menuItems[0][FRIEND_LIST_MENU_CANCEL].type = APP_TASKMENU_ITEM_RETURN;
     list->menuItems[1][FRIEND_LIST_MENU_CANCEL].type = APP_TASKMENU_ITEM_RETURN;
-    list->yesNoItems[0].str = GFL_MsgDataLoadStrbufNew(draw->msgData, WifiNote_Text_Yes);
+    list->yesNoItems[0].str = GFL_MessageDataLoadStringBufferNew(draw->msgData, WifiNote_Text_Yes);
     list->yesNoItems[0].color = WIFI_NOTE_MENU_COLOR;
     list->yesNoItems[0].type = 0;
-    list->yesNoItems[1].str = GFL_MsgDataLoadStrbufNew(draw->msgData, WifiNote_Text_No);
+    list->yesNoItems[1].str = GFL_MessageDataLoadStringBufferNew(draw->msgData, WifiNote_Text_No);
     list->yesNoItems[1].color = WIFI_NOTE_MENU_COLOR;
     list->yesNoItems[1].type = 0;
-    list->menuRes = AppTaskMenuRes_Create(1, 14, draw->font, draw->queue, heapId);
+    list->menuResource = AppTaskMenuResource_Create(1, 14, draw->font, draw->queue, heapId);
     WifiNote_CreateWindow(draw, &list->msgWindow, 1, 2, 1, 27, 4, 10, 0, 15);
-    list->msgStr = GFL_StrBufCreate(128, heapId);
+    list->msgStr = GFL_StringBufCreate(128, heapId);
     {
-        ClActorSetup setup = { 0, 0, 1, 0, 0 };
+        CellActorSetup setup = { 0, 0, 1, 0, 0 };
 
         list->eraser =
-            ClActor_Create(draw->unit, draw->chars[0], draw->palettes[0], draw->cellAnims[0], &setup, 0, heapId);
-        ClActor_SetVisible(list->eraser, FALSE);
+            CellActor_Create(draw->unit, draw->chars[0], draw->palettes[0], draw->cellAnims[0], &setup, 0, heapId);
+        CellActor_SetVisible(list->eraser, FALSE);
     }
     {
-        ClActorSetup setup = { 56, 180, 2, 0, 0 };
+        CellActorSetup setup = { 56, 180, 2, 0, 0 };
 
         list->pageCursor =
-            ClActor_Create(draw->unit, draw->chars[0], draw->palettes[0], draw->cellAnims[0], &setup, 0, heapId);
+            CellActor_Create(draw->unit, draw->chars[0], draw->palettes[0], draw->cellAnims[0], &setup, 0, heapId);
     }
 }
 
@@ -2087,16 +2091,16 @@ static void WifiNoteFriendList_ExitDraw(WifiNoteFriendList *list, WifiNoteData *
 
     WifiNoteDraw_ClearPrintWindows(draw);
     WifiNoteDraw_AddPrintWindow(draw, &draw->title);
-    ClActor_Delete(list->pageCursor);
-    ClActor_Delete(list->eraser);
-    BmpWin_Free(list->msgWindow.window);
-    GFL_StrBufFree(list->msgStr);
-    AppTaskMenuRes_Free(list->menuRes);
-    GFL_StrBufFree(list->yesNoItems[0].str);
-    GFL_StrBufFree(list->yesNoItems[1].str);
+    CellActor_Delete(list->pageCursor);
+    CellActor_Delete(list->eraser);
+    BmpWindow_Free(list->msgWindow.window);
+    GFL_StringBufFree(list->msgStr);
+    AppTaskMenuResource_Free(list->menuResource);
+    GFL_StringBufFree(list->yesNoItems[0].str);
+    GFL_StringBufFree(list->yesNoItems[1].str);
     for (i = 0; i < 4; i++) {
-        GFL_StrBufFree(list->menuItems[0][i].str);
-        GFL_StrBufFree(list->menuItems[1][i].str);
+        GFL_StringBufFree(list->menuItems[0][i].str);
+        GFL_StringBufFree(list->menuItems[1][i].str);
     }
     Wifi_2DC_UnionResourceDel(list->charSystem);
     Wifi_2DC_SystemExit(list->charSystem);
@@ -2104,13 +2108,13 @@ static void WifiNoteFriendList_ExitDraw(WifiNoteFriendList *list, WifiNoteData *
         WifiNoteListArea_Exit(&list->areas[i], draw);
     }
     for (i = 0; i < 2; i++) {
-        BmpWin_Free(list->nameWindows[i].window);
+        BmpWindow_Free(list->nameWindows[i].window);
     }
 }
 
 static void WifiNoteFriendList_Show(WifiNoteFriendList *list, WifiNoteData *data, WifiNoteDraw *draw, HeapID heapId) {
     WifiNoteDraw_PrintTitle(draw, &draw->title, WifiNote_Text_FriendRoster);
-    GFL_BGSysQueueScrLoad(0);
+    GFL_BGSystemQueueScriptLoad(0);
     WifiNoteFriendList_DrawPage(list, data, draw, list->page, list->pos, 0, heapId);
 }
 
@@ -2121,37 +2125,37 @@ static void WifiNoteFriendList_Hide(WifiNoteFriendList *list, WifiNoteData *data
     for (i = 0; i < FRIEND_LIST_AREA_COUNT; i++) {
         WifiNoteListArea_Clear(&list->areas[i], draw, &draw->screens);
     }
-    GFL_BGSysQueueScrLoad(0);
+    GFL_BGSystemQueueScriptLoad(0);
 }
 
 // Returns the FRIEND_LIST_INPUT_* that an input comes to, with its sound
 static u32 WifiNoteFriendList_Decide(WifiNoteFriendList *list, WifiNoteData *data, WifiNoteDraw *draw, u32 input) {
     if (input == FRIEND_LIST_INPUT_NONE) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         WifiNoteDraw_StartReturnAnim(draw);
         return FRIEND_LIST_INPUT_RETURN;
     }
     if (input == FRIEND_LIST_INPUT_X) {
-        GFL_SndSEPlay(SEQ_SE_CLOSE1);
+        GFL_SoundSEPlay(SEQ_SE_CLOSE1);
         WifiNoteDraw_StartExitAnim(draw);
         return FRIEND_LIST_INPUT_EXIT;
     }
     if (input == FRIEND_LIST_INPUT_DECIDE) {
         if (list->pos == FRIEND_LIST_POSITION_RETURN) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             WifiNoteDraw_StartReturnAnim(draw);
             return FRIEND_LIST_INPUT_RETURN;
         }
         if (list->pos == FRIEND_LIST_POSITION_EXIT) {
-            GFL_SndSEPlay(SEQ_SE_CLOSE1);
+            GFL_SoundSEPlay(SEQ_SE_CLOSE1);
             WifiNoteDraw_StartExitAnim(draw);
             return FRIEND_LIST_INPUT_EXIT;
         }
         if (data->friends.count <= list->page * FRIEND_LIST_PAGE_SIZE + list->pos) {
             return FRIEND_LIST_INPUT_NONE;
         }
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
-        list->buttonSeq = 0;
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
+        list->buttonSequence = 0;
         return FRIEND_LIST_INPUT_DECIDE;
     }
     if (input == FRIEND_LIST_INPUT_PREVIOUS_PAGE) {
@@ -2164,7 +2168,7 @@ static u32 WifiNoteFriendList_Decide(WifiNoteFriendList *list, WifiNoteData *dat
 }
 
 static u32 WifiNoteFriendList_Keys(WifiNoteFriendList *list, WifiNoteData *data, WifiNoteDraw *draw) {
-    u16 prevPos;
+    u16 previousPosition;
     BOOL turn;
     BOOL next;
     BOOL moved;
@@ -2181,7 +2185,7 @@ static u32 WifiNoteFriendList_Keys(WifiNoteFriendList *list, WifiNoteData *data,
     }
     if (data->touch == TRUE) {
         if (GCTX_HIDGetPressedKeys() & WIFI_NOTE_KEYS) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             WifiNoteFriendList_MoveCursor(draw, list->pos, list->pos);
             GCTX_HIDSetUsingTouch(FALSE);
             data->touch = FALSE;
@@ -2191,7 +2195,7 @@ static u32 WifiNoteFriendList_Keys(WifiNoteFriendList *list, WifiNoteData *data,
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
         return WifiNoteFriendList_Decide(list, data, draw, FRIEND_LIST_INPUT_DECIDE);
     }
-    prevPos = list->pos;
+    previousPosition = list->pos;
     moved = FALSE;
     turn = FALSE;
     if (GCTX_HIDGetTypedKeys() & PAD_KEY_UP) {
@@ -2253,9 +2257,9 @@ static u32 WifiNoteFriendList_Keys(WifiNoteFriendList *list, WifiNoteData *data,
         return WifiNoteFriendList_Decide(list, data, draw, FRIEND_LIST_INPUT_PREVIOUS_PAGE);
     }
     if (moved == TRUE) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
-        WifiNoteFriendList_MoveCursor(draw, list->pos, prevPos);
-        list->prevPos = prevPos;
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
+        WifiNoteFriendList_MoveCursor(draw, list->pos, previousPosition);
+        list->previousPosition = previousPosition;
     }
     return FRIEND_LIST_INPUT_NONE;
 }
@@ -2316,18 +2320,18 @@ static void WifiNoteFriendList_ScrollStart(WifiNoteFriendList *list, WifiNoteDat
                                            HeapID heapId) {
     u32 area;
 
-    if (list->scrollDir == FRIEND_LIST_SCROLL_PREVIOUS) {
+    if (list->scrollDirection == FRIEND_LIST_SCROLL_PREVIOUS) {
         area = 2;
     } else {
         area = 1;
     }
     WifiNoteFriendList_DrawPage(list, data, draw, list->page, list->pos, area, heapId);
     WifiNoteFriendList_ClearCursor(draw, list->pos);
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
 }
 
 static BOOL WifiNoteFriendList_Scroll(WifiNoteFriendList *list, WifiNoteData *data, WifiNoteDraw *draw, HeapID heapId) {
-    ClActorPos pos;
+    CellActorPosition pos;
     s32 scroll;
 
     if (!PrintQueue_IsEmpty(draw->queue)) {
@@ -2338,8 +2342,8 @@ static BOOL WifiNoteFriendList_Scroll(WifiNoteFriendList *list, WifiNoteData *da
 
         pos.x = sWifiNoteSurfaceSetup.x;
         pos.y = sWifiNoteSurfaceSetup.y;
-        ClActRenderer_SetSurfacePos(draw->renderer, 0, &pos);
-        if (list->scrollDir == FRIEND_LIST_SCROLL_PREVIOUS) {
+        CellActorRenderer_SetSurfacePosition(draw->renderer, 0, &pos);
+        if (list->scrollDirection == FRIEND_LIST_SCROLL_PREVIOUS) {
             area = 2;
         } else {
             area = 1;
@@ -2349,15 +2353,15 @@ static BOOL WifiNoteFriendList_Scroll(WifiNoteFriendList *list, WifiNoteData *da
         return TRUE;
     }
     scroll = list->scrollCount * 256 / FRIEND_LIST_SCROLL_FRAMES;
-    if (list->scrollDir == FRIEND_LIST_SCROLL_PREVIOUS) {
+    if (list->scrollDirection == FRIEND_LIST_SCROLL_PREVIOUS) {
         scroll = -scroll;
     }
-    GFL_BGSysMoveBGReq(2, BG_MOVE_SET_X, scroll);
-    GFL_BGSysMoveBGReq(3, BG_MOVE_SET_X, scroll);
+    GFL_BGSystemMoveBGRequest(2, BG_MOVE_SET_X, scroll);
+    GFL_BGSystemMoveBGRequest(3, BG_MOVE_SET_X, scroll);
     pos.x = sWifiNoteSurfaceSetup.x;
     pos.y = sWifiNoteSurfaceSetup.y;
     pos.x += scroll;
-    ClActRenderer_SetSurfacePos(draw->renderer, 0, &pos);
+    CellActorRenderer_SetSurfacePosition(draw->renderer, 0, &pos);
     if (list->scrollCount % 6 != 0) {
         WifiNoteScrollFunction func = sWifiNoteFriendListScrollFuncs[list->scrollCount / 6];
 
@@ -2371,8 +2375,8 @@ static BOOL WifiNoteFriendList_Scroll(WifiNoteFriendList *list, WifiNoteData *da
 
 static BOOL WifiNoteFriendList_ScrollEnd(WifiNoteFriendList *list, WifiNoteDraw *draw) {
     if (PrintQueue_IsEmpty(draw->queue) == TRUE) {
-        GFL_BGSysMoveBGReq(2, BG_MOVE_SET_X, 0);
-        GFL_BGSysMoveBGReq(3, BG_MOVE_SET_X, 0);
+        GFL_BGSystemMoveBGRequest(2, BG_MOVE_SET_X, 0);
+        GFL_BGSystemMoveBGRequest(3, BG_MOVE_SET_X, 0);
         WifiNote_ShowWindow(list->areas[0].nameWindow->window);
         return TRUE;
     }
@@ -2412,12 +2416,12 @@ static void WifiNoteFriendList_OpenMenu(WifiNoteFriendList *list, WifiNoteData *
         init.items = list->menuItems[0];
         list->menuType = 0;
     }
-    init.posType = APP_TASKMENU_POS_BOTTOM_RIGHT;
+    init.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
     init.x = 32;
     init.y = 24;
     init.width = 17;
     init.height = 3;
-    list->menu = AppTaskMenu_Create(&init, list->menuRes);
+    list->menu = AppTaskMenu_Create(&init, list->menuResource);
 }
 
 // Returns the sequence to go to
@@ -2427,7 +2431,7 @@ static u32 WifiNoteFriendList_UpdateMenu(WifiNoteFriendList *list, WifiNoteData 
 
     AppTaskMenu_Update(list->menu);
     if (AppTaskMenu_IsFlashFinished(list->menu) == TRUE) {
-        pos = AppTaskMenu_GetCursorPos(list->menu);
+        pos = AppTaskMenu_GetCursorPosition(list->menu);
         AppTaskMenu_Free(list->menu);
     } else {
         return FRIEND_LIST_SEQUENCE_MENU;
@@ -2474,7 +2478,7 @@ static BOOL WifiNoteFriendList_OpenYesNumber(WifiNoteFriendList *list, WifiNoteD
     if (!WifiNoteFriendList_IsMessageDone(list, data, draw)) {
         return FALSE;
     }
-    list->menu = WifiNote_CreateYesNoMenu(list->yesNoItems, &list->menuRes, FALSE, heapId);
+    list->menu = WifiNote_CreateYesNoMenu(list->yesNoItems, &list->menuResource, FALSE, heapId);
     return TRUE;
 }
 
@@ -2513,7 +2517,7 @@ static void WifiNoteFriendList_ScrollFunction2(WifiNoteFriendList *list, WifiNot
 
 static void WifiNoteFriendList_RequestScroll(WifiNoteFriendList *list, WifiNoteData *data, u32 dir) {
     data->seq = FRIEND_LIST_SEQUENCE_SCROLL_START;
-    list->scrollDir = dir;
+    list->scrollDirection = dir;
     list->scrollCount = 0;
 }
 
@@ -2524,15 +2528,15 @@ static void WifiNoteFriendList_StartMessage(WifiNoteFriendList *list, WifiNoteDr
         PrintStream_Delete(draw->stream);
         draw->stream = NULL;
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(list->msgWindow.window), 15);
-    temp = GFL_StrBufCreate(128, heapId);
-    GFL_MsgDataLoadStrbuf(draw->msgData, msg, temp);
-    GFL_WordSetFormatStrbuf(draw->wordSet, list->msgStr, temp);
+    GFL_BitmapFill(BmpWindow_GetBitmap(list->msgWindow.window), 15);
+    temp = GFL_StringBufCreate(128, heapId);
+    GFL_MessageDataLoadStringBuffer(draw->msgData, msg, temp);
+    GFL_WordSetFormatStringBuffer(draw->wordSet, list->msgStr, temp);
     draw->stream = PrintStream_Create(list->msgWindow.window, 0, 0, list->msgStr, draw->font,
                                       TextSpeed_GetCurrentWait(), draw->tcbManager, 10, draw->heapId, 0);
-    BmpWin_DrawFrame(list->msgWindow.window, 2, 70, 11);
+    BmpWindow_DrawFrame(list->msgWindow.window, 2, 70, 11);
     WifiNote_ShowWindowNow(list->msgWindow.window);
-    GFL_StrBufFree(temp);
+    GFL_StringBufFree(temp);
     WifiNote_SetBrightness(FALSE);
 }
 
@@ -2545,15 +2549,15 @@ static BOOL WifiNoteFriendList_IsMessageDone(WifiNoteFriendList *list, WifiNoteD
 }
 
 static void WifiNoteFriendList_ClearMessage(WifiNoteFriendList *list, WifiNoteDraw *draw) {
-    BmpWin_ClearFrame(list->msgWindow.window, 1);
+    BmpWindow_ClearFrame(list->msgWindow.window, 1);
     WifiNoteDraw_ShowTitle(draw);
     WifiNoteFriendList_DrawCursor(list);
     WifiNote_SetBrightness(TRUE);
 }
 
 static void WifiNoteFriendList_EraseMessage(WifiNoteFriendList *list) {
-    GFL_BitmapFill(BmpWin_GetBitmap(list->msgWindow.window), 15);
-    BmpWin_FlushChar(list->msgWindow.window);
+    GFL_BitmapFill(BmpWindow_GetBitmap(list->msgWindow.window), 15);
+    BmpWindow_FlushChar(list->msgWindow.window);
 }
 
 // The cursor's place among the roster's friends
@@ -2565,32 +2569,32 @@ static s32 WifiNoteFriendList_GetFriend(WifiNoteFriendList *list) {
 
 // The eraser that rubs a deleted friend out, in an OBJ window over the friend
 static void WifiNoteFriendList_StartErase(WifiNoteFriendList *list, WifiNoteDraw *draw) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
-    ClActor_SetVisible(list->eraser, TRUE);
-    ClActor_SetSequence(list->eraser, 1);
-    ClActor_RestartAnim(list->eraser);
+    CellActor_SetVisible(list->eraser, TRUE);
+    CellActor_SetSequence(list->eraser, 1);
+    CellActor_RestartAnim(list->eraser);
     list->eraserFrame = 0;
-    ClActor_SetAutoAnim(list->eraser, TRUE);
+    CellActor_SetAutoAnim(list->eraser, TRUE);
     pos.x = sWifiNoteFriendListPosition[list->pos].x * 8;
     pos.y = sWifiNoteFriendListPosition[list->pos].y * 8 - 4;
-    ClActor_SetSurfacePos(list->eraser, &pos, 0);
+    CellActor_SetSurfacePosition(list->eraser, &pos, 0);
     G2_SetWndOBJInsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2, FALSE);
     G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 |
                               GX_WND_PLANEMASK_OBJ,
                           TRUE);
     GX_SetVisibleWnd(GX_WNDMASK_OW);
-    GFL_SndSEPlay(SEQ_SE_SYS_41);
+    GFL_SoundSEPlay(SEQ_SE_SYS_41);
 }
 
 // Returns TRUE once the eraser's animation is over
 static BOOL WifiNoteFriendList_UpdateErase(WifiNoteFriendList *list, WifiNoteDraw *draw) {
     fx32 frame;
 
-    if (!ClActor_IsAnimActive(list->eraser)) {
+    if (!CellActor_IsAnimActive(list->eraser)) {
         return TRUE;
     }
-    frame = ClActor_GetAnimTime(list->eraser);
+    frame = CellActor_GetAnimTime(list->eraser);
     if ((u32)(frame - list->eraserFrame) >= 2) {
         list->eraserFrame = frame;
     }
@@ -2599,8 +2603,8 @@ static BOOL WifiNoteFriendList_UpdateErase(WifiNoteFriendList *list, WifiNoteDra
 
 static void WifiNoteFriendList_EndErase(WifiNoteFriendList *list, WifiNoteDraw *draw) {
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
-    ClActor_SetVisible(list->eraser, FALSE);
-    ClActor_SetAutoAnim(list->eraser, FALSE);
+    CellActor_SetVisible(list->eraser, FALSE);
+    CellActor_SetAutoAnim(list->eraser, FALSE);
 }
 
 static void WifiNoteListArea_Init(WifiNoteListArea *area, WifiNoteDraw *draw, const WifiNoteScreenArea *screenArea,
@@ -2612,9 +2616,9 @@ static void WifiNoteListArea_Exit(WifiNoteListArea *area, WifiNoteDraw *draw) {
 }
 
 static void WifiNoteListArea_DrawBG(WifiNoteListArea *area, WifiNoteDraw *draw, WifiNoteScreens *screens) {
-    GFL_BGSysLoadScrAreaAll(2, screens->screen[0]->rawData, MATH_ABS(area->area.x), MATH_ABS(area->area.y),
-                            screens->screen[0]->screenWidth / 8, screens->screen[0]->screenHeight / 8);
-    GFL_BGSysQueueScrLoad(2);
+    GFL_BGSystemLoadScriptAreaAll(2, screens->screen[0]->rawData, MATH_ABS(area->area.x), MATH_ABS(area->area.y),
+                                  screens->screen[0]->screenWidth / 8, screens->screen[0]->screenHeight / 8);
+    GFL_BGSystemQueueScriptLoad(2);
 }
 
 static void WifiNoteListArea_DrawFriends(WifiNoteListArea *area, WifiNoteData *data, WifiNoteDraw *draw,
@@ -2622,7 +2626,7 @@ static void WifiNoteListArea_DrawFriends(WifiNoteListArea *area, WifiNoteData *d
                                          s32 page, HeapID heapId) {
     int first;
     WifiList *wifiList = GameData_GetWifiList(data->gameData);
-    GFLBitmap *bitmap = BmpWin_GetBitmap(area->nameWindow->window);
+    GFLBitmap *bitmap = BmpWindow_GetBitmap(area->nameWindow->window);
     BOOL printed = FALSE;
     int i;
 
@@ -2639,7 +2643,7 @@ static void WifiNoteListArea_DrawFriends(WifiNoteListArea *area, WifiNoteData *d
         }
     }
     if (!printed) {
-        BmpWin_FlushChar(area->nameWindow->window);
+        BmpWindow_FlushChar(area->nameWindow->window);
     }
 }
 
@@ -2653,10 +2657,12 @@ static void WifiNoteListArea_Draw(WifiNoteListArea *area, WifiNoteData *data, Wi
 static void WifiNoteListArea_Clear(WifiNoteListArea *area, WifiNoteDraw *draw, WifiNoteScreens *screens) {
     WifiNoteListArea_DeleteActors(area, draw);
     WifiNote_HideWindow(area->nameWindow->window);
-    GFL_BGSysFillScrArea(2, 0, MATH_ABS(area->area.x), MATH_ABS(area->area.y), area->area.width, area->area.height, 0);
-    GFL_BGSysQueueScrLoad(2);
-    GFL_BGSysFillScrArea(3, 0, MATH_ABS(area->area.x), MATH_ABS(area->area.y), area->area.width, area->area.height, 0);
-    GFL_BGSysQueueScrLoad(3);
+    GFL_BGSystemFillScriptArea(2, 0, MATH_ABS(area->area.x), MATH_ABS(area->area.y), area->area.width,
+                               area->area.height, 0);
+    GFL_BGSystemQueueScriptLoad(2);
+    GFL_BGSystemFillScriptArea(3, 0, MATH_ABS(area->area.x), MATH_ABS(area->area.y), area->area.width,
+                               area->area.height, 0);
+    GFL_BGSystemQueueScriptLoad(3);
 }
 
 static void WifiNoteListArea_DeleteActors(WifiNoteListArea *area, WifiNoteDraw *draw) {
@@ -2668,7 +2674,7 @@ static void WifiNoteListArea_DeleteActors(WifiNoteListArea *area, WifiNoteDraw *
             area->chars[i] = NULL;
         }
         if (area->frames[i] != NULL) {
-            ClActor_Delete(area->frames[i]);
+            CellActor_Delete(area->frames[i]);
             area->frames[i] = NULL;
         }
     }
@@ -2700,16 +2706,16 @@ static void WifiNoteListArea_DrawFriend(WifiNoteListArea *area, WIFI_2DCSYS *cha
         area->chars[pos] = Wifi_2DC_WorkAdd(charSystem, &charData, view, heapId);
         Wifi_2DC_WorkPatAnimStart(area->chars[pos], 0, 1);
     }
-    name = GFL_StrBufCreate(128, heapId);
-    GFL_StrBufLoadString(name, WifiList_GetFriendName(wifiList, index));
-    PrintStrAligned(area->nameWindow, draw->queue, sWifiNoteFriendListPosition[pos].x * 8,
-                    sWifiNoteFriendListPosition[pos].y * 8 - 24, name, draw->font, colors[gender], PRINT_ALIGN_LEFT);
-    GFL_StrBufFree(name);
+    name = GFL_StringBufCreate(128, heapId);
+    GFL_StringBufLoadString(name, WifiList_GetFriendName(wifiList, index));
+    PrintStringAligned(area->nameWindow, draw->queue, sWifiNoteFriendListPosition[pos].x * 8,
+                       sWifiNoteFriendListPosition[pos].y * 8 - 24, name, draw->font, colors[gender], PRINT_ALIGN_LEFT);
+    GFL_StringBufFree(name);
 }
 
 static void WifiNoteListArea_DrawFrame(WifiNoteListArea *area, WifiNoteDraw *draw, WifiNoteScreens *screens, s32 pos,
                                        HeapID heapId) {
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     setup.x = (area->area.x + sWifiNoteFriendListPosition[pos].x) * 8 + 16;
     setup.y = (area->area.y + sWifiNoteFriendListPosition[pos].y) * 8 + 16;
@@ -2717,70 +2723,71 @@ static void WifiNoteListArea_DrawFrame(WifiNoteListArea *area, WifiNoteDraw *dra
     setup.priority = 8;
     setup.bgPriority = 1;
     area->frames[pos] =
-        ClActor_Create(draw->scrollUnit, draw->chars[0], draw->palettes[0], draw->cellAnims[0], &setup, 0, heapId);
+        CellActor_Create(draw->scrollUnit, draw->chars[0], draw->palettes[0], draw->cellAnims[0], &setup, 0, heapId);
 }
 
 // The name entry and then the code input for a new friend, or the name entry alone for a friend of the roster. The
 // screen's graphics and the menus' overlay make room for them
-static BOOL WifiNoteCodeInput_Main(WifiNoteCodeInput *codeIn, WifiNoteWork *wk, WifiNoteData *data, WifiNoteDraw *draw,
-                                   HeapID heapId) {
+static BOOL WifiNoteCodeInput_Main(WifiNoteCodeInput *codeInput, WifiNoteWork *wk, WifiNoteData *data,
+                                   WifiNoteDraw *draw, HeapID heapId) {
     switch (data->seq) {
     case CODE_INPUT_SEQUENCE_NEW_INIT: {
-        int blocks[CODEIN_BLOCK_COUNT];
+        int blocks[CODE_INPUT_BLOCK_COUNT];
 
         GFL_OvlUnload(OVERLAY_APP_UI);
-        codeIn->nameParam = WifiNoteCodeInput_CreateNameParam(codeIn, data, TRUE, heapId);
+        codeInput->nameParam = WifiNoteCodeInput_CreateNameParam(codeInput, data, TRUE, heapId);
         blocks[0] = 4;
         blocks[1] = 4;
         blocks[2] = 4;
-        codeIn->codeParam = CodeInParam_Create(heapId, CODEIN_MODE_FRIEND_CODE, 0, 12, blocks);
+        codeInput->codeParam = CodeInputParam_Create(heapId, CODE_INPUT_MODE_FRIEND_CODE, 0, 12, blocks);
         WifiNote_ExitDraw(wk);
-        codeIn->procManager = CreateGameProcManager(heapId);
-        QueueGameProc(codeIn->procManager, OVERLAY_ID(280), &NAME_ENTRY_PROC_FUNCTIONS, codeIn->nameParam);
+        codeInput->procManager = CreateGameProcManager(heapId);
+        QueueGameProc(codeInput->procManager, OVERLAY_ID(280), &NAME_ENTRY_PROC_FUNCTIONS, codeInput->nameParam);
         data->seq = CODE_INPUT_SEQUENCE_NEW_NAME;
         break;
     }
     case CODE_INPUT_SEQUENCE_NEW_NAME:
-        if (!GFL_ProcMgrUpdate(codeIn->procManager)) {
-            if (codeIn->nameParam->canceled == 0) {
-                QueueGameProc(codeIn->procManager, OVERLAY_CODEIN, &CODEIN_PROC_FUNCTIONS, codeIn->codeParam);
+        if (!GFL_ProcManagerUpdate(codeInput->procManager)) {
+            if (codeInput->nameParam->canceled == 0) {
+                QueueGameProc(codeInput->procManager, OVERLAY_CODE_INPUT, &CODE_INPUT_PROC_FUNCTIONS,
+                              codeInput->codeParam);
                 data->seq = CODE_INPUT_SEQUENCE_NEW_CODE;
             } else {
-                FreeGameProcManager(codeIn->procManager);
+                FreeGameProcManager(codeInput->procManager);
                 WifiNoteData_SetNext(data, WIFI_NOTE_MODE_SELECT, MODE_SELECT_SEQUENCE_INIT);
                 data->seq = CODE_INPUT_SEQUENCE_NEW_END;
             }
         }
         break;
     case CODE_INPUT_SEQUENCE_NEW_CODE:
-        if (!GFL_ProcMgrUpdate(codeIn->procManager)) {
-            FreeGameProcManager(codeIn->procManager);
-            WifiNoteData_SetEntered(data, codeIn->nameParam->name, codeIn->codeParam->str);
+        if (!GFL_ProcManagerUpdate(codeInput->procManager)) {
+            FreeGameProcManager(codeInput->procManager);
+            WifiNoteData_SetEntered(data, codeInput->nameParam->name, codeInput->codeParam->str);
             WifiNoteData_SetNext(data, WIFI_NOTE_MODE_SELECT, MODE_SELECT_SEQUENCE_CODE_INIT);
             data->seq = CODE_INPUT_SEQUENCE_NEW_END;
         }
         break;
     case CODE_INPUT_SEQUENCE_NEW_END:
-        NameEntryParam_Free(codeIn->nameParam);
-        CodeInParam_Free(codeIn->codeParam);
+        NameEntryParam_Free(codeInput->nameParam);
+        CodeInputParam_Free(codeInput->codeParam);
         GFL_OvlLoad(OVERLAY_APP_UI);
         WifiNote_InitDraw(wk, heapId);
         return TRUE;
     case CODE_INPUT_SEQUENCE_NAME_INIT:
         GFL_OvlUnload(OVERLAY_APP_UI);
-        codeIn->nameParam = WifiNoteCodeInput_CreateNameParam(codeIn, data, FALSE, heapId);
+        codeInput->nameParam = WifiNoteCodeInput_CreateNameParam(codeInput, data, FALSE, heapId);
         WifiNote_ExitDraw(wk);
-        codeIn->procManager = CreateGameProcManager(heapId);
-        QueueGameProc(codeIn->procManager, OVERLAY_ID(280), &NAME_ENTRY_PROC_FUNCTIONS, codeIn->nameParam);
+        codeInput->procManager = CreateGameProcManager(heapId);
+        QueueGameProc(codeInput->procManager, OVERLAY_ID(280), &NAME_ENTRY_PROC_FUNCTIONS, codeInput->nameParam);
         data->seq = CODE_INPUT_SEQUENCE_NAME;
         break;
     case CODE_INPUT_SEQUENCE_NAME:
-        if (!GFL_ProcMgrUpdate(codeIn->procManager)) {
-            FreeGameProcManager(codeIn->procManager);
+        if (!GFL_ProcManagerUpdate(codeInput->procManager)) {
+            FreeGameProcManager(codeInput->procManager);
             data->touch = GCTX_HIDIsUsingTouch();
-            if (codeIn->nameParam->canceled == 0) {
+            if (codeInput->nameParam->canceled == 0) {
                 WifiNoteData_SetNext(data, WIFI_NOTE_MODE_FRIEND_LIST, FRIEND_LIST_SEQUENCE_NAME_RETURN);
-                WifiNoteData_SetEntered(data, codeIn->nameParam->name, NULL);
+                WifiNoteData_SetEntered(data, codeInput->nameParam->name, NULL);
                 data->seq = CODE_INPUT_SEQUENCE_NAME_END;
             } else {
                 WifiNoteData_SetNext(data, WIFI_NOTE_MODE_FRIEND_LIST, FRIEND_LIST_SEQUENCE_NAME_CANCEL);
@@ -2789,7 +2796,7 @@ static BOOL WifiNoteCodeInput_Main(WifiNoteCodeInput *codeIn, WifiNoteWork *wk, 
         }
         break;
     case CODE_INPUT_SEQUENCE_NAME_END:
-        NameEntryParam_Free(codeIn->nameParam);
+        NameEntryParam_Free(codeInput->nameParam);
         GFL_OvlLoad(OVERLAY_APP_UI);
         WifiNote_InitDraw(wk, heapId);
         return TRUE;
@@ -2798,7 +2805,7 @@ static BOOL WifiNoteCodeInput_Main(WifiNoteCodeInput *codeIn, WifiNoteWork *wk, 
 }
 
 // The name entry of a friend, with the friend's trainer if the player has met them
-static NameEntryParam *WifiNoteCodeInput_CreateNameParam(WifiNoteCodeInput *codeIn, WifiNoteData *data, BOOL isNew,
+static NameEntryParam *WifiNoteCodeInput_CreateNameParam(WifiNoteCodeInput *codeInput, WifiNoteData *data, BOOL isNew,
                                                          HeapID heapId) {
     TrainerGameInfoSave *gameInfo = getTrainerGameInfoAddress(GameData_GetSaveControl(data->gameData));
     WifiList *wifiList = GameData_GetWifiList(data->gameData);
@@ -2814,7 +2821,7 @@ static NameEntryParam *WifiNoteCodeInput_CreateNameParam(WifiNoteCodeInput *code
                                gameInfo);
     }
     if (data->hasOldName == TRUE) {
-        GFL_StrBufLoadString(param->name, data->oldName);
+        GFL_StringBufLoadString(param->name, data->oldName);
         data->hasOldName = FALSE;
     }
     return param;
@@ -2835,18 +2842,18 @@ static BOOL WifiNoteMyCode_Main(WifiNoteMyCode *myCode, WifiNoteData *data, Wifi
         s32 input = WifiNoteMyCode_Input(myCode, data);
 
         if (input == 0) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             WifiNoteDraw_StartReturnAnim(draw);
             data->seq = MY_CODE_SEQUENCE_RETURN;
         } else if (input == 1) {
-            GFL_SndSEPlay(SEQ_SE_CLOSE1);
+            GFL_SoundSEPlay(SEQ_SE_CLOSE1);
             WifiNoteDraw_StartExitAnim(draw);
             data->seq = MY_CODE_SEQUENCE_EXIT;
         }
         break;
     }
     case MY_CODE_SEQUENCE_RETURN:
-        if (ClActor_IsAnimActive(draw->returnButton) != TRUE) {
+        if (CellActor_IsAnimActive(draw->returnButton) != TRUE) {
             WifiNoteData_SetNext(data, WIFI_NOTE_MODE_SELECT, MODE_SELECT_SEQUENCE_INIT_NO_FADE);
             WifiNoteMyCode_Hide(myCode, draw);
             WifiNoteMyCode_Exit(myCode, data, draw);
@@ -2854,7 +2861,7 @@ static BOOL WifiNoteMyCode_Main(WifiNoteMyCode *myCode, WifiNoteData *data, Wifi
         }
         break;
     case MY_CODE_SEQUENCE_EXIT:
-        if (ClActor_IsAnimActive(draw->exitButton) != TRUE) {
+        if (CellActor_IsAnimActive(draw->exitButton) != TRUE) {
             data->seq = MY_CODE_SEQUENCE_FADE_OUT;
         }
         break;
@@ -2903,14 +2910,14 @@ static s32 WifiNoteMyCode_Input(WifiNoteMyCode *myCode, WifiNoteData *data) {
 static inline void WifiNoteMyCode_PrintCode(PrintWindow *window, StrBuf *str, u64 code, PrintQueue *queue, Font *font) {
     u16 digits[10] = { L'0', L'1', L'2', L'3', L'4', L'5', L'6', L'7', L'8', L'9' };
     int gap = 0;
-    u8 width = BmpWin_GetSizeX(window->window);
+    u8 width = BmpWindow_GetSizeX(window->window);
     int i;
 
     for (i = 1; i <= 12; i++) {
-        GFL_StrBufClear(str);
-        GFL_StrBufAppend(str, digits[code % 10]);
-        PrintStrAligned(window, queue, (width - i) * 8 - gap + 1, 0, str, font, WIFI_NOTE_COLOR_WHITE,
-                        PRINT_ALIGN_LEFT);
+        GFL_StringBufClear(str);
+        GFL_StringBufAppend(str, digits[code % 10]);
+        PrintStringAligned(window, queue, (width - i) * 8 - gap + 1, 0, str, font, WIFI_NOTE_COLOR_WHITE,
+                           PRINT_ALIGN_LEFT);
         if (i % 4 == 0) {
             gap += 8;
         }
@@ -2925,32 +2932,32 @@ static void WifiNoteMyCode_InitDraw(WifiNoteMyCode *myCode, WifiNoteData *data, 
 
     WifiNote_CreateWindow(draw, &myCode->msgWindow, 3, 2, 10, 30, 8, 10, 1, 0);
     WifiNote_CreateWindow(draw, &myCode->codeWindow, 3, 9, 6, 14, 2, 10, 241, 0);
-    str = GFL_StrBufCreate(192, heapId);
-    temp = GFL_StrBufCreate(128, heapId);
+    str = GFL_StringBufCreate(192, heapId);
+    temp = GFL_StringBufCreate(128, heapId);
     code = DWC_CreateFriendKey(WifiList_GetMyUserData(GameData_GetWifiList(data->gameData)));
     if (code != 0) {
-        GFL_MsgDataLoadStrbuf(draw->msgData, WifiNote_Text_ByExchangingFriendCodes, str);
-        PrintStrAligned(&myCode->msgWindow, draw->queue, 4, 0, str, draw->font, WIFI_NOTE_COLOR_BLACK,
-                        PRINT_ALIGN_LEFT);
+        GFL_MessageDataLoadStringBuffer(draw->msgData, WifiNote_Text_ByExchangingFriendCodes, str);
+        PrintStringAligned(&myCode->msgWindow, draw->queue, 4, 0, str, draw->font, WIFI_NOTE_COLOR_BLACK,
+                           PRINT_ALIGN_LEFT);
         WifiNote_ShowWindow(myCode->msgWindow.window);
         WifiNoteMyCode_PrintCode(&myCode->codeWindow, str, code, draw->queue, draw->font);
         WifiNote_ShowWindow(myCode->codeWindow.window);
     } else {
-        GFL_MsgDataLoadStrbuf(draw->msgData, WifiNote_Text_ObtainFriendCodePlease, str);
-        PrintStrAligned(&myCode->msgWindow, draw->queue, 4, 0, str, draw->font, WIFI_NOTE_COLOR_BLACK,
-                        PRINT_ALIGN_LEFT);
+        GFL_MessageDataLoadStringBuffer(draw->msgData, WifiNote_Text_ObtainFriendCodePlease, str);
+        PrintStringAligned(&myCode->msgWindow, draw->queue, 4, 0, str, draw->font, WIFI_NOTE_COLOR_BLACK,
+                           PRINT_ALIGN_LEFT);
         WifiNote_ShowWindow(myCode->msgWindow.window);
     }
-    GFL_StrBufFree(str);
-    GFL_StrBufFree(temp);
+    GFL_StringBufFree(str);
+    GFL_StringBufFree(temp);
     myCode->screenBuffer = GFL_G2DIOReadNSCRArc(draw->arc, 6, FALSE, &myCode->screen, heapId);
 }
 
 static void WifiNoteMyCode_ExitDraw(WifiNoteMyCode *myCode, WifiNoteData *data, WifiNoteDraw *draw) {
     WifiNoteDraw_ClearPrintWindows(draw);
     WifiNoteDraw_AddPrintWindow(draw, &draw->title);
-    BmpWin_Free(myCode->msgWindow.window);
-    BmpWin_Free(myCode->codeWindow.window);
+    BmpWindow_Free(myCode->msgWindow.window);
+    BmpWindow_Free(myCode->codeWindow.window);
     GFL_HeapFree(myCode->screenBuffer);
 }
 
@@ -2958,17 +2965,17 @@ static void WifiNoteMyCode_Show(WifiNoteMyCode *myCode, WifiNoteData *data, Wifi
     copyVarForText(draw->wordSet, 0, GetGameDataPlayerInfo(data->gameData));
     WifiNoteDraw_PrintTitle(draw, &draw->title, WifiNote_Text_SFriendCode_2);
     WifiNote_LoadScreen(2, myCode->screen);
-    GFL_BGSysQueueScrLoad(2);
+    GFL_BGSystemQueueScriptLoad(2);
 }
 
 static void WifiNoteMyCode_Hide(WifiNoteMyCode *myCode, WifiNoteDraw *draw) {
     WifiNoteDraw_HideTitle(draw);
-    GFL_BGSysFillScrArea(2, 0, 0, 0, 32, 24, 0);
-    GFL_BGSysQueueScrLoad(2);
+    GFL_BGSystemFillScriptArea(2, 0, 0, 0, 32, 24, 0);
+    GFL_BGSystemQueueScriptLoad(2);
     WifiNote_HideWindow(myCode->msgWindow.window);
     WifiNote_HideWindow(myCode->codeWindow.window);
-    GFL_BGSysFillScrArea(3, 0, 0, 0, 32, 24, 0);
-    GFL_BGSysQueueScrLoad(3);
+    GFL_BGSystemFillScriptArea(3, 0, 0, 0, 32, 24, 0);
+    GFL_BGSystemQueueScriptLoad(3);
 }
 
 static void WifiNoteFriendInfo_Init(WifiNoteFriendInfo *info, WifiNoteData *data, WifiNoteDraw *draw, HeapID heapId) {
@@ -3002,8 +3009,8 @@ static BOOL WifiNoteFriendInfo_Main(WifiNoteFriendInfo *info, WifiNoteData *data
         break;
     case FRIEND_INFO_SEQUENCE_SCROLL_END:
         if (PrintQueue_IsEmpty(draw->queue) == TRUE) {
-            GFL_BGSysMoveBGReq(2, BG_MOVE_SET_X, 0);
-            GFL_BGSysMoveBGReq(3, BG_MOVE_SET_X, 0);
+            GFL_BGSystemMoveBGRequest(2, BG_MOVE_SET_X, 0);
+            GFL_BGSystemMoveBGRequest(3, BG_MOVE_SET_X, 0);
             data->seq = FRIEND_INFO_SEQUENCE_MAIN;
         }
         break;
@@ -3015,8 +3022,8 @@ static BOOL WifiNoteFriendInfo_Main(WifiNoteFriendInfo *info, WifiNoteData *data
                 break;
             }
         }
-        if (WifiNoteData_MoveFriend(data, info->scrollDir)) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (WifiNoteData_MoveFriend(data, info->scrollDirection)) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             WifiNoteFriendInfo_HideForNext(info, draw);
             WifiNoteData_SetNext(data, WIFI_NOTE_MODE_FRIEND_INFO, FRIEND_INFO_SEQUENCE_INIT_NEXT);
             info->moved = TRUE;
@@ -3026,7 +3033,7 @@ static BOOL WifiNoteFriendInfo_Main(WifiNoteFriendInfo *info, WifiNoteData *data
         data->seq = FRIEND_INFO_SEQUENCE_MAIN;
         break;
     case FRIEND_INFO_SEQUENCE_RETURN:
-        if (ClActor_IsAnimActive(draw->returnButton) != TRUE) {
+        if (CellActor_IsAnimActive(draw->returnButton) != TRUE) {
             WifiNoteFriendInfo_Hide(info, draw);
             WifiNoteData_SetNext(data, WIFI_NOTE_MODE_FRIEND_LIST, FRIEND_LIST_SEQUENCE_INFO_RETURN);
             WifiNoteFriendInfo_ExitDraw(info, data, draw);
@@ -3034,7 +3041,7 @@ static BOOL WifiNoteFriendInfo_Main(WifiNoteFriendInfo *info, WifiNoteData *data
         }
         break;
     case FRIEND_INFO_SEQUENCE_EXIT:
-        if (ClActor_IsAnimActive(draw->exitButton) != TRUE) {
+        if (CellActor_IsAnimActive(draw->exitButton) != TRUE) {
             data->seq = FRIEND_INFO_SEQUENCE_FADE_OUT;
         }
         break;
@@ -3057,17 +3064,17 @@ static BOOL WifiNoteFriendInfo_Main(WifiNoteFriendInfo *info, WifiNoteData *data
 static u32 WifiNoteFriendInfo_Decide(WifiNoteFriendInfo *info, WifiNoteData *data, WifiNoteDraw *draw, u32 input) {
     switch (input) {
     case FRIEND_INFO_INPUT_RETURN:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         WifiNoteDraw_StartReturnAnim(draw);
         return FRIEND_INFO_SEQUENCE_RETURN;
     case FRIEND_INFO_INPUT_EXIT:
-        GFL_SndSEPlay(SEQ_SE_CLOSE1);
+        GFL_SoundSEPlay(SEQ_SE_CLOSE1);
         WifiNoteDraw_StartExitAnim(draw);
         return FRIEND_INFO_SEQUENCE_EXIT;
     case FRIEND_INFO_INPUT_PREVIOUS:
         if (WifiNoteData_CanMoveFriend(data, 0) == TRUE) {
             info->wait = 4;
-            info->scrollDir = 0;
+            info->scrollDirection = 0;
             WifiNoteDraw_StartArrowAnim(draw, 1, 11);
             return FRIEND_INFO_SEQUENCE_CHANGE;
         }
@@ -3075,7 +3082,7 @@ static u32 WifiNoteFriendInfo_Decide(WifiNoteFriendInfo *info, WifiNoteData *dat
     case FRIEND_INFO_INPUT_NEXT:
         if (WifiNoteData_CanMoveFriend(data, 1) == TRUE) {
             info->wait = 4;
-            info->scrollDir = 1;
+            info->scrollDirection = 1;
             WifiNoteDraw_StartArrowAnim(draw, 0, 10);
             return FRIEND_INFO_SEQUENCE_CHANGE;
         }
@@ -3148,13 +3155,13 @@ static void WifiNoteFriendInfo_ScrollStart(WifiNoteFriendInfo *info, WifiNoteDat
 
     info->scrollCount = 0;
     WifiNoteDraw_SetArrowsAnimating(draw, FALSE);
-    if (info->scrollDir == 2) {
+    if (info->scrollDirection == 2) {
         area = 2;
     } else {
         area = 1;
     }
     WifiNoteFriendInfo_SetPage(info, data, draw, area, info->page, heapId);
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
 }
 
 static BOOL WifiNoteFriendInfo_Scroll(WifiNoteFriendInfo *info, WifiNoteData *data, WifiNoteDraw *draw, HeapID heapId) {
@@ -3167,10 +3174,10 @@ static BOOL WifiNoteFriendInfo_Scroll(WifiNoteFriendInfo *info, WifiNoteData *da
         return TRUE;
     }
     scroll = info->scrollCount * 256 / FRIEND_INFO_SCROLL_FRAMES;
-    if (info->scrollDir == 2) {
+    if (info->scrollDirection == 2) {
         scroll = -scroll;
     }
-    GFL_BGSysMoveBG(3, BG_MOVE_SET_X, scroll);
+    GFL_BGSystemMoveBG(3, BG_MOVE_SET_X, scroll);
     info->scrollCount++;
     return FALSE;
 }
@@ -3212,7 +3219,7 @@ static void WifiNoteFriendInfo_ExitDraw(WifiNoteFriendInfo *info, WifiNoteData *
         WifiNoteInfoArea_Exit(&info->areas[i]);
     }
     for (i = 0; i < 2; i++) {
-        BmpWin_Free(info->areaWindows[i].window);
+        BmpWindow_Free(info->areaWindows[i].window);
     }
     WifiNoteFriendInfo_FreeWindows(info, draw);
     WifiNoteFriendInfo_FreeScreens(info->screens);
@@ -3222,9 +3229,9 @@ static void WifiNoteFriendInfo_Show(WifiNoteFriendInfo *info, WifiNoteData *data
     WifiNoteDraw_SetFriendName(draw, data, data->friends.index[data->friendPosition], heapId);
     WifiNoteDraw_PrintTitle(draw, &draw->title, WifiNote_Text_Record);
     WifiNote_LoadScreen(0, info->screens[0].screen);
-    GFL_BGSysQueueScrLoad(0);
+    GFL_BGSystemQueueScriptLoad(0);
     WifiNote_LoadScreen(2, info->screens[1].screen);
-    GFL_BGSysQueueScrLoad(2);
+    GFL_BGSystemQueueScriptLoad(2);
     WifiNoteFriendInfo_Draw(info, data, draw, heapId);
     WifiNoteFriendInfo_SetPage(info, data, draw, 0, info->page, heapId);
     // The arrows are gray when there is no other friend with a record
@@ -3242,10 +3249,10 @@ static void WifiNoteFriendInfo_Hide(WifiNoteFriendInfo *info, WifiNoteDraw *draw
     WifiNoteDraw_SetArrowsVisible(draw, FALSE);
     WifiNoteFriendInfo_ClearTabs(info, draw);
     WifiNoteFriendInfo_HideWindows(info);
-    GFL_BGSysFillScrArea(2, 0, 0, 0, 32, 32, 0);
-    GFL_BGSysQueueScrLoad(2);
+    GFL_BGSystemFillScriptArea(2, 0, 0, 0, 32, 32, 0);
+    GFL_BGSystemQueueScriptLoad(2);
     WifiNote_LoadScreen(0, info->screens[2].screen);
-    GFL_BGSysQueueScrLoad(0);
+    GFL_BGSystemQueueScriptLoad(0);
     WifiNoteDraw_HideTitle(draw);
     WifiNoteFriendInfo_FreeTrainer(info);
 }
@@ -3266,9 +3273,9 @@ static void WifiNoteFriendInfo_Draw(WifiNoteFriendInfo *info, WifiNoteData *data
 
     WifiList_GetFriendParam(wifiList, data->friends.index[data->friendPosition], WIFI_LIST_FRIEND_GENDER);
     for (i = 0; i < FRIEND_INFO_WINDOW_COUNT; i++) {
-        GFL_BitmapFill(BmpWin_GetBitmap(info->windows[i].window), 0);
+        GFL_BitmapFill(BmpWindow_GetBitmap(info->windows[i].window), 0);
     }
-    PrintFraction(&info->windows[0], draw->queue, draw->font, BmpWin_GetWidth1(info->windows[0].window) * 8 / 2, 0,
+    PrintFraction(&info->windows[0], draw->queue, draw->font, BmpWindow_GetWidth1(info->windows[0].window) * 8 / 2, 0,
                   WIFI_NOTE_COLOR_WHITE, data->friends.number[data->friendPosition] + 1, data->friends.metCount,
                   heapId);
     WifiNoteFriendInfo_Print(&info->windows[1], data, draw, WifiNote_Text_BattleRecord, 0, 0, WIFI_NOTE_COLOR_WHITE);
@@ -3288,23 +3295,24 @@ static void WifiNoteFriendInfo_Draw(WifiNoteFriendInfo *info, WifiNoteData *data
     if (WifiNoteDraw_SetLastDate(draw, data, data->friends.index[data->friendPosition])) {
         WifiNoteFriendInfo_Print(&info->windows[9], data, draw, WifiNote_Text_Empty_13, 0, 0, WIFI_NOTE_COLOR_WHITE);
     } else {
-        BmpWin_FlushChar(info->windows[9].window);
+        BmpWindow_FlushChar(info->windows[9].window);
     }
     for (i = 0; i < FRIEND_INFO_WINDOW_COUNT; i++) {
         WifiNote_ShowWindow(info->windows[i].window);
     }
     {
-        ClActorSetup setup = { 56, 80, 0, 0, 0 };
+        CellActorSetup setup = { 56, 80, 0, 0, 0 };
         u32 trainerClass = UnionView_GetTrainerClass(WifiList_GetFriendParam(
             wifiList, data->friends.index[data->friendPosition], WIFI_LIST_FRIEND_TRAINER_VIEW));
-        ArcTool *arc = MakeTrGraArcHandle(heapId);
+        ArcTool *arc = MakeTrainerGraphicArcHandle(heapId);
 
-        info->trainerChars = TrGra_LoadClActChars(arc, trainerClass, CLACT_VRAM_MAIN, heapId);
-        info->trainerPalette = TrGra_LoadClActPalette(arc, trainerClass, CLACT_VRAM_MAIN, 0xc0, heapId);
-        info->trainerCellAnims = TrGra_LoadClActCellAnims(trainerClass, 2, CLACT_VRAM_MAIN, heapId);
+        info->trainerChars = TrainerGraphic_LoadCellActorChars(arc, trainerClass, CELL_ACTOR_VRAM_MAIN, heapId);
+        info->trainerPalette =
+            TrainerGraphic_LoadCellActorPalette(arc, trainerClass, CELL_ACTOR_VRAM_MAIN, 0xc0, heapId);
+        info->trainerCellAnims = TrainerGraphic_LoadCellActorCellAnims(trainerClass, 2, CELL_ACTOR_VRAM_MAIN, heapId);
         GFL_ArcToolFree(arc);
-        info->trainer = ClActor_Create(draw->unit, info->trainerChars, info->trainerPalette, info->trainerCellAnims,
-                                       &setup, 0, heapId);
+        info->trainer = CellActor_Create(draw->unit, info->trainerChars, info->trainerPalette, info->trainerCellAnims,
+                                         &setup, 0, heapId);
     }
 }
 
@@ -3327,27 +3335,28 @@ static void WifiNoteFriendInfo_SetPage(WifiNoteFriendInfo *info, WifiNoteData *d
 // Draws the row of the record's tabs, and a tab over it as the current one unless it is FRIEND_INFO_TAB_NONE
 static void WifiNoteFriendInfo_DrawTabs(WifiNoteFriendInfo *info, WifiNoteDraw *draw, u32 tab) {
     if (info->tabLayout == 1) {
-        GFL_BGSysLoadScrArea(2, 0, 20, 32, 4, draw->screens.screen[1]->rawData, 0, 12,
-                             draw->screens.screen[1]->screenWidth / 8, draw->screens.screen[1]->screenHeight / 8);
+        GFL_BGSystemLoadScriptArea(2, 0, 20, 32, 4, draw->screens.screen[1]->rawData, 0, 12,
+                                   draw->screens.screen[1]->screenWidth / 8, draw->screens.screen[1]->screenHeight / 8);
     } else {
-        GFL_BGSysLoadScrArea(2, 0, 20, 32, 4, draw->screens.screen[1]->rawData, 0, 20,
-                             draw->screens.screen[1]->screenWidth / 8, draw->screens.screen[1]->screenHeight / 8);
+        GFL_BGSystemLoadScriptArea(2, 0, 20, 32, 4, draw->screens.screen[1]->rawData, 0, 20,
+                                   draw->screens.screen[1]->screenWidth / 8, draw->screens.screen[1]->screenHeight / 8);
     }
     if (tab == FRIEND_INFO_TAB_NONE) {
-        GFL_BGSysQueueScrLoad(2);
+        GFL_BGSystemQueueScriptLoad(2);
         return;
     }
-    GFL_BGSysLoadScrArea(2, sWifiNoteFriendInfoTabX[info->tabLayout][tab], 20,
-                         sWifiNoteFriendInfoTabWidth[info->tabLayout][tab], 4, draw->screens.screen[1]->rawData,
-                         sWifiNoteFriendInfoTabX[info->tabLayout][tab], sWifiNoteFriendInfoTabSrcY[info->tabLayout],
-                         draw->screens.screen[1]->screenWidth / 8, draw->screens.screen[1]->screenHeight / 8);
-    GFL_BGSysQueueScrLoad(2);
+    GFL_BGSystemLoadScriptArea(2, sWifiNoteFriendInfoTabX[info->tabLayout][tab], 20,
+                               sWifiNoteFriendInfoTabWidth[info->tabLayout][tab], 4, draw->screens.screen[1]->rawData,
+                               sWifiNoteFriendInfoTabX[info->tabLayout][tab],
+                               sWifiNoteFriendInfoTabSrcY[info->tabLayout], draw->screens.screen[1]->screenWidth / 8,
+                               draw->screens.screen[1]->screenHeight / 8);
+    GFL_BGSystemQueueScriptLoad(2);
 }
 
 static void WifiNoteFriendInfo_ClearTabs(WifiNoteFriendInfo *info, WifiNoteDraw *draw) {
-    GFL_BGSysLoadScrArea(2, 0, 20, 32, 4, draw->screens.screen[1]->rawData, 0, 28,
-                         draw->screens.screen[1]->screenWidth / 8, draw->screens.screen[1]->screenHeight / 8);
-    GFL_BGSysQueueScrLoad(2);
+    GFL_BGSystemLoadScriptArea(2, 0, 20, 32, 4, draw->screens.screen[1]->rawData, 0, 28,
+                               draw->screens.screen[1]->screenWidth / 8, draw->screens.screen[1]->screenHeight / 8);
+    GFL_BGSystemQueueScriptLoad(2);
 }
 
 // Moves to the friend with a record before (dir 0) or after the current one, if there is another
@@ -3448,7 +3457,7 @@ static void WifiNoteFriendInfo_FreeWindows(WifiNoteFriendInfo *info, WifiNoteDra
     int i;
 
     for (i = 0; i < FRIEND_INFO_WINDOW_COUNT; i++) {
-        BmpWin_Free(info->windows[i].window);
+        BmpWindow_Free(info->windows[i].window);
     }
 }
 
@@ -3486,7 +3495,7 @@ static void WifiNoteInfoArea_HideWindows(WifiNoteInfoArea *area, u32 index) {
     u32 i;
 
     for (i = 0; i < area->windowCounts[index]; i++) {
-        GFL_BitmapFill(BmpWin_GetBitmap(area->windows[index]->window), 0);
+        GFL_BitmapFill(BmpWindow_GetBitmap(area->windows[index]->window), 0);
         WifiNote_HideWindow(area->windows[index]->window);
     }
 }
@@ -3501,21 +3510,21 @@ static void WifiNoteInfoArea_Hide(WifiNoteInfoArea *area, WifiNoteDraw *draw) {
 }
 
 static void WifiNote_ClearScreenArea(WifiNoteDraw *draw, const WifiNoteScreenArea *area) {
-    GFL_BGSysFillScrArea(3, 0, MATH_ABS(area->x), MATH_ABS(area->y), 32, 24, 0);
-    GFL_BGSysQueueScrLoad(3);
+    GFL_BGSystemFillScriptArea(3, 0, MATH_ABS(area->x), MATH_ABS(area->y), 32, 24, 0);
+    GFL_BGSystemQueueScriptLoad(3);
 }
 
 static void WifiNoteFriendInfo_Print(PrintWindow *window, WifiNoteData *data, WifiNoteDraw *draw, u32 msg, u32 x, u32 y,
                                      u32 color) {
-    GFL_MsgDataLoadStrbuf(draw->msgData, msg, draw->temp);
-    GFL_WordSetFormatStrbuf(draw->wordSet, draw->str, draw->temp);
-    PrintStrAligned(window, draw->queue, x, y, draw->str, draw->font, color, PRINT_ALIGN_LEFT);
+    GFL_MessageDataLoadStringBuffer(draw->msgData, msg, draw->temp);
+    GFL_WordSetFormatStringBuffer(draw->wordSet, draw->str, draw->temp);
+    PrintStringAligned(window, draw->queue, x, y, draw->str, draw->font, color, PRINT_ALIGN_LEFT);
 }
 
 // Reads a Friend Code of ASCII or full-width digits. valid is whether the whole string was read
 static u64 WifiNote_StringToFriendKey(const StrBuf *str, BOOL *valid) {
-    u16 terminator = GFL_StrBufGetTerminator();
-    const u16 *chars = GFL_StrBufGetStringPtr(str);
+    u16 terminator = GFL_StringBufGetTerminator();
+    const u16 *chars = GFL_StringBufGetStringPtr(str);
     u64 key = 0;
     u16 i;
 
@@ -3556,30 +3565,30 @@ static BOOL WifiNote_IsNextPressed(WifiNoteData *data) {
 }
 
 static void WifiNoteDraw_InitBlink(WifiNoteDraw *draw, HeapID heapId) {
-    draw->blink[0] = BlinkPalAnm_Create(0x30, 16, 0, heapId);
-    BlinkPalAnm_SetPalBufferArcTool(draw->blink[0], draw->arc, 0, 0x20, 0x30);
-    draw->blink[1] = BlinkPalAnm_Create(0x10, 16, 0xfffe, heapId);
-    BlinkPalAnm_SetPalBufferArcTool(draw->blink[1], draw->arc, 2, 0, 0x10);
+    draw->blink[0] = BlinkPaletteAnim_Create(0x30, 16, 0, heapId);
+    BlinkPaletteAnim_SetPaletteBufferArcTool(draw->blink[0], draw->arc, 0, 0x20, 0x30);
+    draw->blink[1] = BlinkPaletteAnim_Create(0x10, 16, 0xfffe, heapId);
+    BlinkPaletteAnim_SetPaletteBufferArcTool(draw->blink[1], draw->arc, 2, 0, 0x10);
 }
 
 static void WifiNoteDraw_ExitBlink(WifiNoteDraw *draw) {
-    BlinkPalAnm_Free(draw->blink[1]);
-    BlinkPalAnm_Free(draw->blink[0]);
+    BlinkPaletteAnim_Free(draw->blink[1]);
+    BlinkPaletteAnim_Free(draw->blink[0]);
 }
 
 static void WifiNoteModeSelect_SetButtonPalette(u32 button, u32 palette) {
-    GFL_BGSysSetScrPaletteNo(2, 2, (button + 1) * 5, 28, 4, palette);
-    GFL_BGSysQueueScrLoad(2);
+    GFL_BGSystemSetScriptPaletteNumber(2, 2, (button + 1) * 5, 28, 4, palette);
+    GFL_BGSystemQueueScriptLoad(2);
 }
 
 static void WifiNoteModeSelect_ClearCursor(WifiNoteDraw *draw, u32 button) {
     WifiNoteModeSelect_SetButtonPalette(button, 1);
-    BlinkPalAnm_InitAnime(draw->blink[0]);
+    BlinkPaletteAnim_InitAnim(draw->blink[0]);
 }
 
 static void WifiNoteModeSelect_SetCursor(WifiNoteDraw *draw, u32 button) {
     WifiNoteModeSelect_SetButtonPalette(button, 3);
-    BlinkPalAnm_InitAnime(draw->blink[0]);
+    BlinkPaletteAnim_InitAnim(draw->blink[0]);
 }
 
 static void WifiNoteModeSelect_MoveCursor(WifiNoteDraw *draw, u32 button, u32 previousButton) {
@@ -3608,18 +3617,18 @@ static void WifiNoteModeSelect_DrawCursor(WifiNoteModeSelect *select) {
 
 // Flashes the picked button twice. Returns FALSE once it is over
 static BOOL WifiNoteModeSelect_UpdateButton(WifiNoteModeSelect *select) {
-    switch (select->buttonSeq) {
+    switch (select->buttonSequence) {
     case BUTTON_SEQUENCE_START:
         WifiNoteModeSelect_SetButtonPalette(select->cursor, 1);
         select->buttonCount = 0;
-        select->buttonSeq++;
+        select->buttonSequence++;
         break;
     case BUTTON_SEQUENCE_DIM_FIRST:
         select->buttonCount++;
         if (select->buttonCount == BUTTON_FLASH_FRAMES) {
             WifiNoteModeSelect_SetButtonPalette(select->cursor, 2);
             select->buttonCount = 0;
-            select->buttonSeq++;
+            select->buttonSequence++;
         }
         break;
     case BUTTON_SEQUENCE_LIT_FIRST:
@@ -3627,7 +3636,7 @@ static BOOL WifiNoteModeSelect_UpdateButton(WifiNoteModeSelect *select) {
         if (select->buttonCount == BUTTON_FLASH_FRAMES) {
             WifiNoteModeSelect_SetButtonPalette(select->cursor, 1);
             select->buttonCount = 0;
-            select->buttonSeq++;
+            select->buttonSequence++;
         }
         break;
     case BUTTON_SEQUENCE_DIM_SECOND:
@@ -3635,13 +3644,13 @@ static BOOL WifiNoteModeSelect_UpdateButton(WifiNoteModeSelect *select) {
         if (select->buttonCount == BUTTON_FLASH_FRAMES) {
             WifiNoteModeSelect_SetButtonPalette(select->cursor, 2);
             select->buttonCount = 0;
-            select->buttonSeq++;
+            select->buttonSequence++;
         }
         break;
     case BUTTON_SEQUENCE_LIT_SECOND:
         select->buttonCount++;
         if (select->buttonCount == BUTTON_FLASH_FRAMES) {
-            select->buttonSeq = 0;
+            select->buttonSequence = 0;
             select->buttonCount = 0;
             return FALSE;
         }
@@ -3651,23 +3660,23 @@ static BOOL WifiNoteModeSelect_UpdateButton(WifiNoteModeSelect *select) {
 }
 
 static void WifiNoteFriendList_SetButtonPalette(u32 pos, u32 palette) {
-    GFL_BGSysSetScrPaletteNo(2, pos / FRIEND_LIST_COLUMN_SIZE * 14 + 2, pos % FRIEND_LIST_COLUMN_SIZE * 4 + 4, 14, 4,
-                             palette);
-    GFL_BGSysQueueScrLoad(2);
+    GFL_BGSystemSetScriptPaletteNumber(2, pos / FRIEND_LIST_COLUMN_SIZE * 14 + 2, pos % FRIEND_LIST_COLUMN_SIZE * 4 + 4,
+                                       14, 4, palette);
+    GFL_BGSystemQueueScriptLoad(2);
 }
 
 static void WifiNoteFriendList_ClearCursor(WifiNoteDraw *draw, u32 pos) {
     WifiNoteFriendList_SetButtonPalette(pos, 1);
-    BlinkPalAnm_InitAnime(draw->blink[0]);
+    BlinkPaletteAnim_InitAnim(draw->blink[0]);
 }
 
 static void WifiNoteFriendList_SetCursor(WifiNoteDraw *draw, u32 pos) {
     WifiNoteFriendList_SetButtonPalette(pos, 3);
-    BlinkPalAnm_InitAnime(draw->blink[0]);
+    BlinkPaletteAnim_InitAnim(draw->blink[0]);
 }
 
-static void WifiNoteFriendList_MoveCursor(WifiNoteDraw *draw, u32 pos, u32 prevPos) {
-    WifiNoteFriendList_ClearCursor(draw, prevPos);
+static void WifiNoteFriendList_MoveCursor(WifiNoteDraw *draw, u32 pos, u32 previousPosition) {
+    WifiNoteFriendList_ClearCursor(draw, previousPosition);
     WifiNoteFriendList_SetCursor(draw, pos);
 }
 
@@ -3690,18 +3699,18 @@ static void WifiNoteFriendList_DrawCursor(WifiNoteFriendList *list) {
 }
 
 static BOOL WifiNoteFriendList_UpdateButton(WifiNoteFriendList *list) {
-    switch (list->buttonSeq) {
+    switch (list->buttonSequence) {
     case BUTTON_SEQUENCE_START:
         WifiNoteFriendList_SetButtonPalette(list->pos, 1);
         list->buttonCount = 0;
-        list->buttonSeq++;
+        list->buttonSequence++;
         break;
     case BUTTON_SEQUENCE_DIM_FIRST:
         list->buttonCount++;
         if (list->buttonCount == BUTTON_FLASH_FRAMES) {
             WifiNoteFriendList_SetButtonPalette(list->pos, 2);
             list->buttonCount = 0;
-            list->buttonSeq++;
+            list->buttonSequence++;
         }
         break;
     case BUTTON_SEQUENCE_LIT_FIRST:
@@ -3709,7 +3718,7 @@ static BOOL WifiNoteFriendList_UpdateButton(WifiNoteFriendList *list) {
         if (list->buttonCount == BUTTON_FLASH_FRAMES) {
             WifiNoteFriendList_SetButtonPalette(list->pos, 1);
             list->buttonCount = 0;
-            list->buttonSeq++;
+            list->buttonSequence++;
         }
         break;
     case BUTTON_SEQUENCE_DIM_SECOND:
@@ -3717,13 +3726,13 @@ static BOOL WifiNoteFriendList_UpdateButton(WifiNoteFriendList *list) {
         if (list->buttonCount == BUTTON_FLASH_FRAMES) {
             WifiNoteFriendList_SetButtonPalette(list->pos, 2);
             list->buttonCount = 0;
-            list->buttonSeq++;
+            list->buttonSequence++;
         }
         break;
     case BUTTON_SEQUENCE_LIT_SECOND:
         list->buttonCount++;
         if (list->buttonCount == BUTTON_FLASH_FRAMES) {
-            list->buttonSeq = 0;
+            list->buttonSequence = 0;
             list->buttonCount = 0;
             return FALSE;
         }
@@ -3733,15 +3742,15 @@ static BOOL WifiNoteFriendList_UpdateButton(WifiNoteFriendList *list) {
 }
 
 static void WifiNoteDraw_StartReturnAnim(WifiNoteDraw *draw) {
-    ClActor_SetAnimTime(draw->returnButton, 0);
-    ClActor_SetSequence(draw->returnButton, 9);
-    ClActor_SetAutoAnim(draw->returnButton, TRUE);
+    CellActor_SetAnimTime(draw->returnButton, 0);
+    CellActor_SetSequence(draw->returnButton, 9);
+    CellActor_SetAutoAnim(draw->returnButton, TRUE);
 }
 
 static void WifiNoteDraw_StartExitAnim(WifiNoteDraw *draw) {
-    ClActor_SetAnimTime(draw->exitButton, 0);
-    ClActor_SetSequence(draw->exitButton, 8);
-    ClActor_SetAutoAnim(draw->exitButton, TRUE);
+    CellActor_SetAnimTime(draw->exitButton, 0);
+    CellActor_SetSequence(draw->exitButton, 8);
+    CellActor_SetAutoAnim(draw->exitButton, TRUE);
 }
 
 // Darkens the screen behind a message, or shows it as it is
@@ -3756,13 +3765,13 @@ static void WifiNote_SetBrightness(BOOL normal) {
 }
 
 static void WifiNoteFriendList_SetPageCursor(WifiNoteFriendList *list, s32 page) {
-    ClActor_SetAnimTime(list->pageCursor, 0);
-    ClActor_SetSequence(list->pageCursor, page + 2);
+    CellActor_SetAnimTime(list->pageCursor, 0);
+    CellActor_SetSequence(list->pageCursor, page + 2);
 }
 
 static void WifiNoteDraw_ShowTitle(WifiNoteDraw *draw) {
-    BmpWin_FlushMap(draw->title.window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(draw->title.window));
+    BmpWindow_FlushMap(draw->title.window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(draw->title.window));
 }
 
 static void WifiNoteDraw_ClearPrintWindows(WifiNoteDraw *draw) {
@@ -3796,13 +3805,13 @@ static void WifiNoteDraw_FlushPrintWindows(WifiNoteDraw *draw) {
 }
 
 static void WifiNote_ShowWindow(BmpWin *window) {
-    BmpWin_FlushMap(window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
 }
 
 static void WifiNoteFriendInfo_FreeTrainer(WifiNoteFriendInfo *info) {
-    ClActSys_FreeChars(info->trainerChars);
-    ClActSys_FreePltt(info->trainerPalette);
-    ClActSys_FreeCellAnims(info->trainerCellAnims);
-    ClActor_Delete(info->trainer);
+    CellActorSystem_FreeChars(info->trainerChars);
+    CellActorSystem_FreePltt(info->trainerPalette);
+    CellActorSystem_FreeCellAnims(info->trainerCellAnims);
+    CellActor_Delete(info->trainer);
 }

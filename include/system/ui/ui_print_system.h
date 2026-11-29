@@ -60,14 +60,14 @@ static inline void PrintWindow_Init(PrintWindow *printWindow, BmpWin *window) {
 
 static inline void PrintWindow_Print(PrintWindow *printWindow, PrintQueue *queue, s16 x, s16 y,
                                      const StrBuf *stringBuffer, Font *font, u16 color) {
-    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(printWindow->window), x, y, stringBuffer, font, color);
+    PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(printWindow->window), x, y, stringBuffer, font, color);
     printWindow->flushPending = TRUE;
 }
 
 // PrintWindow_Print in the string's own colors
 static inline void PrintWindow_PrintNoColor(PrintWindow *printWindow, PrintQueue *queue, s16 x, s16 y,
                                             const StrBuf *stringBuffer, Font *font) {
-    PrintQueue_Print(queue, BmpWin_GetBitmap(printWindow->window), x, y, stringBuffer, font);
+    PrintQueue_Print(queue, BmpWindow_GetBitmap(printWindow->window), x, y, stringBuffer, font);
     printWindow->flushPending = TRUE;
 }
 
@@ -77,8 +77,8 @@ static inline BOOL PrintWindow_IsPrinted(PrintWindow *printWindow) {
 }
 
 static inline void PrintWindow_Flush(PrintWindow *printWindow, PrintQueue *queue) {
-    if (printWindow->flushPending && !PrintQueue_IsBitmapPending(queue, BmpWin_GetBitmap(printWindow->window))) {
-        BmpWin_FlushChar(printWindow->window);
+    if (printWindow->flushPending && !PrintQueue_IsBitmapPending(queue, BmpWindow_GetBitmap(printWindow->window))) {
+        BmpWindow_FlushChar(printWindow->window);
         printWindow->flushPending = FALSE;
     }
 }
@@ -155,12 +155,12 @@ enum {
 u16 GFL_StringCommandGetWordSetCommandCount(const StrBuf *stringBuffer);
 u8 GFL_StringCommandCountLinesUntilWordSetIndex(const StrBuf *stringBuffer, u8 index);
 u8 GFL_StringCommandGetStringWidthUntilWordSetIndex(const StrBuf *stringBuffer, u8 index, Font *font, u32 spacing);
-u16 GFL_StrCmdGetIdentChar(void);
-BOOL GFL_StrCmdIsWordSet(const u16 *cmd);
-u32 GFL_StrCmdGetCommandCategory(const u16 *cmd);
-void GFL_StrCmdBuild(StrBuf *stringBuffer, u32 category, u16 index, u8 paramCount, const u16 *params);
-u32 GFL_StrCmdGetCommandIndex(const u16 *cmd);
+u16 GFL_StringCommandGetIdentChar(void);
+BOOL GFL_StringCommandIsWordSet(const u16 *cmd);
+u32 GFL_StringCommandGetCommandCategory(const u16 *cmd);
+void GFL_StringCommandBuild(StrBuf *stringBuffer, u32 category, u16 index, u8 paramCount, const u16 *params);
+u32 GFL_StringCommandGetCommandIndex(const u16 *cmd);
 u16 GFL_WordSetGetCommandParameter(const u16 *cmd, u32 index);
-const u16 *GFL_StrCmdSkipCommand(const u16 *cmd);
+const u16 *GFL_StringCommandSkipCommand(const u16 *cmd);
 
 #endif // POKEBW2_SYSTEM_UI_UI_PRINT_SYSTEM_H

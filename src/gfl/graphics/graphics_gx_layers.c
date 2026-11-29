@@ -11,7 +11,7 @@ static struct {
     u32 main;
 } sEnabledPlanes;
 
-void GFL_BGSysInitVRAM(u32 banks) {
+void GFL_BGSystemInitVRAM(u32 banks) {
     GX_SetBankForLCDC(GX_VRAM_LCDC_ALL & (banks ^ 0xffff));
     MIi_CpuClearFast(0, (void *)HW_LCDC_VRAM, HW_LCDC_VRAM_SIZE);
     GX_DisableBankForLCDC();
@@ -21,7 +21,7 @@ void GFL_BGSysInitVRAM(u32 banks) {
     MIi_CpuClearFast(0, (void *)HW_DB_BG_PLTT, HW_PLTT_SIZE);
 }
 
-void GFL_BGSysSetVRAMBanks(const BGSysVRAMConfig *config) {
+void GFL_BGSystemSetVRAMBanks(const BGSystemVRAMConfig *config) {
     GX_ResetBankForBG();
     GX_ResetBankForBGExtPltt();
     GX_ResetBankForSubBG();
@@ -54,12 +54,12 @@ void GFL_BGSystemDisableOBJA(void) {
     sEnabledPlanes.main &= GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3;
 }
 
-void GFL_BGSysDisableAllA(void) {
+void GFL_BGSystemDisableAllA(void) {
     GFL_BGSystemDisableBGsA();
     GFL_BGSystemDisableOBJA();
 }
 
-void GFL_BGSysSetBGEnabledA(u32 planes, BOOL enabled) {
+void GFL_BGSystemSetBGEnabledA(u32 planes, BOOL enabled) {
     if (enabled == TRUE) {
         if (sEnabledPlanes.main & planes) {
             return;
@@ -73,12 +73,12 @@ void GFL_BGSysSetBGEnabledA(u32 planes, BOOL enabled) {
     GX_SetVisiblePlane(sEnabledPlanes.main);
 }
 
-void GFL_BGSysSetEnabledBGsA(u32 enabled) {
+void GFL_BGSystemSetEnabledBGsA(u32 enabled) {
     sEnabledPlanes.main = enabled;
     GX_SetVisiblePlane(sEnabledPlanes.main);
 }
 
-void GFL_BGSysDisableBGsB(void) {
+void GFL_BGSystemDisableBGsB(void) {
     sEnabledPlanes.sub &= GX_PLANEMASK_OBJ;
 }
 
@@ -86,12 +86,12 @@ void GFL_BGSystemDisableOBJB(void) {
     sEnabledPlanes.sub &= GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3;
 }
 
-void GFL_BGSysDisableAllB(void) {
-    GFL_BGSysDisableBGsB();
+void GFL_BGSystemDisableAllB(void) {
+    GFL_BGSystemDisableBGsB();
     GFL_BGSystemDisableOBJB();
 }
 
-void GFL_BGSysSetBGEnabledB(u32 planes, BOOL enabled) {
+void GFL_BGSystemSetBGEnabledB(u32 planes, BOOL enabled) {
     if (enabled == TRUE) {
         if (sEnabledPlanes.sub & planes) {
             return;
@@ -105,24 +105,24 @@ void GFL_BGSysSetBGEnabledB(u32 planes, BOOL enabled) {
     GXS_SetVisiblePlane(sEnabledPlanes.sub);
 }
 
-void GFL_BGSysSetEnabledBGsB(u32 enabled) {
+void GFL_BGSystemSetEnabledBGsB(u32 enabled) {
     sEnabledPlanes.sub = enabled;
     GXS_SetVisiblePlane(sEnabledPlanes.sub);
 }
 
-void GFL_BGSysEnableEngines(void) {
+void GFL_BGSystemEnableEngines(void) {
     GX_DispOn();
     GXS_DispOn();
 }
 
-void GFL_BGSysSetDisplayLayout(u32 layout) {
+void GFL_BGSystemSetDisplayLayout(u32 layout) {
     GX_SetDispSelect(layout);
 }
 
-u32 GFL_BGSysGetEnabledBGsA(void) {
+u32 GFL_BGSystemGetEnabledBGsA(void) {
     return sEnabledPlanes.main;
 }
 
-u32 GFL_BGSysGetEnabledBGsB(void) {
+u32 GFL_BGSystemGetEnabledBGsB(void) {
     return sEnabledPlanes.sub;
 }

@@ -102,13 +102,13 @@ static const TouchRect sc_pokesearch_touch_rects[BATTLE_RECORDER_POKESEARCH_LETT
     { TOUCH_RECT_END, 0xff, 0xff, 0xff },
 };
 
-static void BattleRecorderPokemonSearch_InitButton(BrPokeSearch *p_wk);
-static void BattleRecorderPokemonSearch_ExitButton(BrPokeSearch *p_wk);
-static void BattleRecorderPokemonSearch_InitLetterWindow(BrPokeSearch *p_wk);
-static void BattleRecorderPokemonSearch_ExitLetterWindow(BrPokeSearch *p_wk);
-static void BattleRecorderPokemonSearch_InitList(BrPokeSearch *p_wk);
-static void BattleRecorderPokemonSearch_ExitList(BrPokeSearch *p_wk);
-static u32 BattleRecorderPokemonSearch_CheckTouch(BrPokeSearch *p_wk);
+static void BattleRecorderPokemonSearch_InitButton(BrPokeSearch *p_work);
+static void BattleRecorderPokemonSearch_ExitButton(BrPokeSearch *p_work);
+static void BattleRecorderPokemonSearch_InitLetterWindow(BrPokeSearch *p_work);
+static void BattleRecorderPokemonSearch_ExitLetterWindow(BrPokeSearch *p_work);
+static void BattleRecorderPokemonSearch_InitList(BrPokeSearch *p_work);
+static void BattleRecorderPokemonSearch_ExitList(BrPokeSearch *p_work);
+static u32 BattleRecorderPokemonSearch_CheckTouch(BrPokeSearch *p_work);
 static BOOL BattleRecorderPokemonSearch_IsLetterSeen(PokeDexSave *pokedex, unsigned int letter, const u16 *table);
 static u16 *BattleRecorderPokemonSearch_CreateMonsList(PokeDexSave *pokedex, unsigned int letter, const u16 *table,
                                                        u32 *num, HeapID heapId);
@@ -117,65 +117,65 @@ static u16 *BattleRecorderPokemonSearch_LoadMonsTable(HeapID heapId, u32 *num);
 BrPokeSearch *BattleRecorderPokemonSearch_Init(PokeDexSave *pokedex, BrRes *res, CellActorUnit *unit, BmpOamSys *bmpoam,
                                                BrFade *fade, BrBallEffect *ballMain, BrBallEffect *ballSub,
                                                HeapID heapId) {
-    BrPokeSearch *p_wk;
+    BrPokeSearch *p_work;
     int i;
 
-    p_wk = GFL_HeapAllocate(heapId, sizeof(BrPokeSearch), FALSE, "br_pokesearch.c", 298);
-    MI_CpuFill8(p_wk, 0, sizeof(BrPokeSearch));
+    p_work = GFL_HeapAllocate(heapId, sizeof(BrPokeSearch), FALSE, "br_pokesearch.c", 298);
+    MI_CpuFill8(p_work, 0, sizeof(BrPokeSearch));
 
-    p_wk->heap_id = heapId;
-    p_wk->pokedex = pokedex;
-    p_wk->res = res;
-    p_wk->fade = fade;
-    p_wk->unit = unit;
-    p_wk->bmpoam = bmpoam;
-    p_wk->que = PrintQueue_CreateDefault(p_wk->heap_id);
-    p_wk->monsno_table = BattleRecorderPokemonSearch_LoadMonsTable(HEAPID_TAIL(heapId), &p_wk->monsno_table_number);
-    p_wk->ball_main = ballMain;
-    p_wk->ball_sub = ballSub;
+    p_work->heap_id = heapId;
+    p_work->pokedex = pokedex;
+    p_work->res = res;
+    p_work->fade = fade;
+    p_work->unit = unit;
+    p_work->bmpoam = bmpoam;
+    p_work->que = PrintQueue_CreateDefault(p_work->heap_id);
+    p_work->monsno_table = BattleRecorderPokemonSearch_LoadMonsTable(HEAPID_TAIL(heapId), &p_work->monsno_table_number);
+    p_work->ball_main = ballMain;
+    p_work->ball_sub = ballSub;
 
     for (i = 0; i < BATTLE_RECORDER_POKESEARCH_LETTER_MAX; i++) {
-        p_wk->is_letter_seen[i] = BattleRecorderPokemonSearch_IsLetterSeen(p_wk->pokedex, i, p_wk->monsno_table);
+        p_work->is_letter_seen[i] = BattleRecorderPokemonSearch_IsLetterSeen(p_work->pokedex, i, p_work->monsno_table);
     }
-    return p_wk;
+    return p_work;
 }
 
-void BattleRecorderPokemonSearch_Exit(BrPokeSearch *p_wk) {
-    if (p_wk->p_monsno_buff != NULL) {
-        GFL_HeapFree(p_wk->p_monsno_buff);
-        p_wk->p_monsno_buff = NULL;
+void BattleRecorderPokemonSearch_Exit(BrPokeSearch *p_work) {
+    if (p_work->p_monsno_buff != NULL) {
+        GFL_HeapFree(p_work->p_monsno_buff);
+        p_work->p_monsno_buff = NULL;
     }
-    GFL_HeapFree(p_wk->monsno_table);
-    PrintQueue_Free(p_wk->que);
-    GFL_HeapFree(p_wk);
+    GFL_HeapFree(p_work->monsno_table);
+    PrintQueue_Free(p_work->que);
+    GFL_HeapFree(p_work);
 }
 
-void BattleRecorderPokemonSearch_Main(BrPokeSearch *p_wk) {
-    if (p_wk->is_active) {
-        switch (p_wk->seq) {
+void BattleRecorderPokemonSearch_Main(BrPokeSearch *p_work) {
+    if (p_work->is_active) {
+        switch (p_work->seq) {
         case BATTLE_RECORDER_POKESEARCH_SEQUENCE_START:
-            p_wk->seq++;
+            p_work->seq++;
             break;
         case BATTLE_RECORDER_POKESEARCH_SEQUENCE_WAIT:
-            p_wk->seq = BATTLE_RECORDER_POKESEARCH_SEQUENCE_LETTER;
+            p_work->seq = BATTLE_RECORDER_POKESEARCH_SEQUENCE_LETTER;
             break;
         case BATTLE_RECORDER_POKESEARCH_SEQUENCE_LETTER: {
             u32 x, y;
             BOOL isTouch;
 
-            p_wk->letter = BattleRecorderPokemonSearch_CheckTouch(p_wk);
+            p_work->letter = BattleRecorderPokemonSearch_CheckTouch(p_work);
             isTouch = GFL_HIDGetTouchPressedPoint(&x, &y);
-            if (BattleRecorderButton_GetTrg(p_wk->btn, x, y) & isTouch) {
+            if (BattleRecorderButton_GetTrg(p_work->btn, x, y) & isTouch) {
                 BattleRecorderPoint pos;
 
                 pos.x = x;
                 pos.y = y;
-                BattleRecorderBallEffect_Start(p_wk->ball_sub, BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
-                p_wk->seq = BATTLE_RECORDER_POKESEARCH_SEQUENCE_END_0;
-                p_wk->select = BATTLE_RECORDER_POKESEARCH_SELECT_CANCEL;
-            } else if (p_wk->letter != BATTLE_RECORDER_POKESEARCH_LETTER_NONE) {
-                p_wk->seq = BATTLE_RECORDER_POKESEARCH_SEQUENCE_FADE_OUT_WAIT;
-                p_wk->next_sequence = BATTLE_RECORDER_POKESEARCH_SEQUENCE_LIST;
+                BattleRecorderBallEffect_Start(p_work->ball_sub, BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
+                p_work->seq = BATTLE_RECORDER_POKESEARCH_SEQUENCE_END_0;
+                p_work->select = BATTLE_RECORDER_POKESEARCH_SELECT_CANCEL;
+            } else if (p_work->letter != BATTLE_RECORDER_POKESEARCH_LETTER_NONE) {
+                p_work->seq = BATTLE_RECORDER_POKESEARCH_SEQUENCE_FADE_OUT_WAIT;
+                p_work->next_sequence = BATTLE_RECORDER_POKESEARCH_SEQUENCE_LIST;
             }
             break;
         }
@@ -183,99 +183,102 @@ void BattleRecorderPokemonSearch_Main(BrPokeSearch *p_wk) {
             u32 x, y;
             BOOL isTouch;
 
-            BattleRecorderList_Main(p_wk->p_list);
-            p_wk->species = BattleRecorderList_GetSelect(p_wk->p_list);
+            BattleRecorderList_Main(p_work->p_list);
+            p_work->species = BattleRecorderList_GetSelect(p_work->p_list);
             isTouch = GFL_HIDGetTouchPressedPoint(&x, &y);
-            if (BattleRecorderButton_GetTrg(p_wk->btn, x, y) & isTouch) {
+            if (BattleRecorderButton_GetTrg(p_work->btn, x, y) & isTouch) {
                 BattleRecorderPoint pos;
 
                 pos.x = x;
                 pos.y = y;
-                BattleRecorderBallEffect_Start(p_wk->ball_sub, BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
-                p_wk->seq = BATTLE_RECORDER_POKESEARCH_SEQUENCE_FADE_OUT_WAIT;
-                p_wk->next_sequence = BATTLE_RECORDER_POKESEARCH_SEQUENCE_LETTER;
-            } else if (p_wk->species != BATTLE_RECORDER_LIST_SELECT_NONE) {
-                p_wk->seq = BATTLE_RECORDER_POKESEARCH_SEQUENCE_END_0;
-                p_wk->select = BATTLE_RECORDER_POKESEARCH_SELECT_DECIDE;
+                BattleRecorderBallEffect_Start(p_work->ball_sub, BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
+                p_work->seq = BATTLE_RECORDER_POKESEARCH_SEQUENCE_FADE_OUT_WAIT;
+                p_work->next_sequence = BATTLE_RECORDER_POKESEARCH_SEQUENCE_LETTER;
+            } else if (p_work->species != BATTLE_RECORDER_LIST_SELECT_NONE) {
+                p_work->seq = BATTLE_RECORDER_POKESEARCH_SEQUENCE_END_0;
+                p_work->select = BATTLE_RECORDER_POKESEARCH_SELECT_DECIDE;
             }
             break;
         }
         case BATTLE_RECORDER_POKESEARCH_SEQUENCE_FADE_OUT_WAIT:
-            if (BattleRecorderBallEffect_IsEnd(p_wk->ball_sub)) {
-                BattleRecorderFade_StartFade(p_wk->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+            if (BattleRecorderBallEffect_IsEnd(p_work->ball_sub)) {
+                BattleRecorderFade_StartFade(p_work->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                              BATTLE_RECORDER_FADE_DISPLAY_SUB, BATTLE_RECORDER_FADE_DIRECTION_OUT);
-                p_wk->seq++;
+                p_work->seq++;
             }
             break;
         case BATTLE_RECORDER_POKESEARCH_SEQUENCE_FADE_OUT:
-            if (BattleRecorderFade_IsEnd(p_wk->fade)) {
-                p_wk->seq++;
+            if (BattleRecorderFade_IsEnd(p_work->fade)) {
+                p_work->seq++;
             }
             break;
         case BATTLE_RECORDER_POKESEARCH_SEQUENCE_CHANGE:
-            if (p_wk->next_sequence == BATTLE_RECORDER_POKESEARCH_SEQUENCE_LIST) {
-                BattleRecorderPokemonSearch_ExitLetterWindow(p_wk);
-                GFL_ASSERT(p_wk->p_monsno_buff == NULL);
-                p_wk->p_monsno_buff = BattleRecorderPokemonSearch_CreateMonsList(
-                    p_wk->pokedex, p_wk->letter, p_wk->monsno_table, &p_wk->monsno_number, p_wk->heap_id);
-                BattleRecorderPokemonSearch_InitList(p_wk);
-            } else {
-                BattleRecorderPokemonSearch_ExitList(p_wk);
-                if (p_wk->p_monsno_buff != NULL) {
-                    GFL_HeapFree(p_wk->p_monsno_buff);
-                    p_wk->p_monsno_buff = NULL;
+            if (p_work->next_sequence == BATTLE_RECORDER_POKESEARCH_SEQUENCE_LIST) {
+                BattleRecorderPokemonSearch_ExitLetterWindow(p_work);
+                // GFL_ASSERT written out: the game prints the names this code had before, for p_work (p_wk)
+                if (!(p_work->p_monsno_buff == NULL)) {
+                    GFL_DebugAssertFail("", 0, "p_wk->p_monsno_buff == NULL");
                 }
-                BattleRecorderPokemonSearch_InitLetterWindow(p_wk);
+                p_work->p_monsno_buff = BattleRecorderPokemonSearch_CreateMonsList(
+                    p_work->pokedex, p_work->letter, p_work->monsno_table, &p_work->monsno_number, p_work->heap_id);
+                BattleRecorderPokemonSearch_InitList(p_work);
+            } else {
+                BattleRecorderPokemonSearch_ExitList(p_work);
+                if (p_work->p_monsno_buff != NULL) {
+                    GFL_HeapFree(p_work->p_monsno_buff);
+                    p_work->p_monsno_buff = NULL;
+                }
+                BattleRecorderPokemonSearch_InitLetterWindow(p_work);
             }
-            BattleRecorderFade_StartFade(p_wk->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+            BattleRecorderFade_StartFade(p_work->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                          BATTLE_RECORDER_FADE_DISPLAY_SUB, BATTLE_RECORDER_FADE_DIRECTION_IN);
-            p_wk->seq++;
+            p_work->seq++;
             break;
         case BATTLE_RECORDER_POKESEARCH_SEQUENCE_FADE_IN:
-            if (BattleRecorderFade_IsEnd(p_wk->fade)) {
-                p_wk->seq = p_wk->next_sequence;
+            if (BattleRecorderFade_IsEnd(p_work->fade)) {
+                p_work->seq = p_work->next_sequence;
             }
             break;
         case BATTLE_RECORDER_POKESEARCH_SEQUENCE_END_0:
-            p_wk->seq++;
+            p_work->seq++;
             break;
         case BATTLE_RECORDER_POKESEARCH_SEQUENCE_END_1:
-            p_wk->seq++;
+            p_work->seq++;
             break;
         case BATTLE_RECORDER_POKESEARCH_SEQUENCE_END_2:
-            p_wk->is_end = TRUE;
+            p_work->is_end = TRUE;
             break;
         }
     }
-    BattleRecorderPokemonSearch_PrintMain(p_wk);
+    BattleRecorderPokemonSearch_PrintMain(p_work);
 }
 
-BOOL BattleRecorderPokemonSearch_PrintMain(BrPokeSearch *p_wk) {
+BOOL BattleRecorderPokemonSearch_PrintMain(BrPokeSearch *p_work) {
     BOOL ret = TRUE;
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_POKESEARCH_LETTER_MAX; i++) {
-        if (p_wk->msgwin[i] != NULL) {
-            ret &= BattleRecorderMessageWindow_Main(p_wk->msgwin[i]);
+        if (p_work->msgwin[i] != NULL) {
+            ret &= BattleRecorderMessageWindow_Main(p_work->msgwin[i]);
         }
     }
-    return ret & PrintQueue_Main(p_wk->que);
+    return ret & PrintQueue_Main(p_work->que);
 }
 
-void BattleRecorderPokemonSearch_StartUp(BrPokeSearch *p_wk) {
-    BattleRecorderPokemonSearch_InitButton(p_wk);
-    BattleRecorderPokemonSearch_InitLetterWindow(p_wk);
-    p_wk->is_active = TRUE;
+void BattleRecorderPokemonSearch_StartUp(BrPokeSearch *p_work) {
+    BattleRecorderPokemonSearch_InitButton(p_work);
+    BattleRecorderPokemonSearch_InitLetterWindow(p_work);
+    p_work->is_active = TRUE;
 }
 
-void BattleRecorderPokemonSearch_CleanUp(BrPokeSearch *p_wk) {
-    p_wk->is_active = FALSE;
-    if (p_wk->mode == BATTLE_RECORDER_POKESEARCH_MODE_LIST) {
-        BattleRecorderPokemonSearch_ExitList(p_wk);
+void BattleRecorderPokemonSearch_CleanUp(BrPokeSearch *p_work) {
+    p_work->is_active = FALSE;
+    if (p_work->mode == BATTLE_RECORDER_POKESEARCH_MODE_LIST) {
+        BattleRecorderPokemonSearch_ExitList(p_work);
     } else {
-        BattleRecorderPokemonSearch_ExitLetterWindow(p_wk);
+        BattleRecorderPokemonSearch_ExitLetterWindow(p_work);
     }
-    BattleRecorderPokemonSearch_ExitButton(p_wk);
+    BattleRecorderPokemonSearch_ExitButton(p_work);
 }
 
 u32 BattleRecorderPokemonSearch_GetSelect(const BrPokeSearch *cp_work, u16 *species) {
@@ -288,114 +291,121 @@ u32 BattleRecorderPokemonSearch_GetSelect(const BrPokeSearch *cp_work, u16 *spec
     return BATTLE_RECORDER_POKESEARCH_SELECT_NONE;
 }
 
-static void BattleRecorderPokemonSearch_InitButton(BrPokeSearch *p_wk) {
-    Font *font = BattleRecorderResource_GetFont(p_wk->res);
-    MsgData *msg = BattleRecorderResource_GetMessageData(p_wk->res);
-    ClActorSetup setup;
+static void BattleRecorderPokemonSearch_InitButton(BrPokeSearch *p_work) {
+    Font *font = BattleRecorderResource_GetFont(p_work->res);
+    MsgData *msg = BattleRecorderResource_GetMessageData(p_work->res);
+    CellActorSetup setup;
     BattleRecorderResourceObjData obj;
     BOOL ret;
 
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     setup.x = 80;
     setup.y = 168;
     setup.sequence = 0;
     setup.priority = 1;
 
     // The back button
-    ret = BattleRecorderResource_GetObjData(p_wk->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S, &obj);
+    ret = BattleRecorderResource_GetObjData(p_work->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S, &obj);
     GFL_ASSERT(ret);
-    p_wk->btn = BattleRecorderButton_InitEx(&setup, 4, 96, 1, p_wk->unit, p_wk->bmpoam, font, msg, &obj, p_wk->heap_id);
+    p_work->btn =
+        BattleRecorderButton_InitEx(&setup, 4, 96, 1, p_work->unit, p_work->bmpoam, font, msg, &obj, p_work->heap_id);
 }
 
-static void BattleRecorderPokemonSearch_ExitButton(BrPokeSearch *p_wk) {
-    BattleRecorderButton_Exit(p_wk->btn);
+static void BattleRecorderPokemonSearch_ExitButton(BrPokeSearch *p_work) {
+    BattleRecorderButton_Exit(p_work->btn);
 }
 
-static void BattleRecorderPokemonSearch_InitLetterWindow(BrPokeSearch *p_wk) {
+static void BattleRecorderPokemonSearch_InitLetterWindow(BrPokeSearch *p_work) {
     Font *font;
     MsgData *msg;
     int i;
 
-    p_wk->mode = BATTLE_RECORDER_POKESEARCH_MODE_LETTER;
-    BattleRecorderResource_LoadBG(p_wk->res, BATTLE_RECORDER_POKESEARCH_BG_LETTER, p_wk->heap_id);
-    font = BattleRecorderResource_GetFont(p_wk->res);
-    msg = BattleRecorderResource_GetMessageData(p_wk->res);
+    p_work->mode = BATTLE_RECORDER_POKESEARCH_MODE_LETTER;
+    BattleRecorderResource_LoadBG(p_work->res, BATTLE_RECORDER_POKESEARCH_BG_LETTER, p_work->heap_id);
+    font = BattleRecorderResource_GetFont(p_work->res);
+    msg = BattleRecorderResource_GetMessageData(p_work->res);
 
     for (i = 0; i < BATTLE_RECORDER_POKESEARCH_LETTER_MAX; i++) {
         u8 x = 2 + (i % 5) * 6;
         u8 y = 4 + (i >= 5 ? 6 : 0);
         u16 color;
 
-        p_wk->msgwin[i] = BattleRecorderMessageWindow_Init(4, x, y, 4, 2, 14, p_wk->que, p_wk->heap_id);
-        color = p_wk->is_letter_seen[i] ? 0x3da0 : 0x2da0;
-        BattleRecorderMessageWindow_SetPosition(p_wk->msgwin[i], 0, 0, BATTLE_RECORDER_MSGWIN_POSITION_WH_CENTER);
-        BattleRecorderMessageWindow_Print(p_wk->msgwin[i], msg, 0x3a + i, font, color);
+        p_work->msgwin[i] = BattleRecorderMessageWindow_Init(4, x, y, 4, 2, 14, p_work->que, p_work->heap_id);
+        color = p_work->is_letter_seen[i] ? 0x3da0 : 0x2da0;
+        BattleRecorderMessageWindow_SetPosition(p_work->msgwin[i], 0, 0, BATTLE_RECORDER_MSGWIN_POSITION_WH_CENTER);
+        BattleRecorderMessageWindow_Print(p_work->msgwin[i], msg, 0x3a + i, font, color);
     }
 }
 
-static void BattleRecorderPokemonSearch_ExitLetterWindow(BrPokeSearch *p_wk) {
+static void BattleRecorderPokemonSearch_ExitLetterWindow(BrPokeSearch *p_work) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_POKESEARCH_LETTER_MAX; i++) {
-        BattleRecorderMessageWindow_Exit(p_wk->msgwin[i]);
-        p_wk->msgwin[i] = NULL;
+        BattleRecorderMessageWindow_Exit(p_work->msgwin[i]);
+        p_work->msgwin[i] = NULL;
     }
-    GFL_BGSysLoadScr(4);
-    BattleRecorderResource_UnloadBG(p_wk->res, BATTLE_RECORDER_POKESEARCH_BG_LETTER);
+    GFL_BGSystemLoadScript(4);
+    BattleRecorderResource_UnloadBG(p_work->res, BATTLE_RECORDER_POKESEARCH_BG_LETTER);
 }
 
-static void BattleRecorderPokemonSearch_InitList(BrPokeSearch *p_wk) {
+static void BattleRecorderPokemonSearch_InitList(BrPokeSearch *p_work) {
     BattleRecorderListParam param;
     StrBuf *buf;
     u32 i;
 
-    p_wk->mode = BATTLE_RECORDER_POKESEARCH_MODE_LIST;
-    BattleRecorderResource_LoadBG(p_wk->res, BATTLE_RECORDER_POKESEARCH_BG_LIST, p_wk->heap_id);
-    GFL_ASSERT(p_wk->p_list_data == NULL);
-    GFL_ASSERT(p_wk->p_list == NULL);
-
-    p_wk->p_list_data = ListMenuCore_CreateOptionList(p_wk->monsno_number, p_wk->heap_id);
-    buf = GFL_StrBufCreate(11, p_wk->heap_id);
-    for (i = 0; i < p_wk->monsno_number; i++) {
-        GFL_MsgDataLoadStrbuf(g_PMLSpeciesNamesResident, p_wk->p_monsno_buff[i], buf);
-        ListMenuCore_AppendStrBufOption(&p_wk->p_list_data[i], buf, p_wk->p_monsno_buff[i], p_wk->heap_id);
+    p_work->mode = BATTLE_RECORDER_POKESEARCH_MODE_LIST;
+    BattleRecorderResource_LoadBG(p_work->res, BATTLE_RECORDER_POKESEARCH_BG_LIST, p_work->heap_id);
+    // GFL_ASSERT written out: the game prints the names this code had before, for p_work (p_wk)
+    if (!(p_work->p_list_data == NULL)) {
+        GFL_DebugAssertFail("", 0, "p_wk->p_list_data == NULL");
     }
-    GFL_StrBufFree(buf);
+    // GFL_ASSERT written out: the game prints the names this code had before, for p_work (p_wk)
+    if (!(p_work->p_list == NULL)) {
+        GFL_DebugAssertFail("", 0, "p_wk->p_list == NULL");
+    }
+
+    p_work->p_list_data = ListMenuCore_CreateOptionList(p_work->monsno_number, p_work->heap_id);
+    buf = GFL_StringBufCreate(11, p_work->heap_id);
+    for (i = 0; i < p_work->monsno_number; i++) {
+        GFL_MessageDataLoadStringBuffer(g_PMLSpeciesNamesResident, p_work->p_monsno_buff[i], buf);
+        ListMenuCore_AppendStringBufOption(&p_work->p_list_data[i], buf, p_work->p_monsno_buff[i], p_work->heap_id);
+    }
+    GFL_StringBufFree(buf);
 
     param = sc_pokesearch_list_param;
-    param.cp_list = (const BattleRecorderListItem *)p_wk->p_list_data;
-    param.list_max = p_wk->monsno_number;
-    param.res = p_wk->res;
-    param.unit = p_wk->unit;
-    param.ballCursor = p_wk->ball_main;
-    param.ballDecide = p_wk->ball_sub;
-    p_wk->p_list = BattleRecorderList_Init(&param, p_wk->heap_id);
+    param.cp_list = (const BattleRecorderListItem *)p_work->p_list_data;
+    param.list_max = p_work->monsno_number;
+    param.res = p_work->res;
+    param.unit = p_work->unit;
+    param.ballCursor = p_work->ball_main;
+    param.ballDecide = p_work->ball_sub;
+    p_work->p_list = BattleRecorderList_Init(&param, p_work->heap_id);
 }
 
-static void BattleRecorderPokemonSearch_ExitList(BrPokeSearch *p_wk) {
-    BattleRecorderList_Exit(p_wk->p_list);
-    p_wk->p_list = NULL;
-    ListMenuCore_FreeOptionList(p_wk->p_list_data);
-    p_wk->p_list_data = NULL;
-    BattleRecorderResource_UnloadBG(p_wk->res, BATTLE_RECORDER_POKESEARCH_BG_LIST);
+static void BattleRecorderPokemonSearch_ExitList(BrPokeSearch *p_work) {
+    BattleRecorderList_Exit(p_work->p_list);
+    p_work->p_list = NULL;
+    ListMenuCore_FreeOptionList(p_work->p_list_data);
+    p_work->p_list_data = NULL;
+    BattleRecorderResource_UnloadBG(p_work->res, BATTLE_RECORDER_POKESEARCH_BG_LIST);
 }
 
-static u32 BattleRecorderPokemonSearch_CheckTouch(BrPokeSearch *p_wk) {
+static u32 BattleRecorderPokemonSearch_CheckTouch(BrPokeSearch *p_work) {
     s32 letter = GFL_HIDGetTouchPressedRect(sc_pokesearch_touch_rects);
 
     if (letter != TOUCH_RECT_NONE) {
-        if (p_wk->is_letter_seen[letter]) {
+        if (p_work->is_letter_seen[letter]) {
             u32 x, y;
             BattleRecorderPoint pos;
 
             GFL_HIDGetTouchPressedPoint(&x, &y);
             pos.x = x;
             pos.y = y;
-            BattleRecorderBallEffect_Start(p_wk->ball_sub, BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
-            GFL_SndSEPlay(0x703);
+            BattleRecorderBallEffect_Start(p_work->ball_sub, BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
+            GFL_SoundSEPlay(0x703);
             return letter;
         }
-        GFL_SndSEPlay(0x704);
+        GFL_SoundSEPlay(0x704);
     }
     return BATTLE_RECORDER_POKESEARCH_LETTER_NONE;
 }
@@ -406,7 +416,7 @@ static BOOL BattleRecorderPokemonSearch_IsLetterSeen(PokeDexSave *pokedex, unsig
     BOOL ret = FALSE;
 
     for (i = sc_pokesearch_letter_index[letter]; i < end; i++) {
-        if (PokeDex_IsSeen(pokedex, table[i])) {
+        if (PokemonDex_IsSeen(pokedex, table[i])) {
             ret = TRUE;
         }
     }
@@ -422,7 +432,7 @@ static u16 *BattleRecorderPokemonSearch_CreateMonsList(PokeDexSave *pokedex, uns
     u32 start = sc_pokesearch_letter_index[letter];
 
     for (i = start; i < end; i++) {
-        if (PokeDex_IsSeen(pokedex, table[i])) {
+        if (PokemonDex_IsSeen(pokedex, table[i])) {
             count++;
         }
     }
@@ -433,7 +443,7 @@ static u16 *BattleRecorderPokemonSearch_CreateMonsList(PokeDexSave *pokedex, uns
     {
         u32 n = 0;
         for (i = start; i < end; i++) {
-            if (PokeDex_IsSeen(pokedex, table[i])) {
+            if (PokemonDex_IsSeen(pokedex, table[i])) {
                 buff[n] = table[i];
                 n++;
             }
@@ -449,7 +459,7 @@ static u16 *BattleRecorderPokemonSearch_CreateMonsList(PokeDexSave *pokedex, uns
 static u16 *BattleRecorderPokemonSearch_LoadMonsTable(HeapID heapId, u32 *num) {
     u32 size;
     u16 *table =
-        GFL_ArcSysReadHeapNewLZGetLen(ARCID_POKEDEX_DATA, BATTLE_RECORDER_POKESEARCH_ARC_FILE, FALSE, heapId, &size);
+        GFL_ArcSystemReadHeapNewLZGetLen(ARCID_POKEDEX_DATA, BATTLE_RECORDER_POKESEARCH_ARC_FILE, FALSE, heapId, &size);
 
     *num = size / sizeof(u16);
     return table;

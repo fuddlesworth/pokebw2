@@ -19,10 +19,10 @@ void ResetMailData(MailData *mail) {
     mail->region = region;
     mail->gameVersion = game_version;
     mail->design = 0xff;
-    MIi_CpuClear16(GFL_StrBufGetTerminator(), mail->trainerName, sizeof(mail->trainerName));
+    MIi_CpuClear16(GFL_StringBufGetTerminator(), mail->trainerName, sizeof(mail->trainerName));
     mail->stampWord = 0xffff;
     for (i = 0; i < 3; i++) {
-        PMSData_Clear(&mail->message[i]);
+        EasyChatData_Clear(&mail->message[i]);
     }
 }
 
@@ -39,7 +39,7 @@ MailData *CreateMailData(HeapID heapId) {
     return mail;
 }
 
-void copyMailMsg(const MailData *src, MailData *dest) {
+void copyMailMessage(const MailData *src, MailData *dest) {
     MI_CpuCopy8(src, dest, sizeof(MailData));
 }
 
@@ -105,7 +105,7 @@ PMSData *MailData_GetMessage(MailData *mail, u8 index) {
 
 void MailData_SetMessage(MailData *mail, const PMSData *src, u8 index) {
     if (index < 3) {
-        PMSData_Copy(&mail->message[index], src);
+        EasyChatData_Copy(&mail->message[index], src);
     }
 }
 
@@ -141,7 +141,7 @@ void MailBox_SetMail(MailData *mails, u32 box, u32 index, const MailData *src) {
     MailData *mail = MailBox_GetMail(mails, box, index);
 
     if (mail != NULL) {
-        copyMailMsg(src, mail);
+        copyMailMessage(src, mail);
     }
 }
 
@@ -150,7 +150,7 @@ MailData *MailBox_CopyMail(MailData *mails, u32 box, u32 index, HeapID heapId) {
     MailData *copy = CreateMailData(heapId);
 
     if (mail != NULL) {
-        copyMailMsg(mail, copy);
+        copyMailMessage(mail, copy);
     }
     return copy;
 }

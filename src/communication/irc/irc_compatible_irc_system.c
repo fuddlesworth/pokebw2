@@ -512,11 +512,11 @@ void CompatibleIrcSystem_BuildProfile(GameSystem *gsys, CompatibleIrcProfile *pr
     PlayerInfo_Copy(trainer, &profile->trainer);
     party = GameData_GetParty(gameData);
     isFourteenth = FALSE;
-    pkm = PokeParty_GetPkm(party, 0);
-    profile->species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    profile->form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-    profile->sex = PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
-    profile->isEgg = PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL);
+    pkm = PokemonParty_GetPkm(party, 0);
+    profile->species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    profile->form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    profile->sex = PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
+    profile->isEgg = PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL);
     RTC_GetCachedDate(&date);
     if (date.day == 14) {
         isFourteenth = TRUE;

@@ -17,7 +17,7 @@ typedef struct {
     GameRecords *records;
 } WifiBattleMatchPlayers;
 
-// How the battle wrapper ended, separate from BtlSetup.result. ERROR also covers the BTL_RESULT_6 wait timeout.
+// How the battle wrapper ended, separate from BtlSetup.result. ERROR also covers the BATTLE_RESULT_6 wait timeout.
 enum {
     WIFIBATTLEMATCH_BATTLE_RESULT_FINISHED = 0,
     WIFIBATTLEMATCH_BATTLE_RESULT_IRC_ERROR = 1,

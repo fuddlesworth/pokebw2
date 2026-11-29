@@ -98,7 +98,7 @@ static void InfraredCheck_RecvByte(IrTransfer *transfer) {
     transfer->recv++;
 }
 
-BOOL IrCheck_IsGenuineCard(void) {
+BOOL InfraredCheck_IsGenuineCard(void) {
     InfraredCheck_ReadId();
     if (InfraredCheck_ReadId() == IR_ID) {
         return TRUE;

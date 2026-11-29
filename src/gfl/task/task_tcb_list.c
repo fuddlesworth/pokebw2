@@ -105,7 +105,7 @@ static void GFL_TCBExManagerInitTasks(TCBExManager *manager) {
     }
 }
 
-TCBExManager *GFL_TCBExMgrCreate(HeapID heapId, HeapID dataHeapId, u32 count, u32 dataSize) {
+TCBExManager *GFL_TCBExManagerCreate(HeapID heapId, HeapID dataHeapId, u32 count, u32 dataSize) {
     TCBExManager *manager = GFL_HeapAllocate(heapId, sizeof(TCBExManager), FALSE, "tcbl.c", 199);
 
     manager->count = count;
@@ -122,7 +122,7 @@ TCBExManager *GFL_TCBExMgrCreate(HeapID heapId, HeapID dataHeapId, u32 count, u3
     return manager;
 }
 
-void GFL_TCBExMgrUpdate(TCBExManager *manager) {
+void GFL_TCBExManagerUpdate(TCBExManager *manager) {
     TCBEx *head = &manager->head;
 
     manager->current = head->next;
@@ -141,12 +141,12 @@ void GFL_TCBExMgrUpdate(TCBExManager *manager) {
     manager->current = NULL;
 }
 
-void GFL_TCBExMgrFree(TCBExManager *manager) {
+void GFL_TCBExManagerFree(TCBExManager *manager) {
     GFL_HeapFree(manager->tasks);
     GFL_HeapFree(manager);
 }
 
-void GFL_TCBExMgrFreeTasks(TCBExManager *manager) {
+void GFL_TCBExManagerFreeTasks(TCBExManager *manager) {
     TCBEx *head = &manager->head;
 
     manager->current = head->next;
@@ -167,7 +167,7 @@ void GFL_TCBExRequestEnd(TCBEx *task) {
     }
 }
 
-TCBEx *GFL_TCBExMgrAddTask(TCBExManager *manager, TCBExFunction func, u32 dataSize, u32 priority) {
+TCBEx *GFL_TCBExManagerAddTask(TCBExManager *manager, TCBExFunction func, u32 dataSize, u32 priority) {
     TCBEx *task;
     TCBEx *it;
     TCBEx *head = &manager->head;

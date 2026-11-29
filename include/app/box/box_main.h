@@ -312,7 +312,7 @@ struct Box2SysWork {
     u8 searchButtonState;
     u8 padding23;
     u32 currentReceivePosition;
-    int nextSeq;
+    int nextSequence;
     Box2AppWork *app;
     Box2SearchParam search;
 };
@@ -370,7 +370,7 @@ typedef struct {
     Box2PokemonMoveData data[BOX2_POKEMON_MOVE_MAX];
     u16 cnt;
     u16 mode;
-    u32 getPos;
+    u32 getPosition;
     u32 putPosition;
     // Where the Pokémon was dropped
     u32 setPosition;
@@ -469,7 +469,7 @@ typedef struct {
     u8 anm;
     u8 previousAnim;
     u8 startPos;
-    u8 endPos;
+    u8 endPosition;
 } Box2RangeSelect;
 
 struct Box2AppWork {
@@ -508,7 +508,7 @@ struct Box2AppWork {
     u8 trayIconChar[BOX2_TRAY_MAX][0x400];
     CellActorUnit *clunit;
     CellActor *actors[BOX2_ACTOR_MAX];
-    u32 chrRes[BOX2_CHAR_RESOURCE_MAX];
+    u32 characterResource[BOX2_CHAR_RESOURCE_MAX];
     u8 unkA2E0[0x204];
     u32 palRes[BOX2_PALETTE_RESOURCE_MAX];
     u32 cellRes[BOX2_CELL_RESOURCE_MAX];
@@ -545,7 +545,7 @@ struct Box2AppWork {
     int wait;
     // The work of the current sequence, such as a Box2PokemonFreeWork
     void *subWork;
-    int subSeq;
+    int subSequence;
     int msgNextSeq;
     u8 rangeFlags[30];
     u8 rangeWidth;
@@ -565,7 +565,7 @@ void Box2Main_VFunctionSet(Box2AppWork *app, Box2VFunction func);
 void Box2Main_VFunctionRequest(Box2AppWork *app, Box2VFunction func);
 void Box2Main_VFunctionRequestSet(Box2AppWork *app);
 void Box2Main_InitVramBanks(void);
-const BGSysVRAMConfig *Box2Main_GetVramBanks(void);
+const BGSystemVRAMConfig *Box2Main_GetVramBanks(void);
 void Box2Main_InitBg(Box2SysWork *syswk);
 void Box2Main_ExitBg(Box2SysWork *syswk);
 void Box2Main_LoadBgGraphics(Box2SysWork *syswk);
@@ -606,7 +606,7 @@ void Box2Main_RecalcPartyStats(Box2SysWork *syswk, u32 pos);
 void Box2Main_InitDexData(Box2SysWork *syswk);
 void Box2Main_ExitDexData(Box2SysWork *syswk);
 BOOL Box2Main_IsSpeciesSendable(Box2SysWork *syswk, u32 pos);
-BOOL Box2Main_PokemonItemMoveCheck(Box2SysWork *syswk, u32 getPos, u32 putPosition);
+BOOL Box2Main_PokemonItemMoveCheck(Box2SysWork *syswk, u32 getPosition, u32 putPosition);
 void Box2Main_PokemonFreeCreate(Box2SysWork *syswk);
 void Box2Main_PokemonFreeExit(Box2SysWork *syswk);
 BOOL Box2Main_PokemonFreeMoveCheck(Box2SysWork *syswk);

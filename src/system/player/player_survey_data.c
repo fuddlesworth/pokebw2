@@ -4,7 +4,7 @@
 
 // The tables of the passerby survey's questions: the messages of their answers, and where the answers are kept in
 // the save, which survey_savedata.c and the trainer's game info read. The ROM has no string for the file, so the name
-// is a guess. GetSurveyAnswerMsgID and GetSurveyAnswerMsgIDCount are swan's names.
+// is a guess. GetSurveyAnswerMessageID and GetSurveyAnswerMessageIDCount are swan's names.
 
 #define SURVEY_ANSWER_MAX 17
 
@@ -93,11 +93,11 @@ static const u8 sAnswerMessageIds[SURVEY_QUESTION_COUNT][SURVEY_ANSWER_MAX] = {
     { 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145 },
 };
 
-u16 GetSurveyAnswerMsgID(int question, int answer) {
+u16 GetSurveyAnswerMessageID(int question, int answer) {
     return sAnswerMessageIds[question][answer];
 }
 
-int GetSurveyAnswerMsgIDCount(int question) {
+int GetSurveyAnswerMessageIDCount(int question) {
     if (question > SURVEY_QUESTION_COUNT - 1) {
         return 0;
     }

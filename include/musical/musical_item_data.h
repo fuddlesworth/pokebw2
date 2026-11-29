@@ -32,18 +32,18 @@ enum {
 
 // The kinds of prop, which the category messages are named after; the second of the ears and of the arms is its own
 enum {
-    DUP_FITTING_CATEGORY_EAR,
-    DUP_FITTING_CATEGORY_EAR_2,
-    DUP_FITTING_CATEGORY_HEAD,
-    DUP_FITTING_CATEGORY_FACE,
-    DUP_FITTING_CATEGORY_BODY,
-    DUP_FITTING_CATEGORY_WAIST,
-    DUP_FITTING_CATEGORY_ARM,
-    DUP_FITTING_CATEGORY_ARM_2,
+    DRESS_UP_FITTING_CATEGORY_EAR,
+    DRESS_UP_FITTING_CATEGORY_EAR_2,
+    DRESS_UP_FITTING_CATEGORY_HEAD,
+    DRESS_UP_FITTING_CATEGORY_FACE,
+    DRESS_UP_FITTING_CATEGORY_BODY,
+    DRESS_UP_FITTING_CATEGORY_WAIST,
+    DRESS_UP_FITTING_CATEGORY_ARM,
+    DRESS_UP_FITTING_CATEGORY_ARM_2,
 };
 
 // The category that shows the props in the order they are kept in
-#define DUP_FITTING_CATEGORY_ORIGINAL 8
+#define DRESS_UP_FITTING_CATEGORY_ORIGINAL 8
 
 // The kinds of prop, which the program gives points for and which each bring their own audience: the four words of
 // musical_info_words.txt that MusicalInfoWords_Text_Cool starts, and none, which a show with no points of a kind has
@@ -80,11 +80,11 @@ typedef struct {
 
 MusItemData *MusicalItemData_Init(HeapID heapId);
 void MusicalItemData_Free(MusItemData *items);
-MusicalItemData *MusItemData_GetItem(MusItemData *items, u16 itemId);
+MusicalItemData *MusicalItemData_GetItem(MusItemData *items, u16 itemId);
 // The prop's offset from where it is worn, x then y
 void MusicalItemData_GetOffset(MusicalItemData *item, s32 *offset);
 // The BillboardActor size of its texture
-u32 MusItemData_GetTexSize(MusicalItemData *item);
+u32 MusicalItemData_GetTexSize(MusicalItemData *item);
 // Whether the prop can be worn at a position, by its flags
 BOOL MusicalItemData_CanEquipAtPosition(MusicalItemData *item, s32 pos);
 BOOL MusicalItemData_CanEquipInGroup(MusicalItemData *item, s32 group);
@@ -93,10 +93,10 @@ BOOL MusicalItemData_IsCategoryOfGroup(MusicalItemData *item, s32 group);
 // Whether it selects the lower numeric draw depth or follows a mirrored marker
 BOOL MusicalItemData_UsesLowerDrawDepth(MusicalItemData *item);
 BOOL MusicalItemData_UsesMarkerFlip(MusicalItemData *item);
-s32 MusItemData_GetPosGroup(s32 pos);
+s32 MusicalItemData_GetPositionGroup(s32 pos);
 u32 MusicalItemData_GetKind(MusItemData *items, u16 itemId);
 // The kind of a prop's effect when it is used
 u8 MusicalItemData_GetEffect(MusItemData *items, u16 itemId);
-u8 MusItemData_GetCategory(MusItemData *items, u16 itemId);
+u8 MusicalItemData_GetCategory(MusItemData *items, u16 itemId);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_ITEM_DATA_H

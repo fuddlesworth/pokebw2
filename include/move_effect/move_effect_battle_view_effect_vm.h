@@ -13,13 +13,13 @@
 // What btlv_effect.c tells BattleViewEffectVM_Start of the effect, 0x10 bytes; BattleViewEffectVMParam_Clear clears it.
 // The scripts read the fields as their variables 9 to 15
 typedef struct {
-    u8 target;    // 0x0  the move's MOVE_TARGET_*
-    u8 variant;   // 0x1  which of the script's variants runs, the turn of a two-turn move
-    u8 param2;    // 0x2  the effect VM's second script parameter
-    u8 shakes;    // 0x3  a thrown ball's, from SC_BALL_THROW
-    u32 caught;   // 0x4  the same
-    u32 critical; // 0x8  the same: a critical capture
-    u16 itemNo;   // 0xc  the ball the ball effects show
+    u8 target;      // 0x0  the move's MOVE_TARGET_*
+    u8 variant;     // 0x1  which of the script's variants runs, the turn of a two-turn move
+    u8 param2;      // 0x2  the effect VM's second script parameter
+    u8 shakes;      // 0x3  a thrown ball's, from SC_BALL_THROW
+    u32 caught;     // 0x4  the same
+    u32 critical;   // 0x8  the same: a critical capture
+    u16 itemNumber; // 0xc  the ball the ball effects show
 } BattleViewEffectVMParam;
 
 VM *BattleViewEffectVM_Create(TCBManager *tcbManager, HeapID heapId);
@@ -28,7 +28,7 @@ void BattleViewEffectVM_Delete(VM *vm);
 void BattleViewEffectVM_Start(VM *vm, u32 attacker, u32 defender, u16 move, BattleViewEffectVMParam *param);
 void BattleViewEffectVM_Stop(VM *vm);
 void BattleViewEffectVM_Resume(VM *vm);
-s32 BtlvEffvm_GetScriptKind(VM *vm);
+s32 BattleViewEffectVM_GetScriptKind(VM *vm);
 void BattleViewEffectVMParam_Clear(BattleViewEffectVMParam *param);
 // PlaySE's arguments; the modulation's depth and speed are capped at 255
 void BattleViewEffectVM_PlaySEAt(VM *vm, u32 se, u32 player, u32 pan, int pitch, int volume, int modDepth, int modSpeed,

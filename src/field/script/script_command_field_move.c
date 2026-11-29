@@ -36,7 +36,7 @@ BOOL ScriptCommand_FieldMove_CallSurf(VM *vm, FieldScriptEnv *env) {
 
     field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
     player = Field_GetPlayer(field);
-    direction = GetActorFaceDir(FieldPlayer_GetActor(player));
+    direction = GetActorFaceDirection(FieldPlayer_GetActor(player));
     mapper = Field_GetG3DMapper(field);
     heapId = FieldScriptEnv_GetHeapID(env);
     FieldPlayer_GetWPositionInDirection(player, direction, &position);
@@ -67,7 +67,7 @@ BOOL ScriptCommand_FieldMove_CallWaterfall(VM *vm, FieldScriptEnv *env) {
 
     heapId = FieldScriptEnv_GetHeapID(env);
     player = Field_GetPlayer(GSYS_GetField(FieldScriptEnv_GetGameSystem(env)));
-    direction = FieldPlayer_GetFaceDir(player);
+    direction = FieldPlayer_GetFaceDirection(player);
     param = ScriptReadAny(vm, env);
     tcb = FieldWaterfallTCB_Create(player, direction, param, heapId);
     FieldScriptEnv_SetPlayerGridEventTCB(env, tcb);

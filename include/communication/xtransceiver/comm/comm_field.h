@@ -46,6 +46,6 @@ struct CommXtransceiverFieldParam {
 extern const GameProcFunctions COMM_XTRANSCEIVER_FIELD_PROC_FUNCTIONS;
 
 // The index of the friend who calls, or -1
-int WihDwc_FindFriendInvite(WifiList *wifiList);
+int WirelessScanDwc_FindFriendInvite(WifiList *wifiList);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_COMM_COMM_FIELD_H

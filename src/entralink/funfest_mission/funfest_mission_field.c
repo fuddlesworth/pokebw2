@@ -32,7 +32,7 @@ static const FestMissionZone FUNFEST_MISSION_ZONES[10] = {
 
 static BOOL ListContains(u32 value, const u32 *list, int count);
 
-u16 FestMission_GetMissionZone(u16 zoneId) {
+u16 FunfestMission_GetMissionZone(u16 zoneId) {
     u32 i;
 
     for (i = 0; i < NELEMS(FUNFEST_MISSION_ZONES); i++) {
@@ -43,7 +43,7 @@ u16 FestMission_GetMissionZone(u16 zoneId) {
     return zoneId;
 }
 
-void FestMission_InitRand(u32 seed, int skip, MATHRandContext32 *rand) {
+void FunfestMission_InitRand(u32 seed, int skip, MATHRandContext32 *rand) {
     int i;
     u8 count;
 
@@ -55,7 +55,7 @@ void FestMission_InitRand(u32 seed, int skip, MATHRandContext32 *rand) {
 }
 
 // A random number below max that the list doesn't have
-u32 FestMission_RandExcluding(MATHRandContext32 *rand, u32 max, const u32 *list, int count) {
+u32 FunfestMission_RandExcluding(MATHRandContext32 *rand, u32 max, const u32 *list, int count) {
     u32 value;
 
     do {
@@ -65,16 +65,16 @@ u32 FestMission_RandExcluding(MATHRandContext32 *rand, u32 max, const u32 *list,
     return value;
 }
 
-void FestMission_OnZoneEnter(GameSystem *gsys, u16 zoneId) {
+void FunfestMission_OnZoneEnter(GameSystem *gsys, u16 zoneId) {
     LinkFestival *festival = GSYS_GetLinkFestival(gsys);
     FestMissionWork *work = LinkFestival_GetMissionWork(festival);
     FestMissionConfig *config;
 
     OS_GetTick();
-    if (getStatusOfFesMission(festival) == 0) {
+    if (getStatusOfFunfestMission(festival) == 0) {
         return;
     }
-    config = GetFestMissionCfg(festival);
+    config = GetFunfestMissionCfg(festival);
     switch (config->header.kind) {
     case MISSION_SPARKLE:
         FunfestSparklePlace_OnZoneEnter(&work->sparkle, gsys, festival, config, zoneId);

@@ -83,33 +83,33 @@ static BOOL SubwayMap_Init(GameProc *proc, u32 *state, void *param, void *work) 
     wk->graphic = SubwayMapGraphic_Create(1, wk->heapId);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, wk->heapId);
     wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
-    GFL_BGSysSetBGPriority(1, 1);
-    GFL_BGSysSetBGPriority(2, 0);
+    GFL_BGSystemSetBGPriority(1, 1);
+    GFL_BGSystemSetBGPriority(2, 0);
     wk->vblankTask = GFL_VBlankTCBAdd(SubwayMap_VBlank, wk, 1);
     SubwayMap_LoadGraphics(wk);
     G2S_BlendNone();
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_DispOn();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemDisableAllB();
     GXS_SetGraphicsMode(GX_BGMODE_0);
-    GFL_BGSysDisableBGsB();
+    GFL_BGSystemDisableBGsB();
     for (i = 0; i < NELEMS(sSubBGSetups); i++) {
-        GFL_BGSysCreateBG(sSubBGSetups[i].bg, &sSubBGSetups[i].setup, sSubBGSetups[i].mode);
-        GFL_BGSysClearBG(sSubBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sSubBGSetups[i].bg, sSubBGSetups[i].enabled);
+        GFL_BGSystemCreateBG(sSubBGSetups[i].bg, &sSubBGSetups[i].setup, sSubBGSetups[i].mode);
+        GFL_BGSystemClearBG(sSubBGSetups[i].bg);
+        GFL_BGSystemSetBGEnabled(sSubBGSetups[i].bg, sSubBGSetups[i].enabled);
     }
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     heapId = wk->heapId;
     palette = TRUE;
     if (wk->param->playerInfo->gender != GENDER_FEMALE) {
         palette = FALSE;
     }
-    arc = GFL_ArcSysCreateFileHandle(ARCID_C_GEAR, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_C_GEAR, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, palette, PALTYPE_SUB_BG, 0, 0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 2, BG_SUB_MAP, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 3, BG_SUB_MAP, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 2, BG_SUB_MAP, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 3, BG_SUB_MAP, 0, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
-    GFL_BGSysLoadScr(BG_SUB_MAP);
+    GFL_BGSystemLoadScript(BG_SUB_MAP);
     GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 0);
     GFL_NetSetIconScreen(FALSE, wk->heapId);
     return TRUE;
@@ -120,7 +120,7 @@ static BOOL SubwayMap_Exit(GameProc *proc, u32 *state, void *param, void *work) 
     int i;
 
     for (i = 0; i < NELEMS(sSubBGSetups); i++) {
-        GFL_BGSysReleaseBG(sSubBGSetups[i].bg);
+        GFL_BGSystemReleaseBG(sSubBGSetups[i].bg);
     }
     G2S_BlendNone();
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
@@ -181,15 +181,15 @@ static void SubwayMap_VBlank(TCB *tcb, void *data) {
 }
 
 static void SubwayMap_LoadGraphics(SubwayMapWork *work) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_SUBWAY_MAP, work->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_SUBWAY_MAP, work->heapId);
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, PALTYPE_MAIN_BG, 0, 0, work->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 1, BG_MAIN_MAP, 0, 0, FALSE, work->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 2, BG_MAIN_MAP, 0, 0, FALSE, work->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 3, BG_MAIN_STATIONS, 0, 0, FALSE, work->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 1, BG_MAIN_MAP, 0, 0, FALSE, work->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 2, BG_MAIN_MAP, 0, 0, FALSE, work->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 3, BG_MAIN_STATIONS, 0, 0, FALSE, work->heapId);
     GFL_ArcToolFree(arc);
-    GFL_BGSysLoadScr(BG_MAIN_MAP);
-    GFL_BGSysLoadScr(BG_MAIN_STATIONS);
+    GFL_BGSystemLoadScript(BG_MAIN_MAP);
+    GFL_BGSystemLoadScript(BG_MAIN_STATIONS);
 }
 
 static void SubwayMap_Unused(SubwayMapWork *work) {

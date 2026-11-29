@@ -128,7 +128,7 @@ int GdsWrapperResponse_GetBattleVideoList(GdsWrapperWork *gdsrap, POKE_NET_GDS_B
         // The header's number is the server's
         if (data[i].Data.Header.dataNumber != data[i].Code) {
             data[i].Data.Header.dataNumber = data[i].Code;
-            data[i].Data.Header.crc = getCRC16(&data[i].Data.Header, BATTLE_REC_HEADER_CRC_SIZE);
+            data[i].Data.Header.crc = getCRC16(&data[i].Data.Header, BATTLE_RECORD_HEADER_CRC_SIZE);
         }
         list[i] = data[i].Data;
     }
@@ -159,7 +159,7 @@ u32 GdsWrapperResponse_GetBattleVideo(GdsWrapperWork *gdsrap, BattleRecVideo **v
     // The header's number is the server's
     if (param->Data.header.dataNumber != param->Code) {
         param->Data.header.dataNumber = param->Code;
-        (*video)->header.crc = getCRC16(&(*video)->header, BATTLE_REC_HEADER_CRC_SIZE);
+        (*video)->header.crc = getCRC16(&(*video)->header, BATTLE_RECORD_HEADER_CRC_SIZE);
     }
     return param->Code;
 }

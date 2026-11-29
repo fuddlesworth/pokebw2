@@ -79,7 +79,7 @@ struct GdsWrapperSubProc {
     GdsWrapperCallback callback;
     u16 seq;
     // The step of the save of the video
-    u16 saveSeq;
+    u16 saveSequence;
     u32 padding8;
     GdsWrapperSubProcFunction func;
 };
@@ -120,7 +120,7 @@ struct GdsWrapperWork {
     u32 searchType;
     MsgData *msgData;
     WordSet *wordSet;
-    StrBuf *strBuf;
+    StrBuf *stringBuf;
     GdsWrapperSubProc sub;
     u8 padding400;
     // Frames to wait before the request is sent
@@ -143,7 +143,7 @@ struct GdsWrapperWork {
     u8 httpError;
     void *loginBuffer;
     // The nicknames of the video's Pokémon, kept while the video is uploaded with the species' names in their place
-    u16 nicknames[BATTLE_REC_HEADER_PKM_MAX][11];
+    u16 nicknames[BATTLE_RECORD_HEADER_PKM_MAX][11];
     BOOL nicknamesReplaced;
 };
 

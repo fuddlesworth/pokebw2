@@ -65,6 +65,6 @@ u8 getSlotNumber(RivalDataSave *data, u32 hollow);
 u8 getGroupNumber(RivalDataSave *data, u32 hollow);
 u8 getHollowGender(RivalDataSave *data, u32 hollow);
 void setHollowGender(RivalDataSave *data, u32 hollow, u16 gender);
-void setHollowNum(RivalDataSave *data, u8 num);
+void setHollowNumber(RivalDataSave *data, u8 num);
 
 #endif // POKEBW2_SYSTEM_SAVE_DATA_SAVE_DATA_MISC_H

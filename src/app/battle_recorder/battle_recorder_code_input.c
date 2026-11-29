@@ -28,7 +28,7 @@ BattleRecorderCodeInputWork *BattleRecorderCodeInput_Init(const BattleRecorderCo
     wk->heapId = heapId;
     wk->unit = param->unit;
     wk->font = BattleRecorderResource_GetFont(param->res);
-    wk->arc = GFL_ArcSysCreateFileHandle(ARCID_CODEIN, wk->heapId);
+    wk->arc = GFL_ArcSystemCreateFileHandle(ARCID_CODEIN, wk->heapId);
     BattleRecorderCodeInput_InitParam(wk);
     BattleRecorderCodeInput_InitButtons(wk);
     wk->vblankTask = GFL_VBlankTCBAdd(BattleRecorderCodeInput_VBlank, wk, 16);
@@ -65,7 +65,7 @@ BattleRecorderCodeInputParam *BattleRecorderCodeInputParam_Create(u32 heapId, u3
     param->unit = unit;
     param->res = res;
     param->length = length;
-    param->stringBuffer = GFL_StrBufCreate(length + 1, heapId);
+    param->stringBuffer = GFL_StringBufCreate(length + 1, heapId);
     param->ballEffect = ballEffect;
     for (; i < BATTLE_RECORDER_CODE_INPUT_BLOCK_COUNT; i++) {
         param->blocks[i] = blocks[i];
@@ -84,7 +84,7 @@ void BattleRecorderCodeInputParam_Free(BattleRecorderCodeInputParam *codeInput_p
     if (!(codeInput_param != NULL)) {
         GFL_DebugAssertFail("", 0, "codein_param != NULL");
     }
-    GFL_StrBufFree(codeInput_param->stringBuffer);
+    GFL_StringBufFree(codeInput_param->stringBuffer);
     GFL_HeapFree(codeInput_param);
 }
 

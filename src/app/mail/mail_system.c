@@ -111,7 +111,7 @@ static BOOL MailSystem_PhaseCancel(MailSystemWork *work);
 static void MailSystem_DisableAllBGs(void);
 static void MailSystem_VBlank(TCB *tcb, void *data);
 
-const GameProcFunctions MAILSYS_PROC_FUNCTIONS = {
+const GameProcFunctions MAIL_SYSTEM_PROC_FUNCTIONS = {
     MailSystem_ProcInit,
     MailSystem_ProcMain,
     MailSystem_ProcExit,
@@ -131,7 +131,7 @@ static const GameProcFunctions sMailSystemEasyChatInputProc = {
 
 // The VRAM banks of the screen, which mailview.c sets
 // clang-format off
-const BGSysVRAMConfig MailSystem_VRAMConfig = {
+const BGSystemVRAMConfig MailSystem_VRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,  GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_64_E,  GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,  GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_32K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -206,7 +206,7 @@ enum {
 BOOL MailSystem_ProcMain(GameProc *proc, u32 *state, void *param, void *workPtr) {
     MailParam *mailParam = param;
     MailProcWork *work = workPtr;
-    BOOL running = GFL_ProcMgrUpdate(work->procMgr);
+    BOOL running = GFL_ProcManagerUpdate(work->procMgr);
 
     switch (*state) {
     case STEP_START_EDIT:
@@ -251,14 +251,14 @@ BOOL MailSystem_ProcMain(GameProc *proc, u32 *state, void *param, void *workPtr)
         if (running == TRUE) {
             break;
         }
-        if (!PMSIParam_IsCanceled(work->easyChatInputParam)) {
+        if (!EasyChatInputParam_IsCanceled(work->easyChatInputParam)) {
             if (work->edit->selected < MAIL_WORD_COUNT) {
-                PMSIParam_GetSentence(work->easyChatInputParam, &work->edit->words[work->edit->selected]);
+                EasyChatInputParam_GetSentence(work->easyChatInputParam, &work->edit->words[work->edit->selected]);
             } else {
-                work->edit->word = PMSIParam_GetWord(work->easyChatInputParam);
+                work->edit->word = EasyChatInputParam_GetWord(work->easyChatInputParam);
             }
         }
-        PMSIParam_Free(work->easyChatInputParam);
+        EasyChatInputParam_Free(work->easyChatInputParam);
         GFL_OvlUnload(OVERLAY_ID(185));
         *state = STEP_START_EDIT;
         break;
@@ -281,24 +281,26 @@ BOOL MailSystem_ProcExit(GameProc *proc, u32 *state, void *param, void *workPtr)
 
 static void MailSystem_StartEasyChatInput(MailProcWork *work, MailParam *param) {
     if (work->edit->selected == MAIL_WORD_COUNT) {
-        PMSData_Clear(&work->sentence);
-        work->sentence.type = PMS_SENTENCE_TYPE_WORD_FORMAT;
+        EasyChatData_Clear(&work->sentence);
+        work->sentence.type = EASY_CHAT_SENTENCE_TYPE_WORD_FORMAT;
         work->sentence.id = 0;
         work->sentence.words[0] = work->edit->word;
-        work->easyChatInputParam = PMSIParam_Create(PMSI_MODE_WORD, 0, NULL, TRUE, param->save, work->heapId);
-        PMSIParam_SetWord(work->easyChatInputParam, work->edit->word);
-    } else if (work->edit->hasPreset[work->edit->selected] == TRUE) {
-        PMSData_Copy(&work->sentence, &work->edit->words[work->edit->selected]);
         work->easyChatInputParam =
-            PMSIParam_Create(PMSI_MODE_SENTENCE, 0, &work->sentence, TRUE, param->save, work->heapId);
+            EasyChatInputParam_Create(EASY_CHAT_INPUT_MODE_WORD, 0, NULL, TRUE, param->save, work->heapId);
+        EasyChatInputParam_SetWord(work->easyChatInputParam, work->edit->word);
+    } else if (work->edit->hasPreset[work->edit->selected] == TRUE) {
+        EasyChatData_Copy(&work->sentence, &work->edit->words[work->edit->selected]);
+        work->easyChatInputParam = EasyChatInputParam_Create(EASY_CHAT_INPUT_MODE_SENTENCE, 0, &work->sentence, TRUE,
+                                                             param->save, work->heapId);
     } else {
-        work->easyChatInputParam = PMSIParam_Create(PMSI_MODE_SENTENCE, 0, NULL, TRUE, param->save, work->heapId);
-        if (PMSData_IsNotEmpty(&work->edit->words[work->edit->selected])) {
-            PMSData_Copy(&work->sentence, &work->edit->words[work->edit->selected]);
+        work->easyChatInputParam =
+            EasyChatInputParam_Create(EASY_CHAT_INPUT_MODE_SENTENCE, 0, NULL, TRUE, param->save, work->heapId);
+        if (EasyChatData_IsNotEmpty(&work->edit->words[work->edit->selected])) {
+            EasyChatData_Copy(&work->sentence, &work->edit->words[work->edit->selected]);
         } else {
-            PMSData_Init(&work->sentence, 0);
+            EasyChatData_Init(&work->sentence, 0);
         }
-        PMSIParam_SetSentence(work->easyChatInputParam, &work->sentence);
+        EasyChatInputParam_SetSentence(work->easyChatInputParam, &work->sentence);
     }
 }
 
@@ -309,21 +311,21 @@ static MailEdit *MailSystem_CreateEdit(MailData *mail, u32 heapId) {
     MIi_CpuClearFast(0, edit, sizeof(MailEdit));
     edit->mode = 0;
     edit->trainerId = MailData_GetTrainerID(mail);
-    edit->name = GFL_StrBufCreate(16, heapId);
-    GFL_StrBufLoadString(edit->name, MailData_GetTrainerName(mail));
+    edit->name = GFL_StringBufCreate(16, heapId);
+    GFL_StringBufLoadString(edit->name, MailData_GetTrainerName(mail));
     edit->design = MailData_GetDesign(mail);
     edit->region = MailData_GetRegion(mail);
     edit->gameVersion = MailData_GetGameVersion(mail);
     edit->word = MailData_GetStampWord(mail);
     for (i = 0; i < MAIL_WORD_COUNT; i++) {
-        PMSData_Copy(&edit->words[i], MailData_GetMessage(mail, i));
+        EasyChatData_Copy(&edit->words[i], MailData_GetMessage(mail, i));
     }
     return edit;
 }
 
 static void MailSystem_FreeEdit(MailEdit *edit) {
     if (edit->name != NULL) {
-        GFL_StrBufFree(edit->name);
+        GFL_StringBufFree(edit->name);
     }
     GFL_HeapFree(edit);
 }
@@ -342,9 +344,10 @@ static void MailSystem_InitPresets(MailSystemWork *work, MailEdit *edit) {
     int i;
 
     for (i = 0; i < MAIL_WORD_COUNT; i++) {
-        if (!PMSData_IsNotEmpty(&edit->words[i]) && sMailSystemPresetSentences[edit->design][i] != MAIL_SENTENCE_NONE) {
-            PMSData_InitWithSentence(&edit->words[i], PMS_SENTENCE_TYPE_MAIL_TEMPLATES,
-                                     sMailSystemPresetSentences[edit->design][i]);
+        if (!EasyChatData_IsNotEmpty(&edit->words[i]) &&
+            sMailSystemPresetSentences[edit->design][i] != MAIL_SENTENCE_NONE) {
+            EasyChatData_InitWithSentence(&edit->words[i], EASY_CHAT_SENTENCE_TYPE_MAIL_TEMPLATES,
+                                          sMailSystemPresetSentences[edit->design][i]);
         }
         if (sMailSystemPresetSentences[edit->design][i] == MAIL_SENTENCE_NONE) {
             edit->hasPreset[i] = FALSE;
@@ -372,9 +375,9 @@ static BOOL MailSystem_EditInit(GameProc *proc, u32 *state, void *param, void *u
     work->textSpeed = TextSpeed_GetCurrentWait();
     MailSystem_InitPresets(work, work->edit);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
-    work->tcbEx = GFL_TCBExMgrCreate(work->heapId, work->heapId, 32, 32);
+    work->tcbEx = GFL_TCBExManagerCreate(work->heapId, work->heapId, 32, 32);
     work->keyMode = TRUE;
-    GFL_BGSysCreate(work->heapId);
+    GFL_BGSystemCreate(work->heapId);
     return TRUE;
 }
 
@@ -389,8 +392,8 @@ static BOOL MailSystem_EditExit(GameProc *proc, u32 *state, void *param, void *w
     MailSystemWork *work = workPtr;
     u32 heapId;
 
-    GFL_BGSysFree();
-    GFL_TCBExMgrFree(work->tcbEx);
+    GFL_BGSystemFree();
+    GFL_TCBExManagerFree(work->tcbEx);
     GFL_FontFree(work->font);
     heapId = work->heapId;
     GFL_ProcReleaseSubsystem(proc);
@@ -414,10 +417,10 @@ static BOOL MailSystem_Update(MailSystemWork *work) {
     case MAIL_SEQUENCE_LOAD:
         if (MailView_Load(work)) {
             work->vblankTask = GFL_VBlankTCBAdd(MailSystem_VBlank, work, 16);
-            GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+            GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
             killBrightnessEitherEngine(0);
             G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2, GX_PLANEMASK_BG3, 28, 4);
-            PaletteFade_StartFade(work->palFade, 5, 0xffff, -1, 16, 0, 0, GFL_VBlankGetTCBMgr());
+            PaletteFade_StartFade(work->palFade, 5, 0xffff, -1, 16, 0, 0, GFL_VBlankGetTCBManager());
             work->seq++;
         }
         break;
@@ -425,17 +428,17 @@ static BOOL MailSystem_Update(MailSystemWork *work) {
         if (PaletteFade_GetActiveMask(work->palFade) == 0) {
             work->seq++;
         }
-        PMSDraw_Main(work->pmsDraw);
+        EasyChatDraw_Main(work->easyChatDraw);
         break;
     case MAIL_SEQUENCE_PHASE:
         if (sMailSystemPhaseFuncs[work->phase](work) == TRUE) {
             work->seq++;
-            PaletteFade_StartFade(work->palFade, 5, 0xffff, -1, 0, 16, 0, GFL_VBlankGetTCBMgr());
+            PaletteFade_StartFade(work->palFade, 5, 0xffff, -1, 0, 16, 0, GFL_VBlankGetTCBManager());
         }
-        PMSDraw_Main(work->pmsDraw);
+        EasyChatDraw_Main(work->easyChatDraw);
         if (work->confirmButton != NULL) {
-            AppTaskMenuWin_Update(work->confirmButton);
-            AppTaskMenuWin_Update(work->cancelButton);
+            AppTaskMenuWindow_Update(work->confirmButton);
+            AppTaskMenuWindow_Update(work->cancelButton);
         }
         break;
     case MAIL_SEQUENCE_FADE_OUT:
@@ -446,7 +449,7 @@ static BOOL MailSystem_Update(MailSystemWork *work) {
             MailSystem_DisableAllBGs();
             work->seq++;
         }
-        PMSDraw_Main(work->pmsDraw);
+        EasyChatDraw_Main(work->easyChatDraw);
         break;
     case MAIL_SEQUENCE_UNLOAD:
         if (MailView_Unload(work)) {
@@ -454,14 +457,14 @@ static BOOL MailSystem_Update(MailSystemWork *work) {
         }
         break;
     }
-    if (work->clUnit != NULL) {
-        ClActSys_Draw();
+    if (work->cellUnit != NULL) {
+        CellActorSystem_Draw();
     }
     if (work->tcbMgr != NULL) {
-        GFL_TCBMgrUpdate(work->tcbMgr);
+        GFL_TCBManagerUpdate(work->tcbMgr);
     }
     if (work->tcbEx != NULL) {
-        GFL_TCBExMgrUpdate(work->tcbEx);
+        GFL_TCBExManagerUpdate(work->tcbEx);
     }
     if (work->printQueue != NULL) {
         PrintQueue_Main(work->printQueue);
@@ -491,10 +494,10 @@ static BOOL MailSystem_IsIncomplete(MailSystemWork *work) {
     }
     for (i = 0; i < MAIL_WORD_COUNT; i++) {
         if (sMailSystemPresetSentences[work->edit->design][i] != MAIL_SENTENCE_NONE) {
-            if (PMSData_IsComplete(&work->edit->words[i], HEAPID_MAIL_SCREEN)) {
+            if (EasyChatData_IsComplete(&work->edit->words[i], HEAPID_MAIL_SCREEN)) {
                 presetComplete++;
             }
-        } else if (PMSData_IsNotEmpty(&work->edit->words[i])) {
+        } else if (EasyChatData_IsNotEmpty(&work->edit->words[i])) {
             freeFilled++;
         }
     }
@@ -555,7 +558,7 @@ static BOOL MailSystem_PhaseView(MailSystemWork *work) {
     } else {
         return FALSE;
     }
-    GFL_SndSEPlay(SEQ_SE_DECIDE3);
+    GFL_SoundSEPlay(SEQ_SE_DECIDE3);
     return TRUE;
 }
 
@@ -565,29 +568,29 @@ static BOOL MailSystem_PhaseKeys(MailSystemWork *work) {
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
         if (work->cursor == MAIL_SYSTEM_KEY_CONFIRM) {
             if (MailSystem_IsIncomplete(work)) {
-                GFL_SndSEPlay(SEQ_SE_CANCEL1);
+                GFL_SoundSEPlay(SEQ_SE_CANCEL1);
                 work->phase = MAIL_PHASE_NOTICE;
                 return FALSE;
             }
             work->edit->mode = MAIL_EDIT_DONE;
-            GFL_SndSEPlay(SEQ_SE_DECIDE3);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE3);
             work->edit->selected = 0;
             work->edit->cursor = 0;
-            AppTaskMenuWin_SetFlashing(work->confirmButton, TRUE);
+            AppTaskMenuWindow_SetFlashing(work->confirmButton, TRUE);
             return TRUE;
         } else if (work->cursor == MAIL_SYSTEM_KEY_CANCEL) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             work->phase = MAIL_PHASE_CANCEL;
             return FALSE;
         } else {
             work->edit->selected = work->cursor;
             work->edit->mode = work->edit->selected;
             work->edit->cursor = work->savedCursor;
-            GFL_SndSEPlay(SEQ_SE_DECIDE2);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE2);
             return TRUE;
         }
     } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         work->cursor = MAIL_SYSTEM_KEY_CANCEL;
         work->blinkTarget = work->cursor;
         work->phase = MAIL_PHASE_CANCEL;
@@ -608,16 +611,16 @@ static BOOL MailSystem_PhaseKeys(MailSystemWork *work) {
     if (!moved) {
         return FALSE;
     }
-    GFL_SndSEPlay(SEQ_SE_DECIDE1);
+    GFL_SoundSEPlay(SEQ_SE_DECIDE1);
     if (work->cursor < MAIL_SYSTEM_KEY_CONFIRM) {
-        AppTaskMenuWin_SetActive(work->confirmButton, FALSE);
-        AppTaskMenuWin_SetActive(work->cancelButton, FALSE);
+        AppTaskMenuWindow_SetActive(work->confirmButton, FALSE);
+        AppTaskMenuWindow_SetActive(work->cancelButton, FALSE);
     } else if (work->cursor == MAIL_SYSTEM_KEY_CONFIRM) {
-        AppTaskMenuWin_SetActive(work->confirmButton, TRUE);
-        AppTaskMenuWin_SetActive(work->cancelButton, FALSE);
+        AppTaskMenuWindow_SetActive(work->confirmButton, TRUE);
+        AppTaskMenuWindow_SetActive(work->cancelButton, FALSE);
     } else if (work->cursor == MAIL_SYSTEM_KEY_CANCEL) {
-        AppTaskMenuWin_SetActive(work->confirmButton, FALSE);
-        AppTaskMenuWin_SetActive(work->cancelButton, TRUE);
+        AppTaskMenuWindow_SetActive(work->confirmButton, FALSE);
+        AppTaskMenuWindow_SetActive(work->cancelButton, TRUE);
     }
     work->blinkTarget = work->cursor;
     return FALSE;
@@ -630,27 +633,27 @@ static BOOL MailSystem_PhaseTouch(MailSystemWork *work) {
         return FALSE;
     }
     if (touched == MAIL_SYSTEM_TOUCH_CANCEL) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         work->phase = MAIL_PHASE_CANCEL;
         return FALSE;
     } else if (touched < MAIL_SYSTEM_TOUCH_CANCEL) {
         work->edit->selected = touched;
         work->edit->mode = work->edit->selected;
         work->edit->cursor = work->savedCursor;
-        GFL_SndSEPlay(SEQ_SE_DECIDE2);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE2);
         return TRUE;
     }
     if (MailSystem_IsIncomplete(work)) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         work->phase = MAIL_PHASE_NOTICE;
         return FALSE;
     }
     work->edit->mode = MAIL_EDIT_DONE;
-    GFL_SndSEPlay(SEQ_SE_DECIDE3);
+    GFL_SoundSEPlay(SEQ_SE_DECIDE3);
     work->edit->selected = 0;
     work->edit->cursor = 0;
-    AppTaskMenuWin_SetFlashing(work->confirmButton, TRUE);
-    AppTaskMenuWin_SetActive(work->cancelButton, FALSE);
+    AppTaskMenuWindow_SetFlashing(work->confirmButton, TRUE);
+    AppTaskMenuWindow_SetActive(work->cancelButton, FALSE);
     return TRUE;
 }
 
@@ -665,12 +668,12 @@ static BOOL MailSystem_PhaseWrite(MailSystemWork *work) {
 }
 
 static void MailSystem_ShowMessage(MailSystemWork *work, u32 messageId) {
-    BmpWin_DrawFrame(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE], WINFRAME_TRANSFER_NONE, 0xd, 4);
-    GFL_BitmapFill(BmpWin_GetBitmap(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE]), 0xff);
-    GFL_MsgDataLoadStrbuf(work->msgData, messageId, work->msgBuf);
-    work->printStream = PrintStream_Create(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE], 0, 0, work->msgBuf, work->font,
-                                           work->textSpeed, work->tcbEx, 4, work->heapId, 15);
-    BmpWin_TransferNow(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE]);
+    BmpWindow_DrawFrame(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE], WINFRAME_TRANSFER_NONE, 0xd, 4);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE]), 0xff);
+    GFL_MessageDataLoadStringBuffer(work->msgData, messageId, work->messageBuf);
+    work->printStream = PrintStream_Create(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE], 0, 0, work->messageBuf,
+                                           work->font, work->textSpeed, work->tcbEx, 4, work->heapId, 15);
+    BmpWindow_TransferNow(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE]);
 }
 
 enum {
@@ -682,33 +685,33 @@ enum {
 
 // Tells that the mail is not finished, once its button has flashed
 static BOOL MailSystem_PhaseNotice(MailSystemWork *work) {
-    switch (work->subSeq) {
+    switch (work->subSequence) {
     case STEP_FLASH_CONFIRM:
-        AppTaskMenuWin_SetFlashing(work->confirmButton, TRUE);
-        AppTaskMenuWin_SetActive(work->cancelButton, FALSE);
-        work->subSeq = STEP_WAIT_FLASH_CONFIRM;
+        AppTaskMenuWindow_SetFlashing(work->confirmButton, TRUE);
+        AppTaskMenuWindow_SetActive(work->cancelButton, FALSE);
+        work->subSequence = STEP_WAIT_FLASH_CONFIRM;
         break;
     case STEP_WAIT_FLASH_CONFIRM:
-        if (AppTaskMenuWin_IsFlashFinished(work->confirmButton)) {
-            AppTaskMenuWin_ResetFlash(work->confirmButton);
-            AppTaskMenuWin_SetActive(work->confirmButton, TRUE);
+        if (AppTaskMenuWindow_IsFlashFinished(work->confirmButton)) {
+            AppTaskMenuWindow_ResetFlash(work->confirmButton);
+            AppTaskMenuWindow_SetActive(work->confirmButton, TRUE);
             MailSystem_ShowMessage(work, MailView_Text_PleaseEnterPhraseWord);
-            work->subSeq = STEP_WAIT_NOTICE_KEY;
+            work->subSequence = STEP_WAIT_NOTICE_KEY;
         }
         break;
     case STEP_WAIT_NOTICE_KEY:
         if (PrintStream_GetState(work->printStream) == PRINT_STREAM_DONE) {
             if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) || GFL_HIDIsTouchPressed()) {
                 PrintStream_Delete(work->printStream);
-                work->subSeq = STEP_RESET_NOTICE;
+                work->subSequence = STEP_RESET_NOTICE;
             }
         }
         break;
     case STEP_RESET_NOTICE:
-        BmpWin_ClearFrame(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE], WINFRAME_TRANSFER_NONE);
-        BmpWin_ClearScreenNow(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE]);
+        BmpWindow_ClearFrame(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE], WINFRAME_TRANSFER_NONE);
+        BmpWindow_ClearScreenNow(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE]);
         MailSystem_ResetBlink(work);
-        work->subSeq = STEP_FLASH_CONFIRM;
+        work->subSequence = STEP_FLASH_CONFIRM;
         work->phase = work->initialPhase;
         break;
     }
@@ -718,24 +721,24 @@ static BOOL MailSystem_PhaseNotice(MailSystemWork *work) {
 static void MailSystem_OpenConfirmMenu(MailSystemWork *work) {
     AppTaskMenuInit init;
 
-    work->menuItems[MAIL_ANSWER_YES].str = GFL_MsgDataLoadStrbufNew(work->msgData, MailView_Text_Yes);
+    work->menuItems[MAIL_ANSWER_YES].str = GFL_MessageDataLoadStringBufferNew(work->msgData, MailView_Text_Yes);
     work->menuItems[MAIL_ANSWER_YES].color = PRINT_COLOR(14, 15, 3);
     work->menuItems[MAIL_ANSWER_YES].type = 0;
-    work->menuItems[MAIL_ANSWER_NUMBER].str = GFL_MsgDataLoadStrbufNew(work->msgData, MailView_Text_No);
+    work->menuItems[MAIL_ANSWER_NUMBER].str = GFL_MessageDataLoadStringBufferNew(work->msgData, MailView_Text_No);
     work->menuItems[MAIL_ANSWER_NUMBER].color = PRINT_COLOR(14, 15, 3);
     work->menuItems[MAIL_ANSWER_NUMBER].type = 0;
     init.heapId = work->heapId;
     init.itemCount = 2;
     init.items = work->menuItems;
-    init.posType = APP_TASKMENU_POS_TOP_LEFT;
+    init.positionType = APP_TASKMENU_POSITION_TOP_LEFT;
     init.x = 23;
     init.y = 6;
     init.width = 8;
     init.height = 3;
-    work->menu = AppTaskMenu_Create(&init, work->menuRes);
+    work->menu = AppTaskMenu_Create(&init, work->menuResource);
     PaletteFade_BlendBuffer(work->palFade, 0, 0, 0x30, 10, 0);
-    AppTaskMenuWin_ClearScreen(work->confirmButton);
-    AppTaskMenuWin_ClearScreen(work->cancelButton);
+    AppTaskMenuWindow_ClearScreen(work->confirmButton);
+    AppTaskMenuWindow_ClearScreen(work->cancelButton);
 }
 
 // The item picked in the confirm menu once it has flashed, or -1
@@ -743,10 +746,10 @@ static s32 MailSystem_GetMenuResult(MailSystemWork *work) {
     s32 result = -1;
 
     if (AppTaskMenu_IsFlashFinished(work->menu)) {
-        result = AppTaskMenu_GetCursorPos(work->menu);
+        result = AppTaskMenu_GetCursorPosition(work->menu);
         AppTaskMenu_Free(work->menu);
-        GFL_StrBufFree(work->menuItems[MAIL_ANSWER_YES].str);
-        GFL_StrBufFree(work->menuItems[MAIL_ANSWER_NUMBER].str);
+        GFL_StringBufFree(work->menuItems[MAIL_ANSWER_YES].str);
+        GFL_StringBufFree(work->menuItems[MAIL_ANSWER_NUMBER].str);
     }
     return result;
 }
@@ -762,15 +765,15 @@ enum {
 static BOOL MailSystem_PhaseCancel(MailSystemWork *work) {
     s32 result;
 
-    switch (work->subSeq) {
+    switch (work->subSequence) {
     case STEP_FLASH_CANCEL:
-        AppTaskMenuWin_SetActive(work->confirmButton, FALSE);
-        AppTaskMenuWin_SetFlashing(work->cancelButton, TRUE);
+        AppTaskMenuWindow_SetActive(work->confirmButton, FALSE);
+        AppTaskMenuWindow_SetFlashing(work->cancelButton, TRUE);
         break;
     case STEP_WAIT_FLASH_CANCEL:
-        if (AppTaskMenuWin_IsFlashFinished(work->cancelButton)) {
-            AppTaskMenuWin_ResetFlash(work->cancelButton);
-            AppTaskMenuWin_SetActive(work->cancelButton, TRUE);
+        if (AppTaskMenuWindow_IsFlashFinished(work->cancelButton)) {
+            AppTaskMenuWindow_ResetFlash(work->cancelButton);
+            AppTaskMenuWindow_SetActive(work->cancelButton, TRUE);
             work->confirming = TRUE;
             MailSystem_ShowMessage(work, MailView_Text_StopGivingPokemonMail);
             MailSystem_ResetBlink(work);
@@ -782,7 +785,7 @@ static BOOL MailSystem_PhaseCancel(MailSystemWork *work) {
         if (PrintStream_GetState(work->printStream) == PRINT_STREAM_DONE) {
             PrintStream_Delete(work->printStream);
             MailSystem_OpenConfirmMenu(work);
-            work->subSeq = STEP_WAIT_CANCEL_MENU;
+            work->subSequence = STEP_WAIT_CANCEL_MENU;
         }
         return FALSE;
     case STEP_WAIT_CANCEL_MENU:
@@ -791,9 +794,9 @@ static BOOL MailSystem_PhaseCancel(MailSystemWork *work) {
         if (result < 0) {
             return FALSE;
         }
-        BmpWin_ClearFrame(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE], WINFRAME_TRANSFER_NONE);
-        BmpWin_ClearScreenNow(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE]);
-        work->subSeq = STEP_FLASH_CANCEL;
+        BmpWindow_ClearFrame(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE], WINFRAME_TRANSFER_NONE);
+        BmpWindow_ClearScreenNow(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE]);
+        work->subSequence = STEP_FLASH_CANCEL;
         if (result == MAIL_ANSWER_YES) {
             work->edit->mode = MAIL_EDIT_CANCEL;
             work->phase = work->initialPhase;
@@ -802,28 +805,28 @@ static BOOL MailSystem_PhaseCancel(MailSystemWork *work) {
         work->phase = work->initialPhase;
         work->confirming = FALSE;
         PaletteFade_BlendBuffer(work->palFade, 0, 0, 0x30, 0, 0);
-        AppTaskMenuWin_FlushMap(work->confirmButton);
-        AppTaskMenuWin_FlushMap(work->cancelButton);
+        AppTaskMenuWindow_FlushMap(work->confirmButton);
+        AppTaskMenuWindow_FlushMap(work->cancelButton);
         return FALSE;
     }
-    work->subSeq++;
+    work->subSequence++;
     return FALSE;
 }
 
 static void MailSystem_DisableAllBGs(void) {
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG1, FALSE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG2, FALSE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG3, FALSE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, FALSE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG1, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG2, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG3, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG2, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG3, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG0, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG1, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG2, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG3, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
 }
 
 static void MailSystem_VBlank(TCB *tcb, void *data) {
@@ -832,8 +835,8 @@ static void MailSystem_VBlank(TCB *tcb, void *data) {
     if (work->palFade != NULL) {
         PaletteFade_Transfer(work->palFade);
     }
-    ClActSys_VBlank();
-    GFL_BGSysUpdate();
+    CellActorSystem_VBlank();
+    GFL_BGSystemUpdate();
     OS_SetIrqCheckFlag(OS_IE_V_BLANK);
 }
 

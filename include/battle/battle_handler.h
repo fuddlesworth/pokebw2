@@ -93,7 +93,7 @@ typedef struct {
 struct BattleMoveEffectState {
     // The move whose animation plays instead of the move's own, 0 for its own
     u16 animMove;
-    u8 pos1;
+    u8 position1;
     u8 pos2;
     u8 index;
     u8 enabled : 1;
@@ -124,8 +124,8 @@ typedef struct {
     u8 attack;
     u8 defense;
     u8 speed;
-    u8 spAttack;
-    u8 spDefense;
+    u8 specialAttack;
+    u8 specialDefense;
     u8 padding0B;
 } BattleFlowExpEntry;
 
@@ -366,7 +366,7 @@ struct BattleHandlerForceSwitchParam {
 struct BattleHandlerEffectAtPosParam {
     BattleHandlerHeader header;
     u16 effect;
-    u8 pos1;
+    u8 position1;
     u8 pos2;
     u16 reserve;
     u8 reserved;
@@ -386,8 +386,8 @@ struct BattleHandlerSetStatStageParam {
     u8 monIndex;
     u8 attack;
     u8 defense;
-    u8 spAttack;
-    u8 spDefense;
+    u8 specialAttack;
+    u8 specialDefense;
     u8 speed;
     u8 accuracy;
     u8 evasion;
@@ -398,8 +398,8 @@ struct BattleHandlerSetStatusParam {
     BattleHandlerHeader header;
     u16 attack;
     u16 defense;
-    u16 spAttack;
-    u16 spDefense;
+    u16 specialAttack;
+    u16 specialDefense;
     u16 speed;
     u8 monIndex;
     u8 setAttack : 1;

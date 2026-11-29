@@ -525,11 +525,11 @@ data_ov194_021c6388 kind:data(any) addr:0x021c6388
 data_ov194_021c6390 kind:data(any) addr:0x021c6390
 data_ov194_021c6398 kind:data(any) addr:0x021c6398
 POKEMON_TRADE_PROC_FUNCTIONS kind:data(any) addr:0x021c63a0
-POKEMONTRADE_IRCDEMO_PROC_FUNCTIONS kind:data(any) addr:0x021c63ac
+POKEMON_TRADE_IRCDEMO_PROC_FUNCTIONS kind:data(any) addr:0x021c63ac
 POKEMON_TRADE_GTS_WITHDRAW_PROC_FUNCTIONS kind:data(any) addr:0x021c63b8
-POKEMONTRADE_WIFICLUB_PROC_FUNCTIONS kind:data(any) addr:0x021c63c4
+POKEMON_TRADE_WIFICLUB_PROC_FUNCTIONS kind:data(any) addr:0x021c63c4
 POKEMON_TRADE_GTS_TRADE_PROC_FUNCTIONS kind:data(any) addr:0x021c63d0
-POKEMONTRADE_IRC_PROC_FUNCTIONS kind:data(any) addr:0x021c63dc
+POKEMON_TRADE_IRC_PROC_FUNCTIONS kind:data(any) addr:0x021c63dc
 data_ov194_021c63e8 kind:data(any) addr:0x021c63e8
 sSideButtonRects kind:data(any) addr:0x021c63f4
 POKEMON_TRADE_GTS_DEPOSIT_PROC_FUNCTIONS kind:data(any) addr:0x021c6400
@@ -589,7 +589,7 @@ data_ov194_021c6a10 kind:data(any) addr:0x021c6a10
 data_ov194_021c6a90 kind:data(any) addr:0x021c6a90
 data_ov194_021c6a98 kind:data(any) addr:0x021c6a98
 data_ov194_021c6aa4 kind:data(any) addr:0x021c6aa4
-sClActSetup kind:data(any) addr:0x021c6acc
+sCellActorSetup kind:data(any) addr:0x021c6acc
 sDemoCellActorSetup kind:data(any) addr:0x021c6ae8
 sLights kind:data(any) addr:0x021c6b04
 sLCDConfigs kind:data(any) addr:0x021c6b24

@@ -224,7 +224,7 @@ u32 RailActor_GetHitBitsDirection(FieldActor *actor, u16 dir, u32 *tile) {
     BOOL moved;
 
     RailUnit_GetRailPosition(rail->unit, &from);
-    moved = GetActorFaceDir(actor);
+    moved = GetActorFaceDirection(actor);
     if (moved == dir) {
         moved = RailUnit_PredictNextPosition(rail->unit, RailActor_ConvertDirection(dir), &to, NULL);
     } else {
@@ -246,7 +246,7 @@ static BOOL RailActor_CheckActorCollision(FieldActor *actor, const RailPosition 
     RailUnit *unit;
     fx32 radius;
 
-    FieldRailSystem_GetLocationPos(railSystem, pos, &target);
+    FieldRailSystem_GetLocationPosition(railSystem, pos, &target);
     radius = FX_Div(FieldRailSystem_GetUnitScale(railSystem), 0x4000);
     while (NextActor(mmSystem, &other, &index) == TRUE) {
         if (other == actor) {
@@ -273,11 +273,12 @@ static BOOL RailActor_CheckActorCollision(FieldActor *actor, const RailPosition 
     return FALSE;
 }
 
-FieldActor *FindActorByRailPos(MMSys *mmSystem, const RailPosition *pos, BOOL checkInit) {
-    return FindActorByRailPosExcluding(mmSystem, pos, checkInit, NULL);
+FieldActor *FindActorByRailPosition(MMSys *mmSystem, const RailPosition *pos, BOOL checkInit) {
+    return FindActorByRailPositionExcluding(mmSystem, pos, checkInit, NULL);
 }
 
-FieldActor *FindActorByRailPosExcluding(MMSys *mmSystem, const RailPosition *pos, BOOL checkInit, FieldActor *exclude) {
+FieldActor *FindActorByRailPositionExcluding(MMSys *mmSystem, const RailPosition *pos, BOOL checkInit,
+                                             FieldActor *exclude) {
     u32 index = 0;
     FieldRailSystem *railSystem;
     FieldActor *other;
@@ -286,7 +287,7 @@ FieldActor *FindActorByRailPosExcluding(MMSys *mmSystem, const RailPosition *pos
     fx32 radius;
 
     railSystem = FieldNoGridMapper_GetRailSystem(FieldActorSystem_GetNoGridMapper(mmSystem));
-    FieldRailSystem_GetLocationPos(railSystem, pos, &target);
+    FieldRailSystem_GetLocationPosition(railSystem, pos, &target);
     radius = FX_Div(FieldRailSystem_GetUnitScale(railSystem), 0x4000);
     while (NextActor(mmSystem, &other, &index) == TRUE) {
         RailPosition initRail;
@@ -303,13 +304,13 @@ FieldActor *FindActorByRailPosExcluding(MMSys *mmSystem, const RailPosition *pos
         }
         if (checkInit) {
             RailActor_GetNowLocation(other, &initRail);
-            FieldRailSystem_GetLocationPos(railSystem, &initRail, &otherPosition);
+            FieldRailSystem_GetLocationPosition(railSystem, &initRail, &otherPosition);
             if (FieldRailSystem_IsPositionNear(&target, &otherPosition, radius)) {
                 return other;
             }
         }
         GetActorRailPosition(other, &otherRail);
-        FieldRailSystem_GetLocationPos(railSystem, &otherRail, &otherPosition);
+        FieldRailSystem_GetLocationPosition(railSystem, &otherRail, &otherPosition);
         if (FieldRailSystem_IsPositionNear(&target, &otherPosition, radius)) {
             return other;
         }
@@ -322,20 +323,21 @@ BOOL RailActor_GetFrontLocation(FieldActor *actor, RailPosition *position) {
 
     FieldActorSystem_GetNoGridMapper(GetActorMModelSystem(actor));
     rail = RAIL_WORK(actor);
-    return RailUnit_PredictNextPosition(rail->unit, ConvDirToRailDir(GetActorFaceDir(actor)), position, NULL);
+    return RailUnit_PredictNextPosition(rail->unit, ConvDirectionToRailDirection(GetActorFaceDirection(actor)),
+                                        position, NULL);
 }
 
 BOOL GetActorRailPositionForDirection(FieldActor *actor, u16 dir, RailPosition *position) {
     FieldRailSystem *railSystem =
         FieldNoGridMapper_GetRailSystem(FieldActorSystem_GetNoGridMapper(GetActorMModelSystem(actor)));
-    u16 faceDir = GetActorFaceDir(actor);
+    u16 faceDir = GetActorFaceDirection(actor);
     ActorRailWork *rail = RAIL_WORK(actor);
 
     if (faceDir != dir) {
         GetActorRailPosition(actor, position);
-        return FieldRailSystem_TryStepLocation(railSystem, position, ConvDirToRailDir(dir), position);
+        return FieldRailSystem_TryStepLocation(railSystem, position, ConvDirectionToRailDirection(dir), position);
     }
-    return RailUnit_PredictNextPosition(rail->unit, ConvDirToRailDir(dir), position, NULL);
+    return RailUnit_PredictNextPosition(rail->unit, ConvDirectionToRailDirection(dir), position, NULL);
 }
 
 void RailActor_SetGridPositionByDirection(FieldActor *actor, u16 dir) {
@@ -345,10 +347,10 @@ void RailActor_SetGridPositionByDirection(FieldActor *actor, u16 dir) {
     VecFx32 pos;
 
     GetActorRailPosition(actor, &rail);
-    FieldRailSystem_StepLocation(railSystem, &rail, ConvDirToRailDir(dir), &pos);
-    SetActorInitialGPositionX(actor, GetGPosX(actor));
+    FieldRailSystem_StepLocation(railSystem, &rail, ConvDirectionToRailDirection(dir), &pos);
+    SetActorInitialGPositionX(actor, GetGPositionX(actor));
     SetActorInitialGPositionY(actor, FieldActor_GetGPositionY(actor));
-    SetActorInitialGPositionZ(actor, GetGPosZ(actor));
+    SetActorInitialGPositionZ(actor, GetGPositionZ(actor));
     SetActorGPositionX(actor, (pos.x >> 4) / 4096);
     SetActorGPositionY(actor, (pos.y >> 4) / 4096);
     SetActorGPositionZ(actor, (pos.z >> 4) / 4096);
@@ -356,7 +358,7 @@ void RailActor_SetGridPositionByDirection(FieldActor *actor, u16 dir) {
 
 void RailActor_GetDrawOffset(FieldActor *actor, VecFx16 *dest) {
     FieldActor_GetRailUnit(actor);
-    RailActor_GetDrawOffsetByDirection(actor, (u16)(u32)GetActorFaceDir(actor), dest);
+    RailActor_GetDrawOffsetByDirection(actor, (u16)(u32)GetActorFaceDirection(actor), dest);
 }
 
 void RailActor_GetDrawOffsetByDirection(FieldActor *actor, u32 dir, VecFx16 *dest) {
@@ -474,7 +476,7 @@ void RailActor_PatrolDelete(FieldActor *actor) {
 }
 
 static u32 RailActor_ConvertDirection(u32 dir) {
-    return ConvDirToRailDir(dir);
+    return ConvDirectionToRailDirection(dir);
 }
 
 static u32 RailActor_GetSpeedIndex(s32 speed) {
@@ -520,7 +522,7 @@ static BOOL RailActor_IsOutsideWalkArea(FieldActor *actor, s32 front, s32 side, 
         s32 min = side - width;
         s32 max = side + width;
 
-        if (min > pos->posSide || max < pos->posSide) {
+        if (min > pos->positionSide || max < pos->positionSide) {
             return TRUE;
         }
     }
@@ -528,7 +530,7 @@ static BOOL RailActor_IsOutsideWalkArea(FieldActor *actor, s32 front, s32 side, 
         s32 min = front - height;
         s32 max = front + height;
 
-        if (min > pos->posFront || max < pos->posFront) {
+        if (min > pos->positionFront || max < pos->positionFront) {
             return TRUE;
         }
     }
@@ -636,8 +638,8 @@ static void RailActorWalk_Init(FieldActor *actor, u32 dir) {
     work->state = RAIL_WALK_FACE;
     work->wait = 0;
     work->dir = dir;
-    work->front = pos.posFront;
-    work->side = pos.posSide;
+    work->front = pos.positionFront;
+    work->side = pos.positionSide;
     FieldActor_SetDrawStatus(actor, DRAW_STATUS_STOP);
     FieldActor_ClearMoving(actor);
 }
@@ -649,8 +651,8 @@ static void RailActorWalk_Update(FieldActor *actor) {
     case RAIL_WALK_FACE:
         FieldActor_ClearMoving(actor);
         FieldActor_ClearMoveEnd(actor);
-        FieldActor_SetLocalActionCommand(actor,
-                                         (u32)GetActionCommandForDirection((u32)GetActorFaceDir(actor), ACMD_FACE));
+        FieldActor_SetLocalActionCommand(
+            actor, (u32)GetActionCommandForDirection((u32)GetActorFaceDirection(actor), ACTION_COMMAND_FACE));
         work->state++;
         break;
     case RAIL_WALK_WAIT_FACE:
@@ -710,8 +712,8 @@ static void RailActorPatrol_Init(FieldActor *actor) {
     GetActorRailPosition(actor, &pos);
     work->state = RAIL_PATROL_FACE;
     work->reversed = 0;
-    work->front = pos.posFront;
-    work->side = pos.posSide;
+    work->front = pos.positionFront;
+    work->side = pos.positionSide;
     FieldActor_SetDrawStatus(actor, DRAW_STATUS_STOP);
     FieldActor_ClearMoving(actor);
 }
@@ -731,7 +733,7 @@ static void RailActorPatrol_Update(FieldActor *actor) {
     }
     case RAIL_PATROL_STEP: {
         u32 blocked;
-        u32 acmd;
+        u32 actionCommand;
         BOOL outside;
         BOOL otherComponent;
         u32 dir;
@@ -739,7 +741,7 @@ static void RailActorPatrol_Update(FieldActor *actor) {
         RailPosition next;
 
         GetActorRailPosition(actor, &current);
-        if (work->reversed != 0 && work->front == current.posFront && work->side == current.posSide) {
+        if (work->reversed != 0 && work->front == current.positionFront && work->side == current.positionSide) {
             ChangeActorDirection(actor, (u32)GetInverseDirection(GetActorMotionDirection(actor)));
             work->reversed = 0;
         }
@@ -757,11 +759,11 @@ static void RailActorPatrol_Update(FieldActor *actor) {
             blocked = RailActor_GetHitBitsDirectionNoAttribute(actor, dir);
             GetActorRailPositionForDirection(actor, dir, &next);
         }
-        acmd = ACTION_COMMAND_WALK_8F;
+        actionCommand = ACTION_COMMAND_WALK_8F;
         if (blocked) {
-            acmd = ACTION_COMMAND_STAY_WALK_8F;
+            actionCommand = ACTION_COMMAND_STAY_WALK_8F;
         }
-        FieldActor_SetLocalActionCommand(actor, (u32)GetActionCommandForDirection(dir, (u16)acmd));
+        FieldActor_SetLocalActionCommand(actor, (u32)GetActionCommandForDirection(dir, (u16)actionCommand));
         FieldActor_SetMoving(actor);
         work->state = RAIL_PATROL_WAIT_STEP;
         break;

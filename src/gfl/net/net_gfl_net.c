@@ -40,7 +40,7 @@ void GFL_NetBoot(int libraryHeapId, int unused, HeapID parentHeapId, HeapID heap
         sNet.parentHeapId = heapId;
         GFL_HeapCreateChild(parentHeapId, heapId, 0x9e80);
     }
-    WmIcon_SetPos(0, 0);
+    WmIcon_SetPosition(0, 0);
     WmIcon_Delete();
 }
 
@@ -502,7 +502,7 @@ int GFL_NetGetFriendData(void) {
     return 0;
 }
 
-u8 GflNet_GetFriendListNum(void) {
+u8 GflNet_GetFriendListNumber(void) {
     GFLNetSys *pNet = GFL_NetGetSystem();
 
     return pNet->aNetInit.unk62;
@@ -529,11 +529,14 @@ void GFL_NetSetWork(void *work) {
     }
 }
 
-int GFL_NetGetMaxConnectNum(void) {
+int GFL_NetGetMaxConnectNumber(void) {
     GFLNetSys *pNet = GFL_NetGetSystem();
 
-    GFL_ASSERT(pNet->aNetInit.maxConnectNum <= GFL_NET_MACHINE_MAX);
-    return pNet->aNetInit.maxConnectNum;
+    // GFL_ASSERT written out: the game prints the names this code had before, for maxConnectNumber (maxConnectNum)
+    if (!(pNet->aNetInit.maxConnectNumber <= GFL_NET_MACHINE_MAX)) {
+        GFL_DebugAssertFail("", 0, "pNet->aNetInit.maxConnectNum <= GFL_NET_MACHINE_MAX");
+    }
+    return pNet->aNetInit.maxConnectNumber;
 }
 
 int GFL_NetGetMaxSendSize(void) {
@@ -635,12 +638,12 @@ BOOL GFL_NetHasError(void) {
 }
 
 void GFL_NetMoveIcon(int x, int y) {
-    WmIcon_SetPos(x, y);
+    WmIcon_SetPosition(x, y);
     GFL_NetRefreshIcon();
 }
 
-void GFL_NetResetIconPos(void) {
-    WmIcon_SetPos(0, 0);
+void GFL_NetResetIconPosition(void) {
+    WmIcon_SetPosition(0, 0);
     GFL_NetRefreshIcon();
 }
 

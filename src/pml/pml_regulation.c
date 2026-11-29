@@ -38,14 +38,14 @@ Regulation *TournamentEntry_GetRegulation(TournamentEntry *entry) {
 }
 
 static void loadBattleTypeTextToStringBuffer(Regulation *regulation, StrBuf *stringBuffer) {
-    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_TYPE_NAMES, HEAPID_USER);
+    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_TYPE_NAMES, HEAPID_USER);
 
-    GFL_MsgDataLoadStrbuf(msgData, regulation->name, stringBuffer);
-    GFL_MsgDataFree(msgData);
+    GFL_MessageDataLoadStringBuffer(msgData, regulation->name, stringBuffer);
+    GFL_MessageDataFree(msgData);
 }
 
-StrBuf *makeStrbufLoadBattleTypeText(Regulation *regulation, HeapID heapId) {
-    StrBuf *stringBuffer = GFL_StrBufCreate(REGULATION_NAME_STRING_BUFFER_SIZE, heapId);
+StrBuf *makeStringBufferLoadBattleTypeText(Regulation *regulation, HeapID heapId) {
+    StrBuf *stringBuffer = GFL_StringBufCreate(REGULATION_NAME_STRING_BUFFER_SIZE, heapId);
 
     loadBattleTypeTextToStringBuffer(regulation, stringBuffer);
     return stringBuffer;
@@ -398,15 +398,16 @@ void TournamentTeam_SetFromParty(TournamentTeam *team, PokeParty *party) {
     s32 i;
 
     TournamentTeam_Clear(team);
-    for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
+    for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-        if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL)) {
-            TournamentTeam_SetField(team, TOURNAMENT_TEAM_SPECIES, i, PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL));
-            TournamentTeam_SetField(team, TOURNAMENT_TEAM_FORM, i, PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL));
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL)) {
+            TournamentTeam_SetField(team, TOURNAMENT_TEAM_SPECIES, i,
+                                    PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL));
+            TournamentTeam_SetField(team, TOURNAMENT_TEAM_FORM, i, PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL));
             TournamentTeam_SetField(team, TOURNAMENT_TEAM_HAS_ITEM, i,
-                                    PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL) != 0);
-            TournamentTeam_SetField(team, TOURNAMENT_TEAM_GENDER, i, PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL));
+                                    PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL) != 0);
+            TournamentTeam_SetField(team, TOURNAMENT_TEAM_GENDER, i, PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL));
         }
     }
 }

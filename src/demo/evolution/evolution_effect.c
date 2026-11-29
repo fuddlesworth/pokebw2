@@ -319,12 +319,12 @@ static void EvolutionDemoParticle_SetStopTimer(DemoParticle *particle, s32 stopT
 }
 
 static void EvolutionDemoEffect_Init3D(EvolutionDemoEffect *effect) {
-    effect->g3dManager = GFL_G3DMgrCreate(4, 1, effect->heapId);
+    effect->g3dManager = GFL_G3DManagerCreate(4, 1, effect->heapId);
     effect->actorCount = 0;
 }
 
 static void EvolutionDemoEffect_Free3D(EvolutionDemoEffect *effect) {
-    GFL_G3DMgrFree(effect->g3dManager);
+    GFL_G3DManagerFree(effect->g3dManager);
 }
 
 static void EvolutionDemoEffect_Draw3D(EvolutionDemoEffect *effect) {
@@ -334,7 +334,7 @@ static void EvolutionDemoEffect_Draw3D(EvolutionDemoEffect *effect) {
     for (i = 0; i < effect->actorCount; i++) {
         actor = &effect->actors[i];
         if (actor->visible) {
-            GFL_G3DSysDrawObj(GFL_G3DMgrGetActor(effect->g3dManager, actor->actor), &actor->srt);
+            GFL_G3DSystemDrawObj(GFL_G3DManagerGetActor(effect->g3dManager, actor->actor), &actor->srt);
         }
     }
 }
@@ -346,10 +346,10 @@ static void EvolutionDemoEffect_AddScene(EvolutionDemoEffect *effect) {
     G3DActor *model;
     fx32 frame;
 
-    effect->scene = GFL_G3DMgrNewScene(effect->g3dManager, &sModelScene);
+    effect->scene = GFL_G3DManagerNewScene(effect->g3dManager, &sModelScene);
     effect->actorCount = 1;
     effect->actors = EvolutionDemoEffect_CreateActors(effect->heapId, effect->actorCount);
-    first = GFL_G3DMgrGetSceneFirstActorIdx(effect->g3dManager, effect->scene);
+    first = GFL_G3DManagerGetSceneFirstActorIdx(effect->g3dManager, effect->scene);
     effect->modelActor = 0;
     actor = &effect->actors[0];
     actor->actor = first;
@@ -358,20 +358,20 @@ static void EvolutionDemoEffect_AddScene(EvolutionDemoEffect *effect) {
     actor->srt.translation.z = 0;
     actor->visible = TRUE;
     for (i = 0; i < effect->actorCount; i++) {
-        GFL_G3DActorBindAnm(GFL_G3DMgrGetActor(effect->g3dManager, effect->actors[i].actor), MODEL_ANIM_TEXSRT);
+        GFL_G3DActorBindAnim(GFL_G3DManagerGetActor(effect->g3dManager, effect->actors[i].actor), MODEL_ANIM_TEXSRT);
     }
     effect->frame3D = 0;
-    model = GFL_G3DMgrGetActor(effect->g3dManager, effect->actors[effect->modelActor].actor);
+    model = GFL_G3DManagerGetActor(effect->g3dManager, effect->actors[effect->modelActor].actor);
     frame = 0;
     effect->state3D = EFFECT_3D_IDLE;
-    GFL_G3DActorBindAnm(model, MODEL_ANIM_JOINT);
-    GFL_G3DActorBindAnm(model, MODEL_ANIM_MATERIAL);
-    GFL_G3DActorSetAnmFrame(model, MODEL_ANIM_JOINT, &frame);
-    GFL_G3DActorSetAnmFrame(model, MODEL_ANIM_MATERIAL, &frame);
+    GFL_G3DActorBindAnim(model, MODEL_ANIM_JOINT);
+    GFL_G3DActorBindAnim(model, MODEL_ANIM_MATERIAL);
+    GFL_G3DActorSetAnimFrame(model, MODEL_ANIM_JOINT, &frame);
+    GFL_G3DActorSetAnimFrame(model, MODEL_ANIM_MATERIAL, &frame);
 }
 
 static void EvolutionDemoEffect_DeleteScene(EvolutionDemoEffect *effect) {
-    GFL_G3DMgrDeleteScene(effect->g3dManager, effect->scene);
+    GFL_G3DManagerDeleteScene(effect->g3dManager, effect->scene);
     EvolutionDemoEffect_FreeActors(effect->actors);
     effect->actorCount = 0;
 }
@@ -383,20 +383,20 @@ static void EvolutionDemoEffect_Update3D(EvolutionDemoEffect *effect) {
     BOOL running2;
 
     for (i = 0; i < effect->actorCount; i++) {
-        GFL_G3DActorStepAnmFrameLoop(GFL_G3DMgrGetActor(effect->g3dManager, effect->actors[i].actor), MODEL_ANIM_TEXSRT,
-                                     FX32_ONE);
+        GFL_G3DActorStepAnimFrameLoop(GFL_G3DManagerGetActor(effect->g3dManager, effect->actors[i].actor),
+                                      MODEL_ANIM_TEXSRT, FX32_ONE);
     }
     effect->frame3D++;
-    model = GFL_G3DMgrGetActor(effect->g3dManager, effect->actors[effect->modelActor].actor);
+    model = GFL_G3DManagerGetActor(effect->g3dManager, effect->actors[effect->modelActor].actor);
     if (effect->state3D == EFFECT_3D_FORWARD) {
-        running1 = GFL_G3DActorStepAnmFrame(model, MODEL_ANIM_JOINT, FX32_CONST(5));
-        running2 = GFL_G3DActorStepAnmFrame(model, MODEL_ANIM_MATERIAL, FX32_CONST(5));
+        running1 = GFL_G3DActorStepAnimFrame(model, MODEL_ANIM_JOINT, FX32_CONST(5));
+        running2 = GFL_G3DActorStepAnimFrame(model, MODEL_ANIM_MATERIAL, FX32_CONST(5));
         if (running1 == FALSE && running2 == FALSE) {
             effect->state3D = EFFECT_3D_END;
         }
     } else if (effect->state3D == EFFECT_3D_REVERSE) {
-        running1 = GFL_G3DActorStepAnmFrame(model, MODEL_ANIM_JOINT, -FX32_CONST(2));
-        running2 = GFL_G3DActorStepAnmFrame(model, MODEL_ANIM_MATERIAL, -FX32_CONST(2));
+        running1 = GFL_G3DActorStepAnimFrame(model, MODEL_ANIM_JOINT, -FX32_CONST(2));
+        running2 = GFL_G3DActorStepAnimFrame(model, MODEL_ANIM_MATERIAL, -FX32_CONST(2));
         if (running1 == FALSE && running2 == FALSE) {
             effect->state3D = EFFECT_3D_IDLE;
         }

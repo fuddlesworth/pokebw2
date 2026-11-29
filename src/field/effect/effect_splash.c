@@ -93,7 +93,7 @@ static void FieldEffectSplash_InitModelObj(FieldEffectTask *task, void *work) {
 
     *(SplashTaskParams *)splashTask = *params;
     FieldActor_GetIdentity(splashTask->actor, &splashTask->identity);
-    CopyActorWPos(splashTask->actor, &pos);
+    CopyActorWPosition(splashTask->actor, &pos);
     pos.z += FX32_CONST(8);
     FieldEffects_SetObjectPosition(task, &pos);
     splashTask->obj = splashTask->splash->obj;
@@ -123,7 +123,7 @@ static void FieldEffectSplash_UpdateModelObj(FieldEffectTask *task, void *work) 
         FieldG3DObjSystem_StepObjAnimLoop(objSys, obj, FX32_ONE);
         FieldG3DObjSystem_SetObjectRedrawFlag(objSys, obj, TRUE);
     }
-    CopyActorWPos(splashTask->actor, &pos);
+    CopyActorWPosition(splashTask->actor, &pos);
     pos.z += FX32_CONST(8);
     FieldEffects_SetObjectPosition(task, &pos);
 }

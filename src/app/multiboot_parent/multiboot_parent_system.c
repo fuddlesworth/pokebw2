@@ -183,7 +183,7 @@ typedef struct {
     u32 state;
     u8 distributionSequence;
     u8 resultSequence;
-    u8 cancelSeq;
+    u8 cancelSequence;
     u8 waitFrames;
     u8 startMenu;
     u16 waitConnectFrames;
@@ -240,9 +240,9 @@ static BOOL MBParentProc_Init(GameProc *proc, u32 *state, void *param, void *wor
 static BOOL MBParentProc_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL MBParentProc_Main(GameProc *proc, u32 *state, void *param, void *work);
 
-static const BGSysLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static const BGSystemLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
-static const BGSysVRAMConfig sVRAMConfig = {
+static const BGSystemVRAMConfig sVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -279,7 +279,7 @@ static void MBParent_Init(MBParentWork *wk) {
     MBParent_DrawTopScreen(wk);
     if (wk->startMenu == FALSE) {
         wk->trainerGameInfo = getTrainerGameInfoAddress(GameData_GetSaveControl(wk->param->gameData));
-        TrainerGameInfo_SetPalParkResult(wk->trainerGameInfo, PAL_PARK_RESULT_CANCELED);
+        TrainerGameInfo_SetPaletteParkResult(wk->trainerGameInfo, PALETTE_PARK_RESULT_CANCELED);
     } else {
         wk->trainerGameInfo = NULL;
         sScrollFrames = 0;
@@ -289,7 +289,7 @@ static void MBParent_Init(MBParentWork *wk) {
         GFL_VBlankSetCallback(MBParent_ScrollBGs, NULL);
     } else {
         GFL_VBlankSetCallback(MBParent_ScrollBGsSlow, NULL);
-        GFL_SndBGMPlay(SEQ_BGM_WIFI_PRESENT, SND_CHANNEL_MASK_ALL);
+        GFL_SoundBGMPlay(SEQ_BGM_WIFI_PRESENT, SND_CHANNEL_MASK_ALL);
     }
     wk->wirelessStarted = FALSE;
     wk->receivedMore = FALSE;
@@ -306,11 +306,11 @@ static void MBParent_Exit(MBParentWork *wk) {
     GFL_VBlankResetCallback();
     WmIcon_Delete();
     if (wk->startMenu == TRUE) {
-        GFL_SndBGMStopImmediate();
+        GFL_SoundBGMStopImmediate();
     } else {
         EventWork *eventWork = GameData_GetEventWork(wk->param->gameData);
-        u16 *highScore = EventWork_GetWkPtr(eventWork, VARS_START);
-        u16 *transferCount = EventWork_GetWkPtr(eventWork, VARS_START + 1);
+        u16 *highScore = EventWork_GetWorkPtr(eventWork, VARS_START);
+        u16 *transferCount = EventWork_GetWorkPtr(eventWork, VARS_START + 1);
         *highScore = wk->highScore;
         *transferCount = wk->transferCount;
     }
@@ -330,7 +330,7 @@ static BOOL MBParent_Main(MBParentWork *wk) {
             GameData_CancelSave(wk->param->gameData);
         }
         wk->state = MB_PARENT_STATE_WIPE_OUT;
-        MBParent_SetPalParkResult(wk, PAL_PARK_RESULT_ERROR);
+        MBParent_SetPalParkResult(wk, PALETTE_PARK_RESULT_ERROR);
     }
     switch (wk->state) {
     case MB_PARENT_STATE_WIPE_IN:
@@ -358,7 +358,7 @@ static BOOL MBParent_Main(MBParentWork *wk) {
             GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, wk->heapId);
         } else {
             GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0x7fff, 6, 1, wk->heapId);
-            GFL_SndBGMFadeOut(6);
+            GFL_SoundBGMFadeOut(6);
         }
         wk->state = MB_PARENT_STATE_WAIT_WIPE_OUT;
         break;
@@ -422,13 +422,13 @@ static BOOL MBParent_Main(MBParentWork *wk) {
     case MB_PARENT_STATE_WAIT_CHILD:
         wk->waitConnectFrames++;
         if (wk->waitConnectFrames >= 1800) {
-            MBParent_SetPalParkResult(wk, PAL_PARK_RESULT_ERROR);
+            MBParent_SetPalParkResult(wk, PALETTE_PARK_RESULT_ERROR);
             wk->state = MB_PARENT_STATE_TIMEOUT;
         } else if (MBComm_IsConnected(wk->comm) == TRUE) {
             wk->parentInfo.textSpeed = TextSpeed_GetCurrentWait();
-            wk->parentInfo.language = GFL_MsgDataGetDefaultLangID();
+            wk->parentInfo.language = GFL_MessageDataGetDefaultLangID();
             if (wk->startMenu == FALSE) {
-                wk->parentInfo.highScore = TrainerGameInfo_GetPalParkHighScore(wk->trainerGameInfo);
+                wk->parentInfo.highScore = TrainerGameInfo_GetPaletteParkHighScore(wk->trainerGameInfo);
             }
             if (MBComm_SendParentInfo(wk->comm, &wk->parentInfo) == TRUE) {
                 if (wk->startMenu == FALSE) {
@@ -441,7 +441,7 @@ static BOOL MBParent_Main(MBParentWork *wk) {
         break;
     case MB_PARENT_STATE_LOAD_CHILD_PROGRAM: {
         FSFile file;
-        const char *path = GFL_ArcSysGetResourcePath(142);
+        const char *path = GFL_ArcSystemGetResourcePath(142);
         BOOL result;
 
         FS_InitFile(&file);
@@ -461,7 +461,7 @@ static BOOL MBParent_Main(MBParentWork *wk) {
         break;
     case MB_PARENT_STATE_WAIT_CHILD_REQUEST:
         if (MBComm_GetState(wk->comm) == MB_COMM_STATE_ERROR_1) {
-            MBParent_SetPalParkResult(wk, PAL_PARK_RESULT_ERROR);
+            MBParent_SetPalParkResult(wk, PALETTE_PARK_RESULT_ERROR);
             MBUtilMsg_Print(wk->msg, 8, TextSpeed_GetCurrentWait());
             MBComm_StartDisconnect(wk->comm);
             wk->state = MB_PARENT_STATE_WAIT_END;
@@ -479,7 +479,7 @@ static BOOL MBParent_Main(MBParentWork *wk) {
             MBUtilMsg_Print(wk->msg, 3, TextSpeed_GetCurrentWait());
             wk->state = MB_PARENT_STATE_WAIT_PROGRAM_SENT;
         } else if (MBComm_GetState(wk->comm) == MB_COMM_STATE_CANCELED) {
-            MBParent_SetPalParkResult(wk, PAL_PARK_RESULT_CANCELED);
+            MBParent_SetPalParkResult(wk, PALETTE_PARK_RESULT_CANCELED);
             MBUtilMsg_Print(wk->msg, 8, TextSpeed_GetCurrentWait());
             MBComm_StartDisconnect(wk->comm);
             wk->state = MB_PARENT_STATE_WAIT_END;
@@ -500,7 +500,7 @@ static BOOL MBParent_Main(MBParentWork *wk) {
         } else if (MBComm_GetState(wk->comm) == MB_COMM_STATE_NO_POKEMON) {
             RecordAddOne(GameData_GetRecords(wk->param->gameData), 0x78);
             wk->transferCount++;
-            MBParent_SetPalParkResult(wk, PAL_PARK_RESULT_NONE_TRANSFERRED);
+            MBParent_SetPalParkResult(wk, PALETTE_PARK_RESULT_NONE_TRANSFERRED);
             wk->state = MB_PARENT_STATE_SEND_BOX_SPACE;
         }
         break;
@@ -515,7 +515,7 @@ static BOOL MBParent_Main(MBParentWork *wk) {
                 wk->state = MB_PARENT_STATE_STORE_POKEMON;
             } else if (MBComm_GetState(wk->comm) == MB_COMM_STATE_ERROR_1) {
                 if (wk->startMenu == FALSE) {
-                    MBParent_SetPalParkResult(wk, PAL_PARK_RESULT_ERROR);
+                    MBParent_SetPalParkResult(wk, PALETTE_PARK_RESULT_ERROR);
                     MBUtilMsg_Print(wk->msg, 8, TextSpeed_GetCurrentWait());
                     MBComm_StartDisconnect(wk->comm);
                     wk->state = MB_PARENT_STATE_WAIT_END;
@@ -563,7 +563,7 @@ static BOOL MBParent_Main(MBParentWork *wk) {
         } else if (MBComm_GetState(wk->comm) == MB_COMM_STATE_FINISHED ||
                    MBComm_GetState(wk->comm) == MB_COMM_STATE_ERROR_1) {
             if (MBComm_GetState(wk->comm) == MB_COMM_STATE_ERROR_1) {
-                MBParent_SetPalParkResult(wk, PAL_PARK_RESULT_ERROR);
+                MBParent_SetPalParkResult(wk, PALETTE_PARK_RESULT_ERROR);
             }
             MBUtilMsg_Print(wk->msg, 8, TextSpeed_GetCurrentWait());
             wk->state = MB_PARENT_STATE_SEND_END;
@@ -625,21 +625,21 @@ static BOOL MBParent_Main(MBParentWork *wk) {
         break;
     }
     MBUtilMsg_Update(wk->msg);
-    ClActSys_Draw();
+    CellActorSystem_Draw();
     return FALSE;
 }
 
 static void MBParent_VBlankTask(TCB *tcb, void *data) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static void MBParent_ScrollBGs(void *data) {
     if (sScrollWait > 1) {
         sScrollWait = 0;
-        GFL_BGSysMoveBG(3, BG_MOVE_LEFT, 1);
-        GFL_BGSysMoveBG(3, BG_MOVE_UP, 1);
-        GFL_BGSysMoveBG(7, BG_MOVE_LEFT, 1);
-        GFL_BGSysMoveBG(7, BG_MOVE_UP, 1);
+        GFL_BGSystemMoveBG(3, BG_MOVE_LEFT, 1);
+        GFL_BGSystemMoveBG(3, BG_MOVE_UP, 1);
+        GFL_BGSystemMoveBG(7, BG_MOVE_LEFT, 1);
+        GFL_BGSystemMoveBG(7, BG_MOVE_UP, 1);
     } else {
         sScrollWait++;
     }
@@ -649,8 +649,8 @@ static void MBParent_ScrollBGsSlow(void *data) {
     sScrollFrames++;
     if (sScrollFrames >= 5) {
         sScrollFrames = 0;
-        GFL_BGSysMoveBG(3, BG_MOVE_UP, 1);
-        GFL_BGSysMoveBG(7, BG_MOVE_UP, 1);
+        GFL_BGSystemMoveBG(3, BG_MOVE_UP, 1);
+        GFL_BGSystemMoveBG(7, BG_MOVE_UP, 1);
     }
 }
 
@@ -664,10 +664,10 @@ static void MBParent_InitGraphics(MBParentWork *wk) {
     static const BGSetup sBG4Setup = { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, 0xf, 0, 0x6000, 1, 0, 0, 0 };
     static const BGSetup sBG5Setup = { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, 0xc, 4, 0x8000, 1, 1, 0, 0 };
     static const BGSetup sBG6Setup = { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, 0xd, 2, 0x8000, 1, 2, 0, 0 };
-    ClActSysSetup clactSetup;
+    CellActorSystemSetup clactSetup;
 
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
     Wipe_SetScreenCovered(0, 0);
@@ -677,10 +677,10 @@ static void MBParent_InitGraphics(MBParentWork *wk) {
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
-    GFL_BGSysSetVRAMBanks(&sVRAMConfig);
-    GFL_BGSysCreate(wk->heapId);
-    BmpWin_InitAllocator(wk->heapId);
-    GFL_BGSysSetLCDConfig(&sLCDConfig);
+    GFL_BGSystemSetVRAMBanks(&sVRAMConfig);
+    GFL_BGSystemCreate(wk->heapId);
+    BmpWindow_InitAllocator(wk->heapId);
+    GFL_BGSystemSetLCDConfig(&sLCDConfig);
     MBParent_CreateBG(&sBG0Setup, 0, BGMODE_TEXT);
     MBParent_CreateBG(&sBG1Setup, 1, BGMODE_TEXT);
     MBParent_CreateBG(&sBG2Setup, 2, BGMODE_TEXT);
@@ -690,110 +690,110 @@ static void MBParent_InitGraphics(MBParentWork *wk) {
     MBParent_CreateBG(&sBG6Setup, 6, BGMODE_TEXT);
     MBParent_CreateBG(&sBG7Setup, 7, BGMODE_TEXT);
     if (wk->startMenu == FALSE) {
-        GFL_BGSysSetBGEnabled(6, TRUE);
+        GFL_BGSystemSetBGEnabled(6, TRUE);
     } else {
-        GFL_BGSysSetBGEnabled(6, FALSE);
+        GFL_BGSystemSetBGEnabled(6, FALSE);
     }
-    clactSetup = gClActSysSetupSplitScreens;
+    clactSetup = gCellActorSystemSetupSplitScreens;
     clactSetup.charCount = 64;
-    ClActSys_Create(&clactSetup, &sVRAMConfig, wk->heapId);
-    wk->actorUnit = ClActUnit_Create(8, 0, wk->heapId);
-    ClActUnit_UseSystemRenderer(wk->actorUnit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&clactSetup, &sVRAMConfig, wk->heapId);
+    wk->actorUnit = CellActorUnit_Create(8, 0, wk->heapId);
+    CellActorUnit_UseSystemRenderer(wk->actorUnit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void MBParent_FreeGraphics(MBParentWork *wk) {
-    ClActor_Delete(wk->cancelButton);
-    ClActUnit_Delete(wk->actorUnit);
-    ClActSys_Delete();
-    GFL_BGSysReleaseBG(0);
-    GFL_BGSysReleaseBG(1);
-    GFL_BGSysReleaseBG(2);
-    GFL_BGSysReleaseBG(3);
-    GFL_BGSysReleaseBG(7);
-    GFL_BGSysReleaseBG(6);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(4);
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    CellActor_Delete(wk->cancelButton);
+    CellActorUnit_Delete(wk->actorUnit);
+    CellActorSystem_Delete();
+    GFL_BGSystemReleaseBG(0);
+    GFL_BGSystemReleaseBG(1);
+    GFL_BGSystemReleaseBG(2);
+    GFL_BGSystemReleaseBG(3);
+    GFL_BGSystemReleaseBG(7);
+    GFL_BGSystemReleaseBG(6);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(4);
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
 }
 
 static void MBParent_CreateBG(const BGSetup *setup, u8 bg, u8 mode) {
-    GFL_BGSysCreateBG(bg, setup, mode);
-    GFL_BGSysSetBGEnabled(bg, TRUE);
-    GFL_BGSysClearBG(bg);
-    GFL_BGSysLoadScr(bg);
+    GFL_BGSystemCreateBG(bg, setup, mode);
+    GFL_BGSystemSetBGEnabled(bg, TRUE);
+    GFL_BGSystemClearBG(bg);
+    GFL_BGSystemLoadScript(bg);
 }
 
 static void MBParent_LoadGraphics(MBParentWork *wk) {
     ArcTool *arc;
 
     if (wk->startMenu == FALSE) {
-        arc = GFL_ArcSysCreateFileHandle(ARCID_DATA_CONVERT, wk->heapId);
+        arc = GFL_ArcSystemCreateFileHandle(ARCID_DATA_CONVERT, wk->heapId);
         GFL_G2DIOLoadArcNCLRDefault(arc, 1, 4, 0, 0, wk->heapId);
-        GFL_BGSysLoadArcNCGRStatic(arc, 5, 7, 0, 0, FALSE, wk->heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(arc, 9, 7, 0, 0, FALSE, wk->heapId);
+        GFL_BGSystemLoadArcNCGRStatic(arc, 5, 7, 0, 0, FALSE, wk->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, 9, 7, 0, 0, FALSE, wk->heapId);
         GFL_G2DIOLoadArcNCLRDefault(arc, 0, 0, 0, 0, wk->heapId);
-        GFL_BGSysLoadArcNCGRStatic(arc, 4, 3, 0, 0, FALSE, wk->heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(arc, 8, 3, 0, 0, FALSE, wk->heapId);
+        GFL_BGSystemLoadArcNCGRStatic(arc, 4, 3, 0, 0, FALSE, wk->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, 8, 3, 0, 0, FALSE, wk->heapId);
         GFL_G2DIOLoadArcNCLR(arc, 2, 0, 0x120, 0x120, 0x80, wk->heapId);
-        GFL_BGSysLoadArcNCGRStatic(arc, 6, 2, 0, 0, FALSE, wk->heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(arc, 10, 2, 0, 0, FALSE, wk->heapId);
+        GFL_BGSystemLoadArcNCGRStatic(arc, 6, 2, 0, 0, FALSE, wk->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, 10, 2, 0, 0, FALSE, wk->heapId);
         GFL_G2DIOLoadArcNCLR(arc, 3, 0, 0x1a0, 0x1a0, 0x20, wk->heapId);
-        GFL_BGSysLoadArcNCGRStatic(arc, 7, 0, 0, 0, FALSE, wk->heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(arc, 11, 0, 0, 0, FALSE, wk->heapId);
-        GFL_BGSysLoadScr(2);
+        GFL_BGSystemLoadArcNCGRStatic(arc, 7, 0, 0, 0, FALSE, wk->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, 11, 0, 0, 0, FALSE, wk->heapId);
+        GFL_BGSystemLoadScript(2);
         GFL_ArcToolFree(arc);
     } else {
-        arc = GFL_ArcSysCreateFileHandle(ARCID_MYSTERY, wk->heapId);
+        arc = GFL_ArcSystemCreateFileHandle(ARCID_MYSTERY, wk->heapId);
         GFL_G2DIOLoadArcNCLRDefault(arc, 6, 4, 0, 0, wk->heapId);
-        GFL_BGSysLoadArcNCGRStatic(arc, 15, 7, 0, 0, FALSE, wk->heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(arc, 31, 7, 0, 0, FALSE, wk->heapId);
+        GFL_BGSystemLoadArcNCGRStatic(arc, 15, 7, 0, 0, FALSE, wk->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, 31, 7, 0, 0, FALSE, wk->heapId);
         GFL_G2DIOLoadArcNCLRDefault(arc, 6, 0, 0, 0, wk->heapId);
-        GFL_BGSysLoadArcNCGRStatic(arc, 15, 3, 0, 0, FALSE, wk->heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(arc, 31, 3, 0, 0, FALSE, wk->heapId);
+        GFL_BGSystemLoadArcNCGRStatic(arc, 15, 3, 0, 0, FALSE, wk->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, 31, 3, 0, 0, FALSE, wk->heapId);
         GFL_ArcToolFree(arc);
-        arc = GFL_ArcSysCreateFileHandle(ARCID_DATA_CONVERT, wk->heapId);
+        arc = GFL_ArcSystemCreateFileHandle(ARCID_DATA_CONVERT, wk->heapId);
         GFL_G2DIOLoadArcNCLR(arc, 2, 4, 0x120, 0x120, 0x80, wk->heapId);
-        GFL_BGSysLoadArcNCGRStatic(arc, 6, 5, 0, 0, FALSE, wk->heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(arc, 10, 5, 0, 0, FALSE, wk->heapId);
+        GFL_BGSystemLoadArcNCGRStatic(arc, 6, 5, 0, 0, FALSE, wk->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, 10, 5, 0, 0, FALSE, wk->heapId);
         GFL_G2DIOLoadArcNCLR(arc, 3, 4, 0x1a0, 0x1a0, 0x20, wk->heapId);
-        GFL_BGSysLoadArcNCGRStatic(arc, 7, 4, 0, 0, FALSE, wk->heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(arc, 11, 4, 0, 0, FALSE, wk->heapId);
-        GFL_BGSysLoadScr(5);
-        GFL_BGSysSetBGEnabled(5, FALSE);
-        GFL_BGSysSetBGEnabled(4, FALSE);
+        GFL_BGSystemLoadArcNCGRStatic(arc, 7, 4, 0, 0, FALSE, wk->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, 11, 4, 0, 0, FALSE, wk->heapId);
+        GFL_BGSystemLoadScript(5);
+        GFL_BGSystemSetBGEnabled(5, FALSE);
+        GFL_BGSystemSetBGEnabled(4, FALSE);
         GFL_ArcToolFree(arc);
     }
     {
-        ClActorSetup setup;
+        CellActorSetup setup;
 
-        arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), wk->heapId);
+        arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), wk->heapId);
         GFL_G2DIOLoadArcNCLRDefault(arc, AppMenuCommon_GetBarBgPaletteFile(), 4, 0x100, 0x20, wk->heapId);
-        GFL_BGSysLoadArcNCGRStatic(arc, AppMenuCommon_GetBarBgCharFile(), 6, 0, 0, FALSE, wk->heapId);
-        loadBGScrToVramByFileNoReserveNegAlign(arc, AppMenuCommon_GetBarScreenFile(), 6, 0, 0, FALSE, wk->heapId);
-        GFL_BGSysSetScrPaletteNo(6, 0, 21, 32, 3, 8);
-        GFL_BGSysLoadScr(6);
-        wk->cancelButtonPalette =
-            ClActSys_LoadPlttRange(arc, AppMenuCommon_GetTouchBarPaletteFile(), CLACT_VRAM_SUB, 0, 0, 3, wk->heapId);
+        GFL_BGSystemLoadArcNCGRStatic(arc, AppMenuCommon_GetBarBgCharFile(), 6, 0, 0, FALSE, wk->heapId);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, AppMenuCommon_GetBarScreenFile(), 6, 0, 0, FALSE, wk->heapId);
+        GFL_BGSystemSetScriptPaletteNumber(6, 0, 21, 32, 3, 8);
+        GFL_BGSystemLoadScript(6);
+        wk->cancelButtonPalette = CellActorSystem_LoadPlttRange(arc, AppMenuCommon_GetTouchBarPaletteFile(),
+                                                                CELL_ACTOR_VRAM_SUB, 0, 0, 3, wk->heapId);
         wk->cancelButtonChars =
-            ClActSys_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, CLACT_VRAM_SUB, wk->heapId);
-        wk->cancelButtonCellAnims = ClActSys_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(2),
-                                                           AppMenuCommon_GetTouchBarAnimFile(2), wk->heapId);
+            CellActorSystem_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, CELL_ACTOR_VRAM_SUB, wk->heapId);
+        wk->cancelButtonCellAnims = CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(2),
+                                                                  AppMenuCommon_GetTouchBarAnimFile(2), wk->heapId);
         GFL_ArcToolFree(arc);
         setup.x = 232;
         setup.y = 168;
         setup.sequence = 1;
         setup.bgPriority = 0;
         setup.priority = 0;
-        wk->cancelButton = ClActor_Create(wk->actorUnit, wk->cancelButtonChars, wk->cancelButtonPalette,
-                                          wk->cancelButtonCellAnims, &setup, CLACT_SURFACE_SUB, wk->heapId);
+        wk->cancelButton = CellActor_Create(wk->actorUnit, wk->cancelButtonChars, wk->cancelButtonPalette,
+                                            wk->cancelButtonCellAnims, &setup, CELL_ACTOR_SURFACE_SUB, wk->heapId);
     }
     if (wk->startMenu == FALSE) {
-        ClActor_SetVisible(wk->cancelButton, TRUE);
+        CellActor_SetVisible(wk->cancelButton, TRUE);
     } else {
-        ClActor_SetVisible(wk->cancelButton, FALSE);
+        CellActor_SetVisible(wk->cancelButton, FALSE);
     }
 }
 
@@ -811,26 +811,26 @@ static void MBParent_DrawTopScreen(MBParentWork *wk) {
         sTitleOnSub = FALSE;
         bg = 2;
     }
-    GFL_BGSysSetBGEnabled(bg, FALSE);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_ERROR_WINDOW_GRA, wk->heapId);
+    GFL_BGSystemSetBGEnabled(bg, FALSE);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_ERROR_WINDOW_GRA, wk->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, 4, 0xe0, 0x20, wk->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, 0, 0xe0, 0x20, wk->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 1, bg, 0, 0, FALSE, wk->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 2, bg, 0, 0, FALSE, wk->heapId);
-    GFL_BGSysSetScrPaletteNo(bg, 0, 0, 32, 24, 7);
-    GFL_BGSysLoadScr(bg);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 1, bg, 0, 0, FALSE, wk->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 2, bg, 0, 0, FALSE, wk->heapId);
+    GFL_BGSystemSetScriptPaletteNumber(bg, 0, 0, 32, 24, 7);
+    GFL_BGSystemLoadScript(bg);
     GFL_ArcToolFree(arc);
-    window = BmpWin_CreateDynamic(bg, 1, 4, 30, 8, 7, TRUE);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NET_ERROR, wk->heapId);
-    stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, NetError_Text_CommunicationErrorPleaseTurn);
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 7);
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(window), 0, 0, stringBuffer, MBUtilMsg_GetFont(wk->msg), 0x1167);
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
-    GFL_StrBufFree(stringBuffer);
-    GFL_MsgDataFree(msgData);
-    BmpWin_Free(window);
+    window = BmpWindow_CreateDynamic(bg, 1, 4, 30, 8, 7, TRUE);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NET_ERROR, wk->heapId);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, NetError_Text_CommunicationErrorPleaseTurn);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 7);
+    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(window), 0, 0, stringBuffer, MBUtilMsg_GetFont(wk->msg), 0x1167);
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
+    GFL_StringBufFree(stringBuffer);
+    GFL_MessageDataFree(msgData);
+    BmpWindow_Free(window);
     ((u16 *)HW_BG_PLTT)[0] = GX_RGB(10, 23, 31);
     ((u16 *)HW_DB_BG_PLTT)[0] = GX_RGB(10, 23, 31);
 }
@@ -845,39 +845,39 @@ static void MBParent_SetupGameInfo(MBParentWork *wk) {
     int i;
 
     wk->distributionSequence = MB_PARENT_DIST_SEQ_START_WIRELESS;
-    wk->cancelSeq = MB_PARENT_CANCEL_SEQ_NONE;
+    wk->cancelSequence = MB_PARENT_CANCEL_SEQ_NONE;
     wk->gameName = GFL_HeapAllocate(wk->heapId, 0x60, TRUE, "mb_parent_sys.c", 1368);
     wk->gameIntro = GFL_HeapAllocate(wk->heapId, 0xc0, TRUE, "mb_parent_sys.c", 1369);
     MBUtilMsg_SetWindow(wk->msg, 1);
     MBUtilMsg_CreateWordSet(wk->msg);
     MBUtilMsg_SetNumberZeroPadded(wk->msg, 0, getTrainerID(playerInfo), 5);
     if (wk->startMenu == FALSE) {
-        src = GFL_MsgDataLoadStrbufNew(MBUtilMsg_GetMsgData(wk->msg), 0xc);
+        src = GFL_MessageDataLoadStringBufferNew(MBUtilMsg_GetMsgData(wk->msg), 0xc);
     } else {
-        src = GFL_MsgDataLoadStrbufNew(MBUtilMsg_GetMsgData(wk->msg), 0xf);
+        src = GFL_MessageDataLoadStringBufferNew(MBUtilMsg_GetMsgData(wk->msg), 0xf);
     }
-    name = GFL_StrBufCreate(0x100, wk->heapId);
-    GFL_WordSetFormatStrbuf(MBUtilMsg_GetWordSet(wk->msg), name, src);
-    GFL_StrBufFree(src);
+    name = GFL_StringBufCreate(0x100, wk->heapId);
+    GFL_WordSetFormatStringBuffer(MBUtilMsg_GetWordSet(wk->msg), name, src);
+    GFL_StringBufFree(src);
 #ifdef BLACK2
     if (wk->startMenu == FALSE) {
-        intro = GFL_MsgDataLoadStrbufNew(MBUtilMsg_GetMsgData(wk->msg), 0xd);
+        intro = GFL_MessageDataLoadStringBufferNew(MBUtilMsg_GetMsgData(wk->msg), 0xd);
     } else {
-        intro = GFL_MsgDataLoadStrbufNew(MBUtilMsg_GetMsgData(wk->msg), 0x10);
+        intro = GFL_MessageDataLoadStringBufferNew(MBUtilMsg_GetMsgData(wk->msg), 0x10);
     }
 #else
     if (wk->startMenu == FALSE) {
-        intro = GFL_MsgDataLoadStrbufNew(MBUtilMsg_GetMsgData(wk->msg), 0xe);
+        intro = GFL_MessageDataLoadStringBufferNew(MBUtilMsg_GetMsgData(wk->msg), 0xe);
     } else {
-        intro = GFL_MsgDataLoadStrbufNew(MBUtilMsg_GetMsgData(wk->msg), 0x11);
+        intro = GFL_MessageDataLoadStringBufferNew(MBUtilMsg_GetMsgData(wk->msg), 0x11);
     }
 #endif
-    nameLength = GFL_StrBufGetCharCount(name);
-    introLength = GFL_StrBufGetCharCount(intro);
-    MI_CpuCopy16(GFL_StrBufGetStringPtr(name), wk->gameName, nameLength * 2);
-    MI_CpuCopy16(GFL_StrBufGetStringPtr(intro), wk->gameIntro, introLength * 2);
-    GFL_StrBufFree(name);
-    GFL_StrBufFree(intro);
+    nameLength = GFL_StringBufGetCharCount(name);
+    introLength = GFL_StringBufGetCharCount(intro);
+    MI_CpuCopy16(GFL_StringBufGetStringPtr(name), wk->gameName, nameLength * 2);
+    MI_CpuCopy16(GFL_StringBufGetStringPtr(intro), wk->gameIntro, introLength * 2);
+    GFL_StringBufFree(name);
+    GFL_StringBufFree(intro);
     // The child's font has the characters of the game's charset at other codes
     wk->gameName[nameLength] = 0;
     wk->gameIntro[introLength] = 0;
@@ -900,11 +900,11 @@ static void MBParent_SetupGameInfo(MBParentWork *wk) {
     wk->distributionDone = FALSE;
     GFL_OvlLoad(OVERLAY_ID(30));
     if (wk->startMenu == FALSE) {
-        GFL_BGSysSetBGEnabled(2, TRUE);
-        GFL_BGSysSetBGEnabled(0, TRUE);
+        GFL_BGSystemSetBGEnabled(2, TRUE);
+        GFL_BGSystemSetBGEnabled(0, TRUE);
     } else {
-        GFL_BGSysSetBGEnabled(5, TRUE);
-        GFL_BGSysSetBGEnabled(4, TRUE);
+        GFL_BGSystemSetBGEnabled(5, TRUE);
+        GFL_BGSystemSetBGEnabled(4, TRUE);
     }
     CARD_SetPulledOutCallback(MBParent_CardPulledOut);
 }
@@ -915,11 +915,11 @@ static void MBParent_FreeGameInfo(MBParentWork *wk) {
     GFL_HeapFree(wk->gameName);
     GFL_HeapFree(wk->gameIntro);
     if (wk->startMenu == FALSE) {
-        GFL_BGSysSetBGEnabled(2, FALSE);
-        GFL_BGSysSetBGEnabled(0, FALSE);
+        GFL_BGSystemSetBGEnabled(2, FALSE);
+        GFL_BGSystemSetBGEnabled(0, FALSE);
     } else {
-        GFL_BGSysSetBGEnabled(5, FALSE);
-        GFL_BGSysSetBGEnabled(4, FALSE);
+        GFL_BGSystemSetBGEnabled(5, FALSE);
+        GFL_BGSystemSetBGEnabled(4, FALSE);
     }
 }
 
@@ -987,7 +987,7 @@ static BOOL MBParent_UpdateDistribution(MBParentWork *wk) {
             MBUtilMsg_PrintAtOnce(wk->msg, 0x15);
         }
         MBUtilMsg_SetShowWaitIcon(wk->msg, 1);
-        ClActor_SetSequence(wk->cancelButton, 15);
+        CellActor_SetSequence(wk->cancelButton, 15);
         wk->distributionSequence = MB_PARENT_DIST_SEQ_DONE;
         break;
     case MB_PARENT_DIST_SEQ_DONE:
@@ -1036,7 +1036,7 @@ static void MBParent_StartMBP(MBParentWork *wk) {
     wk->registry.iconPalettePathp = iconPalettePaths[GAME_VERSION == VERSION_BLACK2];
     wk->registry.gameNamep = wk->gameName;
     wk->registry.gameIntroductionp = wk->gameIntro;
-    MultibootParent_Init(HEAPID_MB_PARENT, MB_PARENT_GGID, MB_TGID_AUTO);
+    MultibootParent_Init(HEAPID_MULTIBOOT_PARENT, MB_PARENT_GGID, MB_TGID_AUTO);
     MultibootParent_Start(&wk->registry, channel);
 }
 
@@ -1045,14 +1045,14 @@ static void MBParent_UpdateEntry(MBParentWork *wk) {
     MultibootParent_GetState();
     switch (MultibootParent_GetState()) {
     case MULTIBOOT_PARENT_STATE_ENTRY:
-        if (wk->cancelSeq == MB_PARENT_CANCEL_SEQ_NONE) {
+        if (wk->cancelSequence == MB_PARENT_CANCEL_SEQ_NONE) {
             int hit = GFL_HIDGetTouchPressedRect(sCancelButtonRect);
 
             if (GCTX_HIDGetPressedKeys() == PAD_BUTTON_B || (hit == 0 && wk->startMenu == FALSE)) {
-                wk->cancelSeq = MB_PARENT_CANCEL_SEQ_PRINT;
-                ClActor_SetSequence(wk->cancelButton, 9);
-                ClActor_SetAutoAnim(wk->cancelButton, TRUE);
-                GFL_SndSEPlay(SEQ_SE_CANCEL1);
+                wk->cancelSequence = MB_PARENT_CANCEL_SEQ_PRINT;
+                CellActor_SetSequence(wk->cancelButton, 9);
+                CellActor_SetAutoAnim(wk->cancelButton, TRUE);
+                GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             } else if (MultibootParent_IsBootableAll()) {
                 MultibootParent_StartRebootAll();
             }
@@ -1068,10 +1068,10 @@ static void MBParent_UpdateEntry(MBParentWork *wk) {
         wk->distributionSequence = MB_PARENT_DIST_SEQ_STOPPED;
         break;
     }
-    switch (wk->cancelSeq) {
+    switch (wk->cancelSequence) {
     case MB_PARENT_CANCEL_SEQ_PRINT:
         MBUtilMsg_ClearWindow(wk->msg);
-        ClActor_SetSequence(wk->cancelButton, 15);
+        CellActor_SetSequence(wk->cancelButton, 15);
         if (wk->startMenu == FALSE) {
             MBUtilMsg_SetWindow(wk->msg, 7);
             MBUtilMsg_Print(wk->msg, 9, TextSpeed_GetCurrentWait());
@@ -1079,7 +1079,7 @@ static void MBParent_UpdateEntry(MBParentWork *wk) {
             MBUtilMsg_SetWindow(wk->msg, 5);
             MBUtilMsg_Print(wk->msg, 0x2a, TextSpeed_GetCurrentWait());
         }
-        wk->cancelSeq = MB_PARENT_CANCEL_SEQ_ASK;
+        wk->cancelSequence = MB_PARENT_CANCEL_SEQ_ASK;
         break;
     case MB_PARENT_CANCEL_SEQ_ASK:
         if (MBUtilMsg_IsPrintDone(wk->msg) == TRUE) {
@@ -1088,7 +1088,7 @@ static void MBParent_UpdateEntry(MBParentWork *wk) {
             } else {
                 MBUtilMsg_CreateConfirm(wk->msg, 0);
             }
-            wk->cancelSeq = MB_PARENT_CANCEL_SEQ_ANSWER;
+            wk->cancelSequence = MB_PARENT_CANCEL_SEQ_ANSWER;
         }
         break;
     case MB_PARENT_CANCEL_SEQ_ANSWER: {
@@ -1100,11 +1100,11 @@ static void MBParent_UpdateEntry(MBParentWork *wk) {
             answer = MBUtilMsg_UpdateConfirm(wk->msg);
         }
         if (answer == MB_UTIL_MSG_YES) {
-            GFL_ASSERT_MSG(MultibootParent_GetState() == MULTIBOOT_PARENT_STATE_ENTRY,
-                           "state is not[MBP_STATE_ENTRY][%d]!!!\n", MultibootParent_GetState());
-            MBParent_SetPalParkResult(wk, PAL_PARK_RESULT_CANCELED);
+            GFL_ASSERT_MESSAGE(MultibootParent_GetState() == MULTIBOOT_PARENT_STATE_ENTRY,
+                               "state is not[MBP_STATE_ENTRY][%d]!!!\n", MultibootParent_GetState());
+            MBParent_SetPalParkResult(wk, PALETTE_PARK_RESULT_CANCELED);
             MultibootParent_Cancel();
-            wk->cancelSeq = MB_PARENT_CANCEL_SEQ_CANCELLED;
+            wk->cancelSequence = MB_PARENT_CANCEL_SEQ_CANCELLED;
         } else if (answer == MB_UTIL_MSG_NO) {
             PlayerInfo *playerInfo = GetGameDataPlayerInfo(wk->param->gameData);
 
@@ -1121,14 +1121,14 @@ static void MBParent_UpdateEntry(MBParentWork *wk) {
             }
             MBUtilMsg_CreateWordSet(wk->msg);
             MBUtilMsg_SetNumberZeroPadded(wk->msg, 0, getTrainerID(playerInfo), 5);
-            ClActor_SetSequence(wk->cancelButton, 1);
+            CellActor_SetSequence(wk->cancelButton, 1);
             if (wk->startMenu == FALSE) {
                 MBUtilMsg_Print(wk->msg, 0, TextSpeed_GetCurrentWait());
             } else {
                 MBUtilMsg_Print(wk->msg, 0x14, TextSpeed_GetCurrentWait());
             }
             MBUtilMsg_FreeWordSet(wk->msg);
-            wk->cancelSeq = MB_PARENT_CANCEL_SEQ_NONE;
+            wk->cancelSequence = MB_PARENT_CANCEL_SEQ_NONE;
         }
         break;
     }
@@ -1142,43 +1142,43 @@ static BOOL MBParent_OnWirelessDone(BOOL success) {
 
 static void MBParent_SetPalParkResult(MBParentWork *wk, u8 result) {
     if (wk->startMenu == FALSE) {
-        u8 current = TrainerGameInfo_GetPalParkResult(wk->trainerGameInfo);
+        u8 current = TrainerGameInfo_GetPaletteParkResult(wk->trainerGameInfo);
         BOOL set = FALSE;
 
         switch (result) {
-        case PAL_PARK_RESULT_TRANSFERRED:
-            if (current != PAL_PARK_RESULT_HIGH_SCORE && current != PAL_PARK_RESULT_ERROR &&
-                current != PAL_PARK_RESULT_ERROR_AFTER_TRANSFER) {
+        case PALETTE_PARK_RESULT_TRANSFERRED:
+            if (current != PALETTE_PARK_RESULT_HIGH_SCORE && current != PALETTE_PARK_RESULT_ERROR &&
+                current != PALETTE_PARK_RESULT_ERROR_AFTER_TRANSFER) {
                 set = TRUE;
             }
             break;
-        case PAL_PARK_RESULT_HIGH_SCORE:
-            if (current != PAL_PARK_RESULT_ERROR && current != PAL_PARK_RESULT_ERROR_AFTER_TRANSFER) {
+        case PALETTE_PARK_RESULT_HIGH_SCORE:
+            if (current != PALETTE_PARK_RESULT_ERROR && current != PALETTE_PARK_RESULT_ERROR_AFTER_TRANSFER) {
                 set = TRUE;
             }
             break;
-        case PAL_PARK_RESULT_NONE_TRANSFERRED:
-            if (current != PAL_PARK_RESULT_TRANSFERRED && current != PAL_PARK_RESULT_HIGH_SCORE &&
-                current != PAL_PARK_RESULT_ERROR && current != PAL_PARK_RESULT_ERROR_AFTER_TRANSFER) {
+        case PALETTE_PARK_RESULT_NONE_TRANSFERRED:
+            if (current != PALETTE_PARK_RESULT_TRANSFERRED && current != PALETTE_PARK_RESULT_HIGH_SCORE &&
+                current != PALETTE_PARK_RESULT_ERROR && current != PALETTE_PARK_RESULT_ERROR_AFTER_TRANSFER) {
                 set = TRUE;
             }
             break;
-        case PAL_PARK_RESULT_ERROR:
+        case PALETTE_PARK_RESULT_ERROR:
             set = TRUE;
             if (wk->receivedCount != 0) {
-                result = PAL_PARK_RESULT_ERROR_AFTER_TRANSFER;
+                result = PALETTE_PARK_RESULT_ERROR_AFTER_TRANSFER;
             }
             break;
-        case PAL_PARK_RESULT_CANCELED:
-            if (current != PAL_PARK_RESULT_NONE_TRANSFERRED && current != PAL_PARK_RESULT_TRANSFERRED &&
-                current != PAL_PARK_RESULT_HIGH_SCORE && current != PAL_PARK_RESULT_ERROR &&
-                current != PAL_PARK_RESULT_ERROR_AFTER_TRANSFER) {
+        case PALETTE_PARK_RESULT_CANCELED:
+            if (current != PALETTE_PARK_RESULT_NONE_TRANSFERRED && current != PALETTE_PARK_RESULT_TRANSFERRED &&
+                current != PALETTE_PARK_RESULT_HIGH_SCORE && current != PALETTE_PARK_RESULT_ERROR &&
+                current != PALETTE_PARK_RESULT_ERROR_AFTER_TRANSFER) {
                 set = TRUE;
             }
             break;
         }
         if (set == TRUE) {
-            TrainerGameInfo_SetPalParkResult(wk->trainerGameInfo, result);
+            TrainerGameInfo_SetPaletteParkResult(wk->trainerGameInfo, result);
         }
     }
 }
@@ -1211,16 +1211,16 @@ static void MBParent_ReceivePokemon(MBParentWork *wk) {
     MBUtilMsg_SetShowWaitIcon(wk->msg, 1);
     MBParent_StorePokemon(wk);
     if (wk->startMenu == FALSE) {
-        u16 highScore = TrainerGameInfo_GetPalParkHighScore(wk->trainerGameInfo);
+        u16 highScore = TrainerGameInfo_GetPaletteParkHighScore(wk->trainerGameInfo);
         u16 score = MBComm_GetScore(wk->comm);
 
         if (highScore < score) {
-            TrainerGameInfo_SetPalParkHighScore(wk->trainerGameInfo, score);
-            MBParent_SetPalParkResult(wk, PAL_PARK_RESULT_HIGH_SCORE);
+            TrainerGameInfo_SetPaletteParkHighScore(wk->trainerGameInfo, score);
+            MBParent_SetPalParkResult(wk, PALETTE_PARK_RESULT_HIGH_SCORE);
         } else if (count == 0) {
-            MBParent_SetPalParkResult(wk, PAL_PARK_RESULT_NONE_TRANSFERRED);
+            MBParent_SetPalParkResult(wk, PALETTE_PARK_RESULT_NONE_TRANSFERRED);
         } else {
-            MBParent_SetPalParkResult(wk, PAL_PARK_RESULT_TRANSFERRED);
+            MBParent_SetPalParkResult(wk, PALETTE_PARK_RESULT_TRANSFERRED);
         }
         if (wk->highScore < score) {
             wk->highScore = score;
@@ -1252,7 +1252,7 @@ static void MBParent_StorePokemon(MBParentWork *wk) {
         partyPkm = boxPkmRegenToPartyPkm(pkm, wk->heapId);
         addPkmToDex(pokedex, partyPkm);
         GFL_HeapFree(partyPkm);
-        GFL_ASSERT_MSG(result == TRUE, "Multiboot parent Box is full!!\n");
+        GFL_ASSERT_MESSAGE(result == TRUE, "Multiboot parent Box is full!!\n");
     }
 }
 
@@ -1638,12 +1638,12 @@ static void MBParent_UpdateResult(MBParentWork *wk) {
 }
 
 static BOOL MBParent_CardPulledOut(void) {
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     if (sTitleOnSub == TRUE) {
-        GFL_BGSysSetBGEnabled(4, TRUE);
+        GFL_BGSystemSetBGEnabled(4, TRUE);
     } else {
-        GFL_BGSysSetBGEnabled(2, TRUE);
+        GFL_BGSystemSetBGEnabled(2, TRUE);
     }
     return TRUE;
 }
@@ -1655,21 +1655,21 @@ static BOOL MBParentProc_Init(GameProc *proc, u32 *state, void *param, void *wor
     if (GFL_NetIsEnded() == FALSE) {
         return FALSE;
     }
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_MB_PARENT, 0x130000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(MBParentWork), HEAPID_MB_PARENT);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_MULTIBOOT_PARENT, 0x130000);
+    wk = GFL_ProcInitSubsystem(proc, sizeof(MBParentWork), HEAPID_MULTIBOOT_PARENT);
     if (mailboxParam == NULL) {
-        mailboxParam = GFL_HeapAllocate(HEAPID_MB_PARENT, sizeof(MBParentParam), FALSE, "mb_parent_sys.c", 2843);
+        mailboxParam = GFL_HeapAllocate(HEAPID_MULTIBOOT_PARENT, sizeof(MBParentParam), FALSE, "mb_parent_sys.c", 2843);
         if (GCTX_HIDGetHeldKeys() & PAD_BUTTON_R) {
             mailboxParam->startMenu = TRUE;
         } else {
             mailboxParam->startMenu = FALSE;
-            mailboxParam->gameData = GameData_Create(HEAPID_MB_PARENT);
+            mailboxParam->gameData = GameData_Create(HEAPID_MULTIBOOT_PARENT);
         }
     }
     if (mailboxParam->startMenu == TRUE) {
-        mailboxParam->gameData = GameData_Create(HEAPID_MB_PARENT);
+        mailboxParam->gameData = GameData_Create(HEAPID_MULTIBOOT_PARENT);
     }
-    wk->heapId = HEAPID_MB_PARENT;
+    wk->heapId = HEAPID_MULTIBOOT_PARENT;
     wk->param = mailboxParam;
     wk->netError = FALSE;
     wk->wirelessError = FALSE;
@@ -1697,7 +1697,7 @@ static BOOL MBParentProc_Exit(GameProc *proc, u32 *state, void *param, void *wor
         GFL_HeapFree(wk->param);
     }
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_MB_PARENT);
+    GFL_HeapDelete(HEAPID_MULTIBOOT_PARENT);
     if (netError == TRUE) {
         if (startMenu) {
             if (eventsPaused == TRUE || GFL_NetErrCheck() == TRUE) {

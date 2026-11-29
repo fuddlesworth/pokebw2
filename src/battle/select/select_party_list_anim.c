@@ -199,9 +199,10 @@ static void BattlePartyListAnim_PutButton(BPlistWork *work, u8 button, u8 state,
                          FALSE, "b_plist_anm.c", 517);
 
     BattlePartyListAnim_MakeButtonScrn(work, buf, button, state, mode);
-    GFL_BGSysLoadScrAreaAll(6, buf, sBattlePartyListButtonRects[button].x, sBattlePartyListButtonRects[button].y,
-                            sBattlePartyListButtonRects[button].width, sBattlePartyListButtonRects[button].height);
-    GFL_BGSysQueueScrLoad(6);
+    GFL_BGSystemLoadScriptAreaAll(6, buf, sBattlePartyListButtonRects[button].x, sBattlePartyListButtonRects[button].y,
+                                  sBattlePartyListButtonRects[button].width,
+                                  sBattlePartyListButtonRects[button].height);
+    GFL_BGSystemQueueScriptLoad(6);
     GFL_HeapFree(buf);
 }
 
@@ -427,9 +428,9 @@ static u8 BattlePartyListAnim_CanSwitch(BPlistWork *work) {
 }
 
 void BattlePartyListAnim_PutReturnButton(BPlistWork *work) {
-    u8 pos1, pos2;
+    u8 position1, pos2;
 
-    if (BattlePartyListMain_PopSwap(work, &pos1, &pos2, FALSE) == TRUE) {
+    if (BattlePartyListMain_PopSwap(work, &position1, &pos2, FALSE) == TRUE) {
         BattlePartyListAnim_PutButton(work, BATTLE_PARTY_LIST_BUTTON_BACK, BATTLE_PARTY_LIST_BUTTON_NORMAL,
                                       BATTLE_PARTY_LIST_PLATE_IN_BATTLE);
     } else {

@@ -93,7 +93,7 @@ struct CommTvtWork {
     Font *font;
     MsgData *msgData;
     PrintQueue *printQueue;
-    AppTaskMenuRes *taskMenuRes;
+    AppTaskMenuRes *taskMenuResource;
     TCBExManager *tcbEx;
     WaitIcon *waitIcon;
     CtvtCamera *camera;
@@ -134,14 +134,14 @@ static const u8 sTalkerCursorX[COMM_XTRANSCEIVER_MEMBERS] = { 88, 88, 184, 184 }
 static const u8 sTalkerCursorY[COMM_XTRANSCEIVER_MEMBERS] = { 72, 200, 72, 200 };
 
 // Declared in an order that gives the original layout of the data (tools/decomp/rodata_order.py)
-static const BGSysVRAMConfig sCommXtransceiverVRAMConfig = {
+static const BGSystemVRAMConfig sCommXtransceiverVRAMConfig = {
     GX_VRAM_BG_256_AB, GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_16_F,  GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
 };
 
-static const BGSysLCDConfig sCommXtransceiverLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_5, GX_BGMODE_0,
-                                                           GX_BG0_AS_2D };
+static const BGSystemLCDConfig sCommXtransceiverLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_5, GX_BGMODE_0,
+                                                              GX_BG0_AS_2D };
 
 // The video's bitmaps (BG 2 and BG 3) are made in CommXtransceiver_InitGraphics
 static const BGSetup sCommXtransceiverBG4Setup = {
@@ -238,12 +238,12 @@ static const BGSetup sCommXtransceiverBG1Setup = {
 static inline void CommXtransceiver_CreateNameWindows(CommTvtWork *sys) {
     u8 i;
 
-    sys->nameWindows[0] = BmpWin_CreateDynamic(0, 2, 10, 12, 2, 10, TRUE);
-    sys->nameWindows[1] = BmpWin_CreateDynamic(0, 18, 10, 12, 2, 10, TRUE);
-    sys->nameWindows[2] = BmpWin_CreateDynamic(0, 2, 22, 12, 2, 10, TRUE);
-    sys->nameWindows[3] = BmpWin_CreateDynamic(0, 18, 22, 12, 2, 10, TRUE);
+    sys->nameWindows[0] = BmpWindow_CreateDynamic(0, 2, 10, 12, 2, 10, TRUE);
+    sys->nameWindows[1] = BmpWindow_CreateDynamic(0, 18, 10, 12, 2, 10, TRUE);
+    sys->nameWindows[2] = BmpWindow_CreateDynamic(0, 2, 22, 12, 2, 10, TRUE);
+    sys->nameWindows[3] = BmpWindow_CreateDynamic(0, 18, 22, 12, 2, 10, TRUE);
     for (i = 0; i < COMM_XTRANSCEIVER_MEMBERS; i++) {
-        GFL_BitmapFill(BmpWin_GetBitmap(sys->nameWindows[i]), 0);
+        GFL_BitmapFill(BmpWindow_GetBitmap(sys->nameWindows[i]), 0);
     }
     sys->namesPrinted = 0;
     sys->namesPending = 0;
@@ -258,7 +258,7 @@ static void CommXtransceiver_Init(CommTvtWork *sys) {
     CommXtransceiver_InitGraphics(sys);
     CommXtransceiver_LoadResources(sys);
     CommXtransceiver_InitMessages(sys);
-    sys->taskMenuRes = AppTaskMenuRes_Create(4, 7, sys->font, sys->printQueue, sys->heapId);
+    sys->taskMenuResource = AppTaskMenuResource_Create(4, 7, sys->font, sys->printQueue, sys->heapId);
     sys->camera = XtransceiverCommCamera_Create(sys, sys->heapId);
     sys->comm = XtransceiverCommComm_Create(sys, sys->heapId);
     sys->talk = XtransceiverCommTalk_Create(sys, sys->heapId);
@@ -303,16 +303,16 @@ static void CommXtransceiver_Init(CommTvtWork *sys) {
         XtransceiverCommComm_SetNextConnectType(sys, sys->comm, XTRANSCEIVER_COMM_CONNECT_MAC);
         XtransceiverCommComm_SetParentMac(sys, sys->comm, sys->param->parentMac);
         sys->nextMode = COMM_XTRANSCEIVER_MODE_CALL;
-        FieldSnd_StopRingtone(GameData_GetFieldSoundSystem(sys->param->gameData));
+        FieldSound_StopRingtone(GameData_GetFieldSoundSystem(sys->param->gameData));
         break;
-    case COMM_TVT_START_EXISTING:
+    case COMM_XTRANSCEIVER_START_EXISTING:
         XtransceiverCommComm_SetNextConnectType(sys, sys->comm, XTRANSCEIVER_COMM_CONNECT_EXISTING);
         sys->nextMode = COMM_XTRANSCEIVER_MODE_CALL;
         break;
     }
 
     CommXtransceiver_CreateNameWindows(sys);
-    GFL_SndBGMPlay(SEQ_BGM_SILENCE_FIELD, 0xffff);
+    GFL_SoundBGMPlay(SEQ_BGM_SILENCE_FIELD, 0xffff);
 }
 
 // Makes again what CommXtransceiver_Suspend freed for the game
@@ -333,24 +333,24 @@ static void CommXtransceiver_Resume(CommTvtWork *sys) {
     sys->endRequested = FALSE;
     sys->pictureLocked = FALSE;
     CommXtransceiver_CreateNameWindows(sys);
-    GFL_BGSysLoadNCLRDefault(23, 5, 0, 0x140, 0x20, sys->heapId);
-    GFL_BGSysLoadNCLRDefault(23, 5, 4, 0x140, 0x20, sys->heapId);
+    GFL_BGSystemLoadNCLRDefault(23, 5, 0, 0x140, 0x20, sys->heapId);
+    GFL_BGSystemLoadNCLRDefault(23, 5, 4, 0x140, 0x20, sys->heapId);
     GFL_TextRndResetColorIndexLUT();
-    LoadSysMsgBox(4, 0x140, 9, 0, sys->heapId);
-    LoadSysMsgBox(0, 0x200, 9, 0, sys->heapId);
-    sys->taskMenuRes = AppTaskMenuRes_Create(4, 7, sys->font, sys->printQueue, sys->heapId);
+    LoadSystemMessageBox(4, 0x140, 9, 0, sys->heapId);
+    LoadSystemMessageBox(0, 0x200, 9, 0, sys->heapId);
+    sys->taskMenuResource = AppTaskMenuResource_Create(4, 7, sys->font, sys->printQueue, sys->heapId);
     XtransceiverCommCamera_Restart(sys, sys->camera);
     NetLdata_Init(heapId, FALSE);
     XtransceiverCommComm_ResetSession(sys, sys->comm);
     GFL_NetSetIconScreen(FALSE, sys->heapId);
-    GFL_SndBGMPlay(SEQ_BGM_SILENCE_FIELD, 0xffff);
+    GFL_SoundBGMPlay(SEQ_BGM_SILENCE_FIELD, 0xffff);
 }
 
 static void CommXtransceiver_Free(CommTvtWork *sys) {
     u8 i;
 
     for (i = 0; i < COMM_XTRANSCEIVER_MEMBERS; i++) {
-        BmpWin_Free(sys->nameWindows[i]);
+        BmpWindow_Free(sys->nameWindows[i]);
     }
     GFL_TCBRemove(sys->vblankTask);
     DrawSystem_Delete(sys->drawSystem);
@@ -361,7 +361,7 @@ static void CommXtransceiver_Free(CommTvtWork *sys) {
     NetLdata_Exit();
     XtransceiverCommComm_Delete(sys, sys->comm);
     XtransceiverCommCamera_Delete(sys, sys->camera);
-    AppTaskMenuRes_Free(sys->taskMenuRes);
+    AppTaskMenuResource_Free(sys->taskMenuResource);
     CommXtransceiver_FreeMessages(sys);
     CommXtransceiver_FreeResources(sys);
     CommXtransceiver_FreeGraphics(sys);
@@ -372,14 +372,14 @@ static void CommXtransceiver_Suspend(CommTvtWork *sys) {
     u8 i;
 
     for (i = 0; i < COMM_XTRANSCEIVER_MEMBERS; i++) {
-        BmpWin_Free(sys->nameWindows[i]);
+        BmpWindow_Free(sys->nameWindows[i]);
     }
     GFL_TCBRemove(sys->vblankTask);
     if (sys->waitIcon != NULL) {
         WaitIcon_Free(sys->waitIcon);
         sys->waitIcon = NULL;
     }
-    AppTaskMenuRes_Free(sys->taskMenuRes);
+    AppTaskMenuResource_Free(sys->taskMenuResource);
     CommXtransceiver_FreeResources(sys);
     CommXtransceiver_FreeGraphics(sys);
     XtransceiverCommComm_ScanNone(sys, sys->comm);
@@ -445,7 +445,7 @@ static BOOL CommXtransceiver_Main(CommTvtWork *sys) {
 
     XtransceiverCommCamera_Update(sys, sys->camera);
     DrawSystem_Update(sys->drawSystem);
-    ClActSys_Draw();
+    CellActorSystem_Draw();
     PrintQueue_Main(sys->printQueue);
     CommXtransceiver_UpdateNames(sys);
     {
@@ -462,9 +462,9 @@ static BOOL CommXtransceiver_Main(CommTvtWork *sys) {
                                                sizeof(sys->palettes[0]));
         }
     }
-    GFL_TCBExMgrUpdate(sys->tcbEx);
-    GFL_BGSysMoveBG(1, BG_MOVE_SET_X, GFL_RandomLCAlt(256));
-    GFL_BGSysMoveBG(1, BG_MOVE_SET_Y, GFL_RandomLCAlt(256));
+    GFL_TCBExManagerUpdate(sys->tcbEx);
+    GFL_BGSystemMoveBG(1, BG_MOVE_SET_X, GFL_RandomLCAlt(256));
+    GFL_BGSystemMoveBG(1, BG_MOVE_SET_Y, GFL_RandomLCAlt(256));
     return FALSE;
 }
 
@@ -473,18 +473,18 @@ static void CommXtransceiver_VBlank(TCB *tcb, void *data) {
 
     if (sys->mode != COMM_XTRANSCEIVER_MODE_GAME) {
         XtransceiverCommCamera_Draw(sys, sys->camera);
-        ClActSys_VBlank();
+        CellActorSystem_VBlank();
         DrawSystem_Draw(sys->drawSystem);
         XtransceiverCommTalk_Draw(sys, sys->talk);
     }
 }
 
 static void CommXtransceiver_InitGraphics(CommTvtWork *sys) {
-    ClActSysSetup clactSetup;
+    CellActorSystemSetup clactSetup;
 
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
     Wipe_SetScreenCovered(0, 0);
@@ -494,10 +494,10 @@ static void CommXtransceiver_InitGraphics(CommTvtWork *sys) {
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
-    GFL_BGSysSetVRAMBanks(&sCommXtransceiverVRAMConfig);
-    GFL_BGSysCreate(sys->heapId);
-    BmpWin_InitAllocator(sys->heapId);
-    GFL_BGSysSetLCDConfig(&sCommXtransceiverLCDConfig);
+    GFL_BGSystemSetVRAMBanks(&sCommXtransceiverVRAMConfig);
+    GFL_BGSystemCreate(sys->heapId);
+    BmpWindow_InitAllocator(sys->heapId);
+    GFL_BGSystemSetLCDConfig(&sCommXtransceiverLCDConfig);
     CommXtransceiver_CreateBG(&sCommXtransceiverBG0Setup, 0, BGMODE_TEXT);
     CommXtransceiver_CreateBG(&sCommXtransceiverBG1Setup, 1, BGMODE_TEXT);
     CommXtransceiver_CreateBG(&sCommXtransceiverBG4Setup, 4, BGMODE_TEXT);
@@ -510,14 +510,14 @@ static void CommXtransceiver_InitGraphics(CommTvtWork *sys) {
     MI_CpuFill8(G2_GetBG3ScrPtr(), 0, 256 * 192 * 2);
     G2_SetBG2Priority(1);
     G2_SetBG3Priority(2);
-    GFL_BGSysSetBGEnabled(2, TRUE);
-    GFL_BGSysSetBGEnabled(3, TRUE);
-    clactSetup = gClActSysSetupSplitScreens;
-    ClActSys_Create(&clactSetup, &sCommXtransceiverVRAMConfig, sys->heapId);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    sys->clactUnit = ClActUnit_Create(64, 0, sys->heapId);
-    ClActUnit_UseSystemRenderer(sys->clactUnit);
+    GFL_BGSystemSetBGEnabled(2, TRUE);
+    GFL_BGSystemSetBGEnabled(3, TRUE);
+    clactSetup = gCellActorSystemSetupSplitScreens;
+    CellActorSystem_Create(&clactSetup, &sCommXtransceiverVRAMConfig, sys->heapId);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    sys->clactUnit = CellActorUnit_Create(64, 0, sys->heapId);
+    CellActorUnit_UseSystemRenderer(sys->clactUnit);
     // The video's windows: window 0 covers the screen, window 1 its right half
     GX_SetVisibleWnd(GX_WNDMASK_W0 | GX_WNDMASK_W1);
     G2_SetWnd0InsidePlane(0x1f, TRUE);
@@ -529,68 +529,68 @@ static void CommXtransceiver_InitGraphics(CommTvtWork *sys) {
 
 static void CommXtransceiver_FreeGraphics(CommTvtWork *sys) {
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
-    ClActUnit_Delete(sys->clactUnit);
-    ClActSys_Delete();
-    GFL_BGSysReleaseBG(7);
-    GFL_BGSysReleaseBG(6);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(4);
-    GFL_BGSysReleaseBG(1);
-    GFL_BGSysReleaseBG(0);
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    CellActorUnit_Delete(sys->clactUnit);
+    CellActorSystem_Delete();
+    GFL_BGSystemReleaseBG(7);
+    GFL_BGSystemReleaseBG(6);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(4);
+    GFL_BGSystemReleaseBG(1);
+    GFL_BGSystemReleaseBG(0);
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
 }
 
 static void CommXtransceiver_CreateBG(const BGSetup *setup, u8 bg, u8 mode) {
-    GFL_BGSysCreateBG(bg, setup, mode);
-    GFL_BGSysSetBGEnabled(bg, TRUE);
-    GFL_BGSysClearBG(bg);
-    GFL_BGSysLoadScr(bg);
+    GFL_BGSystemCreateBG(bg, setup, mode);
+    GFL_BGSystemSetBGEnabled(bg, TRUE);
+    GFL_BGSystemClearBG(bg);
+    GFL_BGSystemLoadScript(bg);
 }
 
 static void CommXtransceiver_LoadResources(CommTvtWork *sys) {
     PlayerInfo *player = GetGameDataPlayerInfo(sys->param->gameData);
     ArcTool *arc;
-    ClActorSetup setup;
+    CellActorSetup setup;
     NNSG2dPaletteData *palette;
     void *file;
 
-    sys->arc = GFL_ArcSysCreateFileHandle(ARCID_TVT, sys->heapId);
+    sys->arc = GFL_ArcSystemCreateFileHandle(ARCID_TVT, sys->heapId);
     if (getTrainerGender(player) == GENDER_MALE) {
         GFL_G2DIOLoadArcNCLRDefault(sys->arc, 7, 4, 0, 0xc0, sys->heapId);
     } else {
         GFL_G2DIOLoadArcNCLRDefault(sys->arc, 6, 4, 0, 0xc0, sys->heapId);
     }
-    GFL_BGSysLoadArcNCGRStatic(sys->arc, 12, 7, 0, 0, FALSE, sys->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(sys->arc, 14, 7, 0, 0, FALSE, sys->heapId);
-    GFL_BGSysLoadScr(7);
+    GFL_BGSystemLoadArcNCGRStatic(sys->arc, 12, 7, 0, 0, FALSE, sys->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(sys->arc, 14, 7, 0, 0, FALSE, sys->heapId);
+    GFL_BGSystemLoadScript(7);
     GFL_G2DIOLoadArcNCLRDefault(sys->arc, 0, 0, 0x20, 0x20, sys->heapId);
-    GFL_BGSysLoadArcNCGRStatic(sys->arc, 8, 1, 0, 0, FALSE, sys->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(sys->arc, 13, 1, 0, 0, FALSE, sys->heapId);
-    GFL_BGSysLoadScr(1);
-    sys->objResources[0] = ClActSys_LoadPlttEx(sys->arc, 3, 0, 0, sys->heapId);
-    sys->objResources[4] = ClActSys_LoadChars(sys->arc, 27, FALSE, 0, sys->heapId);
-    sys->objResources[8] = ClActSys_LoadCellAnims(sys->arc, 21, 24, sys->heapId);
-    sys->objResources[1] = ClActSys_LoadPlttEx(sys->arc, 3, 1, 0, sys->heapId);
-    sys->objResources[5] = ClActSys_LoadChars(sys->arc, 26, FALSE, 1, sys->heapId);
-    sys->objResources[9] = ClActSys_LoadCellAnims(sys->arc, 20, 23, sys->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(sys->arc, 8, 1, 0, 0, FALSE, sys->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(sys->arc, 13, 1, 0, 0, FALSE, sys->heapId);
+    GFL_BGSystemLoadScript(1);
+    sys->objResources[0] = CellActorSystem_LoadPlttEx(sys->arc, 3, 0, 0, sys->heapId);
+    sys->objResources[4] = CellActorSystem_LoadChars(sys->arc, 27, FALSE, 0, sys->heapId);
+    sys->objResources[8] = CellActorSystem_LoadCellAnims(sys->arc, 21, 24, sys->heapId);
+    sys->objResources[1] = CellActorSystem_LoadPlttEx(sys->arc, 3, 1, 0, sys->heapId);
+    sys->objResources[5] = CellActorSystem_LoadChars(sys->arc, 26, FALSE, 1, sys->heapId);
+    sys->objResources[9] = CellActorSystem_LoadCellAnims(sys->arc, 20, 23, sys->heapId);
 
-    arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), sys->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), sys->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, AppMenuCommon_GetBarBgPaletteFile(), 0, 0, 0x20, sys->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, AppMenuCommon_GetBarBgCharFile(), 0, 0, 0, FALSE, sys->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, AppMenuCommon_GetBarBgCharFile(), 0, 0, 0, FALSE, sys->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, AppMenuCommon_GetBarBgPaletteFile(), 4, 0xc0, 0x20, sys->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, AppMenuCommon_GetBarBgCharFile(), 5, 0, 0, FALSE, sys->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, AppMenuCommon_GetBarScreenFile(), 5, 0, 0, FALSE, sys->heapId);
-    GFL_BGSysSetScrPaletteNo(5, 0, 21, 32, 3, 6);
-    GFL_BGSysLoadScr(5);
+    GFL_BGSystemLoadArcNCGRStatic(arc, AppMenuCommon_GetBarBgCharFile(), 5, 0, 0, FALSE, sys->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, AppMenuCommon_GetBarScreenFile(), 5, 0, 0, FALSE, sys->heapId);
+    GFL_BGSystemSetScriptPaletteNumber(5, 0, 21, 32, 3, 6);
+    GFL_BGSystemLoadScript(5);
     sys->objResources[3] =
-        ClActSys_LoadPlttRange(arc, AppMenuCommon_GetTouchBarPaletteFile(), 0, 0xe0, 0, 3, sys->heapId);
-    sys->objResources[7] = ClActSys_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, 0, sys->heapId);
+        CellActorSystem_LoadPlttRange(arc, AppMenuCommon_GetTouchBarPaletteFile(), 0, 0xe0, 0, 3, sys->heapId);
+    sys->objResources[7] = CellActorSystem_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, 0, sys->heapId);
     sys->objResources[2] =
-        ClActSys_LoadPlttRange(arc, AppMenuCommon_GetTouchBarPaletteFile(), 1, 0xe0, 0, 3, sys->heapId);
-    sys->objResources[6] = ClActSys_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, 1, sys->heapId);
-    sys->objResources[10] = ClActSys_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(2),
-                                                   AppMenuCommon_GetTouchBarAnimFile(2), sys->heapId);
+        CellActorSystem_LoadPlttRange(arc, AppMenuCommon_GetTouchBarPaletteFile(), 1, 0xe0, 0, 3, sys->heapId);
+    sys->objResources[6] = CellActorSystem_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, 1, sys->heapId);
+    sys->objResources[10] = CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(2),
+                                                          AppMenuCommon_GetTouchBarAnimFile(2), sys->heapId);
     GFL_ArcToolFree(arc);
 
     setup.x = 0;
@@ -598,11 +598,11 @@ static void CommXtransceiver_LoadResources(CommTvtWork *sys) {
     setup.sequence = 0;
     setup.priority = 0;
     setup.bgPriority = 0;
-    sys->talkerCursor = ClActor_Create(CommXtransceiver_GetCellActorUnit(sys), CommXtransceiver_GetObjResource(sys, 4),
-                                       CommXtransceiver_GetObjResource(sys, 0), CommXtransceiver_GetObjResource(sys, 8),
-                                       &setup, 0, sys->heapId);
-    ClActor_SetVisible(sys->talkerCursor, FALSE);
-    ClActor_SetAutoAnim(sys->talkerCursor, TRUE);
+    sys->talkerCursor = CellActor_Create(
+        CommXtransceiver_GetCellActorUnit(sys), CommXtransceiver_GetObjResource(sys, 4),
+        CommXtransceiver_GetObjResource(sys, 0), CommXtransceiver_GetObjResource(sys, 8), &setup, 0, sys->heapId);
+    CellActor_SetVisible(sys->talkerCursor, FALSE);
+    CellActor_SetAutoAnim(sys->talkerCursor, TRUE);
 
     if (getTrainerGender(player) == GENDER_MALE) {
         file = GFL_G2DIOReadNCLRArc(sys->arc, 7, &palette, sys->heapId);
@@ -616,29 +616,29 @@ static void CommXtransceiver_LoadResources(CommTvtWork *sys) {
 static void CommXtransceiver_FreeResources(CommTvtWork *sys) {
     u8 i;
 
-    ClActor_Delete(sys->talkerCursor);
+    CellActor_Delete(sys->talkerCursor);
     for (i = 0; i < 4; i++) {
-        ClActSys_FreePltt(sys->objResources[i]);
+        CellActorSystem_FreePltt(sys->objResources[i]);
     }
     for (i = 4; i < 8; i++) {
-        ClActSys_FreeChars(sys->objResources[i]);
+        CellActorSystem_FreeChars(sys->objResources[i]);
     }
     for (i = 8; i < COMM_XTRANSCEIVER_OBJ_RESOURCES; i++) {
-        ClActSys_FreeCellAnims(sys->objResources[i]);
+        CellActorSystem_FreeCellAnims(sys->objResources[i]);
     }
     GFL_ArcToolFree(sys->arc);
 }
 
 static void CommXtransceiver_InitMessages(CommTvtWork *sys) {
     sys->font = GFL_FontCreate(23, 0, 0, FALSE, sys->heapId);
-    sys->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_VIDEO_CHAT, sys->heapId);
+    sys->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_VIDEO_CHAT, sys->heapId);
     sys->printQueue = PrintQueue_Create(0x800, sys->heapId);
-    GFL_BGSysLoadNCLRDefault(23, 5, 0, 0x140, 0x20, sys->heapId);
-    GFL_BGSysLoadNCLRDefault(23, 5, 4, 0x140, 0x20, sys->heapId);
+    GFL_BGSystemLoadNCLRDefault(23, 5, 0, 0x140, 0x20, sys->heapId);
+    GFL_BGSystemLoadNCLRDefault(23, 5, 4, 0x140, 0x20, sys->heapId);
     GFL_TextRndResetColorIndexLUT();
-    LoadSysMsgBox(4, 0x140, 9, 0, sys->heapId);
-    LoadSysMsgBox(0, 0x200, 9, 0, sys->heapId);
-    sys->tcbEx = GFL_TCBExMgrCreate(sys->heapId, sys->heapId, 1, 0);
+    LoadSystemMessageBox(4, 0x140, 9, 0, sys->heapId);
+    LoadSystemMessageBox(0, 0x200, 9, 0, sys->heapId);
+    sys->tcbEx = GFL_TCBExManagerCreate(sys->heapId, sys->heapId, 1, 0);
     sys->waitIcon = NULL;
 }
 
@@ -647,11 +647,11 @@ static void CommXtransceiver_FreeMessages(CommTvtWork *sys) {
         WaitIcon_Free(sys->waitIcon);
         sys->waitIcon = NULL;
     }
-    GFL_TCBExMgrFreeTasks(sys->tcbEx);
-    GFL_TCBExMgrFree(sys->tcbEx);
+    GFL_TCBExManagerFreeTasks(sys->tcbEx);
+    GFL_TCBExManagerFree(sys->tcbEx);
     PrintQueue_Clear(sys->printQueue);
     PrintQueue_Free(sys->printQueue);
-    GFL_MsgDataFree(sys->msgData);
+    GFL_MessageDataFree(sys->msgData);
     GFL_FontFree(sys->font);
 }
 
@@ -748,8 +748,8 @@ static void CommXtransceiver_UpdateNames(CommTvtWork *sys) {
         int bit = 1 << i;
 
         if ((sys->namesPending & bit) &&
-            !PrintQueue_IsBitmapPending(sys->printQueue, BmpWin_GetBitmap(sys->nameWindows[i]))) {
-            BmpWin_Transfer(sys->nameWindows[i]);
+            !PrintQueue_IsBitmapPending(sys->printQueue, BmpWindow_GetBitmap(sys->nameWindows[i]))) {
+            BmpWindow_Transfer(sys->nameWindows[i]);
             sys->namesPending -= (u8)bit;
             copied = TRUE;
         }
@@ -765,15 +765,15 @@ static void CommXtransceiver_UpdateNames(CommTvtWork *sys) {
 
 // Prints the name centered, with a border of the shadow's color
 static void CommXtransceiver_PrintName(CommTvtWork *sys, const CtvtCommMemberInfo *info, BmpWin *window) {
-    StrBuf *name = copyTrainerNameToNewStrbuf((const u16 *)info->playerInfo, sys->heapId);
+    StrBuf *name = copyTrainerNameToNewStringBuffer((const u16 *)info->playerInfo, sys->heapId);
     int x = (96 - (u8)GFL_FontGetBlockWidth(name, sys->font, 0)) / 2;
 
-    PrintQueue_PrintColor(sys->printQueue, BmpWin_GetBitmap(window), x + 1, 1, name, sys->font, 0x400);
-    PrintQueue_PrintColor(sys->printQueue, BmpWin_GetBitmap(window), x - 1, 1, name, sys->font, 0x400);
-    PrintQueue_PrintColor(sys->printQueue, BmpWin_GetBitmap(window), x, 2, name, sys->font, 0x400);
-    PrintQueue_PrintColor(sys->printQueue, BmpWin_GetBitmap(window), x, 0, name, sys->font, 0x400);
-    PrintQueue_PrintColor(sys->printQueue, BmpWin_GetBitmap(window), x, 1, name, sys->font, 0x3c00);
-    GFL_StrBufFree(name);
+    PrintQueue_PrintColor(sys->printQueue, BmpWindow_GetBitmap(window), x + 1, 1, name, sys->font, 0x400);
+    PrintQueue_PrintColor(sys->printQueue, BmpWindow_GetBitmap(window), x - 1, 1, name, sys->font, 0x400);
+    PrintQueue_PrintColor(sys->printQueue, BmpWindow_GetBitmap(window), x, 2, name, sys->font, 0x400);
+    PrintQueue_PrintColor(sys->printQueue, BmpWindow_GetBitmap(window), x, 0, name, sys->font, 0x400);
+    PrintQueue_PrintColor(sys->printQueue, BmpWindow_GetBitmap(window), x, 1, name, sys->font, 0x3c00);
+    GFL_StringBufFree(name);
 }
 
 CtvtCamera *CommXtransceiver_GetCamera(CommTvtWork *sys) {
@@ -845,7 +845,7 @@ PrintQueue *CommXtransceiver_GetPrintQueue(CommTvtWork *sys) {
 }
 
 AppTaskMenuRes *CommXtransceiver_GetTaskMenuResource(CommTvtWork *sys) {
-    return sys->taskMenuRes;
+    return sys->taskMenuResource;
 }
 
 u8 CommXtransceiver_GetMode(CommTvtWork *sys) {
@@ -941,7 +941,7 @@ void CommXtransceiver_SetEndRequested(CommTvtWork *sys, BOOL value) {
 }
 
 BOOL CommXtransceiver_IsLaunchModeCall(CommTvtWork *sys) {
-    if (sys->param->startMode == COMM_TVT_START_EXISTING) {
+    if (sys->param->startMode == COMM_XTRANSCEIVER_START_EXISTING) {
         return TRUE;
     }
     return FALSE;
@@ -975,8 +975,8 @@ AppTaskMenu *CommXtransceiver_OpenConfirmMenu(CommTvtWork *sys) {
     AppTaskMenuItem items[2] = { 0 };
     AppTaskMenu *menu;
 
-    items[0].str = GFL_MsgDataLoadStrbufNew(sys->msgData, VideoChat_Text_Yes);
-    items[1].str = GFL_MsgDataLoadStrbufNew(sys->msgData, VideoChat_Text_No);
+    items[0].str = GFL_MessageDataLoadStringBufferNew(sys->msgData, VideoChat_Text_Yes);
+    items[1].str = GFL_MessageDataLoadStringBufferNew(sys->msgData, VideoChat_Text_No);
     items[0].color = 0x39e3;
     items[1].color = 0x39e3;
     items[0].type = 0;
@@ -988,10 +988,10 @@ AppTaskMenu *CommXtransceiver_OpenConfirmMenu(CommTvtWork *sys) {
     init.y = 6;
     init.width = 8;
     init.height = 3;
-    init.posType = APP_TASKMENU_POS_TOP_LEFT;
-    menu = AppTaskMenu_Create(&init, sys->taskMenuRes);
-    GFL_StrBufFree(items[0].str);
-    GFL_StrBufFree(items[1].str);
+    init.positionType = APP_TASKMENU_POSITION_TOP_LEFT;
+    menu = AppTaskMenu_Create(&init, sys->taskMenuResource);
+    GFL_StringBufFree(items[0].str);
+    GFL_StringBufFree(items[1].str);
     return menu;
 }
 
@@ -1000,8 +1000,8 @@ AppTaskMenu *CommXtransceiver_OpenConfirmMenuAt(CommTvtWork *sys, u8 right, u8 b
     AppTaskMenuItem items[2] = { 0 };
     AppTaskMenu *menu;
 
-    items[0].str = GFL_MsgDataLoadStrbufNew(sys->msgData, VideoChat_Text_Yes);
-    items[1].str = GFL_MsgDataLoadStrbufNew(sys->msgData, VideoChat_Text_No);
+    items[0].str = GFL_MessageDataLoadStringBufferNew(sys->msgData, VideoChat_Text_Yes);
+    items[1].str = GFL_MessageDataLoadStringBufferNew(sys->msgData, VideoChat_Text_No);
     items[0].color = 0x39e3;
     items[1].color = 0x39e3;
     items[0].type = 0;
@@ -1009,14 +1009,14 @@ AppTaskMenu *CommXtransceiver_OpenConfirmMenuAt(CommTvtWork *sys, u8 right, u8 b
     init.heapId = sys->heapId;
     init.itemCount = 2;
     init.items = items;
-    init.posType = APP_TASKMENU_POS_TOP_LEFT;
+    init.positionType = APP_TASKMENU_POSITION_TOP_LEFT;
     init.x = right;
     init.y = bottom;
     init.width = 8;
     init.height = 3;
-    menu = AppTaskMenu_Create(&init, sys->taskMenuRes);
-    GFL_StrBufFree(items[0].str);
-    GFL_StrBufFree(items[1].str);
+    menu = AppTaskMenu_Create(&init, sys->taskMenuResource);
+    GFL_StringBufFree(items[0].str);
+    GFL_StringBufFree(items[1].str);
     return menu;
 }
 
@@ -1025,19 +1025,19 @@ AppTaskMenu *CommXtransceiver_OpenCancelMenu(CommTvtWork *sys, u8 right, u8 bott
     AppTaskMenuItem item = { 0 };
     AppTaskMenu *menu;
 
-    item.str = GFL_MsgDataLoadStrbufNew(sys->msgData, VideoChat_Text_Cancel);
+    item.str = GFL_MessageDataLoadStringBufferNew(sys->msgData, VideoChat_Text_Cancel);
     item.color = 0x39e3;
     item.type = 0;
     init.heapId = sys->heapId;
     init.itemCount = 1;
     init.items = &item;
-    init.posType = APP_TASKMENU_POS_TOP_LEFT;
+    init.positionType = APP_TASKMENU_POSITION_TOP_LEFT;
     init.x = right;
     init.y = bottom;
     init.width = 8;
     init.height = 3;
-    menu = AppTaskMenu_Create(&init, sys->taskMenuRes);
-    GFL_StrBufFree(item.str);
+    menu = AppTaskMenu_Create(&init, sys->taskMenuResource);
+    GFL_StringBufFree(item.str);
     return menu;
 }
 
@@ -1047,9 +1047,9 @@ void CommXtransceiver_ClearNameWindows(CommTvtWork *sys) {
     sys->namesPrinted = 0;
     sys->namesPending = 0;
     for (i = 0; i < COMM_XTRANSCEIVER_MEMBERS; i++) {
-        GFL_BitmapFill(BmpWin_GetBitmap(sys->nameWindows[i]), 0);
+        GFL_BitmapFill(BmpWindow_GetBitmap(sys->nameWindows[i]), 0);
         if (sys->mode != COMM_XTRANSCEIVER_MODE_DRAW) {
-            BmpWin_ClearScreen(sys->nameWindows[i]);
+            BmpWindow_ClearScreen(sys->nameWindows[i]);
         }
     }
 }
@@ -1058,8 +1058,8 @@ void CommXtransceiver_ClearAndTransferNameWindows(CommTvtWork *sys) {
     u8 i;
 
     for (i = 0; i < COMM_XTRANSCEIVER_MEMBERS; i++) {
-        GFL_BitmapFill(BmpWin_GetBitmap(sys->nameWindows[i]), 0);
-        BmpWin_FlushChar(sys->nameWindows[i]);
+        GFL_BitmapFill(BmpWindow_GetBitmap(sys->nameWindows[i]), 0);
+        BmpWindow_FlushChar(sys->nameWindows[i]);
     }
 }
 
@@ -1082,22 +1082,22 @@ void CommXtransceiver_PlaceSlotMarker(CommTvtWork *sys, u8 talker) {
         XtransceiverCommComm_IsMemberInfoReceived(sys, sys->comm, talker) == TRUE) {
         u8 cursorX[COMM_XTRANSCEIVER_MEMBERS] = { 72, 200, 72, 200 };
         u8 cursorY[COMM_XTRANSCEIVER_MEMBERS] = { 88, 88, 184, 184 };
-        ClActorPos pos;
-        StrBuf *name = copyTrainerNameToNewStrbuf(
+        CellActorPosition pos;
+        StrBuf *name = copyTrainerNameToNewStringBuffer(
             (const u16 *)XtransceiverCommComm_GetMemberInfo(sys, sys->comm, talker)->playerInfo, sys->heapId);
         u8 width = GFL_FontGetBlockWidth(name, sys->font, 0);
 
-        GFL_StrBufFree(name);
+        GFL_StringBufFree(name);
         pos.x = cursorX[window] + width / 2;
         pos.y = cursorY[window];
-        ClActor_SetSurfacePos(sys->talkerCursor, &pos, 0);
-        ClActor_SetVisible(sys->talkerCursor, TRUE);
-        ClActor_RestartAnim(sys->talkerCursor);
+        CellActor_SetSurfacePosition(sys->talkerCursor, &pos, 0);
+        CellActor_SetVisible(sys->talkerCursor, TRUE);
+        CellActor_RestartAnim(sys->talkerCursor);
     }
 }
 
 void CommXtransceiver_HideSlotMarker(CommTvtWork *sys) {
-    ClActor_SetVisible(sys->talkerCursor, FALSE);
+    CellActor_SetVisible(sys->talkerCursor, FALSE);
 }
 
 void CommXtransceiver_SavePeerRecord(CommTvtWork *sys, const CtvtCommMemberInfo *info) {
@@ -1122,13 +1122,13 @@ void CommXtransceiver_DeleteTimeIcon(CommTvtWork *sys) {
 static BOOL CommXtransceiver_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
     CommTvtWork *sys;
 
-    if (param != NULL && ((CommTvtParam *)param)->startMode == COMM_TVT_START_EXISTING) {
-        GFL_HeapCreateChild(HEAPID_USER, HEAPID_COMM_TVT, 0xd0000);
+    if (param != NULL && ((CommTvtParam *)param)->startMode == COMM_XTRANSCEIVER_START_EXISTING) {
+        GFL_HeapCreateChild(HEAPID_USER, HEAPID_COMM_XTRANSCEIVER, 0xd0000);
     } else {
-        GFL_HeapCreateChild(HEAPID_USER, HEAPID_COMM_TVT, 0x130000);
+        GFL_HeapCreateChild(HEAPID_USER, HEAPID_COMM_XTRANSCEIVER, 0x130000);
     }
-    sys = GFL_ProcInitSubsystem(proc, sizeof(CommTvtWork), HEAPID_COMM_TVT);
-    sys->heapId = HEAPID_COMM_TVT;
+    sys = GFL_ProcInitSubsystem(proc, sizeof(CommTvtWork), HEAPID_COMM_XTRANSCEIVER);
+    sys->heapId = HEAPID_COMM_XTRANSCEIVER;
     if (param == NULL) {
         // Started on its own, for debugging: R calls, X answers
         sys->param = GFL_HeapAllocate(HEAPID_USER, sizeof(CommTvtParam), TRUE, "comm_tvt_sys.c", 1656);
@@ -1160,7 +1160,7 @@ static BOOL CommXtransceiver_ProcExit(GameProc *proc, u32 *state, void *param, v
         GFL_HeapFree(sys->param);
     }
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_COMM_TVT);
+    GFL_HeapDelete(HEAPID_COMM_XTRANSCEIVER);
     return TRUE;
 }
 
@@ -1177,7 +1177,7 @@ static BOOL CommXtransceiver_ProcMain(GameProc *proc, u32 *state, void *param, v
     return FALSE;
 }
 
-GameProcFunctions COMM_TVT_PROC_FUNCTIONS = {
+GameProcFunctions COMM_XTRANSCEIVER_PROC_FUNCTIONS = {
     CommXtransceiver_ProcInit,
     CommXtransceiver_ProcMain,
     CommXtransceiver_ProcExit,

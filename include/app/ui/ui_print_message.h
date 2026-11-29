@@ -16,8 +16,8 @@ enum {
 };
 
 // Prints a string into a window through the queue, aligned at x by a PRINT_ALIGN_*
-void PrintStrAligned(PrintWindow *window, PrintQueue *queue, u16 x, u16 y, const StrBuf *stringBuffer, Font *font,
-                     u16 color, u32 align);
+void PrintStringAligned(PrintWindow *window, PrintQueue *queue, u16 x, u16 y, const StrBuf *stringBuffer, Font *font,
+                        u16 color, u32 align);
 
 // Prints "number1/number2" with the slash centered at x
 void PrintFraction(PrintWindow *window, PrintQueue *queue, Font *font, u16 x, u16 y, u16 color, s32 number1,

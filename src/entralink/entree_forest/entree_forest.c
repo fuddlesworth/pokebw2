@@ -103,18 +103,18 @@ PartyPkm *EntreeForest_CreateSymbolMon(HeapID heapId, GameData *gameData, const 
     u32 pid;
     PartyPkm *pkm;
 
-    levels = GFL_ArcSysReadHeapNewLZ(ARCID_ENTREE_FOREST, 0, 0, heapId);
+    levels = GFL_ArcSystemReadHeapNewLZ(ARCID_ENTREE_FOREST, 0, 0, heapId);
     level = levels[pokemon->species];
     GFL_HeapFree(levels);
     id = getIDAsUInt(GetGameDataPlayerInfo(gameData));
     pid = PML_GenPID(id, pokemon->species, pokemon->form, pokemon->sex, 0, PID_RARE_NEVER);
-    pkm = PokeParty_NewTempPkm(pokemon->species, level, -1, heapId);
-    PokeParty_CreatePkm(pkm, pokemon->species, level, id, PKM_IVS_RANDOM, pid);
-    PokeParty_SetHiddenAbil(pkm, pokemon->species, pokemon->form);
-    PokeParty_ChangeForme(pkm, pokemon->form);
+    pkm = PokemonParty_NewTempPkm(pokemon->species, level, -1, heapId);
+    PokemonParty_CreatePkm(pkm, pokemon->species, level, id, PKM_IVS_RANDOM, pid);
+    PokemonParty_SetHiddenAbil(pkm, pokemon->species, pokemon->form);
+    PokemonParty_ChangeForme(pkm, pokemon->form);
     if (pokemon->move != 0) {
-        if (PokeParty_LearnMove(pkm, pokemon->move) == LEARN_MOVE_FULL) {
-            PokeParty_SetLastMove(pkm, pokemon->move);
+        if (PokemonParty_LearnMove(pkm, pokemon->move) == LEARN_MOVE_FULL) {
+            PokemonParty_SetLastMove(pkm, pokemon->move);
         }
     }
     return pkm;
@@ -140,12 +140,12 @@ void EntreeForest_SpawnAllPokemon(Field *field, u32 actorIdBase, const EntreeFor
     } else {
         positions = sPokemonPositions2;
     }
-    context.pokemonData = LoadTPokeData(Field_GetHeapID(field));
+    context.pokemonData = LoadWalkingPokemonData(Field_GetHeapID(field));
     context.field = field;
     context.actorIdBase = actorIdBase;
     playerActor = FieldPlayer_GetActor(Field_GetPlayer(field));
-    playerX = GetGPosX(playerActor);
-    playerZ = GetGPosZ(playerActor);
+    playerX = GetGPositionX(playerActor);
+    playerZ = GetGPositionZ(playerActor);
     for (i = 0; i < 20; i++) {
         if (pokemon[i].species != 0) {
             offsetX = GFL_RandomLCAlt(2) - 1;
@@ -164,5 +164,5 @@ void EntreeForest_SpawnAllPokemon(Field *field, u32 actorIdBase, const EntreeFor
             EntreeForest_SpawnPkmActor(&context, &pokemon[i], i, x, z, 0);
         }
     }
-    FreeTPokeData(context.pokemonData);
+    FreeWalkingPokemonData(context.pokemonData);
 }

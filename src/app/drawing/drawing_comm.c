@@ -51,8 +51,8 @@ static void DrawingComm_RecvPicture(int netId, int size, const void *data, void 
         } else {
             MIi_CpuCopyFast(chunk, wk->picture + chunk->index * DRAWING_CHUNK_SIZE, DRAWING_CHUNK_SIZE);
         }
-        MIi_CpuCopyFast(wk->picture, GFL_BitmapGetPixelData(BmpWin_GetBitmap(wk->drawWindow)), DRAWING_PICTURE_SIZE);
-        BmpWin_TransferNow(wk->drawWindow);
+        MIi_CpuCopyFast(wk->picture, GFL_BitmapGetPixelData(BmpWindow_GetBitmap(wk->drawWindow)), DRAWING_PICTURE_SIZE);
+        BmpWindow_TransferNow(wk->drawWindow);
     } else {
         // The parent sends the next one
         if (wk->sendChunk * DRAWING_CHUNK_SIZE < DRAWING_PICTURE_SIZE) {
@@ -181,7 +181,7 @@ static void DrawingComm_RecvParentEnd(int netId, int size, const void *data, voi
 // Sends a chunk of the picture to every member
 // The original narrows what UnionApp_GetJoined returns, which union_app.h declares as a u8 already
 static void DrawingComm_SendPicture(DrawingWork *wk, int index, NetHandle *handle) {
-    u8 *pixels = GFL_BitmapGetPixelData(BmpWin_GetBitmap(wk->drawWindow));
+    u8 *pixels = GFL_BitmapGetPixelData(BmpWindow_GetBitmap(wk->drawWindow));
     int i;
     u32 *data;
     u32 checksum;

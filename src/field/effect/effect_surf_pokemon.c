@@ -334,7 +334,7 @@ static void FieldEffectSurfPokemon_UpdateGrid(FieldEffectTask *task, void *work)
         FieldEffectSurfPokemon_PlaceObjects(task, surfTask);
         return;
     }
-    surfTask->dir = GetActorFaceDir(surfTask->params.actor);
+    surfTask->dir = GetActorFaceDirection(surfTask->params.actor);
     if (surfTask->mode == SURF_POKEMON_FOLLOW_BOB) {
         surfTask->bob += surfTask->bobSpeed;
         if (surfTask->bob >= FX32_CONST(4)) {
@@ -348,7 +348,7 @@ static void FieldEffectSurfPokemon_UpdateGrid(FieldEffectTask *task, void *work)
         offset.y = surfTask->bob + FX32_ONE;
         offset.z = FX32_CONST(5);
         // These object codes sit higher on the Pokémon
-        objCode = FldAct_GetObjCode(surfTask->params.actor);
+        objCode = FieldActor_GetObjCode(surfTask->params.actor);
         if (objCode == OBJ_CODE_160 || objCode == OBJ_CODE_161) {
             offset.y = surfTask->bob + FX32_CONST(8);
         }
@@ -356,7 +356,7 @@ static void FieldEffectSurfPokemon_UpdateGrid(FieldEffectTask *task, void *work)
     } else if (surfTask->mode == SURF_POKEMON_FOLLOW_KEEP_OFFSET) {
         FieldActor_GetOuterDrawOffset(surfTask->params.actor, &offset);
     }
-    CopyActorPosAllAdd(surfTask->params.actor, &pos);
+    CopyActorPositionAllAdd(surfTask->params.actor, &pos);
     pos.x -= offset.x;
     pos.y -= offset.y;
     pos.z -= offset.z;
@@ -378,7 +378,7 @@ static void FieldEffectSurfPokemon_UpdateGrid(FieldEffectTask *task, void *work)
 
         FieldG3DObjSystem_StepObjAnimLoop(FieldEffects_GetFieldMapData(surfTask->params.surfPokemon->effects),
                                           wake->objIdx, FX32_ONE);
-        CopyActorWPos(surfTask->params.actor, &actorPos);
+        CopyActorWPosition(surfTask->params.actor, &actorPos);
         if (surfTask->dir != wake->dir) {
             wake->dir = surfTask->dir;
             wake->pos = actorPos;
@@ -462,7 +462,7 @@ static void FieldEffectSurfPokemon_UpdateRail(FieldEffectTask *task, void *work)
     if (surfTask->mode == SURF_POKEMON_FOLLOW_NONE) {
         return;
     }
-    surfTask->dir = GetActorFaceDir(surfTask->params.actor);
+    surfTask->dir = GetActorFaceDirection(surfTask->params.actor);
     RailActor_GetDrawOffsetByDirection(surfTask->params.actor, DIR_UP, &up);
     RailActor_GetDrawOffsetByDirection(surfTask->params.actor, surfTask->dir, &forward);
     up.y = 0;
@@ -483,7 +483,7 @@ static void FieldEffectSurfPokemon_UpdateRail(FieldEffectTask *task, void *work)
         offset.z = FX_Mul(-up.z, FX32_CONST(7));
         FieldActor_SetOuterDrawOffset(surfTask->params.actor, &offset);
     }
-    CopyActorPosAllAdd(surfTask->params.actor, &pos);
+    CopyActorPositionAllAdd(surfTask->params.actor, &pos);
     pos.x -= offset.x;
     pos.y -= offset.y;
     pos.z -= offset.z;
@@ -503,7 +503,7 @@ static void FieldEffectSurfPokemon_UpdateRail(FieldEffectTask *task, void *work)
 
         FieldG3DObjSystem_StepObjAnimLoop(FieldEffects_GetFieldMapData(surfTask->params.surfPokemon->effects),
                                           wake->objIdx, FX32_ONE);
-        CopyActorWPos(surfTask->params.actor, &actorPos);
+        CopyActorWPosition(surfTask->params.actor, &actorPos);
         if (surfTask->dir != wake->dir) {
             wake->dir = surfTask->dir;
             wake->pos = actorPos;
@@ -567,8 +567,8 @@ static void FieldEffectSurfPokemon_DrawRail(FieldEffectTask *task, void *work) {
     back.x = -dir.x;
     back.y = 0;
     back.z = -dir.z;
-    MAT3_RotationDir(&forward, &pokemonRotation);
-    MAT3_RotationDir(&back, &wakeRotation);
+    MAT3_RotationDirection(&forward, &pokemonRotation);
+    MAT3_RotationDirection(&back, &wakeRotation);
     objSys = FieldEffects_GetFieldMapData(surfTask->params.surfPokemon->effects);
     transform = FieldG3DObjSystem_GetObjTransform(objSys, surfTask->objIdx);
     transform->rotation = pokemonRotation;

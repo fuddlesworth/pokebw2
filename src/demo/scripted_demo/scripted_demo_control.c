@@ -36,8 +36,8 @@ static const CDemoMovie CDEMO_MOVIES[] = { { ARCID_CDEMO_GFLOGO, 151, 0x18000, 0
 BOOL CDemo_Main(CDemoWork *work) {
     if (work->param->canSkip) {
         if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_START)) {
-            if (GFL_SndBGMIsPlaying() == TRUE) {
-                GFL_SndBGMFadeOut(8);
+            if (GFL_SoundBGMIsPlaying() == TRUE) {
+                GFL_SoundBGMFadeOut(8);
             }
             work->state = CDEMO_STATE_EXIT;
             work->param->skipped = TRUE;
@@ -47,14 +47,14 @@ BOOL CDemo_Main(CDemoWork *work) {
     return work->state != CDEMO_STATE_END;
 }
 static u32 CDemo_StateInit(CDemoWork *work) {
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     reg_G2_BLDCNT = 0;
     reg_G2S_DB_BLDCNT = 0;
-    GFL_BGSysSetDisplayLayout(GX_DISP_SELECT_MAIN_SUB);
+    GFL_BGSystemSetDisplayLayout(GX_DISP_SELECT_MAIN_SUB);
     CDemo_ConfigureVRAM();
     CDemo_InitGraphics(work);
-    work->arc = GFL_ArcSysCreateFileHandle(CDEMO_MOVIES[work->param->demo].arcId, HEAPID_CDEMO);
+    work->arc = GFL_ArcSystemCreateFileHandle(CDEMO_MOVIES[work->param->demo].arcId, HEAPID_CDEMO);
     CDemo_InitScript(work);
     CDemo_StartVBlank(work);
     CDemo_FadeInBlack(work, 1, 1, CDEMO_STATE_SCRIPT);
@@ -64,9 +64,9 @@ static u32 CDemo_StateInit(CDemoWork *work) {
 static u32 CDemo_StateExit(CDemoWork *work) {
     if (!GFL_WipeIsFinished())
         return CDEMO_STATE_EXIT;
-    if (GFL_SndBGMIsFading() == TRUE)
+    if (GFL_SoundBGMIsFading() == TRUE)
         return CDEMO_STATE_EXIT;
-    GFL_SndBGMStopImmediate();
+    GFL_SoundBGMStopImmediate();
     if (work->initialized == TRUE) {
         CDemo_StopVBlank(work);
         GFL_ArcToolFree(work->arc);
@@ -112,13 +112,13 @@ static u32 CDemo_StateMovie(CDemoWork *work) {
         work->nextFrame++;
         CDemo_LoadMovieFrame(work->arc, work->nextFrame, movie->screenOffset, movie->frameSize, 1);
         work->nextFrame++;
-        GFL_BGSysSetBGPriority(2, 0);
-        GFL_BGSysSetBGPriority(3, 1);
+        GFL_BGSystemSetBGPriority(2, 0);
+        GFL_BGSystemSetBGPriority(3, 1);
         work->frameState = CDEMO_MOVIE_PLAY;
         break;
     case CDEMO_MOVIE_PLAY:
-        GFL_BGSysSetBGPriority((u8)((work->currentBuffer ^ 1) + 2), 0);
-        GFL_BGSysSetBGPriority((u8)(work->currentBuffer + 2), 1);
+        GFL_BGSystemSetBGPriority((u8)((work->currentBuffer ^ 1) + 2), 0);
+        GFL_BGSystemSetBGPriority((u8)(work->currentBuffer + 2), 1);
         CDemo_LoadMovieFrame(work->arc, work->nextFrame, movie->screenOffset, movie->frameSize, work->currentBuffer);
         work->nextFrame++;
         if (work->nextFrame >= movie->frameCount)
@@ -127,8 +127,8 @@ static u32 CDemo_StateMovie(CDemoWork *work) {
             work->currentBuffer ^= 1;
         break;
     case CDEMO_MOVIE_SHOW_LAST:
-        GFL_BGSysSetBGPriority((u8)(work->currentBuffer + 2), 0);
-        GFL_BGSysSetBGPriority((u8)((work->currentBuffer ^ 1) + 2), 1);
+        GFL_BGSystemSetBGPriority((u8)(work->currentBuffer + 2), 0);
+        GFL_BGSystemSetBGPriority((u8)((work->currentBuffer ^ 1) + 2), 1);
         work->frameState = CDEMO_MOVIE_DONE;
         break;
     case CDEMO_MOVIE_DONE:

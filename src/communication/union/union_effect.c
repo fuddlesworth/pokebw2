@@ -1,7 +1,7 @@
 // The ROM names this file union_eff.c.
 // The Union Room's effects on the field (the file's name is from its heap allocation): a focus on the player that the
 // others look at, and the marks over the players who are in a trade or a battle, drawn as models of one archive. The
-// work is allocated by UnionEff_Create and kept by the field. Before them, three checks for the Union Room's actors
+// work is allocated by UnionEffect_Create and kept by the field. Before them, three checks for the Union Room's actors
 #include "communication/union/union_effect.h"
 #include "types.h"
 #include "communication/union/union_oneself.h"
@@ -90,7 +90,7 @@ BOOL UnionEffect_IsPlayerOnSpot(Field *field) {
     VecFx32 pos;
     u32 i;
 
-    FieldPlayer_GetWPos(player, &pos);
+    FieldPlayer_GetWPosition(player, &pos);
     pos.x = (pos.x >> 4) / FX32_ONE;
     pos.z = (pos.z >> 4) / FX32_ONE;
     PlayerState_GetRotation(state);
@@ -130,7 +130,7 @@ BOOL UnionEffect_IsFriendBeacon(WifiList *wifiList, const UnionBeacon *beacon) {
     return FALSE;
 }
 
-UnionEffect *UnionEff_Create(HeapID heapId) {
+UnionEffect *UnionEffect_Create(HeapID heapId) {
     UnionEffect *eff = GFL_HeapAllocate(heapId, sizeof(UnionEffect), TRUE, "union_eff.c", 142);
 
     UnionEffect_LoadFocus(&eff->focus, heapId);
@@ -138,7 +138,7 @@ UnionEffect *UnionEff_Create(HeapID heapId) {
     return eff;
 }
 
-void UnionEff_Free(UnionEffect *eff) {
+void UnionEffect_Free(UnionEffect *eff) {
     if (eff != NULL) {
         UnionEffect_ExitMarks(&eff->mark);
         UnionEffect_UnloadMarks(&eff->mark);
@@ -148,14 +148,14 @@ void UnionEff_Free(UnionEffect *eff) {
     }
 }
 
-void UnionEff_Update(UnionEffect *eff) {
+void UnionEffect_Update(UnionEffect *eff) {
     if (eff != NULL) {
         UnionEffect_UpdateMarks(&eff->mark);
         UnionEffect_UpdateFocus(&eff->focus);
     }
 }
 
-void UnionEff_Draw(UnionEffect *eff) {
+void UnionEffect_Draw(UnionEffect *eff) {
     if (eff != NULL) {
         UnionEffect_DrawMarks(&eff->mark);
         UnionEffect_DrawFocus(&eff->focus);
@@ -187,21 +187,21 @@ void UnionEffect_RemoveMark(UnionEffect *eff, FieldActor *actor) {
 }
 
 static void UnionEffect_LoadFocus(FocusMan *focus_man, HeapID heapId) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(UNION_EFFECT_ARC_ID, heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(UNION_EFFECT_ARC_ID, heapId);
     BOOL ret;
 
-    focus_man->resource_nsbmd = GFL_G3DSysReadArcToolResource(arc, UNION_EFFECT_FOCUS_NSBMD);
-    focus_man->resource_nsbca = GFL_G3DSysReadArcToolResource(arc, UNION_EFFECT_FOCUS_NSBCA);
-    ret = GFL_G3DResUploadTexData(focus_man->resource_nsbmd);
+    focus_man->resource_nsbmd = GFL_G3DSystemReadArcToolResource(arc, UNION_EFFECT_FOCUS_NSBMD);
+    focus_man->resource_nsbca = GFL_G3DSystemReadArcToolResource(arc, UNION_EFFECT_FOCUS_NSBCA);
+    ret = GFL_G3DResourceUploadTexData(focus_man->resource_nsbmd);
     GFL_ASSERT(ret);
     GFL_ArcToolFree(arc);
 }
 
 static void UnionEffect_UnloadFocus(FocusMan *focus_man) {
-    GFL_G3DResFreeTexData(focus_man->resource_nsbmd);
-    GFL_G3DResFree(focus_man->resource_nsbca);
+    GFL_G3DResourceFreeTexData(focus_man->resource_nsbmd);
+    GFL_G3DResourceFree(focus_man->resource_nsbca);
     focus_man->resource_nsbca = NULL;
-    GFL_G3DResFree(focus_man->resource_nsbmd);
+    GFL_G3DResourceFree(focus_man->resource_nsbmd);
     focus_man->resource_nsbmd = NULL;
 }
 
@@ -222,20 +222,20 @@ static void UnionEffect_InitFocusSlot(FocusMan *focus_man, UnionEffectSlot *slot
     slot->actor = actor;
     slot->serial = serial;
     slot->model = GFL_G3DMdlCreate(focus_man->resource_nsbmd, 0, focus_man->resource_nsbmd);
-    slot->anm = GFL_G3DAnmCreate(slot->model, focus_man->resource_nsbca, 0);
+    slot->anm = GFL_G3DAnimCreate(slot->model, focus_man->resource_nsbca, 0);
     slot->g3dActor = GFL_G3DActorCreate(slot->model, &slot->anm, 1);
-    GFL_G3DActorBindAnm(slot->g3dActor, 0);
+    GFL_G3DActorBindAnim(slot->g3dActor, 0);
 }
 
 static void UnionEffect_FreeFocusSlot(UnionEffectSlot *slot) {
-    GFL_G3DAnmFree(slot->anm);
+    GFL_G3DAnimFree(slot->anm);
     GFL_G3DActorFree(slot->g3dActor);
     GFL_G3DMdlFree(slot->model);
     MI_CpuFill8(slot, 0, sizeof(UnionEffectSlot));
 }
 
 static void UnionEffect_StepFocusSlot(UnionEffectSlot *slot) {
-    GFL_G3DActorStepAnmFrameLoop(slot->g3dActor, 0, FX32_ONE);
+    GFL_G3DActorStepAnimFrameLoop(slot->g3dActor, 0, FX32_ONE);
     slot->frame++;
     if (slot->frame > FOCUS_FRAMES) {
         UnionEffect_FreeFocusSlot(slot);
@@ -243,9 +243,9 @@ static void UnionEffect_StepFocusSlot(UnionEffectSlot *slot) {
 }
 
 static void UnionEffect_DrawFocusSlot(UnionEffectSlot *slot, SRTMatrix *mtx) {
-    CopyActorWPos(slot->actor, &mtx->translation);
+    CopyActorWPosition(slot->actor, &mtx->translation);
     mtx->translation.y -= 6 * FX32_ONE;
-    GFL_G3DSysDrawObjBBoxCull(slot->g3dActor, mtx);
+    GFL_G3DSystemDrawObjBBoxCull(slot->g3dActor, mtx);
 }
 
 static void UnionEffect_ExitFocus(FocusMan *focus_man) {
@@ -258,7 +258,7 @@ static void UnionEffect_UpdateFocus(FocusMan *focus_man) {
     UnionEffectSlot *slot = &focus_man->slot[0];
 
     if (slot->g3dActor != NULL) {
-        if (FldAct_IsInUse(slot->actor) == TRUE) {
+        if (FieldActor_IsInUse(slot->actor) == TRUE) {
             UnionEffect_StepFocusSlot(slot);
         } else {
             UnionEffect_FreeFocusSlot(slot);
@@ -270,7 +270,7 @@ static void UnionEffect_DrawFocus(FocusMan *focus_man) {
     SRTMatrix mtx = { { 0, 0, 0 }, { FX32_ONE, FX32_ONE, FX32_ONE }, { 0 } };
 
     MTX_Identity33_(&mtx.rotation);
-    if (focus_man->slot[0].g3dActor != NULL && FldAct_IsInUse(focus_man->slot[0].actor) == TRUE) {
+    if (focus_man->slot[0].g3dActor != NULL && FieldActor_IsInUse(focus_man->slot[0].actor) == TRUE) {
         UnionEffect_DrawFocusSlot(&focus_man->slot[0], &mtx);
     }
 }
@@ -292,23 +292,23 @@ static UnionEffectSlot *UnionEffect_GetFreeFocusSlot(FocusMan *focus_man) {
 }
 
 static void UnionEffect_LoadMarks(MarkMan *mark_man, HeapID heapId) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(UNION_EFFECT_ARC_ID, heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(UNION_EFFECT_ARC_ID, heapId);
     BOOL ret;
 
-    mark_man->resource_nsbmd_friend = GFL_G3DSysReadArcToolResource(arc, UNION_EFFECT_MARK_FRIEND_NSBMD);
-    mark_man->resource_nsbmd_played = GFL_G3DSysReadArcToolResource(arc, UNION_EFFECT_MARK_PLAYED_NSBMD);
-    ret = GFL_G3DResUploadTexData(mark_man->resource_nsbmd_friend);
+    mark_man->resource_nsbmd_friend = GFL_G3DSystemReadArcToolResource(arc, UNION_EFFECT_MARK_FRIEND_NSBMD);
+    mark_man->resource_nsbmd_played = GFL_G3DSystemReadArcToolResource(arc, UNION_EFFECT_MARK_PLAYED_NSBMD);
+    ret = GFL_G3DResourceUploadTexData(mark_man->resource_nsbmd_friend);
     GFL_ASSERT(ret);
-    ret = GFL_G3DResUploadTexData(mark_man->resource_nsbmd_played);
+    ret = GFL_G3DResourceUploadTexData(mark_man->resource_nsbmd_played);
     GFL_ASSERT(ret);
     GFL_ArcToolFree(arc);
 }
 
 static void UnionEffect_UnloadMarks(MarkMan *mark_man) {
-    GFL_G3DResFreeTexData(mark_man->resource_nsbmd_friend);
-    GFL_G3DResFreeTexData(mark_man->resource_nsbmd_played);
-    GFL_G3DResFree(mark_man->resource_nsbmd_friend);
-    GFL_G3DResFree(mark_man->resource_nsbmd_played);
+    GFL_G3DResourceFreeTexData(mark_man->resource_nsbmd_friend);
+    GFL_G3DResourceFreeTexData(mark_man->resource_nsbmd_played);
+    GFL_G3DResourceFree(mark_man->resource_nsbmd_friend);
+    GFL_G3DResourceFree(mark_man->resource_nsbmd_played);
     mark_man->resource_nsbmd_friend = NULL;
     mark_man->resource_nsbmd_played = NULL;
 }
@@ -352,9 +352,9 @@ static void UnionEffect_StepMarkSlot(UnionEffectSlot *slot) {
 }
 
 static void UnionEffect_DrawMarkSlot(UnionEffectSlot *slot, SRTMatrix *mtx) {
-    CopyActorWPos(slot->actor, &mtx->translation);
+    CopyActorWPosition(slot->actor, &mtx->translation);
     mtx->translation.y -= FX32_CONST(6.5);
-    GFL_G3DSysDrawObjBBoxCull(slot->g3dActor, mtx);
+    GFL_G3DSystemDrawObjBBoxCull(slot->g3dActor, mtx);
 }
 
 static void UnionEffect_ExitMarks(MarkMan *mark_man) {
@@ -374,7 +374,7 @@ static void UnionEffect_UpdateMarks(MarkMan *mark_man) {
         UnionEffectSlot *slot = &mark_man->slot[i];
 
         if (slot->g3dActor != NULL) {
-            if (FldAct_IsInUse(slot->actor) == TRUE) {
+            if (FieldActor_IsInUse(slot->actor) == TRUE) {
                 UnionEffect_StepMarkSlot(slot);
             } else {
                 UnionEffect_FreeMarkSlot(slot);
@@ -391,7 +391,7 @@ static void UnionEffect_DrawMarks(MarkMan *mark_man) {
     for (i = 0; i < MARK_SLOT_MAX; i++) {
         UnionEffectSlot *slot = &mark_man->slot[i];
 
-        if (slot->g3dActor != NULL && FldAct_IsInUse(slot->actor) == TRUE) {
+        if (slot->g3dActor != NULL && FieldActor_IsInUse(slot->actor) == TRUE) {
             UnionEffect_DrawMarkSlot(slot, &mtx);
         }
     }

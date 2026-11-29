@@ -139,7 +139,7 @@ enum {
 
 // What the menu holds
 enum {
-    MENU_YES_NO,
+    MENU_YES_NUMBER,
     MENU_BACK,
     MENU_UNREGISTER_BACK,
 };
@@ -188,7 +188,7 @@ DigitalCardCheck *DigitalCardCheck_Create(const DigitalCardCheckParam *param, He
     check->param = *param;
     check->heapId = heapId;
     WifiBattleMatchResource_LoadBG(check->param.seq, WIFIBATTLEMATCH_BG_CARD, heapId);
-    check->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_BATTLE_MATCH, heapId);
+    check->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_BATTLE_MATCH, heapId);
     check->wordSet = GFL_WordSetSystemCreate(8, 64, heapId);
     check->task = WifiBattleMatchTask_Create(check, DigitalCardCheck_TaskStart, heapId);
     return check;
@@ -198,7 +198,7 @@ void DigitalCardCheck_Delete(DigitalCardCheck *check) {
     WifiBattleMatchTask_Free(check->task);
     DigitalCardCheck_DeleteCard(check);
     GFL_WordSetSystemFree(check->wordSet);
-    GFL_MsgDataFree(check->msgData);
+    GFL_MessageDataFree(check->msgData);
     GFL_HeapFree(check);
 }
 
@@ -256,7 +256,7 @@ static void DigitalCardCheck_TaskCardType1(WifiBattleMatchTask *task, u32 *seq, 
         break;
     case CARD1_WAIT_KEY:
         if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
-            GFL_SndSEPlay(SEQ_SE_MESSAGE);
+            GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             *seq = CARD1_SHOW_STATUS;
         }
         break;
@@ -289,7 +289,7 @@ static void DigitalCardCheck_TaskCardType1(WifiBattleMatchTask *task, u32 *seq, 
         WifiBattleMatchTask_SetReturnSequence(task, CARD1_OPEN_WARNING_MENU);
         break;
     case CARD1_OPEN_WARNING_MENU:
-        DigitalCardCheck_OpenMenu(check, MENU_YES_NO);
+        DigitalCardCheck_OpenMenu(check, MENU_YES_NUMBER);
         *seq = CARD1_WAIT_WARNING_MENU;
         break;
     case CARD1_WAIT_WARNING_MENU:
@@ -310,7 +310,7 @@ static void DigitalCardCheck_TaskCardType1(WifiBattleMatchTask *task, u32 *seq, 
         WifiBattleMatchTask_SetReturnSequence(task, CARD1_OPEN_CONFIRM_MENU);
         break;
     case CARD1_OPEN_CONFIRM_MENU:
-        DigitalCardCheck_OpenMenu(check, MENU_YES_NO);
+        DigitalCardCheck_OpenMenu(check, MENU_YES_NUMBER);
         *seq = CARD1_WAIT_CONFIRM_MENU;
         break;
     case CARD1_WAIT_CONFIRM_MENU:
@@ -392,7 +392,7 @@ static void DigitalCardCheck_TaskCardType2(WifiBattleMatchTask *task, u32 *seq, 
         break;
     case CARD2_WAIT_KEY:
         if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
-            GFL_SndSEPlay(SEQ_SE_MESSAGE);
+            GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             *seq = CARD2_SHOW_STATUS;
         }
         break;
@@ -425,7 +425,7 @@ static void DigitalCardCheck_TaskCardType2(WifiBattleMatchTask *task, u32 *seq, 
         WifiBattleMatchTask_SetReturnSequence(task, CARD2_OPEN_WARNING_MENU);
         break;
     case CARD2_OPEN_WARNING_MENU:
-        DigitalCardCheck_OpenMenu(check, MENU_YES_NO);
+        DigitalCardCheck_OpenMenu(check, MENU_YES_NUMBER);
         *seq = CARD2_WAIT_WARNING_MENU;
         break;
     case CARD2_WAIT_WARNING_MENU:
@@ -446,7 +446,7 @@ static void DigitalCardCheck_TaskCardType2(WifiBattleMatchTask *task, u32 *seq, 
         WifiBattleMatchTask_SetReturnSequence(task, CARD2_OPEN_CONFIRM_MENU);
         break;
     case CARD2_OPEN_CONFIRM_MENU:
-        DigitalCardCheck_OpenMenu(check, MENU_YES_NO);
+        DigitalCardCheck_OpenMenu(check, MENU_YES_NUMBER);
         *seq = CARD2_WAIT_CONFIRM_MENU;
         break;
     case CARD2_WAIT_CONFIRM_MENU:
@@ -524,7 +524,7 @@ static void DigitalCardCheck_TaskCardType3(WifiBattleMatchTask *task, u32 *seq, 
         break;
     case CARD3_WAIT_KEY:
         if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
-            GFL_SndSEPlay(SEQ_SE_MESSAGE);
+            GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             *seq = CARD3_SHOW_STATUS;
         }
         break;
@@ -581,7 +581,7 @@ static void DigitalCardCheck_TaskCardType4(WifiBattleMatchTask *task, u32 *seq, 
         break;
     case CARD4_WAIT_KEY:
         if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
-            GFL_SndSEPlay(SEQ_SE_MESSAGE);
+            GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             *seq = CARD4_SHOW_STATUS;
         }
         break;
@@ -638,7 +638,7 @@ static void DigitalCardCheck_TaskCardType5(WifiBattleMatchTask *task, u32 *seq, 
         break;
     case CARD5_WAIT_KEY:
         if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
-            GFL_SndSEPlay(SEQ_SE_MESSAGE);
+            GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             *seq = CARD5_SHOW_STATUS;
         }
         break;
@@ -730,9 +730,10 @@ static void DigitalCardCheck_CreateCard(DigitalCardCheck *check) {
         MI_CpuFill8(&info, 0, sizeof(WifiBattleMatchWifiCardInfo));
         MI_CpuCopy8(TournamentEntry_GetCardData(entry), &info, 0x92);
         results = RecordSave_GetRndMatch(record);
-        info.rating = RndMatchData_GetParam(results, RNDMATCH_RECORD_COMPETITION, RNDMATCH_FIELD_RATING);
-        first = RndMatchData_GetParam(results, RNDMATCH_RECORD_COMPETITION, RNDMATCH_FIELD_WIN);
-        info.matchCount = first + RndMatchData_GetParam(results, RNDMATCH_RECORD_COMPETITION, RNDMATCH_FIELD_LOSE);
+        info.rating = RndMatchData_GetParam(results, RANDOM_MATCH_RECORD_COMPETITION, RANDOM_MATCH_FIELD_RATING);
+        first = RndMatchData_GetParam(results, RANDOM_MATCH_RECORD_COMPETITION, RANDOM_MATCH_FIELD_WINDOW);
+        info.matchCount =
+            first + RndMatchData_GetParam(results, RANDOM_MATCH_RECORD_COMPETITION, RANDOM_MATCH_FIELD_LOSE);
         info.look = PlayerInfo_GetUnionView(playerInfo);
         info.startDate = DigitalCardCheck_PackBytes(TournamentEntry_GetField(entry, TOURNAMENT_FIELD_START_YEAR),
                                                     TournamentEntry_GetField(entry, TOURNAMENT_FIELD_START_MONTH),
@@ -779,8 +780,8 @@ static void DigitalCardCheck_DeleteCard(DigitalCardCheck *check) {
         }
         check->card = NULL;
     }
-    GFL_BGSysClearScr(1);
-    GFL_BGSysLoadScr(1);
+    GFL_BGSystemClearScript(1);
+    GFL_BGSystemLoadScript(1);
 }
 
 static BOOL DigitalCardCheck_IsCardReady(DigitalCardCheck *check) {
@@ -818,7 +819,7 @@ static void DigitalCardCheck_OpenMenu(DigitalCardCheck *check, u32 kind) {
     param.framePalette = 13;
     param.frameChar = 1;
     switch (kind) {
-    case MENU_YES_NO:
+    case MENU_YES_NUMBER:
         param.msgIds[0] = WifiBattleMatch_Text_Yes_4;
         param.msgIds[1] = WifiBattleMatch_Text_No_4;
         param.count = 2;
@@ -884,7 +885,7 @@ static BOOL DigitalCardCheck_IsPrinted(DigitalCardCheck *check) {
 }
 
 static void DigitalCardCheck_SetBGEnabled(DigitalCardCheck *check, u32 enabled) {
-    GFL_BGSysSetBGEnabled(0, enabled);
+    GFL_BGSystemSetBGEnabled(0, enabled);
 }
 
 static void DigitalCardCheck_ClearMessage(DigitalCardCheck *check) {

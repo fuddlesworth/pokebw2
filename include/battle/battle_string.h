@@ -22,11 +22,11 @@ void BattleString_LoadUIMessage(StrBuf *stringBuffer, u16 message);
 void BattleString_FormatLearnMessage(StrBuf *stringBuffer, u16 message, const u32 *args);
 void BattleString_FormatYesNoMessage(StrBuf *stringBuffer, u16 message, const u32 *args);
 // The six values of a level up's stat window, two digits each
-void BattleString_FormatLevelUpGains(StrBuf *stringBuffer, int hp, int attack, int defense, int spAttack, int spDefense,
-                                     int speed);
+void BattleString_FormatLevelUpGains(StrBuf *stringBuffer, int hp, int attack, int defense, int specialAttack,
+                                     int specialDefense, int speed);
 // The same with three digits each
-void BattleString_FormatLevelUpStats(StrBuf *stringBuffer, int hp, int attack, int defense, int spAttack, int spDefense,
-                                     int speed);
+void BattleString_FormatLevelUpStats(StrBuf *stringBuffer, int hp, int attack, int defense, int specialAttack,
+                                     int specialDefense, int speed);
 void BattleString_FormatMovieScriptMessage(StrBuf *stringBuffer, u32 message);
 void BattleString_FormatMovieMessage(StrBuf *stringBuffer, u16 message);
 void BattleString_SetStudioWords(void);

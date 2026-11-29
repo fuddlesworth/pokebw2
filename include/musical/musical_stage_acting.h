@@ -78,7 +78,7 @@ void StageActing_StopBgm(StaActing *stage);
 // Overlay 210's table of the props, which the item draw system holds
 MusItemData *StageActing_GetItemData(StaActing *stage);
 // Asks to use the prop at an equip position of the player's Pokémon
-void StageActing_UseItem(StaActing *stage, u32 equipPos);
+void StageActing_UseItem(StaActing *stage, u32 equipPosition);
 // Whether a prop of the player's Pokémon is being used
 BOOL StageActing_IsUsingItem(StaActing *stage);
 

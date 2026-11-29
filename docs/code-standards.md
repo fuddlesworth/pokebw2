@@ -283,14 +283,14 @@ under `-enum int` an enum is a signed `int` (section 14), so a `u8` field keeps 
 /* Wrong, in field_player_grid.c and gfl/g3d/g3d_system.h */
 #define GRID_COMMAND_NONE 0
 #define GRID_COMMAND_IDLE 1
-void GFL_G3DResFree(void *resource); /* whose first line is G3DResource *res = resource; */
+void GFL_G3DResourceFree(void *resource); /* whose first line is G3DResource *res = resource; */
 
 /* Right */
 enum {
     GRID_COMMAND_NONE,
     GRID_COMMAND_IDLE,
 };
-void GFL_G3DResFree(G3DResource *resource);
+void GFL_G3DResourceFree(G3DResource *resource);
 ```
 
 **Does not apply when:** a group of `#define`s are bits that combine (a flag set may be an enum with explicit values
@@ -337,8 +337,8 @@ void *Field_GetController(Field *field);
 
 union FestMissionWork {
     RivalEntry hollows[224];
-    FesMissionWork people;
-    FestSparkleWork sparkle;
+    FunfestMissionWork people;
+    FunfestSparkleWork sparkle;
 };
 struct LinkFestival {
     /* ... */

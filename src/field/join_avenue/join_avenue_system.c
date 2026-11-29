@@ -224,18 +224,19 @@ static const JoinAvenueUnlock sUnlocks[JOIN_AVENUE_SHOP_KIND_COUNT] = {
 
 // clang-format on
 
-JoinAvenueSystem *JoinAvenueSystem_Create(const JoinAvenueSystemSetup *setup, ResortWork *resortWork, HeapID heapId) {
+JoinAvenueSystem *JoinAvenueSystem_Create(const JoinAvenueSystemSetup *setup, ResortWork *joinAvenueWork,
+                                          HeapID heapId) {
     JoinAvenueSystem *sys = GFL_HeapAllocate(heapId, sizeof(JoinAvenueSystem), TRUE, "resort_sys.c", 75);
 
     sys->setup = *setup;
-    sys->work = resortWork;
-    sys->shopData = ResortShopData_Load(heapId);
-    sys->types = ResortBinary_Load(4, 42, heapId);
-    sys->ranks = ResortBinary_Load(7, 13, heapId);
-    sys->positionOffsets = ResortBinary_Load(3, 4, heapId);
-    sys->raffles = ResortBinary_Load(8, 22, heapId);
-    sys->texts = ResortBinary_Load(9, 23, heapId);
-    sys->shopOpenings = ResortBinary_Load(5, 11, heapId);
+    sys->work = joinAvenueWork;
+    sys->shopData = JoinAvenueShopData_Load(heapId);
+    sys->types = JoinAvenueBinary_Load(4, 42, heapId);
+    sys->ranks = JoinAvenueBinary_Load(7, 13, heapId);
+    sys->positionOffsets = JoinAvenueBinary_Load(3, 4, heapId);
+    sys->raffles = JoinAvenueBinary_Load(8, 22, heapId);
+    sys->texts = JoinAvenueBinary_Load(9, 23, heapId);
+    sys->shopOpenings = JoinAvenueBinary_Load(5, 11, heapId);
     sys->datas = JoinAvenueDatas_Create(setup, heapId);
     sys->slots = JoinAvenueSlots_Create(sys->datas, heapId);
     return sys;
@@ -244,13 +245,13 @@ JoinAvenueSystem *JoinAvenueSystem_Create(const JoinAvenueSystemSetup *setup, Re
 void JoinAvenueSystem_Free(JoinAvenueSystem *sys) {
     JoinAvenueSlots_Free(sys->slots);
     JoinAvenueDatas_Free(sys->datas);
-    ResortBinary_Free(sys->shopOpenings);
-    ResortBinary_Free(sys->texts);
-    ResortBinary_Free(sys->raffles);
-    ResortBinary_Free(sys->positionOffsets);
-    ResortBinary_Free(sys->ranks);
-    ResortBinary_Free(sys->types);
-    ResortShopData_Free(sys->shopData);
+    JoinAvenueBinary_Free(sys->shopOpenings);
+    JoinAvenueBinary_Free(sys->texts);
+    JoinAvenueBinary_Free(sys->raffles);
+    JoinAvenueBinary_Free(sys->positionOffsets);
+    JoinAvenueBinary_Free(sys->ranks);
+    JoinAvenueBinary_Free(sys->types);
+    JoinAvenueShopData_Free(sys->shopData);
     GFL_HeapFree(sys);
 }
 
@@ -354,9 +355,9 @@ u16 JoinAvenueSystem_GetScriptValue(u32 query, JoinAvenueSystem *sys, JoinAvenue
         u32 activity = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_RECENT_ID + query, NULL);
         u16 date = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_RECENT_DATE + query, NULL);
 
-        WordSetNumber(wordSet, 0, (date >> 9) & 0x7f, 2, NUM_PAD_ZERO, TRUE);
-        WordSetNumber(wordSet, 2, (date >> 5) & 0xf, 2, NUM_PAD_NONE, TRUE);
-        WordSetNumber(wordSet, 3, date & 0x1f, 2, NUM_PAD_NONE, TRUE);
+        WordSetNumber(wordSet, 0, (date >> 9) & 0x7f, 2, NUMBER_PAD_ZERO, TRUE);
+        WordSetNumber(wordSet, 2, (date >> 5) & 0xf, 2, NUMBER_PAD_NONE, TRUE);
+        WordSetNumber(wordSet, 3, date & 0x1f, 2, NUMBER_PAD_NONE, TRUE);
         if (activity != 0) {
             result = activity + JoinAvenueSystem_PickByGender(gender, 1048, 1081);
         }
@@ -374,9 +375,9 @@ u16 JoinAvenueSystem_GetScriptValue(u32 query, JoinAvenueSystem *sys, JoinAvenue
             JoinAvenueData_SetParam(data, JOIN_AVE_PARAM_VISIT_TYPE, personType);
         }
         if (gender == 0) {
-            return ResortBinary_Get(types, personType, 0);
+            return JoinAvenueBinary_Get(types, personType, 0);
         }
-        return ResortBinary_Get(types, personType, 1);
+        return JoinAvenueBinary_Get(types, personType, 1);
     }
     case JOIN_AVENUE_QUERY_DESIRED_SHOP: {
         u16 shopId = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_SHOP_ID, NULL);
@@ -385,13 +386,13 @@ u16 JoinAvenueSystem_GetScriptValue(u32 query, JoinAvenueSystem *sys, JoinAvenue
         u16 keepShopLevel = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_KEEP_SHOP_LEVEL, NULL);
         u32 shop = JoinAvenue_ChooseShop(shopId, trainerId, version, keepShopLevel, info, shopData);
 
-        return ResortShopData_GetShopParam(ResortShopData_GetShop(shopData, shop), 0) +
+        return JoinAvenueShopData_GetShopParam(JoinAvenueShopData_GetShop(shopData, shop), 0) +
                JoinAvenueSystem_PickByGender(gender, 1120, 1128);
     }
     case JOIN_AVENUE_QUERY_SHOP_DESCRIPTION: {
         u16 shopId = JoinAvenueShop_GetField(JoinAvenuePerson_GetShop(JoinAvenueData_GetPerson(data)), 0);
 
-        return ResortShopData_GetShopParam(ResortShopData_GetShop(shopData, shopId), 0) +
+        return JoinAvenueShopData_GetShopParam(JoinAvenueShopData_GetShop(shopData, shopId), 0) +
                JoinAvenueSystem_PickByGender(gender, 328, 336);
     }
     case JOIN_AVENUE_QUERY_SHOW_MEDAL:
@@ -463,12 +464,12 @@ u16 JoinAvenueSystem_GetScriptValue(u32 query, JoinAvenueSystem *sys, JoinAvenue
         u32 area = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_AREA, NULL);
 
         if (country != 0 && area != 0) {
-            loadCountryToStrbuf(wordSet, 1, country);
-            loadCountryAreaToStrbuf(wordSet, 2, country, area);
+            loadCountryToStringBuffer(wordSet, 1, country);
+            loadCountryAreaToStringBuffer(wordSet, 2, country, area);
             return JoinAvenueSystem_PickByGender(gender, 40, 40);
         }
         if (country != 0) {
-            loadCountryToStrbuf(wordSet, 1, country);
+            loadCountryToStringBuffer(wordSet, 1, country);
             return JoinAvenueSystem_PickByGender(gender, 41, 44);
         }
         return JoinAvenueSystem_PickByGender(gender, 39, 42);
@@ -546,7 +547,7 @@ u16 JoinAvenueSystem_GetScriptValue(u32 query, JoinAvenueSystem *sys, JoinAvenue
     case JOIN_AVENUE_QUERY_AVENUE_RANK: {
         u16 rank = JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, NULL);
 
-        if (rank >= ResortBinary_GetLastRangeEnd(ranks)) {
+        if (rank >= JoinAvenueBinary_GetLastRangeEnd(ranks)) {
             return JoinAvenueSystem_PickByGender(gender, 148, 165);
         }
         return JoinAvenueSystem_PickByGender(gender, 138, 155);
@@ -670,12 +671,13 @@ u16 JoinAvenueSystem_GetScriptValue(u32 query, JoinAvenueSystem *sys, JoinAvenue
 
         query -= JOIN_AVENUE_QUERY_OCCUPANT_WELCOME_0;
         occupant = JoinAvenueDatas_Get(datas, JOIN_AVENUE_DATA_OCCUPANT, query);
-        shopName =
-            ResortShopData_GetShopParam(ResortShopData_GetPersonShop(shopData, JoinAvenueData_GetPerson(occupant)), 0);
+        shopName = JoinAvenueShopData_GetShopParam(
+            JoinAvenueShopData_GetPersonShop(shopData, JoinAvenueData_GetPerson(occupant)), 0);
         shopId = JoinAvenueShop_GetField(JoinAvenuePerson_GetShop(JoinAvenueData_GetPerson(occupant)), 0);
         name = JoinAvenueSystem_FormatShopText(shopData, occupant, shopId, heapId);
-        GFL_WordSetSetStrbuf(wordSet, 0, name, JoinAvenueData_GetParam(occupant, JOIN_AVE_PARAM_GENDER, NULL), 1, 2);
-        GFL_StrBufFree(name);
+        GFL_WordSetSetStringBuffer(wordSet, 0, name, JoinAvenueData_GetParam(occupant, JOIN_AVE_PARAM_GENDER, NULL), 1,
+                                   2);
+        GFL_StringBufFree(name);
         return shopName + 2165;
     }
     case JOIN_AVENUE_QUERY_RECORD_RANK: {
@@ -755,23 +757,23 @@ static BOOL JoinAvenueSystem_MatchCondition(u32 type, JoinAvenuePerson *person, 
     ResortBinary *types = JoinAvenueSystem_GetPersonTypes(sys);
     ResortShopData *shopData = JoinAvenueSystem_GetShopData(sys);
     JoinAvenueShop *shop = JoinAvenuePerson_GetShop(person);
-    const u16 *shopRow = ResortShopData_GetPersonShop(shopData, person);
+    const u16 *shopRow = JoinAvenueShopData_GetPersonShop(shopData, person);
     u32 shopKind;
     BOOL found;
     s32 best;
     u32 index;
 
     JoinAvenueShop_GetField(shop, 1);
-    ResortShopData_GetShopParam(shopRow, 0);
-    shopKind = ResortShopData_GetShopParam(shopRow, 0);
+    JoinAvenueShopData_GetShopParam(shopRow, 0);
+    shopKind = JoinAvenueShopData_GetShopParam(shopRow, 0);
     found = FALSE;
     best = found - 1;
     index = 0;
 
     for (i = 0; i < 6; i++) {
-        u16 condition = ResortBinary_Get(types, type, i * 6 + 6);
-        u16 value = ResortBinary_Get(types, type, i * 6 + 7);
-        u16 priority = ResortBinary_Get(types, type, i * 6 + 8);
+        u16 condition = JoinAvenueBinary_Get(types, type, i * 6 + 6);
+        u16 value = JoinAvenueBinary_Get(types, type, i * 6 + 7);
+        u16 priority = JoinAvenueBinary_Get(types, type, i * 6 + 8);
         BOOL matches = FALSE;
 
         switch (condition) {
@@ -882,14 +884,14 @@ BOOL JoinAvenueSystem_GetPersonVisit(JoinAvenuePersonData *data, JoinAvenuePerso
 
     found = JoinAvenueSystem_MatchCondition(personType, person, sys, &index);
     if (joinAveTextHandler(person, JOIN_AVE_PARAM_GENDER, NULL) == 0) {
-        *shopMessage = ResortBinary_Get(types, personType, index * 6 + 9);
+        *shopMessage = JoinAvenueBinary_Get(types, personType, index * 6 + 9);
     } else {
-        *shopMessage = ResortBinary_Get(types, personType, index * 6 + 10);
+        *shopMessage = JoinAvenueBinary_Get(types, personType, index * 6 + 10);
     }
 
     if (found) {
-        *points = ResortBinary_Get(types, personType, 4);
-        multiplier = ResortBinary_Get(types, personType, index * 6 + 8);
+        *points = JoinAvenueBinary_Get(types, personType, 4);
+        multiplier = JoinAvenueBinary_Get(types, personType, index * 6 + 8);
         *points = (*points * sShopKindMultipliers[multiplier]) >> 12;
         if (JoinAvenueData_GetType(data) == JOIN_AVENUE_PERSON_ENTRY) {
             switch (JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_SHOP_KIND, NULL)) {
@@ -935,12 +937,12 @@ u32 JoinAvenueSystem_AddPopularity(JoinAvenueSystem *sys, GameData *gameData, u3
     BOOL newShop;
 
     *rank = JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, NULL);
-    if (*rank >= ResortBinary_GetLastRangeEnd(ranks)) {
+    if (*rank >= JoinAvenueBinary_GetLastRangeEnd(ranks)) {
         return JOIN_AVENUE_POPULARITY_MAX;
     }
 
-    range = ResortBinary_FindRange(ranks, *rank);
-    required = ResortBinary_Get(ranks, range, 5);
+    range = JoinAvenueBinary_FindRange(ranks, *rank);
+    required = JoinAvenueBinary_Get(ranks, range, 5);
     if (popularity + points < required) {
         JoinAvenueInfo_SetParam(info, JOIN_AVE_INFO_POPULARITY, popularity + points);
         return JOIN_AVENUE_POPULARITY_NONE;
@@ -949,10 +951,10 @@ u32 JoinAvenueSystem_AddPopularity(JoinAvenueSystem *sys, GameData *gameData, u3
     (*rank)++;
     JoinAvenueInfo_SetParam(info, JOIN_AVE_INFO_RANK, *rank);
     JoinAvenueInfo_SetParam(info, JOIN_AVE_INFO_POPULARITY, 0);
-    nextRange = ResortBinary_FindRange(ranks, *rank);
-    oldMessage = ResortBinary_Get(ranks, range, 6);
+    nextRange = JoinAvenueBinary_FindRange(ranks, *rank);
+    oldMessage = JoinAvenueBinary_Get(ranks, range, 6);
     shop = JoinAvenueSystem_GetUnlockForRank(sys, gameData, *rank);
-    if (oldMessage != ResortBinary_Get(ranks, nextRange, 6)) {
+    if (oldMessage != JoinAvenueBinary_Get(ranks, nextRange, 6)) {
         newTexts = TRUE;
     }
 
@@ -982,10 +984,10 @@ u32 JoinAvenueSystem_AddShopExperience(JoinAvenuePerson *person, JoinAvenueSyste
     JoinAvenueInfo *info = JoinAvenueSystem_GetInfo(sys);
     JoinAvenueShop *shop = JoinAvenuePerson_GetShop(person);
     u32 experience = JoinAvenueShop_GetField(shop, 2);
-    const u16 *shopRow = ResortShopData_GetPersonShop(shopData, person);
-    u32 needed = ResortShopData_GetShopParam(shopRow, 3);
-    u32 kind = ResortShopData_GetShopParam(shopRow, 0);
-    u32 column1 = ResortShopData_GetShopParam(shopRow, 1);
+    const u16 *shopRow = JoinAvenueShopData_GetPersonShop(shopData, person);
+    u32 needed = JoinAvenueShopData_GetShopParam(shopRow, 3);
+    u32 kind = JoinAvenueShopData_GetShopParam(shopRow, 0);
+    u32 column1 = JoinAvenueShopData_GetShopParam(shopRow, 1);
     const u16 *newRow;
 
     *level = JoinAvenueShop_GetField(shop, 1);
@@ -1001,13 +1003,13 @@ u32 JoinAvenueSystem_AddShopExperience(JoinAvenuePerson *person, JoinAvenueSyste
     JoinAvenueShop_SetField(shop, 1, *level);
     JoinAvenueShop_SetField(shop, 2, 0);
     JoinAvenueShop_SetField(shop, 3, 0);
-    JoinAvenueShop_SetField(shop, 0, ResortShopData_FindShop(shopData, kind, *level, column1));
-    newRow = ResortShopData_GetPersonShop(shopData, person);
+    JoinAvenueShop_SetField(shop, 0, JoinAvenueShopData_FindShop(shopData, kind, *level, column1));
+    newRow = JoinAvenueShopData_GetPersonShop(shopData, person);
     if (JoinAvenueSystem_AreAllShopsMaxLevel(sys)) {
         JoinAvenueInfo_SetParam(info, JOIN_AVE_INFO_MAX_LEVEL_WEEK, 1);
         JoinAvenueInfo_SetParam(info, JOIN_AVE_INFO_MAX_LEVEL_DAYS, 0);
     }
-    if (ResortShopData_GetShopParam(shopRow, 6) != ResortShopData_GetShopParam(newRow, 6)) {
+    if (JoinAvenueShopData_GetShopParam(shopRow, 6) != JoinAvenueShopData_GetShopParam(newRow, 6)) {
         return JOIN_AVENUE_EXPERIENCE_LAYOUT;
     }
     return JOIN_AVENUE_EXPERIENCE_LEVEL;
@@ -1064,22 +1066,23 @@ void JoinAvenueSystem_SetScriptWord(u32 type, u32 who, u16 index, u32 wordIndex,
 
     switch (type) {
     case JOIN_AVENUE_WORD_PERSON_NAME: {
-        StrBuf *buf = GFL_StrBufCreate(8, HEAPID_TAIL(heapId));
+        StrBuf *buf = GFL_StringBufCreate(8, HEAPID_TAIL(heapId));
         u32 gender = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_GENDER, NULL);
         u16 name[8];
 
         JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_NAME, name);
-        GFL_StrBufLoadString(buf, name);
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, buf, gender, 1, 2);
-        GFL_StrBufFree(buf);
+        GFL_StringBufLoadString(buf, name);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, gender, 1, 2);
+        GFL_StringBufFree(buf);
         break;
     }
     case JOIN_AVENUE_WORD_SHOP_NAME: {
         u16 shopId = JoinAvenueShop_GetField(JoinAvenuePerson_GetShop(joinPerson), 0);
         StrBuf *buf = JoinAvenueSystem_FormatShopText(shopData, data, shopId, heapId);
 
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, buf, JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_GENDER, NULL), 1, 2);
-        GFL_StrBufFree(buf);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_GENDER, NULL),
+                                   1, 2);
+        GFL_StringBufFree(buf);
         break;
     }
     case JOIN_AVENUE_WORD_DESIRED_SHOP_NAME: {
@@ -1090,100 +1093,101 @@ void JoinAvenueSystem_SetScriptWord(u32 type, u32 who, u16 index, u32 wordIndex,
         StrBuf *buf = JoinAvenueSystem_FormatShopText(
             shopData, data, JoinAvenue_ChooseShop(shopId, trainerId, version, keepShopLevel, info, shopData), heapId);
 
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, buf, JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_GENDER, NULL), 1, 2);
-        GFL_StrBufFree(buf);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_GENDER, NULL),
+                                   1, 2);
+        GFL_StringBufFree(buf);
         break;
     }
     case JOIN_AVENUE_WORD_GREETING: {
-        StrBuf *buf = GFL_StrBufCreate(9, HEAPID_TAIL(heapId));
+        StrBuf *buf = GFL_StringBufCreate(9, HEAPID_TAIL(heapId));
         u32 gender = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_GENDER, NULL);
         u16 greeting[9];
 
         JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_GREETING, greeting);
-        GFL_StrBufLoadString(buf, greeting);
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, buf, gender, 1, 2);
-        GFL_StrBufFree(buf);
+        GFL_StringBufLoadString(buf, greeting);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, gender, 1, 2);
+        GFL_StringBufFree(buf);
         break;
     }
     case JOIN_AVENUE_WORD_AVENUE_TITLE: {
-        StrBuf *buf = GFL_StrBufCreate(11, HEAPID_TAIL(heapId));
+        StrBuf *buf = GFL_StringBufCreate(11, HEAPID_TAIL(heapId));
         u32 gender = getTrainerGender(GetGameDataPlayerInfo(gameData));
         u16 name[11];
 
         JoinAvenue_GetParam(info, JOIN_AVE_INFO_TITLE, name);
-        GFL_StrBufLoadString(buf, name);
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, buf, gender, 1, 2);
-        GFL_StrBufFree(buf);
+        GFL_StringBufLoadString(buf, name);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, gender, 1, 2);
+        GFL_StringBufFree(buf);
         break;
     }
     case JOIN_AVENUE_WORD_MESSAGE1: {
-        StrBuf *buf = GFL_StrBufCreate(9, HEAPID_TAIL(heapId));
+        StrBuf *buf = GFL_StringBufCreate(9, HEAPID_TAIL(heapId));
         u32 gender = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_GENDER, NULL);
         u16 message[9];
 
         JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_MESSAGE1, message);
-        GFL_StrBufLoadString(buf, message);
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, buf, gender, 1, 2);
-        GFL_StrBufFree(buf);
+        GFL_StringBufLoadString(buf, message);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, gender, 1, 2);
+        GFL_StringBufFree(buf);
         break;
     }
     case JOIN_AVENUE_WORD_MESSAGE2: {
-        StrBuf *buf = GFL_StrBufCreate(9, HEAPID_TAIL(heapId));
+        StrBuf *buf = GFL_StringBufCreate(9, HEAPID_TAIL(heapId));
         u32 gender = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_GENDER, NULL);
         u16 message[9];
 
         JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_MESSAGE2, message);
-        GFL_StrBufLoadString(buf, message);
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, buf, gender, 1, 2);
-        GFL_StrBufFree(buf);
+        GFL_StringBufLoadString(buf, message);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, gender, 1, 2);
+        GFL_StringBufFree(buf);
         break;
     }
     case JOIN_AVENUE_WORD_PLAYER_MESSAGE1: {
         PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
-        StrBuf *buf = GFL_StrBufCreate(9, HEAPID_TAIL(heapId));
+        StrBuf *buf = GFL_StringBufCreate(9, HEAPID_TAIL(heapId));
         u32 gender = getTrainerGender(playerInfo);
         u16 message[9];
 
         joinAveTextHandler(player, JOIN_AVE_PARAM_MESSAGE1, message);
-        GFL_StrBufLoadString(buf, message);
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, buf, gender, 1, 2);
-        GFL_StrBufFree(buf);
+        GFL_StringBufLoadString(buf, message);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, gender, 1, 2);
+        GFL_StringBufFree(buf);
         break;
     }
     case JOIN_AVENUE_WORD_PLAYER_MESSAGE2: {
         PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
-        StrBuf *buf = GFL_StrBufCreate(9, HEAPID_TAIL(heapId));
+        StrBuf *buf = GFL_StringBufCreate(9, HEAPID_TAIL(heapId));
         u32 gender = getTrainerGender(playerInfo);
         u16 message[9];
 
         joinAveTextHandler(player, JOIN_AVE_PARAM_MESSAGE2, message);
-        GFL_StrBufLoadString(buf, message);
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, buf, gender, 1, 2);
-        GFL_StrBufFree(buf);
+        GFL_StringBufLoadString(buf, message);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, gender, 1, 2);
+        GFL_StringBufFree(buf);
         break;
     }
     case JOIN_AVENUE_WORD_YEAR:
-        WordSetNumber(wordSet, wordIndex, JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_YEAR, NULL), 2, NUM_PAD_ZERO,
+        WordSetNumber(wordSet, wordIndex, JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_YEAR, NULL), 2, NUMBER_PAD_ZERO,
                       TRUE);
         break;
     case JOIN_AVENUE_WORD_MONTH:
-        WordSetNumber(wordSet, wordIndex, JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_MONTH, NULL), 2, NUM_PAD_NONE,
+        WordSetNumber(wordSet, wordIndex, JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_MONTH, NULL), 2, NUMBER_PAD_NONE,
                       TRUE);
         break;
     case JOIN_AVENUE_WORD_DAY:
-        WordSetNumber(wordSet, wordIndex, JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_DAY, NULL), 2, NUM_PAD_NONE,
+        WordSetNumber(wordSet, wordIndex, JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_DAY, NULL), 2, NUMBER_PAD_NONE,
                       TRUE);
         break;
     case JOIN_AVENUE_WORD_SHOP_KIND_DESCRIPTION: {
         u16 shopId = JoinAvenueShop_GetField(JoinAvenuePerson_GetShop(joinPerson), 0);
-        u32 shopName = ResortShopData_GetShopParam(ResortShopData_GetShop(shopData, shopId), 0);
+        u32 shopName = JoinAvenueShopData_GetShopParam(JoinAvenueShopData_GetShop(shopData, shopId), 0);
         MsgData *msgData =
-            GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
-        StrBuf *buf = GFL_MsgDataLoadStrbufNew(msgData, shopName + 280);
+            GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+        StrBuf *buf = GFL_MessageDataLoadStringBufferNew(msgData, shopName + 280);
 
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, buf, 2, 1, 2);
-        GFL_StrBufFree(buf);
-        GFL_MsgDataFree(msgData);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, 2, 1, 2);
+        GFL_StringBufFree(buf);
+        GFL_MessageDataFree(msgData);
         break;
     }
     case JOIN_AVENUE_WORD_DESIRED_SHOP_KIND: {
@@ -1191,113 +1195,114 @@ void JoinAvenueSystem_SetScriptWord(u32 type, u32 who, u16 index, u32 wordIndex,
         u16 trainerId = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_TRAINER_ID, NULL);
         u16 version = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_VERSION, NULL);
         u16 keepShopLevel = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_KEEP_SHOP_LEVEL, NULL);
-        u32 shopName = ResortShopData_GetShopParam(
-            ResortShopData_GetShop(shopData,
-                                   JoinAvenue_ChooseShop(shopId, trainerId, version, keepShopLevel, info, shopData)),
+        u32 shopName = JoinAvenueShopData_GetShopParam(
+            JoinAvenueShopData_GetShop(
+                shopData, JoinAvenue_ChooseShop(shopId, trainerId, version, keepShopLevel, info, shopData)),
             0);
         MsgData *msgData =
-            GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
-        StrBuf *buf = GFL_MsgDataLoadStrbufNew(msgData, shopName + 280);
+            GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+        StrBuf *buf = GFL_MessageDataLoadStringBufferNew(msgData, shopName + 280);
 
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, buf, 2, 1, 2);
-        GFL_StrBufFree(buf);
-        GFL_MsgDataFree(msgData);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, 2, 1, 2);
+        GFL_StringBufFree(buf);
+        GFL_MessageDataFree(msgData);
         break;
     }
     case JOIN_AVENUE_WORD_PLAYER_SHOP_KIND: {
         JoinAvenuePerson *occupant = JoinAvenueOccupants_GetPlayerPerson(JoinAvenueSystem_GetOccupants(sys));
-        u32 shopName = ResortShopData_GetShopParam(
-            ResortShopData_GetShop(shopData,
-                                   (u16)JoinAvenuePerson_GetShopId(occupant, GetGameDataPlayerInfo(gameData))),
+        u32 shopName = JoinAvenueShopData_GetShopParam(
+            JoinAvenueShopData_GetShop(shopData,
+                                       (u16)JoinAvenuePerson_GetShopId(occupant, GetGameDataPlayerInfo(gameData))),
             0);
         MsgData *msgData =
-            GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
-        StrBuf *buf = GFL_MsgDataLoadStrbufNew(msgData, shopName + 280);
+            GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+        StrBuf *buf = GFL_MessageDataLoadStringBufferNew(msgData, shopName + 280);
 
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, buf, 2, 1, 2);
-        GFL_StrBufFree(buf);
-        GFL_MsgDataFree(msgData);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, 2, 1, 2);
+        GFL_StringBufFree(buf);
+        GFL_MessageDataFree(msgData);
         break;
     }
     case JOIN_AVENUE_WORD_AVENUE_NAME: {
-        StrBuf *buf = GFL_StrBufCreate(21, HEAPID_TAIL(heapId));
+        StrBuf *buf = GFL_StringBufCreate(21, HEAPID_TAIL(heapId));
         u16 name[21];
 
         JoinAvenue_GetParam(info, JOIN_AVE_INFO_NAME, name);
-        GFL_StrBufLoadString(buf, name);
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, buf, 2, 1, 2);
-        GFL_StrBufFree(buf);
+        GFL_StringBufLoadString(buf, name);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, 2, 1, 2);
+        GFL_StringBufFree(buf);
         break;
     }
     case JOIN_AVENUE_WORD_PROMOTION_DAYS:
         WordSetNumber(wordSet, wordIndex, 7 - JoinAvenue_GetParam(info, JOIN_AVE_INFO_MAX_LEVEL_DAYS, NULL), 1,
-                      NUM_PAD_NONE, TRUE);
+                      NUMBER_PAD_NONE, TRUE);
         break;
     case JOIN_AVENUE_WORD_SHOP_EXPERIENCE_REMAINING: {
-        const u16 *shopRow = ResortShopData_GetPersonShop(shopData, joinPerson);
+        const u16 *shopRow = JoinAvenueShopData_GetPersonShop(shopData, joinPerson);
         JoinAvenueShop *shop = JoinAvenuePerson_GetShop(joinPerson);
-        s32 remaining = ResortShopData_GetShopParam(shopRow, 3) - (u16)JoinAvenueShop_GetField(shop, 2);
+        s32 remaining = JoinAvenueShopData_GetShopParam(shopRow, 3) - (u16)JoinAvenueShop_GetField(shop, 2);
 
         if (remaining < 0) {
             remaining = 0;
         }
-        WordSetNumber(wordSet, wordIndex, remaining, 5, NUM_PAD_NONE, TRUE);
+        WordSetNumber(wordSet, wordIndex, remaining, 5, NUMBER_PAD_NONE, TRUE);
         break;
     }
     case JOIN_AVENUE_WORD_SHOP_LEVEL: {
         u16 level;
 
-        ResortShopData_GetPersonShop(shopData, joinPerson);
+        JoinAvenueShopData_GetPersonShop(shopData, joinPerson);
         level = JoinAvenueShop_GetField(JoinAvenuePerson_GetShop(joinPerson), 1);
-        WordSetNumber(wordSet, wordIndex, level + 1, 4, NUM_PAD_NONE, TRUE);
+        WordSetNumber(wordSet, wordIndex, level + 1, 4, NUMBER_PAD_NONE, TRUE);
         break;
     }
     case JOIN_AVENUE_WORD_AVENUE_RANK:
-        WordSetNumber(wordSet, wordIndex, JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, NULL), 4, NUM_PAD_NONE, TRUE);
+        WordSetNumber(wordSet, wordIndex, JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, NULL), 4, NUMBER_PAD_NONE,
+                      TRUE);
         break;
     case JOIN_AVENUE_WORD_AVENUE_RANK_TITLE: {
-        u32 message = ResortBinary_Get(
-            ranks, ResortBinary_FindRange(ranks, JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, NULL)), 6);
+        u32 message = JoinAvenueBinary_Get(
+            ranks, JoinAvenueBinary_FindRange(ranks, JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, NULL)), 6);
         MsgData *msgData =
-            GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
-        StrBuf *buf = GFL_MsgDataLoadStrbufNew(msgData, message);
+            GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+        StrBuf *buf = GFL_MessageDataLoadStringBufferNew(msgData, message);
 
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, buf, 2, 1, 2);
-        GFL_StrBufFree(buf);
-        GFL_MsgDataFree(msgData);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, 2, 1, 2);
+        GFL_StringBufFree(buf);
+        GFL_MessageDataFree(msgData);
         break;
     }
     case JOIN_AVENUE_WORD_POPULARITY_REMAINING: {
         u32 rank = JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, NULL);
         u32 popularity = JoinAvenue_GetParam(info, JOIN_AVE_INFO_POPULARITY, NULL);
-        s32 remaining = ResortBinary_Get(ranks, ResortBinary_FindRange(ranks, rank), 5) - popularity;
+        s32 remaining = JoinAvenueBinary_Get(ranks, JoinAvenueBinary_FindRange(ranks, rank), 5) - popularity;
 
         if (remaining < 0) {
             remaining = 0;
         }
-        WordSetNumber(wordSet, wordIndex, remaining, 5, NUM_PAD_NONE, TRUE);
+        WordSetNumber(wordSet, wordIndex, remaining, 5, NUMBER_PAD_NONE, TRUE);
         break;
     }
     case JOIN_AVENUE_WORD_SHOP_KIND: {
-        u32 shopName = ResortShopData_GetShopParam(ResortShopData_GetPersonShop(shopData, joinPerson), 0);
+        u32 shopName = JoinAvenueShopData_GetShopParam(JoinAvenueShopData_GetPersonShop(shopData, joinPerson), 0);
         MsgData *msgData =
-            GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
-        StrBuf *buf = GFL_MsgDataLoadStrbufNew(msgData, shopName + 320);
+            GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+        StrBuf *buf = GFL_MessageDataLoadStringBufferNew(msgData, shopName + 320);
 
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, buf, 2, 1, 2);
-        GFL_StrBufFree(buf);
-        GFL_MsgDataFree(msgData);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, 2, 1, 2);
+        GFL_StringBufFree(buf);
+        GFL_MessageDataFree(msgData);
         break;
     }
     case JOIN_AVENUE_WORD_ARRIVAL_METHOD: {
         u32 arrivalMethod = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_ARRIVAL_METHOD, NULL);
         MsgData *msgData =
-            GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
-        StrBuf *buf = GFL_MsgDataLoadStrbufNew(msgData, arrivalMethod + 1488);
+            GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+        StrBuf *buf = GFL_MessageDataLoadStringBufferNew(msgData, arrivalMethod + 1488);
 
-        GFL_WordSetSetStrbuf(wordSet, wordIndex, buf, 2, 1, 2);
-        GFL_StrBufFree(buf);
-        GFL_MsgDataFree(msgData);
+        GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, 2, 1, 2);
+        GFL_StringBufFree(buf);
+        GFL_MessageDataFree(msgData);
         break;
     }
     }
@@ -1308,12 +1313,12 @@ static u32 JoinAvenueSystem_RollTier(JoinAvenuePersonData *data, JoinAvenueSyste
     ResortBinary *ranks = JoinAvenueSystem_GetRanks(sys);
     JoinAvenueInfo *info = JoinAvenueSystem_GetInfo(sys);
     u32 total = 0;
-    u32 range = ResortBinary_FindRange(ranks, JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, NULL));
+    u32 range = JoinAvenueBinary_FindRange(ranks, JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, NULL));
     u32 roll = JoinAvenueData_Roll(data, 2, 100);
     s32 tier;
 
     for (tier = 0; tier < 4; tier++) {
-        total += ResortBinary_Get(ranks, range, tier + 2);
+        total += JoinAvenueBinary_Get(ranks, range, tier + 2);
         if (total > roll) {
             return tier;
         }
@@ -1323,7 +1328,7 @@ static u32 JoinAvenueSystem_RollTier(JoinAvenuePersonData *data, JoinAvenueSyste
 
 // Whether a type of person is available at the avenue's popularity
 static BOOL JoinAvenueSystem_IsTypeAvailable(JoinAvenueSystem *sys, ResortBinary *table, u16 row) {
-    u32 unlock = ResortBinary_Get(table, row, 2);
+    u32 unlock = JoinAvenueBinary_Get(table, row, 2);
     u16 rank;
     BOOL available;
     ResortBinary *shops;
@@ -1354,7 +1359,7 @@ static BOOL JoinAvenueSystem_IsTypeAvailable(JoinAvenueSystem *sys, ResortBinary
         shops = JoinAvenueSystem_GetShopOpenings(sys);
         available = FALSE;
         rank = JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, NULL);
-        if (rank >= ResortBinary_Get(shops, unlock - 1, 4)) {
+        if (rank >= JoinAvenueBinary_Get(shops, unlock - 1, 4)) {
             available = TRUE;
         }
         return available;
@@ -1368,8 +1373,8 @@ static u32 JoinAvenueSystem_PickTypeOfTier(JoinAvenuePersonData *data, JoinAvenu
     u32 row;
     u32 pick;
 
-    for (row = 1; row < ResortBinary_GetRowCount(types); row++) {
-        u32 rowTier = ResortBinary_Get(types, row, 3);
+    for (row = 1; row < JoinAvenueBinary_GetRowCount(types); row++) {
+        u32 rowTier = JoinAvenueBinary_Get(types, row, 3);
         BOOL available = JoinAvenueSystem_IsTypeAvailable(sys, types, row);
 
         if (tier == rowTier && available) {
@@ -1379,8 +1384,8 @@ static u32 JoinAvenueSystem_PickTypeOfTier(JoinAvenuePersonData *data, JoinAvenu
 
     pick = JoinAvenueData_Roll(data, 3, count);
     count = 0;
-    for (row = 1; row < ResortBinary_GetRowCount(types); row++) {
-        u32 rowTier = ResortBinary_Get(types, row, 3);
+    for (row = 1; row < JoinAvenueBinary_GetRowCount(types); row++) {
+        u32 rowTier = JoinAvenueBinary_Get(types, row, 3);
         BOOL available = JoinAvenueSystem_IsTypeAvailable(sys, types, row);
 
         if (tier == rowTier && available) {
@@ -1400,8 +1405,9 @@ static u32 JoinAvenueSystem_ChoosePersonType(JoinAvenuePersonData *data, JoinAve
     BOOL hasPlayerShop = FALSE;
     ResortShopData *shopData = JoinAvenueSystem_GetShopData(sys);
     JoinAvenuePerson *player = JoinAvenueOccupants_GetPlayerPerson(JoinAvenueSystem_GetOccupants(sys));
-    u32 playerShopKind = ResortShopData_GetShopParam(
-        ResortShopData_GetShop(shopData, (u16)JoinAvenuePerson_GetShopId(player, GetGameDataPlayerInfo(gameData))), 0);
+    u32 playerShopKind = JoinAvenueShopData_GetShopParam(
+        JoinAvenueShopData_GetShop(shopData, (u16)JoinAvenuePerson_GetShopId(player, GetGameDataPlayerInfo(gameData))),
+        0);
     JoinAvenueOccupants *occupants = JoinAvenueSystem_GetOccupants(sys);
     s32 i;
 
@@ -1412,8 +1418,8 @@ static u32 JoinAvenueSystem_ChoosePersonType(JoinAvenuePersonData *data, JoinAve
             u32 shopKind;
 
             JoinAvenuePerson_GetShop(person);
-            shopKind =
-                ResortShopData_GetShopParam(ResortShopData_GetPersonShop(JoinAvenueSystem_GetShopData(sys), person), 0);
+            shopKind = JoinAvenueShopData_GetShopParam(
+                JoinAvenueShopData_GetPersonShop(JoinAvenueSystem_GetShopData(sys), person), 0);
             if (shopKind == playerShopKind) {
                 hasPlayerShop = TRUE;
                 break;
@@ -1455,7 +1461,7 @@ static u32 JoinAvenueSystem_ChoosePersonType(JoinAvenuePersonData *data, JoinAve
 }
 
 MoneyWin *JoinAvenueRecords_CreateWindow(FieldMsgBG *messageBGSystem, HeapID heapId) {
-    return FieldMsgBG_CreateMoneyWin(messageBGSystem, NULL, 1, 1, 30, 22);
+    return FieldMessageBG_CreateMoneyWindow(messageBGSystem, NULL, 1, 1, 30, 22);
 }
 
 // Draws a page of the avenue's records: the people with the most of one thing, with their rank and number
@@ -1466,7 +1472,7 @@ void JoinAvenueRecords_PrintPage(MoneyWin *window, JoinAvenueOccupants *occupant
     s32 count = 0;
     u32 rank = 0;
     u32 position = 0;
-    ResortWork *work = GameData_GetResortWork(gameData);
+    ResortWork *work = GameData_GetJoinAvenueWork(gameData);
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
     StrBuf *nameBuf;
     MsgData *msgData;
@@ -1505,7 +1511,7 @@ void JoinAvenueRecords_PrintPage(MoneyWin *window, JoinAvenueOccupants *occupant
 
     entries[count].index = JOIN_AVENUE_PERSON_COUNT;
     if (page < 8) {
-        entries[count].value = ResortWork_Get(work, page);
+        entries[count].value = JoinAvenueWork_Get(work, page);
     } else {
         entries[count].value = MedalBox_GetObtainedCount(SaveControl_GetMedalBox(GameData_GetSaveControl(gameData)), 0);
     }
@@ -1526,14 +1532,14 @@ void JoinAvenueRecords_PrintPage(MoneyWin *window, JoinAvenueOccupants *occupant
         }
     }
 
-    nameBuf = GFL_StrBufCreate(8, HEAPID_TAIL(heapId));
-    templateBuf = GFL_StrBufCreate(128, HEAPID_TAIL(heapId));
-    lineBuf = GFL_StrBufCreate(128, HEAPID_TAIL(heapId));
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
-    font = MsgBGPrinter_GetFont(messageBGSystem);
-    MsgBGPrinter_ClearMsgWin(window);
-    GFL_MsgDataLoadStrbuf(msgData, JOIN_AVENUE_MESSAGE_RANK_PAGE + page, lineBuf);
-    MsgBGPrinter_MsgWinPrintStr(window, 120 - GFL_FontGetBlockWidth(lineBuf, font, 0) / 2, 0, lineBuf);
+    nameBuf = GFL_StringBufCreate(8, HEAPID_TAIL(heapId));
+    templateBuf = GFL_StringBufCreate(128, HEAPID_TAIL(heapId));
+    lineBuf = GFL_StringBufCreate(128, HEAPID_TAIL(heapId));
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+    font = MessageBGPrinter_GetFont(messageBGSystem);
+    MessageBGPrinter_ClearMessageWindow(window);
+    GFL_MessageDataLoadStringBuffer(msgData, JOIN_AVENUE_MESSAGE_RANK_PAGE + page, lineBuf);
+    MessageBGPrinter_MessageWindowPrintString(window, 120 - GFL_FontGetBlockWidth(lineBuf, font, 0) / 2, 0, lineBuf);
 
     total = count + 1;
     for (i = 0; i < total; i++) {
@@ -1551,14 +1557,14 @@ void JoinAvenueRecords_PrintPage(MoneyWin *window, JoinAvenueOccupants *occupant
             person = JoinAvenueOccupants_GetPerson(occupants, index);
         }
 
-        GFL_MsgDataLoadStrbuf(msgData, JOIN_AVENUE_MESSAGE_RANK_PAGE + 9, templateBuf);
+        GFL_MessageDataLoadStringBuffer(msgData, JOIN_AVENUE_MESSAGE_RANK_PAGE + 9, templateBuf);
         WordSetNumber(wordSet, 0, rank + 1, 1, 1, 1);
-        GFL_WordSetFormatStrbuf(wordSet, lineBuf, templateBuf);
+        GFL_WordSetFormatStringBuffer(wordSet, lineBuf, templateBuf);
         width = GFL_FontGetBlockWidth(lineBuf, font, 0);
         y = (i * 2 + 3) * 8;
-        MsgBGPrinter_MsgWinPrintStr(window, 40 - width, y, lineBuf);
+        MessageBGPrinter_MessageWindowPrintString(window, 40 - width, y, lineBuf);
 
-        GFL_MsgDataLoadStrbuf(msgData, JOIN_AVENUE_MESSAGE_RANK_PAGE + 10, templateBuf);
+        GFL_MessageDataLoadStringBuffer(msgData, JOIN_AVENUE_MESSAGE_RANK_PAGE + 10, templateBuf);
         if (index == JOIN_AVENUE_RECORD_PLAYER_INDEX) {
             copyVarForText(wordSet, 0, playerInfo);
         } else {
@@ -1566,21 +1572,21 @@ void JoinAvenueRecords_PrintPage(MoneyWin *window, JoinAvenueOccupants *occupant
             u16 name[8];
 
             joinAveTextHandler(person, JOIN_AVE_PARAM_NAME, name);
-            GFL_StrBufLoadString(nameBuf, name);
-            GFL_WordSetSetStrbuf(wordSet, 0, nameBuf, gender, 1, 2);
+            GFL_StringBufLoadString(nameBuf, name);
+            GFL_WordSetSetStringBuffer(wordSet, 0, nameBuf, gender, 1, 2);
         }
-        GFL_WordSetFormatStrbuf(wordSet, lineBuf, templateBuf);
+        GFL_WordSetFormatStringBuffer(wordSet, lineBuf, templateBuf);
         GFL_FontGetBlockWidth(lineBuf, font, 0);
-        MsgBGPrinter_MsgWinPrintStr(window, 56, y, lineBuf);
+        MessageBGPrinter_MessageWindowPrintString(window, 56, y, lineBuf);
 
-        GFL_MsgDataLoadStrbuf(msgData, JOIN_AVENUE_MESSAGE_RANK_PAGE + RESORT_WORK_MET_FIRST, lineBuf);
-        MsgBGPrinter_MsgWinPrintStr(window, 128, y, lineBuf);
+        GFL_MessageDataLoadStringBuffer(msgData, JOIN_AVENUE_MESSAGE_RANK_PAGE + JOIN_AVENUE_WORK_MET_FIRST, lineBuf);
+        MessageBGPrinter_MessageWindowPrintString(window, 128, y, lineBuf);
 
-        GFL_MsgDataLoadStrbuf(msgData, JOIN_AVENUE_MESSAGE_RANK_PAGE + 12, templateBuf);
+        GFL_MessageDataLoadStringBuffer(msgData, JOIN_AVENUE_MESSAGE_RANK_PAGE + 12, templateBuf);
         value = entry->value;
         WordSetNumber(wordSet, 0, value, 9, 1, 1);
-        GFL_WordSetFormatStrbuf(wordSet, lineBuf, templateBuf);
-        MsgBGPrinter_MsgWinPrintStr(window, 216 - GFL_FontGetBlockWidth(lineBuf, font, 0), y, lineBuf);
+        GFL_WordSetFormatStringBuffer(wordSet, lineBuf, templateBuf);
+        MessageBGPrinter_MessageWindowPrintString(window, 216 - GFL_FontGetBlockWidth(lineBuf, font, 0), y, lineBuf);
 
         shared = TRUE;
         if (i + 1 < total && value == entries[i + 1].value) {
@@ -1592,10 +1598,10 @@ void JoinAvenueRecords_PrintPage(MoneyWin *window, JoinAvenueOccupants *occupant
         }
     }
 
-    GFL_MsgDataFree(msgData);
-    GFL_StrBufFree(lineBuf);
-    GFL_StrBufFree(templateBuf);
-    GFL_StrBufFree(nameBuf);
+    GFL_MessageDataFree(msgData);
+    GFL_StringBufFree(lineBuf);
+    GFL_StringBufFree(templateBuf);
+    GFL_StringBufFree(nameBuf);
 }
 
 // The rank of the avenue's popularity that a tier gets
@@ -1617,8 +1623,8 @@ u32 JoinAvenueSystem_GetUnlock(JoinAvenueSystem *sys, GameData *gameData) {
 static u32 JoinAvenueSystem_FindUnlockRow(ResortBinary *table, u32 id) {
     u32 row;
 
-    for (row = 0; row < ResortBinary_GetRowCount(table); row++) {
-        if (id == ResortBinary_Get(table, row, 9)) {
+    for (row = 0; row < JoinAvenueBinary_GetRowCount(table); row++) {
+        if (id == JoinAvenueBinary_Get(table, row, 9)) {
             return row;
         }
     }
@@ -1639,7 +1645,7 @@ u32 JoinAvenueSystem_GetUnlockForRank(JoinAvenueSystem *sys, GameData *gameData,
         unlock = &sUnlocks[i];
         blocked = FALSE;
         available = FALSE;
-        if (rank >= ResortBinary_Get(ranks, JoinAvenueSystem_FindUnlockRow(ranks, unlock->id), 0)) {
+        if (rank >= JoinAvenueBinary_Get(ranks, JoinAvenueSystem_FindUnlockRow(ranks, unlock->id), 0)) {
             rankReached = TRUE;
         }
         if (JoinAvenue_GetParam(info, unlock->unlockedParam, NULL) != 0) {
@@ -1755,9 +1761,9 @@ u32 JoinAvenueSystem_GetTrainerTypeText(ResortBinary *texts, JoinAvenuePersonDat
     u32 trainerType = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_TRAINER_TYPE, NULL);
     u32 row;
 
-    for (row = 0; row < ResortBinary_GetRowCount(texts); row++) {
-        if (trainerType == ResortBinary_Get(texts, row, 2)) {
-            return ResortBinary_Get(texts, row, column);
+    for (row = 0; row < JoinAvenueBinary_GetRowCount(texts); row++) {
+        if (trainerType == JoinAvenueBinary_Get(texts, row, 2)) {
+            return JoinAvenueBinary_Get(texts, row, column);
         }
     }
     return 0;
@@ -1830,7 +1836,7 @@ static BOOL JoinAvenueActor_IsBehindCamera(FieldActor *actor, FieldCamera *camer
     VecFx32 eye;
 
     FieldCamera_CoordsGetEye(camera, &eye);
-    CopyActorWPos(actor, &pos);
+    CopyActorWPosition(actor, &pos);
     if (pos.z < eye.z - 128 * FX32_ONE) {
         return TRUE;
     }
@@ -1866,7 +1872,7 @@ u32 JoinAvenueSystem_MakeData(JoinAvenueSystem *sys, JoinAvenuePersonData *data,
     JoinAvenueSlots *slots = JoinAvenueSystem_GetSlots(sys);
     ResortShopData *shopData = JoinAvenueSystem_GetShopData(sys);
     JoinAvenuePersonData *made = NULL;
-    u32 row = ResortLayout_GetSlotRow((u16)kind);
+    u32 row = JoinAvenueLayout_GetSlotRow((u16)kind);
     u32 dataKind = JoinAvenueData_GetType(data);
     JoinAvenueInfo *info = JoinAvenueSystem_GetInfo(sys);
     u16 slot;
@@ -1874,9 +1880,9 @@ u32 JoinAvenueSystem_MakeData(JoinAvenueSystem *sys, JoinAvenuePersonData *data,
     if (dataKind == kind) {
         JoinAvenuePerson *person = JoinAvenueData_GetPerson(data);
         u16 oldShopId = JoinAvenueShop_GetField(JoinAvenuePerson_GetShop(person), 0);
-        const u16 *shop = ResortShopData_GetShop(shopData, oldShopId);
-        u16 column2 = ResortShopData_GetShopParam(shop, 2);
-        u16 column1 = ResortShopData_GetShopParam(shop, 1);
+        const u16 *shop = JoinAvenueShopData_GetShop(shopData, oldShopId);
+        u16 column2 = JoinAvenueShopData_GetShopParam(shop, 2);
+        u16 column1 = JoinAvenueShopData_GetShopParam(shop, 1);
         u16 shopId = joinAveTextHandler(person, JOIN_AVE_PARAM_SHOP_ID, NULL);
         u16 trainerId = joinAveTextHandler(person, JOIN_AVE_PARAM_TRAINER_ID, NULL);
         u16 version = joinAveTextHandler(person, JOIN_AVE_PARAM_VERSION, NULL);
@@ -1885,8 +1891,9 @@ u32 JoinAvenueSystem_MakeData(JoinAvenueSystem *sys, JoinAvenuePersonData *data,
         u32 status;
 
         newShop = JoinAvenue_ChooseShop(shopId, trainerId, version, keepShopLevel, info, shopData);
-        newShop = ResortShopData_FindShop(
-            shopData, ResortShopData_GetShopParam(ResortShopData_GetShop(shopData, newShop), 0), column2, column1);
+        newShop = JoinAvenueShopData_FindShop(
+            shopData, JoinAvenueShopData_GetShopParam(JoinAvenueShopData_GetShop(shopData, newShop), 0), column2,
+            column1);
         JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_SHOP_ID, newShop);
         slot = joinAveTextHandler(person, JOIN_AVE_PARAM_SLOT, NULL);
         status = joinAveTextHandler(person, JOIN_AVE_PARAM_KEEP_SHOP_LEVEL, NULL);
@@ -1955,22 +1962,23 @@ static BOOL JoinAvenueSystem_GetEmptyData(JoinAvenueSystem *sys, u32 kind, u32 r
 
 // The text of a shop for a person, with the person's name in it
 StrBuf *JoinAvenueSystem_FormatShopText(ResortShopData *shops, JoinAvenuePersonData *data, u16 shopId, HeapID heapId) {
-    const u16 *shop = ResortShopData_GetShop(shops, shopId);
+    const u16 *shop = JoinAvenueShopData_GetShop(shops, shopId);
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(HEAPID_TAIL(heapId));
-    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
-    StrBuf *src = GFL_MsgDataLoadStrbufNew(msgData, ResortShopData_GetShopParam(shop, 4));
-    StrBuf *nameBuf = GFL_StrBufCreate(8, HEAPID_TAIL(heapId));
-    StrBuf *dest = GFL_StrBufCreate(64, heapId);
+    MsgData *msgData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+    StrBuf *src = GFL_MessageDataLoadStringBufferNew(msgData, JoinAvenueShopData_GetShopParam(shop, 4));
+    StrBuf *nameBuf = GFL_StringBufCreate(8, HEAPID_TAIL(heapId));
+    StrBuf *dest = GFL_StringBufCreate(64, heapId);
     u32 gender = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_GENDER, NULL);
     u16 name[8];
 
     JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_NAME, name);
-    GFL_StrBufLoadString(nameBuf, name);
-    GFL_WordSetSetStrbuf(wordSet, 0, nameBuf, gender, 1, 2);
-    GFL_WordSetFormatStrbuf(wordSet, dest, src);
-    GFL_StrBufFree(nameBuf);
-    GFL_StrBufFree(src);
-    GFL_MsgDataFree(msgData);
+    GFL_StringBufLoadString(nameBuf, name);
+    GFL_WordSetSetStringBuffer(wordSet, 0, nameBuf, gender, 1, 2);
+    GFL_WordSetFormatStringBuffer(wordSet, dest, src);
+    GFL_StringBufFree(nameBuf);
+    GFL_StringBufFree(src);
+    GFL_MessageDataFree(msgData);
     GFL_WordSetSystemFree(wordSet);
     return dest;
 }
@@ -1991,36 +1999,36 @@ static void JoinAvenueEntry_Fill(JoinAvenueEntry *entry, u16 shopKind, ResortBin
     RTCDate date;
 
     JoinAvenueEntry_Clear(entry);
-    nameMessage = ResortBinary_Get(table, row, 1);
-    greetingMessage = ResortBinary_Get(table, row, 7);
-    message1 = ResortBinary_Get(table, row, 8);
-    message2 = ResortBinary_Get(table, row, 9);
-    gender = ResortBinary_Get(table, row, 3);
-    trainerType = ResortBinary_Get(table, row, 2);
-    trainerId = ResortBinary_Get(table, row, 4);
-    shopId = ResortBinary_Get(table, row, 5);
-    visitType = ResortBinary_Get(table, row, 6);
+    nameMessage = JoinAvenueBinary_Get(table, row, 1);
+    greetingMessage = JoinAvenueBinary_Get(table, row, 7);
+    message1 = JoinAvenueBinary_Get(table, row, 8);
+    message2 = JoinAvenueBinary_Get(table, row, 9);
+    gender = JoinAvenueBinary_Get(table, row, 3);
+    trainerType = JoinAvenueBinary_Get(table, row, 2);
+    trainerId = JoinAvenueBinary_Get(table, row, 4);
+    shopId = JoinAvenueBinary_Get(table, row, 5);
+    visitType = JoinAvenueBinary_Get(table, row, 6);
 
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
-    buf = GFL_MsgDataLoadStrbufNew(msgData, nameMessage);
-    JoinAvenueEntry_SetParam(entry, JOIN_AVE_PARAM_NAME, (u32)GFL_StrBufGetStringPtr(buf));
-    GFL_StrBufFree(buf);
-    buf = GFL_MsgDataLoadStrbufNew(msgData, greetingMessage);
-    JoinAvenueEntry_SetParam(entry, JOIN_AVE_PARAM_GREETING, (u32)GFL_StrBufGetStringPtr(buf));
-    GFL_StrBufFree(buf);
-    buf = GFL_MsgDataLoadStrbufNew(msgData, message1);
-    JoinAvenueEntry_SetParam(entry, JOIN_AVE_PARAM_MESSAGE1, (u32)GFL_StrBufGetStringPtr(buf));
-    GFL_StrBufFree(buf);
-    buf = GFL_MsgDataLoadStrbufNew(msgData, message2);
-    JoinAvenueEntry_SetParam(entry, JOIN_AVE_PARAM_MESSAGE2, (u32)GFL_StrBufGetStringPtr(buf));
-    GFL_StrBufFree(buf);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+    buf = GFL_MessageDataLoadStringBufferNew(msgData, nameMessage);
+    JoinAvenueEntry_SetParam(entry, JOIN_AVE_PARAM_NAME, (u32)GFL_StringBufGetStringPtr(buf));
+    GFL_StringBufFree(buf);
+    buf = GFL_MessageDataLoadStringBufferNew(msgData, greetingMessage);
+    JoinAvenueEntry_SetParam(entry, JOIN_AVE_PARAM_GREETING, (u32)GFL_StringBufGetStringPtr(buf));
+    GFL_StringBufFree(buf);
+    buf = GFL_MessageDataLoadStringBufferNew(msgData, message1);
+    JoinAvenueEntry_SetParam(entry, JOIN_AVE_PARAM_MESSAGE1, (u32)GFL_StringBufGetStringPtr(buf));
+    GFL_StringBufFree(buf);
+    buf = GFL_MessageDataLoadStringBufferNew(msgData, message2);
+    JoinAvenueEntry_SetParam(entry, JOIN_AVE_PARAM_MESSAGE2, (u32)GFL_StringBufGetStringPtr(buf));
+    GFL_StringBufFree(buf);
     JoinAvenueEntry_SetParam(entry, JOIN_AVE_PARAM_GENDER, gender);
     JoinAvenueEntry_SetParam(entry, JOIN_AVE_PARAM_TRAINER_TYPE, trainerType);
     JoinAvenueEntry_SetParam(entry, JOIN_AVE_PARAM_TRAINER_ID, trainerId);
     JoinAvenueEntry_SetParam(entry, JOIN_AVE_PARAM_SHOP_ID, shopId);
     JoinAvenueEntry_SetParam(entry, JOIN_AVE_PARAM_VISIT_TYPE, visitType);
     JoinAvenueEntry_SetParam(entry, JOIN_AVE_PARAM_SHOP_KIND, shopKind);
-    GFL_MsgDataFree(msgData);
+    GFL_MessageDataFree(msgData);
 
     RTC_GetCachedDate(&date);
     JoinAvenueEntry_SetParam(entry, JOIN_AVE_PARAM_YEAR, date.year);
@@ -2054,16 +2062,16 @@ void JoinAvenueSystem_MakeShopEntry(JoinAvenueSystem *sys, GameData *gameData, J
     }
 
     count = 0;
-    for (i = 0; i < ResortBinary_GetRowCount(texts); i++) {
-        if (type == ResortBinary_Get(texts, i, 0)) {
+    for (i = 0; i < JoinAvenueBinary_GetRowCount(texts); i++) {
+        if (type == JoinAvenueBinary_Get(texts, i, 0)) {
             count++;
         }
     }
 
     pick = JoinAvenueInfo_Random(info, salt + 22, count);
     count = 0;
-    for (i = 0; i < ResortBinary_GetRowCount(texts); i++) {
-        if (type == ResortBinary_Get(texts, i, 0)) {
+    for (i = 0; i < JoinAvenueBinary_GetRowCount(texts); i++) {
+        if (type == JoinAvenueBinary_Get(texts, i, 0)) {
             if (count == pick) {
                 selected = i;
                 break;
@@ -2100,8 +2108,8 @@ static void JoinAvenueRecord_Setup(JoinAvenueSystem *sys, JoinAvenueRecord *reco
     u32 row;
     JoinAvenueEntry *entry;
 
-    for (row = 0; row < ResortBinary_GetRowCount(texts); row++) {
-        if (type == ResortBinary_Get(texts, row, 0)) {
+    for (row = 0; row < JoinAvenueBinary_GetRowCount(texts); row++) {
+        if (type == JoinAvenueBinary_Get(texts, row, 0)) {
             break;
         }
     }
@@ -2117,8 +2125,8 @@ static void JoinAvenueEntry_SetupFromType(JoinAvenueSystem *sys, JoinAvenueEntry
     ResortBinary *texts = JoinAvenueSystem_GetTexts(sys);
     u32 row;
 
-    for (row = 0; row < ResortBinary_GetRowCount(texts); row++) {
-        if (type == ResortBinary_Get(texts, row, 0)) {
+    for (row = 0; row < JoinAvenueBinary_GetRowCount(texts); row++) {
+        if (type == JoinAvenueBinary_Get(texts, row, 0)) {
             break;
         }
     }
@@ -2192,21 +2200,21 @@ void JoinAvenueSystem_ChooseVisitGroup(JoinAvenueSystem *sys, JoinAvenuePersonDa
     selected = 0xffff;
     roll = JoinAvenueData_RollPair(occupant, data, 25, 100);
     total = 0;
-    table = ResortBinary_Load(12, 8, HEAPID_GAMEEVENT);
-    for (i = 0; i < ResortBinary_GetRowCount(table); i++) {
-        total += ResortBinary_Get(table, i, 0);
+    table = JoinAvenueBinary_Load(12, 8, HEAPID_GAMEEVENT);
+    for (i = 0; i < JoinAvenueBinary_GetRowCount(table); i++) {
+        total += JoinAvenueBinary_Get(table, i, 0);
         if (roll < total) {
             selected = i;
             break;
         }
     }
-    if (selected > ResortBinary_GetRowCount(table)) {
+    if (selected > JoinAvenueBinary_GetRowCount(table)) {
         selected = 0;
     }
-    ResortBinary_Free(table);
+    JoinAvenueBinary_Free(table);
     JoinAvenueSystem_ResetWork(sys, selected);
     index = JoinAvenueData_GetIndex(occupant);
-    ResortWork_Set(work, index + RESORT_WORK_MET_FIRST, 1);
+    JoinAvenueWork_Set(work, index + JOIN_AVENUE_WORK_MET_FIRST, 1);
 }
 
 static void JoinAvenueSystem_ResetWork(JoinAvenueSystem *sys, u32 value) {
@@ -2215,10 +2223,10 @@ static void JoinAvenueSystem_ResetWork(JoinAvenueSystem *sys, u32 value) {
 
     JoinAvenueSystem_GetInfo(sys);
     work = JoinAvenueSystem_GetWork(sys);
-    ResortWork_Set(work, RESORT_WORK_GROUP, value);
-    ResortWork_Set(work, RESORT_WORK_VISITS, 0);
-    for (i = RESORT_WORK_MET_FIRST; i <= RESORT_WORK_MET_LAST; i++) {
-        ResortWork_Set(work, i, 0);
+    JoinAvenueWork_Set(work, JOIN_AVENUE_WORK_GROUP, value);
+    JoinAvenueWork_Set(work, JOIN_AVENUE_WORK_VISITS, 0);
+    for (i = JOIN_AVENUE_WORK_MET_FIRST; i <= JOIN_AVENUE_WORK_MET_LAST; i++) {
+        JoinAvenueWork_Set(work, i, 0);
     }
 }
 
@@ -2239,7 +2247,7 @@ BOOL JoinAvenueSystem_PickPersonToMeet(JoinAvenueSystem *sys, JoinAvenuePersonDa
     for (i = 0; sPeopleRows[index].near[i] != -1; i++) {
         u8 id = sPeopleRows[index].near[i];
 
-        if (ResortWork_Get(work, id + RESORT_WORK_MET_FIRST) == 0) {
+        if (JoinAvenueWork_Get(work, id + JOIN_AVENUE_WORK_MET_FIRST) == 0) {
             count++;
         }
     }
@@ -2252,7 +2260,7 @@ BOOL JoinAvenueSystem_PickPersonToMeet(JoinAvenueSystem *sys, JoinAvenuePersonDa
         for (i = 0; sPeopleRows[index].near[i] != -1; i++) {
             u8 id = sPeopleRows[index].near[i];
 
-            if (ResortWork_Get(work, id + RESORT_WORK_MET_FIRST) == 0) {
+            if (JoinAvenueWork_Get(work, id + JOIN_AVENUE_WORK_MET_FIRST) == 0) {
                 if (near == pick) {
                     *out = id;
                     return TRUE;
@@ -2266,7 +2274,7 @@ BOOL JoinAvenueSystem_PickPersonToMeet(JoinAvenueSystem *sys, JoinAvenuePersonDa
     for (i = 0; sPeopleRows[index].far[i] != -1; i++) {
         u8 id = sPeopleRows[index].far[i];
 
-        if (ResortWork_Get(work, id + RESORT_WORK_MET_FIRST) == 0) {
+        if (JoinAvenueWork_Get(work, id + JOIN_AVENUE_WORK_MET_FIRST) == 0) {
             count++;
         }
     }
@@ -2279,7 +2287,7 @@ BOOL JoinAvenueSystem_PickPersonToMeet(JoinAvenueSystem *sys, JoinAvenuePersonDa
         for (i = 0; sPeopleRows[index].far[i] != -1; i++) {
             u8 id = sPeopleRows[index].far[i];
 
-            if (ResortWork_Get(work, id + RESORT_WORK_MET_FIRST) == 0) {
+            if (JoinAvenueWork_Get(work, id + JOIN_AVENUE_WORK_MET_FIRST) == 0) {
                 if (near == pick) {
                     *out = id;
                     return TRUE;
@@ -2308,18 +2316,18 @@ u32 JoinAvenueSystem_GetVisitPoints(JoinAvenueSystem *sys, JoinAvenuePersonData 
     base = JoinAvenue_GetParam(info, JOIN_AVE_INFO_SEASON, NULL);
     RTC_GetCachedDate(&date);
     shopId = JoinAvenueShop_GetField(JoinAvenuePerson_GetShop(JoinAvenueData_GetPerson(data)), 0);
-    shopKind = ResortShopData_GetShopParam(ResortShopData_GetShop(shopData, shopId), 0);
+    shopKind = JoinAvenueShopData_GetShopParam(JoinAvenueShopData_GetShop(shopData, shopId), 0);
     trainerType = UnionView_FindTrainerType((u8)JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_TRAINER_TYPE, NULL));
     if (trainerType >= 8) {
         trainerType -= 8;
     }
 
-    table = ResortBinary_Load(10, 7, HEAPID_GAMEEVENT);
-    typePoints = ResortBinary_Get(table, trainerType, date.week);
-    ResortBinary_Free(table);
-    table = ResortBinary_Load(11, 7, HEAPID_GAMEEVENT);
-    shopPoints = ResortBinary_Get(table, base + shopKind * 4, date.week);
-    ResortBinary_Free(table);
+    table = JoinAvenueBinary_Load(10, 7, HEAPID_GAMEEVENT);
+    typePoints = JoinAvenueBinary_Get(table, trainerType, date.week);
+    JoinAvenueBinary_Free(table);
+    table = JoinAvenueBinary_Load(11, 7, HEAPID_GAMEEVENT);
+    shopPoints = JoinAvenueBinary_Get(table, base + shopKind * 4, date.week);
+    JoinAvenueBinary_Free(table);
     return typePoints + shopPoints;
 }
 
@@ -2327,13 +2335,13 @@ u32 JoinAvenueSystem_GetVisitPoints(JoinAvenueSystem *sys, JoinAvenuePersonData 
 u32 JoinAvenueSystem_GetVisitScore(JoinAvenueSystem *sys, JoinAvenuePersonData *data) {
     ResortWork *work = JoinAvenueSystem_GetWork(sys);
     s16 visit = JoinAvenueSystem_GetVisitPoints(sys, data);
-    u32 day = ResortWork_Get(work, RESORT_WORK_VISITS);
-    u32 group = ResortWork_Get(work, RESORT_WORK_GROUP);
-    ResortBinary *table = ResortBinary_Load(12, 8, HEAPID_GAMEEVENT);
-    s16 bonus = ResortBinary_Get(table, group, day + 1);
+    u32 day = JoinAvenueWork_Get(work, JOIN_AVENUE_WORK_VISITS);
+    u32 group = JoinAvenueWork_Get(work, JOIN_AVENUE_WORK_GROUP);
+    ResortBinary *table = JoinAvenueBinary_Load(12, 8, HEAPID_GAMEEVENT);
+    s16 bonus = JoinAvenueBinary_Get(table, group, day + 1);
     s32 points;
 
-    ResortBinary_Free(table);
+    JoinAvenueBinary_Free(table);
     points = visit + bonus;
     if (points > 100) {
         return 100;
@@ -2347,8 +2355,8 @@ u32 JoinAvenueSystem_GetVisitScore(JoinAvenueSystem *sys, JoinAvenuePersonData *
 void JoinAvenueSystem_MarkMet(JoinAvenueSystem *sys, JoinAvenuePersonData *occupant, u32 index) {
     ResortWork *work = JoinAvenueSystem_GetWork(sys);
 
-    ResortWork_Set(work, index + RESORT_WORK_MET_FIRST, 1);
-    ResortWork_Set(work, RESORT_WORK_VISITS, ResortWork_Get(work, RESORT_WORK_VISITS) + 1);
+    JoinAvenueWork_Set(work, index + JOIN_AVENUE_WORK_MET_FIRST, 1);
+    JoinAvenueWork_Set(work, JOIN_AVENUE_WORK_VISITS, JoinAvenueWork_Get(work, JOIN_AVENUE_WORK_VISITS) + 1);
 }
 
 BOOL JoinAvenueSystem_HasShopKind(JoinAvenueSystem *sys, GameData *gameData, u32 shopKind) {

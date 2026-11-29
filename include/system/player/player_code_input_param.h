@@ -9,13 +9,13 @@
 // Our names
 
 // The groups the digits are shown in, the last one repeated after them
-#define CODEIN_BLOCK_COUNT 3
+#define CODE_INPUT_BLOCK_COUNT 3
 
 // What is asked for, which is also the message shown (text bank 28)
 enum {
-    CODEIN_MODE_FRIEND_CODE,
-    CODEIN_MODE_TRAIN,
-    CODEIN_MODE_RANK,
+    CODE_INPUT_MODE_FRIEND_CODE,
+    CODE_INPUT_MODE_TRAIN,
+    CODE_INPUT_MODE_RANK,
 };
 
 struct CodeInParam {
@@ -23,7 +23,7 @@ struct CodeInParam {
     u32 mode;
     // How many digits the code has
     u32 length;
-    int blocks[CODEIN_BLOCK_COUNT + 1];
+    int blocks[CODE_INPUT_BLOCK_COUNT + 1];
     u32 padding18;
     // The largest number accepted, in the modes other than the Friend Code's
     int max;
@@ -32,7 +32,7 @@ struct CodeInParam {
 };
 
 // blocks holds the number of digits of each group
-CodeInParam *CodeInParam_Create(u32 heapId, u32 mode, u32 max, u32 length, const int *blocks);
-void CodeInParam_Free(CodeInParam *param);
+CodeInParam *CodeInputParam_Create(u32 heapId, u32 mode, u32 max, u32 length, const int *blocks);
+void CodeInputParam_Free(CodeInParam *param);
 
 #endif // POKEBW2_SYSTEM_PLAYER_PLAYER_CODE_INPUT_PARAM_H

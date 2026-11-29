@@ -29,8 +29,8 @@ static BOOL NetDevWifi_Exit(void (*callback)(BOOL ok));
 static BOOL NetDevWifi_StartMatch(int key, int numEntry, int useQuery, int unused);
 static BOOL NetDevWifi_ConnectFriend(int friendIndex, int numEntry, int twoEntries);
 static BOOL NetDevWifi_Close(BOOL requestClose, int unused);
-static BOOL NetDevWifi_Send(u8 *data, int size, int unused, GFLNetSendDoneFunc callback);
-static BOOL NetDevWifi_SetRecvCallback(GFLNetRecvFunc callback);
+static BOOL NetDevWifi_Send(u8 *data, int size, int unused, GFLNetSendDoneFunction callback);
+static BOOL NetDevWifi_SetRecvCallback(GFLNetRecvFunction callback);
 static BOOL NetDevWifi_IsRunning(void);
 static BOOL NetDevWifi_IsConnected(void);
 static BOOL NetDevWifi_IsEnded(void);
@@ -142,7 +142,7 @@ static BOOL NetDevWifi_Close(BOOL requestClose, int unused) {
     return FALSE;
 }
 
-static BOOL NetDevWifi_Send(u8 *data, int size, int unused, GFLNetSendDoneFunc callback) {
+static BOOL NetDevWifi_Send(u8 *data, int size, int unused, GFLNetSendDoneFunction callback) {
     if (DWCRap_Send(data, size)) {
         if (callback != NULL) {
             callback(TRUE);
@@ -152,7 +152,7 @@ static BOOL NetDevWifi_Send(u8 *data, int size, int unused, GFLNetSendDoneFunc c
     return FALSE;
 }
 
-static BOOL NetDevWifi_SetRecvCallback(GFLNetRecvFunc callback) {
+static BOOL NetDevWifi_SetRecvCallback(GFLNetRecvFunction callback) {
     DWCRap_SetRecvFuncs(callback, callback);
     return TRUE;
 }

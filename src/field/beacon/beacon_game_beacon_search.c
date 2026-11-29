@@ -18,7 +18,7 @@
 // The beacon this game sends, and reads from others
 typedef struct {
     u8 type;
-    u8 connectNum : 4;
+    u8 connectNumber : 4;
     u8 connectMax : 4;
     // Set when this machine's network has had an error: such a beacon is never joined
     u8 netError : 1;
@@ -44,14 +44,14 @@ enum {
 // A beacon that was found
 typedef struct {
     u8 type;
-    u8 connectNum;
+    u8 connectNumber;
     u8 connectMax;
     u8 mac[6];
 } BeaconSearchFound;
 
 struct BeaconSearchWork {
     GameData *gameData;
-    GameCommSys *commSys;
+    GameCommSys *commSystem;
     // 0 once the network ended, 1 once it started, 2 once the scan is set up
     int state;
     // Set by the network's error callback
@@ -70,7 +70,7 @@ static void GameBeaconSearch_OnNetExit(void *work);
 static BeaconSearchFound *GameBeaconSearch_ScanBeacons(BeaconSearchWork *work, int *index);
 static BeaconSearchBeacon *GameBeaconSearch_FindJoinableBeacon(BeaconSearchWork *work, int *index);
 static void *GameBeaconSearch_GetSendBeacon(void *work);
-static void GameBeaconSearch_SetupBeacon(BeaconSearchBeacon *beacon, GameData *gameData, GameCommSys *commSys);
+static void GameBeaconSearch_SetupBeacon(BeaconSearchBeacon *beacon, GameData *gameData, GameCommSys *commSystem);
 static int GameBeaconSearch_GetBeaconSize(void *work);
 static BOOL GameBeaconSearch_AcceptAnyBeacon(u32 a, u32 b);
 static void GameBeaconSearch_OnNetError(NetHandle *handle, int error, void *work);
@@ -121,14 +121,15 @@ static const GFLNetInitData sGameBeaconSearchNetInit = {
 void *GameBeaconSearch_Init(u32 *seq, void *param) {
     GameSystem *gsys = param;
     GameData *gameData = GSYS_GetGameData(gsys);
-    GameCommSys *commSys = GSYS_GetGameCommSystem(gsys);
+    GameCommSys *commSystem = GSYS_GetGameCommSystem(gsys);
     BeaconSearchWork *work =
         GFL_HeapAllocate(HEAPID_TRIAL_HOUSE, sizeof(BeaconSearchWork), TRUE, "game_beacon_search.c", 157);
 
     work->gameData = gameData;
-    work->commSys = commSys;
+    work->commSystem = commSystem;
     work->lastZoneId = 0x267;
-    if (GameCommSys_GetLastCommNo(commSys) == GAME_COMM_NO_INTRUDE && GameCommSys_GetCounter(commSys) == 5) {
+    if (GameCommSystem_GetLastCommNumber(commSystem) == GAME_COMM_NO_INTRUDE &&
+        GameCommSystem_GetCounter(commSystem) == 5) {
         GameBeaconSearch_StartType35Wait(work);
     }
     return work;
@@ -157,14 +158,14 @@ static void GameBeaconSearch_OnNetInit(void *work) {
     BeaconSearchWork *search = work;
 
     search->state = 1;
-    search->wirelessScanDwc = WihDwc_Create(4, HEAPID_TAIL(HEAPID_TRIAL_HOUSE));
+    search->wirelessScanDwc = WirelessScanDwc_Create(4, HEAPID_TAIL(HEAPID_TRIAL_HOUSE));
 }
 
 BOOL GameBeaconSearch_Exit(u32 *seq, void *param, void *work) {
     GameSystem *gsys = param;
     BeaconSearchWork *search = work;
 
-    WihDwc_Destroy(search->wirelessScanDwc);
+    WirelessScanDwc_Destroy(search->wirelessScanDwc);
     GFL_NetExit(GameBeaconSearch_OnNetExit);
     return TRUE;
 }
@@ -192,7 +193,7 @@ static void GameBeaconSearch_OnNetExit(void *work) {
 void GameBeaconSearch_Main(u32 *seq, void *param, void *work) {
     GameSystem *gsys = param;
     BeaconSearchWork *search = work;
-    GameCommSys *commSys = GSYS_GetGameCommSystem(gsys);
+    GameCommSys *commSystem = GSYS_GetGameCommSystem(gsys);
     GameData *gameData = GSYS_GetGameData(gsys);
     int index = 0;
     BeaconSearchFound *found;
@@ -201,22 +202,22 @@ void GameBeaconSearch_Main(u32 *seq, void *param, void *work) {
         return;
     }
     if (GFL_NetErrCheck()) {
-        GameCommSys_ExitReq(commSys);
+        GameCommSystem_ExitRequest(commSystem);
         return;
     }
     if (GCTX_HIDIsLidClosed() == TRUE && GetIsShouldUICallback() == TRUE) {
-        GameCommSys_ExitReq(commSys);
+        GameCommSystem_ExitRequest(commSystem);
         return;
     }
     if (search->timer != 0) {
         search->timer--;
     }
-    GameBeaconSys_SendIfUpdated();
+    GameBeaconSystem_SendIfUpdated();
     found = GameBeaconSearch_ScanBeacons(search, &index);
     if (found != NULL) {
         found->type = 0;
     }
-    WihDwc_TickTimers();
+    WirelessScanDwc_TickTimers();
 }
 
 static BeaconSearchFound *GameBeaconSearch_ScanBeacons(BeaconSearchWork *work, int *index) {
@@ -241,14 +242,14 @@ static BeaconSearchFound *GameBeaconSearch_ScanBeacons(BeaconSearchWork *work, i
             } else if (beacon->content == BEACON_SEARCH_CONTENT_GAME) {
                 MI_CpuFill8(found, 0, sizeof(BeaconSearchFound));
                 found->type = beacon->type;
-                found->connectNum = beacon->connectNum;
+                found->connectNumber = beacon->connectNumber;
                 found->connectMax = beacon->connectMax;
                 mac = GFL_NetGetBeaconMac(*index);
                 for (i = 0; i < 6; i++) {
                     found->mac[i] = mac[i];
                 }
             } else if (beacon->content == BEACON_SEARCH_CONTENT_GAME_BEACON) {
-                GameBeaconSys_Receive(&beacon->data);
+                GameBeaconSystem_Receive(&beacon->data);
                 NetWhpipe_ConsumeBeacon(*index);
             }
         }
@@ -278,7 +279,7 @@ static BeaconSearchBeacon *GameBeaconSearch_FindJoinableBeacon(BeaconSearchWork 
         if (beacon == NULL) {
             continue;
         }
-        if (beacon->connectNum < beacon->connectMax) {
+        if (beacon->connectNumber < beacon->connectMax) {
             if (best == -1) {
                 best = i;
             } else if (GameBeaconSearch_PickBetterBeacon(beacon, GFL_NetGetBeaconData(best)) == beacon) {
@@ -298,23 +299,23 @@ static BeaconSearchBeacon *GameBeaconSearch_FindJoinableBeacon(BeaconSearchWork 
 static void *GameBeaconSearch_GetSendBeacon(void *work) {
     BeaconSearchWork *search = work;
 
-    GameBeaconSearch_SetupBeacon(&search->beacon, search->gameData, search->commSys);
-    GameBeaconSys_GetSendBeacon(&search->beacon.data);
+    GameBeaconSearch_SetupBeacon(&search->beacon, search->gameData, search->commSystem);
+    GameBeaconSystem_GetSendBeacon(&search->beacon.data);
     search->beacon.content = BEACON_SEARCH_CONTENT_GAME_BEACON;
     return &search->beacon;
 }
 
-static void GameBeaconSearch_SetupBeacon(BeaconSearchBeacon *beacon, GameData *gameData, GameCommSys *commSys) {
+static void GameBeaconSearch_SetupBeacon(BeaconSearchBeacon *beacon, GameData *gameData, GameCommSys *commSystem) {
     BOOL lidOpen = FALSE;
     BOOL flag;
 
     MI_CpuFill8(beacon, 0, sizeof(BeaconSearchBeacon));
     beacon->type = 3;
-    beacon->connectNum = GFL_NetGetNegotiatedCount();
+    beacon->connectNumber = GFL_NetGetNegotiatedCount();
     beacon->connectMax = 3;
     beacon->netError = NetSystem_HasErrorChecked();
     beacon->content = BEACON_SEARCH_CONTENT_NONE;
-    beacon->inResearchOrMission = GameCommSys_IsInResearchGraphOrMission(commSys);
+    beacon->inResearchOrMission = GameCommSystem_IsInResearchGraphOrMission(commSystem);
     beacon->trainerId = getIDAsUInt(GetGameDataPlayerInfo(gameData));
     beacon->isDSi = OS_IsRunOnTwl();
     beacon->parentalControl = FALSE;
@@ -354,7 +355,7 @@ static BeaconSearchBeacon *GameBeaconSearch_PickBetterBeacon(BeaconSearchBeacon 
     if (beacon->netError) {
         return other;
     }
-    if (beacon->connectNum < beacon->connectMax && beacon->connectNum >= other->connectNum) {
+    if (beacon->connectNumber < beacon->connectMax && beacon->connectNumber >= other->connectNumber) {
         return beacon;
     }
     return other;

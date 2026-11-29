@@ -2363,7 +2363,7 @@ const BattleEventHandlerEntry *EventAddNaturalCure(u32 *priority) {
 void HandlerDownload(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
     u8 count;
     u16 defense;
-    u16 spDefense;
+    u16 specialDefense;
     u8 i;
     BattleMon *mon;
     u32 stat;
@@ -2374,13 +2374,13 @@ void HandlerDownload(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *
         count = BattleServerFlow_GetOpposingMonIDs(flow, monId, mons);
         if (count != 0) {
             defense = 0;
-            spDefense = 0;
+            specialDefense = 0;
             for (i = 0; i < count; i++) {
                 mon = GetBattleMon(flow, mons[i]);
                 defense += (u16)GetBattleMonStat(mon, BATTLEMON_DEFENSE);
-                spDefense += (u16)GetBattleMonStat(mon, BATTLEMON_SP_DEFENSE);
+                specialDefense += (u16)GetBattleMonStat(mon, BATTLEMON_SP_DEFENSE);
             }
-            if (defense >= spDefense) {
+            if (defense >= specialDefense) {
                 stat = 3;
             } else {
                 stat = 1;

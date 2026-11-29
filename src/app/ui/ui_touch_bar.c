@@ -66,8 +66,8 @@ static void TouchBarGfx_Load(TouchBarGfx *gfx, u8 bg, u32 vramType, u32 bgScreen
                              u8 objPalette, BOOL noBg, HeapID heapId);
 static void TouchBarGfx_Unload(TouchBarGfx *gfx);
 static u32 TouchBarGfx_GetResource(const TouchBarGfx *gfx, u32 res);
-static void LoadBarScreen(ArcTool *arc, u32 fileId, u32 bg, u32 charPos, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight,
-                          u8 x, u8 y, u8 width, u8 height, u8 palette, BOOL compressed, HeapID heapId);
+static void LoadBarScreen(ArcTool *arc, u32 fileId, u32 bg, u32 charPosition, u8 srcX, u8 srcY, u8 srcWidth,
+                          u8 srcHeight, u8 x, u8 y, u8 width, u8 height, u8 palette, BOOL compressed, HeapID heapId);
 static void TouchBarIcon_Init(TouchBarIcon *icon, CellActorUnit *unit, TouchBarGfx *gfx, const TouchBarItem *item,
                               u32 surface, HeapID heapId);
 static void TouchBarIcon_Delete(TouchBarIcon *icon);
@@ -258,29 +258,29 @@ static void TouchBarGfx_Load(TouchBarGfx *gfx, u8 bg, u32 vramType, u32 bgScreen
 
     MI_CpuFill8(gfx, 0, sizeof(TouchBarGfx));
     gfx->bg = bg;
-    arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), heapId);
+    arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), heapId);
     if (!noBg) {
         GFL_G2DIOLoadArcNCLRDefault(arc, AppMenuCommon_GetBarBgPaletteFile(), bgScreenType, bgPalette * 32, 0x20,
                                     heapId);
         gfx->bgChars =
-            GFL_BGSysLoadArcNCGRDynamic(arc, AppMenuCommon_GetBarBgCharFile(), gfx->bg, 0x20 << 6, FALSE, heapId);
-        LoadBarScreen(arc, AppMenuCommon_GetBarScreenFile(), gfx->bg, CHAR_POS(gfx->bgChars), 0, 21, 32, 24, 0, 21, 32,
-                      3, bgPalette, FALSE, heapId);
+            GFL_BGSystemLoadArcNCGRDynamic(arc, AppMenuCommon_GetBarBgCharFile(), gfx->bg, 0x20 << 6, FALSE, heapId);
+        LoadBarScreen(arc, AppMenuCommon_GetBarScreenFile(), gfx->bg, CHAR_POSITION(gfx->bgChars), 0, 21, 32, 24, 0, 21,
+                      32, 3, bgPalette, FALSE, heapId);
     }
-    gfx->res[TOUCHBAR_RESOURCE_PALETTE] =
-        ClActSys_LoadPlttRange(arc, AppMenuCommon_GetTouchBarPaletteFile(), vramType, objPalette * 32, 0, 3, heapId);
+    gfx->res[TOUCHBAR_RESOURCE_PALETTE] = CellActorSystem_LoadPlttRange(arc, AppMenuCommon_GetTouchBarPaletteFile(),
+                                                                        vramType, objPalette * 32, 0, 3, heapId);
     gfx->res[TOUCHBAR_RESOURCE_CHARS] =
-        ClActSys_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, vramType, heapId);
-    gfx->res[TOUCHBAR_RESOURCE_CELL_ANIMS] = ClActSys_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(mapping),
-                                                                    AppMenuCommon_GetTouchBarAnimFile(mapping), heapId);
+        CellActorSystem_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, vramType, heapId);
+    gfx->res[TOUCHBAR_RESOURCE_CELL_ANIMS] = CellActorSystem_LoadCellAnims(
+        arc, AppMenuCommon_GetTouchBarCellFile(mapping), AppMenuCommon_GetTouchBarAnimFile(mapping), heapId);
     GFL_ArcToolFree(arc);
 }
 
 static void TouchBarGfx_Unload(TouchBarGfx *gfx) {
-    ClActSys_FreeCellAnims(gfx->res[TOUCHBAR_RESOURCE_CELL_ANIMS]);
-    ClActSys_FreeChars(gfx->res[TOUCHBAR_RESOURCE_CHARS]);
-    ClActSys_FreePltt(gfx->res[TOUCHBAR_RESOURCE_PALETTE]);
-    GFL_BGSysFreeCharMemory(gfx->bg, CHAR_POS(gfx->bgChars), CHAR_SIZE(gfx->bgChars));
+    CellActorSystem_FreeCellAnims(gfx->res[TOUCHBAR_RESOURCE_CELL_ANIMS]);
+    CellActorSystem_FreeChars(gfx->res[TOUCHBAR_RESOURCE_CHARS]);
+    CellActorSystem_FreePltt(gfx->res[TOUCHBAR_RESOURCE_PALETTE]);
+    GFL_BGSystemFreeCharMemory(gfx->bg, CHAR_POSITION(gfx->bgChars), CHAR_SIZE(gfx->bgChars));
     MI_CpuFill8(gfx, 0, sizeof(TouchBarGfx));
 }
 
@@ -288,32 +288,32 @@ static u32 TouchBarGfx_GetResource(const TouchBarGfx *gfx, u32 res) {
     return gfx->res[res];
 }
 
-// Loads a screen's rectangle into a BG, adding charPos to its characters when the BG has 16 colors palettes
-static void LoadBarScreen(ArcTool *arc, u32 fileId, u32 bg, u32 charPos, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight,
-                          u8 x, u8 y, u8 width, u8 height, u8 palette, BOOL compressed, HeapID heapId) {
+// Loads a screen's rectangle into a BG, adding charPosition to its characters when the BG has 16 colors palettes
+static void LoadBarScreen(ArcTool *arc, u32 fileId, u32 bg, u32 charPosition, u8 srcX, u8 srcY, u8 srcWidth,
+                          u8 srcHeight, u8 x, u8 y, u8 width, u8 height, u8 palette, BOOL compressed, HeapID heapId) {
     NNSG2dScreenData *screen;
     void *file = GFL_ArcToolReadHeapNewLZ(arc, fileId, compressed, HEAPID_TAIL(heapId));
     int i;
 
     NNS_G2dGetUnpackedScreenData(file, &screen);
-    if (charPos != 0 && GFL_BGSysGetBGColorPaletteMode(bg) == 0) {
+    if (charPosition != 0 && GFL_BGSystemGetBGColorPaletteMode(bg) == 0) {
         u16 *data = (u16 *)screen->rawData;
 
         for (i = 0; i < srcWidth * srcHeight; i++) {
-            data[i] += (u16)charPos;
+            data[i] += (u16)charPosition;
         }
     }
-    if (GFL_BGSysIsScrHeapExists(bg)) {
-        GFL_BGSysLoadScrArea(bg, x, y, width, height, screen->rawData, srcX, srcY, srcWidth, srcHeight);
-        GFL_BGSysSetScrPaletteNo(bg, x, y, width, height, palette);
-        GFL_BGSysLoadScr(bg);
+    if (GFL_BGSystemIsScriptHeapExists(bg)) {
+        GFL_BGSystemLoadScriptArea(bg, x, y, width, height, screen->rawData, srcX, srcY, srcWidth, srcHeight);
+        GFL_BGSystemSetScriptPaletteNumber(bg, x, y, width, height, palette);
+        GFL_BGSystemLoadScript(bg);
     }
     GFL_HeapFree(file);
 }
 
 static void TouchBarIcon_Init(TouchBarIcon *icon, CellActorUnit *unit, TouchBarGfx *gfx, const TouchBarItem *item,
                               u32 surface, HeapID heapId) {
-    ClActorSetup setup;
+    CellActorSetup setup;
     u32 chars;
     u32 palette;
     u32 cellAnims;
@@ -325,8 +325,8 @@ static void TouchBarIcon_Init(TouchBarIcon *icon, CellActorUnit *unit, TouchBarG
     setup.x = item->pos.x;
     setup.y = item->pos.y;
     if (item->icon >= TOUCHBAR_ICON_CUSTOM) {
-        chars = item->charRes;
-        palette = item->plttRes;
+        chars = item->charResource;
+        palette = item->plttResource;
         cellAnims = item->cellRes;
         icon->kind = TOUCHBAR_KIND_PRESS;
     } else {
@@ -343,8 +343,8 @@ static void TouchBarIcon_Init(TouchBarIcon *icon, CellActorUnit *unit, TouchBarG
     }
     icon->anim = icon->item.anims[0];
     setup.sequence = icon->item.anims[0];
-    icon->actor = ClActor_Create(unit, chars, palette, cellAnims, &setup, surface, heapId);
-    ClActor_SetAutoAnim(icon->actor, TRUE);
+    icon->actor = CellActor_Create(unit, chars, palette, cellAnims, &setup, surface, heapId);
+    CellActor_SetAutoAnim(icon->actor, TRUE);
     switch (icon->kind) {
     case TOUCHBAR_KIND_PRESS:
         icon->onTouch = TouchBarIcon_OnTouchPress;
@@ -358,7 +358,7 @@ static void TouchBarIcon_Init(TouchBarIcon *icon, CellActorUnit *unit, TouchBarG
 }
 
 static void TouchBarIcon_Delete(TouchBarIcon *icon) {
-    ClActor_Delete(icon->actor);
+    CellActor_Delete(icon->actor);
     MI_CpuFill8(icon, 0, sizeof(TouchBarIcon));
 }
 
@@ -366,7 +366,7 @@ static void TouchBarIcon_Delete(TouchBarIcon *icon) {
 static BOOL TouchBarIcon_CheckTouch(TouchBarIcon *icon) {
     BOOL touched = FALSE;
 
-    if (ClActor_IsVisible(icon->actor) & icon->active) {
+    if (CellActor_IsVisible(icon->actor) & icon->active) {
         u32 x, y;
 
         if (GFL_HIDGetTouchPressedPoint(&x, &y)) {
@@ -388,7 +388,7 @@ static BOOL TouchBarIcon_CheckTouch(TouchBarIcon *icon) {
 }
 
 static BOOL TouchBarIcon_IsAnimEnded(TouchBarIcon *icon) {
-    if (ClActor_IsAnimActive(icon->actor) == 0) {
+    if (CellActor_IsAnimActive(icon->actor) == 0) {
         return TRUE;
     }
     return FALSE;
@@ -399,7 +399,7 @@ static u32 TouchBarIcon_GetId(const TouchBarIcon *icon) {
 }
 
 static void TouchBarIcon_SetVisible(TouchBarIcon *icon, BOOL visible) {
-    ClActor_SetVisible(icon->actor, visible);
+    CellActor_SetVisible(icon->actor, visible);
 }
 
 static void TouchBarIcon_SetActive(TouchBarIcon *icon, BOOL active) {
@@ -420,7 +420,7 @@ static void TouchBarIcon_SetPressed(TouchBarIcon *icon, BOOL pressed) {
     } else {
         icon->anim = icon->item.anims[TOUCHBAR_ANIM_REST];
     }
-    ClActor_SetSequence(icon->actor, icon->anim);
+    CellActor_SetSequence(icon->actor, icon->anim);
 }
 
 static BOOL TouchBarIcon_IsPressed(TouchBarIcon *icon) {
@@ -434,25 +434,25 @@ static BOOL TouchBarIcon_IsPressed(TouchBarIcon *icon) {
 }
 
 static void TouchBarIcon_SetPriority(TouchBarIcon *icon, u8 priority) {
-    ClActor_SetPriority(icon->actor, priority);
+    CellActor_SetPriority(icon->actor, priority);
 }
 
 static void TouchBarIcon_SetBgPriority(TouchBarIcon *icon, u8 bgPriority) {
-    ClActor_SetBgPriority(icon->actor, bgPriority);
+    CellActor_SetBgPriority(icon->actor, bgPriority);
 }
 
 static void TouchBarIcon_OnTouchPress(TouchBarIcon *icon) {
     icon->anim = icon->item.anims[TOUCHBAR_ANIM_PRESSED];
-    ClActor_SetSequence(icon->actor, icon->anim);
+    CellActor_SetSequence(icon->actor, icon->anim);
     if (icon->item.se != 0) {
-        GFL_SndSEPlay(icon->item.se);
+        GFL_SoundSEPlay(icon->item.se);
     }
 }
 
 static void TouchBarIcon_OnTouchToggle(TouchBarIcon *icon) {
     TouchBarIcon_SetPressed(icon, !TouchBarIcon_IsPressed(icon));
     if (icon->item.se != 0) {
-        GFL_SndSEPlay(icon->item.se);
+        GFL_SoundSEPlay(icon->item.se);
     }
 }
 
@@ -462,9 +462,9 @@ static void TouchBarIcon_SetActivePress(TouchBarIcon *icon, BOOL active) {
         if (icon->anim == icon->item.anims[TOUCHBAR_ANIM_PRESSED]) {
             icon->anim = icon->item.anims[TOUCHBAR_ANIM_REST];
         }
-        ClActor_SetSequence(icon->actor, icon->anim);
+        CellActor_SetSequence(icon->actor, icon->anim);
     } else {
-        ClActor_SetSequence(icon->actor, icon->item.anims[TOUCHBAR_ANIM_INACTIVE]);
+        CellActor_SetSequence(icon->actor, icon->item.anims[TOUCHBAR_ANIM_INACTIVE]);
     }
 }
 
@@ -476,13 +476,13 @@ static void TouchBarIcon_SetActiveToggle(TouchBarIcon *icon, BOOL active) {
         } else if (icon->anim == icon->item.anims[TOUCHBAR_ANIM_INACTIVE]) {
             icon->anim = icon->item.anims[TOUCHBAR_ANIM_REST];
         }
-        ClActor_SetSequence(icon->actor, icon->anim);
+        CellActor_SetSequence(icon->actor, icon->anim);
     } else {
         if (icon->anim == icon->item.anims[TOUCHBAR_ANIM_TOGGLED]) {
             icon->anim = icon->item.anims[TOUCHBAR_ANIM_PRESSED];
         } else if (icon->anim == icon->item.anims[TOUCHBAR_ANIM_REST]) {
             icon->anim = icon->item.anims[TOUCHBAR_ANIM_INACTIVE];
         }
-        ClActor_SetSequence(icon->actor, icon->item.anims[TOUCHBAR_ANIM_INACTIVE]);
+        CellActor_SetSequence(icon->actor, icon->item.anims[TOUCHBAR_ANIM_INACTIVE]);
     }
 }

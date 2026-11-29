@@ -126,7 +126,7 @@ u8 MusicalSave_GetLastPoints(MusicalSave *musical);
 void MusicalSave_SetLastPoints(MusicalSave *musical, u8 value);
 u8 MusicalSave_GetProgram(MusicalSave *musical);
 void MusicalSave_SetProgram(MusicalSave *musical, u8 value);
-u8 MusicalSave_HasDistProgram(MusicalSave *musical);
+u8 MusicalSave_HasDistanceProgram(MusicalSave *musical);
 void MusicalSave_SetHasDistanceProgram(MusicalSave *musical, u8 value);
 const u16 *MusicalSave_GetName(MusicalSave *musical);
 // The points of all the shows, and adding to them, up to 0xffff

@@ -16,20 +16,20 @@ enum {
 };
 
 // The display mode with BG0 in 3D, which nothing reads
-extern const BGSysLCDConfig BATTLE_RECORDER_GRAPHIC_LCD_CONFIG_3D;
+extern const BGSystemLCDConfig BATTLE_RECORDER_GRAPHIC_LCD_CONFIG_3D;
 
 BrGraphic *BattleRecorderGraphic_Init(u32 type, u32 displayLayout, HeapID heapId);
-void BattleRecorderGraphic_Exit(BrGraphic *p_wk);
-void BattleRecorderGraphic_Main(BrGraphic *p_wk);
-CellActorUnit *BattleRecorderGraphic_GetClunit(const BrGraphic *p_wk);
+void BattleRecorderGraphic_Exit(BrGraphic *p_work);
+void BattleRecorderGraphic_Main(BrGraphic *p_work);
+CellActorUnit *BattleRecorderGraphic_GetClunit(const BrGraphic *p_work);
 // Releases the main screen's BGs to draw BG0 in 3D, and sets them up again
-void BattleRecorderGraphic_StartMain3D(BrGraphic *p_wk, HeapID heapId);
-void BattleRecorderGraphic_EndMain3D(BrGraphic *p_wk, HeapID heapId);
+void BattleRecorderGraphic_StartMain3D(BrGraphic *p_work, HeapID heapId);
+void BattleRecorderGraphic_EndMain3D(BrGraphic *p_work, HeapID heapId);
 
 // Reconstructed, not known from the ROM. MWCC puts BATTLE_RECORDER_GRAPHIC_LCD_CONFIG_3D in the section of
 // br_graphic.c's other data, as the ROM has it, only when some code reads it before its definition. Nothing calls this
 static inline void BattleRecorderGraphic_SetLCDConfig3D(void) {
-    GFL_BGSysSetLCDConfig(&BATTLE_RECORDER_GRAPHIC_LCD_CONFIG_3D);
+    GFL_BGSystemSetLCDConfig(&BATTLE_RECORDER_GRAPHIC_LCD_CONFIG_3D);
 }
 
 #endif // POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_GRAPHIC_H

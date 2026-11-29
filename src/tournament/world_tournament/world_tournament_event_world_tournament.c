@@ -38,8 +38,8 @@ typedef struct {
     GameSystem *gsys;
     Field *field;
     WbtSystem *sys;
-    PStatusParam summaryParam;
-    PokeListParam partyParam;
+    PokemonStatusParam summaryParam;
+    PokemonListParam partyParam;
 } WorldTournamentPokemonSelectWork;
 
 typedef struct {
@@ -83,7 +83,7 @@ static GameEventReturnCode EventWorldTournamentPokemonSelect_Callback(GameEvent 
         (*state)++;
         break;
     case POKEMON_SELECT_START_LIST:
-        GameEvent_ChainNext(event, EventPokeList_Create(gsys, work->field, &work->partyParam, &work->summaryParam));
+        GameEvent_ChainNext(event, EventPokemonList_Create(gsys, work->field, &work->partyParam, &work->summaryParam));
         (*state)++;
         break;
     case POKEMON_SELECT_OPEN_FIELD:
@@ -102,7 +102,7 @@ static GameEventReturnCode EventWorldTournamentPokemonSelect_Callback(GameEvent 
     return GAMEEVENT_CONTINUE;
 }
 
-GameEvent *EventWbtPokeSelect_Create(GameSystem *gsys, void *args) {
+GameEvent *EventWorldTournamentPokemonSelect_Create(GameSystem *gsys, void *args) {
     WbtSystem *sys = args;
     GameData *gameData = GSYS_GetGameData(gsys);
     Field *field = GSYS_GetField(gsys);
@@ -138,7 +138,7 @@ static GameEventReturnCode EventWorldTournamentList_Callback(GameEvent *event, u
 
     switch (*state) {
     case RUN_START:
-        GFL_SndPlayerSetVolume(2, 63);
+        GFL_SoundPlayerSetVolume(2, 63);
         if (work->useTransition) {
             next = EventFieldSubprocessTransition_Create(work->gsys, work->field, OVERLAY_WORLD_TOURNAMENT_LIST,
                                                          &WORLD_TOURNAMENT_LIST_PROC_FUNCTIONS, work->setup);
@@ -151,7 +151,7 @@ static GameEventReturnCode EventWorldTournamentList_Callback(GameEvent *event, u
         break;
     case RUN_END:
         WorldTournamentSetup_Free(work->setup);
-        GFL_SndPlayerSetVolume(2, 127);
+        GFL_SoundPlayerSetVolume(2, 127);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -167,7 +167,7 @@ static GameEventReturnCode EventWorldTournamentBattle_Callback(GameEvent *event,
     case RUN_START:
         field = GSYS_GetField(gsys);
         work->setup = WorldTournamentBattle_SetupBattle(sys, gsys);
-        GameEvent_ChainNext(event, EventWbtBattleCall_Create(gsys, field, work->setup));
+        GameEvent_ChainNext(event, EventWorldTournamentBattleCall_Create(gsys, field, work->setup));
         *state = RUN_END;
         break;
     case RUN_END:
@@ -178,7 +178,7 @@ static GameEventReturnCode EventWorldTournamentBattle_Callback(GameEvent *event,
     return GAMEEVENT_CONTINUE;
 }
 
-GameEvent *EventWbtBattle_Create(GameSystem *gsys, void *args) {
+GameEvent *EventWorldTournamentBattle_Create(GameSystem *gsys, void *args) {
     GameEvent *event =
         GameEvent_Create(gsys, NULL, EventWorldTournamentBattle_Callback, sizeof(WorldTournamentBattleWork));
     WorldTournamentBattleWork *work = GameEvent_GetData(event);
@@ -188,7 +188,7 @@ GameEvent *EventWbtBattle_Create(GameSystem *gsys, void *args) {
     return event;
 }
 
-GameEvent *EventWbtWinRecord_Create(GameSystem *gsys, void *args) {
+GameEvent *EventWorldTournamentWinRecord_Create(GameSystem *gsys, void *args) {
     Field *field = GSYS_GetField(gsys);
     GameEvent *event =
         GameEvent_Create(gsys, NULL, EventWorldTournamentWinRecord_Callback, sizeof(WorldTournamentProcWork));
@@ -217,7 +217,7 @@ static GameEventReturnCode EventWorldTournamentWinRecord_Callback(GameEvent *eve
     return GAMEEVENT_CONTINUE;
 }
 
-GameEvent *EventWbtDownload_Create(GameSystem *gsys, void *args) {
+GameEvent *EventWorldTournamentDownloadNet_Create(GameSystem *gsys, void *args) {
     Field *field = GSYS_GetField(gsys);
     GameEvent *event =
         GameEvent_Create(gsys, NULL, EventWorldTournamentDownloadNet_Callback, sizeof(WorldTournamentProcWork));

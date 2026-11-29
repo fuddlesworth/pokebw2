@@ -255,24 +255,24 @@ u32 PML_GetPkmRawSize(void) {
     return sizeof(BoxPkm);
 }
 
-u32 PokeParty_GetPkmRawSize(void) {
+u32 PokemonParty_GetPkmRawSize(void) {
     return sizeof(PartyPkm);
 }
 
-PartyPkm *PokeParty_NewTempPkm(u16 species, u16 level, u64 trainerId, HeapID heapId) {
-    PartyPkm *pkm = GFL_HeapAllocate(heapId, PokeParty_GetPkmRawSize(), TRUE, "poke_tool.c", 160);
+PartyPkm *PokemonParty_NewTempPkm(u16 species, u16 level, u64 trainerId, HeapID heapId) {
+    PartyPkm *pkm = GFL_HeapAllocate(heapId, PokemonParty_GetPkmRawSize(), TRUE, "poke_tool.c", 160);
 
     if (pkm != NULL) {
-        PokeParty_CreateTempPkm(pkm, species, level, trainerId);
+        PokemonParty_CreateTempPkm(pkm, species, level, trainerId);
     }
     return pkm;
 }
 
-PartyPkm *PokeParty_NewPkm(u16 species, u16 level, u64 trainerId, s32 ivs, u64 pid, HeapID heapId) {
-    PartyPkm *pkm = GFL_HeapAllocate(heapId, PokeParty_GetPkmRawSize(), TRUE, "poke_tool.c", 186);
+PartyPkm *PokemonParty_NewPkm(u16 species, u16 level, u64 trainerId, s32 ivs, u64 pid, HeapID heapId) {
+    PartyPkm *pkm = GFL_HeapAllocate(heapId, PokemonParty_GetPkmRawSize(), TRUE, "poke_tool.c", 186);
 
     if (pkm != NULL) {
-        PokeParty_CreatePkm(pkm, species, level, trainerId, ivs, pid);
+        PokemonParty_CreatePkm(pkm, species, level, trainerId, ivs, pid);
     }
     return pkm;
 }
@@ -282,22 +282,22 @@ PartyPkm *boxPkmRegenToPartyPkm(BoxPkm *pkm, HeapID heapId) {
     u16 species = PML_PkmGetParam(pkm, PKM_PARAM_SPECIES, NULL);
     u16 level = PML_PkmGetParam(pkm, PKM_PARAM_LEVEL, NULL);
     u32 id = PML_PkmGetParam(pkm, PKM_PARAM_ID, NULL);
-    PartyPkm *partyPkm = PokeParty_NewTempPkm(species, level, id, heapId);
+    PartyPkm *partyPkm = PokemonParty_NewTempPkm(species, level, id, heapId);
     MailData *mail;
 
     PML_PkmReEncrypt(pkm, wasEncrypted);
     partyPkm->base = *pkm;
-    PokeParty_SetParam(partyPkm, PKM_PARAM_STATUS, 0);
-    PokeParty_SetParam(partyPkm, PKM_PARAM_HP, 0);
-    PokeParty_SetParam(partyPkm, PKM_PARAM_MAX_HP, 0);
+    PokemonParty_SetParam(partyPkm, PKM_PARAM_STATUS, 0);
+    PokemonParty_SetParam(partyPkm, PKM_PARAM_HP, 0);
+    PokemonParty_SetParam(partyPkm, PKM_PARAM_MAX_HP, 0);
     mail = CreateMailData(HEAPID_TAIL(heapId));
-    PokeParty_SetParam(partyPkm, PKM_PARAM_MAIL, (u32)mail);
+    PokemonParty_SetParam(partyPkm, PKM_PARAM_MAIL, (u32)mail);
     GFL_HeapFree(mail);
-    PokeParty_RecalcStats(partyPkm);
+    PokemonParty_RecalcStats(partyPkm);
     return partyPkm;
 }
 
-void PokeParty_ClearPkm(PartyPkm *pkm) {
+void PokemonParty_ClearPkm(PartyPkm *pkm) {
     MIi_CpuClearFast(0, pkm, sizeof(PartyPkm));
     PML_CryptoRun(&pkm->base.contentBuffer, sizeof(PkmBuffer), pkm->base.checksum);
     PML_CryptoRun(&pkm->statusCond, sizeof(PartyPkm) - sizeof(BoxPkm), pkm->base.pid);
@@ -308,23 +308,23 @@ void PML_PkmInit(BoxPkm *pkm) {
     PML_CryptoRun(&pkm->contentBuffer, sizeof(PkmBuffer), pkm->checksum);
 }
 
-void PokeParty_CreateTempPkm(PartyPkm *pkm, u16 species, u16 level, u64 id) {
-    PokeParty_CreatePkm(pkm, species, level, id, PKM_IVS_RANDOM, PKM_PID_RANDOM);
+void PokemonParty_CreateTempPkm(PartyPkm *pkm, u16 species, u16 level, u64 id) {
+    PokemonParty_CreatePkm(pkm, species, level, id, PKM_IVS_RANDOM, PKM_PID_RANDOM);
 }
 
-void PokeParty_CreatePkm(PartyPkm *pkm, u16 species, u16 level, u64 trainerId, s32 ivs, u64 pid) {
+void PokemonParty_CreatePkm(PartyPkm *pkm, u16 species, u16 level, u64 trainerId, s32 ivs, u64 pid) {
     MailData *mail;
 
-    PokeParty_ClearPkm(pkm);
+    PokemonParty_ClearPkm(pkm);
     PML_CreatePkm(&pkm->base, species, level, trainerId, ivs, pid);
     // The party fields were encrypted with the cleared Pokémon's PID
     PML_CryptoRun(&pkm->statusCond, sizeof(PartyPkm) - sizeof(BoxPkm), 0);
     PML_CryptoRun(&pkm->statusCond, sizeof(PartyPkm) - sizeof(BoxPkm), pkm->base.pid);
-    PokeParty_SetParam(pkm, PKM_PARAM_LEVEL, level);
+    PokemonParty_SetParam(pkm, PKM_PARAM_LEVEL, level);
     mail = CreateMailData(HEAPID_TAIL(HEAPID_SYSTEM));
-    PokeParty_SetParam(pkm, PKM_PARAM_MAIL, (u32)mail);
+    PokemonParty_SetParam(pkm, PKM_PARAM_MAIL, (u32)mail);
     GFL_HeapFree(mail);
-    PokeParty_RecalcStats(pkm);
+    PokemonParty_RecalcStats(pkm);
 }
 
 void PML_CreateTempPkm(BoxPkm *pkm, u16 species, u16 level, u64 id) {
@@ -360,7 +360,7 @@ static void PML_CreatePkm(BoxPkm *pkm, u16 species, u16 level, u64 trainerId, u3
 
     PML_PkmSetParam(pkm, PKM_PARAM_REGION, region);
     PML_PkmSetParam(pkm, PKM_PARAM_SPECIES, species);
-    GFL_MsgDataLoadRawStr(g_PMLSpeciesNamesResident, species, g_PMLPkmStringTemp, NELEMS(g_PMLPkmStringTemp));
+    GFL_MessageDataLoadRawString(g_PMLSpeciesNamesResident, species, g_PMLPkmStringTemp, NELEMS(g_PMLPkmStringTemp));
     PML_PkmSetParam(pkm, PKM_PARAM_NICKNAME_RAW, (u32)g_PMLPkmStringTemp);
     PML_PkmSetParam(pkm, PKM_PARAM_EXP, PML_UtilGetPkmLvExp(species, 0, level));
     PML_PkmSetParam(pkm, PKM_PARAM_HAPPINESS, PML_PersonalGetParam(personal, PERSONAL_FRIENDSHIP));
@@ -396,11 +396,11 @@ static void PML_CreatePkm(BoxPkm *pkm, u16 species, u16 level, u64 trainerId, u3
 }
 
 void setChangedPkmSpecies(PartyPkm *pkm, u16 species) {
-    u8 wasEncrypted = PokeParty_DecryptPkm(pkm);
+    u8 wasEncrypted = PokemonParty_DecryptPkm(pkm);
 
     setNameChangedPkm(&pkm->base, species);
-    PokeParty_RecalcStats(pkm);
-    PokeParty_EncryptPkm(pkm, wasEncrypted);
+    PokemonParty_RecalcStats(pkm);
+    PokemonParty_EncryptPkm(pkm, wasEncrypted);
 }
 
 // Changes the species, with its ability and sex, and its name unless the Pokémon has a nickname
@@ -416,21 +416,22 @@ static void setNameChangedPkm(BoxPkm *pkm, u16 species) {
         setAbilityForForm(pkm, species, oldSpecies);
         UpdateGenderOnMonsChange(pkm, species, oldSpecies);
         if (!isNicknamed) {
-            GFL_MsgDataLoadRawStr(g_PMLSpeciesNamesResident, species, g_PMLPkmStringTemp, NELEMS(g_PMLPkmStringTemp));
+            GFL_MessageDataLoadRawString(g_PMLSpeciesNamesResident, species, g_PMLPkmStringTemp,
+                                         NELEMS(g_PMLPkmStringTemp));
             PML_PkmSetParam(pkm, PKM_PARAM_NICKNAME_RAW, (u32)g_PMLPkmStringTemp);
         }
     }
     PML_PkmReEncrypt(pkm, wasEncrypted);
 }
 
-BOOL PokeParty_ChangeForme(PartyPkm *pkm, u16 forme) {
-    u8 wasEncrypted = PokeParty_DecryptPkm(pkm);
+BOOL PokemonParty_ChangeForme(PartyPkm *pkm, u16 forme) {
+    u8 wasEncrypted = PokemonParty_DecryptPkm(pkm);
     BOOL changed = PML_PkmChangeForme(&pkm->base, forme);
 
     if (changed == TRUE) {
-        PokeParty_RecalcStats(pkm);
+        PokemonParty_RecalcStats(pkm);
     }
-    PokeParty_EncryptPkm(pkm, wasEncrypted);
+    PokemonParty_EncryptPkm(pkm, wasEncrypted);
     return changed;
 }
 
@@ -458,7 +459,7 @@ BOOL PML_PkmChangeRotomForme(PartyPkm *pkm, u32 forme, u32 moveSlot) {
     u32 move;
     u32 newMove;
 
-    if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_ROTOM) {
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_ROTOM) {
         return FALSE;
     }
     u16 formMoves[ROTOM_FORM_COUNT] = {
@@ -467,11 +468,11 @@ BOOL PML_PkmChangeRotomForme(PartyPkm *pkm, u32 forme, u32 moveSlot) {
     newMove = formMoves[forme];
     // Replace the first form move with the new form's, and forget the others
     for (i = 0; i < 4; i++) {
-        move = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL);
+        move = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL);
         for (j = 1; j < ROTOM_FORM_COUNT; j++) {
             if (move != MOVE_NONE && move == formMoves[j]) {
                 if (newMove != MOVE_NONE) {
-                    PokeParty_SetMove(pkm, newMove, i);
+                    PokemonParty_SetMove(pkm, newMove, i);
                     newMove = MOVE_NONE;
                 } else {
                     shuffleMovesUpWriteLastSlot(pkm, i);
@@ -483,27 +484,27 @@ BOOL PML_PkmChangeRotomForme(PartyPkm *pkm, u32 forme, u32 moveSlot) {
     }
     if (newMove != MOVE_NONE) {
         for (i = 0; i < 4; i++) {
-            if (PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL) == MOVE_NONE) {
-                PokeParty_SetMove(pkm, newMove, i);
+            if (PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL) == MOVE_NONE) {
+                PokemonParty_SetMove(pkm, newMove, i);
                 break;
             }
         }
         if (i == MOVE_SLOTS) {
-            PokeParty_SetMove(pkm, newMove, moveSlot);
+            PokemonParty_SetMove(pkm, newMove, moveSlot);
         }
     }
-    if (PokeParty_GetParam(pkm, PKM_PARAM_MOVE1, NULL) == MOVE_NONE) {
-        PokeParty_SetMove(pkm, MOVE_THUNDER_SHOCK, 0);
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1, NULL) == MOVE_NONE) {
+        PokemonParty_SetMove(pkm, MOVE_THUNDER_SHOCK, 0);
     }
-    PokeParty_ChangeForme(pkm, forme);
+    PokemonParty_ChangeForme(pkm, forme);
     return TRUE;
 }
 
 void hatchEgg(PartyPkm *pkm, PlayerInfo *playerInfo, u16 placeName, HeapID heapId) {
-    u8 wasEncrypted = PokeParty_DecryptPkm(pkm);
+    u8 wasEncrypted = PokemonParty_DecryptPkm(pkm);
 
     fillDataForHatchedEgg(&pkm->base, playerInfo, placeName, heapId);
-    PokeParty_EncryptPkm(pkm, wasEncrypted);
+    PokemonParty_EncryptPkm(pkm, wasEncrypted);
 }
 
 static void fillDataForHatchedEgg(BoxPkm *pkm, PlayerInfo *playerInfo, u32 placeName, HeapID heapId) {
@@ -513,7 +514,7 @@ static void fillDataForHatchedEgg(BoxPkm *pkm, PlayerInfo *playerInfo, u32 place
     PML_PkmGetParam(pkm, PKM_PARAM_FORM, NULL);
     PML_PkmSetParam(pkm, PKM_PARAM_IS_EGG, FALSE);
     PML_PkmSetParam(pkm, PKM_PARAM_HAPPINESS, HATCHED_FRIENDSHIP);
-    GFL_MsgDataLoadRawStr(g_PMLSpeciesNamesResident, species, g_PMLPkmStringTemp, NELEMS(g_PMLPkmStringTemp));
+    GFL_MessageDataLoadRawString(g_PMLSpeciesNamesResident, species, g_PMLPkmStringTemp, NELEMS(g_PMLPkmStringTemp));
     PML_PkmSetParam(pkm, PKM_PARAM_NICKNAME_RAW, (u32)g_PMLPkmStringTemp);
     PML_UtilSetupMetData(pkm, MET_DATA_HATCHED, playerInfo, placeName, heapId);
     PML_PkmReEncrypt(pkm, wasEncrypted);
@@ -527,16 +528,16 @@ static void shuffleMovesUpWriteLastSlot(PartyPkm *pkm, u32 slot) {
     u8 ppUp;
 
     for (i = slot; i < 3; i++) {
-        move = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + i + 1, NULL);
-        pp = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1_PP + i + 1, NULL);
-        ppUp = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1_PP_UP + i + 1, NULL);
-        PokeParty_SetParam(pkm, PKM_PARAM_MOVE1 + i, move);
-        PokeParty_SetParam(pkm, PKM_PARAM_MOVE1_PP + i, pp);
-        PokeParty_SetParam(pkm, PKM_PARAM_MOVE1_PP_UP + i, ppUp);
+        move = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + i + 1, NULL);
+        pp = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1_PP + i + 1, NULL);
+        ppUp = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1_PP_UP + i + 1, NULL);
+        PokemonParty_SetParam(pkm, PKM_PARAM_MOVE1 + i, move);
+        PokemonParty_SetParam(pkm, PKM_PARAM_MOVE1_PP + i, pp);
+        PokemonParty_SetParam(pkm, PKM_PARAM_MOVE1_PP_UP + i, ppUp);
     }
-    PokeParty_SetParam(pkm, PKM_PARAM_MOVE1 + 3, MOVE_NONE);
-    PokeParty_SetParam(pkm, PKM_PARAM_MOVE1_PP + 3, 0);
-    PokeParty_SetParam(pkm, PKM_PARAM_MOVE1_PP_UP + 3, 0);
+    PokemonParty_SetParam(pkm, PKM_PARAM_MOVE1 + 3, MOVE_NONE);
+    PokemonParty_SetParam(pkm, PKM_PARAM_MOVE1_PP + 3, 0);
+    PokemonParty_SetParam(pkm, PKM_PARAM_MOVE1_PP_UP + 3, 0);
 }
 
 // Sets the ability the species and form have in the Pokémon's ability slot
@@ -570,7 +571,7 @@ static void UpdateGenderOnMonsChange(BoxPkm *pkm, u16 species, u16 oldSpecies) {
     }
 }
 
-BOOL PokeParty_DecryptPkm(PartyPkm *pkm) {
+BOOL PokemonParty_DecryptPkm(PartyPkm *pkm) {
     BOOL decrypted = FALSE;
 
     if (!pkm->base.partyDecrypted) {
@@ -583,7 +584,7 @@ BOOL PokeParty_DecryptPkm(PartyPkm *pkm) {
     return decrypted;
 }
 
-BOOL PokeParty_EncryptPkm(PartyPkm *pkm, BOOL wasEncrypted) {
+BOOL PokemonParty_EncryptPkm(PartyPkm *pkm, BOOL wasEncrypted) {
     BOOL encrypted = FALSE;
 
     if (pkm->base.partyDecrypted == TRUE && wasEncrypted == TRUE) {
@@ -620,7 +621,7 @@ BOOL PML_PkmReEncrypt(BoxPkm *pkm, BOOL wasEncrypted) {
     return encrypted;
 }
 
-u32 PokeParty_GetParam(const PartyPkm *pkm, PkmField param, void *buffer) {
+u32 PokemonParty_GetParam(const PartyPkm *pkm, PkmField param, void *buffer) {
     u32 value;
 
     PokemonParty_PkmDecryptCheck((PartyPkm *)pkm);
@@ -629,7 +630,7 @@ u32 PokeParty_GetParam(const PartyPkm *pkm, PkmField param, void *buffer) {
     return value;
 }
 
-void PokeParty_SetParam(PartyPkm *pkm, PkmField param, u32 value) {
+void PokemonParty_SetParam(PartyPkm *pkm, PkmField param, u32 value) {
     if (PokemonParty_PkmDecryptCheck(pkm) == TRUE) {
         PokemonParty_SetParamCore(pkm, param, value);
     }
@@ -659,7 +660,7 @@ u32 PML_PkmGetParam(BoxPkm *pkm, u32 param, void *buffer) {
     return value;
 }
 
-BOOL PokeParty_IsRare(PartyPkm *pkm) {
+BOOL PokemonParty_IsRare(PartyPkm *pkm) {
     return PML_PkmIsRare(&pkm->base);
 }
 
@@ -716,7 +717,7 @@ BOOL hasPokemonChangedForm(BoxPkm *pkm) {
     return isNewFormTransformed(species, form);
 }
 
-u8 PokeParty_GetSex(PartyPkm *pkm) {
+u8 PokemonParty_GetSex(PartyPkm *pkm) {
     return PML_PkmGetSex(&pkm->base);
 }
 
@@ -745,7 +746,7 @@ u8 PML_UtilDerivePkmSex(u16 species, u16 form, u32 pid) {
 }
 
 u32 GetStatusCond(PartyPkm *pkm) {
-    return PokeParty_GetParam(pkm, PKM_PARAM_STATUS, NULL);
+    return PokemonParty_GetParam(pkm, PKM_PARAM_STATUS, NULL);
 }
 
 u8 getParentAbilSlotNumber(PartyPkm *pkm) {
@@ -775,11 +776,11 @@ static u8 getPkmAbilSlotNumber(BoxPkm *pkm) {
     return slot;
 }
 
-void PokeParty_SetStatusCond(PartyPkm *pkm, u32 status) {
-    PokeParty_SetParam(pkm, PKM_PARAM_STATUS, status);
+void PokemonParty_SetStatusCond(PartyPkm *pkm, u32 status) {
+    PokemonParty_SetParam(pkm, PKM_PARAM_STATUS, status);
 }
 
-void PokeParty_SetDefaultMoves(PartyPkm *pkm) {
+void PokemonParty_SetDefaultMoves(PartyPkm *pkm) {
     PML_UtilPkmSetDefaultMoves(&pkm->base);
 }
 
@@ -811,7 +812,7 @@ static void PML_UtilPkmSetDefaultMoves(BoxPkm *pkm) {
     PML_PkmReEncrypt(pkm, wasEncrypted);
 }
 
-u16 PokeParty_LearnMove(PartyPkm *pkm, u16 move) {
+u16 PokemonParty_LearnMove(PartyPkm *pkm, u16 move) {
     return PML_PkmLearnMove(&pkm->base, move);
 }
 
@@ -839,7 +840,7 @@ static u16 PML_PkmLearnMove(BoxPkm *pkm, u16 move) {
     return result;
 }
 
-void PokeParty_SetLastMove(PartyPkm *pkm, u16 move) {
+void PokemonParty_SetLastMove(PartyPkm *pkm, u16 move) {
     PML_PkmSetLastMove(&pkm->base, move);
 }
 
@@ -867,7 +868,7 @@ static void PML_PkmSetLastMove(BoxPkm *pkm, u16 move) {
     PML_PkmReEncrypt(pkm, wasEncrypted);
 }
 
-void PokeParty_PPRecover(PartyPkm *pkm) {
+void PokemonParty_PPRecover(PartyPkm *pkm) {
     PML_PkmPPRecover(&pkm->base);
 }
 
@@ -888,7 +889,7 @@ void PML_PkmPPRecover(BoxPkm *pkm) {
     PML_PkmReEncrypt(pkm, wasEncrypted);
 }
 
-void PokeParty_SetMove(PartyPkm *pkm, u16 move, u8 slot) {
+void PokemonParty_SetMove(PartyPkm *pkm, u16 move, u8 slot) {
     PML_PkmSetMove(&pkm->base, move, slot);
 }
 
@@ -903,7 +904,7 @@ void PML_PkmSetMove(BoxPkm *pkm, u16 move, u8 slot) {
     PML_PkmSetParam(pkm, PKM_PARAM_MOVE1_PP + slot, pp);
 }
 
-u16 PokeParty_LearnMoveTutor(PartyPkm *pkm, u16 move) {
+u16 PokemonParty_LearnMoveTutor(PartyPkm *pkm, u16 move) {
     return PML_PkmLearnMoveTutor(&pkm->base, move);
 }
 
@@ -930,7 +931,7 @@ static u16 PML_PkmLearnMoveTutor(BoxPkm *pkm, u16 move) {
     return result;
 }
 
-void PokeParty_SetMoveKeepPP(PartyPkm *pkm, u16 move, u8 slot) {
+void PokemonParty_SetMoveKeepPP(PartyPkm *pkm, u16 move, u8 slot) {
     PML_PkmSetMoveKeepPP(&pkm->base, move, slot);
 }
 
@@ -957,18 +958,18 @@ static void PML_PkmSetMoveKeepPP(BoxPkm *pkm, u16 move, u8 slot) {
     PML_PkmSetParam(pkm, PKM_PARAM_MOVE1_PP + slot, pp);
 }
 
-u16 PokeParty_LearnNextLevelMove(PartyPkm *pkm, u32 *index, HeapID heapId) {
+u16 PokemonParty_LearnNextLevelMove(PartyPkm *pkm, u32 *index, HeapID heapId) {
     u16 result = 0;
     LearnsetEntry *learnset =
         GFL_HeapAllocate(HEAPID_TAIL(heapId), LEARNSET_MAX * sizeof(LearnsetEntry), FALSE, "poke_tool.c", 1737);
-    u16 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    u32 form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-    u8 level = PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+    u16 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    u32 form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    u8 level = PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
 
     PML_LearnsetLvUpLoad(species, form, learnset);
     while (!LearnsetEntry_IsEnd(learnset[*index])) {
         if (LearnsetEntry_GetLevel(learnset[*index]) == level) {
-            result = PokeParty_LearnMove(pkm, LearnsetEntry_GetMove(learnset[*index]));
+            result = PokemonParty_LearnMove(pkm, LearnsetEntry_GetMove(learnset[*index]));
             if (result == LEARN_MOVE_FULL) {
                 result = LearnsetEntry_GetMove(learnset[*index]) | LEARN_MOVE_NO_SLOT;
                 (*index)++;
@@ -985,7 +986,7 @@ u16 PokeParty_LearnNextLevelMove(PartyPkm *pkm, u32 *index, HeapID heapId) {
     return result;
 }
 
-u32 PokeParty_GetLevel(PartyPkm *pkm) {
+u32 PokemonParty_GetLevel(PartyPkm *pkm) {
     return PML_PkmGetLevel(&pkm->base);
 }
 
@@ -996,7 +997,7 @@ u32 PML_PkmGetLevel(BoxPkm *pkm) {
     u32 exp = PML_PkmGetParam(pkm, PKM_PARAM_EXP, NULL);
 
     PML_PkmReEncrypt(pkm, wasEncrypted);
-    return CalcLevelByExp(species, form, exp);
+    return CalculationLevelByExp(species, form, exp);
 }
 
 BOOL IsTrainerOT(PartyPkm *pkm, PlayerInfo *player) {
@@ -1022,7 +1023,7 @@ BOOL PML_UtilCheckForeignOT(BoxPkm *pkm, PlayerInfo *playerInfo) {
 }
 
 // The level a Pokémon of the species has with the experience
-u32 CalcLevelByExp(u16 species, u16 form, u32 exp) {
+u32 CalculationLevelByExp(u16 species, u16 form, u32 exp) {
     u16 growthRate = PML_PersonalGetParam(PML_PersonalLoadBW2(species, form), PERSONAL_GROWTH_RATE);
     u16 level;
 
@@ -1051,7 +1052,7 @@ u32 PML_UtilGetPkmLvExp(u16 species, u16 form, u16 level) {
     return PML_GrowTableGetLvExp(PML_PersonalGetParamSingle(species, form, PERSONAL_GROWTH_RATE), level);
 }
 
-u32 PokeParty_GetNature(PartyPkm *pkm) {
+u32 PokemonParty_GetNature(PartyPkm *pkm) {
     return PML_PkmGetNature(&pkm->base);
 }
 
@@ -1061,24 +1062,24 @@ u32 PML_PkmGetNature(BoxPkm *pkm) {
     return nature;
 }
 
-void PokeParty_SetNature(PartyPkm *pkm, u32 nature) {
-    PokeParty_SetParam(pkm, PKM_PARAM_NATURE, nature);
-    PokeParty_RecalcStats(pkm);
+void PokemonParty_SetNature(PartyPkm *pkm, u32 nature) {
+    PokemonParty_SetParam(pkm, PKM_PARAM_NATURE, nature);
+    PokemonParty_RecalcStats(pkm);
 }
 
-void PokeParty_RecalcStats(PartyPkm *pkm) {
-    BOOL wasEncrypted = PokeParty_DecryptPkm(pkm);
+void PokemonParty_RecalcStats(PartyPkm *pkm) {
+    BOOL wasEncrypted = PokemonParty_DecryptPkm(pkm);
 
-    PokeParty_SetParam(pkm, PKM_PARAM_LEVEL, PokeParty_GetLevel(pkm));
+    PokemonParty_SetParam(pkm, PKM_PARAM_LEVEL, PokemonParty_GetLevel(pkm));
     PokemonParty_RecalcStatsCore(pkm);
-    PokeParty_EncryptPkm(pkm, wasEncrypted);
+    PokemonParty_EncryptPkm(pkm, wasEncrypted);
 }
 
-BoxPkm *PokeParty_GetBoxPkm(PartyPkm *pkm) {
+BoxPkm *PokemonParty_GetBoxPkm(PartyPkm *pkm) {
     return &pkm->base;
 }
 
-BoxPkm *PokeParty_ToBoxPkm(PartyPkm *pkm) {
+BoxPkm *PokemonParty_ToBoxPkm(PartyPkm *pkm) {
     return &pkm->base;
 }
 
@@ -1169,22 +1170,22 @@ u32 PML_GenPID(u32 id, u16 species, u16 form, u32 sex, u32 ability, u32 rare) {
 u8 getHiddenPowerType(PartyPkm *pkm) {
     u32 value = 0;
 
-    if (PokeParty_GetParam(pkm, PKM_PARAM_IV_HP, NULL) & 1) {
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_IV_HP, NULL) & 1) {
         value += 1;
     }
-    if (PokeParty_GetParam(pkm, PKM_PARAM_IV_ATTACK, NULL) & 1) {
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_IV_ATTACK, NULL) & 1) {
         value += 2;
     }
-    if (PokeParty_GetParam(pkm, PKM_PARAM_IV_DEFENSE, NULL) & 1) {
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_IV_DEFENSE, NULL) & 1) {
         value += 4;
     }
-    if (PokeParty_GetParam(pkm, PKM_PARAM_IV_SPEED, NULL) & 1) {
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_IV_SPEED, NULL) & 1) {
         value += 8;
     }
-    if (PokeParty_GetParam(pkm, PKM_PARAM_IV_SP_ATTACK, NULL) & 1) {
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_IV_SP_ATTACK, NULL) & 1) {
         value += 16;
     }
-    if (PokeParty_GetParam(pkm, PKM_PARAM_IV_SP_DEFENSE, NULL) & 1) {
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_IV_SP_DEFENSE, NULL) & 1) {
         value += 32;
     }
     value = value * 15 / 63;
@@ -1197,22 +1198,22 @@ u8 getHiddenPowerType(PartyPkm *pkm) {
 u32 getHiddenPowerBasePwr(PartyPkm *pkm) {
     u32 value = 0;
 
-    if ((PokeParty_GetParam(pkm, PKM_PARAM_IV_HP, NULL) & 3) > 1) {
+    if ((PokemonParty_GetParam(pkm, PKM_PARAM_IV_HP, NULL) & 3) > 1) {
         value += 1;
     }
-    if ((PokeParty_GetParam(pkm, PKM_PARAM_IV_ATTACK, NULL) & 3) > 1) {
+    if ((PokemonParty_GetParam(pkm, PKM_PARAM_IV_ATTACK, NULL) & 3) > 1) {
         value += 2;
     }
-    if ((PokeParty_GetParam(pkm, PKM_PARAM_IV_DEFENSE, NULL) & 3) > 1) {
+    if ((PokemonParty_GetParam(pkm, PKM_PARAM_IV_DEFENSE, NULL) & 3) > 1) {
         value += 4;
     }
-    if ((PokeParty_GetParam(pkm, PKM_PARAM_IV_SPEED, NULL) & 3) > 1) {
+    if ((PokemonParty_GetParam(pkm, PKM_PARAM_IV_SPEED, NULL) & 3) > 1) {
         value += 8;
     }
-    if ((PokeParty_GetParam(pkm, PKM_PARAM_IV_SP_ATTACK, NULL) & 3) > 1) {
+    if ((PokemonParty_GetParam(pkm, PKM_PARAM_IV_SP_ATTACK, NULL) & 3) > 1) {
         value += 16;
     }
-    if ((PokeParty_GetParam(pkm, PKM_PARAM_IV_SP_DEFENSE, NULL) & 3) > 1) {
+    if ((PokemonParty_GetParam(pkm, PKM_PARAM_IV_SP_DEFENSE, NULL) & 3) > 1) {
         value += 32;
     }
     return value * 40 / 63 + 30;
@@ -1237,9 +1238,9 @@ static BOOL isTMValidForPkm(u16 species, u16 form, s32 tm) {
 }
 
 // Whether the Pokémon can learn the move at moveIndex of the list of the tutors that teach for free
-BOOL PokeParty_CheckMoveTutorNormal(PartyPkm *pkm, u32 moveIndex) {
-    u16 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    u16 form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+BOOL PokemonParty_CheckMoveTutorNormal(PartyPkm *pkm, u32 moveIndex) {
+    u16 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    u16 form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
 
     return PML_UtilCheckMoveTutorNormal(species, form, moveIndex);
 }
@@ -1251,9 +1252,9 @@ static BOOL PML_UtilCheckMoveTutorNormal(u16 species, u16 form, s32 moveIndex) {
     return (PML_PersonalGetParamSingle(species, form, PERSONAL_TUTORS) & (1 << (moveIndex % 32))) != 0;
 }
 
-BOOL PokeParty_CheckMoveTutorPaid(PartyPkm *pkm, u32 moveIndex, u32 tutor) {
-    u16 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    u16 form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+BOOL PokemonParty_CheckMoveTutorPaid(PartyPkm *pkm, u32 moveIndex, u32 tutor) {
+    u16 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    u16 form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
 
     return PML_UtilCheckMoveTutorPaid(species, form, moveIndex, tutor);
 }
@@ -1272,7 +1273,7 @@ static BOOL PML_UtilCheckMoveTutorPaid(u16 species, u16 form, int moveIndex, u32
     return result;
 }
 
-BOOL PokeParty_CheckAnyRibbon(PartyPkm *pkm) {
+BOOL PokemonParty_CheckAnyRibbon(PartyPkm *pkm) {
     BOOL result;
     PkmBlockA *blockA;
     PkmBlockB *blockB;
@@ -1304,7 +1305,7 @@ static s8 isStatAdjustedForNature(u8 nature, u32 flavor) {
     return stat_nature_adjust[nature][flavor];
 }
 
-void PokeParty_SetHiddenAbil(PartyPkm *pkm, u32 species, u32 form) {
+void PokemonParty_SetHiddenAbil(PartyPkm *pkm, u32 species, u32 form) {
     PML_PkmSetHiddenAbil(&pkm->base, species, form);
 }
 
@@ -1350,50 +1351,50 @@ static void PokemonParty_RecalcStatsCore(PartyPkm *pkm) {
     int maxHP;
     int stat;
 
-    level = PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
-    oldMaxHP = PokeParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL);
-    hp = PokeParty_GetParam(pkm, PKM_PARAM_HP, NULL);
-    hpIV = PokeParty_GetParam(pkm, PKM_PARAM_IV_HP, NULL);
-    hpEV = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP, NULL);
-    atkIV = PokeParty_GetParam(pkm, PKM_PARAM_IV_ATTACK, NULL);
-    atkEV = PokeParty_GetParam(pkm, PKM_PARAM_EV_ATTACK, NULL);
-    defIV = PokeParty_GetParam(pkm, PKM_PARAM_IV_DEFENSE, NULL);
-    defEV = PokeParty_GetParam(pkm, PKM_PARAM_EV_DEFENSE, NULL);
-    speIV = PokeParty_GetParam(pkm, PKM_PARAM_IV_SPEED, NULL);
-    speEV = PokeParty_GetParam(pkm, PKM_PARAM_EV_SPEED, NULL);
-    spaIV = PokeParty_GetParam(pkm, PKM_PARAM_IV_SP_ATTACK, NULL);
-    spaEV = PokeParty_GetParam(pkm, PKM_PARAM_EV_SP_ATTACK, NULL);
-    spdIV = PokeParty_GetParam(pkm, PKM_PARAM_IV_SP_DEFENSE, NULL);
-    spdEV = PokeParty_GetParam(pkm, PKM_PARAM_EV_SP_DEFENSE, NULL);
-    form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-    species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    level = PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+    oldMaxHP = PokemonParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL);
+    hp = PokemonParty_GetParam(pkm, PKM_PARAM_HP, NULL);
+    hpIV = PokemonParty_GetParam(pkm, PKM_PARAM_IV_HP, NULL);
+    hpEV = PokemonParty_GetParam(pkm, PKM_PARAM_EV_HP, NULL);
+    atkIV = PokemonParty_GetParam(pkm, PKM_PARAM_IV_ATTACK, NULL);
+    atkEV = PokemonParty_GetParam(pkm, PKM_PARAM_EV_ATTACK, NULL);
+    defIV = PokemonParty_GetParam(pkm, PKM_PARAM_IV_DEFENSE, NULL);
+    defEV = PokemonParty_GetParam(pkm, PKM_PARAM_EV_DEFENSE, NULL);
+    speIV = PokemonParty_GetParam(pkm, PKM_PARAM_IV_SPEED, NULL);
+    speEV = PokemonParty_GetParam(pkm, PKM_PARAM_EV_SPEED, NULL);
+    spaIV = PokemonParty_GetParam(pkm, PKM_PARAM_IV_SP_ATTACK, NULL);
+    spaEV = PokemonParty_GetParam(pkm, PKM_PARAM_EV_SP_ATTACK, NULL);
+    spdIV = PokemonParty_GetParam(pkm, PKM_PARAM_IV_SP_DEFENSE, NULL);
+    spdEV = PokemonParty_GetParam(pkm, PKM_PARAM_EV_SP_DEFENSE, NULL);
+    form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
     personal = PML_PersonalLoadBW2(species, form);
     if (species == SPECIES_SHEDINJA) {
         maxHP = 1;
     } else {
         maxHP = (2 * personal->hp + hpIV + hpEV / 4) * level / 100 + level + 10;
     }
-    PokeParty_SetParam(pkm, PKM_PARAM_MAX_HP, maxHP);
+    PokemonParty_SetParam(pkm, PKM_PARAM_MAX_HP, maxHP);
 
     stat = (2 * personal->attack + atkIV + atkEV / 4) * level / 100 + 5;
-    stat = adjustStatForNature(PokeParty_GetNature(pkm), stat, 1);
-    PokeParty_SetParam(pkm, PKM_PARAM_ATTACK, stat);
+    stat = adjustStatForNature(PokemonParty_GetNature(pkm), stat, 1);
+    PokemonParty_SetParam(pkm, PKM_PARAM_ATTACK, stat);
 
     stat = (2 * personal->defense + defIV + defEV / 4) * level / 100 + 5;
-    stat = adjustStatForNature(PokeParty_GetNature(pkm), stat, 2);
-    PokeParty_SetParam(pkm, PKM_PARAM_DEFENSE, stat);
+    stat = adjustStatForNature(PokemonParty_GetNature(pkm), stat, 2);
+    PokemonParty_SetParam(pkm, PKM_PARAM_DEFENSE, stat);
 
     stat = (2 * personal->speed + speIV + speEV / 4) * level / 100 + 5;
-    stat = adjustStatForNature(PokeParty_GetNature(pkm), stat, 5);
-    PokeParty_SetParam(pkm, PKM_PARAM_SPEED, stat);
+    stat = adjustStatForNature(PokemonParty_GetNature(pkm), stat, 5);
+    PokemonParty_SetParam(pkm, PKM_PARAM_SPEED, stat);
 
-    stat = (2 * personal->spAttack + spaIV + spaEV / 4) * level / 100 + 5;
-    stat = adjustStatForNature(PokeParty_GetNature(pkm), stat, 3);
-    PokeParty_SetParam(pkm, PKM_PARAM_SP_ATTACK, stat);
+    stat = (2 * personal->specialAttack + spaIV + spaEV / 4) * level / 100 + 5;
+    stat = adjustStatForNature(PokemonParty_GetNature(pkm), stat, 3);
+    PokemonParty_SetParam(pkm, PKM_PARAM_SP_ATTACK, stat);
 
-    stat = (2 * personal->spDefense + spdIV + spdEV / 4) * level / 100 + 5;
-    stat = adjustStatForNature(PokeParty_GetNature(pkm), stat, 4);
-    PokeParty_SetParam(pkm, PKM_PARAM_SP_DEFENSE, stat);
+    stat = (2 * personal->specialDefense + spdIV + spdEV / 4) * level / 100 + 5;
+    stat = adjustStatForNature(PokemonParty_GetNature(pkm), stat, 4);
+    PokemonParty_SetParam(pkm, PKM_PARAM_SP_DEFENSE, stat);
 
     if (hp != 0 || oldMaxHP == 0) {
         if (species == SPECIES_SHEDINJA) {
@@ -1413,7 +1414,7 @@ static void PokemonParty_RecalcStatsCore(PartyPkm *pkm) {
         }
     }
     if (hp != 0) {
-        PokeParty_SetParam(pkm, PKM_PARAM_HP, hp);
+        PokemonParty_SetParam(pkm, PKM_PARAM_HP, hp);
     }
 }
 
@@ -1482,7 +1483,7 @@ static u32 PokemonParty_GetParamCore(PartyPkm *pkm, PkmField field, void *buffer
     case PKM_PARAM_SP_DEFENSE:
         return pkm->spd;
     case PKM_PARAM_MAIL:
-        copyMailMsg(&pkm->mail, buffer);
+        copyMailMessage(&pkm->mail, buffer);
         return TRUE;
     case PKM_PARAM_UNKA8:
         return TRUE;
@@ -1538,7 +1539,7 @@ static u32 PML_PkmGetParamCore(BoxPkm *pkm, PkmField field, void *buffer) {
         }
         break;
     case PKM_PARAM_LEVEL:
-        result = CalcLevelByExp(blockA->species, blockB->form, blockA->exp);
+        result = CalculationLevelByExp(blockA->species, blockB->form, blockA->exp);
         break;
     case PKM_PARAM_SPECIES:
         if (pkm->badEgg) {
@@ -1747,21 +1748,21 @@ static u32 PML_PkmGetParamCore(BoxPkm *pkm, PkmField field, void *buffer) {
         result = blockB->hiddenAbility;
         break;
     case PKM_PARAM_N_POKEMON:
-        result = blockB->nPoke;
+        result = blockB->nPokemon;
         break;
     case PKM_PARAM_SPARE_WORD:
         result = blockB->spareWord;
         break;
     case PKM_PARAM_NICKNAME:
         if (pkm->badEgg) {
-            GFL_MsgDataLoadStrbuf(g_PMLSpeciesNamesResident, SpeciesNames_Text_BadEgg, buffer);
+            GFL_MessageDataLoadStringBuffer(g_PMLSpeciesNamesResident, SpeciesNames_Text_BadEgg, buffer);
         } else {
-            GFL_StrBufLoadString(buffer, blockC->nickname);
+            GFL_StringBufLoadString(buffer, blockC->nickname);
         }
         break;
     case PKM_PARAM_NICKNAME_RAW:
         if (pkm->badEgg) {
-            GFL_MsgDataLoadRawStr(g_PMLSpeciesNamesResident, SpeciesNames_Text_BadEgg, buffer, 11);
+            GFL_MessageDataLoadRawString(g_PMLSpeciesNamesResident, SpeciesNames_Text_BadEgg, buffer, 11);
         } else {
             wcharsncpy(blockC->nickname, buffer, 11);
         }
@@ -1796,7 +1797,7 @@ static u32 PML_PkmGetParamCore(BoxPkm *pkm, PkmField field, void *buffer) {
         result = (blockC->ribbons & (bit << (field - PKM_PARAM_RIBBON_G4_COOL))) != 0;
         break;
     case PKM_PARAM_OT_NAME:
-        GFL_StrBufLoadString(buffer, blockD->otName);
+        GFL_StringBufLoadString(buffer, blockD->otName);
         break;
     case PKM_PARAM_OT_NAME_RAW:
         wcharsncpy(blockD->otName, buffer, 8);
@@ -1904,7 +1905,7 @@ static void PokemonParty_SetParamCore(PartyPkm *pkm, PkmField field, u32 value) 
         pkm->spd = value;
         break;
     case PKM_PARAM_MAIL:
-        copyMailMsg((const MailData *)value, &pkm->mail);
+        copyMailMessage((const MailData *)value, &pkm->mail);
         break;
     default:
         PML_PkmSetParamCore(&pkm->base, field, value);
@@ -2203,13 +2204,13 @@ static void PML_PkmSetParamCore(BoxPkm *pkm, PkmField field, u32 value) {
         blockB->hiddenAbility = value;
         break;
     case PKM_PARAM_N_POKEMON:
-        blockB->nPoke = value;
+        blockB->nPokemon = value;
         break;
     case PKM_PARAM_SPARE_WORD:
         blockB->spareWord = value;
         break;
     case PKM_PARAM_NICKNAME:
-        GFL_StrBufStoreString((const StrBuf *)value, blockC->nickname, 11);
+        GFL_StringBufStoreString((const StrBuf *)value, blockC->nickname, 11);
         blockB->isNicknamed = PML_PkmIsNicknamed(pkm);
         break;
     case PKM_PARAM_NICKNAME_RAW:
@@ -2217,7 +2218,7 @@ static void PML_PkmSetParamCore(BoxPkm *pkm, PkmField field, u32 value) {
         blockB->isNicknamed = PML_PkmIsNicknamed(pkm);
         break;
     case PKM_PARAM_NICKNAME_KEEP_FLAG:
-        GFL_StrBufStoreString((const StrBuf *)value, blockC->nickname, 11);
+        GFL_StringBufStoreString((const StrBuf *)value, blockC->nickname, 11);
         break;
     case PKM_PARAM_NICKNAME_RAW_KEEP_FLAG:
         wcharsncpy((const u16 *)value, blockC->nickname, 11);
@@ -2257,7 +2258,7 @@ static void PML_PkmSetParamCore(BoxPkm *pkm, PkmField field, u32 value) {
         }
         break;
     case PKM_PARAM_OT_NAME:
-        GFL_StrBufStoreString((const StrBuf *)value, blockD->otName, 8);
+        GFL_StringBufStoreString((const StrBuf *)value, blockD->otName, 8);
         break;
     case PKM_PARAM_OT_NAME_RAW:
         wcharsncpy((const u16 *)value, blockD->otName, 8);
@@ -2451,7 +2452,8 @@ static BOOL PML_PkmIsNicknamed(BoxPkm *pkm) {
     PkmBlockA *blockA = PML_PkmGetParamBlockCore(pkm, pkm->pid, 0);
     PkmBlockC *blockC = PML_PkmGetParamBlockCore(pkm, pkm->pid, 2);
 
-    GFL_MsgDataLoadRawStr(g_PMLSpeciesNamesResident, blockA->species, g_PMLPkmStringTemp, NELEMS(g_PMLPkmStringTemp));
+    GFL_MessageDataLoadRawString(g_PMLSpeciesNamesResident, blockA->species, g_PMLPkmStringTemp,
+                                 NELEMS(g_PMLPkmStringTemp));
     if (!wcharscmp(g_PMLPkmStringTemp, blockC->nickname)) {
         result = TRUE;
     }
@@ -2482,17 +2484,17 @@ s8 statAffectedByNature(u8 nature, unsigned int stat) {
 }
 
 void setNicknameToNick(PartyPkm *pkm) {
-    setNameToNick(PokeParty_GetBoxPkm(pkm));
+    setNameToNick(PokemonParty_GetBoxPkm(pkm));
 }
 
 static void setNameToNick(BoxPkm *pkm) {
-    GFL_MsgDataLoadRawStr(g_PMLSpeciesNamesResident, PML_PkmGetParam(pkm, PKM_PARAM_SPECIES, NULL), g_PMLPkmStringTemp,
-                          NELEMS(g_PMLPkmStringTemp));
+    GFL_MessageDataLoadRawString(g_PMLSpeciesNamesResident, PML_PkmGetParam(pkm, PKM_PARAM_SPECIES, NULL),
+                                 g_PMLPkmStringTemp, NELEMS(g_PMLPkmStringTemp));
     PML_PkmSetParam(pkm, PKM_PARAM_NICKNAME_RAW, (u32)g_PMLPkmStringTemp);
 }
 
 static void PML_GrowTableRead(u32 growthRate, u32 *dest) {
-    GFL_ArcSysRead(dest, ARCID_GROWTBL, growthRate);
+    GFL_ArcSystemRead(dest, ARCID_GROWTBL, growthRate);
 }
 
 static u32 PML_GrowTableGetLvExp(u32 growthRate, u32 level) {
@@ -2566,11 +2568,11 @@ u32 PML_PersonalGetParamSingle(u16 species, u16 form, u32 param) {
 }
 
 void setLevel(PartyPkm *pkm, u32 level) {
-    u32 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    u32 form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    u32 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    u32 form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
 
-    PokeParty_SetParam(pkm, PKM_PARAM_EXP, PML_UtilGetPkmLvExp(species, form, level));
-    PokeParty_RecalcStats(pkm);
+    PokemonParty_SetParam(pkm, PKM_PARAM_EXP, PML_UtilGetPkmLvExp(species, form, level));
+    PokemonParty_RecalcStats(pkm);
 }
 
 void copyPartyPkm(const PartyPkm *src, PartyPkm *dest) {

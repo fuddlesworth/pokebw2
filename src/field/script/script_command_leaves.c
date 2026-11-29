@@ -37,7 +37,7 @@
 #include "tournament/world_tournament/world_tournament.h"
 
 // clang-format off
-const WbtTournamentInfo PWT_TOURNAMENT_INFO[15] = {
+const WorldTournamentTournamentInfo PWT_TOURNAMENT_INFO[15] = {
     { WorldTournamentParty_Text_ChampionsTournament, 17, 2, 1, 2, { 0, 0, 0, 0 } },
     { WorldTournamentParty_Text_TypeExpertTournament, 0, 2, 2, 2, { 2, 2, 3, 3 } },
     { WorldTournamentParty_Text_DownloadTournament, 29, 1, 4, 0, { 2, 2, 3, 3 } },
@@ -92,7 +92,7 @@ void LeavesEffect_Start(LeavesEffectArgs *args) {
     ArcTool *arc;
     FieldG3DObjResourceRequest request;
 
-    FieldPlayer_GetWPos(args->player, &position);
+    FieldPlayer_GetWPosition(args->player, &position);
     sys = FieldEffects_GetFieldMapData(effects);
     arc = FieldEffects_GetArc(effects);
     FieldG3DObjResourceRequest_Clear(&request);
@@ -102,8 +102,8 @@ void LeavesEffect_Start(LeavesEffectArgs *args) {
     work->sys = sys;
     work->resourceGroup = FieldG3DObjSystem_AddResourceGroup(sys, &request, FALSE);
     work->obj = FieldG3DObjSystem_AddObj(sys, work->resourceGroup, 0, &position);
-    GFL_SndSEPlay(SEQ_SE_OCHIBA_01);
-    GFL_TCBMgrAddTask(tcbManager, LeavesEffect_UpdateTCB, work, 0);
+    GFL_SoundSEPlay(SEQ_SE_OCHIBA_01);
+    GFL_TCBManagerAddTask(tcbManager, LeavesEffect_UpdateTCB, work, 0);
 }
 
 void LeavesEffect_UpdateTCB(TCB *tcb, void *data) {
@@ -117,7 +117,7 @@ void LeavesEffect_UpdateTCB(TCB *tcb, void *data) {
     }
 }
 
-const WbtTournamentInfo *GetPWTTournamentInfo(s32 tournament) {
+const WorldTournamentTournamentInfo *GetPWTTournamentInfo(s32 tournament) {
     if (tournament == 0 || tournament >= 16) {
         tournament = 4;
     }
@@ -126,16 +126,16 @@ const WbtTournamentInfo *GetPWTTournamentInfo(s32 tournament) {
 
 void LoadPWTTournamentTypeText(HeapID heapId, u32 tournament, StrBuf *stringBuffer) {
     u16 name = GetPWTTournamentInfo(tournament)->name;
-    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_PARTY, heapId);
+    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_PARTY, heapId);
 
     if (msgData != NULL) {
-        GFL_MsgDataLoadStrbuf(msgData, name, stringBuffer);
-        GFL_MsgDataFree(msgData);
+        GFL_MessageDataLoadStringBuffer(msgData, name, stringBuffer);
+        GFL_MessageDataFree(msgData);
     }
 }
 
-u8 GetPWTSeason(const WbtSystem *wbt) {
-    return wbt->season;
+u8 GetPWTSeason(const WbtSystem *worldTournament) {
+    return worldTournament->season;
 }
 
 BOOL ScriptCommand_Leaves_PokemonDexCheckHabitatList(VM *vm, FieldScriptEnv *env) {
@@ -159,7 +159,7 @@ BOOL ScriptCommand_Leaves_PokemonDexCheckHabitatList(VM *vm, FieldScriptEnv *env
     time = ScriptReadAny(vm, env);
     caught = ScriptReadAny(vm, env);
     result = ScriptReadVar(vm, env);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_HABITAT, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_HABITAT, heapId);
     MI_CpuFill8(&list, 0, sizeof(HabitatList));
     for (i = 0; i < 57; i++) {
         header = &HABITAT_LIST_HEADERS[i];
@@ -185,9 +185,9 @@ BOOL CheckHabitatList(const HabitatList *list, PokeDexSave *pokedex, u8 time, u3
         }
         if (found[time] >= 1) {
             if (caught == TRUE) {
-                registered = PokeDex_IsCaught(pokedex, list->entries[i].species);
+                registered = PokemonDex_IsCaught(pokedex, list->entries[i].species);
             } else {
-                registered = PokeDex_IsSeen(pokedex, list->entries[i].species);
+                registered = PokemonDex_IsSeen(pokedex, list->entries[i].species);
             }
             if (!registered) {
                 return FALSE;
@@ -208,11 +208,11 @@ BOOL ScriptCommand_Leaves_KeyInfoGetMyCityProgress(VM *vm, FieldScriptEnv *env) 
 }
 
 BOOL ScriptCommand_Leaves_WorldTournamentIsTrainerBeaten(VM *vm, FieldScriptEnv *env) {
-    WbtSave *block = GameData_GetWbtSave(FieldScriptEnv_GetGameData(env));
+    WbtSave *block = GameData_GetWorldTournamentSave(FieldScriptEnv_GetGameData(env));
     u16 index = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
 
-    *result = WbtSave_IsTrainerBeaten(block, index);
+    *result = WorldTournamentSave_IsTrainerBeaten(block, index);
     return FALSE;
 }
 
@@ -255,7 +255,7 @@ BOOL ScriptCommand_Leaves_MarkPartnerCandidate(VM *vm, FieldScriptEnv *env) {
     gameData = GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env));
     unityTower = GameData_GetUnityTowerSave(gameData);
     visitor = ScriptReadAny(vm, env);
-    index = Scrcmd_GetPartnerCandidateHistoryIndex(unityTower, visitor);
+    index = ScriptCommand_GetPartnerCandidateHistoryIndex(unityTower, visitor);
     if (index != UNITY_TOWER_HISTORY_INDEX_NONE) {
         UnityTower_SetVisitorParam(getUnityTower_SurveySaveBlkAddrress(GameData_GetSaveControl(gameData)), index,
                                    UNITY_TOWER_VISITOR_PARAM_SCRIPT_FLAG, TRUE);
@@ -276,7 +276,7 @@ BOOL ScriptCommand_Leaves_UnityTowerGetVisitorParam(VM *vm, FieldScriptEnv *env)
     visitor = ScriptReadAny(vm, env);
     result = ScriptReadVar(vm, env);
     *result = FALSE;
-    index = Scrcmd_GetPartnerCandidateHistoryIndex(unityTower, visitor);
+    index = ScriptCommand_GetPartnerCandidateHistoryIndex(unityTower, visitor);
     if (index != UNITY_TOWER_HISTORY_INDEX_NONE &&
         (u8)UnityTower_GetVisitorParam(getUnityTower_SurveySaveBlkAddrress(GameData_GetSaveControl(gameData)), index,
                                        UNITY_TOWER_VISITOR_PARAM_SCRIPT_FLAG)) {
@@ -332,7 +332,7 @@ BOOL ScriptCommand_Leaves_UnityTowerSetFloor(VM *vm, FieldScriptEnv *env) {
     gsys = FieldScriptEnv_GetGameSystem(env);
     floor = ScriptReadAny(vm, env);
     value = ScriptReadAny(vm, env);
-    Scrcmd_FillPartnerCandidates(gsys, floor, value);
+    ScriptCommand_FillPartnerCandidates(gsys, floor, value);
     return FALSE;
 }
 
@@ -352,7 +352,7 @@ BOOL ScriptCommand_Leaves_UnityTowerInitVisitorMessage(VM *vm, FieldScriptEnv *e
     index = ScriptReadAny(vm, env);
     param = VM_Read16(vm);
     result = ScriptReadVar(vm, env);
-    *result = Scrcmd_GetPartnerGreetingMessage(wordSet, gsys, save, index, param);
+    *result = ScriptCommand_GetPartnerGreetingMessage(wordSet, gsys, save, index, param);
     return FALSE;
 }
 
@@ -373,7 +373,7 @@ void DiscoverInitialMedalsCore(MedalBox *p_medal_box, HeapID heapId) {
     MedalData medals[MEDAL_COUNT];
 
     GFL_ASSERT(p_medal_box);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_MEDAL_DEF, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_MEDAL_DEF, heapId);
     GFL_ArcToolReadRange(arc, 0, 0, sizeof(medals), medals);
     RTC_GetCachedDate(&date);
     for (i = 0; i < MEDAL_COUNT; i++) {
@@ -401,21 +401,21 @@ void CheckResetKeldeoOrdinaryForme(GameSystem *gsys) {
 
     gameData = GSYS_GetGameData(gsys);
     party = GameData_GetParty(gameData);
-    count = PokeParty_GetPkmCount(party);
+    count = PokemonParty_GetPkmCount(party);
     index = 0;
     while (index < count) {
-        pkm = PokeParty_GetPkm(party, index);
-        move = PokeParty_GetParam(pkm, (PkmField)PKM_PARAM_SPECIES, NULL);
+        pkm = PokemonParty_GetPkm(party, index);
+        move = PokemonParty_GetParam(pkm, (PkmField)PKM_PARAM_SPECIES, NULL);
         species = (u16)move;
-        if (PokeParty_GetParam(pkm, (PkmField)PKM_PARAM_IS_EGG, NULL) == 0 && species == SPECIES_KELDEO &&
-            PokeParty_GetParam(pkm, (PkmField)PKM_PARAM_FORM, NULL) == 1) {
+        if (PokemonParty_GetParam(pkm, (PkmField)PKM_PARAM_IS_EGG, NULL) == 0 && species == SPECIES_KELDEO &&
+            PokemonParty_GetParam(pkm, (PkmField)PKM_PARAM_FORM, NULL) == 1) {
             for (moveIndex = 0; moveIndex < 4; moveIndex++) {
-                if (PokeParty_GetParam(pkm, (PkmField)(PKM_PARAM_MOVE1 + moveIndex), NULL) == MOVE_SECRET_SWORD) {
+                if (PokemonParty_GetParam(pkm, (PkmField)(PKM_PARAM_MOVE1 + moveIndex), NULL) == MOVE_SECRET_SWORD) {
                     break;
                 }
             }
             if (moveIndex == 4) {
-                PokeParty_ChangeForme(pkm, 0);
+                PokemonParty_ChangeForme(pkm, 0);
             }
         }
         if (species > SPECIES_GENESECT) {

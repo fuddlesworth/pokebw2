@@ -48,7 +48,7 @@ BOOL ScriptCommand_ActorMove_ActorMoveToHeight(VM *vm, FieldScriptEnv *env) {
     data->frames = frames;
     data->frame = 0;
     actor = FindFieldActor(Field_GetActorSystem(GSYS_GetField(gsys)), actorId);
-    CopyActorWPos(actor, &data->pos);
+    CopyActorWPosition(actor, &data->pos);
     data->actor = actor;
     SetActorMovementFlag(actor, ACTOR_MOVEMENT_FLAG_HIDE_SHADOW);
     // The height is in half tiles
@@ -87,7 +87,7 @@ BOOL ScriptCommand_ActorMove_ActorHoldPosition(VM *vm, FieldScriptEnv *env) {
     data = GameEvent_GetData(event);
     data->frame = 0;
     actor = FindFieldActor(Field_GetActorSystem(GSYS_GetField(gsys)), actorId);
-    CopyActorWPos(actor, &data->pos);
+    CopyActorWPosition(actor, &data->pos);
     data->actor = actor;
     ScriptWork_CallEvent(work, event);
     return TRUE;

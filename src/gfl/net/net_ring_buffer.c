@@ -11,7 +11,7 @@ void NetRingBuff_Init(NetRingBuff *ring, u8 *pDataArea, int size) {
     ring->pDataArea = pDataArea;
     ring->size = (s16)size;
     ring->startPos = 0;
-    ring->endPos = 0;
+    ring->endPosition = 0;
 }
 
 void NetRingBuff_Write(NetRingBuff *ring, const u8 *pDataArea, int size) {
@@ -23,11 +23,11 @@ void NetRingBuff_Write(NetRingBuff *ring, const u8 *pDataArea, int size) {
         return;
     }
     j = 0;
-    for (i = ring->endPos; i < ring->endPos + size; i++, j++) {
+    for (i = ring->endPosition; i < ring->endPosition + size; i++, j++) {
         GFL_ASSERT(pDataArea);
         ring->pDataArea[NetRingBuff_WrapPosition(ring, i)] = pDataArea[j];
     }
-    ring->endPos = NetRingBuff_WrapPosition(ring, i);
+    ring->endPosition = NetRingBuff_WrapPosition(ring, i);
 }
 
 int NetRingBuff_Read(NetRingBuff *ring, u8 *dest, int size, int max) {
@@ -58,7 +58,7 @@ static int NetRingBuff_Peek(NetRingBuff *ring, u8 *dest, int size, int max) {
     int j = 0;
 
     for (i = ring->startPos; i < ring->startPos + size; i++) {
-        if (ring->endPos == NetRingBuff_WrapPosition(ring, i) || j == max) {
+        if (ring->endPosition == NetRingBuff_WrapPosition(ring, i) || j == max) {
             return j;
         }
         dest[j] = ring->pDataArea[NetRingBuff_WrapPosition(ring, i)];
@@ -69,10 +69,10 @@ static int NetRingBuff_Peek(NetRingBuff *ring, u8 *dest, int size, int max) {
 
 // The bytes written but not read
 int NetRingBuff_GetUsedSize(NetRingBuff *ring) {
-    if (ring->startPos > ring->endPos) {
-        return ring->size + ring->endPos - ring->startPos;
+    if (ring->startPos > ring->endPosition) {
+        return ring->size + ring->endPosition - ring->startPos;
     }
-    return ring->endPos - ring->startPos;
+    return ring->endPosition - ring->startPos;
 }
 
 // The bytes that can be written
@@ -87,10 +87,10 @@ static int NetRingBuff_WrapPosition(NetRingBuff *ring, int pos) {
 static int NetRingBuff_CalculationFreeSize(NetRingBuff *ring) {
     int end;
 
-    if (ring->startPos > ring->endPos) {
-        end = ring->size + ring->endPos;
+    if (ring->startPos > ring->endPosition) {
+        end = ring->size + ring->endPosition;
     } else {
-        end = ring->endPos;
+        end = ring->endPosition;
     }
     end -= ring->startPos;
     return ring->size - end;

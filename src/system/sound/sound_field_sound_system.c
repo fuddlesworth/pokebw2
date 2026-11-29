@@ -16,7 +16,7 @@
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except FieldSound_IsSongListed,
 // FieldSound_IsSequenceDataLoaded, FieldSound_CanPlaySequenceWhileLoading, FieldSound_GetLastQueuedCommand,
 // FieldSound_SetCommandFadeIn and the other FieldSound_SetCommand<Kind> functions (FieldSound_SetCommand is swan's),
-// FieldSound_IsBGMChanging, FieldSound_IsPopDone, FieldSnd_RingRingtone, FieldSnd_StopRingtone and
+// FieldSound_IsBGMChanging, FieldSound_IsPopDone, FieldSound_RingRingtone, FieldSound_StopRingtone and
 // FIELD_SOUND_STATE_ALLOWS_COMMAND. The state values are swan's; the type names follow the repo's FieldSound (swan's
 // FieldSoundSystem), and the field names and size macros are ours
 
@@ -233,7 +233,7 @@ void FieldSound_Free(FieldSound *fieldSound) {
     GFL_HeapFree(fieldSound);
 }
 
-u32 FieldSnd_BGMGetStackIndex(FieldSound *fieldSound) {
+u32 FieldSound_BGMGetStackIndex(FieldSound *fieldSound) {
     int index = fieldSound->bgmStackCount;
     FieldSoundCommand command;
 
@@ -299,7 +299,7 @@ BOOL FieldSound_IsBGMChanging(FieldSound *fieldSound) {
     return FALSE;
 }
 
-BOOL FieldSnd_IsBusy(FieldSound *fieldSound) {
+BOOL FieldSound_IsBusy(FieldSound *fieldSound) {
     if (!FieldSound_HasQueuedCommand(fieldSound) && fieldSound->command == FIELD_SOUND_COMMAND_NULL) {
         return FALSE;
     }
@@ -339,53 +339,53 @@ void FieldSound_Release(FieldSound *fieldSound, GameData *gameData) {
     FieldSound_ReleaseCore(fieldSound, gameData);
 }
 
-void FieldSnd_SetPlayerVolumeFade(FieldSound *fieldSound, u8 volume, u8 duration) {
+void FieldSound_SetPlayerVolumeFade(FieldSound *fieldSound, u8 volume, u8 duration) {
     PlayerVolumeFader_SetFade(fieldSound->volumeFader, volume, duration);
 }
 
-void FieldSnd_RingRingtone(FieldSound *fieldSound) {
+void FieldSound_RingRingtone(FieldSound *fieldSound) {
     RingtoneSystem_Ring(fieldSound->ringtone);
 }
 
-void FieldSnd_StopRingtone(FieldSound *fieldSound) {
+void FieldSound_StopRingtone(FieldSound *fieldSound) {
     RingtoneSystem_Stop(fieldSound->ringtone);
 }
 
-void FieldSnd_PlayAmbience(FieldSound *fieldSound, u32 se) {
+void FieldSound_PlayAmbience(FieldSound *fieldSound, u32 se) {
     if (!FieldAmbience_CheckSoundID(se)) {
-        GFL_SndSEPlay(se);
+        GFL_SoundSEPlay(se);
         return;
     }
 
     if (FieldAmbience_IsLooped(se)) {
-        int index = GFL_SndSeqGetPlayerIndex(se) - 1;
+        int index = GFL_SoundSequenceGetPlayerIndex(se) - 1;
 
         fieldSound->ambienceSE[index] = se;
         fieldSound->ambienceVolume[index] = FIELD_SOUND_AMBIENCE_VOLUME_DEFAULT;
     }
     if (fieldSound->ambienceStopFlags == 0) {
-        GFL_SndSEPlay(se);
+        GFL_SoundSEPlay(se);
     }
 }
 
-void FieldSnd_PlayAmbienceEx(FieldSound *fieldSound, u32 se, u32 volume) {
+void FieldSound_PlayAmbienceEx(FieldSound *fieldSound, u32 se, u32 volume) {
     if (!FieldAmbience_CheckSoundID(se)) {
-        GFL_SndSEPlay(se);
+        GFL_SoundSEPlay(se);
         return;
     }
 
     if (FieldAmbience_IsLooped(se)) {
-        int index = GFL_SndSeqGetPlayerIndex(se) - 1;
+        int index = GFL_SoundSequenceGetPlayerIndex(se) - 1;
 
         fieldSound->ambienceSE[index] = se;
         fieldSound->ambienceVolume[index] = volume;
     }
     if (fieldSound->ambienceStopFlags == 0) {
-        GFL_SndSEPlayEx(se, volume);
+        GFL_SoundSEPlayEx(se, volume);
     }
 }
 
-void FieldSnd_SetAmbienceVolume(FieldSound *fieldSound, u32 se, u16 volume) {
+void FieldSound_SetAmbienceVolume(FieldSound *fieldSound, u32 se, u16 volume) {
     int i;
 
     if (!FieldAmbience_CheckSoundID(se)) {
@@ -394,18 +394,18 @@ void FieldSnd_SetAmbienceVolume(FieldSound *fieldSound, u32 se, u16 volume) {
 
     for (i = 0; i < FIELD_SOUND_AMBIENCE_PLAYER_MAX; i++) {
         if (se == fieldSound->ambienceSE[i]) {
-            GFL_SndPlayerSetVolume(i + 1, volume);
+            GFL_SoundPlayerSetVolume(i + 1, volume);
             fieldSound->ambienceVolume[i] = volume;
             return;
         }
     }
 }
 
-void FieldSnd_StopAmbience(FieldSound *fieldSound, u32 se) {
-    int player = GFL_SndSeqGetPlayerIndex(se);
+void FieldSound_StopAmbience(FieldSound *fieldSound, u32 se) {
+    int player = GFL_SoundSequenceGetPlayerIndex(se);
 
     if (!FieldAmbience_CheckSoundID(se)) {
-        GFL_SndPlayerStop(player);
+        GFL_SoundPlayerStop(player);
         return;
     }
 
@@ -413,23 +413,23 @@ void FieldSnd_StopAmbience(FieldSound *fieldSound, u32 se) {
         fieldSound->ambienceSE[player - 1] = FIELD_SOUND_AMBIENCE_NONE;
         fieldSound->ambienceVolume[player - 1] = FIELD_SOUND_AMBIENCE_VOLUME_DEFAULT;
     }
-    GFL_SndPlayerStop(player);
+    GFL_SoundPlayerStop(player);
 }
 
-void FieldSnd_StopAmbienceAll(FieldSound *fieldSound, u32 flags) {
+void FieldSound_StopAmbienceAll(FieldSound *fieldSound, u32 flags) {
     int i;
 
     if (fieldSound->ambienceStopFlags == 0) {
         for (i = 0; i < FIELD_SOUND_AMBIENCE_PLAYER_MAX; i++) {
             if (fieldSound->ambienceSE[i] != FIELD_SOUND_AMBIENCE_NONE) {
-                GFL_SndPlayerStop(i + 1);
+                GFL_SoundPlayerStop(i + 1);
             }
         }
     }
     fieldSound->ambienceStopFlags |= flags;
 }
 
-void FieldSnd_ResumeAmbience(FieldSound *fieldSound, u32 flags) {
+void FieldSound_ResumeAmbience(FieldSound *fieldSound, u32 flags) {
     int i;
 
     if (!(fieldSound->ambienceStopFlags & flags)) {
@@ -444,9 +444,9 @@ void FieldSnd_ResumeAmbience(FieldSound *fieldSound, u32 flags) {
     for (i = 0; i < FIELD_SOUND_AMBIENCE_PLAYER_MAX; i++) {
         if (fieldSound->ambienceSE[i] != FIELD_SOUND_AMBIENCE_NONE) {
             if (fieldSound->ambienceVolume[i] == FIELD_SOUND_AMBIENCE_VOLUME_DEFAULT) {
-                GFL_SndSEPlay(fieldSound->ambienceSE[i]);
+                GFL_SoundSEPlay(fieldSound->ambienceSE[i]);
             } else {
-                GFL_SndSEPlayEx(fieldSound->ambienceSE[i], fieldSound->ambienceVolume[i]);
+                GFL_SoundSEPlayEx(fieldSound->ambienceSE[i], fieldSound->ambienceVolume[i]);
             }
         }
     }
@@ -528,7 +528,7 @@ static void FieldSound_ReleaseCore(FieldSound *fieldSound, GameData *gameData) {
     while (fieldSound->bgmStackCount != 0) {
         FieldSound_BGMPop(fieldSound);
     }
-    GFL_SndBGMStopImmediate();
+    GFL_SoundBGMStopImmediate();
     FieldSound_Reset(fieldSound, gameData);
 }
 
@@ -840,7 +840,7 @@ static void FieldSound_Exec_Idle(FieldSound *fieldSound) {
 }
 
 static void FieldSound_Exec_FadeOut(FieldSound *fieldSound) {
-    if (GFL_SndBGMIsFading()) {
+    if (GFL_SoundBGMIsFading()) {
         return;
     }
     FieldSound_SetState(fieldSound, FIELD_SOUND_STATE_IDLE);
@@ -848,7 +848,7 @@ static void FieldSound_Exec_FadeOut(FieldSound *fieldSound) {
 }
 
 static void FieldSound_Exec_FadeIn(FieldSound *fieldSound) {
-    if (GFL_SndBGMIsFading()) {
+    if (GFL_SoundBGMIsFading()) {
         return;
     }
     FieldSound_SetState(fieldSound, FIELD_SOUND_STATE_PLAYING);
@@ -856,7 +856,7 @@ static void FieldSound_Exec_FadeIn(FieldSound *fieldSound) {
 }
 
 static void FieldSound_Exec_Push(FieldSound *fieldSound) {
-    if (GFL_SndBGMIsFading()) {
+    if (GFL_SoundBGMIsFading()) {
         return;
     }
     FieldSound_BGMPush(fieldSound);
@@ -865,7 +865,7 @@ static void FieldSound_Exec_Push(FieldSound *fieldSound) {
 }
 
 static void FieldSound_Exec_Pop(FieldSound *fieldSound) {
-    if (GFL_SndBGMIsFading()) {
+    if (GFL_SoundBGMIsFading()) {
         return;
     }
     FieldSound_BGMPop(fieldSound);
@@ -874,7 +874,7 @@ static void FieldSound_Exec_Pop(FieldSound *fieldSound) {
 }
 
 static void FieldSound_Exec_PopFinish(FieldSound *fieldSound) {
-    if (GFL_SndBGMIsFading()) {
+    if (GFL_SoundBGMIsFading()) {
         return;
     }
     FieldSound_SetState(fieldSound, FIELD_SOUND_STATE_PLAYING);
@@ -882,7 +882,7 @@ static void FieldSound_Exec_PopFinish(FieldSound *fieldSound) {
 }
 
 static void FieldSound_Exec_ChangeOut(FieldSound *fieldSound) {
-    if (GFL_SndBGMIsFading()) {
+    if (GFL_SoundBGMIsFading()) {
         return;
     }
     if (FieldSound_CheckEventsPaused(fieldSound)) {
@@ -899,7 +899,7 @@ static void FieldSound_Exec_ChangeIn(FieldSound *fieldSound) {
 
     // Another change came while this one loaded
     if (fieldSound->nextBGM != 0 && fieldSound->nextBGM != fieldSound->currentBGM) {
-        GFL_SndBGMStopImmediate();
+        GFL_SoundBGMStopImmediate();
         FieldSound_SetState(fieldSound, FIELD_SOUND_STATE_CHANGING_OUT);
         return;
     }
@@ -908,7 +908,7 @@ static void FieldSound_Exec_ChangeIn(FieldSound *fieldSound) {
 }
 
 static void FieldSound_Exec_ChangeFinish(FieldSound *fieldSound) {
-    if (GFL_SndBGMIsFading()) {
+    if (GFL_SoundBGMIsFading()) {
         return;
     }
 
@@ -922,7 +922,7 @@ static void FieldSound_Exec_ChangeFinish(FieldSound *fieldSound) {
 }
 
 static void FieldSound_Exec_PostponedPush(FieldSound *fieldSound) {
-    if (GFL_SndBGMIsFading()) {
+    if (GFL_SoundBGMIsFading()) {
         return;
     }
     if (FieldSound_CheckEventsPaused(fieldSound)) {
@@ -942,7 +942,7 @@ static void FieldSound_Exec_PostponedPushFinish(FieldSound *fieldSound) {
 }
 
 static void FieldSound_Exec_Prepare(FieldSound *fieldSound) {
-    if (GFL_SndBGMIsFading()) {
+    if (GFL_SoundBGMIsFading()) {
         return;
     }
     FieldSound_SetState(fieldSound, FIELD_SOUND_STATE_PREPARED);
@@ -951,7 +951,7 @@ static void FieldSound_Exec_Prepare(FieldSound *fieldSound) {
 // Starts the new BGM paused, for a fade in to start
 static void FieldSound_Exec_PrepareFinish(FieldSound *fieldSound) {
     FieldSound_CommandBGMPlay(fieldSound);
-    GFL_SndBGMSetPaused(TRUE);
+    GFL_SoundBGMSetPaused(TRUE);
     FieldSound_SetState(fieldSound, FIELD_SOUND_STATE_IDLE);
     FieldSound_FinishCommand(fieldSound);
 }
@@ -981,14 +981,14 @@ static void FieldSound_FinishCommand(FieldSound *fieldSound) {
 
 static void FieldSound_CommandFadeIn(FieldSound *fieldSound) {
     if (fieldSound->currentBGM != 0) {
-        GFL_SndBGMFadeIn(fieldSound->fadeInFrames);
-        GFL_SndBGMSetPaused(FALSE);
+        GFL_SoundBGMFadeIn(fieldSound->fadeInFrames);
+        GFL_SoundBGMSetPaused(FALSE);
     }
 }
 
 static void FieldSound_CommandFadeOut(FieldSound *fieldSound) {
     if (fieldSound->currentBGM != 0) {
-        GFL_SndBGMFadeOut(fieldSound->fadeOutFrames);
+        GFL_SoundBGMFadeOut(fieldSound->fadeOutFrames);
     }
 }
 
@@ -998,10 +998,10 @@ static void FieldSound_BGMPush(FieldSound *fieldSound) {
     }
 
     if (fieldSound->bgmStackCount == 0) {
-        FieldSnd_StopAmbienceAll(fieldSound, FIELD_SOUND_AMBIENCE_STOP_BGM_PUSH);
+        FieldSound_StopAmbienceAll(fieldSound, FIELD_SOUND_AMBIENCE_STOP_BGM_PUSH);
     }
-    GFL_SndBGMSetPaused(TRUE);
-    GFL_SndBGMPush();
+    GFL_SoundBGMSetPaused(TRUE);
+    GFL_SoundBGMPush();
     fieldSound->bgmStack[fieldSound->bgmStackCount] = fieldSound->currentBGM;
     fieldSound->bgmStackCount++;
     fieldSound->currentBGM = 0;
@@ -1012,12 +1012,12 @@ static void FieldSound_BGMPop(FieldSound *fieldSound) {
         return;
     }
 
-    GFL_SndBGMPop();
-    GFL_SndBGMSetPaused(FALSE);
+    GFL_SoundBGMPop();
+    GFL_SoundBGMSetPaused(FALSE);
     fieldSound->bgmStackCount--;
     fieldSound->currentBGM = fieldSound->bgmStack[fieldSound->bgmStackCount];
     if (fieldSound->bgmStackCount == 0) {
-        FieldSnd_ResumeAmbience(fieldSound, FIELD_SOUND_AMBIENCE_STOP_BGM_PUSH);
+        FieldSound_ResumeAmbience(fieldSound, FIELD_SOUND_AMBIENCE_STOP_BGM_PUSH);
     }
 }
 
@@ -1027,7 +1027,7 @@ static BOOL FieldSound_BGMChangeOut(FieldSound *fieldSound) {
         return FALSE;
     }
 
-    GFL_SndBGMLoadStep(fieldSound->nextBGM, &fieldSound->loadStep, TRUE);
+    GFL_SoundBGMLoadStep(fieldSound->nextBGM, &fieldSound->loadStep, TRUE);
     fieldSound->loadingBGM = fieldSound->nextBGM;
     fieldSound->nextBGM = 0;
     fieldSound->currentBGM = 0;
@@ -1037,7 +1037,7 @@ static BOOL FieldSound_BGMChangeOut(FieldSound *fieldSound) {
 
 // Goes on loading the BGM, which becomes the current one once loaded
 static BOOL FieldSound_BGMChangeIn(FieldSound *fieldSound) {
-    BOOL loaded = GFL_SndBGMLoadStep(fieldSound->loadingBGM, &fieldSound->loadStep, FALSE);
+    BOOL loaded = GFL_SoundBGMLoadStep(fieldSound->loadingBGM, &fieldSound->loadStep, FALSE);
 
     GFL_NetHoldScan(2);
     if (loaded) {
@@ -1049,7 +1049,7 @@ static BOOL FieldSound_BGMChangeIn(FieldSound *fieldSound) {
 
 static void FieldSound_CommandBGMPlay(FieldSound *fieldSound) {
     if (fieldSound->nextBGM != 0) {
-        GFL_SndBGMPlay(fieldSound->nextBGM, SND_CHANNEL_MASK_ALL);
+        GFL_SoundBGMPlay(fieldSound->nextBGM, SND_CHANNEL_MASK_ALL);
         fieldSound->currentBGM = fieldSound->nextBGM;
         fieldSound->nextBGM = 0;
         fieldSound->loadingBGM = 0;

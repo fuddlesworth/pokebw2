@@ -15,8 +15,8 @@ typedef struct {
     BOOL cancel;
     // The phrase chosen
     PMSData *result;
-} PMSSelectParam;
+} EasyChatSelectParam;
 
-extern const GameProcFunctions PMS_SELECT_PROC_FUNCTIONS;
+extern const GameProcFunctions EASY_CHAT_SELECT_PROC_FUNCTIONS;
 
 #endif // POKEBW2_APP_EASY_CHAT_EASY_CHAT_SELECT_H

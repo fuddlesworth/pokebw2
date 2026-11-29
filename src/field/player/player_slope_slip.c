@@ -15,7 +15,7 @@
 typedef struct {
     u16 tileClass;
     // The actor command that moves the player
-    u16 acmd;
+    u16 actionCommand;
     // The direction the player faces
     u16 dir;
     // How many frames pass before the player turns
@@ -89,10 +89,10 @@ GameEventReturnCode SlopeSlip_SpinTaskMain(GameEvent *event, u32 *state, void *d
         break;
     case SLOPE_SLIP_STATE_SLIDE:
         SlopeSlip_SpinTick(work);
-        if (FldAct_CheckAcmdEnd(work->actor)) {
+        if (FieldActor_CheckActionCommandEnd(work->actor)) {
             SlopeSlip_SpinSelectEntry(work);
             if (SlopeSlip_SpinIsBlocked(work)) {
-                GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(SEQ_SE_FLD_35));
+                GFL_SoundPlayerStop(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_FLD_35));
                 *state = SLOPE_SLIP_STATE_END;
             } else {
                 SlopeSlip_SpinStartStep(work);
@@ -115,7 +115,7 @@ GameEvent *EventSlopeSlip_Create(GameEvent *parent, GameSystem *gsys, Field *fie
     work->player = Field_GetPlayer(field);
     work->actor = FieldPlayer_GetActor(work->player);
     work->config = NULL;
-    work->dir = GetActorFaceDir(work->actor);
+    work->dir = GetActorFaceDirection(work->actor);
     work->frames = 0;
     return event;
 }
@@ -126,7 +126,7 @@ BOOL IsTileSlopeSlip(u32 tileClass) {
 
 u16 SlopeSlip_GetActionCommand(SlopeSlipWork *work) {
     if (work->config != NULL) {
-        return work->config->acmd;
+        return work->config->actionCommand;
     }
     return 0;
 }
@@ -148,7 +148,7 @@ u16 SlopeSlip_GetTurnInterval(SlopeSlipWork *work) {
 u16 SlopeSlip_GetTileClass(SlopeSlipWork *work) {
     VecFx32 pos;
 
-    FieldPlayer_GetWPos(work->player, &pos);
+    FieldPlayer_GetWPosition(work->player, &pos);
     return GetTileClass(GetTileTypeAtPosition(Field_GetG3DMapper(work->field), &pos));
 }
 
@@ -158,17 +158,17 @@ void SlopeSlip_SpinTick(SlopeSlipWork *work) {
     work->frames++;
     if (work->frames % interval == 0) {
         work->dir = (work->dir + 1) % 4;
-        ClearActorFlag(work->actor, ACTOR_FLAG_FACE_DIR_LOCK);
+        ClearActorFlag(work->actor, ACTOR_FLAG_FACE_DIRECTION_LOCK);
         CheckSetActorFaceDirection(work->actor, work->dir);
-        SetActorFlag(work->actor, ACTOR_FLAG_FACE_DIR_LOCK);
+        SetActorFlag(work->actor, ACTOR_FLAG_FACE_DIRECTION_LOCK);
     }
 }
 
 void SlopeSlip_SpinStartStep(SlopeSlipWork *work) {
-    FldAct_SetAcmd(work->actor, SlopeSlip_GetActionCommand(work));
-    SetActorFlag(work->actor, ACTOR_FLAG_FACE_DIR_LOCK);
-    if (!GFL_SndPlayerIsActive(GFL_SndSeqGetPlayerIndex(SEQ_SE_FLD_35))) {
-        GFL_SndSEPlay(SEQ_SE_FLD_35);
+    FieldActor_SetActionCommand(work->actor, SlopeSlip_GetActionCommand(work));
+    SetActorFlag(work->actor, ACTOR_FLAG_FACE_DIRECTION_LOCK);
+    if (!GFL_SoundPlayerIsActive(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_FLD_35))) {
+        GFL_SoundSEPlay(SEQ_SE_FLD_35);
     }
 }
 
@@ -188,7 +188,7 @@ BOOL SlopeSlip_SpinIsBlocked(SlopeSlipWork *work) {
 }
 
 void SlopeSlip_SpinFinish(SlopeSlipWork *work) {
-    ClearActorFlag(work->actor, ACTOR_FLAG_FACE_DIR_LOCK);
+    ClearActorFlag(work->actor, ACTOR_FLAG_FACE_DIRECTION_LOCK);
     if (work->config != NULL) {
         CheckSetActorFaceDirection(work->actor, SlopeSlip_GetDirection(work));
     }

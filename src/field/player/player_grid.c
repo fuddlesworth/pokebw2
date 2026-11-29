@@ -272,7 +272,7 @@ FieldPlayerGrid *FieldPlayerGrid_Create(FieldPlayerCore *core, HeapID heapId) {
     grid->stepSE = SEQ_SE_DUMMY;
     FieldPlayerGrid_SetConstMoveEndSpotFlag(grid);
     switch (FieldPlayerCore_GetExState(grid->core)) {
-    case FLD_PLAYER_EXSTATE_SURF:
+    case FIELD_PLAYER_EXSTATE_SURF:
         FieldPlayerCore_SetSpecialSequence(grid->core, 4);
         FieldPlayerCore_FinishFormChange(grid->core);
         break;
@@ -325,10 +325,10 @@ static void FieldPlayerGrid_SetCommonStatus(FieldPlayerGrid *grid, u32 command, 
 static BOOL FieldPlayerGrid_CheckAllowUpdate(FieldPlayerGrid *grid, u16 dir) {
     FieldActor *actor = FieldPlayerCore_GetActor(grid->core);
 
-    if (IsAllActorAcmdFinished(actor) == TRUE) {
+    if (IsAllActorActionCommandFinished(actor) == TRUE) {
         return TRUE;
     }
-    if (dir != PLAYER_DIRECTION_NONE && grid->state == GRID_STATE_BRAKE && dir != GetActorFaceDir(actor)) {
+    if (dir != PLAYER_DIRECTION_NONE && grid->state == GRID_STATE_BRAKE && dir != GetActorFaceDirection(actor)) {
         return TRUE;
     }
     return FALSE;
@@ -346,7 +346,7 @@ static BOOL FieldPlayerGrid_PlaySFXByTile(FieldPlayerGrid *grid, u32 command, co
     se = SEQ_SE_DUMMY;
     interval = 0;
     mode = SFX_MODE_WALK;
-    if (FieldPlayerCore_GetExState(grid->core) == FLD_PLAYER_EXSTATE_CYCLING) {
+    if (FieldPlayerCore_GetExState(grid->core) == FIELD_PLAYER_EXSTATE_CYCLING) {
         mode = SFX_MODE_BIKE;
     } else if (FieldPlayerGrid_CheckFlag(grid, GRID_FLAG_RUNNING)) {
         mode = SFX_MODE_RUN;
@@ -413,7 +413,7 @@ static BOOL FieldPlayerGrid_PlaySFXByTile(FieldPlayerGrid *grid, u32 command, co
             grid->stepCount++;
         }
         if (se != SEQ_SE_DUMMY) {
-            GFL_SndSEPlay(se);
+            GFL_SoundSEPlay(se);
             return TRUE;
         }
     }
@@ -432,7 +432,7 @@ static void FieldPlayerGrid_UpdateTileSFX(FieldPlayerGrid *grid, u32 command, u1
     }
     actor = FieldPlayerCore_GetActor(grid->core);
     season = GameSystem_GetSeason(Field_GetGameSystem(grid->field));
-    CopyActorWPos(actor, &pos);
+    CopyActorWPosition(actor, &pos);
     if (!FieldPlayerGrid_PlaySFXByTile(grid, command, &pos, 0, season)) {
         ExpandVecInGridDirection(dir, &pos, GRID_SIZE);
         FieldPlayerGrid_PlaySFXByTile(grid, command, &pos, 1, season);
@@ -446,10 +446,10 @@ static u32 FieldPlayerGrid_DecideCommand(FieldPlayerGrid *grid, const GridMoveIn
     case FIELD_PLAYER_EXSTATE_NONE:
         command = FieldPlayerGrid_DecideCommandNormal(grid, input);
         break;
-    case FLD_PLAYER_EXSTATE_CYCLING:
+    case FIELD_PLAYER_EXSTATE_CYCLING:
         command = FieldPlayerGrid_DecideCommandBike(grid, input);
         break;
-    case FLD_PLAYER_EXSTATE_SURF:
+    case FIELD_PLAYER_EXSTATE_SURF:
     case FIELD_PLAYER_EXSTATE_DIVE:
         command = FieldPlayerGrid_DecideCommandSurf(grid, input);
         break;
@@ -458,7 +458,7 @@ static u32 FieldPlayerGrid_DecideCommand(FieldPlayerGrid *grid, const GridMoveIn
 }
 
 u32 FieldPlayerGrid_GetMoveDirectionContType(FieldPlayerGrid *grid, u16 dir) {
-    u16 faceDir = GetActorFaceDir(FieldPlayerCore_GetActor(grid->core));
+    u16 faceDir = GetActorFaceDirection(FieldPlayerCore_GetActor(grid->core));
 
     if (dir == PLAYER_DIRECTION_NONE) {
         return MOVE_DIRECTION_CONT_NONE;
@@ -499,10 +499,10 @@ static u32 FieldPlayerGrid_DecideCommandNormal(FieldPlayerGrid *grid, const Grid
 
 static u32 FieldPlayerGrid_DecideCommandNormalIdle(FieldPlayerGrid *grid, FieldActor *actor,
                                                    const GridMoveInput *input) {
-    if (IsAllActorAcmdFinished(actor) == TRUE) {
+    if (IsAllActorActionCommandFinished(actor) == TRUE) {
         if (input->dir != PLAYER_DIRECTION_NONE) {
             // Running turns without stopping
-            if (input->dir != GetActorFaceDir(actor) && input->force == FALSE) {
+            if (input->dir != GetActorFaceDirection(actor) && input->force == FALSE) {
                 if (!(input->flags & MOVE_FLAG_CAN_RUN)) {
                     return GRID_COMMAND_TURN;
                 }
@@ -527,7 +527,7 @@ static u32 FieldPlayerGrid_DecideCommandNormalMoving(FieldPlayerGrid *grid, Fiel
     u16 tileClass;
     u16 ledgeDirection;
 
-    if (IsAllActorAcmdFinished(actor) == FALSE) {
+    if (IsAllActorActionCommandFinished(actor) == FALSE) {
         return GRID_COMMAND_NONE;
     }
     if (input->dir == PLAYER_DIRECTION_NONE) {
@@ -569,7 +569,7 @@ static u32 FieldPlayerGrid_DecideCommandNormalMoving(FieldPlayerGrid *grid, Fiel
 
 static u32 FieldPlayerGrid_DecideCommandNormalTurning(FieldPlayerGrid *grid, FieldActor *actor,
                                                       const GridMoveInput *input) {
-    if (IsAllActorAcmdFinished(actor) == FALSE) {
+    if (IsAllActorActionCommandFinished(actor) == FALSE) {
         return GRID_COMMAND_NONE;
     }
     if (input->dir == PLAYER_DIRECTION_NONE) {
@@ -580,13 +580,13 @@ static u32 FieldPlayerGrid_DecideCommandNormalTurning(FieldPlayerGrid *grid, Fie
 
 static u32 FieldPlayerGrid_DecideCommandNormalBraking(FieldPlayerGrid *grid, FieldActor *actor,
                                                       const GridMoveInput *input) {
-    u16 faceDir = GetActorFaceDir(actor);
+    u16 faceDir = GetActorFaceDirection(actor);
 
     if (input->dir != PLAYER_DIRECTION_NONE && input->dir != faceDir) {
         FieldActor_FreeActionCommand(actor);
         return FieldPlayerGrid_DecideCommandNormalMoving(grid, actor, input);
     }
-    if (IsAllActorAcmdFinished(actor) == FALSE) {
+    if (IsAllActorActionCommandFinished(actor) == FALSE) {
         return GRID_COMMAND_NONE;
     }
     if (input->dir == PLAYER_DIRECTION_NONE) {
@@ -628,9 +628,9 @@ static u32 FieldPlayerGrid_DecideCommandCatwalk(FieldPlayerGrid *grid, const Gri
 
 static u32 FieldPlayerGrid_DecideCommandCatwalkIdle(FieldPlayerGrid *grid, FieldActor *actor,
                                                     const GridMoveInput *input) {
-    if (IsAllActorAcmdFinished(actor) == TRUE) {
+    if (IsAllActorActionCommandFinished(actor) == TRUE) {
         if (input->dir != PLAYER_DIRECTION_NONE) {
-            if (input->dir != GetActorFaceDir(actor) && input->force == FALSE) {
+            if (input->dir != GetActorFaceDirection(actor) && input->force == FALSE) {
                 return GRID_COMMAND_TURN;
             }
             return FieldPlayerGrid_DecideCommandCatwalkMove(grid, actor, input);
@@ -647,7 +647,7 @@ static u32 FieldPlayerGrid_DecideCommandCatwalkMove(FieldPlayerGrid *grid, Field
     u32 tileType;
     u32 hit;
 
-    if (IsAllActorAcmdFinished(actor) == FALSE) {
+    if (IsAllActorActionCommandFinished(actor) == FALSE) {
         return GRID_COMMAND_NONE;
     }
     if (input->dir == PLAYER_DIRECTION_NONE) {
@@ -691,7 +691,7 @@ static u32 FieldPlayerGrid_DecideCommandCatwalkBalance(FieldPlayerGrid *grid, Fi
 
 static u32 FieldPlayerGrid_DecideCommandCatwalkExit(FieldPlayerGrid *grid, FieldActor *actor,
                                                     const GridMoveInput *input) {
-    if (IsAllActorAcmdFinished(actor) == TRUE) {
+    if (IsAllActorActionCommandFinished(actor) == TRUE) {
         return GRID_COMMAND_FALL;
     }
     return GRID_COMMAND_CATWALK_EXIT_WAIT;
@@ -728,9 +728,9 @@ static u32 FieldPlayerGrid_DecideCommandBike(FieldPlayerGrid *grid, const GridMo
 }
 
 static u32 FieldPlayerGrid_DecideCommandBikeIdle(FieldPlayerGrid *grid, FieldActor *actor, const GridMoveInput *input) {
-    if (IsAllActorAcmdFinished(actor) == TRUE) {
+    if (IsAllActorActionCommandFinished(actor) == TRUE) {
         if (input->dir != PLAYER_DIRECTION_NONE) {
-            if (input->dir != GetActorFaceDir(actor) && input->force == FALSE) {
+            if (input->dir != GetActorFaceDirection(actor) && input->force == FALSE) {
                 return GRID_COMMAND_TURN;
             }
             return FieldPlayerGrid_DecideCommandBikeMoving(grid, actor, input);
@@ -758,7 +758,7 @@ static u32 FieldPlayerGrid_DecideCommandBikeMoving(FieldPlayerGrid *grid, FieldA
     u16 tileClass;
     u16 ledgeDirection;
 
-    if (IsAllActorAcmdFinished(actor) == FALSE) {
+    if (IsAllActorActionCommandFinished(actor) == FALSE) {
         return GRID_COMMAND_NONE;
     }
     if (input->dir == PLAYER_DIRECTION_NONE) {
@@ -800,7 +800,7 @@ static u32 FieldPlayerGrid_DecideCommandBikeMoving(FieldPlayerGrid *grid, FieldA
 
 static u32 FieldPlayerGrid_DecideCommandBikeTurning(FieldPlayerGrid *grid, FieldActor *actor,
                                                     const GridMoveInput *input) {
-    if (IsAllActorAcmdFinished(actor) == FALSE) {
+    if (IsAllActorActionCommandFinished(actor) == FALSE) {
         return GRID_COMMAND_NONE;
     }
     if (input->dir == PLAYER_DIRECTION_NONE) {
@@ -811,13 +811,13 @@ static u32 FieldPlayerGrid_DecideCommandBikeTurning(FieldPlayerGrid *grid, Field
 
 static u32 FieldPlayerGrid_DecideCommandBikeBraking(FieldPlayerGrid *grid, FieldActor *actor,
                                                     const GridMoveInput *input) {
-    u16 faceDir = GetActorFaceDir(actor);
+    u16 faceDir = GetActorFaceDirection(actor);
 
     if (input->dir != PLAYER_DIRECTION_NONE && input->dir != faceDir) {
         FieldActor_FreeActionCommand(actor);
         return FieldPlayerGrid_DecideCommandBikeMoving(grid, actor, input);
     }
-    if (IsAllActorAcmdFinished(actor) == FALSE) {
+    if (IsAllActorActionCommandFinished(actor) == FALSE) {
         return GRID_COMMAND_NONE;
     }
     if (input->dir == PLAYER_DIRECTION_NONE) {
@@ -848,9 +848,9 @@ static u32 FieldPlayerGrid_DecideCommandSurf(FieldPlayerGrid *grid, const GridMo
 }
 
 static u32 FieldPlayerGrid_DecideCommandSurfIdle(FieldPlayerGrid *grid, FieldActor *actor, const GridMoveInput *input) {
-    if (IsAllActorAcmdFinished(actor) == TRUE) {
+    if (IsAllActorActionCommandFinished(actor) == TRUE) {
         if (input->dir != PLAYER_DIRECTION_NONE) {
-            if (input->dir != GetActorFaceDir(actor) && input->force == FALSE) {
+            if (input->dir != GetActorFaceDirection(actor) && input->force == FALSE) {
                 return GRID_COMMAND_TURN;
             }
             return FieldPlayerGrid_DecideCommandSurfMoving(grid, actor, input);
@@ -867,7 +867,7 @@ static u32 FieldPlayerGrid_DecideCommandSurfMoving(FieldPlayerGrid *grid, FieldA
     u32 tileFlags;
     u32 hit;
 
-    if (IsAllActorAcmdFinished(actor) == FALSE) {
+    if (IsAllActorActionCommandFinished(actor) == FALSE) {
         return GRID_COMMAND_NONE;
     }
     if (input->dir == PLAYER_DIRECTION_NONE) {
@@ -894,7 +894,7 @@ static u32 FieldPlayerGrid_DecideCommandSurfMoving(FieldPlayerGrid *grid, FieldA
 
 static u32 FieldPlayerGrid_DecideCommandSurfTurning(FieldPlayerGrid *grid, FieldActor *actor,
                                                     const GridMoveInput *input) {
-    if (IsAllActorAcmdFinished(actor) == FALSE) {
+    if (IsAllActorActionCommandFinished(actor) == FALSE) {
         return GRID_COMMAND_NONE;
     }
     if (input->dir == PLAYER_DIRECTION_NONE) {
@@ -905,13 +905,13 @@ static u32 FieldPlayerGrid_DecideCommandSurfTurning(FieldPlayerGrid *grid, Field
 
 static u32 FieldPlayerGrid_DecideCommandSurfBraking(FieldPlayerGrid *grid, FieldActor *actor,
                                                     const GridMoveInput *input) {
-    u16 faceDir = GetActorFaceDir(actor);
+    u16 faceDir = GetActorFaceDirection(actor);
 
     if (input->dir != PLAYER_DIRECTION_NONE && input->dir != faceDir) {
         FieldActor_FreeActionCommand(actor);
         return FieldPlayerGrid_DecideCommandSurfMoving(grid, actor, input);
     }
-    if (IsAllActorAcmdFinished(actor) == FALSE) {
+    if (IsAllActorActionCommandFinished(actor) == FALSE) {
         return GRID_COMMAND_NONE;
     }
     if (input->dir == PLAYER_DIRECTION_NONE) {
@@ -925,10 +925,10 @@ static void FieldPlayerGrid_UpdateCore(FieldPlayerGrid *grid, u32 command, const
     case FIELD_PLAYER_EXSTATE_NONE:
         FieldPlayerGrid_UpdateNormal(grid, command, input);
         break;
-    case FLD_PLAYER_EXSTATE_CYCLING:
+    case FIELD_PLAYER_EXSTATE_CYCLING:
         FieldPlayerGrid_UpdateBike(grid, command, input);
         break;
-    case FLD_PLAYER_EXSTATE_SURF:
+    case FIELD_PLAYER_EXSTATE_SURF:
     case FIELD_PLAYER_EXSTATE_DIVE:
         FieldPlayerGrid_UpdateSurf(grid, command, input);
         break;
@@ -979,65 +979,65 @@ static void FieldPlayerGrid_UpdateNormalIdle(FieldPlayerGrid *grid, FieldActor *
     u16 dir = input->dir;
 
     if (dir == PLAYER_DIRECTION_NONE) {
-        dir = GetActorFaceDir(actor);
+        dir = GetActorFaceDirection(actor);
     }
-    FldAct_SetAcmd(actor, GetActionCommandForDirection(dir, ACMD_FACE));
+    FieldActor_SetActionCommand(actor, GetActionCommandForDirection(dir, ACTION_COMMAND_FACE));
     grid->state = GRID_STATE_IDLE;
     FieldPlayerCore_SetMoveStatus(grid->core, PLAYER_MOVE_STATUS_NONE);
 }
 
 // A step, slower when the tile ahead is higher
 static void FieldPlayerGrid_UpdateNormalMove(FieldPlayerGrid *grid, FieldActor *actor, const GridMoveInput *input) {
-    u16 acmd;
+    u16 actionCommand;
     BOOL checkHeight = TRUE;
 
     if (input->force == TRUE) {
-        acmd = ACTION_COMMAND_WALK_2F;
+        actionCommand = ACTION_COMMAND_WALK_2F;
         checkHeight = FALSE;
     } else if ((input->flags & MOVE_FLAG_CAN_RUN) && (input->heldKeys & KEY_B)) {
-        acmd = ACTION_COMMAND_DASH;
+        actionCommand = ACTION_COMMAND_DASH;
         FieldPlayerGrid_SetFlag(grid, GRID_FLAG_RUNNING);
     } else {
-        acmd = ACTION_COMMAND_WALK_8F;
+        actionCommand = ACTION_COMMAND_WALK_8F;
     }
     if (checkHeight == TRUE && FieldPlayerGrid_CompareHeightChange(grid, input->dir) == 1) {
-        switch (acmd) {
+        switch (actionCommand) {
         case ACTION_COMMAND_WALK_4F:
-            acmd = ACTION_COMMAND_WALK_UPHILL_4F;
+            actionCommand = ACTION_COMMAND_WALK_UPHILL_4F;
             break;
         case ACTION_COMMAND_DASH:
-            acmd = ACTION_COMMAND_DASH_UPHILL;
+            actionCommand = ACTION_COMMAND_DASH_UPHILL;
             break;
         case ACTION_COMMAND_WALK_8F:
-            acmd = ACTION_COMMAND_WALK_UPHILL_8F;
+            actionCommand = ACTION_COMMAND_WALK_UPHILL_8F;
             break;
         }
     }
-    FldAct_SetAcmd(actor, GetActionCommandForDirection(input->dir, acmd));
+    FieldActor_SetActionCommand(actor, GetActionCommandForDirection(input->dir, actionCommand));
     grid->state = GRID_STATE_MOVE;
     FieldPlayerCore_SetMoveStatus(grid->core, PLAYER_MOVE_STATUS_MOVE);
 }
 
 static void FieldPlayerGrid_UpdateNormalTurn(FieldPlayerGrid *grid, FieldActor *actor, const GridMoveInput *input) {
-    FldAct_SetAcmd(actor, GetActionCommandForDirection(input->dir, ACTION_COMMAND_STAY_WALK_4F));
+    FieldActor_SetActionCommand(actor, GetActionCommandForDirection(input->dir, ACTION_COMMAND_STAY_WALK_4F));
     grid->state = GRID_STATE_TURN;
     FieldPlayerCore_SetMoveStatus(grid->core, PLAYER_MOVE_STATUS_TURN);
 }
 
 static void FieldPlayerGrid_UpdateNormalBrake(FieldPlayerGrid *grid, FieldActor *actor, const GridMoveInput *input) {
-    FldAct_SetAcmd(actor, GetActionCommandForDirection(input->dir, ACTION_COMMAND_STAY_WALK_16F));
+    FieldActor_SetActionCommand(actor, GetActionCommandForDirection(input->dir, ACTION_COMMAND_STAY_WALK_16F));
     grid->state = GRID_STATE_BRAKE;
     FieldPlayerCore_SetMoveStatus(grid->core, PLAYER_MOVE_STATUS_NONE);
     if (!FieldPlayerGrid_CheckWarpAtHitWall(grid, input->dir)) {
-        GFL_SndSEPlay(SEQ_SE_WALL_HIT);
+        GFL_SoundSEPlay(SEQ_SE_WALL_HIT);
     }
 }
 
 static void FieldPlayerGrid_UpdateNormalJump(FieldPlayerGrid *grid, FieldActor *actor, const GridMoveInput *input) {
-    FldAct_SetAcmd(actor, GetActionCommandForDirection(input->dir, ACTION_COMMAND_JUMP_2));
+    FieldActor_SetActionCommand(actor, GetActionCommandForDirection(input->dir, ACTION_COMMAND_JUMP_2));
     grid->state = GRID_STATE_MOVE;
     FieldPlayerCore_SetMoveStatus(grid->core, PLAYER_MOVE_STATUS_MOVE);
-    GFL_SndSEPlay(SEQ_SE_DANSA);
+    GFL_SoundSEPlay(SEQ_SE_DANSA);
 }
 
 static void FieldPlayerGrid_UpdateNormalCatwalkBalance(FieldPlayerGrid *grid, FieldActor *actor,
@@ -1054,7 +1054,7 @@ static void FieldPlayerGrid_UpdateNormalCatwalkExit(FieldPlayerGrid *grid, Field
     if (dir == PLAYER_DIRECTION_NONE) {
         dir = FieldPlayerGrid_CalculationCatwalkFallDirection(grid);
     }
-    FldAct_SetAcmd(actor, GetActionCommandForDirection(dir, ACTION_COMMAND_JUMP_1));
+    FieldActor_SetActionCommand(actor, GetActionCommandForDirection(dir, ACTION_COMMAND_JUMP_1));
     FieldActor_SetHeightCalculationDisabled(actor, TRUE);
     FieldActor_SetLandingDustDisabled(actor, TRUE);
     SetActorMovementFlag(actor, ACTOR_MOVEMENT_FLAG_HIDE_SHADOW);
@@ -1072,7 +1072,7 @@ static void FieldPlayerGrid_UpdateNormalFall(FieldPlayerGrid *grid, FieldActor *
     fx32 height;
 
     actor = FieldPlayerCore_GetActor(grid->core);
-    CopyActorWPos(actor, &pos);
+    CopyActorWPosition(actor, &pos);
     GetHeightFromMap(actor, &pos, &height);
     if (pos.y > height) {
         pos.y -= FALL_SPEED;
@@ -1118,9 +1118,9 @@ static void FieldPlayerGrid_UpdateBikeIdle(FieldPlayerGrid *grid, FieldActor *ac
     u16 dir = input->dir;
 
     if (dir == PLAYER_DIRECTION_NONE) {
-        dir = GetActorFaceDir(actor);
+        dir = GetActorFaceDirection(actor);
     }
-    FldAct_SetAcmd(actor, GetActionCommandForDirection(dir, ACMD_FACE));
+    FieldActor_SetActionCommand(actor, GetActionCommandForDirection(dir, ACTION_COMMAND_FACE));
     grid->state = GRID_STATE_IDLE;
     FieldPlayerCore_SetMoveStatus(grid->core, PLAYER_MOVE_STATUS_NONE);
 }
@@ -1128,52 +1128,52 @@ static void FieldPlayerGrid_UpdateBikeIdle(FieldPlayerGrid *grid, FieldActor *ac
 // A step, slower in deep sand and when the tile ahead is higher
 static void FieldPlayerGrid_UpdateBikeMove(FieldPlayerGrid *grid, FieldActor *actor, const GridMoveInput *input) {
     u32 tileType;
-    u16 acmd;
+    u16 actionCommand;
     BOOL checkHeight = TRUE;
 
     if (input->force == TRUE) {
-        acmd = ACTION_COMMAND_WALK_2F;
+        actionCommand = ACTION_COMMAND_WALK_2F;
         checkHeight = FALSE;
     } else {
-        acmd = ACTION_COMMAND_WALK_2F;
+        actionCommand = ACTION_COMMAND_WALK_2F;
         if (FieldPlayerGrid_GetTileInDirection(grid, PLAYER_DIRECTION_NONE, &tileType) == TRUE &&
             MapTile_IsDeepSand(GetTileClass(tileType)) == TRUE) {
-            acmd = ACTION_COMMAND_BIKE_DEEP_SAND;
+            actionCommand = ACTION_COMMAND_BIKE_DEEP_SAND;
             FieldEffectDust_Start(actor, Field_GetFieldEffects(grid->field));
         }
     }
     if (checkHeight == TRUE && FieldPlayerGrid_CompareHeightChange(grid, input->dir) == 1) {
-        switch (acmd) {
+        switch (actionCommand) {
         case ACTION_COMMAND_WALK_2F:
-            acmd = ACTION_COMMAND_WALK_4F;
+            actionCommand = ACTION_COMMAND_WALK_4F;
             break;
         }
     }
-    FldAct_SetAcmd(actor, GetActionCommandForDirection(input->dir, acmd));
+    FieldActor_SetActionCommand(actor, GetActionCommandForDirection(input->dir, actionCommand));
     grid->state = GRID_STATE_MOVE;
     FieldPlayerCore_SetMoveStatus(grid->core, PLAYER_MOVE_STATUS_MOVE);
 }
 
 static void FieldPlayerGrid_UpdateBikeTurn(FieldPlayerGrid *grid, FieldActor *actor, const GridMoveInput *input) {
-    FldAct_SetAcmd(actor, GetActionCommandForDirection(input->dir, ACTION_COMMAND_STAY_WALK_4F));
+    FieldActor_SetActionCommand(actor, GetActionCommandForDirection(input->dir, ACTION_COMMAND_STAY_WALK_4F));
     grid->state = GRID_STATE_TURN;
     FieldPlayerCore_SetMoveStatus(grid->core, PLAYER_MOVE_STATUS_TURN);
 }
 
 static void FieldPlayerGrid_UpdateBikeBrake(FieldPlayerGrid *grid, FieldActor *actor, const GridMoveInput *input) {
-    FldAct_SetAcmd(actor, GetActionCommandForDirection(input->dir, ACTION_COMMAND_STAY_WALK_16F));
+    FieldActor_SetActionCommand(actor, GetActionCommandForDirection(input->dir, ACTION_COMMAND_STAY_WALK_16F));
     grid->state = GRID_STATE_BRAKE;
     FieldPlayerCore_SetMoveStatus(grid->core, PLAYER_MOVE_STATUS_NONE);
     if (!FieldPlayerGrid_CheckWarpAtHitWall(grid, input->dir)) {
-        GFL_SndSEPlay(SEQ_SE_WALL_HIT);
+        GFL_SoundSEPlay(SEQ_SE_WALL_HIT);
     }
 }
 
 static void FieldPlayerGrid_UpdateBikeJump(FieldPlayerGrid *grid, FieldActor *actor, const GridMoveInput *input) {
-    FldAct_SetAcmd(actor, GetActionCommandForDirection(input->dir, ACTION_COMMAND_JUMP_2));
+    FieldActor_SetActionCommand(actor, GetActionCommandForDirection(input->dir, ACTION_COMMAND_JUMP_2));
     grid->state = GRID_STATE_MOVE;
     FieldPlayerCore_SetMoveStatus(grid->core, PLAYER_MOVE_STATUS_MOVE);
-    GFL_SndSEPlay(SEQ_SE_DANSA);
+    GFL_SoundSEPlay(SEQ_SE_DANSA);
 }
 
 static void FieldPlayerGrid_UpdateSurf(FieldPlayerGrid *grid, u32 command, const GridMoveInput *input) {
@@ -1205,38 +1205,38 @@ static void FieldPlayerGrid_UpdateSurfIdle(FieldPlayerGrid *grid, FieldActor *ac
     u16 dir = input->dir;
 
     if (dir == PLAYER_DIRECTION_NONE) {
-        dir = GetActorFaceDir(actor);
+        dir = GetActorFaceDirection(actor);
     }
-    FldAct_SetAcmd(actor, GetActionCommandForDirection(dir, ACMD_FACE));
+    FieldActor_SetActionCommand(actor, GetActionCommandForDirection(dir, ACTION_COMMAND_FACE));
     grid->state = GRID_STATE_IDLE;
     FieldPlayerCore_SetMoveStatus(grid->core, PLAYER_MOVE_STATUS_NONE);
 }
 
 static void FieldPlayerGrid_UpdateSurfMove(FieldPlayerGrid *grid, FieldActor *actor, const GridMoveInput *input) {
-    u16 acmd;
+    u16 actionCommand;
 
     if (input->force == TRUE) {
-        acmd = ACTION_COMMAND_WALK_2F;
+        actionCommand = ACTION_COMMAND_WALK_2F;
     } else {
-        acmd = ACTION_COMMAND_WALK_4F;
+        actionCommand = ACTION_COMMAND_WALK_4F;
     }
-    FldAct_SetAcmd(actor, GetActionCommandForDirection(input->dir, acmd));
+    FieldActor_SetActionCommand(actor, GetActionCommandForDirection(input->dir, actionCommand));
     grid->state = GRID_STATE_MOVE;
     FieldPlayerCore_SetMoveStatus(grid->core, PLAYER_MOVE_STATUS_MOVE);
 }
 
 static void FieldPlayerGrid_UpdateSurfTurn(FieldPlayerGrid *grid, FieldActor *actor, const GridMoveInput *input) {
-    FldAct_SetAcmd(actor, GetActionCommandForDirection(input->dir, ACTION_COMMAND_STAY_WALK_4F));
+    FieldActor_SetActionCommand(actor, GetActionCommandForDirection(input->dir, ACTION_COMMAND_STAY_WALK_4F));
     grid->state = GRID_STATE_TURN;
     FieldPlayerCore_SetMoveStatus(grid->core, PLAYER_MOVE_STATUS_TURN);
 }
 
 static void FieldPlayerGrid_UpdateSurfBrake(FieldPlayerGrid *grid, FieldActor *actor, const GridMoveInput *input) {
-    FldAct_SetAcmd(actor, GetActionCommandForDirection(input->dir, ACTION_COMMAND_STAY_WALK_16F));
+    FieldActor_SetActionCommand(actor, GetActionCommandForDirection(input->dir, ACTION_COMMAND_STAY_WALK_16F));
     grid->state = GRID_STATE_BRAKE;
     FieldPlayerCore_SetMoveStatus(grid->core, PLAYER_MOVE_STATUS_NONE);
     if (!FieldPlayerGrid_CheckWarpAtHitWall(grid, input->dir)) {
-        GFL_SndSEPlay(SEQ_SE_WALL_HIT);
+        GFL_SoundSEPlay(SEQ_SE_WALL_HIT);
     }
 }
 
@@ -1245,20 +1245,20 @@ static void FieldPlayerGrid_UpdateSurfBrake(FieldPlayerGrid *grid, FieldActor *a
 static u32 PlayerMoveCollCheck(FieldPlayerGrid *grid, FieldActor *actor, u16 dir, u32 *tileType) {
     VecFx32 pos;
     u32 hit;
-    s16 x = GetGPosX(actor);
+    s16 x = GetGPositionX(actor);
     s16 y = FieldActor_GetGPositionY(actor);
-    s16 z = GetGPosZ(actor);
+    s16 z = GetGPositionZ(actor);
 
     x += GetDirectionVectorCompX(dir);
     z += GetDirectionVectorCompZ(dir);
     hit = ActorRouteCollCheck(actor, x, y, z, dir);
-    CopyActorWPos(actor, &pos);
+    CopyActorWPosition(actor, &pos);
     ExpandVecInGridDirection(dir, &pos, GRID_SIZE);
     if (GetTileTypeAtPositionByActor(actor, &pos, tileType) == FALSE) {
         *tileType = TILE_TYPE_NONE;
     }
     if ((hit & 2) && MapTile_IsStrengthHole(GetTileClass(*tileType)) == TRUE &&
-        IsSavedStrengthRockAtPos(GetActorMModelSystem(actor), &pos) == TRUE) {
+        IsSavedStrengthRockAtPosition(GetActorMModelSystem(actor), &pos) == TRUE) {
         hit &= ~2;
     }
     return hit;
@@ -1341,7 +1341,7 @@ static BOOL FieldPlayerGrid_CheckCatwalkExitingFlag(FieldPlayerGrid *grid) {
 void FieldPlayerGrid_ForceBrake(FieldPlayerGrid *grid) {
     if (grid->state == GRID_STATE_BRAKE) {
         FieldActor *actor = FieldPlayerCore_GetActor(grid->core);
-        u16 dir = GetActorFaceDir(actor);
+        u16 dir = GetActorFaceDirection(actor);
 
         FieldActor_FreeActionCommand(actor);
         CheckSetActorFaceDirection(actor, dir);
@@ -1359,7 +1359,7 @@ BOOL FieldPlayerGrid_StopTurnOrBlocked(FieldPlayerGrid *grid) {
     case GRID_STATE_TURN:
     case GRID_STATE_BRAKE: {
         FieldActor *actor = FieldPlayerGrid_GetPlayerActor(grid);
-        u16 dir = GetActorFaceDir(actor);
+        u16 dir = GetActorFaceDirection(actor);
 
         FieldActor_FreeActionCommand(actor);
         CheckSetActorFaceDirection(actor, dir);
@@ -1405,7 +1405,7 @@ void FieldPlayerGrid_SanitizeHeightMismatch(FieldPlayerGrid *grid) {
     FieldActor_SetLandingDustDisabled(actor, FALSE);
     SetActorMovementFlag(actor, 0x140);
     CheckRecalcActorY(actor);
-    CopyActorWPos(actor, &pos);
+    CopyActorWPosition(actor, &pos);
     SetActorGPositionY(actor, HEIGHT_TO_GRID(pos.y));
     FieldActor_CacheTerrainInfo(actor);
     SetActorInitialGPositionToNowGPosition(actor);
@@ -1427,16 +1427,16 @@ static BOOL FieldPlayerGrid_ConstMoveUpdate_NONE(FieldPlayerGrid *grid, u16 dir)
 static BOOL FieldPlayerGrid_ConstMoveUpdate_STRAIGHT(FieldPlayerGrid *grid, u16 dir) {
     u32 tileType;
     FieldActor *actor = FieldPlayerCore_GetActor(grid->core);
-    u16 motionDir = GetActorMotionDirection(actor);
+    u16 motionDirection = GetActorMotionDirection(actor);
 
-    if (PlayerMoveCollCheck(grid, actor, motionDir, &tileType) != 0) {
+    if (PlayerMoveCollCheck(grid, actor, motionDirection, &tileType) != 0) {
         FieldPlayerGrid_ClearConstMove(grid);
         FieldPlayerGrid_SetConstMoveEndSpotFlag(grid);
         FieldPlayerCore_SetMoveStatus(grid->core, PLAYER_MOVE_STATUS_NONE);
         return FALSE;
     }
     FieldPlayerGrid_SetConstMoveFlag(grid);
-    FldAct_SetAcmd(actor, GetActionCommandForDirection(motionDir, ACTION_COMMAND_WALK_4F));
+    FieldActor_SetActionCommand(actor, GetActionCommandForDirection(motionDirection, ACTION_COMMAND_WALK_4F));
     SetActorFlag(actor, 0x18);
     grid->state = GRID_STATE_MOVE;
     FieldPlayerCore_SetMoveStatus(grid->core, PLAYER_MOVE_STATUS_MOVE);
@@ -1516,7 +1516,7 @@ static BOOL FieldPlayerGrid_CheckModelHeightMismatch(FieldPlayerGrid *grid) {
     fx32 height;
     FieldActor *actor = FieldPlayerCore_GetActor(grid->core);
 
-    CopyActorWPos(actor, &pos);
+    CopyActorWPosition(actor, &pos);
     GetHeightFromMap(actor, &pos, &height);
     if (pos.y <= height) {
         return TRUE;
@@ -1594,7 +1594,7 @@ static u32 FieldPlayerGrid_CompareHeightChange(FieldPlayerGrid *grid, u16 dir) {
     fx32 y;
     FieldActor *actor = FieldPlayerCore_GetActor(grid->core);
 
-    CopyActorWPos(actor, &pos);
+    CopyActorWPosition(actor, &pos);
     y = pos.y;
     ExpandVecInGridDirection(dir, &pos, GRID_SIZE);
     if (GetHeightFromMap(actor, &pos, &height) == TRUE) {
@@ -1616,7 +1616,7 @@ static BOOL FieldPlayerGrid_CheckWarpAtHitWall(FieldPlayerGrid *grid, u16 dir) {
     GameSystem *gsys = Field_GetGameSystem(grid->field);
     EventData *eventData = GameData_GetEventData(GSYS_GetGameData(gsys));
 
-    CopyActorWPos(actor, &pos);
+    CopyActorWPosition(actor, &pos);
     if (GetWarpIDByPlayerPosition(eventData, &pos, dir) != WARP_ID_NONE) {
         return TRUE;
     }

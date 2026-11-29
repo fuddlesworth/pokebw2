@@ -36,7 +36,7 @@ void FieldCameraZoomTCB_CreateLinear(Field *field, u32 frameCount, fx32 zoomDelt
     zoom->startZoom = FieldCamera_CoordsGetZoom(camera);
     zoom->endZoom = zoomDelta + FieldCamera_CoordsGetZoom(camera);
     zoom->field = field;
-    GFL_TCBMgrAddTask(tcbMgr, FieldCameraZoomTCB_LinearCallback, zoom, 0);
+    GFL_TCBManagerAddTask(tcbMgr, FieldCameraZoomTCB_LinearCallback, zoom, 0);
 }
 
 void FieldCameraZoomTCB_Create(Field *field, u32 frameCount, fx32 zoomDelta) {
@@ -51,7 +51,7 @@ void FieldCameraZoomTCB_Create(Field *field, u32 frameCount, fx32 zoomDelta) {
     zoom->startZoom = FieldCamera_CoordsGetZoom(camera);
     zoom->endZoom = zoomDelta + FieldCamera_CoordsGetZoom(camera);
     zoom->field = field;
-    GFL_TCBMgrAddTask(tcbMgr, FieldCameraZoomTCB_Callback, zoom, 0);
+    GFL_TCBManagerAddTask(tcbMgr, FieldCameraZoomTCB_Callback, zoom, 0);
 }
 
 static void FieldCameraZoomTCB_LinearCallback(TCB *tcb, void *data) {

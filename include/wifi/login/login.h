@@ -14,7 +14,7 @@
 
 // The callback of the login, called each frame once the connection is made, with the login's message work and the
 // data of WifiLoginParam. It returns a WIFILOGIN_CALLBACK_*
-typedef int (*WifiLoginCallback)(void *msgWork, void *data);
+typedef int (*WifiLoginCallback)(void *messageWork, void *data);
 
 enum {
     // The callback is done

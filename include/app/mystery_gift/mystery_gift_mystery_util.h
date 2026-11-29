@@ -147,7 +147,7 @@ void MysterySequence_End(MysterySeq *seq);
 void MysterySequence_SetReturn(MysterySeq *seq, u32 state);
 void MysterySequence_Return(MysterySeq *seq);
 
-MysteryOamText *MysteryOamText_Create(const ClActorSetup *setup, u16 width, u16 height, u32 palette, u8 paletteOffset,
+MysteryOamText *MysteryOamText_Create(const CellActorSetup *setup, u16 width, u16 height, u32 palette, u8 paletteOffset,
                                       u32 surface, BmpOamSys *bmpOam, PrintQueue *queue, HeapID heapId);
 void MysteryOamText_Delete(MysteryOamText *oamText);
 void MysteryOamText_Clear(MysteryOamText *oamText);

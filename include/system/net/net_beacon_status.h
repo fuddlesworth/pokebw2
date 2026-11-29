@@ -6,7 +6,7 @@
 #include "system/net/net_game_beacon.h"
 
 // The game's beacon status (beacon_status.c), kept in GameData: among others, the greeting that the player's beacons
-// send. msgHeapId is the heap the default greeting's message data is loaded with
+// send. messageHeapId is the heap the default greeting's message data is loaded with
 
 #define BEACON_STATUS_RECORD_MAX 8
 
@@ -26,7 +26,7 @@ struct BeaconStatus {
     StrBuf *greeting;
 };
 
-BeaconStatus *BeaconStatus_Create(HeapID heapId, HeapID msgHeapId);
+BeaconStatus *BeaconStatus_Create(HeapID heapId, HeapID messageHeapId);
 void BeaconStatus_Free(BeaconStatus *status);
 // Returns the status, which the log of received beacons (game_beacon.h's GameBeaconInfoTable_GetCount) is at the start
 // of

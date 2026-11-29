@@ -26,11 +26,11 @@ enum {
 };
 
 ISS *InteractiveSound_Create(GameData *gameData, HeapID heapId);
-void InteractiveSound_Free(ISS *iss);
-void InteractiveSound_Update(ISS *iss);
-void ISS_ChangeZone(ISS *iss, u16 zoneId);
-ISSSwitchSys *ISS_GetSwitchSys(ISS *iss);
-ISS3DSoundSys *ISS_Get3DSoundSys(ISS *iss);
-ISSDungeonSys *ISS_GetDungeonSys(ISS *iss);
+void InteractiveSound_Free(ISS *interactiveSound);
+void InteractiveSound_Update(ISS *interactiveSound);
+void InteractiveSound_ChangeZone(ISS *interactiveSound, u16 zoneId);
+ISSSwitchSys *InteractiveSound_GetSwitchSystem(ISS *interactiveSound);
+ISS3DSoundSys *InteractiveSound_Get3DSoundSystem(ISS *interactiveSound);
+ISSDungeonSys *InteractiveSound_GetDungeonSystem(ISS *interactiveSound);
 
 #endif // POKEBW2_SYSTEM_SOUND_INTERACTIVE_SOUND_INTERACTIVE_SOUND_SYSTEM_H

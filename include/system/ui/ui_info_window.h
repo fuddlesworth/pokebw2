@@ -9,9 +9,9 @@
 
 // Loads the bar's graphics into the BG's palette and characters, and draws it every VBlank from then on. gameData
 // may be NULL, for a bar that shows no Wi-Fi state
-void InfoWin_Init(u8 bg, u8 palette, GameData *gameData, HeapID heapId);
+void InfoWindow_Init(u8 bg, u8 palette, GameData *gameData, HeapID heapId);
 // Reads the clock, the battery and the network, and marks the parts that changed to be drawn
-void InfoWin_Update(void);
-void InfoWin_Exit(void);
+void InfoWindow_Update(void);
+void InfoWindow_Exit(void);
 
 #endif // POKEBW2_SYSTEM_UI_UI_INFO_WINDOW_H

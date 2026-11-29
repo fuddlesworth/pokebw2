@@ -19,6 +19,6 @@ void CGearPhrases_Set(CGearSave *cgear, u32 index, const PMSData *sentence);
 CGearSave *CGearPhrases_GetBlock(SaveControl *save);
 
 // Overlay 185, the phrase select
-extern const GameProcFunctions PMS_INPUT_PROC_FUNCTIONS;
+extern const GameProcFunctions EASY_CHAT_INPUT_PROC_FUNCTIONS;
 
 #endif // POKEBW2_SYSTEM_SYSTEM_EASY_CHAT_H

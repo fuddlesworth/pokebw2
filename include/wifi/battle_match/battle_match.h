@@ -29,8 +29,8 @@ struct WifiBattleMatchPlayer {
     u8 mac[6];
     u8 padding26[2];
     // The wins, losses and battles played of the record: the live competition's LIVEMATCH_COUNT_WON,
-    // LIVEMATCH_COUNT_LOST and LIVEMATCH_COUNT_PLAYED, or the random matches' RNDMATCH_FIELD_WIN and
-    // RNDMATCH_FIELD_LOSE
+    // LIVEMATCH_COUNT_LOST and LIVEMATCH_COUNT_PLAYED, or the random matches' RANDOM_MATCH_FIELD_WINDOW and
+    // RANDOM_MATCH_FIELD_LOSE
     u32 record1;
     u32 record2;
     u32 record0;
@@ -38,7 +38,7 @@ struct WifiBattleMatchPlayer {
     PMSData sentence;
     // The cup ID of the player's entry in the tournament block (TOURNAMENT_FIELD_CUP_ID), which the two players compare
     u32 entryField2;
-    // 100, which overlay 290 and the live competition check with BattleRec_IsVersionSupported
+    // 100, which overlay 290 and the live competition check with BattleRecord_IsVersionSupported
     u32 battleRecordVersion;
     s32 gsid;
     // The player's record ID in the Sake database, which the Wi-Fi competition reads the other player's team by

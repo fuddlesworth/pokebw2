@@ -59,7 +59,7 @@ BOOL G3DTextDraw_CreateResource(G3DResource *texture, const char *texName, u32 p
     res.heightIndex = 6;
     res.texOffset = 0;
     res.plttOffset = 0;
-    texData = GFL_G3DResGetTexData(texture);
+    texData = GFL_G3DResourceGetTexData(texture);
     res.texVramKey = texData->texInfo.vramKey;
     res.plttVramKey = texData->plttInfo.vramKey;
     dictOffset = texData->texInfo.ofsDict;
@@ -129,7 +129,7 @@ u32 G3DTextDraw_GetTexDimCount(void) {
 
 static void G3DTextDraw_PrepareBitmap(GFLBitmap *bitmap) {
     u8 *pixels = GFL_BitmapGetPixelData(bitmap);
-    u32 size = GFL_BitmapCalcPixelDataSize(bitmap);
+    u32 size = GFL_BitmapCalculationPixelDataSize(bitmap);
     u32 i;
 
     for (i = 0; i < size; i++) {

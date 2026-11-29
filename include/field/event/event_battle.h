@@ -20,7 +20,7 @@ GameEvent *EventTrainerBattleCall_Create(GameSystem *gsys, Field *field, u32 sty
 GameEvent *EventBSubwayBattleCall_Create(GameSystem *gsys, Field *field, BtlSetup *setup);
 GameEvent *CreateTrialHouseBattleEvent(GameSystem *gsys, Field *field, BtlSetup *setup);
 GameEvent *EventInfinityDungeonBattleCall_Create(GameSystem *gsys, Field *field, BtlSetup *setup);
-GameEvent *EventWbtBattleCall_Create(GameSystem *gsys, Field *field, BtlSetup *setup);
+GameEvent *EventWorldTournamentBattleCall_Create(GameSystem *gsys, Field *field, BtlSetup *setup);
 // The capture demonstration's battle
 GameEvent *EventCaptureDemo_Create(GameSystem *gsys, Field *field, HeapID heapId);
 // A battle against a trainer, who sends out the Pokémon of the in-game trade of the index once it is done

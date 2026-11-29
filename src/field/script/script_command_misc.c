@@ -103,7 +103,7 @@ BOOL ScriptCommand_Misc_ElevatorRegisterBirthdayEntry(VM *vm, FieldScriptEnv *en
     u32 gender;
     const u16 *name;
     WordSet *wordSet;
-    StrBuf *strBuf;
+    StrBuf *stringBuf;
     GameData *gameData = FieldScriptEnv_GetGameData(env);
 
     wordIndex = ScriptReadAny(vm, env);
@@ -118,10 +118,10 @@ BOOL ScriptCommand_Misc_ElevatorRegisterBirthdayEntry(VM *vm, FieldScriptEnv *en
     }
     name = TrainerLogSave_GetEntryName(data, index);
     wordSet = ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env));
-    strBuf = GFL_StrBufCreate(8, HEAPID_TAIL(HEAPID_USER));
-    GFL_StrBufLoadString(strBuf, name);
-    GFL_WordSetSetStrbuf(wordSet, wordIndex, strBuf, gender, TRUE, GAME_LANGUAGE);
-    GFL_StrBufFree(strBuf);
+    stringBuf = GFL_StringBufCreate(8, HEAPID_TAIL(HEAPID_USER));
+    GFL_StringBufLoadString(stringBuf, name);
+    GFL_WordSetSetStringBuffer(wordSet, wordIndex, stringBuf, gender, TRUE, GAME_LANGUAGE);
+    GFL_StringBufFree(stringBuf);
     return FALSE;
 }
 
@@ -168,8 +168,8 @@ BOOL ScriptCommand_Misc_ElevatorSetTablePtr(VM *vm, FieldScriptEnv *env) {
 BOOL ScriptCommand_Misc_ElevatorBuildListMenu(VM *vm, FieldScriptEnv *env) {
     ElevatorFloor *table = FieldScriptEnv_GetElevatorTable(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    StrBuf *expanded = ScriptWork_GetMainStrBuf(work);
-    StrBuf *temp = ScriptWork_GetAltStrBuf(work);
+    StrBuf *expanded = ScriptWork_GetMainStringBuf(work);
+    StrBuf *temp = ScriptWork_GetAltStringBuf(work);
     u16 zoneId = GetScriptEnvZoneID(env);
     u32 count = ElevatorTable_CountEntries(table);
     u32 i;
@@ -220,8 +220,8 @@ BOOL ScriptCommand_Misc_ItemCollectorGetPrice(VM *vm, FieldScriptEnv *env) {
     u16 group = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
 
-    prices = GFL_ArcSysReadHeapNewLZGetLen(ARCID_ITEM_COLLECTOR, ITEM_COLLECTOR_FILES[group], FALSE,
-                                           HEAPID_TAIL(heapId), &size);
+    prices = GFL_ArcSystemReadHeapNewLZGetLen(ARCID_ITEM_COLLECTOR, ITEM_COLLECTOR_FILES[group], FALSE,
+                                              HEAPID_TAIL(heapId), &size);
     size /= sizeof(ItemCollectorPrice);
     *result = 0;
     for (i = 0; i < size; i++) {
@@ -247,8 +247,8 @@ BOOL ScriptCommand_Misc_ItemCollectorCheckGroup(VM *vm, FieldScriptEnv *env) {
     ItemCollectorPrice *prices;
     u32 i;
 
-    prices = GFL_ArcSysReadHeapNewLZGetLen(ARCID_ITEM_COLLECTOR, ITEM_COLLECTOR_FILES[group], FALSE,
-                                           HEAPID_TAIL(heapId), &size);
+    prices = GFL_ArcSystemReadHeapNewLZGetLen(ARCID_ITEM_COLLECTOR, ITEM_COLLECTOR_FILES[group], FALSE,
+                                              HEAPID_TAIL(heapId), &size);
     size /= sizeof(ItemCollectorPrice);
     *result = FALSE;
     for (i = 0; i < size; i++) {
@@ -274,12 +274,12 @@ BOOL ScriptCommand_Misc_WordSetLoadItemCollectorPrice(VM *vm, FieldScriptEnv *en
     u16 digits = ScriptReadAny(vm, env);
     WordSet *wordSet = ScriptWork_GetWordSet(work);
 
-    prices = GFL_ArcSysReadHeapNewLZGetLen(ARCID_ITEM_COLLECTOR, ITEM_COLLECTOR_FILES[group], FALSE,
-                                           HEAPID_TAIL(heapId), &size);
+    prices = GFL_ArcSystemReadHeapNewLZGetLen(ARCID_ITEM_COLLECTOR, ITEM_COLLECTOR_FILES[group], FALSE,
+                                              HEAPID_TAIL(heapId), &size);
     size /= sizeof(ItemCollectorPrice);
     for (i = 0; i < size; i++) {
         if (item == prices[i].item) {
-            WordSetNumber(wordSet, wordIndex, prices[i].price, digits, NUM_PAD_NONE, TRUE);
+            WordSetNumber(wordSet, wordIndex, prices[i].price, digits, NUMBER_PAD_NONE, TRUE);
             break;
         }
     }
@@ -300,8 +300,8 @@ BOOL ScriptCommand_Misc_ItemCollectorSell(VM *vm, FieldScriptEnv *env) {
     gameData = FieldScriptEnv_GetGameData(env);
     // The player's state is read but not used
     GameData_GetPlayerState(gameData);
-    prices = GFL_ArcSysReadHeapNewLZGetLen(ARCID_ITEM_COLLECTOR, ITEM_COLLECTOR_FILES[group], FALSE,
-                                           HEAPID_TAIL(heapId), &size);
+    prices = GFL_ArcSystemReadHeapNewLZGetLen(ARCID_ITEM_COLLECTOR, ITEM_COLLECTOR_FILES[group], FALSE,
+                                              HEAPID_TAIL(heapId), &size);
     size /= sizeof(ItemCollectorPrice);
     for (i = 0; i < size; i++) {
         if (item == prices[i].item) {

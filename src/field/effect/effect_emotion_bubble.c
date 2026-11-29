@@ -110,8 +110,8 @@ static void FieldEffectEmotionBubble_InitResource(FieldEffectEmotionBubble *emot
     ArcTool *arc = FieldEffects_GetArc(emotionBubble->effects);
 
     for (i = 0; i < EMOTION_BUBBLE_KIND_COUNT; i++) {
-        emotionBubble->resources[i] = GFL_G3DSysReadArcToolResource(arc, EMOTION_BUBBLE_MODEL_FILES[i]);
-        GFL_G3DResUploadTexData(emotionBubble->resources[i]);
+        emotionBubble->resources[i] = GFL_G3DSystemReadArcToolResource(arc, EMOTION_BUBBLE_MODEL_FILES[i]);
+        GFL_G3DResourceUploadTexData(emotionBubble->resources[i]);
         emotionBubble->models[i] = GFL_G3DMdlCreate(emotionBubble->resources[i], 0, emotionBubble->resources[i]);
         emotionBubble->actors[i] = GFL_G3DActorCreate(emotionBubble->models[i], NULL, 0);
     }
@@ -124,7 +124,7 @@ static void FieldEffectEmotionBubble_DeleteResource(FieldEffectEmotionBubble *em
     for (i = 0; i < EMOTION_BUBBLE_KIND_COUNT; i++) {
         GFL_G3DActorFree(emotionBubble->actors[i]);
         GFL_G3DMdlFree(emotionBubble->models[i]);
-        GFL_G3DResFree(emotionBubble->resources[i]);
+        GFL_G3DResourceFree(emotionBubble->resources[i]);
     }
 }
 
@@ -158,7 +158,7 @@ FieldEffectTask *FieldEffectEmotionBubble_StartHeld(FieldEffects *effects, Field
     return FieldEffects_TCBCreate(effects, &EMOTION_BUBBLE_AUTO_END_TASK_VTABLE, NULL, 0, &params, 0);
 }
 
-BOOL FldeffEmotionBubble_IsFinished(FieldEffectTask *task) {
+BOOL FieldEffectEmotionBubble_IsFinished(FieldEffectTask *task) {
     if (task != NULL) {
         EmotionBubbleTask *emotionBubbleTask = FieldEffects_GetObjectWork(task);
 
@@ -188,7 +188,7 @@ static void FieldEffectEmotionBubble_UpdateHeldTask(FieldEffectTask *task, void 
         emotionBubbleTask->done = TRUE;
         return;
     }
-    CopyActorWPos(emotionBubbleTask->params.actor, &pos);
+    CopyActorWPosition(emotionBubbleTask->params.actor, &pos);
     FieldEffectEmotionBubble_StepAnimation(emotionBubbleTask, &pos);
     FieldEffects_SetObjectPosition(task, &pos);
 }
@@ -203,7 +203,7 @@ static void FieldEffectEmotionBubble_UpdateTask(FieldEffectTask *task, void *wor
         FieldEffects_DeleteObject(task);
         return;
     }
-    CopyActorWPos(emotionBubbleTask->params.actor, &pos);
+    CopyActorWPosition(emotionBubbleTask->params.actor, &pos);
     FieldEffectEmotionBubble_StepAnimation(emotionBubbleTask, &pos);
     FieldEffects_SetObjectPosition(task, &pos);
 }
@@ -225,7 +225,8 @@ static void FieldEffectEmotionBubble_DrawTask(FieldEffectTask *task, void *work)
     NNS_G3dGeFlushBuffer();
     MTX_Identity33_(&status.rotation);
     FieldEffects_GetObjectPosition(task, &status.translation);
-    GFL_G3DSysDrawObjBBoxCull(emotionBubbleTask->params.emotionBubble->actors[emotionBubbleTask->params.kind], &status);
+    GFL_G3DSystemDrawObjBBoxCull(emotionBubbleTask->params.emotionBubble->actors[emotionBubbleTask->params.kind],
+                                 &status);
     NNS_G3dGlbSetProjectionMtx(&saved);
     NNS_G3dGlbFlushP();
     NNS_G3dGeFlushBuffer();
@@ -247,7 +248,7 @@ static void FieldEffectEmotionBubble_PlaySe(u32 kind) {
     case EMOTION_BUBBLE_ELLIPSIS:
         return;
     }
-    GFL_SndSEPlay(se);
+    GFL_SoundSEPlay(se);
 }
 
 // Turns src from the camera's view space into the world's
@@ -258,7 +259,7 @@ static void FieldEffectEmotionBubble_RotateByCamera(G3DCamera *camera, const Vec
     MtxFx43 lookAt;
     MtxFx33 rot;
 
-    GFL_G3DCameraGetLookatPos(camera, &camPos);
+    GFL_G3DCameraGetLookatPosition(camera, &camPos);
     GFL_G3DCameraGetLookatUpVector(camera, &camUp);
     GFL_G3DCameraGetLookatTarget(camera, &target);
     MTX_LookAt(&camPos, &camUp, &target, &lookAt);

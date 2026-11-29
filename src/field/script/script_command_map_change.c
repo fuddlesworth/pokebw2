@@ -77,10 +77,10 @@ BOOL ScriptCommand_MapChange_MapChangeQuicksand(VM *vm, FieldScriptEnv *env) {
     gameData = GSYS_GetGameData(gsys);
     eventData = GameData_GetEventData(gameData);
     eventWork = GameData_GetEventWork(gameData);
-    FieldPlayer_GetWPos(Field_GetPlayer(field), &playerPos);
+    FieldPlayer_GetWPosition(Field_GetPlayer(field), &playerPos);
     trigger = FindQuicksandTrigger(eventData, eventWork, &playerPos, DIR_NONE);
     if (trigger != NULL) {
-        GetTriggerCenterPos(trigger, &effectPosition);
+        GetTriggerCenterPosition(trigger, &effectPosition);
     }
     pos.x = GRID_TO_FX32(x);
     pos.y = 0;
@@ -151,7 +151,7 @@ BOOL ScriptCommand_MapChange_MapChangeWarpRail(VM *vm, FieldScriptEnv *env) {
     GameEvent *event = GSYS_GetNowEvent(gsys);
 
     FieldNoGridMapper_CreatePositionExternal(Field_GetNoGridMapper(field), zoneId, componentId, front, side, &pos,
-                                             HEAPID_FIELDMAP);
+                                             HEAPID_FIELD_MAP);
     GameEvent_ChainNext(event, EventMapChangeWarp_CreateRail(gsys, field, zoneId, &pos, dir, FALSE));
     return TRUE;
 }
@@ -168,7 +168,7 @@ BOOL ScriptCommand_MapChange_MapChangeRail(VM *vm, FieldScriptEnv *env) {
     GameEvent *event = GSYS_GetNowEvent(gsys);
 
     FieldNoGridMapper_CreatePositionExternal(Field_GetNoGridMapper(field), zoneId, componentId, front, side, &pos,
-                                             HEAPID_FIELDMAP);
+                                             HEAPID_FIELD_MAP);
     GameEvent_ChainNext(event, EventMapChange_CreateRail(gsys, field, zoneId, &pos, dir, FALSE));
     return TRUE;
 }

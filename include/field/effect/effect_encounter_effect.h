@@ -66,7 +66,7 @@ typedef struct {
     u32 heapSize;
 } EncounterEffectInfo;
 
-// Every encounter effect, by its ID, which EncEff_StartEvent runs
+// Every encounter effect, by its ID, which EncounterEffect_StartEvent runs
 extern const EncounterEffectInfo ENCOUNTER_EFFECT_CONTROLLERS[ENCOUNTER_EFFECT_COUNT];
 
 void EncounterEffect_LoadCaptureGridSubOvls(EncEff *effect);

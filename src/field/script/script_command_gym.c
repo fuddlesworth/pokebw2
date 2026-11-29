@@ -217,8 +217,8 @@ BOOL ScriptCommand_Gym_MistraltonGymFireCannon(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_Gym_Gym0601FanAmbienceStart(VM *vm, FieldScriptEnv *env) {
-    FieldSnd_PlayAmbience(GameData_GetFieldSoundSystem(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env))),
-                          SEQ_SE_GYM_H02);
+    FieldSound_PlayAmbience(GameData_GetFieldSoundSystem(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env))),
+                            SEQ_SE_GYM_H02);
     return FALSE;
 }
 

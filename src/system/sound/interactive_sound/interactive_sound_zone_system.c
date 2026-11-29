@@ -84,7 +84,7 @@ void InteractiveSoundZoneSystem_Disable(ISSZoneSys *sys) {
 }
 
 static void InteractiveSoundZoneSystem_LoadArcData(ISSZoneSys *sys, HeapID heapId) {
-    ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_ISS_ZONE, HEAPID_TAIL(heapId));
+    ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_ISS_ZONE, HEAPID_TAIL(heapId));
     int count = GFL_ArcToolGetDataMax(handle);
     int i;
 
@@ -150,10 +150,10 @@ static void InteractiveSoundZoneSystem_UpdateCore(ISSZoneSys *sys) {
     if (sys->fadeTime > sys->counter) {
         sys->counter++;
         if (sys->trackMaskIn != 0) {
-            GFL_SndBGMSetVolume(sys->trackMaskIn, SND_VOLUME_MAX * ((f32)sys->counter / sys->fadeTime));
+            GFL_SoundBGMSetVolume(sys->trackMaskIn, SND_VOLUME_MAX * ((f32)sys->counter / sys->fadeTime));
         }
         if (sys->trackMaskOut != 0) {
-            GFL_SndBGMSetVolume(sys->trackMaskOut, SND_VOLUME_MAX * (1.0f - (f32)sys->counter / sys->fadeTime));
+            GFL_SoundBGMSetVolume(sys->trackMaskOut, SND_VOLUME_MAX * (1.0f - (f32)sys->counter / sys->fadeTime));
         }
     }
 }

@@ -33,7 +33,7 @@ struct Field {
     MoneyWin *moneyWin;
     PlaceName *placeName;
     FieldFMissionInfo *funfestMissionInfo;
-    FesGimmick *fesGimmick;
+    FesGimmick *funfestGimmick;
     FieldExpObjSystem *expObjSystem;
     MMSys *actorSystem;
     NoGridMapper *noGridMapper;
@@ -93,7 +93,7 @@ struct Field {
     FieldLensFlare *lensFlare;
 };
 
-UnionEffect *Field_GetUnionEff(Field *field);
+UnionEffect *Field_GetUnionEffect(Field *field);
 void Field_InitCommonWork(FieldGimmickWorkBlock *block);
 
 // The memory of the field's heap 0x89, in overlay 36's .bss (which file defines it isn't known yet)

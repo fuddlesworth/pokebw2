@@ -101,7 +101,7 @@ void PokedexSearchEngine_Free(PokedexSearchEngine *engine) {
 BOOL PokedexSearchEngine_Step(PokedexSearchEngine *engine, HeapID heapId, u16 *count, u16 **list) {
     switch (engine->step) {
     case STEP_OPEN:
-        engine->arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_DATA, heapId);
+        engine->arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_DATA, heapId);
         engine->step = STEP_LOAD_LIST;
         break;
     case STEP_LOAD_LIST:
@@ -140,11 +140,11 @@ BOOL PokedexSearchEngine_Step(PokedexSearchEngine *engine, HeapID heapId, u16 *c
             u8 type1;
             u8 type2;
 
-            if (!PokeDex_IsSeen(engine->pokedex, species)) {
+            if (!PokemonDex_IsSeen(engine->pokedex, species)) {
                 engine->excluded[i] = 1;
                 continue;
             }
-            PokeDex_GetShownSexRareForm(engine->pokedex, species, &sex, &rare, &shownForm, heapId);
+            PokemonDex_GetShownSexRareForm(engine->pokedex, species, &sex, &rare, &shownForm, heapId);
             displayedForm = shownForm;
             if (engine->total == NATIONAL_COUNT) {
                 form = displayedForm;
@@ -155,7 +155,7 @@ BOOL PokedexSearchEngine_Step(PokedexSearchEngine *engine, HeapID heapId, u16 *c
             }
             if ((engine->criteria->order >= 2 && engine->criteria->order <= 5) ||
                 engine->criteria->type1 != CRITERIA_ANY || engine->criteria->type2 != CRITERIA_ANY) {
-                if (!PokeDex_IsCaught(engine->pokedex, species)) {
+                if (!PokemonDex_IsCaught(engine->pokedex, species)) {
                     engine->excluded[i] = 1;
                     continue;
                 }
@@ -274,7 +274,8 @@ u32 PokedexSearchEngine_LoadList(u32 type, HeapID heapId, u16 **outList) {
     } else {
         u16 *regionalTable = PML_PersonalLoadRegionalDexTable(heapId, &size);
         u32 length;
-        u16 *national = GFL_ArcSysReadHeapNewLZGetLen(ARCID_POKEDEX_DATA, FILE_NATIONAL_ORDER, FALSE, heapId, &length);
+        u16 *national =
+            GFL_ArcSystemReadHeapNewLZGetLen(ARCID_POKEDEX_DATA, FILE_NATIONAL_ORDER, FALSE, heapId, &length);
         u16 count = length >> 1;
         u16 *list = GFL_HeapAllocate(heapId, size * 2, FALSE, "zukan_search_engine.c", 862);
         u16 n = 0;

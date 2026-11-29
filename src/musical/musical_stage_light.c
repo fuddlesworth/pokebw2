@@ -29,21 +29,21 @@ StaActLightSys *StageLight_InitSystem(HeapID heapId, StaActing *stage) {
         sys->lights[i].type = 0;
     }
     sys->followActive = FALSE;
-    sys->clactUnit = ClActUnit_Create(5, 0, sys->heapId);
-    ClActUnit_UseSystemRenderer(sys->clactUnit);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_MUSICAL, sys->heapId);
-    sys->palette = ClActSys_LoadPltt(arc, 4, CLACT_VRAM_MAIN, 0, sys->heapId);
-    sys->chars = ClActSys_LoadChars(arc, 10, FALSE, CLACT_VRAM_MAIN, sys->heapId);
-    sys->cellAnims = ClActSys_LoadCellAnims(arc, 20, 23, sys->heapId);
+    sys->clactUnit = CellActorUnit_Create(5, 0, sys->heapId);
+    CellActorUnit_UseSystemRenderer(sys->clactUnit);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_MUSICAL, sys->heapId);
+    sys->palette = CellActorSystem_LoadPltt(arc, 4, CELL_ACTOR_VRAM_MAIN, 0, sys->heapId);
+    sys->chars = CellActorSystem_LoadChars(arc, 10, FALSE, CELL_ACTOR_VRAM_MAIN, sys->heapId);
+    sys->cellAnims = CellActorSystem_LoadCellAnims(arc, 20, 23, sys->heapId);
     GFL_ArcToolFree(arc);
     return sys;
 }
 
 void StageLight_TermSystem(StaActLightSys *sys) {
-    ClActSys_FreePltt(sys->palette);
-    ClActSys_FreeChars(sys->chars);
-    ClActSys_FreeCellAnims(sys->cellAnims);
-    ClActUnit_Delete(sys->clactUnit);
+    CellActorSystem_FreePltt(sys->palette);
+    CellActorSystem_FreeChars(sys->chars);
+    CellActorSystem_FreeCellAnims(sys->cellAnims);
+    CellActorUnit_Delete(sys->clactUnit);
     GFL_HeapFree(sys);
 }
 
@@ -64,22 +64,22 @@ static void StageLight_UpdateLight(StaActLightSys *sys, StaActLight *light) {
     u16 scroll = sys->stage == NULL ? 128 : StageActing_GetScrollOffset(sys->stage);
 
     if (light->type == 1) {
-        ClActorPos pos;
+        CellActorPosition pos;
 
         pos.x = FX_FX32_TO_F32(light->pos.x) - scroll;
         pos.y = FX_FX32_TO_F32(light->pos.y);
-        ClActor_SetSurfacePos(light->actor, &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(light->actor, &pos, CELL_ACTOR_SURFACE_MAIN);
         if (sys->stage != NULL && StageActing_GetLightUpPokemon(sys->stage) != STAGE_LIGHT_NO_POKEMON) {
-            ClActor_SetVisible(light->actor, FALSE);
+            CellActor_SetVisible(light->actor, FALSE);
         } else {
-            ClActor_SetVisible(light->actor, TRUE);
+            CellActor_SetVisible(light->actor, TRUE);
         }
     }
 }
 
 static void StageLight_UpdateFollowLight(StaActLightSys *sys) {
     if (sys->followActive == FALSE && StageActing_GetLightUpPokemon(sys->stage) != STAGE_LIGHT_NO_POKEMON) {
-        ClActorSetup setup;
+        CellActorSetup setup;
 
         sys->followActive = TRUE;
         setup.x = 128;
@@ -87,29 +87,29 @@ static void StageLight_UpdateFollowLight(StaActLightSys *sys) {
         setup.sequence = 0;
         setup.priority = 0;
         setup.bgPriority = 2;
-        sys->followActor = ClActor_Create(sys->clactUnit, sys->chars, sys->palette, sys->cellAnims, &setup,
-                                          CLACT_SURFACE_MAIN, sys->heapId);
-        ClActor_SetVisible(sys->followActor, TRUE);
+        sys->followActor = CellActor_Create(sys->clactUnit, sys->chars, sys->palette, sys->cellAnims, &setup,
+                                            CELL_ACTOR_SURFACE_MAIN, sys->heapId);
+        CellActor_SetVisible(sys->followActor, TRUE);
     }
     if (sys->followActive == TRUE) {
-        StaActPokeSys *pokeSys;
+        StaActPokeSys *pokemonSystem;
         StaActPoke *poke;
         u16 scroll;
         VecFx32 pokemonPosition;
-        ClActorPos pos;
+        CellActorPosition pos;
 
         if (StageActing_GetLightUpPokemon(sys->stage) == STAGE_LIGHT_NO_POKEMON) {
-            ClActor_Delete(sys->followActor);
+            CellActor_Delete(sys->followActor);
             sys->followActive = FALSE;
             return;
         }
-        pokeSys = StageActing_GetPokemonSystem(sys->stage);
+        pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
         poke = StageActing_GetPokemon(sys->stage, StageActing_GetLightUpPokemon(sys->stage));
         scroll = StageActing_GetScrollOffset(sys->stage);
-        StagePokemon_GetPosition(pokeSys, poke, &pokemonPosition);
+        StagePokemon_GetPosition(pokemonSystem, poke, &pokemonPosition);
         pos.x = FX_FX32_TO_F32(pokemonPosition.x) - scroll;
         pos.y = FX_FX32_TO_F32(pokemonPosition.y) - 32.0f;
-        ClActor_SetSurfacePos(sys->followActor, &pos, CLACT_SURFACE_MAIN);
+        CellActor_SetSurfacePosition(sys->followActor, &pos, CELL_ACTOR_SURFACE_MAIN);
     }
 }
 
@@ -119,7 +119,7 @@ void StageLight_DrawSystem(StaActLightSys *sys) {
 StaActLight *StageLight_AddLight(StaActLightSys *sys, u32 type) {
     u8 i;
     StaActLight *light;
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     for (i = 0; i < 4; i++) {
         if (sys->lights[i].type == 0) {
@@ -133,14 +133,14 @@ StaActLight *StageLight_AddLight(StaActLightSys *sys, u32 type) {
     setup.sequence = 0;
     setup.priority = 0;
     setup.bgPriority = 2;
-    light->actor = ClActor_Create(sys->clactUnit, sys->chars, sys->palette, sys->cellAnims, &setup, CLACT_SURFACE_MAIN,
-                                  sys->heapId);
-    ClActor_SetVisible(light->actor, TRUE);
+    light->actor = CellActor_Create(sys->clactUnit, sys->chars, sys->palette, sys->cellAnims, &setup,
+                                    CELL_ACTOR_SURFACE_MAIN, sys->heapId);
+    CellActor_SetVisible(light->actor, TRUE);
     return light;
 }
 
 void StageLight_DelLight(StaActLightSys *sys, StaActLight *light) {
-    ClActor_Delete(light->actor);
+    CellActor_Delete(light->actor);
     light->type = 0;
 }
 

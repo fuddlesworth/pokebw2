@@ -28,7 +28,7 @@ class Patterns(unittest.TestCase):
         self.assertTrue(nr.CASE.search("    case 3:"))
         self.assertTrue(nr.CASE.search("case 0x1f :"))
         self.assertTrue(nr.CASE.search("case -1:"))
-        self.assertFalse(nr.CASE.search("case SEQ_INIT:"))
+        self.assertFalse(nr.CASE.search("case SEQUENCE_INIT:"))
 
     def test_compares(self):
         for text in ("x == 2", "x != 0x20", "x == 10)"):

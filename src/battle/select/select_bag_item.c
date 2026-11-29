@@ -50,7 +50,7 @@ void BattleBagItem_MakePocketLists(BBagWork *work) {
     u8 pocket;
     u8 bits;
 
-    pockets = GFL_ArcSysReadHeapNew(ARCID_B_BAG_ITEM, 0, work->param->heapId);
+    pockets = GFL_ArcSystemReadHeapNew(ARCID_B_BAG_ITEM, 0, work->param->heapId);
     for (i = 0; i < 3; i++) {
         for (j = 0;; j++) {
             slot = BagSave_GetItemIndexHandle(work->param->bag, sBattleBagSourcePockets[i], j);

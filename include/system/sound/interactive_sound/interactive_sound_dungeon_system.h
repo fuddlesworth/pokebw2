@@ -15,8 +15,8 @@ void InteractiveSoundDungeonSystem_Update(ISSDungeonSys *sys);
 void InteractiveSoundDungeonSystem_RequestChangeZone(ISSDungeonSys *sys, u16 zoneId);
 void InteractiveSoundDungeonSystem_Enable(ISSDungeonSys *sys);
 void InteractiveSoundDungeonSystem_Disable(ISSDungeonSys *sys);
-BOOL ISSDungeonSys_IsEnabled(ISSDungeonSys *sys);
+BOOL InteractiveSoundDungeonSystem_IsEnabled(ISSDungeonSys *sys);
 // Whether the dungeon archive lists the zone
-BOOL ISSDungeonSys_IsZoneRegist(ISSDungeonSys *sys, u16 zoneId);
+BOOL InteractiveSoundDungeonSystem_IsZoneRegist(ISSDungeonSys *sys, u16 zoneId);
 
 #endif // POKEBW2_SYSTEM_SOUND_INTERACTIVE_SOUND_INTERACTIVE_SOUND_DUNGEON_SYSTEM_H

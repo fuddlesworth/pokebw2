@@ -14,19 +14,19 @@ static void EasyChatInputViewTool_ScrollTask(TCB *tcb, void *data);
 static void EasyChatInputViewTool_BlendTask(TCB *tcb, void *data);
 static void EasyChatInputViewTool_BrightTask(TCB *tcb, void *data);
 
-const ClActorPos EASY_CHAT_INPUT_VIEW_CURSOR_HIDE_POSITION = { 400, 300 };
+const CellActorPosition EASY_CHAT_INPUT_VIEW_CURSOR_HIDE_POSITION = { 400, 300 };
 
 void EasyChatInputViewTool_SetupScrollWork(EasyChatInputViewToolScrollWork *wk, u32 bg, int direction, int vector,
                                            int wait) {
     wk->bg = bg;
     if (direction == EASY_CHAT_INPUT_VIEW_TOOL_SCROLL_X) {
-        wk->pos = GFL_BGSysGetBGOffsetX2(bg);
+        wk->pos = GFL_BGSystemGetBGOffsetX2(bg);
         wk->op = BG_MOVE_SET_X;
     } else {
-        wk->pos = GFL_BGSysGetBGOffsetY2(bg);
+        wk->pos = GFL_BGSystemGetBGOffsetY2(bg);
         wk->op = BG_MOVE_SET_Y;
     }
-    wk->endPos = (wk->pos + vector) & 0x1ff;
+    wk->endPosition = (wk->pos + vector) & 0x1ff;
     wk->pos <<= FX32_SHIFT;
     wk->step = (vector << FX32_SHIFT) / wait;
     wk->timer = wait;
@@ -63,10 +63,10 @@ static void EasyChatInputViewTool_ScrollTask(TCB *tcb, void *data) {
 
     if (wk->timer) {
         wk->pos += wk->step;
-        GFL_BGSysMoveBG(wk->bg, wk->op, wk->pos >> FX32_SHIFT);
+        GFL_BGSystemMoveBG(wk->bg, wk->op, wk->pos >> FX32_SHIFT);
         wk->timer--;
     } else {
-        GFL_BGSysMoveBG(wk->bg, wk->op, wk->endPos);
+        GFL_BGSystemMoveBG(wk->bg, wk->op, wk->endPosition);
     }
 }
 

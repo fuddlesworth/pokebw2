@@ -68,8 +68,8 @@ static BOOL ScriptCommand_PokemonLeague_PlayGrimsleyModel0Animation(VM *vm, Fiel
 }
 
 static BOOL ScriptCommand_PokemonLeague_PlayCaitlinAmbience(VM *vm, FieldScriptEnv *env) {
-    FieldSnd_PlayAmbience(GameData_GetFieldSoundSystem(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env))),
-                          SEQ_SE_SW_CATTLEYA_03);
+    FieldSound_PlayAmbience(GameData_GetFieldSoundSystem(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env))),
+                            SEQ_SE_SW_CATTLEYA_03);
     return FALSE;
 }
 

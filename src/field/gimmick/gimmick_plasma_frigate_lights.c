@@ -94,14 +94,14 @@ void PlasmaFrigateLights_PlaySwitchAnim(GameSystem *gsys, int index) {
     PlasmaFrigateLightsWork *work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), GIMMICK_WORK_ID);
 
     PlasmaFrigateLights_PlaySwitchSecond(work, index);
-    GFL_SndSEPlay(SEQ_SE_SW_PLAZMASHIP_04);
+    GFL_SoundSEPlay(SEQ_SE_SW_PLAZMASHIP_04);
 }
 
 void PlasmaFrigateLights_PlayLightAnim(GameSystem *gsys, int index) {
     PlasmaFrigateLightsWork *work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), GIMMICK_WORK_ID);
 
     PlasmaFrigateLights_PlayLightSecond(work, index);
-    GFL_SndSEPlay(SEQ_SE_SW_PLAZMASHIP_05);
+    GFL_SoundSEPlay(SEQ_SE_SW_PLAZMASHIP_05);
 }
 
 static void PlasmaFrigateLights_LoadScene(PlasmaFrigateLightsWork *work) {
@@ -158,30 +158,30 @@ static void PlasmaFrigateLights_InitModel(FieldExpObjSystem *expObj, u16 model, 
     FieldExpObj_SetActorCulling(expObj, 0, model, 1);
     FieldExpObj_SetActorHidden(expObj, 0, model, FALSE);
     for (i = 0; i < animCount; i++) {
-        anm = FieldExpObj_GetAnmInfo(expObj, 0, model, i);
-        FieldExpObjAnm_SetLooped(anm, FALSE);
-        FieldExpObjAnm_SetPaused(anm, TRUE);
-        FieldExpObj_SetAnm(expObj, 0, model, i, FALSE);
+        anm = FieldExpObj_GetAnimInfo(expObj, 0, model, i);
+        FieldExpObjAnim_SetLooped(anm, FALSE);
+        FieldExpObjAnim_SetPaused(anm, TRUE);
+        FieldExpObj_SetAnim(expObj, 0, model, i, FALSE);
     }
 }
 
 // Plays the animation from its first frame
 static void PlasmaFrigateLights_PlayAnimation(FieldExpObjSystem *expObj, u16 model, u16 anm, BOOL looped) {
-    FieldExpObjAnm *anmInfo = FieldExpObj_GetAnmInfo(expObj, 0, model, anm);
+    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
-    FieldExpObjAnm_SetPaused(anmInfo, FALSE);
-    FieldExpObjAnm_SetLooped(anmInfo, looped);
-    FieldExpObj_SetAnm(expObj, 0, model, anm, TRUE);
-    FieldExpObj_SetAnmFrame(expObj, 0, model, anm, 0);
+    FieldExpObjAnim_SetPaused(animInfo, FALSE);
+    FieldExpObjAnim_SetLooped(animInfo, looped);
+    FieldExpObj_SetAnim(expObj, 0, model, anm, TRUE);
+    FieldExpObj_SetAnimFrame(expObj, 0, model, anm, 0);
 }
 
 // Stops the animation at its first frame
 static void PlasmaFrigateLights_StopAnimation(FieldExpObjSystem *expObj, u16 model, u16 anm) {
-    FieldExpObjAnm *anmInfo = FieldExpObj_GetAnmInfo(expObj, 0, model, anm);
+    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
-    FieldExpObjAnm_SetPaused(anmInfo, TRUE);
-    FieldExpObj_SetAnm(expObj, 0, model, anm, FALSE);
-    FieldExpObj_SetAnmFrame(expObj, 0, model, anm, 0);
+    FieldExpObjAnim_SetPaused(animInfo, TRUE);
+    FieldExpObj_SetAnim(expObj, 0, model, anm, FALSE);
+    FieldExpObj_SetAnimFrame(expObj, 0, model, anm, 0);
 }
 
 // Plays the switch's second animation once and stops its first
@@ -195,20 +195,20 @@ static void PlasmaFrigateLights_PlaySwitchSecond(PlasmaFrigateLightsWork *work, 
 // Puts the switch at the end of its first animation, with the second stopped
 static void PlasmaFrigateLights_ShowSwitchFirstEnd(PlasmaFrigateLightsWork *work, u16 index) {
     u16 model = index + MODEL_SWITCH;
-    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 0);
+    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, model, 0);
 
-    FieldExpObj_SetAnm(work->expObj, 0, model, 0, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 0, FieldExpObjAnim_GetLastFrame(anm));
+    FieldExpObj_SetAnim(work->expObj, 0, model, 0, TRUE);
+    FieldExpObj_SetAnimFrame(work->expObj, 0, model, 0, FieldExpObjAnim_GetLastFrame(anm));
     PlasmaFrigateLights_StopAnimation(work->expObj, model, 1);
 }
 
 // Puts the switch at the end of its second animation, with the first stopped
 static void PlasmaFrigateLights_ShowSwitchSecondEnd(PlasmaFrigateLightsWork *work, u16 index) {
     u16 model = index + MODEL_SWITCH;
-    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 1);
+    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, model, 1);
 
-    FieldExpObj_SetAnm(work->expObj, 0, model, 1, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 1, FieldExpObjAnim_GetLastFrame(anm));
+    FieldExpObj_SetAnim(work->expObj, 0, model, 1, TRUE);
+    FieldExpObj_SetAnimFrame(work->expObj, 0, model, 1, FieldExpObjAnim_GetLastFrame(anm));
     PlasmaFrigateLights_StopAnimation(work->expObj, model, 0);
 }
 
@@ -220,10 +220,10 @@ static void PlasmaFrigateLights_PlayLightSecond(PlasmaFrigateLightsWork *work, u
 // Puts the light at the end of its second animation, with the first stopped
 static void PlasmaFrigateLights_ShowLightSecondEnd(PlasmaFrigateLightsWork *work, u16 index) {
     u16 model = index + MODEL_LIGHT;
-    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 1);
+    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, model, 1);
 
-    FieldExpObj_SetAnm(work->expObj, 0, model, 1, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 1, FieldExpObjAnim_GetLastFrame(anm));
+    FieldExpObj_SetAnim(work->expObj, 0, model, 1, TRUE);
+    FieldExpObj_SetAnimFrame(work->expObj, 0, model, 1, FieldExpObjAnim_GetLastFrame(anm));
     PlasmaFrigateLights_StopAnimation(work->expObj, model, 0);
 }
 

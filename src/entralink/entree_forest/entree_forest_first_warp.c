@@ -23,7 +23,7 @@ GameEvent *CheckEntralinkForestFirstWarpEvent(Field *field, GameSystem *gsys, Fi
     if (!IsZoneEntralinkHub(zoneId)) {
         return NULL;
     }
-    FieldPlayer_GetWPos(player, &playerPos);
+    FieldPlayer_GetWPosition(player, &playerPos);
     for (i = 0; i < 3; i++) {
         if (playerPos.x >= (0x7e << 14) + (i << 22) && playerPos.x <= (0x7e << 14) + (i << 22) &&
             playerPos.z >= (0xb2 << 14) && playerPos.z <= (0xb2 << 14)) {

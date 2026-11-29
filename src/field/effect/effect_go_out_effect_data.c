@@ -43,7 +43,7 @@ FieldLensFlareData *FieldLensFlareData_Create(HeapID heapId) {
     FieldLensFlareData *data;
 
     data = GFL_HeapAllocate(heapId, sizeof(FieldLensFlareData), TRUE, "field_goout_effect_data.c", 57);
-    data->entries = GFL_ArcSysReadHeapNewLZGetLen(ARCID_FIELD_GOOUT_EFFECT_DATA, 0, 0, heapId, &data->byteCount);
+    data->entries = GFL_ArcSystemReadHeapNewLZGetLen(ARCID_FIELD_GOOUT_EFFECT_DATA, 0, 0, heapId, &data->byteCount);
     return data;
 }
 

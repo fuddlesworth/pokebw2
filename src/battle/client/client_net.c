@@ -14,7 +14,7 @@
 #include "system/player/player_my_status.h"
 #include "system/ui/ui_string_tool.h"
 
-// The link battle's commands, in the order of BTL_NET_COMMANDS
+// The link battle's commands, in the order of BATTLE_NET_COMMANDS
 enum {
     BATTLE_NET_COMMAND_VERSION = 0x100,
     BATTLE_NET_COMMAND_SYNC_DATA,
@@ -89,8 +89,8 @@ typedef struct {
     u32 recvSizes[4];
     // By client id
     PokeParty *parties[4];
-    // The party packet exchange's BtlNetPartyPacket as it arrives, or the trainer exchange's BtlCommTrainerData, which
-    // BattleNet_GetPlayerInfo also reads as a PlayerInfo
+    // The party packet exchange's BtlNetPartyPacket as it arrives, or the trainer exchange's BattleCommTrainerData,
+    // which BattleNet_GetPlayerInfo also reads as a PlayerInfo
     void *tempBuffer;
     u32 tempSize;
     union {
@@ -118,8 +118,8 @@ static void *GetPlayerInfoRecvBuffer(int netId, void *work, int size);
 static void RecvPlayerInfo(int netId, int size, const void *data, void *work, NetHandle *handle);
 static void *GetTrainerRecvBuffer(int netId, void *work, int size);
 static void RecvTrainer(int netId, int size, const void *data, void *work, NetHandle *handle);
-static BtlCommTrainerData *CreateCommTrainerData(const BtlSetupTrainer *trainer, HeapID heapId);
-static void FreeCommTrainerData(BtlCommTrainerData *data);
+static BattleCommTrainerData *CreateCommTrainerData(const BtlSetupTrainer *trainer, HeapID heapId);
+static void FreeCommTrainerData(BattleCommTrainerData *data);
 static void *GetReplyRecvBuffer(int netId, void *work, int size);
 static void RecvReply(int netId, int size, const void *data, void *work, NetHandle *handle);
 static void RecvServerCommand(int netId, int size, const void *data, void *work, NetHandle *handle);
@@ -132,7 +132,7 @@ static inline void ClearRecvBuffers(void) {
     for (i = 0; i < 4; i++) {
         sWork->recvBuffers[i] = NULL;
         sWork->recvSizes[i] = 0;
-        sWork->clientIds[i] = BTL_CLIENT_NONE;
+        sWork->clientIds[i] = BATTLE_CLIENT_NONE;
     }
     for (i = 0; i < 4; i++) {
         sWork->parties[i] = NULL;
@@ -301,7 +301,7 @@ BOOL BattleNet_GetSyncData(BtlMainSyncData *data) {
 
 // Sends this machine's party to everyone
 u8 BattleNet_SendParty(PokeParty *party) {
-    return GFL_NetSendCommandToMachine(sWork->netHandle, 0xff, BATTLE_NET_COMMAND_PARTY, PokeParty_GetSaveDataSize(),
+    return GFL_NetSendCommandToMachine(sWork->netHandle, 0xff, BATTLE_NET_COMMAND_PARTY, PokemonParty_GetSaveDataSize(),
                                        party, 0, 1, 1);
 }
 
@@ -338,7 +338,7 @@ BOOL BattleNet_SendChatter(void *chatter) {
     u32 size;
 
     if (doesChatotExist(chatter)) {
-        size = PerapVoice_GetSize();
+        size = ChatotVoice_GetSize();
     } else {
         size = sizeof(u32);
         chatter = &sWork->sendBuf.noChatter;
@@ -442,9 +442,9 @@ PokeParty *BattleNet_GetParty(u8 clientId) {
     }
     party = sWork->parties[clientId];
     if (party != NULL) {
-        count = PokeParty_GetPkmCount(party);
+        count = PokemonParty_GetPkmCount(party);
         for (i = 0; i < count; i++) {
-            PokeParty_GetPkm(party, i);
+            PokemonParty_GetPkm(party, i);
         }
         return party;
     }
@@ -499,9 +499,9 @@ PlayerInfo *BattleNet_GetPlayerInfo(u8 clientId) {
 
 // Sends this machine's trainer to everyone
 BOOL BattleNet_SendTrainer(BtlSetupTrainer *trainer) {
-    BtlCommTrainerData *data = CreateCommTrainerData(trainer, HEAPID_TAIL(sWork->heapId));
+    BattleCommTrainerData *data = CreateCommTrainerData(trainer, HEAPID_TAIL(sWork->heapId));
     BOOL result = GFL_NetSendCommandToMachine(sWork->netHandle, 0xff, BATTLE_NET_COMMAND_TRAINER,
-                                              sizeof(BtlCommTrainerData), data, 0, 1, 0);
+                                              sizeof(BattleCommTrainerData), data, 0, 1, 0);
 
     FreeCommTrainerData(data);
     return result;
@@ -526,7 +526,7 @@ BOOL BattleNet_IsTrainerReceived(void) {
     return FALSE;
 }
 
-BtlCommTrainerData *BattleNet_GetTrainer(void) {
+BattleCommTrainerData *BattleNet_GetTrainer(void) {
     return sWork->tempBuffer;
 }
 
@@ -541,19 +541,19 @@ void BattleNet_EndTrainerExchange(void) {
 }
 
 // A trainer as a link battle sends it, with its name copied out of the string buffer
-static BtlCommTrainerData *CreateCommTrainerData(const BtlSetupTrainer *trainer, HeapID heapId) {
-    BtlCommTrainerData *data = GFL_HeapAllocate(heapId, sizeof(BtlCommTrainerData), TRUE, "btl_net.c", 841);
+static BattleCommTrainerData *CreateCommTrainerData(const BtlSetupTrainer *trainer, HeapID heapId) {
+    BattleCommTrainerData *data = GFL_HeapAllocate(heapId, sizeof(BattleCommTrainerData), TRUE, "btl_net.c", 841);
 
     MI_CpuCopy8(trainer, data, sizeof(BtlSetupTrainer));
-    MIi_CpuClear16(GFL_StrBufGetTerminator(), data->name, sizeof(data->name));
+    MIi_CpuClear16(GFL_StringBufGetTerminator(), data->name, sizeof(data->name));
     if (trainer->name != NULL) {
-        data->nameLength = GFL_StrBufGetCharCount(trainer->name);
-        wcharsncpy(GFL_StrBufGetStringPtr(trainer->name), data->name, NELEMS(data->name));
+        data->nameLength = GFL_StringBufGetCharCount(trainer->name);
+        wcharsncpy(GFL_StringBufGetStringPtr(trainer->name), data->name, NELEMS(data->name));
     }
     return data;
 }
 
-static void FreeCommTrainerData(BtlCommTrainerData *data) {
+static void FreeCommTrainerData(BattleCommTrainerData *data) {
     GFL_HeapFree(data);
 }
 
@@ -716,7 +716,7 @@ BtlNetPartyPacket *BattleNet_CreatePartyPacket(u32 size, HeapID heapId) {
     BtlNetPartyPacket *packet = GFL_HeapAllocate(heapId, size + sizeof(BtlNetPartyPacket), TRUE, "btl_net.c", 1143);
 
     packet->size = size;
-    packet->clientId = BTL_CLIENT_NONE;
+    packet->clientId = BATTLE_CLIENT_NONE;
     return packet;
 }
 
@@ -731,7 +731,7 @@ void BattleNet_SetPartyPacket(BtlNetPartyPacket *packet, PokeParty *party, u8 cl
 }
 
 // The link battle's commands, from 0x100
-const NetCommand BTL_NET_COMMANDS[9] = {
+const NetCommand BATTLE_NET_COMMANDS[9] = {
     { RecvVersion, NULL },
     { RecvSyncData, NULL },
     { RecvParty, GetPartyRecvBuffer },

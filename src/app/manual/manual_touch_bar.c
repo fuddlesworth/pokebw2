@@ -77,7 +77,7 @@ struct ManualTouchBar {
 // An arrow: its actor, the area and the keys that press it, the animation and the sound of a press, and the icon
 // it counts as
 typedef struct {
-    ClActorSetup setup;
+    CellActorSetup setup;
     u8 left;
     u8 right;
     u8 top;
@@ -197,8 +197,8 @@ void ManualTouchBar_SetMode(ManualTouchBar *bar, u32 mode) {
         case MANUAL_TOUCHBAR_MODE_TITLE:
             break;
         case MANUAL_TOUCHBAR_MODE_EXPLAIN:
-            ClActor_SetVisible(bar->arrows[0], FALSE);
-            ClActor_SetVisible(bar->arrows[1], FALSE);
+            CellActor_SetVisible(bar->arrows[0], FALSE);
+            CellActor_SetVisible(bar->arrows[1], FALSE);
             break;
         case MANUAL_TOUCHBAR_MODE_NONE:
             break;
@@ -229,19 +229,19 @@ void ManualTouchBar_SetPage(ManualTouchBar *bar, u8 pageCount, u8 page) {
     bar->page = page;
     if (bar->mode == MANUAL_TOUCHBAR_MODE_EXPLAIN) {
         if (bar->pageCount <= 1) {
-            ClActor_SetVisible(bar->arrows[0], FALSE);
-            ClActor_SetVisible(bar->arrows[1], FALSE);
+            CellActor_SetVisible(bar->arrows[0], FALSE);
+            CellActor_SetVisible(bar->arrows[1], FALSE);
             ManualTouchBar_ClearText(bar);
         } else {
             if (bar->page == 0) {
-                ClActor_SetVisible(bar->arrows[0], FALSE);
-                ClActor_SetVisible(bar->arrows[1], TRUE);
+                CellActor_SetVisible(bar->arrows[0], FALSE);
+                CellActor_SetVisible(bar->arrows[1], TRUE);
             } else if (bar->page == pageCount - 1) {
-                ClActor_SetVisible(bar->arrows[0], TRUE);
-                ClActor_SetVisible(bar->arrows[1], FALSE);
+                CellActor_SetVisible(bar->arrows[0], TRUE);
+                CellActor_SetVisible(bar->arrows[1], FALSE);
             } else {
-                ClActor_SetVisible(bar->arrows[0], TRUE);
-                ClActor_SetVisible(bar->arrows[1], TRUE);
+                CellActor_SetVisible(bar->arrows[0], TRUE);
+                CellActor_SetVisible(bar->arrows[1], TRUE);
             }
             ManualTouchBar_PrintPage(bar);
         }
@@ -273,7 +273,7 @@ static void ManualTouchBar_CreateBar(ManualTouchBar *bar) {
     setup.bg = 6;
     setup.bgPalette = 3;
     setup.objPalette = 1;
-    setup.vramType = CLACT_VRAM_MAIN;
+    setup.vramType = CELL_ACTOR_VRAM_MAIN;
     bar->bar = TouchBar_Create(&setup, bar->common->heapId);
     TouchBar_SetIconVisible(bar->bar, TOUCHBAR_ICON_CLOSE, FALSE);
 }
@@ -287,10 +287,10 @@ static void ManualTouchBar_CreateWindows(ManualTouchBar *bar) {
     for (i = 0; i < WINDOW_COUNT; i++) {
         const ManualWindowSetup *setup = &sManualTouchBarWindows[i];
 
-        bar->windows[i] = BmpWin_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height,
-                                               setup->palette, setup->fromEnd);
-        GFL_BitmapFill(BmpWin_GetBitmap(bar->windows[i]), 0);
-        BmpWin_FlushChar(bar->windows[i]);
+        bar->windows[i] = BmpWindow_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height,
+                                                  setup->palette, setup->fromEnd);
+        GFL_BitmapFill(BmpWindow_GetBitmap(bar->windows[i]), 0);
+        BmpWindow_FlushChar(bar->windows[i]);
         bar->printing[i] = FALSE;
     }
 }
@@ -301,7 +301,7 @@ static void ManualTouchBar_FreeWindows(ManualTouchBar *bar) {
     PrintQueue_Clear(bar->common->touchBarQueue);
     for (i = 0; i < WINDOW_COUNT; i++) {
         bar->printing[i] = FALSE;
-        BmpWin_Free(bar->windows[i]);
+        BmpWindow_Free(bar->windows[i]);
     }
 }
 
@@ -311,12 +311,12 @@ static void ManualTouchBar_UpdateWindows(ManualTouchBar *bar) {
 
     for (i = 0; i < WINDOW_COUNT; i++) {
         if (bar->printing[i]) {
-            if (!PrintQueue_IsBitmapPending(bar->common->touchBarQueue, BmpWin_GetBitmap(bar->windows[i]))) {
+            if (!PrintQueue_IsBitmapPending(bar->common->touchBarQueue, BmpWindow_GetBitmap(bar->windows[i]))) {
                 BmpWin *window = bar->windows[i];
 
-                BmpWin_FlushChar(window);
-                BmpWin_FlushMap(window);
-                GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
+                BmpWindow_FlushChar(window);
+                BmpWindow_FlushMap(window);
+                GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
                 bar->printing[i] = FALSE;
             }
         }
@@ -325,8 +325,8 @@ static void ManualTouchBar_UpdateWindows(ManualTouchBar *bar) {
 
 static void ManualTouchBar_ClearText(ManualTouchBar *bar) {
     PrintQueue_Clear(bar->common->touchBarQueue);
-    GFL_BitmapFill(BmpWin_GetBitmap(bar->windows[WINDOW_TEXT]), 0);
-    BmpWin_FlushChar(bar->windows[WINDOW_TEXT]);
+    GFL_BitmapFill(BmpWindow_GetBitmap(bar->windows[WINDOW_TEXT]), 0);
+    BmpWindow_FlushChar(bar->windows[WINDOW_TEXT]);
     bar->printing[WINDOW_TEXT] = FALSE;
 }
 
@@ -334,11 +334,11 @@ static void ManualTouchBar_PrintCategoryPrompt(ManualTouchBar *bar) {
     StrBuf *str;
 
     PrintQueue_Clear(bar->common->touchBarQueue);
-    GFL_BitmapFill(BmpWin_GetBitmap(bar->windows[WINDOW_TEXT]), 0);
-    str = GFL_MsgDataLoadStrbufNew(bar->common->messageSystem, ManualMenu_Text_PleaseSelectCategory);
-    PrintQueue_PrintColor(bar->common->touchBarQueue, BmpWin_GetBitmap(bar->windows[WINDOW_TEXT]),
+    GFL_BitmapFill(BmpWindow_GetBitmap(bar->windows[WINDOW_TEXT]), 0);
+    str = GFL_MessageDataLoadStringBufferNew(bar->common->messageSystem, ManualMenu_Text_PleaseSelectCategory);
+    PrintQueue_PrintColor(bar->common->touchBarQueue, BmpWindow_GetBitmap(bar->windows[WINDOW_TEXT]),
                           sManualTouchBarTextX[MANUAL_TOUCHBAR_MODE_CATEGORY], 4, str, bar->common->font, TEXT_COLOR);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
     bar->printing[WINDOW_TEXT] = TRUE;
     ManualTouchBar_UpdateWindows(bar);
 }
@@ -347,11 +347,11 @@ static void ManualTouchBar_PrintTitlePrompt(ManualTouchBar *bar) {
     StrBuf *str;
 
     PrintQueue_Clear(bar->common->touchBarQueue);
-    GFL_BitmapFill(BmpWin_GetBitmap(bar->windows[WINDOW_TEXT]), 0);
-    str = GFL_MsgDataLoadStrbufNew(bar->common->messageSystem, ManualMenu_Text_PleaseSelectWhatWant);
-    PrintQueue_PrintColor(bar->common->touchBarQueue, BmpWin_GetBitmap(bar->windows[WINDOW_TEXT]),
+    GFL_BitmapFill(BmpWindow_GetBitmap(bar->windows[WINDOW_TEXT]), 0);
+    str = GFL_MessageDataLoadStringBufferNew(bar->common->messageSystem, ManualMenu_Text_PleaseSelectWhatWant);
+    PrintQueue_PrintColor(bar->common->touchBarQueue, BmpWindow_GetBitmap(bar->windows[WINDOW_TEXT]),
                           sManualTouchBarTextX[MANUAL_TOUCHBAR_MODE_TITLE], 4, str, bar->common->font, TEXT_COLOR);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
     bar->printing[WINDOW_TEXT] = TRUE;
     ManualTouchBar_UpdateWindows(bar);
 }
@@ -362,17 +362,17 @@ static void ManualTouchBar_PrintPage(ManualTouchBar *bar) {
     StrBuf *str;
 
     PrintQueue_Clear(bar->common->touchBarQueue);
-    GFL_BitmapFill(BmpWin_GetBitmap(bar->windows[WINDOW_TEXT]), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(bar->windows[WINDOW_TEXT]), 0);
     wordSet = GFL_WordSetSystemCreateDefault(bar->common->heapId);
-    format = GFL_MsgDataLoadStrbufNew(bar->common->messageSystem, ManualMenu_Text_Empty);
-    str = GFL_StrBufCreate(16, bar->common->heapId);
+    format = GFL_MessageDataLoadStringBufferNew(bar->common->messageSystem, ManualMenu_Text_Empty);
+    str = GFL_StringBufCreate(16, bar->common->heapId);
     WordSetNumber(wordSet, 0, bar->page + 1, 1, 0, TRUE);
     WordSetNumber(wordSet, 1, bar->pageCount, 1, 0, TRUE);
-    GFL_WordSetFormatStrbuf(wordSet, str, format);
-    PrintQueue_PrintColor(bar->common->touchBarQueue, BmpWin_GetBitmap(bar->windows[WINDOW_TEXT]),
+    GFL_WordSetFormatStringBuffer(wordSet, str, format);
+    PrintQueue_PrintColor(bar->common->touchBarQueue, BmpWindow_GetBitmap(bar->windows[WINDOW_TEXT]),
                           sManualTouchBarTextX[MANUAL_TOUCHBAR_MODE_EXPLAIN], 4, str, bar->common->font, TEXT_COLOR);
-    GFL_StrBufFree(str);
-    GFL_StrBufFree(format);
+    GFL_StringBufFree(str);
+    GFL_StringBufFree(format);
     GFL_WordSetSystemFree(wordSet);
     bar->printing[WINDOW_TEXT] = TRUE;
     ManualTouchBar_UpdateWindows(bar);
@@ -380,20 +380,21 @@ static void ManualTouchBar_PrintPage(ManualTouchBar *bar) {
 
 static void ManualTouchBar_CreateArrows(ManualTouchBar *bar) {
     u8 i;
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), bar->common->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), bar->common->heapId);
 
-    bar->palette = ClActSys_LoadPlttRange(arc, AppMenuCommon_GetTouchBarPaletteFile(), CLACT_VRAM_SUB, 4 * 0x20, 0, 3,
-                                          bar->common->heapId);
-    bar->chars =
-        ClActSys_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, CLACT_VRAM_SUB, bar->common->heapId);
-    bar->cellAnims = ClActSys_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(0),
-                                            AppMenuCommon_GetTouchBarAnimFile(0), bar->common->heapId);
+    bar->palette = CellActorSystem_LoadPlttRange(arc, AppMenuCommon_GetTouchBarPaletteFile(), CELL_ACTOR_VRAM_SUB,
+                                                 4 * 0x20, 0, 3, bar->common->heapId);
+    bar->chars = CellActorSystem_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, CELL_ACTOR_VRAM_SUB,
+                                           bar->common->heapId);
+    bar->cellAnims = CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(0),
+                                                   AppMenuCommon_GetTouchBarAnimFile(0), bar->common->heapId);
     GFL_ArcToolFree(arc);
     for (i = 0; i < ARROW_COUNT; i++) {
-        bar->arrows[i] = ClActor_Create(ManualGraphic_GetCellActorUnit(bar->common->graphic), bar->chars, bar->palette,
-                                        bar->cellAnims, &sManualTouchBarArrows[i].setup, 1, bar->common->heapId);
-        ClActor_SetVisible(bar->arrows[i], FALSE);
-        ClActor_SetAutoAnim(bar->arrows[i], TRUE);
+        bar->arrows[i] =
+            CellActor_Create(ManualGraphic_GetCellActorUnit(bar->common->graphic), bar->chars, bar->palette,
+                             bar->cellAnims, &sManualTouchBarArrows[i].setup, 1, bar->common->heapId);
+        CellActor_SetVisible(bar->arrows[i], FALSE);
+        CellActor_SetAutoAnim(bar->arrows[i], TRUE);
     }
 }
 
@@ -401,11 +402,11 @@ static void ManualTouchBar_FreeArrows(ManualTouchBar *bar) {
     u8 i;
 
     for (i = 0; i < ARROW_COUNT; i++) {
-        ClActor_Delete(bar->arrows[i]);
+        CellActor_Delete(bar->arrows[i]);
     }
-    ClActSys_FreeCellAnims(bar->cellAnims);
-    ClActSys_FreeChars(bar->chars);
-    ClActSys_FreePltt(bar->palette);
+    CellActorSystem_FreeCellAnims(bar->cellAnims);
+    CellActorSystem_FreeChars(bar->chars);
+    CellActorSystem_FreePltt(bar->palette);
 }
 
 // Reads the arrows: a press by key or touch plays the arrow's animation, and the arrow is decided once it ends
@@ -416,7 +417,7 @@ static void ManualTouchBar_UpdateArrows(ManualTouchBar *bar) {
         u8 i;
 
         for (i = 0; i < ARROW_COUNT; i++) {
-            if (ClActor_IsVisible(bar->arrows[i])) {
+            if (CellActor_IsVisible(bar->arrows[i])) {
                 const ManualTouchBarArrow *arrow = &sManualTouchBarArrows[i];
                 u32 x;
                 u32 y;
@@ -438,9 +439,9 @@ static void ManualTouchBar_UpdateArrows(ManualTouchBar *bar) {
             }
         }
         if (pressed) {
-            ClActor_SetSequence(bar->arrows[bar->arrow], sManualTouchBarArrows[bar->arrow].pressedAnim);
+            CellActor_SetSequence(bar->arrows[bar->arrow], sManualTouchBarArrows[bar->arrow].pressedAnim);
             if (sManualTouchBarArrows[bar->arrow].se != 0) {
-                GFL_SndSEPlay(sManualTouchBarArrows[bar->arrow].se);
+                GFL_SoundSEPlay(sManualTouchBarArrows[bar->arrow].se);
             }
             bar->arrowState = ARROW_STATE_TOUCHED;
         }
@@ -450,8 +451,8 @@ static void ManualTouchBar_UpdateArrows(ManualTouchBar *bar) {
         bar->arrowState = ARROW_STATE_ANIM;
         break;
     case ARROW_STATE_ANIM:
-        if (!ClActor_IsAnimActive(bar->arrows[bar->arrow])) {
-            ClActor_SetSequence(bar->arrows[bar->arrow], sManualTouchBarArrows[bar->arrow].setup.sequence);
+        if (!CellActor_IsAnimActive(bar->arrows[bar->arrow])) {
+            CellActor_SetSequence(bar->arrows[bar->arrow], sManualTouchBarArrows[bar->arrow].setup.sequence);
             bar->arrowState = ARROW_STATE_DECIDED;
         }
         break;

@@ -15,7 +15,7 @@ struct RivalEntry {
     u8 form;
 };
 
-u8 getHollowNum(RivalDataSave *save);
+u8 getHollowNumber(RivalDataSave *save);
 
 RivalEntry *RivalSelect_GetEntry(FesGimmick *gimmick, u32 id);
 void RivalSelect_SelectOtherRandom(FesGimmick *gimmick, u32 id);

@@ -221,18 +221,19 @@ static BOOL WorldTournamentDownload_Init(GameProc *proc, u32 *state, void *param
     TDownloadWork *wk;
 
     GFL_OvlLoad(OVERLAY_APP_UI);
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_WBT_RECORD, 0x40000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(TDownloadWork), HEAPID_WBT_RECORD);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_WORLD_TOURNAMENT_RECORD, 0x40000);
+    wk = GFL_ProcInitSubsystem(proc, sizeof(TDownloadWork), HEAPID_WORLD_TOURNAMENT_RECORD);
     MI_CpuFill8(wk, 0, sizeof(TDownloadWork));
-    wk->heapId = HEAPID_WBT_RECORD;
+    wk->heapId = HEAPID_WORLD_TOURNAMENT_RECORD;
     wk->param = param;
     wk->graphic = WorldTournamentDownloadGraphic_Create(0, wk->heapId);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, wk->heapId);
     wk->wordSet = GFL_WordSetSystemCreate(8, 40, wk->heapId);
-    wk->msgData[0] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_DOWNLOAD, wk->heapId);
+    wk->msgData[0] =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_DOWNLOAD, wk->heapId);
     wk->msgData[1] = NULL;
     wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
-    wk->tcbEx = GFL_TCBExMgrCreate(wk->heapId, wk->heapId, 32, 32);
+    wk->tcbEx = GFL_TCBExManagerCreate(wk->heapId, wk->heapId, 32, 32);
     wk->stream = NULL;
     wk->streamString = NULL;
     wk->waitIcon = NULL;
@@ -249,10 +250,10 @@ static BOOL WorldTournamentDownload_Exit(GameProc *proc, u32 *state, void *param
     WorldTournamentDownload_ExitWork(wk);
     WorldTournamentDownloadSave_FreeSaved(wk);
     KeyCursor_Free(wk->keyCursor);
-    AppTaskMenuRes_Free(wk->taskMenuRes);
+    AppTaskMenuResource_Free(wk->taskMenuResource);
     for (i = 0; i < 2; i++) {
         if (wk->msgData[i] != NULL) {
-            GFL_MsgDataFree(wk->msgData[i]);
+            GFL_MessageDataFree(wk->msgData[i]);
             wk->msgData[i] = NULL;
         }
     }
@@ -260,7 +261,7 @@ static BOOL WorldTournamentDownload_Exit(GameProc *proc, u32 *state, void *param
     PrintQueue_Free(wk->printQueue);
     GFL_WordSetSystemFree(wk->wordSet);
     GFL_FontFree(wk->font);
-    GFL_TCBExMgrFree(wk->tcbEx);
+    GFL_TCBExManagerFree(wk->tcbEx);
     WorldTournamentDownloadGraphic_Delete(wk->graphic);
     heapId = wk->heapId;
     GFL_ProcReleaseSubsystem(proc);
@@ -301,7 +302,7 @@ static BOOL WorldTournamentDownload_Main(GameProc *proc, u32 *state, void *param
         break;
     }
     WorldTournamentDownload_Update(wk);
-    GFL_TCBExMgrUpdate(wk->tcbEx);
+    GFL_TCBExManagerUpdate(wk->tcbEx);
     WorldTournamentDownloadSave_UpdateWaitIcon(wk);
     WorldTournamentDownload_FlushWindows(wk);
     WorldTournamentDownloadGraphic_Main(wk->graphic);
@@ -326,7 +327,7 @@ static void WorldTournamentDownload_InitWork(TDownloadWork *wk) {
     wk->slotPosition = 0;
     wk->slotCursor = 0;
     for (i = 0; i < 3; i++) {
-        wk->listPos[i] = 0;
+        wk->listPosition[i] = 0;
         wk->listCursor[i] = 0;
         wk->listScroll[i] = 0;
     }
@@ -348,7 +349,7 @@ static void WorldTournamentDownload_InitWork(TDownloadWork *wk) {
     for (i = 0; i < WORLD_TOURNAMENT_DOWNLOAD_SAVE_SLOTS; i++) {
         wk->savedData[i] = NULL;
     }
-    wk->objPos = GFL_ArcSysReadHeapNew(ARCID_T_DOWNLOAD, 16, wk->heapId);
+    wk->objPosition = GFL_ArcSystemReadHeapNew(ARCID_T_DOWNLOAD, 16, wk->heapId);
     wk->unk284 = NULL;
     for (i = 0; i < WORLD_TOURNAMENT_DOWNLOAD_RECEIVED_MAX; i++) {
         wk->receivedData[i] = NULL;
@@ -360,7 +361,7 @@ static void WorldTournamentDownload_InitWork(TDownloadWork *wk) {
         wk->receivedCount = WorldTournamentDownloadSave_LoadDownloaded(wk);
     }
     WorldTournamentDownloadUtil_Init(wk);
-    AppPrintsysCommon_Init(&wk->printWait, 6);
+    AppPrintSystemCommon_Init(&wk->printWait, 6);
     wk->keyCursor = KeyCursor_Create(15, TRUE, TRUE, wk->heapId);
     WorldTournamentDownload_InitMode(wk);
 }
@@ -399,7 +400,7 @@ static void WorldTournamentDownload_ExitWork(TDownloadWork *wk) {
             wk->receivedData[i] = NULL;
         }
     }
-    GFL_HeapFree(wk->objPos);
+    GFL_HeapFree(wk->objPosition);
     if (wk->unk284 != NULL) {
         GFL_HeapFree(wk->unk284);
     }
@@ -426,8 +427,8 @@ static void WorldTournamentDownload_FlushWindows(TDownloadWork *wk) {
         if (wk->windows[i].window != NULL) {
             PrintWindow_Flush(&wk->windows[i], wk->printQueue);
             if (wk->mapFlushMask & (1 << i)) {
-                BmpWin_FlushMap(wk->windows[i].window);
-                GFL_BGSysLoadScr(BmpWin_GetBGIndex(wk->windows[i].window));
+                BmpWindow_FlushMap(wk->windows[i].window);
+                GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(wk->windows[i].window));
                 wk->mapFlushMask &= ~(1 << i);
             }
         }
@@ -437,7 +438,7 @@ static void WorldTournamentDownload_FlushWindows(TDownloadWork *wk) {
 static void WorldTournamentDownload_InitSelect(TDownloadWork *wk) {
     int i;
 
-    GFL_BGSysMoveBG(2, BG_MOVE_SET_Y, 0);
+    GFL_BGSystemMoveBG(2, BG_MOVE_SET_Y, 0);
     wk->listCount = wk->lastSlot + 1;
     wk->flags &= ~WORLD_TOURNAMENT_DOWNLOAD_FLAG_NO_SAVED;
     if (wk->listCount == 0) {
@@ -525,13 +526,13 @@ static BOOL WorldTournamentDownload_SelectTouch(TDownloadWork *wk) {
         wk->flags |= WORLD_TOURNAMENT_DOWNLOAD_FLAG_SELECT_MOVED;
         WorldTournamentDownloadUtil_SetCursorKeys(wk, TRUE);
         wk->seq = WORLD_TOURNAMENT_DOWNLOAD_SELECT_WAIT_PRINT;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         GCTX_HIDSetUsingTouch(TRUE);
     }
     if (input != 0) {
         WorldTournamentDownloadUtil_UpdateCursorMode(wk, FALSE, TRUE, FALSE);
         wk->seq = WORLD_TOURNAMENT_DOWNLOAD_SELECT_WAIT_CLOSE_BUTTON;
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         result = TRUE;
     }
     return result;
@@ -547,7 +548,7 @@ static BOOL WorldTournamentDownload_SelectKeys(TDownloadWork *wk) {
     if (GCTX_HIDIsUsingTouch() == TRUE) {
         if (GCTX_HIDGetPressedKeys()) {
             WorldTournamentDownloadUtil_UpdateCursorMode(wk, TRUE, input, input);
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
         }
         done = TRUE;
     }
@@ -556,20 +557,20 @@ static BOOL WorldTournamentDownload_SelectKeys(TDownloadWork *wk) {
             pos = WorldTournamentDownloadSave_NextSlot(wk, FALSE, wk->slotPosition);
             if (pos != wk->slotPosition) {
                 moved = TRUE;
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
             wk->slotPosition = pos;
         } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_DOWN) {
             pos = WorldTournamentDownloadSave_NextSlot(wk, TRUE, wk->slotPosition);
             if (pos != wk->slotPosition) {
                 moved = TRUE;
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
             wk->slotPosition = pos;
         } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
             WorldTournamentDownloadUtil_SetCursorKeys(wk, TRUE);
             wk->seq = WORLD_TOURNAMENT_DOWNLOAD_SELECT_WAIT_PRINT;
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             GCTX_HIDSetUsingTouch(FALSE);
         } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
             WorldTournamentDownloadUtil_PressButton(wk, WORLD_TOURNAMENT_DOWNLOAD_BUTTON_X,
@@ -585,7 +586,7 @@ static BOOL WorldTournamentDownload_SelectKeys(TDownloadWork *wk) {
     if (input == WORLD_TOURNAMENT_DOWNLOAD_INPUT_KEY) {
         result = TRUE;
         wk->seq = WORLD_TOURNAMENT_DOWNLOAD_SELECT_WAIT_CLOSE_BUTTON;
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
     }
     return result;
 }
@@ -706,7 +707,7 @@ static void WorldTournamentDownload_ExitSelect(TDownloadWork *wk) {
 static void WorldTournamentDownload_InitDetail(TDownloadWork *wk) {
     int i;
 
-    GFL_BGSysMoveBG(2, BG_MOVE_SET_Y, 0);
+    GFL_BGSystemMoveBG(2, BG_MOVE_SET_Y, 0);
     for (i = 0; i < 3; i++) {
         WorldTournamentDownloadUtil_SetActorVisible(wk, WORLD_TOURNAMENT_DOWNLOAD_ACTOR_OBJ, i + 3, TRUE);
     }
@@ -723,8 +724,8 @@ static void WorldTournamentDownload_InitDetail(TDownloadWork *wk) {
     wk->flags |= WORLD_TOURNAMENT_DOWNLOAD_FLAG_TAB;
     wk->paletteAnimCount = 0x8000;
     if (wk->returnMode == WORLD_TOURNAMENT_DOWNLOAD_MODE_RECEIVED) {
-        WorldTournamentDownloadUtil_CountDetails(wk, WORLD_TOURNAMENT_DOWNLOAD_SOURCE_RECEIVED, wk->listPos[2]);
-        WorldTournamentDownloadUtil_PrintDetails(wk, WORLD_TOURNAMENT_DOWNLOAD_SOURCE_RECEIVED, wk->listPos[2],
+        WorldTournamentDownloadUtil_CountDetails(wk, WORLD_TOURNAMENT_DOWNLOAD_SOURCE_RECEIVED, wk->listPosition[2]);
+        WorldTournamentDownloadUtil_PrintDetails(wk, WORLD_TOURNAMENT_DOWNLOAD_SOURCE_RECEIVED, wk->listPosition[2],
                                                  wk->tab);
     } else if (wk->returnMode == WORLD_TOURNAMENT_DOWNLOAD_MODE_SELECT) {
         WorldTournamentDownloadUtil_CountDetails(wk, WORLD_TOURNAMENT_DOWNLOAD_SOURCE_SAVED, wk->slotPosition);
@@ -745,8 +746,8 @@ static void WorldTournamentDownload_DetailMain(TDownloadWork *wk) {
         }
         if (wk->flags & WORLD_TOURNAMENT_DOWNLOAD_FLAG_REDRAW) {
             if (wk->returnMode == WORLD_TOURNAMENT_DOWNLOAD_MODE_RECEIVED) {
-                WorldTournamentDownloadUtil_PrintDetails(wk, WORLD_TOURNAMENT_DOWNLOAD_SOURCE_RECEIVED, wk->listPos[2],
-                                                         wk->tab);
+                WorldTournamentDownloadUtil_PrintDetails(wk, WORLD_TOURNAMENT_DOWNLOAD_SOURCE_RECEIVED,
+                                                         wk->listPosition[2], wk->tab);
             } else if (wk->returnMode == WORLD_TOURNAMENT_DOWNLOAD_MODE_SELECT) {
                 WorldTournamentDownloadUtil_PrintDetails(wk, WORLD_TOURNAMENT_DOWNLOAD_SOURCE_SAVED, wk->slotPosition,
                                                          wk->tab);
@@ -785,7 +786,7 @@ static BOOL WorldTournamentDownload_DetailTouch(TDownloadWork *wk) {
         WorldTournamentDownloadUtil_PressButton(wk, WORLD_TOURNAMENT_DOWNLOAD_BUTTON_X,
                                                 WORLD_TOURNAMENT_DOWNLOAD_BUTTON_STATE_PRESSED);
         button = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_BUTTON_BACK;
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         GCTX_HIDSetUsingTouch(TRUE);
     } else if (touched == WORLD_TOURNAMENT_DOWNLOAD_DETAIL_TOUCH_PREVIOUS_PAGE) {
         if (!(wk->flags & WORLD_TOURNAMENT_DOWNLOAD_FLAG_ONE_PAGE) && wk->page[wk->tab] != 0) {
@@ -797,7 +798,7 @@ static BOOL WorldTournamentDownload_DetailTouch(TDownloadWork *wk) {
                                                     WORLD_TOURNAMENT_DOWNLOAD_BUTTON_STATE_PRESSED);
             button = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_BUTTON_PREVIOUS_PAGE;
             input = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_TOUCH_INPUT_CHANGED;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             GCTX_HIDSetUsingTouch(TRUE);
         }
     } else if (touched == WORLD_TOURNAMENT_DOWNLOAD_DETAIL_TOUCH_NEXT_PAGE) {
@@ -810,25 +811,25 @@ static BOOL WorldTournamentDownload_DetailTouch(TDownloadWork *wk) {
                                                     WORLD_TOURNAMENT_DOWNLOAD_BUTTON_STATE_PRESSED);
             button = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_BUTTON_NEXT_PAGE;
             input = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_TOUCH_INPUT_CHANGED;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             GCTX_HIDSetUsingTouch(TRUE);
         }
     } else if (touched == WORLD_TOURNAMENT_DOWNLOAD_DETAIL_TOUCH_POKEMON_TAB) {
         wk->tab = WORLD_TOURNAMENT_DOWNLOAD_TAB_BANNED_POKEMON;
         input = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_TOUCH_INPUT_CHANGED;
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         wk->flags |= WORLD_TOURNAMENT_DOWNLOAD_FLAG_TAB;
         GCTX_HIDSetUsingTouch(TRUE);
     } else if (touched == WORLD_TOURNAMENT_DOWNLOAD_DETAIL_TOUCH_ITEMS_TAB) {
         wk->tab = WORLD_TOURNAMENT_DOWNLOAD_TAB_BANNED_ITEMS;
         input = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_TOUCH_INPUT_CHANGED;
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         wk->flags |= WORLD_TOURNAMENT_DOWNLOAD_FLAG_TAB;
         GCTX_HIDSetUsingTouch(TRUE);
     } else if (touched == WORLD_TOURNAMENT_DOWNLOAD_DETAIL_TOUCH_MOVES_TAB) {
         input = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_TOUCH_INPUT_CHANGED;
         wk->tab = WORLD_TOURNAMENT_DOWNLOAD_TAB_BANNED_MOVES;
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         wk->flags |= WORLD_TOURNAMENT_DOWNLOAD_FLAG_TAB;
         GCTX_HIDSetUsingTouch(TRUE);
     } else if (held == WORLD_TOURNAMENT_DOWNLOAD_DETAIL_TOUCH_SCROLL_BAR) {
@@ -851,7 +852,7 @@ static BOOL WorldTournamentDownload_DetailTouch(TDownloadWork *wk) {
             wk->flags |= WORLD_TOURNAMENT_DOWNLOAD_FLAG_REDRAW;
             WorldTournamentDownloadUtil_UpdateArrows(wk, WORLD_TOURNAMENT_DOWNLOAD_ARROWS_PAGES, 0,
                                                      wk->pageCount[wk->tab] - 1, wk->page[wk->tab]);
-            GFL_SndSEPlay(SEQ_SE_SYS_06);
+            GFL_SoundSEPlay(SEQ_SE_SYS_06);
         }
     }
     if (button != WORLD_TOURNAMENT_DOWNLOAD_DETAIL_BUTTON_NONE) {
@@ -877,20 +878,20 @@ static BOOL WorldTournamentDownload_DetailKeys(TDownloadWork *wk) {
         WorldTournamentDownloadUtil_PressButton(wk, WORLD_TOURNAMENT_DOWNLOAD_BUTTON_X,
                                                 WORLD_TOURNAMENT_DOWNLOAD_BUTTON_STATE_PRESSED);
         button = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_BUTTON_BACK;
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
     } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_LEFT) {
         if (--wk->tab < 0) {
             wk->tab = WORLD_TOURNAMENT_DOWNLOAD_TAB_BANNED_MOVES;
         }
         input = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_KEY_INPUT_TAB;
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         wk->flags |= WORLD_TOURNAMENT_DOWNLOAD_FLAG_TAB;
     } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_RIGHT) {
         if (++wk->tab >= WORLD_TOURNAMENT_DOWNLOAD_TABS) {
             wk->tab = WORLD_TOURNAMENT_DOWNLOAD_TAB_BANNED_POKEMON;
         }
         input = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_KEY_INPUT_TAB;
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         wk->flags |= WORLD_TOURNAMENT_DOWNLOAD_FLAG_TAB;
     } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_UP) {
         if (!(wk->flags & WORLD_TOURNAMENT_DOWNLOAD_FLAG_ONE_PAGE) && wk->page[wk->tab] != 0) {
@@ -902,7 +903,7 @@ static BOOL WorldTournamentDownload_DetailKeys(TDownloadWork *wk) {
                                                     WORLD_TOURNAMENT_DOWNLOAD_BUTTON_STATE_PRESSED);
             button = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_BUTTON_PREVIOUS_PAGE;
             input = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_KEY_INPUT_PAGE;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
         }
     } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_DOWN) {
         if (!(wk->flags & WORLD_TOURNAMENT_DOWNLOAD_FLAG_ONE_PAGE) && wk->page[wk->tab] != wk->pageCount[wk->tab] - 1) {
@@ -914,19 +915,19 @@ static BOOL WorldTournamentDownload_DetailKeys(TDownloadWork *wk) {
                                                     WORLD_TOURNAMENT_DOWNLOAD_BUTTON_STATE_PRESSED);
             button = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_BUTTON_NEXT_PAGE;
             input = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_KEY_INPUT_PAGE;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
         }
     } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_R) {
         if (!(wk->flags & WORLD_TOURNAMENT_DOWNLOAD_FLAG_ONE_PAGE)) {
             wk->page[wk->tab] = wk->pageCount[wk->tab] - 1;
             input = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_KEY_INPUT_JUMP;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
         }
     } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_L) {
         if (!(wk->flags & WORLD_TOURNAMENT_DOWNLOAD_FLAG_ONE_PAGE)) {
             wk->page[wk->tab] = 0;
             input = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_KEY_INPUT_JUMP;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
         }
     }
     if (input != WORLD_TOURNAMENT_DOWNLOAD_DETAIL_KEY_INPUT_NONE) {
@@ -1014,7 +1015,7 @@ static void WorldTournamentDownload_ExitDetail(TDownloadWork *wk) {
         WorldTournamentDownloadUtil_SetActorVisible(wk, WORLD_TOURNAMENT_DOWNLOAD_ACTOR_OBJ, i + 3, FALSE);
     }
     WorldTournamentDownloadUtil_ExitModeWindows(wk, wk->mode);
-    GFL_BGSysClearBG(2);
+    GFL_BGSystemClearBG(2);
     WorldTournamentDownloadUtil_SetActorVisible(wk, WORLD_TOURNAMENT_DOWNLOAD_ACTOR_BUTTON, 0, TRUE);
     WorldTournamentDownloadUtil_SetActorVisible(wk, WORLD_TOURNAMENT_DOWNLOAD_ACTOR_BUTTON, 1, TRUE);
     WorldTournamentDownloadUtil_SetActorVisible(wk, WORLD_TOURNAMENT_DOWNLOAD_ACTOR_BUTTON, 5, FALSE);
@@ -1023,10 +1024,10 @@ static void WorldTournamentDownload_ExitDetail(TDownloadWork *wk) {
 
 static void WorldTournamentDownload_InitReceived(TDownloadWork *wk) {
     wk->listCount = wk->receivedCount;
-    wk->listPos[0] = wk->listPos[2];
+    wk->listPosition[0] = wk->listPosition[2];
     wk->listCursor[0] = wk->listCursor[2];
     wk->listScroll[0] = wk->listScroll[2];
-    GFL_BGSysSetBGEnabled(2, FALSE);
+    GFL_BGSystemSetBGEnabled(2, FALSE);
     wk->flags &= ~WORLD_TOURNAMENT_DOWNLOAD_FLAG_LIST_PRINTED;
     WorldTournamentDownloadUtil_InitList(wk, wk->mode);
     if (FrameList_Draw(wk->list) == FALSE) {
@@ -1044,12 +1045,12 @@ static void WorldTournamentDownload_InitReceived(TDownloadWork *wk) {
     WorldTournamentDownloadUtil_SetActorVisible(wk, WORLD_TOURNAMENT_DOWNLOAD_ACTOR_BUTTON, 0, TRUE);
     WorldTournamentDownloadUtil_SetActorVisible(wk, WORLD_TOURNAMENT_DOWNLOAD_ACTOR_BUTTON, 1, TRUE);
     WorldTournamentDownloadUtil_UpdateArrows(wk, WORLD_TOURNAMENT_DOWNLOAD_ARROWS_LIST, 0, wk->listCount - 1,
-                                             wk->listPos[0]);
+                                             wk->listPosition[0]);
     WorldTournamentDownloadUtil_MoveCursor(wk, WORLD_TOURNAMENT_DOWNLOAD_CURSOR_LIST, wk->listCursor[0]);
     WorldTournamentDownloadUtil_PrintTitle(wk, wk->mode, WORLD_TOURNAMENT_DOWNLOAD_TAB_BANNED_POKEMON);
     WorldTournamentDownloadUtil_SetActorVisible(wk, WORLD_TOURNAMENT_DOWNLOAD_ACTOR_BUTTON, 2, FALSE);
     WorldTournamentDownloadUtil_UpdateCursorMode(wk, FALSE, FALSE, FALSE);
-    WorldTournamentDownloadUtil_PrintSlotInfo(wk, WORLD_TOURNAMENT_DOWNLOAD_SOURCE_RECEIVED, wk->listPos[0]);
+    WorldTournamentDownloadUtil_PrintSlotInfo(wk, WORLD_TOURNAMENT_DOWNLOAD_SOURCE_RECEIVED, wk->listPosition[0]);
     wk->seq = WORLD_TOURNAMENT_DOWNLOAD_RECEIVED_WAIT_LIST;
     wk->sequenceAfterList = WORLD_TOURNAMENT_DOWNLOAD_RECEIVED_INPUT;
     if (!(wk->flags & WORLD_TOURNAMENT_DOWNLOAD_FLAG_RECEIVED_SHOWN)) {
@@ -1063,7 +1064,7 @@ static void WorldTournamentDownload_InitReceived(TDownloadWork *wk) {
     WorldTournamentDownloadUtil_SetActorVisible(wk, WORLD_TOURNAMENT_DOWNLOAD_ACTOR_OBJ, 2, FALSE);
     if (wk->flags & WORLD_TOURNAMENT_DOWNLOAD_FLAG_LIST_PRINTED) {
         wk->seq = wk->sequenceAfterList;
-        GFL_BGSysSetBGEnabled(2, TRUE);
+        GFL_BGSystemSetBGEnabled(2, TRUE);
         if (GCTX_HIDIsUsingTouch() == FALSE) {
             WorldTournamentDownloadUtil_SetActorVisible(wk, WORLD_TOURNAMENT_DOWNLOAD_ACTOR_OBJ, 2, TRUE);
             WorldTournamentDownloadUtil_MoveCursor(wk, WORLD_TOURNAMENT_DOWNLOAD_CURSOR_LIST, wk->listCursor[0]);
@@ -1078,7 +1079,7 @@ static void WorldTournamentDownload_ReceivedMain(TDownloadWork *wk) {
     if (PrintQueue_IsEmpty(wk->printQueue)) {
         if (GCTX_HIDIsUsingTouch() == TRUE && GCTX_HIDGetPressedKeys()) {
             WorldTournamentDownloadUtil_UpdateCursorMode(wk, FALSE, FALSE, TRUE);
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
         }
         result = WorldTournamentDownloadUtil_ListResult(wk, WorldTournamentDownloadUtil_UpdateList(wk));
         if (result != WORLD_TOURNAMENT_DOWNLOAD_LIST_NONE) {
@@ -1091,20 +1092,21 @@ static void WorldTournamentDownload_ReceivedMain(TDownloadWork *wk) {
             handled = TRUE;
             WorldTournamentDownloadUtil_SetCursorKeys(wk, TRUE);
             wk->seq = WORLD_TOURNAMENT_DOWNLOAD_RECEIVED_WAIT_PRINT;
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         } else if (result == WORLD_TOURNAMENT_DOWNLOAD_LIST_ARROW) {
             wk->seq = WORLD_TOURNAMENT_DOWNLOAD_RECEIVED_WAIT_ARROW;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             handled = TRUE;
         }
         if (handled == FALSE && WorldTournamentDownload_ReceivedTouch(wk) == FALSE) {
             WorldTournamentDownload_ReceivedKeys(wk);
         }
         if (wk->objFlags & WORLD_TOURNAMENT_DOWNLOAD_OBJ_FLAG_LIST_MOVED) {
-            WorldTournamentDownloadUtil_PrintSlotInfo(wk, WORLD_TOURNAMENT_DOWNLOAD_SOURCE_RECEIVED, wk->listPos[0]);
+            WorldTournamentDownloadUtil_PrintSlotInfo(wk, WORLD_TOURNAMENT_DOWNLOAD_SOURCE_RECEIVED,
+                                                      wk->listPosition[0]);
             WorldTournamentDownloadUtil_MoveCursor(wk, WORLD_TOURNAMENT_DOWNLOAD_CURSOR_LIST, wk->listCursor[0]);
             WorldTournamentDownloadUtil_UpdateArrows(wk, WORLD_TOURNAMENT_DOWNLOAD_ARROWS_LIST, 0, wk->listCount - 1,
-                                                     wk->listPos[0]);
+                                                     wk->listPosition[0]);
             wk->objFlags &= ~WORLD_TOURNAMENT_DOWNLOAD_OBJ_FLAG_LIST_MOVED;
         }
         WorldTournamentDownloadUtil_ClampScrollBar(wk);
@@ -1124,7 +1126,7 @@ static BOOL WorldTournamentDownload_ReceivedTouch(TDownloadWork *wk) {
     if (pressed) {
         wk->seq = WORLD_TOURNAMENT_DOWNLOAD_RECEIVED_WAIT_CLOSE_BUTTON;
         result = TRUE;
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         WorldTournamentDownloadUtil_UpdateCursorMode(wk, FALSE, TRUE, FALSE);
     }
     return result;
@@ -1144,10 +1146,10 @@ static BOOL WorldTournamentDownload_ReceivedKeys(TDownloadWork *wk) {
         WorldTournamentDownloadUtil_UpdateCursorMode(wk, TRUE, FALSE, FALSE);
         if (button == 1) {
             wk->seq = WORLD_TOURNAMENT_DOWNLOAD_RECEIVED_WAIT_CLOSE_BUTTON;
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         } else {
             wk->seq = WORLD_TOURNAMENT_DOWNLOAD_RECEIVED_WAIT_ARROW;
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
         }
     }
     return result;
@@ -1164,7 +1166,7 @@ static void WorldTournamentDownload_Received(TDownloadWork *wk) {
             if (FrameList_Draw(wk->list) == FALSE) {
                 wk->flags |= WORLD_TOURNAMENT_DOWNLOAD_FLAG_LIST_PRINTED;
                 wk->seq = wk->sequenceAfterList;
-                GFL_BGSysSetBGEnabled(2, TRUE);
+                GFL_BGSystemSetBGEnabled(2, TRUE);
                 if (GCTX_HIDIsUsingTouch() == FALSE) {
                     WorldTournamentDownloadUtil_SetActorVisible(wk, WORLD_TOURNAMENT_DOWNLOAD_ACTOR_OBJ, 2, TRUE);
                     WorldTournamentDownloadUtil_MoveCursor(wk, WORLD_TOURNAMENT_DOWNLOAD_CURSOR_LIST,
@@ -1219,7 +1221,7 @@ static void WorldTournamentDownload_Received(TDownloadWork *wk) {
         if (WorldTournamentDownloadUtil_UpdateList(wk) == FRAMELIST_NONE &&
             WorldTournamentDownloadUtil_IsButtonDone(wk, 1) == TRUE) {
             WorldTournamentDownloadUtil_UpdateArrows(wk, WORLD_TOURNAMENT_DOWNLOAD_ARROWS_LIST, 0, wk->listCount - 1,
-                                                     wk->listPos[0]);
+                                                     wk->listPosition[0]);
             wk->seq = WORLD_TOURNAMENT_DOWNLOAD_RECEIVED_INPUT;
         }
         break;
@@ -1243,7 +1245,7 @@ static void WorldTournamentDownload_Received(TDownloadWork *wk) {
         if (result != WORLD_TOURNAMENT_DOWNLOAD_MENU_PENDING) {
             WorldTournamentDownloadUtil_FreeTaskMenu(wk);
             if (result == 0) {
-                if (WorldTournamentDownloadSave_IsSaved(wk, wk->listPos[0]) == TRUE) {
+                if (WorldTournamentDownloadSave_IsSaved(wk, wk->listPosition[0]) == TRUE) {
                     WorldTournamentDownloadUtil_ClearMessage(wk, TRUE);
                     WorldTournamentDownloadUtil_PrintTitle(wk, wk->mode, WORLD_TOURNAMENT_DOWNLOAD_TAB_BANNED_POKEMON);
                     wk->seq = WORLD_TOURNAMENT_DOWNLOAD_RECEIVED_SHOW_ALREADY_SAVED;
@@ -1320,8 +1322,8 @@ static void WorldTournamentDownload_Received(TDownloadWork *wk) {
 
 static void WorldTournamentDownload_ExitReceived(TDownloadWork *wk) {
     WorldTournamentDownloadUtil_FreeList(wk);
-    GFL_BGSysClearBG(2);
-    wk->listPos[2] = wk->listPos[0];
+    GFL_BGSystemClearBG(2);
+    wk->listPosition[2] = wk->listPosition[0];
     wk->listCursor[2] = wk->listCursor[0];
     wk->listScroll[2] = wk->listScroll[0];
 }
@@ -1329,7 +1331,7 @@ static void WorldTournamentDownload_ExitReceived(TDownloadWork *wk) {
 static void WorldTournamentDownload_InitSaved(TDownloadWork *wk) {
     int i;
 
-    GFL_BGSysMoveBG(2, BG_MOVE_SET_Y, 0);
+    GFL_BGSystemMoveBG(2, BG_MOVE_SET_Y, 0);
     wk->listCount = wk->lastSlot + 1;
     wk->flags &= ~WORLD_TOURNAMENT_DOWNLOAD_FLAG_NO_SAVED;
     if (wk->listCount == 0) {
@@ -1417,13 +1419,13 @@ static BOOL WorldTournamentDownload_SavedTouch(TDownloadWork *wk) {
         wk->flags |= WORLD_TOURNAMENT_DOWNLOAD_FLAG_SAVED_MOVED;
         WorldTournamentDownloadUtil_SetCursorKeys(wk, TRUE);
         wk->seq = WORLD_TOURNAMENT_DOWNLOAD_SAVED_WAIT_PRINT;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         GCTX_HIDSetUsingTouch(TRUE);
     }
     if (input != 0) {
         result = TRUE;
         wk->seq = WORLD_TOURNAMENT_DOWNLOAD_SAVED_WAIT_CLOSE_BUTTON;
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         WorldTournamentDownloadUtil_UpdateCursorMode(wk, FALSE, TRUE, FALSE);
     }
     return result;
@@ -1439,7 +1441,7 @@ static BOOL WorldTournamentDownload_SavedKeys(TDownloadWork *wk) {
     if (GCTX_HIDIsUsingTouch() == TRUE) {
         if (GCTX_HIDGetPressedKeys()) {
             WorldTournamentDownloadUtil_UpdateCursorMode(wk, TRUE, input, input);
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
         }
         done = TRUE;
     }
@@ -1448,20 +1450,20 @@ static BOOL WorldTournamentDownload_SavedKeys(TDownloadWork *wk) {
             pos = WorldTournamentDownloadSave_NextSlot(wk, FALSE, wk->slotCursor);
             if (pos != wk->slotCursor) {
                 moved = TRUE;
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
             wk->slotCursor = pos;
         } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_DOWN) {
             pos = WorldTournamentDownloadSave_NextSlot(wk, TRUE, wk->slotCursor);
             if (pos != wk->slotCursor) {
                 moved = TRUE;
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
             wk->slotCursor = pos;
         } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
             WorldTournamentDownloadUtil_SetCursorKeys(wk, TRUE);
             wk->seq = WORLD_TOURNAMENT_DOWNLOAD_SAVED_WAIT_PRINT;
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             GCTX_HIDSetUsingTouch(FALSE);
         } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
             WorldTournamentDownloadUtil_PressButton(wk, WORLD_TOURNAMENT_DOWNLOAD_BUTTON_X,
@@ -1476,7 +1478,7 @@ static BOOL WorldTournamentDownload_SavedKeys(TDownloadWork *wk) {
     if (input == WORLD_TOURNAMENT_DOWNLOAD_INPUT_KEY) {
         result = TRUE;
         wk->seq = WORLD_TOURNAMENT_DOWNLOAD_SAVED_WAIT_CLOSE_BUTTON;
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         WorldTournamentDownloadUtil_UpdateCursorMode(wk, TRUE, FALSE, FALSE);
     }
     return result;
@@ -1676,14 +1678,15 @@ static void WorldTournamentDownload_Saved(TDownloadWork *wk) {
         break;
     case WORLD_TOURNAMENT_DOWNLOAD_SAVED_START_FREE_SAVE:
         if (PrintQueue_IsEmpty(wk->printQueue)) {
-            WorldTournamentDownloadSave_StartSave(wk, wk->listPos[2], WorldTournamentDownloadSave_FindFreeSlot(wk));
+            WorldTournamentDownloadSave_StartSave(wk, wk->listPosition[2],
+                                                  WorldTournamentDownloadSave_FindFreeSlot(wk));
             WorldTournamentDownloadSave_CreateWaitIcon(wk);
             wk->seq = WORLD_TOURNAMENT_DOWNLOAD_SAVED_WAIT_SAVE;
         }
         break;
     case WORLD_TOURNAMENT_DOWNLOAD_SAVED_START_SELECTED_SAVE:
         if (PrintQueue_IsEmpty(wk->printQueue)) {
-            WorldTournamentDownloadSave_StartSave(wk, wk->listPos[2], wk->slotCursor);
+            WorldTournamentDownloadSave_StartSave(wk, wk->listPosition[2], wk->slotCursor);
             WorldTournamentDownloadSave_CreateWaitIcon(wk);
             wk->seq = WORLD_TOURNAMENT_DOWNLOAD_SAVED_WAIT_SAVE;
         }
@@ -1696,7 +1699,7 @@ static void WorldTournamentDownload_Saved(TDownloadWork *wk) {
             WorldTournamentDownloadUtil_PrintMessage(wk, WORLD_TOURNAMENT_DOWNLOAD_WINDOW_MESSAGE,
                                                      WORLD_TOURNAMENT_DOWNLOAD_MESSAGE_SAVED, TRUE);
             wk->seq = WORLD_TOURNAMENT_DOWNLOAD_SAVED_WAIT_SAVED_MESSAGE;
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             WorldTournamentDownloadUtil_ShowSlot(wk, 0, wk->slotCursor);
             for (i = 0; i < wk->listCount; i++) {
                 if (wk->saveFlags & (1 << (i + WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT_SHIFT))) {

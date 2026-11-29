@@ -114,7 +114,7 @@ static GameEventReturnCode EventBGMPushWait_Callback(GameEvent *event, u32 *stat
         (*state)++;
         break;
     case EVENT_BGM_PUSH_WAIT_SEQUENCE_WAIT:
-        if (FieldSnd_IsBusy(fieldSound) == FALSE) {
+        if (FieldSound_IsBusy(fieldSound) == FALSE) {
             (*state)++;
         }
         break;
@@ -150,7 +150,7 @@ static GameEventReturnCode EventPushBGMFinish_Callback(GameEvent *event, u32 *st
         (*state)++;
         break;
     case EVENT_PUSH_BGM_FINISH_SEQUENCE_WAIT:
-        if (FieldSnd_IsBusy(fieldSound) == FALSE) {
+        if (FieldSound_IsBusy(fieldSound) == FALSE) {
             (*state)++;
         }
         break;
@@ -215,7 +215,7 @@ static GameEventReturnCode EventBGMPopAll_Callback(GameEvent *event, u32 *state,
 
     switch (*state) {
     case EVENT_BGM_POP_ALL_SEQUENCE_POP_ALL:
-        depth = FieldSnd_BGMGetStackIndex(fieldSound);
+        depth = FieldSound_BGMGetStackIndex(fieldSound);
         if (depth > 0) {
             // Pops all but the last at once, and fades in the BGM under them
             for (i = 0; i < depth - 1; i++) {
@@ -356,7 +356,7 @@ static GameEventReturnCode EventBGMFadeStop_Callback(GameEvent *event, u32 *stat
         (*state)++;
         break;
     case EVENT_BGM_FADE_STOP_SEQUENCE_WAIT:
-        if (FieldSnd_IsBusy(fieldSound) == FALSE) {
+        if (FieldSound_IsBusy(fieldSound) == FALSE) {
             (*state)++;
         }
         break;
@@ -387,7 +387,7 @@ static GameEventReturnCode EventBGMPlay_Callback(GameEvent *event, u32 *state, v
         (*state)++;
         break;
     case EVENT_BGM_PLAY_SEQUENCE_WAIT:
-        if (FieldSnd_IsBusy(fieldSound) == FALSE) {
+        if (FieldSound_IsBusy(fieldSound) == FALSE) {
             return GAMEEVENT_DONE;
         }
         break;
@@ -421,7 +421,7 @@ static GameEventReturnCode EventBGMPlayEx_Callback(GameEvent *event, u32 *state,
         (*state)++;
         break;
     case EVENT_BGM_PLAY_EX_SEQUENCE_WAIT:
-        if (FieldSnd_IsBusy(fieldSound) == FALSE) {
+        if (FieldSound_IsBusy(fieldSound) == FALSE) {
             return GAMEEVENT_DONE;
         }
         break;
@@ -477,7 +477,7 @@ static GameEventReturnCode EventBGMPlayPush_Callback(GameEvent *event, u32 *stat
         (*state)++;
         break;
     case EVENT_BGM_PLAY_PUSH_SEQUENCE_WAIT:
-        if (FieldSnd_IsBusy(fieldSound) == FALSE) {
+        if (FieldSound_IsBusy(fieldSound) == FALSE) {
             return GAMEEVENT_DONE;
         }
         break;
@@ -519,7 +519,7 @@ static GameEventReturnCode EventBattleBGMPlay_Callback(GameEvent *event, u32 *st
     switch (*state) {
     case EVENT_BATTLE_BGM_PLAY_SEQUENCE_PUSH_OR_FADE:
         // Keeps the field's BGM to come back to, unless one is already pushed
-        if (FieldSnd_BGMGetStackIndex(fieldSound) == 0) {
+        if (FieldSound_BGMGetStackIndex(fieldSound) == 0) {
             FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_PUSH, 0, 6, 0);
         } else {
             FieldSound_SendRequest(fieldSound, FIELD_SOUND_FADE_OUT, 0, 6, 0);
@@ -527,7 +527,7 @@ static GameEventReturnCode EventBattleBGMPlay_Callback(GameEvent *event, u32 *st
         (*state)++;
         break;
     case EVENT_BATTLE_BGM_PLAY_SEQUENCE_WAIT:
-        if (FieldSnd_IsBusy(fieldSound) == FALSE) {
+        if (FieldSound_IsBusy(fieldSound) == FALSE) {
             (*state)++;
         }
         break;

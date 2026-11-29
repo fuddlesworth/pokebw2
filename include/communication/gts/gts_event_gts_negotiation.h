@@ -8,6 +8,6 @@
 
 GameEvent *EventGtsNegotiation_Create(GameSystem *gsys, Field *field);
 // Takes the field instead of a pointer to arguments
-GameEvent *EventGtsNego_CreateFromArgs(GameSystem *gsys, void *field);
+GameEvent *EventGtsNegotiation_CreateFromArgs(GameSystem *gsys, void *field);
 
 #endif // POKEBW2_COMMUNICATION_GTS_GTS_EVENT_GTS_NEGOTIATION_H

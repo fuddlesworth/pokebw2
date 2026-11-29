@@ -26,16 +26,16 @@
 // screen's pokedex_search_seq.c
 
 enum {
-    SEQ_INIT,
-    SEQ_EXIT,
-    SEQ_WAIT_FADE,
-    SEQ_START,
+    SEQUENCE_INIT,
+    SEQUENCE_EXIT,
+    SEQUENCE_WAIT_FADE,
+    SEQUENCE_START,
     SEQUENCE_LIST,
     SEQUENCE_LIST_SCROLL,
     SEQUENCE_BUTTON_ANIM,
-    SEQ_DECIDE,
+    SEQUENCE_DECIDE,
     SEQUENCE_FINISH,
-    SEQ_END,
+    SEQUENCE_END,
 };
 
 // No button to wait for while the list jumps
@@ -89,7 +89,7 @@ static const PokedexListSequenceFunction sPokedexListSequenceFuncs[] = {
 
 BOOL PokedexListSequence_Main(PokedexListWork *wk) {
     wk->seq = sPokedexListSequenceFuncs[wk->seq](wk);
-    if (wk->seq == SEQ_END) {
+    if (wk->seq == SEQUENCE_END) {
         return FALSE;
     }
     PokedexListObj_Update(wk);
@@ -100,13 +100,13 @@ BOOL PokedexListSequence_Main(PokedexListWork *wk) {
 
 static int PokedexListSequence_Init(PokedexListWork *wk) {
     GFL_OvlLoad(OVERLAY_APP_UI);
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetMasterBrightness(-16);
     GXS_SetMasterBrightness(-16);
-    GFL_BGSysSetDisplayLayout(0);
+    GFL_BGSystemSetDisplayLayout(0);
     PokedexListMain_InitPaletteFade(wk);
     PokedexListMain_InitVRAM();
     PokedexListMain_InitBG();
@@ -127,12 +127,12 @@ static int PokedexListSequence_Init(PokedexListWork *wk) {
     PokedexListMain_InitFramePosition(wk);
     PokedexListMain_InitVBlank(wk);
     PokedexListMain_InitHBlank(wk);
-    return SEQ_START;
+    return SEQUENCE_START;
 }
 
 static int PokedexListSequence_Exit(PokedexListWork *wk) {
     if (PokedexListMain_UpdateFrameMove(wk) == TRUE || PaletteFade_GetActiveMask(wk->paletteFade) != 0) {
-        return SEQ_EXIT;
+        return SEQUENCE_EXIT;
     }
     PokedexListMain_ExitHBlank(wk);
     PokedexListMain_ExitVBlank(wk);
@@ -148,17 +148,17 @@ static int PokedexListSequence_Exit(PokedexListWork *wk) {
     GXS_SetMasterBrightness(-16);
     G2_BlendNone();
     G2S_BlendNone();
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     GFL_OvlUnload(OVERLAY_APP_UI);
-    return SEQ_END;
+    return SEQUENCE_END;
 }
 
 static int PokedexListSequence_WaitFade(PokedexListWork *wk) {
     if (PaletteFade_GetActiveMask(wk->paletteFade) == 0) {
         return wk->fadeNextSequence;
     }
-    return SEQ_WAIT_FADE;
+    return SEQUENCE_WAIT_FADE;
 }
 
 // Draws the list, then fades in while the touch bar slides in
@@ -189,7 +189,7 @@ static int PokedexListSequence_Start(PokedexListWork *wk) {
         }
         break;
     }
-    return SEQ_START;
+    return SEQUENCE_START;
 }
 
 static int PokedexListSequence_List(PokedexListWork *wk) {
@@ -208,13 +208,13 @@ static int PokedexListSequence_List(PokedexListWork *wk) {
     case FRAMELIST_PAGE_UP:
         PokedexListObj_SetAnim(wk, POKEDEX_LIST_OBJ_PAGE_UP, POKEDEX_LIST_PAGE_UP_ANIM_PRESSED);
         wk->buttonId = POKEDEX_LIST_OBJ_PAGE_UP;
-        wk->subSeq = 0;
+        wk->subSequence = 0;
         seq = SEQUENCE_LIST_SCROLL;
         break;
     case FRAMELIST_PAGE_DOWN:
         PokedexListObj_SetAnim(wk, POKEDEX_LIST_OBJ_PAGE_DOWN, POKEDEX_LIST_PAGE_DOWN_ANIM_PRESSED);
         wk->buttonId = POKEDEX_LIST_OBJ_PAGE_DOWN;
-        wk->subSeq = 0;
+        wk->subSequence = 0;
         seq = SEQUENCE_LIST_SCROLL;
         break;
     case FRAMELIST_CURSOR_TOP:
@@ -225,7 +225,7 @@ static int PokedexListSequence_List(PokedexListWork *wk) {
     case FRAMELIST_JUMP_BOTTOM:
         PokedexListObj_HideSavedIcons(wk);
         wk->buttonId = BUTTON_NONE;
-        wk->subSeq = 1;
+        wk->subSequence = 1;
         seq = SEQUENCE_LIST_SCROLL;
         break;
     case FRAMELIST_NONE: {
@@ -237,7 +237,7 @@ static int PokedexListSequence_List(PokedexListWork *wk) {
             u32 index = FrameList_GetSelected(wk->frameList);
 
             if (PokedexListSequence_IsItemKnown(wk, index) == TRUE) {
-                GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE1);
                 return PokedexListSequence_SetDecide(wk, index);
             }
             GCTX_HIDSetUsingTouch(touch);
@@ -253,26 +253,26 @@ static int PokedexListSequence_List(PokedexListWork *wk) {
             u32 index = FrameList_GetScroll(wk->frameList) + ui - POKEDEX_LIST_UI_ROW;
 
             if (PokedexListSequence_IsItemKnown(wk, index) == TRUE) {
-                GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE1);
                 FrameList_SetCursor(wk->frameList, ui - POKEDEX_LIST_UI_ROW);
                 return PokedexListSequence_SetDecide(wk, index);
             }
             break;
         }
         case POKEDEX_LIST_UI_START:
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             wk->param->result = POKEDEX_LIST_RESULT_SEARCH;
             PokedexListSequence_SaveLastSpecies(wk, FrameList_GetSelected(wk->frameList));
             return PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_START, 4, SEQUENCE_FINISH);
         case POKEDEX_LIST_UI_SELECT:
             // The next of the Pokédexes that the player has
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_UNOVA, 13, SEQUENCE_FINISH);
             PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_NATIONAL, 13, SEQUENCE_FINISH);
             PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_HABITAT, 13, SEQUENCE_FINISH);
-            if (PokeDex_GetMode(wk->param->pokedex) != DEX_NATIONAL) {
-                if (PokeDex_IsNationalObtained(wk->param->pokedex) == TRUE) {
-                    PokeDex_SetMode(wk->param->pokedex, DEX_NATIONAL);
+            if (PokemonDex_GetMode(wk->param->pokedex) != DEX_NATIONAL) {
+                if (PokemonDex_IsNationalObtained(wk->param->pokedex) == TRUE) {
+                    PokemonDex_SetMode(wk->param->pokedex, DEX_NATIONAL);
                     wk->param->result = POKEDEX_LIST_RESULT_RELOAD;
                     PokedexListSequence_SaveLastSpecies(wk, FrameList_GetSelected(wk->frameList));
                     PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_NATIONAL, 14, SEQUENCE_FINISH);
@@ -280,65 +280,65 @@ static int PokedexListSequence_List(PokedexListWork *wk) {
                     wk->param->result = POKEDEX_LIST_RESULT_HABITAT;
                     PokedexListSequence_SaveLastSpecies(wk, FrameList_GetSelected(wk->frameList));
                     PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_HABITAT, 14, SEQUENCE_FINISH);
-                    PokeDex_SetMode(wk->param->pokedex, DEX_HABITAT);
+                    PokemonDex_SetMode(wk->param->pokedex, DEX_HABITAT);
                 }
             } else {
                 wk->param->result = POKEDEX_LIST_RESULT_HABITAT;
                 PokedexListSequence_SaveLastSpecies(wk, FrameList_GetSelected(wk->frameList));
                 PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_HABITAT, 14, SEQUENCE_FINISH);
-                PokeDex_SetMode(wk->param->pokedex, DEX_HABITAT);
+                PokemonDex_SetMode(wk->param->pokedex, DEX_HABITAT);
             }
             return PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_SELECT, 5, SEQUENCE_FINISH);
         case POKEDEX_LIST_UI_UNOVA:
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_UNOVA, 13, SEQUENCE_FINISH);
             PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_NATIONAL, 13, SEQUENCE_FINISH);
             PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_HABITAT, 13, SEQUENCE_FINISH);
-            PokeDex_SetMode(wk->param->pokedex, DEX_REGIONAL);
+            PokemonDex_SetMode(wk->param->pokedex, DEX_REGIONAL);
             wk->param->result = POKEDEX_LIST_RESULT_RELOAD;
             PokedexListSequence_SaveLastSpecies(wk, FrameList_GetSelected(wk->frameList));
             return PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_UNOVA, 42, SEQUENCE_FINISH);
         case POKEDEX_LIST_UI_NATIONAL:
             // Without the National Pokédex its button is Unova's, and the next is the habitat list's
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_UNOVA, 13, SEQUENCE_FINISH);
             PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_NATIONAL, 13, SEQUENCE_FINISH);
             PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_HABITAT, 13, SEQUENCE_FINISH);
-            if (PokeDex_IsNationalObtained(wk->param->pokedex) == TRUE) {
-                PokeDex_SetMode(wk->param->pokedex, DEX_NATIONAL);
+            if (PokemonDex_IsNationalObtained(wk->param->pokedex) == TRUE) {
+                PokemonDex_SetMode(wk->param->pokedex, DEX_NATIONAL);
                 wk->param->result = POKEDEX_LIST_RESULT_RELOAD;
                 PokedexListSequence_SaveLastSpecies(wk, FrameList_GetSelected(wk->frameList));
             } else {
                 wk->param->result = POKEDEX_LIST_RESULT_HABITAT;
                 PokedexListSequence_SaveLastSpecies(wk, FrameList_GetSelected(wk->frameList));
-                PokeDex_SetMode(wk->param->pokedex, DEX_HABITAT);
+                PokemonDex_SetMode(wk->param->pokedex, DEX_HABITAT);
             }
             return PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_NATIONAL, 42, SEQUENCE_FINISH);
         case POKEDEX_LIST_UI_HABITAT:
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_UNOVA, 13, SEQUENCE_FINISH);
             PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_NATIONAL, 13, SEQUENCE_FINISH);
             PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_HABITAT, 13, SEQUENCE_FINISH);
             wk->param->result = POKEDEX_LIST_RESULT_HABITAT;
             PokedexListSequence_SaveLastSpecies(wk, FrameList_GetSelected(wk->frameList));
-            PokeDex_SetMode(wk->param->pokedex, DEX_HABITAT);
+            PokemonDex_SetMode(wk->param->pokedex, DEX_HABITAT);
             return PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_HABITAT, 42, SEQUENCE_FINISH);
         case POKEDEX_LIST_UI_SHORTCUT:
-            GFL_SndSEPlay(SEQ_SE_SYS_07);
+            GFL_SoundSEPlay(SEQ_SE_SYS_07);
             PokedexListSequence_ToggleShortcut(wk);
             break;
         case POKEDEX_LIST_UI_EXIT:
-            GFL_SndSEPlay(SEQ_SE_CLOSE1);
+            GFL_SoundSEPlay(SEQ_SE_CLOSE1);
             wk->param->result = POKEDEX_LIST_RESULT_CLOSE;
             PokedexListSequence_SaveLastSpecies(wk, FrameList_GetSelected(wk->frameList));
             return PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_EXIT, 8, SEQUENCE_FINISH);
         case POKEDEX_LIST_UI_RETURN:
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             wk->param->result = POKEDEX_LIST_RESULT_BACK;
             PokedexListSequence_SaveLastSpecies(wk, FrameList_GetSelected(wk->frameList));
             return PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_RETURN, 9, SEQUENCE_FINISH);
         case POKEDEX_LIST_UI_CANCEL:
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             wk->param->result = POKEDEX_LIST_RESULT_BACK;
             PokedexListSequence_SaveLastSpecies(wk, FrameList_GetSelected(wk->frameList));
             return PokedexListSequence_SetButtonAnim(wk, POKEDEX_LIST_OBJ_RETURN, 9, SEQUENCE_FINISH);
@@ -350,7 +350,7 @@ static int PokedexListSequence_List(PokedexListWork *wk) {
 
         PokedexListObj_SetPageButtons(wk, FALSE);
         if (PokedexListSequence_IsItemKnown(wk, index) == TRUE) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             return PokedexListSequence_SetDecide(wk, index);
         }
         break;
@@ -363,15 +363,15 @@ static int PokedexListSequence_List(PokedexListWork *wk) {
 
 // Waits for the list to stop, then for the page button's animation
 static int PokedexListSequence_ListScroll(PokedexListWork *wk) {
-    switch (wk->subSeq) {
+    switch (wk->subSequence) {
     case LIST_SCROLL_STEP_WAIT_LIST:
         if (FrameList_Main(wk->frameList) == FRAMELIST_NONE) {
-            wk->subSeq++;
+            wk->subSequence++;
         }
         break;
     case LIST_SCROLL_STEP_WAIT_BUTTON:
         if (wk->buttonId == BUTTON_NONE || PokedexListObj_IsAnimPlaying(wk, wk->buttonId) == FALSE) {
-            wk->subSeq = 0;
+            wk->subSequence = 0;
             PokedexListObj_SetPageButtons(wk, FALSE);
             return SEQUENCE_LIST;
         }
@@ -405,7 +405,7 @@ static int PokedexListSequence_Decide(PokedexListWork *wk) {
     case DECIDE_STEP_FLASH_2_OFF:
         if (wk->decideTimer == 0) {
             FrameList_SetRowPalette(wk->frameList, (u16)FrameList_GetCursor(wk->frameList), 2);
-            GFL_BGSysQueueScrLoad(2);
+            GFL_BGSystemQueueScriptLoad(2);
             wk->decideTimer = 4;
             wk->decideSequence++;
         } else {
@@ -421,14 +421,14 @@ static int PokedexListSequence_Decide(PokedexListWork *wk) {
         }
         break;
     }
-    return SEQ_DECIDE;
+    return SEQUENCE_DECIDE;
 }
 
 static int PokedexListSequence_Finish(PokedexListWork *wk) {
     PokedexListObj_StopBlink(wk, TRUE);
     PokedexListMain_StartFade(wk, 0, 16);
     PokedexListMain_StartFrameMove(wk, 8);
-    return SEQ_EXIT;
+    return SEQUENCE_EXIT;
 }
 
 // Takes the colors that the fades start from, and blacks them out
@@ -459,14 +459,14 @@ static BOOL PokedexListSequence_IsItemKnown(PokedexListWork *wk, u32 index) {
 // The species that the list is on when the Pokédex opens again
 static void PokedexListSequence_SaveLastSpecies(PokedexListWork *wk, u32 index) {
     if (PokedexListSequence_IsItemKnown(wk, index) == TRUE) {
-        PokeDex_SetLastSpecies(wk->param->pokedex, FrameList_GetValue(wk->frameList, index));
+        PokemonDex_SetLastSpecies(wk->param->pokedex, FrameList_GetValue(wk->frameList, index));
     }
 }
 
 static int PokedexListSequence_SetDecide(PokedexListWork *wk, u32 index) {
     PokedexListSequence_SaveLastSpecies(wk, index);
     wk->param->result = POKEDEX_LIST_RESULT_DETAIL;
-    return SEQ_DECIDE;
+    return SEQUENCE_DECIDE;
 }
 
 static void PokedexListSequence_ToggleShortcut(PokedexListWork *wk) {

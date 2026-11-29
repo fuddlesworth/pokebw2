@@ -45,7 +45,7 @@ BOOL ScriptCommand_SpecialPokemonGimmick_SpecialPokemonJump(VM *vm, FieldScriptE
     VecFx32 *end;
     GameEvent *event;
 
-    FieldPlayer_GetWPos(Field_GetPlayer(field), &playerPos);
+    FieldPlayer_GetWPosition(Field_GetPlayer(field), &playerPos);
     pos.x = GRID_CENTER(x);
     pos.y = GRID_HEIGHT(y);
     pos.z = GRID_CENTER(z);
@@ -168,25 +168,25 @@ BOOL ScriptCommand_SpecialPokemonGimmick_PokemonPartyFindEx(VM *vm, FieldScriptE
 static BOOL FindSpecialTransferPkm(PokeParty *party, u16 species, u16 move, u8 form, u32 kind, u16 *slot,
                                    PlayerInfo *playerInfo) {
     BOOL found;
-    int count = PokeParty_GetPkmCount(party);
+    int count = PokemonParty_GetPkmCount(party);
     int i;
     PartyPkm *pkm;
 
     found = FALSE;
     *slot = 0;
     for (i = 0; i < count; i++) {
-        pkm = PokeParty_GetPkm(party, i);
-        if (PokeParty_IsSpecialTransfer(pkm, kind, playerInfo) == FALSE ||
-            species != PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL)) {
+        pkm = PokemonParty_GetPkm(party, i);
+        if (PokemonParty_IsSpecialTransfer(pkm, kind, playerInfo) == FALSE ||
+            species != PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL)) {
             continue;
         }
-        if (move != 0 && (move == PokeParty_GetParam(pkm, PKM_PARAM_MOVE1, NULL) ||
-                          move == PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + 1, NULL) ||
-                          move == PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + 2, NULL) ||
-                          move == PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + 3, NULL))) {
+        if (move != 0 && (move == PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1, NULL) ||
+                          move == PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + 1, NULL) ||
+                          move == PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + 2, NULL) ||
+                          move == PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + 3, NULL))) {
             continue;
         }
-        if (form == FORM_ANY || form == PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL)) {
+        if (form == FORM_ANY || form == PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL)) {
             found = TRUE;
             *slot = i;
             break;
@@ -216,19 +216,19 @@ BOOL ScriptCommand_SpecialPokemonGimmick_SetSpecialTransferUsed(VM *vm, FieldScr
     default:
         return FALSE;
     }
-    pkm = PokeParty_GetPkm(party, slot);
-    if (PokeParty_IsSpecialTransfer(pkm, kind, playerInfo) == FALSE) {
+    pkm = PokemonParty_GetPkm(party, slot);
+    if (PokemonParty_IsSpecialTransfer(pkm, kind, playerInfo) == FALSE) {
         return FALSE;
     }
-    PokeParty_SetSpecialTransferUsed(pkm, kind, playerInfo);
+    PokemonParty_SetSpecialTransferUsed(pkm, kind, playerInfo);
     return FALSE;
 }
 
 BOOL ScriptCommand_SpecialPokemonGimmick_ReadSaveByte(VM *vm, FieldScriptEnv *env) {
-    EncountSave *encounterSave = SaveControl_GetEncountSave(GameData_GetSaveControl(FieldScriptEnv_GetGameData(env)));
+    EncountSave *encounterSave = SaveControl_GetEncounterSave(GameData_GetSaveControl(FieldScriptEnv_GetGameData(env)));
     u8 index = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
 
-    *result = EncountSave_GetEntryState(encounterSave, index);
+    *result = EncounterSave_GetEntryState(encounterSave, index);
     return FALSE;
 }

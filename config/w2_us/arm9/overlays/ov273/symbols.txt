@@ -1,7 +1,7 @@
 BattleRecordTool_StorePkm kind:function(thumb,size=0x2e0) addr:0x021e92e0
-BattleRecTool_LoadPkm kind:function(thumb,size=0x298) addr:0x021e95c0
-BattleRecTool_StoreSetup kind:function(thumb,size=0x90) addr:0x021e9858
-BattleRecTool_LoadSetup kind:function(thumb,size=0xa0) addr:0x021e98e8
+BattleRecordTool_LoadPkm kind:function(thumb,size=0x298) addr:0x021e95c0
+BattleRecordTool_StoreSetup kind:function(thumb,size=0x90) addr:0x021e9858
+BattleRecordTool_LoadSetup kind:function(thumb,size=0xa0) addr:0x021e98e8
 BattleRecordTool_StoreParty kind:function(thumb,size=0x52) addr:0x021e9988
 BattleRecordTool_LoadParty kind:function(thumb,size=0x7c) addr:0x021e99dc
 BattleRecordTool_StoreParties kind:function(thumb,size=0x40) addr:0x021e9a58

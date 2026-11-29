@@ -8,8 +8,8 @@ from the ROM once, and pack builds the archives from them, which the build does.
 - movie.json (ARCID_POKEWOOD_MOVIE, a/2/6/9, BattleScriptedRules in btl_main.h, which event_pokewood.c, btl_main.c,
   pokewood_system.c, scrcmd_pokewood.c, pkwd_book.c and pkwd_briefing.c read parts of) is the movie's script: its
   rules, trainers, music, the messages by turn and its twelve scenes, each with its messages and the choices it offers.
-  The archive's file after the movies' is res/pokewood/default_record.bin, a recorded movie (PokewoodBlock in
-  system/save_data/save_data_pokestar.h, a battle recording) that loadPokewoodAndCheck loads as POKESTAR_DEFAULT_MOVIE_FILE.
+  The archive's file after the movies' is res/pokewood/default_record.bin, a recorded movie (PokestarBlock in
+  system/save_data/save_data_pokestar.h, a battle recording) that loadPokestarAndCheck loads as POKESTAR_DEFAULT_MOVIE_FILE.
 - cast.json (ARCID_POKEWOOD_CAST, a/2/7/2, PokestarCastFile in event_pokewood.c) is the movie's cast: the Pokémon of
   the player's side and of the opponent's, which EventPokewood_CreateParty makes the battle's parties of. The movies
   from the first without one have none.

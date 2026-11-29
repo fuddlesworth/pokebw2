@@ -23,7 +23,7 @@ void WmIcon_Update(void);
 void WmIcon_Show(void);
 void WmIcon_Hide(void);
 // Puts the icon at x and y in place of where WmIcon_Create says, unless x is 0
-void WmIcon_SetPos(u16 x, u16 y);
+void WmIcon_SetPosition(u16 x, u16 y);
 // The 2D engine that draws the icon, 1 for the main engine and 2 for the sub engine
 u32 WmIcon_GetEngine(void);
 
@@ -33,7 +33,7 @@ typedef struct {
     u32 pltt;
 } WmIconFiles;
 
-u32 getWifiIconNarcIdxNum(void);
+u32 getWifiIconNarcIdxNumber(void);
 void WmIconFiles_Init(WmIconFiles *files);
 
 #endif // POKEBW2_GFL_NET_NET_WM_ICON_H

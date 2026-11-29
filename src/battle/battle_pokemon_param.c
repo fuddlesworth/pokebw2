@@ -27,11 +27,11 @@ BattleMon *BattleMon_Create(PartyPkm *src, u8 monId, HeapID heapId) {
 
     mon = GFL_HeapAllocate(heapId, sizeof(BattleMon), TRUE, "btl_pokeparam.c", 227);
     mon->core.monId = monId;
-    mon->core.species = PokeParty_GetParam(src, PKM_PARAM_SPECIES, NULL);
+    mon->core.species = PokemonParty_GetParam(src, PKM_PARAM_SPECIES, NULL);
     mon->core.src = src;
-    mon->core.hp = PokeParty_GetParam(src, PKM_PARAM_HP, NULL);
-    mon->core.maxHP = PokeParty_GetParam(src, PKM_PARAM_MAX_HP, NULL);
-    mon->core.heldItem = PokeParty_GetParam(src, PKM_PARAM_ITEM, NULL);
+    mon->core.hp = PokemonParty_GetParam(src, PKM_PARAM_HP, NULL);
+    mon->core.maxHP = PokemonParty_GetParam(src, PKM_PARAM_MAX_HP, NULL);
+    mon->core.heldItem = PokemonParty_GetParam(src, PKM_PARAM_ITEM, NULL);
     if (mon->core.heldItem > ITEM_LAST) {
         mon->core.heldItem = 0;
     }
@@ -40,9 +40,9 @@ BattleMon *BattleMon_Create(PartyPkm *src, u8 monId, HeapID heapId) {
     mon->core.illusionDisguise = NULL;
     mon->core.illusion = 0;
     mon->core.appeared = 0;
-    mon->core.baseForm = PokeParty_GetParam(src, PKM_PARAM_FORM, NULL);
-    mon->core.baseAbility = PokeParty_GetParam(src, PKM_PARAM_ABILITY, NULL);
-    mon->core.level = PokeParty_GetParam(src, PKM_PARAM_LEVEL, NULL);
+    mon->core.baseForm = PokemonParty_GetParam(src, PKM_PARAM_FORM, NULL);
+    mon->core.baseAbility = PokemonParty_GetParam(src, PKM_PARAM_ABILITY, NULL);
+    mon->core.level = PokemonParty_GetParam(src, PKM_PARAM_LEVEL, NULL);
     mon->core.baseAttack = PML_PersonalGetParamSingle(mon->core.species, mon->core.baseForm, PERSONAL_BASE_ATTACK);
     setupBySrcData(mon, src, TRUE, TRUE);
     mon->moveCount = GetNumberMoves(mon, src, TRUE);
@@ -73,15 +73,15 @@ BattleMon *BattleMon_Create(PartyPkm *src, u8 monId, HeapID heapId) {
 
 void setupBySrcData(BattleMon *mon, PartyPkm *src, BOOL readHP, BOOL readAbility) {
     if (readHP) {
-        mon->core.hp = PokeParty_GetParam(src, PKM_PARAM_HP, NULL);
-        mon->core.maxHP = PokeParty_GetParam(src, PKM_PARAM_MAX_HP, NULL);
+        mon->core.hp = PokemonParty_GetParam(src, PKM_PARAM_HP, NULL);
+        mon->core.maxHP = PokemonParty_GetParam(src, PKM_PARAM_MAX_HP, NULL);
     }
-    mon->core.exp = PokeParty_GetParam(src, PKM_PARAM_EXP, NULL);
+    mon->core.exp = PokemonParty_GetParam(src, PKM_PARAM_EXP, NULL);
     setupBySrcDataBase(mon, src, readAbility);
     if (readAbility) {
-        mon->ability = PokeParty_GetParam(src, PKM_PARAM_ABILITY, NULL);
+        mon->ability = PokemonParty_GetParam(src, PKM_PARAM_ABILITY, NULL);
     }
-    mon->form = PokeParty_GetParam(src, PKM_PARAM_FORM, NULL);
+    mon->form = PokemonParty_GetParam(src, PKM_PARAM_FORM, NULL);
     mon->weight = PML_PersonalGetParamSingle(mon->core.species, mon->form, PERSONAL_WEIGHT);
     if (mon->weight < 1) {
         mon->weight = 1;
@@ -93,7 +93,7 @@ u32 GetNumberMoves(BattleMon *mon, PartyPkm *src, BOOL reset) {
     u32 count;
     u32 i;
 
-    wasEncrypted = PokeParty_DecryptPkm(src);
+    wasEncrypted = PokemonParty_DecryptPkm(src);
     count = 0;
     if (reset) {
         for (i = 0; i < 4; i++) {
@@ -114,7 +114,7 @@ u32 GetNumberMoves(BattleMon *mon, PartyPkm *src, BOOL reset) {
             mon->moves[i].linked = 1;
         }
     }
-    PokeParty_EncryptPkm(src, wasEncrypted);
+    PokemonParty_EncryptPkm(src, wasEncrypted);
     return count;
 }
 
@@ -123,9 +123,9 @@ void SetMovesAndPP(BattleMon *mon) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        PokeParty_SetMove(src, mon->moves[i].truth.id, i);
-        PokeParty_SetParam(src, PKM_PARAM_MOVE1_PP + i, mon->moves[i].truth.pp);
-        PokeParty_SetParam(src, PKM_PARAM_MOVE1_PP_UP + i, mon->moves[i].truth.ppUp);
+        PokemonParty_SetMove(src, mon->moves[i].truth.id, i);
+        PokemonParty_SetParam(src, PKM_PARAM_MOVE1_PP + i, mon->moves[i].truth.pp);
+        PokemonParty_SetParam(src, PKM_PARAM_MOVE1_PP_UP + i, mon->moves[i].truth.ppUp);
     }
 }
 
@@ -198,7 +198,7 @@ void MoveCore_UpdateNumber(BattleMoveCore *core, u16 move, u8 maxPP) {
 
 BOOL MoveCore_LoadFromSrc(BattleMoveCore *core, PartyPkm *src, u8 index) {
     BOOL result = TRUE;
-    u16 move = PokeParty_GetParam(src, PKM_PARAM_MOVE1 + index, NULL);
+    u16 move = PokemonParty_GetParam(src, PKM_PARAM_MOVE1 + index, NULL);
 
     if (core->id != move) {
         core->flagsLow = 0;
@@ -206,9 +206,9 @@ BOOL MoveCore_LoadFromSrc(BattleMoveCore *core, PartyPkm *src, u8 index) {
     }
     core->id = move;
     if (core->id != 0) {
-        core->pp = PokeParty_GetParam(src, PKM_PARAM_MOVE1_PP + index, NULL);
-        core->maxPP = PokeParty_GetParam(src, PKM_PARAM_MOVE1_MAX_PP + index, NULL);
-        core->ppUp = PokeParty_GetParam(src, PKM_PARAM_MOVE1_PP_UP + index, NULL);
+        core->pp = PokemonParty_GetParam(src, PKM_PARAM_MOVE1_PP + index, NULL);
+        core->maxPP = PokemonParty_GetParam(src, PKM_PARAM_MOVE1_MAX_PP + index, NULL);
+        core->ppUp = PokemonParty_GetParam(src, PKM_PARAM_MOVE1_PP_UP + index, NULL);
     } else {
         result = FALSE;
         core->pp = 0;
@@ -220,15 +220,15 @@ BOOL MoveCore_LoadFromSrc(BattleMoveCore *core, PartyPkm *src, u8 index) {
 
 void setupBySrcDataBase(BattleMon *mon, PartyPkm *src, BOOL readTypes) {
     if (readTypes) {
-        mon->type1 = PokeParty_GetParam(src, PKM_PARAM_TYPE1, NULL);
-        mon->type2 = PokeParty_GetParam(src, PKM_PARAM_TYPE2, NULL);
+        mon->type1 = PokemonParty_GetParam(src, PKM_PARAM_TYPE1, NULL);
+        mon->type2 = PokemonParty_GetParam(src, PKM_PARAM_TYPE2, NULL);
     }
-    mon->sex = PokeParty_GetSex(src);
-    mon->attack = PokeParty_GetParam(src, PKM_PARAM_ATTACK, NULL);
-    mon->defense = PokeParty_GetParam(src, PKM_PARAM_DEFENSE, NULL);
-    mon->spAttack = PokeParty_GetParam(src, PKM_PARAM_SP_ATTACK, NULL);
-    mon->spDefense = PokeParty_GetParam(src, PKM_PARAM_SP_DEFENSE, NULL);
-    mon->speed = PokeParty_GetParam(src, PKM_PARAM_SPEED, NULL);
+    mon->sex = PokemonParty_GetSex(src);
+    mon->attack = PokemonParty_GetParam(src, PKM_PARAM_ATTACK, NULL);
+    mon->defense = PokemonParty_GetParam(src, PKM_PARAM_DEFENSE, NULL);
+    mon->specialAttack = PokemonParty_GetParam(src, PKM_PARAM_SP_ATTACK, NULL);
+    mon->specialDefense = PokemonParty_GetParam(src, PKM_PARAM_SP_DEFENSE, NULL);
+    mon->speed = PokemonParty_GetParam(src, PKM_PARAM_SPEED, NULL);
 }
 
 void ClearFormChange(BattleMon *mon) {
@@ -270,8 +270,8 @@ void InitStatStages(BattleMonStatStages *stages) {
 void ResetStatStages(BattleMonStatStages *stages) {
     stages->attack = 6;
     stages->defense = 6;
-    stages->spAttack = 6;
-    stages->spDefense = 6;
+    stages->specialAttack = 6;
+    stages->specialDefense = 6;
     stages->speed = 6;
     stages->accuracy = 6;
     stages->evasion = 6;
@@ -288,12 +288,12 @@ BOOL RecoverStatStages(BattleMonStatStages *stages) {
         stages->defense = 6;
         result = TRUE;
     }
-    if (stages->spAttack < 6) {
-        stages->spAttack = 6;
+    if (stages->specialAttack < 6) {
+        stages->specialAttack = 6;
         result = TRUE;
     }
-    if (stages->spDefense < 6) {
-        stages->spDefense = 6;
+    if (stages->specialDefense < 6) {
+        stages->specialDefense = 6;
         result = TRUE;
     }
     if (stages->speed < 6) {
@@ -427,7 +427,7 @@ void Move_DecrementPP(BattleMon *mon, u8 index, u8 amount) {
     }
     if (mon->moves[index].linked) {
         mon->moves[index].truth.pp = mon->moves[index].surface.pp;
-        PokeParty_SetParam(mon->core.src, PKM_PARAM_MOVE1_PP + index, mon->moves[index].truth.pp);
+        PokemonParty_SetParam(mon->core.src, PKM_PARAM_MOVE1_PP + index, mon->moves[index].truth.pp);
     }
 }
 
@@ -440,7 +440,7 @@ void Move_DecrementPP_Org(BattleMon *mon, u8 index, u8 amount) {
             pp = 0;
         }
         mon->moves[index].truth.pp = pp;
-        PokeParty_SetParam(mon->core.src, PKM_PARAM_MOVE1_PP + index, mon->moves[index].truth.pp);
+        PokemonParty_SetParam(mon->core.src, PKM_PARAM_MOVE1_PP + index, mon->moves[index].truth.pp);
     }
 }
 
@@ -610,9 +610,9 @@ s32 RawBattleMonStat(const BattleMon *mon, u32 stat) {
     case BATTLEMON_DEFENSE:
         return mon->defense;
     case BATTLEMON_SP_ATTACK:
-        return mon->spAttack;
+        return mon->specialAttack;
     case BATTLEMON_SP_DEFENSE:
-        return mon->spDefense;
+        return mon->specialDefense;
     case BATTLEMON_SPEED:
         return mon->speed;
     case BATTLEMON_ACCURACY_STAGE:
@@ -627,14 +627,14 @@ s32 RawBattleMonStat(const BattleMon *mon, u32 stat) {
 void BattleMon_GetSrcStats(BattleMon *mon, BattleMonLevelUp *stats) {
     u8 wasEncrypted;
 
-    wasEncrypted = PokeParty_DecryptPkm(mon->core.src);
-    stats->hp = PokeParty_GetParam(mon->core.src, PKM_PARAM_MAX_HP, NULL);
-    stats->attack = PokeParty_GetParam(mon->core.src, PKM_PARAM_ATTACK, NULL);
-    stats->defense = PokeParty_GetParam(mon->core.src, PKM_PARAM_DEFENSE, NULL);
-    stats->spAttack = PokeParty_GetParam(mon->core.src, PKM_PARAM_SP_ATTACK, NULL);
-    stats->spDefense = PokeParty_GetParam(mon->core.src, PKM_PARAM_SP_DEFENSE, NULL);
-    stats->speed = PokeParty_GetParam(mon->core.src, PKM_PARAM_SPEED, NULL);
-    PokeParty_EncryptPkm(mon->core.src, wasEncrypted);
+    wasEncrypted = PokemonParty_DecryptPkm(mon->core.src);
+    stats->hp = PokemonParty_GetParam(mon->core.src, PKM_PARAM_MAX_HP, NULL);
+    stats->attack = PokemonParty_GetParam(mon->core.src, PKM_PARAM_ATTACK, NULL);
+    stats->defense = PokemonParty_GetParam(mon->core.src, PKM_PARAM_DEFENSE, NULL);
+    stats->specialAttack = PokemonParty_GetParam(mon->core.src, PKM_PARAM_SP_ATTACK, NULL);
+    stats->specialDefense = PokemonParty_GetParam(mon->core.src, PKM_PARAM_SP_DEFENSE, NULL);
+    stats->speed = PokemonParty_GetParam(mon->core.src, PKM_PARAM_SPEED, NULL);
+    PokemonParty_EncryptPkm(mon->core.src, wasEncrypted);
 }
 
 void SetBaseStatus(BattleMon *mon, u32 stat, u16 value) {
@@ -646,10 +646,10 @@ void SetBaseStatus(BattleMon *mon, u32 stat, u16 value) {
         mon->defense = value;
         break;
     case BATTLEMON_SP_ATTACK:
-        mon->spAttack = value;
+        mon->specialAttack = value;
         break;
     case BATTLEMON_SP_DEFENSE:
-        mon->spDefense = value;
+        mon->specialDefense = value;
         break;
     case BATTLEMON_SPEED:
         mon->speed = value;
@@ -665,9 +665,9 @@ u32 GetBattleMonStat(const BattleMon *mon, u32 stat) {
     case BATTLEMON_DEFENSE:
         return GetBoostFromStatStage(RawBattleMonStat(mon, stat), mon->statStages.defense);
     case BATTLEMON_SP_ATTACK:
-        return GetBoostFromStatStage(RawBattleMonStat(mon, stat), mon->statStages.spAttack);
+        return GetBoostFromStatStage(RawBattleMonStat(mon, stat), mon->statStages.specialAttack);
     case BATTLEMON_SP_DEFENSE:
-        return GetBoostFromStatStage(RawBattleMonStat(mon, stat), mon->statStages.spDefense);
+        return GetBoostFromStatStage(RawBattleMonStat(mon, stat), mon->statStages.specialDefense);
     case BATTLEMON_SPEED:
         return GetBoostFromStatStage(RawBattleMonStat(mon, stat), mon->statStages.speed);
     case BATTLEMON_ATTACK_STAGE:
@@ -675,9 +675,9 @@ u32 GetBattleMonStat(const BattleMon *mon, u32 stat) {
     case BATTLEMON_DEFENSE_STAGE:
         return mon->statStages.defense;
     case BATTLEMON_SP_ATTACK_STAGE:
-        return mon->statStages.spAttack;
+        return mon->statStages.specialAttack;
     case BATTLEMON_SP_DEFENSE_STAGE:
-        return mon->statStages.spDefense;
+        return mon->statStages.specialDefense;
     case BATTLEMON_SPEED_STAGE:
         return mon->statStages.speed;
     case BATTLEMON_ACCURACY_STAGE:
@@ -720,7 +720,7 @@ u32 CritAtkDefLevel(BattleMon *mon, u32 stat) {
         }
         break;
     case BATTLEMON_SP_ATTACK:
-        if (mon->statStages.spAttack < 6) {
+        if (mon->statStages.specialAttack < 6) {
             useRaw = TRUE;
         }
         break;
@@ -730,7 +730,7 @@ u32 CritAtkDefLevel(BattleMon *mon, u32 stat) {
         }
         break;
     case BATTLEMON_SP_DEFENSE:
-        if (mon->statStages.spDefense > 6) {
+        if (mon->statStages.specialDefense > 6) {
             useRaw = TRUE;
         }
         break;
@@ -766,7 +766,7 @@ BOOL IsFainted(const BattleMon *mon) {
 BOOL CanPokemonBattle(BattleMon *mon) {
     BOOL result = FALSE;
 
-    if (PokeParty_GetParam(mon->core.src, PKM_PARAM_IS_EGG, NULL)) {
+    if (PokemonParty_GetParam(mon->core.src, PKM_PARAM_IS_EGG, NULL)) {
         return result;
     }
     if (!IsFainted(mon)) {
@@ -851,9 +851,9 @@ s8 *BattleMon_GetStatStagePtr(BattleMon *mon, u32 stat, s8 *min, s8 *max) {
     case BATTLEMON_DEFENSE_STAGE:
         return &mon->statStages.defense;
     case BATTLEMON_SP_ATTACK_STAGE:
-        return &mon->statStages.spAttack;
+        return &mon->statStages.specialAttack;
     case BATTLEMON_SP_DEFENSE_STAGE:
-        return &mon->statStages.spDefense;
+        return &mon->statStages.specialDefense;
     case BATTLEMON_SPEED_STAGE:
         return &mon->statStages.speed;
     case BATTLEMON_ACCURACY_STAGE:
@@ -893,10 +893,10 @@ BOOL AreStatsLowered(BattleMon *mon) {
     if (mon->statStages.defense < 6) {
         return TRUE;
     }
-    if (mon->statStages.spAttack < 6) {
+    if (mon->statStages.specialAttack < 6) {
         return TRUE;
     }
-    if (mon->statStages.spDefense < 6) {
+    if (mon->statStages.specialDefense < 6) {
         return TRUE;
     }
     if (mon->statStages.speed < 6) {
@@ -922,10 +922,10 @@ u32 BattleMon_RaiseStatStage(BattleMon *mon, u32 stat, u8 amount) {
         stage = &mon->statStages.defense;
         break;
     case BATTLEMON_SP_ATTACK_STAGE:
-        stage = &mon->statStages.spAttack;
+        stage = &mon->statStages.specialAttack;
         break;
     case BATTLEMON_SP_DEFENSE_STAGE:
-        stage = &mon->statStages.spDefense;
+        stage = &mon->statStages.specialDefense;
         break;
     case BATTLEMON_SPEED_STAGE:
         stage = &mon->statStages.speed;
@@ -960,10 +960,10 @@ u32 BattleMon_LowerStatStage(BattleMon *mon, u32 stat, u8 amount) {
         stage = &mon->statStages.defense;
         break;
     case BATTLEMON_SP_ATTACK_STAGE:
-        stage = &mon->statStages.spAttack;
+        stage = &mon->statStages.specialAttack;
         break;
     case BATTLEMON_SP_DEFENSE_STAGE:
-        stage = &mon->statStages.spDefense;
+        stage = &mon->statStages.specialDefense;
         break;
     case BATTLEMON_SPEED_STAGE:
         stage = &mon->statStages.speed;
@@ -998,10 +998,10 @@ void BattleMon_SetStatStage(BattleMon *mon, u32 stat, u8 value) {
         stage = &mon->statStages.defense;
         break;
     case BATTLEMON_SP_ATTACK_STAGE:
-        stage = &mon->statStages.spAttack;
+        stage = &mon->statStages.specialAttack;
         break;
     case BATTLEMON_SP_DEFENSE_STAGE:
-        stage = &mon->statStages.spDefense;
+        stage = &mon->statStages.specialDefense;
         break;
     case BATTLEMON_SPEED_STAGE:
         stage = &mon->statStages.speed;
@@ -1358,8 +1358,8 @@ void Clear_ForFainted(BattleMon *mon) {
     InitStatStages(&mon->statStages);
     mon->form = mon->core.baseForm;
     mon->ability = mon->core.baseAbility;
-    PokeParty_SetParam(mon->core.src, PKM_PARAM_FORM, mon->form);
-    PokeParty_RecalcStats(mon->core.src);
+    PokemonParty_SetParam(mon->core.src, PKM_PARAM_FORM, mon->form);
+    PokemonParty_RecalcStats(mon->core.src);
 }
 
 void Clear_ForSwitch(BattleMon *mon) {
@@ -1378,8 +1378,8 @@ void Clear_ForSwitch(BattleMon *mon) {
     }
     mon->form = mon->core.baseForm;
     mon->ability = mon->core.baseAbility;
-    PokeParty_SetParam(mon->core.src, PKM_PARAM_FORM, mon->form);
-    PokeParty_RecalcStats(mon->core.src);
+    PokemonParty_SetParam(mon->core.src, PKM_PARAM_FORM, mon->form);
+    PokemonParty_RecalcStats(mon->core.src);
 }
 
 void BattleMon_ClearForSwitchIn(BattleMon *mon) {
@@ -1434,14 +1434,14 @@ void ChangeForm(BattleMon *mon, u8 form) {
     BOOL wasEncrypted;
 
     mon->form = form;
-    wasEncrypted = PokeParty_DecryptPkm(mon->core.src);
-    PokeParty_ChangeForme(mon->core.src, form);
+    wasEncrypted = PokemonParty_DecryptPkm(mon->core.src);
+    PokemonParty_ChangeForme(mon->core.src, form);
     setupBySrcDataBase(mon, mon->core.src, TRUE);
     if (mon->core.species == SPECIES_SHAYMIN && form == 0) {
         mon->core.baseForm = 0;
-        mon->ability = PokeParty_GetParam(mon->core.src, PKM_PARAM_ABILITY, NULL);
+        mon->ability = PokemonParty_GetParam(mon->core.src, PKM_PARAM_ABILITY, NULL);
     }
-    PokeParty_EncryptPkm(mon->core.src, wasEncrypted);
+    PokemonParty_EncryptPkm(mon->core.src, wasEncrypted);
 }
 
 void ConsumeItem(BattleMon *mon, u16 item) {
@@ -1592,8 +1592,8 @@ BOOL BattleMon_AddExp(BattleMon *mon, u32 *exp, BattleMonLevelUp *levelUp) {
     u16 maxHP;
     u16 attack;
     u16 defense;
-    u16 spAttack;
-    u16 spDefense;
+    u16 specialAttack;
+    u16 specialDefense;
     u16 speed;
     u8 wasEncrypted;
 
@@ -1604,46 +1604,46 @@ BOOL BattleMon_AddExp(BattleMon *mon, u32 *exp, BattleMonLevelUp *levelUp) {
         if (newExp >= nextExp) {
             maxHP = mon->core.maxHP;
             needed = nextExp - oldExp;
-            wasEncrypted = PokeParty_DecryptPkm(mon->core.src);
-            attack = PokeParty_GetParam(mon->core.src, PKM_PARAM_ATTACK, NULL);
-            defense = PokeParty_GetParam(mon->core.src, PKM_PARAM_DEFENSE, NULL);
-            speed = PokeParty_GetParam(mon->core.src, PKM_PARAM_SPEED, NULL);
-            spAttack = PokeParty_GetParam(mon->core.src, PKM_PARAM_SP_ATTACK, NULL);
-            spDefense = PokeParty_GetParam(mon->core.src, PKM_PARAM_SP_DEFENSE, NULL);
+            wasEncrypted = PokemonParty_DecryptPkm(mon->core.src);
+            attack = PokemonParty_GetParam(mon->core.src, PKM_PARAM_ATTACK, NULL);
+            defense = PokemonParty_GetParam(mon->core.src, PKM_PARAM_DEFENSE, NULL);
+            speed = PokemonParty_GetParam(mon->core.src, PKM_PARAM_SPEED, NULL);
+            specialAttack = PokemonParty_GetParam(mon->core.src, PKM_PARAM_SP_ATTACK, NULL);
+            specialDefense = PokemonParty_GetParam(mon->core.src, PKM_PARAM_SP_DEFENSE, NULL);
             mon->core.exp = oldExp + needed;
-            PokeParty_SetParam(mon->core.src, PKM_PARAM_EXP, mon->core.exp);
-            PokeParty_RecalcStats(mon->core.src);
-            mon->core.maxHP = PokeParty_GetParam(mon->core.src, PKM_PARAM_MAX_HP, NULL);
-            mon->core.level = PokeParty_GetParam(mon->core.src, PKM_PARAM_LEVEL, NULL);
+            PokemonParty_SetParam(mon->core.src, PKM_PARAM_EXP, mon->core.exp);
+            PokemonParty_RecalcStats(mon->core.src);
+            mon->core.maxHP = PokemonParty_GetParam(mon->core.src, PKM_PARAM_MAX_HP, NULL);
+            mon->core.level = PokemonParty_GetParam(mon->core.src, PKM_PARAM_LEVEL, NULL);
             maxHP = mon->core.maxHP - maxHP;
-            levelUp->attack = PokeParty_GetParam(mon->core.src, PKM_PARAM_ATTACK, NULL);
-            levelUp->defense = PokeParty_GetParam(mon->core.src, PKM_PARAM_DEFENSE, NULL);
-            levelUp->spAttack = PokeParty_GetParam(mon->core.src, PKM_PARAM_SP_ATTACK, NULL);
-            levelUp->spDefense = PokeParty_GetParam(mon->core.src, PKM_PARAM_SP_DEFENSE, NULL);
-            levelUp->speed = PokeParty_GetParam(mon->core.src, PKM_PARAM_SPEED, NULL);
+            levelUp->attack = PokemonParty_GetParam(mon->core.src, PKM_PARAM_ATTACK, NULL);
+            levelUp->defense = PokemonParty_GetParam(mon->core.src, PKM_PARAM_DEFENSE, NULL);
+            levelUp->specialAttack = PokemonParty_GetParam(mon->core.src, PKM_PARAM_SP_ATTACK, NULL);
+            levelUp->specialDefense = PokemonParty_GetParam(mon->core.src, PKM_PARAM_SP_DEFENSE, NULL);
+            levelUp->speed = PokemonParty_GetParam(mon->core.src, PKM_PARAM_SPEED, NULL);
             if (!mon->core.transformed) {
                 mon->attack = levelUp->attack;
                 mon->defense = levelUp->defense;
-                mon->spAttack = levelUp->spAttack;
-                mon->spDefense = levelUp->spDefense;
+                mon->specialAttack = levelUp->specialAttack;
+                mon->specialDefense = levelUp->specialDefense;
                 mon->speed = levelUp->speed;
             }
             levelUp->level = mon->core.level;
             levelUp->hp = maxHP;
             levelUp->attack -= attack;
             levelUp->defense -= defense;
-            levelUp->spAttack -= spAttack;
-            levelUp->spDefense -= spDefense;
+            levelUp->specialAttack -= specialAttack;
+            levelUp->specialDefense -= specialDefense;
             levelUp->speed -= speed;
             mon->core.hp += maxHP;
-            PokeParty_SetParam(mon->core.src, PKM_PARAM_HP, mon->core.hp);
+            PokemonParty_SetParam(mon->core.src, PKM_PARAM_HP, mon->core.hp);
             SetMovesAndPP(mon);
-            PokeParty_EncryptPkm(mon->core.src, wasEncrypted);
+            PokemonParty_EncryptPkm(mon->core.src, wasEncrypted);
             *exp -= needed;
             return TRUE;
         }
         mon->core.exp = newExp;
-        PokeParty_SetParam(mon->core.src, PKM_PARAM_EXP, newExp);
+        PokemonParty_SetParam(mon->core.src, PKM_PARAM_EXP, newExp);
     }
     if (levelUp != NULL) {
         MI_CpuFill8(levelUp, 0, sizeof(BattleMonLevelUp));
@@ -1659,12 +1659,12 @@ void BattleMon_WriteToSrc(BattleMon *mon, BOOL keepBaseForm) {
     PartyPkm *src = mon->core.src;
     u32 form;
 
-    PokeParty_SetParam(src, PKM_PARAM_EXP, mon->core.exp);
-    PokeParty_SetParam(src, PKM_PARAM_HP, mon->core.hp);
+    PokemonParty_SetParam(src, PKM_PARAM_EXP, mon->core.exp);
+    PokemonParty_SetParam(src, PKM_PARAM_HP, mon->core.hp);
     if (mon->core.hp != 0) {
-        PokeParty_SetStatusCond(src, GetBattleMonStatus(mon));
+        PokemonParty_SetStatusCond(src, GetBattleMonStatus(mon));
     } else {
-        PokeParty_SetStatusCond(src, 0);
+        PokemonParty_SetStatusCond(src, 0);
     }
     SetMovesAndPP(mon);
     if (mon->core.transformed || keepBaseForm) {
@@ -1672,9 +1672,9 @@ void BattleMon_WriteToSrc(BattleMon *mon, BOOL keepBaseForm) {
     } else {
         form = mon->form;
     }
-    PokeParty_SetParam(src, PKM_PARAM_FORM, (u8)form);
-    PokeParty_RecalcStats(src);
-    PokeParty_SetParam(src, PKM_PARAM_ITEM, mon->core.heldItem);
+    PokemonParty_SetParam(src, PKM_PARAM_FORM, (u8)form);
+    PokemonParty_RecalcStats(src);
+    PokemonParty_SetParam(src, PKM_PARAM_ITEM, mon->core.heldItem);
 }
 
 void BattleMon_ReloadSrcData(BattleMon *mon) {
@@ -1696,7 +1696,7 @@ void IllusionBreak(BattleMon *mon) {
 }
 
 void BattleMon_SetSrcData(BattleMon *mon, PartyPkm *src) {
-    PokeParty_GetParam(src, PKM_PARAM_SPECIES, NULL);
+    PokemonParty_GetParam(src, PKM_PARAM_SPECIES, NULL);
     mon->core.src = src;
 }
 
@@ -1801,7 +1801,7 @@ void BattleMon_SetCaughtBall(BattleMon *mon, u16 item) {
     if (ball == 0) {
         ball = 4;
     }
-    PokeParty_SetParam(mon->core.src, PKM_PARAM_POKEBALL, ball);
+    PokemonParty_SetParam(mon->core.src, PKM_PARAM_POKEBALL, ball);
 }
 
 void BattleMon_SetComboMove(BattleMon *mon, u8 monId, u16 move) {
@@ -1833,7 +1833,7 @@ void ComboMove_ClearParam(BattleMon *mon) {
 }
 
 void BattleMon_RecalcStats(BattleMon *mon) {
-    PokeParty_RecalcStats(mon->core.src);
+    PokemonParty_RecalcStats(mon->core.src);
 }
 
 BOOL BattleMon_IsHp41(BattleMon *mon) {

@@ -65,22 +65,22 @@ void FieldEffectFishing_Delete(FieldEffects *effects, void *data) {
 static void FieldEffectFishing_LoadResources(FieldEffectFishing *effect) {
     ArcTool *arc = FieldEffects_GetArc(effect->effects);
 
-    effect->mdlRes = GFL_G3DSysReadArcToolResource(arc, 84);
-    GFL_G3DResUploadTexData(effect->mdlRes);
-    effect->anmRes = GFL_G3DSysReadArcToolResource(arc, FISHING_ANIM_ID);
+    effect->mdlRes = GFL_G3DSystemReadArcToolResource(arc, 84);
+    GFL_G3DResourceUploadTexData(effect->mdlRes);
+    effect->anmRes = GFL_G3DSystemReadArcToolResource(arc, FISHING_ANIM_ID);
     effect->mdl = GFL_G3DMdlCreate(effect->mdlRes, 0, effect->mdlRes);
-    effect->anm = GFL_G3DAnmCreate(effect->mdl, effect->anmRes, 0);
+    effect->anm = GFL_G3DAnimCreate(effect->mdl, effect->anmRes, 0);
     effect->actor = GFL_G3DActorCreate(effect->mdl, &effect->anm, 1);
-    GFL_G3DActorBindAnm(effect->actor, 0);
+    GFL_G3DActorBindAnim(effect->actor, 0);
 }
 
 static void FieldEffectFishing_FreeResources(FieldEffectFishing *effect) {
     GFL_G3DActorFree(effect->actor);
-    GFL_G3DAnmFree(effect->anm);
+    GFL_G3DAnimFree(effect->anm);
     GFL_G3DMdlFree(effect->mdl);
-    GFL_G3DResFree(effect->anmRes);
-    GFL_G3DResFreeTexData(effect->mdlRes);
-    GFL_G3DResFree(effect->mdlRes);
+    GFL_G3DResourceFree(effect->anmRes);
+    GFL_G3DResourceFreeTexData(effect->mdlRes);
+    GFL_G3DResourceFree(effect->mdlRes);
 }
 
 // Ripples at the end of the line, cast in dir from pos, a little further away when the water is lower
@@ -118,7 +118,7 @@ static void FieldEffectFishing_Update(FieldEffectTask *task, void *work) {
     FishingTask *fishingTask = work;
     FieldEffectFishing *effect = fishingTask->effect;
 
-    GFL_G3DActorStepAnmFrameLoop(effect->actor, 0, FX32_CONST(fishingTask->speed * 2 + 1));
+    GFL_G3DActorStepAnimFrameLoop(effect->actor, 0, FX32_CONST(fishingTask->speed * 2 + 1));
 }
 
 static void FieldEffectFishing_Draw(FieldEffectTask *task, void *work) {
@@ -128,5 +128,5 @@ static void FieldEffectFishing_Draw(FieldEffectTask *task, void *work) {
 
     MTX_Identity33_(&srt.rotation);
     FieldEffects_GetObjectPosition(task, &srt.translation);
-    GFL_G3DSysDrawObjBBoxCull(effect->actor, &srt);
+    GFL_G3DSystemDrawObjBBoxCull(effect->actor, &srt);
 }

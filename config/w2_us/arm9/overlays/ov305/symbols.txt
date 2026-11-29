@@ -109,7 +109,7 @@ data_ov305_0219e960 kind:data(any) addr:0x0219e9a0
 data_ov305_0219e96c kind:data(any) addr:0x0219e9ac
 data_ov305_0219e978 kind:data(any) addr:0x0219e9b8
 data_ov305_0219e984 kind:data(any) addr:0x0219e9c4
-CommBtlDemoProc kind:data(any) addr:0x0219e9d0 ambiguous
+CommBattleDemoProc kind:data(any) addr:0x0219e9d0 ambiguous
 data_ov305_0219e99c kind:data(any) addr:0x0219e9dc
 data_ov305_0219e9a8 kind:data(any) addr:0x0219e9e8
 data_ov305_0219e9b4 kind:data(any) addr:0x0219e9f4

@@ -254,12 +254,12 @@ void GimmickShauntal_PlayModelFromIndex(GameSystem *gsys, u16 index) {
     if (index == 0) {
         GimmickShauntal_PlayModel1(work);
         GimmickShauntal_PlayModel7(work);
-        GFL_TCBMgrAddTask(tcbManager, GimmickShauntal_Model1Task, task, 0);
-        GFL_SndSEPlay(SEQ_SE_SW_SHIKIMI_04);
+        GFL_TCBManagerAddTask(tcbManager, GimmickShauntal_Model1Task, task, 0);
+        GFL_SoundSEPlay(SEQ_SE_SW_SHIKIMI_04);
     } else {
         GimmickShauntal_PlayModelFrom2(work, index - 1);
-        GFL_TCBMgrAddTask(tcbManager, GimmickShauntal_ModelFrom2Task, task, 0);
-        GFL_SndSEPlay(SEQ_SE_SW_SHIKIMI_02);
+        GFL_TCBManagerAddTask(tcbManager, GimmickShauntal_ModelFrom2Task, task, 0);
+        GFL_SoundSEPlay(SEQ_SE_SW_SHIKIMI_02);
     }
 }
 
@@ -356,30 +356,30 @@ static void GimmickShauntal_InitModel(FieldExpObjSystem *expObj, u16 model, int 
     FieldExpObj_SetActorCulling(expObj, 0, model, 1);
     FieldExpObj_SetActorHidden(expObj, 0, model, TRUE);
     for (i = 0; i < animCount; i++) {
-        anm = FieldExpObj_GetAnmInfo(expObj, 0, model, i);
-        FieldExpObjAnm_SetLooped(anm, FALSE);
-        FieldExpObjAnm_SetPaused(anm, TRUE);
-        FieldExpObj_SetAnm(expObj, 0, model, i, FALSE);
+        anm = FieldExpObj_GetAnimInfo(expObj, 0, model, i);
+        FieldExpObjAnim_SetLooped(anm, FALSE);
+        FieldExpObjAnim_SetPaused(anm, TRUE);
+        FieldExpObj_SetAnim(expObj, 0, model, i, FALSE);
     }
 }
 
 // Plays the animation from its first frame
 static void GimmickShauntal_PlayAnimation(FieldExpObjSystem *expObj, u16 model, u16 anm, BOOL looped) {
-    FieldExpObjAnm *anmInfo = FieldExpObj_GetAnmInfo(expObj, 0, model, anm);
+    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
-    FieldExpObjAnm_SetPaused(anmInfo, FALSE);
-    FieldExpObjAnm_SetLooped(anmInfo, looped);
-    FieldExpObj_SetAnm(expObj, 0, model, anm, TRUE);
-    FieldExpObj_SetAnmFrame(expObj, 0, model, anm, 0);
+    FieldExpObjAnim_SetPaused(animInfo, FALSE);
+    FieldExpObjAnim_SetLooped(animInfo, looped);
+    FieldExpObj_SetAnim(expObj, 0, model, anm, TRUE);
+    FieldExpObj_SetAnimFrame(expObj, 0, model, anm, 0);
 }
 
 // Stops the animation at its first frame
 static void GimmickShauntal_StopAnimation(FieldExpObjSystem *expObj, u16 model, u16 anm) {
-    FieldExpObjAnm *anmInfo = FieldExpObj_GetAnmInfo(expObj, 0, model, anm);
+    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
-    FieldExpObjAnm_SetPaused(anmInfo, TRUE);
-    FieldExpObj_SetAnm(expObj, 0, model, anm, FALSE);
-    FieldExpObj_SetAnmFrame(expObj, 0, model, anm, 0);
+    FieldExpObjAnim_SetPaused(animInfo, TRUE);
+    FieldExpObj_SetAnim(expObj, 0, model, anm, FALSE);
+    FieldExpObj_SetAnimFrame(expObj, 0, model, anm, 0);
 }
 
 // Shows model 0 with its first three animations looping and its others stopped
@@ -409,13 +409,13 @@ static void GimmickShauntal_PlayModel0Finale(ShauntalRoomWork *work) {
 
 // Shows model 0 with its animation 5 at its last frame
 static void GimmickShauntal_ShowModel0End(ShauntalRoomWork *work) {
-    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_0, 5);
+    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_0, 5);
     fx32 lastFrame;
 
-    FieldExpObj_SetAnm(work->expObj, 0, MODEL_0, 5, TRUE);
+    FieldExpObj_SetAnim(work->expObj, 0, MODEL_0, 5, TRUE);
     lastFrame = FieldExpObjAnim_GetLastFrame(anm);
     FieldExpObj_SetActorHidden(work->expObj, 0, MODEL_0, FALSE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, MODEL_0, 5, lastFrame);
+    FieldExpObj_SetAnimFrame(work->expObj, 0, MODEL_0, 5, lastFrame);
 }
 
 // Shows model 0 and plays its animations 3 and 4 once, with its others stopped
@@ -432,7 +432,7 @@ static void GimmickShauntal_PlayModel0Opening(ShauntalRoomWork *work) {
 }
 
 static BOOL GimmickShauntal_IsModel0OpeningDone(ShauntalRoomWork *work) {
-    return FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_0, 3));
+    return FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_0, 3));
 }
 
 // Shows model 1 and plays its first five animations once, with its others stopped
@@ -452,7 +452,7 @@ static BOOL GimmickShauntal_IsModel1Done(ShauntalRoomWork *work) {
     int i;
 
     for (i = 0; i <= 4; i++) {
-        if (!FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_1, i))) {
+        if (!FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_1, i))) {
             return FALSE;
         }
     }
@@ -491,7 +491,7 @@ static BOOL GimmickShauntal_IsModelFrom2Done(ShauntalRoomWork *work, int index) 
     u16 model = index + MODEL_2;
 
     for (; i <= 4; i++) {
-        if (!FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(work->expObj, 0, model, i))) {
+        if (!FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(work->expObj, 0, model, i))) {
             return FALSE;
         }
     }
@@ -536,7 +536,7 @@ static BOOL GimmickShauntal_IsModel6TransitionDone(ShauntalRoomWork *work) {
     int i;
 
     for (i = 2; i <= 3; i++) {
-        if (!FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_6, i))) {
+        if (!FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_6, i))) {
             return FALSE;
         }
     }
@@ -573,7 +573,7 @@ static void GimmickShauntal_ShowModel8Idle(ShauntalRoomWork *work) {
 }
 
 static BOOL GimmickShauntal_IsModel8OpeningDone(ShauntalRoomWork *work) {
-    return FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_8, 2));
+    return FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_8, 2));
 }
 
 // Plays the last three animations of model 8 once and stops its others
@@ -599,7 +599,7 @@ static BOOL GimmickShauntal_IsModel9Done(ShauntalRoomWork *work) {
     int i;
 
     for (i = 0; i <= 1; i++) {
-        if (!FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_9, i))) {
+        if (!FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_9, i))) {
             return FALSE;
         }
     }
@@ -632,7 +632,7 @@ static GameEventReturnCode GimmickShauntal_Model8Event(GameEvent *event, u32 *st
         break;
     case MODEL8_STEP_PLAY_FINALE:
         GimmickShauntal_PlayModel8Finale(work);
-        GFL_SndSEPlay(SEQ_SE_SW_SHIKIMI_01);
+        GFL_SoundSEPlay(SEQ_SE_SW_SHIKIMI_01);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -682,21 +682,21 @@ static GameEventReturnCode GimmickShauntal_RoomChangeEvent(GameEvent *event, u32
     work = Field_GetGimmickWorkBlock(eventWork->field, GIMMICK_WORK_ID);
     switch (*state) {
     case ROOM_CHANGE_STEP_PLAYER_ACTOR:
-        FldAct_SetAcmd(eventWork->player, 0x4b);
+        FieldActor_SetActionCommand(eventWork->player, 0x4b);
         *state = ROOM_CHANGE_STEP_WAIT_PLAYER;
         break;
     case ROOM_CHANGE_STEP_WAIT_PLAYER:
-        if (FldAct_CheckAcmdEnd(eventWork->player)) {
+        if (FieldActor_CheckActionCommandEnd(eventWork->player)) {
             GimmickShauntal_PlayModel0Opening(work);
-            GFL_SndSEPlay(SEQ_SE_SW_SHIKIMI_03);
+            GFL_SoundSEPlay(SEQ_SE_SW_SHIKIMI_03);
             *state = ROOM_CHANGE_STEP_WAIT_OPENING;
         }
         break;
     case ROOM_CHANGE_STEP_WAIT_OPENING:
         if (GimmickShauntal_IsModel0OpeningDone(work)) {
-            FldAct_SetAcmd(eventWork->player, 0x21);
+            FieldActor_SetActionCommand(eventWork->player, 0x21);
             GimmickShauntal_PlayModel0Finale(work);
-            GFL_SndSEPlay(SEQ_SE_SW_SHIKIMI_06);
+            GFL_SoundSEPlay(SEQ_SE_SW_SHIKIMI_06);
             *state = ROOM_CHANGE_STEP_WAIT;
         }
         break;
@@ -753,7 +753,7 @@ static GameEventReturnCode GimmickShauntal_Models6And9Event(GameEvent *event, u3
     case MODELS_6_9_STEP_PLAY:
         GimmickShauntal_PlayModel6Transition(work);
         GimmickShauntal_PlayModel9(work);
-        GFL_SndSEPlay(SEQ_SE_SW_SHIKIMI_05);
+        GFL_SoundSEPlay(SEQ_SE_SW_SHIKIMI_05);
         (*state)++;
         break;
     case MODELS_6_9_STEP_WAIT:

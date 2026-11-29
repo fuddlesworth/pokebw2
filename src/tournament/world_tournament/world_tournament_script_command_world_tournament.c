@@ -17,17 +17,18 @@
 
 // The commands of the Pokémon World Tournament's script plugins (plugins 6 and 7), from 1000, that both plugins use
 
-WbtSystem *WbtCmd_GetSystem(FieldScriptEnv *env) {
-    return *GameData_GetWbtSystemPtr(FieldScriptEnv_GetGameData(env));
+WbtSystem *WorldTournamentCommand_GetSystem(FieldScriptEnv *env) {
+    return *GameData_GetWorldTournamentSystemPtr(FieldScriptEnv_GetGameData(env));
 }
 
 // Counts a win of the tournament in the save
 static void WorldTournamentCommand_IncrementWinCount(WbtSystem *sys, FieldScriptEnv *env) {
-    WbtSave *save = GameData_GetWbtSave(FieldScriptEnv_GetGameData(env));
-    int record = WorldTournamentTournament_GetRecord(WbtSystem_GetTournament(sys), WorldTournamentSystem_GetType(sys));
+    WbtSave *save = GameData_GetWorldTournamentSave(FieldScriptEnv_GetGameData(env));
+    int record = WorldTournamentTournament_GetRecord(WorldTournamentSystem_GetTournament(sys),
+                                                     WorldTournamentSystem_GetType(sys));
 
-    if (record < WBT_TOURNAMENT_COUNT) {
-        WbtSave_IncrementCount(save, record);
+    if (record < WORLD_TOURNAMENT_TOURNAMENT_COUNT) {
+        WorldTournamentSave_IncrementCount(save, record);
     }
 }
 
@@ -35,15 +36,15 @@ static void WorldTournamentCommand_IncrementWinCount(WbtSystem *sys, FieldScript
 // Tournament with type 17. It stops at 9999
 static u16 WorldTournamentCommand_CountWins(FieldScriptEnv *env, int tournament, u8 type) {
     u32 total = 0;
-    WbtSave *save = GameData_GetWbtSave(FieldScriptEnv_GetGameData(env));
+    WbtSave *save = GameData_GetWorldTournamentSave(FieldScriptEnv_GetGameData(env));
     u32 start;
     u32 end;
     u32 i;
 
     if (tournament == WORLD_TOURNAMENT_TOURNAMENT_NONE || tournament >= WORLD_TOURNAMENT_TOURNAMENT_MAX) {
         start = 0;
-        end = WBT_TOURNAMENT_COUNT;
-    } else if (tournament == WBT_TOURNAMENT_TYPE_EXPERT) {
+        end = WORLD_TOURNAMENT_TOURNAMENT_COUNT;
+    } else if (tournament == WORLD_TOURNAMENT_TOURNAMENT_TYPE_EXPERT) {
         if (type == TYPE_NULL) {
             start = total;
             end = 17;
@@ -56,9 +57,9 @@ static u16 WorldTournamentCommand_CountWins(FieldScriptEnv *env, int tournament,
         end = start + 1;
     }
     for (i = start; i < end; i++) {
-        total += WbtSave_GetCount(save, i);
-        if (total >= WBT_COUNT_MAX) {
-            total = WBT_COUNT_MAX;
+        total += WorldTournamentSave_GetCount(save, i);
+        if (total >= WORLD_TOURNAMENT_COUNT_MAX) {
+            total = WORLD_TOURNAMENT_COUNT_MAX;
             break;
         }
     }
@@ -68,7 +69,7 @@ static u16 WorldTournamentCommand_CountWins(FieldScriptEnv *env, int tournament,
 static BOOL ScriptCommand_WorldTournament_Create(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     BOOL flag = EventWork_FlagGet(GameData_GetEventWork(gameData), 2441);
-    WbtSystem **sys = GameData_GetWbtSystemPtr(gameData);
+    WbtSystem **sys = GameData_GetWorldTournamentSystemPtr(gameData);
 
     *sys = WorldTournamentSystem_Create(HEAPID_GAMEEVENT, flag);
     WorldTournamentMakeMatch_LoadBattleBoxParty(*sys, gameData);
@@ -76,7 +77,7 @@ static BOOL ScriptCommand_WorldTournament_Create(VM *vm, FieldScriptEnv *env) {
 }
 
 static BOOL ScriptCommand_WorldTournament_Free(VM *vm, FieldScriptEnv *env) {
-    WbtSystem **sys = GameData_GetWbtSystemPtr(FieldScriptEnv_GetGameData(env));
+    WbtSystem **sys = GameData_GetWorldTournamentSystemPtr(FieldScriptEnv_GetGameData(env));
 
     WorldTournamentSystem_Free(*sys);
     *sys = NULL;
@@ -84,7 +85,7 @@ static BOOL ScriptCommand_WorldTournament_Free(VM *vm, FieldScriptEnv *env) {
 }
 
 static BOOL ScriptCommand_WorldTournament_IsCreated(VM *vm, FieldScriptEnv *env) {
-    WbtSystem **sys = GameData_GetWbtSystemPtr(FieldScriptEnv_GetGameData(env));
+    WbtSystem **sys = GameData_GetWorldTournamentSystemPtr(FieldScriptEnv_GetGameData(env));
     u16 *var = ScriptReadVar(vm, env);
 
     *var = *sys != NULL ? TRUE : FALSE;
@@ -94,19 +95,19 @@ static BOOL ScriptCommand_WorldTournament_IsCreated(VM *vm, FieldScriptEnv *env)
 static BOOL ScriptCommand_WorldTournament_SetRound(VM *vm, FieldScriptEnv *env) {
     u16 round = ScriptReadAny(vm, env);
 
-    WorldTournamentSystem_SetRound(WbtCmd_GetSystem(env), round);
+    WorldTournamentSystem_SetRound(WorldTournamentCommand_GetSystem(env), round);
     return FALSE;
 }
 
 static BOOL ScriptCommand_WorldTournament_GetRound(VM *vm, FieldScriptEnv *env) {
     u16 *var = ScriptReadVar(vm, env);
 
-    *var = WbtSystem_GetRound(WbtCmd_GetSystem(env));
+    *var = WorldTournamentSystem_GetRound(WorldTournamentCommand_GetSystem(env));
     return FALSE;
 }
 
 static BOOL ScriptCommand_WorldTournament_MakeMatch(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WbtCmd_GetSystem(env);
+    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
 
     WorldTournamentSystem_SetPickedParty(sys, gameData);
@@ -117,63 +118,63 @@ static BOOL ScriptCommand_WorldTournament_MakeMatch(VM *vm, FieldScriptEnv *env)
 static BOOL ScriptCommand_WorldTournament_SetStyle(VM *vm, FieldScriptEnv *env) {
     u16 style = ScriptReadAny(vm, env);
 
-    WorldTournamentSystem_SetStyle(WbtCmd_GetSystem(env), style);
+    WorldTournamentSystem_SetStyle(WorldTournamentCommand_GetSystem(env), style);
     return FALSE;
 }
 
 static BOOL ScriptCommand_WorldTournament_GetStyle(VM *vm, FieldScriptEnv *env) {
     u16 *var = ScriptReadVar(vm, env);
 
-    *var = WorldTournamentSystem_GetStyle(WbtCmd_GetSystem(env));
+    *var = WorldTournamentSystem_GetStyle(WorldTournamentCommand_GetSystem(env));
     return FALSE;
 }
 
 static BOOL ScriptCommand_WorldTournament_SetTournament(VM *vm, FieldScriptEnv *env) {
     u16 tournament = ScriptReadAny(vm, env);
 
-    WorldTournamentSystem_SetTournament(WbtCmd_GetSystem(env), tournament);
+    WorldTournamentSystem_SetTournament(WorldTournamentCommand_GetSystem(env), tournament);
     return FALSE;
 }
 
 static BOOL ScriptCommand_WorldTournament_GetTournament(VM *vm, FieldScriptEnv *env) {
     u16 *var = ScriptReadVar(vm, env);
 
-    *var = WbtSystem_GetTournament(WbtCmd_GetSystem(env));
+    *var = WorldTournamentSystem_GetTournament(WorldTournamentCommand_GetSystem(env));
     return FALSE;
 }
 
 static BOOL ScriptCommand_WorldTournament_SetType(VM *vm, FieldScriptEnv *env) {
     u16 value = ScriptReadAny(vm, env);
 
-    WorldTournamentSystem_SetType(WbtCmd_GetSystem(env), value);
+    WorldTournamentSystem_SetType(WorldTournamentCommand_GetSystem(env), value);
     return FALSE;
 }
 
 static BOOL ScriptCommand_WorldTournament_GetType(VM *vm, FieldScriptEnv *env) {
     u16 *var = ScriptReadVar(vm, env);
 
-    *var = WorldTournamentSystem_GetType(WbtCmd_GetSystem(env));
+    *var = WorldTournamentSystem_GetType(WorldTournamentCommand_GetSystem(env));
     return FALSE;
 }
 
 static BOOL ScriptCommand_WorldTournament_SetCategory(VM *vm, FieldScriptEnv *env) {
     u16 value = ScriptReadAny(vm, env);
 
-    WorldTournamentSystem_SetCategory(WbtCmd_GetSystem(env), value);
+    WorldTournamentSystem_SetCategory(WorldTournamentCommand_GetSystem(env), value);
     return FALSE;
 }
 
 static BOOL ScriptCommand_WorldTournament_GetCategory(VM *vm, FieldScriptEnv *env) {
     u16 *var = ScriptReadVar(vm, env);
 
-    *var = WbtSystem_GetCategory(WbtCmd_GetSystem(env));
+    *var = WorldTournamentSystem_GetCategory(WorldTournamentCommand_GetSystem(env));
     return FALSE;
 }
 
 static BOOL ScriptCommand_WorldTournament_RecordWin(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WbtCmd_GetSystem(env);
+    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
 
-    WbtSystem_GetRound(sys);
+    WorldTournamentSystem_GetRound(sys);
     WorldTournamentCommand_IncrementWinCount(sys, env);
     return FALSE;
 }
@@ -188,10 +189,10 @@ static BOOL ScriptCommand_WorldTournament_GetWinCount(VM *vm, FieldScriptEnv *en
 }
 
 static BOOL ScriptCommand_WorldTournament_GetEntryCount(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WbtCmd_GetSystem(env);
+    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
     u16 *var = ScriptReadVar(vm, env);
 
-    *var = WbtSystem_GetEntryCount(sys);
+    *var = WorldTournamentSystem_GetEntryCount(sys);
     return FALSE;
 }
 
@@ -199,13 +200,13 @@ static BOOL ScriptCommand_WorldTournament_GetEntryCount(VM *vm, FieldScriptEnv *
 static BOOL ScriptCommand_WorldTournament_SetTournamentNameWord(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     WordSet *wordSet = ScriptWork_GetWordSet(work);
-    WbtSystem *sys = WbtCmd_GetSystem(env);
+    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
     u8 index = VM_Read8(vm);
     u16 tournament = ScriptReadAny(vm, env);
-    StrBuf *stringBuffer = ScriptWork_GetAltStrBuf(work);
+    StrBuf *stringBuffer = ScriptWork_GetAltStringBuf(work);
 
     WorldTournamentSystem_LoadTournamentName(sys, tournament, stringBuffer);
-    GFL_WordSetSetStrbuf(wordSet, index, stringBuffer, 2, 1, 2);
+    GFL_WordSetSetStringBuffer(wordSet, index, stringBuffer, 2, 1, 2);
     return FALSE;
 }
 
@@ -222,7 +223,7 @@ static BOOL ScriptCommand_WorldTournament_ShowTrainerList(VM *vm, FieldScriptEnv
     gsys = ScriptWork_GetGameSystem(work);
     GSYS_GetField(gsys);
     heapId = FieldScriptEnv_GetHeapID(env);
-    sys = WbtCmd_GetSystem(env);
+    sys = WorldTournamentCommand_GetSystem(env);
     setup = WorldTournamentSetup_Create(heapId, gsys);
     WorldTournamentSetup_Load(gsys, sys, setup);
     ScriptWork_CallEvent(work,
@@ -230,16 +231,16 @@ static BOOL ScriptCommand_WorldTournament_ShowTrainerList(VM *vm, FieldScriptEnv
     return TRUE;
 }
 
-const FieldScriptCommand WBT_SCRIPT_COMMANDS[] = {
+const FieldScriptCommand WORLD_TOURNAMENT_SCRIPT_COMMANDS[] = {
     ScriptCommand_WorldTournament_Create,
     ScriptCommand_WorldTournament_Free,
     ScriptCommand_WorldTournament_IsCreated,
     ScriptCommand_WorldTournament_SetRound,
     ScriptCommand_WorldTournament_GetRound,
     ScriptCommand_WorldTournament_MakeMatch,
-    Scrcmd_WbtEntrance_IsTournamentAvailable,
-    Scrcmd_WbtEntrance_WouldOpenTournament,
-    Scrcmd_WbtEntrance_CheckRegulation,
+    ScriptCommand_WorldTournamentEntrance_IsTournamentAvailable,
+    ScriptCommand_WorldTournamentEntrance_WouldOpenTournament,
+    ScriptCommand_WorldTournamentEntrance_CheckRegulation,
     ScriptCommand_WorldTournament_SetStyle,
     ScriptCommand_WorldTournament_GetStyle,
     ScriptCommand_WorldTournament_SetTournament,
@@ -250,47 +251,47 @@ const FieldScriptCommand WBT_SCRIPT_COMMANDS[] = {
     ScriptCommand_WorldTournament_GetCategory,
     ScriptCommand_WorldTournament_RecordWin,
     ScriptCommand_WorldTournament_GetWinCount,
-    Scrcmd_WbtStadium_GetRoundRemaining,
-    Scrcmd_WbtEntrance_AwardBattlePoints,
+    ScriptCommand_WorldTournamentStadium_GetRoundRemaining,
+    ScriptCommand_WorldTournamentEntrance_AwardBattlePoints,
     NULL,
-    Scrcmd_WbtEntrance_GetSlot,
-    Scrcmd_WbtEntrance_GetSlotTrainerObjCodes,
+    ScriptCommand_WorldTournamentEntrance_GetSlot,
+    ScriptCommand_WorldTournamentEntrance_GetSlotTrainerObjCodes,
     ScriptCommand_WorldTournament_GetEntryCount,
-    Scrcmd_WbtEntrance_CountDownloads,
-    Scrcmd_WbtEntrance_SetDownloadSlot,
-    Scrcmd_WbtEntrance_GetDownloadSlot,
-    Scrcmd_WbtEntrance_SetUseBattleBox,
-    Scrcmd_WbtStadium_ShowPartyList,
-    Scrcmd_WbtStadium_ClosePartyList,
-    Scrcmd_WbtStadium_ResetPicks,
-    Scrcmd_WbtStadium_RandomPick,
-    Scrcmd_WbtStadium_SetPick,
-    Scrcmd_WbtStadium_WordSetPickSpecies,
-    Scrcmd_WbtStadium_ListPartyPokemon,
-    Scrcmd_WbtStadium_Dummy,
-    Scrcmd_WbtStadium_SwapPickedPokemon,
-    Scrcmd_WbtEntrance_MakeRentalParty,
-    Scrcmd_WbtStadium_MakeOpponentParty,
-    Scrcmd_WbtStadium_GetOpponentObjCode,
-    Scrcmd_WbtStadium_ShowOpponentLine,
-    Scrcmd_WbtStadium_CallBattle,
-    Scrcmd_WbtStadium_ShowOpponentLine7,
+    ScriptCommand_WorldTournamentEntrance_CountDownloads,
+    ScriptCommand_WorldTournamentEntrance_SetDownloadSlot,
+    ScriptCommand_WorldTournamentEntrance_GetDownloadSlot,
+    ScriptCommand_WorldTournamentEntrance_SetUseBattleBox,
+    ScriptCommand_WorldTournamentStadium_ShowPartyList,
+    ScriptCommand_WorldTournamentStadium_ClosePartyList,
+    ScriptCommand_WorldTournamentStadium_ResetPicks,
+    ScriptCommand_WorldTournamentStadium_RandomPick,
+    ScriptCommand_WorldTournamentStadium_SetPick,
+    ScriptCommand_WorldTournamentStadium_WordSetPickSpecies,
+    ScriptCommand_WorldTournamentStadium_ListPartyPokemon,
+    ScriptCommand_WorldTournamentStadium_Dummy,
+    ScriptCommand_WorldTournamentStadium_SwapPickedPokemon,
+    ScriptCommand_WorldTournamentEntrance_MakeRentalParty,
+    ScriptCommand_WorldTournamentStadium_MakeOpponentParty,
+    ScriptCommand_WorldTournamentStadium_GetOpponentObjCode,
+    ScriptCommand_WorldTournamentStadium_ShowOpponentLine,
+    ScriptCommand_WorldTournamentStadium_CallBattle,
+    ScriptCommand_WorldTournamentStadium_ShowOpponentLine7,
     ScriptCommand_WorldTournament_SetTournamentNameWord,
-    Scrcmd_WbtStadium_WordSetOpponentName,
-    Scrcmd_WbtEntrance_CallEntryPartySelect,
+    ScriptCommand_WorldTournamentStadium_WordSetOpponentName,
+    ScriptCommand_WorldTournamentEntrance_CallEntryPartySelect,
     ScriptCommand_WorldTournament_ShowTrainerList,
-    Scrcmd_WbtEntrance_CallPokeSelect,
-    Scrcmd_WbtEntrance_ShowDownloads,
-    Scrcmd_WbtEntrance_ShowWinRecord,
-    Scrcmd_WbtEntrance_Download,
-    Scrcmd_WbtStadium_ShowPortraits,
-    Scrcmd_WbtStadium_LoadPortraitScene,
-    Scrcmd_WbtStadium_PlayStadiumIntro,
-    Scrcmd_WbtStadium_SwitchLights,
-    Scrcmd_WbtStadium_PlayCrowd,
-    Scrcmd_WbtEntrance_GetRegulationId,
-    Scrcmd_WbtEntrance_GetCantEnterMessage,
-    Scrcmd_WbtEntrance_CheckEntryParties,
-    Scrcmd_WbtStadium_SetNamePlates,
+    ScriptCommand_WorldTournamentEntrance_CallPokemonSelect,
+    ScriptCommand_WorldTournamentEntrance_ShowDownloads,
+    ScriptCommand_WorldTournamentEntrance_ShowWinRecord,
+    ScriptCommand_WorldTournamentEntrance_Download,
+    ScriptCommand_WorldTournamentStadium_ShowPortraits,
+    ScriptCommand_WorldTournamentStadium_LoadPortraitScene,
+    ScriptCommand_WorldTournamentStadium_PlayStadiumIntro,
+    ScriptCommand_WorldTournamentStadium_SwitchLights,
+    ScriptCommand_WorldTournamentStadium_PlayCrowd,
+    ScriptCommand_WorldTournamentEntrance_GetRegulationId,
+    ScriptCommand_WorldTournamentEntrance_GetCantEnterMessage,
+    ScriptCommand_WorldTournamentEntrance_CheckEntryParties,
+    ScriptCommand_WorldTournamentStadium_SetNamePlates,
     (FieldScriptCommand)0xFFFFFFFF,
 };

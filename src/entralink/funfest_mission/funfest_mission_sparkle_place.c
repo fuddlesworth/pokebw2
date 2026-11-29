@@ -17,11 +17,12 @@ typedef struct {
     u16 weight;
 } FunfestSparkleSpecies;
 
-static BOOL FunfestSparklePlace_PickPlaces(GameSystem *gsys, FestSparkleWork *work, FestMissionConfig *mission,
+static BOOL FunfestSparklePlace_PickPlaces(GameSystem *gsys, FunfestSparkleWork *work, FestMissionConfig *mission,
                                            u16 zoneId, MATHRandContext32 *rand);
-static u16 FunfestSparklePlace_PickSpecies(FestSparkleWork *work, FestMissionConfig *mission, MATHRandContext32 *rand);
-static BOOL FunfestSparklePlace_IsLastZoneUsed(FestSparkleWork *work);
-static void FunfestSparklePlace_AddZone(FestSparkleWork *work, u16 zoneId);
+static u16 FunfestSparklePlace_PickSpecies(FunfestSparkleWork *work, FestMissionConfig *mission,
+                                           MATHRandContext32 *rand);
+static BOOL FunfestSparklePlace_IsLastZoneUsed(FunfestSparkleWork *work);
+static void FunfestSparklePlace_AddZone(FunfestSparkleWork *work, u16 zoneId);
 
 // How many sparkles a zone has, by the mission's setting for the zone's stage and a random roll
 static const u8 sSparkleCounts[7][8] = {
@@ -50,7 +51,7 @@ static const FunfestSparkleSpecies sSpecies[17][6] = {
     { { 169, 16 }, { 170, 17 }, { 171, 17 }, { 172, 17 }, { 173, 17 }, { 174, 16 } },
 };
 
-void FunfestSparklePlace_OnZoneEnter(FestSparkleWork *work, GameSystem *gsys, LinkFestival *festival,
+void FunfestSparklePlace_OnZoneEnter(FunfestSparkleWork *work, GameSystem *gsys, LinkFestival *festival,
                                      FestMissionConfig *mission, u16 zoneId) {
     MATHRandContext32 rand;
 
@@ -60,12 +61,12 @@ void FunfestSparklePlace_OnZoneEnter(FestSparkleWork *work, GameSystem *gsys, Li
     MI_CpuFill8(work->places, 0, sizeof(work->places));
     MI_CpuFill8(work->placeIndex, 0, sizeof(work->placeIndex));
     MI_CpuFill8(work->values, 0, sizeof(work->values));
-    FestMission_InitRand(mission->seed, FestMission_GetMissionZone(zoneId), &rand);
+    FunfestMission_InitRand(mission->seed, FunfestMission_GetMissionZone(zoneId), &rand);
     FunfestSparklePlace_PickPlaces(gsys, work, mission, zoneId, &rand);
     FunfestSparklePlace_AddZone(work, zoneId);
 }
 
-static BOOL FunfestSparklePlace_PickPlaces(GameSystem *gsys, FestSparkleWork *work, FestMissionConfig *mission,
+static BOOL FunfestSparklePlace_PickPlaces(GameSystem *gsys, FunfestSparkleWork *work, FestMissionConfig *mission,
                                            u16 zoneId, MATHRandContext32 *rand) {
     int count;
     u32 picked[8];
@@ -80,7 +81,7 @@ static BOOL FunfestSparklePlace_PickPlaces(GameSystem *gsys, FestSparkleWork *wo
     }
     work->placeCount = 0;
     for (i = 0; i < count; i++, entity++) {
-        if (entity->condition == BG_ENTITY_CONDITION_FEST_PLACE) {
+        if (entity->condition == BG_ENTITY_CONDITION_FUNFEST_PLACE) {
             work->places[work->placeCount++] = *entity;
             if (work->placeCount >= 20) {
                 break;
@@ -90,13 +91,13 @@ static BOOL FunfestSparklePlace_PickPlaces(GameSystem *gsys, FestSparkleWork *wo
     if (work->placeCount == 0) {
         return FALSE;
     }
-    level = GetZoneEncIDHighest3Bits(work->zoneId);
+    level = GetZoneEncounterIDHighest3Bits(work->zoneId);
     if (level >= 6) {
         work->count = 0;
         return FALSE;
     }
     pattern = (mission->info.stagePatterns >> (level * 3)) & 7;
-    work->count = sSparkleCounts[pattern][FestMission_RandExcluding(rand, 8, NULL, 0)];
+    work->count = sSparkleCounts[pattern][FunfestMission_RandExcluding(rand, 8, NULL, 0)];
     if (work->count > work->placeCount) {
         work->count = work->placeCount;
     }
@@ -104,14 +105,15 @@ static BOOL FunfestSparklePlace_PickPlaces(GameSystem *gsys, FestSparkleWork *wo
         return FALSE;
     }
     for (i = 0; i < work->count; i++) {
-        work->placeIndex[i] = FestMission_RandExcluding(rand, work->placeCount, picked, i);
+        work->placeIndex[i] = FunfestMission_RandExcluding(rand, work->placeCount, picked, i);
         work->values[i] = FunfestSparklePlace_PickSpecies(work, mission, rand);
         picked[i] = work->placeIndex[i];
     }
     return TRUE;
 }
 
-static u16 FunfestSparklePlace_PickSpecies(FestSparkleWork *work, FestMissionConfig *mission, MATHRandContext32 *rand) {
+static u16 FunfestSparklePlace_PickSpecies(FunfestSparkleWork *work, FestMissionConfig *mission,
+                                           MATHRandContext32 *rand) {
     const FunfestSparkleSpecies *set;
     int i;
     u32 total = 0;
@@ -122,7 +124,7 @@ static u16 FunfestSparklePlace_PickSpecies(FestSparkleWork *work, FestMissionCon
     } else {
         set = sSpecies[mission->info.target];
     }
-    roll = FestMission_RandExcluding(rand, 100000, NULL, 0);
+    roll = FunfestMission_RandExcluding(rand, 100000, NULL, 0);
     for (i = 0; i < 6; i++) {
         total += set[i].weight * 1000;
         if (roll < total) {
@@ -132,7 +134,7 @@ static u16 FunfestSparklePlace_PickSpecies(FestSparkleWork *work, FestMissionCon
     return set[0].species;
 }
 
-static BOOL FunfestSparklePlace_IsLastZoneUsed(FestSparkleWork *work) {
+static BOOL FunfestSparklePlace_IsLastZoneUsed(FunfestSparkleWork *work) {
     int i;
 
     if (work->zoneCount == 0) {
@@ -146,7 +148,7 @@ static BOOL FunfestSparklePlace_IsLastZoneUsed(FestSparkleWork *work) {
     return FALSE;
 }
 
-static void FunfestSparklePlace_AddZone(FestSparkleWork *work, u16 zoneId) {
+static void FunfestSparklePlace_AddZone(FunfestSparkleWork *work, u16 zoneId) {
     int index;
     int i;
 

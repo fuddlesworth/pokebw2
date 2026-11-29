@@ -23,7 +23,7 @@ u32 MusicalDistribution_GetSaveSize(void) {
 void MusicalDistribution_InitBlock(void *block) {
 }
 
-MusicalDistWork *MusicalDist_Load(GameData *gameData, HeapID heapId) {
+MusicalDistWork *MusicalDistribution_Load(GameData *gameData, HeapID heapId) {
     SaveControl *save = GameData_GetSaveControl(gameData);
     MusicalDistWork *wk = GFL_HeapAllocate(heapId, sizeof(MusicalDistWork), TRUE, "musical_dist_save.c", 82);
     u32 result;
@@ -48,7 +48,7 @@ MusicalDistWork *MusicalDist_Load(GameData *gameData, HeapID heapId) {
     return wk;
 }
 
-void MusicalDist_Free(MusicalDistWork *wk) {
+void MusicalDistribution_Free(MusicalDistWork *wk) {
     freeIntermediateSaveExtraBlksAfterLoad(GameData_GetSaveControl(wk->gameData),
                                            SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION);
     if (wk->block != NULL) {
@@ -57,8 +57,8 @@ void MusicalDist_Free(MusicalDistWork *wk) {
     GFL_HeapFree(wk);
 }
 
-MusicalDistWork *MusicalDist_StartWrite(GameData *gameData, void *data, u32 size, HeapID heapId) {
-    MusicalDistWork *wk = MusicalDist_Load(gameData, heapId);
+MusicalDistWork *MusicalDistribution_StartWrite(GameData *gameData, void *data, u32 size, HeapID heapId) {
+    MusicalDistWork *wk = MusicalDistribution_Load(gameData, heapId);
 
     if (wk->block != NULL) {
         wk->header.size = size;
@@ -68,11 +68,11 @@ MusicalDistWork *MusicalDist_StartWrite(GameData *gameData, void *data, u32 size
     return wk;
 }
 
-BOOL MusicalDist_WriteStep(MusicalDistWork *wk) {
+BOOL MusicalDistribution_WriteStep(MusicalDistWork *wk) {
     switch (wk->seq) {
     case 0:
         if (wk->block == NULL) {
-            MusicalDist_Free(wk);
+            MusicalDistribution_Free(wk);
             return TRUE;
         }
         {
@@ -84,13 +84,13 @@ BOOL MusicalDist_WriteStep(MusicalDistWork *wk) {
             u32 size;
 
             MusicalSave_SetHasDistanceProgram(musical, 1);
-            arc = GFL_ArcSysCreateMemoryHandle(wk->data, wk->header.size, HEAPID_TAIL(wk->heapId));
+            arc = GFL_ArcSystemCreateMemoryHandle(wk->data, wk->header.size, HEAPID_TAIL(wk->heapId));
             file = GFL_ArcToolReadHeapNewLZGetLen(arc, 1, FALSE, HEAPID_TAIL(wk->heapId), &size);
-            msgData = GFL_MsgDataCreateFromHandle(file, HEAPID_TAIL(wk->heapId));
-            title = GFL_MsgDataLoadStrbufNew(msgData, 0);
-            GFL_StrBufStoreString(title, (u16 *)MusicalSave_GetName(musical), 0x25);
-            GFL_StrBufFree(title);
-            GFL_MsgDataFree(msgData);
+            msgData = GFL_MessageDataCreateFromHandle(file, HEAPID_TAIL(wk->heapId));
+            title = GFL_MessageDataLoadStringBufferNew(msgData, 0);
+            GFL_StringBufStoreString(title, (u16 *)MusicalSave_GetName(musical), 0x25);
+            GFL_StringBufFree(title);
+            GFL_MessageDataFree(msgData);
             GFL_HeapFree(file);
             GFL_ArcToolFree(arc);
             GameData_StartSaveBlock(wk->gameData, SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION);
@@ -99,7 +99,7 @@ BOOL MusicalDist_WriteStep(MusicalDistWork *wk) {
         break;
     case 1:
         if (GameData_UpdateSaveBlock(wk->gameData, SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION) == 2) {
-            MusicalDist_Free(wk);
+            MusicalDistribution_Free(wk);
             return TRUE;
         }
         break;
@@ -107,10 +107,10 @@ BOOL MusicalDist_WriteStep(MusicalDistWork *wk) {
     return FALSE;
 }
 
-void *MusicalDist_GetData(MusicalDistWork *wk) {
+void *MusicalDistribution_GetData(MusicalDistWork *wk) {
     return wk->data;
 }
 
-u32 MusicalDist_GetDataSize(MusicalDistWork *wk) {
+u32 MusicalDistribution_GetDataSize(MusicalDistWork *wk) {
     return wk->blockHeader->size;
 }

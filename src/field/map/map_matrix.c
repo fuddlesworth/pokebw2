@@ -15,7 +15,7 @@ MapMatrix *InitMapMatrix(HeapID heapId) {
 }
 
 void MapMatrix_Load(MapMatrix *matrix, u16 matrixId, u16 zoneId, HeapID heapId) {
-    void *data = GFL_ArcSysReadHeapNew(9, matrixId, heapId);
+    void *data = GFL_ArcSystemReadHeapNew(9, matrixId, heapId);
 
     ProcessMapMatrix(matrix, data, matrixId, zoneId);
     GFL_HeapFree(data);
@@ -117,7 +117,7 @@ void ProcessMapMatrix(MapMatrix *matrix, const MapMatrixFileHeader *data, u32 ma
         zones = &chunkIds[matrix->chunkIdCount];
         for (i = 0; i < matrix->chunkIdCount; i++) {
             zoneIds[i] = zones[i];
-            zoneIds[i] = GetVersionedMapChangeZoneNum2(zoneIds[i]);
+            zoneIds[i] = GetVersionedMapChangeZoneNumber2(zoneIds[i]);
         }
     } else {
         MIi_CpuClear16(zoneId, zoneIds, sizeof(matrix->zoneIds));

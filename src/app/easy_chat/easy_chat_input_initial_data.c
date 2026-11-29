@@ -53,7 +53,7 @@ u32 EasyChatInputInitial_GetCount(void) {
 }
 
 void EasyChatInputInitial_GetString(u32 initial, StrBuf *buf) {
-    GFL_StrBufLoadFixedString(buf, &sEasyChatInputInitials[initial].code, 2);
+    GFL_StringBufLoadFixedString(buf, &sEasyChatInputInitials[initial].code, 2);
 }
 
 u16 EasyChatInputInitial_GetCode(u32 initial) {

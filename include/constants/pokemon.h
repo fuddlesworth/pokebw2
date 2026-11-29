@@ -10,7 +10,7 @@
 // SPECIES_EGG, the species ID of an egg, follows the national Pokédex (generated/species.txt)
 #include "constants/species.h"
 
-// Fields of a Pokémon, which PokeParty_GetParam and PokeParty_SetParam read and write. Names from swan's PkmField
+// Fields of a Pokémon, which PokemonParty_GetParam and PokemonParty_SetParam read and write. Names from swan's PkmField
 #define PKM_PARAM_PID 0x0
 // Not from swan: whether the party and the box data are decrypted, and the checksum
 #define PKM_PARAM_PARTY_DECRYPTED 0x1

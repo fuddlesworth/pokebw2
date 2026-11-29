@@ -181,26 +181,26 @@ void EventWifiClub_SetupBattle(EventWifiClub *wk, u32 mode) {
     switch (mode) {
     case WIFICLUB_BATTLE_SINGLE:
     case WIFICLUB_BATTLE_SINGLE_FLAT:
-        BtlSetup_SetNet1v1Single(wk->btlSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+        BattleSetup_SetNet1v1Single(wk->btlSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
         break;
     case WIFICLUB_BATTLE_DOUBLE:
     case WIFICLUB_BATTLE_DOUBLE_FLAT:
-        BtlSetup_SetNet1v1Double(wk->btlSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+        BattleSetup_SetNet1v1Double(wk->btlSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
         break;
     case WIFICLUB_BATTLE_TRIPLE:
     case WIFICLUB_BATTLE_TRIPLE_FLAT:
-        BtlSetup_SetNetTriple(wk->btlSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+        BattleSetup_SetNetTriple(wk->btlSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
         break;
     case WIFICLUB_BATTLE_ROTATION:
     case WIFICLUB_BATTLE_ROTATION_FLAT:
-        BtlSetup_SetNetRotation(wk->btlSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+        BattleSetup_SetNetRotation(wk->btlSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
         break;
     }
 
-    BtlSetup_AllocRecBuffer(wk->btlSetup, 1);
-    BtlSetup_ApplyRegulation(wk->btlSetup, wk->club->regulation, HEAPID_GAMEEVENT);
-    PokeRegulation_ApplyLevelToParty(wk->club->regulation, wk->club->parties[0]);
-    PokeRegulation_ApplyLevelToParty(wk->club->regulation, wk->club->parties[1]);
+    BattleSetup_AllocRecordBuffer(wk->btlSetup, 1);
+    BattleSetup_ApplyRegulation(wk->btlSetup, wk->club->regulation, HEAPID_GAMEEVENT);
+    PokemonRegulation_ApplyLevelToParty(wk->club->regulation, wk->club->parties[0]);
+    PokemonRegulation_ApplyLevelToParty(wk->club->regulation, wk->club->parties[1]);
     wk->btlSetup->records = GameData_GetRecords(GSYS_GetGameData(wk->gsys));
 }
 
@@ -217,20 +217,20 @@ void EventWifiClub_SetupBattleSelect(EventWifiClub *wk, GameData *gameData, u32 
     select->otherParty = wk->club->parties[otherNetId];
     select->gameData = gameData;
     select->padding18 = 0;
-    PokeParty_Init(wk->party);
+    PokemonParty_Init(wk->party);
     select->pickedParty = wk->party;
     select->parties[0] = wk->club->parties[0];
     select->parties[1] = wk->club->parties[1];
 }
 
 void EventWifiClub_SetBattleParty(EventWifiClub *wk, GameData *gameData, u32 unused) {
-    BtlSetup_SetParty(wk->btlSetup, wk->party, 0);
+    BattleSetup_SetParty(wk->btlSetup, wk->party, 0);
 }
 
 // Resets the volume before logging in again
 void EventWifiClub_ResetForLogin(EventWifiClub *wk) {
-    GFL_SndPlayerSetVolumeEx(SND_VOLUME_MAX, SND_PLAYER_MASK_ALL);
-    PokeVoice_SetMasterVolume(SND_VOLUME_MAX);
+    GFL_SoundPlayerSetVolumeEx(SND_VOLUME_MAX, SND_PLAYER_MASK_ALL);
+    PokemonVoice_SetMasterVolume(SND_VOLUME_MAX);
     wk->login.mode = WIFILOGIN_MODE_RETRY;
 }
 
@@ -241,33 +241,33 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
 
     switch (seq) {
     case STEP_SAVE_BGM:
-        wk->bgm = GFL_SndBGMGetID();
-        GFL_SndBGMFadeOut(6);
+        wk->bgm = GFL_SoundBGMGetID();
+        GFL_SoundBGMFadeOut(6);
         (*state)++;
         break;
     case STEP_CLOSE_FIELD:
         // Wait for the comm system to shut down
-        if (!GameCommSys_BootCheck(GSYS_GetGameCommSystem(gsys))) {
+        if (!GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
             wk->unk10 = 0;
             GameEvent_ChainNext(event, CreateFieldCloseEvent(gsys, wk->field));
             (*state)++;
         }
         break;
     case STEP_START:
-        GFL_SndSetVolumeControlCallbacks();
+        GFL_SoundSetVolumeControlCallbacks();
         *state = STEP_CLEAR_LOGIN;
         break;
     case STEP_NET_END_WAIT:
         if (GFL_NetIsEnded()) {
             (*state)++;
             EventWifiClub_Free(wk);
-            PokeVoice_ResetMasterVolume();
-            GFL_SndBGMPlay(wk->bgm, SND_CHANNEL_MASK_ALL);
-            GFL_SndBGMFadeIn(60);
+            PokemonVoice_ResetMasterVolume();
+            GFL_SoundBGMPlay(wk->bgm, SND_CHANNEL_MASK_ALL);
+            GFL_SoundBGMFadeIn(60);
         }
         break;
     case STEP_OPEN_FIELD:
-        RingtoneSys_RestoreLidCallbacks();
+        RingtoneSystem_RestoreLidCallbacks();
         GameEvent_ChainNext(event, EventFieldOpen_CreateHeadless(gsys));
         (*state)++;
         break;
@@ -287,39 +287,39 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
         break;
     case STEP_LOGIN:
         wk->login.gameData = GSYS_GetGameData(gsys);
-        wk->login.messageStyle = WIFILOGIN_MESSAGE_STYLE_GSYNC;
-        wk->login.displayStyle = WIFILOGIN_DISP_STYLE_PDWACC;
+        wk->login.messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
+        wk->login.displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
         wk->login.serviceId = WIFILOGIN_SERVICE_WIFI_CLUB;
         wk->login.keepBgm = 1;
-        GFL_SndBGMPlay(SEQ_BGM_WIFI_ACCESS, SND_CHANNEL_MASK_ALL);
+        GFL_SoundBGMPlay(SEQ_BGM_WIFI_ACCESS, SND_CHANNEL_MASK_ALL);
         wk->procManager = CreateGameProcManager(HEAPID_GAMEEVENT);
         QueueGameProc(wk->procManager, OVERLAY_WIFILOGIN, &WIFILOGIN_PROC_FUNCTIONS, &wk->login);
         wk->club->mode = WIFICLUB_MODE_LEAVE;
         *state = STEP_LOGIN_WAIT;
         break;
     case STEP_LOGIN_WAIT:
-        if (GFL_ProcMgrUpdate(wk->procManager)) {
+        if (GFL_ProcManagerUpdate(wk->procManager)) {
             GFL_NetErrShow(0);
             return GAMEEVENT_CONTINUE;
         }
         FreeGameProcManager(wk->procManager);
         if (wk->login.result == WIFILOGIN_RESULT_FAILED) {
-            GFL_SndBGMFadeOut(6);
+            GFL_SoundBGMFadeOut(6);
             *state = STEP_LEAVE;
         } else if (!WifiList_CountFriends(GameData_GetWifiList(wk->gameData))) {
             *state = STEP_LOGOUT;
         } else if (wk->login.result == WIFILOGIN_RESULT_OK) {
             *state = STEP_CLUB;
-            GFL_SndBGMFadeOut(6);
+            GFL_SoundBGMFadeOut(6);
         } else {
-            GFL_SndBGMFadeOut(6);
+            GFL_SoundBGMFadeOut(6);
             *state = STEP_LEAVE;
         }
         break;
     case STEP_LOGOUT:
         wk->logout.gameData = GSYS_GetGameData(gsys);
-        wk->logout.messageStyle = WIFILOGIN_MESSAGE_STYLE_GSYNC;
-        wk->logout.displayStyle = WIFILOGIN_DISP_STYLE_PDWACC;
+        wk->logout.messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
+        wk->logout.displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
         wk->logout.keepBgm = 1;
         wk->logout.wipeFlags = 0;
         wk->logout.callback = 0;
@@ -329,12 +329,12 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
         (*state)++;
         break;
     case STEP_LOGOUT_WAIT:
-        if (GFL_ProcMgrUpdate(wk->procManager)) {
+        if (GFL_ProcManagerUpdate(wk->procManager)) {
             GFL_NetErrShow(0);
             return GAMEEVENT_CONTINUE;
         }
         FreeGameProcManager(wk->procManager);
-        GFL_SndBGMFadeOut(6);
+        GFL_SoundBGMFadeOut(6);
         *state = STEP_NET_END_WAIT;
         break;
     case STEP_CLUB:
@@ -342,7 +342,7 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
         GFL_OvlLoad(OVERLAY_APP_UI);
         WIFI_STATUS_SetMyMac(wk->club->buffer);
         if (wk->btlSetup != NULL) {
-            BtlSetup_Free(wk->btlSetup);
+            BattleSetup_Free(wk->btlSetup);
             wk->btlSetup = NULL;
         }
         GSYS_QueueProcAsEvent(wk->event, OVERLAY_WIFICLUB, &WIFICLUB_PROC_FUNCTIONS, wk->club);
@@ -360,7 +360,7 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
         break;
     case STEP_BATTLE_SELECT:
         EventWifiClub_SetupBattleSelect(wk, GSYS_GetGameData(gsys), seq);
-        wk->btlSetup = BtlSetup_Create(HEAPID_GAMEEVENT);
+        wk->btlSetup = BattleSetup_Create(HEAPID_GAMEEVENT);
         EventWifiClub_SetupBattle(wk, wk->club->mode);
         GSYS_QueueProcAsEvent(wk->event, OVERLAY_BATTLE_SELECT, &BATTLE_SELECT_PROC_FUNCTIONS, &wk->select);
         (*state)++;
@@ -377,7 +377,7 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
         } else {
             EventWifiClub_SetBattleParty(wk, GSYS_GetGameData(gsys), seq);
             GFL_OvlLoad(OVERLAY_BATTLE_MAIN);
-            NetCommand_AddTable(0x100, BTL_NET_COMMANDS, 9, 0);
+            NetCommand_AddTable(0x100, BATTLE_NET_COMMANDS, 9, 0);
             NetHandle_SendTimingPair(NetHandle_GetOwn(), 100, 10);
             (*state)++;
         }
@@ -395,7 +395,7 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
     case STEP_BATTLE_START: {
         int i;
 
-        GFL_SndBGMPlay(SEQ_BGM_VS_TRAINER_WIFI, SND_CHANNEL_MASK_ALL);
+        GFL_SoundBGMPlay(SEQ_BGM_VS_TRAINER_WIFI, SND_CHANNEL_MASK_ALL);
         wk->players.demoType = 1;
         if (GFL_NetGetHandleNetId(NetHandle_GetOwn()) == 0) {
             for (i = 0; i < 2; i++) {
@@ -443,7 +443,7 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
         break;
     case STEP_TRADE:
         wk->trade.gameData = GSYS_GetGameData(gsys);
-        GSYS_QueueProcAsEvent(wk->event, OVERLAY_POKEMONTRADE, &POKEMONTRADE_WIFICLUB_PROC_FUNCTIONS, &wk->trade);
+        GSYS_QueueProcAsEvent(wk->event, OVERLAY_POKEMON_TRADE, &POKEMON_TRADE_WIFICLUB_PROC_FUNCTIONS, &wk->trade);
         (*state)++;
         break;
     case STEP_TRADE_RESULT:
@@ -491,8 +491,9 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
         break;
     case STEP_XTRANSCEIVER:
         wk->xtransceiver.gameData = GSYS_GetGameData(gsys);
-        wk->xtransceiver.startMode = COMM_TVT_START_EXISTING;
-        GSYS_QueueProcAsEvent(wk->event, OVERLAY_COMM_TVT, &COMM_TVT_PROC_FUNCTIONS, &wk->xtransceiver);
+        wk->xtransceiver.startMode = COMM_XTRANSCEIVER_START_EXISTING;
+        GSYS_QueueProcAsEvent(wk->event, OVERLAY_COMM_XTRANSCEIVER, &COMM_XTRANSCEIVER_PROC_FUNCTIONS,
+                              &wk->xtransceiver);
         (*state)++;
         break;
     case STEP_XTRANSCEIVER_END:
@@ -523,7 +524,7 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
 
 void EventWifiClub_Free(EventWifiClub *wk) {
     if (wk->btlSetup != NULL) {
-        BtlSetup_Free(wk->btlSetup);
+        BattleSetup_Free(wk->btlSetup);
         wk->btlSetup = NULL;
     }
     GFL_HeapFree(wk->club->parties[0]);
@@ -537,8 +538,8 @@ void EventWifiClub_Free(EventWifiClub *wk) {
 void EventWifiClub_Init(GameEvent *event, GameSystem *gsys, Field *field, BOOL useTransitions) {
     EventWifiClub *wk;
 
-    if (GameCommSys_BootCheck(GSYS_GetGameCommSystem(gsys))) {
-        GameCommSys_ExitReq(GSYS_GetGameCommSystem(gsys));
+    if (GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
+        GameCommSystem_ExitRequest(GSYS_GetGameCommSystem(gsys));
     }
 
     wk = GameEvent_GetData(event);
@@ -555,12 +556,12 @@ void EventWifiClub_Init(GameEvent *event, GameSystem *gsys, Field *field, BOOL u
     wk->gameData = wk->club->gameData;
     wk->wifiList = GameData_GetWifiList(wk->gameData);
     wk->club->mode = WIFICLUB_MODE_LEAVE;
-    wk->party = PokeParty_Create(HEAPID_TAIL(HEAPID_GAMEEVENT));
+    wk->party = PokemonParty_Create(HEAPID_TAIL(HEAPID_GAMEEVENT));
     wk->trade.party = wk->party;
     wk->self = wk;
-    wk->bgm = GFL_SndBGMGetID();
-    wk->club->parties[0] = PokeParty_Create(HEAPID_TAIL(HEAPID_USER));
-    wk->club->parties[1] = PokeParty_Create(HEAPID_TAIL(HEAPID_USER));
+    wk->bgm = GFL_SoundBGMGetID();
+    wk->club->parties[0] = PokemonParty_Create(HEAPID_TAIL(HEAPID_USER));
+    wk->club->parties[1] = PokemonParty_Create(HEAPID_TAIL(HEAPID_USER));
     wk->club->regulation = Regulation_Create(HEAPID_TAIL(HEAPID_USER));
     wk->club->launcherChoice = 1;
 }

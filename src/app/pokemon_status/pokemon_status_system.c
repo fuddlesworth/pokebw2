@@ -60,13 +60,13 @@ static void PokemonStatus_UpdateRedraw(PStatusWork *wk);
 static BOOL PokemonStatus_IsFromFieldMenu(PStatusWork *wk);
 static BOOL PokemonStatus_HasRibbon(PStatusWork *wk, BoxPkm *pkm);
 
-static const BGSysVRAMConfig sPokemonStatusVRAMConfig = {
+static const BGSystemVRAMConfig sPokemonStatusVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,        GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_0_D,   GX_VRAM_TEXPLTT_0_F,     GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_32K,
 };
 
-static const BGSysLCDConfig sPokemonStatusLCDConfig = { 1, 0, 0, 1 };
+static const BGSystemLCDConfig sPokemonStatusLCDConfig = { 1, 0, 0, 1 };
 
 static const BGSetup sPokemonStatusBG1Setup = { 0, 0, 0x800, 0, 1, GX_BG_COLORMODE_16, 0xc, 2, 0x8000, 0, 1, 0, 0 };
 static const BGSetup sPokemonStatusBG2Setup = { 0, 0, 0x800, 0, 1, GX_BG_COLORMODE_16, 0xd, 4, 0x8000, 0, 2, 1, 0 };
@@ -212,7 +212,7 @@ int PokemonStatus_Main(PStatusWork *wk) {
         }
         break;
     case PSTA_SEQUENCE_EXIT:
-        if (wk->pressedButton == NULL || ClActor_IsAnimActive(wk->pressedButton) == FALSE ||
+        if (wk->pressedButton == NULL || CellActor_IsAnimActive(wk->pressedButton) == FALSE ||
             wk->param->forceExit == TRUE) {
             GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, wk->heapId);
             wk->seq = PSTA_SEQUENCE_WAIT_FADE_OUT;
@@ -252,35 +252,35 @@ int PokemonStatus_Main(PStatusWork *wk) {
         break;
     }
     PrintQueue_Main(wk->printQueue);
-    ClActSys_Draw();
-    MCSSSys_Update(wk->mcssSys);
-    GFL_G3DSysReset();
-    GFL_G3DSysMtxViewFlush();
-    MCSSSys_Draw(wk->mcssSys);
-    GFL_G3DSysReqSwapBuffers();
+    CellActorSystem_Draw();
+    MultiCellSpriteSystem_Update(wk->mcssSys);
+    GFL_G3DSystemReset();
+    GFL_G3DSystemMtxViewFlush();
+    MultiCellSpriteSystem_Draw(wk->mcssSys);
+    GFL_G3DSystemRequestSwapBuffers();
     vblankCount = OS_GetVBlankCount();
     wk->bgScrollFrames += (u8)(vblankCount - wk->lastVBlankCount);
     wk->lastVBlankCount = vblankCount;
     while (wk->bgScrollFrames >= 4) {
-        GFL_BGSysMoveBGReq(3, BG_MOVE_RIGHT, 1);
-        GFL_BGSysMoveBGReq(3, BG_MOVE_DOWN, 1);
-        GFL_BGSysMoveBGReq(7, BG_MOVE_RIGHT, 1);
-        GFL_BGSysMoveBGReq(7, BG_MOVE_DOWN, 1);
+        GFL_BGSystemMoveBGRequest(3, BG_MOVE_RIGHT, 1);
+        GFL_BGSystemMoveBGRequest(3, BG_MOVE_DOWN, 1);
+        GFL_BGSystemMoveBGRequest(7, BG_MOVE_RIGHT, 1);
+        GFL_BGSystemMoveBGRequest(7, BG_MOVE_DOWN, 1);
         wk->bgScrollFrames -= 4;
     }
-    if (wk->upPressed == TRUE && ClActor_IsAnimActive(wk->buttons[PSTA_BUTTON_UP]) == FALSE) {
+    if (wk->upPressed == TRUE && CellActor_IsAnimActive(wk->buttons[PSTA_BUTTON_UP]) == FALSE) {
         if (PokemonStatus_FindPokemon(wk, PSTA_DIRECTION_UP, NULL) == TRUE) {
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_UP], 3);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_UP], 3);
         } else {
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_UP], 17);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_UP], 17);
         }
         wk->upPressed = FALSE;
     }
-    if (wk->downPressed == TRUE && ClActor_IsAnimActive(wk->buttons[PSTA_BUTTON_DOWN]) == FALSE) {
+    if (wk->downPressed == TRUE && CellActor_IsAnimActive(wk->buttons[PSTA_BUTTON_DOWN]) == FALSE) {
         if (PokemonStatus_FindPokemon(wk, PSTA_DIRECTION_DOWN, NULL) == TRUE) {
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_DOWN], 2);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_DOWN], 2);
         } else {
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_DOWN], 16);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_DOWN], 16);
         }
         wk->downPressed = FALSE;
     }
@@ -289,14 +289,14 @@ int PokemonStatus_Main(PStatusWork *wk) {
 }
 
 static void PokemonStatus_VBlank(TCB *tcb, void *data) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static void PokemonStatus_InitGraphics(PStatusWork *wk) {
-    ClActSysSetup clactSetup;
+    CellActorSystemSetup clactSetup;
 
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
     Wipe_SetScreenCovered(0, 0);
@@ -306,14 +306,14 @@ static void PokemonStatus_InitGraphics(PStatusWork *wk) {
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
-    GFL_BGSysSetVRAMBanks(&sPokemonStatusVRAMConfig);
-    GFL_BGSysCreate(wk->heapId);
-    BmpWin_InitAllocator(wk->heapId);
-    GFL_BGSysSetLCDConfig(&sPokemonStatusLCDConfig);
+    GFL_BGSystemSetVRAMBanks(&sPokemonStatusVRAMConfig);
+    GFL_BGSystemCreate(wk->heapId);
+    BmpWindow_InitAllocator(wk->heapId);
+    GFL_BGSystemSetLCDConfig(&sPokemonStatusLCDConfig);
     PokemonStatus_CreateBG(&sPokemonStatusBG1Setup, 1, 0);
     PokemonStatus_CreateBG(&sPokemonStatusBG2Setup, 2, 0);
     PokemonStatus_CreateBG(&sPokemonStatusBG3Setup, 3, 0);
-    GFL_BGSysSetBGEnabled(0, TRUE);
+    GFL_BGSystemSetBGEnabled(0, TRUE);
     PokemonStatus_CreateBG(&sPokemonStatusBG4Setup, 4, 0);
     PokemonStatus_CreateBG(&sPokemonStatusBG5Setup, 5, 0);
     PokemonStatus_CreateBG(&sPokemonStatusBG6Setup, 6, 0);
@@ -321,131 +321,132 @@ static void PokemonStatus_InitGraphics(PStatusWork *wk) {
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2,
                        GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ, 13, 16);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_PLANEMASK_BG2, GX_PLANEMASK_BG3, 13, 16);
-    clactSetup = gClActSysSetupSplitScreens;
+    clactSetup = gCellActorSystemSetupSplitScreens;
     clactSetup.charCount = 110;
-    ClActSys_Create(&clactSetup, &sPokemonStatusVRAMConfig, wk->heapId);
-    wk->actorUnit = ClActUnit_Create(96, 0, wk->heapId);
-    ClActUnit_UseSystemRenderer(wk->actorUnit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    GFL_G3DSysCreate(FALSE, 2, FALSE, 1, 0, wk->heapId, NULL);
+    CellActorSystem_Create(&clactSetup, &sPokemonStatusVRAMConfig, wk->heapId);
+    wk->actorUnit = CellActorUnit_Create(96, 0, wk->heapId);
+    CellActorUnit_UseSystemRenderer(wk->actorUnit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_G3DSystemCreate(FALSE, 2, FALSE, 1, 0, wk->heapId, NULL);
     wk->camera = GFL_G3DCameraCreate(G3DCAM_PROJECTION_ORTHO, FX32_CONST(192), 0, 0, FX32_CONST(256), FX32_CONST(128),
                                      FX32_CONST(512), 0, &sPokemonStatusCameraPosition, &sPokemonStatusCameraUp,
                                      &sPokemonStatusCameraTarget, wk->heapId);
     GFL_G3DCameraFlush(wk->camera);
     G3X_SetEdgeColorTable(sPokemonStatusEdgeColors);
     G3X_EdgeMarking(FALSE);
-    GFL_G3DSysSetSwapBufferParams(0, 0);
-    GFL_BGSysSet3DBGPriority(0);
-    wk->mcssSys = MCSSSys_Create(2, wk->heapId);
-    MCSSSys_SetTexBase(wk->mcssSys, 0);
-    MCSSSys_SetOffsetScale(wk->mcssSys, 0x10000);
+    GFL_G3DSystemSetSwapBufferParams(0, 0);
+    GFL_BGSystemSet3DBGPriority(0);
+    wk->mcssSys = MultiCellSpriteSystem_Create(2, wk->heapId);
+    MultiCellSpriteSystem_SetTexBase(wk->mcssSys, 0);
+    MultiCellSpriteSystem_SetOffsetScale(wk->mcssSys, 0x10000);
 }
 
 static void PokemonStatus_ExitGraphics(PStatusWork *wk) {
     NNS_GfdClearVramTransferManagerTask();
-    MCSSSys_Free(wk->mcssSys);
+    MultiCellSpriteSystem_Free(wk->mcssSys);
     GFL_G3DCameraFree(wk->camera);
-    GFL_G3DSysFree();
-    ClActUnit_Delete(wk->actorUnit);
-    ClActSys_Delete();
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(6);
-    GFL_BGSysReleaseBG(7);
-    GFL_BGSysReleaseBG(3);
-    GFL_BGSysReleaseBG(2);
-    GFL_BGSysReleaseBG(1);
-    GFL_BGSysReleaseBG(0);
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    GFL_G3DSystemFree();
+    CellActorUnit_Delete(wk->actorUnit);
+    CellActorSystem_Delete();
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(6);
+    GFL_BGSystemReleaseBG(7);
+    GFL_BGSystemReleaseBG(3);
+    GFL_BGSystemReleaseBG(2);
+    GFL_BGSystemReleaseBG(1);
+    GFL_BGSystemReleaseBG(0);
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
 }
 
 static void PokemonStatus_CreateBG(const BGSetup *setup, u8 bg, u8 mode) {
-    GFL_BGSysCreateBG(bg, setup, mode);
-    GFL_BGSysSetBGEnabled(bg, TRUE);
-    GFL_BGSysClearBG(bg);
-    GFL_BGSysLoadScr(bg);
+    GFL_BGSystemCreateBG(bg, setup, mode);
+    GFL_BGSystemSetBGEnabled(bg, TRUE);
+    GFL_BGSystemClearBG(bg);
+    GFL_BGSystemLoadScript(bg);
 }
 
 static void PokemonStatus_LoadResources(PStatusWork *wk) {
     u8 i;
     ArcTool *uiArc;
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_P_STATUS, wk->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_P_STATUS, wk->heapId);
 
     GFL_G2DIOLoadArcNCLRDefault(arc, NCLR_MAIN_BG, 0, 0, 0, wk->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 10, 2, 0, 0, FALSE, wk->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 72, 3, 0, 0, FALSE, wk->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 10, 2, 0, 0, FALSE, wk->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 72, 3, 0, 0, FALSE, wk->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, NCLR_SUB_BG, 4, 0, 0, wk->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 12, 6, 0, 0, FALSE, wk->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 11, 5, 0, 0, FALSE, wk->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 73, 7, 0, 0, FALSE, wk->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 67, 5, 0, 0, FALSE, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_PLTT(0)] = ClActSys_LoadPlttRange(arc, 5, 0, 0, 0, 4, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_PLTT(6)] = ClActSys_LoadPlttRange(arc, 7, 0, 0x160, 0, 2, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_PLTT(7)] = ClActSys_LoadPlttRange(arc, 8, 1, 0, 0, 5, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_PLTT(8)] = ClActSys_LoadPlttRange(arc, 6, 0, 0x1a0, 0, 1, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_PLTT(11)] = ClActSys_LoadPlttRange(arc, 4, 0, 0x1c0, 0, 1, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_CHAR(0)] = ClActSys_LoadChars(arc, 13, FALSE, 0, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_CHAR(8)] = ClActSys_LoadChars(arc, 17, FALSE, 0, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_CHAR(9)] = ClActSys_LoadChars(arc, 16, FALSE, 0, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_CHAR(12)] = ClActSys_LoadChars(arc, 15, FALSE, 0, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_CELL(0)] = ClActSys_LoadCellAnims(arc, 80, 131, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_CELL(7)] = ClActSys_LoadCellAnims(arc, 83, 134, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_CELL(8)] = ClActSys_LoadCellAnims(arc, 82, 133, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_CELL(11)] = ClActSys_LoadCellAnims(arc, 84, 135, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_CELL(12)] = ClActSys_LoadCellAnims(arc, 81, 132, wk->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 12, 6, 0, 0, FALSE, wk->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 11, 5, 0, 0, FALSE, wk->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 73, 7, 0, 0, FALSE, wk->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 67, 5, 0, 0, FALSE, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_PLTT(0)] = CellActorSystem_LoadPlttRange(arc, 5, 0, 0, 0, 4, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_PLTT(6)] = CellActorSystem_LoadPlttRange(arc, 7, 0, 0x160, 0, 2, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_PLTT(7)] = CellActorSystem_LoadPlttRange(arc, 8, 1, 0, 0, 5, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_PLTT(8)] = CellActorSystem_LoadPlttRange(arc, 6, 0, 0x1a0, 0, 1, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_PLTT(11)] = CellActorSystem_LoadPlttRange(arc, 4, 0, 0x1c0, 0, 1, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CHAR(0)] = CellActorSystem_LoadChars(arc, 13, FALSE, 0, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CHAR(8)] = CellActorSystem_LoadChars(arc, 17, FALSE, 0, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CHAR(9)] = CellActorSystem_LoadChars(arc, 16, FALSE, 0, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CHAR(12)] = CellActorSystem_LoadChars(arc, 15, FALSE, 0, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CELL(0)] = CellActorSystem_LoadCellAnims(arc, 80, 131, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CELL(7)] = CellActorSystem_LoadCellAnims(arc, 83, 134, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CELL(8)] = CellActorSystem_LoadCellAnims(arc, 82, 133, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CELL(11)] = CellActorSystem_LoadCellAnims(arc, 84, 135, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CELL(12)] = CellActorSystem_LoadCellAnims(arc, 81, 132, wk->heapId);
 
-    uiArc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), wk->heapId);
+    uiArc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), wk->heapId);
     GFL_G2DIOLoadArcNCLRDefault(uiArc, AppMenuCommon_GetBarBgPaletteFile(), 0, 0x120, 0x20, wk->heapId);
-    GFL_BGSysLoadArcNCGRStatic(uiArc, AppMenuCommon_GetBarBgCharFile(), 1, 0, 0, FALSE, wk->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(uiArc, AppMenuCommon_GetBarScreenFile(), 1, 0, 0, FALSE, wk->heapId);
-    GFL_BGSysSetScrPaletteNo(1, 0, 21, 32, 3, 9);
+    GFL_BGSystemLoadArcNCGRStatic(uiArc, AppMenuCommon_GetBarBgCharFile(), 1, 0, 0, FALSE, wk->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(uiArc, AppMenuCommon_GetBarScreenFile(), 1, 0, 0, FALSE, wk->heapId);
+    GFL_BGSystemSetScriptPaletteNumber(1, 0, 21, 32, 3, 9);
     GFL_G2DIOLoadArcNCLRDefault(uiArc, 0, 4, 0x1a0, 0x20, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_PLTT(5)] = ClActSys_LoadPlttRange(uiArc, 1, 1, 0x100, 0, 1, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_CHAR(7)] = ClActSys_LoadChars(uiArc, 2, FALSE, 1, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_CELL(6)] = ClActSys_LoadCellAnims(uiArc, 5, 8, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_PLTT(5)] = CellActorSystem_LoadPlttRange(uiArc, 1, 1, 0x100, 0, 1, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CHAR(7)] = CellActorSystem_LoadChars(uiArc, 2, FALSE, 1, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CELL(6)] = CellActorSystem_LoadCellAnims(uiArc, 5, 8, wk->heapId);
     wk->clResources[PSTA_RESOURCE_PLTT(3)] =
-        ClActSys_LoadPlttRange(uiArc, AppMenuCommon_GetTypeIconPaletteFile(), 0, 0x100, 0, 3, wk->heapId);
+        CellActorSystem_LoadPlttRange(uiArc, AppMenuCommon_GetTypeIconPaletteFile(), 0, 0x100, 0, 3, wk->heapId);
     wk->clResources[PSTA_RESOURCE_PLTT(4)] =
-        ClActSys_LoadPlttRange(uiArc, AppMenuCommon_GetTypeIconPaletteFile(), 1, 0xa0, 0, 3, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_CELL(4)] = ClActSys_LoadCellAnims(uiArc, AppMenuCommon_GetTypeIconCellFile(2),
-                                                                    AppMenuCommon_GetTypeIconAnimFile(2), wk->heapId);
-    wk->clResources[PSTA_RESOURCE_CELL(5)] = ClActSys_LoadCellAnims(uiArc, AppMenuCommon_GetTypeIconCellFile(0),
-                                                                    AppMenuCommon_GetTypeIconAnimFile(0), wk->heapId);
+        CellActorSystem_LoadPlttRange(uiArc, AppMenuCommon_GetTypeIconPaletteFile(), 1, 0xa0, 0, 3, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CELL(4)] = CellActorSystem_LoadCellAnims(
+        uiArc, AppMenuCommon_GetTypeIconCellFile(2), AppMenuCommon_GetTypeIconAnimFile(2), wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CELL(5)] = CellActorSystem_LoadCellAnims(
+        uiArc, AppMenuCommon_GetTypeIconCellFile(0), AppMenuCommon_GetTypeIconAnimFile(0), wk->heapId);
     for (i = 0; i < PSTA_TYPE_COUNT; i++) {
-        wk->typeIconChars[i] = ClActSys_LoadChars(uiArc, AppMenuCommon_GetTypeIconCharFile(i), FALSE, 0, wk->heapId);
+        wk->typeIconChars[i] =
+            CellActorSystem_LoadChars(uiArc, AppMenuCommon_GetTypeIconCharFile(i), FALSE, 0, wk->heapId);
     }
-    wk->clResources[PSTA_RESOURCE_CHAR(4)] = ClActSys_LoadChars(uiArc, 56, FALSE, 1, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_CHAR(5)] = ClActSys_LoadChars(uiArc, 57, FALSE, 1, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_CHAR(6)] = ClActSys_LoadChars(uiArc, 58, FALSE, 1, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CHAR(4)] = CellActorSystem_LoadChars(uiArc, 56, FALSE, 1, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CHAR(5)] = CellActorSystem_LoadChars(uiArc, 57, FALSE, 1, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CHAR(6)] = CellActorSystem_LoadChars(uiArc, 58, FALSE, 1, wk->heapId);
     wk->clResources[PSTA_RESOURCE_CHAR(1)] =
-        ClActSys_LoadChars(uiArc, AppMenuCommon_GetTouchBarCharFile(), FALSE, 0, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_CELL(1)] = ClActSys_LoadCellAnims(uiArc, AppMenuCommon_GetTouchBarCellFile(2),
-                                                                    AppMenuCommon_GetTouchBarAnimFile(2), wk->heapId);
+        CellActorSystem_LoadChars(uiArc, AppMenuCommon_GetTouchBarCharFile(), FALSE, 0, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CELL(1)] = CellActorSystem_LoadCellAnims(
+        uiArc, AppMenuCommon_GetTouchBarCellFile(2), AppMenuCommon_GetTouchBarAnimFile(2), wk->heapId);
     wk->clResources[PSTA_RESOURCE_PLTT(9)] =
-        ClActSys_LoadPlttRange(uiArc, AppMenuCommon_GetPokerusIconPaletteFile(), 0, 0xa0, 0, 1, wk->heapId);
+        CellActorSystem_LoadPlttRange(uiArc, AppMenuCommon_GetPokerusIconPaletteFile(), 0, 0xa0, 0, 1, wk->heapId);
     wk->clResources[PSTA_RESOURCE_CHAR(10)] =
-        ClActSys_LoadChars(uiArc, AppMenuCommon_GetPokerusIconCharFile(2), FALSE, 0, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_CELL(9)] = ClActSys_LoadCellAnims(
+        CellActorSystem_LoadChars(uiArc, AppMenuCommon_GetPokerusIconCharFile(2), FALSE, 0, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CELL(9)] = CellActorSystem_LoadCellAnims(
         uiArc, AppMenuCommon_GetPokerusIconCellFile(2), AppMenuCommon_GetPokerusIconAnimFile(2), wk->heapId);
     wk->clResources[PSTA_RESOURCE_PLTT(2)] =
-        ClActSys_LoadPlttRange(uiArc, AppMenuCommon_GetMarkingIconPaletteFile(), 0, 0xc0, 0, 1, wk->heapId);
+        CellActorSystem_LoadPlttRange(uiArc, AppMenuCommon_GetMarkingIconPaletteFile(), 0, 0xc0, 0, 1, wk->heapId);
     wk->clResources[PSTA_RESOURCE_CHAR(3)] =
-        ClActSys_LoadChars(uiArc, AppMenuCommon_GetMarkingIconCharFile(2), FALSE, 0, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_CELL(3)] = ClActSys_LoadCellAnims(
+        CellActorSystem_LoadChars(uiArc, AppMenuCommon_GetMarkingIconCharFile(2), FALSE, 0, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CELL(3)] = CellActorSystem_LoadCellAnims(
         uiArc, AppMenuCommon_GetMarkingIconCellFile(2), AppMenuCommon_GetMarkingIconAnimFile(2), wk->heapId);
     wk->clResources[PSTA_RESOURCE_PLTT(10)] =
-        ClActSys_LoadPlttRange(uiArc, AppMenuCommon_GetStatusIconPaletteFile(), 0, 0x80, 0, 1, wk->heapId);
+        CellActorSystem_LoadPlttRange(uiArc, AppMenuCommon_GetStatusIconPaletteFile(), 0, 0x80, 0, 1, wk->heapId);
     wk->clResources[PSTA_RESOURCE_CHAR(11)] =
-        ClActSys_LoadChars(uiArc, AppMenuCommon_GetStatusIconCharFile(), FALSE, 0, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_CELL(10)] = ClActSys_LoadCellAnims(
+        CellActorSystem_LoadChars(uiArc, AppMenuCommon_GetStatusIconCharFile(), FALSE, 0, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CELL(10)] = CellActorSystem_LoadCellAnims(
         uiArc, AppMenuCommon_GetStatusIconCellFile(2), AppMenuCommon_GetStatusIconAnimFile(2), wk->heapId);
     wk->clResources[PSTA_RESOURCE_PLTT(1)] =
-        ClActSys_LoadPlttRange(uiArc, AppMenuCommon_GetBallPaletteFile(1), 0, 0xe0, 0, 1, wk->heapId);
+        CellActorSystem_LoadPlttRange(uiArc, AppMenuCommon_GetBallPaletteFile(1), 0, 0xe0, 0, 1, wk->heapId);
     wk->clResources[PSTA_RESOURCE_CHAR(2)] =
-        ClActSys_LoadChars(uiArc, AppMenuCommon_GetBallCharFile(1), FALSE, 0, wk->heapId);
-    wk->clResources[PSTA_RESOURCE_CELL(2)] = ClActSys_LoadCellAnims(uiArc, AppMenuCommon_GetBallCellFile(1, 2),
-                                                                    AppMenuCommon_GetBallAnimFile(1, 2), wk->heapId);
+        CellActorSystem_LoadChars(uiArc, AppMenuCommon_GetBallCharFile(1), FALSE, 0, wk->heapId);
+    wk->clResources[PSTA_RESOURCE_CELL(2)] = CellActorSystem_LoadCellAnims(
+        uiArc, AppMenuCommon_GetBallCellFile(1, 2), AppMenuCommon_GetBallAnimFile(1, 2), wk->heapId);
     GFL_ArcToolFree(uiArc);
 
     PokemonStatusSub_LoadResources(wk, wk->sub, arc);
@@ -463,23 +464,23 @@ static void PokemonStatus_FreeResources(PStatusWork *wk) {
     PokemonStatusInfo_FreeResources(wk, wk->info);
     PokemonStatusSub_FreeResources(wk, wk->sub);
     for (i = PSTA_RESOURCE_PLTT(0); i <= PSTA_RESOURCE_PLTT(11); i++) {
-        ClActSys_FreePltt(wk->clResources[i]);
+        CellActorSystem_FreePltt(wk->clResources[i]);
     }
     for (i = PSTA_RESOURCE_CHAR(0); i <= PSTA_RESOURCE_CHAR(12); i++) {
-        ClActSys_FreeChars(wk->clResources[i]);
+        CellActorSystem_FreeChars(wk->clResources[i]);
     }
     for (i = PSTA_RESOURCE_CELL(0); i <= PSTA_RESOURCE_CELL(12); i++) {
-        ClActSys_FreeCellAnims(wk->clResources[i]);
+        CellActorSystem_FreeCellAnims(wk->clResources[i]);
     }
     for (i = 0; i < PSTA_TYPE_COUNT; i++) {
-        ClActSys_FreeChars(wk->typeIconChars[i]);
+        CellActorSystem_FreeChars(wk->typeIconChars[i]);
     }
 }
 
 static void PokemonStatus_CreateActors(PStatusWork *wk) {
     u8 sequences[PSTA_BUTTON_COUNT] = { 0, 1, 2, 6, 3, 2, 0, 1 };
     u8 xs[PSTA_BUTTON_COUNT] = { 0, 40, 80, 124, 144, 168, 200, 232 };
-    ClActorSetup setup;
+    CellActorSetup setup;
     u8 i;
     u32 chars;
     u32 cellAnims;
@@ -497,31 +498,31 @@ static void PokemonStatus_CreateActors(PStatusWork *wk) {
         setup.x = xs[i];
         setup.y = i == PSTA_BUTTON_SHORTCUT ? 172 : 168;
         setup.sequence = sequences[i];
-        wk->buttons[i] = ClActor_Create(wk->actorUnit, chars, wk->clResources[PSTA_RESOURCE_PLTT(0)], cellAnims, &setup,
-                                        0, wk->heapId);
-        ClActor_SetAutoAnim(wk->buttons[i], TRUE);
-        ClActor_SetVisible(wk->buttons[i], TRUE);
+        wk->buttons[i] = CellActor_Create(wk->actorUnit, chars, wk->clResources[PSTA_RESOURCE_PLTT(0)], cellAnims,
+                                          &setup, 0, wk->heapId);
+        CellActor_SetAutoAnim(wk->buttons[i], TRUE);
+        CellActor_SetVisible(wk->buttons[i], TRUE);
     }
     setup.x = 0;
     setup.y = 0;
     setup.sequence = 0;
-    wk->typeIcons[0] = ClActor_Create(wk->actorUnit, wk->typeIconChars[0], wk->clResources[PSTA_RESOURCE_PLTT(3)],
-                                      wk->clResources[PSTA_RESOURCE_CELL(4)], &setup, 0, wk->heapId);
-    wk->typeIcons[1] = ClActor_Create(wk->actorUnit, wk->typeIconChars[0], wk->clResources[PSTA_RESOURCE_PLTT(3)],
-                                      wk->clResources[PSTA_RESOURCE_CELL(4)], &setup, 0, wk->heapId);
+    wk->typeIcons[0] = CellActor_Create(wk->actorUnit, wk->typeIconChars[0], wk->clResources[PSTA_RESOURCE_PLTT(3)],
+                                        wk->clResources[PSTA_RESOURCE_CELL(4)], &setup, 0, wk->heapId);
+    wk->typeIcons[1] = CellActor_Create(wk->actorUnit, wk->typeIconChars[0], wk->clResources[PSTA_RESOURCE_PLTT(3)],
+                                        wk->clResources[PSTA_RESOURCE_CELL(4)], &setup, 0, wk->heapId);
     for (i = 0; i < 2; i++) {
-        ClActor_SetVisible(wk->typeIcons[i], FALSE);
+        CellActor_SetVisible(wk->typeIcons[i], FALSE);
     }
     if (wk->param->mode == PSTATUS_MODE_FORGET_MOVE) {
         for (i = 0; i < PSTA_BUTTON_COUNT; i++) {
             if (i != PSTA_BUTTON_BACK) {
-                ClActor_SetVisible(wk->buttons[i], FALSE);
+                CellActor_SetVisible(wk->buttons[i], FALSE);
             }
         }
     }
     if (PokemonStatus_IsFromFieldMenu(wk) == FALSE) {
-        ClActor_SetVisible(wk->buttons[PSTA_BUTTON_CLOSE], FALSE);
-        ClActor_SetVisible(wk->buttons[PSTA_BUTTON_SHORTCUT], FALSE);
+        CellActor_SetVisible(wk->buttons[PSTA_BUTTON_CLOSE], FALSE);
+        CellActor_SetVisible(wk->buttons[PSTA_BUTTON_SHORTCUT], FALSE);
     }
     PokemonStatusSub_CreateActors(wk, wk->sub);
     PokemonStatusRibbon_CreateActors(wk, wk->ribbon);
@@ -535,10 +536,10 @@ static void PokemonStatus_FreeActors(PStatusWork *wk) {
     PokemonStatusSkill_FreeActors(wk, wk->skill);
     PokemonStatusSub_FreeActors(wk, wk->sub);
     for (i = 0; i < PSTA_BUTTON_COUNT; i++) {
-        ClActor_Delete(wk->buttons[i]);
+        CellActor_Delete(wk->buttons[i]);
     }
     for (i = 0; i < 2; i++) {
-        ClActor_Delete(wk->typeIcons[i]);
+        CellActor_Delete(wk->typeIcons[i]);
     }
 }
 
@@ -546,9 +547,9 @@ static void PokemonStatus_InitText(PStatusWork *wk) {
     GXRgb *pltt;
 
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, wk->heapId);
-    wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEMON_SUMMARY, wk->heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1c0, 0x20, wk->heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1c0, 0x20, wk->heapId);
+    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEMON_SUMMARY, wk->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1c0, 0x20, wk->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1c0, 0x20, wk->heapId);
     pltt = (GXRgb *)(HW_DB_BG_PLTT + 0x1c0);
     pltt[9] = GX_RGB(25, 18, 19);
     pltt[10] = GX_RGB(18, 18, 26);
@@ -558,7 +559,7 @@ static void PokemonStatus_InitText(PStatusWork *wk) {
 static void PokemonStatus_ExitText(PStatusWork *wk) {
     PrintQueue_Clear(wk->printQueue);
     PrintQueue_Free(wk->printQueue);
-    GFL_MsgDataFree(wk->msgData);
+    GFL_MessageDataFree(wk->msgData);
     GFL_FontFree(wk->font);
 }
 
@@ -592,22 +593,22 @@ static BOOL PokemonStatus_HandleKeys(PStatusWork *wk) {
     if (GCTX_HIDGetTypedKeys() & PAD_KEY_DOWN) {
         if (PokemonStatus_ChangePokemon(wk, PSTA_DIRECTION_DOWN) == TRUE) {
             PokemonStatus_StartRedraw(wk);
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_UP], 3);
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_DOWN], 10);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_UP], 3);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_DOWN], 10);
             wk->upPressed = FALSE;
             wk->downPressed = TRUE;
-            GFL_SndSEPlay(SEQ_SE_SYS_37);
+            GFL_SoundSEPlay(SEQ_SE_SYS_37);
             wk->isTouch = FALSE;
             return TRUE;
         }
     } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_UP) {
         if (PokemonStatus_ChangePokemon(wk, PSTA_DIRECTION_UP) == TRUE) {
             PokemonStatus_StartRedraw(wk);
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_UP], 11);
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_DOWN], 2);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_UP], 11);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_DOWN], 2);
             wk->upPressed = TRUE;
             wk->downPressed = FALSE;
-            GFL_SndSEPlay(SEQ_SE_SYS_37);
+            GFL_SoundSEPlay(SEQ_SE_SYS_37);
             wk->isTouch = FALSE;
             return TRUE;
         }
@@ -619,7 +620,7 @@ static BOOL PokemonStatus_HandleKeys(PStatusWork *wk) {
         if (wk->page < lastPage && wk->isEgg == FALSE) {
             wk->page++;
             PokemonStatus_StartRedraw(wk);
-            GFL_SndSEPlay(SEQ_SE_SYS_38);
+            GFL_SoundSEPlay(SEQ_SE_SYS_38);
             wk->isTouch = FALSE;
             return TRUE;
         }
@@ -627,7 +628,7 @@ static BOOL PokemonStatus_HandleKeys(PStatusWork *wk) {
         if (wk->page > PSTATUS_PAGE_INFO && wk->isEgg == FALSE) {
             wk->page--;
             PokemonStatus_StartRedraw(wk);
-            GFL_SndSEPlay(SEQ_SE_SYS_38);
+            GFL_SoundSEPlay(SEQ_SE_SYS_38);
             wk->isTouch = FALSE;
             return TRUE;
         }
@@ -635,30 +636,30 @@ static BOOL PokemonStatus_HandleKeys(PStatusWork *wk) {
         wk->exitResult = PSTATUS_RESULT_BACK;
         wk->param->result = PSTATUS_RESULT_BACK;
         wk->seq = PSTA_SEQUENCE_EXIT;
-        ClActor_SetSequence(wk->buttons[PSTA_BUTTON_BACK], 9);
+        CellActor_SetSequence(wk->buttons[PSTA_BUTTON_BACK], 9);
         wk->pressedButton = wk->buttons[PSTA_BUTTON_BACK];
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         wk->isTouch = FALSE;
         return TRUE;
     } else if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_X) && PokemonStatus_IsFromFieldMenu(wk) == TRUE) {
         wk->exitResult = PSTATUS_RESULT_CLOSE;
         wk->param->result = PSTATUS_RESULT_CLOSE;
         wk->seq = PSTA_SEQUENCE_EXIT;
-        ClActor_SetSequence(wk->buttons[PSTA_BUTTON_CLOSE], 8);
+        CellActor_SetSequence(wk->buttons[PSTA_BUTTON_CLOSE], 8);
         wk->pressedButton = wk->buttons[PSTA_BUTTON_CLOSE];
-        GFL_SndSEPlay(SEQ_SE_CLOSE1);
+        GFL_SoundSEPlay(SEQ_SE_CLOSE1);
         wk->isTouch = FALSE;
         return TRUE;
     } else if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_Y) && PokemonStatus_IsFromFieldMenu(wk) == TRUE) {
         if (wk->page < PSTATUS_PAGE_FORGET) {
             if (wk->shortcutRegistered[wk->page] == TRUE) {
                 wk->shortcutRegistered[wk->page] = FALSE;
-                ClActor_SetSequence(wk->buttons[PSTA_BUTTON_SHORTCUT], 6);
+                CellActor_SetSequence(wk->buttons[PSTA_BUTTON_SHORTCUT], 6);
             } else {
                 wk->shortcutRegistered[wk->page] = TRUE;
-                ClActor_SetSequence(wk->buttons[PSTA_BUTTON_SHORTCUT], 7);
+                CellActor_SetSequence(wk->buttons[PSTA_BUTTON_SHORTCUT], 7);
             }
-            GFL_SndSEPlay(SEQ_SE_SYS_07);
+            GFL_SoundSEPlay(SEQ_SE_SYS_07);
             wk->isTouch = FALSE;
         }
         return TRUE;
@@ -672,7 +673,7 @@ static void PokemonStatus_HandleTouch(PStatusWork *wk) {
         if (wk->page != PSTATUS_PAGE_INFO) {
             wk->page = PSTATUS_PAGE_INFO;
             PokemonStatus_StartRedraw(wk);
-            GFL_SndSEPlay(SEQ_SE_SYS_38);
+            GFL_SoundSEPlay(SEQ_SE_SYS_38);
             wk->isTouch = TRUE;
         }
         break;
@@ -680,7 +681,7 @@ static void PokemonStatus_HandleTouch(PStatusWork *wk) {
         if (wk->page != PSTATUS_PAGE_SKILL && wk->isEgg == FALSE) {
             wk->page = PSTATUS_PAGE_SKILL;
             PokemonStatus_StartRedraw(wk);
-            GFL_SndSEPlay(SEQ_SE_SYS_38);
+            GFL_SoundSEPlay(SEQ_SE_SYS_38);
             wk->isTouch = TRUE;
         }
         break;
@@ -688,7 +689,7 @@ static void PokemonStatus_HandleTouch(PStatusWork *wk) {
         if (wk->page != PSTATUS_PAGE_RIBBON && wk->isEgg == FALSE && wk->hasRibbon == TRUE) {
             wk->page = PSTATUS_PAGE_RIBBON;
             PokemonStatus_StartRedraw(wk);
-            GFL_SndSEPlay(SEQ_SE_SYS_38);
+            GFL_SoundSEPlay(SEQ_SE_SYS_38);
             wk->isTouch = TRUE;
         }
         break;
@@ -696,34 +697,34 @@ static void PokemonStatus_HandleTouch(PStatusWork *wk) {
         if (wk->page < PSTATUS_PAGE_FORGET && PokemonStatus_IsFromFieldMenu(wk) == TRUE) {
             if (wk->shortcutRegistered[wk->page] == TRUE) {
                 wk->shortcutRegistered[wk->page] = FALSE;
-                ClActor_SetSequence(wk->buttons[PSTA_BUTTON_SHORTCUT], 6);
+                CellActor_SetSequence(wk->buttons[PSTA_BUTTON_SHORTCUT], 6);
             } else {
                 wk->shortcutRegistered[wk->page] = TRUE;
-                ClActor_SetSequence(wk->buttons[PSTA_BUTTON_SHORTCUT], 7);
+                CellActor_SetSequence(wk->buttons[PSTA_BUTTON_SHORTCUT], 7);
             }
-            GFL_SndSEPlay(SEQ_SE_SYS_07);
+            GFL_SoundSEPlay(SEQ_SE_SYS_07);
             wk->isTouch = TRUE;
         }
         break;
     case PSTA_BUTTON_UP:
         if (PokemonStatus_ChangePokemon(wk, PSTA_DIRECTION_UP) == TRUE) {
             PokemonStatus_StartRedraw(wk);
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_UP], 11);
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_DOWN], 2);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_UP], 11);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_DOWN], 2);
             wk->upPressed = TRUE;
             wk->downPressed = FALSE;
-            GFL_SndSEPlay(SEQ_SE_SYS_37);
+            GFL_SoundSEPlay(SEQ_SE_SYS_37);
             wk->isTouch = TRUE;
         }
         break;
     case PSTA_BUTTON_DOWN:
         if (PokemonStatus_ChangePokemon(wk, PSTA_DIRECTION_DOWN) == TRUE) {
             PokemonStatus_StartRedraw(wk);
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_UP], 3);
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_DOWN], 10);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_UP], 3);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_DOWN], 10);
             wk->upPressed = FALSE;
             wk->downPressed = TRUE;
-            GFL_SndSEPlay(SEQ_SE_SYS_37);
+            GFL_SoundSEPlay(SEQ_SE_SYS_37);
             wk->isTouch = TRUE;
         }
         break;
@@ -732,9 +733,9 @@ static void PokemonStatus_HandleTouch(PStatusWork *wk) {
             wk->exitResult = PSTATUS_RESULT_CLOSE;
             wk->param->result = PSTATUS_RESULT_CLOSE;
             wk->seq = PSTA_SEQUENCE_EXIT;
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_CLOSE], 8);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_CLOSE], 8);
             wk->pressedButton = wk->buttons[PSTA_BUTTON_CLOSE];
-            GFL_SndSEPlay(SEQ_SE_CLOSE1);
+            GFL_SoundSEPlay(SEQ_SE_CLOSE1);
             wk->isTouch = TRUE;
         }
         break;
@@ -742,9 +743,9 @@ static void PokemonStatus_HandleTouch(PStatusWork *wk) {
         wk->exitResult = PSTATUS_RESULT_BACK;
         wk->param->result = PSTATUS_RESULT_BACK;
         wk->seq = PSTA_SEQUENCE_EXIT;
-        ClActor_SetSequence(wk->buttons[PSTA_BUTTON_BACK], 9);
+        CellActor_SetSequence(wk->buttons[PSTA_BUTTON_BACK], 9);
         wk->pressedButton = wk->buttons[PSTA_BUTTON_BACK];
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         wk->isTouch = TRUE;
         break;
     }
@@ -883,24 +884,24 @@ static void PokemonStatus_AnimatePalettes(PStatusWork *wk) {
 void PokemonStatus_EnableInput(PStatusWork *wk, BOOL enable) {
     wk->isInputEnabled = enable;
     if (enable == FALSE) {
-        ClActor_SetVisible(wk->buttons[PSTA_BUTTON_INFO], FALSE);
-        ClActor_SetVisible(wk->buttons[PSTA_BUTTON_SKILL], FALSE);
-        ClActor_SetVisible(wk->buttons[PSTA_BUTTON_RIBBON], FALSE);
-        ClActor_SetVisible(wk->buttons[PSTA_BUTTON_SHORTCUT], FALSE);
-        ClActor_SetVisible(wk->buttons[PSTA_BUTTON_UP], FALSE);
-        ClActor_SetVisible(wk->buttons[PSTA_BUTTON_DOWN], FALSE);
-        ClActor_SetVisible(wk->buttons[PSTA_BUTTON_CLOSE], FALSE);
+        CellActor_SetVisible(wk->buttons[PSTA_BUTTON_INFO], FALSE);
+        CellActor_SetVisible(wk->buttons[PSTA_BUTTON_SKILL], FALSE);
+        CellActor_SetVisible(wk->buttons[PSTA_BUTTON_RIBBON], FALSE);
+        CellActor_SetVisible(wk->buttons[PSTA_BUTTON_SHORTCUT], FALSE);
+        CellActor_SetVisible(wk->buttons[PSTA_BUTTON_UP], FALSE);
+        CellActor_SetVisible(wk->buttons[PSTA_BUTTON_DOWN], FALSE);
+        CellActor_SetVisible(wk->buttons[PSTA_BUTTON_CLOSE], FALSE);
     } else {
-        ClActor_SetVisible(wk->buttons[PSTA_BUTTON_INFO], TRUE);
-        ClActor_SetVisible(wk->buttons[PSTA_BUTTON_SKILL], TRUE);
+        CellActor_SetVisible(wk->buttons[PSTA_BUTTON_INFO], TRUE);
+        CellActor_SetVisible(wk->buttons[PSTA_BUTTON_SKILL], TRUE);
         if (wk->hasRibbon == TRUE) {
-            ClActor_SetVisible(wk->buttons[PSTA_BUTTON_RIBBON], TRUE);
+            CellActor_SetVisible(wk->buttons[PSTA_BUTTON_RIBBON], TRUE);
         }
-        ClActor_SetVisible(wk->buttons[PSTA_BUTTON_UP], TRUE);
-        ClActor_SetVisible(wk->buttons[PSTA_BUTTON_DOWN], TRUE);
+        CellActor_SetVisible(wk->buttons[PSTA_BUTTON_UP], TRUE);
+        CellActor_SetVisible(wk->buttons[PSTA_BUTTON_DOWN], TRUE);
         if (PokemonStatus_IsFromFieldMenu(wk) == TRUE) {
-            ClActor_SetVisible(wk->buttons[PSTA_BUTTON_SHORTCUT], TRUE);
-            ClActor_SetVisible(wk->buttons[PSTA_BUTTON_CLOSE], TRUE);
+            CellActor_SetVisible(wk->buttons[PSTA_BUTTON_SHORTCUT], TRUE);
+            CellActor_SetVisible(wk->buttons[PSTA_BUTTON_CLOSE], TRUE);
         }
     }
 }
@@ -913,7 +914,7 @@ static BOOL PokemonStatus_ChangePokemon(PStatusWork *wk, u8 dir) {
         wk->partyIndex = index;
         if (wk->param->dataType == PSTATUS_DATA_BOX) {
             if (wk->boxPartyPkm != NULL) {
-                PokeParty_ClearPkm(wk->boxPartyPkm);
+                PokemonParty_ClearPkm(wk->boxPartyPkm);
                 GFL_HeapFree(wk->boxPartyPkm);
             }
             wk->boxPartyPkm = boxPkmRegenToPartyPkm(PokemonStatus_GetBoxPkm(wk), wk->heapId);
@@ -963,8 +964,8 @@ static void PokemonStatus_LoadPokemon(PStatusWork *wk) {
     BoxPkm *boxPkm = PokemonStatus_GetBoxPkm(wk);
 
     PokemonStatus_SetDecrypted(wk, TRUE);
-    wk->isEgg = PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL);
-    wk->happiness = PokeParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL);
+    wk->isEgg = PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL);
+    wk->happiness = PokemonParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL);
     wk->hasRibbon = PokemonStatus_HasRibbon(wk, boxPkm);
     PokemonStatus_SetDecrypted(wk, FALSE);
     wk->playCry = TRUE;
@@ -1023,7 +1024,7 @@ static void PokemonStatus_UpdateRedraw(PStatusWork *wk) {
     PartyPkm *pkm;
     u32 species;
     u32 form;
-    PokeVoiceChatterInfo chatter;
+    PokemonVoiceChatterInfo chatter;
 
     if (wk->mosaicState == PSTA_MOSAIC_IN) {
         wk->mosaicLevel++;
@@ -1083,46 +1084,46 @@ static void PokemonStatus_UpdateRedraw(PStatusWork *wk) {
         break;
     }
     if (wk->isEgg == FALSE && wk->param->mode != PSTATUS_MODE_FORGET_MOVE) {
-        ClActor_SetVisible(wk->buttons[PSTA_BUTTON_SKILL], TRUE);
+        CellActor_SetVisible(wk->buttons[PSTA_BUTTON_SKILL], TRUE);
         if (wk->hasRibbon == FALSE) {
-            ClActor_SetVisible(wk->buttons[PSTA_BUTTON_RIBBON], FALSE);
+            CellActor_SetVisible(wk->buttons[PSTA_BUTTON_RIBBON], FALSE);
         } else {
-            ClActor_SetVisible(wk->buttons[PSTA_BUTTON_RIBBON], TRUE);
+            CellActor_SetVisible(wk->buttons[PSTA_BUTTON_RIBBON], TRUE);
         }
     } else {
-        ClActor_SetVisible(wk->buttons[PSTA_BUTTON_SKILL], FALSE);
-        ClActor_SetVisible(wk->buttons[PSTA_BUTTON_RIBBON], FALSE);
+        CellActor_SetVisible(wk->buttons[PSTA_BUTTON_SKILL], FALSE);
+        CellActor_SetVisible(wk->buttons[PSTA_BUTTON_RIBBON], FALSE);
     }
     if (wk->upPressed == FALSE) {
         if (PokemonStatus_FindPokemon(wk, PSTA_DIRECTION_UP, NULL) == TRUE) {
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_UP], 3);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_UP], 3);
         } else {
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_UP], 17);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_UP], 17);
         }
     }
     if (wk->downPressed == FALSE) {
         if (PokemonStatus_FindPokemon(wk, PSTA_DIRECTION_DOWN, NULL) == TRUE) {
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_DOWN], 2);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_DOWN], 2);
         } else {
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_DOWN], 16);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_DOWN], 16);
         }
     }
     if (wk->page < PSTATUS_PAGE_FORGET && PokemonStatus_IsFromFieldMenu(wk) == TRUE) {
         if (wk->shortcutRegistered[wk->page] == TRUE) {
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_SHORTCUT], 7);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_SHORTCUT], 7);
         } else {
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_SHORTCUT], 6);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_SHORTCUT], 6);
         }
     }
     if (wk->playCry == TRUE) {
         wk->playCry = FALSE;
-        PokeVoice_Release(0);
+        PokemonVoice_Release(0);
         if (wk->isEgg == FALSE) {
             pkm = PokemonStatus_GetPartyPkm(wk);
-            species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-            form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-            PokeVoice_CreateChatterInfo(&chatter);
-            PokeVoice_Play(species, form, 64, 0, 0, 0, 0, &chatter);
+            species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+            form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+            PokemonVoice_CreateChatterInfo(&chatter);
+            PokemonVoice_Play(species, form, 64, 0, 0, 0, 0, &chatter);
         }
     }
     if (wk->mosaicState == PSTA_MOSAIC_REDRAW) {
@@ -1137,9 +1138,9 @@ static void PokemonStatus_UpdateRedraw(PStatusWork *wk) {
 BoxPkm *PokemonStatus_GetBoxPkm(PStatusWork *wk) {
     switch (wk->param->dataType) {
     case PSTATUS_DATA_PARTY_PKM:
-        return PokeParty_GetBoxPkm(wk->param->party);
+        return PokemonParty_GetBoxPkm(wk->param->party);
     case PSTATUS_DATA_PARTY:
-        return PokeParty_GetBoxPkm(PokeParty_GetPkm(wk->param->party, wk->partyIndex));
+        return PokemonParty_GetBoxPkm(PokemonParty_GetPkm(wk->param->party, wk->partyIndex));
     case PSTATUS_DATA_BOX:
         return (BoxPkm *)((u8 *)wk->param->party + PML_GetPkmRawSize() * wk->partyIndex);
     }
@@ -1151,7 +1152,7 @@ PartyPkm *PokemonStatus_GetPartyPkm(PStatusWork *wk) {
     case PSTATUS_DATA_PARTY_PKM:
         return wk->param->party;
     case PSTATUS_DATA_PARTY:
-        return PokeParty_GetPkm(wk->param->party, wk->partyIndex);
+        return PokemonParty_GetPkm(wk->param->party, wk->partyIndex);
     case PSTATUS_DATA_BOX:
         return wk->boxPartyPkm;
     }
@@ -1166,26 +1167,26 @@ void PokemonStatus_SetDecrypted(PStatusWork *wk, BOOL decrypt) {
     case PSTATUS_DATA_PARTY_PKM:
         pkm = wk->param->party;
         if (decrypt == TRUE) {
-            PokeParty_DecryptPkm(pkm);
+            PokemonParty_DecryptPkm(pkm);
         } else {
-            PokeParty_EncryptPkm(pkm, TRUE);
+            PokemonParty_EncryptPkm(pkm, TRUE);
         }
         break;
     case PSTATUS_DATA_PARTY:
-        pkm = PokeParty_GetPkm(wk->param->party, wk->partyIndex);
+        pkm = PokemonParty_GetPkm(wk->param->party, wk->partyIndex);
         if (decrypt == TRUE) {
-            PokeParty_DecryptPkm(pkm);
+            PokemonParty_DecryptPkm(pkm);
         } else {
-            PokeParty_EncryptPkm(pkm, TRUE);
+            PokemonParty_EncryptPkm(pkm, TRUE);
         }
         break;
     case PSTATUS_DATA_BOX:
         boxPkm = PokemonStatus_GetBoxPkm(wk);
         if (decrypt == TRUE) {
-            PokeParty_DecryptPkm(wk->boxPartyPkm);
+            PokemonParty_DecryptPkm(wk->boxPartyPkm);
             PML_PkmDecrypt(boxPkm);
         } else {
-            PokeParty_EncryptPkm(wk->boxPartyPkm, TRUE);
+            PokemonParty_EncryptPkm(wk->boxPartyPkm, TRUE);
             PML_PkmReEncrypt(boxPkm, TRUE);
         }
         break;
@@ -1193,56 +1194,56 @@ void PokemonStatus_SetDecrypted(PStatusWork *wk, BOOL decrypt) {
 }
 
 void PokemonStatus_Print(PStatusWork *wk, GFLBitmap *bitmap, u32 msgId, u16 x, u16 y, u16 color) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->msgData, msgId);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(wk->msgData, msgId);
 
     PrintQueue_PrintColor(wk->printQueue, bitmap, x, y, str, wk->font, color);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
 }
 
 void PokemonStatus_PrintToWindow(PStatusWork *wk, BmpWin *window, u32 msgId, u16 x, u16 y, u16 color) {
-    PokemonStatus_Print(wk, BmpWin_GetBitmap(window), msgId, x, y, color);
+    PokemonStatus_Print(wk, BmpWindow_GetBitmap(window), msgId, x, y, color);
 }
 
 void PokemonStatus_PrintCentered(PStatusWork *wk, GFLBitmap *bitmap, u32 msgId, u16 x, u16 y, u16 color) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->msgData, msgId);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(wk->msgData, msgId);
     u32 width = GFL_FontGetBlockWidth(str, wk->font, 0);
 
     PrintQueue_PrintColor(wk->printQueue, bitmap, x - width / 2, y, str, wk->font, color);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
 }
 
 void PokemonStatus_PrintFormatted(PStatusWork *wk, GFLBitmap *bitmap, WordSet *wordSet, u32 msgId, u16 x, u16 y,
                                   u16 color) {
-    StrBuf *str = GFL_StrBufCreate(16, wk->heapId);
-    StrBuf *format = GFL_MsgDataLoadStrbufNew(wk->msgData, msgId);
+    StrBuf *str = GFL_StringBufCreate(16, wk->heapId);
+    StrBuf *format = GFL_MessageDataLoadStringBufferNew(wk->msgData, msgId);
 
-    GFL_WordSetFormatStrbuf(wordSet, str, format);
+    GFL_WordSetFormatStringBuffer(wordSet, str, format);
     PrintQueue_PrintColor(wk->printQueue, bitmap, x, y, str, wk->font, color);
-    GFL_StrBufFree(format);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(format);
+    GFL_StringBufFree(str);
 }
 
 void PokemonStatus_PrintFormattedToWindow(PStatusWork *wk, BmpWin *window, WordSet *wordSet, u32 msgId, u16 x, u16 y,
                                           u16 color) {
-    PokemonStatus_PrintFormatted(wk, BmpWin_GetBitmap(window), wordSet, msgId, x, y, color);
+    PokemonStatus_PrintFormatted(wk, BmpWindow_GetBitmap(window), wordSet, msgId, x, y, color);
 }
 
 void PokemonStatus_PrintFormattedRight(PStatusWork *wk, GFLBitmap *bitmap, WordSet *wordSet, u32 msgId, u16 x, u16 y,
                                        u16 color) {
-    StrBuf *str = GFL_StrBufCreate(16, wk->heapId);
-    StrBuf *format = GFL_MsgDataLoadStrbufNew(wk->msgData, msgId);
+    StrBuf *str = GFL_StringBufCreate(16, wk->heapId);
+    StrBuf *format = GFL_MessageDataLoadStringBufferNew(wk->msgData, msgId);
     u32 width;
 
-    GFL_WordSetFormatStrbuf(wordSet, str, format);
+    GFL_WordSetFormatStringBuffer(wordSet, str, format);
     width = GFL_FontGetBlockWidth(str, wk->font, 0);
     PrintQueue_PrintColor(wk->printQueue, bitmap, x - width, y, str, wk->font, color);
-    GFL_StrBufFree(format);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(format);
+    GFL_StringBufFree(str);
 }
 
 void PokemonStatus_PrintFormattedRightToWindow(PStatusWork *wk, BmpWin *window, WordSet *wordSet, u32 msgId, u16 x,
                                                u16 y, u16 color) {
-    PokemonStatus_PrintFormattedRight(wk, BmpWin_GetBitmap(window), wordSet, msgId, x, y, color);
+    PokemonStatus_PrintFormattedRight(wk, BmpWindow_GetBitmap(window), wordSet, msgId, x, y, color);
 }
 
 static BOOL PokemonStatus_IsFromFieldMenu(PStatusWork *wk) {

@@ -8,6 +8,6 @@
 
 // Fills count entries with the whole part of amplitude times the sine, the angle starting at 0 and growing by step
 // from each entry to the next, in FX_SinIdx's units
-void SinWaveTable_Make(s16 *table, u32 count, u16 step, fx32 amplitude);
+void SineWaveTable_Make(s16 *table, u32 count, u16 step, fx32 amplitude);
 
 #endif // POKEBW2_SYSTEM_SYSTEM_SINE_WAVE_TABLE_H

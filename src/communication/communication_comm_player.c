@@ -37,7 +37,7 @@ void CommPlayer_Exit(GameSystem *gsys, CommPlayerSys *cps) {
             CommPlayer_Delete(cps, i);
         }
         if (GSYS_CheckField(gsys) == TRUE) {
-            FldCommActSys_Free(cps->actor_control);
+            FieldCommActorSystem_Free(cps->actor_control);
         } else {
             GFL_ASSERT(0);
         }
@@ -52,7 +52,7 @@ void CommPlayer_Update(GameSystem *gsys, CommPlayerSys *cps) {
     if (GSYS_CheckField(cps->gsys) == TRUE) {
         for (i = 0; i < COMM_PLAYER_MAX; i++) {
             if (cps->players[i].active == TRUE && cps->players[i].actor != NULL &&
-                FldeffEmotionBubble_IsFinished(cps->players[i].actor) == TRUE) {
+                FieldEffectEmotionBubble_IsFinished(cps->players[i].actor) == TRUE) {
                 cps->players[i].actor = NULL;
             }
         }
@@ -70,14 +70,14 @@ void CommPlayer_Add(CommPlayerSys *cps, int index, u16 modelId, const CommPlayer
     cps->players[index].hidden = FALSE;
     cps->players[index].active = TRUE;
     cps->players[index].actor = NULL;
-    FldCommActSys_CreateActor(cps->actor_control, index, modelId, &cps->players[index].dir, &cps->players[index].pos,
-                              &cps->players[index].busy);
+    FieldCommActorSystem_CreateActor(cps->actor_control, index, modelId, &cps->players[index].dir,
+                                     &cps->players[index].pos, &cps->players[index].busy);
 }
 
 static void CommPlayer_Delete(CommPlayerSys *cps, int index) {
     if (cps->players[index].active && cps->actor_control != NULL) {
         cps->players[index].actor = NULL;
-        FldCommActSys_DeleteActor(cps->actor_control, index);
+        FieldCommActorSystem_DeleteActor(cps->actor_control, index);
         cps->players[index].active = FALSE;
     }
 }
@@ -93,7 +93,7 @@ void CommPlayer_HideActors(CommPlayerSys *cps) {
                 cps->players[i].hidden = TRUE;
             }
         }
-        FldCommActSys_Free(cps->actor_control);
+        FieldCommActorSystem_Free(cps->actor_control);
         cps->actor_control = NULL;
     }
 }
@@ -107,8 +107,8 @@ void CommPlayer_RestoreActors(CommPlayerSys *cps) {
     if (!(cps->actor_control == NULL)) {
         GFL_DebugAssertFail("", 0, "cps->act_ctrl == NULL");
     }
-    cps->actor_control =
-        FldCommActSys_Create(cps->count, Field_GetActorSystem(GSYS_GetField(cps->gsys)), cps->heapId, cps->allowRun);
+    cps->actor_control = FieldCommActorSystem_Create(cps->count, Field_GetActorSystem(GSYS_GetField(cps->gsys)),
+                                                     cps->heapId, cps->allowRun);
     MI_CpuFill8(&status, 0, sizeof(CommPlayerStatus));
     for (i = 0; i < COMM_PLAYER_MAX; i++) {
         if (cps->players[i].hidden == TRUE) {
@@ -148,7 +148,7 @@ BOOL CommPlayer_GetMyStatus(CommPlayerSys *cps, CommPlayerStatus *status) {
     }
     state = GameData_GetPlayerState(gameData);
     exState = FieldPlayerState_GetExState(state);
-    if (FieldStatus_GetBusyFlag(GameData_GetFieldStatus(gameData)) == FLD_STATUS_BUSY_LOADING) {
+    if (FieldStatus_GetBusyFlag(GameData_GetFieldStatus(gameData)) == FIELD_STATUS_BUSY_LOADING) {
         dir = last->dir;
         pos = last->pos;
         busy = TRUE;
@@ -157,14 +157,14 @@ BOOL CommPlayer_GetMyStatus(CommPlayerSys *cps, CommPlayerStatus *status) {
         player = Field_GetPlayer(GSYS_GetField(cps->gsys));
         actor = FieldPlayer_GetActor(player);
         if (FieldPlayer_DeriveExState(player) == 4) {
-            FieldPlayer_GetWPos(player, &pos);
+            FieldPlayer_GetWPosition(player, &pos);
         } else {
-            CopyActorPosAllAdd(actor, &pos);
+            CopyActorPositionAllAdd(actor, &pos);
         }
-        dir = FieldPlayer_GetFaceDir(player);
+        dir = FieldPlayer_GetFaceDirection(player);
     } else {
-        pos = *PlayerState_GetWPos(state);
-        dir = PlayerState_CalcDirection(state);
+        pos = *PlayerState_GetWPosition(state);
+        dir = PlayerState_CalculationDirection(state);
     }
     status->dir = dir;
     status->pos = pos;
@@ -185,7 +185,7 @@ BOOL CommPlayer_FindActor(CommPlayerSys *cps, s16 x, s16 y, s16 z, u32 *netId, u
     if (cps->actor_control == NULL) {
         return FALSE;
     }
-    return FldCommActSys_FindActor(cps->actor_control, x, y, z, netId, index);
+    return FieldCommActorSystem_FindActor(cps->actor_control, x, y, z, netId, index);
 }
 
 static void CommPlayer_CreateActorSystemIfReady(GameSystem *gsys, CommPlayerSys *cps) {
@@ -195,7 +195,7 @@ static void CommPlayer_CreateActorSystemIfReady(GameSystem *gsys, CommPlayerSys 
         field = GSYS_GetField(gsys);
         if (field != NULL && Field_CheckMapLoadFinished(field)) {
             cps->actor_control =
-                FldCommActSys_Create(cps->count, Field_GetActorSystem(field), cps->heapId, cps->allowRun);
+                FieldCommActorSystem_Create(cps->count, Field_GetActorSystem(field), cps->heapId, cps->allowRun);
         }
     }
 }

@@ -17,9 +17,9 @@ EventData *EventData_Create(HeapID heapId) {
     EventData *data;
 
     data = GFL_HeapAllocate(heapId, sizeof(EventData), TRUE, "eventdata_system.c", 0xae);
-    data->entityArc = GFL_ArcSysCreateFileHandle(ARCID_ZONE_ENTITIES, heapId);
-    data->encounterArc = GFL_ArcSysCreateFileHandle(ARCID_ENCOUNTDATA, heapId);
-    data->otherArc = GFL_ArcSysCreateFileHandle(ARCID_EVENT_SCRIPT, heapId);
+    data->entityArc = GFL_ArcSystemCreateFileHandle(ARCID_ZONE_ENTITIES, heapId);
+    data->encounterArc = GFL_ArcSystemCreateFileHandle(ARCID_ENCOUNTDATA, heapId);
+    data->otherArc = GFL_ArcSystemCreateFileHandle(ARCID_EVENT_SCRIPT, heapId);
     return data;
 }
 
@@ -172,7 +172,7 @@ BOOL IsWarpDestId256(ZoneWarp *warp) {
     return warp->destId == WARP_DEST_ID_NEXT_ZONE;
 }
 
-BOOL SetupZoneWarpArrival(const EventData *eventData, ZoneSpawnInfo *spawn, u16 warpId, u16 posWeightBits) {
+BOOL SetupZoneWarpArrival(const EventData *eventData, ZoneSpawnInfo *spawn, u16 warpId, u16 positionWeightBits) {
     ZoneWarp *warp = GetZoneWarpByID(eventData, warpId);
     VecFx32 position;
     RailPosition railPosition;
@@ -187,13 +187,13 @@ BOOL SetupZoneWarpArrival(const EventData *eventData, ZoneSpawnInfo *spawn, u16 
         spawn->changeType = ZONE_SPAWN_CHANGE_TYPE_WARP_ARRIVAL;
     }
     if (warp->isRail == FALSE) {
-        GetGridWarpOutPos(warp, posWeightBits, &position);
-        SetupZoneWarpArrivalGrid(spawn, eventData->zoneId, warpId, warp->direction, posWeightBits, position.x,
+        GetGridWarpOutPosition(warp, positionWeightBits, &position);
+        SetupZoneWarpArrivalGrid(spawn, eventData->zoneId, warpId, warp->direction, positionWeightBits, position.x,
                                  position.y, position.z);
     } else {
-        GetRailWarpOutPos(warp, posWeightBits, &railPosition);
-        SetupZoneWarpArrivalRail(spawn, eventData->zoneId, warpId, warp->direction, posWeightBits,
-                                 railPosition.componentId, railPosition.posFront, railPosition.posSide);
+        GetRailWarpOutPosition(warp, positionWeightBits, &railPosition);
+        SetupZoneWarpArrivalRail(spawn, eventData->zoneId, warpId, warp->direction, positionWeightBits,
+                                 railPosition.componentId, railPosition.positionFront, railPosition.positionSide);
     }
     return TRUE;
 }
@@ -202,19 +202,19 @@ void SetupWarpParamByWarp(ZoneWarp *warp, ZoneSpawnInfo *spawn, u32 direction) {
     SetupZoneSpawnInfoWarp(spawn, warp->destZoneId, warp->destId, direction);
 }
 
-u16 ZoneWarp_CalcPosWeightBitsGrid(ZoneWarp *warp, const VecFx32 *position) {
-    return ZoneWarp_CalcPosWeightBitsGrid_(warp, position);
+u16 ZoneWarp_CalculationPositionWeightBitsGrid(ZoneWarp *warp, const VecFx32 *position) {
+    return ZoneWarp_CalculationPositionWeightBitsGrid_(warp, position);
 }
 
-u16 ZoneWarp_CalcPosWeightBitsRail(ZoneWarp *warp, const RailPosition *position) {
-    return ZoneWarp_CalcPosWeightBitsRail_(warp, position);
+u16 ZoneWarp_CalculationPositionWeightBitsRail(ZoneWarp *warp, const RailPosition *position) {
+    return ZoneWarp_CalculationPositionWeightBitsRail_(warp, position);
 }
 
 BOOL CheckWarpDirectionMatch(const ZoneWarp *warp, u16 direction) {
-    if ((direction == DIR_UP && warp->direction == WARP_DIR_DOWN) ||
-        (direction == DIR_DOWN && warp->direction == WARP_DIR_UP) ||
-        (direction == DIR_LEFT && warp->direction == WARP_DIR_RIGHT) ||
-        (direction == DIR_RIGHT && warp->direction == WARP_DIR_LEFT)) {
+    if ((direction == DIR_UP && warp->direction == WARP_DIRECTION_DOWN) ||
+        (direction == DIR_DOWN && warp->direction == WARP_DIRECTION_UP) ||
+        (direction == DIR_LEFT && warp->direction == WARP_DIRECTION_RIGHT) ||
+        (direction == DIR_RIGHT && warp->direction == WARP_DIRECTION_LEFT)) {
         return TRUE;
     }
     return FALSE;
@@ -287,7 +287,7 @@ void SetZoneNPCSCRID(EventData *data, u16 npcId, u16 scrId) {
     }
 }
 
-u32 ConvDirToTriggerDir(u32 dir) {
+u32 ConvDirectionToTriggerDirection(u32 dir) {
     switch (dir) {
     case DIR_UP:
         return 1;
@@ -302,7 +302,7 @@ u32 ConvDirToTriggerDir(u32 dir) {
     }
 }
 
-ZoneTrigger *FindTriggerAtPosGrid(EventData *data, EventWork *eventWork, const VecFx32 *position, u32 direction) {
+ZoneTrigger *FindTriggerAtPositionGrid(EventData *data, EventWork *eventWork, const VecFx32 *position, u32 direction) {
     ZoneTrigger *trigger;
     u32 triggerDirection;
     u16 count;
@@ -311,18 +311,18 @@ ZoneTrigger *FindTriggerAtPosGrid(EventData *data, EventWork *eventWork, const V
 
     trigger = data->triggers;
     if (trigger != NULL) {
-        triggerDirection = ConvDirToTriggerDir(direction);
+        triggerDirection = ConvDirectionToTriggerDirection(direction);
         i = 0;
         count = data->triggerCount;
         if (i < count) {
             do {
                 if (CheckTriggerPositionMatchXYZ(trigger, position)) {
                     if (trigger->type < 5) {
-                        if (direction == TRIGGER_DIR_ANY || trigger->type == triggerDirection) {
+                        if (direction == TRIGGER_DIRECTION_ANY || trigger->type == triggerDirection) {
                             if (trigger->workId == 0) {
                                 return trigger;
                             }
-                            work = EventWork_GetWkPtr(eventWork, trigger->workId);
+                            work = EventWork_GetWorkPtr(eventWork, trigger->workId);
                             if (*work == trigger->workValue) {
                                 return trigger;
                             }
@@ -346,7 +346,7 @@ ZoneTrigger *FindQuicksandTrigger(EventData *data, EventWork *eventWork, const V
 
     trigger = data->triggers;
     if (trigger != NULL) {
-        triggerDirection = ConvDirToTriggerDir(direction);
+        triggerDirection = ConvDirectionToTriggerDirection(direction);
         i = 0;
         count = data->triggerCount;
         if (i < count) {
@@ -356,7 +356,7 @@ ZoneTrigger *FindQuicksandTrigger(EventData *data, EventWork *eventWork, const V
                         if (trigger->workId == 0) {
                             return trigger;
                         }
-                        work = EventWork_GetWkPtr(eventWork, trigger->workId);
+                        work = EventWork_GetWorkPtr(eventWork, trigger->workId);
                         if (*work == trigger->workValue) {
                             return trigger;
                         }
@@ -385,7 +385,7 @@ ZoneTrigger *FindCollidingZoneTriggerAtLocation(EventData *data, EventWork *even
                     if (trigger->workId == 0) {
                         return trigger;
                     }
-                    work = EventWork_GetWkPtr(eventWork, trigger->workId);
+                    work = EventWork_GetWorkPtr(eventWork, trigger->workId);
                     if (*work == trigger->workValue) {
                         return trigger;
                     }
@@ -396,7 +396,7 @@ ZoneTrigger *FindCollidingZoneTriggerAtLocation(EventData *data, EventWork *even
     return NULL;
 }
 
-ZoneTrigger *FindTriggerAtPosRail(EventData *data, EventWork *eventWork, const RailPosition *position) {
+ZoneTrigger *FindTriggerAtPositionRail(EventData *data, EventWork *eventWork, const RailPosition *position) {
     ZoneTrigger *trigger;
     u16 count;
     u16 i;
@@ -407,7 +407,7 @@ ZoneTrigger *FindTriggerAtPosRail(EventData *data, EventWork *eventWork, const R
         count = data->triggerCount;
         for (i = 0; i < count; i++, trigger++) {
             if (CheckTriggerPositionMatchRail(trigger, position)) {
-                work = EventWork_GetWkPtr(eventWork, trigger->workId);
+                work = EventWork_GetWorkPtr(eventWork, trigger->workId);
                 if (*work == trigger->workValue) {
                     return trigger;
                 }
@@ -417,8 +417,8 @@ ZoneTrigger *FindTriggerAtPosRail(EventData *data, EventWork *eventWork, const R
     return NULL;
 }
 
-u16 GetTriggerSCRIDAtPosGrid(EventData *data, EventWork *eventWork, const VecFx32 *position, u32 direction) {
-    ZoneTrigger *trigger = FindTriggerAtPosGrid(data, eventWork, position, direction);
+u16 GetTriggerSCRIDAtPositionGrid(EventData *data, EventWork *eventWork, const VecFx32 *position, u32 direction) {
+    ZoneTrigger *trigger = FindTriggerAtPositionGrid(data, eventWork, position, direction);
     if (trigger != NULL) {
         return trigger->scrId;
     }
@@ -433,8 +433,8 @@ u16 GetSCRIDOfCollidingTriggerAtLocation(EventData *data, EventWork *eventWork, 
     return 0xffff;
 }
 
-u16 GetTriggerSCRIDAtPosRail(EventData *data, EventWork *eventWork, const RailPosition *position) {
-    ZoneTrigger *trigger = FindTriggerAtPosRail(data, eventWork, position);
+u16 GetTriggerSCRIDAtPositionRail(EventData *data, EventWork *eventWork, const RailPosition *position) {
+    ZoneTrigger *trigger = FindTriggerAtPositionRail(data, eventWork, position);
     if (trigger != NULL) {
         return trigger->scrId;
     }
@@ -474,34 +474,34 @@ u16 CheckProxyEntityEvent(EventData *data, EventWork *eventWork, const void *pos
                 return entity->scrId;
             }
             switch (entity->direction) {
-            case BG_ENTITY_DIR_DOWN:
+            case BG_ENTITY_DIRECTION_DOWN:
                 if (direction == DIR_UP) {
                     return entity->scrId;
                 }
                 break;
-            case BG_ENTITY_DIR_LEFT:
+            case BG_ENTITY_DIRECTION_LEFT:
                 if (direction == DIR_RIGHT) {
                     return entity->scrId;
                 }
                 break;
-            case BG_ENTITY_DIR_RIGHT:
+            case BG_ENTITY_DIRECTION_RIGHT:
                 if (direction == DIR_LEFT) {
                     return entity->scrId;
                 }
                 break;
-            case BG_ENTITY_DIR_UP:
+            case BG_ENTITY_DIRECTION_UP:
                 if (direction == DIR_DOWN) {
                     return entity->scrId;
                 }
                 break;
-            case BG_ENTITY_DIR_ANY:
+            case BG_ENTITY_DIRECTION_ANY:
                 return entity->scrId;
-            case BG_ENTITY_DIR_LEFT_RIGHT:
+            case BG_ENTITY_DIRECTION_LEFT_RIGHT:
                 if (direction == DIR_LEFT || direction == DIR_RIGHT) {
                     return entity->scrId;
                 }
                 break;
-            case BG_ENTITY_DIR_UP_DOWN:
+            case BG_ENTITY_DIRECTION_UP_DOWN:
                 if (direction <= DIR_DOWN) {
                     return entity->scrId;
                 }
@@ -520,18 +520,18 @@ u16 CheckProxyEntityEventRail(EventData *data, EventWork *eventWork, const RailP
     return CheckProxyEntityEvent(data, eventWork, position, direction);
 }
 
-void GetBGEntityCenterPosGrid(const ZoneBGEntity *entity, VecFx32 *position) {
-    GetBGEntityPosGrid_(entity, position);
+void GetBGEntityCenterPositionGrid(const ZoneBGEntity *entity, VecFx32 *position) {
+    GetBGEntityPositionGrid_(entity, position);
     position->x += 0x8000;
     position->z += 0x8000;
 }
 
-void GetBGEntityPosRail(const ZoneBGEntity *entity, RailPosition *position) {
-    GetBGEntityPosRail_(entity, position);
+void GetBGEntityPositionRail(const ZoneBGEntity *entity, RailPosition *position) {
+    GetBGEntityPositionRail_(entity, position);
 }
 
-void GetTriggerCenterPos(const ZoneTrigger *trigger, VecFx32 *position) {
-    GetTriggerCenterPos_(trigger, position);
+void GetTriggerCenterPosition(const ZoneTrigger *trigger, VecFx32 *position) {
+    GetTriggerCenterPosition_(trigger, position);
 }
 
 void SetBGEntityLocation(EventData *data, u32 index, u16 x, u16 z, u16 y) {
@@ -551,7 +551,7 @@ void SetBGEntityLocation(EventData *data, u32 index, u16 x, u16 z, u16 y) {
     }
 }
 
-u16 CalcWarpTransferAddend(u32 posWeightBits, u32 warpDirection, BOOL isRail, u32 railParam, u16 span) {
+u16 CalculationWarpTransferAddend(u32 positionWeightBits, u32 warpDirection, BOOL isRail, u32 railParam, u16 span) {
     u32 width;
     s32 index;
     s32 direction;
@@ -559,12 +559,12 @@ u16 CalcWarpTransferAddend(u32 posWeightBits, u32 warpDirection, BOOL isRail, u3
     u32 halfSpan;
     s32 difference;
 
-    if (posWeightBits == 0) {
+    if (positionWeightBits == 0) {
         return 0;
     }
-    width = (s32)(posWeightBits & 0xf0) >> 4;
-    index = posWeightBits & 0xf;
-    direction = (s32)(posWeightBits & 0xf00) >> 8;
+    width = (s32)(positionWeightBits & 0xf0) >> 4;
+    index = positionWeightBits & 0xf;
+    direction = (s32)(positionWeightBits & 0xf00) >> 8;
     if ((direction == DIR_UP && warpDirection == DIR_RIGHT) || (direction == DIR_DOWN && warpDirection == DIR_LEFT) ||
         (direction == DIR_RIGHT && warpDirection == DIR_UP) || (direction == DIR_LEFT && warpDirection == DIR_DOWN)) {
         index = width - 1 - index;
@@ -614,7 +614,7 @@ u16 CalcWarpTransferAddend(u32 posWeightBits, u32 warpDirection, BOOL isRail, u3
     return index;
 }
 
-u16 ZoneWarp_CalcPosWeightBitsGrid_(ZoneWarp *warp, const VecFx32 *position) {
+u16 ZoneWarp_CalculationPositionWeightBitsGrid_(ZoneWarp *warp, const VecFx32 *position) {
     ZoneWarpGridPosition *grid;
     u32 direction;
 
@@ -629,7 +629,7 @@ u16 ZoneWarp_CalcPosWeightBitsGrid_(ZoneWarp *warp, const VecFx32 *position) {
     return (direction << 8) | 0x10;
 }
 
-u16 ZoneWarp_CalcPosWeightBitsRail_(ZoneWarp *warp, const RailPosition *position) {
+u16 ZoneWarp_CalculationPositionWeightBitsRail_(ZoneWarp *warp, const RailPosition *position) {
     const ZoneWarpRailPosition *rail;
     u32 direction;
     BOOL frontFlip;
@@ -655,14 +655,14 @@ u16 ZoneWarp_CalcPosWeightBitsRail_(ZoneWarp *warp, const RailPosition *position
         break;
     }
     if (rail->sideSpan > 1) {
-        offset = position->posSide - rail->posSide;
+        offset = position->positionSide - rail->positionSide;
         if (sideFlip) {
             offset = (rail->sideSpan - 1) - offset;
         }
         return ((rail->sideSpan << 4) | offset) | (direction << 8);
     }
     if (rail->frontSpan > 1) {
-        offset = position->posFront - rail->posFront;
+        offset = position->positionFront - rail->positionFront;
         if (frontFlip) {
             offset = (rail->frontSpan - 1) - offset;
         }
@@ -673,20 +673,20 @@ u16 ZoneWarp_CalcPosWeightBitsRail_(ZoneWarp *warp, const RailPosition *position
 
 u32 ZoneWarp_GetDirection(const ZoneWarp *warp) {
     switch (warp->direction) {
-    case WARP_DIR_UP:
+    case WARP_DIRECTION_UP:
         return DIR_UP;
-    case WARP_DIR_DOWN:
+    case WARP_DIRECTION_DOWN:
         return DIR_DOWN;
-    case WARP_DIR_LEFT:
+    case WARP_DIRECTION_LEFT:
         return DIR_LEFT;
-    case WARP_DIR_RIGHT:
+    case WARP_DIRECTION_RIGHT:
         return DIR_RIGHT;
     default:
         return DIR_DOWN;
     }
 }
 
-void GetGridWarpOutPos(ZoneWarp *warp, u32 direction, VecFx32 *position) {
+void GetGridWarpOutPosition(ZoneWarp *warp, u32 direction, VecFx32 *position) {
     ZoneWarpGridPosition *grid = &warp->pos.grid;
     u32 warpDirection = ZoneWarp_GetDirection(warp);
 
@@ -694,9 +694,9 @@ void GetGridWarpOutPos(ZoneWarp *warp, u32 direction, VecFx32 *position) {
     position->y = (s16)grid->y << 12;
     position->z = (s16)grid->z << 12;
     if (grid->width > 1) {
-        position->x += CalcWarpTransferAddend(direction, warpDirection, 0, 0, grid->width) << 16;
+        position->x += CalculationWarpTransferAddend(direction, warpDirection, 0, 0, grid->width) << 16;
     } else if (grid->height > 1) {
-        position->z += CalcWarpTransferAddend(direction, warpDirection, 0, 0, grid->height) << 16;
+        position->z += CalculationWarpTransferAddend(direction, warpDirection, 0, 0, grid->height) << 16;
     }
 }
 
@@ -734,21 +734,22 @@ BOOL CheckWarpPositionMatch(const ZoneWarp *warp, const VecFx32 *position) {
     return FALSE;
 }
 
-void GetRailWarpOutPos(const ZoneWarp *warp, u32 direction, RailPosition *position) {
+void GetRailWarpOutPosition(const ZoneWarp *warp, u32 direction, RailPosition *position) {
     const ZoneWarpRailPosition *rail = &warp->pos.rail;
     u32 warpDirection = ZoneWarp_GetDirection(warp);
     u16 param;
 
     position->componentId = rail->componentId;
     position->componentIsLine = 1;
-    position->railDirection = ConvDirToRailDir(warpDirection);
-    position->posSide = rail->posSide;
-    position->posFront = rail->posFront;
+    position->railDirection = ConvDirectionToRailDirection(warpDirection);
+    position->positionSide = rail->positionSide;
+    position->positionFront = rail->positionFront;
     param = rail->param;
     if (rail->sideSpan > 1) {
-        position->posSide += (s16)CalcWarpTransferAddend(direction, warpDirection, 1, param, rail->sideSpan);
+        position->positionSide +=
+            (s16)CalculationWarpTransferAddend(direction, warpDirection, 1, param, rail->sideSpan);
     } else if (rail->frontSpan > 1) {
-        position->posFront += CalcWarpTransferAddend(direction, warpDirection, 1, param, rail->frontSpan);
+        position->positionFront += CalculationWarpTransferAddend(direction, warpDirection, 1, param, rail->frontSpan);
     }
 }
 
@@ -759,15 +760,15 @@ BOOL CheckWarpPositionMatchRail(const ZoneWarp *warp, const RailPosition *positi
         return FALSE;
     }
     rail = &warp->pos.rail;
-    if (rail->componentId == position->componentId && rail->posFront <= position->posFront &&
-        rail->posFront + rail->frontSpan > position->posFront && rail->posSide <= position->posSide &&
-        rail->posSide + rail->sideSpan > position->posSide) {
+    if (rail->componentId == position->componentId && rail->positionFront <= position->positionFront &&
+        rail->positionFront + rail->frontSpan > position->positionFront &&
+        rail->positionSide <= position->positionSide && rail->positionSide + rail->sideSpan > position->positionSide) {
         return TRUE;
     }
     return FALSE;
 }
 
-void GetBGEntityPosGrid_(const ZoneBGEntity *entity, VecFx32 *position) {
+void GetBGEntityPositionGrid_(const ZoneBGEntity *entity, VecFx32 *position) {
     const s32 *coords;
     s32 x;
     s32 y;
@@ -803,22 +804,22 @@ BOOL CheckBGPositionMatchGrid(const ZoneBGEntity *entity, const VecFx32 *positio
     return FALSE;
 }
 
-void GetBGEntityPosRail_(const ZoneBGEntity *entity, RailPosition *position) {
+void GetBGEntityPositionRail_(const ZoneBGEntity *entity, RailPosition *position) {
     u32 direction;
     const u16 *values;
 
     values = &entity->pos.rail.componentId;
     switch (entity->direction) {
-    case BG_ENTITY_DIR_DOWN:
+    case BG_ENTITY_DIRECTION_DOWN:
         direction = DIR_DOWN;
         break;
-    case BG_ENTITY_DIR_LEFT:
+    case BG_ENTITY_DIRECTION_LEFT:
         direction = DIR_LEFT;
         break;
-    case BG_ENTITY_DIR_RIGHT:
+    case BG_ENTITY_DIRECTION_RIGHT:
         direction = DIR_RIGHT;
         break;
-    case BG_ENTITY_DIR_UP:
+    case BG_ENTITY_DIRECTION_UP:
         direction = DIR_UP;
         break;
     default:
@@ -827,9 +828,9 @@ void GetBGEntityPosRail_(const ZoneBGEntity *entity, RailPosition *position) {
     }
     position->componentId = values[0];
     position->componentIsLine = 1;
-    position->railDirection = ConvDirToRailDir(direction);
-    position->posSide = ((const s16 *)values)[2];
-    position->posFront = values[1];
+    position->railDirection = ConvDirectionToRailDirection(direction);
+    position->positionSide = ((const s16 *)values)[2];
+    position->positionFront = values[1];
 }
 
 BOOL CheckBGPositionMatchRail(const ZoneBGEntity *entity, const RailPosition *position) {
@@ -839,13 +840,14 @@ BOOL CheckBGPositionMatchRail(const ZoneBGEntity *entity, const RailPosition *po
         return FALSE;
     }
     values = &entity->pos.rail.componentId;
-    if (values[0] == position->componentId && values[1] == position->posFront && (s16)values[2] == position->posSide) {
+    if (values[0] == position->componentId && values[1] == position->positionFront &&
+        (s16)values[2] == position->positionSide) {
         return TRUE;
     }
     return FALSE;
 }
 
-void GetTriggerCenterPos_(const ZoneTrigger *trigger, VecFx32 *position) {
+void GetTriggerCenterPosition_(const ZoneTrigger *trigger, VecFx32 *position) {
     const u16 *values;
     fx32 y;
     fx32 x;
@@ -904,9 +906,9 @@ BOOL CheckTriggerPositionMatchRail(const ZoneTrigger *trigger, const RailPositio
         return FALSE;
     }
     values = &trigger->pos.rail.componentId;
-    if (values[0] == position->componentId && values[1] <= position->posFront &&
-        values[1] + values[3] > position->posFront && ((const s16 *)values)[2] <= position->posSide &&
-        ((const s16 *)values)[2] + values[4] > position->posSide) {
+    if (values[0] == position->componentId && values[1] <= position->positionFront &&
+        values[1] + values[3] > position->positionFront && ((const s16 *)values)[2] <= position->positionSide &&
+        ((const s16 *)values)[2] + values[4] > position->positionSide) {
         return TRUE;
     }
     return FALSE;

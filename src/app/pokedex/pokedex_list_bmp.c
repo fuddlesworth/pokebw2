@@ -26,7 +26,7 @@
 #define COLOR_BUTTON PRINT_COLOR(15, 2, 1)
 #define COLOR_COUNT PRINT_COLOR(12, 13, 0)
 
-// A window to create, as BmpWin_CreateDynamic takes it
+// A window to create, as BmpWindow_CreateDynamic takes it
 typedef struct {
     u8 bg;
     u8 x;
@@ -51,9 +51,9 @@ static const PokedexListWindowData sPokedexListWindows[POKEDEX_LIST_WIN_COUNT] =
 void PokedexListBmp_Init(PokedexListWork *wk) {
     u32 i;
 
-    BmpWin_InitAllocator(HEAPID_POKEDEX_LIST);
+    BmpWindow_InitAllocator(HEAPID_POKEDEX_LIST);
     for (i = 0; i < POKEDEX_LIST_WIN_COUNT; i++) {
-        wk->windows[i].window = BmpWin_CreateDynamic(
+        wk->windows[i].window = BmpWindow_CreateDynamic(
             sPokedexListWindows[i].bg, sPokedexListWindows[i].x, sPokedexListWindows[i].y, sPokedexListWindows[i].width,
             sPokedexListWindows[i].height, sPokedexListWindows[i].palette, TRUE);
     }
@@ -65,9 +65,9 @@ void PokedexListBmp_Exit(PokedexListWork *wk) {
     u32 i;
 
     for (i = 0; i < POKEDEX_LIST_WIN_COUNT; i++) {
-        BmpWin_Free(wk->windows[i].window);
+        BmpWindow_Free(wk->windows[i].window);
     }
-    BmpWin_FreeAllocator();
+    BmpWindow_FreeAllocator();
 }
 
 void PokedexListBmp_Update(PokedexListWork *wk) {
@@ -80,24 +80,24 @@ void PokedexListBmp_Update(PokedexListWork *wk) {
 }
 
 static void PokedexListBmp_Print(PokedexListWork *wk, u32 window, u32 msg, u32 x, u32 y, u16 color, u32 align) {
-    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, msg);
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData, msg);
 
-    PrintStrAligned(&wk->windows[window], wk->printQueue, x, y, stringBuffer, wk->font, color, align);
-    GFL_StrBufFree(stringBuffer);
+    PrintStringAligned(&wk->windows[window], wk->printQueue, x, y, stringBuffer, wk->font, color, align);
+    GFL_StringBufFree(stringBuffer);
 }
 
 // Prints a message with the word set's words
 static void PokedexListBmp_PrintFormat(PokedexListWork *wk, u32 window, u32 msg, u32 x, u32 y, u16 color, u32 align) {
-    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, msg);
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData, msg);
 
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, stringBuffer);
-    PrintStrAligned(&wk->windows[window], wk->printQueue, x, y, wk->stringBuffer, wk->font, color, align);
-    GFL_StrBufFree(stringBuffer);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, wk->stringBuffer, stringBuffer);
+    PrintStringAligned(&wk->windows[window], wk->printQueue, x, y, wk->stringBuffer, wk->font, color, align);
+    GFL_StringBufFree(stringBuffer);
 }
 
 static void PokedexListBmp_PutWindow(PrintWindow *window) {
-    BmpWin_FlushMap(window->window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window->window));
+    BmpWindow_FlushMap(window->window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window->window));
 }
 
 // Copies the BG under a window of the top screen into it, for the text to go over
@@ -114,12 +114,12 @@ static void PokedexListBmp_LoadWindowBG(PokedexListWork *wk, u32 window) {
     u8 posX, posY;
     u16 x, y;
 
-    width = BmpWin_GetWidth1(wk->windows[window].window);
-    height = BmpWin_GetHeight2(wk->windows[window].window);
-    posX = BmpWin_GetPosX(wk->windows[window].window);
-    posY = BmpWin_GetPosY(wk->windows[window].window);
-    pixels = GFL_BitmapGetPixelData(BmpWin_GetBitmap(wk->windows[window].window));
-    arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_LIST);
+    width = BmpWindow_GetWidth1(wk->windows[window].window);
+    height = BmpWindow_GetHeight2(wk->windows[window].window);
+    posX = BmpWindow_GetPositionX(wk->windows[window].window);
+    posY = BmpWindow_GetPositionY(wk->windows[window].window);
+    pixels = GFL_BitmapGetPixelData(BmpWindow_GetBitmap(wk->windows[window].window));
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_LIST);
     screenFile = GFL_G2DIOReadNSCRArc(arc, 71, FALSE, &screenData, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
     screen = (u16 *)screenData->rawData;
     charFile = GFL_G2DIOReadBGNCGRArc(arc, 59, FALSE, &charData, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
@@ -137,7 +137,7 @@ static void PokedexListBmp_LoadWindowBG(PokedexListWork *wk, u32 window) {
 
 static void PokedexListBmp_PutTitle(PokedexListWork *wk) {
     PokedexListBmp_LoadWindowBG(wk, POKEDEX_LIST_WINDOW_TITLE);
-    if (PokeDex_GetMode(wk->param->pokedex) == DEX_NATIONAL) {
+    if (PokemonDex_GetMode(wk->param->pokedex) == DEX_NATIONAL) {
         PokedexListBmp_Print(wk, POKEDEX_LIST_WINDOW_TITLE, PokedexList_Text_NationalPokedex, 0, 4, COLOR_ITEM,
                              PRINT_ALIGN_LEFT);
     } else {
@@ -155,8 +155,8 @@ static void PokedexListBmp_PutModes(PokedexListWork *wk) {
     if (wk->param->searched != FALSE) {
         return;
     }
-    national = PokeDex_IsNationalObtained(wk->param->pokedex);
-    habitat = PokeDex_IsHabitatListEnabled(wk->param->pokedex);
+    national = PokemonDex_IsNationalObtained(wk->param->pokedex);
+    habitat = PokemonDex_IsHabitatListEnabled(wk->param->pokedex);
     if (national == TRUE && habitat == TRUE) {
         PokedexListBmp_Print(wk, POKEDEX_LIST_WINDOW_UNOVA, PokedexList_Text_Unova, 2, 7, COLOR_BUTTON,
                              PRINT_ALIGN_LEFT);
@@ -181,12 +181,12 @@ void PokedexListBmp_PutCounts(PokedexListWork *wk) {
     u32 seen;
     u32 caught;
 
-    if (PokeDex_GetMode(wk->param->pokedex) == DEX_NATIONAL) {
-        seen = PokeDex_GetSeenNoNational(wk->param->pokedex);
-        caught = PokeDex_GetCaughtNoNational(wk->param->pokedex);
+    if (PokemonDex_GetMode(wk->param->pokedex) == DEX_NATIONAL) {
+        seen = PokemonDex_GetSeenNoNational(wk->param->pokedex);
+        caught = PokemonDex_GetCaughtNoNational(wk->param->pokedex);
     } else {
-        seen = PokeDex_GetSeenNoUnova(wk->param->pokedex, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
-        caught = PokeDex_GetCaughtNoUnova(wk->param->pokedex, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
+        seen = PokemonDex_GetSeenNoUnova(wk->param->pokedex, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
+        caught = PokemonDex_GetCaughtNoUnova(wk->param->pokedex, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
     }
     PokedexListBmp_LoadWindowBG(wk, POKEDEX_LIST_WINDOW_SEEN);
     PokedexListBmp_LoadWindowBG(wk, POKEDEX_LIST_WINDOW_CAUGHT);
@@ -218,13 +218,13 @@ void PokedexListBmp_PrintItem(PokedexListWork *wk, PrintWindow *window, StrBuf *
     StrBuf *stringBuffer;
 
     // The list holds national numbers
-    if (PokeDex_GetMode(wk->param->pokedex) != DEX_NATIONAL) {
+    if (PokemonDex_GetMode(wk->param->pokedex) != DEX_NATIONAL) {
         number = wk->regionalNumbers[number];
     }
-    stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexList_Text_Empty_4);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokedexList_Text_Empty_4);
     WordSetNumber(wk->wordSet, 0, number, 3, 2, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, stringBuffer);
-    GFL_StrBufFree(stringBuffer);
-    PrintStrAligned(window, queue, 0, 4, wk->stringBuffer, wk->font, COLOR_ITEM, PRINT_ALIGN_LEFT);
-    PrintStrAligned(window, queue, 28, 4, name, wk->font, COLOR_ITEM, PRINT_ALIGN_LEFT);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, wk->stringBuffer, stringBuffer);
+    GFL_StringBufFree(stringBuffer);
+    PrintStringAligned(window, queue, 0, 4, wk->stringBuffer, wk->font, COLOR_ITEM, PRINT_ALIGN_LEFT);
+    PrintStringAligned(window, queue, 28, 4, name, wk->font, COLOR_ITEM, PRINT_ALIGN_LEFT);
 }

@@ -24,7 +24,7 @@ typedef struct {
     // What the line is about, by FunfestMission_LogCategories
     u16 value;
     u16 score;
-} FestMissionLogEntry;
+} FunfestMissionLogEntry;
 
 // The kinds of a log entry: the player started or joined the mission, a player was met, a Pass Power was used, a
 // player's words
@@ -49,14 +49,14 @@ enum {
     LOG_KIND_MAX,
 };
 
-#define FEST_MISSION_LOG_MAX 30
+#define FUNFEST_MISSION_LOG_MAX 30
 
 typedef struct {
-    FestMissionLogEntry entries[FEST_MISSION_LOG_MAX];
+    FunfestMissionLogEntry entries[FUNFEST_MISSION_LOG_MAX];
     u8 newestIndex;
     u8 count;
     u8 top;
-} FestMissionLog;
+} FunfestMissionLog;
 
 // A Pass Power a player gave during the mission
 typedef struct {
@@ -64,15 +64,15 @@ typedef struct {
     u16 passPower;
     // Whether a beacon gave it
     u16 received;
-} FestMissionPassPower;
+} FunfestMissionPassPower;
 
 #define FUNFEST_MISSION_PASS_POWER_MAX 2
 
 typedef struct {
-    FestMissionPassPower own;
-    FestMissionPassPower others[FUNFEST_MISSION_PASS_POWER_MAX];
+    FunfestMissionPassPower own;
+    FunfestMissionPassPower others[FUNFEST_MISSION_PASS_POWER_MAX];
     s32 count;
-} FestMissionPassPowers;
+} FunfestMissionPassPowers;
 
 // A mission another player is running, which the player can join
 typedef struct {
@@ -85,31 +85,31 @@ typedef struct {
 typedef struct {
     FunfestMissionOffer entries[FUNFEST_MISSION_OFFER_MAX];
     s32 count;
-} FestMissionOffers;
+} FunfestMissionOffers;
 
-void FestMissionLogEntry_Clear(FestMissionLogEntry *entry);
-void FestMissionLogEntry_GetName(const FestMissionLogEntry *entry, StrBuf *dest);
-void FunfestMissionLog_Clear(FestMissionLog *log);
+void FunfestMissionLogEntry_Clear(FunfestMissionLogEntry *entry);
+void FunfestMissionLogEntry_GetName(const FunfestMissionLogEntry *entry, StrBuf *dest);
+void FunfestMissionLog_Clear(FunfestMissionLog *log);
 // Logs what a beacon says its player did
 void FunfestMissionLog_AddBeacon(LinkFestival *festival, const GameBeacon *beacon, u32 score, u32 mode, u32 own);
 // Logs that the player started or joined the mission
-void FestMissionLog_AddPlayer(FestMissionLog *log, GameData *gameData, u8 joined);
+void FunfestMissionLog_AddPlayer(FunfestMissionLog *log, GameData *gameData, u8 joined);
 
-void FestMissionPassPower_Clear(FestMissionPassPower *passPower);
-void FunfestMissionPassPowers_Clear(FestMissionPassPowers *passPowers);
+void FunfestMissionPassPower_Clear(FunfestMissionPassPower *passPower);
+void FunfestMissionPassPowers_Clear(FunfestMissionPassPowers *passPowers);
 // Takes the Pass Power of a beacon of type 0x32, once
-BOOL FunfestMissionPassPowers_AddBeacon(FestMissionPassPowers *passPowers, const GameBeacon *beacon);
+BOOL FunfestMissionPassPowers_AddBeacon(FunfestMissionPassPowers *passPowers, const GameBeacon *beacon);
 // The Pass Power of a log entry
-u16 FestMissionPassPower_FromLogEntry(FestMissionPassPower *passPower, const FestMissionLogEntry *entry);
+u16 FunfestMissionPassPower_FromLogEntry(FunfestMissionPassPower *passPower, const FunfestMissionLogEntry *entry);
 
 // Keeps the mission of a beacon as an offer
 void FunfestMissionOffers_AddBeacon(LinkFestival *festival, const GameBeacon *beacon);
 // Drops the offers that are running out of time
 void FunfestMissionOffers_DropExpired(LinkFestival *festival);
 // Drops the offer of a mission
-void FestMissionOffers_Remove(LinkFestival *festival, FestMissionConfig *config);
+void FunfestMissionOffers_Remove(LinkFestival *festival, FestMissionConfig *config);
 // What a log entry's value is, by its kind
-u8 FestMission_GetLogCategory(u32 kind);
+u8 FunfestMission_GetLogCategory(u32 kind);
 // Whether a beacon's mission is not a valid one
 BOOL FunfestMission_IsBeaconInvalid(LinkFestival *festival, const GameBeacon *beacon);
 

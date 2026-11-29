@@ -132,7 +132,7 @@ u32 Country_GetSubdividedCount(void) {
     return NELEMS(sSubdividedCountries);
 }
 
-u32 getSubdividedCountryArrayNum(u32 country) {
+u32 getSubdividedCountryArrayNumber(u32 country) {
     u32 i;
 
     for (i = 0; i < NELEMS(sSubdividedCountries); i++) {
@@ -154,11 +154,11 @@ u32 CountryHasProvinces(u32 country) {
     return 0;
 }
 
-u32 fetchFileNumOfDividedCountry(u32 country) {
-    return getFileNumForSubdividedRegion(getSubdividedCountryArrayNum(country));
+u32 fetchFileNumberOfDividedCountry(u32 country) {
+    return getFileNumberForSubdividedRegion(getSubdividedCountryArrayNumber(country));
 }
 
-u32 getFileNumForSubdividedRegion(u32 index) {
+u32 getFileNumberForSubdividedRegion(u32 index) {
     if (index < NELEMS(sSubdividedCountries)) {
         return sSubdividedCountries[index].messageFileId;
     }
@@ -230,7 +230,7 @@ u8 Country_GetValidRegion(u8 country, u8 region, u8 japanOnly) {
 }
 
 BOOL Country_GetRegionOrder(u32 country, const u8 **order, u32 *count) {
-    u32 index = getSubdividedCountryArrayNum(country);
+    u32 index = getSubdividedCountryArrayNumber(country);
 
     if (index == 0) {
         return FALSE;

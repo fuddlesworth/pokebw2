@@ -289,8 +289,8 @@ static ListMenuUI *MessageBGPrinter_CreateMenuFunctionPosition(FieldMsgBG *sys, 
 static u32 FieldMessageBG_GetWidestOption(FieldMsgBG *sys, ListMenuOption *options, u32 *widestIndex, u32 spacing);
 static void BmpMenuListSetup_Init(BmpMenuListHeader *header, const ListMenuRequest *request);
 
-// The yes/no menu's request, which MsgBGPrinter_CreateYesNoMenu copies and sets the menu's position and size in. It is
-// defined after the BG setup functions, where the size sort lays it out after their setups, as the ROM has it
+// The yes/no menu's request, which MessageBGPrinter_CreateYesNoMenu copies and sets the menu's position and size in. It
+// is defined after the BG setup functions, where the size sort lays it out after their setups, as the ROM has it
 static const ListMenuRequest sYesNoMenuRequest;
 
 static MessageStream *MessageBGPrinter_CreateMessageStreamColor(FieldMsgBG *sys, StrBuf *stringBuffer, BmpWin *window,
@@ -368,9 +368,9 @@ FieldMsgBG *CreateFieldMessageBGSystem(HeapID heapId, G3DCamera *camera) {
     sys->alphaBlend = TRUE;
     sys->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, sys->heapId);
     sys->queue = PrintQueue_CreateDefault(sys->heapId);
-    sys->tcbMgr = GFL_TCBExMgrCreate(sys->heapId, sys->heapId, 1, 4);
+    sys->tcbMgr = GFL_TCBExManagerCreate(sys->heapId, sys->heapId, 1, 4);
     MessageBGInput_Init(&sys->input);
-    sys->bgCharFile = GFL_ArcSysReadHeapNewLZ(ARCID_WINFRAME, 11, FALSE, heapId);
+    sys->bgCharFile = GFL_ArcSystemReadHeapNewLZ(ARCID_WINFRAME, 11, FALSE, heapId);
     NNS_G2dGetUnpackedBGCharacterData(sys->bgCharFile, &sys->charData);
     return sys;
 }
@@ -402,21 +402,21 @@ void MessageBGPrinter_Delete(FieldMsgBG *sys) {
         GFL_HeapFree(sys->bgCharFile);
     }
     if (sys->talk != NULL) {
-        TalkMsgWinSys_Free(sys->talk);
+        TalkMessageWindowSystem_Free(sys->talk);
     }
     if (sys->tcbMgr != NULL) {
-        GFL_TCBExMgrFree(sys->tcbMgr);
+        GFL_TCBExManagerFree(sys->tcbMgr);
     }
     if (sys->bg != MESSAGE_BG_NO_BG) {
-        GFL_BGSysFreeFilledChar(sys->bg, 1, 0);
-        GFL_BGSysReleaseBG(sys->bg);
+        GFL_BGSystemFreeFilledChar(sys->bg, 1, 0);
+        GFL_BGSystemReleaseBG(sys->bg);
     }
     if (sys->bg2 != MESSAGE_BG_NO_BG) {
-        GFL_BGSysReleaseBG(sys->bg2);
+        GFL_BGSystemReleaseBG(sys->bg2);
     }
     for (; i < MESSAGE_BG_PRINTER_COUNT; i++, printer++) {
         if (printer->stringBuffer != NULL) {
-            GFL_StrBufFree(printer->stringBuffer);
+            GFL_StringBufFree(printer->stringBuffer);
         }
     }
     if (sys->queue != NULL) {
@@ -430,19 +430,19 @@ void MessageBGPrinter_Delete(FieldMsgBG *sys) {
 
 void MessageBGPrinter_ReleaseBg(FieldMsgBG *sys) {
     if (sys->talk != NULL) {
-        TalkMsgWinSys_Free(sys->talk);
+        TalkMessageWindowSystem_Free(sys->talk);
         sys->talk = NULL;
     }
     if (sys->bg != MESSAGE_BG_NO_BG) {
-        GFL_BGSysFreeFilledChar(sys->bg, 1, 0);
-        GFL_BGSysReleaseBG(sys->bg);
+        GFL_BGSystemFreeFilledChar(sys->bg, 1, 0);
+        GFL_BGSystemReleaseBG(sys->bg);
         sys->bg = MESSAGE_BG_NO_BG;
     }
 }
 
 BOOL MessageBGPrinter_ReleaseSystemFrame(FieldMsgBG *sys) {
     if (sys->bg2 != MESSAGE_BG_NO_BG) {
-        GFL_BGSysReleaseBG(sys->bg2);
+        GFL_BGSystemReleaseBG(sys->bg2);
         sys->bg2 = MESSAGE_BG_NO_BG;
         return TRUE;
     }
@@ -451,7 +451,7 @@ BOOL MessageBGPrinter_ReleaseSystemFrame(FieldMsgBG *sys) {
 
 void MessageBGPrinter_SetupBgSingle(FieldMsgBG *sys) {
     if (sys->talk != NULL) {
-        TalkMsgWinSys_Free(sys->talk);
+        TalkMessageWindowSystem_Free(sys->talk);
     }
     MessageBGPrinter_InitBgOneLayer(sys);
     if (sys->vblankTcb == NULL) {
@@ -485,7 +485,7 @@ void MessageBGPrinter_Main(FieldMsgBG *sys) {
             printer->idle = PrintWindow_IsPrinted(&printer->printWindow);
         }
     }
-    GFL_TCBExMgrUpdate(sys->tcbMgr);
+    GFL_TCBExManagerUpdate(sys->tcbMgr);
     if (sys->talk != NULL) {
         TalkMessageWindowSystem_Update(sys->talk);
         TalkMessageWindow_EndUpdate(sys->talk);
@@ -498,28 +498,28 @@ void MessageBGPrinter_DrawTalkSystem(FieldMsgBG *sys) {
     }
 }
 
-void MsgBGPrinter_ClearPrintQue(FieldMsgBG *sys) {
+void MessageBGPrinter_ClearPrintQue(FieldMsgBG *sys) {
     PrintQueue_Clear(sys->queue);
 }
 
-BOOL MsgBGPrinter_IsPrintQueFinished(FieldMsgBG *sys) {
+BOOL MessageBGPrinter_IsPrintQueFinished(FieldMsgBG *sys) {
     return PrintQueue_IsEmpty(sys->queue);
 }
 
-PrintQueue *MsgBGPrinter_GetPrintQue(FieldMsgBG *sys) {
+PrintQueue *MessageBGPrinter_GetPrintQue(FieldMsgBG *sys) {
     return sys->queue;
 }
 
-Font *MsgBGPrinter_GetFont(FieldMsgBG *sys) {
+Font *MessageBGPrinter_GetFont(FieldMsgBG *sys) {
     return sys->font;
 }
 
-MsgData *MsgBGPrinter_CreateMsgData(FieldMsgBG *sys, u32 fileId) {
-    return GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, fileId, sys->heapId);
+MsgData *MessageBGPrinter_CreateMessageData(FieldMsgBG *sys, u32 fileId) {
+    return GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, fileId, sys->heapId);
 }
 
-void MsgBGPrinter_DeleteMsgData(MsgData *msgData) {
-    GFL_MsgDataFree(msgData);
+void MessageBGPrinter_DeleteMessageData(MsgData *msgData) {
+    GFL_MessageDataFree(msgData);
 }
 
 void MessageBGPrinter_RequestSystemFrame(FieldMsgBG *sys) {
@@ -541,7 +541,7 @@ static MessageBGPrinter *MessageBGPrinter_Create(FieldMsgBG *sys, MsgData *msgDa
             printer->idle = TRUE;
             printer->font = sys->font;
             printer->queue = sys->queue;
-            printer->stringBuffer = GFL_StrBufCreate(MESSAGE_BG_STRING_BUFFER_LEN, sys->heapId);
+            printer->stringBuffer = GFL_StringBufCreate(MESSAGE_BG_STRING_BUFFER_LEN, sys->heapId);
             printer->msgData = msgData;
             printer->printWindow.window = window;
             printer->printWindow.flushPending = FALSE;
@@ -554,13 +554,13 @@ static MessageBGPrinter *MessageBGPrinter_Create(FieldMsgBG *sys, MsgData *msgDa
 static void MessageBGPrinter_Free(MessageBGPrinter *printer) {
     printer->font = NULL;
     printer->queue = NULL;
-    GFL_StrBufFree(printer->stringBuffer);
+    GFL_StringBufFree(printer->stringBuffer);
     printer->stringBuffer = NULL;
     printer->msgData = NULL;
 }
 
 static void MessageBGPrinter_PrintMessage(MessageBGPrinter *printer, u16 x, u16 y, u32 messageId) {
-    GFL_MsgDataLoadStrbuf(printer->msgData, messageId, printer->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(printer->msgData, messageId, printer->stringBuffer);
     PrintWindow_PrintNoColor(&printer->printWindow, printer->queue, x, y, printer->stringBuffer, printer->font);
 }
 
@@ -582,13 +582,13 @@ static BOOL MessageBGPrinter_IsIdle(MessageBGPrinter *printer) {
 }
 
 static void MessageBGPrinter_Clear(MessageBGPrinter *printer) {
-    GFL_BitmapFill(BmpWin_GetBitmap(printer->window), MESSAGE_BG_COLOR_BG_FILL);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(printer->window));
+    GFL_BitmapFill(BmpWindow_GetBitmap(printer->window), MESSAGE_BG_COLOR_BG_FILL);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(printer->window));
 }
 
 static void MessageBGPrinter_ClearArea(MessageBGPrinter *printer, u32 x, u32 y, u32 width, u32 height) {
-    GFL_BitmapFillArea(BmpWin_GetBitmap(printer->window), x, y, width, height, MESSAGE_BG_COLOR_BG_FILL);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(printer->window));
+    GFL_BitmapFillArea(BmpWindow_GetBitmap(printer->window), x, y, width, height, MESSAGE_BG_COLOR_BG_FILL);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(printer->window));
 }
 
 static PrintQueue *MessageBGPrinter_GetQueue(MessageBGPrinter *printer) {
@@ -621,47 +621,49 @@ static MoneyWin *MoneyWindow_Create(FieldMsgBG *sys, MsgData *msgData, u16 x, u1
     return win;
 }
 
-MoneyWin *FieldMsgBG_CreateMoneyWin(FieldMsgBG *sys, MsgData *msgData, u16 x, u16 y, u16 width, u16 height) {
+MoneyWin *FieldMessageBG_CreateMoneyWindow(FieldMsgBG *sys, MsgData *msgData, u16 x, u16 y, u16 width, u16 height) {
     sys->palette = MESSAGE_BG_PLTT_BG2;
     return MoneyWindow_Create(sys, msgData, x, y, width, height, sys->palette);
 }
 
-void MsgBGPrinter_DeleteMsgWin(MoneyWin *win) {
+void MessageBGPrinter_DeleteMessageWindow(MoneyWin *win) {
     MessageBGPrinter_DeleteWindow(win->window);
     MessageBGPrinter_Free(win->printer);
     GFL_HeapFree(win);
 }
 
-void MsgBGPrinter_MsgWinPrintMsg(MoneyWin *win, u16 x, u16 y, u32 messageId) {
+void MessageBGPrinter_MessageWindowPrintMessage(MoneyWin *win, u16 x, u16 y, u32 messageId) {
     MessageBGPrinter_PrintMessage(win->printer, x, y, messageId);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(win->window));
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win->window));
 }
 
-void MsgBGPrinter_MsgWinPrintStr(MoneyWin *win, u16 x, u16 y, StrBuf *stringBuffer) {
+void MessageBGPrinter_MessageWindowPrintString(MoneyWin *win, u16 x, u16 y, StrBuf *stringBuffer) {
     MessageBGPrinter_PrintStringBuf(win->printer, x, y, stringBuffer);
 }
 
-void MsgBGPrinter_MsgWinPrintStrColorFont(MoneyWin *win, u16 x, u16 y, StrBuf *stringBuffer, u16 color, Font *font) {
+void MessageBGPrinter_MessageWindowPrintStringColorFont(MoneyWin *win, u16 x, u16 y, StrBuf *stringBuffer, u16 color,
+                                                        Font *font) {
     MessageBGPrinter_PrintColorFont(win->printer, x, y, stringBuffer, color, font);
 }
 
-BOOL MsgBGPrinter_IsMsgWinTransDone(MoneyWin *win) {
+BOOL MessageBGPrinter_IsMessageWindowTransDone(MoneyWin *win) {
     return MessageBGPrinter_IsIdle(win->printer);
 }
 
-void MsgBGPrinter_ClearMsgWin(MoneyWin *win) {
+void MessageBGPrinter_ClearMessageWindow(MoneyWin *win) {
     MessageBGPrinter_Clear(win->printer);
 }
 
-void MsgBGPrinter_FillMsgWin(MoneyWin *win, u32 x, u32 y, u32 width, u32 height) {
+void MessageBGPrinter_FillMessageWindow(MoneyWin *win, u32 x, u32 y, u32 width, u32 height) {
     MessageBGPrinter_ClearArea(win->printer, x, y, width, height);
 }
 
-BmpWin *MsgBGPrinter_GetMsgWinBmpWin(MoneyWin *win) {
+BmpWin *MessageBGPrinter_GetMessageWindowBmpWindow(MoneyWin *win) {
     return win->window;
 }
 
-MoneyWin *MsgBGPrinter_CreateInfoMsgWin(FieldMsgBG *sys, MsgData *msgData, u16 x, u16 y, u16 width, u16 height) {
+MoneyWin *MessageBGPrinter_CreateInfoMessageWindow(FieldMsgBG *sys, MsgData *msgData, u16 x, u16 y, u16 width,
+                                                   u16 height) {
     MoneyWin *win;
 
     sys->palette = MESSAGE_BG_PLTT_BG2;
@@ -674,17 +676,17 @@ MoneyWin *MsgBGPrinter_CreateInfoMsgWin(FieldMsgBG *sys, MsgData *msgData, u16 x
     return win;
 }
 
-void MsgBGPrinter_DeleteInfoMsgWin(MoneyWin *win) {
+void MessageBGPrinter_DeleteInfoMessageWindow(MoneyWin *win) {
     MessageBGPrinter_DeleteSystemFrameWindow(win->window);
     MessageBGPrinter_Free(win->printer);
     GFL_HeapFree(win);
 }
 
-void MsgBGPrinter_InfoMsgWinPrintStr(MoneyWin *win, u16 x, u16 y, StrBuf *stringBuffer) {
+void MessageBGPrinter_InfoMessageWindowPrintString(MoneyWin *win, u16 x, u16 y, StrBuf *stringBuffer) {
     MessageBGPrinter_PrintStringBuf(win->printer, x + 8, y, stringBuffer);
 }
 
-void MsgBGPrinter_ClearInfoMsgWin(MoneyWin *win) {
+void MessageBGPrinter_ClearInfoMessageWindow(MoneyWin *win) {
     MessageBGPrinter_Clear(win->printer);
 }
 
@@ -726,10 +728,10 @@ static ListMenuUI *ListMenuUI_CreateCore(FieldMsgBG *sys, const ListMenuRequest 
     return menu;
 }
 
-ListMenuUI *MsgBGPrinter_CreateMenuFuncCallback(FieldMsgBG *sys, const ListMenuRequest *request,
-                                                ListMenuOption *options, u16 listTop, u16 cursorRow,
-                                                BmpMenuListCursorCallback cursorCallback,
-                                                BmpMenuListPrintCallback printCallback, void *work) {
+ListMenuUI *MessageBGPrinter_CreateMenuFunctionCallback(FieldMsgBG *sys, const ListMenuRequest *request,
+                                                        ListMenuOption *options, u16 listTop, u16 cursorRow,
+                                                        BmpMenuListCursorCallback cursorCallback,
+                                                        BmpMenuListPrintCallback printCallback, void *work) {
     sys->palette = MESSAGE_BG_PLTT_BG2;
     return ListMenuUI_CreateCore(sys, request, options, listTop, cursorRow, sys->palette, cursorCallback, printCallback,
                                  work);
@@ -737,11 +739,12 @@ ListMenuUI *MsgBGPrinter_CreateMenuFuncCallback(FieldMsgBG *sys, const ListMenuR
 
 static ListMenuUI *MessageBGPrinter_CreateMenuFunctionPosition(FieldMsgBG *sys, const ListMenuRequest *request,
                                                                ListMenuOption *options, u16 listTop, u16 cursorRow) {
-    return MsgBGPrinter_CreateMenuFuncCallback(sys, request, options, listTop, cursorRow, NULL, request->printCallback,
-                                               NULL);
+    return MessageBGPrinter_CreateMenuFunctionCallback(sys, request, options, listTop, cursorRow, NULL,
+                                                       request->printCallback, NULL);
 }
 
-ListMenuUI *MsgBGPrinter_CreateMenuFunc(FieldMsgBG *sys, const ListMenuRequest *request, ListMenuOption *options) {
+ListMenuUI *MessageBGPrinter_CreateMenuFunction(FieldMsgBG *sys, const ListMenuRequest *request,
+                                                ListMenuOption *options) {
     return MessageBGPrinter_CreateMenuFunctionPosition(sys, request, options, 0, 0);
 }
 
@@ -757,7 +760,7 @@ ListMenuUI *ListMenuUI_Create(FieldMsgBG *sys, ListMenuRequest *request, ListMen
     return menu;
 }
 
-void MsgBGPrinter_DeleteMenuFunc(ListMenuUI *menu) {
+void MessageBGPrinter_DeleteMenuFunction(ListMenuUI *menu) {
     BmpMenuList_Free(menu->list, NULL, NULL);
     ListMenuCore_FreeOptionList(menu->options);
     MessageBGPrinter_DeleteWindow(menu->window);
@@ -768,7 +771,7 @@ void MsgBGPrinter_DeleteMenuFunc(ListMenuUI *menu) {
 s32 ListMenuUI_Update(ListMenuUI *menu) {
     s32 result;
 
-    if (!MsgBGPrinter_IsPrintQueFinished(menu->sys)) {
+    if (!MessageBGPrinter_IsPrintQueFinished(menu->sys)) {
         return BMPMENULIST_NULL;
     }
     result = BmpMenuList_Update(menu->list);
@@ -781,7 +784,7 @@ s32 ListMenuUI_Update(ListMenuUI *menu) {
     return result;
 }
 
-void MsgBGPrinter_RewriteMenuFunc(ListMenuUI *menu) {
+void MessageBGPrinter_RewriteMenuFunction(ListMenuUI *menu) {
     BmpMenuList_Redraw(menu->list);
 }
 
@@ -789,23 +792,23 @@ ListMenuOption *InitListMenuOptionHeap(u32 count, HeapID heapId) {
     return ListMenuCore_CreateOptionList(count, heapId);
 }
 
-ListMenuOption *MsgBGPrinter_CreateMenuItemsFromTable(const ListMenuRow *rows, s32 count, MsgData *msgData,
-                                                      HeapID heapId) {
+ListMenuOption *MessageBGPrinter_CreateMenuItemsFromTable(const ListMenuRow *rows, s32 count, MsgData *msgData,
+                                                          HeapID heapId) {
     ListMenuOption *options = InitListMenuOptionHeap(count, heapId);
     s32 i;
 
     for (i = 0; i < count; i++) {
-        ListMenuCore_AppendMsgOption(options, msgData, rows[i].messageId, rows[i].value, heapId);
+        ListMenuCore_AppendMessageOption(options, msgData, rows[i].messageId, rows[i].value, heapId);
     }
     return options;
 }
 
 void AppendListMenuOption(ListMenuOption *options, StrBuf *text, u32 value, HeapID heapId) {
-    ListMenuCore_AppendStrBufOption(options, text, value, heapId);
+    ListMenuCore_AppendStringBufOption(options, text, value, heapId);
 }
 
-void MsgBGPrinter_DeleteMenuItems(ListMenuOption *options) {
-    ListMenuCore_FreeStrBufs(options);
+void MessageBGPrinter_DeleteMenuItems(ListMenuOption *options) {
+    ListMenuCore_FreeStringBufs(options);
 }
 
 static u32 FieldMessageBG_GetWidestOption(FieldMsgBG *sys, ListMenuOption *options, u32 *widestIndex, u32 spacing) {
@@ -872,8 +875,8 @@ void ListMenuRequest_Set(ListMenuRequest *request, u16 count, u16 x, u16 y, u16 
     request->height = height;
 }
 
-void MsgBGPrinter_DrawMenuFuncFrame(ListMenuUI *menu) {
-    BmpWin_DrawFrame(menu->window, WINFRAME_TRANSFER_NOW, MESSAGE_BG_CHAR_FRAME, MESSAGE_BG_PLTT_BG2_FRAME);
+void MessageBGPrinter_DrawMenuFunctionFrame(ListMenuUI *menu) {
+    BmpWindow_DrawFrame(menu->window, WINFRAME_TRANSFER_NOW, MESSAGE_BG_CHAR_FRAME, MESSAGE_BG_PLTT_BG2_FRAME);
 }
 
 static void BmpMenuListSetup_Init(BmpMenuListHeader *header, const ListMenuRequest *request) {
@@ -896,28 +899,29 @@ static void BmpMenuListSetup_Init(BmpMenuListHeader *header, const ListMenuReque
     header->wait = 20;
 }
 
-ListMenuUI *MsgBGPrinter_CreateYesNoMenu(FieldMsgBG *sys, u32 cursorRow) {
+ListMenuUI *MessageBGPrinter_CreateYesNoMenu(FieldMsgBG *sys, u32 cursorRow) {
     ListMenuRequest request = sYesNoMenuRequest;
-    ListMenuRow rows[2] = { { YesNo_Text_Yes, { MSGBG_YES_NO_YES } }, { YesNo_Text_No, { MSGBG_YES_NO_NO } } };
-    MsgData *msgData = MsgBGPrinter_CreateMsgData(sys, TEXT_BANK_YES_NO);
-    ListMenuOption *options = MsgBGPrinter_CreateMenuItemsFromTable(rows, 2, msgData, sys->heapId);
+    ListMenuRow rows[2] = { { YesNo_Text_Yes, { MESSAGE_BG_YES_NO_YES } },
+                            { YesNo_Text_No, { MESSAGE_BG_YES_NO_NUMBER } } };
+    MsgData *msgData = MessageBGPrinter_CreateMessageData(sys, TEXT_BANK_YES_NO);
+    ListMenuOption *options = MessageBGPrinter_CreateMenuItemsFromTable(rows, 2, msgData, sys->heapId);
     ListMenuUI *menu;
 
-    GFL_MsgDataFree(msgData);
+    GFL_MessageDataFree(msgData);
     ListMenuRequest_Set(&request, 2, 24, 10, 7, 4);
     menu = ListMenuUI_CreateCore(sys, &request, options, 0, cursorRow, sys->palette, NULL, NULL, NULL);
     BmpMenuList_SetCancelDisabled(menu->list, FALSE);
     return menu;
 }
 
-u32 MsgBGPrinter_YesNoMenuMain(ListMenuUI *menu) {
+u32 MessageBGPrinter_YesNoMenuMain(ListMenuUI *menu) {
     s32 result = ListMenuUI_Update(menu);
 
     if (result == BMPMENULIST_NULL) {
-        return MSGBG_YES_NO_WAITING;
+        return MESSAGE_BG_YES_NO_WAITING;
     }
     if (result == BMPMENULIST_CANCEL) {
-        return MSGBG_YES_NO_NO;
+        return MESSAGE_BG_YES_NO_NUMBER;
     }
     return result;
 }
@@ -938,10 +942,10 @@ static MessageStream *MessageBGPrinter_CreateMessageStreamColor(FieldMsgBG *sys,
 static BOOL MessageBGPrinter_MessageStreamCallback(u32 event) {
     switch (event) {
     case MESSAGE_BG_EVENT_KNOCK:
-        GFL_SndSEPlay(SEQ_SE_KON);
+        GFL_SoundSEPlay(SEQ_SE_KON);
         break;
     case MESSAGE_BG_EVENT_WAIT_SOUND:
-        return GFL_SndPlayerIsActiveAny();
+        return GFL_SoundPlayerIsActiveAny();
     }
     return FALSE;
 }
@@ -970,7 +974,7 @@ static u32 MessageStream_Update(MessageStream *stream) {
     case PRINT_STREAM_PAUSED:
         if (MessageBGPrinter_KeyWaitCheckAdvance(&stream->sys->input, PrintStream_GetPageMode(stream->stream))) {
             if (!MessageBGInput_GetAutoAdvance(&stream->sys->input)) {
-                GFL_SndSEPlay(SEQ_SE_MESSAGE);
+                GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             }
             PrintStream_Continue(stream->stream);
             state = PRINT_STREAM_RUNNING;
@@ -993,14 +997,14 @@ static FieldMsgWin *MessageBGPrinter_CreateSystemWindow(FieldMsgBG *sys, MsgData
     win->sys = sys;
     win->msgData = msgData;
     win->window = FieldMessageBG_CreateBmpWindow(sys->bg2, sys->heapId, x, y, width, height, sys->palette);
-    win->stringBuffer = GFL_StrBufCreate(MESSAGE_BG_STRING_BUFFER_LEN, sys->heapId);
+    win->stringBuffer = GFL_StringBufCreate(MESSAGE_BG_STRING_BUFFER_LEN, sys->heapId);
     MessageBGCursor_Init(&win->cursor, sys);
     MessageBGPrinter_LoadMenuGraphicsLower(sys->heapId);
     setAlphaBlend(sys->alphaBlend);
     return win;
 }
 
-void MsgBGPrinter_DeleteSysWin(FieldMsgWin *win) {
+void MessageBGPrinter_DeleteSystemWindow(FieldMsgWin *win) {
     MessageBGPrinter_DeleteWindow(win->window);
     if (win->stream != NULL) {
         MessageStream_Free(win->stream);
@@ -1008,21 +1012,21 @@ void MsgBGPrinter_DeleteSysWin(FieldMsgWin *win) {
     if (win->printer != NULL) {
         MessageBGPrinter_Free(win->printer);
     }
-    GFL_StrBufFree(win->stringBuffer);
+    GFL_StringBufFree(win->stringBuffer);
     MessageBGCursor_Free(&win->cursor);
     GFL_HeapFree(win);
 }
 
-void MsgBGPrinter_SysWinPrintMsg(FieldMsgWin *win, u16 x, u16 y, u32 messageId) {
+void MessageBGPrinter_SystemWindowPrintMessage(FieldMsgWin *win, u16 x, u16 y, u32 messageId) {
     if (win->stream != NULL) {
         MessageStream_Free(win->stream);
     }
-    GFL_MsgDataLoadStrbuf(win->msgData, messageId, win->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(win->msgData, messageId, win->stringBuffer);
     win->stream = MessageBGPrinter_CreateMessageStream(win->sys, win->stringBuffer, win->window, x, y,
                                                        MessageBGInput_GetTextWait(&win->sys->input));
 }
 
-void MsgBGPrinter_SysWinPrintStr(FieldMsgWin *win, u16 x, u16 y, StrBuf *stringBuffer) {
+void MessageBGPrinter_SystemWindowPrintString(FieldMsgWin *win, u16 x, u16 y, StrBuf *stringBuffer) {
     if (win->stream != NULL) {
         MessageStream_Free(win->stream);
     }
@@ -1030,7 +1034,7 @@ void MsgBGPrinter_SysWinPrintStr(FieldMsgWin *win, u16 x, u16 y, StrBuf *stringB
                                                        MessageBGInput_GetTextWait(&win->sys->input));
 }
 
-BOOL MsgBGPrinter_SysWinMain(FieldMsgWin *win) {
+BOOL MessageBGPrinter_SystemWindowMain(FieldMsgWin *win) {
     u32 state = MessageStream_Update(win->stream);
 
     GCTX_HIDGetPressedKeys();
@@ -1038,14 +1042,14 @@ BOOL MsgBGPrinter_SysWinMain(FieldMsgWin *win) {
     switch (state) {
     case PRINT_STREAM_RUNNING:
         if (MessageBGCursor_IsShown(&win->cursor) == TRUE) {
-            MessageBGCursor_Clear(&win->cursor, BmpWin_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
-            BmpWin_FlushChar(win->window);
+            MessageBGCursor_Clear(&win->cursor, BmpWindow_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
+            BmpWindow_FlushChar(win->window);
         }
         break;
     case PRINT_STREAM_PAUSED:
         if (!MessageBGInput_GetAutoAdvance(&win->sys->input)) {
-            MsgBGPrinter_AnimateCursor(&win->cursor, BmpWin_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
-            BmpWin_FlushChar(win->window);
+            MessageBGPrinter_AnimateCursor(&win->cursor, BmpWindow_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
+            BmpWindow_FlushChar(win->window);
         }
         break;
     case PRINT_STREAM_DONE:
@@ -1054,20 +1058,20 @@ BOOL MsgBGPrinter_SysWinMain(FieldMsgWin *win) {
     return FALSE;
 }
 
-FieldMsgWin *MsgBGPrinter_CreateBottomSysWin(FieldMsgBG *sys, MsgData *msgData) {
+FieldMsgWin *MessageBGPrinter_CreateBottomSystemWindow(FieldMsgBG *sys, MsgData *msgData) {
     return MessageBGPrinter_CreateSystemWindow(sys, msgData, 1, 19, 30, 4);
 }
 
-void MsgBGPrinter_ClearSysWin(FieldMsgWin *win) {
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), MESSAGE_BG_COLOR_BG_FILL);
-    GFL_BGSysLoadScr(win->sys->bg);
+void MessageBGPrinter_ClearSystemWindow(FieldMsgWin *win) {
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), MESSAGE_BG_COLOR_BG_FILL);
+    GFL_BGSystemLoadScript(win->sys->bg);
 }
 
 BmpWin *MessageBGPrinter_GetSystemWindowBmpWindow(FieldMsgWin *win) {
     return win->window;
 }
 
-FieldMsgWin *MsgBGPrinter_CreateInfoSysWin(FieldMsgBG *sys, MsgData *msgData, u32 y) {
+FieldMsgWin *MessageBGPrinter_CreateInfoSystemWindow(FieldMsgBG *sys, MsgData *msgData, u32 y) {
     FieldMsgWin *win;
 
     sys->palette = MESSAGE_BG_PLTT_BG2;
@@ -1076,14 +1080,14 @@ FieldMsgWin *MsgBGPrinter_CreateInfoSysWin(FieldMsgBG *sys, MsgData *msgData, u3
     win->sys = sys;
     win->msgData = msgData;
     win->window = MessageBGPrinter_CreateSystemFrameWindow(1, y, 30, 4, sys->heapId);
-    win->stringBuffer = GFL_StrBufCreate(MESSAGE_BG_STRING_BUFFER_LEN, sys->heapId);
+    win->stringBuffer = GFL_StringBufCreate(MESSAGE_BG_STRING_BUFFER_LEN, sys->heapId);
     MessageBGCursor_Init(&win->cursor, sys);
     MessageBGPrinter_LoadMenuGraphicsLower(sys->heapId);
     setAlphaBlend(sys->alphaBlend);
     return win;
 }
 
-void MsgBGPrinter_DeleteInfoSysWin(FieldMsgWin *win) {
+void MessageBGPrinter_DeleteInfoSystemWindow(FieldMsgWin *win) {
     MessageBGPrinter_DeleteSystemFrameWindow(win->window);
     if (win->stream != NULL) {
         MessageStream_Free(win->stream);
@@ -1091,16 +1095,16 @@ void MsgBGPrinter_DeleteInfoSysWin(FieldMsgWin *win) {
     if (win->printer != NULL) {
         MessageBGPrinter_Free(win->printer);
     }
-    GFL_StrBufFree(win->stringBuffer);
+    GFL_StringBufFree(win->stringBuffer);
     MessageBGCursor_Free(&win->cursor);
     GFL_HeapFree(win);
 }
 
-void MsgBGPrinter_InfoSysWinPrintMsg(FieldMsgWin *win, u16 x, u16 y, u32 messageId) {
+void MessageBGPrinter_InfoSystemWindowPrintMessage(FieldMsgWin *win, u16 x, u16 y, u32 messageId) {
     if (win->stream != NULL) {
         MessageStream_Free(win->stream);
     }
-    GFL_MsgDataLoadStrbuf(win->msgData, messageId, win->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(win->msgData, messageId, win->stringBuffer);
     win->stream = MessageBGPrinter_CreateMessageStream(win->sys, win->stringBuffer, win->window, x + 8, y,
                                                        MessageBGInput_GetTextWait(&win->sys->input));
 }
@@ -1113,7 +1117,7 @@ void MessageBGPrinter_InfoSystemWindowPrintString(FieldMsgWin *win, u16 x, u16 y
                                                        MessageBGInput_GetTextWait(&win->sys->input));
 }
 
-BOOL MsgBGPrinter_InfoSysWinMain(FieldMsgWin *win) {
+BOOL MessageBGPrinter_InfoSystemWindowMain(FieldMsgWin *win) {
     u32 state = MessageStream_Update(win->stream);
 
     GCTX_HIDGetPressedKeys();
@@ -1121,14 +1125,14 @@ BOOL MsgBGPrinter_InfoSysWinMain(FieldMsgWin *win) {
     switch (state) {
     case PRINT_STREAM_RUNNING:
         if (MessageBGCursor_IsShown(&win->cursor) == TRUE) {
-            MessageBGCursor_Clear(&win->cursor, BmpWin_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
-            BmpWin_FlushChar(win->window);
+            MessageBGCursor_Clear(&win->cursor, BmpWindow_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
+            BmpWindow_FlushChar(win->window);
         }
         break;
     case PRINT_STREAM_PAUSED:
         if (!MessageBGInput_GetAutoAdvance(&win->sys->input)) {
-            MsgBGPrinter_AnimateCursor(&win->cursor, BmpWin_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
-            BmpWin_FlushChar(win->window);
+            MessageBGPrinter_AnimateCursor(&win->cursor, BmpWindow_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
+            BmpWindow_FlushChar(win->window);
         }
         break;
     case PRINT_STREAM_DONE:
@@ -1139,14 +1143,14 @@ BOOL MsgBGPrinter_InfoSysWinMain(FieldMsgWin *win) {
 
 void MessageBGPrinter_SystemWindowDrawCursor(FieldMsgWin *win) {
     if (!MessageBGInput_GetAutoAdvance(&win->sys->input)) {
-        MsgBGPrinter_AnimateCursor(&win->cursor, BmpWin_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
-        BmpWin_FlushChar(win->window);
+        MessageBGPrinter_AnimateCursor(&win->cursor, BmpWindow_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
+        BmpWindow_FlushChar(win->window);
     }
 }
 
 void MessageBGPrinter_ClearInfoSystemWindow(FieldMsgWin *win) {
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), MESSAGE_BG_COLOR_BG_FILL);
-    GFL_BGSysLoadScr(win->sys->bg);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), MESSAGE_BG_COLOR_BG_FILL);
+    GFL_BGSystemLoadScript(win->sys->bg);
 }
 
 void MessageBGPrinter_InfoSystemWindowPrintStringNow(FieldMsgWin *win, u16 x, u16 y, StrBuf *stringBuffer) {
@@ -1190,12 +1194,12 @@ static void ActorMessageWindow_Create(FieldMsgBG *sys, ActorMsgWin *win, u32 typ
     MessageBGCursor_Init(&win->cursor, sys);
     if (frameType == TALKMSG_WINDOW_FRAME_SPIKY) {
         win->shake = 8;
-        GFL_SndSEPlay(SEQ_SE_SYS_58);
+        GFL_SoundSEPlay(SEQ_SE_SYS_58);
     }
 }
 
-ActorMsgWin *ActorMsgWin_CheckAndCreate(FieldMsgBG *sys, s32 type, const VecFx32 *pos, StrBuf *stringBuffer,
-                                        u32 frameType, u32 tail) {
+ActorMsgWin *ActorMessageWindow_CheckAndCreate(FieldMsgBG *sys, s32 type, const VecFx32 *pos, StrBuf *stringBuffer,
+                                               u32 frameType, u32 tail) {
     if (type < ACTOR_MESSAGE_WIN_COUNT) {
         ActorMsgWin *win = &sys->actorWins[type];
 
@@ -1207,15 +1211,15 @@ ActorMsgWin *ActorMsgWin_CheckAndCreate(FieldMsgBG *sys, s32 type, const VecFx32
     return NULL;
 }
 
-void MsgBGPrinter_DeleteTalkWin(ActorMsgWin *win) {
+void MessageBGPrinter_DeleteTalkWindow(ActorMsgWin *win) {
     if (win->stringBuffer != NULL) {
-        GFL_StrBufFree(win->stringBuffer);
+        GFL_StringBufFree(win->stringBuffer);
     }
     MessageBGCursor_Free(&win->cursor);
     TalkMessageWindow_Close(win->talk, win->type);
 }
 
-BOOL MsgBGPrinter_WaitTalkWinClose(ActorMsgWin *win) {
+BOOL MessageBGPrinter_WaitTalkWindowClose(ActorMsgWin *win) {
     if (TalkMessageWindow_IsWindowFree(win->talk, win->type)) {
         MI_CpuFill8(win, 0, sizeof(ActorMsgWin));
         return TRUE;
@@ -1225,7 +1229,7 @@ BOOL MsgBGPrinter_WaitTalkWinClose(ActorMsgWin *win) {
 
 void MessageBGPrinter_ClearTalkWindow(ActorMsgWin *win) {
     if (win->stringBuffer != NULL) {
-        GFL_StrBufFree(win->stringBuffer);
+        GFL_StringBufFree(win->stringBuffer);
     }
     TalkMessageWindow_Release(win->talk, win->type);
     MessageBGCursor_Free(&win->cursor);
@@ -1235,13 +1239,13 @@ void MessageBGPrinter_ClearTalkWindow(ActorMsgWin *win) {
 void MessageBGPrinter_TalkWindowPrintString(ActorMsgWin *actorWindow, StrBuf *stringBuffer) {
     BmpWin *win = TalkMessageWindow_GetBmpWindow(actorWindow->talk, actorWindow->type);
 
-    GFL_BitmapFill(BmpWin_GetBitmap(win), MESSAGE_BG_COLOR_BG_FILL);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win), MESSAGE_BG_COLOR_BG_FILL);
     TalkMessageWindow_Reprint(actorWindow->talk, actorWindow->type, stringBuffer,
                               MessageBGInput_GetTextWait(&actorWindow->sys->input));
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(win));
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
 }
 
-BOOL MsgBGPrinter_TalkWinMain(ActorMsgWin *actorWindow) {
+BOOL MessageBGPrinter_TalkWindowMain(ActorMsgWin *actorWindow) {
     BmpWin *win;
     GFLBitmap *bitmap;
     PrintStream *stream;
@@ -1252,7 +1256,7 @@ BOOL MsgBGPrinter_TalkWinMain(ActorMsgWin *actorWindow) {
     }
     stream = TalkMessageWindow_GetPrintStream(actorWindow->talk, actorWindow->type);
     state = PrintStream_GetState(stream);
-    GFL_BGSysMoveBG(MESSAGE_BG_BG, BG_MOVE_SET_Y, actorWindow->shake);
+    GFL_BGSystemMoveBG(MESSAGE_BG_BG, BG_MOVE_SET_Y, actorWindow->shake);
     if (actorWindow->shake < 0) {
         actorWindow->shake += 2;
         if (actorWindow->shake > 0) {
@@ -1264,8 +1268,8 @@ BOOL MsgBGPrinter_TalkWinMain(ActorMsgWin *actorWindow) {
     case PRINT_STREAM_RUNNING:
         if (MessageBGCursor_IsShown(&actorWindow->cursor) == TRUE) {
             win = TalkMessageWindow_GetBmpWindow(actorWindow->talk, actorWindow->type);
-            MessageBGCursor_Clear(&actorWindow->cursor, BmpWin_GetBitmap(win), MESSAGE_BG_COLOR_BG);
-            BmpWin_FlushChar(win);
+            MessageBGCursor_Clear(&actorWindow->cursor, BmpWindow_GetBitmap(win), MESSAGE_BG_COLOR_BG);
+            BmpWindow_FlushChar(win);
         }
         if (MessageBGPrinter_KeyWaitCheckSkip(&actorWindow->sys->input)) {
             MessageBGPrinter_StreamSetSpeed(stream, TRUE);
@@ -1275,24 +1279,24 @@ BOOL MsgBGPrinter_TalkWinMain(ActorMsgWin *actorWindow) {
         break;
     case PRINT_STREAM_PAUSED:
         win = TalkMessageWindow_GetBmpWindow(actorWindow->talk, actorWindow->type);
-        bitmap = BmpWin_GetBitmap(win);
+        bitmap = BmpWindow_GetBitmap(win);
         if (MessageBGInput_GetAutoAdvance(&actorWindow->sys->input) == FALSE) {
-            MsgBGPrinter_AnimateCursor(&actorWindow->cursor, bitmap, MESSAGE_BG_COLOR_BG);
+            MessageBGPrinter_AnimateCursor(&actorWindow->cursor, bitmap, MESSAGE_BG_COLOR_BG);
         }
         if (MessageBGPrinter_KeyWaitCheckAdvance(&actorWindow->sys->input, PrintStream_GetPageMode(stream))) {
             if (MessageBGInput_GetAutoAdvance(&actorWindow->sys->input) == FALSE) {
-                GFL_SndSEPlay(SEQ_SE_MESSAGE);
+                GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             }
             PrintStream_Continue(stream);
             MessageBGCursor_Clear(&actorWindow->cursor, bitmap, MESSAGE_BG_COLOR_BG);
             MessageBGPrinter_StreamSetSpeed(stream, FALSE);
         }
-        BmpWin_FlushChar(win);
+        BmpWindow_FlushChar(win);
         break;
     case PRINT_STREAM_DONE:
         if (actorWindow->shake != 0) {
             actorWindow->shake = 0;
-            GFL_BGSysMoveBG(MESSAGE_BG_BG, BG_MOVE_SET_Y, actorWindow->shake);
+            GFL_BGSystemMoveBG(MESSAGE_BG_BG, BG_MOVE_SET_Y, actorWindow->shake);
         }
         return TRUE;
     }
@@ -1304,8 +1308,8 @@ void MessageBGPrinter_TalkWindowDrawCursor(ActorMsgWin *actorWindow) {
 
     if (MessageBGInput_GetAutoAdvance(&actorWindow->sys->input) == FALSE) {
         win = TalkMessageWindow_GetBmpWindow(actorWindow->talk, actorWindow->type);
-        MsgBGPrinter_AnimateCursor(&actorWindow->cursor, BmpWin_GetBitmap(win), MESSAGE_BG_COLOR_BG);
-        BmpWin_FlushChar(win);
+        MessageBGPrinter_AnimateCursor(&actorWindow->cursor, BmpWindow_GetBitmap(win), MESSAGE_BG_COLOR_BG);
+        BmpWindow_FlushChar(win);
     }
 }
 
@@ -1319,13 +1323,13 @@ static void MessageBGPrinter_SetupPlainWindow(FieldMsgBG *sys, InfoMsgWin *win, 
     MessageBGCursor_Init(&win->cursor, sys);
 }
 
-InfoMsgWin *MsgBGPrinter_CreatePlainWin(FieldMsgBG *sys, MsgData *msgData, u32 frameType, u16 x, u16 y, u16 width,
-                                        u16 height) {
+InfoMsgWin *MessageBGPrinter_CreatePlainWindow(FieldMsgBG *sys, MsgData *msgData, u32 frameType, u16 x, u16 y,
+                                               u16 width, u16 height) {
     InfoMsgWin *win = GFL_HeapAllocate(sys->heapId, sizeof(InfoMsgWin), TRUE, "field_msgbg.c", 3276);
 
     win->sys = sys;
     win->msgData = msgData;
-    win->stringBuffer = GFL_StrBufCreate(MESSAGE_BG_STRING_BUFFER_LEN, sys->heapId);
+    win->stringBuffer = GFL_StringBufCreate(MESSAGE_BG_STRING_BUFFER_LEN, sys->heapId);
     MessageBGPrinter_SetupPlainWindow(sys, win, x, y, width, height, frameType);
     if (frameType == TALKMSG_WINDOW_FRAME_SPIKY) {
         win->shake = 8;
@@ -1333,7 +1337,7 @@ InfoMsgWin *MsgBGPrinter_CreatePlainWin(FieldMsgBG *sys, MsgData *msgData, u32 f
     return win;
 }
 
-void MsgBGPrinter_DeletePlainWin(InfoMsgWin *win) {
+void MessageBGPrinter_DeletePlainWindow(InfoMsgWin *win) {
     if (win->stream != NULL) {
         MessageStream_Free(win->stream);
     }
@@ -1341,23 +1345,23 @@ void MsgBGPrinter_DeletePlainWin(InfoMsgWin *win) {
         MessageBGPrinter_Free(win->printer);
     }
     if (win->stringBuffer != NULL) {
-        GFL_StrBufFree(win->stringBuffer);
+        GFL_StringBufFree(win->stringBuffer);
     }
     TalkMessageWindow_DeleteFrameWindow(win->talk, win->window);
     MessageBGCursor_Free(&win->cursor);
     GFL_HeapFree(win);
 }
 
-void MsgBGPrinter_ClearPlainWin(InfoMsgWin *win) {
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), MESSAGE_BG_COLOR_BG_FILL);
-    GFL_BGSysLoadScr(win->sys->bg);
+void MessageBGPrinter_ClearPlainWindow(InfoMsgWin *win) {
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), MESSAGE_BG_COLOR_BG_FILL);
+    GFL_BGSystemLoadScript(win->sys->bg);
 }
 
-void MsgBGPrinter_OpenPlainWin(InfoMsgWin *win) {
-    TalkMsgWin_ClearWindowFrame(win->talk, win->window);
+void MessageBGPrinter_OpenPlainWindow(InfoMsgWin *win) {
+    TalkMessageWindow_ClearWindowFrame(win->talk, win->window);
 }
 
-void MsgBGPrinter_PlainWinPrintMsg(InfoMsgWin *win, u16 x, u16 y, u32 messageId) {
+void MessageBGPrinter_PlainWindowPrintMessage(InfoMsgWin *win, u16 x, u16 y, u32 messageId) {
     if (win->printer != NULL) {
         MessageBGPrinter_Free(win->printer);
     }
@@ -1365,7 +1369,7 @@ void MsgBGPrinter_PlainWinPrintMsg(InfoMsgWin *win, u16 x, u16 y, u32 messageId)
     MessageBGPrinter_PrintMessage(win->printer, x, y, messageId);
 }
 
-void MsgBGPrinter_PlainWinPrintStr(InfoMsgWin *win, u16 x, u16 y, StrBuf *stringBuffer) {
+void MessageBGPrinter_PlainWindowPrintString(InfoMsgWin *win, u16 x, u16 y, StrBuf *stringBuffer) {
     if (win->printer != NULL) {
         MessageBGPrinter_Free(win->printer);
     }
@@ -1373,7 +1377,7 @@ void MsgBGPrinter_PlainWinPrintStr(InfoMsgWin *win, u16 x, u16 y, StrBuf *string
     MessageBGPrinter_PrintStringBuf(win->printer, x, y, stringBuffer);
 }
 
-void MsgBGPrinter_PlainWinPrintStrColor(InfoMsgWin *win, u16 x, u16 y, StrBuf *stringBuffer, u16 color) {
+void MessageBGPrinter_PlainWindowPrintStringColor(InfoMsgWin *win, u16 x, u16 y, StrBuf *stringBuffer, u16 color) {
     if (win->printer != NULL) {
         MessageBGPrinter_Free(win->printer);
     }
@@ -1381,7 +1385,7 @@ void MsgBGPrinter_PlainWinPrintStrColor(InfoMsgWin *win, u16 x, u16 y, StrBuf *s
     MessageBGPrinter_PrintColor(win->printer, x, y, stringBuffer, color);
 }
 
-void MsgBGPrinter_PlainWinPrintStream(InfoMsgWin *win, u16 x, u16 y, StrBuf *stringBuffer) {
+void MessageBGPrinter_PlainWindowPrintStream(InfoMsgWin *win, u16 x, u16 y, StrBuf *stringBuffer) {
     if (win->stream != NULL) {
         MessageStream_Free(win->stream);
     }
@@ -1389,14 +1393,14 @@ void MsgBGPrinter_PlainWinPrintStream(InfoMsgWin *win, u16 x, u16 y, StrBuf *str
                                                        MessageBGInput_GetTextWait(&win->sys->input));
 }
 
-BOOL MsgBGPrinter_PlainWinMain(InfoMsgWin *win) {
+BOOL MessageBGPrinter_PlainWindowMain(InfoMsgWin *win) {
     u32 result;
 
     GCTX_HIDGetPressedKeys();
     GCTX_HIDGetHeldKeys();
     result = MessageStream_Update(win->stream);
     win->state = PrintStream_GetState(win->stream->stream);
-    GFL_BGSysMoveBG(MESSAGE_BG_BG, BG_MOVE_SET_Y, win->shake);
+    GFL_BGSystemMoveBG(MESSAGE_BG_BG, BG_MOVE_SET_Y, win->shake);
     if (win->shake < 0) {
         win->shake += 2;
         if (win->shake > 0) {
@@ -1407,20 +1411,20 @@ BOOL MsgBGPrinter_PlainWinMain(InfoMsgWin *win) {
     switch (result) {
     case PRINT_STREAM_RUNNING:
         if (MessageBGCursor_IsShown(&win->cursor) == TRUE) {
-            MessageBGCursor_Clear(&win->cursor, BmpWin_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
-            BmpWin_FlushChar(win->window);
+            MessageBGCursor_Clear(&win->cursor, BmpWindow_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
+            BmpWindow_FlushChar(win->window);
         }
         break;
     case PRINT_STREAM_PAUSED:
         if (MessageBGInput_GetAutoAdvance(&win->sys->input) == FALSE) {
-            MsgBGPrinter_AnimateCursor(&win->cursor, BmpWin_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
-            BmpWin_FlushChar(win->window);
+            MessageBGPrinter_AnimateCursor(&win->cursor, BmpWindow_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
+            BmpWindow_FlushChar(win->window);
         }
         break;
     case PRINT_STREAM_DONE:
         if (win->shake != 0) {
             win->shake = 0;
-            GFL_BGSysMoveBG(MESSAGE_BG_BG, BG_MOVE_SET_Y, win->shake);
+            GFL_BGSystemMoveBG(MESSAGE_BG_BG, BG_MOVE_SET_Y, win->shake);
         }
         return TRUE;
     }
@@ -1429,8 +1433,8 @@ BOOL MsgBGPrinter_PlainWinMain(InfoMsgWin *win) {
 
 void MessageBGPrinter_PlainWindowDrawCursor(InfoMsgWin *win) {
     if (MessageBGInput_GetAutoAdvance(&win->sys->input) == FALSE) {
-        MsgBGPrinter_AnimateCursor(&win->cursor, BmpWin_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
-        BmpWin_FlushChar(win->window);
+        MessageBGPrinter_AnimateCursor(&win->cursor, BmpWindow_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
+        BmpWindow_FlushChar(win->window);
     }
 }
 
@@ -1491,16 +1495,16 @@ void MessageBGPrinter_AddSubMessageWindowMessage(FieldMsgBG *sys, MsgData *msgDa
         GFL_HeapAllocate(sys->heapId, sizeof(NumberedMessageWindow), TRUE, "field_msgbg.c", 3662);
     int slot = FieldMessageBG_AddNumberedWindow(sys, win);
 
-    win->stringBuffer = GFL_StrBufCreate(MESSAGE_BG_NUMBERED_STRING_BUFFER_LEN, sys->heapId);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, win->stringBuffer);
+    win->stringBuffer = GFL_StringBufCreate(MESSAGE_BG_NUMBERED_STRING_BUFFER_LEN, sys->heapId);
+    GFL_MessageDataLoadStringBuffer(msgData, msgId, win->stringBuffer);
     MessageBGPrinter_SetupSubMessageWindow(sys, win, win->stringBuffer, slot + ACTOR_MESSAGE_WIN_COUNT, x, y, width,
-                                           height, userId, TALKMSG_WIN_FRAME_NORMAL);
+                                           height, userId, TALKMSG_WINDOW_FRAME_NORMAL);
 }
 
 void MessageBGPrinter_AddSubMessageWindowString(FieldMsgBG *sys, StrBuf *stringBuffer, u16 userId, u8 x, u8 y, u8 width,
                                                 u8 height) {
     MessageBGPrinter_AddSubMessageWindowStringFrame(sys, stringBuffer, userId, x, y, width, height,
-                                                    TALKMSG_WIN_FRAME_NORMAL);
+                                                    TALKMSG_WINDOW_FRAME_NORMAL);
 }
 
 void MessageBGPrinter_AddSubMessageWindowStringFrame(FieldMsgBG *sys, StrBuf *stringBuffer, u16 userId, u8 x, u8 y,
@@ -1509,15 +1513,15 @@ void MessageBGPrinter_AddSubMessageWindowStringFrame(FieldMsgBG *sys, StrBuf *st
         GFL_HeapAllocate(sys->heapId, sizeof(NumberedMessageWindow), TRUE, "field_msgbg.c", 3710);
     int slot = FieldMessageBG_AddNumberedWindow(sys, win);
 
-    win->stringBuffer = GFL_StrBufCreate(GFL_StrBufGetCharCount(stringBuffer) + 1, sys->heapId);
-    GFL_StrBufCopy(win->stringBuffer, stringBuffer);
+    win->stringBuffer = GFL_StringBufCreate(GFL_StringBufGetCharCount(stringBuffer) + 1, sys->heapId);
+    GFL_StringBufCopy(win->stringBuffer, stringBuffer);
     MessageBGPrinter_SetupSubMessageWindow(sys, win, win->stringBuffer, slot + ACTOR_MESSAGE_WIN_COUNT, x, y, width,
                                            height, userId, frameType);
 }
 
 static void MessageBGPrinter_FreeSubMessageWindow(NumberedMessageWindow *win) {
     if (win->stringBuffer != NULL) {
-        GFL_StrBufFree(win->stringBuffer);
+        GFL_StringBufFree(win->stringBuffer);
     }
     TalkMessageWindow_Release(win->talk, win->index);
     GFL_HeapFree(win);
@@ -1585,19 +1589,20 @@ SignMsgWin *MessageBGPrinter_CreateBgWindowFont(FieldMsgBG *sys, u16 style, Font
     win->sys = sys;
     win->font = font;
     win->scroll = SIGN_HIDDEN_Y;
-    GFL_BGSysMoveBG(sys->bg, BG_MOVE_SET_X, 0);
-    GFL_BGSysMoveBG(win->sys->bg, BG_MOVE_SET_Y, win->scroll);
-    win->window = BmpWin_CreateDynamic(sys->bg, 2, 0x13, 0x1c, 4, MESSAGE_BG_PLTT_SIGN, 1);
+    GFL_BGSystemMoveBG(sys->bg, BG_MOVE_SET_X, 0);
+    GFL_BGSystemMoveBG(win->sys->bg, BG_MOVE_SET_Y, win->scroll);
+    win->window = BmpWindow_CreateDynamic(sys->bg, 2, 0x13, 0x1c, 4, MESSAGE_BG_PLTT_SIGN, 1);
     win->nextPage = GFL_BitmapCreate(0x1c, 4, BGSYS_TILE_SIZE_16, sys->heapId);
     win->page = GFL_BitmapCreate(0x1c, 4, BGSYS_TILE_SIZE_16, sys->heapId);
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
-    BmpWin_FlushMap(win->window);
-    BmpWin_FlushChar(win->window);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
+    BmpWindow_FlushMap(win->window);
+    BmpWindow_FlushChar(win->window);
     MessageBGPrinter_LoadBgWindowGraphics(sys->bg, MESSAGE_BG_PLTT_SIGN, style, sys->heapId);
-    MessageBGPrinter_DrawBgWindowFrame(sys->bg, BmpWin_GetPosX(win->window), BmpWin_GetPosY(win->window),
-                                       BmpWin_GetSizeX(win->window), BmpWin_GetSizeY(win->window),
-                                       MESSAGE_BG_CHAR_SIGN_FRAME, MESSAGE_BG_PLTT_SIGN);
-    GFL_BGSysLoadScr(sys->bg);
+    MessageBGPrinter_DrawBgWindowFrame(sys->bg, BmpWindow_GetPositionX(win->window),
+                                       BmpWindow_GetPositionY(win->window), BmpWindow_GetSizeX(win->window),
+                                       BmpWindow_GetSizeY(win->window), MESSAGE_BG_CHAR_SIGN_FRAME,
+                                       MESSAGE_BG_PLTT_SIGN);
+    GFL_BGSystemLoadScript(sys->bg);
     MessageBGCursor_Init(&win->cursor, win->sys);
     sys->palette = MESSAGE_BG_PLTT_TALK;
     setAlphaBlend(FALSE);
@@ -1605,20 +1610,22 @@ SignMsgWin *MessageBGPrinter_CreateBgWindowFont(FieldMsgBG *sys, u16 style, Font
 }
 
 void MessageBGPrinter_DeleteBgWindow(SignMsgWin *win) {
-    BmpWin_GetBitmap(win->window);
-    MessageBGPrinter_ClearBgWindowFrame(win->sys->bg, BmpWin_GetPosX(win->window), BmpWin_GetPosY(win->window),
-                                        BmpWin_GetSizeX(win->window), BmpWin_GetSizeY(win->window), 0, 0xf);
-    BmpWin_ClearScreen(win->window);
-    GFL_BGSysFillScrArea(win->sys->bg, 0, BmpWin_GetPosX(win->window), BmpWin_GetPosY(win->window),
-                         BmpWin_GetSizeX(win->window), BmpWin_GetSizeY(win->window), BGSYS_FILL_TILE_PALETTE);
-    BmpWin_FlushChar(win->window);
-    BmpWin_Free(win->window);
-    GFL_BGSysLoadScr(win->sys->bg);
-    GFL_BGSysMoveBG(win->sys->bg, BG_MOVE_SET_Y, 0);
+    BmpWindow_GetBitmap(win->window);
+    MessageBGPrinter_ClearBgWindowFrame(win->sys->bg, BmpWindow_GetPositionX(win->window),
+                                        BmpWindow_GetPositionY(win->window), BmpWindow_GetSizeX(win->window),
+                                        BmpWindow_GetSizeY(win->window), 0, 0xf);
+    BmpWindow_ClearScreen(win->window);
+    GFL_BGSystemFillScriptArea(win->sys->bg, 0, BmpWindow_GetPositionX(win->window),
+                               BmpWindow_GetPositionY(win->window), BmpWindow_GetSizeX(win->window),
+                               BmpWindow_GetSizeY(win->window), BGSYS_FILL_TILE_PALETTE);
+    BmpWindow_FlushChar(win->window);
+    BmpWindow_Free(win->window);
+    GFL_BGSystemLoadScript(win->sys->bg);
+    GFL_BGSystemMoveBG(win->sys->bg, BG_MOVE_SET_Y, 0);
     GFL_BitmapFree(win->page);
     GFL_BitmapFree(win->nextPage);
     if (win->line != NULL) {
-        GFL_StrBufFree(win->line);
+        GFL_StringBufFree(win->line);
     }
     MessageBGCursor_Free(&win->cursor);
     GFL_HeapFree(win);
@@ -1628,11 +1635,11 @@ BOOL MessageBGPrinter_BgWindowMain(SignMsgWin *win, StrBuf *text) {
     switch (win->state) {
     case SIGN_STATE_PRINT:
         win->src = text;
-        win->line = GFL_StrBufCreate(GFL_StrBufGetCharCount(text) + 2, win->sys->heapId);
-        MessageBGPrinter_PrintTwoLines(BmpWin_GetBitmap(win->window), win->font, win->src, win->line, &win->lineNumber,
-                                       MESSAGE_BG_COLOR_BG);
-        BmpWin_FlushChar(win->window);
-        GFL_BGSysLoadScr(win->sys->bg);
+        win->line = GFL_StringBufCreate(GFL_StringBufGetCharCount(text) + 2, win->sys->heapId);
+        MessageBGPrinter_PrintTwoLines(BmpWindow_GetBitmap(win->window), win->font, win->src, win->line,
+                                       &win->lineNumber, MESSAGE_BG_COLOR_BG);
+        BmpWindow_FlushChar(win->window);
+        GFL_BGSystemLoadScript(win->sys->bg);
         win->state++;
         break;
     case SIGN_STATE_SCROLL_IN:
@@ -1641,7 +1648,7 @@ BOOL MessageBGPrinter_BgWindowMain(SignMsgWin *win, StrBuf *text) {
             win->scroll = 0;
             win->state++;
         }
-        GFL_BGSysMoveBG(win->sys->bg, BG_MOVE_SET_Y, win->scroll);
+        GFL_BGSystemMoveBG(win->sys->bg, BG_MOVE_SET_Y, win->scroll);
         break;
     case SIGN_STATE_CHECK_PAGE:
         if (MessageBGPrinter_IsLineMissing(win->src, win->line, win->lineNumber) == TRUE) {
@@ -1652,27 +1659,27 @@ BOOL MessageBGPrinter_BgWindowMain(SignMsgWin *win, StrBuf *text) {
         // fallthrough
     case SIGN_STATE_WAIT_PAGE:
         if (!(GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B))) {
-            MsgBGPrinter_AnimateCursor(&win->cursor, BmpWin_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
-            BmpWin_FlushChar(win->window);
+            MessageBGPrinter_AnimateCursor(&win->cursor, BmpWindow_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
+            BmpWindow_FlushChar(win->window);
             break;
         }
-        MessageBGCursor_Clear(&win->cursor, BmpWin_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
-        GFL_BitmapCopy(BmpWin_GetBitmap(win->window), win->page);
+        MessageBGCursor_Clear(&win->cursor, BmpWindow_GetBitmap(win->window), MESSAGE_BG_COLOR_BG);
+        GFL_BitmapCopy(BmpWindow_GetBitmap(win->window), win->page);
         MessageBGPrinter_PrintTwoLines(win->nextPage, win->font, win->src, win->line, &win->lineNumber,
                                        MESSAGE_BG_COLOR_BG);
         win->pageScroll = 0;
-        GFL_SndSEPlay(SEQ_SE_MESSAGE);
+        GFL_SoundSEPlay(SEQ_SE_MESSAGE);
         win->state++;
         // fallthrough
     case SIGN_STATE_SCROLL_PAGE:
-        if (MessageBGPrinter_RollLines(BmpWin_GetBitmap(win->window), win->page, win->nextPage, win->pageScroll,
+        if (MessageBGPrinter_RollLines(BmpWindow_GetBitmap(win->window), win->page, win->nextPage, win->pageScroll,
                                        MESSAGE_BG_COLOR_BG) == TRUE) {
             win->state = SIGN_STATE_CHECK_PAGE;
         } else {
             win->pageScroll += SIGN_PAGE_SCROLL_SPEED;
         }
-        BmpWin_FlushChar(win->window);
-        GFL_BGSysLoadScr(win->sys->bg);
+        BmpWindow_FlushChar(win->window);
+        GFL_BGSystemLoadScript(win->sys->bg);
         break;
     case SIGN_STATE_WAIT_END:
         if (!(GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_PLUS_KEY_MASK))) {
@@ -1685,7 +1692,7 @@ BOOL MessageBGPrinter_BgWindowMain(SignMsgWin *win, StrBuf *text) {
         if (win->scroll <= SIGN_HIDDEN_Y) {
             win->scroll = SIGN_HIDDEN_Y;
         }
-        GFL_BGSysMoveBG(win->sys->bg, BG_MOVE_SET_Y, win->scroll);
+        GFL_BGSystemMoveBG(win->sys->bg, BG_MOVE_SET_Y, win->scroll);
         if (win->scroll == SIGN_HIDDEN_Y) {
             win->state++;
             return TRUE;
@@ -1701,43 +1708,43 @@ static void MessageBGPrinter_LoadBgWindowGraphics(u32 bg, u32 palSlot, u32 style
     if (style >= SIGN_STYLE_COUNT) {
         style = 0;
     }
-    GFL_BGSysLoadNCGRStatic(ARCID_WINFRAME, 6, bg, MESSAGE_BG_CHAR_SIGN_FRAME, 0, FALSE, heapId);
+    GFL_BGSystemLoadNCGRStatic(ARCID_WINFRAME, 6, bg, MESSAGE_BG_CHAR_SIGN_FRAME, 0, FALSE, heapId);
     GFL_G2DIOLoadNCLR(ARCID_WINFRAME, 1, PALTYPE_MAIN_BG, style * MESSAGE_BG_PLTT_SIZE, palSlot * MESSAGE_BG_PLTT_SIZE,
                       MESSAGE_BG_PLTT_SIZE, heapId);
 }
 
 static void MessageBGPrinter_DrawBgWindowFrame(u8 bg, u8 x, u8 y, u8 w, u8 h, u16 tile, u8 pal) {
-    GFL_BGSysFillScrArea(bg, tile, x - 2, y - 1, 1, 1, pal);
-    GFL_BGSysFillScrArea(bg, tile + 1, x - 1, y - 1, 1, 1, pal);
-    GFL_BGSysFillScrArea(bg, tile + 2, x, y - 1, w, 1, pal);
-    GFL_BGSysFillScrArea(bg, tile + 4, x + w, y - 1, 1, 1, pal);
-    GFL_BGSysFillScrArea(bg, tile + 5, x + w + 1, y - 1, 1, 1, pal);
-    GFL_BGSysFillScrArea(bg, tile + 6, x - 2, y, 1, h, pal);
-    GFL_BGSysFillScrArea(bg, tile + 7, x - 1, y, 1, h, pal);
-    GFL_BGSysFillScrArea(bg, tile + 10, x + w, y, 1, h, pal);
-    GFL_BGSysFillScrArea(bg, tile + 11, x + w + 1, y, 1, h, pal);
-    GFL_BGSysFillScrArea(bg, tile + 12, x - 2, y + h, 1, 1, pal);
-    GFL_BGSysFillScrArea(bg, tile + 13, x - 1, y + h, 1, 1, pal);
-    GFL_BGSysFillScrArea(bg, tile + 14, x, y + h, w, 1, pal);
-    GFL_BGSysFillScrArea(bg, tile + 16, x + w, y + h, 1, 1, pal);
-    GFL_BGSysFillScrArea(bg, tile + 17, x + w + 1, y + h, 1, 1, pal);
+    GFL_BGSystemFillScriptArea(bg, tile, x - 2, y - 1, 1, 1, pal);
+    GFL_BGSystemFillScriptArea(bg, tile + 1, x - 1, y - 1, 1, 1, pal);
+    GFL_BGSystemFillScriptArea(bg, tile + 2, x, y - 1, w, 1, pal);
+    GFL_BGSystemFillScriptArea(bg, tile + 4, x + w, y - 1, 1, 1, pal);
+    GFL_BGSystemFillScriptArea(bg, tile + 5, x + w + 1, y - 1, 1, 1, pal);
+    GFL_BGSystemFillScriptArea(bg, tile + 6, x - 2, y, 1, h, pal);
+    GFL_BGSystemFillScriptArea(bg, tile + 7, x - 1, y, 1, h, pal);
+    GFL_BGSystemFillScriptArea(bg, tile + 10, x + w, y, 1, h, pal);
+    GFL_BGSystemFillScriptArea(bg, tile + 11, x + w + 1, y, 1, h, pal);
+    GFL_BGSystemFillScriptArea(bg, tile + 12, x - 2, y + h, 1, 1, pal);
+    GFL_BGSystemFillScriptArea(bg, tile + 13, x - 1, y + h, 1, 1, pal);
+    GFL_BGSystemFillScriptArea(bg, tile + 14, x, y + h, w, 1, pal);
+    GFL_BGSystemFillScriptArea(bg, tile + 16, x + w, y + h, 1, 1, pal);
+    GFL_BGSystemFillScriptArea(bg, tile + 17, x + w + 1, y + h, 1, 1, pal);
 }
 
 static void MessageBGPrinter_ClearBgWindowFrame(u8 bg, u8 x, u8 y, u8 w, u8 h, u16 tile, u8 pal) {
-    GFL_BGSysFillScrArea(bg, tile, x - 2, y - 1, 1, 1, pal);
-    GFL_BGSysFillScrArea(bg, tile, x - 1, y - 1, 1, 1, pal);
-    GFL_BGSysFillScrArea(bg, tile, x, y - 1, w, 1, pal);
-    GFL_BGSysFillScrArea(bg, tile, x + w, y - 1, 1, 1, pal);
-    GFL_BGSysFillScrArea(bg, tile, x + w + 1, y - 1, 1, 1, pal);
-    GFL_BGSysFillScrArea(bg, tile, x - 2, y, 1, h, pal);
-    GFL_BGSysFillScrArea(bg, tile, x - 1, y, 1, h, pal);
-    GFL_BGSysFillScrArea(bg, tile, x + w, y, 1, h, pal);
-    GFL_BGSysFillScrArea(bg, tile, x + w + 1, y, 1, h, pal);
-    GFL_BGSysFillScrArea(bg, tile, x - 2, y + h, 1, 1, pal);
-    GFL_BGSysFillScrArea(bg, tile, x - 1, y + h, 1, 1, pal);
-    GFL_BGSysFillScrArea(bg, tile, x, y + h, w, 1, pal);
-    GFL_BGSysFillScrArea(bg, tile, x + w, y + h, 1, 1, pal);
-    GFL_BGSysFillScrArea(bg, tile, x + w + 1, y + h, 1, 1, pal);
+    GFL_BGSystemFillScriptArea(bg, tile, x - 2, y - 1, 1, 1, pal);
+    GFL_BGSystemFillScriptArea(bg, tile, x - 1, y - 1, 1, 1, pal);
+    GFL_BGSystemFillScriptArea(bg, tile, x, y - 1, w, 1, pal);
+    GFL_BGSystemFillScriptArea(bg, tile, x + w, y - 1, 1, 1, pal);
+    GFL_BGSystemFillScriptArea(bg, tile, x + w + 1, y - 1, 1, 1, pal);
+    GFL_BGSystemFillScriptArea(bg, tile, x - 2, y, 1, h, pal);
+    GFL_BGSystemFillScriptArea(bg, tile, x - 1, y, 1, h, pal);
+    GFL_BGSystemFillScriptArea(bg, tile, x + w, y, 1, h, pal);
+    GFL_BGSystemFillScriptArea(bg, tile, x + w + 1, y, 1, h, pal);
+    GFL_BGSystemFillScriptArea(bg, tile, x - 2, y + h, 1, 1, pal);
+    GFL_BGSystemFillScriptArea(bg, tile, x - 1, y + h, 1, 1, pal);
+    GFL_BGSystemFillScriptArea(bg, tile, x, y + h, w, 1, pal);
+    GFL_BGSystemFillScriptArea(bg, tile, x + w, y + h, 1, 1, pal);
+    GFL_BGSystemFillScriptArea(bg, tile, x + w + 1, y + h, 1, 1, pal);
 }
 
 static BOOL MessageBGPrinter_IsLineMissing(const StrBuf *src, StrBuf *dest, u32 line) {
@@ -1796,7 +1803,7 @@ static void CheckerMessageWindow_LoadFrameTile(GFLBitmap *bitmap, u32 style, Hea
     NNSG2dCharacterData *charData;
     CheckerFrameTile first = CHECKER_FRAME_TOP_LEFT;
     u8 *pixels = GFL_BitmapGetPixelData(bitmap);
-    void *file = GFL_ArcSysReadHeapNewLZ(ARCID_WINFRAME, 7, FALSE, heapId);
+    void *file = GFL_ArcSystemReadHeapNewLZ(ARCID_WINFRAME, 7, FALSE, heapId);
 
     NNS_G2dGetUnpackedBGCharacterData(file, &charData);
     MI_CpuCopy((u8 *)charData->pRawData + first * BGSYS_TILE_SIZE_16 + tile * BGSYS_TILE_SIZE_16, pixels,
@@ -1857,7 +1864,7 @@ static void CheckerMessageWindow_DrawFrame(GFLBitmap *bitmap, u32 style, HeapID 
 static void FieldMessageBG_DrawTextLines(u16 x, u16 y, GFLBitmap *bitmap, Font *font, const StrBuf *text,
                                          HeapID heapId) {
     int lineHeight = GFL_FontGetCharHeight(font) + 2;
-    StrBuf *line = GFL_StrBufCreate(GFL_StrBufGetCharCount(text) + 1, heapId);
+    StrBuf *line = GFL_StringBufCreate(GFL_StringBufGetCharCount(text) + 1, heapId);
     u32 i = 0;
 
     if (GFL_FontCopyLine(text, line, 0) == TRUE) {
@@ -1867,21 +1874,21 @@ static void FieldMessageBG_DrawTextLines(u16 x, u16 y, GFLBitmap *bitmap, Font *
             i++;
         } while (GFL_FontCopyLine(text, line, i) == TRUE);
     }
-    GFL_StrBufFree(line);
+    GFL_StringBufFree(line);
 }
 
 CheckerMsgWin *CheckerMessageWindow_Create(FieldMsgBG *sys, u16 style, u16 x, u16 y, u16 width, u16 height) {
     CheckerMsgWin *win = GFL_HeapAllocate(sys->heapId, sizeof(CheckerMsgWin), TRUE, "field_msgbg.c", 4568);
 
     win->sys = sys;
-    win->window = BmpWin_CreateDynamic(sys->bg, x, y, width, height, MESSAGE_BG_PLTT_SIGN, 1);
+    win->window = BmpWindow_CreateDynamic(sys->bg, x, y, width, height, MESSAGE_BG_PLTT_SIGN, 1);
     win->cursorBack = GFL_BitmapCreate(1, 1, BGSYS_TILE_SIZE_16, sys->heapId);
     CheckerMessageWindow_LoadFrameTile(win->cursorBack, style, sys->heapId, 9);
-    CheckerMessageWindow_DrawFrame(BmpWin_GetBitmap(win->window), style, sys->heapId);
+    CheckerMessageWindow_DrawFrame(BmpWindow_GetBitmap(win->window), style, sys->heapId);
     CheckerMessageWindow_LoadPalette(sys->bg, MESSAGE_BG_PLTT_SIGN, sys->heapId);
-    BmpWin_FlushMap(win->window);
-    BmpWin_FlushChar(win->window);
-    GFL_BGSysLoadScr(sys->bg);
+    BmpWindow_FlushMap(win->window);
+    BmpWindow_FlushChar(win->window);
+    GFL_BGSystemLoadScript(sys->bg);
     MessageBGCursor_Init(&win->cursor, sys);
     sys->palette = MESSAGE_BG_PLTT_TALK;
     setAlphaBlend(FALSE);
@@ -1889,23 +1896,24 @@ CheckerMsgWin *CheckerMessageWindow_Create(FieldMsgBG *sys, u16 style, u16 x, u1
 }
 
 void CheckerMessageWindow_Free(CheckerMsgWin *win) {
-    BmpWin_ClearScreen(win->window);
-    GFL_BGSysFillScrArea(win->sys->bg, 0, BmpWin_GetPosX(win->window), BmpWin_GetPosY(win->window),
-                         BmpWin_GetSizeX(win->window), BmpWin_GetSizeY(win->window), BGSYS_FILL_TILE_PALETTE);
-    BmpWin_FlushChar(win->window);
-    GFL_BGSysLoadScr(win->sys->bg);
+    BmpWindow_ClearScreen(win->window);
+    GFL_BGSystemFillScriptArea(win->sys->bg, 0, BmpWindow_GetPositionX(win->window),
+                               BmpWindow_GetPositionY(win->window), BmpWindow_GetSizeX(win->window),
+                               BmpWindow_GetSizeY(win->window), BGSYS_FILL_TILE_PALETTE);
+    BmpWindow_FlushChar(win->window);
+    GFL_BGSystemLoadScript(win->sys->bg);
     MessageBGCursor_Free(&win->cursor);
     GFL_BitmapFree(win->cursorBack);
-    BmpWin_Free(win->window);
+    BmpWindow_Free(win->window);
     GFL_HeapFree(win);
 }
 
 void CheckerMessageWindow_PrintStringBuf(CheckerMsgWin *win, u16 x, u16 y, StrBuf *text) {
     FieldMsgBG *sys = win->sys;
 
-    FieldMessageBG_DrawTextLines(x, y, BmpWin_GetBitmap(win->window), sys->font, text, sys->heapId);
-    BmpWin_FlushChar(win->window);
-    GFL_BGSysLoadScr(win->sys->bg);
+    FieldMessageBG_DrawTextLines(x, y, BmpWindow_GetBitmap(win->window), sys->font, text, sys->heapId);
+    BmpWindow_FlushChar(win->window);
+    GFL_BGSystemLoadScript(win->sys->bg);
 }
 
 BOOL CheckerMessageWindow_Update(CheckerMsgWin *win) {
@@ -1915,8 +1923,8 @@ BOOL CheckerMessageWindow_Update(CheckerMsgWin *win) {
     if (pressed & (PAD_BUTTON_A | PAD_BUTTON_B)) {
         return TRUE;
     }
-    MessageBGPrinter_AnimateCursorOnFrame(&win->cursor, BmpWin_GetBitmap(win->window), win->cursorBack);
-    BmpWin_FlushChar(win->window);
+    MessageBGPrinter_AnimateCursorOnFrame(&win->cursor, BmpWindow_GetBitmap(win->window), win->cursorBack);
+    BmpWindow_FlushChar(win->window);
     return FALSE;
 }
 
@@ -1932,14 +1940,14 @@ u32 CheckerMessageWindow_CalculationWidth(FieldMsgBG *sys, StrBuf *str, u32 marg
 
 u32 CheckerMessageWindow_CalculationHeight(FieldMsgBG *sys, StrBuf *str, u32 margin) {
     u32 h = margin * 2 + GFL_FontGetBlockHeight(str, sys->font);
-    StrBuf *clone = GFL_StrBufClone(str, sys->heapId);
+    StrBuf *clone = GFL_StringBufClone(str, sys->heapId);
     u32 i = 0;
 
     if (GFL_FontCopyLine(str, clone, 0) == TRUE) {
         while (++i < 0x18 && GFL_FontCopyLine(str, clone, i) == TRUE) {
         }
     }
-    GFL_StrBufFree(clone);
+    GFL_StringBufFree(clone);
     // The lines after the first are 2 pixels apart
     h += (i - 1) * 2;
     if (h % 8) {
@@ -1948,14 +1956,14 @@ u32 CheckerMessageWindow_CalculationHeight(FieldMsgBG *sys, StrBuf *str, u32 mar
     return h / 8;
 }
 
-MsgBGCursor *MsgBGPrinter_CreateCursor(FieldMsgBG *sys) {
+MsgBGCursor *MessageBGPrinter_CreateCursor(FieldMsgBG *sys) {
     MsgBGCursor *cursor = GFL_HeapAllocate(sys->heapId, sizeof(MsgBGCursor), TRUE, "field_msgbg.c", 4733);
 
     MessageBGCursor_Init(cursor, sys);
     return cursor;
 }
 
-void MsgBGPrinter_DeleteCursor(MsgBGCursor *cursor) {
+void MessageBGPrinter_DeleteCursor(MsgBGCursor *cursor) {
     MessageBGCursor_Free(cursor);
     GFL_HeapFree(cursor);
 }
@@ -1992,7 +2000,7 @@ static void MessageBGCursor_Draw(MsgBGCursor *cursor, GFLBitmap *bitmap, u32 col
     cursor->shown = TRUE;
 }
 
-void MsgBGPrinter_AnimateCursor(MsgBGCursor *cursor, GFLBitmap *bitmap, u32 color) {
+void MessageBGPrinter_AnimateCursor(MsgBGCursor *cursor, GFLBitmap *bitmap, u32 color) {
     MessageBGCursor_Clear(cursor, bitmap, color);
     cursor->timer++;
     if (cursor->timer >= 4) {
@@ -2026,48 +2034,48 @@ static void MessageBGPrinter_AnimateCursorOnFrame(MsgBGCursor *cursor, GFLBitmap
 }
 
 static void MessageBGPrinter_LoadSystemWindowFrameGraphics(HeapID heapId) {
-    GFL_BGSysLoadNCGRStatic(ARCID_WINFRAME, 9, MESSAGE_BG_BG, MESSAGE_BG_CHAR_LIST_FRAME, 0, FALSE, heapId);
+    GFL_BGSystemLoadNCGRStatic(ARCID_WINFRAME, 9, MESSAGE_BG_BG, MESSAGE_BG_CHAR_LIST_FRAME, 0, FALSE, heapId);
 }
 
 static void MessageBGPrinter_DrawSystemWindowFrame(BmpWin *win) {
-    u8 x = BmpWin_GetPosX(win);
-    u8 y = BmpWin_GetPosY(win);
-    u8 w = BmpWin_GetSizeX(win);
-    u8 h = BmpWin_GetSizeY(win);
-    u8 bg = BmpWin_GetBGIndex(win);
+    u8 x = BmpWindow_GetPositionX(win);
+    u8 y = BmpWindow_GetPositionY(win);
+    u8 w = BmpWindow_GetSizeX(win);
+    u8 h = BmpWindow_GetSizeY(win);
+    u8 bg = BmpWindow_GetBGIndex(win);
 
-    GFL_BGSysFillScrArea(bg, MESSAGE_BG_CHAR_LIST_FRAME, x - 1, y - 1, 1, 1, MESSAGE_BG_PLTT_BG2_FRAME);
-    GFL_BGSysFillScrArea(bg, MESSAGE_BG_CHAR_LIST_FRAME + 1, x, y - 1, w, 1, MESSAGE_BG_PLTT_BG2_FRAME);
-    GFL_BGSysFillScrArea(bg, MESSAGE_BG_CHAR_LIST_FRAME + 5, x + w, y - 1, 1, 1, MESSAGE_BG_PLTT_BG2_FRAME);
-    GFL_BGSysFillScrArea(bg, MESSAGE_BG_CHAR_LIST_FRAME + 6, x - 1, y, 1, h, MESSAGE_BG_PLTT_BG2_FRAME);
-    GFL_BGSysFillScrArea(bg, MESSAGE_BG_CHAR_LIST_FRAME + 0xb, x + w, y, 1, h, MESSAGE_BG_PLTT_BG2_FRAME);
-    GFL_BGSysFillScrArea(bg, MESSAGE_BG_CHAR_LIST_FRAME + 0xc, x - 1, y + h, 1, 1, MESSAGE_BG_PLTT_BG2_FRAME);
-    GFL_BGSysFillScrArea(bg, MESSAGE_BG_CHAR_LIST_FRAME + 0xe, x, y + h, w, 1, MESSAGE_BG_PLTT_BG2_FRAME);
-    GFL_BGSysFillScrArea(bg, MESSAGE_BG_CHAR_LIST_FRAME + 0x11, x + w, y + h, 1, 1, MESSAGE_BG_PLTT_BG2_FRAME);
-    GFL_BGSysLoadScr(bg);
+    GFL_BGSystemFillScriptArea(bg, MESSAGE_BG_CHAR_LIST_FRAME, x - 1, y - 1, 1, 1, MESSAGE_BG_PLTT_BG2_FRAME);
+    GFL_BGSystemFillScriptArea(bg, MESSAGE_BG_CHAR_LIST_FRAME + 1, x, y - 1, w, 1, MESSAGE_BG_PLTT_BG2_FRAME);
+    GFL_BGSystemFillScriptArea(bg, MESSAGE_BG_CHAR_LIST_FRAME + 5, x + w, y - 1, 1, 1, MESSAGE_BG_PLTT_BG2_FRAME);
+    GFL_BGSystemFillScriptArea(bg, MESSAGE_BG_CHAR_LIST_FRAME + 6, x - 1, y, 1, h, MESSAGE_BG_PLTT_BG2_FRAME);
+    GFL_BGSystemFillScriptArea(bg, MESSAGE_BG_CHAR_LIST_FRAME + 0xb, x + w, y, 1, h, MESSAGE_BG_PLTT_BG2_FRAME);
+    GFL_BGSystemFillScriptArea(bg, MESSAGE_BG_CHAR_LIST_FRAME + 0xc, x - 1, y + h, 1, 1, MESSAGE_BG_PLTT_BG2_FRAME);
+    GFL_BGSystemFillScriptArea(bg, MESSAGE_BG_CHAR_LIST_FRAME + 0xe, x, y + h, w, 1, MESSAGE_BG_PLTT_BG2_FRAME);
+    GFL_BGSystemFillScriptArea(bg, MESSAGE_BG_CHAR_LIST_FRAME + 0x11, x + w, y + h, 1, 1, MESSAGE_BG_PLTT_BG2_FRAME);
+    GFL_BGSystemLoadScript(bg);
 }
 
 static BmpWin *MessageBGPrinter_CreateSystemFrameWindow(u8 x, u8 y, u8 w, u8 h, HeapID heapId) {
-    BmpWin *win = BmpWin_CreateDynamic(MESSAGE_BG_BG2, x, y, w, h, MESSAGE_BG_PLTT_BG2, 1);
+    BmpWin *win = BmpWindow_CreateDynamic(MESSAGE_BG_BG2, x, y, w, h, MESSAGE_BG_PLTT_BG2, 1);
 
-    GFL_BitmapFill(BmpWin_GetBitmap(win), MESSAGE_BG_COLOR_BG_FILL);
-    BmpWin_FlushMap(win);
-    BmpWin_FlushChar(win);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win), MESSAGE_BG_COLOR_BG_FILL);
+    BmpWindow_FlushMap(win);
+    BmpWindow_FlushChar(win);
     MessageBGPrinter_DrawSystemWindowFrame(win);
     return win;
 }
 
 static void MessageBGPrinter_ClearSystemWindowFrame(BmpWin *win) {
-    u8 bg = BmpWin_GetBGIndex(win);
+    u8 bg = BmpWindow_GetBGIndex(win);
 
-    GFL_BGSysFillScrArea(bg, 0, BmpWin_GetPosX(win) - 1, BmpWin_GetPosY(win) - 1, BmpWin_GetSizeX(win) + 2,
-                         BmpWin_GetSizeY(win) + 2, 0);
-    GFL_BGSysLoadScr(bg);
+    GFL_BGSystemFillScriptArea(bg, 0, BmpWindow_GetPositionX(win) - 1, BmpWindow_GetPositionY(win) - 1,
+                               BmpWindow_GetSizeX(win) + 2, BmpWindow_GetSizeY(win) + 2, 0);
+    GFL_BGSystemLoadScript(bg);
 }
 
 static void MessageBGPrinter_DeleteSystemFrameWindow(BmpWin *win) {
     MessageBGPrinter_ClearSystemWindowFrame(win);
-    BmpWin_Free(win);
+    BmpWindow_Free(win);
 }
 
 static void MessageBGPrinter_InitBgTwoLayerTalk(FieldMsgBG *sys, BOOL loadFrame) {
@@ -2086,7 +2094,7 @@ static void MessageBGPrinter_InitBgTwoLayerTalk(FieldMsgBG *sys, BOOL loadFrame)
                           0,
                           GX_BG_AREAOVER_XLU,
                           FALSE };
-        GFL_BGSysCreateBG(sys->bg, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(sys->bg, &setup, BGMODE_TEXT);
     }
     sys->bg2 = MESSAGE_BG_BG2;
     {
@@ -2103,18 +2111,18 @@ static void MessageBGPrinter_InitBgTwoLayerTalk(FieldMsgBG *sys, BOOL loadFrame)
                           2,
                           GX_BG_AREAOVER_XLU,
                           FALSE };
-        GFL_BGSysCreateBG(sys->bg2, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(sys->bg2, &setup, BGMODE_TEXT);
     }
-    GFL_BGSysFillChar(sys->bg, 0, 1, 0);
-    GFL_BGSysFillScrArea(sys->bg, 0, 0, 0, 0x20, 0x20, BGSYS_FILL_TILE_PALETTE);
-    GFL_BGSysFillScrArea(sys->bg2, 0, 0, 0, 0x20, 0x20, BGSYS_FILL_TILE_PALETTE);
-    GFL_BGSysLoadScr(sys->bg);
-    GFL_BGSysLoadScr(sys->bg2);
+    GFL_BGSystemFillChar(sys->bg, 0, 1, 0);
+    GFL_BGSystemFillScriptArea(sys->bg, 0, 0, 0, 0x20, 0x20, BGSYS_FILL_TILE_PALETTE);
+    GFL_BGSystemFillScriptArea(sys->bg2, 0, 0, 0, 0x20, 0x20, BGSYS_FILL_TILE_PALETTE);
+    GFL_BGSystemLoadScript(sys->bg);
+    GFL_BGSystemLoadScript(sys->bg2);
     if (loadFrame) {
         MessageBGPrinter_LoadWindowGraphicsAll(sys->bg, sys->heapId);
     }
     if (sys->camera != NULL) {
-        TalkMsgWinSetup init;
+        TalkMessageWindowSetup init;
 
         init.heapId = sys->heapId;
         init.camera = sys->camera;
@@ -2123,12 +2131,12 @@ static void MessageBGPrinter_InitBgTwoLayerTalk(FieldMsgBG *sys, BOOL loadFrame)
         init.bg = MESSAGE_BG_BG;
         init.framePalette = MESSAGE_BG_PLTT_TALK_FRAME;
         init.winPalette = MESSAGE_BG_PLTT_TALK;
-        sys->talk = TalkMsgWinSys_Create(&init);
+        sys->talk = TalkMessageWindowSystem_Create(&init);
         loadTexture_wrapper(sys->talk);
     }
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2, MESSAGE_BG_BLEND_PLANES_UNDER, 16, 4);
-    GFL_BGSysSetBGEnabled(sys->bg, 1);
-    GFL_BGSysSetBGEnabled(sys->bg2, 1);
+    GFL_BGSystemSetBGEnabled(sys->bg, 1);
+    GFL_BGSystemSetBGEnabled(sys->bg2, 1);
     sys->palette = MESSAGE_BG_PLTT_BG2;
 }
 
@@ -2148,7 +2156,7 @@ static void MessageBGPrinter_InitBgTwoLayer(FieldMsgBG *sys, BOOL loadFrame) {
                           0,
                           GX_BG_AREAOVER_XLU,
                           FALSE };
-        GFL_BGSysCreateBG(sys->bg, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(sys->bg, &setup, BGMODE_TEXT);
     }
     sys->bg2 = MESSAGE_BG_BG2;
     {
@@ -2165,18 +2173,18 @@ static void MessageBGPrinter_InitBgTwoLayer(FieldMsgBG *sys, BOOL loadFrame) {
                           2,
                           GX_BG_AREAOVER_XLU,
                           FALSE };
-        GFL_BGSysCreateBG(sys->bg2, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(sys->bg2, &setup, BGMODE_TEXT);
     }
-    GFL_BGSysFillChar(sys->bg, 0, 1, 0);
-    GFL_BGSysFillScrArea(sys->bg, 0, 0, 0, 0x20, 0x20, BGSYS_FILL_TILE_PALETTE);
-    GFL_BGSysFillScrArea(sys->bg2, 0, 0, 0, 0x20, 0x20, BGSYS_FILL_TILE_PALETTE);
-    GFL_BGSysLoadScr(sys->bg);
-    GFL_BGSysLoadScr(sys->bg2);
+    GFL_BGSystemFillChar(sys->bg, 0, 1, 0);
+    GFL_BGSystemFillScriptArea(sys->bg, 0, 0, 0, 0x20, 0x20, BGSYS_FILL_TILE_PALETTE);
+    GFL_BGSystemFillScriptArea(sys->bg2, 0, 0, 0, 0x20, 0x20, BGSYS_FILL_TILE_PALETTE);
+    GFL_BGSystemLoadScript(sys->bg);
+    GFL_BGSystemLoadScript(sys->bg2);
     if (loadFrame) {
         MessageBGPrinter_LoadWindowGraphicsAll(sys->bg, sys->heapId);
     }
     if (sys->camera != NULL) {
-        TalkMsgWinSetup init;
+        TalkMessageWindowSetup init;
 
         init.heapId = sys->heapId;
         init.camera = sys->camera;
@@ -2185,11 +2193,11 @@ static void MessageBGPrinter_InitBgTwoLayer(FieldMsgBG *sys, BOOL loadFrame) {
         init.bg = MESSAGE_BG_BG;
         init.framePalette = MESSAGE_BG_PLTT_TALK_FRAME;
         init.winPalette = MESSAGE_BG_PLTT_TALK;
-        sys->talk = TalkMsgWinSys_Create(&init);
+        sys->talk = TalkMessageWindowSystem_Create(&init);
     }
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2, MESSAGE_BG_BLEND_PLANES_UNDER, 16, 4);
-    GFL_BGSysSetBGEnabled(sys->bg, 1);
-    GFL_BGSysSetBGEnabled(sys->bg2, 1);
+    GFL_BGSystemSetBGEnabled(sys->bg, 1);
+    GFL_BGSystemSetBGEnabled(sys->bg2, 1);
     sys->palette = MESSAGE_BG_PLTT_BG2;
 }
 
@@ -2209,14 +2217,14 @@ static void MessageBGPrinter_InitBgOneLayer(FieldMsgBG *sys) {
                           0,
                           GX_BG_AREAOVER_XLU,
                           FALSE };
-        GFL_BGSysCreateBG(sys->bg, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(sys->bg, &setup, BGMODE_TEXT);
     }
-    GFL_BGSysFillChar(sys->bg, 0, 1, 0);
-    GFL_BGSysFillScrArea(sys->bg, 0, 0, 0, 0x20, 0x20, BGSYS_FILL_TILE_PALETTE);
-    GFL_BGSysLoadScr(sys->bg);
+    GFL_BGSystemFillChar(sys->bg, 0, 1, 0);
+    GFL_BGSystemFillScriptArea(sys->bg, 0, 0, 0, 0x20, 0x20, BGSYS_FILL_TILE_PALETTE);
+    GFL_BGSystemLoadScript(sys->bg);
     MessageBGPrinter_LoadWindowGraphicsAll(sys->bg, sys->heapId);
     if (sys->camera != NULL) {
-        TalkMsgWinSetup init;
+        TalkMessageWindowSetup init;
 
         init.heapId = sys->heapId;
         init.camera = sys->camera;
@@ -2225,9 +2233,9 @@ static void MessageBGPrinter_InitBgOneLayer(FieldMsgBG *sys) {
         init.bg = MESSAGE_BG_BG;
         init.framePalette = MESSAGE_BG_PLTT_TALK_FRAME;
         init.winPalette = MESSAGE_BG_PLTT_TALK;
-        sys->talk = TalkMsgWinSys_Create(&init);
+        sys->talk = TalkMessageWindowSystem_Create(&init);
     }
-    GFL_BGSysSetBGEnabled(sys->bg, 1);
+    GFL_BGSystemSetBGEnabled(sys->bg, 1);
     sys->palette = MESSAGE_BG_PLTT_BG2;
 }
 
@@ -2242,7 +2250,7 @@ static void MessageBGPrinter_VblankTalkSystemTask(TCB *tcb, void *data) {
 }
 
 static void MessageBGPrinter_SetupSystemFrameBg(u32 create, u32 alphaBlend) {
-    GFL_BGSysSetBGEnabled(MESSAGE_BG_BG2, 0);
+    GFL_BGSystemSetBGEnabled(MESSAGE_BG_BG2, 0);
     if (create == TRUE) {
         BGSetup setup = { 0,
                           0,
@@ -2257,18 +2265,18 @@ static void MessageBGPrinter_SetupSystemFrameBg(u32 create, u32 alphaBlend) {
                           2,
                           GX_BG_AREAOVER_XLU,
                           FALSE };
-        GFL_BGSysCreateBG(MESSAGE_BG_BG2, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(MESSAGE_BG_BG2, &setup, BGMODE_TEXT);
     } else {
         G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xf800,
                              GX_BG_CHARBASE_0x10000);
     }
-    GFL_BGSysFillScrArea(MESSAGE_BG_BG2, 0, 0, 0, 0x20, 0x20, BGSYS_FILL_TILE_PALETTE);
-    GFL_BGSysLoadScr(MESSAGE_BG_BG2);
+    GFL_BGSystemFillScriptArea(MESSAGE_BG_BG2, 0, 0, 0, 0x20, 0x20, BGSYS_FILL_TILE_PALETTE);
+    GFL_BGSystemLoadScript(MESSAGE_BG_BG2);
     if (alphaBlend != FALSE) {
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2, MESSAGE_BG_BLEND_PLANES_UNDER, 16, 4);
     }
-    GFL_BGSysSetBGPriority(MESSAGE_BG_BG2, 2);
-    GFL_BGSysSetBGEnabled(MESSAGE_BG_BG2, 1);
+    GFL_BGSystemSetBGPriority(MESSAGE_BG_BG2, 2);
+    GFL_BGSystemSetBGEnabled(MESSAGE_BG_BG2, 1);
 }
 
 static const ListMenuRequest sYesNoMenuRequest = {
@@ -2279,7 +2287,7 @@ static void MessageBGPrinter_SetupSystemFrame(FieldMsgBG *sys) {
     if (sys->resetBG2 != FALSE) {
         sys->resetBG2 = FALSE;
         if (sys->bg2 == MESSAGE_BG_NO_BG) {
-            GFL_BGSysReleaseBG(MESSAGE_BG_BG2);
+            GFL_BGSystemReleaseBG(MESSAGE_BG_BG2);
             MessageBGPrinter_SetupSystemFrameBg(TRUE, sys->alphaBlend);
             sys->bg2 = MESSAGE_BG_BG2;
         } else {
@@ -2289,22 +2297,22 @@ static void MessageBGPrinter_SetupSystemFrame(FieldMsgBG *sys) {
 }
 
 static void MessageBGPrinter_LoadWindowGraphicsAll(u32 bg, HeapID heapId) {
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, MESSAGE_BG_PLTT_TALK * MESSAGE_BG_PLTT_SIZE,
-                             MESSAGE_BG_PLTT_SIZE, heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 7, PALTYPE_MAIN_BG, MESSAGE_BG_PLTT_BG2 * MESSAGE_BG_PLTT_SIZE,
-                             MESSAGE_BG_PLTT_SIZE, heapId);
-    LoadSysMsgBox(bg, MESSAGE_BG_CHAR_FRAME, MESSAGE_BG_PLTT_BG2_FRAME, 0, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, MESSAGE_BG_PLTT_TALK * MESSAGE_BG_PLTT_SIZE,
+                                MESSAGE_BG_PLTT_SIZE, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 7, PALTYPE_MAIN_BG, MESSAGE_BG_PLTT_BG2 * MESSAGE_BG_PLTT_SIZE,
+                                MESSAGE_BG_PLTT_SIZE, heapId);
+    LoadSystemMessageBox(bg, MESSAGE_BG_CHAR_FRAME, MESSAGE_BG_PLTT_BG2_FRAME, 0, heapId);
     MessageBGPrinter_LoadSystemWindowFrameGraphics(heapId);
 }
 
 static void MessageBGPrinter_LoadWindowGraphicsStepFn(u32 bg, HeapID heapId, u32 step) {
     if (step == MESSAGE_BG_LOAD_PALETTES) {
-        GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, MESSAGE_BG_PLTT_TALK * MESSAGE_BG_PLTT_SIZE,
-                                 MESSAGE_BG_PLTT_SIZE, heapId);
-        GFL_BGSysLoadNCLRDefault(ARCID_FONT, 7, PALTYPE_MAIN_BG, MESSAGE_BG_PLTT_BG2 * MESSAGE_BG_PLTT_SIZE,
-                                 MESSAGE_BG_PLTT_SIZE, heapId);
+        GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, MESSAGE_BG_PLTT_TALK * MESSAGE_BG_PLTT_SIZE,
+                                    MESSAGE_BG_PLTT_SIZE, heapId);
+        GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 7, PALTYPE_MAIN_BG, MESSAGE_BG_PLTT_BG2 * MESSAGE_BG_PLTT_SIZE,
+                                    MESSAGE_BG_PLTT_SIZE, heapId);
     } else if (step == MESSAGE_BG_LOAD_SYSTEM_FRAME) {
-        LoadSysMsgBox(bg, MESSAGE_BG_CHAR_FRAME, MESSAGE_BG_PLTT_BG2_FRAME, 0, heapId);
+        LoadSystemMessageBox(bg, MESSAGE_BG_CHAR_FRAME, MESSAGE_BG_PLTT_BG2_FRAME, 0, heapId);
     } else if (step == MESSAGE_BG_LOAD_LIST_FRAME) {
         MessageBGPrinter_LoadSystemWindowFrameGraphics(heapId);
     }
@@ -2321,38 +2329,38 @@ void setAlphaBlend_wrapper(BOOL on) {
 }
 
 void MessageBGPrinter_ReloadBg(FieldMsgBG *sys) {
-    GFL_BGSysFreeFilledChar(sys->bg, 1, 0);
-    GFL_BGSysFillChar(sys->bg, 0, 1, 0);
-    GFL_BGSysFillScrArea(sys->bg, 0, 0, 0, 0x20, 0x20, BGSYS_FILL_TILE_PALETTE);
-    GFL_BGSysLoadScr(sys->bg);
+    GFL_BGSystemFreeFilledChar(sys->bg, 1, 0);
+    GFL_BGSystemFillChar(sys->bg, 0, 1, 0);
+    GFL_BGSystemFillScriptArea(sys->bg, 0, 0, 0, 0x20, 0x20, BGSYS_FILL_TILE_PALETTE);
+    GFL_BGSystemLoadScript(sys->bg);
     MessageBGPrinter_LoadWindowGraphicsAll(sys->bg, sys->heapId);
     TalkMessageWindow_ReloadFrameGraphics(sys->talk);
 }
 
 static BmpWin *FieldMessageBG_CreateBmpWindow(u32 bg, u32 heapId, u32 x, u32 y, u16 w, u16 h, u16 pal) {
-    BmpWin *win = BmpWin_CreateDynamic(bg, x, y, w, h, pal, 1);
+    BmpWin *win = BmpWindow_CreateDynamic(bg, x, y, w, h, pal, 1);
 
-    GFL_BitmapFill(BmpWin_GetBitmap(win), MESSAGE_BG_COLOR_BG_FILL);
-    BmpWin_FlushMap(win);
-    BmpWin_FlushChar(win);
-    GFL_BGSysLoadScr(bg);
-    BmpWin_DrawFrame(win, WINFRAME_TRANSFER_NOW, MESSAGE_BG_CHAR_FRAME,
-                     pal == MESSAGE_BG_PLTT_BG2 ? MESSAGE_BG_PLTT_BG2_FRAME : MESSAGE_BG_PLTT_FRAME);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win), MESSAGE_BG_COLOR_BG_FILL);
+    BmpWindow_FlushMap(win);
+    BmpWindow_FlushChar(win);
+    GFL_BGSystemLoadScript(bg);
+    BmpWindow_DrawFrame(win, WINFRAME_TRANSFER_NOW, MESSAGE_BG_CHAR_FRAME,
+                        pal == MESSAGE_BG_PLTT_BG2 ? MESSAGE_BG_PLTT_BG2_FRAME : MESSAGE_BG_PLTT_FRAME);
     return win;
 }
 
 static void MessageBGPrinter_DeleteWindow(BmpWin *win) {
-    BmpWin_ClearFrame(win, WINFRAME_TRANSFER_NOW);
-    BmpWin_Free(win);
+    BmpWindow_ClearFrame(win, WINFRAME_TRANSFER_NOW);
+    BmpWindow_Free(win);
 }
 
 static void MessageBGPrinter_LoadMenuGraphicsLower(u32 heapId) {
-    GFL_G2DIOLoadNCLR(ARCID_WINFRAME, GetSysMsgBoxPaletteDatID(0), PALTYPE_MAIN_BG, MESSAGE_BG_PLTT_SIZE,
+    GFL_G2DIOLoadNCLR(ARCID_WINFRAME, GetSystemMessageBoxPaletteDataID(0), PALTYPE_MAIN_BG, MESSAGE_BG_PLTT_SIZE,
                       MESSAGE_BG_PLTT_BG2_FRAME * MESSAGE_BG_PLTT_SIZE, MESSAGE_BG_PLTT_SIZE, heapId);
 }
 
 static void loadPltt(u32 heapId) {
-    GFL_G2DIOLoadNCLR(ARCID_WINFRAME, GetSysMsgBoxPaletteDatID(0), PALTYPE_MAIN_BG, 0,
+    GFL_G2DIOLoadNCLR(ARCID_WINFRAME, GetSystemMessageBoxPaletteDataID(0), PALTYPE_MAIN_BG, 0,
                       MESSAGE_BG_PLTT_FRAME * MESSAGE_BG_PLTT_SIZE, MESSAGE_BG_PLTT_SIZE, heapId);
 }
 

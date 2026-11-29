@@ -58,7 +58,7 @@ static void Demo3DBG_Init(Demo3DBG *bg, HeapID heapId);
 static void Demo3DBG_Free(Demo3DBG *bg);
 static void Demo3DBG_Update(Demo3DBG *bg);
 static void Demo3DBG_VBlank(Demo3DBG *bg);
-static void Demo3DCellActor_Init(Demo3DCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void Demo3DCellActor_Init(Demo3DCellActor *cellActor, const BGSystemVRAMConfig *vramConfig, HeapID heapId);
 static void Demo3DCellActor_Free(Demo3DCellActor *cellActor);
 static void Demo3DCellActor_Update(Demo3DCellActor *cellActor);
 static void Demo3DCellActor_VBlank(Demo3DCellActor *cellActor);
@@ -77,8 +77,8 @@ static const LightSetup sDemo3DLightSetups[LIGHT_COUNT] = {
 
 static const LightSetupList sDemo3DLightSetupList = { sDemo3DLightSetups, LIGHT_COUNT };
 
-static const BGSysLCDConfig sDemo3DLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
-static const ClActSysSetup sDemo3DCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 112, 0, 32, 32, 32, 32, 16, 16 };
+static const BGSystemLCDConfig sDemo3DLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
+static const CellActorSystemSetup sDemo3DCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 112, 0, 32, 32, 32, 32, 16, 16 };
 
 static const Light sDemo3DLights[LIGHT_COUNT] = {
     { { 0, -FX16_ONE, 0 }, GX_RGB(16, 16, 16) },
@@ -89,7 +89,7 @@ static const Light sDemo3DLights[LIGHT_COUNT] = {
 
 // The VRAM banks of a demo with 3D on the upper screen only, and of one with 3D on both
 // clang-format off
-static const BGSysVRAMConfig sDemo3DVRAMConfigs[] = {
+static const BGSystemVRAMConfig sDemo3DVRAMConfigs[] = {
     {
         GX_VRAM_BG_16_F, GX_VRAM_BGEXTPLTT_NONE, GX_VRAM_SUB_BG_128_C, GX_VRAM_SUB_BGEXTPLTT_NONE,
         GX_VRAM_OBJ_16_G, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I, GX_VRAM_SUB_OBJEXTPLTT_NONE,
@@ -133,7 +133,7 @@ static const Demo3DBGSetup sDemo3DBGSetups[BG_COUNT] = {
 static void Demo3DGraphic_G3DInit(void) {
     u32 i;
 
-    GFL_BGSysSet3DBGPriority(0);
+    GFL_BGSystemSet3DBGPriority(0);
     G3X_SetShading(GX_SHADING_HIGHLIGHT);
     G3X_AntiAlias(FALSE);
     G3X_AlphaTest(FALSE, 0);
@@ -143,9 +143,9 @@ static void Demo3DGraphic_G3DInit(void) {
     G3X_SetClearColor(GX_RGB(0, 0, 0), 0, 0x7fff, 63, FALSE);
     G3_ViewPort(0, 0, 255, 191);
     for (i = 0; i < NELEMS(sDemo3DLights); i++) {
-        GFL_G3DSysLightSet(i, &sDemo3DLights[i]);
+        GFL_G3DSystemLightSet(i, &sDemo3DLights[i]);
     }
-    GFL_G3DSysSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_Z);
+    GFL_G3DSystemSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_Z);
 }
 
 Demo3DGraphic *Demo3DGraphic_Create(u32 layout, u32 demoId, HeapID heapId) {
@@ -157,12 +157,12 @@ Demo3DGraphic *Demo3DGraphic_Create(u32 layout, u32 demoId, HeapID heapId) {
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sDemo3DVRAMConfigs[graphic->dual3D]);
-    GFL_BGSysSetDisplayLayout(layout);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sDemo3DVRAMConfigs[graphic->dual3D]);
+    GFL_BGSystemSetDisplayLayout(layout);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     if (!graphic->dual3D) {
         Demo3DBG_Init(&graphic->bg, heapId);
@@ -228,7 +228,7 @@ void Demo3DGraphic_SetLightVector(Demo3DGraphic *graphic, u8 light, const VecFx1
     VecFx16 normal;
 
     VEC_Fx16Normalize(direction, &normal);
-    GFL_G3DLightSetDirVector(graphic->g3d.lights, light, &normal);
+    GFL_G3DLightSetDirectionVector(graphic->g3d.lights, light, &normal);
 }
 
 static void Demo3DGraphic_VBlank(TCB *tcb, void *data) {
@@ -244,27 +244,27 @@ static void Demo3DBG_Init(Demo3DBG *bg, HeapID heapId) {
     u32 i;
 
     MI_CpuFill8(bg, 0, sizeof(Demo3DBG));
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sDemo3DLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sDemo3DLCDConfig);
     for (i = 0; i < NELEMS(sDemo3DBGSetups); i++) {
-        GFL_BGSysCreateBG(sDemo3DBGSetups[i].bg, &sDemo3DBGSetups[i].setup, sDemo3DBGSetups[i].mode);
-        GFL_BGSysClearBG(sDemo3DBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sDemo3DBGSetups[i].bg, sDemo3DBGSetups[i].enabled);
+        GFL_BGSystemCreateBG(sDemo3DBGSetups[i].bg, &sDemo3DBGSetups[i].setup, sDemo3DBGSetups[i].mode);
+        GFL_BGSystemClearBG(sDemo3DBGSetups[i].bg);
+        GFL_BGSystemSetBGEnabled(sDemo3DBGSetups[i].bg, sDemo3DBGSetups[i].enabled);
     }
-    GFL_BGSysFillChar(1, 0, 1, 0);
+    GFL_BGSystemFillChar(1, 0, 1, 0);
 }
 
 static void Demo3DBG_Free(Demo3DBG *bg) {
     u32 i;
 
-    GFL_BGSysFreeFilledChar(1, 1, 0);
+    GFL_BGSystemFreeFilledChar(1, 1, 0);
     for (i = 0; i < NELEMS(sDemo3DBGSetups); i++) {
-        GFL_BGSysSetBGEnabled(sDemo3DBGSetups[i].bg, FALSE);
-        GFL_BGSysReleaseBG(sDemo3DBGSetups[i].bg);
+        GFL_BGSystemSetBGEnabled(sDemo3DBGSetups[i].bg, FALSE);
+        GFL_BGSystemReleaseBG(sDemo3DBGSetups[i].bg);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     MI_CpuFill8(bg, 0, sizeof(Demo3DBG));
 }
 
@@ -272,30 +272,30 @@ static void Demo3DBG_Update(Demo3DBG *bg) {
 }
 
 static void Demo3DBG_VBlank(Demo3DBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
-static void Demo3DCellActor_Init(Demo3DCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+static void Demo3DCellActor_Init(Demo3DCellActor *cellActor, const BGSystemVRAMConfig *vramConfig, HeapID heapId) {
     MI_CpuFill8(cellActor, 0, sizeof(Demo3DCellActor));
-    ClActSys_Create(&sDemo3DCellActorSetup, vramConfig, heapId);
-    cellActor->unit = ClActUnit_Create(32, 0, heapId);
-    ClActUnit_UseSystemRenderer(cellActor->unit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&sDemo3DCellActorSetup, vramConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(32, 0, heapId);
+    CellActorUnit_UseSystemRenderer(cellActor->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void Demo3DCellActor_Free(Demo3DCellActor *cellActor) {
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(Demo3DCellActor));
 }
 
 static void Demo3DCellActor_Update(Demo3DCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void Demo3DCellActor_VBlank(Demo3DCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static CellActorUnit *Demo3DCellActor_GetUnit(Demo3DCellActor *cellActor) {
@@ -303,21 +303,21 @@ static CellActorUnit *Demo3DCellActor_GetUnit(Demo3DCellActor *cellActor) {
 }
 
 static void Demo3DG3dSystem_Init(Demo3DG3dSystem *g3d, HeapID heapId) {
-    GFL_G3DSysCreate(FALSE, 2, FALSE, 4, 0, heapId, Demo3DGraphic_G3DInit);
+    GFL_G3DSystemCreate(FALSE, 2, FALSE, 4, 0, heapId, Demo3DGraphic_G3DInit);
     g3d->lights = GFL_G3DLightCreate(&sDemo3DLightSetupList, heapId);
     GFL_G3DLightFlush(g3d->lights);
 }
 
 static void Demo3DG3dSystem_Free(Demo3DG3dSystem *g3d) {
     GFL_G3DLightFree(g3d->lights);
-    GFL_G3DSysFree();
+    GFL_G3DSystemFree();
 }
 
 static void Demo3DG3dSystem_Begin(Demo3DG3dSystem *g3d) {
-    GFL_G3DSysReset();
-    GFL_G3DSysMtxViewFlush();
+    GFL_G3DSystemReset();
+    GFL_G3DSystemMtxViewFlush();
 }
 
 static void Demo3DG3dSystem_End(Demo3DG3dSystem *g3d) {
-    GFL_G3DSysReqSwapBuffers();
+    GFL_G3DSystemRequestSwapBuffers();
 }

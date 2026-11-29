@@ -117,7 +117,7 @@ sPokemonSelectCameraFrames kind:data(any) addr:0x0219fb50
 sPokemonSelectBallPositions kind:data(any) addr:0x0219fb70
 sPokemonSelectSequenceFuncs kind:data(any) addr:0x0219fb94
 sPokemonSelectPokemonMoves kind:data(any) addr:0x0219fbb8
-PselProcFunctions kind:data(any) addr:0x0219fbe4 ambiguous
+PokemonSelectProcFunctions kind:data(any) addr:0x0219fbe4 ambiguous
 sPokemonSelectSceneActors kind:data(any) addr:0x0219fbf0
 sPokemonSelectSceneResources kind:data(any) addr:0x0219fc30
 sPokemonSelectCameraUpVector kind:data(any) addr:0x0219fc84

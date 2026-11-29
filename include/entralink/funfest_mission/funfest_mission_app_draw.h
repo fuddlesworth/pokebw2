@@ -91,11 +91,11 @@ typedef struct {
     TCBExManager *tcbManager;
     StrBuf *message;
     KeyCursor *keyCursor;
-    AppPrintsysCommon printCommon;
+    AppPrintSystemCommon printCommon;
     FestivalEventParam *param;
     FestivalText *missionText;
     ArcTool *missionArc;
-    FestMissionData *missions;
+    FunfestMissionData *missions;
     LinkFestivalRanking ranking;
     FMissionAppResult result;
     LinkFestivalBest *best;

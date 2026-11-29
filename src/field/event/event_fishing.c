@@ -49,7 +49,7 @@ BOOL CreateSurfPosition(GameData *context, Field *field, VecFx32 *position) {
     mapper = Field_GetG3DMapper(field);
     player = Field_GetPlayer(field);
     actor = FieldPlayer_GetActor(player);
-    direction = GetActorFaceDir(actor);
+    direction = GetActorFaceDirection(actor);
     FieldPlayer_GetWPositionInDirection(player, direction, &targetPosition);
     if (Field_GetResolvedControllerTypeID(field) == 1) {
         return FALSE;
@@ -66,7 +66,7 @@ BOOL CreateSurfPosition(GameData *context, Field *field, VecFx32 *position) {
     if (IsTileSurfWater(GetTileClass(terrain.tileType)) == FALSE) {
         return FALSE;
     }
-    CopyActorWPos(actor, &actorPosition);
+    CopyActorWPosition(actor, &actorPosition);
     heightDifference = actorPosition.y - terrain.height;
     if (heightDifference < 0 || heightDifference >= (5 << 14)) {
         return FALSE;
@@ -92,13 +92,13 @@ GameEvent *EventFieldFishing_Create(Field *field, GameSystem *gsys) {
     work->gsys = gsys;
     work->field = field;
     work->gameData = GSYS_GetGameData(gsys);
-    work->encounterSystem = Field_GetEncountSystem(work->field);
+    work->encounterSystem = Field_GetEncounterSystem(work->field);
     work->records = GameData_GetRecords(work->gameData);
     work->actorSystem = Field_GetActorSystem(work->field);
     work->player = Field_GetPlayer(field);
     work->actor = FieldPlayer_GetActor(work->player);
-    work->faceDirection = GetActorFaceDir(work->actor);
-    FieldPlayer_GetWPos(work->player, &work->playerPos);
+    work->faceDirection = GetActorFaceDirection(work->actor);
+    FieldPlayer_GetWPosition(work->player, &work->playerPos);
     work->playerExState = FieldPlayer_DeriveExState(work->player);
     if (!CreateSurfPosition(work->gameData, work->field, &work->fishingPosition)) {
         work->noFishing = 1;
@@ -160,13 +160,13 @@ GameEventReturnCode EventFieldFishing_Callback(GameEvent *event, u32 *state, voi
             *state = FISHING_STEP_RETURN_FORM;
             break;
         }
-        FieldPlayer_SetSpecialSeq(work->player, 0x200);
+        FieldPlayer_SetSpecialSequence(work->player, 0x200);
         ++*state;
     case FISHING_STEP_WAIT_FORM_CHANGE:
         if (FieldPlayer_StepFormChange(work->player) == TRUE) {
             FieldActor_SetDrawStatus(work->actor, DRAW_STATUS_STOP);
             SetActorReflectionHidden(work->actor, work->hideReflection);
-            GFL_SndSEPlay(SEQ_SE_FLD_19);
+            GFL_SoundSEPlay(SEQ_SE_FLD_19);
             ++*state;
         }
         break;
@@ -197,11 +197,11 @@ GameEventReturnCode EventFieldFishing_Callback(GameEvent *event, u32 *state, voi
             if (result == FISHING_WAIT_PRESSED) {
                 Fishing_DeleteLine(work);
                 FieldActor_SetDrawStatus(work->actor, FISHING_ANIMATION_HOOKED);
-                party = BtlSetup_GetParty(work->battleSetup, 1);
-                pkm = PokeParty_GetPkm(party, 0);
-                species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+                party = BattleSetup_GetParty(work->battleSetup, 1);
+                pkm = PokemonParty_GetPkm(party, 0);
+                species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
                 GameBeacon_BroadcastMission(0x1c, species);
-                EventScriptCall_Start(event, 0x2796, NULL, 0, HEAPID_FIELDMAP);
+                EventScriptCall_Start(event, 0x2796, NULL, 0, HEAPID_FIELD_MAP);
                 *state = FISHING_STEP_BATTLE;
             } else if (result == FISHING_WAIT_TIMEOUT) {
                 RecordAddOne(work->records, 0x50);
@@ -222,16 +222,16 @@ GameEventReturnCode EventFieldFishing_Callback(GameEvent *event, u32 *state, voi
         Fishing_DeleteLine(work);
         if (work->battleSetup != NULL) {
             if (work->isPhenomenon == 1) {
-                EncountSystem_CancelPhenomenon(work->encounterSystem);
+                EncounterSystem_CancelPhenomenon(work->encounterSystem);
             }
-            BtlSetup_Free(work->battleSetup);
+            BattleSetup_Free(work->battleSetup);
         }
         FieldActor_SetDrawStatus(work->actor, FISHING_ANIMATION_REEL_IN_EMPTY);
-        EventScriptCall_Start(event, 0x2792 + *state, NULL, 0, HEAPID_FIELDMAP);
+        EventScriptCall_Start(event, 0x2792 + *state, NULL, 0, HEAPID_FIELD_MAP);
         *state = FISHING_STEP_RETURN_FORM;
         break;
     case FISHING_STEP_RETURN_FORM:
-        FieldPlayer_SetSpecialSeq(work->player, 8);
+        FieldPlayer_SetSpecialSequence(work->player, 8);
         *state = FISHING_STEP_WAIT_RETURN_FORM;
     case FISHING_STEP_WAIT_RETURN_FORM:
         if (FieldPlayer_StepFormChange(work->player) != TRUE) {

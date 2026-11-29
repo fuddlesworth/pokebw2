@@ -38,28 +38,28 @@ static BOOL WorldTournamentTournament_IsOpenByCounts(GameData *gameData, u32 tou
 
 void WorldTournamentTool_LoadTrainerName(HeapID heapId, u32 message, StrBuf *stringBuffer) {
     MsgData *msgData =
-        GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_TRAINER_NAMES, heapId);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_TRAINER_NAMES, heapId);
 
     if (msgData != NULL) {
-        GFL_MsgDataLoadStrbuf(msgData, message, stringBuffer);
-        GFL_MsgDataFree(msgData);
+        GFL_MessageDataLoadStringBuffer(msgData, message, stringBuffer);
+        GFL_MessageDataFree(msgData);
     }
 }
 
 void WorldTournamentTool_LoadTrainerClassName(HeapID heapId, u32 message, StrBuf *stringBuffer) {
     MsgData *msgData =
-        GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_TRAINER_CLASS_NAMES, heapId);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_TRAINER_CLASS_NAMES, heapId);
 
     if (msgData != NULL) {
-        GFL_MsgDataLoadStrbuf(msgData, message, stringBuffer);
-        GFL_MsgDataFree(msgData);
+        GFL_MessageDataLoadStringBuffer(msgData, message, stringBuffer);
+        GFL_MessageDataFree(msgData);
     }
 }
 
-WbtTrainers *WbtTrainers_Load(HeapID heapId) {
-    ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_WBT_TOOL, HEAPID_TAIL(heapId));
+WorldTournamentTrainers *WorldTournamentTrainers_Load(HeapID heapId) {
+    ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_WBT_TOOL, HEAPID_TAIL(heapId));
     u32 size = GFL_ArcToolGetDataLength(handle, 0);
-    WbtTrainers *trainers = GFL_HeapAllocate(heapId, size + 4, TRUE, "wbt_tool.c", 126);
+    WorldTournamentTrainers *trainers = GFL_HeapAllocate(heapId, size + 4, TRUE, "wbt_tool.c", 126);
 
     trainers->count = size / sizeof(WorldTournamentTrainer);
     GFL_ArcToolRead(handle, 0, trainers->trainers);
@@ -67,32 +67,32 @@ WbtTrainers *WbtTrainers_Load(HeapID heapId) {
     return trainers;
 }
 
-void WbtTrainers_Free(WbtTrainers *trainers) {
+void WorldTournamentTrainers_Free(WorldTournamentTrainers *trainers) {
     GFL_HeapFree(trainers);
 }
 
-void WorldTournamentTrainers_Get(WbtTrainers *trainers, u32 index, WorldTournamentTrainer *dest) {
+void WorldTournamentTrainers_Get(WorldTournamentTrainers *trainers, u32 index, WorldTournamentTrainer *dest) {
     *dest = trainers->trainers[index];
 }
 
-BOOL WbtTrainers_IsValid(WbtTrainers *trainers, u8 index) {
+BOOL WorldTournamentTrainers_IsValid(WorldTournamentTrainers *trainers, u8 index) {
     if (index < trainers->count) {
         return TRUE;
     }
     return FALSE;
 }
 
-u16 WbtTrainers_GetObjCode(WbtTrainers *trainers, u8 index) {
+u16 WorldTournamentTrainers_GetObjCode(WorldTournamentTrainers *trainers, u8 index) {
     return trainers->trainers[index].objCode;
 }
 
-int WbtTrainers_GetRank(WbtTrainers *trainers, u8 index) {
+int WorldTournamentTrainers_GetRank(WorldTournamentTrainers *trainers, u8 index) {
     return trainers->trainers[index].rank;
 }
 
 // Meant to keep the style in range, but it can never change it
 static int WorldTournamentStyle_GetIndex(int style) {
-    if (style < WBT_STYLE_SINGLE && style > WBT_STYLE_ROTATION) {
+    if (style < WORLD_TOURNAMENT_STYLE_SINGLE && style > WORLD_TOURNAMENT_STYLE_ROTATION) {
         style = 0;
     }
     return style;
@@ -101,11 +101,11 @@ static int WorldTournamentStyle_GetIndex(int style) {
 void WorldTournamentStyle_LoadName(int style, StrBuf *stringBuffer) {
     u16 message = sBattleStyles[WorldTournamentStyle_GetIndex(style)].name;
     MsgData *msgData =
-        GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_PARTY, HEAPID_FIELDMAP);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_PARTY, HEAPID_FIELD_MAP);
 
     if (msgData != NULL) {
-        GFL_MsgDataLoadStrbuf(msgData, message, stringBuffer);
-        GFL_MsgDataFree(msgData);
+        GFL_MessageDataLoadStringBuffer(msgData, message, stringBuffer);
+        GFL_MessageDataFree(msgData);
     }
 }
 
@@ -134,11 +134,11 @@ u8 WorldTournamentTool_GetPartyMainType(PokeParty *party, u64 seed) {
     u8 n;
 
     MI_CpuFill8(counts, 0, sizeof(counts));
-    count = PokeParty_GetPkmCount(party);
+    count = PokemonParty_GetPkmCount(party);
     for (i = 0; i < count; i++) {
-        pkm = PokeParty_GetPkm(party, i);
-        type1 = PokeParty_GetParam(pkm, PKM_PARAM_TYPE1, NULL);
-        type2 = PokeParty_GetParam(pkm, PKM_PARAM_TYPE2, NULL);
+        pkm = PokemonParty_GetPkm(party, i);
+        type1 = PokemonParty_GetParam(pkm, PKM_PARAM_TYPE1, NULL);
+        type2 = PokemonParty_GetParam(pkm, PKM_PARAM_TYPE2, NULL);
         if (type1 != TYPE_NULL) {
             counts[type1]++;
         }
@@ -165,11 +165,11 @@ u8 WorldTournamentTool_GetPartyMainType(PokeParty *party, u64 seed) {
 }
 
 static void WorldTournamentTournament_LoadWindowCounts(GameData *gameData, u16 *counts) {
-    void *save = GameData_GetWbtSave(gameData);
+    void *save = GameData_GetWorldTournamentSave(gameData);
     int i;
 
-    for (i = 0; i < WBT_TOURNAMENT_COUNT; i++) {
-        counts[i] = WbtSave_GetCount(save, i);
+    for (i = 0; i < WORLD_TOURNAMENT_TOURNAMENT_COUNT; i++) {
+        counts[i] = WorldTournamentSave_GetCount(save, i);
     }
 }
 
@@ -199,9 +199,9 @@ static BOOL WorldTournamentTournament_IsOpenByCounts(GameData *gameData, u32 tou
         break;
     case WORLD_TOURNAMENT_TOURNAMENT_CHAMPIONS:
         return counts[WORLD_TOURNAMENT_RECORD_WORLD_LEADERS] >= 10;
-    case WBT_TOURNAMENT_TYPE_EXPERT:
+    case WORLD_TOURNAMENT_TOURNAMENT_TYPE_EXPERT:
         return allLeaders;
-    case WBT_TOURNAMENT_DOWNLOADED:
+    case WORLD_TOURNAMENT_TOURNAMENT_DOWNLOADED:
         return counts[WORLD_TOURNAMENT_RECORD_DRIFTVEIL] != 0;
     case WORLD_TOURNAMENT_TOURNAMENT_DRIFTVEIL_FIRST:
         return counts[WORLD_TOURNAMENT_RECORD_DRIFTVEIL] == 0;
@@ -226,14 +226,14 @@ static BOOL WorldTournamentTournament_IsOpenByCounts(GameData *gameData, u32 tou
     return FALSE;
 }
 
-BOOL WbtTournament_IsOpen(GameData *gameData, u32 tournament) {
+BOOL WorldTournamentTournament_IsOpen(GameData *gameData, u32 tournament) {
     u16 counts[30];
 
     WorldTournamentTournament_LoadWindowCounts(gameData, counts);
     return WorldTournamentTournament_IsOpenByCounts(gameData, tournament, counts);
 }
 
-BOOL WbtTournament_WouldOpen(GameData *gameData, u32 won, u32 tournament) {
+BOOL WorldTournamentTournament_WouldOpen(GameData *gameData, u32 won, u32 tournament) {
     u16 counts[30];
     BOOL before;
     BOOL after;
@@ -253,7 +253,7 @@ BOOL WbtTournament_WouldOpen(GameData *gameData, u32 won, u32 tournament) {
 }
 
 u32 WorldTournamentTournament_GetRecord(u32 tournament, u32 type) {
-    if (tournament != WBT_TOURNAMENT_TYPE_EXPERT) {
+    if (tournament != WORLD_TOURNAMENT_TOURNAMENT_TYPE_EXPERT) {
         type = GetPWTTournamentInfo(tournament)->record;
     }
     return type;
@@ -263,7 +263,7 @@ u32 WorldTournamentTournament_FromRecord(int record) {
     u32 i;
 
     if (record <= TYPE_DARK) {
-        return WBT_TOURNAMENT_TYPE_EXPERT;
+        return WORLD_TOURNAMENT_TOURNAMENT_TYPE_EXPERT;
     }
     for (i = 0; i < NELEMS(PWT_TOURNAMENT_INFO); i++) {
         if (record == PWT_TOURNAMENT_INFO[i].record) {
@@ -277,8 +277,8 @@ u32 WorldTournamentTournament_GetKind(u32 tournament) {
     return GetPWTTournamentInfo(tournament)->kind;
 }
 
-BOOL WbtTournament_IsInCategory(u32 tournament, u32 value) {
-    const WbtTournamentInfo *info = GetPWTTournamentInfo(tournament);
+BOOL WorldTournamentTournament_IsInCategory(u32 tournament, u32 value) {
+    const WorldTournamentTournamentInfo *info = GetPWTTournamentInfo(tournament);
 
     if (info->category == value) {
         return TRUE;

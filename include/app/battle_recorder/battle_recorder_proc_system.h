@@ -38,17 +38,17 @@ typedef struct {
 
 BrProcSys *BattleRecorderProcSystem_Init(u16 procID, const BattleRecorderProcData *tbl, u16 tbl_max, void *work,
                                          BattleRecorderProcSystemRecovery *recovery, HeapID heapId);
-void BattleRecorderProcSystem_Exit(BrProcSys *p_wk);
-void BattleRecorderProcSystem_Main(BrProcSys *p_wk);
-BOOL BattleRecorderProcSystem_IsEnd(BrProcSys *p_wk);
-HeapID BattleRecorderProcSystem_GetHeapID(BrProcSys *p_wk);
+void BattleRecorderProcSystem_Exit(BrProcSys *p_work);
+void BattleRecorderProcSystem_Main(BrProcSys *p_work);
+BOOL BattleRecorderProcSystem_IsEnd(BrProcSys *p_work);
+HeapID BattleRecorderProcSystem_GetHeapID(BrProcSys *p_work);
 // Ends the current screen and returns to the one under it
-void BattleRecorderProcSystem_Pop(BrProcSys *p_wk);
+void BattleRecorderProcSystem_Pop(BrProcSys *p_work);
 // Starts a screen on top of the current one
-void BattleRecorderProcSystem_Push(BrProcSys *p_wk, u16 procID);
+void BattleRecorderProcSystem_Push(BrProcSys *p_work, u16 procID);
 // Saves the stack to the recovery and ends every screen, to play a battle video
-void BattleRecorderProcSystem_Interrupt(BrProcSys *p_wk);
+void BattleRecorderProcSystem_Interrupt(BrProcSys *p_work);
 // Ends every screen
-void BattleRecorderProcSystem_Abort(BrProcSys *p_wk);
+void BattleRecorderProcSystem_Abort(BrProcSys *p_work);
 
 #endif // POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_PROC_SYSTEM_H

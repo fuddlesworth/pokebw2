@@ -258,7 +258,7 @@ static BOOL MBDataConv_Connect(MBDataConv *conv, u32 *seq) {
         break;
     case MB_DATACONV_CONNECT_SEQ_SEND_PARENT_INFO:
         conv->parentInfo.textSpeed = TextSpeed_GetCurrentWait();
-        conv->parentInfo.language = GFL_MsgDataGetDefaultLangID();
+        conv->parentInfo.language = GFL_MessageDataGetDefaultLangID();
         if (MBComm_SendParentInfo(conv->comm, &conv->parentInfo)) {
             (*seq)++;
         }
@@ -310,12 +310,12 @@ static MBGameRegistry *MBDataConv_CreateRegistry(StrBuf *name, StrBuf *intro, He
 
     registry->romFilePathp = "/dl_rom/child2_r_eng.srl";
     registry->gameNamep = GFL_HeapAllocate(heapId, 0x60, TRUE, "mb_parent_dataconv_sys.c", 537);
-    length = GFL_StrBufGetCharCount(name);
-    MI_CpuCopy16(GFL_StrBufGetStringPtr(name), registry->gameNamep, length * 2);
+    length = GFL_StringBufGetCharCount(name);
+    MI_CpuCopy16(GFL_StringBufGetStringPtr(name), registry->gameNamep, length * 2);
     registry->gameNamep[length] = 0;
     registry->gameIntroductionp = GFL_HeapAllocate(heapId, 0xc0, TRUE, "mb_parent_dataconv_sys.c", 545);
-    length = GFL_StrBufGetCharCount(intro);
-    MI_CpuCopy16(GFL_StrBufGetStringPtr(intro), registry->gameIntroductionp, length * 2);
+    length = GFL_StringBufGetCharCount(intro);
+    MI_CpuCopy16(GFL_StringBufGetStringPtr(intro), registry->gameIntroductionp, length * 2);
     registry->gameIntroductionp[length] = 0;
     // The child's font has the characters of the game's charset at other codes
     for (i = 0; i < 0x60; i++) {

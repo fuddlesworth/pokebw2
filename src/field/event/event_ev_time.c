@@ -89,7 +89,7 @@ static void midnight(GameData *gameData, s32 days) {
     JoinAvenueOccupants *occupants;
 
     EventWork_ResetDailyFlags(GameData_GetEventWork(gameData));
-    EncountSave_RerollSwarmLocation(save);
+    EncounterSave_RerollSwarmLocation(save);
     pokerusDecay(GameData_GetParty(gameData), days);
     RecordFinishDay(GameData_GetRecords(gameData));
     UnityTower_AgeTodayRegions(getUnityTower_SurveySaveBlkAddrress(save));
@@ -104,7 +104,7 @@ static void midnight(GameData *gameData, s32 days) {
 }
 
 static void minutesPassed(GameData *gameData, s32 minutes, const RTCTime *time) {
-    PokeParty *party = SaveControl_GetPokePartySave(GameData_GetSaveControl(gameData));
+    PokeParty *party = SaveControl_GetPokemonPartySave(GameData_GetSaveControl(gameData));
 
     ShayminForm_CheckNightPassed(gameData, party, minutes, time, GameData_GetSeason(gameData));
     TrainerGameInfo_SubHallOfFameMinutes(getTrainerGameInfoAddress(GameData_GetSaveControl(gameData)), minutes);

@@ -48,7 +48,7 @@ enum {
 // The rest, and the fields, are ours
 
 // The extra data a person brings, in the order the file fills them: the adventure, two sets of the records of
-// ResortWork_Get, the player's own values, the recent activities and two messages
+// JoinAvenueWork_Get, the player's own values, the recent activities and two messages
 enum {
     JOIN_AVE_DATA_ADVENTURE,
     JOIN_AVE_DATA_RECORDS1,

@@ -15,14 +15,14 @@
 
 void BeginContinuePlaceNameDisplay(PlaceName *placeName, s32 zoneId);
 void BeginForcePlaceNameDisplay(PlaceName *placeName, s32 zoneId);
-void EncEff_StartEvent(EncEff *encEff, GameEvent *event, s32 effect);
+void EncounterEffect_StartEvent(EncEff *encEff, GameEvent *event, s32 effect);
 void FieldG2D_Prepare3DSurface(Field *field);
 void FieldG2D_SetLCDConfig(void);
 FieldActor *FieldPlayer_GetActor(FieldPlayer *player);
 // GENDER_MALE or GENDER_FEMALE
 u32 FieldPlayer_GetSex(FieldPlayer *player);
-void FieldPlayer_GetWPos(FieldPlayer *player, VecFx32 *pos);
-u16 FieldPlayer_GetFaceDir(FieldPlayer *player);
+void FieldPlayer_GetWPosition(FieldPlayer *player, VecFx32 *pos);
+u16 FieldPlayer_GetFaceDirection(FieldPlayer *player);
 // The unit vector of the direction on the grid, and the rail position a step in the direction on rails
 void FieldPlayer_GetMoveOffsetInDirection(FieldPlayer *player, u16 dir, VecFx32 *vec);
 // Whether the player is on a catwalk, and takes them off it
@@ -32,7 +32,7 @@ void FieldPlayer_GetNoGridLocationByDirection(FieldPlayer *player, u16 dir, Rail
 // The player's object code for a sex, in a form or an extra state
 u16 FieldPlayer_GetObjCodeByForme(u32 sex, u32 forme);
 u16 FieldPlayer_GetObjCodeByExState(u32 sex, u32 exState);
-FieldMsgBG *Field_GetMsgBGSys(Field *field);
+FieldMsgBG *Field_GetMessageBGSystem(Field *field);
 BOOL Field_IsEventRunning(Field *field);
 u32 Field_GetRenderMode(Field *field);
 void Field_SetRenderMode(Field *field, u32 mode);
@@ -59,7 +59,7 @@ struct FieldColorPostFX {
 // Recolors a texture resource with the field's color post-FX
 void FieldColorPostFX_Apply(FieldColorPostFX *postFx, G3DResource *texture);
 fx32 Field_GetActorYOffset(Field *field);
-void FieldPlayer_GetGPos(FieldPlayer *player, s16 *x, s16 *y, s16 *z);
+void FieldPlayer_GetGPosition(FieldPlayer *player, s16 *x, s16 *y, s16 *z);
 // A number below 6 that overlay 137 reads from the game data
 u32 TrainerCard_CountStars(GameData *gameData);
 // The grid position in front of the player, facing dir
@@ -102,7 +102,7 @@ PartySelectList *PartySelectList_Create(Field *field, PokeParty *party, PokePart
 BOOL PartySelectList_Main(PartySelectList *select);
 int PartySelectList_Delete(PartySelectList *select, u32 *ineligible);
 FieldEffectTask *FieldEffectBtrain_Start(FieldEffects *effects, u32 trainIdx, const VecFx32 *pos);
-void FieldEffectBtrain_SetAnim(FieldEffectTask *task, u16 anmIdx);
+void FieldEffectBtrain_SetAnim(FieldEffectTask *task, u16 animIdx);
 void FieldEffectBtrain_SetHidden(FieldEffectTask *task, u16 hidden);
 void FieldPlayer_SetWPosition(FieldPlayer *player, const VecFx32 *pos);
 void FieldPlayer_SetDirection(FieldPlayer *player, u16 dir);
@@ -153,8 +153,8 @@ FieldG3DMapper *Field_GetG3DMapper(Field *field);
 GameSystem *Field_GetGameSystem(Field *field);
 AreaData *Field_GetAreaData(Field *field);
 TCBManager *Field_GetTCBManager(Field *field);
-EncEff *Field_GetEncEff(Field *field);
-EncountSystem *Field_GetEncountSystem(Field *field);
+EncEff *Field_GetEncounterEffect(Field *field);
+EncountSystem *Field_GetEncounterSystem(Field *field);
 u16 Field_GetHeapID(Field *field);
 FieldLensFlare *Field_GetLensFlare(Field *field);
 PlaceName *Field_GetPlaceName(Field *field);
@@ -167,8 +167,8 @@ void Field_SetSeasonBannerOverdrawFlag(Field *field, BOOL flag);
 u32 GetZoneFogIndexAll(Field *field, u16 zoneId);
 void ShutdownFollowWork(GameData *gameData);
 void EvTime_Update(GameData *gameData);
-void FestMission_OnZoneEnter(GameSystem *gsys, u16 zoneId);
-void FieldPlayer_GetNogridNextRailLocation(FieldPlayer *player, RailPosition *pos);
+void FunfestMission_OnZoneEnter(GameSystem *gsys, u16 zoneId);
+void FieldPlayer_GetNoGridNextRailLocation(FieldPlayer *player, RailPosition *pos);
 void EffectEncounter_SetEffectPaused(EncountSystem *encount, u32 paused);
 
 // One of N's Pokémon, which createNPkm makes
@@ -190,7 +190,7 @@ void Field_RequestClose(Field *field);
 BOOL Field_CheckMapLoadFinished(Field *field);
 void FieldRenderPhase2_FieldEffect(Field *field);
 void FieldRenderPhase2_EncounterEffect(Field *field);
-FieldDispControl *FieldG2D_GetDispControl(Field *field);
+FieldDispControl *FieldG2D_GetDisplayControl(Field *field);
 FieldEffects *Field_GetFieldEffects(Field *field);
 FieldG3DObjSystem *Field_GetG3DObjSystem(Field *field);
 // No fog, which GetZoneFogIndex and GetZoneFogIndexAll return for a zone without one

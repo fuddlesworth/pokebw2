@@ -68,19 +68,19 @@ static void PokedexListObj_LoadIcon(PokedexListWork *wk, u32 id, u16 species, u1
 static u32 PokedexListObj_FindFreeIcon(PokedexListWork *wk, BOOL touchScreen);
 
 static const PokedexActorTemplate sPokedexListActorTemplates[] = {
-    { { 252, 12, 2, 0, 1 }, CHAR_RESOURCE_LIST, RESOURCE_LIST, RESOURCE_LIST, 0, CLACT_SURFACE_MAIN },
-    { { 252, 84, 3, 10, 1 }, CHAR_RESOURCE_LIST, RESOURCE_LIST, RESOURCE_LIST, 0, CLACT_SURFACE_MAIN },
-    { { 48, 48, 6, 10, 1 }, CHAR_RESOURCE_LIST, RESOURCE_LIST, RESOURCE_LIST, 0, CLACT_SURFACE_MAIN },
-    { { 32, 110, 13, 10, 1 }, CHAR_RESOURCE_LIST, RESOURCE_LIST, RESOURCE_LIST, 0, CLACT_SURFACE_MAIN },
-    { { 32, 133, 13, 10, 1 }, CHAR_RESOURCE_LIST, RESOURCE_LIST, RESOURCE_LIST, 0, CLACT_SURFACE_MAIN },
-    { { 32, 156, 13, 10, 1 }, CHAR_RESOURCE_LIST, RESOURCE_LIST, RESOURCE_LIST, 0, CLACT_SURFACE_MAIN },
-    { { 232, 168, 1, 0, 1 }, CHAR_RESOURCE_TOUCHBAR, RESOURCE_TOUCHBAR, RESOURCE_TOUCHBAR, 0, CLACT_SURFACE_MAIN },
-    { { 208, 168, 0, 0, 1 }, CHAR_RESOURCE_TOUCHBAR, RESOURCE_TOUCHBAR, RESOURCE_TOUCHBAR, 0, CLACT_SURFACE_MAIN },
-    { { 188, 172, 6, 0, 1 }, CHAR_RESOURCE_TOUCHBAR, RESOURCE_TOUCHBAR, RESOURCE_TOUCHBAR, 0, CLACT_SURFACE_MAIN },
-    { { 160, 168, 5, 0, 1 }, CHAR_RESOURCE_TOUCHBAR, RESOURCE_TOUCHBAR, RESOURCE_TOUCHBAR, 0, CLACT_SURFACE_MAIN },
-    { { 136, 168, 4, 0, 1 }, CHAR_RESOURCE_TOUCHBAR, RESOURCE_TOUCHBAR, RESOURCE_TOUCHBAR, 0, CLACT_SURFACE_MAIN },
-    { { 36, 180, 1, 0, 1 }, CHAR_RESOURCE_LIST, RESOURCE_LIST, RESOURCE_LIST, 0, CLACT_SURFACE_MAIN },
-    { { 104, 180, 0, 0, 1 }, CHAR_RESOURCE_LIST, RESOURCE_LIST, RESOURCE_LIST, 0, CLACT_SURFACE_MAIN },
+    { { 252, 12, 2, 0, 1 }, CHAR_RESOURCE_LIST, RESOURCE_LIST, RESOURCE_LIST, 0, CELL_ACTOR_SURFACE_MAIN },
+    { { 252, 84, 3, 10, 1 }, CHAR_RESOURCE_LIST, RESOURCE_LIST, RESOURCE_LIST, 0, CELL_ACTOR_SURFACE_MAIN },
+    { { 48, 48, 6, 10, 1 }, CHAR_RESOURCE_LIST, RESOURCE_LIST, RESOURCE_LIST, 0, CELL_ACTOR_SURFACE_MAIN },
+    { { 32, 110, 13, 10, 1 }, CHAR_RESOURCE_LIST, RESOURCE_LIST, RESOURCE_LIST, 0, CELL_ACTOR_SURFACE_MAIN },
+    { { 32, 133, 13, 10, 1 }, CHAR_RESOURCE_LIST, RESOURCE_LIST, RESOURCE_LIST, 0, CELL_ACTOR_SURFACE_MAIN },
+    { { 32, 156, 13, 10, 1 }, CHAR_RESOURCE_LIST, RESOURCE_LIST, RESOURCE_LIST, 0, CELL_ACTOR_SURFACE_MAIN },
+    { { 232, 168, 1, 0, 1 }, CHAR_RESOURCE_TOUCHBAR, RESOURCE_TOUCHBAR, RESOURCE_TOUCHBAR, 0, CELL_ACTOR_SURFACE_MAIN },
+    { { 208, 168, 0, 0, 1 }, CHAR_RESOURCE_TOUCHBAR, RESOURCE_TOUCHBAR, RESOURCE_TOUCHBAR, 0, CELL_ACTOR_SURFACE_MAIN },
+    { { 188, 172, 6, 0, 1 }, CHAR_RESOURCE_TOUCHBAR, RESOURCE_TOUCHBAR, RESOURCE_TOUCHBAR, 0, CELL_ACTOR_SURFACE_MAIN },
+    { { 160, 168, 5, 0, 1 }, CHAR_RESOURCE_TOUCHBAR, RESOURCE_TOUCHBAR, RESOURCE_TOUCHBAR, 0, CELL_ACTOR_SURFACE_MAIN },
+    { { 136, 168, 4, 0, 1 }, CHAR_RESOURCE_TOUCHBAR, RESOURCE_TOUCHBAR, RESOURCE_TOUCHBAR, 0, CELL_ACTOR_SURFACE_MAIN },
+    { { 36, 180, 1, 0, 1 }, CHAR_RESOURCE_LIST, RESOURCE_LIST, RESOURCE_LIST, 0, CELL_ACTOR_SURFACE_MAIN },
+    { { 104, 180, 0, 0, 1 }, CHAR_RESOURCE_LIST, RESOURCE_LIST, RESOURCE_LIST, 0, CELL_ACTOR_SURFACE_MAIN },
 };
 
 void PokedexListObj_Init(PokedexListWork *wk) {
@@ -89,106 +89,106 @@ void PokedexListObj_Init(PokedexListWork *wk) {
     PokedexListObj_InitBlinkAnim(wk);
     PokedexListObj_CreateActors(wk);
     PokedexListObj_CreateIcons(wk);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 void PokedexListObj_Exit(PokedexListWork *wk) {
     PokedexListObj_ExitBlinkAnim(wk);
     PokedexListObj_DeleteActors(wk);
     PokedexListObj_FreeResources(wk);
-    ClActSys_Delete();
+    CellActorSystem_Delete();
 }
 
 void PokedexListObj_Update(PokedexListWork *wk) {
     u32 i;
 
     if (wk->blinkStopped == FALSE) {
-        BlinkPalAnm_Main(wk->blinkAnim);
+        BlinkPaletteAnim_Main(wk->blinkAnim);
     }
     for (i = 0; i < POKEDEX_LIST_OBJ_COUNT; i++) {
-        if (wk->actors[i] != NULL && ClActor_IsAutoAnim(wk->actors[i]) != TRUE) {
-            ClActor_SetAnimSpeed(wk->actors[i], FX32_ONE);
+        if (wk->actors[i] != NULL && CellActor_IsAutoAnim(wk->actors[i]) != TRUE) {
+            CellActor_SetAnimSpeed(wk->actors[i], FX32_ONE);
         }
     }
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 void PokedexListObj_SetAnimSequence(PokedexListWork *wk, u32 id, u32 anm) {
-    ClActor_SetAnimTime(wk->actors[id], 0);
-    ClActor_SetSequence(wk->actors[id], anm);
-    ClActor_StartAnim(wk->actors[id]);
+    CellActor_SetAnimTime(wk->actors[id], 0);
+    CellActor_SetSequence(wk->actors[id], anm);
+    CellActor_StartAnim(wk->actors[id]);
 }
 
 void PokedexListObj_EndAnim(PokedexListWork *wk, u32 id) {
-    ClActor_StopAnim(wk->actors[id]);
+    CellActor_StopAnim(wk->actors[id]);
 }
 
 void PokedexListObj_SetAnim(PokedexListWork *wk, u32 id, u32 anm) {
     PokedexListObj_SetAnimSequence(wk, id, anm);
-    ClActor_SetAutoAnim(wk->actors[id], TRUE);
+    CellActor_SetAutoAnim(wk->actors[id], TRUE);
 }
 
 u32 PokedexListObj_GetAnim(PokedexListWork *wk, u32 id) {
-    return ClActor_GetSequence(wk->actors[id]);
+    return CellActor_GetSequence(wk->actors[id]);
 }
 
 BOOL PokedexListObj_IsAnimPlaying(PokedexListWork *wk, u32 id) {
-    return ClActor_IsAnimActive(wk->actors[id]);
+    return CellActor_IsAnimActive(wk->actors[id]);
 }
 
 void PokedexListObj_SetVisible(PokedexListWork *wk, u32 id, BOOL visible) {
     if (wk->actors[id] != NULL) {
-        ClActor_SetVisible(wk->actors[id], visible);
+        CellActor_SetVisible(wk->actors[id], visible);
     }
 }
 
 BOOL PokedexListObj_IsVisible(PokedexListWork *wk, u32 id) {
-    return ClActor_IsVisible(wk->actors[id]);
+    return CellActor_IsVisible(wk->actors[id]);
 }
 
 void PokedexListObj_SetBlend(PokedexListWork *wk, u32 id, BOOL blend) {
     if (blend == TRUE) {
-        ClActor_SetObjMode(wk->actors[id], GX_OAM_MODE_XLU);
+        CellActor_SetObjMode(wk->actors[id], GX_OAM_MODE_XLU);
     } else {
-        ClActor_SetObjMode(wk->actors[id], GX_OAM_MODE_NORMAL);
+        CellActor_SetObjMode(wk->actors[id], GX_OAM_MODE_NORMAL);
     }
 }
 
 void PokedexListObj_SetPosition(PokedexListWork *wk, u32 id, s16 x, s16 y, u16 surface) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
     pos.x = x;
     pos.y = y;
-    ClActor_SetSurfacePos(wk->actors[id], &pos, surface);
+    CellActor_SetSurfacePosition(wk->actors[id], &pos, surface);
 }
 
 void PokedexListObj_GetPosition(PokedexListWork *wk, u32 id, s16 *x, s16 *y, u16 surface) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
-    ClActor_GetSurfacePos(wk->actors[id], &pos, surface);
+    CellActor_GetSurfacePosition(wk->actors[id], &pos, surface);
     *x = pos.x;
     *y = pos.y;
 }
 
 static void PokedexListObj_InitSystem(void) {
-    ClActSysSetup setup = { 0,
-                            0,
-                            0,
-                            512,
-                            4,
-                            124,
-                            4,
-                            124,
-                            0,
-                            POKEDEX_LIST_CHAR_RESOURCE_COUNT,
-                            POKEDEX_LIST_PALETTE_RESOURCE_COUNT,
-                            POKEDEX_LIST_CELL_RESOURCE_COUNT,
-                            0,
-                            16,
-                            16 };
+    CellActorSystemSetup setup = { 0,
+                                   0,
+                                   0,
+                                   512,
+                                   4,
+                                   124,
+                                   4,
+                                   124,
+                                   0,
+                                   POKEDEX_LIST_CHAR_RESOURCE_COUNT,
+                                   POKEDEX_LIST_PALETTE_RESOURCE_COUNT,
+                                   POKEDEX_LIST_CELL_RESOURCE_COUNT,
+                                   0,
+                                   16,
+                                   16 };
 
-    ClActSys_Create(&setup, PokedexListMain_GetVRAMConfig(), HEAPID_POKEDEX_LIST);
+    CellActorSystem_Create(&setup, PokedexListMain_GetVRAMConfig(), HEAPID_POKEDEX_LIST);
 }
 
 static void PokedexListObj_LoadResources(PokedexListWork *wk) {
@@ -197,7 +197,7 @@ static void PokedexListObj_LoadResources(PokedexListWork *wk) {
     u32 *chars, *palette, *cells;
 
     for (i = 0; i < POKEDEX_LIST_CHAR_RESOURCE_COUNT; i++) {
-        wk->charRes[i] = -1;
+        wk->charResource[i] = -1;
     }
     for (i = 0; i < POKEDEX_LIST_PALETTE_RESOURCE_COUNT; i++) {
         wk->paletteRes[i] = -1;
@@ -206,55 +206,61 @@ static void PokedexListObj_LoadResources(PokedexListWork *wk) {
         wk->cellRes[i] = -1;
     }
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
-    wk->charRes[CHAR_RESOURCE_LIST] = ClActSys_LoadChars(arc, 57, FALSE, CLACT_VRAM_MAIN, HEAPID_POKEDEX_LIST);
-    wk->paletteRes[RESOURCE_LIST] = ClActSys_LoadPltt(arc, 53, CLACT_VRAM_MAIN, 0 * 0x20, HEAPID_POKEDEX_LIST);
-    wk->cellRes[RESOURCE_LIST] = ClActSys_LoadCellAnims(arc, 63, 73, HEAPID_POKEDEX_LIST);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
+    wk->charResource[CHAR_RESOURCE_LIST] =
+        CellActorSystem_LoadChars(arc, 57, FALSE, CELL_ACTOR_VRAM_MAIN, HEAPID_POKEDEX_LIST);
+    wk->paletteRes[RESOURCE_LIST] =
+        CellActorSystem_LoadPltt(arc, 53, CELL_ACTOR_VRAM_MAIN, 0 * 0x20, HEAPID_POKEDEX_LIST);
+    wk->cellRes[RESOURCE_LIST] = CellActorSystem_LoadCellAnims(arc, 63, 73, HEAPID_POKEDEX_LIST);
     GFL_ArcToolFree(arc);
 
     // The icons of each screen; their characters are loaded over when a row is drawn
-    arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
-    chars = &wk->charRes[CHAR_RESOURCE_ICON];
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
+    chars = &wk->charResource[CHAR_RESOURCE_ICON];
     palette = &wk->paletteRes[RESOURCE_ICON];
     cells = &wk->cellRes[RESOURCE_ICON];
     for (i = 0; i < POKEDEX_LIST_ICON_COUNT; i++) {
-        chars[i] = ClActSys_LoadChars(arc, PokeParty_GetIconIndex(0, 0, 0, FALSE), FALSE, CLACT_VRAM_MAIN,
-                                      HEAPID_POKEDEX_LIST);
+        chars[i] = CellActorSystem_LoadChars(arc, PokemonParty_GetIconIndex(0, 0, 0, FALSE), FALSE,
+                                             CELL_ACTOR_VRAM_MAIN, HEAPID_POKEDEX_LIST);
     }
-    *palette = ClActSys_LoadPlttEx(arc, PokeIcon_GetPaletteFile(), CLACT_VRAM_MAIN, 4 * 0x20, HEAPID_POKEDEX_LIST);
-    *cells = ClActSys_LoadCellAnims(arc, PokeIcon_GetCellFile_Main(), getOBJTileMapping_MainEng(), HEAPID_POKEDEX_LIST);
-    chars = &wk->charRes[CHAR_RESOURCE_ICON_SUB];
+    *palette = CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetPaletteFile(), CELL_ACTOR_VRAM_MAIN, 4 * 0x20,
+                                          HEAPID_POKEDEX_LIST);
+    *cells = CellActorSystem_LoadCellAnims(arc, PokemonIcon_GetCellFile_Main(), getOBJTileMapping_MainEng(),
+                                           HEAPID_POKEDEX_LIST);
+    chars = &wk->charResource[CHAR_RESOURCE_ICON_SUB];
     palette = &wk->paletteRes[RESOURCE_ICON_SUB];
     cells = &wk->cellRes[RESOURCE_ICON_SUB];
     for (i = 0; i < POKEDEX_LIST_ICON_COUNT; i++) {
-        chars[i] =
-            ClActSys_LoadChars(arc, PokeParty_GetIconIndex(0, 0, 0, FALSE), FALSE, CLACT_VRAM_SUB, HEAPID_POKEDEX_LIST);
+        chars[i] = CellActorSystem_LoadChars(arc, PokemonParty_GetIconIndex(0, 0, 0, FALSE), FALSE, CELL_ACTOR_VRAM_SUB,
+                                             HEAPID_POKEDEX_LIST);
     }
-    *palette = ClActSys_LoadPlttEx(arc, PokeIcon_GetPaletteFile(), CLACT_VRAM_SUB, 0 * 0x20, HEAPID_POKEDEX_LIST);
-    *cells = ClActSys_LoadCellAnims(arc, PokeIcon_GetCellFile_Sub(), getOBJTileMapping_SubEng(), HEAPID_POKEDEX_LIST);
+    *palette = CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetPaletteFile(), CELL_ACTOR_VRAM_SUB, 0 * 0x20,
+                                          HEAPID_POKEDEX_LIST);
+    *cells = CellActorSystem_LoadCellAnims(arc, PokemonIcon_GetCellFile_Sub(), getOBJTileMapping_SubEng(),
+                                           HEAPID_POKEDEX_LIST);
     GFL_ArcToolFree(arc);
 
-    arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
-    wk->charRes[CHAR_RESOURCE_TOUCHBAR] =
-        ClActSys_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, CLACT_VRAM_MAIN, HEAPID_POKEDEX_LIST);
-    wk->paletteRes[RESOURCE_TOUCHBAR] =
-        ClActSys_LoadPltt(arc, AppMenuCommon_GetTouchBarPaletteFile(), CLACT_VRAM_MAIN, 7 * 0x20, HEAPID_POKEDEX_LIST);
-    wk->cellRes[RESOURCE_TOUCHBAR] = ClActSys_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(2),
-                                                            AppMenuCommon_GetTouchBarAnimFile(2), HEAPID_POKEDEX_LIST);
+    arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
+    wk->charResource[CHAR_RESOURCE_TOUCHBAR] = CellActorSystem_LoadChars(
+        arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, CELL_ACTOR_VRAM_MAIN, HEAPID_POKEDEX_LIST);
+    wk->paletteRes[RESOURCE_TOUCHBAR] = CellActorSystem_LoadPltt(arc, AppMenuCommon_GetTouchBarPaletteFile(),
+                                                                 CELL_ACTOR_VRAM_MAIN, 7 * 0x20, HEAPID_POKEDEX_LIST);
+    wk->cellRes[RESOURCE_TOUCHBAR] = CellActorSystem_LoadCellAnims(
+        arc, AppMenuCommon_GetTouchBarCellFile(2), AppMenuCommon_GetTouchBarAnimFile(2), HEAPID_POKEDEX_LIST);
     GFL_ArcToolFree(arc);
 }
 
 // The cursor's colors, in the palette of the list's actors
 static void PokedexListObj_InitBlinkAnim(PokedexListWork *wk) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_LIST);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_LIST);
 
-    wk->blinkAnim = BlinkPalAnm_Create(1 * 0x10, 0x10, BLINK_PALANM_OBJ_MAIN, HEAPID_POKEDEX_LIST);
-    BlinkPalAnm_SetPalBufferArcTool(wk->blinkAnim, arc, 53, 1 * 0x10, 2 * 0x10);
+    wk->blinkAnim = BlinkPaletteAnim_Create(1 * 0x10, 0x10, BLINK_PALANM_OBJ_MAIN, HEAPID_POKEDEX_LIST);
+    BlinkPaletteAnim_SetPaletteBufferArcTool(wk->blinkAnim, arc, 53, 1 * 0x10, 2 * 0x10);
     GFL_ArcToolFree(arc);
 }
 
 static void PokedexListObj_ExitBlinkAnim(PokedexListWork *wk) {
-    BlinkPalAnm_Free(wk->blinkAnim);
+    BlinkPaletteAnim_Free(wk->blinkAnim);
 }
 
 void PokedexListObj_StopBlink(PokedexListWork *wk, BOOL stopped) {
@@ -265,52 +271,52 @@ static void PokedexListObj_FreeResources(PokedexListWork *wk) {
     u32 i;
 
     for (i = 0; i < POKEDEX_LIST_CHAR_RESOURCE_COUNT; i++) {
-        if (wk->charRes[i] != -1) {
-            ClActSys_FreeChars(wk->charRes[i]);
+        if (wk->charResource[i] != -1) {
+            CellActorSystem_FreeChars(wk->charResource[i]);
         }
     }
     for (i = 0; i < POKEDEX_LIST_PALETTE_RESOURCE_COUNT; i++) {
         if (wk->paletteRes[i] != -1) {
-            ClActSys_FreePltt(wk->paletteRes[i]);
+            CellActorSystem_FreePltt(wk->paletteRes[i]);
         }
     }
     for (i = 0; i < POKEDEX_LIST_CELL_RESOURCE_COUNT; i++) {
         if (wk->cellRes[i] != -1) {
-            ClActSys_FreeCellAnims(wk->cellRes[i]);
+            CellActorSystem_FreeCellAnims(wk->cellRes[i]);
         }
     }
 }
 
 static void PokedexListObj_CreateActors(PokedexListWork *wk) {
-    BOOL national = PokeDex_IsNationalObtained(wk->param->pokedex);
-    BOOL habitat = PokeDex_IsHabitatListEnabled(wk->param->pokedex);
+    BOOL national = PokemonDex_IsNationalObtained(wk->param->pokedex);
+    BOOL habitat = PokemonDex_IsHabitatListEnabled(wk->param->pokedex);
     u32 i;
     s16 x, y;
 
-    wk->actorUnit = ClActUnit_Create(POKEDEX_LIST_OBJ_COUNT, 0, HEAPID_POKEDEX_LIST);
+    wk->actorUnit = CellActorUnit_Create(POKEDEX_LIST_OBJ_COUNT, 0, HEAPID_POKEDEX_LIST);
     for (i = 0; i < POKEDEX_LIST_OBJ_COUNT; i++) {
         wk->actors[i] = NULL;
     }
     for (i = POKEDEX_LIST_OBJ_SCROLL_BAR; i <= POKEDEX_LIST_OBJ_START; i++) {
         PokedexActorTemplate template = sPokedexListActorTemplates[i];
 
-        template.chars = wk->charRes[template.chars];
+        template.chars = wk->charResource[template.chars];
         template.palette = wk->paletteRes[template.palette];
         template.cells = wk->cellRes[template.cells];
         wk->actors[i] = PokedexCommon_CreateActor(wk->actorUnit, &template, HEAPID_POKEDEX_LIST);
-        ClActor_SetDrawAnim(wk->actors[i], FALSE);
+        CellActor_SetDrawAnim(wk->actors[i], FALSE);
     }
     if (wk->param->count <= POKEDEX_LIST_ROW_COUNT) {
         PokedexListObj_SetVisible(wk, POKEDEX_LIST_OBJ_SCROLL_BAR, FALSE);
         PokedexListObj_SetVisible(wk, POKEDEX_LIST_OBJ_SCROLL_RAIL, FALSE);
     }
-    if (PokeDex_IsGiven(wk->param->pokedex) == 0) {
+    if (PokemonDex_IsGiven(wk->param->pokedex) == 0) {
         PokedexListObj_SetVisible(wk, POKEDEX_LIST_OBJ_START, FALSE);
     }
     if (habitat == FALSE) {
         PokedexListObj_SetVisible(wk, POKEDEX_LIST_OBJ_SELECT, FALSE);
-        PokedexListObj_GetPosition(wk, POKEDEX_LIST_OBJ_START, &x, &y, CLACT_SURFACE_MAIN);
-        PokedexListObj_SetPosition(wk, POKEDEX_LIST_OBJ_START, x - 32, y, CLACT_SURFACE_MAIN);
+        PokedexListObj_GetPosition(wk, POKEDEX_LIST_OBJ_START, &x, &y, CELL_ACTOR_SURFACE_MAIN);
+        PokedexListObj_SetPosition(wk, POKEDEX_LIST_OBJ_START, x - 32, y, CELL_ACTOR_SURFACE_MAIN);
     }
     // The button of the Pokédex that the list is of stays pressed
     if (national == FALSE && habitat == FALSE) {
@@ -322,7 +328,7 @@ static void PokedexListObj_CreateActors(PokedexListWork *wk) {
         PokedexListObj_SetAnimSequence(wk, POKEDEX_LIST_OBJ_NATIONAL, 14);
         PokedexListObj_EndAnim(wk, POKEDEX_LIST_OBJ_NATIONAL);
     } else if (national == TRUE && habitat == TRUE) {
-        if (PokeDex_GetMode(wk->param->pokedex) != 1) {
+        if (PokemonDex_GetMode(wk->param->pokedex) != 1) {
             PokedexListObj_SetAnimSequence(wk, POKEDEX_LIST_OBJ_UNOVA, 14);
             PokedexListObj_EndAnim(wk, POKEDEX_LIST_OBJ_UNOVA);
         } else {
@@ -343,7 +349,7 @@ static void PokedexListObj_CreateActors(PokedexListWork *wk) {
 
 static void PokedexListObj_DeleteActor(PokedexListWork *wk, u32 id) {
     if (wk->actors[id] != NULL) {
-        ClActor_Delete(wk->actors[id]);
+        CellActor_Delete(wk->actors[id]);
         wk->actors[id] = NULL;
     }
 }
@@ -354,25 +360,25 @@ static void PokedexListObj_DeleteActors(PokedexListWork *wk) {
     for (i = 0; i < POKEDEX_LIST_OBJ_COUNT; i++) {
         PokedexListObj_DeleteActor(wk, i);
     }
-    ClActUnit_Delete(wk->actorUnit);
+    CellActorUnit_Delete(wk->actorUnit);
 }
 
 // Loads the picture into the actor that isn't shown, then hides the other
 void PokedexListObj_PutMon(PokedexListWork *wk, u16 species) {
-    PokedexActorTemplate template = { { 48, 48, 0, 0, 1 }, CHAR_RESOURCE_MON, RESOURCE_MON, RESOURCE_MON, 0,
-                                      CLACT_SURFACE_MAIN };
+    PokedexActorTemplate template = { { 48, 48, 0, 0, 1 },    CHAR_RESOURCE_MON, RESOURCE_MON, RESOURCE_MON, 0,
+                                      CELL_ACTOR_SURFACE_MAIN };
     u32 sex, form, rare;
     ArcTool *arc;
     PersonalData *personal;
-    u32 id, prevId;
+    u32 id, previousId;
     u32 paletteOffset;
 
     if (wk->monIndex == 0) {
-        prevId = POKEDEX_LIST_OBJ_MON + 1;
+        previousId = POKEDEX_LIST_OBJ_MON + 1;
         id = POKEDEX_LIST_OBJ_MON;
         paletteOffset = MON_PALETTE_OFFSET;
     } else {
-        prevId = POKEDEX_LIST_OBJ_MON;
+        previousId = POKEDEX_LIST_OBJ_MON;
         template.chars = CHAR_RESOURCE_MON + 1;
         id = POKEDEX_LIST_OBJ_MON + 1;
         template.palette = RESOURCE_MON + 1;
@@ -381,57 +387,58 @@ void PokedexListObj_PutMon(PokedexListWork *wk, u16 species) {
     }
     if (wk->actors[id] != NULL) {
         PokedexListObj_DeleteActor(wk, id);
-        if (wk->charRes[template.chars] != -1) {
-            ClActSys_FreeChars(wk->charRes[template.chars]);
+        if (wk->charResource[template.chars] != -1) {
+            CellActorSystem_FreeChars(wk->charResource[template.chars]);
         }
         if (wk->paletteRes[template.palette] != -1) {
-            ClActSys_FreePltt(wk->paletteRes[template.palette]);
+            CellActorSystem_FreePltt(wk->paletteRes[template.palette]);
         }
         if (wk->cellRes[template.cells] != -1) {
-            ClActSys_FreeCellAnims(wk->cellRes[template.cells]);
+            CellActorSystem_FreeCellAnims(wk->cellRes[template.cells]);
         }
     }
     if (species == SPECIES_NONE) {
-        arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
-        wk->charRes[template.chars] = ClActSys_LoadChars(arc, 56, FALSE, CLACT_VRAM_MAIN, HEAPID_POKEDEX_LIST);
+        arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
+        wk->charResource[template.chars] =
+            CellActorSystem_LoadChars(arc, 56, FALSE, CELL_ACTOR_VRAM_MAIN, HEAPID_POKEDEX_LIST);
         wk->paletteRes[template.palette] =
-            ClActSys_LoadPlttRange(arc, 52, CLACT_VRAM_MAIN, paletteOffset, 0, 1, HEAPID_POKEDEX_LIST);
-        wk->cellRes[template.cells] = ClActSys_LoadCellAnims(arc, 62, 72, HEAPID_POKEDEX_LIST);
+            CellActorSystem_LoadPlttRange(arc, 52, CELL_ACTOR_VRAM_MAIN, paletteOffset, 0, 1, HEAPID_POKEDEX_LIST);
+        wk->cellRes[template.cells] = CellActorSystem_LoadCellAnims(arc, 62, 72, HEAPID_POKEDEX_LIST);
         GFL_ArcToolFree(arc);
         PokedexListObj_SetVisible(wk, POKEDEX_LIST_OBJ_MON_BASE, FALSE);
     } else {
         u32 personality;
 
-        PokeDex_GetShownSexRareForm(wk->param->pokedex, species, &sex, &rare, &form,
-                                    HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
-        arc = MakePokeGraArcHandle(HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
+        PokemonDex_GetShownSexRareForm(wk->param->pokedex, species, &sex, &rare, &form,
+                                       HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
+        arc = MakePokemonGraphicArcHandle(HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
         if (species == SPECIES_SPINDA) {
-            personality = PokeDex_GetSpindaPersonality(wk->param->pokedex, 0);
+            personality = PokemonDex_GetSpindaPersonality(wk->param->pokedex, 0);
         } else {
             personality = 0;
         }
-        wk->charRes[template.chars] = PokeGra_LoadClActChars(arc, species, form, sex, rare, 0, FALSE, personality,
-                                                             CLACT_VRAM_MAIN, HEAPID_POKEDEX_LIST);
-        wk->paletteRes[template.palette] = PokeGra_LoadClActPalette(
-            arc, species, form, sex, rare, 0, FALSE, CLACT_VRAM_MAIN, paletteOffset, HEAPID_POKEDEX_LIST);
-        wk->cellRes[template.cells] =
-            PokeGra_LoadClActCellAnims(species, form, sex, rare, 0, FALSE, 2, CLACT_VRAM_MAIN, HEAPID_POKEDEX_LIST);
+        wk->charResource[template.chars] = PokemonGraphic_LoadCellActorChars(
+            arc, species, form, sex, rare, 0, FALSE, personality, CELL_ACTOR_VRAM_MAIN, HEAPID_POKEDEX_LIST);
+        wk->paletteRes[template.palette] = PokemonGraphic_LoadCellActorPalette(
+            arc, species, form, sex, rare, 0, FALSE, CELL_ACTOR_VRAM_MAIN, paletteOffset, HEAPID_POKEDEX_LIST);
+        wk->cellRes[template.cells] = PokemonGraphic_LoadCellActorCellAnims(species, form, sex, rare, 0, FALSE, 2,
+                                                                            CELL_ACTOR_VRAM_MAIN, HEAPID_POKEDEX_LIST);
         GFL_ArcToolFree(arc);
         PokedexListObj_SetVisible(wk, POKEDEX_LIST_OBJ_MON_BASE, TRUE);
     }
-    template.chars = wk->charRes[template.chars];
+    template.chars = wk->charResource[template.chars];
     template.palette = wk->paletteRes[template.palette];
     template.cells = wk->cellRes[template.cells];
     wk->actors[id] = PokedexCommon_CreateActor(wk->actorUnit, &template, HEAPID_POKEDEX_LIST);
-    ClActor_SetDrawAnim(wk->actors[id], FALSE);
+    CellActor_SetDrawAnim(wk->actors[id], FALSE);
 
     // BUG: for the unknown picture the form is whatever the stack holds, since nothing read it from the Pokédex
     personal = PML_PersonalLoad(species, form, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
     if (species != SPECIES_NONE && PML_PersonalGetParam(personal, PERSONAL_NO_FLIP) == 0) {
-        ClActor_SetFlip(wk->actors[id], 1, TRUE);
+        CellActor_SetFlip(wk->actors[id], 1, TRUE);
     }
     PML_PersonalFree(personal);
-    PokedexListObj_SetVisible(wk, prevId, FALSE);
+    PokedexListObj_SetVisible(wk, previousId, FALSE);
     PaletteFade_LoadFromVRAM(wk->paletteFade, PALFADE_BUFFER_MAIN_OBJ, paletteOffset / 0x20 * 0x10, 0x20);
     wk->monIndex ^= 1;
 }
@@ -439,7 +446,7 @@ void PokedexListObj_PutMon(PokedexListWork *wk, u16 species) {
 static void PokedexListObj_CreateIcons(PokedexListWork *wk) {
     PokedexActorTemplate template;
     PokedexActorTemplate icon = { { ICON_X, 8, 0, 0, 2 }, CHAR_RESOURCE_ICON, RESOURCE_ICON, RESOURCE_ICON, 0,
-                                  CLACT_SURFACE_MAIN };
+                                  CELL_ACTOR_SURFACE_MAIN };
     u32 i;
 
     template = icon;
@@ -447,10 +454,10 @@ static void PokedexListObj_CreateIcons(PokedexListWork *wk) {
     template.cells = wk->cellRes[RESOURCE_ICON];
     for (i = 0; i < POKEDEX_LIST_ICON_COUNT; i++) {
         template.setup.y = i * ROW_HEIGHT + 8;
-        template.chars = wk->charRes[CHAR_RESOURCE_ICON + i];
+        template.chars = wk->charResource[CHAR_RESOURCE_ICON + i];
         wk->actors[POKEDEX_LIST_OBJ_ICON + i] =
             PokedexCommon_CreateActor(wk->actorUnit, &template, HEAPID_POKEDEX_LIST);
-        ClActor_SetDrawAnim(wk->actors[POKEDEX_LIST_OBJ_ICON + i], FALSE);
+        CellActor_SetDrawAnim(wk->actors[POKEDEX_LIST_OBJ_ICON + i], FALSE);
     }
 
     template = icon;
@@ -458,17 +465,17 @@ static void PokedexListObj_CreateIcons(PokedexListWork *wk) {
     template.cells = wk->cellRes[RESOURCE_ICON_SUB];
     for (i = 0; i < POKEDEX_LIST_ICON_COUNT; i++) {
         template.setup.y = i * ROW_HEIGHT + 32;
-        template.chars = wk->charRes[CHAR_RESOURCE_ICON_SUB + i];
-        template.surface = CLACT_SURFACE_SUB;
+        template.chars = wk->charResource[CHAR_RESOURCE_ICON_SUB + i];
+        template.surface = CELL_ACTOR_SURFACE_SUB;
         wk->actors[POKEDEX_LIST_OBJ_ICON_SUB + i] =
             PokedexCommon_CreateActor(wk->actorUnit, &template, HEAPID_POKEDEX_LIST);
-        ClActor_SetDrawAnim(wk->actors[POKEDEX_LIST_OBJ_ICON_SUB + i], FALSE);
+        CellActor_SetDrawAnim(wk->actors[POKEDEX_LIST_OBJ_ICON_SUB + i], FALSE);
         PokedexListObj_SetBlend(wk, POKEDEX_LIST_OBJ_ICON_SUB + i, TRUE);
 
         wk->actors[POKEDEX_LIST_OBJ_ICON_WINDOW + i] =
             PokedexCommon_CreateActor(wk->actorUnit, &template, HEAPID_POKEDEX_LIST);
-        ClActor_SetDrawAnim(wk->actors[POKEDEX_LIST_OBJ_ICON_WINDOW + i], FALSE);
-        ClActor_SetObjMode(wk->actors[POKEDEX_LIST_OBJ_ICON_WINDOW + i], OAM_MODE_OBJWND);
+        CellActor_SetDrawAnim(wk->actors[POKEDEX_LIST_OBJ_ICON_WINDOW + i], FALSE);
+        CellActor_SetObjMode(wk->actors[POKEDEX_LIST_OBJ_ICON_WINDOW + i], OAM_MODE_OBJWND);
     }
     for (i = 0; i < POKEDEX_LIST_ICON_COUNT; i++) {
         PokedexListObj_SetVisible(wk, POKEDEX_LIST_OBJ_ICON + i, FALSE);
@@ -481,19 +488,21 @@ static void PokedexListObj_CreateIcons(PokedexListWork *wk) {
 
 // Loads a species' icon over an icon actor's characters
 static void PokedexListObj_LoadIcon(PokedexListWork *wk, u32 id, u16 species, u16 form, u16 sex, BOOL touchScreen) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
     NNSG2dCharacterData *chars;
-    void *file = GFL_G2DIOReadOBJNCGRArc(arc, PokeParty_GetIconIndex(species, form, sex, FALSE), FALSE, &chars,
+    void *file = GFL_G2DIOReadOBJNCGRArc(arc, PokemonParty_GetIconIndex(species, form, sex, FALSE), FALSE, &chars,
                                          HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
 
     if (touchScreen == TRUE) {
-        ClActSys_WriteCharData(ClActor_GetCharIdx(wk->actors[id]), chars->pRawData, 0x400, 0, CLACT_VRAM_MAIN);
+        CellActorSystem_WriteCharData(CellActor_GetCharIdx(wk->actors[id]), chars->pRawData, 0x400, 0,
+                                      CELL_ACTOR_VRAM_MAIN);
     } else {
-        ClActSys_WriteCharData(ClActor_GetCharIdx(wk->actors[id]), chars->pRawData, 0x400, 0, CLACT_VRAM_SUB);
+        CellActorSystem_WriteCharData(CellActor_GetCharIdx(wk->actors[id]), chars->pRawData, 0x400, 0,
+                                      CELL_ACTOR_VRAM_SUB);
     }
     GFL_HeapFree(file);
     GFL_ArcToolFree(arc);
-    ClActor_SetPalette(wk->actors[id], PokeIcon_GetPalette(species, form, sex, FALSE), 1);
+    CellActor_SetPalette(wk->actors[id], PokemonIcon_GetPalette(species, form, sex, FALSE), 1);
 }
 
 // An icon actor of a screen that isn't shown
@@ -520,16 +529,17 @@ void PokedexListObj_PutIcon(PokedexListWork *wk, u16 species, s16 y, BOOL touchS
     u32 sex, form, rare;
     u32 id;
 
-    PokeDex_GetShownSexRareForm(wk->param->pokedex, species, &sex, &rare, &form, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
+    PokemonDex_GetShownSexRareForm(wk->param->pokedex, species, &sex, &rare, &form,
+                                   HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
     id = PokedexListObj_FindFreeIcon(wk, touchScreen);
     PokedexListObj_LoadIcon(wk, id, species, form, sex, touchScreen);
     PokedexListObj_SetVisible(wk, id, TRUE);
     PokedexListObj_SetAnim(wk, id, 0);
     if (touchScreen == TRUE) {
-        PokedexListObj_SetPosition(wk, id, ICON_X, y + 8, CLACT_SURFACE_MAIN);
+        PokedexListObj_SetPosition(wk, id, ICON_X, y + 8, CELL_ACTOR_SURFACE_MAIN);
     } else {
-        PokedexListObj_SetPosition(wk, id, ICON_X, y + 8, CLACT_SURFACE_SUB);
-        PokedexListObj_SetPosition(wk, id + POKEDEX_LIST_ICON_COUNT, ICON_X, y + 8, CLACT_SURFACE_SUB);
+        PokedexListObj_SetPosition(wk, id, ICON_X, y + 8, CELL_ACTOR_SURFACE_SUB);
+        PokedexListObj_SetPosition(wk, id + POKEDEX_LIST_ICON_COUNT, ICON_X, y + 8, CELL_ACTOR_SURFACE_SUB);
         PokedexListObj_SetVisible(wk, id + POKEDEX_LIST_ICON_COUNT, TRUE);
     }
 }
@@ -540,8 +550,8 @@ void PokedexListObj_ScrollIcons(PokedexListWork *wk, s8 delta) {
 
     for (i = POKEDEX_LIST_OBJ_ICON; i < POKEDEX_LIST_OBJ_ICON + POKEDEX_LIST_ICON_COUNT; i++) {
         if (PokedexListObj_IsVisible(wk, i)) {
-            PokedexListObj_GetPosition(wk, i, &x, &y, CLACT_SURFACE_MAIN);
-            PokedexListObj_SetPosition(wk, i, x, y + delta, CLACT_SURFACE_MAIN);
+            PokedexListObj_GetPosition(wk, i, &x, &y, CELL_ACTOR_SURFACE_MAIN);
+            PokedexListObj_SetPosition(wk, i, x, y + delta, CELL_ACTOR_SURFACE_MAIN);
             if (y + delta <= -16 || y + delta >= TOP_LIST_HEIGHT + 8) {
                 PokedexListObj_SetVisible(wk, i, FALSE);
             }
@@ -549,9 +559,9 @@ void PokedexListObj_ScrollIcons(PokedexListWork *wk, s8 delta) {
     }
     for (i = POKEDEX_LIST_OBJ_ICON_SUB; i < POKEDEX_LIST_OBJ_ICON_SUB + POKEDEX_LIST_ICON_COUNT; i++) {
         if (PokedexListObj_IsVisible(wk, i)) {
-            PokedexListObj_GetPosition(wk, i, &x, &y, CLACT_SURFACE_SUB);
-            PokedexListObj_SetPosition(wk, i, x, y + delta, CLACT_SURFACE_SUB);
-            PokedexListObj_SetPosition(wk, i + POKEDEX_LIST_ICON_COUNT, x, y + delta, CLACT_SURFACE_SUB);
+            PokedexListObj_GetPosition(wk, i, &x, &y, CELL_ACTOR_SURFACE_SUB);
+            PokedexListObj_SetPosition(wk, i, x, y + delta, CELL_ACTOR_SURFACE_SUB);
+            PokedexListObj_SetPosition(wk, i + POKEDEX_LIST_ICON_COUNT, x, y + delta, CELL_ACTOR_SURFACE_SUB);
             if (y + delta <= -16 || y + delta >= TOP_LIST_HEIGHT + 8) {
                 PokedexListObj_SetVisible(wk, i, FALSE);
                 PokedexListObj_SetVisible(wk, i + POKEDEX_LIST_ICON_COUNT, FALSE);
@@ -606,7 +616,7 @@ void PokedexListObj_SelectIcon(PokedexListWork *wk, u32 row) {
         if (PokedexListObj_IsVisible(wk, i) == FALSE) {
             PokedexListObj_SetAnim(wk, i, 0);
         } else {
-            PokedexListObj_GetPosition(wk, i, &x, &y, CLACT_SURFACE_MAIN);
+            PokedexListObj_GetPosition(wk, i, &x, &y, CELL_ACTOR_SURFACE_MAIN);
             if (row == y) {
                 if (PokedexListObj_GetAnim(wk, i) != 1) {
                     PokedexListObj_SetAnim(wk, i, 1);
@@ -622,14 +632,14 @@ void PokedexListObj_UpdateScrollBar(PokedexListWork *wk) {
     s16 x, y;
     u32 pos;
 
-    PokedexListObj_GetPosition(wk, POKEDEX_LIST_OBJ_SCROLL_BAR, &x, &y, CLACT_SURFACE_MAIN);
-    pos = FrameList_ClampBarPos(wk->frameList, y);
+    PokedexListObj_GetPosition(wk, POKEDEX_LIST_OBJ_SCROLL_BAR, &x, &y, CELL_ACTOR_SURFACE_MAIN);
+    pos = FrameList_ClampBarPosition(wk->frameList, y);
     if (pos < 12) {
         pos = 12;
     } else if (pos > 156) {
         pos = 156;
     }
-    PokedexListObj_SetPosition(wk, POKEDEX_LIST_OBJ_SCROLL_BAR, 252, pos, CLACT_SURFACE_MAIN);
+    PokedexListObj_SetPosition(wk, POKEDEX_LIST_OBJ_SCROLL_BAR, 252, pos, CELL_ACTOR_SURFACE_MAIN);
 }
 
 void PokedexListObj_SetPageButtons(PokedexListWork *wk, BOOL keep) {

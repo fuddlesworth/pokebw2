@@ -12,18 +12,20 @@
 #include "struct_decls.h"
 
 // studioMode is BTL_STUDIO_MODE_*
-BtlvClact *BtlvClact_Create(TCBManager *tcbManager, HeapID heapId, u32 studioMode);
-void BtlvClact_Delete(BtlvClact *wk);
-void BtlvClact_Draw(BtlvClact *wk);
-int BtlvClact_AddActor(BtlvClact *wk, u32 arcId, u32 fileId, s16 x, s16 y, fx32 scaleX, fx32 scaleY);
-int BtlvClact_AddActorEx(BtlvClact *wk, u32 arcId, u32 charFileId, u32 plttFileId, u32 cellFileId, u32 animFileId,
-                         s16 x, s16 y, fx32 scaleX, fx32 scaleY);
-void BtlvClact_SetGauge(BtlvClact *wk, int count, int pos);
-void BtlvClact_DeleteActor(BtlvClact *wk, int index);
-void BtlvClact_StartMove(BtlvClact *wk, int index, int type, ClActorPos *pos, int frames, int wait, int count);
-void BtlvClact_StartScale(BtlvClact *wk, int index, int type, VecFx32 *scale, int frames, int wait, int count);
-void BtlvClact_SetAnimSeq(BtlvClact *wk, int index, int sequence);
-void BtlvClact_StartPalFade(BtlvClact *wk, int index, u8 start, u8 end, s8 delay, u16 color);
+BtlvClact *BattleViewCellActor_Create(TCBManager *tcbManager, HeapID heapId, u32 studioMode);
+void BattleViewCellActor_Delete(BtlvClact *wk);
+void BattleViewCellActor_Draw(BtlvClact *wk);
+int BattleViewCellActor_AddActor(BtlvClact *wk, u32 arcId, u32 fileId, s16 x, s16 y, fx32 scaleX, fx32 scaleY);
+int BattleViewCellActor_AddActorEx(BtlvClact *wk, u32 arcId, u32 charFileId, u32 plttFileId, u32 cellFileId,
+                                   u32 animFileId, s16 x, s16 y, fx32 scaleX, fx32 scaleY);
+void BattleViewCellActor_SetGauge(BtlvClact *wk, int count, int pos);
+void BattleViewCellActor_DeleteActor(BtlvClact *wk, int index);
+void BattleViewCellActor_StartMove(BtlvClact *wk, int index, int type, CellActorPosition *pos, int frames, int wait,
+                                   int count);
+void BattleViewCellActor_StartScale(BtlvClact *wk, int index, int type, VecFx32 *scale, int frames, int wait,
+                                    int count);
+void BattleViewCellActor_SetAnimSequence(BtlvClact *wk, int index, int sequence);
+void BattleViewCellActor_StartPaletteFade(BtlvClact *wk, int index, u8 start, u8 end, s8 delay, u16 color);
 BOOL BattleViewCellActor_IsPopupShowing(BtlvClact *wk);
 void BattleViewCellActor_ShowPopup(BtlvClact *wk, int number, Font *font);
 

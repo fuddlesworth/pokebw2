@@ -37,9 +37,9 @@ LinkFestival *CreateLinkFestival(HeapID heapId, GameSystem *gsys) {
 
     festival->gsys = gsys;
     festival->gameData = GSYS_GetGameData(gsys);
-    festival->archive = GFL_ArcSysCreateFileHandle(ARCID_FMISSION_DATA, heapId);
-    festival->headers = FestMissionData_LoadHeaders(festival->archive, heapId);
-    ClearFesMissionCfg(&festival->config);
+    festival->archive = GFL_ArcSystemCreateFileHandle(ARCID_FMISSION_DATA, heapId);
+    festival->headers = FunfestMissionData_LoadHeaders(festival->archive, heapId);
+    ClearFunfestMissionCfg(&festival->config);
     festival->info = &festival->config.info;
     festival->missionHeader = &festival->config.header;
     festival->best = LinkFestivalBest_Create(heapId);
@@ -58,7 +58,7 @@ void FreeLinkFestival(LinkFestival *festival) {
 
 void LinkFestival_Update(LinkFestival *festival) {
     FunfestMissionOffers_DropExpired(festival);
-    if (isFesMissionAvailable(&festival->config)) {
+    if (isFunfestMissionAvailable(&festival->config)) {
         if (festival->state == 2) {
             int total = LinkFestival_GetTotalScore(festival);
             int gain = total - festival->lastTotal;
@@ -74,11 +74,11 @@ void LinkFestival_Update(LinkFestival *festival) {
     }
 }
 
-u32 getStatusOfFesMission(LinkFestival *festival) {
-    return isFesMissionAvailable(&festival->config);
+u32 getStatusOfFunfestMission(LinkFestival *festival) {
+    return isFunfestMissionAvailable(&festival->config);
 }
 
-FestMissionConfig *GetFestMissionCfg(LinkFestival *festival) {
+FestMissionConfig *GetFunfestMissionCfg(LinkFestival *festival) {
     return &festival->config;
 }
 
@@ -86,7 +86,7 @@ ArcTool *LinkFestival_GetArchive(LinkFestival *festival) {
     return festival->archive;
 }
 
-void LinkFestival_FillMissionInfo(LinkFestival *festival, FestMissionInfo *info, u16 value) {
+void LinkFestival_FillMissionInfo(LinkFestival *festival, FunfestMissionInfo *info, u16 value) {
     *info = *festival->info;
     info->logValue = value;
     info->seconds = LinkFestival_GetSecondsLeft(festival);
@@ -97,7 +97,7 @@ u16 LinkFestival_GetScore(LinkFestival *festival) {
 }
 
 u16 LinkFestival_GetSecondsLeft(LinkFestival *festival) {
-    return FestMissionConfig_GetSecondsLeft(&festival->config);
+    return FunfestMissionConfig_GetSecondsLeft(&festival->config);
 }
 
 void LinkFestival_GetRanking(LinkFestival *festival, LinkFestivalRanking *ranking) {
@@ -147,21 +147,21 @@ void LinkFestival_GetRanking(LinkFestival *festival, LinkFestivalRanking *rankin
     }
 }
 
-FestMissionLog *LinkFestival_GetLog(LinkFestival *festival) {
+FunfestMissionLog *LinkFestival_GetLog(LinkFestival *festival) {
     return &festival->log;
 }
 
-FestMissionLog *LinkFestival_GetViewLog(LinkFestival *festival) {
+FunfestMissionLog *LinkFestival_GetViewLog(LinkFestival *festival) {
     return &festival->viewLog;
 }
 
-FestMissionPassPowers *LinkFestival_GetPassPowers(LinkFestival *festival) {
+FunfestMissionPassPowers *LinkFestival_GetPassPowers(LinkFestival *festival) {
     return &festival->passPowers;
 }
 
-void FetchFunfestMissionCfgGimmickID(LinkFestival *festival, u8 index, FestMissionHeader *dest) {
-    FestMissionHeader *headers = festival->headers;
-    FestMissionHeader *header = dest;
+void FetchFunfestMissionCfgGimmickID(LinkFestival *festival, u8 index, FunfestMissionHeader *dest) {
+    FunfestMissionHeader *headers = festival->headers;
+    FunfestMissionHeader *header = dest;
 
     *header = headers[index];
 }
@@ -177,7 +177,7 @@ void LinkFestival_StartMission(LinkFestival *festival, const FestMissionConfig *
 }
 
 void LinkFestival_StartTimer(LinkFestival *festival, u32 unused) {
-    if (isFesMissionAvailable(&festival->config)) {
+    if (isFunfestMissionAvailable(&festival->config)) {
         if (festival->config.startSeconds == -1) {
             FunfestMissionConfig_StartTimer(&festival->config);
         }
@@ -252,7 +252,7 @@ int LinkFestival_GetTotalScore(LinkFestival *festival) {
     int i;
     u32 total = festival->config.missionId;
 
-    if (!isFesMissionAvailable(&festival->config)) {
+    if (!isFunfestMissionAvailable(&festival->config)) {
         return 0;
     }
     for (i = 0; i < festival->recordCount; i++) {
@@ -280,7 +280,7 @@ BOOL LinkFestival_IsMissionOver(LinkFestival *festival) {
     u16 seconds;
     BOOL over;
 
-    if (!isFesMissionAvailable(&festival->config)) {
+    if (!isFunfestMissionAvailable(&festival->config)) {
         return FALSE;
     }
     seconds = LinkFestival_GetSecondsLeft(festival);
@@ -310,14 +310,14 @@ u32 LinkFestival_AddMissionScore(GameSystem *gsys, u32 kind, u32 value) {
 }
 
 int LinkFestival_GetMemberCount(LinkFestival *festival) {
-    if (isFesMissionAvailable(&festival->config) == FALSE) {
+    if (isFunfestMissionAvailable(&festival->config) == FALSE) {
         return 0;
     }
     return festival->recordCount + 1;
 }
 
 void LinkFestival_AddRecord(LinkFestival *festival, FestMissionConfig *config) {
-    if (isFesMissionAvailable(&festival->config)) {
+    if (isFunfestMissionAvailable(&festival->config)) {
         return;
     }
     if (LinkFestival_HasRecord(festival, config)) {
@@ -328,16 +328,16 @@ void LinkFestival_AddRecord(LinkFestival *festival, FestMissionConfig *config) {
     if (festival->recordCount < LINK_FESTIVAL_RECORD_COUNT) {
         festival->recordCount++;
     }
-    FestMissionOffers_Remove(festival, config);
+    FunfestMissionOffers_Remove(festival, config);
 }
 
 BOOL LinkFestival_ShouldSkipOffer(LinkFestival *festival, FestMissionConfig *config) {
-    FestMissionInfo *info = &config->info;
+    FunfestMissionInfo *info = &config->info;
 
     if (info->index == 0) {
         return TRUE;
     }
-    if (festival->current.header.index != FEST_MISSION_NONE &&
+    if (festival->current.header.index != FUNFEST_MISSION_NONE &&
         FunfestMissionRecord_Matches(&festival->current, config)) {
         return TRUE;
     }
@@ -368,7 +368,7 @@ void LinkFestival_UpdateBest(LinkFestival *festival, u16 trainerId, u16 value, S
         }
         best->score = value;
         best->trainerId = trainerId;
-        GFL_StrBufCopy(best->name, name);
+        GFL_StringBufCopy(best->name, name);
     }
     festival->bestChanged = TRUE;
 }
@@ -390,19 +390,19 @@ BOOL LinkFestival_IsBestMine(LinkFestival *festival) {
 void LinkFestival_GetBest(LinkFestival *festival, LinkFestivalBest *dest) {
     dest->trainerId = festival->best->trainerId;
     dest->score = festival->best->score;
-    GFL_StrBufCopy(dest->name, festival->best->name);
+    GFL_StringBufCopy(dest->name, festival->best->name);
     festival->bestChanged = FALSE;
 }
 
 LinkFestivalBest *LinkFestivalBest_Create(HeapID heapId) {
     LinkFestivalBest *best = GFL_HeapAllocate(heapId, sizeof(LinkFestivalBest), TRUE, "link_festival.c", 760);
 
-    best->name = GFL_StrBufCreate(8, heapId);
+    best->name = GFL_StringBufCreate(8, heapId);
     return best;
 }
 
 void LinkFestivalBest_Free(LinkFestivalBest *best) {
-    GFL_StrBufFree(best->name);
+    GFL_StringBufFree(best->name);
     MI_CpuFill8(best, 0, sizeof(LinkFestivalBest));
     GFL_HeapFree(best);
 }
@@ -504,12 +504,12 @@ static BOOL FunfestMissionRecord_Matches(const FestMissionRecord *record, const 
 
 static void FunfestMissionRecord_Clear(FestMissionRecord *record) {
     MI_CpuFill8(record, 0, sizeof(FestMissionRecord));
-    record->header.index = FEST_MISSION_NONE;
+    record->header.index = FUNFEST_MISSION_NONE;
 }
 
 void FunfestMissionEntry_Clear(FestMissionEntry *entry) {
     MI_CpuFill8(entry, 0, sizeof(FestMissionEntry));
-    ClearFesMissionCfg(&entry->config);
+    ClearFunfestMissionCfg(&entry->config);
     FunfestMissionRecord_Clear(&entry->record);
 }
 

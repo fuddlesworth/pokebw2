@@ -15,7 +15,7 @@ const MtxFx33 FIELD_CHUNK_ROTATION_IDENTITY = { { { FX32_ONE, 0, 0 }, { 0, FX32_
 
 FieldChunk *FieldChunk_Create(const FieldChunkConfig *config, HeapID heapId) {
     FieldChunk *chunk = GFL_HeapAllocate(heapId, sizeof(FieldChunk), TRUE, "field_g3d_map.c", 110);
-    u32 resourceSize = GFL_G3DResGetAllocSize();
+    u32 resourceSize = GFL_G3DResourceGetAllocSize();
 
     chunk->propCapacity1 = config->propCapacity1;
     chunk->propCapacity2 = config->propCapacity2;
@@ -108,7 +108,7 @@ void FieldChunk_BindArc(FieldChunk *chunk, u32 arcId, HeapID heapId) {
     FieldChunk_Reset(chunk);
     FieldChunk_UnbindArc(chunk);
     chunk->model->resMdl = NULL;
-    chunk->arc = GFL_ArcSysCreateFileHandle(arcId, heapId);
+    chunk->arc = GFL_ArcSystemCreateFileHandle(arcId, heapId);
 }
 
 void FieldChunk_UnbindArc(FieldChunk *chunk) {
@@ -135,14 +135,14 @@ void FieldChunk_UnbindPropResourceInstanceBank(FieldChunk *chunk) {
 }
 
 void FieldPropSystem_InstantiateProp(FieldChunk *chunk, FieldPropInstance *instance, u32 propIndex) {
-    chunk->propInstances[propIndex].resIndex = instance->resIndex;
+    chunk->propInstances[propIndex].resourceIndex = instance->resourceIndex;
     chunk->propInstances[propIndex].pos.position = instance->pos.position;
     chunk->propInstances[propIndex].pos.rotationY = instance->pos.rotationY;
 }
 
 void FieldChunk_ReleasePropInstance(FieldChunk *chunk, u32 propIndex) {
     if (propIndex != 0xffffffff && propIndex < chunk->propCapacity1) {
-        chunk->propInstances[propIndex].resIndex = 0xffffffff;
+        chunk->propInstances[propIndex].resourceIndex = 0xffffffff;
         VEC_Set(&chunk->propInstances[propIndex].pos.position, 0, 0, 0);
         chunk->propInstances[propIndex].pos.rotationY = 0;
     }
@@ -155,7 +155,7 @@ FieldPropInstance *FieldChunk_GetPropInstance(FieldChunk *chunk, u32 propIndex) 
         return NULL;
     }
     instance = &chunk->propInstances[propIndex];
-    if (instance->resIndex == 0xffffffff) {
+    if (instance->resourceIndex == 0xffffffff) {
         instance = NULL;
     }
     return instance;
@@ -223,11 +223,11 @@ void FieldChunk_GetRawDataLength(FieldChunk *chunk, u32 *length) {
 }
 
 void FieldChunk_BindModel(FieldChunk *chunk, void *model) {
-    GFL_G3DResBindData(chunk->modelRsc, 1, model);
+    GFL_G3DResourceBindData(chunk->modelRsc, 1, model);
 }
 
 void FieldChunk_UnbindModel(FieldChunk *chunk) {
-    GFL_G3DResBindData(chunk->modelRsc, 1, NULL);
+    GFL_G3DResourceBindData(chunk->modelRsc, 1, NULL);
 }
 
 G3DResource *FieldChunk_GetModelResource(FieldChunk *chunk) {
@@ -235,7 +235,7 @@ G3DResource *FieldChunk_GetModelResource(FieldChunk *chunk) {
 }
 
 void FieldChunk_FreeTexRsc(FieldChunk *chunk) {
-    GFL_G3DResBindData(chunk->texRsc, 2, NULL);
+    GFL_G3DResourceBindData(chunk->texRsc, 2, NULL);
 }
 
 G3DResource *FieldChunk_GetUsedTexRsc(FieldChunk *chunk) {
@@ -307,7 +307,7 @@ BOOL FieldChunk_RenderMap(FieldChunk *chunk) {
         NNS_G3dGeLoadMtx43(&NNS_G3dGlb.cameraMtx);
         NNS_G3dGeTranslateVec(&chunk->worldPos);
         if (FieldChunk_CheckModelBBox(chunk->model->resMdl) == TRUE) {
-            GFL_G3DSysDispatchDraw(chunk->model);
+            GFL_G3DSystemDispatchDraw(chunk->model);
             drawn = TRUE;
         }
     }
@@ -318,7 +318,7 @@ void FieldChunk_RenderProps(FieldChunk *chunk, G3DCamera *camera) {
     FieldPropResInstanceHandle *handles = chunk->propResourceBank->handles;
     u32 count = chunk->propResourceBank->count;
     s32 i;
-    u32 resIndex;
+    u32 resourceIndex;
     NNSG3dRenderObj *obj;
     NNSG3dResMdl *mdl;
     fx16 sin;
@@ -329,11 +329,11 @@ void FieldChunk_RenderProps(FieldChunk *chunk, G3DCamera *camera) {
         return;
     }
     for (i = 0; i < chunk->propCapacity1; i++) {
-        resIndex = chunk->propInstances[i].resIndex;
-        if (resIndex == 0xffffffff || resIndex >= count) {
+        resourceIndex = chunk->propInstances[i].resourceIndex;
+        if (resourceIndex == 0xffffffff || resourceIndex >= count) {
             continue;
         }
-        obj = GFL_G3DMdlGetEngineModel(GFL_G3DActorGetMdl(handles[resIndex].actor));
+        obj = GFL_G3DMdlGetEngineModel(GFL_G3DActorGetMdl(handles[resourceIndex].actor));
         mdl = obj->resMdl;
         if (mdl == NULL) {
             continue;
@@ -345,7 +345,7 @@ void FieldChunk_RenderProps(FieldChunk *chunk, G3DCamera *camera) {
         MTX_RotY33_(&mtx.rt.rot, sin, cos);
         NNS_G3dGeMultMtx43(&mtx);
         if (FieldChunk_CheckModelBBox(mdl) == TRUE) {
-            GFL_G3DSysDispatchDraw(obj);
+            GFL_G3DSystemDispatchDraw(obj);
         }
     }
 }
@@ -384,12 +384,12 @@ void FieldChunk_ResetProps(FieldChunk *chunk) {
     s32 i;
 
     for (i = 0; i < chunk->propCapacity1; i++) {
-        chunk->propInstances[i].resIndex = 0xffffffff;
+        chunk->propInstances[i].resourceIndex = 0xffffffff;
         VEC_Set(&chunk->propInstances[i].pos.position, 0, 0, 0);
         chunk->propInstances[i].pos.rotationY = 0;
     }
     for (i = 0; i < chunk->propCapacity2; i++) {
-        chunk->propInstances2[i].resIndex = 0xffffffff;
+        chunk->propInstances2[i].resourceIndex = 0xffffffff;
         VEC_Set(&chunk->propInstances2[i].pos.position, 0, 0, 0);
         chunk->propInstances[i].pos.rotationY = 0;
     }
@@ -420,8 +420,8 @@ static inline NNSG3dResMdl *FieldChunk_GetFirstMdl(const NNSG3dResMdlSet *mdlSet
 }
 
 void FieldChunk_LinkMdlTex(NNSG3dRenderObj *model, G3DResource *resource, G3DResource *texture) {
-    NNSG3dResFileHeader *mdlFile = GFL_G3DResGetResData(resource);
-    NNSG3dResFileHeader *texFile = GFL_G3DResGetResData(texture);
+    NNSG3dResFileHeader *mdlFile = GFL_G3DResourceGetResourceData(resource);
+    NNSG3dResFileHeader *texFile = GFL_G3DResourceGetResourceData(texture);
     NNSG3dResTex *tex = NULL;
     NNSG3dResMdl *mdl = FieldChunk_GetFirstMdl(NNS_G3dGetMdlSet(mdlFile));
 
@@ -476,7 +476,7 @@ s32 FieldChunk_CheckBBox(const GXBoxTestParam *box) {
 }
 
 G3DResource *FieldChunk_GetUsedTexRscCore(FieldChunk *chunk) {
-    if (GFL_G3DResGetResData(chunk->texRsc) == NULL && chunk->mapTextures != NULL) {
+    if (GFL_G3DResourceGetResourceData(chunk->texRsc) == NULL && chunk->mapTextures != NULL) {
         return chunk->mapTextures;
     }
     return chunk->texRsc;

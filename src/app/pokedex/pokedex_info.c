@@ -303,21 +303,22 @@ static const u16 sMessageBanks[POKEDEX_INFO_MESSAGE_COUNT] = {
 
 PokedexInfo *PokedexInfo_CreateForPartyPkm(HeapID heapId, PartyPkm *pkm, BOOL national, BOOL caught, u32 mode,
                                            u32 engine, u8 bgPriority, CellActorUnit *unit, Font *font,
-                                           PrintQueue *printQueue, MsgData *msgData0, MsgData *msgData1,
+                                           PrintQueue *printQueue, MsgData *messageData0, MsgData *messageData1,
                                            MsgData *messageData2) {
-    u16 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    u16 form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-    u8 sex = PokeParty_GetSex(pkm);
-    u16 rare = PokeParty_IsRare(pkm);
-    u32 personality = PokeParty_GetParam(pkm, PKM_PARAM_PID, NULL);
+    u16 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    u16 form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    u8 sex = PokemonParty_GetSex(pkm);
+    u16 rare = PokemonParty_IsRare(pkm);
+    u32 personality = PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL);
 
     return PokedexInfo_Create(heapId, species, form, sex, rare, personality, national, caught, mode, engine, bgPriority,
-                              unit, font, printQueue, msgData0, msgData1, messageData2);
+                              unit, font, printQueue, messageData0, messageData1, messageData2);
 }
 
 PokedexInfo *PokedexInfo_Create(HeapID heapId, u16 species, u16 form, u16 sex, u16 rare, u32 personality, BOOL national,
                                 BOOL caught, u32 mode, u32 engine, u8 bgPriority, CellActorUnit *unit, Font *font,
-                                PrintQueue *printQueue, MsgData *msgData0, MsgData *msgData1, MsgData *messageData2) {
+                                PrintQueue *printQueue, MsgData *messageData0, MsgData *messageData1,
+                                MsgData *messageData2) {
     PokedexInfo *info = GFL_HeapAllocate(heapId, sizeof(PokedexInfo), FALSE, "zukan_info.c", 1225);
     void *file;
     int x;
@@ -344,8 +345,8 @@ PokedexInfo *PokedexInfo_Create(HeapID heapId, u16 species, u16 form, u16 sex, u
     info->unit = unit;
     info->font = font;
     info->printQueue = PrintQueue_CreateDefault(info->heapId);
-    info->givenMsgs[0] = msgData0;
-    info->givenMsgs[1] = msgData1;
+    info->givenMsgs[0] = messageData0;
+    info->givenMsgs[1] = messageData1;
     info->givenMsgs[2] = messageData2;
 
     if (info->engine == 0) {
@@ -359,9 +360,9 @@ PokedexInfo *PokedexInfo_Create(HeapID heapId, u16 species, u16 form, u16 sex, u
         info->midBG = 6;
         info->backBG = 4;
     }
-    GFL_BGSysSetBGPriority(info->frontBG, info->bgPriority);
-    GFL_BGSysSetBGPriority(info->midBG, (u8)(info->bgPriority + 1));
-    GFL_BGSysSetBGPriority(info->backBG, (u8)(info->bgPriority + 2));
+    GFL_BGSystemSetBGPriority(info->frontBG, info->bgPriority);
+    GFL_BGSystemSetBGPriority(info->midBG, (u8)(info->bgPriority + 1));
+    GFL_BGSystemSetBGPriority(info->backBG, (u8)(info->bgPriority + 2));
     info->unk38 = 0;
     info->scrollRequest = 0;
 
@@ -395,27 +396,28 @@ PokedexInfo *PokedexInfo_Create(HeapID heapId, u16 species, u16 form, u16 sex, u
 
     arc = info->arcs[POKEDEX_INFO_ARC_POKEDEX_GRAPHIC];
     GFL_G2DIOLoadArcNCLRDefault(arc, POKEDEX_GRAPHIC_PALETTE, info->palType, 0, 0x60, info->heapId);
-    info->midChars = GFL_BGSysLoadArcNCGRDynamic(arc, POKEDEX_GRAPHIC_CHARS, info->midBG, 0x1000, FALSE, info->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, POKEDEX_GRAPHIC_SCREEN_MID, info->midBG, CHAR_POS(info->midChars),
-                                           0x800, FALSE, info->heapId);
+    info->midChars =
+        GFL_BGSystemLoadArcNCGRDynamic(arc, POKEDEX_GRAPHIC_CHARS, info->midBG, 0x1000, FALSE, info->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, POKEDEX_GRAPHIC_SCREEN_MID, info->midBG,
+                                              CHAR_POSITION(info->midChars), 0x800, FALSE, info->heapId);
     info->backChars =
-        GFL_BGSysLoadArcNCGRDynamic(arc, POKEDEX_GRAPHIC_CHARS, info->backBG, 0x1000, FALSE, info->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, POKEDEX_GRAPHIC_SCREEN_BACK, info->backBG, CHAR_POS(info->backChars),
-                                           0x800, FALSE, info->heapId);
+        GFL_BGSystemLoadArcNCGRDynamic(arc, POKEDEX_GRAPHIC_CHARS, info->backBG, 0x1000, FALSE, info->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, POKEDEX_GRAPHIC_SCREEN_BACK, info->backBG,
+                                              CHAR_POSITION(info->backChars), 0x800, FALSE, info->heapId);
     info->hasExtraChars = FALSE;
     info->hidden = FALSE;
 
     if (info->mode == POKEDEX_INFO_MODE_DETAIL && info->engine == 1) {
-        GFL_BGSysFillScrArea(info->midBG, 0, 0, 0, 0x20, 3, 0x11);
+        GFL_BGSystemFillScriptArea(info->midBG, 0, 0, 0, 0x20, 3, 0x11);
         arc = info->arcs[POKEDEX_INFO_ARC_POKEDEX_GRAPHIC];
         GFL_G2DIOLoadArcNCLR(arc, POKEDEX_GRAPHIC_PALETTE_EXTRA, info->palType, 0, 0x80, 0x40, info->heapId);
         info->extraChars =
-            GFL_BGSysLoadArcNCGRDynamic(arc, POKEDEX_GRAPHIC_CHARS_EXTRA, info->backBG, 0x2000, FALSE, info->heapId);
+            GFL_BGSystemLoadArcNCGRDynamic(arc, POKEDEX_GRAPHIC_CHARS_EXTRA, info->backBG, 0x2000, FALSE, info->heapId);
         info->hasExtraChars = TRUE;
-        GFL_G2DIOLoadNSCRSync(arc, POKEDEX_GRAPHIC_SCREEN_EXTRA, info->backBG, 0x400, CHAR_POS(info->extraChars), 0x800,
-                              FALSE, info->heapId);
-        GFL_BGSysSetScrPaletteNo(info->backBG, 0, 0x20, 0x20, 0x15, 4);
-        GFL_BGSysSetScrPaletteNo(info->backBG, 0, 0x35, 0x20, 3, 5);
+        GFL_G2DIOLoadNSCRSync(arc, POKEDEX_GRAPHIC_SCREEN_EXTRA, info->backBG, 0x400, CHAR_POSITION(info->extraChars),
+                              0x800, FALSE, info->heapId);
+        GFL_BGSystemSetScriptPaletteNumber(info->backBG, 0, 0x20, 0x20, 0x15, 4);
+        GFL_BGSystemSetScriptPaletteNumber(info->backBG, 0, 0x35, 0x20, 3, 5);
     }
 
     arc = info->arcs[POKEDEX_INFO_ARC_POKEDEX_GRAPHIC];
@@ -466,11 +468,11 @@ PokedexInfo *PokedexInfo_Create(HeapID heapId, u16 species, u16 form, u16 sex, u
         G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 0x10, -16);
     }
 
-    GFL_BGSysMoveBG(info->midBG, BG_MOVE_SET_Y, -info->scrollY);
-    GFL_BGSysMoveBG(info->backBG, BG_MOVE_SET_Y, -info->scrollY);
-    GFL_BGSysMoveBG(info->frontBG, BG_MOVE_SET_Y, -info->scrollY);
-    GFL_BGSysLoadScr(info->midBG);
-    GFL_BGSysLoadScr(info->backBG);
+    GFL_BGSystemMoveBG(info->midBG, BG_MOVE_SET_Y, -info->scrollY);
+    GFL_BGSystemMoveBG(info->backBG, BG_MOVE_SET_Y, -info->scrollY);
+    GFL_BGSystemMoveBG(info->frontBG, BG_MOVE_SET_Y, -info->scrollY);
+    GFL_BGSystemLoadScript(info->midBG);
+    GFL_BGSystemLoadScript(info->backBG);
     return info;
 }
 
@@ -490,11 +492,11 @@ void PokedexInfo_Free(PokedexInfo *info) {
     GFL_TCBRemove(info->tcb);
     PokedexInfo_FreeLabelWindows(info);
     if (info->hasExtraChars) {
-        GFL_BGSysFreeCharMemory(info->backBG, CHAR_POS(info->extraChars), CHAR_SIZE(info->extraChars));
+        GFL_BGSystemFreeCharMemory(info->backBG, CHAR_POSITION(info->extraChars), CHAR_SIZE(info->extraChars));
         info->hasExtraChars = FALSE;
     }
-    GFL_BGSysFreeCharMemory(info->backBG, CHAR_POS(info->backChars), CHAR_SIZE(info->backChars));
-    GFL_BGSysFreeCharMemory(info->midBG, CHAR_POS(info->midChars), CHAR_SIZE(info->midChars));
+    GFL_BGSystemFreeCharMemory(info->backBG, CHAR_POSITION(info->backChars), CHAR_SIZE(info->backChars));
+    GFL_BGSystemFreeCharMemory(info->midBG, CHAR_POSITION(info->midChars), CHAR_SIZE(info->midChars));
     PokedexInfo_FreeResources(info);
     PrintQueue_Clear(info->printQueue);
     PrintQueue_Free(info->printQueue);
@@ -502,7 +504,7 @@ void PokedexInfo_Free(PokedexInfo *info) {
 }
 
 void PokedexInfo_Update(PokedexInfo *info) {
-    ClActorPos pos;
+    CellActorPosition pos;
     BOOL xDone;
     BOOL yDone;
 
@@ -533,7 +535,7 @@ void PokedexInfo_Update(PokedexInfo *info) {
         if (info->windowEdge == 0x10) {
             GX_SetVisibleWnd(GX_WNDMASK_NONE);
             G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 0x10, 0);
-            PokeVoice_Play(info->species, info->form, 0x40, 0, 0, 0, 0, NULL);
+            PokemonVoice_Play(info->species, info->form, 0x40, 0, 0, 0, 0, NULL);
             info->state = POKEDEX_INFO_STATE_WAIT_READY;
         }
         break;
@@ -545,7 +547,7 @@ void PokedexInfo_Update(PokedexInfo *info) {
     case POKEDEX_INFO_STATE_SLIDE_IN:
         xDone = FALSE;
         yDone = FALSE;
-        ClActor_GetPos(info->sprites[info->spriteSlot], &pos);
+        CellActor_GetPosition(info->sprites[info->spriteSlot], &pos);
         pos.x++;
         pos.y++;
         if (pos.x > 0x80) {
@@ -556,14 +558,14 @@ void PokedexInfo_Update(PokedexInfo *info) {
             pos.y = 0x48;
             yDone = TRUE;
         }
-        ClActor_SetPos(info->sprites[info->spriteSlot], &pos);
+        CellActor_SetPosition(info->sprites[info->spriteSlot], &pos);
         if (xDone && yDone) {
             info->state = POKEDEX_INFO_STATE_DONE;
         }
         break;
     case POKEDEX_INFO_STATE_WAIT_CRY:
         if (info->cryRequested) {
-            PokeVoice_Play(info->species, info->form, 0x40, 0, 0, 0, 0, NULL);
+            PokemonVoice_Play(info->species, info->form, 0x40, 0, 0, 0, 0, NULL);
             info->state = POKEDEX_INFO_STATE_DONE;
         }
         break;
@@ -760,9 +762,9 @@ void PokedexInfo_Hide(PokedexInfo *info) {
     if (!info->hidden) {
         visible = TRUE;
         info->hidden = TRUE;
-        GFL_BGSysSetBGEnabled(info->frontBG, FALSE);
-        GFL_BGSysSetBGEnabled(info->midBG, FALSE);
-        GFL_BGSysMoveBGReq(info->backBG, BG_MOVE_SET_Y, -0x100);
+        GFL_BGSystemSetBGEnabled(info->frontBG, FALSE);
+        GFL_BGSystemSetBGEnabled(info->midBG, FALSE);
+        GFL_BGSystemMoveBGRequest(info->backBG, BG_MOVE_SET_Y, -0x100);
         if (info->hidden) {
             visible = FALSE;
         }
@@ -776,9 +778,9 @@ void PokedexInfo_Show(PokedexInfo *info) {
     if (info->hidden) {
         info->hidden = FALSE;
         visible = TRUE;
-        GFL_BGSysSetBGEnabled(info->frontBG, TRUE);
-        GFL_BGSysSetBGEnabled(info->midBG, TRUE);
-        GFL_BGSysMoveBGReq(info->backBG, BG_MOVE_SET_Y, -info->scrollY);
+        GFL_BGSystemSetBGEnabled(info->frontBG, TRUE);
+        GFL_BGSystemSetBGEnabled(info->midBG, TRUE);
+        GFL_BGSystemMoveBGRequest(info->backBG, BG_MOVE_SET_Y, -info->scrollY);
         if (info->hidden) {
             visible = FALSE;
         }
@@ -790,7 +792,7 @@ static void PokedexInfo_VBlankTask(TCB *tcb, void *data) {
     PokedexInfo *info = data;
 
     if (info->scrollRequest & 1) {
-        GFL_BGSysMoveBGReq(info->backBG, BG_MOVE_RIGHT, 1);
+        GFL_BGSystemMoveBGRequest(info->backBG, BG_MOVE_RIGHT, 1);
     }
     info->unk38 = 0;
     info->scrollRequest = 0;
@@ -818,8 +820,8 @@ static void PokedexInfo_InitWindows(PokedexInfo *info) {
 
         for (i = 0; i < POKEDEX_INFO_WINDOW_COUNT; i++) {
             info->windows[i] =
-                BmpWin_CreateDynamic(info->frontBG, rects[i][0], rects[i][1], rects[i][2], rects[i][3], 3, TRUE);
-            GFL_BitmapFill(BmpWin_GetBitmap(info->windows[i]), 0);
+                BmpWindow_CreateDynamic(info->frontBG, rects[i][0], rects[i][1], rects[i][2], rects[i][3], 3, TRUE);
+            GFL_BitmapFill(BmpWindow_GetBitmap(info->windows[i]), 0);
         }
     }
     for (i = 0; i < POKEDEX_INFO_WINDOW_COUNT; i++) {
@@ -833,7 +835,7 @@ static void PokedexInfo_FreeWindows(PokedexInfo *info) {
     PrintQueue_Clear(info->printQueue);
     for (i = 0; i < POKEDEX_INFO_WINDOW_COUNT; i++) {
         info->flushed[i] = TRUE;
-        BmpWin_Free(info->windows[i]);
+        BmpWindow_Free(info->windows[i]);
     }
     GFL_HeapFree(info->formNameTable);
 }
@@ -844,12 +846,12 @@ static void PokedexInfo_PrintStringBuffer(HeapID heapId, BmpWin *window, PrintQu
                                           StrBuf *stringBuffer, u16 x, u16 y, u16 color, u32 align, WordSet *wordSet) {
     u16 left;
     u16 width;
-    GFLBitmap *bitmap = BmpWin_GetBitmap(window);
+    GFLBitmap *bitmap = BmpWindow_GetBitmap(window);
     StrBuf *formatted;
 
     if (wordSet != NULL) {
-        formatted = GFL_StrBufCreate(0x80, heapId);
-        GFL_WordSetFormatStrbuf(wordSet, formatted, stringBuffer);
+        formatted = GFL_StringBufCreate(0x80, heapId);
+        GFL_WordSetFormatStringBuffer(wordSet, formatted, stringBuffer);
     } else {
         formatted = stringBuffer;
     }
@@ -870,16 +872,16 @@ static void PokedexInfo_PrintStringBuffer(HeapID heapId, BmpWin *window, PrintQu
     PrintQueue_PrintColor(printQueue, bitmap, left, y, formatted, font, color);
 
     if (wordSet != NULL) {
-        GFL_StrBufFree(formatted);
+        GFL_StringBufFree(formatted);
     }
 }
 
 static void PokedexInfo_PrintMessage(HeapID heapId, BmpWin *window, MsgData *msgData, PrintQueue *printQueue,
                                      Font *font, u32 messageId, u16 x, u16 y, u16 color, u32 align, WordSet *wordSet) {
-    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, messageId);
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
 
     PokedexInfo_PrintStringBuffer(heapId, window, printQueue, font, stringBuffer, x, y, color, align, wordSet);
-    GFL_StrBufFree(stringBuffer);
+    GFL_StringBufFree(stringBuffer);
 }
 
 static void PokedexInfo_PrintEntry(PokedexInfo *info) {
@@ -922,7 +924,7 @@ static void PokedexInfo_PrintEntry(PokedexInfo *info) {
     }
     if (number != REGIONAL_DEX_NONE) {
         wordSet = GFL_WordSetSystemCreateDefault(info->heapId);
-        WordSetNumber(wordSet, 0, number, 3, NUM_PAD_ZERO, TRUE);
+        WordSetNumber(wordSet, 0, number, 3, NUMBER_PAD_ZERO, TRUE);
         PokedexInfo_PrintStringBuffer(info->heapId, info->windows[POKEDEX_INFO_WINDOW_NAME], info->printQueue,
                                       info->font, info->labels[0], 8, 5, COLOR_LABEL, PRINT_ALIGN_LEFT, wordSet);
         GFL_WordSetSystemFree(wordSet);
@@ -931,10 +933,10 @@ static void PokedexInfo_PrintEntry(PokedexInfo *info) {
                                       info->font, info->labels[1], 8, 5, COLOR_LABEL, PRINT_ALIGN_LEFT, NULL);
     }
 
-    name = GFL_MsgDataLoadStrbufNew(g_PMLSpeciesNamesResident, info->species);
-    PrintQueue_PrintColor(info->printQueue, BmpWin_GetBitmap(info->windows[POKEDEX_INFO_WINDOW_NAME]), 0x30, 5, name,
+    name = GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, info->species);
+    PrintQueue_PrintColor(info->printQueue, BmpWindow_GetBitmap(info->windows[POKEDEX_INFO_WINDOW_NAME]), 0x30, 5, name,
                           info->font, COLOR_LABEL);
-    GFL_StrBufFree(name);
+    GFL_StringBufFree(name);
 
     messageId = 0;
     if (info->caught) {
@@ -1009,9 +1011,9 @@ static void PokedexInfo_PrintEntryInLanguage(PokedexInfo *info, unsigned int lan
     if (number != REGIONAL_DEX_NONE) {
         wordSet = GFL_WordSetSystemCreateDefault(info->heapId);
         if (language == 0) {
-            WordSetNumber(wordSet, 0, number, 3, NUM_PAD_ZERO, FALSE);
+            WordSetNumber(wordSet, 0, number, 3, NUMBER_PAD_ZERO, FALSE);
         } else {
-            WordSetNumber(wordSet, 0, number, 3, NUM_PAD_ZERO, TRUE);
+            WordSetNumber(wordSet, 0, number, 3, NUMBER_PAD_ZERO, TRUE);
         }
         PokedexInfo_PrintStringBuffer(info->heapId, info->windows[POKEDEX_INFO_WINDOW_NAME], info->printQueue,
                                       info->font, info->labels[0], 8, 5, COLOR_LABEL, PRINT_ALIGN_LEFT, wordSet);
@@ -1067,7 +1069,7 @@ static void PokedexInfo_ClearWindows(PokedexInfo *info) {
     PrintQueue_Clear(info->printQueue);
     for (i = 0; i < POKEDEX_INFO_WINDOW_COUNT; i++) {
         info->flushed[i] = TRUE;
-        GFL_BitmapFill(BmpWin_GetBitmap(info->windows[i]), 0);
+        GFL_BitmapFill(BmpWindow_GetBitmap(info->windows[i]), 0);
     }
 }
 
@@ -1075,8 +1077,8 @@ static void PokedexInfo_FlushWindows(PokedexInfo *info) {
     int i;
 
     for (i = 0; i < POKEDEX_INFO_WINDOW_COUNT; i++) {
-        if (!info->flushed[i] && !PrintQueue_IsBitmapPending(info->printQueue, BmpWin_GetBitmap(info->windows[i]))) {
-            BmpWin_Transfer(info->windows[i]);
+        if (!info->flushed[i] && !PrintQueue_IsBitmapPending(info->printQueue, BmpWindow_GetBitmap(info->windows[i]))) {
+            BmpWindow_Transfer(info->windows[i]);
             info->flushed[i] = TRUE;
         }
     }
@@ -1087,31 +1089,31 @@ static void PokedexInfo_InitLabelWindows(PokedexInfo *info) {
     GFLBitmap *dest;
 
     // The caught label's window
-    info->labelWindows[0] = BmpWin_CreateDynamic(info->midBG, 12, 4, 4, 3, 0, FALSE);
-    dest = BmpWin_GetBitmap(info->labelWindows[0]);
+    info->labelWindows[0] = BmpWindow_CreateDynamic(info->midBG, 12, 4, 4, 3, 0, FALSE);
+    dest = BmpWindow_GetBitmap(info->labelWindows[0]);
     GFL_BitmapCopyArea(src, dest, 8, 0, 0, 0, 0x20, 0x18, 0);
 
     // The not caught label's window, with its pieces
-    info->labelWindows[1] = BmpWin_CreateDynamic(info->midBG, 12, 4, 4, 3, 0, FALSE);
-    dest = BmpWin_GetBitmap(info->labelWindows[1]);
+    info->labelWindows[1] = BmpWindow_CreateDynamic(info->midBG, 12, 4, 4, 3, 0, FALSE);
+    dest = BmpWindow_GetBitmap(info->labelWindows[1]);
     GFL_BitmapCopyArea(src, dest, 0xa8, 8, 0, 0, 0x20, 8, 0);
-    GFL_BitmapCopyArea(src, BmpWin_GetBitmap(info->labelWindows[1]), 0xf8, 8, 0, 8, 8, 8, 0);
-    GFL_BitmapCopyArea(src, BmpWin_GetBitmap(info->labelWindows[1]), 0x28, 0x10, 8, 8, 0x18, 8, 0);
-    GFL_BitmapCopyArea(src, BmpWin_GetBitmap(info->labelWindows[1]), 0x80, 0, 0, 0x10, 8, 8, 0);
-    GFL_BitmapCopyArea(src, BmpWin_GetBitmap(info->labelWindows[1]), 0x58, 0x10, 8, 0x10, 0x18, 8, 0);
+    GFL_BitmapCopyArea(src, BmpWindow_GetBitmap(info->labelWindows[1]), 0xf8, 8, 0, 8, 8, 8, 0);
+    GFL_BitmapCopyArea(src, BmpWindow_GetBitmap(info->labelWindows[1]), 0x28, 0x10, 8, 8, 0x18, 8, 0);
+    GFL_BitmapCopyArea(src, BmpWindow_GetBitmap(info->labelWindows[1]), 0x80, 0, 0, 0x10, 8, 8, 0);
+    GFL_BitmapCopyArea(src, BmpWindow_GetBitmap(info->labelWindows[1]), 0x58, 0x10, 8, 0x10, 0x18, 8, 0);
     GFL_BitmapFree(src);
 }
 
 static void PokedexInfo_FreeLabelWindows(PokedexInfo *info) {
-    BmpWin_Free(info->labelWindows[0]);
-    BmpWin_Free(info->labelWindows[1]);
+    BmpWindow_Free(info->labelWindows[0]);
+    BmpWindow_Free(info->labelWindows[1]);
 }
 
 static void PokedexInfo_FlushLabelWindow(PokedexInfo *info) {
     if (info->caught) {
-        BmpWin_Transfer(info->labelWindows[0]);
+        BmpWindow_Transfer(info->labelWindows[0]);
     } else {
-        BmpWin_Transfer(info->labelWindows[1]);
+        BmpWindow_Transfer(info->labelWindows[1]);
     }
 }
 
@@ -1138,23 +1140,23 @@ static void PokedexInfo_LoadSpriteResources(PokedexInfo *info, u32 slot) {
     }
     arc = info->arcs[POKEDEX_INFO_ARC_POKEMON_GRAPHIC];
 
-    info->chars[slot] = PokeGra_LoadClActChars(arc, info->species, info->form, info->sex, info->rare, 0, FALSE,
-                                               info->personality, sub, info->heapId);
-    info->palettes[slot] = PokeGra_LoadClActPalette(arc, info->species, info->form, info->sex, info->rare, 0, FALSE,
-                                                    sub, slot * 32, info->heapId);
-    info->cellAnims[slot] =
-        PokeGra_LoadClActCellAnims(info->species, info->form, info->sex, info->rare, 0, FALSE, 2, sub, info->heapId);
+    info->chars[slot] = PokemonGraphic_LoadCellActorChars(arc, info->species, info->form, info->sex, info->rare, 0,
+                                                          FALSE, info->personality, sub, info->heapId);
+    info->palettes[slot] = PokemonGraphic_LoadCellActorPalette(arc, info->species, info->form, info->sex, info->rare, 0,
+                                                               FALSE, sub, slot * 32, info->heapId);
+    info->cellAnims[slot] = PokemonGraphic_LoadCellActorCellAnims(info->species, info->form, info->sex, info->rare, 0,
+                                                                  FALSE, 2, sub, info->heapId);
 }
 
 static void PokedexInfo_FreeSpriteResources(PokedexInfo *info, u32 slot) {
-    ClActSys_FreePltt(info->palettes[slot]);
-    ClActSys_FreeChars(info->chars[slot]);
-    ClActSys_FreeCellAnims(info->cellAnims[slot]);
+    CellActorSystem_FreePltt(info->palettes[slot]);
+    CellActorSystem_FreeChars(info->chars[slot]);
+    CellActorSystem_FreeCellAnims(info->cellAnims[slot]);
 }
 
 static void PokedexInfo_CreateSpriteActor(PokedexInfo *info, int x, u16 y, u32 slot) {
     BOOL sub = FALSE;
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     if (info->engine != 0) {
         sub = TRUE;
@@ -1163,19 +1165,19 @@ static void PokedexInfo_CreateSpriteActor(PokedexInfo *info, int x, u16 y, u32 s
     MI_CpuFill8(&setup, 0, sizeof(setup));
     setup.x = x;
     setup.y = y;
-    info->sprites[slot] = ClActor_Create(info->unit, info->chars[slot], info->palettes[slot], info->cellAnims[slot],
-                                         &setup, sub, info->heapId);
-    ClActor_SetPriority(info->sprites[slot], 0);
+    info->sprites[slot] = CellActor_Create(info->unit, info->chars[slot], info->palettes[slot], info->cellAnims[slot],
+                                           &setup, sub, info->heapId);
+    CellActor_SetPriority(info->sprites[slot], 0);
     if (info->mode == POKEDEX_INFO_MODE_DETAIL) {
-        ClActor_SetObjMode(info->sprites[slot], 1);
+        CellActor_SetObjMode(info->sprites[slot], 1);
     }
     if (PML_PersonalGetParam(info->personal, PERSONAL_NO_FLIP) == 0) {
-        ClActor_SetFlip(info->sprites[slot], 1, TRUE);
+        CellActor_SetFlip(info->sprites[slot], 1, TRUE);
     }
 }
 
 static void PokedexInfo_DeleteSpriteActor(PokedexInfo *info, u32 slot) {
-    ClActor_Delete(info->sprites[slot]);
+    CellActor_Delete(info->sprites[slot]);
 }
 
 static void PokedexInfo_HideOtherSprites(PokedexInfo *info) {
@@ -1183,21 +1185,21 @@ static void PokedexInfo_HideOtherSprites(PokedexInfo *info) {
 
     for (i = 0; i < 2; i++) {
         if (i != info->spriteSlot && info->sprites[i] != NULL) {
-            ClActor_SetVisible(info->sprites[i], FALSE);
+            CellActor_SetVisible(info->sprites[i], FALSE);
         }
     }
 }
 
 static void PokedexInfo_InitTypeIcons(PokedexInfo *info) {
     CellActorDrawType draw = info->engine == 0 ? CELL_ACTOR_DRAW_MAIN : CELL_ACTOR_DRAW_SUB;
-    u32 surface = CLACT_SURFACE_MAIN;
+    u32 surface = CELL_ACTOR_SURFACE_MAIN;
     ArcTool *arc;
-    ClActorSetup setup;
+    CellActorSetup setup;
     u8 i;
     u8 j;
 
     if (info->engine != 0) {
-        surface = CLACT_SURFACE_SUB;
+        surface = CELL_ACTOR_SURFACE_SUB;
     }
     arc = info->arcs[POKEDEX_INFO_ARC_APP_MENU_COMMON];
     for (i = 0; i < 2; i++) {
@@ -1207,9 +1209,9 @@ static void PokedexInfo_InitTypeIcons(PokedexInfo *info) {
     }
     info->typeSlot = 0;
     info->typePalette =
-        ClActSys_LoadPlttRange(arc, AppMenuCommon_GetTypeIconPaletteFile(), draw, 0x40, 0, 3, info->heapId);
-    info->typeCellAnims = ClActSys_LoadCellAnims(arc, AppMenuCommon_GetTypeIconCellFile(2),
-                                                 AppMenuCommon_GetTypeIconAnimFile(2), info->heapId);
+        CellActorSystem_LoadPlttRange(arc, AppMenuCommon_GetTypeIconPaletteFile(), draw, 0x40, 0, 3, info->heapId);
+    info->typeCellAnims = CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetTypeIconCellFile(2),
+                                                        AppMenuCommon_GetTypeIconAnimFile(2), info->heapId);
 
     if (info->mode == POKEDEX_INFO_MODE_DETAIL && info->engine == 0) {
         setup.x = 0;
@@ -1222,13 +1224,13 @@ static void PokedexInfo_InitTypeIcons(PokedexInfo *info) {
         info->shownTypes[1] = TYPE_NULL;
         for (i = 0; i < TYPE_NULL; i++) {
             info->allTypeChars[i] =
-                ClActSys_LoadChars(arc, AppMenuCommon_GetTypeIconCharFile(i), FALSE, draw, info->heapId);
-            info->allTypeActors[i] = ClActor_Create(info->unit, info->allTypeChars[i], info->typePalette,
-                                                    info->typeCellAnims, &setup, surface, info->heapId);
-            ClActor_SetPalette(info->allTypeActors[i], AppMenuCommon_GetTypeIconPaletteIndex(i), TRUE);
-            ClActor_SetPriority(info->allTypeActors[i], 2);
-            ClActor_SetObjMode(info->allTypeActors[i], 1);
-            ClActor_SetVisible(info->allTypeActors[i], FALSE);
+                CellActorSystem_LoadChars(arc, AppMenuCommon_GetTypeIconCharFile(i), FALSE, draw, info->heapId);
+            info->allTypeActors[i] = CellActor_Create(info->unit, info->allTypeChars[i], info->typePalette,
+                                                      info->typeCellAnims, &setup, surface, info->heapId);
+            CellActor_SetPalette(info->allTypeActors[i], AppMenuCommon_GetTypeIconPaletteIndex(i), TRUE);
+            CellActor_SetPriority(info->allTypeActors[i], 2);
+            CellActor_SetObjMode(info->allTypeActors[i], 1);
+            CellActor_SetVisible(info->allTypeActors[i], FALSE);
         }
     } else {
         info->allTypesLoaded = FALSE;
@@ -1243,13 +1245,13 @@ static void PokedexInfo_FreeTypeIcons(PokedexInfo *info) {
     }
     if (info->allTypesLoaded) {
         for (i = 0; i < TYPE_NULL; i++) {
-            ClActor_Delete(info->allTypeActors[i]);
-            ClActSys_FreeChars(info->allTypeChars[i]);
+            CellActor_Delete(info->allTypeActors[i]);
+            CellActorSystem_FreeChars(info->allTypeChars[i]);
         }
         info->allTypesLoaded = FALSE;
     }
-    ClActSys_FreeCellAnims(info->typeCellAnims);
-    ClActSys_FreePltt(info->typePalette);
+    CellActorSystem_FreeCellAnims(info->typeCellAnims);
+    CellActorSystem_FreePltt(info->typePalette);
 }
 
 // Shows the Pokémon's types in the slot, in the game's language or in another one
@@ -1272,7 +1274,7 @@ static void PokedexInfo_ShowTypes(PokedexInfo *info, u32 language, u32 slot) {
 static void PokedexInfo_ShowTypesInGameLanguage(PokedexInfo *info, u32 type1, u32 type2, u32 slot) {
     if (info->allTypesLoaded) {
         BOOL sub = FALSE;
-        ClActorPos pos[2];
+        CellActorPosition pos[2];
 
         if (info->engine != 0) {
             sub = TRUE;
@@ -1284,39 +1286,39 @@ static void PokedexInfo_ShowTypesInGameLanguage(PokedexInfo *info, u32 type1, u3
 
         if (info->shownTypes[0] != TYPE_NULL) {
             if (info->shownTypes[0] != type1 && info->shownTypes[0] != type2) {
-                ClActor_SetVisible(info->allTypeActors[info->shownTypes[0]], FALSE);
+                CellActor_SetVisible(info->allTypeActors[info->shownTypes[0]], FALSE);
                 info->shownTypes[0] = TYPE_NULL;
             } else {
                 if (info->shownTypes[0] == type2) {
-                    ClActor_SetSurfacePos(info->allTypeActors[info->shownTypes[0]], &pos[1], sub);
+                    CellActor_SetSurfacePosition(info->allTypeActors[info->shownTypes[0]], &pos[1], sub);
                 }
-                ClActor_SetVisible(info->allTypeActors[info->shownTypes[0]], TRUE);
+                CellActor_SetVisible(info->allTypeActors[info->shownTypes[0]], TRUE);
             }
         }
         if (info->shownTypes[1] != TYPE_NULL) {
             if (info->shownTypes[1] != type1 && info->shownTypes[1] != type2) {
-                ClActor_SetVisible(info->allTypeActors[info->shownTypes[1]], FALSE);
+                CellActor_SetVisible(info->allTypeActors[info->shownTypes[1]], FALSE);
                 info->shownTypes[1] = TYPE_NULL;
             } else {
                 if (info->shownTypes[1] == type1) {
-                    ClActor_SetSurfacePos(info->allTypeActors[info->shownTypes[1]], &pos[0], sub);
+                    CellActor_SetSurfacePosition(info->allTypeActors[info->shownTypes[1]], &pos[0], sub);
                 }
-                ClActor_SetVisible(info->allTypeActors[info->shownTypes[1]], TRUE);
+                CellActor_SetVisible(info->allTypeActors[info->shownTypes[1]], TRUE);
             }
         }
         if (type1 != TYPE_NULL) {
             info->shownTypes[0] = type1;
-            ClActor_SetVisible(info->allTypeActors[info->shownTypes[0]], TRUE);
-            ClActor_SetSurfacePos(info->allTypeActors[info->shownTypes[0]], &pos[0], sub);
+            CellActor_SetVisible(info->allTypeActors[info->shownTypes[0]], TRUE);
+            CellActor_SetSurfacePosition(info->allTypeActors[info->shownTypes[0]], &pos[0], sub);
         }
         if (type2 != TYPE_NULL) {
             info->shownTypes[1] = type2;
-            ClActor_SetVisible(info->allTypeActors[info->shownTypes[1]], TRUE);
-            ClActor_SetSurfacePos(info->allTypeActors[info->shownTypes[1]], &pos[1], sub);
+            CellActor_SetVisible(info->allTypeActors[info->shownTypes[1]], TRUE);
+            CellActor_SetSurfacePosition(info->allTypeActors[info->shownTypes[1]], &pos[1], sub);
         }
     } else {
         ArcTool *arc;
-        ClActorSetup setups[2] = { { 0 }, { 0 } };
+        CellActorSetup setups[2] = { { 0 }, { 0 } };
         u32 draw = CELL_ACTOR_DRAW_MAIN;
         u8 types[2];
         CellActorSurface surface;
@@ -1325,7 +1327,7 @@ static void PokedexInfo_ShowTypesInGameLanguage(PokedexInfo *info, u32 type1, u3
         if (info->engine != 0) {
             draw = CELL_ACTOR_DRAW_SUB;
         }
-        surface = info->engine == 0 ? CLACT_SURFACE_MAIN : CLACT_SURFACE_SUB;
+        surface = info->engine == 0 ? CELL_ACTOR_SURFACE_MAIN : CELL_ACTOR_SURFACE_SUB;
         types[0] = type1;
         types[1] = type2;
         setups[0].x = 168;
@@ -1337,17 +1339,17 @@ static void PokedexInfo_ShowTypesInGameLanguage(PokedexInfo *info, u32 type1, u3
         for (i = 0; i < 2; i++) {
             info->typeChars[slot][i] = -1;
             if (types[i] != TYPE_NULL) {
-                info->typeChars[slot][i] =
-                    ClActSys_LoadChars(arc, AppMenuCommon_GetTypeIconCharFile(types[i]), FALSE, draw, info->heapId);
+                info->typeChars[slot][i] = CellActorSystem_LoadChars(arc, AppMenuCommon_GetTypeIconCharFile(types[i]),
+                                                                     FALSE, draw, info->heapId);
             }
         }
         for (i = 0; i < 2; i++) {
             if (info->typeChars[slot][i] != -1) {
-                info->typeActors[slot][i] = ClActor_Create(info->unit, info->typeChars[slot][i], info->typePalette,
-                                                           info->typeCellAnims, &setups[i], surface, info->heapId);
-                ClActor_SetPalette(info->typeActors[slot][i], AppMenuCommon_GetTypeIconPaletteIndex(types[i]), TRUE);
-                ClActor_SetPriority(info->typeActors[slot][i], 2);
-                ClActor_SetObjMode(info->typeActors[slot][i], 1);
+                info->typeActors[slot][i] = CellActor_Create(info->unit, info->typeChars[slot][i], info->typePalette,
+                                                             info->typeCellAnims, &setups[i], surface, info->heapId);
+                CellActor_SetPalette(info->typeActors[slot][i], AppMenuCommon_GetTypeIconPaletteIndex(types[i]), TRUE);
+                CellActor_SetPriority(info->typeActors[slot][i], 2);
+                CellActor_SetObjMode(info->typeActors[slot][i], 1);
             }
         }
     }
@@ -1355,7 +1357,7 @@ static void PokedexInfo_ShowTypesInGameLanguage(PokedexInfo *info, u32 type1, u3
 
 static void PokedexInfo_ShowTypesInLanguage(PokedexInfo *info, u32 type1, u32 type2, u32 language, u32 slot) {
     ArcTool *arc;
-    ClActorSetup setups[2] = { { 0 }, { 0 } };
+    CellActorSetup setups[2] = { { 0 }, { 0 } };
     u8 types[2];
     NNSG2dCharacterData *character;
     void *file;
@@ -1370,7 +1372,7 @@ static void PokedexInfo_ShowTypesInLanguage(PokedexInfo *info, u32 type1, u32 ty
     if (info->engine != 0) {
         draw = CELL_ACTOR_DRAW_SUB;
     }
-    surface = info->engine == 0 ? CLACT_SURFACE_MAIN : CLACT_SURFACE_SUB;
+    surface = info->engine == 0 ? CELL_ACTOR_SURFACE_MAIN : CELL_ACTOR_SURFACE_SUB;
     types[0] = type1;
     types[1] = type2;
     setups[0].x = 168;
@@ -1387,22 +1389,22 @@ static void PokedexInfo_ShowTypesInLanguage(PokedexInfo *info, u32 type1, u32 ty
         type = types[i];
         if (type != TYPE_NULL) {
             info->typeChars[slot][i] =
-                ClActSys_LoadChars(arc, AppMenuCommon_GetTypeIconCharFile(type), FALSE, draw, info->heapId);
+                CellActorSystem_LoadChars(arc, AppMenuCommon_GetTypeIconCharFile(type), FALSE, draw, info->heapId);
             column = sTypeIconTiles[type][1] << 7;
             row = sTypeIconTiles[type][0] << 11;
-            ClActSys_WriteCharData(info->typeChars[slot][i], &tiles[row + column], 0x80, 0, draw);
-            ClActSys_WriteCharData(info->typeChars[slot][i], &tiles[row + 0x400 + column], 0x80, 0x80, draw);
+            CellActorSystem_WriteCharData(info->typeChars[slot][i], &tiles[row + column], 0x80, 0, draw);
+            CellActorSystem_WriteCharData(info->typeChars[slot][i], &tiles[row + 0x400 + column], 0x80, 0x80, draw);
         }
     }
     GFL_HeapFree(file);
 
     for (i = 0; i < 2; i++) {
         if (info->typeChars[slot][i] != -1) {
-            info->typeActors[slot][i] = ClActor_Create(info->unit, info->typeChars[slot][i], info->typePalette,
-                                                       info->typeCellAnims, &setups[i], surface, info->heapId);
-            ClActor_SetPalette(info->typeActors[slot][i], AppMenuCommon_GetTypeIconPaletteIndex(types[i]), TRUE);
-            ClActor_SetPriority(info->typeActors[slot][i], 2);
-            ClActor_SetObjMode(info->typeActors[slot][i], 1);
+            info->typeActors[slot][i] = CellActor_Create(info->unit, info->typeChars[slot][i], info->typePalette,
+                                                         info->typeCellAnims, &setups[i], surface, info->heapId);
+            CellActor_SetPalette(info->typeActors[slot][i], AppMenuCommon_GetTypeIconPaletteIndex(types[i]), TRUE);
+            CellActor_SetPriority(info->typeActors[slot][i], 2);
+            CellActor_SetObjMode(info->typeActors[slot][i], 1);
         }
     }
 }
@@ -1413,12 +1415,12 @@ static void PokedexInfo_FreeTypeActors(PokedexInfo *info, u32 slot) {
     if (!info->allTypesLoaded) {
         for (i = 0; i < 2; i++) {
             if (info->typeChars[slot][i] != -1) {
-                ClActor_Delete(info->typeActors[slot][i]);
+                CellActor_Delete(info->typeActors[slot][i]);
             }
         }
         for (i = 0; i < 2; i++) {
             if (info->typeChars[slot][i] != -1) {
-                ClActSys_FreeChars(info->typeChars[slot][i]);
+                CellActorSystem_FreeChars(info->typeChars[slot][i]);
                 info->typeChars[slot][i] = -1;
             }
         }
@@ -1434,7 +1436,7 @@ static void PokedexInfo_HideOtherTypes(PokedexInfo *info) {
             if (slot != info->typeSlot) {
                 for (i = 0; i < 2; i++) {
                     if (info->typeChars[slot][i] != -1) {
-                        ClActor_SetVisible(info->typeActors[slot][i], FALSE);
+                        CellActor_SetVisible(info->typeActors[slot][i], FALSE);
                     }
                 }
             }
@@ -1457,12 +1459,12 @@ static void PokedexInfo_InitFootprints(PokedexInfo *info) {
     }
     arc = info->arcs[POKEDEX_INFO_ARC_FOOTPRINT];
     info->footprintPalette =
-        ClActSys_LoadPlttRange(arc, PokedexInfo_GetFootprintPaletteFile(), sub, 0xa0, 0, 1, info->heapId);
-    info->footprintCellAnimsOld = ClActSys_LoadCellAnims(arc, PokedexInfo_GetFootprintCellFile(0),
-                                                         PokedexInfo_GetFootprintAnimFile(0), info->heapId);
+        CellActorSystem_LoadPlttRange(arc, PokedexInfo_GetFootprintPaletteFile(), sub, 0xa0, 0, 1, info->heapId);
+    info->footprintCellAnimsOld = CellActorSystem_LoadCellAnims(arc, PokedexInfo_GetFootprintCellFile(0),
+                                                                PokedexInfo_GetFootprintAnimFile(0), info->heapId);
     info->footprintCellAnims =
-        ClActSys_LoadCellAnims(arc, PokedexInfo_GetFootprintCellFile(SPECIES_ARCEUS + 1),
-                               PokedexInfo_GetFootprintAnimFile(SPECIES_ARCEUS + 1), info->heapId);
+        CellActorSystem_LoadCellAnims(arc, PokedexInfo_GetFootprintCellFile(SPECIES_ARCEUS + 1),
+                                      PokedexInfo_GetFootprintAnimFile(SPECIES_ARCEUS + 1), info->heapId);
 }
 
 static void PokedexInfo_FreeFootprints(PokedexInfo *info) {
@@ -1471,9 +1473,9 @@ static void PokedexInfo_FreeFootprints(PokedexInfo *info) {
     for (i = 0; i < 2; i++) {
         PokedexInfo_UnloadFootprint(info, i);
     }
-    ClActSys_FreeCellAnims(info->footprintCellAnims);
-    ClActSys_FreeCellAnims(info->footprintCellAnimsOld);
-    ClActSys_FreePltt(info->footprintPalette);
+    CellActorSystem_FreeCellAnims(info->footprintCellAnims);
+    CellActorSystem_FreeCellAnims(info->footprintCellAnimsOld);
+    CellActorSystem_FreePltt(info->footprintPalette);
 }
 
 static void PokedexInfo_LoadFootprint(PokedexInfo *info, u32 species, u32 form, u32 slot) {
@@ -1481,20 +1483,20 @@ static void PokedexInfo_LoadFootprint(PokedexInfo *info, u32 species, u32 form, 
     CellActorSurface surface;
     ArcTool *arc;
     u32 formFile;
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     if (info->engine != 0) {
         draw = CELL_ACTOR_DRAW_SUB;
     }
-    surface = info->engine == 0 ? CLACT_SURFACE_MAIN : CLACT_SURFACE_SUB;
+    surface = info->engine == 0 ? CELL_ACTOR_SURFACE_MAIN : CELL_ACTOR_SURFACE_SUB;
     formFile = PokedexInfo_GetFootprintFormFile(species, form);
     if (formFile == FOOTPRINT_FORM_NONE) {
         arc = info->arcs[POKEDEX_INFO_ARC_FOOTPRINT];
         info->footprintChars[slot] =
-            ClActSys_LoadChars(arc, PokedexInfo_GetFootprintFile(species), TRUE, draw, info->heapId);
+            CellActorSystem_LoadChars(arc, PokedexInfo_GetFootprintFile(species), TRUE, draw, info->heapId);
     } else {
         info->footprintChars[slot] =
-            ClActSys_LoadChars(info->arcs[POKEDEX_INFO_ARC_FOOTPRINT_FORM], formFile, TRUE, draw, info->heapId);
+            CellActorSystem_LoadChars(info->arcs[POKEDEX_INFO_ARC_FOOTPRINT_FORM], formFile, TRUE, draw, info->heapId);
     }
 
     setup.x = 120;
@@ -1503,21 +1505,21 @@ static void PokedexInfo_LoadFootprint(PokedexInfo *info, u32 species, u32 form, 
     setup.priority = 1;
     setup.bgPriority = 0;
     if (species <= SPECIES_ARCEUS && formFile != FOOTPRINT_FORM_NONE) {
-        info->footprints[slot] = ClActor_Create(info->unit, info->footprintChars[slot], info->footprintPalette,
-                                                info->footprintCellAnimsOld, &setup, surface, info->heapId);
+        info->footprints[slot] = CellActor_Create(info->unit, info->footprintChars[slot], info->footprintPalette,
+                                                  info->footprintCellAnimsOld, &setup, surface, info->heapId);
     } else {
-        info->footprints[slot] = ClActor_Create(info->unit, info->footprintChars[slot], info->footprintPalette,
-                                                info->footprintCellAnims, &setup, surface, info->heapId);
+        info->footprints[slot] = CellActor_Create(info->unit, info->footprintChars[slot], info->footprintPalette,
+                                                  info->footprintCellAnims, &setup, surface, info->heapId);
     }
-    ClActor_SetPriority(info->footprints[slot], 1);
-    ClActor_SetObjMode(info->footprints[slot], 1);
+    CellActor_SetPriority(info->footprints[slot], 1);
+    CellActor_SetObjMode(info->footprints[slot], 1);
     PokedexInfo_HideOtherFootprints(info);
 }
 
 static void PokedexInfo_UnloadFootprint(PokedexInfo *info, u32 slot) {
     if (info->footprints[slot] != NULL) {
-        ClActor_Delete(info->footprints[slot]);
-        ClActSys_FreeChars(info->footprintChars[slot]);
+        CellActor_Delete(info->footprints[slot]);
+        CellActorSystem_FreeChars(info->footprintChars[slot]);
         info->footprints[slot] = NULL;
     }
 }
@@ -1527,7 +1529,7 @@ static void PokedexInfo_HideOtherFootprints(PokedexInfo *info) {
 
     for (i = 0; i < 2; i++) {
         if (i != info->footprintSlot && info->footprints[i] != NULL) {
-            ClActor_SetVisible(info->footprints[i], FALSE);
+            CellActor_SetVisible(info->footprints[i], FALSE);
         }
     }
 }
@@ -1580,25 +1582,25 @@ static void PokedexInfo_UpdateFootprintGlow(PokedexInfo *info) {
 static void PokedexInfo_SetFootprintsVisible(PokedexInfo *info, BOOL visible) {
     u8 i;
 
-    ClActor_SetVisible(info->footprints[info->footprintSlot], visible);
+    CellActor_SetVisible(info->footprints[info->footprintSlot], visible);
     if (info->allTypesLoaded) {
         if (info->shownTypes[0] != TYPE_NULL) {
-            ClActor_SetVisible(info->allTypeActors[info->shownTypes[0]], visible);
+            CellActor_SetVisible(info->allTypeActors[info->shownTypes[0]], visible);
         }
         if (info->shownTypes[1] != TYPE_NULL) {
-            ClActor_SetVisible(info->allTypeActors[info->shownTypes[1]], visible);
+            CellActor_SetVisible(info->allTypeActors[info->shownTypes[1]], visible);
         }
     } else {
         for (i = 0; i < 2; i++) {
             if (info->typeChars[info->typeSlot][i] != -1) {
-                ClActor_SetVisible(info->typeActors[info->typeSlot][i], visible);
+                CellActor_SetVisible(info->typeActors[info->typeSlot][i], visible);
             }
         }
     }
 }
 
 static void PokedexInfo_SetVisible(PokedexInfo *info, BOOL visible) {
-    ClActor_SetVisible(info->sprites[info->spriteSlot], visible);
+    CellActor_SetVisible(info->sprites[info->spriteSlot], visible);
     if (!info->caught) {
         visible = FALSE;
     }
@@ -1611,19 +1613,19 @@ static void PokedexInfo_LoadResources(PokedexInfo *info) {
     for (i = 0; i < POKEDEX_INFO_ARC_COUNT; i++) {
         switch (i) {
         case POKEDEX_INFO_ARC_APP_MENU_COMMON:
-            info->arcs[i] = GFL_ArcSysCreateFileHandle(getUINarcIdx(), info->heapId);
+            info->arcs[i] = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), info->heapId);
             break;
         case POKEDEX_INFO_ARC_POKEMON_GRAPHIC:
-            info->arcs[i] = MakePokeGraArcHandle(info->heapId);
+            info->arcs[i] = MakePokemonGraphicArcHandle(info->heapId);
             break;
         case POKEDEX_INFO_ARC_FOOTPRINT:
-            info->arcs[i] = GFL_ArcSysCreateFileHandle(PokedexInfo_GetFootprintArcId(), info->heapId);
+            info->arcs[i] = GFL_ArcSystemCreateFileHandle(PokedexInfo_GetFootprintArcId(), info->heapId);
             break;
         case POKEDEX_INFO_ARC_FOOTPRINT_FORM:
-            info->arcs[i] = GFL_ArcSysCreateFileHandle(PokedexInfo_GetFootprintFormArcId(), info->heapId);
+            info->arcs[i] = GFL_ArcSystemCreateFileHandle(PokedexInfo_GetFootprintFormArcId(), info->heapId);
             break;
         default:
-            info->arcs[i] = GFL_ArcSysCreateFileHandle(sArcIds[i], info->heapId);
+            info->arcs[i] = GFL_ArcSystemCreateFileHandle(sArcIds[i], info->heapId);
             break;
         }
     }
@@ -1634,32 +1636,33 @@ static void PokedexInfo_LoadResources(PokedexInfo *info) {
             if (info->givenMsgs[0] != NULL) {
                 info->msgs[i] = info->givenMsgs[0];
             } else {
-                info->msgs[i] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sMessageBanks[i], info->heapId);
+                info->msgs[i] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sMessageBanks[i], info->heapId);
             }
             break;
         case POKEDEX_INFO_MESSAGE_HEIGHTS:
             if (info->givenMsgs[1] != NULL) {
                 info->msgs[i] = info->givenMsgs[1];
             } else {
-                info->msgs[i] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sMessageBanks[i], info->heapId);
+                info->msgs[i] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sMessageBanks[i], info->heapId);
             }
             break;
         case POKEDEX_INFO_MESSAGE_WEIGHTS:
             if (info->givenMsgs[2] != NULL) {
                 info->msgs[i] = info->givenMsgs[2];
             } else {
-                info->msgs[i] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sMessageBanks[i], info->heapId);
+                info->msgs[i] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sMessageBanks[i], info->heapId);
             }
             break;
         default:
-            info->msgs[i] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sMessageBanks[i], info->heapId);
+            info->msgs[i] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sMessageBanks[i], info->heapId);
             break;
         }
     }
 
     info->personal = PML_PersonalLoad(info->species, info->form, info->heapId);
     for (i = 0; i < POKEDEX_INFO_STRING_BUFFER_COUNT; i++) {
-        info->labels[i] = GFL_MsgDataLoadStrbufNew(info->msgs[POKEDEX_INFO_MESSAGE_LABELS], sLabelMessages[i]);
+        info->labels[i] =
+            GFL_MessageDataLoadStringBufferNew(info->msgs[POKEDEX_INFO_MESSAGE_LABELS], sLabelMessages[i]);
     }
 }
 
@@ -1667,7 +1670,7 @@ static void PokedexInfo_FreeResources(PokedexInfo *info) {
     u8 i;
 
     for (i = 0; i < POKEDEX_INFO_STRING_BUFFER_COUNT; i++) {
-        GFL_StrBufFree(info->labels[i]);
+        GFL_StringBufFree(info->labels[i]);
     }
     if (info->personal != NULL) {
         PML_PersonalFree(info->personal);
@@ -1676,21 +1679,21 @@ static void PokedexInfo_FreeResources(PokedexInfo *info) {
         switch (i) {
         case POKEDEX_INFO_MESSAGE_CATEGORIES:
             if (info->givenMsgs[0] == NULL) {
-                GFL_MsgDataFree(info->msgs[i]);
+                GFL_MessageDataFree(info->msgs[i]);
             }
             break;
         case POKEDEX_INFO_MESSAGE_HEIGHTS:
             if (info->givenMsgs[1] == NULL) {
-                GFL_MsgDataFree(info->msgs[i]);
+                GFL_MessageDataFree(info->msgs[i]);
             }
             break;
         case POKEDEX_INFO_MESSAGE_WEIGHTS:
             if (info->givenMsgs[2] == NULL) {
-                GFL_MsgDataFree(info->msgs[i]);
+                GFL_MessageDataFree(info->msgs[i]);
             }
             break;
         default:
-            GFL_MsgDataFree(info->msgs[i]);
+            GFL_MessageDataFree(info->msgs[i]);
             break;
         }
     }

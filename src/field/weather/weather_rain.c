@@ -398,7 +398,7 @@ static BOOL Rain_Exit(WeatherTask *task, u32 arg, HeapID heapId) {
 static void RainDrop_Move(WeatherObj *obj) {
     RainDrop *drop = WeatherTask_GetParticleWork(obj);
     CellActor *actor = WeatherTask_GetParticleActor(obj);
-    ClActorPos pos;
+    CellActorPosition pos;
 
     WeatherTask_GetParticlePosition(obj, &pos);
     switch (drop->state) {
@@ -412,7 +412,7 @@ static void RainDrop_Move(WeatherObj *obj) {
             } else {
                 drop->state = RAIN_DROP_SPLASHING;
                 drop->frame = 4;
-                ClActor_SetAnimFrame(actor, 3);
+                CellActor_SetAnimFrame(actor, 3);
             }
         }
         WeatherTask_SetParticlePosition(obj, &pos);
@@ -439,7 +439,7 @@ static void Rain_AddDrops(WeatherTask *task, int count, HeapID heapId) {
         u32 random;
         u32 size;
         int slant;
-        ClActorPos pos;
+        CellActorPosition pos;
 
         obj = WeatherTask_AddParticle(task, heapId);
         if (obj == NULL) {
@@ -450,7 +450,7 @@ static void Rain_AddDrops(WeatherTask *task, int count, HeapID heapId) {
         random = GFL_RandomLC(0);
         drop->frame = 0;
         size = random % 3;
-        ClActor_SetAnimFrame(actor, size);
+        CellActor_SetAnimFrame(actor, size);
         slant = random % 20;
         drop->speedY = slant + (size + 1) * 16;
         if (size == RAIN_SIZE_LARGE) {
@@ -593,7 +593,7 @@ static BOOL Thunder_Exit(WeatherTask *task, u32 arg, HeapID heapId) {
 
 static void ThunderDrop_Move(WeatherObj *obj) {
     ThunderDrop *drop = WeatherTask_GetParticleWork(obj);
-    ClActorPos pos;
+    CellActorPosition pos;
 
     WeatherTask_GetParticleActor(obj);
     WeatherTask_GetParticlePosition(obj, &pos);
@@ -622,7 +622,7 @@ static void Thunder_AddDrops(WeatherTask *task, int count, HeapID heapId) {
         CellActor *actor;
         u32 random;
         u32 size;
-        ClActorPos pos;
+        CellActorPosition pos;
 
         obj = WeatherTask_AddParticle(task, heapId);
         if (obj == NULL) {
@@ -632,7 +632,7 @@ static void Thunder_AddDrops(WeatherTask *task, int count, HeapID heapId) {
         actor = WeatherTask_GetParticleActor(obj);
         random = GFL_RandomLC(0);
         size = random % 3;
-        ClActor_SetAnimFrame(actor, size);
+        CellActor_SetAnimFrame(actor, size);
         drop->speedX = (random & 15) + (size + 1) * 14;
         drop->speedY = drop->speedX;
         drop->speedX = sThunderSpeedScale[work->frame / 60] * drop->speedX / 10;
@@ -810,7 +810,7 @@ static void Gust_AddParticles(WeatherTask *task, int count, HeapID heapId) {
 static void GustSlant_Move(WeatherObj *obj, const GustWork *work, GustParticleData *data, CellActor *actor) {
     s16 windX = work->windX;
     s16 windY;
-    ClActorPos pos;
+    CellActorPosition pos;
 
     if (windX == 0) {
         windX = data->baseX;
@@ -835,7 +835,7 @@ static void GustSlant_Move(WeatherObj *obj, const GustWork *work, GustParticleDa
 static void GustSlant_Init(WeatherObj *obj, const GustWork *work, GustParticleData *data, CellActor *actor) {
     u32 random = GFL_RandomLC(0);
     u32 r = random % 24;
-    ClActorPos pos;
+    CellActorPosition pos;
     s16 windX;
 
     data->speedX = r + 16;
@@ -848,13 +848,13 @@ static void GustSlant_Init(WeatherObj *obj, const GustWork *work, GustParticleDa
     WeatherTask_SetParticlePosition(obj, &pos);
     data->x = pos.x << 3;
     data->y = pos.y << 3;
-    ClActor_SetSequence(actor, 0);
-    ClActor_SetAutoAnim(actor, 1);
-    ClActor_SetAutoAnimSpeed(actor, 1 << 13);
+    CellActor_SetSequence(actor, 0);
+    CellActor_SetAutoAnim(actor, 1);
+    CellActor_SetAutoAnimSpeed(actor, 1 << 13);
 }
 
 static void GustStreak_Move(WeatherObj *obj, const GustWork *work, GustParticleData *data, CellActor *actor) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
     WeatherTask_GetParticlePosition(obj, &pos);
     data->x += data->speedX + work->windX;
@@ -871,7 +871,7 @@ static void GustStreak_Move(WeatherObj *obj, const GustWork *work, GustParticleD
 static void GustStreak_Init(WeatherObj *obj, const GustWork *work, GustParticleData *data, CellActor *actor) {
     u32 random = GFL_RandomLC(0);
     u32 r = random % 43;
-    ClActorPos pos;
+    CellActorPosition pos;
 
     data->speedX = r + 86;
     data->speedY = r * 2 + 258;
@@ -880,13 +880,13 @@ static void GustStreak_Init(WeatherObj *obj, const GustWork *work, GustParticleD
     WeatherTask_SetParticlePosition(obj, &pos);
     data->x = pos.x << 3;
     data->y = pos.y << 3;
-    ClActor_SetSequence(actor, 1);
-    ClActor_SetAutoAnim(actor, 1);
-    ClActor_SetAutoAnimSpeed(actor, 1 << 13);
+    CellActor_SetSequence(actor, 1);
+    CellActor_SetAutoAnim(actor, 1);
+    CellActor_SetAutoAnimSpeed(actor, 1 << 13);
 }
 
 static void GustDriven_Move(WeatherObj *obj, const GustWork *work, GustParticleData *data, CellActor *actor) {
-    ClActorPos pos;
+    CellActorPosition pos;
     s16 windX;
 
     WeatherTask_GetParticlePosition(obj, &pos);
@@ -914,7 +914,7 @@ static void GustDriven_Move(WeatherObj *obj, const GustWork *work, GustParticleD
 static void GustDriven_Init(WeatherObj *obj, const GustWork *work, GustParticleData *data, CellActor *actor) {
     u32 random = GFL_RandomLC(0);
     u32 r = random % 24;
-    ClActorPos pos;
+    CellActorPosition pos;
 
     data->speedX = r + 80;
     data->speedY = r + 14;
@@ -925,9 +925,9 @@ static void GustDriven_Init(WeatherObj *obj, const GustWork *work, GustParticleD
     WeatherTask_SetParticlePosition(obj, &pos);
     data->x = pos.x << 3;
     data->y = pos.y << 3;
-    ClActor_SetSequence(actor, 2);
-    ClActor_SetAutoAnim(actor, 1);
-    ClActor_SetAutoAnimSpeed(actor, 1 << 13);
+    CellActor_SetSequence(actor, 2);
+    CellActor_SetAutoAnim(actor, 1);
+    CellActor_SetAutoAnimSpeed(actor, 1 << 13);
 }
 
 static void Gust_StartLull(WeatherTask *task, GustWork *work, u32 arg, BOOL noFade) {
@@ -1061,7 +1061,7 @@ static void Gust_PlayRumble(WeatherTask *task, GustWork *work, u32 arg) {
     if (arg != 0 && work->counter <= work->limit - 74) {
         work->rumbleCounter++;
         if (work->rumbleCounter >= work->rumbleLimit) {
-            if (!GFL_SndPlayerIsActive(GFL_SndSeqGetPlayerIndex(SEQ_SE_FLD_99))) {
+            if (!GFL_SoundPlayerIsActive(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_FLD_99))) {
                 u32 delay = GFL_RandomLC(27) + 100;
 
                 WeatherTask_PlaySeWithVolume(task, SEQ_SE_FLD_98, delay);

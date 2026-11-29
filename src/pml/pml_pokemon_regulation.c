@@ -72,8 +72,8 @@ BOOL PML_PkmIsLegendNational(u16 species) {
 
 // The REGULATION_FAIL_* bit of the first reason the Pokémon may not join, or 0
 static u32 checkPokemon(Regulation *regulation, PartyPkm *pkm) {
-    u16 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    u16 item = PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
+    u16 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    u16 item = PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
     u32 result;
     int level, levelRule, levelRange;
 
@@ -82,7 +82,7 @@ static u32 checkPokemon(Regulation *regulation, PartyPkm *pkm) {
     }
     levelRule = Regulation_GetParam(regulation, REGULATION_PARAM_LEVEL);
     levelRange = Regulation_GetParam(regulation, REGULATION_PARAM_LEVEL_MODE);
-    level = PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+    level = PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
     switch (levelRange) {
     case 1:
         if (levelRule > level) {
@@ -96,7 +96,7 @@ static u32 checkPokemon(Regulation *regulation, PartyPkm *pkm) {
         break;
     }
     result = 0;
-    if (PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
         return REGULATION_FAIL_EGG;
     }
     if (Regulation_CheckParamBit(regulation, REGULATION_PARAM_BANNED_SPECIES, species)) {
@@ -108,7 +108,7 @@ static u32 checkPokemon(Regulation *regulation, PartyPkm *pkm) {
     return result;
 }
 
-u32 PokeRegulation_CheckPokemonExtraRule(Regulation *regulation, RegulationExtraRule *rule, PartyPkm *pkm) {
+u32 PokemonRegulation_CheckPokemonExtraRule(Regulation *regulation, RegulationExtraRule *rule, PartyPkm *pkm) {
     u32 result = checkPokemon(regulation, pkm);
     int i;
     u32 j;
@@ -119,7 +119,7 @@ u32 PokeRegulation_CheckPokemonExtraRule(Regulation *regulation, RegulationExtra
     if (rule != NULL) {
         if (rule->move != MOVE_NONE || rule->banMoves) {
             for (i = 0; i < 4; i++) {
-                u16 move = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL);
+                u16 move = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL);
 
                 if (move != MOVE_NONE) {
                     if (move == rule->move) {
@@ -136,8 +136,8 @@ u32 PokeRegulation_CheckPokemonExtraRule(Regulation *regulation, RegulationExtra
             }
         }
         if (rule->type != TYPE_NULL) {
-            if (rule->type != PokeParty_GetParam(pkm, PKM_PARAM_TYPE1, NULL) &&
-                rule->type != PokeParty_GetParam(pkm, PKM_PARAM_TYPE2, NULL)) {
+            if (rule->type != PokemonParty_GetParam(pkm, PKM_PARAM_TYPE1, NULL) &&
+                rule->type != PokemonParty_GetParam(pkm, PKM_PARAM_TYPE2, NULL)) {
                 return REGULATION_FAIL_TYPE;
             }
         }
@@ -145,7 +145,7 @@ u32 PokeRegulation_CheckPokemonExtraRule(Regulation *regulation, RegulationExtra
     return 0;
 }
 
-u32 PokeRegulation_CheckPicked(Regulation *regulation, PokeParty *party, const u8 *picked) {
+u32 PokemonRegulation_CheckPicked(Regulation *regulation, PokeParty *party, const u8 *picked) {
     u8 out[PARTY_SIZE];
     u32 flags;
 
@@ -178,21 +178,21 @@ u32 PokeRegulation_CheckPicked(Regulation *regulation, PokeParty *party, const u
     return REGULATION_RESULT_OK;
 }
 
-u32 PokeRegulation_CheckPartyCanEnter(Regulation *regulation, PokeParty *party) {
+u32 PokemonRegulation_CheckPartyCanEnter(Regulation *regulation, PokeParty *party) {
     u16 species[PARTY_SIZE];
     u16 levels[PARTY_SIZE];
     u16 items[PARTY_SIZE];
-    int count = PokeParty_GetPkmCount(party);
+    int count = PokemonParty_GetPkmCount(party);
     int valid = count;
     int i, j;
     u32 result;
 
     MI_CpuFill8(items, 0, sizeof(items));
     for (i = 0; i < count; i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-        species[i] = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-        levels[i] = PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+        species[i] = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+        levels[i] = PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
         if (checkPokemon(regulation, pkm) != 0) {
             species[i] = SPECIES_NONE;
             valid--;
@@ -217,7 +217,7 @@ u32 PokeRegulation_CheckPartyCanEnter(Regulation *regulation, PokeParty *party) 
         return REGULATION_RESULT_COUNT;
     }
     result = REGULATION_RESULT_OK;
-    if (PokeRegulation_PickTeam(regulation, party, NULL) != TRUE) {
+    if (PokemonRegulation_PickTeam(regulation, party, NULL) != TRUE) {
         result = REGULATION_RESULT_LEVEL_TOTAL;
     }
     return result;
@@ -225,8 +225,8 @@ u32 PokeRegulation_CheckPartyCanEnter(Regulation *regulation, PokeParty *party) 
 
 // Sets the bits of every reason the Pokémon may not join, and returns whether it may
 static BOOL checkPokemonFlags(Regulation *regulation, PartyPkm *pkm, u32 *flags) {
-    u16 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    u16 item = PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
+    u16 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    u16 item = PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
     BOOL ok = TRUE;
     int level, levelRule, levelRange;
 
@@ -235,7 +235,7 @@ static BOOL checkPokemonFlags(Regulation *regulation, PartyPkm *pkm, u32 *flags)
     }
     levelRule = Regulation_GetParam(regulation, REGULATION_PARAM_LEVEL);
     levelRange = Regulation_GetParam(regulation, REGULATION_PARAM_LEVEL_MODE);
-    level = PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+    level = PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
     switch (levelRange) {
     case 1:
         if (levelRule > level) {
@@ -251,7 +251,7 @@ static BOOL checkPokemonFlags(Regulation *regulation, PartyPkm *pkm, u32 *flags)
         break;
     }
     if (Regulation_CheckParamBit(regulation, REGULATION_PARAM_BANNED_SPECIES, species)) {
-        if (!PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
+        if (!PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
             ok = FALSE;
             *flags |= REGULATION_FAIL_SPECIES;
         }
@@ -263,7 +263,7 @@ static BOOL checkPokemonFlags(Regulation *regulation, PartyPkm *pkm, u32 *flags)
     return ok;
 }
 
-u32 PokeRegulation_CheckParty(Regulation *regulation, PokeParty *party, u32 *flags) {
+u32 PokemonRegulation_CheckParty(Regulation *regulation, PokeParty *party, u32 *flags) {
     u16 species[PARTY_SIZE];
     u16 items[PARTY_SIZE];
     u16 forms[PARTY_SIZE];
@@ -286,17 +286,17 @@ u32 PokeRegulation_CheckParty(Regulation *regulation, PokeParty *party, u32 *fla
         *flags |= REGULATION_FAIL_COUNT;
         result = REGULATION_RESULT_COUNT;
     }
-    for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
+    for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
         if (!checkPokemonFlags(regulation, pkm, flags)) {
             result = REGULATION_RESULT_POKEMON;
         }
-        if (!PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
-            species[i] = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-            items[i] = PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
-            forms[i] = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-            levelTotal += PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+        if (!PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
+            species[i] = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+            items[i] = PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
+            forms[i] = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+            levelTotal += PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
         }
     }
     if (Regulation_GetParam(regulation, REGULATION_PARAM_ALLOW_SAME_SPECIES) == 0 && count > 1) {
@@ -334,7 +334,7 @@ u32 PokeRegulation_CheckParty(Regulation *regulation, PokeParty *party, u32 *fla
         result = REGULATION_RESULT_REQUIRED;
     }
     if (result == REGULATION_RESULT_OK) {
-        if (!PokeRegulation_PickTeam(regulation, party, NULL)) {
+        if (!PokemonRegulation_PickTeam(regulation, party, NULL)) {
             result = REGULATION_RESULT_LEVEL_TOTAL;
         }
     }
@@ -362,15 +362,15 @@ static u32 getLevel(Regulation *regulation, u32 level) {
     return level;
 }
 
-void PokeRegulation_ApplyLevelToParty(Regulation *regulation, PokeParty *party) {
+void PokemonRegulation_ApplyLevelToParty(Regulation *regulation, PokeParty *party) {
     u32 levelRule = Regulation_GetParam(regulation, REGULATION_PARAM_LEVEL);
     int i;
 
-    for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
+    for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-        if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL)) {
-            u32 level = PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL)) {
+            u32 level = PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
 
             if (level != getLevel(regulation, level)) {
                 setLevel(pkm, levelRule);
@@ -379,40 +379,40 @@ void PokeRegulation_ApplyLevelToParty(Regulation *regulation, PokeParty *party) 
     }
 }
 
-void PokeRegulation_ApplyNicknamesToParty(Regulation *regulation, PokeParty *party, HeapID heapId) {
+void PokemonRegulation_ApplyNicknamesToParty(Regulation *regulation, PokeParty *party, HeapID heapId) {
     int i;
 
     if (Regulation_GetParam(regulation, REGULATION_PARAM_ALLOW_NICKNAMES) == 0) {
-        for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-            PartyPkm *pkm = PokeParty_GetPkm(party, i);
+        for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
+            PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-            if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL)) {
+            if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL)) {
                 setNicknameToNick(pkm);
             }
         }
     }
 }
 
-BOOL PokeRegulation_PartyHasEgg(Regulation *regulation, PokeParty *party) {
+BOOL PokemonRegulation_PartyHasEgg(Regulation *regulation, PokeParty *party) {
     int i;
 
-    for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(party, i);
+    for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
+        PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-        if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL) == TRUE &&
-            PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == TRUE) {
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL) == TRUE &&
+            PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == TRUE) {
             return TRUE;
         }
     }
     return FALSE;
 }
 
-Regulation *PokeRegulation_LoadNew(u32 fileId, HeapID heapId) {
-    return GFL_ArcSysReadHeapNew(ARCID_REGULATION, fileId, heapId);
+Regulation *PokemonRegulation_LoadNew(u32 fileId, HeapID heapId) {
+    return GFL_ArcSystemReadHeapNew(ARCID_REGULATION, fileId, heapId);
 }
 
-void PokeRegulation_Load(u32 fileId, Regulation *regulation) {
-    GFL_ArcSysRead(regulation, ARCID_REGULATION, fileId);
+void PokemonRegulation_Load(u32 fileId, Regulation *regulation) {
+    GFL_ArcSystemRead(regulation, ARCID_REGULATION, fileId);
 }
 
 static StrBuf *makeCountText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMessage,
@@ -431,9 +431,9 @@ static StrBuf *makeCountText(const Regulation *regulation, WordSet *wordset, Reg
     }
     WordSetNumber(wordset, 0, regulation->minCount, 1, 0, TRUE);
     WordSetNumber(wordset, 1, regulation->maxCount, 1, 0, TRUE);
-    stringBuffer = GFL_StrBufCreate(PRINT_MESSAGE_STRING_BUFFER_SIZE, heapId);
-    GFL_MsgDataLoadStrbuf(printMessage->msgData, messageId, temp);
-    GFL_WordSetFormatStrbuf(wordset, stringBuffer, temp);
+    stringBuffer = GFL_StringBufCreate(PRINT_MESSAGE_STRING_BUFFER_SIZE, heapId);
+    GFL_MessageDataLoadStringBuffer(printMessage->msgData, messageId, temp);
+    GFL_WordSetFormatStringBuffer(wordset, stringBuffer, temp);
     return stringBuffer;
 }
 
@@ -458,9 +458,9 @@ static StrBuf *makeLevelText(const Regulation *regulation, WordSet *wordset, Reg
         messageId = PokeRegulation_Text_NoRestrictions;
     }
     WordSetNumber(wordset, 0, regulation->level, 3, 0, TRUE);
-    stringBuffer = GFL_StrBufCreate(PRINT_MESSAGE_STRING_BUFFER_SIZE, heapId);
-    GFL_MsgDataLoadStrbuf(printMessage->msgData, messageId, temp);
-    GFL_WordSetFormatStrbuf(wordset, stringBuffer, temp);
+    stringBuffer = GFL_StringBufCreate(PRINT_MESSAGE_STRING_BUFFER_SIZE, heapId);
+    GFL_MessageDataLoadStringBuffer(printMessage->msgData, messageId, temp);
+    GFL_WordSetFormatStringBuffer(wordset, stringBuffer, temp);
     return stringBuffer;
 }
 
@@ -479,7 +479,7 @@ static StrBuf *makeSpecialPokemonText(const Regulation *regulation, WordSet *wor
     } else {
         messageId = PokeRegulation_Text_Banned;
     }
-    return GFL_MsgDataLoadStrbufNew(printMessage->msgData, messageId);
+    return GFL_MessageDataLoadStringBufferNew(printMessage->msgData, messageId);
 }
 
 static StrBuf *makeSamePokemonText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMessage,
@@ -491,7 +491,7 @@ static StrBuf *makeSamePokemonText(const Regulation *regulation, WordSet *wordse
     } else {
         messageId = PokeRegulation_Text_Banned_2;
     }
-    return GFL_MsgDataLoadStrbufNew(printMessage->msgData, messageId);
+    return GFL_MessageDataLoadStringBufferNew(printMessage->msgData, messageId);
 }
 
 static StrBuf *makeSameItemsText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMessage,
@@ -503,7 +503,7 @@ static StrBuf *makeSameItemsText(const Regulation *regulation, WordSet *wordset,
     } else {
         messageId = PokeRegulation_Text_Banned_3;
     }
-    return GFL_MsgDataLoadStrbufNew(printMessage->msgData, messageId);
+    return GFL_MessageDataLoadStringBufferNew(printMessage->msgData, messageId);
 }
 
 static StrBuf *makeLauncherText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMessage,
@@ -517,18 +517,18 @@ static StrBuf *makeLauncherText(const Regulation *regulation, WordSet *wordset, 
     } else {
         messageId = PokeRegulation_Text_On;
     }
-    return GFL_MsgDataLoadStrbufNew(printMessage->msgData, messageId);
+    return GFL_MessageDataLoadStringBufferNew(printMessage->msgData, messageId);
 }
 
-RegulationPrintMsg *PokeRegulation_CreatePrintMsg(Regulation *regulation, WordSet *wordset, HeapID heapId,
-                                                  BOOL launcher) {
+RegulationPrintMsg *PokemonRegulation_CreatePrintMessage(Regulation *regulation, WordSet *wordset, HeapID heapId,
+                                                         BOOL launcher) {
     RegulationPrintMsg *printMessage =
         GFL_HeapAllocate(heapId, sizeof(RegulationPrintMsg), TRUE, "poke_regulation.c", 871);
     StrBuf *temp;
     int i;
 
-    printMessage->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKE_REGULATION, heapId);
-    temp = GFL_StrBufCreate(PRINT_MESSAGE_STRING_BUFFER_SIZE, heapId);
+    printMessage->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKE_REGULATION, heapId);
+    temp = GFL_StringBufCreate(PRINT_MESSAGE_STRING_BUFFER_SIZE, heapId);
     // A regulation with 2 leaves the Wonder Launcher to the players
     if (regulation->launcher == 2) {
         printMessage->launcher = launcher;
@@ -536,25 +536,26 @@ RegulationPrintMsg *PokeRegulation_CreatePrintMsg(Regulation *regulation, WordSe
         printMessage->launcher = regulation->launcher;
     }
     for (i = 0; i < PRINT_MESSAGE_RULE_COUNT; i++) {
-        printMessage->rule[i] = GFL_MsgDataLoadStrbufNew(printMessage->msgData, PokeRegulation_Text_NoPokemon + i);
+        printMessage->rule[i] =
+            GFL_MessageDataLoadStringBufferNew(printMessage->msgData, PokeRegulation_Text_NoPokemon + i);
         printMessage->value[i] = sPrintMessageValueFuncs[i](regulation, wordset, printMessage, temp, heapId);
     }
-    GFL_StrBufFree(temp);
+    GFL_StringBufFree(temp);
     return printMessage;
 }
 
-void PokeRegulation_FreePrintMsg(RegulationPrintMsg *printMessage) {
+void PokemonRegulation_FreePrintMessage(RegulationPrintMsg *printMessage) {
     int i;
 
     for (i = 0; i < PRINT_MESSAGE_RULE_COUNT; i++) {
-        GFL_StrBufFree(printMessage->rule[i]);
-        GFL_StrBufFree(printMessage->value[i]);
+        GFL_StringBufFree(printMessage->rule[i]);
+        GFL_StringBufFree(printMessage->value[i]);
     }
-    GFL_MsgDataFree(printMessage->msgData);
+    GFL_MessageDataFree(printMessage->msgData);
     GFL_HeapFree(printMessage);
 }
 
-BOOL PokeRegulation_PickTeam(Regulation *regulation, PokeParty *party, u8 *picked) {
+BOOL PokemonRegulation_PickTeam(Regulation *regulation, PokeParty *party, u8 *picked) {
     // Every order of the party's slots is tried, starting after this one
     u8 order[PARTY_SIZE] = { 1, 2, 3, 4, 5, 5 };
 
@@ -595,13 +596,13 @@ static BOOL checkPicked(Regulation *regulation, PokeParty *party, const u8 *pick
             continue;
         }
         slot = picked[i] - 1;
-        if (slot >= PokeParty_GetPkmCount(party)) {
+        if (slot >= PokemonParty_GetPkmCount(party)) {
             continue;
         }
-        pkm = PokeParty_GetPkm(party, slot);
-        pkmSpecies = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-        pkmItem = PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
-        level = getLevel(regulation, PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL));
+        pkm = PokemonParty_GetPkm(party, slot);
+        pkmSpecies = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+        pkmItem = PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
+        level = getLevel(regulation, PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL));
         fail = checkPokemon(regulation, pkm);
         if (fail != 0) {
             if (flags != NULL) {
@@ -640,7 +641,7 @@ static BOOL checkPicked(Regulation *regulation, PokeParty *party, const u8 *pick
             out[count] = slot + 1;
         }
         species[count] = pkmSpecies;
-        forms[count] = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+        forms[count] = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
         items[count] = pkmItem;
         levelTotal += (u16)level;
         count++;

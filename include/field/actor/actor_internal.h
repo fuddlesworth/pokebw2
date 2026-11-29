@@ -71,9 +71,9 @@ struct FieldActor {
     u16 evType;
     u16 spawnFlag;
     u16 scrId;
-    u16 defaultDir;
+    u16 defaultDirection;
     u16 faceDir;
-    u16 motionDir;
+    u16 motionDirection;
     u16 lastFaceDirection;
     u16 lastMotionDirection;
     // The actor's user parameters 0 to 2
@@ -85,12 +85,12 @@ struct FieldActor {
     u16 drawStatus;
     s16 areaW;
     s16 areaH;
-    GPositionXYZ defaultGPos;
+    GPositionXYZ defaultGPosition;
     // The position before the last move
-    GPositionXYZ initGPos;
+    GPositionXYZ initGPosition;
     GPositionXYZ gPos;
     s16 pad42;
-    VecFx32 wPos;
+    VecFx32 wPosition;
     VecFx32 wPositionOffset;
     VecFx32 outerDrawOffset;
     VecFx32 attributeDrawOffset;
@@ -98,16 +98,16 @@ struct FieldActor {
     u32 currentTileUnderOrigY;
     u8 collisionWidth;
     u8 collisionHeight;
-    s8 modelPosOffsetX;
-    s8 modelPosOffsetY;
-    s8 modelPosOffsetZ;
+    s8 modelPositionOffsetX;
+    s8 modelPositionOffsetY;
+    s8 modelPositionOffsetZ;
     u8 shadowGroup;
     u16 padShadowGroup;
     TCB *tcb;
     MMSys *actorSystem;
     const FieldActorMoveCode *moveCodeVTable;
     const FieldActorSceneNodeVTable *sceneNodeVTable;
-    ActorPositionRail defaultRailPos;
+    ActorPositionRail defaultRailPosition;
     u32 unkA0;
     u8 moveSubProcWork[0x10];
     u8 moveCommandWork[0x10];

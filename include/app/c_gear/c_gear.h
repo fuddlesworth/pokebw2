@@ -24,7 +24,7 @@ BOOL CGearSw_Reload(CGearSw *work);
 // The event of what the player touched, or NULL. The field subscreen passes itself, which goes unused
 GameEvent *CGearSw_CheckEvent(CGearSw *work, BOOL enabled, FieldSubscreen *subscreen);
 // Whether the C-Gear is leaving for the Xtransceiver
-BOOL CGearSw_IsStartingTvt(CGearSw *work);
+BOOL CGearSw_IsStartingXtransceiver(CGearSw *work);
 void CGearSw_StopRinging(CGearSw *work);
 
 #endif // POKEBW2_APP_C_GEAR_C_GEAR_H

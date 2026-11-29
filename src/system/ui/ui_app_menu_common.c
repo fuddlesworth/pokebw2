@@ -99,7 +99,7 @@ u32 AppMenuCommon_GetStatusExtraFileId(void) {
 }
 
 void AppMenuCommon_LoadBarScreen(ArcTool *arc, u8 bg, HeapID heapId, u32 charBase, u32 palette) {
-    u16 *dest = GFL_BGSysIsScrHeapExists(bg);
+    u16 *dest = GFL_BGSystemIsScriptHeapExists(bg);
     NNSG2dScreenData *screen;
     void *file = GFL_G2DIOReadNSCRArc(arc, BAR_SCREEN_FILE, FALSE, &screen, heapId);
     int i;
@@ -163,11 +163,11 @@ u32 AppMenuCommon_GetStatusIconAnimFile(u32 mapping) {
 u32 AppMenuCommon_GetStatusIcon(PartyPkm *pkm) {
     u32 status;
 
-    if (PokeParty_GetParam(pkm, PKM_PARAM_HP, NULL) == 0) {
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_HP, NULL) == 0) {
         return APP_STATUS_ICON_FAINTED;
     }
 
-    status = PokeParty_GetParam(pkm, PKM_PARAM_STATUS, NULL);
+    status = PokemonParty_GetParam(pkm, PKM_PARAM_STATUS, NULL);
     if (status == CONDITION_PARALYSIS) {
         return APP_STATUS_ICON_PARALYSIS;
     } else if (status == CONDITION_SLEEP) {

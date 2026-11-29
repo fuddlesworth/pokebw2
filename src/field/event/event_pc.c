@@ -84,8 +84,8 @@ GameEventReturnCode pcEntrySound(GameEvent *event, u32 *state, void *eventData) 
 
     switch (*state) {
     case PC_ENTRY_STEP_START:
-        GFL_SndSEPlay(SEQ_SE_PC_ON);
-        FieldPlayer_GetWPos(Field_GetPlayer(data->field), &position);
+        GFL_SoundSEPlay(SEQ_SE_PC_ON);
+        FieldPlayer_GetWPosition(Field_GetPlayer(data->field), &position);
         bounds.minZ = position.z - (1 << 16);
         bounds.maxZ = position.z + (1 << 16);
         bounds.minX = position.x - (1 << 16);
@@ -99,13 +99,13 @@ GameEventReturnCode pcEntrySound(GameEvent *event, u32 *state, void *eventData) 
         (*state)++;
         break;
     case PC_ENTRY_STEP_WAIT_SOUND:
-        if (GFL_SndPlayerIsActive(GFL_SndSeqGetPlayerIndex(SEQ_SE_PC_ON))) {
+        if (GFL_SoundPlayerIsActive(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_PC_ON))) {
             break;
         }
         (*state)++;
         break;
     case PC_ENTRY_STEP_LOGIN:
-        GFL_SndSEPlay(SEQ_SE_PC_LOGIN);
+        GFL_SoundSEPlay(SEQ_SE_PC_LOGIN);
         if (data->pcProp != NULL) {
             FieldChunkPropHolder_CallAnimCommand(FieldG3DMapper_GetBMSystem(Field_GetG3DMapper(data->field)),
                                                  data->pcProp, 1, 2);
@@ -144,7 +144,7 @@ GameEventReturnCode pcIdle(GameEvent *event, u32 *state, void *eventData) {
     data = eventData;
     switch (*state) {
     case PC_IDLE_STEP_START:
-        FieldPlayer_GetWPos(Field_GetPlayer(data->field), &position);
+        FieldPlayer_GetWPosition(Field_GetPlayer(data->field), &position);
         bounds.minZ = position.z - (1 << 16);
         bounds.maxZ = position.z + (1 << 16);
         bounds.minX = position.x - (1 << 16);
@@ -193,9 +193,9 @@ GameEventReturnCode pcLogOffSound(GameEvent *event, u32 *state, void *eventData)
     switch (currentState) {
     case PC_LOGOFF_STEP_START:
         if (data->skipSound == 0) {
-            GFL_SndSEPlay(SEQ_SE_PC_LOGOFF);
+            GFL_SoundSEPlay(SEQ_SE_PC_LOGOFF);
         }
-        FieldPlayer_GetWPos(Field_GetPlayer(data->field), &position);
+        FieldPlayer_GetWPosition(Field_GetPlayer(data->field), &position);
         bounds.minZ = position.z - (1 << 16);
         bounds.maxZ = position.z + (1 << 16);
         bounds.minX = position.x - (1 << 16);
@@ -210,7 +210,7 @@ GameEventReturnCode pcLogOffSound(GameEvent *event, u32 *state, void *eventData)
         break;
     case PC_LOGOFF_STEP_WAIT_SOUND:
         if (data->skipSound == 0) {
-            if (GFL_SndPlayerIsActive(GFL_SndSeqGetPlayerIndex(SEQ_SE_PC_LOGOFF))) {
+            if (GFL_SoundPlayerIsActive(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_PC_LOGOFF))) {
                 break;
             }
             (*state)++;

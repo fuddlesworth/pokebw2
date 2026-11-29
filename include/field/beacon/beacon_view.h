@@ -155,7 +155,7 @@ typedef struct {
 } BeaconViewResource;
 
 typedef struct {
-    BeaconViewWin win;
+    BeaconViewWindow win;
     u32 unused;
 } BeaconViewWindowSlot;
 
@@ -221,11 +221,11 @@ typedef struct BeaconViewWork {
     FieldDispControl *dispControl;
     TrainerCardSave *trainerCard;
     BagSave *bag;
-    GameCommSys *commSys;
+    GameCommSys *commSystem;
     WifiList *wifiList;
     LinkFestival *festival;
     FestMissionConfig *missionConfig;
-    FestivalText *festText;
+    FestivalText *funfestText;
     PassPowerData *passPowerData;
     // The Pass Power the player has set to give
     u32 passPower;
@@ -256,7 +256,7 @@ typedef struct BeaconViewWork {
     BOOL active;
     u32 padding70;
     int seq;
-    int subSeq;
+    int subSequence;
     // The sequence to go back to once the bar is let go of
     int barReturnSequence;
     u16 eventRequest;
@@ -285,7 +285,7 @@ typedef struct BeaconViewWork {
     u8 scrolling;
     u8 scrollEnd;
     u8 scrollReturnSequence;
-    int scrollDir;
+    int scrollDirection;
     int scrollFrames;
     u32 paddingd8[2];
     u16 resourceHeapId;
@@ -308,7 +308,7 @@ typedef struct BeaconViewWork {
     StrBuf *stringExpand;
     StrBuf *stringMessage;
     BmpOamSys *bmpOam;
-    CellActorUnit *clUnit;
+    CellActorUnit *cellUnit;
     CellActorRenderer *renderer;
     u32 padding130;
     BeaconViewResource res[BEACON_VIEW_RESOURCE_COUNT];
@@ -364,7 +364,7 @@ void BeaconViewPanel_SetBeacon(BeaconViewWork *work, BeaconViewPanel *panel, con
                                BOOL quiet, int *pending);
 void BeaconView_UpdateNameColors(BeaconViewWork *work);
 void BeaconView_ScrollLine(BeaconViewWork *work, int dir, u8 frames);
-void BeaconView_StartScroll(BeaconViewWork *work, int dir, u8 returnSeq);
+void BeaconView_StartScroll(BeaconViewWork *work, int dir, u8 returnSequence);
 BOOL BeaconView_DragBar(BeaconViewWork *work, int y);
 void BeaconView_AddLine(BeaconViewWork *work, const GameBeacon *beacon, u8 dataIndex, u8 dir, u8 frames, int mode);
 void BeaconView_StartJump(BeaconViewWork *work, u8 top);

@@ -262,7 +262,7 @@ static void WH_StateOutStartParentMP(void *arg) {
     case WM_STATECODE_MP_START:
         if (_pWmInfo->sConnectMode == WH_CONNECTMODE_DS_PARENT) {
             machines = GFL_NetGetMaxSendSize();
-            lastAid = GFL_NetGetMaxConnectNum() - 1;
+            lastAid = GFL_NetGetMaxConnectNumber() - 1;
             aidBitmap = (1 << (lastAid + 1)) - 1;
             doubleMode = TRUE;
 
@@ -476,7 +476,7 @@ static void WH_StateOutStartScan(void *arg) {
     _pWmInfo->sScanWait = _pWmInfo->sScanTime;
     switch (state) {
     case WM_STATECODE_PARENT_NOT_FOUND:
-        WihDwc_OnParentNotFound();
+        WirelessScanDwc_OnParentNotFound();
         return;
     case WM_STATECODE_PARENT_FOUND:
         break;
@@ -491,7 +491,7 @@ static void WH_StateOutStartScan(void *arg) {
         WMBssDesc *bssDesc = &_pWmInfo->sBssDesc;
 
         MI_CpuCopy8(cb->bssDesc[i], bssDesc, sizeof(WMBssDesc));
-        WihDwc_SetBestLinkLevel(cb->linkLevel[i]);
+        WirelessScanDwc_SetBestLinkLevel(cb->linkLevel[i]);
         if (_pWmInfo->sScanInfoCallback != NULL) {
             _pWmInfo->sScanInfoCallback(bssDesc, GFL_NetGetWork(), cb->linkLevel[i]);
         }
@@ -658,7 +658,7 @@ static void WH_StateOutStartChildMP(void *arg) {
     case WM_STATECODE_MP_START:
         if (_pWmInfo->sConnectMode == WH_CONNECTMODE_DS_CHILD) {
             machines = GFL_NetGetMaxSendSize();
-            lastAid = GFL_NetGetMaxConnectNum() - 1;
+            lastAid = GFL_NetGetMaxConnectNumber() - 1;
             aidBitmap = (1 << (lastAid + 1)) - 1;
             doubleMode = TRUE;
 
@@ -1053,7 +1053,7 @@ BOOL WH_ParentConnect(u16 mode, u16 tgid, u16 channel, u16 maxEntry) {
     if (GFL_NetGetParentPacketSize() != 0) {
         _pWmInfo->sParentParam.parentMaxSize = GFL_NetGetParentPacketSize();
     } else {
-        _pWmInfo->sParentParam.parentMaxSize = GFL_NetGetMaxSendSize() * GFL_NetGetMaxConnectNum() + 4;
+        _pWmInfo->sParentParam.parentMaxSize = GFL_NetGetMaxSendSize() * GFL_NetGetMaxConnectNumber() + 4;
     }
     _pWmInfo->sParentParam.childMaxSize = GFL_NetGetMaxSendSize();
     _pWmInfo->sParentParam.maxEntry = maxEntry;

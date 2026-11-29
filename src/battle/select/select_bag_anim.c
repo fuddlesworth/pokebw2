@@ -28,31 +28,32 @@ void BattleBagAnim_CreateButtons(BBagWork *work) {
     ArcTool *arc;
     u32 i;
 
-    work->buttons = BGWinFrame_Create(2, BATTLE_BAG_BUTTON_MAX, work->param->heapId);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_B_BAG, HEAPID_TAIL(work->param->heapId));
+    work->buttons = BGWindowFrame_Create(2, BATTLE_BAG_BUTTON_MAX, work->param->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_B_BAG, HEAPID_TAIL(work->param->heapId));
     for (i = 0; i < BATTLE_BAG_BUTTON_MAX; i++) {
-        BGWinFrame_InitFrame(work->buttons, i, 6, sBattleBagButtonLayouts[i].width, sBattleBagButtonLayouts[i].height);
-        BGWinFrame_SetArea(work->buttons, i, 0, 64, 0, 64);
-        BGWinFrame_LoadScreenArc(work->buttons, i, arc, sBattleBagButtonLayouts[i].member, TRUE);
+        BGWindowFrame_InitFrame(work->buttons, i, 6, sBattleBagButtonLayouts[i].width,
+                                sBattleBagButtonLayouts[i].height);
+        BGWindowFrame_SetArea(work->buttons, i, 0, 64, 0, 64);
+        BGWindowFrame_LoadScreenArc(work->buttons, i, arc, sBattleBagButtonLayouts[i].member, TRUE);
     }
     GFL_ArcToolFree(arc);
 
-    BGWinFrame_Put(work->buttons, BATTLE_BAG_BUTTON_POCKET_HP_PP, 0, 1);
-    BGWinFrame_Put(work->buttons, BATTLE_BAG_BUTTON_POCKET_STATUS, 0, 10);
-    BGWinFrame_Put(work->buttons, BATTLE_BAG_BUTTON_POCKET_BALLS, 16, 1);
-    BGWinFrame_Put(work->buttons, BATTLE_BAG_BUTTON_POCKET_BATTLE_ITEMS, 16, 10);
-    BGWinFrame_Put(work->buttons, BATTLE_BAG_BUTTON_ITEM, 32, 1);
-    BGWinFrame_Put(work->buttons, BATTLE_BAG_BUTTON_ITEM + 1, 48, 1);
-    BGWinFrame_Put(work->buttons, BATTLE_BAG_BUTTON_ITEM + 2, 32, 7);
-    BGWinFrame_Put(work->buttons, BATTLE_BAG_BUTTON_ITEM + 3, 48, 7);
-    BGWinFrame_Put(work->buttons, BATTLE_BAG_BUTTON_ITEM + 4, 32, 13);
-    BGWinFrame_Put(work->buttons, BATTLE_BAG_BUTTON_ITEM + 5, 48, 13);
-    BGWinFrame_Put(work->buttons, BATTLE_BAG_BUTTON_PREVIOUS_PAGE, 32, 19);
-    BGWinFrame_Put(work->buttons, BATTLE_BAG_BUTTON_NEXT_PAGE, 37, 19);
+    BGWindowFrame_Put(work->buttons, BATTLE_BAG_BUTTON_POCKET_HP_PP, 0, 1);
+    BGWindowFrame_Put(work->buttons, BATTLE_BAG_BUTTON_POCKET_STATUS, 0, 10);
+    BGWindowFrame_Put(work->buttons, BATTLE_BAG_BUTTON_POCKET_BALLS, 16, 1);
+    BGWindowFrame_Put(work->buttons, BATTLE_BAG_BUTTON_POCKET_BATTLE_ITEMS, 16, 10);
+    BGWindowFrame_Put(work->buttons, BATTLE_BAG_BUTTON_ITEM, 32, 1);
+    BGWindowFrame_Put(work->buttons, BATTLE_BAG_BUTTON_ITEM + 1, 48, 1);
+    BGWindowFrame_Put(work->buttons, BATTLE_BAG_BUTTON_ITEM + 2, 32, 7);
+    BGWindowFrame_Put(work->buttons, BATTLE_BAG_BUTTON_ITEM + 3, 48, 7);
+    BGWindowFrame_Put(work->buttons, BATTLE_BAG_BUTTON_ITEM + 4, 32, 13);
+    BGWindowFrame_Put(work->buttons, BATTLE_BAG_BUTTON_ITEM + 5, 48, 13);
+    BGWindowFrame_Put(work->buttons, BATTLE_BAG_BUTTON_PREVIOUS_PAGE, 32, 19);
+    BGWindowFrame_Put(work->buttons, BATTLE_BAG_BUTTON_NEXT_PAGE, 37, 19);
 }
 
 void BattleBagAnim_DeleteButtons(BBagWork *work) {
-    BGWinFrame_Delete(work->buttons);
+    BGWindowFrame_Delete(work->buttons);
 }
 
 // Shows the buttons of a page, each in its palette row: 1 or 4 normal, 3 or 6 disabled
@@ -60,69 +61,70 @@ void BattleBagAnim_PutPageButtons(BBagWork *work, u8 page) {
     u32 i;
 
     for (i = 0; i < BATTLE_BAG_BUTTON_MAX; i++) {
-        BGWinFrame_Hide(work->buttons, i);
+        BGWindowFrame_Hide(work->buttons, i);
     }
 
     switch (page) {
     case BATTLE_BAG_PAGE_POCKETS:
-        BGWinFrame_Put(work->buttons, BATTLE_BAG_BUTTON_BACK, 27, 19);
-        BGWinFrame_Put(work->buttons, BATTLE_BAG_BUTTON_ACTION, 1, 19);
+        BGWindowFrame_Put(work->buttons, BATTLE_BAG_BUTTON_BACK, 27, 19);
+        BGWindowFrame_Put(work->buttons, BATTLE_BAG_BUTTON_ACTION, 1, 19);
         if (work->lastItem == ITEM_NONE) {
-            BGWinFrame_SetPalette(work->buttons, BATTLE_BAG_BUTTON_ACTION, 0, 0, 25, 5,
-                                  BATTLE_BAG_CONTROL_PALETTE_DISABLED);
+            BGWindowFrame_SetPalette(work->buttons, BATTLE_BAG_BUTTON_ACTION, 0, 0, 25, 5,
+                                     BATTLE_BAG_CONTROL_PALETTE_DISABLED);
         } else {
-            BGWinFrame_SetPalette(work->buttons, BATTLE_BAG_BUTTON_ACTION, 0, 0, 25, 5,
-                                  BATTLE_BAG_CONTROL_PALETTE_NORMAL);
+            BGWindowFrame_SetPalette(work->buttons, BATTLE_BAG_BUTTON_ACTION, 0, 0, 25, 5,
+                                     BATTLE_BAG_CONTROL_PALETTE_NORMAL);
         }
-        BGWinFrame_Show(work->buttons, BATTLE_BAG_BUTTON_POCKET_HP_PP);
-        BGWinFrame_Show(work->buttons, BATTLE_BAG_BUTTON_POCKET_STATUS);
-        BGWinFrame_Show(work->buttons, BATTLE_BAG_BUTTON_POCKET_BALLS);
-        BGWinFrame_Show(work->buttons, BATTLE_BAG_BUTTON_POCKET_BATTLE_ITEMS);
-        BGWinFrame_Show(work->buttons, BATTLE_BAG_BUTTON_BACK);
-        BGWinFrame_Show(work->buttons, BATTLE_BAG_BUTTON_ACTION);
+        BGWindowFrame_Show(work->buttons, BATTLE_BAG_BUTTON_POCKET_HP_PP);
+        BGWindowFrame_Show(work->buttons, BATTLE_BAG_BUTTON_POCKET_STATUS);
+        BGWindowFrame_Show(work->buttons, BATTLE_BAG_BUTTON_POCKET_BALLS);
+        BGWindowFrame_Show(work->buttons, BATTLE_BAG_BUTTON_POCKET_BATTLE_ITEMS);
+        BGWindowFrame_Show(work->buttons, BATTLE_BAG_BUTTON_BACK);
+        BGWindowFrame_Show(work->buttons, BATTLE_BAG_BUTTON_ACTION);
         break;
     case BATTLE_BAG_PAGE_ITEMS:
-        BGWinFrame_Put(work->buttons, BATTLE_BAG_BUTTON_BACK, 59, 19);
+        BGWindowFrame_Put(work->buttons, BATTLE_BAG_BUTTON_BACK, 59, 19);
         for (i = 0; i < 6; i++) {
             if (BattleBagItem_GetSlotItem(work, i) == ITEM_NONE) {
-                BGWinFrame_SetPalette(work->buttons, i + BATTLE_BAG_BUTTON_ITEM, 0, 0,
-                                      sBattleBagButtonLayouts[i + BATTLE_BAG_BUTTON_ITEM].width,
-                                      sBattleBagButtonLayouts[i + BATTLE_BAG_BUTTON_ITEM].height,
-                                      BATTLE_BAG_GRID_PALETTE_DISABLED);
+                BGWindowFrame_SetPalette(work->buttons, i + BATTLE_BAG_BUTTON_ITEM, 0, 0,
+                                         sBattleBagButtonLayouts[i + BATTLE_BAG_BUTTON_ITEM].width,
+                                         sBattleBagButtonLayouts[i + BATTLE_BAG_BUTTON_ITEM].height,
+                                         BATTLE_BAG_GRID_PALETTE_DISABLED);
             } else {
-                BGWinFrame_SetPalette(work->buttons, i + BATTLE_BAG_BUTTON_ITEM, 0, 0,
-                                      sBattleBagButtonLayouts[i + BATTLE_BAG_BUTTON_ITEM].width,
-                                      sBattleBagButtonLayouts[i + BATTLE_BAG_BUTTON_ITEM].height,
-                                      BATTLE_BAG_GRID_PALETTE_NORMAL);
+                BGWindowFrame_SetPalette(work->buttons, i + BATTLE_BAG_BUTTON_ITEM, 0, 0,
+                                         sBattleBagButtonLayouts[i + BATTLE_BAG_BUTTON_ITEM].width,
+                                         sBattleBagButtonLayouts[i + BATTLE_BAG_BUTTON_ITEM].height,
+                                         BATTLE_BAG_GRID_PALETTE_NORMAL);
             }
         }
         if (work->lastPage[work->pocket] == 0) {
-            BGWinFrame_SetPalette(work->buttons, BATTLE_BAG_BUTTON_PREVIOUS_PAGE, 0, 0, 5, 5,
-                                  BATTLE_BAG_CONTROL_PALETTE_DISABLED);
-            BGWinFrame_SetPalette(work->buttons, BATTLE_BAG_BUTTON_NEXT_PAGE, 0, 0, 5, 5,
-                                  BATTLE_BAG_CONTROL_PALETTE_DISABLED);
+            BGWindowFrame_SetPalette(work->buttons, BATTLE_BAG_BUTTON_PREVIOUS_PAGE, 0, 0, 5, 5,
+                                     BATTLE_BAG_CONTROL_PALETTE_DISABLED);
+            BGWindowFrame_SetPalette(work->buttons, BATTLE_BAG_BUTTON_NEXT_PAGE, 0, 0, 5, 5,
+                                     BATTLE_BAG_CONTROL_PALETTE_DISABLED);
         } else {
-            BGWinFrame_SetPalette(work->buttons, BATTLE_BAG_BUTTON_PREVIOUS_PAGE, 0, 0, 5, 5,
-                                  BATTLE_BAG_CONTROL_PALETTE_NORMAL);
-            BGWinFrame_SetPalette(work->buttons, BATTLE_BAG_BUTTON_NEXT_PAGE, 0, 0, 5, 5,
-                                  BATTLE_BAG_CONTROL_PALETTE_NORMAL);
+            BGWindowFrame_SetPalette(work->buttons, BATTLE_BAG_BUTTON_PREVIOUS_PAGE, 0, 0, 5, 5,
+                                     BATTLE_BAG_CONTROL_PALETTE_NORMAL);
+            BGWindowFrame_SetPalette(work->buttons, BATTLE_BAG_BUTTON_NEXT_PAGE, 0, 0, 5, 5,
+                                     BATTLE_BAG_CONTROL_PALETTE_NORMAL);
         }
-        BGWinFrame_Show(work->buttons, BATTLE_BAG_BUTTON_ITEM);
-        BGWinFrame_Show(work->buttons, BATTLE_BAG_BUTTON_ITEM + 1);
-        BGWinFrame_Show(work->buttons, BATTLE_BAG_BUTTON_ITEM + 2);
-        BGWinFrame_Show(work->buttons, BATTLE_BAG_BUTTON_ITEM + 3);
-        BGWinFrame_Show(work->buttons, BATTLE_BAG_BUTTON_ITEM + 4);
-        BGWinFrame_Show(work->buttons, BATTLE_BAG_BUTTON_ITEM + 5);
-        BGWinFrame_Show(work->buttons, BATTLE_BAG_BUTTON_PREVIOUS_PAGE);
-        BGWinFrame_Show(work->buttons, BATTLE_BAG_BUTTON_NEXT_PAGE);
-        BGWinFrame_Show(work->buttons, BATTLE_BAG_BUTTON_BACK);
+        BGWindowFrame_Show(work->buttons, BATTLE_BAG_BUTTON_ITEM);
+        BGWindowFrame_Show(work->buttons, BATTLE_BAG_BUTTON_ITEM + 1);
+        BGWindowFrame_Show(work->buttons, BATTLE_BAG_BUTTON_ITEM + 2);
+        BGWindowFrame_Show(work->buttons, BATTLE_BAG_BUTTON_ITEM + 3);
+        BGWindowFrame_Show(work->buttons, BATTLE_BAG_BUTTON_ITEM + 4);
+        BGWindowFrame_Show(work->buttons, BATTLE_BAG_BUTTON_ITEM + 5);
+        BGWindowFrame_Show(work->buttons, BATTLE_BAG_BUTTON_PREVIOUS_PAGE);
+        BGWindowFrame_Show(work->buttons, BATTLE_BAG_BUTTON_NEXT_PAGE);
+        BGWindowFrame_Show(work->buttons, BATTLE_BAG_BUTTON_BACK);
         break;
     case BATTLE_BAG_PAGE_USE:
-        BGWinFrame_SetPalette(work->buttons, BATTLE_BAG_BUTTON_ACTION, 0, 0, 25, 5, BATTLE_BAG_CONTROL_PALETTE_NORMAL);
-        BGWinFrame_Put(work->buttons, BATTLE_BAG_BUTTON_BACK, 27, 51);
-        BGWinFrame_Put(work->buttons, BATTLE_BAG_BUTTON_ACTION, 1, 51);
-        BGWinFrame_Show(work->buttons, BATTLE_BAG_BUTTON_BACK);
-        BGWinFrame_Show(work->buttons, BATTLE_BAG_BUTTON_ACTION);
+        BGWindowFrame_SetPalette(work->buttons, BATTLE_BAG_BUTTON_ACTION, 0, 0, 25, 5,
+                                 BATTLE_BAG_CONTROL_PALETTE_NORMAL);
+        BGWindowFrame_Put(work->buttons, BATTLE_BAG_BUTTON_BACK, 27, 51);
+        BGWindowFrame_Put(work->buttons, BATTLE_BAG_BUTTON_ACTION, 1, 51);
+        BGWindowFrame_Show(work->buttons, BATTLE_BAG_BUTTON_BACK);
+        BGWindowFrame_Show(work->buttons, BATTLE_BAG_BUTTON_ACTION);
         break;
     }
 }
@@ -150,9 +152,9 @@ void BattleBagAnim_MainButtonAnim(BBagWork *work) {
         } else {
             palette = BATTLE_BAG_GRID_PALETTE_PRESSED;
         }
-        BGWinFrame_SetPalette(work->buttons, work->animButton, 0, 0, sBattleBagButtonLayouts[work->animButton].width,
-                              sBattleBagButtonLayouts[work->animButton].height, palette);
-        BGWinFrame_Show(work->buttons, work->animButton);
+        BGWindowFrame_SetPalette(work->buttons, work->animButton, 0, 0, sBattleBagButtonLayouts[work->animButton].width,
+                                 sBattleBagButtonLayouts[work->animButton].height, palette);
+        BGWindowFrame_Show(work->buttons, work->animButton);
         work->animSeq++;
         break;
     case BATTLE_BAG_BUTTON_ANIM_WAIT_PRESS:
@@ -162,10 +164,10 @@ void BattleBagAnim_MainButtonAnim(BBagWork *work) {
             } else {
                 palette = BATTLE_BAG_GRID_PALETTE_NORMAL;
             }
-            BGWinFrame_SetPalette(work->buttons, work->animButton, 0, 0,
-                                  sBattleBagButtonLayouts[work->animButton].width,
-                                  sBattleBagButtonLayouts[work->animButton].height, palette);
-            BGWinFrame_Show(work->buttons, work->animButton);
+            BGWindowFrame_SetPalette(work->buttons, work->animButton, 0, 0,
+                                     sBattleBagButtonLayouts[work->animButton].width,
+                                     sBattleBagButtonLayouts[work->animButton].height, palette);
+            BGWindowFrame_Show(work->buttons, work->animButton);
             work->animCount = 0;
             work->animSeq++;
         } else {

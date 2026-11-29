@@ -161,7 +161,7 @@ static BOOL ScriptCommand_BlackTower_GetNpcScript(VM *vm, FieldScriptEnv *env) {
     u16 *var = ScriptReadVar(vm, env);
     FieldActor *actor = ScriptWork_GetParentActor(FieldScriptEnv_GetScriptWork(env));
     SaveControl *save = GameData_GetSaveControl(gameData);
-    u16 objCode = FldAct_GetObjCode(actor);
+    u16 objCode = FieldActor_GetObjCode(actor);
     InfinityDungeon *dungeon = InfinityDungeonGimmick_GetDungeon(GSYS_GetField(gsys));
     u8 index = GetActorUID(actor) - 0xb0;
 
@@ -179,7 +179,7 @@ static BOOL ScriptCommand_BlackTower_GetAreaValue(VM *vm, FieldScriptEnv *env) {
 static BOOL ScriptCommand_BlackTower_GetNpcKind(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    u16 objCode = FldAct_GetObjCode(ScriptWork_GetParentActor(work));
+    u16 objCode = FieldActor_GetObjCode(ScriptWork_GetParentActor(work));
     u16 *var = ScriptReadVar(vm, env);
 
     if (objCode == 0x32) {
@@ -245,7 +245,7 @@ static BOOL ScriptCommand_BlackTower_GetTrainerClass(VM *vm, FieldScriptEnv *env
     u16 a = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
 
-    *var = BtlInst_GetRomTrainerClass(0x106, a, heapId);
+    *var = BattleInst_GetRomTrainerClass(0x106, a, heapId);
     return FALSE;
 }
 
@@ -396,7 +396,7 @@ static BOOL ScriptCommand_BlackTower_GetNpcScriptByResult(VM *vm, FieldScriptEnv
     u16 *var = ScriptReadVar(vm, env);
     FieldActor *actor = ScriptWork_GetParentActor(FieldScriptEnv_GetScriptWork(env));
     SaveControl *save = GameData_GetSaveControl(gameData);
-    u16 objCode = FldAct_GetObjCode(actor);
+    u16 objCode = FieldActor_GetObjCode(actor);
     InfinityDungeon *dungeon = InfinityDungeonGimmick_GetDungeon(GSYS_GetField(gsys));
 
     *var = InfinityDungeon_GetNpcScriptByResult(getKeyDataBlkAddress(save), dungeon, objCode, a);

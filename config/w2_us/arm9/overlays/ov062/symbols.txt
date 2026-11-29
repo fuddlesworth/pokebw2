@@ -67,7 +67,7 @@ PokestarSetup_CreateRecordMonitorParam kind:function(thumb,size=0x38) addr:0x021
 PokestarSetup_FreeRecordMonitorParam kind:function(thumb,size=0x8) addr:0x021e678c
 Pokestar_KeepMovieResults kind:function(thumb,size=0x5a) addr:0x021e6794
 EventPokestarSave_Callback kind:function(thumb,size=0x7a) addr:0x021e67f0
-EventPokewoodSave_Create kind:function(thumb,size=0x3c) addr:0x021e686c
+EventPokestarSave_Create kind:function(thumb,size=0x3c) addr:0x021e686c
 sDirectorObjCodes kind:data(any) addr:0x021e68a8
 data_ov062_021e6869 kind:data(any) addr:0x021e68a9 ambiguous
 sGiftColumns kind:data(any) addr:0x021e68b2
@@ -78,7 +78,7 @@ sGiftGroups kind:data(any) addr:0x021e691a
 sTrainerObjCodes kind:data(any) addr:0x021e6946
 data_ov062_021e6908 kind:data(any) addr:0x021e6948
 data_ov062_021e6935 kind:data(any) addr:0x021e6975 ambiguous
-POKEWOOD_SCRIPT_COMMANDS kind:data(any) addr:0x021e6984 ambiguous
+POKESTAR_SCRIPT_COMMANDS kind:data(any) addr:0x021e6984 ambiguous
 sMovieSeries kind:data(any) addr:0x021e69f4
 sSeries kind:data(any) addr:0x021e6a20
 sAmounts kind:data(any) addr:0x021e6a80

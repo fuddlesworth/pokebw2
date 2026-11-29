@@ -119,17 +119,17 @@ static BOOL LocalXtransceiver_ProcMain(GameProc *proc, u32 *state, void *param, 
 
 static void LocalXtransceiverSystem_SetMode(LocalTvtSys *sys, u32 mode) {
     switch (mode) {
-    case LOCAL_TVT_MODE_SCRIPT:
+    case LOCAL_XTRANSCEIVER_MODE_SCRIPT:
         sys->initMode = LocalXtransceiverSystem_InitScriptMode;
         sys->mainMode = LocalXtransceiverSystem_MainScriptMode;
         sys->exitMode = LocalXtransceiverSystem_ExitScriptMode;
         break;
-    case LOCAL_TVT_MODE_CALL:
+    case LOCAL_XTRANSCEIVER_MODE_CALL:
         sys->initMode = LocalXtransceiverSystem_InitCallMode;
         sys->mainMode = LocalXtransceiverSystem_MainCallMode;
         sys->exitMode = LocalXtransceiverSystem_ExitCallMode;
         break;
-    case LOCAL_TVT_MODE_CALL_SECRET:
+    case LOCAL_XTRANSCEIVER_MODE_CALL_SECRET:
         sys->initMode = LocalXtransceiverSystem_InitCallSecretMode;
         sys->mainMode = LocalXtransceiverSystem_MainCallMode;
         sys->exitMode = LocalXtransceiverSystem_ExitCallMode;

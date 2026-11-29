@@ -74,13 +74,13 @@ u16 FieldLightStatus_GetWeatherLight(u32 index) {
 
 // Reads a light file and normalizes the directions of its lights
 static FieldLightData *FieldLightStatus_LoadData(u32 arcId, u32 fileId, u32 *count, HeapID heapId) {
-    u32 num = GFL_ArcSysGetDataLength(arcId, fileId) / sizeof(FieldLightData);
+    u32 num = GFL_ArcSystemGetDataLength(arcId, fileId) / sizeof(FieldLightData);
     FieldLightData *data;
     u32 i;
     int j;
 
     *count = num;
-    data = GFL_ArcSysReadHeapNew(arcId, fileId, heapId);
+    data = GFL_ArcSystemReadHeapNew(arcId, fileId, heapId);
     for (i = 0; i < num; i++) {
         for (j = 0; j < 4; j++) {
             VEC_Fx16Normalize(&data[i].lightDirs[j], &data[i].lightDirs[j]);

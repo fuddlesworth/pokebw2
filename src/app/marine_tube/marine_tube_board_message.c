@@ -31,27 +31,27 @@ void MarineTubeBoardMessageWindow_Init(MarineTubeBoardMessageWindow *win, Font *
     win->wordSet = wordSet;
     win->msgData = msgData;
     win->printQueue = printQueue;
-    win->strBuf = GFL_StrBufCreate(512, heapId);
-    win->window = BmpWin_CreateDynamic(BG_MESSAGE, 1, 1, 30, 6, BACKGROUND_COLOR, TRUE);
-    BmpWin_DrawFrame(win->window, WINFRAME_TRANSFER_NONE, FRAME_CHAR, FRAME_PALETTE);
+    win->stringBuf = GFL_StringBufCreate(512, heapId);
+    win->window = BmpWindow_CreateDynamic(BG_MESSAGE, 1, 1, 30, 6, BACKGROUND_COLOR, TRUE);
+    BmpWindow_DrawFrame(win->window, WINFRAME_TRANSFER_NONE, FRAME_CHAR, FRAME_PALETTE);
     win->window2 = win->window;
     win->paddingC = 0;
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
     window = win->window;
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
 }
 
 void MarineTubeBoardMessageWindow_Free(MarineTubeBoardMessageWindow *win) {
-    BmpWin_Free(win->window);
-    GFL_StrBufFree(win->strBuf);
+    BmpWindow_Free(win->window);
+    GFL_StringBufFree(win->stringBuf);
     MI_CpuFill8(win, 0, sizeof(MarineTubeBoardMessageWindow));
 }
 
 void MarineTubeBoardPrinter_Init(MarineTubeBoardPrinter *printer, HeapID heapId) {
     MI_CpuFill8(printer, 0, sizeof(MarineTubeBoardPrinter));
-    printer->tcbMgr = GFL_TCBExMgrCreate(heapId, heapId, 2, 0);
+    printer->tcbMgr = GFL_TCBExManagerCreate(heapId, heapId, 2, 0);
     printer->keyCursor = KeyCursor_Create(BACKGROUND_COLOR, TRUE, TRUE, heapId);
 }
 
@@ -60,33 +60,33 @@ void MarineTubeBoardPrinter_Free(MarineTubeBoardPrinter *printer) {
         PrintStream_Delete(printer->stream);
     }
     KeyCursor_Free(printer->keyCursor);
-    GFL_TCBExMgrFree(printer->tcbMgr);
+    GFL_TCBExManagerFree(printer->tcbMgr);
     MI_CpuFill8(printer, 0, sizeof(MarineTubeBoardPrinter));
 }
 
 void MarineTubeBoardPrinter_Print(MarineTubeBoardPrinter *printer, MarineTubeBoardMessageWindow *win, u32 messageId,
                                   HeapID heapId) {
-    GFL_MsgDataLoadStrbuf(win->msgData, messageId, win->strBuf);
+    GFL_MessageDataLoadStringBuffer(win->msgData, messageId, win->stringBuf);
     if (printer->stream != NULL) {
         PrintStream_Delete(printer->stream);
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    BmpWin_FlushChar(win->window);
-    printer->stream = PrintStream_Create(win->window, 0, 0, win->strBuf, win->font, TextSpeed_GetCurrentWait(),
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
+    BmpWindow_FlushChar(win->window);
+    printer->stream = PrintStream_Create(win->window, 0, 0, win->stringBuf, win->font, TextSpeed_GetCurrentWait(),
                                          printer->tcbMgr, 2, heapId, win->color);
-    BmpWin_FlushMap(win->window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(win->window));
-    AppPrintsysCommon_Init(&printer->printCommon, APP_PRINTSYS_COMMON_KEYS | APP_PRINTSYS_COMMON_TOUCH);
+    BmpWindow_FlushMap(win->window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(win->window));
+    AppPrintSystemCommon_Init(&printer->printCommon, APP_PRINT_SYSTEM_COMMON_KEYS | APP_PRINT_SYSTEM_COMMON_TOUCH);
     printer->unk0C = 0;
     printer->unk0E = 0;
     printer->unk08 = 0;
 }
 
 BOOL MarineTubeBoardPrinter_Update(MarineTubeBoardPrinter *printer, MarineTubeBoardMessageWindow *win) {
-    GFL_TCBExMgrUpdate(printer->tcbMgr);
+    GFL_TCBExManagerUpdate(printer->tcbMgr);
     if (printer->stream != NULL && win->window != NULL) {
         KeyCursor_Update(printer->keyCursor, printer->stream, win->window);
-        if (AppPrintsysCommon_Update(&printer->printCommon, printer->stream) == TRUE) {
+        if (AppPrintSystemCommon_Update(&printer->printCommon, printer->stream) == TRUE) {
             PrintStream_Delete(printer->stream);
             printer->stream = NULL;
             return TRUE;

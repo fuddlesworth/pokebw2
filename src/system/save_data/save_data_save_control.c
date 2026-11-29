@@ -69,14 +69,14 @@ SaveControl *SaveControl_Create(HeapID heapId) {
         if (result == SAVE_LOAD_RESULT_OK_PARTIAL) {
             ctrl->errors |= SAVE_CONTROL_ERROR_PARTIAL;
         }
-        for (i = SAVE_EXTRA_ID_BATTLE_REC_0; i < SAVE_EXTRA_ID_MAX; i++) {
+        for (i = SAVE_EXTRA_ID_BATTLE_RECORD_0; i < SAVE_EXTRA_ID_MAX; i++) {
             if (TrainerDataSave_IsMarkerSet(ctrl, i) == TRUE) {
                 extraResult = SaveControl_OpenExtraBlock(ctrl, i, HEAPID_USER);
                 freeIntermediateSaveExtraBlksAfterLoad(ctrl, i);
                 switch (extraResult) {
                 case SAVE_LOAD_RESULT_OK:
                 case SAVE_LOAD_RESULT_OK_PARTIAL:
-                    if (i == SAVE_EXTRA_ID_MUSICAL_DIST) {
+                    if (i == SAVE_EXTRA_ID_MUSICAL_DISTRIBUTION) {
                         MusicalSave_SetHasDistanceProgram(getAddressOfMusicalDataInfo(ctrl), TRUE);
                     }
                     break;
@@ -84,12 +84,12 @@ SaveControl *SaveControl_Create(HeapID heapId) {
                 case SAVE_LOAD_RESULT_BROKEN:
                 case SAVE_LOAD_RESULT_ERROR:
                     ctrl->errors |= SAVE_CONTROL_ERROR_EXTRA(i);
-                    if (i == SAVE_EXTRA_ID_MUSICAL_DIST) {
+                    if (i == SAVE_EXTRA_ID_MUSICAL_DISTRIBUTION) {
                         MusicalSave_SetHasDistanceProgram(getAddressOfMusicalDataInfo(ctrl), FALSE);
                     }
                     break;
                 }
-            } else if (i == SAVE_EXTRA_ID_MUSICAL_DIST) {
+            } else if (i == SAVE_EXTRA_ID_MUSICAL_DISTRIBUTION) {
                 MusicalSave_SetHasDistanceProgram(getAddressOfMusicalDataInfo(ctrl), FALSE);
             }
         }
@@ -160,9 +160,9 @@ u32 SaveControl_Reload(SaveControl *save) {
         save->dataExists = TRUE;
         musical = getAddressOfMusicalDataInfo(save);
         MusicalSave_SetHasDistanceProgram(musical, FALSE);
-        if (TrainerDataSave_IsMarkerSet(save, SAVE_EXTRA_ID_MUSICAL_DIST) == TRUE) {
-            extraResult = SaveControl_OpenExtraBlock(save, SAVE_EXTRA_ID_MUSICAL_DIST, HEAPID_USER);
-            freeIntermediateSaveExtraBlksAfterLoad(save, SAVE_EXTRA_ID_MUSICAL_DIST);
+        if (TrainerDataSave_IsMarkerSet(save, SAVE_EXTRA_ID_MUSICAL_DISTRIBUTION) == TRUE) {
+            extraResult = SaveControl_OpenExtraBlock(save, SAVE_EXTRA_ID_MUSICAL_DISTRIBUTION, HEAPID_USER);
+            freeIntermediateSaveExtraBlksAfterLoad(save, SAVE_EXTRA_ID_MUSICAL_DISTRIBUTION);
             switch (extraResult) {
             case SAVE_LOAD_RESULT_OK:
             case SAVE_LOAD_RESULT_OK_PARTIAL:
@@ -171,7 +171,7 @@ u32 SaveControl_Reload(SaveControl *save) {
             }
         }
         if (save->errors != 0) {
-            for (i = SAVE_EXTRA_ID_BATTLE_REC_0; i < SAVE_EXTRA_ID_MAX; i++) {
+            for (i = SAVE_EXTRA_ID_BATTLE_RECORD_0; i < SAVE_EXTRA_ID_MAX; i++) {
                 if (save->errors & SAVE_CONTROL_ERROR_EXTRA(i)) {
                     TrainerDataSave_ClearMarker(save, i);
                 }

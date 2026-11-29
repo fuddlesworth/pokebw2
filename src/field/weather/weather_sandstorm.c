@@ -165,7 +165,7 @@ static BOOL Sandstorm_Exit(WeatherTask *task, u32 arg, HeapID heapId) {
 
 static void SandGrain_Move(WeatherObj *obj) {
     SandGrain *grain = WeatherTask_GetParticleWork(obj);
-    ClActorPos pos;
+    CellActorPosition pos;
 
     WeatherTask_GetParticleActor(obj);
     WeatherTask_GetParticlePosition(obj, &pos);
@@ -196,7 +196,7 @@ static void Sandstorm_AddGrains(WeatherTask *task, int count, HeapID heapId) {
         SandGrain *grain;
         CellActor *actor;
         int size;
-        ClActorPos pos;
+        CellActorPosition pos;
 
         obj = WeatherTask_AddParticle(task, heapId);
         if (obj == NULL) {
@@ -215,7 +215,7 @@ static void Sandstorm_AddGrains(WeatherTask *task, int count, HeapID heapId) {
             size = 4;
             grain->speedY += grain->speedY / 2;
         }
-        ClActor_SetAnimFrame(actor, size);
+        CellActor_SetAnimFrame(actor, size);
         pos.x = -6 - GFL_RandomLC(24);
         pos.y = GFL_RandomLC(192) - 64;
         WeatherTask_SetParticlePositionWrapped(obj, &pos);

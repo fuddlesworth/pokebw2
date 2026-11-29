@@ -278,19 +278,19 @@ PokeDexSave *GameData_GetPokedex(GameData *gameData) {
     return getPokedexSaveAddress(GameData_GetSaveControl(gameData));
 }
 
-void PokeDex_SetNationalObtained(PokeDexSave *pokedex) {
+void PokemonDex_SetNationalObtained(PokeDexSave *pokedex) {
     pokedex->nationalObtained = TRUE;
 }
 
-BOOL PokeDex_IsNationalObtained(PokeDexSave *pokedex) {
+BOOL PokemonDex_IsNationalObtained(PokeDexSave *pokedex) {
     return pokedex->nationalObtained;
 }
 
-void PokeDex_EnableHabitatList(PokeDexSave *pokedex) {
+void PokemonDex_EnableHabitatList(PokeDexSave *pokedex) {
     pokedex->habitatListEnabled = TRUE;
 }
 
-BOOL PokeDex_IsHabitatListEnabled(PokeDexSave *pokedex) {
+BOOL PokemonDex_IsHabitatListEnabled(PokeDexSave *pokedex) {
     return pokedex->habitatListEnabled;
 }
 
@@ -298,23 +298,23 @@ void givePlayerPokedex(PokeDexSave *pokedex) {
     pokedex->given = 1;
 }
 
-u32 PokeDex_IsGiven(PokeDexSave *pokedex) {
+u32 PokemonDex_IsGiven(PokeDexSave *pokedex) {
     return pokedex->given;
 }
 
-void PokeDex_SetMode(PokeDexSave *pokedex, u32 mode) {
+void PokemonDex_SetMode(PokeDexSave *pokedex, u32 mode) {
     pokedex->mode = mode;
 }
 
-u32 PokeDex_GetMode(PokeDexSave *pokedex) {
+u32 PokemonDex_GetMode(PokeDexSave *pokedex) {
     return pokedex->mode;
 }
 
-void PokeDex_SetLastSpecies(PokeDexSave *pokedex, u16 species) {
+void PokemonDex_SetLastSpecies(PokeDexSave *pokedex, u16 species) {
     pokedex->lastSpecies = species;
 }
 
-u16 PokeDex_GetLastSpecies(PokeDexSave *pokedex) {
+u16 PokemonDex_GetLastSpecies(PokeDexSave *pokedex) {
     return pokedex->lastSpecies;
 }
 
@@ -379,7 +379,7 @@ u16 getNumberOfForms(u16 species) {
     return 1;
 }
 
-void PokeDex_GetShownSexRareForm(PokeDexSave *pokedex, u16 species, u32 *sex, u32 *rare, u32 *form, HeapID heapId) {
+void PokemonDex_GetShownSexRareForm(PokeDexSave *pokedex, u16 species, u32 *sex, u32 *rare, u32 *form, HeapID heapId) {
     int entry = getIndexNumberOfPkmForm(species);
     PersonalData *personal;
 
@@ -433,7 +433,7 @@ void PokeDex_GetShownSexRareForm(PokeDexSave *pokedex, u16 species, u32 *sex, u3
 }
 
 void addPkmToDex(PokeDexSave *pokedex, PartyPkm *pkm) {
-    BOOL wasEncrypted = PokeParty_DecryptPkm(pkm);
+    BOOL wasEncrypted = PokemonParty_DecryptPkm(pkm);
     BOOL rare;
     u32 personality;
     u32 language;
@@ -441,21 +441,21 @@ void addPkmToDex(PokeDexSave *pokedex, PartyPkm *pkm) {
     u32 form;
     u16 species;
 
-    if (PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == TRUE) {
-        PokeParty_EncryptPkm(pkm, wasEncrypted);
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == TRUE) {
+        PokemonParty_EncryptPkm(pkm, wasEncrypted);
         return;
     }
-    species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    personality = PokeParty_GetParam(pkm, PKM_PARAM_PID, NULL);
-    form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-    language = PokeParty_GetParam(pkm, PKM_PARAM_REGION, NULL);
-    sex = PokeParty_GetSex(pkm);
-    rare = PokeParty_IsRare(pkm);
-    PokeParty_EncryptPkm(pkm, wasEncrypted);
+    species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    personality = PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL);
+    form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    language = PokemonParty_GetParam(pkm, PKM_PARAM_REGION, NULL);
+    sex = PokemonParty_GetSex(pkm);
+    rare = PokemonParty_IsRare(pkm);
+    PokemonParty_EncryptPkm(pkm, wasEncrypted);
     if (PML_PkmIsBadMonsNumber(species)) {
         return;
     }
-    if (!PokeDex_IsSeen(pokedex, species)) {
+    if (!PokemonDex_IsSeen(pokedex, species)) {
         addToDex(pokedex, species, sex, rare, form);
     }
     if (species == SPECIES_SPINDA && pokedex->spindaPersonality == 0) {
@@ -467,7 +467,7 @@ void addPkmToDex(PokeDexSave *pokedex, PartyPkm *pkm) {
     SetSpeciesBit(pokedex->caught, species);
 }
 
-BOOL PokeDex_IsCaught(PokeDexSave *pokedex, u16 species) {
+BOOL PokemonDex_IsCaught(PokeDexSave *pokedex, u16 species) {
     if (PML_PkmIsBadMonsNumber(species)) {
         return FALSE;
     }
@@ -475,31 +475,31 @@ BOOL PokeDex_IsCaught(PokeDexSave *pokedex, u16 species) {
 }
 
 static u16 PokemonDex_GetCaughtNumber(PokeDexSave *pokedex, HeapID heapId) {
-    if (PokeDex_IsNationalObtained(pokedex)) {
-        return PokeDex_GetCaughtNoNational(pokedex);
+    if (PokemonDex_IsNationalObtained(pokedex)) {
+        return PokemonDex_GetCaughtNoNational(pokedex);
     }
-    return PokeDex_GetCaughtNoUnova(pokedex, heapId);
+    return PokemonDex_GetCaughtNoUnova(pokedex, heapId);
 }
 
-u16 PokeDex_GetCaughtNoNational(PokeDexSave *pokedex) {
+u16 PokemonDex_GetCaughtNoNational(PokeDexSave *pokedex) {
     int count = 0;
     int i;
 
     for (i = 1; i <= SPECIES_GENESECT; i++) {
-        if (PokeDex_IsCaught(pokedex, i) == TRUE) {
+        if (PokemonDex_IsCaught(pokedex, i) == TRUE) {
             count++;
         }
     }
     return count;
 }
 
-u16 PokeDex_GetCaughtNoUnova(PokeDexSave *pokedex, HeapID heapId) {
+u16 PokemonDex_GetCaughtNoUnova(PokeDexSave *pokedex, HeapID heapId) {
     u16 i;
     u16 count = 0;
     u16 *table = PML_PersonalLoadRegionalDexTable(heapId, NULL);
 
     for (i = 1; i <= SPECIES_GENESECT; i++) {
-        if (PokeDex_IsCaught(pokedex, i) == TRUE && table[i] != REGIONAL_DEX_NONE) {
+        if (PokemonDex_IsCaught(pokedex, i) == TRUE && table[i] != REGIONAL_DEX_NONE) {
             count++;
         }
     }
@@ -507,28 +507,28 @@ u16 PokeDex_GetCaughtNoUnova(PokeDexSave *pokedex, HeapID heapId) {
     return count;
 }
 
-void PokeDex_RegistPkm(PokeDexSave *pokedex, PartyPkm *pkm) {
-    BOOL wasEncrypted = PokeParty_DecryptPkm(pkm);
+void PokemonDex_RegistPkm(PokeDexSave *pokedex, PartyPkm *pkm) {
+    BOOL wasEncrypted = PokemonParty_DecryptPkm(pkm);
     BOOL rare;
     u32 personality;
     u32 sex;
     u32 form;
     u16 species;
 
-    if (PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == TRUE) {
-        PokeParty_EncryptPkm(pkm, wasEncrypted);
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == TRUE) {
+        PokemonParty_EncryptPkm(pkm, wasEncrypted);
         return;
     }
-    species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    personality = PokeParty_GetParam(pkm, PKM_PARAM_PID, NULL);
-    form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-    sex = PokeParty_GetSex(pkm);
-    rare = PokeParty_IsRare(pkm);
-    PokeParty_EncryptPkm(pkm, wasEncrypted);
+    species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    personality = PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL);
+    form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    sex = PokemonParty_GetSex(pkm);
+    rare = PokemonParty_IsRare(pkm);
+    PokemonParty_EncryptPkm(pkm, wasEncrypted);
     if (PML_PkmIsBadMonsNumber(species)) {
         return;
     }
-    if (!PokeDex_IsSeen(pokedex, species)) {
+    if (!PokemonDex_IsSeen(pokedex, species)) {
         addToDex(pokedex, species, sex, rare, form);
     }
     if (species == SPECIES_SPINDA && pokedex->spindaPersonality == 0) {
@@ -538,7 +538,7 @@ void PokeDex_RegistPkm(PokeDexSave *pokedex, PartyPkm *pkm) {
     getForm(pokedex, species, sex, rare, form);
 }
 
-BOOL PokeDex_IsSeen(PokeDexSave *pokedex, u16 species) {
+BOOL PokemonDex_IsSeen(PokeDexSave *pokedex, u16 species) {
     u32 i;
 
     if (PML_PkmIsBadMonsNumber(species)) {
@@ -553,31 +553,31 @@ BOOL PokeDex_IsSeen(PokeDexSave *pokedex, u16 species) {
 }
 
 u32 countSeenDexPokes(PokeDexSave *pokedex, HeapID heapId) {
-    if (PokeDex_IsNationalObtained(pokedex)) {
-        return PokeDex_GetSeenNoNational(pokedex);
+    if (PokemonDex_IsNationalObtained(pokedex)) {
+        return PokemonDex_GetSeenNoNational(pokedex);
     }
-    return PokeDex_GetSeenNoUnova(pokedex, heapId);
+    return PokemonDex_GetSeenNoUnova(pokedex, heapId);
 }
 
-u16 PokeDex_GetSeenNoNational(PokeDexSave *pokedex) {
+u16 PokemonDex_GetSeenNoNational(PokeDexSave *pokedex) {
     int count = 0;
     int i;
 
     for (i = 1; i <= SPECIES_GENESECT; i++) {
-        if (PokeDex_IsSeen(pokedex, i) == TRUE) {
+        if (PokemonDex_IsSeen(pokedex, i) == TRUE) {
             count++;
         }
     }
     return count;
 }
 
-u16 PokeDex_GetSeenNoUnova(PokeDexSave *pokedex, HeapID heapId) {
+u16 PokemonDex_GetSeenNoUnova(PokeDexSave *pokedex, HeapID heapId) {
     u16 i;
     u16 count = 0;
     u16 *table = PML_PersonalLoadRegionalDexTable(heapId, NULL);
 
     for (i = 1; i <= SPECIES_GENESECT; i++) {
-        if (PokeDex_IsSeen(pokedex, i) == TRUE && table[i] != REGIONAL_DEX_NONE) {
+        if (PokemonDex_IsSeen(pokedex, i) == TRUE && table[i] != REGIONAL_DEX_NONE) {
             count++;
         }
     }
@@ -585,7 +585,7 @@ u16 PokeDex_GetSeenNoUnova(PokeDexSave *pokedex, HeapID heapId) {
     return count;
 }
 
-BOOL PokeDex_HasSeenVariant(PokeDexSave *pokedex, u16 species, u32 sex, BOOL rare, u32 form) {
+BOOL PokemonDex_HasSeenVariant(PokeDexSave *pokedex, u16 species, u32 sex, BOOL rare, u32 form) {
     int index;
 
     if (PML_PkmIsBadMonsNumber(species)) {
@@ -622,28 +622,28 @@ BOOL PokeDex_HasSeenVariant(PokeDexSave *pokedex, u16 species, u32 sex, BOOL rar
     return FALSE;
 }
 
-u32 PokeDex_GetSpindaPersonality(PokeDexSave *pokedex, u32 index) {
+u32 PokemonDex_GetSpindaPersonality(PokeDexSave *pokedex, u32 index) {
     if (index == 0) {
         return pokedex->spindaPersonality;
     }
     return 0;
 }
 
-BOOL PokeDex_IsCompleteNational(PokeDexSave *pokedex) {
+BOOL PokemonDex_IsCompleteNational(PokeDexSave *pokedex) {
     if (PokemonDex_GetCaughtNoPermissive(pokedex) >= NATIONAL_DEX_COMPLETE) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL PokeDex_IsCompleteUnova(PokeDexSave *pokedex, HeapID heapId) {
+BOOL PokemonDex_IsCompleteUnova(PokeDexSave *pokedex, HeapID heapId) {
     if (PokemonDex_GetCaughtNoUnovaPermissive(pokedex, heapId) >= UNOVA_DEX_COMPLETE) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL PokeDex_IsSeenAllUnova(PokeDexSave *pokedex, HeapID heapId) {
+BOOL PokemonDex_IsSeenAllUnova(PokeDexSave *pokedex, HeapID heapId) {
     if (PokemonDex_GetSeenNoUnovaPermissive(pokedex, heapId) >= UNOVA_DEX_COMPLETE) {
         return TRUE;
     }
@@ -656,7 +656,7 @@ static u16 PokemonDex_GetCaughtNoPermissive(PokeDexSave *pokedex) {
     u16 count = 0;
 
     for (i = 1; i <= SPECIES_GENESECT; i++) {
-        if (PokeDex_IsCaught(pokedex, i) == TRUE && PML_PkmIsNationalDexExclude(i) == TRUE) {
+        if (PokemonDex_IsCaught(pokedex, i) == TRUE && PML_PkmIsNationalDexExclude(i) == TRUE) {
             count++;
         }
     }
@@ -669,7 +669,7 @@ static u16 PokemonDex_GetCaughtNoUnovaPermissive(PokeDexSave *pokedex, HeapID he
     u16 *table = PML_PersonalLoadRegionalDexTable(heapId, NULL);
 
     for (i = 1; i <= SPECIES_GENESECT; i++) {
-        if (PokeDex_IsCaught(pokedex, i) == TRUE && table[i] != REGIONAL_DEX_NONE &&
+        if (PokemonDex_IsCaught(pokedex, i) == TRUE && table[i] != REGIONAL_DEX_NONE &&
             PML_PkmIsRegionalDexExclude(i) == TRUE) {
             count++;
         }
@@ -684,7 +684,7 @@ static u16 PokemonDex_GetSeenNoUnovaPermissive(PokeDexSave *pokedex, HeapID heap
     u16 *table = PML_PersonalLoadRegionalDexTable(heapId, NULL);
 
     for (i = 1; i <= SPECIES_GENESECT; i++) {
-        if (PokeDex_IsSeen(pokedex, i) == TRUE && table[i] != REGIONAL_DEX_NONE &&
+        if (PokemonDex_IsSeen(pokedex, i) == TRUE && table[i] != REGIONAL_DEX_NONE &&
             PML_PkmIsRegionalDexExclude(i) == TRUE) {
             count++;
         }
@@ -693,7 +693,7 @@ static u16 PokemonDex_GetSeenNoUnovaPermissive(PokeDexSave *pokedex, HeapID heap
     return count;
 }
 
-BOOL PokeDex_HasLanguage(PokeDexSave *pokedex, u16 species, u32 language) {
+BOOL PokemonDex_HasLanguage(PokeDexSave *pokedex, u16 species, u32 language) {
     if (language > LANGUAGE_KOREAN || language == 6 || language == 0) {
         return FALSE;
     }
@@ -719,7 +719,8 @@ static u16 PokemonDex_LookupEvaluation(const PokemonDexEvaluation *table, int co
     }
 }
 
-void PokeDex_GetEvaluationParams(PokeDexSave *pokedex, u16 mode, HeapID heapId, u16 *message, u16 *count, u16 *jingle) {
+void PokemonDex_GetEvaluationParams(PokeDexSave *pokedex, u16 mode, HeapID heapId, u16 *message, u16 *count,
+                                    u16 *jingle) {
     static const PokemonDexEvaluation unovaJingles[] = {
         { 39, SEQ_ME_HYOUKA1 },  { 99, SEQ_ME_HYOUKA2 },  { 159, SEQ_ME_HYOUKA3 },
         { 229, SEQ_ME_HYOUKA4 }, { 296, SEQ_ME_HYOUKA5 }, { 0, SEQ_ME_HYOUKA6 },
@@ -742,14 +743,14 @@ void PokeDex_GetEvaluationParams(PokeDexSave *pokedex, u16 mode, HeapID heapId, 
         { 599, 56 }, { 614, 57 }, { 629, 58 }, { 635, 59 }, { 0, 59 },
     };
 
-    PokeDex_IsNationalObtained(pokedex);
+    PokemonDex_IsNationalObtained(pokedex);
     *message = 5;
     *count = 0;
     *jingle = SEQ_ME_HYOUKA1;
     switch (mode) {
     case POKEDEX_EVALUATION_REGIONAL_CAUGHT:
-        *count = PokeDex_GetCaughtNoUnova(pokedex, heapId);
-        if (PokeDex_IsCompleteUnova(pokedex, heapId) == TRUE) {
+        *count = PokemonDex_GetCaughtNoUnova(pokedex, heapId);
+        if (PokemonDex_IsCompleteUnova(pokedex, heapId) == TRUE) {
             *message = 33;
             *jingle = SEQ_ME_HYOUKA6;
             return;
@@ -758,8 +759,8 @@ void PokeDex_GetEvaluationParams(PokeDexSave *pokedex, u16 mode, HeapID heapId, 
         *jingle = PokemonDex_LookupEvaluation(unovaJingles, PokemonDex_GetCaughtNoUnovaPermissive(pokedex, heapId));
         break;
     case POKEDEX_EVALUATION_REGIONAL_SEEN:
-        *count = PokeDex_GetSeenNoUnova(pokedex, heapId);
-        if (PokeDex_IsSeenAllUnova(pokedex, heapId) == TRUE) {
+        *count = PokemonDex_GetSeenNoUnova(pokedex, heapId);
+        if (PokemonDex_IsSeenAllUnova(pokedex, heapId) == TRUE) {
             *message = 18;
             *jingle = SEQ_ME_HYOUKA6;
             return;
@@ -769,7 +770,7 @@ void PokeDex_GetEvaluationParams(PokeDexSave *pokedex, u16 mode, HeapID heapId, 
         break;
     case POKEDEX_EVALUATION_NATIONAL_CAUGHT:
         *count = PokemonDex_GetCaughtNumber(pokedex, heapId);
-        if (PokeDex_IsCompleteNational(pokedex) == TRUE) {
+        if (PokemonDex_IsCompleteNational(pokedex) == TRUE) {
             *message = 60;
             *jingle = SEQ_ME_HYOUKA6;
             return;

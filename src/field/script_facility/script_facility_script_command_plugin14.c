@@ -69,7 +69,7 @@ static BOOL ScriptCommand_Plugin14_ShiftActor(VM *vm, FieldScriptEnv *env) {
     } else {
         VecFx32 pos = { 0, 0, 0 };
 
-        CopyActorWPos(actor, &pos);
+        CopyActorWPosition(actor, &pos);
         pos.x += dx * FX32_ONE;
         pos.z += dz * FX32_ONE;
         SetActorWPositionValue(actor, &pos);
@@ -79,12 +79,12 @@ static BOOL ScriptCommand_Plugin14_ShiftActor(VM *vm, FieldScriptEnv *env) {
 
 static BOOL ScriptCommand_Plugin14_ResetLCDToBlack(VM *vm, FieldScriptEnv *env) {
     Field *field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
-    u32 enabledA = GFL_BGSysGetEnabledBGsA();
-    u32 enabledB = GFL_BGSysGetEnabledBGsB();
+    u32 enabledA = GFL_BGSystemGetEnabledBGsA();
+    u32 enabledB = GFL_BGSystemGetEnabledBGsB();
 
     FieldG2D_SetLCDConfig();
-    GFL_BGSysSetEnabledBGsA(enabledA);
-    GFL_BGSysSetEnabledBGsB(enabledB);
+    GFL_BGSystemSetEnabledBGsA(enabledA);
+    GFL_BGSystemSetEnabledBGsB(enabledB);
     FieldG2D_Prepare3DSurface(field);
     GX_SetMasterBrightness(0);
     G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 0x3d, -16);
@@ -127,10 +127,10 @@ static BOOL Plugin14_SequenceFadeOutTask(void *data) {
 
     fade->volume = volume;
     if (volume < 0) {
-        GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(fade->seq));
+        GFL_SoundPlayerStop(GFL_SoundSequenceGetPlayerIndex(fade->seq));
         return TRUE;
     }
-    GFL_SndPlayerSetVolume(GFL_SndSeqGetPlayerIndex(fade->seq), volume);
+    GFL_SoundPlayerSetVolume(GFL_SoundSequenceGetPlayerIndex(fade->seq), volume);
     return FALSE;
 }
 
@@ -166,7 +166,7 @@ static BOOL ScriptCommand_Plugin14_CallDT9ThrowEvent(VM *vm, FieldScriptEnv *env
     GameEvent *event;
 
     if (actor != NULL) {
-        CopyActorWPos(actor, &from);
+        CopyActorWPosition(actor, &from);
     }
     to.x = x * (16 * FX32_ONE) + 8 * FX32_ONE;
     to.y = y * (FX32_ONE / 2) * 16;

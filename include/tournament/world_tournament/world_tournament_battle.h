@@ -12,8 +12,8 @@
 enum {
     WORLD_TOURNAMENT_PICK_PLAYER_FIRST = 0,
     WORLD_TOURNAMENT_PICK_PLAYER_SECOND = 1,
-    WBT_PICK_OPPONENT_FIRST = 2,
-    WBT_PICK_OPPONENT_SECOND = 3,
+    WORLD_TOURNAMENT_PICK_OPPONENT_FIRST = 2,
+    WORLD_TOURNAMENT_PICK_OPPONENT_SECOND = 3,
 };
 
 // The Trainer's lines, including the stadium announcement and both kinds of battle result.
@@ -25,31 +25,31 @@ enum {
     WORLD_TOURNAMENT_TRAINER_LINE_VICTORY = 4,
     WORLD_TOURNAMENT_TRAINER_LINE_AFTER_DEFEAT = 5,
     WORLD_TOURNAMENT_TRAINER_LINE_AFTER_VICTORY = 6,
-    WBT_TRAINER_LINE_INTRODUCTION = 7,
+    WORLD_TOURNAMENT_TRAINER_LINE_INTRODUCTION = 7,
     WORLD_TOURNAMENT_TRAINER_LINE_COUNT = 8,
 };
 
-void WbtBattle_SwapPickedPokemon(WbtSystem *sys);
-void WbtBattle_ResetPicks(WbtSystem *sys);
-void WbtBattle_SetPick(WbtSystem *sys, u32 index, u8 value);
-void WbtBattle_RandomPick(WbtSystem *sys, u32 index);
-u8 WbtBattle_GetPick(WbtSystem *sys, u32 index);
-WbtPartyList *WbtBattle_CreatePartyList(FieldScriptEnv *env, WbtSystem *sys);
-void WbtBattle_ShowPartyList(WbtPartyList *work);
-void WbtBattle_ClosePartyList(WbtPartyList *work);
-void WbtBattle_FreePartyList(WbtPartyList *work);
-void WbtBattle_MakeOpponentParty(WbtSystem *sys, GameSystem *gsys, const WbtEntrant *opponent);
+void WorldTournamentBattle_SwapPickedPokemon(WbtSystem *sys);
+void WorldTournamentBattle_ResetPicks(WbtSystem *sys);
+void WorldTournamentBattle_SetPick(WbtSystem *sys, u32 index, u8 value);
+void WorldTournamentBattle_RandomPick(WbtSystem *sys, u32 index);
+u8 WorldTournamentBattle_GetPick(WbtSystem *sys, u32 index);
+WbtPartyList *WorldTournamentBattle_CreatePartyList(FieldScriptEnv *env, WbtSystem *sys);
+void WorldTournamentBattle_ShowPartyList(WbtPartyList *work);
+void WorldTournamentBattle_ClosePartyList(WbtPartyList *work);
+void WorldTournamentBattle_FreePartyList(WbtPartyList *work);
+void WorldTournamentBattle_MakeOpponentParty(WbtSystem *sys, GameSystem *gsys, const WorldTournamentEntrant *opponent);
 // The battle of the current round, which overlay 22 starts, and its end and freeing
 BtlSetup *WorldTournamentBattle_SetupBattle(WbtSystem *sys, GameSystem *gsys);
 void WorldTournamentBattle_FreeBattle(WbtSystem *sys, BtlSetup *setup);
-u8 WbtBattle_GetRoundRemaining(WbtSystem *sys, u16 round);
+u8 WorldTournamentBattle_GetRoundRemaining(WbtSystem *sys, u16 round);
 void WorldTournamentBattle_EndBattle(WbtSystem *sys, GameData *gameData, BtlSetup *setup);
 // The player's opponent in the current round
-WbtEntrant *WbtBattle_GetOpponent(WbtSystem *sys);
-u32 WbtBattle_GetOpponentFlag(WbtSystem *sys);
-u16 WbtBattle_GetOpponentObjCode(WbtSystem *sys);
+WorldTournamentEntrant *WorldTournamentBattle_GetOpponent(WbtSystem *sys);
+u32 WorldTournamentBattle_GetOpponentFlag(WbtSystem *sys);
+u16 WorldTournamentBattle_GetOpponentObjCode(WbtSystem *sys);
 // The opponent's name
-void WbtBattle_GetOpponentName(WbtSystem *sys, StrBuf *stringBuffer);
-void WbtBattle_LoadOpponentLine(WbtSystem *sys, int index, StrBuf *stringBuffer);
+void WorldTournamentBattle_GetOpponentName(WbtSystem *sys, StrBuf *stringBuffer);
+void WorldTournamentBattle_LoadOpponentLine(WbtSystem *sys, int index, StrBuf *stringBuffer);
 
 #endif // POKEBW2_TOURNAMENT_WORLD_TOURNAMENT_WORLD_TOURNAMENT_BATTLE_H

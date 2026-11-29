@@ -262,7 +262,7 @@ typedef struct {
     u32 chars;
     u32 cellAnims;
     CellActor *actor;
-    ClActorPos pos;
+    CellActorPosition pos;
     u64 startTime;
     BOOL falling;
 } CygnusIcon;
@@ -411,7 +411,7 @@ void CygnusFlow_SequenceMenu(KeySystemSequence *seq, int *state, void *work) {
         break;
     case MENU_SEQUENCE_WAIT_MENU:
         if (KeySystemMenu_UpdatePrint(wk->menu)) {
-            GFL_BGSysQueueScrLoad(0);
+            GFL_BGSystemQueueScriptLoad(0);
             (*state)++;
         }
         break;
@@ -673,18 +673,18 @@ static void CygnusFlow_SequenceShowLegend(KeySystemSequence *seq, int *state, vo
         }
         break;
     case LEGEND_SEQUENCE_PRINT:
-        GFL_SndSEPlay(SEQ_SE_SYS_50);
+        GFL_SoundSEPlay(SEQ_SE_SYS_50);
         KeySystem_CreateMessageWindowOn(wk, 2, HEAPID_KEY_SYSTEM);
-        GFL_BGSysQueueScrLoad(2);
+        GFL_BGSystemQueueScriptLoad(2);
         CygnusData_GetEntry(wk->cygnusData, CygnusData_FindLegend(wk->cygnusData, wk->timer), &type, &species);
         WordSet_LoadSpeciesName(wk->wordSet, 0, (u16)species);
         str = KeySystem_LoadFormattedString(wk->wordSet, wk->msgData, KeySystem_Text_Arrived, HEAPID_KEY_SYSTEM);
         KeySystemMessageWindow_PrintString(wk->msgWin, str, KEY_SYSTEM_MESSAGE_STREAM_NO_CURSOR);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
         (*state)++;
         break;
     case LEGEND_SEQUENCE_WAIT_SE:
-        if (!GFL_SndPlayerIsActiveAny()) {
+        if (!GFL_SoundPlayerIsActiveAny()) {
             KeySystemMessageWindow_CreateCursor(wk->msgWin);
             (*state)++;
         }
@@ -740,13 +740,13 @@ static void CygnusFlow_SequenceReceiveAll(KeySystemSequence *seq, int *state, vo
         }
         break;
     case RECEIVE_ALL_SEQUENCE_PRINT_SAVED:
-        GFL_SndSEPlay(SEQ_SE_SAVE);
+        GFL_SoundSEPlay(SEQ_SE_SAVE);
         KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_ResearchDataWrittenSaved,
                                             KEY_SYSTEM_MESSAGE_STREAM_NO_CURSOR);
         (*state)++;
         break;
     case RECEIVE_ALL_SEQUENCE_WAIT_SE:
-        if (!GFL_SndPlayerIsActiveAny()) {
+        if (!GFL_SoundPlayerIsActiveAny()) {
             KeySystemMessageWindow_CreateCursor(wk->msgWin);
             (*state)++;
         }
@@ -863,8 +863,8 @@ static BOOL CygnusFlow_MenuSceneMain(void *work) {
     BOOL messageDone = KeySystemMessageWindow_IsDone(wk->msgWin);
 
     if (titleDone && messageDone) {
-        GFL_BGSysQueueScrLoad(0);
-        GFL_BGSysQueueScrLoad(2);
+        GFL_BGSystemQueueScriptLoad(0);
+        GFL_BGSystemQueueScriptLoad(2);
         return TRUE;
     }
     return FALSE;
@@ -883,7 +883,7 @@ static BOOL CygnusFlow_MessageSceneMain(void *work) {
     KeySystemWork *wk = work;
 
     if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
-        GFL_BGSysQueueScrLoad(0);
+        GFL_BGSystemQueueScriptLoad(0);
         return TRUE;
     }
     return FALSE;
@@ -895,7 +895,7 @@ static void CygnusFlow_MessageSceneExit(void *work) {
 static void CygnusFlow_ReceiveSceneInit(void *work, HeapID heapId) {
     KeySystemWork *wk = work;
 
-    ClActor_SetVisible(KeySystemCellActor_Create(&wk->cellActor, KEY_SYSTEM_ACTOR_LOADING, heapId), TRUE);
+    CellActor_SetVisible(KeySystemCellActor_Create(&wk->cellActor, KEY_SYSTEM_ACTOR_LOADING, heapId), TRUE);
     KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MESSAGE_PRINT);
 }
 
@@ -903,7 +903,7 @@ static BOOL CygnusFlow_ReceiveSceneMain(void *work) {
     KeySystemWork *wk = work;
 
     if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
-        GFL_BGSysQueueScrLoad(0);
+        GFL_BGSystemQueueScriptLoad(0);
         return TRUE;
     }
     return FALSE;
@@ -951,40 +951,41 @@ static BOOL CygnusAppear_IsDone(CygnusAppear *appear) {
 }
 
 static void CygnusAppear_Load(CygnusAppear *appear, PartyPkm *pkm) {
-    ArcTool *arc = MakePokeGraArcHandle(appear->heapId);
-    ClActorSetup setup;
+    ArcTool *arc = MakePokemonGraphicArcHandle(appear->heapId);
+    CellActorSetup setup;
 
-    appear->palette =
-        PokeGra_LoadClActPaletteByBoxData(arc, PokeParty_ToBoxPkm(pkm), POKEGRA_DIR_FRONT, 0, 0x80, appear->heapId);
-    appear->cellAnims =
-        PokeGra_LoadClActCellAnimsByBoxData(PokeParty_ToBoxPkm(pkm), POKEGRA_DIR_FRONT, 2, 0, appear->heapId);
-    appear->chars = PokeGra_LoadClActCharsByBoxData(arc, PokeParty_ToBoxPkm(pkm), POKEGRA_DIR_FRONT, 0, appear->heapId);
-    appear->offset = CygnusAppear_GetSpriteBottom(PokeParty_ToBoxPkm(pkm), appear->heapId) - 48;
+    appear->palette = PokemonGraphic_LoadCellActorPaletteByBoxData(
+        arc, PokemonParty_ToBoxPkm(pkm), POKEMON_GRAPHIC_DIRECTION_FRONT, 0, 0x80, appear->heapId);
+    appear->cellAnims = PokemonGraphic_LoadCellActorCellAnimsByBoxData(
+        PokemonParty_ToBoxPkm(pkm), POKEMON_GRAPHIC_DIRECTION_FRONT, 2, 0, appear->heapId);
+    appear->chars = PokemonGraphic_LoadCellActorCharsByBoxData(arc, PokemonParty_ToBoxPkm(pkm),
+                                                               POKEMON_GRAPHIC_DIRECTION_FRONT, 0, appear->heapId);
+    appear->offset = CygnusAppear_GetSpriteBottom(PokemonParty_ToBoxPkm(pkm), appear->heapId) - 48;
     appear->offset = MATH_CLAMP(appear->offset, 0, 48);
     GFL_ArcToolFree(arc);
     MI_CpuCopy8((void *)(HW_OBJ_PLTT + CYGNUS_APPEAR_PALETTE * 0x20), appear->spritePalette,
                 sizeof(appear->spritePalette));
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     setup.x = 0;
     setup.y = 0;
     setup.bgPriority = 0;
     appear->actor =
-        ClActor_Create(appear->unit, appear->chars, appear->palette, appear->cellAnims, &setup, 0, appear->heapId);
-    ClActor_SetVisible(appear->actor, FALSE);
-    ClActor_SetObjMode(appear->actor, GX_OAM_MODE_XLU);
+        CellActor_Create(appear->unit, appear->chars, appear->palette, appear->cellAnims, &setup, 0, appear->heapId);
+    CellActor_SetVisible(appear->actor, FALSE);
+    CellActor_SetObjMode(appear->actor, GX_OAM_MODE_XLU);
 }
 
 static void CygnusAppear_Unload(CygnusAppear *appear) {
     if (appear->actor != NULL) {
-        ClActor_Delete(appear->actor);
+        CellActor_Delete(appear->actor);
     }
-    ClActSys_FreePltt(appear->palette);
-    ClActSys_FreeChars(appear->chars);
-    ClActSys_FreeCellAnims(appear->cellAnims);
+    CellActorSystem_FreePltt(appear->palette);
+    CellActorSystem_FreeChars(appear->chars);
+    CellActorSystem_FreeCellAnims(appear->cellAnims);
 }
 
 static void CygnusAppear_Run(CygnusAppear *appear) {
-    ClActorPos pos;
+    CellActorPosition pos;
     u32 alpha;
 
     switch (appear->state) {
@@ -1002,11 +1003,11 @@ static void CygnusAppear_Run(CygnusAppear *appear) {
         KeySystemParticle_Emit(appear->particle, 0);
         KeySystemParticle_Emit(appear->particle, 1);
         KeySystemParticle_Emit(appear->particle, 2);
-        GFL_SndSEPlay(SEQ_SE_SYS_88);
+        GFL_SoundSEPlay(SEQ_SE_SYS_88);
         break;
     case APPEAR_STATE_WAIT_FLASH:
         if (appear->timer++ > 120) {
-            GFL_SndSEPlay(SEQ_SE_SYS_89);
+            GFL_SoundSEPlay(SEQ_SE_SYS_89);
             appear->timer = 0;
             appear->state = APPEAR_STATE_SHOW;
         }
@@ -1014,8 +1015,8 @@ static void CygnusAppear_Run(CygnusAppear *appear) {
     case APPEAR_STATE_SHOW:
         pos.x = 128;
         pos.y = 118 - appear->offset;
-        ClActor_SetSurfacePos(appear->actor, &pos, 0);
-        ClActor_SetVisible(appear->actor, TRUE);
+        CellActor_SetSurfacePosition(appear->actor, &pos, 0);
+        CellActor_SetVisible(appear->actor, TRUE);
         appear->fade = 0;
         appear->state = APPEAR_STATE_FADE_IN;
         break;
@@ -1185,25 +1186,25 @@ static PartyPkm *CygnusData_CreatePokemon(const CygnusData *data, u32 index, Hea
         u32 pid = PML_GenPID(id, species, form, sex, 2, PID_RARE_NEVER);
         int badges = getBadgeCount(getTrainerCardDataBlkAddress(data->gameData));
         u8 level = sLevelsByBadges[MATH_CLAMP(badges, 0, NELEMS(sLevelsByBadges) - 1)];
-        PartyPkm *pkm = PokeParty_NewTempPkm(species, level, id, heapId);
+        PartyPkm *pkm = PokemonParty_NewTempPkm(species, level, id, heapId);
         PersonalData *personal;
 
-        PokeParty_CreatePkm(pkm, species, level, id, -1, pid);
-        PokeParty_ChangeForme(pkm, form);
-        PokeParty_SetDefaultMoves(pkm);
+        PokemonParty_CreatePkm(pkm, species, level, id, -1, pid);
+        PokemonParty_ChangeForme(pkm, form);
+        PokemonParty_SetDefaultMoves(pkm);
         personal = PML_PersonalLoad(species, form, heapId);
         if (PML_PersonalGetParam(personal, PERSONAL_ABILITY_HIDDEN)) {
-            PokeParty_SetHiddenAbil(pkm, species, form);
+            PokemonParty_SetHiddenAbil(pkm, species, form);
         }
         PML_PersonalFree(personal);
-        PokeParty_SetParam(pkm, PKM_PARAM_OT_NAME_RAW, (u32)GetPlayerName(GetGameDataPlayerInfo(data->gameData)));
-        PokeParty_SetParam(pkm, PKM_PARAM_OT_GENDER, getTrainerGender(GetGameDataPlayerInfo(data->gameData)));
-        PokeParty_SetParam(pkm, PKM_PARAM_POKEBALL, 25);
-        PokeParty_SetParam(pkm, PKM_PARAM_ORIGIN_GAME, game_version);
-        PokeParty_SetParam(pkm, PKM_PARAM_REGION, region);
-        setDreamRadarPokeMetInfo(PokeParty_GetBoxPkm(pkm));
-        PokeParty_RecalcStats(pkm);
-        if (PokeParty_GetParam(pkm, PKM_PARAM_BAD_EGG, NULL)) {
+        PokemonParty_SetParam(pkm, PKM_PARAM_OT_NAME_RAW, (u32)GetPlayerName(GetGameDataPlayerInfo(data->gameData)));
+        PokemonParty_SetParam(pkm, PKM_PARAM_OT_GENDER, getTrainerGender(GetGameDataPlayerInfo(data->gameData)));
+        PokemonParty_SetParam(pkm, PKM_PARAM_POKEBALL, 25);
+        PokemonParty_SetParam(pkm, PKM_PARAM_ORIGIN_GAME, game_version);
+        PokemonParty_SetParam(pkm, PKM_PARAM_REGION, region);
+        setDreamRadarPokemonMetInfo(PokemonParty_GetBoxPkm(pkm));
+        PokemonParty_RecalcStats(pkm);
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_BAD_EGG, NULL)) {
             GFL_HeapFree(pkm);
             return NULL;
         }
@@ -1279,11 +1280,11 @@ static void CygnusData_Receive(CygnusData *data, HeapID heapId) {
         if (pkm != NULL) {
             PlayerInfo *player = GetGameDataPlayerInfo(data->gameData);
 
-            if (PokeParty_IsSpecialTransfer(pkm, 8, player)) {
+            if (PokemonParty_IsSpecialTransfer(pkm, 8, player)) {
                 setOneShotDRObtained(getTrainerCardDataBlkAddress(data->gameData), 7, player);
             }
             addPkmToDex(pokedex, pkm);
-            BoxSaveAccessor_InsertPkm(boxes, PokeParty_GetBoxPkm(pkm));
+            BoxSaveAccessor_InsertPkm(boxes, PokemonParty_GetBoxPkm(pkm));
             GFL_HeapFree(pkm);
         }
     }
@@ -1462,7 +1463,7 @@ static void CygnusIcons_Update(CygnusIcons *icons) {
         // fallthrough
     case ICONS_STATE_FALL:
         if (CygnusIcon_Update(&icons->icons[icons->current])) {
-            GFL_SndSEPlay(SEQ_SE_MSCL_04);
+            GFL_SoundSEPlay(SEQ_SE_MSCL_04);
             icons->state++;
             icons->current++;
         }
@@ -1513,7 +1514,7 @@ static void CygnusIcon_Load(CygnusIcon *icon, CellActorUnit *unit, CygnusData *d
     int rowGap;
     int row;
     int posY;
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     MI_CpuFill8(icon, 0, sizeof(CygnusIcon));
     CygnusData_GetEntry(data, index, &type, &id);
@@ -1521,33 +1522,34 @@ static void CygnusIcon_Load(CygnusIcon *icon, CellActorUnit *unit, CygnusData *d
     case CYGNUS_ENTRY_POKEMON:
     default: {
         PartyPkm *pkm = CygnusData_CreatePokemon(data, index, heapId);
-        ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, heapId);
+        ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, heapId);
         u32 cells;
 
-        icon->palette = ClActSys_LoadPlttEx(arc, PokeIcon_GetPaletteFile(), 0, 0x80, heapId);
-        cells = PokeIcon_GetCellFile_Main();
-        icon->cellAnims = ClActSys_LoadCellAnims(arc, cells, getOBJTileMapping_MainEng(), heapId);
-        icon->chars = ClActSys_LoadChars(arc, PokeIcon_GetFileOfPkm(PokeParty_GetBoxPkm(pkm)), FALSE, 0, heapId);
-        iconPalette = PokeIcon_GetPaletteOfPkm(PokeParty_GetBoxPkm(pkm));
+        icon->palette = CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetPaletteFile(), 0, 0x80, heapId);
+        cells = PokemonIcon_GetCellFile_Main();
+        icon->cellAnims = CellActorSystem_LoadCellAnims(arc, cells, getOBJTileMapping_MainEng(), heapId);
+        icon->chars =
+            CellActorSystem_LoadChars(arc, PokemonIcon_GetFileOfPkm(PokemonParty_GetBoxPkm(pkm)), FALSE, 0, heapId);
+        iconPalette = PokemonIcon_GetPaletteOfPkm(PokemonParty_GetBoxPkm(pkm));
         GFL_ArcToolFree(arc);
         GFL_HeapFree(pkm);
         break;
     }
     case CYGNUS_ENTRY_ITEM: {
-        ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_ITEMGRA, heapId);
+        ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_ITEMGRA, heapId);
         u32 number = CygnusData_GetItemNumber(data, index - CygnusData_CountPokemon(data));
 
-        icon->palette = ClActSys_LoadPlttRange(arc, GetItemGraphicsDatID(id, ITEM_FILE_ICON_PLTT), x,
-                                               (number + 7) * 0x20, 0, 1, heapId);
-        icon->cellAnims = ClActSys_LoadCellAnims(arc, 1, x, heapId);
-        icon->chars = ClActSys_LoadChars(arc, GetItemGraphicsDatID(id, ITEM_FILE_ICON_CHAR), x, x, heapId);
+        icon->palette = CellActorSystem_LoadPlttRange(arc, GetItemGraphicsDataID(id, ITEM_FILE_ICON_PLTT), x,
+                                                      (number + 7) * 0x20, 0, 1, heapId);
+        icon->cellAnims = CellActorSystem_LoadCellAnims(arc, 1, x, heapId);
+        icon->chars = CellActorSystem_LoadChars(arc, GetItemGraphicsDataID(id, ITEM_FILE_ICON_CHAR), x, x, heapId);
         GFL_ArcToolFree(arc);
         x = 4;
         y = 8;
         break;
     }
     }
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     rowGap = 0;
     icon->pos.x = (index % 6) * 32 + 48 + x;
     row = index / 6;
@@ -1559,44 +1561,44 @@ static void CygnusIcon_Load(CygnusIcon *icon, CellActorUnit *unit, CygnusData *d
     setup.x = icon->pos.x;
     setup.y = icon->pos.y - 16;
     setup.bgPriority = 0;
-    icon->actor = ClActor_Create(unit, icon->chars, icon->palette, icon->cellAnims, &setup, 0, heapId);
-    ClActor_SetPalette(icon->actor, (u8)iconPalette, 0);
-    ClActor_SetVisible(icon->actor, FALSE);
-    ClActor_SetObjMode(icon->actor, GX_OAM_MODE_XLU);
+    icon->actor = CellActor_Create(unit, icon->chars, icon->palette, icon->cellAnims, &setup, 0, heapId);
+    CellActor_SetPalette(icon->actor, (u8)iconPalette, 0);
+    CellActor_SetVisible(icon->actor, FALSE);
+    CellActor_SetObjMode(icon->actor, GX_OAM_MODE_XLU);
 }
 
 static void CygnusIcon_Unload(CygnusIcon *icon) {
-    ClActor_Delete(icon->actor);
-    ClActSys_FreePltt(icon->palette);
-    ClActSys_FreeChars(icon->chars);
-    ClActSys_FreeCellAnims(icon->cellAnims);
+    CellActor_Delete(icon->actor);
+    CellActorSystem_FreePltt(icon->palette);
+    CellActorSystem_FreeChars(icon->chars);
+    CellActorSystem_FreeCellAnims(icon->cellAnims);
     MI_CpuFill8(icon, 0, sizeof(CygnusIcon));
 }
 
 static void CygnusIcon_Start(CygnusIcon *icon) {
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 0, 0xf, 0, 16);
-    ClActor_SetVisible(icon->actor, TRUE);
+    CellActor_SetVisible(icon->actor, TRUE);
     icon->falling = TRUE;
     icon->startTime = OS_TicksToMilliSeconds(OS_GetTick());
 }
 
 static BOOL CygnusIcon_Update(CygnusIcon *icon) {
     u64 elapsed;
-    ClActorPos pos;
+    CellActorPosition pos;
     u64 alpha;
 
     if (icon->falling) {
         elapsed = OS_TicksToMilliSeconds(OS_GetTick()) - icon->startTime;
         if (elapsed > CYGNUS_ICON_TIME) {
-            ClActor_SetSurfacePos(icon->actor, &icon->pos, 0);
-            ClActor_SetObjMode(icon->actor, GX_OAM_MODE_NORMAL);
+            CellActor_SetSurfacePosition(icon->actor, &icon->pos, 0);
+            CellActor_SetObjMode(icon->actor, GX_OAM_MODE_NORMAL);
             reg_G2_BLDCNT = 0;
             return TRUE;
         }
         pos.x = icon->pos.x;
         alpha = (elapsed * 16) / CYGNUS_ICON_TIME;
         pos.y = icon->pos.y - 16 + alpha;
-        ClActor_SetSurfacePos(icon->actor, &pos, 0);
+        CellActor_SetSurfacePosition(icon->actor, &pos, 0);
         CygnusFlow_SetBlendAlpha(alpha, 16 - alpha);
     }
     return FALSE;
@@ -1617,23 +1619,23 @@ static void CygnusFlow_FreeAppear(KeySystemWork *wk) {
 }
 
 static void CygnusFlow_HideScreen(KeySystemWork *wk, HeapID heapId) {
-    GFL_BGSysClearScr(2);
+    GFL_BGSystemClearScript(2);
     KeySystem_FreeTitleWindow(wk);
     KeySystem_FreeMessageWindow(wk);
-    LoadSysMsgBox(2, 1, 15, 0, HEAPID_KEY_SYSTEM);
+    LoadSystemMessageBox(2, 1, 15, 0, HEAPID_KEY_SYSTEM);
     KeySystemBG_StartFade(wk->bg, KEY_SYSTEM_BG_FADE_4_TO_3, 1);
 }
 
 static void CygnusFlow_ShowScreen(KeySystemWork *wk) {
-    GFL_BGSysLoadNCGRStatic(ARCID_KEY_SYSTEM, 3, 2, 0, 0, FALSE, HEAPID_KEY_SYSTEM);
+    GFL_BGSystemLoadNCGRStatic(ARCID_KEY_SYSTEM, 3, 2, 0, 0, FALSE, HEAPID_KEY_SYSTEM);
     KeySystemBG_LoadScreen(wk->bg, 2, KEY_SYSTEM_SCREEN_DREAM_RADAR_MENU);
     KeySystem_CreateMessageWindow(wk, HEAPID_KEY_SYSTEM);
     KeySystem_CreateTitleWindow(wk, 21, HEAPID_KEY_SYSTEM);
     KeySystemMessageWindow_PrintMessage(wk->titleWin, wk->msgData, KeySystem_Text_Nintendo3dsLink,
                                         KEY_SYSTEM_MESSAGE_PRINT);
     KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MESSAGE_PRINT);
-    GFL_BGSysQueueScrLoad(0);
-    GFL_BGSysQueueScrLoad(2);
+    GFL_BGSystemQueueScriptLoad(0);
+    GFL_BGSystemQueueScriptLoad(2);
     KeySystemBG_StartFade(wk->bg, KEY_SYSTEM_BG_FADE_3_TO_4, 1);
 }
 
@@ -1682,10 +1684,11 @@ static int CygnusAppear_GetSpriteBottom(BoxPkm *pkm, HeapID heapId) {
     NNSG2dCharacterData *charData;
     u32 bottom = 48;
     BOOL found = FALSE;
-    void *buffer = LoadSingleCellSpindaGraphicsByBoxData(&charData, pkm, POKEGRA_DIR_FRONT, HEAPID_TAIL(heapId));
+    void *buffer =
+        LoadSingleCellSpindaGraphicsByBoxData(&charData, pkm, POKEMON_GRAPHIC_DIRECTION_FRONT, HEAPID_TAIL(heapId));
     int tileY;
 
-    PokeGra_CellCharsToImage(charData, HEAPID_TAIL(heapId));
+    PokemonGraphic_CellCharsToImage(charData, HEAPID_TAIL(heapId));
     for (tileY = 11; tileY >= 0; tileY--) {
         int tileX;
 

@@ -25,7 +25,7 @@ void EasyChatInputViewWordWindow_MoveCursor(PMSIVWordWin *wk, u32 pos);
 void EasyChatInputViewWordWindow_StartScroll(PMSIVWordWin *wk, int vector);
 BOOL EasyChatInputViewWordWindow_WaitScroll(PMSIVWordWin *wk);
 // The scroll bar's place, and whether it is shown
-BOOL EasyChatInputViewWordWindow_GetScrollBarPosition(PMSIVWordWin *wk, ClActorPos *pos);
+BOOL EasyChatInputViewWordWindow_GetScrollBarPosition(PMSIVWordWin *wk, CellActorPosition *pos);
 void EasyChatInputViewWordWindow_SetScrollBar(PMSIVWordWin *wk, u32 top, u32 scrollMax);
 void EasyChatInputViewWordWindow_SetScrollBarY(PMSIVWordWin *wk, u32 y);
 // The line the scroll bar points at

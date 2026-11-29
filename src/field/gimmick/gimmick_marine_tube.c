@@ -156,7 +156,7 @@ static void MarineTube_PlaceModels(MarineTubeWork *work) {
     };
     VecFx32 posA;
     VecFx32 posB;
-    VecFx32 posC;
+    VecFx32 positionC;
 
     LoadFieldExpandObjData(work->expObj, &sSceneSetup, 0);
     posA = positions[3];
@@ -166,10 +166,10 @@ static void MarineTube_PlaceModels(MarineTubeWork *work) {
     MarineTube_InitModel(work->expObj, 2, 1, posA);
     MarineTube_InitModel(work->expObj, 3, 1, posB);
     MarineTube_InitModel(work->expObj, 4, 2, posA);
-    posC = positions[4];
-    MarineTube_InitModel(work->expObj, 5, 1, posC);
+    positionC = positions[4];
+    MarineTube_InitModel(work->expObj, 5, 1, positionC);
     MarineTube_InitModel(work->expObj, 6, 1, posB);
-    MarineTube_InitModel(work->expObj, 7, 2, posC);
+    MarineTube_InitModel(work->expObj, 7, 2, positionC);
     MarineTube_InitModel(work->expObj, 8, 2, posB);
     MarineTube_InitModel(work->expObj, 9, 1, posA);
     MarineTube_InitModel(work->expObj, 10, 1, posB);
@@ -200,10 +200,10 @@ static void MarineTube_InitModel(FieldExpObjSystem *expObj, u16 model, int animC
     FieldExpObj_SetActorCulling(expObj, 0, model, 0);
     FieldExpObj_SetActorHidden(expObj, 0, model, TRUE);
     for (i = 0; i < animCount; i++) {
-        anm = FieldExpObj_GetAnmInfo(expObj, 0, model, i);
-        FieldExpObjAnm_SetLooped(anm, TRUE);
-        FieldExpObjAnm_SetPaused(anm, TRUE);
-        FieldExpObj_SetAnm(expObj, 0, model, i, FALSE);
+        anm = FieldExpObj_GetAnimInfo(expObj, 0, model, i);
+        FieldExpObjAnim_SetLooped(anm, TRUE);
+        FieldExpObjAnim_SetPaused(anm, TRUE);
+        FieldExpObj_SetAnim(expObj, 0, model, i, FALSE);
     }
 }
 
@@ -215,10 +215,10 @@ static void MarineTube_ShowModel(FieldExpObjSystem *expObj, u16 model) {
 
     FieldExpObj_SetActorHidden(expObj, 0, model, FALSE);
     for (i = 0; i < animCount; i++) {
-        anm = FieldExpObj_GetAnmInfo(expObj, 0, model, i);
-        FieldExpObj_SetAnm(expObj, 0, model, i, TRUE);
-        FieldExpObjAnm_SetLooped(anm, TRUE);
-        FieldExpObjAnm_SetPaused(anm, FALSE);
+        anm = FieldExpObj_GetAnimInfo(expObj, 0, model, i);
+        FieldExpObj_SetAnim(expObj, 0, model, i, TRUE);
+        FieldExpObjAnim_SetLooped(anm, TRUE);
+        FieldExpObjAnim_SetPaused(anm, FALSE);
     }
 }
 
@@ -249,7 +249,7 @@ static void MarineTube_LoadFrames(MarineTubeWork *work) {
     for (i = 0; i < MODEL_COUNT; i++) {
         animCount = sAnimationCounts[i];
         for (j = 0; j < animCount; j++) {
-            FieldExpObj_SetAnmFrame(expObj, 0, i, j, state->frames[i + j]);
+            FieldExpObj_SetAnimFrame(expObj, 0, i, j, state->frames[i + j]);
         }
     }
 }

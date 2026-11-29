@@ -80,7 +80,7 @@ int WorldTrade_Demo_Init(WorldTradeWork *wk, int seq) {
         break;
     }
 
-    QueueGameProc(wk->procManager, OVERLAY_POKEMONTRADE, procs, wk->subProcParam);
+    QueueGameProc(wk->procManager, OVERLAY_POKEMON_TRADE, procs, wk->subProcParam);
     wk->subprocFlag = 1;
     wk->subLcdBgKeep = 0;
     return WT_SEQUENCE_FADEIN;
@@ -101,7 +101,7 @@ int WorldTrade_Demo_Main(WorldTradeWork *wk, int seq) {
             u32 method;
 
             pkm = Demo_GetTradePokemon(wk, wk->subProcessMode);
-            PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
+            PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
             species =
                 CheckEvolveSpecies(NULL, pkm, 1, (u32)wk->sentPokemon,
                                    GameData_GetSeason(GSYS_GetGameData(wk->param->gsys)), &method, HEAPID_WORLDTRADE);
@@ -115,8 +115,8 @@ int WorldTrade_Demo_Main(WorldTradeWork *wk, int seq) {
                 MI_CpuFill8(wk->subProcParam, 0, sizeof(EvolutionDemoParam));
                 evolution = wk->subProcParam;
                 evolution->gameData = GSYS_GetGameData(wk->param->gsys);
-                evolution->party = PokeParty_Create(HEAPID_WORLDTRADE);
-                PokeParty_AddPkm(evolution->party, pkm);
+                evolution->party = PokemonParty_Create(HEAPID_WORLDTRADE);
+                PokemonParty_AddPkm(evolution->party, pkm);
                 evolution->species = species;
                 evolution->partyIndex = 0;
                 evolution->method = method;
@@ -139,9 +139,10 @@ int WorldTrade_Demo_Main(WorldTradeWork *wk, int seq) {
             pkm = Demo_GetTradePokemon(wk, wk->subProcessMode);
             sent = WorldTrade_AllocPartyPkm(HEAPID_WORLDTRADE);
             WorldTradeData_GetPkm(wk->param->worldtrade_data, sent);
-            if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) != PokeParty_GetParam(sent, PKM_PARAM_SPECIES, NULL) ||
-                PokeParty_GetParam(pkm, PKM_PARAM_PID, NULL) != PokeParty_GetParam(sent, PKM_PARAM_PID, NULL)) {
-                PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
+            if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) !=
+                    PokemonParty_GetParam(sent, PKM_PARAM_SPECIES, NULL) ||
+                PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL) != PokemonParty_GetParam(sent, PKM_PARAM_PID, NULL)) {
+                PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
                 species = 0;
                 if (wk->checkEvolution) {
                     wk->checkEvolution = FALSE;
@@ -159,8 +160,8 @@ int WorldTrade_Demo_Main(WorldTradeWork *wk, int seq) {
                     MI_CpuFill8(wk->subProcParam, 0, sizeof(EvolutionDemoParam));
                     evolution = wk->subProcParam;
                     evolution->gameData = GSYS_GetGameData(wk->param->gsys);
-                    evolution->party = PokeParty_Create(HEAPID_WORLDTRADE);
-                    PokeParty_AddPkm(evolution->party, pkm);
+                    evolution->party = PokemonParty_Create(HEAPID_WORLDTRADE);
+                    PokemonParty_AddPkm(evolution->party, pkm);
                     evolution->species = species;
                     evolution->partyIndex = 0;
                     evolution->method = method;
@@ -193,8 +194,8 @@ int WorldTrade_Demo_Main(WorldTradeWork *wk, int seq) {
 
             evolution = wk->subProcParam;
             pkm = Demo_GetTradePokemon(wk, wk->subProcessMode);
-            copyPartyPkm(PokeParty_GetPkm(evolution->party, 0), pkm);
-            PokeParty_SetParam(pkm, PKM_PARAM_HAPPINESS, 70);
+            copyPartyPkm(PokemonParty_GetPkm(evolution->party, 0), pkm);
+            PokemonParty_SetParam(pkm, PKM_PARAM_HAPPINESS, 70);
             GFL_HeapFree(evolution->party);
             GFL_HeapFree(wk->subProcParam);
             wk->subProcParam = NULL;
@@ -252,8 +253,8 @@ static PartyPkm *Demo_GetTradePokemon(WorldTradeWork *wk, int mode) {
         return (PartyPkm *)wk->uploadPokemonData.postData;
     }
     // "The mode passed is wrong"
-    GFL_ASSERT_MSG(FALSE,
-                   "\x93\x6e\x82\xb7\x83\x82\x81\x5b\x83\x68\x82\xf0\x8a\xd4\x88\xe1\x82\xc1\x82\xc4\x82\xa2\x82\xe9");
+    GFL_ASSERT_MESSAGE(
+        FALSE, "\x93\x6e\x82\xb7\x83\x82\x81\x5b\x83\x68\x82\xf0\x8a\xd4\x88\xe1\x82\xc1\x82\xc4\x82\xa2\x82\xe9");
     return NULL;
 }
 
@@ -261,13 +262,13 @@ static void Demo_StoreTradedPokemon(WorldTradeWork *wk) {
     PartyPkm *pkm = Demo_GetTradePokemon(wk, wk->subProcessMode);
 
     if (wk->evoPokemonInfo.boxNumber == BOX_TRAY_PARTY) {
-        WorldTrade_CopyPartyPkm(pkm, PokeParty_GetPkm(wk->param->myparty, wk->evoPokemonInfo.pos));
+        WorldTrade_CopyPartyPkm(pkm, PokemonParty_GetPkm(wk->param->myparty, wk->evoPokemonInfo.pos));
     } else {
         int box = 0;
         int slot = 0;
 
         BoxSaveAccessor_ClearPkm(wk->param->mybox, wk->evoPokemonInfo.boxNumber, wk->evoPokemonInfo.pos);
         BoxSaveAccessor_GetNextFreeBoxSlot(wk->param->mybox, &box, &slot);
-        BoxSaveAccessor_InsertPkmCore(wk->param->mybox, box, PokeParty_ToBoxPkm(pkm));
+        BoxSaveAccessor_InsertPkmCore(wk->param->mybox, box, PokemonParty_ToBoxPkm(pkm));
     }
 }

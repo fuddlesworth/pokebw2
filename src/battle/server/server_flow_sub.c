@@ -97,7 +97,7 @@ u8 CollectMoveTargets(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlow
     u8 count;
     BattleMon *first;
 
-    style = BtlSetup_GetBattleStyle(flow->mainModule);
+    style = BattleSetup_GetBattleStyle(flow->mainModule);
     redirect = BATTLE_MONID_NONE;
     if (!param->flags.reflected) {
         redirect = ServerEvent_DecideMoveTarget(flow, mon, param);
@@ -503,7 +503,7 @@ void AddExpAndEVs(BtlServerFlow *flow, BattleParty *party, BattleMon *defeated, 
     baseExp = CalculationBaseExpGain(defeated, setup->levelDiff);
     numberMons = GetNumberMonsInParty(party);
     numberExpShare = 0;
-    if (BtlSetup_GetBattleType(flow->mainModule) == BTL_TYPE_TRAINER) {
+    if (BattleSetup_GetBattleType(flow->mainModule) == BTL_TYPE_TRAINER) {
         baseExp = baseExp * 15 / 10;
     }
     for (i = 0; i < 6; i++) {
@@ -568,7 +568,8 @@ void AddExpAndEVs(BtlServerFlow *flow, BattleParty *party, BattleMon *defeated, 
             // A traded mon gets half again as much, or 1.7 times from a game in another language
             if (!IsTrainerOT(pkm, player)) {
                 entry->exp = fixed_round(
-                    entry->exp, PokeParty_GetParam(pkm, 0xc, NULL) != TrainerInfo_GetRegion(player) ? 0x1b33 : 0x1800);
+                    entry->exp,
+                    PokemonParty_GetParam(pkm, 0xc, NULL) != TrainerInfo_GetRegion(player) ? 0x1b33 : 0x1800);
                 entry->boosted = TRUE;
             }
             if (GetBattleMonHeldItem(mon) == ITEM_LUCKY_EGG) {
@@ -621,8 +622,8 @@ static const BattleFlowEVParam sEVParams[6] = {
     { PERSONAL_EV_ATTACK, PKM_PARAM_EV_ATTACK, ITEM_POWER_BRACER },
     { PERSONAL_EV_DEFENSE, PKM_PARAM_EV_DEFENSE, ITEM_POWER_BELT },
     { PERSONAL_EV_SPEED, PKM_PARAM_EV_SPEED, ITEM_POWER_ANKLET },
-    { PERSONAL_EV_SP_ATTACK, PKM_PARAM_EV_SP_ATTACK, ITEM_POWER_LENS },
-    { PERSONAL_EV_SP_DEFENSE, PKM_PARAM_EV_SP_DEFENSE, ITEM_POWER_BAND },
+    { PERSONAL_EV_SPECIAL_ATTACK, PKM_PARAM_EV_SP_ATTACK, ITEM_POWER_LENS },
+    { PERSONAL_EV_SPECIAL_DEFENSE, PKM_PARAM_EV_SP_DEFENSE, ITEM_POWER_BAND },
 };
 
 // clang-format on
@@ -666,8 +667,8 @@ static void AddEVs(BattleMon *mon, BattleMon *defeated, BattleFlowExpEntry *entr
         }
     }
     pkm = GetSrcData(mon);
-    wasEncrypted = PokeParty_DecryptPkm(pkm);
-    if (PokeParty_GetParam(pkm, 0x97, NULL)) {
+    wasEncrypted = PokemonParty_DecryptPkm(pkm);
+    if (PokemonParty_GetParam(pkm, 0x97, NULL)) {
         for (i = 0; i < 6; i++) {
             evs[i] *= 2;
         }
@@ -675,11 +676,11 @@ static void AddEVs(BattleMon *mon, BattleMon *defeated, BattleFlowExpEntry *entr
     for (i = 0; i < 6; i++) {
         if (evs[i] != 0) {
             field = sEVParams[i].field;
-            total = evs[i] + PokeParty_GetParam(pkm, field, NULL);
+            total = evs[i] + PokemonParty_GetParam(pkm, field, NULL);
             if (total > 255) {
                 total = 255;
             }
-            PokeParty_SetParam(pkm, field, total);
+            PokemonParty_SetParam(pkm, field, total);
             switch (i) {
             case BATTLE_EV_HP:
                 entry->hp = evs[i];
@@ -694,15 +695,15 @@ static void AddEVs(BattleMon *mon, BattleMon *defeated, BattleFlowExpEntry *entr
                 entry->speed = evs[i];
                 break;
             case BATTLE_EV_SPECIAL_ATTACK:
-                entry->spAttack = evs[i];
+                entry->specialAttack = evs[i];
                 break;
             case BATTLE_EV_SPECIAL_DEFENSE:
-                entry->spDefense = evs[i];
+                entry->specialDefense = evs[i];
                 break;
             }
         }
     }
-    PokeParty_EncryptPkm(pkm, wasEncrypted);
+    PokemonParty_EncryptPkm(pkm, wasEncrypted);
 }
 
 // An effect of the items a trainer uses from the bag, which applies to the items whose data has the parameter, or to
@@ -774,7 +775,7 @@ u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) 
     clientId = GetClientIDFromMonID(GetMonID(mon));
     target = NULL;
     placed = 0;
-    if (slot != BTL_SLOT_NONE) {
+    if (slot != BATTLE_SLOT_NONE) {
         party = GetPartyData(flow->pokemonCon, clientId);
         numberOut = GetClientBattlerCount(flow->mainModule, clientId);
         target = BattleParty_GetMon(party, slot);
@@ -784,8 +785,8 @@ u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) 
             placed = BAG_ITEM_PLACEMENT_PARTY;
         }
         placement = placed;
-        if (BtlSetup_GetBattleStyle(flow->mainModule) == BTL_STYLE_ROTATION && placement == BAG_ITEM_PLACEMENT_PARTY &&
-            slot < 3) {
+        if (BattleSetup_GetBattleStyle(flow->mainModule) == BTL_STYLE_ROTATION &&
+            placement == BAG_ITEM_PLACEMENT_PARTY && slot < 3) {
             placement = BAG_ITEM_PLACEMENT_ROTATION_BACK;
         }
     }
@@ -797,7 +798,7 @@ u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) 
             }
             return FALSE;
         }
-        if (ItemGetParam(item, ITEM_PARAM_BATTLE_FUNC) == ITEM_BATTLE_FUNC_ESCAPE) {
+        if (ItemGetParam(item, ITEM_PARAM_BATTLE_FUNCTION) == ITEM_BATTLE_FUNCTION_ESCAPE) {
             BattleClient_SubItem(flow->mainModule, clientId, item);
             return TRUE;
         }
@@ -905,7 +906,7 @@ static BOOL ThrowBall(BtlServerFlow *flow, BattleMon *mon, u16 item) {
             break;
         }
     }
-    if (BtlSetup_GetBattleType(flow->mainModule) == BTL_TYPE_WILD) {
+    if (BattleSetup_GetBattleType(flow->mainModule) == BTL_TYPE_WILD) {
         if (targetPos != BATTLE_POSITION_NONE) {
             caught = CheckBallCapture(flow, mon, target, item, &shakes, &critical);
             if (caught) {
@@ -946,7 +947,7 @@ static BOOL CheckBallCapture(BtlServerFlow *flow, BattleMon *mon, BattleMon *tar
     maxHP = GetBattleMonStat(target, BATTLEMON_MAX_HP) * 3;
     base = maxHP - GetBattleMonStat(target, BATTLEMON_HP) * 2;
     rate = FX32_CONST(base);
-    if (BtlSetup_IsBattleType(flow->mainModule, BTL_SETUP_FLAG_DARK_GRASS)) {
+    if (BattleSetup_IsBattleType(flow->mainModule, BATTLE_SETUP_FLAG_DARK_GRASS)) {
         rate = FX_MUL(rate, GetDarkGrassCaptureMod(flow));
     }
     species = GetBattleMonSpecies(target);
@@ -1018,7 +1019,7 @@ static fx32 GetBallCaptureMod(BtlServerFlow *flow, BattleMon *mon, BattleMon *ta
         }
         break;
     case ITEM_DIVE_BALL:
-        if (BtlSetup_IsBattleType(flow->mainModule, BTL_SETUP_FLAG_FISHING)) {
+        if (BattleSetup_IsBattleType(flow->mainModule, BATTLE_SETUP_FLAG_FISHING)) {
             return FX32_CONST(3.5);
         }
         // Terrain 6 is the water of a fishing battle
@@ -1231,7 +1232,7 @@ static BOOL BagItemDireHit(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 va
     return FALSE;
 }
 
-// The amount of PokeParty_AddPP that restores all of a move's PP (src/pml/pml_pokemon_recover.c)
+// The amount of PokemonParty_AddPP that restores all of a move's PP (src/pml/pml_pokemon_recover.c)
 #define PP_RESTORE_ALL 127
 
 // An Ether restores the PP of one move
@@ -1732,7 +1733,7 @@ s32 CheckScriptedBattleRules(BtlMainModule *mainModule, BtlPokeCon *pokemonCon) 
     return 0;
 }
 
-// The battle's result for the player: BTL_RESULT_DEFEAT, VICTORY or DRAW
+// The battle's result for the player: BATTLE_RESULT_DEFEAT, VICTORY or DRAW
 u32 CalculationBattleResult(BtlServerFlow *flow) {
     u8 alive[2];
     u8 total[2];
@@ -1760,33 +1761,33 @@ u32 CalculationBattleResult(BtlServerFlow *flow) {
         side = GetClientSide(flow->mainModule, GetPlayerClientID(flow->mainModule));
         otherSide = side ^ 1;
         if (alive[side] == 0 && alive[otherSide] != 0) {
-            return BTL_RESULT_DEFEAT;
+            return BATTLE_RESULT_DEFEAT;
         }
         if (alive[otherSide] == 0 && alive[side] != 0) {
-            return BTL_RESULT_VICTORY;
+            return BATTLE_RESULT_VICTORY;
         }
         if (!BattleMain_IsCommTrainerBattle(flow->mainModule)) {
-            return BTL_RESULT_DRAW;
+            return BATTLE_RESULT_DRAW;
         }
         if (alive[0] == 0) {
             monId = BattleFaintRecord_GetLastFainted(&flow->faintRecord);
             if (monId != BATTLE_MONID_NONE) {
                 monSide = GetSideFromMonID(monId);
                 if (monSide == side) {
-                    return BTL_RESULT_VICTORY;
+                    return BATTLE_RESULT_VICTORY;
                 }
-                return BTL_RESULT_DEFEAT;
+                return BATTLE_RESULT_DEFEAT;
             }
-            return BTL_RESULT_DRAW;
+            return BATTLE_RESULT_DRAW;
         }
         return JudgeByRemainingMons(flow, alive, total, side);
     }
     outcome = CheckScriptedBattleRules(flow->mainModule, flow->pokemonCon);
     flow->scriptedRulesOutcome = -outcome;
     if (outcome > 0) {
-        return BTL_RESULT_VICTORY;
+        return BATTLE_RESULT_VICTORY;
     }
-    return BTL_RESULT_DEFEAT;
+    return BATTLE_RESULT_DEFEAT;
 }
 
 // When both sides are still standing: the side with more mons left wins, then the one with more HP left
@@ -1802,27 +1803,27 @@ static u32 JudgeByRemainingMons(BtlServerFlow *flow, const u8 *alive, const u8 *
     if (down0 != down1) {
         winner = down0 >= down1 ? 1 : 0;
         if (winner == side) {
-            return BTL_RESULT_VICTORY;
+            return BATTLE_RESULT_VICTORY;
         }
-        return BTL_RESULT_DEFEAT;
+        return BATTLE_RESULT_DEFEAT;
     }
     GetSideHP(flow, &hp[0], &percent[0], 0);
     GetSideHP(flow, &hp[1], &percent[1], 1);
     if (percent[0] != percent[1]) {
         winner = percent[0] > percent[1] ? 0 : 1;
         if (winner == side) {
-            return BTL_RESULT_VICTORY;
+            return BATTLE_RESULT_VICTORY;
         }
-        return BTL_RESULT_DEFEAT;
+        return BATTLE_RESULT_DEFEAT;
     }
     if (hp[0] != hp[1]) {
         winner = hp[0] > hp[1] ? 0 : 1;
         if (winner == side) {
-            return BTL_RESULT_VICTORY;
+            return BATTLE_RESULT_VICTORY;
         }
-        return BTL_RESULT_DEFEAT;
+        return BATTLE_RESULT_DEFEAT;
     }
-    return BTL_RESULT_DRAW;
+    return BATTLE_RESULT_DRAW;
 }
 
 // The HP a side has left, in total and in percent of its max

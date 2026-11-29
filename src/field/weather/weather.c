@@ -69,7 +69,7 @@ static const Field3DBgInit WEATHER_BG_SETUPS[2] = {
     { 0x100, 0xc0, FX32_CONST(88), 0 },
 };
 
-static const ClActSurfaceSetup WEATHER_SURFACE_SETUP = { 0, 0, 0x100, 0xc0, 0, 1 };
+static const CellActorSurfaceSetup WEATHER_SURFACE_SETUP = { 0, 0, 0x100, 0xc0, 0, 1 };
 
 static const WeatherOverlay WEATHER_OVERLAYS[WEATHER_MAX] = {
     { &SUNNY_WEATHER, OVERLAY_ID(74) },        { &FLAKE_WEATHER, OVERLAY_ID(75) },
@@ -103,12 +103,12 @@ FieldWeather *FieldWeather_Create(FieldCamera *camera, FieldLight *light, FieldF
     weather->next = WEATHER_NONE;
     weather->pending = WEATHER_NONE;
     weather->overlayId = -1;
-    weather->actUnit = ClActUnit_Create(0x40, 8, heapId);
-    renderer = ClActRenderer_Create(&WEATHER_SURFACE_SETUP, 1, heapId);
+    weather->actUnit = CellActorUnit_Create(0x40, 8, heapId);
+    renderer = CellActorRenderer_Create(&WEATHER_SURFACE_SETUP, 1, heapId);
     weather->renderer = renderer;
-    ClActUnit_SetRenderer(weather->actUnit, renderer);
-    ClActUnit_SetVisibleAnimOnly(weather->actUnit, TRUE);
-    ClActUnit_SetSharedParams(weather->actUnit, TRUE);
+    CellActorUnit_SetRenderer(weather->actUnit, renderer);
+    CellActorUnit_SetVisibleAnimOnly(weather->actUnit, TRUE);
+    CellActorUnit_SetSharedParams(weather->actUnit, TRUE);
     for (i = 0; i < 2; i++) {
         weather->tasks[i] = WeatherTask_Create(weather->actUnit, camera, light, fog, fogControl, weather->layers, sound,
                                                season, heapId);
@@ -125,8 +125,8 @@ void FieldWeather_Delete(FieldWeather *weather) {
         WeatherTask_Delete(weather->tasks[i]);
     }
     FieldWeather_UnloadOverlay(weather);
-    ClActRenderer_Delete(weather->renderer);
-    ClActUnit_Delete(weather->actUnit);
+    CellActorRenderer_Delete(weather->renderer);
+    CellActorUnit_Delete(weather->actUnit);
     for (i = 0; i < 2; i++) {
         Field3DBG_DeleteBillboard(weather->layers[i]);
     }

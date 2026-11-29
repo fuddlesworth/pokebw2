@@ -139,9 +139,9 @@ static BOOL MonolithRecord_Init(GameProc *proc, u32 *state, void *param, void *w
             }
         }
         if (printing == FALSE) {
-            GFL_BGSysSetBGEnabled(MONOLITH_RECORD_BG_TEXT, TRUE);
-            GFL_BGSysSetBGEnabled(MONOLITH_RECORD_BG, TRUE);
-            GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+            GFL_BGSystemSetBGEnabled(MONOLITH_RECORD_BG_TEXT, TRUE);
+            GFL_BGSystemSetBGEnabled(MONOLITH_RECORD_BG, TRUE);
+            GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
             return TRUE;
         }
         break;
@@ -172,7 +172,7 @@ static BOOL MonolithRecord_Main(GameProc *proc, u32 *state, void *param, void *w
             } else {
                 GCTX_HIDSetUsingTouch(TRUE);
             }
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             (*state)++;
         }
         break;
@@ -194,7 +194,7 @@ static BOOL MonolithRecord_Exit(GameProc *proc, u32 *state, void *param, void *w
     if (PrintQueue_IsEmpty(screen->work->printQueue) == FALSE) {
         return FALSE;
     }
-    GFL_BGSysSetEnabledBGsB(GX_PLANEMASK_BG3);
+    GFL_BGSystemSetEnabledBGsB(GX_PLANEMASK_BG3);
     MonolithRecord_DeleteReturnButton(rw);
     MonolithRecord_FreeWindows(rw);
     MonolithRecord_ReleaseBGs();
@@ -203,60 +203,62 @@ static BOOL MonolithRecord_Exit(GameProc *proc, u32 *state, void *param, void *w
 }
 
 static void MonolithRecord_CreateBGs(void) {
-    GFL_BGSysCreateBG(MONOLITH_RECORD_BG_TEXT, &sMonolithRecordBGSetups[0], BGMODE_TEXT);
-    GFL_BGSysCreateBG(MONOLITH_RECORD_BG, &sMonolithRecordBGSetups[1], BGMODE_TEXT);
-    GFL_BGSysFillScrArea(MONOLITH_RECORD_BG_TEXT, 0, 0, 0, 32, 32, 17);
-    GFL_BGSysFillScrArea(MONOLITH_RECORD_BG, 0, 0, 0, 32, 32, 17);
+    GFL_BGSystemCreateBG(MONOLITH_RECORD_BG_TEXT, &sMonolithRecordBGSetups[0], BGMODE_TEXT);
+    GFL_BGSystemCreateBG(MONOLITH_RECORD_BG, &sMonolithRecordBGSetups[1], BGMODE_TEXT);
+    GFL_BGSystemFillScriptArea(MONOLITH_RECORD_BG_TEXT, 0, 0, 0, 32, 32, 17);
+    GFL_BGSystemFillScriptArea(MONOLITH_RECORD_BG, 0, 0, 0, 32, 32, 17);
 }
 
 static void MonolithRecord_ReleaseBGs(void) {
-    GFL_BGSysSetBGEnabled(MONOLITH_RECORD_BG_TEXT, FALSE);
-    GFL_BGSysSetBGEnabled(MONOLITH_RECORD_BG, FALSE);
-    GFL_BGSysReleaseBG(MONOLITH_RECORD_BG_TEXT);
-    GFL_BGSysReleaseBG(MONOLITH_RECORD_BG);
+    GFL_BGSystemSetBGEnabled(MONOLITH_RECORD_BG_TEXT, FALSE);
+    GFL_BGSystemSetBGEnabled(MONOLITH_RECORD_BG, FALSE);
+    GFL_BGSystemReleaseBG(MONOLITH_RECORD_BG_TEXT);
+    GFL_BGSystemReleaseBG(MONOLITH_RECORD_BG);
 }
 
 static void MonolithRecord_LoadScreen(MonolithWork *wk) {
-    loadBGScrToVramByFileNoReserveNegAlign(wk->arc, 5, MONOLITH_RECORD_BG, 0, 0, TRUE, HEAPID_MONOLITH);
-    GFL_BGSysLoadScr(MONOLITH_RECORD_BG);
-    GFL_BGSysLoadScr(MONOLITH_RECORD_BG_TEXT);
+    loadBGScreenToVramByFileNoReserveNegAlign(wk->arc, 5, MONOLITH_RECORD_BG, 0, 0, TRUE, HEAPID_MONOLITH);
+    GFL_BGSystemLoadScript(MONOLITH_RECORD_BG);
+    GFL_BGSystemLoadScript(MONOLITH_RECORD_BG_TEXT);
 }
 
 static void MonolithRecord_CreateWindows(MonolithWork *wk, MonolithRecordWork *rw) {
     int i;
 
-    rw->windows[MONOLITH_RECORD_WINDOW_TITLE] = BmpWin_CreateDynamic(MONOLITH_RECORD_BG_TEXT, 2, 0, 30, 3, 13, TRUE);
-    BmpWin_FlushChar(rw->windows[MONOLITH_RECORD_WINDOW_TITLE]);
-    BmpWin_FlushMap(rw->windows[MONOLITH_RECORD_WINDOW_TITLE]);
-    rw->windows[MONOLITH_RECORD_WINDOW_HOSTED] = BmpWin_CreateDynamic(MONOLITH_RECORD_BG_TEXT, 2, 5, 30, 2, 13, TRUE);
-    BmpWin_FlushChar(rw->windows[MONOLITH_RECORD_WINDOW_HOSTED]);
-    BmpWin_FlushMap(rw->windows[MONOLITH_RECORD_WINDOW_HOSTED]);
-    rw->windows[MONOLITH_RECORD_WINDOW_JOINED] = BmpWin_CreateDynamic(MONOLITH_RECORD_BG_TEXT, 2, 7, 30, 2, 13, TRUE);
-    BmpWin_FlushChar(rw->windows[MONOLITH_RECORD_WINDOW_JOINED]);
-    BmpWin_FlushMap(rw->windows[MONOLITH_RECORD_WINDOW_JOINED]);
+    rw->windows[MONOLITH_RECORD_WINDOW_TITLE] = BmpWindow_CreateDynamic(MONOLITH_RECORD_BG_TEXT, 2, 0, 30, 3, 13, TRUE);
+    BmpWindow_FlushChar(rw->windows[MONOLITH_RECORD_WINDOW_TITLE]);
+    BmpWindow_FlushMap(rw->windows[MONOLITH_RECORD_WINDOW_TITLE]);
+    rw->windows[MONOLITH_RECORD_WINDOW_HOSTED] =
+        BmpWindow_CreateDynamic(MONOLITH_RECORD_BG_TEXT, 2, 5, 30, 2, 13, TRUE);
+    BmpWindow_FlushChar(rw->windows[MONOLITH_RECORD_WINDOW_HOSTED]);
+    BmpWindow_FlushMap(rw->windows[MONOLITH_RECORD_WINDOW_HOSTED]);
+    rw->windows[MONOLITH_RECORD_WINDOW_JOINED] =
+        BmpWindow_CreateDynamic(MONOLITH_RECORD_BG_TEXT, 2, 7, 30, 2, 13, TRUE);
+    BmpWindow_FlushChar(rw->windows[MONOLITH_RECORD_WINDOW_JOINED]);
+    BmpWindow_FlushMap(rw->windows[MONOLITH_RECORD_WINDOW_JOINED]);
     rw->windows[MONOLITH_RECORD_WINDOW_COMPLETED] =
-        BmpWin_CreateDynamic(MONOLITH_RECORD_BG_TEXT, 2, 9, 30, 4, 13, TRUE);
-    BmpWin_FlushChar(rw->windows[MONOLITH_RECORD_WINDOW_COMPLETED]);
-    BmpWin_FlushMap(rw->windows[MONOLITH_RECORD_WINDOW_COMPLETED]);
+        BmpWindow_CreateDynamic(MONOLITH_RECORD_BG_TEXT, 2, 9, 30, 4, 13, TRUE);
+    BmpWindow_FlushChar(rw->windows[MONOLITH_RECORD_WINDOW_COMPLETED]);
+    BmpWindow_FlushMap(rw->windows[MONOLITH_RECORD_WINDOW_COMPLETED]);
     rw->windows[MONOLITH_RECORD_WINDOW_MOST_PARTICIPANTS] =
-        BmpWin_CreateDynamic(MONOLITH_RECORD_BG_TEXT, 2, 14, 30, 2, 13, TRUE);
-    BmpWin_FlushChar(rw->windows[MONOLITH_RECORD_WINDOW_MOST_PARTICIPANTS]);
-    BmpWin_FlushMap(rw->windows[MONOLITH_RECORD_WINDOW_MOST_PARTICIPANTS]);
+        BmpWindow_CreateDynamic(MONOLITH_RECORD_BG_TEXT, 2, 14, 30, 2, 13, TRUE);
+    BmpWindow_FlushChar(rw->windows[MONOLITH_RECORD_WINDOW_MOST_PARTICIPANTS]);
+    BmpWindow_FlushMap(rw->windows[MONOLITH_RECORD_WINDOW_MOST_PARTICIPANTS]);
     rw->windows[MONOLITH_RECORD_WINDOW_TOP_SCORES] =
-        BmpWin_CreateDynamic(MONOLITH_RECORD_BG_TEXT, 2, 16, 30, 2, 13, TRUE);
-    BmpWin_FlushChar(rw->windows[MONOLITH_RECORD_WINDOW_TOP_SCORES]);
-    BmpWin_FlushMap(rw->windows[MONOLITH_RECORD_WINDOW_TOP_SCORES]);
+        BmpWindow_CreateDynamic(MONOLITH_RECORD_BG_TEXT, 2, 16, 30, 2, 13, TRUE);
+    BmpWindow_FlushChar(rw->windows[MONOLITH_RECORD_WINDOW_TOP_SCORES]);
+    BmpWindow_FlushMap(rw->windows[MONOLITH_RECORD_WINDOW_TOP_SCORES]);
     for (i = 0; i < MONOLITH_RECORD_WINDOW_COUNT; i++) {
         PrintWindow_Init(&rw->prints[i], rw->windows[i]);
     }
-    GFL_BGSysLoadScr(MONOLITH_RECORD_BG_TEXT);
+    GFL_BGSystemLoadScript(MONOLITH_RECORD_BG_TEXT);
 }
 
 static void MonolithRecord_FreeWindows(MonolithRecordWork *rw) {
     int i;
 
     for (i = 0; i < MONOLITH_RECORD_WINDOW_COUNT; i++) {
-        BmpWin_Free(rw->windows[i]);
+        BmpWindow_Free(rw->windows[i]);
     }
 }
 
@@ -268,60 +270,60 @@ static void MonolithRecord_Draw(MonolithScreenParam *screen, MonolithWork *wk, M
     u16 width;
 
     MonolithTool_GetPlayerInfo(screen);
-    records = FestRecords_GetFromSave(GameData_GetSaveControl(GSYS_GetGameData(screen->param->gsys)));
+    records = FunfestRecords_GetFromSave(GameData_GetSaveControl(GSYS_GetGameData(screen->param->gsys)));
     MonolithTool_GetLevels(screen);
-    str = GFL_StrBufCreate(256, HEAPID_MONOLITH);
-    expanded = GFL_StrBufCreate(256, HEAPID_MONOLITH);
-    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 4, str);
+    str = GFL_StringBufCreate(256, HEAPID_MONOLITH);
+    expanded = GFL_StringBufCreate(256, HEAPID_MONOLITH);
+    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 4, str);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_TITLE], wk->printQueue, 0, 4, str, wk->font);
-    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 12, str);
+    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 12, str);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_HOSTED], wk->printQueue, 0, 0, str, wk->font);
-    value = FestRecords_GetHosted(records);
-    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 17, str);
+    value = FunfestRecords_GetHosted(records);
+    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 17, str);
     WordSetNumber(wk->wordSet, 0, value, 4, 0, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, expanded, str);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, expanded, str);
     width = MonolithRecord_GetAlignOffset(expanded, wk->font, MONOLITH_ALIGN_RIGHT);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_HOSTED], wk->printQueue,
                              MONOLITH_RECORD_VALUE_RIGHT - width, 0, expanded, wk->font);
-    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 13, str);
+    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 13, str);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_JOINED], wk->printQueue, 0, 0, str, wk->font);
-    value = FestRecords_GetJoined(records);
-    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 18, str);
+    value = FunfestRecords_GetJoined(records);
+    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 18, str);
     WordSetNumber(wk->wordSet, 0, value, 4, 0, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, expanded, str);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, expanded, str);
     width = MonolithRecord_GetAlignOffset(expanded, wk->font, MONOLITH_ALIGN_RIGHT);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_JOINED], wk->printQueue,
                              MONOLITH_RECORD_VALUE_RIGHT - width, 0, expanded, wk->font);
-    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 11, str);
+    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 11, str);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_COMPLETED], wk->printQueue, 0, 0, str, wk->font);
-    value = FestRecords_GetCompleted(records);
-    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 16, str);
+    value = FunfestRecords_GetCompleted(records);
+    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 16, str);
     WordSetNumber(wk->wordSet, 0, value, 4, 0, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, expanded, str);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, expanded, str);
     width = MonolithRecord_GetAlignOffset(expanded, wk->font, MONOLITH_ALIGN_RIGHT);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_COMPLETED], wk->printQueue,
                              MONOLITH_RECORD_VALUE_RIGHT - width, 0, expanded, wk->font);
-    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 14, str);
+    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 14, str);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_MOST_PARTICIPANTS], wk->printQueue, 0, 0, str,
                              wk->font);
-    value = FestRecords_GetMostParticipants(records);
-    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 19, str);
+    value = FunfestRecords_GetMostParticipants(records);
+    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 19, str);
     WordSetNumber(wk->wordSet, 0, value, 4, 0, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, expanded, str);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, expanded, str);
     width = MonolithRecord_GetAlignOffset(expanded, wk->font, MONOLITH_ALIGN_RIGHT);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_MOST_PARTICIPANTS], wk->printQueue,
                              MONOLITH_RECORD_VALUE_RIGHT - width, 0, expanded, wk->font);
-    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 15, str);
+    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 15, str);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_TOP_SCORES], wk->printQueue, 0, 0, str, wk->font);
-    value = FestRecords_GetTopScores(records);
-    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 20, str);
+    value = FunfestRecords_GetTopScores(records);
+    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 20, str);
     WordSetNumber(wk->wordSet, 0, value, 4, 0, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, expanded, str);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, expanded, str);
     width = MonolithRecord_GetAlignOffset(expanded, wk->font, MONOLITH_ALIGN_RIGHT);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_TOP_SCORES], wk->printQueue,
                              MONOLITH_RECORD_VALUE_RIGHT - width, 0, expanded, wk->font);
-    GFL_StrBufFree(str);
-    GFL_StrBufFree(expanded);
+    GFL_StringBufFree(str);
+    GFL_StringBufFree(expanded);
 }
 
 static void MonolithRecord_CreateReturnButton(MonolithScreenParam *screen, MonolithRecordWork *rw) {

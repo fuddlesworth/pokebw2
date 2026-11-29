@@ -40,18 +40,18 @@ const FieldAsyncProcDef UNDERWATER_EFFECT_PROC = {
 static void UnderwaterEffect_Init(FieldAsyncProc *proc, Field *field, void *data) {
     UnderwaterEffectWork *work = data;
     HeapID heapId = Field_GetHeapID(field);
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_UNDERWATER_EFFECT, HEAPID_TAIL(heapId));
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_UNDERWATER_EFFECT, HEAPID_TAIL(heapId));
     int i;
 
     for (i = 0; i < 7; i++) {
-        work->resources[i] = GFL_G3DSysReadArcToolResource(arc, sArchiveFileIds[i]);
-        if (GFL_G3DResCheckType(work->resources[i], G3D_RES_CHECK_TEX)) {
-            GFL_G3DResUploadTexData(work->resources[i]);
+        work->resources[i] = GFL_G3DSystemReadArcToolResource(arc, sArchiveFileIds[i]);
+        if (GFL_G3DResourceCheckType(work->resources[i], G3D_RESOURCE_CHECK_TEX)) {
+            GFL_G3DResourceUploadTexData(work->resources[i]);
         }
     }
     for (i = 0; i < 3; i++) {
         u32 index = sModelResourceIds[i];
-        if (GFL_G3DResCheckType(work->resources[index], G3D_RES_CHECK_TEX)) {
+        if (GFL_G3DResourceCheckType(work->resources[index], G3D_RESOURCE_CHECK_TEX)) {
             work->models[i] = GFL_G3DMdlCreate(work->resources[index], 0, work->resources[index]);
         } else {
             work->models[i] = GFL_G3DMdlCreate(work->resources[index], 0, NULL);
@@ -59,16 +59,16 @@ static void UnderwaterEffect_Init(FieldAsyncProc *proc, Field *field, void *data
     }
     for (i = 0; i < 4; i++) {
         work->animations[i] =
-            GFL_G3DAnmCreate(work->models[sAnimationModelIds[i]], work->resources[sAnimationResourceIds[i]], 0);
+            GFL_G3DAnimCreate(work->models[sAnimationModelIds[i]], work->resources[sAnimationResourceIds[i]], 0);
     }
     for (i = 0; i < 3; i++) {
         work->actors[i] = GFL_G3DActorCreate(work->models[i], work->animations, 4);
     }
-    GFL_G3DActorBindAnm(work->actors[0], 0);
-    GFL_G3DActorBindAnm(work->actors[0], 3);
-    GFL_G3DActorBindAnm(work->actors[1], 1);
-    GFL_G3DActorBindAnm(work->actors[2], 2);
-    GFL_G3DSysSetSwapBufferParams(1, 1);
+    GFL_G3DActorBindAnim(work->actors[0], 0);
+    GFL_G3DActorBindAnim(work->actors[0], 3);
+    GFL_G3DActorBindAnim(work->actors[1], 1);
+    GFL_G3DActorBindAnim(work->actors[2], 2);
+    GFL_G3DSystemSetSwapBufferParams(1, 1);
     GFL_ArcToolFree(arc);
 }
 
@@ -79,31 +79,31 @@ static void UnderwaterEffect_Free(FieldAsyncProc *proc, Field *field, void *data
         GFL_G3DActorFree(work->actors[i]);
     }
     for (i = 0; i < 4; i++) {
-        GFL_G3DAnmFree(work->animations[i]);
+        GFL_G3DAnimFree(work->animations[i]);
     }
     for (i = 0; i < 3; i++) {
         GFL_G3DMdlFree(work->models[i]);
     }
     for (i = 0; i < 7; i++) {
-        if (GFL_G3DResCheckType(work->resources[i], G3D_RES_CHECK_TEX)) {
-            GFL_G3DResFreeTexData(work->resources[i]);
+        if (GFL_G3DResourceCheckType(work->resources[i], G3D_RESOURCE_CHECK_TEX)) {
+            GFL_G3DResourceFreeTexData(work->resources[i]);
         }
-        GFL_G3DResFree(work->resources[i]);
+        GFL_G3DResourceFree(work->resources[i]);
     }
 }
 
 static void UnderwaterEffect_Update(FieldAsyncProc *proc, Field *field, void *data) {
     UnderwaterEffectWork *work = data;
-    GFL_G3DActorStepAnmFrameLoop(work->actors[0], 0, 0x1000);
-    GFL_G3DActorStepAnmFrameLoop(work->actors[0], 3, 0x1000);
-    GFL_G3DActorStepAnmFrameLoop(work->actors[1], 1, 0x1000);
-    GFL_G3DActorStepAnmFrameLoop(work->actors[2], 2, 0x1000);
-    GFL_G3DSysSetSwapBufferParams(1, 1);
+    GFL_G3DActorStepAnimFrameLoop(work->actors[0], 0, 0x1000);
+    GFL_G3DActorStepAnimFrameLoop(work->actors[0], 3, 0x1000);
+    GFL_G3DActorStepAnimFrameLoop(work->actors[1], 1, 0x1000);
+    GFL_G3DActorStepAnimFrameLoop(work->actors[2], 2, 0x1000);
+    GFL_G3DSystemSetSwapBufferParams(1, 1);
 }
 
 static void UnderwaterEffect_Draw(FieldAsyncProc *proc, Field *field, void *data) {
     UnderwaterEffectWork *work = data;
-    GFL_G3DSysDrawObj(work->actors[0], &sUnderwaterMatrix);
-    GFL_G3DSysDrawObj(work->actors[1], &sUnderwaterMatrix);
-    GFL_G3DSysDrawObj(work->actors[2], &sUnderwaterMatrix);
+    GFL_G3DSystemDrawObj(work->actors[0], &sUnderwaterMatrix);
+    GFL_G3DSystemDrawObj(work->actors[1], &sUnderwaterMatrix);
+    GFL_G3DSystemDrawObj(work->actors[2], &sUnderwaterMatrix);
 }

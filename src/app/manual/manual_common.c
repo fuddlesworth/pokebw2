@@ -34,10 +34,12 @@ ManualCommon *ManualCommon_Create(GameData *gameData, HeapID heapId) {
     common->titleQueue = PrintQueue_CreateDefault(common->heapId);
     common->queue = PrintQueue_CreateDefault(common->heapId);
     common->touchBarQueue = PrintQueue_CreateDefault(common->heapId);
-    common->messageSystem = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MANUAL_MENU, common->heapId);
-    common->messageManual = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MANUAL_TOPICS, common->heapId);
-    common->arc = GFL_ArcSysCreateFileHandle(ARCID_MANUAL, common->heapId);
-    common->imageArc = GFL_ArcSysCreateFileHandle(ARCID_MANUAL_IMAGE, common->heapId);
+    common->messageSystem =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MANUAL_MENU, common->heapId);
+    common->messageManual =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MANUAL_TOPICS, common->heapId);
+    common->arc = GFL_ArcSystemCreateFileHandle(ARCID_MANUAL, common->heapId);
+    common->imageArc = GFL_ArcSystemCreateFileHandle(ARCID_MANUAL_IMAGE, common->heapId);
     GFL_G2DIOLoadNCLR(ARCID_FONT, 5, PALTYPE_SUB_BG, 0, 2 * 0x20, 0x20, common->heapId);
     common->data = ManualData_Create(common->arc, common->heapId);
     ManualCommon_InitBG(common);
@@ -54,8 +56,8 @@ void ManualCommon_Free(ManualCommon *common) {
     ManualData_Free(common->data);
     GFL_ArcToolFree(common->arc);
     GFL_ArcToolFree(common->imageArc);
-    GFL_MsgDataFree(common->messageSystem);
-    GFL_MsgDataFree(common->messageManual);
+    GFL_MessageDataFree(common->messageSystem);
+    GFL_MessageDataFree(common->messageManual);
     PrintQueue_Clear(common->titleQueue);
     PrintQueue_Free(common->titleQueue);
     PrintQueue_Clear(common->queue);
@@ -96,7 +98,7 @@ static void ManualCommon_InitBG(ManualCommon *common) {
     G2_SetBG2ControlDCBmp(GX_BG_SCRSIZE_DCBMP_256x256, GX_BG_AREAOVER_XLU, GX_BG_BMPSCRBASE_0x00000);
     G2_SetBG2Priority(0);
     G2_BG0Mosaic(FALSE);
-    GFL_BGSysSetBGEnabled(2, TRUE);
+    GFL_BGSystemSetBGEnabled(2, TRUE);
 }
 
 static void ManualCommon_FreeBG(ManualCommon *common) {

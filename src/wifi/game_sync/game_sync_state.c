@@ -144,7 +144,7 @@ struct GameSyncWork {
     NHttpRap *http;
     GSyncDisp *disp;
     GSyncMessage *msg;
-    AppTaskMenu *yesNo;
+    AppTaskMenu *yesNumber;
     EventGameSync *param;
     BoxSaveAccessor *boxes;
     SaveControl *save;
@@ -472,9 +472,9 @@ static void GameSync_StateWaitLevelUp(GameSyncWork *wk) {
         wk->wait--;
         if (wk->wait <= 0) {
             if (wk->wait == 0) {
-                GFL_SndBGMPop();
-                GFL_SndBGMSetPaused(FALSE);
-                GFL_SndBGMFadeIn(6);
+                GFL_SoundBGMPop();
+                GFL_SoundBGMSetPaused(FALSE);
+                GFL_SoundBGMFadeIn(6);
             }
             if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed()) {
                 GameSync_ChangeState(wk, GameSync_StateShowDownloads, 539);
@@ -493,9 +493,9 @@ static void GameSync_StateWaitReceived(GameSyncWork *wk) {
         GameSyncMessage_ClearInfo(wk->msg);
         GameSyncMessage_FormatPokemonNumber(wk->msg, GameSyncMenu_Text_HasGainedLevelS, wk->levels, wk->pkm);
         GameSyncMessage_PrintLoaded(wk->msg, FALSE);
-        GFL_SndBGMSetPaused(TRUE);
-        GFL_SndBGMPush();
-        GFL_SndBGMPlay(SEQ_ME_LVUP, SND_CHANNEL_MASK_ALL);
+        GFL_SoundBGMSetPaused(TRUE);
+        GFL_SoundBGMPush();
+        GFL_SoundBGMPlay(SEQ_ME_LVUP, SND_CHANNEL_MASK_ALL);
         wk->wait = 180;
         GameSync_ChangeState(wk, GameSync_StateWaitLevelUp, 562);
     }
@@ -518,12 +518,12 @@ static void GameSync_ReceivePokemon(GameSyncWork *wk) {
         wk->pkm = NULL;
     }
     if (BoxSaveAccessor_GetNextFreeBoxSlot(wk->boxes, &wk->boxTray, &wk->boxPos)) {
-        PartyPkm *pkm = GFL_HeapAllocate(wk->heapId, PokeParty_GetPkmRawSize(), TRUE, "gsync_state.c", 597);
-        u32 size = PokeParty_GetPkmRawSize();
+        PartyPkm *pkm = GFL_HeapAllocate(wk->heapId, PokemonParty_GetPkmRawSize(), TRUE, "gsync_state.c", 597);
+        u32 size = PokemonParty_GetPkmRawSize();
 
         MI_CpuCopy8(DreamWorldSave_GetPkm(dreamWorld), pkm, size);
         if (wk->levels != 0) {
-            int level = PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+            int level = PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
 
             if (level == 100) {
                 wk->levels = 0;
@@ -536,7 +536,7 @@ static void GameSync_ReceivePokemon(GameSyncWork *wk) {
             }
             setLevel(pkm, level);
         }
-        BoxSaveAccessor_InsertPkm(wk->boxes, PokeParty_ToBoxPkm(pkm));
+        BoxSaveAccessor_InsertPkm(wk->boxes, PokemonParty_ToBoxPkm(pkm));
         wk->pkm = pkm;
         DreamWorldSave_SetPokemonAsleep(dreamWorld, FALSE);
         DreamWorldSave_SetLastResultID(dreamWorld, wk->resultId);
@@ -545,7 +545,7 @@ static void GameSync_ReceivePokemon(GameSyncWork *wk) {
 }
 
 static void GameSync_StateWaitReceiveSave(GameSyncWork *wk) {
-    ClActorCallback callback;
+    CellActorCallback callback;
 
     getDreamWorldStuffAddress(wk->save);
     if (GameData_UpdateSave(wk->gameData) == SAVE_RESULT_OK) {
@@ -560,14 +560,14 @@ static void GameSync_StateWaitReceiveSave(GameSyncWork *wk) {
         GameSyncDisplay_SetActorSequence(wk->disp, 6, 7);
         GameSyncDisplay_SetActorSequence(wk->disp, 0, 1);
         GameSyncDisplay_DeleteActor(wk->disp, 13);
-        callback.type = CLACT_CALLBACK_LAST_FRAME;
+        callback.type = CELL_ACTOR_CALLBACK_LAST_FRAME;
         callback.param = (u32)wk;
         callback.func = GameSync_OnPokemonAnimEnd;
         GameSyncDisplay_SetActorCallback(wk->disp, 0, &callback);
         GameSyncDisplay_StartFade(wk->disp, FALSE);
-        GameSyncDisplay_CreatePokemonIcon(wk->disp, PokeParty_GetBoxPkm(wk->pkm), CLACT_SURFACE_MAIN);
+        GameSyncDisplay_CreatePokemonIcon(wk->disp, PokemonParty_GetBoxPkm(wk->pkm), CELL_ACTOR_SURFACE_MAIN);
         GameSyncDisplay_PokemonIconSequence1(wk->disp);
-        GFL_SndSEPlay(SEQ_SE_SYS_25);
+        GFL_SoundSEPlay(SEQ_SE_SYS_25);
         GameSync_ChangeState(wk, GameSync_StateWaitReceived, 686);
     }
 }
@@ -720,7 +720,7 @@ static void GameSync_StatePokedexDownloaded(GameSyncWork *wk) {
 }
 
 static void GameSync_StateWaitMusicalImport(GameSyncWork *wk) {
-    if (MusicalDist_WriteStep(wk->musical)) {
+    if (MusicalDistribution_WriteStep(wk->musical)) {
         wk->busy = FALSE;
         wk->musical = NULL;
         GameSync_ChangeState(wk, GameSync_StateCleanupDownload, 939);
@@ -748,7 +748,7 @@ static void GameSync_MusicalDownloaded(GameSyncWork *wk, int size) {
         return;
     }
     wk->busy = TRUE;
-    wk->musical = MusicalDist_StartWrite(wk->gameData, buffer, size, wk->heapId);
+    wk->musical = MusicalDistribution_StartWrite(wk->gameData, buffer, size, wk->heapId);
     GameSync_ChangeState(wk, GameSync_StateWaitMusicalImport, 968);
 }
 
@@ -957,7 +957,7 @@ static void GameSync_AddForestPokemon(GameSyncWork *wk, DreamWorldSave *dreamWor
     u8 forestActorType = actorType;
 
     if (species != SPECIES_NONE && species <= SPECIES_GENESECT) {
-        TPokeData *data = LoadTPokeData(wk->heapId);
+        TPokeData *data = LoadWalkingPokemonData(wk->heapId);
         int kind = SYMBOL_KIND_FREE_SMALL;
         u8 sanitized = PML_PkmSanitizeForme(species, form);
         u32 sexRatio = PML_PersonalGetParamSingle(species, sanitized, PERSONAL_SEX_RATIO);
@@ -985,10 +985,10 @@ static void GameSync_AddForestPokemon(GameSyncWork *wk, DreamWorldSave *dreamWor
         if (forestActorType > 8) {
             forestActorType = 0;
         }
-        if (GetFieldPokemonActorLUTIndex_(data, species, sex, modelForm) != TPOKE_INDEX_NONE) {
+        if (GetFieldPokemonActorLUTIndex_(data, species, sex, modelForm) != WALKING_POKEMON_INDEX_NONE) {
             SymbolSave_AddPokemon(getAreaNPCData(wk->save), species, move, sex, modelForm, forestActorType, kind);
         }
-        FreeTPokeData(data);
+        FreeWalkingPokemonData(data);
     }
 }
 
@@ -1149,7 +1149,7 @@ static void GameSync_StateWake(GameSyncWork *wk) {
     GameSyncDisplay_CreateActor(wk->disp, 0);
     GameSyncDisplay_CreateActor(wk->disp, 12);
     GameSyncDisplay_CreateActor(wk->disp, 13);
-    GFL_SndSEPlay(SEQ_SE_SYS_24);
+    GFL_SoundSEPlay(SEQ_SE_SYS_24);
     GameSync_ChangeState(wk, GameSync_StateWaitWakeMessage, 1523);
 }
 
@@ -1184,11 +1184,11 @@ static void GameSync_StateNoRoom(GameSyncWork *wk) {
 // Whether to wake the Pokémon, with the sound of its sleep
 static void GameSync_StateWakeAnswer(GameSyncWork *wk) {
     if (wk->seTimer % 110 == 0) {
-        GFL_SndSEPlay(SEQ_SE_SYS_26);
+        GFL_SoundSEPlay(SEQ_SE_SYS_26);
     }
     wk->seTimer++;
-    if (AppTaskMenu_IsFlashFinished(wk->yesNo)) {
-        if (AppTaskMenu_GetCursorPos(wk->yesNo) == 0) {
+    if (AppTaskMenu_IsFlashFinished(wk->yesNumber)) {
+        if (AppTaskMenu_GetCursorPosition(wk->yesNumber) == 0) {
             if (!BoxSaveAccessor_GetNextFreeBoxSlot(wk->boxes, &wk->boxTray, &wk->boxPos)) {
                 GameSync_ChangeState(wk, GameSync_StateNoRoom, 1599);
             } else {
@@ -1198,19 +1198,19 @@ static void GameSync_StateWakeAnswer(GameSyncWork *wk) {
             GameSync_ChangeState(wk, GameSync_StateEnd, 1606);
         }
         GameSyncMessage_ClearMessage(wk->msg);
-        AppTaskMenu_Free(wk->yesNo);
+        AppTaskMenu_Free(wk->yesNumber);
         reg_G2S_DB_BLDCNT = 0;
-        wk->yesNo = NULL;
+        wk->yesNumber = NULL;
     }
 }
 
 static void GameSync_StateWakeAsk(GameSyncWork *wk) {
     if (wk->seTimer % 110 == 0) {
-        GFL_SndSEPlay(SEQ_SE_SYS_26);
+        GFL_SoundSEPlay(SEQ_SE_SYS_26);
     }
     wk->seTimer++;
     if (GameSyncMessage_IsPrintFinished(wk->msg)) {
-        wk->yesNo = GameSyncMessage_CreateYesNumber(wk->msg, GAME_SYNC_YESNO_POSITION_UPPER);
+        wk->yesNumber = GameSyncMessage_CreateYesNumber(wk->msg, GAME_SYNC_YESNO_POSITION_UPPER);
         GameSync_ChangeState(wk, GameSync_StateWakeAnswer, 1634);
     }
 }
@@ -1479,7 +1479,7 @@ static void GameSync_StateCheckDate(GameSyncWork *wk) {
 
 static void GameSync_StateWaitSentMessage(GameSyncWork *wk) {
     if (wk->seTimer % 110 == 0) {
-        GFL_SndSEPlay(SEQ_SE_SYS_26);
+        GFL_SoundSEPlay(SEQ_SE_SYS_26);
     }
     wk->seTimer++;
     if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed()) {
@@ -1507,7 +1507,7 @@ static void GameSync_StateSent(GameSyncWork *wk) {
     GameSyncDisplay_CreateActor(wk->disp, 0);
     GameSyncDisplay_SetActorSequence(wk->disp, 4, 6);
     GameSyncDisplay_DeleteActor(wk->disp, 13);
-    GFL_SndSEPlay(SEQ_SE_SYS_25);
+    GFL_SoundSEPlay(SEQ_SE_SYS_25);
     GameSync_ChangeState(wk, GameSync_StateWaitSentText, 2301);
 }
 
@@ -1634,7 +1634,7 @@ static void GameSync_StateSendAnimText(GameSyncWork *wk) {
         GameSyncDisplay_SetActorSequence(wk->disp, 0, 0);
         GameSyncDisplay_CreateActor(wk->disp, 12);
         GameSyncDisplay_CreateActor(wk->disp, 13);
-        GFL_SndSEPlay(SEQ_SE_SYS_24);
+        GFL_SoundSEPlay(SEQ_SE_SYS_24);
         GameSync_ChangeState(wk, GameSync_StateUpload, 2543);
     }
 }
@@ -1667,7 +1667,7 @@ static void GameSync_StateSendAnimIcon(GameSyncWork *wk) {
 }
 
 static void GameSync_StateSendShowIcon(GameSyncWork *wk) {
-    GameSyncDisplay_CreatePokemonIcon(wk->disp, PokeParty_GetBoxPkm(wk->pkm), CLACT_SURFACE_SUB);
+    GameSyncDisplay_CreatePokemonIcon(wk->disp, PokemonParty_GetBoxPkm(wk->pkm), CELL_ACTOR_SURFACE_SUB);
     wk->timer = 10;
     GameSync_ChangeState(wk, GameSync_StateSendAnimIcon, 2621);
 }
@@ -1718,8 +1718,8 @@ static void GameSync_RestoreDreamWorld(GameSyncWork *wk) {
     if (wk->pkmTaken) {
         PartyPkm *pkm = DreamWorldSave_GetPkm(dreamWorld);
 
-        BoxSaveAccessor_SetPkm(wk->boxes, wk->boxTray, wk->boxPos, PokeParty_ToBoxPkm(pkm));
-        PokeParty_ClearPkm(pkm);
+        BoxSaveAccessor_SetPkm(wk->boxes, wk->boxTray, wk->boxPos, PokemonParty_ToBoxPkm(pkm));
+        PokemonParty_ClearPkm(pkm);
         DreamWorldSave_SetPokemonAsleep(dreamWorld, FALSE);
         wk->pkmTaken = FALSE;
     }
@@ -1855,8 +1855,8 @@ static BOOL GameSync_ProcMain(GameProc *proc, u32 *state, void *param, void *wor
         func(wk);
         done = FALSE;
     }
-    if (wk->yesNo != NULL) {
-        AppTaskMenu_Update(wk->yesNo);
+    if (wk->yesNumber != NULL) {
+        AppTaskMenu_Update(wk->yesNumber);
     }
     if (wk->download != NULL) {
         GameSyncDownload_Main(wk->download);
@@ -1872,8 +1872,8 @@ static BOOL GameSync_ProcExit(GameProc *proc, u32 *state, void *param, void *wor
     if (!GFL_WipeIsFinished()) {
         return FALSE;
     }
-    if (wk->yesNo != NULL) {
-        AppTaskMenu_Free(wk->yesNo);
+    if (wk->yesNumber != NULL) {
+        AppTaskMenu_Free(wk->yesNumber);
     }
     if (wk->result != NULL) {
         GFL_HeapFree(wk->result);

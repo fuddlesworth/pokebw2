@@ -371,14 +371,14 @@ void GimmickPlasmaFrigate_CallPlayGroupASecond(GameSystem *gsys, int index) {
     PlasmaFrigateWork *work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), GIMMICK_WORK_ID);
 
     GimmickPlasmaFrigate_PlayGroupASecond(work, index);
-    GFL_SndSEPlay(SEQ_SE_SW_PLAZMASHIP_05);
+    GFL_SoundSEPlay(SEQ_SE_SW_PLAZMASHIP_05);
 }
 
 void GimmickPlasmaFrigate_CallPlayGroupBSecond(GameSystem *gsys, int index) {
     PlasmaFrigateWork *work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), GIMMICK_WORK_ID);
 
     GimmickPlasmaFrigate_PlayGroupBSecond(work, index);
-    GFL_SndSEPlay(SEQ_SE_SW_PLAZMASHIP_04);
+    GFL_SoundSEPlay(SEQ_SE_SW_PLAZMASHIP_04);
 }
 
 // Shows the panels as the saved state left them
@@ -453,10 +453,10 @@ static void GimmickPlasmaFrigate_InitPanels(PlasmaFrigateWork *work) {
 // Keeps the panels and the event variables in the save
 static void GimmickPlasmaFrigate_Save(PlasmaFrigateWork *work) {
     EventWork *eventWork = GameData_GetEventWork(GSYS_GetGameData(Field_GetGameSystem(work->field)));
-    u16 *switch0 = EventWork_GetWkPtr(eventWork, EVENT_WORK_0x4000);
-    u16 *switch1 = EventWork_GetWkPtr(eventWork, EVENT_WORK_0x4001);
-    u16 *switch2 = EventWork_GetWkPtr(eventWork, EVENT_WORK_0x4002);
-    u16 *switch3 = EventWork_GetWkPtr(eventWork, EVENT_WORK_0x4003);
+    u16 *switch0 = EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x4000);
+    u16 *switch1 = EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x4001);
+    u16 *switch2 = EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x4002);
+    u16 *switch3 = EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x4003);
     int i;
 
     GimmickPlasmaFrigate_SetSavedVar(work->state, *switch0, 0);
@@ -564,30 +564,30 @@ static void GimmickPlasmaFrigate_InitModel(FieldExpObjSystem *expObj, u16 model,
     FieldExpObj_SetActorCulling(expObj, 0, model, 1);
     FieldExpObj_SetActorHidden(expObj, 0, model, FALSE);
     for (i = 0; i < animCount; i++) {
-        anm = FieldExpObj_GetAnmInfo(expObj, 0, model, i);
-        FieldExpObjAnm_SetLooped(anm, FALSE);
-        FieldExpObjAnm_SetPaused(anm, TRUE);
-        FieldExpObj_SetAnm(expObj, 0, model, i, FALSE);
+        anm = FieldExpObj_GetAnimInfo(expObj, 0, model, i);
+        FieldExpObjAnim_SetLooped(anm, FALSE);
+        FieldExpObjAnim_SetPaused(anm, TRUE);
+        FieldExpObj_SetAnim(expObj, 0, model, i, FALSE);
     }
 }
 
 // Plays the animation from its first frame
 static void GimmickPlasmaFrigate_PlayAnimation(FieldExpObjSystem *expObj, u16 model, u16 anm, BOOL looped) {
-    FieldExpObjAnm *anmInfo = FieldExpObj_GetAnmInfo(expObj, 0, model, anm);
+    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
-    FieldExpObjAnm_SetPaused(anmInfo, FALSE);
-    FieldExpObjAnm_SetLooped(anmInfo, looped);
-    FieldExpObj_SetAnm(expObj, 0, model, anm, TRUE);
-    FieldExpObj_SetAnmFrame(expObj, 0, model, anm, 0);
+    FieldExpObjAnim_SetPaused(animInfo, FALSE);
+    FieldExpObjAnim_SetLooped(animInfo, looped);
+    FieldExpObj_SetAnim(expObj, 0, model, anm, TRUE);
+    FieldExpObj_SetAnimFrame(expObj, 0, model, anm, 0);
 }
 
 // Stops the animation at its first frame
 static void GimmickPlasmaFrigate_StopAnimation(FieldExpObjSystem *expObj, u16 model, u16 anm) {
-    FieldExpObjAnm *anmInfo = FieldExpObj_GetAnmInfo(expObj, 0, model, anm);
+    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
-    FieldExpObjAnm_SetPaused(anmInfo, TRUE);
-    FieldExpObj_SetAnm(expObj, 0, model, anm, FALSE);
-    FieldExpObj_SetAnmFrame(expObj, 0, model, anm, 0);
+    FieldExpObjAnim_SetPaused(animInfo, TRUE);
+    FieldExpObj_SetAnim(expObj, 0, model, anm, FALSE);
+    FieldExpObj_SetAnimFrame(expObj, 0, model, anm, 0);
 }
 
 // Plays animation 0 once and stops the others
@@ -598,7 +598,7 @@ static void GimmickPlasmaFrigate_PlayPanelOff(PlasmaFrigateWork *work, u16 model
 }
 
 static BOOL GimmickPlasmaFrigate_IsPanelOffDone(PlasmaFrigateWork *work, u16 model) {
-    return FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(work->expObj, 0, model, 0));
+    return FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(work->expObj, 0, model, 0));
 }
 
 // Plays animation 2 once and stops the others
@@ -609,7 +609,7 @@ static void GimmickPlasmaFrigate_PlayPanelOn(PlasmaFrigateWork *work, u16 model)
 }
 
 static BOOL GimmickPlasmaFrigate_IsPanelOnDone(PlasmaFrigateWork *work, u16 model) {
-    return FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(work->expObj, 0, model, 2));
+    return FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(work->expObj, 0, model, 2));
 }
 
 // Plays animation 1 once and stops the others
@@ -625,22 +625,22 @@ static void GimmickPlasmaFrigate_StopLit(PlasmaFrigateWork *work, u16 model) {
 
 // Puts the panel at the end of animation 0, with the others stopped
 static void GimmickPlasmaFrigate_ShowPanelOff(PlasmaFrigateWork *work, u16 model) {
-    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 0);
+    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, model, 0);
 
-    FieldExpObj_SetAnm(work->expObj, 0, model, 0, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 0, FieldExpObjAnim_GetLastFrame(anm));
+    FieldExpObj_SetAnim(work->expObj, 0, model, 0, TRUE);
+    FieldExpObj_SetAnimFrame(work->expObj, 0, model, 0, FieldExpObjAnim_GetLastFrame(anm));
     GimmickPlasmaFrigate_StopAnimation(work->expObj, model, 1);
     GimmickPlasmaFrigate_StopAnimation(work->expObj, model, 2);
 }
 
 // Puts the panel at the end of animation 2, and of animation 1 if what it goes with is on
 static void GimmickPlasmaFrigate_ShowPanelOn(PlasmaFrigateWork *work, u16 model) {
-    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 2);
+    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, model, 2);
     BOOL showLit = TRUE;
     u16 linkedModel;
 
-    FieldExpObj_SetAnm(work->expObj, 0, model, 2, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 2, FieldExpObjAnim_GetLastFrame(anm));
+    FieldExpObj_SetAnim(work->expObj, 0, model, 2, TRUE);
+    FieldExpObj_SetAnimFrame(work->expObj, 0, model, 2, FieldExpObjAnim_GetLastFrame(anm));
     if (GimmickPlasmaFrigate_IsPanelListed(model) == TRUE) {
         linkedModel = 0;
         if (GimmickPlasmaFrigate_FindLinkedModel(work, model, &linkedModel) == FALSE) {
@@ -648,9 +648,9 @@ static void GimmickPlasmaFrigate_ShowPanelOn(PlasmaFrigateWork *work, u16 model)
         }
     }
     if (showLit == TRUE) {
-        anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 1);
-        FieldExpObj_SetAnm(work->expObj, 0, model, 1, TRUE);
-        FieldExpObj_SetAnmFrame(work->expObj, 0, model, 1, FieldExpObjAnim_GetLastFrame(anm));
+        anm = FieldExpObj_GetAnimInfo(work->expObj, 0, model, 1);
+        FieldExpObj_SetAnim(work->expObj, 0, model, 1, TRUE);
+        FieldExpObj_SetAnimFrame(work->expObj, 0, model, 1, FieldExpObjAnim_GetLastFrame(anm));
     }
     GimmickPlasmaFrigate_StopAnimation(work->expObj, model, 0);
 }
@@ -672,20 +672,20 @@ static void GimmickPlasmaFrigate_PlaySecond(PlasmaFrigateWork *work, u16 index) 
 // Puts the model at the end of animation 0, with animation 1 stopped
 static void GimmickPlasmaFrigate_ShowFirstEnd(PlasmaFrigateWork *work, u16 index) {
     u16 model = index + MODEL_SWITCH;
-    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 0);
+    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, model, 0);
 
-    FieldExpObj_SetAnm(work->expObj, 0, model, 0, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 0, FieldExpObjAnim_GetLastFrame(anm));
+    FieldExpObj_SetAnim(work->expObj, 0, model, 0, TRUE);
+    FieldExpObj_SetAnimFrame(work->expObj, 0, model, 0, FieldExpObjAnim_GetLastFrame(anm));
     GimmickPlasmaFrigate_StopAnimation(work->expObj, model, 1);
 }
 
 // Puts the model at the end of animation 1, with animation 0 stopped
 static void GimmickPlasmaFrigate_ShowSecondEnd(PlasmaFrigateWork *work, u16 index) {
     u16 model = index + MODEL_SWITCH;
-    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 1);
+    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, model, 1);
 
-    FieldExpObj_SetAnm(work->expObj, 0, model, 1, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 1, FieldExpObjAnim_GetLastFrame(anm));
+    FieldExpObj_SetAnim(work->expObj, 0, model, 1, TRUE);
+    FieldExpObj_SetAnimFrame(work->expObj, 0, model, 1, FieldExpObjAnim_GetLastFrame(anm));
     GimmickPlasmaFrigate_StopAnimation(work->expObj, model, 0);
 }
 
@@ -696,10 +696,10 @@ static void GimmickPlasmaFrigate_PlayGroupASecond(PlasmaFrigateWork *work, u16 i
 
 static void GimmickPlasmaFrigate_ShowGroupASecondEnd(PlasmaFrigateWork *work, u16 index) {
     u16 model = index + MODEL_GROUP_A;
-    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 1);
+    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, model, 1);
 
-    FieldExpObj_SetAnm(work->expObj, 0, model, 1, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 1, FieldExpObjAnim_GetLastFrame(anm));
+    FieldExpObj_SetAnim(work->expObj, 0, model, 1, TRUE);
+    FieldExpObj_SetAnimFrame(work->expObj, 0, model, 1, FieldExpObjAnim_GetLastFrame(anm));
     GimmickPlasmaFrigate_StopAnimation(work->expObj, model, 0);
 }
 
@@ -720,19 +720,19 @@ static void GimmickPlasmaFrigate_PlayGroupBSecond(PlasmaFrigateWork *work, u16 i
 
 static void GimmickPlasmaFrigate_ShowGroupBFirstEnd(PlasmaFrigateWork *work, u16 index) {
     u16 model = index + MODEL_GROUP_B;
-    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 0);
+    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, model, 0);
 
-    FieldExpObj_SetAnm(work->expObj, 0, model, 0, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 0, FieldExpObjAnim_GetLastFrame(anm));
+    FieldExpObj_SetAnim(work->expObj, 0, model, 0, TRUE);
+    FieldExpObj_SetAnimFrame(work->expObj, 0, model, 0, FieldExpObjAnim_GetLastFrame(anm));
     GimmickPlasmaFrigate_StopAnimation(work->expObj, model, 1);
 }
 
 static void GimmickPlasmaFrigate_ShowGroupBSecondEnd(PlasmaFrigateWork *work, u16 index) {
     u16 model = index + MODEL_GROUP_B;
-    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 1);
+    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, model, 1);
 
-    FieldExpObj_SetAnm(work->expObj, 0, model, 1, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 1, FieldExpObjAnim_GetLastFrame(anm));
+    FieldExpObj_SetAnim(work->expObj, 0, model, 1, TRUE);
+    FieldExpObj_SetAnimFrame(work->expObj, 0, model, 1, FieldExpObjAnim_GetLastFrame(anm));
     GimmickPlasmaFrigate_StopAnimation(work->expObj, model, 0);
 }
 
@@ -790,7 +790,7 @@ static GameEventReturnCode GimmickPlasmaFrigate_SwitchEvent(GameEvent *event, u3
     case SWITCH_STEP_PRESS:
         GimmickPlasmaFrigate_PressSwitch(work, eventWork->switchIndex);
         GimmickPlasmaFrigate_ShowPressedSwitch(work, eventWork->switchIndex);
-        GFL_SndSEPlay(SEQ_SE_SW_PLAZMASHIP_04);
+        GFL_SoundSEPlay(SEQ_SE_SW_PLAZMASHIP_04);
         *state = SWITCH_STEP_WAIT_TASKS;
         break;
     case SWITCH_STEP_WAIT_TASKS:
@@ -860,7 +860,7 @@ static BOOL GimmickPlasmaFrigate_PanelOffTask(void *data) {
     switch (taskWork->state) {
     case PANEL_OFF_STEP_START:
         GimmickPlasmaFrigate_PlayPanelOff(taskWork->work, taskWork->model);
-        GFL_SndSEPlay(SEQ_SE_SW_PLAZMASHIP_07);
+        GFL_SoundSEPlay(SEQ_SE_SW_PLAZMASHIP_07);
         if (GimmickPlasmaFrigate_IsPanelListed(taskWork->model)) {
             linkedModel = 0;
             if (GimmickPlasmaFrigate_FindLinkedModel(taskWork->work, taskWork->model, &linkedModel) == TRUE) {
@@ -900,7 +900,7 @@ static BOOL GimmickPlasmaFrigate_PanelOnTask(void *data) {
     case PANEL_ON_STEP_START:
         GimmickPlasmaFrigate_PlayPanelOn(taskWork->work, taskWork->model);
         GimmickPlasmaFrigate_SpawnEffectA(taskWork->work, taskWork->model);
-        GFL_SndSEPlay(SEQ_SE_SW_PLAZMASHIP_06);
+        GFL_SoundSEPlay(SEQ_SE_SW_PLAZMASHIP_06);
         taskWork->state++;
         break;
     case PANEL_ON_STEP_WAIT:
@@ -918,7 +918,7 @@ static BOOL GimmickPlasmaFrigate_PanelOnTask(void *data) {
         }
         GimmickPlasmaFrigate_PlayPanelLit(taskWork->work, taskWork->model);
         GimmickPlasmaFrigate_SpawnEffectB(taskWork->work, taskWork->model);
-        GFL_SndSEPlay(SEQ_SE_SW_PLAZMASHIP_07);
+        GFL_SoundSEPlay(SEQ_SE_SW_PLAZMASHIP_07);
         taskWork->state++;
         break;
     case PANEL_ON_STEP_END:

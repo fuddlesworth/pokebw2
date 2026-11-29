@@ -96,7 +96,7 @@ void GimmickHumilau_ShowSplash(GameSystem *gsys, u16 x, u16 y, u16 z) {
     matrix->translation.z = z * GRID_SIZE;
     FieldExpObj_SetActorHidden(system, 0, 0, FALSE);
     GimmickHumilau_PlayActor(work->system, 0);
-    GFL_SndSEPlay(SEQ_SE_SW_SHIZUI);
+    GFL_SoundSEPlay(SEQ_SE_SW_SHIZUI);
 }
 
 GameEvent *GimmickHumilau_CreateJumpEvent(GameSystem *gsys, u16 actorId, u16 x, u16 z, u16 unused) {
@@ -149,10 +149,10 @@ static void GimmickHumilau_LoadSplash(GimmickWork *work) {
     FieldExpObj_SetActorCulling(work->system, 0, 0, 1);
     FieldExpObj_SetActorHidden(work->system, 0, 0, TRUE);
     for (i = 0; i < NELEMS(sAnimations); i++) {
-        anm = FieldExpObj_GetAnmInfo(work->system, 0, 0, i);
-        FieldExpObjAnm_SetLooped(anm, FALSE);
-        FieldExpObjAnm_SetPaused(anm, TRUE);
-        FieldExpObj_SetAnm(work->system, 0, 0, i, FALSE);
+        anm = FieldExpObj_GetAnimInfo(work->system, 0, 0, i);
+        FieldExpObjAnim_SetLooped(anm, FALSE);
+        FieldExpObjAnim_SetPaused(anm, TRUE);
+        FieldExpObj_SetAnim(work->system, 0, 0, i, FALSE);
     }
 }
 
@@ -171,11 +171,11 @@ static void GimmickHumilau_PlayActor(FieldExpObjSystem *system, u16 actor) {
 
     FieldExpObj_SetActorHidden(system, 0, actor, FALSE);
     for (i = 0; i < NELEMS(sAnimations); i++) {
-        anm = FieldExpObj_GetAnmInfo(system, 0, actor, i);
-        FieldExpObj_SetAnm(system, 0, actor, i, TRUE);
-        FieldExpObj_SetAnmFrame(system, 0, actor, i, 0);
-        FieldExpObjAnm_SetLooped(anm, FALSE);
-        FieldExpObjAnm_SetPaused(anm, FALSE);
+        anm = FieldExpObj_GetAnimInfo(system, 0, actor, i);
+        FieldExpObj_SetAnim(system, 0, actor, i, TRUE);
+        FieldExpObj_SetAnimFrame(system, 0, actor, i, 0);
+        FieldExpObjAnim_SetLooped(anm, FALSE);
+        FieldExpObjAnim_SetPaused(anm, FALSE);
     }
 }
 
@@ -201,7 +201,7 @@ static GameEventReturnCode GimmickHumilau_JumpEvent(GameEvent *event, u32 *state
         }
         break;
     case SEQUENCE_LOWER:
-        CopyActorWPos(work->actor, &pos);
+        CopyActorWPosition(work->actor, &pos);
         if (pos.y > work->end.y) {
             pos.y -= FX32_ONE;
             SetActorWPositionValue(work->actor, &pos);
@@ -209,8 +209,8 @@ static GameEventReturnCode GimmickHumilau_JumpEvent(GameEvent *event, u32 *state
             pos.y = work->end.y;
             pos.x = work->end.x;
             pos.z = work->end.z;
-            SetActorWPositionAll(work->actor, &pos, GetActorFaceDir(work->actor));
-            GFL_SndSEPlay(SEQ_SE_FLD_17);
+            SetActorWPositionAll(work->actor, &pos, GetActorFaceDirection(work->actor));
+            GFL_SoundSEPlay(SEQ_SE_FLD_17);
             return GAMEEVENT_DONE;
         }
         break;

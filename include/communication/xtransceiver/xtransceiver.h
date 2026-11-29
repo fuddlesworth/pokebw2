@@ -14,9 +14,9 @@
 // What the Xtransceiver does: play a call's script, let the player pick whom to call, or call the person whose
 // name the player learns later
 enum {
-    LOCAL_TVT_MODE_SCRIPT,
-    LOCAL_TVT_MODE_CALL,
-    LOCAL_TVT_MODE_CALL_SECRET,
+    LOCAL_XTRANSCEIVER_MODE_SCRIPT,
+    LOCAL_XTRANSCEIVER_MODE_CALL,
+    LOCAL_XTRANSCEIVER_MODE_CALL_SECRET,
 };
 
 // The Xtransceiver's parameters
@@ -24,7 +24,7 @@ struct LocalTvtParam {
     u32 mode;
     // Whether the background takes the palette of the other sex's player (LocalXtransceiverBG_Create)
     u32 swapPalette;
-    // The script of LOCAL_TVT_MODE_SCRIPT
+    // The script of LOCAL_XTRANSCEIVER_MODE_SCRIPT
     u16 scriptId;
     GameData *gameData;
     GameSystem *gsys;

@@ -54,7 +54,7 @@ static GameEventReturnCode GymIcirrus_FlipSwitchEvent(GameEvent *event, u32 *sta
 
 // The animation of a model
 static inline FieldExpObjAnm *GetAnimation(FieldExpObjSystem *expObj, u8 model, u8 animation) {
-    return FieldExpObj_GetAnmInfo(expObj, 0, model, animation);
+    return FieldExpObj_GetAnimInfo(expObj, 0, model, animation);
 }
 
 static const G3DSceneResourceSetup sResources[9] = {
@@ -111,18 +111,18 @@ void GymIcirrus_Init(Field *field) {
         matrix->translation = sFirstPositions[i];
         FieldExpObj_SetActorCulling(expObj, 0, i, 1);
         for (j = 0; j < 2; j++) {
-            anm = FieldExpObj_GetAnmInfo(expObj, 0, i, j);
-            FieldExpObjAnm_SetLooped(anm, FALSE);
-            FieldExpObjAnm_SetPaused(anm, TRUE);
+            anm = FieldExpObj_GetAnimInfo(expObj, 0, i, j);
+            FieldExpObjAnim_SetLooped(anm, FALSE);
+            FieldExpObjAnim_SetPaused(anm, TRUE);
         }
         model = i + SECOND_MODEL_OFFSET;
         matrix = FieldExpObj_GetActorMatrixPtr(expObj, 0, model);
         matrix->translation = sSecondPositions[i];
         FieldExpObj_SetActorCulling(expObj, 0, model, 1);
         for (j = 0; j < 2; j++) {
-            anm = FieldExpObj_GetAnmInfo(expObj, 0, model, j);
-            FieldExpObjAnm_SetLooped(anm, FALSE);
-            FieldExpObjAnm_SetPaused(anm, TRUE);
+            anm = FieldExpObj_GetAnimInfo(expObj, 0, model, j);
+            FieldExpObjAnim_SetLooped(anm, FALSE);
+            FieldExpObjAnim_SetPaused(anm, TRUE);
         }
         GymIcirrus_ShowSwitchState(expObj, state->flipped[i], i, TRUE);
         GymIcirrus_ShowSwitchState(expObj, state->flipped[i], i, FALSE);
@@ -210,10 +210,10 @@ static void GymIcirrus_ShowSwitchState(FieldExpObjSystem *expObj, BOOL flipped, 
     if (second != TRUE) {
         model += SECOND_MODEL_OFFSET;
     }
-    FieldExpObj_SetAnm(expObj, 0, model, playing, TRUE);
-    FieldExpObj_SetAnm(expObj, 0, model, other, FALSE);
-    FieldExpObj_SetAnmFrame(expObj, 0, model, playing, 0);
-    FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(expObj, 0, model, playing), TRUE);
+    FieldExpObj_SetAnim(expObj, 0, model, playing, TRUE);
+    FieldExpObj_SetAnim(expObj, 0, model, other, FALSE);
+    FieldExpObj_SetAnimFrame(expObj, 0, model, playing, 0);
+    FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(expObj, 0, model, playing), TRUE);
 }
 
 static BOOL GymIcirrus_IsSwitchFlipped(IcirrusGymState *state, int switchIndex) {
@@ -235,15 +235,15 @@ static GameEventReturnCode GymIcirrus_SwitchAnimEvent(GameEvent *event, u32 *sta
     switch (*state) {
     case STEP_START_ANIM:
         switchIndex = work->switchIndex;
-        FieldExpObjAnm_SetPaused(
+        FieldExpObjAnim_SetPaused(
             GetAnimation(expObj, switchIndex + SECOND_MODEL_OFFSET, GymIcirrus_IsSwitchFlipped(gymState, switchIndex)),
             FALSE);
         (*state)++;
         break;
     case STEP_WAIT_ANIM:
         switchIndex = work->switchIndex;
-        if (FieldExpObjAnm_IsPlaybackFinished(GetAnimation(expObj, switchIndex + SECOND_MODEL_OFFSET,
-                                                           GymIcirrus_IsSwitchFlipped(gymState, switchIndex)))) {
+        if (FieldExpObjAnim_IsPlaybackFinished(GetAnimation(expObj, switchIndex + SECOND_MODEL_OFFSET,
+                                                            GymIcirrus_IsSwitchFlipped(gymState, switchIndex)))) {
             if (gymState->flipped[work->switchIndex] != 0) {
                 flipped = FALSE;
             }
@@ -268,17 +268,17 @@ static GameEventReturnCode GymIcirrus_FlipSwitchEvent(GameEvent *event, u32 *sta
     switch (*state) {
     case STEP_START_ANIM:
         switchIndex = work->switchIndex;
-        FieldExpObjAnm_SetPaused(GetAnimation(expObj, switchIndex, GymIcirrus_IsSwitchFlipped(gymState, switchIndex)),
-                                 FALSE);
-        GFL_SndSEPlay(SEQ_SE_FLD_65);
+        FieldExpObjAnim_SetPaused(GetAnimation(expObj, switchIndex, GymIcirrus_IsSwitchFlipped(gymState, switchIndex)),
+                                  FALSE);
+        GFL_SoundSEPlay(SEQ_SE_FLD_65);
         (*state)++;
         break;
     case STEP_WAIT_ANIM:
         switchIndex = work->switchIndex;
-        if (FieldExpObjAnm_IsPlaybackFinished(
+        if (FieldExpObjAnim_IsPlaybackFinished(
                 GetAnimation(expObj, switchIndex, GymIcirrus_IsSwitchFlipped(gymState, switchIndex)))) {
-            GFL_SndStop();
-            GFL_SndSEPlay(SEQ_SE_FLD_95);
+            GFL_SoundStop();
+            GFL_SoundSEPlay(SEQ_SE_FLD_95);
             if (gymState->flipped[work->switchIndex] != 0) {
                 flipped = FALSE;
             }

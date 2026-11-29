@@ -74,7 +74,7 @@ static const FieldEffectTaskVTable GRASS_TASK_VTABLE = {
 // clang-format on
 
 static const BillboardActorAnimStep GRASS_ANIM_SHAKE[] = {
-    { 0, 0, 0, 3 }, { 1, 0, 0, 3 }, { 2, 0, 0, 3 }, { 3, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 0, 0, 0, 3 }, { 1, 0, 0, 3 }, { 2, 0, 0, 3 }, { 3, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep GRASS_ANIM_SHAKE_LONG[] = {
@@ -84,7 +84,7 @@ static const BillboardActorAnimStep GRASS_ANIM_SHAKE_LONG[] = {
     { 1, 0, 0, 2 },
     { 0, 0, 0, 2 },
     { 1, 0, 0, 2 },
-    { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 // Each kind's texture in each season
@@ -137,9 +137,9 @@ static void Grass_LoadTextures(FieldEffectGrass *grass) {
     request.faceHeight = 32;
     request.mode = BILLBOARD_ACTOR_LOAD_TRIM;
     for (i = 0; i < GRASS_KIND_COUNT; i++) {
-        request.texResource = GFL_G3DSysReadArcToolResource(arc, GRASS_TEXTURES[i][season]);
+        request.texResource = GFL_G3DSystemReadArcToolResource(arc, GRASS_TEXTURES[i][season]);
         FieldEffects_ApplyLuminanceTable(grass->effects, request.texResource);
-        grass->matIndices[i] = BillboardActorSys_ExecMatLoadRequests(grass->billboardActor, &request, 1);
+        grass->matIndices[i] = BillboardActorSystem_ExecMatLoadRequests(grass->billboardActor, &request, 1);
     }
 }
 
@@ -147,7 +147,7 @@ static void Grass_FreeTextures(FieldEffectGrass *grass) {
     int i;
 
     for (i = 0; i < GRASS_KIND_COUNT; i++) {
-        BillboardActorSys_FreeMaterials(grass->billboardActor, grass->matIndices[i], 1);
+        BillboardActorSystem_FreeMaterials(grass->billboardActor, grass->matIndices[i], 1);
     }
 }
 
@@ -163,8 +163,8 @@ void GrassTask_Start(FieldEffects *effects, FieldActor *actor, BOOL animate, int
         params.kind = kind;
         params.uid = GetActorUID(actor);
         params.zoneId = GetActorZoneID(actor);
-        params.gx = GetGPosX(actor);
-        params.gz = GetGPosZ(actor);
+        params.gx = GetGPositionX(actor);
+        params.gz = GetGPositionZ(actor);
         ConvGXZToVector(params.gx, params.gz, &pos);
         pos.y = GetActorPositionY(actor);
         // The step back in z is written in both branches, which sets the registers
@@ -203,15 +203,15 @@ static void GrassTask_Init(FieldEffectTask *task, void *work) {
     request.callback = NULL;
     request.callbackData = grassTask;
     billboardActor = grassTask->params.grass->billboardActor;
-    grassTask->actorIndex = BillboardActorSys_ExecActorRequests(billboardActor, 0, &request, 1, 0);
+    grassTask->actorIndex = BillboardActorSystem_ExecActorRequests(billboardActor, 0, &request, 1, 0);
     if (grassTask->actorIndex == BILLBOARD_ACTOR_NONE) {
         FieldEffects_DeleteObject(task);
         return;
     }
-    BillboardActorSys_SetActorAnims(billboardActor, grassTask->actorIndex, GRASS_KIND_ANIMS[kind], 1);
+    BillboardActorSystem_SetActorAnims(billboardActor, grassTask->actorIndex, GRASS_KIND_ANIMS[kind], 1);
     actorIndex = grassTask->actorIndex;
-    BillboardActorSys_SetActorAnim(billboardActor, actorIndex, 0);
-    BillboardActorSys_SetActorAnimating(billboardActor, actorIndex, TRUE);
+    BillboardActorSystem_SetActorAnim(billboardActor, actorIndex, 0);
+    BillboardActorSystem_SetActorAnimating(billboardActor, actorIndex, TRUE);
     if (FieldEffects_GetObjectMode(task) == FALSE) {
         grassTask->state = GRASS_STATE_SETTLE;
     }
@@ -223,7 +223,7 @@ static void GrassTask_Delete(FieldEffectTask *task, void *work) {
     BillboardActorSystem *billboardActor = grassTask->params.grass->billboardActor;
 
     if (grassTask->actorIndex != BILLBOARD_ACTOR_NONE) {
-        BillboardActorSys_DeleteActors(billboardActor, grassTask->actorIndex, 1);
+        BillboardActorSystem_DeleteActors(billboardActor, grassTask->actorIndex, 1);
     }
 }
 
@@ -243,7 +243,7 @@ static void GrassTask_Update(FieldEffectTask *task, void *work) {
                 return;
             }
         }
-        if (BillboardActorSys_GetActorLastCmd(billboardActor, grassTask->actorIndex, &cmd)) {
+        if (BillboardActorSystem_GetActorLastCommand(billboardActor, grassTask->actorIndex, &cmd)) {
             grassTask->state++;
         }
         break;
@@ -252,7 +252,8 @@ static void GrassTask_Update(FieldEffectTask *task, void *work) {
             FieldEffects_DeleteObject(task);
             return;
         }
-        BillboardActorSys_SetActorStep(billboardActor, grassTask->actorIndex, GRASS_REST_STEPS[grassTask->params.kind]);
+        BillboardActorSystem_SetActorStep(billboardActor, grassTask->actorIndex,
+                                          GRASS_REST_STEPS[grassTask->params.kind]);
         grassTask->state++;
         break;
     case GRASS_STATE_SETTLED:
@@ -275,8 +276,8 @@ static void GrassTask_Draw(FieldEffectTask *task, void *work) {
 // Whether the actor is still on the grass's tile, or standing still on its first tile
 static BOOL GrassTask_IsActorOnTile(GrassTask *grassTask) {
     FieldActor *actor = grassTask->params.actor;
-    s16 gx = GetGPosX(actor);
-    s16 gz = GetGPosZ(actor);
+    s16 gx = GetGPositionX(actor);
+    s16 gz = GetGPositionZ(actor);
     u8 endsOnLeave = GRASS_ENDS_ON_LEAVE[grassTask->params.kind];
 
     if (grassTask->params.gx != gx || grassTask->params.gz != gz) {

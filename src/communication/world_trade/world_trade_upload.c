@@ -123,11 +123,11 @@ enum {
 #ifdef BLACK2
 #define OTHER_COLOR VERSION_WHITE
 #define OTHER_COLOR_2 VERSION_WHITE2
-#define DEFAULT_NAME_MSG 0x19
+#define DEFAULT_NAME_MESSAGE 0x19
 #else
 #define OTHER_COLOR VERSION_BLACK
 #define OTHER_COLOR_2 VERSION_BLACK2
-#define DEFAULT_NAME_MSG 0x18
+#define DEFAULT_NAME_MESSAGE 0x18
 #endif
 
 // Frames to wait for the server
@@ -266,8 +266,8 @@ int WorldTrade_Upload_Init(WorldTradeWork *wk, int seq) {
     Upload_BgInit();
     WorldTrade_SubLcdBgInit(wk, 0, FALSE);
     if (wk->subProcessMode == WT_MODE_SERVER_CHECK) {
-        GFL_BGSysSetBGEnabled(4, FALSE);
-        GFL_BGSysSetBGEnabled(6, FALSE);
+        GFL_BGSystemSetBGEnabled(4, FALSE);
+        GFL_BGSystemSetBGEnabled(6, FALSE);
     }
     Upload_BgGraphicSet(wk);
     Upload_BmpWindowInit(wk);
@@ -297,11 +297,11 @@ int WorldTrade_Upload_End(WorldTradeWork *wk, int seq) {
 
 static void Upload_BgInit(void) {
     {
-        BGSysLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
-        u32 enabled = GFL_BGSysGetEnabledBGsB();
+        BGSystemLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+        u32 enabled = GFL_BGSystemGetEnabledBGsB();
 
-        GFL_BGSysSetLCDConfig(&config);
-        GFL_BGSysSetEnabledBGsB(enabled);
+        GFL_BGSystemSetLCDConfig(&config);
+        GFL_BGSystemSetEnabledBGsB(enabled);
     }
     {
         BGSetup setup = {
@@ -319,9 +319,9 @@ static void Upload_BgInit(void) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(0, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(0);
-        GFL_BGSysSetBGEnabled(0, TRUE);
+        GFL_BGSystemCreateBG(0, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(0);
+        GFL_BGSystemSetBGEnabled(0, TRUE);
     }
     {
         BGSetup setup = {
@@ -339,9 +339,9 @@ static void Upload_BgInit(void) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(1, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(1);
-        GFL_BGSysSetBGEnabled(1, TRUE);
+        GFL_BGSystemCreateBG(1, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(1);
+        GFL_BGSystemSetBGEnabled(1, TRUE);
     }
     {
         BGSetup setup = {
@@ -359,30 +359,30 @@ static void Upload_BgInit(void) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(2, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(2);
-        GFL_BGSysSetBGEnabled(2, TRUE);
+        GFL_BGSystemCreateBG(2, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(2);
+        GFL_BGSystemSetBGEnabled(2, TRUE);
     }
-    GFL_BGSysClearCharCore(0, 32, 0, HEAPID_WORLDTRADE);
-    GFL_BGSysClearCharCore(1, 32, 0, HEAPID_WORLDTRADE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemClearCharCore(0, 32, 0, HEAPID_WORLDTRADE);
+    GFL_BGSystemClearCharCore(1, 32, 0, HEAPID_WORLDTRADE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void Upload_BgExit(void) {
-    GFL_BGSysReleaseBG(2);
-    GFL_BGSysReleaseBG(1);
-    GFL_BGSysReleaseBG(0);
+    GFL_BGSystemReleaseBG(2);
+    GFL_BGSystemReleaseBG(1);
+    GFL_BGSystemReleaseBG(0);
 }
 
 static void Upload_BgGraphicSet(WorldTradeWork *wk) {
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1a0, 0x20, HEAPID_WORLDTRADE);
-    LoadSysMsgBox(0, 1, 14, 0, HEAPID_WORLDTRADE);
-    LoadSysMsgBox(0, 31, 11, 0, HEAPID_WORLDTRADE);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1a0, 0x20, HEAPID_WORLDTRADE);
+    LoadSystemMessageBox(0, 1, 14, 0, HEAPID_WORLDTRADE);
+    LoadSystemMessageBox(0, 31, 11, 0, HEAPID_WORLDTRADE);
     // The trade room only shows once the player walked in
     if (wk->demoEnd == 0) {
-        GFL_BGSysSetBGEnabled(4, FALSE);
-        GFL_BGSysSetBGEnabled(5, FALSE);
-        GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
+        GFL_BGSystemSetBGEnabled(4, FALSE);
+        GFL_BGSystemSetBGEnabled(5, FALSE);
+        GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
     }
     if (wk->oldSubProcess == WORLDTRADE_DEMO) {
         WorldTrade_SubLcdBgGraphicSet(wk);
@@ -393,25 +393,25 @@ static void Upload_BgGraphicSet(WorldTradeWork *wk) {
 static void Upload_BmpWindowInit(WorldTradeWork *wk) {
     BmpWin *win;
 
-    wk->msgWin = BmpWin_CreateDynamic(0, 2, 19, 27, 4, 13, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->msgWin), 0);
+    wk->msgWin = BmpWindow_CreateDynamic(0, 2, 19, 27, 4, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->msgWin), 0);
     win = wk->msgWin;
-    BmpWin_FlushChar(win);
-    BmpWin_FlushMap(win);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(win));
+    BmpWindow_FlushChar(win);
+    BmpWindow_FlushMap(win);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
 }
 
 static void Upload_BmpWindowDelete(WorldTradeWork *wk) {
     WorldTrade_PrintClear(&wk->print);
-    BmpWin_Free(wk->msgWin);
+    BmpWindow_Free(wk->msgWin);
 }
 
 static void Upload_InitWork(WorldTradeWork *wk) {
-    wk->talkString = GFL_StrBufCreate(180, HEAPID_WORLDTRADE);
+    wk->talkString = GFL_StringBufCreate(180, HEAPID_WORLDTRADE);
 }
 
 static void Upload_FreeWork(WorldTradeWork *wk) {
-    GFL_StrBufFree(wk->talkString);
+    GFL_StringBufFree(wk->talkString);
 }
 
 static int Upload_SubSequenceStart(WorldTradeWork *wk) {
@@ -467,8 +467,8 @@ static int Upload_SubSequenceEvilCheckStart(WorldTradeWork *wk) {
         wk->uploadPokemonData.countryCode, wk->uploadPokemonData.localCode, wk->uploadPokemonData.langCode);
     wk->evilCheck =
         NHttpRap_Create(HEAPID_WORLDTRADE, PlayerInfo_GetProfileId(wk->param->mystatus), wk->wifiLoginBuffer);
-    NHttpRap_BeginPost(wk->evilCheck, HEAPID_WORLDTRADE, PokeParty_GetPkmRawSize(), 1);
-    NHttpRap_AddPostData(wk->evilCheck, pkm, PokeParty_GetPkmRawSize());
+    NHttpRap_BeginPost(wk->evilCheck, HEAPID_WORLDTRADE, PokemonParty_GetPkmRawSize(), 1);
+    NHttpRap_AddPostData(wk->evilCheck, pkm, PokemonParty_GetPkmRawSize());
     ret = NHttpRap_SendValidate(wk->evilCheck);
     GFL_ASSERT(ret);
     ret = NHttpRap_StartRequest(wk->evilCheck) == 0;
@@ -559,18 +559,18 @@ static int Upload_SubSequenceEvilCheckResult(WorldTradeWork *wk) {
 }
 
 static int Upload_SubSequenceNameCheckStart(WorldTradeWork *wk) {
-    StrBuf *name = GFL_StrBufCreate(8, HEAPID_WORLDTRADE);
+    StrBuf *name = GFL_StringBufCreate(8, HEAPID_WORLDTRADE);
     const u16 *str;
     u32 i;
 
-    GFL_StrBufLoadFixedString(name, wk->uploadPokemonData.name, 8);
+    GFL_StringBufLoadFixedString(name, wk->uploadPokemonData.name, 8);
     MI_CpuFill8(&wk->nameCheck, 0, sizeof(WorldTradeNameCheck));
     wk->nameCheck.heapId = HEAPID_WORLDTRADE;
-    str = GFL_StrBufGetStringPtr(name);
-    for (i = 0; i < GFL_StrBufGetCharCount(name) + 1; i++) {
+    str = GFL_StringBufGetStringPtr(name);
+    for (i = 0; i < GFL_StringBufGetCharCount(name) + 1; i++) {
         u16 c = str[i];
 
-        if (c == GFL_StrBufGetTerminator()) {
+        if (c == GFL_StringBufGetTerminator()) {
             wk->nameCheck.name[i] = 0;
         } else {
             wk->nameCheck.name[i] = c;
@@ -580,7 +580,7 @@ static int Upload_SubSequenceNameCheckStart(WorldTradeWork *wk) {
     wk->nameCheck.badWordCount = 0;
     DWC_CheckProfanityExAsync(&wk->nameCheck.words, 1, NULL, 0, wk->nameCheck.result, &wk->nameCheck.badWordCount,
                               0x80);
-    GFL_StrBufFree(name);
+    GFL_StringBufFree(name);
     wk->subprocessSequence = UPLOAD_SEQUENCE_NAME_CHECK_WAIT;
     wk->timeoutCount = 0;
     return WT_SEQUENCE_MAIN;
@@ -597,18 +597,19 @@ static int Upload_SubSequenceNameCheckWait(WorldTradeWork *wk) {
         if (bad) {
             // A bad name is replaced with the version's default
             u16 *dest = wk->uploadPokemonData.name;
-            MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, HEAPID_WORLDTRADE);
-            StrBuf *str = GFL_MsgDataLoadStrbufNew(msgData, DEFAULT_NAME_MSG);
+            MsgData *msgData =
+                GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, HEAPID_WORLDTRADE);
+            StrBuf *str = GFL_MessageDataLoadStringBufferNew(msgData, DEFAULT_NAME_MESSAGE);
             const u16 *src;
             int i;
 
-            GFL_MsgDataFree(msgData);
-            src = GFL_StrBufGetStringPtr(str);
-            for (i = 0; i < 7 && i < GFL_StrBufGetCharCount(str); i++) {
+            GFL_MessageDataFree(msgData);
+            src = GFL_StringBufGetStringPtr(str);
+            for (i = 0; i < 7 && i < GFL_StringBufGetCharCount(str); i++) {
                 dest[i] = src[i];
             }
-            dest[i] = GFL_StrBufGetTerminator();
-            GFL_StrBufFree(str);
+            dest[i] = GFL_StringBufGetTerminator();
+            GFL_StringBufFree(str);
         }
         wk->subprocessSequence = wk->nameCheckNextSequence;
     } else if (wk->timeoutCount++ == UPLOAD_TIMEOUT) {
@@ -966,7 +967,7 @@ static int Upload_SubSequenceServerTradeCheckResult(WorldTradeWork *wk) {
                 PartyPkm *pkm = WorldTrade_AllocPartyPkm(HEAPID_WORLDTRADE);
 
                 WorldTradeData_GetPkm(wk->param->worldtrade_data, pkm);
-                loadPokemonNicknameToStrbuf(wk->wordSet, 0, pkm);
+                loadPokemonNicknameToStringBuffer(wk->wordSet, 0, pkm);
                 wk->errorMesNumber = 2;
                 wk->subprocessSequence = UPLOAD_SEQUENCE_TIMEOUT_SAVE;
                 Upload_DownloadPokemonDataAdd(wk, pkm, WorldTradeData_GetReturnBox(wk->param->worldtrade_data), FALSE);
@@ -982,7 +983,7 @@ static int Upload_SubSequenceServerTradeCheckResult(WorldTradeWork *wk) {
                 PartyPkm *pkm = WorldTrade_AllocPartyPkm(HEAPID_WORLDTRADE);
 
                 WorldTradeData_GetPkm(wk->param->worldtrade_data, pkm);
-                loadPokemonNicknameToStrbuf(wk->wordSet, 0, pkm);
+                loadPokemonNicknameToStringBuffer(wk->wordSet, 0, pkm);
                 wk->errorMesNumber = 3;
                 wk->subprocessSequence = UPLOAD_SEQUENCE_TIMEOUT_SAVE;
                 WorldTradeData_SetFlag(wk->param->worldtrade_data, 0);
@@ -1102,16 +1103,16 @@ static void Upload_MakeTradeExchangeInfo(WorldTradeWork *wk, PartyPkm *received,
     Misc_AddMetTrainer(getHollow_RivalData(wk->param->savedata), trData->trainerID);
 
     partner = WorldTrade_MakePartnerStatus(trData);
-    PalPadFriendList_AddPlayer(getPalPadFriendListAddress(wk->param->savedata), partner);
+    PalettePadFriendList_AddPlayer(getPalettePadFriendListAddress(wk->param->savedata), partner);
     GFL_HeapFree(partner);
 
     visitorInfo = WorldTrade_MakePartnerStatus(trData);
     MI_CpuFill8(&visitor, 0, sizeof(UnityTowerVisitor));
     PlayerInfo_Copy(visitorInfo, &visitor.info);
     visitor.sentSpecies =
-        sent != NULL ? (u16)PokeParty_GetParam(sent, PKM_PARAM_SPECIES, NULL) : (u16)trData->postSimple.characterNo;
+        sent != NULL ? (u16)PokemonParty_GetParam(sent, PKM_PARAM_SPECIES, NULL) : (u16)trData->postSimple.characterNo;
     otherColor = FALSE;
-    visitor.receivedSpecies = PokeParty_GetParam(received, PKM_PARAM_SPECIES, NULL);
+    visitor.receivedSpecies = PokemonParty_GetParam(received, PKM_PARAM_SPECIES, NULL);
     visitor.hobby = trData->hobby;
     visitor.ratingLevel = trData->ratingLevel;
     visitor.countryCount = trData->countryCount;
@@ -1122,7 +1123,7 @@ static void Upload_MakeTradeExchangeInfo(WorldTradeWork *wk, PartyPkm *received,
     avenuePartner = WorldTrade_MakePartnerStatus(trData);
     joinAvenue = SaveControl_GetJoinAvenue(wk->param->savedata);
     entry = JoinAvenueEntry_Create(HEAPID_TAIL(HEAPID_WORLDTRADE));
-    JoinAvenueEntry_Init(entry, avenuePartner, PokeParty_GetParam(received, PKM_PARAM_SPECIES, NULL), 6);
+    JoinAvenueEntry_Init(entry, avenuePartner, PokemonParty_GetParam(received, PKM_PARAM_SPECIES, NULL), 6);
     JoinAvenue_Add(joinAvenue, gameData, entry, 2);
     JoinAvenueEntry_Free(entry);
     GFL_HeapFree(avenuePartner);
@@ -1314,59 +1315,59 @@ static int Upload_SubSequenceExchangeFailedMessage(WorldTradeWork *wk) {
 }
 
 static void Upload_PrintError(WorldTradeWork *wk) {
-    int msgNo;
+    int messageNumber;
 
     switch (wk->connectErrorNumber) {
     case DPW_TR_RESULT_CROWDED:
-        msgNo = 0x9d;
+        messageNumber = 0x9d;
         break;
     case DPW_TR_RESULT_SERVER_MAINTENANCE:
-        msgNo = 0xa9;
+        messageNumber = 0xa9;
         break;
     case DPW_TR_RESULT_ALREADY_TRADED:
-        msgNo = 0xa2;
+        messageNumber = 0xa2;
         break;
     case DPW_TR_RESULT_NOT_FOUND:
-        msgNo = 0xa4;
+        messageNumber = 0xa4;
         break;
     case -5:
-        msgNo = 0xa3;
+        messageNumber = 0xa3;
         break;
     case -6:
-        msgNo = 0x1b;
+        messageNumber = 0x1b;
         break;
     case -7:
-        msgNo = 0x1c;
+        messageNumber = 0x1c;
         break;
     case -8:
-        msgNo = 0x1d;
+        messageNumber = 0x1d;
         break;
     case -9:
-        msgNo = 0x1e;
+        messageNumber = 0x1e;
         break;
     case -10:
-        msgNo = 0x1f;
+        messageNumber = 0x1f;
         break;
     case -11:
-        msgNo = 0x20;
+        messageNumber = 0x20;
         break;
     case DPW_TR_RESULT_CANCELED:
-        msgNo = 0xa0;
+        messageNumber = 0xa0;
         break;
     case DPW_TR_RESULT_ERROR:
-        msgNo = 0xa5;
+        messageNumber = 0xa5;
         break;
     case -14:
-        msgNo = 0xaa;
+        messageNumber = 0xaa;
         break;
     case -15:
-        msgNo = 0xa1;
+        messageNumber = 0xa1;
         break;
     default:
-        msgNo = 0x9f;
+        messageNumber = 0x9f;
         break;
     }
-    Enter_MessagePrint(wk, wk->messageManager, msgNo, 1, 0xf0f);
+    Enter_MessagePrint(wk, wk->messageManager, messageNumber, 1, 0xf0f);
 }
 
 static int Upload_SubSequenceErrorMessage(WorldTradeWork *wk) {
@@ -1477,7 +1478,7 @@ static int Upload_SubSequenceMessageWait(WorldTradeWork *wk) {
 
 static int Upload_SubSequenceMessageWaitButton(WorldTradeWork *wk) {
     if ((!WorldTrade_PrintIsBusy(&wk->print) && (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A)) || GFL_HIDIsTouchPressed()) {
-        GFL_SndSEPlay(SEQ_SE_MESSAGE);
+        GFL_SoundSEPlay(SEQ_SE_MESSAGE);
         wk->subprocessSequence = wk->subprocessNextSequence;
     }
     return WT_SEQUENCE_MAIN;
@@ -1496,13 +1497,13 @@ static void Upload_UploadPokemonDataDelete(WorldTradeWork *wk, BOOL keep) {
         BoxSaveAccessor_ClearPkm(wk->param->mybox, wk->boxTrayNumber, wk->boxCursorPosition);
         GFL_HeapFree(pkm);
     } else {
-        PartyPkm *pkm = PokeParty_GetPkm(wk->param->myparty, wk->boxCursorPosition);
+        PartyPkm *pkm = PokemonParty_GetPkm(wk->param->myparty, wk->boxCursorPosition);
         GameData *gameData;
 
         if (keep) {
             WorldTradeData_SetPkm(wk->param->worldtrade_data, pkm, wk->boxTrayNumber);
         }
-        PokeParty_RemovePkm(wk->param->myparty, wk->boxCursorPosition);
+        PokemonParty_RemovePkm(wk->param->myparty, wk->boxCursorPosition);
         gameData = GSYS_GetGameData(wk->param->gsys);
         checkChatotInParty(getChatterDataAddress(gameData), GameData_GetParty(gameData));
     }
@@ -1513,25 +1514,25 @@ static void Upload_UploadPokemonDataDelete(WorldTradeWork *wk, BOOL keep) {
 
 // Puts a Pokémon received in the party, or in a box when the party is full
 static void Upload_DownloadPokemonDataAdd(WorldTradeWork *wk, PartyPkm *pkm, int boxNumber, BOOL traded) {
-    PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
+    PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
     addPkmToDex(wk->param->pokedex, pkm);
     boxNumber = BOX_TRAY_PARTY;
-    if (PokeParty_GetPkmCount(wk->param->myparty) == PARTY_SIZE) {
+    if (PokemonParty_GetPkmCount(wk->param->myparty) == PARTY_SIZE) {
         boxNumber = 0;
     }
     if (traded) {
-        PokeParty_SetParam(pkm, PKM_PARAM_HAPPINESS, 70);
-        PokeParty_SetParam(pkm, PKM_PARAM_SEX,
-                           PML_UtilDerivePkmSex(PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL),
-                                                PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL),
-                                                PokeParty_GetParam(pkm, PKM_PARAM_PID, NULL)));
+        PokemonParty_SetParam(pkm, PKM_PARAM_HAPPINESS, 70);
+        PokemonParty_SetParam(pkm, PKM_PARAM_SEX,
+                              PML_UtilDerivePkmSex(PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL),
+                                                   PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL),
+                                                   PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL)));
         Upload_TradeDateUpDate(wk->param->worldtrade_data, UPLOAD_DATE_DEPOSIT_TRADE);
     }
     if (boxNumber == BOX_TRAY_PARTY) {
         int count;
 
-        PokeParty_AddPkm(wk->param->myparty, pkm);
-        count = PokeParty_GetPkmCount(wk->param->myparty);
+        PokemonParty_AddPkm(wk->param->myparty, pkm);
+        count = PokemonParty_GetPkmCount(wk->param->myparty);
         wk->evoPokemonInfo.boxNumber = BOX_TRAY_PARTY;
         wk->evoPokemonInfo.pos = count - 1;
     } else {
@@ -1549,19 +1550,19 @@ static void Upload_ExchangePokemonDataAdd(WorldTradeWork *wk, PartyPkm *pkm, Dpw
                                           int boxNumber) {
     addPkmToDex(wk->param->pokedex, pkm);
     boxNumber = BOX_TRAY_PARTY;
-    if (PokeParty_GetPkmCount(wk->param->myparty) == PARTY_SIZE) {
+    if (PokemonParty_GetPkmCount(wk->param->myparty) == PARTY_SIZE) {
         boxNumber = 0;
     }
-    PokeParty_SetParam(pkm, PKM_PARAM_HAPPINESS, 70);
-    PokeParty_SetParam(pkm, PKM_PARAM_SEX,
-                       PML_UtilDerivePkmSex(PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL),
-                                            PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL),
-                                            PokeParty_GetParam(pkm, PKM_PARAM_PID, NULL)));
+    PokemonParty_SetParam(pkm, PKM_PARAM_HAPPINESS, 70);
+    PokemonParty_SetParam(pkm, PKM_PARAM_SEX,
+                          PML_UtilDerivePkmSex(PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL),
+                                               PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL),
+                                               PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL)));
     if (boxNumber == BOX_TRAY_PARTY) {
         int count;
 
-        PokeParty_AddPkm(wk->param->myparty, pkm);
-        count = PokeParty_GetPkmCount(wk->param->myparty);
+        PokemonParty_AddPkm(wk->param->myparty, pkm);
+        count = PokemonParty_GetPkmCount(wk->param->myparty);
         wk->evoPokemonInfo.boxNumber = BOX_TRAY_PARTY;
         wk->evoPokemonInfo.pos = count - 1;
     } else {
@@ -1602,10 +1603,10 @@ static void Upload_WifiHistoryDataSet(UnityTowerSurveySave *save, Dpw_Tr_Data *t
 // Whether the Pokémon received has no room: 2 for a Pokémon with mail and a full party, 1 for full boxes and party
 static int Upload_MyPokemonPocketFullCheck(WorldTradeWork *wk, Dpw_Tr_Data *trData) {
     if (WorldTrade_PokemonMailCheck((PartyPkm *)trData->postData) &&
-        PokeParty_GetPkmCount(wk->param->myparty) == PARTY_SIZE) {
+        PokemonParty_GetPkmCount(wk->param->myparty) == PARTY_SIZE) {
         return UPLOAD_STORAGE_MAIL_PARTY_FULL;
     }
-    if (wk->boxPokemonNumber == 24 * BOX_POKEMON_NUMBER && PokeParty_GetPkmCount(wk->param->myparty) == PARTY_SIZE) {
+    if (wk->boxPokemonNumber == 24 * BOX_POKEMON_NUMBER && PokemonParty_GetPkmCount(wk->param->myparty) == PARTY_SIZE) {
         return UPLOAD_STORAGE_FULL;
     }
     return UPLOAD_STORAGE_AVAILABLE;
@@ -1627,19 +1628,20 @@ static BOOL Upload_DuplicateCheck(WorldTradeWork *wk) {
 // Replaces the original trainer's name, on the Pokémon and its mail, with the version's default, and resets the
 // nickname
 static void Upload_ReplaceBadName(PartyPkm *pkm, HeapID heapId) {
-    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, HEAPID_TAIL(heapId));
-    StrBuf *name = GFL_MsgDataLoadStrbufNew(msgData, DEFAULT_NAME_MSG);
+    MsgData *msgData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, HEAPID_TAIL(heapId));
+    StrBuf *name = GFL_MessageDataLoadStringBufferNew(msgData, DEFAULT_NAME_MESSAGE);
 
-    GFL_MsgDataFree(msgData);
+    GFL_MessageDataFree(msgData);
     setNicknameToNick(pkm);
-    PokeParty_SetParam(pkm, PKM_PARAM_OT_NAME_RAW, (u32)GFL_StrBufGetStringPtr(name));
-    if (PML_ItemIsMail(PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL))) {
+    PokemonParty_SetParam(pkm, PKM_PARAM_OT_NAME_RAW, (u32)GFL_StringBufGetStringPtr(name));
+    if (PML_ItemIsMail(PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL))) {
         MailData *mail = CreateMailData(HEAPID_TAIL(heapId));
 
-        PokeParty_GetParam(pkm, PKM_PARAM_MAIL, mail);
-        MailData_SetTrainerName(mail, GFL_StrBufGetStringPtr(name));
-        PokeParty_SetParam(pkm, PKM_PARAM_MAIL, (u32)mail);
+        PokemonParty_GetParam(pkm, PKM_PARAM_MAIL, mail);
+        MailData_SetTrainerName(mail, GFL_StringBufGetStringPtr(name));
+        PokemonParty_SetParam(pkm, PKM_PARAM_MAIL, (u32)mail);
         GFL_HeapFree(mail);
     }
-    GFL_StrBufFree(name);
+    GFL_StringBufFree(name);
 }

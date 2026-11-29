@@ -74,7 +74,7 @@ FieldSceneAreaLoader *FieldSceneAreaLoader_Create(HeapID heapId) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        loader->cameraArcTools[i] = GFL_ArcSysCreateFileHandle(FIELD_CAMERA_ARCIDS[i], heapId);
+        loader->cameraArcTools[i] = GFL_ArcSystemCreateFileHandle(FIELD_CAMERA_ARCIDS[i], heapId);
     }
     return loader;
 }

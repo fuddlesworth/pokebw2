@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "The Pokémon World Tournament's Trainers: res/trainers/facilities/pwt_trainers.json",
-    "description": "ARCID_WBT_TOOL (a/2/4/7): a WorldTournamentTrainer (field/wbt.h) for each Trainer of the tournaments, which WbtTrainers_Load (wbt_tool.c) reads and wbt_makematch.c and wbt_battle.c use. tools/data/pwt_trainer_data.py packs it.",
+    "description": "ARCID_WBT_TOOL (a/2/4/7): a WorldTournamentTrainer (field/wbt.h) for each Trainer of the tournaments, which WorldTournamentTrainers_Load (wbt_tool.c) reads and wbt_makematch.c and wbt_battle.c use. tools/data/pwt_trainer_data.py packs it.",
     "type": "object",
     "additionalProperties": false,
     "required": [ "trainers" ],

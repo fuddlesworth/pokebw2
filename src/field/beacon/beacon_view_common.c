@@ -30,7 +30,7 @@ typedef struct {
 
 typedef struct {
     u32 unused;
-    BeaconViewWin *win;
+    BeaconViewWindow *win;
     int *pending;
 } BeaconViewWindowTask;
 
@@ -50,7 +50,7 @@ typedef struct {
     int *pending;
 } BeaconViewBGSlideTask;
 
-static void BeaconViewWindow_StartFlushTask(BeaconViewWin *win, int *pending);
+static void BeaconViewWindow_StartFlushTask(BeaconViewWindow *win, int *pending);
 static void BeaconViewWindow_FlushTask(TCBEx *task, void *data);
 static void BeaconViewOam_PrintEx(BeaconViewOam *oam, const StrBuf *stringBuffer, u16 color, int *pending, BOOL now,
                                   BOOL clear);
@@ -65,20 +65,20 @@ static const BeaconViewMenuLayout sBeaconViewMenuLayouts[] = {
 };
 
 void BeaconView_PlaySE(u32 se) {
-    GFL_SndSEPlay(se);
+    GFL_SoundSEPlay(se);
 }
 
-void BeaconView_SetActorPos(CellActor *actor, s16 x, s16 y) {
-    ClActorPos pos;
+void BeaconView_SetActorPosition(CellActor *actor, s16 x, s16 y) {
+    CellActorPosition pos;
 
     pos.x = x;
     pos.y = y;
-    ClActor_SetSurfacePos(actor, &pos, 0);
+    CellActor_SetSurfacePosition(actor, &pos, 0);
 }
 
 void BeaconView_SetActorAnim(CellActor *actor, u16 sequence) {
-    ClActor_SetSequence(actor, sequence);
-    ClActor_RestartAnim(actor);
+    CellActor_SetSequence(actor, sequence);
+    CellActor_RestartAnim(actor);
 }
 
 void BeaconView_SetPrintTimeLimit(PrintQueue *queue, BOOL longer) {
@@ -94,10 +94,10 @@ BeaconViewMenu *BeaconViewMenu_Create(u8 bg, u8 palette, Font *font, PrintQueue 
     BeaconViewMenu *menu = GFL_HeapAllocate(heapId, sizeof(BeaconViewMenu), TRUE, "beacon_view_common.c", 150);
 
     menu->heapId = heapId;
-    menu->res = AppTaskMenuRes_Create(bg, palette, font, queue, heapId);
-    menu->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BEACON_VIEW_COMMON, heapId);
+    menu->res = AppTaskMenuResource_Create(bg, palette, font, queue, heapId);
+    menu->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BEACON_VIEW_COMMON, heapId);
     for (i = 0; i < BEACON_VIEW_MENU_STRING_MAX; i++) {
-        menu->strs[i] = GFL_MsgDataLoadStrbufNew(menu->msgData, i);
+        menu->strs[i] = GFL_MessageDataLoadStringBufferNew(menu->msgData, i);
     }
     for (i = 0; i < BEACON_VIEW_MENU_BUTTON_MAX; i++) {
         menu->buttons[i].item.str = NULL;
@@ -113,14 +113,14 @@ void BeaconViewMenu_Free(BeaconViewMenu *menu) {
 
     for (i = 0; i < BEACON_VIEW_MENU_BUTTON_MAX; i++) {
         if (menu->buttons[i].win != NULL) {
-            AppTaskMenuWin_Free(menu->buttons[i].win);
+            AppTaskMenuWindow_Free(menu->buttons[i].win);
         }
     }
     for (i = 0; i < BEACON_VIEW_MENU_STRING_MAX; i++) {
-        GFL_StrBufFree(menu->strs[i]);
+        GFL_StringBufFree(menu->strs[i]);
     }
-    GFL_MsgDataFree(menu->msgData);
-    AppTaskMenuRes_Free(menu->res);
+    GFL_MessageDataFree(menu->msgData);
+    AppTaskMenuResource_Free(menu->res);
     GFL_HeapFree(menu);
 }
 
@@ -132,8 +132,8 @@ void BeaconViewMenu_Open(BeaconViewMenu *menu, u8 type) {
     for (i = 0; i < menu->buttonCount; i++) {
         menu->buttons[i].item.str = menu->strs[sBeaconViewMenuLayouts[menu->type].stringIds[i]];
         menu->buttons[i].win =
-            AppTaskMenuWin_CreateEx(menu->res, &menu->buttons[i].item, sBeaconViewMenuLayouts[menu->type].x + i * 8, 21,
-                                    8, 3, TRUE, FALSE, menu->heapId);
+            AppTaskMenuWindow_CreateEx(menu->res, &menu->buttons[i].item, sBeaconViewMenuLayouts[menu->type].x + i * 8,
+                                       21, 8, 3, TRUE, FALSE, menu->heapId);
     }
 }
 
@@ -146,22 +146,22 @@ int BeaconViewMenu_Update(BeaconViewMenu *menu) {
     int touched = -1;
 
     for (i = 0; i < menu->buttonCount; i++) {
-        if (AppTaskMenuWin_IsUpdatingText(menu->buttons[i].win) == TRUE) {
-            AppTaskMenuWin_Update(menu->buttons[i].win);
+        if (AppTaskMenuWindow_IsUpdatingText(menu->buttons[i].win) == TRUE) {
+            AppTaskMenuWindow_Update(menu->buttons[i].win);
             return -1;
         }
     }
     for (i = 0; i < menu->buttonCount; i++) {
-        if (AppTaskMenuWin_IsTouched(menu->buttons[i].win)) {
+        if (AppTaskMenuWindow_IsTouched(menu->buttons[i].win)) {
             if (i < menu->buttonCount - 1) {
                 BeaconView_PlaySE(SEQ_SE_DECIDE1);
             } else {
-                AppTaskMenuWin_SetFlashing(menu->buttons[i].win, TRUE);
+                AppTaskMenuWindow_SetFlashing(menu->buttons[i].win, TRUE);
                 BeaconView_PlaySE(SEQ_SE_DECIDE1);
             }
             touched = i;
         }
-        AppTaskMenuWin_Update(menu->buttons[i].win);
+        AppTaskMenuWindow_Update(menu->buttons[i].win);
     }
     return touched;
 }
@@ -169,10 +169,10 @@ int BeaconViewMenu_Update(BeaconViewMenu *menu) {
 BOOL BeaconViewMenu_WaitFlash(BeaconViewMenu *menu, int index) {
     int i;
 
-    AppTaskMenuWin_Update(menu->buttons[index].win);
-    if (AppTaskMenuWin_IsFlashFinished(menu->buttons[index].win)) {
+    AppTaskMenuWindow_Update(menu->buttons[index].win);
+    if (AppTaskMenuWindow_IsFlashFinished(menu->buttons[index].win)) {
         for (i = 0; i < menu->buttonCount; i++) {
-            AppTaskMenuWin_Free(menu->buttons[i].win);
+            AppTaskMenuWindow_Free(menu->buttons[i].win);
             menu->buttons[i].win = NULL;
         }
         return TRUE;
@@ -184,8 +184,8 @@ void BeaconViewMenu_Close(BeaconViewMenu *menu) {
     int i;
 
     for (i = 0; i < menu->buttonCount; i++) {
-        AppTaskMenuWin_ClearScreen(menu->buttons[i].win);
-        AppTaskMenuWin_Free(menu->buttons[i].win);
+        AppTaskMenuWindow_ClearScreen(menu->buttons[i].win);
+        AppTaskMenuWindow_Free(menu->buttons[i].win);
         menu->buttons[i].win = NULL;
         menu->buttons[i].item.str = NULL;
     }
@@ -203,7 +203,7 @@ BOOL BeaconView_WaitTimerOrTouch(u8 *timer, u8 bg) {
         *timer = 0;
         return TRUE;
     }
-    if (GFL_HIDGetTouchPressedPoint(&x, &y) && GFL_BGSysIsPixelOfColor(bg, x, y + 64, &colors)) {
+    if (GFL_HIDGetTouchPressedPoint(&x, &y) && GFL_BGSystemIsPixelOfColor(bg, x, y + 64, &colors)) {
         *timer = 0;
         return TRUE;
     }
@@ -235,28 +235,28 @@ void BeaconViewOam_Free(BeaconViewOam *oam) {
     MI_CpuFill8(oam, 0, sizeof(BeaconViewOam));
 }
 
-void BeaconViewWin_PrintEx(BeaconViewWin *win, const StrBuf *stringBuffer, s16 x, s16 y, u8 fill, u16 color,
-                           int *pending, BOOL now, BOOL clear) {
+void BeaconViewWindow_PrintEx(BeaconViewWindow *win, const StrBuf *stringBuffer, s16 x, s16 y, u8 fill, u16 color,
+                              int *pending, BOOL now, BOOL clear) {
     if (clear) {
         GFL_BitmapFill(win->bitmap, fill);
     }
     if (now) {
         GFL_TextRendererDrawToBitmapEx(win->bitmap, x, y, stringBuffer, win->font, color);
-        BmpWin_TransferNow(win->window);
+        BmpWindow_TransferNow(win->window);
     } else {
         PrintWindow_Print(&win->printWindow, win->queue, x, y, stringBuffer, win->font, color);
         BeaconViewWindow_StartFlushTask(win, pending);
     }
 }
 
-void BeaconViewWin_Print(BeaconViewWin *win, const StrBuf *stringBuffer, s16 x, s16 y, u8 fill, u16 color, int *pending,
-                         BOOL now) {
-    BeaconViewWin_PrintEx(win, stringBuffer, x, y, fill, color, pending, now, TRUE);
+void BeaconViewWindow_Print(BeaconViewWindow *win, const StrBuf *stringBuffer, s16 x, s16 y, u8 fill, u16 color,
+                            int *pending, BOOL now) {
+    BeaconViewWindow_PrintEx(win, stringBuffer, x, y, fill, color, pending, now, TRUE);
 }
 
-static void BeaconViewWindow_StartFlushTask(BeaconViewWin *win, int *pending) {
+static void BeaconViewWindow_StartFlushTask(BeaconViewWindow *win, int *pending) {
     BeaconViewWindowTask *data = GFL_TCBExGetData(
-        GFL_TCBExMgrAddTask(win->tcbManager, BeaconViewWindow_FlushTask, sizeof(BeaconViewWindowTask), 0));
+        GFL_TCBExManagerAddTask(win->tcbManager, BeaconViewWindow_FlushTask, sizeof(BeaconViewWindowTask), 0));
 
     MI_CpuFill8(data, 0, sizeof(BeaconViewWindowTask));
     data->win = win;
@@ -268,14 +268,14 @@ static void BeaconViewWindow_StartFlushTask(BeaconViewWin *win, int *pending) {
 
 static void BeaconViewWindow_FlushTask(TCBEx *task, void *data) {
     BeaconViewWindowTask *flush = data;
-    BeaconViewWin *win = flush->win;
+    BeaconViewWindow *win = flush->win;
     PrintQueue *queue = win->queue;
     PrintWindow *printWindow = &win->printWindow;
 
     PrintWindow_Flush(printWindow, queue);
     if (PrintWindow_IsPrinted(printWindow)) {
-        BmpWin_FlushMap(flush->win->window);
-        GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(flush->win->window));
+        BmpWindow_FlushMap(flush->win->window);
+        GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(flush->win->window));
         if (flush->pending != NULL) {
             (*flush->pending)--;
         }
@@ -302,8 +302,8 @@ void BeaconViewOam_Print(BeaconViewOam *oam, const StrBuf *stringBuffer, u16 col
 }
 
 static void BeaconViewOam_StartFlushTask(BeaconViewOam *oam, int *pending) {
-    BeaconViewOamTask *data =
-        GFL_TCBExGetData(GFL_TCBExMgrAddTask(oam->tcbManager, BeaconViewOam_FlushTask, sizeof(BeaconViewOamTask), 0));
+    BeaconViewOamTask *data = GFL_TCBExGetData(
+        GFL_TCBExManagerAddTask(oam->tcbManager, BeaconViewOam_FlushTask, sizeof(BeaconViewOamTask), 0));
 
     MI_CpuFill8(data, 0, sizeof(BeaconViewOamTask));
     data->oam = oam;
@@ -327,7 +327,7 @@ static void BeaconViewOam_FlushTask(TCBEx *task, void *data) {
 
 void BeaconView_StartBGSlide(TCBExManager *tcbManager, u8 bg, u8 back, int *pending) {
     BeaconViewBGSlideTask *data =
-        GFL_TCBExGetData(GFL_TCBExMgrAddTask(tcbManager, BeaconView_BGSlideTask, sizeof(BeaconViewBGSlideTask), 0));
+        GFL_TCBExGetData(GFL_TCBExManagerAddTask(tcbManager, BeaconView_BGSlideTask, sizeof(BeaconViewBGSlideTask), 0));
 
     MI_CpuFill8(data, 0, sizeof(BeaconViewBGSlideTask));
     data->bg = bg;
@@ -349,7 +349,7 @@ static void BeaconView_BGSlideTask(TCBEx *task, void *data) {
 
     if (slide->frame++ < slide->frames) {
         slide->y += slide->step;
-        GFL_BGSysMoveBG(slide->bg, BG_MOVE_SET_Y, slide->y);
+        GFL_BGSystemMoveBG(slide->bg, BG_MOVE_SET_Y, slide->y);
     } else {
         (*slide->pending)--;
         GFL_TCBExRequestEnd(task);

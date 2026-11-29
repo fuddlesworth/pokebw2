@@ -54,11 +54,11 @@ G3DResource *GFL_G3DScreenTexCreate(HeapID heapId, u32 bank) {
     u32 texBanks;
     u32 offset;
 
-    resource = GFL_HeapAllocate(heapId, GFL_G3DResGetAllocSize(), FALSE, "screentex.c", 59);
+    resource = GFL_HeapAllocate(heapId, GFL_G3DResourceGetAllocSize(), FALSE, "screentex.c", 59);
     offset = 0;
     file = GFL_HeapAllocate(heapId, sizeof(CAPTURE_TEX_RESHEADER), FALSE, "screentex.c", 60);
     MI_CpuCopy8(CAPTURE_TEX_RESHEADER, file, sizeof(CAPTURE_TEX_RESHEADER));
-    GFL_G3DResBindData(resource, 2, file);
+    GFL_G3DResourceBindData(resource, 2, file);
     tex = NNS_G3dGetTex(file);
     size = NNS_G3dTexGetRequiredSize(tex);
     // The texture image slots are the texture banks in order, so the bank's image starts after the banks before it
@@ -116,7 +116,7 @@ void GFL_G3DScreenTexCapture(u32 bank, u32 destBank) {
     }
 }
 
-void GFL_G3DAnmMdlDrawHeadless(G3DActor *actor) {
+void GFL_G3DAnimMdlDrawHeadless(G3DActor *actor) {
     VecFx32 camPos = { 0, 0, FX32_CONST(528) };
     VecFx32 camTarget = { 0, 0, 0 };
     VecFx32 camUp = { 0, FX32_ONE, 0 };
@@ -130,5 +130,5 @@ void GFL_G3DAnmMdlDrawHeadless(G3DActor *actor) {
                           FX32_CONST(1024));
     NNS_G3dGlbLookAt(&camPos, &camUp, &camTarget);
     MTX_RotX33_(&status.rotation, FX_SinIdx(DEG_TO_IDX(90)), FX_CosIdx(DEG_TO_IDX(90)));
-    GFL_G3DSysDrawObj(actor, &status);
+    GFL_G3DSystemDrawObj(actor, &status);
 }

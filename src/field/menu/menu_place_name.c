@@ -78,7 +78,7 @@ struct PlaceName {
     u8 charCount;
     u8 season;
     u16 shownZoneId;
-    u32 charPos;
+    u32 charPosition;
     u32 chars;
     u32 cellAnims;
     u32 palettes[2];
@@ -188,7 +188,7 @@ void SetPlaceNameDisplayZone(PlaceName *wk, u16 zoneId);
 StrBuf *PlaceName_GetName(PlaceName *wk);
 BOOL CheckPopupPlaceNameDisplayAuto(u16 zoneId, BOOL continued);
 
-static const ClActSurfaceSetup sPlaceNameSurfaceSetup = { 0, 0, 256, 192, 0, 1 };
+static const CellActorSurfaceSetup sPlaceNameSurfaceSetup = { 0, 0, 256, 192, 0, 1 };
 
 static const BGSetup sPlaceNameBGSetup = { 0, 0, 0x800, 0, 1, 0, 2, 1, 0x8000, 0, 1, 0, 0 };
 
@@ -208,14 +208,14 @@ PlaceName *FieldPlaceName_Create(GameSystem *gsys, HeapID heapId, FieldMsgBG *me
     PlaceName_CreateMessageData(wk);
     PlaceName_CreateName(wk);
     PlaceName_SetHeapID(wk, heapId);
-    PlaceName_SetFont(wk, MsgBGPrinter_GetFont(messageBGSystem));
+    PlaceName_SetFont(wk, MessageBGPrinter_GetFont(messageBGSystem));
     PlaceName_CreateRenderer(wk);
     PlaceName_LoadCellActorResources(wk);
     PlaceName_CreateCellActorUnit(wk);
     PlaceName_SetCellActorUnitRenderer(wk, 0);
     PlaceName_CreateBmpOam(wk);
     PlaceName_CreateLetters(wk);
-    GFL_BGSysCreateBG(3, &sPlaceNameBGSetup, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(3, &sPlaceNameBGSetup, BGMODE_TEXT);
     if (isGameVerWhite2()) {
         PlaceName_LoadPaletteFile(wk, 4);
         PlaceName_LoadCharFile(wk, 3);
@@ -245,7 +245,7 @@ void FieldPlaceName_Free(PlaceName *wk) {
     PlaceName_FreeMessageData(wk);
     PlaceName_FreeBgChars(wk);
     PlaceName_FreeArchive(wk);
-    GFL_BGSysReleaseBG(3);
+    GFL_BGSystemReleaseBG(3);
     PlaceName_FreeWork(wk);
 }
 
@@ -351,13 +351,13 @@ void endColorBlending(PlaceName *wk) {
 void PlaceName_SetupWindow(PlaceName *wk) {
     PlaceName_TransferPalette(wk);
     PlaceName_AllocBgChars(wk);
-    GFL_BGSysSetBGPriority(3, 1);
-    GFL_BGSysSetBGEnabled(3, 0);
+    GFL_BGSystemSetBGPriority(3, 1);
+    GFL_BGSystemSetBGEnabled(3, 0);
     endColorBlending(wk);
 }
 
 void PlaceName_ReleaseWindow(PlaceName *wk) {
-    GFL_BGSysClearBG(3);
+    GFL_BGSystemClearBG(3);
     PlaceName_FreeBgChars(wk);
 }
 
@@ -380,7 +380,7 @@ void PlaceName_FreePaletteFile(PlaceName *wk) {
 }
 
 void PlaceName_TransferPalette(PlaceName *wk) {
-    GFL_BGSysUploadStdPalette(3, wk->paletteData->pRawData, 0x20, 0);
+    GFL_BGSystemUploadStdPalette(3, wk->paletteData->pRawData, 0x20, 0);
 }
 
 void PlaceName_LoadCharFile(PlaceName *wk, u32 fileId) {
@@ -397,7 +397,7 @@ void PlaceName_FreeCharFile(PlaceName *wk) {
 }
 
 void PlaceName_TransferChars(PlaceName *wk) {
-    GFL_BGSysLoadChar(3, wk->charData->pRawData, wk->charData->szByte, 0);
+    GFL_BGSystemLoadChar(3, wk->charData->pRawData, wk->charData->szByte, 0);
 }
 
 void PlaceName_LoadScreenFile(PlaceName *wk, u32 fileId) {
@@ -414,30 +414,30 @@ void PlaceName_FreeScreenFile(PlaceName *wk) {
 }
 
 void PlaceName_TransferScreen(PlaceName *wk) {
-    GFL_BGSysBufferScr(3, wk->screenData->rawData, wk->screenData->szByte, 0);
-    GFL_BGSysQueueScrLoad(3);
+    GFL_BGSystemBufferScript(3, wk->screenData->rawData, wk->screenData->szByte, 0);
+    GFL_BGSystemQueueScriptLoad(3);
 }
 
 void PlaceName_AllocBgChars(PlaceName *wk) {
-    if (wk->charPos == (u32)-1) {
-        wk->charPos = GFL_BGSysAllocChar(3, 0x20, 0);
+    if (wk->charPosition == (u32)-1) {
+        wk->charPosition = GFL_BGSystemAllocChar(3, 0x20, 0);
     }
 }
 
 void PlaceName_FreeBgChars(PlaceName *wk) {
-    if (wk->charPos != (u32)-1) {
-        GFL_BGSysFreeCharMemory(3, wk->charPos, 0x20);
-        wk->charPos = -1;
+    if (wk->charPosition != (u32)-1) {
+        GFL_BGSystemFreeCharMemory(3, wk->charPosition, 0x20);
+        wk->charPosition = -1;
     }
 }
 
 void PlaceName_CreateRenderer(PlaceName *wk) {
-    wk->renderer = ClActRenderer_Create(&sPlaceNameSurfaceSetup, 1, wk->heapId);
+    wk->renderer = CellActorRenderer_Create(&sPlaceNameSurfaceSetup, 1, wk->heapId);
 }
 
 void PlaceName_FreeRenderer(PlaceName *wk) {
     if (wk->renderer != NULL) {
-        ClActRenderer_Delete(wk->renderer);
+        CellActorRenderer_Delete(wk->renderer);
         wk->renderer = NULL;
     }
 }
@@ -445,38 +445,38 @@ void PlaceName_FreeRenderer(PlaceName *wk) {
 void PlaceName_LoadCellActorResources(PlaceName *wk) {
     HeapID heapId = FieldPlaceName_GetHeapID(wk);
     ArcTool *arc = FieldPlaceName_GetArc(wk);
-    wk->palettes[0] = ClActSys_LoadPlttRange(arc, 10, 0, 0x20, 0, 1, heapId);
-    wk->palettes[1] = ClActSys_LoadPlttRange(arc, 9, 0, 0x80, 0, 1, heapId);
-    wk->chars = ClActSys_LoadChars(arc, 8, 0, 0, heapId);
-    wk->cellAnims = ClActSys_LoadCellAnims(arc, 7, 6, heapId);
+    wk->palettes[0] = CellActorSystem_LoadPlttRange(arc, 10, 0, 0x20, 0, 1, heapId);
+    wk->palettes[1] = CellActorSystem_LoadPlttRange(arc, 9, 0, 0x80, 0, 1, heapId);
+    wk->chars = CellActorSystem_LoadChars(arc, 8, 0, 0, heapId);
+    wk->cellAnims = CellActorSystem_LoadCellAnims(arc, 7, 6, heapId);
 }
 
 void PlaceName_FreeCellActorResources(PlaceName *wk) {
     int i;
-    ClActSys_FreeChars(wk->chars);
-    ClActSys_FreeCellAnims(wk->cellAnims);
+    CellActorSystem_FreeChars(wk->chars);
+    CellActorSystem_FreeCellAnims(wk->cellAnims);
     for (i = 0; i < 2; i++) {
-        ClActSys_FreePltt(wk->palettes[i]);
+        CellActorSystem_FreePltt(wk->palettes[i]);
     }
 }
 
 void PlaceName_CreateCellActorUnit(PlaceName *wk) {
-    wk->clactUnit = ClActUnit_Create(0x20, 1, FieldPlaceName_GetHeapID(wk));
-    ClActUnit_SetActive(wk->clactUnit, TRUE);
+    wk->clactUnit = CellActorUnit_Create(0x20, 1, FieldPlaceName_GetHeapID(wk));
+    CellActorUnit_SetActive(wk->clactUnit, TRUE);
 }
 
 void PlaceName_FreeCellActorUnit(PlaceName *wk) {
-    ClActUnit_Delete(wk->clactUnit);
+    CellActorUnit_Delete(wk->clactUnit);
 }
 
 void PlaceName_SetCellActorUnitRenderer(PlaceName *wk, u32 index) {
     if (wk->renderer != NULL) {
-        ClActUnit_SetRenderer((&wk->clactUnit)[index], wk->renderer);
+        CellActorUnit_SetRenderer((&wk->clactUnit)[index], wk->renderer);
     }
 }
 
 void PlaceName_CreateArchive(PlaceName *wk) {
-    wk->arc = GFL_ArcSysCreateFileHandle(ARCID_FIELD_PLACE_NAME, FieldPlaceName_GetHeapID(wk));
+    wk->arc = GFL_ArcSystemCreateFileHandle(ARCID_FIELD_PLACE_NAME, FieldPlaceName_GetHeapID(wk));
 }
 
 void PlaceName_FreeArchive(PlaceName *wk) {
@@ -539,7 +539,7 @@ void PlaceName_HideLetters(PlaceName *wk) {
     for (i = 0; i < 2; i++) {
         PlaceNameLetter_Hide(wk->objects[i]);
     }
-    GFL_BGSysSetBGEnabled(3, 0);
+    GFL_BGSystemSetBGEnabled(3, 0);
 }
 
 void PlaceName_UpdateLetters(PlaceName *wk) {
@@ -630,14 +630,14 @@ void PlaceName_LoadMessage(PlaceName *wk) {
         return;
     }
     if (IsZoneJoinAvenue(zoneId)) {
-        GFL_StrBufLoadString(wk->name, (const u16 *)JoinAvenue_GetParam(JoinAvenue_GetInfo(SaveControl_GetJoinAvenue(
-                                                                            GameData_GetSaveControl(wk->gameData))),
-                                                                        JOIN_AVE_INFO_NAME, 0));
+        GFL_StringBufLoadString(wk->name, (const u16 *)JoinAvenue_GetParam(JoinAvenue_GetInfo(SaveControl_GetJoinAvenue(
+                                                                               GameData_GetSaveControl(wk->gameData))),
+                                                                           JOIN_AVE_INFO_NAME, 0));
     } else {
-        GFL_MsgDataLoadStrbuf(wk->msgData, nameId, wk->name);
+        GFL_MessageDataLoadStringBuffer(wk->msgData, nameId, wk->name);
     }
     wk->season = GameData_GetSeason(wk->gameData);
-    wk->charCount = GFL_StrBufGetCharCount(wk->name);
+    wk->charCount = GFL_StringBufGetCharCount(wk->name);
     wk->shownZoneId = zoneId;
 }
 
@@ -703,7 +703,7 @@ void PlaceName_StatePrepare(PlaceName *wk) {
         PlaceName_NextState(wk);
         break;
     case PLACE_NAME_PREPARE_CLEAR_SCREEN:
-        GFL_BGSysClearScr(3);
+        GFL_BGSystemClearScript(3);
         PlaceName_NextState(wk);
         break;
     case PLACE_NAME_PREPARE_PALETTE:
@@ -719,8 +719,8 @@ void PlaceName_StatePrepare(PlaceName *wk) {
         PlaceName_NextState(wk);
         break;
     case PLACE_NAME_PREPARE_WINDOW:
-        GFL_BGSysSetBGPriority(3, 1);
-        GFL_BGSysSetBGEnabled(3, 0);
+        GFL_BGSystemSetBGPriority(3, 1);
+        GFL_BGSystemSetBGEnabled(3, 0);
         endColorBlending(wk);
         GX_SetVisibleWnd(GX_WNDMASK_OW);
         G2_SetWndOBJInsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 |
@@ -746,7 +746,7 @@ void PlaceName_StateFadeIn(PlaceName *wk) {
     switch (PlaceName_GetState(wk)) {
     case PLACE_NAME_STEP_START:
         __endColorBlending(wk);
-        GFL_BGSysSetBGEnabled(3, 1);
+        GFL_BGSystemSetBGEnabled(3, 1);
         PlaceName_SlideInLetters(wk);
         PlaceName_NextState(wk);
         break;
@@ -827,7 +827,7 @@ void PlaceName_InitWork(PlaceName *wk, GameSystem *gsys) {
     MI_CpuFill8(wk, 0, sizeof(PlaceName));
     wk->gsys = gsys;
     wk->gameData = GSYS_GetGameData(gsys);
-    wk->charPos = -1;
+    wk->charPosition = -1;
     wk->forced = 0;
     wk->requested = 0;
     // The banner starts from no zone, before the save's is loaded
@@ -845,11 +845,12 @@ void PlaceName_CreatePrintQueue(PlaceName *wk) {
 }
 
 void PlaceName_CreateMessageData(PlaceName *wk) {
-    wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, FieldPlaceName_GetHeapID(wk));
+    wk->msgData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, FieldPlaceName_GetHeapID(wk));
 }
 
 void PlaceName_CreateName(PlaceName *wk) {
-    wk->name = GFL_StrBufCreate(0x1d, FieldPlaceName_GetHeapID(wk));
+    wk->name = GFL_StringBufCreate(0x1d, FieldPlaceName_GetHeapID(wk));
 }
 
 void PlaceName_FreePrintQueue(PlaceName *wk) {
@@ -861,14 +862,14 @@ void PlaceName_FreePrintQueue(PlaceName *wk) {
 
 void PlaceName_FreeMessageData(PlaceName *wk) {
     if (wk->msgData != NULL) {
-        GFL_MsgDataFree(wk->msgData);
+        GFL_MessageDataFree(wk->msgData);
         wk->msgData = NULL;
     }
 }
 
 void PlaceName_FreeName(PlaceName *wk) {
     if (wk->name != NULL) {
-        GFL_StrBufFree(wk->name);
+        GFL_StringBufFree(wk->name);
         wk->name = NULL;
     }
 }
@@ -945,14 +946,14 @@ StrBuf *PlaceName_GetName(PlaceName *wk) {
 }
 
 BOOL CheckPopupPlaceNameDisplayAuto(u16 zoneId, BOOL continued) {
-    switch (GetZoneLocNameDispType(zoneId)) {
-    case PLACE_NAME_DISP_NEVER:
+    switch (GetZoneLocNameDisplayType(zoneId)) {
+    case PLACE_NAME_DISPLAY_NEVER:
         return FALSE;
-    case PLACE_NAME_DISP_ALWAYS:
+    case PLACE_NAME_DISPLAY_ALWAYS:
         return TRUE;
-    case PLACE_NAME_DISP_ON_CONTINUE:
+    case PLACE_NAME_DISPLAY_ON_CONTINUE:
         return continued;
-    case PLACE_NAME_DISP_NOT_ON_CONTINUE:
+    case PLACE_NAME_DISPLAY_NOT_ON_CONTINUE:
         if (continued) {
             return FALSE;
         }

@@ -101,7 +101,7 @@ sCameraUpVector kind:data(any) addr:0x021df564
 sCameraPosition kind:data(any) addr:0x021df570
 sCameraTarget kind:data(any) addr:0x021df57c
 sLCDConfig kind:data(any) addr:0x021df588
-sClActSetup kind:data(any) addr:0x021df598
+sCellActorSetup kind:data(any) addr:0x021df598
 sLights kind:data(any) addr:0x021df5b4
 sVRAMConfig kind:data(any) addr:0x021df5d4
 sBGSetups kind:data(any) addr:0x021df604

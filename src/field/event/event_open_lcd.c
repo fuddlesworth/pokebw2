@@ -49,11 +49,11 @@ static GameEventReturnCode EventFieldOpenRestoreLCD_Callback(GameEvent *event, u
 }
 
 void FieldG3D_RestoreSurface(Field *field) {
-    u32 enabledA = GFL_BGSysGetEnabledBGsA();
-    u32 enabledB = GFL_BGSysGetEnabledBGsB();
+    u32 enabledA = GFL_BGSystemGetEnabledBGsA();
+    u32 enabledB = GFL_BGSystemGetEnabledBGsB();
 
     FieldG2D_SetLCDConfig();
-    GFL_BGSysSetEnabledBGsA(enabledA);
-    GFL_BGSysSetEnabledBGsB(enabledB);
+    GFL_BGSystemSetEnabledBGsA(enabledA);
+    GFL_BGSystemSetEnabledBGsB(enabledB);
     FieldG2D_Prepare3DSurface(field);
 }

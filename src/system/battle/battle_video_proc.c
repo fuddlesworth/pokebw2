@@ -54,8 +54,8 @@ const GameProcFunctions BATTLE_VIDEO_PROC_FUNCTIONS = {
 static BOOL BattleVideo_Init(GameProc *proc, u32 *state, void *param, void *work) {
     BattleVideoWork *wk;
 
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
@@ -72,7 +72,7 @@ static BOOL BattleVideo_Init(GameProc *proc, u32 *state, void *param, void *work
 
 static BOOL BattleVideo_Main(GameProc *proc, u32 *state, void *param, void *work) {
     BattleVideoWork *wk = work;
-    int status = GFL_ProcMgrUpdate(wk->manager);
+    int status = GFL_ProcManagerUpdate(wk->manager);
 
     if (status == 2 || status == 0) {
         GFL_NetErrShow(0);
@@ -83,12 +83,12 @@ static BOOL BattleVideo_Main(GameProc *proc, u32 *state, void *param, void *work
         break;
     case BATTLE_VIDEO_LOGIN: {
         // Whether the Battle Recorder lost the connection, and so comes back here
-        BOOL retry = wk->sub.recorder.result == BR_RESULT_NETWORK_FAILED;
+        BOOL retry = wk->sub.recorder.result == BATTLE_RECORDER_RESULT_NETWORK_FAILED;
 
         MI_CpuFill8(&wk->sub.login, 0, sizeof(WifiLoginParam));
         wk->sub.login.gameData = wk->param->gameData;
-        wk->sub.login.displayStyle = WIFILOGIN_DISP_STYLE_PDWACC;
-        wk->sub.login.messageStyle = WIFILOGIN_MESSAGE_STYLE_GSYNC;
+        wk->sub.login.displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
+        wk->sub.login.messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
         wk->sub.login.buffer = wk->loginBuffer;
         wk->sub.login.serviceId = WIFILOGIN_SERVICE_BATTLE_RECORDER;
         if (retry) {
@@ -115,12 +115,12 @@ static BOOL BattleVideo_Main(GameProc *proc, u32 *state, void *param, void *work
         wk->sub.recorder.mode = wk->param->mode;
         wk->sub.recorder.gameData = wk->param->gameData;
         wk->sub.recorder.loginBuffer = (u32)wk->loginBuffer;
-        QueueGameProc(wk->manager, OVERLAY_ID(272), &BR_MAIN_PROC_FUNCTIONS, &wk->sub.recorder);
+        QueueGameProc(wk->manager, OVERLAY_ID(272), &BATTLE_RECORDER_MAIN_PROC_FUNCTIONS, &wk->sub.recorder);
         (*state)++;
         break;
     case BATTLE_VIDEO_WAIT_RECORDER:
         if (status == 0) {
-            if (wk->sub.recorder.result == BR_RESULT_NETWORK_FAILED) {
+            if (wk->sub.recorder.result == BATTLE_RECORDER_RESULT_NETWORK_FAILED) {
                 *state = BATTLE_VIDEO_LOGIN;
             } else {
                 (*state)++;
@@ -130,8 +130,8 @@ static BOOL BattleVideo_Main(GameProc *proc, u32 *state, void *param, void *work
     case BATTLE_VIDEO_LOGOUT:
         MI_CpuFill8(&wk->sub.logout, 0, sizeof(WifiLogoutParam));
         wk->sub.logout.gameData = wk->param->gameData;
-        wk->sub.logout.displayStyle = WIFILOGIN_DISP_STYLE_PDWACC;
-        wk->sub.logout.messageStyle = WIFILOGIN_MESSAGE_STYLE_GSYNC;
+        wk->sub.logout.displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
+        wk->sub.logout.messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
         QueueGameProc(wk->manager, OVERLAY_WIFILOGIN, &WIFILOGOUT_PROC_FUNCTIONS, &wk->sub.logout);
         wk->online = FALSE;
         (*state)++;

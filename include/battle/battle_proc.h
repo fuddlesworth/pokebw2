@@ -17,7 +17,7 @@ typedef struct {
     PokeParty *party;
     PlayerInfo *info;
     u8 padding08;
-    // BATTLE_REC_VERSION, which the other player's game must share to record the battle
+    // BATTLE_RECORD_VERSION, which the other player's game must share to record the battle
     u8 battleRecordVersion;
     // Selected party slots; reused by overlay 305 for its COMM_BTL_DEMO_POKE_* health states
     u8 order[6];
@@ -44,7 +44,7 @@ typedef struct {
     u32 counter;
     // Set, a network error is marked shown when the proc ends
     u32 markNetErrShown;
-    BtlRecSelParam ov306Param;
+    BattleRecordSelectParam ov306Param;
 } BattleParam;
 
 // The battle proc's work
@@ -60,7 +60,7 @@ typedef struct {
 extern const GameProcFunctions EVENT_MAKE_BATTLE_PROC_FUNCTIONS;
 // The battle system's proc
 extern const GameProcFunctions BATTLE_PROC_FUNCTIONS;
-extern const GameProcFunctions CommBtlDemoProc;
+extern const GameProcFunctions CommBattleDemoProc;
 
 BOOL BattleProc_Init(GameProc *proc, u32 *state, void *param, void *work);
 BOOL BattleProc_Exit(GameProc *proc, u32 *state, void *param, void *work);

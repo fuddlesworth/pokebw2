@@ -72,7 +72,7 @@ enum {
 void *UnionNet_GetRecvBuffer(int netId, void *work, int size) {
     UnionSystem *unisys = work;
 
-    GFL_ASSERT_MSG(size <= 0x800, "size=%x, recv_size=%x\n", size, 0x800);
+    GFL_ASSERT_MESSAGE(size <= 0x800, "size=%x, recv_size=%x\n", size, 0x800);
     return unisys->recvBuf[netId];
 }
 

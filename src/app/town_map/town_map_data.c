@@ -11,7 +11,7 @@
 #define ARCID_TOWNMAP_DATA 85
 
 void *TownMapData_Load(HeapID heapId) {
-    return GFL_ArcSysReadHeapNewLZ(ARCID_TOWNMAP_DATA, 0, FALSE, heapId);
+    return GFL_ArcSystemReadHeapNewLZ(ARCID_TOWNMAP_DATA, 0, FALSE, heapId);
 }
 
 void TownMapData_Free(void *data) {

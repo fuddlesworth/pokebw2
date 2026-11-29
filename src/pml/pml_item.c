@@ -784,7 +784,7 @@ static const u16 ITEM_GRAPHICS_CHARS_AND_PALETTES[][2] = {
     [ITEM_REVEAL_GLASS] = { ITEM_ICON_REVEAL_GLASS, ITEM_ICON_PALETTE_REVEAL_GLASS },
 };
 
-u16 GetItemGraphicsDatID(u16 item, u32 type) {
+u16 GetItemGraphicsDataID(u16 item, u32 type) {
     // BUG: 0xffff, the return arrow's icon, is past ITEM_LAST, so it becomes ITEM_NONE here and the checks for it below
     // never pass: it gets the empty icon
 #ifdef BUGFIX
@@ -828,16 +828,16 @@ u32 PML_ItemGetIconArcID(void) {
     return ARCID_ITEMGRA;
 }
 
-u32 PML_ItemGetIconCellDatID(void) {
+u32 PML_ItemGetIconCellDataID(void) {
     return ITEM_ICON_CELLS;
 }
 
-u32 PML_ItemGetIconAnimDatID(void) {
+u32 PML_ItemGetIconAnimDataID(void) {
     return ITEM_ICON_ANIMATIONS;
 }
 
 ArcTool *PML_ItemArcHandleCreate(HeapID heapId) {
-    return GFL_ArcSysCreateFileHandle(ARCID_ITEMINFO, heapId);
+    return GFL_ArcSystemCreateFileHandle(ARCID_ITEMINFO, heapId);
 }
 
 ItemData *PML_ItemArcHandleReadFile(ArcTool *handle, u16 item, HeapID heapId) {
@@ -853,35 +853,35 @@ void *PML_ItemReadDataFile(u16 item, u32 type, HeapID heapId) {
     }
     switch (type) {
     case ITEM_FILE_DATA:
-        return GFL_ArcSysReadHeapNew(ARCID_ITEMINFO, item, heapId);
+        return GFL_ArcSystemReadHeapNew(ARCID_ITEMINFO, item, heapId);
     case ITEM_FILE_ICON_CHAR:
-        return GFL_ArcSysReadHeapNew(ARCID_ITEMGRA, ITEM_GRAPHICS_CHARS_AND_PALETTES[item][0], heapId);
+        return GFL_ArcSystemReadHeapNew(ARCID_ITEMGRA, ITEM_GRAPHICS_CHARS_AND_PALETTES[item][0], heapId);
     case ITEM_FILE_ICON_PLTT:
-        return GFL_ArcSysReadHeapNew(ARCID_ITEMGRA, ITEM_GRAPHICS_CHARS_AND_PALETTES[item][1], heapId);
+        return GFL_ArcSystemReadHeapNew(ARCID_ITEMGRA, ITEM_GRAPHICS_CHARS_AND_PALETTES[item][1], heapId);
     }
     return NULL;
 }
 
-void setItemNameToStrbuf(StrBuf *stringBuffer, u16 item, HeapID heapId) {
+void setItemNameToStringBuffer(StrBuf *stringBuffer, u16 item, HeapID heapId) {
     MsgData *msgData;
 
     if (item > ITEM_LAST) {
         item = ITEM_NONE;
     }
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_ITEM_NAMES, heapId);
-    GFL_MsgDataLoadStrbuf(msgData, item, stringBuffer);
-    GFL_MsgDataFree(msgData);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_ITEM_NAMES, heapId);
+    GFL_MessageDataLoadStringBuffer(msgData, item, stringBuffer);
+    GFL_MessageDataFree(msgData);
 }
 
-void setItemDescriptionTextToStrbuf(StrBuf *stringBuffer, u16 item, HeapID heapId) {
+void setItemDescriptionTextToStringBuffer(StrBuf *stringBuffer, u16 item, HeapID heapId) {
     MsgData *msgData;
 
     if (item > ITEM_LAST) {
         item = ITEM_NONE;
     }
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_ITEM_DESCRIPTIONS, heapId);
-    GFL_MsgDataLoadStrbuf(msgData, item, stringBuffer);
-    GFL_MsgDataFree(msgData);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_ITEM_DESCRIPTIONS, heapId);
+    GFL_MessageDataLoadStringBuffer(msgData, item, stringBuffer);
+    GFL_MessageDataFree(msgData);
 }
 
 s32 GetItemParam(u16 item, u32 param, HeapID heapId) {
@@ -906,9 +906,9 @@ s32 PML_ItemGetParam(ItemData *data, u32 param) {
         return data->registrable;
     case ITEM_PARAM_FIELD_POCKET:
         return data->fieldPocket;
-    case ITEM_PARAM_FIELD_FUNC:
+    case ITEM_PARAM_FIELD_FUNCTION:
         return data->fieldFunction;
-    case ITEM_PARAM_BATTLE_FUNC:
+    case ITEM_PARAM_BATTLE_FUNCTION:
         return data->battleFunction;
     case ITEM_PARAM_PLUCK_EFFECT:
         return data->pluckEffect;
@@ -971,9 +971,9 @@ static s32 PML_ItemGetBattleStat(ItemParams *params, u32 param) {
         return params->attackStages;
     case ITEM_PARAM_DEFENSE_STAGES:
         return params->defenseStages;
-    case ITEM_PARAM_SP_ATTACK_STAGES:
+    case ITEM_PARAM_SPECIAL_ATTACK_STAGES:
         return params->specialAttackStages;
-    case ITEM_PARAM_SP_DEFENSE_STAGES:
+    case ITEM_PARAM_SPECIAL_DEFENSE_STAGES:
         return params->specialDefenseStages;
     case ITEM_PARAM_SPEED_STAGES:
         return params->speedStages;
@@ -999,9 +999,9 @@ static s32 PML_ItemGetBattleStat(ItemParams *params, u32 param) {
         return params->defenseEVUp;
     case ITEM_PARAM_SPEED_EV_UP:
         return params->speedEVUp;
-    case ITEM_PARAM_SP_ATTACK_EV_UP:
+    case ITEM_PARAM_SPECIAL_ATTACK_EV_UP:
         return params->specialAttackEVUp;
-    case ITEM_PARAM_SP_DEFENSE_EV_UP:
+    case ITEM_PARAM_SPECIAL_DEFENSE_EV_UP:
         return params->specialDefenseEVUp;
     case ITEM_PARAM_FRIENDSHIP_UP_1:
         return params->friendshipUp1;
@@ -1019,9 +1019,9 @@ static s32 PML_ItemGetBattleStat(ItemParams *params, u32 param) {
         return params->defenseEV;
     case ITEM_PARAM_SPEED_EV:
         return params->speedEV;
-    case ITEM_PARAM_SP_ATTACK_EV:
+    case ITEM_PARAM_SPECIAL_ATTACK_EV:
         return params->specialAttackEV;
-    case ITEM_PARAM_SP_DEFENSE_EV:
+    case ITEM_PARAM_SPECIAL_DEFENSE_EV:
         return params->specialDefenseEV;
     case ITEM_PARAM_HP_RESTORE_AMOUNT:
         return params->hpRestoreAmount;

@@ -15,6 +15,6 @@ typedef struct {
     u32 trainNumber;
 } BSubwayRecordsParam;
 
-extern const GameProcFunctions BSUBWAY_RECORDS_PROC_FUNCTIONS;
+extern const GameProcFunctions BATTLE_SUBWAY_RECORDS_PROC_FUNCTIONS;
 
 #endif // POKEBW2_TOURNAMENT_BATTLE_SUBWAY_BATTLE_SUBWAY_RECORDS_H

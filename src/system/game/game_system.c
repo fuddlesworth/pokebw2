@@ -190,11 +190,12 @@ static BOOL GameSystem_End(GameProc *proc, u32 *state, void *param, void *work) 
     return TRUE;
 }
 
-GameSystemProcData *GameSystem_CreateProcData(GameEntryPoint entryPoint, u16 zoneId, VecFx32 *spawnPos, s16 rotation) {
+GameSystemProcData *GameSystem_CreateProcData(GameEntryPoint entryPoint, u16 zoneId, VecFx32 *spawnPosition,
+                                              s16 rotation) {
     MI_CpuFill8(&g_GameSystemProcData, 0, sizeof(g_GameSystemProcData));
     g_GameSystemProcData.entryPoint = entryPoint;
     g_GameSystemProcData.zoneId = zoneId;
-    g_GameSystemProcData.spawnPos = *spawnPos;
+    g_GameSystemProcData.spawnPosition = *spawnPosition;
     g_GameSystemProcData.rotation = rotation;
     return &g_GameSystemProcData;
 }
@@ -215,7 +216,7 @@ static void GSYS_Create(GameSystem *gsys, HeapID heapId, GameSystemProcData *pro
     gsys->field = NULL;
     gsys->comm = GameCommSystem_Create(gsys->heapId, gsys->gameData);
     gsys->padding28 = 0;
-    gsys->iss = InteractiveSound_Create(gsys->gameData, heapId);
+    gsys->interactiveSound = InteractiveSound_Create(gsys->gameData, heapId);
     gsys->festival = CreateLinkFestival(heapId, gsys);
     gsys->gameCommPaused = 0;
     gsys->lowBatteryCGearOff = FALSE;
@@ -228,7 +229,7 @@ static void GSYS_Free(GameSystem *gsys) {
     GSYS_ClearSleepCheckCallback(gsys);
     GSYS_ClearUICallback(gsys);
     FreeLinkFestival(gsys->festival);
-    InteractiveSound_Free(gsys->iss);
+    InteractiveSound_Free(gsys->interactiveSound);
     GameData_Free(gsys->gameData);
     FreeGameComm(gsys->comm);
     FreeZoneDataSystem();
@@ -253,9 +254,9 @@ static BOOL GSYS_Update(GameSystem *gsys) {
         GSYS_UpdateEvents(gsys);
         GameCommSystem_Main(gsys->comm);
     }
-    gsys->procManagerState = GFL_ProcMgrUpdate(gsys->procManager);
+    gsys->procManagerState = GFL_ProcManagerUpdate(gsys->procManager);
     FieldSound_Update(GameData_GetFieldSoundSystem(gsys->gameData));
-    InteractiveSound_Update(gsys->iss);
+    InteractiveSound_Update(gsys->interactiveSound);
     GameSystemTimer_Update(gsys->gameData);
     LinkFestival_Update(gsys->festival);
     if (GameData_Is30FPSMode(gsys->gameData)) {
@@ -297,7 +298,7 @@ void GSYS_QueueProc(GameSystem *gsys, s32 overlayId, const GameProcFunctions *fu
 }
 
 void GSYS_StartFieldMapProc(GameSystem *gsys) {
-    GSYS_QueueProc(gsys, OVERLAY_ID(36), &FIELDMAP_PROC_FUNCS, gsys);
+    GSYS_QueueProc(gsys, OVERLAY_ID(36), &FIELD_MAP_PROC_FUNCS, gsys);
 }
 
 BOOL GSYS_GetEventRunningFlag(GameSystem *gsys) {
@@ -307,7 +308,7 @@ BOOL GSYS_GetEventRunningFlag(GameSystem *gsys) {
     return gsys->eventRunning;
 }
 
-BOOL GSYS_GetProcMgrState(GameSystem *gsys) {
+BOOL GSYS_GetProcManagerState(GameSystem *gsys) {
     return gsys->procManagerState;
 }
 
@@ -354,8 +355,8 @@ u8 GSYS_IsNetErrorPending(GameSystem *gsys) {
     return gsys->netErrorPending;
 }
 
-ISS *GameSystem_GetISS(GameSystem *gsys) {
-    return gsys->iss;
+ISS *GameSystem_GetInteractiveSound(GameSystem *gsys) {
+    return gsys->interactiveSound;
 }
 
 GameCommSys *GSYS_GetGameCommSystem(GameSystem *gsys) {
@@ -394,8 +395,8 @@ static BOOL GSYS_CanBootGameComm(GameSystem *gsys) {
 BOOL GSYS_TryBootGameComm(GameSystem *gsys) {
     GameCommSys *comm = GSYS_GetGameCommSystem(gsys);
 
-    if (!GFL_NetIsInitialized() && !GameCommSys_BootCheck(comm) && GSYS_CanBootGameComm(gsys) == TRUE) {
-        GameCommSys_Boot(comm, GAME_COMM_NO_BEACON_SEARCH, gsys);
+    if (!GFL_NetIsInitialized() && !GameCommSystem_BootCheck(comm) && GSYS_CanBootGameComm(gsys) == TRUE) {
+        GameCommSystem_Boot(comm, GAME_COMM_NO_BEACON_SEARCH, gsys);
         return TRUE;
     }
     return FALSE;
@@ -432,7 +433,7 @@ static void GSYS_ClearUICallback(GameSystem *gsys) {
 static BOOL GSYS_SleepCheckCallback(void *work) {
     GameSystem *gsys = work;
 
-    if (GameCommSys_BootCheck(GSYS_GetGameCommSystem(gsys))) {
+    if (GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
         return TRUE;
     }
     if (NetIw_IsRunning()) {

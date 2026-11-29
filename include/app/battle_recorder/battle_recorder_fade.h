@@ -32,22 +32,22 @@ enum {
 };
 
 BrFade *BattleRecorderFade_Init(HeapID heapId);
-void BattleRecorderFade_Exit(BrFade *p_wk);
-void BattleRecorderFade_Main(BrFade *p_wk);
-void BattleRecorderFade_StartFade(BrFade *p_wk, u32 type, u32 display, u32 dir);
+void BattleRecorderFade_Exit(BrFade *p_work);
+void BattleRecorderFade_Main(BrFade *p_work);
+void BattleRecorderFade_StartFade(BrFade *p_work, u32 type, u32 display, u32 dir);
 // sync is the master brightness's frames per step, or the steps of the alpha and palette fades, 16 / the fade
 // update frequency if 0
-void BattleRecorderFade_StartFadeEx(BrFade *p_wk, u32 type, u32 display, u32 dir, u32 sync);
+void BattleRecorderFade_StartFadeEx(BrFade *p_work, u32 type, u32 display, u32 dir, u32 sync);
 BOOL BattleRecorderFade_IsEnd(const BrFade *cp_work);
 // Copies the palettes in VRAM to the fade's buffers
-void BattleRecorderFade_LoadPltt(BrFade *p_wk);
-void BattleRecorderFade_SetColor(BrFade *p_wk, u16 color);
+void BattleRecorderFade_LoadPltt(BrFade *p_work);
+void BattleRecorderFade_SetColor(BrFade *p_work, u16 color);
 // Sets the screens' palettes to the color
-void BattleRecorderFade_FillColor(BrFade *p_wk, u32 display);
+void BattleRecorderFade_FillColor(BrFade *p_work, u32 display);
 // Sets the alpha of the screens' BGs, hiding them at 0
-void BattleRecorderFade_SetAlpha(BrFade *p_wk, u32 display, u32 ev);
+void BattleRecorderFade_SetAlpha(BrFade *p_work, u32 display, u32 ev);
 // Loads a palette into one of the fade's PaletteFade buffers
-void BattleRecorderFade_LoadPlttArc(BrFade *p_wk, ArcTool *handle, u32 fileId, u32 buffer, u32 offset, u32 size,
+void BattleRecorderFade_LoadPlttArc(BrFade *p_work, ArcTool *handle, u32 fileId, u32 buffer, u32 offset, u32 size,
                                     HeapID heapId);
 
 // PLTT-only override: sub BG palettes 12 and 13 fade to white.

@@ -47,7 +47,7 @@ static void FieldMapControlNoGrid_Create(Field *field, VecFx32 *pos, u16 dir) {
     Field_SetController(field, FieldMapControlNoGrid_CreateWork(field, Field_GetHeapID(field)));
     Field_SetPlayerPositionPtr(field, GetMModelWPositionPtr(FieldPlayer_GetActor(player)));
     FieldPlayer_SetRailPosition(
-        player, PlayerState_GetRailPos(GameData_GetPlayerState(GSYS_GetGameData(Field_GetGameSystem(field)))));
+        player, PlayerState_GetRailPosition(GameData_GetPlayerState(GSYS_GetGameData(Field_GetGameSystem(field)))));
     FieldPlayer_GetRailWorldPosition(player, pos);
     FieldPlayer_SetWPosition(player, pos);
     FieldPlayer_SetDirection(player, dir);

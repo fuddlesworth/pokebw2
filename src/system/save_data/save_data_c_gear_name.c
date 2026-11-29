@@ -26,12 +26,12 @@ void CGearName_Init(u16 *name) {
     StrBuf *str;
 
     MI_CpuFill8(name, 0, getNameSize());
-    msgData =
-        GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_CASTELIA_CITY_13, HEAPID_TAIL(HEAPID_SAVEDATA));
-    str = GFL_MsgDataLoadStrbufNew(msgData, CasteliaCity13_Text_Awesome);
-    GFL_StrBufStoreString(str, name, CGEAR_NAME_LENGTH);
-    GFL_StrBufFree(str);
-    GFL_MsgDataFree(msgData);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_CASTELIA_CITY_13,
+                                        HEAPID_TAIL(HEAPID_SAVEDATA));
+    str = GFL_MessageDataLoadStringBufferNew(msgData, CasteliaCity13_Text_Awesome);
+    GFL_StringBufStoreString(str, name, CGEAR_NAME_LENGTH);
+    GFL_StringBufFree(str);
+    GFL_MessageDataFree(msgData);
 }
 
 u16 *CGearName_GetFromSave(SaveControl *save) {
@@ -41,7 +41,7 @@ u16 *CGearName_GetFromSave(SaveControl *save) {
 }
 
 void CGearName_Set(u16 *dest, StrBuf *name) {
-    GFL_StrBufStoreString(name, dest, CGEAR_NAME_LENGTH);
+    GFL_StringBufStoreString(name, dest, CGEAR_NAME_LENGTH);
 }
 
 const u16 *CGearName_Get(u16 *name) {

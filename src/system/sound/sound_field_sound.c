@@ -1,7 +1,7 @@
 // The field's choice of BGM for a zone: the zone's own, the cycling or surfing BGM, or one that an event flag or the
 // Funfest puts on it. The file's name is descriptive, a guess: the ROM has no string for it. Names from swan
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except ZoneBGMOverride, sFunfestBGMExcludedParentZones,
-// sFunfestBGMExcludedZones, FieldSnd_DuckVolume and FieldSnd_RestoreVolume
+// sFunfestBGMExcludedZones, FieldSound_DuckVolume and FieldSound_RestoreVolume
 
 #include "types.h"
 #include "constants/sound.h"
@@ -51,7 +51,7 @@ static const ZoneBGMOverride ZONE_WORK_BGM_MAP[] = {
     { 0x9f2, 0x7c, SEQ_BGM_E_C08_ICE },
 };
 
-void FieldSnd_ChangeZoneBGM(FieldSound *fieldSound, GameData *gameData, u16 zoneId) {
+void FieldSound_ChangeZoneBGM(FieldSound *fieldSound, GameData *gameData, u16 zoneId) {
     u8 season = GameData_GetSeason(gameData);
     u32 bgm = GetZoneBGMOverrideID(gameData, zoneId);
     u16 fadeOutFrames;
@@ -60,7 +60,7 @@ void FieldSnd_ChangeZoneBGM(FieldSound *fieldSound, GameData *gameData, u16 zone
     if (bgm == NO_BGM_OVERRIDE) {
         bgm = GetRegularZoneBGMID(gameData, zoneId, season);
     }
-    if (GetPlayerLandSurfCycleState(gameData) == FLD_PLAYER_EXSTATE_CYCLING) {
+    if (GetPlayerLandSurfCycleState(gameData) == FIELD_PLAYER_EXSTATE_CYCLING) {
         fadeOutFrames = 60;
         fadeInFrames = 60;
     } else {
@@ -70,7 +70,7 @@ void FieldSnd_ChangeZoneBGM(FieldSound *fieldSound, GameData *gameData, u16 zone
     FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_CHANGE, bgm, fadeOutFrames, fadeInFrames);
 }
 
-void FieldSnd_SetZoneBGM(FieldSound *fieldSound, GameData *gameData, u16 zoneId, u8 season) {
+void FieldSound_SetZoneBGM(FieldSound *fieldSound, GameData *gameData, u16 zoneId, u8 season) {
     u32 bgm = GetZoneBGMOverrideID(gameData, zoneId);
 
     if (bgm == NO_BGM_OVERRIDE) {
@@ -79,25 +79,25 @@ void FieldSnd_SetZoneBGM(FieldSound *fieldSound, GameData *gameData, u16 zoneId,
     FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_PREPARE, bgm, 60, 0);
 }
 
-void FieldSnd_FadeInImmediate(FieldSound *fieldSound, GameData *gameData) {
+void FieldSound_FadeInImmediate(FieldSound *fieldSound, GameData *gameData) {
     FieldSound_SendRequest(fieldSound, FIELD_SOUND_FADE_IN, 0, 0, 0);
 }
 
-void FieldSnd_SetBGMOnPlayerExStateChange(FieldSound *fieldSound, GameData *gameData, u16 zoneId) {
+void FieldSound_SetBGMOnPlayerExStateChange(FieldSound *fieldSound, GameData *gameData, u16 zoneId) {
     u8 season = GameData_GetSeason(gameData);
     u32 bgm = GetMapBGMIDByPlayerState(gameData, zoneId, season);
 
     FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_CHANGE, bgm, 30, 0);
 }
 
-void FieldSnd_DuckVolume(FieldSound *fieldSound, ISS *iss) {
-    ISS3DSoundSys_ReqChangeMasterVolume(ISS_Get3DSoundSys(iss), 0);
-    FieldSnd_SetPlayerVolumeFade(fieldSound, 64, 6);
+void FieldSound_DuckVolume(FieldSound *fieldSound, ISS *interactiveSound) {
+    InteractiveSound3DSoundSystem_RequestChangeMasterVolume(InteractiveSound_Get3DSoundSystem(interactiveSound), 0);
+    FieldSound_SetPlayerVolumeFade(fieldSound, 64, 6);
 }
 
-void FieldSnd_RestoreVolume(FieldSound *fieldSound, ISS *iss) {
-    ISS3DSoundSys_ReqChangeMasterVolume(ISS_Get3DSoundSys(iss), 127);
-    FieldSnd_SetPlayerVolumeFade(fieldSound, 127, 6);
+void FieldSound_RestoreVolume(FieldSound *fieldSound, ISS *interactiveSound) {
+    InteractiveSound3DSoundSystem_RequestChangeMasterVolume(InteractiveSound_Get3DSoundSystem(interactiveSound), 127);
+    FieldSound_SetPlayerVolumeFade(fieldSound, 127, 6);
 }
 
 u32 GetMapBGMIDByPlayerState2(GameData *gameData, s32 zoneId, u8 season) {
@@ -164,10 +164,10 @@ static u32 GetMapBGMIDByPlayerState(GameData *gameData, s32 zoneId, u8 season) {
     if (bgm != NO_BGM_OVERRIDE) {
         return bgm;
     }
-    if (exState == FLD_PLAYER_EXSTATE_SURF && GetZoneFlagsEnableCycleSurfBGM(zoneId)) {
+    if (exState == FIELD_PLAYER_EXSTATE_SURF && GetZoneFlagsEnableCycleSurfBGM(zoneId)) {
         return SEQ_BGM_NAMINORI;
     }
-    if (exState == FLD_PLAYER_EXSTATE_CYCLING && GetZoneFlagsEnableCycleSurfBGM(zoneId)) {
+    if (exState == FIELD_PLAYER_EXSTATE_CYCLING && GetZoneFlagsEnableCycleSurfBGM(zoneId)) {
         return SEQ_BGM_BICYCLE;
     }
     return GetRegularZoneBGMID(gameData, zoneId, season);

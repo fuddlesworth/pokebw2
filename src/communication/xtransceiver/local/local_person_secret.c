@@ -104,10 +104,10 @@ static BOOL LocalXtransceiverSecret_WholeCall(LocalTvtPerson *person, const Loca
 static u32 LocalXtransceiverSecret_GetMeeting(LocalTvtCallData *data);
 static u32 LocalXtransceiverSecret_GetChatMessage(u8 *surveyAnswers, LocalTvtCallData *data, LocalTvtMessage *message);
 static void LocalXtransceiverSecret_SetWords(LocalTvtCallData *data, LocalTvtMessage *message, u32 callCount,
-                                             u32 answerMsg, BOOL answered);
+                                             u32 answerMessage, BOOL answered);
 static u16 LocalXtransceiverSecret_GetSurveyChatMessage(LocalTvtCallData *data, u16 person, BOOL answered);
 static u32 LocalXtransceiverSecret_GetRandomChatMessage(LocalTvtCallData *data, u32 callCount);
-static void LocalXtransceiverSecret_GetSurveyAnswer(u8 *surveyAnswers, u8 callCount, u32 *answerMsg, BOOL *answered,
+static void LocalXtransceiverSecret_GetSurveyAnswer(u8 *surveyAnswers, u8 callCount, u32 *answerMessage, BOOL *answered,
                                                     BOOL *asked);
 static u32 LocalXtransceiverSecret_GetStageCallType(u32 stage);
 static u32 LocalXtransceiverSecret_GetStageFace(u32 stage);
@@ -451,14 +451,14 @@ static u32 LocalXtransceiverSecret_GetChatMessage(u8 *surveyAnswers, LocalTvtCal
     u32 meeting;
     BOOL answered;
     BOOL asked;
-    u32 answerMsg;
+    u32 answerMessage;
 
     LocalXtransceiverCallData_IsPlayerMale(data);
     callCount = LocalXtransceiverCallData_GetCallCount(data, LOCAL_XTRANSCEIVER_CALL_SECRET);
     callType = LocalXtransceiverSecret_GetStageCallType(LocalXtransceiverSecret_GetStage(callCount));
     meeting = LocalXtransceiverSecret_GetMeeting(data);
-    LocalXtransceiverSecret_GetSurveyAnswer(surveyAnswers, callCount, &answerMsg, &answered, &asked);
-    LocalXtransceiverSecret_SetWords(data, message, callCount, answerMsg, answered);
+    LocalXtransceiverSecret_GetSurveyAnswer(surveyAnswers, callCount, &answerMessage, &answered, &asked);
+    LocalXtransceiverSecret_SetWords(data, message, callCount, answerMessage, answered);
     if (meeting == 2) {
         return 244;
     }
@@ -479,21 +479,21 @@ static u32 LocalXtransceiverSecret_GetChatMessage(u8 *surveyAnswers, LocalTvtCal
 }
 
 static void LocalXtransceiverSecret_SetWords(LocalTvtCallData *data, LocalTvtMessage *message, u32 callCount,
-                                             u32 answerMsg, BOOL answered) {
+                                             u32 answerMessage, BOOL answered) {
     GameData *gameData = LocalXtransceiverCallData_GetGameData(data);
 
     LocalXtransceiverMessage_SetPlayerName(message, gameData);
     if (callCount == SECRET_CALL_BADGES) {
         LocalXtransceiverMessage_SetNumber(message, LocalXtransceiverCallData_GetBadgeCount(data), 1, 1);
     } else if (callCount == SECRET_CALL_STARTER) {
-        u16 *starter = EventWork_GetWkPtr(GameData_GetEventWork(gameData), EVENT_WORK_0x4030);
-        MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TYPE_NAMES,
-                                              HEAPID_TAIL(HEAPID_LOCAL_XTRANSCEIVER));
+        u16 *starter = EventWork_GetWorkPtr(GameData_GetEventWork(gameData), EVENT_WORK_0x4030);
+        MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TYPE_NAMES,
+                                                     HEAPID_TAIL(HEAPID_LOCAL_XTRANSCEIVER));
 
         LocalXtransceiverMessage_SetWord(message, msgData, sLocalXtransceiverStarterTypes[*starter], 1);
-        GFL_MsgDataFree(msgData);
+        GFL_MessageDataFree(msgData);
     } else if (callCount < SECRET_SURVEY_CALLS && answered) {
-        LocalXtransceiverMessage_SetSurveyAnswer(message, 1, answerMsg);
+        LocalXtransceiverMessage_SetSurveyAnswer(message, 1, answerMessage);
     }
 }
 
@@ -514,7 +514,7 @@ static u32 LocalXtransceiverSecret_GetRandomChatMessage(LocalTvtCallData *data, 
     return GFL_RandomLC(9) + 233;
 }
 
-static void LocalXtransceiverSecret_GetSurveyAnswer(u8 *surveyAnswers, u8 callCount, u32 *answerMsg, BOOL *answered,
+static void LocalXtransceiverSecret_GetSurveyAnswer(u8 *surveyAnswers, u8 callCount, u32 *answerMessage, BOOL *answered,
                                                     BOOL *asked) {
     u32 question;
     u32 answer;
@@ -527,11 +527,11 @@ static void LocalXtransceiverSecret_GetSurveyAnswer(u8 *surveyAnswers, u8 callCo
     answer = SurveySave_ReadAnswer(surveyAnswers, question);
     *asked = TRUE;
     if (answer == 0) {
-        *answerMsg = 0;
+        *answerMessage = 0;
         *answered = FALSE;
         return;
     }
-    *answerMsg = GetSurveyAnswerMsgID(question, answer - 1);
+    *answerMessage = GetSurveyAnswerMessageID(question, answer - 1);
     *answered = TRUE;
 }
 

@@ -43,7 +43,7 @@ typedef struct {
 } MailBoxMenuItem;
 
 // clang-format off
-const BGSysVRAMConfig MailBox_VRAMConfig = {
+const BGSystemVRAMConfig MailBox_VRAMConfig = {
     GX_VRAM_BG_128_B,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_64_E,  GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_0_A, GX_VRAM_TEXPLTT_01_FG,   GX_OBJVRAMMODE_CHAR_1D_32K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -52,20 +52,20 @@ const BGSysVRAMConfig MailBox_VRAMConfig = {
 // clang-format on
 
 void MailBox_VBlank(TCB *tcb, void *data) {
-    GFL_BGSysUpdate();
-    ClActSys_VBlank();
+    GFL_BGSystemUpdate();
+    CellActorSystem_VBlank();
 }
 
 void MailBox_SetVRAMBanks(void) {
-    GFL_BGSysSetVRAMBanks(&MailBox_VRAMConfig);
+    GFL_BGSystemSetVRAMBanks(&MailBox_VRAMConfig);
 }
 
 void MailBox_InitBGs(MailBoxWork *work) {
-    GFL_BGSysCreate(HEAPID_MAILBOX_VIEW);
+    GFL_BGSystemCreate(HEAPID_MAILBOX_VIEW);
     {
-        BGSysLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+        BGSystemLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
-        GFL_BGSysSetLCDConfig(&lcdConfig);
+        GFL_BGSystemSetLCDConfig(&lcdConfig);
     }
     {
         BGSetup bg = { 0,
@@ -82,9 +82,9 @@ void MailBox_InitBGs(MailBoxWork *work) {
                        GX_BG_AREAOVER_XLU,
                        0 };
 
-        GFL_BGSysCreateBG(4, &bg, BGMODE_TEXT);
-        GFL_BGSysClearScr(4);
-        GFL_BGSysClearCharCore(4, BGSYS_TILE_SIZE_16, 0, HEAPID_MAILBOX_VIEW);
+        GFL_BGSystemCreateBG(4, &bg, BGMODE_TEXT);
+        GFL_BGSystemClearScript(4);
+        GFL_BGSystemClearCharCore(4, BGSYS_TILE_SIZE_16, 0, HEAPID_MAILBOX_VIEW);
     }
     {
         BGSetup bg = { 0,
@@ -101,9 +101,9 @@ void MailBox_InitBGs(MailBoxWork *work) {
                        GX_BG_AREAOVER_XLU,
                        0 };
 
-        GFL_BGSysCreateBG(5, &bg, BGMODE_TEXT);
-        GFL_BGSysClearScr(5);
-        GFL_BGSysClearCharCore(5, BGSYS_TILE_SIZE_16, 0, HEAPID_MAILBOX_VIEW);
+        GFL_BGSystemCreateBG(5, &bg, BGMODE_TEXT);
+        GFL_BGSystemClearScript(5);
+        GFL_BGSystemClearCharCore(5, BGSYS_TILE_SIZE_16, 0, HEAPID_MAILBOX_VIEW);
     }
     {
         BGSetup bg = { 0,
@@ -120,9 +120,9 @@ void MailBox_InitBGs(MailBoxWork *work) {
                        GX_BG_AREAOVER_XLU,
                        0 };
 
-        GFL_BGSysCreateBG(6, &bg, BGMODE_TEXT);
-        GFL_BGSysClearScr(6);
-        GFL_BGSysClearCharCore(6, BGSYS_TILE_SIZE_16, 0, HEAPID_MAILBOX_VIEW);
+        GFL_BGSystemCreateBG(6, &bg, BGMODE_TEXT);
+        GFL_BGSystemClearScript(6);
+        GFL_BGSystemClearCharCore(6, BGSYS_TILE_SIZE_16, 0, HEAPID_MAILBOX_VIEW);
     }
     {
         BGSetup bg = { 0,
@@ -139,7 +139,7 @@ void MailBox_InitBGs(MailBoxWork *work) {
                        GX_BG_AREAOVER_XLU,
                        0 };
 
-        GFL_BGSysCreateBG(7, &bg, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(7, &bg, BGMODE_TEXT);
     }
     {
         BGSetup bg = { 0,
@@ -156,9 +156,9 @@ void MailBox_InitBGs(MailBoxWork *work) {
                        GX_BG_AREAOVER_XLU,
                        0 };
 
-        GFL_BGSysCreateBG(0, &bg, BGMODE_TEXT);
-        GFL_BGSysClearScr(0);
-        GFL_BGSysClearCharCore(0, BGSYS_TILE_SIZE_16, 0, HEAPID_MAILBOX_VIEW);
+        GFL_BGSystemCreateBG(0, &bg, BGMODE_TEXT);
+        GFL_BGSystemClearScript(0);
+        GFL_BGSystemClearCharCore(0, BGSYS_TILE_SIZE_16, 0, HEAPID_MAILBOX_VIEW);
     }
     {
         BGSetup bg = { 0,
@@ -175,9 +175,9 @@ void MailBox_InitBGs(MailBoxWork *work) {
                        GX_BG_AREAOVER_XLU,
                        0 };
 
-        GFL_BGSysCreateBG(1, &bg, BGMODE_TEXT);
-        GFL_BGSysClearScr(1);
-        GFL_BGSysClearCharCore(1, BGSYS_TILE_SIZE_16, 0, HEAPID_MAILBOX_VIEW);
+        GFL_BGSystemCreateBG(1, &bg, BGMODE_TEXT);
+        GFL_BGSystemClearScript(1);
+        GFL_BGSystemClearCharCore(1, BGSYS_TILE_SIZE_16, 0, HEAPID_MAILBOX_VIEW);
     }
     {
         BGSetup bg = { 0,
@@ -194,8 +194,8 @@ void MailBox_InitBGs(MailBoxWork *work) {
                        GX_BG_AREAOVER_XLU,
                        0 };
 
-        GFL_BGSysCreateBG(2, &bg, BGMODE_TEXT);
-        GFL_BGSysClearScr(2);
+        GFL_BGSystemCreateBG(2, &bg, BGMODE_TEXT);
+        GFL_BGSystemClearScript(2);
     }
     {
         BGSetup bg = { 0,
@@ -212,44 +212,44 @@ void MailBox_InitBGs(MailBoxWork *work) {
                        GX_BG_AREAOVER_XLU,
                        0 };
 
-        GFL_BGSysCreateBG(3, &bg, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(3, &bg, BGMODE_TEXT);
     }
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG1, TRUE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG2, TRUE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG3, TRUE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG1, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG2, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG3, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG2, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG3, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG0, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG1, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG2, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG3, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 void MailBox_FreeBGs(MailBoxWork *work) {
-    GFL_BGSysReleaseBG(3);
-    GFL_BGSysReleaseBG(2);
-    GFL_BGSysReleaseBG(1);
-    GFL_BGSysReleaseBG(0);
-    GFL_BGSysReleaseBG(7);
-    GFL_BGSysReleaseBG(6);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(4);
-    GFL_BGSysFree();
+    GFL_BGSystemReleaseBG(3);
+    GFL_BGSystemReleaseBG(2);
+    GFL_BGSystemReleaseBG(1);
+    GFL_BGSystemReleaseBG(0);
+    GFL_BGSystemReleaseBG(7);
+    GFL_BGSystemReleaseBG(6);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(4);
+    GFL_BGSystemFree();
 }
 
 void MailBox_LoadBGGraphics(MailBoxWork *work) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_MAILBOX, HEAPID_MAILBOX_VIEW);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_MAILBOX, HEAPID_MAILBOX_VIEW);
     NNSG2dCharacterData *character;
     void *file;
     u8 *chars;
 
-    GFL_BGSysLoadArcNCGRStatic(arc, 42, 7, 0, 0, TRUE, HEAPID_MAILBOX_VIEW);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 41, 7, 0, 0, TRUE, HEAPID_MAILBOX_VIEW);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 42, 7, 0, 0, TRUE, HEAPID_MAILBOX_VIEW);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 41, 7, 0, 0, TRUE, HEAPID_MAILBOX_VIEW);
     GFL_G2DIOLoadArcNCLRDefault(arc, 43, PALTYPE_SUB_BG, 0, 0, HEAPID_MAILBOX_VIEW);
-    GFL_BGSysLoadArcNCGRStatic(arc, 38, 3, 0, 0, TRUE, HEAPID_MAILBOX_VIEW);
-    GFL_BGSysLoadArcNCGRStatic(arc, 38, 1, 0, 0, TRUE, HEAPID_MAILBOX_VIEW);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 37, 3, 0, 0, TRUE, HEAPID_MAILBOX_VIEW);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 38, 3, 0, 0, TRUE, HEAPID_MAILBOX_VIEW);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 38, 1, 0, 0, TRUE, HEAPID_MAILBOX_VIEW);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 37, 3, 0, 0, TRUE, HEAPID_MAILBOX_VIEW);
     GFL_G2DIOLoadArcNCLRDefault(arc, 39, PALTYPE_MAIN_BG, 0, 0, HEAPID_MAILBOX_VIEW);
     file = GFL_G2DIOReadBGNCGRArc(arc, 38, TRUE, &character, HEAPID_MAILBOX_VIEW);
     chars = character->pRawData;
@@ -260,45 +260,45 @@ void MailBox_LoadBGGraphics(MailBoxWork *work) {
 }
 
 void MailBox_LoadSystemPalettes(MailBoxWork *work) {
-    LoadSysMsgBox(0, 0x3e2, 13, 0, HEAPID_MAILBOX_VIEW);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 7 * 0x40, 0x20, HEAPID_MAILBOX_VIEW);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 7 * 0x40 + 0x20, 0x20, HEAPID_MAILBOX_VIEW);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 7 * 0x40 + 0x20, 0x20, HEAPID_MAILBOX_VIEW);
+    LoadSystemMessageBox(0, 0x3e2, 13, 0, HEAPID_MAILBOX_VIEW);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 7 * 0x40, 0x20, HEAPID_MAILBOX_VIEW);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 7 * 0x40 + 0x20, 0x20, HEAPID_MAILBOX_VIEW);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 7 * 0x40 + 0x20, 0x20, HEAPID_MAILBOX_VIEW);
 }
 
 void MailBox_CreateFrames(MailBoxWork *work) {
     u32 i;
     u16 *screen;
 
-    work->view->frames = BGWinFrame_Create(2, 11, HEAPID_MAILBOX_VIEW);
+    work->view->frames = BGWindowFrame_Create(2, 11, HEAPID_MAILBOX_VIEW);
     for (i = 0; i < MAILBOX_PAGE_SIZE; i++) {
-        BGWinFrame_InitFrame(work->view->frames, i, 2, 14, 4);
+        BGWindowFrame_InitFrame(work->view->frames, i, 2, 14, 4);
     }
-    BGWinFrame_InitFrame(work->view->frames, MAILBOX_FRAME_SELECTED, 1, 14, 4);
-    BGWinFrame_LoadScreen(work->view->frames, 0, ARCID_MAILBOX, 40, TRUE);
-    screen = BGWinFrame_GetScreen(work->view->frames, 0);
+    BGWindowFrame_InitFrame(work->view->frames, MAILBOX_FRAME_SELECTED, 1, 14, 4);
+    BGWindowFrame_LoadScreen(work->view->frames, 0, ARCID_MAILBOX, 40, TRUE);
+    screen = BGWindowFrame_GetScreen(work->view->frames, 0);
     for (i = 1; i <= MAILBOX_FRAME_SELECTED; i++) {
-        MI_CpuCopy8(screen, BGWinFrame_GetScreen(work->view->frames, i), 14 * 4 * sizeof(u16));
+        MI_CpuCopy8(screen, BGWindowFrame_GetScreen(work->view->frames, i), 14 * 4 * sizeof(u16));
     }
     for (i = 0; i < MAILBOX_PAGE_SIZE; i++) {
-        BGWinFrame_Put(work->view->frames, i, (i % 2) * 16 + 1, (i / 2) * 4);
+        BGWindowFrame_Put(work->view->frames, i, (i % 2) * 16 + 1, (i / 2) * 4);
     }
 }
 
 void MailBox_FreeFrames(MailBoxWork *work) {
-    BGWinFrame_Delete(work->view->frames);
+    BGWindowFrame_Delete(work->view->frames);
 }
 
 void MailBox_LoadMessages(MailBoxView *view) {
-    view->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MAILBOX_MESSAGE_FILE, HEAPID_MAILBOX_VIEW);
+    view->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MAILBOX_MESSAGE_FILE, HEAPID_MAILBOX_VIEW);
     view->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_MAILBOX_VIEW);
-    view->stringBuffer = GFL_StrBufCreate(0x400, HEAPID_MAILBOX_VIEW);
+    view->stringBuffer = GFL_StringBufCreate(0x400, HEAPID_MAILBOX_VIEW);
 }
 
 void MailBox_FreeMessages(MailBoxView *view) {
-    GFL_StrBufFree(view->stringBuffer);
+    GFL_StringBufFree(view->stringBuffer);
     GFL_WordSetSystemFree(view->wordSet);
-    GFL_MsgDataFree(view->msgData);
+    GFL_MessageDataFree(view->msgData);
 }
 
 void MailBox_CreateYesNoMenu(MailBoxWork *work) {
@@ -307,12 +307,12 @@ void MailBox_CreateYesNoMenu(MailBoxWork *work) {
     init.heapId = HEAPID_MAILBOX_VIEW;
     init.itemCount = 2;
     init.items = work->view->yesNoItems;
-    init.posType = APP_TASKMENU_POS_TOP_LEFT;
+    init.positionType = APP_TASKMENU_POSITION_TOP_LEFT;
     init.x = 21;
     init.y = 8;
     init.width = 10;
     init.height = 3;
-    work->view->menu = AppTaskMenu_Create(&init, work->view->menuRes);
+    work->view->menu = AppTaskMenu_Create(&init, work->view->menuResource);
 }
 
 void MailBox_CreateMenuResources(MailBoxWork *work) {
@@ -328,15 +328,17 @@ void MailBox_CreateMenuResources(MailBoxWork *work) {
     };
     u16 i;
 
-    work->view->menuRes = AppTaskMenuRes_Create(0, 5, work->font, work->view->printQueue, HEAPID_MAILBOX_VIEW);
+    work->view->menuResource =
+        AppTaskMenuResource_Create(0, 5, work->font, work->view->printQueue, HEAPID_MAILBOX_VIEW);
     for (i = 0; i < 4; i++) {
         work->view->menuItems[i].str =
-            GFL_MsgDataLoadStrbufNew(work->view->msgData, sMailBoxMainMenuItems[i].messageId);
+            GFL_MessageDataLoadStringBufferNew(work->view->msgData, sMailBoxMainMenuItems[i].messageId);
         work->view->menuItems[i].color = PRINT_COLOR(14, 15, 3);
         work->view->menuItems[i].type = sMailBoxMainMenuItems[i].type;
     }
     for (i = 0; i < 2; i++) {
-        work->view->yesNoItems[i].str = GFL_MsgDataLoadStrbufNew(work->view->msgData, sMailBoxYesNoItems[i].messageId);
+        work->view->yesNoItems[i].str =
+            GFL_MessageDataLoadStringBufferNew(work->view->msgData, sMailBoxYesNoItems[i].messageId);
         work->view->yesNoItems[i].color = PRINT_COLOR(14, 15, 3);
         work->view->yesNoItems[i].type = sMailBoxYesNoItems[i].type;
     }
@@ -346,11 +348,11 @@ void MailBox_FreeMenuResources(MailBoxWork *work) {
     int i;
 
     for (i = 0; i < 4; i++) {
-        GFL_StrBufFree(work->view->menuItems[i].str);
+        GFL_StringBufFree(work->view->menuItems[i].str);
     }
-    GFL_StrBufFree(work->view->yesNoItems[MAIL_ANSWER_YES].str);
-    GFL_StrBufFree(work->view->yesNoItems[MAIL_ANSWER_NUMBER].str);
-    AppTaskMenuRes_Free(work->view->menuRes);
+    GFL_StringBufFree(work->view->yesNoItems[MAIL_ANSWER_YES].str);
+    GFL_StringBufFree(work->view->yesNoItems[MAIL_ANSWER_NUMBER].str);
+    AppTaskMenuResource_Free(work->view->menuResource);
 }
 
 void MailBox_CreateMainMenu(MailBoxWork *work) {
@@ -359,12 +361,12 @@ void MailBox_CreateMainMenu(MailBoxWork *work) {
     init.heapId = HEAPID_MAILBOX_VIEW;
     init.itemCount = 4;
     init.items = work->view->menuItems;
-    init.posType = APP_TASKMENU_POS_TOP_LEFT;
+    init.positionType = APP_TASKMENU_POSITION_TOP_LEFT;
     init.x = 20;
     init.y = 12;
     init.width = 12;
     init.height = 3;
-    work->view->menu = AppTaskMenu_Create(&init, work->view->menuRes);
+    work->view->menu = AppTaskMenu_Create(&init, work->view->menuResource);
 }
 
 void MailBox_FreeMenu(MailBoxWork *work) {
@@ -407,10 +409,10 @@ void MailBox_UpdateMailList(MailBoxWork *work) {
 
     for (i = 0; i < MAILBOX_PAGE_SIZE; i++) {
         if (mails[i] == MAILBOX_NO_MAIL) {
-            BGWinFrame_Hide(work->view->frames, frame);
+            BGWindowFrame_Hide(work->view->frames, frame);
         } else {
             MailBox_DrawMailFrame(work, frame, window, mails[i]);
-            BGWinFrame_Show(work->view->frames, frame);
+            BGWindowFrame_Show(work->view->frames, frame);
         }
         window++;
         frame++;
@@ -419,7 +421,7 @@ void MailBox_UpdateMailList(MailBoxWork *work) {
 
 void MailBox_ShowSelectedFrame(MailBoxWork *work) {
     MailBox_DrawMailFrame(work, MAILBOX_FRAME_SELECTED, MAILBOX_WINDOW_SELECTED_MAIL, work->mailIndex);
-    BGWinFrame_Put(work->view->frames, MAILBOX_FRAME_SELECTED, 4, 7);
+    BGWindowFrame_Put(work->view->frames, MAILBOX_FRAME_SELECTED, 4, 7);
 }
 
 BOOL MailBox_UpdatePaletteFx(MailBoxWork *work) {
@@ -428,10 +430,10 @@ BOOL MailBox_UpdatePaletteFx(MailBoxWork *work) {
     switch (fx->phase) {
     case MAILBOX_PALETTE_FX_APPLY_FIRST:
         if (!fx->onScreen) {
-            ClActor_SetPalette(work->view->actors[fx->target], fx->firstPalette, TRUE);
+            CellActor_SetPalette(work->view->actors[fx->target], fx->firstPalette, TRUE);
         } else {
-            GFL_BGSysSetScrPaletteNo(fx->target, fx->x, fx->y, fx->width, fx->height, fx->firstPalette);
-            GFL_BGSysQueueScrLoad(fx->target);
+            GFL_BGSystemSetScriptPaletteNumber(fx->target, fx->x, fx->y, fx->width, fx->height, fx->firstPalette);
+            GFL_BGSystemQueueScriptLoad(fx->target);
         }
         fx->phase++;
         break;
@@ -439,10 +441,10 @@ BOOL MailBox_UpdatePaletteFx(MailBoxWork *work) {
         fx->timer++;
         if (fx->timer == 4) {
             if (!fx->onScreen) {
-                ClActor_SetPalette(work->view->actors[fx->target], fx->secondPalette, TRUE);
+                CellActor_SetPalette(work->view->actors[fx->target], fx->secondPalette, TRUE);
             } else {
-                GFL_BGSysSetScrPaletteNo(fx->target, fx->x, fx->y, fx->width, fx->height, fx->secondPalette);
-                GFL_BGSysQueueScrLoad(fx->target);
+                GFL_BGSystemSetScriptPaletteNumber(fx->target, fx->x, fx->y, fx->width, fx->height, fx->secondPalette);
+                GFL_BGSystemQueueScriptLoad(fx->target);
             }
             fx->timer = 0;
             fx->phase++;
@@ -459,25 +461,26 @@ BOOL MailBox_UpdatePaletteFx(MailBoxWork *work) {
 }
 
 void MailBox_LoadMailGraphics(MailBoxWork *work) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_MAILBOX, HEAPID_MAILBOX_VIEW);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_MAILBOX, HEAPID_MAILBOX_VIEW);
     u8 design = MailData_GetDesign(work->view->mails[work->mailIndex]);
 
-    GFL_BGSysLoadArcNCGRStatic(arc, design + MAIL_FILE_CHAR_BASE, 5, 0, 0, TRUE, HEAPID_MAILBOX_VIEW);
+    GFL_BGSystemLoadArcNCGRStatic(arc, design + MAIL_FILE_CHAR_BASE, 5, 0, 0, TRUE, HEAPID_MAILBOX_VIEW);
     GFL_G2DIOLoadArcNCLRDefault(arc, design, PALTYPE_SUB_BG, 0, 0x40, HEAPID_MAILBOX_VIEW);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, design + MAIL_FILE_SCREEN_BASE, 5, 0, 0, TRUE, HEAPID_MAILBOX_VIEW);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, design + MAIL_FILE_SCREEN_BASE, 5, 0, 0, TRUE, HEAPID_MAILBOX_VIEW);
     GFL_ArcToolFree(arc);
 }
 
 void MailBox_CreateEasyChatDraw(MailBoxWork *work) {
     work->view->easyChatPrintQueue = PrintQueue_CreateDefault(HEAPID_MAILBOX_VIEW);
-    work->view->easyChatCellActorUnit = ClActUnit_Create(8, 2, HEAPID_MAILBOX_VIEW);
-    work->view->pmsDraw = PMSDraw_Create(work->view->easyChatCellActorUnit, CLACT_VRAM_SUB,
-                                         work->view->easyChatPrintQueue, work->font, 4, 4, HEAPID_MAILBOX_VIEW);
-    PMSDraw_SetBackColor(work->view->pmsDraw, 0);
+    work->view->easyChatCellActorUnit = CellActorUnit_Create(8, 2, HEAPID_MAILBOX_VIEW);
+    work->view->easyChatDraw =
+        EasyChatDraw_Create(work->view->easyChatCellActorUnit, CELL_ACTOR_VRAM_SUB, work->view->easyChatPrintQueue,
+                            work->font, 4, 4, HEAPID_MAILBOX_VIEW);
+    EasyChatDraw_SetBackColor(work->view->easyChatDraw, 0);
 }
 
 void MailBox_FreeEasyChatDraw(MailBoxWork *work) {
-    PMSDraw_Delete(work->view->pmsDraw);
+    EasyChatDraw_Delete(work->view->easyChatDraw);
     PrintQueue_Free(work->view->easyChatPrintQueue);
-    ClActUnit_Delete(work->view->easyChatCellActorUnit);
+    CellActorUnit_Delete(work->view->easyChatCellActorUnit);
 }

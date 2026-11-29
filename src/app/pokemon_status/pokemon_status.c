@@ -25,7 +25,7 @@ static BOOL PokemonStatus_ProcMain(GameProc *proc, u32 *state, void *data, void 
 GameProcFunctions PSTATUS_PROC_FUNCTIONS = { PokemonStatus_ProcInit, PokemonStatus_ProcMain, PokemonStatus_ProcExit };
 
 static BOOL PokemonStatus_ProcInit(GameProc *proc, u32 *state, void *data, void *work) {
-    PStatusParam *param = data;
+    PokemonStatusParam *param = data;
     PStatusWork *wk;
     PokeParty *party;
     PartyPkm *partyPkm;
@@ -34,26 +34,26 @@ static BOOL PokemonStatus_ProcInit(GameProc *proc, u32 *state, void *data, void 
 
     switch (*state) {
     case 0:
-        GFL_HeapCreateChild(HEAPID_USER, HEAPID_P_STATUS, 0x50000);
-        wk = GFL_ProcInitSubsystem(proc, sizeof(PStatusWork), HEAPID_P_STATUS);
+        GFL_HeapCreateChild(HEAPID_USER, HEAPID_POKEMON_STATUS, 0x50000);
+        wk = GFL_ProcInitSubsystem(proc, sizeof(PStatusWork), HEAPID_POKEMON_STATUS);
         MI_CpuFill8(wk, 0, sizeof(PStatusWork));
-        wk->heapId = HEAPID_P_STATUS;
+        wk->heapId = HEAPID_POKEMON_STATUS;
         if (param == NULL) {
-            param = GFL_HeapAllocate(HEAPID_USER, sizeof(PStatusParam), FALSE, "p_status.c", 77);
+            param = GFL_HeapAllocate(HEAPID_USER, sizeof(PokemonStatusParam), FALSE, "p_status.c", 77);
             if (!(GCTX_HIDGetHeldKeys() & PAD_BUTTON_X)) {
-                party = PokeParty_Create(HEAPID_USER);
-                PokeParty_InitCore(party, 6);
+                party = PokemonParty_Create(HEAPID_USER);
+                PokemonParty_InitCore(party, 6);
                 for (i = 0; i < DEBUG_PARTY_COUNT; i++) {
                     // The trainer ID 0xffffffff, not PKM_ID_RANDOM
-                    partyPkm = PokeParty_NewTempPkm(i + 3, 10, 0xffffffff, HEAPID_USER);
+                    partyPkm = PokemonParty_NewTempPkm(i + 3, 10, 0xffffffff, HEAPID_USER);
                     {
                         // "ブラック", Black
                         u16 otName[5] = { 0x30d6, 0x30e9, 0x30c3, 0x30af, 0xffff };
 
-                        PokeParty_SetParam(partyPkm, PKM_PARAM_OT_NAME_RAW, (u32)otName);
+                        PokemonParty_SetParam(partyPkm, PKM_PARAM_OT_NAME_RAW, (u32)otName);
                     }
-                    PokeParty_SetParam(partyPkm, PKM_PARAM_OT_GENDER, 0);
-                    PokeParty_AddPkm(party, partyPkm);
+                    PokemonParty_SetParam(partyPkm, PKM_PARAM_OT_GENDER, 0);
+                    PokemonParty_AddPkm(party, partyPkm);
                     GFL_HeapFree(partyPkm);
                 }
                 param->partyIndex = 0;
@@ -124,7 +124,7 @@ static BOOL PokemonStatus_ProcExit(GameProc *proc, u32 *state, void *data, void 
         GFL_HeapFree(wk->param);
     }
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_P_STATUS);
+    GFL_HeapDelete(HEAPID_POKEMON_STATUS);
     return TRUE;
 }
 

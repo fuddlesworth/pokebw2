@@ -78,7 +78,7 @@ static BOOL EventPdcReturn_Init(GameProc *proc, u32 *state, void *param, void *w
 
     GFL_HeapCreateChild(1, HEAPID_PDC_RETURN, 0x1000);
     wk = GFL_ProcInitSubsystem(proc, sizeof(EventPdcReturnWork), HEAPID_PDC_RETURN);
-    wk->name = GFL_StrBufCreate(32, HEAPID_PDC_RETURN);
+    wk->name = GFL_StringBufCreate(32, HEAPID_PDC_RETURN);
     wk->nameEntry = NULL;
     wk->boxMessage = NULL;
     wk->box = 0;
@@ -92,9 +92,9 @@ static BOOL EventPdcReturn_Exit(GameProc *proc, u32 *state, void *param, void *w
 
     FreeGameProcManager(wk->procManager);
     if (wk->boxMessage != NULL) {
-        GFL_StrBufFree(wk->boxMessage);
+        GFL_StringBufFree(wk->boxMessage);
     }
-    GFL_StrBufFree(wk->name);
+    GFL_StringBufFree(wk->name);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_PDC_RETURN);
     return TRUE;
@@ -117,7 +117,7 @@ static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *w
     StrBuf *oldName;
     BOOL nickname;
 
-    procRunning = GFL_ProcMgrUpdate(wk->procManager);
+    procRunning = GFL_ProcManagerUpdate(wk->procManager);
     if (procRunning == TRUE) {
         return FALSE;
     }
@@ -133,27 +133,28 @@ static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *w
             RecordAddOne(records, 0x54);
             JoinAvenue_RecordActivity(0x1f);
             textCopy(playerInfo->name, wk->name);
-            PokeParty_SetParam(prm->pkm, PKM_PARAM_OT_NAME, (u32)wk->name);
-            if (PokeParty_GetPkmCount(party) >= PokeParty_GetCapacity(party)) {
+            PokemonParty_SetParam(prm->pkm, PKM_PARAM_OT_NAME, (u32)wk->name);
+            if (PokemonParty_GetPkmCount(party) >= PokemonParty_GetCapacity(party)) {
                 box = BoxSaveAccessor_GetLastOpenedBox(boxes);
                 slot = 0;
                 BoxSaveAccessor_GetNextFreeBoxSlot(boxes, &box, &slot);
                 wk->box = box;
-                msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL, HEAPID_PDC_RETURN);
-                wk->boxMessage = GFL_MsgDataLoadStrbufNew(
+                msgData =
+                    GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL, HEAPID_PDC_RETURN);
+                wk->boxMessage = GFL_MessageDataLoadStringBufferNew(
                     msgData,
                     EventWork_FlagGet(GameData_GetEventWork(prm->gameData), FLAG_PDC_RETURN_BOX_MESSAGE) ? 0xb2 : 0xb1);
-                GFL_MsgDataFree(msgData);
+                GFL_MessageDataFree(msgData);
             }
-            PokeParty_SetupMetData(
+            PokemonParty_SetupMetData(
                 prm->pkm, 0, playerInfo,
                 ZoneData_GetPlaceNameID(PlayerState_GetZoneID(GameData_GetPlayerState(prm->gameData))), wk->heapId);
             firstCatch = FALSE;
-            nationalDex = PokeDex_IsNationalObtained(pokedex);
-            if (!PokeDex_IsCaught(pokedex, PokeParty_GetParam(prm->pkm, PKM_PARAM_SPECIES, NULL))) {
+            nationalDex = PokemonDex_IsNationalObtained(pokedex);
+            if (!PokemonDex_IsCaught(pokedex, PokemonParty_GetParam(prm->pkm, PKM_PARAM_SPECIES, NULL))) {
                 firstCatch = TRUE;
             }
-            PokeDex_RegistPkm(pokedex, prm->pkm);
+            PokemonDex_RegistPkm(pokedex, prm->pkm);
             addPkmToDex(pokedex, prm->pkm);
             wk->dex.pkm = prm->pkm;
             wk->dex.nationalDex = nationalDex;
@@ -170,7 +171,7 @@ static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *w
             (*state)++;
         } else {
             if (prm->result == PDC_RESULT_SEEN) {
-                PokeDex_RegistPkm(pokedex, prm->pkm);
+                PokemonDex_RegistPkm(pokedex, prm->pkm);
             }
             *state = PDC_RETURN_SEQUENCE_END;
         }
@@ -198,14 +199,14 @@ static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *w
     case PDC_RETURN_SEQUENCE_NAME_ENTRY:
         if (procRunning != TRUE) {
             if (NameEntryParam_IsCanceled(wk->nameEntry) == FALSE) {
-                oldName = GFL_StrBufCreate(32, wk->heapId);
+                oldName = GFL_StringBufCreate(32, wk->heapId);
                 NameEntryParam_GetName(wk->nameEntry, wk->name);
-                PokeParty_GetParam(prm->pkm, PKM_PARAM_NICKNAME, oldName);
-                PokeParty_SetParam(prm->pkm, PKM_PARAM_NICKNAME, (u32)wk->name);
+                PokemonParty_GetParam(prm->pkm, PKM_PARAM_NICKNAME, oldName);
+                PokemonParty_SetParam(prm->pkm, PKM_PARAM_NICKNAME, (u32)wk->name);
                 if (NameEntryParam_CompareName(wk->nameEntry, oldName) == FALSE) {
                     RecordAddOne(GameData_GetRecords(prm->gameData), 0x1e);
                 }
-                GFL_StrBufFree(oldName);
+                GFL_StringBufFree(oldName);
             }
             NameEntryParam_Free(wk->nameEntry);
             wk->nameEntry = NULL;
@@ -217,9 +218,9 @@ static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *w
     case PDC_RETURN_SEQUENCE_STORE:
         party = GameData_GetParty(prm->gameData);
         if (wk->boxMessage == NULL) {
-            PokeParty_AddPkm(party, prm->pkm);
+            PokemonParty_AddPkm(party, prm->pkm);
         } else {
-            BoxSaveAccessor_InsertPkm(GameData_GetBoxSaveAccessor(prm->gameData), PokeParty_GetBoxPkm(prm->pkm));
+            BoxSaveAccessor_InsertPkm(GameData_GetBoxSaveAccessor(prm->gameData), PokemonParty_GetBoxPkm(prm->pkm));
         }
         (*state)++;
         break;

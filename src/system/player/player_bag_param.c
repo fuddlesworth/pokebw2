@@ -24,7 +24,7 @@ BagProcessData *BagParam_Create(GameData *gameData, const PlayerActionPerms *per
         MI_CpuCopy8(perms, &param->perms, sizeof(PlayerActionPerms));
     }
     param->mode = mode;
-    param->isCycling = FieldPlayerState_GetExState(GameData_GetPlayerState(gameData)) == FLD_PLAYER_EXSTATE_CYCLING;
+    param->isCycling = FieldPlayerState_GetExState(GameData_GetPlayerState(gameData)) == FIELD_PLAYER_EXSTATE_CYCLING;
     param->dowsingActive = GameData_GetLastSubscreen(gameData) == 6;
     return param;
 }

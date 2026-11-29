@@ -15,7 +15,7 @@ u32 MysteryCheck_CountErrors(MysteryGiftRecvData *recv, GameData *gameData, Heap
     int i;
 
     for (i = 0; i < 253; i++) {
-        if (recv->text[i] == GFL_StrBufGetTerminator()) {
+        if (recv->text[i] == GFL_StringBufGetTerminator()) {
             unterminated = FALSE;
         }
     }
@@ -32,7 +32,7 @@ static u32 MysteryCheck_CountGiftErrors(MysteryGift *gift, GameData *gameData, H
     PartyPkm *pkm;
 
     for (i = 0; i < 37; i++) {
-        if (gift->title[i] == GFL_StrBufGetTerminator()) {
+        if (gift->title[i] == GFL_StringBufGetTerminator()) {
             unterminated = FALSE;
         }
     }

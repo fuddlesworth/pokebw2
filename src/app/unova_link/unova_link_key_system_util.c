@@ -65,8 +65,8 @@ struct KeySystemMessageWindow {
     u16 done;
     u16 hasFrame;
     // Named after the ROM's assert
-    KeyCursor *p_keycursor;
-    AppPrintsysCommon printCommon;
+    KeyCursor *p_keyCursor;
+    AppPrintSystemCommon printCommon;
     KeySystemPosition pos;
     // KEY_SYSTEM_ALIGN_*
     u32 align;
@@ -159,7 +159,7 @@ struct KeySystemParticle {
     void *work;
 };
 
-static void KeySystemMessageWindow_Print(KeySystemMessageWindow *p_wk, u32 mode);
+static void KeySystemMessageWindow_Print(KeySystemMessageWindow *p_work, u32 mode);
 static void KeySystemMessageWindow_SetPaletteNumber(KeySystemMessageWindow *win, u8 palette);
 static void KeySystem_CalculationTextPosition(u32 align, const KeySystemPosition *pos, GFLBitmap *bitmap,
                                               const StrBuf *str, Font *font, KeySystemPosition *out);
@@ -207,14 +207,14 @@ KeySystemMessageWindow *KeySystemMessageWindow_Create(u16 bg, u16 x, u16 y, u16 
     win->printQueue = PrintQueue_CreateDefault(heapId);
     win->mode = KEY_SYSTEM_MESSAGE_IDLE;
     win->heapId = heapId;
-    win->str = GFL_StrBufCreate(0x300, heapId);
-    win->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, TRUE);
+    win->str = GFL_StringBufCreate(0x300, heapId);
+    win->window = BmpWindow_CreateDynamic(bg, x, y, width, height, palette, TRUE);
     win->printWindow.window = win->window;
     win->printWindow.flushPending = FALSE;
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), COLOR_BACKGROUND(win->color));
-    BmpWin_FlushChar(win->window);
-    BmpWin_FlushMap(win->window);
-    win->tcbManager = GFL_TCBExMgrCreate(heapId, heapId, 1, 32);
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), COLOR_BACKGROUND(win->color));
+    BmpWindow_FlushChar(win->window);
+    BmpWindow_FlushMap(win->window);
+    win->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 1, 32);
     return win;
 }
 
@@ -227,13 +227,13 @@ void KeySystemMessageWindow_Free(KeySystemMessageWindow *win) {
         WaitIcon_Free(win->waitIcon);
         win->waitIcon = NULL;
     }
-    if (win->p_keycursor != NULL) {
-        KeyCursor_Free(win->p_keycursor);
+    if (win->p_keyCursor != NULL) {
+        KeyCursor_Free(win->p_keyCursor);
     }
-    GFL_TCBExMgrFree(win->tcbManager);
+    GFL_TCBExManagerFree(win->tcbManager);
     KeySystemMessageWindow_ClearFrame(win);
-    BmpWin_Free(win->window);
-    GFL_StrBufFree(win->str);
+    BmpWindow_Free(win->window);
+    GFL_StringBufFree(win->str);
     PrintQueue_Free(win->printQueue);
     GFL_HeapFree(win);
 }
@@ -253,10 +253,10 @@ void KeySystemMessageWindow_Update(KeySystemMessageWindow *win) {
     case KEY_SYSTEM_MESSAGE_STREAM:
     case KEY_SYSTEM_MESSAGE_STREAM_FAST:
         if (win->stream != NULL) {
-            if (win->p_keycursor != NULL) {
-                KeyCursor_Update(win->p_keycursor, win->stream, win->window);
+            if (win->p_keyCursor != NULL) {
+                KeyCursor_Update(win->p_keyCursor, win->stream, win->window);
             }
-            if (AppPrintsysCommon_Update(&win->printCommon, win->stream)) {
+            if (AppPrintSystemCommon_Update(&win->printCommon, win->stream)) {
                 win->done = TRUE;
             }
         }
@@ -264,9 +264,9 @@ void KeySystemMessageWindow_Update(KeySystemMessageWindow *win) {
     case KEY_SYSTEM_MESSAGE_STREAM_NO_CURSOR:
         if (win->stream != NULL) {
             done = FALSE;
-            if (win->p_keycursor != NULL) {
-                KeyCursor_Update(win->p_keycursor, win->stream, win->window);
-                done = AppPrintsysCommon_Update(&win->printCommon, win->stream);
+            if (win->p_keyCursor != NULL) {
+                KeyCursor_Update(win->p_keyCursor, win->stream, win->window);
+                done = AppPrintSystemCommon_Update(&win->printCommon, win->stream);
             }
             if (done) {
                 win->done = TRUE;
@@ -276,16 +276,16 @@ void KeySystemMessageWindow_Update(KeySystemMessageWindow *win) {
     case KEY_SYSTEM_MESSAGE_IDLE:
         break;
     }
-    GFL_TCBExMgrUpdate(win->tcbManager);
+    GFL_TCBExManagerUpdate(win->tcbManager);
 }
 
 void KeySystemMessageWindow_PrintMessage(KeySystemMessageWindow *win, MsgData *msgData, u32 msgId, u32 mode) {
-    GFL_MsgDataLoadStrbuf(msgData, msgId, win->str);
+    GFL_MessageDataLoadStringBuffer(msgData, msgId, win->str);
     KeySystemMessageWindow_Print(win, mode);
 }
 
 void KeySystemMessageWindow_PrintString(KeySystemMessageWindow *win, const StrBuf *str, u32 mode) {
-    GFL_StrBufCopy(win->str, str);
+    GFL_StringBufCopy(win->str, str);
     KeySystemMessageWindow_Print(win, mode);
 }
 
@@ -299,62 +299,76 @@ void KeySystemMessageWindow_SetPosition(KeySystemMessageWindow *win, s32 x, s32 
     win->align = align;
 }
 
-static void KeySystemMessageWindow_Print(KeySystemMessageWindow *p_wk, u32 mode) {
+static void KeySystemMessageWindow_Print(KeySystemMessageWindow *p_work, u32 mode) {
     KeySystemPosition pos;
     s32 wait;
 
-    PrintQueue_Clear(p_wk->printQueue);
-    GFL_BitmapFill(BmpWin_GetBitmap(p_wk->window), COLOR_BACKGROUND(p_wk->color));
-    if (p_wk->stream != NULL) {
-        PrintStream_Delete(p_wk->stream);
-        p_wk->stream = NULL;
+    PrintQueue_Clear(p_work->printQueue);
+    GFL_BitmapFill(BmpWindow_GetBitmap(p_work->window), COLOR_BACKGROUND(p_work->color));
+    if (p_work->stream != NULL) {
+        PrintStream_Delete(p_work->stream);
+        p_work->stream = NULL;
     }
-    if (p_wk->p_keycursor != NULL) {
-        KeyCursor_Free(p_wk->p_keycursor);
-        p_wk->p_keycursor = NULL;
+    if (p_work->p_keyCursor != NULL) {
+        KeyCursor_Free(p_work->p_keyCursor);
+        p_work->p_keyCursor = NULL;
     }
-    KeySystemMessageWindow_StopWaitIcon(p_wk);
-    KeySystem_CalculationTextPosition(p_wk->align, &p_wk->pos, BmpWin_GetBitmap(p_wk->window), p_wk->str, p_wk->font,
-                                      &pos);
+    KeySystemMessageWindow_StopWaitIcon(p_work);
+    KeySystem_CalculationTextPosition(p_work->align, &p_work->pos, BmpWindow_GetBitmap(p_work->window), p_work->str,
+                                      p_work->font, &pos);
     switch (mode) {
     case KEY_SYSTEM_MESSAGE_PRINT_WAIT_ICON:
-        p_wk->waitIcon =
-            WaitIcon_Create(GFL_VBlankGetTCBMgr(), p_wk->window, COLOR_BACKGROUND(p_wk->color), 16, p_wk->heapId);
-        PrintWindow_Print(&p_wk->printWindow, p_wk->printQueue, pos.x, pos.y, p_wk->str, p_wk->font, p_wk->color);
-        p_wk->mode = KEY_SYSTEM_MESSAGE_PRINT;
+        p_work->waitIcon = WaitIcon_Create(GFL_VBlankGetTCBManager(), p_work->window, COLOR_BACKGROUND(p_work->color),
+                                           16, p_work->heapId);
+        PrintWindow_Print(&p_work->printWindow, p_work->printQueue, pos.x, pos.y, p_work->str, p_work->font,
+                          p_work->color);
+        p_work->mode = KEY_SYSTEM_MESSAGE_PRINT;
         break;
     case KEY_SYSTEM_MESSAGE_PRINT:
-        PrintWindow_Print(&p_wk->printWindow, p_wk->printQueue, pos.x, pos.y, p_wk->str, p_wk->font, p_wk->color);
-        p_wk->mode = KEY_SYSTEM_MESSAGE_PRINT;
+        PrintWindow_Print(&p_work->printWindow, p_work->printQueue, pos.x, pos.y, p_work->str, p_work->font,
+                          p_work->color);
+        p_work->mode = KEY_SYSTEM_MESSAGE_PRINT;
         break;
     case KEY_SYSTEM_MESSAGE_STREAM_FAST:
-        GFL_ASSERT(p_wk->p_keycursor == NULL);
-        AppPrintsysCommon_Init(&p_wk->printCommon, 0x402);
-        p_wk->p_keycursor = KeyCursor_Create(COLOR_BACKGROUND(p_wk->color), 1, 0, p_wk->heapId);
+        // GFL_ASSERT written out: the game prints the names this code had before, for p_keyCursor (p_keycursor), p_work
+        // (p_wk)
+        if (!(p_work->p_keyCursor == NULL)) {
+            GFL_DebugAssertFail("", 0, "p_wk->p_keycursor == NULL");
+        }
+        AppPrintSystemCommon_Init(&p_work->printCommon, 0x402);
+        p_work->p_keyCursor = KeyCursor_Create(COLOR_BACKGROUND(p_work->color), 1, 0, p_work->heapId);
         wait = TextSpeed_GetWait(1);
-        p_wk->stream = PrintStream_Create(p_wk->window, pos.x, pos.y, p_wk->str, p_wk->font, wait, p_wk->tcbManager, 0,
-                                          p_wk->heapId, COLOR_BACKGROUND(p_wk->color));
-        p_wk->mode = KEY_SYSTEM_MESSAGE_STREAM;
+        p_work->stream = PrintStream_Create(p_work->window, pos.x, pos.y, p_work->str, p_work->font, wait,
+                                            p_work->tcbManager, 0, p_work->heapId, COLOR_BACKGROUND(p_work->color));
+        p_work->mode = KEY_SYSTEM_MESSAGE_STREAM;
         break;
     case KEY_SYSTEM_MESSAGE_STREAM:
-        GFL_ASSERT(p_wk->p_keycursor == NULL);
-        AppPrintsysCommon_Init(&p_wk->printCommon, 2);
-        p_wk->p_keycursor = KeyCursor_Create(COLOR_BACKGROUND(p_wk->color), 1, 0, p_wk->heapId);
+        // GFL_ASSERT written out: the game prints the names this code had before, for p_keyCursor (p_keycursor), p_work
+        // (p_wk)
+        if (!(p_work->p_keyCursor == NULL)) {
+            GFL_DebugAssertFail("", 0, "p_wk->p_keycursor == NULL");
+        }
+        AppPrintSystemCommon_Init(&p_work->printCommon, 2);
+        p_work->p_keyCursor = KeyCursor_Create(COLOR_BACKGROUND(p_work->color), 1, 0, p_work->heapId);
         wait = TextSpeed_GetCurrentWait();
-        p_wk->stream = PrintStream_Create(p_wk->window, pos.x, pos.y, p_wk->str, p_wk->font, wait, p_wk->tcbManager, 0,
-                                          p_wk->heapId, COLOR_BACKGROUND(p_wk->color));
-        p_wk->mode = KEY_SYSTEM_MESSAGE_STREAM;
+        p_work->stream = PrintStream_Create(p_work->window, pos.x, pos.y, p_work->str, p_work->font, wait,
+                                            p_work->tcbManager, 0, p_work->heapId, COLOR_BACKGROUND(p_work->color));
+        p_work->mode = KEY_SYSTEM_MESSAGE_STREAM;
         break;
     case KEY_SYSTEM_MESSAGE_STREAM_NO_CURSOR:
-        GFL_ASSERT(p_wk->p_keycursor == NULL);
-        AppPrintsysCommon_Init(&p_wk->printCommon, 2);
+        // GFL_ASSERT written out: the game prints the names this code had before, for p_keyCursor (p_keycursor), p_work
+        // (p_wk)
+        if (!(p_work->p_keyCursor == NULL)) {
+            GFL_DebugAssertFail("", 0, "p_wk->p_keycursor == NULL");
+        }
+        AppPrintSystemCommon_Init(&p_work->printCommon, 2);
         wait = TextSpeed_GetCurrentWait();
-        p_wk->stream = PrintStream_Create(p_wk->window, pos.x, pos.y, p_wk->str, p_wk->font, wait, p_wk->tcbManager, 0,
-                                          p_wk->heapId, COLOR_BACKGROUND(p_wk->color));
-        p_wk->mode = KEY_SYSTEM_MESSAGE_STREAM_NO_CURSOR;
+        p_work->stream = PrintStream_Create(p_work->window, pos.x, pos.y, p_work->str, p_work->font, wait,
+                                            p_work->tcbManager, 0, p_work->heapId, COLOR_BACKGROUND(p_work->color));
+        p_work->mode = KEY_SYSTEM_MESSAGE_STREAM_NO_CURSOR;
         break;
     }
-    p_wk->done = FALSE;
+    p_work->done = FALSE;
 }
 
 BOOL KeySystemMessageWindow_IsDone(KeySystemMessageWindow *win) {
@@ -366,34 +380,34 @@ void KeySystemMessageWindow_StopWaitIcon(KeySystemMessageWindow *win) {
     if (win->waitIcon != NULL) {
         WaitIcon_Free(win->waitIcon);
         win->waitIcon = NULL;
-        BmpWin_FlushMap(win->window);
-        GFL_BGSysLoadScr(BmpWin_GetBGIndex(win->window));
+        BmpWindow_FlushMap(win->window);
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win->window));
     }
 }
 
 void KeySystemMessageWindow_DrawFrame(KeySystemMessageWindow *win, u16 frameChar, u8 framePalette) {
-    BmpWin_DrawFrame(win->window, WINFRAME_TRANSFER_NONE, frameChar, framePalette);
+    BmpWindow_DrawFrame(win->window, WINFRAME_TRANSFER_NONE, frameChar, framePalette);
     win->hasFrame = TRUE;
 }
 
 void KeySystemMessageWindow_Clear(KeySystemMessageWindow *win) {
-    GFL_BitmapFill(BmpWin_GetBitmap(win->window), COLOR_BACKGROUND(win->color));
+    GFL_BitmapFill(BmpWindow_GetBitmap(win->window), COLOR_BACKGROUND(win->color));
 }
 
 void KeySystemMessageWindow_ClearFrame(KeySystemMessageWindow *win) {
     if (win->hasFrame) {
-        BmpWin_ClearFrame(win->window, WINFRAME_TRANSFER_NONE);
+        BmpWindow_ClearFrame(win->window, WINFRAME_TRANSFER_NONE);
         win->hasFrame = FALSE;
     } else {
-        BmpWin_ClearScreen(win->window);
+        BmpWindow_ClearScreen(win->window);
     }
 }
 
 static void KeySystemMessageWindow_SetPaletteNumber(KeySystemMessageWindow *win, u8 palette) {
-    u8 x = BmpWin_GetPosX(win->window);
-    u8 y = BmpWin_GetPosY(win->window);
-    u8 width = BmpWin_GetSizeX(win->window);
-    u8 height = BmpWin_GetSizeY(win->window);
+    u8 x = BmpWindow_GetPositionX(win->window);
+    u8 y = BmpWindow_GetPositionY(win->window);
+    u8 width = BmpWindow_GetSizeX(win->window);
+    u8 height = BmpWindow_GetSizeY(win->window);
 
     if (win->hasFrame) {
         x--;
@@ -401,12 +415,12 @@ static void KeySystemMessageWindow_SetPaletteNumber(KeySystemMessageWindow *win,
         width += 2;
         height += 2;
     }
-    GFL_BGSysSetScrPaletteNo(BmpWin_GetBGIndex(win->window), x, y, width, height, palette);
+    GFL_BGSystemSetScriptPaletteNumber(BmpWindow_GetBGIndex(win->window), x, y, width, height, palette);
 }
 
 void KeySystemMessageWindow_CreateCursor(KeySystemMessageWindow *win) {
-    if (win->p_keycursor == NULL) {
-        win->p_keycursor = KeyCursor_Create(COLOR_BACKGROUND(win->color), 1, 0, win->heapId);
+    if (win->p_keyCursor == NULL) {
+        win->p_keyCursor = KeyCursor_Create(COLOR_BACKGROUND(win->color), 1, 0, win->heapId);
     }
 }
 
@@ -510,15 +524,15 @@ KeySystemMenu *KeySystemMenu_CreateAt(const KeySystemMenuSetup *setup, u8 x, u8 
     MI_CpuFill8(menu, 0, sizeof(KeySystemMenu));
     menu->printQueue = setup->printQueue;
     menu->cancelValue = setup->cancelValue;
-    menu->window = BmpWin_CreateDynamic(setup->bg, x, y, width, height, setup->palette, TRUE);
-    BmpWin_DrawFrame(menu->window, WINFRAME_TRANSFER_NONE, setup->frameChar, setup->framePalette);
-    BmpWin_FlushChar(menu->window);
-    BmpWin_FlushMap(menu->window);
+    menu->window = BmpWindow_CreateDynamic(setup->bg, x, y, width, height, setup->palette, TRUE);
+    BmpWindow_DrawFrame(menu->window, WINFRAME_TRANSFER_NONE, setup->frameChar, setup->framePalette);
+    BmpWindow_FlushChar(menu->window);
+    BmpWindow_FlushMap(menu->window);
     menu->printWindow.window = menu->window;
     menu->printWindow.flushPending = FALSE;
     menu->options = ListMenuCore_CreateOptionList(setup->count, heapId);
     for (i = 0; i < setup->count; i++) {
-        ListMenuCore_AppendMsgOption(menu->options, setup->msgData, setup->msgIds[i], i, heapId);
+        ListMenuCore_AppendMessageOption(menu->options, setup->msgData, setup->msgIds[i], i, heapId);
     }
     header = sMenuListHeader;
     header.options = menu->options;
@@ -541,9 +555,9 @@ KeySystemMenu *KeySystemMenu_CreateAt(const KeySystemMenuSetup *setup, u8 x, u8 
 void KeySystemMenu_Free(KeySystemMenu *menu) {
     BmpMenuList_Free(menu->list, NULL, NULL);
     ListMenuCore_FreeOptionList(menu->options);
-    BmpWin_ClearFrame(menu->window, WINFRAME_TRANSFER_NOW);
-    BmpWin_ClearScreen(menu->window);
-    BmpWin_Free(menu->window);
+    BmpWindow_ClearFrame(menu->window, WINFRAME_TRANSFER_NOW);
+    BmpWindow_ClearScreen(menu->window);
+    BmpWindow_Free(menu->window);
     GFL_HeapFree(menu);
 }
 
@@ -619,12 +633,12 @@ void KeySystemList_Update(KeySystemList *list) {
         pressed = GCTX_HIDGetPressedKeys();
         decided = FALSE;
         if (repeat & PAD_KEY_UP) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             list->cursor--;
             list->cursor = list->cursor < 0 ? list->setup.count - 1 : list->cursor;
             moved = TRUE;
         } else if (repeat & PAD_KEY_DOWN) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             list->cursor++;
             list->cursor %= list->setup.count;
             moved = TRUE;
@@ -634,15 +648,15 @@ void KeySystemList_Update(KeySystemList *list) {
                 decided = FALSE;
             }
             if (decided) {
-                GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             } else {
-                GFL_SndSEPlay(SEQ_SE_BEEP);
+                GFL_SoundSEPlay(SEQ_SE_BEEP);
             }
         } else if (pressed & PAD_BUTTON_B) {
             decided = TRUE;
             list->cursor = list->setup.count - 1;
             list->changed = TRUE;
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         }
         if (list->angle + 0x400 >= 0x10000) {
             list->angle = list->angle + 0x400 - 0x10000;
@@ -660,14 +674,14 @@ void KeySystemList_Update(KeySystemList *list) {
             }
             list->changed = TRUE;
             list->angle = 0;
-            GFL_BGSysQueueScrLoad(list->setup.bg);
+            GFL_BGSystemQueueScriptLoad(list->setup.bg);
         }
         if (decided) {
             for (i = 0; i < list->setup.count; i++) {
                 KeySystemMessageWindow_SetPaletteNumber(list->wins[i], list->setup.palette);
             }
-            GFL_BGSysUploadStdPalette(list->setup.bg, list->palettes[1], sizeof(list->palettes[1]),
-                                      (list->setup.palette + 1) * 32);
+            GFL_BGSystemUploadStdPalette(list->setup.bg, list->palettes[1], sizeof(list->palettes[1]),
+                                         (list->setup.palette + 1) * 32);
             list->state++;
             list->angle = 0;
             list->timer = 0;
@@ -680,7 +694,7 @@ void KeySystemList_Update(KeySystemList *list) {
             palette = list->setup.palette;
         }
         KeySystemMessageWindow_SetPaletteNumber(list->wins[list->cursor], palette);
-        GFL_BGSysQueueScrLoad(list->setup.bg);
+        GFL_BGSystemQueueScriptLoad(list->setup.bg);
         list->angle = 0;
         if (list->timer++ > 16) {
             list->state++;
@@ -729,7 +743,7 @@ void KeySystemList_Reset(KeySystemList *list) {
     list->state = KEY_LIST_STEP_INPUT;
     list->decided = FALSE;
     KeySystemMessageWindow_SetPaletteNumber(list->wins[list->cursor], list->setup.palette + 1);
-    GFL_BGSysQueueScrLoad(list->setup.bg);
+    GFL_BGSystemQueueScriptLoad(list->setup.bg);
 }
 
 const KeySystemListSetup *KeySystemList_GetSetup(KeySystemList *list) {
@@ -899,14 +913,14 @@ void KeySystemScene_Abort(KeySystemScene *scene) {
     }
 }
 
-KeySystemOamText *KeySystemOamText_Create(const ClActorSetup *setup, u16 width, u16 height, u32 palette,
+KeySystemOamText *KeySystemOamText_Create(const CellActorSetup *setup, u16 width, u16 height, u32 palette,
                                           u8 paletteOffset, u32 surface, BmpOamSys *oamSystem, HeapID heapId) {
     KeySystemOamText *text = GFL_HeapAllocate(heapId, sizeof(KeySystemOamText), FALSE, "key_system_util.c", 1742);
     BmpOamActorSetup actorSetup;
 
     MI_CpuFill8(text, 0, sizeof(KeySystemOamText));
     text->printQueue = PrintQueue_CreateDefault(heapId);
-    text->str = GFL_StrBufCreate(128, heapId);
+    text->str = GFL_StringBufCreate(128, heapId);
     text->bitmap = GFL_BitmapCreate(width, height, 32, heapId);
     MI_CpuFill8(&actorSetup, 0, sizeof(BmpOamActorSetup));
     actorSetup.bitmap = text->bitmap;
@@ -925,7 +939,7 @@ KeySystemOamText *KeySystemOamText_Create(const ClActorSetup *setup, u16 width, 
 void KeySystemOamText_Free(KeySystemOamText *text) {
     BmpOam_ActorDel(text->actor);
     GFL_BitmapFree(text->bitmap);
-    GFL_StrBufFree(text->str);
+    GFL_StringBufFree(text->str);
     PrintQueue_Free(text->printQueue);
     GFL_HeapFree(text);
 }
@@ -934,7 +948,7 @@ void KeySystemOamText_Print(KeySystemOamText *text, MsgData *msgData, u32 msgId,
     KeySystemPosition pos;
 
     GFL_BitmapFill(text->bitmap, COLOR_BACKGROUND(text->color));
-    GFL_MsgDataLoadStrbuf(msgData, msgId, text->str);
+    GFL_MessageDataLoadStringBuffer(msgData, msgId, text->str);
     KeySystem_CalculationTextPosition(text->align, &text->pos, text->bitmap, text->str, font, &pos);
     PrintQueue_PrintColor(text->printQueue, text->bitmap, pos.x, pos.y, text->str, font, text->color);
     text->printing = TRUE;
@@ -989,7 +1003,7 @@ BOOL KeySystemTween_Update(KeySystemTween *tween) {
     return TRUE;
 }
 
-void KeySystemTween_GetPosition(const KeySystemTween *tween, ClActorPos *pos) {
+void KeySystemTween_GetPosition(const KeySystemTween *tween, CellActorPosition *pos) {
     pos->x = tween->pos.x;
     pos->y = tween->pos.y;
 }
@@ -1026,7 +1040,7 @@ BOOL KeySystemAccelMove_Update(KeySystemAccelMove *move) {
     return TRUE;
 }
 
-void KeySystemAccelMove_GetPosition(const KeySystemAccelMove *move, ClActorPos *pos) {
+void KeySystemAccelMove_GetPosition(const KeySystemAccelMove *move, CellActorPosition *pos) {
     pos->x = move->pos.x >> FX32_SHIFT;
     pos->y = move->pos.y >> FX32_SHIFT;
 }
@@ -1037,7 +1051,7 @@ KeySystemScrollList *KeySystemScrollList_Create(const KeySystemScrollListSetup *
     ArcTool *arc;
     u32 i;
 
-    list->str = GFL_StrBufCreate(128, heapId);
+    list->str = GFL_StringBufCreate(128, heapId);
     list->setup = *setup;
     listSetup = sScrollListSetup;
     listSetup.layout.bg = setup->bg;
@@ -1051,7 +1065,7 @@ KeySystemScrollList *KeySystemScrollList_Create(const KeySystemScrollListSetup *
     listSetup.callbacks = &sScrollListCallbacks;
     list->list = FrameList_Create(&listSetup, heapId);
     FrameList_SetKeyMask(list->list, PAD_KEY_UP | PAD_KEY_DOWN | PAD_BUTTON_A);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_KEY_SYSTEM, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_KEY_SYSTEM, heapId);
     FrameList_LoadScreenPalette(list->list, arc, 12, FALSE, 0, setup->frameChar, setup->palette);
     FrameList_LoadCursorPalette(list->list, arc, 1, 1, 2);
     GFL_ArcToolFree(arc);
@@ -1063,8 +1077,8 @@ KeySystemScrollList *KeySystemScrollList_Create(const KeySystemScrollListSetup *
 
 void KeySystemScrollList_Free(KeySystemScrollList *list) {
     FrameList_Free(list->list);
-    GFL_StrBufFree(list->str);
-    GFL_BGSysMoveBG(list->setup.bg, BG_MOVE_SET_Y, 0);
+    GFL_StringBufFree(list->str);
+    GFL_BGSystemMoveBG(list->setup.bg, BG_MOVE_SET_Y, 0);
     GFL_HeapFree(list);
 }
 
@@ -1073,11 +1087,11 @@ u32 KeySystemScrollList_Update(KeySystemScrollList *list) {
 
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
         result = list->setup.values[list->setup.count - 1];
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
     } else if (result >= (u32)-16) {
         result = FRAMELIST_NONE;
     } else {
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         result = list->setup.values[FrameList_GetSelected(list->list)];
     }
     return result;
@@ -1110,28 +1124,28 @@ void KeySystemScrollList_GetPosition(KeySystemScrollList *list, u32 *cursor, u32
 static void KeySystemScrollList_PrintItem(void *work, u32 index, PrintWindow *printWindow, s16 y, BOOL firstBG) {
     KeySystemScrollList *list = work;
     PrintQueue *queue = FrameList_GetPrintQueue(list->list);
-    ClActorPos pos;
+    CellActorPosition pos;
 
-    GFL_MsgDataLoadStrbuf(list->setup.msgData, list->setup.msgIds[index], list->str);
+    GFL_MessageDataLoadStringBuffer(list->setup.msgData, list->setup.msgIds[index], list->str);
     PrintWindow_Print(printWindow, queue, 0, 0, list->str, list->setup.font, PRINT_COLOR(14, 15, 1));
     if (list->setup.icons[index] != NULL) {
         pos.x = 224;
         pos.y = y + 16;
-        ClActor_SetPos(list->setup.icons[index], &pos);
-        ClActor_SetVisible(list->setup.icons[index], TRUE);
+        CellActor_SetPosition(list->setup.icons[index], &pos);
+        CellActor_SetVisible(list->setup.icons[index], TRUE);
     }
     if (list->setup.arrowUp != NULL) {
         if (FrameList_GetScroll(list->list) != 0) {
-            ClActor_SetVisible(list->setup.arrowUp, TRUE);
+            CellActor_SetVisible(list->setup.arrowUp, TRUE);
         } else {
-            ClActor_SetVisible(list->setup.arrowUp, FALSE);
+            CellActor_SetVisible(list->setup.arrowUp, FALSE);
         }
     }
     if (list->setup.arrowDown != NULL) {
         if (FrameList_CanScrollDown(list->list)) {
-            ClActor_SetVisible(list->setup.arrowDown, TRUE);
+            CellActor_SetVisible(list->setup.arrowDown, TRUE);
         } else {
-            ClActor_SetVisible(list->setup.arrowDown, FALSE);
+            CellActor_SetVisible(list->setup.arrowDown, FALSE);
         }
     }
 }
@@ -1142,26 +1156,26 @@ static void KeySystemScrollList_Select(void *work, u32 index, BOOL moved) {
 static void KeySystemScrollList_Scroll(void *work, s16 delta) {
     KeySystemScrollList *list = work;
     u32 i;
-    ClActorPos pos;
+    CellActorPosition pos;
     int top;
     int y;
 
     for (i = 0; i < list->setup.count; i++) {
-        if (list->setup.icons[i] != NULL && ClActor_IsVisible(list->setup.icons[i])) {
-            ClActor_GetPos(list->setup.icons[i], &pos);
+        if (list->setup.icons[i] != NULL && CellActor_IsVisible(list->setup.icons[i])) {
+            CellActor_GetPosition(list->setup.icons[i], &pos);
             pos.y = pos.y - delta;
-            ClActor_SetPos(list->setup.icons[i], &pos);
+            CellActor_SetPosition(list->setup.icons[i], &pos);
             if (pos.y <= -12 || pos.y >= 268) {
-                ClActor_SetVisible(list->setup.icons[i], FALSE);
+                CellActor_SetVisible(list->setup.icons[i], FALSE);
             }
         }
     }
     top = FrameList_GetScroll(list->list);
     y = top * 5;
     if (delta < 0) {
-        GFL_BGSysFillScrArea(list->setup.bg, 0, 0, y, 32, 4, BGSYS_FILL_KEEP_PALETTE);
+        GFL_BGSystemFillScriptArea(list->setup.bg, 0, 0, y, 32, 4, BGSYS_FILL_KEEP_PALETTE);
     } else if (delta > 0 && top != 0 && FrameList_GetScrollFrames(list->list) == 1) {
-        GFL_BGSysFillScrArea(list->setup.bg, 0, 0, y, 32, 4, BGSYS_FILL_KEEP_PALETTE);
+        GFL_BGSystemFillScriptArea(list->setup.bg, 0, 0, y, 32, 4, BGSYS_FILL_KEEP_PALETTE);
     }
 }
 
@@ -1229,10 +1243,10 @@ void KeySystem_BlendPalette(u32 type, u16 *dest, u16 angle, u32 palette, const u
 }
 
 StrBuf *KeySystem_LoadFormattedString(WordSet *wordSet, MsgData *msgData, u32 msgId, HeapID heapId) {
-    StrBuf *src = GFL_MsgDataLoadStrbufNew(msgData, msgId);
-    StrBuf *dest = GFL_StrBufCreate(GFL_StrBufGetCharCount(src) * 2, heapId);
+    StrBuf *src = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+    StrBuf *dest = GFL_StringBufCreate(GFL_StringBufGetCharCount(src) * 2, heapId);
 
-    GFL_WordSetFormatStrbuf(wordSet, dest, src);
-    GFL_StrBufFree(src);
+    GFL_WordSetFormatStringBuffer(wordSet, dest, src);
+    GFL_StringBufFree(src);
     return dest;
 }

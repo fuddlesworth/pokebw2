@@ -13,9 +13,9 @@ enum {
     // The Battle Recorder in the bag: the player's own videos and records
     BATTLE_RECORDER_MODE_BROWSE,
     // The Global Link's Battle Videos, online
-    BR_MODE_GLOBAL_BV,
+    BATTLE_RECORDER_MODE_GLOBAL_BATTLE_VIDEO,
     // The Global Link's musical photos, online
-    BR_MODE_GLOBAL_MUSICAL,
+    BATTLE_RECORDER_MODE_GLOBAL_MUSICAL,
 };
 
 // The parameter of br_main.c's proc
@@ -27,11 +27,11 @@ typedef struct {
     u32 result;
 } BattleRecorderParam;
 
-extern const GameProcFunctions BR_MAIN_PROC_FUNCTIONS;
+extern const GameProcFunctions BATTLE_RECORDER_MAIN_PROC_FUNCTIONS;
 
 enum {
     BATTLE_RECORDER_RESULT_EXIT = 0,
-    BR_RESULT_NETWORK_FAILED = 2,
+    BATTLE_RECORDER_RESULT_NETWORK_FAILED = 2,
 };
 
 #endif // POKEBW2_APP_BATTLE_RECORDER_H

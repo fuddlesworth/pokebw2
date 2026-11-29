@@ -36,7 +36,7 @@ BattleMain_MainLoopCommServer kind:function(thumb,size=0xa4) addr:0x0219bc2c
 BattleMain_MainLoopCommClient kind:function(thumb,size=0x70) addr:0x0219bcd0
 BattleMain_ForceQuitClients kind:function(thumb,size=0x1c) addr:0x0219bd40
 BattleMain_AreAllClientsDone kind:function(thumb,size=0x24) addr:0x0219bd5c
-BtlSetup_GetBattleStyle kind:function(thumb,size=0x6) addr:0x0219bd80
+BattleSetup_GetBattleStyle kind:function(thumb,size=0x6) addr:0x0219bd80
 IsBattleSceneOff kind:function(thumb,size=0x10) addr:0x0219bd88
 GetBadgeCount kind:function(thumb,size=0x8) addr:0x0219bd98
 IsSwitchMode kind:function(thumb,size=0x3e) addr:0x0219bda0
@@ -47,7 +47,7 @@ GetCommPlayerSupport kind:function(thumb,size=0x12) addr:0x0219be48
 GetValidPositionMax kind:function(thumb,size=0x30) addr:0x0219be5c
 GetActivePositionCount kind:function(thumb,size=0x30) addr:0x0219be8c
 IsActivePosition kind:function(thumb,size=0x16) addr:0x0219bebc
-BtlSetup_GetBattleType kind:function(thumb,size=0x6) addr:0x0219bed4
+BattleSetup_GetBattleType kind:function(thumb,size=0x6) addr:0x0219bed4
 GetMultiMode kind:function(thumb,size=0x8) addr:0x0219bedc
 GetCommMode kind:function(thumb,size=0x8) addr:0x0219bee4
 IsMultiMode kind:function(thumb,size=0x12) addr:0x0219beec
@@ -105,7 +105,7 @@ GetBagCursor kind:function(thumb,size=0x6) addr:0x0219c95c
 IsRecordingEnabled kind:function(thumb,size=0x1c) addr:0x0219c964
 IsRecordPlayMode kind:function(thumb,size=0x8) addr:0x0219c980
 GetStudioMode kind:function(thumb,size=0x14) addr:0x0219c988
-BtlSetup_GetAlternateFieldVariant kind:function(thumb,size=0x14) addr:0x0219c99c
+BattleSetup_GetAlternateFieldVariant kind:function(thumb,size=0x14) addr:0x0219c99c
 GetStudioMovieId kind:function(thumb,size=0x10) addr:0x0219c9b0
 IsStudioSkipDisabled kind:function(thumb,size=0x14) addr:0x0219c9c0
 SetRecordPlayQuit kind:function(thumb,size=0xc) addr:0x0219c9d4
@@ -194,7 +194,7 @@ BattleMain_CreateSrcParties kind:function(thumb,size=0x38) addr:0x0219d9b0
 BattleMain_FreeSrcParties kind:function(thumb,size=0x5a) addr:0x0219d9e8
 SetClientSrcParty kind:function(thumb,size=0x50) addr:0x0219da44
 GetClientSrcParty kind:function(thumb,size=0x30) addr:0x0219da94
-BtlSetup_IsBattleType kind:function(thumb,size=0xc) addr:0x0219dac4
+BattleSetup_IsBattleType kind:function(thumb,size=0xc) addr:0x0219dac4
 IncRecord kind:function(thumb,size=0x18) addr:0x0219dad0
 AddRecord kind:function(thumb,size=0x18) addr:0x0219dae8
 GetShooterSettings kind:function(thumb,size=0x6) addr:0x0219db00
@@ -3949,7 +3949,7 @@ BattleViewUpperScreen_Create kind:function(thumb,size=0xb0) addr:0x021d0c24
 BattleViewUpperScreen_Setup kind:function(thumb,size=0x254) addr:0x021d0cd4
 BattleViewUpperScreen_LoadArcCharsDynamic kind:function(thumb,size=0x5c) addr:0x021d0f28
 BattleViewUpperScreen_Delete kind:function(thumb,size=0x74) addr:0x021d0f84
-BtlvScu_RestoreBG3 kind:function(thumb,size=0x78) addr:0x021d0ff8
+BattleViewUpperScreen_RestoreBG3 kind:function(thumb,size=0x78) addr:0x021d0ff8
 BattleViewUpperScreen_CheckFadeDone kind:function(thumb,size=0x12) addr:0x021d1070
 BattleViewUpperScreen_StartEncounter kind:function(thumb,size=0x21c) addr:0x021d1084
 BattleViewUpperScreen_WaitEncounter kind:function(thumb,size=0x58) addr:0x021d12a0
@@ -4268,7 +4268,7 @@ sCommandProcTable kind:data(any) addr:0x021d7070
 data_ov167_021d7071 kind:data(any) addr:0x021d7071
 data_ov167_021d7074 kind:data(any) addr:0x021d7074
 sServerCommandTable kind:data(any) addr:0x021d7160
-BTL_NET_COMMANDS kind:data(any) addr:0x021d7448 ambiguous
+BATTLE_NET_COMMANDS kind:data(any) addr:0x021d7448 ambiguous
 sSemiInvulnFlags kind:data(any) addr:0x021d7490
 CRITICAL_HIT_CHANCES kind:data(any) addr:0x021d74a0
 MULTI_HIT_CHANCES kind:data(any) addr:0x021d74a5

@@ -124,7 +124,7 @@ static void InteractiveSoundCitySystem_UnloadUnits(ISSCitySys *sys) {
 
 static void InteractiveSoundCitySystem_LoadUnitsCore(ISSCitySys *sys, HeapID heapId) {
     int i;
-    int count = GFL_ArcSysGetDataMax(ARCID_ISS_CITY);
+    int count = GFL_ArcSystemGetDataMax(ARCID_ISS_CITY);
 
     sys->unitCount = count;
     sys->units = GFL_HeapAllocate(heapId, count * sizeof(ISSCityUnit *), FALSE, "iss_city_sys.c", 334);
@@ -343,7 +343,7 @@ static BOOL InteractiveSoundCitySystem_UpdateEmitter(ISSCitySys *sys) {
 
 static u8 InteractiveSoundCitySystem_CalculationEmitterVolume(ISSCitySys *sys) {
     ISSCityUnit *unit = InteractiveSoundCitySystem_GetNowUnit(sys);
-    return InteractiveSoundCityUnit_CalculationEmitterVolume(unit, PlayerState_GetWPos(sys->player));
+    return InteractiveSoundCityUnit_CalculationEmitterVolume(unit, PlayerState_GetWPosition(sys->player));
 }
 
 static void InteractiveSoundCitySystem_SetNowEmitterVolume(ISSCitySys *sys, int volume) {
@@ -351,7 +351,7 @@ static void InteractiveSoundCitySystem_SetNowEmitterVolume(ISSCitySys *sys, int 
 }
 
 static void InteractiveSoundCitySystem_CommitVolume(ISSCitySys *sys) {
-    GFL_SndBGMSetVolume(INTERACTIVE_SOUND_CITY_TRACK_MASK, InteractiveSoundCitySystem_CalculationVolume(sys));
+    GFL_SoundBGMSetVolume(INTERACTIVE_SOUND_CITY_TRACK_MASK, InteractiveSoundCitySystem_CalculationVolume(sys));
 }
 
 static int InteractiveSoundCitySystem_CalculationVolume(ISSCitySys *sys) {

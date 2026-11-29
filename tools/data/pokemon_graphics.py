@@ -103,7 +103,7 @@ def group_folder(root, group, kind):
     return path / "musical" if kind == "musical" else path
 
 
-# The Substitute doll's files after the sprite groups, as BtlvMcss_SetSubstitute loads them: the front's and the
+# The Substitute doll's files after the sprite groups, as BattleViewMultiCellSprite_SetSubstitute loads them: the front's and the
 # back's, then the palette. The musical archive keeps Black and White's, which nothing in Black 2 and White 2 loads
 SUBSTITUTE_SLOTS = ("front", "front_cells", "front_animations", "front_multi_cells", "front_multi_animations",
                     "front_info", "back", "back_cells", "back_animations", "back_multi_cells",
@@ -166,7 +166,7 @@ def icon_file(root, index):
     group, female = divmod(index - len(ICON_FILES), 2)
     path = group_folder(root, group, "icons") / ("icon_female.png" if female else "icon.png")
     if group == national_species():
-        # SPECIES_EGG's own icon, a copy of SPECIES_NONE's: an egg shows the egg's, icon.png (PokeParty_GetIconIndex)
+        # SPECIES_EGG's own icon, a copy of SPECIES_NONE's: an egg shows the egg's, icon.png (PokemonParty_GetIconIndex)
         path = path.with_name("species_icon_female.png" if female else "species_icon.png")
     palette_index = group if group < GROUPS["icons"][0] else group + 2
     table = icon_palettes()

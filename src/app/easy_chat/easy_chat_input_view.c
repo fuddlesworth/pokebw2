@@ -45,7 +45,7 @@ struct PMSInputView {
     const PMSInputData *dwk;
     CellActorUnit *actUnit;
     // The OBJ graphics, for each screen
-    EasyChatInputViewObjResource objRes[2];
+    EasyChatInputViewObjResource objResource[2];
     EasyChatInputViewObjResource objResource2[2];
     PMSIVEdit *edit;
     PMSIVCategory *category;
@@ -56,7 +56,7 @@ struct PMSInputView {
     // The two colors of the edit area's text
     GXRgb colors[2];
     BmpWin *msgWin;
-    BOOL msgPrinting;
+    BOOL messagePrinting;
     // 1 while the cursor is on the buttons
     u8 status;
     int *keyMode;
@@ -119,7 +119,7 @@ static void EasyChatInputView_CommandChangeCategoryModeEnable(TCB *tcb, void *da
 static void EasyChatInputView_PrintMessage(EasyChatInputViewCommandWork *cwk, u32 msg);
 static void EasyChatInputView_FlushMessage(PMSInputView *vwk);
 
-static const BGSysVRAMConfig sEasyChatInputViewVRAMConfig = {
+static const BGSystemVRAMConfig sEasyChatInputViewVRAMConfig = {
     GX_VRAM_BG_128_B, GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_64_E, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,      GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_0_A,  GX_VRAM_TEXPLTT_01_FG,   GX_OBJVRAMMODE_CHAR_1D_64K, GX_OBJVRAMMODE_CHAR_1D_64K,
@@ -134,29 +134,30 @@ PMSInputView *EasyChatInputView_Create(const PMSInputWork *mwk, const PMSInputDa
     PMSInputView *vwk;
     int i;
 
-    vwk = GFL_HeapAllocate(HEAPID_PMS_INPUT, sizeof(PMSInputView), FALSE, "pms_input_view.c", 223);
+    vwk = GFL_HeapAllocate(HEAPID_EASY_CHAT_INPUT, sizeof(PMSInputView), FALSE, "pms_input_view.c", 223);
     if (vwk) {
         vwk->menu = NULL;
         vwk->printQueue = NULL;
         vwk->mwk = mwk;
         vwk->dwk = dwk;
         vwk->keyMode = EasyChatInput_GetKeyModePtr(mwk);
-        ClActSys_Create(&gClActSysSetupSplitScreens, &sEasyChatInputViewVRAMConfig, HEAPID_PMS_INPUT);
-        vwk->actUnit = ClActUnit_Create(128, 0, HEAPID_PMS_INPUT);
-        GFL_BGSysCreate(HEAPID_PMS_INPUT);
-        BmpWin_InitAllocator(HEAPID_PMS_INPUT);
+        CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, &sEasyChatInputViewVRAMConfig,
+                               HEAPID_EASY_CHAT_INPUT);
+        vwk->actUnit = CellActorUnit_Create(128, 0, HEAPID_EASY_CHAT_INPUT);
+        GFL_BGSystemCreate(HEAPID_EASY_CHAT_INPUT);
+        BmpWindow_InitAllocator(HEAPID_EASY_CHAT_INPUT);
         GX_SetMasterBrightness(-16);
         GXS_SetMasterBrightness(-16);
-        vwk->mainTask = GFL_TCBMgrAddTask(EasyChatInput_GetTCBManager(mwk), EasyChatInputView_MainTask, vwk, 2);
+        vwk->mainTask = GFL_TCBManagerAddTask(EasyChatInput_GetTCBManager(mwk), EasyChatInputView_MainTask, vwk, 2);
         vwk->vintrTask = EasyChatInputView_AddVTask(EasyChatInputView_VintrTask, vwk, 1);
         for (i = 0; i < EASY_CHAT_INPUT_VIEW_COMMAND_MAX; i++) {
             vwk->commandTask[i] = NULL;
         }
-        vwk->msgPrinting = FALSE;
+        vwk->messagePrinting = FALSE;
         vwk->status = EASY_CHAT_INPUT_VIEW_FOCUS_EDIT;
         vwk->lowerScreenChanged = FALSE;
         vwk->lowerScreenCategories = FALSE;
-        vwk->arc = GFL_ArcSysCreateFileHandle(ARCID_PMSI, HEAPID_PMS_INPUT);
+        vwk->arc = GFL_ArcSystemCreateFileHandle(ARCID_PMSI, HEAPID_EASY_CHAT_INPUT);
     }
     return vwk;
 }
@@ -174,30 +175,30 @@ void EasyChatInputView_Delete(PMSInputView *vwk) {
         GFL_TCBRemove(vwk->mainTask);
         GFL_TCBRemove(vwk->vintrTask);
         EasyChatInputViewMenu_Delete(vwk->menu);
-        ClActUnit_Delete(vwk->actUnit);
+        CellActorUnit_Delete(vwk->actUnit);
         for (i = 0; i < 2; i++) {
-            ClActSys_FreePltt(vwk->objRes[i].palette);
-            ClActSys_FreeChars(vwk->objRes[i].chars);
-            ClActSys_FreeCellAnims(vwk->objRes[i].cellAnims);
-            ClActSys_FreePltt(vwk->objResource2[i].palette);
-            ClActSys_FreeChars(vwk->objResource2[i].chars);
-            ClActSys_FreeCellAnims(vwk->objResource2[i].cellAnims);
+            CellActorSystem_FreePltt(vwk->objResource[i].palette);
+            CellActorSystem_FreeChars(vwk->objResource[i].chars);
+            CellActorSystem_FreeCellAnims(vwk->objResource[i].cellAnims);
+            CellActorSystem_FreePltt(vwk->objResource2[i].palette);
+            CellActorSystem_FreeChars(vwk->objResource2[i].chars);
+            CellActorSystem_FreeCellAnims(vwk->objResource2[i].cellAnims);
         }
-        ClActSys_Delete();
-        BmpWin_FreeAllocator();
-        GFL_BGSysFree();
+        CellActorSystem_Delete();
+        BmpWindow_FreeAllocator();
+        GFL_BGSystemFree();
         GFL_HeapFree(vwk);
     }
 }
 
-TCB *EasyChatInputView_AddVTask(TCBFunc func, void *wk, u32 priority) {
+TCB *EasyChatInputView_AddVTask(TCBFunction func, void *wk, u32 priority) {
     return GFL_VBlankTCBAdd(func, wk, priority);
 }
 
 static void EasyChatInputView_MainTask(TCB *tcb, void *data) {
     PMSInputView *vwk = data;
 
-    ClActSys_Draw();
+    CellActorSystem_Draw();
     if (vwk->menu != NULL) {
         EasyChatInputViewMenu_Main(vwk->menu);
     }
@@ -213,12 +214,12 @@ static void EasyChatInputView_VintrTask(TCB *tcb, void *data) {
     if (vwk->lowerScreenChanged) {
         vwk->lowerScreenChanged = FALSE;
     }
-    GFL_BGSysUpdate();
-    ClActSys_VBlank();
+    GFL_BGSystemUpdate();
+    CellActorSystem_VBlank();
 }
 
 void EasyChatInputView_SetCommand(PMSInputView *vwk, int cmd) {
-    TCBFunc funcs[EASY_CHAT_INPUT_VIEW_COMMAND_COUNT] = {
+    TCBFunction funcs[EASY_CHAT_INPUT_VIEW_COMMAND_COUNT] = {
         EasyChatInputView_CommandInit,
         EasyChatInputView_CommandQuit,
         EasyChatInputView_CommandFadeIn,
@@ -257,8 +258,8 @@ void EasyChatInputView_SetCommand(PMSInputView *vwk, int cmd) {
     };
 
     if (cmd < EASY_CHAT_INPUT_VIEW_COMMAND_COUNT) {
-        EasyChatInputViewCommandWork *cwk =
-            GFL_HeapAllocate(HEAPID_PMS_INPUT, sizeof(EasyChatInputViewCommandWork), FALSE, "pms_input_view.c", 493);
+        EasyChatInputViewCommandWork *cwk = GFL_HeapAllocate(
+            HEAPID_EASY_CHAT_INPUT, sizeof(EasyChatInputViewCommandWork), FALSE, "pms_input_view.c", 493);
         if (cwk) {
             int i;
 
@@ -270,7 +271,8 @@ void EasyChatInputView_SetCommand(PMSInputView *vwk, int cmd) {
             for (i = 0; i < EASY_CHAT_INPUT_VIEW_COMMAND_MAX; i++) {
                 if (vwk->commandTask[i] == NULL) {
                     cwk->storePosition = i;
-                    vwk->commandTask[i] = GFL_TCBMgrAddTask(EasyChatInput_GetTCBManager(vwk->mwk), funcs[cmd], cwk, 1);
+                    vwk->commandTask[i] =
+                        GFL_TCBManagerAddTask(EasyChatInput_GetTCBManager(vwk->mwk), funcs[cmd], cwk, 1);
                     break;
                 }
             }
@@ -317,13 +319,13 @@ static void EasyChatInputView_CommandInit(TCB *tcb, void *data) {
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysDisableAllA();
-    GFL_BGSysDisableAllB();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemDisableAllA();
+    GFL_BGSystemDisableAllB();
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_PMSI, HEAPID_PMS_INPUT);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_PMSI, HEAPID_EASY_CHAT_INPUT);
     EasyChatInputView_SetupBG(cwk);
     EasyChatInputView_SetupObjGraphic(cwk, arc);
 
@@ -334,25 +336,26 @@ static void EasyChatInputView_CommandInit(TCB *tcb, void *data) {
     cwk->vwk->wordWindow = EasyChatInputViewWordWindow_Create(cwk->vwk, cwk->mwk, cwk->dwk);
     EasyChatInputViewWordWindow_SetupGraphicDatas(cwk->vwk->wordWindow);
 
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 30, 5, 0, 0, FALSE, HEAPID_PMS_INPUT);
-    GFL_BGSysLoadArcNCGRStatic(arc, 18, 5, 0, 0, FALSE, HEAPID_PMS_INPUT);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 31, 6, 0, 0, FALSE, HEAPID_PMS_INPUT);
-    GFL_BGSysLoadArcNCGRStatic(arc, 18, 6, 0, 0, FALSE, HEAPID_PMS_INPUT);
-    GFL_BGSysSetBGEnabled(6, FALSE);
-    GFL_G2DIOLoadArcNCLR(arc, 4, 4, 0x80, 0xa0, 0x20, HEAPID_PMS_INPUT);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 30, 5, 0, 0, FALSE, HEAPID_EASY_CHAT_INPUT);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 18, 5, 0, 0, FALSE, HEAPID_EASY_CHAT_INPUT);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 31, 6, 0, 0, FALSE, HEAPID_EASY_CHAT_INPUT);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 18, 6, 0, 0, FALSE, HEAPID_EASY_CHAT_INPUT);
+    GFL_BGSystemSetBGEnabled(6, FALSE);
+    GFL_G2DIOLoadArcNCLR(arc, 4, 4, 0x80, 0xa0, 0x20, HEAPID_EASY_CHAT_INPUT);
 
     cwk->vwk->colors[0] = GX_RGB(11, 10, 10);
     NNS_GfdRegisterNewVramTransferTask(NNS_GFD_DST_2D_BG_PLTT_SUB, 0xbc, &cwk->vwk->colors[0], sizeof(GXRgb));
     cwk->vwk->colors[1] = GX_RGB(20, 20, 21);
     NNS_GfdRegisterNewVramTransferTask(NNS_GFD_DST_2D_BG_PLTT_SUB, 0xbe, &cwk->vwk->colors[1], sizeof(GXRgb));
 
-    GFL_BGSysLoadArcNCGRStatic(arc, 18, 7, 0, 0, FALSE, HEAPID_PMS_INPUT);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 24, 7, 0, 0, FALSE, HEAPID_PMS_INPUT);
-    GFL_BGSysSetScrPaletteNo(7, 0, 0, 32, 32, 5);
-    cwk->vwk->msgWin = BmpWin_CreateDynamic(7, 3, 5, 26, 7, 5, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(cwk->vwk->msgWin), 7);
-    cwk->vwk->msgPrinting = FALSE;
-    if (EasyChatInput_HasStartSentence(cwk->mwk) || EasyChatInput_GetInputMode(cwk->mwk) != PMSI_MODE_SENTENCE) {
+    GFL_BGSystemLoadArcNCGRStatic(arc, 18, 7, 0, 0, FALSE, HEAPID_EASY_CHAT_INPUT);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 24, 7, 0, 0, FALSE, HEAPID_EASY_CHAT_INPUT);
+    GFL_BGSystemSetScriptPaletteNumber(7, 0, 0, 32, 32, 5);
+    cwk->vwk->msgWin = BmpWindow_CreateDynamic(7, 3, 5, 26, 7, 5, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(cwk->vwk->msgWin), 7);
+    cwk->vwk->messagePrinting = FALSE;
+    if (EasyChatInput_HasStartSentence(cwk->mwk) ||
+        EasyChatInput_GetInputMode(cwk->mwk) != EASY_CHAT_INPUT_MODE_SENTENCE) {
         EasyChatInputView_PrintMessage(cwk, 1);
     } else {
         EasyChatInputView_PrintMessage(cwk, 0);
@@ -362,12 +365,12 @@ static void EasyChatInputView_CommandInit(TCB *tcb, void *data) {
     cwk->vwk->menu = EasyChatInputViewMenu_Create(cwk->vwk, cwk->mwk, cwk->dwk);
     EasyChatInputViewMenu_SetupEditButtons(cwk->vwk->menu);
 
-    GFL_BGSysSetBGEnabled(0, TRUE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabled(0, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     GX_DispOn();
-    GFL_BGSysLoadArcNCGRStatic(arc, 16, 3, 0, 0, FALSE, HEAPID_PMS_INPUT);
-    GFL_BGSysLoadArcNCGRStatic(arc, 17, 3, 0x60, 0, FALSE, HEAPID_PMS_INPUT);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 16, 3, 0, 0, FALSE, HEAPID_EASY_CHAT_INPUT);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 17, 3, 0x60, 0, FALSE, HEAPID_EASY_CHAT_INPUT);
     GFL_ArcToolFree(arc);
     EasyChatInputView_DeleteCommand(cwk);
 }
@@ -377,12 +380,12 @@ static void EasyChatInputView_SetupObjGraphic(EasyChatInputViewCommandWork *cwk,
     int i;
 
     for (i = 0; i < 2; i++) {
-        vwk->objRes[i].palette = ClActSys_LoadPltt(arc, 7, i, 0, HEAPID_PMS_INPUT);
-        vwk->objRes[i].chars = ClActSys_LoadChars(arc, 19, FALSE, i, HEAPID_PMS_INPUT);
-        vwk->objRes[i].cellAnims = ClActSys_LoadCellAnims(arc, 36, 42, HEAPID_PMS_INPUT);
-        vwk->objResource2[i].palette = ClActSys_LoadPltt(arc, 1, i, 0xe0, HEAPID_PMS_INPUT);
-        vwk->objResource2[i].chars = ClActSys_LoadChars(arc, 46, FALSE, i, HEAPID_PMS_INPUT);
-        vwk->objResource2[i].cellAnims = ClActSys_LoadCellAnims(arc, 34, 40, HEAPID_PMS_INPUT);
+        vwk->objResource[i].palette = CellActorSystem_LoadPltt(arc, 7, i, 0, HEAPID_EASY_CHAT_INPUT);
+        vwk->objResource[i].chars = CellActorSystem_LoadChars(arc, 19, FALSE, i, HEAPID_EASY_CHAT_INPUT);
+        vwk->objResource[i].cellAnims = CellActorSystem_LoadCellAnims(arc, 36, 42, HEAPID_EASY_CHAT_INPUT);
+        vwk->objResource2[i].palette = CellActorSystem_LoadPltt(arc, 1, i, 0xe0, HEAPID_EASY_CHAT_INPUT);
+        vwk->objResource2[i].chars = CellActorSystem_LoadChars(arc, 46, FALSE, i, HEAPID_EASY_CHAT_INPUT);
+        vwk->objResource2[i].cellAnims = CellActorSystem_LoadCellAnims(arc, 34, 40, HEAPID_EASY_CHAT_INPUT);
     }
 }
 
@@ -397,12 +400,12 @@ static void EasyChatInputView_CommandQuit(TCB *tcb, void *data) {
 
     switch (cwk->seq) {
     case EASY_CHAT_INPUT_VIEW_QUIT_STEP_START_FADE:
-        GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 5, 1, HEAPID_PMS_INPUT);
+        GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 5, 1, HEAPID_EASY_CHAT_INPUT);
         cwk->seq++;
         break;
     case EASY_CHAT_INPUT_VIEW_QUIT_STEP_WAIT_FADE:
         if (GFL_WipeIsFinished()) {
-            BmpWin_Free(cwk->vwk->msgWin);
+            BmpWindow_Free(cwk->vwk->msgWin);
             EasyChatInputViewEdit_Delete(cwk->vwk->edit);
             EasyChatInputViewCategory_Delete(cwk->vwk->category);
             EasyChatInputViewWordWindow_Delete(cwk->vwk->wordWindow);
@@ -410,13 +413,13 @@ static void EasyChatInputView_CommandQuit(TCB *tcb, void *data) {
             PrintQueue_Clear(vwk->printQueue);
             PrintQueue_Free(vwk->printQueue);
             vwk->printQueue = NULL;
-            GFL_BGSysReleaseBG(0);
-            GFL_BGSysReleaseBG(1);
-            GFL_BGSysReleaseBG(2);
-            GFL_BGSysReleaseBG(3);
-            GFL_BGSysReleaseBG(4);
-            GFL_BGSysReleaseBG(5);
-            GFL_BGSysReleaseBG(6);
+            GFL_BGSystemReleaseBG(0);
+            GFL_BGSystemReleaseBG(1);
+            GFL_BGSystemReleaseBG(2);
+            GFL_BGSystemReleaseBG(3);
+            GFL_BGSystemReleaseBG(4);
+            GFL_BGSystemReleaseBG(5);
+            GFL_BGSystemReleaseBG(6);
             GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
             EasyChatInputView_DeleteCommand(cwk);
         }
@@ -424,8 +427,8 @@ static void EasyChatInputView_CommandQuit(TCB *tcb, void *data) {
     }
 }
 
-static const BGSysLCDConfig sEasyChatInputViewLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
-                                                            GX_BG0_AS_2D };
+static const BGSystemLCDConfig sEasyChatInputViewLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                               GX_BG0_AS_2D };
 
 static const BGSetup sEasyChatInputViewBG0Setup = {
     0,
@@ -553,22 +556,22 @@ static void EasyChatInputView_SetupBG(EasyChatInputViewCommandWork *cwk) {
     int i;
 
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
-    GFL_BGSysSetVRAMBanks(&sEasyChatInputViewVRAMConfig);
-    GFL_BGSysSetLCDConfig(&sEasyChatInputViewLCDConfig);
-    GFL_BGSysCreateBG(0, &sEasyChatInputViewBG0Setup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(1, &sEasyChatInputViewBG1Setup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(2, &sEasyChatInputViewBG2Setup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(3, &sEasyChatInputViewBG3Setup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(4, &sEasyChatInputViewBG4Setup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(5, &sEasyChatInputViewBG5Setup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(6, &sEasyChatInputViewBG6Setup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(7, &sEasyChatInputViewBG7Setup, BGMODE_TEXT);
+    GFL_BGSystemSetVRAMBanks(&sEasyChatInputViewVRAMConfig);
+    GFL_BGSystemSetLCDConfig(&sEasyChatInputViewLCDConfig);
+    GFL_BGSystemCreateBG(0, &sEasyChatInputViewBG0Setup, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(1, &sEasyChatInputViewBG1Setup, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(2, &sEasyChatInputViewBG2Setup, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(3, &sEasyChatInputViewBG3Setup, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(4, &sEasyChatInputViewBG4Setup, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(5, &sEasyChatInputViewBG5Setup, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(6, &sEasyChatInputViewBG6Setup, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(7, &sEasyChatInputViewBG7Setup, BGMODE_TEXT);
     for (i = 0; i <= 7; i++) {
-        GFL_BGSysClearScr(i);
-        GFL_BGSysSetBGEnabled(i, TRUE);
+        GFL_BGSystemClearScript(i);
+        GFL_BGSystemSetBGEnabled(i, TRUE);
     }
-    vwk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_PMS_INPUT);
-    vwk->printQueue = PrintQueue_Create(0x500, HEAPID_PMS_INPUT);
+    vwk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_EASY_CHAT_INPUT);
+    vwk->printQueue = PrintQueue_Create(0x500, HEAPID_EASY_CHAT_INPUT);
 }
 
 enum {
@@ -581,7 +584,7 @@ static void EasyChatInputView_CommandFadeIn(TCB *tcb, void *data) {
 
     switch (cwk->seq) {
     case EASY_CHAT_INPUT_VIEW_FADEIN_STEP_START_FADE:
-        GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 5, 1, HEAPID_PMS_INPUT);
+        GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 5, 1, HEAPID_EASY_CHAT_INPUT);
         cwk->seq++;
         break;
     case EASY_CHAT_INPUT_VIEW_FADEIN_STEP_WAIT_FADE:
@@ -830,7 +833,8 @@ static void EasyChatInputView_CommandCategoryToEditArea(TCB *tcb, void *data) {
         EasyChatInputViewCategory_VisibleCursor(vwk->category, FALSE);
         EasyChatInputViewCategory_StartDisableBG(vwk->category);
         EasyChatInputViewEdit_ScrollSet(vwk->edit, TRUE);
-        if (EasyChatInput_HasStartSentence(cwk->mwk) || EasyChatInput_GetInputMode(cwk->mwk) != PMSI_MODE_SENTENCE) {
+        if (EasyChatInput_HasStartSentence(cwk->mwk) ||
+            EasyChatInput_GetInputMode(cwk->mwk) != EASY_CHAT_INPUT_MODE_SENTENCE) {
             EasyChatInputView_PrintMessage(cwk, 1);
         } else {
             EasyChatInputView_PrintMessage(cwk, 0);
@@ -1017,7 +1021,7 @@ static void EasyChatInputView_CommandWordWindowToEditArea(TCB *tcb, void *data) 
             EasyChatInputView_SetLowerScreen(cwk->vwk, FALSE);
             EasyChatInputViewCategory_StartFadeIn(vwk->category);
             if (EasyChatInput_HasStartSentence(cwk->mwk) ||
-                EasyChatInput_GetInputMode(cwk->mwk) != PMSI_MODE_SENTENCE) {
+                EasyChatInput_GetInputMode(cwk->mwk) != EASY_CHAT_INPUT_MODE_SENTENCE) {
                 EasyChatInputView_PrintMessage(cwk, 1);
             } else {
                 EasyChatInputView_PrintMessage(cwk, 0);
@@ -1332,12 +1336,12 @@ void EasyChatInputView_GetObjResource2(PMSInputView *vwk, EasyChatInputViewObjRe
 }
 
 void EasyChatInputView_GetObjResource(PMSInputView *vwk, EasyChatInputViewObjResource *res, u32 lcd, u32 bgPriority) {
-    *res = vwk->objRes[lcd];
+    *res = vwk->objResource[lcd];
 }
 
 CellActor *EasyChatInputView_AddActor(PMSInputView *vwk, const EasyChatInputViewObjResource *res, u32 x, u32 y,
                                       u32 priority, int drawArea) {
-    ClActorSetup setup;
+    CellActorSetup setup;
     CellActor *actor;
     u32 irq;
     u16 surface;
@@ -1348,22 +1352,23 @@ CellActor *EasyChatInputView_AddActor(PMSInputView *vwk, const EasyChatInputView
     setup.bgPriority = 0;
     setup.sequence = 0;
     if (drawArea == NNS_G2D_VRAM_TYPE_2DSUB) {
-        surface = CLACT_SURFACE_SUB;
+        surface = CELL_ACTOR_SURFACE_SUB;
     } else {
-        surface = CLACT_SURFACE_MAIN;
+        surface = CELL_ACTOR_SURFACE_MAIN;
     }
     irq = OS_DisableInterrupts();
-    actor = ClActor_Create(vwk->actUnit, res->chars, res->palette, res->cellAnims, &setup, surface, HEAPID_PMS_INPUT);
+    actor = CellActor_Create(vwk->actUnit, res->chars, res->palette, res->cellAnims, &setup, surface,
+                             HEAPID_EASY_CHAT_INPUT);
     OS_RestoreInterrupts(irq);
     if (actor) {
-        ClActor_SetAutoAnim(actor, TRUE);
-        ClActor_SetAutoAnimSpeed(actor, FX32_ONE);
+        CellActor_SetAutoAnim(actor, TRUE);
+        CellActor_SetAutoAnimSpeed(actor, FX32_ONE);
     }
     return actor;
 }
 
 int EasyChatInputView_GetWordWindowScrollDirection(PMSInputView *vwk, u32 unused, u32 pos) {
-    ClActorPos barPosition;
+    CellActorPosition barPosition;
 
     if (!EasyChatInputViewWordWindow_GetScrollBarPosition(vwk->wordWindow, &barPosition)) {
         return EASY_CHAT_INPUT_VIEW_SCROLL_Y_UNAVAILABLE;
@@ -1398,7 +1403,7 @@ void EasyChatInputView_SetLowerScreen(PMSInputView *vwk, BOOL categories) {
         fileId = 28;
         palOffset = 0;
     }
-    GFL_G2DIOLoadNSCRAsync(vwk->arc, fileId, 3, 0, palOffset, 0, FALSE, HEAPID_PMS_INPUT);
+    GFL_G2DIOLoadNSCRAsync(vwk->arc, fileId, 3, 0, palOffset, 0, FALSE, HEAPID_EASY_CHAT_INPUT);
     vwk->lowerScreenChanged = TRUE;
     vwk->lowerScreenCategories = categories;
 }
@@ -1408,21 +1413,22 @@ static void EasyChatInputView_PrintMessage(EasyChatInputViewCommandWork *cwk, u3
     MsgData *msgData;
     StrBuf *str;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(cwk->vwk->msgWin), 7);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, EASY_CHAT_INPUT_VIEW_MESSAGE_FILE, HEAPID_PMS_INPUT);
-    str = GFL_MsgDataLoadStrbufNew(msgData, msgIds[msg]);
-    PrintQueue_PrintColor(cwk->vwk->printQueue, BmpWin_GetBitmap(cwk->vwk->msgWin), 2, 4, str, cwk->vwk->font,
+    GFL_BitmapFill(BmpWindow_GetBitmap(cwk->vwk->msgWin), 7);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, EASY_CHAT_INPUT_VIEW_MESSAGE_FILE,
+                                        HEAPID_EASY_CHAT_INPUT);
+    str = GFL_MessageDataLoadStringBufferNew(msgData, msgIds[msg]);
+    PrintQueue_PrintColor(cwk->vwk->printQueue, BmpWindow_GetBitmap(cwk->vwk->msgWin), 2, 4, str, cwk->vwk->font,
                           PRINT_COLOR(14, 15, 7));
-    cwk->vwk->msgPrinting = TRUE;
-    GFL_StrBufFree(str);
-    GFL_MsgDataFree(msgData);
+    cwk->vwk->messagePrinting = TRUE;
+    GFL_StringBufFree(str);
+    GFL_MessageDataFree(msgData);
 }
 
 static void EasyChatInputView_FlushMessage(PMSInputView *vwk) {
-    if (vwk->msgPrinting) {
-        if (!PrintQueue_IsBitmapPending(vwk->printQueue, BmpWin_GetBitmap(vwk->msgWin))) {
-            BmpWin_Transfer(vwk->msgWin);
-            vwk->msgPrinting = FALSE;
+    if (vwk->messagePrinting) {
+        if (!PrintQueue_IsBitmapPending(vwk->printQueue, BmpWindow_GetBitmap(vwk->msgWin))) {
+            BmpWindow_Transfer(vwk->msgWin);
+            vwk->messagePrinting = FALSE;
         }
     }
 }

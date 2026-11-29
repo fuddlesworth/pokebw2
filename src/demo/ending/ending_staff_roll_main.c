@@ -69,13 +69,13 @@
 
 // The steps of the staff roll
 enum {
-    SEQ_INIT,
+    SEQUENCE_INIT,
     SEQUENCE_WAIT_WIPE,
-    SEQ_EXIT,
+    SEQUENCE_EXIT,
     SEQUENCE_LOGO,
     SEQUENCE_ROLL,
     SEQUENCE_COPYRIGHT,
-    SEQ_END,
+    SEQUENCE_END,
 };
 
 // The states of the roll, which the commands of the list set
@@ -249,7 +249,7 @@ typedef struct {
     u32 frames;
     u32 seq;
     u32 state;
-    u32 nextSeq;
+    u32 nextSequence;
     StaffRollPicture picture;
     StaffRollCellActor cellActor;
 } StaffRollWork;
@@ -294,8 +294,8 @@ static void StaffRoll_InitWindows(StaffRollWork *work);
 static void StaffRoll_FreeWindows(StaffRollWork *work);
 static void StaffRoll_RequestFlush(StaffRollWork *work, u32 screens);
 static void StaffRoll_Flush(StaffRollWork *work);
-static u32 StaffRoll_StartWipeIn(StaffRollWork *work, u32 nextSeq);
-static u32 StaffRoll_StartWipeOut(StaffRollWork *work, u32 nextSeq);
+static u32 StaffRoll_StartWipeIn(StaffRollWork *work, u32 nextSequence);
+static u32 StaffRoll_StartWipeOut(StaffRollWork *work, u32 nextSequence);
 static void StaffRoll_ScrollTile(u32 *tile, u32 *above, u32 rows);
 static void StaffRoll_Scroll(StaffRollWork *work);
 static void StaffRoll_DrawLine(StaffRollWork *work, StaffRollLine *line, GFLBitmap *bitmap, int y);
@@ -340,7 +340,7 @@ static const StaffRollCommandFunction sCommandFuncs[] = {
     StaffRollCommand_Picture,    StaffRollCommand_LastPicture,
 };
 
-static const BGSysVRAMConfig sStaffRollVRAMConfig = {
+static const BGSystemVRAMConfig sStaffRollVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_0123_E, GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_0123_H,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE,  GX_VRAM_SUB_OBJ_128_D,      GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,     GX_OBJVRAMMODE_CHAR_1D_32K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -371,7 +371,7 @@ static BOOL StaffRoll_Exit(GameProc *proc, u32 *state, void *param, void *work) 
 
 static BOOL StaffRoll_Update(StaffRollWork *work) {
     work->seq = sStaffRollSequenceFuncs[work->seq](work);
-    if (work->seq == SEQ_END) {
+    if (work->seq == SEQUENCE_END) {
         return FALSE;
     }
     StaffRoll_DrawNextLineBitmap(work);
@@ -380,14 +380,14 @@ static BOOL StaffRoll_Update(StaffRollWork *work) {
 
 static u32 StaffRollSequence_Init(StaffRollWork *work) {
     GFL_OvlLoad(OVERLAY_APP_UI);
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     G2_BlendNone();
     G2S_BlendNone();
-    GFL_BGSysSetDisplayLayout(GX_DISP_SELECT_MAIN_SUB);
+    GFL_BGSystemSetDisplayLayout(GX_DISP_SELECT_MAIN_SUB);
     GX_SetMasterBrightness(FADE_BRIGHTNESS(16));
     GXS_SetMasterBrightness(FADE_BRIGHTNESS(16));
-    work->arc = GFL_ArcSysCreateFileHandle(ARCID_THE_END, HEAPID_STAFF_ROLL);
+    work->arc = GFL_ArcSystemCreateFileHandle(ARCID_THE_END, HEAPID_STAFF_ROLL);
     StaffRoll_InitVRAM();
     StaffRoll_InitBG();
     StaffRoll_InitCellActor(work->arc, &work->cellActor);
@@ -403,7 +403,7 @@ static u32 StaffRollSequence_Init(StaffRollWork *work) {
 
 static u32 StaffRollSequence_WaitWipe(StaffRollWork *work) {
     if (GFL_WipeIsFinished() == TRUE) {
-        return work->nextSeq;
+        return work->nextSequence;
     }
     return SEQUENCE_WAIT_WIPE;
 }
@@ -425,10 +425,10 @@ static u32 StaffRollSequence_Exit(StaffRollWork *work) {
     GXS_SetMasterBrightness(FADE_BRIGHTNESS(16));
     G2_BlendNone();
     G2S_BlendNone();
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     GFL_OvlUnload(OVERLAY_APP_UI);
-    return SEQ_END;
+    return SEQUENCE_END;
 }
 
 // Waits, fades the logo in and out, and waits again
@@ -469,7 +469,7 @@ static u32 StaffRollSequence_Roll(StaffRollWork *work) {
     StaffRollLine *line;
 
     if (work->param->skippable == TRUE && (GCTX_HIDGetPressedKeys() & PAD_BUTTON_START)) {
-        return StaffRoll_StartWipeOut(work, SEQ_EXIT);
+        return StaffRoll_StartWipeOut(work, SEQUENCE_EXIT);
     }
     if (work->state == ROLL_READ) {
         while (TRUE) {
@@ -519,7 +519,7 @@ static u32 StaffRollSequence_Roll(StaffRollWork *work) {
     if (work->param->skippable != TRUE) {
         StaffRollPicture_Update(work, &work->picture);
     }
-    ClActSys_Draw();
+    CellActorSystem_Draw();
     return SEQUENCE_ROLL;
 }
 
@@ -529,14 +529,14 @@ static u32 StaffRollSequence_Copyright(StaffRollWork *work) {
 
     switch (work->state) {
     case COPYRIGHT_LOAD_FIRST:
-        arc = GFL_ArcSysCreateFileHandle(ARCID_COPYRIGHT, HEAPID_TAIL(HEAPID_STAFF_ROLL));
+        arc = GFL_ArcSystemCreateFileHandle(ARCID_COPYRIGHT, HEAPID_TAIL(HEAPID_STAFF_ROLL));
         GFL_G2DIOLoadArcNCLRDefault(arc, 0, PALTYPE_MAIN_BG, 0, 0, HEAPID_STAFF_ROLL);
-        GFL_BGSysLoadArcNCGRStatic(arc, 7, 1, 0, 0x8000, FALSE, HEAPID_STAFF_ROLL);
-        loadBGScrToVramByFileNoReserveNegAlign(arc, 8, 1, 0, 0, FALSE, HEAPID_STAFF_ROLL);
+        GFL_BGSystemLoadArcNCGRStatic(arc, 7, 1, 0, 0x8000, FALSE, HEAPID_STAFF_ROLL);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, 8, 1, 0, 0, FALSE, HEAPID_STAFF_ROLL);
         GFL_ArcToolFree(arc);
-        GFL_BGSysSetScrPaletteNo(1, 0, 0, 32, 24, COPYRIGHT_PALETTE);
-        GFL_BGSysResetStdPalette(1, BACKGROUND_COLOR);
-        GFL_BGSysLoadScr(1);
+        GFL_BGSystemSetScriptPaletteNumber(1, 0, 0, 32, 24, COPYRIGHT_PALETTE);
+        GFL_BGSystemResetStdPalette(1, BACKGROUND_COLOR);
+        GFL_BGSystemLoadScript(1);
         work->state = COPYRIGHT_SHOW_FIRST;
         return StaffRoll_StartWipeIn(work, SEQUENCE_COPYRIGHT);
     case COPYRIGHT_SHOW_FIRST:
@@ -552,21 +552,21 @@ static u32 StaffRollSequence_Copyright(StaffRollWork *work) {
         }
         break;
     case COPYRIGHT_LOAD_SECOND:
-        arc = GFL_ArcSysCreateFileHandle(ARCID_COPYRIGHT, HEAPID_TAIL(HEAPID_STAFF_ROLL));
+        arc = GFL_ArcSystemCreateFileHandle(ARCID_COPYRIGHT, HEAPID_TAIL(HEAPID_STAFF_ROLL));
         GFL_G2DIOLoadArcNCLRDefault(arc, 0, PALTYPE_MAIN_BG, 0, 0, HEAPID_STAFF_ROLL);
-        GFL_BGSysLoadArcNCGRStatic(arc, 1, 1, 0, 0x8000, FALSE, HEAPID_STAFF_ROLL);
-        loadBGScrToVramByFileNoReserveNegAlign(arc, 2, 1, 0, 0, FALSE, HEAPID_STAFF_ROLL);
+        GFL_BGSystemLoadArcNCGRStatic(arc, 1, 1, 0, 0x8000, FALSE, HEAPID_STAFF_ROLL);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, 2, 1, 0, 0, FALSE, HEAPID_STAFF_ROLL);
         GFL_ArcToolFree(arc);
-        GFL_BGSysSetScrPaletteNo(1, 0, 0, 32, 24, COPYRIGHT_PALETTE);
-        GFL_BGSysResetStdPalette(1, BACKGROUND_COLOR);
-        GFL_BGSysLoadScr(1);
+        GFL_BGSystemSetScriptPaletteNumber(1, 0, 0, 32, 24, COPYRIGHT_PALETTE);
+        GFL_BGSystemResetStdPalette(1, BACKGROUND_COLOR);
+        GFL_BGSystemLoadScript(1);
         work->state = COPYRIGHT_SHOW_SECOND;
         return StaffRoll_StartWipeIn(work, SEQUENCE_COPYRIGHT);
     case COPYRIGHT_SHOW_SECOND:
         if (work->frames >= 200) {
             work->frames = 0;
             work->state = COPYRIGHT_LOAD_FIRST;
-            return StaffRoll_StartWipeOut(work, SEQ_EXIT);
+            return StaffRoll_StartWipeOut(work, SEQUENCE_EXIT);
         }
         if (work->fastForward == TRUE) {
             work->frames += 4;
@@ -579,8 +579,8 @@ static u32 StaffRollSequence_Copyright(StaffRollWork *work) {
 }
 
 static void StaffRoll_InitVRAM(void) {
-    GFL_BGSysInitVRAM(0);
-    GFL_BGSysSetVRAMBanks(&sStaffRollVRAMConfig);
+    GFL_BGSystemInitVRAM(0);
+    GFL_BGSystemSetVRAMBanks(&sStaffRollVRAMConfig);
 }
 
 // The picture BGs and the bottom window's BG are set up through inlines. Which BGs have one, and that the last is
@@ -600,7 +600,7 @@ static inline void StaffRoll_InitTopPictureBG(void) {
                       GX_BG_AREAOVER_XLU,
                       FALSE };
 
-    GFL_BGSysCreateBG(0, &setup, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(0, &setup, BGMODE_TEXT);
 }
 
 static inline void StaffRoll_InitBottomPictureBG(void) {
@@ -618,15 +618,15 @@ static inline void StaffRoll_InitBottomPictureBG(void) {
                       GX_BG_AREAOVER_XLU,
                       FALSE };
 
-    GFL_BGSysCreateBG(4, &setup, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(4, &setup, BGMODE_TEXT);
 }
 
 static void StaffRoll_InitBG(void) {
-    GFL_BGSysCreate(HEAPID_STAFF_ROLL);
+    GFL_BGSystemCreate(HEAPID_STAFF_ROLL);
     {
-        BGSysLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_3, GX_BGMODE_0, GX_BG0_AS_2D };
+        BGSystemLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_3, GX_BGMODE_0, GX_BG0_AS_2D };
 
-        GFL_BGSysSetLCDConfig(&lcdConfig);
+        GFL_BGSystemSetLCDConfig(&lcdConfig);
     }
     {
         BGSetup setup = { 0,
@@ -643,7 +643,7 @@ static void StaffRoll_InitBG(void) {
                           GX_BG_AREAOVER_XLU,
                           FALSE };
 
-        GFL_BGSysCreateBG(1, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(1, &setup, BGMODE_TEXT);
     }
     {
         BGSetup setup = { 0,
@@ -661,17 +661,17 @@ static void StaffRoll_InitBG(void) {
                           FALSE };
         MtxFx22 mtx;
 
-        GFL_BGSysCreateBG(3, &setup, BGMODE_EXTENDED);
+        GFL_BGSystemCreateBG(3, &setup, BGMODE_EXTENDED);
         MAT2_SetScaleRot(&mtx, 0, FX32_ONE, FX32_ONE, MAT2_ROT_IDX);
-        GFL_BGSysSetBGTransform(3, &mtx, 128, 96);
+        GFL_BGSystemSetBGTransform(3, &mtx, 128, 96);
     }
     StaffRoll_InitTopPictureBG();
     StaffRoll_InitBottomWindowBG();
     StaffRoll_InitBottomPictureBG();
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG1, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG1, TRUE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG1, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG0, FALSE);
 }
 
 static inline void StaffRoll_InitBottomWindowBG(void) {
@@ -689,69 +689,69 @@ static inline void StaffRoll_InitBottomWindowBG(void) {
                       GX_BG_AREAOVER_XLU,
                       FALSE };
 
-    GFL_BGSysCreateBG(5, &setup, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(5, &setup, BGMODE_TEXT);
 }
 
 static void StaffRoll_FreeBG(void) {
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG1, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG1, FALSE);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(3);
-    GFL_BGSysReleaseBG(1);
-    GFL_BGSysReleaseBG(0);
-    GFL_BGSysReleaseBG(4);
-    GFL_BGSysFree();
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG1, FALSE);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(3);
+    GFL_BGSystemReleaseBG(1);
+    GFL_BGSystemReleaseBG(0);
+    GFL_BGSystemReleaseBG(4);
+    GFL_BGSystemFree();
 }
 
 // Loads the logo and the palettes of the text
 static void StaffRoll_LoadGraphics(ArcTool *arc) {
-    ArcTool *title = GFL_ArcSysCreateFileHandle(ARCID_TITLE, HEAPID_TAIL(HEAPID_STAFF_ROLL));
+    ArcTool *title = GFL_ArcSystemCreateFileHandle(ARCID_TITLE, HEAPID_TAIL(HEAPID_STAFF_ROLL));
 
     GFL_G2DIOLoadArcNCLRDefault(title, 2, PALTYPE_MAIN_BG_EX, 0x6000, 0, HEAPID_STAFF_ROLL);
-    GFL_BGSysLoadArcNCGRStatic(title, 0, 3, 0, 0, TRUE, HEAPID_STAFF_ROLL);
-    loadBGScrToVramByFileNoReserveNegAlign(title, 1, 3, 0, 0, TRUE, HEAPID_STAFF_ROLL);
+    GFL_BGSystemLoadArcNCGRStatic(title, 0, 3, 0, 0, TRUE, HEAPID_STAFF_ROLL);
+    loadBGScreenToVramByFileNoReserveNegAlign(title, 1, 3, 0, 0, TRUE, HEAPID_STAFF_ROLL);
     GFL_ArcToolFree(title);
     GFL_G2DIOLoadArcNCLRDefault(arc, 20, PALTYPE_MAIN_BG, 0x1e0, 0x20, HEAPID_STAFF_ROLL);
     GFL_G2DIOLoadArcNCLRDefault(arc, 20, PALTYPE_SUB_BG, 0x1e0, 0x20, HEAPID_STAFF_ROLL);
-    GFL_BGSysResetStdPalette(1, BACKGROUND_COLOR);
-    GFL_BGSysResetStdPalette(5, BACKGROUND_COLOR);
+    GFL_BGSystemResetStdPalette(1, BACKGROUND_COLOR);
+    GFL_BGSystemResetStdPalette(5, BACKGROUND_COLOR);
 }
 
 // Creates the actor shown with the last picture
 static void StaffRoll_InitCellActor(ArcTool *arc, StaffRollCellActor *cellActor) {
-    ClActorSetup setup;
+    CellActorSetup setup;
 
-    ClActSys_Create(&gClActSysSetupSplitScreens, &sStaffRollVRAMConfig, HEAPID_STAFF_ROLL);
-    cellActor->unit = ClActUnit_Create(1, 0, HEAPID_TAIL(HEAPID_STAFF_ROLL));
-    ClActUnit_UseSystemRenderer(cellActor->unit);
-    cellActor->chars = ClActSys_LoadChars(arc, ACTOR_CHAR_FILE, FALSE, 0, HEAPID_TAIL(HEAPID_STAFF_ROLL));
-    cellActor->palette = ClActSys_LoadPltt(arc, ACTOR_PALETTE_FILE, 0, 0, HEAPID_TAIL(HEAPID_STAFF_ROLL));
+    CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, &sStaffRollVRAMConfig, HEAPID_STAFF_ROLL);
+    cellActor->unit = CellActorUnit_Create(1, 0, HEAPID_TAIL(HEAPID_STAFF_ROLL));
+    CellActorUnit_UseSystemRenderer(cellActor->unit);
+    cellActor->chars = CellActorSystem_LoadChars(arc, ACTOR_CHAR_FILE, FALSE, 0, HEAPID_TAIL(HEAPID_STAFF_ROLL));
+    cellActor->palette = CellActorSystem_LoadPltt(arc, ACTOR_PALETTE_FILE, 0, 0, HEAPID_TAIL(HEAPID_STAFF_ROLL));
     cellActor->cellAnims =
-        ClActSys_LoadCellAnims(arc, ACTOR_CELL_FILE, ACTOR_ANIM_FILE, HEAPID_TAIL(HEAPID_STAFF_ROLL));
+        CellActorSystem_LoadCellAnims(arc, ACTOR_CELL_FILE, ACTOR_ANIM_FILE, HEAPID_TAIL(HEAPID_STAFF_ROLL));
     setup.x = 128;
     setup.y = 96;
     setup.sequence = 0;
     setup.bgPriority = 1;
     setup.priority = 0;
-    cellActor->actor = ClActor_Create(cellActor->unit, cellActor->chars, cellActor->palette, cellActor->cellAnims,
-                                      &setup, 0, HEAPID_TAIL(HEAPID_STAFF_ROLL));
-    ClActor_SetAutoAnim(cellActor->actor, TRUE);
-    ClActor_SetVisible(cellActor->actor, FALSE);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    cellActor->actor = CellActor_Create(cellActor->unit, cellActor->chars, cellActor->palette, cellActor->cellAnims,
+                                        &setup, 0, HEAPID_TAIL(HEAPID_STAFF_ROLL));
+    CellActor_SetAutoAnim(cellActor->actor, TRUE);
+    CellActor_SetVisible(cellActor->actor, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void StaffRoll_FreeCellActor(StaffRollCellActor *cellActor) {
-    ClActSys_FreeChars(cellActor->chars);
-    ClActSys_FreePltt(cellActor->palette);
-    ClActSys_FreeCellAnims(cellActor->cellAnims);
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorSystem_FreeChars(cellActor->chars);
+    CellActorSystem_FreePltt(cellActor->palette);
+    CellActorSystem_FreeCellAnims(cellActor->cellAnims);
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
 }
 
 // Allocates the buffers of the pictures' characters and screens, as large as the largest of them
 static void StaffRollPicture_Init(StaffRollPicture *picture) {
-    u32 charSize = GFL_ArcSysGetDataLength(ARCID_THE_END, 22);
-    u32 screenSize = GFL_ArcSysGetDataLength(ARCID_THE_END, 23);
+    u32 charSize = GFL_ArcSystemGetDataLength(ARCID_THE_END, 22);
+    u32 screenSize = GFL_ArcSystemGetDataLength(ARCID_THE_END, 23);
 
     picture->charFile = GFL_HeapAllocate(HEAPID_STAFF_ROLL, charSize, FALSE, "staff_roll_main.c", 1074);
     picture->screenFile = GFL_HeapAllocate(HEAPID_STAFF_ROLL, screenSize, FALSE, "staff_roll_main.c", 1075);
@@ -764,8 +764,8 @@ static void StaffRollPicture_Free(StaffRollPicture *picture) {
 
 static void StaffRoll_VBlank(TCB *tcb, void *data) {
     StaffRoll_Flush(data);
-    GFL_BGSysUpdate();
-    ClActSys_VBlank();
+    GFL_BGSystemUpdate();
+    CellActorSystem_VBlank();
     OS_SetIrqCheckFlag(OS_IE_V_BLANK);
 }
 
@@ -778,8 +778,8 @@ static void StaffRoll_FreeVBlank(StaffRollWork *work) {
 }
 
 static void StaffRoll_InitMessage(StaffRollWork *work) {
-    work->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_STAFF_ROLL, HEAPID_STAFF_ROLL);
-    work->stringBuffer = GFL_StrBufCreate(128, HEAPID_STAFF_ROLL);
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_STAFF_ROLL, HEAPID_STAFF_ROLL);
+    work->stringBuffer = GFL_StringBufCreate(128, HEAPID_STAFF_ROLL);
     work->fonts[0] = GFL_FontCreate(ARCID_FONT, 0, 1, FALSE, HEAPID_STAFF_ROLL);
     work->fonts[1] = GFL_FontCreate(ARCID_FONT, 2, 1, FALSE, HEAPID_STAFF_ROLL);
 }
@@ -787,8 +787,8 @@ static void StaffRoll_InitMessage(StaffRollWork *work) {
 static void StaffRoll_FreeMessage(StaffRollWork *work) {
     GFL_FontFree(work->fonts[1]);
     GFL_FontFree(work->fonts[0]);
-    GFL_StrBufFree(work->stringBuffer);
-    GFL_MsgDataFree(work->msgData);
+    GFL_StringBufFree(work->stringBuffer);
+    GFL_MessageDataFree(work->msgData);
 }
 
 // Creates a bitmap for each pair of lines that scroll together, a name line followed by one that waits for nothing
@@ -848,12 +848,12 @@ static void StaffRoll_DrawNextLineBitmap(StaffRollWork *work) {
 
 // Copies the next pair of lines below the bottom screen, from where it scrolls up
 static void StaffRoll_ShowLineBitmap(StaffRollWork *work) {
-    GFL_BitmapCopyArea(work->lineBitmaps[work->shownLineBitmaps].bitmap, BmpWin_GetBitmap(work->bottomWindow), 0, 0, 0,
-                       192, 256, 16, 0);
+    GFL_BitmapCopyArea(work->lineBitmaps[work->shownLineBitmaps].bitmap, BmpWindow_GetBitmap(work->bottomWindow), 0, 0,
+                       0, 192, 256, 16, 0);
 }
 
 static void StaffRoll_LoadLines(StaffRollWork *work) {
-    work->lines = GFL_ArcSysReadHeapNew(ARCID_THE_END, 1, HEAPID_STAFF_ROLL);
+    work->lines = GFL_ArcSystemReadHeapNew(ARCID_THE_END, 1, HEAPID_STAFF_ROLL);
     StaffRoll_CreateLineBitmaps(work);
 }
 
@@ -863,17 +863,17 @@ static void StaffRoll_FreeLines(StaffRollWork *work) {
 }
 
 static void StaffRoll_InitWindows(StaffRollWork *work) {
-    BmpWin_InitAllocator(HEAPID_STAFF_ROLL);
-    work->topWindow = BmpWin_CreateDynamic(1, 0, 0, 32, 25, 15, TRUE);
-    work->bottomWindow = BmpWin_CreateDynamic(5, 0, 0, 32, 28, 15, TRUE);
-    BmpWin_TransferNow(work->topWindow);
-    BmpWin_TransferNow(work->bottomWindow);
+    BmpWindow_InitAllocator(HEAPID_STAFF_ROLL);
+    work->topWindow = BmpWindow_CreateDynamic(1, 0, 0, 32, 25, 15, TRUE);
+    work->bottomWindow = BmpWindow_CreateDynamic(5, 0, 0, 32, 28, 15, TRUE);
+    BmpWindow_TransferNow(work->topWindow);
+    BmpWindow_TransferNow(work->bottomWindow);
 }
 
 static void StaffRoll_FreeWindows(StaffRollWork *work) {
-    BmpWin_Free(work->topWindow);
-    BmpWin_Free(work->bottomWindow);
-    BmpWin_FreeAllocator();
+    BmpWindow_Free(work->topWindow);
+    BmpWindow_Free(work->bottomWindow);
+    BmpWindow_FreeAllocator();
 }
 
 static void StaffRoll_RequestFlush(StaffRollWork *work, u32 screens) {
@@ -882,23 +882,23 @@ static void StaffRoll_RequestFlush(StaffRollWork *work, u32 screens) {
 
 static void StaffRoll_Flush(StaffRollWork *work) {
     if (work->flushScreens & SCREEN_TOP) {
-        BmpWin_FlushChar(work->topWindow);
+        BmpWindow_FlushChar(work->topWindow);
     }
     if (work->flushScreens & SCREEN_BOTTOM) {
-        BmpWin_FlushChar(work->bottomWindow);
+        BmpWindow_FlushChar(work->bottomWindow);
     }
     work->flushScreens = 0;
 }
 
-static u32 StaffRoll_StartWipeIn(StaffRollWork *work, u32 nextSeq) {
+static u32 StaffRoll_StartWipeIn(StaffRollWork *work, u32 nextSequence) {
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR, 6, 1, HEAPID_STAFF_ROLL);
-    work->nextSeq = nextSeq;
+    work->nextSequence = nextSequence;
     return SEQUENCE_WAIT_WIPE;
 }
 
-static u32 StaffRoll_StartWipeOut(StaffRollWork *work, u32 nextSeq) {
+static u32 StaffRoll_StartWipeOut(StaffRollWork *work, u32 nextSequence) {
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR, 6, 1, HEAPID_STAFF_ROLL);
-    work->nextSeq = nextSeq;
+    work->nextSequence = nextSequence;
     return SEQUENCE_WAIT_WIPE;
 }
 
@@ -934,8 +934,8 @@ static void StaffRoll_Scroll(StaffRollWork *work) {
             if (work->fastForward) {
                 rows = 4;
             }
-            top = GFL_BitmapGetPixelData(BmpWin_GetBitmap(work->topWindow));
-            bottom = GFL_BitmapGetPixelData(BmpWin_GetBitmap(work->bottomWindow));
+            top = GFL_BitmapGetPixelData(BmpWindow_GetBitmap(work->topWindow));
+            bottom = GFL_BitmapGetPixelData(BmpWindow_GetBitmap(work->bottomWindow));
             offset = 0;
             for (x = 0; x < 32; x++) {
                 StaffRoll_ScrollTile((u32 *)(top + offset), NULL, rows);
@@ -974,7 +974,7 @@ static void StaffRoll_Scroll(StaffRollWork *work) {
 static void StaffRoll_DrawLine(StaffRollWork *work, StaffRollLine *line, GFLBitmap *bitmap, int y) {
     int x;
 
-    GFL_MsgDataLoadStrbuf(work->msgData, line->msgId, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->msgData, line->msgId, work->stringBuffer);
     if (line->align == ALIGN_LEFT) {
         x = line->x + line->offset;
     } else if (line->align == ALIGN_RIGHT) {
@@ -993,9 +993,9 @@ static void StaffRoll_DrawLine(StaffRollWork *work, StaffRollLine *line, GFLBitm
 // Draws a line below the bottom screen
 static void StaffRoll_DrawLineBelow(StaffRollWork *work, StaffRollLine *line) {
     if (line->font == 0) {
-        StaffRoll_DrawLine(work, line, BmpWin_GetBitmap(work->bottomWindow), 192);
+        StaffRoll_DrawLine(work, line, BmpWindow_GetBitmap(work->bottomWindow), 192);
     } else {
-        StaffRoll_DrawLine(work, line, BmpWin_GetBitmap(work->bottomWindow), 194);
+        StaffRoll_DrawLine(work, line, BmpWindow_GetBitmap(work->bottomWindow), 194);
     }
 }
 
@@ -1005,11 +1005,11 @@ static void StaffRoll_DrawTitle(StaffRollWork *work, StaffRollLine *line) {
     int y;
 
     if (line->wait < 256) {
-        bitmap = BmpWin_GetBitmap(work->topWindow);
+        bitmap = BmpWindow_GetBitmap(work->topWindow);
         y = line->wait;
         work->fadeScreens |= SCREEN_TOP;
     } else {
-        bitmap = BmpWin_GetBitmap(work->bottomWindow);
+        bitmap = BmpWindow_GetBitmap(work->bottomWindow);
         y = line->wait - 256;
         work->fadeScreens |= SCREEN_BOTTOM;
     }
@@ -1104,10 +1104,10 @@ static BOOL StaffRoll_FadeOut(StaffRollWork *work) {
         }
         if (work->fadeAlpha >= 16) {
             if (work->fadeScreens & SCREEN_TOP) {
-                GFL_BitmapFill(BmpWin_GetBitmap(work->topWindow), 0);
+                GFL_BitmapFill(BmpWindow_GetBitmap(work->topWindow), 0);
             }
             if (work->fadeScreens & SCREEN_BOTTOM) {
-                GFL_BitmapFill(BmpWin_GetBitmap(work->bottomWindow), 0);
+                GFL_BitmapFill(BmpWindow_GetBitmap(work->bottomWindow), 0);
             }
             work->flushScreens = work->fadeScreens;
             work->fadeAlpha = 0;
@@ -1136,7 +1136,7 @@ static BOOL StaffRoll_UpdateLogo(StaffRollWork *work) {
     switch (work->fadeState) {
     case LOGO_FADE_START:
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BD, 0, 16);
-        GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG3, TRUE);
+        GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG3, TRUE);
         GX_SetMasterBrightness(0);
         GXS_SetMasterBrightness(0);
         work->logoFrame = 0;
@@ -1186,7 +1186,7 @@ static BOOL StaffRoll_UpdateLogo(StaffRollWork *work) {
         work->logoFrame++;
         if (evb >= 16) {
             G2_BlendNone();
-            GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG3, FALSE);
+            GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG3, FALSE);
             work->logoFrame = 0;
             work->fadeState = LOGO_FADE_START;
             return FALSE;
@@ -1223,14 +1223,14 @@ static void StaffRollPicture_Update(StaffRollWork *work, StaffRollPicture *pictu
         return;
     case PICTURE_LAST_START:
         G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_OBJ, FADE_BRIGHTNESS(16));
-        ClActor_SetVisible(work->cellActor.actor, TRUE);
-        ClActor_RestartAnim(work->cellActor.actor);
+        CellActor_SetVisible(work->cellActor.actor, TRUE);
+        CellActor_RestartAnim(work->cellActor.actor);
         picture->state = PICTURE_LOAD_CHAR;
         return;
     case PICTURE_LOAD_CHAR:
         // An eighth of the characters a frame
         fileId = StaffRollPicture_GetFileID(picture, PICTURE_FILE_CHAR, gender);
-        size = GFL_ArcSysGetDataLength(ARCID_THE_END, fileId) / 8;
+        size = GFL_ArcSystemGetDataLength(ARCID_THE_END, fileId) / 8;
         GFL_ArcToolReadRange(work->arc, fileId, size * picture->part, size,
                              (u8 *)picture->charFile + size * picture->part);
         picture->part++;
@@ -1248,16 +1248,16 @@ static void StaffRollPicture_Update(StaffRollWork *work, StaffRollPicture *pictu
     case PICTURE_SHOW:
         fileId = StaffRollPicture_GetFileID(picture, PICTURE_FILE_PALETTE, gender);
         if (picture->screens & SCREEN_TOP) {
-            GFL_BGSysLoadScrCore(0, picture->screenData->rawData, picture->screenData->szByte, 0);
-            GFL_BGSysLoadChar(0, picture->charData->pRawData, picture->charData->szByte, 0);
+            GFL_BGSystemLoadScriptCore(0, picture->screenData->rawData, picture->screenData->szByte, 0);
+            GFL_BGSystemLoadChar(0, picture->charData->pRawData, picture->charData->szByte, 0);
             GFL_G2DIOLoadArcNCLRDefault(arc, fileId, PALTYPE_MAIN_BG_EX, 0, 0, HEAPID_STAFF_ROLL);
-            GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
+            GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
         }
         if (picture->screens & SCREEN_BOTTOM) {
-            GFL_BGSysLoadScrCore(4, picture->screenData->rawData, picture->screenData->szByte, 0);
-            GFL_BGSysLoadChar(4, picture->charData->pRawData, picture->charData->szByte, 0);
+            GFL_BGSystemLoadScriptCore(4, picture->screenData->rawData, picture->screenData->szByte, 0);
+            GFL_BGSystemLoadChar(4, picture->charData->pRawData, picture->charData->szByte, 0);
             GFL_G2DIOLoadArcNCLRDefault(arc, fileId, PALTYPE_SUB_BG_EX, 0x4000, 0, HEAPID_STAFF_ROLL);
-            GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0, TRUE);
+            GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG0, TRUE);
         }
         picture->state = PICTURE_FADE_IN;
         return;
@@ -1282,15 +1282,15 @@ static void StaffRollPicture_Update(StaffRollWork *work, StaffRollPicture *pictu
         if (StaffRollPicture_Fade(picture, TRUE, work->fastForward) == TRUE) {
             picture->state = PICTURE_END;
             if (picture->isLast == TRUE) {
-                ClActor_SetAutoAnim(work->cellActor.actor, FALSE);
-                ClActor_StopAnim(work->cellActor.actor);
-                ClActor_SetVisible(work->cellActor.actor, FALSE);
+                CellActor_SetAutoAnim(work->cellActor.actor, FALSE);
+                CellActor_StopAnim(work->cellActor.actor);
+                CellActor_SetVisible(work->cellActor.actor, FALSE);
             }
         }
         break;
     case PICTURE_END:
-        GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
-        GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0, FALSE);
+        GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
+        GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG0, FALSE);
         G2_BlendNone();
         G2S_BlendNone();
         picture->state = PICTURE_NONE;

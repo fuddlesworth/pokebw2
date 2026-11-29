@@ -47,7 +47,7 @@ struct PdwAccDisp {
     u8 unk0[8];
     PdwAccPaletteCycle cycle;
     u32 unk978;
-    CellActorUnit *clUnit;
+    CellActorUnit *cellUnit;
     TCB *vblankTask;
     TCB *hblankTask;
     u32 res[PDW_ACCOUNT_DISPLAY_RESOURCE_COUNT];
@@ -65,39 +65,39 @@ static void PdwAccDisplay_LoadGraphics(PdwAccDisp *disp);
 static void PdwAccDisplay_CyclePalette(TCB *task, void *work);
 static void PdwAccDisplay_DeleteActors(PdwAccDisp *disp);
 
-static BGSysVRAMConfig sPdwAccVRAMConfig = {
+static BGSystemVRAMConfig sPdwAccVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
 };
 
-static BGSysLCDConfig sPdwAccLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static BGSystemLCDConfig sPdwAccLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
 PdwAccDisp *PdwAccDisplay_Create(HeapID heapId) {
     PdwAccDisp *disp = GFL_HeapAllocate(heapId, sizeof(PdwAccDisp), TRUE, "pdwacc_disp.c", 201);
 
     disp->heapId = heapId;
     GFL_OvlLoad(OVERLAY_APP_UI);
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
-    GFL_BGSysSetDisplayLayout(1);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
+    GFL_BGSystemSetDisplayLayout(1);
     GXS_DispOn();
     GX_DispOn();
-    GFL_BGSysCreate(disp->heapId);
-    ClActSys_Create(&gClActSysSetupJoinedScreens, &sPdwAccVRAMConfig, disp->heapId);
-    disp->clUnit = ClActUnit_Create(40, 0, disp->heapId);
-    GFL_BGSysSetVRAMBanks(&sPdwAccVRAMConfig);
-    GFL_BGSysSetLCDConfig(&sPdwAccLCDConfig);
+    GFL_BGSystemCreate(disp->heapId);
+    CellActorSystem_Create(&gCellActorSystemSetupJoinedScreens, &sPdwAccVRAMConfig, disp->heapId);
+    disp->cellUnit = CellActorUnit_Create(40, 0, disp->heapId);
+    GFL_BGSystemSetVRAMBanks(&sPdwAccVRAMConfig);
+    GFL_BGSystemSetLCDConfig(&sPdwAccLCDConfig);
     PdwAccDisplay_CreateBGs(disp);
     PdwAccDisplay_LoadGraphics(disp);
     disp->vblankTask = GFL_VBlankTCBAdd(PdwAccDisplay_VBlank, disp, 0);
-    GFL_BGSysSetEnabledBGsB(GX_PLANEMASK_ALL);
-    GFL_BGSysSetEnabledBGsA(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
+    GFL_BGSystemSetEnabledBGsB(GX_PLANEMASK_ALL);
+    GFL_BGSystemSetEnabledBGsA(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     return disp;
 }
 
 void PdwAccDisplay_Main(PdwAccDisp *disp) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 void PdwAccDisplay_Free(PdwAccDisp *disp) {
@@ -111,31 +111,31 @@ void PdwAccDisplay_Free(PdwAccDisp *disp) {
     }
     for (i = 0; i < 3; i++) {
         if (disp->res[i] != 0) {
-            ClActSys_FreePltt(disp->res[i]);
+            CellActorSystem_FreePltt(disp->res[i]);
         }
     }
     for (; i < 6; i++) {
         if (disp->res[i] != 0) {
-            ClActSys_FreeChars(disp->res[i]);
+            CellActorSystem_FreeChars(disp->res[i]);
         }
     }
     for (; i < PDW_ACCOUNT_DISPLAY_RESOURCE_COUNT; i++) {
         if (disp->res[i] != 0) {
-            ClActSys_FreeCellAnims(disp->res[i]);
+            CellActorSystem_FreeCellAnims(disp->res[i]);
         }
     }
     if (disp->hblankTask != NULL) {
         GFL_TCBRemove(disp->hblankTask);
     }
     GFL_TCBRemove(disp->vblankTask);
-    ClActUnit_Delete(disp->clUnit);
-    ClActSys_Delete();
-    GFL_BGSysFreeFilledChar(1, 1, 0);
-    GFL_BGSysFreeFilledChar(6, 1, 0);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(4);
-    GFL_BGSysSetBGEnabled(5, FALSE);
-    GFL_BGSysFree();
+    CellActorUnit_Delete(disp->cellUnit);
+    CellActorSystem_Delete();
+    GFL_BGSystemFreeFilledChar(1, 1, 0);
+    GFL_BGSystemFreeFilledChar(6, 1, 0);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(4);
+    GFL_BGSystemSetBGEnabled(5, FALSE);
+    GFL_BGSystemFree();
     GFL_HeapFree(disp);
     GFL_OvlUnload(OVERLAY_APP_UI);
 }
@@ -157,9 +157,9 @@ static void PdwAccDisplay_CreateBGs(PdwAccDisp *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(0, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(0, TRUE);
-        GFL_BGSysLoadScr(0);
+        GFL_BGSystemCreateBG(0, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(0, TRUE);
+        GFL_BGSystemLoadScript(0);
     }
     {
         BGSetup setup = {
@@ -177,11 +177,11 @@ static void PdwAccDisplay_CreateBGs(PdwAccDisp *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(1, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(1, TRUE);
-        GFL_BGSysFillChar(1, 0, 1, 0);
-        GFL_BGSysFillScrArea(1, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
-        GFL_BGSysLoadScr(1);
+        GFL_BGSystemCreateBG(1, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(1, TRUE);
+        GFL_BGSystemFillChar(1, 0, 1, 0);
+        GFL_BGSystemFillScriptArea(1, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemLoadScript(1);
     }
     {
         BGSetup setup = {
@@ -199,10 +199,10 @@ static void PdwAccDisplay_CreateBGs(PdwAccDisp *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(2, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(2, TRUE);
-        GFL_BGSysFillScrArea(2, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
-        GFL_BGSysLoadScr(2);
+        GFL_BGSystemCreateBG(2, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(2, TRUE);
+        GFL_BGSystemFillScriptArea(2, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemLoadScript(2);
     }
     {
         BGSetup setup = {
@@ -220,11 +220,11 @@ static void PdwAccDisplay_CreateBGs(PdwAccDisp *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(3, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(3, TRUE);
-        GFL_BGSysFillChar(3, 0, 1, 0);
-        GFL_BGSysFillScrArea(3, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
-        GFL_BGSysLoadScr(3);
+        GFL_BGSystemCreateBG(3, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(3, TRUE);
+        GFL_BGSystemFillChar(3, 0, 1, 0);
+        GFL_BGSystemFillScriptArea(3, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemLoadScript(3);
     }
     {
         BGSetup setup = {
@@ -242,9 +242,9 @@ static void PdwAccDisplay_CreateBGs(PdwAccDisp *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(4, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(4, TRUE);
-        GFL_BGSysLoadScr(4);
+        GFL_BGSystemCreateBG(4, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(4, TRUE);
+        GFL_BGSystemLoadScript(4);
     }
     {
         BGSetup setup = {
@@ -262,11 +262,11 @@ static void PdwAccDisplay_CreateBGs(PdwAccDisp *disp) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(5, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(5, TRUE);
-        GFL_BGSysFillChar(5, 0, 1, 0);
-        GFL_BGSysFillScrArea(5, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
-        GFL_BGSysLoadScr(5);
+        GFL_BGSystemCreateBG(5, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(5, TRUE);
+        GFL_BGSystemFillChar(5, 0, 1, 0);
+        GFL_BGSystemFillScriptArea(5, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemLoadScript(5);
     }
     PdwAccDisplay_CreateBG6();
     PdwAccDisplay_CreateBG7();
@@ -290,11 +290,11 @@ static inline void PdwAccDisplay_CreateBG7(void) {
         GX_BG_AREAOVER_XLU,
         FALSE,
     };
-    GFL_BGSysCreateBG(7, &setup, BGMODE_TEXT);
-    GFL_BGSysSetBGEnabled(7, TRUE);
-    GFL_BGSysFillChar(7, 0, 1, 0);
-    GFL_BGSysFillScrArea(7, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
-    GFL_BGSysLoadScr(7);
+    GFL_BGSystemCreateBG(7, &setup, BGMODE_TEXT);
+    GFL_BGSystemSetBGEnabled(7, TRUE);
+    GFL_BGSystemFillChar(7, 0, 1, 0);
+    GFL_BGSystemFillScriptArea(7, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+    GFL_BGSystemLoadScript(7);
 }
 
 static inline void PdwAccDisplay_CreateBG6(void) {
@@ -313,15 +313,15 @@ static inline void PdwAccDisplay_CreateBG6(void) {
         GX_BG_AREAOVER_XLU,
         FALSE,
     };
-    GFL_BGSysCreateBG(6, &setup, BGMODE_TEXT);
-    GFL_BGSysSetBGEnabled(6, TRUE);
-    GFL_BGSysFillChar(6, 0, 1, 0);
-    GFL_BGSysFillScrArea(6, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
-    GFL_BGSysLoadScr(6);
+    GFL_BGSystemCreateBG(6, &setup, BGMODE_TEXT);
+    GFL_BGSystemSetBGEnabled(6, TRUE);
+    GFL_BGSystemFillChar(6, 0, 1, 0);
+    GFL_BGSystemFillScriptArea(6, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+    GFL_BGSystemLoadScript(6);
 }
 
 static void PdwAccDisplay_VBlank(TCB *task, void *work) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 // Loads the palettes the cycle blends between, makes the blends and starts the cycle
@@ -374,16 +374,16 @@ static inline void PdwAccDisplay_InitCycle(PdwAccPaletteCycle *cycle, ArcTool *a
 }
 
 static void PdwAccDisplay_LoadGraphics(PdwAccDisp *disp) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_PDWACC, disp->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_PDWACC, disp->heapId);
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 3, PALTYPE_SUB_BG, 0, 0, disp->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 4, 4, 0, 0, FALSE, disp->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 6, 4, 0, 0, FALSE, disp->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 4, 4, 0, 0, FALSE, disp->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 6, 4, 0, 0, FALSE, disp->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 3, PALTYPE_MAIN_BG, 0, 0, disp->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 4, 0, 0, 0, FALSE, disp->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 5, 0, 0, 0, FALSE, disp->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 4, 3, 0, 0, FALSE, disp->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 7, 3, 0, 0, FALSE, disp->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 4, 0, 0, 0, FALSE, disp->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 5, 0, 0, 0, FALSE, disp->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 4, 3, 0, 0, FALSE, disp->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 7, 3, 0, 0, FALSE, disp->heapId);
     PdwAccDisplay_InitCycle(&disp->cycle, arc, disp->heapId);
     GFL_ArcToolFree(arc);
 }
@@ -400,7 +400,7 @@ static void PdwAccDisplay_CyclePalette(TCB *task, void *work) {
             if (cycle->frame >= PDW_ACCOUNT_PALETTE_COUNT * PDW_ACCOUNT_BLEND_STEPS) {
                 cycle->frame = 0;
             }
-            GFL_BGSysMoveBG(cycle->scrollBg, BG_MOVE_LEFT, 7);
+            GFL_BGSystemMoveBG(cycle->scrollBg, BG_MOVE_LEFT, 7);
         }
     }
 }
@@ -410,7 +410,7 @@ static void PdwAccDisplay_DeleteActors(PdwAccDisp *disp) {
 
     for (i = 0; i < PDW_ACCOUNT_DISPLAY_ACTOR_COUNT; i++) {
         if (disp->actors[i] != NULL) {
-            ClActor_Delete(disp->actors[i]);
+            CellActor_Delete(disp->actors[i]);
             disp->actors[i] = NULL;
         }
     }

@@ -126,7 +126,7 @@ struct SpinTradeReceiptWork {
     MsgData *msgData;
     StrBuf *names[SPIN_TRADE_MEMBER_MAX];
     u8 padding58[4];
-    StrBuf *msgBuf;
+    StrBuf *messageBuf;
     StrBuf *titleBuf;
     u8 padding64[4];
     CellActorUnit *actorUnit;
@@ -139,7 +139,7 @@ struct SpinTradeReceiptWork {
     BmpWin *subWindow;
     BmpWin *titleWindow;
     u8 paddingE0[8];
-    BmpMenu *yesNo;
+    BmpMenu *yesNumber;
     PrintQueue *printQueue;
     PrintStream *stream;
     TCBExManager *tcbManager;
@@ -150,7 +150,7 @@ struct SpinTradeReceiptWork {
     NNSG2dPaletteData *trainerPalette;
     int seq;
     // The sequence after SPIN_TRADE_RECEIPT_SEQUENCE_MESSAGE_WAIT
-    int nextSeq;
+    int nextSequence;
     u8 padding120[4];
     int wait;
     u8 padding128[0x10];
@@ -197,7 +197,7 @@ static int SpinTradeReceiptSequence_Main(SpinTradeReceiptWork *wk, int procSeque
 static void SpinTradeReceipt_CheckKeys(SpinTradeReceiptWork *wk);
 static void SpinTradeReceipt_SequenceEnd(SpinTradeReceiptWork *wk);
 static int SpinTradeReceiptSequence_Joined(SpinTradeReceiptWork *wk, int procSequence);
-static void SpinTradeReceipt_SetMessageWait(SpinTradeReceiptWork *wk, int nextSeq);
+static void SpinTradeReceipt_SetMessageWait(SpinTradeReceiptWork *wk, int nextSequence);
 static int SpinTradeReceiptSequence_MessageWait(SpinTradeReceiptWork *wk, int procSequence);
 static int SpinTradeReceiptSequence_ReopenEntry(SpinTradeReceiptWork *wk, int procSequence);
 static int SpinTradeReceiptSequence_CancelYesNoInit(SpinTradeReceiptWork *wk, int procSequence);
@@ -285,27 +285,28 @@ BOOL SpinTradeReceipt_Init(GameProc *proc, u32 *state, void *param, void *work) 
 
     switch (*state) {
     case STEP_LOAD:
-        GFL_BGSysDisableAllA();
-        GFL_BGSysDisableAllB();
+        GFL_BGSystemDisableAllA();
+        GFL_BGSystemDisableAllB();
         GX_SetVisiblePlane(0);
         GXS_SetVisiblePlane(0);
         GFL_HeapCreateChild(HEAPID_USER, HEAPID_SPIN_TRADE, 0x80000);
-        arc = GFL_ArcSysCreateFileHandle(ARCID_SPIN_TRADE_OBJ, HEAPID_SPIN_TRADE);
+        arc = GFL_ArcSystemCreateFileHandle(ARCID_SPIN_TRADE_OBJ, HEAPID_SPIN_TRADE);
         wk = GFL_ProcInitSubsystem(proc, sizeof(SpinTradeReceiptWork), HEAPID_SPIN_TRADE);
         MI_CpuFill8(wk, 0, sizeof(SpinTradeReceiptWork));
         g2p->g2r = wk;
         wk->g2p = g2p;
         wk->g2c = g2p->g2c;
-        GFL_BGSysCreate(HEAPID_SPIN_TRADE);
+        GFL_BGSystemCreate(HEAPID_SPIN_TRADE);
         wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_SPIN_TRADE);
-        wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPIN_TRADE_RECEIPT, HEAPID_SPIN_TRADE);
+        wk->msgData =
+            GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPIN_TRADE_RECEIPT, HEAPID_SPIN_TRADE);
         wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_SPIN_TRADE);
         SpinTradeReceipt_SetVRAMBanks();
         SpinTradeReceipt_InitBG();
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 16, 1, HEAPID_SPIN_TRADE);
         SpinTradeReceipt_LoadBG(wk, arc);
         wk->vblankTcb = GFL_VBlankTCBAdd(SpinTradeReceipt_VBlank, wk, 1);
-        wk->tcbManager = GFL_TCBExMgrCreate(HEAPID_SPIN_TRADE, HEAPID_SPIN_TRADE, 32, 32);
+        wk->tcbManager = GFL_TCBExManagerCreate(HEAPID_SPIN_TRADE, HEAPID_SPIN_TRADE, 32, 32);
         wk->printQueue = PrintQueue_CreateDefault(HEAPID_SPIN_TRADE);
         SpinTradeReceipt_InitWork(wk, arc);
         SpinTradeReceipt_InitActorSystem(wk, arc);
@@ -395,7 +396,7 @@ BOOL SpinTradeReceipt_Main(GameProc *proc, u32 *state, void *param, void *work) 
     if (GFL_WipeIsFinished() && GFL_NetErrCheck()) {
         return TRUE;
     }
-    ClActSys_Draw();
+    CellActorSystem_Draw();
     SpinTradeReceipt_UpdatePrint(wk);
     return FALSE;
 }
@@ -403,14 +404,14 @@ BOOL SpinTradeReceipt_Main(GameProc *proc, u32 *state, void *param, void *work) 
 BOOL SpinTradeReceipt_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     SpinTradeReceiptWork *wk = work;
 
-    GFL_TCBExMgrFreeTasks(wk->tcbManager);
-    GFL_TCBExMgrFree(wk->tcbManager);
+    GFL_TCBExManagerFreeTasks(wk->tcbManager);
+    GFL_TCBExManagerFree(wk->tcbManager);
     PrintQueue_Clear(wk->printQueue);
     PrintQueue_Free(wk->printQueue);
     SpinTradeReceipt_ExitActorSystem(wk);
     SpinTradeReceipt_FreeWindows(wk);
     SpinTradeReceipt_ExitBG();
-    GFL_MsgDataFree(wk->msgData);
+    GFL_MessageDataFree(wk->msgData);
     GFL_WordSetSystemFree(wk->wordSet);
     GFL_FontFree(wk->font);
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
@@ -454,32 +455,32 @@ static void SpinTradeReceipt_UpdatePaletteAnim(TCB *tcb, SpinTradeReceiptWork *w
 
 static void SpinTradeReceipt_VBlank(TCB *tcb, void *data) {
     SpinTradeReceipt_UpdatePaletteAnim(tcb, data);
-    ClActSys_VBlank();
-    GFL_BGSysUpdate();
+    CellActorSystem_VBlank();
+    GFL_BGSystemUpdate();
 }
 
 static void SpinTradeReceipt_UpdatePrint(SpinTradeReceiptWork *wk) {
     if (wk->printQueue != NULL) {
         PrintQueue_Main(wk->printQueue);
     }
-    GFL_TCBExMgrUpdate(wk->tcbManager);
+    GFL_TCBExManagerUpdate(wk->tcbManager);
 }
 
-static const BGSysVRAMConfig sVRAMConfig = {
+static const BGSystemVRAMConfig sVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_32K, GX_OBJVRAMMODE_CHAR_1D_32K,
 };
 
 static void SpinTradeReceipt_SetVRAMBanks(void) {
-    GFL_BGSysSetVRAMBanks(&sVRAMConfig);
+    GFL_BGSystemSetVRAMBanks(&sVRAMConfig);
 }
 
 static void SpinTradeReceipt_InitBG(void) {
     {
-        BGSysLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+        BGSystemLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
-        GFL_BGSysSetLCDConfig(&config);
+        GFL_BGSystemSetLCDConfig(&config);
     }
     {
         BGSetup setup = {
@@ -498,8 +499,8 @@ static void SpinTradeReceipt_InitBG(void) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(4, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(4);
+        GFL_BGSystemCreateBG(4, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(4);
     }
     {
         BGSetup setup = {
@@ -518,8 +519,8 @@ static void SpinTradeReceipt_InitBG(void) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(5, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(5);
+        GFL_BGSystemCreateBG(5, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(5);
     }
     {
         BGSetup setup = {
@@ -538,8 +539,8 @@ static void SpinTradeReceipt_InitBG(void) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(6, &setup, BGMODE_TEXT);
-        GFL_BGSysClearCharCore(4, 0x20, 0, HEAPID_SPIN_TRADE);
+        GFL_BGSystemCreateBG(6, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearCharCore(4, 0x20, 0, HEAPID_SPIN_TRADE);
     }
     {
         BGSetup setup = {
@@ -558,8 +559,8 @@ static void SpinTradeReceipt_InitBG(void) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(0, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(0);
+        GFL_BGSystemCreateBG(0, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(0);
     }
     {
         BGSetup setup = {
@@ -578,8 +579,8 @@ static void SpinTradeReceipt_InitBG(void) {
             FALSE,
         };
 
-        GFL_BGSysCreateBG(1, &setup, BGMODE_TEXT);
-        GFL_BGSysClearCharCore(0, 0x20, 0, HEAPID_SPIN_TRADE);
+        GFL_BGSystemCreateBG(1, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearCharCore(0, 0x20, 0, HEAPID_SPIN_TRADE);
     }
 }
 
@@ -587,22 +588,22 @@ static void SpinTradeReceipt_InitWork(SpinTradeReceiptWork *wk, ArcTool *arc) {
     int i;
 
     for (i = 0; i < SPIN_TRADE_MEMBER_MAX; i++) {
-        wk->names[i] = GFL_StrBufCreate(8, HEAPID_SPIN_TRADE);
+        wk->names[i] = GFL_StringBufCreate(8, HEAPID_SPIN_TRADE);
         wk->members[i].member = NULL;
         wk->members[i].prev = NULL;
         wk->actorStates[i] = SPIN_TRADE_RECEIPT_ACTOR_NONE;
     }
-    wk->msgBuf = GFL_StrBufCreate(180, HEAPID_SPIN_TRADE);
-    wk->titleBuf = GFL_StrBufCreate(40, HEAPID_SPIN_TRADE);
+    wk->messageBuf = GFL_StringBufCreate(180, HEAPID_SPIN_TRADE);
+    wk->titleBuf = GFL_StringBufCreate(40, HEAPID_SPIN_TRADE);
     wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_INIT;
-    GFL_MsgDataLoadStrbuf(wk->msgData, SpinTradeReceipt_Text_SeekingSpinTrade, wk->titleBuf);
+    GFL_MessageDataLoadStringBuffer(wk->msgData, SpinTradeReceipt_Text_SeekingSpinTrade, wk->titleBuf);
     SpinTradeReceipt_LoadTrainerPalette(wk, arc);
     wk->palAnim.active = FALSE;
     wk->palAnim.counter = 0;
     wk->palAnim.index = 0;
     wk->palAnim.file = GFL_G2DIOReadNCLRArc(arc, 2, &wk->palAnim.palette, HEAPID_SPIN_TRADE);
     wk->memberCount = 0;
-    wk->yesNo = NULL;
+    wk->yesNumber = NULL;
     wk->g2c->joinCount = 2;
 }
 
@@ -612,36 +613,36 @@ static void SpinTradeReceipt_FreeWork(SpinTradeReceiptWork *wk) {
     SpinTradeReceipt_FreeTrainerPalette(wk);
     GFL_HeapFree(wk->palAnim.file);
     for (i = 0; i < SPIN_TRADE_MEMBER_MAX; i++) {
-        GFL_StrBufFree(wk->names[i]);
+        GFL_StringBufFree(wk->names[i]);
     }
-    GFL_StrBufFree(wk->titleBuf);
-    GFL_StrBufFree(wk->msgBuf);
+    GFL_StringBufFree(wk->titleBuf);
+    GFL_StringBufFree(wk->messageBuf);
 }
 
 static void SpinTradeReceipt_ExitBG(void) {
-    GFL_BGSysReleaseBG(6);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(4);
-    GFL_BGSysReleaseBG(1);
-    GFL_BGSysReleaseBG(0);
-    GFL_BGSysFree();
+    GFL_BGSystemReleaseBG(6);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(4);
+    GFL_BGSystemReleaseBG(1);
+    GFL_BGSystemReleaseBG(0);
+    GFL_BGSystemFree();
 }
 
 static void SpinTradeReceipt_LoadBG(SpinTradeReceiptWork *wk, ArcTool *arc) {
     int gender = getTrainerGender(GetGameDataPlayerInfo(wk->g2p->param->gameData));
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, PALTYPE_MAIN_BG, 0, 0x200, HEAPID_SPIN_TRADE);
-    GFL_BGSysLoadArcNCGRStatic(arc, 7, 1, 0, 0x2000, FALSE, HEAPID_SPIN_TRADE);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 13, 1, 0, 0x600, FALSE, HEAPID_SPIN_TRADE);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 13 * 0x20, 0x20, HEAPID_SPIN_TRADE);
-    GFL_BGSysLoadNCLRDefault(ARCID_C_GEAR, gender % 2, PALTYPE_SUB_BG, 0, 0x160, HEAPID_SPIN_TRADE);
-    GFL_BGSysLoadNCGRStatic(ARCID_C_GEAR, 2, 6, 0, 0, FALSE, HEAPID_SPIN_TRADE);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_C_GEAR, 3, 6, 0, 0, FALSE, HEAPID_SPIN_TRADE);
-    LoadSysMsgBox(0, 1, 10, 0, HEAPID_SPIN_TRADE);
-    LoadSysMsgBox(0, 31, 11, 0, HEAPID_SPIN_TRADE);
-    GFL_BGSysSetBGEnabled(0, TRUE);
-    GFL_BGSysSetBGEnabled(1, TRUE);
-    GFL_BGSysSetBGEnabled(6, TRUE);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 7, 1, 0, 0x2000, FALSE, HEAPID_SPIN_TRADE);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 13, 1, 0, 0x600, FALSE, HEAPID_SPIN_TRADE);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 13 * 0x20, 0x20, HEAPID_SPIN_TRADE);
+    GFL_BGSystemLoadNCLRDefault(ARCID_C_GEAR, gender % 2, PALTYPE_SUB_BG, 0, 0x160, HEAPID_SPIN_TRADE);
+    GFL_BGSystemLoadNCGRStatic(ARCID_C_GEAR, 2, 6, 0, 0, FALSE, HEAPID_SPIN_TRADE);
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_C_GEAR, 3, 6, 0, 0, FALSE, HEAPID_SPIN_TRADE);
+    LoadSystemMessageBox(0, 1, 10, 0, HEAPID_SPIN_TRADE);
+    LoadSystemMessageBox(0, 31, 11, 0, HEAPID_SPIN_TRADE);
+    GFL_BGSystemSetBGEnabled(0, TRUE);
+    GFL_BGSystemSetBGEnabled(1, TRUE);
+    GFL_BGSystemSetBGEnabled(6, TRUE);
 }
 
 // The files of the trainers' cell actor by the player's gender: characters, palette, cells, and animations
@@ -654,21 +655,21 @@ static const u32 sActorFiles[4][2] = {
 
 static void SpinTradeReceipt_InitActorSystem(SpinTradeReceiptWork *wk, ArcTool *unused) {
     int gender = getTrainerGender(GetGameDataPlayerInfo(wk->g2p->param->gameData));
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_WIFI_2DCHAR, HEAPID_SPIN_TRADE);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WIFI_2DCHAR, HEAPID_SPIN_TRADE);
     int i;
 
-    ClActSys_Create(&gClActSysSetupSplitScreens, &sVRAMConfig, HEAPID_SPIN_TRADE);
-    wk->actorUnit = ClActUnit_Create(30, 1, HEAPID_SPIN_TRADE);
+    CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, &sVRAMConfig, HEAPID_SPIN_TRADE);
+    wk->actorUnit = CellActorUnit_Create(30, 1, HEAPID_SPIN_TRADE);
     for (i = 0; i < SPIN_TRADE_MEMBER_MAX; i++) {
         wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CHAR + i] =
-            ClActSys_LoadChars(arc, sActorFiles[0][gender], FALSE, 0, HEAPID_SPIN_TRADE);
+            CellActorSystem_LoadChars(arc, sActorFiles[0][gender], FALSE, 0, HEAPID_SPIN_TRADE);
         wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_PLTT + i] =
-            ClActSys_LoadPlttRange(arc, sActorFiles[1][gender], 0, i * 0x20, 0, 1, HEAPID_SPIN_TRADE);
+            CellActorSystem_LoadPlttRange(arc, sActorFiles[1][gender], 0, i * 0x20, 0, 1, HEAPID_SPIN_TRADE);
     }
     wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CELL] =
-        ClActSys_LoadCellAnims(arc, sActorFiles[2][gender], sActorFiles[3][gender], HEAPID_SPIN_TRADE);
+        CellActorSystem_LoadCellAnims(arc, sActorFiles[2][gender], sActorFiles[3][gender], HEAPID_SPIN_TRADE);
     GFL_ArcToolFree(arc);
-    wk->trainerArc = GFL_ArcSysCreateFileHandle(ARCID_WIFI_UNIONCHAR, HEAPID_SPIN_TRADE);
+    wk->trainerArc = GFL_ArcSystemCreateFileHandle(ARCID_WIFI_UNIONCHAR, HEAPID_SPIN_TRADE);
 }
 
 static void SpinTradeReceipt_ExitActorSystem(SpinTradeReceiptWork *wk) {
@@ -679,16 +680,16 @@ static void SpinTradeReceipt_ExitActorSystem(SpinTradeReceiptWork *wk) {
         // BUG: the palettes are freed as characters and the characters as palettes. Each kind's handles count
         // from 0, so the five of one kind are the five of the other
 #ifdef BUGFIX
-        ClActSys_FreeChars(wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CHAR + i]);
-        ClActSys_FreePltt(wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_PLTT + i]);
+        CellActorSystem_FreeChars(wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CHAR + i]);
+        CellActorSystem_FreePltt(wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_PLTT + i]);
 #else
-        ClActSys_FreeChars(wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_PLTT + i]);
-        ClActSys_FreePltt(wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CHAR + i]);
+        CellActorSystem_FreeChars(wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_PLTT + i]);
+        CellActorSystem_FreePltt(wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CHAR + i]);
 #endif
     }
-    ClActSys_FreeCellAnims(wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CELL]);
-    ClActUnit_Delete(wk->actorUnit);
-    ClActSys_Delete();
+    CellActorSystem_FreeCellAnims(wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CELL]);
+    CellActorUnit_Delete(wk->actorUnit);
+    CellActorSystem_Delete();
 }
 
 // Where the trainers stand: the middle, then each member's place
@@ -705,7 +706,7 @@ static const SpinTradeReceiptPosition sActorPositions[1 + SPIN_TRADE_MEMBER_MAX]
 // clang-format on
 
 static void SpinTradeReceipt_CreateActors(SpinTradeReceiptWork *wk) {
-    ClActorSetup setup;
+    CellActorSetup setup;
     int i;
 
     setup.bgPriority = 1;
@@ -714,27 +715,27 @@ static void SpinTradeReceipt_CreateActors(SpinTradeReceiptWork *wk) {
     for (i = 0; i < SPIN_TRADE_MEMBER_MAX; i++) {
         setup.x = sActorPositions[i + 1].x;
         setup.y = sActorPositions[i + 1].y;
-        wk->actors[i] = ClActor_Create(wk->actorUnit, wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CHAR + i],
-                                       wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_PLTT + i],
-                                       wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CELL], &setup, 0, HEAPID_SPIN_TRADE);
-        ClActor_SetAutoAnim(wk->actors[i], TRUE);
-        ClActor_SetSequence(wk->actors[i], 0);
-        ClActor_SetVisible(wk->actors[i], FALSE);
+        wk->actors[i] = CellActor_Create(wk->actorUnit, wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CHAR + i],
+                                         wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_PLTT + i],
+                                         wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CELL], &setup, 0, HEAPID_SPIN_TRADE);
+        CellActor_SetAutoAnim(wk->actors[i], TRUE);
+        CellActor_SetSequence(wk->actors[i], 0);
+        CellActor_SetVisible(wk->actors[i], FALSE);
     }
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
 }
 
 static void SpinTradeReceipt_CreateWindows(SpinTradeReceiptWork *wk) {
-    BmpWin_InitAllocator(HEAPID_SPIN_TRADE);
-    wk->subWindow = BmpWin_CreateDynamic(5, 26, 20, 6, 2, 13, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->subWindow), 0);
-    wk->msgWindow = BmpWin_CreateDynamic(0, 2, 19, 27, 4, 13, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->msgWindow), 15);
-    wk->titleWindow = BmpWin_CreateDynamic(0, 3, 1, 26, 2, 15, TRUE);
+    BmpWindow_InitAllocator(HEAPID_SPIN_TRADE);
+    wk->subWindow = BmpWindow_CreateDynamic(5, 26, 20, 6, 2, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->subWindow), 0);
+    wk->msgWindow = BmpWindow_CreateDynamic(0, 2, 19, 27, 4, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->msgWindow), 15);
+    wk->titleWindow = BmpWindow_CreateDynamic(0, 3, 1, 26, 2, 15, TRUE);
     SpinTradeReceipt_DrawTitle(wk->titleWindow, wk->titleBuf, wk->font);
-    wk->nameWindow = BmpWin_CreateDynamic(0, 2, 6, 16, 11, 15, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->nameWindow), 0);
+    wk->nameWindow = BmpWindow_CreateDynamic(0, 2, 6, 16, 11, 15, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->nameWindow), 0);
     SpinTradeReceipt_DrawNames(wk->nameWindow, 0, SPIN_TRADE_RECEIPT_COLOR_NAME, wk);
     wk->activeWindow = wk->titleWindow;
     wk->printPending = 0;
@@ -743,21 +744,21 @@ static void SpinTradeReceipt_CreateWindows(SpinTradeReceiptWork *wk) {
 static void SpinTradeReceipt_DrawTitle(BmpWin *window, StrBuf *title, Font *font) {
     int width = GFL_FontGetBlockWidth(title, font, 0);
 
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(window), (26 * 8 - width) / 2, 1, title, font,
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
+    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(window), (26 * 8 - width) / 2, 1, title, font,
                                    SPIN_TRADE_RECEIPT_COLOR_NAME);
-    BmpWin_TransferNow(window);
+    BmpWindow_TransferNow(window);
 }
 
 static void SpinTradeReceipt_FreeWindows(SpinTradeReceiptWork *wk) {
-    if (wk->yesNo != NULL) {
-        ConfirmDialog_Free(wk->yesNo);
+    if (wk->yesNumber != NULL) {
+        ConfirmDialog_Free(wk->yesNumber);
     }
-    BmpWin_Free(wk->nameWindow);
-    BmpWin_Free(wk->titleWindow);
-    BmpWin_Free(wk->subWindow);
-    BmpWin_Free(wk->msgWindow);
-    BmpWin_FreeAllocator();
+    BmpWindow_Free(wk->nameWindow);
+    BmpWindow_Free(wk->titleWindow);
+    BmpWindow_Free(wk->subWindow);
+    BmpWindow_Free(wk->msgWindow);
+    BmpWindow_FreeAllocator();
 }
 
 static int SpinTradeReceiptSequence_Init(SpinTradeReceiptWork *wk, int procSequence) {
@@ -794,12 +795,12 @@ static void SpinTradeReceipt_CheckKeys(SpinTradeReceiptWork *wk) {
             g2c = wk->g2c;
             if (g2c->joinCount == SpinTradeReceipt_CountMembers2(wk) && g2c->leavingBits == 0) {
                 if (UnionApp_CloseEntry(SpinTradeReceipt_GetUnionApp(wk))) {
-                    GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                    GFL_SoundSEPlay(SEQ_SE_DECIDE1);
                     SpinTradeReceipt_PrintMessage(wk, SpinTradeReceipt_Text_GroupOk, 0);
                     SpinTradeReceipt_SetMessageWait(wk, SPIN_TRADE_RECEIPT_SEQUENCE_START_YESNO_INIT);
                 }
             } else {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
         }
     } else if (SpinTradeReceipt_GetPressedKeys() & PAD_BUTTON_B) {
@@ -808,7 +809,7 @@ static void SpinTradeReceipt_CheckKeys(SpinTradeReceiptWork *wk) {
                 SpinTradeReceipt_PrintMessage(wk, SpinTradeReceipt_Text_CancelSpinTrade, 0);
                 SpinTradeReceipt_SetMessageWait(wk, SPIN_TRADE_RECEIPT_SEQUENCE_CANCEL_YESNO_INIT);
             } else {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
         } else {
             g2c = wk->g2c;
@@ -816,10 +817,10 @@ static void SpinTradeReceipt_CheckKeys(SpinTradeReceiptWork *wk) {
                 if (UnionApp_CloseEntry(SpinTradeReceipt_GetUnionApp(wk))) {
                     SpinTradeReceipt_PrintMessage(wk, SpinTradeReceipt_Text_CancelSpinTrade, 0);
                     SpinTradeReceipt_SetMessageWait(wk, SPIN_TRADE_RECEIPT_SEQUENCE_CANCEL_YESNO_INIT);
-                    GFL_SndSEPlay(SEQ_SE_CANCEL1);
+                    GFL_SoundSEPlay(SEQ_SE_CANCEL1);
                 }
             } else {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
         }
     } else {
@@ -840,14 +841,14 @@ static int SpinTradeReceiptSequence_Joined(SpinTradeReceiptWork *wk, int procSeq
     return procSequence;
 }
 
-static void SpinTradeReceipt_SetMessageWait(SpinTradeReceiptWork *wk, int nextSeq) {
+static void SpinTradeReceipt_SetMessageWait(SpinTradeReceiptWork *wk, int nextSequence) {
     wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_MESSAGE_WAIT;
-    wk->nextSeq = nextSeq;
+    wk->nextSequence = nextSequence;
 }
 
 static int SpinTradeReceiptSequence_MessageWait(SpinTradeReceiptWork *wk, int procSequence) {
     if (SpinTradeReceipt_IsMessageDone(wk)) {
-        wk->seq = wk->nextSeq;
+        wk->seq = wk->nextSequence;
     }
     SpinTradeReceipt_SequenceEnd(wk);
     return procSequence;
@@ -863,7 +864,7 @@ static int SpinTradeReceiptSequence_ReopenEntry(SpinTradeReceiptWork *wk, int pr
 }
 
 static int SpinTradeReceiptSequence_CancelYesNoInit(SpinTradeReceiptWork *wk, int procSequence) {
-    wk->yesNo = ShopUI_CreateConfirmDialog(&sYesNoSetup, 31, 11, 0, HEAPID_SPIN_TRADE);
+    wk->yesNumber = ShopUI_CreateConfirmDialog(&sYesNoSetup, 31, 11, 0, HEAPID_SPIN_TRADE);
     wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_CANCEL_YESNO;
     SpinTradeReceipt_SequenceEnd(wk);
     return procSequence;
@@ -875,7 +876,7 @@ static int SpinTradeReceiptSequence_CancelYesNumber(SpinTradeReceiptWork *wk, in
     if (NetSystem_GetNetId() != 0) {
         if (wk->g2c->unk28 != 0) {
             if (SpinTradeReceipt_GetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_KEY_UP | PAD_KEY_DOWN)) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
             SpinTradeReceipt_SequenceEnd(wk);
             return procSequence;
@@ -883,7 +884,7 @@ static int SpinTradeReceiptSequence_CancelYesNumber(SpinTradeReceiptWork *wk, in
     } else {
         if (wk->g2c->leavingBits != 0) {
             if (SpinTradeReceipt_GetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_KEY_UP | PAD_KEY_DOWN)) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
             SpinTradeReceipt_SequenceEnd(wk);
             return procSequence;
@@ -893,7 +894,7 @@ static int SpinTradeReceiptSequence_CancelYesNumber(SpinTradeReceiptWork *wk, in
         SpinTradeReceipt_SequenceEnd(wk);
         return procSequence;
     }
-    result = ConfirmDialog_Update(wk->yesNo);
+    result = ConfirmDialog_Update(wk->yesNumber);
     if (result != BMPMENU_NULL) {
         if (result == BMPMENU_CANCEL) {
             if (NetSystem_GetNetId() == 0) {
@@ -919,7 +920,7 @@ static int SpinTradeReceiptSequence_CancelYesNumber(SpinTradeReceiptWork *wk, in
                 }
             }
         }
-        wk->yesNo = NULL;
+        wk->yesNumber = NULL;
     }
     SpinTradeReceipt_SequenceEnd(wk);
     return procSequence;
@@ -962,7 +963,7 @@ static int SpinTradeReceiptSequence_CancelRefused(SpinTradeReceiptWork *wk, int 
 }
 
 static int SpinTradeReceiptSequence_StartYesNoInit(SpinTradeReceiptWork *wk, int procSequence) {
-    wk->yesNo = ShopUI_CreateConfirmDialog(&sYesNoSetup, 31, 11, 0, HEAPID_SPIN_TRADE);
+    wk->yesNumber = ShopUI_CreateConfirmDialog(&sYesNoSetup, 31, 11, 0, HEAPID_SPIN_TRADE);
     wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_START_YESNO;
     SpinTradeReceipt_SequenceEnd(wk);
     return procSequence;
@@ -974,12 +975,12 @@ static int SpinTradeReceiptSequence_StartYesNumber(SpinTradeReceiptWork *wk, int
 
     if (g2c->joinCount != SpinTradeReceipt_CountMembers2(wk) || g2c->leavingBits != 0) {
         if (SpinTradeReceipt_GetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_KEY_UP | PAD_KEY_DOWN)) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
         }
         SpinTradeReceipt_SequenceEnd(wk);
         return procSequence;
     }
-    result = ConfirmDialog_Update(wk->yesNo);
+    result = ConfirmDialog_Update(wk->yesNumber);
     if (result != BMPMENU_NULL) {
         if (result == BMPMENU_CANCEL) {
             UnionApp_OpenEntry(SpinTradeReceipt_GetUnionApp(wk));
@@ -988,7 +989,7 @@ static int SpinTradeReceiptSequence_StartYesNumber(SpinTradeReceiptWork *wk, int
             wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_START_SEND;
             wk->startCount = SpinTradeReceipt_CountMembers2(wk);
         }
-        wk->yesNo = NULL;
+        wk->yesNumber = NULL;
     }
     SpinTradeReceipt_SequenceEnd(wk);
     return procSequence;
@@ -1032,7 +1033,7 @@ static int SpinTradeReceiptSequence_EndWait(SpinTradeReceiptWork *wk, int procSe
 }
 
 static int SpinTradeReceiptSequence_ParentCancelYesNoInit(SpinTradeReceiptWork *wk, int procSequence) {
-    wk->yesNo = ShopUI_CreateConfirmDialog(&sYesNoSetup, 31, 11, 0, HEAPID_SPIN_TRADE);
+    wk->yesNumber = ShopUI_CreateConfirmDialog(&sYesNoSetup, 31, 11, 0, HEAPID_SPIN_TRADE);
     wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_PARENT_CANCEL_YESNO;
     SpinTradeReceipt_SequenceEnd(wk);
     return procSequence;
@@ -1044,12 +1045,12 @@ static int SpinTradeReceiptSequence_ParentCancelYesNumber(SpinTradeReceiptWork *
 
     if (g2c->joinCount != SpinTradeReceipt_CountMembers2(wk) || g2c->leavingBits != 0) {
         if (SpinTradeReceipt_GetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_KEY_UP | PAD_KEY_DOWN)) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         }
         SpinTradeReceipt_SequenceEnd(wk);
         return procSequence;
     }
-    result = ConfirmDialog_Update(wk->yesNo);
+    result = ConfirmDialog_Update(wk->yesNumber);
     if (result != BMPMENU_NULL) {
         if (result == BMPMENU_CANCEL) {
             wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_INIT;
@@ -1059,7 +1060,7 @@ static int SpinTradeReceiptSequence_ParentCancelYesNumber(SpinTradeReceiptWork *
             SpinTradeComm_Send(wk->g2c, SPIN_TRADE_NET_COMMAND_CANCEL, NULL, 0);
             copyVarForText(wk->wordSet, 0, &UnionApp_GetMember(SpinTradeReceipt_GetUnionApp(wk), 0)->info);
         }
-        wk->yesNo = NULL;
+        wk->yesNumber = NULL;
     }
     SpinTradeReceipt_SequenceEnd(wk);
     return procSequence;
@@ -1174,16 +1175,16 @@ void SpinTradeReceipt_SetSequence(SpinTradeReceiptWork *wk, int seq, u8 netId) {
         SpinTradeReceipt_ClearMessage(wk);
         break;
     case SPIN_TRADE_RECEIPT_SEQUENCE_PARENT_CANCEL_MESSAGE:
-        if (wk->yesNo != NULL) {
-            ConfirmDialog_Free(wk->yesNo);
-            wk->yesNo = NULL;
+        if (wk->yesNumber != NULL) {
+            ConfirmDialog_Free(wk->yesNumber);
+            wk->yesNumber = NULL;
         }
         break;
     case SPIN_TRADE_RECEIPT_SEQUENCE_START_WAIT:
         SpinTradeReceipt_PrintMessage(wk, SpinTradeReceipt_Text_Empty_2, 0);
-        if (wk->yesNo != NULL) {
-            ConfirmDialog_Free(wk->yesNo);
-            wk->yesNo = NULL;
+        if (wk->yesNumber != NULL) {
+            ConfirmDialog_Free(wk->yesNumber);
+            wk->yesNumber = NULL;
         }
         break;
     case SPIN_TRADE_RECEIPT_SEQUENCE_MEMBER_LEFT:
@@ -1194,9 +1195,9 @@ void SpinTradeReceipt_SetSequence(SpinTradeReceiptWork *wk, int seq, u8 netId) {
         if (netId == NetSystem_GetNetId()) {
             return;
         }
-        if (wk->yesNo != NULL) {
-            ConfirmDialog_Free(wk->yesNo);
-            wk->yesNo = NULL;
+        if (wk->yesNumber != NULL) {
+            ConfirmDialog_Free(wk->yesNumber);
+            wk->yesNumber = NULL;
         }
         if (NetSystem_GetNetId() == 0) {
             wk->g2c->leavingBits &= 0xffff ^ netId;
@@ -1206,9 +1207,9 @@ void SpinTradeReceipt_SetSequence(SpinTradeReceiptWork *wk, int seq, u8 netId) {
         if (!SpinTradeReceipt_IsMessageDone(wk)) {
             PrintStream_Pause(wk->stream);
         }
-        if (wk->yesNo != NULL) {
-            ConfirmDialog_Free(wk->yesNo);
-            wk->yesNo = NULL;
+        if (wk->yesNumber != NULL) {
+            ConfirmDialog_Free(wk->yesNumber);
+            wk->yesNumber = NULL;
         }
         break;
     case SPIN_TRADE_RECEIPT_SEQUENCE_CANCEL_OK:
@@ -1271,30 +1272,31 @@ static BOOL SpinTradeReceipt_DrawNames(BmpWin *window, int unused, u16 color, Sp
     if (!SpinTradeReceipt_UpdateMembers(wk)) {
         return FALSE;
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
     for (i = 0; i < SPIN_TRADE_MEMBER_MAX; i++) {
         if (wk->members[i].member != NULL) {
             u16 id = getTrainerID(&wk->members[i].member->info);
-            StrBuf *idBuf = GFL_StrBufCreate(16, HEAPID_SPIN_TRADE);
+            StrBuf *idBuf = GFL_StringBufCreate(16, HEAPID_SPIN_TRADE);
             StrBuf *format;
             u16 nameColor;
 
             textCopy(wk->members[i].member->info.name, wk->names[i]);
             WordSetNumber(wk->wordSet, 0, id, 5, 2, TRUE);
-            format = GFL_MsgDataLoadStrbufNew(wk->msgData, SpinTradeReceipt_Text_Id);
-            GFL_WordSetFormatStrbuf(wk->wordSet, idBuf, format);
+            format = GFL_MessageDataLoadStringBufferNew(wk->msgData, SpinTradeReceipt_Text_Id);
+            GFL_WordSetFormatStringBuffer(wk->wordSet, idBuf, format);
             if (self == i) {
                 nameColor = SPIN_TRADE_RECEIPT_COLOR_SELF;
             } else {
                 nameColor = color;
             }
-            GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(window), 5, i * 18 + 1, wk->names[i], wk->font, nameColor);
-            GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(window), 70, i * 18 + 1, idBuf, wk->font, nameColor);
-            GFL_StrBufFree(idBuf);
-            GFL_StrBufFree(format);
+            GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(window), 5, i * 18 + 1, wk->names[i], wk->font,
+                                           nameColor);
+            GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(window), 70, i * 18 + 1, idBuf, wk->font, nameColor);
+            GFL_StringBufFree(idBuf);
+            GFL_StringBufFree(format);
         }
     }
-    BmpWin_TransferNow(window);
+    BmpWindow_TransferNow(window);
     return TRUE;
 }
 
@@ -1354,19 +1356,19 @@ static BOOL SpinTradeReceipt_UpdateMembers(SpinTradeReceiptWork *wk) {
 }
 
 static void SpinTradeReceipt_PrintMessage(SpinTradeReceiptWork *wk, u32 messageId, int unused) {
-    StrBuf *format = GFL_StrBufCreate(180, HEAPID_SPIN_TRADE);
+    StrBuf *format = GFL_StringBufCreate(180, HEAPID_SPIN_TRADE);
 
-    GFL_MsgDataLoadStrbuf(wk->msgData, messageId, format);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->msgBuf, format);
-    GFL_StrBufFree(format);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->msgWindow), 15);
-    BmpWin_DrawFrame(wk->msgWindow, FALSE, 1, 10);
+    GFL_MessageDataLoadStringBuffer(wk->msgData, messageId, format);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, wk->messageBuf, format);
+    GFL_StringBufFree(format);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->msgWindow), 15);
+    BmpWindow_DrawFrame(wk->msgWindow, FALSE, 1, 10);
     if (wk->stream != NULL) {
         PrintStream_Delete(wk->stream);
     }
     wk->stream =
-        PrintStream_Create(wk->msgWindow, 0, 0, wk->msgBuf, wk->font, 0, wk->tcbManager, 0, HEAPID_SPIN_TRADE, 15);
-    BmpWin_TransferNow(wk->msgWindow);
+        PrintStream_Create(wk->msgWindow, 0, 0, wk->messageBuf, wk->font, 0, wk->tcbManager, 0, HEAPID_SPIN_TRADE, 15);
+    BmpWindow_TransferNow(wk->msgWindow);
 }
 
 static BOOL SpinTradeReceipt_IsMessageDone(SpinTradeReceiptWork *wk) {
@@ -1393,7 +1395,7 @@ static BOOL SpinTradeReceipt_IsMessageDone(SpinTradeReceiptWork *wk) {
 }
 
 static void SpinTradeReceipt_ClearMessage(SpinTradeReceiptWork *wk) {
-    BmpWin_ClearFrame(wk->msgWindow, FALSE);
+    BmpWindow_ClearFrame(wk->msgWindow, FALSE);
 }
 
 static void SpinTradeReceipt_UpdateActors(SpinTradeReceiptWork *wk) {
@@ -1407,12 +1409,12 @@ static void SpinTradeReceipt_UpdateActors(SpinTradeReceiptWork *wk) {
             int look = PlayerInfo_GetUnionView(&wk->members[i].member->info);
 
             if (i == NetSystem_GetNetId()) {
-                ClActor_SetSequence(wk->actors[i], 4);
+                CellActor_SetSequence(wk->actors[i], 4);
             } else {
                 SpinTradeReceipt_SetActorLook(wk, wk->trainerPalette, i, look, gender);
-                ClActor_SetSequence(wk->actors[i], 4);
+                CellActor_SetSequence(wk->actors[i], 4);
             }
-            ClActor_SetVisible(wk->actors[i], TRUE);
+            CellActor_SetVisible(wk->actors[i], TRUE);
             wk->actorStates[i] = SPIN_TRADE_RECEIPT_ACTOR_SHOWN;
             appeared = TRUE;
             break;
@@ -1420,9 +1422,9 @@ static void SpinTradeReceipt_UpdateActors(SpinTradeReceiptWork *wk) {
         case SPIN_TRADE_RECEIPT_ACTOR_LEAVE:
             if (i == NetSystem_GetNetId()) {
                 getTrainerGender(&wk->members[i].member->info);
-                ClActor_SetSequence(wk->actors[i], 5);
+                CellActor_SetSequence(wk->actors[i], 5);
             } else {
-                ClActor_SetSequence(wk->actors[i], 5);
+                CellActor_SetSequence(wk->actors[i], 5);
             }
             wk->actorStates[i] = SPIN_TRADE_RECEIPT_ACTOR_NONE;
             break;
@@ -1432,7 +1434,7 @@ static void SpinTradeReceipt_UpdateActors(SpinTradeReceiptWork *wk) {
         }
     }
     if (appeared) {
-        GFL_SndSEPlay(SEQ_SE_FLD_05);
+        GFL_SoundSEPlay(SEQ_SE_FLD_05);
     }
 }
 
@@ -1455,7 +1457,7 @@ static void SpinTradeReceipt_SetActorLook(SpinTradeReceiptWork *wk, NNSG2dPalett
 
     GX_LoadOBJPltt((u8 *)palette->pRawData + sLookPalettes[look] * 0x20, id * 0x20, 0x20);
     file = GFL_G2DIOReadOBJNCGR(ARCID_WIFI_UNIONCHAR, look + 1, FALSE, &character, HEAPID_SPIN_TRADE);
-    ClActSys_ReplaceCharData(wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CHAR + id], character);
+    CellActorSystem_ReplaceCharData(wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CHAR + id], character);
     GFL_HeapFree(file);
 }
 
@@ -1484,9 +1486,9 @@ static int SpinTradeReceipt_CheckMembers(SpinTradeReceiptWork *wk, int unused) {
             return SPIN_TRADE_RECEIPT_PROC_MAIN;
         }
         wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_NO_MEMBERS_MESSAGE_WAIT;
-        if (wk->yesNo != NULL) {
-            ConfirmDialog_Free(wk->yesNo);
-            wk->yesNo = NULL;
+        if (wk->yesNumber != NULL) {
+            ConfirmDialog_Free(wk->yesNumber);
+            wk->yesNumber = NULL;
         }
         return SPIN_TRADE_RECEIPT_PROC_MAIN_NO_UPDATE;
     case 2:

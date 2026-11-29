@@ -43,8 +43,8 @@ GameEvent *EventWifiBSubway_Create(GameSystem *gsys, u32 mode, u16 *result) {
     wk->mode = mode;
     wk->gsys = gsys;
     wk->result = result;
-    if (GameCommSys_BootCheck(GSYS_GetGameCommSystem(gsys))) {
-        GameCommSys_ExitReq(GSYS_GetGameCommSystem(gsys));
+    if (GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
+        GameCommSystem_ExitRequest(GSYS_GetGameCommSystem(gsys));
     }
     return event;
 }
@@ -57,7 +57,7 @@ GameEventReturnCode EventWifiBSubway_Callback(GameEvent *event, u32 *state, void
     switch (*state) {
     case STEP_WAIT_COMM_EXIT:
         // Wait for the comm system to shut down
-        if (!GameCommSys_BootCheck(GSYS_GetGameCommSystem(gsys))) {
+        if (!GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
             (*state)++;
         }
         break;
@@ -75,7 +75,7 @@ GameEventReturnCode EventWifiBSubway_Callback(GameEvent *event, u32 *state, void
         (*state)++;
         break;
     case STEP_WAIT_PROC:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             if (wk->procResult == 0) {
                 *wk->result = TRUE;
             } else {

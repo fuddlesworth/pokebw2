@@ -49,35 +49,36 @@ static void BattleViewTimer_DeleteActors(BtlvTimer *timer);
 static void BattleViewTimer_Draw(BtlvTimer *timer, int which);
 static void BattleViewTimer_Task(TCB *tcb, void *data);
 
-BtlvTimer *BtlvTimer_Create(HeapID heapId) {
+BtlvTimer *BattleViewTimer_Create(HeapID heapId) {
     BtlvTimer *timer = GFL_HeapAllocate(heapId, sizeof(BtlvTimer), TRUE, "btlv_timer.c", 0x81);
     ArcTool *arc;
 
     timer->heapId = heapId;
-    arc = GFL_ArcSysCreateFileHandle(ARCID_BTLV, HEAPID_TAIL(timer->heapId));
-    timer->units[BATTLE_VIEW_TIMER_BATTLE] = ClActUnit_Create(TIMER_ACTOR_COUNT, 0, timer->heapId);
-    timer->units[BATTLE_VIEW_TIMER_COMMAND] = ClActUnit_Create(TIMER_ACTOR_COUNT, 0, timer->heapId);
-    timer->chars = ClActSys_LoadChars(arc, 0x1ab, FALSE, CLACT_VRAM_MAIN, timer->heapId);
-    timer->cellAnims = ClActSys_LoadCellAnims(arc, 0x1ac, 0x1ad, timer->heapId);
-    timer->palette = ClActSys_LoadPltt(arc, BattleViewGauge_PaletteFile(), CLACT_VRAM_MAIN, 0xe0, timer->heapId);
-    PaletteFade_LoadFromVRAM(BtlvEffect_GetPaletteFade(), PALFADE_VRAM_MAIN_OBJ,
-                             ClActSys_GetPlttVramAddr(timer->palette, FALSE) / 2, 0x20);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_BTLV, HEAPID_TAIL(timer->heapId));
+    timer->units[BATTLE_VIEW_TIMER_BATTLE] = CellActorUnit_Create(TIMER_ACTOR_COUNT, 0, timer->heapId);
+    timer->units[BATTLE_VIEW_TIMER_COMMAND] = CellActorUnit_Create(TIMER_ACTOR_COUNT, 0, timer->heapId);
+    timer->chars = CellActorSystem_LoadChars(arc, 0x1ab, FALSE, CELL_ACTOR_VRAM_MAIN, timer->heapId);
+    timer->cellAnims = CellActorSystem_LoadCellAnims(arc, 0x1ac, 0x1ad, timer->heapId);
+    timer->palette =
+        CellActorSystem_LoadPltt(arc, BattleViewGauge_PaletteFile(), CELL_ACTOR_VRAM_MAIN, 0xe0, timer->heapId);
+    PaletteFade_LoadFromVRAM(BattleViewEffect_GetPaletteFade(), PALFADE_VRAM_MAIN_OBJ,
+                             CellActorSystem_GetPlttVramAddr(timer->palette, FALSE) / 2, 0x20);
     GFL_ArcToolFree(arc);
     return timer;
 }
 
-void BtlvTimer_Delete(BtlvTimer *timer) {
+void BattleViewTimer_Delete(BtlvTimer *timer) {
     BattleViewTimer_DeleteActors(timer);
-    ClActSys_FreeChars(timer->chars);
-    ClActSys_FreeCellAnims(timer->cellAnims);
-    ClActSys_FreePltt(timer->palette);
-    ClActUnit_Delete(timer->units[BATTLE_VIEW_TIMER_BATTLE]);
-    ClActUnit_Delete(timer->units[BATTLE_VIEW_TIMER_COMMAND]);
+    CellActorSystem_FreeChars(timer->chars);
+    CellActorSystem_FreeCellAnims(timer->cellAnims);
+    CellActorSystem_FreePltt(timer->palette);
+    CellActorUnit_Delete(timer->units[BATTLE_VIEW_TIMER_BATTLE]);
+    CellActorUnit_Delete(timer->units[BATTLE_VIEW_TIMER_COMMAND]);
     GFL_HeapFree(timer);
 }
 
-void BtlvTimer_Start(BtlvTimer *timer, s32 battleLimit, s32 commandLimit) {
-    ClActorSetup setup = { 0, 0, 0, 0, 0 };
+void BattleViewTimer_Start(BtlvTimer *timer, s32 battleLimit, s32 commandLimit) {
+    CellActorSetup setup = { 0, 0, 0, 0, 0 };
     const s32 xs[TIMER_ACTOR_COUNT] = { 0, 64, 68, 72, 78, 82 };
     const s32 ys[2] = { 128, 136 };
     const s32 sequences[2][TIMER_ACTOR_COUNT] = {
@@ -95,9 +96,9 @@ void BtlvTimer_Start(BtlvTimer *timer, s32 battleLimit, s32 commandLimit) {
                 setup.x = xs[j];
                 setup.y = ys[i];
                 setup.sequence = sequences[i][j];
-                timer->actors[i][j] = ClActor_Create(timer->units[i], timer->chars, timer->palette, timer->cellAnims,
-                                                     &setup, CLACT_SURFACE_MAIN, timer->heapId);
-                ClActor_SetAutoAnim(timer->actors[i][j], TRUE);
+                timer->actors[i][j] = CellActor_Create(timer->units[i], timer->chars, timer->palette, timer->cellAnims,
+                                                       &setup, CELL_ACTOR_SURFACE_MAIN, timer->heapId);
+                CellActor_SetAutoAnim(timer->actors[i][j], TRUE);
             }
         }
     }
@@ -110,9 +111,9 @@ void BtlvTimer_Start(BtlvTimer *timer, s32 battleLimit, s32 commandLimit) {
     timer->limits[BATTLE_VIEW_TIMER_BATTLE] = battleLimit;
     timer->limits[BATTLE_VIEW_TIMER_COMMAND] = commandLimit;
     timer->startTicks[BATTLE_VIEW_TIMER_BATTLE] = timer->startTicks[BATTLE_VIEW_TIMER_COMMAND] = OS_GetTick();
-    BtlvTimer_SetVisible(timer, BATTLE_VIEW_TIMER_BATTLE, FALSE, FALSE);
-    BtlvTimer_SetVisible(timer, BATTLE_VIEW_TIMER_COMMAND, FALSE, FALSE);
-    timer->task = GFL_TCBMgrAddTask(BtlvEffect_GetTCBManager(), BattleViewTimer_Task, timer, 0);
+    BattleViewTimer_SetVisible(timer, BATTLE_VIEW_TIMER_BATTLE, FALSE, FALSE);
+    BattleViewTimer_SetVisible(timer, BATTLE_VIEW_TIMER_COMMAND, FALSE, FALSE);
+    timer->task = GFL_TCBManagerAddTask(BattleViewEffect_GetTCBManager(), BattleViewTimer_Task, timer, 0);
 }
 
 static void BattleViewTimer_DeleteActors(BtlvTimer *timer) {
@@ -121,7 +122,7 @@ static void BattleViewTimer_DeleteActors(BtlvTimer *timer) {
     for (i = 0; i < 2; i++) {
         for (j = 0; j < TIMER_ACTOR_COUNT; j++) {
             if (timer->actors[i][j] != NULL) {
-                ClActor_Delete(timer->actors[i][j]);
+                CellActor_Delete(timer->actors[i][j]);
                 timer->actors[i][j] = NULL;
             }
         }
@@ -136,18 +137,18 @@ static void BattleViewTimer_DeleteActors(BtlvTimer *timer) {
     }
 }
 
-void BtlvTimer_SetVisible(BtlvTimer *timer, int which, BOOL visible, BOOL restart) {
+void BattleViewTimer_SetVisible(BtlvTimer *timer, int which, BOOL visible, BOOL restart) {
     if (timer->actors[which][0] != NULL) {
         if (visible == TRUE && restart == TRUE) {
             timer->startTicks[which] = OS_GetTick();
             timer->seqBase[which] = 0;
             BattleViewTimer_Draw(timer, which);
         }
-        ClActUnit_SetActive(timer->units[which], visible);
+        CellActorUnit_SetActive(timer->units[which], visible);
     }
 }
 
-BOOL BtlvTimer_IsTimeUp(BtlvTimer *timer, int which) {
+BOOL BattleViewTimer_IsTimeUp(BtlvTimer *timer, int which) {
     s32 left = timer->limits[which] - (s32)OS_TicksToSeconds(OS_GetTick() - timer->startTicks[which]);
 
     return left <= 0;
@@ -175,29 +176,29 @@ static void BattleViewTimer_Draw(BtlvTimer *timer, int which) {
     if (left == warnTimes[which]) {
         timer->seqBase[which] = TIMER_SEQUENCE_WARNING_OFFSET;
     }
-    ClActor_SetSequence(timer->actors[which][0], label + timer->seqBase[which]);
+    CellActor_SetSequence(timer->actors[which][0], label + timer->seqBase[which]);
     if (minuteTens == 0) {
-        ClActor_SetVisible(timer->actors[which][1], FALSE);
+        CellActor_SetVisible(timer->actors[which][1], FALSE);
     } else {
-        ClActor_SetVisible(timer->actors[which][1], TRUE);
-        ClActor_SetSequence(timer->actors[which][1], minuteTens + TIMER_SEQUENCE_FIRST_DIGIT + timer->seqBase[which]);
+        CellActor_SetVisible(timer->actors[which][1], TRUE);
+        CellActor_SetSequence(timer->actors[which][1], minuteTens + TIMER_SEQUENCE_FIRST_DIGIT + timer->seqBase[which]);
     }
     if (minuteTens == 0 && minuteOnes == 0) {
-        ClActor_SetVisible(timer->actors[which][2], FALSE);
-        ClActor_SetVisible(timer->actors[which][3], FALSE);
+        CellActor_SetVisible(timer->actors[which][2], FALSE);
+        CellActor_SetVisible(timer->actors[which][3], FALSE);
     } else {
-        ClActor_SetVisible(timer->actors[which][2], TRUE);
-        ClActor_SetVisible(timer->actors[which][3], TRUE);
-        ClActor_SetSequence(timer->actors[which][2], minuteOnes + TIMER_SEQUENCE_FIRST_DIGIT + timer->seqBase[which]);
-        ClActor_SetSequence(timer->actors[which][3], timer->seqBase[which] + TIMER_SEQUENCE_COLON);
+        CellActor_SetVisible(timer->actors[which][2], TRUE);
+        CellActor_SetVisible(timer->actors[which][3], TRUE);
+        CellActor_SetSequence(timer->actors[which][2], minuteOnes + TIMER_SEQUENCE_FIRST_DIGIT + timer->seqBase[which]);
+        CellActor_SetSequence(timer->actors[which][3], timer->seqBase[which] + TIMER_SEQUENCE_COLON);
     }
     if (minuteTens == 0 && minuteOnes == 0 && secondTens == 0) {
-        ClActor_SetVisible(timer->actors[which][4], FALSE);
+        CellActor_SetVisible(timer->actors[which][4], FALSE);
     } else {
-        ClActor_SetVisible(timer->actors[which][4], TRUE);
-        ClActor_SetSequence(timer->actors[which][4], secondTens + TIMER_SEQUENCE_FIRST_DIGIT + timer->seqBase[which]);
+        CellActor_SetVisible(timer->actors[which][4], TRUE);
+        CellActor_SetSequence(timer->actors[which][4], secondTens + TIMER_SEQUENCE_FIRST_DIGIT + timer->seqBase[which]);
     }
-    ClActor_SetSequence(timer->actors[which][5], secondOnes + TIMER_SEQUENCE_FIRST_DIGIT + timer->seqBase[which]);
+    CellActor_SetSequence(timer->actors[which][5], secondOnes + TIMER_SEQUENCE_FIRST_DIGIT + timer->seqBase[which]);
 }
 
 static void BattleViewTimer_Task(TCB *tcb, void *data) {

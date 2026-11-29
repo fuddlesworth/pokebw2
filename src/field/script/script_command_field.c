@@ -19,7 +19,7 @@ typedef struct {
     BOOL looped;
 } FieldAmbientSound;
 
-static const u32 SCRIPTED_SUBSCREEN_LUT[1] = { FLD_SUBSCREEN_ID_SAVE_REPORT };
+static const u32 SCRIPTED_SUBSCREEN_LUT[1] = { FIELD_SUBSCREEN_ID_SAVE_REPORT };
 
 static const FieldAmbientSound FIELD_AMBIENT_SOUNDS[] = {
     { SEQ_SE_FLD_25, TRUE },   { SEQ_SE_FLD_31, TRUE },         { SEQ_SE_FLD_32, TRUE },   { SEQ_SE_FLD_33, FALSE },
@@ -49,7 +49,7 @@ static GameEventReturnCode EventFieldSubscreenChange_Callback(GameEvent *event, 
     switch (*state) {
     case SUBSCREEN_CHANGE_STATE_REQUEST:
         if (FieldSubscreen_IsReady(change->subscreen)) {
-            FieldSubscreen_ReqChange(change->subscreen, change->mode);
+            FieldSubscreen_RequestChange(change->subscreen, change->mode);
             (*state)++;
         }
         break;
@@ -86,7 +86,7 @@ BOOL ScriptCommand_Field_FieldSubscreenReturn(VM *vm, FieldScriptEnv *env) {
     EventFieldSubscreenChange *change = GameEvent_GetData(event);
 
     change->subscreen = subscreen;
-    change->mode = FLD_SUBSCREEN_ID_DEFAULT;
+    change->mode = FIELD_SUBSCREEN_ID_DEFAULT;
     ScriptWork_CallEvent(work, event);
     FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_SUBSCREEN);
     return TRUE;
@@ -99,7 +99,7 @@ BOOL FieldScriptSubEventFinish_Subscreen(FinishScriptSubEventsWork *work, u32 *s
     switch (*state) {
     case SUBSCREEN_CHANGE_STATE_REQUEST:
         if (FieldSubscreen_IsReady(subscreen)) {
-            FieldSubscreen_ReqChange(subscreen, FLD_SUBSCREEN_ID_DEFAULT);
+            FieldSubscreen_RequestChange(subscreen, FIELD_SUBSCREEN_ID_DEFAULT);
             FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_SUBSCREEN);
             (*state)++;
         }
@@ -134,8 +134,8 @@ BOOL ScriptCommand_Field_CheckEasyChatWordPair(VM *vm, FieldScriptEnv *env) {
         *result = FALSE;
         return FALSE;
     }
-    if (PMSWord_AreEquivalent(first, word1 & PMS_WORD_INDEX_MASK) &&
-        PMSWord_AreEquivalent(second, word2 & PMS_WORD_INDEX_MASK)) {
+    if (EasyChatWord_AreEquivalent(first, word1 & EASY_CHAT_WORD_INDEX_MASK) &&
+        EasyChatWord_AreEquivalent(second, word2 & EASY_CHAT_WORD_INDEX_MASK)) {
         *result = TRUE;
     } else {
         *result = FALSE;

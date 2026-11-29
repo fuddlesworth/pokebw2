@@ -71,7 +71,7 @@ BattleRecordSelectG3dSystem_Init kind:function(thumb,size=0x6c) addr:0x0219eca8
 BattleRecordSelectG3dSystem_Free kind:function(thumb,size=0xe) addr:0x0219ed14
 BattleRecordSelectG3dSystem_Begin kind:function(thumb,size=0x14) addr:0x0219ed24
 BattleRecordSelectG3dSystem_End kind:function(thumb,size=0x8) addr:0x0219ed38
-BtlRecSelProcFunctions kind:data(any) addr:0x0219ed40 ambiguous
+BattleRecordSelectProcFunctions kind:data(any) addr:0x0219ed40 ambiguous
 data_ov306_0219ed4c kind:data(any) addr:0x0219ed4c
 sBattleRecordSelectSubBGSetups kind:data(any) addr:0x0219ed64
 sModes kind:data(any) addr:0x0219ed90

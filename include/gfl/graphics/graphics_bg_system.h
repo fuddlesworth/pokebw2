@@ -62,7 +62,7 @@ typedef struct {
     u32 bgModeMain;
     u32 bgModeSub;
     BOOL bg0Is3D;
-} BGSysLCDConfig;
+} BGSystemLCDConfig;
 
 enum {
     BGSYS_ENGINE_MAIN,
@@ -98,94 +98,94 @@ enum {
     BG_CENTER_SUB_Y,
 };
 
-// The palette argument of GFL_BGSysFillScrArea, other than a palette number: keep each entry's palette, or take it
-// from the tile
+// The palette argument of GFL_BGSystemFillScriptArea, other than a palette number: keep each entry's palette, or take
+// it from the tile
 #define BGSYS_FILL_KEEP_PALETTE 16
 #define BGSYS_FILL_TILE_PALETTE 17
 
-void GFL_BGSysCreate(HeapID heapId);
-void GFL_BGSysFree(void);
+void GFL_BGSystemCreate(HeapID heapId);
+void GFL_BGSystemFree(void);
 // Allocates characters of a BG for size bytes, searching from the start or the end of its characters, and returns
 // the first character, or AREA_MANAGER_FAIL. GFL_BGSystemAllocCharAt marks characters as allocated
-u32 GFL_BGSysAllocChar(u32 bg, u32 size, u32 fromEnd);
+u32 GFL_BGSystemAllocChar(u32 bg, u32 size, u32 fromEnd);
 BOOL GFL_BGSystemAllocCharAt(u32 bg, u32 pos, u32 size);
-void GFL_BGSysFreeCharMemory(u32 bg, u32 pos, u32 size);
-void GFL_BGSysSetLCDConfig(const BGSysLCDConfig *config);
+void GFL_BGSystemFreeCharMemory(u32 bg, u32 pos, u32 size);
+void GFL_BGSystemSetLCDConfig(const BGSystemLCDConfig *config);
 // Sets only the modes of one engine from a config: the display mode, main BG mode and BG 0 of the main engine, or the
 // BG mode of the sub engine
-void GFL_BGSysSetLCDConfigForEngine(const BGSysLCDConfig *config, u32 engine);
-void GFL_BGSysCreateBG(u8 bg, const BGSetup *setup, u8 mode);
-void GFL_BGSysReleaseBG(u8 bg);
+void GFL_BGSystemSetLCDConfigForEngine(const BGSystemLCDConfig *config, u32 engine);
+void GFL_BGSystemCreateBG(u8 bg, const BGSetup *setup, u8 mode);
+void GFL_BGSystemReleaseBG(u8 bg);
 // Enables BG 0 of the main engine, where the 3D is drawn, and sets its priority
-void GFL_BGSysSet3DBGPriority(u16 priority);
-void GFL_BGSysSetBGPriority(u8 bg, u8 priority);
-void GFL_BGSysSetBGEnabled(u8 bg, u8 enabled);
+void GFL_BGSystemSet3DBGPriority(u16 priority);
+void GFL_BGSystemSetBGPriority(u8 bg, u8 priority);
+void GFL_BGSystemSetBGEnabled(u8 bg, u8 enabled);
 // Moves a BG now, with a BG_MOVE_* change, or at the next update
-void GFL_BGSysMoveBG(u8 bg, u8 op, int value);
-void GFL_BGSysMoveBGReq(u8 bg, u32 op, int value);
-int GFL_BGSysGetBGOffsetX(u32 bg);
-int GFL_BGSysGetBGOffsetY(u32 bg);
+void GFL_BGSystemMoveBG(u8 bg, u8 op, int value);
+void GFL_BGSystemMoveBGRequest(u8 bg, u32 op, int value);
+int GFL_BGSystemGetBGOffsetX(u32 bg);
+int GFL_BGSystemGetBGOffsetY(u32 bg);
 // Sets the matrix and center of an affine BG, after moving it
-void GFL_BGSysSetBGTransformEx(u8 bg, u32 op, int value, const MtxFx22 *mtx, int centerX, int centerY);
-void GFL_BGSysSetBGTransform(u8 bg, const MtxFx22 *mtx, int centerX, int centerY);
+void GFL_BGSystemSetBGTransformEx(u8 bg, u32 op, int value, const MtxFx22 *mtx, int centerX, int centerY);
+void GFL_BGSystemSetBGTransform(u8 bg, const MtxFx22 *mtx, int centerX, int centerY);
 // Change an affine BG's transform at the next update, with a BG_ROTATE_*, BG_SCALE_* or BG_CENTER_* change
-void GFL_BGSysRotateBGReq(u8 bg, u32 op, u16 value);
-void GFL_BGSysScaleBGReq(u8 bg, u32 op, fx32 value);
-void GFL_BGSysAdjustBGOriginReq(u8 bg, u32 op, int value);
+void GFL_BGSystemRotateBGRequest(u8 bg, u32 op, u16 value);
+void GFL_BGSystemScaleBGRequest(u8 bg, u32 op, fx32 value);
+void GFL_BGSystemAdjustBGOriginRequest(u8 bg, u32 op, int value);
 // Loads a BG's screen buffer to VRAM now, or at the next update
-void GFL_BGSysLoadScr(u8 bg);
-void GFL_BGSysQueueScrLoad(u8 bg);
+void GFL_BGSystemLoadScript(u8 bg);
+void GFL_BGSystemQueueScriptLoad(u8 bg);
 // Loads a screen to VRAM at offset map entries. A size of 0 means the data is compressed, and then it goes through
 // the BG's screen buffer if it has one
-void GFL_BGSysLoadScrCore(u8 bg, const void *src, u32 size, u32 offset);
+void GFL_BGSystemLoadScriptCore(u8 bg, const void *src, u32 size, u32 offset);
 // Copy a screen to a BG's screen buffer, at offset map entries. A size of 0 means the data is compressed
-void GFL_BGSysBufferScrDefault(u8 bg, const void *src, u32 size);
-void GFL_BGSysBufferScr(u8 bg, const void *src, u32 size, u32 offset);
+void GFL_BGSystemBufferScriptDefault(u8 bg, const void *src, u32 size);
+void GFL_BGSystemBufferScript(u8 bg, const void *src, u32 size, u32 offset);
 // Loads characters to a BG at a character offset, or to characters it allocates, returning the first. A size of 0
 // means the data is compressed
-void GFL_BGSysLoadChar(u8 bg, const void *src, u32 size, u32 offset);
-u32 GFL_BGSysLoadCharDynamic(u32 bg, const void *src, u32 size);
+void GFL_BGSystemLoadChar(u8 bg, const void *src, u32 size, u32 offset);
+u32 GFL_BGSystemLoadCharDynamic(u32 bg, const void *src, u32 size);
 // Clears size bytes of a BG's characters from a byte offset
-void GFL_BGSysClearCharCore(u8 bg, u32 size, u32 offset, HeapID heapId);
+void GFL_BGSystemClearCharCore(u8 bg, u32 size, u32 offset, HeapID heapId);
 // Fills tileCount characters from offset of a BG with a color index, and allocates them, or frees them
-void GFL_BGSysFillChar(u32 bg, u32 fillIndex, u32 tileCount, u32 offset);
-void GFL_BGSysFreeFilledChar(u32 bg, u32 tileCount, u32 offset);
+void GFL_BGSystemFillChar(u32 bg, u32 fillIndex, u32 tileCount, u32 offset);
+void GFL_BGSystemFreeFilledChar(u32 bg, u32 tileCount, u32 offset);
 // Loads colors to the standard BG palette of a BG's engine
-void GFL_BGSysUploadStdPalette(u8 bg, const void *src, u16 size, u16 offset);
+void GFL_BGSystemUploadStdPalette(u8 bg, const void *src, u16 size, u16 offset);
 // Sets the backdrop color, the first of a BG's engine's palette
-void GFL_BGSysResetStdPalette(u8 bg, GXRgb color);
+void GFL_BGSystemResetStdPalette(u8 bg, GXRgb color);
 // Copy a rectangle of map entries to a BG's screen buffer. The source is width by height entries, or srcWidth by
-// srcHeight entries from which GFL_BGSysLoadScrArea takes the rectangle at srcX and srcY. GFL_BGSysLoadScrAreaLarge
-// takes it from a source of 32x32 blocks, as a screen of a size above 256x256 is stored
-void GFL_BGSysLoadScrAreaAll(u8 bg, const void *src, u8 x, u8 y, u8 width, u8 height);
-void GFL_BGSysLoadScrArea(u8 bg, u8 x, u8 y, u8 width, u8 height, const void *src, u8 srcX, u8 srcY, u8 srcWidth,
-                          u8 srcHeight);
-void GFL_BGSysLoadScrAreaLarge(u8 bg, u8 x, u8 y, u8 width, u8 height, const void *src, u8 srcX, u8 srcY, u8 srcWidth,
-                               u8 srcHeight);
+// srcHeight entries from which GFL_BGSystemLoadScriptArea takes the rectangle at srcX and srcY.
+// GFL_BGSystemLoadScriptAreaLarge takes it from a source of 32x32 blocks, as a screen of a size above 256x256 is stored
+void GFL_BGSystemLoadScriptAreaAll(u8 bg, const void *src, u8 x, u8 y, u8 width, u8 height);
+void GFL_BGSystemLoadScriptArea(u8 bg, u8 x, u8 y, u8 width, u8 height, const void *src, u8 srcX, u8 srcY, u8 srcWidth,
+                                u8 srcHeight);
+void GFL_BGSystemLoadScriptAreaLarge(u8 bg, u8 x, u8 y, u8 width, u8 height, const void *src, u8 srcX, u8 srcY,
+                                     u8 srcWidth, u8 srcHeight);
 // Fills a rectangle of a BG's screen buffer with a tile, with a palette or BGSYS_FILL_*
-void GFL_BGSysFillScrArea(u8 bg, u16 tile, u8 x, u8 y, u8 width, u8 height, u8 palette);
-void GFL_BGSysSetScrPaletteNo(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette);
-void GFL_BGSysClearBG(u8 bg);
-void GFL_BGSysClearChar(u8 bg);
-void GFL_BGSysClearScr(u8 bg);
+void GFL_BGSystemFillScriptArea(u8 bg, u16 tile, u8 x, u8 y, u8 width, u8 height, u8 palette);
+void GFL_BGSystemSetScriptPaletteNumber(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette);
+void GFL_BGSystemClearBG(u8 bg);
+void GFL_BGSystemClearChar(u8 bg);
+void GFL_BGSystemClearScript(u8 bg);
 // Fills a BG's whole screen with a map entry, loaded now or at the next update
-void GFL_BGSysFillScr(u8 bg, u16 map);
-void GFL_BGSysFillScrAsync(u8 bg, u16 map);
+void GFL_BGSystemFillScript(u8 bg, u16 map);
+void GFL_BGSystemFillScriptAsync(u8 bg, u16 map);
 void *GFL_BGSystemGetBGCharAddress(u8 bg);
 // Returns the BG's screen buffer, or NULL
-void *GFL_BGSysIsScrHeapExists(u8 bg);
-int GFL_BGSysGetBGOffsetX2(u8 bg);
-int GFL_BGSysGetBGOffsetY2(u8 bg);
+void *GFL_BGSystemIsScriptHeapExists(u8 bg);
+int GFL_BGSystemGetBGOffsetX2(u8 bg);
+int GFL_BGSystemGetBGOffsetY2(u8 bg);
 u8 GFL_BGSystemGetBGMode(u8 bg);
-u8 GFL_BGSysGetBGColorPaletteMode(u8 bg);
+u8 GFL_BGSystemGetBGColorPaletteMode(u8 bg);
 u8 GFL_BGSystemGetBGBytesPerTile(u8 bg);
-u8 GFL_BGSysGetBGPriority(u8 bg);
+u8 GFL_BGSystemGetBGPriority(u8 bg);
 // Sends the moves and screen loads requested since the last update
-void GFL_BGSysUpdate(void);
+void GFL_BGSystemUpdate(void);
 // Whether the pixel at x and y of a BG has one of the colors of a list: a bit mask of color indexes for 16 colors,
 // or a list of indexes that ends with 0xffff for 256 colors, which loops forever unless the first is a match
-BOOL GFL_BGSysIsPixelOfColor(u8 bg, u16 x, u16 y, const u16 *colors);
+BOOL GFL_BGSystemIsPixelOfColor(u8 bg, u16 x, u16 y, const u16 *colors);
 // Sets the map entry of a tile of a BG's screen buffer
-void GFL_BGSysSetScrTile(u32 bg, u32 x, u32 y, u16 map);
+void GFL_BGSystemSetScriptTile(u32 bg, u32 x, u32 y, u16 map);
 
 #endif // POKEBW2_GFL_GRAPHICS_GRAPHICS_BG_SYSTEM_H

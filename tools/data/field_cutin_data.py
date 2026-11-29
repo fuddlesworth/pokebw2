@@ -6,7 +6,7 @@ from them, which the build does.
     field_cutin_data.py dump extract/b2_us/files res/field/cutins
     field_cutin_data.py pack res/field/cutins FILES BITMAPS
 
-<n>.json is effect n of fld3d_ci.c (FLD3DCI_* in field_event.h, such as FLD3DCI_POKE_SPRITE, 3): the field move's
+<n>.json is effect n of fld3d_ci.c (FLD3DCI_* in field_event.h, such as FIELD_3D_CUTIN_POKEMON_SPRITE, 3): the field move's
 Pokémon sprite, the battle cut-ins and Alder's flight. Its scene (Field3DCiFile, which Field3DCutin_LoadG3DSceneTemplate
 builds the scene from) names its models and animations by their files of ARCID_FLD3D_CI_RESOURCES (a/1/1/6), null for
 none; its bitmap (Field3DCiBitmapEntry) is the graphics that EventField3DCiBitmapConv_Callback puts into the model's

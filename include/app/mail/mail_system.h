@@ -85,7 +85,7 @@ struct MailSystemWork {
     // The step of MailSystem_Update
     u32 seq;
     // The step of the phase or of the loading
-    u16 subSeq;
+    u16 subSequence;
     // Whether the keys drive the cursor rather than the touch screen
     u8 keyMode;
     // MAIL_PHASE_*
@@ -105,7 +105,7 @@ struct MailSystemWork {
     MsgData *msgData;
     Font *font;
     u32 unk28[3];
-    StrBuf *msgBuf;
+    StrBuf *messageBuf;
     PaletteFade *palFade;
     MailSystemModeFunction onKeyMode;
     MailSystemModeFunction onTouchMode;
@@ -114,20 +114,20 @@ struct MailSystemWork {
     u8 padding90[8];
     PrintQueue *printQueue;
     PrintStream *printStream;
-    CellActorUnit *clUnit;
+    CellActorUnit *cellUnit;
     u8 paddinga4[0x50];
     void *tcbBuffer;
     TCBManager *tcbMgr;
     TCB *blinkTask;
     TCBExManager *tcbEx;
     TCB *vblankTask;
-    AppTaskMenuRes *menuRes;
+    AppTaskMenuRes *menuResource;
     AppTaskMenu *menu;
     AppTaskMenuItem menuItems[2];
     AppTaskMenuWin *confirmButton;
     AppTaskMenuWin *cancelButton;
     AppTaskMenuItem buttonItems[2];
-    PMSDraw *pmsDraw;
+    PMSDraw *easyChatDraw;
     PMSData easyChatWord;
     CellActorUnit *easyChatCellUnit;
     PrintQueue *easyChatQueue;
@@ -140,16 +140,16 @@ enum {
 };
 
 // The mail screen's proc, which the field app call runs. It runs the screen of the mail as a child proc
-extern const GameProcFunctions MAILSYS_PROC_FUNCTIONS;
+extern const GameProcFunctions MAIL_SYSTEM_PROC_FUNCTIONS;
 
 // The proc for the field app call's table (MWCC counts this read, ahead of the table's definition, as a reference,
 // which puts the table among the other .rodata objects of mailsys.c as it is in the ROM)
 static inline const GameProcFunctions *MailSystem_GetProcFunctions(void) {
-    return &MAILSYS_PROC_FUNCTIONS;
+    return &MAIL_SYSTEM_PROC_FUNCTIONS;
 }
 
 // The VRAM banks of the mail screen
-extern const BGSysVRAMConfig MailSystem_VRAMConfig;
+extern const BGSystemVRAMConfig MailSystem_VRAMConfig;
 
 BOOL MailSystem_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
 BOOL MailSystem_ProcMain(GameProc *proc, u32 *state, void *param, void *work);

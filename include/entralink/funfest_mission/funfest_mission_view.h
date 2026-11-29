@@ -9,17 +9,17 @@
 // buttons for the Pass Powers, the greeting, the festival's info and quitting. The field's subscreen (overlay 36) runs
 // it, with overlay 83's beacon_view_common.c loaded. The ROM names "fmission_view_setup.c"; the main file's name,
 // fmission_view.c, is a guess. swan has no names for this overlay; the names are ours
-#define OVERLAY_FMISSION_VIEW OVERLAY_ID(85)
+#define OVERLAY_FUNFEST_MISSION_VIEW OVERLAY_ID(85)
 
 typedef struct FMissionView FMissionView;
 
-FMissionView *FMissionView_Create(GameSystem *gsys, FieldSubscreen *subscreen);
-void FMissionView_Free(FMissionView *view);
+FMissionView *FunfestMissionView_Create(GameSystem *gsys, FieldSubscreen *subscreen);
+void FunfestMissionView_Free(FMissionView *view);
 // Runs the view for a frame. While it is not active it is dimmed, and only waits
-void FMissionView_Update(FMissionView *view, BOOL active);
+void FunfestMissionView_Update(FMissionView *view, BOOL active);
 // Whether the print queue still has text to draw
-BOOL FMissionView_IsPrinting(FMissionView *view);
+BOOL FunfestMissionView_IsPrinting(FMissionView *view);
 // The event of the screen that a button asked for, or NULL
-GameEvent *FMissionView_CheckEvent(FMissionView *view, BOOL enabled);
+GameEvent *FunfestMissionView_CheckEvent(FMissionView *view, BOOL enabled);
 
 #endif // POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_VIEW_H

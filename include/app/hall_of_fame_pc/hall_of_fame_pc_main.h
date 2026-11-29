@@ -95,7 +95,7 @@ typedef struct {
     u32 animObj;
     u32 animNext;
     u32 seq;
-    u32 subSeq;
+    u32 subSequence;
     // The sequence after the wipe
     u32 wipeNext;
 } HallOfFamePCWork;
@@ -103,7 +103,7 @@ typedef struct {
 void HallOfFamePCMain_InitVBlank(HallOfFamePCWork *wk);
 void HallOfFamePCMain_ExitVBlank(HallOfFamePCWork *wk);
 void HallOfFamePCMain_InitVram(void);
-const BGSysVRAMConfig *HallOfFamePCMain_GetVramBanks(void);
+const BGSystemVRAMConfig *HallOfFamePCMain_GetVramBanks(void);
 void HallOfFamePCMain_InitBg(void);
 void HallOfFamePCMain_ExitBg(void);
 void HallOfFamePCMain_LoadBgGraphic(void);

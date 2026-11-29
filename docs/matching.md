@@ -93,7 +93,7 @@ tools that show the differences.
 - A loop that walks on from a parameter reuses the parameter as its cursor, with the start kept in a local
   (`int start = pos;`), as `battle/select/select_party_list_main.c`'s `BattlePartyListMain_GetNextPosition` does; a separate counter swaps the registers.
 - A `const` pointer parameter lets MWCC keep a value loaded through it across a store through another pointer; the
-  original reloads it, so `move_effect/move_effect_battle_view_effect.c`'s `BtlvEffTool_Step` takes its step pointer non-const. The same decided
+  original reloads it, so `move_effect/move_effect_battle_view_effect.c`'s `BattleViewEffectTool_Step` takes its step pointer non-const. The same decided
   several vector copies in `battle/view/view_multi_cell_sprite.c` and `move_effect/move_effect_battle_view_effect_vm.c`: field-by-field copies from non-const sources.
 - Clearing one bit with `flags &= ~(1 << i)` gives `mvns`; the original's `eors` with -1 is `flags &= (1 << i) ^ 0xffffffff`,
   as `battle/view/view_cell_actor.c`'s move and scale task ends do, and `battle/view/view_stage.c`'s vanish flags use `(1 << side) ^ 3`.
@@ -477,9 +477,9 @@ Same instructions, registers swapped.
   (`subs r1, r1, r0; adds r0, r1, #0; muls r0, r5`) with the first operand spilled after the `subs`, is a named
   local: `field/gimmick/gimmick_special_pokemon_event.c`'s inline `SpecialPokemonEvent_Lerp` is `fx32 d = b - a; return a + d * step / steps;`. The unnamed
   `a + (b - a) * step / steps` spills `a` first and subtracts into `r0`, 2 bytes shorter at each use.
-- A `u16` built from a call's result and then updated in place, `entry = BmpWin_GetCharPos(win); entry |= 15 << 12;`,
+- A `u16` built from a call's result and then updated in place, `entry = BmpWindow_GetCharPosition(win); entry |= 15 << 12;`,
   stays in the call's `r0` through its narrowing, and the loop counter's zero takes `r1`; the single expression
-  `entry = BmpWin_GetCharPos(win) | (15 << 12);` moves it to `r1` and the zero to `r0`
+  `entry = BmpWindow_GetCharPosition(win) | (15 << 12);` moves it to `r1` and the zero to `r0`
   (`regional_pokedex_award.c`'s `RegionalPokedexAward_InitBackdrop`). A shift written in place,
   `sample = nibble - 8; sample <<= 4;`, likewise keeps the `s8` value and its shift in one register, where
   `pml/pml_chatot_voice.c`'s `ChatotVoice_Decode` shifts into a new one (`lsl r5, r5, #0x1c; asr r7, r5, #0x18`). There the
@@ -590,7 +590,7 @@ Same instructions, registers swapped.
   `NNS_G2dEntryOamManagerOamWithAffineIdx` and both branches of `NNS_G2dResetOamManagerBuffer`. The same helper
   with a `u32` or `int` parameter, a cast to the enum, or an enum-typed field alone keeps the swap.
 - A narrow stack parameter used twice is read from its slot at each use, and declared `const` it is loaded once at
-  entry into a saved register: `gfl/g3d/g3d_system.c`'s `GFL_G3DSysCreate` takes `const HeapID heapId`, loaded into `r7`
+  entry into a saved register: `gfl/g3d/g3d_system.c`'s `GFL_G3DSystemCreate` takes `const HeapID heapId`, loaded into `r7`
   at entry (`add r0, sp, #0x68; ldrh r7, [r0, #4]`), which moves MWCC's cached `&g_G3DSystem` out of `r7` and
   gives every register the original's. A plain copy of the same type folds back into the parameter; a `const`
   copy, or a copy of another width, works only when both uses go through it. The prototype in the header can stay
@@ -599,7 +599,7 @@ Same instructions, registers swapped.
   `communication/xtransceiver/comm/comm_talk.c`'s `XtransceiverCommTalk_DrawWave` widens its `u16 size` to `int` in `123 * pos / size` and in its loop's sample
   index, and with `int pos` holds `size` in `r5`, pushes `r3` and moves `color` to a new slot. With `long pos`, the
   SDK's `s32`, the division widens `size` to a `long`, the conversions differ, and `size` is read from its slot at
-  each use (`add r0, sp, #0x2c; ldrh`), as the original does; `CalcWarpTransferAddend` ("Switching `u32`/`s32`"
+  each use (`add r0, sp, #0x2c; ldrh`), as the original does; `CalculationWarpTransferAddend` ("Switching `u32`/`s32`"
   below) is the same case. Its index also needs `(talk->waveX + 1) * size`: with `size` first, its load goes to
   another register and is copied into the `muls`'s.
 - A constant step subtracted from an `fx32` through a pointer was converted to a `long`, the SDK's `fx32`, and the
@@ -627,20 +627,20 @@ Same instructions, registers swapped.
   `GFLNetInitData *init = &sNetInit;` local swaps `r4` and `r5`.
 - Constants hoisted into saved registers across a run of `f(g(x, N), FALSE)` calls (`movs r1, #0; movs r4, #0` at the
   first call, `adds r1, r4, #0` at the last ones) come from the inner call's result passing through one local that
-  every statement reassigns: `actor = GetActor(...); ClActor_SetVisible(actor, FALSE);`, as the habitat list's
+  every statement reassigns: `actor = GetActor(...); CellActor_SetVisible(actor, FALSE);`, as the habitat list's
   `PokedexHabitat_HideListButtons` has it. Written nested, every constant stays a literal (4 bytes short there);
   constant locals, inline helpers and loops did not reproduce it.
 - A register argument or a loop counter that takes its 0 from another variable's stack slot
   (`ldr r1, [sp, #0x20]` for `MI_CpuFill8`'s 0, and for `i = 0`) where the original has `movs r1, #0`: an earlier
   statement nested a call in another call's arguments. `WorldTournamentDownloadNetNetBG_Load` wrote
-  `GFL_G2DIOLoadNSCRSync(arc, 6, 4, 0, (u16)GFL_BGSysLoadArcNCGRDynamic(...), 0, FALSE, heapId);` three times; with
-  the inner call's result in a local first (`chars = GFL_BGSysLoadArcNCGRDynamic(...);` then the call with
+  `GFL_G2DIOLoadNSCRSync(arc, 6, 4, 0, (u16)GFL_BGSystemLoadArcNCGRDynamic(...), 0, FALSE, heapId);` three times; with
+  the inner call's result in a local first (`chars = GFL_BGSystemLoadArcNCGRDynamic(...);` then the call with
   `(u16)chars`) the zeros stored for the stack arguments still come from the hoisted `count = 0` slot, as in the
   original, but the later `MI_CpuFill8(…, 0, …)` and `for (i = 0; …)` of the inlined code build their own. Where
   `count` is declared or set, its type, and the shape of the inline changed nothing.
 - A store written in each branch of an `if` is the extra use that wins a register for a member-pointer local. The
-  battle party list's `BattlePartyListObj_LoadPokemonIconResource` has `u32 *res = wk->charRes;` before its loop and writes
-  `res[i] = ClActSys_LoadChars(...)` in both branches, with `wk->pokemon[i]` indexed at each use. With one store after
+  battle party list's `BattlePartyListObj_LoadPokemonIconResource` has `u32 *res = wk->charResource;` before its loop and writes
+  `res[i] = CellActorSystem_LoadChars(...)` in both branches, with `wk->pokemon[i]` indexed at each use. With one store after
   the branches the code has the right size but the file handle and `res` are swapped in `r6`/`r7`, through every
   declaration order.
 - A bit field argument extracted completely before the first argument is set up (`ldrh r0; lsls r0, #0x11; lsrs r1,
@@ -703,16 +703,16 @@ Same instructions, registers swapped.
   initializers places a spilled `= 0`: `TouchBar_Create` has `size`, then `bar = GFL_HeapAllocate(...)`, then
   `sub = 0` as initializers.
 - A callee's narrow parameter can be what keeps its callers from matching: the dress-up's `DressUpFitting_SortEntries`
-  and `DressUpFitting_SelectCategory` matched once the item checks they call (`MusItemDraw_CanEquipPos` and its two
+  and `DressUpFitting_SelectCategory` matched once the item checks they call (`MusicalItemDraw_CanEquipPosition` and its two
   siblings in overlay 209, three getters in overlay 210) take `s32 pos` in place of `u8 pos`, with the callees
   themselves matching either way. In the same file the raw display-register masks of `DressUpFitting_InitGraphics` were
   `GX_SetVisiblePlane(0); GXS_SetVisiblePlane(0);` (the SDK inline's parameter is what holds the zero in a
   register), and `(s32)work->badgeFrame < 45` gives the signed `bge` a `u16` field is otherwise compared without.
 - A spilled `u8` that is reloaded and narrowed at each use can come from a later callee's `u8` parameter, not from
-  the local's own type: the Dream World postman's `Scrcmd_PdwPostman_MysteryGifts` matched once its callee
+  the local's own type: the Dream World postman's `ScriptCommand_PdwPostman_MysteryGifts` matched once its callee
   `ScriptCommandPokemonField_IsLandorusTherianGift` took `u8 kind` in place of `u32`.
 - Whether an argument is loaded with `ldrh` or `ldrsh` follows the callee's parameter type, not the field's: the
-  Funfest's `FunfestMissionPeople_PlaceActors` matched once `ZoneNPC_SetRailPos` took `u16 sidePos`. Consecutive
+  Funfest's `FunfestMissionPeople_PlaceActors` matched once `ZoneNPC_SetRailPosition` took `u16 sidePosition`. Consecutive
   halfword fields loaded as `adds r3, r4, #0; adds r3, #8; ldrh [r3, #2]; ldrh [r3, #4]` are read through a pointer
   to the first of them (`const u16 *values = &place->pos.rail.componentId;` then `values[0]`, `values[1]`,
   `values[2]`).
@@ -761,13 +761,13 @@ Same instructions, registers swapped.
   show from the starting source flips the immediates there.
   A function with calls and joins after the constant's first use doesn't follow a node count. `communication/xtransceiver/comm/comm_talk.c`'s
   `XtransceiverCommTalk_Enter` sets its `1` in `r7` after the zoom button's `if`/`else`, and the original copies it from the
-  talk button's `ClActor_SetVisible` on. There padding before that join never moved the edge, 40 field stores after it
+  talk button's `CellActor_SetVisible` on. There padding before that join never moved the edge, 40 field stores after it
   (about 200 nodes) never produced a copy, and added calls moved the first copy in jumps: a seventh actor creation
   put it one use late, 19 to 23 calls put it at later uses, and 24 to 39 removed every copy. The badge gate's edge,
   in a function without such joins, moves by one padding call as described. Matched code switches in the middle of
   one block too: `communication/xtransceiver/comm/comm_game_camera.c`'s `XtransceiverCommGameCamera_LoadBG` passes its first `MI_CpuFill8`'s 0 as `movs r1, #0` and the
   second's as `adds r1, r7, #0`. In a copy of it, inline wrappers around the calls and locals for their results never
-  moved the switch, four added calls or one added `GFL_BGSysFillChar` moved it one use earlier, and any `if` before
+  moved the switch, four added calls or one added `GFL_BGSystemFillChar` moved it one use earlier, and any `if` before
   the fills removed the copies.
 - A reload of a spilled parameter that trades places with a constant, at the same size, can be a free width
   conversion to a wider callee parameter: the GTS Negotiations screen's `GtsNegotiationDisplay_DimPalettes` passed a `u16 vram`
@@ -813,7 +813,7 @@ Same instructions, registers swapped.
   peephole that turns a copy of a register holding a small constant back into `movs rd, #imm` works within one block, so
   uses behind the cut stay `adds rd, rm, #0`, and padding before a run of calls moves where such copies start.
   `XtransceiverCommTalk_Enter` (overlay 257) passes its 1 as copies of r7 from the talk button on because the original has a cut
-  after the voice icon's `ClActor_SetVisible`, which an out-parameter actor helper (`*actor = ClActor_Create(...)`, as
+  after the voice icon's `CellActor_SetVisible`, which an out-parameter actor helper (`*actor = CellActor_Create(...)`, as
   in `communication/xtransceiver/comm/comm_call.c`) gives where a helper returning the actor does not: one PCode instruction less per actor.
 - Which constant keeps a saved register can turn on the order of field stores between calls. Simplify (mwccarm 1.1p1
   file offset 0x526630) spills the node with the lowest cost over degree, a tie going to the higher-numbered node, and
@@ -922,7 +922,7 @@ Same code, other `sp` offsets or frame size.
 - Stack locals are laid out in reverse declaration order.
   When values must be read in one order (a script's arguments, say) but the original's slots follow another, declare
   the locals without initializers in the slot order and assign them in the read order: `script_command.c`'s
-  `StaScriptCommand_PokemonMove` matched with `mask; frames; wait; pokeSys; x; y; z;` declared and the arguments read as
+  `StaScriptCommand_PokemonMove` matched with `mask; frames; wait; pokemonSystem; x; y; z;` declared and the arguments read as
   `mask, frames, x, y, z, wait`, and `StaScriptCommand_LightFollow` with the three system pointers declared before the
   offsets they are read after.
 - A local initializer inside a loop is copied from `.rodata` once, before the loop, into a compiler temporary at the
@@ -946,7 +946,7 @@ Same code, other `sp` offsets or frame size.
   or into an `s16`, `int` or `s32` local anywhere, it is the converted copy in `r7`, after `play`, 10 bytes off.
   A narrow local passed in the loop to a wider parameter gets the same copy, and two copies can hide each other:
   `battle/client/client.c`'s `CheckTrainerHintMessage` compared a `u8 count` with its `u32` counter and passed a `u16 trainerId` to
-  `TrainerMsg_CheckExists`'s `int trainerId` in the hint loop. The two copies took the two slots at the bottom of the
+  `TrainerMessage_CheckExists`'s `int trainerId` in the hint loop. The two copies took the two slots at the bottom of the
   frame, swapped against the original's, and changing either type alone only changed which pair was swapped (a
   `u32 trainerId` stays a copy too). With `u32 count` and `int trainerId` both are named locals, slotted from the top
   of the frame in declaration order, and the function matches with every local at function scope and `trainerId`
@@ -990,7 +990,7 @@ Same code, other `sp` offsets or frame size.
 - In a chained assignment, `a = b = f();`, MWCC treats `a` as its own copy of `b`, and a spilled `a` takes the lowest
   slot instead of its declared one. `StatusRecover_UseItem` needs `status = f(); newStatus = status;`.
   A local assigned with a ternary is spilled among the compiler's temporaries too, in the lowest slot by first
-  assignment, where `x = a; if (c) { x = b; }` keeps its declared slot: `pml/pml_multi_cell_sprite.c`'s `MCSSSys_Draw` keeps `ortho` in the
+  assignment, where `x = a; if (c) { x = b; }` keeps its declared slot: `pml/pml_multi_cell_sprite.c`'s `MultiCellSpriteSystem_Draw` keeps `ortho` in the
   lowest slot, below its saved sine and cosine, with `ortho = system->ortho ? system->mcss[i]->ortho : FALSE;`, which
   no declaration order did. A local returned through a ternary, `return c ? -1 : count;`, shares its slot with the
   ternary's temporary in the same way, where `if (c) { count = -1; } return count;` keeps the declared slot: NitroSDK's
@@ -1021,7 +1021,7 @@ Same code, other `sp` offsets or frame size.
   nested loop with, and in the original that slot is the lowest: both loops count with `i`, the inner one with `j`.
   A separate `side` for the outer loop took the highest slot instead.
 - A NULL check written on a field, `if (bgs[bg].screen != NULL) { void *screen = bgs[bg].screen; ... }`, gives
-  different stack slots from the same check on a local loaded before it, as `GFL_BGSysLoadScrCore` shows.
+  different stack slots from the same check on a local loaded before it, as `GFL_BGSystemLoadScriptCore` shows.
 - MWCC reuses a field it has loaded, across the 64-bit multiply helpers, so a value that the original keeps on the
   stack between `piece->home.x - piece->pos.x` and `piece->pos.x = piece->home.x` is MWCC's own copy, not a local.
   Writing it as a local changes which stack slots everything gets.
@@ -1166,12 +1166,12 @@ Same code, other `sp` offsets or frame size.
   `0x19 << 22` and `2 << 16` apart, and matches as `(u8 *)G2_GetOBJCharPtr() + 0x20000` but not as
   `(u8 *)HW_OBJ_VRAM + 0x20000` in a local.
 - A `u64` argument whose high word is 0 keeps that zero in a stack slot of its own, where a `u32` zero is folded into
-  a constant. Two such slots in `app/mystery_gift/mystery_gift_pokemon.c` show that `PokeParty_CreatePkm` takes its trainer ID and PID
+  a constant. Two such slots in `app/mystery_gift/mystery_gift_pokemon.c` show that `PokemonParty_CreatePkm` takes its trainer ID and PID
   as `u64`s.
 - A `u64` parameter after three `u32`s is split between `r3` and the first stack word, with no alignment to a register
   pair. Arguments passed in pairs such as `(x, 0)` or `(0, -1)`, a constant -1 stored last, and a callee that saves
   `r3` and its first stack argument to adjacent slots are the signs, as `pml/pml_trainer_tool.c`'s `TrainerUtil_LoadParty` shows
-  for `PokeParty_CreatePkm`.
+  for `PokemonParty_CreatePkm`.
 - Structs passed by value go in registers and on the stack. Code that copies a struct to the stack and passes its
   address takes a pointer to a local copy. A struct local keeps its stack slot even when it only passes through, so a
   frame larger than the locals explain holds one: Guard Spec.'s effect in `battle/server/server_flow_sub.c` stores
@@ -1388,7 +1388,7 @@ Same code, other `sp` offsets or frame size.
 - `x = a; x -= b;` loads `a` first, where `x = a - b` loads `b` first: `arc_tool.c`'s `GFL_ArcSystemInitArcHandle` reads
   the file's end before its start as `size = end; size -= start;`.
 - The stores of a struct-filling function can come out in the reverse of the source's order: `tcb.c`'s
-  `GFL_TCBMgrCreate` stores its computed pointers last only when the source sets them first. Sweep the orders.
+  `GFL_TCBManagerCreate` stores its computed pointers last only when the source sets them first. Sweep the orders.
 - A pointer field read twice through a struct is reloaded after a store between; a block-local copy is read once
   before the first field read: `battle/battle_main.c`'s `BattleMain_CommExchangeSyncData` writes
   `BtlSetup *setup = mainModule->setup;` before its two stores.
@@ -1453,7 +1453,7 @@ Same code, other `sp` offsets or frame size.
   `VecFx32 *trans = &sBBCmd.trans;`; a pointer to the whole object is folded back into anchored stores, and
   `T *const p = &obj` keeps the pointer but loads it at the declaration.
 - MWCC keeps a load and a store through pointers that may alias in source order. A field the original loads before
-  a store is read into a local in a statement before it: `gfl/g3d/g3d_system.c`'s `GFL_G3DAnmCreate` reads
+  a store is read into a local in a statement before it: `gfl/g3d/g3d_system.c`'s `GFL_G3DAnimCreate` reads
   `resource->data` before storing `resource` in the animation, and `field/event/event_proc_link.c`'s `FieldAppCall_CreatePokemonStatusParam`
   loads the party and the trainer data into locals before storing either, where reading a stored field back for a
   call gives load, store, load, store. libfx's `MTX_Concat33`, `MTX_Concat43` and `MTX_Concat44` load a column of `b`
@@ -1467,7 +1467,7 @@ Same code, other `sp` offsets or frame size.
   with `t0` first, the registers of the first products swap (14 and 16 bytes).
 - A field read in an `if`'s condition and again in its body is a global common subexpression, loaded into a
   temporary ahead of the condition's other loads: `battle/view/view_multi_cell_sprite.c`'s move end callbacks, `if (task->seq ==
-  task->work->moveSeq[task->pos]) { task->work->moveTasks &= BtlvEffect_PosBit(task->pos) ^ 0xffffffff; }`, load
+  task->work->moveSequence[task->pos]) { task->work->moveTasks &= BattleViewEffect_PositionBit(task->pos) ^ 0xffffffff; }`, load
   `pos` before `work`. When one of the reads goes through another pointer expression (a `static inline` given the
   address of a nested struct that holds the field, a cast, even to the pointer's own type, or a `void *` alias), or
   under `#pragma opt_common_subs off`, the condition loads in tree order, `work` first, and the back end still hands
@@ -1543,7 +1543,7 @@ Same instructions, scheduled in another order.
   same change fixed the register allocation of the loop in `field/camera/camera_scene_area.c` that calls them. A `void *` parameter
   copied to a typed local needs the `const` on the `void *` itself: `field/event/event_proc_link.c`'s `FieldAppCall_CreateMailParam`
   and `script_evo` matched once `FieldProcLink`'s `createParam` and every callback in its table took
-  `const void *previousParam`, while `const PokeListParam *partyParam = previousParam;` alone did nothing. Through a wrapper
+  `const void *previousParam`, while `const PokemonListParam *partyParam = previousParam;` alone did nothing. Through a wrapper
   whose whole body is a `static inline`, only the wrapper's own parameter counts: `CreateMysteryGiftPokemon` matched with
   `const MysteryGift *gift`, though `Mystery_CreateGiftPokemon`, which it returns, already took one. Since `const`
   shows in the code, check it along a caller's chain before deciding that a caller and its callee disagree:
@@ -1678,7 +1678,7 @@ Same instructions, scheduled in another order.
   is shared like `&g`: those two functions keep `&sPrintSys.renderer` in `r4` until it initializes a local.
 - A local array's element is never loaded again after a call, even once the array's address has been passed to
   another function, so an element loaded both before and after a call (`ldr r1, [r6, r7]` around
-  `bl BtlvEffect_GetGauge`) was read through a pointer. `move_effect/move_effect_battle_view_effect_vm.c`'s `BattleViewEffectVM_CommandGauge` matches with
+  `bl BattleViewEffect_GetGauge`) was read through a pointer. `move_effect/move_effect_battle_view_effect_vm.c`'s `BattleViewEffectVM_CommandGauge` matches with
   `pos = &positions[i];` set in its loop and read twice; MWCC then gathers `&positions` into `r6` at entry, ahead of
   the parameter spill, as with the static table above. A function-scope `int *pos = positions;` gives the reload too,
   but is set after the spill and takes over the array's other uses, such as a call argument the original builds
@@ -1735,7 +1735,7 @@ Same instructions, scheduled in another order.
   either way, built in `r1` when the statement follows the call and in `r0` when it precedes it.
 - A field of a local struct that a call fills is loaded before the next call only when the source reads it there: the
   Pokédex forms page copies `targetX = target.x;` between `PokedexDetailForm_GetSpritePositionF32(..., &target)` and
-  `MCSS_GetPosition`.
+  `MultiCellSprite_GetPosition`.
 - A call nested in another call's arguments is made after the other arguments' addresses are computed. When the
   original makes the inner call first, its result was put in a local: the summary screen's ribbon list writes
   `y = PokemonStatusRibbon_GetRowY(ribbon, i); PokemonStatusOam_SetPosition(ribbon->rows[i].oam, ROW_X, y);`.
@@ -1754,12 +1754,12 @@ Same instructions, scheduled in another order.
   computed in order (233 bytes differ), and computes its `HEAPID_TAIL(work->heapId)` argument before an earlier
   argument's `getUINarcIdx()` call, as a getter gives; a small test with the same getters computes them in order.
 - An argument that is loaded before a call among the arguments, such as a print queue loaded before
-  `BmpWin_GetBitmap(...)` in the same call, was passed to an inlined helper that makes the call, like
+  `BmpWindow_GetBitmap(...)` in the same call, was passed to an inlined helper that makes the call, like
   `PrintWindow_Print`. A block-scoped local set from the field before the call does the same: bmp_menu.c's
   `BmpMenu_PrintOptions` loads the queue first because its loop body declares `PrintQueue *queue` and a `u8 y`.
   save_error.c's `displayLightBlueErrorWindow` reads `chars->size` before calling `G2_GetBG1CharPtr()` only
   through NitroSDK's `MI_CpuCopy16` inline over `MIi_CpuCopy16`, as overlay 181's copies of the game's name and
-  introduction load their destination before `GFL_StrBufGetStringPtr(name)` (mb_parent_sys.c's
+  introduction load their destination before `GFL_StringBufGetStringPtr(name)` (mb_parent_sys.c's
   `MBParent_SetupGameInfo`, mb_parent_dataconv_sys.c's `MBDataConv_CreateRegistry`). The same goes for a field
   read before a call that could change it, such as a `MI_CpuFill8` of the struct that holds it: pdwacc_disp.c reads
   the heap ID before clearing its palette cycle only as the argument of a `static inline` helper that clears the
@@ -1773,7 +1773,7 @@ Same instructions, scheduled in another order.
   position only with `putPosition = count + 30; PokemonIconMoveDataMake(syswk, syswk->pos, putPosition);`.
 - A parameter passed on the stack is loaded at the function's entry, along with the register parameters, unless it is
   an `int` or `s32`, which is loaded where it is first used. `StartMenu_DrawFrame` takes its BG as a `u8`, as
-  `GFL_BGSysFillScrArea` does.
+  `GFL_BGSystemFillScriptArea` does.
   This isn't the whole rule: `battle/facility/facility_tool.c`'s `SetupTrialHouseBattle` loads its count at entry, as the
   original does, only as an `int`, the type its callees take, and at its uses as a `u32`. Whether the parameter's
   type matches its uses' counts too: `communication/xtransceiver/comm/comm_talk.c`'s `XtransceiverCommTalk_DrawWaveLine` passes its `color` stack parameter on to
@@ -1791,7 +1791,7 @@ Same instructions, scheduled in another order.
   few uses of its own: the shared load is its conversion to a wider type, so the callees there take a `u32`. In
   bmp_menu.c's `BmpMenu_AddEx`, `BmpCursor_Create` and `BmpCursor_LoadBitmap` narrow their heap ID with shifts, so they take
   `u32 heapId`. When reloads look like register allocation, read the callees' asm before reordering statements.
-- NitroSDK's inline functions take enums, such as `GXBGColorMode`, and the BG system's `GFL_BGSysCreateBG` only loads
+- NitroSDK's inline functions take enums, such as `GXBGColorMode`, and the BG system's `GFL_BGSystemCreateBG` only loads
   every argument of `G2_SetBG0Control` before shifting any with enum parameters. `nitro/gx.h` keeps the SDK's types for
   this reason.
 - Where `FX_Mul`'s sign extensions go depends on the statements. In `EvolutionDemoPieces_Init`, squaring `dy` before
@@ -1799,8 +1799,8 @@ Same instructions, scheduled in another order.
   the sum written as a `static inline` function, `distanceXZ = SquaredLengthXZ(dx, dz);`, puts that extension before the
   sum's multiplies. The same sum written in place, in any statement order, cast or split, does not.
 - A plain argument loaded before another argument that is a call was in a local: mystery_util.c's
-  `MysteryTextWindowCopy_Apply` loads `copy->bitmaps[i]` before calling `BmpWin_GetBitmap` only with
-  `GFLBitmap *bitmap = copy->bitmaps[i]; GFL_BitmapCopy(bitmap, BmpWin_GetBitmap(...));`, where the call written in
+  `MysteryTextWindowCopy_Apply` loads `copy->bitmaps[i]` before calling `BmpWindow_GetBitmap` only with
+  `GFLBitmap *bitmap = copy->bitmaps[i]; GFL_BitmapCopy(bitmap, BmpWindow_GetBitmap(...));`, where the call written in
   place of the local is evaluated first.
 - An argument for an inlined function that MWCC copies into its one use, where the original computes it at the
   inline's entry and spills it, was a local of the caller: `mystery.c`'s `MysteryEffect_Init` sets
@@ -1866,9 +1866,9 @@ Same instructions, scheduled in another order.
   by `i << 3`. When the two accesses are reads merged into one load, -O4 propagates that address back into the load
   in a later pass (level 3 does not), index first with the offset in the access (`adds r0, r1, r0; ldr r1, [r0, #4]`),
   so the shape survives only where the address keeps a second use. That is a read-modify-write (`f[i].b += v`, or
-  `list->table[i].f--` through a loaded base, as in `system/ui/ui_bg_window_frame.c`'s `BGWinFrame_MoveStep` and `gfl/heap/heap_system.c`'s
+  `list->table[i].f--` through a loaded base, as in `system/ui/ui_bg_window_frame.c`'s `BGWindowFrame_MoveStep` and `gfl/heap/heap_system.c`'s
   `GFL_HeapAllocateCore`), two stores to one element, a read and a copy into the element (`system/save_data/save_data_pokestar.c`'s
-  `PokewoodSave_UpdateRecord` reads `save->records[movie].score` and then copies a record into `save->records[movie]`, both from
+  `PokestarSave_UpdateRecord` reads `save->records[movie].score` and then copies a record into `save->records[movie]`, both from
   one `save + 0x28`, and tests `hasRecord` and sets it from one `save + 0x38`, while `isNewRecord`, set once, indexes
   first), or a store in the other arm of the `if` whose condition reads
   it: overlay 143's `MonolithPower_Equip` reads the array member `screen->state->equipped[slot]` in its condition and
@@ -2034,8 +2034,8 @@ Same instructions, scheduled in another order.
   `channel = (channel == 0) ? 1 : channel << 1;` narrows once after the merge, which multiboot's `changeScanChannel`
   (`mb_wm.c`) needed.
 - A member's address kept in a callee-saved register from an early store to a later call's argument, where ours
-  recomputes it: `battle/view/view_multi_cell_sprite.c`'s `BtlvMcss_Transform` needed a pointer local declared at the top but assigned just
-  before the call, `MCSSLoadInfo *dst; ... dst = &work->entries[index].info; MCSS_Reload(..., dst);`. Initializing
+  recomputes it: `battle/view/view_multi_cell_sprite.c`'s `BattleViewMultiCellSprite_Transform` needed a pointer local declared at the top but assigned just
+  before the call, `MultiCellSpriteLoadInfo *dst; ... dst = &work->entries[index].info; MultiCellSprite_Reload(..., dst);`. Initializing
   `dst` at its declaration gives the base in the right register but adds a `mov ip, r0` spill, and passing the
   expression straight to the call drops the CSE entirely.
 - A trailing `mov r1, #0` after a 32-bit result is a function returning `u64`: DWC's `DivWords` (`crypt.c`) returns
@@ -2055,7 +2055,7 @@ Same instructions, scheduled in another order.
   for each code, and `vct_encode_adpcm_16` and `vct_encode_adpcm_32` reach the original's size with the same change. A `u8 code`
   returned as `u8` has nothing to narrow, and each function comes out short by those `and`s.
 - `&p[i].field` computes `p + i * size + offset`, and `&p->array[i].field` computes `(p + offset) + i * size` with
-  an extra `mov`, so the order shows where an array starts: `field/event/event_battle_subway.c`'s `EventBSubwayLeaderMsg_Create` reads a
+  an extra `mov`, so the order shows where an array starts: `field/event/event_battle_subway.c`'s `EventBSubwayLeaderMessage_Create` reads a
   leader's message at 0x18 of each 0x22-byte entry of an array at offset 0, not in entries of an array at 0x18.
 - A small fixed-size copy the original wrote as a hand `ldrb`/`strb` loop, rather than calling `memcpy`, only keeps
   that shape when the loop runs over its own `const u8 *`/`u8 *` locals; written directly over the function's raw
@@ -2081,8 +2081,8 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
 - `p->stack[p->num - 1]` with the array a direct member of `*p` subtracts 1 and loads from the array's offset
   (`subs; lsls; ldr [r0, #0x4c]`), while the same index into an array inside a nested struct folds the `- 1` into the
   offset (`lsls; ldr [r0, #0x48]`). The Battle Recorder's `BattleRecorderProcSystem_Pop` has the folded load with
-  `p_wk->stack_number` a member of the work itself, as its asserts name it: it matches as the pointer sum
-  `*(p_wk->stack + p_wk->stack_number - 1)`, which the next bullet explains.
+  `p_work->stack_number` a member of the work itself, as its asserts name it: it matches as the pointer sum
+  `*(p_work->stack + p_work->stack_number - 1)`, which the next bullet explains.
 - A pointer sum and an index are not the same to MWCC. `*(p + i + k)` computes `p + i` once, loads the first element
   as `[p, i]` and the next ones at immediate offsets from it (`[r, #k]`), and with a constant table it folds a `- 1`
   into the table's literal address; `p[i + k]` adds the constant to the index first. Some twenty functions match only
@@ -2120,8 +2120,8 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   such adds, where `field = field + value` adds the `int` as it is. The phrase input's `EasyChatInputViewEdit_ScrollWait` adds its
   step to two scroll fields the second way.
 - An argument narrowed by a `u16` parameter is narrowed again at each call, and only hoisted out of a loop, while a
-  `(u16)` cast is computed once and reused: `EasyChatInputViewEdit_ScrollWait` matched only once `ClActor_SetSurfacePosAxis` and
-  `ClActor_GetSurfacePosAxis` took their surface as `u16`.
+  `(u16)` cast is computed once and reused: `EasyChatInputViewEdit_ScrollWait` matched only once `CellActor_SetSurfacePositionAxis` and
+  `CellActor_GetSurfacePositionAxis` took their surface as `u16`.
 - A signed halving kept apart from its narrowing ahead of a loop (`asrs r0, r0, #1; lsls r0, r0, #0x10; asrs r2, r0,
   #0x10`), where MWCC gives `lsls r0, r0, #0xf; asrs r4, r0, #0x10`, is a value the loop body computes through a narrow
   local and the loop-invariant pass hoists. The fold is a tree rewrite before code generation, and it carries a
@@ -2132,7 +2132,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   the cosine local before the loop, or `FX_CosIdx` read inside the rate's expression all fold again.
 - After `a = b;`, a test of `b` reuses the register just stored and a test of `a` loads `a` again. The phrase
   select's `EasyChatSelect_SetupList` writes `wk->lineCount = wk->sentenceCount; if (wk->sentenceCount < 20)`, and its
-  `EasyChatSelect_SetupScreen` tests `wk->pos` after `wk->prevPos = wk->pos;`.
+  `EasyChatSelect_SetupScreen` tests `wk->pos` after `wk->previousPosition = wk->pos;`.
 - `field--` and `field++` load the field again before the subtraction, even right after comparing it, where
   `field = field - 1` reuses the register: the phrase input's `EasyChatInput_SentenceKey` moves its edit position the
   second way.
@@ -2205,7 +2205,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
 - A signed compare (`bge`) of a parameter that callers pass as a `u8` without narrowing means the parameter is an
   `int`: palanm.c's `MaskPalettes(int buffer, ...)`.
 - A signed compare (`bge`) of a `u32` function result means it was stored in an `int` local: `pml/pml_trainer_tool.c`'s
-  `TrainerMsg_Load` keeps `GFL_ArcSysGetDataLength`'s result in an `int` and compares it with an `int` trainer ID.
+  `TrainerMessage_Load` keeps `GFL_ArcSystemGetDataLength`'s result in an `int` and compares it with an `int` trainer ID.
 - A `u16` narrowing followed by an `s16` one (`lsl #16; lsr #16; lsl #16; asr #16`) is a value returned by a `u16`
   inline helper and passed to an `s16` parameter, as bmp_menulist.c's `RowY` is in `BmpMenuList_EraseCursor`.
 - A 4-bit color field masked with `& 0x1f` before it is shifted into a print color (`lsl #27; lsr #17` for the text
@@ -2235,7 +2235,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `Season_GetRealTime`.
 - MWCC keeps the grouping written in an address offset: `raw + (i * 0x180 + 0xc00)` and `raw + i * 0x180 + 0xc00`
   compile differently, and a bracketed `((personality & 0xf) - 8)` is kept as its own term where the bare `- 8` is
-  folded into the constant beside it (`pml/pml_pokemon_graphic.c`'s `PokeGra_CellCharsToImage` and `PokemonGraphic_DrawSpindaSpots`).
+  folded into the constant beside it (`pml/pml_pokemon_graphic.c`'s `PokemonGraphic_CellCharsToImage` and `PokemonGraphic_DrawSpindaSpots`).
 - An `if` whose condition is an assignment with `|=`, `if (texBanks |= GX_VRAM_C)`, keeps the `orr` and tests its
   result, which `|` would fold away: `system/ui/ui_screen_texture.c`'s bank switch, where the test is always true.
 - A bit field is loaded at its container's width, never narrowed to `ldrb` even for a field inside one byte, and is
@@ -2244,7 +2244,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   shifted or masked down to one byte is loaded whole too: `flags >> 8` is `ldrh; asrs #8; beq`, `flags & 0xff00` an
   `ldrh` and a `tst` of the built mask, and `flags & 0xff` `ldrh; lsls #0x18; lsrs #0x18`. So a lone `lsls rX, rX,
   #n` between an `ldrb` and its `beq` is a doubling in the source, `x * 2`, `x << 1` or `x + x`, where a plain byte
-  test, through any type (`_Bool` included), cast or inline, is `cmp r0, #0`: `move_effect/move_effect_battle_view_effect.c`'s `BtlvEffect_Init`
+  test, through any type (`_Bool` included), cast or inline, is `cmp r0, #0`: `move_effect/move_effect_battle_view_effect.c`'s `BattleViewEffect_Init`
   tests its background's seasonal flag with `ldrb r0, [r0, #1]; lsls r0, r0, #1; beq`, the only such test in either
   binary, written `seasonal * 2`. The doubling can also be an address: MWCC folds `&a[x] != a` (or `a + x == a`) to
   `x * sizeof(*a) != 0` and drops the base, whatever it is, so over 2-byte elements the test is the same
@@ -2354,7 +2354,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `u8 buf[sizeof(MessageFileHeader)]` and `MessageFileHeader *header`, and assigns `header = (MessageFileHeader *)buf;` just before
   the call that first takes it. Assigned at its declaration, the `add` is hoisted above an earlier call.
   A saved base shared by several stack locals does not establish a raw source buffer: `field/effect/effect_phenomenon.c`'s matched
-  `IsPositionOccupiedByActorAny` keeps `sp + 0xc`, its `index` slot, in `r7` and reads its ordinary `GridPos pos` at
+  `IsPositionOccupiedByActorAny` keeps `sp + 0xc`, its `index` slot, in `r7` and reads its ordinary `GridPosition pos` at
   `sp + 0x14` through `r7 + 8`, `r7 + 0xa` and `r7 + 0xc`.
 - The initializer's stores happen at the declaration, so an array cleared by an initializer after some calls is
   declared in an inner block opened there: the forms page's `BOOL hasSex[3] = { FALSE, FALSE, FALSE };` follows the
@@ -2380,7 +2380,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   address written elsewhere. When the original computes an address a second time for another call, the first call
   takes a `const` pointer, as `GymElecFade_IsActive` does. The callee can be in another file: `pml/pml_pokemon_party.c`'s
   `copyPkmIntoPartyBlk` forms an element's address twice, in two shapes (`(base + 8) + off` for a call and
-  `(base + off) + 8` for a struct copy), only once `pml/pml_pokemon_tool.c`'s `PokeParty_GetParam` takes a `const PartyPkm *`.
+  `(base + off) + 8` for a struct copy), only once `pml/pml_pokemon_tool.c`'s `PokemonParty_GetParam` takes a `const PartyPkm *`.
   A field loaded in an inline that takes a `const` pointer is not shared either: `gfl/text/text_message_data.c`'s
   `GFL_MessageDataPreloadFull` loads `msgData->header` again in its `else` after `GFL_MessageDataGetLangOffset`, which takes a
   `const MsgData *`, read it. The same holds for a `static inline` that takes a `const` pointer from a caller whose
@@ -2449,8 +2449,8 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   built in a `u16` local with `|=` and then returned has no final narrowing pair, where a returned `int` expression does
   (`ssp_exifdec.c`'s byte readers). The battle server's command queue reads its halfwords and words the same way,
   `*(que->buffer + que->readPtr + 1)` loading at `#9` from `que + readPtr` (`battle/server/server_command.c`).
-  `BattleRecorderProcSystem_Pop` similarly needs `*(p_wk->stack + p_wk->stack_number - 1)` to fold `- 1` into the load offset;
-  `p_wk->stack[p_wk->stack_number - 1]` emits an extra subtraction. A ternary that stores
+  `BattleRecorderProcSystem_Pop` similarly needs `*(p_work->stack + p_work->stack_number - 1)` to fold `- 1` into the load offset;
+  `p_work->stack[p_work->stack_number - 1]` emits an extra subtraction. A ternary that stores
   to a static is a select (`bhi`); the original's `bls; b` is an `if`/`else` with a store in each branch.
 - Advancing a pointer-like offset with `x += 0xc` lets MWCC fold the 0xc into every later offset from it; writing
   `pos = x + 0xc` and reading through `pos` keeps the `add` (`ssp_exifdec.c`'s IFD loop).
@@ -2519,12 +2519,12 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `((u32 *)charData->rawData)[...]` in its middle loop, and the original keeps a second slot holding `charData` with
   `->rawData` loaded once per outer pass. A `tiles` local set in the outer loop drops that slot.
 - `for (j = 0, base = 0; ...)` zeroes `j` first; `base = 0;` before `for (j = 0; ...)` zeroes `base` first
-  (`PMSWord_FromMessage`).
+  (`EasyChatWord_FromMessage`).
 
 - `x |= c` reloads the field and its pointer, while `x = x | c` reuses the value just tested: infowin.c's
-  `InfoWin_Update` sets a flag with `flags = flags | 4`.
+  `InfoWindow_Update` sets a flag with `flags = flags | 4`.
 - Clearing a bit of a `u16` field with a pool literal of 0x0000efff is `& (0xffff ^ bit)`; `& ~bit` gives 0xffffefff,
-  which only shows in the pool bytes (`InfoWin_Update`).
+  which only shows in the pool bytes (`InfoWindow_Update`).
 - An index masked with `lsl #24; lsr #22` at its use is a `BOOL` passed through a `u8` parameter of an inline
   (`InfoWindow_GetSignalColors(u8 on)`).
 - An `and` before an inline's table load in some inlined copies and not in others is a mask written in those calls'
@@ -2547,18 +2547,18 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   higher up, whose value is shifted into place (`lsl #0x1c; lsr #0x18`), the mask folds into the shifts. A doubled
   `and` with the field's width before an insert is a mask in the source.
 - Loads still move above stores to other known offsets of the same pointer: in `GameCommSystem_Main`,
-  `comm->work = NULL; comm->commNo = 0; cb = comm->exitCallback;` reads the callback first, and only that source order
+  `comm->work = NULL; comm->commNumber = 0; cb = comm->exitCallback;` reads the callback first, and only that source order
   gives the original's registers.
 - A struct is copied by its type's alignment: one of `u8` fields bytewise, a union with a `u16` by `ldrh`/`strh`
   while its fields stay byte-accessed (game_beacon.c's `GameBeaconTime`).
 - One load of a global serving a store and a following address comes from taking the address into a local before the
   store (`GameBeacon *beacon = &GameBeaconSys->mine.beacon;` in `GameBeaconSystem_SetGameData`).
 - `x == n` compiled as `sub; bne` is `x - n == 0`; `return (*p)++` and an increment followed by `return *p - 1`
-  differ (`GameBeaconSystem_GetRecentEntry`, `GameBeaconSys_GetNextNew`).
+  differ (`GameBeaconSystem_GetRecentEntry`, `GameBeaconSystem_GetNextNew`).
 - A `u16` parameter is spilled at entry before the other parameters are moved, a `u32` one after them. A caller's
   `u16` narrowing can come from its own `u16` local rather than the parameter type (`GameCommSystem_LogPlayers`).
   The width of a spilled index parameter also schedules its multiply, with no narrowing anywhere to show it:
-  `field/event/event_battle_subway.c`'s `EventBSubwayTrainerMsg_Create` builds the size of `bsw->trainers[index]`
+  `field/event/event_battle_subway.c`'s `EventBSubwayTrainerMessage_Create` builds the size of `bsw->trainers[index]`
   (`movs r1, #0xe8; adds r1, #0x38`) after its event data's field stores with `u16 index`, under every order of the
   stores, and ahead of them with `int index` (or `u32`), which matches once the stores are in the original's order.
 
@@ -2569,7 +2569,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `const RailDataHandle *data`. Four of the file's readers of the same data need the `const` to match. Neither
   the `const` nor the order alone gives it: 6 and 14 bytes off.
 - A range test `subs; subs; cmp; bhi` is an unsigned difference in the source, `x - left <= right - left` on `u32`
-  values; MWCC doesn't fold `x >= left && x <= right` into it (`AppTaskMenuWin_IsTouched`).
+  values; MWCC doesn't fold `x >= left && x <= right` into it (`AppTaskMenuWindow_IsTouched`).
 - Two range tests joined by a bitwise `&` each build a 0/1 (`cmp; bhs; movs rN, #1; b; movs rN, #0`) and combine them
   with `ands`, and the second test runs even when the first fails. `&&` instead zeroes one result register up front
   and branches past the second test. Game Freak's touch hit tests are written this way: `name_input.c`'s
@@ -2644,9 +2644,9 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `WifiBattleMatchSystem_AllocPlayers` has `adds r2, #0xd4` before `movs r1, #0` only with
 
       static inline void MemClear(void *dest, u32 size) { MI_CpuFill8(dest, 0, size); }
-      MemClear(sys->player, sizeof(WifiBattleMatchPlayer) + PokeParty_GetSaveDataSize());
+      MemClear(sys->player, sizeof(WifiBattleMatchPlayer) + PokemonParty_GetSaveDataSize());
 
-  written directly as `MI_CpuFill8(sys->player, 0, sizeof(...) + PokeParty_GetSaveDataSize())` the zero comes first.
+  written directly as `MI_CpuFill8(sys->player, 0, sizeof(...) + PokemonParty_GetSaveDataSize())` the zero comes first.
   (Scheduling section; a candidate for a shared inline in `gfl/gfl_gf_standard.h`.)
 - In `if ((u8)f() != engine->criteria->color)` MWCC loads `engine->criteria` before the call and keeps it in a saved
   register. Where the original loads the pointer after the call, the call's result was in a local first: the Pokédex
@@ -2667,7 +2667,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
 - A narrow argument passed to a parameter that is a `long` gets a conversion that changes the caller's scheduling or
   stack slots: when a caller differs only around a call, check the callee's parameter type. Five did so after the
   switch to the SDK's types, each matching with an `int` or `unsigned int` parameter: `InfinityDungeon_GetTrainerSlot`'s
-  `room`, `MusPokeDraw_GetEquipPos`'s `pos`, `BtlvMcss_PlayCry`'s `speed`, `PutCommandArgs`'s `format` and
+  `room`, `MusicalPokemonDraw_GetEquipPosition`'s `pos`, `BattleViewMultiCellSprite_PlayCry`'s `speed`, `PutCommandArgs`'s `format` and
   `StartMenu_SetItemPalette`'s `item`.
 - Whether a field read through a pointer parameter, `*(T *)&p->m`, is passed as `adds; ldr` or as one folded `ldr [p,
   #off]` depends on how many references `p` has: a `(void)p;` statement counts as one and flips it. That makes it a
@@ -2702,7 +2702,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   constant assigned in both arms of an `if`/`else` is written first in each arm (`frameBG = 2;` / `= 6;` in the two
   card `Create` functions), positions computed one from the next are a variable each
   (`count2X = right - width; middleX = count2X - width;` in `PrintCounts`, not a running `x -= width`), and an
-  element stored and read back (`list->windows[i] = BmpWin_CreateDynamic(...); window = list->windows[i];`) computes
+  element stored and read back (`list->windows[i] = BmpWindow_CreateDynamic(...); window = list->windows[i];`) computes
   its address before the call.
 - An index narrowed twice where one narrowing is expected adds a base that is zero: `u8 actor = ACTOR_CAR + car;`
   with `ACTOR_CAR` 0 folds the addition but keeps the second narrowing. Seven functions of the roller coaster
@@ -2775,11 +2775,11 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   each return of a function on its own.
 - `if (a == b) { return FALSE; } return TRUE;` is folded into `a != b`, which branches with `beq` to the `FALSE`
   return whatever the spelling. The original's `bne` to the `TRUE` return comes from a flag: `field/script/script_command_stadium.c`'s
-  `IsReturnLocationNonLeaguePokeCen` matches with both calls in locals, `isLeague` set in an `if`/`else` from their
+  `IsReturnLocationNonLeaguePokemonCen` matches with both calls in locals, `isLeague` set in an `if`/`else` from their
   comparison, and `if (isLeague) { return FALSE; } return TRUE;`.
 - A range check that adds the 16-bit negated constant (`adds r0, #0xc004`, narrowing, `cmp r0, #3`, `bhi`) is an
   `||` chain of `==` tests of consecutive constants; a written `(u16)(x - C) <= n` subtracts instead.
-  `gfl/g3d/g3d_billboard_actor.c`'s `BillboardActorSys_GetActorLastCmd` tests the last animation command this way, and `pml_item.c`'s
+  `gfl/g3d/g3d_billboard_actor.c`'s `BillboardActorSystem_GetActorLastCommand` tests the last animation command this way, and `pml_item.c`'s
   `PML_ItemIsNotSpecialMonsball` its nine balls, with `0xfe14` from the literal pool and `cmp #8; bls`, where
   `item < ITEM_FAST_BALL || item > ITEM_PARK_BALL` builds the constant with `movs`/`lsls` and compares twice. Even a
   written `(u16)(x + 0xfffe) <= 1`, which gives the same adds, can allocate the function's registers differently:
@@ -2815,7 +2815,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
 - A `cond ? 0 : 1` whose 0 the original takes from an existing register and whose 1 from a register it keeps 1 in
   throughout (`bne; adds r4, r5`, where `int` arms give `beq; adds r5, r4`) also has enum constants for both arms:
   `move_effect/move_effect_battle_view_effect_vm.c`'s `BattleViewEffectVM_GetDefenderPositions` stores
-  `(wk->attacker & 1) ? BTLV_MCSS_POS_SINGLE_PLAYER : BTLV_MCSS_POS_SINGLE_ENEMY` into its `int` array. One enum arm,
+  `(wk->attacker & 1) ? BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_SINGLE_PLAYER : BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_SINGLE_ENEMY` into its `int` array. One enum arm,
   a cast of the whole ternary, or the condition inverted stays 5 bytes off. A 0/1 argument laid out 0 first after a
   `bne` is the same: `wcm_dsi.c`'s `func_0276a0ac` passes `x == WCM_OPTION_POWER_ACTIVE ? NWM_POWERMODE_ACTIVE :
   NWM_POWERMODE_STANDARD`, where `? 0 : 1`, `? FALSE : TRUE`, `!=` and casts all give `beq` and the 1 first.
@@ -2967,7 +2967,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
 - A `b` to a `b`, where the original branches straight to the shared code, is a call written after an inner
   `if`/`else` that the original has in each branch. MWCC merges the copies with the later one but the jump
   from the first branch then targets the end of the second: the summary screen's `PokemonStatusSkill_HandleForgetKeys`
-  matches with `GFL_SndSEPlay(SEQ_SE_DECIDE1);` at the end of both branches of its `move == MOVE_NONE` test. The same
+  matches with `GFL_SoundSEPlay(SEQ_SE_DECIDE1);` at the end of both branches of its `move == MOVE_NONE` test. The same
   call written once after a chain of arms reloads a spilled argument from its slot at the join (`ldr r0, [sp, #0x18]`)
   where the original passes it straight from `r0`, since each merged copy is in the block that computed it.
   `communication/xtransceiver/comm/comm_camera.c`'s `XtransceiverCommCamera_Draw` flushes the picture it picked with `DC_FlushRange` at the end of all five arms
@@ -2996,7 +2996,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
 - Assigning both of two values in every branch (`start = 16; end = 0;`) lets MWCC build -16 from the register holding
   0 (`WipeBright_Init`); zero-initialized locals or a ternary don't.
 - A constant argument loaded in both arms of an `if`/`else` (`movs r3, #0x3c` in each) was assigned to a local in each
-  branch, even when the value is the same: `field_sound.c`'s `FieldSnd_ChangeZoneBGM` matches with `fadeOutFrames =
+  branch, even when the value is the same: `field_sound.c`'s `FieldSound_ChangeZoneBGM` matches with `fadeOutFrames =
   60` set beside `fadeInFrames` in both branches, where `60` written once at the call is 2 bytes short.
 
 - When the original puts an `if`'s then-block after the else path, write the condition negated with the bodies
@@ -3029,7 +3029,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   inner `if`/`else` and the code after it is written in both outer arms: the label on that `bl` stops the merge.
   `app/config/config_panel.c`'s `ConfigPanelAppBar_Main` plays its sound with an inner
   `if (button == BUTTON_QUIT) { cancel } else { decide }` and has `update = TRUE; appBar->decided = TRUE;` at the end
-  of both arms of the outer `if`, and likewise `AppTaskMenuWin_SetActive(wins[button ^ 1], FALSE)` at the end of
+  of both arms of the outer `if`, and likewise `AppTaskMenuWindow_SetActive(wins[button ^ 1], FALSE)` at the end of
   both arms of `if (appBar->decided)`, which gives the `1` a register shared with the arm's `TRUE`.
 - Within one block MWCC builds a constant above the store of a call's result. A call's result stored before the
   constant (`bl FX_Inv; str r0, [sp, #0x44]; movs r5, #0`), which `#pragma scheduling off` doesn't change, marks a block
@@ -3087,7 +3087,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
 - A flag built as `bne; movs #0; b; movs #1; str [sp]` is an enum-typed local set with a ternary; every plain 0/1
   spelling folds to the mirrored `beq` layout. Which of a function's two flags is the enum can differ between
   siblings: in the Pokédex entry's `PokedexInfo_InitTypeIcons` the enum (`CellActorDrawType`, our name) feeds the resource
-  loaders and a `u32` zero-plus-`if` flag feeds `ClActor_Create`, and in `PokedexInfo_ShowTypesInGameLanguage`,
+  loaders and a `u32` zero-plus-`if` flag feeds `CellActor_Create`, and in `PokedexInfo_ShowTypesInGameLanguage`,
   `PokedexInfo_ShowTypesInLanguage` and `PokedexInfo_LoadFootprint` it is the other way round. All four were 4 bytes
   long or 29 bytes off before.
 - A dead second conditional branch on the same flags is a redundant test in the source: the live competition's
@@ -3148,7 +3148,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   the base of both its `damage` and `speed` arrays) after the comparison's `BattleRandom` call unless `j` is
   `unsigned long`; with it, global CSE keeps that address from the comparison in a saved register across the call
   and into the swap (`#pragma opt_common_subs off` makes both spellings the same size).
-  `field/event/event_data_system.c`'s `CalcWarpTransferAddend` needs `long index`: compared with a
+  `field/event/event_data_system.c`'s `CalculationWarpTransferAddend` needs `long index`: compared with a
   `long`, its `u16` stack parameter `span` is loaded again from its slot for the clamp (`add r0, sp, #0x10; ldrh r0,
   [r0]; cmp r5, r0`), while `span - width` and `span - 1` share one load; with `s32 index` the comparison uses that
   load's register too (`cmp r5, r2`) and the function is 4 bytes short.
@@ -3265,7 +3265,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
 - A loop that walks a pointer parameter (`for (; options->text != END; options++)`) reuses the test's load in the
   body. When the original loads the field again at the top of the body, the loop walks a local cursor set from the
   parameter instead (`for (option = options; option->text != END; option++)`), as bmp_menuwork.c's
-  `ListMenuCore_FreeStrBufs` and `ListMenuCore_GetFirstFreeIndex` do.
+  `ListMenuCore_FreeStringBufs` and `ListMenuCore_GetFirstFreeIndex` do.
 - A bound written as `i <= N - 1` is computed once into a register before the loop and tested with `ble`, where
   `i < N` reloads `N` from the literal pool and tests with `blt`. The bag's Free Space list compacts its entries with
   `for (i = 0; i <= BAG_ITEM_LIST_SLOTS - 1; i++)` in `bag_item.c`'s `BagItemList_Compact`.
@@ -3321,11 +3321,11 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `NELEMS(table)`, whose `sizeof` makes the comparison unsigned; the enum's own bound gives `bge`. `system/save_data/save_data_symbol.c`'s
   `getKindOfSlot` loops `for (i = SYMBOL_KIND_KEEP_LARGE; i < NELEMS(sSlotRanges); i++)`.
 - A loop over an array of small structs read through by-value inline getters matches only when each getter takes
-  `learnset[i]` itself: `pml/pml_pokemon_tool.c`'s learnset loops (`PML_UtilPkmSetDefaultMoves`, `PokeParty_LearnNextLevelMove`)
+  `learnset[i]` itself: `pml/pml_pokemon_tool.c`'s learnset loops (`PML_UtilPkmSetDefaultMoves`, `PokemonParty_LearnNextLevelMove`)
   lose the copy the original makes for `GetMove` when the element is first put in an `entry` local. A plain local
   passed by value keeps its stack copy only when the inline reads a field other than the one at offset 0, while an
   element, `Get(learnset[i])`, is copied for each call, and once more into the preheader of an inner loop that
-  passes it. Many copies of one element, as the eight of `move_tutor.c`'s `PokeParty_GetRememberableMoves`, mean
+  passes it. Many copies of one element, as the eight of `move_tutor.c`'s `PokemonParty_GetRememberableMoves`, mean
   every accessor took the element; that function also writes its two searches out, with
   `LearnsetEntry_GetMove(learnset[i])` compared inside each loop.
 - A loop entered with a `b` to its test and reloading its bound on each pass, where every plain comparison is
@@ -3415,10 +3415,10 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   those optimizations off as above, but a store to the member itself (`task->work = work`) leaves them on. Overlay 168's
   `battle/view/view_multi_cell_sprite.c` has the case. Its end callbacks `BattleViewMultiCellSprite_MoveTaskEnd_Circle` and `_Shake`, which only read through
   `task->work`, load `work` before `pos`, as under `#pragma opt_common_subs off` (Instruction order: "is a global common
-  subexpression"), with the attribute on `work` in `BtlvMcssCircle` and `BtlvMcssShake` written either way.
-  `BtlvMcss_MoveCircle` and `BtlvMcss_Shake`, which fill the tasks and store `work`, match only with it before the type.
+  subexpression"), with the attribute on `work` in `BattleViewMultiCellSpriteCircle` and `BattleViewMultiCellSpriteShake` written either way.
+  `BattleViewMultiCellSprite_MoveCircle` and `BattleViewMultiCellSprite_Shake`, which fill the tasks and store `work`, match only with it before the type.
   Values 1, 2 and 4 give the same code; 8 and more grow the structs past the sizes they allocate. On `pos` or `seq`
-  instead, the end callbacks match and `BattleViewMultiCellSprite_MoveTask_Circle`, `_Shake`, `BtlvMcss_MoveCircle` and `BtlvMcss_Shake`
+  instead, the end callbacks match and `BattleViewMultiCellSprite_MoveTask_Circle`, `_Shake`, `BattleViewMultiCellSprite_MoveCircle` and `BattleViewMultiCellSprite_Shake`
   break; on a member of `BtlvMcss`, the sibling `BattleViewMultiCellSprite_MoveTaskEnd_Position` breaks too, since it reads the same
   members. The tasks are allocated, so nothing in the ROM shows the alignment: the header says it is a guess.
 - A `for` loop whose body begins with another loop is not rotated either, in ARM and Thumb code: it is entered with a
@@ -3496,7 +3496,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `NetCommonDownload_DownloadFileList` and `_DownloadFile` came out at 0x384 and 0x294 bytes with the returns, and at
   the original's 0x2e0 and 0x22c with `break`.
 - A switch whose cases each set every argument of one call after it, as `research_top.c`'s button highlights set the
-  BG, position, size and palette for `GFL_BGSysSetScrPaletteNo`, has each argument in a variable: the cases keep only
+  BG, position, size and palette for `GFL_BGSystemSetScriptPaletteNumber`, has each argument in a variable: the cases keep only
   the values that differ, and the values they share are set once at the merged end, in registers. Writing only the
   differing value as a variable leaves the others as constants at the call, and a call in each case is merged
   differently.
@@ -3575,10 +3575,10 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
 
   ```c
   case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_PRINT_WAIT:
-      p_wk->waitIcon = WaitIcon_Create(...);
-      PrintWindow_Print(...); p_wk->state = ...; break;
+      p_work->waitIcon = WaitIcon_Create(...);
+      PrintWindow_Print(...); p_work->state = ...; break;
   case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_PRINT:
-      PrintWindow_Print(...); p_wk->state = ...; break;
+      PrintWindow_Print(...); p_work->state = ...; break;
   ```
 
   and not with `case PRINT_WAIT: ...; /* falls */ case PRINT:` (which points the table straight at the block), nor
@@ -3650,8 +3650,8 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   to `f32`, by a cast or as a float operand, calls `_ffltu`, although it promotes to signed `int` in integer
   arithmetic: `communication/xtransceiver/comm/comm_game.c`'s `XtransceiverCommGame_FindTouchedTarget` scales by `(f32)width / height` with the hit size in `int`
   locals. Two header inlines that differ only in the function they call hide the same way: `gfl/graphics/graphics_bmp_window.h`'s
-  `BmpWin_Transfer` and `BmpWin_TransferNow` compile alike except for `GFL_BGSysQueueScrLoad` against
-  `GFL_BGSysLoadScr`, and `communication/xtransceiver/comm/comm_game.c`'s `XtransceiverCommGame_DrawTimeBar` ends with `BmpWin_TransferNow`. Compare the built
+  `BmpWindow_Transfer` and `BmpWindow_TransferNow` compile alike except for `GFL_BGSystemQueueScriptLoad` against
+  `GFL_BGSystemLoadScript`, and `communication/xtransceiver/comm/comm_game.c`'s `XtransceiverCommGame_DrawTimeBar` ends with `BmpWindow_TransferNow`. Compare the built
   overlay in
   `build/<version>/build` with the original to find it.
 - A 64-bit division calls `_ll_udiv` when either operand is unsigned, and `_ll_sdiv`
@@ -4110,7 +4110,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   declared after the scenes' resource lists, and its cube data only with the vertices declared before the texture coordinates.
 - A "no declaration order works" result is worthless until the object list is complete, since a forgotten object makes
   the prediction silently wrong: `battle/view/view_input.c`'s layout was called unreachable until the list also counted every
-  function-local initializer (down to an 8-byte `ClActorSetup` local) and the tables referenced only by other tables;
+  function-local initializer (down to an 8-byte `CellActorSetup` local) and the tables referenced only by other tables;
   with those in the list a top-of-file permutation matches. `rodata_order.py --from-object FILE.o` lists every data
   object a compile produced so none is dropped (for a file in `config/deadstrip.toml`, from the unstripped object,
   which it takes in place of the build's), and `rodata_order.py ... --check FILE.o` fails loudly when the model
@@ -4198,8 +4198,8 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   no `.bss` left, where a 4-byte initialized static adds its word to the shared `.data`.
 - Initialized `.data` statics join the same heapsort as the `.rodata` local initializers, though they land in
   another section, so their declaration order can reorder the locals' tables. `wifi/login/login_display.c`'s sixteen 32-byte
-  `BGSetup` locals came out in the original's order only with the 48-byte `BGSysVRAMConfig` declared before the
-  16-byte `BGSysLCDConfig`; no order of the locals themselves did it. Give `rodata_order.py` the file's other statics
+  `BGSetup` locals came out in the original's order only with the 48-byte `BGSystemVRAMConfig` declared before the
+  16-byte `BGSystemLCDConfig`; no order of the locals themselves did it. Give `rodata_order.py` the file's other statics
   too (`V:48 L:16 B0:32@ ...`).
 - Small objects that come after a larger one in the same file, out of size order, may be rows of one array: the PC
   box's `app/box/box_ui.c` has seven cursor tables after a 540-byte one, and they are `sTrayCursorData[3][47]`, three rows
@@ -4232,7 +4232,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `field/menu/menu.c`'s four BG setups likewise belong to its background-loading function: placing all four there keeps
   the unused 32-byte setup among the three live templates and reproduces the full data layout in both ROMs.
 - Such a static can sit anywhere in the shared section, sorted by its size, and its function shows what it is.
-  Overlay 165's `app/party_list/party_list_system.c` has 16 zero bytes that nothing reads after its 16-byte `BGSysLCDConfig`. They are read
+  Overlay 165's `app/party_list/party_list_system.c` has 16 zero bytes that nothing reads after its 16-byte `BGSystemLCDConfig`. They are read
   as `static const GXRgb sEdgeColors[8]` in `PokemonList_Init3D`, which turns edge marking on but never loads a table.
   The type and name are a guess (a `u32[4]` gives the same ROM), backed by overlay 207's `app/pokemon_status/pokemon_status_system.c`, whose 3D
   setup has the same cameras, a 16-byte `sPokemonStatusEdgeColors` and the LCD config in its `.rodata`. With the cameras
@@ -4571,7 +4571,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   game, a `?:` argument that is two calls, or a missing `case 0: break;`, each read as an allocation difference.
 - When the order of instructions differs and no source change moves it, try `tools/decomp/permuter_setup.py`, which
   prepares a function for [decomp-permuter](https://github.com/simonlindholm/decomp-permuter). Its result can point to
-  a plain change: `GFL_BGSysAllocChar`'s registers only matched with its tile size, a `u8` from a call, in an `int`.
+  a plain change: `GFL_BGSystemAllocChar`'s registers only matched with its tile size, a `u8` from a call, in an `int`.
 
 - A TwlSDK function that resists respellings can be in the shape of cybervisi0n/libntr's reconstruction, which keeps
   the SDK's inlines and blocks: six of the LTD autoload's matched once rebuilt so, in our own names. `mi_ndma.c`'s

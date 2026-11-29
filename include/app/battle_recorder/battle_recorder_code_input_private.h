@@ -126,8 +126,8 @@ struct BattleRecorderCodeInputWork {
     int smallEnd;
     ArcTool *arc;
     CellActorUnit *unit;
-    u32 plttRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_COUNT];
-    u32 charRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_COUNT];
+    u32 plttResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_COUNT];
+    u32 charResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_COUNT];
     u32 padding278[BATTLE_RECORDER_CODE_INPUT_RESOURCE_COUNT];
     u32 cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_COUNT];
     u32 padding290;

@@ -16,7 +16,7 @@ struct CursorMove {
     BOOL bOnlyShowsCursor;
     u8 hideOnTouch;
     u8 pos;
-    u8 prevPos;
+    u8 previousPosition;
     // The position to go back to along a CURSOR_MOVE_LINK_RETURN link, or CURSOR_MOVE_NO_LINK
     u8 returnPosition;
     // A bit per position, set while it is enabled
@@ -44,7 +44,7 @@ CursorMove *CursorMove_Create(const CursorMoveData *data, const CursorMoveCallba
     cursor->cursorVisible = cursorVisible;
     cursor->bOnlyShowsCursor = FALSE;
     cursor->pos = pos;
-    cursor->prevPos = CURSOR_MOVE_NO_LINK;
+    cursor->previousPosition = CURSOR_MOVE_NO_LINK;
     cursor->returnPosition = CURSOR_MOVE_NO_LINK;
     cursor->enabled[0] = 0xffffffff;
     cursor->enabled[1] = 0xffffffff;
@@ -165,14 +165,14 @@ static int CursorMove_Touch(CursorMove *cursor, int *pos) {
         if (GFL_HIDGetTouchPressedRect(rects) != TOUCH_RECT_NONE) {
             touched = TRUE;
             if (CursorMove_IsPositionEnabled(cursor->enabled, i) == TRUE) {
-                cursor->prevPos = cursor->pos;
+                cursor->previousPosition = cursor->pos;
                 cursor->pos = i;
                 if (cursor->cursorVisible == TRUE && cursor->hideOnTouch == TRUE) {
                     cursor->cursorVisible = FALSE;
-                    cursor->callbacks->cursorOff(cursor->work, cursor->pos, cursor->prevPos);
+                    cursor->callbacks->cursorOff(cursor->work, cursor->pos, cursor->previousPosition);
                 }
-                cursor->callbacks->touch(cursor->work, cursor->pos, cursor->prevPos);
-                cursor->prevPos = CURSOR_MOVE_NO_LINK;
+                cursor->callbacks->touch(cursor->work, cursor->pos, cursor->previousPosition);
+                cursor->previousPosition = CURSOR_MOVE_NO_LINK;
                 cursor->returnPosition = CURSOR_MOVE_NO_LINK;
                 *pos = i;
                 GCTX_HIDSetUsingTouch(TRUE);
@@ -206,9 +206,9 @@ static u8 CursorMoveData_GetLink(const CursorMoveData *data, u8 pos, u8 dir) {
 static int CursorMove_ShowCursor(CursorMove *cursor) {
     GCTX_HIDSetUsingTouch(FALSE);
     cursor->cursorVisible = TRUE;
-    cursor->prevPos = CURSOR_MOVE_NO_LINK;
+    cursor->previousPosition = CURSOR_MOVE_NO_LINK;
     cursor->returnPosition = CURSOR_MOVE_NO_LINK;
-    cursor->callbacks->cursorOn(cursor->work, cursor->pos, cursor->prevPos);
+    cursor->callbacks->cursorOn(cursor->work, cursor->pos, cursor->previousPosition);
     return CURSOR_MOVE_CURSOR_ON;
 }
 
@@ -264,9 +264,9 @@ static int CursorMove_Move(CursorMove *cursor, u8 dir, u8 next) {
         } else {
             cursor->returnPosition = CURSOR_MOVE_NO_LINK;
         }
-        cursor->prevPos = cursor->pos;
+        cursor->previousPosition = cursor->pos;
         cursor->pos = next;
-        cursor->callbacks->move(cursor->work, cursor->pos, cursor->prevPos);
+        cursor->callbacks->move(cursor->work, cursor->pos, cursor->previousPosition);
         return CURSOR_MOVE_MOVED;
     }
 
@@ -285,13 +285,13 @@ static int CursorMove_Move(CursorMove *cursor, u8 dir, u8 next) {
     return CURSOR_MOVE_NONE;
 }
 
-u8 CursorMove_GetPos(CursorMove *cursor) {
+u8 CursorMove_GetPosition(CursorMove *cursor) {
     return cursor->pos;
 }
 
-void CursorMove_SetPos(CursorMove *cursor, u8 pos) {
+void CursorMove_SetPosition(CursorMove *cursor, u8 pos) {
     cursor->pos = pos;
-    cursor->prevPos = CURSOR_MOVE_NO_LINK;
+    cursor->previousPosition = CURSOR_MOVE_NO_LINK;
     cursor->returnPosition = CURSOR_MOVE_NO_LINK;
 }
 
@@ -302,7 +302,7 @@ BOOL CursorMove_IsCursorVisible(CursorMove *cursor) {
 void CursorMove_SetCursorVisible(CursorMove *cursor, BOOL visible) {
     cursor->cursorVisible = visible;
     if (visible == TRUE) {
-        cursor->prevPos = CURSOR_MOVE_NO_LINK;
+        cursor->previousPosition = CURSOR_MOVE_NO_LINK;
         cursor->returnPosition = CURSOR_MOVE_NO_LINK;
         cursor->callbacks->cursorOn(cursor->work, cursor->pos, -1);
     } else {
@@ -310,13 +310,13 @@ void CursorMove_SetCursorVisible(CursorMove *cursor, BOOL visible) {
     }
 }
 
-void CursorMove_DisablePos(CursorMove *cursor, u32 pos) {
+void CursorMove_DisablePosition(CursorMove *cursor, u32 pos) {
     if (cursor->enabled[pos / 32] & (1 << (pos % 32))) {
         cursor->enabled[pos / 32] &= (0xffffffff ^ (1 << (pos % 32)));
     }
 }
 
-void CursorMove_EnablePos(CursorMove *cursor, u32 pos) {
+void CursorMove_EnablePosition(CursorMove *cursor, u32 pos) {
     if (!(cursor->enabled[pos / 32] & (1 << (pos % 32)))) {
         cursor->enabled[pos / 32] ^= (1 << (pos % 32));
     }

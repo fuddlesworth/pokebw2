@@ -12,7 +12,7 @@
 
 BOOL ScriptCommand_TrialHouse_TrialHouseWorkInit(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    TrialHouseWork **workPtr = GetTrialHouseWkPPtr(GSYS_GetGameData(gsys));
+    TrialHouseWork **workPtr = GetTrialHouseWorkPPtr(GSYS_GetGameData(gsys));
 
     if (*workPtr == NULL) {
         *workPtr = CreateTrialHouseWork(gsys);
@@ -23,7 +23,7 @@ BOOL ScriptCommand_TrialHouse_TrialHouseWorkInit(VM *vm, FieldScriptEnv *env) {
 BOOL ScriptCommand_TrialHouse_TrialHouseWorkDelete(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
-    TrialHouseWorkDelete(gsys, GetTrialHouseWkPPtr(GSYS_GetGameData(gsys)));
+    TrialHouseWorkDelete(gsys, GetTrialHouseWorkPPtr(GSYS_GetGameData(gsys)));
     return FALSE;
 }
 
@@ -31,7 +31,7 @@ BOOL ScriptCommand_TrialHouse_TrialHousePrepareParty(VM *vm, FieldScriptEnv *env
     TrialHouseWork **workPtr;
 
     FieldScriptEnv_GetScriptWork(env);
-    workPtr = GetTrialHouseWkPPtr(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
+    workPtr = GetTrialHouseWorkPPtr(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
     TrialHouse_SetBattleMode(*workPtr, ScriptReadAny(vm, env));
     return FALSE;
 }
@@ -39,7 +39,7 @@ BOOL ScriptCommand_TrialHouse_TrialHousePrepareParty(VM *vm, FieldScriptEnv *env
 BOOL ScriptCommand_TrialHouse_TrialHouseCallTeamSelect(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    TrialHouseWork **workPtr = GetTrialHouseWkPPtr(GSYS_GetGameData(gsys));
+    TrialHouseWork **workPtr = GetTrialHouseWorkPPtr(GSYS_GetGameData(gsys));
     u16 mode = ScriptReadAny(vm, env);
     u16 battleBox = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
@@ -56,7 +56,7 @@ BOOL ScriptCommand_TrialHouse_TrialHouseSetTrainer(VM *vm, FieldScriptEnv *env) 
 
     FieldScriptEnv_GetScriptWork(env);
     gsys = FieldScriptEnv_GetGameSystem(env);
-    workPtr = GetTrialHouseWkPPtr(GSYS_GetGameData(gsys));
+    workPtr = GetTrialHouseWorkPPtr(GSYS_GetGameData(gsys));
     mode = ScriptReadAny(vm, env);
     result = ScriptReadVar(vm, env);
     *result = TrialHouse_LoadTrainer(gsys, *workPtr, mode);
@@ -66,7 +66,7 @@ BOOL ScriptCommand_TrialHouse_TrialHouseSetTrainer(VM *vm, FieldScriptEnv *env) 
 BOOL ScriptCommand_TrialHouse_TrialHouseMessageDisplay(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    TrialHouseWork **workPtr = GetTrialHouseWkPPtr(GSYS_GetGameData(gsys));
+    TrialHouseWork **workPtr = GetTrialHouseWorkPPtr(GSYS_GetGameData(gsys));
     u16 index = ScriptReadAny(vm, env);
     u16 actorId = ScriptReadAny(vm, env);
 
@@ -78,7 +78,7 @@ BOOL ScriptCommand_TrialHouse_TrialHouseStartBattle(VM *vm, FieldScriptEnv *env)
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
-    ScriptWork_CallEvent(work, CallTrialHouseBattle(gsys, *GetTrialHouseWkPPtr(GSYS_GetGameData(gsys))));
+    ScriptWork_CallEvent(work, CallTrialHouseBattle(gsys, *GetTrialHouseWorkPPtr(GSYS_GetGameData(gsys))));
     return TRUE;
 }
 
@@ -86,7 +86,7 @@ BOOL ScriptCommand_TrialHouse_TrialHouseSetDownloadMode(VM *vm, FieldScriptEnv *
     TrialHouseWork **workPtr;
 
     FieldScriptEnv_GetScriptWork(env);
-    workPtr = GetTrialHouseWkPPtr(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
+    workPtr = GetTrialHouseWorkPPtr(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
     TrialHouse_SetSelectionFlag(*workPtr, ScriptReadAny(vm, env));
     return FALSE;
 }
@@ -116,7 +116,7 @@ BOOL ScriptCommand_TrialHouse_TrialHouseGetBattleTestRank(VM *vm, FieldScriptEnv
 BOOL ScriptCommand_TrialHouse_TrialHouseDownloadExamination(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    TrialHouseWork **workPtr = GetTrialHouseWkPPtr(GSYS_GetGameData(gsys));
+    TrialHouseWork **workPtr = GetTrialHouseWorkPPtr(GSYS_GetGameData(gsys));
 
     ScriptWork_CallEvent(work, TrialHouse_CreateDeliveryTask(gsys, *workPtr, ScriptReadVar(vm, env)));
     return TRUE;
@@ -130,7 +130,7 @@ BOOL ScriptCommand_TrialHouse_TrialHouseCalculationPointsStars(VM *vm, FieldScri
 
     FieldScriptEnv_GetScriptWork(env);
     gsys = FieldScriptEnv_GetGameSystem(env);
-    workPtr = GetTrialHouseWkPPtr(GSYS_GetGameData(gsys));
+    workPtr = GetTrialHouseWorkPPtr(GSYS_GetGameData(gsys));
     rank = ScriptReadVar(vm, env);
     points = ScriptReadVar(vm, env);
     TrialHouseCalculationPointScore(gsys, *workPtr, rank, points);
@@ -144,7 +144,7 @@ BOOL ScriptCommand_TrialHouse_TrialHouseGetExaminationType(VM *vm, FieldScriptEn
 
     FieldScriptEnv_GetScriptWork(env);
     gsys = FieldScriptEnv_GetGameSystem(env);
-    workPtr = GetTrialHouseWkPPtr(GSYS_GetGameData(gsys));
+    workPtr = GetTrialHouseWorkPPtr(GSYS_GetGameData(gsys));
     result = ScriptReadVar(vm, env);
     *result = TrialHouse_GetDeliveryState(gsys, *workPtr);
     return FALSE;
@@ -153,7 +153,7 @@ BOOL ScriptCommand_TrialHouse_TrialHouseGetExaminationType(VM *vm, FieldScriptEn
 BOOL ScriptCommand_TrialHouse_TrialHouseSaveData(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    TrialHouseWork **workPtr = GetTrialHouseWkPPtr(GSYS_GetGameData(gsys));
+    TrialHouseWork **workPtr = GetTrialHouseWorkPPtr(GSYS_GetGameData(gsys));
 
     ScriptWork_CallEvent(work, TrialHouse_CreateSaveTask(gsys, *workPtr, ScriptReadAny(vm, env)));
     return TRUE;
@@ -165,7 +165,7 @@ BOOL ScriptCommand_TrialHouse_TrialHouseCallResults(VM *vm, FieldScriptEnv *env)
     u16 downloaded;
     u16 playJingle;
 
-    GetTrialHouseWkPPtr(GSYS_GetGameData(gsys));
+    GetTrialHouseWorkPPtr(GSYS_GetGameData(gsys));
     downloaded = ScriptReadAny(vm, env);
     playJingle = ScriptReadAny(vm, env);
     ScriptWork_CallEvent(work, CallTrialHouseResults(gsys, downloaded, playJingle));

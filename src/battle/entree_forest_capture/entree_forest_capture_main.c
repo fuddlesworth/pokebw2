@@ -116,14 +116,14 @@ static const TouchRect sButtonRects[3] = {
     { 152, 192, 88, 168 },
     { TOUCH_RECT_END, 0, 0, 0 },
 };
-static const BtlvInputButtonSet sButtonSet = { sButtonRects, sButtonFlags, sButtonFlashRows };
+static const BattleViewInputButtonSet sButtonSet = { sButtonRects, sButtonFlags, sButtonFlashRows };
 
 static const BtlvInputKeyStop sKeyStops[2] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 1, 0, KEY_CURSOR_NONE },
     { { 1, 1, 1, 1, -1, -1 }, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE },
 };
 
-static const ClActSysSetup sClActSysSetup = {
+static const CellActorSystemSetup sCellActorSystemSetup = {
     0, 0, 0, 512, 4, 124, 4, 124, 0, 56, 48, 48, 48, 16, 16,
 };
 
@@ -139,14 +139,14 @@ PdcMain *PdcMain_Create(PdcWork *pdc, HeapID heapId) {
     work->font2 = GFL_FontCreate(ARCID_FONT, 2, 0, FALSE, work->heapId);
     work->seq = 0;
     u16 trainerTypes[4] = { 0, 0, 0xffff, 0xffff };
-    setup = BtlvEffect_Create(0, 0, (const BtlFieldEnv *)PdcWork_GetFieldStatus(pdc), FALSE, trainerTypes, NULL, NULL,
-                              work->heapId);
-    BtlvEffect_Init(setup, work->font2, work->heapId);
+    setup = BattleViewEffect_Create(0, 0, (const BattleFieldEnv *)PdcWork_GetFieldStatus(pdc), FALSE, trainerTypes,
+                                    NULL, NULL, work->heapId);
+    BattleViewEffect_Init(setup, work->font2, work->heapId);
     GFL_HeapFree(setup);
     gameData = PdcWork_GetGameData(pdc);
-    work->input = BtlvInput_CreateSimple(gameData, 0, BtlvEffect_GetPaletteFade(), work->font, &work->keyCursorFlag,
-                                         work->heapId);
-    work->tcbManager = GFL_TCBExMgrCreate(heapId, heapId, 0x40, 0x80);
+    work->input = BattleViewInput_CreateSimple(gameData, 0, BattleViewEffect_GetPaletteFade(), work->font,
+                                               &work->keyCursorFlag, work->heapId);
+    work->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 0x40, 0x80);
     work->pkm = PdcWork_GetPkm(pdc);
     work->msg = PdcMessage_Create(work->font, &PdcWork_GetTrainerData(pdc)->config, work->tcbManager, work->heapId);
     work->bagCursor = BagCursor_Create(work->heapId);
@@ -155,9 +155,9 @@ PdcMain *PdcMain_Create(PdcWork *pdc, HeapID heapId) {
 }
 
 u32 PdcMain_Update(PdcMain *work) {
-    GFL_TCBExMgrUpdate(work->tcbManager);
-    BtlvEffect_Main();
-    BtlvInput_Update(work->input);
+    GFL_TCBExManagerUpdate(work->tcbManager);
+    BattleViewEffect_Main();
+    BattleViewInput_Update(work->input);
     if (work->proc != NULL) {
         return work->proc(work);
     }
@@ -165,10 +165,10 @@ u32 PdcMain_Update(PdcMain *work) {
 }
 
 void PdcMain_Free(PdcMain *work) {
-    GFL_TCBExMgrFree(work->tcbManager);
+    GFL_TCBExManagerFree(work->tcbManager);
     PdcMessage_Free(work->msg);
-    BtlvEffect_Exit();
-    BtlvInput_Delete(work->input);
+    BattleViewEffect_Exit();
+    BattleViewInput_Delete(work->input);
     GFL_FontFree(work->font);
     GFL_FontFree(work->font2);
     PdcMain_ExitGraphics();
@@ -181,9 +181,9 @@ static void PdcMain_SetProc(PdcMain *work, PdcMainProc proc) {
     work->proc = proc;
 }
 
-static const BGSysLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_3, GX_BG0_AS_3D };
+static const BGSystemLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_3, GX_BG0_AS_3D };
 // clang-format off
-static const BGSysVRAMConfig sVRAMConfig = {
+static const BGSystemVRAMConfig sVRAMConfig = {
     GX_VRAM_BG_128_D,  GX_VRAM_BGEXTPLTT_NONE, GX_VRAM_SUB_BG_128_C,  GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_64_E,  GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I, GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_01_AB, GX_VRAM_TEXPLTT_01_FG,  GX_OBJVRAMMODE_CHAR_1D_64K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -192,31 +192,31 @@ static const BGSysVRAMConfig sVRAMConfig = {
 // clang-format on
 
 static void PdcMain_InitGraphics(HeapID heapId) {
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
     GFL_TextRndInitColorIndexLUT();
-    GFL_BGSysSetVRAMBanks(&sVRAMConfig);
+    GFL_BGSystemSetVRAMBanks(&sVRAMConfig);
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
-    GFL_BGSysSetLCDConfig(&sLCDConfig);
-    GFL_G3DSysCreate(FALSE, 1, FALSE, 1, 0, heapId, NULL);
-    GFL_G3DSysSetSwapBufferParams(1, 0);
+    GFL_BGSystemSetLCDConfig(&sLCDConfig);
+    GFL_G3DSystemCreate(FALSE, 1, FALSE, 1, 0, heapId, NULL);
+    GFL_G3DSystemSetSwapBufferParams(1, 0);
     G3X_AlphaBlend(TRUE);
     G3X_EdgeMarking(FALSE);
     G3X_AntiAlias(TRUE);
     G3X_SetFog(FALSE, GX_FOGBLEND_COLOR_ALPHA, GX_FOGSLOPE_0x8000, 0);
     G2_SetBG0Priority(1);
-    ClActSys_Create(&sClActSysSetup, &sVRAMConfig, heapId);
-    GFL_BGSysSet3DBGPriority(1);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&sCellActorSystemSetup, &sVRAMConfig, heapId);
+    GFL_BGSystemSet3DBGPriority(1);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void PdcMain_ExitGraphics(void) {
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
-    ClActSys_Delete();
-    GFL_G3DSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
+    CellActorSystem_Delete();
+    GFL_G3DSystemFree();
 }
 
 // The Pokémon appears and the messages introduce it
@@ -228,33 +228,33 @@ static u32 PdcMain_ProcIntro(PdcMain *work) {
         break;
     case PDC_INTRO_WAIT_HIDE:
         if (PdcMessage_IsHideDone(work->msg)) {
-            BtlvEffect_AddPokemon(work->pkm, 1);
-            BtlvEffect_Start(PDC_EFFECT_APPEAR);
+            BattleViewEffect_AddPokemon(work->pkm, 1);
+            BattleViewEffect_Start(PDC_EFFECT_APPEAR);
             PdcMain_FadeIn(2);
             work->seq++;
         }
         break;
     case PDC_INTRO_WAIT_APPEAR:
-        if (!BtlvEffect_IsBusy()) {
+        if (!BattleViewEffect_IsBusy()) {
             PdcMessage_StartSawDream(work->msg, work->pdc);
             work->seq++;
         }
         break;
     case PDC_INTRO_WAIT_MESSAGE:
         if (PdcMessage_Step(work->msg)) {
-            BtlvEffect_AddGaugeByPkm(PdcWork_GetPokedex(work->pdc), PdcWork_GetPkm(work->pdc), 1);
+            BattleViewEffect_AddGaugeByPkm(PdcWork_GetPokedex(work->pdc), PdcWork_GetPkm(work->pdc), 1);
             PdcMessage_StartHide(work->msg);
             work->seq++;
         }
         break;
     case PDC_INTRO_WAIT_HIDE_GAUGE:
         if (PdcMessage_IsHideDone(work->msg)) {
-            BtlvEffect_Start(PDC_EFFECT_APPEAR_END);
+            BattleViewEffect_Start(PDC_EFFECT_APPEAR_END);
             work->seq++;
         }
         break;
     case PDC_INTRO_WAIT_ENTRANCE:
-        if (!BtlvEffect_IsBusy()) {
+        if (!BattleViewEffect_IsBusy()) {
             PdcMain_SetProc(work, PdcMain_ProcAsk);
         }
         break;
@@ -271,12 +271,12 @@ static u32 PdcMain_ProcAsk(PdcMain *work) {
         break;
     case PDC_ASK_WAIT_MESSAGE:
         if (PdcMessage_Step(work->msg)) {
-            BtlvInput_SetScreen(work->input, BATTLE_VIEW_INPUT_SCREEN_RECORDER_BUTTONS, NULL);
+            BattleViewInput_SetScreen(work->input, BATTLE_VIEW_INPUT_SCREEN_RECORDER_BUTTONS, NULL);
             work->seq++;
         }
         break;
     case PDC_ASK_WAIT_BUTTON: {
-        s32 button = BtlvInput_CheckInput(work->input, &sButtonSet, sKeyStops);
+        s32 button = BattleViewInput_CheckInput(work->input, &sButtonSet, sKeyStops);
 
         if (button != -1) {
             if (button != 0) {
@@ -344,33 +344,33 @@ static u32 PdcMain_ProcBag(PdcMain *work) {
         break;
     case PDC_BAG_WAIT_CALL:
         if (PdcMessage_Step(work->msg)) {
-            BtlvEffect_StartBallThrow(1, work->bag.item, 4, 1, 0);
+            BattleViewEffect_StartBallThrow(1, work->bag.item, 4, 1, 0);
             work->seq++;
         }
         break;
     case PDC_BAG_WAIT_THROW:
-        if (!BtlvEffect_IsBusy()) {
+        if (!BattleViewEffect_IsBusy()) {
             PdcMessage_StartJoinedParty(work->msg, work->pdc);
             work->seq++;
         }
         break;
     case PDC_BAG_WAIT_JOINED:
         if (PdcMessage_ConsumeFinished(work->msg)) {
-            GFL_SndBGMPlay(SEQ_ME_POKEGET, 0xffff);
+            GFL_SoundBGMPlay(SEQ_ME_POKEGET, 0xffff);
         }
         if (PdcMessage_Step(work->msg)) {
             work->seq++;
         }
         break;
     case PDC_BAG_WAIT_JINGLE:
-        if (!GFL_SndBGMIsPlaying()) {
-            BtlvEffect_Resume();
-            GFL_SndBGMPlay(SEQ_BGM_WIN1, 0xffff);
+        if (!GFL_SoundBGMIsPlaying()) {
+            BattleViewEffect_Resume();
+            GFL_SoundBGMPlay(SEQ_BGM_WIN1, 0xffff);
             work->seq++;
         }
         break;
     case PDC_BAG_WAIT_JINGLE_END:
-        if (!BtlvEffect_IsBusy()) {
+        if (!BattleViewEffect_IsBusy()) {
             work->timer = 80;
             work->seq++;
         }
@@ -385,7 +385,7 @@ static u32 PdcMain_ProcBag(PdcMain *work) {
         if (!GFL_FadeIsRunning()) {
             u16 ball = PML_ItemGetMonsBallID(work->bag.item);
 
-            PokeParty_SetParam(PdcWork_GetPkm(work->pdc), 0x98, ball);
+            PokemonParty_SetParam(PdcWork_GetPkm(work->pdc), 0x98, ball);
             return PDC_RESULT_CAUGHT;
         }
         break;
@@ -403,7 +403,7 @@ static u32 PdcMain_ProcLeave(PdcMain *work) {
     case PDC_LEAVE_WAIT_MESSAGE:
         if (PdcMessage_Step(work->msg)) {
             GFL_FadeSet(3, 0, 16, 2);
-            GFL_SndBGMFadeOut(8);
+            GFL_SoundBGMFadeOut(8);
             work->seq++;
         }
         break;

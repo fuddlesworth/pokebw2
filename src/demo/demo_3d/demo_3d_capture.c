@@ -48,7 +48,7 @@ void Demo3DCapture_Stop(Demo3DCapture *capture) {
 }
 
 Demo3DCapture *Demo3DCapture_Create(TCBExManager *manager, const Demo3DCaptureParam *param) {
-    TCBEx *task = GFL_TCBExMgrAddTask(manager, Demo3DCapture_Task, sizeof(Demo3DCapture), 5);
+    TCBEx *task = GFL_TCBExManagerAddTask(manager, Demo3DCapture_Task, sizeof(Demo3DCapture), 5);
     Demo3DCapture *capture = GFL_TCBExGetData(task);
 
     capture->param = *param;

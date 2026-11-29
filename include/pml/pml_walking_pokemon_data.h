@@ -6,17 +6,17 @@
 #include "struct_decls.h"
 
 // The field models of walking Pokémon (tpoke_data.c): which object code a species, sex and form use. Names from swan
-// (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except TPOKE_INDEX_NONE and WALKING_POKEMON_SEX_ANY
+// (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except WALKING_POKEMON_INDEX_NONE and WALKING_POKEMON_SEX_ANY
 
 // What GetFieldPokemonActorLUTIndex_ returns when no entry fits
-#define TPOKE_INDEX_NONE 0xFFFF
+#define WALKING_POKEMON_INDEX_NONE 0xFFFF
 
-TPokeData *LoadTPokeData(HeapID heapId);
-void FreeTPokeData(TPokeData *data);
+TPokeData *LoadWalkingPokemonData(HeapID heapId);
+void FreeWalkingPokemonData(TPokeData *data);
 // The object code of the entry that fits the Pokémon, or of entry 0 if none does
 u16 GetPokemonFieldOBJCODE(TPokeData *data, u16 species, u16 sex, u16 form);
 BOOL IsFieldPokemonSpriteHugeBillboard(GameData *unused, TPokeData *data, u16 species, u16 sex, u16 form);
-// The index of the entry that fits the Pokémon, or TPOKE_INDEX_NONE
+// The index of the entry that fits the Pokémon, or WALKING_POKEMON_INDEX_NONE
 int GetFieldPokemonActorLUTIndex_(const TPokeData *data, u16 species, u16 sex, u16 form);
 
 #endif // POKEBW2_PML_PML_WALKING_POKEMON_DATA_H

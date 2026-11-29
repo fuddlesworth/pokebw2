@@ -18,7 +18,7 @@
 #define OVERLAY_OV285 OVERLAY_ID(285)
 #define OVERLAY_OV287 OVERLAY_ID(287)
 
-// What the list is opened for (BPlistParam.mode, BtlvPokeListCmd.mode)
+// What the list is opened for (BattlePartyListParam.mode, BtlvPokeListCmd.mode)
 enum {
     // A Pokémon to switch in, from the action menu
     BATTLE_PARTY_LIST_MODE_SELECT,
@@ -29,12 +29,12 @@ enum {
     // The Pokémon to use an item on
     BATTLE_PARTY_LIST_MODE_ITEM,
     // The move to forget for a new one
-    BPLIST_MODE_FORGET_MOVE,
+    BATTLE_PARTY_LIST_MODE_FORGET_MOVE,
     // A Pokémon's moves
     BATTLE_PARTY_LIST_MODE_MOVE_INFO,
 };
 
-// No party slot, in BPlistParam's chosen
+// No party slot, in BattlePartyListParam's chosen
 #define BATTLE_PARTY_LIST_NONE 0xff
 
 // Pages shared by the task, tilemaps, text, sprites and cursor layouts.
@@ -217,7 +217,7 @@ typedef struct {
     // The slot of the move to forget, or 4 for none
     u8 slot;
     u8 done;
-} BPlistParam;
+} BattlePartyListParam;
 
 // A move of a BPlistPokemon
 struct BPlistMove {
@@ -232,18 +232,18 @@ struct BPlistMove {
 
 // One Pokémon as the list shows it
 struct BPlistPokemon {
-    PartyPkm *pkm; // 0x00  NULL for an empty slot
-    u16 species;   // 0x04  0 for an empty slot
-    u16 attack;    // 0x06
-    u16 defense;   // 0x08
-    u16 speed;     // 0x0a
-    u16 spAttack;  // 0x0c
-    u16 spDefense; // 0x0e
-    u16 hp;        // 0x10
-    u16 maxHp;     // 0x12
-    u8 type1;      // 0x14
-    u8 type2;      // 0x15
-    u8 level : 7;  // 0x16
+    PartyPkm *pkm;      // 0x00  NULL for an empty slot
+    u16 species;        // 0x04  0 for an empty slot
+    u16 attack;         // 0x06
+    u16 defense;        // 0x08
+    u16 speed;          // 0x0a
+    u16 specialAttack;  // 0x0c
+    u16 specialDefense; // 0x0e
+    u16 hp;             // 0x10
+    u16 maxHp;          // 0x12
+    u8 type1;           // 0x14
+    u8 type2;           // 0x15
+    u8 level : 7;       // 0x16
     u8 hideSex : 1;
     u8 sex : 3; // 0x17
     u8 status : 4;
@@ -271,11 +271,11 @@ enum {
 
 // The list's work, 0x2544 bytes, shared by the overlay's files
 struct BPlistWork {
-    BPlistParam *param;       // 0x0000
-    BPlistPokemon pokemon[6]; // 0x0004
-    u8 partyOrder[6];         // 0x01cc  the party slot at each list position
-    TCBExManager *tcbExMgr;   // 0x01d4
-    PaletteFade *paletteFade; // 0x01d8
+    BattlePartyListParam *param; // 0x0000
+    BPlistPokemon pokemon[6];    // 0x0004
+    u8 partyOrder[6];            // 0x01cc  the party slot at each list position
+    TCBExManager *tcbExMgr;      // 0x01d4
+    PaletteFade *paletteFade;    // 0x01d8
     // Screen pieces cut from the list's tilemaps, by button
     u16 plateScrn[2][4][16 * 6];   // 0x01dc  buttons 0-5: [source column][state]
     u16 moveButtonScrn[4][13 * 5]; // 0x07dc  buttons 8-11
@@ -296,7 +296,7 @@ struct BPlistWork {
     Font *smallFont;          // 0x1e9c
     MsgData *msgData;         // 0x1ea0
     WordSet *wordSet;         // 0x1ea4
-    StrBuf *strBuf;           // 0x1ea8
+    StrBuf *stringBuf;        // 0x1ea8
     PrintQueue *printQueue;   // 0x1eac
     PrintStream *printStream; // 0x1eb0
     BOOL streamAdvanced;      // 0x1eb4
@@ -305,7 +305,7 @@ struct BPlistWork {
         CellActor *actors[BATTLE_PARTY_LIST_ACTOR_MAX]; // 0x1ebc  all of them, created, hidden and freed as one
         struct {
             CellActor *itemIcons[7];        // 0x1ebc  by party slot, then one more for page 2
-            CellActor *pokeIcons[6];        // 0x1ed8
+            CellActor *pokemonIcons[6];     // 0x1ed8
             CellActor *statusIcons[6];      // 0x1ef0
             CellActor *hpBarActors[6];      // 0x1f08  the common HP-bar actors, one per party member
             CellActor *pokemonTypeIcons[4]; // 0x1f20  two pairs, by pokemonTypeIconBuf
@@ -325,7 +325,7 @@ struct BPlistWork {
     u8 pageChangeSequence : 4;  // 0x2177
     u8 infoWindowFramePending : 4;
     int seq;                 // 0x2178  the state, 0x21 ends
-    int nextSeq;             // 0x217c  taken once the button animation ends
+    int nextSequence;        // 0x217c  taken once the button animation ends
     u8 page;                 // 0x2180
     CursorMove *cursorMove;  // 0x2184
     BattleAppCursor *cursor; // 0x2188
@@ -339,19 +339,19 @@ struct BPlistWork {
     u8 swapPosition;         // 0x2498
     u8 swapAnimPosition[2];  // 0x2499
     u16 swaps[2][2];         // 0x249c  swapped position pairs, 0xff when empty
-    u32 charRes[26];         // 0x24a4
-    u32 plttRes[6];          // 0x250c
+    u32 charResource[26];    // 0x24a4
+    u32 plttResource[6];     // 0x250c
     u32 cellRes[6];          // 0x2524
     const u8 *flushList;     // 0x253c  window indices ending in 0xff
     BOOL initialized;        // 0x2540
 }; // 0x2544
 
-void BPlistMain_Start(BPlistParam *param);
+void BattlePartyListMain_Start(BattlePartyListParam *param);
 
 int BattlePartyListMain_CheckPosition(BPlistWork *work, int pos);
 int BattlePartyListMain_GetSwitchError(BPlistWork *work);
 BOOL BattlePartyListMain_IsPartnerSlot(BPlistWork *work, u32 idx);
 u8 BattlePartyListMain_GetPartySlot(BPlistWork *work, int pos); // the party slot at a list position
-BOOL BattlePartyListMain_PopSwap(BPlistWork *work, u8 *pos1, u8 *pos2, BOOL clear);
+BOOL BattlePartyListMain_PopSwap(BPlistWork *work, u8 *position1, u8 *pos2, BOOL clear);
 
 #endif // POKEBW2_BATTLE_SELECT_SELECT_PARTY_LIST_MAIN_H

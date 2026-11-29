@@ -250,24 +250,24 @@ static u32 PokemonDataMoveToTray(Box2SysWork *syswk, u32 tray, u32 pos, u32 dstT
 static void PokemonDataRangeMoveToTray(Box2SysWork *syswk, u32 tray, u32 pos, u32 dstTray);
 static void PokemonDataPartyMoveToTray(Box2SysWork *syswk, u32 pos, u32 dstTray);
 static void PokemonChangeForme(Box2SysWork *syswk, BoxPkm *pkm, u32 forme);
-static void PokemonFormChangeShaymin(Box2SysWork *syswk, u32 putPosition, u32 getPos, u32 tray);
+static void PokemonFormChangeShaymin(Box2SysWork *syswk, u32 putPosition, u32 getPosition, u32 tray);
 static void PokemonIconRangeMove(Box2SysWork *syswk, Box2PokemonMoveData *data, u32 cnt, unsigned int x, unsigned int y,
                                  unsigned int width);
 static BOOL Box2Main_VFunctionRangePokemonMove(Box2SysWork *syswk);
 static BOOL Box2Main_VFunctionGetPokemonMove(Box2SysWork *syswk);
 static BOOL Box2Main_VFunctionPokemonMoveParty(Box2SysWork *syswk);
 static BOOL Box2Main_IsEggFree(Box2SysWork *syswk, u32 pos, u32 tray);
-static BOOL Box2Main_PokemonMoveCheck(Box2SysWork *syswk, u32 getPos, u32 putPosition);
+static BOOL Box2Main_PokemonMoveCheck(Box2SysWork *syswk, u32 getPosition, u32 putPosition);
 static BOOL Box2Main_PartyOutCheck(Box2SysWork *syswk, u32 pos, u32 putPosition);
 static inline void PokemonIconMoveVector(Box2PokemonMoveData *data, s16 *x, s16 *y);
 static void PokemonIconMoveParamMake(Box2SysWork *syswk, Box2PokemonMoveData *data);
 static void PokemonIconChgParamMake(Box2SysWork *syswk, Box2PokemonMoveData *data);
 static void PokemonIconMoveSubParamMake(Box2SysWork *syswk, Box2PokemonMoveData *data);
 static BOOL Box2Main_RangeMailCheck(Box2SysWork *syswk, u32 index);
-static void PokemonIconChgDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosition);
-static BOOL PokemonIconMoveDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosition);
-static void PokemonIconPartyOutDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosition);
-static void PokemonIconPartyInDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosition);
+static void PokemonIconChgDataMake(Box2SysWork *syswk, u32 getPosition, u32 putPosition);
+static BOOL PokemonIconMoveDataMake(Box2SysWork *syswk, u32 getPosition, u32 putPosition);
+static void PokemonIconPartyOutDataMake(Box2SysWork *syswk, u32 getPosition, u32 putPosition);
+static void PokemonIconPartyInDataMake(Box2SysWork *syswk, u32 getPosition, u32 putPosition);
 static u32 Box2Main_GetPokemonMoveDest(Box2SysWork *syswk, u32 iconPosition);
 static void PokemonIconFreeDataMake(Box2SysWork *syswk, u32 pos);
 static void PokemonIconBufPositionChange(Box2SysWork *syswk, Box2PokemonMoveWork *work);
@@ -297,11 +297,11 @@ static u32 TrayPokemonPutAreaCheck(s16 x, s16 y);
 static u32 PartyPokemonPutAreaCheck(s16 x, s16 y, const Box2Area *areas);
 static u32 BoxMovePutAreaCheck(Box2SysWork *syswk, s16 x, s16 y);
 static void PokemonIconRangeTouchMove(Box2SysWork *syswk, u32 x, u32 y);
-static void PokemonDataRangeMoveBox(Box2SysWork *syswk, u32 getPos, u32 putPosition);
+static void PokemonDataRangeMoveBox(Box2SysWork *syswk, u32 getPosition, u32 putPosition);
 
 // MWCC sorts static data by size, unstably, so these are declared in the order that lays them out as the ROM has
 // them
-static const BGSysVRAMConfig sVramBanks = {
+static const BGSystemVRAMConfig sVramBanks = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -332,8 +332,8 @@ static void Box2Main_VBlank(TCB *tcb, void *data) {
     Box2SysWork *syswk = data;
 
     Box2Bmp_FlushChars(syswk->app);
-    GFL_BGSysUpdate();
-    ClActSys_VBlank();
+    GFL_BGSystemUpdate();
+    CellActorSystem_VBlank();
     PaletteFade_Transfer(syswk->app->palFade);
     OS_SetIrqCheckFlag(OS_IE_V_BLANK);
 }
@@ -354,20 +354,20 @@ void Box2Main_VFunctionRequestSet(Box2AppWork *app) {
 }
 
 void Box2Main_InitVramBanks(void) {
-    GFL_BGSysInitVRAM(GX_VRAM_LCDC_NONE);
-    GFL_BGSysSetVRAMBanks(&sVramBanks);
+    GFL_BGSystemInitVRAM(GX_VRAM_LCDC_NONE);
+    GFL_BGSystemSetVRAMBanks(&sVramBanks);
 }
 
-const BGSysVRAMConfig *Box2Main_GetVramBanks(void) {
+const BGSystemVRAMConfig *Box2Main_GetVramBanks(void) {
     return &sVramBanks;
 }
 
 void Box2Main_InitBg(Box2SysWork *syswk) {
-    GFL_BGSysCreate(HEAPID_BOX2_APP);
+    GFL_BGSystemCreate(HEAPID_BOX2_APP);
 
     {
-        BGSysLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
-        GFL_BGSysSetLCDConfig(&config);
+        BGSystemLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+        GFL_BGSystemSetLCDConfig(&config);
     }
 
     // Main screen
@@ -387,7 +387,7 @@ void Box2Main_InitBg(Box2SysWork *syswk) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(0, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(0, &setup, BGMODE_TEXT);
     }
     {
         BGSetup setup = {
@@ -405,9 +405,9 @@ void Box2Main_InitBg(Box2SysWork *syswk) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(1, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(1);
-        GFL_BGSysClearCharCore(1, 0x20, 0, HEAPID_BOX2_APP);
+        GFL_BGSystemCreateBG(1, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(1);
+        GFL_BGSystemClearCharCore(1, 0x20, 0, HEAPID_BOX2_APP);
     }
     {
         BGSetup setup = {
@@ -425,7 +425,7 @@ void Box2Main_InitBg(Box2SysWork *syswk) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(2, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(2, &setup, BGMODE_TEXT);
     }
     {
         BGSetup setup = {
@@ -443,7 +443,7 @@ void Box2Main_InitBg(Box2SysWork *syswk) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(3, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(3, &setup, BGMODE_TEXT);
     }
 
     // Sub screen
@@ -463,9 +463,9 @@ void Box2Main_InitBg(Box2SysWork *syswk) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(4, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(4);
-        GFL_BGSysClearCharCore(4, 0x20, 0, HEAPID_BOX2_APP);
+        GFL_BGSystemCreateBG(4, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(4);
+        GFL_BGSystemClearCharCore(4, 0x20, 0, HEAPID_BOX2_APP);
     }
     {
         BGSetup setup = {
@@ -483,7 +483,7 @@ void Box2Main_InitBg(Box2SysWork *syswk) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(5, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(5, &setup, BGMODE_TEXT);
     }
     {
         BGSetup setup = {
@@ -501,26 +501,26 @@ void Box2Main_InitBg(Box2SysWork *syswk) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(6, &setup, BGMODE_TEXT);
-        GFL_BGSysClearScr(6);
-        GFL_BGSysClearCharCore(6, 0x20, 0, HEAPID_BOX2_APP);
+        GFL_BGSystemCreateBG(6, &setup, BGMODE_TEXT);
+        GFL_BGSystemClearScript(6);
+        GFL_BGSystemClearCharCore(6, 0x20, 0, HEAPID_BOX2_APP);
     }
 
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2, TRUE);
 }
 
 void Box2Main_ExitBg(Box2SysWork *syswk) {
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2, FALSE);
-    GFL_BGSysReleaseBG(6);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(4);
-    GFL_BGSysReleaseBG(3);
-    GFL_BGSysReleaseBG(2);
-    GFL_BGSysReleaseBG(1);
-    GFL_BGSysReleaseBG(0);
-    GFL_BGSysFree();
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2, FALSE);
+    GFL_BGSystemReleaseBG(6);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(4);
+    GFL_BGSystemReleaseBG(3);
+    GFL_BGSystemReleaseBG(2);
+    GFL_BGSystemReleaseBG(1);
+    GFL_BGSystemReleaseBG(0);
+    GFL_BGSystemFree();
 }
 
 void Box2Main_LoadBgGraphics(Box2SysWork *syswk) {
@@ -531,14 +531,14 @@ void Box2Main_LoadBgGraphics(Box2SysWork *syswk) {
     u16 *dst;
     u32 i;
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_BOX2, HEAPID_BOX2_APP);
-    GFL_BGSysLoadArcNCGRStatic(arc, 12, 1, 0, 0, TRUE, HEAPID_BOX2_APP);
-    GFL_BGSysLoadArcNCGRDynamic(arc, 3, 2, 0, TRUE, HEAPID_BOX2_APP);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 2, 2, 0, 0, TRUE, HEAPID_BOX2_APP);
-    GFL_BGSysLoadArcNCGRStatic(arc, 1, 3, 0, 0, TRUE, HEAPID_BOX2_APP);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 0, 3, 0, 0, TRUE, HEAPID_BOX2_APP);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_BOX2, HEAPID_BOX2_APP);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 12, 1, 0, 0, TRUE, HEAPID_BOX2_APP);
+    GFL_BGSystemLoadArcNCGRDynamic(arc, 3, 2, 0, TRUE, HEAPID_BOX2_APP);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 2, 2, 0, 0, TRUE, HEAPID_BOX2_APP);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 1, 3, 0, 0, TRUE, HEAPID_BOX2_APP);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 0, 3, 0, 0, TRUE, HEAPID_BOX2_APP);
     GFL_G2DIOLoadArcNCLRDefault(arc, 4, 0, 0, 0x80, HEAPID_BOX2_APP);
-    GFL_BGSysLoadArcNCGRStatic(arc, 62, 1, 0x3e8, 0x300, TRUE, HEAPID_BOX2_APP);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 62, 1, 0x3e8, 0x300, TRUE, HEAPID_BOX2_APP);
     GFL_G2DIOLoadArcNCLRDefault(arc, 63, 0, 0x180, 0x40, HEAPID_BOX2_APP);
 
     {
@@ -547,39 +547,39 @@ void Box2Main_LoadBgGraphics(Box2SysWork *syswk) {
         u8 *colors = palette->pRawData;
         u32 offset = 0x194;
 
-        GFL_BGSysUploadStdPalette(0, colors + 0x34, 4, offset);
+        GFL_BGSystemUploadStdPalette(0, colors + 0x34, 4, offset);
         colors += 0x14;
         offset += 0x20;
-        GFL_BGSysUploadStdPalette(0, colors, 4, offset);
+        GFL_BGSystemUploadStdPalette(0, colors, 4, offset);
         GFL_HeapFree(buf);
     }
 
-    GFL_BGSysLoadArcNCGRStatic(arc, 6, 5, 0, 0, TRUE, HEAPID_BOX2_APP);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 5, 5, 0, 0, TRUE, HEAPID_BOX2_APP);
-    GFL_BGSysLoadArcNCGRStatic(arc, 6, 6, 0, 0, TRUE, HEAPID_BOX2_APP);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 6, 5, 0, 0, TRUE, HEAPID_BOX2_APP);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 5, 5, 0, 0, TRUE, HEAPID_BOX2_APP);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 6, 6, 0, 0, TRUE, HEAPID_BOX2_APP);
     GFL_G2DIOLoadArcNCLRDefault(arc, 7, 4, 0, 0, HEAPID_BOX2_APP);
     GFL_ArcToolFree(arc);
 
     // The bar at the bottom of the main screen, which BG 2 copies
-    uiArc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), HEAPID_BOX2_APP);
-    GFL_BGSysLoadArcNCGRDynamic(uiArc, AppMenuCommon_GetBarBgCharFile(), 0, 0, FALSE, HEAPID_BOX2_APP);
+    uiArc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), HEAPID_BOX2_APP);
+    GFL_BGSystemLoadArcNCGRDynamic(uiArc, AppMenuCommon_GetBarBgCharFile(), 0, 0, FALSE, HEAPID_BOX2_APP);
     GFL_G2DIOLoadArcNCLRDefault(uiArc, AppMenuCommon_GetBarBgPaletteFile(), 0, 0xe0, 0x20, HEAPID_BOX2_APP);
-    loadBGScrToVramByFileNoReserveNegAlign(uiArc, AppMenuCommon_GetBarScreenFile(), 0, 0, 0, FALSE, HEAPID_BOX2_APP);
-    GFL_BGSysSetScrPaletteNo(0, 0, 21, 32, 3, 7);
-    GFL_BGSysQueueScrLoad(0);
-    charOffset = GFL_BGSysLoadArcNCGRDynamic(uiArc, AppMenuCommon_GetBarBgCharFile(), 2, 0, FALSE, HEAPID_BOX2_APP);
+    loadBGScreenToVramByFileNoReserveNegAlign(uiArc, AppMenuCommon_GetBarScreenFile(), 0, 0, 0, FALSE, HEAPID_BOX2_APP);
+    GFL_BGSystemSetScriptPaletteNumber(0, 0, 21, 32, 3, 7);
+    GFL_BGSystemQueueScriptLoad(0);
+    charOffset = GFL_BGSystemLoadArcNCGRDynamic(uiArc, AppMenuCommon_GetBarBgCharFile(), 2, 0, FALSE, HEAPID_BOX2_APP);
     GFL_ArcToolFree(uiArc);
 
-    src = GFL_BGSysIsScrHeapExists(0);
-    dst = GFL_BGSysIsScrHeapExists(2);
+    src = GFL_BGSystemIsScriptHeapExists(0);
+    dst = GFL_BGSystemIsScriptHeapExists(2);
     for (i = 0; i < 32 * 3; i++) {
         dst[21 * 32 + i] = src[21 * 32 + i] + charOffset;
     }
-    GFL_BGSysQueueScrLoad(2);
+    GFL_BGSystemQueueScriptLoad(2);
 
     syswk->app->cursorChars = LoadCursorImageEndOfHeap(0, 10, 0, HEAPID_BOX2_APP);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 0x160, 0x20, HEAPID_BOX2_APP);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1e0, 0x20, HEAPID_BOX2_APP);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x160, 0x20, HEAPID_BOX2_APP);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1e0, 0x20, HEAPID_BOX2_APP);
 }
 
 void Box2Main_InitPaletteFade(Box2SysWork *syswk) {
@@ -602,37 +602,38 @@ void Box2Main_SetBlendAlpha(BOOL enabled) {
 }
 
 void Box2Main_InitMessage(Box2SysWork *syswk) {
-    syswk->app->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BOX, HEAPID_BOX2_APP);
+    syswk->app->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BOX, HEAPID_BOX2_APP);
     syswk->app->font = GFL_FontCreate(ARCID_FONT, 0, 1, FALSE, HEAPID_BOX2_APP);
     syswk->app->smallFont = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, HEAPID_BOX2_APP);
     syswk->app->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_BOX2_APP);
     syswk->app->printQueue = PrintQueue_Create(0x800, HEAPID_BOX2_APP);
-    syswk->app->expandBuf = GFL_StrBufCreate(0x400, HEAPID_BOX2_APP);
+    syswk->app->expandBuf = GFL_StringBufCreate(0x400, HEAPID_BOX2_APP);
 }
 
 void Box2Main_ExitMessage(Box2SysWork *syswk) {
-    GFL_StrBufFree(syswk->app->expandBuf);
+    GFL_StringBufFree(syswk->app->expandBuf);
     PrintQueue_Free(syswk->app->printQueue);
     GFL_WordSetSystemFree(syswk->app->wordSet);
     GFL_FontFree(syswk->app->smallFont);
     GFL_FontFree(syswk->app->font);
-    GFL_MsgDataFree(syswk->app->msgData);
+    GFL_MessageDataFree(syswk->app->msgData);
 }
 
 void Box2Main_InitYesNumber(Box2SysWork *syswk) {
-    syswk->app->yesNoItems[0].str = GFL_MsgDataLoadStrbufNew(syswk->app->msgData, Box_Text_Yes);
+    syswk->app->yesNoItems[0].str = GFL_MessageDataLoadStringBufferNew(syswk->app->msgData, Box_Text_Yes);
     syswk->app->yesNoItems[0].color = 0x39e3;
     syswk->app->yesNoItems[0].type = 0;
-    syswk->app->yesNoItems[1].str = GFL_MsgDataLoadStrbufNew(syswk->app->msgData, Box_Text_No_2);
+    syswk->app->yesNoItems[1].str = GFL_MessageDataLoadStringBufferNew(syswk->app->msgData, Box_Text_No_2);
     syswk->app->yesNoItems[1].color = 0x39e3;
     syswk->app->yesNoItems[1].type = 0;
-    syswk->app->yesNoResource = AppTaskMenuRes_Create(0, 8, syswk->app->font, syswk->app->printQueue, HEAPID_BOX2_APP);
+    syswk->app->yesNoResource =
+        AppTaskMenuResource_Create(0, 8, syswk->app->font, syswk->app->printQueue, HEAPID_BOX2_APP);
 }
 
 void Box2Main_ExitYesNumber(Box2SysWork *syswk) {
-    AppTaskMenuRes_Free(syswk->app->yesNoResource);
-    GFL_StrBufFree(syswk->app->yesNoItems[1].str);
-    GFL_StrBufFree(syswk->app->yesNoItems[0].str);
+    AppTaskMenuResource_Free(syswk->app->yesNoResource);
+    GFL_StringBufFree(syswk->app->yesNoItems[1].str);
+    GFL_StringBufFree(syswk->app->yesNoItems[0].str);
 }
 
 void Box2Main_OpenYesNumber(Box2SysWork *syswk, u32 pos) {
@@ -641,7 +642,7 @@ void Box2Main_OpenYesNumber(Box2SysWork *syswk, u32 pos) {
     param.heapId = HEAPID_BOX2_APP;
     param.itemCount = 2;
     param.items = syswk->app->yesNoItems;
-    param.posType = APP_TASKMENU_POS_BOTTOM_RIGHT;
+    param.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
     param.x = 32;
     param.y = 18;
     param.width = 8;
@@ -652,7 +653,7 @@ void Box2Main_OpenYesNumber(Box2SysWork *syswk, u32 pos) {
         GCTX_HIDSetUsingTouch(TRUE);
     }
     syswk->app->yesNoMenu = AppTaskMenu_Create(&param, syswk->app->yesNoResource);
-    AppTaskMenu_SetCursorPos(syswk->app->yesNoMenu, pos);
+    AppTaskMenu_SetCursorPosition(syswk->app->yesNoMenu, pos);
 }
 
 BOOL Box2Main_ButtonAnimMain(Box2SysWork *syswk) {
@@ -663,8 +664,8 @@ BOOL Box2Main_ButtonAnimMain(Box2SysWork *syswk) {
         if (bawk->mode == BOX2_BUTTON_ANIM_MODE_OBJ) {
             Box2Obj_SetAnimAndPlay(syswk->app, bawk->id, bawk->palette1);
         } else {
-            GFL_BGSysSetScrPaletteNo(bawk->id, bawk->px, bawk->py, bawk->sx, bawk->sy, bawk->palette1);
-            GFL_BGSysQueueScrLoad(bawk->id);
+            GFL_BGSystemSetScriptPaletteNumber(bawk->id, bawk->px, bawk->py, bawk->sx, bawk->sy, bawk->palette1);
+            GFL_BGSystemQueueScriptLoad(bawk->id);
         }
         bawk->seq++;
         break;
@@ -676,8 +677,8 @@ BOOL Box2Main_ButtonAnimMain(Box2SysWork *syswk) {
         } else {
             bawk->cnt++;
             if (bawk->cnt == 4) {
-                GFL_BGSysSetScrPaletteNo(bawk->id, bawk->px, bawk->py, bawk->sx, bawk->sy, bawk->pal2);
-                GFL_BGSysQueueScrLoad(bawk->id);
+                GFL_BGSystemSetScriptPaletteNumber(bawk->id, bawk->px, bawk->py, bawk->sx, bawk->sy, bawk->pal2);
+                GFL_BGSystemQueueScriptLoad(bawk->id);
                 bawk->cnt = 0;
                 bawk->seq++;
             }
@@ -697,10 +698,10 @@ void Box2Main_SetFrameButtonAnim(Box2SysWork *syswk, u32 frame) {
     s8 px, py;
     u16 sx, sy;
 
-    BGWinFrame_GetPos(syswk->app->bgWindowFrame, frame, &px, &py);
-    BGWinFrame_GetSize(syswk->app->bgWindowFrame, frame, &sx, &sy);
+    BGWindowFrame_GetPosition(syswk->app->bgWindowFrame, frame, &px, &py);
+    BGWindowFrame_GetSize(syswk->app->bgWindowFrame, frame, &sx, &sy);
     syswk->app->bawk.mode = BOX2_BUTTON_ANIM_MODE_BG;
-    syswk->app->bawk.id = BGWinFrame_GetBG(syswk->app->bgWindowFrame, frame);
+    syswk->app->bawk.id = BGWindowFrame_GetBG(syswk->app->bgWindowFrame, frame);
     syswk->app->bawk.palette1 = 13;
     syswk->app->bawk.pal2 = 12;
     syswk->app->bawk.seq = 0;
@@ -790,8 +791,8 @@ u32 Box2Main_GetPokemonParam(Box2SysWork *syswk, u16 pos, u16 tray, u32 param, v
         if (pos >= BOX2_PARTY_POSITION) {
             pos -= BOX2_PARTY_POSITION;
         }
-        if (PokeParty_GetPkmCount(syswk->param->party) > pos) {
-            return PokeParty_GetParam(PokeParty_GetPkm(syswk->param->party, pos), param, buf);
+        if (PokemonParty_GetPkmCount(syswk->param->party) > pos) {
+            return PokemonParty_GetParam(PokemonParty_GetPkm(syswk->param->party, pos), param, buf);
         }
     } else if (pos != BOX2_GET_NONE) {
         BoxPkm *pkm = BoxSaveAccessor_GetPkm(syswk->param->boxes, tray, pos);
@@ -815,8 +816,8 @@ BoxPkm *Box2Main_GetBoxPkm(Box2SysWork *syswk, u32 tray, u32 pos) {
         if (pos >= BOX2_PARTY_POSITION) {
             pos -= BOX2_PARTY_POSITION;
         }
-        if (PokeParty_GetPkmCount(syswk->param->party) > pos) {
-            return PokeParty_GetBoxPkm(PokeParty_GetPkm(syswk->param->party, pos));
+        if (PokemonParty_GetPkmCount(syswk->param->party) > pos) {
+            return PokemonParty_GetBoxPkm(PokemonParty_GetPkm(syswk->param->party, pos));
         }
     } else if (pos != BOX2_GET_NONE) {
         return BoxSaveAccessor_GetPkm(syswk->param->boxes, tray, pos);
@@ -828,7 +829,7 @@ void Box2Main_ClearPokemonData(Box2SysWork *syswk, u32 tray, u32 pos) {
     if (pos < BOX2_PARTY_POSITION) {
         BoxSaveAccessor_ClearPkm(syswk->param->boxes, tray, pos);
     } else {
-        PokeParty_RemovePkm(syswk->param->party, pos - BOX2_PARTY_POSITION);
+        PokemonParty_RemovePkm(syswk->param->party, pos - BOX2_PARTY_POSITION);
     }
 }
 
@@ -845,7 +846,7 @@ static void PokemonDataSwapBoxParty(Box2SysWork *syswk, Box2PokemonMoveData *box
     pkm = boxPkmRegenToPartyPkm(Box2Main_GetBoxPkm(syswk, tray, box->dfPosition), HEAPID_TAIL(HEAPID_BOX2_APP));
     index = party->dfPosition - BOX2_PARTY_POSITION;
     BoxSaveAccessor_SetPkm(syswk->param->boxes, tray, box->dfPosition,
-                           PokeParty_ToBoxPkm(PokeParty_GetPkm(syswk->param->party, index)));
+                           PokemonParty_ToBoxPkm(PokemonParty_GetPkm(syswk->param->party, index)));
     copyPkmIntoPartyBlk(syswk->param->party, index, pkm);
     GFL_HeapFree(pkm);
     Box2Obj_MakeTrayIconChar(syswk, tray);
@@ -860,7 +861,7 @@ static void PokemonDataMoveBoxToParty(Box2SysWork *syswk, Box2PokemonMoveData *b
     if (syswk->app->rangeWidth == 1 && syswk->app->rangeHeight == 1) {
         pkm = boxPkmRegenToPartyPkm(Box2Main_GetBoxPkm(syswk, syswk->getTray, box->dfPosition),
                                     HEAPID_TAIL(HEAPID_BOX2_APP));
-        PokeParty_AddPkm(syswk->param->party, pkm);
+        PokemonParty_AddPkm(syswk->param->party, pkm);
         Box2Main_ClearPokemonData(syswk, syswk->getTray, box->dfPosition);
         GFL_HeapFree(pkm);
     } else {
@@ -881,7 +882,7 @@ static void PokemonDataMoveBoxToParty(Box2SysWork *syswk, Box2PokemonMoveData *b
                 if (syswk->app->rangeFlags[pos] != 0) {
                     pkm = boxPkmRegenToPartyPkm(Box2Main_GetBoxPkm(syswk, syswk->getTray, base + pos),
                                                 HEAPID_TAIL(HEAPID_BOX2_APP));
-                    PokeParty_AddPkm(syswk->param->party, pkm);
+                    PokemonParty_AddPkm(syswk->param->party, pkm);
                     Box2Main_ClearPokemonData(syswk, syswk->getTray, base + pos);
                     GFL_HeapFree(pkm);
                 }
@@ -898,14 +899,14 @@ static void PokemonDataMovePartyToBox(Box2SysWork *syswk, Box2PokemonMoveData *p
     u16 index;
     u16 i;
 
-    count = PokeParty_GetPkmCount(syswk->param->party);
+    count = PokemonParty_GetPkmCount(syswk->param->party);
     moved = 0;
     for (y = 0; y < syswk->app->rangeHeight; y++) {
         for (x = 0; x < syswk->app->rangeWidth; x++) {
             index = x + (party->dfPosition - BOX2_PARTY_POSITION + y * 2);
             if (index < count) {
                 BoxSaveAccessor_SetPkm(syswk->param->boxes, syswk->tray, x + (party->mvPosition + y * 6),
-                                       PokeParty_ToBoxPkm(PokeParty_GetPkm(syswk->param->party, index)));
+                                       PokemonParty_ToBoxPkm(PokemonParty_GetPkm(syswk->param->party, index)));
                 moved |= 1 << index;
             }
         }
@@ -920,16 +921,16 @@ static void PokemonDataMovePartyToBox(Box2SysWork *syswk, Box2PokemonMoveData *p
 }
 
 static void PokemonDataSwapParty(Box2SysWork *syswk, Box2PokemonMoveData *party) {
-    PokeParty_SwapPkms(syswk->param->party, party->dfPosition - BOX2_PARTY_POSITION,
-                       party->mvPosition - BOX2_PARTY_POSITION, HEAPID_BOX2_APP);
+    PokemonParty_SwapPkms(syswk->param->party, party->dfPosition - BOX2_PARTY_POSITION,
+                          party->mvPosition - BOX2_PARTY_POSITION, HEAPID_BOX2_APP);
 }
 
 static void PokemonDataMoveParty(Box2SysWork *syswk, Box2PokemonMoveData *party) {
     u32 index;
 
-    for (index = party->dfPosition - BOX2_PARTY_POSITION; index < PokeParty_GetPkmCount(syswk->param->party) - 1;
+    for (index = party->dfPosition - BOX2_PARTY_POSITION; index < PokemonParty_GetPkmCount(syswk->param->party) - 1;
          index++) {
-        PokeParty_SwapPkms(syswk->param->party, index, index + 1, HEAPID_BOX2_APP);
+        PokemonParty_SwapPkms(syswk->param->party, index, index + 1, HEAPID_BOX2_APP);
     }
 }
 
@@ -951,7 +952,7 @@ static void PokemonDataSortParty(Box2SysWork *syswk, Box2PokemonMoveWork *work) 
             order[i] = i;
         }
     }
-    PokeParty_Reorder(syswk->param->party, order, HEAPID_TAIL(HEAPID_BOX2_APP));
+    PokemonParty_Reorder(syswk->param->party, order, HEAPID_TAIL(HEAPID_BOX2_APP));
 }
 
 static u32 PokemonDataMoveToTray(Box2SysWork *syswk, u32 tray, u32 pos, u32 dstTray) {
@@ -996,7 +997,7 @@ static void PokemonDataPartyMoveToTray(Box2SysWork *syswk, u32 pos, u32 dstTray)
     PartyPkm *pkm;
 
     box = Box2Main_GetScrolledTray(syswk, dstTray);
-    count = PokeParty_GetPkmCount(syswk->param->party);
+    count = PokemonParty_GetPkmCount(syswk->param->party);
     start = pos - BOX2_PARTY_POSITION;
     for (i = 0; i < PARTY_SIZE; i++) {
         moved[i] = 0;
@@ -1011,14 +1012,14 @@ static void PokemonDataPartyMoveToTray(Box2SysWork *syswk, u32 pos, u32 dstTray)
 
     for (i = 0; i < count; i++) {
         if (moved[i]) {
-            pkm = PokeParty_GetPkm(syswk->param->party, i);
+            pkm = PokemonParty_GetPkm(syswk->param->party, i);
             // Shaymin goes back to its Land Forme in the box
-            if (PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) == SPECIES_SHAYMIN) {
-                PokeParty_ChangeForme(pkm, 0);
+            if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) == SPECIES_SHAYMIN) {
+                PokemonParty_ChangeForme(pkm, 0);
                 Box2Main_RecalcPartyStats(syswk, i + BOX2_PARTY_POSITION);
-                PokeDex_RegistPkm(GameData_GetPokedex(syswk->param->gameData), pkm);
+                PokemonDex_RegistPkm(GameData_GetPokedex(syswk->param->gameData), pkm);
             }
-            BoxSaveAccessor_InsertPkmCore(syswk->param->boxes, box, PokeParty_ToBoxPkm(pkm));
+            BoxSaveAccessor_InsertPkmCore(syswk->param->boxes, box, PokemonParty_ToBoxPkm(pkm));
         }
     }
 
@@ -1048,29 +1049,30 @@ static void PokemonDataPartyMoveToTray(Box2SysWork *syswk, u32 pos, u32 dstTray)
 void Box2Main_PokemonDataMove(Box2SysWork *syswk) {
     Box2PokemonMoveWork *work = syswk->app->vfunk.work;
     u16 count;
-    u32 getPos, putPosition;
+    u32 getPosition, putPosition;
     u16 x, y;
 
-    if (work->getPos != BOX2_GET_NONE) {
-        count = PokeParty_GetPkmCount(syswk->param->party);
+    if (work->getPosition != BOX2_GET_NONE) {
+        count = PokemonParty_GetPkmCount(syswk->param->party);
         putPosition = work->putPosition;
-        getPos = work->getPos;
+        getPosition = work->getPosition;
 
         if (putPosition >= BOX2_BOXLIST_POSITION) {
-            if (getPos < BOX2_PARTY_POSITION) {
-                PokemonDataRangeMoveToTray(syswk, syswk->getTray, getPos, putPosition - BOX2_BOXLIST_POSITION);
+            if (getPosition < BOX2_PARTY_POSITION) {
+                PokemonDataRangeMoveToTray(syswk, syswk->getTray, getPosition, putPosition - BOX2_BOXLIST_POSITION);
             } else {
-                PokemonDataPartyMoveToTray(syswk, getPos, putPosition - BOX2_BOXLIST_POSITION);
+                PokemonDataPartyMoveToTray(syswk, getPosition, putPosition - BOX2_BOXLIST_POSITION);
             }
             return;
         }
 
-        if (getPos < BOX2_PARTY_POSITION) {
+        if (getPosition < BOX2_PARTY_POSITION) {
             if (putPosition < BOX2_PARTY_POSITION) {
                 if (syswk->moveMode != BOX2_MOVE_MODE_RANGE) {
-                    BoxSaveAccessor_SwapPkms(syswk->param->boxes, syswk->getTray, getPos, syswk->tray, putPosition);
+                    BoxSaveAccessor_SwapPkms(syswk->param->boxes, syswk->getTray, getPosition, syswk->tray,
+                                             putPosition);
                 } else {
-                    PokemonDataRangeMoveBox(syswk, getPos, putPosition);
+                    PokemonDataRangeMoveBox(syswk, getPosition, putPosition);
                 }
                 Box2Obj_MakeTrayIconChar(syswk, syswk->tray);
                 Box2Obj_RefreshTrayIcon(syswk, syswk->tray);
@@ -1083,7 +1085,7 @@ void Box2Main_PokemonDataMove(Box2SysWork *syswk) {
             }
             if (putPosition - BOX2_PARTY_POSITION < count) {
                 PokemonDataSwapBoxParty(syswk, &work->data[0], &work->data[1]);
-                PokemonFormChangeShaymin(syswk, work->putPosition, work->getPos, syswk->getTray);
+                PokemonFormChangeShaymin(syswk, work->putPosition, work->getPosition, syswk->getTray);
             } else {
                 PokemonDataMoveBoxToParty(syswk, &work->data[0]);
             }
@@ -1093,19 +1095,20 @@ void Box2Main_PokemonDataMove(Box2SysWork *syswk) {
         if (putPosition < BOX2_PARTY_POSITION) {
             if (Box2Main_GetPokemonParam(syswk, putPosition, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) != 0) {
                 PokemonDataSwapBoxParty(syswk, &work->data[1], &work->data[0]);
-                PokemonFormChangeShaymin(syswk, work->putPosition, work->getPos, syswk->tray);
+                PokemonFormChangeShaymin(syswk, work->putPosition, work->getPosition, syswk->tray);
                 return;
             }
             if (syswk->moveMode != BOX2_MOVE_MODE_RANGE) {
-                PokemonDataMovePartyToBox(syswk, &work->data[work->getPos - BOX2_PARTY_POSITION]);
-                PokemonFormChangeShaymin(syswk, work->putPosition, work->getPos, syswk->tray);
+                PokemonDataMovePartyToBox(syswk, &work->data[work->getPosition - BOX2_PARTY_POSITION]);
+                PokemonFormChangeShaymin(syswk, work->putPosition, work->getPosition, syswk->tray);
                 return;
             }
             PokemonDataMovePartyToBox(syswk, &work->data[0]);
             for (y = 0; y < syswk->app->rangeHeight; y++) {
                 for (x = 0; x < syswk->app->rangeWidth; x++) {
                     if (syswk->app->rangeFlags[y * 2 + x]) {
-                        PokemonFormChangeShaymin(syswk, x + (work->putPosition + y * 6), work->getPos, syswk->tray);
+                        PokemonFormChangeShaymin(syswk, x + (work->putPosition + y * 6), work->getPosition,
+                                                 syswk->tray);
                     }
                 }
             }
@@ -1117,7 +1120,7 @@ void Box2Main_PokemonDataMove(Box2SysWork *syswk) {
             return;
         }
         if (syswk->moveMode != BOX2_MOVE_MODE_RANGE) {
-            PokemonDataMoveParty(syswk, &work->data[getPos - BOX2_PARTY_POSITION]);
+            PokemonDataMoveParty(syswk, &work->data[getPosition - BOX2_PARTY_POSITION]);
         } else {
             PokemonDataSortParty(syswk, work);
         }
@@ -1141,24 +1144,24 @@ BOOL Box2Main_BattlePokemonCheck(Box2SysWork *syswk, u32 pos) {
         int x = pos & 1;
         int y = pos >> 1;
 
-        for (i = 0; i < PokeParty_GetPkmCount(syswk->param->party); i++) {
+        for (i = 0; i < PokemonParty_GetPkmCount(syswk->param->party); i++) {
             int col = i & 1;
             int row = i >> 1;
 
             if (col < x || col >= x + syswk->app->rangeWidth || row < y || row >= y + syswk->app->rangeHeight) {
-                pkm = PokeParty_GetPkm(syswk->param->party, i);
-                if (PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == 0 &&
-                    PokeParty_GetParam(pkm, PKM_PARAM_HP, NULL) != 0) {
+                pkm = PokemonParty_GetPkm(syswk->param->party, i);
+                if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == 0 &&
+                    PokemonParty_GetParam(pkm, PKM_PARAM_HP, NULL) != 0) {
                     return TRUE;
                 }
             }
         }
     } else {
-        for (i = 0; i < PokeParty_GetPkmCount(syswk->param->party); i++) {
+        for (i = 0; i < PokemonParty_GetPkmCount(syswk->param->party); i++) {
             if (i != pos) {
-                pkm = PokeParty_GetPkm(syswk->param->party, i);
-                if (PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == 0 &&
-                    PokeParty_GetParam(pkm, PKM_PARAM_HP, NULL) != 0) {
+                pkm = PokemonParty_GetPkm(syswk->param->party, i);
+                if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) == 0 &&
+                    PokemonParty_GetParam(pkm, PKM_PARAM_HP, NULL) != 0) {
                     return TRUE;
                 }
             }
@@ -1173,7 +1176,7 @@ static void PokemonChangeForme(Box2SysWork *syswk, BoxPkm *pkm, u32 forme) {
 
     PML_PkmChangeForme(pkm, forme);
     partyPkm = boxPkmRegenToPartyPkm(pkm, HEAPID_BOX2_APP);
-    PokeDex_RegistPkm(GameData_GetPokedex(syswk->param->gameData), partyPkm);
+    PokemonDex_RegistPkm(GameData_GetPokedex(syswk->param->gameData), partyPkm);
     GFL_HeapFree(partyPkm);
 }
 
@@ -1225,15 +1228,15 @@ BOOL Box2Main_PokemonItemFormChange(Box2SysWork *syswk, BoxPkm *pkm) {
 }
 
 // Shaymin changes back to its Land Forme when it moves between the party and a box
-static void PokemonFormChangeShaymin(Box2SysWork *syswk, u32 putPosition, u32 getPos, u32 tray) {
-    if (putPosition < BOX2_PARTY_POSITION && getPos < BOX2_PARTY_POSITION) {
+static void PokemonFormChangeShaymin(Box2SysWork *syswk, u32 putPosition, u32 getPosition, u32 tray) {
+    if (putPosition < BOX2_PARTY_POSITION && getPosition < BOX2_PARTY_POSITION) {
         return;
     }
-    if (putPosition >= BOX2_PARTY_POSITION && getPos >= BOX2_PARTY_POSITION) {
+    if (putPosition >= BOX2_PARTY_POSITION && getPosition >= BOX2_PARTY_POSITION) {
         return;
     }
     if (putPosition >= BOX2_PARTY_POSITION) {
-        putPosition = getPos;
+        putPosition = getPosition;
     }
     if (Box2Main_GetPokemonParam(syswk, putPosition, tray, PKM_PARAM_SPECIES, NULL) == SPECIES_SHAYMIN &&
         Box2Main_GetPokemonParam(syswk, putPosition, tray, PKM_PARAM_FORM, NULL) != 0) {
@@ -1253,16 +1256,16 @@ void Box2Main_RecalcPartyStats(Box2SysWork *syswk, u32 pos) {
     BOOL encrypted;
 
     if (pos >= BOX2_PARTY_POSITION) {
-        pkm = PokeParty_GetPkm(syswk->param->party, pos - BOX2_PARTY_POSITION);
-        encrypted = PokeParty_DecryptPkm(pkm);
-        PokeParty_RecalcStats(pkm);
-        PokeParty_EncryptPkm(pkm, encrypted);
+        pkm = PokemonParty_GetPkm(syswk->param->party, pos - BOX2_PARTY_POSITION);
+        encrypted = PokemonParty_DecryptPkm(pkm);
+        PokemonParty_RecalcStats(pkm);
+        PokemonParty_EncryptPkm(pkm, encrypted);
     }
 }
 
 void Box2Main_InitDexData(Box2SysWork *syswk) {
     syswk->app->regionalDex = PML_PersonalLoadRegionalDexTable(HEAPID_BOX2_APP, 0);
-    syswk->app->nationalDex = PokeDex_IsNationalObtained(GameData_GetPokedex(syswk->param->gameData));
+    syswk->app->nationalDex = PokemonDex_IsNationalObtained(GameData_GetPokedex(syswk->param->gameData));
 }
 
 void Box2Main_ExitDexData(Box2SysWork *syswk) {
@@ -1282,7 +1285,7 @@ static void PokemonIconRangeMove(Box2SysWork *syswk, Box2PokemonMoveData *data, 
     s16 py = y * 24 + (data->dy + ((data->my * cnt) >> 16) * data->vy);
 
     Box2Obj_SetPosition(syswk->app, syswk->app->pokemonIconId[x + (data->iconPosition + y * width)], px, py,
-                        CLACT_SURFACE_MAIN);
+                        CELL_ACTOR_SURFACE_MAIN);
     Box2Obj_SetIconPriority(syswk->app, x + (data->iconPosition + y * width), FALSE);
     if (x + (data->iconPosition + y * width) == BOX2_BOXLIST_POSITION) {
         Box2Obj_PutRangeCount(syswk->app, px, py + 8);
@@ -1340,7 +1343,7 @@ static BOOL Box2Main_VFunctionRangePokemonMove(Box2SysWork *syswk) {
                         }
                         Box2Obj_SetVisible(syswk->app, id, FALSE);
                     }
-                    Box2Obj_SetPosition(syswk->app, id, px, py, CLACT_SURFACE_MAIN);
+                    Box2Obj_SetPosition(syswk->app, id, px, py, CELL_ACTOR_SURFACE_MAIN);
                     if (data->flag == BOX2_POKEMON_ICON_MOVE_HIDE_AFTER) {
                         Box2Obj_SetVisible(syswk->app, id, FALSE);
                     }
@@ -1376,7 +1379,7 @@ static BOOL Box2Main_VFunctionRangePokemonMove(Box2SysWork *syswk) {
                         }
                         Box2Obj_SetVisible(syswk->app, id, FALSE);
                     }
-                    Box2Obj_SetPosition(syswk->app, id, px, py, CLACT_SURFACE_MAIN);
+                    Box2Obj_SetPosition(syswk->app, id, px, py, CELL_ACTOR_SURFACE_MAIN);
                 }
             }
         }
@@ -1436,7 +1439,7 @@ static BOOL Box2Main_VFunctionGetPokemonMove(Box2SysWork *syswk) {
                     }
                     Box2Obj_SetVisible(syswk->app, id, FALSE);
                 }
-                Box2Obj_SetPosition(syswk->app, id, x, y, CLACT_SURFACE_MAIN);
+                Box2Obj_SetPosition(syswk->app, id, x, y, CELL_ACTOR_SURFACE_MAIN);
                 if (data->flag == BOX2_POKEMON_ICON_MOVE_HIDE_AFTER) {
                     Box2Obj_SetVisible(syswk->app, id, FALSE);
                 }
@@ -1465,7 +1468,7 @@ static BOOL Box2Main_VFunctionPokemonMoveParty(Box2SysWork *syswk) {
                 if (data->mvPosition >= BOX2_PARTY_POSITION) {
                     y += 144;
                 }
-                Box2Obj_SetPosition(syswk->app, id, x, y, CLACT_SURFACE_MAIN);
+                Box2Obj_SetPosition(syswk->app, id, x, y, CELL_ACTOR_SURFACE_MAIN);
             }
         }
         Box2Obj_MoveOutlineToIcon(syswk->app, BOX2_BOXLIST_POSITION);
@@ -1478,7 +1481,7 @@ static BOOL Box2Main_VFunctionPokemonMoveParty(Box2SysWork *syswk) {
             id = syswk->app->pokemonIconId[data->iconPosition];
             x = data->dx + data->vx * ((work->cnt * data->mx) >> 16);
             y = data->dy + data->vy * ((work->cnt * data->my) >> 16);
-            Box2Obj_SetPosition(syswk->app, id, x, y, CLACT_SURFACE_MAIN);
+            Box2Obj_SetPosition(syswk->app, id, x, y, CELL_ACTOR_SURFACE_MAIN);
             Box2Obj_SetIconPriority(syswk->app, data->iconPosition, FALSE);
             break;
         }
@@ -1510,7 +1513,7 @@ static BOOL Box2Main_IsEggFree(Box2SysWork *syswk, u32 pos, u32 tray) {
 }
 
 // Whether the held Pokémon can be put at putPosition, with the reason it can't in moveErr
-static BOOL Box2Main_PokemonMoveCheck(Box2SysWork *syswk, u32 getPos, u32 putPosition) {
+static BOOL Box2Main_PokemonMoveCheck(Box2SysWork *syswk, u32 getPosition, u32 putPosition) {
     u32 box;
     u32 count;
     u32 exists;
@@ -1526,12 +1529,12 @@ static BOOL Box2Main_PokemonMoveCheck(Box2SysWork *syswk, u32 getPos, u32 putPos
             syswk->app->moveErr = BOX2_MOVE_ERR_BOX_FULL;
             return FALSE;
         }
-        if (getPos >= BOX2_PARTY_POSITION) {
-            if (Box2Main_BattlePokemonCheck(syswk, getPos - BOX2_PARTY_POSITION) == FALSE) {
+        if (getPosition >= BOX2_PARTY_POSITION) {
+            if (Box2Main_BattlePokemonCheck(syswk, getPosition - BOX2_PARTY_POSITION) == FALSE) {
                 syswk->app->moveErr = BOX2_MOVE_ERR_LAST_BATTLER;
                 return FALSE;
             }
-            if (Box2Main_RangeMailCheck(syswk, getPos - BOX2_PARTY_POSITION) == TRUE) {
+            if (Box2Main_RangeMailCheck(syswk, getPosition - BOX2_PARTY_POSITION) == TRUE) {
                 syswk->app->moveErr = BOX2_MOVE_ERR_MAIL;
                 return FALSE;
             }
@@ -1546,20 +1549,21 @@ static BOOL Box2Main_PokemonMoveCheck(Box2SysWork *syswk, u32 getPos, u32 putPos
             syswk->app->moveErr = BOX2_MOVE_ERR_BATTLE_BOX_LOCKED;
             return FALSE;
         }
-        if (getPos < BOX2_PARTY_POSITION && putPosition >= BOX2_PARTY_POSITION && putPosition < BOX2_BOXLIST_POSITION &&
-            Box2Main_IsEggFree(syswk, getPos, syswk->getTray) == FALSE) {
+        if (getPosition < BOX2_PARTY_POSITION && putPosition >= BOX2_PARTY_POSITION &&
+            putPosition < BOX2_BOXLIST_POSITION && Box2Main_IsEggFree(syswk, getPosition, syswk->getTray) == FALSE) {
             syswk->app->moveErr = BOX2_MOVE_ERR_EGG;
             return FALSE;
         }
-        if (getPos >= BOX2_PARTY_POSITION && getPos < BOX2_BOXLIST_POSITION && putPosition < BOX2_PARTY_POSITION &&
-            exists != 0 && Box2Main_IsEggFree(syswk, putPosition, syswk->tray) == FALSE) {
+        if (getPosition >= BOX2_PARTY_POSITION && getPosition < BOX2_BOXLIST_POSITION &&
+            putPosition < BOX2_PARTY_POSITION && exists != 0 &&
+            Box2Main_IsEggFree(syswk, putPosition, syswk->tray) == FALSE) {
             syswk->app->moveErr = BOX2_MOVE_ERR_EGG;
             return FALSE;
         }
     }
 
-    if (getPos >= BOX2_PARTY_POSITION) {
-        if (Box2Main_BattlePokemonCheck(syswk, getPos - BOX2_PARTY_POSITION) == FALSE) {
+    if (getPosition >= BOX2_PARTY_POSITION) {
+        if (Box2Main_BattlePokemonCheck(syswk, getPosition - BOX2_PARTY_POSITION) == FALSE) {
             if (exists == 0) {
                 if ((putPosition < BOX2_PARTY_POSITION || putPosition >= BOX2_BOXLIST_POSITION) &&
                     syswk->param->mode != BOX2_MODE_BATTLE_BOX) {
@@ -1572,7 +1576,8 @@ static BOOL Box2Main_PokemonMoveCheck(Box2SysWork *syswk, u32 getPos, u32 putPos
                 return FALSE;
             }
         }
-        if (putPosition < BOX2_PARTY_POSITION && Box2Main_RangeMailCheck(syswk, getPos - BOX2_PARTY_POSITION) == TRUE) {
+        if (putPosition < BOX2_PARTY_POSITION &&
+            Box2Main_RangeMailCheck(syswk, getPosition - BOX2_PARTY_POSITION) == TRUE) {
             syswk->app->moveErr = BOX2_MOVE_ERR_MAIL;
             return FALSE;
         }
@@ -1581,12 +1586,13 @@ static BOOL Box2Main_PokemonMoveCheck(Box2SysWork *syswk, u32 getPos, u32 putPos
             syswk->app->moveErr = BOX2_MOVE_ERR_GROUP;
             return FALSE;
         }
-        if (PML_ItemIsMail(PokeParty_GetParam(PokeParty_GetPkm(syswk->param->party, putPosition - BOX2_PARTY_POSITION),
-                                              PKM_PARAM_ITEM, NULL)) == TRUE) {
+        if (PML_ItemIsMail(PokemonParty_GetParam(
+                PokemonParty_GetPkm(syswk->param->party, putPosition - BOX2_PARTY_POSITION), PKM_PARAM_ITEM, NULL)) ==
+            TRUE) {
             syswk->app->moveErr = BOX2_MOVE_ERR_MAIL;
             return FALSE;
         }
-        if (Box2Main_GetPokemonParam(syswk, getPos, syswk->getTray, PKM_PARAM_IS_EGG, NULL) != 0 &&
+        if (Box2Main_GetPokemonParam(syswk, getPosition, syswk->getTray, PKM_PARAM_IS_EGG, NULL) != 0 &&
             Box2Main_BattlePokemonCheck(syswk, putPosition - BOX2_PARTY_POSITION) == FALSE &&
             syswk->param->mode != BOX2_MODE_BATTLE_BOX) {
             syswk->app->moveErr = BOX2_MOVE_ERR_LAST_BATTLER;
@@ -1616,21 +1622,21 @@ static BOOL Box2Main_PartyOutCheck(Box2SysWork *syswk, u32 pos, u32 putPosition)
     if (Box2Main_BattlePokemonCheck(syswk, pos - BOX2_PARTY_POSITION) == FALSE) {
         return FALSE;
     }
-    return PML_ItemIsMail(PokeParty_GetParam(PokeParty_GetPkm(syswk->param->party, pos - BOX2_PARTY_POSITION),
-                                             PKM_PARAM_ITEM, NULL)) == TRUE
+    return PML_ItemIsMail(PokemonParty_GetParam(PokemonParty_GetPkm(syswk->param->party, pos - BOX2_PARTY_POSITION),
+                                                PKM_PARAM_ITEM, NULL)) == TRUE
                ? FALSE
                : TRUE;
 }
 
-// Whether the items of the Pokémon at getPos and putPosition can be swapped
-BOOL Box2Main_PokemonItemMoveCheck(Box2SysWork *syswk, u32 getPos, u32 putPosition) {
+// Whether the items of the Pokémon at getPosition and putPosition can be swapped
+BOOL Box2Main_PokemonItemMoveCheck(Box2SysWork *syswk, u32 getPosition, u32 putPosition) {
     if (Box2Main_GetPokemonParam(syswk, putPosition, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) == 0) {
         return FALSE;
     }
     if (Box2Main_GetPokemonParam(syswk, putPosition, syswk->tray, PKM_PARAM_IS_EGG, NULL) != 0) {
         return FALSE;
     }
-    if (PML_ItemIsMail(Box2Main_GetPokemonParam(syswk, getPos, syswk->tray, PKM_PARAM_ITEM, NULL)) == TRUE) {
+    if (PML_ItemIsMail(Box2Main_GetPokemonParam(syswk, getPosition, syswk->tray, PKM_PARAM_ITEM, NULL)) == TRUE) {
         return FALSE;
     }
     return PML_ItemIsMail(Box2Main_GetPokemonParam(syswk, putPosition, syswk->tray, PKM_PARAM_ITEM, NULL)) == TRUE
@@ -1660,7 +1666,7 @@ static void PokemonIconMoveParamMake(Box2SysWork *syswk, Box2PokemonMoveData *da
     s16 x, y;
 
     Box2Obj_GetPosition(syswk->app, syswk->app->pokemonIconId[data->iconPosition], &data->dx, &data->dy,
-                        CLACT_SURFACE_MAIN);
+                        CELL_ACTOR_SURFACE_MAIN);
     if (data->flag != BOX2_POKEMON_ICON_MOVE_HIDE_AFTER) {
         if (data->mvPosition < BOX2_BOXLIST_POSITION) {
             Box2Obj_GetIconPosition(data->mvPosition, &x, &y, syswk->iconPositionMode);
@@ -1668,9 +1674,9 @@ static void PokemonIconMoveParamMake(Box2SysWork *syswk, Box2PokemonMoveData *da
             Box2Obj_GetTrayIconPosition(syswk->app, data->mvPosition - BOX2_BOXLIST_POSITION, &x, &y);
         }
     } else if (syswk->tray > syswk->getTray) {
-        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_SCROLL_LEFT, &x, &y, CLACT_SURFACE_MAIN);
+        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_SCROLL_LEFT, &x, &y, CELL_ACTOR_SURFACE_MAIN);
     } else {
-        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_SCROLL_RIGHT, &x, &y, CLACT_SURFACE_MAIN);
+        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_SCROLL_RIGHT, &x, &y, CELL_ACTOR_SURFACE_MAIN);
     }
     PokemonIconMoveVector(data, &x, &y);
 }
@@ -1680,8 +1686,8 @@ static void PokemonIconChgParamMake(Box2SysWork *syswk, Box2PokemonMoveData *dat
     s16 x, y;
 
     Box2Obj_GetPosition(syswk->app, syswk->app->pokemonIconId[data->iconPosition], &data->dx, &data->dy,
-                        CLACT_SURFACE_MAIN);
-    Box2Obj_GetPosition(syswk->app, id, &x, &y, CLACT_SURFACE_MAIN);
+                        CELL_ACTOR_SURFACE_MAIN);
+    Box2Obj_GetPosition(syswk->app, id, &x, &y, CELL_ACTOR_SURFACE_MAIN);
     PokemonIconMoveVector(data, &x, &y);
 }
 
@@ -1689,30 +1695,30 @@ static void PokemonIconMoveSubParamMake(Box2SysWork *syswk, Box2PokemonMoveData 
     s16 x, y;
 
     Box2Obj_GetPosition(syswk->app, syswk->app->pokemonIconId[data->iconPosition], &data->dx, &data->dy,
-                        CLACT_SURFACE_MAIN);
+                        CELL_ACTOR_SURFACE_MAIN);
     Box2Obj_GetIconPosition(data->mvPosition, &x, &y, syswk->iconPositionMode);
     y += 192;
     PokemonIconMoveVector(data, &x, &y);
 }
 
 // Swaps two icons
-static void PokemonIconChgDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosition) {
+static void PokemonIconChgDataMake(Box2SysWork *syswk, u32 getPosition, u32 putPosition) {
     Box2PokemonMoveWork *work = syswk->app->vfunk.work;
 
     work->data[0].iconPosition = BOX2_BOXLIST_POSITION;
     work->data[0].mvPosition = putPosition;
-    work->data[0].dfPosition = getPos;
+    work->data[0].dfPosition = getPosition;
     work->data[0].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
     PokemonIconMoveParamMake(syswk, &work->data[0]);
     work->data[1].iconPosition = putPosition;
-    work->data[1].mvPosition = getPos;
+    work->data[1].mvPosition = getPosition;
     work->data[1].dfPosition = putPosition;
     work->data[1].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
     PokemonIconMoveParamMake(syswk, &work->data[1]);
 }
 
 // Sets up the moves of the icons when the held Pokémon is dropped at putPosition, and returns whether the drop moves it
-static BOOL PokemonIconMoveDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosition) {
+static BOOL PokemonIconMoveDataMake(Box2SysWork *syswk, u32 getPosition, u32 putPosition) {
     Box2PokemonMoveWork *work = syswk->app->vfunk.work;
     u32 count;
     u16 x, y;
@@ -1724,29 +1730,29 @@ static BOOL PokemonIconMoveDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosit
     work->setPosition = putPosition;
 
     if (putPosition == BOX2_GET_NONE) {
-        work->getPos = BOX2_GET_NONE;
+        work->getPosition = BOX2_GET_NONE;
         work->putPosition = BOX2_GET_NONE;
-        if (syswk->moveMode == BOX2_MOVE_MODE_RANGE && getPos >= BOX2_PARTY_POSITION) {
+        if (syswk->moveMode == BOX2_MOVE_MODE_RANGE && getPosition >= BOX2_PARTY_POSITION) {
             work->mode = BOX2_POKEMON_MOVE_INDIVIDUAL;
             for (y = 0; y < syswk->app->rangeHeight; y++) {
                 for (x = 0; x < syswk->app->rangeWidth; x++) {
                     work->data[x + y * syswk->app->rangeWidth].iconPosition =
                         x + (y * syswk->app->rangeWidth + BOX2_BOXLIST_POSITION);
-                    work->data[x + y * syswk->app->rangeWidth].mvPosition = x + (getPos + y * 2);
-                    work->data[x + y * syswk->app->rangeWidth].dfPosition = x + (getPos + y * 2);
+                    work->data[x + y * syswk->app->rangeWidth].mvPosition = x + (getPosition + y * 2);
+                    work->data[x + y * syswk->app->rangeWidth].dfPosition = x + (getPosition + y * 2);
                     work->data[x + y * syswk->app->rangeWidth].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
                     PokemonIconMoveParamMake(syswk, &work->data[x + y * syswk->app->rangeWidth]);
                 }
             }
         } else {
             work->data[0].iconPosition = BOX2_BOXLIST_POSITION;
-            work->data[0].mvPosition = getPos;
-            work->data[0].dfPosition = getPos;
+            work->data[0].mvPosition = getPosition;
+            work->data[0].dfPosition = getPosition;
             work->data[0].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
             if (syswk->tray == syswk->getTray) {
-                work->data[1].iconPosition = getPos;
-                work->data[1].mvPosition = getPos;
-                work->data[1].dfPosition = getPos;
+                work->data[1].iconPosition = getPosition;
+                work->data[1].mvPosition = getPosition;
+                work->data[1].dfPosition = getPosition;
                 work->data[1].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
             }
             PokemonIconMoveParamMake(syswk, &work->data[0]);
@@ -1754,56 +1760,56 @@ static BOOL PokemonIconMoveDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosit
         return FALSE;
     }
 
-    if ((getPos == putPosition && (getPos >= BOX2_PARTY_POSITION || syswk->tray == syswk->getTray)) ||
-        Box2Main_PokemonMoveCheck(syswk, getPos, putPosition) == FALSE) {
-        work->getPos = BOX2_GET_NONE;
+    if ((getPosition == putPosition && (getPosition >= BOX2_PARTY_POSITION || syswk->tray == syswk->getTray)) ||
+        Box2Main_PokemonMoveCheck(syswk, getPosition, putPosition) == FALSE) {
+        work->getPosition = BOX2_GET_NONE;
         work->putPosition = BOX2_GET_NONE;
-        if (syswk->moveMode == BOX2_MOVE_MODE_RANGE && getPos >= BOX2_PARTY_POSITION) {
+        if (syswk->moveMode == BOX2_MOVE_MODE_RANGE && getPosition >= BOX2_PARTY_POSITION) {
             work->mode = BOX2_POKEMON_MOVE_INDIVIDUAL;
             for (y = 0; y < syswk->app->rangeHeight; y++) {
                 for (x = 0; x < syswk->app->rangeWidth; x++) {
                     work->data[x + y * syswk->app->rangeWidth].iconPosition =
                         x + (y * syswk->app->rangeWidth + BOX2_BOXLIST_POSITION);
-                    work->data[x + y * syswk->app->rangeWidth].mvPosition = x + (getPos + y * 2);
-                    work->data[x + y * syswk->app->rangeWidth].dfPosition = x + (getPos + y * 2);
+                    work->data[x + y * syswk->app->rangeWidth].mvPosition = x + (getPosition + y * 2);
+                    work->data[x + y * syswk->app->rangeWidth].dfPosition = x + (getPosition + y * 2);
                     work->data[x + y * syswk->app->rangeWidth].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
                     PokemonIconMoveParamMake(syswk, &work->data[x + y * syswk->app->rangeWidth]);
                 }
             }
         } else {
             work->data[0].iconPosition = BOX2_BOXLIST_POSITION;
-            work->data[0].mvPosition = getPos;
-            work->data[0].dfPosition = getPos;
+            work->data[0].mvPosition = getPosition;
+            work->data[0].dfPosition = getPosition;
             work->data[0].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
-            work->data[1].iconPosition = getPos;
-            work->data[1].mvPosition = getPos;
-            work->data[1].dfPosition = getPos;
+            work->data[1].iconPosition = getPosition;
+            work->data[1].mvPosition = getPosition;
+            work->data[1].dfPosition = getPosition;
             work->data[1].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
             PokemonIconMoveParamMake(syswk, &work->data[0]);
         }
         return FALSE;
     }
 
-    work->getPos = getPos;
+    work->getPosition = getPosition;
     work->putPosition = putPosition;
-    count = PokeParty_GetPkmCount(syswk->param->party);
+    count = PokemonParty_GetPkmCount(syswk->param->party);
 
     // To a box of the box list
     if (putPosition >= BOX2_BOXLIST_POSITION) {
         if (syswk->moveMode == BOX2_MOVE_MODE_RANGE) {
-            if (getPos >= BOX2_PARTY_POSITION) {
+            if (getPosition >= BOX2_PARTY_POSITION) {
                 u8 mask;
                 u8 n;
 
                 work->mode = BOX2_POKEMON_MOVE_INDIVIDUAL;
-                start = getPos - BOX2_PARTY_POSITION;
+                start = getPosition - BOX2_PARTY_POSITION;
                 n = 0;
                 for (y = 0; y < syswk->app->rangeHeight; y++) {
                     for (x = 0; x < syswk->app->rangeWidth; x++) {
                         if (x + (start + y * 2) < count) {
                             work->data[n].iconPosition = x + (y * syswk->app->rangeWidth + BOX2_BOXLIST_POSITION);
                             work->data[n].mvPosition = putPosition;
-                            work->data[n].dfPosition = x + (getPos + y * 2);
+                            work->data[n].dfPosition = x + (getPosition + y * 2);
                             work->data[n].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
                             PokemonIconMoveParamMake(syswk, &work->data[n]);
                             n++;
@@ -1859,17 +1865,17 @@ static BOOL PokemonIconMoveDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosit
             work->data[0].dfPosition = BOX2_BOXLIST_POSITION;
             work->data[0].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
             PokemonIconMoveParamMake(syswk, &work->data[0]);
-            if (getPos >= BOX2_PARTY_POSITION) {
-                for (i = getPos - BOX2_PARTY_POSITION + 1; i < count; i++) {
+            if (getPosition >= BOX2_PARTY_POSITION) {
+                for (i = getPosition - BOX2_PARTY_POSITION + 1; i < count; i++) {
                     work->data[i].iconPosition = i + BOX2_PARTY_POSITION;
                     work->data[i].mvPosition = i + BOX2_PARTY_POSITION - 1;
                     work->data[i].dfPosition = i + BOX2_PARTY_POSITION;
                     work->data[i].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
                     PokemonIconMoveSubParamMake(syswk, &work->data[i]);
                 }
-                work->data[count].iconPosition = getPos;
+                work->data[count].iconPosition = getPosition;
                 work->data[count].mvPosition = count + BOX2_PARTY_POSITION - 1;
-                work->data[count].dfPosition = getPos;
+                work->data[count].dfPosition = getPosition;
                 work->data[count].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
                 PokemonIconMoveSubParamMake(syswk, &work->data[count]);
             }
@@ -1878,13 +1884,13 @@ static BOOL PokemonIconMoveDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosit
     }
 
     // From a box that isn't shown
-    if (syswk->tray != syswk->getTray && getPos < BOX2_PARTY_POSITION) {
+    if (syswk->tray != syswk->getTray && getPosition < BOX2_PARTY_POSITION) {
         if (putPosition >= BOX2_PARTY_POSITION && putPosition > count + BOX2_PARTY_POSITION) {
             putPosition = count + BOX2_PARTY_POSITION;
         }
         work->data[0].iconPosition = BOX2_BOXLIST_POSITION;
         work->data[0].mvPosition = putPosition;
-        work->data[0].dfPosition = getPos;
+        work->data[0].dfPosition = getPosition;
         work->data[0].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
         work->data[1].iconPosition = putPosition;
         work->data[1].mvPosition = putPosition;
@@ -1895,13 +1901,13 @@ static BOOL PokemonIconMoveDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosit
         return TRUE;
     }
 
-    if (getPos < BOX2_PARTY_POSITION) {
+    if (getPosition < BOX2_PARTY_POSITION) {
         if (putPosition < BOX2_PARTY_POSITION) {
-            PokemonIconChgDataMake(syswk, getPos, putPosition);
+            PokemonIconChgDataMake(syswk, getPosition, putPosition);
         } else if (putPosition - BOX2_PARTY_POSITION < count) {
-            PokemonIconChgDataMake(syswk, getPos, putPosition);
+            PokemonIconChgDataMake(syswk, getPosition, putPosition);
         } else if (syswk->moveMode != BOX2_MOVE_MODE_RANGE) {
-            PokemonIconChgDataMake(syswk, getPos, count + BOX2_PARTY_POSITION);
+            PokemonIconChgDataMake(syswk, getPosition, count + BOX2_PARTY_POSITION);
         } else {
             // A range of the box goes to the end of the party
             u8 n = 0;
@@ -1912,7 +1918,7 @@ static BOOL PokemonIconMoveDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosit
                     if (syswk->app->rangeFlags[y * 6 + x] != 0) {
                         work->data[n].iconPosition = x + (y * syswk->app->rangeWidth + BOX2_BOXLIST_POSITION);
                         work->data[n].mvPosition = count + BOX2_PARTY_POSITION + n;
-                        work->data[n].dfPosition = x + (getPos + y * 6);
+                        work->data[n].dfPosition = x + (getPosition + y * 6);
                         work->data[n].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
                         PokemonIconMoveParamMake(syswk, &work->data[n]);
                         n++;
@@ -1924,10 +1930,10 @@ static BOOL PokemonIconMoveDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosit
         u8 n = 0;
 
         if (Box2Main_GetPokemonParam(syswk, putPosition, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) != 0) {
-            PokemonIconChgDataMake(syswk, getPos, putPosition);
+            PokemonIconChgDataMake(syswk, getPosition, putPosition);
         } else if (syswk->moveMode != BOX2_MOVE_MODE_RANGE) {
             // The party closes up behind the Pokémon that leaves it
-            start = getPos - BOX2_PARTY_POSITION;
+            start = getPosition - BOX2_PARTY_POSITION;
             for (i = start + 1; i < count; i++) {
                 work->data[i].iconPosition = i + BOX2_PARTY_POSITION;
                 work->data[i].mvPosition = i + BOX2_PARTY_POSITION - 1;
@@ -1937,7 +1943,7 @@ static BOOL PokemonIconMoveDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosit
             }
             work->data[start].iconPosition = BOX2_BOXLIST_POSITION;
             work->data[start].mvPosition = putPosition;
-            work->data[start].dfPosition = getPos;
+            work->data[start].dfPosition = getPosition;
             work->data[start].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
             PokemonIconMoveParamMake(syswk, &work->data[start]);
             work->data[count].iconPosition = putPosition;
@@ -1951,13 +1957,13 @@ static BOOL PokemonIconMoveDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosit
             u8 mask;
 
             work->mode = BOX2_POKEMON_MOVE_INDIVIDUAL;
-            start = getPos - BOX2_PARTY_POSITION;
+            start = getPosition - BOX2_PARTY_POSITION;
             for (row = 0; row < syswk->app->rangeHeight; row++) {
                 for (col = 0; col < syswk->app->rangeWidth; col++) {
                     if (col + (start + row * 2) < count) {
                         work->data[n].iconPosition = col + (row * syswk->app->rangeWidth + BOX2_BOXLIST_POSITION);
                         work->data[n].mvPosition = col + (putPosition + row * 6);
-                        work->data[n].dfPosition = col + (getPos + row * 2);
+                        work->data[n].dfPosition = col + (getPosition + row * 2);
                         work->data[n].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
                         PokemonIconMoveParamMake(syswk, &work->data[n]);
                         n++;
@@ -2004,9 +2010,9 @@ static BOOL PokemonIconMoveDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosit
         }
     } else if (putPosition - BOX2_PARTY_POSITION < count) {
         // Within the party
-        PokemonIconChgDataMake(syswk, getPos, putPosition);
+        PokemonIconChgDataMake(syswk, getPosition, putPosition);
     } else if (syswk->moveMode != BOX2_MOVE_MODE_RANGE) {
-        start = getPos - BOX2_PARTY_POSITION;
+        start = getPosition - BOX2_PARTY_POSITION;
         for (i = start + 1; i < count; i++) {
             work->data[i].iconPosition = i + BOX2_PARTY_POSITION;
             work->data[i].mvPosition = i + BOX2_PARTY_POSITION - 1;
@@ -2016,7 +2022,7 @@ static BOOL PokemonIconMoveDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosit
         }
         work->data[start].iconPosition = BOX2_BOXLIST_POSITION;
         work->data[start].mvPosition = count + BOX2_PARTY_POSITION - 1;
-        work->data[start].dfPosition = getPos;
+        work->data[start].dfPosition = getPosition;
         work->data[start].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
         PokemonIconMoveParamMake(syswk, &work->data[start]);
     } else {
@@ -2025,7 +2031,7 @@ static BOOL PokemonIconMoveDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosit
         u8 n;
 
         work->mode = BOX2_POKEMON_MOVE_INDIVIDUAL;
-        start = getPos - BOX2_PARTY_POSITION;
+        start = getPosition - BOX2_PARTY_POSITION;
         mask = 0;
         n = 0;
         for (i = 0; i < count; i++) {
@@ -2069,7 +2075,7 @@ static BOOL PokemonIconMoveDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosit
                     u8 k;
 
                     data->iconPosition = x + (y * syswk->app->rangeWidth + BOX2_BOXLIST_POSITION);
-                    data->dfPosition = x + (getPos + y * 2);
+                    data->dfPosition = x + (getPosition + y * 2);
                     for (k = 0; k < count; k++) {
                         if (!(mask & (1 << k))) {
                             data->mvPosition = k + BOX2_PARTY_POSITION;
@@ -2088,7 +2094,7 @@ static BOOL PokemonIconMoveDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosit
 }
 
 // Sets up the moves of the icons when a party Pokémon is dropped into the box
-static void PokemonIconPartyOutDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosition) {
+static void PokemonIconPartyOutDataMake(Box2SysWork *syswk, u32 getPosition, u32 putPosition) {
     Box2PokemonMoveWork *work = syswk->app->vfunk.work;
     u32 count;
     u32 i;
@@ -2096,16 +2102,16 @@ static void PokemonIconPartyOutDataMake(Box2SysWork *syswk, u32 getPos, u32 putP
 
     work->mode = BOX2_POKEMON_MOVE_GROUP;
     MI_CpuFill8(work->data, 0, sizeof(work->data));
-    if (putPosition == BOX2_GET_NONE || Box2Main_PartyOutCheck(syswk, getPos, putPosition) == FALSE) {
-        work->getPos = BOX2_GET_NONE;
+    if (putPosition == BOX2_GET_NONE || Box2Main_PartyOutCheck(syswk, getPosition, putPosition) == FALSE) {
+        work->getPosition = BOX2_GET_NONE;
         work->putPosition = BOX2_GET_NONE;
         work->data[0].iconPosition = BOX2_BOXLIST_POSITION;
-        work->data[0].mvPosition = getPos;
-        work->data[0].dfPosition = getPos;
+        work->data[0].mvPosition = getPosition;
+        work->data[0].dfPosition = getPosition;
         work->data[0].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
-        work->data[1].iconPosition = getPos;
-        work->data[1].mvPosition = getPos;
-        work->data[1].dfPosition = getPos;
+        work->data[1].iconPosition = getPosition;
+        work->data[1].mvPosition = getPosition;
+        work->data[1].dfPosition = getPosition;
         work->data[1].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
         PokemonIconMoveParamMake(syswk, &work->data[0]);
         return;
@@ -2118,11 +2124,11 @@ static void PokemonIconPartyOutDataMake(Box2SysWork *syswk, u32 getPos, u32 putP
         BoxSaveAccessor_GetNextFreeBoxSlot(syswk->param->boxes, &tray, &slot);
         putPosition = slot;
     }
-    work->getPos = getPos;
+    work->getPosition = getPosition;
     work->putPosition = putPosition;
-    count = PokeParty_GetPkmCount(syswk->param->party);
+    count = PokemonParty_GetPkmCount(syswk->param->party);
     if (putPosition < BOX2_PARTY_POSITION) {
-        index = getPos - BOX2_PARTY_POSITION;
+        index = getPosition - BOX2_PARTY_POSITION;
         for (i = index + 1; i < count; i++) {
             work->data[i].iconPosition = i + BOX2_PARTY_POSITION;
             work->data[i].mvPosition = i + BOX2_PARTY_POSITION - 1;
@@ -2132,7 +2138,7 @@ static void PokemonIconPartyOutDataMake(Box2SysWork *syswk, u32 getPos, u32 putP
         }
         work->data[index].iconPosition = BOX2_BOXLIST_POSITION;
         work->data[index].mvPosition = putPosition;
-        work->data[index].dfPosition = getPos;
+        work->data[index].dfPosition = getPosition;
         work->data[index].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
         PokemonIconChgParamMake(syswk, &work->data[index]);
         work->data[count].iconPosition = putPosition;
@@ -2144,23 +2150,23 @@ static void PokemonIconPartyOutDataMake(Box2SysWork *syswk, u32 getPos, u32 putP
 }
 
 // Sets up the moves of the icons when a box Pokémon is dropped into the party
-static void PokemonIconPartyInDataMake(Box2SysWork *syswk, u32 getPos, u32 putPosition) {
+static void PokemonIconPartyInDataMake(Box2SysWork *syswk, u32 getPosition, u32 putPosition) {
     Box2PokemonMoveWork *work = syswk->app->vfunk.work;
     u32 count;
 
     work->mode = BOX2_POKEMON_MOVE_GROUP;
     MI_CpuFill8(work->data, 0, sizeof(work->data));
-    count = PokeParty_GetPkmCount(syswk->param->party);
+    count = PokemonParty_GetPkmCount(syswk->param->party);
     if (putPosition == BOX2_GET_NONE || count == PARTY_SIZE) {
-        work->getPos = BOX2_GET_NONE;
+        work->getPosition = BOX2_GET_NONE;
         work->putPosition = BOX2_GET_NONE;
         work->data[0].iconPosition = BOX2_BOXLIST_POSITION;
-        work->data[0].mvPosition = getPos;
-        work->data[0].dfPosition = getPos;
+        work->data[0].mvPosition = getPosition;
+        work->data[0].dfPosition = getPosition;
         work->data[0].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
-        work->data[1].iconPosition = getPos;
-        work->data[1].mvPosition = getPos;
-        work->data[1].dfPosition = getPos;
+        work->data[1].iconPosition = getPosition;
+        work->data[1].mvPosition = getPosition;
+        work->data[1].dfPosition = getPosition;
         work->data[1].flag = BOX2_POKEMON_ICON_MOVE_VISIBLE;
         PokemonIconMoveParamMake(syswk, &work->data[0]);
         return;
@@ -2168,9 +2174,9 @@ static void PokemonIconPartyInDataMake(Box2SysWork *syswk, u32 getPos, u32 putPo
     if (putPosition <= count + BOX2_PARTY_POSITION - 1) {
         putPosition = count + BOX2_PARTY_POSITION;
     }
-    work->getPos = getPos;
+    work->getPosition = getPosition;
     work->putPosition = putPosition;
-    PokemonIconChgDataMake(syswk, getPos, count + BOX2_PARTY_POSITION);
+    PokemonIconChgDataMake(syswk, getPosition, count + BOX2_PARTY_POSITION);
 }
 
 // Where the icon at iconPosition is going, or the cursor's position if it doesn't move
@@ -2214,7 +2220,7 @@ static void PokemonIconFreeDataMake(Box2SysWork *syswk, u32 pos) {
 // Moves the actors of the moved icons to their new positions in pokemonIconId
 static void PokemonIconBufPositionChange(Box2SysWork *syswk, Box2PokemonMoveWork *work) {
     u8 ids[BOX2_POKEMON_MOVE_MAX];
-    u16 heldPos = BOX2_HELD_POSITION_NONE;
+    u16 heldPosition = BOX2_HELD_POSITION_NONE;
     u16 i;
 
     for (i = 0; i < BOX2_POKEMON_MOVE_MAX; i++) {
@@ -2228,18 +2234,18 @@ static void PokemonIconBufPositionChange(Box2SysWork *syswk, Box2PokemonMoveWork
             if (data->mvPosition <= BOX2_BOXLIST_POSITION) {
                 syswk->app->pokemonIconId[data->mvPosition] = ids[i];
                 if (data->iconPosition == BOX2_BOXLIST_POSITION) {
-                    heldPos = data->mvPosition;
+                    heldPosition = data->mvPosition;
                 }
             } else {
                 syswk->app->pokemonIconId[BOX2_BOXLIST_POSITION] = ids[i];
                 if (data->iconPosition == BOX2_BOXLIST_POSITION) {
-                    heldPos = BOX2_BOXLIST_POSITION;
+                    heldPosition = BOX2_BOXLIST_POSITION;
                 }
             }
         }
     }
-    if (heldPos != BOX2_HELD_POSITION_NONE) {
-        Box2Obj_PutDownRangeIcons(syswk->app, heldPos, syswk->app->rangeWidth, syswk->app->rangeHeight);
+    if (heldPosition != BOX2_HELD_POSITION_NONE) {
+        Box2Obj_PutDownRangeIcons(syswk->app, heldPosition, syswk->app->rangeWidth, syswk->app->rangeHeight);
     }
     for (i = 0; i < BOX2_BOXLIST_POSITION; i++) {
         Box2Obj_SetIconPriority(syswk->app, i, TRUE);
@@ -2384,7 +2390,7 @@ static void ItemIconMoveMakeCore(Box2SysWork *syswk, u32 setPosition, u32 putPos
     s16 px, py;
     int diff;
 
-    Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_ITEM_ICON, &cx, &cy, CLACT_SURFACE_MAIN);
+    Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_ITEM_ICON, &cx, &cy, CELL_ACTOR_SURFACE_MAIN);
     Box2Obj_GetIconPosition(putPosition, &px, &py, mvMode);
     if (hand == TRUE) {
         px += 8;
@@ -2423,11 +2429,11 @@ static void Box2Main_ItemIconMoveMakeScroll(Box2SysWork *syswk, u32 mvMode) {
     s16 px, py;
     int diff;
 
-    Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_ITEM_ICON, &cx, &cy, CLACT_SURFACE_MAIN);
+    Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_ITEM_ICON, &cx, &cy, CELL_ACTOR_SURFACE_MAIN);
     if (syswk->tray > syswk->getTray) {
-        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_SCROLL_LEFT, &px, &py, CLACT_SURFACE_MAIN);
+        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_SCROLL_LEFT, &px, &py, CELL_ACTOR_SURFACE_MAIN);
     } else {
-        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_SCROLL_RIGHT, &px, &py, CLACT_SURFACE_MAIN);
+        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_SCROLL_RIGHT, &px, &py, CELL_ACTOR_SURFACE_MAIN);
     }
     work->putPosition = BOX2_GET_NONE;
     work->setPosition = BOX2_GET_NONE;
@@ -2515,12 +2521,12 @@ static void WallCharLoad(Box2SysWork *syswk, u32 wallpaper, u32 offset) {
     NNSG2dCharacterData *chr;
     void *buf = GFL_G2DIOReadBGNCGR(ARCID_BOX2, wallpaper + 14, TRUE, &chr, HEAPID_BOX2_APP);
 
-    GFL_BGSysLoadChar(3, chr->pRawData, chr->szByte, offset);
+    GFL_BGSystemLoadChar(3, chr->pRawData, chr->szByte, offset);
     GFL_HeapFree(buf);
 }
 
 static void WallPaletteLoad(Box2SysWork *syswk, u32 wallpaper, u32 palette) {
-    GFL_BGSysLoadNCLRDefault(ARCID_BOX2, wallpaper + 38, 0, palette * 32, 0x20, HEAPID_BOX2_APP);
+    GFL_BGSystemLoadNCLRDefault(ARCID_BOX2, wallpaper + 38, 0, palette * 32, 0x20, HEAPID_BOX2_APP);
 }
 
 static void WallScreenLoad(Box2SysWork *syswk, u32 wallpaper, u32 x, u32 charOffset, u32 palette) {
@@ -2538,7 +2544,7 @@ static void WallScreenLoad(Box2SysWork *syswk, u32 wallpaper, u32 x, u32 charOff
         px = x;
         for (i = 0; i < 21; i++) {
             tile = charOffset + ((palette << 12) + (row[i] & 0xfff));
-            GFL_BGSysLoadScrAreaAll(3, &tile, px, y + 1, 1, 1);
+            GFL_BGSystemLoadScriptAreaAll(3, &tile, px, y + 1, 1, 1);
             px++;
             if (px >= 64) {
                 px = 0;
@@ -2546,15 +2552,15 @@ static void WallScreenLoad(Box2SysWork *syswk, u32 wallpaper, u32 x, u32 charOff
         }
     }
     GFL_HeapFree(buf);
-    GFL_BGSysFillScrArea(3, 0xe287, px, 0, 2, 20, 17);
-    GFL_BGSysFillScrArea(3, 0xe287 + 41, px, 5, 2, 1, 17);
+    GFL_BGSystemFillScriptArea(3, 0xe287, px, 0, 2, 20, 17);
+    GFL_BGSystemFillScriptArea(3, 0xe287 + 41, px, 5, 2, 1, 17);
 }
 
 static void WallGraphicSet(Box2SysWork *syswk, u32 wallpaper, u32 x, u32 charOffset, u32 palette) {
     WallCharLoad(syswk, wallpaper, charOffset);
     WallPaletteLoad(syswk, wallpaper, palette);
     WallScreenLoad(syswk, wallpaper, x, charOffset, palette);
-    GFL_BGSysQueueScrLoad(3);
+    GFL_BGSystemQueueScriptLoad(3);
 }
 
 // Puts a box's wallpaper on the other half of BG 3, which then scrolls to it
@@ -2613,11 +2619,11 @@ void Box2Main_WallPaperChange(Box2SysWork *syswk, u32 wallpaper) {
     WallCharLoad(syswk, wallpaper, charOffset);
     PaletteFade_LoadNCLR(syswk->app->palFade, ARCID_BOX2, wallpaper + 38, HEAPID_BOX2_APP, 0, 0x20, palette << 4);
     WallScreenLoad(syswk, wallpaper, syswk->app->wallPx, charOffset, palette);
-    GFL_BGSysQueueScrLoad(3);
+    GFL_BGSystemQueueScriptLoad(3);
 }
 
 u32 Box2Main_GetWallPaperNumber(Box2SysWork *syswk, u32 tray) {
-    return getBoxNumFromIdx(syswk->param->boxes, tray);
+    return getBoxNumberFromIdx(syswk->param->boxes, tray);
 }
 
 // Reads the data of a Pokémon that the upper screen shows; NULL if there is none
@@ -2650,7 +2656,7 @@ static Box2PokemonInfo *PokemonInfoDataMake(BoxPkm *pkm) {
         }
         if (doesPokerusHaveDuration(pkm) == TRUE) {
             info->pokerus = BOX2_POKERUS_ACTIVE;
-        } else if (doesPokeHavePokerus(pkm) == TRUE) {
+        } else if (doesPokemonHavePokerus(pkm) == TRUE) {
             info->pokerus = BOX2_POKERUS_CURED;
         } else {
             info->pokerus = BOX2_POKERUS_NONE;
@@ -2680,7 +2686,7 @@ static void PokemonInfoPutModeNormal(Box2SysWork *syswk, Box2PokemonInfo *info) 
     Box2Bmp_PrintPokemonInfo(syswk, info);
     Box2Main_MarkingPutSub(syswk, info->mark);
     PokemonInfoIconPut(syswk->app, info);
-    GFL_BGSysMoveBGReq(5, BG_MOVE_SET_Y, 0);
+    GFL_BGSystemMoveBGRequest(5, BG_MOVE_SET_Y, 0);
 }
 
 // Shows the Pokémon at a position on the upper screen; FALSE if there is none
@@ -2742,7 +2748,7 @@ void Box2Main_PokemonInfoOff(Box2SysWork *syswk) {
     Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_SHINY, FALSE);
     Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_POKERUS_CURED, FALSE);
     Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_POKERUS_ACTIVE, FALSE);
-    GFL_BGSysMoveBGReq(5, BG_MOVE_SET_Y, 192);
+    GFL_BGSystemMoveBGRequest(5, BG_MOVE_SET_Y, 192);
 }
 
 void Box2Main_PokemonSelectOff(Box2SysWork *syswk) {
@@ -2855,7 +2861,7 @@ static u32 BoxMovePutAreaCheck(Box2SysWork *syswk, s16 x, s16 y) {
 }
 
 int Box2Main_PokemonStatusCall(Box2SysWork *syswk) {
-    PStatusParam *param = GFL_HeapAllocate(HEAPID_BOX2, sizeof(PStatusParam), FALSE, "box2_main.c", 4544);
+    PokemonStatusParam *param = GFL_HeapAllocate(HEAPID_BOX2, sizeof(PokemonStatusParam), FALSE, "box2_main.c", 4544);
 
     if (syswk->pos < BOX2_PARTY_POSITION) {
         param->party = (PokeParty *)Box2Main_GetBoxPkm(syswk, syswk->getTray, 0);
@@ -2865,7 +2871,7 @@ int Box2Main_PokemonStatusCall(Box2SysWork *syswk) {
     } else {
         param->party = syswk->param->party;
         param->dataType = PSTATUS_DATA_PARTY;
-        param->partyCount = PokeParty_GetPkmCount(syswk->param->party);
+        param->partyCount = PokemonParty_GetPkmCount(syswk->param->party);
         param->partyIndex = syswk->pos - BOX2_PARTY_POSITION;
     }
     param->page = PSTATUS_PAGE_INFO;
@@ -2883,7 +2889,7 @@ int Box2Main_PokemonStatusCall(Box2SysWork *syswk) {
 }
 
 int Box2Main_PokemonStatusExit(Box2SysWork *syswk) {
-    PStatusParam *param = syswk->subProcWork;
+    PokemonStatusParam *param = syswk->subProcWork;
 
     if (syswk->pickState == BOX2_PICK_NONE) {
         if (syswk->pos < BOX2_PARTY_POSITION) {
@@ -2916,8 +2922,8 @@ int Box2Main_NameInputCall(Box2SysWork *syswk) {
     TrainerGameInfoSave *gameInfo = getTrainerGameInfoAddress(GameData_GetSaveControl(syswk->param->gameData));
     Box2NameInputWork *work = GFL_HeapAllocate(HEAPID_BOX2, sizeof(Box2NameInputWork), TRUE, "box2_main.c", 4659);
 
-    work->name = GFL_StrBufCreate(20, HEAPID_BOX2);
-    loadBoxNameToStrbuf(syswk->param->boxes, syswk->tray, work->name);
+    work->name = GFL_StringBufCreate(20, HEAPID_BOX2);
+    loadBoxNameToStringBuffer(syswk->param->boxes, syswk->tray, work->name);
     work->param = setupNameEntry(HEAPID_BOX2, NAME_ENTRY_BOX, 0, 0, 8, work->name, gameInfo);
     work->param->skipChecks = NAME_ENTRY_SKIP_DIGIT_LIMIT;
     QueueGameProc(syswk->procManager, OVERLAY_ID(280), &NAME_ENTRY_PROC_FUNCTIONS, work->param);
@@ -2929,11 +2935,11 @@ int Box2Main_NameInputExit(Box2SysWork *syswk) {
     Box2NameInputWork *work = syswk->subProcWork;
 
     if (work->param->canceled == 0) {
-        getBoxNameFromStrbuf(syswk->param->boxes, syswk->tray, work->param->name);
+        getBoxNameFromStringBuffer(syswk->param->boxes, syswk->tray, work->param->name);
     }
     syswk->subRet = work->param->canceled;
     NameEntryParam_Free(work->param);
-    GFL_StrBufFree(work->name);
+    GFL_StringBufFree(work->name);
     GFL_HeapFree(syswk->subProcWork);
     Box2Main_InitSettings(syswk);
     return 0;
@@ -2963,7 +2969,7 @@ static void PokemonIconRangeTouchMove(Box2SysWork *syswk, u32 x, u32 y) {
         for (col = 0; col < syswk->app->rangeWidth; col++) {
             Box2Obj_SetPosition(syswk->app,
                                 syswk->app->pokemonIconId[BOX2_BOXLIST_POSITION + row * syswk->app->rangeWidth + col],
-                                (s16)x + col * 24, (s16)y - 8 + row * 24, CLACT_SURFACE_MAIN);
+                                (s16)x + col * 24, (s16)y - 8 + row * 24, CELL_ACTOR_SURFACE_MAIN);
         }
     }
     Box2Obj_PutRangeCount(syswk->app, x, y);
@@ -2998,7 +3004,7 @@ BOOL Box2Main_VFunctionPokemonMoveTouchParty(Box2SysWork *syswk) {
                 pos = BoxMovePutAreaCheck(syswk, syswk->app->tpx, syswk->app->tpy);
                 if (pos == BOX2_GET_NONE || PokemonIconMoveDataMake(syswk, syswk->pos, pos) == FALSE) {
                     Box2Frame_SlideBoxListOut(syswk->app->bgWindowFrame);
-                    GFL_SndSEPlay(SEQ_SE_SYS_42);
+                    GFL_SoundSEPlay(SEQ_SE_SYS_42);
                     vf->seq = BOX2_POKEMON_DRAG_CANCEL_CLOSE_BOX_LIST;
                     break;
                 }
@@ -3039,12 +3045,12 @@ BOOL Box2Main_VFunctionPokemonMoveTouchParty(Box2SysWork *syswk) {
                 syswk->getTray = BOX2_GET_NONE;
                 syswk->iconPositionMode = BOX2_ICON_POSITION_PARTY_RIGHT;
                 Box2Frame_SlidePartyRight(syswk->app->bgWindowFrame);
-                GFL_SndSEPlay(SEQ_SE_SYS_42);
+                GFL_SoundSEPlay(SEQ_SE_SYS_42);
                 Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_TRAY, FALSE);
                 Box2Obj_ShowScrollArrows(syswk->app, TRUE);
                 Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_PARTY, syswk->pos);
                 if (syswk->param->mode == BOX2_MODE_BATTLE_BOX) {
-                    CursorMove_DisablePos(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
+                    CursorMove_DisablePosition(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
                 }
                 Box2Obj_SetButtons(syswk, BOX2_BUTTON_DISABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_DISABLED,
                                    BOX2_BUTTON_DISABLED);
@@ -3054,11 +3060,11 @@ BOOL Box2Main_VFunctionPokemonMoveTouchParty(Box2SysWork *syswk) {
             if (vf->cnt == 0) {
                 res = Box2Ui_GetTrayArrowHeld();
                 if (res == BOX2_TRAY_SCROLL_L) {
-                    GFL_SndSEPlay(SEQ_SE_SELECT1);
+                    GFL_SoundSEPlay(SEQ_SE_SELECT1);
                     Box2Main_ScrollTray(syswk, FALSE);
                     vf->seq = BOX2_POKEMON_DRAG_SCROLL_LEFT;
                 } else if (res == BOX2_TRAY_SCROLL_R) {
-                    GFL_SndSEPlay(SEQ_SE_SELECT1);
+                    GFL_SoundSEPlay(SEQ_SE_SELECT1);
                     Box2Main_ScrollTray(syswk, TRUE);
                     vf->seq = BOX2_POKEMON_DRAG_SCROLL_RIGHT;
                 }
@@ -3069,16 +3075,16 @@ BOOL Box2Main_VFunctionPokemonMoveTouchParty(Box2SysWork *syswk) {
                         if (Box2Frame_IsBoxListIn(syswk->app->bgWindowFrame) == TRUE) {
                             Box2Frame_SlideBoxListOut(syswk->app->bgWindowFrame);
                             Box2Main_SetFrameButtonAnim(syswk, BOX2_FRAME_PARTY_BUTTON);
-                            GFL_SndSEPlay(SEQ_SE_DECIDE1);
-                            GFL_SndSEPlay(SEQ_SE_SYS_42);
+                            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
+                            GFL_SoundSEPlay(SEQ_SE_SYS_42);
                             syswk->app->switchButtonHeld = 1;
                             vf->seq = BOX2_POKEMON_DRAG_CLOSE_BOX_LIST;
                         }
                         if (Box2Frame_IsPartyAtRight(syswk->app->bgWindowFrame) == TRUE) {
                             Box2Frame_SlidePartyDown(syswk->app->bgWindowFrame);
                             Box2Main_SetFrameButtonAnim(syswk, BOX2_FRAME_BOX_LIST_BUTTON);
-                            GFL_SndSEPlay(SEQ_SE_DECIDE1);
-                            GFL_SndSEPlay(SEQ_SE_SYS_42);
+                            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
+                            GFL_SoundSEPlay(SEQ_SE_SYS_42);
                             syswk->app->switchButtonHeld = 1;
                             vf->seq = BOX2_POKEMON_DRAG_CLOSE_PARTY;
                         }
@@ -3090,12 +3096,12 @@ BOOL Box2Main_VFunctionPokemonMoveTouchParty(Box2SysWork *syswk) {
             if (Box2Frame_IsBoxListIn(syswk->app->bgWindowFrame) == TRUE) {
                 res = Box2Ui_GetBoxListArrowHeld();
                 if (res == BOX2_BOX_LIST_ARROW_UP) {
-                    GFL_SndSEPlay(SEQ_SE_SELECT1);
+                    GFL_SoundSEPlay(SEQ_SE_SELECT1);
                     Box2Main_StartBoxListScroll(syswk, -1);
                     vf->seq = BOX2_POKEMON_DRAG_LIST_SCROLL_UP;
                     vf->cnt = 0;
                 } else if (res == BOX2_BOX_LIST_ARROW_DOWN) {
-                    GFL_SndSEPlay(SEQ_SE_SELECT1);
+                    GFL_SoundSEPlay(SEQ_SE_SELECT1);
                     Box2Main_StartBoxListScroll(syswk, 1);
                     vf->seq = BOX2_POKEMON_DRAG_LIST_SCROLL_DOWN;
                     vf->cnt = 0;
@@ -3114,7 +3120,7 @@ BOOL Box2Main_VFunctionPokemonMoveTouchParty(Box2SysWork *syswk) {
         break;
     case BOX2_POKEMON_DRAG_PLACE_ICONS:
         if (Box2Main_VFunctionGetPokemonMove(syswk) == FALSE) {
-            GFL_SndSEPlay(SEQ_SE_SYS_40);
+            GFL_SoundSEPlay(SEQ_SE_SYS_40);
             vf->seq = BOX2_POKEMON_DRAG_WAIT_FRAMES;
         }
         break;
@@ -3173,7 +3179,7 @@ BOOL Box2Main_VFunctionPokemonMoveTouchParty(Box2SysWork *syswk) {
             Box2Obj_PutPartyIconsLeftBelow(syswk, TRUE);
             Box2Frame_HidePartyButton(syswk->app);
             Box2Frame_ShowBoxListButton(syswk->app);
-            GFL_SndSEPlay(SEQ_SE_SYS_42);
+            GFL_SoundSEPlay(SEQ_SE_SYS_42);
             vf->seq = BOX2_POKEMON_DRAG_OPEN_PARTY;
         }
         if (GFL_HIDGetTouchHeldPoint(&x, &y) == TRUE) {
@@ -3194,7 +3200,7 @@ BOOL Box2Main_VFunctionPokemonMoveTouchParty(Box2SysWork *syswk) {
             Box2Main_OpenBoxList(syswk);
             Box2Frame_HideBoxListButton(syswk->app);
             Box2Frame_ShowPartyButton(syswk->app);
-            GFL_SndSEPlay(SEQ_SE_SYS_42);
+            GFL_SoundSEPlay(SEQ_SE_SYS_42);
             vf->seq = BOX2_POKEMON_DRAG_OPEN_BOX_LIST;
         }
         if (GFL_HIDGetTouchHeldPoint(&x, &y) == TRUE) {
@@ -3208,7 +3214,7 @@ BOOL Box2Main_VFunctionPokemonMoveTouchParty(Box2SysWork *syswk) {
             Box2Obj_ShowPokemonOutline(syswk, TRUE);
         } else {
             Box2Obj_ShowPokemonOutline(syswk, FALSE);
-            CursorMove_SetPos(syswk->app->cursorMove, syswk->pos);
+            CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
             Box2Ui_PlaceCursorActor(syswk, syswk->pos);
             Box2Obj_ShowCursor(syswk, TRUE);
         }
@@ -3218,7 +3224,7 @@ BOOL Box2Main_VFunctionPokemonMoveTouchParty(Box2SysWork *syswk) {
         if (Box2Main_VFunctionBoxListSlideIn(syswk) == FALSE) {
             Box2Frame_PutPartyRightBelow(syswk->app->bgWindowFrame);
             Box2Frame_SlidePartyUp(syswk->app->bgWindowFrame);
-            GFL_SndSEPlay(SEQ_SE_SYS_42);
+            GFL_SoundSEPlay(SEQ_SE_SYS_42);
             vf->seq = BOX2_POKEMON_DRAG_CANCEL_OPEN_PARTY;
         }
         break;
@@ -3246,7 +3252,7 @@ BOOL Box2Main_VFunctionPokemonMoveTouch(Box2SysWork *syswk) {
 
     if (vf->seq != BOX2_POKEMON_DRAG_OPEN_BOX_LIST && vf->seq != BOX2_POKEMON_DRAG_CLOSE_BOX_LIST &&
         vf->seq != BOX2_POKEMON_DRAG_CANCEL_CLOSE_BOX_LIST &&
-        BGWinFrame_IsMoving(syswk->app->bgWindowFrame, BOX2_FRAME_BOX_LIST) == TRUE) {
+        BGWindowFrame_IsMoving(syswk->app->bgWindowFrame, BOX2_FRAME_BOX_LIST) == TRUE) {
         frameMove = Box2Main_VFunctionBoxListSlideOut(syswk);
     }
     frameMove2 = Box2Frame_MenuMoveStep(syswk->app->bgWindowFrame);
@@ -3271,7 +3277,7 @@ BOOL Box2Main_VFunctionPokemonMoveTouch(Box2SysWork *syswk) {
                         Box2Obj_ShowBoxNameFrame(syswk, 0, FALSE);
                         Box2Obj_ShowRangeIcons(syswk, FALSE);
                         Box2Obj_SetRangeAnim(syswk, 0);
-                        GFL_SndSEPlay(SEQ_SE_SYS_42);
+                        GFL_SoundSEPlay(SEQ_SE_SYS_42);
                         vf->seq = BOX2_POKEMON_DRAG_CANCEL_CLOSE_BOX_LIST;
                         break;
                     }
@@ -3299,7 +3305,7 @@ BOOL Box2Main_VFunctionPokemonMoveTouch(Box2SysWork *syswk) {
                         (pos == BOX2_GET_NONE || PokemonIconMoveDataMake(syswk, syswk->pos, pos) == FALSE)) {
                         Box2Frame_SlideBoxListOut(syswk->app->bgWindowFrame);
                         Box2Obj_ShowBoxNameFrame(syswk, 0, FALSE);
-                        GFL_SndSEPlay(SEQ_SE_SYS_42);
+                        GFL_SoundSEPlay(SEQ_SE_SYS_42);
                         vf->seq = BOX2_POKEMON_DRAG_CANCEL_CLOSE_BOX_LIST;
                         break;
                     }
@@ -3355,7 +3361,7 @@ BOOL Box2Main_VFunctionPokemonMoveTouch(Box2SysWork *syswk) {
             syswk->pos != Box2Ui_GetTrayPokemonAt(x, y)) {
             syswk->trayScroll = syswk->tray;
             Box2Main_OpenBoxList(syswk);
-            GFL_SndSEPlay(SEQ_SE_SYS_42);
+            GFL_SoundSEPlay(SEQ_SE_SYS_42);
             Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_BOXLIST, syswk->pos);
             Box2Obj_SetButtons(syswk, BOX2_BUTTON_DISABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_DISABLED,
                                BOX2_BUTTON_DISABLED);
@@ -3365,11 +3371,11 @@ BOOL Box2Main_VFunctionPokemonMoveTouch(Box2SysWork *syswk) {
         if (vf->cnt == 0) {
             res = Box2Ui_GetTrayArrowHeld();
             if (res == BOX2_TRAY_SCROLL_L) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
                 Box2Main_ScrollTray(syswk, FALSE);
                 vf->seq = BOX2_POKEMON_DRAG_SCROLL_LEFT;
             } else if (res == BOX2_TRAY_SCROLL_R) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
                 Box2Main_ScrollTray(syswk, TRUE);
                 vf->seq = BOX2_POKEMON_DRAG_SCROLL_RIGHT;
             }
@@ -3380,16 +3386,16 @@ BOOL Box2Main_VFunctionPokemonMoveTouch(Box2SysWork *syswk) {
                     if (Box2Frame_IsBoxListIn(syswk->app->bgWindowFrame) == TRUE) {
                         Box2Frame_SlideBoxListOut(syswk->app->bgWindowFrame);
                         Box2Main_SetFrameButtonAnim(syswk, BOX2_FRAME_PARTY_BUTTON);
-                        GFL_SndSEPlay(SEQ_SE_DECIDE1);
-                        GFL_SndSEPlay(SEQ_SE_SYS_42);
+                        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
+                        GFL_SoundSEPlay(SEQ_SE_SYS_42);
                         syswk->app->switchButtonHeld = 1;
                         vf->seq = BOX2_POKEMON_DRAG_CLOSE_BOX_LIST;
                     }
                     if (Box2Frame_IsPartyAtRight(syswk->app->bgWindowFrame) == TRUE) {
                         Box2Frame_SlidePartyDown(syswk->app->bgWindowFrame);
                         Box2Main_SetFrameButtonAnim(syswk, BOX2_FRAME_BOX_LIST_BUTTON);
-                        GFL_SndSEPlay(SEQ_SE_DECIDE1);
-                        GFL_SndSEPlay(SEQ_SE_SYS_42);
+                        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
+                        GFL_SoundSEPlay(SEQ_SE_SYS_42);
                         syswk->app->switchButtonHeld = 1;
                         vf->seq = BOX2_POKEMON_DRAG_CLOSE_PARTY;
                     }
@@ -3401,12 +3407,12 @@ BOOL Box2Main_VFunctionPokemonMoveTouch(Box2SysWork *syswk) {
         if (Box2Frame_IsBoxListIn(syswk->app->bgWindowFrame) == TRUE) {
             res = Box2Ui_GetBoxListArrowHeld();
             if (res == BOX2_BOX_LIST_ARROW_UP) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
                 Box2Main_StartBoxListScroll(syswk, -1);
                 vf->seq = BOX2_POKEMON_DRAG_LIST_SCROLL_UP;
                 vf->cnt = 0;
             } else if (res == BOX2_BOX_LIST_ARROW_DOWN) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
                 Box2Main_StartBoxListScroll(syswk, 1);
                 vf->seq = BOX2_POKEMON_DRAG_LIST_SCROLL_DOWN;
                 vf->cnt = 0;
@@ -3435,7 +3441,7 @@ BOOL Box2Main_VFunctionPokemonMoveTouch(Box2SysWork *syswk) {
         break;
     case BOX2_POKEMON_DRAG_PLACE_ICONS:
         if (Box2Main_VFunctionGetPokemonMove(syswk) == FALSE) {
-            GFL_SndSEPlay(SEQ_SE_SYS_40);
+            GFL_SoundSEPlay(SEQ_SE_SYS_40);
             vf->seq = BOX2_POKEMON_DRAG_WAIT_FRAMES;
         }
         break;
@@ -3494,7 +3500,7 @@ BOOL Box2Main_VFunctionPokemonMoveTouch(Box2SysWork *syswk) {
             Box2Obj_PutPartyIconsLeftBelow(syswk, TRUE);
             Box2Frame_HidePartyButton(syswk->app);
             Box2Frame_ShowBoxListButton(syswk->app);
-            GFL_SndSEPlay(SEQ_SE_SYS_42);
+            GFL_SoundSEPlay(SEQ_SE_SYS_42);
             vf->seq = BOX2_POKEMON_DRAG_OPEN_PARTY;
         }
         if (GFL_HIDGetTouchHeldPoint(&x, &y) == TRUE) {
@@ -3516,7 +3522,7 @@ BOOL Box2Main_VFunctionPokemonMoveTouch(Box2SysWork *syswk) {
             Box2Main_OpenBoxList(syswk);
             Box2Frame_HideBoxListButton(syswk->app);
             Box2Frame_ShowPartyButton(syswk->app);
-            GFL_SndSEPlay(SEQ_SE_SYS_42);
+            GFL_SoundSEPlay(SEQ_SE_SYS_42);
             vf->seq = BOX2_POKEMON_DRAG_OPEN_BOX_LIST;
         }
         if (GFL_HIDGetTouchHeldPoint(&x, &y) == TRUE) {
@@ -3527,7 +3533,7 @@ BOOL Box2Main_VFunctionPokemonMoveTouch(Box2SysWork *syswk) {
         if (Box2Main_VFunctionBoxListSlideIn(syswk) == FALSE) {
             Box2Frame_PutPartyRightBelow(syswk->app->bgWindowFrame);
             Box2Frame_SlidePartyUp(syswk->app->bgWindowFrame);
-            GFL_SndSEPlay(SEQ_SE_SYS_42);
+            GFL_SoundSEPlay(SEQ_SE_SYS_42);
             vf->seq = BOX2_POKEMON_DRAG_CANCEL_OPEN_PARTY;
         }
         break;
@@ -3546,7 +3552,7 @@ BOOL Box2Main_VFunctionPokemonMoveTouch(Box2SysWork *syswk) {
             Box2Obj_ShowPokemonOutline(syswk, TRUE);
         } else {
             Box2Obj_ShowPokemonOutline(syswk, FALSE);
-            CursorMove_SetPos(syswk->app->cursorMove, syswk->pos);
+            CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
             Box2Ui_PlaceCursorActor(syswk, syswk->pos);
             Box2Obj_ShowCursor(syswk, TRUE);
         }
@@ -3582,7 +3588,7 @@ BOOL Box2Main_VFunctionPartyInPokemonMove(Box2SysWork *syswk) {
     switch (vf->seq) {
     case BOX2_POKEMON_ANIMATION_PREPARE:
         // The Pokémon goes to the end of the party
-        putPosition = PokeParty_GetPkmCount(syswk->param->party) + BOX2_PARTY_POSITION;
+        putPosition = PokemonParty_GetPkmCount(syswk->param->party) + BOX2_PARTY_POSITION;
         PokemonIconMoveDataMake(syswk, syswk->pos, putPosition);
         Box2Obj_ShowPokemonOutline(syswk, FALSE);
         vf->seq++;
@@ -3590,7 +3596,7 @@ BOOL Box2Main_VFunctionPartyInPokemonMove(Box2SysWork *syswk) {
     case BOX2_POKEMON_ANIMATION_ANIMATE:
         if (Box2Main_VFunctionGetPokemonMove(syswk) == FALSE) {
             PokemonIconBufPositionChangeAll(syswk, vf->work);
-            GFL_SndSEPlay(SEQ_SE_SYS_40);
+            GFL_SoundSEPlay(SEQ_SE_SYS_40);
             vf->seq = BOX2_POKEMON_ANIMATION_PREPARE;
             return FALSE;
         }
@@ -3608,7 +3614,7 @@ BOOL Box2Main_VFunctionTrayScrollLeft(Box2SysWork *syswk) {
         syswk->app->vfunk.cnt = 0;
         return FALSE;
     }
-    GFL_BGSysMoveBGReq(3, BG_MOVE_LEFT, 8);
+    GFL_BGSystemMoveBGRequest(3, BG_MOVE_LEFT, 8);
     Box2Obj_ScrollTrayIcons(syswk, 8);
     Box2Obj_ScrollFontOams(syswk->app, 8);
     Box2Frame_MenuMoveStep(syswk->app->bgWindowFrame);
@@ -3625,7 +3631,7 @@ BOOL Box2Main_VFunctionTrayScrollRight(Box2SysWork *syswk) {
         syswk->app->vfunk.cnt = 0;
         return FALSE;
     }
-    GFL_BGSysMoveBGReq(3, BG_MOVE_RIGHT, 8);
+    GFL_BGSystemMoveBGRequest(3, BG_MOVE_RIGHT, 8);
     Box2Obj_ScrollTrayIcons(syswk, -8);
     Box2Obj_ScrollFontOams(syswk->app, -8);
     Box2Frame_MenuMoveStep(syswk->app->bgWindowFrame);
@@ -3652,14 +3658,14 @@ BOOL Box2Main_VFunctionPartyFrameMove(Box2SysWork *syswk) {
 }
 
 BOOL Box2Main_VFunctionBoxListSlideOut(Box2SysWork *syswk) {
-    BOOL moving = BGWinFrame_MoveStep(syswk->app->bgWindowFrame, BOX2_FRAME_BOX_LIST);
+    BOOL moving = BGWindowFrame_MoveStep(syswk->app->bgWindowFrame, BOX2_FRAME_BOX_LIST);
 
     Box2Obj_ScrollBoxListX(syswk, 8);
     return moving;
 }
 
 BOOL Box2Main_VFunctionBoxListSlideIn(Box2SysWork *syswk) {
-    BOOL moving = BGWinFrame_MoveStep(syswk->app->bgWindowFrame, BOX2_FRAME_BOX_LIST);
+    BOOL moving = BGWindowFrame_MoveStep(syswk->app->bgWindowFrame, BOX2_FRAME_BOX_LIST);
 
     Box2Obj_ScrollBoxListX(syswk, -8);
     return moving;
@@ -3699,7 +3705,7 @@ BOOL Box2Main_VFunctionPartyOutTouch(Box2SysWork *syswk) {
                 vf->seq = BOX2_PARTY_OUT_DRAG_MOVE_TO_TRAY;
             } else {
                 if (Box2Frame_IsPartyAtLeft(syswk->app->bgWindowFrame) == FALSE) {
-                    GFL_SndSEPlay(SEQ_SE_SYS_42);
+                    GFL_SoundSEPlay(SEQ_SE_SYS_42);
                 }
                 Box2Frame_SlidePartyUp(syswk->app->bgWindowFrame);
                 Box2Frame_SlideMenuIn(syswk->app->bgWindowFrame);
@@ -3717,16 +3723,16 @@ BOOL Box2Main_VFunctionPartyOutTouch(Box2SysWork *syswk) {
                     syswk->getTray = BOX2_GET_NONE;
                     syswk->iconPositionMode = BOX2_ICON_POSITION_TRAY;
                     Box2Frame_SlidePartyDown(syswk->app->bgWindowFrame);
-                    GFL_SndSEPlay(SEQ_SE_SYS_42);
+                    GFL_SoundSEPlay(SEQ_SE_SYS_42);
                 }
             } else if (vf->cnt == 0) {
                 res = Box2Ui_GetTrayArrowHeld();
                 if (res == BOX2_TRAY_SCROLL_L) {
-                    GFL_SndSEPlay(SEQ_SE_SELECT1);
+                    GFL_SoundSEPlay(SEQ_SE_SELECT1);
                     Box2Main_ScrollTray(syswk, FALSE);
                     vf->seq = BOX2_PARTY_OUT_DRAG_SCROLL_LEFT;
                 } else if (res == BOX2_TRAY_SCROLL_R) {
-                    GFL_SndSEPlay(SEQ_SE_SELECT1);
+                    GFL_SoundSEPlay(SEQ_SE_SELECT1);
                     Box2Main_ScrollTray(syswk, TRUE);
                     vf->seq = BOX2_PARTY_OUT_DRAG_SCROLL_RIGHT;
                 }
@@ -3754,7 +3760,7 @@ BOOL Box2Main_VFunctionPartyOutTouch(Box2SysWork *syswk) {
         break;
     case BOX2_PARTY_OUT_DRAG_RETURN_ICONS:
         if (Box2Main_VFunctionGetPokemonMove(syswk) == FALSE) {
-            GFL_SndSEPlay(SEQ_SE_SYS_40);
+            GFL_SoundSEPlay(SEQ_SE_SYS_40);
             vf->seq = BOX2_PARTY_OUT_DRAG_WAIT_MENU_RETURN;
         }
         break;
@@ -3770,8 +3776,8 @@ BOOL Box2Main_VFunctionPartyOutTouch(Box2SysWork *syswk) {
         if (Box2Main_VFunctionPokemonMoveParty(syswk) == FALSE) {
             PokemonIconBufPositionChangeAll(syswk, vf->work);
             Box2Main_PokemonInfoOff(syswk);
-            GFL_SndSEPlay(SEQ_SE_SYS_40);
-            GFL_SndSEPlay(SEQ_SE_SYS_42);
+            GFL_SoundSEPlay(SEQ_SE_SYS_40);
+            GFL_SoundSEPlay(SEQ_SE_SYS_42);
             Box2Frame_SlidePartyUp(syswk->app->bgWindowFrame);
             syswk->pos = BOX2_GET_NONE;
             vf->seq = BOX2_PARTY_OUT_DRAG_WAIT_PARTY;
@@ -3823,7 +3829,7 @@ BOOL Box2Main_VFunctionPartyInTouch(Box2SysWork *syswk) {
                 break;
             }
             if (frameMove == TRUE || Box2Frame_IsPartyAtRight(syswk->app->bgWindowFrame) == TRUE) {
-                GFL_SndSEPlay(SEQ_SE_SYS_42);
+                GFL_SoundSEPlay(SEQ_SE_SYS_42);
                 Box2Frame_SlidePartyDown(syswk->app->bgWindowFrame);
             }
             vf->seq = BOX2_PARTY_IN_DRAG_RETURN_ICONS;
@@ -3831,7 +3837,7 @@ BOOL Box2Main_VFunctionPartyInTouch(Box2SysWork *syswk) {
         }
         if (frameMove2 == FALSE && frameMove == FALSE && Box2Frame_IsPartyAtRight(syswk->app->bgWindowFrame) == FALSE &&
             syswk->pos != Box2Ui_GetTrayPokemonAt(x, y)) {
-            GFL_SndSEPlay(SEQ_SE_SYS_42);
+            GFL_SoundSEPlay(SEQ_SE_SYS_42);
             Box2Frame_PutPartyRightBelow(syswk->app->bgWindowFrame);
             Box2Frame_SlidePartyUp(syswk->app->bgWindowFrame);
             Box2Obj_SetButtons(syswk, BOX2_BUTTON_DISABLED, BOX2_BUTTON_DISABLED, BOX2_BUTTON_HIDDEN,
@@ -3842,7 +3848,7 @@ BOOL Box2Main_VFunctionPartyInTouch(Box2SysWork *syswk) {
         break;
     case BOX2_PARTY_IN_DRAG_RETURN_ICONS:
         if (Box2Main_VFunctionGetPokemonMove(syswk) == FALSE) {
-            GFL_SndSEPlay(SEQ_SE_SYS_40);
+            GFL_SoundSEPlay(SEQ_SE_SYS_40);
             vf->seq = BOX2_PARTY_IN_DRAG_REOPEN_MENU;
         }
         if (frameMove == FALSE) {
@@ -3866,8 +3872,8 @@ BOOL Box2Main_VFunctionPartyInTouch(Box2SysWork *syswk) {
     case BOX2_PARTY_IN_DRAG_MOVE_TO_PARTY:
         if (Box2Main_VFunctionGetPokemonMove(syswk) == FALSE) {
             PokemonIconBufPositionChangeAll(syswk, vf->work);
-            GFL_SndSEPlay(SEQ_SE_SYS_40);
-            GFL_SndSEPlay(SEQ_SE_SYS_42);
+            GFL_SoundSEPlay(SEQ_SE_SYS_40);
+            GFL_SoundSEPlay(SEQ_SE_SYS_42);
             syswk->pos = BOX2_GET_NONE;
             Box2Frame_SlidePartyDown(syswk->app->bgWindowFrame);
             vf->seq = BOX2_PARTY_IN_DRAG_WAIT_PARTY;
@@ -3893,13 +3899,13 @@ BOOL Box2Main_VFunctionCursorMove(Box2SysWork *syswk) {
     s16 x, y;
 
     if (work->cnt == 0) {
-        Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_CURSOR, work->px, work->py, CLACT_SURFACE_MAIN);
+        Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_CURSOR, work->px, work->py, CELL_ACTOR_SURFACE_MAIN);
         Box2Obj_MoveHeldIcons(syswk);
-        Box2Main_UpdateRangeIconsPosition(syswk, CursorMove_GetPos(syswk->app->cursorMove));
+        Box2Main_UpdateRangeIconsPosition(syswk, CursorMove_GetPosition(syswk->app->cursorMove));
         return FALSE;
     }
     work->cnt--;
-    Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_CURSOR, &x, &y, CLACT_SURFACE_MAIN);
+    Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_CURSOR, &x, &y, CELL_ACTOR_SURFACE_MAIN);
     if (work->mx == 0) {
         x += work->vx;
     } else {
@@ -3910,7 +3916,7 @@ BOOL Box2Main_VFunctionCursorMove(Box2SysWork *syswk) {
     } else {
         y -= work->vy;
     }
-    Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_CURSOR, x, y, CLACT_SURFACE_MAIN);
+    Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_CURSOR, x, y, CELL_ACTOR_SURFACE_MAIN);
     Box2Obj_MoveHeldIcons(syswk);
     return TRUE;
 }
@@ -3927,8 +3933,9 @@ void Box2Main_HandGetPokemonSet(Box2SysWork *syswk) {
     s16 x, y;
 
     Box2Obj_SetCursorAnim(syswk, BOX2_CURSOR_ANIM_HOLDING);
-    Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_CURSOR, &x, &y, CLACT_SURFACE_MAIN);
-    Box2Obj_SetPosition(syswk->app, syswk->app->pokemonIconId[BOX2_BOXLIST_POSITION], x, y + 4, CLACT_SURFACE_MAIN);
+    Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_CURSOR, &x, &y, CELL_ACTOR_SURFACE_MAIN);
+    Box2Obj_SetPosition(syswk->app, syswk->app->pokemonIconId[BOX2_BOXLIST_POSITION], x, y + 4,
+                        CELL_ACTOR_SURFACE_MAIN);
     Box2Obj_SetIconPriority(syswk->app, BOX2_BOXLIST_POSITION, FALSE);
 }
 
@@ -3948,32 +3955,32 @@ BOOL Box2Main_VFunctionPokemonMoveGetKey(Box2SysWork *syswk) {
             vf->cnt = 0;
             vf->seq++;
         } else {
-            Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_CURSOR, &x, &y, CLACT_SURFACE_MAIN);
-            Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_CURSOR, x, y + 2, CLACT_SURFACE_MAIN);
+            Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_CURSOR, &x, &y, CELL_ACTOR_SURFACE_MAIN);
+            Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_CURSOR, x, y + 2, CELL_ACTOR_SURFACE_MAIN);
             vf->cnt++;
         }
         break;
     case BOX2_POKEMON_PICK_KEY_GRAB:
-        GFL_SndSEPlay(SEQ_SE_SYS_39);
+        GFL_SoundSEPlay(SEQ_SE_SYS_39);
         Box2Obj_SetCursorAnim(syswk, BOX2_CURSOR_ANIM_HOLDING);
         vf->seq++;
     case BOX2_POKEMON_PICK_KEY_RAISE_HAND:
         if (vf->cnt == 4) {
             Box2Obj_MoveHeldIcons(syswk);
             if (syswk->moveMode == BOX2_MOVE_MODE_RANGE) {
-                Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPos, 1);
+                Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, 1);
             }
             vf->cnt = 0;
             vf->seq = BOX2_POKEMON_PICK_KEY_START;
             return FALSE;
         }
-        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_CURSOR, &x, &y, CLACT_SURFACE_MAIN);
-        Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_CURSOR, x, y - 2, CLACT_SURFACE_MAIN);
+        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_CURSOR, &x, &y, CELL_ACTOR_SURFACE_MAIN);
+        Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_CURSOR, x, y - 2, CELL_ACTOR_SURFACE_MAIN);
         for (row = 0; row < syswk->app->rangeHeight; row++) {
             for (col = 0; col < syswk->app->rangeWidth; col++) {
                 id = syswk->app->pokemonIconId[BOX2_BOXLIST_POSITION + row * syswk->app->rangeWidth + col];
-                Box2Obj_GetPosition(syswk->app, id, &x, &y, CLACT_SURFACE_MAIN);
-                Box2Obj_SetPosition(syswk->app, id, x, y - 2, CLACT_SURFACE_MAIN);
+                Box2Obj_GetPosition(syswk->app, id, &x, &y, CELL_ACTOR_SURFACE_MAIN);
+                Box2Obj_SetPosition(syswk->app, id, x, y - 2, CELL_ACTOR_SURFACE_MAIN);
             }
         }
         if (syswk->moveMode != BOX2_MOVE_MODE_RANGE) {
@@ -3999,7 +4006,7 @@ BOOL Box2Main_VFunctionPokemonMovePutKey(Box2SysWork *syswk) {
                 Box2Frame_SlideBoxListOut(syswk->app->bgWindowFrame);
                 Box2Obj_ShowRangeIcons(syswk, FALSE);
                 Box2Obj_SetRangeAnim(syswk, 0);
-                GFL_SndSEPlay(SEQ_SE_SYS_42);
+                GFL_SoundSEPlay(SEQ_SE_SYS_42);
                 vf->seq = BOX2_POKEMON_DROP_KEY_CLOSE_BOX_LIST;
                 break;
             }
@@ -4044,7 +4051,7 @@ BOOL Box2Main_VFunctionPokemonMovePutKey(Box2SysWork *syswk) {
             PokemonIconBufPositionChangeAll(syswk, vf->work);
             Box2Obj_SetCursorAnim(syswk, BOX2_CURSOR_ANIM_READY);
             Box2Obj_ShowPokemonOutline(syswk, FALSE);
-            GFL_SndSEPlay(SEQ_SE_SYS_40);
+            GFL_SoundSEPlay(SEQ_SE_SYS_40);
             vf->seq = BOX2_POKEMON_DROP_KEY_CHECK_DESTINATION;
             return FALSE;
         }
@@ -4053,7 +4060,7 @@ BOOL Box2Main_VFunctionPokemonMovePutKey(Box2SysWork *syswk) {
         if (Box2Main_VFunctionBoxListSlideIn(syswk) == FALSE) {
             Box2Frame_PutPartyRightBelow(syswk->app->bgWindowFrame);
             Box2Frame_SlidePartyUp(syswk->app->bgWindowFrame);
-            GFL_SndSEPlay(SEQ_SE_SYS_42);
+            GFL_SoundSEPlay(SEQ_SE_SYS_42);
             vf->seq = BOX2_POKEMON_DROP_KEY_OPEN_PARTY;
         }
         break;
@@ -4080,7 +4087,7 @@ BOOL Box2Main_VFunctionPartyOutPutKey(Box2SysWork *syswk) {
         if (Box2Main_VFunctionPokemonMoveParty(syswk) == FALSE) {
             PokemonIconBufPositionChangeAll(syswk, vf->work);
             Box2Obj_SetCursorAnim(syswk, BOX2_CURSOR_ANIM_READY);
-            GFL_SndSEPlay(SEQ_SE_SYS_40);
+            GFL_SoundSEPlay(SEQ_SE_SYS_40);
             vf->seq = BOX2_POKEMON_ANIMATION_PREPARE;
             return FALSE;
         }
@@ -4203,10 +4210,10 @@ BOOL Box2Main_VFunctionItemArrangeGetTouch(Box2SysWork *syswk) {
             Box2Frame_SlidePartyUp(syswk->app->bgWindowFrame);
             Box2Obj_PutPartyIconsLeftBelow(syswk, TRUE);
             Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_PARTY_AND_HELD | BOX2_ICON_CHECK_ELIGIBILITY, TRUE);
-            GFL_SndSEPlay(SEQ_SE_SYS_42);
+            GFL_SoundSEPlay(SEQ_SE_SYS_42);
             Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_PARTY, syswk->pos);
-            CursorMove_DisablePos(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
-            CursorMove_DisablePos(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_SUMMARY);
+            CursorMove_DisablePosition(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
+            CursorMove_DisablePosition(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_SUMMARY);
             Box2Obj_SetButtons(syswk, BOX2_BUTTON_DISABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN);
             syswk->partyWasLeft = 0;
             syswk->app->menuMessagePending = 0;
@@ -4216,11 +4223,11 @@ BOOL Box2Main_VFunctionItemArrangeGetTouch(Box2SysWork *syswk) {
         if (vf->cnt == 0) {
             res = Box2Ui_GetTrayArrowHeld();
             if (res == BOX2_TRAY_SCROLL_L) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
                 Box2Main_ScrollTray(syswk, FALSE);
                 vf->seq = BOX2_ITEM_DRAG_SCROLL_LEFT;
             } else if (res == BOX2_TRAY_SCROLL_R) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
                 Box2Main_ScrollTray(syswk, TRUE);
                 vf->seq = BOX2_ITEM_DRAG_SCROLL_RIGHT;
             }
@@ -4257,13 +4264,13 @@ BOOL Box2Main_VFunctionItemArrangeGetTouch(Box2SysWork *syswk) {
         break;
     case BOX2_ITEM_DRAG_PLACE_WITH_PARTY:
         if (Box2Main_VFunctionItemIconMoveHand(syswk) == FALSE) {
-            GFL_SndSEPlay(SEQ_SE_SYS_40);
+            GFL_SoundSEPlay(SEQ_SE_SYS_40);
             vf->seq = BOX2_ITEM_DRAG_HIDE_ICON;
         }
         break;
     case BOX2_ITEM_DRAG_PLACE_WITH_MENU:
         if (Box2Main_VFunctionItemIconMoveHand(syswk) == FALSE) {
-            GFL_SndSEPlay(SEQ_SE_SYS_40);
+            GFL_SoundSEPlay(SEQ_SE_SYS_40);
             if (syswk->app->getItem != 0) {
                 Box2Obj_SetItemIconAffine(syswk->app, FALSE);
                 Box2Obj_ShowItemOutline(syswk->app);
@@ -4444,11 +4451,11 @@ BOOL Box2Main_VFunctionItemArrangePartyGetTouch(Box2SysWork *syswk) {
         if (vf->cnt == 0) {
             res = Box2Ui_GetTrayArrowHeld();
             if (res == BOX2_TRAY_SCROLL_L) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
                 Box2Main_ScrollTray(syswk, FALSE);
                 vf->seq = BOX2_ITEM_PARTY_DRAG_SCROLL_LEFT;
             } else if (res == BOX2_TRAY_SCROLL_R) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
                 Box2Main_ScrollTray(syswk, TRUE);
                 vf->seq = BOX2_ITEM_PARTY_DRAG_SCROLL_RIGHT;
             }
@@ -4483,7 +4490,7 @@ BOOL Box2Main_VFunctionItemArrangePartyGetTouch(Box2SysWork *syswk) {
         }
     case BOX2_ITEM_PARTY_DRAG_PLACE:
         if (Box2Main_VFunctionItemIconMoveHand(syswk) == FALSE && vf->seq == BOX2_ITEM_PARTY_DRAG_PLACE) {
-            GFL_SndSEPlay(SEQ_SE_SYS_40);
+            GFL_SoundSEPlay(SEQ_SE_SYS_40);
             vf->seq = BOX2_ITEM_PARTY_DRAG_HIDE_ICON;
         }
         break;
@@ -4542,7 +4549,7 @@ BOOL Box2Main_VFunctionItemIconPutBack(Box2SysWork *syswk) {
         if (syswk->getTray != BOX2_GET_NONE && syswk->getTray != syswk->tray) {
             vf->seq = BOX2_ITEM_PUT_BACK_WAIT_ICON_HIDE;
         } else {
-            GFL_SndSEPlay(SEQ_SE_SYS_40);
+            GFL_SoundSEPlay(SEQ_SE_SYS_40);
             vf->seq = BOX2_ITEM_PUT_BACK_HIDE_ICON;
         }
         break;
@@ -4591,13 +4598,13 @@ BOOL Box2Main_VFunctionItemArrangeGetKey(Box2SysWork *syswk) {
             vf->cnt = 0;
             vf->seq++;
         } else {
-            Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_CURSOR, &x, &y, CLACT_SURFACE_MAIN);
-            Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_CURSOR, x, y + 2, CLACT_SURFACE_MAIN);
+            Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_CURSOR, &x, &y, CELL_ACTOR_SURFACE_MAIN);
+            Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_CURSOR, x, y + 2, CELL_ACTOR_SURFACE_MAIN);
             vf->cnt++;
         }
         break;
     case BOX2_ITEM_PICK_KEY_GRAB:
-        GFL_SndSEPlay(SEQ_SE_SYS_39);
+        GFL_SoundSEPlay(SEQ_SE_SYS_39);
         Box2Obj_SetCursorAnim(syswk, BOX2_CURSOR_ANIM_HOLDING);
         vf->seq++;
     case BOX2_ITEM_PICK_KEY_RAISE_HAND:
@@ -4608,10 +4615,10 @@ BOOL Box2Main_VFunctionItemArrangeGetKey(Box2SysWork *syswk) {
             vf->seq = BOX2_ITEM_PICK_KEY_SHOW_ICON;
             return FALSE;
         }
-        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_CURSOR, &x, &y, CLACT_SURFACE_MAIN);
-        Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_CURSOR, x, y - 2, CLACT_SURFACE_MAIN);
-        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_ITEM_ICON, &x, &y, CLACT_SURFACE_MAIN);
-        Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_ITEM_ICON, x, y - 2, CLACT_SURFACE_MAIN);
+        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_CURSOR, &x, &y, CELL_ACTOR_SURFACE_MAIN);
+        Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_CURSOR, x, y - 2, CELL_ACTOR_SURFACE_MAIN);
+        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_ITEM_ICON, &x, &y, CELL_ACTOR_SURFACE_MAIN);
+        Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_ITEM_ICON, x, y - 2, CELL_ACTOR_SURFACE_MAIN);
         vf->cnt++;
         break;
     }
@@ -4632,13 +4639,13 @@ BOOL Box2Main_VFunctionItemArrangePutKey(Box2SysWork *syswk) {
             vf->cnt = 0;
             vf->seq = BOX2_ITEM_DROP_KEY_RELEASE;
         } else {
-            Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_ITEM_ICON, &x, &y, CLACT_SURFACE_MAIN);
-            Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_ITEM_ICON, x, y + 2, CLACT_SURFACE_MAIN);
+            Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_ITEM_ICON, &x, &y, CELL_ACTOR_SURFACE_MAIN);
+            Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_ITEM_ICON, x, y + 2, CELL_ACTOR_SURFACE_MAIN);
             vf->cnt++;
         }
         break;
     case BOX2_ITEM_DROP_KEY_RELEASE:
-        GFL_SndSEPlay(SEQ_SE_SYS_40);
+        GFL_SoundSEPlay(SEQ_SE_SYS_40);
         Box2Obj_SetCursorAnim(syswk, BOX2_CURSOR_ANIM_READY);
         Box2Obj_SetItemIconAffine(syswk->app, TRUE);
         Box2Obj_SetAnim(syswk->app, BOX2_ACTOR_ITEM_ICON, 2);
@@ -4695,7 +4702,7 @@ BOOL Box2Main_VFunctionItemArrangeKeyCancel(Box2SysWork *syswk) {
         break;
     case BOX2_ITEM_CANCEL_KEY_WAIT_RETURN:
         if (Box2Main_VFunctionItemIconMove(syswk) == FALSE) {
-            GFL_SndSEPlay(SEQ_SE_SYS_40);
+            GFL_SoundSEPlay(SEQ_SE_SYS_40);
             vf->seq = BOX2_ITEM_CANCEL_KEY_HIDE_ICON;
         }
         break;
@@ -4794,10 +4801,10 @@ BOOL Box2Main_VFunctionItemArrangeBoxPartyGetTouch(Box2SysWork *syswk) {
             Box2Ui_IsPartyLeftHeld() == FALSE) {
             Box2Frame_SlidePartyRight(syswk->app->bgWindowFrame);
             Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_TRAY | BOX2_ICON_CHECK_ELIGIBILITY, TRUE);
-            GFL_SndSEPlay(SEQ_SE_SYS_42);
+            GFL_SoundSEPlay(SEQ_SE_SYS_42);
             Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_PARTY, syswk->pos);
-            CursorMove_DisablePos(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
-            CursorMove_DisablePos(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_SUMMARY);
+            CursorMove_DisablePosition(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
+            CursorMove_DisablePosition(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_SUMMARY);
             Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
             Box2Obj_SetButtons(syswk, BOX2_BUTTON_DISABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN);
             syswk->partyWasLeft = 1;
@@ -4807,11 +4814,11 @@ BOOL Box2Main_VFunctionItemArrangeBoxPartyGetTouch(Box2SysWork *syswk) {
         if (vf->cnt == 0) {
             res = Box2Ui_GetTrayArrowHeld();
             if (res == BOX2_TRAY_SCROLL_L) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
                 Box2Main_ScrollTray(syswk, FALSE);
                 vf->seq = BOX2_ITEM_DRAG_SCROLL_LEFT;
             } else if (res == BOX2_TRAY_SCROLL_R) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
                 Box2Main_ScrollTray(syswk, TRUE);
                 vf->seq = BOX2_ITEM_DRAG_SCROLL_RIGHT;
             }
@@ -4839,7 +4846,7 @@ BOOL Box2Main_VFunctionItemArrangeBoxPartyGetTouch(Box2SysWork *syswk) {
     case BOX2_ITEM_DRAG_PLACE_WITH_PARTY:
     case BOX2_ITEM_DRAG_PLACE_WITH_MENU:
         if (Box2Main_VFunctionItemIconMoveHand(syswk) == FALSE) {
-            GFL_SndSEPlay(SEQ_SE_SYS_40);
+            GFL_SoundSEPlay(SEQ_SE_SYS_40);
             if (vf->seq == BOX2_ITEM_DRAG_PLACE_WITH_PARTY) {
                 vf->seq = BOX2_ITEM_DRAG_HIDE_ICON;
             } else if (vf->seq == BOX2_ITEM_DRAG_PLACE_WITH_MENU) {
@@ -4906,7 +4913,7 @@ BOOL Box2Main_VFunctionBoxListScrollNext(Box2SysWork *syswk) {
     u8 pos;
 
     if (vf->cnt == 5) {
-        pos = CursorMove_GetPos(syswk->app->cursorMove);
+        pos = CursorMove_GetPosition(syswk->app->cursorMove);
         if (pos >= BOX2_MOVE_BOXLIST_INPUT_BOX_ROW_FIRST && pos <= BOX2_MOVE_BOXLIST_INPUT_BOX_ROW_LAST) {
             Box2Obj_ShowBoxNameFrame(syswk, pos - BOX2_MOVE_BOXLIST_INPUT_BOX_ROW_FIRST, TRUE);
         } else {
@@ -4926,7 +4933,7 @@ BOOL Box2Main_VFunctionBoxListScrollPrevious(Box2SysWork *syswk) {
     u8 pos;
 
     if (vf->cnt == 5) {
-        pos = CursorMove_GetPos(syswk->app->cursorMove);
+        pos = CursorMove_GetPosition(syswk->app->cursorMove);
         if (pos >= BOX2_MOVE_BOXLIST_INPUT_BOX_ROW_FIRST && pos <= BOX2_MOVE_BOXLIST_INPUT_BOX_ROW_LAST) {
             Box2Obj_ShowBoxNameFrame(syswk, pos - BOX2_MOVE_BOXLIST_INPUT_BOX_ROW_FIRST, TRUE);
         } else {
@@ -4946,7 +4953,7 @@ BOOL Box2Main_VFunctionBoxJumpScrollNext(Box2SysWork *syswk) {
     u8 pos;
 
     if (vf->cnt == 5) {
-        pos = CursorMove_GetPos(syswk->app->cursorMove);
+        pos = CursorMove_GetPosition(syswk->app->cursorMove);
         if (pos >= BOX2_BOX_JUMP_INPUT_BOX_ROW_FIRST && pos <= BOX2_BOX_JUMP_INPUT_BOX_ROW_LAST) {
             Box2Obj_ShowBoxNameFrame(syswk, pos - BOX2_BOX_JUMP_INPUT_BOX_ROW_FIRST, TRUE);
         } else {
@@ -4966,7 +4973,7 @@ BOOL Box2Main_VFunctionBoxJumpScrollPrevious(Box2SysWork *syswk) {
     u8 pos;
 
     if (vf->cnt == 5) {
-        pos = CursorMove_GetPos(syswk->app->cursorMove);
+        pos = CursorMove_GetPosition(syswk->app->cursorMove);
         if (pos >= BOX2_BOX_JUMP_INPUT_BOX_ROW_FIRST && pos <= BOX2_BOX_JUMP_INPUT_BOX_ROW_LAST) {
             Box2Obj_ShowBoxNameFrame(syswk, pos - BOX2_BOX_JUMP_INPUT_BOX_ROW_FIRST, TRUE);
         } else {
@@ -4991,7 +4998,7 @@ BOOL Box2Main_VFunctionRangeMoveTouch(Box2SysWork *syswk) {
     u32 res;
     BOOL dir;
 
-    if (BGWinFrame_IsMoving(syswk->app->bgWindowFrame, BOX2_FRAME_PARTY) == TRUE) {
+    if (BGWindowFrame_IsMoving(syswk->app->bgWindowFrame, BOX2_FRAME_PARTY) == TRUE) {
         frameMove = Box2Main_VFunctionPartyFrameMove(syswk);
     } else {
         frameMove = FALSE;
@@ -5055,7 +5062,7 @@ BOOL Box2Main_VFunctionRangeMoveTouch(Box2SysWork *syswk) {
             Box2Frame_PutPartyRightBelow(syswk->app->bgWindowFrame);
             Box2Frame_SlidePartyUp(syswk->app->bgWindowFrame);
             Box2Obj_PutPartyIconsLeftBelow(syswk, TRUE);
-            GFL_SndSEPlay(SEQ_SE_SYS_42);
+            GFL_SoundSEPlay(SEQ_SE_SYS_42);
             Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_PARTY, syswk->pos);
             Box2Obj_SetButtons(syswk, BOX2_BUTTON_DISABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_DISABLED,
                                BOX2_BUTTON_DISABLED);
@@ -5065,11 +5072,11 @@ BOOL Box2Main_VFunctionRangeMoveTouch(Box2SysWork *syswk) {
         if (vf->cnt == 0) {
             res = Box2Ui_GetTrayArrowHeld();
             if (res == BOX2_TRAY_SCROLL_L) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
                 Box2Main_ScrollTray(syswk, FALSE);
                 vf->seq = BOX2_POKEMON_DRAG_SCROLL_LEFT;
             } else if (res == BOX2_TRAY_SCROLL_R) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
                 Box2Main_ScrollTray(syswk, TRUE);
                 vf->seq = BOX2_POKEMON_DRAG_SCROLL_RIGHT;
             }
@@ -5088,7 +5095,7 @@ BOOL Box2Main_VFunctionRangeMoveTouch(Box2SysWork *syswk) {
         break;
     case BOX2_POKEMON_DRAG_PLACE_ICONS:
         if (Box2Main_VFunctionGetPokemonMove(syswk) == FALSE) {
-            GFL_SndSEPlay(SEQ_SE_SYS_40);
+            GFL_SoundSEPlay(SEQ_SE_SYS_40);
             vf->seq = BOX2_POKEMON_DRAG_WAIT_FRAMES;
         }
         break;
@@ -5123,7 +5130,7 @@ BOOL Box2Main_VFunctionRangeMoveTouch(Box2SysWork *syswk) {
             Box2Obj_ShowPokemonOutline(syswk, TRUE);
         } else {
             Box2Obj_ShowPokemonOutline(syswk, FALSE);
-            CursorMove_SetPos(syswk->app->cursorMove, syswk->pos);
+            CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
             Box2Ui_PlaceCursorActor(syswk, syswk->pos);
         }
         vf->seq = BOX2_POKEMON_DRAG_CLOSE_MENU;
@@ -5211,7 +5218,7 @@ BOOL Box2Main_RangePutCheck(Box2SysWork *syswk, u32 tray, int pos) {
     } else {
         int n;
 
-        count = PokeParty_GetPkmCount(syswk->param->party);
+        count = PokemonParty_GetPkmCount(syswk->param->party);
         n = Box2Main_GetRangeCount(syswk->app);
         if (syswk->pos < BOX2_PARTY_POSITION && n > 6 - count) {
             return FALSE;
@@ -5250,7 +5257,7 @@ BOOL Box2Main_RangePutCheck(Box2SysWork *syswk, u32 tray, int pos) {
 }
 
 // Moves the picked range from one box to a position of the shown box
-static void PokemonDataRangeMoveBox(Box2SysWork *syswk, u32 getPos, u32 putPosition) {
+static void PokemonDataRangeMoveBox(Box2SysWork *syswk, u32 getPosition, u32 putPosition) {
     BoxPkm *pkms[BOX2_TRAY_POKEMON_MAX];
     int x, y;
     int i;
@@ -5260,9 +5267,9 @@ static void PokemonDataRangeMoveBox(Box2SysWork *syswk, u32 getPos, u32 putPosit
         for (x = 0; x < syswk->app->rangeWidth; x++) {
             i = x + y * 6;
             if (syswk->app->rangeFlags[i] != 0) {
-                pkms[i] =
-                    copyBoxedPkmToBuf(syswk->param->boxes, syswk->getTray, getPos + i, HEAPID_TAIL(HEAPID_BOX2_APP));
-                BoxSaveAccessor_ClearPkm(syswk->param->boxes, syswk->getTray, getPos + i);
+                pkms[i] = copyBoxedPkmToBuf(syswk->param->boxes, syswk->getTray, getPosition + i,
+                                            HEAPID_TAIL(HEAPID_BOX2_APP));
+                BoxSaveAccessor_ClearPkm(syswk->param->boxes, syswk->getTray, getPosition + i);
             }
         }
     }
@@ -5283,14 +5290,14 @@ static void PokemonDataRangeMoveBox(Box2SysWork *syswk, u32 getPos, u32 putPosit
 
 // Whether a party Pokémon of the range picked from index holds mail
 static BOOL Box2Main_RangeMailCheck(Box2SysWork *syswk, u32 index) {
-    u32 count = PokeParty_GetPkmCount(syswk->param->party);
+    u32 count = PokemonParty_GetPkmCount(syswk->param->party);
     u16 x, y;
 
     for (y = 0; y < syswk->app->rangeHeight; y++) {
         for (x = 0; x < syswk->app->rangeWidth; x++) {
             if (x + (index + y * 2) < count &&
-                PML_ItemIsMail(PokeParty_GetParam(PokeParty_GetPkm(syswk->param->party, x + (index + y * 2)),
-                                                  PKM_PARAM_ITEM, NULL)) == TRUE) {
+                PML_ItemIsMail(PokemonParty_GetParam(PokemonParty_GetPkm(syswk->param->party, x + (index + y * 2)),
+                                                     PKM_PARAM_ITEM, NULL)) == TRUE) {
                 return TRUE;
             }
         }

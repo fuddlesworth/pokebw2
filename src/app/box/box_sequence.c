@@ -50,7 +50,7 @@ typedef struct {
 typedef struct {
     Box2SequenceFunction call;
     Box2SequenceFunction exit;
-    int nextSeq;
+    int nextSequence;
 } Box2SubProc;
 
 // Phases of Box2Sequence_OpenMenu.
@@ -385,7 +385,7 @@ static int Box2Sequence_NoDreamWorldPick(Box2SysWork *syswk);
 static int Box2Sequence_NoBackToMenu(Box2SysWork *syswk);
 
 static int Box2Sequence_Goto(Box2SysWork *syswk, int seq);
-static int Box2Sequence_WipeIn(Box2SysWork *syswk, int nextSeq);
+static int Box2Sequence_WipeIn(Box2SysWork *syswk, int nextSequence);
 static int Box2Sequence_RunRequestedVFunction(Box2SysWork *syswk, int seq);
 static int Box2Sequence_PokemonMoveEndTo(Box2SysWork *syswk, int seq);
 static int Box2Sequence_OpenYesNumber(Box2SysWork *syswk, u32 type);
@@ -609,14 +609,14 @@ BOOL Box2Sequence_Main(Box2SysWork *syswk, u32 *seq) {
 
 static int Box2Sequence_Init(Box2SysWork *syswk) {
     GFL_OvlLoad(OVERLAY_APP_UI);
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     G2_BlendNone();
     G2S_BlendNone();
-    GFL_BGSysSetDisplayLayout(0);
+    GFL_BGSystemSetDisplayLayout(0);
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_BOX2_APP, 0x80000);
     syswk->app = GFL_HeapAllocate(HEAPID_BOX2_APP, sizeof(Box2AppWork), TRUE, "box2_seq.c", 737);
-    syswk->app->pokemonIconArc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, HEAPID_BOX2_APP);
+    syswk->app->pokemonIconArc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, HEAPID_BOX2_APP);
     GCTX_HIDGetRepeat(&syswk->app->keyRepeatWait, &syswk->app->keyRepeatStart);
     setKeypressFramecounts(6, 6);
     Box2Main_InitVramBanks();
@@ -639,7 +639,7 @@ static int Box2Sequence_Init(Box2SysWork *syswk) {
     Box2Main_SetBlendAlpha(TRUE);
     GFL_NetSetIconScreen(TRUE, HEAPID_BOX2_APP);
     Box2Main_InitVBlank(syswk);
-    return syswk->nextSeq;
+    return syswk->nextSequence;
 }
 
 static int Box2Sequence_Release(Box2SysWork *syswk) {
@@ -660,10 +660,10 @@ static int Box2Sequence_Release(Box2SysWork *syswk) {
     syswk->app = NULL;
     G2_BlendNone();
     G2S_BlendNone();
-    GFL_BGSysSetEnabledBGsA(0);
-    GFL_BGSysSetEnabledBGsB(0);
+    GFL_BGSystemSetEnabledBGsA(0);
+    GFL_BGSystemSetEnabledBGsB(0);
     GFL_OvlUnload(OVERLAY_APP_UI);
-    return syswk->nextSeq;
+    return syswk->nextSequence;
 }
 
 static int Box2Sequence_Wipe(Box2SysWork *syswk) {
@@ -675,14 +675,14 @@ static int Box2Sequence_Wipe(Box2SysWork *syswk) {
 
 static int Box2Sequence_PaletteFade(Box2SysWork *syswk) {
     if (PaletteFade_GetActiveMask(syswk->app->palFade) == FALSE) {
-        return syswk->nextSeq;
+        return syswk->nextSequence;
     }
     return BOX2_SEQUENCE_PALETTE_FADE;
 }
 
 static int Box2Sequence_Wait(Box2SysWork *syswk) {
     if (syswk->app->wait == 0) {
-        return syswk->nextSeq;
+        return syswk->nextSequence;
     }
     syswk->app->wait--;
     return BOX2_SEQUENCE_WAIT;
@@ -698,14 +698,14 @@ static int Box2Sequence_VFunction(Box2SysWork *syswk) {
 
 static int Box2Sequence_TrgWait(Box2SysWork *syswk) {
     if (GFL_HIDIsTouchPressed() == TRUE) {
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         GCTX_HIDSetUsingTouch(TRUE);
-        return syswk->nextSeq;
+        return syswk->nextSequence;
     }
     if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         GCTX_HIDSetUsingTouch(FALSE);
-        return syswk->nextSeq;
+        return syswk->nextSequence;
     }
     return BOX2_SEQUENCE_TRGWAIT;
 }
@@ -715,7 +715,7 @@ static int Box2Sequence_YesNumber(Box2SysWork *syswk) {
 
     AppTaskMenu_Update(syswk->app->yesNoMenu);
     if (AppTaskMenu_IsFlashFinished(syswk->app->yesNoMenu) == TRUE) {
-        sel = AppTaskMenu_GetCursorPos(syswk->app->yesNoMenu);
+        sel = AppTaskMenu_GetCursorPosition(syswk->app->yesNoMenu);
         AppTaskMenu_Free(syswk->app->yesNoMenu);
         setKeypressFramecounts(6, 6);
         if (sel == 0) {
@@ -728,7 +728,7 @@ static int Box2Sequence_YesNumber(Box2SysWork *syswk) {
 
 static int Box2Sequence_ButtonAnim(Box2SysWork *syswk) {
     if (Box2Main_ButtonAnimMain(syswk) == FALSE) {
-        return syswk->nextSeq;
+        return syswk->nextSequence;
     }
     return BOX2_SEQUENCE_BUTTON_ANIM;
 }
@@ -741,14 +741,14 @@ static int Box2Sequence_SubProcCall(Box2SysWork *syswk) {
 static int Box2Sequence_SubProcMain(Box2SysWork *syswk) {
     if (syswk->procManagerResult != TRUE) {
         sSubProcs[syswk->subProcType].exit(syswk);
-        syswk->nextSeq = sSubProcs[syswk->subProcType].nextSeq;
+        syswk->nextSequence = sSubProcs[syswk->subProcType].nextSequence;
         return BOX2_SEQUENCE_INIT;
     }
     return BOX2_SEQUENCE_SUBPROC_MAIN;
 }
 
 static int Box2Sequence_Start(Box2SysWork *syswk) {
-    GFL_SndSEPlay(SEQ_SE_PC_LOGIN);
+    GFL_SoundSEPlay(SEQ_SE_PC_LOGIN);
     switch (syswk->param->mode) {
     case BOX2_MODE_DEPOSIT:
         Box2Sequence_PutPartyLeft(syswk);
@@ -773,7 +773,7 @@ static int Box2Sequence_Start(Box2SysWork *syswk) {
         syswk->app->msgNextSeq = BOX2_SEQUENCE_ITEM_MAIN;
         break;
     case BOX2_MODE_BATTLE_BOX:
-        if (PokeParty_GetPkmCount(syswk->param->party) == 0) {
+        if (PokemonParty_GetPkmCount(syswk->param->party) == 0) {
             Box2Frame_ShowPartyButton(syswk->app);
             Box2Main_PokemonInfoPut(syswk, 0);
             Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_BATTLE_BOX_TRAY, 0);
@@ -819,11 +819,11 @@ static int Box2Sequence_PokemonMoveEnd(Box2SysWork *syswk) {
         }
         syswk->app->menuMessagePending = 0;
     }
-    return syswk->nextSeq;
+    return syswk->nextSequence;
 }
 
 static int Box2Sequence_OpenMenu(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_OPEN_MENU_SHOW_MENU:
         switch (syswk->param->mode) {
         case BOX2_MODE_WITHDRAW:
@@ -863,10 +863,10 @@ static int Box2Sequence_OpenMenu(Box2SysWork *syswk) {
             }
         }
         Box2Frame_SlideMenuIn(syswk->app->bgWindowFrame);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionFrameMove, BOX2_SEQUENCE_OPEN_MENU);
     case BOX2_OPEN_MENU_RESUME:
-        syswk->app->subSeq = BOX2_OPEN_MENU_SHOW_MENU;
+        syswk->app->subSequence = BOX2_OPEN_MENU_SHOW_MENU;
         Box2Obj_ShowCursor(syswk, TRUE);
         Box2Obj_SetToolButtons(syswk, BOX2_ACTOR_MENU_MODE, TRUE);
         switch (syswk->param->mode) {
@@ -921,7 +921,7 @@ static int Box2Sequence_BoxListScrollTouch(Box2SysWork *syswk) {
         if (pos >= 0) {
             Box2Obj_ShowBoxNameFrame(syswk, pos, TRUE);
         }
-        return syswk->nextSeq;
+        return syswk->nextSequence;
     }
     work = syswk->app->subWork;
     oldY = syswk->app->tpy;
@@ -932,8 +932,8 @@ static int Box2Sequence_BoxListScrollTouch(Box2SysWork *syswk) {
         if (y < oldY) {
             work->dir = 1;
             Box2Main_StartBoxListScroll(syswk, 1);
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
-            if (syswk->nextSeq == BOX2_SEQUENCE_ARRANGE_MOVE_MAIN) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
+            if (syswk->nextSequence == BOX2_SEQUENCE_ARRANGE_MOVE_MAIN) {
                 return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionBoxListScrollNext,
                                                  BOX2_SEQUENCE_BOX_LIST_SCROLL_TOUCH);
             }
@@ -943,8 +943,8 @@ static int Box2Sequence_BoxListScrollTouch(Box2SysWork *syswk) {
         if (y > oldY) {
             work->dir = -1;
             Box2Main_StartBoxListScroll(syswk, -1);
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
-            if (syswk->nextSeq == BOX2_SEQUENCE_ARRANGE_MOVE_MAIN) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
+            if (syswk->nextSequence == BOX2_SEQUENCE_ARRANGE_MOVE_MAIN) {
                 return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionBoxListScrollPrevious,
                                                  BOX2_SEQUENCE_BOX_LIST_SCROLL_TOUCH);
             }
@@ -956,8 +956,8 @@ static int Box2Sequence_BoxListScrollTouch(Box2SysWork *syswk) {
         work->cnt--;
         if (work->dir == 1) {
             Box2Main_StartBoxListScroll(syswk, 1);
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
-            if (syswk->nextSeq == BOX2_SEQUENCE_ARRANGE_MOVE_MAIN) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
+            if (syswk->nextSequence == BOX2_SEQUENCE_ARRANGE_MOVE_MAIN) {
                 return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionBoxListScrollNext,
                                                  BOX2_SEQUENCE_BOX_LIST_SCROLL_TOUCH);
             }
@@ -966,8 +966,8 @@ static int Box2Sequence_BoxListScrollTouch(Box2SysWork *syswk) {
         }
         if (work->dir == -1) {
             Box2Main_StartBoxListScroll(syswk, -1);
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
-            if (syswk->nextSeq == BOX2_SEQUENCE_ARRANGE_MOVE_MAIN) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
+            if (syswk->nextSequence == BOX2_SEQUENCE_ARRANGE_MOVE_MAIN) {
                 return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionBoxListScrollPrevious,
                                                  BOX2_SEQUENCE_BOX_LIST_SCROLL_TOUCH);
             }
@@ -992,9 +992,9 @@ static int Box2Sequence_ArrangeMain(Box2SysWork *syswk) {
     }
     if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_START) && Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
         syswk->getTray = syswk->tray;
-        syswk->pos = CursorMove_GetPos(syswk->app->cursorMove);
+        syswk->pos = CursorMove_GetPosition(syswk->app->cursorMove);
         syswk->subProcReturn = BOX2_SUBRETURN_MOVE_TRAY;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         Box2Main_ShowCursor(syswk);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_SEARCH_BUTTON, 1, BOX2_SEQUENCE_CALL_BOX_SEARCH);
     }
@@ -1003,7 +1003,7 @@ static int Box2Sequence_ArrangeMain(Box2SysWork *syswk) {
     if (res != CURSORMOVE_NONE) {
         CursorMove_SetCursorVisible(syswk->app->cursorMove, FALSE);
         if (Box2Main_GetPokemonParam(syswk, res, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) != 0) {
-            GFL_SndSEPlay(SEQ_SE_SYS_39);
+            GFL_SoundSEPlay(SEQ_SE_SYS_39);
             GFL_HIDGetTouchPressedPoint(&syswk->app->tpx, &syswk->app->tpy);
             if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
                 Box2Bmp_OpenMenu(syswk, sArrangeMenu, 6);
@@ -1011,7 +1011,7 @@ static int Box2Sequence_ArrangeMain(Box2SysWork *syswk) {
             Box2Main_PokemonInfoPut(syswk, res);
             return Box2Sequence_ArrangePickUpTouched(syswk, res);
         }
-        CursorMove_SetPos(syswk->app->cursorMove, res);
+        CursorMove_SetPosition(syswk->app->cursorMove, res);
         Box2Ui_PlaceCursorActor(syswk, res);
         Box2Main_PokemonInfoOff(syswk);
         if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
@@ -1028,68 +1028,68 @@ static int Box2Sequence_ArrangeMain(Box2SysWork *syswk) {
     res = Box2Ui_UpdateCursor3(syswk);
     switch (res) {
     case BOX2_ARRANGE_TRAY_INPUT_TITLE:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         Box2Main_PokemonInfoOff(syswk);
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_BOX_MENU_OPEN);
     case BOX2_ARRANGE_TRAY_INPUT_SCROLL_LEFT:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Main_PokemonSelectOff(syswk);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_ARRANGE_TRAY_INPUT_TITLE);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_ARRANGE_TRAY_INPUT_TITLE);
         syswk->app->oldCurPosition = BOX2_ARRANGE_TRAY_INPUT_TITLE;
         Box2Ui_PlaceCursorActor(syswk, BOX2_ARRANGE_TRAY_INPUT_TITLE);
         return Box2Sequence_ScrollTrayLeft(syswk, 1, BOX2_SEQUENCE_ARRANGE_MAIN);
     case BOX2_ARRANGE_TRAY_INPUT_SCROLL_RIGHT:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Main_PokemonSelectOff(syswk);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_ARRANGE_TRAY_INPUT_TITLE);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_ARRANGE_TRAY_INPUT_TITLE);
         syswk->app->oldCurPosition = BOX2_ARRANGE_TRAY_INPUT_TITLE;
         Box2Ui_PlaceCursorActor(syswk, BOX2_ARRANGE_TRAY_INPUT_TITLE);
         return Box2Sequence_ScrollTrayRight(syswk, 1, BOX2_SEQUENCE_ARRANGE_MAIN);
     case BOX2_ARRANGE_TRAY_INPUT_PARTY:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_PARTY_BUTTON,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ARRANGE_PARTY_OUT));
     case BOX2_ARRANGE_TRAY_INPUT_CLOSE:
-        GFL_SndSEPlay(SEQ_SE_CLOSE1);
+        GFL_SoundSEPlay(SEQ_SE_CLOSE1);
         syswk->param->closed = TRUE;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_CLOSE_BUTTON, 8, BOX2_SEQUENCE_LEAVE_STATE);
     case BOX2_ARRANGE_TRAY_INPUT_BACK:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         syswk->param->closed = FALSE;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9, BOX2_SEQUENCE_ASK_CONTINUE);
     case BOX2_ARRANGE_TRAY_INPUT_MOVE:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         syswk->fromParty = 0;
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FIRST,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ARRANGE_MOVE_START));
     case BOX2_ARRANGE_TRAY_INPUT_SUMMARY:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         syswk->subProcReturn = BOX2_SUBRETURN_MENU_TRAY;
         syswk->getTray = syswk->tray;
         syswk->currentReceivePosition = 37;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_SECOND, BOX2_SEQUENCE_CALL_POKEMON_STATUS);
     case BOX2_ARRANGE_TRAY_INPUT_HELD_ITEMS:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         syswk->subProcReturn = BOX2_SUBRETURN_MENU_TRAY;
         syswk->currentReceivePosition = 38;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_THIRD,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_TAKE_ITEM));
     case BOX2_ARRANGE_TRAY_INPUT_MARKINGS:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FOURTH,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_MARKING_OPEN));
     case BOX2_ARRANGE_TRAY_INPUT_RELEASE:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FIFTH,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_RELEASE_CHECK));
     case BOX2_ARRANGE_TRAY_INPUT_CANCEL: {
         u8 pos;
 
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         pos = syswk->pos;
-        Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPos(syswk->app->cursorMove));
-        CursorMove_SetPos(syswk->app->cursorMove, pos);
+        Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPosition(syswk->app->cursorMove));
+        CursorMove_SetPosition(syswk->app->cursorMove, pos);
         syswk->app->oldCurPosition = pos;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST, BOX2_SEQUENCE_ARRANGE_MENU_CLOSE);
     }
@@ -1098,35 +1098,35 @@ static int Box2Sequence_ArrangeMain(Box2SysWork *syswk) {
     case BOX2_ARRANGE_TRAY_INPUT_SINGLE_MODE:
         syswk->fromParty = 0;
         syswk->moveMode = BOX2_MOVE_MODE_SINGLE;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_SetMoveMode(syswk, BOX2_SEQUENCE_ARRANGE_MOVE_START);
     case BOX2_ARRANGE_TRAY_INPUT_RANGE_MODE:
         syswk->fromParty = 0;
         syswk->moveMode = BOX2_MOVE_MODE_RANGE;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_SetMoveMode(syswk, BOX2_SEQUENCE_RANGE_START);
     case BOX2_ARRANGE_TRAY_INPUT_SEARCH:
         syswk->getTray = syswk->tray;
-        syswk->pos = CursorMove_GetPos(syswk->app->cursorMove);
+        syswk->pos = CursorMove_GetPosition(syswk->app->cursorMove);
         syswk->subProcReturn = BOX2_SUBRETURN_MOVE_TRAY;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_SEARCH_BUTTON, 1, BOX2_SEQUENCE_CALL_BOX_SEARCH);
     case CURSORMOVE_SCROLL_L:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_ARRANGE_TRAY_INPUT_TITLE) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_ARRANGE_TRAY_INPUT_TITLE) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             Box2Main_PokemonSelectOff(syswk);
             return Box2Sequence_ScrollTrayLeft(syswk, 1, BOX2_SEQUENCE_ARRANGE_MAIN);
         }
         break;
     case CURSORMOVE_SCROLL_R:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_ARRANGE_TRAY_INPUT_TITLE) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_ARRANGE_TRAY_INPUT_TITLE) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             Box2Main_PokemonSelectOff(syswk);
             return Box2Sequence_ScrollTrayRight(syswk, 1, BOX2_SEQUENCE_ARRANGE_MAIN);
         }
         break;
     case CURSORMOVE_CURSOR_MOVE: {
-        u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+        u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
         if (pos < BOX2_PARTY_POSITION) {
             Box2Main_PokemonInfoPut(syswk, pos);
@@ -1135,24 +1135,24 @@ static int Box2Sequence_ArrangeMain(Box2SysWork *syswk) {
                    pos != BOX2_ARRANGE_TRAY_INPUT_RELEASE && pos != BOX2_ARRANGE_TRAY_INPUT_CANCEL) {
             Box2Main_PokemonInfoOff(syswk);
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return Box2Sequence_RunRequestedVFunction(syswk,
                                                   Box2Sequence_PokemonMoveEndTo(syswk, BOX2_SEQUENCE_ARRANGE_MAIN));
     }
     case CURSORMOVE_CANCEL:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
             u8 pos = syswk->pos;
 
-            Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPos(syswk->app->cursorMove));
-            CursorMove_SetPos(syswk->app->cursorMove, pos);
+            Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPosition(syswk->app->cursorMove));
+            CursorMove_SetPosition(syswk->app->cursorMove, pos);
             syswk->app->oldCurPosition = pos;
             return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST, BOX2_SEQUENCE_ARRANGE_MENU_CLOSE);
         }
         syswk->param->closed = FALSE;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9, BOX2_SEQUENCE_ASK_CONTINUE);
     case CURSORMOVE_CURSOR_ON:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         break;
     case CURSORMOVE_NONE:
     case CURSORMOVE_SCROLL_D:
@@ -1160,11 +1160,11 @@ static int Box2Sequence_ArrangeMain(Box2SysWork *syswk) {
         break;
     default:
         if (Box2Main_GetPokemonParam(syswk, res, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) != 0) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             Box2Bmp_OpenMenu(syswk, sArrangeMenu, 6);
             Box2Main_PokemonInfoPut(syswk, res);
-            Box2Ui_StartCursorMove(syswk->app, BOX2_BOXLIST_POSITION, CursorMove_GetPos(syswk->app->cursorMove));
-            CursorMove_SetPos(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
+            Box2Ui_StartCursorMove(syswk->app, BOX2_BOXLIST_POSITION, CursorMove_GetPosition(syswk->app->cursorMove));
+            CursorMove_SetPosition(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
             syswk->app->oldCurPosition = BOX2_BOXLIST_POSITION;
             return Box2Sequence_OpenPokemonMenu(syswk, res, BOX2_SEQUENCE_ARRANGE_MAIN);
         }
@@ -1176,7 +1176,7 @@ static int Box2Sequence_ArrangeMain(Box2SysWork *syswk) {
 static int Box2Sequence_ArrangeMoveToBoxList(Box2SysWork *syswk) {
     Box2Main_PokemonDataMove(syswk);
     FreePokemonMoveWork(syswk);
-    CursorMove_SetPos(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
+    CursorMove_SetPosition(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
     syswk->app->oldCurPosition = BOX2_BOXLIST_POSITION;
     Box2Ui_PlaceCursorActor(syswk, BOX2_BOXLIST_POSITION);
     Box2Obj_ShowCursor(syswk, TRUE);
@@ -1196,14 +1196,14 @@ static int Box2Sequence_ArrangeMenuClose(Box2SysWork *syswk) {
 }
 
 static int Box2Sequence_ArrangeMoveStart(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_START_BOX_MOVE_CLOSE_MENU:
         if (Box2Frame_IsBoxListIn(syswk->app->bgWindowFrame) == FALSE) {
             syswk->trayScroll = syswk->tray;
         }
         if (syswk->moveMode == BOX2_MOVE_MODE_SINGLE && syswk->fromMenu == 0) {
             syswk->getTray = BOX2_GET_NONE;
-            syswk->pos = CursorMove_GetPos(syswk->app->cursorMove);
+            syswk->pos = CursorMove_GetPosition(syswk->app->cursorMove);
             if (syswk->pos >= BOX2_PARTY_POSITION) {
                 syswk->pos = 0;
                 Box2Main_PokemonInfoPut(syswk, syswk->pos);
@@ -1217,19 +1217,19 @@ static int Box2Sequence_ArrangeMoveStart(Box2SysWork *syswk) {
         }
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionFrameMove, BOX2_SEQUENCE_ARRANGE_MOVE_START);
     case BOX2_START_BOX_MOVE_OPEN_BOX_LIST:
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         if (Box2Frame_IsBoxListIn(syswk->app->bgWindowFrame) == FALSE) {
-            GFL_SndSEPlay(SEQ_SE_SYS_42);
+            GFL_SoundSEPlay(SEQ_SE_SYS_42);
             return Box2Sequence_MovePartyFrame(syswk, BOX2_SEQUENCE_ARRANGE_MOVE_START);
         }
     case BOX2_START_BOX_MOVE_READY:
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_BOXLIST, syswk->pos);
         Box2Obj_SetCursorAnim(syswk, BOX2_CURSOR_ANIM_READY);
         syswk->app->oldCurPosition = syswk->pos;
-        syswk->app->subSeq = BOX2_START_BOX_MOVE_CLOSE_MENU;
+        syswk->app->subSequence = BOX2_START_BOX_MOVE_CLOSE_MENU;
         if (syswk->moveMode == BOX2_MOVE_MODE_SINGLE) {
             if (syswk->fromMenu == 0) {
                 if (Box2Main_GetPokemonParam(syswk, syswk->pos, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) == 0) {
@@ -1271,20 +1271,20 @@ static int Box2Sequence_ArrangeMoveMain(Box2SysWork *syswk) {
         syswk->pickState == BOX2_PICK_NONE) {
         Box2Main_ShowCursor(syswk);
         syswk->moveMode = BOX2_MOVE_MODE_RANGE;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ARRANGE_MOVE_PARTY_START);
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_START) {
         if (syswk->pickState == BOX2_PICK_NONE) {
-            u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+            u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
             Box2Sequence_SetGetPosition(syswk, pos, syswk->tray);
             syswk->subProcReturn = BOX2_SUBRETURN_MOVE_TRAY;
         } else {
             syswk->subProcReturn = BOX2_SUBRETURN_MOVE_TRAY_HELD;
-            syswk->subProcCursorPosition = CursorMove_GetPos(syswk->app->cursorMove);
+            syswk->subProcCursorPosition = CursorMove_GetPosition(syswk->app->cursorMove);
         }
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         Box2Main_ShowCursor(syswk);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_SEARCH_BUTTON, 1, BOX2_SEQUENCE_CALL_BOX_SEARCH);
     }
@@ -1294,13 +1294,13 @@ static int Box2Sequence_ArrangeMoveMain(Box2SysWork *syswk) {
             CursorMove_SetCursorVisible(syswk->app->cursorMove, FALSE);
             Box2Obj_ShowBoxNameFrame(syswk, 0, FALSE);
             if (Box2Main_GetPokemonParam(syswk, res, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) != 0) {
-                GFL_SndSEPlay(SEQ_SE_SYS_39);
+                GFL_SoundSEPlay(SEQ_SE_SYS_39);
                 GFL_HIDGetTouchPressedPoint(&syswk->app->tpx, &syswk->app->tpy);
                 Box2Main_PokemonInfoPut(syswk, res);
-                CursorMove_SetPos(syswk->app->cursorMove, res);
+                CursorMove_SetPosition(syswk->app->cursorMove, res);
                 return Box2Sequence_MovePickUpTouched(syswk, res, BOX2_SEQUENCE_ARRANGE_MOVE_MAIN);
             }
-            CursorMove_SetPos(syswk->app->cursorMove, res);
+            CursorMove_SetPosition(syswk->app->cursorMove, res);
             Box2Ui_SetButtonStates(syswk, res);
             syswk->app->oldCurPosition = res;
             Box2Ui_PlaceCursorActor(syswk, res);
@@ -1311,7 +1311,7 @@ static int Box2Sequence_ArrangeMoveMain(Box2SysWork *syswk) {
     if (Box2Ui_GetBoxListScrollTouch(&x, &y) == TRUE) {
         syswk->app->tpx = x;
         syswk->app->tpy = y;
-        syswk->nextSeq = BOX2_SEQUENCE_ARRANGE_MOVE_MAIN;
+        syswk->nextSequence = BOX2_SEQUENCE_ARRANGE_MOVE_MAIN;
         AllocBoxListDragWork(syswk);
         return BOX2_SEQUENCE_BOX_LIST_SCROLL_TOUCH;
     }
@@ -1323,13 +1323,13 @@ static int Box2Sequence_ArrangeMoveMain(Box2SysWork *syswk) {
         if (syswk->pickState != BOX2_PICK_NONE) {
             break;
         }
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         Box2Main_PokemonInfoOff(syswk);
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_BOX_MENU_OPEN);
     case BOX2_MOVE_BOXLIST_INPUT_SCROLL_LEFT:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Obj_ShowBoxNameFrame(syswk, 0, FALSE);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_MOVE_BOXLIST_INPUT_TITLE);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_MOVE_BOXLIST_INPUT_TITLE);
         Box2Ui_PlaceCursorActor(syswk, BOX2_MOVE_BOXLIST_INPUT_TITLE);
         Box2Ui_SetButtonStates(syswk, 30);
         syswk->app->oldCurPosition = BOX2_MOVE_BOXLIST_INPUT_TITLE;
@@ -1340,9 +1340,9 @@ static int Box2Sequence_ArrangeMoveMain(Box2SysWork *syswk) {
         }
         return Box2Sequence_ScrollTrayLeft(syswk, 0, BOX2_SEQUENCE_ARRANGE_MOVE_MAIN);
     case BOX2_MOVE_BOXLIST_INPUT_SCROLL_RIGHT:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Obj_ShowBoxNameFrame(syswk, 0, FALSE);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_MOVE_BOXLIST_INPUT_TITLE);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_MOVE_BOXLIST_INPUT_TITLE);
         Box2Ui_PlaceCursorActor(syswk, BOX2_MOVE_BOXLIST_INPUT_TITLE);
         Box2Ui_SetButtonStates(syswk, 30);
         syswk->app->oldCurPosition = BOX2_MOVE_BOXLIST_INPUT_TITLE;
@@ -1353,7 +1353,7 @@ static int Box2Sequence_ArrangeMoveMain(Box2SysWork *syswk) {
         }
         return Box2Sequence_ScrollTrayRight(syswk, 0, BOX2_SEQUENCE_ARRANGE_MOVE_MAIN);
     case BOX2_MOVE_BOXLIST_INPUT_PARTY:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         if (syswk->pickState == BOX2_PICK_NONE) {
             Box2Main_PokemonInfoOff(syswk);
         }
@@ -1361,7 +1361,7 @@ static int Box2Sequence_ArrangeMoveMain(Box2SysWork *syswk) {
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ARRANGE_MOVE_PARTY_OUT));
     case BOX2_MOVE_BOXLIST_INPUT_SUMMARY:
         if (syswk->pickState == BOX2_PICK_NONE) {
-            u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+            u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
             if (pos >= BOX2_PARTY_POSITION ||
                 Box2Main_GetPokemonParam(syswk, pos, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) == 0) {
@@ -1372,15 +1372,15 @@ static int Box2Sequence_ArrangeMoveMain(Box2SysWork *syswk) {
             syswk->subProcReturn = BOX2_SUBRETURN_MOVE_TRAY;
         } else {
             syswk->subProcReturn = BOX2_SUBRETURN_MOVE_TRAY_HELD;
-            syswk->subProcCursorPosition = CursorMove_GetPos(syswk->app->cursorMove);
+            syswk->subProcCursorPosition = CursorMove_GetPosition(syswk->app->cursorMove);
         }
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_SUMMARY_BUTTON, 1, BOX2_SEQUENCE_CALL_POKEMON_STATUS);
     case BOX2_MOVE_BOXLIST_INPUT_BACK:
         if (syswk->pickState != BOX2_PICK_NONE) {
             break;
         }
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ARRANGE_MOVE_PARTY_START));
@@ -1389,7 +1389,7 @@ static int Box2Sequence_ArrangeMoveMain(Box2SysWork *syswk) {
             break;
         }
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ARRANGE_MOVE_PARTY_START);
     case BOX2_MOVE_BOXLIST_INPUT_SINGLE_MODE:
         break;
@@ -1398,61 +1398,61 @@ static int Box2Sequence_ArrangeMoveMain(Box2SysWork *syswk) {
             break;
         }
         syswk->moveMode = BOX2_MOVE_MODE_RANGE;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ARRANGE_MOVE_PARTY_START);
     case BOX2_MOVE_BOXLIST_INPUT_SEARCH:
         if (syswk->pickState == BOX2_PICK_NONE) {
-            u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+            u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
             Box2Sequence_SetGetPosition(syswk, pos, syswk->tray);
             syswk->subProcReturn = BOX2_SUBRETURN_MOVE_TRAY;
         } else {
             syswk->subProcReturn = BOX2_SUBRETURN_MOVE_TRAY_HELD;
-            syswk->subProcCursorPosition = CursorMove_GetPos(syswk->app->cursorMove);
+            syswk->subProcCursorPosition = CursorMove_GetPosition(syswk->app->cursorMove);
         }
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_SEARCH_BUTTON, 1, BOX2_SEQUENCE_CALL_BOX_SEARCH);
     case CURSORMOVE_CANCEL:
         if (syswk->pickState == BOX2_PICK_KEY) {
             return Box2Sequence_MoveDropKey(syswk, BOX2_GET_NONE, BOX2_SEQUENCE_ARRANGE_MOVE_MAIN);
         }
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ARRANGE_MOVE_PARTY_START));
     case CURSORMOVE_SCROLL_U:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_MOVE_BOXLIST_INPUT_BOX_ROW_FIRST) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_MOVE_BOXLIST_INPUT_BOX_ROW_FIRST) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             Box2Main_StartBoxListScroll(syswk, -1);
             return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionBoxListScrollPrevious,
                                              BOX2_SEQUENCE_ARRANGE_MOVE_MAIN);
         }
         break;
     case CURSORMOVE_SCROLL_D:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_MOVE_BOXLIST_INPUT_BOX_ROW_LAST) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_MOVE_BOXLIST_INPUT_BOX_ROW_LAST) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             Box2Main_StartBoxListScroll(syswk, 1);
             return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionBoxListScrollNext,
                                              BOX2_SEQUENCE_ARRANGE_MOVE_MAIN);
         }
         break;
     case CURSORMOVE_SCROLL_L:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_MOVE_BOXLIST_INPUT_TITLE) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_MOVE_BOXLIST_INPUT_TITLE) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return Box2Sequence_ScrollTrayLeft(syswk, 0, BOX2_SEQUENCE_ARRANGE_MOVE_MAIN);
         }
         break;
     case CURSORMOVE_SCROLL_R:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_MOVE_BOXLIST_INPUT_TITLE) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_MOVE_BOXLIST_INPUT_TITLE) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return Box2Sequence_ScrollTrayRight(syswk, 0, BOX2_SEQUENCE_ARRANGE_MOVE_MAIN);
         }
         break;
     case CURSORMOVE_CURSOR_MOVE: {
         u8 pos;
 
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
-        pos = CursorMove_GetPos(syswk->app->cursorMove);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
+        pos = CursorMove_GetPosition(syswk->app->cursorMove);
         if (syswk->pickState == BOX2_PICK_NONE) {
             if (pos < BOX2_PARTY_POSITION) {
                 Box2Main_PokemonInfoPut(syswk, pos);
@@ -1469,15 +1469,15 @@ static int Box2Sequence_ArrangeMoveMain(Box2SysWork *syswk) {
             syswk, Box2Sequence_PokemonMoveEndTo(syswk, BOX2_SEQUENCE_ARRANGE_MOVE_MAIN));
     }
     case CURSORMOVE_CURSOR_ON:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         break;
     case BOX2_MOVE_BOXLIST_INPUT_LIST_SCROLL_UP:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Main_StartBoxListScroll(syswk, -1);
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionBoxListScrollPrevious,
                                          BOX2_SEQUENCE_ARRANGE_MOVE_MAIN);
     case BOX2_MOVE_BOXLIST_INPUT_LIST_SCROLL_DOWN:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Main_StartBoxListScroll(syswk, 1);
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionBoxListScrollNext, BOX2_SEQUENCE_ARRANGE_MOVE_MAIN);
     case BOX2_MOVE_BOXLIST_INPUT_BOX_ROW_FIRST:
@@ -1488,7 +1488,7 @@ static int Box2Sequence_ArrangeMoveMain(Box2SysWork *syswk) {
         if (syswk->pickState == BOX2_PICK_KEY) {
             return Box2Sequence_MoveDropKey(syswk, res + 2, BOX2_SEQUENCE_ARRANGE_MOVE_MAIN);
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Main_PokemonInfoOff(syswk);
         syswk->app->pickedTray = syswk->trayScroll + res - 34;
         if (syswk->app->pickedTray >= syswk->trayMax) {
@@ -1518,18 +1518,18 @@ static int Box2Sequence_ArrangeMoveMain(Box2SysWork *syswk) {
 static int Box2Sequence_ArrangeMovePartyStart(Box2SysWork *syswk) {
     u8 pos;
 
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_START_PARTY_MOVE_CLOSE_MENU:
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Obj_ShowBoxNameFrame(syswk, 0, FALSE);
-        if (CursorMove_GetPos(syswk->app->cursorMove) >= BOX2_PARTY_POSITION) {
+        if (CursorMove_GetPosition(syswk->app->cursorMove) >= BOX2_PARTY_POSITION) {
             Box2Main_PokemonInfoOff(syswk);
         }
         if (syswk->moveMode != BOX2_MOVE_MODE_RANGE) {
             Box2Obj_SetButtons(syswk, BOX2_BUTTON_ENABLED, BOX2_BUTTON_ENABLED, BOX2_BUTTON_HIDDEN,
                                BOX2_BUTTON_ENABLED);
-            GFL_SndSEPlay(SEQ_SE_SYS_42);
-            syswk->app->subSeq++;
+            GFL_SoundSEPlay(SEQ_SE_SYS_42);
+            syswk->app->subSequence++;
             return Box2Sequence_MovePartyFrameTo(syswk, BOX2_SEQUENCE_ARRANGE_MOVE_PARTY_START);
         }
         return BOX2_SEQUENCE_RANGE_START;
@@ -1537,23 +1537,23 @@ static int Box2Sequence_ArrangeMovePartyStart(Box2SysWork *syswk) {
         if (syswk->fromParty == 1) {
             Box2Frame_PutPartyRightBelow(syswk->app->bgWindowFrame);
             Box2Frame_SlidePartyUp(syswk->app->bgWindowFrame);
-            syswk->app->subSeq++;
+            syswk->app->subSequence++;
             return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove,
                                              BOX2_SEQUENCE_ARRANGE_MOVE_PARTY_START);
         }
-        pos = CursorMove_GetPos(syswk->app->cursorMove);
+        pos = CursorMove_GetPosition(syswk->app->cursorMove);
         if (pos >= BOX2_PARTY_POSITION) {
             pos = 0;
         }
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_ARRANGE_TRAY, pos);
         Box2Obj_SetCursorAnim(syswk, BOX2_CURSOR_ANIM_READY);
         Box2Main_PokemonInfoPut(syswk, pos);
-        syswk->app->subSeq = BOX2_START_PARTY_MOVE_CLOSE_MENU;
+        syswk->app->subSequence = BOX2_START_PARTY_MOVE_CLOSE_MENU;
         Box2Obj_SetToolButtons(syswk, BOX2_ACTOR_MENU_MODE, TRUE);
         return BOX2_SEQUENCE_ARRANGE_MAIN;
     case BOX2_START_PARTY_MOVE_READY:
         Box2Frame_ShowBoxListButton(syswk->app);
-        syswk->app->subSeq = BOX2_START_PARTY_MOVE_CLOSE_MENU;
+        syswk->app->subSequence = BOX2_START_PARTY_MOVE_CLOSE_MENU;
         return BOX2_SEQUENCE_MOVE_PARTY_SWITCH;
     }
     return BOX2_SEQUENCE_ARRANGE_MOVE_PARTY_START;
@@ -1568,9 +1568,9 @@ static int Box2Sequence_ArrangeMoveEnd(Box2SysWork *syswk) {
     syswk->pickState = BOX2_PICK_NONE;
     syswk->getTray = BOX2_GET_NONE;
     if (syswk->app->moveErr == BOX2_MOVE_ERR_NONE) {
-        pos = CursorMove_GetPos(syswk->app->cursorMove);
+        pos = CursorMove_GetPosition(syswk->app->cursorMove);
     } else {
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->pos);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
         Box2Ui_PlaceCursorActor(syswk, syswk->pos);
         Box2Obj_ShowCursor(syswk, TRUE);
         pos = syswk->pos;
@@ -1578,10 +1578,10 @@ static int Box2Sequence_ArrangeMoveEnd(Box2SysWork *syswk) {
     syswk->app->oldCurPosition = pos;
     FreePokemonMoveWork(syswk);
     if (Box2Frame_IsBoxListIn(syswk->app->bgWindowFrame) == TRUE) {
-        if (syswk->nextSeq == BOX2_SEQUENCE_MOVE_PARTY_MAIN) {
+        if (syswk->nextSequence == BOX2_SEQUENCE_MOVE_PARTY_MAIN) {
             Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_BOXLIST, pos);
             Box2Main_PokemonInfoPut(syswk, pos);
-            syswk->nextSeq = BOX2_SEQUENCE_ARRANGE_MOVE_MAIN;
+            syswk->nextSequence = BOX2_SEQUENCE_ARRANGE_MOVE_MAIN;
             n = 0;
             if (Box2Main_GetPokemonParam(syswk, pos, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) == 0) {
                 n = 2;
@@ -1595,14 +1595,14 @@ static int Box2Sequence_ArrangeMoveEnd(Box2SysWork *syswk) {
             n = 2;
         }
     } else if (Box2Frame_IsPartyAtRight(syswk->app->bgWindowFrame) == TRUE) {
-        if (syswk->nextSeq == BOX2_SEQUENCE_ARRANGE_MOVE_MAIN) {
-            pos = CursorMove_GetPos(syswk->app->cursorMove);
+        if (syswk->nextSequence == BOX2_SEQUENCE_ARRANGE_MOVE_MAIN) {
+            pos = CursorMove_GetPosition(syswk->app->cursorMove);
             if (pos > 32) {
                 pos = syswk->pos;
             }
             Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_PARTY, pos);
             Box2Main_PokemonInfoPut(syswk, pos);
-            syswk->nextSeq = BOX2_SEQUENCE_MOVE_PARTY_MAIN;
+            syswk->nextSequence = BOX2_SEQUENCE_MOVE_PARTY_MAIN;
             n = 0;
             if (Box2Main_GetPokemonParam(syswk, pos, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) == 0) {
                 n = 2;
@@ -1630,22 +1630,22 @@ static int Box2Sequence_ArrangeMoveEnd(Box2SysWork *syswk) {
     Box2Obj_SetButtons(syswk, BOX2_BUTTON_ENABLED, BOX2_BUTTON_HIDDEN, n, BOX2_BUTTON_ENABLED);
     switch (syswk->app->moveErr) {
     case BOX2_MOVE_ERR_MAIL:
-        GFL_SndSEPlay(SEQ_SE_BEEP);
+        GFL_SoundSEPlay(SEQ_SE_BEEP);
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Bmp_PrintDenyMessage(syswk, BOX2_MOVE_ERR_MAIL, BOX2_WINDOW_MESSAGE);
         return BOX2_SEQUENCE_ARRANGE_MOVE_ERR_CLOSE;
     case BOX2_MOVE_ERR_LAST_BATTLER:
-        GFL_SndSEPlay(SEQ_SE_BEEP);
+        GFL_SoundSEPlay(SEQ_SE_BEEP);
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Bmp_PrintDenyMessage(syswk, BOX2_MOVE_ERR_LAST_BATTLER, BOX2_WINDOW_MESSAGE);
         return BOX2_SEQUENCE_ARRANGE_MOVE_ERR_CLOSE;
     case BOX2_MOVE_ERR_EGG:
-        GFL_SndSEPlay(SEQ_SE_BEEP);
+        GFL_SoundSEPlay(SEQ_SE_BEEP);
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Bmp_PrintDenyMessage(syswk, BOX2_MOVE_ERR_EGG, BOX2_WINDOW_MESSAGE);
         return BOX2_SEQUENCE_ARRANGE_MOVE_ERR_CLOSE;
     case BOX2_MOVE_ERR_BATTLE_BOX_LOCKED:
-        GFL_SndSEPlay(SEQ_SE_BEEP);
+        GFL_SoundSEPlay(SEQ_SE_BEEP);
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Bmp_PrintBattleBoxLocked(syswk, FALSE);
         return BOX2_SEQUENCE_ARRANGE_MOVE_ERR_CLOSE;
@@ -1657,7 +1657,7 @@ static int Box2Sequence_ArrangeMoveEnd(Box2SysWork *syswk) {
             Box2Frame_ShowBoxListButton(syswk->app);
         }
     }
-    return syswk->nextSeq;
+    return syswk->nextSequence;
 }
 
 // Closes the message about a move that failed
@@ -1678,16 +1678,16 @@ static int Box2Sequence_ArrangeMoveErrClose(Box2SysWork *syswk) {
         }
     }
     syswk->app->moveErr = BOX2_MOVE_ERR_NONE;
-    return syswk->nextSeq;
+    return syswk->nextSequence;
 }
 
 static int Box2Sequence_ArrangeMovePartyOut(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_MOVE_TO_PARTY_CLOSE_BOX_LIST:
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
         Box2Obj_ShowBoxNameFrame(syswk, 0, FALSE);
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
-        syswk->app->subSeq++;
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
+        syswk->app->subSequence++;
         return Box2Sequence_MovePartyFrameTo(syswk, BOX2_SEQUENCE_ARRANGE_MOVE_PARTY_OUT);
     case BOX2_MOVE_TO_PARTY_OPEN_PARTY:
         Box2Frame_PutPartyRightBelow(syswk->app->bgWindowFrame);
@@ -1697,8 +1697,8 @@ static int Box2Sequence_ArrangeMovePartyOut(Box2SysWork *syswk) {
         } else {
             Box2Obj_PutPartyIconsLeftBelow(syswk, FALSE);
         }
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
-        syswk->app->subSeq++;
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove, BOX2_SEQUENCE_ARRANGE_MOVE_PARTY_OUT);
     case BOX2_MOVE_TO_PARTY_READY:
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_PARTY, BOX2_PARTY_POSITION);
@@ -1708,7 +1708,7 @@ static int Box2Sequence_ArrangeMovePartyOut(Box2SysWork *syswk) {
         }
         Box2Frame_ShowBoxListButton(syswk->app);
         syswk->app->oldCurPosition = BOX2_PARTY_POSITION;
-        syswk->app->subSeq = BOX2_MOVE_TO_PARTY_CLOSE_BOX_LIST;
+        syswk->app->subSequence = BOX2_MOVE_TO_PARTY_CLOSE_BOX_LIST;
         return BOX2_SEQUENCE_MOVE_PARTY_MAIN;
     }
     return BOX2_SEQUENCE_ARRANGE_MOVE_PARTY_OUT;
@@ -1716,20 +1716,20 @@ static int Box2Sequence_ArrangeMovePartyOut(Box2SysWork *syswk) {
 
 // Starts picking a range
 static int Box2Sequence_RangeStart(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_START_BOX_MOVE_CLOSE_MENU:
         syswk->fromMenu = 0;
         if (Box2Frame_IsBoxListIn(syswk->app->bgWindowFrame) == FALSE) {
             syswk->trayScroll = syswk->tray;
         }
         syswk->getTray = BOX2_GET_NONE;
-        syswk->pos = CursorMove_GetPos(syswk->app->cursorMove);
+        syswk->pos = CursorMove_GetPosition(syswk->app->cursorMove);
         if (syswk->pos >= BOX2_PARTY_POSITION) {
             syswk->pos = 0;
             Box2Main_PokemonInfoPut(syswk, syswk->pos);
         }
         Box2Obj_ShowCursor(syswk, FALSE);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
             Box2Obj_ShowPokemonOutline(syswk, FALSE);
             Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
@@ -1739,16 +1739,16 @@ static int Box2Sequence_RangeStart(Box2SysWork *syswk) {
             return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionFrameMove, BOX2_SEQUENCE_RANGE_START);
         }
     case BOX2_START_BOX_MOVE_OPEN_BOX_LIST:
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         if (Box2Frame_IsBoxListIn(syswk->app->bgWindowFrame) == FALSE) {
-            GFL_SndSEPlay(SEQ_SE_SYS_42);
+            GFL_SoundSEPlay(SEQ_SE_SYS_42);
             return Box2Sequence_MovePartyFrame(syswk, BOX2_SEQUENCE_RANGE_START);
         }
     case BOX2_START_BOX_MOVE_READY:
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_BOXLIST, syswk->pos);
         Box2Obj_SetCursorAnim(syswk, BOX2_CURSOR_ANIM_READY);
         syswk->app->oldCurPosition = syswk->pos;
-        syswk->app->subSeq = BOX2_START_BOX_MOVE_CLOSE_MENU;
+        syswk->app->subSequence = BOX2_START_BOX_MOVE_CLOSE_MENU;
         if (Box2Main_GetPokemonParam(syswk, syswk->pos, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) == 0) {
             Box2Obj_SetButtons(syswk, BOX2_BUTTON_ENABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_DISABLED,
                                BOX2_BUTTON_ENABLED);
@@ -1771,15 +1771,15 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
         syswk->pickState == BOX2_PICK_NONE) {
         Box2Main_ShowCursor(syswk);
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_RANGE_PARTY_OUT);
     }
     if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_START) && syswk->pickState == BOX2_PICK_NONE) {
-        u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+        u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
         Box2Sequence_SetGetPosition(syswk, pos, syswk->tray);
         syswk->subProcReturn = BOX2_SUBRETURN_MOVE_TRAY;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         Box2Main_ShowCursor(syswk);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_SEARCH_BUTTON, 1, BOX2_SEQUENCE_CALL_BOX_SEARCH);
     }
@@ -1793,7 +1793,7 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
             Box2Obj_SetRangeAnim(syswk, 1);
             Box2Obj_SetRangeRect(syswk, res, res, 0);
             syswk->app->rangeSelect.startPos = res;
-            syswk->app->rangeSelect.endPos = res;
+            syswk->app->rangeSelect.endPosition = res;
             syswk->app->rangeByKey = FALSE;
             syswk->pickState = BOX2_PICK_TOUCH_TRAY;
             syswk->getTray = syswk->tray;
@@ -1805,17 +1805,19 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
             res = Box2Ui_GetTrayPokemonHeld();
             if (res != CURSORMOVE_NONE) {
                 Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, res, 0);
-                syswk->app->rangeSelect.endPos = res;
+                syswk->app->rangeSelect.endPosition = res;
             }
         } else {
             u32 width, height;
 
             SortRangeEnds(syswk);
-            syswk->pos = Box2Obj_GetTrayRangeStart(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPos);
-            CursorMove_SetPos(syswk->app->cursorMove, syswk->pos);
+            syswk->pos =
+                Box2Obj_GetTrayRangeStart(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition);
+            CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
             Box2Ui_PlaceCursorActor(syswk, syswk->pos);
-            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPos, 0);
-            Box2Obj_GetRangeSize(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPos, &width, &height);
+            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, 0);
+            Box2Obj_GetRangeSize(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, &width,
+                                 &height);
             syswk->app->rangeWidth = width;
             syswk->app->rangeHeight = height;
             Box2Main_SetRangeFlags(syswk);
@@ -1836,9 +1838,9 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
             // The touch position's y doubles as the row counter
             for (y = 0; y < syswk->app->rangeHeight; y++) {
                 if (res >= syswk->pos + y * 6 && res < syswk->app->rangeWidth + (syswk->pos + y * 6)) {
-                    GFL_SndSEPlay(SEQ_SE_SYS_39);
+                    GFL_SoundSEPlay(SEQ_SE_SYS_39);
                     GFL_HIDGetTouchPressedPoint(&syswk->app->tpx, &syswk->app->tpy);
-                    CursorMove_SetPos(syswk->app->cursorMove, syswk->pos);
+                    CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
                     Box2Main_PokemonInfoPut(syswk, syswk->pos);
                     syswk->app->rangeByKey = TRUE;
                     return Box2Sequence_RangePickUpTouched(syswk, BOX2_SEQUENCE_RANGE_MAIN);
@@ -1850,7 +1852,7 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
     if (Box2Ui_GetBoxListScrollTouch(&x, &y) == TRUE) {
         syswk->app->tpx = x;
         syswk->app->tpy = y;
-        syswk->nextSeq = BOX2_SEQUENCE_RANGE_MAIN;
+        syswk->nextSequence = BOX2_SEQUENCE_RANGE_MAIN;
         AllocBoxListDragWork(syswk);
         return BOX2_SEQUENCE_BOX_LIST_SCROLL_TOUCH;
     }
@@ -1863,7 +1865,7 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
     case BOX2_MOVE_BOXLIST_INPUT_TITLE:
         Box2Obj_ShowBoxNameFrame(syswk, 0, FALSE);
         if (syswk->pickState == BOX2_PICK_NONE) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             Box2Main_PokemonInfoOff(syswk);
             return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_BOX_MENU_OPEN);
         }
@@ -1873,9 +1875,9 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
         }
         break;
     case BOX2_MOVE_BOXLIST_INPUT_SCROLL_LEFT:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Obj_ShowBoxNameFrame(syswk, 0, FALSE);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_MOVE_BOXLIST_INPUT_TITLE);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_MOVE_BOXLIST_INPUT_TITLE);
         Box2Ui_PlaceCursorActor(syswk, BOX2_MOVE_BOXLIST_INPUT_TITLE);
         Box2Ui_SetButtonStates(syswk, 30);
         syswk->app->oldCurPosition = BOX2_MOVE_BOXLIST_INPUT_TITLE;
@@ -1889,9 +1891,9 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
         }
         return Box2Sequence_ScrollTrayLeft(syswk, 0, BOX2_SEQUENCE_RANGE_MAIN);
     case BOX2_MOVE_BOXLIST_INPUT_SCROLL_RIGHT:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Obj_ShowBoxNameFrame(syswk, 0, FALSE);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_MOVE_BOXLIST_INPUT_TITLE);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_MOVE_BOXLIST_INPUT_TITLE);
         Box2Ui_PlaceCursorActor(syswk, BOX2_MOVE_BOXLIST_INPUT_TITLE);
         Box2Ui_SetButtonStates(syswk, 30);
         syswk->app->oldCurPosition = BOX2_MOVE_BOXLIST_INPUT_TITLE;
@@ -1905,7 +1907,7 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
         }
         return Box2Sequence_ScrollTrayRight(syswk, 0, BOX2_SEQUENCE_RANGE_MAIN);
     case BOX2_MOVE_BOXLIST_INPUT_PARTY:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         if (syswk->pickState == BOX2_PICK_NONE) {
             Box2Main_PokemonInfoOff(syswk);
         } else if (syswk->pickState == BOX2_PICK_KEY) {
@@ -1920,7 +1922,7 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
         if (syswk->pickState != BOX2_PICK_NONE) {
             break;
         }
-        pos = CursorMove_GetPos(syswk->app->cursorMove);
+        pos = CursorMove_GetPosition(syswk->app->cursorMove);
         if (pos >= BOX2_PARTY_POSITION ||
             Box2Main_GetPokemonParam(syswk, pos, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) == 0) {
             break;
@@ -1928,14 +1930,14 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
         syswk->pos = pos;
         syswk->getTray = syswk->tray;
         syswk->subProcReturn = BOX2_SUBRETURN_MOVE_TRAY;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_SUMMARY_BUTTON, 1, BOX2_SEQUENCE_CALL_POKEMON_STATUS);
     }
     case BOX2_MOVE_BOXLIST_INPUT_BACK:
         if (syswk->pickState != BOX2_PICK_NONE) {
             break;
         }
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_RANGE_PARTY_OUT));
@@ -1944,14 +1946,14 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
             break;
         }
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_RANGE_PARTY_OUT);
     case BOX2_MOVE_BOXLIST_INPUT_SINGLE_MODE:
         if (syswk->pickState != BOX2_PICK_NONE) {
             break;
         }
         syswk->moveMode = BOX2_MOVE_MODE_SINGLE;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_RANGE_PARTY_OUT);
     case BOX2_MOVE_BOXLIST_INPUT_RANGE_MODE:
         break;
@@ -1959,15 +1961,15 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
         if (syswk->pickState != BOX2_PICK_NONE) {
             break;
         }
-        u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+        u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
         Box2Sequence_SetGetPosition(syswk, pos, syswk->tray);
         syswk->subProcReturn = BOX2_SUBRETURN_MOVE_TRAY;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_SEARCH_BUTTON, 1, BOX2_SEQUENCE_CALL_BOX_SEARCH);
     case CURSORMOVE_CANCEL:
         if (syswk->pickState == BOX2_PICK_KEY) {
-            u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+            u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
             if (pos < BOX2_PARTY_POSITION) {
                 Box2Main_PokemonInfoPut(syswk, pos);
@@ -1981,55 +1983,55 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
             Box2Obj_SetRangeAnim(syswk, 0);
             return Box2Sequence_RangeDropKey(syswk, BOX2_GET_NONE, BOX2_SEQUENCE_RANGE_MAIN);
         }
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_RANGE_PARTY_OUT));
     case CURSORMOVE_SCROLL_U:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_MOVE_BOXLIST_INPUT_BOX_ROW_FIRST) {
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_MOVE_BOXLIST_INPUT_BOX_ROW_FIRST) {
             if (syswk->pickState == BOX2_PICK_KEY) {
                 Box2Main_PokemonSelectOff(syswk);
                 CancelRange(syswk);
             }
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             Box2Main_StartBoxListScroll(syswk, -1);
             return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionBoxListScrollPrevious, BOX2_SEQUENCE_RANGE_MAIN);
         }
         break;
     case CURSORMOVE_SCROLL_D:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_MOVE_BOXLIST_INPUT_BOX_ROW_LAST) {
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_MOVE_BOXLIST_INPUT_BOX_ROW_LAST) {
             if (syswk->pickState == BOX2_PICK_KEY) {
                 Box2Main_PokemonSelectOff(syswk);
                 CancelRange(syswk);
             }
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             Box2Main_StartBoxListScroll(syswk, 1);
             return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionBoxListScrollNext, BOX2_SEQUENCE_RANGE_MAIN);
         }
         break;
     case CURSORMOVE_SCROLL_L:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_MOVE_BOXLIST_INPUT_TITLE) {
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_MOVE_BOXLIST_INPUT_TITLE) {
             if (syswk->pickState == BOX2_PICK_KEY) {
                 CancelRange(syswk);
             }
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return Box2Sequence_ScrollTrayLeft(syswk, 0, BOX2_SEQUENCE_RANGE_MAIN);
         }
         break;
     case CURSORMOVE_SCROLL_R:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_MOVE_BOXLIST_INPUT_TITLE) {
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_MOVE_BOXLIST_INPUT_TITLE) {
             if (syswk->pickState == BOX2_PICK_KEY) {
                 CancelRange(syswk);
             }
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return Box2Sequence_ScrollTrayRight(syswk, 0, BOX2_SEQUENCE_RANGE_MAIN);
         }
         break;
     case CURSORMOVE_CURSOR_MOVE: {
         u8 pos;
 
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
-        pos = CursorMove_GetPos(syswk->app->cursorMove);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
+        pos = CursorMove_GetPosition(syswk->app->cursorMove);
         if (syswk->pickState == BOX2_PICK_NONE) {
             if (pos < BOX2_PARTY_POSITION) {
                 Box2Main_PokemonInfoPut(syswk, pos);
@@ -2048,20 +2050,20 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
                                                   Box2Sequence_PokemonMoveEndTo(syswk, BOX2_SEQUENCE_RANGE_MAIN));
     }
     case CURSORMOVE_CURSOR_ON:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         break;
     case BOX2_MOVE_BOXLIST_INPUT_LIST_SCROLL_UP:
         if (syswk->pickState == BOX2_PICK_KEY) {
             CancelRange(syswk);
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Main_StartBoxListScroll(syswk, -1);
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionBoxListScrollPrevious, BOX2_SEQUENCE_RANGE_MAIN);
     case BOX2_MOVE_BOXLIST_INPUT_LIST_SCROLL_DOWN:
         if (syswk->pickState == BOX2_PICK_KEY) {
             CancelRange(syswk);
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Main_StartBoxListScroll(syswk, 1);
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionBoxListScrollNext, BOX2_SEQUENCE_RANGE_MAIN);
     case BOX2_MOVE_BOXLIST_INPUT_BOX_ROW_FIRST:
@@ -2078,7 +2080,7 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
         if (syswk->pickState == BOX2_PICK_KEY) {
             CancelRange(syswk);
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Main_PokemonInfoOff(syswk);
         syswk->app->pickedTray = syswk->trayScroll + slot;
         if (syswk->app->pickedTray >= syswk->trayMax) {
@@ -2096,13 +2098,15 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
         if (syswk->pickState == BOX2_PICK_KEY) {
             u32 width, height;
 
-            syswk->app->rangeSelect.endPos = res;
+            syswk->app->rangeSelect.endPosition = res;
             SortRangeEnds(syswk);
-            syswk->pos = Box2Obj_GetTrayRangeStart(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPos);
-            CursorMove_SetPos(syswk->app->cursorMove, syswk->pos);
+            syswk->pos =
+                Box2Obj_GetTrayRangeStart(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition);
+            CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
             Box2Ui_PlaceCursorActor(syswk, syswk->pos);
-            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPos, 0);
-            Box2Obj_GetRangeSize(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPos, &width, &height);
+            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, 0);
+            Box2Obj_GetRangeSize(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, &width,
+                                 &height);
             syswk->app->rangeWidth = width;
             syswk->app->rangeHeight = height;
             Box2Main_SetRangeFlags(syswk);
@@ -2120,12 +2124,12 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
                 Box2Obj_SetRangeAnim(syswk, 0);
                 return Box2Sequence_RangeDropKey(syswk, res, BOX2_SEQUENCE_RANGE_MAIN);
             }
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         } else {
             syswk->getTray = syswk->tray;
             syswk->pos = res;
             syswk->app->rangeSelect.startPos = res;
-            syswk->app->rangeSelect.endPos = res;
+            syswk->app->rangeSelect.endPosition = res;
             syswk->app->rangeByKey = TRUE;
             Box2Obj_SetRangeRect(syswk, res, res, 0);
             Box2Obj_SetRangeAnim(syswk, 1);
@@ -2143,19 +2147,19 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
 static int Box2Sequence_RangePartyOut(Box2SysWork *syswk) {
     u8 pos;
 
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_START_PARTY_MOVE_CLOSE_MENU:
         Box2Main_ClearRangeFlags(syswk);
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Obj_ShowBoxNameFrame(syswk, 0, FALSE);
-        if (CursorMove_GetPos(syswk->app->cursorMove) >= BOX2_PARTY_POSITION) {
+        if (CursorMove_GetPosition(syswk->app->cursorMove) >= BOX2_PARTY_POSITION) {
             Box2Main_PokemonInfoOff(syswk);
         }
         if (syswk->moveMode == BOX2_MOVE_MODE_MENU) {
             Box2Obj_SetButtons(syswk, BOX2_BUTTON_ENABLED, BOX2_BUTTON_ENABLED, BOX2_BUTTON_HIDDEN,
                                BOX2_BUTTON_ENABLED);
-            GFL_SndSEPlay(SEQ_SE_SYS_42);
-            syswk->app->subSeq++;
+            GFL_SoundSEPlay(SEQ_SE_SYS_42);
+            syswk->app->subSequence++;
             return Box2Sequence_MovePartyFrameTo(syswk, BOX2_SEQUENCE_RANGE_PARTY_OUT);
         }
         return BOX2_SEQUENCE_ARRANGE_MOVE_START;
@@ -2163,10 +2167,10 @@ static int Box2Sequence_RangePartyOut(Box2SysWork *syswk) {
         if (syswk->fromParty == 1) {
             Box2Frame_PutPartyRightBelow(syswk->app->bgWindowFrame);
             Box2Frame_SlidePartyUp(syswk->app->bgWindowFrame);
-            syswk->app->subSeq++;
+            syswk->app->subSequence++;
             return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove, BOX2_SEQUENCE_RANGE_PARTY_OUT);
         }
-        pos = CursorMove_GetPos(syswk->app->cursorMove);
+        pos = CursorMove_GetPosition(syswk->app->cursorMove);
         if (pos >= BOX2_PARTY_POSITION) {
             pos = 0;
         }
@@ -2174,11 +2178,11 @@ static int Box2Sequence_RangePartyOut(Box2SysWork *syswk) {
         Box2Obj_SetCursorAnim(syswk, BOX2_CURSOR_ANIM_READY);
         Box2Obj_SetToolButtons(syswk, BOX2_ACTOR_MENU_MODE, TRUE);
         Box2Main_PokemonInfoPut(syswk, pos);
-        syswk->app->subSeq = BOX2_START_PARTY_MOVE_CLOSE_MENU;
+        syswk->app->subSequence = BOX2_START_PARTY_MOVE_CLOSE_MENU;
         return BOX2_SEQUENCE_ARRANGE_MAIN;
     case BOX2_START_PARTY_MOVE_READY:
         Box2Frame_ShowBoxListButton(syswk->app);
-        syswk->app->subSeq = BOX2_START_PARTY_MOVE_CLOSE_MENU;
+        syswk->app->subSequence = BOX2_START_PARTY_MOVE_CLOSE_MENU;
         return BOX2_SEQUENCE_MOVE_PARTY_SWITCH;
     }
     return BOX2_SEQUENCE_RANGE_PARTY_OUT;
@@ -2193,9 +2197,9 @@ static int Box2Sequence_RangeMoveEnd(Box2SysWork *syswk) {
     syswk->pickState = BOX2_PICK_NONE;
     syswk->getTray = BOX2_GET_NONE;
     if (syswk->app->moveErr == BOX2_MOVE_ERR_NONE) {
-        pos = CursorMove_GetPos(syswk->app->cursorMove);
+        pos = CursorMove_GetPosition(syswk->app->cursorMove);
     } else {
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->pos);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
         Box2Ui_PlaceCursorActor(syswk, syswk->pos);
         Box2Obj_ShowCursor(syswk, TRUE);
         pos = syswk->pos;
@@ -2203,10 +2207,10 @@ static int Box2Sequence_RangeMoveEnd(Box2SysWork *syswk) {
     syswk->app->oldCurPosition = pos;
     FreePokemonMoveWork(syswk);
     if (Box2Frame_IsBoxListIn(syswk->app->bgWindowFrame) == TRUE) {
-        if (syswk->nextSeq == BOX2_SEQUENCE_RANGE_PARTY_MAIN) {
+        if (syswk->nextSequence == BOX2_SEQUENCE_RANGE_PARTY_MAIN) {
             Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_BOXLIST, pos);
             Box2Main_PokemonInfoPut(syswk, pos);
-            syswk->nextSeq = BOX2_SEQUENCE_RANGE_MAIN;
+            syswk->nextSequence = BOX2_SEQUENCE_RANGE_MAIN;
             n = 0;
             if (Box2Main_GetPokemonParam(syswk, pos, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) == 0) {
                 n = 2;
@@ -2220,14 +2224,14 @@ static int Box2Sequence_RangeMoveEnd(Box2SysWork *syswk) {
             n = 2;
         }
     } else if (Box2Frame_IsPartyAtRight(syswk->app->bgWindowFrame) == TRUE) {
-        if (syswk->nextSeq == BOX2_SEQUENCE_RANGE_MAIN) {
-            pos = CursorMove_GetPos(syswk->app->cursorMove);
+        if (syswk->nextSequence == BOX2_SEQUENCE_RANGE_MAIN) {
+            pos = CursorMove_GetPosition(syswk->app->cursorMove);
             if (pos > 32) {
                 pos = syswk->pos;
             }
             Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_PARTY, pos);
             Box2Main_PokemonInfoPut(syswk, pos);
-            syswk->nextSeq = BOX2_SEQUENCE_RANGE_PARTY_MAIN;
+            syswk->nextSequence = BOX2_SEQUENCE_RANGE_PARTY_MAIN;
             n = 0;
             if (Box2Main_GetPokemonParam(syswk, pos, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) == 0) {
                 n = 2;
@@ -2256,22 +2260,22 @@ static int Box2Sequence_RangeMoveEnd(Box2SysWork *syswk) {
     Box2Obj_SetRangeAnim(syswk, 0);
     switch (syswk->app->moveErr) {
     case BOX2_MOVE_ERR_MAIL:
-        GFL_SndSEPlay(SEQ_SE_BEEP);
+        GFL_SoundSEPlay(SEQ_SE_BEEP);
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Bmp_PrintDenyMessage(syswk, BOX2_MOVE_ERR_MAIL, BOX2_WINDOW_MESSAGE);
         return BOX2_SEQUENCE_RANGE_MOVE_ERR_CLOSE;
     case BOX2_MOVE_ERR_LAST_BATTLER:
-        GFL_SndSEPlay(SEQ_SE_BEEP);
+        GFL_SoundSEPlay(SEQ_SE_BEEP);
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Bmp_PrintDenyMessage(syswk, BOX2_MOVE_ERR_LAST_BATTLER, BOX2_WINDOW_MESSAGE);
         return BOX2_SEQUENCE_RANGE_MOVE_ERR_CLOSE;
     case BOX2_MOVE_ERR_EGG:
-        GFL_SndSEPlay(SEQ_SE_BEEP);
+        GFL_SoundSEPlay(SEQ_SE_BEEP);
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Bmp_PrintDenyMessage(syswk, BOX2_MOVE_ERR_EGG, BOX2_WINDOW_MESSAGE);
         return BOX2_SEQUENCE_RANGE_MOVE_ERR_CLOSE;
     case BOX2_MOVE_ERR_BATTLE_BOX_LOCKED:
-        GFL_SndSEPlay(SEQ_SE_BEEP);
+        GFL_SoundSEPlay(SEQ_SE_BEEP);
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Bmp_PrintBattleBoxLocked(syswk, FALSE);
         return BOX2_SEQUENCE_RANGE_MOVE_ERR_CLOSE;
@@ -2283,7 +2287,7 @@ static int Box2Sequence_RangeMoveEnd(Box2SysWork *syswk) {
             Box2Frame_ShowBoxListButton(syswk->app);
         }
     }
-    return syswk->nextSeq;
+    return syswk->nextSequence;
 }
 
 // Closes the message about a move in range mode that failed
@@ -2304,17 +2308,17 @@ static int Box2Sequence_RangeMoveErrClose(Box2SysWork *syswk) {
         }
     }
     syswk->app->moveErr = BOX2_MOVE_ERR_NONE;
-    return syswk->nextSeq;
+    return syswk->nextSequence;
 }
 
 // Range mode: puts the party's frame away
 static int Box2Sequence_RangePartyAway(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_MOVE_TO_PARTY_CLOSE_BOX_LIST:
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
         Box2Obj_ShowBoxNameFrame(syswk, 0, FALSE);
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
-        syswk->app->subSeq++;
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
+        syswk->app->subSequence++;
         return Box2Sequence_MovePartyFrameTo(syswk, BOX2_SEQUENCE_RANGE_PARTY_AWAY);
     case BOX2_MOVE_TO_PARTY_OPEN_PARTY:
         Box2Frame_PutPartyRightBelow(syswk->app->bgWindowFrame);
@@ -2325,8 +2329,8 @@ static int Box2Sequence_RangePartyAway(Box2SysWork *syswk) {
         } else if (syswk->pickState == BOX2_PICK_NONE) {
             Box2Obj_PutPartyIconsLeftBelow(syswk, FALSE);
         }
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
-        syswk->app->subSeq++;
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove, BOX2_SEQUENCE_RANGE_PARTY_AWAY);
     case BOX2_MOVE_TO_PARTY_READY:
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_PARTY, BOX2_PARTY_POSITION);
@@ -2339,7 +2343,7 @@ static int Box2Sequence_RangePartyAway(Box2SysWork *syswk) {
         if (syswk->pickState == BOX2_PICK_RANGE_HELD) {
             Box2Obj_ShowRangeIcons(syswk, FALSE);
         }
-        syswk->app->subSeq = BOX2_MOVE_TO_PARTY_CLOSE_BOX_LIST;
+        syswk->app->subSequence = BOX2_MOVE_TO_PARTY_CLOSE_BOX_LIST;
         return BOX2_SEQUENCE_RANGE_PARTY_MAIN;
     }
     return BOX2_SEQUENCE_RANGE_PARTY_AWAY;
@@ -2347,12 +2351,12 @@ static int Box2Sequence_RangePartyAway(Box2SysWork *syswk) {
 
 // Range mode: brings the party's frame in and puts the menu away
 static int Box2Sequence_RangePartyIn(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_QUICK_PARTY_IN_PREPARE:
         syswk->fromMenu = 0;
         if (Box2Frame_IsPartyAtRight(syswk->app->bgWindowFrame) == TRUE) {
-            syswk->pos = CursorMove_GetPos(syswk->app->cursorMove);
-            syswk->app->subSeq = BOX2_QUICK_PARTY_IN_READY;
+            syswk->pos = CursorMove_GetPosition(syswk->app->cursorMove);
+            syswk->app->subSequence = BOX2_QUICK_PARTY_IN_READY;
             break;
         }
         if (Box2Frame_IsPartyAtLeft(syswk->app->bgWindowFrame) == TRUE) {
@@ -2372,18 +2376,18 @@ static int Box2Sequence_RangePartyIn(Box2SysWork *syswk) {
         Box2Obj_ShowPokemonOutline(syswk, FALSE);
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionFrameMove, BOX2_SEQUENCE_RANGE_PARTY_IN);
     case BOX2_QUICK_PARTY_IN_CHECK_AND_SLIDE:
         if (syswk->param->mode == BOX2_MODE_BATTLE_BOX && syswk->param->battleBoxLocked == 1) {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
             Box2Bmp_PrintBattleBoxLocked(syswk, FALSE);
             syswk->moveMode = BOX2_MOVE_MODE_MENU;
-            syswk->app->subSeq = BOX2_QUICK_PARTY_IN_PREPARE;
-            syswk->nextSeq = BOX2_SEQUENCE_SUB_PROC_RETURN;
+            syswk->app->subSequence = BOX2_QUICK_PARTY_IN_PREPARE;
+            syswk->nextSequence = BOX2_SEQUENCE_SUB_PROC_RETURN;
             return BOX2_SEQUENCE_TRGWAIT;
         }
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         if (Box2Frame_IsPartyAtLeft(syswk->app->bgWindowFrame) == TRUE) {
             Box2Frame_SlidePartyRight(syswk->app->bgWindowFrame);
         } else {
@@ -2391,7 +2395,7 @@ static int Box2Sequence_RangePartyIn(Box2SysWork *syswk) {
             Box2Frame_SlidePartyUp(syswk->app->bgWindowFrame);
             Box2Obj_PutPartyIconsLeftBelow(syswk, FALSE);
         }
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove, BOX2_SEQUENCE_RANGE_PARTY_IN);
     case BOX2_QUICK_PARTY_IN_READY:
         Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_TRAY, FALSE);
@@ -2399,7 +2403,7 @@ static int Box2Sequence_RangePartyIn(Box2SysWork *syswk) {
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_PARTY, syswk->pos);
         Box2Obj_SetCursorAnim(syswk, BOX2_CURSOR_ANIM_READY);
         syswk->app->oldCurPosition = syswk->pos;
-        syswk->app->subSeq = BOX2_QUICK_PARTY_IN_PREPARE;
+        syswk->app->subSequence = BOX2_QUICK_PARTY_IN_PREPARE;
         if (Box2Main_GetPokemonParam(syswk, syswk->pos, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) == 0) {
             Box2Obj_SetButtons(syswk, BOX2_BUTTON_ENABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_DISABLED,
                                BOX2_BUTTON_ENABLED);
@@ -2410,7 +2414,7 @@ static int Box2Sequence_RangePartyIn(Box2SysWork *syswk) {
         if (syswk->param->mode == BOX2_MODE_BATTLE_BOX) {
             Box2Frame_HidePartyButton(syswk->app);
             Box2Frame_HideBoxListButton(syswk->app);
-            CursorMove_DisablePos(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
+            CursorMove_DisablePosition(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
         }
         Box2Obj_SetToolButtons(syswk, BOX2_ACTOR_RANGE_MODE, TRUE);
         return BOX2_SEQUENCE_RANGE_PARTY_MAIN;
@@ -2426,16 +2430,16 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
     if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) && syswk->pickState == BOX2_PICK_NONE) {
         Box2Main_ShowCursor(syswk);
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_RANGE_PARTY_SWITCH);
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_START) {
         if (syswk->pickState == BOX2_PICK_NONE) {
-            u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+            u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
             Box2Sequence_SetGetPosition(syswk, pos, syswk->tray);
             syswk->subProcReturn = BOX2_SUBRETURN_MOVE_PARTY;
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             Box2Main_ShowCursor(syswk);
             return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_SEARCH_BUTTON, 1, BOX2_SEQUENCE_CALL_BOX_SEARCH);
         }
@@ -2450,7 +2454,7 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
             Box2Obj_SetRangeAnim(syswk, 1);
             Box2Obj_SetRangeRect(syswk, res, res, 0);
             syswk->app->rangeSelect.startPos = (u8)res;
-            syswk->app->rangeSelect.endPos = (u8)res;
+            syswk->app->rangeSelect.endPosition = (u8)res;
             syswk->app->rangeByKey = FALSE;
             syswk->pickState = BOX2_PICK_TOUCH_TRAY;
             syswk->getTray = syswk->tray;
@@ -2465,7 +2469,7 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
             Box2Obj_SetRangeRect(syswk, res + BOX2_PARTY_POSITION, res + BOX2_PARTY_POSITION, 0);
             res += BOX2_PARTY_POSITION;
             syswk->app->rangeSelect.startPos = (u8)res;
-            syswk->app->rangeSelect.endPos = (u8)res;
+            syswk->app->rangeSelect.endPosition = (u8)res;
             syswk->app->rangeByKey = FALSE;
             syswk->pickState = BOX2_PICK_TOUCH_PARTY;
             syswk->getTray = BOX2_GET_NONE;
@@ -2477,17 +2481,19 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
             res = Box2Ui_GetTrayPokemonHeld();
             if (res != CURSORMOVE_NONE) {
                 Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, res, 0);
-                syswk->app->rangeSelect.endPos = res;
+                syswk->app->rangeSelect.endPosition = res;
             }
         } else {
             u32 width, height;
 
             SortRangeEnds(syswk);
-            syswk->pos = Box2Obj_GetTrayRangeStart(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPos);
-            CursorMove_SetPos(syswk->app->cursorMove, syswk->pos);
+            syswk->pos =
+                Box2Obj_GetTrayRangeStart(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition);
+            CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
             Box2Ui_PlaceCursorActor(syswk, syswk->pos);
-            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPos, 0);
-            Box2Obj_GetRangeSize(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPos, &width, &height);
+            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, 0);
+            Box2Obj_GetRangeSize(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, &width,
+                                 &height);
             syswk->app->rangeWidth = width;
             syswk->app->rangeHeight = height;
             Box2Main_SetRangeFlags(syswk);
@@ -2508,18 +2514,20 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
                 res = Box2Ui_GetPartyPokemonHeld();
                 if (res != CURSORMOVE_NONE) {
                     Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, res + BOX2_PARTY_POSITION, 0);
-                    syswk->app->rangeSelect.endPos = res + BOX2_PARTY_POSITION;
+                    syswk->app->rangeSelect.endPosition = res + BOX2_PARTY_POSITION;
                 }
             }
         } else {
             u32 width, height;
 
             SortRangeEnds(syswk);
-            syswk->pos = Box2Obj_GetPartyRangeStart(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPos);
-            CursorMove_SetPos(syswk->app->cursorMove, syswk->pos);
+            syswk->pos =
+                Box2Obj_GetPartyRangeStart(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition);
+            CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
             Box2Ui_PlaceCursorActor(syswk, syswk->pos);
-            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPos, 0);
-            Box2Obj_GetRangeSize(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPos, &width, &height);
+            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, 0);
+            Box2Obj_GetRangeSize(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, &width,
+                                 &height);
             syswk->app->rangeWidth = width;
             syswk->app->rangeHeight = height;
             Box2Main_SetRangeFlags(syswk);
@@ -2540,9 +2548,9 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
             if (res != CURSORMOVE_NONE) {
                 for (i = 0; i < syswk->app->rangeHeight; i++) {
                     if (res >= syswk->pos + i * 6 && res < syswk->app->rangeWidth + (syswk->pos + i * 6)) {
-                        GFL_SndSEPlay(SEQ_SE_SYS_39);
+                        GFL_SoundSEPlay(SEQ_SE_SYS_39);
                         GFL_HIDGetTouchPressedPoint(&syswk->app->tpx, &syswk->app->tpy);
-                        CursorMove_SetPos(syswk->app->cursorMove, syswk->pos);
+                        CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
                         Box2Main_PokemonInfoPut(syswk, syswk->pos);
                         syswk->app->rangeByKey = TRUE;
                         return Box2Sequence_RangePickUpTouched(syswk, BOX2_SEQUENCE_RANGE_PARTY_MAIN);
@@ -2557,11 +2565,11 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
 
                 for (i = 0; i < syswk->app->rangeHeight; i++) {
                     if (res >= top + i * 2 && res < syswk->app->rangeWidth + (top + i * 2)) {
-                        GFL_SndSEPlay(SEQ_SE_SYS_39);
-                        Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPos,
-                                             1);
+                        GFL_SoundSEPlay(SEQ_SE_SYS_39);
+                        Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos,
+                                             syswk->app->rangeSelect.endPosition, 1);
                         GFL_HIDGetTouchPressedPoint(&syswk->app->tpx, &syswk->app->tpy);
-                        CursorMove_SetPos(syswk->app->cursorMove, syswk->pos);
+                        CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
                         Box2Main_PokemonInfoPut(syswk, syswk->pos);
                         syswk->app->rangeByKey = TRUE;
                         return Box2Sequence_RangePickUpTouched(syswk, BOX2_SEQUENCE_RANGE_PARTY_MAIN);
@@ -2578,7 +2586,7 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
     switch (res) {
     case BOX2_MOVE_PARTY_INPUT_TITLE:
         if (syswk->pickState == BOX2_PICK_NONE) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             Box2Main_PokemonInfoOff(syswk);
             return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_BOX_MENU_OPEN);
         }
@@ -2588,8 +2596,8 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
         }
         break;
     case BOX2_MOVE_PARTY_INPUT_SCROLL_LEFT:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
         Box2Ui_PlaceCursorActor(syswk, BOX2_BOXLIST_POSITION);
         Box2Ui_SetButtonStates(syswk, BOX2_BOXLIST_POSITION);
         syswk->app->oldCurPosition = BOX2_BOXLIST_POSITION;
@@ -2603,8 +2611,8 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
         }
         return Box2Sequence_ScrollTrayLeft(syswk, 0, BOX2_SEQUENCE_RANGE_PARTY_MAIN);
     case BOX2_MOVE_PARTY_INPUT_SCROLL_RIGHT:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
         Box2Ui_PlaceCursorActor(syswk, BOX2_BOXLIST_POSITION);
         Box2Ui_SetButtonStates(syswk, BOX2_BOXLIST_POSITION);
         syswk->app->oldCurPosition = BOX2_BOXLIST_POSITION;
@@ -2618,7 +2626,7 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
         }
         return Box2Sequence_ScrollTrayRight(syswk, 0, BOX2_SEQUENCE_RANGE_PARTY_MAIN);
     case BOX2_MOVE_PARTY_INPUT_BOXES:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         if (syswk->pickState == BOX2_PICK_NONE) {
             Box2Main_PokemonInfoOff(syswk);
         } else if (syswk->pickState == BOX2_PICK_KEY) {
@@ -2633,7 +2641,7 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
         if (syswk->pickState != BOX2_PICK_NONE) {
             break;
         }
-        pos = CursorMove_GetPos(syswk->app->cursorMove);
+        pos = CursorMove_GetPosition(syswk->app->cursorMove);
         if (pos >= BOX2_BOXLIST_POSITION ||
             Box2Main_GetPokemonParam(syswk, pos, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) == 0) {
             break;
@@ -2641,14 +2649,14 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
         syswk->pos = pos;
         syswk->getTray = syswk->tray;
         syswk->subProcReturn = BOX2_SUBRETURN_MOVE_PARTY;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_SUMMARY_BUTTON, 1, BOX2_SEQUENCE_CALL_POKEMON_STATUS);
     }
     case BOX2_MOVE_PARTY_INPUT_BACK:
         if (syswk->pickState != BOX2_PICK_NONE) {
             break;
         }
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_RANGE_PARTY_SWITCH));
@@ -2657,14 +2665,14 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
             break;
         }
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_RANGE_PARTY_SWITCH);
     case BOX2_MOVE_PARTY_INPUT_SINGLE_MODE:
         if (syswk->pickState != BOX2_PICK_NONE) {
             break;
         }
         syswk->moveMode = BOX2_MOVE_MODE_SINGLE;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_RANGE_PARTY_SWITCH);
     case BOX2_MOVE_PARTY_INPUT_RANGE_MODE:
         break;
@@ -2674,15 +2682,15 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
         if (syswk->pickState != BOX2_PICK_NONE) {
             break;
         }
-        pos = CursorMove_GetPos(syswk->app->cursorMove);
+        pos = CursorMove_GetPosition(syswk->app->cursorMove);
         Box2Sequence_SetGetPosition(syswk, pos, syswk->tray);
         syswk->subProcReturn = BOX2_SUBRETURN_MOVE_PARTY;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_SEARCH_BUTTON, 1, BOX2_SEQUENCE_CALL_BOX_SEARCH);
     }
     case CURSORMOVE_CANCEL:
         if (syswk->pickState == BOX2_PICK_KEY) {
-            u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+            u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
             if (pos < BOX2_BOXLIST_POSITION) {
                 Box2Main_PokemonInfoPut(syswk, pos);
@@ -2696,38 +2704,38 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
             Box2Obj_SetRangeAnim(syswk, 0);
             return Box2Sequence_RangeDropKey(syswk, BOX2_GET_NONE, BOX2_SEQUENCE_RANGE_PARTY_MAIN);
         }
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_RANGE_PARTY_SWITCH));
     case CURSORMOVE_SCROLL_L:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_BOXLIST_POSITION) {
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_BOXLIST_POSITION) {
             if (syswk->pickState == BOX2_PICK_KEY) {
                 Box2Main_PokemonSelectOff(syswk);
                 CancelRange(syswk);
             }
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return Box2Sequence_ScrollTrayLeft(syswk, 0, BOX2_SEQUENCE_RANGE_PARTY_MAIN);
         }
         break;
     case CURSORMOVE_SCROLL_R:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_BOXLIST_POSITION) {
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_BOXLIST_POSITION) {
             if (syswk->pickState == BOX2_PICK_KEY) {
                 Box2Main_PokemonSelectOff(syswk);
                 CancelRange(syswk);
             }
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return Box2Sequence_ScrollTrayRight(syswk, 0, BOX2_SEQUENCE_RANGE_PARTY_MAIN);
         }
         break;
     case CURSORMOVE_CURSOR_ON:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         break;
     case CURSORMOVE_CURSOR_MOVE: {
         u8 pos;
 
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
-        pos = CursorMove_GetPos(syswk->app->cursorMove);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
+        pos = CursorMove_GetPosition(syswk->app->cursorMove);
         if (syswk->pickState == BOX2_PICK_NONE) {
             if (pos < BOX2_BOXLIST_POSITION) {
                 Box2Main_PokemonInfoPut(syswk, pos);
@@ -2755,25 +2763,26 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
         if (syswk->pickState == BOX2_PICK_KEY) {
             u32 width, height;
 
-            if ((syswk->app->rangeSelect.endPos < BOX2_PARTY_POSITION && res >= BOX2_PARTY_POSITION) ||
-                (syswk->app->rangeSelect.endPos >= BOX2_PARTY_POSITION && res < BOX2_PARTY_POSITION)) {
+            if ((syswk->app->rangeSelect.endPosition < BOX2_PARTY_POSITION && res >= BOX2_PARTY_POSITION) ||
+                (syswk->app->rangeSelect.endPosition >= BOX2_PARTY_POSITION && res < BOX2_PARTY_POSITION)) {
                 CancelRange(syswk);
-                Box2Main_PokemonInfoPut(syswk, CursorMove_GetPos(syswk->app->cursorMove));
+                Box2Main_PokemonInfoPut(syswk, CursorMove_GetPosition(syswk->app->cursorMove));
                 break;
             }
-            syswk->app->rangeSelect.endPos = res;
+            syswk->app->rangeSelect.endPosition = res;
             SortRangeEnds(syswk);
             if (syswk->app->rangeSelect.startPos < BOX2_PARTY_POSITION) {
                 syswk->pos =
-                    Box2Obj_GetTrayRangeStart(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPos);
+                    Box2Obj_GetTrayRangeStart(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition);
             } else {
                 syswk->pos =
-                    Box2Obj_GetPartyRangeStart(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPos);
+                    Box2Obj_GetPartyRangeStart(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition);
             }
-            CursorMove_SetPos(syswk->app->cursorMove, syswk->pos);
+            CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
             Box2Ui_PlaceCursorActor(syswk, syswk->pos);
-            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPos, 0);
-            Box2Obj_GetRangeSize(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPos, &width, &height);
+            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, 0);
+            Box2Obj_GetRangeSize(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, &width,
+                                 &height);
             syswk->app->rangeWidth = width;
             syswk->app->rangeHeight = height;
             Box2Main_SetRangeFlags(syswk);
@@ -2791,14 +2800,14 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
                 Box2Obj_SetRangeAnim(syswk, 0);
                 return Box2Sequence_RangeDropKey(syswk, res, BOX2_SEQUENCE_RANGE_PARTY_MAIN);
             }
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         } else {
             if (res < BOX2_PARTY_POSITION) {
                 syswk->getTray = syswk->tray;
             }
             syswk->pos = (u8)res;
             syswk->app->rangeSelect.startPos = (u8)res;
-            syswk->app->rangeSelect.endPos = (u8)res;
+            syswk->app->rangeSelect.endPosition = (u8)res;
             syswk->app->rangeByKey = TRUE;
             Box2Obj_SetRangeRect(syswk, res, res, 0);
             Box2Obj_SetRangeAnim(syswk, 1);
@@ -2816,7 +2825,7 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
 static int Box2Sequence_RangePartySwitch(Box2SysWork *syswk) {
     u8 pos;
 
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_QUICK_PARTY_SWITCH_PREPARE:
         Box2Main_ClearRangeFlags(syswk);
         if (syswk->moveMode == BOX2_MOVE_MODE_MENU) {
@@ -2825,20 +2834,20 @@ static int Box2Sequence_RangePartySwitch(Box2SysWork *syswk) {
                                BOX2_BUTTON_ENABLED);
             if (syswk->fromParty == 0) {
                 Box2Frame_SlidePartyDown(syswk->app->bgWindowFrame);
-                syswk->app->subSeq = BOX2_QUICK_PARTY_SWITCH_RESUME_TRAY;
+                syswk->app->subSequence = BOX2_QUICK_PARTY_SWITCH_RESUME_TRAY;
             } else {
                 Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_TRAY, TRUE);
                 Box2Obj_ShowScrollArrows(syswk->app, FALSE);
                 Box2Frame_SlidePartyLeft(syswk->app->bgWindowFrame);
-                syswk->app->subSeq = BOX2_QUICK_PARTY_SWITCH_RESUME_PARTY;
+                syswk->app->subSequence = BOX2_QUICK_PARTY_SWITCH_RESUME_PARTY;
             }
-            GFL_SndSEPlay(SEQ_SE_SYS_42);
+            GFL_SoundSEPlay(SEQ_SE_SYS_42);
             return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove, BOX2_SEQUENCE_RANGE_PARTY_SWITCH);
         }
         return BOX2_SEQUENCE_MOVE_PARTY_IN;
     case BOX2_QUICK_PARTY_SWITCH_RESUME_PARTY:
-        syswk->app->subSeq = BOX2_QUICK_PARTY_SWITCH_PREPARE;
-        pos = CursorMove_GetPos(syswk->app->cursorMove);
+        syswk->app->subSequence = BOX2_QUICK_PARTY_SWITCH_PREPARE;
+        pos = CursorMove_GetPosition(syswk->app->cursorMove);
         if (pos < BOX2_PARTY_POSITION || pos >= BOX2_BOXLIST_POSITION) {
             pos = 0;
         } else {
@@ -2855,8 +2864,8 @@ static int Box2Sequence_RangePartySwitch(Box2SysWork *syswk) {
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_BATTLE_BOX_PARTY, pos);
         return BOX2_SEQUENCE_ARRANGE_BOX_PARTY_MAIN;
     case BOX2_QUICK_PARTY_SWITCH_RESUME_TRAY:
-        syswk->app->subSeq = BOX2_QUICK_PARTY_SWITCH_PREPARE;
-        pos = CursorMove_GetPos(syswk->app->cursorMove);
+        syswk->app->subSequence = BOX2_QUICK_PARTY_SWITCH_PREPARE;
+        pos = CursorMove_GetPosition(syswk->app->cursorMove);
         if (pos >= BOX2_PARTY_POSITION) {
             pos = 0;
         }
@@ -2876,25 +2885,25 @@ static int Box2Sequence_RangePartySwitch(Box2SysWork *syswk) {
 
 // Range mode: closes the party's frame
 static int Box2Sequence_RangePartyClose(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_QUICK_PARTY_CLOSE_CLOSE_PARTY:
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
         Box2Frame_SlidePartyDown(syswk->app->bgWindowFrame);
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
-        syswk->app->subSeq++;
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove, BOX2_SEQUENCE_RANGE_PARTY_CLOSE);
     case BOX2_QUICK_PARTY_CLOSE_OPEN_BOX_LIST:
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
         if (Box2Frame_IsBoxListIn(syswk->app->bgWindowFrame) == FALSE) {
             syswk->trayScroll = syswk->tray;
         }
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_MovePartyFrame(syswk, BOX2_SEQUENCE_RANGE_PARTY_CLOSE);
     case BOX2_QUICK_PARTY_CLOSE_READY:
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_BOXLIST, BOX2_MOVE_BOXLIST_INPUT_PARTY);
         Box2Frame_ShowPartyButton(syswk->app);
         syswk->app->oldCurPosition = 39;
-        syswk->app->subSeq = BOX2_QUICK_PARTY_CLOSE_CLOSE_PARTY;
+        syswk->app->subSequence = BOX2_QUICK_PARTY_CLOSE_CLOSE_PARTY;
         return BOX2_SEQUENCE_RANGE_MAIN;
     }
     return BOX2_SEQUENCE_RANGE_PARTY_CLOSE;
@@ -2902,7 +2911,7 @@ static int Box2Sequence_RangePartyClose(Box2SysWork *syswk) {
 
 // Brings the party's frame out
 static int Box2Sequence_ArrangePartyOut(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_MENU_PARTY_OUT_OPEN_PARTY:
         Box2Main_PokemonSelectOff(syswk);
         Box2Main_PutMessageFrame(syswk);
@@ -2915,11 +2924,11 @@ static int Box2Sequence_ArrangePartyOut(Box2SysWork *syswk) {
         if (syswk->param->mode == BOX2_MODE_MOVE_ITEMS) {
             Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_PARTY_AND_HELD | BOX2_ICON_CHECK_ELIGIBILITY, TRUE);
         }
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
-        syswk->app->subSeq++;
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove, BOX2_SEQUENCE_ARRANGE_PARTY_OUT);
     case BOX2_MENU_PARTY_OUT_READY:
-        syswk->app->subSeq = BOX2_MENU_PARTY_OUT_OPEN_PARTY;
+        syswk->app->subSequence = BOX2_MENU_PARTY_OUT_OPEN_PARTY;
         Box2Main_PokemonInfoPut(syswk, BOX2_PARTY_POSITION);
         Box2Frame_ShowBoxListButton(syswk->app);
         if (syswk->param->mode == BOX2_MODE_MOVE_ITEMS) {
@@ -2942,9 +2951,9 @@ static int Box2Sequence_ArrangePartyMain(Box2SysWork *syswk) {
     }
     if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_START) && Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
         syswk->getTray = syswk->tray;
-        syswk->pos = CursorMove_GetPos(syswk->app->cursorMove) + BOX2_PARTY_POSITION;
+        syswk->pos = CursorMove_GetPosition(syswk->app->cursorMove) + BOX2_PARTY_POSITION;
         syswk->subProcReturn = BOX2_SUBRETURN_MOVE_PARTY;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         Box2Main_ShowCursor(syswk);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_SEARCH_BUTTON, 1, BOX2_SEQUENCE_CALL_BOX_SEARCH);
     }
@@ -2954,7 +2963,7 @@ static int Box2Sequence_ArrangePartyMain(Box2SysWork *syswk) {
         CursorMove_SetCursorVisible(syswk->app->cursorMove, FALSE);
         if (Box2Main_GetPokemonParam(syswk, res + BOX2_PARTY_POSITION, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) !=
             0) {
-            GFL_SndSEPlay(SEQ_SE_SYS_39);
+            GFL_SoundSEPlay(SEQ_SE_SYS_39);
             GFL_HIDGetTouchPressedPoint(&syswk->app->tpx, &syswk->app->tpy);
             if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
                 Box2Bmp_OpenMenu(syswk, sArrangeMenu, 6);
@@ -2962,7 +2971,7 @@ static int Box2Sequence_ArrangePartyMain(Box2SysWork *syswk) {
             Box2Main_PokemonInfoPut(syswk, res + BOX2_PARTY_POSITION);
             return Box2Sequence_ArrangePartyPickUpTouched(syswk, res + BOX2_PARTY_POSITION);
         }
-        CursorMove_SetPos(syswk->app->cursorMove, res);
+        CursorMove_SetPosition(syswk->app->cursorMove, res);
         Box2Ui_PlaceCursorActor(syswk, res);
         Box2Main_PokemonInfoOff(syswk);
         if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
@@ -2979,48 +2988,48 @@ static int Box2Sequence_ArrangePartyMain(Box2SysWork *syswk) {
     res = Box2Ui_UpdateCursor5(syswk);
     switch (res) {
     case BOX2_ARRANGE_PARTY_INPUT_BOXES:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_PARTY_BUTTON,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ARRANGE_PARTY_AWAY));
     case BOX2_ARRANGE_PARTY_INPUT_CLOSE:
-        GFL_SndSEPlay(SEQ_SE_CLOSE1);
+        GFL_SoundSEPlay(SEQ_SE_CLOSE1);
         syswk->param->closed = TRUE;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_CLOSE_BUTTON, 8, BOX2_SEQUENCE_LEAVE_STATE);
     case BOX2_ARRANGE_PARTY_INPUT_BACK:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ARRANGE_PARTY_AWAY));
     case BOX2_ARRANGE_PARTY_INPUT_MOVE:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         syswk->fromParty = 1;
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FIRST,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_MOVE_PARTY_IN));
     case BOX2_ARRANGE_PARTY_INPUT_SUMMARY:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         syswk->getTray = syswk->tray;
         syswk->subProcReturn = BOX2_SUBRETURN_MENU_PARTY;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_SECOND, BOX2_SEQUENCE_CALL_POKEMON_STATUS);
     case BOX2_ARRANGE_PARTY_INPUT_HELD_ITEMS:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         syswk->subProcReturn = BOX2_SUBRETURN_MENU_PARTY;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_THIRD,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_TAKE_ITEM));
     case BOX2_ARRANGE_PARTY_INPUT_MARKINGS:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FOURTH,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_MARKING_OPEN));
     case BOX2_ARRANGE_PARTY_INPUT_RELEASE:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FIFTH,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_RELEASE_CHECK));
     case BOX2_ARRANGE_PARTY_INPUT_CANCEL: {
         u8 pos;
 
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         pos = syswk->pos - BOX2_PARTY_POSITION;
-        Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPos(syswk->app->cursorMove));
-        CursorMove_SetPos(syswk->app->cursorMove, pos);
+        Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPosition(syswk->app->cursorMove));
+        CursorMove_SetPosition(syswk->app->cursorMove, pos);
         syswk->app->oldCurPosition = pos;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST, BOX2_SEQUENCE_ARRANGE_PARTY_MENU_CLOSE);
     }
@@ -3029,41 +3038,41 @@ static int Box2Sequence_ArrangePartyMain(Box2SysWork *syswk) {
     case BOX2_ARRANGE_PARTY_INPUT_SINGLE_MODE:
         syswk->fromParty = 1;
         syswk->moveMode = BOX2_MOVE_MODE_SINGLE;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_SetMoveMode(syswk, BOX2_SEQUENCE_MOVE_PARTY_IN);
     case BOX2_ARRANGE_PARTY_INPUT_RANGE_MODE:
         syswk->fromParty = 1;
         syswk->moveMode = BOX2_MOVE_MODE_RANGE;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_SetMoveMode(syswk, BOX2_SEQUENCE_RANGE_PARTY_IN);
     case BOX2_ARRANGE_PARTY_INPUT_SEARCH:
         syswk->getTray = syswk->tray;
-        syswk->pos = CursorMove_GetPos(syswk->app->cursorMove) + BOX2_PARTY_POSITION;
+        syswk->pos = CursorMove_GetPosition(syswk->app->cursorMove) + BOX2_PARTY_POSITION;
         syswk->subProcReturn = BOX2_SUBRETURN_MOVE_PARTY;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_SEARCH_BUTTON, 1, BOX2_SEQUENCE_CALL_BOX_SEARCH);
     case CURSORMOVE_CURSOR_ON:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         break;
     case CURSORMOVE_CURSOR_MOVE: {
-        u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+        u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
         if (pos < PARTY_SIZE) {
             Box2Main_PokemonInfoPut(syswk, pos + BOX2_PARTY_POSITION);
         } else if (pos == BOX2_ARRANGE_PARTY_INPUT_BOXES) {
             Box2Main_PokemonInfoOff(syswk);
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return Box2Sequence_RunRequestedVFunction(
             syswk, Box2Sequence_PokemonMoveEndTo(syswk, BOX2_SEQUENCE_ARRANGE_PARTY_MAIN));
     }
     case CURSORMOVE_CANCEL:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
             u8 pos = syswk->pos - BOX2_PARTY_POSITION;
 
-            Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPos(syswk->app->cursorMove));
-            CursorMove_SetPos(syswk->app->cursorMove, pos);
+            Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPosition(syswk->app->cursorMove));
+            CursorMove_SetPosition(syswk->app->cursorMove, pos);
             syswk->app->oldCurPosition = pos;
             return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST, BOX2_SEQUENCE_ARRANGE_PARTY_MENU_CLOSE);
         }
@@ -3078,12 +3087,12 @@ static int Box2Sequence_ArrangePartyMain(Box2SysWork *syswk) {
     default:
         if (Box2Main_GetPokemonParam(syswk, res + BOX2_PARTY_POSITION, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) !=
             0) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             Box2Bmp_OpenMenu(syswk, sArrangeMenu, 6);
             Box2Main_PokemonInfoPut(syswk, res + BOX2_PARTY_POSITION);
             Box2Ui_StartCursorMove(syswk->app, BOX2_ARRANGE_PARTY_INPUT_MOVE,
-                                   CursorMove_GetPos(syswk->app->cursorMove));
-            CursorMove_SetPos(syswk->app->cursorMove, BOX2_ARRANGE_PARTY_INPUT_MOVE);
+                                   CursorMove_GetPosition(syswk->app->cursorMove));
+            CursorMove_SetPosition(syswk->app->cursorMove, BOX2_ARRANGE_PARTY_INPUT_MOVE);
             syswk->app->oldCurPosition = BOX2_ARRANGE_PARTY_INPUT_MOVE;
             return Box2Sequence_OpenPartyPokemonMenu(syswk, res + BOX2_PARTY_POSITION,
                                                      BOX2_SEQUENCE_ARRANGE_PARTY_MAIN);
@@ -3095,17 +3104,17 @@ static int Box2Sequence_ArrangePartyMain(Box2SysWork *syswk) {
 
 // Puts the party's frame away
 static int Box2Sequence_ArrangePartyAway(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_MENU_PARTY_AWAY_CLOSE_PARTY:
         Box2Main_PokemonSelectOff(syswk);
         Box2Main_PutMessageFrame(syswk);
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
         Box2Frame_SlidePartyDown(syswk->app->bgWindowFrame);
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
-        syswk->app->subSeq++;
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove, BOX2_SEQUENCE_ARRANGE_PARTY_AWAY);
     case BOX2_MENU_PARTY_AWAY_READY:
-        syswk->app->subSeq = BOX2_MENU_PARTY_AWAY_CLOSE_PARTY;
+        syswk->app->subSequence = BOX2_MENU_PARTY_AWAY_CLOSE_PARTY;
         Box2Obj_ShowScrollArrows(syswk->app, TRUE);
         Box2Frame_ShowPartyButton(syswk->app);
         if (syswk->param->mode == BOX2_MODE_MOVE_ITEMS) {
@@ -3133,10 +3142,10 @@ static int Box2Sequence_ArrangePartyMenuClose(Box2SysWork *syswk) {
 
 // After a move in the party
 static int Box2Sequence_ArrangePartyMoveEnd(Box2SysWork *syswk) {
-    GFL_SndSEPlay(SEQ_SE_SYS_40);
+    GFL_SoundSEPlay(SEQ_SE_SYS_40);
     Box2Main_PokemonDataMove(syswk);
     FreePokemonMoveWork(syswk);
-    CursorMove_SetPos(syswk->app->cursorMove, BOX2_ARRANGE_PARTY_INPUT_MOVE);
+    CursorMove_SetPosition(syswk->app->cursorMove, BOX2_ARRANGE_PARTY_INPUT_MOVE);
     syswk->app->oldCurPosition = BOX2_ARRANGE_PARTY_INPUT_MOVE;
     Box2Ui_PlaceCursorActor(syswk, BOX2_ARRANGE_PARTY_INPUT_MOVE);
     Box2Obj_ShowCursor(syswk, TRUE);
@@ -3147,16 +3156,16 @@ static int Box2Sequence_ArrangePartyMoveEnd(Box2SysWork *syswk) {
 
 // Moving Pokémon with the party out: brings the party's frame in
 static int Box2Sequence_MovePartyIn(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_QUICK_PARTY_IN_PREPARE:
         if (Box2Frame_IsPartyAtRight(syswk->app->bgWindowFrame) == TRUE) {
-            syswk->pos = CursorMove_GetPos(syswk->app->cursorMove);
-            syswk->app->subSeq = BOX2_QUICK_PARTY_IN_READY;
+            syswk->pos = CursorMove_GetPosition(syswk->app->cursorMove);
+            syswk->app->subSequence = BOX2_QUICK_PARTY_IN_READY;
             break;
         }
         if (syswk->moveMode == BOX2_MOVE_MODE_SINGLE && syswk->fromMenu == 0) {
             syswk->getTray = BOX2_GET_NONE;
-            syswk->pos = CursorMove_GetPos(syswk->app->cursorMove);
+            syswk->pos = CursorMove_GetPosition(syswk->app->cursorMove);
             if (Box2Frame_IsPartyAtLeft(syswk->app->bgWindowFrame) == TRUE) {
                 if (syswk->pos >= 6) {
                     syswk->pos = BOX2_PARTY_POSITION;
@@ -3180,18 +3189,18 @@ static int Box2Sequence_MovePartyIn(Box2SysWork *syswk) {
         }
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionFrameMove, BOX2_SEQUENCE_MOVE_PARTY_IN);
     case BOX2_QUICK_PARTY_IN_CHECK_AND_SLIDE:
         if (syswk->param->mode == BOX2_MODE_BATTLE_BOX && syswk->param->battleBoxLocked == 1) {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
             Box2Bmp_PrintBattleBoxLocked(syswk, FALSE);
             syswk->moveMode = BOX2_MOVE_MODE_MENU;
-            syswk->app->subSeq = BOX2_QUICK_PARTY_IN_PREPARE;
-            syswk->nextSeq = BOX2_SEQUENCE_SUB_PROC_RETURN;
+            syswk->app->subSequence = BOX2_QUICK_PARTY_IN_PREPARE;
+            syswk->nextSequence = BOX2_SEQUENCE_SUB_PROC_RETURN;
             return BOX2_SEQUENCE_TRGWAIT;
         }
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         if (Box2Frame_IsPartyAtLeft(syswk->app->bgWindowFrame) == TRUE) {
             Box2Frame_SlidePartyRight(syswk->app->bgWindowFrame);
         } else {
@@ -3199,7 +3208,7 @@ static int Box2Sequence_MovePartyIn(Box2SysWork *syswk) {
             Box2Frame_SlidePartyUp(syswk->app->bgWindowFrame);
             Box2Obj_PutPartyIconsLeftBelow(syswk, FALSE);
         }
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove, BOX2_SEQUENCE_MOVE_PARTY_IN);
     case BOX2_QUICK_PARTY_IN_READY:
         Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_TRAY, FALSE);
@@ -3207,7 +3216,7 @@ static int Box2Sequence_MovePartyIn(Box2SysWork *syswk) {
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_PARTY, syswk->pos);
         Box2Obj_SetCursorAnim(syswk, BOX2_CURSOR_ANIM_READY);
         syswk->app->oldCurPosition = syswk->pos;
-        syswk->app->subSeq = BOX2_QUICK_PARTY_IN_PREPARE;
+        syswk->app->subSequence = BOX2_QUICK_PARTY_IN_PREPARE;
         if (syswk->moveMode == BOX2_MOVE_MODE_SINGLE) {
             if (syswk->fromMenu == 0) {
                 if (Box2Main_GetPokemonParam(syswk, syswk->pos, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) == 0) {
@@ -3220,7 +3229,7 @@ static int Box2Sequence_MovePartyIn(Box2SysWork *syswk) {
                 if (syswk->param->mode == BOX2_MODE_BATTLE_BOX) {
                     Box2Frame_HidePartyButton(syswk->app);
                     Box2Frame_HideBoxListButton(syswk->app);
-                    CursorMove_DisablePos(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
+                    CursorMove_DisablePosition(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
                 }
                 Box2Obj_SetToolButtons(syswk, BOX2_ACTOR_SINGLE_MODE, TRUE);
                 return BOX2_SEQUENCE_MOVE_PARTY_MAIN;
@@ -3248,20 +3257,20 @@ static int Box2Sequence_MovePartyMain(Box2SysWork *syswk) {
         syswk->pickState == BOX2_PICK_NONE) {
         Box2Main_ShowCursor(syswk);
         syswk->moveMode = BOX2_MOVE_MODE_RANGE;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_MOVE_PARTY_SWITCH);
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_START) {
         if (syswk->pickState == BOX2_PICK_NONE) {
-            u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+            u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
             Box2Sequence_SetGetPosition(syswk, pos, syswk->tray);
             syswk->subProcReturn = BOX2_SUBRETURN_MOVE_PARTY;
         } else {
             syswk->subProcReturn = BOX2_SUBRETURN_MOVE_PARTY_HELD;
-            syswk->subProcCursorPosition = CursorMove_GetPos(syswk->app->cursorMove);
+            syswk->subProcCursorPosition = CursorMove_GetPosition(syswk->app->cursorMove);
         }
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         Box2Main_ShowCursor(syswk);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_SEARCH_BUTTON, 1, BOX2_SEQUENCE_CALL_BOX_SEARCH);
     }
@@ -3270,12 +3279,12 @@ static int Box2Sequence_MovePartyMain(Box2SysWork *syswk) {
         if (res != CURSORMOVE_NONE) {
             CursorMove_SetCursorVisible(syswk->app->cursorMove, FALSE);
             if (Box2Main_GetPokemonParam(syswk, res, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) != 0) {
-                GFL_SndSEPlay(SEQ_SE_SYS_39);
+                GFL_SoundSEPlay(SEQ_SE_SYS_39);
                 GFL_HIDGetTouchPressedPoint(&syswk->app->tpx, &syswk->app->tpy);
                 Box2Main_PokemonInfoPut(syswk, res);
                 return Box2Sequence_MovePickUpTouched(syswk, res, BOX2_SEQUENCE_MOVE_PARTY_MAIN);
             }
-            CursorMove_SetPos(syswk->app->cursorMove, res);
+            CursorMove_SetPosition(syswk->app->cursorMove, res);
             Box2Ui_SetButtonStates(syswk, res);
             syswk->app->oldCurPosition = res;
             Box2Ui_PlaceCursorActor(syswk, res);
@@ -3287,12 +3296,12 @@ static int Box2Sequence_MovePartyMain(Box2SysWork *syswk) {
             CursorMove_SetCursorVisible(syswk->app->cursorMove, FALSE);
             if (Box2Main_GetPokemonParam(syswk, res + BOX2_PARTY_POSITION, syswk->tray, PKM_PARAM_SPECIES_VALID,
                                          NULL) != 0) {
-                GFL_SndSEPlay(SEQ_SE_SYS_39);
+                GFL_SoundSEPlay(SEQ_SE_SYS_39);
                 GFL_HIDGetTouchPressedPoint(&syswk->app->tpx, &syswk->app->tpy);
                 Box2Main_PokemonInfoPut(syswk, res + BOX2_PARTY_POSITION);
                 return Box2Sequence_MovePickUpTouched(syswk, res + BOX2_PARTY_POSITION, BOX2_SEQUENCE_MOVE_PARTY_MAIN);
             }
-            CursorMove_SetPos(syswk->app->cursorMove, res + BOX2_PARTY_POSITION);
+            CursorMove_SetPosition(syswk->app->cursorMove, res + BOX2_PARTY_POSITION);
             Box2Ui_SetButtonStates(syswk, res + BOX2_PARTY_POSITION);
             syswk->app->oldCurPosition = res + BOX2_PARTY_POSITION;
             Box2Ui_PlaceCursorActor(syswk, res + BOX2_PARTY_POSITION);
@@ -3307,12 +3316,12 @@ static int Box2Sequence_MovePartyMain(Box2SysWork *syswk) {
         if (syswk->pickState != BOX2_PICK_NONE) {
             break;
         }
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         Box2Main_PokemonInfoOff(syswk);
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_BOX_MENU_OPEN);
     case BOX2_MOVE_PARTY_INPUT_SCROLL_LEFT:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
         Box2Ui_PlaceCursorActor(syswk, BOX2_BOXLIST_POSITION);
         Box2Ui_SetButtonStates(syswk, BOX2_BOXLIST_POSITION);
         syswk->app->oldCurPosition = BOX2_BOXLIST_POSITION;
@@ -3323,8 +3332,8 @@ static int Box2Sequence_MovePartyMain(Box2SysWork *syswk) {
         }
         return Box2Sequence_ScrollTrayLeft(syswk, 0, BOX2_SEQUENCE_MOVE_PARTY_MAIN);
     case BOX2_MOVE_PARTY_INPUT_SCROLL_RIGHT:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
         Box2Ui_PlaceCursorActor(syswk, BOX2_BOXLIST_POSITION);
         Box2Ui_SetButtonStates(syswk, BOX2_BOXLIST_POSITION);
         syswk->app->oldCurPosition = BOX2_BOXLIST_POSITION;
@@ -3335,7 +3344,7 @@ static int Box2Sequence_MovePartyMain(Box2SysWork *syswk) {
         }
         return Box2Sequence_ScrollTrayRight(syswk, 0, BOX2_SEQUENCE_MOVE_PARTY_MAIN);
     case BOX2_MOVE_PARTY_INPUT_BOXES:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         if (syswk->pickState == BOX2_PICK_NONE) {
             Box2Main_PokemonInfoOff(syswk);
         }
@@ -3343,7 +3352,7 @@ static int Box2Sequence_MovePartyMain(Box2SysWork *syswk) {
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_MOVE_PARTY_CLOSE));
     case BOX2_MOVE_PARTY_INPUT_SUMMARY:
         if (syswk->pickState == BOX2_PICK_NONE) {
-            u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+            u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
             if (pos >= BOX2_BOXLIST_POSITION ||
                 Box2Main_GetPokemonParam(syswk, pos, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) == 0) {
@@ -3354,15 +3363,15 @@ static int Box2Sequence_MovePartyMain(Box2SysWork *syswk) {
             syswk->subProcReturn = BOX2_SUBRETURN_MOVE_PARTY;
         } else {
             syswk->subProcReturn = BOX2_SUBRETURN_MOVE_PARTY_HELD;
-            syswk->subProcCursorPosition = CursorMove_GetPos(syswk->app->cursorMove);
+            syswk->subProcCursorPosition = CursorMove_GetPosition(syswk->app->cursorMove);
         }
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_SUMMARY_BUTTON, 1, BOX2_SEQUENCE_CALL_POKEMON_STATUS);
     case BOX2_MOVE_PARTY_INPUT_BACK:
         if (syswk->pickState != BOX2_PICK_NONE) {
             break;
         }
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_MOVE_PARTY_SWITCH));
@@ -3371,7 +3380,7 @@ static int Box2Sequence_MovePartyMain(Box2SysWork *syswk) {
             break;
         }
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_MOVE_PARTY_SWITCH);
     case BOX2_MOVE_PARTY_INPUT_SINGLE_MODE:
         break;
@@ -3380,47 +3389,47 @@ static int Box2Sequence_MovePartyMain(Box2SysWork *syswk) {
             break;
         }
         syswk->moveMode = BOX2_MOVE_MODE_RANGE;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_MOVE_PARTY_SWITCH);
     case BOX2_MOVE_PARTY_INPUT_SEARCH:
         if (syswk->pickState == BOX2_PICK_NONE) {
-            u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+            u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
             Box2Sequence_SetGetPosition(syswk, pos, syswk->tray);
             syswk->subProcReturn = BOX2_SUBRETURN_MOVE_PARTY;
         } else {
             syswk->subProcReturn = BOX2_SUBRETURN_MOVE_PARTY_HELD;
-            syswk->subProcCursorPosition = CursorMove_GetPos(syswk->app->cursorMove);
+            syswk->subProcCursorPosition = CursorMove_GetPosition(syswk->app->cursorMove);
         }
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_SEARCH_BUTTON, 1, BOX2_SEQUENCE_CALL_BOX_SEARCH);
     case CURSORMOVE_CANCEL:
         if (syswk->pickState == BOX2_PICK_KEY) {
             return Box2Sequence_MoveDropKey(syswk, BOX2_GET_NONE, BOX2_SEQUENCE_MOVE_PARTY_MAIN);
         }
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_MOVE_PARTY_SWITCH));
     case CURSORMOVE_SCROLL_L:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_BOXLIST_POSITION) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_BOXLIST_POSITION) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return Box2Sequence_ScrollTrayLeft(syswk, 0, BOX2_SEQUENCE_MOVE_PARTY_MAIN);
         }
         break;
     case CURSORMOVE_SCROLL_R:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_BOXLIST_POSITION) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_BOXLIST_POSITION) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return Box2Sequence_ScrollTrayRight(syswk, 0, BOX2_SEQUENCE_MOVE_PARTY_MAIN);
         }
         break;
     case CURSORMOVE_CURSOR_ON:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         break;
     case CURSORMOVE_CURSOR_MOVE:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         if (syswk->pickState == BOX2_PICK_NONE) {
-            u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+            u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
             if (pos < BOX2_BOXLIST_POSITION) {
                 Box2Main_PokemonInfoPut(syswk, pos);
@@ -3452,7 +3461,7 @@ static int Box2Sequence_MovePartyMain(Box2SysWork *syswk) {
 static int Box2Sequence_MovePartySwitch(Box2SysWork *syswk) {
     u8 pos;
 
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_QUICK_PARTY_SWITCH_PREPARE:
         if (syswk->moveMode != BOX2_MOVE_MODE_RANGE) {
             Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
@@ -3460,20 +3469,20 @@ static int Box2Sequence_MovePartySwitch(Box2SysWork *syswk) {
                                BOX2_BUTTON_ENABLED);
             if (syswk->fromParty == 0) {
                 Box2Frame_SlidePartyDown(syswk->app->bgWindowFrame);
-                syswk->app->subSeq = BOX2_QUICK_PARTY_SWITCH_RESUME_TRAY;
+                syswk->app->subSequence = BOX2_QUICK_PARTY_SWITCH_RESUME_TRAY;
             } else {
                 Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_TRAY, TRUE);
                 Box2Obj_ShowScrollArrows(syswk->app, FALSE);
                 Box2Frame_SlidePartyLeft(syswk->app->bgWindowFrame);
-                syswk->app->subSeq = BOX2_QUICK_PARTY_SWITCH_RESUME_PARTY;
+                syswk->app->subSequence = BOX2_QUICK_PARTY_SWITCH_RESUME_PARTY;
             }
-            GFL_SndSEPlay(SEQ_SE_SYS_42);
+            GFL_SoundSEPlay(SEQ_SE_SYS_42);
             return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove, BOX2_SEQUENCE_MOVE_PARTY_SWITCH);
         }
         return BOX2_SEQUENCE_RANGE_PARTY_IN;
     case BOX2_QUICK_PARTY_SWITCH_RESUME_PARTY:
-        syswk->app->subSeq = BOX2_QUICK_PARTY_SWITCH_PREPARE;
-        pos = CursorMove_GetPos(syswk->app->cursorMove);
+        syswk->app->subSequence = BOX2_QUICK_PARTY_SWITCH_PREPARE;
+        pos = CursorMove_GetPosition(syswk->app->cursorMove);
         if (pos < BOX2_PARTY_POSITION || pos >= BOX2_BOXLIST_POSITION) {
             pos = 0;
         } else {
@@ -3490,8 +3499,8 @@ static int Box2Sequence_MovePartySwitch(Box2SysWork *syswk) {
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_BATTLE_BOX_PARTY, pos);
         return BOX2_SEQUENCE_ARRANGE_BOX_PARTY_MAIN;
     case BOX2_QUICK_PARTY_SWITCH_RESUME_TRAY:
-        syswk->app->subSeq = BOX2_QUICK_PARTY_SWITCH_PREPARE;
-        pos = CursorMove_GetPos(syswk->app->cursorMove);
+        syswk->app->subSequence = BOX2_QUICK_PARTY_SWITCH_PREPARE;
+        pos = CursorMove_GetPosition(syswk->app->cursorMove);
         if (pos >= BOX2_PARTY_POSITION) {
             pos = 0;
         }
@@ -3511,25 +3520,25 @@ static int Box2Sequence_MovePartySwitch(Box2SysWork *syswk) {
 
 // Moving Pokémon: closes the party's frame
 static int Box2Sequence_MovePartyClose(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_QUICK_PARTY_CLOSE_CLOSE_PARTY:
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
         Box2Frame_SlidePartyDown(syswk->app->bgWindowFrame);
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
-        syswk->app->subSeq++;
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove, BOX2_SEQUENCE_MOVE_PARTY_CLOSE);
     case BOX2_QUICK_PARTY_CLOSE_OPEN_BOX_LIST:
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
         if (Box2Frame_IsBoxListIn(syswk->app->bgWindowFrame) == FALSE) {
             syswk->trayScroll = syswk->tray;
         }
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_MovePartyFrame(syswk, BOX2_SEQUENCE_MOVE_PARTY_CLOSE);
     case BOX2_QUICK_PARTY_CLOSE_READY:
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_BOXLIST, BOX2_MOVE_BOXLIST_INPUT_PARTY);
         Box2Frame_ShowPartyButton(syswk->app);
         syswk->app->oldCurPosition = 39;
-        syswk->app->subSeq = BOX2_QUICK_PARTY_CLOSE_CLOSE_PARTY;
+        syswk->app->subSequence = BOX2_QUICK_PARTY_CLOSE_CLOSE_PARTY;
         return BOX2_SEQUENCE_ARRANGE_MOVE_MAIN;
     }
     return BOX2_SEQUENCE_MOVE_PARTY_CLOSE;
@@ -3545,9 +3554,9 @@ static int Box2Sequence_ArrangeBoxMain(Box2SysWork *syswk) {
     }
     if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_START) && Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
         syswk->getTray = syswk->tray;
-        syswk->pos = CursorMove_GetPos(syswk->app->cursorMove);
+        syswk->pos = CursorMove_GetPosition(syswk->app->cursorMove);
         syswk->subProcReturn = BOX2_SUBRETURN_MOVE_TRAY;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         Box2Main_ShowCursor(syswk);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_SEARCH_BUTTON, 1, BOX2_SEQUENCE_CALL_BOX_SEARCH);
     }
@@ -3556,7 +3565,7 @@ static int Box2Sequence_ArrangeBoxMain(Box2SysWork *syswk) {
     if (res != CURSORMOVE_NONE) {
         CursorMove_SetCursorVisible(syswk->app->cursorMove, FALSE);
         if (Box2Main_GetPokemonParam(syswk, res, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) != 0) {
-            GFL_SndSEPlay(SEQ_SE_SYS_39);
+            GFL_SoundSEPlay(SEQ_SE_SYS_39);
             GFL_HIDGetTouchPressedPoint(&syswk->app->tpx, &syswk->app->tpy);
             if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
                 Box2Bmp_OpenMenu(syswk, sBattleBoxMenu, 4);
@@ -3565,7 +3574,7 @@ static int Box2Sequence_ArrangeBoxMain(Box2SysWork *syswk) {
             syswk->fromParty = 0;
             return Box2Sequence_MovePartyPickUpTouched(syswk, res);
         }
-        CursorMove_SetPos(syswk->app->cursorMove, res);
+        CursorMove_SetPosition(syswk->app->cursorMove, res);
         Box2Ui_PlaceCursorActor(syswk, res);
         Box2Main_PokemonInfoOff(syswk);
         if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
@@ -3582,49 +3591,49 @@ static int Box2Sequence_ArrangeBoxMain(Box2SysWork *syswk) {
     res = Box2Ui_UpdateCursor13(syswk);
     switch (res) {
     case BOX2_BATTLE_BOX_TRAY_INPUT_TITLE:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         Box2Main_PokemonInfoOff(syswk);
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_BOX_MENU_OPEN);
     case BOX2_BATTLE_BOX_TRAY_INPUT_SCROLL_LEFT:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Main_PokemonSelectOff(syswk);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_BATTLE_BOX_TRAY_INPUT_TITLE);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_BATTLE_BOX_TRAY_INPUT_TITLE);
         syswk->app->oldCurPosition = BOX2_BATTLE_BOX_TRAY_INPUT_TITLE;
         Box2Ui_PlaceCursorActor(syswk, BOX2_BATTLE_BOX_TRAY_INPUT_TITLE);
         return Box2Sequence_ScrollTrayLeft(syswk, 1, BOX2_SEQUENCE_ARRANGE_BOX_MAIN);
     case BOX2_BATTLE_BOX_TRAY_INPUT_SCROLL_RIGHT:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Main_PokemonSelectOff(syswk);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_BATTLE_BOX_TRAY_INPUT_TITLE);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_BATTLE_BOX_TRAY_INPUT_TITLE);
         syswk->app->oldCurPosition = BOX2_BATTLE_BOX_TRAY_INPUT_TITLE;
         Box2Ui_PlaceCursorActor(syswk, BOX2_BATTLE_BOX_TRAY_INPUT_TITLE);
         return Box2Sequence_ScrollTrayRight(syswk, 1, BOX2_SEQUENCE_ARRANGE_BOX_MAIN);
     case BOX2_BATTLE_BOX_TRAY_INPUT_PARTY:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_PARTY_BUTTON,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ARRANGE_BOX_PARTY_OUT));
     case BOX2_BATTLE_BOX_TRAY_INPUT_CLOSE:
-        GFL_SndSEPlay(SEQ_SE_CLOSE1);
+        GFL_SoundSEPlay(SEQ_SE_CLOSE1);
         syswk->param->closed = TRUE;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_CLOSE_BUTTON, 8, BOX2_SEQUENCE_LEAVE_STATE);
     case BOX2_BATTLE_BOX_TRAY_INPUT_BACK:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         syswk->param->closed = FALSE;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9, BOX2_SEQUENCE_ASK_CONTINUE);
     case BOX2_BATTLE_BOX_TRAY_INPUT_MOVE:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         syswk->fromParty = 0;
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_THIRD,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_MOVE_PARTY_IN));
     case BOX2_BATTLE_BOX_TRAY_INPUT_SUMMARY:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         syswk->subProcReturn = BOX2_SUBRETURN_MENU_TRAY;
         syswk->getTray = syswk->tray;
         syswk->currentReceivePosition = 37;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FOURTH, BOX2_SEQUENCE_CALL_POKEMON_STATUS);
     case BOX2_BATTLE_BOX_TRAY_INPUT_HELD_ITEMS:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         syswk->subProcReturn = BOX2_SUBRETURN_MENU_TRAY;
         syswk->currentReceivePosition = 38;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FIFTH,
@@ -3632,10 +3641,10 @@ static int Box2Sequence_ArrangeBoxMain(Box2SysWork *syswk) {
     case BOX2_BATTLE_BOX_TRAY_INPUT_CANCEL: {
         u8 pos;
 
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         pos = syswk->pos;
-        Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPos(syswk->app->cursorMove));
-        CursorMove_SetPos(syswk->app->cursorMove, pos);
+        Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPosition(syswk->app->cursorMove));
+        CursorMove_SetPosition(syswk->app->cursorMove, pos);
         syswk->app->oldCurPosition = pos;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST, BOX2_SEQUENCE_ARRANGE_BOX_MENU_CLOSE);
     }
@@ -3651,26 +3660,26 @@ static int Box2Sequence_ArrangeBoxMain(Box2SysWork *syswk) {
         return Box2Sequence_SetMoveMode(syswk, BOX2_SEQUENCE_RANGE_PARTY_IN);
     case BOX2_BATTLE_BOX_TRAY_INPUT_SEARCH:
         syswk->getTray = syswk->tray;
-        syswk->pos = CursorMove_GetPos(syswk->app->cursorMove);
+        syswk->pos = CursorMove_GetPosition(syswk->app->cursorMove);
         syswk->subProcReturn = BOX2_SUBRETURN_MOVE_TRAY;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_SEARCH_BUTTON, 1, BOX2_SEQUENCE_CALL_BOX_SEARCH);
     case CURSORMOVE_SCROLL_L:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_BATTLE_BOX_TRAY_INPUT_TITLE) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_BATTLE_BOX_TRAY_INPUT_TITLE) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             Box2Main_PokemonSelectOff(syswk);
             return Box2Sequence_ScrollTrayLeft(syswk, 1, BOX2_SEQUENCE_ARRANGE_BOX_MAIN);
         }
         break;
     case CURSORMOVE_SCROLL_R:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_BATTLE_BOX_TRAY_INPUT_TITLE) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_BATTLE_BOX_TRAY_INPUT_TITLE) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             Box2Main_PokemonSelectOff(syswk);
             return Box2Sequence_ScrollTrayRight(syswk, 1, BOX2_SEQUENCE_ARRANGE_BOX_MAIN);
         }
         break;
     case CURSORMOVE_CURSOR_MOVE: {
-        u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+        u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
         if (pos < BOX2_PARTY_POSITION) {
             Box2Main_PokemonInfoPut(syswk, pos);
@@ -3678,24 +3687,24 @@ static int Box2Sequence_ArrangeBoxMain(Box2SysWork *syswk) {
                    pos != BOX2_BATTLE_BOX_TRAY_INPUT_HELD_ITEMS && pos != BOX2_BATTLE_BOX_TRAY_INPUT_CANCEL) {
             Box2Main_PokemonInfoOff(syswk);
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return Box2Sequence_RunRequestedVFunction(syswk,
                                                   Box2Sequence_PokemonMoveEndTo(syswk, BOX2_SEQUENCE_ARRANGE_BOX_MAIN));
     }
     case CURSORMOVE_CANCEL:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
             u8 pos = syswk->pos;
 
-            Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPos(syswk->app->cursorMove));
-            CursorMove_SetPos(syswk->app->cursorMove, pos);
+            Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPosition(syswk->app->cursorMove));
+            CursorMove_SetPosition(syswk->app->cursorMove, pos);
             syswk->app->oldCurPosition = pos;
             return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST, BOX2_SEQUENCE_ARRANGE_BOX_MENU_CLOSE);
         }
         syswk->param->closed = FALSE;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9, BOX2_SEQUENCE_ASK_CONTINUE);
     case CURSORMOVE_CURSOR_ON:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         break;
     case CURSORMOVE_NONE:
     case CURSORMOVE_SCROLL_D:
@@ -3703,11 +3712,11 @@ static int Box2Sequence_ArrangeBoxMain(Box2SysWork *syswk) {
         break;
     default:
         if (Box2Main_GetPokemonParam(syswk, res, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) != 0) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             Box2Bmp_OpenMenu(syswk, sBattleBoxMenu, 4);
             Box2Main_PokemonInfoPut(syswk, res);
-            Box2Ui_StartCursorMove(syswk->app, BOX2_BOXLIST_POSITION, CursorMove_GetPos(syswk->app->cursorMove));
-            CursorMove_SetPos(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
+            Box2Ui_StartCursorMove(syswk->app, BOX2_BOXLIST_POSITION, CursorMove_GetPosition(syswk->app->cursorMove));
+            CursorMove_SetPosition(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
             syswk->app->oldCurPosition = BOX2_BOXLIST_POSITION;
             return Box2Sequence_OpenPokemonMenu(syswk, res, BOX2_SEQUENCE_ARRANGE_BOX_MAIN);
         }
@@ -3718,10 +3727,10 @@ static int Box2Sequence_ArrangeBoxMain(Box2SysWork *syswk) {
 
 // After a move while the party is out of the way
 static int Box2Sequence_ArrangeBoxMoveEnd(Box2SysWork *syswk) {
-    GFL_SndSEPlay(SEQ_SE_SYS_40);
+    GFL_SoundSEPlay(SEQ_SE_SYS_40);
     Box2Main_PokemonDataMove(syswk);
     FreePokemonMoveWork(syswk);
-    CursorMove_SetPos(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
+    CursorMove_SetPosition(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
     syswk->app->oldCurPosition = BOX2_BOXLIST_POSITION;
     Box2Ui_PlaceCursorActor(syswk, BOX2_BOXLIST_POSITION);
     Box2Obj_SetButtons(syswk, BOX2_BUTTON_ENABLED, BOX2_BUTTON_ENABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_ENABLED);
@@ -3742,7 +3751,7 @@ static int Box2Sequence_ArrangeBoxMenuClose(Box2SysWork *syswk) {
 
 // Brings the party's frame out from the box's main state
 static int Box2Sequence_ArrangeBoxPartyOut(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_MENU_PARTY_OUT_OPEN_PARTY:
         Box2Main_PokemonSelectOff(syswk);
         Box2Main_PutMessageFrame(syswk);
@@ -3752,11 +3761,11 @@ static int Box2Sequence_ArrangeBoxPartyOut(Box2SysWork *syswk) {
         Box2Frame_PutPartyLeftBelow(syswk->app->bgWindowFrame);
         Box2Frame_SlidePartyUp(syswk->app->bgWindowFrame);
         Box2Obj_PutPartyIconsLeftBelow(syswk, FALSE);
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
-        syswk->app->subSeq++;
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove, BOX2_SEQUENCE_ARRANGE_BOX_PARTY_OUT);
     case BOX2_MENU_PARTY_OUT_READY:
-        syswk->app->subSeq = BOX2_MENU_PARTY_OUT_OPEN_PARTY;
+        syswk->app->subSequence = BOX2_MENU_PARTY_OUT_OPEN_PARTY;
         Box2Main_PokemonInfoPut(syswk, BOX2_PARTY_POSITION);
         Box2Frame_ShowBoxListButton(syswk->app);
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_BATTLE_BOX_PARTY, 0);
@@ -3775,9 +3784,9 @@ static int Box2Sequence_ArrangeBoxPartyMain(Box2SysWork *syswk) {
     }
     if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_START) && Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
         syswk->getTray = syswk->tray;
-        syswk->pos = CursorMove_GetPos(syswk->app->cursorMove) + BOX2_PARTY_POSITION;
+        syswk->pos = CursorMove_GetPosition(syswk->app->cursorMove) + BOX2_PARTY_POSITION;
         syswk->subProcReturn = BOX2_SUBRETURN_MOVE_PARTY;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         Box2Main_ShowCursor(syswk);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_SEARCH_BUTTON, 1, BOX2_SEQUENCE_CALL_BOX_SEARCH);
     }
@@ -3787,7 +3796,7 @@ static int Box2Sequence_ArrangeBoxPartyMain(Box2SysWork *syswk) {
         CursorMove_SetCursorVisible(syswk->app->cursorMove, FALSE);
         if (Box2Main_GetPokemonParam(syswk, res + BOX2_PARTY_POSITION, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) !=
             0) {
-            GFL_SndSEPlay(SEQ_SE_SYS_39);
+            GFL_SoundSEPlay(SEQ_SE_SYS_39);
             GFL_HIDGetTouchPressedPoint(&syswk->app->tpx, &syswk->app->tpy);
             if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
                 Box2Bmp_OpenMenu(syswk, sBattleBoxMenu, 4);
@@ -3795,7 +3804,7 @@ static int Box2Sequence_ArrangeBoxPartyMain(Box2SysWork *syswk) {
             Box2Main_PokemonInfoPut(syswk, res + BOX2_PARTY_POSITION);
             return Box2Sequence_ArrangeBoxPartyPickUpTouched(syswk, res + BOX2_PARTY_POSITION);
         }
-        CursorMove_SetPos(syswk->app->cursorMove, res);
+        CursorMove_SetPosition(syswk->app->cursorMove, res);
         Box2Ui_PlaceCursorActor(syswk, res);
         Box2Main_PokemonInfoOff(syswk);
         if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
@@ -3812,40 +3821,40 @@ static int Box2Sequence_ArrangeBoxPartyMain(Box2SysWork *syswk) {
     res = Box2Ui_UpdateCursor14(syswk);
     switch (res) {
     case BOX2_BATTLE_BOX_PARTY_INPUT_BOXES:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_PARTY_BUTTON,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ARRANGE_BOX_PARTY_AWAY));
     case BOX2_BATTLE_BOX_PARTY_INPUT_CLOSE:
-        GFL_SndSEPlay(SEQ_SE_CLOSE1);
+        GFL_SoundSEPlay(SEQ_SE_CLOSE1);
         syswk->param->closed = TRUE;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_CLOSE_BUTTON, 8, BOX2_SEQUENCE_LEAVE_STATE);
     case BOX2_BATTLE_BOX_PARTY_INPUT_BACK:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ARRANGE_BOX_PARTY_AWAY));
     case BOX2_BATTLE_BOX_PARTY_INPUT_MOVE:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         syswk->fromParty = 1;
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_THIRD,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_MOVE_PARTY_IN));
     case BOX2_BATTLE_BOX_PARTY_INPUT_SUMMARY:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         syswk->subProcReturn = BOX2_SUBRETURN_MENU_PARTY;
         syswk->getTray = syswk->tray;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FOURTH, BOX2_SEQUENCE_CALL_POKEMON_STATUS);
     case BOX2_BATTLE_BOX_PARTY_INPUT_HELD_ITEMS:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         syswk->subProcReturn = BOX2_SUBRETURN_MENU_PARTY;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FIFTH,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_TAKE_ITEM));
     case BOX2_BATTLE_BOX_PARTY_INPUT_CANCEL: {
         u8 pos;
 
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         pos = syswk->pos - BOX2_PARTY_POSITION;
-        Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPos(syswk->app->cursorMove));
-        CursorMove_SetPos(syswk->app->cursorMove, pos);
+        Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPosition(syswk->app->cursorMove));
+        CursorMove_SetPosition(syswk->app->cursorMove, pos);
         syswk->app->oldCurPosition = pos;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST, BOX2_SEQUENCE_ARRANGE_BOX_PARTY_MENU_CLOSE);
     }
@@ -3861,17 +3870,17 @@ static int Box2Sequence_ArrangeBoxPartyMain(Box2SysWork *syswk) {
         return Box2Sequence_SetMoveMode(syswk, BOX2_SEQUENCE_RANGE_PARTY_IN);
     case BOX2_BATTLE_BOX_PARTY_INPUT_SEARCH:
         syswk->getTray = syswk->tray;
-        syswk->pos = CursorMove_GetPos(syswk->app->cursorMove) + BOX2_PARTY_POSITION;
+        syswk->pos = CursorMove_GetPosition(syswk->app->cursorMove) + BOX2_PARTY_POSITION;
         syswk->subProcReturn = BOX2_SUBRETURN_MOVE_PARTY;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_SEARCH_BUTTON, 1, BOX2_SEQUENCE_CALL_BOX_SEARCH);
     case CURSORMOVE_CANCEL:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
             u8 pos = syswk->pos - BOX2_PARTY_POSITION;
 
-            Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPos(syswk->app->cursorMove));
-            CursorMove_SetPos(syswk->app->cursorMove, pos);
+            Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPosition(syswk->app->cursorMove));
+            CursorMove_SetPosition(syswk->app->cursorMove, pos);
             syswk->app->oldCurPosition = pos;
             return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST,
                                                 BOX2_SEQUENCE_ARRANGE_BOX_PARTY_MENU_CLOSE);
@@ -3879,17 +3888,17 @@ static int Box2Sequence_ArrangeBoxPartyMain(Box2SysWork *syswk) {
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ARRANGE_BOX_PARTY_AWAY));
     case CURSORMOVE_CURSOR_ON:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         break;
     case CURSORMOVE_CURSOR_MOVE: {
-        u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+        u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
         if (pos < PARTY_SIZE) {
             Box2Main_PokemonInfoPut(syswk, pos + BOX2_PARTY_POSITION);
         } else if (pos == BOX2_BATTLE_BOX_PARTY_INPUT_BOXES) {
             Box2Main_PokemonInfoOff(syswk);
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return Box2Sequence_RunRequestedVFunction(
             syswk, Box2Sequence_PokemonMoveEndTo(syswk, BOX2_SEQUENCE_ARRANGE_BOX_PARTY_MAIN));
     }
@@ -3902,12 +3911,12 @@ static int Box2Sequence_ArrangeBoxPartyMain(Box2SysWork *syswk) {
     default:
         if (Box2Main_GetPokemonParam(syswk, res + BOX2_PARTY_POSITION, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) !=
             0) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             Box2Bmp_OpenMenu(syswk, sBattleBoxMenu, 4);
             Box2Main_PokemonInfoPut(syswk, res + BOX2_PARTY_POSITION);
             Box2Ui_StartCursorMove(syswk->app, BOX2_BATTLE_BOX_PARTY_INPUT_MOVE,
-                                   CursorMove_GetPos(syswk->app->cursorMove));
-            CursorMove_SetPos(syswk->app->cursorMove, BOX2_BATTLE_BOX_PARTY_INPUT_MOVE);
+                                   CursorMove_GetPosition(syswk->app->cursorMove));
+            CursorMove_SetPosition(syswk->app->cursorMove, BOX2_BATTLE_BOX_PARTY_INPUT_MOVE);
             syswk->app->oldCurPosition = BOX2_BATTLE_BOX_PARTY_INPUT_MOVE;
             return Box2Sequence_OpenPartyPokemonMenu(syswk, res + BOX2_PARTY_POSITION,
                                                      BOX2_SEQUENCE_ARRANGE_BOX_PARTY_MAIN);
@@ -3919,17 +3928,17 @@ static int Box2Sequence_ArrangeBoxPartyMain(Box2SysWork *syswk) {
 
 // Puts the party's frame away, back to the box's main state
 static int Box2Sequence_ArrangeBoxPartyAway(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_MENU_PARTY_AWAY_CLOSE_PARTY:
         Box2Main_PokemonSelectOff(syswk);
         Box2Main_PutMessageFrame(syswk);
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
         Box2Frame_SlidePartyDown(syswk->app->bgWindowFrame);
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
-        syswk->app->subSeq++;
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove, BOX2_SEQUENCE_ARRANGE_BOX_PARTY_AWAY);
     case BOX2_MENU_PARTY_AWAY_READY:
-        syswk->app->subSeq = BOX2_MENU_PARTY_AWAY_CLOSE_PARTY;
+        syswk->app->subSequence = BOX2_MENU_PARTY_AWAY_CLOSE_PARTY;
         Box2Obj_ShowScrollArrows(syswk->app, TRUE);
         Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_TRAY, FALSE);
         Box2Frame_ShowPartyButton(syswk->app);
@@ -3954,7 +3963,7 @@ static int Box2Sequence_ArrangeBoxPartyMenuClose(Box2SysWork *syswk) {
 static int Box2Sequence_ArrangeBoxPartyMoveEnd(Box2SysWork *syswk) {
     Box2Main_PokemonDataMove(syswk);
     FreePokemonMoveWork(syswk);
-    CursorMove_SetPos(syswk->app->cursorMove, BOX2_BATTLE_BOX_PARTY_INPUT_MOVE);
+    CursorMove_SetPosition(syswk->app->cursorMove, BOX2_BATTLE_BOX_PARTY_INPUT_MOVE);
     syswk->app->oldCurPosition = BOX2_BATTLE_BOX_PARTY_INPUT_MOVE;
     Box2Ui_PlaceCursorActor(syswk, BOX2_BATTLE_BOX_PARTY_INPUT_MOVE);
     Box2Obj_SetButtons(syswk, BOX2_BUTTON_ENABLED, BOX2_BUTTON_ENABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_ENABLED);
@@ -3971,12 +3980,12 @@ static int Box2Sequence_SubProcReturn(Box2SysWork *syswk) {
         CursorMove_SetCursorVisible(syswk->app->cursorMove, TRUE);
     }
     if (Box2Frame_IsPartyAtLeft(syswk->app->bgWindowFrame) == TRUE) {
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->pos - BOX2_PARTY_POSITION);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos - BOX2_PARTY_POSITION);
         Box2Ui_PlaceCursorActor(syswk, syswk->pos - BOX2_PARTY_POSITION);
         Box2Frame_ShowBoxListButton(syswk->app);
         return BOX2_SEQUENCE_ARRANGE_BOX_PARTY_MAIN;
     }
-    CursorMove_SetPos(syswk->app->cursorMove, syswk->pos);
+    CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
     Box2Ui_PlaceCursorActor(syswk, syswk->pos);
     Box2Frame_ShowPartyButton(syswk->app);
     return BOX2_SEQUENCE_ARRANGE_BOX_MAIN;
@@ -3990,7 +3999,7 @@ static int Box2Sequence_WithdrawMain(Box2SysWork *syswk) {
     if (res != CURSORMOVE_NONE) {
         CursorMove_SetCursorVisible(syswk->app->cursorMove, FALSE);
         if (Box2Main_GetPokemonParam(syswk, res, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) != 0) {
-            GFL_SndSEPlay(SEQ_SE_SYS_39);
+            GFL_SoundSEPlay(SEQ_SE_SYS_39);
             GFL_HIDGetTouchPressedPoint(&syswk->app->tpx, &syswk->app->tpy);
             if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
                 Box2Bmp_OpenMenu(syswk, sWithdrawMenu, 5);
@@ -3998,7 +4007,7 @@ static int Box2Sequence_WithdrawMain(Box2SysWork *syswk) {
             Box2Main_PokemonInfoPut(syswk, res);
             return Box2Sequence_WithdrawPickUpTouched(syswk, res);
         }
-        CursorMove_SetPos(syswk->app->cursorMove, res);
+        CursorMove_SetPosition(syswk->app->cursorMove, res);
         Box2Ui_PlaceCursorActor(syswk, res);
         Box2Main_PokemonInfoOff(syswk);
         if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
@@ -4014,71 +4023,71 @@ static int Box2Sequence_WithdrawMain(Box2SysWork *syswk) {
     res = Box2Ui_UpdateCursor2(syswk);
     switch (res) {
     case BOX2_WITHDRAW_INPUT_TITLE:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         Box2Main_PokemonInfoOff(syswk);
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_BOX_MENU_OPEN);
     case BOX2_WITHDRAW_INPUT_SCROLL_LEFT:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Main_PokemonSelectOff(syswk);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_WITHDRAW_INPUT_TITLE);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_WITHDRAW_INPUT_TITLE);
         Box2Ui_PlaceCursorActor(syswk, BOX2_WITHDRAW_INPUT_TITLE);
         return Box2Sequence_ScrollTrayLeft(syswk, 0, BOX2_SEQUENCE_WITHDRAW_MAIN);
     case BOX2_WITHDRAW_INPUT_SCROLL_RIGHT:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Main_PokemonSelectOff(syswk);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_WITHDRAW_INPUT_TITLE);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_WITHDRAW_INPUT_TITLE);
         Box2Ui_PlaceCursorActor(syswk, BOX2_WITHDRAW_INPUT_TITLE);
         return Box2Sequence_ScrollTrayRight(syswk, 0, BOX2_SEQUENCE_WITHDRAW_MAIN);
     case BOX2_WITHDRAW_INPUT_CLOSE:
-        GFL_SndSEPlay(SEQ_SE_CLOSE1);
+        GFL_SoundSEPlay(SEQ_SE_CLOSE1);
         syswk->param->closed = TRUE;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_CLOSE_BUTTON, 8, BOX2_SEQUENCE_LEAVE_STATE);
     case BOX2_WITHDRAW_INPUT_BACK:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         syswk->param->closed = FALSE;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9, BOX2_SEQUENCE_ASK_CONTINUE);
     case BOX2_WITHDRAW_INPUT_WITHDRAW:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_SECOND,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_WITHDRAW_CHECK_PARTY));
     case BOX2_WITHDRAW_INPUT_SUMMARY:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         syswk->getTray = syswk->tray;
         syswk->currentReceivePosition = 36;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_THIRD, BOX2_SEQUENCE_CALL_POKEMON_STATUS);
     case BOX2_WITHDRAW_INPUT_MARKINGS:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FOURTH,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_MARKING_OPEN));
     case BOX2_WITHDRAW_INPUT_RELEASE:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FIFTH,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_RELEASE_CHECK));
     case BOX2_WITHDRAW_INPUT_CANCEL: {
         u8 pos;
 
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         pos = syswk->pos;
-        Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPos(syswk->app->cursorMove));
-        CursorMove_SetPos(syswk->app->cursorMove, pos);
+        Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPosition(syswk->app->cursorMove));
+        CursorMove_SetPosition(syswk->app->cursorMove, pos);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST, BOX2_SEQUENCE_WITHDRAW_MENU_CLOSE);
     }
     case CURSORMOVE_SCROLL_L:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_WITHDRAW_INPUT_TITLE) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_WITHDRAW_INPUT_TITLE) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             Box2Main_PokemonSelectOff(syswk);
             return Box2Sequence_ScrollTrayLeft(syswk, 0, BOX2_SEQUENCE_WITHDRAW_MAIN);
         }
         break;
     case CURSORMOVE_SCROLL_R:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_WITHDRAW_INPUT_TITLE) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_WITHDRAW_INPUT_TITLE) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             Box2Main_PokemonSelectOff(syswk);
             return Box2Sequence_ScrollTrayRight(syswk, 0, BOX2_SEQUENCE_WITHDRAW_MAIN);
         }
         break;
     case CURSORMOVE_CURSOR_MOVE: {
-        u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+        u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
         if (pos < BOX2_PARTY_POSITION) {
             Box2Main_PokemonInfoPut(syswk, pos);
@@ -4087,23 +4096,23 @@ static int Box2Sequence_WithdrawMain(Box2SysWork *syswk) {
                    pos != BOX2_WITHDRAW_INPUT_CANCEL) {
             Box2Main_PokemonInfoOff(syswk);
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return Box2Sequence_RunRequestedVFunction(syswk,
                                                   Box2Sequence_PokemonMoveEndTo(syswk, BOX2_SEQUENCE_WITHDRAW_MAIN));
     }
     case CURSORMOVE_CANCEL:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
             u8 pos = syswk->pos;
 
-            Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPos(syswk->app->cursorMove));
-            CursorMove_SetPos(syswk->app->cursorMove, pos);
+            Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPosition(syswk->app->cursorMove));
+            CursorMove_SetPosition(syswk->app->cursorMove, pos);
             return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST, BOX2_SEQUENCE_WITHDRAW_MENU_CLOSE);
         }
         syswk->param->closed = FALSE;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9, BOX2_SEQUENCE_ASK_CONTINUE);
     case CURSORMOVE_CURSOR_ON:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         break;
     case CURSORMOVE_NONE:
     case CURSORMOVE_SCROLL_D:
@@ -4111,11 +4120,12 @@ static int Box2Sequence_WithdrawMain(Box2SysWork *syswk) {
         break;
     default:
         if (Box2Main_GetPokemonParam(syswk, res, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) != 0) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             Box2Bmp_OpenMenu(syswk, sWithdrawMenu, 5);
             Box2Main_PokemonInfoPut(syswk, res);
-            Box2Ui_StartCursorMove(syswk->app, BOX2_WITHDRAW_INPUT_WITHDRAW, CursorMove_GetPos(syswk->app->cursorMove));
-            CursorMove_SetPos(syswk->app->cursorMove, BOX2_WITHDRAW_INPUT_WITHDRAW);
+            Box2Ui_StartCursorMove(syswk->app, BOX2_WITHDRAW_INPUT_WITHDRAW,
+                                   CursorMove_GetPosition(syswk->app->cursorMove));
+            CursorMove_SetPosition(syswk->app->cursorMove, BOX2_WITHDRAW_INPUT_WITHDRAW);
             return Box2Sequence_OpenPokemonMenu(syswk, res, BOX2_SEQUENCE_WITHDRAW_MAIN);
         }
         break;
@@ -4135,21 +4145,21 @@ static int Box2Sequence_WithdrawMenuClose(Box2SysWork *syswk) {
 
 // Withdraw mode: closes the menu before taking a Pokémon into the party, unless it is full
 static int Box2Sequence_WithdrawCheckParty(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_WITHDRAW_CHECK_CLOSE_MENU:
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
         Box2Main_PutMessageFrame(syswk);
         Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionFrameMove, BOX2_SEQUENCE_WITHDRAW_CHECK_PARTY);
     case BOX2_WITHDRAW_CHECK_CHECK_CAPACITY:
-        if (PokeParty_GetPkmCount(syswk->param->party) != PARTY_SIZE) {
+        if (PokemonParty_GetPkmCount(syswk->param->party) != PARTY_SIZE) {
             return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_WITHDRAW_TAKE);
         }
-        GFL_SndSEPlay(SEQ_SE_BEEP);
+        GFL_SoundSEPlay(SEQ_SE_BEEP);
         Box2Bmp_PrintPokemonMoveMessage(syswk, 0, BOX2_POKEMOVE_MESSAGE_PARTY_FULL, BOX2_WINDOW_MESSAGE);
-        syswk->nextSeq = BOX2_SEQUENCE_OPEN_MENU;
+        syswk->nextSequence = BOX2_SEQUENCE_OPEN_MENU;
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_TRGWAIT);
     }
     return BOX2_SEQUENCE_WITHDRAW_CHECK_PARTY;
@@ -4157,35 +4167,35 @@ static int Box2Sequence_WithdrawCheckParty(Box2SysWork *syswk) {
 
 // Withdraw mode: takes a Pokémon into the party
 static int Box2Sequence_WithdrawTake(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_WITHDRAW_TAKE_OPEN_PARTY:
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
         Box2Obj_PutPartyIconsRightBelow(syswk);
         Box2Frame_PutPartyRightBelow(syswk->app->bgWindowFrame);
         Box2Frame_SlidePartyUp(syswk->app->bgWindowFrame);
         syswk->iconPositionMode = BOX2_ICON_POSITION_PARTY_RIGHT;
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove, BOX2_SEQUENCE_WITHDRAW_TAKE);
     case BOX2_WITHDRAW_TAKE_MOVE_POKEMON:
         syswk->getTray = syswk->tray;
         Box2Obj_PickUpRangeIcons(syswk, syswk->pos, 1, 1);
         AllocPokemonMoveWork(syswk);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyInPokemonMove, BOX2_SEQUENCE_WITHDRAW_TAKE);
     case BOX2_WITHDRAW_TAKE_COMMIT_AND_CLOSE_PARTY:
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
         Box2Main_PokemonDataMove(syswk);
         FreePokemonMoveWork(syswk);
         Box2Main_PokemonInfoOff(syswk);
         Box2Frame_SlidePartyDown(syswk->app->bgWindowFrame);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove, BOX2_SEQUENCE_WITHDRAW_TAKE);
     case BOX2_WITHDRAW_TAKE_READY:
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->pos);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
         Box2Ui_PlaceCursorActor(syswk, syswk->pos);
         Box2Obj_ShowCursor(syswk, TRUE);
         syswk->pos = BOX2_GET_NONE;
-        syswk->app->subSeq = BOX2_WITHDRAW_TAKE_OPEN_PARTY;
+        syswk->app->subSequence = BOX2_WITHDRAW_TAKE_OPEN_PARTY;
         return BOX2_SEQUENCE_WITHDRAW_MAIN;
     }
     return BOX2_SEQUENCE_WITHDRAW_TAKE;
@@ -4194,7 +4204,7 @@ static int Box2Sequence_WithdrawTake(Box2SysWork *syswk) {
 // Withdraw mode: after a Pokémon was taken into the party
 static int Box2Sequence_WithdrawEnd(Box2SysWork *syswk) {
     Box2PokemonMoveWork *work = syswk->app->vfunk.work;
-    u32 pos = work->getPos;
+    u32 pos = work->getPosition;
 
     Box2Main_PokemonDataMove(syswk);
     FreePokemonMoveWork(syswk);
@@ -4204,7 +4214,7 @@ static int Box2Sequence_WithdrawEnd(Box2SysWork *syswk) {
         Box2Bmp_PrintPokemonMoveMessage(syswk, syswk->pos, BOX2_POKEMOVE_MESSAGE_SELECTED, BOX2_WINDOW_MESSAGE);
         pos = 35;
     }
-    CursorMove_SetPos(syswk->app->cursorMove, pos);
+    CursorMove_SetPosition(syswk->app->cursorMove, pos);
     Box2Ui_PlaceCursorActor(syswk, pos);
     return BOX2_SEQUENCE_WITHDRAW_MAIN;
 }
@@ -4218,7 +4228,7 @@ static int Box2Sequence_DepositPartyMain(Box2SysWork *syswk) {
         CursorMove_SetCursorVisible(syswk->app->cursorMove, FALSE);
         if (Box2Main_GetPokemonParam(syswk, res + BOX2_PARTY_POSITION, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) !=
             0) {
-            GFL_SndSEPlay(SEQ_SE_SYS_39);
+            GFL_SoundSEPlay(SEQ_SE_SYS_39);
             GFL_HIDGetTouchPressedPoint(&syswk->app->tpx, &syswk->app->tpy);
             if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
                 Box2Bmp_OpenMenu(syswk, sDepositMenu, 5);
@@ -4226,7 +4236,7 @@ static int Box2Sequence_DepositPartyMain(Box2SysWork *syswk) {
             Box2Main_PokemonInfoPut(syswk, res + BOX2_PARTY_POSITION);
             return Box2Sequence_DepositPickUpTouched(syswk, res + BOX2_PARTY_POSITION);
         }
-        CursorMove_SetPos(syswk->app->cursorMove, res);
+        CursorMove_SetPosition(syswk->app->cursorMove, res);
         Box2Ui_PlaceCursorActor(syswk, res + 60);
         Box2Main_PokemonInfoOff(syswk);
         if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
@@ -4242,43 +4252,43 @@ static int Box2Sequence_DepositPartyMain(Box2SysWork *syswk) {
     res = Box2Ui_UpdateCursor0(syswk);
     switch (res) {
     case BOX2_DEPOSIT_PARTY_INPUT_CLOSE:
-        GFL_SndSEPlay(SEQ_SE_CLOSE1);
+        GFL_SoundSEPlay(SEQ_SE_CLOSE1);
         syswk->param->closed = TRUE;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_CLOSE_BUTTON, 8, BOX2_SEQUENCE_LEAVE_STATE);
     case BOX2_DEPOSIT_PARTY_INPUT_BACK:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         syswk->param->closed = FALSE;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9, BOX2_SEQUENCE_ASK_CONTINUE);
     case BOX2_DEPOSIT_PARTY_INPUT_DEPOSIT:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_SECOND,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_DEPOSIT_PICK_PARTY));
     case BOX2_DEPOSIT_PARTY_INPUT_SUMMARY:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         syswk->currentReceivePosition = 9;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_THIRD, BOX2_SEQUENCE_CALL_POKEMON_STATUS);
     case BOX2_DEPOSIT_PARTY_INPUT_MARKINGS:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FOURTH,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_MARKING_OPEN));
     case BOX2_DEPOSIT_PARTY_INPUT_RELEASE:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FIFTH,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_RELEASE_CHECK));
     case BOX2_DEPOSIT_PARTY_INPUT_CANCEL: {
         u8 pos;
 
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         pos = syswk->pos - BOX2_PARTY_POSITION;
-        Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPos(syswk->app->cursorMove));
-        CursorMove_SetPos(syswk->app->cursorMove, pos);
+        Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPosition(syswk->app->cursorMove));
+        CursorMove_SetPosition(syswk->app->cursorMove, pos);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST, BOX2_SEQUENCE_DEPOSIT_PARTY_MENU_CLOSE);
     }
     case CURSORMOVE_CURSOR_ON:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         break;
     case CURSORMOVE_CURSOR_MOVE: {
-        u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+        u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
         if (pos < PARTY_SIZE) {
             Box2Main_PokemonInfoPut(syswk, pos + BOX2_PARTY_POSITION);
@@ -4287,17 +4297,17 @@ static int Box2Sequence_DepositPartyMain(Box2SysWork *syswk) {
                    pos != BOX2_DEPOSIT_PARTY_INPUT_CANCEL) {
             Box2Main_PokemonInfoOff(syswk);
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return Box2Sequence_RunRequestedVFunction(
             syswk, Box2Sequence_PokemonMoveEndTo(syswk, BOX2_SEQUENCE_DEPOSIT_PARTY_MAIN));
     }
     case CURSORMOVE_CANCEL:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
             u8 pos = syswk->pos - BOX2_PARTY_POSITION;
 
-            Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPos(syswk->app->cursorMove));
-            CursorMove_SetPos(syswk->app->cursorMove, pos);
+            Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPosition(syswk->app->cursorMove));
+            CursorMove_SetPosition(syswk->app->cursorMove, pos);
             return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST, BOX2_SEQUENCE_DEPOSIT_PARTY_MENU_CLOSE);
         }
         syswk->param->closed = FALSE;
@@ -4311,12 +4321,12 @@ static int Box2Sequence_DepositPartyMain(Box2SysWork *syswk) {
     default:
         if (Box2Main_GetPokemonParam(syswk, res + BOX2_PARTY_POSITION, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) !=
             0) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             Box2Bmp_OpenMenu(syswk, sDepositMenu, 5);
             Box2Main_PokemonInfoPut(syswk, res + BOX2_PARTY_POSITION);
             Box2Ui_StartCursorMove(syswk->app, BOX2_DEPOSIT_PARTY_INPUT_DEPOSIT,
-                                   CursorMove_GetPos(syswk->app->cursorMove));
-            CursorMove_SetPos(syswk->app->cursorMove, BOX2_DEPOSIT_PARTY_INPUT_DEPOSIT);
+                                   CursorMove_GetPosition(syswk->app->cursorMove));
+            CursorMove_SetPosition(syswk->app->cursorMove, BOX2_DEPOSIT_PARTY_INPUT_DEPOSIT);
             return Box2Sequence_OpenPartyPokemonMenu(syswk, res + BOX2_PARTY_POSITION,
                                                      BOX2_SEQUENCE_DEPOSIT_PARTY_MAIN);
         }
@@ -4337,7 +4347,7 @@ static int Box2Sequence_DepositPartyMenuClose(Box2SysWork *syswk) {
 
 // Back to the party's main state in the deposit mode
 static int Box2Sequence_DepositPartyReturn(Box2SysWork *syswk) {
-    CursorMove_SetPos(syswk->app->cursorMove, syswk->pos - BOX2_PARTY_POSITION);
+    CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos - BOX2_PARTY_POSITION);
     Box2Ui_PlaceCursorActor(syswk, syswk->pos - BOX2_PARTY_POSITION);
     Box2Obj_ShowCursor(syswk, TRUE);
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
@@ -4347,13 +4357,13 @@ static int Box2Sequence_DepositPartyReturn(Box2SysWork *syswk) {
 
 // Deposit mode: picks a Pokémon of the party up to deposit it, unless it can't leave the party
 static int Box2Sequence_DepositPickParty(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_DEPOSIT_PICK_CLOSE_MENU:
         Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
         Box2Main_PutMessageFrame(syswk);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionFrameMove, BOX2_SEQUENCE_DEPOSIT_PICK_PARTY);
     case BOX2_DEPOSIT_PICK_CHECK_DEPOSIT:
         switch (GetDepositBlock(syswk)) {
@@ -4363,33 +4373,33 @@ static int Box2Sequence_DepositPickParty(Box2SysWork *syswk) {
             Box2Obj_SetIconPriority(syswk->app, BOX2_BOXLIST_POSITION, FALSE);
             Box2Obj_ShowCursor(syswk, TRUE);
             Box2Ui_PlaceCursorActor(syswk, syswk->pos - BOX2_PARTY_POSITION);
-            syswk->app->subSeq++;
+            syswk->app->subSequence++;
             return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPokemonMoveGetKey,
                                              BOX2_SEQUENCE_DEPOSIT_PICK_PARTY);
         case BOX2_DEPOSIT_LAST_BATTLER:
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
             Box2Obj_ShowPokemonOutline(syswk, FALSE);
             Box2Bmp_PrintReleaseMessage(syswk, BOX2_RELEASE_MESSAGE_LAST_POKEMON, BOX2_WINDOW_MESSAGE);
-            syswk->nextSeq = BOX2_SEQUENCE_DEPOSIT_PARTY_RETURN;
-            syswk->app->subSeq = BOX2_DEPOSIT_PICK_CLOSE_MENU;
+            syswk->nextSequence = BOX2_SEQUENCE_DEPOSIT_PARTY_RETURN;
+            syswk->app->subSequence = BOX2_DEPOSIT_PICK_CLOSE_MENU;
             return BOX2_SEQUENCE_TRGWAIT;
         case BOX2_DEPOSIT_MAIL:
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
             Box2Obj_ShowPokemonOutline(syswk, FALSE);
             Box2Bmp_PrintPokemonMoveMessage(syswk, 0, BOX2_POKEMOVE_MESSAGE_REMOVE_MAIL, BOX2_WINDOW_MESSAGE);
-            syswk->nextSeq = BOX2_SEQUENCE_DEPOSIT_PARTY_RETURN;
-            syswk->app->subSeq = BOX2_DEPOSIT_PICK_CLOSE_MENU;
+            syswk->nextSequence = BOX2_SEQUENCE_DEPOSIT_PARTY_RETURN;
+            syswk->app->subSequence = BOX2_DEPOSIT_PICK_CLOSE_MENU;
             return BOX2_SEQUENCE_TRGWAIT;
         }
         break;
     case BOX2_DEPOSIT_PICK_HIDE_PARTY:
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
         Box2Frame_SlidePartyDown(syswk->app->bgWindowFrame);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove, BOX2_SEQUENCE_DEPOSIT_PICK_PARTY);
     case BOX2_DEPOSIT_PICK_POSITION_CURSOR:
         Box2Ui_StartMoveToPartyPosition(syswk, syswk->pos - BOX2_PARTY_POSITION);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionCursorMove, BOX2_SEQUENCE_DEPOSIT_PICK_PARTY);
     case BOX2_DEPOSIT_PICK_CHOOSE_BOX:
         GFL_HeapFree(syswk->app->vfunk.work);
@@ -4397,7 +4407,7 @@ static int Box2Sequence_DepositPickParty(Box2SysWork *syswk) {
         Box2Bmp_PrintPokemonMoveMessage(syswk, 0, BOX2_POKEMOVE_MESSAGE_WHICH_BOX, BOX2_WINDOW_DEPOSIT_PROMPT);
         Box2Obj_SetButtons(syswk, BOX2_BUTTON_ENABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN);
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_DEPOSIT_BOX, BOX2_DEPOSIT_BOX_INPUT_TITLE);
-        syswk->app->subSeq = BOX2_DEPOSIT_PICK_CLOSE_MENU;
+        syswk->app->subSequence = BOX2_DEPOSIT_PICK_CLOSE_MENU;
         return BOX2_SEQUENCE_DEPOSIT_PICK_BOX;
     }
     return BOX2_SEQUENCE_DEPOSIT_PICK_PARTY;
@@ -4420,11 +4430,11 @@ static int Box2Sequence_DepositPickBox(Box2SysWork *syswk) {
     switch (res) {
     case BOX2_DEPOSIT_BOX_INPUT_TITLE:
     case BOX2_DEPOSIT_BOX_INPUT_BOX:
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_DEPOSIT_BOX_INPUT_TITLE);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_DEPOSIT_BOX_INPUT_TITLE);
         if (countEmptySlotsInBox(syswk->param->boxes, syswk->tray) == 0) {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
             Box2Bmp_PrintPokemonMoveMessage(syswk, 0, BOX2_POKEMOVE_MESSAGE_BOX_FULL, BOX2_WINDOW_MESSAGE);
-            syswk->nextSeq = BOX2_SEQUENCE_DEPOSIT_FULL_CLOSE;
+            syswk->nextSequence = BOX2_SEQUENCE_DEPOSIT_FULL_CLOSE;
             return BOX2_SEQUENCE_TRGWAIT;
         } else {
             int pos;
@@ -4437,29 +4447,29 @@ static int Box2Sequence_DepositPickBox(Box2SysWork *syswk) {
             syswk->app->pokemonPutKey = pos;
             syswk->iconPositionMode = BOX2_ICON_POSITION_TRAY;
             syswk->getTray = syswk->tray;
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_DEPOSIT_PUT);
         }
     case BOX2_DEPOSIT_BOX_INPUT_SCROLL_LEFT:
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_DEPOSIT_BOX_INPUT_TITLE);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_DEPOSIT_BOX_INPUT_TITLE);
     case CURSORMOVE_SCROLL_L:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return Box2Sequence_ScrollTrayLeft(syswk, 0, BOX2_SEQUENCE_DEPOSIT_PICK_BOX);
     case BOX2_DEPOSIT_BOX_INPUT_SCROLL_RIGHT:
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_DEPOSIT_BOX_INPUT_TITLE);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_DEPOSIT_BOX_INPUT_TITLE);
     case CURSORMOVE_SCROLL_R:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return Box2Sequence_ScrollTrayRight(syswk, 0, BOX2_SEQUENCE_DEPOSIT_PICK_BOX);
     case BOX2_DEPOSIT_BOX_INPUT_BACK:
     case CURSORMOVE_CANCEL:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         syswk->app->pokemonPutKey = BOX2_GET_NONE;
         syswk->getTray = syswk->tray;
         syswk->iconPositionMode = BOX2_ICON_POSITION_PARTY_LEFT;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_DEPOSIT_PUT));
     case CURSORMOVE_CURSOR_ON:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         break;
     case CURSORMOVE_NONE:
     case CURSORMOVE_CURSOR_MOVE:
@@ -4472,14 +4482,14 @@ static int Box2Sequence_DepositPickBox(Box2SysWork *syswk) {
 
 // Deposit mode: deposits the Pokémon in the picked box, or puts it back in the party
 static int Box2Sequence_DepositPut(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_DEPOSIT_PUT_POSITION_CURSOR:
         if (syswk->app->pokemonPutKey == BOX2_GET_NONE) {
             Box2Ui_StartMoveToCursor1(syswk, syswk->pos);
-            syswk->app->subSeq = BOX2_DEPOSIT_PUT_REOPEN_PARTY;
+            syswk->app->subSequence = BOX2_DEPOSIT_PUT_REOPEN_PARTY;
         } else {
             Box2Ui_StartMoveToCursor1(syswk, syswk->app->pokemonPutKey);
-            syswk->app->subSeq = BOX2_DEPOSIT_PUT_PLACE_POKEMON;
+            syswk->app->subSequence = BOX2_DEPOSIT_PUT_PLACE_POKEMON;
         }
         Box2Obj_ShowScrollArrows(syswk->app, FALSE);
         Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
@@ -4487,25 +4497,25 @@ static int Box2Sequence_DepositPut(Box2SysWork *syswk) {
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionCursorMove, BOX2_SEQUENCE_DEPOSIT_PUT);
     case BOX2_DEPOSIT_PUT_REOPEN_PARTY:
         GFL_HeapFree(syswk->app->vfunk.work);
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
         Box2Frame_SlidePartyUp(syswk->app->bgWindowFrame);
-        syswk->app->subSeq = BOX2_DEPOSIT_PUT_RETURN_POKEMON;
+        syswk->app->subSequence = BOX2_DEPOSIT_PUT_RETURN_POKEMON;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove, BOX2_SEQUENCE_DEPOSIT_PUT);
     case BOX2_DEPOSIT_PUT_RETURN_POKEMON:
         AllocPokemonMoveWork(syswk);
-        syswk->app->subSeq = BOX2_DEPOSIT_PUT_CANCEL;
+        syswk->app->subSequence = BOX2_DEPOSIT_PUT_CANCEL;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPokemonMovePutKey, BOX2_SEQUENCE_DEPOSIT_PUT);
     case BOX2_DEPOSIT_PUT_SHOW_PARTY:
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
         Box2Frame_SlidePartyUp(syswk->app->bgWindowFrame);
-        syswk->app->subSeq = BOX2_DEPOSIT_PUT_READY;
+        syswk->app->subSequence = BOX2_DEPOSIT_PUT_READY;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove, BOX2_SEQUENCE_DEPOSIT_PUT);
     case BOX2_DEPOSIT_PUT_PLACE_POKEMON:
         GFL_HeapFree(syswk->app->vfunk.work);
         AllocPokemonMoveWork(syswk);
         Box2Obj_ShowPokemonOutline(syswk, FALSE);
-        syswk->app->subSeq = BOX2_DEPOSIT_PUT_COMMIT;
+        syswk->app->subSequence = BOX2_DEPOSIT_PUT_COMMIT;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyOutPutKey, BOX2_SEQUENCE_DEPOSIT_PUT);
     case BOX2_DEPOSIT_PUT_COMMIT:
         Box2Main_PokemonDataMove(syswk);
@@ -4513,7 +4523,7 @@ static int Box2Sequence_DepositPut(Box2SysWork *syswk) {
         Box2Main_PokemonInfoOff(syswk);
         Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_TRAY, TRUE);
         Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_PARTY_AND_HELD, FALSE);
-        syswk->app->subSeq = BOX2_DEPOSIT_PUT_SHOW_PARTY;
+        syswk->app->subSequence = BOX2_DEPOSIT_PUT_SHOW_PARTY;
         break;
     case BOX2_DEPOSIT_PUT_CANCEL:
         FreePokemonMoveWork(syswk);
@@ -4523,7 +4533,7 @@ static int Box2Sequence_DepositPut(Box2SysWork *syswk) {
         Box2Obj_SetButtons(syswk, BOX2_BUTTON_ENABLED, BOX2_BUTTON_ENABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN);
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_DEPOSIT_PARTY, syswk->pos - BOX2_PARTY_POSITION);
         Box2Main_PokemonInfoPut(syswk, syswk->pos);
-        syswk->app->subSeq = BOX2_DEPOSIT_PUT_POSITION_CURSOR;
+        syswk->app->subSequence = BOX2_DEPOSIT_PUT_POSITION_CURSOR;
         return BOX2_SEQUENCE_DEPOSIT_PARTY_MAIN;
     }
     return BOX2_SEQUENCE_DEPOSIT_PUT;
@@ -4544,12 +4554,12 @@ static int Box2Sequence_DepositEnd(Box2SysWork *syswk) {
     FreePokemonMoveWork(syswk);
     Box2Obj_SetButtons(syswk, BOX2_BUTTON_ENABLED, BOX2_BUTTON_ENABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN);
     if (syswk->pos == BOX2_GET_NONE) {
-        CursorMove_SetPos(syswk->app->cursorMove, 0);
+        CursorMove_SetPosition(syswk->app->cursorMove, 0);
         Box2Ui_PlaceCursorActor(syswk, 0);
         Box2Main_PokemonInfoPut(syswk, BOX2_PARTY_POSITION);
     } else {
         Box2Bmp_PrintPokemonMoveMessage(syswk, syswk->pos, BOX2_POKEMOVE_MESSAGE_SELECTED, BOX2_WINDOW_MESSAGE);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_DEPOSIT_PARTY_INPUT_DEPOSIT);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_DEPOSIT_PARTY_INPUT_DEPOSIT);
         Box2Ui_PlaceCursorActor(syswk, BOX2_DEPOSIT_PARTY_INPUT_DEPOSIT);
     }
     return BOX2_SEQUENCE_DEPOSIT_PARTY_MAIN;
@@ -4562,7 +4572,7 @@ static int Box2Sequence_ItemMain(Box2SysWork *syswk) {
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) {
         res = Box2Sequence_NextMoveMode(syswk, BOX2_SEQUENCE_ITEM_PARTY_IN);
         if (syswk->moveMode == BOX2_MOVE_MODE_SINGLE && syswk->fromMenu == 0) {
-            u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+            u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
             if (pos < BOX2_PARTY_POSITION) {
                 syswk->pos = pos;
@@ -4577,18 +4587,18 @@ static int Box2Sequence_ItemMain(Box2SysWork *syswk) {
     if (res != CURSORMOVE_NONE) {
         CursorMove_SetCursorVisible(syswk->app->cursorMove, FALSE);
         if (Box2Main_GetPokemonParam(syswk, res, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) != 0) {
-            GFL_SndSEPlay(SEQ_SE_SYS_39);
+            GFL_SoundSEPlay(SEQ_SE_SYS_39);
             GFL_HIDGetTouchPressedPoint(&syswk->app->tpx, &syswk->app->tpy);
             Box2Main_PokemonInfoPut(syswk, res);
             return Box2Sequence_ItemTakeTouched(syswk, res);
         }
         Box2Main_PokemonInfoOff(syswk);
         if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
-            Box2Ui_StartCursorMove(syswk->app, res, CursorMove_GetPos(syswk->app->cursorMove));
-            CursorMove_SetPos(syswk->app->cursorMove, res);
+            Box2Ui_StartCursorMove(syswk->app, res, CursorMove_GetPosition(syswk->app->cursorMove));
+            CursorMove_SetPosition(syswk->app->cursorMove, res);
             return Box2Sequence_ItemMenuClose(syswk);
         }
-        CursorMove_SetPos(syswk->app->cursorMove, res);
+        CursorMove_SetPosition(syswk->app->cursorMove, res);
         Box2Ui_PlaceCursorActor(syswk, res);
         return BOX2_SEQUENCE_ITEM_MAIN;
     }
@@ -4596,42 +4606,42 @@ static int Box2Sequence_ItemMain(Box2SysWork *syswk) {
     res = Box2Ui_UpdateCursor7(syswk);
     switch (res) {
     case BOX2_ITEM_TRAY_INPUT_TITLE:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         Box2Main_PokemonInfoOff(syswk);
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_BOX_MENU_OPEN);
     case BOX2_ITEM_TRAY_INPUT_SCROLL_LEFT:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Main_PokemonSelectOff(syswk);
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_ITEM_ICON, FALSE);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_ITEM_TRAY_INPUT_TITLE);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_ITEM_TRAY_INPUT_TITLE);
         Box2Ui_PlaceCursorActor(syswk, BOX2_ITEM_TRAY_INPUT_TITLE);
         return Box2Sequence_ScrollTrayLeft(syswk, 1, BOX2_SEQUENCE_ITEM_MAIN);
     case BOX2_ITEM_TRAY_INPUT_SCROLL_RIGHT:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Main_PokemonSelectOff(syswk);
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_ITEM_ICON, FALSE);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_ITEM_TRAY_INPUT_TITLE);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_ITEM_TRAY_INPUT_TITLE);
         Box2Ui_PlaceCursorActor(syswk, BOX2_ITEM_TRAY_INPUT_TITLE);
         return Box2Sequence_ScrollTrayRight(syswk, 1, BOX2_SEQUENCE_ITEM_MAIN);
     case BOX2_ITEM_TRAY_INPUT_PARTY:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_PARTY_BUTTON,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ARRANGE_PARTY_OUT));
     case BOX2_ITEM_TRAY_INPUT_CLOSE:
-        GFL_SndSEPlay(SEQ_SE_CLOSE1);
+        GFL_SoundSEPlay(SEQ_SE_CLOSE1);
         syswk->param->closed = TRUE;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_CLOSE_BUTTON, 8, BOX2_SEQUENCE_LEAVE_STATE);
     case BOX2_ITEM_TRAY_INPUT_BACK:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         syswk->param->closed = FALSE;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9, BOX2_SEQUENCE_ASK_CONTINUE);
     case BOX2_ITEM_TRAY_INPUT_MOVE:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FOURTH,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ITEM_PARTY_IN));
     case BOX2_ITEM_TRAY_INPUT_BAG:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         if (syswk->app->getItem == 0) {
             syswk->subProcReturn = BOX2_SUBRETURN_MENU_TRAY;
             syswk->currentReceivePosition = 37;
@@ -4643,10 +4653,10 @@ static int Box2Sequence_ItemMain(Box2SysWork *syswk) {
     case BOX2_ITEM_TRAY_INPUT_CANCEL: {
         u8 pos;
 
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         pos = syswk->pos;
-        Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPos(syswk->app->cursorMove));
-        CursorMove_SetPos(syswk->app->cursorMove, pos);
+        Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPosition(syswk->app->cursorMove));
+        CursorMove_SetPosition(syswk->app->cursorMove, pos);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST, BOX2_SEQUENCE_ITEM_MENU_CLOSE);
     }
     case BOX2_ITEM_TRAY_INPUT_MENU_MODE:
@@ -4660,7 +4670,7 @@ static int Box2Sequence_ItemMain(Box2SysWork *syswk) {
             syswk->moveMode = BOX2_MOVE_MODE_SINGLE;
             res = Box2Sequence_SetMoveMode(syswk, BOX2_SEQUENCE_ITEM_PARTY_IN);
             if (syswk->fromMenu == 0) {
-                u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+                u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
                 if (pos < BOX2_PARTY_POSITION) {
                     syswk->pos = pos;
@@ -4672,24 +4682,24 @@ static int Box2Sequence_ItemMain(Box2SysWork *syswk) {
         }
         break;
     case CURSORMOVE_SCROLL_L:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_ITEM_TRAY_INPUT_TITLE) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_ITEM_TRAY_INPUT_TITLE) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             Box2Main_PokemonSelectOff(syswk);
             return Box2Sequence_ScrollTrayLeft(syswk, 1, BOX2_SEQUENCE_ITEM_MAIN);
         }
         break;
     case CURSORMOVE_SCROLL_R:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_ITEM_TRAY_INPUT_TITLE) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_ITEM_TRAY_INPUT_TITLE) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             Box2Main_PokemonSelectOff(syswk);
             return Box2Sequence_ScrollTrayRight(syswk, 1, BOX2_SEQUENCE_ITEM_MAIN);
         }
         break;
     case CURSORMOVE_CURSOR_ON:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         break;
     case CURSORMOVE_CURSOR_MOVE: {
-        u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+        u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
         if (pos < BOX2_PARTY_POSITION) {
             Box2Main_PokemonInfoPut(syswk, pos);
@@ -4697,16 +4707,16 @@ static int Box2Sequence_ItemMain(Box2SysWork *syswk) {
                    pos != BOX2_ITEM_TRAY_INPUT_CANCEL) {
             Box2Main_PokemonInfoOff(syswk);
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return Box2Sequence_RunRequestedVFunction(syswk, Box2Sequence_PokemonMoveEndTo(syswk, BOX2_SEQUENCE_ITEM_MAIN));
     }
     case CURSORMOVE_CANCEL:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
             u8 pos = syswk->pos;
 
-            Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPos(syswk->app->cursorMove));
-            CursorMove_SetPos(syswk->app->cursorMove, pos);
+            Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPosition(syswk->app->cursorMove));
+            CursorMove_SetPosition(syswk->app->cursorMove, pos);
             return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST, BOX2_SEQUENCE_ITEM_MENU_CLOSE);
         }
         syswk->param->closed = FALSE;
@@ -4717,7 +4727,7 @@ static int Box2Sequence_ItemMain(Box2SysWork *syswk) {
         break;
     default:
         if (Box2Main_GetPokemonParam(syswk, res, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) != 0) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             return Box2Sequence_ItemOpenMenu(syswk, res);
         }
         break;
@@ -4752,7 +4762,7 @@ static int Box2Sequence_ItemToBag(Box2SysWork *syswk) {
         Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_PARTY_AND_HELD | BOX2_ICON_CHECK_ELIGIBILITY, TRUE);
     }
     syswk->app->getItem = 0;
-    syswk->nextSeq = BOX2_SEQUENCE_ITEM_BACK;
+    syswk->nextSequence = BOX2_SEQUENCE_ITEM_BACK;
     return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_TRGWAIT);
 }
 
@@ -4776,12 +4786,12 @@ static int Box2Sequence_ItemBack(Box2SysWork *syswk) {
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
     Box2Main_PutMessageFrame(syswk);
     if (syswk->pos < BOX2_PARTY_POSITION) {
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->pos);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
         Box2Ui_PlaceCursorActor(syswk, syswk->pos);
         Box2Frame_ShowPartyButton(syswk->app);
         seq = BOX2_SEQUENCE_ITEM_MAIN;
     } else {
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->pos - BOX2_PARTY_POSITION);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos - BOX2_PARTY_POSITION);
         Box2Ui_PlaceCursorActor(syswk, syswk->pos - BOX2_PARTY_POSITION);
         Box2Frame_ShowBoxListButton(syswk->app);
         seq = BOX2_SEQUENCE_ITEM_PARTY_MAIN;
@@ -4798,7 +4808,7 @@ static int Box2Sequence_ItemBackToMenu(Box2SysWork *syswk) {
     if (syswk->app->getItem != 0) {
         pos = 36;
     }
-    CursorMove_SetPos(syswk->app->cursorMove, pos);
+    CursorMove_SetPosition(syswk->app->cursorMove, pos);
     syswk->app->oldCurPosition = pos;
     Box2Ui_PlaceCursorActor(syswk, pos);
     Box2Obj_ShowCursor(syswk, TRUE);
@@ -4807,9 +4817,9 @@ static int Box2Sequence_ItemBackToMenu(Box2SysWork *syswk) {
 
 // The item arrangement: brings the party's frame in
 static int Box2Sequence_ItemPartyIn(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_ITEM_PARTY_IN_PREPARE:
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         Box2Obj_ShowCursor(syswk, FALSE);
         if (Box2Frame_IsPartyAtLeft(syswk->app->bgWindowFrame) == TRUE) {
             syswk->partyWasLeft = 1;
@@ -4843,7 +4853,7 @@ static int Box2Sequence_ItemPartyIn(Box2SysWork *syswk) {
                                              BOX2_SEQUENCE_ITEM_PARTY_IN);
         }
     case BOX2_ITEM_PARTY_IN_OPEN_PARTY:
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         if (Box2Frame_IsPartyAtLeft(syswk->app->bgWindowFrame) == TRUE) {
             Box2Frame_SlidePartyRight(syswk->app->bgWindowFrame);
         } else {
@@ -4851,17 +4861,17 @@ static int Box2Sequence_ItemPartyIn(Box2SysWork *syswk) {
             Box2Frame_SlidePartyUp(syswk->app->bgWindowFrame);
             Box2Obj_PutPartyIconsLeftBelow(syswk, FALSE);
         }
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove, BOX2_SEQUENCE_ITEM_PARTY_IN);
     case BOX2_ITEM_PARTY_IN_READY:
-        syswk->app->subSeq = BOX2_ITEM_PARTY_IN_PREPARE;
+        syswk->app->subSequence = BOX2_ITEM_PARTY_IN_PREPARE;
         Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_TRAY | BOX2_ICON_CHECK_ELIGIBILITY, TRUE);
         Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_PARTY_AND_HELD | BOX2_ICON_CHECK_ELIGIBILITY, TRUE);
         Box2Obj_ShowScrollArrows(syswk->app, TRUE);
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_PARTY, syswk->pos);
         Box2Obj_SetCursorAnim(syswk, BOX2_CURSOR_ANIM_READY);
-        CursorMove_DisablePos(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
-        CursorMove_DisablePos(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_SUMMARY);
+        CursorMove_DisablePosition(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
+        CursorMove_DisablePosition(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_SUMMARY);
         if (syswk->moveMode == BOX2_MOVE_MODE_SINGLE) {
             if (syswk->fromMenu == 0) {
                 Box2Obj_SetButtons(syswk, BOX2_BUTTON_ENABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN,
@@ -4905,7 +4915,7 @@ static int Box2Sequence_ItemPartyOutMain(Box2SysWork *syswk) {
                 return Box2Sequence_ItemPartyOutTakeTouched(syswk, res + BOX2_PARTY_POSITION);
             }
             Box2Main_PokemonInfoOff(syswk);
-            CursorMove_SetPos(syswk->app->cursorMove, res + BOX2_PARTY_POSITION);
+            CursorMove_SetPosition(syswk->app->cursorMove, res + BOX2_PARTY_POSITION);
             return BOX2_SEQUENCE_ITEM_PARTY_OUT_MAIN;
         }
         res = Box2Ui_GetTrayPokemonTrigger();
@@ -4917,7 +4927,7 @@ static int Box2Sequence_ItemPartyOutMain(Box2SysWork *syswk) {
                 return Box2Sequence_ItemPartyOutTakeTouched(syswk, res);
             }
             Box2Main_PokemonInfoOff(syswk);
-            CursorMove_SetPos(syswk->app->cursorMove, res);
+            CursorMove_SetPosition(syswk->app->cursorMove, res);
             return BOX2_SEQUENCE_ITEM_PARTY_OUT_MAIN;
         }
     }
@@ -4928,12 +4938,12 @@ static int Box2Sequence_ItemPartyOutMain(Box2SysWork *syswk) {
         if (syswk->pickState != BOX2_PICK_NONE) {
             break;
         }
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         Box2Main_PokemonInfoOff(syswk);
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_BOX_MENU_OPEN);
     case BOX2_MOVE_PARTY_INPUT_SCROLL_LEFT:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
         Box2Ui_PlaceCursorActor(syswk, BOX2_BOXLIST_POSITION);
         if (syswk->pickState == BOX2_PICK_NONE) {
             Box2Main_PokemonSelectOff(syswk);
@@ -4942,8 +4952,8 @@ static int Box2Sequence_ItemPartyOutMain(Box2SysWork *syswk) {
         }
         return Box2Sequence_ScrollTrayLeft(syswk, 0, BOX2_SEQUENCE_ITEM_PARTY_OUT_MAIN);
     case BOX2_MOVE_PARTY_INPUT_SCROLL_RIGHT:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
         Box2Ui_PlaceCursorActor(syswk, BOX2_BOXLIST_POSITION);
         if (syswk->pickState == BOX2_PICK_NONE) {
             Box2Main_PokemonSelectOff(syswk);
@@ -4958,7 +4968,7 @@ static int Box2Sequence_ItemPartyOutMain(Box2SysWork *syswk) {
         if (syswk->pickState != BOX2_PICK_NONE) {
             break;
         }
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ITEM_PARTY_AWAY));
@@ -4976,29 +4986,29 @@ static int Box2Sequence_ItemPartyOutMain(Box2SysWork *syswk) {
         if (syswk->pickState == BOX2_PICK_KEY) {
             return Box2Sequence_ItemDropHeldKey(syswk, BOX2_GET_NONE);
         }
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ITEM_PARTY_AWAY));
     case CURSORMOVE_SCROLL_L:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_BOXLIST_POSITION) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_BOXLIST_POSITION) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return Box2Sequence_ScrollTrayLeft(syswk, 0, BOX2_SEQUENCE_ITEM_PARTY_OUT_MAIN);
         }
         break;
     case CURSORMOVE_SCROLL_R:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_BOXLIST_POSITION) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_BOXLIST_POSITION) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return Box2Sequence_ScrollTrayRight(syswk, 0, BOX2_SEQUENCE_ITEM_PARTY_OUT_MAIN);
         }
         break;
     case CURSORMOVE_CURSOR_ON:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         break;
     case CURSORMOVE_CURSOR_MOVE:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         if (syswk->pickState == BOX2_PICK_NONE) {
-            u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+            u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
             if (pos < BOX2_BOXLIST_POSITION) {
                 Box2Main_PokemonInfoPut(syswk, pos);
@@ -5025,7 +5035,7 @@ static int Box2Sequence_ItemPartyOutMain(Box2SysWork *syswk) {
 static int Box2Sequence_ItemPartyAway(Box2SysWork *syswk) {
     u8 pos;
 
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_ITEM_PARTY_AWAY_CLOSE_PARTY:
         Box2Main_PokemonInfoOff(syswk);
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
@@ -5036,16 +5046,16 @@ static int Box2Sequence_ItemPartyAway(Box2SysWork *syswk) {
             Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_TRAY, TRUE);
             Box2Frame_SlidePartyLeft(syswk->app->bgWindowFrame);
         }
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
-        syswk->app->subSeq++;
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyFrameMove, BOX2_SEQUENCE_ITEM_PARTY_AWAY);
     case BOX2_ITEM_PARTY_AWAY_READY:
-        syswk->app->subSeq = BOX2_ITEM_PARTY_AWAY_CLOSE_PARTY;
+        syswk->app->subSequence = BOX2_ITEM_PARTY_AWAY_CLOSE_PARTY;
         Box2Obj_SetCursorAnim(syswk, BOX2_CURSOR_ANIM_READY);
         Box2Obj_SetToolButtons(syswk, BOX2_ACTOR_MENU_MODE, TRUE);
         Box2Obj_SetButtons(syswk, BOX2_BUTTON_ENABLED, BOX2_BUTTON_ENABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN);
         if (syswk->partyWasLeft == 0) {
-            pos = CursorMove_GetPos(syswk->app->cursorMove);
+            pos = CursorMove_GetPosition(syswk->app->cursorMove);
             if (pos >= BOX2_BOXLIST_POSITION) {
                 pos = 0;
             } else if (pos >= BOX2_PARTY_POSITION) {
@@ -5059,7 +5069,7 @@ static int Box2Sequence_ItemPartyAway(Box2SysWork *syswk) {
             u8 cur;
 
             pos = 0;
-            cur = CursorMove_GetPos(syswk->app->cursorMove);
+            cur = CursorMove_GetPosition(syswk->app->cursorMove);
             if (cur < BOX2_BOXLIST_POSITION && cur >= BOX2_PARTY_POSITION) {
                 pos = cur - BOX2_PARTY_POSITION;
             }
@@ -5087,12 +5097,12 @@ static int Box2Sequence_ItemDropKey(Box2SysWork *syswk) {
 
         FreeItemMoveWork(syswk);
         Box2Obj_SetIconBlend(syswk->app, syswk->pos, FALSE);
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->pos);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
         Box2Obj_SetButtons(syswk, BOX2_BUTTON_ENABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN);
         if (PML_ItemIsMail(syswk->app->getItem) == TRUE && setPosition != syswk->pos) {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
             Box2Bmp_PrintMailCantMove(syswk, BOX2_WINDOW_MESSAGE);
-            syswk->nextSeq = BOX2_SEQUENCE_ITEM_MAIL_CLOSE;
+            syswk->nextSequence = BOX2_SEQUENCE_ITEM_MAIL_CLOSE;
             return BOX2_SEQUENCE_TRGWAIT;
         }
         return BOX2_SEQUENCE_ITEM_PARTY_OUT_MAIN;
@@ -5109,7 +5119,7 @@ static int Box2Sequence_ItemDropKey(Box2SysWork *syswk) {
         Box2Obj_SetTrayPokemonIcon(syswk, syswk->tray, work->putPosition, syswk->app->pokemonIconId[work->putPosition]);
     }
     Box2Main_PokemonInfoPut(syswk, work->putPosition);
-    CursorMove_SetPos(syswk->app->cursorMove, work->putPosition);
+    CursorMove_SetPosition(syswk->app->cursorMove, work->putPosition);
 
     syswk->app->getItem = item;
     Box2Main_SetPokemonParam(syswk, syswk->pos, syswk->getTray, PKM_PARAM_ITEM, syswk->app->getItem);
@@ -5131,14 +5141,14 @@ static int Box2Sequence_ItemDropKey(Box2SysWork *syswk) {
     Box2Obj_SetAnim(syswk->app, BOX2_ACTOR_ITEM_ICON, 1);
     Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_ITEM_ICON, TRUE);
     Box2Obj_InitItemOutline(syswk->app);
-    GFL_SndSEPlay(SEQ_SE_SYS_39);
+    GFL_SoundSEPlay(SEQ_SE_SYS_39);
     return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionItemIconPutBack, BOX2_SEQUENCE_ITEM_DROP_TOUCH);
 }
 
 // The item arrangement: an item was dropped on a Pokémon by touch
 static int Box2Sequence_ItemDropTouch(Box2SysWork *syswk) {
     Box2ItemMoveWork *work;
-    u8 oldPos;
+    u8 oldPosition;
     u16 setPosition;
     u16 item;
     u8 pos;
@@ -5148,21 +5158,21 @@ static int Box2Sequence_ItemDropTouch(Box2SysWork *syswk) {
     }
     work = syswk->app->vfunk.work;
     Box2Obj_SetIconBlend(syswk->app, work->putPosition, FALSE);
-    oldPos = syswk->pos;
+    oldPosition = syswk->pos;
     setPosition = work->setPosition;
     syswk->pos = work->putPosition;
     FreeItemMoveWork(syswk);
     item = syswk->app->getItem;
     syswk->app->getItem = 0;
-    if (PML_ItemIsMail(item) == TRUE && setPosition != oldPos) {
-        GFL_SndSEPlay(SEQ_SE_BEEP);
+    if (PML_ItemIsMail(item) == TRUE && setPosition != oldPosition) {
+        GFL_SoundSEPlay(SEQ_SE_BEEP);
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Bmp_PrintMailCantMove(syswk, BOX2_WINDOW_MESSAGE);
-        syswk->nextSeq = BOX2_SEQUENCE_ITEM_MAIL_CLOSE;
+        syswk->nextSequence = BOX2_SEQUENCE_ITEM_MAIL_CLOSE;
         return BOX2_SEQUENCE_TRGWAIT;
     }
     Box2Obj_ShowCursor(syswk, TRUE);
-    pos = CursorMove_GetPos(syswk->app->cursorMove);
+    pos = CursorMove_GetPosition(syswk->app->cursorMove);
     if (pos < BOX2_BOXLIST_POSITION) {
         Box2Main_PokemonInfoPut(syswk, pos);
     }
@@ -5231,7 +5241,7 @@ static int Box2Sequence_ItemDropKeyPartyOut(Box2SysWork *syswk) {
     Box2Obj_SetAnim(syswk->app, BOX2_ACTOR_ITEM_ICON, 1);
     Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_ITEM_ICON, TRUE);
     Box2Obj_InitItemOutline(syswk->app);
-    GFL_SndSEPlay(SEQ_SE_SYS_39);
+    GFL_SoundSEPlay(SEQ_SE_SYS_39);
     return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionItemIconPutBack, BOX2_SEQUENCE_ITEM_DROP_TOUCH);
 }
 
@@ -5242,7 +5252,7 @@ static int Box2Sequence_ItemPartyMain(Box2SysWork *syswk) {
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) {
         res = Box2Sequence_NextMoveMode(syswk, BOX2_SEQUENCE_ITEM_PARTY_IN);
         if (syswk->moveMode == BOX2_MOVE_MODE_SINGLE && syswk->fromMenu == 0) {
-            u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+            u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
             if (pos < PARTY_SIZE) {
                 syswk->pos = pos + BOX2_PARTY_POSITION;
@@ -5258,18 +5268,18 @@ static int Box2Sequence_ItemPartyMain(Box2SysWork *syswk) {
         CursorMove_SetCursorVisible(syswk->app->cursorMove, FALSE);
         if (Box2Main_GetPokemonParam(syswk, res + BOX2_PARTY_POSITION, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) !=
             0) {
-            GFL_SndSEPlay(SEQ_SE_SYS_39);
+            GFL_SoundSEPlay(SEQ_SE_SYS_39);
             GFL_HIDGetTouchPressedPoint(&syswk->app->tpx, &syswk->app->tpy);
             Box2Main_PokemonInfoPut(syswk, res + BOX2_PARTY_POSITION);
             return Box2Sequence_ItemPartyTakeTouched(syswk, res + BOX2_PARTY_POSITION);
         }
         Box2Main_PokemonInfoOff(syswk);
         if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
-            Box2Ui_StartCursorMove(syswk->app, (u8)res, CursorMove_GetPos(syswk->app->cursorMove));
-            CursorMove_SetPos(syswk->app->cursorMove, res + BOX2_PARTY_POSITION);
+            Box2Ui_StartCursorMove(syswk->app, (u8)res, CursorMove_GetPosition(syswk->app->cursorMove));
+            CursorMove_SetPosition(syswk->app->cursorMove, res + BOX2_PARTY_POSITION);
             return Box2Sequence_ItemPartyMenuClose(syswk);
         }
-        CursorMove_SetPos(syswk->app->cursorMove, res);
+        CursorMove_SetPosition(syswk->app->cursorMove, res);
         Box2Ui_PlaceCursorActor(syswk, res);
         return BOX2_SEQUENCE_ITEM_PARTY_MAIN;
     }
@@ -5277,24 +5287,24 @@ static int Box2Sequence_ItemPartyMain(Box2SysWork *syswk) {
     res = Box2Ui_UpdateCursor8(syswk);
     switch (res) {
     case BOX2_ITEM_PARTY_INPUT_BOXES:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_PARTY_BUTTON,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ARRANGE_PARTY_AWAY));
     case BOX2_ITEM_PARTY_INPUT_CLOSE:
-        GFL_SndSEPlay(SEQ_SE_CLOSE1);
+        GFL_SoundSEPlay(SEQ_SE_CLOSE1);
         syswk->param->closed = TRUE;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_CLOSE_BUTTON, 8, BOX2_SEQUENCE_LEAVE_STATE);
     case BOX2_ITEM_PARTY_INPUT_BACK:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ARRANGE_PARTY_AWAY));
     case BOX2_ITEM_PARTY_INPUT_MOVE:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FOURTH,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_ITEM_PARTY_IN));
     case BOX2_ITEM_PARTY_INPUT_BAG:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         if (syswk->app->getItem == 0) {
             syswk->subProcReturn = BOX2_SUBRETURN_MENU_PARTY;
             syswk->currentReceivePosition = 10;
@@ -5306,10 +5316,10 @@ static int Box2Sequence_ItemPartyMain(Box2SysWork *syswk) {
     case BOX2_ITEM_PARTY_INPUT_CANCEL: {
         u8 pos;
 
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         pos = syswk->pos - BOX2_PARTY_POSITION;
-        Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPos(syswk->app->cursorMove));
-        CursorMove_SetPos(syswk->app->cursorMove, pos);
+        Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPosition(syswk->app->cursorMove));
+        CursorMove_SetPosition(syswk->app->cursorMove, pos);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST, BOX2_SEQUENCE_ITEM_PARTY_MENU_CLOSE);
     }
     case BOX2_ITEM_PARTY_INPUT_MENU_MODE:
@@ -5323,7 +5333,7 @@ static int Box2Sequence_ItemPartyMain(Box2SysWork *syswk) {
             syswk->moveMode = BOX2_MOVE_MODE_SINGLE;
             res = Box2Sequence_SetMoveMode(syswk, BOX2_SEQUENCE_ITEM_PARTY_IN);
             if (syswk->fromMenu == 0) {
-                u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+                u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
                 if (pos < PARTY_SIZE) {
                     syswk->pos = pos + BOX2_PARTY_POSITION;
@@ -5335,27 +5345,27 @@ static int Box2Sequence_ItemPartyMain(Box2SysWork *syswk) {
         }
         break;
     case CURSORMOVE_CURSOR_ON:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         break;
     case CURSORMOVE_CURSOR_MOVE: {
-        u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+        u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
         if (pos < PARTY_SIZE) {
             Box2Main_PokemonInfoPut(syswk, pos + BOX2_PARTY_POSITION);
         } else if (pos == BOX2_ITEM_PARTY_INPUT_BOXES) {
             Box2Main_PokemonInfoOff(syswk);
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return Box2Sequence_RunRequestedVFunction(syswk,
                                                   Box2Sequence_PokemonMoveEndTo(syswk, BOX2_SEQUENCE_ITEM_PARTY_MAIN));
     }
     case CURSORMOVE_CANCEL:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
             u8 pos = syswk->pos - BOX2_PARTY_POSITION;
 
-            Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPos(syswk->app->cursorMove));
-            CursorMove_SetPos(syswk->app->cursorMove, pos);
+            Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPosition(syswk->app->cursorMove));
+            CursorMove_SetPosition(syswk->app->cursorMove, pos);
             return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST, BOX2_SEQUENCE_ITEM_PARTY_MENU_CLOSE);
         }
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9,
@@ -5369,7 +5379,7 @@ static int Box2Sequence_ItemPartyMain(Box2SysWork *syswk) {
     default:
         if (Box2Main_GetPokemonParam(syswk, res + BOX2_PARTY_POSITION, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) !=
             0) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             return Box2Sequence_ItemPartyOpenMenu(syswk, res + BOX2_PARTY_POSITION);
         }
         break;
@@ -5395,7 +5405,7 @@ static int Box2Sequence_ItemPartyDrop(Box2SysWork *syswk) {
     if (syswk->app->getItem == 0) {
         FreeItemMoveWork(syswk);
         Box2Bmp_PrintItemMessage(syswk, BOX2_ITEM_MESSAGE_CAN_HOLD, BOX2_WINDOW_MESSAGE);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_ITEM_PARTY_INPUT_BAG);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_ITEM_PARTY_INPUT_BAG);
         syswk->app->oldCurPosition = BOX2_ITEM_PARTY_INPUT_BAG;
         Box2Ui_PlaceCursorActor(syswk, BOX2_ITEM_PARTY_INPUT_BAG);
         Box2Obj_ShowCursor(syswk, TRUE);
@@ -5405,14 +5415,14 @@ static int Box2Sequence_ItemPartyDrop(Box2SysWork *syswk) {
         u16 setPosition = work->setPosition;
 
         FreeItemMoveWork(syswk);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_ITEM_PARTY_INPUT_MOVE);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_ITEM_PARTY_INPUT_MOVE);
         syswk->app->oldCurPosition = BOX2_ITEM_PARTY_INPUT_MOVE;
         Box2Ui_PlaceCursorActor(syswk, BOX2_ITEM_PARTY_INPUT_MOVE);
         if (PML_ItemIsMail(syswk->app->getItem) == TRUE && setPosition != syswk->pos) {
             Box2Obj_SetIconBlend(syswk->app, syswk->pos, FALSE);
             Box2Bmp_PrintItemMessage(syswk, BOX2_ITEM_MESSAGE_MAIL_CANT_MOVE, BOX2_WINDOW_MESSAGE);
-            GFL_SndSEPlay(SEQ_SE_BEEP);
-            syswk->nextSeq = BOX2_SEQUENCE_OPEN_MENU;
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
+            syswk->nextSequence = BOX2_SEQUENCE_OPEN_MENU;
             return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_TRGWAIT);
         }
         Box2Bmp_PrintItemMessage(syswk, BOX2_ITEM_MESSAGE_SELECTED, BOX2_WINDOW_MESSAGE);
@@ -5421,15 +5431,15 @@ static int Box2Sequence_ItemPartyDrop(Box2SysWork *syswk) {
     }
     if (PML_ItemIsMail(syswk->app->getItem) == TRUE) {
         FreeItemMoveWork(syswk);
-        GFL_SndSEPlay(SEQ_SE_BEEP);
+        GFL_SoundSEPlay(SEQ_SE_BEEP);
         Box2Obj_SetIconBlend(syswk->app, syswk->pos, FALSE);
         Box2Bmp_PrintItemMessage(syswk, BOX2_ITEM_MESSAGE_MAIL_CANT_MOVE, BOX2_WINDOW_MESSAGE);
-        GFL_SndSEPlay(SEQ_SE_BEEP);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_ITEM_PARTY_INPUT_MOVE);
+        GFL_SoundSEPlay(SEQ_SE_BEEP);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_ITEM_PARTY_INPUT_MOVE);
         syswk->app->oldCurPosition = BOX2_ITEM_PARTY_INPUT_MOVE;
         Box2Ui_PlaceCursorActor(syswk, BOX2_ITEM_PARTY_INPUT_MOVE);
         Box2Obj_ShowCursor(syswk, TRUE);
-        syswk->nextSeq = BOX2_SEQUENCE_OPEN_MENU;
+        syswk->nextSequence = BOX2_SEQUENCE_OPEN_MENU;
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_TRGWAIT);
     }
     Box2Obj_SetIconBlend(syswk->app, work->putPosition, FALSE);
@@ -5472,13 +5482,13 @@ static int Box2Sequence_ItemPartySwap(Box2SysWork *syswk) {
         syswk->pos = work->putPosition;
         FreeItemMoveWork(syswk);
         Box2Frame_ShowBoxListButton(syswk->app);
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->pos - BOX2_PARTY_POSITION);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos - BOX2_PARTY_POSITION);
         syswk->app->oldCurPosition = syswk->pos - BOX2_PARTY_POSITION;
         Box2Main_PokemonInfoPut(syswk, syswk->pos);
         CursorMove_SetCursorVisible(syswk->app->cursorMove, TRUE);
         return BOX2_SEQUENCE_ITEM_PARTY_MAIN;
     }
-    GFL_SndSEPlay(SEQ_SE_SYS_39);
+    GFL_SoundSEPlay(SEQ_SE_SYS_39);
     Box2Obj_SetItemIcon(syswk->app, syswk->app->getItem);
     Box2Obj_SetItemIconAffine(syswk->app, TRUE);
     Box2Obj_SetAnim(syswk->app, BOX2_ACTOR_ITEM_ICON, 1);
@@ -5490,17 +5500,17 @@ static int Box2Sequence_ItemPartySwap(Box2SysWork *syswk) {
 
 // The item arrangement in the party: puts the item back where it was taken
 static int Box2Sequence_ItemPartyReturn(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_ITEM_PARTY_RETURN_HIDE_ICON:
-        GFL_SndSEPlay(SEQ_SE_SYS_40);
+        GFL_SoundSEPlay(SEQ_SE_SYS_40);
         Box2Obj_SetIconBlend(syswk->app, ((Box2ItemMoveWork *)syswk->app->vfunk.work)->putPosition, FALSE);
         Box2Obj_ShowPokemonOutline(syswk, FALSE);
         Box2Obj_SetItemIconAffine(syswk->app, TRUE);
         Box2Obj_SetAnim(syswk->app, BOX2_ACTOR_ITEM_ICON, 2);
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->pos - BOX2_PARTY_POSITION);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos - BOX2_PARTY_POSITION);
         syswk->app->oldCurPosition = syswk->pos - BOX2_PARTY_POSITION;
         FreeItemMoveWork(syswk);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         break;
     case BOX2_ITEM_PARTY_RETURN_WAIT_ICON_HIDE:
         if (Box2Obj_IsAnimActive(syswk->app, BOX2_ACTOR_ITEM_ICON) != TRUE) {
@@ -5523,72 +5533,72 @@ static int Box2Sequence_DreamWorldMain(Box2SysWork *syswk) {
         Box2Main_PokemonSelectOff(syswk);
         break;
     case BOX2_DREAM_WORLD_INPUT_SCROLL_LEFT:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Main_PokemonSelectOff(syswk);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_DREAM_WORLD_INPUT_TITLE);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_DREAM_WORLD_INPUT_TITLE);
         Box2Ui_PlaceCursorActor(syswk, BOX2_DREAM_WORLD_INPUT_TITLE);
         return Box2Sequence_ScrollTrayLeft(syswk, 0, BOX2_SEQUENCE_DREAM_WORLD_MAIN);
     case BOX2_DREAM_WORLD_INPUT_SCROLL_RIGHT:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Main_PokemonSelectOff(syswk);
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_DREAM_WORLD_INPUT_TITLE);
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_DREAM_WORLD_INPUT_TITLE);
         Box2Ui_PlaceCursorActor(syswk, BOX2_DREAM_WORLD_INPUT_TITLE);
         return Box2Sequence_ScrollTrayRight(syswk, 0, BOX2_SEQUENCE_DREAM_WORLD_MAIN);
     case BOX2_DREAM_WORLD_INPUT_BACK:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         syswk->param->closed = FALSE;
         syswk->param->tray = BOX2_GET_NONE;
         syswk->param->position = BOX2_GET_NONE;
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9, BOX2_SEQUENCE_ASK_CONTINUE);
     case BOX2_DREAM_WORLD_INPUT_TUCK_IN:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FIFTH,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_DREAM_WORLD_PICK));
     case BOX2_DREAM_WORLD_INPUT_CANCEL: {
         u8 pos;
 
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         pos = syswk->pos;
-        Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPos(syswk->app->cursorMove));
-        CursorMove_SetPos(syswk->app->cursorMove, pos);
+        Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPosition(syswk->app->cursorMove));
+        CursorMove_SetPosition(syswk->app->cursorMove, pos);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST, BOX2_SEQUENCE_DREAM_WORLD_MENU_CLOSE);
     }
     case CURSORMOVE_SCROLL_L:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_DREAM_WORLD_INPUT_TITLE) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_DREAM_WORLD_INPUT_TITLE) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             Box2Main_PokemonSelectOff(syswk);
             return Box2Sequence_ScrollTrayLeft(syswk, 0, BOX2_SEQUENCE_DREAM_WORLD_MAIN);
         }
         break;
     case CURSORMOVE_SCROLL_R:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_DREAM_WORLD_INPUT_TITLE) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_DREAM_WORLD_INPUT_TITLE) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             Box2Main_PokemonSelectOff(syswk);
             return Box2Sequence_ScrollTrayRight(syswk, 0, BOX2_SEQUENCE_DREAM_WORLD_MAIN);
         }
         break;
     case CURSORMOVE_CURSOR_ON:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         break;
     case CURSORMOVE_CURSOR_MOVE: {
-        u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+        u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
         if (pos < BOX2_PARTY_POSITION) {
             Box2Main_PokemonInfoPut(syswk, pos);
         } else if (pos != BOX2_DREAM_WORLD_INPUT_TUCK_IN && pos != BOX2_DREAM_WORLD_INPUT_CANCEL) {
             Box2Main_PokemonInfoOff(syswk);
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return Box2Sequence_RunRequestedVFunction(syswk,
                                                   Box2Sequence_PokemonMoveEndTo(syswk, BOX2_SEQUENCE_DREAM_WORLD_MAIN));
     }
     case CURSORMOVE_CANCEL:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
             u8 pos = syswk->pos;
 
-            Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPos(syswk->app->cursorMove));
-            CursorMove_SetPos(syswk->app->cursorMove, pos);
+            Box2Ui_StartCursorMove(syswk->app, pos, CursorMove_GetPosition(syswk->app->cursorMove));
+            CursorMove_SetPosition(syswk->app->cursorMove, pos);
             return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST, BOX2_SEQUENCE_DREAM_WORLD_MENU_CLOSE);
         }
         syswk->param->closed = FALSE;
@@ -5601,12 +5611,12 @@ static int Box2Sequence_DreamWorldMain(Box2SysWork *syswk) {
         break;
     default:
         if (Box2Main_GetPokemonParam(syswk, res, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) != 0) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             syswk->pos = res;
             Box2Bmp_OpenMenu(syswk, sDreamWorldMenu, 2);
             Box2Main_PokemonInfoPut(syswk, res);
             Box2Obj_PutPokemonOutline(syswk);
-            CursorMove_SetPos(syswk->app->cursorMove, BOX2_DREAM_WORLD_INPUT_TUCK_IN);
+            CursorMove_SetPosition(syswk->app->cursorMove, BOX2_DREAM_WORLD_INPUT_TUCK_IN);
             if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
                 return Box2Sequence_DreamWorldMenuOpened(syswk);
             }
@@ -5616,7 +5626,7 @@ static int Box2Sequence_DreamWorldMain(Box2SysWork *syswk) {
                 syswk, Box2Main_VFunctionCursorMoveFrame,
                 Box2Sequence_PokemonMoveEndTo(syswk, BOX2_SEQUENCE_DREAM_WORLD_MENU_OPENED));
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Main_PokemonInfoPut(syswk, res);
         if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
             Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
@@ -5638,27 +5648,27 @@ static int Box2Sequence_DreamWorldMenuOpened(Box2SysWork *syswk) {
 
 // Dream World mode: picks the Pokémon, unless it is an egg or can't be picked
 static int Box2Sequence_DreamWorldPick(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_DREAM_WORLD_PICK_CLOSE_MENU:
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionFrameMove, BOX2_SEQUENCE_DREAM_WORLD_PICK);
     case BOX2_DREAM_WORLD_PICK_CHECK_ELIGIBILITY:
         if (Box2Main_GetPokemonParam(syswk, syswk->pos, syswk->tray, PKM_PARAM_IS_EGG, NULL) != 0) {
             Box2Bmp_PrintDenyMessage(syswk, BOX2_MOVE_ERR_EGG, BOX2_WINDOW_MESSAGE);
-            syswk->nextSeq = BOX2_SEQUENCE_OPEN_MENU;
+            syswk->nextSequence = BOX2_SEQUENCE_OPEN_MENU;
             return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_TRGWAIT);
         }
         if (Box2Main_IsSpeciesSendable(syswk, syswk->pos) == FALSE) {
             Box2Bmp_PrintDenyMessage(syswk, BOX2_MOVE_ERR_NOT_SLEEPY, BOX2_WINDOW_MESSAGE_TALL);
-            syswk->nextSeq = BOX2_SEQUENCE_OPEN_MENU;
+            syswk->nextSequence = BOX2_SEQUENCE_OPEN_MENU;
             return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_TRGWAIT);
         }
         Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_TRAY, TRUE);
         Box2Obj_SetIconBlend(syswk->app, syswk->pos, FALSE);
         Box2Bmp_PrintTuckIn(syswk);
-        syswk->app->subSeq = BOX2_DREAM_WORLD_PICK_CLOSE_MENU;
+        syswk->app->subSequence = BOX2_DREAM_WORLD_PICK_CLOSE_MENU;
         return Box2Sequence_OpenYesNumber(syswk, BOX2_YESNO_TUCK_IN);
     }
     return BOX2_SEQUENCE_DREAM_WORLD_PICK;
@@ -5682,12 +5692,12 @@ static int Box2Sequence_CallPokemonStatus(Box2SysWork *syswk) {
 static int Box2Sequence_TakeItem(Box2SysWork *syswk) {
     u32 item;
 
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_TAKE_ITEM_CHECK_ITEM:
         if (syswk->param->mode == BOX2_MODE_BATTLE_BOX && syswk->param->battleBoxLocked == 1) {
             Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
             Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
-            syswk->app->subSeq = BOX2_TAKE_ITEM_BATTLE_BOX_LOCKED_ERROR;
+            syswk->app->subSequence = BOX2_TAKE_ITEM_BATTLE_BOX_LOCKED_ERROR;
             return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionFrameMove, BOX2_SEQUENCE_TAKE_ITEM);
         }
         if (Box2Main_GetPokemonParam(syswk, syswk->pos, syswk->tray, PKM_PARAM_IS_EGG, NULL) == 0) {
@@ -5700,7 +5710,7 @@ static int Box2Sequence_TakeItem(Box2SysWork *syswk) {
             Box2Obj_ShowScrollArrows(syswk->app, FALSE);
             if (PML_ItemIsMail(item) == TRUE) {
                 Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
-                syswk->app->subSeq = BOX2_TAKE_ITEM_MAIL_ERROR;
+                syswk->app->subSequence = BOX2_TAKE_ITEM_MAIL_ERROR;
                 return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionFrameMove, BOX2_SEQUENCE_TAKE_ITEM);
             }
             if (syswk->pos < BOX2_PARTY_POSITION) {
@@ -5719,22 +5729,22 @@ static int Box2Sequence_TakeItem(Box2SysWork *syswk) {
         }
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
         Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
-        syswk->app->subSeq = BOX2_TAKE_ITEM_EGG_ERROR;
+        syswk->app->subSequence = BOX2_TAKE_ITEM_EGG_ERROR;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionFrameMove, BOX2_SEQUENCE_TAKE_ITEM);
     case BOX2_TAKE_ITEM_MAIL_ERROR:
-        GFL_SndSEPlay(SEQ_SE_BEEP);
+        GFL_SoundSEPlay(SEQ_SE_BEEP);
         Box2Bmp_PrintMailCantTake(syswk, BOX2_WINDOW_MESSAGE);
-        syswk->nextSeq = BOX2_SEQUENCE_OPEN_MENU;
+        syswk->nextSequence = BOX2_SEQUENCE_OPEN_MENU;
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_TRGWAIT);
     case BOX2_TAKE_ITEM_EGG_ERROR:
-        GFL_SndSEPlay(SEQ_SE_BEEP);
+        GFL_SoundSEPlay(SEQ_SE_BEEP);
         Box2Bmp_PrintItemMessage(syswk, BOX2_ITEM_MESSAGE_EGG_CANT_HOLD, BOX2_WINDOW_MESSAGE);
-        syswk->nextSeq = BOX2_SEQUENCE_OPEN_MENU;
+        syswk->nextSequence = BOX2_SEQUENCE_OPEN_MENU;
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_TRGWAIT);
     case BOX2_TAKE_ITEM_BATTLE_BOX_LOCKED_ERROR:
-        GFL_SndSEPlay(SEQ_SE_BEEP);
+        GFL_SoundSEPlay(SEQ_SE_BEEP);
         Box2Bmp_PrintBattleBoxLocked(syswk, TRUE);
-        syswk->nextSeq = BOX2_SEQUENCE_SUB_PROC_RETURN;
+        syswk->nextSequence = BOX2_SEQUENCE_SUB_PROC_RETURN;
         return BOX2_SEQUENCE_TRGWAIT;
     }
     return BOX2_SEQUENCE_TAKE_ITEM;
@@ -5853,30 +5863,30 @@ static int Box2Sequence_BoxSearchReturn(Box2SysWork *syswk) {
 static int Box2Sequence_GivenItemMessage(Box2SysWork *syswk) {
     Box2Bmp_PrintGiveItem(syswk, syswk->subRet, BOX2_WINDOW_MESSAGE);
     if (syswk->param->mode == BOX2_MODE_MOVE_ITEMS) {
-        syswk->nextSeq = BOX2_SEQUENCE_ITEM_HIDE_ICON;
+        syswk->nextSequence = BOX2_SEQUENCE_ITEM_HIDE_ICON;
     } else {
-        syswk->nextSeq = BOX2_SEQUENCE_OPEN_MENU;
+        syswk->nextSequence = BOX2_SEQUENCE_OPEN_MENU;
     }
     return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_TRGWAIT);
 }
 
 // Opens the markings
 static int Box2Sequence_MarkingOpen(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_OPEN_MARKINGS_CLOSE_MENU:
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
         Box2Obj_SetToolButtons(syswk, BOX2_ACTOR_MENU_MODE, FALSE);
         Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
         Box2Main_PutMessageFrame(syswk);
         Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionFrameMove, BOX2_SEQUENCE_MARKING_OPEN);
     case BOX2_OPEN_MARKINGS_OPEN_MARKINGS:
         syswk->app->markings = Box2Main_GetPokemonParam(syswk, syswk->pos, syswk->tray, PKM_PARAM_MARKINGS, NULL);
         Box2Main_MarkingPutMain(syswk, syswk->app->markings);
         Box2Frame_SlideMarkingIn(syswk->app->bgWindowFrame);
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
-        syswk->app->subSeq++;
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionMarkingFrameMove, BOX2_SEQUENCE_MARKING_OPEN);
     case BOX2_OPEN_MARKINGS_READY:
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MARKINGS, 0);
@@ -5894,27 +5904,27 @@ static int Box2Sequence_MarkingOpen(Box2SysWork *syswk) {
 static int Box2Sequence_MarkingMain(Box2SysWork *syswk) {
     switch (CursorMove_Update(syswk->app->cursorMove)) {
     case 0:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         ToggleMark(syswk, 0);
         break;
     case 1:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         ToggleMark(syswk, 1);
         break;
     case 2:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         ToggleMark(syswk, 2);
         break;
     case 3:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         ToggleMark(syswk, 3);
         break;
     case 4:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         ToggleMark(syswk, 4);
         break;
     case 5:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         ToggleMark(syswk, 5);
         break;
     case BOX2_MARKINGS_INPUT_CONFIRM: {
@@ -5923,20 +5933,20 @@ static int Box2Sequence_MarkingMain(Box2SysWork *syswk) {
         Box2Main_SetPokemonParam(syswk, syswk->pos, syswk->tray, PKM_PARAM_MARKINGS, mark);
         Box2Main_MarkingPutSub(syswk, mark);
         Box2Obj_UpdatePokemonIconPalette(syswk, syswk->tray, syswk->pos);
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimMarkButton(syswk, 0, BOX2_SEQUENCE_MARKING_CLOSE);
     }
     case BOX2_MARKINGS_INPUT_CANCEL:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return Box2Sequence_AnimMarkButton(syswk, 1, BOX2_SEQUENCE_MARKING_CLOSE);
     case CURSORMOVE_CANCEL:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return Box2Sequence_AnimMarkButton(syswk, 1, BOX2_SEQUENCE_MARKING_CLOSE);
     case CURSORMOVE_CURSOR_MOVE:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return Box2Sequence_RunRequestedVFunction(syswk, BOX2_SEQUENCE_MARKING_CURSOR_MOVE_END);
     case CURSORMOVE_CURSOR_ON:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         break;
     }
     return BOX2_SEQUENCE_MARKING_MAIN;
@@ -5970,7 +5980,7 @@ static int Box2Sequence_MarkingClose(Box2SysWork *syswk) {
     }
     Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_PARTY_AND_HELD, FALSE);
     Box2Frame_SlideMarkingOut(syswk->app->bgWindowFrame);
-    GFL_SndSEPlay(SEQ_SE_SYS_42);
+    GFL_SoundSEPlay(SEQ_SE_SYS_42);
     return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionMarkingFrameMove,
                                      Box2Sequence_Goto(syswk, BOX2_SEQUENCE_OPEN_MENU));
 }
@@ -5987,33 +5997,33 @@ static int Box2Sequence_ReleaseCheck(Box2SysWork *syswk) {
     u8 form;
     u32 msg;
 
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_RELEASE_CHECK_CLOSE_MENU:
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
         Box2Obj_SetToolButtons(syswk, BOX2_ACTOR_MENU_MODE, FALSE);
         Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionFrameMove, BOX2_SEQUENCE_RELEASE_CHECK);
     case BOX2_RELEASE_CHECK_CHECK_ELIGIBILITY:
         if (syswk->pos >= BOX2_PARTY_POSITION) {
-            u32 partyPos;
+            u32 partyPosition;
 
             Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_PARTY_AND_HELD, TRUE);
             Box2Obj_SetIconBlend(syswk->app, syswk->pos, FALSE);
-            partyPos = syswk->pos - BOX2_PARTY_POSITION;
-            if (Box2Main_BattlePokemonCheck(syswk, partyPos) == FALSE) {
-                GFL_SndSEPlay(SEQ_SE_BEEP);
+            partyPosition = syswk->pos - BOX2_PARTY_POSITION;
+            if (Box2Main_BattlePokemonCheck(syswk, partyPosition) == FALSE) {
+                GFL_SoundSEPlay(SEQ_SE_BEEP);
                 Box2Bmp_PrintReleaseMessage(syswk, BOX2_RELEASE_MESSAGE_LAST_POKEMON, BOX2_WINDOW_MESSAGE);
                 syswk->app->iconsDimmed = 1;
-                syswk->nextSeq = BOX2_SEQUENCE_OPEN_MENU;
+                syswk->nextSequence = BOX2_SEQUENCE_OPEN_MENU;
                 return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_TRGWAIT);
             }
-            if (PML_ItemIsMail(PokeParty_GetParam(PokeParty_GetPkm(syswk->param->party, partyPos), PKM_PARAM_ITEM,
-                                                  NULL)) == TRUE) {
-                GFL_SndSEPlay(SEQ_SE_BEEP);
+            if (PML_ItemIsMail(PokemonParty_GetParam(PokemonParty_GetPkm(syswk->param->party, partyPosition),
+                                                     PKM_PARAM_ITEM, NULL)) == TRUE) {
+                GFL_SoundSEPlay(SEQ_SE_BEEP);
                 Box2Bmp_PrintPokemonMoveMessage(syswk, 0, BOX2_POKEMOVE_MESSAGE_REMOVE_MAIL, BOX2_WINDOW_MESSAGE);
                 syswk->app->iconsDimmed = 1;
-                syswk->nextSeq = BOX2_SEQUENCE_OPEN_MENU;
+                syswk->nextSequence = BOX2_SEQUENCE_OPEN_MENU;
                 return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_TRGWAIT);
             }
         } else {
@@ -6031,10 +6041,10 @@ static int Box2Sequence_ReleaseCheck(Box2SysWork *syswk) {
             msg = BOX2_RELEASE_MESSAGE_FUSED_KYUREM;
         }
         if (msg != BOX2_RELEASE_MESSAGE_NONE) {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
             Box2Bmp_PrintReleaseMessage(syswk, msg, BOX2_WINDOW_MESSAGE);
             syswk->app->iconsDimmed = 1;
-            syswk->nextSeq = BOX2_SEQUENCE_OPEN_MENU;
+            syswk->nextSequence = BOX2_SEQUENCE_OPEN_MENU;
             return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_TRGWAIT);
         }
         Box2Bmp_PrintReleaseMessage(syswk, BOX2_RELEASE_MESSAGE_ASK, BOX2_WINDOW_MESSAGE);
@@ -6059,16 +6069,16 @@ static int Box2Sequence_ReleaseCheckMoves(Box2SysWork *syswk) {
 
 // Releasing: says goodbye and removes the Pokémon
 static int Box2Sequence_ReleaseDo(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_RELEASE_POKEMON_PRINT_RELEASED:
         Box2Bmp_PrintReleaseMessage(syswk, BOX2_RELEASE_MESSAGE_RELEASED, BOX2_WINDOW_MESSAGE);
-        syswk->nextSeq = BOX2_SEQUENCE_RELEASE_DO;
-        syswk->app->subSeq++;
+        syswk->nextSequence = BOX2_SEQUENCE_RELEASE_DO;
+        syswk->app->subSequence++;
         return BOX2_SEQUENCE_TRGWAIT;
     case BOX2_RELEASE_POKEMON_PRINT_BYE:
         Box2Bmp_PrintReleaseMessage(syswk, BOX2_RELEASE_MESSAGE_BYE_BYE, BOX2_WINDOW_MESSAGE);
-        syswk->nextSeq = BOX2_SEQUENCE_RELEASE_DO;
-        syswk->app->subSeq++;
+        syswk->nextSequence = BOX2_SEQUENCE_RELEASE_DO;
+        syswk->app->subSequence++;
         return BOX2_SEQUENCE_TRGWAIT;
     case BOX2_RELEASE_POKEMON_CLEAR_POKEMON:
         Box2Main_ClearPokemonData(syswk, syswk->tray, syswk->pos);
@@ -6079,31 +6089,31 @@ static int Box2Sequence_ReleaseDo(Box2SysWork *syswk) {
             Box2Obj_MakeTrayIconChar(syswk, syswk->tray);
             Box2Obj_RefreshTrayIcon(syswk, syswk->tray);
             if (syswk->param->mode == BOX2_MODE_WITHDRAW) {
-                syswk->nextSeq = BOX2_SEQUENCE_WITHDRAW_MAIN;
+                syswk->nextSequence = BOX2_SEQUENCE_WITHDRAW_MAIN;
             } else {
-                syswk->nextSeq = BOX2_SEQUENCE_ARRANGE_MAIN;
+                syswk->nextSequence = BOX2_SEQUENCE_ARRANGE_MAIN;
                 Box2Frame_ShowPartyButton(syswk->app);
             }
-            CursorMove_SetPos(syswk->app->cursorMove, syswk->pos);
+            CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
             Box2Ui_PlaceCursorActor(syswk, syswk->pos);
             Box2Obj_ShowCursor(syswk, TRUE);
             Box2Obj_ShowScrollArrows(syswk->app, TRUE);
             Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_TRAY, FALSE);
             Box2Obj_SetToolButtons(syswk, BOX2_ACTOR_MENU_MODE, TRUE);
             syswk->pos = BOX2_GET_NONE;
-            syswk->app->subSeq = BOX2_RELEASE_POKEMON_PRINT_RELEASED;
-            return syswk->nextSeq;
+            syswk->app->subSequence = BOX2_RELEASE_POKEMON_PRINT_RELEASED;
+            return syswk->nextSequence;
         }
         AllocPokemonMoveWork(syswk);
         syswk->iconPositionMode = BOX2_ICON_POSITION_PARTY_LEFT;
         Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_PARTY_AND_HELD, FALSE);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPartyPokemonFreeSort, BOX2_SEQUENCE_RELEASE_DO);
     case BOX2_RELEASE_POKEMON_FINISH_PARTY_SORT:
-        syswk->app->subSeq = BOX2_RELEASE_POKEMON_PRINT_RELEASED;
+        syswk->app->subSequence = BOX2_RELEASE_POKEMON_PRINT_RELEASED;
         FreePokemonMoveWork(syswk);
         Box2Main_PokemonInfoPut(syswk, syswk->pos);
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->pos - BOX2_PARTY_POSITION);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos - BOX2_PARTY_POSITION);
         Box2Ui_PlaceCursorActor(syswk, syswk->pos - BOX2_PARTY_POSITION);
         Box2Obj_ShowCursor(syswk, TRUE);
         syswk->pos = BOX2_GET_NONE;
@@ -6119,25 +6129,25 @@ static int Box2Sequence_ReleaseDo(Box2SysWork *syswk) {
 
 // Releasing: says the Pokémon's move can't be lost, and puts it back
 static int Box2Sequence_ReleaseMoveLocked(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_RELEASE_BLOCKED_RESTORE_SIZE:
         if (Box2PokemonFree_Grow(syswk->app->subWork) == FALSE) {
             Box2PokemonFree_ResetActor(syswk->app->subWork);
             Box2Main_PokemonFreeExit(syswk);
             Box2Obj_PutPokemonOutline(syswk);
             Box2Bmp_PrintReleaseMessage(syswk, BOX2_RELEASE_MESSAGE_CAME_BACK, BOX2_WINDOW_MESSAGE);
-            syswk->nextSeq = BOX2_SEQUENCE_RELEASE_MOVE_LOCKED;
-            syswk->app->subSeq++;
+            syswk->nextSequence = BOX2_SEQUENCE_RELEASE_MOVE_LOCKED;
+            syswk->app->subSequence++;
             return BOX2_SEQUENCE_TRGWAIT;
         }
         break;
     case BOX2_RELEASE_BLOCKED_EXPLAIN_BLOCK:
         Box2Bmp_PrintReleaseMessage(syswk, BOX2_RELEASE_MESSAGE_WORRIED, BOX2_WINDOW_MESSAGE);
-        syswk->nextSeq = BOX2_SEQUENCE_RELEASE_MOVE_LOCKED;
-        syswk->app->subSeq++;
+        syswk->nextSequence = BOX2_SEQUENCE_RELEASE_MOVE_LOCKED;
+        syswk->app->subSequence++;
         return BOX2_SEQUENCE_TRGWAIT;
     case BOX2_RELEASE_BLOCKED_RETURN_TO_MENU:
-        syswk->app->subSeq = BOX2_RELEASE_BLOCKED_RESTORE_SIZE;
+        syswk->app->subSequence = BOX2_RELEASE_BLOCKED_RESTORE_SIZE;
         return Box2Sequence_NoRelease(syswk);
     }
     return BOX2_SEQUENCE_RELEASE_MOVE_LOCKED;
@@ -6145,9 +6155,9 @@ static int Box2Sequence_ReleaseMoveLocked(Box2SysWork *syswk) {
 
 // Opens the box menu
 static int Box2Sequence_BoxMenuOpen(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_OPEN_BOX_MENU_CLOSE_OLD_MENU:
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
         Box2Obj_SetToolButtons(syswk, BOX2_ACTOR_MENU_MODE, FALSE);
         Box2Obj_ShowScrollArrows(syswk->app, FALSE);
@@ -6175,10 +6185,10 @@ static int Box2Sequence_BoxMenuOpen(Box2SysWork *syswk) {
     case BOX2_OPEN_BOX_MENU_OPEN_MENU:
         Box2Bmp_OpenMenu(syswk, sBoxMenu, 4);
         Box2Frame_SlideMenuIn(syswk->app->bgWindowFrame);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionFrameMove, BOX2_SEQUENCE_BOX_MENU_OPEN);
     case BOX2_OPEN_BOX_MENU_READY:
-        syswk->app->subSeq = BOX2_OPEN_BOX_MENU_CLOSE_OLD_MENU;
+        syswk->app->subSequence = BOX2_OPEN_BOX_MENU_CLOSE_OLD_MENU;
         Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_TRAY, TRUE);
         Box2Bmp_PrintPrompt(syswk, BOX2_PROMPT_WHAT_TO_DO, BOX2_WINDOW_MESSAGE);
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_BOX_MENU, BOX2_BOX_MENU_INPUT_SWITCH_BOX);
@@ -6193,27 +6203,27 @@ static int Box2Sequence_BoxMenuOpen(Box2SysWork *syswk) {
 static int Box2Sequence_BoxMenuMain(Box2SysWork *syswk) {
     switch (CursorMove_Update(syswk->app->cursorMove)) {
     case BOX2_BOX_MENU_INPUT_SWITCH_BOX:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_THIRD,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_BOX_JUMP_OPEN));
     case BOX2_BOX_MENU_INPUT_WALLPAPER:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         syswk->app->wallpaperTheme = BOX2_WALLPAPER_THEME_MENU;
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FOURTH,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_WALLPAPER_MENU_OPEN));
     case BOX2_BOX_MENU_INPUT_NAME:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FIFTH, BOX2_SEQUENCE_CALL_NAME_INPUT);
     case BOX2_BOX_MENU_INPUT_CANCEL:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_BOX_MENU_CLOSE));
     case CURSORMOVE_CANCEL:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_BOX_MENU_CLOSE));
     case CURSORMOVE_CURSOR_MOVE:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return Box2Sequence_RunRequestedVFunction(syswk,
                                                   Box2Sequence_PokemonMoveEndTo(syswk, BOX2_SEQUENCE_BOX_MENU_MAIN));
     }
@@ -6222,7 +6232,7 @@ static int Box2Sequence_BoxMenuMain(Box2SysWork *syswk) {
 
 // Closes the box menu
 static int Box2Sequence_BoxMenuClose(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_CLOSE_BOX_MENU_CLOSE_MENU:
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
@@ -6234,10 +6244,10 @@ static int Box2Sequence_BoxMenuClose(Box2SysWork *syswk) {
             Box2Obj_SetButtons(syswk, BOX2_BUTTON_ENABLED, BOX2_BUTTON_ENABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN);
         }
         Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionFrameMove, BOX2_SEQUENCE_BOX_MENU_CLOSE);
     case BOX2_CLOSE_BOX_MENU_RESTORE_CURSOR:
-        syswk->app->subSeq = BOX2_CLOSE_BOX_MENU_CLOSE_MENU;
+        syswk->app->subSequence = BOX2_CLOSE_BOX_MENU_CLOSE_MENU;
         Box2Obj_ShowScrollArrows(syswk->app, TRUE);
         Box2Obj_SetToolButtons(syswk, BOX2_ACTOR_MENU_MODE, TRUE);
         if (syswk->param->mode == BOX2_MODE_MOVE_POKEMON) {
@@ -6269,24 +6279,24 @@ static int Box2Sequence_BoxMenuClose(Box2SysWork *syswk) {
 
 // Opens the box jump
 static int Box2Sequence_BoxJumpOpen(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_OPEN_BOX_JUMP_CLOSE_MENU:
         syswk->app->boxJumpOpen = 1;
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
         Box2Main_PutMessageFrame(syswk);
         Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionFrameMove, BOX2_SEQUENCE_BOX_JUMP_OPEN);
     case BOX2_OPEN_BOX_JUMP_OPEN_BOX_LIST:
         if (Box2Frame_IsBoxListIn(syswk->app->bgWindowFrame) == FALSE) {
             syswk->trayScroll = syswk->tray;
         }
-        syswk->app->subSeq++;
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
+        syswk->app->subSequence++;
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
         return Box2Sequence_MovePartyFrame(syswk, BOX2_SEQUENCE_BOX_JUMP_OPEN);
     case BOX2_OPEN_BOX_JUMP_READY:
-        syswk->app->subSeq = BOX2_OPEN_BOX_JUMP_CLOSE_MENU;
+        syswk->app->subSequence = BOX2_OPEN_BOX_JUMP_CLOSE_MENU;
         Box2Obj_ShowBoxNameFrame(syswk, 0, TRUE);
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_BOX_JUMP, BOX2_BOX_JUMP_INPUT_BOX_ROW_FIRST);
         syswk->app->oldCurPosition = 1;
@@ -6304,7 +6314,7 @@ static int Box2Sequence_BoxJumpMain(Box2SysWork *syswk) {
 
     if (Box2Ui_GetBoxListScrollTouch(&x, &y) == TRUE) {
         syswk->app->tpy = y;
-        syswk->nextSeq = BOX2_SEQUENCE_BOX_JUMP_MAIN;
+        syswk->nextSequence = BOX2_SEQUENCE_BOX_JUMP_MAIN;
         AllocBoxListDragWork(syswk);
         CursorMove_SetCursorVisible(syswk->app->cursorMove, FALSE);
         return BOX2_SEQUENCE_BOX_LIST_SCROLL_TOUCH;
@@ -6313,11 +6323,11 @@ static int Box2Sequence_BoxJumpMain(Box2SysWork *syswk) {
     res = CursorMove_Update(syswk->app->cursorMove);
     switch (res) {
     case BOX2_BOX_JUMP_INPUT_SCROLL_UP:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Main_StartBoxListScroll(syswk, -1);
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionBoxJumpScrollPrevious, BOX2_SEQUENCE_BOX_JUMP_MAIN);
     case BOX2_BOX_JUMP_INPUT_SCROLL_DOWN:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Main_StartBoxListScroll(syswk, 1);
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionBoxJumpScrollNext, BOX2_SEQUENCE_BOX_JUMP_MAIN);
     case BOX2_BOX_JUMP_INPUT_BOX_ROW_FIRST:
@@ -6332,29 +6342,29 @@ static int Box2Sequence_BoxJumpMain(Box2SysWork *syswk) {
             Box2Obj_ShowBoxNameFrame(syswk, 0, FALSE);
             return Box2Sequence_ScrollToPickedBox(syswk, BOX2_SEQUENCE_BOX_JUMP_RETURN);
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         Box2Obj_ShowBoxNameFrame(syswk, res - 1, TRUE);
         break;
     case BOX2_BOX_JUMP_INPUT_BACK:
     case CURSORMOVE_CANCEL:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return Box2Sequence_AnimActorButton(syswk, BOX2_ACTOR_BACK_BUTTON, 9,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_BOX_JUMP_CLOSE));
     case CURSORMOVE_CURSOR_MOVE:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return Box2Sequence_RunRequestedVFunction(syswk,
                                                   Box2Sequence_PokemonMoveEndTo(syswk, BOX2_SEQUENCE_BOX_JUMP_MAIN));
     case CURSORMOVE_SCROLL_U:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_BOX_JUMP_INPUT_BOX_ROW_FIRST) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_BOX_JUMP_INPUT_BOX_ROW_FIRST) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             Box2Main_StartBoxListScroll(syswk, -1);
             return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionBoxJumpScrollPrevious,
                                              BOX2_SEQUENCE_BOX_JUMP_MAIN);
         }
         break;
     case CURSORMOVE_SCROLL_D:
-        if (CursorMove_GetPos(syswk->app->cursorMove) == BOX2_BOX_JUMP_INPUT_BOX_ROW_LAST) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+        if (CursorMove_GetPosition(syswk->app->cursorMove) == BOX2_BOX_JUMP_INPUT_BOX_ROW_LAST) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             Box2Main_StartBoxListScroll(syswk, 1);
             return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionBoxJumpScrollNext, BOX2_SEQUENCE_BOX_JUMP_MAIN);
         }
@@ -6365,18 +6375,18 @@ static int Box2Sequence_BoxJumpMain(Box2SysWork *syswk) {
 
 // Closes the box jump
 static int Box2Sequence_BoxJumpClose(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_CLOSE_BOX_JUMP_CLOSE_BOX_LIST:
         syswk->app->boxJumpOpen = 0;
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE_TALL_NARROW);
         Box2Main_PutMessageFrame(syswk);
         Box2Obj_ShowBoxNameFrame(syswk, 0, FALSE);
-        GFL_SndSEPlay(SEQ_SE_SYS_42);
-        syswk->app->subSeq++;
+        GFL_SoundSEPlay(SEQ_SE_SYS_42);
+        syswk->app->subSequence++;
         return Box2Sequence_MovePartyFrameTo(syswk, BOX2_SEQUENCE_BOX_JUMP_CLOSE);
     case BOX2_CLOSE_BOX_JUMP_RESTORE_CURSOR:
-        syswk->app->subSeq = BOX2_CLOSE_BOX_JUMP_CLOSE_BOX_LIST;
+        syswk->app->subSequence = BOX2_CLOSE_BOX_JUMP_CLOSE_BOX_LIST;
         Box2Obj_ShowScrollArrows(syswk->app, TRUE);
         if (syswk->param->mode == BOX2_MODE_MOVE_POKEMON || syswk->param->mode == BOX2_MODE_BATTLE_BOX) {
             Box2Obj_SetButtons(syswk, BOX2_BUTTON_ENABLED, BOX2_BUTTON_ENABLED, BOX2_BUTTON_HIDDEN,
@@ -6414,7 +6424,7 @@ static int Box2Sequence_BoxJumpClose(Box2SysWork *syswk) {
 
 // The box jump: back from showing a box
 static int Box2Sequence_BoxJumpReturn(Box2SysWork *syswk) {
-    Box2Obj_ShowBoxNameFrame(syswk, CursorMove_GetPos(syswk->app->cursorMove) - 1, TRUE);
+    Box2Obj_ShowBoxNameFrame(syswk, CursorMove_GetPosition(syswk->app->cursorMove) - 1, TRUE);
     return BOX2_SEQUENCE_BOX_JUMP_MAIN;
 }
 
@@ -6422,13 +6432,13 @@ static int Box2Sequence_BoxJumpReturn(Box2SysWork *syswk) {
 static int Box2Sequence_WallpaperMenuOpen(Box2SysWork *syswk) {
     u32 all;
 
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_OPEN_WALLPAPER_MENU_CLOSE_OLD_MENU:
         Box2Obj_ShowCursor(syswk, FALSE);
         Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
         Box2Main_PutMessageFrame(syswk);
         Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionFrameMove, BOX2_SEQUENCE_WALLPAPER_MENU_OPEN);
     case BOX2_OPEN_WALLPAPER_MENU_OPEN_MENU:
         if (syswk->app->wallpaperTheme == BOX2_WALLPAPER_THEME_MENU) {
@@ -6455,10 +6465,10 @@ static int Box2Sequence_WallpaperMenuOpen(Box2SysWork *syswk) {
             Box2Bmp_OpenMenu(syswk, sSpecialMenu2, 6);
         }
         Box2Frame_SlideMenuIn(syswk->app->bgWindowFrame);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionFrameMove, BOX2_SEQUENCE_WALLPAPER_MENU_OPEN);
     case BOX2_OPEN_WALLPAPER_MENU_READY:
-        syswk->app->subSeq = BOX2_OPEN_WALLPAPER_MENU_CLOSE_OLD_MENU;
+        syswk->app->subSequence = BOX2_OPEN_WALLPAPER_MENU_CLOSE_OLD_MENU;
         if (syswk->app->wallpaperTheme == BOX2_WALLPAPER_THEME_MENU) {
             Box2Bmp_PrintPrompt(syswk, BOX2_PROMPT_THEME, BOX2_WINDOW_MESSAGE);
         } else {
@@ -6478,7 +6488,7 @@ static int Box2Sequence_WallpaperMenuOpen(Box2SysWork *syswk) {
         }
         if (all == TRUE) {
             Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_WALLPAPER_MENU, 1);
-            CursorMove_DisablePos(syswk->app->cursorMove, 0);
+            CursorMove_DisablePosition(syswk->app->cursorMove, 0);
         } else {
             Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_WALLPAPER_MENU, 0);
         }
@@ -6491,7 +6501,7 @@ static int Box2Sequence_WallpaperMenuOpen(Box2SysWork *syswk) {
 static int Box2Sequence_WallpaperMenuMain(Box2SysWork *syswk) {
     switch (CursorMove_Update(syswk->app->cursorMove)) {
     case 0:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         if (syswk->app->wallpaperTheme == BOX2_WALLPAPER_THEME_MENU) {
             syswk->app->wallpaperTheme = BOX2_WALLPAPER_SPECIAL_1;
             return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FIRST,
@@ -6499,7 +6509,7 @@ static int Box2Sequence_WallpaperMenuMain(Box2SysWork *syswk) {
         }
         return Box2Sequence_PickWallpaper(syswk, 0);
     case 1:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         if (syswk->app->wallpaperTheme == BOX2_WALLPAPER_THEME_MENU) {
             syswk->app->wallpaperTheme = BOX2_WALLPAPER_SCENERY_1;
             return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_SECOND,
@@ -6507,7 +6517,7 @@ static int Box2Sequence_WallpaperMenuMain(Box2SysWork *syswk) {
         }
         return Box2Sequence_PickWallpaper(syswk, 1);
     case 2:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         if (syswk->app->wallpaperTheme == BOX2_WALLPAPER_THEME_MENU) {
             syswk->app->wallpaperTheme = BOX2_WALLPAPER_SCENERY_2;
             return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_THIRD,
@@ -6515,7 +6525,7 @@ static int Box2Sequence_WallpaperMenuMain(Box2SysWork *syswk) {
         }
         return Box2Sequence_PickWallpaper(syswk, 2);
     case 3:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         if (syswk->app->wallpaperTheme == BOX2_WALLPAPER_THEME_MENU) {
             syswk->app->wallpaperTheme = BOX2_WALLPAPER_SCENERY_3;
             return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FOURTH,
@@ -6523,7 +6533,7 @@ static int Box2Sequence_WallpaperMenuMain(Box2SysWork *syswk) {
         }
         return Box2Sequence_PickWallpaper(syswk, 3);
     case 4:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         if (syswk->app->wallpaperTheme == BOX2_WALLPAPER_THEME_MENU) {
             syswk->app->wallpaperTheme = BOX2_WALLPAPER_MISC;
             return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_FIFTH,
@@ -6542,7 +6552,7 @@ static int Box2Sequence_WallpaperMenuMain(Box2SysWork *syswk) {
         }
         return Box2Sequence_PickWallpaper(syswk, 4);
     case BOX2_WALLPAPER_MENU_INPUT_BACK:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         if (syswk->app->wallpaperTheme == BOX2_WALLPAPER_THEME_MENU) {
             return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST,
                                                 Box2Sequence_Goto(syswk, BOX2_SEQUENCE_BOX_MENU_CLOSE));
@@ -6551,7 +6561,7 @@ static int Box2Sequence_WallpaperMenuMain(Box2SysWork *syswk) {
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_WALLPAPER_MENU_OPEN));
     case CURSORMOVE_CANCEL:
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         if (syswk->app->wallpaperTheme == BOX2_WALLPAPER_THEME_MENU) {
             return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST,
                                                 Box2Sequence_Goto(syswk, BOX2_SEQUENCE_BOX_MENU_CLOSE));
@@ -6560,7 +6570,7 @@ static int Box2Sequence_WallpaperMenuMain(Box2SysWork *syswk) {
         return Box2Sequence_AnimFrameButton(syswk, BOX2_FRAME_MENU_LAST,
                                             Box2Sequence_Goto(syswk, BOX2_SEQUENCE_WALLPAPER_MENU_OPEN));
     case CURSORMOVE_CURSOR_MOVE:
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return Box2Sequence_RunRequestedVFunction(
             syswk, Box2Sequence_PokemonMoveEndTo(syswk, BOX2_SEQUENCE_WALLPAPER_MENU_MAIN));
     }
@@ -6569,28 +6579,28 @@ static int Box2Sequence_WallpaperMenuMain(Box2SysWork *syswk) {
 
 // Changes the box's wallpaper behind a fade to white
 static int Box2Sequence_WallpaperChange(Box2SysWork *syswk) {
-    switch (syswk->app->subSeq) {
+    switch (syswk->app->subSequence) {
     case BOX2_CHANGE_WALLPAPER_FADE_OUT:
         Box2Obj_ShowCursor(syswk, FALSE);
         PaletteFade_LoadFromVRAM(syswk->app->palFade, 0, 0, 0x200);
-        PaletteFade_StartFade(syswk->app->palFade, 1, 0xc000, 0, 0, 16, 0x7fff, GFL_VBlankGetTCBMgr());
-        syswk->nextSeq = BOX2_SEQUENCE_WALLPAPER_CHANGE;
-        syswk->app->subSeq++;
+        PaletteFade_StartFade(syswk->app->palFade, 1, 0xc000, 0, 0, 16, 0x7fff, GFL_VBlankGetTCBManager());
+        syswk->nextSequence = BOX2_SEQUENCE_WALLPAPER_CHANGE;
+        syswk->app->subSequence++;
         return BOX2_SEQUENCE_PALETTE_FADE;
     case BOX2_CHANGE_WALLPAPER_APPLY_WALLPAPER:
         Box2Main_WallPaperChange(syswk, syswk->app->wallpaperPosition);
         BoxSaveAccessor_SetWallpaper(syswk->param->boxes, syswk->tray, syswk->app->wallpaperPosition);
         Box2Obj_MakeTrayIconChar(syswk, syswk->tray);
-        syswk->app->subSeq++;
+        syswk->app->subSequence++;
         break;
     case BOX2_CHANGE_WALLPAPER_FADE_IN:
-        PaletteFade_StartFade(syswk->app->palFade, 1, 0xc000, 0, 16, 0, 0x7fff, GFL_VBlankGetTCBMgr());
-        syswk->nextSeq = BOX2_SEQUENCE_WALLPAPER_CHANGE;
-        syswk->app->subSeq++;
+        PaletteFade_StartFade(syswk->app->palFade, 1, 0xc000, 0, 16, 0, 0x7fff, GFL_VBlankGetTCBManager());
+        syswk->nextSequence = BOX2_SEQUENCE_WALLPAPER_CHANGE;
+        syswk->app->subSequence++;
         return BOX2_SEQUENCE_PALETTE_FADE;
     case BOX2_CHANGE_WALLPAPER_READY:
         Box2Obj_ShowCursor(syswk, TRUE);
-        syswk->app->subSeq = BOX2_CHANGE_WALLPAPER_FADE_OUT;
+        syswk->app->subSequence = BOX2_CHANGE_WALLPAPER_FADE_OUT;
         return BOX2_SEQUENCE_WALLPAPER_MENU_MAIN;
     }
     return BOX2_SEQUENCE_WALLPAPER_CHANGE;
@@ -6611,40 +6621,40 @@ static int Box2Sequence_AskContinue(Box2SysWork *syswk) {
 
 // Goes to another sequence from its first step
 static int Box2Sequence_Goto(Box2SysWork *syswk, int seq) {
-    syswk->app->subSeq = 0;
+    syswk->app->subSequence = 0;
     return seq;
 }
 
-// Wipes out, then goes to nextSeq
-int Box2Sequence_WipeOut(Box2SysWork *syswk, int nextSeq) {
+// Wipes out, then goes to nextSequence
+int Box2Sequence_WipeOut(Box2SysWork *syswk, int nextSequence) {
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, HEAPID_BOX2_APP);
-    syswk->app->wipeSequence = nextSeq;
+    syswk->app->wipeSequence = nextSequence;
     return BOX2_SEQUENCE_WIPE;
 }
 
-// Wipes in, then goes to nextSeq
-static int Box2Sequence_WipeIn(Box2SysWork *syswk, int nextSeq) {
+// Wipes in, then goes to nextSequence
+static int Box2Sequence_WipeIn(Box2SysWork *syswk, int nextSequence) {
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, HEAPID_BOX2_APP);
-    syswk->app->wipeSequence = nextSeq;
+    syswk->app->wipeSequence = nextSequence;
     return BOX2_SEQUENCE_WIPE;
 }
 
-// Runs a function each frame until it ends, then goes to nextSeq
-int Box2Sequence_RunVFunction(Box2SysWork *syswk, Box2VFunction func, int nextSeq) {
-    syswk->app->vfuncNextSequence = nextSeq;
+// Runs a function each frame until it ends, then goes to nextSequence
+int Box2Sequence_RunVFunction(Box2SysWork *syswk, Box2VFunction func, int nextSequence) {
+    syswk->app->vfuncNextSequence = nextSequence;
     Box2Main_VFunctionSet(syswk->app, func);
     return BOX2_SEQUENCE_VFUNC;
 }
 
-// Runs the requested function each frame until it ends, then goes to nextSeq
-static int Box2Sequence_RunRequestedVFunction(Box2SysWork *syswk, int nextSeq) {
-    syswk->app->vfuncNextSequence = nextSeq;
+// Runs the requested function each frame until it ends, then goes to nextSequence
+static int Box2Sequence_RunRequestedVFunction(Box2SysWork *syswk, int nextSequence) {
+    syswk->app->vfuncNextSequence = nextSequence;
     Box2Main_VFunctionRequestSet(syswk->app);
     return BOX2_SEQUENCE_VFUNC;
 }
 
 static int Box2Sequence_PokemonMoveEndTo(Box2SysWork *syswk, int seq) {
-    syswk->nextSeq = seq;
+    syswk->nextSequence = seq;
     return BOX2_SEQUENCE_POKEMON_MOVE_END;
 }
 
@@ -6676,7 +6686,7 @@ static int Box2Sequence_YesTakeItem(Box2SysWork *syswk) {
         Box2Main_PokemonInfoRewrite(syswk, syswk->pos);
         Box2Obj_UpdatePokemonIconPalette(syswk, syswk->tray, syswk->pos);
     } else {
-        GFL_SndSEPlay(SEQ_SE_BEEP);
+        GFL_SoundSEPlay(SEQ_SE_BEEP);
         Box2Bmp_PrintBagFull(syswk, BOX2_WINDOW_MESSAGE);
     }
     if (GCTX_HIDIsUsingTouch() == TRUE) {
@@ -6685,7 +6695,7 @@ static int Box2Sequence_YesTakeItem(Box2SysWork *syswk) {
         CursorMove_SetCursorVisible(syswk->app->cursorMove, TRUE);
         Box2Obj_ShowCursor(syswk, FALSE);
     }
-    syswk->nextSeq = BOX2_SEQUENCE_OPEN_MENU;
+    syswk->nextSequence = BOX2_SEQUENCE_OPEN_MENU;
     return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_TRGWAIT);
 }
 
@@ -6751,17 +6761,17 @@ static int Box2Sequence_YesItemToBag(Box2SysWork *syswk) {
         Box2Obj_SetAnim(syswk->app, BOX2_ACTOR_ITEM_ICON, 2);
         return BOX2_SEQUENCE_ITEM_TO_BAG;
     }
-    GFL_SndSEPlay(SEQ_SE_BEEP);
+    GFL_SoundSEPlay(SEQ_SE_BEEP);
     Box2Bmp_PrintItemMessage(syswk, BOX2_ITEM_MESSAGE_BAG_FULL, BOX2_WINDOW_MESSAGE);
-    syswk->nextSeq = BOX2_SEQUENCE_OPEN_MENU;
+    syswk->nextSequence = BOX2_SEQUENCE_OPEN_MENU;
     return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_TRGWAIT);
 }
 
 // Leaves the box
 static int Box2Sequence_Leave(Box2SysWork *syswk) {
-    GFL_SndSEPlay(SEQ_SE_PC_LOGOFF);
+    GFL_SoundSEPlay(SEQ_SE_PC_LOGOFF);
     Box2Main_UpdateChatter(syswk);
-    syswk->nextSeq = BOX2_SEQUENCE_END;
+    syswk->nextSequence = BOX2_SEQUENCE_END;
     return Box2Sequence_WipeIn(syswk, BOX2_SEQUENCE_RELEASE);
 }
 
@@ -6826,7 +6836,7 @@ static int Box2Sequence_YesDreamWorldPick(Box2SysWork *syswk) {
     Box2Main_UpdateChatter(syswk);
     syswk->param->tray = syswk->tray;
     syswk->param->position = syswk->pos;
-    syswk->nextSeq = BOX2_SEQUENCE_END;
+    syswk->nextSequence = BOX2_SEQUENCE_END;
     return Box2Sequence_WipeIn(syswk, BOX2_SEQUENCE_RELEASE);
 }
 
@@ -6834,7 +6844,7 @@ static int Box2Sequence_YesDreamWorldPick(Box2SysWork *syswk) {
 static int Box2Sequence_NoDreamWorldPick(Box2SysWork *syswk) {
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE_TALL);
     Box2Main_PutMessageFrame(syswk);
-    CursorMove_SetPos(syswk->app->cursorMove, syswk->pos);
+    CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
     Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_TRAY | BOX2_ICON_CHECK_ELIGIBILITY, TRUE);
     Box2Obj_ShowPokemonOutline(syswk, FALSE);
     if (GCTX_HIDIsUsingTouch() == TRUE) {
@@ -6858,14 +6868,14 @@ static int Box2Sequence_NoBackToMenu(Box2SysWork *syswk) {
 // Animates a frame's button, then goes to seq
 static int Box2Sequence_AnimFrameButton(Box2SysWork *syswk, u32 frame, int seq) {
     Box2Main_SetFrameButtonAnim(syswk, frame);
-    syswk->nextSeq = seq;
+    syswk->nextSequence = seq;
     return BOX2_SEQUENCE_BUTTON_ANIM;
 }
 
 // Animates one of the markings' buttons, then goes to seq
 static int Box2Sequence_AnimMarkButton(Box2SysWork *syswk, u32 button, int seq) {
     syswk->app->bawk.mode = BOX2_BUTTON_ANIM_MODE_BG;
-    syswk->app->bawk.id = BGWinFrame_GetBG(syswk->app->bgWindowFrame, BOX2_FRAME_MARKINGS);
+    syswk->app->bawk.id = BGWindowFrame_GetBG(syswk->app->bgWindowFrame, BOX2_FRAME_MARKINGS);
     syswk->app->bawk.palette1 = 13;
     syswk->app->bawk.pal2 = 12;
     syswk->app->bawk.seq = 0;
@@ -6878,7 +6888,7 @@ static int Box2Sequence_AnimMarkButton(Box2SysWork *syswk, u32 button, int seq) 
     syswk->app->bawk.px = 21;
     syswk->app->bawk.sx = 11;
     syswk->app->bawk.sy = 3;
-    syswk->nextSeq = seq;
+    syswk->nextSequence = seq;
     return BOX2_SEQUENCE_BUTTON_ANIM;
 }
 
@@ -6894,7 +6904,7 @@ static int Box2Sequence_AnimActorButton(Box2SysWork *syswk, u32 id, u32 anim, in
     syswk->app->bawk.py = 0;
     syswk->app->bawk.sx = 0;
     syswk->app->bawk.sy = 0;
-    syswk->nextSeq = seq;
+    syswk->nextSequence = seq;
     return BOX2_SEQUENCE_BUTTON_ANIM;
 }
 
@@ -6905,7 +6915,7 @@ static int Box2Sequence_WipeOutCallSubProc(Box2SysWork *syswk, u32 type) {
     } else {
         GCTX_HIDSetUsingTouch(TRUE);
     }
-    syswk->nextSeq = BOX2_SEQUENCE_SUBPROC_CALL;
+    syswk->nextSequence = BOX2_SEQUENCE_SUBPROC_CALL;
     syswk->subProcType = type;
     return Box2Sequence_WipeIn(syswk, BOX2_SEQUENCE_RELEASE);
 }
@@ -7185,7 +7195,7 @@ static int Box2Sequence_BattleBoxSummaryReturn(Box2SysWork *syswk) {
     case BOX2_SUBRETURN_MOVE_PARTY:
         PutPartyRight(syswk);
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_PARTY, syswk->pos);
-        CursorMove_DisablePos(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
+        CursorMove_DisablePosition(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
         syswk->pos = BOX2_GET_NONE;
         if (syswk->moveMode == BOX2_MOVE_MODE_RANGE) {
             return BOX2_SEQUENCE_RANGE_PARTY_MAIN;
@@ -7204,7 +7214,7 @@ static int Box2Sequence_BattleBoxSummaryReturn(Box2SysWork *syswk) {
         Box2Main_HandGetPokemonSet(syswk);
         Box2Obj_UpdateOutlinePriority(syswk, BOX2_BOXLIST_POSITION);
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_PARTY, syswk->subProcCursorPosition);
-        CursorMove_DisablePos(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
+        CursorMove_DisablePosition(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
         Box2Obj_PutPokemonOutlineAt(syswk, BOX2_BOXLIST_POSITION);
         return BOX2_SEQUENCE_MOVE_PARTY_MAIN;
     }
@@ -7319,7 +7329,7 @@ static int Box2Sequence_BattleBoxMoveSummaryReturn(Box2SysWork *syswk) {
         }
         PutPartyRight(syswk);
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_PARTY, syswk->pos);
-        CursorMove_DisablePos(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
+        CursorMove_DisablePosition(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
         syswk->pos = BOX2_GET_NONE;
         if (syswk->moveMode == BOX2_MOVE_MODE_RANGE) {
             return BOX2_SEQUENCE_RANGE_PARTY_MAIN;
@@ -7338,7 +7348,7 @@ static int Box2Sequence_BattleBoxMoveSummaryReturn(Box2SysWork *syswk) {
         Box2Main_HandGetPokemonSet(syswk);
         Box2Obj_UpdateOutlinePriority(syswk, BOX2_BOXLIST_POSITION);
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_MOVE_PARTY, syswk->subProcCursorPosition);
-        CursorMove_DisablePos(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
+        CursorMove_DisablePosition(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
         Box2Obj_PutPokemonOutlineAt(syswk, BOX2_BOXLIST_POSITION);
         return BOX2_SEQUENCE_MOVE_PARTY_MAIN;
     }
@@ -7387,7 +7397,7 @@ static int Box2Sequence_ArrangePickUpTouched(Box2SysWork *syswk, u32 pos) {
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
     Box2Main_PutMessageFrame(syswk);
     Box2Frame_ShowPartyButton(syswk->app);
-    syswk->nextSeq = BOX2_SEQUENCE_ARRANGE_MOVE_MAIN;
+    syswk->nextSequence = BOX2_SEQUENCE_ARRANGE_MOVE_MAIN;
     syswk->iconPositionMode = BOX2_ICON_POSITION_TRAY;
     return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPokemonMoveTouch, BOX2_SEQUENCE_ARRANGE_MOVE_TO_BOX_LIST);
 }
@@ -7404,7 +7414,7 @@ static int Box2Sequence_MovePartyPickUpTouched(Box2SysWork *syswk, u32 pos) {
     Box2Obj_SetButtons(syswk, BOX2_BUTTON_DISABLED, BOX2_BUTTON_DISABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN);
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
     Box2Main_PutMessageFrame(syswk);
-    syswk->nextSeq = BOX2_SEQUENCE_MOVE_PARTY_MAIN;
+    syswk->nextSequence = BOX2_SEQUENCE_MOVE_PARTY_MAIN;
     syswk->iconPositionMode = BOX2_ICON_POSITION_TRAY;
     return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionRangeMoveTouch, BOX2_SEQUENCE_ARRANGE_BOX_MOVE_END);
 }
@@ -7449,13 +7459,13 @@ static int Box2Sequence_ArrangePartyPickUpTouched(Box2SysWork *syswk, u32 pos) {
     Box2Obj_SetIconPriority(syswk->app, syswk->pos, FALSE);
     Box2Obj_PickUpRangeIcons(syswk, syswk->pos, 1, 1);
     Box2Obj_PutPokemonOutlineAt(syswk, BOX2_BOXLIST_POSITION);
-    PokeParty_GetPkm(syswk->param->party, pos - BOX2_PARTY_POSITION);
+    PokemonParty_GetPkm(syswk->param->party, pos - BOX2_PARTY_POSITION);
     AllocPokemonMoveWork(syswk);
     Box2Obj_SetButtons(syswk, BOX2_BUTTON_DISABLED, BOX2_BUTTON_DISABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN);
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
     Box2Main_PutMessageFrame(syswk);
     Box2Frame_ShowBoxListButton(syswk->app);
-    syswk->nextSeq = BOX2_SEQUENCE_MOVE_PARTY_MAIN;
+    syswk->nextSequence = BOX2_SEQUENCE_MOVE_PARTY_MAIN;
     syswk->iconPositionMode = BOX2_ICON_POSITION_PARTY_LEFT;
     return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPokemonMoveTouchParty,
                                      BOX2_SEQUENCE_ARRANGE_PARTY_MOVE_END);
@@ -7469,12 +7479,12 @@ static int Box2Sequence_ArrangeBoxPartyPickUpTouched(Box2SysWork *syswk, u32 pos
     Box2Obj_SetIconPriority(syswk->app, syswk->pos, FALSE);
     Box2Obj_PickUpRangeIcons(syswk, syswk->pos, 1, 1);
     Box2Obj_PutPokemonOutlineAt(syswk, BOX2_BOXLIST_POSITION);
-    PokeParty_GetPkm(syswk->param->party, pos - BOX2_PARTY_POSITION);
+    PokemonParty_GetPkm(syswk->param->party, pos - BOX2_PARTY_POSITION);
     AllocPokemonMoveWork(syswk);
     Box2Obj_SetButtons(syswk, BOX2_BUTTON_DISABLED, BOX2_BUTTON_DISABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN);
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
     Box2Main_PutMessageFrame(syswk);
-    syswk->nextSeq = BOX2_SEQUENCE_MOVE_PARTY_MAIN;
+    syswk->nextSequence = BOX2_SEQUENCE_MOVE_PARTY_MAIN;
     syswk->iconPositionMode = BOX2_ICON_POSITION_PARTY_LEFT;
     return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPokemonMoveTouchParty,
                                      BOX2_SEQUENCE_ARRANGE_BOX_PARTY_MOVE_END);
@@ -7488,7 +7498,7 @@ static int Box2Sequence_DepositPickUpTouched(Box2SysWork *syswk, u32 pos) {
     Box2Obj_PutPokemonOutlineAt(syswk, BOX2_BOXLIST_POSITION);
     Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_PARTY_AND_HELD, TRUE);
     Box2Obj_SetIconBlend(syswk->app, BOX2_BOXLIST_POSITION, FALSE);
-    PokeParty_GetPkm(syswk->param->party, pos - BOX2_PARTY_POSITION);
+    PokemonParty_GetPkm(syswk->param->party, pos - BOX2_PARTY_POSITION);
     AllocPokemonMoveWork(syswk);
     Box2Obj_SetButtons(syswk, BOX2_BUTTON_DISABLED, BOX2_BUTTON_DISABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN);
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
@@ -7518,7 +7528,7 @@ static int Box2Sequence_MovePickUpTouched(Box2SysWork *syswk, u32 pos, int seq) 
     Box2Obj_PutPokemonOutlineAt(syswk, BOX2_BOXLIST_POSITION);
     Box2Obj_SetButtons(syswk, BOX2_BUTTON_DISABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_DISABLED, BOX2_BUTTON_HIDDEN);
     AllocPokemonMoveWork(syswk);
-    syswk->nextSeq = seq;
+    syswk->nextSequence = seq;
     syswk->iconPositionMode = BOX2_ICON_POSITION_PARTY_RIGHT;
     return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPokemonMoveTouch, BOX2_SEQUENCE_ARRANGE_MOVE_END);
 }
@@ -7531,7 +7541,7 @@ static int Box2Sequence_RangePickUpTouched(Box2SysWork *syswk, int seq) {
     Box2Obj_ShowPokemonOutline(syswk, FALSE);
     Box2Obj_SetButtons(syswk, BOX2_BUTTON_DISABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_DISABLED, BOX2_BUTTON_DISABLED);
     AllocPokemonMoveWork(syswk);
-    syswk->nextSeq = seq;
+    syswk->nextSequence = seq;
     syswk->iconPositionMode = BOX2_ICON_POSITION_PARTY_RIGHT;
     return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPokemonMoveTouch, BOX2_SEQUENCE_RANGE_MOVE_END);
 }
@@ -7546,7 +7556,7 @@ static int Box2Sequence_MovePickUpKey(Box2SysWork *syswk, u32 pos, int seq) {
     if (syswk->param->mode == BOX2_MODE_BATTLE_BOX) {
         Box2Frame_HidePartyButton(syswk->app);
         Box2Frame_HideBoxListButton(syswk->app);
-        CursorMove_DisablePos(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
+        CursorMove_DisablePosition(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_BOXES);
     }
     return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPokemonMoveGetKey, seq);
 }
@@ -7579,18 +7589,18 @@ static int Box2Sequence_MoveDropKey(Box2SysWork *syswk, u32 pos, int seq) {
                 tray -= syswk->trayMax;
             }
             if (tray == syswk->tray) {
-                GFL_SndSEPlay(SEQ_SE_BEEP);
+                GFL_SoundSEPlay(SEQ_SE_BEEP);
                 return BOX2_SEQUENCE_ARRANGE_MOVE_MAIN;
             }
             if (countEmptySlotsInBox(syswk->param->boxes, tray) == 0) {
-                GFL_SndSEPlay(SEQ_SE_BEEP);
+                GFL_SoundSEPlay(SEQ_SE_BEEP);
                 return BOX2_SEQUENCE_ARRANGE_MOVE_MAIN;
             }
         }
     }
     syswk->app->pokemonPutKey = pos;
     syswk->iconPositionMode = BOX2_ICON_POSITION_PARTY_RIGHT;
-    syswk->nextSeq = seq;
+    syswk->nextSequence = seq;
     AllocPokemonMoveWork(syswk);
     return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPokemonMovePutKey, BOX2_SEQUENCE_ARRANGE_MOVE_END);
 }
@@ -7606,11 +7616,11 @@ static int Box2Sequence_RangeDropKey(Box2SysWork *syswk, u32 pos, int seq) {
                 tray -= syswk->trayMax;
             }
             if (tray == syswk->tray) {
-                GFL_SndSEPlay(SEQ_SE_BEEP);
+                GFL_SoundSEPlay(SEQ_SE_BEEP);
                 return BOX2_SEQUENCE_RANGE_MAIN;
             }
             if (countEmptySlotsInBox(syswk->param->boxes, tray) < Box2Main_GetRangeCount(syswk->app)) {
-                GFL_SndSEPlay(SEQ_SE_BEEP);
+                GFL_SoundSEPlay(SEQ_SE_BEEP);
                 return BOX2_SEQUENCE_RANGE_MAIN;
             }
         }
@@ -7618,7 +7628,7 @@ static int Box2Sequence_RangeDropKey(Box2SysWork *syswk, u32 pos, int seq) {
     Box2Obj_SetRangeAnim(syswk, 0);
     syswk->app->pokemonPutKey = pos;
     syswk->iconPositionMode = BOX2_ICON_POSITION_PARTY_RIGHT;
-    syswk->nextSeq = seq;
+    syswk->nextSequence = seq;
     AllocPokemonMoveWork(syswk);
     return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPokemonMovePutKey, BOX2_SEQUENCE_RANGE_MOVE_END);
 }
@@ -7675,12 +7685,12 @@ static int Box2Sequence_ItemOpenMenu(Box2SysWork *syswk, u32 pos) {
         Box2Obj_PutItemIconAtIcon(syswk->app, syswk->pos, BOX2_ICON_POSITION_TRAY);
         Box2Obj_SetItemIcon(syswk->app, syswk->app->getItem);
         Box2Obj_InitItemOutline(syswk->app);
-        Box2Ui_StartCursorMove(syswk->app, BOX2_ITEM_TRAY_INPUT_MOVE, CursorMove_GetPos(syswk->app->cursorMove));
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_ITEM_TRAY_INPUT_MOVE);
+        Box2Ui_StartCursorMove(syswk->app, BOX2_ITEM_TRAY_INPUT_MOVE, CursorMove_GetPosition(syswk->app->cursorMove));
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_ITEM_TRAY_INPUT_MOVE);
         syswk->app->oldCurPosition = BOX2_ITEM_TRAY_INPUT_MOVE;
     } else {
-        Box2Ui_StartCursorMove(syswk->app, BOX2_ITEM_TRAY_INPUT_BAG, CursorMove_GetPos(syswk->app->cursorMove));
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_ITEM_TRAY_INPUT_BAG);
+        Box2Ui_StartCursorMove(syswk->app, BOX2_ITEM_TRAY_INPUT_BAG, CursorMove_GetPosition(syswk->app->cursorMove));
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_ITEM_TRAY_INPUT_BAG);
         syswk->app->oldCurPosition = BOX2_ITEM_TRAY_INPUT_BAG;
     }
     return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionItemArrangeMenuClose,
@@ -7699,10 +7709,10 @@ static int Box2Sequence_ItemPartyOutTakeTouched(Box2SysWork *syswk, u32 pos) {
     }
     syswk->app->getItem = Box2Main_GetPokemonParam(syswk, syswk->pos, syswk->tray, PKM_PARAM_ITEM, NULL);
     if (syswk->app->getItem == 0) {
-        CursorMove_SetPos(syswk->app->cursorMove, syswk->pos);
+        CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
         return BOX2_SEQUENCE_ITEM_PARTY_OUT_MAIN;
     }
-    GFL_SndSEPlay(SEQ_SE_SYS_39);
+    GFL_SoundSEPlay(SEQ_SE_SYS_39);
     Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_ITEM_ICON, FALSE);
     Box2Obj_PutItemIconAtIcon(syswk->app, syswk->pos, BOX2_ICON_POSITION_PARTY_RIGHT);
     Box2Obj_SetItemIcon(syswk->app, syswk->app->getItem);
@@ -7738,7 +7748,7 @@ static int Box2Sequence_ItemPartyOutTakeKey(Box2SysWork *syswk, u32 pos) {
 
 // The item arrangement: puts a held item back by the keys
 static int Box2Sequence_ItemPutBackKey(Box2SysWork *syswk) {
-    u8 pos = CursorMove_GetPos(syswk->app->cursorMove);
+    u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
     if (pos < BOX2_BOXLIST_POSITION) {
         Box2Main_PokemonInfoPut(syswk, pos);
@@ -7755,8 +7765,8 @@ static int Box2Sequence_ItemDropHeldKey(Box2SysWork *syswk, u32 pos) {
 
     syswk->app->pokemonPutKey = pos;
     syswk->pickState = BOX2_PICK_NONE;
-    Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_CURSOR, &x, &y, CLACT_SURFACE_MAIN);
-    Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_ITEM_ICON, x, y + 8, CLACT_SURFACE_MAIN);
+    Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_CURSOR, &x, &y, CELL_ACTOR_SURFACE_MAIN);
+    Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_ITEM_ICON, x, y + 8, CELL_ACTOR_SURFACE_MAIN);
     Box2Obj_ShowPokemonOutline(syswk, FALSE);
     if (syswk->app->pokemonPutKey == BOX2_GET_NONE) {
         return Box2Sequence_ItemPutBackKey(syswk);
@@ -7809,12 +7819,12 @@ static int Box2Sequence_ItemPartyOpenMenu(Box2SysWork *syswk, u32 pos) {
         Box2Obj_PutItemIconAtIcon(syswk->app, syswk->pos, BOX2_ICON_POSITION_PARTY_LEFT);
         Box2Obj_SetItemIcon(syswk->app, syswk->app->getItem);
         Box2Obj_InitItemOutline(syswk->app);
-        Box2Ui_StartCursorMove(syswk->app, BOX2_ITEM_PARTY_INPUT_MOVE, CursorMove_GetPos(syswk->app->cursorMove));
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_ITEM_PARTY_INPUT_MOVE);
+        Box2Ui_StartCursorMove(syswk->app, BOX2_ITEM_PARTY_INPUT_MOVE, CursorMove_GetPosition(syswk->app->cursorMove));
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_ITEM_PARTY_INPUT_MOVE);
         syswk->app->oldCurPosition = BOX2_ITEM_PARTY_INPUT_MOVE;
     } else {
-        Box2Ui_StartCursorMove(syswk->app, BOX2_ITEM_PARTY_INPUT_BAG, CursorMove_GetPos(syswk->app->cursorMove));
-        CursorMove_SetPos(syswk->app->cursorMove, BOX2_ITEM_PARTY_INPUT_BAG);
+        Box2Ui_StartCursorMove(syswk->app, BOX2_ITEM_PARTY_INPUT_BAG, CursorMove_GetPosition(syswk->app->cursorMove));
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_ITEM_PARTY_INPUT_BAG);
         syswk->app->oldCurPosition = BOX2_ITEM_PARTY_INPUT_BAG;
     }
     return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionItemArrangeMenuClose,
@@ -7858,9 +7868,9 @@ static int Box2Sequence_ScrollToPickedBox(Box2SysWork *syswk, int seq) {
     } else {
         func = Box2Main_VFunctionTrayScrollLeft;
     }
-    syswk->nextSeq = seq;
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
-    return Box2Sequence_RunVFunction(syswk, func, syswk->nextSeq);
+    syswk->nextSequence = seq;
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
+    return Box2Sequence_RunVFunction(syswk, func, syswk->nextSequence);
 }
 
 // Allocates the work of a drag of the box list
@@ -7889,16 +7899,16 @@ static int Box2Sequence_MovePartyFrameTo(Box2SysWork *syswk, int seq) {
 void Box2Sequence_OpenItemMenu(Box2SysWork *syswk, s16 item) {
     if (item != 0) {
         if (syswk->pos < BOX2_PARTY_POSITION) {
-            CursorMove_EnablePos(syswk->app->cursorMove, BOX2_ITEM_TRAY_INPUT_MOVE);
+            CursorMove_EnablePosition(syswk->app->cursorMove, BOX2_ITEM_TRAY_INPUT_MOVE);
         } else {
-            CursorMove_EnablePos(syswk->app->cursorMove, BOX2_ITEM_PARTY_INPUT_MOVE);
+            CursorMove_EnablePosition(syswk->app->cursorMove, BOX2_ITEM_PARTY_INPUT_MOVE);
         }
         Box2Bmp_OpenMenu(syswk, sHeldItemMenu, 3);
     } else {
         if (syswk->pos < BOX2_PARTY_POSITION) {
-            CursorMove_DisablePos(syswk->app->cursorMove, BOX2_ITEM_TRAY_INPUT_MOVE);
+            CursorMove_DisablePosition(syswk->app->cursorMove, BOX2_ITEM_TRAY_INPUT_MOVE);
         } else {
-            CursorMove_DisablePos(syswk->app->cursorMove, BOX2_ITEM_PARTY_INPUT_MOVE);
+            CursorMove_DisablePosition(syswk->app->cursorMove, BOX2_ITEM_PARTY_INPUT_MOVE);
         }
         Box2Bmp_OpenMenu(syswk, sGiveItemMenu, 2);
     }
@@ -7912,7 +7922,8 @@ static u32 GetDepositBlock(Box2SysWork *syswk) {
     if (Box2Main_BattlePokemonCheck(syswk, val) == FALSE) {
         return BOX2_DEPOSIT_LAST_BATTLER;
     }
-    if (PML_ItemIsMail(PokeParty_GetParam(PokeParty_GetPkm(syswk->param->party, val), PKM_PARAM_ITEM, NULL)) == TRUE) {
+    if (PML_ItemIsMail(PokemonParty_GetParam(PokemonParty_GetPkm(syswk->param->party, val), PKM_PARAM_ITEM, NULL)) ==
+        TRUE) {
         val = BOX2_DEPOSIT_MAIL;
     } else {
         val = BOX2_DEPOSIT_ALLOWED;
@@ -7964,7 +7975,7 @@ static void DimActorsForContinuePrompt(Box2SysWork *syswk) {
 
 // Switches to the next way of moving Pokémon, by Select
 static int Box2Sequence_NextMoveMode(Box2SysWork *syswk, int seq) {
-    GFL_SndSEPlay(SEQ_SE_DECIDE1);
+    GFL_SoundSEPlay(SEQ_SE_DECIDE1);
     syswk->fromMenu = 0;
     if (syswk->moveMode == BOX2_MOVE_MODE_RANGE) {
         syswk->moveMode = BOX2_MOVE_MODE_MENU;
@@ -7984,7 +7995,7 @@ static int Box2Sequence_NextMoveMode(Box2SysWork *syswk, int seq) {
 
 // Sets the way of moving Pokémon picked in the menu
 static int Box2Sequence_SetMoveMode(Box2SysWork *syswk, int seq) {
-    GFL_SndSEPlay(SEQ_SE_DECIDE1);
+    GFL_SoundSEPlay(SEQ_SE_DECIDE1);
     syswk->fromMenu = 0;
     if (syswk->moveMode == BOX2_MOVE_MODE_SINGLE && Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
         syswk->fromMenu = 1;
@@ -7998,15 +8009,15 @@ static void CancelRange(Box2SysWork *syswk) {
     Box2Obj_SetRangeAnim(syswk, 0);
     syswk->pos = BOX2_GET_NONE;
     syswk->pickState = BOX2_PICK_NONE;
-    Box2Ui_SetButtonStates(syswk, CursorMove_GetPos(syswk->app->cursorMove));
+    Box2Ui_SetButtonStates(syswk, CursorMove_GetPosition(syswk->app->cursorMove));
 }
 
 // Puts a range's ends in order
 static void SortRangeEnds(Box2SysWork *syswk) {
-    if (syswk->app->rangeSelect.startPos > syswk->app->rangeSelect.endPos) {
-        u8 end = syswk->app->rangeSelect.endPos;
+    if (syswk->app->rangeSelect.startPos > syswk->app->rangeSelect.endPosition) {
+        u8 end = syswk->app->rangeSelect.endPosition;
 
-        syswk->app->rangeSelect.endPos = syswk->app->rangeSelect.startPos;
+        syswk->app->rangeSelect.endPosition = syswk->app->rangeSelect.startPos;
         syswk->app->rangeSelect.startPos = end;
     }
 }

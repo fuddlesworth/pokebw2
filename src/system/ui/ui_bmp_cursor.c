@@ -35,7 +35,7 @@ BmpCursor *BmpCursor_Create(u32 heapId) {
 
 void BmpCursor_Free(BmpCursor *cursor) {
     if (cursor->string != NULL) {
-        GFL_StrBufFree(cursor->string);
+        GFL_StringBufFree(cursor->string);
     }
     if (cursor->bitmap != NULL) {
         GFL_BitmapFree(cursor->bitmap);
@@ -45,11 +45,11 @@ void BmpCursor_Free(BmpCursor *cursor) {
 
 void BmpCursor_Print(BmpCursor *cursor, u16 x, u16 y, PrintWindow *printWindow, PrintQueue *queue, Font *font) {
     if (cursor->type == BMPCURSOR_STRING) {
-        PrintQueue_Print(queue, BmpWin_GetBitmap(printWindow->window), x, y, cursor->string, font);
+        PrintQueue_Print(queue, BmpWindow_GetBitmap(printWindow->window), x, y, cursor->string, font);
         printWindow->flushPending = TRUE;
     } else if (cursor->bitmap != NULL) {
-        GFL_BitmapCopyArea(cursor->bitmap, BmpWin_GetBitmap(printWindow->window), 0, 0, x + 2, y + 2, 8, 8, 0xf);
-        BmpWin_FlushChar(printWindow->window);
+        GFL_BitmapCopyArea(cursor->bitmap, BmpWindow_GetBitmap(printWindow->window), 0, 0, x + 2, y + 2, 8, 8, 0xf);
+        BmpWindow_FlushChar(printWindow->window);
     }
 }
 

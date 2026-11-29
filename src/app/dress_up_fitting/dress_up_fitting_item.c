@@ -95,21 +95,21 @@ DressUpFittingItemNode *DressUpFittingItemNode_Create(HeapID heapId, MusItemDraw
 
     node->next = NULL;
     node->entry = entry;
-    node->draw = MusItemDraw_AddItemWithMaterial(sys, entry->itemId, entry->material, pos);
+    node->draw = MusicalItemDraw_AddItemWithMaterial(sys, entry->itemId, entry->material, pos);
     node->frames = 0;
-    node->equipPos = 10;
+    node->equipPosition = 10;
     return node;
 }
 
 void DressUpFittingItemNode_Delete(DressUpFittingItemNode *node, MusItemDrawSys *sys) {
-    MusItemDraw_DelItem(sys, node->draw);
+    MusicalItemDraw_DelItem(sys, node->draw);
     GFL_HeapFree(node);
 }
 
 void DressUpFittingItemNode_ChangeEntry(DressUpFittingItemNode *node, MusItemDrawSys *sys,
                                         DressUpFittingItemEntry *entry) {
     node->entry = entry;
-    MusItemDraw_ChangeItem(sys, node->draw, entry->itemId, entry->material);
+    MusicalItemDraw_ChangeItem(sys, node->draw, entry->itemId, entry->material);
 }
 
 DressUpFittingItemNode *DressUpFittingItemNode_GetNext(DressUpFittingItemNode *node) {
@@ -128,7 +128,7 @@ DressUpFittingItemEntry *DressUpFittingItemNode_GetNextEntry(DressUpFittingItemN
     return node->nextEntry;
 }
 
-MusItemDraw *DressUpFittingItemNode_GetDraw(DressUpFittingItemNode *node) {
+MusicalItemDraw *DressUpFittingItemNode_GetDraw(DressUpFittingItemNode *node) {
     return node->draw;
 }
 
@@ -172,12 +172,12 @@ u16 DressUpFittingItemNode_GetFrames(DressUpFittingItemNode *node) {
     return node->frames;
 }
 
-void DressUpFittingItemNode_SetEquipPosition(DressUpFittingItemNode *node, s32 equipPos) {
-    node->equipPos = equipPos;
+void DressUpFittingItemNode_SetEquipPosition(DressUpFittingItemNode *node, s32 equipPosition) {
+    node->equipPosition = equipPosition;
 }
 
 s32 DressUpFittingItemNode_GetEquipPosition(DressUpFittingItemNode *node) {
-    return node->equipPos;
+    return node->equipPosition;
 }
 
 BOOL DressUpFittingItemNode_IsAtPoint(DressUpFittingItemNode *node, s32 x, s32 y) {
@@ -187,14 +187,14 @@ BOOL DressUpFittingItemNode_IsAtPoint(DressUpFittingItemNode *node, s32 x, s32 y
     s16 dy;
     s32 py;
 
-    MusItemDraw_GetItemOffset(node->draw, offset);
-    if (MusItemDraw_GetUseOffset(NULL, node->draw) == TRUE) {
+    MusicalItemDraw_GetItemOffset(node->draw, offset);
+    if (MusicalItemDraw_GetUseOffset(NULL, node->draw) == TRUE) {
         fx16 sin;
         fx16 cos;
         s32 offX;
         s32 offY;
 
-        MusItemDraw_GetRotation(NULL, node->draw, &rotation);
+        MusicalItemDraw_GetRotation(NULL, node->draw, &rotation);
         sin = FX_SinIdx(rotation);
         cos = FX_CosIdx(rotation);
         offX = FX_FX32_TO_F32(offset[0] * cos - offset[1] * sin);
@@ -219,14 +219,14 @@ u32 DressUpFittingItemNode_GetDistanceSq(DressUpFittingItemNode *node, s32 x, s3
     s16 dy;
     s32 py;
 
-    MusItemDraw_GetItemOffset(node->draw, offset);
-    if (MusItemDraw_GetUseOffset(NULL, node->draw) == TRUE) {
+    MusicalItemDraw_GetItemOffset(node->draw, offset);
+    if (MusicalItemDraw_GetUseOffset(NULL, node->draw) == TRUE) {
         fx16 sin;
         fx16 cos;
         s32 offX;
         s32 offY;
 
-        MusItemDraw_GetRotation(NULL, node->draw, &rotation);
+        MusicalItemDraw_GetRotation(NULL, node->draw, &rotation);
         sin = FX_SinIdx(rotation);
         cos = FX_CosIdx(rotation);
         offX = FX_FX32_TO_F32(offset[0] * cos - offset[1] * sin);

@@ -61,14 +61,14 @@ GameEventReturnCode EventCommXtransceiver_Callback(GameEvent *event, u32 *state,
         (*state)++;
         break;
     case STEP_WAIT_FIELD_APP:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             switch (work->mode) {
             case COMM_XTRANSCEIVER_FIELD_MODE_ENTRALINK_RETURN:
                 *state = STEP_CLEAR_COMM_PARAM;
                 break;
             case COMM_XTRANSCEIVER_FIELD_MODE_VIDEO_CHAT:
-                work->bgm = GFL_SndBGMGetID();
-                GSYS_QueueProcAsEvent(event, OVERLAY_ID(257), &COMM_TVT_PROC_FUNCTIONS, work->commParam);
+                work->bgm = GFL_SoundBGMGetID();
+                GSYS_QueueProcAsEvent(event, OVERLAY_ID(257), &COMM_XTRANSCEIVER_PROC_FUNCTIONS, work->commParam);
                 *state = STEP_WAIT_VIDEO_CHAT;
                 break;
             default:
@@ -78,9 +78,9 @@ GameEventReturnCode EventCommXtransceiver_Callback(GameEvent *event, u32 *state,
         }
         break;
     case STEP_WAIT_VIDEO_CHAT:
-        if (!GSYS_GetProcMgrState(gsys)) {
-            GFL_SndBGMPlay(work->bgm, 0xffff);
-            GFL_SndBGMFadeIn(60);
+        if (!GSYS_GetProcManagerState(gsys)) {
+            GFL_SoundBGMPlay(work->bgm, 0xffff);
+            GFL_SoundBGMFadeIn(60);
             *state = STEP_CLEAR_COMM_PARAM;
         }
         break;
@@ -110,7 +110,7 @@ GameEventReturnCode EventCommXtransceiver_Callback(GameEvent *event, u32 *state,
     return GAMEEVENT_CONTINUE;
 }
 
-GameEvent *EventCommTvt_Create(GameSystem *gsys, void *args) {
+GameEvent *EventCommXtransceiver_Create(GameSystem *gsys, void *args) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventCommXtransceiver_Callback, sizeof(EventCommTvt));
     EventCommTvt *work = GameEvent_GetData(event);
 

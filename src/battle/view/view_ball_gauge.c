@@ -18,13 +18,13 @@
 
 // A ball, or the gauge's frame as the last, 0x1c bytes
 typedef struct {
-    CellActor *actor; // 0x00
-    s32 slideEndX;    // 0x04  where the slide stops, past restX
-    s32 restX;        // 0x08  where it bounces back to
-    s32 speed;        // 0x0c  0 once it stopped
-    u32 sequence;     // 0x10  its animation once it stopped
-    s32 wait;         // 0x14  frames before it starts
-    ClActorPos pos;   // 0x18
+    CellActor *actor;      // 0x00
+    s32 slideEndX;         // 0x04  where the slide stops, past restX
+    s32 restX;             // 0x08  where it bounces back to
+    s32 speed;             // 0x0c  0 once it stopped
+    u32 sequence;          // 0x10  its animation once it stopped
+    s32 wait;              // 0x14  frames before it starts
+    CellActorPosition pos; // 0x18
 } BattleViewBGaugeBall;
 
 struct BtlvBGauge {
@@ -38,7 +38,7 @@ struct BtlvBGauge {
     s32 sePlayer;                  // 0xdc  alternates between 0 and 1
     HeapID heapId;                 // 0xe0
     BOOL loaded;                   // 0xe4
-    BtlvBGaugeParam param;         // 0xe8
+    BattleViewBGaugeParam param;   // 0xe8
 };
 
 typedef struct {
@@ -78,34 +78,35 @@ static const u32 BALL_SEQUENCES[3][5] = { { BALL_SEQUENCE_EMPTY, 3, 5, 4, BALL_S
                                           { BALL_SEQUENCE_EMPTY, 0, 2, 1, BALL_SEQUENCE_ENEMY_FRAME },
                                           { BALL_SEQUENCE_EMPTY, 6, 8, 7, BALL_SEQUENCE_ENEMY_FRAME } };
 
-BtlvBGauge *BtlvBGauge_Create(const BtlvBGaugeParam *param, HeapID heapId) {
+BtlvBGauge *BattleViewBGauge_Create(const BattleViewBGaugeParam *param, HeapID heapId) {
     BtlvBGauge *work;
     BattleViewBGaugeTask *task;
 
     work = GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(BtlvBGauge), TRUE, "btlv_b_gauge.c", 0x7e);
     work->param = *param;
     work->heapId = HEAPID_TAIL(heapId);
-    work->unit = ClActUnit_Create(7, 0, work->heapId);
+    work->unit = CellActorUnit_Create(7, 0, work->heapId);
     if (param->studioMode != BTL_STUDIO_MODE_PLAYBACK) {
         BattleViewBGauge_LoadResources(work);
     }
 
     task = GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(BattleViewBGaugeTask), FALSE, "btlv_b_gauge.c", 0x8b);
     task->gauge = work;
-    BtlvEffect_AddTask(GFL_TCBMgrAddTask(BtlvEffect_GetTCBManager(), BattleViewBGauge_SlideTask, task, 0),
-                       BattleViewBGauge_SlideTaskEnd, BTLV_EFFECT_TASK_PERSISTENT);
+    BattleViewEffect_AddTask(
+        GFL_TCBManagerAddTask(BattleViewEffect_GetTCBManager(), BattleViewBGauge_SlideTask, task, 0),
+        BattleViewBGauge_SlideTaskEnd, BATTLE_VIEW_EFFECT_TASK_PERSISTENT);
     work->busy = TRUE;
-    GFL_SndSEPlay(SEQ_SE_TB_START);
+    GFL_SoundSEPlay(SEQ_SE_TB_START);
     return work;
 }
 
-void BtlvBGauge_Delete(BtlvBGauge *work) {
+void BattleViewBGauge_Delete(BtlvBGauge *work) {
     BattleViewBGauge_FreeResources(work);
-    ClActUnit_Delete(work->unit);
+    CellActorUnit_Delete(work->unit);
     GFL_HeapFree(work);
 }
 
-BOOL BtlvBGauge_IsBusy(BtlvBGauge *work) {
+BOOL BattleViewBGauge_IsBusy(BtlvBGauge *work) {
     if (work->busy) {
         return TRUE;
     }
@@ -116,29 +117,29 @@ static void BattleViewBGauge_LoadResources(BtlvBGauge *work) {
     ArcTool *arc;
     int i;
     int x;
-    BtlvBGaugeParam *param;
+    BattleViewBGaugeParam *param;
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_BTLV, HEAPID_TAIL(work->heapId));
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_BTLV, HEAPID_TAIL(work->heapId));
     work->loaded = TRUE;
-    work->chars = ClActSys_LoadChars(arc, 0x1cb, FALSE, CLACT_VRAM_MAIN, work->heapId);
-    work->cellAnims = ClActSys_LoadCellAnims(arc, 0x1cd, 0x1ce, work->heapId);
-    work->palette = ClActSys_LoadPltt(arc, 0x1cc, CLACT_VRAM_MAIN, 0xc0, work->heapId);
-    PaletteFade_LoadFromVRAM(BtlvEffect_GetPaletteFade(), PALFADE_VRAM_MAIN_OBJ,
-                             ClActSys_GetPlttVramAddr(work->palette, FALSE) / 2, 0x20);
+    work->chars = CellActorSystem_LoadChars(arc, 0x1cb, FALSE, CELL_ACTOR_VRAM_MAIN, work->heapId);
+    work->cellAnims = CellActorSystem_LoadCellAnims(arc, 0x1cd, 0x1ce, work->heapId);
+    work->palette = CellActorSystem_LoadPltt(arc, 0x1cc, CELL_ACTOR_VRAM_MAIN, 0xc0, work->heapId);
+    PaletteFade_LoadFromVRAM(BattleViewEffect_GetPaletteFade(), PALFADE_VRAM_MAIN_OBJ,
+                             CellActorSystem_GetPlttVramAddr(work->palette, FALSE) / 2, 0x20);
 
     {
-        ClActorSetup setup = { 0, 0, 0, 0, 0 };
+        CellActorSetup setup = { 0, 0, 0, 0, 0 };
 
         param = &work->param;
         x = SIDE_POSITIONS[param->side].ballX;
         setup.x = x + (param->side == 0 ? 0x80 : -0x80);
         setup.y = SIDE_POSITIONS[param->side].ballY;
         for (i = 0; i < 6; i++) {
-            work->balls[i].actor = ClActor_Create(work->unit, work->chars, work->palette, work->cellAnims, &setup,
-                                                  CLACT_SURFACE_MAIN, work->heapId);
-            ClActor_GetSurfacePos(work->balls[i].actor, &work->balls[i].pos, CLACT_SURFACE_MAIN);
-            ClActor_SetAutoAnim(work->balls[i].actor, TRUE);
-            ClActor_SetSequence(work->balls[i].actor, BALL_SEQUENCES[param->side][param->balls[i]]);
+            work->balls[i].actor = CellActor_Create(work->unit, work->chars, work->palette, work->cellAnims, &setup,
+                                                    CELL_ACTOR_SURFACE_MAIN, work->heapId);
+            CellActor_GetSurfacePosition(work->balls[i].actor, &work->balls[i].pos, CELL_ACTOR_SURFACE_MAIN);
+            CellActor_SetAutoAnim(work->balls[i].actor, TRUE);
+            CellActor_SetSequence(work->balls[i].actor, BALL_SEQUENCES[param->side][param->balls[i]]);
             work->balls[i].sequence = BALL_SEQUENCES[2][param->balls[i]];
             work->balls[i].wait = (i + 1) * 6;
             work->balls[i].restX = x;
@@ -149,11 +150,11 @@ static void BattleViewBGauge_LoadResources(BtlvBGauge *work) {
 
         setup.x = SIDE_POSITIONS[param->side].frameX + (param->side == 0 ? 0x80 : -0x80);
         setup.y = SIDE_POSITIONS[param->side].frameY;
-        work->balls[i].actor = ClActor_Create(work->unit, work->chars, work->palette, work->cellAnims, &setup,
-                                              CLACT_SURFACE_MAIN, work->heapId);
-        ClActor_GetSurfacePos(work->balls[i].actor, &work->balls[i].pos, CLACT_SURFACE_MAIN);
-        ClActor_SetAutoAnim(work->balls[i].actor, TRUE);
-        ClActor_SetSequence(work->balls[i].actor, BALL_SEQUENCES[param->side][4]);
+        work->balls[i].actor = CellActor_Create(work->unit, work->chars, work->palette, work->cellAnims, &setup,
+                                                CELL_ACTOR_SURFACE_MAIN, work->heapId);
+        CellActor_GetSurfacePosition(work->balls[i].actor, &work->balls[i].pos, CELL_ACTOR_SURFACE_MAIN);
+        CellActor_SetAutoAnim(work->balls[i].actor, TRUE);
+        CellActor_SetSequence(work->balls[i].actor, BALL_SEQUENCES[param->side][4]);
         work->balls[i].sequence = BALL_SEQUENCES[param->side][4];
         work->balls[i].wait = 0;
         work->balls[i].restX = work->balls[i].slideEndX = SIDE_POSITIONS[param->side].frameX;
@@ -168,11 +169,11 @@ static void BattleViewBGauge_FreeResources(BtlvBGauge *work) {
 
     if (work->loaded == TRUE) {
         for (i = 0; i < 7; i++) {
-            ClActor_Delete(work->balls[i].actor);
+            CellActor_Delete(work->balls[i].actor);
         }
-        ClActSys_FreeChars(work->chars);
-        ClActSys_FreePltt(work->palette);
-        ClActSys_FreeCellAnims(work->cellAnims);
+        CellActorSystem_FreeChars(work->chars);
+        CellActorSystem_FreePltt(work->palette);
+        CellActorSystem_FreeCellAnims(work->cellAnims);
         work->loaded = FALSE;
     }
 }
@@ -184,7 +185,7 @@ static void BattleViewBGauge_SlideTask(TCB *tcb, void *data) {
     u32 se;
 
     if (task->gauge->loaded == FALSE) {
-        BtlvEffect_EndTask(tcb);
+        BattleViewEffect_EndTask(tcb);
         return;
     }
 
@@ -206,9 +207,10 @@ static void BattleViewBGauge_SlideTask(TCB *tcb, void *data) {
                     task->gauge->balls[i].pos.x = task->gauge->balls[i].slideEndX;
                     task->gauge->balls[i].speed = 0;
                 }
-                ClActor_SetSurfacePos(task->gauge->balls[i].actor, &task->gauge->balls[i].pos, CLACT_SURFACE_MAIN);
+                CellActor_SetSurfacePosition(task->gauge->balls[i].actor, &task->gauge->balls[i].pos,
+                                             CELL_ACTOR_SURFACE_MAIN);
                 if (task->gauge->balls[i].speed == 0) {
-                    ClActor_SetSequence(task->gauge->balls[i].actor, task->gauge->balls[i].sequence);
+                    CellActor_SetSequence(task->gauge->balls[i].actor, task->gauge->balls[i].sequence);
                     switch (task->gauge->balls[i].sequence) {
                     case BALL_SEQUENCE_EMPTY:
                         se = SEQ_SE_TB_KARA;
@@ -247,10 +249,11 @@ static void BattleViewBGauge_SlideTask(TCB *tcb, void *data) {
                 }
                 moving = TRUE;
             }
-            ClActor_SetSurfacePos(task->gauge->balls[i].actor, &task->gauge->balls[i].pos, CLACT_SURFACE_MAIN);
+            CellActor_SetSurfacePosition(task->gauge->balls[i].actor, &task->gauge->balls[i].pos,
+                                         CELL_ACTOR_SURFACE_MAIN);
         }
         if (moving == FALSE) {
-            BtlvEffect_EndTask(tcb);
+            BattleViewEffect_EndTask(tcb);
         }
         break;
     }

@@ -104,14 +104,14 @@ u32 PokedexCommon_CreateList(PokeDexSave *pokedex, u16 **list, HeapID heapId) {
     u32 last;
     u32 i;
 
-    if (PokeDex_GetMode(pokedex) == 1) {
+    if (PokemonDex_GetMode(pokedex) == 1) {
         count = PokedexSearchEngine_LoadList(0, heapId, &species);
     } else {
         count = PokedexSearchEngine_LoadList(1, heapId, &species);
     }
     last = 0;
     for (i = 0; i < count; i++) {
-        if (PokeDex_IsCaught(pokedex, species[i]) == 1 || PokeDex_IsSeen(pokedex, species[i]) == 1) {
+        if (PokemonDex_IsCaught(pokedex, species[i]) == 1 || PokemonDex_IsSeen(pokedex, species[i]) == 1) {
             last = (u16)(i + 1);
         }
     }
@@ -121,7 +121,7 @@ u32 PokedexCommon_CreateList(PokeDexSave *pokedex, u16 **list, HeapID heapId) {
 
 static BOOL PokedexCommon_IsInHabitat(PokeDexSave *pokedex, const PokedexHabitatFileEntry *entry, u8 type, u8 season,
                                       u32 bySeason) {
-    if (PokeDex_IsCaught(pokedex, entry->species) == 1 || PokeDex_IsSeen(pokedex, entry->species) == 1) {
+    if (PokemonDex_IsCaught(pokedex, entry->species) == 1 || PokemonDex_IsSeen(pokedex, entry->species) == 1) {
         if (bySeason == 1) {
             if (entry->present[season][type] == 1) {
                 return TRUE;
@@ -138,11 +138,11 @@ static BOOL PokedexCommon_IsInHabitat(PokeDexSave *pokedex, const PokedexHabitat
 
 void PokedexCommon_SelectSeen(PokeDexSave *pokedex, const u16 *list, u16 count) {
     u16 first = NO_SPECIES;
-    u16 current = PokeDex_GetLastSpecies(pokedex);
+    u16 current = PokemonDex_GetLastSpecies(pokedex);
     u16 i;
 
     for (i = 0; i < count; i++) {
-        if (PokeDex_IsSeen(pokedex, list[i]) == 1) {
+        if (PokemonDex_IsSeen(pokedex, list[i]) == 1) {
             if (current == list[i]) {
                 return;
             }
@@ -152,22 +152,22 @@ void PokedexCommon_SelectSeen(PokeDexSave *pokedex, const u16 *list, u16 count) 
         }
     }
     if (first != NO_SPECIES) {
-        PokeDex_SetLastSpecies(pokedex, first);
+        PokemonDex_SetLastSpecies(pokedex, first);
     }
 }
 
 BOOL PokedexCommon_IsFirstShown(PokeDexSave *pokedex) {
-    if (PokeDex_GetMode(pokedex) == 1) {
+    if (PokemonDex_GetMode(pokedex) == 1) {
         return TRUE;
     }
-    if (PokeDex_IsCaught(pokedex, SPECIES_VICTINI) == 1 || PokeDex_IsSeen(pokedex, SPECIES_VICTINI) == 1) {
+    if (PokemonDex_IsCaught(pokedex, SPECIES_VICTINI) == 1 || PokemonDex_IsSeen(pokedex, SPECIES_VICTINI) == 1) {
         return TRUE;
     }
     return FALSE;
 }
 
 void PokedexCommon_InitCriteria(PokeDexSave *pokedex, PokedexSearchCriteria *criteria) {
-    if (PokeDex_GetMode(pokedex) == 1) {
+    if (PokemonDex_GetMode(pokedex) == 1) {
         criteria->regional = 0;
     } else {
         criteria->regional = 1;
@@ -194,15 +194,15 @@ void PokedexCommon_WipeOut(HeapID heapId) {
 void PokedexCommon_ScrollBGs(u8 bg1, u8 bg2, int *timer) {
     (*timer)++;
     if (*timer == BG_SCROLL_FRAMES) {
-        GFL_BGSysMoveBGReq(bg1, BG_MOVE_RIGHT, 1);
-        GFL_BGSysMoveBGReq(bg2, BG_MOVE_RIGHT, 1);
+        GFL_BGSystemMoveBGRequest(bg1, BG_MOVE_RIGHT, 1);
+        GFL_BGSystemMoveBGRequest(bg2, BG_MOVE_RIGHT, 1);
         *timer = 0;
     }
 }
 
 CellActor *PokedexCommon_CreateActor(CellActorUnit *unit, const PokedexActorTemplate *template, HeapID heapId) {
-    return ClActor_Create(unit, template->chars, template->palette, template->cells, &template->setup,
-                          template->surface, heapId);
+    return CellActor_Create(unit, template->chars, template->palette, template->cells, &template->setup,
+                            template->surface, heapId);
 }
 
 u32 PokedexCommon_LoadHabitatSpecies(PokeDexSave *pokedex, PokedexHabitatSave *habitat, u16 **outList, HeapID heapId) {
@@ -221,7 +221,7 @@ u32 PokedexCommon_LoadHabitatSpecies(PokeDexSave *pokedex, PokedexHabitatSave *h
     zone = PokedexHabitatSave_GetZone(habitat);
     type = PokedexHabitatSave_GetType(habitat);
     season = PokedexHabitatSave_GetSeason(habitat);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_HABITAT, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_HABITAT, heapId);
     areaFile = PokedexCommon_GetAreaFile(zone);
     if (areaFile < 0) {
         areaFile = 0;
@@ -245,7 +245,7 @@ void PokedexCommon_BuildHabitatList(PokedexHabitatSave *habitat, PokedexHabitatL
     PokedexHabitatConditions conditions;
     int habitatIndex;
     EventWork *eventWork = GameData_GetEventWork(param->gameData);
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_HABITAT, HEAPID_POKEDEX);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_HABITAT, HEAPID_POKEDEX);
     int index;
 
     PokedexCommon_GetConditions(&conditions, eventWork);
@@ -306,9 +306,9 @@ void PokedexCommon_BuildHabitatList(PokedexHabitatSave *habitat, PokedexHabitatL
                                 species->other[season][type] = file.entries[k].other[season][type];
                             }
                         }
-                        if (PokeDex_IsCaught(pokedex, species->species)) {
+                        if (PokemonDex_IsCaught(pokedex, species->species)) {
                             species->status = 3;
-                        } else if (PokeDex_IsSeen(pokedex, species->species)) {
+                        } else if (PokemonDex_IsSeen(pokedex, species->species)) {
                             species->status = 2;
                         } else {
                             species->status = 1;
@@ -326,7 +326,7 @@ void PokedexCommon_BuildHabitatSummary(PokedexHabitatSave *habitat, PokedexHabit
     PokedexHabitatConditions conditions;
     PokeDexSave *pokedex;
     EventWork *eventWork = GameData_GetEventWork(param->gameData);
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_HABITAT, HEAPID_POKEDEX);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_HABITAT, HEAPID_POKEDEX);
     int habitatIndex;
     int index;
     int i;
@@ -423,10 +423,11 @@ static void PokedexCommon_GetHabitatStates(u32 *states, const PokedexHabitatFile
         }
         for (j = 0; j < 3; j++) {
             if (present[j] >= 1) {
-                if (states[j] == POKEDEX_HABITAT_STATE_CAUGHT && !PokeDex_IsCaught(pokedex, file->entries[i].species)) {
+                if (states[j] == POKEDEX_HABITAT_STATE_CAUGHT &&
+                    !PokemonDex_IsCaught(pokedex, file->entries[i].species)) {
                     states[j] = POKEDEX_HABITAT_STATE_SEEN;
                 }
-                if (states[j] == POKEDEX_HABITAT_STATE_SEEN && !PokeDex_IsSeen(pokedex, file->entries[i].species)) {
+                if (states[j] == POKEDEX_HABITAT_STATE_SEEN && !PokemonDex_IsSeen(pokedex, file->entries[i].species)) {
                     states[j] = POKEDEX_HABITAT_STATE_UNSEEN;
                 }
             }

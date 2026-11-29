@@ -38,8 +38,8 @@ GameEventReturnCode EventEggDemo_Callback(GameEvent *event, u32 *state, void *da
 
     switch (*state) {
     case STEP_CHECK_EGG:
-        if (!PokeParty_GetParam(work->pkm, PKM_PARAM_IS_EGG, NULL) ||
-            PokeParty_GetParam(work->pkm, PKM_PARAM_BAD_EGG, NULL) == 1) {
+        if (!PokemonParty_GetParam(work->pkm, PKM_PARAM_IS_EGG, NULL) ||
+            PokemonParty_GetParam(work->pkm, PKM_PARAM_BAD_EGG, NULL) == 1) {
             *state = STEP_END;
         } else {
             *state = STEP_SET_PARAM;
@@ -70,7 +70,7 @@ GameEventReturnCode EventEggDemo_Callback(GameEvent *event, u32 *state, void *da
     case STEP_FADE_IN:
         GameEvent_ChainNext(event,
                             CallFieldMapEntranceInTransition(gsys, field, FIELD_TRANSITION_FADE_BLACK, 0, 1, 0, 0));
-        GameBeacon_BroadcastEggHatched((u16)PokeParty_GetParam(work->pkm, PKM_PARAM_SPECIES, NULL));
+        GameBeacon_BroadcastEggHatched((u16)PokemonParty_GetParam(work->pkm, PKM_PARAM_SPECIES, NULL));
         *state = STEP_END;
         break;
     case STEP_END:

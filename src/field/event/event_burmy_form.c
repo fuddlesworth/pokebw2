@@ -27,7 +27,7 @@ static const BurmyForm BURMY_FORMS[35] = {
 
 void burmyTransform(GameData *gameData, PartyPkm *pkm, u32 terrain) {
     PokeDexSave *pokedex = GameData_GetPokedex(gameData);
-    u32 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    u32 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
     int i;
 
     for (i = 0; i < 35; i++) {
@@ -35,8 +35,8 @@ void burmyTransform(GameData *gameData, PartyPkm *pkm, u32 terrain) {
             u32 form = BURMY_FORMS[i].form;
 
             if (species == SPECIES_BURMY) {
-                PokeParty_ChangeForme(pkm, form);
-                PokeDex_RegistPkm(pokedex, pkm);
+                PokemonParty_ChangeForme(pkm, form);
+                PokemonDex_RegistPkm(pokedex, pkm);
             }
             return;
         }

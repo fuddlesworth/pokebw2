@@ -16,7 +16,7 @@ typedef struct {
     // Whether the cell was drawn
     BOOL valid;
     MusicalMultiCellSpriteCellInfo info;
-} MusPokeDrawEquipPos;
+} MusicalPokemonDrawEquipPosition;
 
 // A prop position on a Pokémon, one for each marker cell from kind MUSICAL_POKEMON_DRAW_CELL_EQUIP
 typedef enum {
@@ -38,47 +38,47 @@ typedef struct {
     BOOL active;
     // Whether it shows its front rather than its back
     BOOL isFront;
-    MusicalMcss *mcss;
+    MusicalMcss *multiCellSprite;
     MusicalMcss *front;
     // NULL when it has no back
     MusicalMcss *back;
-    MusPokeDrawEquipPos equips[MUSICAL_POKEMON_DRAW_EQUIP_MAX];
+    MusicalPokemonDrawEquipPosition equips[MUSICAL_POKEMON_DRAW_EQUIP_MAX];
     // The offsets of its marker cells of kinds 4 and 5, and whether they were drawn
     VecFx32 markPosition4;
     VecFx32 markPosition5;
     BOOL markValid4;
     BOOL markValid5;
-} MusPokeDraw;
+} MusicalPokemonDraw;
 
 struct MusPokeDrawSys {
     HeapID heapId;
     MusicalMcssSys *mcssSys;
-    MusPokeDraw pokes[8];
+    MusicalPokemonDraw pokes[8];
 };
 
-MusPokeDrawSys *MusPokeDraw_InitSystem(HeapID heapId);
-void MusPokeDraw_TermSystem(MusPokeDrawSys *sys);
-void MusPokeDraw_UpdateSystem(MusPokeDrawSys *sys);
-void MusPokeDraw_DrawSystem(MusPokeDrawSys *sys);
+MusPokeDrawSys *MusicalPokemonDraw_InitSystem(HeapID heapId);
+void MusicalPokemonDraw_TermSystem(MusPokeDrawSys *sys);
+void MusicalPokemonDraw_UpdateSystem(MusPokeDrawSys *sys);
+void MusicalPokemonDraw_DrawSystem(MusPokeDrawSys *sys);
 // Adds a Pokémon, and its back as well when withBack is set
-MusPokeDraw *MusPokeDraw_AddPoke(MusPokeDrawSys *sys, MusicalPoke *musicalPokemon, BOOL withBack);
-void MusPokeDraw_DelPoke(MusPokeDrawSys *sys, MusPokeDraw *poke);
-void MusPokeDraw_SetPosition(MusPokeDraw *poke, VecFx32 *pos);
-void MusicalPokemonDraw_SetScale(MusPokeDraw *poke, VecFx32 *scale);
-void MusicalPokemonDraw_SetRotation(MusPokeDraw *poke, u16 rotation);
-void MusicalPokemonDraw_SetVisible(MusPokeDraw *poke, BOOL visible);
-BOOL MusicalPokemonDraw_IsVisible(MusPokeDraw *poke);
-void MusicalPokemonDraw_StartAnim(MusPokeDraw *poke);
-void MusicalPokemonDraw_StopAnim(MusPokeDraw *poke);
-void MusicalPokemonDraw_ChangeAnim(MusPokeDraw *poke, u16 anime);
+MusicalPokemonDraw *MusicalPokemonDraw_AddPokemon(MusPokeDrawSys *sys, MusicalPoke *musicalPokemon, BOOL withBack);
+void MusicalPokemonDraw_DelPokemon(MusPokeDrawSys *sys, MusicalPokemonDraw *poke);
+void MusicalPokemonDraw_SetPosition(MusicalPokemonDraw *poke, VecFx32 *pos);
+void MusicalPokemonDraw_SetScale(MusicalPokemonDraw *poke, VecFx32 *scale);
+void MusicalPokemonDraw_SetRotation(MusicalPokemonDraw *poke, u16 rotation);
+void MusicalPokemonDraw_SetVisible(MusicalPokemonDraw *poke, BOOL visible);
+BOOL MusicalPokemonDraw_IsVisible(MusicalPokemonDraw *poke);
+void MusicalPokemonDraw_StartAnim(MusicalPokemonDraw *poke);
+void MusicalPokemonDraw_StopAnim(MusicalPokemonDraw *poke);
+void MusicalPokemonDraw_ChangeAnim(MusicalPokemonDraw *poke, u16 anime);
 // Turns the Pokémon around, to its back or its front
-void MusicalPokemonDraw_TurnAround(MusPokeDraw *poke);
-void MusicalPokemonDraw_SetFront(MusPokeDraw *poke, BOOL front);
-void MusicalPokemonDraw_SetFlip(MusPokeDraw *poke, BOOL flip);
-void MusPokeDraw_SetTexBase(MusPokeDrawSys *sys, u32 base);
-void MusPokeDraw_SetPlttBase(MusPokeDrawSys *sys, u32 base);
-MusPokeDrawEquipPos *MusPokeDraw_GetEquipPos(MusPokeDraw *poke, int pos);
-VecFx32 *MusPokeDraw_GetMarkPos4(MusPokeDraw *poke);
-VecFx32 *MusicalPokemonDraw_GetMarkPosition5(MusPokeDraw *poke);
+void MusicalPokemonDraw_TurnAround(MusicalPokemonDraw *poke);
+void MusicalPokemonDraw_SetFront(MusicalPokemonDraw *poke, BOOL front);
+void MusicalPokemonDraw_SetFlip(MusicalPokemonDraw *poke, BOOL flip);
+void MusicalPokemonDraw_SetTexBase(MusPokeDrawSys *sys, u32 base);
+void MusicalPokemonDraw_SetPlttBase(MusPokeDrawSys *sys, u32 base);
+MusicalPokemonDrawEquipPosition *MusicalPokemonDraw_GetEquipPosition(MusicalPokemonDraw *poke, int pos);
+VecFx32 *MusicalPokemonDraw_GetMarkPosition4(MusicalPokemonDraw *poke);
+VecFx32 *MusicalPokemonDraw_GetMarkPosition5(MusicalPokemonDraw *poke);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_POKEMON_DRAW_H

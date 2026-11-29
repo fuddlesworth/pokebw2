@@ -41,7 +41,7 @@ static const FieldEffectTaskVTable RIPPLE_TASK_VTABLE = {
 };
 
 static const BillboardActorAnimStep RIPPLE_ANIM_SPREAD[] = {
-    { 0, 0, 0, 3 }, { 1, 0, 0, 3 }, { 2, 0, 0, 3 }, { 3, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 0, 0, 0, 3 }, { 1, 0, 0, 3 }, { 2, 0, 0, 3 }, { 3, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *RIPPLE_ANIMS[] = { RIPPLE_ANIM_SPREAD };
@@ -69,20 +69,20 @@ static void FieldEffectRipple_LoadMaterial(FieldEffectRipple *ripple) {
     request.faceWidth = 16;
     request.faceHeight = 16;
     request.mode = BILLBOARD_ACTOR_LOAD_TRIM;
-    request.texResource = GFL_G3DSysReadArcToolResource(arc, 46);
+    request.texResource = GFL_G3DSystemReadArcToolResource(arc, 46);
     FieldEffects_ApplyLuminanceTable(ripple->effects, request.texResource);
-    ripple->matIndex = BillboardActorSys_ExecMatLoadRequests(ripple->billboardActor, &request, 1);
+    ripple->matIndex = BillboardActorSystem_ExecMatLoadRequests(ripple->billboardActor, &request, 1);
 }
 
 static void FieldEffectRipple_FreeMaterial(FieldEffectRipple *ripple) {
-    BillboardActorSys_FreeMaterials(ripple->billboardActor, ripple->matIndex, 1);
+    BillboardActorSystem_FreeMaterials(ripple->billboardActor, ripple->matIndex, 1);
 }
 
 // Start a ripple at the actor's feet, further back if big, and at its first tile if atInit
 void FieldEffectRipple_Start(FieldEffects *effects, FieldActor *actor, u32 big, u32 atInit) {
     VecFx32 pos;
     RippleTaskParams params;
-    GridPos gpos;
+    GridPosition gpos;
 
     if (atInit) {
         GetActorInitGPosition(actor, &gpos);
@@ -92,7 +92,7 @@ void FieldEffectRipple_Start(FieldEffects *effects, FieldActor *actor, u32 big, 
         pos.y = GetActorPositionY(actor);
 #endif
     } else {
-        CopyActorWPos(actor, &pos);
+        CopyActorWPosition(actor, &pos);
     }
     if (!big) {
         pos.y -= FX32_CONST(8);
@@ -125,15 +125,15 @@ static void RippleTask_Init(FieldEffectTask *task, void *work) {
     request.pos = params->pos;
     request.callback = NULL;
     request.callbackData = rippleTask;
-    rippleTask->actorIndex = BillboardActorSys_ExecActorRequests(billboardActor, 0, &request, 1, 3);
+    rippleTask->actorIndex = BillboardActorSystem_ExecActorRequests(billboardActor, 0, &request, 1, 3);
     if (rippleTask->actorIndex == BILLBOARD_ACTOR_NONE) {
         FieldEffects_DeleteObject(task);
         return;
     }
-    BillboardActorSys_SetActorAnims(billboardActor, rippleTask->actorIndex, RIPPLE_ANIMS, 1);
+    BillboardActorSystem_SetActorAnims(billboardActor, rippleTask->actorIndex, RIPPLE_ANIMS, 1);
     actorIndex = rippleTask->actorIndex;
-    BillboardActorSys_SetActorAnim(billboardActor, actorIndex, 0);
-    BillboardActorSys_SetActorAnimating(billboardActor, actorIndex, TRUE);
+    BillboardActorSystem_SetActorAnim(billboardActor, actorIndex, 0);
+    BillboardActorSystem_SetActorAnimating(billboardActor, actorIndex, TRUE);
 }
 
 static void RippleTask_Free(FieldEffectTask *task, void *work) {
@@ -142,7 +142,7 @@ static void RippleTask_Free(FieldEffectTask *task, void *work) {
     u16 actorIndex = rippleTask->actorIndex;
 
     if (actorIndex != BILLBOARD_ACTOR_NONE) {
-        BillboardActorSys_DeleteActors(billboardActor, actorIndex, 1);
+        BillboardActorSystem_DeleteActors(billboardActor, actorIndex, 1);
     }
 }
 
@@ -150,7 +150,7 @@ static void RippleTask_Update(FieldEffectTask *task, void *work) {
     RippleTask *rippleTask = work;
     u16 cmd;
 
-    if (BillboardActorSys_GetActorLastCmd(rippleTask->ripple->billboardActor, rippleTask->actorIndex, &cmd)) {
+    if (BillboardActorSystem_GetActorLastCommand(rippleTask->ripple->billboardActor, rippleTask->actorIndex, &cmd)) {
         FieldEffects_DeleteObject(task);
     }
 }

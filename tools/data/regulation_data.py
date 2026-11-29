@@ -5,7 +5,7 @@ from the ROM once, and pack builds the archive from them, which the build does.
     regulation_data.py dump extract/b2_us/files res/battle/regulations
     regulation_data.py pack res/battle/regulations ARCHIVE
 
-<n>.json is regulation n (Regulation in regulation.h), which PokeRegulation_Load and PokeRegulation_LoadNew read by
+<n>.json is regulation n (Regulation in regulation.h), which PokemonRegulation_Load and PokemonRegulation_LoadNew read by
 number for the Union Room, the Wi-Fi and wireless battles, the Battle Subway, Pokéstar Studios and the field's
 battles: the rules a team must meet, the level it is set to, and the battle it is for. Its name is a message of
 res/text/system/battle_type_names.txt, species and items are their SPECIES_* and ITEM_* constants, and the

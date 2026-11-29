@@ -48,11 +48,11 @@ static void BGWindowFrame_NoTransfer(u8 bg);
 
 static void (*const sBGWindowFrameTransferFuncs[])(u8 bg) = {
     [BGWINFRAME_TRANSFER_NONE] = BGWindowFrame_NoTransfer,
-    [BGWINFRAME_TRANSFER_NOW] = GFL_BGSysLoadScr,
-    [BGWINFRAME_TRANSFER_VBLANK] = GFL_BGSysQueueScrLoad,
+    [BGWINFRAME_TRANSFER_NOW] = GFL_BGSystemLoadScript,
+    [BGWINFRAME_TRANSFER_VBLANK] = GFL_BGSystemQueueScriptLoad,
 };
 
-BGWinFrame *BGWinFrame_Create(u32 transferMode, u32 count, HeapID heapId) {
+BGWinFrame *BGWindowFrame_Create(u32 transferMode, u32 count, HeapID heapId) {
     BGWinFrame *frames = GFL_HeapAllocate(heapId, sizeof(BGWinFrame), FALSE, "bgwinfrm.c", 86);
 
     frames->count = count;
@@ -63,7 +63,7 @@ BGWinFrame *BGWinFrame_Create(u32 transferMode, u32 count, HeapID heapId) {
     return frames;
 }
 
-void BGWinFrame_Delete(BGWinFrame *frames) {
+void BGWindowFrame_Delete(BGWinFrame *frames) {
     u32 i;
 
     for (i = 0; i < frames->count; i++) {
@@ -75,7 +75,7 @@ void BGWinFrame_Delete(BGWinFrame *frames) {
     GFL_HeapFree(frames);
 }
 
-void BGWinFrame_InitFrame(BGWinFrame *frames, u32 index, u32 bg, u32 width, u32 height) {
+void BGWindowFrame_InitFrame(BGWinFrame *frames, u32 index, u32 bg, u32 width, u32 height) {
     BGWindowFrameEntry *frame = &frames->entries[index];
 
     frame->screen = GFL_HeapAllocate(frames->heapId, width * height * sizeof(u16), TRUE, "bgwinfrm.c", 138);
@@ -92,29 +92,29 @@ void BGWinFrame_InitFrame(BGWinFrame *frames, u32 index, u32 bg, u32 width, u32 
     frame->bottom = SCREEN_HEIGHT_TILES;
 }
 
-void BGWinFrame_SetScreen(BGWinFrame *frames, u32 index, u16 *screen) {
+void BGWindowFrame_SetScreen(BGWinFrame *frames, u32 index, u16 *screen) {
     BGWindowFrameEntry *frame = &frames->entries[index];
 
     MIi_CpuCopy16(screen, frame->screen, frame->width * frame->height * sizeof(u16));
 }
 
-void BGWinFrame_LoadScreen(BGWinFrame *frames, u32 index, u32 arcId, u32 fileId, BOOL compressed) {
+void BGWindowFrame_LoadScreen(BGWinFrame *frames, u32 index, u32 arcId, u32 fileId, BOOL compressed) {
     NNSG2dScreenData *screen;
     void *file = GFL_G2DIOReadNSCR(arcId, fileId, compressed, &screen, frames->heapId);
 
-    BGWinFrame_SetScreen(frames, index, (u16 *)screen->rawData);
+    BGWindowFrame_SetScreen(frames, index, (u16 *)screen->rawData);
     GFL_HeapFree(file);
 }
 
-void BGWinFrame_LoadScreenArc(BGWinFrame *frames, u32 index, ArcTool *arc, u32 fileId, BOOL compressed) {
+void BGWindowFrame_LoadScreenArc(BGWinFrame *frames, u32 index, ArcTool *arc, u32 fileId, BOOL compressed) {
     NNSG2dScreenData *screen;
     void *file = GFL_G2DIOReadNSCRArc(arc, fileId, compressed, &screen, frames->heapId);
 
-    BGWinFrame_SetScreen(frames, index, (u16 *)screen->rawData);
+    BGWindowFrame_SetScreen(frames, index, (u16 *)screen->rawData);
     GFL_HeapFree(file);
 }
 
-void BGWinFrame_Put(BGWinFrame *frames, u32 index, s8 x, s8 y) {
+void BGWindowFrame_Put(BGWinFrame *frames, u32 index, s8 x, s8 y) {
     BGWindowFrameEntry *frame = &frames->entries[index];
     u8 putX, putY, sizeX, sizeY, srcX, srcY;
 
@@ -148,16 +148,17 @@ void BGWinFrame_Put(BGWinFrame *frames, u32 index, s8 x, s8 y) {
         sizeY -= y + frame->height - frame->bottom;
     }
 
-    GFL_BGSysLoadScrArea(frame->bg, putX, putY, sizeX, sizeY, frame->screen, srcX, srcY, frame->width, frame->height);
+    GFL_BGSystemLoadScriptArea(frame->bg, putX, putY, sizeX, sizeY, frame->screen, srcX, srcY, frame->width,
+                               frame->height);
     sBGWindowFrameTransferFuncs[frames->transferMode](frame->bg);
     frame->hidden = FALSE;
 }
 
-void BGWinFrame_Show(BGWinFrame *frames, u32 index) {
-    BGWinFrame_Put(frames, index, frames->entries[index].x, frames->entries[index].y);
+void BGWindowFrame_Show(BGWinFrame *frames, u32 index) {
+    BGWindowFrame_Put(frames, index, frames->entries[index].x, frames->entries[index].y);
 }
 
-void BGWinFrame_Hide(BGWinFrame *frames, u32 index) {
+void BGWindowFrame_Hide(BGWinFrame *frames, u32 index) {
     BGWindowFrameEntry *frame = &frames->entries[index];
     s8 x, y, sizeX, sizeY;
 
@@ -187,11 +188,11 @@ void BGWinFrame_Hide(BGWinFrame *frames, u32 index) {
         sizeY -= frame->y + frame->height - frame->bottom;
     }
 
-    GFL_BGSysFillScrArea(frame->bg, 0, x, y, sizeX, sizeY, BGSYS_FILL_KEEP_PALETTE);
+    GFL_BGSystemFillScriptArea(frame->bg, 0, x, y, sizeX, sizeY, BGSYS_FILL_KEEP_PALETTE);
     sBGWindowFrameTransferFuncs[frames->transferMode](frame->bg);
 }
 
-void BGWinFrame_StartMove(BGWinFrame *frames, u32 index, s8 moveX, s8 moveY, u8 count) {
+void BGWindowFrame_StartMove(BGWinFrame *frames, u32 index, s8 moveX, s8 moveY, u8 count) {
     BGWindowFrameEntry *frame = &frames->entries[index];
 
     frame->moveX = moveX;
@@ -201,7 +202,7 @@ void BGWinFrame_StartMove(BGWinFrame *frames, u32 index, s8 moveX, s8 moveY, u8 
     frames->moving = TRUE;
 }
 
-void BGWinFrame_UpdateMoves(BGWinFrame *frames) {
+void BGWindowFrame_UpdateMoves(BGWinFrame *frames) {
     u32 i;
 
     if (frames->moving == FALSE) {
@@ -209,20 +210,20 @@ void BGWinFrame_UpdateMoves(BGWinFrame *frames) {
     }
     frames->moving = FALSE;
     for (i = 0; i < frames->count; i++) {
-        if (BGWinFrame_MoveStep(frames, i) == TRUE) {
+        if (BGWindowFrame_MoveStep(frames, i) == TRUE) {
             frames->moving = TRUE;
         }
     }
 }
 
-BOOL BGWinFrame_MoveStep(BGWinFrame *frames, u32 index) {
+BOOL BGWindowFrame_MoveStep(BGWinFrame *frames, u32 index) {
     if (frames->entries[index].moving == 0) {
         return FALSE;
     }
-    BGWinFrame_Hide(frames, index);
+    BGWindowFrame_Hide(frames, index);
     frames->entries[index].x += frames->entries[index].moveX;
     frames->entries[index].y += frames->entries[index].moveY;
-    BGWinFrame_Show(frames, index);
+    BGWindowFrame_Show(frames, index);
     frames->entries[index].moveCount--;
     if (frames->entries[index].moveCount == 0) {
         frames->entries[index].moving = 0;
@@ -231,11 +232,11 @@ BOOL BGWinFrame_MoveStep(BGWinFrame *frames, u32 index) {
     return TRUE;
 }
 
-BOOL BGWinFrame_IsMoving(BGWinFrame *frames, u32 index) {
+BOOL BGWindowFrame_IsMoving(BGWinFrame *frames, u32 index) {
     return frames->entries[index].moving;
 }
 
-void BGWinFrame_SetPalette(BGWinFrame *frames, u32 index, u8 x, u8 y, u8 width, u8 height, u8 palette) {
+void BGWindowFrame_SetPalette(BGWinFrame *frames, u32 index, u8 x, u8 y, u8 width, u8 height, u8 palette) {
     u16 *screen = frames->entries[index].screen;
     u32 frameWidth = frames->entries[index].width;
     u16 i, j;
@@ -247,15 +248,15 @@ void BGWinFrame_SetPalette(BGWinFrame *frames, u32 index, u8 x, u8 y, u8 width, 
     }
 }
 
-void BGWinFrame_WriteBmpWin(BGWinFrame *frames, u32 index, BmpWin *window) {
+void BGWindowFrame_WriteBmpWindow(BGWinFrame *frames, u32 index, BmpWin *window) {
     u16 *screen = frames->entries[index].screen;
     u32 frameWidth = frames->entries[index].width;
-    u16 charPos = BmpWin_GetCharPos(window);
-    u16 palette = BmpWin_GetPalette(window) << 12;
-    u8 sizeX = BmpWin_GetSizeX(window);
-    u8 sizeY = BmpWin_GetSizeY(window);
-    u8 posX = BmpWin_GetPosX(window);
-    u8 posY = BmpWin_GetPosY(window);
+    u16 charPosition = BmpWindow_GetCharPosition(window);
+    u16 palette = BmpWindow_GetPalette(window) << 12;
+    u8 sizeX = BmpWindow_GetSizeX(window);
+    u8 sizeY = BmpWindow_GetSizeY(window);
+    u8 posX = BmpWindow_GetPositionX(window);
+    u8 posY = BmpWindow_GetPositionY(window);
     u16 i, j;
 
     for (i = 0; i < sizeY; i++) {
@@ -266,21 +267,21 @@ void BGWinFrame_WriteBmpWin(BGWinFrame *frames, u32 index, BmpWin *window) {
             if (posX + j >= frames->entries[index].width) {
                 break;
             }
-            screen[(posY + i) * frameWidth + posX + j] = palette + (charPos + j);
+            screen[(posY + i) * frameWidth + posX + j] = palette + (charPosition + j);
         }
-        charPos += sizeX;
+        charPosition += sizeX;
     }
 }
 
-u16 *BGWinFrame_GetScreen(BGWinFrame *frames, u32 index) {
+u16 *BGWindowFrame_GetScreen(BGWinFrame *frames, u32 index) {
     return frames->entries[index].screen;
 }
 
-u8 BGWinFrame_GetBG(BGWinFrame *frames, u32 index) {
+u8 BGWindowFrame_GetBG(BGWinFrame *frames, u32 index) {
     return frames->entries[index].bg;
 }
 
-void BGWinFrame_GetPos(BGWinFrame *frames, u32 index, s8 *x, s8 *y) {
+void BGWindowFrame_GetPosition(BGWinFrame *frames, u32 index, s8 *x, s8 *y) {
     if (x != NULL) {
         *x = frames->entries[index].x;
     }
@@ -289,7 +290,7 @@ void BGWinFrame_GetPos(BGWinFrame *frames, u32 index, s8 *x, s8 *y) {
     }
 }
 
-void BGWinFrame_GetSize(BGWinFrame *frames, u32 index, u16 *width, u16 *height) {
+void BGWindowFrame_GetSize(BGWinFrame *frames, u32 index, u16 *width, u16 *height) {
     if (width != NULL) {
         *width = frames->entries[index].width;
     }
@@ -298,7 +299,7 @@ void BGWinFrame_GetSize(BGWinFrame *frames, u32 index, u16 *width, u16 *height) 
     }
 }
 
-void BGWinFrame_SetArea(BGWinFrame *frames, u32 index, s8 left, s8 right, s8 top, s8 bottom) {
+void BGWindowFrame_SetArea(BGWinFrame *frames, u32 index, s8 left, s8 right, s8 top, s8 bottom) {
     frames->entries[index].left = left;
     frames->entries[index].right = right;
     frames->entries[index].top = top;

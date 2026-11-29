@@ -17,24 +17,24 @@
 // What the screen shows, BattlePlayers' demoType: the introduction or the result, of a battle of two or of four players
 enum {
     COMM_BATTLE_DEMO_TYPE_NONE,
-    COMM_BTL_DEMO_TYPE_SINGLE_START,
-    COMM_BTL_DEMO_TYPE_SINGLE_END,
-    COMM_BTL_DEMO_TYPE_MULTI_START,
-    COMM_BTL_DEMO_TYPE_MULTI_END,
+    COMM_BATTLE_DEMO_TYPE_SINGLE_START,
+    COMM_BATTLE_DEMO_TYPE_SINGLE_END,
+    COMM_BATTLE_DEMO_TYPE_MULTI_START,
+    COMM_BATTLE_DEMO_TYPE_MULTI_END,
 };
 
 // BattlePlayers' result, for the first player's side
 enum {
-    COMM_BTL_DEMO_RESULT_WIN,
-    COMM_BTL_DEMO_RESULT_LOSE,
-    COMM_BTL_DEMO_RESULT_DRAW,
+    COMM_BATTLE_DEMO_RESULT_WINDOW,
+    COMM_BATTLE_DEMO_RESULT_LOSE,
+    COMM_BATTLE_DEMO_RESULT_DRAW,
 };
 
 // What the result screen shows a Pokémon as, a BattlePlayer's order[]
 enum {
     COMM_BATTLE_DEMO_POKEMON_HEALTHY,
     COMM_BATTLE_DEMO_POKEMON_SICK,
-    COMM_BTL_DEMO_POKE_FAINTED,
+    COMM_BATTLE_DEMO_POKEMON_FAINTED,
     COMM_BATTLE_DEMO_POKEMON_NONE,
 };
 
@@ -47,6 +47,6 @@ typedef struct {
     GameRecords *records;
 } CommBattleDemoParam;
 
-extern const GameProcFunctions CommBtlDemoProc;
+extern const GameProcFunctions CommBattleDemoProc;
 
 #endif // POKEBW2_DEMO_COMM_BATTLE_COMM_BATTLE_DEMO_H

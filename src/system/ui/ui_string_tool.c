@@ -47,7 +47,7 @@ static void FormatDecimal(StrBuf *stringBuffer, u32 number, u32 digits, u32 pad,
     const u16 *chars = ascii == FALSE ? digitsMono : digitsAscii;
     u32 div;
 
-    GFL_StrBufClear(stringBuffer);
+    GFL_StringBufClear(stringBuffer);
     for (div = decimalExponents[digits - 1]; div != 0; div /= 10) {
         u16 digit = number / div;
 
@@ -55,11 +55,11 @@ static void FormatDecimal(StrBuf *stringBuffer, u32 number, u32 digits, u32 pad,
         if (digit >= 10) {
             digit = 10;
         }
-        if (pad == NUM_PAD_ZERO || digit != 0 || div == 1) {
-            pad = NUM_PAD_ZERO;
-            GFL_StrBufAppend(stringBuffer, chars[digit]);
-        } else if (pad == NUM_PAD_SPACE) {
-            GFL_StrBufAppend(stringBuffer, ascii == FALSE ? 0x3000 : ' ');
+        if (pad == NUMBER_PAD_ZERO || digit != 0 || div == 1) {
+            pad = NUMBER_PAD_ZERO;
+            GFL_StringBufAppend(stringBuffer, chars[digit]);
+        } else if (pad == NUMBER_PAD_SPACE) {
+            GFL_StringBufAppend(stringBuffer, ascii == FALSE ? 0x3000 : ' ');
         }
     }
 }
@@ -68,7 +68,7 @@ static void FormatHex(StrBuf *stringBuffer, u32 number, u32 digits, u32 pad, BOO
     const u16 *chars = ascii == FALSE ? hexDigitsMono : hexDigitsAscii;
     u32 div;
 
-    GFL_StrBufClear(stringBuffer);
+    GFL_StringBufClear(stringBuffer);
     for (div = hexExponents[digits - 1]; div != 0; div /= 16) {
         u16 digit = number / div;
 
@@ -76,11 +76,11 @@ static void FormatHex(StrBuf *stringBuffer, u32 number, u32 digits, u32 pad, BOO
         if (digit >= 16) {
             digit = 16;
         }
-        if (pad == NUM_PAD_ZERO || digit != 0 || div == 1) {
-            pad = NUM_PAD_ZERO;
-            GFL_StrBufAppend(stringBuffer, chars[digit]);
-        } else if (pad == NUM_PAD_SPACE) {
-            GFL_StrBufAppend(stringBuffer, ascii == FALSE ? 0x3000 : ' ');
+        if (pad == NUMBER_PAD_ZERO || digit != 0 || div == 1) {
+            pad = NUMBER_PAD_ZERO;
+            GFL_StringBufAppend(stringBuffer, chars[digit]);
+        } else if (pad == NUMBER_PAD_SPACE) {
+            GFL_StringBufAppend(stringBuffer, ascii == FALSE ? 0x3000 : ' ');
         }
     }
 }
@@ -97,11 +97,11 @@ void GFL_WordSetFormatNumber(StrBuf *stringBuffer, s32 number, u32 digits, u32 p
     u32 div;
     u16 negative;
 
-    GFL_StrBufClear(stringBuffer);
+    GFL_StringBufClear(stringBuffer);
     negative = number < 0 ? TRUE : FALSE;
     if (negative) {
         number *= -1;
-        GFL_StrBufAppend(stringBuffer, ascii == FALSE ? 0x30fc : '-');
+        GFL_StringBufAppend(stringBuffer, ascii == FALSE ? 0x30fc : '-');
     }
     for (div = tenExponents[digits]; div != 0; div /= 10) {
         u16 digit = (u32)number / div;
@@ -110,21 +110,21 @@ void GFL_WordSetFormatNumber(StrBuf *stringBuffer, s32 number, u32 digits, u32 p
         if (digit >= 10) {
             digit = 10;
         }
-        if (pad == NUM_PAD_ZERO) {
-            GFL_StrBufAppend(stringBuffer, chars[digit]);
+        if (pad == NUMBER_PAD_ZERO) {
+            GFL_StringBufAppend(stringBuffer, chars[digit]);
         } else if (digit != 0 || div == 1) {
             // Digits after the first one that is not zero are all printed
-            pad = NUM_PAD_ZERO;
-            GFL_StrBufAppend(stringBuffer, chars[digit]);
-        } else if (pad == NUM_PAD_SPACE) {
-            GFL_StrBufAppend(stringBuffer, ascii == FALSE ? 0x3000 : ' ');
+            pad = NUMBER_PAD_ZERO;
+            GFL_StringBufAppend(stringBuffer, chars[digit]);
+        } else if (pad == NUMBER_PAD_SPACE) {
+            GFL_StringBufAppend(stringBuffer, ascii == FALSE ? 0x3000 : ' ');
         }
     }
 }
 
 // Copies at most n characters, the last of which is always the terminator
 void wcharsncpy(const u16 *src, u16 *dest, u32 n) {
-    u16 eom = GFL_StrBufGetTerminator();
+    u16 eom = GFL_StringBufGetTerminator();
     u32 i;
 
     for (i = 0; i < n; i++) {
@@ -137,7 +137,7 @@ void wcharsncpy(const u16 *src, u16 *dest, u32 n) {
 }
 
 BOOL wcharscmp(const u16 *a, const u16 *b) {
-    u16 eom = GFL_StrBufGetTerminator();
+    u16 eom = GFL_StringBufGetTerminator();
 
     while (*a != eom) {
         if (*a != *b) {
@@ -152,7 +152,7 @@ BOOL wcharscmp(const u16 *a, const u16 *b) {
     return TRUE;
 }
 
-u16 GFL_StrCharToUpperCase(u16 c) {
+u16 GFL_StringCharToUpperCase(u16 c) {
     if (c >= 'a' && c <= 'z') {
         c -= 'a' - 'A';
     }
@@ -172,14 +172,14 @@ u16 GFL_StringCharRemoveAccents(u16 c) {
     return c;
 }
 
-BOOL GFL_StrBufCmpIgnoreAccents(const StrBuf *a, const StrBuf *b) {
-    u16 eom = GFL_StrBufGetTerminator();
-    const u16 *stringA = GFL_StrBufGetStringPtr(a);
-    const u16 *stringB = GFL_StrBufGetStringPtr(b);
+BOOL GFL_StringBufCmpIgnoreAccents(const StrBuf *a, const StrBuf *b) {
+    u16 eom = GFL_StringBufGetTerminator();
+    const u16 *stringA = GFL_StringBufGetStringPtr(a);
+    const u16 *stringB = GFL_StringBufGetStringPtr(b);
 
     while (*stringA != eom) {
-        if (GFL_StrCharToUpperCase(GFL_StringCharRemoveAccents(*stringA)) !=
-            GFL_StrCharToUpperCase(GFL_StringCharRemoveAccents(*stringB))) {
+        if (GFL_StringCharToUpperCase(GFL_StringCharRemoveAccents(*stringA)) !=
+            GFL_StringCharToUpperCase(GFL_StringCharRemoveAccents(*stringB))) {
             return FALSE;
         }
         stringA++;
@@ -192,16 +192,17 @@ BOOL GFL_StrBufCmpIgnoreAccents(const StrBuf *a, const StrBuf *b) {
 }
 
 BOOL GFL_StringBufIsCompressed(const StrBuf *stringBuffer) {
-    if (GFL_StrBufGetCharCount(stringBuffer) != 0 && *GFL_StrBufGetStringPtr(stringBuffer) == COMPRESSED_STRING_MARK) {
+    if (GFL_StringBufGetCharCount(stringBuffer) != 0 &&
+        *GFL_StringBufGetStringPtr(stringBuffer) == COMPRESSED_STRING_MARK) {
         return TRUE;
     }
     return FALSE;
 }
 
 // A compressed string is its mark, then 9-bit characters, from the bottom bits of each character on
-void GFL_StrBufUncompress(StrBuf *dest, const StrBuf *src) {
+void GFL_StringBufUncompress(StrBuf *dest, const StrBuf *src) {
     if (GFL_StringBufIsCompressed(src)) {
-        const u16 *str = GFL_StrBufGetStringPtr(src) + 1;
+        const u16 *str = GFL_StringBufGetStringPtr(src) + 1;
         int shift = 0;
 
         for (;;) {
@@ -223,9 +224,9 @@ void GFL_StrBufUncompress(StrBuf *dest, const StrBuf *src) {
             } else if (c >= COMPRESSED_SPECIAL_END) {
                 c = '?';
             }
-            GFL_StrBufAppend(dest, c);
+            GFL_StringBufAppend(dest, c);
         }
     } else {
-        GFL_StrBufConcat(dest, src);
+        GFL_StringBufConcat(dest, src);
     }
 }

@@ -81,21 +81,21 @@ u32 TradedPokemonSave_GetId(TradedPokemonSave *block, u32 index) {
 void SetTradedPokemonData(TradedPokemonSave *block, u32 index, PartyPkm *pkm) {
     u16 name[TRADED_POKEMON_NAME_LENGTH];
 
-    block->pokemon[index].level = (u8)PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+    block->pokemon[index].level = (u8)PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
     // Whether the Pokémon has its hidden ability
-    if (PokeParty_GetParam(pkm, 0x71, NULL)) {
-        block->pokemon[index].ability = PokeParty_GetParam(pkm, PKM_PARAM_ABILITY, NULL);
+    if (PokemonParty_GetParam(pkm, 0x71, NULL)) {
+        block->pokemon[index].ability = PokemonParty_GetParam(pkm, PKM_PARAM_ABILITY, NULL);
     } else {
         block->pokemon[index].ability = TRADED_POKEMON_NO_ABILITY;
     }
-    block->pokemon[index].personality = PokeParty_GetParam(pkm, PKM_PARAM_PID, NULL);
-    block->pokemon[index].id = PokeParty_GetParam(pkm, PKM_PARAM_ID, NULL);
+    block->pokemon[index].personality = PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL);
+    block->pokemon[index].id = PokemonParty_GetParam(pkm, PKM_PARAM_ID, NULL);
     // Whether the Pokémon has a nickname
-    if (PokeParty_GetParam(pkm, 0x75, NULL)) {
-        PokeParty_GetParam(pkm, PKM_PARAM_NICKNAME_RAW, block->pokemon[index].nickname);
+    if (PokemonParty_GetParam(pkm, 0x75, NULL)) {
+        PokemonParty_GetParam(pkm, PKM_PARAM_NICKNAME_RAW, block->pokemon[index].nickname);
     } else {
-        GFL_MsgDataLoadRawStr(g_PMLSpeciesNamesResident, PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL), name,
-                              TRADED_POKEMON_NAME_LENGTH);
+        GFL_MessageDataLoadRawString(g_PMLSpeciesNamesResident, PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL),
+                                     name, TRADED_POKEMON_NAME_LENGTH);
         wcharsncpy(name, block->pokemon[index].nickname, TRADED_POKEMON_NAME_LENGTH);
     }
     block->pokemon[index].traded = TRUE;

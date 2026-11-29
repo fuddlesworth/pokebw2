@@ -120,7 +120,7 @@ void *DWCRapCommon_Alloc(DWCAllocType name, u32 size, int align) {
     }
 
     if (ptr == NULL) {
-        AssertFailErrorDisp();
+        AssertFailErrorDisplay();
         NetState_RecordError(0, 0, 0, 0x3ee);
         return NULL;
     }

@@ -1,5 +1,5 @@
 // The field map's process, which makes the field's heaps and its Field (fieldmap.c) and runs the field's routines.
-// The ROM doesn't name the file; the name is a guess. Its FIELDMAP_PROC_FUNCS lies ahead of fieldmap.c's smallest
+// The ROM doesn't name the file; the name is a guess. Its FIELD_MAP_PROC_FUNCS lies ahead of fieldmap.c's smallest
 // table, and no layout of one file gives that: a global that no code refers to gets a section of its own after the
 // shared one, and the shared one starts with its smallest object. Names from swan
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
@@ -25,7 +25,7 @@ enum {
 
 u8 g_FieldHeapMemory[FIELD_CELL_ACTOR_HEAP_SIZE];
 
-const GameProcFunctions FIELDMAP_PROC_FUNCS = { FieldMapProc_Init, FieldMapProc_Update, FieldMapProc_End };
+const GameProcFunctions FIELD_MAP_PROC_FUNCS = { FieldMapProc_Init, FieldMapProc_Update, FieldMapProc_End };
 
 BOOL FieldMapProc_Init(GameProc *proc, u32 *seq, void *param, void *work) {
     GameSystem *gsys = param;
@@ -35,15 +35,15 @@ BOOL FieldMapProc_Init(GameProc *proc, u32 *seq, void *param, void *work) {
         Field **procWork;
         u32 heapSize = GetFieldMapZoneHeapSize(PlayerState_GetZoneID(GSYS_GetPlayerState(gsys))) - FIELD_MENU_HEAP_SIZE;
 
-        GFL_HeapCreateChild(HEAPID_USER, HEAPID_FIELDMAP, heapSize);
+        GFL_HeapCreateChild(HEAPID_USER, HEAPID_FIELD_MAP, heapSize);
         GFL_HeapCreateChild(HEAPID_USER, HEAPID_FIELD_MENU, FIELD_MENU_HEAP_SIZE);
-        GFL_HeapCreateChild(HEAPID_FIELDMAP, HEAPID_FIELD_PARTICLE, 0xc000);
-        GFL_HeapCreateRoot(g_FieldHeapMemory, FIELD_CELL_ACTOR_HEAP_SIZE, HEAPID_FIELD_CLACT);
-        GFL_HeapCreateChild(HEAPID_FIELD_CLACT, HEAPID_FIELD_WEATHER, 0x6400);
-        GFL_HeapCreateChild(HEAPID_FIELD_CLACT, HEAPID_FIELD_PLACE_NAME, 0x7400);
-        GFL_HeapCreateChild(HEAPID_FIELD_CLACT, HEAPID_FIELD_SCENEAREA, 0x500);
-        procWork = GFL_ProcInitSubsystem(proc, sizeof(Field *), HEAPID_FIELDMAP);
-        *procWork = Field_Create(gsys, HEAPID_FIELDMAP);
+        GFL_HeapCreateChild(HEAPID_FIELD_MAP, HEAPID_FIELD_PARTICLE, 0xc000);
+        GFL_HeapCreateRoot(g_FieldHeapMemory, FIELD_CELL_ACTOR_HEAP_SIZE, HEAPID_FIELD_CELL_ACTOR);
+        GFL_HeapCreateChild(HEAPID_FIELD_CELL_ACTOR, HEAPID_FIELD_WEATHER, 0x6400);
+        GFL_HeapCreateChild(HEAPID_FIELD_CELL_ACTOR, HEAPID_FIELD_PLACE_NAME, 0x7400);
+        GFL_HeapCreateChild(HEAPID_FIELD_CELL_ACTOR, HEAPID_FIELD_SCENEAREA, 0x500);
+        procWork = GFL_ProcInitSubsystem(proc, sizeof(Field *), HEAPID_FIELD_MAP);
+        *procWork = Field_Create(gsys, HEAPID_FIELD_MAP);
         GSYS_SetField(gsys, *procWork);
         (*seq)++;
         break;
@@ -53,10 +53,10 @@ BOOL FieldMapProc_Init(GameProc *proc, u32 *seq, void *param, void *work) {
         if (!GSYS_IsCGearOn(gsys)) {
             GameCommSys *comm = GSYS_GetGameCommSystem(gsys);
 
-            switch (GameCommSys_BootCheck(comm)) {
+            switch (GameCommSystem_BootCheck(comm)) {
             case GAME_COMM_NO_BEACON_SEARCH:
             case GAME_COMM_NO_INTRUDE:
-                GameCommSys_ExitReq(comm);
+                GameCommSystem_ExitRequest(comm);
                 break;
             }
         }
@@ -82,10 +82,10 @@ BOOL FieldMapProc_End(GameProc *proc, u32 *seq, void *param, void *work) {
     GFL_HeapDelete(HEAPID_FIELD_SCENEAREA);
     GFL_HeapDelete(HEAPID_FIELD_WEATHER);
     GFL_HeapDelete(HEAPID_FIELD_PLACE_NAME);
-    GFL_HeapDelete(HEAPID_FIELD_CLACT);
+    GFL_HeapDelete(HEAPID_FIELD_CELL_ACTOR);
     GFL_HeapDelete(HEAPID_FIELD_PARTICLE);
     GFL_HeapDelete(HEAPID_FIELD_MENU);
-    GFL_HeapDelete(HEAPID_FIELDMAP);
+    GFL_HeapDelete(HEAPID_FIELD_MAP);
     CheckResetKeldeoOrdinaryForme(gsys);
     return TRUE;
 }

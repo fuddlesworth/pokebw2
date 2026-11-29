@@ -4,7 +4,7 @@
 
 // A table of a sine wave. The file's name is a guess: the ROM has no string for it
 
-void SinWaveTable_Make(s16 *table, u32 count, u16 step, fx32 amplitude) {
+void SineWaveTable_Make(s16 *table, u32 count, u16 step, fx32 amplitude) {
     u32 i;
     u16 angle = 0;
 

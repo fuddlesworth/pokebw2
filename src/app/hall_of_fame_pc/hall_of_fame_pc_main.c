@@ -27,7 +27,7 @@
 
 static void HallOfFamePCMain_VBlank(TCB *tcb, void *data);
 
-static const BGSysVRAMConfig sHallOfFamePCMainVramBanks = {
+static const BGSystemVRAMConfig sHallOfFamePCMainVramBanks = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -44,27 +44,27 @@ void HallOfFamePCMain_ExitVBlank(HallOfFamePCWork *wk) {
 static void HallOfFamePCMain_VBlank(TCB *tcb, void *data) {
     HallOfFamePCWork *wk = data;
 
-    GFL_BGSysUpdate();
-    ClActSys_VBlank();
+    GFL_BGSystemUpdate();
+    CellActorSystem_VBlank();
     PaletteFade_Transfer(wk->palFade);
     OS_SetIrqCheckFlag(OS_IE_V_BLANK);
 }
 
 void HallOfFamePCMain_InitVram(void) {
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sHallOfFamePCMainVramBanks);
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sHallOfFamePCMainVramBanks);
 }
 
-const BGSysVRAMConfig *HallOfFamePCMain_GetVramBanks(void) {
+const BGSystemVRAMConfig *HallOfFamePCMain_GetVramBanks(void) {
     return &sHallOfFamePCMainVramBanks;
 }
 
 void HallOfFamePCMain_InitBg(void) {
-    GFL_BGSysCreate(HEAPID_HALL_OF_FAME_PC);
+    GFL_BGSystemCreate(HEAPID_HALL_OF_FAME_PC);
 
     {
-        BGSysLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
-        GFL_BGSysSetLCDConfig(&config);
+        BGSystemLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+        GFL_BGSystemSetLCDConfig(&config);
     }
 
     // The touch screen, which the main engine drives
@@ -84,7 +84,7 @@ void HallOfFamePCMain_InitBg(void) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(0, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(0, &setup, BGMODE_TEXT);
     }
     {
         BGSetup setup = {
@@ -102,7 +102,7 @@ void HallOfFamePCMain_InitBg(void) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(1, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(1, &setup, BGMODE_TEXT);
     }
     {
         BGSetup setup = {
@@ -120,7 +120,7 @@ void HallOfFamePCMain_InitBg(void) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(2, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(2, &setup, BGMODE_TEXT);
     }
     {
         BGSetup setup = {
@@ -138,7 +138,7 @@ void HallOfFamePCMain_InitBg(void) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(3, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(3, &setup, BGMODE_TEXT);
     }
 
     // The top screen
@@ -158,7 +158,7 @@ void HallOfFamePCMain_InitBg(void) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(4, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(4, &setup, BGMODE_TEXT);
     }
     {
         BGSetup setup = {
@@ -176,43 +176,43 @@ void HallOfFamePCMain_InitBg(void) {
             GX_BG_AREAOVER_XLU,
             FALSE,
         };
-        GFL_BGSysCreateBG(5, &setup, BGMODE_TEXT);
+        GFL_BGSystemCreateBG(5, &setup, BGMODE_TEXT);
     }
 
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1, TRUE);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1, TRUE);
 }
 
 void HallOfFamePCMain_ExitBg(void) {
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1, FALSE);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(4);
-    GFL_BGSysReleaseBG(3);
-    GFL_BGSysReleaseBG(2);
-    GFL_BGSysReleaseBG(1);
-    GFL_BGSysReleaseBG(0);
-    GFL_BGSysFree();
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1, FALSE);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(4);
+    GFL_BGSystemReleaseBG(3);
+    GFL_BGSystemReleaseBG(2);
+    GFL_BGSystemReleaseBG(1);
+    GFL_BGSystemReleaseBG(0);
+    GFL_BGSystemFree();
 }
 
 void HallOfFamePCMain_LoadBgGraphic(void) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_HALL_OF_FAME_PC, HEAPID_TAIL(HEAPID_HALL_OF_FAME_PC));
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_HALL_OF_FAME_PC, HEAPID_TAIL(HEAPID_HALL_OF_FAME_PC));
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, PALTYPE_MAIN_BG, 0, 0x80, HEAPID_HALL_OF_FAME_PC);
     GFL_G2DIOLoadArcNCLRDefault(arc, 6, PALTYPE_SUB_BG, 0, 0x40, HEAPID_HALL_OF_FAME_PC);
-    GFL_BGSysLoadArcNCGRStatic(arc, 0, 0, 0, 0, TRUE, HEAPID_HALL_OF_FAME_PC);
-    GFL_BGSysLoadArcNCGRStatic(arc, 5, 4, 0, 0, TRUE, HEAPID_HALL_OF_FAME_PC);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 2, 0, 0, 0, TRUE, HEAPID_HALL_OF_FAME_PC);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 3, 1, 0, 0, TRUE, HEAPID_HALL_OF_FAME_PC);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 4, 2, 0, 0, TRUE, HEAPID_HALL_OF_FAME_PC);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 7, 4, 0, 0, TRUE, HEAPID_HALL_OF_FAME_PC);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 0, 0, 0, 0, TRUE, HEAPID_HALL_OF_FAME_PC);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 5, 4, 0, 0, TRUE, HEAPID_HALL_OF_FAME_PC);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 2, 0, 0, 0, TRUE, HEAPID_HALL_OF_FAME_PC);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 3, 1, 0, 0, TRUE, HEAPID_HALL_OF_FAME_PC);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 4, 2, 0, 0, TRUE, HEAPID_HALL_OF_FAME_PC);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 7, 4, 0, 0, TRUE, HEAPID_HALL_OF_FAME_PC);
     GFL_ArcToolFree(arc);
 
     // The title's window takes the bottom rows of the background's screen
-    GFL_BGSysLoadScrAreaAll(3, (u16 *)GFL_BGSysIsScrHeapExists(0) + 21 * 32, 0, 21, 32, 3);
+    GFL_BGSystemLoadScriptAreaAll(3, (u16 *)GFL_BGSystemIsScriptHeapExists(0) + 21 * 32, 0, 21, 32, 3);
 
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 15 * 0x20, 0x20, HEAPID_HALL_OF_FAME_PC);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 15 * 0x20, 0x20, HEAPID_HALL_OF_FAME_PC);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 15 * 0x20, 0x20, HEAPID_HALL_OF_FAME_PC);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 15 * 0x20, 0x20, HEAPID_HALL_OF_FAME_PC);
 }
 
 void HallOfFamePCMain_InitPaletteFade(HallOfFamePCWork *wk) {
@@ -250,21 +250,22 @@ void HallOfFamePCMain_SetBlend(void) {
 }
 
 void HallOfFamePCMain_InitMessage(HallOfFamePCWork *wk) {
-    wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_HALL_OF_FAME_PC, HEAPID_HALL_OF_FAME_PC);
+    wk->msgData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_HALL_OF_FAME_PC, HEAPID_HALL_OF_FAME_PC);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_HALL_OF_FAME_PC);
     wk->smallFont = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, HEAPID_HALL_OF_FAME_PC);
     wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_HALL_OF_FAME_PC);
     wk->printQueue = PrintQueue_CreateDefault(HEAPID_HALL_OF_FAME_PC);
-    wk->expandBuf = GFL_StrBufCreate(0x400, HEAPID_HALL_OF_FAME_PC);
+    wk->expandBuf = GFL_StringBufCreate(0x400, HEAPID_HALL_OF_FAME_PC);
 }
 
 void HallOfFamePCMain_ExitMessage(HallOfFamePCWork *wk) {
-    GFL_StrBufFree(wk->expandBuf);
+    GFL_StringBufFree(wk->expandBuf);
     PrintQueue_Free(wk->printQueue);
     GFL_WordSetSystemFree(wk->wordSet);
     GFL_FontFree(wk->smallFont);
     GFL_FontFree(wk->font);
-    GFL_MsgDataFree(wk->msgData);
+    GFL_MessageDataFree(wk->msgData);
 }
 
 // The buffers that the save's functions copy the Pokémon's names into
@@ -273,8 +274,8 @@ static inline void HallOfFamePCMain_CreateTeamStrings(HallOfFamePCWork *wk) {
 
     for (i = 0; i < HALL_OF_FAME_TEAMS; i++) {
         for (j = 0; j < HALL_OF_FAME_TEAM_SIZE; j++) {
-            wk->teams[i].pokemon[j].nickname = GFL_StrBufCreate(0x20, HEAPID_HALL_OF_FAME_PC);
-            wk->teams[i].pokemon[j].trainerName = GFL_StrBufCreate(0x20, HEAPID_HALL_OF_FAME_PC);
+            wk->teams[i].pokemon[j].nickname = GFL_StringBufCreate(0x20, HEAPID_HALL_OF_FAME_PC);
+            wk->teams[i].pokemon[j].trainerName = GFL_StringBufCreate(0x20, HEAPID_HALL_OF_FAME_PC);
         }
     }
 }
@@ -322,8 +323,8 @@ void HallOfFamePCMain_FreeTeams(HallOfFamePCWork *wk) {
 
     for (i = 0; i < HALL_OF_FAME_TEAMS; i++) {
         for (j = 0; j < HALL_OF_FAME_TEAM_SIZE; j++) {
-            GFL_StrBufFree(wk->teams[i].pokemon[j].nickname);
-            GFL_StrBufFree(wk->teams[i].pokemon[j].trainerName);
+            GFL_StringBufFree(wk->teams[i].pokemon[j].nickname);
+            GFL_StringBufFree(wk->teams[i].pokemon[j].trainerName);
         }
     }
 }

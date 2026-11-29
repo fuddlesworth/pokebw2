@@ -104,7 +104,7 @@ static const u8 ENCOUNTRATE_RND12[4][12] = {
 // clang-format on
 
 // N's Pokémon: the zones they appear in, the species and level, the nature, and the sex and ability
-const NPokemonSpec N_POKEMON_INFO[ENCOUNT_SAVE_N_POKE_COUNT] = {
+const NPokemonSpec N_POKEMON_INFO[ENCOUNTER_SAVE_N_POKEMON_COUNT] = {
     { ZONE_ROUTE_2, 1, SPECIES_PURRLOIN, 7, NATURE_TIMID, GENDER_MALE, 1 },
     { ZONE_PINWHEEL_FOREST, 1, SPECIES_PIDOVE, 13, NATURE_SASSY, GENDER_MALE, 1 },
     { ZONE_PINWHEEL_FOREST, 1, SPECIES_TYMPOLE, 13, NATURE_MODEST, GENDER_MALE, 1 },
@@ -123,7 +123,7 @@ const NPokemonSpec N_POKEMON_INFO[ENCOUNT_SAVE_N_POKE_COUNT] = {
 
 // The swarms: the zone, the species and form, and the level range. White 2 has Minun, Illumise, Mr. Mime and Ledian
 // for Plusle, Volbeat, Sudowoodo and Ariados, with Illumise's Route 3 swarm moved down the list
-static const SwarmData SWARM_DATA[ENCOUNT_SAVE_SWARM_LOCATION_COUNT] = {
+static const SwarmData SWARM_DATA[ENCOUNTER_SAVE_SWARM_LOCATION_COUNT] = {
     { ZONE_ROUTE_1, SPECIES_FARFETCHD, 0, 40, 55 },
     { ZONE_DREAMYARD, SPECIES_HYPNO, 0, 40, 55 },
 #ifdef BLACK2
@@ -164,24 +164,24 @@ void CreateEncounterManager(EncounterManager *manager, GameData *gameData, int e
     manager->encType = encType;
     manager->mode = mode;
     manager->gameData = gameData;
-    manager->encounterSave = SaveControl_GetEncountSave(save);
+    manager->encounterSave = SaveControl_GetEncounterSave(save);
     if (encType == ENCTYPE_FISHING || encType == ENCTYPE_FISHING_RARE) {
         manager->isFishing = TRUE;
     }
     manager->playerInfo = GetGameDataPlayerInfo(gameData);
     manager->trainerId = getIDAsUInt(manager->playerInfo);
-    lead = PokeParty_GetPkm(party, 0);
-    manager->leadIsEgg = PokeParty_GetParam(lead, PKM_PARAM_IS_EGG, NULL);
+    lead = PokemonParty_GetPkm(party, 0);
+    manager->leadIsEgg = PokemonParty_GetParam(lead, PKM_PARAM_IS_EGG, NULL);
     if (manager->leadIsEgg == FALSE) {
-        manager->leadSpecies = PokeParty_GetParam(lead, PKM_PARAM_SPECIES, NULL);
-        manager->leadItem = PokeParty_GetParam(lead, PKM_PARAM_ITEM, NULL);
-        manager->leadAbility = PokeParty_GetParam(lead, PKM_PARAM_ABILITY, NULL);
-        manager->leadSex = PokeParty_GetParam(lead, PKM_PARAM_SEX, NULL);
-        manager->leadNature = PokeParty_GetNature(lead);
+        manager->leadSpecies = PokemonParty_GetParam(lead, PKM_PARAM_SPECIES, NULL);
+        manager->leadItem = PokemonParty_GetParam(lead, PKM_PARAM_ITEM, NULL);
+        manager->leadAbility = PokemonParty_GetParam(lead, PKM_PARAM_ABILITY, NULL);
+        manager->leadSex = PokemonParty_GetParam(lead, PKM_PARAM_SEX, NULL);
+        manager->leadNature = PokemonParty_GetNature(lead);
         SetupEncounterFlagsByPartyPokemonAbil(manager, weather);
     }
     manager->swarmsEnabled = EventWork_FlagGet(GameData_GetEventWork(gameData), FLAG_SWARMS);
-    if (!EncountSave_IsRepelDepleted(SaveControl_GetEncountSave(save))) {
+    if (!EncounterSave_IsRepelDepleted(SaveControl_GetEncounterSave(save))) {
         manager->repelActive = TRUE;
     }
     if (manager->mode == ENCOUNTER_MODE_SWEET_SCENT) {
@@ -200,8 +200,8 @@ void CreateEncounterManager(EncounterManager *manager, GameData *gameData, int e
         manager->doubleBattle = TRUE;
     }
     if (manager->repelsWeaker || manager->repelActive) {
-        manager->leadLevel =
-            PokeParty_GetParam(PokeParty_GetPkm(party, PokeParty_GetFirstBattleReady(party)), PKM_PARAM_LEVEL, NULL);
+        manager->leadLevel = PokemonParty_GetParam(PokemonParty_GetPkm(party, PokemonParty_GetFirstBattleReady(party)),
+                                                   PKM_PARAM_LEVEL, NULL);
     }
     manager->pokeCount = manager->doubleBattle + 1;
 }
@@ -257,17 +257,17 @@ int FieldEncounter_GenWilds(EncData *encounterData, EncounterManager *manager, u
 }
 
 RoamingPkm *FieldEncounter_RndCheckRoaming(EncounterManager *manager, u32 zoneId) {
-    RoamingPkm *roaming[ENCOUNT_SAVE_ROAMING_COUNT];
+    RoamingPkm *roaming[ENCOUNTER_SAVE_ROAMING_COUNT];
     u8 count = 0;
     u8 i;
 
-    for (i = 0; i < ENCOUNT_SAVE_ROAMING_COUNT; i++) {
-        if (EncountSave_GetRoamingPkmStatus(manager->encounterSave, i)) {
-            RoamingPkm *roamingPkm = EncountSave_GetRoamingPkm(manager->encounterSave, i);
+    for (i = 0; i < ENCOUNTER_SAVE_ROAMING_COUNT; i++) {
+        if (EncounterSave_GetRoamingPkmStatus(manager->encounterSave, i)) {
+            RoamingPkm *roamingPkm = EncounterSave_GetRoamingPkm(manager->encounterSave, i);
 
-            if (zoneId == EncountSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_ZONE) &&
+            if (zoneId == EncounterSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_ZONE) &&
                 !FieldEncounter_CheckLevelRepelled(
-                    manager, EncountSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_LEVEL))) {
+                    manager, EncounterSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_LEVEL))) {
                 roaming[count++] = roamingPkm;
             }
         }
@@ -279,7 +279,7 @@ RoamingPkm *FieldEncounter_RndCheckRoaming(EncounterManager *manager, u32 zoneId
 }
 
 u8 FieldEncounter_RndCheckNPokemon(EncounterManager *manager, u32 zoneId) {
-    u8 candidates[ENCOUNT_SAVE_N_POKE_COUNT];
+    u8 candidates[ENCOUNTER_SAVE_N_POKEMON_COUNT];
     u8 count;
     u32 chance;
     int caught;
@@ -289,7 +289,7 @@ u8 FieldEncounter_RndCheckNPokemon(EncounterManager *manager, u32 zoneId) {
         return N_POKEMON_NONE;
     }
     chance = 5;
-    caught = GetAlreadyCaughtNPokeCount(manager->encounterSave);
+    caught = GetAlreadyCaughtNPokemonCount(manager->encounterSave);
     if (caught == 0) {
         chance = 40;
     } else if (caught < 6) {
@@ -301,10 +301,10 @@ u8 FieldEncounter_RndCheckNPokemon(EncounterManager *manager, u32 zoneId) {
         return N_POKEMON_NONE;
     }
     count = 0;
-    for (i = 0; i < ENCOUNT_SAVE_N_POKE_COUNT; i++) {
+    for (i = 0; i < ENCOUNTER_SAVE_N_POKEMON_COUNT; i++) {
         const NPokemonSpec *spec = &N_POKEMON_INFO[i];
 
-        if (!IsNPokeAlreadyCaught(manager->encounterSave, i)) {
+        if (!IsNPokemonAlreadyCaught(manager->encounterSave, i)) {
             u8 zone;
 
             for (zone = 0; zone < spec->zoneCount; zone++) {
@@ -339,40 +339,42 @@ void FieldEncounter_CreateWildPkm(PartyPkm *pkm, const EncounterManager *manager
             break;
         }
     }
-    PokeParty_CreatePkm(pkm, param->species, param->level, manager->trainerId, PKM_IVS_RANDOM, pid);
-    PokeParty_ChangeForme(pkm, param->form);
-    PokeParty_SetDefaultMoves(pkm);
+    PokemonParty_CreatePkm(pkm, param->species, param->level, manager->trainerId, PKM_IVS_RANDOM, pid);
+    PokemonParty_ChangeForme(pkm, param->form);
+    PokemonParty_SetDefaultMoves(pkm);
     if (param->hiddenAbility) {
-        PokeParty_SetHiddenAbil(pkm, param->species, param->form);
+        PokemonParty_SetHiddenAbil(pkm, param->species, param->form);
     }
     if (param->item <= ITEM_LAST) {
         if (param->item != 0) {
-            PokeParty_SetParam(pkm, PKM_PARAM_ITEM, param->item);
+            PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, param->item);
         } else {
             FieldEncounter_SetRandomHeldItem(pkm, personal, manager->compoundEyes,
                                              manager->encType == ENCTYPE_GRASS_RARE);
         }
     }
-    PokeParty_SetParam(pkm, PKM_PARAM_OT_GENDER, getTrainerGender(manager->playerInfo));
-    PokeParty_SetParam(pkm, PKM_PARAM_OT_NAME_RAW, (u32)GetPlayerName(manager->playerInfo));
+    PokemonParty_SetParam(pkm, PKM_PARAM_OT_GENDER, getTrainerGender(manager->playerInfo));
+    PokemonParty_SetParam(pkm, PKM_PARAM_OT_NAME_RAW, (u32)GetPlayerName(manager->playerInfo));
     if (manager->synchronize) {
-        PokeParty_SetParam(pkm, PKM_PARAM_NATURE, manager->leadNature);
+        PokemonParty_SetParam(pkm, PKM_PARAM_NATURE, manager->leadNature);
     }
-    PokeParty_RecalcStats(pkm);
+    PokemonParty_RecalcStats(pkm);
     PML_PersonalFree(personal);
 }
 
 void FieldEncounter_GenRoamingPkm(PartyPkm *pkm, const EncounterManager *manager, const RoamingPkm *roamingPkm) {
-    u16 species = EncountSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_SPECIES);
-    u8 level = EncountSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_LEVEL);
-    u32 ivs = EncountSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_IVS);
+    u16 species = EncounterSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_SPECIES);
+    u8 level = EncounterSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_LEVEL);
+    u32 ivs = EncounterSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_IVS);
 
-    PokeParty_CreatePkm(pkm, species, level, manager->trainerId, ivs,
-                        EncountSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_PERSONALITY));
-    PokeParty_SetParam(pkm, PKM_PARAM_NATURE, EncountSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_NATURE));
-    PokeParty_SetParam(pkm, PKM_PARAM_STATUS, EncountSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_STATUS));
-    PokeParty_SetParam(pkm, PKM_PARAM_HP, EncountSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_HP));
-    PokeParty_RecalcStats(pkm);
+    PokemonParty_CreatePkm(pkm, species, level, manager->trainerId, ivs,
+                           EncounterSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_PERSONALITY));
+    PokemonParty_SetParam(pkm, PKM_PARAM_NATURE,
+                          EncounterSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_NATURE));
+    PokemonParty_SetParam(pkm, PKM_PARAM_STATUS,
+                          EncounterSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_STATUS));
+    PokemonParty_SetParam(pkm, PKM_PARAM_HP, EncounterSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_HP));
+    PokemonParty_RecalcStats(pkm);
 }
 
 void makeNPokemonFromData(PartyPkm *pkm, u8 index) {
@@ -382,14 +384,14 @@ void makeNPokemonFromData(PartyPkm *pkm, u8 index) {
 void createNPkm(PartyPkm *pkm, const NPokemonSpec *spec) {
     u32 pid = makeSpecialPID(2, spec->species, 0, spec->sex, spec->ability % 2, FALSE);
 
-    PokeParty_CreatePkm(pkm, spec->species, spec->level, 2, 0x3def7bde, pid);
+    PokemonParty_CreatePkm(pkm, spec->species, spec->level, 2, 0x3def7bde, pid);
     if (spec->ability > 1) {
-        PokeParty_SetHiddenAbil(pkm, spec->species, 0);
+        PokemonParty_SetHiddenAbil(pkm, spec->species, 0);
     }
-    PokeParty_SetParam(pkm, PKM_PARAM_NATURE, spec->nature);
-    PokeParty_SetParam(pkm, PKM_PARAM_HAPPINESS, 0xff);
-    PokeParty_SetParam(pkm, PKM_PARAM_N_POKEMON, TRUE);
-    PokeParty_RecalcStats(pkm);
+    PokemonParty_SetParam(pkm, PKM_PARAM_NATURE, spec->nature);
+    PokemonParty_SetParam(pkm, PKM_PARAM_HAPPINESS, 0xff);
+    PokemonParty_SetParam(pkm, PKM_PARAM_N_POKEMON, TRUE);
+    PokemonParty_RecalcStats(pkm);
 }
 
 u16 getSwarmLevelRangeFromData(GameData *gameData) {
@@ -482,8 +484,8 @@ const SwarmData *getSwarmDataPtr(GameData *gameData) {
     if (!EventWork_FlagGet(GameData_GetEventWork(gameData), FLAG_SWARMS)) {
         return NULL;
     }
-    location = EncountSave_GetSwarmLocation(SaveControl_GetEncountSave(save));
-    if (location >= ENCOUNT_SAVE_SWARM_LOCATION_COUNT) {
+    location = EncounterSave_GetSwarmLocation(SaveControl_GetEncounterSave(save));
+    if (location >= ENCOUNTER_SAVE_SWARM_LOCATION_COUNT) {
         location = 0;
     }
     return &SWARM_DATA[location];
@@ -659,7 +661,7 @@ static void FieldEncounter_SetRandomHeldItem(PartyPkm *pkm, PersonalData *person
         items[i] = PML_PersonalGetParam(personal, PERSONAL_ITEM_1 + i);
     }
     if (items[0] == items[1]) {
-        PokeParty_SetParam(pkm, PKM_PARAM_ITEM, items[0]);
+        PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, items[0]);
         return;
     }
     odds = HELD_ITEM_RATES[doubleBattle * 2 + compoundEyes];
@@ -668,7 +670,7 @@ static void FieldEncounter_SetRandomHeldItem(PartyPkm *pkm, PersonalData *person
     for (i = 0; i < 3; i++) {
         sum += odds[i];
         if (roll < sum) {
-            PokeParty_SetParam(pkm, PKM_PARAM_ITEM, items[i]);
+            PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, items[i]);
             return;
         }
     }
@@ -726,15 +728,15 @@ static int GetEncounterSlotByProbability(const u8 *odds, int count) {
 }
 
 static int EncounterMakeRnd12(int count) {
-    return GetEncounterSlotByProbability(ENCOUNTRATE_RND12[PassPower_ApplyLuckyEncProb(0)], count);
+    return GetEncounterSlotByProbability(ENCOUNTRATE_RND12[PassPower_ApplyLuckyEncounterProb(0)], count);
 }
 
 static int EncounterMakeRnd5T1(int count) {
-    return GetEncounterSlotByProbability(ENCOUNTRATE_RND5T1[PassPower_ApplyLuckyEncProb(0)], count);
+    return GetEncounterSlotByProbability(ENCOUNTRATE_RND5T1[PassPower_ApplyLuckyEncounterProb(0)], count);
 }
 
 static int EncounterMakeRnd5T2(int count) {
-    return GetEncounterSlotByProbability(ENCOUNTRATE_RND5T2[PassPower_ApplyLuckyEncProb(0)], count);
+    return GetEncounterSlotByProbability(ENCOUNTRATE_RND5T2[PassPower_ApplyLuckyEncounterProb(0)], count);
 }
 
 static int EncounterMakeRndFull(int count) {

@@ -61,7 +61,7 @@ BOOL ScriptCommand_FieldBattle_CheckPartyRegulation(VM *vm, FieldScriptEnv *env)
     u16 regulationId = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
-    Regulation *regulation = PokeRegulation_LoadNew(regulationId, heapId);
+    Regulation *regulation = PokemonRegulation_LoadNew(regulationId, heapId);
     GameEvent *event = Regulation_CreatePartyCheckTask(
         gsys, regulationId == 20 || regulationId == 21 || regulationId == 22, regulation, result, heapId);
 
@@ -77,7 +77,7 @@ static u16 Regulation_SetCaughtSpeciesWords(GameData *gameData, WordSet *wordSet
     u16 i;
     u16 *species;
     u16 count = 0;
-    Regulation *regulation = PokeRegulation_LoadNew(regulationId, heapId);
+    Regulation *regulation = PokemonRegulation_LoadNew(regulationId, heapId);
 
     species = Regulation_ListCaughtSpecies(regulation, gameData, &count, heapId);
     for (i = 0; i < count; i++) {
@@ -99,7 +99,7 @@ static u16 *Regulation_ListCaughtSpecies(Regulation *regulation, GameData *gameD
     species =
         GFL_HeapAllocate(HEAPID_TAIL(heapId), REGULATION_LIST_MAX * sizeof(u16), TRUE, "scrcmd_fld_battle.c", 172);
     for (; i < REGULATION_SPECIES_COUNT; i++) {
-        if ((1 << (i % 8)) & regulation->bannedSpecies[i / 8] && PokeDex_IsCaught(pokedex, i)) {
+        if ((1 << (i % 8)) & regulation->bannedSpecies[i / 8] && PokemonDex_IsCaught(pokedex, i)) {
             if (*count >= REGULATION_LIST_MAX) {
                 break;
             }
@@ -135,18 +135,18 @@ static BOOL TeamSelect_CheckTeams(GameSystem *gsys, u32 pickFromParty, Regulatio
     party = GameData_GetParty(gameData);
     *result = TEAM_SELECT_NONE;
     if (pickFromParty) {
-        *partyResult = PokeRegulation_CheckPartyCanEnter(regulation, party);
+        *partyResult = PokemonRegulation_CheckPartyCanEnter(regulation, party);
     } else {
-        *partyResult = PokeRegulation_CheckParty(regulation, party, &failFlags);
+        *partyResult = PokemonRegulation_CheckParty(regulation, party, &failFlags);
     }
     battleBox = getBattleBox(GameData_GetSaveControl(gameData));
     if (BattleBoxSave_HasPkm(battleBox) == TRUE) {
         failFlags = 0;
-        battleBoxParty = convertBoxedPokeSetToParty(battleBox, heapId);
+        battleBoxParty = convertBoxedPokemonSetToParty(battleBox, heapId);
         if (pickFromParty) {
-            *battleBoxResult = PokeRegulation_CheckPartyCanEnter(regulation, battleBoxParty);
+            *battleBoxResult = PokemonRegulation_CheckPartyCanEnter(regulation, battleBoxParty);
         } else {
-            *battleBoxResult = PokeRegulation_CheckParty(regulation, battleBoxParty, &failFlags);
+            *battleBoxResult = PokemonRegulation_CheckParty(regulation, battleBoxParty, &failFlags);
         }
         if (battleBoxParty != NULL) {
             GFL_HeapFree(battleBoxParty);
@@ -184,7 +184,7 @@ static GameEvent *TeamSelectEvent_Create(GameSystem *gsys, u32 partyResult, u32 
     BattleBoxSave *battleBox = getBattleBox(GameData_GetSaveControl(gameData));
 
     if (BattleBoxSave_HasPkm(battleBox) == TRUE) {
-        battleBoxParty = convertBoxedPokeSetToParty(battleBox, heapId);
+        battleBoxParty = convertBoxedPokemonSetToParty(battleBox, heapId);
         event = GameEvent_Create(gsys, NULL, TeamSelectEvent_Callback, sizeof(TeamSelectEvent));
         select = GameEvent_GetData(event);
         select->gsys = gsys;

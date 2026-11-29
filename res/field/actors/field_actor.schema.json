@@ -36,7 +36,7 @@
         },
         "offset": {
             "type": "object", "additionalProperties": false, "required": [ "x", "y", "z" ],
-            "description": "Where it is drawn from its place (wPosOffsetX, Y and Z)",
+            "description": "Where it is drawn from its place (wPositionOffsetX, Y and Z)",
             "properties": { "x": { "$ref": "#/$defs/s8" }, "y": { "$ref": "#/$defs/s8" }, "z": { "$ref": "#/$defs/s8" } }
         }
     },

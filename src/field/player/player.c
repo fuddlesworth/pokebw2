@@ -47,8 +47,8 @@ typedef struct {
 static const PlayerSprite PLAYER_SPRITE_MAP[2][PLAYER_FORM_COUNT] = {
     {
         {OBJ_CODE_HERO, FIELD_PLAYER_EXSTATE_NONE},
-        {OBJ_CODE_232, FLD_PLAYER_EXSTATE_CYCLING},
-        {OBJ_CODE_233, FLD_PLAYER_EXSTATE_SURF},
+        {OBJ_CODE_232, FIELD_PLAYER_EXSTATE_CYCLING},
+        {OBJ_CODE_233, FIELD_PLAYER_EXSTATE_SURF},
         {OBJ_CODE_233, FIELD_PLAYER_EXSTATE_DIVE},
         {OBJ_CODE_234, 4},
         {OBJ_CODE_235, 4},
@@ -59,8 +59,8 @@ static const PlayerSprite PLAYER_SPRITE_MAP[2][PLAYER_FORM_COUNT] = {
     },
     {
         {OBJ_CODE_HEROINE, FIELD_PLAYER_EXSTATE_NONE},
-        {OBJ_CODE_241, FLD_PLAYER_EXSTATE_CYCLING},
-        {OBJ_CODE_242, FLD_PLAYER_EXSTATE_SURF},
+        {OBJ_CODE_241, FIELD_PLAYER_EXSTATE_CYCLING},
+        {OBJ_CODE_242, FIELD_PLAYER_EXSTATE_SURF},
         {OBJ_CODE_242, FIELD_PLAYER_EXSTATE_DIVE},
         {OBJ_CODE_243, 4},
         {OBJ_CODE_244, 4},
@@ -98,14 +98,14 @@ void FieldPlayer_SyncState(FieldPlayer *player) {
     PlayerState *state = FieldPlayerCore_GetPlayerState(player->core);
     FieldActor *actor = FieldPlayerCore_GetActor(player->core);
 
-    CopyActorWPos(actor, &pos);
-    PlayerState_SetWPos(state, &pos);
-    PlayerState_SetRotationByDir(state, GetActorFaceDir(actor));
+    CopyActorWPosition(actor, &pos);
+    PlayerState_SetWPosition(state, &pos);
+    PlayerState_SetRotationByDirection(state, GetActorFaceDirection(actor));
     if (Field_GetResolvedControllerTypeID(player->field) == CONTROLLER_GRID) {
         PlayerState_SetIsRail(state, FALSE);
     } else {
         GetActorRailPosition(actor, &railPos);
-        PlayerState_SetRailPos(state, &railPos);
+        PlayerState_SetRailPosition(state, &railPos);
         PlayerState_SetIsRail(state, TRUE);
     }
 }
@@ -119,7 +119,7 @@ GameEvent *FieldPlayer_CheckObjContactEvent(FieldPlayer *player, u32 pressedKeys
     return event;
 }
 
-void FieldPlayer_SetSpecialSeq(FieldPlayer *player, u32 seq) {
+void FieldPlayer_SetSpecialSequence(FieldPlayer *player, u32 seq) {
     FieldPlayerCore_SetSpecialSequence(player->core, seq);
 }
 
@@ -180,7 +180,7 @@ void FieldPlayer_UpdateActionStatusObserver(FieldPlayer *player) {
     FieldPlayerCore_UpdateActionStatusObserver(player->core);
 }
 
-void FieldPlayer_GetWPos(FieldPlayer *player, VecFx32 *pos) {
+void FieldPlayer_GetWPosition(FieldPlayer *player, VecFx32 *pos) {
     FieldPlayerCore_GetWPosition(player->core, pos);
 }
 
@@ -188,7 +188,7 @@ void FieldPlayer_SetWPosition(FieldPlayer *player, const VecFx32 *pos) {
     FieldPlayerCore_SetWPosition(player->core, pos);
 }
 
-u16 FieldPlayer_GetFaceDir(FieldPlayer *player) {
+u16 FieldPlayer_GetFaceDirection(FieldPlayer *player) {
     return FieldPlayerCore_GetFaceDirection(player->core);
 }
 
@@ -250,7 +250,7 @@ u32 FieldPlayer_GetTileTypeInDirectionEx(FieldPlayer *player, u16 direction, fx3
         FieldG3DMapper *mapper = Field_GetG3DMapper(player->field);
 
         if (direction == PLAYER_DIRECTION_NONE) {
-            FieldPlayer_GetWPos(player, &pos);
+            FieldPlayer_GetWPosition(player, &pos);
         } else {
             FieldPlayer_GetWPositionInDirection(player, direction, &pos);
         }
@@ -269,7 +269,7 @@ u32 FieldPlayer_GetTileTypeInDirectionEx(FieldPlayer *player, u16 direction, fx3
         } else if (!GetActorRailPositionForDirection(actor, direction, &railPos)) {
             return TILE_TYPE_NONE;
         }
-        FieldRailSystem_GetLocationPos(rail, &railPos, &pos);
+        FieldRailSystem_GetLocationPosition(rail, &railPos, &pos);
         *height = pos.y;
         return FieldNoGridMapper_GetTileAtPosition(mapper, &railPos);
     }
@@ -309,7 +309,7 @@ u32 FieldPlayer_GetExStateByObjCode(u32 objCode) {
 
 BOOL FieldPlayer_CheckNotWaterForm(FieldPlayer *player) {
     switch (FieldPlayer_GetExState(player)) {
-    case FLD_PLAYER_EXSTATE_SURF:
+    case FIELD_PLAYER_EXSTATE_SURF:
     case FIELD_PLAYER_EXSTATE_DIVE:
         return FALSE;
     }
@@ -328,7 +328,7 @@ u32 FieldPlayer_CheckFormModel(FieldPlayer *player) {
     return FieldPlayerCore_CheckFormModel(player->core);
 }
 
-BOOL FieldPlayer_CheckAnimePaused(FieldPlayer *player) {
+BOOL FieldPlayer_CheckAnimPaused(FieldPlayer *player) {
     return FieldPlayerCore_CheckAnimPaused(player->core);
 }
 
@@ -338,11 +338,11 @@ FieldActor *FieldPlayer_GetActorInFront(FieldPlayer *player) {
     MMSys *system = Field_GetActorSystem(player->field);
 
     if (Field_GetResolvedControllerTypeID(player->field) == CONTROLLER_GRID) {
-        FieldPlayer_GetGPosInFront(player, &x, &y, &z);
-        return GetFirstActorOnGPos(system, x, z, FALSE);
+        FieldPlayer_GetGPositionInFront(player, &x, &y, &z);
+        return GetFirstActorOnGPosition(system, x, z, FALSE);
     }
     RailActor_GetFrontLocation(FieldPlayerCore_GetActor(player->core), &railPos);
-    return FindActorByRailPos(system, &railPos, FALSE);
+    return FindActorByRailPosition(system, &railPos, FALSE);
 }
 
 FieldActor *FieldPlayer_GetActorInFrontEx(FieldPlayer *player, fx32 maxHeightDiff) {
@@ -351,20 +351,20 @@ FieldActor *FieldPlayer_GetActorInFrontEx(FieldPlayer *player, fx32 maxHeightDif
     MMSys *system = Field_GetActorSystem(player->field);
 
     if (Field_GetResolvedControllerTypeID(player->field) == CONTROLLER_GRID) {
-        FieldPlayer_GetGPosInFront(player, &x, &y, &z);
-        return FindActorByGPos(system, x, z, GRID_TO_FX32(y), maxHeightDiff, FALSE);
+        FieldPlayer_GetGPositionInFront(player, &x, &y, &z);
+        return FindActorByGPosition(system, x, z, GRID_TO_FX32(y), maxHeightDiff, FALSE);
     }
     RailActor_GetFrontLocation(FieldPlayerCore_GetActor(player->core), &railPos);
-    return FindActorByRailPos(system, &railPos, FALSE);
+    return FindActorByRailPosition(system, &railPos, FALSE);
 }
 
 void GetPlayerGPositionPlusDirection(FieldPlayer *player, u16 dir, s16 *x, s16 *y, s16 *z) {
     FieldActor *actor = FieldPlayer_GetActor(player);
 
     if (Field_GetResolvedControllerTypeID(player->field) == CONTROLLER_GRID) {
-        *x = GetGPosX(actor);
+        *x = GetGPositionX(actor);
         *y = FieldActor_GetGPositionY(actor);
-        *z = GetGPosZ(actor);
+        *z = GetGPositionZ(actor);
         *x += GetDirectionVectorCompX(dir);
         *z += GetDirectionVectorCompZ(dir);
     }
@@ -386,7 +386,7 @@ void FieldPlayer_GetWPositionInDirection(FieldPlayer *player, u16 direction, Vec
         fx32 step;
 
         GetActorRailPosition(actor, &railPos);
-        FieldRailSystem_GetLocationPos(rail, &railPos, &pos);
+        FieldRailSystem_GetLocationPosition(rail, &railPos, &pos);
         RailActor_GetDrawOffsetByDirection(actor, direction, &directionVec);
         step = FieldRailSystem_GetUnitScale(rail);
         position->x = pos.x + FX_Mul(directionVec.x, step);
@@ -395,8 +395,8 @@ void FieldPlayer_GetWPositionInDirection(FieldPlayer *player, u16 direction, Vec
     }
 }
 
-void FieldPlayer_GetGPosInFront(FieldPlayer *player, s16 *x, s16 *y, s16 *z) {
-    GetPlayerGPositionPlusDirection(player, GetActorFaceDir(FieldPlayer_GetActor(player)), x, y, z);
+void FieldPlayer_GetGPositionInFront(FieldPlayer *player, s16 *x, s16 *y, s16 *z) {
+    GetPlayerGPositionPlusDirection(player, GetActorFaceDirection(FieldPlayer_GetActor(player)), x, y, z);
 }
 
 void FieldPlayer_GetMoveOffsetInDirection(FieldPlayer *player, u16 dir, VecFx32 *vec) {
@@ -432,7 +432,7 @@ BOOL CheckSurfHeightAllow(FieldPlayer *player, u32 direction) {
     u32 tileUnder;
     u32 exState = FieldPlayer_GetExState(player);
 
-    if (exState == FLD_PLAYER_EXSTATE_SURF || exState == FIELD_PLAYER_EXSTATE_DIVE) {
+    if (exState == FIELD_PLAYER_EXSTATE_SURF || exState == FIELD_PLAYER_EXSTATE_DIVE) {
         return FALSE;
     }
     tileUnder = FieldPlayer_GetTileTypeInDirectionEx(player, PLAYER_DIRECTION_NONE, &height);
@@ -449,7 +449,7 @@ BOOL CheckSurfHeightAllow(FieldPlayer *player, u32 direction) {
 BOOL CheckCanInteractWaterfall(FieldPlayer *player, u32 tileUnder, u32 tileInFront) {
     u32 exState = FieldPlayer_GetExState(player);
 
-    if (MapTile_BlocksCollision(tileUnder) || exState != FLD_PLAYER_EXSTATE_SURF) {
+    if (MapTile_BlocksCollision(tileUnder) || exState != FIELD_PLAYER_EXSTATE_SURF) {
         return FALSE;
     }
     return IsTileWaterfall(GetTileClass(tileInFront));
@@ -497,12 +497,12 @@ void FieldPlayer_UpdateGridMovement(FieldPlayer *player, u32 pressedKeys, u32 he
     FieldPlayerGrid_UpdateMovement(player->grid, pressedKeys, heldKeys, flags);
 }
 
-void FieldPlayer_GetGPos(FieldPlayer *player, s16 *x, s16 *y, s16 *z) {
+void FieldPlayer_GetGPosition(FieldPlayer *player, s16 *x, s16 *y, s16 *z) {
     FieldActor *actor = FieldPlayerCore_GetActor(player->core);
 
-    *x = GetGPosX(actor);
+    *x = GetGPositionX(actor);
     *y = FieldActor_GetGPositionY(actor);
-    *z = GetGPosZ(actor);
+    *z = GetGPositionZ(actor);
 }
 
 BOOL FieldPlayer_IsGridHopping(FieldPlayer *player) {
@@ -548,7 +548,7 @@ void FieldPlayer_SetRailPosition(FieldPlayer *player, const RailPosition *pos) {
     FieldPlayerRail_SetRailPosition(player->noGrid, pos);
 }
 
-void FieldPlayer_GetNogridNextRailLocation(FieldPlayer *player, RailPosition *pos) {
+void FieldPlayer_GetNoGridNextRailLocation(FieldPlayer *player, RailPosition *pos) {
     FieldPlayerCore_GetRailPosition(player->noGrid, pos);
 }
 

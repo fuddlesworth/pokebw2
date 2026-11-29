@@ -192,7 +192,7 @@ typedef struct {
     KeyCursor *keyCursor;
     u32 bg1Request;
     BOOL windowShown;
-    MsgData *menuMsgData;
+    MsgData *menuMessageData;
     StrBuf *choices[2];
     TwoChoiceMenu *menu;
     TCBManager *tcbManager;
@@ -200,8 +200,8 @@ typedef struct {
     PaletteFade *paletteFade;
     // Whether the player was using the keys rather than the touch screen, for overlay 287's screen
     u8 usingKeys;
-    BPlistParam ov287Param;
-    PStatusParam *pstatusParam;
+    BattlePartyListParam ov287Param;
+    PokemonStatusParam *pstatusParam;
     EvolutionDemoView *view;
     EvolutionDemoEffect *effect;
     BOOL soundTimerOn;
@@ -252,8 +252,8 @@ static void EvolutionDemo_ClearWindow(EvolutionDemoWork *wk, u8 color);
 static void EvolutionDemo_ShowWindow(EvolutionDemoParam *param, EvolutionDemoWork *wk, BOOL show);
 static void EvolutionDemo_InitMenu(EvolutionDemoParam *param, EvolutionDemoWork *wk);
 static void EvolutionDemo_FreeMenu(EvolutionDemoParam *param, EvolutionDemoWork *wk);
-static void EvolutionDemo_SetMenuChoices(EvolutionDemoWork *wk, MsgData *msgData0, u32 messageId0, u32 type00,
-                                         void *word00, u32 type10, void *word10, MsgData *msgData1, u32 messageId1,
+static void EvolutionDemo_SetMenuChoices(EvolutionDemoWork *wk, MsgData *messageData0, u32 messageId0, u32 type00,
+                                         void *word00, u32 type10, void *word10, MsgData *messageData1, u32 messageId1,
                                          u32 type01, void *word01, u32 type11, void *word11);
 static StrBuf *EvolutionDemo_FormatMessage(HeapID heapId, MsgData *msgData, u32 messageId, u32 type0, void *word0,
                                            u32 type1, void *word1);
@@ -262,7 +262,7 @@ static void EvolutionDemo_RemoveHeldItem(EvolutionDemoParam *param, EvolutionDem
 
 const GameProcFunctions EVOLUTION_DEMO_PROC_FUNCTIONS = { EvolutionDemo_Init, EvolutionDemo_Main, EvolutionDemo_Exit };
 
-static const ClActorSetup sActorSetups[ACTOR_COUNT] = {
+static const CellActorSetup sActorSetups[ACTOR_COUNT] = {
     { 128, 96, 0, 0, 1 }, { 128, 96, 1, 0, 1 }, { 128, 96, 2, 0, 1 },
     { 128, 96, 3, 0, 1 }, { 128, 96, 4, 0, 1 }, { 128, 96, 5, 0, 1 },
 };
@@ -278,15 +278,15 @@ static BOOL EvolutionDemo_Init(GameProc *proc, u32 *state, void *param, void *wo
     wk->state = EVOLUTION_DEMO_WAIT;
     wk->wait = 5;
     wk->bgm = BGM_IDLE;
-    wk->pkm = PokeParty_GetPkm(demoParam->party, demoParam->partyIndex);
-    wk->nickname = GFL_StrBufCreate(256, wk->heapId);
-    PokeParty_GetParam(wk->pkm, PKM_PARAM_NICKNAME, wk->nickname);
+    wk->pkm = PokemonParty_GetPkm(demoParam->party, demoParam->partyIndex);
+    wk->nickname = GFL_StringBufCreate(256, wk->heapId);
+    PokemonParty_GetParam(wk->pkm, PKM_PARAM_NICKNAME, wk->nickname);
     wk->cancelled = FALSE;
     wk->tcbManager = NULL;
     wk->tcbBuffer = NULL;
     wk->paletteFade = NULL;
     wk->usingKeys = FALSE;
-    wk->pstatusParam = GFL_HeapAllocate(wk->heapId, sizeof(PStatusParam), TRUE, "shinka_demo.c", 578);
+    wk->pstatusParam = GFL_HeapAllocate(wk->heapId, sizeof(PokemonStatusParam), TRUE, "shinka_demo.c", 578);
     GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 16, -16);
     EvolutionDemo_InitBGM(param, wk);
     wk->vblankTask = GFL_VBlankTCBAdd(EvolutionDemo_VBlank, wk, 1);
@@ -308,7 +308,7 @@ static BOOL EvolutionDemo_Exit(GameProc *proc, u32 *state, void *param, void *wo
     GFL_TCBRemove(wk->vblankTask);
     EvolutionDemo_FreeBGM(param, wk);
     GFL_HeapFree(wk->pstatusParam);
-    GFL_StrBufFree(wk->nickname);
+    GFL_StringBufFree(wk->nickname);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_EVOLUTION_DEMO);
     return TRUE;
@@ -324,7 +324,7 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
     GameRecords *records;
     SaveControl *save;
 
-    procRunning = GFL_ProcMgrUpdate(wk->procManager);
+    procRunning = GFL_ProcManagerUpdate(wk->procManager);
     if (procRunning == TRUE) {
         return FALSE;
     }
@@ -383,7 +383,7 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
             wk->state = EVOLUTION_DEMO_EVOLVE;
             EvolutionDemoView_Evolve(wk->view);
             EvolutionDemoEffect_Start(wk->effect);
-            GFL_SndSEPlay(SEQ_SE_SHDEMO_01);
+            GFL_SoundSEPlay(SEQ_SE_SHDEMO_01);
             wk->soundTimerOn = TRUE;
             wk->wait = 0;
         }
@@ -407,7 +407,7 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
         if (EvolutionDemoView_HavePiecesReturned(wk->view)) {
             EvolutionDemoEffect_Start3D(wk->effect);
             if (wk->returnedSoundPlayed == FALSE) {
-                GFL_SndSEPlay(SEQ_SE_SHDEMO_04);
+                GFL_SoundSEPlay(SEQ_SE_SHDEMO_04);
                 wk->soundTimerOn = FALSE;
                 wk->returnedSoundPlayed = TRUE;
             }
@@ -427,13 +427,13 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
         if (wk->soundTimerOn) {
             if (wk->tradeSoundPlayed == FALSE && wk->wait >= 90) {
                 if (EvolutionDemo_IsTradePlaying(param, wk)) {
-                    GFL_SndSEPlay(SEQ_SE_SHDEMO_02);
+                    GFL_SoundSEPlay(SEQ_SE_SHDEMO_02);
                     wk->tradeSoundPlayed = TRUE;
                 }
             } else if (wk->wait == 530 || wk->wait == 585 || wk->wait == 640 || wk->wait == 695) {
-                GFL_SndSEPlay(SEQ_SE_SHDEMO_03);
+                GFL_SoundSEPlay(SEQ_SE_SHDEMO_03);
             } else if (wk->wait == 740) {
-                GFL_SndSEPlay(SEQ_SE_SHDEMO_05);
+                GFL_SoundSEPlay(SEQ_SE_SHDEMO_05);
             }
             wk->wait++;
         }
@@ -448,10 +448,10 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
         setChangedPkmSpecies(wk->pkm, demoParam->species);
         if (demoParam->gameData != NULL) {
             pokedex = GameData_GetPokedex(demoParam->gameData);
-            PokeDex_RegistPkm(pokedex, wk->pkm);
+            PokemonDex_RegistPkm(pokedex, wk->pkm);
             addPkmToDex(pokedex, wk->pkm);
         }
-        GameBeaconSys_SendEvolution(PokeParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL), wk->nickname);
+        GameBeaconSystem_SendEvolution(PokemonParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL), wk->nickname);
         EvolutionDemo_PlayFanfare(param, wk);
         if (wk->windowShown) {
             wk->state = EVOLUTION_DEMO_PRINT_EVOLVED;
@@ -520,7 +520,7 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
         wk->learnIndex = 0;
         break;
     case EVOLUTION_DEMO_LEARN_MOVE:
-        wk->move = PokeParty_LearnNextLevelMove(wk->pkm, &wk->learnIndex, wk->heapId);
+        wk->move = PokemonParty_LearnNextLevelMove(wk->pkm, &wk->learnIndex, wk->heapId);
         if (wk->move == MOVE_NONE) {
             wk->state = EVOLUTION_DEMO_END;
         } else if (wk->move != LEARN_MOVE_KNOWN) {
@@ -548,8 +548,9 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
     case EVOLUTION_DEMO_WAIT_WANTS_MOVE:
         if (EvolutionDemo_IsPrintDone(wk)) {
             wk->state = EVOLUTION_DEMO_WAIT_FORGET_ANSWER;
-            EvolutionDemo_SetMenuChoices(wk, wk->menuMsgData, YesNo_Text_Forget, WORD_NONE, NULL, WORD_NONE, NULL,
-                                         wk->menuMsgData, YesNo_Text_KeepOldMoves, WORD_NONE, NULL, WORD_NONE, NULL);
+            EvolutionDemo_SetMenuChoices(wk, wk->menuMessageData, YesNo_Text_Forget, WORD_NONE, NULL, WORD_NONE, NULL,
+                                         wk->menuMessageData, YesNo_Text_KeepOldMoves, WORD_NONE, NULL, WORD_NONE,
+                                         NULL);
             TwoChoiceMenu_Open(wk->menu, wk->choices[0], wk->choices[1]);
         }
         break;
@@ -581,7 +582,7 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
             wk->pstatusParam->forceExit = FALSE;
             wk->pstatusParam->party = demoParam->party;
             wk->pstatusParam->trainerData = getTrainerDataBlkAddress(save);
-            wk->pstatusParam->partyCount = PokeParty_GetPkmCount(demoParam->party);
+            wk->pstatusParam->partyCount = PokemonParty_GetPkmCount(demoParam->party);
             wk->pstatusParam->partyIndex = demoParam->partyIndex;
             wk->pstatusParam->move = wk->move;
             wk->pstatusParam->mode = PSTATUS_MODE_FORGET_MOVE;
@@ -609,7 +610,7 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
             switch (wk->pstatusParam->result) {
             case PSTATUS_RESULT_FORGET:
                 wk->slot = wk->pstatusParam->slot;
-                wk->forgetMove = PokeParty_GetParam(wk->pkm, PKM_PARAM_MOVE1 + wk->slot, NULL);
+                wk->forgetMove = PokemonParty_GetParam(wk->pkm, PKM_PARAM_MOVE1 + wk->slot, NULL);
                 wk->state = EVOLUTION_DEMO_FORGET;
                 break;
             case PSTATUS_RESULT_BACK:
@@ -627,9 +628,10 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
             wk->menu = NULL;
             EvolutionDemoGraphic_FreeSubBG(wk->graphic);
             wk->usingKeys = GCTX_HIDIsUsingTouch() == FALSE;
-            wk->tcbBuffer = GFL_HeapAllocate(wk->heapId, GFL_TCBMgrCalcAllocSize(8), FALSE, "shinka_demo.c", 1360);
-            MI_CpuFill8(wk->tcbBuffer, 0, GFL_TCBMgrCalcAllocSize(8));
-            wk->tcbManager = GFL_TCBMgrCreate(8, wk->tcbBuffer);
+            wk->tcbBuffer =
+                GFL_HeapAllocate(wk->heapId, GFL_TCBManagerCalculationAllocSize(8), FALSE, "shinka_demo.c", 1360);
+            MI_CpuFill8(wk->tcbBuffer, 0, GFL_TCBManagerCalculationAllocSize(8));
+            wk->tcbManager = GFL_TCBManagerCreate(8, wk->tcbBuffer);
             wk->paletteFade = PaletteFade_Create(wk->heapId);
             PaletteFade_SetTransferAll(wk->paletteFade, TRUE);
             PaletteFade_AllocBuffer(wk->paletteFade, PALFADE_BUFFER_SUB_BG, 0x1e0, wk->heapId);
@@ -638,7 +640,7 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
             wk->ov287Param.party = demoParam->party;
             wk->ov287Param.font = wk->font;
             wk->ov287Param.heapId = wk->heapId;
-            wk->ov287Param.mode = BPLIST_MODE_FORGET_MOVE;
+            wk->ov287Param.mode = BATTLE_PARTY_LIST_MODE_FORGET_MOVE;
             wk->ov287Param.done = FALSE;
             wk->ov287Param.partyIndex = demoParam->partyIndex;
             wk->ov287Param.move = wk->move;
@@ -649,12 +651,12 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
             wk->ov287Param.playSound = TRUE;
             GFL_OvlLoad(OVERLAY_OV285);
             GFL_OvlLoad(OVERLAY_OV287);
-            BPlistMain_Start(&wk->ov287Param);
+            BattlePartyListMain_Start(&wk->ov287Param);
             GFL_FadeSet(FADE_ENGINE_B_BLACK, 16, 0, 0);
         }
         break;
     case EVOLUTION_DEMO_OV287:
-        GFL_TCBMgrUpdate(wk->tcbManager);
+        GFL_TCBManagerUpdate(wk->tcbManager);
         if (wk->ov287Param.done) {
             wk->state = EVOLUTION_DEMO_WAIT_FADE_OV287_END;
             GFL_FadeSet(FADE_ENGINE_B_BLACK, 0, 16, 0);
@@ -668,7 +670,7 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
             PaletteFade_FreeBuffer(wk->paletteFade, PALFADE_BUFFER_SUB_BG);
             PaletteFade_FreeBuffer(wk->paletteFade, PALFADE_BUFFER_SUB_OBJ);
             PaletteFade_Free(wk->paletteFade);
-            GFL_TCBMgrDelete(wk->tcbManager);
+            GFL_TCBManagerDelete(wk->tcbManager);
             GFL_HeapFree(wk->tcbBuffer);
             wk->tcbManager = NULL;
             wk->tcbBuffer = NULL;
@@ -686,7 +688,7 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
             if (wk->slot == FORGET_SLOT_NONE) {
                 wk->state = EVOLUTION_DEMO_GIVE_UP;
             } else {
-                wk->forgetMove = PokeParty_GetParam(wk->pkm, PKM_PARAM_MOVE1 + wk->slot, NULL);
+                wk->forgetMove = PokemonParty_GetParam(wk->pkm, PKM_PARAM_MOVE1 + wk->slot, NULL);
                 wk->state = EVOLUTION_DEMO_FORGET;
             }
             GCTX_HIDSetUsingTouch(wk->usingKeys ? FALSE : TRUE);
@@ -711,7 +713,7 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
         break;
     case EVOLUTION_DEMO_WAIT_FORGOT:
         if (EvolutionDemo_IsPrintDone(wk)) {
-            PokeParty_SetMove(wk->pkm, wk->move, wk->slot);
+            PokemonParty_SetMove(wk->pkm, wk->move, wk->slot);
             wk->state = EVOLUTION_DEMO_WAIT_LEARNED_NEW;
             EvolutionDemo_Print(wk, wk->moveMessageData, MoveLearning_Text_LearnedHowUse, NULL, WORD_NICKNAME, wk->pkm,
                                 WORD_MOVE, &wk->move);
@@ -743,8 +745,9 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
     case EVOLUTION_DEMO_WAIT_GIVE_UP:
         if (EvolutionDemo_IsPrintDone(wk)) {
             wk->state = EVOLUTION_DEMO_WAIT_GIVE_UP_ANSWER;
-            EvolutionDemo_SetMenuChoices(wk, wk->menuMsgData, YesNo_Text_GiveUp, WORD_MOVE, &wk->move, WORD_NONE, NULL,
-                                         wk->menuMsgData, YesNo_Text_DontGiveUp, WORD_MOVE, &wk->move, WORD_NONE, NULL);
+            EvolutionDemo_SetMenuChoices(wk, wk->menuMessageData, YesNo_Text_GiveUp, WORD_MOVE, &wk->move, WORD_NONE,
+                                         NULL, wk->menuMessageData, YesNo_Text_DontGiveUp, WORD_MOVE, &wk->move,
+                                         WORD_NONE, NULL);
             TwoChoiceMenu_Open(wk->menu, wk->choices[0], wk->choices[1]);
         }
         break;
@@ -817,7 +820,7 @@ static void EvolutionDemo_InitGraphics(EvolutionDemoParam *param, EvolutionDemoW
     wk->graphicHeapId = HEAPID_EVOLUTION_DEMO_GRAPHIC;
     GFL_OvlLoad(OVERLAY_APP_UI);
     for (i = 0; i <= 7; i++) {
-        GFL_BGSysSetBGEnabled(i, FALSE);
+        GFL_BGSystemSetBGEnabled(i, FALSE);
     }
     wk->graphic = EvolutionDemoGraphic_Create(GX_DISP_SELECT_MAIN_SUB, wk->graphicHeapId);
     EvolutionDemoGraphic_InitSubBG(wk->graphic);
@@ -831,15 +834,15 @@ static void EvolutionDemo_InitGraphics(EvolutionDemoParam *param, EvolutionDemoW
     if (wk->state == EVOLUTION_DEMO_WAIT) {
         EvolutionDemo_InitActors(param, wk);
     }
-    GFL_BGSysSetBGPriority(0, 2);
-    GFL_BGSysSetBGPriority(2, 1);
-    GFL_BGSysSetBGPriority(1, 0);
-    GFL_BGSysSetBGPriority(4, 2);
-    GFL_BGSysSetBGEnabled(0, TRUE);
-    GFL_BGSysSetBGEnabled(2, TRUE);
-    GFL_BGSysSetBGEnabled(4, TRUE);
-    GFL_BGSysResetStdPalette(0, GX_RGB(0, 0, 0));
-    GFL_BGSysResetStdPalette(4, GX_RGB(0, 0, 0));
+    GFL_BGSystemSetBGPriority(0, 2);
+    GFL_BGSystemSetBGPriority(2, 1);
+    GFL_BGSystemSetBGPriority(1, 0);
+    GFL_BGSystemSetBGPriority(4, 2);
+    GFL_BGSystemSetBGEnabled(0, TRUE);
+    GFL_BGSystemSetBGEnabled(2, TRUE);
+    GFL_BGSystemSetBGEnabled(4, TRUE);
+    GFL_BGSystemResetStdPalette(0, GX_RGB(0, 0, 0));
+    GFL_BGSystemResetStdPalette(4, GX_RGB(0, 0, 0));
     if (wk->state == EVOLUTION_DEMO_WAIT) {
         if (param->method == EVO_METHOD_ITEM || param->method == EVO_METHOD_ITEM_MALE ||
             param->method == EVO_METHOD_ITEM_FEMALE) {
@@ -881,7 +884,7 @@ static void EvolutionDemo_FreeGraphics(EvolutionDemoParam *param, EvolutionDemoW
 // Fades out the music that was playing, to push it once it is quiet
 static void EvolutionDemo_InitBGM(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
     if (param->fromField) {
-        GFL_SndBGMFadeOut(30);
+        GFL_SoundBGMFadeOut(30);
     }
     wk->bgm = BGM_FADE_OUT;
 }
@@ -892,42 +895,42 @@ static void EvolutionDemo_FreeBGM(EvolutionDemoParam *param, EvolutionDemoWork *
 static void EvolutionDemo_UpdateBGM(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
     switch (wk->bgm) {
     case BGM_FADE_OUT:
-        if (GFL_SndBGMIsFading() == FALSE) {
+        if (GFL_SoundBGMIsFading() == FALSE) {
             if (param->fromField) {
-                GFL_SndBGMSetPaused(TRUE);
-                GFL_SndBGMPush();
+                GFL_SoundBGMSetPaused(TRUE);
+                GFL_SoundBGMPush();
             }
             wk->bgm = BGM_IDLE;
         }
         break;
     case BGM_PLAY:
-        if (GFL_SndBGMIsPlaying() == FALSE) {
+        if (GFL_SoundBGMIsPlaying() == FALSE) {
             wk->bgm = BGM_IDLE;
         }
         break;
     case BGM_LOAD_TRADE:
-        if (GFL_SndBGMLoadStep(SEQ_BGM_KOUKAN, &wk->bgmStep, FALSE)) {
+        if (GFL_SoundBGMLoadStep(SEQ_BGM_KOUKAN, &wk->bgmStep, FALSE)) {
             wk->bgm = BGM_TRADE;
         }
         break;
     case BGM_FADE_OUT_END:
-        if (GFL_SndBGMIsFading() == FALSE) {
-            GFL_SndBGMStopImmediate();
+        if (GFL_SoundBGMIsFading() == FALSE) {
+            GFL_SoundBGMStopImmediate();
             wk->bgm = BGM_IDLE;
         }
         break;
     case BGM_LOAD_FANFARE:
-        if (GFL_SndBGMLoadStep(SEQ_ME_SHINKAOME, &wk->bgmStep, FALSE)) {
+        if (GFL_SoundBGMLoadStep(SEQ_ME_SHINKAOME, &wk->bgmStep, FALSE)) {
             wk->bgm = BGM_FANFARE;
         }
         break;
     case BGM_FANFARE:
-        if (GFL_SndBGMIsPlaying() == FALSE) {
+        if (GFL_SoundBGMIsPlaying() == FALSE) {
             EvolutionDemo_PopBGM(param, wk);
         }
         break;
     case BGM_LEVEL_UP:
-        if (GFL_SndBGMIsPlaying() == FALSE) {
+        if (GFL_SoundBGMIsPlaying() == FALSE) {
             EvolutionDemo_PopBGM(param, wk);
         }
         break;
@@ -941,15 +944,15 @@ static BOOL EvolutionDemo_IsBGMFadingOut(EvolutionDemoParam *param, EvolutionDem
 // Brings back the music that was playing
 static void EvolutionDemo_RestoreBGM(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
     if (wk->bgm == BGM_IDLE && param->fromField) {
-        GFL_SndBGMPop();
-        GFL_SndBGMSetPaused(FALSE);
-        GFL_SndBGMFadeIn(60);
+        GFL_SoundBGMPop();
+        GFL_SoundBGMSetPaused(FALSE);
+        GFL_SoundBGMFadeIn(60);
     }
 }
 
 static void EvolutionDemo_PlayBGM(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
     if (wk->bgm == BGM_IDLE) {
-        GFL_SndBGMPlay(SEQ_BGM_SHINKA, SND_CHANNEL_MASK_ALL);
+        GFL_SoundBGMPlay(SEQ_BGM_SHINKA, SND_CHANNEL_MASK_ALL);
         wk->bgm = BGM_PLAY;
     }
 }
@@ -961,24 +964,24 @@ static BOOL EvolutionDemo_IsBGMPlaying(EvolutionDemoParam *param, EvolutionDemoW
 static void EvolutionDemo_PlayTrade(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
     if (wk->bgm == BGM_IDLE) {
         wk->bgmStep = 0;
-        GFL_SndBGMLoadStep(SEQ_BGM_KOUKAN, &wk->bgmStep, TRUE);
+        GFL_SoundBGMLoadStep(SEQ_BGM_KOUKAN, &wk->bgmStep, TRUE);
         wk->bgm = BGM_LOAD_TRADE;
     }
 }
 
 static void EvolutionDemo_PushBGM(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
     if (wk->bgm == BGM_TRADE) {
-        GFL_SndBGMSetPaused(TRUE);
-        GFL_SndBGMPush();
+        GFL_SoundBGMSetPaused(TRUE);
+        GFL_SoundBGMPush();
         wk->bgm = BGM_PUSHED;
     }
 }
 
 static void EvolutionDemo_PopBGM(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
     if (wk->bgm == BGM_PUSHED || wk->bgm == BGM_FANFARE || wk->bgm == BGM_LEVEL_UP) {
-        GFL_SndBGMPop();
-        GFL_SndBGMSetPaused(FALSE);
-        GFL_SndBGMFadeIn(6);
+        GFL_SoundBGMPop();
+        GFL_SoundBGMSetPaused(FALSE);
+        GFL_SoundBGMFadeIn(6);
         wk->bgm = BGM_TRADE;
     }
 }
@@ -989,7 +992,7 @@ static BOOL EvolutionDemo_IsTradePlaying(EvolutionDemoParam *param, EvolutionDem
 
 static void EvolutionDemo_FadeOutBGM(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
     if (wk->bgm == BGM_TRADE) {
-        GFL_SndBGMFadeOut(60);
+        GFL_SoundBGMFadeOut(60);
         wk->bgm = BGM_FADE_OUT_END;
     }
 }
@@ -1001,7 +1004,7 @@ static BOOL EvolutionDemo_IsBGMFadingOutEnd(EvolutionDemoParam *param, Evolution
 static void EvolutionDemo_PlayFanfare(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
     if (wk->bgm == BGM_PUSHED) {
         wk->bgmStep = 0;
-        GFL_SndBGMLoadStep(SEQ_ME_SHINKAOME, &wk->bgmStep, TRUE);
+        GFL_SoundBGMLoadStep(SEQ_ME_SHINKAOME, &wk->bgmStep, TRUE);
         wk->bgm = BGM_LOAD_FANFARE;
     }
 }
@@ -1013,7 +1016,7 @@ static BOOL EvolutionDemo_IsFanfarePlaying(EvolutionDemoParam *param, EvolutionD
 static void EvolutionDemo_PlayLevelUp(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
     if (wk->bgm == BGM_TRADE) {
         EvolutionDemo_PushBGM(param, wk);
-        GFL_SndBGMPlay(SEQ_ME_LVUP, SND_CHANNEL_MASK_ALL);
+        GFL_SoundBGMPlay(SEQ_ME_LVUP, SND_CHANNEL_MASK_ALL);
         wk->bgm = BGM_LEVEL_UP;
     }
 }
@@ -1021,37 +1024,37 @@ static void EvolutionDemo_PlayLevelUp(EvolutionDemoParam *param, EvolutionDemoWo
 // Drops the pushed music, when the evolution has been stopped
 static void EvolutionDemo_DiscardBGM(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
     if (wk->bgm == BGM_PUSHED) {
-        GFL_SndBGMPop();
-        GFL_SndBGMStopImmediate();
+        GFL_SoundBGMPop();
+        GFL_SoundBGMStopImmediate();
         wk->bgm = BGM_IDLE;
     }
 }
 
 static void EvolutionDemo_InitBG(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_EVOLUTION_DEMO, wk->graphicHeapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_EVOLUTION_DEMO, wk->graphicHeapId);
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 3, PALTYPE_MAIN_BG, 0, 0x20, wk->graphicHeapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 5, 2, 0, 0, FALSE, wk->graphicHeapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 4, 2, 0, 0, FALSE, wk->graphicHeapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 5, 2, 0, 0, FALSE, wk->graphicHeapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 4, 2, 0, 0, FALSE, wk->graphicHeapId);
     GFL_ArcToolFree(arc);
-    GFL_BGSysLoadScr(2);
+    GFL_BGSystemLoadScript(2);
 }
 
 static void EvolutionDemo_FreeBG(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
 }
 
 static void EvolutionDemo_InitActors(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_EVOLUTION_DEMO, wk->graphicHeapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_EVOLUTION_DEMO, wk->graphicHeapId);
     u8 i;
 
-    wk->palette = ClActSys_LoadPlttRange(arc, 3, CLACT_VRAM_MAIN, 0, 0, 1, wk->graphicHeapId);
-    wk->chars = ClActSys_LoadChars(arc, 2, FALSE, CLACT_VRAM_MAIN, wk->graphicHeapId);
-    wk->cellAnims = ClActSys_LoadCellAnims(arc, 1, 0, wk->graphicHeapId);
+    wk->palette = CellActorSystem_LoadPlttRange(arc, 3, CELL_ACTOR_VRAM_MAIN, 0, 0, 1, wk->graphicHeapId);
+    wk->chars = CellActorSystem_LoadChars(arc, 2, FALSE, CELL_ACTOR_VRAM_MAIN, wk->graphicHeapId);
+    wk->cellAnims = CellActorSystem_LoadCellAnims(arc, 1, 0, wk->graphicHeapId);
     GFL_ArcToolFree(arc);
     for (i = 0; i < ACTOR_COUNT; i++) {
-        wk->actors[i] = ClActor_Create(EvolutionDemoGraphic_GetCellActorUnit(wk->graphic), wk->chars, wk->palette,
-                                       wk->cellAnims, &sActorSetups[i], CLACT_SURFACE_MAIN, wk->graphicHeapId);
-        ClActor_SetAutoAnim(wk->actors[i], FALSE);
+        wk->actors[i] = CellActor_Create(EvolutionDemoGraphic_GetCellActorUnit(wk->graphic), wk->chars, wk->palette,
+                                         wk->cellAnims, &sActorSetups[i], CELL_ACTOR_SURFACE_MAIN, wk->graphicHeapId);
+        CellActor_SetAutoAnim(wk->actors[i], FALSE);
     }
     wk->actorsCreated = TRUE;
 }
@@ -1061,11 +1064,11 @@ static void EvolutionDemo_FreeActors(EvolutionDemoParam *param, EvolutionDemoWor
 
     if (wk->actorsCreated) {
         for (i = 0; i < ACTOR_COUNT; i++) {
-            ClActor_Delete(wk->actors[i]);
+            CellActor_Delete(wk->actors[i]);
         }
-        ClActSys_FreeCellAnims(wk->cellAnims);
-        ClActSys_FreeChars(wk->chars);
-        ClActSys_FreePltt(wk->palette);
+        CellActorSystem_FreeCellAnims(wk->cellAnims);
+        CellActorSystem_FreeChars(wk->chars);
+        CellActorSystem_FreePltt(wk->palette);
         wk->actorsCreated = FALSE;
     }
 }
@@ -1075,8 +1078,8 @@ static void EvolutionDemo_StartActors(EvolutionDemoParam *param, EvolutionDemoWo
 
     if (wk->actorsCreated) {
         for (i = 0; i < ACTOR_COUNT; i++) {
-            ClActor_SetAnimFrame(wk->actors[i], 0);
-            ClActor_SetAutoAnim(wk->actors[i], TRUE);
+            CellActor_SetAnimFrame(wk->actors[i], 0);
+            CellActor_SetAutoAnim(wk->actors[i], TRUE);
         }
     }
 }
@@ -1089,7 +1092,7 @@ static BOOL EvolutionDemo_AreActorsDone(EvolutionDemoParam *param, EvolutionDemo
     if (wk->actorsCreated) {
         done = TRUE;
         for (i = 0; i < ACTOR_COUNT; i++) {
-            if (ClActor_IsAnimActive(wk->actors[i])) {
+            if (CellActor_IsAnimActive(wk->actors[i])) {
                 done = FALSE;
                 break;
             }
@@ -1107,12 +1110,12 @@ static void EvolutionDemo_VBlank(TCB *tcb, void *data) {
 
     switch (wk->bg1Request) {
     case BG1_SHOW:
-        GFL_BGSysSetBGEnabled(1, TRUE);
+        GFL_BGSystemSetBGEnabled(1, TRUE);
         wk->windowShown = TRUE;
         wk->bg1Request = BG1_NONE;
         break;
     case BG1_HIDE:
-        GFL_BGSysSetBGEnabled(1, FALSE);
+        GFL_BGSystemSetBGEnabled(1, FALSE);
         wk->windowShown = FALSE;
         wk->bg1Request = BG1_NONE;
         break;
@@ -1125,26 +1128,27 @@ static void EvolutionDemo_VBlank(TCB *tcb, void *data) {
 static void EvolutionDemo_InitMessage(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
     BmpWin *window;
 
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x20, 0x20, wk->graphicHeapId);
-    wk->blankWindow = BmpWin_CreateDynamic(1, 0, 0, 1, 1, 1, 0);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->blankWindow), 0);
-    BmpWin_FlushChar(wk->blankWindow);
-    wk->window = BmpWin_CreateDynamic(1, 1, 19, 30, 4, 1, 1);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->window), 0);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x20, 0x20, wk->graphicHeapId);
+    wk->blankWindow = BmpWindow_CreateDynamic(1, 0, 0, 1, 1, 1, 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->blankWindow), 0);
+    BmpWindow_FlushChar(wk->blankWindow);
+    wk->window = BmpWindow_CreateDynamic(1, 1, 19, 30, 4, 1, 1);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->window), 0);
     window = wk->window;
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
     wk->frameChars = LoadCursorImageEndOfHeap(1, 2, 0, wk->graphicHeapId);
-    wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_EVOLUTION_DEMO, wk->graphicHeapId);
-    wk->moveMessageData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_LEARNING, wk->graphicHeapId);
-    wk->tcbExManager = GFL_TCBExMgrCreate(wk->graphicHeapId, wk->graphicHeapId, 1, 0);
+    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_EVOLUTION_DEMO, wk->graphicHeapId);
+    wk->moveMessageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_LEARNING, wk->graphicHeapId);
+    wk->tcbExManager = GFL_TCBExManagerCreate(wk->graphicHeapId, wk->graphicHeapId, 1, 0);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
     wk->message = NULL;
     wk->printStream = NULL;
     wk->keyCursor = KeyCursor_Create(15, TRUE, TRUE, wk->graphicHeapId);
     wk->bg1Request = BG1_NONE;
-    GFL_BGSysSetBGEnabled(1, FALSE);
+    GFL_BGSystemSetBGEnabled(1, FALSE);
     wk->windowShown = FALSE;
 }
 
@@ -1153,29 +1157,29 @@ static void EvolutionDemo_FreeMessage(EvolutionDemoParam *param, EvolutionDemoWo
     if (wk->printStream != NULL) {
         PrintStream_Delete(wk->printStream);
     }
-    GFL_TCBExMgrFree(wk->tcbExManager);
+    GFL_TCBExManagerFree(wk->tcbExManager);
     if (wk->message != NULL) {
-        GFL_StrBufFree(wk->message);
+        GFL_StringBufFree(wk->message);
     }
-    GFL_MsgDataFree(wk->msgData);
-    GFL_MsgDataFree(wk->moveMessageData);
-    GFL_BGSysFreeCharMemory(1, CHAR_POS(wk->frameChars), CHAR_SIZE(wk->frameChars));
-    BmpWin_Free(wk->window);
-    BmpWin_Free(wk->blankWindow);
+    GFL_MessageDataFree(wk->msgData);
+    GFL_MessageDataFree(wk->moveMessageData);
+    GFL_BGSystemFreeCharMemory(1, CHAR_POSITION(wk->frameChars), CHAR_SIZE(wk->frameChars));
+    BmpWindow_Free(wk->window);
+    BmpWindow_Free(wk->blankWindow);
 }
 
 static void EvolutionDemo_UpdateMessage(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
-    GFL_TCBExMgrUpdate(wk->tcbExManager);
+    GFL_TCBExManagerUpdate(wk->tcbExManager);
 }
 
 // Plays the sounds of the message that the Pokémon forgot a move
 static BOOL EvolutionDemo_OnPrintEvent(u32 event) {
     switch (event) {
     case PRINT_EVENT_FORGET_SOUND:
-        GFL_SndSEPlay(SEQ_SE_KON);
+        GFL_SoundSEPlay(SEQ_SE_KON);
         break;
     case PRINT_EVENT_WAIT_SOUND:
-        return GFL_SndPlayerIsActiveAny();
+        return GFL_SoundPlayerIsActiveAny();
     }
     return FALSE;
 }
@@ -1206,7 +1210,7 @@ static BOOL EvolutionDemo_IsPrintDone(EvolutionDemoWork *wk) {
         break;
     case PRINT_STREAM_PAUSED:
         if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed()) {
-            GFL_SndSEPlay(SEQ_SE_MESSAGE);
+            GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             PrintStream_Continue(wk->printStream);
             if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
                 GCTX_HIDSetUsingTouch(FALSE);
@@ -1238,16 +1242,16 @@ static BOOL EvolutionDemo_WaitButton(EvolutionDemoWork *wk) {
 static void EvolutionDemo_ClearWindow(EvolutionDemoWork *wk, u8 color) {
     BmpWin *window;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->window), color);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->window), color);
     window = wk->window;
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
     if (wk->printStream != NULL) {
         PrintStream_Delete(wk->printStream);
     }
     if (wk->message != NULL) {
-        GFL_StrBufFree(wk->message);
+        GFL_StringBufFree(wk->message);
     }
     wk->printStream = NULL;
     wk->message = NULL;
@@ -1258,19 +1262,19 @@ static void EvolutionDemo_ShowWindow(EvolutionDemoParam *param, EvolutionDemoWor
     BmpWin *window;
 
     if (show) {
-        BmpWin_DrawFrame(wk->window, WINFRAME_TRANSFER_NOW, CHAR_POS(wk->frameChars), 2);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->window), 15);
+        BmpWindow_DrawFrame(wk->window, WINFRAME_TRANSFER_NOW, CHAR_POSITION(wk->frameChars), 2);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->window), 15);
         window = wk->window;
-        BmpWin_FlushChar(window);
-        BmpWin_FlushMap(window);
-        GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
+        BmpWindow_FlushChar(window);
+        BmpWindow_FlushMap(window);
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
     } else {
         wk->bg1Request = BG1_HIDE;
     }
 }
 
 static void EvolutionDemo_InitMenu(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
-    wk->menuMsgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_YES_NO, wk->graphicHeapId);
+    wk->menuMessageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_YES_NO, wk->graphicHeapId);
     wk->menu = TwoChoiceMenu_Create(wk->graphicHeapId, 5, 0, 1, 0, EvolutionDemoGraphic_GetCellActorUnit(wk->graphic),
                                     wk->font, wk->printQueue, 0);
     wk->choices[0] = NULL;
@@ -1281,27 +1285,27 @@ static void EvolutionDemo_FreeMenu(EvolutionDemoParam *param, EvolutionDemoWork 
     TwoChoiceMenu_Free(wk->menu);
     wk->menu = NULL;
     if (wk->choices[0] != NULL) {
-        GFL_StrBufFree(wk->choices[0]);
+        GFL_StringBufFree(wk->choices[0]);
     }
     if (wk->choices[1] != NULL) {
-        GFL_StrBufFree(wk->choices[1]);
+        GFL_StringBufFree(wk->choices[1]);
     }
-    GFL_MsgDataFree(wk->menuMsgData);
+    GFL_MessageDataFree(wk->menuMessageData);
 }
 
-static void EvolutionDemo_SetMenuChoices(EvolutionDemoWork *wk, MsgData *msgData0, u32 messageId0, u32 type00,
-                                         void *word00, u32 type10, void *word10, MsgData *msgData1, u32 messageId1,
+static void EvolutionDemo_SetMenuChoices(EvolutionDemoWork *wk, MsgData *messageData0, u32 messageId0, u32 type00,
+                                         void *word00, u32 type10, void *word10, MsgData *messageData1, u32 messageId1,
                                          u32 type01, void *word01, u32 type11, void *word11) {
     if (wk->choices[0] != NULL) {
-        GFL_StrBufFree(wk->choices[0]);
+        GFL_StringBufFree(wk->choices[0]);
     }
     if (wk->choices[1] != NULL) {
-        GFL_StrBufFree(wk->choices[1]);
+        GFL_StringBufFree(wk->choices[1]);
     }
     wk->choices[0] =
-        EvolutionDemo_FormatMessage(wk->graphicHeapId, msgData0, messageId0, type00, word00, type10, word10);
+        EvolutionDemo_FormatMessage(wk->graphicHeapId, messageData0, messageId0, type00, word00, type10, word10);
     wk->choices[1] =
-        EvolutionDemo_FormatMessage(wk->graphicHeapId, msgData1, messageId1, type01, word01, type11, word11);
+        EvolutionDemo_FormatMessage(wk->graphicHeapId, messageData1, messageId1, type01, word01, type11, word11);
 }
 
 static StrBuf *EvolutionDemo_FormatMessage(HeapID heapId, MsgData *msgData, u32 messageId, u32 type0, void *word0,
@@ -1313,9 +1317,9 @@ static StrBuf *EvolutionDemo_FormatMessage(HeapID heapId, MsgData *msgData, u32 
     u32 i;
 
     if (type0 == WORD_NONE && type1 == WORD_NONE) {
-        message = GFL_MsgDataLoadStrbufNew(msgData, messageId);
+        message = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
     } else {
-        format = GFL_MsgDataLoadStrbufNew(msgData, messageId);
+        format = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
         wordSet = GFL_WordSetSystemCreateDefault(heapId);
         words[0].type = type0;
         words[0].value = word0;
@@ -1324,22 +1328,22 @@ static StrBuf *EvolutionDemo_FormatMessage(HeapID heapId, MsgData *msgData, u32 
         for (i = 0; i < NELEMS(words); i++) {
             switch (words[i].type) {
             case WORD_STRING_BUFFER:
-                GFL_WordSetSetStrbuf(wordSet, i, words[i].value, 0, 1, 0);
+                GFL_WordSetSetStringBuffer(wordSet, i, words[i].value, 0, 1, 0);
                 break;
             case WORD_SPECIES:
-                setPartyPokemonSpeciesNameToStrbuf(wordSet, i, words[i].value);
+                setPartyPokemonSpeciesNameToStringBuffer(wordSet, i, words[i].value);
                 break;
             case WORD_NICKNAME:
-                loadPokemonNicknameToStrbuf(wordSet, i, words[i].value);
+                loadPokemonNicknameToStringBuffer(wordSet, i, words[i].value);
                 break;
             case WORD_MOVE:
-                loadMoveNameToStrbuf(wordSet, i, *(u16 *)words[i].value);
+                loadMoveNameToStringBuffer(wordSet, i, *(u16 *)words[i].value);
                 break;
             }
         }
-        message = GFL_StrBufCreate(256, heapId);
-        GFL_WordSetFormatStrbuf(wordSet, message, format);
-        GFL_StrBufFree(format);
+        message = GFL_StringBufCreate(256, heapId);
+        GFL_WordSetFormatStringBuffer(wordSet, message, format);
+        GFL_StringBufFree(format);
         GFL_WordSetSystemFree(wordSet);
     }
     return message;
@@ -1355,39 +1359,39 @@ static void EvolutionDemo_MakeShedinja(EvolutionDemoParam *param, EvolutionDemoW
     GameRecords *records;
     int i;
 
-    if (PokeParty_GetPkmCount(param->party) < PokeParty_GetCapacity(param->party) &&
+    if (PokemonParty_GetPkmCount(param->party) < PokemonParty_GetCapacity(param->party) &&
         BagSave_CheckAmount(bag, ITEM_POKE_BALL, 1, wk->heapId)) {
-        shedinja = GFL_HeapAllocate(wk->heapId, PokeParty_GetPkmRawSize(), TRUE, "shinka_demo.c", 2815);
+        shedinja = GFL_HeapAllocate(wk->heapId, PokemonParty_GetPkmRawSize(), TRUE, "shinka_demo.c", 2815);
         copyPartyPkm(wk->pkm, shedinja);
         setChangedPkmSpecies(shedinja, SPECIES_SHEDINJA);
-        PokeParty_SetParam(shedinja, PKM_PARAM_POKEBALL, ITEM_POKE_BALL);
-        PokeParty_SetParam(shedinja, PKM_PARAM_ITEM, ITEM_NONE);
-        PokeParty_SetParam(shedinja, PKM_PARAM_MARKINGS, 0);
+        PokemonParty_SetParam(shedinja, PKM_PARAM_POKEBALL, ITEM_POKE_BALL);
+        PokemonParty_SetParam(shedinja, PKM_PARAM_ITEM, ITEM_NONE);
+        PokemonParty_SetParam(shedinja, PKM_PARAM_MARKINGS, 0);
         for (i = PKM_PARAM_RIBBON_CHAMPION_SINNOH; i < PKM_PARAM_MOVE1; i++) {
-            PokeParty_SetParam(shedinja, i, 0);
+            PokemonParty_SetParam(shedinja, i, 0);
         }
         for (i = PKM_PARAM_RIBBON_G3_COOL; i < PKM_PARAM_FATEFUL_ENCOUNTER; i++) {
-            PokeParty_SetParam(shedinja, i, 0);
+            PokemonParty_SetParam(shedinja, i, 0);
         }
         for (i = PKM_PARAM_RIBBON_G4_COOL; i < PKM_PARAM_OT_NAME; i++) {
-            PokeParty_SetParam(shedinja, i, 0);
+            PokemonParty_SetParam(shedinja, i, 0);
         }
-        name =
-            GFL_MsgDataLoadStrbufNew(g_PMLSpeciesNamesResident, PokeParty_GetParam(shedinja, PKM_PARAM_SPECIES, NULL));
-        PokeParty_SetParam(shedinja, PKM_PARAM_NICKNAME, (u32)name);
-        GFL_StrBufFree(name);
-        PokeParty_SetParam(shedinja, PKM_PARAM_STATUS, 0);
+        name = GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident,
+                                                  PokemonParty_GetParam(shedinja, PKM_PARAM_SPECIES, NULL));
+        PokemonParty_SetParam(shedinja, PKM_PARAM_NICKNAME, (u32)name);
+        GFL_StringBufFree(name);
+        PokemonParty_SetParam(shedinja, PKM_PARAM_STATUS, 0);
         mail = CreateMailData(wk->heapId);
-        PokeParty_SetParam(shedinja, PKM_PARAM_MAIL, (u32)mail);
+        PokemonParty_SetParam(shedinja, PKM_PARAM_MAIL, (u32)mail);
         GFL_HeapFree(mail);
-        PokeParty_SetParam(shedinja, PKM_PARAM_CAPSULE_INDEX, 0);
-        PokeParty_SetParam(shedinja, PKM_PARAM_POKESTAR_FAME, 0);
-        PokeParty_AddPkm(param->party, shedinja);
+        PokemonParty_SetParam(shedinja, PKM_PARAM_CAPSULE_INDEX, 0);
+        PokemonParty_SetParam(shedinja, PKM_PARAM_POKESTAR_FAME, 0);
+        PokemonParty_AddPkm(param->party, shedinja);
         BagSave_SubItem(bag, ITEM_POKE_BALL, 1, wk->heapId);
         GFL_HeapFree(shedinja);
         // Registers the Shedinja after freeing it
         pokedex = GameData_GetPokedex(param->gameData);
-        PokeDex_RegistPkm(pokedex, shedinja);
+        PokemonDex_RegistPkm(pokedex, shedinja);
         addPkmToDex(pokedex, shedinja);
         records = GameData_GetRecords(param->gameData);
         RecordAddOne(records, 10);
@@ -1397,5 +1401,5 @@ static void EvolutionDemo_MakeShedinja(EvolutionDemoParam *param, EvolutionDemoW
 
 // The held item that the Pokémon evolved with is used up
 static void EvolutionDemo_RemoveHeldItem(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
-    PokeParty_SetParam(wk->pkm, PKM_PARAM_ITEM, ITEM_NONE);
+    PokemonParty_SetParam(wk->pkm, PKM_PARAM_ITEM, ITEM_NONE);
 }

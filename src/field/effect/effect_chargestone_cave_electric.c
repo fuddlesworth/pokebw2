@@ -102,30 +102,30 @@ static void D06Electric_LoadResources(FieldEffectD06Electric *effect) {
     ArcTool *arc = FieldEffects_GetArc(effect->effects);
 
     for (i = 0; i < D06ELECTRIC_MDL_COUNT; i++) {
-        effect->mdlRes[i] = GFL_G3DSysReadArcToolResource(arc, mdlIds[i]);
-        GFL_G3DResUploadTexData(effect->mdlRes[i]);
+        effect->mdlRes[i] = GFL_G3DSystemReadArcToolResource(arc, mdlIds[i]);
+        GFL_G3DResourceUploadTexData(effect->mdlRes[i]);
     }
     for (i = 0; i < D06ELECTRIC_ANIM_COUNT; i++) {
-        effect->anmRes[i] = GFL_G3DSysReadArcToolResource(arc, animIds[i]);
+        effect->anmRes[i] = GFL_G3DSystemReadArcToolResource(arc, animIds[i]);
     }
     effect->mdl = GFL_G3DMdlCreate(effect->mdlRes[0], 0, effect->mdlRes[0]);
-    effect->anm = GFL_G3DAnmCreate(effect->mdl, effect->anmRes[0], 0);
+    effect->anm = GFL_G3DAnimCreate(effect->mdl, effect->anmRes[0], 0);
     effect->actor = GFL_G3DActorCreate(effect->mdl, &effect->anm, 1);
-    GFL_G3DActorBindAnm(effect->actor, 0);
+    GFL_G3DActorBindAnim(effect->actor, 0);
 }
 
 static void D06Electric_FreeResources(FieldEffectD06Electric *effect) {
     u32 i;
 
-    GFL_G3DAnmFree(effect->anm);
+    GFL_G3DAnimFree(effect->anm);
     GFL_G3DActorFree(effect->actor);
     GFL_G3DMdlFree(effect->mdl);
     for (i = 0; i < D06ELECTRIC_MDL_COUNT; i++) {
-        GFL_G3DResFreeTexData(effect->mdlRes[i]);
-        GFL_G3DResFree(effect->mdlRes[i]);
+        GFL_G3DResourceFreeTexData(effect->mdlRes[i]);
+        GFL_G3DResourceFree(effect->mdlRes[i]);
     }
     for (i = 0; i < D06ELECTRIC_ANIM_COUNT; i++) {
-        GFL_G3DResFree(effect->anmRes[i]);
+        GFL_G3DResourceFree(effect->anmRes[i]);
     }
 }
 
@@ -145,7 +145,7 @@ void D06Electric_StartSpark(FieldActor *actor, FieldEffects *effects) {
     VecFx32 pos;
     SparkTaskParams params;
 
-    CopyActorWPos(actor, &pos);
+    CopyActorWPosition(actor, &pos);
     params.effect = FieldEffects_GetHandleData(effects, FIELD_EFFECT_D06_ELECTRIC);
     params.pos = pos;
     FieldEffects_TCBCreate(effects, &SPARK_TASK_VTABLE, NULL, 0, &params, 0);
@@ -157,7 +157,7 @@ void FieldTerrainEffectElec_Init(FieldEffectTask *task, void *work) {
 
     sparkTask->effect = params->effect;
     FieldEffects_SetObjectPosition(task, &params->pos);
-    GFL_SndSEPlay(SEQ_SE_FLD_49);
+    GFL_SoundSEPlay(SEQ_SE_FLD_49);
 }
 
 static void SparkTask_Exit(FieldEffectTask *task, void *work) {
@@ -178,16 +178,16 @@ static void SparkTask_Draw(FieldEffectTask *task, void *work) {
         SRTMatrix srt = { { 0, 0, 0 }, { FX32_ONE, FX32_ONE, FX32_ONE } };
         G3DActor *actor = sparkTask->effect->actor;
 
-        GFL_G3DActorSetAnmFrame(actor, 0, &sparkTask->frame);
-        if (GFL_G3DActorStepAnmFrame(actor, 0, FX32_ONE) == FALSE) {
+        GFL_G3DActorSetAnimFrame(actor, 0, &sparkTask->frame);
+        if (GFL_G3DActorStepAnimFrame(actor, 0, FX32_ONE) == FALSE) {
             sparkTask->done = TRUE;
         }
-        if (GFL_G3DActorGetAnmFrame(actor, 0, &sparkTask->frame) == FALSE) {
+        if (GFL_G3DActorGetAnimFrame(actor, 0, &sparkTask->frame) == FALSE) {
             sparkTask->done = TRUE;
         }
         MTX_Identity33_(&srt.rotation);
         FieldEffects_GetObjectPosition(task, &srt.translation);
-        GFL_G3DSysDrawObjBBoxCull(actor, &srt);
+        GFL_G3DSystemDrawObjBBoxCull(actor, &srt);
     }
 }
 
@@ -215,7 +215,7 @@ void StoneTask_FollowStartEnding(FieldEffectTask *task) {
 
         stoneTask->lit = TRUE;
         stoneTask->litDone = FALSE;
-        GFL_G3DActorSetAnmFrame(stoneTask->stoneActor, 1, &frame);
+        GFL_G3DActorSetAnimFrame(stoneTask->stoneActor, 1, &frame);
     }
 }
 
@@ -235,11 +235,11 @@ static void StoneTask_Init(FieldEffectTask *task, void *work) {
     *(StoneTaskParams *)stoneTask = *params;
     FieldEffects_SetObjectPosition(task, &stoneTask->pos);
     stoneTask->stoneMdl = GFL_G3DMdlCreate(stoneTask->effect->mdlRes[1], 0, stoneTask->effect->mdlRes[1]);
-    stoneTask->anms[0] = GFL_G3DAnmCreate(stoneTask->stoneMdl, stoneTask->effect->anmRes[1], 0);
-    stoneTask->anms[1] = GFL_G3DAnmCreate(stoneTask->stoneMdl, stoneTask->effect->anmRes[2], 0);
+    stoneTask->anms[0] = GFL_G3DAnimCreate(stoneTask->stoneMdl, stoneTask->effect->anmRes[1], 0);
+    stoneTask->anms[1] = GFL_G3DAnimCreate(stoneTask->stoneMdl, stoneTask->effect->anmRes[2], 0);
     stoneTask->stoneActor = GFL_G3DActorCreate(stoneTask->stoneMdl, stoneTask->anms, 2);
-    GFL_G3DActorBindAnm(stoneTask->stoneActor, 0);
-    GFL_G3DActorBindAnm(stoneTask->stoneActor, 1);
+    GFL_G3DActorBindAnim(stoneTask->stoneActor, 0);
+    GFL_G3DActorBindAnim(stoneTask->stoneActor, 1);
     stoneTask->glowMdl = GFL_G3DMdlCreate(stoneTask->effect->mdlRes[3], 0, stoneTask->effect->mdlRes[3]);
     stoneTask->glowActor = GFL_G3DActorCreate(stoneTask->glowMdl, NULL, 0);
 }
@@ -247,8 +247,8 @@ static void StoneTask_Init(FieldEffectTask *task, void *work) {
 static void StoneTask_Delete(FieldEffectTask *task, void *work) {
     StoneTask *stoneTask = work;
 
-    GFL_G3DAnmFree(stoneTask->anms[0]);
-    GFL_G3DAnmFree(stoneTask->anms[1]);
+    GFL_G3DAnimFree(stoneTask->anms[0]);
+    GFL_G3DAnimFree(stoneTask->anms[1]);
     GFL_G3DActorFree(stoneTask->stoneActor);
     GFL_G3DMdlFree(stoneTask->stoneMdl);
     GFL_G3DActorFree(stoneTask->glowActor);
@@ -258,19 +258,19 @@ static void StoneTask_Delete(FieldEffectTask *task, void *work) {
 static void StoneTask_Update(FieldEffectTask *task, void *work) {
     StoneTask *stoneTask = work;
 
-    if (FldAct_IsInUse(stoneTask->actor)) {
+    if (FieldActor_IsInUse(stoneTask->actor)) {
         VecFx32 pos;
 
-        CopyActorWPos(stoneTask->actor, &pos);
+        CopyActorWPosition(stoneTask->actor, &pos);
         stoneTask->glowPosition = pos;
         FieldEffects_SetObjectPosition(task, &pos);
         stoneTask->glowPosition.y -= FX32_CONST(4);
         stoneTask->glowPosition.z += FX32_CONST(2.5);
         if (stoneTask->paused == FALSE) {
-            GFL_G3DActorStepAnmFrameLoop(stoneTask->stoneActor, 0, FX32_ONE);
+            GFL_G3DActorStepAnimFrameLoop(stoneTask->stoneActor, 0, FX32_ONE);
         }
         if (stoneTask->lit == TRUE && stoneTask->litDone == FALSE) {
-            if (GFL_G3DActorStepAnmFrame(stoneTask->stoneActor, 1, FX32_ONE) == FALSE) {
+            if (GFL_G3DActorStepAnimFrame(stoneTask->stoneActor, 1, FX32_ONE) == FALSE) {
                 stoneTask->litDone = TRUE;
             }
         }
@@ -283,9 +283,9 @@ static void StoneTask_Draw(FieldEffectTask *task, void *work) {
 
     MTX_Identity33_(&srt.rotation);
     FieldEffects_GetObjectPosition(task, &srt.translation);
-    GFL_G3DSysDrawObjBBoxCull(stoneTask->stoneActor, &srt);
+    GFL_G3DSystemDrawObjBBoxCull(stoneTask->stoneActor, &srt);
     srt.translation = stoneTask->glowPosition;
-    GFL_G3DSysDrawObjBBoxCull(stoneTask->glowActor, &srt);
+    GFL_G3DSystemDrawObjBBoxCull(stoneTask->glowActor, &srt);
 }
 
 FieldEffectTask *StoneTask_StartPulse(FieldEffects *effects, const VecFx32 *pos) {
@@ -304,7 +304,7 @@ void StoneTask_PulseTrigger(FieldEffectTask *task) {
             fx32 frame = 0;
 
             markTask->lit = TRUE;
-            GFL_G3DActorSetAnmFrame(markTask->actor, 1, &frame);
+            GFL_G3DActorSetAnimFrame(markTask->actor, 1, &frame);
         }
     }
 }
@@ -316,18 +316,18 @@ static void MarkTask_Init(FieldEffectTask *task, void *work) {
     *(SparkTaskParams *)markTask = *params;
     FieldEffects_SetObjectPosition(task, &markTask->pos);
     markTask->mdl = GFL_G3DMdlCreate(markTask->effect->mdlRes[2], 0, markTask->effect->mdlRes[2]);
-    markTask->anms[0] = GFL_G3DAnmCreate(markTask->mdl, markTask->effect->anmRes[3], 0);
-    markTask->anms[1] = GFL_G3DAnmCreate(markTask->mdl, markTask->effect->anmRes[4], 0);
+    markTask->anms[0] = GFL_G3DAnimCreate(markTask->mdl, markTask->effect->anmRes[3], 0);
+    markTask->anms[1] = GFL_G3DAnimCreate(markTask->mdl, markTask->effect->anmRes[4], 0);
     markTask->actor = GFL_G3DActorCreate(markTask->mdl, markTask->anms, 2);
-    GFL_G3DActorBindAnm(markTask->actor, 0);
-    GFL_G3DActorBindAnm(markTask->actor, 1);
+    GFL_G3DActorBindAnim(markTask->actor, 0);
+    GFL_G3DActorBindAnim(markTask->actor, 1);
 }
 
 static void MarkTask_Delete(FieldEffectTask *task, void *work) {
     MarkTask *markTask = work;
 
-    GFL_G3DAnmFree(markTask->anms[0]);
-    GFL_G3DAnmFree(markTask->anms[1]);
+    GFL_G3DAnimFree(markTask->anms[0]);
+    GFL_G3DAnimFree(markTask->anms[1]);
     GFL_G3DActorFree(markTask->actor);
     GFL_G3DMdlFree(markTask->mdl);
 }
@@ -335,9 +335,9 @@ static void MarkTask_Delete(FieldEffectTask *task, void *work) {
 static void MarkTask_Update(FieldEffectTask *task, void *work) {
     MarkTask *markTask = work;
 
-    GFL_G3DActorStepAnmFrameLoop(markTask->actor, 0, FX32_ONE);
+    GFL_G3DActorStepAnimFrameLoop(markTask->actor, 0, FX32_ONE);
     if (markTask->lit == TRUE) {
-        if (GFL_G3DActorStepAnmFrame(markTask->actor, 1, FX32_ONE) == FALSE) {
+        if (GFL_G3DActorStepAnimFrame(markTask->actor, 1, FX32_ONE) == FALSE) {
             markTask->lit = FALSE;
         }
     }
@@ -349,5 +349,5 @@ static void MarkTask_Draw(FieldEffectTask *task, void *work) {
 
     MTX_Identity33_(&srt.rotation);
     FieldEffects_GetObjectPosition(task, &srt.translation);
-    GFL_G3DSysDrawObjBBoxCull(markTask->actor, &srt);
+    GFL_G3DSystemDrawObjBBoxCull(markTask->actor, &srt);
 }

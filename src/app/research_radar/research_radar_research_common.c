@@ -14,7 +14,7 @@
 #include "system/game/game_system.h"
 #include "system/ui/ui_palette_anim.h"
 
-#define OBJ_RES_COUNT 3
+#define OBJ_RESOURCE_COUNT 3
 #define UNIT_COUNT 1
 #define ACTOR_COUNT 1
 #define ANIM_COUNT 1
@@ -22,8 +22,8 @@
 
 // The return button's resources in ARCID_APP_MENU_COMMON
 enum {
-    OBJ_RES_CHARS,
-    OBJ_RES_PALETTE,
+    OBJ_RESOURCE_CHARS,
+    OBJ_RESOURCE_PALETTE,
     OBJ_RESOURCE_CELL_ANIMS,
 };
 
@@ -32,12 +32,12 @@ struct ResearchCommon {
     GameSystem *gsys;
     GameData *gameData;
     TouchRect touchRects[TOUCH_RECT_COUNT];
-    u32 objRes[OBJ_RES_COUNT];
+    u32 objResource[OBJ_RESOURCE_COUNT];
     CellActorUnit *units[UNIT_COUNT];
     CellActor *actors[ACTOR_COUNT];
     PaletteFade *paletteFade;
     PaletteAnime *animes[ANIM_COUNT];
-    u32 prevSeq;
+    u32 previousSequence;
     u32 seq;
     BOOL touchMode;
     BOOL forceExit;
@@ -95,14 +95,14 @@ static const ResearchPaletteAnimSetup sCommonPaletteAnimes[ANIM_COUNT] = {
     { (u16 *)HW_OBJ_PLTT, (const u16 *)HW_OBJ_PLTT, 16, 6, 0xffff },
 };
 
-static const ClActSysSetup sCommonCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 256, 32, 32, 32, 16, 16 };
+static const CellActorSystemSetup sCommonCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 256, 32, 32, 32, 16, 16 };
 
 // The return button
 static const ResearchActorSetup sCommonActors[ACTOR_COUNT] = {
-    { 216, 168, 1, 3, 1, 0, OBJ_RES_CHARS, OBJ_RES_PALETTE, OBJ_RESOURCE_CELL_ANIMS, 0 },
+    { 216, 168, 1, 3, 1, 0, OBJ_RESOURCE_CHARS, OBJ_RESOURCE_PALETTE, OBJ_RESOURCE_CELL_ANIMS, 0 },
 };
 
-static const BGSysVRAMConfig sCommonVRAMConfig = {
+static const BGSystemVRAMConfig sCommonVRAMConfig = {
     GX_VRAM_BG_128_A, GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_64_E, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_0_B,  GX_VRAM_TEXPLTT_0_G,     GX_OBJVRAMMODE_CHAR_1D_32K, GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -138,7 +138,7 @@ const TouchRect *ResearchCommon_GetTouchRects(ResearchCommon *common) {
 }
 
 void ResearchCommon_SetSequence(ResearchCommon *common, u32 seq) {
-    common->prevSeq = common->seq;
+    common->previousSequence = common->seq;
     common->seq = seq;
 }
 
@@ -147,7 +147,7 @@ void ResearchCommon_SetTouchMode(ResearchCommon *common, BOOL touch) {
 }
 
 u32 ResearchCommon_GetPreviousSequence(ResearchCommon *common) {
-    return common->prevSeq;
+    return common->previousSequence;
 }
 
 BOOL ResearchCommon_GetTouchMode(ResearchCommon *common) {
@@ -180,7 +180,7 @@ void ResearchCommon_SetForceExit(ResearchCommon *common) {
 
 static void ResearchCommon_InitWork(ResearchCommon *common) {
     MI_CpuFill8(common, 0, sizeof(ResearchCommon));
-    common->prevSeq = RESEARCH_SEQUENCE_INIT;
+    common->previousSequence = RESEARCH_SEQUENCE_INIT;
     common->seq = RESEARCH_SEQUENCE_INIT;
     ResearchCommon_ClearObjResource(common);
     ResearchCommon_ClearUnits(common);
@@ -224,38 +224,38 @@ static void ResearchCommon_Teardown(ResearchCommon *common) {
 }
 
 static void ResearchCommon_InitCellActor(ResearchCommon *common) {
-    ClActSys_Create(&sCommonCellActorSetup, &sCommonVRAMConfig, common->heapId);
+    CellActorSystem_Create(&sCommonCellActorSetup, &sCommonVRAMConfig, common->heapId);
 }
 
 static void ResearchCommon_ExitCellActor(ResearchCommon *common) {
-    ClActSys_Delete();
+    CellActorSystem_Delete();
 }
 
 static void ResearchCommon_ClearObjResource(ResearchCommon *common) {
     int i;
 
-    for (i = 0; i < OBJ_RES_COUNT; i++) {
-        common->objRes[i] = 0;
+    for (i = 0; i < OBJ_RESOURCE_COUNT; i++) {
+        common->objResource[i] = 0;
     }
 }
 
 static void ResearchCommon_LoadObjResource(ResearchCommon *common) {
     HeapID heapId = common->heapId;
-    ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_APP_MENU_COMMON, HEAPID_TAIL(heapId));
-    u32 chars = ClActSys_LoadChars(handle, 20, FALSE, CLACT_VRAM_MAIN, heapId);
-    u32 palette = ClActSys_LoadPlttRange(handle, 19, CLACT_VRAM_MAIN, 0, 0, 4, heapId);
-    u32 cellAnims = ClActSys_LoadCellAnims(handle, 21, 24, heapId);
+    ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_APP_MENU_COMMON, HEAPID_TAIL(heapId));
+    u32 chars = CellActorSystem_LoadChars(handle, 20, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+    u32 palette = CellActorSystem_LoadPlttRange(handle, 19, CELL_ACTOR_VRAM_MAIN, 0, 0, 4, heapId);
+    u32 cellAnims = CellActorSystem_LoadCellAnims(handle, 21, 24, heapId);
 
-    common->objRes[OBJ_RES_CHARS] = chars;
-    common->objRes[OBJ_RES_PALETTE] = palette;
-    common->objRes[OBJ_RESOURCE_CELL_ANIMS] = cellAnims;
+    common->objResource[OBJ_RESOURCE_CHARS] = chars;
+    common->objResource[OBJ_RESOURCE_PALETTE] = palette;
+    common->objResource[OBJ_RESOURCE_CELL_ANIMS] = cellAnims;
     GFL_ArcToolFree(handle);
 }
 
 static void ResearchCommon_FreeObjResource(ResearchCommon *common) {
-    ClActSys_FreeChars(common->objRes[OBJ_RES_CHARS]);
-    ClActSys_FreePltt(common->objRes[OBJ_RES_PALETTE]);
-    ClActSys_FreeCellAnims(common->objRes[OBJ_RESOURCE_CELL_ANIMS]);
+    CellActorSystem_FreeChars(common->objResource[OBJ_RESOURCE_CHARS]);
+    CellActorSystem_FreePltt(common->objResource[OBJ_RESOURCE_PALETTE]);
+    CellActorSystem_FreeCellAnims(common->objResource[OBJ_RESOURCE_CELL_ANIMS]);
 }
 
 static void ResearchCommon_ClearUnits(ResearchCommon *common) {
@@ -263,11 +263,11 @@ static void ResearchCommon_ClearUnits(ResearchCommon *common) {
 }
 
 static void ResearchCommon_CreateUnits(ResearchCommon *common) {
-    common->units[0] = ClActUnit_Create(1, 2, common->heapId);
+    common->units[0] = CellActorUnit_Create(1, 2, common->heapId);
 }
 
 static void ResearchCommon_DeleteUnits(ResearchCommon *common) {
-    ClActUnit_Delete(common->units[0]);
+    CellActorUnit_Delete(common->units[0]);
 }
 
 static void ResearchCommon_ClearActors(ResearchCommon *common) {
@@ -279,7 +279,7 @@ static void ResearchCommon_CreateActors(ResearchCommon *common) {
 
     for (i = 0; i < ACTOR_COUNT; i++) {
         const ResearchActorSetup *entry = &sCommonActors[i];
-        ClActorSetup setup;
+        CellActorSetup setup;
         CellActorUnit *unit;
         u32 chars;
         u32 palette;
@@ -294,13 +294,13 @@ static void ResearchCommon_CreateActors(ResearchCommon *common) {
         chars = ResearchCommon_GetObjResource(common, entry->chars);
         palette = ResearchCommon_GetObjResource(common, entry->palette);
         cellAnims = ResearchCommon_GetObjResource(common, entry->cellAnims);
-        common->actors[i] = ClActor_Create(unit, chars, palette, cellAnims, &setup, entry->surface, common->heapId);
-        ClActor_SetVisible(common->actors[i], TRUE);
+        common->actors[i] = CellActor_Create(unit, chars, palette, cellAnims, &setup, entry->surface, common->heapId);
+        CellActor_SetVisible(common->actors[i], TRUE);
     }
 }
 
 static void ResearchCommon_DeleteActors(ResearchCommon *common) {
-    ClActor_Delete(common->actors[0]);
+    CellActor_Delete(common->actors[0]);
 }
 
 static void ResearchCommon_ClearPaletteFade(ResearchCommon *common) {
@@ -390,7 +390,7 @@ static void ResearchCommon_InitTouchRects(ResearchCommon *common) {
 }
 
 static u32 ResearchCommon_GetObjResource(ResearchCommon *common, u32 index) {
-    return common->objRes[index];
+    return common->objResource[index];
 }
 
 static CellActorUnit *ResearchCommon_GetUnit(ResearchCommon *common, u32 index) {

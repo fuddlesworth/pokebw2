@@ -28,7 +28,7 @@ enum {
     G3D_RESOURCE_TYPE_ANIM,
 };
 
-// The kinds GFL_G3DResBindData takes
+// The kinds GFL_G3DResourceBindData takes
 enum {
     G3D_BIND_MDL = 1,
     G3D_BIND_TEX,
@@ -112,8 +112,8 @@ static BOOL GFL_G3DResourceAllocPltMem(NNSG3dResTex *tex, NNSGfdPlttKey *pltKey)
 static BOOL GFL_G3DActorTestBBox(G3DActor *actor);
 static int TestModelBoundingBox(const s16 *box);
 
-void GFL_G3DSysCreate(BOOL frmTexVramManager, u32 texVramSize, BOOL frmPltVramManager, u32 pltVramSize,
-                      u16 dtcmAllocSize, const HeapID heapId, G3DSystemInitCallback initCallback) {
+void GFL_G3DSystemCreate(BOOL frmTexVramManager, u32 texVramSize, BOOL frmPltVramManager, u32 pltVramSize,
+                         u16 dtcmAllocSize, const HeapID heapId, G3DSystemInitCallback initCallback) {
     G3DCameraProjection projection;
     FxLookAt lookAt;
     Light light;
@@ -153,7 +153,7 @@ void GFL_G3DSysCreate(BOOL frmTexVramManager, u32 texVramSize, BOOL frmPltVramMa
     } else {
         // BUG: this sets up the frame texture VRAM manager with the size of palette VRAM, as the frame palette one
         // (NNS_GfdInitFrmPlttVramManager) was meant, and the game does not include that. It then clears the texture
-        // manager's work instead of the palette one's, which GFL_G3DSysFree then frees
+        // manager's work instead of the palette one's, which GFL_G3DSystemFree then frees
         NNS_GfdInitFrmTexVramManager(pltVramSize << 14, TRUE);
 #ifdef BUGFIX
         g_G3DSystem.sys->pltVramWork = NULL;
@@ -164,15 +164,15 @@ void GFL_G3DSysCreate(BOOL frmTexVramManager, u32 texVramSize, BOOL frmPltVramMa
     projection = DEFAULT_CAMERA_PROJECTION;
     projection.param1 = FX_SinIdx(DEG_TO_IDX(20));
     projection.param2 = FX_CosIdx(DEG_TO_IDX(20));
-    GFL_G3DSysMtxSetProjection(&projection);
+    GFL_G3DSystemMtxSetProjection(&projection);
     light = DEFAULT_GX_LIGHT;
-    GFL_G3DSysLightSet(0, &light);
-    GFL_G3DSysLightSet(1, &light);
-    GFL_G3DSysLightSet(2, &light);
-    GFL_G3DSysLightSet(3, &light);
+    GFL_G3DSystemLightSet(0, &light);
+    GFL_G3DSystemLightSet(1, &light);
+    GFL_G3DSystemLightSet(2, &light);
+    GFL_G3DSystemLightSet(3, &light);
     lookAt = DEFAULT_LOOKAT;
-    GFL_G3DSysMtxSetViewLookAt(&lookAt);
-    GFL_G3DSysSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_W);
+    GFL_G3DSystemMtxSetViewLookAt(&lookAt);
+    GFL_G3DSystemSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_W);
     GFL_G3DSystemMtxSetFlushMode(G3D_FLUSH_P);
     if (initCallback != NULL) {
         initCallback();
@@ -190,7 +190,7 @@ void GFL_G3DSysCreate(BOOL frmTexVramManager, u32 texVramSize, BOOL frmPltVramMa
     g_G3DSystem.sys->drawArg = NULL;
 }
 
-void GFL_G3DSysFree(void) {
+void GFL_G3DSystemFree(void) {
     if (g_G3DSystem.sys->pltVramWork != NULL) {
         GFL_HeapFree(g_G3DSystem.sys->pltVramWork);
     }
@@ -204,7 +204,7 @@ void GFL_G3DSysFree(void) {
     g_G3DSystem.sys = NULL;
 }
 
-void GFL_G3DSysMtxGetProjection(G3DCameraProjection *dest) {
+void GFL_G3DSystemMtxGetProjection(G3DCameraProjection *dest) {
     dest->type = g_G3DSystem.sys->projection.type;
     dest->param1 = g_G3DSystem.sys->projection.param1;
     dest->param2 = g_G3DSystem.sys->projection.param2;
@@ -215,7 +215,7 @@ void GFL_G3DSysMtxGetProjection(G3DCameraProjection *dest) {
     dest->ndcRangeOverride = g_G3DSystem.sys->projection.ndcRangeOverride;
 }
 
-void GFL_G3DSysMtxSetProjection(const G3DCameraProjection *projection) {
+void GFL_G3DSystemMtxSetProjection(const G3DCameraProjection *projection) {
     G3DSystem *sys;
 
     g_G3DSystem.sys->projection.type = projection->type;
@@ -260,14 +260,14 @@ void GFL_G3DSysMtxSetProjection(const G3DCameraProjection *projection) {
     }
 }
 
-void GFL_G3DSysLightSet(u8 lightId, const Light *light) {
+void GFL_G3DSystemLightSet(u8 lightId, const Light *light) {
     g_G3DSystem.sys->lights[lightId] = *light;
     NNS_G3dGlbLightVector(lightId, g_G3DSystem.sys->lights[lightId].direction.x,
                           g_G3DSystem.sys->lights[lightId].direction.y, g_G3DSystem.sys->lights[lightId].direction.z);
     NNS_G3dGlbLightColor(lightId, g_G3DSystem.sys->lights[lightId].color);
 }
 
-void GFL_G3DSysMtxGetViewLookAt(FxLookAt *dest) {
+void GFL_G3DSystemMtxGetViewLookAt(FxLookAt *dest) {
     G3DSystem *sys = g_G3DSystem.sys;
 
     dest->position = sys->lookAt.position;
@@ -275,7 +275,7 @@ void GFL_G3DSysMtxGetViewLookAt(FxLookAt *dest) {
     dest->target = sys->lookAt.target;
 }
 
-void GFL_G3DSysMtxSetViewLookAt(const FxLookAt *lookAt) {
+void GFL_G3DSystemMtxSetViewLookAt(const FxLookAt *lookAt) {
     G3DSystem *sys = g_G3DSystem.sys;
 
     sys->lookAt.position = lookAt->position;
@@ -284,7 +284,7 @@ void GFL_G3DSysMtxSetViewLookAt(const FxLookAt *lookAt) {
     NNS_G3dGlbLookAt(&sys->lookAt.position, &sys->lookAt.upVector, &sys->lookAt.target);
 }
 
-void GFL_G3DSysSetSwapBufferParams(u32 sortMode, u32 bufferMode) {
+void GFL_G3DSystemSetSwapBufferParams(u32 sortMode, u32 bufferMode) {
     g_G3DSystem.sys->sortMode = sortMode;
     g_G3DSystem.sys->bufferMode = bufferMode;
 }
@@ -312,11 +312,11 @@ static void GFL_G3DSystemMtxSetFlushMode(int mode) {
     }
 }
 
-u32 GFL_G3DResGetAllocSize(void) {
+u32 GFL_G3DResourceGetAllocSize(void) {
     return sizeof(G3DResource);
 }
 
-void GFL_G3DResBindData(G3DResource *res, u32 kind, void *data) {
+void GFL_G3DResourceBindData(G3DResource *res, u32 kind, void *data) {
     switch (kind) {
     case G3D_BIND_MDL:
         res->type = G3D_RESOURCE_TYPE_MDL;
@@ -332,7 +332,7 @@ void GFL_G3DResBindData(G3DResource *res, u32 kind, void *data) {
     res->magic = G3D_RESOURCE_MAGIC;
 }
 
-void GFL_G3DResSetup(G3DResource *res, void *data) {
+void GFL_G3DResourceSetup(G3DResource *res, void *data) {
     NNSG3dResFileHeader *header = data;
     u16 type;
 
@@ -363,28 +363,28 @@ void GFL_G3DResSetup(G3DResource *res, void *data) {
     res->magic = G3D_RESOURCE_MAGIC;
 }
 
-G3DResource *GFL_G3DSysReadArcSysResource(u32 arcId, u32 fileId) {
+G3DResource *GFL_G3DSystemReadArcSystemResource(u32 arcId, u32 fileId) {
     G3DResource *res = GFL_HeapAllocate(g_G3DSystem.sys->heapId, sizeof(G3DResource), FALSE, "g3d_system.c", 692);
 
-    GFL_G3DResSetup(res, GFL_ArcSysReadHeapNew(arcId, fileId, g_G3DSystem.sys->heapId));
+    GFL_G3DResourceSetup(res, GFL_ArcSystemReadHeapNew(arcId, fileId, g_G3DSystem.sys->heapId));
     return res;
 }
 
-G3DResource *GFL_G3DSysReadArcToolResource(ArcTool *handle, u32 fileId) {
+G3DResource *GFL_G3DSystemReadArcToolResource(ArcTool *handle, u32 fileId) {
     G3DResource *res = GFL_HeapAllocate(g_G3DSystem.sys->heapId, sizeof(G3DResource), FALSE, "g3d_system.c", 712);
 
-    GFL_G3DResSetup(res, GFL_ArcToolReadHeapNew(handle, fileId, g_G3DSystem.sys->heapId));
+    GFL_G3DResourceSetup(res, GFL_ArcToolReadHeapNew(handle, fileId, g_G3DSystem.sys->heapId));
     return res;
 }
 
 G3DResource *GFL_G3DSystemReadFSResource(const char *path, u32 fileId) {
     G3DResource *res = GFL_HeapAllocate(g_G3DSystem.sys->heapId, sizeof(G3DResource), FALSE, "g3d_system.c", 732);
 
-    GFL_G3DResSetup(res, GFL_ArcSystemReadHeapNewDirect(path, fileId, g_G3DSystem.sys->heapId));
+    GFL_G3DResourceSetup(res, GFL_ArcSystemReadHeapNewDirect(path, fileId, g_G3DSystem.sys->heapId));
     return res;
 }
 
-void GFL_G3DResFree(G3DResource *res) {
+void GFL_G3DResourceFree(G3DResource *res) {
     if (res != NULL && res->magic == G3D_RESOURCE_MAGIC) {
         res->magic = G3D_RESOURCE_MAGIC - 1;
         if (res->data != NULL) {
@@ -395,22 +395,22 @@ void GFL_G3DResFree(G3DResource *res) {
     }
 }
 
-NNSG3dResFileHeader *GFL_G3DResGetResData(G3DResource *resource) {
+NNSG3dResFileHeader *GFL_G3DResourceGetResourceData(G3DResource *resource) {
     return resource->data;
 }
 
-BOOL GFL_G3DResCheckType(G3DResource *resource, u32 type) {
+BOOL GFL_G3DResourceCheckType(G3DResource *resource, u32 type) {
     u16 resourceType = resource->type;
 
     switch (type) {
     case G3D_RESOURCE_CHECK_NONE:
         return resourceType == G3D_RESOURCE_TYPE_NONE;
-    case G3D_RES_CHECK_MDL:
+    case G3D_RESOURCE_CHECK_MDL:
         if (resourceType == G3D_RESOURCE_TYPE_MDL_TEX || resourceType == G3D_RESOURCE_TYPE_MDL) {
             return TRUE;
         }
         return FALSE;
-    case G3D_RES_CHECK_TEX:
+    case G3D_RESOURCE_CHECK_TEX:
         if (resourceType == G3D_RESOURCE_TYPE_MDL_TEX || resourceType == G3D_RESOURCE_TYPE_TEX) {
             return TRUE;
         }
@@ -429,7 +429,7 @@ static void GFL_G3DResourceTrimTexData(G3DResource *resource) {
     GFL_HeapResize(data, (u8 *)tex + tex->texInfo.ofsTex - (u8 *)data);
 }
 
-BOOL GFL_G3DResUploadTexData(G3DResource *resource) {
+BOOL GFL_G3DResourceUploadTexData(G3DResource *resource) {
     NNSG3dResFileHeader *data = resource->data;
     NNSG3dResTex *tex = NNS_G3dGetTex(data);
     NNSGfdTexKey texKey;
@@ -453,15 +453,15 @@ BOOL GFL_G3DResUploadTexData(G3DResource *resource) {
     return FALSE;
 }
 
-BOOL GFL_G3DResUploadAndReleaseTexData(G3DResource *resource) {
-    if (!GFL_G3DResUploadTexData(resource)) {
+BOOL GFL_G3DResourceUploadAndReleaseTexData(G3DResource *resource) {
+    if (!GFL_G3DResourceUploadTexData(resource)) {
         return FALSE;
     }
     GFL_G3DResourceTrimTexData(resource);
     return TRUE;
 }
 
-BOOL GFL_G3DResFreeTexData(G3DResource *resource) {
+BOOL GFL_G3DResourceFreeTexData(G3DResource *resource) {
     NNSG3dResTex *tex = NNS_G3dGetTex(resource->data);
     NNSGfdTexKey texKey;
     NNSGfdTexKey tex4x4Key;
@@ -487,7 +487,7 @@ BOOL GFL_G3DResFreeTexData(G3DResource *resource) {
     return TRUE;
 }
 
-BOOL GFL_G3DResSetupTexData(G3DResource *resource) {
+BOOL GFL_G3DResourceSetupTexData(G3DResource *resource) {
     NNSG3dResTex *tex = NNS_G3dGetTex(resource->data);
     NNSGfdTexKey texKey;
     NNSGfdTexKey tex4x4Key;
@@ -507,7 +507,7 @@ BOOL GFL_G3DResSetupTexData(G3DResource *resource) {
     return FALSE;
 }
 
-BOOL GFL_G3DResUploadTexDataCore(G3DResource *resource) {
+BOOL GFL_G3DResourceUploadTexDataCore(G3DResource *resource) {
     NNSG3dResFileHeader *data = resource->data;
     NNSG3dResTex *tex = NNS_G3dGetTex(data);
 
@@ -520,7 +520,7 @@ BOOL GFL_G3DResUploadTexDataCore(G3DResource *resource) {
     return FALSE;
 }
 
-NNSG3dResTex *GFL_G3DResGetTexData(G3DResource *resource) {
+NNSG3dResTex *GFL_G3DResourceGetTexData(G3DResource *resource) {
     return NNS_G3dGetTex(resource->data);
 }
 
@@ -570,7 +570,7 @@ BOOL GFL_G3DResourceIsTexUploadDone(G3DResource *resource) {
     return FALSE;
 }
 
-NNSGfdTexKey GFL_G3DResGetTexVRAMHandle(G3DResource *resource) {
+NNSGfdTexKey GFL_G3DResourceGetTexVRAMHandle(G3DResource *resource) {
     NNSG3dResTex *tex = NNS_G3dGetTex(resource->data);
 
     if (tex->texInfo.flag & NNS_G3D_RESTEX_LOADED) {
@@ -582,7 +582,7 @@ NNSGfdTexKey GFL_G3DResGetTexVRAMHandle(G3DResource *resource) {
     return 0;
 }
 
-NNSGfdPlttKey GFL_G3DResGetPltVRAMHandle(G3DResource *resource) {
+NNSGfdPlttKey GFL_G3DResourceGetPltVRAMHandle(G3DResource *resource) {
     NNSG3dResTex *tex = NNS_G3dGetTex(resource->data);
 
     if (tex->plttInfo.flag & NNS_G3D_RESPLTT_LOADED) {
@@ -592,13 +592,13 @@ NNSGfdPlttKey GFL_G3DResGetPltVRAMHandle(G3DResource *resource) {
 }
 
 void *GFL_G3DResourceGetTexImageData(G3DResource *resource) {
-    NNSG3dResTex *tex = GFL_G3DResGetTexData(resource);
+    NNSG3dResTex *tex = GFL_G3DResourceGetTexData(resource);
 
     return (u8 *)tex + tex->texInfo.ofsTex;
 }
 
-void *GFL_G3DResGetTexPaletteData(G3DResource *resource) {
-    NNSG3dResTex *tex = GFL_G3DResGetTexData(resource);
+void *GFL_G3DResourceGetTexPaletteData(G3DResource *resource) {
+    NNSG3dResTex *tex = GFL_G3DResourceGetTexData(resource);
 
     return (u8 *)tex + tex->plttInfo.ofsPlttData;
 }
@@ -658,7 +658,7 @@ NNSG3dRenderObj *GFL_G3DMdlGetEngineModel(G3DModel *model) {
     return model->renderObj;
 }
 
-G3DAnimation *GFL_G3DAnmCreate(G3DModel *model, G3DResource *resource, u32 anmIdx) {
+G3DAnimation *GFL_G3DAnimCreate(G3DModel *model, G3DResource *resource, u32 animIdx) {
     G3DAnimation *animation =
         GFL_HeapAllocate(g_G3DSystem.sys->heapId, sizeof(G3DAnimation), FALSE, "g3d_system.c", 1746);
     NNSG3dResTex *tex = NULL;
@@ -669,7 +669,7 @@ G3DAnimation *GFL_G3DAnmCreate(G3DModel *model, G3DResource *resource, u32 anmId
     animation->magic = G3D_ANIM_MAGIC;
     data = resource->data;
     animation->resource = resource;
-    anm = NNS_G3dGetAnmByIdx(data, anmIdx);
+    anm = NNS_G3dGetAnmByIdx(data, animIdx);
     mdl = model->renderObj->resMdl;
     if (GFL_G3DMdlGetTexResource(model) != NULL) {
         tex = NNS_G3dGetTex(model->texResource->data);
@@ -679,7 +679,7 @@ G3DAnimation *GFL_G3DAnmCreate(G3DModel *model, G3DResource *resource, u32 anmId
     return animation;
 }
 
-void GFL_G3DAnmFree(G3DAnimation *animation) {
+void GFL_G3DAnimFree(G3DAnimation *animation) {
     if (animation != NULL && animation->magic == G3D_ANIM_MAGIC) {
         NNS_G3dFreeAnmObj(&g_G3DSystem.sys->allocator, animation->anmObj);
         animation->magic = G3D_ANIM_MAGIC - 1;
@@ -687,7 +687,7 @@ void GFL_G3DAnmFree(G3DAnimation *animation) {
     }
 }
 
-NNSG3dAnmObj *GFL_G3DAnmGetRenderObj(G3DAnimation *animation) {
+NNSG3dAnmObj *GFL_G3DAnimGetRenderObj(G3DAnimation *animation) {
     return animation->anmObj;
 }
 
@@ -727,16 +727,16 @@ G3DModel *GFL_G3DActorGetMdl(G3DActor *actor) {
     return actor->model;
 }
 
-G3DAnimation *GFL_G3DActorGetAnm(G3DActor *actor, u16 anmIdx) {
-    return actor->animations[anmIdx];
+G3DAnimation *GFL_G3DActorGetAnim(G3DActor *actor, u16 animIdx) {
+    return actor->animations[animIdx];
 }
 
-u16 GFL_G3DActorGetAnmCount(G3DActor *actor) {
+u16 GFL_G3DActorGetAnimCount(G3DActor *actor) {
     return actor->animationCount;
 }
 
-BOOL GFL_G3DActorBindAnm(G3DActor *actor, u16 anmIdx) {
-    G3DAnimation *animation = actor->animations[anmIdx];
+BOOL GFL_G3DActorBindAnim(G3DActor *actor, u16 animIdx) {
+    G3DAnimation *animation = actor->animations[animIdx];
 
     if (animation == NULL) {
         return FALSE;
@@ -745,8 +745,8 @@ BOOL GFL_G3DActorBindAnm(G3DActor *actor, u16 anmIdx) {
     return TRUE;
 }
 
-BOOL GFL_G3DActorUnbindAnm(G3DActor *actor, u16 anmIdx) {
-    G3DAnimation *animation = actor->animations[anmIdx];
+BOOL GFL_G3DActorUnbindAnim(G3DActor *actor, u16 animIdx) {
+    G3DAnimation *animation = actor->animations[animIdx];
 
     if (animation == NULL) {
         return FALSE;
@@ -755,8 +755,8 @@ BOOL GFL_G3DActorUnbindAnm(G3DActor *actor, u16 anmIdx) {
     return TRUE;
 }
 
-BOOL GFL_G3DActorResetAnmFrame(G3DActor *actor, u16 anmIdx) {
-    G3DAnimation *animation = actor->animations[anmIdx];
+BOOL GFL_G3DActorResetAnimFrame(G3DActor *actor, u16 animIdx) {
+    G3DAnimation *animation = actor->animations[animIdx];
 
     if (animation == NULL) {
         return FALSE;
@@ -765,8 +765,8 @@ BOOL GFL_G3DActorResetAnmFrame(G3DActor *actor, u16 anmIdx) {
     return TRUE;
 }
 
-BOOL GFL_G3DActorGetAnmFrame(G3DActor *actor, u16 anmIdx, fx32 *frame) {
-    G3DAnimation *animation = actor->animations[anmIdx];
+BOOL GFL_G3DActorGetAnimFrame(G3DActor *actor, u16 animIdx, fx32 *frame) {
+    G3DAnimation *animation = actor->animations[animIdx];
 
     if (animation == NULL) {
         return FALSE;
@@ -775,8 +775,8 @@ BOOL GFL_G3DActorGetAnmFrame(G3DActor *actor, u16 anmIdx, fx32 *frame) {
     return TRUE;
 }
 
-BOOL GFL_G3DActorSetAnmFrame(G3DActor *actor, u16 anmIdx, fx32 *frame) {
-    G3DAnimation *animation = actor->animations[anmIdx];
+BOOL GFL_G3DActorSetAnimFrame(G3DActor *actor, u16 animIdx, fx32 *frame) {
+    G3DAnimation *animation = actor->animations[animIdx];
     NNSG3dAnmObj *anmObj;
 
     if (animation == NULL) {
@@ -791,8 +791,8 @@ BOOL GFL_G3DActorSetAnmFrame(G3DActor *actor, u16 anmIdx, fx32 *frame) {
     return TRUE;
 }
 
-BOOL GFL_G3DActorGetAnmFrameCount(G3DActor *actor, u16 anmIdx, fx32 *count) {
-    G3DAnimation *animation = actor->animations[anmIdx];
+BOOL GFL_G3DActorGetAnimFrameCount(G3DActor *actor, u16 animIdx, fx32 *count) {
+    G3DAnimation *animation = actor->animations[animIdx];
 
     if (animation == NULL) {
         return FALSE;
@@ -801,8 +801,8 @@ BOOL GFL_G3DActorGetAnmFrameCount(G3DActor *actor, u16 anmIdx, fx32 *count) {
     return TRUE;
 }
 
-BOOL GFL_G3DActorStepAnmFrame(G3DActor *actor, u16 anmIdx, fx32 addend) {
-    G3DAnimation *animation = actor->animations[anmIdx];
+BOOL GFL_G3DActorStepAnimFrame(G3DActor *actor, u16 animIdx, fx32 addend) {
+    G3DAnimation *animation = actor->animations[animIdx];
     NNSG3dAnmObj *anmObj;
 
     if (animation == NULL) {
@@ -821,8 +821,8 @@ BOOL GFL_G3DActorStepAnmFrame(G3DActor *actor, u16 anmIdx, fx32 addend) {
     return TRUE;
 }
 
-BOOL GFL_G3DActorStepAnmFrameLoop(G3DActor *actor, u16 anmIdx, fx32 addend) {
-    G3DAnimation *animation = actor->animations[anmIdx];
+BOOL GFL_G3DActorStepAnimFrameLoop(G3DActor *actor, u16 animIdx, fx32 addend) {
+    G3DAnimation *animation = actor->animations[animIdx];
     NNSG3dAnmObj *anmObj;
 
     if (animation == NULL) {
@@ -841,39 +841,39 @@ BOOL GFL_G3DActorStepAnmFrameLoop(G3DActor *actor, u16 anmIdx, fx32 addend) {
     return TRUE;
 }
 
-void GFL_G3DSysReset(void) {
+void GFL_G3DSystemReset(void) {
     G3X_Reset();
 }
 
-void GFL_G3DSysReqSwapBuffers(void) {
+void GFL_G3DSystemRequestSwapBuffers(void) {
     NNS_G3dGeFlushBuffer();
     g_G3DSystem.sys->swapRequested = TRUE;
 }
 
-void GFL_G3DSysCheckSwapBuffers(void) {
+void GFL_G3DSystemCheckSwapBuffers(void) {
     if (g_G3DSystem.sys != NULL && g_G3DSystem.sys->swapRequested == TRUE) {
         G3_SwapBuffers(g_G3DSystem.sys->sortMode, g_G3DSystem.sys->bufferMode);
         g_G3DSystem.sys->swapRequested = FALSE;
     }
 }
 
-void GFL_G3DSysMtxViewFlush(void) {
+void GFL_G3DSystemMtxViewFlush(void) {
     NNS_G3dGlbLookAt(&g_G3DSystem.sys->lookAt.position, &g_G3DSystem.sys->lookAt.upVector,
                      &g_G3DSystem.sys->lookAt.target);
     g_G3DSystem.sys->flush();
 }
 
-void GFL_G3DSysDrawObj(G3DActor *obj, const SRTMatrix *mdlMtx) {
+void GFL_G3DSystemDrawObj(G3DActor *obj, const SRTMatrix *mdlMtx) {
     NNSG3dRenderObj *renderObj = GFL_G3DMdlGetEngineModel(GFL_G3DActorGetMdl(obj));
 
     NNS_G3dGlbSetBaseTrans(&mdlMtx->translation);
     NNS_G3dGlbSetBaseRot(&mdlMtx->rotation);
     NNS_G3dGlbSetBaseScale(&mdlMtx->scale);
     g_G3DSystem.sys->flush();
-    GFL_G3DSysDispatchDraw(renderObj);
+    GFL_G3DSystemDispatchDraw(renderObj);
 }
 
-BOOL GFL_G3DSysDrawObjBBoxCull(G3DActor *obj, SRTMatrix *mdlMtx) {
+BOOL GFL_G3DSystemDrawObjBBoxCull(G3DActor *obj, SRTMatrix *mdlMtx) {
     NNSG3dRenderObj *renderObj = GFL_G3DMdlGetEngineModel(GFL_G3DActorGetMdl(obj));
     BOOL visible;
 
@@ -883,7 +883,7 @@ BOOL GFL_G3DSysDrawObjBBoxCull(G3DActor *obj, SRTMatrix *mdlMtx) {
     g_G3DSystem.sys->flush();
     visible = GFL_G3DActorTestBBox(obj);
     if (visible == TRUE) {
-        GFL_G3DSysDispatchDraw(renderObj);
+        GFL_G3DSystemDispatchDraw(renderObj);
     }
     return visible;
 }
@@ -936,7 +936,7 @@ static int TestModelBoundingBox(const s16 *box) {
     return result;
 }
 
-void GFL_G3DSysDispatchDraw(NNSG3dRenderObj *renderObj) {
+void GFL_G3DSystemDispatchDraw(NNSG3dRenderObj *renderObj) {
     g_G3DSystem.polygonCount += renderObj->resMdl->info.numPolygon;
     g_G3DSystem.vertexCount += renderObj->resMdl->info.numVertex;
     if (g_G3DSystem.sys->drawCallback != NULL) {
@@ -945,7 +945,7 @@ void GFL_G3DSysDispatchDraw(NNSG3dRenderObj *renderObj) {
     NNS_G3dDraw(renderObj);
 }
 
-void GFL_G3DSysResetGeometryCounter(void) {
+void GFL_G3DSystemResetGeometryCounter(void) {
     g_G3DSystem.polygonCount = 0;
     g_G3DSystem.vertexCount = 0;
 }

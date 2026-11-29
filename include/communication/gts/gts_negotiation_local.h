@@ -135,8 +135,8 @@ GtsNegotiationMessage *GtsNegotiationMessage_Create(HeapID heapId, u32 bank);
 void GtsNegotiationMessage_Update(GtsNegotiationMessage *msg);
 void GtsNegotiationMessage_Free(GtsNegotiationMessage *msg);
 // Print a message in the top screen's window, four lines or two, and whether it is printed
-void GtsNegotiationMessage_Print(GtsNegotiationMessage *msg, u32 msgNo);
-void GtsNegotiationMessage_PrintShort(GtsNegotiationMessage *msg, u32 msgNo);
+void GtsNegotiationMessage_Print(GtsNegotiationMessage *msg, u32 messageNumber);
+void GtsNegotiationMessage_PrintShort(GtsNegotiationMessage *msg, u32 messageNumber);
 BOOL GtsNegotiationMessage_IsDone(GtsNegotiationMessage *msg);
 void GtsNegotiationMessage_ClearWindow(GtsNegotiationMessage *msg);
 // The heights that the yes/no menu is at
@@ -150,22 +150,22 @@ AppTaskMenu *GtsNegotiationMessage_CreateYesNumber(GtsNegotiationMessage *msg, u
 void GtsNegotiationMessage_UpdateButtons(GtsNegotiationMessage *msg);
 // The lower screen's labels
 void GtsNegotiationMessage_FreeLabels(GtsNegotiationMessage *msg);
-int GtsNegotiationMessage_AddLabel(GtsNegotiationMessage *msg, u32 msgNo, int x, int y, int width, int bg);
-int GtsNegotiationMessage_AddMenuLabel(GtsNegotiationMessage *msg, u32 msgNo, int x, int y);
-void GtsNegotiationMessage_SetLabel(GtsNegotiationMessage *msg, u32 msgNo, int label);
+int GtsNegotiationMessage_AddLabel(GtsNegotiationMessage *msg, u32 messageNumber, int x, int y, int width, int bg);
+int GtsNegotiationMessage_AddMenuLabel(GtsNegotiationMessage *msg, u32 messageNumber, int x, int y);
+void GtsNegotiationMessage_SetLabel(GtsNegotiationMessage *msg, u32 messageNumber, int label);
 void GtsNegotiationMessage_QueueLabelsLoad(GtsNegotiationMessage *msg);
 void GtsNegotiationMessage_ClearLabels(GtsNegotiationMessage *msg);
 // The labels and touch buttons of the main menu and of the search's settings
-void GtsNegotiationMessage_ShowMainMenu(GtsNegotiationMessage *msg, ButtonManCallback callback, void *work);
-void GtsNegotiationMessage_ShowSearchMenu(GtsNegotiationMessage *msg, ButtonManCallback callback, void *work, int level,
-                                          int myKind, int wantKind);
+void GtsNegotiationMessage_ShowMainMenu(GtsNegotiationMessage *msg, ButtonManagerCallback callback, void *work);
+void GtsNegotiationMessage_ShowSearchMenu(GtsNegotiationMessage *msg, ButtonManagerCallback callback, void *work,
+                                          int level, int myKind, int wantKind);
 void GtsNegotiationMessage_SetLevel(GtsNegotiationMessage *msg, int level);
 void GtsNegotiationMessage_SetMyKind(GtsNegotiationMessage *msg, int kind);
 void GtsNegotiationMessage_SetWantKind(GtsNegotiationMessage *msg, int kind);
 void GtsNegotiationMessage_HideMenu(GtsNegotiationMessage *msg);
 // A button at the bottom of the lower screen
-AppTaskMenuWin *GtsNegotiationMessage_CreateButton(GtsNegotiationMessage *msg, u32 msgNo);
-void GtsNegotiationMessage_PrintHeading(GtsNegotiationMessage *msg, u32 msgNo);
+AppTaskMenuWin *GtsNegotiationMessage_CreateButton(GtsNegotiationMessage *msg, u32 messageNumber);
+void GtsNegotiationMessage_PrintHeading(GtsNegotiationMessage *msg, u32 messageNumber);
 void GtsNegotiationMessage_PrintLocation(GtsNegotiationMessage *msg, PlayerInfo *partner);
 void GtsNegotiationMessage_ClearLocation(GtsNegotiationMessage *msg);
 // The names of the list of people to meet
@@ -183,13 +183,13 @@ void GtsNegotiationMessage_FreeMenu(AppTaskMenu *menu);
 void GtsNegotiationMessage_CreateEasyChatDraw(GtsNegotiationMessage *msg, GtsNegotiationDisplay *disp);
 void GtsNegotiationMessage_FreeEasyChatDraw(GtsNegotiationMessage *msg);
 void GtsNegotiationMessage_PrintPhrase(GtsNegotiationMessage *msg, PMSData *phrase);
-void GtsNegotiationMessage_PrintTitle(GtsNegotiationMessage *msg, u32 msgNo);
+void GtsNegotiationMessage_PrintTitle(GtsNegotiationMessage *msg, u32 messageNumber);
 // The search's cancel button
-void GtsNegotiationMessage_CreateCancelButton(GtsNegotiationMessage *msg, ButtonManCallback callback, void *work);
+void GtsNegotiationMessage_CreateCancelButton(GtsNegotiationMessage *msg, ButtonManagerCallback callback, void *work);
 void GtsNegotiationMessage_PressCancelButton(GtsNegotiationMessage *msg);
 void GtsNegotiationMessage_FreeCancelButton(GtsNegotiationMessage *msg);
 BOOL GtsNegotiationMessage_IsCancelPressDone(GtsNegotiationMessage *msg);
-void GtsNegotiationMessage_PrintTradeCount(GtsNegotiationMessage *msg, u32 msgNo, int count);
+void GtsNegotiationMessage_PrintTradeCount(GtsNegotiationMessage *msg, u32 messageNumber, int count);
 void GtsNegotiationMessage_PrintPartnerName(GtsNegotiationMessage *msg, PlayerInfo *partner);
 // The partner found, on the top screen: name, trades, place
 void GtsNegotiationMessage_ShowPartner(GtsNegotiationMessage *msg, PlayerInfo *partner, int count);

@@ -24,8 +24,8 @@
 typedef struct {
     u32 state;
     PokeParty *party;
-    PokeListParam pokeList;
-    PStatusParam status;
+    PokemonListParam pokemonList;
+    PokemonStatusParam status;
     // Frames counted toward the next second of the party list's time limit
     u8 frames;
     u32 lastVBlankCount;
@@ -77,9 +77,9 @@ static BOOL WifiBattleMatchList_Init(GameProc *proc, u32 *state, void *param, vo
 static BOOL WifiBattleMatchList_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL WifiBattleMatchList_Main(GameProc *proc, u32 *state, void *param, void *work);
 static void WifiBattleMatchList_SetupPokemonList(WifiBattleMatchListParam *param, WifiBattleMatchListWork *wk,
-                                                 PokeListParam *pokeList);
+                                                 PokemonListParam *pokemonList);
 static void WifiBattleMatchList_SetupStatus(WifiBattleMatchListParam *param, WifiBattleMatchListWork *wk,
-                                            PStatusParam *status);
+                                            PokemonStatusParam *status);
 static BOOL WifiBattleMatchExchange_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL WifiBattleMatchExchange_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL WifiBattleMatchExchange_Main(GameProc *proc, u32 *state, void *param, void *work);
@@ -117,7 +117,7 @@ static BOOL WifiBattleMatchList_Init(GameProc *proc, u32 *state, void *param, vo
     wk->heapId = HEAPID_WIFIBATTLEMATCH_SUBPROC;
     wk->procManager = CreateGameProcManager(wk->heapId);
     wk->party = list->party;
-    WifiBattleMatchList_SetupPokemonList(list, wk, &wk->pokeList);
+    WifiBattleMatchList_SetupPokemonList(list, wk, &wk->pokemonList);
     WifiBattleMatchList_SetupStatus(list, wk, &wk->status);
     wk->frames = 0;
     wk->lastVBlankCount = OS_GetVBlankCount();
@@ -132,11 +132,11 @@ static BOOL WifiBattleMatchList_Exit(GameProc *proc, u32 *state, void *param, vo
     u8 i;
 
     for (i = 0; i < 6; i++) {
-        if (wk->pokeList.picked[i] != 0) {
-            PokeParty_AddPkm(list->selected, PokeParty_GetPkm(list->party, wk->pokeList.picked[i] - 1));
+        if (wk->pokemonList.picked[i] != 0) {
+            PokemonParty_AddPkm(list->selected, PokemonParty_GetPkm(list->party, wk->pokemonList.picked[i] - 1));
         }
     }
-    NetSync_Exit((NetSyncWork *)&wk->pokeList);
+    NetSync_Exit((NetSyncWork *)&wk->pokemonList);
     GFL_OvlUnload(OVERLAY_ID(164));
     FreeGameProcManager(wk->procManager);
     GFL_ProcReleaseSubsystem(proc);
@@ -148,12 +148,12 @@ static BOOL WifiBattleMatchList_Main(GameProc *proc, u32 *state, void *param, vo
     WifiBattleMatchListParam *list = param;
     WifiBattleMatchListWork *wk = work;
 
-    if (wk->pokeList.timerEnabled == TRUE && wk->pokeList.timeLeft != 0) {
+    if (wk->pokemonList.timerEnabled == TRUE && wk->pokemonList.timeLeft != 0) {
         u32 vblankCount = OS_GetVBlankCount();
         wk->frames += (u8)(vblankCount - wk->lastVBlankCount);
         wk->lastVBlankCount = vblankCount;
         if (wk->frames > 60) {
-            wk->pokeList.timeLeft--;
+            wk->pokemonList.timeLeft--;
             wk->frames -= 60;
         }
     }
@@ -164,7 +164,7 @@ static BOOL WifiBattleMatchList_Main(GameProc *proc, u32 *state, void *param, vo
             if (GFL_NetErrCheck()) {
                 GFL_NetErrMarkShown();
                 list->result = WIFIBATTLEMATCH_LIST_RESULT_IRC_ERROR;
-                wk->pokeList.forceExit = 1;
+                wk->pokemonList.forceExit = 1;
                 wk->status.forceExit = TRUE;
             }
         } else {
@@ -174,14 +174,14 @@ static BOOL WifiBattleMatchList_Main(GameProc *proc, u32 *state, void *param, vo
                 break;
             case DWCRAP_RESULT_TIMEOUT:
                 list->result = WIFIBATTLEMATCH_LIST_RESULT_WIFI_TIMEOUT;
-                wk->pokeList.forceExit = 1;
+                wk->pokemonList.forceExit = 1;
                 wk->status.forceExit = TRUE;
                 break;
             case DWCRAP_RESULT_DISCONNECTED:
             case DWCRAP_RESULT_FAILED:
             default:
                 list->result = WIFIBATTLEMATCH_LIST_RESULT_WIFI_ERROR;
-                wk->pokeList.forceExit = 1;
+                wk->pokemonList.forceExit = 1;
                 wk->status.forceExit = TRUE;
                 break;
             }
@@ -191,18 +191,18 @@ static BOOL WifiBattleMatchList_Main(GameProc *proc, u32 *state, void *param, vo
     switch (wk->state) {
     case LIST_START_PARTY_LIST:
         GFL_OvlLoad(OVERLAY_ID(165));
-        QueueGameProc(wk->procManager, OVERLAY_NONE, &POKELIST_PROC_FUNCTIONS, &wk->pokeList);
+        QueueGameProc(wk->procManager, OVERLAY_NONE, &PARTY_LIST_PROC_FUNCTIONS, &wk->pokemonList);
         wk->state = LIST_WAIT_PARTY_LIST;
         break;
     case LIST_WAIT_PARTY_LIST:
-        if (!GFL_ProcMgrUpdate(wk->procManager)) {
+        if (!GFL_ProcManagerUpdate(wk->procManager)) {
             wk->state = LIST_PARTY_LIST_DONE;
         }
         break;
     case LIST_PARTY_LIST_DONE:
         GFL_OvlUnload(OVERLAY_ID(165));
-        if (wk->pokeList.result == 1) {
-            wk->status.partyIndex = wk->pokeList.index;
+        if (wk->pokemonList.result == 1) {
+            wk->status.partyIndex = wk->pokemonList.index;
             wk->state = LIST_START_STATUS;
         } else {
             return TRUE;
@@ -214,17 +214,17 @@ static BOOL WifiBattleMatchList_Main(GameProc *proc, u32 *state, void *param, vo
         wk->state = LIST_WAIT_STATUS;
         break;
     case LIST_WAIT_STATUS:
-        if (wk->pokeList.timerEnabled == TRUE && wk->pokeList.timeLeft == 0) {
+        if (wk->pokemonList.timerEnabled == TRUE && wk->pokemonList.timeLeft == 0) {
             wk->status.forceExit = TRUE;
         }
-        if (!GFL_ProcMgrUpdate(wk->procManager)) {
+        if (!GFL_ProcManagerUpdate(wk->procManager)) {
             wk->state = LIST_STATUS_DONE;
         }
         break;
     case LIST_STATUS_DONE:
         GFL_OvlUnload(OVERLAY_PSTATUS);
-        if (!wk->pokeList.forceExit) {
-            wk->pokeList.index = wk->status.partyIndex;
+        if (!wk->pokemonList.forceExit) {
+            wk->pokemonList.index = wk->status.partyIndex;
             wk->state = LIST_START_PARTY_LIST;
         } else {
             return TRUE;
@@ -232,70 +232,70 @@ static BOOL WifiBattleMatchList_Main(GameProc *proc, u32 *state, void *param, vo
         break;
     }
 
-    if (!wk->pokeList.forceExit) {
-        NetSync_Update((NetSyncWork *)&wk->pokeList);
+    if (!wk->pokemonList.forceExit) {
+        NetSync_Update((NetSyncWork *)&wk->pokemonList);
     }
     return FALSE;
 }
 
 static void WifiBattleMatchList_SetupPokemonList(WifiBattleMatchListParam *param, WifiBattleMatchListWork *wk,
-                                                 PokeListParam *pokeList) {
+                                                 PokemonListParam *pokemonList) {
     Regulation *regulation = param->regulation;
     u8 i;
 
     GameData_GetSaveControl(param->gameData);
-    PokeListParam_Setup(pokeList, param->gameData, POKELIST_MODE_NETWORK_TEAM, wk->party);
-    pokeList->regulation = regulation;
+    PokemonListParam_Setup(pokemonList, param->gameData, PARTY_LIST_MODE_NETWORK_TEAM, wk->party);
+    pokemonList->regulation = regulation;
     switch (regulation->battleType) {
     case REGULATION_BATTLE_SINGLE:
-        pokeList->unk48 = 0;
-        pokeList->partnerLayout = POKELIST_PARTNER_LAYOUT_ONE_TEAM;
+        pokemonList->unk48 = 0;
+        pokemonList->partnerLayout = PARTY_LIST_PARTNER_LAYOUT_ONE_TEAM;
         break;
     case REGULATION_BATTLE_DOUBLE:
-        pokeList->unk48 = 1;
-        pokeList->partnerLayout = POKELIST_PARTNER_LAYOUT_ONE_TEAM;
+        pokemonList->unk48 = 1;
+        pokemonList->partnerLayout = PARTY_LIST_PARTNER_LAYOUT_ONE_TEAM;
         break;
     case REGULATION_BATTLE_TRIPLE:
-        pokeList->unk48 = 1;
-        pokeList->partnerLayout = POKELIST_PARTNER_LAYOUT_ONE_TEAM;
+        pokemonList->unk48 = 1;
+        pokemonList->partnerLayout = PARTY_LIST_PARTNER_LAYOUT_ONE_TEAM;
         break;
     case REGULATION_BATTLE_ROTATION:
-        pokeList->unk48 = 1;
-        pokeList->partnerLayout = POKELIST_PARTNER_LAYOUT_ONE_TEAM;
+        pokemonList->unk48 = 1;
+        pokemonList->partnerLayout = PARTY_LIST_PARTNER_LAYOUT_ONE_TEAM;
         break;
     case REGULATION_BATTLE_MULTI:
-        pokeList->unk48 = 2;
-        pokeList->partnerLayout = POKELIST_PARTNER_LAYOUT_THREE_TEAMS;
+        pokemonList->unk48 = 2;
+        pokemonList->partnerLayout = PARTY_LIST_PARTNER_LAYOUT_THREE_TEAMS;
         break;
     }
-    pokeList->item = 0;
-    pokeList->move = 0;
-    pokeList->moveSlot = 0;
-    pokeList->index = 0;
-    pokeList->result = 0;
+    pokemonList->item = 0;
+    pokemonList->move = 0;
+    pokemonList->moveSlot = 0;
+    pokemonList->index = 0;
+    pokemonList->result = 0;
     for (i = 0; i < 6; i++) {
-        pokeList->picked[i] = 0;
+        pokemonList->picked[i] = 0;
     }
-    pokeList->unk64 = 0;
-    pokeList->learnIndex = 0;
-    pokeList->unk68 = 0;
-    pokeList->partners[1].party = param->otherParty;
-    pokeList->partners[1].name = param->otherName;
-    pokeList->partners[1].gender = param->otherGender;
-    pokeList->showPartners = regulation->showPartners;
+    pokemonList->unk64 = 0;
+    pokemonList->learnIndex = 0;
+    pokemonList->unk68 = 0;
+    pokemonList->partners[1].party = param->otherParty;
+    pokemonList->partners[1].name = param->otherName;
+    pokemonList->partners[1].gender = param->otherGender;
+    pokemonList->showPartners = regulation->showPartners;
     if (regulation->timeLimit != 0) {
-        pokeList->timerEnabled = TRUE;
-        pokeList->timeLeft = regulation->timeLimit;
+        pokemonList->timerEnabled = TRUE;
+        pokemonList->timeLeft = regulation->timeLimit;
     } else {
-        pokeList->timerEnabled = FALSE;
-        pokeList->timeLeft = 0;
+        pokemonList->timerEnabled = FALSE;
+        pokemonList->timeLeft = 0;
     }
     GFL_OvlLoad(OVERLAY_ID(164));
-    NetSync_Init((NetSyncWork *)pokeList);
+    NetSync_Init((NetSyncWork *)pokemonList);
 }
 
 static void WifiBattleMatchList_SetupStatus(WifiBattleMatchListParam *param, WifiBattleMatchListWork *wk,
-                                            PStatusParam *status) {
+                                            PokemonStatusParam *status) {
     SaveControl *save = GameData_GetSaveControl(param->gameData);
     PokeDexSave *pokedex;
 
@@ -306,13 +306,13 @@ static void WifiBattleMatchList_SetupStatus(WifiBattleMatchListParam *param, Wif
     status->trainerData = getTrainerDataBlkAddress(save);
     status->dataType = PSTATUS_DATA_PARTY;
     status->mode = PSTATUS_MODE_1;
-    status->partyCount = PokeParty_GetPkmCount(wk->party);
+    status->partyCount = PokemonParty_GetPkmCount(wk->party);
     status->partyIndex = 0;
     status->page = PSTATUS_PAGE_INFO;
     status->slot = 0;
     status->result = 0;
     status->move = 0;
-    status->isNationalDex = PokeDex_IsNationalObtained(pokedex);
+    status->isNationalDex = PokemonDex_IsNationalObtained(pokedex);
     status->fromFieldMenu = FALSE;
     status->forceExit = FALSE;
 }

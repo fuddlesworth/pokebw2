@@ -65,11 +65,11 @@ GameEventReturnCode EventGameSync_Callback(GameEvent *event, u32 *state, void *d
     case GAME_SYNC_EVENT_OPEN_MENU:
         MI_CpuFill8(&wk->accountInfo, 0, sizeof(wk->accountInfo));
         wk->hasAccountInfo = FALSE;
-        GSYS_QueueProc(gsys, OVERLAY_GSYNC, &GAME_SYNC_MENU_PROC_FUNCTIONS, wk);
+        GSYS_QueueProc(gsys, OVERLAY_GAME_SYNC, &GAME_SYNC_MENU_PROC_FUNCTIONS, wk);
         (*state)++;
         break;
     case GAME_SYNC_EVENT_WAIT_MENU:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             if (wk->gameSyncResult == GAME_SYNC_RESULT_CONNECT) {
                 *state = GAME_SYNC_EVENT_CHECK_POKEMON;
             } else if (wk->gameSyncResult == GAME_SYNC_RESULT_WIFI_SETTINGS) {
@@ -84,22 +84,22 @@ GameEventReturnCode EventGameSync_Callback(GameEvent *event, u32 *state, void *d
         break;
     case GAME_SYNC_EVENT_OPEN_WIFI_SETTINGS:
         // Nintendo Wi-Fi Connection settings, which need the sound heap's memory
-        wk->bgm = GFL_SndBGMGetID();
-        GFL_SndDestroyHeap();
+        wk->bgm = GFL_SoundBGMGetID();
+        GFL_SoundDestroyHeap();
         GSYS_QueueProc(gsys, OVERLAY_DWC_UTILITY, &DWC_UTILITY_PROC_FUNCTIONS, wk);
         (*state)++;
         break;
     case GAME_SYNC_EVENT_WAIT_WIFI_SETTINGS:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             *state = GAME_SYNC_EVENT_RESTART_SOUND;
         }
         break;
     case GAME_SYNC_EVENT_RESTART_SOUND:
         // Back from the Wi-Fi settings
         OS_EnableIrq();
-        GFL_SndInit();
-        GFL_SndBGMPlay(wk->bgm, SND_CHANNEL_MASK_ALL);
-        GFL_SndBGMFadeIn(60);
+        GFL_SoundInit();
+        GFL_SoundBGMPlay(wk->bgm, SND_CHANNEL_MASK_ALL);
+        GFL_SoundBGMFadeIn(60);
         *state = GAME_SYNC_EVENT_RETURN_FROM_WIFI_SETTINGS;
         break;
     case GAME_SYNC_EVENT_RETURN_FROM_WIFI_SETTINGS:
@@ -117,9 +117,9 @@ GameEventReturnCode EventGameSync_Callback(GameEvent *event, u32 *state, void *d
         break;
     case GAME_SYNC_EVENT_RESTORE_FIELD_BGM:
         if (wk->bgmPushed) {
-            GFL_SndBGMPop();
-            GFL_SndBGMSetPaused(FALSE);
-            GFL_SndBGMFadeIn(60);
+            GFL_SoundBGMPop();
+            GFL_SoundBGMSetPaused(FALSE);
+            GFL_SoundBGMFadeIn(60);
             wk->bgmPushed = FALSE;
         }
         (*state)++;
@@ -135,8 +135,8 @@ GameEventReturnCode EventGameSync_Callback(GameEvent *event, u32 *state, void *d
             *state = GAME_SYNC_EVENT_OPEN_GAME_SYNC;
         } else {
             wk->login.mode = WIFILOGIN_MODE_NORMAL;
-            GFL_SndBGMSetPaused(TRUE);
-            GFL_SndBGMPush();
+            GFL_SoundBGMSetPaused(TRUE);
+            GFL_SoundBGMPush();
             wk->bgmPushed = TRUE;
             (*state)++;
         }
@@ -148,7 +148,7 @@ GameEventReturnCode EventGameSync_Callback(GameEvent *event, u32 *state, void *d
         (*state)++;
         break;
     case GAME_SYNC_EVENT_WAIT_LOGIN:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             if (wk->login.result == WIFILOGIN_RESULT_FAILED) {
                 *state = GAME_SYNC_EVENT_OPEN_FIELD;
             } else if (!DreamWorldSave_IsPokemonAsleep(getDreamWorldStuffAddress(wk->save))) {
@@ -161,11 +161,11 @@ GameEventReturnCode EventGameSync_Callback(GameEvent *event, u32 *state, void *d
         }
         break;
     case GAME_SYNC_EVENT_OPEN_GAME_SYNC:
-        GSYS_QueueProc(gsys, OVERLAY_GSYNC, &GAME_SYNC_PROC_FUNCTIONS, wk);
+        GSYS_QueueProc(gsys, OVERLAY_GAME_SYNC, &GAME_SYNC_PROC_FUNCTIONS, wk);
         (*state)++;
         break;
     case GAME_SYNC_EVENT_WAIT_GAME_SYNC:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             if (wk->gameSyncResult == GAME_SYNC_RESULT_ACCOUNT) {
                 wk->fromWifiSettings = FALSE;
                 *state = GAME_SYNC_EVENT_OPEN_MENU;
@@ -224,15 +224,15 @@ GameEventReturnCode EventGameSync_Callback(GameEvent *event, u32 *state, void *d
         (*state)++;
         break;
     case GAME_SYNC_EVENT_WAIT_LOGOUT:
-        if (!GSYS_GetProcMgrState(gsys)) {
+        if (!GSYS_GetProcManagerState(gsys)) {
             GSYS_TryBootGameComm(gsys);
             reg_GX_POWCNT |= REG_GX_POWCNT_DSEL_MASK;
             wk->fromWifiSettings = FALSE;
             *state = GAME_SYNC_EVENT_OPEN_MENU;
             if (wk->bgmPushed) {
-                GFL_SndBGMPop();
-                GFL_SndBGMSetPaused(FALSE);
-                GFL_SndBGMFadeIn(60);
+                GFL_SoundBGMPop();
+                GFL_SoundBGMSetPaused(FALSE);
+                GFL_SoundBGMFadeIn(60);
                 wk->bgmPushed = FALSE;
             }
         }

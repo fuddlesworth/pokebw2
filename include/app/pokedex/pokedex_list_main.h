@@ -80,7 +80,7 @@ typedef struct {
     TCB *hblankTask;
     PaletteFade *paletteFade;
     int seq;
-    int subSeq;
+    int subSequence;
     // The sequences after a button's animation, and after a fade
     int buttonNextSequence;
     int fadeNextSequence;
@@ -94,7 +94,7 @@ typedef struct {
     StrBuf *names[POKEDEX_LIST_SPECIES_COUNT];
     CellActorUnit *actorUnit;
     CellActor *actors[POKEDEX_LIST_OBJ_COUNT];
-    u32 charRes[POKEDEX_LIST_CHAR_RESOURCE_COUNT];
+    u32 charResource[POKEDEX_LIST_CHAR_RESOURCE_COUNT];
     u32 paletteRes[POKEDEX_LIST_PALETTE_RESOURCE_COUNT];
     u32 cellRes[POKEDEX_LIST_CELL_RESOURCE_COUNT];
     // Which of the two pictures the next species loads into
@@ -125,7 +125,7 @@ void PokedexListMain_ExitVBlank(PokedexListWork *wk);
 void PokedexListMain_InitHBlank(PokedexListWork *wk);
 void PokedexListMain_ExitHBlank(PokedexListWork *wk);
 void PokedexListMain_InitVRAM(void);
-const BGSysVRAMConfig *PokedexListMain_GetVRAMConfig(void);
+const BGSystemVRAMConfig *PokedexListMain_GetVRAMConfig(void);
 void PokedexListMain_InitBG(void);
 void PokedexListMain_ExitBG(void);
 void PokedexListMain_LoadGraphics(void);

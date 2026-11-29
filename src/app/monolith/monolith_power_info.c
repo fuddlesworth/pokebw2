@@ -129,9 +129,9 @@ static BOOL MonolithPowerInfo_Init(GameProc *proc, u32 *state, void *param, void
             }
         }
         if (printing == FALSE) {
-            GFL_BGSysSetBGEnabled(MONOLITH_POWER_INFO_BG_TEXT, TRUE);
-            GFL_BGSysSetBGEnabled(MONOLITH_POWER_INFO_BG, TRUE);
-            GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+            GFL_BGSystemSetBGEnabled(MONOLITH_POWER_INFO_BG_TEXT, TRUE);
+            GFL_BGSystemSetBGEnabled(MONOLITH_POWER_INFO_BG, TRUE);
+            GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
             return TRUE;
         }
         break;
@@ -143,8 +143,8 @@ static BOOL MonolithPowerInfo_Init(GameProc *proc, u32 *state, void *param, void
 // which is what this file alone uses. printsys.h's returns nothing
 static inline BOOL MonolithPowerInfo_FlushWindow(PrintWindow *printWindow, PrintQueue *queue) {
     if (printWindow->flushPending) {
-        if (!PrintQueue_IsBitmapPending(queue, BmpWin_GetBitmap(printWindow->window))) {
-            BmpWin_FlushChar(printWindow->window);
+        if (!PrintQueue_IsBitmapPending(queue, BmpWindow_GetBitmap(printWindow->window))) {
+            BmpWindow_FlushChar(printWindow->window);
             printWindow->flushPending = FALSE;
         }
     }
@@ -187,7 +187,7 @@ static BOOL MonolithPowerInfo_Exit(GameProc *proc, u32 *state, void *param, void
     if (PrintQueue_IsEmpty(screen->work->printQueue) == FALSE) {
         return FALSE;
     }
-    GFL_BGSysSetEnabledBGsA(GX_PLANEMASK_BG3);
+    GFL_BGSystemSetEnabledBGsA(GX_PLANEMASK_BG3);
     MonolithPowerInfo_FreeWindows(piw);
     MonolithPowerInfo_ReleaseBGs();
     GFL_ProcReleaseSubsystem(proc);
@@ -195,59 +195,59 @@ static BOOL MonolithPowerInfo_Exit(GameProc *proc, u32 *state, void *param, void
 }
 
 static void MonolithPowerInfo_CreateBGs(void) {
-    GFL_BGSysCreateBG(MONOLITH_POWER_INFO_BG_TEXT, &sMonolithPowerInfoBGSetupText, BGMODE_TEXT);
-    GFL_BGSysCreateBG(MONOLITH_POWER_INFO_BG, &sMonolithPowerInfoBGSetup, BGMODE_TEXT);
-    GFL_BGSysFillScrArea(MONOLITH_POWER_INFO_BG_TEXT, 0, 0, 0, 32, 32, 17);
-    GFL_BGSysFillScrArea(MONOLITH_POWER_INFO_BG, 0, 0, 0, 32, 32, 17);
+    GFL_BGSystemCreateBG(MONOLITH_POWER_INFO_BG_TEXT, &sMonolithPowerInfoBGSetupText, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(MONOLITH_POWER_INFO_BG, &sMonolithPowerInfoBGSetup, BGMODE_TEXT);
+    GFL_BGSystemFillScriptArea(MONOLITH_POWER_INFO_BG_TEXT, 0, 0, 0, 32, 32, 17);
+    GFL_BGSystemFillScriptArea(MONOLITH_POWER_INFO_BG, 0, 0, 0, 32, 32, 17);
 }
 
 static void MonolithPowerInfo_ReleaseBGs(void) {
-    GFL_BGSysSetBGEnabled(MONOLITH_POWER_INFO_BG_TEXT, FALSE);
-    GFL_BGSysSetBGEnabled(MONOLITH_POWER_INFO_BG, FALSE);
-    GFL_BGSysReleaseBG(MONOLITH_POWER_INFO_BG_TEXT);
-    GFL_BGSysReleaseBG(MONOLITH_POWER_INFO_BG);
+    GFL_BGSystemSetBGEnabled(MONOLITH_POWER_INFO_BG_TEXT, FALSE);
+    GFL_BGSystemSetBGEnabled(MONOLITH_POWER_INFO_BG, FALSE);
+    GFL_BGSystemReleaseBG(MONOLITH_POWER_INFO_BG_TEXT);
+    GFL_BGSystemReleaseBG(MONOLITH_POWER_INFO_BG);
 }
 
 static void MonolithPowerInfo_LoadGraphics(MonolithWork *wk) {
-    loadBGScrToVramByFileNoReserveNegAlign(wk->arc, 14, MONOLITH_POWER_INFO_BG, 0, 0, TRUE, HEAPID_MONOLITH);
-    GFL_BGSysLoadScr(MONOLITH_POWER_INFO_BG_TEXT);
-    GFL_BGSysLoadScr(MONOLITH_POWER_INFO_BG);
+    loadBGScreenToVramByFileNoReserveNegAlign(wk->arc, 14, MONOLITH_POWER_INFO_BG, 0, 0, TRUE, HEAPID_MONOLITH);
+    GFL_BGSystemLoadScript(MONOLITH_POWER_INFO_BG_TEXT);
+    GFL_BGSystemLoadScript(MONOLITH_POWER_INFO_BG);
 }
 
 static void MonolithPowerInfo_CreateWindows(MonolithWork *wk, MonolithPowerInfoWork *piw) {
     int i;
 
     piw->windows[MONOLITH_POWER_INFO_WINDOW_TITLE] =
-        BmpWin_CreateDynamic(MONOLITH_POWER_INFO_BG_TEXT, 2, 0, 28, 3, 13, TRUE);
-    BmpWin_FlushChar(piw->windows[MONOLITH_POWER_INFO_WINDOW_TITLE]);
-    BmpWin_FlushMap(piw->windows[MONOLITH_POWER_INFO_WINDOW_TITLE]);
+        BmpWindow_CreateDynamic(MONOLITH_POWER_INFO_BG_TEXT, 2, 0, 28, 3, 13, TRUE);
+    BmpWindow_FlushChar(piw->windows[MONOLITH_POWER_INFO_WINDOW_TITLE]);
+    BmpWindow_FlushMap(piw->windows[MONOLITH_POWER_INFO_WINDOW_TITLE]);
     piw->windows[MONOLITH_POWER_INFO_WINDOW_EQUIPPED] =
-        BmpWin_CreateDynamic(MONOLITH_POWER_INFO_BG_TEXT, 2, 4, 28, 8, 13, TRUE);
-    BmpWin_FlushChar(piw->windows[MONOLITH_POWER_INFO_WINDOW_EQUIPPED]);
-    BmpWin_FlushMap(piw->windows[MONOLITH_POWER_INFO_WINDOW_EQUIPPED]);
+        BmpWindow_CreateDynamic(MONOLITH_POWER_INFO_BG_TEXT, 2, 4, 28, 8, 13, TRUE);
+    BmpWindow_FlushChar(piw->windows[MONOLITH_POWER_INFO_WINDOW_EQUIPPED]);
+    BmpWindow_FlushMap(piw->windows[MONOLITH_POWER_INFO_WINDOW_EQUIPPED]);
     piw->windows[MONOLITH_POWER_INFO_WINDOW_DESCRIPTION] =
-        BmpWin_CreateDynamic(MONOLITH_POWER_INFO_BG_TEXT, 2, 15, 28, 9, 13, TRUE);
-    BmpWin_FlushChar(piw->windows[MONOLITH_POWER_INFO_WINDOW_DESCRIPTION]);
-    BmpWin_FlushMap(piw->windows[MONOLITH_POWER_INFO_WINDOW_DESCRIPTION]);
+        BmpWindow_CreateDynamic(MONOLITH_POWER_INFO_BG_TEXT, 2, 15, 28, 9, 13, TRUE);
+    BmpWindow_FlushChar(piw->windows[MONOLITH_POWER_INFO_WINDOW_DESCRIPTION]);
+    BmpWindow_FlushMap(piw->windows[MONOLITH_POWER_INFO_WINDOW_DESCRIPTION]);
     for (i = 0; i < MONOLITH_POWER_INFO_WINDOW_COUNT; i++) {
         PrintWindow_Init(&piw->prints[i], piw->windows[i]);
     }
-    GFL_BGSysLoadScr(MONOLITH_POWER_INFO_BG_TEXT);
+    GFL_BGSystemLoadScript(MONOLITH_POWER_INFO_BG_TEXT);
 }
 
 static void MonolithPowerInfo_FreeWindows(MonolithPowerInfoWork *piw) {
     int i;
 
     for (i = 0; i < MONOLITH_POWER_INFO_WINDOW_COUNT; i++) {
-        BmpWin_Free(piw->windows[i]);
+        BmpWindow_Free(piw->windows[i]);
     }
 }
 
 static void MonolithPowerInfo_DrawTitle(MonolithWork *wk, MonolithPowerInfoWork *piw) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, 39);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, 39);
 
     PrintWindow_PrintNoColor(&piw->prints[MONOLITH_POWER_INFO_WINDOW_TITLE], wk->printQueue, 0, 4, str, wk->font);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(str);
 }
 
 // Draws the names of the equipped pass powers
@@ -256,25 +256,25 @@ static void MonolithPowerInfo_DrawEquipped(MonolithScreenParam *screen, Monolith
     StrBuf *str;
     s16 i;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(piw->windows[MONOLITH_POWER_INFO_WINDOW_EQUIPPED]), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(piw->windows[MONOLITH_POWER_INFO_WINDOW_EQUIPPED]), 0);
     for (i = 0; i < 3; i++) {
         u8 passPower = screen->state->equipped[i];
 
         if (passPower != HIGH_LINK_POWER_NONE) {
             PassPowerData *powers = wk->passPowerData;
 
-            str = GFL_MsgDataLoadStrbufNew(wk->messagePowerNames, powers[passPower].name);
+            str = GFL_MessageDataLoadStringBufferNew(wk->messagePowerNames, powers[passPower].name);
             PrintWindow_PrintNoColor(&piw->prints[MONOLITH_POWER_INFO_WINDOW_EQUIPPED], wk->printQueue, 0, i * 16, str,
                                      wk->font);
-            GFL_StrBufFree(str);
+            GFL_StringBufFree(str);
             drawn = TRUE;
         }
     }
     if (drawn == FALSE) {
-        str = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, 40);
+        str = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, 40);
         PrintWindow_PrintNoColor(&piw->prints[MONOLITH_POWER_INFO_WINDOW_EQUIPPED], wk->printQueue, 0, 0, str,
                                  wk->font);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
     }
 }
 
@@ -291,7 +291,7 @@ static void MonolithPowerInfo_DrawDescription(MonolithScreenParam *screen, Monol
     u32 msgId;
     u32 level;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(piw->windows[MONOLITH_POWER_INFO_WINDOW_DESCRIPTION]), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(piw->windows[MONOLITH_POWER_INFO_WINDOW_DESCRIPTION]), 0);
     if (passPower != HIGH_LINK_POWER_NONE) {
         if (MonolithPowerInfo_FindEquipped(screen, passPower) != -1) {
             show = TRUE;
@@ -301,17 +301,17 @@ static void MonolithPowerInfo_DrawDescription(MonolithScreenParam *screen, Monol
         }
         if (show == TRUE) {
             WordSetNumber(wk->wordSet, 0, wk->passPowerData[passPower].price, 4, 0, TRUE);
-            info = GFL_MsgDataLoadStrbufNew(wk->messagePowerInfo, wk->passPowerData[passPower].info);
-            format = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, 41);
-            str = GFL_StrBufCreate(64, HEAPID_MONOLITH);
-            GFL_WordSetFormatStrbuf(wk->wordSet, str, format);
+            info = GFL_MessageDataLoadStringBufferNew(wk->messagePowerInfo, wk->passPowerData[passPower].info);
+            format = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, 41);
+            str = GFL_StringBufCreate(64, HEAPID_MONOLITH);
+            GFL_WordSetFormatStringBuffer(wk->wordSet, str, format);
             PrintWindow_PrintNoColor(&piw->prints[MONOLITH_POWER_INFO_WINDOW_DESCRIPTION], wk->printQueue, 0, 4, info,
                                      wk->font);
             PrintWindow_PrintNoColor(&piw->prints[MONOLITH_POWER_INFO_WINDOW_DESCRIPTION], wk->printQueue, 112, 52, str,
                                      wk->font);
-            GFL_StrBufFree(info);
-            GFL_StrBufFree(format);
-            GFL_StrBufFree(str);
+            GFL_StringBufFree(info);
+            GFL_StringBufFree(format);
+            GFL_StringBufFree(str);
         } else {
             levels = MonolithTool_GetLevels(screen);
             if (wk->passPowerData[passPower].level1 > levels->level1) {
@@ -324,16 +324,16 @@ static void MonolithPowerInfo_DrawDescription(MonolithScreenParam *screen, Monol
             WordSetNumber(wk->wordSet, 0, level, 3, 0, TRUE);
             WordSetNumber(wk->wordSet, 1, levels->level1, 3, 0, TRUE);
             WordSetNumber(wk->wordSet, 2, levels->level2, 3, 0, TRUE);
-            format = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, msgId);
-            str = GFL_StrBufCreate(128, HEAPID_MONOLITH);
-            GFL_WordSetFormatStrbuf(wk->wordSet, str, format);
+            format = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, msgId);
+            str = GFL_StringBufCreate(128, HEAPID_MONOLITH);
+            GFL_WordSetFormatStringBuffer(wk->wordSet, str, format);
             PrintWindow_PrintNoColor(&piw->prints[MONOLITH_POWER_INFO_WINDOW_DESCRIPTION], wk->printQueue, 0, 4, str,
                                      wk->font);
-            GFL_StrBufFree(str);
-            GFL_StrBufFree(format);
+            GFL_StringBufFree(str);
+            GFL_StringBufFree(format);
         }
     } else {
-        BmpWin_FlushChar(piw->windows[MONOLITH_POWER_INFO_WINDOW_DESCRIPTION]);
+        BmpWindow_FlushChar(piw->windows[MONOLITH_POWER_INFO_WINDOW_DESCRIPTION]);
     }
 }
 

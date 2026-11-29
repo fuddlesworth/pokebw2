@@ -94,22 +94,22 @@ void XtransceiverCommGameTarget_Draw(CtvtGameTarget *target) {
 
     if (target->active == TRUE) {
         if (target->actor != 0 && target->hitAnimating == TRUE) {
-            index = GFL_G3DMgrGetSceneFirstActorIdx(target->g3d, 4);
+            index = GFL_G3DManagerGetSceneFirstActorIdx(target->g3d, 4);
             index += target->hitKind;
-            actor = GFL_G3DMgrGetActor(target->g3d, index);
-            GFL_G3DActorSetAnmFrame(actor, 0, &target->hitFrame);
-            GFL_G3DActorSetAnmFrame(actor, 1, &target->hitFrame);
+            actor = GFL_G3DManagerGetActor(target->g3d, index);
+            GFL_G3DActorSetAnimFrame(actor, 0, &target->hitFrame);
+            GFL_G3DActorSetAnimFrame(actor, 1, &target->hitFrame);
             target->hitFrame += FX32_ONE;
-            GFL_G3DActorGetAnmFrameCount(actor, 0, &count);
+            GFL_G3DActorGetAnimFrameCount(actor, 0, &count);
             if (target->hitFrame >= count) {
                 target->hitAnimating = FALSE;
             }
-            GFL_G3DSysDrawObj(actor, &target->srt);
+            GFL_G3DSystemDrawObj(actor, &target->srt);
         }
-        first = GFL_G3DMgrGetSceneFirstActorIdx(target->g3d, target->scene);
-        actor = GFL_G3DMgrGetActor(target->g3d, first + target->actor);
+        first = GFL_G3DManagerGetSceneFirstActorIdx(target->g3d, target->scene);
+        actor = GFL_G3DManagerGetActor(target->g3d, first + target->actor);
         NNS_G3dMdlSetMdlAlphaAll(GFL_G3DMdlGetEngineModel(GFL_G3DActorGetMdl(actor))->resMdl, target->alpha);
-        GFL_G3DSysDrawObj(actor, &target->srt);
+        GFL_G3DSystemDrawObj(actor, &target->srt);
     }
 }
 
@@ -120,8 +120,8 @@ static BOOL XtransceiverCommGameTarget_UpdateHit(CtvtGameTarget *target) {
     switch (target->hitKind) {
     case XTRANSCEIVER_COMM_TARGET_HIT_OWN:
     case XTRANSCEIVER_COMM_TARGET_HIT_OWN_HURRY:
-        first = GFL_G3DMgrGetSceneFirstActorIdx(target->g3d, target->scene);
-        if (!GFL_G3DActorStepAnmFrameLoop(GFL_G3DMgrGetActor(target->g3d, first + target->actor), 2, FX32_ONE)) {
+        first = GFL_G3DManagerGetSceneFirstActorIdx(target->g3d, target->scene);
+        if (!GFL_G3DActorStepAnimFrameLoop(GFL_G3DManagerGetActor(target->g3d, first + target->actor), 2, FX32_ONE)) {
             return TRUE;
         }
         break;

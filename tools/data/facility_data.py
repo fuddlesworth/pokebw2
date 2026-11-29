@@ -36,7 +36,7 @@ DATA_DIR = ROOT / "res/trainers/facilities"
 # many messages a trainer has (0 for none), and whether the names are stored compressed. The Battle Subway's are also
 # the Trial House's (func_ov012_02162864); the Black Tower's, White Treehollow in White 2, are the trainers' archive
 # that func_ov127_021efeec reads, 0x106, and the Pokémon's, 0x105, with names from file 0x35
-# The Pokémon World Tournament has three pools of trainers, which its tournaments pick by WbtTournamentInfo's unk5 from
+# The Pokémon World Tournament has three pools of trainers, which its tournaments pick by WorldTournamentTournamentInfo's unk5 from
 # the base archives 248, 251 and 254 (wbt_tool.c): the base archive gives each trainer a single set, which
 # func_ov134_021f0258 uses when the entrant's unk0_7 is set, the next one the sets to pick from, and the one after the
 # sets. The pools' trainers have no names in the text, and their first field isn't a trainer class: it is 2 for all but

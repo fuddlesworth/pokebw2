@@ -35,42 +35,42 @@ static void HallOfFameTeam_Set(HallOfFameTeam *team, PokeParty *party, const RTC
     HallOfFameSavePokemon *pokemon;
     StrBuf *stringBuffer;
 
-    count = PokeParty_GetPkmCount(party);
-    stringBuffer = GFL_StrBufCreate(HALL_OF_FAME_NICKNAME_LENGTH, heapId);
+    count = PokemonParty_GetPkmCount(party);
+    stringBuffer = GFL_StringBufCreate(HALL_OF_FAME_NICKNAME_LENGTH, heapId);
     MI_CpuFill8(team->pokemon, 0, sizeof(team->pokemon));
     for (i = 0, slot = 0; i < count; i++) {
-        pkm = PokeParty_GetPkm(party, i);
-        wasEncrypted = PokeParty_DecryptPkm(pkm);
-        if (!PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
+        pkm = PokemonParty_GetPkm(party, i);
+        wasEncrypted = PokemonParty_DecryptPkm(pkm);
+        if (!PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
             pokemon = &team->pokemon[slot];
-            pokemon->species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-            pokemon->level = PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
-            pokemon->form = (u8)PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-            pokemon->sex = (u8)PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
-            pokemon->personality = PokeParty_GetParam(pkm, PKM_PARAM_PID, NULL);
-            pokemon->trainerId = PokeParty_GetParam(pkm, PKM_PARAM_ID, NULL);
-            pokemon->moves[0] = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1, NULL);
-            pokemon->moves[1] = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + 1, NULL);
-            pokemon->moves[2] = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + 2, NULL);
-            pokemon->moves[3] = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + 3, NULL);
+            pokemon->species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+            pokemon->level = PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+            pokemon->form = (u8)PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+            pokemon->sex = (u8)PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
+            pokemon->personality = PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL);
+            pokemon->trainerId = PokemonParty_GetParam(pkm, PKM_PARAM_ID, NULL);
+            pokemon->moves[0] = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1, NULL);
+            pokemon->moves[1] = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + 1, NULL);
+            pokemon->moves[2] = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + 2, NULL);
+            pokemon->moves[3] = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + 3, NULL);
             if (stringBuffer != NULL) {
-                PokeParty_GetParam(pkm, PKM_PARAM_NICKNAME, stringBuffer);
-                GFL_StrBufStoreString(stringBuffer, pokemon->nickname, HALL_OF_FAME_NICKNAME_LENGTH);
-                PokeParty_GetParam(pkm, PKM_PARAM_OT_NAME, stringBuffer);
-                GFL_StrBufStoreString(stringBuffer, pokemon->trainerName, HALL_OF_FAME_TRAINER_NAME_LENGTH);
+                PokemonParty_GetParam(pkm, PKM_PARAM_NICKNAME, stringBuffer);
+                GFL_StringBufStoreString(stringBuffer, pokemon->nickname, HALL_OF_FAME_NICKNAME_LENGTH);
+                PokemonParty_GetParam(pkm, PKM_PARAM_OT_NAME, stringBuffer);
+                GFL_StringBufStoreString(stringBuffer, pokemon->trainerName, HALL_OF_FAME_TRAINER_NAME_LENGTH);
             } else {
-                pokemon->nickname[0] = GFL_StrBufGetTerminator();
-                pokemon->trainerName[0] = GFL_StrBufGetTerminator();
+                pokemon->nickname[0] = GFL_StringBufGetTerminator();
+                pokemon->trainerName[0] = GFL_StringBufGetTerminator();
             }
             slot++;
         }
-        PokeParty_EncryptPkm(pkm, wasEncrypted);
+        PokemonParty_EncryptPkm(pkm, wasEncrypted);
     }
     team->year = date->year;
     team->month = date->month;
     team->day = date->day;
     if (stringBuffer != NULL) {
-        GFL_StrBufFree(stringBuffer);
+        GFL_StringBufFree(stringBuffer);
     }
 }
 
@@ -106,8 +106,8 @@ void HallOfFameTeam_GetPokemon(const HallOfFameTeam *team, s32 slot, HallOfFameP
     pokemon->trainerId = saved->trainerId;
     pokemon->form = saved->form;
     pokemon->sex = saved->sex;
-    GFL_StrBufLoadFixedString(pokemon->nickname, saved->nickname, HALL_OF_FAME_NICKNAME_LENGTH);
-    GFL_StrBufLoadFixedString(pokemon->trainerName, saved->trainerName, HALL_OF_FAME_TRAINER_NAME_LENGTH);
+    GFL_StringBufLoadFixedString(pokemon->nickname, saved->nickname, HALL_OF_FAME_NICKNAME_LENGTH);
+    GFL_StringBufLoadFixedString(pokemon->trainerName, saved->trainerName, HALL_OF_FAME_TRAINER_NAME_LENGTH);
     for (i = 0; i < 4; i++) {
         pokemon->moves[i] = saved->moves[i];
     }

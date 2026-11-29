@@ -34,7 +34,7 @@ CITY = struct.Struct(f"<HH3i{CITY_KEYS}B{CITY_KEYS}B{CITY_KEYS}B{CITY_KEYS}B")  
 SEASONS = ["spring", "summer", "autumn", "winter"]
 DUNGEON = struct.Struct("<HH4h4H4h")  # InteractiveSoundDungeonData
 ZONE = struct.Struct("<4H")  # InteractiveSoundZoneConfig
-SWITCH_COUNT = 9  # ISS_SWITCH_COUNT
+SWITCH_COUNT = 9  # INTERACTIVE_SOUND_SWITCH_COUNT
 SWITCH = struct.Struct(f"<I{SWITCH_COUNT}HHB")
 SOUND_3D = struct.Struct("<IHH")  # InteractiveSound3DSoundConfig
 

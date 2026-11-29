@@ -38,7 +38,7 @@ FldActMatColorPreset *FieldActorMatColorPreset_Create(HeapID heapId) {
     FldActMatColorPreset *preset =
         GFL_HeapAllocate(heapId, sizeof(FldActMatColorPreset), TRUE, "field_bbd_color.c", 91);
 
-    preset->arcTool = GFL_ArcSysCreateFileHandle(ARCID_FIELD_BBD_COLOR, heapId);
+    preset->arcTool = GFL_ArcSystemCreateFileHandle(ARCID_FIELD_BBD_COLOR, heapId);
     return preset;
 }
 
@@ -86,8 +86,8 @@ static u16 DecideAbyssalRuinsDiveZoneByUndellaBayPosition(u32 zoneId, u32 x, u32
 u16 GetAbyssalRuinsDiveZoneID(Field *field, u16 *zoneId) {
     u16 playerZoneId = Field_GetPlayerStateZoneID(field);
     FieldActor *actor = FieldPlayer_GetActor(Field_GetPlayer(field));
-    u16 x = GetGPosX(actor);
-    u16 z = GetGPosZ(actor);
+    u16 x = GetGPositionX(actor);
+    u16 z = GetGPositionZ(actor);
 
     *zoneId = DecideAbyssalRuinsDiveZoneByUndellaBayPosition(playerZoneId, x, z);
     if (*zoneId != ZONE_MAX) {

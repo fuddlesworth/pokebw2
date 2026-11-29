@@ -148,23 +148,23 @@ static void Field3DBG_LoadTexture(Field3DBgTex *tex, ArcTool *arc, const Field3D
     tex->texParams[3] = res->texParams[3];
     tex->texParams[4] = res->texParams[4];
     tex->texParams[5] = res->texParams[5];
-    tex->resource = GFL_HeapAllocate(heapId, GFL_G3DResGetAllocSize(), TRUE, "field_3dbg.c", 685);
-    GFL_G3DResSetup(tex->resource, GFL_ArcToolReadHeapNew(arc, res->fileId, heapId));
-    GFL_G3DResSetupTexData(tex->resource);
+    tex->resource = GFL_HeapAllocate(heapId, GFL_G3DResourceGetAllocSize(), TRUE, "field_3dbg.c", 685);
+    GFL_G3DResourceSetup(tex->resource, GFL_ArcToolReadHeapNew(arc, res->fileId, heapId));
+    GFL_G3DResourceSetupTexData(tex->resource);
     tex->loaded = TRUE;
     tex->needsUpload = TRUE;
 }
 
 static void Field3DBG_FreeTexture(Field3DBgTex *tex) {
-    GFL_G3DResFreeTexData(tex->resource);
-    GFL_G3DResFree(tex->resource);
+    GFL_G3DResourceFreeTexData(tex->resource);
+    GFL_G3DResourceFree(tex->resource);
     tex->resource = NULL;
     tex->loaded = FALSE;
 }
 
 static void Field3DBG_ReleaseTextureVram(Field3DBgTex *tex) {
     if (tex->needsUpload) {
-        GFL_G3DResUploadTexDataCore(tex->resource);
+        GFL_G3DResourceUploadTexDataCore(tex->resource);
         tex->needsUpload = FALSE;
     }
 }
@@ -235,6 +235,6 @@ static void Field3DBG_SetPolygonAttribute(Field3DBg *bg) {
 static void Field3DBG_SetTextureParams(const Field3DBg *bg) {
     G3_TexImageParam(bg->tex.texParams[4], GX_TEXGEN_TEXCOORD, bg->tex.texParams[0], bg->tex.texParams[1],
                      bg->tex.texParams[2], bg->tex.texParams[3], bg->tex.texParams[5],
-                     NNS_GfdGetTexKeyAddr(GFL_G3DResGetTexVRAMHandle(bg->tex.resource)));
-    G3_TexPlttBase(NNS_GfdGetPlttKeyAddr(GFL_G3DResGetPltVRAMHandle(bg->tex.resource)), bg->tex.texParams[4]);
+                     NNS_GfdGetTexKeyAddr(GFL_G3DResourceGetTexVRAMHandle(bg->tex.resource)));
+    G3_TexPlttBase(NNS_GfdGetPlttKeyAddr(GFL_G3DResourceGetPltVRAMHandle(bg->tex.resource)), bg->tex.texParams[4]);
 }

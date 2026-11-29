@@ -67,9 +67,9 @@ enum {
     SEQUENCE_UPDATE_TOUCH,
     SEQUENCE_UPDATE_CURSOR,
     SEQUENCE_FADE_OUT,
-    SEQ_WAIT,
+    SEQUENCE_WAIT,
     SEQUENCE_TEARDOWN,
-    SEQ_END,
+    SEQUENCE_END,
 };
 
 // The BGs: the graph on the main engine's BG 0, in 3D, its frame on BG 2 and its text on BG 3, and the sub engine's
@@ -94,7 +94,7 @@ enum {
     OBJ_RESOURCE_SUB_CHARS,
     OBJ_RESOURCE_SUB_PALETTE,
     OBJ_RESOURCE_SUB_CELL_ANIMS,
-    OBJ_RES_COUNT,
+    OBJ_RESOURCE_COUNT,
 };
 
 // The units: the actors', the bitmaps' and the percentages'
@@ -183,7 +183,7 @@ enum {
     MODE_COUNT,
 };
 
-#define MSG_DATA_COUNT 3
+#define MESSAGE_DATA_COUNT 3
 #define MESSAGE_DATA_ANSWERS 2
 #define PERCENTAGE_COUNT 10
 #define SURVEY_COUNT 10
@@ -216,7 +216,7 @@ struct ResearchGraph {
     ResearchCommon *common;
     HeapID heapId;
     Font *font;
-    MsgData *msgData[MSG_DATA_COUNT];
+    MsgData *msgData[MESSAGE_DATA_COUNT];
     WordSet *wordSet;
     Queue *queue;
     u32 seq;
@@ -242,7 +242,7 @@ struct ResearchGraph {
     TouchRect touchRects[TOUCH_RECT_COUNT];
     PaletteAnime *animes[ANIM_COUNT];
     BGFont *bgFonts[BG_FONT_COUNT];
-    u32 objRes[OBJ_RES_COUNT];
+    u32 objResource[OBJ_RESOURCE_COUNT];
     CellActorUnit *units[UNIT_COUNT];
     CellActor *actors[ACTOR_COUNT];
     BmpOamSys *bmpOamSystem;
@@ -262,7 +262,7 @@ struct ResearchGraph {
     // Whether UPDATE_WAIT_FRAMES have passed since the last update, and whether new results came in
     BOOL updateReady;
     BOOL newResults;
-    BOOL seqDone;
+    BOOL sequenceDone;
     BOOL isEnd;
     u32 next;
 };
@@ -540,11 +540,11 @@ static const u8 sGraphSurveyQuestions2[SURVEY_COUNT] = { 8, 25, 7, 5, 6, 13, 21,
 
 static const u8 sGraphSurveyQuestions3[SURVEY_COUNT] = { 29, 26, 28, 11, 14, 24, 22, 17, 23, 27 };
 
-static const u32 sGraphMessageFiles[MSG_DATA_COUNT] = { 0x168, 0x163, 0 };
+static const u32 sGraphMessageFiles[MESSAGE_DATA_COUNT] = { 0x168, 0x163, 0 };
 
 static const GXRgb sGraphEdgeColors[8] = { 0 };
 
-static const BGSysLCDConfig sGraphLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
+static const BGSystemLCDConfig sGraphLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
 
 // The titles of the questions, and their texts, by their IDs
 static const u8 sGraphQuestionTitles[30] = { 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34,
@@ -629,8 +629,8 @@ static const ResearchRect sGraphTouchRects[TOUCH_RECT_COUNT] = {
 };
 
 static const BmpOamEntry sGraphBmpOams[BMP_COUNT] = {
-    { 0, 76, OBJ_RESOURCE_MAIN_PALETTE, 2, 0, 0, 0, CLACT_VRAM_MAIN },
-    { 0, 168, OBJ_RESOURCE_BUTTON_PALETTE, 1, 0, 0, 0, CLACT_VRAM_MAIN },
+    { 0, 76, OBJ_RESOURCE_MAIN_PALETTE, 2, 0, 0, 0, CELL_ACTOR_VRAM_MAIN },
+    { 0, 168, OBJ_RESOURCE_BUTTON_PALETTE, 1, 0, 0, 0, CELL_ACTOR_VRAM_MAIN },
 };
 
 static const BitmapEntry sGraphBitmaps[BMP_COUNT] = {
@@ -755,20 +755,20 @@ void ResearchGraph_Main(ResearchGraph *wk) {
     case SEQUENCE_FADE_OUT:
         ResearchGraph_SequenceFadeOut(wk);
         break;
-    case SEQ_WAIT:
+    case SEQUENCE_WAIT:
         ResearchGraph_SequenceWait(wk);
         break;
     case SEQUENCE_TEARDOWN:
         ResearchGraph_SequenceTeardown(wk);
         break;
-    case SEQ_END:
+    case SEQUENCE_END:
         return;
     }
 
     ResearchGraph_CheckNewResults(wk);
     ResearchGraph_CountUpdateFrames(wk);
     if (wk->active) {
-        ClActSys_Draw();
+        CellActorSystem_Draw();
         ResearchGraph_UpdateGraphs(wk);
         Arrow_Update(wk->arrow);
         ResearchGraph_UpdateCommonPaletteAnim(wk);
@@ -892,9 +892,9 @@ static void ResearchGraph_SequenceTouch(ResearchGraph *wk) {
     if (ResearchGraph_IsForceExit(wk) || commonButton == RESEARCH_COMMON_BUTTON_RETURN) {
         ResearchGraph_SetTouchMode(wk, TRUE);
         ResearchGraph_StartReturnAnim(wk);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         ResearchGraph_EndSequence(wk);
-        ResearchGraph_PushSequence(wk, SEQ_WAIT);
+        ResearchGraph_PushSequence(wk, SEQUENCE_WAIT);
         ResearchGraph_PushSequence(wk, SEQUENCE_FADE_OUT);
         ResearchGraph_PushSequence(wk, SEQUENCE_TEARDOWN);
     } else if ((keys & PAD_KEY_UP) || (keys & PAD_KEY_DOWN) || (keys & PAD_KEY_LEFT) || (keys & PAD_KEY_RIGHT) ||
@@ -923,7 +923,7 @@ static void ResearchGraph_SequenceTouch(ResearchGraph *wk) {
             ResearchGraph_PushSequence(wk, SEQUENCE_SHOW_PERCENTAGES);
             ResearchGraph_PushSequence(wk, SEQUENCE_TOUCH);
         } else {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         }
     } else if (rect == TOUCH_QUESTION) {
         if (!wk->resultsShown && ResearchGraph_GetQuestionTotal(wk)) {
@@ -991,9 +991,9 @@ static void ResearchGraph_SequenceTouch(ResearchGraph *wk) {
     } else if (keys & PAD_BUTTON_B) {
         ResearchGraph_SetTouchMode(wk, FALSE);
         ResearchGraph_StartReturnAnim(wk);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         ResearchGraph_EndSequence(wk);
-        ResearchGraph_PushSequence(wk, SEQ_WAIT);
+        ResearchGraph_PushSequence(wk, SEQUENCE_WAIT);
         ResearchGraph_PushSequence(wk, SEQUENCE_FADE_OUT);
         ResearchGraph_PushSequence(wk, SEQUENCE_TEARDOWN);
     }
@@ -1022,9 +1022,9 @@ static void ResearchGraph_SequenceCursor(ResearchGraph *wk) {
     if (ResearchGraph_IsForceExit(wk) || commonButton == RESEARCH_COMMON_BUTTON_RETURN) {
         ResearchGraph_SetTouchMode(wk, TRUE);
         ResearchGraph_StartReturnAnim(wk);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         ResearchGraph_EndSequence(wk);
-        ResearchGraph_PushSequence(wk, SEQ_WAIT);
+        ResearchGraph_PushSequence(wk, SEQUENCE_WAIT);
         ResearchGraph_PushSequence(wk, SEQUENCE_FADE_OUT);
         ResearchGraph_PushSequence(wk, SEQUENCE_TEARDOWN);
     } else if (keys & PAD_KEY_UP) {
@@ -1051,7 +1051,7 @@ static void ResearchGraph_SequenceCursor(ResearchGraph *wk) {
             ResearchGraph_PushSequence(wk, SEQUENCE_SHOW_PERCENTAGES);
             ResearchGraph_PushSequence(wk, SEQUENCE_TOUCH);
         } else {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         }
     } else if (rect == TOUCH_QUESTION) {
         if (!wk->resultsShown && ResearchGraph_GetQuestionTotal(wk)) {
@@ -1109,9 +1109,9 @@ static void ResearchGraph_SequenceCursor(ResearchGraph *wk) {
     } else if (keys & PAD_BUTTON_B) {
         ResearchGraph_SetTouchMode(wk, FALSE);
         ResearchGraph_StartReturnAnim(wk);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         ResearchGraph_EndSequence(wk);
-        ResearchGraph_PushSequence(wk, SEQ_WAIT);
+        ResearchGraph_PushSequence(wk, SEQUENCE_WAIT);
         ResearchGraph_PushSequence(wk, SEQUENCE_FADE_OUT);
         ResearchGraph_PushSequence(wk, SEQUENCE_TEARDOWN);
     }
@@ -1138,11 +1138,11 @@ static void ResearchGraph_SequenceOpen(ResearchGraph *wk) {
         ResearchGraph_NextSequenceState(wk);
         break;
     case OPEN_STEP_WAIT:
-        if (!GFL_SndPlayerIsActiveAny()) {
+        if (!GFL_SoundPlayerIsActiveAny()) {
             if (wk->seqFrames >= OPEN_FRAMES) {
                 ResearchGraph_NextSequenceState(wk);
             } else {
-                GFL_SndSEPlay(SEQ_SE_SYS_81);
+                GFL_SoundSEPlay(SEQ_SE_SYS_81);
             }
         }
         break;
@@ -1164,7 +1164,7 @@ static void ResearchGraph_SequenceOpen(ResearchGraph *wk) {
         if (!wk->touchOpened) {
             ResearchGraph_HighlightCursor(wk);
         }
-        GFL_SndSEPlay(SEQ_SE_SYS_82);
+        GFL_SoundSEPlay(SEQ_SE_SYS_82);
         ResearchGraph_EndSequence(wk);
         break;
     }
@@ -1262,11 +1262,11 @@ static void ResearchGraph_SequenceUpdateTouch(ResearchGraph *wk) {
         ResearchGraph_NextSequenceState(wk);
         break;
     case UPDATE_TOUCH_STEP_WAIT:
-        if (!GFL_SndPlayerIsActiveAny()) {
+        if (!GFL_SoundPlayerIsActiveAny()) {
             if (wk->seqFrames >= UPDATE_FRAMES) {
                 ResearchGraph_NextSequenceState(wk);
             } else {
-                GFL_SndSEPlay(SEQ_SE_SYS_81);
+                GFL_SoundSEPlay(SEQ_SE_SYS_81);
             }
         }
         break;
@@ -1283,7 +1283,7 @@ static void ResearchGraph_SequenceUpdateTouch(ResearchGraph *wk) {
         ResearchGraph_UpdateArrows(wk);
         ResearchGraph_UpdateMarker(wk);
         ResearchGraph_UpdateLegend(wk);
-        GFL_SndSEPlay(SEQ_SE_SYS_82);
+        GFL_SoundSEPlay(SEQ_SE_SYS_82);
         ResearchGraph_EndSequence(wk);
         break;
     }
@@ -1320,11 +1320,11 @@ static void ResearchGraph_SequenceUpdateCursor(ResearchGraph *wk) {
         ResearchGraph_NextSequenceState(wk);
         break;
     case UPDATE_CURSOR_STEP_WAIT:
-        if (!GFL_SndPlayerIsActiveAny()) {
+        if (!GFL_SoundPlayerIsActiveAny()) {
             if (wk->seqFrames >= UPDATE_FRAMES) {
                 ResearchGraph_NextSequenceState(wk);
             } else {
-                GFL_SndSEPlay(SEQ_SE_SYS_81);
+                GFL_SoundSEPlay(SEQ_SE_SYS_81);
             }
         }
         break;
@@ -1342,7 +1342,7 @@ static void ResearchGraph_SequenceUpdateCursor(ResearchGraph *wk) {
         ResearchGraph_UpdateArrows(wk);
         ResearchGraph_UpdateMarker(wk);
         ResearchGraph_UpdateLegend(wk);
-        GFL_SndSEPlay(SEQ_SE_SYS_82);
+        GFL_SoundSEPlay(SEQ_SE_SYS_82);
         ResearchGraph_EndSequence(wk);
         break;
     }
@@ -1400,7 +1400,7 @@ static void ResearchGraph_SequenceTeardown(ResearchGraph *wk) {
     ResearchGraph_FreeMessageData(wk);
     ResearchGraph_DeleteFont(wk);
     ResearchGraph_SetNext(wk, RESEARCH_GRAPH_NEXT_TOP);
-    ResearchGraph_PushSequence(wk, SEQ_END);
+    ResearchGraph_PushSequence(wk, SEQUENCE_END);
     ResearchGraph_EndSequence(wk);
     ResearchGraph_EndComm(wk);
     wk->active = FALSE;
@@ -1408,7 +1408,7 @@ static void ResearchGraph_SequenceTeardown(ResearchGraph *wk) {
 }
 
 static void ResearchGraph_EndSequence(ResearchGraph *wk) {
-    wk->seqDone = TRUE;
+    wk->sequenceDone = TRUE;
 }
 
 static void ResearchGraph_SetTouchMode(ResearchGraph *wk, BOOL touch) {
@@ -1426,10 +1426,10 @@ static u32 ResearchGraph_GetWait(ResearchGraph *wk) {
 // The cursor is shown from the start when the screen before was left with it
 static u32 ResearchGraph_GetStartSequence(ResearchGraph *wk) {
     ResearchCommon *common = wk->common;
-    u32 prevSeq = ResearchCommon_GetPreviousSequence(common);
+    u32 previousSequence = ResearchCommon_GetPreviousSequence(common);
     BOOL touch = ResearchCommon_GetTouchMode(common);
 
-    if (prevSeq != RESEARCH_SEQUENCE_INIT && !touch) {
+    if (previousSequence != RESEARCH_SEQUENCE_INIT && !touch) {
         return SEQUENCE_CURSOR;
     }
     return SEQUENCE_TOUCH;
@@ -1444,7 +1444,7 @@ static void ResearchGraph_PushSequence(ResearchGraph *wk, u32 seq) {
 }
 
 static void ResearchGraph_UpdateSequence(ResearchGraph *wk) {
-    if (wk->seqDone && !Queue_IsEmpty(wk->queue)) {
+    if (wk->sequenceDone && !Queue_IsEmpty(wk->queue)) {
         ResearchGraph_SetSequence(wk, Queue_Pop(wk->queue));
     }
 }
@@ -1453,7 +1453,7 @@ static void ResearchGraph_SetSequence(ResearchGraph *wk, u32 seq) {
     wk->seq = seq;
     wk->sequenceState = 0;
     wk->seqFrames = 0;
-    wk->seqDone = FALSE;
+    wk->sequenceDone = FALSE;
 }
 
 static u32 ResearchGraph_GetSequenceState(ResearchGraph *wk) {
@@ -1495,7 +1495,7 @@ static void ResearchGraph_CursorUp(ResearchGraph *wk) {
     if (wk->cursor == CURSOR_BUTTON) {
         ResearchGraph_MoveToButton(wk);
     }
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
     ResearchGraph_UpdateArrowRects(wk);
 }
 
@@ -1528,14 +1528,14 @@ static void ResearchGraph_CursorDown(ResearchGraph *wk) {
     if (wk->cursor == CURSOR_BUTTON) {
         ResearchGraph_MoveToButton(wk);
     }
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
     ResearchGraph_UpdateArrowRects(wk);
 }
 
 static void ResearchGraph_SelectCursor(ResearchGraph *wk, int pos) {
     ResearchGraph_MoveCursorTo(wk, pos);
     ResearchGraph_StartPaletteAnim(wk, ANIME_MOVE);
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
 }
 
 static void ResearchGraph_MoveCursorTo(ResearchGraph *wk, int pos) {
@@ -1570,7 +1570,7 @@ static void ResearchGraph_NextQuestion(ResearchGraph *wk) {
     ResearchGraph_HidePercentages(wk);
     ResearchGraph_UpdateLegend(wk);
     ResearchGraph_UpdateButton(wk);
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
 }
 
 static void ResearchGraph_PreviousQuestion(ResearchGraph *wk) {
@@ -1592,21 +1592,21 @@ static void ResearchGraph_PreviousQuestion(ResearchGraph *wk) {
     ResearchGraph_HidePercentages(wk);
     ResearchGraph_UpdateLegend(wk);
     ResearchGraph_UpdateButton(wk);
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
 }
 
 static void ResearchGraph_NextAnswer(ResearchGraph *wk) {
     ResearchGraph_ChangeAnswer(wk, 1);
     ResearchGraph_PrintAnswer(wk);
     ResearchGraph_ShowArrow(wk);
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
 }
 
 static void ResearchGraph_PreviousAnswer(ResearchGraph *wk) {
     ResearchGraph_ChangeAnswer(wk, -1);
     ResearchGraph_PrintAnswer(wk);
     ResearchGraph_ShowArrow(wk);
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
 }
 
 static void ResearchGraph_ResetAnswer(ResearchGraph *wk) {
@@ -1668,7 +1668,7 @@ static void ResearchGraph_ToggleMode(ResearchGraph *wk) {
         CircleGraph_RequestGrowFast(ResearchGraph_GetGraph(wk));
         CircleGraph_SetVisible(ResearchGraph_GetGraph(wk), TRUE);
     }
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
 }
 
 static void ResearchGraph_FadeIn(void) {
@@ -1693,19 +1693,19 @@ static void ResearchGraph_HighlightCursor(ResearchGraph *wk) {
     case CURSOR_QUESTION:
     case CURSOR_PLAYER_ANSWER:
     case CURSOR_MODE:
-        GFL_BGSysSetScrPaletteNo(BG_MAIN_GRAPH, sGraphCursors[wk->cursor].tileX, sGraphCursors[wk->cursor].tileY,
-                                 sGraphCursors[wk->cursor].tileWidth, sGraphCursors[wk->cursor].tileHeight,
-                                 BG_PALETTE_CURSOR);
+        GFL_BGSystemSetScriptPaletteNumber(BG_MAIN_GRAPH, sGraphCursors[wk->cursor].tileX,
+                                           sGraphCursors[wk->cursor].tileY, sGraphCursors[wk->cursor].tileWidth,
+                                           sGraphCursors[wk->cursor].tileHeight, BG_PALETTE_CURSOR);
         break;
     case CURSOR_ANSWER:
-        GFL_BGSysSetScrPaletteNo(BG_MAIN_GRAPH, 13, 4, 19, 4, BG_PALETTE_CURSOR);
-        GFL_BGSysSetScrPaletteNo(BG_MAIN_GRAPH, 16, 8, 16, 3, BG_PALETTE_CURSOR);
+        GFL_BGSystemSetScriptPaletteNumber(BG_MAIN_GRAPH, 13, 4, 19, 4, BG_PALETTE_CURSOR);
+        GFL_BGSystemSetScriptPaletteNumber(BG_MAIN_GRAPH, 16, 8, 16, 3, BG_PALETTE_CURSOR);
         break;
     case CURSOR_BUTTON:
         ResearchGraph_HighlightButton(wk);
         break;
     }
-    GFL_BGSysLoadScr(BG_MAIN_GRAPH);
+    GFL_BGSystemLoadScript(BG_MAIN_GRAPH);
 }
 
 static void ResearchGraph_UnhighlightCursor(ResearchGraph *wk) {
@@ -1713,19 +1713,19 @@ static void ResearchGraph_UnhighlightCursor(ResearchGraph *wk) {
     case CURSOR_QUESTION:
     case CURSOR_PLAYER_ANSWER:
     case CURSOR_MODE:
-        GFL_BGSysSetScrPaletteNo(BG_MAIN_GRAPH, sGraphCursors[wk->cursor].tileX, sGraphCursors[wk->cursor].tileY,
-                                 sGraphCursors[wk->cursor].tileWidth, sGraphCursors[wk->cursor].tileHeight,
-                                 BG_PALETTE_NORMAL);
+        GFL_BGSystemSetScriptPaletteNumber(BG_MAIN_GRAPH, sGraphCursors[wk->cursor].tileX,
+                                           sGraphCursors[wk->cursor].tileY, sGraphCursors[wk->cursor].tileWidth,
+                                           sGraphCursors[wk->cursor].tileHeight, BG_PALETTE_NORMAL);
         break;
     case CURSOR_ANSWER:
-        GFL_BGSysSetScrPaletteNo(BG_MAIN_GRAPH, 13, 4, 19, 4, BG_PALETTE_NORMAL);
-        GFL_BGSysSetScrPaletteNo(BG_MAIN_GRAPH, 16, 8, 16, 3, BG_PALETTE_NORMAL);
+        GFL_BGSystemSetScriptPaletteNumber(BG_MAIN_GRAPH, 13, 4, 19, 4, BG_PALETTE_NORMAL);
+        GFL_BGSystemSetScriptPaletteNumber(BG_MAIN_GRAPH, 16, 8, 16, 3, BG_PALETTE_NORMAL);
         break;
     case CURSOR_BUTTON:
         ResearchGraph_UnhighlightButton(wk);
         break;
     }
-    GFL_BGSysLoadScr(BG_MAIN_GRAPH);
+    GFL_BGSystemLoadScript(BG_MAIN_GRAPH);
 }
 
 static void ResearchGraph_ChangeQuestion(ResearchGraph *wk, int dir) {
@@ -2018,7 +2018,7 @@ static void ResearchGraph_UpdateArrowRects(ResearchGraph *wk) {
 
 // The graph's frame: without the labels of the results until they are shown or while they are updated
 static void ResearchGraph_LoadGraphBG(ResearchGraph *wk) {
-    ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_RESEARCH_RADAR, wk->heapId);
+    ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_RESEARCH_RADAR, wk->heapId);
     u32 fileId;
     void *file;
     NNSG2dScreenData *screen;
@@ -2034,8 +2034,8 @@ static void ResearchGraph_LoadGraphBG(ResearchGraph *wk) {
     }
     file = GFL_ArcToolReadHeapNew(handle, fileId, wk->heapId);
     NNS_G2dGetUnpackedScreenData(file, &screen);
-    GFL_BGSysLoadScrAreaAll(BG_MAIN_GRAPH, screen->rawData, 0, 0, 32, 32);
-    GFL_BGSysLoadScr(BG_MAIN_GRAPH);
+    GFL_BGSystemLoadScriptAreaAll(BG_MAIN_GRAPH, screen->rawData, 0, 0, 32, 32);
+    GFL_BGSystemLoadScript(BG_MAIN_GRAPH);
     GFL_HeapFree(file);
     GFL_ArcToolFree(handle);
 }
@@ -2079,19 +2079,19 @@ static void ResearchGraph_PrintAnswer(ResearchGraph *wk) {
     index = CircleGraph_GetItemIndex(graph, answerId);
     total = ResearchGraph_GetAnswerTotal(wk);
     percent = CircleGraph_GetPercentById(graph, answerId);
-    format = GFL_MsgDataLoadStrbufNew(wk->msgData[0], 13);
-    name = GFL_MsgDataLoadStrbufNew(wk->msgData[MESSAGE_DATA_ANSWERS], answerId);
-    str = GFL_StrBufCreate(0x80, wk->heapId);
+    format = GFL_MessageDataLoadStringBufferNew(wk->msgData[0], 13);
+    name = GFL_MessageDataLoadStringBufferNew(wk->msgData[MESSAGE_DATA_ANSWERS], answerId);
+    str = GFL_StringBufCreate(0x80, wk->heapId);
     WordSetNumber(wk->wordSet, 0, index + 1, 2, 1, 1);
-    GFL_WordSetSetStrbuf(wk->wordSet, 1, name, 0, 1, 2);
+    GFL_WordSetSetStringBuffer(wk->wordSet, 1, name, 0, 1, 2);
     WordSetNumber(wk->wordSet, 2, total, 5, 1, 1);
     WordSetNumber(wk->wordSet, 3, percent, 3, 1, 1);
-    GFL_WordSetFormatStrbuf(wk->wordSet, str, format);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, str, format);
     BGFont_PrintString(bgFont, str);
     BGFont_SetVisible(bgFont, TRUE);
-    GFL_StrBufFree(format);
-    GFL_StrBufFree(str);
-    GFL_StrBufFree(name);
+    GFL_StringBufFree(format);
+    GFL_StringBufFree(str);
+    GFL_StringBufFree(name);
 }
 
 static void ResearchGraph_PrintPlayerAnswer(ResearchGraph *wk) {
@@ -2106,16 +2106,16 @@ static void ResearchGraph_PrintPlayerAnswer(ResearchGraph *wk) {
     }
 
     answerId = ResearchGraph_GetPlayerAnswer(wk);
-    format = GFL_MsgDataLoadStrbufNew(wk->msgData[0], 14);
-    name = GFL_MsgDataLoadStrbufNew(wk->msgData[MESSAGE_DATA_ANSWERS], answerId);
-    str = GFL_StrBufCreate(0x80, wk->heapId);
-    GFL_WordSetSetStrbuf(wk->wordSet, 0, name, 0, 1, 2);
-    GFL_WordSetFormatStrbuf(wk->wordSet, str, format);
+    format = GFL_MessageDataLoadStringBufferNew(wk->msgData[0], 14);
+    name = GFL_MessageDataLoadStringBufferNew(wk->msgData[MESSAGE_DATA_ANSWERS], answerId);
+    str = GFL_StringBufCreate(0x80, wk->heapId);
+    GFL_WordSetSetStringBuffer(wk->wordSet, 0, name, 0, 1, 2);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, str, format);
     BGFont_SetVisible(wk->bgFonts[BG_FONT_PLAYER_ANSWER], TRUE);
     BGFont_PrintString(wk->bgFonts[BG_FONT_PLAYER_ANSWER], str);
-    GFL_StrBufFree(format);
-    GFL_StrBufFree(str);
-    GFL_StrBufFree(name);
+    GFL_StringBufFree(format);
+    GFL_StringBufFree(str);
+    GFL_StringBufFree(name);
 }
 
 // How many people answered, today or in all
@@ -2148,13 +2148,13 @@ static void ResearchGraph_PrintTotal(ResearchGraph *wk) {
 
     total = ResearchGraph_GetQuestionTotal(wk);
     wordSet = wk->wordSet;
-    format = GFL_MsgDataLoadStrbufNew(wk->msgData[0], stringId);
-    str = GFL_StrBufCreate(0x80, wk->heapId);
+    format = GFL_MessageDataLoadStringBufferNew(wk->msgData[0], stringId);
+    str = GFL_StringBufCreate(0x80, wk->heapId);
     WordSetNumber(wordSet, 0, total, 6, 1, 1);
-    GFL_WordSetFormatStrbuf(wordSet, str, format);
+    GFL_WordSetFormatStringBuffer(wordSet, str, format);
     BGFont_PrintString(wk->bgFonts[BG_FONT_TOTAL], str);
-    GFL_StrBufFree(format);
-    GFL_StrBufFree(str);
+    GFL_StringBufFree(format);
+    GFL_StringBufFree(str);
 }
 
 static void ResearchGraph_ShowNoAnswers(ResearchGraph *wk) {
@@ -2178,40 +2178,40 @@ static void ResearchGraph_UpdateArrows(ResearchGraph *wk) {
     const CursorEntry *entry = &sGraphCursors[wk->cursor];
     CellActor *left = ResearchGraph_GetActor(wk, ACTOR_LEFT);
     CellActor *right = ResearchGraph_GetActor(wk, ACTOR_RIGHT);
-    ClActorPos pos;
+    CellActorPosition pos;
 
     if (wk->updating == TRUE || wk->cursor == CURSOR_PLAYER_ANSWER || wk->cursor == CURSOR_BUTTON) {
-        ClActor_SetVisible(left, FALSE);
-        ClActor_SetVisible(right, FALSE);
+        CellActor_SetVisible(left, FALSE);
+        CellActor_SetVisible(right, FALSE);
         return;
     }
 
     pos.x = entry->x + entry->leftX;
     pos.y = entry->y + entry->leftY;
-    ClActor_SetSurfacePos(left, &pos, 0);
+    CellActor_SetSurfacePosition(left, &pos, 0);
     pos.x = entry->x + entry->rightX;
     pos.y = entry->y + entry->rightY;
-    ClActor_SetSurfacePos(right, &pos, 0);
-    ClActor_SetVisible(left, TRUE);
-    ClActor_SetVisible(right, TRUE);
-    ClActor_SetAutoAnim(left, TRUE);
-    ClActor_SetAutoAnim(right, TRUE);
+    CellActor_SetSurfacePosition(right, &pos, 0);
+    CellActor_SetVisible(left, TRUE);
+    CellActor_SetVisible(right, TRUE);
+    CellActor_SetAutoAnim(left, TRUE);
+    CellActor_SetAutoAnim(right, TRUE);
 }
 
 static void ResearchGraph_SetArrowsVisible(ResearchGraph *wk, BOOL visible) {
     CellActor *left = ResearchGraph_GetActor(wk, ACTOR_LEFT);
     CellActor *right = ResearchGraph_GetActor(wk, ACTOR_RIGHT);
 
-    ClActor_SetVisible(left, visible);
-    ClActor_SetVisible(right, visible);
+    CellActor_SetVisible(left, visible);
+    CellActor_SetVisible(right, visible);
 }
 
 static void ResearchGraph_UpdateLegend(ResearchGraph *wk) {
     if (!wk->resultsShown || !ResearchGraph_GetQuestionTotal(wk)) {
-        ClActor_SetVisible(wk->actors[ACTOR_LEGEND], FALSE);
+        CellActor_SetVisible(wk->actors[ACTOR_LEGEND], FALSE);
         return;
     }
-    ClActor_SetVisible(wk->actors[ACTOR_LEGEND], TRUE);
+    CellActor_SetVisible(wk->actors[ACTOR_LEGEND], TRUE);
 }
 
 // Marks the player's answer in the graph while the cursor is on it
@@ -2220,34 +2220,34 @@ static void ResearchGraph_UpdateMarker(ResearchGraph *wk) {
     const ResearchActorSetup *entry = &sGraphActors[ACTOR_MARKER];
     u32 answerId;
     int x, y;
-    ClActorPos pos;
+    CellActorPosition pos;
 
     if (!wk->resultsShown) {
-        ClActor_SetVisible(marker, FALSE);
+        CellActor_SetVisible(marker, FALSE);
         return;
     }
     if (wk->cursor != CURSOR_PLAYER_ANSWER) {
-        ClActor_SetVisible(marker, FALSE);
+        CellActor_SetVisible(marker, FALSE);
         return;
     }
 
     answerId = ResearchGraph_GetPlayerAnswer(wk);
     if (!CircleGraph_GetPercentById(ResearchGraph_GetGraph(wk), answerId)) {
-        ClActor_SetVisible(marker, FALSE);
+        CellActor_SetVisible(marker, FALSE);
         return;
     }
     if (answerId == 0) {
-        ClActor_SetVisible(marker, FALSE);
+        CellActor_SetVisible(marker, FALSE);
         return;
     }
 
     CircleGraph_GetLabelScreenPositionById(ResearchGraph_GetGraph(wk), answerId, &x, &y);
     pos.x = x;
     pos.y = y;
-    ClActor_SetSurfacePos(marker, &pos, entry->surface);
-    ClActor_SetVisible(marker, TRUE);
-    ClActor_SetAutoAnim(marker, TRUE);
-    ClActor_SetPlayMode(marker, 2);
+    CellActor_SetSurfacePosition(marker, &pos, entry->surface);
+    CellActor_SetVisible(marker, TRUE);
+    CellActor_SetAutoAnim(marker, TRUE);
+    CellActor_SetPlayMode(marker, 2);
 }
 
 static void ResearchGraph_ShowButton(ResearchGraph *wk) {
@@ -2310,14 +2310,14 @@ static BOOL ResearchGraph_IsPaletteFadeDone(ResearchGraph *wk) {
 static void ResearchGraph_VBlank(TCB *tcb, void *data) {
     ResearchGraph *wk = data;
 
-    GFL_BGSysUpdate();
-    ClActSys_VBlank();
+    GFL_BGSystemUpdate();
+    CellActorSystem_VBlank();
     PaletteFade_Transfer(wk->paletteFade);
 }
 
 // New results came in by beacon if today's count of answers saved is no longer the one shown
 static void ResearchGraph_CheckNewResults(ResearchGraph *wk) {
-    if (GameBeaconSys_PopSurveyUpdated() == TRUE) {
+    if (GameBeaconSystem_PopSurveyUpdated() == TRUE) {
         u16 shown = ResearchGraph_GetQuestionTodayTotal(wk);
         u16 saved = ResearchGraph_GetSavedTodayTotal(wk);
 
@@ -2513,7 +2513,7 @@ static u32 ResearchGraph_GetSavedTodayTotal(ResearchGraph *wk) {
 }
 
 static u32 ResearchGraph_GetObjResource(ResearchGraph *wk, u32 index) {
-    return wk->objRes[index];
+    return wk->objResource[index];
 }
 
 static CellActorUnit *ResearchGraph_GetUnit(ResearchGraph *wk, u32 index) {
@@ -2533,7 +2533,7 @@ static void ResearchGraph_InitWork(ResearchGraph *wk) {
 
     wk->seq = SEQUENCE_SETUP;
     wk->sequenceState = 0;
-    wk->seqDone = FALSE;
+    wk->sequenceDone = FALSE;
     wk->waitFrames = 15;
     wk->seqFrames = 0;
     wk->updateFrames = 0;
@@ -2547,13 +2547,13 @@ static void ResearchGraph_InitWork(ResearchGraph *wk) {
     wk->question = 0;
     wk->answer = 0;
     wk->mode = MODE_TODAY;
-    wk->tcbMgr = GFL_VBlankGetTCBMgr();
+    wk->tcbMgr = GFL_VBlankGetTCBManager();
     wk->percentageCount = 0;
     wk->percentagesShown = 0;
     wk->next = RESEARCH_GRAPH_NEXT_TOP;
     wk->isEnd = FALSE;
-    for (i = 0; i < OBJ_RES_COUNT; i++) {
-        wk->objRes[i] = 0;
+    for (i = 0; i < OBJ_RESOURCE_COUNT; i++) {
+        wk->objResource[i] = 0;
     }
     ResearchGraph_ClearData(wk);
     ResearchGraph_ClearQueue(wk);
@@ -2602,7 +2602,7 @@ static void ResearchGraph_DeleteFont(ResearchGraph *wk) {
 static void ResearchGraph_ClearMessageData(ResearchGraph *wk) {
     int i;
 
-    for (i = 0; i < MSG_DATA_COUNT; i++) {
+    for (i = 0; i < MESSAGE_DATA_COUNT; i++) {
         wk->msgData[i] = NULL;
     }
 }
@@ -2610,16 +2610,16 @@ static void ResearchGraph_ClearMessageData(ResearchGraph *wk) {
 static void ResearchGraph_LoadMessageData(ResearchGraph *wk) {
     int i;
 
-    for (i = 0; i < MSG_DATA_COUNT; i++) {
-        wk->msgData[i] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sGraphMessageFiles[i], wk->heapId);
+    for (i = 0; i < MESSAGE_DATA_COUNT; i++) {
+        wk->msgData[i] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sGraphMessageFiles[i], wk->heapId);
     }
 }
 
 static void ResearchGraph_FreeMessageData(ResearchGraph *wk) {
     int i;
 
-    for (i = 0; i < MSG_DATA_COUNT; i++) {
-        GFL_MsgDataFree(wk->msgData[i]);
+    for (i = 0; i < MESSAGE_DATA_COUNT; i++) {
+        GFL_MessageDataFree(wk->msgData[i]);
     }
 }
 
@@ -2683,9 +2683,9 @@ static void ResearchGraph_LoadData(ResearchGraph *wk) {
     questions[0] = SurveySave_GetQuestion(survey, 0);
     questions[1] = SurveySave_GetQuestion(survey, 1);
     questions[2] = SurveySave_GetQuestion(survey, 2);
-    answerCounts[0] = GetSurveyAnswerMsgIDCount(questions[0]);
-    answerCounts[1] = GetSurveyAnswerMsgIDCount(questions[1]);
-    answerCounts[2] = GetSurveyAnswerMsgIDCount(questions[2]);
+    answerCounts[0] = GetSurveyAnswerMessageIDCount(questions[0]);
+    answerCounts[1] = GetSurveyAnswerMessageIDCount(questions[1]);
+    answerCounts[2] = GetSurveyAnswerMessageIDCount(questions[2]);
     todayTotals[0] = SurveySave_GetTodayCount(survey, questions[0]);
     todayTotals[1] = SurveySave_GetTodayCount(survey, questions[1]);
     todayTotals[2] = SurveySave_GetTodayCount(survey, questions[2]);
@@ -2698,7 +2698,7 @@ static void ResearchGraph_LoadData(ResearchGraph *wk) {
 
         count = answerCounts[q];
         for (i = 0; i < count; i++) {
-            answerIds[q][i] = GetSurveyAnswerMsgID(question, i);
+            answerIds[q][i] = GetSurveyAnswerMessageID(question, i);
             todayCounts[q][i] = SurveySave_GetTodayAnswerCount(survey, question, i + 1);
             pastCounts[q][i] = SurveySave_GetTotalAnswerCount(survey, question, i + 1);
         }
@@ -2810,42 +2810,42 @@ static void ResearchGraph_Init3D(void) {
 }
 
 static void ResearchGraph_InitBG(ResearchGraph *wk) {
-    GFL_BGSysSetLCDConfig(&sGraphLCDConfig);
-    GFL_BGSysSet3DBGPriority(2);
-    GFL_BGSysCreateBG(BG_SUB_TITLE, &sGraphBGSubTitle, BGMODE_TEXT);
-    GFL_BGSysCreateBG(BG_SUB_TEXT, &sGraphBGSubText, BGMODE_TEXT);
-    GFL_BGSysCreateBG(BG_MAIN_GRAPH, &sGraphBGMainGraph, BGMODE_TEXT);
-    GFL_BGSysCreateBG(BG_MAIN_TEXT, &sGraphBGMainText, BGMODE_TEXT);
-    GFL_BGSysSetBGEnabled(RESEARCH_BG_SUB_BACK, TRUE);
-    GFL_BGSysSetBGEnabled(RESEARCH_BG_SUB_PATTERN, TRUE);
-    GFL_BGSysSetBGEnabled(BG_SUB_TITLE, TRUE);
-    GFL_BGSysSetBGEnabled(BG_SUB_TEXT, TRUE);
-    GFL_BGSysSetBGEnabled(BG_MAIN_3D, TRUE);
-    GFL_BGSysSetBGEnabled(RESEARCH_BG_MAIN_FRAME, TRUE);
-    GFL_BGSysSetBGEnabled(BG_MAIN_GRAPH, TRUE);
-    GFL_BGSysSetBGEnabled(BG_MAIN_TEXT, TRUE);
+    GFL_BGSystemSetLCDConfig(&sGraphLCDConfig);
+    GFL_BGSystemSet3DBGPriority(2);
+    GFL_BGSystemCreateBG(BG_SUB_TITLE, &sGraphBGSubTitle, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(BG_SUB_TEXT, &sGraphBGSubText, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(BG_MAIN_GRAPH, &sGraphBGMainGraph, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(BG_MAIN_TEXT, &sGraphBGMainText, BGMODE_TEXT);
+    GFL_BGSystemSetBGEnabled(RESEARCH_BG_SUB_BACK, TRUE);
+    GFL_BGSystemSetBGEnabled(RESEARCH_BG_SUB_PATTERN, TRUE);
+    GFL_BGSystemSetBGEnabled(BG_SUB_TITLE, TRUE);
+    GFL_BGSystemSetBGEnabled(BG_SUB_TEXT, TRUE);
+    GFL_BGSystemSetBGEnabled(BG_MAIN_3D, TRUE);
+    GFL_BGSystemSetBGEnabled(RESEARCH_BG_MAIN_FRAME, TRUE);
+    GFL_BGSystemSetBGEnabled(BG_MAIN_GRAPH, TRUE);
+    GFL_BGSystemSetBGEnabled(BG_MAIN_TEXT, TRUE);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, 7, 15);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2, GX_PLANEMASK_BG1, 16, 5);
-    BmpWin_InitAllocator(wk->heapId);
+    BmpWindow_InitAllocator(wk->heapId);
 }
 
 static void ResearchGraph_ExitBG(ResearchGraph *wk) {
-    BmpWin_FreeAllocator();
-    GFL_BGSysReleaseBG(BG_MAIN_3D);
-    GFL_BGSysReleaseBG(BG_MAIN_TEXT);
-    GFL_BGSysReleaseBG(BG_MAIN_GRAPH);
-    GFL_BGSysReleaseBG(BG_SUB_TEXT);
-    GFL_BGSysReleaseBG(BG_SUB_TITLE);
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemReleaseBG(BG_MAIN_3D);
+    GFL_BGSystemReleaseBG(BG_MAIN_TEXT);
+    GFL_BGSystemReleaseBG(BG_MAIN_GRAPH);
+    GFL_BGSystemReleaseBG(BG_SUB_TEXT);
+    GFL_BGSystemReleaseBG(BG_SUB_TITLE);
 }
 
 static void ResearchGraph_LoadSubBG(ResearchGraph *wk) {
-    ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_RESEARCH_RADAR, wk->heapId);
+    ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_RESEARCH_RADAR, wk->heapId);
     void *file = GFL_ArcToolReadHeapNew(handle, 13, wk->heapId);
     NNSG2dScreenData *screen;
 
     NNS_G2dGetUnpackedScreenData(file, &screen);
-    GFL_BGSysLoadScrAreaAll(BG_SUB_TITLE, screen->rawData, 0, 0, 32, 24);
-    GFL_BGSysLoadScr(BG_SUB_TITLE);
+    GFL_BGSystemLoadScriptAreaAll(BG_SUB_TITLE, screen->rawData, 0, 0, 32, 24);
+    GFL_BGSystemLoadScript(BG_SUB_TITLE);
     GFL_HeapFree(file);
     GFL_ArcToolFree(handle);
 }
@@ -2854,22 +2854,22 @@ static void ResearchGraph_UnloadSubBG(ResearchGraph *wk) {
 }
 
 static void ResearchGraph_InitSubText(ResearchGraph *wk) {
-    GFL_BGSysFillChar(BG_SUB_TEXT, 0, 1, 0);
-    GFL_BGSysClearScr(BG_SUB_TEXT);
+    GFL_BGSystemFillChar(BG_SUB_TEXT, 0, 1, 0);
+    GFL_BGSystemClearScript(BG_SUB_TEXT);
 }
 
 static void ResearchGraph_ExitSubText(ResearchGraph *wk) {
-    GFL_BGSysFreeFilledChar(BG_SUB_TEXT, 1, 0);
+    GFL_BGSystemFreeFilledChar(BG_SUB_TEXT, 1, 0);
 }
 
 static void ResearchGraph_LoadMainBG(ResearchGraph *wk) {
-    ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_RESEARCH_RADAR, wk->heapId);
+    ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_RESEARCH_RADAR, wk->heapId);
     void *file = GFL_ArcToolReadHeapNew(handle, 7, wk->heapId);
     NNSG2dScreenData *screen;
 
     NNS_G2dGetUnpackedScreenData(file, &screen);
-    GFL_BGSysLoadScrAreaAll(BG_MAIN_GRAPH, screen->rawData, 0, 0, 32, 32);
-    GFL_BGSysLoadScr(BG_MAIN_GRAPH);
+    GFL_BGSystemLoadScriptAreaAll(BG_MAIN_GRAPH, screen->rawData, 0, 0, 32, 32);
+    GFL_BGSystemLoadScript(BG_MAIN_GRAPH);
     GFL_HeapFree(file);
     GFL_ArcToolFree(handle);
 }
@@ -2878,12 +2878,12 @@ static void ResearchGraph_UnloadMainBG(ResearchGraph *wk) {
 }
 
 static void ResearchGraph_InitMainText(ResearchGraph *wk) {
-    GFL_BGSysFillChar(BG_MAIN_TEXT, 0, 1, 0);
-    GFL_BGSysClearScr(BG_MAIN_TEXT);
+    GFL_BGSystemFillChar(BG_MAIN_TEXT, 0, 1, 0);
+    GFL_BGSystemClearScript(BG_MAIN_TEXT);
 }
 
 static void ResearchGraph_ExitMainText(ResearchGraph *wk) {
-    GFL_BGSysFreeFilledChar(BG_MAIN_TEXT, 1, 0);
+    GFL_BGSystemFreeFilledChar(BG_MAIN_TEXT, 1, 0);
 }
 
 static void ResearchGraph_ClearBGFonts(ResearchGraph *wk) {
@@ -2928,49 +2928,49 @@ static void ResearchGraph_DeleteBGFonts(ResearchGraph *wk) {
 
 static void ResearchGraph_LoadSubObjResource(ResearchGraph *wk) {
     HeapID heapId = wk->heapId;
-    ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_RESEARCH_RADAR, heapId);
-    u32 chars = ClActSys_LoadChars(handle, 15, FALSE, CLACT_VRAM_SUB, heapId);
-    u32 palette = ClActSys_LoadPltt(handle, 16, CLACT_VRAM_SUB, 0, heapId);
-    u32 cellAnims = ClActSys_LoadCellAnims(handle, 14, 17, heapId);
+    ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_RESEARCH_RADAR, heapId);
+    u32 chars = CellActorSystem_LoadChars(handle, 15, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
+    u32 palette = CellActorSystem_LoadPltt(handle, 16, CELL_ACTOR_VRAM_SUB, 0, heapId);
+    u32 cellAnims = CellActorSystem_LoadCellAnims(handle, 14, 17, heapId);
 
-    wk->objRes[OBJ_RESOURCE_SUB_CHARS] = chars;
-    wk->objRes[OBJ_RESOURCE_SUB_PALETTE] = palette;
-    wk->objRes[OBJ_RESOURCE_SUB_CELL_ANIMS] = cellAnims;
+    wk->objResource[OBJ_RESOURCE_SUB_CHARS] = chars;
+    wk->objResource[OBJ_RESOURCE_SUB_PALETTE] = palette;
+    wk->objResource[OBJ_RESOURCE_SUB_CELL_ANIMS] = cellAnims;
     GFL_ArcToolFree(handle);
 }
 
 static void ResearchGraph_FreeSubObjResource(ResearchGraph *wk) {
-    ClActSys_FreeChars(wk->objRes[OBJ_RESOURCE_SUB_CHARS]);
-    ClActSys_FreePltt(wk->objRes[OBJ_RESOURCE_SUB_PALETTE]);
-    ClActSys_FreeCellAnims(wk->objRes[OBJ_RESOURCE_SUB_CELL_ANIMS]);
+    CellActorSystem_FreeChars(wk->objResource[OBJ_RESOURCE_SUB_CHARS]);
+    CellActorSystem_FreePltt(wk->objResource[OBJ_RESOURCE_SUB_PALETTE]);
+    CellActorSystem_FreeCellAnims(wk->objResource[OBJ_RESOURCE_SUB_CELL_ANIMS]);
 }
 
 static void ResearchGraph_LoadMainObjResource(ResearchGraph *wk) {
     HeapID heapId = wk->heapId;
-    ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_RESEARCH_RADAR, heapId);
-    u32 chars = ClActSys_LoadChars(handle, 15, FALSE, CLACT_VRAM_MAIN, heapId);
-    u32 palette = ClActSys_LoadPlttRange(handle, 16, CLACT_VRAM_MAIN, 0xc0, 0, 3, heapId);
-    u32 cellAnims = ClActSys_LoadCellAnims(handle, 14, 17, heapId);
+    ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_RESEARCH_RADAR, heapId);
+    u32 chars = CellActorSystem_LoadChars(handle, 15, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+    u32 palette = CellActorSystem_LoadPlttRange(handle, 16, CELL_ACTOR_VRAM_MAIN, 0xc0, 0, 3, heapId);
+    u32 cellAnims = CellActorSystem_LoadCellAnims(handle, 14, 17, heapId);
     ArcTool *commonHandle;
     u32 buttonPalette;
 
     GFL_ArcToolFree(handle);
 
-    commonHandle = GFL_ArcSysCreateFileHandle(ARCID_APP_MENU_COMMON, heapId);
-    buttonPalette = ClActSys_LoadPlttRange(commonHandle, 31, CLACT_VRAM_MAIN, 0x80, 0, 2, heapId);
+    commonHandle = GFL_ArcSystemCreateFileHandle(ARCID_APP_MENU_COMMON, heapId);
+    buttonPalette = CellActorSystem_LoadPlttRange(commonHandle, 31, CELL_ACTOR_VRAM_MAIN, 0x80, 0, 2, heapId);
     GFL_ArcToolFree(commonHandle);
 
-    wk->objRes[OBJ_RESOURCE_MAIN_CHARS] = chars;
-    wk->objRes[OBJ_RESOURCE_MAIN_PALETTE] = palette;
-    wk->objRes[OBJ_RESOURCE_BUTTON_PALETTE] = buttonPalette;
-    wk->objRes[OBJ_RESOURCE_MAIN_CELL_ANIMS] = cellAnims;
+    wk->objResource[OBJ_RESOURCE_MAIN_CHARS] = chars;
+    wk->objResource[OBJ_RESOURCE_MAIN_PALETTE] = palette;
+    wk->objResource[OBJ_RESOURCE_BUTTON_PALETTE] = buttonPalette;
+    wk->objResource[OBJ_RESOURCE_MAIN_CELL_ANIMS] = cellAnims;
 }
 
 static void ResearchGraph_FreeMainObjResource(ResearchGraph *wk) {
-    ClActSys_FreeChars(wk->objRes[OBJ_RESOURCE_MAIN_CHARS]);
-    ClActSys_FreePltt(wk->objRes[OBJ_RESOURCE_MAIN_PALETTE]);
-    ClActSys_FreePltt(wk->objRes[OBJ_RESOURCE_BUTTON_PALETTE]);
-    ClActSys_FreeCellAnims(wk->objRes[OBJ_RESOURCE_MAIN_CELL_ANIMS]);
+    CellActorSystem_FreeChars(wk->objResource[OBJ_RESOURCE_MAIN_CHARS]);
+    CellActorSystem_FreePltt(wk->objResource[OBJ_RESOURCE_MAIN_PALETTE]);
+    CellActorSystem_FreePltt(wk->objResource[OBJ_RESOURCE_BUTTON_PALETTE]);
+    CellActorSystem_FreeCellAnims(wk->objResource[OBJ_RESOURCE_MAIN_CELL_ANIMS]);
 }
 
 static void ResearchGraph_ClearUnits(ResearchGraph *wk) {
@@ -2985,7 +2985,7 @@ static void ResearchGraph_CreateUnits(ResearchGraph *wk) {
     int i;
 
     for (i = 0; i < UNIT_COUNT; i++) {
-        wk->units[i] = ClActUnit_Create(sGraphUnitCounts[i], sGraphUnitPriorities[i], wk->heapId);
+        wk->units[i] = CellActorUnit_Create(sGraphUnitCounts[i], sGraphUnitPriorities[i], wk->heapId);
     }
 }
 
@@ -2993,7 +2993,7 @@ static void ResearchGraph_DeleteUnits(ResearchGraph *wk) {
     int i;
 
     for (i = 0; i < UNIT_COUNT; i++) {
-        ClActUnit_Delete(wk->units[i]);
+        CellActorUnit_Delete(wk->units[i]);
     }
 }
 
@@ -3010,7 +3010,7 @@ static void ResearchGraph_CreateActors(ResearchGraph *wk) {
 
     for (i = 0; i < ACTOR_COUNT; i++) {
         const ResearchActorSetup *entry = &sGraphActors[i];
-        ClActorSetup setup;
+        CellActorSetup setup;
         CellActorUnit *unit;
         u32 chars;
         u32 palette;
@@ -3025,8 +3025,8 @@ static void ResearchGraph_CreateActors(ResearchGraph *wk) {
         chars = ResearchGraph_GetObjResource(wk, entry->chars);
         palette = ResearchGraph_GetObjResource(wk, entry->palette);
         cellAnims = ResearchGraph_GetObjResource(wk, entry->cellAnims);
-        wk->actors[i] = ClActor_Create(unit, chars, palette, cellAnims, &setup, entry->surface, wk->heapId);
-        ClActor_SetVisible(wk->actors[i], FALSE);
+        wk->actors[i] = CellActor_Create(unit, chars, palette, cellAnims, &setup, entry->surface, wk->heapId);
+        CellActor_SetVisible(wk->actors[i], FALSE);
     }
 }
 
@@ -3034,7 +3034,7 @@ static void ResearchGraph_DeleteActors(ResearchGraph *wk) {
     int i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
-        ClActor_Delete(wk->actors[i]);
+        CellActor_Delete(wk->actors[i]);
     }
 }
 
@@ -3068,7 +3068,7 @@ static void ResearchGraph_DrawBitmaps(ResearchGraph *wk) {
 
             GFL_BitmapCopyArea(base, wk->bitmaps[i], 0, 0, 0, 0, entry->width * 8, entry->height * 8, entry->backColor);
             color = PRINT_COLOR(entry->letterColor, entry->shadowColor, entry->backColor);
-            str = GFL_MsgDataLoadStrbufNew(wk->msgData[entry->messageDataIndex], entry->stringId);
+            str = GFL_MessageDataLoadStringBufferNew(wk->msgData[entry->messageDataIndex], entry->stringId);
             GFL_TextRendererDrawToBitmapEx(wk->bitmaps[i], entry->textX, entry->textY, str, wk->font, color);
             GFL_HeapFree(str);
             GFL_BitmapFree(base);
@@ -3099,7 +3099,7 @@ static void ResearchGraph_DrawButton(ResearchGraph *wk) {
     GFL_BitmapFree(base);
 
     color = PRINT_COLOR(entry->letterColor, entry->shadowColor, entry->backColor);
-    str = GFL_MsgDataLoadStrbufNew(wk->msgData[entry->messageDataIndex], entry->stringId);
+    str = GFL_MessageDataLoadStringBufferNew(wk->msgData[entry->messageDataIndex], entry->stringId);
     GFL_TextRendererDrawToBitmapEx(wk->bitmaps[BMP_BUTTON], entry->textX, entry->textY, str, wk->font, color);
     GFL_HeapFree(str);
 }
@@ -3234,9 +3234,9 @@ static u8 ResearchGraph_ClampU8(int value) {
 static void ResearchGraph_RequestCommRestart(ResearchGraph *wk) {
     GameCommSys *comm = GSYS_GetGameCommSystem(ResearchGraph_GetGameSystem(wk));
 
-    GameCommSys_SetInResearchGraph(comm, TRUE);
-    if (GameCommSys_BootCheck(comm) == GAME_COMM_NO_INTRUDE) {
-        GameCommSys_ExitReq(comm);
+    GameCommSystem_SetInResearchGraph(comm, TRUE);
+    if (GameCommSystem_BootCheck(comm) == GAME_COMM_NO_INTRUDE) {
+        GameCommSystem_ExitRequest(comm);
     }
 }
 
@@ -3244,7 +3244,7 @@ static void ResearchGraph_RequestCommRestart(ResearchGraph *wk) {
 static BOOL ResearchGraph_RestartComm(ResearchGraph *wk) {
     GameSystem *gsys = ResearchGraph_GetGameSystem(wk);
 
-    switch (GameCommSys_BootCheck(GSYS_GetGameCommSystem(gsys))) {
+    switch (GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
     case GAME_COMM_NO_NULL:
         GSYS_TryBootGameComm(gsys);
         return TRUE;
@@ -3256,5 +3256,5 @@ static BOOL ResearchGraph_RestartComm(ResearchGraph *wk) {
 }
 
 static void ResearchGraph_EndComm(ResearchGraph *wk) {
-    GameCommSys_SetInResearchGraph(GSYS_GetGameCommSystem(ResearchGraph_GetGameSystem(wk)), FALSE);
+    GameCommSystem_SetInResearchGraph(GSYS_GetGameCommSystem(ResearchGraph_GetGameSystem(wk)), FALSE);
 }

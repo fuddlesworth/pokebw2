@@ -209,7 +209,7 @@ void PokemonTradeNegotiation_ClearOfferSlots(PokemonTradeWork *wk) {
             wk->negotiationSlot[side][i] = -1;
             wk->negotiationBox[side][i] = -1;
             if (wk->negotiationPkm[side][i] != NULL) {
-                MI_CpuFill8(wk->negotiationPkm[side][i], 0, PokeParty_GetPkmRawSize());
+                MI_CpuFill8(wk->negotiationPkm[side][i], 0, PokemonParty_GetPkmRawSize());
             }
         }
     }
@@ -250,7 +250,7 @@ void PokemonTradeNegotiation_CloseCancelMenu(PokemonTradeWork *wk, u32 showActor
 BOOL PokemonTradeNegotiation_CanConfirmOffers(PokemonTradeWork *wk) {
     BoxSaveAccessor *boxes = GameData_GetBoxSaveAccessor(wk->gameData);
     int offered = PokemonTradeNegotiation_CountOwnOffers(wk);
-    int count = PokeParty_GetPkmCount(GameData_GetParty(wk->gameData)) + howManyTotalPokesAreInBoxes(boxes);
+    int count = PokemonParty_GetPkmCount(GameData_GetParty(wk->gameData)) + howManyTotalPokesAreInBoxes(boxes);
     if (count == 2 && offered >= 1) {
         return TRUE;
     }
@@ -289,9 +289,9 @@ void PokemonTradeNegotiation_StoreRemoteOffer(PokemonTradeWork *wk, int index, P
     wk->negotiationBox[1][index] = index;
     if (wk->negotiationPkm[1][index] == NULL) {
         wk->negotiationPkm[1][index] =
-            GFL_HeapAllocate(wk->heapId, PokeParty_GetPkmRawSize(), TRUE, "pokemontrade_nego.c", 293);
+            GFL_HeapAllocate(wk->heapId, PokemonParty_GetPkmRawSize(), TRUE, "pokemontrade_nego.c", 293);
     }
-    MI_CpuCopy8(pkm, wk->negotiationPkm[1][index], PokeParty_GetPkmRawSize());
+    MI_CpuCopy8(pkm, wk->negotiationPkm[1][index], PokemonParty_GetPkmRawSize());
 }
 
 // The free place among a side's offers for a Pokémon, or -1 if it is offered already
@@ -323,9 +323,9 @@ static int PokemonTradeNegotiation_AddOffer(PokemonTradeWork *wk, int side, int 
             wk->negotiationBox[side][i] = box;
             if (wk->negotiationPkm[side][i] == NULL) {
                 wk->negotiationPkm[side][i] =
-                    GFL_HeapAllocate(wk->heapId, PokeParty_GetPkmRawSize(), TRUE, "pokemontrade_nego.c", 335);
+                    GFL_HeapAllocate(wk->heapId, PokemonParty_GetPkmRawSize(), TRUE, "pokemontrade_nego.c", 335);
             }
-            MI_CpuCopy8(pkm, wk->negotiationPkm[side][i], PokeParty_GetPkmRawSize());
+            MI_CpuCopy8(pkm, wk->negotiationPkm[side][i], PokemonParty_GetPkmRawSize());
             PokemonTradeNegotiation_ShowOfferSlotMon(wk, side, pkm);
             return i;
         }
@@ -343,23 +343,23 @@ void PokemonTradeNegotiation_RemoveOffer(PokemonTradeWork *wk, int side, int ind
 }
 
 void PokemonTradeNegotiation_RegisterIconResources(PokemonTradeWork *wk, u32 vram) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(7, wk->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(7, wk->heapId);
     u16 offset = vram == 1 ? 0x60 : 0;
-    wk->objRes[TRADE_OBJRES_PLTT_NEGOTIATION] =
-        ClActSys_LoadPlttEx(arc, PokeIcon_GetPaletteFile(), vram, offset, wk->heapId);
-    wk->objRes[TRADE_OBJRES_CELL_NEGOTIATION] =
-        ClActSys_LoadCellAnims(arc, PokeIcon_GetCellFile_Sub(), getOBJTileMapping_MainEng(), wk->heapId);
+    wk->objResource[TRADE_OBJRES_PLTT_NEGOTIATION] =
+        CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetPaletteFile(), vram, offset, wk->heapId);
+    wk->objResource[TRADE_OBJRES_CELL_NEGOTIATION] =
+        CellActorSystem_LoadCellAnims(arc, PokemonIcon_GetCellFile_Sub(), getOBJTileMapping_MainEng(), wk->heapId);
     GFL_ArcToolFree(arc);
 }
 
 void PokemonTradeNegotiation_ReleaseIconResources(PokemonTradeWork *wk) {
-    if (wk->objRes[TRADE_OBJRES_PLTT_NEGOTIATION] != 0) {
-        ClActSys_FreePltt(wk->objRes[TRADE_OBJRES_PLTT_NEGOTIATION]);
-        wk->objRes[TRADE_OBJRES_PLTT_NEGOTIATION] = 0;
+    if (wk->objResource[TRADE_OBJRES_PLTT_NEGOTIATION] != 0) {
+        CellActorSystem_FreePltt(wk->objResource[TRADE_OBJRES_PLTT_NEGOTIATION]);
+        wk->objResource[TRADE_OBJRES_PLTT_NEGOTIATION] = 0;
     }
-    if (wk->objRes[TRADE_OBJRES_CELL_NEGOTIATION] != 0) {
-        ClActSys_FreeCellAnims(wk->objRes[TRADE_OBJRES_CELL_NEGOTIATION]);
-        wk->objRes[TRADE_OBJRES_CELL_NEGOTIATION] = 0;
+    if (wk->objResource[TRADE_OBJRES_CELL_NEGOTIATION] != 0) {
+        CellActorSystem_FreeCellAnims(wk->objResource[TRADE_OBJRES_CELL_NEGOTIATION]);
+        wk->objResource[TRADE_OBJRES_CELL_NEGOTIATION] = 0;
     }
 }
 
@@ -379,7 +379,7 @@ BOOL PokemonTradeNegotiation_AddSelectedAsOffer(PokemonTradeWork *wk, int slot, 
                 return FALSE;
             }
             // The data was printed here
-            for (i = 0; i < PokeParty_GetPkmRawSize(); i++) {
+            for (i = 0; i < PokemonParty_GetPkmRawSize(); i++) {
             }
         }
     } else {
@@ -401,23 +401,23 @@ void PokemonTradeNegotiation_DrawPlayerNames(PokemonTradeWork *wk) {
     int i;
     infos[0] = wk->myInfo;
     infos[1] = wk->partnerInfo;
-    GFL_BGSysLoadNCLRDefault(getUINarcIdx(), 31, 0, 0x1a0, 0x20, wk->heapId);
+    GFL_BGSystemLoadNCLRDefault(getUINarcIdx(), 31, 0, 0x1a0, 0x20, wk->heapId);
     if (wk->headerWindow != NULL) {
-        BmpWin_Free(wk->headerWindow);
-        BmpWin_Free(wk->nameWindow);
+        BmpWindow_Free(wk->headerWindow);
+        BmpWindow_Free(wk->nameWindow);
     }
-    window = BmpWin_CreateDynamic(3, 0, 0, 32, 2, 13, FALSE);
+    window = BmpWindow_CreateDynamic(3, 0, 0, 32, 2, 13, FALSE);
     wk->headerWindow = window;
     GFL_TextRndUpdateColorIndexLUT(14, 15, 0);
     if (wk->type == TRADE_TYPE_GTS_NEGOTIATION && wk->wantedLevel[0] != -1) {
-        GFL_MsgDataLoadStrbuf(wk->msgData, PokemonTrade_Text_TradeWanted, wk->drawString);
-        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 8, 2, wk->drawString, wk->font);
-        GFL_MsgDataLoadStrbuf(wk->msgData, wk->wantedLevel[0] + PokemonTrade_Text_Any, wk->drawString);
-        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 136, 2, wk->drawString, wk->font);
+        GFL_MessageDataLoadStringBuffer(wk->msgData, PokemonTrade_Text_TradeWanted, wk->drawString);
+        GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 8, 2, wk->drawString, wk->font);
+        GFL_MessageDataLoadStringBuffer(wk->msgData, wk->wantedLevel[0] + PokemonTrade_Text_Any, wk->drawString);
+        GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 136, 2, wk->drawString, wk->font);
     }
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    window = BmpWin_CreateDynamic(3, 0, 3, 32, 8, 5, FALSE);
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    window = BmpWindow_CreateDynamic(3, 0, 3, 32, 8, 5, FALSE);
     wk->nameWindow = window;
     for (i = 0; i < 2; i++) {
         if (infos[i] != NULL) {
@@ -429,21 +429,22 @@ void PokemonTradeNegotiation_DrawPlayerNames(PokemonTradeWork *wk) {
                 msg = PokemonTrade_Text_Empty_51;
             }
             GFL_TextRndUpdateColorIndexLUT(1, 2, 0);
-            GFL_MsgDataLoadStrbuf(wk->msgData, msg, wk->drawTemplate);
+            GFL_MessageDataLoadStringBuffer(wk->msgData, msg, wk->drawTemplate);
             copyVarForText(wk->wordSet, 0, infos[i]);
-            GFL_WordSetFormatStrbuf(wk->wordSet, wk->drawString, wk->drawTemplate);
+            GFL_WordSetFormatStringBuffer(wk->wordSet, wk->drawString, wk->drawTemplate);
             x = xs[i] * 8;
-            GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), x, 2, wk->drawString, wk->font);
+            GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), x, 2, wk->drawString, wk->font);
             if (wk->type == TRADE_TYPE_GTS_NEGOTIATION && wk->wantedKind[i] != -1) {
                 GFL_TextRndUpdateColorIndexLUT(3, 4, 0);
-                GFL_MsgDataLoadStrbuf(wk->msgData, wk->wantedKind[i] + PokemonTrade_Text_AnyPokemon, wk->drawString);
-                GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), x + 4, 34, wk->drawString, wk->font);
+                GFL_MessageDataLoadStringBuffer(wk->msgData, wk->wantedKind[i] + PokemonTrade_Text_AnyPokemon,
+                                                wk->drawString);
+                GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), x + 4, 34, wk->drawString, wk->font);
             }
         }
     }
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysQueueScrLoad(3);
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemQueueScriptLoad(3);
 }
 
 void PokemonTradeNegotiation_DrawOfferStatusLabel(PokemonTradeWork *wk, int side, u32 msg, BOOL force) {
@@ -452,48 +453,48 @@ void PokemonTradeNegotiation_DrawOfferStatusLabel(PokemonTradeWork *wk, int side
     if (force ||
         (wk->statusLabels[side] != TRADE_STATUS_DRAWN && wk->showStatusLabels && PokemonTrade_IsNegotiationType(wk))) {
         if (wk->sideWindows[side] != NULL) {
-            BmpWin_Free(wk->sideWindows[side]);
+            BmpWindow_Free(wk->sideWindows[side]);
         }
-        wk->sideWindows[side] = BmpWin_CreateDynamic(3, xs[side], 16, 12, 2, 5, FALSE);
+        wk->sideWindows[side] = BmpWindow_CreateDynamic(3, xs[side], 16, 12, 2, 5, FALSE);
         window = wk->sideWindows[side];
         GFL_TextRndUpdateColorIndexLUT(5, 6, 0);
         msg += 115;
-        GFL_MsgDataLoadStrbuf(wk->msgData, msg, wk->drawString);
-        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, wk->drawString, wk->font);
-        BmpWin_FlushChar(window);
-        BmpWin_FlushMap(window);
-        GFL_BGSysQueueScrLoad(3);
+        GFL_MessageDataLoadStringBuffer(wk->msgData, msg, wk->drawString);
+        GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 0, wk->drawString, wk->font);
+        BmpWindow_FlushChar(window);
+        BmpWindow_FlushMap(window);
+        GFL_BGSystemQueueScriptLoad(3);
         wk->statusLabels[side] = TRADE_STATUS_DRAWN;
     }
 }
 
 void PokemonTradeNegotiation_DeleteHeaderWindows(PokemonTradeWork *wk) {
     if (wk->sideWindows[0] != NULL) {
-        BmpWin_ClearScreen(wk->sideWindows[0]);
-        BmpWin_Free(wk->sideWindows[0]);
+        BmpWindow_ClearScreen(wk->sideWindows[0]);
+        BmpWindow_Free(wk->sideWindows[0]);
         wk->sideWindows[0] = NULL;
     }
     if (wk->sideWindows[1] != NULL) {
-        BmpWin_ClearScreen(wk->sideWindows[1]);
-        BmpWin_Free(wk->sideWindows[1]);
+        BmpWindow_ClearScreen(wk->sideWindows[1]);
+        BmpWindow_Free(wk->sideWindows[1]);
         wk->sideWindows[1] = NULL;
     }
     if (wk->headerWindow != NULL) {
-        BmpWin_ClearScreen(wk->headerWindow);
-        BmpWin_Free(wk->headerWindow);
+        BmpWindow_ClearScreen(wk->headerWindow);
+        BmpWindow_Free(wk->headerWindow);
         wk->headerWindow = NULL;
     }
     if (wk->nameWindow != NULL) {
-        BmpWin_ClearScreen(wk->nameWindow);
-        BmpWin_Free(wk->nameWindow);
+        BmpWindow_ClearScreen(wk->nameWindow);
+        BmpWindow_Free(wk->nameWindow);
         wk->nameWindow = NULL;
     }
-    GFL_BGSysQueueScrLoad(3);
+    GFL_BGSystemQueueScriptLoad(3);
 }
 
 static void PokemonTradeNegotiation_StepQuitMenuChoice(PokemonTradeWork *wk) {
     if (AppTaskMenu_IsFlashFinished(wk->menu)) {
-        u8 choice = AppTaskMenu_GetCursorPos(wk->menu);
+        u8 choice = AppTaskMenu_GetCursorPosition(wk->menu);
         PokemonTradeSave_CloseTaskMenu(wk);
         PokemonTradeSave_CloseMessageWindowClear(wk);
         wk->menu = NULL;
@@ -544,7 +545,7 @@ static void PokemonTradeNegotiation_StepSendSync25(PokemonTradeWork *wk) {
 static void PokemonTradeNegotiation_StepWaitKeyAfterReplies(PokemonTradeWork *wk) {
     NetHandle_GetOwn();
     if (PokemonTradeSave_IsMessagePrintDone(wk) && (PokemonTrade_GetPressedKeys() || PokemonTrade_GetTouched())) {
-        GFL_MsgDataLoadStrbuf(wk->msgData, PokemonTrade_Text_AwaitingFriendsDecisionPlease, wk->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(wk->msgData, PokemonTrade_Text_AwaitingFriendsDecisionPlease, wk->stringBuffer);
         PokemonTradeSave_OpenMessageWindowTop(wk);
         PokemonTradeSave_ShowTimeIcon(wk);
         PokemonTrade_SetState(wk, PokemonTradeNegotiation_StepSendSync25);
@@ -592,7 +593,7 @@ static void PokemonTradeNegotiation_StepResolveReplies(PokemonTradeWork *wk) {
     } else if (mine == TRADE_SELECT_NEGOTIATION_CANCEL) {
         msg = PokemonTrade_Text_TradeCanceledPleaseReselect;
     }
-    GFL_MsgDataLoadStrbuf(wk->msgData, msg, wk->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(wk->msgData, msg, wk->stringBuffer);
     PokemonTradeSave_OpenMessageWindowTop(wk);
     wk->command[0] = TRADE_SELECT_NONE;
     wk->command[1] = TRADE_SELECT_NONE;
@@ -655,7 +656,7 @@ static void PokemonTradeNegotiation_StepWaitCancelSync(PokemonTradeWork *wk) {
 
 static void PokemonTradeNegotiation_StepShowWaitMessageA(PokemonTradeWork *wk) {
     PokemonTrade_SetSyncRange(NetHandle_GetOwn(), 0x1e, wk);
-    GFL_MsgDataLoadStrbuf(wk->msgData, PokemonTrade_Text_AwaitingFriendsDecisionPlease, wk->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(wk->msgData, PokemonTrade_Text_AwaitingFriendsDecisionPlease, wk->stringBuffer);
     PokemonTradeSave_OpenMessageWindowTop(wk);
     PokemonTradeSave_ShowTimeIcon(wk);
     wk->waitTimer = 120;
@@ -664,7 +665,7 @@ static void PokemonTradeNegotiation_StepShowWaitMessageA(PokemonTradeWork *wk) {
 
 static void PokemonTradeNegotiation_StepShowWaitMessageB(PokemonTradeWork *wk) {
     PokemonTrade_SetSyncRange(NetHandle_GetOwn(), 0x1e, wk);
-    GFL_MsgDataLoadStrbuf(wk->msgData, PokemonTrade_Text_AwaitingFriendsDecisionPlease, wk->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(wk->msgData, PokemonTrade_Text_AwaitingFriendsDecisionPlease, wk->stringBuffer);
     PokemonTradeSave_OpenMessageWindowTop(wk);
     PokemonTradeSave_ShowTimeIcon(wk);
     wk->waitTimer = 120;
@@ -673,7 +674,7 @@ static void PokemonTradeNegotiation_StepShowWaitMessageB(PokemonTradeWork *wk) {
 
 static void PokemonTradeNegotiation_StepConfirmMenuChoice(PokemonTradeWork *wk) {
     if (AppTaskMenu_IsFlashFinished(wk->menu)) {
-        u8 choice = AppTaskMenu_GetCursorPos(wk->menu);
+        u8 choice = AppTaskMenu_GetCursorPosition(wk->menu);
         PokemonTradeSave_CloseTaskMenu(wk);
         PokemonTradeSave_CloseMessageWindowClear(wk);
         wk->menu = NULL;
@@ -692,7 +693,7 @@ static void PokemonTradeNegotiation_StepOpenConfirmMenu(PokemonTradeWork *wk) {
     if (PokemonTradeSave_IsMessagePrintDone(wk)) {
         u32 items[] = { PokemonTrade_Text_Trade, PokemonTrade_Text_Cancel };
         PokemonTradeSave_OpenTaskMenu(wk, items, NELEMS(items));
-        GFL_BGSysSetEnabledBGsA(0x1f);
+        GFL_BGSystemSetEnabledBGsA(0x1f);
         TouchBar_SetIconVisible(wk->touchBar, TOUCHBAR_ICON_RETURN, FALSE);
         PokemonTrade_SetState(wk, PokemonTradeNegotiation_StepConfirmMenuChoice);
     }
@@ -713,11 +714,11 @@ static void PokemonTradeNegotiation_StepResolveConfirm(PokemonTradeWork *wk) {
     PokemonTradeNegotiation_CloseCancelMenu(wk, 0, 0);
     if (wk->command[myId] == TRADE_SELECT_NEGOTIATION_CHOOSE &&
         wk->command[otherId] == TRADE_SELECT_NEGOTIATION_CHOOSE) {
-        GFL_MsgDataLoadStrbuf(wk->msgData, PokemonTrade_Text_OkTrade, wk->stringBufferTemplate);
+        GFL_MessageDataLoadStringBuffer(wk->msgData, PokemonTrade_Text_OkTrade, wk->stringBufferTemplate);
         for (i = 0; i < 2; i++) {
-            loadPokemonNicknameToStrbuf(wk->wordSet, i, PokemonTrade_GetPkm(wk, i));
+            loadPokemonNicknameToStringBuffer(wk->wordSet, i, PokemonTrade_GetPkm(wk, i));
         }
-        GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, wk->stringBufferTemplate);
+        GFL_WordSetFormatStringBuffer(wk->wordSet, wk->stringBuffer, wk->stringBufferTemplate);
         PokemonTradeSave_OpenMessageWindowTop(wk);
         PokemonTrade_SetState(wk, PokemonTradeNegotiation_StepOpenConfirmMenu);
         return;
@@ -739,7 +740,7 @@ static void PokemonTradeNegotiation_StepResolveConfirm(PokemonTradeWork *wk) {
             return;
         }
     }
-    GFL_MsgDataLoadStrbuf(wk->msgData, msg, wk->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(wk->msgData, msg, wk->stringBuffer);
     PokemonTradeSave_OpenMessageWindowTop(wk);
     wk->command[0] = TRADE_SELECT_NONE;
     wk->command[1] = TRADE_SELECT_NONE;
@@ -758,7 +759,7 @@ static void PokemonTradeNegotiation_StepSendConfirm(PokemonTradeWork *wk) {
 }
 
 static void PokemonTradeNegotiation_StepBeginConfirm(PokemonTradeWork *wk) {
-    GFL_MsgDataLoadStrbuf(wk->msgData, PokemonTrade_Text_AwaitingFriendsDecisionPlease, wk->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(wk->msgData, PokemonTrade_Text_AwaitingFriendsDecisionPlease, wk->stringBuffer);
     PokemonTradeSave_OpenMessageWindowTop(wk);
     PokemonTradeSave_ShowTimeIcon(wk);
     wk->waitTimer = 120;
@@ -769,7 +770,7 @@ static void PokemonTradeNegotiation_StepBeginConfirm(PokemonTradeWork *wk) {
         wk->command[1] = TRADE_SELECT_NEGOTIATION_CHOOSE;
         pkm = wk->negotiationPkm[0][0];
         PokemonTrade_SetSideMon(wk, 1, pkm);
-        size = PokeParty_GetPkmRawSize();
+        size = PokemonParty_GetPkmRawSize();
         MI_CpuCopy8(pkm, PokemonTrade_GetPkm(wk, 1), size);
         PokemonTrade_SetState(wk, PokemonTradeNegotiation_StepResolveConfirm);
     } else {
@@ -822,15 +823,15 @@ static BOOL PokemonTradeNegotiation_PollOfferCursorKeys(PokemonTradeWork *wk) {
 static void PokemonTradeNegotiation_StepReturnFromSummary(PokemonTradeWork *wk) {
     if (GFL_WipeIsFinished()) {
         ArcTool *arc;
-        GFL_BGSysSetBGEnabled(3, FALSE);
+        GFL_BGSystemSetBGEnabled(3, FALSE);
         PokemonTrade2D_UpdateOfferIconHighlight(wk, -1, -1);
         PokemonTradeSave_CloseSummaryPage(wk, 0);
-        arc = GFL_ArcSysCreateFileHandle(ARCID_POKEMONTRADE, wk->heapId);
+        arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEMONTRADE, wk->heapId);
         // The library takes the palette offset as a u16, which the prototype doesn't say
         GFL_G2DIOLoadNSCRSync(arc, 11, 2, 0, (u16)wk->bg2Chars, 0, FALSE, wk->heapId);
         GFL_ArcToolFree(arc);
         PokemonTrade3D_AddUnitAndInit(wk, 0);
-        GFL_BGSysQueueScrLoad(3);
+        GFL_BGSystemQueueScriptLoad(3);
         wk->inSummary = 0;
         if (PokemonTrade_IsMonValid((u8 *)PokemonTrade_GetPkm(wk, 1))) {
             PokemonTrade_SetSideMon(wk, 1, PokemonTrade_GetPkm(wk, 1));
@@ -858,7 +859,7 @@ static void PokemonTradeNegotiation_StepWaitSelectionDelay(PokemonTradeWork *wk)
 
 static void PokemonTradeNegotiation_StepBrowseOffers(PokemonTradeWork *wk) {
     int index;
-    GFL_BGSysSetBGEnabled(3, TRUE);
+    GFL_BGSystemSetBGEnabled(3, TRUE);
     if (!GFL_WipeIsFinished()) {
         return;
     }
@@ -877,7 +878,7 @@ static void PokemonTradeNegotiation_StepBrowseOffers(PokemonTradeWork *wk) {
         wk->cursor = index;
         PokemonTrade2D_MovePickedIconActor(wk, -1);
         PokemonTradeNegotiation_ShowOfferSummary(wk, wk->cursor);
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         wk->timer = 0;
         PokemonTrade_SetState(wk, PokemonTradeNegotiation_StepWaitSelectionDelay);
         return;
@@ -885,13 +886,13 @@ static void PokemonTradeNegotiation_StepBrowseOffers(PokemonTradeWork *wk) {
     if (GCTX_HIDIsUsingTouch() && PokemonTrade_GetPressedKeys()) {
         GCTX_HIDSetUsingTouch(FALSE);
         PokemonTrade2D_MovePickedIconActor(wk, wk->cursor);
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         wk->timer = 0;
         PokemonTrade_SetState(wk, PokemonTradeNegotiation_StepWaitSelectionDelay);
         return;
     }
     if (PokemonTradeNegotiation_PollOfferCursorKeys(wk)) {
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         PokemonTrade2D_MovePickedIconActor(wk, wk->cursor);
         PokemonTradeNegotiation_ShowOfferSummary(wk, wk->cursor);
         wk->timer = 0;
@@ -906,7 +907,7 @@ static void PokemonTradeNegotiation_StepOpenSummaryFromBrowse(PokemonTradeWork *
         int side = index / 3;
         PartyPkm *pkm = wk->negotiationPkm[1 - side][slot];
         wk->inSummary = 1;
-        if (pkm != NULL && PokeParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL)) {
+        if (pkm != NULL && PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL)) {
             PokemonTradeSave_OpenSummaryScreen(wk, pkm);
             PokemonTrade2D_UpdateOfferIconHighlight(wk, side, slot);
         }
@@ -920,7 +921,7 @@ static void PokemonTradeNegotiation_StepOpenSummaryFromBrowse(PokemonTradeWork *
 
 static void PokemonTradeNegotiation_StepOfferActionChoice(PokemonTradeWork *wk) {
     if (AppTaskMenu_IsFlashFinished(wk->menu)) {
-        u8 choice = AppTaskMenu_GetCursorPos(wk->menu);
+        u8 choice = AppTaskMenu_GetCursorPosition(wk->menu);
         PokemonTradeSave_CloseTaskMenu(wk);
         PokemonTradeSave_CloseMessageWindowClear(wk);
         wk->menu = NULL;
@@ -952,8 +953,8 @@ static void PokemonTradeNegotiation_StepOpenOfferActionMenu(PokemonTradeWork *wk
 
 static void PokemonTradeNegotiation_StepSendOfferMon(PokemonTradeWork *wk) {
     if (wk->awaitingMonAck != 1) {
-        if (!PokemonTrade_IsNetwork(wk) ||
-            GFL_NetSendCommand(NetHandle_GetOwn(), TRADE_NET_COMMAND_MON, PokeParty_GetPkmRawSize(), wk->recvPkm[2])) {
+        if (!PokemonTrade_IsNetwork(wk) || GFL_NetSendCommand(NetHandle_GetOwn(), TRADE_NET_COMMAND_MON,
+                                                              PokemonParty_GetPkmRawSize(), wk->recvPkm[2])) {
             wk->awaitingMonAck = 1;
             PokemonTrade_SetState(wk, PokemonTradeNegotiation_StepOpenOfferActionMenu);
         }
@@ -967,7 +968,8 @@ static void PokemonTradeNegotiation_StepSendOfferIndex(PokemonTradeWork *wk) {
 #ifdef BUGFIX
         if (!GFL_NetSendCommand(NetHandle_GetOwn(), TRADE_NET_COMMAND_IN_PARTY, sizeof(inParty), &inParty)) {
 #else
-        if (!GFL_NetSendCommand(NetHandle_GetOwn(), TRADE_NET_COMMAND_IN_PARTY, PokeParty_GetPkmRawSize(), &inParty)) {
+        if (!GFL_NetSendCommand(NetHandle_GetOwn(), TRADE_NET_COMMAND_IN_PARTY, PokemonParty_GetPkmRawSize(),
+                                &inParty)) {
 #endif
             return;
         }
@@ -983,15 +985,15 @@ static BOOL PokemonTradeNegotiation_TrySelectOffer(PokemonTradeWork *wk, int ind
         if (wk->negotiationSlot[1 - side][slot] != -1) {
             PartyPkm *pkm = wk->negotiationPkm[1 - side][slot];
             u32 value = wk->negotiationInParty[1 - side][slot];
-            if (pkm != NULL && PokeParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL)) {
+            if (pkm != NULL && PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL)) {
                 wk->cursor = index;
-                GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE1);
                 TouchBar_SetIconVisible(wk->touchBar, TOUCHBAR_ICON_RETURN, FALSE);
                 if (side != 0) {
                     PokemonTrade_SetState(wk, PokemonTradeNegotiation_StepOpenQuitMenu);
                 } else {
                     PokemonTrade_SetSideMon(wk, side, pkm);
-                    MI_CpuCopy8(pkm, wk->recvPkm[2], PokeParty_GetPkmRawSize());
+                    MI_CpuCopy8(pkm, wk->recvPkm[2], PokemonParty_GetPkmRawSize());
                     PokemonTrade_SetSideValue(wk, 0, value);
                     PokemonTrade_SetState(wk, PokemonTradeNegotiation_StepSendOfferIndex);
                 }
@@ -1007,7 +1009,7 @@ static void PokemonTradeNegotiation_StepRebuildSceneAfterWipe(PokemonTradeWork *
         PokemonTrade_DeleteAllResources(wk);
         PokemonTrade2D_SetDisplayConfig(0);
         PokemonTrade2D_SetupSubBgs(wk);
-        wk->clactUnit = ClActUnit_Create(340, 0, wk->heapId);
+        wk->clactUnit = CellActorUnit_Create(340, 0, wk->heapId);
         PokemonTradeSave_CreateMessageResources(wk);
         PokemonTrade2D_RegisterIconSpriteResources(wk);
         PokemonTrade2D_CreateBoxIconActors(wk);
@@ -1015,8 +1017,8 @@ static void PokemonTradeNegotiation_StepRebuildSceneAfterWipe(PokemonTradeWork *
         PokemonTrade2D_CreateFontResource(wk);
         PokemonTrade2D_LoadMainGfxAndMessageWindow(wk);
         PokemonTrade3D_AddUnitAndInit(wk, 0);
-        GFL_BGSysSetEnabledBGsA(0x1f);
-        GFL_BGSysSetEnabledBGsB(0x1e);
+        GFL_BGSystemSetEnabledBGsA(0x1f);
+        GFL_BGSystemSetEnabledBGsB(0x1e);
         PokemonTrade_CreateTouchBar(wk);
         GFL_NetSetIconScreen(FALSE, wk->heapId);
         GXS_SetVisibleWnd(GX_WNDMASK_NONE);
@@ -1040,7 +1042,7 @@ static void PokemonTradeNegotiation_StepSendDeclineConfirm(PokemonTradeWork *wk)
 }
 
 static void PokemonTradeNegotiation_StepBeginDeclineConfirm(PokemonTradeWork *wk) {
-    GFL_MsgDataLoadStrbuf(wk->msgData, PokemonTrade_Text_AwaitingFriendsDecisionPlease, wk->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(wk->msgData, PokemonTrade_Text_AwaitingFriendsDecisionPlease, wk->stringBuffer);
     PokemonTradeSave_OpenMessageWindowTop(wk);
     PokemonTradeSave_ShowTimeIcon(wk);
     wk->waitTimer = 120;
@@ -1049,7 +1051,7 @@ static void PokemonTradeNegotiation_StepBeginDeclineConfirm(PokemonTradeWork *wk
 
 static void PokemonTradeNegotiation_StepDeclineMenuChoice(PokemonTradeWork *wk) {
     if (AppTaskMenu_IsFlashFinished(wk->menu)) {
-        u8 choice = AppTaskMenu_GetCursorPos(wk->menu);
+        u8 choice = AppTaskMenu_GetCursorPosition(wk->menu);
         PokemonTradeSave_CloseTaskMenu(wk);
         PokemonTradeSave_CloseMessageWindowClear(wk);
         wk->menu = NULL;
@@ -1076,7 +1078,7 @@ static void PokemonTradeNegotiation_StepBrowseOffersMain(PokemonTradeWork *wk) {
     int index;
     TouchBar_Main(wk->touchBar);
     if (TouchBar_GetDecided(wk->touchBar) == TOUCHBAR_ICON_RETURN) {
-        GFL_MsgDataLoadStrbuf(wk->msgData, PokemonTrade_Text_WillReselectPokemonWant, wk->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(wk->msgData, PokemonTrade_Text_WillReselectPokemonWant, wk->stringBuffer);
         PokemonTradeSave_OpenMessageWindowTop(wk);
         TouchBar_SetIconActive(wk->touchBar, TOUCHBAR_ICON_RETURN, FALSE);
         PokemonTrade_UpdatePickedIcon(wk);
@@ -1089,7 +1091,7 @@ static void PokemonTradeNegotiation_StepBrowseOffersMain(PokemonTradeWork *wk) {
     index = GFL_HIDGetTouchPressedRect(sNegotiationPkmRects);
     if (index != TOUCH_RECT_NONE) {
         GCTX_HIDSetUsingTouch(TRUE);
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         PokemonTrade2D_MovePickedIconActor(wk, -1);
         if (PokemonTradeNegotiation_TrySelectOffer(wk, index)) {
             return;
@@ -1101,7 +1103,7 @@ static void PokemonTradeNegotiation_StepBrowseOffersMain(PokemonTradeWork *wk) {
             wk->cursor = 0;
         }
         PokemonTrade2D_MovePickedIconActor(wk, wk->cursor);
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return;
     }
     if (PokemonTrade_GetPressedKeys() == PAD_BUTTON_A && PokemonTradeNegotiation_TrySelectOffer(wk, wk->cursor)) {
@@ -1109,7 +1111,7 @@ static void PokemonTradeNegotiation_StepBrowseOffersMain(PokemonTradeWork *wk) {
     }
     if (PokemonTradeNegotiation_PollOfferCursorKeys(wk)) {
         PokemonTrade2D_MovePickedIconActor(wk, wk->cursor);
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
     }
 }
 
@@ -1128,7 +1130,7 @@ static void PokemonTradeNegotiation_StepWaitInputAfterMessage(PokemonTradeWork *
 }
 
 static void PokemonTradeNegotiation_StepShowNoOfferMessage(PokemonTradeWork *wk) {
-    GFL_MsgDataLoadStrbuf(wk->msgData, PokemonTrade_Text_PleaseSelectPokemonOut, wk->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(wk->msgData, PokemonTrade_Text_PleaseSelectPokemonOut, wk->stringBuffer);
     PokemonTradeSave_OpenMessageWindowTop(wk);
     wk->waitTimer = 120;
     PokemonTrade_SetState(wk, PokemonTradeNegotiation_StepWaitInputAfterMessage);
@@ -1141,9 +1143,9 @@ static void PokemonTradeNegotiation_SetupWindowRegsOffers(PokemonTradeWork *wk) 
     G2S_SetWnd0Position(128, 0, 255, 169);
     G2S_SetWndOutsidePlane(0x1f, FALSE);
     GXS_SetVisibleWnd(GX_WNDMASK_W0);
-    GFL_BGSysSetBGEnabled(3, TRUE);
-    GFL_BGSysSetBGEnabled(5, TRUE);
-    GFL_BGSysSetBGEnabled(4, TRUE);
+    GFL_BGSystemSetBGEnabled(3, TRUE);
+    GFL_BGSystemSetBGEnabled(5, TRUE);
+    GFL_BGSystemSetBGEnabled(4, TRUE);
 }
 
 static void PokemonTradeNegotiation_StepWaitWipeBrowse(PokemonTradeWork *wk) {
@@ -1172,8 +1174,8 @@ static void PokemonTradeNegotiation_StepBuildBrowseScene(PokemonTradeWork *wk) {
     PokemonTradeNegotiation_DeleteHeaderWindows(wk);
     PokemonTrade2D_DeleteAllBoxIcons(wk);
     PokemonTradeNegotiation_RegisterIconResources(wk, 1);
-    GFL_BGSysFillScrAsync(6, 0);
-    ClActor_SetVisible(wk->actors[2], FALSE);
+    GFL_BGSystemFillScriptAsync(6, 0);
+    CellActor_SetVisible(wk->actors[2], FALSE);
     TouchBar_SetIconVisible(wk->touchBar, TOUCHBAR_ICON_RETURN, TRUE);
     TouchBar_SetIconActive(wk->touchBar, TOUCHBAR_ICON_RETURN, FALSE);
     PokemonTradeSave_DrawOfferListWindows(wk, 6);
@@ -1232,7 +1234,7 @@ static void PokemonTradeNegotiation_StepWaitReadySync(PokemonTradeWork *wk) {
         } else {
             msg = PokemonTrade_Text_OtherTrainerHasPokemon;
         }
-        GFL_MsgDataLoadStrbuf(wk->msgData, msg, wk->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(wk->msgData, msg, wk->stringBuffer);
         PokemonTradeSave_OpenMessageWindowTop(wk);
         wk->waitTimer = 120;
         wk->timer = 0;
@@ -1277,21 +1279,21 @@ static void PokemonTradeNegotiation_StepPollMonCheck(PokemonTradeWork *wk) {
                 if (PokemonTrade_IsMonValid((u8 *)wk->negotiationPkm[1][i])) {
                     PartyPkm *pkm = wk->negotiationPkm[1][i];
                     if (NHttpRap_GetCheckResult(response, count)) {
-                        u32 item = PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
+                        u32 item = PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
                         MsgData *msgData =
-                            GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, wk->heapId);
-                        StrBuf *name = GFL_MsgDataLoadStrbufNew(msgData, MESSAGE_INVALID_PKM_TRAINER);
-                        GFL_MsgDataFree(msgData);
+                            GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, wk->heapId);
+                        StrBuf *name = GFL_MessageDataLoadStringBufferNew(msgData, MESSAGE_INVALID_PKM_TRAINER);
+                        GFL_MessageDataFree(msgData);
                         if (PML_ItemIsMail(item)) {
                             MailData *mail = CreateMailData(wk->heapId);
-                            PokeParty_GetParam(pkm, PKM_PARAM_MAIL, mail);
-                            MailData_SetTrainerName(mail, GFL_StrBufGetStringPtr(name));
-                            PokeParty_SetParam(pkm, PKM_PARAM_MAIL, (u32)mail);
+                            PokemonParty_GetParam(pkm, PKM_PARAM_MAIL, mail);
+                            MailData_SetTrainerName(mail, GFL_StringBufGetStringPtr(name));
+                            PokemonParty_SetParam(pkm, PKM_PARAM_MAIL, (u32)mail);
                             GFL_HeapFree(mail);
                         }
                         setNicknameToNick(pkm);
-                        PokeParty_SetParam(pkm, PKM_PARAM_OT_NAME_RAW, (u32)GFL_StrBufGetStringPtr(name));
-                        GFL_StrBufFree(name);
+                        PokemonParty_SetParam(pkm, PKM_PARAM_OT_NAME_RAW, (u32)GFL_StringBufGetStringPtr(name));
+                        GFL_StringBufFree(name);
                     }
                     count++;
                 }
@@ -1345,10 +1347,10 @@ static void PokemonTradeNegotiation_StepStartMonCheck(PokemonTradeWork *wk) {
             count++;
         }
     }
-    NHttpRap_BeginPost(wk->http, wk->heapId, PokeParty_GetPkmRawSize() * count, 2);
+    NHttpRap_BeginPost(wk->http, wk->heapId, PokemonParty_GetPkmRawSize() * count, 2);
     for (i = 0; i < 3; i++) {
         if (PokemonTrade_IsMonValid((u8 *)wk->negotiationPkm[1][i])) {
-            NHttpRap_AddPostData(wk->http, wk->negotiationPkm[1][i], PokeParty_GetPkmRawSize());
+            NHttpRap_AddPostData(wk->http, wk->negotiationPkm[1][i], PokemonParty_GetPkmRawSize());
         }
     }
     NHttpRap_SendValidate(wk->http);
@@ -1359,7 +1361,7 @@ static void PokemonTradeNegotiation_StepStartMonCheck(PokemonTradeWork *wk) {
 static void PokemonTradeNegotiation_StepRetryMonCheck(PokemonTradeWork *wk) {
     if (GFL_WipeIsFinished()) {
         PokemonTrade2D_DeleteAllBoxIcons(wk);
-        GFL_BGSysSetEnabledBGsB(4);
+        GFL_BGSystemSetEnabledBGsB(4);
         killBrightnessEitherEngine(4);
         wk->checkCount++;
         if (wk->checkCount >= 3) {
@@ -1416,7 +1418,7 @@ static void PokemonTradeNegotiation_StepResolveFinalAgree(PokemonTradeWork *wk) 
     } else if (wk->command[myId] == TRADE_SELECT_END) {
         msg = PokemonTrade_Text_OtherTrainerApparentlyWants;
     }
-    GFL_MsgDataLoadStrbuf(wk->msgData, msg, wk->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(wk->msgData, msg, wk->stringBuffer);
     PokemonTradeSave_OpenMessageWindowTop(wk);
     wk->command[0] = TRADE_SELECT_NONE;
     wk->command[1] = TRADE_SELECT_NONE;
@@ -1462,7 +1464,7 @@ static void PokemonTradeNegotiation_StepWaitMessageThenContinue(PokemonTradeWork
 }
 
 static void PokemonTradeNegotiation_StepBeginFinalReady(PokemonTradeWork *wk) {
-    GFL_MsgDataLoadStrbuf(wk->msgData, PokemonTrade_Text_AwaitingFriendsDecisionPlease, wk->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(wk->msgData, PokemonTrade_Text_AwaitingFriendsDecisionPlease, wk->stringBuffer);
     PokemonTradeSave_OpenMessageWindowTop(wk);
     PokemonTradeSave_ShowTimeIcon(wk);
     wk->waitTimer = 120;
@@ -1471,7 +1473,7 @@ static void PokemonTradeNegotiation_StepBeginFinalReady(PokemonTradeWork *wk) {
 
 static void PokemonTradeNegotiation_StepFinalAgreeMenuChoice(PokemonTradeWork *wk) {
     if (AppTaskMenu_IsFlashFinished(wk->menu)) {
-        u8 choice = AppTaskMenu_GetCursorPos(wk->menu);
+        u8 choice = AppTaskMenu_GetCursorPosition(wk->menu);
         PokemonTradeSave_CloseTaskMenu(wk);
         PokemonTradeSave_CloseMessageWindowClear(wk);
         wk->menu = NULL;
@@ -1495,14 +1497,14 @@ static void PokemonTradeNegotiation_StepOpenFinalAgreeMenu(PokemonTradeWork *wk)
 static void PokemonTradeNegotiation_StepWaitFinalMessage(PokemonTradeWork *wk) {
     PokemonTrade_GetMyNetId();
     if (PokemonTradeSave_IsMessagePrintDone(wk) && PokemonTrade_TickWifiTimer(wk)) {
-        GFL_MsgDataLoadStrbuf(wk->msgData, PokemonTrade_Text_OkSelectOneEach, wk->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(wk->msgData, PokemonTrade_Text_OkSelectOneEach, wk->stringBuffer);
         PokemonTradeSave_OpenMessageWindowTop(wk);
         PokemonTrade_SetState(wk, PokemonTradeNegotiation_StepOpenFinalAgreeMenu);
     }
 }
 
 static void PokemonTradeNegotiation_StepBeginFinalWait(PokemonTradeWork *wk) {
-    GFL_MsgDataLoadStrbuf(wk->msgData, PokemonTrade_Text_AwaitingFriendsDecisionPlease, wk->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(wk->msgData, PokemonTrade_Text_AwaitingFriendsDecisionPlease, wk->stringBuffer);
     PokemonTradeSave_OpenMessageWindowTop(wk);
     PokemonTradeSave_ShowTimeIcon(wk);
     wk->waitTimer = 120;
@@ -1511,7 +1513,7 @@ static void PokemonTradeNegotiation_StepBeginFinalWait(PokemonTradeWork *wk) {
 
 static void PokemonTradeNegotiation_StepCancelMenuChoice(PokemonTradeWork *wk) {
     if (AppTaskMenu_IsFlashFinished(wk->menu)) {
-        u8 choice = AppTaskMenu_GetCursorPos(wk->menu);
+        u8 choice = AppTaskMenu_GetCursorPosition(wk->menu);
         PokemonTradeSave_CloseTaskMenu(wk);
         PokemonTradeSave_CloseMessageWindowClear(wk);
         wk->menu = NULL;
@@ -1533,7 +1535,7 @@ static void PokemonTradeNegotiation_StepOpenCancelMenu(PokemonTradeWork *wk) {
 }
 
 void PokemonTradeNegotiation_StepShowCancelMessage(PokemonTradeWork *wk) {
-    GFL_MsgDataLoadStrbuf(wk->msgData, PokemonTrade_Text_OkSelection, wk->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(wk->msgData, PokemonTrade_Text_OkSelection, wk->stringBuffer);
     PokemonTradeSave_OpenMessageWindowTop(wk);
     TouchBar_SetIconActive(wk->touchBar, TOUCHBAR_ICON_RETURN, FALSE);
     PokemonTrade_SetState(wk, PokemonTradeNegotiation_StepOpenCancelMenu);
@@ -1656,8 +1658,8 @@ void PokemonTradeNegotiation_FlashMarker(PokemonTradeWork *wk, u32 index, int si
     if (PokemonTrade_IsNegotiationType(wk)) {
         PokemonTrade2D_CreateMarkerButtonActor(wk, index, side);
         wk->stampTimers[side] = 60;
-        if (!GFL_SndIsPlaying(SEQ_SE_SELECT3)) {
-            GFL_SndSEPlay(SEQ_SE_SELECT3);
+        if (!GFL_SoundIsPlaying(SEQ_SE_SELECT3)) {
+            GFL_SoundSEPlay(SEQ_SE_SELECT3);
         }
     }
 }
@@ -1686,7 +1688,7 @@ void PokemonTradeNegotiation_ShowOfferSlotMon(PokemonTradeWork *wk, int side, Pa
     }
     PokemonTrade2D_LoadMonPalette(wk, side, pkm);
     PokemonTradeSave_DrawPartnerOfferCard(wk, side, pkm);
-    GFL_BGSysQueueScrLoad(1);
+    GFL_BGSystemQueueScriptLoad(1);
     PokemonTrade3D_AddPokemonMultiCellSpriteFlipped(wk, side, 1 - side, pkm, 1 - side, 1);
 }
 
@@ -1698,8 +1700,8 @@ void PokemonTradeNegotiation_TickOfferSlotTimers(PokemonTradeWork *wk) {
             PokemonTrade2D_SetOfferIconsVisible(wk, i, FALSE);
             if (wk->offerCardTimers[i] == 0) {
                 PokemonTradeSave_DeletePartnerOfferCard(wk, i);
-                GFL_BGSysFillScrArea(1, 0, i * 16, 0, 16, 24, 16);
-                GFL_BGSysQueueScrLoad(1);
+                GFL_BGSystemFillScriptArea(1, 0, i * 16, 0, 16, 24, 16);
+                GFL_BGSystemQueueScriptLoad(1);
                 PokemonTrade3D_DeleteMultiCellSpriteSlot(wk, i);
                 PokemonTrade2D_SetOfferIconsVisible(wk, i, TRUE);
             }
@@ -1712,8 +1714,8 @@ static BOOL PokemonTradeNegotiation_SendOfferMon(PokemonTradeWork *wk, PartyPkm 
     if (wk->awaitingMonAck) {
         return FALSE;
     }
-    MI_CpuCopy8(pkm, wk->recvPkm[2], PokeParty_GetPkmRawSize());
-    if (!GFL_NetSendCommandToMachine(handle, 0xff, command, PokeParty_GetPkmRawSize(), wk->recvPkm[2], 0, FALSE,
+    MI_CpuCopy8(pkm, wk->recvPkm[2], PokemonParty_GetPkmRawSize());
+    if (!GFL_NetSendCommandToMachine(handle, 0xff, command, PokemonParty_GetPkmRawSize(), wk->recvPkm[2], 0, FALSE,
                                      TRUE)) {
         return FALSE;
     }

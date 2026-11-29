@@ -49,7 +49,7 @@ CodeInputDisplay_AddButtonText kind:function(thumb,size=0xd0) addr:0x021b9254
 CodeInputDisplay_CreateMessageWindow kind:function(thumb,size=0x52) addr:0x021b9324
 CodeInputDisplay_DrawMessage kind:function(thumb,size=0x98) addr:0x021b9378
 CodeInputDisplay_DrawErrorMessage kind:function(thumb,size=0x1a) addr:0x021b9410
-CODEIN_PROC_FUNCTIONS kind:data(any) addr:0x021b942c ambiguous
+CODE_INPUT_PROC_FUNCTIONS kind:data(any) addr:0x021b942c ambiguous
 data_ov205_021b93f8 kind:data(any) addr:0x021b9438
 data_ov205_021b9458 kind:data(any) addr:0x021b9498
 sCodeInputStates kind:data(any) addr:0x021b9518

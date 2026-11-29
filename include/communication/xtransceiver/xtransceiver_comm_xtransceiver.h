@@ -7,7 +7,7 @@
 #include "struct_decls.h"
 
 // Video chat with the Xtransceiver
-#define OVERLAY_COMM_TVT OVERLAY_ID(257)
+#define OVERLAY_COMM_XTRANSCEIVER OVERLAY_ID(257)
 
 // How the Xtransceiver starts
 enum {
@@ -16,7 +16,7 @@ enum {
     // Answering the call of parentMac
     COMM_XTRANSCEIVER_START_ANSWER,
     // Over the connection that exists, the Wi-Fi Club's
-    COMM_TVT_START_EXISTING,
+    COMM_XTRANSCEIVER_START_EXISTING,
 };
 
 struct CommTvtParam {
@@ -26,6 +26,6 @@ struct CommTvtParam {
     u8 parentMac[6];
 };
 
-extern GameProcFunctions COMM_TVT_PROC_FUNCTIONS;
+extern GameProcFunctions COMM_XTRANSCEIVER_PROC_FUNCTIONS;
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_XTRANSCEIVER_COMM_XTRANSCEIVER_H

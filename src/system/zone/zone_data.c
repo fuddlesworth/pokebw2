@@ -217,14 +217,15 @@ void InitZoneDataSystem(HeapID heapId) {
     }
 
     g_ZoneDataSystem = GFL_HeapAllocate(heapId, sizeof(ZoneDataSystem), TRUE, "zonedata.c", 143);
-    g_ZoneDataSystem->arc = GFL_ArcSysCreateFileHandle(ARCID_ZONEDATA, heapId);
+    g_ZoneDataSystem->arc = GFL_ArcSystemCreateFileHandle(ARCID_ZONEDATA, heapId);
     g_ZoneDataSystem->fogTable =
-        GFL_ArcSysReadHeapNewLZGetLen(ARCID_ZONE_FOG_TABLE, ZONE_FOG_TABLE_FILE, FALSE, heapId, &size);
+        GFL_ArcSystemReadHeapNewLZGetLen(ARCID_ZONE_FOG_TABLE, ZONE_FOG_TABLE_FILE, FALSE, heapId, &size);
     g_ZoneDataSystem->fogCount = size / sizeof(ZoneValue);
     g_ZoneDataSystem->lightTable =
-        GFL_ArcSysReadHeapNewLZGetLen(ARCID_ZONE_LIGHT_TABLE, ZONE_LIGHT_TABLE_FILE, FALSE, heapId, &size);
+        GFL_ArcSystemReadHeapNewLZGetLen(ARCID_ZONE_LIGHT_TABLE, ZONE_LIGHT_TABLE_FILE, FALSE, heapId, &size);
     g_ZoneDataSystem->lightCount = size / sizeof(ZoneValue);
-    g_ZoneDataSystem->flashTable = GFL_ArcSysReadHeapNewLZGetLen(ARCID_MAPEFF_SKILL_TBL, 0, FALSE, heapId, &flashSize);
+    g_ZoneDataSystem->flashTable =
+        GFL_ArcSystemReadHeapNewLZGetLen(ARCID_MAPEFF_SKILL_TBL, 0, FALSE, heapId, &flashSize);
     g_ZoneDataSystem->flashCount = flashSize / sizeof(ZoneValue);
     g_ZoneDataSystem->headerZoneId = ZONE_COUNT;
 
@@ -269,7 +270,7 @@ static u16 GetVersionedMapChangeZoneNumber(u16 zoneId) {
     return zoneId;
 }
 
-u16 GetVersionedMapChangeZoneNum2(u16 zoneId) {
+u16 GetVersionedMapChangeZoneNumber2(u16 zoneId) {
     return GetVersionedMapChangeZoneNumber(zoneId);
 }
 
@@ -338,13 +339,13 @@ u32 GetZoneMapType(u16 zoneId) {
     return header->mapType;
 }
 
-u16 ZoneData_GetScriptDatID(u16 zoneId) {
+u16 ZoneData_GetScriptDataID(u16 zoneId) {
     ZoneHeader *header = ZoneData_GetHeader(zoneId);
 
     return header->scriptDataId;
 }
 
-u16 ZoneData_GetTextDatID(u16 zoneId) {
+u16 ZoneData_GetTextDataID(u16 zoneId) {
     ZoneHeader *header = ZoneData_GetHeader(zoneId);
 
     return header->textDataId;
@@ -379,7 +380,7 @@ u32 GetZoneDefaultCameraIndex(u16 zoneId) {
     return (u8)header->defaultCameraIndex;
 }
 
-u16 GetZoneMatrixCamBoundIdx(u16 zoneId) {
+u16 GetZoneMatrixCameraBoundIdx(u16 zoneId) {
     ZoneHeader *header = ZoneData_GetHeader(zoneId);
 
     return header->matrixCameraBoundIdx;
@@ -651,7 +652,7 @@ u16 GetZoneLocationNameIdx(u16 zoneId, u32 version) {
     return placeNameId;
 }
 
-u32 GetZoneLocNameDispType(u16 zoneId) {
+u32 GetZoneLocNameDisplayType(u16 zoneId) {
     ZoneHeader *header = ZoneData_GetHeader(zoneId);
 
     return header->locNameDisplayType;
@@ -678,13 +679,13 @@ BOOL GetIsZoneMatrix0(u16 zoneId) {
     return FALSE;
 }
 
-u16 GetZoneEncID(u16 zoneId) {
+u16 GetZoneEncounterID(u16 zoneId) {
     ZoneHeader *header = ZoneData_GetHeader(zoneId);
 
     return header->encounterId;
 }
 
-int GetZoneEncIDHighest3Bits(u16 zoneId) {
+int GetZoneEncounterIDHighest3Bits(u16 zoneId) {
     ZoneHeader *header = ZoneData_GetHeader(zoneId);
 
     return header->encounterIdHighest3Bits;

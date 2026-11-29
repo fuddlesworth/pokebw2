@@ -27,26 +27,27 @@ ListMenuOption *ListMenuCore_CreateOptionList(u32 count, u32 heapId) {
 }
 
 void ListMenuCore_FreeOptionList(ListMenuOption *options) {
-    ListMenuCore_FreeStrBufs(options);
+    ListMenuCore_FreeStringBufs(options);
     GFL_HeapFree(options);
 }
 
-void ListMenuCore_AppendMsgOption(ListMenuOption *options, MsgData *msgData, u32 messageId, s32 value, HeapID heapId) {
+void ListMenuCore_AppendMessageOption(ListMenuOption *options, MsgData *msgData, u32 messageId, s32 value,
+                                      HeapID heapId) {
     u32 listHeapId;
     ListMenuOption *option = ListMenuCore_GetNextOptionPtr(options, &listHeapId);
 
     if (option != NULL) {
-        option->text = GFL_MsgDataLoadStrbufNew(msgData, messageId);
+        option->text = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
         option->value = value;
     }
 }
 
-void ListMenuCore_AppendStrBufOption(ListMenuOption *options, const StrBuf *text, s32 value, HeapID heapId) {
+void ListMenuCore_AppendStringBufOption(ListMenuOption *options, const StrBuf *text, s32 value, HeapID heapId) {
     u32 listHeapId;
     ListMenuOption *option = ListMenuCore_GetNextOptionPtr(options, &listHeapId);
 
     if (option != NULL) {
-        option->text = GFL_StrBufClone(text, heapId);
+        option->text = GFL_StringBufClone(text, heapId);
         option->value = value;
     }
 }
@@ -68,14 +69,14 @@ static ListMenuOption *ListMenuCore_GetNextOptionPtr(ListMenuOption *options, u3
     return option;
 }
 
-void ListMenuCore_FreeStrBufs(ListMenuOption *options) {
+void ListMenuCore_FreeStringBufs(ListMenuOption *options) {
     ListMenuOption *option;
 
     for (option = options; option->text != LIST_MENU_END; option++) {
         if (option->text == NULL) {
             break;
         }
-        GFL_StrBufFree(option->text);
+        GFL_StringBufFree(option->text);
         option->text = NULL;
     }
 }

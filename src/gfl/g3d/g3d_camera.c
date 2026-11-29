@@ -31,15 +31,15 @@ void GFL_G3DCameraFree(G3DCamera *cam) {
 }
 
 void GFL_G3DCameraFlush(G3DCamera *cam) {
-    GFL_G3DSysMtxSetProjection(&cam->projection);
-    GFL_G3DSysMtxSetViewLookAt(&cam->lookAt);
+    GFL_G3DSystemMtxSetProjection(&cam->projection);
+    GFL_G3DSystemMtxSetViewLookAt(&cam->lookAt);
 }
 
-void GFL_G3DCameraGetLookatPos(G3DCamera *cam, VecFx32 *pos) {
+void GFL_G3DCameraGetLookatPosition(G3DCamera *cam, VecFx32 *pos) {
     *pos = cam->lookAt.position;
 }
 
-void GFL_G3DCameraSetLookatPos(G3DCamera *cam, const VecFx32 *pos) {
+void GFL_G3DCameraSetLookatPosition(G3DCamera *cam, const VecFx32 *pos) {
     cam->lookAt.position = *pos;
 }
 

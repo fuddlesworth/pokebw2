@@ -266,7 +266,8 @@ static void IrcRankingBG_Init(IrcRankingBG *bg, GameData *gameData, HeapID heapI
 static void IrcRankingBG_Free(IrcRankingBG *bg);
 static void IrcRankingBG_VBlank(IrcRankingBG *bg);
 static u32 IrcRankingBG_GetChars(IrcRankingBG *bg, BOOL main);
-static void IrcRankingCellActor_Init(IrcRankingCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void IrcRankingCellActor_Init(IrcRankingCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
+                                     HeapID heapId);
 static void IrcRankingCellActor_Free(IrcRankingCellActor *cellActor);
 static void IrcRankingCellActor_Update(IrcRankingCellActor *cellActor);
 static void IrcRankingCellActor_VBlank(IrcRankingCellActor *cellActor);
@@ -318,7 +319,7 @@ static BOOL IrcRankingFling_IsActive(IrcRankingFling *fling);
 static void IrcRanking_PrintCentered(BmpWin *window, StrBuf *format, PlayerInfo *player, Font *font);
 static void IrcRanking_CopyTiles(GFLBitmap *src, GFLBitmap *dest, u32 srcX, u32 srcY, u16 destX, u16 destY, u16 width,
                                  u16 height);
-static IrcRankingLabel *IrcRankingLabel_Create(const ClActorSetup *setup, u8 width, u8 height, u32 palette,
+static IrcRankingLabel *IrcRankingLabel_Create(const CellActorSetup *setup, u8 width, u8 height, u32 palette,
                                                u8 paletteOffset, u32 surface, BmpOamSys *oam, PrintQueue *queue,
                                                HeapID heapId);
 static void IrcRankingLabel_Free(IrcRankingLabel *label);
@@ -336,9 +337,11 @@ const GameProcFunctions IRC_RANKING_PROC_FUNCTIONS = {
 
 static const VecFx32 sIrcRankingUpVector = { 0, FX32_ONE, 0 };
 
-static const BGSysLCDConfig sIrcRankingLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static const BGSystemLCDConfig sIrcRankingLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
-static const ClActSysSetup sIrcRankingCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 48, 48, 48, 48, 16, 16 };
+static const CellActorSystemSetup sIrcRankingCellActorSetup = {
+    0, 0, 0, 512, 4, 124, 4, 124, 0, 48, 48, 48, 48, 16, 16
+};
 
 static const IrcRankingLabelDef sIrcRankingLabelDefs[LABEL_COUNT] = {
     { 8, 39, 6, 2 },
@@ -347,7 +350,7 @@ static const IrcRankingLabelDef sIrcRankingLabelDefs[LABEL_COUNT] = {
     { 168, 39, 6, 2 },
 };
 
-static const BGSysVRAMConfig sIrcRankingVRAMConfig = {
+static const BGSystemVRAMConfig sIrcRankingVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
@@ -392,7 +395,7 @@ static BOOL IrcRanking_Init(GameProc *proc, u32 *state, void *param, void *work)
     IrcRankingWork *wk;
     IrcCompatibleParam4 *rankingParam = param;
     ArcTool *arc;
-    ClActorSetup setup;
+    CellActorSetup setup;
     int i;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAP_ID, 0x60000);
@@ -405,7 +408,7 @@ static BOOL IrcRanking_Init(GameProc *proc, u32 *state, void *param, void *work)
     }
     wk->queue = PrintQueue_CreateDefault(HEAP_ID);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAP_ID);
-    wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_RANKING, HEAP_ID);
+    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_RANKING, HEAP_ID);
     wk->ranking = IrcRankingData_Create(wk->gameData, HEAP_ID);
     IrcRankingGraphic_Create(&wk->graphic, wk->gameData, HEAP_ID);
     wk->bmpOam = BmpOam_Init(HEAP_ID, IrcRankingGraphic_GetUnit(&wk->graphic));
@@ -416,10 +419,10 @@ static BOOL IrcRanking_Init(GameProc *proc, u32 *state, void *param, void *work)
                         IrcRankingGraphic_GetUnit(&wk->graphic), wk->msgData, wk->ranking, HEAP_ID);
     wk->button =
         IrcAppBar_Create(2, IrcRankingGraphic_GetUnit(&wk->graphic), 4, 13, 0, 2, wk->font, wk->queue, HEAP_ID);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_FONT, HEAP_ID);
-    wk->palette = ClActSys_LoadPlttEx(arc, 5, CLACT_VRAM_MAIN, 0x1c0, HEAP_ID);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_FONT, HEAP_ID);
+    wk->palette = CellActorSystem_LoadPlttEx(arc, 5, CELL_ACTOR_VRAM_MAIN, 0x1c0, HEAP_ID);
     GFL_ArcToolFree(arc);
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     setup.x = 8;
     setup.y = 41;
     setup.priority = 0;
@@ -444,7 +447,7 @@ static BOOL IrcRanking_Exit(GameProc *proc, u32 *state, void *param, void *work)
     for (i = 0; i < LABEL_COUNT; i++) {
         IrcRankingLabel_Free(wk->labels[i]);
     }
-    ClActSys_FreePltt(wk->palette);
+    CellActorSystem_FreePltt(wk->palette);
     IrcAppBar_Free(wk->button);
     IrcRankingList_Free(&wk->list);
     IrcRankingFling_Free(&wk->fling);
@@ -453,7 +456,7 @@ static BOOL IrcRanking_Exit(GameProc *proc, u32 *state, void *param, void *work)
     BmpOam_Exit(wk->bmpOam);
     IrcRankingGraphic_Free(&wk->graphic);
     IrcRankingData_Free(wk->ranking);
-    GFL_MsgDataFree(wk->msgData);
+    GFL_MessageDataFree(wk->msgData);
     GFL_FontFree(wk->font);
     PrintQueue_Free(wk->queue);
     if (rankingParam->gsys == NULL) {
@@ -643,62 +646,62 @@ static void IrcRankingBG_Init(IrcRankingBG *bg, GameData *gameData, HeapID heapI
     int i;
 
     MI_CpuFill8(bg, 0, sizeof(IrcRankingBG));
-    GFL_BGSysCreate(heapId);
-    BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sIrcRankingLCDConfig);
+    GFL_BGSystemCreate(heapId);
+    BmpWindow_InitAllocator(heapId);
+    GFL_BGSystemSetLCDConfig(&sIrcRankingLCDConfig);
     for (i = 0; i < BG_COUNT; i++) {
-        GFL_BGSysCreateBG(sIrcRankingBGInfos[i].bg, &sIrcRankingBGInfos[i].setup, sIrcRankingBGInfos[i].mode);
-        GFL_BGSysClearBG(sIrcRankingBGInfos[i].bg);
-        GFL_BGSysSetBGEnabled(sIrcRankingBGInfos[i].bg, TRUE);
+        GFL_BGSystemCreateBG(sIrcRankingBGInfos[i].bg, &sIrcRankingBGInfos[i].setup, sIrcRankingBGInfos[i].mode);
+        GFL_BGSystemClearBG(sIrcRankingBGInfos[i].bg);
+        GFL_BGSystemSetBGEnabled(sIrcRankingBGInfos[i].bg, TRUE);
     }
-    bg->arc = GFL_ArcSysCreateFileHandle(ARCID_IRC_RANKING, heapId);
+    bg->arc = GFL_ArcSystemCreateFileHandle(ARCID_IRC_RANKING, heapId);
     GFL_G2DIOLoadArcNCLRDefault(bg->arc, 0, PALTYPE_MAIN_BG, 0, 0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(bg->arc, 1, 3, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(bg->arc, 3, 0, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(bg->arc, 4, 3, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(bg->arc, 6, 0, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(bg->arc, 1, 3, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(bg->arc, 3, 0, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(bg->arc, 4, 3, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(bg->arc, 6, 0, 0, 0, FALSE, heapId);
     GFL_G2DIOLoadArcNCLRDefault(bg->arc, 0, PALTYPE_SUB_BG, 0, 0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(bg->arc, 3, 7, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(bg->arc, 7, 7, 0, 0, FALSE, heapId);
-    GFL_BGSysFillChar(1, 0, 1, 0);
-    GFL_BGSysFillChar(5, 0, 1, 0);
-    bg->mainChars = GFL_BGSysLoadArcNCGRDynamic(bg->arc, 2, 1, 0, FALSE, heapId);
-    bg->subChars = GFL_BGSysLoadArcNCGRDynamic(bg->arc, 2, 5, 0, FALSE, heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x1c0, 0x20, heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x1c0, 0x20, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(bg->arc, 3, 7, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(bg->arc, 7, 7, 0, 0, FALSE, heapId);
+    GFL_BGSystemFillChar(1, 0, 1, 0);
+    GFL_BGSystemFillChar(5, 0, 1, 0);
+    bg->mainChars = GFL_BGSystemLoadArcNCGRDynamic(bg->arc, 2, 1, 0, FALSE, heapId);
+    bg->subChars = GFL_BGSystemLoadArcNCGRDynamic(bg->arc, 2, 5, 0, FALSE, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x1c0, 0x20, heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x1c0, 0x20, heapId);
     GFL_ArcToolFree(bg->arc);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_RANKING, heapId);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_RANKING, heapId);
     font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
-    bg->titleWindow = BmpWin_CreateDynamic(0, 3, 1, 26, 2, 14, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(bg->titleWindow), 15);
-    format = GFL_MsgDataLoadStrbufNew(msgData, IrRanking_Text_SFeelingRanking);
+    bg->titleWindow = BmpWindow_CreateDynamic(0, 3, 1, 26, 2, 14, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(bg->titleWindow), 15);
+    format = GFL_MessageDataLoadStringBufferNew(msgData, IrRanking_Text_SFeelingRanking);
     IrcRanking_PrintCentered(bg->titleWindow, format, GetGameDataPlayerInfo(gameData), font);
-    GFL_StrBufFree(format);
+    GFL_StringBufFree(format);
     GFL_FontFree(font);
-    GFL_MsgDataFree(msgData);
-    BmpWin_FlushChar(bg->titleWindow);
-    BmpWin_FlushMap(bg->titleWindow);
-    GFL_BGSysLoadScr(0);
+    GFL_MessageDataFree(msgData);
+    BmpWindow_FlushChar(bg->titleWindow);
+    BmpWindow_FlushMap(bg->titleWindow);
+    GFL_BGSystemLoadScript(0);
 }
 
 static void IrcRankingBG_Free(IrcRankingBG *bg) {
     int i;
 
-    BmpWin_Free(bg->titleWindow);
-    GFL_BGSysFreeCharMemory(1, (u16)bg->mainChars, (u16)(bg->mainChars >> 16));
-    GFL_BGSysFreeCharMemory(5, (u16)bg->subChars, (u16)(bg->subChars >> 16));
-    GFL_BGSysFreeFilledChar(5, 1, 0);
-    GFL_BGSysFreeFilledChar(1, 1, 0);
+    BmpWindow_Free(bg->titleWindow);
+    GFL_BGSystemFreeCharMemory(1, (u16)bg->mainChars, (u16)(bg->mainChars >> 16));
+    GFL_BGSystemFreeCharMemory(5, (u16)bg->subChars, (u16)(bg->subChars >> 16));
+    GFL_BGSystemFreeFilledChar(5, 1, 0);
+    GFL_BGSystemFreeFilledChar(1, 1, 0);
     for (i = 0; i < BG_COUNT; i++) {
-        GFL_BGSysReleaseBG(sIrcRankingBGInfos[i].bg);
+        GFL_BGSystemReleaseBG(sIrcRankingBGInfos[i].bg);
     }
-    BmpWin_FreeAllocator();
-    GFL_BGSysFree();
+    BmpWindow_FreeAllocator();
+    GFL_BGSystemFree();
     MI_CpuFill8(bg, 0, sizeof(IrcRankingBG));
 }
 
 static void IrcRankingBG_VBlank(IrcRankingBG *bg) {
-    GFL_BGSysUpdate();
+    GFL_BGSystemUpdate();
 }
 
 static u32 IrcRankingBG_GetChars(IrcRankingBG *bg, BOOL main) {
@@ -708,27 +711,28 @@ static u32 IrcRankingBG_GetChars(IrcRankingBG *bg, BOOL main) {
     return bg->subChars;
 }
 
-static void IrcRankingCellActor_Init(IrcRankingCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+static void IrcRankingCellActor_Init(IrcRankingCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
+                                     HeapID heapId) {
     MI_CpuFill8(cellActor, 0, sizeof(IrcRankingCellActor));
-    ClActSys_Create(&sIrcRankingCellActorSetup, vramConfig, heapId);
-    cellActor->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(cellActor->unit);
-    GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    CellActorSystem_Create(&sIrcRankingCellActorSetup, vramConfig, heapId);
+    cellActor->unit = CellActorUnit_Create(128, 0, heapId);
+    CellActorUnit_UseSystemRenderer(cellActor->unit);
+    GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void IrcRankingCellActor_Free(IrcRankingCellActor *cellActor) {
-    ClActUnit_Delete(cellActor->unit);
-    ClActSys_Delete();
+    CellActorUnit_Delete(cellActor->unit);
+    CellActorSystem_Delete();
     MI_CpuFill8(cellActor, 0, sizeof(IrcRankingCellActor));
 }
 
 static void IrcRankingCellActor_Update(IrcRankingCellActor *cellActor) {
-    ClActSys_Draw();
+    CellActorSystem_Draw();
 }
 
 static void IrcRankingCellActor_VBlank(IrcRankingCellActor *cellActor) {
-    ClActSys_VBlank();
+    CellActorSystem_VBlank();
 }
 
 static CellActorUnit *IrcRankingCellActor_GetUnit(IrcRankingCellActor *cellActor) {
@@ -741,11 +745,11 @@ static void IrcRankingGraphic_Create(IrcRankingGraphic *graphic, GameData *gameD
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sIrcRankingVRAMConfig);
-    GFL_BGSysSetDisplayLayout(1);
-    GFL_BGSysEnableEngines();
-    GFL_BGSysDisableAllA();
+    GFL_BGSystemInitVRAM(GX_VRAM_NONE);
+    GFL_BGSystemSetVRAMBanks(&sIrcRankingVRAMConfig);
+    GFL_BGSystemSetDisplayLayout(1);
+    GFL_BGSystemEnableEngines();
+    GFL_BGSystemDisableAllA();
     GFL_TextRndInitColorIndexLUT();
     IrcRankingBG_Init(&graphic->bg, gameData, heapId);
     IrcRankingCellActor_Init(&graphic->cellActor, &sIrcRankingVRAMConfig, heapId);
@@ -795,23 +799,25 @@ static void IrcRankingList_Init(IrcRankingList *list, u8 bg1, u8 bg2, u8 bg5, u8
     list->msgData = msgData;
     list->wordSet = GFL_WordSetSystemCreateDefault(heapId);
     IrcRankingScreens_Init(&list->screens, bg, heapId);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, heapId);
-    list->iconPalettes[0] = ClActSys_LoadPlttEx(arc, PokeIcon_GetPaletteFile(), CLACT_VRAM_MAIN, 0x20, heapId);
-    list->iconPalettes[1] = ClActSys_LoadPlttEx(arc, PokeIcon_GetPaletteFile(), CLACT_VRAM_SUB, 0x20, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, heapId);
+    list->iconPalettes[0] =
+        CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetPaletteFile(), CELL_ACTOR_VRAM_MAIN, 0x20, heapId);
+    list->iconPalettes[1] =
+        CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetPaletteFile(), CELL_ACTOR_VRAM_SUB, 0x20, heapId);
     GFL_ArcToolFree(arc);
     for (i = 0; i < IrcRankingData_GetCount(ranking); i++) {
         IrcRankingRow_Init(&list->rows[i], &ranking->entries[i], unit, list->iconPalettes[0], list->iconPalettes[1],
                            list->msgData, list->font, list->wordSet, &list->screens, i * ROW_HEIGHT + 82,
                            i * ROW_HEIGHT - 112, heapId);
     }
-    list->windows[0] = BmpWin_CreateDynamic(bg2, 0, 0, 32, 32, 14, TRUE);
-    list->windows[1] = BmpWin_CreateDynamic(bg6, 0, 0, 32, 32, 14, TRUE);
+    list->windows[0] = BmpWindow_CreateDynamic(bg2, 0, 0, 32, 32, 14, TRUE);
+    list->windows[1] = BmpWindow_CreateDynamic(bg6, 0, 0, 32, 32, 14, TRUE);
     list->offsetA = LIST_TOP_OFFSET;
     list->offsetB = LIST_BOTTOM_OFFSET;
-    GFL_BGSysMoveBG(list->bgs[0], BG_MOVE_SET_Y, list->offsetA);
-    GFL_BGSysMoveBG(list->bgs[1], BG_MOVE_SET_Y, list->offsetA);
-    GFL_BGSysMoveBG(list->bgs[2], BG_MOVE_SET_Y, list->offsetB);
-    GFL_BGSysMoveBG(list->bgs[3], BG_MOVE_SET_Y, list->offsetB);
+    GFL_BGSystemMoveBG(list->bgs[0], BG_MOVE_SET_Y, list->offsetA);
+    GFL_BGSystemMoveBG(list->bgs[1], BG_MOVE_SET_Y, list->offsetA);
+    GFL_BGSystemMoveBG(list->bgs[2], BG_MOVE_SET_Y, list->offsetB);
+    GFL_BGSystemMoveBG(list->bgs[3], BG_MOVE_SET_Y, list->offsetB);
     list->scroll = 0;
     list->scrollMin = 0;
     list->scrollMax = list->count * ROW_HEIGHT - LIST_VISIBLE_HEIGHT;
@@ -827,13 +833,13 @@ static void IrcRankingList_Free(IrcRankingList *list) {
 
     GFL_TCBRemove(list->vblankTask);
     for (i = 0; i < 2; i++) {
-        BmpWin_Free(list->windows[i]);
+        BmpWindow_Free(list->windows[i]);
     }
     for (row = 0; row < IrcRankingData_GetCount(list->ranking); row++) {
         IrcRankingRow_Free(&list->rows[row]);
     }
-    ClActSys_FreePltt(list->iconPalettes[0]);
-    ClActSys_FreePltt(list->iconPalettes[1]);
+    CellActorSystem_FreePltt(list->iconPalettes[0]);
+    CellActorSystem_FreePltt(list->iconPalettes[1]);
     IrcRankingScreens_Free(&list->screens);
     GFL_WordSetSystemFree(list->wordSet);
     GFL_FontFree(list->font);
@@ -849,7 +855,7 @@ static void IrcRankingList_Settle(IrcRankingList *list) {
         scroll = list->scroll;
         if (scroll % ROW_HEIGHT == 0) {
             if (list->topRow != scroll / ROW_HEIGHT) {
-                GFL_SndSEPlay(SEQ_SE_SYS_06);
+                GFL_SoundSEPlay(SEQ_SE_SYS_06);
             }
             list->topRow = list->scroll / ROW_HEIGHT;
             list->offsetA = LIST_BOTTOM_OFFSET - 64;
@@ -918,10 +924,10 @@ static s16 IrcRankingList_GetScrollMax(IrcRankingList *list) {
 static void IrcRankingList_Redraw(IrcRankingList *list) {
     int i;
 
-    GFL_BGSysFillScrArea(list->bgs[0], 0, 0, 0, 32, 24, 0);
-    GFL_BGSysFillScrArea(list->bgs[2], 0, 0, 0, 32, 24, 0);
-    GFL_BitmapFill(BmpWin_GetBitmap(list->windows[0]), 0);
-    GFL_BitmapFill(BmpWin_GetBitmap(list->windows[1]), 0);
+    GFL_BGSystemFillScriptArea(list->bgs[0], 0, 0, 0, 32, 24, 0);
+    GFL_BGSystemFillScriptArea(list->bgs[2], 0, 0, 0, 32, 24, 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(list->windows[0]), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(list->windows[1]), 0);
     for (i = list->topRow - 1; i < list->topRow + 10; i++) {
         if (i >= 0 && i < list->count) {
             int y = (i - list->topRow) * 3 + 4;
@@ -946,13 +952,13 @@ static void IrcRankingList_Transfer(IrcRankingList *list) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        BmpWin_FlushChar(list->windows[i]);
-        BmpWin_FlushMap(list->windows[i]);
+        BmpWindow_FlushChar(list->windows[i]);
+        BmpWindow_FlushMap(list->windows[i]);
     }
-    GFL_BGSysLoadScr(list->bgs[0]);
-    GFL_BGSysLoadScr(list->bgs[2]);
-    GFL_BGSysLoadScr(list->bgs[1]);
-    GFL_BGSysLoadScr(list->bgs[3]);
+    GFL_BGSystemLoadScript(list->bgs[0]);
+    GFL_BGSystemLoadScript(list->bgs[2]);
+    GFL_BGSystemLoadScript(list->bgs[1]);
+    GFL_BGSystemLoadScript(list->bgs[3]);
 }
 
 static void IrcRankingList_VBlank(TCB *tcb, void *data) {
@@ -998,10 +1004,10 @@ static void IrcRankingList_VBlank(TCB *tcb, void *data) {
                 list->prevDirection = -1;
             }
         }
-        GFL_BGSysMoveBG(list->bgs[0], BG_MOVE_SET_Y, x);
-        GFL_BGSysMoveBG(list->bgs[1], BG_MOVE_SET_Y, x);
-        GFL_BGSysMoveBG(list->bgs[2], BG_MOVE_SET_Y, y);
-        GFL_BGSysMoveBG(list->bgs[3], BG_MOVE_SET_Y, y);
+        GFL_BGSystemMoveBG(list->bgs[0], BG_MOVE_SET_Y, x);
+        GFL_BGSystemMoveBG(list->bgs[1], BG_MOVE_SET_Y, x);
+        GFL_BGSystemMoveBG(list->bgs[2], BG_MOVE_SET_Y, y);
+        GFL_BGSystemMoveBG(list->bgs[3], BG_MOVE_SET_Y, y);
         list->bgDirty = FALSE;
     }
 }
@@ -1017,7 +1023,7 @@ static void IrcRankingRow_Init(IrcRankingRow *row, const IrcRankingEntry *entry,
     u32 iconCells;
     u32 iconAnims;
     ArcTool *arc;
-    ClActorSetup setup;
+    CellActorSetup setup;
     int i;
     u32 halfWidth;
     u32 palette;
@@ -1026,38 +1032,38 @@ static void IrcRankingRow_Init(IrcRankingRow *row, const IrcRankingEntry *entry,
     row->entry = entry;
     row->screens = screens;
     row->bitmap = GFL_BitmapCreate(32, 3, 32, heapId);
-    rankFormat = GFL_StrBufCreate(32, heapId);
-    valueFormat = GFL_StrBufCreate(32, heapId);
-    countFormat = GFL_StrBufCreate(32, heapId);
-    text = GFL_StrBufCreate(32, heapId);
-    GFL_MsgDataLoadStrbuf(msgData, 5, rankFormat);
-    GFL_MsgDataLoadStrbuf(msgData, 7, valueFormat);
-    GFL_MsgDataLoadStrbuf(msgData, 8, countFormat);
+    rankFormat = GFL_StringBufCreate(32, heapId);
+    valueFormat = GFL_StringBufCreate(32, heapId);
+    countFormat = GFL_StringBufCreate(32, heapId);
+    text = GFL_StringBufCreate(32, heapId);
+    GFL_MessageDataLoadStringBuffer(msgData, 5, rankFormat);
+    GFL_MessageDataLoadStringBuffer(msgData, 7, valueFormat);
+    GFL_MessageDataLoadStringBuffer(msgData, 8, countFormat);
     WordSetNumber(wordSet, 0, entry->rank, 2, 0, TRUE);
     WordSetNumber(wordSet, 2, entry->value, 3, 0, TRUE);
     WordSetNumber(wordSet, 3, entry->count, 3, 0, TRUE);
-    GFL_WordSetFormatStrbuf(wordSet, text, rankFormat);
+    GFL_WordSetFormatStringBuffer(wordSet, text, rankFormat);
     halfWidth = GFL_FontGetBlockWidth(text, font, 0) / 2;
     GFL_TextRendererDrawToBitmap(row->bitmap, 38 - halfWidth, 5, text, font);
     GFL_TextRendererDrawToBitmap(row->bitmap, 52, 5, entry->name, font);
-    GFL_WordSetFormatStrbuf(wordSet, text, valueFormat);
+    GFL_WordSetFormatStringBuffer(wordSet, text, valueFormat);
     halfWidth = GFL_FontGetBlockWidth(text, font, 0) / 2;
     GFL_TextRendererDrawToBitmap(row->bitmap, 142 - halfWidth, 5, text, font);
-    GFL_WordSetFormatStrbuf(wordSet, text, countFormat);
+    GFL_WordSetFormatStringBuffer(wordSet, text, countFormat);
     halfWidth = GFL_FontGetBlockWidth(text, font, 0) / 2;
     GFL_TextRendererDrawToBitmap(row->bitmap, 194 - halfWidth, 5, text, font);
-    GFL_StrBufFree(text);
-    GFL_StrBufFree(countFormat);
-    GFL_StrBufFree(valueFormat);
-    GFL_StrBufFree(rankFormat);
-    iconFile = PokeParty_GetIconIndex(entry->species, entry->form, entry->sex, entry->isEgg);
-    iconCells = PokeIcon_GetCellFile_Main();
+    GFL_StringBufFree(text);
+    GFL_StringBufFree(countFormat);
+    GFL_StringBufFree(valueFormat);
+    GFL_StringBufFree(rankFormat);
+    iconFile = PokemonParty_GetIconIndex(entry->species, entry->form, entry->sex, entry->isEgg);
+    iconCells = PokemonIcon_GetCellFile_Main();
     iconAnims = getOBJTileMapping_MainEng();
-    arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, heapId);
-    row->iconChars = ClActSys_LoadChars(arc, iconFile, FALSE, CLACT_VRAM_BOTH, heapId);
-    row->iconCellAnims = ClActSys_LoadCellAnims(arc, iconCells, iconAnims, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, heapId);
+    row->iconChars = CellActorSystem_LoadChars(arc, iconFile, FALSE, CELL_ACTOR_VRAM_BOTH, heapId);
+    row->iconCellAnims = CellActorSystem_LoadCellAnims(arc, iconCells, iconAnims, heapId);
     GFL_ArcToolFree(arc);
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     setup.sequence = 1;
     setup.bgPriority = 1;
     for (i = 0; i < 2; i++) {
@@ -1070,13 +1076,13 @@ static void IrcRankingRow_Init(IrcRankingRow *row, const IrcRankingEntry *entry,
             palette = subPalette;
         }
         row->iconY[i] = setup.y;
-        row->icons[i] = ClActor_Create(unit, row->iconChars, palette, row->iconCellAnims, &setup, i, heapId);
-        ClActor_SetPalette(row->icons[i], PokeIcon_GetPalette(entry->species, entry->form, entry->sex, entry->isEgg),
-                           FALSE);
+        row->icons[i] = CellActor_Create(unit, row->iconChars, palette, row->iconCellAnims, &setup, i, heapId);
+        CellActor_SetPalette(row->icons[i],
+                             PokemonIcon_GetPalette(entry->species, entry->form, entry->sex, entry->isEgg), FALSE);
         if (setup.y > -16 && setup.y < 208) {
-            ClActor_SetVisible(row->icons[i], TRUE);
+            CellActor_SetVisible(row->icons[i], TRUE);
         } else {
-            ClActor_SetVisible(row->icons[i], FALSE);
+            CellActor_SetVisible(row->icons[i], FALSE);
         }
     }
 }
@@ -1085,34 +1091,34 @@ static void IrcRankingRow_Free(IrcRankingRow *row) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        ClActor_Delete(row->icons[i]);
+        CellActor_Delete(row->icons[i]);
     }
-    ClActSys_FreeChars(row->iconChars);
-    ClActSys_FreeCellAnims(row->iconCellAnims);
+    CellActorSystem_FreeChars(row->iconChars);
+    CellActorSystem_FreeCellAnims(row->iconCellAnims);
     GFL_BitmapFree(row->bitmap);
     MI_CpuFill8(row, 0, sizeof(IrcRankingRow));
 }
 
 static void IrcRankingRow_Draw(IrcRankingRow *row, BmpWin *window, u8 bg, u16 tileY) {
-    IrcRanking_CopyTiles(row->bitmap, BmpWin_GetBitmap(window), 0, 0, 0, tileY, 32, 3);
+    IrcRanking_CopyTiles(row->bitmap, BmpWindow_GetBitmap(window), 0, 0, 0, tileY, 32, 3);
     IrcRankingScreens_Load(row->screens, bg, tileY, row->entry->palette);
 }
 
 static void IrcRankingRow_SetScroll(IrcRankingRow *row, s16 scroll) {
-    ClActorPos pos;
+    CellActorPosition pos;
     int offset[2];
     int i;
 
     offset[0] = -scroll;
     offset[1] = -scroll;
     for (i = 0; i < 2; i++) {
-        ClActor_GetSurfacePos(row->icons[i], &pos, i);
+        CellActor_GetSurfacePosition(row->icons[i], &pos, i);
         pos.y = offset[i] + row->iconY[i];
-        ClActor_SetSurfacePos(row->icons[i], &pos, i);
+        CellActor_SetSurfacePosition(row->icons[i], &pos, i);
         if (pos.y > -16 && pos.y < 208) {
-            ClActor_SetVisible(row->icons[i], TRUE);
+            CellActor_SetVisible(row->icons[i], TRUE);
         } else {
-            ClActor_SetVisible(row->icons[i], FALSE);
+            CellActor_SetVisible(row->icons[i], FALSE);
         }
     }
 }
@@ -1150,8 +1156,8 @@ static void IrcRankingScreens_Load(const IrcRankingScreens *screens, u8 bg, u32 
     if (bg >= 4) {
         src = screens->sub[0];
     }
-    GFL_BGSysLoadScrAreaAll(bg, src, 0, tileY, 32, 3);
-    GFL_BGSysSetScrPaletteNo(bg, 0, tileY, 32, 3, palette);
+    GFL_BGSystemLoadScriptAreaAll(bg, src, 0, tileY, 32, 3);
+    GFL_BGSystemSetScriptPaletteNumber(bg, 0, tileY, 32, 3, palette);
 }
 
 // Reads the trainer log, and ranks its trainers by value
@@ -1161,7 +1167,7 @@ static IrcRankingData *IrcRankingData_Create(GameData *gameData, HeapID heapId) 
     IrcRankingData *ranking =
         GFL_HeapAllocate(heapId, sizeof(u32) + count * sizeof(IrcRankingEntry), FALSE, "irc_ranking.c", 2724);
     IrcRankingEntry *entry;
-    u8 prevValue;
+    u8 previousValue;
     u8 previousRank;
     u8 latest;
     u32 i;
@@ -1169,20 +1175,20 @@ static IrcRankingData *IrcRankingData_Create(GameData *gameData, HeapID heapId) 
     MI_CpuFill8(ranking, 0, sizeof(u32) + count * sizeof(IrcRankingEntry));
     ranking->count = count;
     if (count != 0) {
-        prevValue = 0x80;
+        previousValue = 0x80;
         previousRank = 0;
         latest = TrainerLogSave_GetLastSlot(log);
         for (i = 0; i < ranking->count; i++) {
             u8 male;
 
             entry = &ranking->entries[i];
-            entry->name = GFL_StrBufCreate(8, heapId);
-            GFL_StrBufLoadString(entry->name, TrainerLogSave_GetEntryName(log, i));
+            entry->name = GFL_StringBufCreate(8, heapId);
+            GFL_StringBufLoadString(entry->name, TrainerLogSave_GetEntryName(log, i));
             entry->value = TrainerLogSave_GetEntryValue(log, i);
             entry->count = TrainerLogSave_GetEntryCount(log, i);
-            if (entry->value < prevValue) {
+            if (entry->value < previousValue) {
                 entry->rank = i + 1;
-            } else if (entry->value == prevValue) {
+            } else if (entry->value == previousValue) {
                 entry->rank = previousRank;
             }
             male = TrainerLogSave_IsEntryMale(log, i);
@@ -1224,7 +1230,7 @@ static IrcRankingData *IrcRankingData_Create(GameData *gameData, HeapID heapId) 
                 entry->palette = base + 1;
             }
             TrainerLogSave_GetEntryPokemon(log, i, &entry->species, &entry->form, &entry->sex, &entry->isEgg);
-            prevValue = entry->value;
+            previousValue = entry->value;
             previousRank = entry->rank;
         }
     }
@@ -1237,7 +1243,7 @@ static void IrcRankingData_Free(IrcRankingData *ranking) {
     if (ranking->count != 0) {
         for (i = 0; i < ranking->count; i++) {
             if (ranking->entries[i].name != NULL) {
-                GFL_StrBufFree(ranking->entries[i].name);
+                GFL_StringBufFree(ranking->entries[i].name);
             }
         }
     }
@@ -1411,23 +1417,23 @@ static void IrcRanking_PrintCentered(BmpWin *window, StrBuf *format, PlayerInfo 
     u16 y;
 
     if (player == NULL) {
-        x = BmpWin_GetSizeX(window) * 4;
-        y = BmpWin_GetSizeY(window) * 4;
+        x = BmpWindow_GetSizeX(window) * 4;
+        y = BmpWindow_GetSizeY(window) * 4;
         x -= (u16)(GFL_FontGetBlockWidth(format, font, 0) / 2);
         y -= (u16)(GFL_FontGetBlockHeight(format, font) / 2);
-        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), x, y, format, font);
+        GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), x, y, format, font);
         return;
     }
     wordSet = GFL_WordSetSystemCreateDefault(HEAPID_TAIL(HEAP_ID));
-    stringBuffer = GFL_StrBufCreate(128, HEAPID_TAIL(HEAP_ID));
+    stringBuffer = GFL_StringBufCreate(128, HEAPID_TAIL(HEAP_ID));
     copyVarForText(wordSet, 0, player);
-    GFL_WordSetFormatStrbuf(wordSet, stringBuffer, format);
-    x = BmpWin_GetSizeX(window) * 4;
-    y = BmpWin_GetSizeY(window) * 4;
+    GFL_WordSetFormatStringBuffer(wordSet, stringBuffer, format);
+    x = BmpWindow_GetSizeX(window) * 4;
+    y = BmpWindow_GetSizeY(window) * 4;
     x -= (u16)(GFL_FontGetBlockWidth(stringBuffer, font, 0) / 2);
     y -= (u16)(GFL_FontGetBlockHeight(stringBuffer, font) / 2);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), x, y, stringBuffer, font);
-    GFL_StrBufFree(stringBuffer);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), x, y, stringBuffer, font);
+    GFL_StringBufFree(stringBuffer);
     GFL_WordSetSystemFree(wordSet);
 }
 
@@ -1441,7 +1447,7 @@ static void IrcRanking_CopyTiles(GFLBitmap *src, GFLBitmap *dest, u32 srcX, u32 
                   width * height * 32);
 }
 
-static IrcRankingLabel *IrcRankingLabel_Create(const ClActorSetup *setup, u8 width, u8 height, u32 palette,
+static IrcRankingLabel *IrcRankingLabel_Create(const CellActorSetup *setup, u8 width, u8 height, u32 palette,
                                                u8 paletteOffset, u32 surface, BmpOamSys *oam, PrintQueue *queue,
                                                HeapID heapId) {
     IrcRankingLabel *label;
@@ -1450,7 +1456,7 @@ static IrcRankingLabel *IrcRankingLabel_Create(const ClActorSetup *setup, u8 wid
     label = GFL_HeapAllocate(heapId, sizeof(IrcRankingLabel), FALSE, "irc_ranking.c", 3402);
     MI_CpuFill8(label, 0, sizeof(IrcRankingLabel));
     label->queue = queue;
-    label->stringBuffer = GFL_StrBufCreate(128, heapId);
+    label->stringBuffer = GFL_StringBufCreate(128, heapId);
     label->bitmap = GFL_BitmapCreate(width, height, 32, heapId);
     MI_CpuFill8(&actorSetup, 0, sizeof(BmpOamActorSetup));
     actorSetup.bitmap = label->bitmap;
@@ -1469,7 +1475,7 @@ static IrcRankingLabel *IrcRankingLabel_Create(const ClActorSetup *setup, u8 wid
 static void IrcRankingLabel_Free(IrcRankingLabel *label) {
     BmpOam_ActorDel(label->actor);
     GFL_BitmapFree(label->bitmap);
-    GFL_StrBufFree(label->stringBuffer);
+    GFL_StringBufFree(label->stringBuffer);
     GFL_HeapFree(label);
 }
 
@@ -1477,7 +1483,7 @@ static void IrcRankingLabel_PrintMessage(IrcRankingLabel *label, MsgData *msgDat
     IrcRankingPoint pos;
 
     GFL_BitmapFill(label->bitmap, label->color & 0x1f);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, label->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(msgData, msgId, label->stringBuffer);
     IrcRankingLabel_GetPosition(label, font, &pos);
     PrintQueue_PrintColor(label->queue, label->bitmap, pos.x, pos.y, label->stringBuffer, font, label->color);
     label->busy = TRUE;

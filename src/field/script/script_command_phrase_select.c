@@ -37,7 +37,7 @@ typedef struct {
     u16 *result;
     u16 *result2;
     u16 *decided;
-    PMSIParam *pms;
+    PMSIParam *easyChat;
     // Which of the C-Gear's phrases the select starts from and keeps, when it does
     u32 cgearIndex;
     BOOL useCGear;
@@ -53,7 +53,7 @@ BOOL ScriptCommand_PhraseSelect_CallPhraseSelect(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 *result2 = ScriptReadVar(vm, env);
     u16 *decided = ScriptReadVar(vm, env);
-    u32 kind = PMSI_MODE_WORD;
+    u32 kind = EASY_CHAT_INPUT_MODE_WORD;
     GameEvent *event = GameEvent_Create(gsys, NULL, EventPhraseSelect_Callback, sizeof(PhraseSelectEvent));
     PhraseSelectEvent *data = GameEvent_GetData(event);
     PMSData sentence;
@@ -68,40 +68,40 @@ BOOL ScriptCommand_PhraseSelect_CallPhraseSelect(VM *vm, FieldScriptEnv *env) {
     case PHRASE_SELECT_CGEAR_INTRODUCTION:
         data->cgearIndex = 1;
         data->useCGear = TRUE;
-        kind = PMSI_MODE_SENTENCE;
+        kind = EASY_CHAT_INPUT_MODE_SENTENCE;
         break;
     case PHRASE_SELECT_CGEAR_WHEN_WINDOW:
         data->cgearIndex = 2;
         data->useCGear = TRUE;
-        kind = PMSI_MODE_SENTENCE;
+        kind = EASY_CHAT_INPUT_MODE_SENTENCE;
         break;
     case PHRASE_SELECT_CGEAR_WHEN_LOSE:
         data->cgearIndex = 3;
         data->useCGear = TRUE;
-        kind = PMSI_MODE_SENTENCE;
+        kind = EASY_CHAT_INPUT_MODE_SENTENCE;
         break;
     case PHRASE_SELECT_CGEAR_WHEN_NO_1:
         data->cgearIndex = 4;
         data->useCGear = TRUE;
-        kind = PMSI_MODE_SENTENCE;
+        kind = EASY_CHAT_INPUT_MODE_SENTENCE;
         break;
     case PHRASE_SELECT_WORD:
         data->useCGear = FALSE;
         break;
     case PHRASE_SELECT_DOUBLE_WORD:
         data->useCGear = FALSE;
-        kind = PMSI_MODE_DOUBLE_WORD;
+        kind = EASY_CHAT_INPUT_MODE_DOUBLE_WORD;
         break;
     default:
-        data->pms = NULL;
+        data->easyChat = NULL;
         ScriptWork_CallEvent(work, event);
         return TRUE;
     }
-    data->pms = PMSIParam_Create(kind, 0, 0, 0, GameData_GetSaveControl(gameData), HEAPID_USER);
+    data->easyChat = EasyChatInputParam_Create(kind, 0, 0, 0, GameData_GetSaveControl(gameData), HEAPID_USER);
     if (data->useCGear) {
         CGearPhrases_Get(getCGearDataBlkAddress(GameData_GetSaveControl(GSYS_GetGameData(gsys))), data->cgearIndex,
                          &sentence);
-        PMSIParam_SetSentence(data->pms, &sentence);
+        EasyChatInputParam_SetSentence(data->easyChat, &sentence);
     }
     ScriptWork_CallEvent(work, event);
     return TRUE;
@@ -109,32 +109,32 @@ BOOL ScriptCommand_PhraseSelect_CallPhraseSelect(VM *vm, FieldScriptEnv *env) {
 
 static GameEventReturnCode EventPhraseSelect_Callback(GameEvent *event, u32 *state, void *data_) {
     PhraseSelectEvent *data = GameEvent_GetData(event);
-    PMSIParam *pms = data->pms;
+    PMSIParam *easyChat = data->easyChat;
     u16 words[2];
     PMSData sentence;
 
     switch (*state) {
     case PHRASE_SELECT_STEP_INPUT:
-        if (pms == NULL) {
+        if (easyChat == NULL) {
             return GAMEEVENT_DONE;
         }
-        GSYS_QueueProcAsEvent(event, OVERLAY_ID(185), &PMS_INPUT_PROC_FUNCTIONS, pms);
+        GSYS_QueueProcAsEvent(event, OVERLAY_ID(185), &EASY_CHAT_INPUT_PROC_FUNCTIONS, easyChat);
         (*state)++;
         break;
     case PHRASE_SELECT_STEP_READ_RESULT:
-        if (PMSIParam_IsCanceled(pms)) {
+        if (EasyChatInputParam_IsCanceled(easyChat)) {
             *data->decided = FALSE;
         } else if (data->mode == PHRASE_SELECT_DOUBLE_WORD) {
-            PMSIParam_GetWords(pms, words);
+            EasyChatInputParam_GetWords(easyChat, words);
             *data->result = words[0];
             *data->result2 = words[1];
             *data->decided = TRUE;
         } else if (data->mode == PHRASE_SELECT_WORD) {
-            *data->result = PMSIParam_GetWord(pms);
+            *data->result = EasyChatInputParam_GetWord(easyChat);
             *data->result2 = 0;
             *data->decided = TRUE;
         } else {
-            PMSIParam_GetSentence(pms, &sentence);
+            EasyChatInputParam_GetSentence(easyChat, &sentence);
             if (data->useCGear) {
                 CGearPhrases_Set(
                     getCGearDataBlkAddress(GameData_GetSaveControl(GSYS_GetGameData(GameEvent_GetGameSystem(event)))),
@@ -144,7 +144,7 @@ static GameEventReturnCode EventPhraseSelect_Callback(GameEvent *event, u32 *sta
             *data->result2 = sentence.words[1];
             *data->decided = TRUE;
         }
-        PMSIParam_Free(data->pms);
+        EasyChatInputParam_Free(data->easyChat);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;

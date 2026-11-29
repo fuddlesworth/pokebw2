@@ -28,16 +28,16 @@ BOOL MusicalSystem_CanJoin(PartyPkm *pkm) {
     BOOL result = FALSE;
 
     // Whether it is an egg
-    if (PokeParty_GetParam(pkm, PKM_PARAM_EGG_OR_BAD_EGG, NULL) == TRUE) {
+    if (PokemonParty_GetParam(pkm, PKM_PARAM_EGG_OR_BAD_EGG, NULL) == TRUE) {
         return result;
     }
-    if (hasPokemonChangedForm(PokeParty_GetBoxPkm(pkm)) != TRUE) {
+    if (hasPokemonChangedForm(PokemonParty_GetBoxPkm(pkm)) != TRUE) {
         result = TRUE;
     }
     return result;
 }
 
-MusicalPoke *MusicalSystem_InitPokeFromPkm(PartyPkm *pkm, HeapID heapId) {
+MusicalPoke *MusicalSystem_InitPokemonFromPkm(PartyPkm *pkm, HeapID heapId) {
     int i;
     MusicalPoke *poke = GFL_HeapAllocate(heapId, sizeof(MusicalPoke), TRUE, "musical_system.c", 147);
 
@@ -49,11 +49,11 @@ MusicalPoke *MusicalSystem_InitPokeFromPkm(PartyPkm *pkm, HeapID heapId) {
         poke->equips[i].rotation = 0;
         poke->likedEquips[i] = FALSE;
     }
-    poke->species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    poke->sex = PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
-    poke->form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-    poke->rare = PokeParty_IsRare(pkm);
-    poke->personality = PokeParty_GetParam(pkm, PKM_PARAM_PID, NULL);
+    poke->species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    poke->sex = PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
+    poke->form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    poke->rare = PokemonParty_IsRare(pkm);
+    poke->personality = PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL);
     return poke;
 }
 
@@ -120,11 +120,11 @@ void MusicalSystem_LoadProgramData(Ov210Work *work, SaveControl *save, GameData 
 
     work->program = program;
     if (program >= MUSICAL_PROGRAM_DOWNLOAD) {
-        download = MusicalDist_Load(gameData, heapId);
-        arc = GFL_ArcSysCreateMemoryHandle(MusicalDist_GetData(download), MusicalDist_GetDataSize(download),
-                                           HEAPID_TAIL(heapId));
+        download = MusicalDistribution_Load(gameData, heapId);
+        arc = GFL_ArcSystemCreateMemoryHandle(MusicalDistribution_GetData(download),
+                                              MusicalDistribution_GetDataSize(download), HEAPID_TAIL(heapId));
     } else {
-        arc = GFL_ArcSysCreateFileHandle(ARCID_MUSICAL_PROGRAM + program, HEAPID_TAIL(heapId));
+        arc = GFL_ArcSystemCreateFileHandle(ARCID_MUSICAL_PROGRAM + program, HEAPID_TAIL(heapId));
     }
 
     work->programData = GFL_ArcToolReadHeapNewLZGetLen(arc, MUSICAL_PROGRAM_FILE_DATA, FALSE, heapId, &work->size[0]);
@@ -151,6 +151,6 @@ void MusicalSystem_LoadProgramData(Ov210Work *work, SaveControl *save, GameData 
     GFL_ArcToolFree(arc);
 
     if (program >= MUSICAL_PROGRAM_DOWNLOAD) {
-        MusicalDist_Free(download);
+        MusicalDistribution_Free(download);
     }
 }

@@ -101,7 +101,7 @@ GameEventReturnCode EventCommError_Run(GameEvent *event, u32 *state, void *data)
     switch (*state) {
     case COMM_ERROR_STATE_START:
         DisableAllActorsMovement(Field_GetActorSystem(field));
-        if (GameCommSys_GetLastCommNo(GSYS_GetGameCommSystem(gsys)) == GAME_COMM_NO_INTRUDE) {
+        if (GameCommSystem_GetLastCommNumber(GSYS_GetGameCommSystem(gsys)) == GAME_COMM_NO_INTRUDE) {
             if (GameData_IsForceSeasonSync(GSYS_GetGameData(gsys)) == TRUE) {
                 GFL_NetErrMarkShown();
                 next = EventFieldSubprocessTransition_Create(gsys, field, OVERLAY_ID(36), &COMM_ERROR_PROC_FUNCTIONS,
@@ -161,8 +161,8 @@ GameEventReturnCode EventCommError_RunCommExit(GameEvent *event, u32 *state, voi
         }
         break;
     case COMM_EXIT_STATE_WAIT_BOOT:
-        work = GameCommSys_GetWork(comm);
-        if (work != NULL && GameCommSys_BootCheck(comm)) {
+        work = GameCommSystem_GetWork(comm);
+        if (work != NULL && GameCommSystem_BootCheck(comm)) {
             GameBeaconSearch_StartType35Wait(work);
             return TRUE;
         }

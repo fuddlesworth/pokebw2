@@ -20,7 +20,7 @@ void BattleAppCursor_Delete(BattleAppCursor *cursor) {
 }
 
 void BattleAppCursor_CreateActors(BattleAppCursor *cursor, CellActorUnit *unit, u32 chars, u32 palette, u32 cellAnims) {
-    ClActorSetup setup;
+    CellActorSetup setup;
     u32 i;
 
     setup.x = 0;
@@ -29,9 +29,9 @@ void BattleAppCursor_CreateActors(BattleAppCursor *cursor, CellActorUnit *unit, 
     setup.bgPriority = 1;
     for (i = 0; i < 4; i++) {
         setup.sequence = i;
-        cursor->corners[i] = ClActor_Create(unit, chars, palette, cellAnims, &setup, 1, cursor->heapId);
-        ClActor_SetPalette(cursor->corners[i], 0, 1);
-        ClActor_SetAutoAnim(cursor->corners[i], TRUE);
+        cursor->corners[i] = CellActor_Create(unit, chars, palette, cellAnims, &setup, 1, cursor->heapId);
+        CellActor_SetPalette(cursor->corners[i], 0, 1);
+        CellActor_SetAutoAnim(cursor->corners[i], TRUE);
     }
 }
 
@@ -39,7 +39,7 @@ void BattleAppCursor_DeleteActors(BattleAppCursor *cursor) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        ClActor_Delete(cursor->corners[i]);
+        CellActor_Delete(cursor->corners[i]);
     }
 }
 
@@ -50,33 +50,33 @@ void BattleAppCursor_SetVisible(BattleAppCursor *cursor, BOOL visible) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        ClActor_SetVisible(cursor->corners[i], visible);
+        CellActor_SetVisible(cursor->corners[i], visible);
     }
     cursor->visible = visible;
 }
 
 void BattleAppCursor_SetPosition(BattleAppCursor *cursor, const CursorMoveData *pos) {
-    ClActorPos actorPos;
+    CellActorPosition actorPos;
     u8 halfWidth = pos->width / 2;
     u8 halfHeight = pos->height / 2;
 
     actorPos.x = pos->x - halfWidth;
     actorPos.y = pos->y - halfHeight;
-    ClActor_SetSurfacePos(cursor->corners[0], &actorPos, 1);
+    CellActor_SetSurfacePosition(cursor->corners[0], &actorPos, 1);
     actorPos.x = pos->x - halfWidth;
     actorPos.y = pos->y + halfHeight;
-    ClActor_SetSurfacePos(cursor->corners[1], &actorPos, 1);
+    CellActor_SetSurfacePosition(cursor->corners[1], &actorPos, 1);
     actorPos.x = pos->x + halfWidth;
     actorPos.y = pos->y - halfHeight;
-    ClActor_SetSurfacePos(cursor->corners[2], &actorPos, 1);
+    CellActor_SetSurfacePosition(cursor->corners[2], &actorPos, 1);
     actorPos.x = pos->x + halfWidth;
     actorPos.y = pos->y + halfHeight;
-    ClActor_SetSurfacePos(cursor->corners[3], &actorPos, 1);
+    CellActor_SetSurfacePosition(cursor->corners[3], &actorPos, 1);
 }
 
 void BattleAppTool_QueueWindowScreen(PrintWindow *printWindow) {
-    BmpWin_FlushMap(printWindow->window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(printWindow->window));
+    BmpWindow_FlushMap(printWindow->window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(printWindow->window));
 }
 
 void BattleAppTool_QueueWindowScreens(PrintWindow *printWindows, const u8 *list) {

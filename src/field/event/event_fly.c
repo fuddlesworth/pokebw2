@@ -39,11 +39,11 @@ GameEvent *EventFly_CreateMapChangeEvent(GameSystem *gsys, Field *field, u32 zon
     work->gsys = gsys;
     work->zoneId = zoneId;
     if (getTrainerGender(GetGameDataPlayerInfo(GSYS_GetGameData(gsys))) == GENDER_MALE) {
-        work->effectOut = FLD3DCI_FLY_OUT_MALE;
-        work->effectIn = FLD3DCI_FLY_IN_MALE;
+        work->effectOut = FIELD_3D_CUTIN_FLY_OUT_MALE;
+        work->effectIn = FIELD_3D_CUTIN_FLY_IN_MALE;
     } else {
-        work->effectOut = FLD3DCI_FLY_OUT_FEMALE;
-        work->effectIn = FLD3DCI_FLY_IN_FEMALE;
+        work->effectOut = FIELD_3D_CUTIN_FLY_OUT_FEMALE;
+        work->effectIn = FIELD_3D_CUTIN_FLY_IN_FEMALE;
     }
     LoadZoneSpawnInfoCheckRail(&work->spawn, zoneId);
     return event;
@@ -91,7 +91,7 @@ GameEventReturnCode EventFly_Callback(GameEvent *event, u32 *state, void *data) 
         FieldNoGridMapper_SetCameraAreaEnabled(mapper, FALSE);
         FieldCamera_ClearBind(camera);
         FieldCamera_EVCameraInit(camera);
-        FieldPlayer_GetWPos(Field_GetPlayer(field), &takeoffPosition);
+        FieldPlayer_GetWPosition(Field_GetPlayer(field), &takeoffPosition);
         takeoffSetup.targetCoords.pitch = 0x25d8;
         takeoffSetup.targetCoords.yaw = 0;
         takeoffSetup.targetCoords.distance = 0xed000;
@@ -149,7 +149,7 @@ GameEventReturnCode EventFly_Callback(GameEvent *event, u32 *state, void *data) 
         FieldCamera_ClearBind(camera);
         FieldCameraAnim_EnsureInitDone(camera);
         FieldCamera_SetUseBoundaryEnable(camera, FALSE);
-        FieldPlayer_GetWPos(Field_GetPlayer(field), &landingPosition);
+        FieldPlayer_GetWPosition(Field_GetPlayer(field), &landingPosition);
         landingSetup.targetCoords.pitch = 0x25d8;
         landingSetup.targetCoords.yaw = 0;
         landingSetup.targetCoords.distance = 0xed000;
@@ -172,9 +172,9 @@ GameEventReturnCode EventFly_Callback(GameEvent *event, u32 *state, void *data) 
             break;
         }
         SetActorHidden(FieldPlayer_GetActor(Field_GetPlayer(field)), TRUE);
-        enabled = GFL_BGSysGetEnabledBGsA();
+        enabled = GFL_BGSystemGetEnabledBGsA();
         FieldG2D_SetLCDConfig();
-        GFL_BGSysSetEnabledBGsA(enabled);
+        GFL_BGSystemSetEnabledBGsA(enabled);
         FieldG2D_Prepare3DSurface(field);
         (*state)++;
         break;

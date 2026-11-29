@@ -207,7 +207,7 @@ static int InteractiveSoundSwitch_CalculationVolume(ISSSwitch *sw) {
 }
 
 static void InteractiveSoundSwitch_CommitVolumeCore(ISSSwitch *sw, int masterVolume) {
-    GFL_SndBGMSetVolume(sw->trackMask, InteractiveSoundSwitch_CalculationVolume(sw) * masterVolume / SND_VOLUME_MAX);
+    GFL_SoundBGMSetVolume(sw->trackMask, InteractiveSoundSwitch_CalculationVolume(sw) * masterVolume / SND_VOLUME_MAX);
 }
 
 static BOOL InteractiveSoundSwitch_IsOnCore(ISSSwitch *sw) {

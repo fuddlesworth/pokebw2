@@ -47,21 +47,21 @@ struct BrBtn {
 BrBtnSys *BattleRecorderButtonSystem_Init(int menuID, CellActorUnit *unit, BrRes *res, BrRecordInfo *recordInfo,
                                           BattleRecorderButtonRecovery *recovery, BrBallEffect *ballEffect,
                                           HeapID heapId);
-void BattleRecorderButtonSystem_Exit(BrBtnSys *p_wk);
-void BattleRecorderButtonSystem_Main(BrBtnSys *p_wk);
+void BattleRecorderButtonSystem_Exit(BrBtnSys *p_work);
+void BattleRecorderButtonSystem_Main(BrBtnSys *p_work);
 // BR_BTN_INPUT_*, with the pressed button's BATTLE_RECORDER_BUTTON_DATA_PARAM_DATA1 and DATA2
 u32 BattleRecorderButtonSystem_GetInput(const BrBtnSys *cp_work, u32 *p_data1, u32 *p_data2);
 BOOL BattleRecorderButtonSystem_IsBusy(const BrBtnSys *cp_work);
 u32 BattleRecorderButtonSystem_GetExitResult(const BrBtnSys *cp_work);
 
 // A button labelled with the message messageID of msg
-BrBtn *BattleRecorderButton_InitEx(const ClActorSetup *setup, u16 messageID, u16 width, u32 display,
+BrBtn *BattleRecorderButton_InitEx(const CellActorSetup *setup, u16 messageID, u16 width, u32 display,
                                    CellActorUnit *unit, BmpOamSys *bmpoam, Font *font, MsgData *msg,
                                    const BattleRecorderResourceObjData *obj, HeapID heapId);
-BrBtn *BattleRecorderButton_Init(const ClActorSetup *setup, const StrBuf *str, u16 width, u32 display,
+BrBtn *BattleRecorderButton_Init(const CellActorSetup *setup, const StrBuf *str, u16 width, u32 display,
                                  CellActorUnit *unit, BmpOamSys *bmpoam, Font *font,
                                  const BattleRecorderResourceObjData *obj, HeapID heapId);
-void BattleRecorderButton_Exit(BrBtn *p_wk);
+void BattleRecorderButton_Exit(BrBtn *p_work);
 // Whether the touch is on the button, playing the press sound if it is
 BOOL BattleRecorderButton_GetTrg(const BrBtn *cp_work, u32 x, u32 y);
 BOOL BattleRecorderButton_GetHit(const BrBtn *cp_work, u32 x, u32 y);

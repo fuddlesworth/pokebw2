@@ -66,7 +66,7 @@ LocalTvtCallData *LocalXtransceiverCallData_Create(GameSystem *gsys, GameData *g
     data->gameData = gameData;
     data->gsys = gsys;
     data->save = getHollow_RivalBlk(GameData_GetSaveControl(gameData));
-    data->entries = GFL_ArcSysReadHeapNewLZ(ARCID_LOCAL_TVT_CALL_DATA, 0, FALSE, heapId);
+    data->entries = GFL_ArcSystemReadHeapNewLZ(ARCID_LOCAL_TVT_CALL_DATA, 0, FALSE, heapId);
     return data;
 }
 
@@ -92,7 +92,7 @@ u32 LocalXtransceiverCallData_GetBackground(LocalTvtCallData *data, u16 person) 
 u32 LocalXtransceiverCallData_GetObject(LocalTvtCallData *data, u16 person) {
     LocalTvtCallEntry *entry = LocalXtransceiverCallData_GetEntry(data, person);
 
-    return LocalXtransceiverCallData_GetZoneObject(data, GetVersionedMapChangeZoneNum2(entry->zoneId));
+    return LocalXtransceiverCallData_GetZoneObject(data, GetVersionedMapChangeZoneNumber2(entry->zoneId));
 }
 
 u32 LocalXtransceiverCallData_GetBadgeCount(LocalTvtCallData *data) {

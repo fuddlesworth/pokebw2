@@ -217,7 +217,7 @@ typedef struct {
     GymElecFog *fog;
     GymElecFollowers *followers;
     GymElecScene *scene;
-    ISSSwitchSys *switchSys;
+    ISSSwitchSys *switchSystem;
     GymElecStageObjects *stageObjects;
     GymElecModels *models;
     GymElecEffects *effects;
@@ -226,7 +226,7 @@ typedef struct {
 
 typedef struct {
     GymElecFog *fog;
-    ISSSwitchSys *switchSys;
+    ISSSwitchSys *switchSystem;
     GymElecStageObjects *stageObjects;
     GymElecEffects *effects;
     GameSystem *gsys;
@@ -425,7 +425,7 @@ void GymElec_Init(Field *field) {
     GymElecWork *wk = Field_AllocGimmickWorkBlock(field, GIMMICK_ID, heapId, sizeof(GymElecWork));
 
     wk->save = GymElec_GetSave(field);
-    wk->switchSys = ISS_GetSwitchSys(GameSystem_GetISS(Field_GetGameSystem(field)));
+    wk->switchSystem = InteractiveSound_GetSwitchSystem(GameSystem_GetInteractiveSound(Field_GetGameSystem(field)));
     wk->scene = GymElecScene_Create(Field_GetExpObjSystem(field), heapId);
     wk->fog =
         GymElecFog_Create(Field_GetFog(field), Field_GetCameraSystem(field), sFogStages, NELEMS(sFogStages), 0, heapId);
@@ -439,7 +439,7 @@ void GymElec_Init(Field *field) {
 void GymElec_End(Field *field) {
     GymElecWork *wk = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
 
-    ISSSwitchSys_ResetMuteStateChangeRequests(wk->switchSys);
+    InteractiveSoundSwitchSystem_ResetMuteStateChangeRequests(wk->switchSystem);
     GymElecEffects_Delete(wk->effects);
     GymElecModels_Delete(wk->models);
     GymElecStageObjects_Delete(wk->stageObjects);
@@ -486,7 +486,7 @@ void GymElec_SetFollower(Field *field, BOOL attach, u16 actorId, u32 index) {
     GymElecWork *wk = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
 
     if (attach) {
-        GFL_SndSEPlay(SEQ_SE_GYM_E03);
+        GFL_SoundSEPlay(SEQ_SE_GYM_E03);
         GymElecFollowers_Attach(wk->followers, actorId, index);
     } else {
         GymElecFollowers_Detach(wk->followers, actorId, index);
@@ -550,21 +550,21 @@ static void GymElec_ApplyProgress(GymElecWork *wk, GymElecSave *save, Field *fie
     case PROGRESS_START:
         GymElecFog_SetEnabled(wk->fog, TRUE);
         GymElecFog_SetStage(wk->fog, 0);
-        ISSSwitch_ReqSwitchMuteStateChange(wk->switchSys, 1, FALSE, SEQ_BGM_ERECTRIC_GYM_01);
-        ISSSwitch_ReqSwitchMuteStateChange(wk->switchSys, 2, FALSE, SEQ_BGM_ERECTRIC_GYM_01);
+        InteractiveSoundSwitch_RequestSwitchMuteStateChange(wk->switchSystem, 1, FALSE, SEQ_BGM_ERECTRIC_GYM_01);
+        InteractiveSoundSwitch_RequestSwitchMuteStateChange(wk->switchSystem, 2, FALSE, SEQ_BGM_ERECTRIC_GYM_01);
         break;
     case PROGRESS_STAGE_1:
         GymElecFog_SetEnabled(wk->fog, TRUE);
         GymElecFog_SetStage(wk->fog, 1);
-        ISSSwitch_ReqSwitchMuteStateChange(wk->switchSys, 1, TRUE, SEQ_BGM_ERECTRIC_GYM_01);
+        InteractiveSoundSwitch_RequestSwitchMuteStateChange(wk->switchSystem, 1, TRUE, SEQ_BGM_ERECTRIC_GYM_01);
         GymElecStageObjects_ShowEnd(wk->stageObjects, 0);
         GymElecStageObjects_Play(wk->stageObjects, 3);
         break;
     case PROGRESS_STAGE_2:
         GymElecFog_SetEnabled(wk->fog, TRUE);
         GymElecFog_SetStage(wk->fog, 2);
-        ISSSwitch_ReqSwitchMuteStateChange(wk->switchSys, 1, TRUE, SEQ_BGM_ERECTRIC_GYM_01);
-        ISSSwitch_ReqSwitchMuteStateChange(wk->switchSys, 2, TRUE, SEQ_BGM_ERECTRIC_GYM_01);
+        InteractiveSoundSwitch_RequestSwitchMuteStateChange(wk->switchSystem, 1, TRUE, SEQ_BGM_ERECTRIC_GYM_01);
+        InteractiveSoundSwitch_RequestSwitchMuteStateChange(wk->switchSystem, 2, TRUE, SEQ_BGM_ERECTRIC_GYM_01);
         GymElecStageObjects_ShowEnd(wk->stageObjects, 0);
         GymElecStageObjects_ShowEnd(wk->stageObjects, 1);
         GymElecStageObjects_Play(wk->stageObjects, 3);
@@ -610,7 +610,7 @@ static GymElecScene *GymElecScene_Create(FieldExpObjSystem *expObj, HeapID heapI
     }
     obj = GymElecScene_GetObject(scene, OBJECT_MUSIC);
     scene->musicActor = GymElecObject_GetActor(obj);
-    frame = GFL_SndBGMGetTick() % GYM_ELEC_MUSIC_LOOP_TICKS * 30 / GYM_ELEC_MUSIC_LOOP_TICKS;
+    frame = GFL_SoundBGMGetTick() % GYM_ELEC_MUSIC_LOOP_TICKS * 30 / GYM_ELEC_MUSIC_LOOP_TICKS;
     GymElecObject_PlayAllFrom(obj, FX32_CONST(frame));
     GymElecObject_SetPaused(obj, 0, TRUE);
     return scene;
@@ -630,7 +630,7 @@ static void GymElecScene_Update(GymElecScene *scene) {
     frames = halfFrames / 2;
     scene->halfFrame = halfFrames % 2;
     while (frames != 0) {
-        GFL_G3DActorStepAnmFrameLoop(scene->musicActor, 0, FX32_ONE);
+        GFL_G3DActorStepAnimFrameLoop(scene->musicActor, 0, FX32_ONE);
         frames--;
     }
     scene->vblankCount = vblankCount;
@@ -658,17 +658,17 @@ static void GymElecObject_Play(GymElecObject *obj, u32 anm) {
 }
 
 static void GymElecObject_PlayFrom(GymElecObject *obj, u32 anm, fx32 frame) {
-    FieldExpObj_SetAnm(obj->expObj, obj->scene, obj->actor, anm, TRUE);
-    FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(obj->expObj, obj->scene, obj->actor, anm), FALSE);
-    FieldExpObj_SetAnmFrame(obj->expObj, obj->scene, obj->actor, anm, frame);
+    FieldExpObj_SetAnim(obj->expObj, obj->scene, obj->actor, anm, TRUE);
+    FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(obj->expObj, obj->scene, obj->actor, anm), FALSE);
+    FieldExpObj_SetAnimFrame(obj->expObj, obj->scene, obj->actor, anm, frame);
 }
 
 static void GymElecObject_SetPaused(GymElecObject *obj, u32 anm, BOOL paused) {
-    FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(obj->expObj, obj->scene, obj->actor, anm), paused);
+    FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(obj->expObj, obj->scene, obj->actor, anm), paused);
 }
 
 static BOOL GymElecObject_IsFinished(GymElecObject *obj, u32 anm) {
-    return FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(obj->expObj, obj->scene, obj->actor, anm));
+    return FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(obj->expObj, obj->scene, obj->actor, anm));
 }
 
 static void GymElecObject_PlayAll(GymElecObject *obj) {
@@ -691,7 +691,7 @@ static void GymElecObject_ClearAll(GymElecObject *obj) {
     int i;
 
     for (i = 0; i < sActors[obj->actor].animationCount; i++) {
-        FieldExpObj_SetAnm(obj->expObj, obj->scene, obj->actor, i, FALSE);
+        FieldExpObj_SetAnim(obj->expObj, obj->scene, obj->actor, i, FALSE);
     }
 }
 
@@ -710,7 +710,7 @@ static void GymElecObject_SetLooped(GymElecObject *obj, BOOL looped) {
     int i;
 
     for (i = 0; i < sActors[obj->actor].animationCount; i++) {
-        FieldExpObjAnm_SetLooped(FieldExpObj_GetAnmInfo(obj->expObj, obj->scene, obj->actor, i), looped);
+        FieldExpObjAnim_SetLooped(FieldExpObj_GetAnimInfo(obj->expObj, obj->scene, obj->actor, i), looped);
     }
 }
 
@@ -720,10 +720,10 @@ static void GymElecObject_ShowEnd(GymElecObject *obj) {
     FieldExpObjAnm *anm;
 
     for (i = 0; i < sActors[obj->actor].animationCount; i++) {
-        FieldExpObj_SetAnm(obj->expObj, obj->scene, obj->actor, i, TRUE);
-        anm = FieldExpObj_GetAnmInfo(obj->expObj, obj->scene, obj->actor, i);
-        FieldExpObjAnm_SetPaused(anm, TRUE);
-        FieldExpObj_SetAnmFrame(obj->expObj, obj->scene, obj->actor, i, FieldExpObjAnim_GetLastFrame(anm));
+        FieldExpObj_SetAnim(obj->expObj, obj->scene, obj->actor, i, TRUE);
+        anm = FieldExpObj_GetAnimInfo(obj->expObj, obj->scene, obj->actor, i);
+        FieldExpObjAnim_SetPaused(anm, TRUE);
+        FieldExpObj_SetAnimFrame(obj->expObj, obj->scene, obj->actor, i, FieldExpObjAnim_GetLastFrame(anm));
     }
 }
 
@@ -870,7 +870,7 @@ static void GymElecFollower_Update(Follower *follower) {
     VecFx32 pos;
 
     if (follower->actor != NULL) {
-        CopyActorWPos(follower->actor, &pos);
+        CopyActorWPosition(follower->actor, &pos);
         GymElecObject_SetTranslation(follower->object, &pos);
     }
 }
@@ -1032,7 +1032,7 @@ static void GymElecEffects_Update(GymElecEffects *effects) {
     int i;
 
     effects->func(effects);
-    FieldPlayer_GetWPos(effects->player, &pos);
+    FieldPlayer_GetWPosition(effects->player, &pos);
     for (i = 0; i < BURST_COUNT; i++) {
         GymElecBurst_Update(&effects->bursts[i], &pos);
     }
@@ -1042,8 +1042,8 @@ static void GymElecEffects_SetMode(GymElecEffects *effects, u32 mode) {
     effects->state = EFFECT_STEP_START;
     switch (mode) {
     case EFFECTS_MODE_IDLE:
-        if (GFL_SndIsPlaying(SEQ_SE_GYM_E04)) {
-            GFL_SndStop();
+        if (GFL_SoundIsPlaying(SEQ_SE_GYM_E04)) {
+            GFL_SoundStop();
         }
         effects->func = GymElecEffects_Mode0;
         break;
@@ -1117,7 +1117,7 @@ static void GymElecEffects_Mode1(GymElecEffects *effects) {
 
     switch (effects->state) {
     case EFFECT_STEP_START:
-        GFL_SndSEPlay(SEQ_SE_GYM_E01);
+        GFL_SoundSEPlay(SEQ_SE_GYM_E01);
         for (i = 0; i < EFFECT_OBJECT_COUNT; i++) {
             GymElecObject_ClearAll(effects->objects[i]);
             GymElecObject_Play(effects->objects[i], 1);
@@ -1142,7 +1142,7 @@ static void GymElecEffects_Mode2(GymElecEffects *effects) {
 
     switch (effects->state) {
     case EFFECT_STEP_START:
-        GFL_SndSEPlay(SEQ_SE_GYM_E04);
+        GFL_SoundSEPlay(SEQ_SE_GYM_E04);
         for (i = 0; i < EFFECT_OBJECT_COUNT; i++) {
             GymElecObject_ClearAll(effects->objects[i]);
             GymElecObject_Play(effects->objects[i], 2);
@@ -1183,7 +1183,7 @@ static void GymElecBurst_Update(Burst *burst, const VecFx32 *playerPos) {
     }
     switch (burst->state) {
     case BURST_STEP_START:
-        GFL_SndSEPlay(SEQ_SE_GYM_E02);
+        GFL_SoundSEPlay(SEQ_SE_GYM_E02);
         for (i = 0; i < burst->count; i++) {
             VEC_Add(&burst->offsets[i], playerPos, &pos);
             pos.y = FX32_CONST(85);
@@ -1234,7 +1234,7 @@ static GameEvent *GymElec_CreateProgressEvent(GameSystem *gsys, GymElecFog *fog,
     ProgressEventWork *work = GameEvent_GetData(event);
 
     work->fog = fog;
-    work->switchSys = ISS_GetSwitchSys(GameSystem_GetISS(gsys));
+    work->switchSystem = InteractiveSound_GetSwitchSystem(GameSystem_GetInteractiveSound(gsys));
     work->progress = progress;
     work->gsys = gsys;
     work->stageObjects = stageObjects;
@@ -1250,11 +1250,11 @@ static GameEventReturnCode GymElec_ProgressEvent(GameEvent *event, u32 *state, v
     case PROGRESS_EVENT_START:
         switch (work->progress) {
         case TRANSITION_STAGE_1:
-            ISSSwitchSys_ReqSwitchFadeIn(work->switchSys, 1);
+            InteractiveSoundSwitchSystem_RequestSwitchFadeIn(work->switchSystem, 1);
             GymElecStageObjects_FadeIn(work->stageObjects, 3, 60);
             break;
         case TRANSITION_STAGE_2:
-            ISSSwitchSys_ReqSwitchFadeIn(work->switchSys, 2);
+            InteractiveSoundSwitchSystem_RequestSwitchFadeIn(work->switchSystem, 2);
             GymElecStageObjects_FadeIn(work->stageObjects, 4, 60);
             break;
         case TRANSITION_FOG_CLEARED:

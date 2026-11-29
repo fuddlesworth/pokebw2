@@ -22,7 +22,7 @@ struct NoGearWork {
     u16 heapId;
     u32 unk_0c;
     u32 unk_10;
-    // The characters of BG 6, as GFL_BGSysLoadArcNCGRDynamic returns them
+    // The characters of BG 6, as GFL_BGSystemLoadArcNCGRDynamic returns them
     u32 chars;
     GameSystem *gsys;
     u32 unk_1c;
@@ -97,50 +97,50 @@ static void NoGear_SetFunction(NoGearWork *work, NoGearFunction func, int line) 
 }
 
 static void NoGear_LoadGraphics(NoGearWork *work) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_C_GEAR, work->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_C_GEAR, work->heapId);
     u32 gender = getTrainerGender(GetGameDataPlayerInfo(GSYS_GetGameData(work->gsys)));
 
     GFL_G2DIOLoadArcNCLRDefault(arc, sPaletteFileIds[gender], PALTYPE_SUB_BG, 0, 0, work->heapId);
-    work->chars = GFL_BGSysLoadArcNCGRDynamic(arc, 2, 6, 0, FALSE, work->heapId);
+    work->chars = GFL_BGSystemLoadArcNCGRDynamic(arc, 2, 6, 0, FALSE, work->heapId);
     GFL_G2DIOLoadNSCRSync(arc, 3, 6, 0, (u16)work->chars, 0, FALSE, work->heapId);
     GFL_ArcToolFree(arc);
     GFL_NetSetIconScreen(FALSE, work->heapId);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void NoGear_SetupBGs(void) {
     int bg;
 
     for (bg = 4; bg <= 7; bg++) {
-        GFL_BGSysSetBGEnabled(bg, FALSE);
+        GFL_BGSystemSetBGEnabled(bg, FALSE);
     }
 
     {
         BGSetup setup = sBG6Setup;
 
-        GFL_BGSysCreateBG(6, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(6, TRUE);
-        GFL_BGSysSetBGPriority(6, 3);
-        GFL_BGSysFillScrArea(6, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
-        GFL_BGSysLoadScr(6);
+        GFL_BGSystemCreateBG(6, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(6, TRUE);
+        GFL_BGSystemSetBGPriority(6, 3);
+        GFL_BGSystemFillScriptArea(6, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemLoadScript(6);
     }
     {
         BGSetup setup = sBG5Setup;
 
-        GFL_BGSysCreateBG(5, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(5, TRUE);
-        GFL_BGSysSetBGPriority(5, 1);
-        GFL_BGSysFillScrArea(5, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
-        GFL_BGSysLoadScr(5);
+        GFL_BGSystemCreateBG(5, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(5, TRUE);
+        GFL_BGSystemSetBGPriority(5, 1);
+        GFL_BGSystemFillScriptArea(5, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemLoadScript(5);
     }
     {
         BGSetup setup = sBG4Setup;
 
-        GFL_BGSysCreateBG(4, &setup, BGMODE_TEXT);
-        GFL_BGSysSetBGEnabled(4, TRUE);
-        GFL_BGSysSetBGPriority(4, 2);
-        GFL_BGSysFillScrArea(4, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
-        GFL_BGSysLoadScr(4);
+        GFL_BGSystemCreateBG(4, &setup, BGMODE_TEXT);
+        GFL_BGSystemSetBGEnabled(4, TRUE);
+        GFL_BGSystemSetBGPriority(4, 2);
+        GFL_BGSystemFillScriptArea(4, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemLoadScript(4);
     }
 }
 
@@ -151,23 +151,23 @@ static void NoGear_Init(NoGearWork *work) {
 }
 
 static void NoGear_Release(NoGearWork *work) {
-    GFL_BGSysFreeCharMemory(6, (u16)work->chars, (u16)(work->chars >> 16));
-    GFL_BGSysReleaseBG(4);
-    GFL_BGSysReleaseBG(5);
-    GFL_BGSysReleaseBG(6);
-    GFL_BGSysSetBGEnabled(4, FALSE);
-    GFL_BGSysSetBGEnabled(5, FALSE);
-    GFL_BGSysSetBGEnabled(6, FALSE);
-    GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
+    GFL_BGSystemFreeCharMemory(6, (u16)work->chars, (u16)(work->chars >> 16));
+    GFL_BGSystemReleaseBG(4);
+    GFL_BGSystemReleaseBG(5);
+    GFL_BGSystemReleaseBG(6);
+    GFL_BGSystemSetBGEnabled(4, FALSE);
+    GFL_BGSystemSetBGEnabled(5, FALSE);
+    GFL_BGSystemSetBGEnabled(6, FALSE);
+    GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
 }
 
 static void NoGear_Idle(NoGearWork *work) {
 }
 
 NoGearWork *NoGear_Create(CGearSettings *saveData, FieldSubscreen *subscreen, GameSystem *gsys) {
-    NoGearWork *work = GFL_HeapAllocate(HEAPID_FIELDMAP, sizeof(NoGearWork), TRUE, "no_gear.c", 376);
+    NoGearWork *work = GFL_HeapAllocate(HEAPID_FIELD_MAP, sizeof(NoGearWork), TRUE, "no_gear.c", 376);
 
-    work->heapId = HEAPID_FIELDMAP;
+    work->heapId = HEAPID_FIELD_MAP;
     work->gsys = gsys;
     NoGear_Init(work);
     return work;
@@ -178,7 +178,7 @@ void NoGear_Update(NoGearWork *work) {
         work->func(work);
     }
     // The connection state is fetched but not used
-    WihDwc_GetStatus(GameData_GetWifiList(GSYS_GetGameData(work->gsys)));
+    WirelessScanDwc_GetStatus(GameData_GetWifiList(GSYS_GetGameData(work->gsys)));
 }
 
 void NoGear_Draw(NoGearWork *work) {

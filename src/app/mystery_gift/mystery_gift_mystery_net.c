@@ -357,7 +357,7 @@ u32 MysteryNet_GetError(MysteryNet *net) {
 
 void MysteryNet_ClearError(MysteryNet *net) {
     if (net->wifiWork != NULL) {
-        WihDwc_Destroy(net->wifiWork);
+        WirelessScanDwc_Destroy(net->wifiWork);
         net->wifiWork = NULL;
     }
     MysteryNet_ChangeState(net, MYSTERY_NET_STATE_IDLE);
@@ -428,19 +428,19 @@ static void MysteryNet_WirelessStart(MysteryNetSequence *seq, int *state, void *
     switch (*state) {
     case WIRELESS_START_STATE_INIT:
         GFL_NetInit(&sNetInit, NULL, net);
-        GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
+        GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
         *state = WIRELESS_START_STATE_WAIT_INIT;
         break;
     case WIRELESS_START_STATE_WAIT_INIT:
         if (GFL_NetIsInitialized()) {
             GFL_NetSetIconScreen(TRUE, net->heapId);
-            net->wifiWork = WihDwc_Create(4, net->heapId);
+            net->wifiWork = WirelessScanDwc_Create(4, net->heapId);
             GFL_NetStartScan();
             *state = WIRELESS_START_STATE_READY;
         }
         break;
     case WIRELESS_START_STATE_READY:
-        GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+        GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
         MysteryNetSequence_SetNext(seq, MysteryNet_WirelessReady);
         break;
     }
@@ -451,7 +451,7 @@ static void MysteryNet_WirelessEnd(MysteryNetSequence *seq, int *state, void *wo
 
     switch (*state) {
     case WIRELESS_END_STATE_DESTROY_WORK:
-        WihDwc_Destroy(net->wifiWork);
+        WirelessScanDwc_Destroy(net->wifiWork);
         net->wifiWork = NULL;
         *state = WIRELESS_END_STATE_EXIT_NET;
         break;
@@ -477,8 +477,8 @@ static void MysteryNet_WirelessEnd(MysteryNetSequence *seq, int *state, void *wo
 static void MysteryNet_WirelessReady(MysteryNetSequence *seq, int *state, void *work) {
     MysteryNet *net = work;
 
-    WihDwc_TickTimers();
-    net->beaconFlags = WihDwc_GetStatus(NULL);
+    WirelessScanDwc_TickTimers();
+    net->beaconFlags = WirelessScanDwc_GetStatus(NULL);
 }
 
 static void MysteryNet_BeaconStart(MysteryNetSequence *seq, int *state, void *work) {
@@ -498,14 +498,14 @@ static void MysteryNet_BeaconStart(MysteryNetSequence *seq, int *state, void *wo
         init.heapId = net->heapId;
         net->beacon = DeliveryBeacon_Init(&init);
         DeliveryBeacon_RecvStart(net->beacon);
-        GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
+        GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
         net->result = MYSTERY_NET_RECV_NONE;
         *state = BEACON_START_STATE_WAIT_INIT;
         break;
     case BEACON_START_STATE_WAIT_INIT:
         if (GFL_NetIsInitialized()) {
             GFL_NetSetIconScreen(TRUE, net->heapId);
-            GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
+            GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
             *state = BEACON_START_STATE_READY;
         }
         break;

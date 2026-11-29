@@ -20,7 +20,7 @@
 
 static void ClearFollowNpcData(FieldFollowWk *wk);
 
-FieldFollowWk *InitFieldFollowWk(HeapID heapId) {
+FieldFollowWk *InitFieldFollowWork(HeapID heapId) {
     FieldFollowWk *wk = GFL_HeapAllocate(heapId, sizeof(FieldFollowWk), TRUE, "pair_sys.c", 39);
 
     wk->heapId = heapId;
@@ -28,7 +28,7 @@ FieldFollowWk *InitFieldFollowWk(HeapID heapId) {
     return wk;
 }
 
-void FreeFieldFollowWk(FieldFollowWk *wk) {
+void FreeFieldFollowWork(FieldFollowWk *wk) {
     MI_CpuFill8(wk, 0, sizeof(FieldFollowWk));
     GFL_HeapFree(wk);
 }
@@ -56,7 +56,7 @@ static BOOL setupNpcFollower(GameData *gameData, u8 index, u8 isPersistent, u32 
     wk->scrId = scrId;
     wk->trainerId = trainerId;
     EventWork_FlagSet(eventWork, FLAG_FOLLOWER);
-    *EventWork_GetWkPtr(eventWork, WORK_FOLLOWER) = index;
+    *EventWork_GetWorkPtr(eventWork, WORK_FOLLOWER) = index;
     return TRUE;
 }
 
@@ -66,7 +66,7 @@ void ShutdownFollowWork(GameData *gameData) {
 
     if (GameData_CheckPairFlag(gameData)) {
         EventWork_FlagReset(eventWork, FLAG_FOLLOWER);
-        *EventWork_GetWkPtr(eventWork, WORK_FOLLOWER) = FOLLOWER_INDEX_NONE;
+        *EventWork_GetWorkPtr(eventWork, WORK_FOLLOWER) = FOLLOWER_INDEX_NONE;
         ClearFollowNpcData(wk);
     }
 }
@@ -74,7 +74,7 @@ void ShutdownFollowWork(GameData *gameData) {
 void TryRespawnFollowActor(GameData *gameData, u32 behind) {
     FieldFollowWk *wk = GetFieldFollowerCfg(gameData);
     EventWork *eventWork = GameData_GetEventWork(gameData);
-    MMSys *mmSystem = GameData_GetMMSys(gameData);
+    MMSys *mmSystem = GameData_GetMMSystem(gameData);
     FieldActor *player;
     FieldActor *actor;
     s16 x, z;
@@ -90,9 +90,9 @@ void TryRespawnFollowActor(GameData *gameData, u32 behind) {
         return;
     }
     player = FindPlayerFieldActor(mmSystem);
-    x = GetGPosX(player);
-    z = GetGPosZ(player);
-    dir = GetActorFaceDir(player);
+    x = GetGPositionX(player);
+    z = GetGPositionZ(player);
+    dir = GetActorFaceDirection(player);
     zoneId = GetActorZoneID(player);
     hidden = TRUE;
     if (behind == 1) {
@@ -113,7 +113,7 @@ void updateFollowerModel(GameData *gameData) {
 
     GetFieldFollowerCfg(gameData);
     eventWork = GameData_GetEventWork(gameData);
-    mmSystem = GameData_GetMMSys(gameData);
+    mmSystem = GameData_GetMMSystem(gameData);
     if (!EventWork_FlagGet(eventWork, FLAG_FOLLOWER)) {
         return;
     }
@@ -124,10 +124,10 @@ void updateFollowerModel(GameData *gameData) {
     }
     if (IsActorHidden(actor)) {
         FieldActor *player = FindPlayerFieldActor(mmSystem);
-        GridPos pos;
+        GridPosition pos;
 
         GetActorInitGPosition(player, &pos);
-        SetActorGPosition(actor, pos.x, pos.y, pos.z, GetActorFaceDir(player));
+        SetActorGPosition(actor, pos.x, pos.y, pos.z, GetActorFaceDirection(player));
         SetActorHidden(actor, FALSE);
         SetActorFlag256(actor, FALSE);
     }
@@ -137,7 +137,7 @@ static u16 getFollowFlagStatus(GameData *gameData) {
     EventWork *eventWork = GameData_GetEventWork(gameData);
 
     if (EventWork_FlagGet(eventWork, FLAG_FOLLOWER)) {
-        return *EventWork_GetWkPtr(eventWork, WORK_FOLLOWER);
+        return *EventWork_GetWorkPtr(eventWork, WORK_FOLLOWER);
     }
     return FOLLOWER_INDEX_NONE;
 }
@@ -176,7 +176,7 @@ BOOL ScriptCommand_PairSystem_ActorPairSet(VM *vm, FieldScriptEnv *env) {
     u16 trainerId = ScriptReadAny(vm, env);
     u16 scrId = ScriptReadAny(vm, env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    FieldActor *actor = FindFieldActor(GameData_GetMMSys(gameData), actorId);
+    FieldActor *actor = FindFieldActor(GameData_GetMMSystem(gameData), actorId);
 
     if (actor == NULL) {
         return TRUE;
@@ -184,8 +184,8 @@ BOOL ScriptCommand_PairSystem_ActorPairSet(VM *vm, FieldScriptEnv *env) {
     if (scrId == 0) {
         scrId = FieldActor_GetSCRID(actor);
     }
-    setupNpcFollower(gameData, index, isPersistent, actorId, FldAct_GetObjCode(actor), scrId, trainerId);
-    ChangeActorMoveCodeSeq(actor, MOVE_CODE_FOLLOW_PLAYER);
+    setupNpcFollower(gameData, index, isPersistent, actorId, FieldActor_GetObjCode(actor), scrId, trainerId);
+    ChangeActorMoveCodeSequence(actor, MOVE_CODE_FOLLOW_PLAYER);
     ChangeActorUID(actor, FOLLOWER_ACTOR_ID);
     SetActorSCRID(actor, scrId);
     if (isPersistent == TRUE) {
@@ -198,11 +198,11 @@ BOOL ScriptCommand_PairSystem_ActorPairEnd(VM *vm, FieldScriptEnv *env) {
     u16 scrId = ScriptReadAny(vm, env);
     u16 moveCode = ScriptReadAny(vm, env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    FieldActor *actor = FindFieldActor(GameData_GetMMSys(gameData), FOLLOWER_ACTOR_ID);
+    FieldActor *actor = FindFieldActor(GameData_GetMMSystem(gameData), FOLLOWER_ACTOR_ID);
 
     if (actor != NULL) {
         SetActorSCRID(actor, scrId);
-        ChangeActorMoveCodeSeq(actor, moveCode);
+        ChangeActorMoveCodeSequence(actor, moveCode);
         if (!GetFollowWorkIsPersistent(gameData)) {
             ChangeActorUID(actor, GetFollowActorOriginActorID(gameData));
         }
@@ -224,7 +224,7 @@ BOOL ScriptCommand_PairSystem_ActorPairGetTrainerID(VM *vm, FieldScriptEnv *env)
 
 BOOL ScriptCommand_PairSystem_ActorPairSetMoveEnable(VM *vm, FieldScriptEnv *env) {
     u8 enable = VM_Read8(vm);
-    FieldActor *actor = FindFieldActor(GameData_GetMMSys(FieldScriptEnv_GetGameData(env)), FOLLOWER_ACTOR_ID);
+    FieldActor *actor = FindFieldActor(GameData_GetMMSystem(FieldScriptEnv_GetGameData(env)), FOLLOWER_ACTOR_ID);
 
     if (actor == NULL) {
         return TRUE;

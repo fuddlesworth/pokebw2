@@ -69,7 +69,7 @@ void FieldNoGridMapper_SetCameraAreaEnabled(NoGridMapper *mapper, BOOL enabled) 
 static void FieldNoGridMapper_Load(NoGridMapper *mapper, const NoGridMapperHeader *header, u32 heapId) {
     FieldNoGridMapper_Reset(mapper);
     if (header->railFileId != NO_GRID_RAIL_NONE) {
-        u32 fileCount = GFL_ArcSysGetDataMax(ARCID_RAIL_HEADERS);
+        u32 fileCount = GFL_ArcSystemGetDataMax(ARCID_RAIL_HEADERS);
 
         FieldRailLoader_LoadFile(mapper->railLoader, header->railFileId, heapId);
         FieldRailSystem_Load(mapper->railSystem, FieldRailLoader_GetRailData(mapper->railLoader));
@@ -85,10 +85,10 @@ static void FieldNoGridMapper_Load(NoGridMapper *mapper, const NoGridMapperHeade
 
 void FieldNoGridMapper_LoadByHeader(NoGridMapper *mapper, u32 railId, u32 heapId) {
     NoGridMapperHeader *header =
-        GFL_HeapAllocate(HEAPID_TAIL((HeapID)heapId), GFL_ArcSysGetDataLength(ARCID_RAIL_DATA, railId), TRUE,
+        GFL_HeapAllocate(HEAPID_TAIL((HeapID)heapId), GFL_ArcSystemGetDataLength(ARCID_RAIL_DATA, railId), TRUE,
                          "field_nogrid_mapper.c", 221);
 
-    GFL_ArcSysRead(header, ARCID_RAIL_DATA, railId);
+    GFL_ArcSystemRead(header, ARCID_RAIL_DATA, railId);
     FieldNoGridMapper_Load(mapper, header, heapId);
     GFL_HeapFree(header);
 }
@@ -151,11 +151,11 @@ void FieldNoGridMapper_CreatePositionExternal(NoGridMapper *mapper, u32 zoneId, 
                                               RailPosition *pos, HeapID heapId) {
     HeapID tailHeapId = HEAPID_TAIL(heapId);
     NoGridMapperHeader *header =
-        GFL_HeapAllocate(tailHeapId, GFL_ArcSysGetDataLength(ARCID_RAIL_DATA, GetRailIDForZone(zoneId)), TRUE,
+        GFL_HeapAllocate(tailHeapId, GFL_ArcSystemGetDataLength(ARCID_RAIL_DATA, GetRailIDForZone(zoneId)), TRUE,
                          "field_nogrid_mapper.c", 457);
     RailLoader *loader;
 
-    GFL_ArcSysRead(header, ARCID_RAIL_DATA, GetRailIDForZone(zoneId));
+    GFL_ArcSystemRead(header, ARCID_RAIL_DATA, GetRailIDForZone(zoneId));
     loader = FieldRailLoader_Create(tailHeapId);
     FieldRailLoader_LoadFile(loader, header->railFileId, tailHeapId);
     FieldRailSystem_NormalizePosition(mapper->railSystem, FieldRailLoader_GetRailData(loader), componentId, front, side,

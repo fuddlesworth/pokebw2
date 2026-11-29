@@ -91,14 +91,14 @@ typedef struct {
     u8 priority;
     u8 bgPriority;
     u16 surface;
-    // CLACT_VRAM_MAIN or CLACT_VRAM_SUB
+    // CELL_ACTOR_VRAM_MAIN or CELL_ACTOR_VRAM_SUB
     u32 vramType;
 } PokemonStatusOamSetup;
 
 struct PStatusWork {
     HeapID heapId;
     TCB *vblankTcb;
-    PStatusParam *param;
+    PokemonStatusParam *param;
     BOOL isRedrawing;
     BOOL playCry;
     BOOL canForgetHm;

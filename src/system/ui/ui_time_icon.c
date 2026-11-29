@@ -42,7 +42,7 @@ WaitIcon *WaitIcon_Create(TCBManager *tcbManager, BmpWin *window, u8 clearColor,
 
     WaitIcon_Init(icon, window, clearColor, interval, heapId);
     if (tcbManager != NULL) {
-        icon->tcb = GFL_TCBMgrAddTask(tcbManager, WaitIcon_TCBFunction, icon, 0);
+        icon->tcb = GFL_TCBManagerAddTask(tcbManager, WaitIcon_TCBFunction, icon, 0);
     } else {
         icon->tcb = NULL;
     }
@@ -52,7 +52,7 @@ WaitIcon *WaitIcon_Create(TCBManager *tcbManager, BmpWin *window, u8 clearColor,
 }
 
 WaitIcon *WaitIcon_CreateTCBEx(TCBExManager *tcbManager, BmpWin *window, u8 clearColor, u8 interval, HeapID heapId) {
-    TCBEx *tcbEx = GFL_TCBExMgrAddTask(tcbManager, WaitIcon_TCBExFunction, sizeof(WaitIcon), 0);
+    TCBEx *tcbEx = GFL_TCBExManagerAddTask(tcbManager, WaitIcon_TCBExFunction, sizeof(WaitIcon), 0);
     WaitIcon *icon = GFL_TCBExGetData(tcbEx);
 
     WaitIcon_Init(icon, window, clearColor, interval, heapId);
@@ -69,11 +69,11 @@ static void WaitIcon_Init(WaitIcon *icon, BmpWin *window, u8 clearColor, u8 inte
     icon->interval = interval;
     icon->frame = GFL_RandomLC(TIME_ICON_FRAMES);
     icon->bitmap = GFL_G2DIOLoadBitmap(ARCID_TIME_ICON, TIME_ICON_FILE, TRUE, icon->heapId);
-    icon->window = BmpWin_CreateDynamic(BmpWin_GetBGIndex(window), BmpWin_GetPosX(window) + BmpWin_GetSizeX(window) - 2,
-                                        BmpWin_GetPosY(window) + BmpWin_GetSizeY(window) - 2, 2, 2,
-                                        BmpWin_GetPalette(window), TRUE);
-    BmpWin_FlushMap(icon->window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(icon->window));
+    icon->window = BmpWindow_CreateDynamic(
+        BmpWindow_GetBGIndex(window), BmpWindow_GetPositionX(window) + BmpWindow_GetSizeX(window) - 2,
+        BmpWindow_GetPositionY(window) + BmpWindow_GetSizeY(window) - 2, 2, 2, BmpWindow_GetPalette(window), TRUE);
+    BmpWindow_FlushMap(icon->window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(icon->window));
 }
 
 WaitIcon *WaitIcon_Alloc(HeapID heapId) {
@@ -92,13 +92,13 @@ void WaitIcon_Start(WaitIcon *icon, TCBManager *tcbManager, BmpWin *window, u8 c
     icon->clearColor = clearColor;
     icon->interval = interval;
     icon->frame = GFL_RandomLC(TIME_ICON_FRAMES);
-    icon->window = BmpWin_CreateDynamic(BmpWin_GetBGIndex(window), BmpWin_GetPosX(window) + BmpWin_GetSizeX(window) - 2,
-                                        BmpWin_GetPosY(window) + BmpWin_GetSizeY(window) - 2, 2, 2,
-                                        BmpWin_GetPalette(window), TRUE);
-    BmpWin_FlushMap(icon->window);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(icon->window));
+    icon->window = BmpWindow_CreateDynamic(
+        BmpWindow_GetBGIndex(window), BmpWindow_GetPositionX(window) + BmpWindow_GetSizeX(window) - 2,
+        BmpWindow_GetPositionY(window) + BmpWindow_GetSizeY(window) - 2, 2, 2, BmpWindow_GetPalette(window), TRUE);
+    BmpWindow_FlushMap(icon->window);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(icon->window));
     icon->tcbEx = NULL;
-    icon->tcb = GFL_TCBMgrAddTask(tcbManager, WaitIcon_TCBFunction, icon, 0);
+    icon->tcb = GFL_TCBManagerAddTask(tcbManager, WaitIcon_TCBFunction, icon, 0);
     icon->active = TRUE;
 }
 
@@ -110,9 +110,9 @@ void WaitIcon_Free(WaitIcon *icon) {
         return;
     }
     icon->active = FALSE;
-    GFL_BitmapFill(BmpWin_GetBitmap(icon->window), icon->clearColor);
-    BmpWin_FlushChar(icon->window);
-    BmpWin_Free(icon->window);
+    GFL_BitmapFill(BmpWindow_GetBitmap(icon->window), icon->clearColor);
+    BmpWindow_FlushChar(icon->window);
+    BmpWindow_Free(icon->window);
     GFL_BitmapFree(icon->bitmap);
     if (icon->tcb != NULL) {
         GFL_TCBRemove(icon->tcb);
@@ -134,10 +134,10 @@ static void WaitIcon_TCBExFunction(TCBEx *tcbEx, void *data) {
 void WaitIcon_Main(WaitIcon *icon) {
     if (icon->active) {
         if (icon->wait == 0) {
-            GFL_BitmapFill(BmpWin_GetBitmap(icon->window), icon->clearColor);
-            GFL_BitmapCopyArea(icon->bitmap, BmpWin_GetBitmap(icon->window), 0, icon->frame * TIME_ICON_SIZE, 0, 0,
+            GFL_BitmapFill(BmpWindow_GetBitmap(icon->window), icon->clearColor);
+            GFL_BitmapCopyArea(icon->bitmap, BmpWindow_GetBitmap(icon->window), 0, icon->frame * TIME_ICON_SIZE, 0, 0,
                                TIME_ICON_SIZE, TIME_ICON_SIZE, 0);
-            BmpWin_FlushChar(icon->window);
+            BmpWindow_FlushChar(icon->window);
             icon->wait = icon->interval;
             icon->frame++;
             if (icon->frame == TIME_ICON_FRAMES) {

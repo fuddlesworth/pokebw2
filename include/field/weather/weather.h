@@ -114,9 +114,9 @@ void WeatherTask_PlaySeDirect(WeatherTask *task, u32 sound);
 void WeatherTask_PlaySeWithVolume(WeatherTask *task, u32 sound, u32 volume);
 void *WeatherTask_GetParticleWork(WeatherObj *obj);
 CellActor *WeatherTask_GetParticleActor(WeatherObj *obj);
-void WeatherTask_GetParticlePosition(WeatherObj *obj, ClActorPos *pos);
-void WeatherTask_SetParticlePositionWrapped(WeatherObj *obj, const ClActorPos *pos);
-void WeatherTask_SetParticlePosition(WeatherObj *obj, const ClActorPos *pos);
+void WeatherTask_GetParticlePosition(WeatherObj *obj, CellActorPosition *pos);
+void WeatherTask_SetParticlePositionWrapped(WeatherObj *obj, const CellActorPosition *pos);
+void WeatherTask_SetParticlePosition(WeatherObj *obj, const CellActorPosition *pos);
 
 // Overlay 74
 extern WeatherData SUNNY_WEATHER;

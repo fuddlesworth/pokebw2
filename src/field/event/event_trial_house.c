@@ -40,7 +40,7 @@ typedef struct {
 typedef struct {
     GameSystem *gsys;
     Field *field;
-    ThAwardParam param;
+    TrialHouseAwardParam param;
 } TrialHouseResultsData;
 
 static GameEventReturnCode EventTrialHouseTeamSelect_Callback(GameEvent *event, u32 *state, void *work);
@@ -89,7 +89,7 @@ GameEvent *CallTrialHouseTeamSelect(GameSystem *gsys, TrialHouseWork *work, u32 
         data->party = GameData_GetParty(gameData);
     } else {
         data->party = data->battleBoxParty =
-            convertBoxedPokeSetToParty(getBattleBox(GameData_GetSaveControl(gameData)), HEAPID_TRIAL_HOUSE);
+            convertBoxedPokemonSetToParty(getBattleBox(GameData_GetSaveControl(gameData)), HEAPID_TRIAL_HOUSE);
     }
     return event;
 }
@@ -106,18 +106,18 @@ static GameEventReturnCode EventTrialHouseTeamSelect_Callback(GameEvent *event, 
 
     switch (*state) {
     case TRIAL_HOUSE_TEAM_SELECT_STEP_PARTY_SCREEN:
-        GameEvent_ChainNext(event,
-                            EventBtlInstPokeSelect_Create(gsys, data->battleType, POKELIST_MODE_BATTLE_INSTITUTE,
-                                                          data->regulationId, data->party, data->picked, &data->choice,
-                                                          &data->screenResult, data->work->party));
+        GameEvent_ChainNext(
+            event, EventBattleInstPokemonSelect_Create(gsys, data->battleType, PARTY_LIST_MODE_BATTLE_INSTITUTE,
+                                                       data->regulationId, data->party, data->picked, &data->choice,
+                                                       &data->screenResult, data->work->party));
         *state = 1;
         break;
     case TRIAL_HOUSE_TEAM_SELECT_STEP_RESULT:
         if (data->battleBoxParty != NULL) {
             GFL_HeapFree(data->battleBoxParty);
         }
-        if (data->screenResult != 0 || data->choice == POKELIST_CURSOR_CANCEL ||
-            data->choice == POKELIST_CURSOR_CLOSE) {
+        if (data->screenResult != 0 || data->choice == PARTY_LIST_CURSOR_CANCEL ||
+            data->choice == PARTY_LIST_CURSOR_CLOSE) {
             *data->result = FALSE;
         } else {
             *data->result = TRUE;
@@ -153,10 +153,10 @@ void SyncTrialHouseWorkStatsFromBattle(TrialHouseWork *work, BtlSetup *setup) {
     work->stats[9] += setup->playerFaintedCount;
     work->stats[11] += setup->usedMoveKindCount;
     party = setup->party[0];
-    count = PokeParty_GetPkmCount(party);
+    count = PokemonParty_GetPkmCount(party);
     totalHp = 0;
     for (i = 0; i < count; i++) {
-        totalHp += PokeParty_GetParam(PokeParty_GetPkm(party, i), PKM_PARAM_MAX_HP, NULL);
+        totalHp += PokemonParty_GetParam(PokemonParty_GetPkm(party, i), PKM_PARAM_MAX_HP, NULL);
     }
     work->stats[10] += (u16)(setup->playerHp * 100 / totalHp);
 }
@@ -186,7 +186,7 @@ static GameEventReturnCode EventTrialHouseResults_Callback(GameEvent *event, u32
 
     switch (*state) {
     case TRIAL_HOUSE_RESULTS_STEP_SCREEN:
-        GSYS_QueueProcAsEvent(event, OVERLAY_TH_AWARD, &TH_AWARD_PROC_FUNCTIONS, &data->param);
+        GSYS_QueueProcAsEvent(event, OVERLAY_TRIAL_HOUSE_AWARD, &TRIAL_HOUSE_AWARD_PROC_FUNCTIONS, &data->param);
         (*state)++;
         break;
     case TRIAL_HOUSE_RESULTS_STEP_END:

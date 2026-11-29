@@ -241,7 +241,7 @@ LocalTvtBG *LocalXtransceiverBG_Create(GameData *gameData, HeapID heapId, u32 sw
     LocalTvtBG *bg = GFL_HeapAllocate(heapId, sizeof(LocalTvtBG), TRUE, "local_tvt_util.c", 126);
     BOOL isMale = TRUE;
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_TVT, heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_TVT, heapId);
 
     if (getTrainerGender(playerInfo) != GENDER_MALE) {
         isMale = FALSE;
@@ -251,14 +251,14 @@ LocalTvtBG *LocalXtransceiverBG_Create(GameData *gameData, HeapID heapId, u32 sw
     } else {
         GFL_G2DIOLoadArcNCLRDefault(arc, 6, PALTYPE_SUB_BG, 0, 3 * 0x20, heapId);
     }
-    GFL_BGSysLoadArcNCGRStatic(arc, 12, BG_SUB_NOISE, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 14, BG_SUB_NOISE, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadScr(BG_SUB_NOISE);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 12, BG_SUB_NOISE, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 14, BG_SUB_NOISE, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadScript(BG_SUB_NOISE);
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, PALTYPE_MAIN_BG, PALETTE_BACK * 0x20, 0x20, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 8, BG_MAIN_NOISE, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 13, BG_MAIN_NOISE, 0, 0, FALSE, heapId);
-    GFL_BGSysSetScrPaletteNo(BG_MAIN_NOISE, 0, 0, 32, 32, PALETTE_BACK);
-    GFL_BGSysLoadScr(BG_MAIN_NOISE);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 8, BG_MAIN_NOISE, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 13, BG_MAIN_NOISE, 0, 0, FALSE, heapId);
+    GFL_BGSystemSetScriptPaletteNumber(BG_MAIN_NOISE, 0, 0, 32, 32, PALETTE_BACK);
+    GFL_BGSystemLoadScript(BG_MAIN_NOISE);
     GFL_ArcToolFree(arc);
     bg->vblankTask = GFL_VBlankTCBAdd(LocalXtransceiverBG_VBlank, bg, 0);
     return bg;
@@ -271,8 +271,8 @@ void LocalXtransceiverBG_Free(LocalTvtBG *bg) {
 
 // Moves the noise to a random place every frame
 static void LocalXtransceiverBG_VBlank(TCB *tcb, void *data) {
-    GFL_BGSysMoveBG(BG_MAIN_NOISE, BG_MOVE_SET_X, GFL_RandomLCAlt(256));
-    GFL_BGSysMoveBG(BG_MAIN_NOISE, BG_MOVE_SET_Y, GFL_RandomLCAlt(256));
+    GFL_BGSystemMoveBG(BG_MAIN_NOISE, BG_MOVE_SET_X, GFL_RandomLCAlt(256));
+    GFL_BGSystemMoveBG(BG_MAIN_NOISE, BG_MOVE_SET_Y, GFL_RandomLCAlt(256));
 }
 
 LocalTvtReturnBar *LocalXtransceiverReturnBar_Create(CellActorUnit *unit, HeapID heapId) {
@@ -283,28 +283,28 @@ LocalTvtReturnBar *LocalXtransceiverReturnBar_Create(CellActorUnit *unit, HeapID
     int i;
 
     LocalXtransceiverReturnIcon_Init(&bar->icon, unit, heapId);
-    arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), heapId);
+    arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, AppMenuCommon_GetBarBgPaletteFile(), PALTYPE_SUB_BG, PALETTE_BAR * 0x20, 0x20,
                                 heapId);
-    bar->chars = GFL_BGSysLoadArcNCGRDynamic(arc, AppMenuCommon_GetBarBgCharFile(), BG_SUB_PANEL, 0, FALSE, heapId);
+    bar->chars = GFL_BGSystemLoadArcNCGRDynamic(arc, AppMenuCommon_GetBarBgCharFile(), BG_SUB_PANEL, 0, FALSE, heapId);
     file = GFL_G2DIOReadNSCRArc(arc, AppMenuCommon_GetBarScreenFile(), FALSE, &screen, heapId);
     for (i = 0; i < 32 * 24; i++) {
         ((u16 *)screen->rawData)[i] += (u16)bar->chars;
     }
-    GFL_BGSysLoadScrArea(BG_SUB_PANEL, 0, BAR_Y, 32, BAR_HEIGHT, screen->rawData, 0, BAR_Y, 32, 24);
+    GFL_BGSystemLoadScriptArea(BG_SUB_PANEL, 0, BAR_Y, 32, BAR_HEIGHT, screen->rawData, 0, BAR_Y, 32, 24);
     GFL_HeapFree(file);
-    GFL_BGSysSetScrPaletteNo(BG_SUB_PANEL, 0, BAR_Y, 32, BAR_HEIGHT, PALETTE_BAR);
-    GFL_BGSysLoadScr(BG_SUB_PANEL);
+    GFL_BGSystemSetScriptPaletteNumber(BG_SUB_PANEL, 0, BAR_Y, 32, BAR_HEIGHT, PALETTE_BAR);
+    GFL_BGSystemLoadScript(BG_SUB_PANEL);
     GFL_ArcToolFree(arc);
     LocalXtransceiverReturnBar_SetActive(bar, TRUE);
     return bar;
 }
 
 void LocalXtransceiverReturnBar_Free(LocalTvtReturnBar *bar) {
-    GFL_BGSysFreeCharMemory(BG_SUB_PANEL, (u16)bar->chars, (u16)(bar->chars >> 16));
+    GFL_BGSystemFreeCharMemory(BG_SUB_PANEL, (u16)bar->chars, (u16)(bar->chars >> 16));
     LocalXtransceiverReturnIcon_Exit(&bar->icon);
-    GFL_BGSysClearBG(BG_SUB_PANEL);
-    GFL_BGSysQueueScrLoad(BG_SUB_PANEL);
+    GFL_BGSystemClearBG(BG_SUB_PANEL);
+    GFL_BGSystemQueueScriptLoad(BG_SUB_PANEL);
     GFL_HeapFree(bar);
 }
 
@@ -321,16 +321,16 @@ void LocalXtransceiverReturnBar_Main(LocalTvtReturnBar *bar) {
             pressed = TRUE;
         }
         if (pressed) {
-            ClActor_SetSequence(LocalXtransceiverReturnIcon_GetActor(&bar->icon), RETURN_SEQUENCE_PRESSED);
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            CellActor_SetSequence(LocalXtransceiverReturnIcon_GetActor(&bar->icon), RETURN_SEQUENCE_PRESSED);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             bar->pressed = TRUE;
         }
     }
 }
 
 static void LocalXtransceiverReturnBar_SetVisible(LocalTvtReturnBar *bar, BOOL visible) {
-    ClActor_SetVisible(LocalXtransceiverReturnIcon_GetActor(&bar->icon), visible);
-    GFL_BGSysSetBGEnabled(BG_SUB_PANEL, visible);
+    CellActor_SetVisible(LocalXtransceiverReturnIcon_GetActor(&bar->icon), visible);
+    GFL_BGSystemSetBGEnabled(BG_SUB_PANEL, visible);
 }
 
 BOOL LocalXtransceiverReturnBar_IsPressed(LocalTvtReturnBar *bar) {
@@ -338,15 +338,15 @@ BOOL LocalXtransceiverReturnBar_IsPressed(LocalTvtReturnBar *bar) {
 }
 
 BOOL LocalXtransceiverReturnBar_IsAnimEnd(LocalTvtReturnBar *bar) {
-    return !ClActor_IsAnimActive(LocalXtransceiverReturnIcon_GetActor(&bar->icon));
+    return !CellActor_IsAnimActive(LocalXtransceiverReturnIcon_GetActor(&bar->icon));
 }
 
 static void LocalXtransceiverReturnBar_SetActive(LocalTvtReturnBar *bar, BOOL active) {
     bar->active = active;
     if (active) {
-        ClActor_SetSequence(LocalXtransceiverReturnIcon_GetActor(&bar->icon), RETURN_SEQUENCE_ACTIVE);
+        CellActor_SetSequence(LocalXtransceiverReturnIcon_GetActor(&bar->icon), RETURN_SEQUENCE_ACTIVE);
     } else {
-        ClActor_SetSequence(LocalXtransceiverReturnIcon_GetActor(&bar->icon), RETURN_SEQUENCE_INACTIVE);
+        CellActor_SetSequence(LocalXtransceiverReturnIcon_GetActor(&bar->icon), RETURN_SEQUENCE_INACTIVE);
     }
 }
 
@@ -387,39 +387,39 @@ LocalTvtMenu *LocalXtransceiverMenu_Create(const LocalTvtMenuSetup *setup, HeapI
     NNSG2dPaletteData *paletteData;
     void *file;
     const u16 *colors;
-    ClActorPos pos;
+    CellActorPosition pos;
     LocalTvtKeyTouchSetup inputSetup;
     int i;
 
     menu->setup = *setup;
     menu->selected = setup->cursor;
-    arc = GFL_ArcSysCreateFileHandle(ARCID_LOCAL_TVT, heapId);
-    GFL_BGSysClearCharCore(BG_SUB_WINDOW, 0x20, 0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 122, BG_SUB_WINDOW, 1, 0, FALSE, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_LOCAL_TVT, heapId);
+    GFL_BGSystemClearCharCore(BG_SUB_WINDOW, 0x20, 0, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 122, BG_SUB_WINDOW, 1, 0, FALSE, heapId);
     file = GFL_G2DIOReadNCLRArc(arc, 121, &paletteData, heapId);
     colors = paletteData->pRawData;
     MI_CpuCopy8(colors, menu->palette, sizeof(menu->palette));
     colors += 16;
     MI_CpuCopy8(colors, menu->paletteSelected, sizeof(menu->paletteSelected));
-    GFL_BGSysUploadStdPalette(BG_SUB_WINDOW, menu->palette, sizeof(menu->palette), PALETTE_NORMAL * 0x20);
-    GFL_BGSysUploadStdPalette(BG_SUB_WINDOW, menu->paletteSelected, sizeof(menu->paletteSelected),
-                              PALETTE_SELECTED * 0x20);
+    GFL_BGSystemUploadStdPalette(BG_SUB_WINDOW, menu->palette, sizeof(menu->palette), PALETTE_NORMAL * 0x20);
+    GFL_BGSystemUploadStdPalette(BG_SUB_WINDOW, menu->paletteSelected, sizeof(menu->paletteSelected),
+                                 PALETTE_SELECTED * 0x20);
     GFL_HeapFree(file);
     GFL_ArcToolFree(arc);
     // The return button is on the last topic, which says goodbye
     LocalXtransceiverReturnIcon_Init(&menu->icon, menu->setup.unit, heapId);
     pos.x = 184;
     pos.y = (menu->setup.count - 1) * 40 + 20;
-    ClActor_SetSurfacePos(LocalXtransceiverReturnIcon_GetActor(&menu->icon), &pos, 1);
-    ClActor_SetSequence(LocalXtransceiverReturnIcon_GetActor(&menu->icon), RETURN_SEQUENCE_ACTIVE);
+    CellActor_SetSurfacePosition(LocalXtransceiverReturnIcon_GetActor(&menu->icon), &pos, 1);
+    CellActor_SetSequence(LocalXtransceiverReturnIcon_GetActor(&menu->icon), RETURN_SEQUENCE_ACTIVE);
     for (i = 0; i < menu->setup.count; i++) {
-        menu->windows[i] = BmpWin_CreateDynamic(BG_SUB_WINDOW, 5, i * 5 + 3, 21, 2, PALETTE_NORMAL, TRUE);
+        menu->windows[i] = BmpWindow_CreateDynamic(BG_SUB_WINDOW, 5, i * 5 + 3, 21, 2, PALETTE_NORMAL, TRUE);
         LocalXtransceiverMessage_SetColor(menu->setup.message, MENU_COLOR);
         LocalXtransceiverMessage_SetPosition(menu->setup.message, 0, 0, LOCAL_XTRANSCEIVER_ALIGN_CENTER);
         LocalXtransceiverMessage_PrintMessage(menu->setup.message, menu->windows[i], menu->setup.msgData,
                                               (u16)menu->setup.items[i]);
-        BmpWin_Transfer(menu->windows[i]);
-        BmpWin_DrawFrame(menu->windows[i], TRUE, 1, PALETTE_NORMAL);
+        BmpWindow_Transfer(menu->windows[i]);
+        BmpWindow_DrawFrame(menu->windows[i], TRUE, 1, PALETTE_NORMAL);
     }
     MI_CpuFill8(&inputSetup, 0, sizeof(inputSetup));
     inputSetup.work = menu;
@@ -435,10 +435,10 @@ void LocalXtransceiverMenu_Free(LocalTvtMenu *menu) {
 
     LocalXtransceiverKeyTouch_Free(menu->input);
     for (i = 0; i < menu->setup.count; i++) {
-        BmpWin_Free(menu->windows[i]);
+        BmpWindow_Free(menu->windows[i]);
     }
-    GFL_BGSysClearScr(BG_SUB_WINDOW);
-    GFL_BGSysQueueScrLoad(BG_SUB_WINDOW);
+    GFL_BGSystemClearScript(BG_SUB_WINDOW);
+    GFL_BGSystemQueueScriptLoad(BG_SUB_WINDOW);
     LocalXtransceiverReturnIcon_Exit(&menu->icon);
     GFL_HeapFree(menu);
 }
@@ -453,16 +453,16 @@ void LocalXtransceiverMenu_Main(LocalTvtMenu *menu) {
             menu->timer = 0;
             menu->angle = 0;
             menu->seq = LOCAL_XTRANSCEIVER_MENU_FLASH;
-            GFL_BGSysUploadStdPalette(BG_SUB_WINDOW, menu->paletteSelected, sizeof(menu->paletteSelected),
-                                      PALETTE_SELECTED * 0x20);
+            GFL_BGSystemUploadStdPalette(BG_SUB_WINDOW, menu->paletteSelected, sizeof(menu->paletteSelected),
+                                         PALETTE_SELECTED * 0x20);
             for (i = 0; i < menu->setup.count; i++) {
                 BmpWin *window = menu->windows[i];
-                u8 x = BmpWin_GetPosX(window) - 1;
-                u8 y = BmpWin_GetPosY(window) - 1;
-                u8 width = BmpWin_GetSizeX(window) + 2;
-                u8 height = BmpWin_GetSizeY(window) + 2;
+                u8 x = BmpWindow_GetPositionX(window) - 1;
+                u8 y = BmpWindow_GetPositionY(window) - 1;
+                u8 width = BmpWindow_GetSizeX(window) + 2;
+                u8 height = BmpWindow_GetSizeY(window) + 2;
 
-                GFL_BGSysSetScrPaletteNo(BG_SUB_WINDOW, x, y, width, height, PALETTE_NORMAL);
+                GFL_BGSystemSetScriptPaletteNumber(BG_SUB_WINDOW, x, y, width, height, PALETTE_NORMAL);
             }
             break;
         }
@@ -476,10 +476,10 @@ void LocalXtransceiverMenu_Main(LocalTvtMenu *menu) {
         break;
     case LOCAL_XTRANSCEIVER_MENU_FLASH: {
         BmpWin *window = menu->windows[menu->selected];
-        u8 x = BmpWin_GetPosX(window) - 1;
-        u8 y = BmpWin_GetPosY(window) - 1;
-        u8 width = BmpWin_GetSizeX(window) + 2;
-        u8 height = BmpWin_GetSizeY(window) + 2;
+        u8 x = BmpWindow_GetPositionX(window) - 1;
+        u8 y = BmpWindow_GetPositionY(window) - 1;
+        u8 width = BmpWindow_GetSizeX(window) + 2;
+        u8 height = BmpWindow_GetSizeY(window) + 2;
         u8 palette;
 
         if ((menu->timer / 4) % 2) {
@@ -487,8 +487,8 @@ void LocalXtransceiverMenu_Main(LocalTvtMenu *menu) {
         } else {
             palette = PALETTE_NORMAL;
         }
-        GFL_BGSysSetScrPaletteNo(BG_SUB_WINDOW, x, y, width, height, palette);
-        GFL_BGSysLoadScr(BG_SUB_WINDOW);
+        GFL_BGSystemSetScriptPaletteNumber(BG_SUB_WINDOW, x, y, width, height, palette);
+        GFL_BGSystemLoadScript(BG_SUB_WINDOW);
         if (menu->timer++ > FLASH_FRAMES) {
             menu->seq = LOCAL_XTRANSCEIVER_MENU_FINISH;
         }
@@ -513,7 +513,7 @@ static int LocalXtransceiverMenu_Touch(void *work) {
     int index = GFL_HIDGetTouchPressedRect(sLocalXtransceiverMenuRects);
 
     if (index != TOUCH_RECT_NONE && index < menu->setup.count) {
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         menu->selected = index;
         return LOCAL_XTRANSCEIVER_INPUT_DECIDE;
     }
@@ -532,19 +532,19 @@ static int LocalXtransceiverMenu_Key(void *work) {
         if (menu->selected < 0) {
             menu->selected = menu->setup.count - 1;
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         moved = TRUE;
     } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_DOWN) {
         menu->selected++;
         menu->selected %= menu->setup.count;
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         moved = TRUE;
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         decided = TRUE;
     } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         decided = TRUE;
         menu->selected = menu->setup.count - 1;
     }
@@ -561,14 +561,14 @@ static int LocalXtransceiverMenu_Key(void *work) {
                 palette = PALETTE_NORMAL;
             }
             window = menu->windows[i];
-            x = BmpWin_GetPosX(window) - 1;
-            y = BmpWin_GetPosY(window) - 1;
-            width = BmpWin_GetSizeX(window) + 2;
-            height = BmpWin_GetSizeY(window) + 2;
-            GFL_BGSysSetScrPaletteNo(BG_SUB_WINDOW, x, y, width, height, palette);
+            x = BmpWindow_GetPositionX(window) - 1;
+            y = BmpWindow_GetPositionY(window) - 1;
+            width = BmpWindow_GetSizeX(window) + 2;
+            height = BmpWindow_GetSizeY(window) + 2;
+            GFL_BGSystemSetScriptPaletteNumber(BG_SUB_WINDOW, x, y, width, height, palette);
         }
         menu->angle = 0;
-        GFL_BGSysQueueScrLoad(BG_SUB_WINDOW);
+        GFL_BGSystemQueueScriptLoad(BG_SUB_WINDOW);
     }
     if (decided) {
         return LOCAL_XTRANSCEIVER_INPUT_DECIDE;
@@ -586,23 +586,23 @@ static void LocalXtransceiverMenu_Draw(void *work, BOOL touchMode) {
     if (touchMode == TRUE) {
         for (i = 0; i < menu->setup.count; i++) {
             BmpWin *window = menu->windows[i];
-            u8 x = BmpWin_GetPosX(window) - 1;
-            u8 y = BmpWin_GetPosY(window) - 1;
-            u8 width = BmpWin_GetSizeX(window) + 2;
-            u8 height = BmpWin_GetSizeY(window) + 2;
+            u8 x = BmpWindow_GetPositionX(window) - 1;
+            u8 y = BmpWindow_GetPositionY(window) - 1;
+            u8 width = BmpWindow_GetSizeX(window) + 2;
+            u8 height = BmpWindow_GetSizeY(window) + 2;
 
-            GFL_BGSysSetScrPaletteNo(BG_SUB_WINDOW, x, y, width, height, PALETTE_NORMAL);
+            GFL_BGSystemSetScriptPaletteNumber(BG_SUB_WINDOW, x, y, width, height, PALETTE_NORMAL);
         }
-        GFL_BGSysQueueScrLoad(BG_SUB_WINDOW);
+        GFL_BGSystemQueueScriptLoad(BG_SUB_WINDOW);
     } else {
         BmpWin *window = menu->windows[menu->selected];
-        u8 x = BmpWin_GetPosX(window) - 1;
-        u8 y = BmpWin_GetPosY(window) - 1;
-        u8 width = BmpWin_GetSizeX(window) + 2;
-        u8 height = BmpWin_GetSizeY(window) + 2;
+        u8 x = BmpWindow_GetPositionX(window) - 1;
+        u8 y = BmpWindow_GetPositionY(window) - 1;
+        u8 width = BmpWindow_GetSizeX(window) + 2;
+        u8 height = BmpWindow_GetSizeY(window) + 2;
 
-        GFL_BGSysSetScrPaletteNo(BG_SUB_WINDOW, x, y, width, height, PALETTE_SELECTED);
-        GFL_BGSysQueueScrLoad(BG_SUB_WINDOW);
+        GFL_BGSystemSetScriptPaletteNumber(BG_SUB_WINDOW, x, y, width, height, PALETTE_SELECTED);
+        GFL_BGSystemQueueScriptLoad(BG_SUB_WINDOW);
     }
 }
 
@@ -618,28 +618,28 @@ LocalTvtPokeSelect *LocalXtransceiverPokemonSelect_Create(const LocalTvtPokeSele
     select->setup = *setup;
     select->cursor = 0;
     select->active = TRUE;
-    GFL_BGSysSetBGEnabled(BG_SUB_PANEL, FALSE);
-    GFL_BGSysSetBGEnabled(BG_SUB_BACK, FALSE);
-    GFL_BGSysSetBGEnabled(BG_SUB_WINDOW, FALSE);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_LOCAL_TVT, heapId);
+    GFL_BGSystemSetBGEnabled(BG_SUB_PANEL, FALSE);
+    GFL_BGSystemSetBGEnabled(BG_SUB_BACK, FALSE);
+    GFL_BGSystemSetBGEnabled(BG_SUB_WINDOW, FALSE);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_LOCAL_TVT, heapId);
     file = GFL_G2DIOReadNCLRArc(arc, 123, &paletteData, heapId);
     colors = paletteData->pRawData;
     MI_CpuCopy8(&colors[0], select->palette, sizeof(select->palette));
     MI_CpuCopy8(&colors[16], select->paletteSelected, sizeof(select->paletteSelected));
     MI_CpuCopy8(&colors[32], select->paletteEgg, sizeof(select->paletteEgg));
-    GFL_BGSysUploadStdPalette(BG_SUB_PANEL, select->palette, sizeof(select->palette), PALETTE_NORMAL * 0x20);
-    GFL_BGSysUploadStdPalette(BG_SUB_PANEL, select->paletteSelected, sizeof(select->paletteSelected),
-                              PALETTE_SELECTED * 0x20);
-    GFL_BGSysUploadStdPalette(BG_SUB_PANEL, select->paletteEgg, sizeof(select->paletteEgg), PALETTE_EGG * 0x20);
+    GFL_BGSystemUploadStdPalette(BG_SUB_PANEL, select->palette, sizeof(select->palette), PALETTE_NORMAL * 0x20);
+    GFL_BGSystemUploadStdPalette(BG_SUB_PANEL, select->paletteSelected, sizeof(select->paletteSelected),
+                                 PALETTE_SELECTED * 0x20);
+    GFL_BGSystemUploadStdPalette(BG_SUB_PANEL, select->paletteEgg, sizeof(select->paletteEgg), PALETTE_EGG * 0x20);
     GFL_HeapFree(file);
-    select->chars = GFL_BGSysLoadArcNCGRDynamic(arc, 124, BG_SUB_PANEL, 0, FALSE, heapId);
+    select->chars = GFL_BGSystemLoadArcNCGRDynamic(arc, 124, BG_SUB_PANEL, 0, FALSE, heapId);
     GFL_G2DIOLoadNSCRSync(arc, 125, BG_SUB_PANEL, 0, (u16)select->chars, 0, FALSE, heapId);
     LocalXtransceiverPokemonSelect_DrawPanels(select, FALSE);
     GFL_G2DIOLoadArcNCLRDefault(arc, 126, PALTYPE_SUB_BG, PALETTE_BACK * 0x20, 0x20, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 127, BG_SUB_BACK, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 128, BG_SUB_BACK, 0, 0, FALSE, heapId);
-    GFL_BGSysSetScrPaletteNo(BG_SUB_BACK, 0, 0, 32, 24, PALETTE_BACK);
-    GFL_BGSysLoadScr(BG_SUB_BACK);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 127, BG_SUB_BACK, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 128, BG_SUB_BACK, 0, 0, FALSE, heapId);
+    GFL_BGSystemSetScriptPaletteNumber(BG_SUB_BACK, 0, 0, 32, 24, PALETTE_BACK);
+    GFL_BGSystemLoadScript(BG_SUB_BACK);
     GFL_ArcToolFree(arc);
     select->returnBar = LocalXtransceiverReturnBar_Create(select->setup.unit, heapId);
     LocalXtransceiverReturnBar_SetVisible(select->returnBar, FALSE);
@@ -649,38 +649,39 @@ LocalTvtPokeSelect *LocalXtransceiverPokemonSelect_Create(const LocalTvtPokeSele
     inputSetup.key = LocalXtransceiverPokemonSelect_Key;
     inputSetup.draw = LocalXtransceiverPokemonSelect_Draw;
     select->input = LocalXtransceiverKeyTouch_Create(&inputSetup, heapId);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, heapId);
-    select->iconPalette = ClActSys_LoadPlttEx(arc, PokeIcon_GetPaletteFile(), 1, 8 * 0x20, heapId);
-    select->iconCellAnims = ClActSys_LoadCellAnims(arc, PokeIcon_GetCellFile_Sub(), getOBJTileMapping_SubEng(), heapId);
-    for (i = 0; i < PokeParty_GetPkmCount(select->setup.party); i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(select->setup.party, i);
-        u32 iconFile = PokeIcon_GetFileOfPkm(PokeParty_ToBoxPkm(pkm));
-        u32 iconPalette = PokeIcon_GetPaletteOfPkm(PokeParty_ToBoxPkm(pkm));
-        ClActorSetup actorSetup;
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, heapId);
+    select->iconPalette = CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetPaletteFile(), 1, 8 * 0x20, heapId);
+    select->iconCellAnims =
+        CellActorSystem_LoadCellAnims(arc, PokemonIcon_GetCellFile_Sub(), getOBJTileMapping_SubEng(), heapId);
+    for (i = 0; i < PokemonParty_GetPkmCount(select->setup.party); i++) {
+        PartyPkm *pkm = PokemonParty_GetPkm(select->setup.party, i);
+        u32 iconFile = PokemonIcon_GetFileOfPkm(PokemonParty_ToBoxPkm(pkm));
+        u32 iconPalette = PokemonIcon_GetPaletteOfPkm(PokemonParty_ToBoxPkm(pkm));
+        CellActorSetup actorSetup;
 
         MI_CpuFill8(&actorSetup, 0, sizeof(actorSetup));
         actorSetup.sequence = 1;
         actorSetup.x = sLocalXtransceiverPokemonSelectRects[i].left + 24;
         actorSetup.y = sLocalXtransceiverPokemonSelectRects[i].top + 16;
-        select->iconChars[i] = ClActSys_LoadChars(arc, iconFile, FALSE, 1, heapId);
-        select->icons[i] = ClActor_Create(select->setup.unit, select->iconChars[i], select->iconPalette,
-                                          select->iconCellAnims, &actorSetup, 1, heapId);
-        ClActor_SetPalette(select->icons[i], iconPalette, 1);
-        ClActor_SetVisible(select->icons[i], FALSE);
+        select->iconChars[i] = CellActorSystem_LoadChars(arc, iconFile, FALSE, 1, heapId);
+        select->icons[i] = CellActor_Create(select->setup.unit, select->iconChars[i], select->iconPalette,
+                                            select->iconCellAnims, &actorSetup, 1, heapId);
+        CellActor_SetPalette(select->icons[i], iconPalette, 1);
+        CellActor_SetVisible(select->icons[i], FALSE);
     }
     GFL_ArcToolFree(arc);
-    for (i = 0; i < PokeParty_GetPkmCount(select->setup.party); i++) {
-        PartyPkm *pkm = PokeParty_GetPkm(select->setup.party, i);
+    for (i = 0; i < PokemonParty_GetPkmCount(select->setup.party); i++) {
+        PartyPkm *pkm = PokemonParty_GetPkm(select->setup.party, i);
         u8 y = (u32)sLocalXtransceiverPokemonSelectRects[i].top / 8;
         u8 x = (u32)sLocalXtransceiverPokemonSelectRects[i].left / 8;
 
-        select->windows[i] = BmpWin_CreateDynamic(
+        select->windows[i] = BmpWindow_CreateDynamic(
             BG_SUB_WINDOW, x + 1, y + 1, (u32)sLocalXtransceiverPokemonSelectRects[i].right / 8 - x,
             (u32)sLocalXtransceiverPokemonSelectRects[i].bottom / 8 - y, PALETTE_TEXT, TRUE);
-        BmpWin_Transfer(select->windows[i]);
+        BmpWindow_Transfer(select->windows[i]);
         LocalXtransceiverMessage_PrintPokemon(select->setup.message, select->windows[i], pkm);
     }
-    GFL_BGSysQueueScrLoad(BG_SUB_WINDOW);
+    GFL_BGSystemQueueScriptLoad(BG_SUB_WINDOW);
     select->vblankTask = GFL_VBlankTCBAdd(LocalXtransceiverPokemonSelect_VBlank, select, 0);
     select->show = TRUE;
     return select;
@@ -694,26 +695,26 @@ void LocalXtransceiverPokemonSelect_Free(LocalTvtPokeSelect *select) {
     G2S_BlendNone();
     for (i = 0; i < PARTY_MAX; i++) {
         if (select->windows[i] != NULL) {
-            BmpWin_Free(select->windows[i]);
+            BmpWindow_Free(select->windows[i]);
         }
     }
     for (i = 0; i < PARTY_MAX; i++) {
         if (select->icons[i] != NULL) {
-            ClActor_Delete(select->icons[i]);
-            ClActSys_FreeChars(select->iconChars[i]);
+            CellActor_Delete(select->icons[i]);
+            CellActorSystem_FreeChars(select->iconChars[i]);
         }
     }
-    ClActSys_FreePltt(select->iconPalette);
-    ClActSys_FreeCellAnims(select->iconCellAnims);
+    CellActorSystem_FreePltt(select->iconPalette);
+    CellActorSystem_FreeCellAnims(select->iconCellAnims);
     LocalXtransceiverKeyTouch_Free(select->input);
     LocalXtransceiverReturnBar_Free(select->returnBar);
-    GFL_BGSysFreeCharMemory(BG_SUB_PANEL, (u16)select->chars, (u16)(select->chars >> 16));
-    GFL_BGSysClearBG(BG_SUB_BACK);
-    GFL_BGSysQueueScrLoad(BG_SUB_BACK);
-    GFL_BGSysClearBG(BG_SUB_PANEL);
-    GFL_BGSysQueueScrLoad(BG_SUB_PANEL);
-    GFL_BGSysClearBG(BG_SUB_WINDOW);
-    GFL_BGSysQueueScrLoad(BG_SUB_WINDOW);
+    GFL_BGSystemFreeCharMemory(BG_SUB_PANEL, (u16)select->chars, (u16)(select->chars >> 16));
+    GFL_BGSystemClearBG(BG_SUB_BACK);
+    GFL_BGSystemQueueScriptLoad(BG_SUB_BACK);
+    GFL_BGSystemClearBG(BG_SUB_PANEL);
+    GFL_BGSystemQueueScriptLoad(BG_SUB_PANEL);
+    GFL_BGSystemClearBG(BG_SUB_WINDOW);
+    GFL_BGSystemQueueScriptLoad(BG_SUB_WINDOW);
     GFL_HeapFree(select);
 }
 
@@ -731,8 +732,8 @@ void LocalXtransceiverPokemonSelect_Main(LocalTvtPokeSelect *select) {
             select->timer = 0;
             select->angle = 0;
             select->seq = LOCAL_XTRANSCEIVER_PARTY_FLASH;
-            GFL_BGSysUploadStdPalette(BG_SUB_PANEL, select->paletteSelected, sizeof(select->paletteSelected),
-                                      PALETTE_SELECTED * 0x20);
+            GFL_BGSystemUploadStdPalette(BG_SUB_PANEL, select->paletteSelected, sizeof(select->paletteSelected),
+                                         PALETTE_SELECTED * 0x20);
             LocalXtransceiverPokemonSelect_DrawPanels(select, FALSE);
             break;
         }
@@ -750,7 +751,7 @@ void LocalXtransceiverPokemonSelect_Main(LocalTvtPokeSelect *select) {
         } else {
             select->angle += PULSE_SPEED;
         }
-        if (PokeParty_GetParam(PokeParty_GetPkm(select->setup.party, select->cursor), PKM_PARAM_IS_EGG, NULL)) {
+        if (PokemonParty_GetParam(PokemonParty_GetPkm(select->setup.party, select->cursor), PKM_PARAM_IS_EGG, NULL)) {
             from = select->paletteEgg;
         } else {
             from = select->palette;
@@ -771,13 +772,13 @@ void LocalXtransceiverPokemonSelect_Main(LocalTvtPokeSelect *select) {
         } else {
             palette = PALETTE_NORMAL;
         }
-        GFL_BGSysSetScrPaletteNo(BG_SUB_PANEL, x, y, width, height, palette);
+        GFL_BGSystemSetScriptPaletteNumber(BG_SUB_PANEL, x, y, width, height, palette);
         if (select->timer++ > FLASH_FRAMES) {
-            GFL_BGSysSetScrPaletteNo(BG_SUB_PANEL, x, y, width, height, PALETTE_SELECTED);
+            GFL_BGSystemSetScriptPaletteNumber(BG_SUB_PANEL, x, y, width, height, PALETTE_SELECTED);
             select->result = LOCAL_XTRANSCEIVER_POKEMON_SELECT_DECIDE;
             select->seq = LOCAL_XTRANSCEIVER_PARTY_FINISH;
         }
-        GFL_BGSysLoadScr(BG_SUB_PANEL);
+        GFL_BGSystemLoadScript(BG_SUB_PANEL);
         break;
     }
     case LOCAL_XTRANSCEIVER_PARTY_CANCEL:
@@ -823,7 +824,7 @@ u32 LocalXtransceiverPokemonSelect_GetResult(LocalTvtPokeSelect *select) {
 }
 
 PartyPkm *LocalXtransceiverPokemonSelect_GetPkm(LocalTvtPokeSelect *select) {
-    return PokeParty_GetPkm(select->setup.party, select->cursor);
+    return PokemonParty_GetPkm(select->setup.party, select->cursor);
 }
 
 // Colors the panels: none where the party has no Pokémon, and the cursor's with the color that pulses
@@ -835,27 +836,27 @@ static void LocalXtransceiverPokemonSelect_DrawPanels(LocalTvtPokeSelect *select
     PartyPkm *pkm;
     int i;
 
-    for (i = 0; i < PokeParty_GetCapacity(select->setup.party); i++) {
+    for (i = 0; i < PokemonParty_GetCapacity(select->setup.party); i++) {
         x = (u32)sLocalXtransceiverPokemonSelectRects[i].left / 8;
         y = (u32)sLocalXtransceiverPokemonSelectRects[i].top / 8;
         width = (u32)sLocalXtransceiverPokemonSelectRects[i].right / 8 - x + 1;
         height = (u32)sLocalXtransceiverPokemonSelectRects[i].bottom / 8 - y + 1;
         pkm = NULL;
-        if (i < PokeParty_GetPkmCount(select->setup.party)) {
-            pkm = PokeParty_GetPkm(select->setup.party, i);
+        if (i < PokemonParty_GetPkmCount(select->setup.party)) {
+            pkm = PokemonParty_GetPkm(select->setup.party, i);
         }
-        if (pkm == NULL || !PokeParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL)) {
-            GFL_BGSysFillScrArea(BG_SUB_PANEL, 0, x, y, width, height, PALETTE_EMPTY);
-        } else if (PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
-            GFL_BGSysSetScrPaletteNo(BG_SUB_PANEL, x, y, width, height, PALETTE_EGG);
+        if (pkm == NULL || !PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL)) {
+            GFL_BGSystemFillScriptArea(BG_SUB_PANEL, 0, x, y, width, height, PALETTE_EMPTY);
+        } else if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
+            GFL_BGSystemSetScriptPaletteNumber(BG_SUB_PANEL, x, y, width, height, PALETTE_EGG);
         } else {
-            GFL_BGSysSetScrPaletteNo(BG_SUB_PANEL, x, y, width, height, PALETTE_NORMAL);
+            GFL_BGSystemSetScriptPaletteNumber(BG_SUB_PANEL, x, y, width, height, PALETTE_NORMAL);
         }
         if (cursor && i == select->cursor) {
-            GFL_BGSysSetScrPaletteNo(BG_SUB_PANEL, x, y, width, height, PALETTE_SELECTED);
+            GFL_BGSystemSetScriptPaletteNumber(BG_SUB_PANEL, x, y, width, height, PALETTE_SELECTED);
         }
     }
-    GFL_BGSysQueueScrLoad(BG_SUB_PANEL);
+    GFL_BGSystemQueueScriptLoad(BG_SUB_PANEL);
 }
 
 // The row and column of a party member
@@ -892,19 +893,19 @@ static int LocalXtransceiverPokemonSelect_Touch(void *work) {
     LocalTvtPokeSelect *select = work;
     int index = GFL_HIDGetTouchPressedRect(sLocalXtransceiverPokemonSelectRects);
 
-    if (index != TOUCH_RECT_NONE && index < PokeParty_GetPkmCount(select->setup.party)) {
-        PartyPkm *pkm = PokeParty_GetPkm(select->setup.party, index);
+    if (index != TOUCH_RECT_NONE && index < PokemonParty_GetPkmCount(select->setup.party)) {
+        PartyPkm *pkm = PokemonParty_GetPkm(select->setup.party, index);
 
         LocalXtransceiverPokemonSelect_DrawPanels(select, FALSE);
-        if (PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
             select->cursor = index;
             select->angle = 0;
             select->touched = TRUE;
             LocalXtransceiverPokemonSelect_DrawPanels(select, TRUE);
             return LOCAL_XTRANSCEIVER_INPUT_MOVE;
         }
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         select->cursor = index;
         return LOCAL_XTRANSCEIVER_INPUT_DECIDE;
     }
@@ -916,7 +917,7 @@ static int LocalXtransceiverPokemonSelect_Key(void *work) {
     BOOL moved = FALSE;
     BOOL decided = FALSE;
     int cursor = select->cursor;
-    int count = PokeParty_GetPkmCount(select->setup.party);
+    int count = PokemonParty_GetPkmCount(select->setup.party);
     s16 row;
     s16 column;
     s16 rows;
@@ -929,12 +930,12 @@ static int LocalXtransceiverPokemonSelect_Key(void *work) {
         if (row < 0) {
             row = rows - 1;
         }
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         moved = TRUE;
     } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_DOWN) {
         row++;
         row %= rows;
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         moved = TRUE;
     } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_LEFT) {
         int index = cursor - 1;
@@ -943,7 +944,7 @@ static int LocalXtransceiverPokemonSelect_Key(void *work) {
             index = count - 1;
         }
         LocalXtransceiverPokemonSelect_GetGridPosition(index, &row, &column);
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         moved = TRUE;
     } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_RIGHT) {
         int index = cursor + 1;
@@ -952,7 +953,7 @@ static int LocalXtransceiverPokemonSelect_Key(void *work) {
             index = 0;
         }
         LocalXtransceiverPokemonSelect_GetGridPosition(index, &row, &column);
-        GFL_SndSEPlay(SEQ_SE_SELECT1);
+        GFL_SoundSEPlay(SEQ_SE_SELECT1);
         moved = TRUE;
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
@@ -962,15 +963,15 @@ static int LocalXtransceiverPokemonSelect_Key(void *work) {
         select->cursor = sLocalXtransceiverPokemonSelectGrid[row][column];
         LocalXtransceiverPokemonSelect_DrawPanels(select, TRUE);
         select->angle = 0;
-        GFL_BGSysQueueScrLoad(BG_SUB_PANEL);
+        GFL_BGSystemQueueScriptLoad(BG_SUB_PANEL);
     }
     if (decided) {
-        if (PokeParty_GetParam(PokeParty_GetPkm(select->setup.party, select->cursor), PKM_PARAM_IS_EGG, NULL)) {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+        if (PokemonParty_GetParam(PokemonParty_GetPkm(select->setup.party, select->cursor), PKM_PARAM_IS_EGG, NULL)) {
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
             select->angle = 0;
             return LOCAL_XTRANSCEIVER_INPUT_NONE;
         }
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return LOCAL_XTRANSCEIVER_INPUT_DECIDE;
     }
     if (moved) {
@@ -1000,14 +1001,14 @@ static void LocalXtransceiverPokemonSelect_VBlank(TCB *tcb, void *data) {
     if (select->show) {
         for (i = 0; i < PARTY_MAX; i++) {
             if (select->icons[i] != NULL) {
-                ClActor_SetVisible(select->icons[i], TRUE);
+                CellActor_SetVisible(select->icons[i], TRUE);
             }
         }
         select->show = FALSE;
         LocalXtransceiverReturnBar_SetVisible(select->returnBar, TRUE);
-        GFL_BGSysSetBGEnabled(BG_SUB_PANEL, TRUE);
-        GFL_BGSysSetBGEnabled(BG_SUB_BACK, TRUE);
-        GFL_BGSysSetBGEnabled(BG_SUB_WINDOW, TRUE);
+        GFL_BGSystemSetBGEnabled(BG_SUB_PANEL, TRUE);
+        GFL_BGSystemSetBGEnabled(BG_SUB_BACK, TRUE);
+        GFL_BGSystemSetBGEnabled(BG_SUB_WINDOW, TRUE);
         G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG1, GX_BLEND_PLANEMASK_BG2, 13, 3);
         GXS_SetVisibleWnd(GX_WNDMASK_W0 | GX_WNDMASK_W1);
         G2S_SetWnd0Position(0, BAR_Y * 8, 255, 192);
@@ -1045,28 +1046,29 @@ static void LocalXtransceiverUtil_BlendPalette(NNS_GFD_DST_TYPE type, u16 *dest,
 
 static void LocalXtransceiverReturnIcon_Init(LocalTvtReturnIcon *icon, CellActorUnit *unit, HeapID heapId) {
     ArcTool *arc;
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     MI_CpuFill8(icon, 0, sizeof(LocalTvtReturnIcon));
-    arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), heapId);
-    icon->palette = ClActSys_LoadPlttRange(arc, AppMenuCommon_GetTouchBarPaletteFile(), 1, 11 * 0x20, 0, 3, heapId);
-    icon->chars = ClActSys_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, 1, heapId);
-    icon->cellAnims =
-        ClActSys_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(2), AppMenuCommon_GetTouchBarAnimFile(2), heapId);
+    arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), heapId);
+    icon->palette =
+        CellActorSystem_LoadPlttRange(arc, AppMenuCommon_GetTouchBarPaletteFile(), 1, 11 * 0x20, 0, 3, heapId);
+    icon->chars = CellActorSystem_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, 1, heapId);
+    icon->cellAnims = CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(2),
+                                                    AppMenuCommon_GetTouchBarAnimFile(2), heapId);
     GFL_ArcToolFree(arc);
     MI_CpuFill8(&setup, 0, sizeof(setup));
     setup.x = 224;
     setup.y = BAR_Y * 8;
-    icon->actor = ClActor_Create(unit, icon->chars, icon->palette, icon->cellAnims, &setup, 1, heapId);
-    ClActor_SetVisible(icon->actor, TRUE);
-    ClActor_SetAutoAnim(icon->actor, TRUE);
+    icon->actor = CellActor_Create(unit, icon->chars, icon->palette, icon->cellAnims, &setup, 1, heapId);
+    CellActor_SetVisible(icon->actor, TRUE);
+    CellActor_SetAutoAnim(icon->actor, TRUE);
 }
 
 static void LocalXtransceiverReturnIcon_Exit(LocalTvtReturnIcon *icon) {
-    ClActor_Delete(icon->actor);
-    ClActSys_FreePltt(icon->palette);
-    ClActSys_FreeChars(icon->chars);
-    ClActSys_FreeCellAnims(icon->cellAnims);
+    CellActor_Delete(icon->actor);
+    CellActorSystem_FreePltt(icon->palette);
+    CellActorSystem_FreeChars(icon->chars);
+    CellActorSystem_FreeCellAnims(icon->cellAnims);
     MI_CpuFill8(icon, 0, sizeof(LocalTvtReturnIcon));
 }
 
@@ -1091,7 +1093,7 @@ void LocalXtransceiverKeyTouch_Free(LocalTvtKeyTouch *input) {
 void LocalXtransceiverKeyTouch_Main(LocalTvtKeyTouch *input) {
     if (input->touchMode == TRUE) {
         if (GCTX_HIDGetPressedKeys()) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             input->touchMode = FALSE;
             LocalXtransceiverKeyTouch_CallDraw(input);
         } else if (LocalXtransceiverKeyTouch_CallTouch(input) == LOCAL_XTRANSCEIVER_INPUT_DECIDE) {

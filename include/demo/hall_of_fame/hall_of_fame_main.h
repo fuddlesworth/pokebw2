@@ -127,7 +127,7 @@ typedef struct {
     G3DManager *g3dMgr;
     u32 padding14;
     MultiCellSpriteSystem *mcssSys;
-    MULTI_CELL_SPRITE *mcss;
+    MULTI_CELL_SPRITE *multiCellSprite;
     G3DCamera *camera;
     // Set once the Pokémon's animation has played to its end
     BOOL multiCellSpriteAnimEnd;
@@ -138,9 +138,9 @@ typedef struct {
     MsgData *msgData;
     WordSet *wordSet;
     StrBuf *stringBuffer;
-    CellActorUnit *clUnit;
+    CellActorUnit *cellUnit;
     CellActor *cellActor[HALL_OF_FAME_DEMO_OBJ_COUNT];
-    u32 chrRes[HALL_OF_FAME_DEMO_CHARACTER_COUNT];
+    u32 characterResource[HALL_OF_FAME_DEMO_CHARACTER_COUNT];
     u32 palRes[HALL_OF_FAME_DEMO_PALETTE_COUNT];
     u32 celResource[HALL_OF_FAME_DEMO_CEL_COUNT];
     CellActorRenderer *renderer;
@@ -162,9 +162,9 @@ typedef struct {
     u32 voice;
     // Counts frames, in the steps and in the wait sequence
     int count;
-    int mainSeq;
-    int subSeq;
-    int nextSeq;
+    int mainSequence;
+    int subSequence;
+    int nextSequence;
     BOOL end;
 } HallOfFameDemoWork;
 
@@ -172,7 +172,7 @@ void HallOfFameDemoMain_InitVBlank1st(HallOfFameDemoWork *wk);
 void HallOfFameDemoMain_InitVBlank2nd(HallOfFameDemoWork *wk);
 void HallOfFameDemoMain_ExitVBlank(HallOfFameDemoWork *wk);
 void HallOfFameDemoMain_InitVram(u32 scene);
-const BGSysVRAMConfig *HallOfFameDemoMain_GetVramConfig(u32 scene);
+const BGSystemVRAMConfig *HallOfFameDemoMain_GetVramConfig(u32 scene);
 void HallOfFameDemoMain_InitBg(void);
 void HallOfFameDemoMain_ExitBg(void);
 void HallOfFameDemoMain_InitBgMode(void);

@@ -111,7 +111,7 @@ static const BGSetup MUSICAL_SHOT_PHOTO_BG1_SETUP = {
     FALSE,
 };
 
-MusShotPhoto *MusShotPhoto_Create(MusicalShot *shot, HeapID heapId) {
+MusShotPhoto *MusicalShotPhoto_Create(MusicalShot *shot, HeapID heapId) {
     u8 i, j;
     MusShotPhoto *photo = GFL_HeapAllocate(heapId, sizeof(MusShotPhoto), TRUE, "mus_shot_photo.c", 133);
 
@@ -140,16 +140,16 @@ MusShotPhoto *MusShotPhoto_Create(MusicalShot *shot, HeapID heapId) {
     return photo;
 }
 
-void MusShotPhoto_Delete(MusShotPhoto *photo) {
+void MusicalShotPhoto_Delete(MusShotPhoto *photo) {
     u8 i;
 
     StageLight_TermSystem(photo->lightSystem);
     StageBg_TermSystem(photo->bg);
     StagePokemon_TermSystem(photo->staPokemon);
-    MusPokeDraw_TermSystem(photo->pokemonDraw);
-    MusItemDraw_TermSystem(photo->itemDraw);
-    BmpWin_Free(photo->titleWin);
-    BmpWin_Free(photo->dateWindow);
+    MusicalPokemonDraw_TermSystem(photo->pokemonDraw);
+    MusicalItemDraw_TermSystem(photo->itemDraw);
+    BmpWindow_Free(photo->titleWin);
+    BmpWindow_Free(photo->dateWindow);
     GFL_FontFree(photo->titleFont);
     GFL_FontFree(photo->dateFont);
     MusicalShotPhoto_ExitGraphics(photo);
@@ -159,28 +159,28 @@ void MusShotPhoto_Delete(MusShotPhoto *photo) {
     GFL_HeapFree(photo);
 }
 
-void MusShotPhoto_Main(MusShotPhoto *photo) {
+void MusicalShotPhoto_Main(MusShotPhoto *photo) {
     StagePokemon_UpdateSystem(photo->staPokemon);
-    MusPokeDraw_UpdateSystem(photo->pokemonDraw);
+    MusicalPokemonDraw_UpdateSystem(photo->pokemonDraw);
     StageLight_UpdateSystem(photo->lightSystem);
-    GFL_G3DSysReset();
-    GFL_G3DSysMtxViewFlush();
+    GFL_G3DSystemReset();
+    GFL_G3DSystemMtxViewFlush();
     StageLight_DrawSystem(photo->lightSystem);
     StagePokemon_DrawSystem(photo->staPokemon);
-    MusPokeDraw_DrawSystem(photo->pokemonDraw);
+    MusicalPokemonDraw_DrawSystem(photo->pokemonDraw);
     StagePokemon_UpdateSystem_Item(photo->staPokemon);
     StageBg_DrawSystem(photo->bg);
     BillboardActorScene_Draw(photo->billboardActor, photo->camera, NULL);
     MusicalShotPhoto_Debug(photo);
-    GFL_G3DSysReqSwapBuffers();
+    GFL_G3DSystemRequestSwapBuffers();
 }
 
 static void MusicalShotPhoto_InitGraphics(MusShotPhoto *photo) {
     ArcTool *arc;
 
-    GFL_G3DSysCreate(FALSE, 2, FALSE, 4, 0, photo->heapId, NULL);
-    GFL_BGSysSet3DBGPriority(3);
-    GFL_G3DSysSetSwapBufferParams(0, 1);
+    GFL_G3DSystemCreate(FALSE, 2, FALSE, 4, 0, photo->heapId, NULL);
+    GFL_BGSystemSet3DBGPriority(3);
+    GFL_G3DSystemSetSwapBufferParams(0, 1);
     photo->camera =
         GFL_G3DCameraCreate(G3DCAM_PROJECTION_ORTHO, FX32_CONST(12), 0, 0, FX32_CONST(16), FX32_ONE, FX32_CONST(1000),
                             0, &MUSICAL_SHOT_PHOTO_CAMERA_POSITION, &MUSICAL_SHOT_PHOTO_CAMERA_UP,
@@ -190,7 +190,7 @@ static void MusicalShotPhoto_InitGraphics(MusShotPhoto *photo) {
     G3X_EdgeMarking(FALSE);
     G3X_AntiAlias(TRUE);
     G3X_AlphaBlend(TRUE);
-    GFL_G3DSysSetSwapBufferParams(0, 0);
+    GFL_G3DSystemSetSwapBufferParams(0, 0);
     {
         BillboardActorSceneSetup setup = { 128, 128, { FX32_ONE, FX32_ONE, FX32_ONE }, 0, 0, 0, 0, 63, 0 };
         VecFx32 scale = { FX32_CONST(4), FX32_CONST(4), FX32_ONE };
@@ -201,16 +201,16 @@ static void MusicalShotPhoto_InitGraphics(MusShotPhoto *photo) {
     MusicalShotPhoto_InitBG(&MUSICAL_SHOT_PHOTO_BG1_SETUP, 1, 0);
     MusicalShotPhoto_InitBG(&MUSICAL_SHOT_PHOTO_BG2_SETUP, 2, 0);
     MusicalShotPhoto_InitBG(&MUSICAL_SHOT_PHOTO_BG3_SETUP, 3, 0);
-    GFL_BGSysMoveBG(2, BG_MOVE_SET_Y, 224);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_MUSICAL, photo->heapId);
+    GFL_BGSystemMoveBG(2, BG_MOVE_SET_Y, 224);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_MUSICAL, photo->heapId);
     GFL_G2DIOLoadArcNCLR(arc, 3, 0, 0, 0, 0x20, photo->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 9, 2, 0, 0, FALSE, photo->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 15, 2, 0, 0, FALSE, photo->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 9, 2, 0, 0, FALSE, photo->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 15, 2, 0, 0, FALSE, photo->heapId);
     GFL_G2DIOLoadArcNCLR(arc, 2, 0, 0x20, 0x20, 0x20, photo->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 8, 3, 0, 0, FALSE, photo->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 14, 3, 0, 0, FALSE, photo->heapId);
-    GFL_BGSysLoadScr(2);
-    GFL_BGSysLoadScr(3);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 8, 3, 0, 0, FALSE, photo->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 14, 3, 0, 0, FALSE, photo->heapId);
+    GFL_BGSystemLoadScript(2);
+    GFL_BGSystemLoadScript(3);
     GFL_ArcToolFree(arc);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG0, 0, 10);
     GX_SetVisibleWnd(GX_WNDMASK_OW);
@@ -219,20 +219,20 @@ static void MusicalShotPhoto_InitGraphics(MusShotPhoto *photo) {
 }
 
 static void MusicalShotPhoto_InitBG(const BGSetup *setup, u8 bg, u8 mode) {
-    GFL_BGSysCreateBG(bg, setup, mode);
-    GFL_BGSysSetBGEnabled(bg, TRUE);
-    GFL_BGSysClearBG(bg);
-    GFL_BGSysLoadScr(bg);
+    GFL_BGSystemCreateBG(bg, setup, mode);
+    GFL_BGSystemSetBGEnabled(bg, TRUE);
+    GFL_BGSystemClearBG(bg);
+    GFL_BGSystemLoadScript(bg);
 }
 
 static void MusicalShotPhoto_ExitGraphics(MusShotPhoto *photo) {
-    GFL_BGSysReleaseBG(3);
-    GFL_BGSysReleaseBG(1);
-    GFL_BGSysReleaseBG(2);
+    GFL_BGSystemReleaseBG(3);
+    GFL_BGSystemReleaseBG(1);
+    GFL_BGSystemReleaseBG(2);
     BillboardActorScene_Delete(photo->billboardActor);
     GFL_G3DCameraFree(photo->camera);
-    GFL_G3DSysFree();
-    GFL_BGSysReleaseBG(0);
+    GFL_G3DSystemFree();
+    GFL_BGSystemReleaseBG(0);
 }
 
 static void MusicalShotPhoto_InitPokes(MusShotPhoto *photo) {
@@ -245,9 +245,9 @@ static void MusicalShotPhoto_InitPokes(MusShotPhoto *photo) {
     u8 i;
     u8 bit;
 
-    photo->pokemonDraw = MusPokeDraw_InitSystem(photo->heapId);
-    MusPokeDraw_SetTexBase(photo->pokemonDraw, FX32_CONST(32));
-    photo->itemDraw = MusItemDraw_InitSystem(photo->billboardActor, 36, photo->heapId);
+    photo->pokemonDraw = MusicalPokemonDraw_InitSystem(photo->heapId);
+    MusicalPokemonDraw_SetTexBase(photo->pokemonDraw, FX32_CONST(32));
+    photo->itemDraw = MusicalItemDraw_InitSystem(photo->billboardActor, 36, photo->heapId);
     photo->staPokemon =
         StagePokemon_InitSystem(photo->heapId, NULL, photo->pokemonDraw, photo->itemDraw, photo->billboardActor);
     for (i = 0; i < 4; i++) {
@@ -317,39 +317,39 @@ static void MusicalShotPhoto_InitText(MusShotPhoto *photo) {
     StrBuf *format;
     StrBuf *title;
 
-    photo->dateWindow = BmpWin_CreateDynamic(1, 24, 22, 8, 2, 10, TRUE);
-    photo->titleWin = BmpWin_CreateDynamic(1, 1, 1, 30, 2, 10, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(photo->dateWindow), 0);
-    GFL_BitmapFill(BmpWin_GetBitmap(photo->titleWin), 0);
+    photo->dateWindow = BmpWindow_CreateDynamic(1, 24, 22, 8, 2, 10, TRUE);
+    photo->titleWin = BmpWindow_CreateDynamic(1, 1, 1, 30, 2, 10, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(photo->dateWindow), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(photo->titleWin), 0);
     photo->dateFont = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, photo->heapId);
     photo->titleFont = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, photo->heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 0x140, 0x20, photo->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x140, 0x20, photo->heapId);
 
-    str = GFL_StrBufCreate(128, photo->heapId);
+    str = GFL_StringBufCreate(128, photo->heapId);
     wordSet = GFL_WordSetSystemCreateDefault(photo->heapId);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_PHOTO, photo->heapId);
-    format = GFL_MsgDataLoadStrbufNew(msgData, MusicalPhoto_Text_Empty);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_PHOTO, photo->heapId);
+    format = GFL_MessageDataLoadStringBufferNew(msgData, MusicalPhoto_Text_Empty);
     WordSetNumber(wordSet, 0, photo->shot->year, 2, 2, TRUE);
     WordSetNumber(wordSet, 1, photo->shot->month, 2, 2, TRUE);
     WordSetNumber(wordSet, 2, photo->shot->day, 2, 2, TRUE);
-    GFL_WordSetFormatStrbuf(wordSet, str, format);
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(photo->dateWindow), 0, 0, str, photo->dateFont,
+    GFL_WordSetFormatStringBuffer(wordSet, str, format);
+    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(photo->dateWindow), 0, 0, str, photo->dateFont,
                                    PRINT_COLOR(3, 11, 0));
-    GFL_StrBufFree(str);
-    GFL_StrBufFree(format);
+    GFL_StringBufFree(str);
+    GFL_StringBufFree(format);
     GFL_WordSetSystemFree(wordSet);
-    GFL_MsgDataFree(msgData);
+    GFL_MessageDataFree(msgData);
 
-    title = GFL_StrBufCreate(0x25, photo->heapId);
-    GFL_StrBufLoadString(title, photo->shot->title);
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(photo->titleWin), 0, 0, title, photo->titleFont,
+    title = GFL_StringBufCreate(0x25, photo->heapId);
+    GFL_StringBufLoadString(title, photo->shot->title);
+    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(photo->titleWin), 0, 0, title, photo->titleFont,
                                    PRINT_COLOR(15, 2, 0));
-    GFL_StrBufFree(title);
-    BmpWin_FlushChar(photo->dateWindow);
-    BmpWin_FlushMap(photo->dateWindow);
-    BmpWin_FlushChar(photo->titleWin);
-    BmpWin_FlushMap(photo->titleWin);
-    GFL_BGSysLoadScr(1);
+    GFL_StringBufFree(title);
+    BmpWindow_FlushChar(photo->dateWindow);
+    BmpWindow_FlushMap(photo->dateWindow);
+    BmpWindow_FlushChar(photo->titleWin);
+    BmpWindow_FlushMap(photo->titleWin);
+    GFL_BGSystemLoadScript(1);
 }
 
 // Nothing reads it; perhaps a step of the debug controls that MusicalShotPhoto_Debug lost in the release build

@@ -95,7 +95,7 @@ static const u8 sPokemonIconPalettes[] = {
 
 // clang-format on
 
-u32 PokeIcon_GetFileOfPkm(BoxPkm *pkm) {
+u32 PokemonIcon_GetFileOfPkm(BoxPkm *pkm) {
     BOOL wasEncrypted;
     u32 species;
     u32 form;
@@ -108,12 +108,12 @@ u32 PokeIcon_GetFileOfPkm(BoxPkm *pkm) {
     form = PML_PkmGetParam(pkm, PKM_PARAM_FORM, NULL);
     sex = PML_PkmGetParam(pkm, PKM_PARAM_SEX, NULL);
     egg = PML_PkmGetParam(pkm, PKM_PARAM_IS_EGG, NULL);
-    file = PokeParty_GetIconIndex(species, form, sex, egg);
+    file = PokemonParty_GetIconIndex(species, form, sex, egg);
     PML_PkmReEncrypt(pkm, wasEncrypted);
     return file;
 }
 
-u32 PokeParty_GetIconIndex(u32 species, u32 form, u32 sex, BOOL egg) {
+u32 PokemonParty_GetIconIndex(u32 species, u32 form, u32 sex, BOOL egg) {
     u32 file = POKEICON_FILE_ICONS + species * 2;
 
     if (egg) {
@@ -135,7 +135,7 @@ u32 PokeParty_GetIconIndex(u32 species, u32 form, u32 sex, BOOL egg) {
     case 0:
         break;
     case 1:
-        sex = GFL_ArcSysGetDataLength(ARCID_POKEICON, file + 1) != 0 ? 1 : 0;
+        sex = GFL_ArcSystemGetDataLength(ARCID_POKEICON, file + 1) != 0 ? 1 : 0;
         break;
     case 2:
         sex = 0;
@@ -144,7 +144,7 @@ u32 PokeParty_GetIconIndex(u32 species, u32 form, u32 sex, BOOL egg) {
     return file + sex;
 }
 
-u8 PokeIcon_GetPalette(u32 species, u32 form, u32 sex, BOOL egg) {
+u8 PokemonIcon_GetPalette(u32 species, u32 form, u32 sex, BOOL egg) {
     if (egg) {
         species = (species == SPECIES_MANAPHY) + POKEICON_PALETTE_EGG;
     } else if (form != 0) {
@@ -165,7 +165,7 @@ u8 PokeIcon_GetPalette(u32 species, u32 form, u32 sex, BOOL egg) {
     return (u8)(sPokemonIconPalettes[species] & 0xf);
 }
 
-u8 PokeIcon_GetPaletteOfPkm(BoxPkm *pkm) {
+u8 PokemonIcon_GetPaletteOfPkm(BoxPkm *pkm) {
     BOOL wasEncrypted;
     u32 species;
     u32 form;
@@ -178,18 +178,18 @@ u8 PokeIcon_GetPaletteOfPkm(BoxPkm *pkm) {
     sex = PML_PkmGetParam(pkm, PKM_PARAM_SEX, NULL);
     egg = PML_PkmGetParam(pkm, PKM_PARAM_IS_EGG, NULL);
     PML_PkmReEncrypt(pkm, wasEncrypted);
-    return PokeIcon_GetPalette(species, form, sex, egg);
+    return PokemonIcon_GetPalette(species, form, sex, egg);
 }
 
-u32 PokeIcon_GetPaletteFile(void) {
+u32 PokemonIcon_GetPaletteFile(void) {
     return POKEICON_FILE_PALETTE;
 }
 
-u32 PokeIcon_GetAltPaletteFile(void) {
+u32 PokemonIcon_GetAltPaletteFile(void) {
     return POKEICON_FILE_PALETTE_ALT;
 }
 
-u32 PokeIcon_GetCellFile_Main(void) {
+u32 PokemonIcon_GetCellFile_Main(void) {
     switch (GX_GetOBJVRamModeChar()) {
     case GX_OBJVRAMMODE_CHAR_1D_32K:
         return POKEICON_FILE_CELL_32K;
@@ -202,7 +202,7 @@ u32 PokeIcon_GetCellFile_Main(void) {
     }
 }
 
-u32 PokeIcon_GetCellFile_Sub(void) {
+u32 PokemonIcon_GetCellFile_Sub(void) {
     switch (GXS_GetOBJVRamModeChar()) {
     case GX_OBJVRAMMODE_CHAR_1D_32K:
         return POKEICON_FILE_CELL_32K;
@@ -241,14 +241,14 @@ u32 getOBJTileMapping_SubEng(void) {
     }
 }
 
-u16 PokeIcon_PackSpecies(u32 species, u32 form, u32 sex) {
+u16 PokemonIcon_PackSpecies(u32 species, u32 form, u32 sex) {
     if (species == SPECIES_UNOWN || species == SPECIES_ARCEUS) {
         return species | ((form & 0x3f) << POKEICON_PACK_FORM_SHIFT);
     }
     return species | ((form & 0xf) << POKEICON_PACK_FORM_SHIFT) | ((sex & 3) << POKEICON_PACK_SEX_SHIFT);
 }
 
-void PokeIcon_UnpackSpecies(int packed, u32 *species, u32 *form, u32 *sex) {
+void PokemonIcon_UnpackSpecies(int packed, u32 *species, u32 *form, u32 *sex) {
     *species = packed & POKEICON_PACK_SPECIES_MASK;
     if (*species == SPECIES_UNOWN || *species == SPECIES_ARCEUS) {
         *form = (packed >> POKEICON_PACK_FORM_SHIFT) & 0x3f;

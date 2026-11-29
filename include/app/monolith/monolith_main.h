@@ -132,7 +132,7 @@ struct MonolithWork {
     BmpOamSys *bmpOam;
     ArcTool *arc;
     PassPowerData *passPowerData;
-    AppPrintsysCommon printsys;
+    AppPrintSystemCommon printSystem;
     MonolithActorResource actorResource[2];
     u8 unk60[0x90];
     MonolithState state;

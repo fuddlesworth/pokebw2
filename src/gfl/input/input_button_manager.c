@@ -20,7 +20,7 @@ typedef struct {
 struct ButtonMan {
     const TouchRect *rects;
     u32 count;
-    ButtonManCallback callback;
+    ButtonManagerCallback callback;
     void *work;
     Button *buttons;
 };
@@ -38,7 +38,7 @@ static const ButtonStateFunction sButtonStateFuncs[] = {
     ButtonPressed,
 };
 
-ButtonMan *GFL_BMN_Create(const TouchRect *rects, ButtonManCallback callback, void *work, u32 heapId) {
+ButtonMan *GFL_BMN_Create(const TouchRect *rects, ButtonManagerCallback callback, void *work, u32 heapId) {
     ButtonMan *mgr;
     int count;
     u32 i;

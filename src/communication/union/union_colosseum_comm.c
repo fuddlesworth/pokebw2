@@ -78,7 +78,7 @@ void Colosseum_RegisterCommands(UnionSystem *unisys) {
 static void *Colosseum_GetRecvBuffer(int netId, void *work, int size) {
     UnionSystem *unisys = work;
 
-    GFL_ASSERT_MSG(size <= 0x800, "size=%x, recv_size=%x\n", size, 0x800);
+    GFL_ASSERT_MESSAGE(size <= 0x800, "size=%x, recv_size=%x\n", size, 0x800);
     return unisys->recvBuf[netId];
 }
 
@@ -183,7 +183,7 @@ BOOL Colosseum_SendParty(const PokeParty *party) {
     NetHandle *handle = NetHandle_GetOwn();
 
     return GFL_NetSendCommandToMachine(handle, GFL_NET_NETID_SERVER, COLOSSEUM_COMMAND_PARTY,
-                                       PokeParty_GetSaveDataSize(), party, TRUE, FALSE, TRUE);
+                                       PokemonParty_GetSaveDataSize(), party, TRUE, FALSE, TRUE);
 }
 
 static void Colosseum_RecvPositions(int netId, int size, const void *data, void *work, NetHandle *handle) {

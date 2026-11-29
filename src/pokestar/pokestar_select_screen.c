@@ -83,7 +83,7 @@ enum {
 enum {
     MENU_WATCH,
     MENU_REMOVE,
-    MENU_YES_NO,
+    MENU_YES_NUMBER,
 };
 
 enum {
@@ -121,7 +121,7 @@ typedef struct {
 // A screen of the theater and its movie: the fields of the downloaded movie in its slot
 typedef struct {
     u32 screen;
-    // Pokewood_LoadDownloadedMovie's result, 1 when the slot has a movie
+    // Pokestar_LoadDownloadedMovie's result, 1 when the slot has a movie
     u32 loaded;
     s32 movie;
     // In tenths of a billion
@@ -155,12 +155,12 @@ typedef struct {
     TCB *vblankTask;
     // Set to have the VBlank load the poster of the movie under the cursor
     BOOL posterDirty;
-    AppTaskMenuRes *menuRes;
+    AppTaskMenuRes *menuResource;
     AppTaskMenu *menu;
     PokestarSelectScreenActorResource newResource;
     // The marks of the screens whose movie has not been watched
     CellActor *newMarks[PAGE_SIZE];
-    PokestarSelectScreenActorResource markRes;
+    PokestarSelectScreenActorResource markResource;
     // The upper screen's mark of the movie's rank
     CellActor *marks[MARK_COUNT];
     PrintWindow windows[WINDOW_COUNT];
@@ -444,7 +444,7 @@ static BOOL PokestarSelectScreen_Init(GameProc *proc, u32 *state, void *param, v
     wk->touchBar =
         PokestarSelectScreen_CreateTouchBar(wk, PokestarSelectScreenGraphic_GetCellActorUnit(wk->graphic), wk->heapId);
     TouchBar_SetBgPriority(wk->touchBar, 1);
-    wk->menuRes = AppTaskMenuRes_Create(0, 11, wk->font, wk->printQueue, wk->heapId);
+    wk->menuResource = AppTaskMenuResource_Create(0, 11, wk->font, wk->printQueue, wk->heapId);
     PokestarSelectScreen_LoadNewMarkResource(wk);
     PokestarSelectScreen_LoadMarkResource(wk);
     PokestarSelectScreen_LoadMovies(wk, param);
@@ -466,7 +466,7 @@ static BOOL PokestarSelectScreen_Init(GameProc *proc, u32 *state, void *param, v
     }
     wk->state = STATE_FADE_IN;
     wk->vblankTask = GFL_VBlankTCBAdd(PokestarSelectScreen_VBlank, wk, 1);
-    GFL_BGSysMoveBG(6, BG_MOVE_SET_Y, 16);
+    GFL_BGSystemMoveBG(6, BG_MOVE_SET_Y, 16);
     GFL_NetSetIconScreen(FALSE, HEAPID_POKESTAR_SELECTSCREEN);
     return TRUE;
 }
@@ -489,10 +489,10 @@ static void PokestarSelectScreen_CreateBlinks(PokestarSelectScreenWork *wk) {
         } else {
             color = FRAME_COLOR_EMPTY;
         }
-        wk->blinks[i] = BlinkPalAnm_Create(i * 16, 16, 3, HEAPID_POKESTAR_SELECTSCREEN);
-        BlinkPalAnm_SetPalBufferArc(wk->blinks[i], ARCID_PKWD_COUNT, 6, color * 16, (color + 5) * 16);
-        BlinkPalAnm_SetAnimeCount(wk->blinks[i], 0x4000);
-        BlinkPalAnm_Main(wk->blinks[i]);
+        wk->blinks[i] = BlinkPaletteAnim_Create(i * 16, 16, 3, HEAPID_POKESTAR_SELECTSCREEN);
+        BlinkPaletteAnim_SetPaletteBufferArc(wk->blinks[i], ARCID_PKWD_COUNT, 6, color * 16, (color + 5) * 16);
+        BlinkPaletteAnim_SetAnimCount(wk->blinks[i], 0x4000);
+        BlinkPaletteAnim_Main(wk->blinks[i]);
     }
 }
 
@@ -500,7 +500,7 @@ static void PokestarSelectScreen_FreeBlinks(PokestarSelectScreenWork *wk) {
     s32 i;
 
     for (i = 0; i < PAGE_SIZE; i++) {
-        BlinkPalAnm_Free(wk->blinks[i]);
+        BlinkPaletteAnim_Free(wk->blinks[i]);
     }
 }
 
@@ -515,9 +515,9 @@ static BOOL PokestarSelectScreen_Exit(GameProc *proc, u32 *state, void *param, v
     PokestarSelectScreen_FreeNewMarkResource(wk);
     PokestarSelectScreen_FreeMarks(wk);
     PokestarSelectScreen_FreeMarkResource(wk);
-    AppTaskMenuRes_Free(wk->menuRes);
+    AppTaskMenuResource_Free(wk->menuResource);
     PokestarSelectScreen_FreeTouchBar(wk);
-    GFL_StrBufFree(wk->stringBuffer);
+    GFL_StringBufFree(wk->stringBuffer);
     PokestarSelectScreen_FreeText(wk);
     PokestarSelectScreenGraphic_Free(wk->graphic);
     heapId = wk->heapId;
@@ -538,12 +538,12 @@ static BOOL PokestarSelectScreen_Main(GameProc *proc, u32 *state, void *param, v
         PokestarSelectScreen_UpdateMenu(wk->menu);
     }
     if (wk->tcbManager != NULL) {
-        GFL_TCBExMgrUpdate(wk->tcbManager);
+        GFL_TCBExManagerUpdate(wk->tcbManager);
     }
     PrintQueue_Main(wk->printQueue);
     PokestarSelectScreen_FlushWindows(wk);
     if (wk->cursor >= 0) {
-        BlinkPalAnm_Main(wk->blinks[wk->cursor]);
+        BlinkPaletteAnim_Main(wk->blinks[wk->cursor]);
     }
     PokestarSelectScreenGraphic_Update(wk->graphic);
     return FALSE;
@@ -565,14 +565,14 @@ static void PokestarSelectScreen_VBlank(TCB *tcb, void *data) {
 }
 
 static void PokestarSelectScreenBG_Load(PokestarSelectScreenBG *bg, HeapID heapId) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_PKWD_COUNT, heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_PKWD_COUNT, heapId);
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 6, 0, 0, 11 * 0x20, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 7, 4, 0, 15 * 0x20, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 16, 5, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 31, 5, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 15, 3, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 29, 3, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 16, 5, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 31, 5, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 15, 3, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 29, 3, 0, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
 }
 
@@ -581,24 +581,24 @@ static void PokestarSelectScreenBG_LoadPoster(PokestarSelectScreenBG *bg, s32 mo
     ArcTool *arc;
 
     G2x_SetBlendBrightness_(REG_DB_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2, 16);
-    arc = GFL_ArcSysCreateFileHandle(ARCID_PKWD_COUNT, HEAPID_POKESTAR_SELECTSCREEN);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_PKWD_COUNT, HEAPID_POKESTAR_SELECTSCREEN);
     if (cursor == CURSOR_NONE || movie == MOVIE_NONE) {
         GFL_G2DIOLoadArcNCLRDefault(arc, POSTER_PALETTE_FILE_NONE, 4, 0, 0x20, HEAPID_POKESTAR_SELECTSCREEN);
-        loadBGScrToVramByFileNoReserveNegAlign(arc, POSTER_SCREEN_FILE_NONE, 6, 0, 0, FALSE,
-                                               HEAPID_POKESTAR_SELECTSCREEN);
-        GFL_BGSysLoadArcNCGRStatic(arc, POSTER_CHARS_FILE_NONE, 6, 0, 0, FALSE, HEAPID_POKESTAR_SELECTSCREEN);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, POSTER_SCREEN_FILE_NONE, 6, 0, 0, FALSE,
+                                                  HEAPID_POKESTAR_SELECTSCREEN);
+        GFL_BGSystemLoadArcNCGRStatic(arc, POSTER_CHARS_FILE_NONE, 6, 0, 0, FALSE, HEAPID_POKESTAR_SELECTSCREEN);
     } else {
         u32 graphics;
 
-        GFL_BGSysFillScr(6, 1);
-        GFL_BGSysLoadScr(6);
+        GFL_BGSystemFillScript(6, 1);
+        GFL_BGSystemLoadScript(6);
         graphics = sPokestarSelectScreenPosterGraphics[movie];
         GFL_G2DIOLoadArcNCLRDefault(arc, sPokestarSelectScreenPosterPalettes[graphics].fileId, 4, 0, 0x20,
                                     HEAPID_POKESTAR_SELECTSCREEN);
-        GFL_BGSysLoadArcNCGRStatic(arc, sPokestarSelectScreenPosterChars[graphics].fileId, 6, 0, 0, FALSE,
-                                   HEAPID_POKESTAR_SELECTSCREEN);
-        loadBGScrToVramByFileNoReserveNegAlign(arc, sPokestarSelectScreenPosterScreens[graphics].fileId, 6, 0, 0, FALSE,
-                                               HEAPID_POKESTAR_SELECTSCREEN);
+        GFL_BGSystemLoadArcNCGRStatic(arc, sPokestarSelectScreenPosterChars[graphics].fileId, 6, 0, 0, FALSE,
+                                      HEAPID_POKESTAR_SELECTSCREEN);
+        loadBGScreenToVramByFileNoReserveNegAlign(arc, sPokestarSelectScreenPosterScreens[graphics].fileId, 6, 0, 0,
+                                                  FALSE, HEAPID_POKESTAR_SELECTSCREEN);
     }
     GFL_ArcToolFree(arc);
     G2S_BlendNone();
@@ -606,11 +606,11 @@ static void PokestarSelectScreenBG_LoadPoster(PokestarSelectScreenBG *bg, s32 mo
 
 // Creates the bar at the bottom with its page arrows and its return button
 static TouchBar *PokestarSelectScreen_CreateTouchBar(PokestarSelectScreenWork *wk, CellActorUnit *unit, HeapID heapId) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_TOWNMAP_GRA, heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_TOWNMAP_GRA, heapId);
 
-    wk->touchBarResource.chars = ClActSys_LoadChars(arc, 8, FALSE, 0, heapId);
-    wk->touchBarResource.palette = ClActSys_LoadPlttRange(arc, 0, 0, 14 * 0x20, 2, 2, heapId);
-    wk->touchBarResource.cellAnims = ClActSys_LoadCellAnims(arc, 12, 19, heapId);
+    wk->touchBarResource.chars = CellActorSystem_LoadChars(arc, 8, FALSE, 0, heapId);
+    wk->touchBarResource.palette = CellActorSystem_LoadPlttRange(arc, 0, 0, 14 * 0x20, 2, 2, heapId);
+    wk->touchBarResource.cellAnims = CellActorSystem_LoadCellAnims(arc, 12, 19, heapId);
     GFL_ArcToolFree(arc);
     {
         TouchBarItem items[3] = {
@@ -634,9 +634,9 @@ static TouchBar *PokestarSelectScreen_CreateTouchBar(PokestarSelectScreenWork *w
 
 static void PokestarSelectScreen_FreeTouchBar(PokestarSelectScreenWork *wk) {
     TouchBar_Free(wk->touchBar);
-    ClActSys_FreePltt(wk->touchBarResource.palette);
-    ClActSys_FreeChars(wk->touchBarResource.chars);
-    ClActSys_FreeCellAnims(wk->touchBarResource.cellAnims);
+    CellActorSystem_FreePltt(wk->touchBarResource.palette);
+    CellActorSystem_FreeChars(wk->touchBarResource.chars);
+    CellActorSystem_FreeCellAnims(wk->touchBarResource.cellAnims);
 }
 
 static void PokestarSelectScreen_UpdateTouchBar(TouchBar *touchBar) {
@@ -652,21 +652,21 @@ static AppTaskMenu *PokestarSelectScreen_CreateMenu(AppTaskMenuRes *res, MsgData
     s32 i;
 
     for (i = 0; i < setup->count; i++) {
-        items[i].str = GFL_MsgDataLoadStrbufNew(msgData, setup->messages[i]);
+        items[i].str = GFL_MessageDataLoadStringBufferNew(msgData, setup->messages[i]);
         items[i].color = PRINT_COLOR(14, 15, 3);
         items[i].type = setup->types[i];
     }
     init.heapId = heapId;
     init.itemCount = setup->count;
     init.items = items;
-    init.posType = APP_TASKMENU_POS_BOTTOM_RIGHT;
+    init.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
     init.x = 32;
     init.y = 23;
     init.width = setup->width;
     init.height = 3;
     menu = AppTaskMenu_Create(&init, res);
     for (i = 0; i < setup->count; i++) {
-        GFL_StrBufFree(items[i].str);
+        GFL_StringBufFree(items[i].str);
     }
     return menu;
 }
@@ -680,34 +680,34 @@ static void PokestarSelectScreen_UpdateMenu(AppTaskMenu *menu) {
 }
 
 static void PokestarSelectScreen_LoadNewMarkResource(PokestarSelectScreenWork *wk) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_PKWD, HEAPID_POKESTAR_SELECTSCREEN);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_PKWD, HEAPID_POKESTAR_SELECTSCREEN);
 
-    wk->newResource.chars = ClActSys_LoadChars(arc, 21, FALSE, 0, HEAPID_POKESTAR_SELECTSCREEN);
-    wk->newResource.palette = ClActSys_LoadPlttRange(arc, 2, 0, 5 * 0x20, 0, 1, HEAPID_POKESTAR_SELECTSCREEN);
-    wk->newResource.cellAnims = ClActSys_LoadCellAnims(arc, 27, 39, HEAPID_POKESTAR_SELECTSCREEN);
+    wk->newResource.chars = CellActorSystem_LoadChars(arc, 21, FALSE, 0, HEAPID_POKESTAR_SELECTSCREEN);
+    wk->newResource.palette = CellActorSystem_LoadPlttRange(arc, 2, 0, 5 * 0x20, 0, 1, HEAPID_POKESTAR_SELECTSCREEN);
+    wk->newResource.cellAnims = CellActorSystem_LoadCellAnims(arc, 27, 39, HEAPID_POKESTAR_SELECTSCREEN);
     GFL_ArcToolFree(arc);
 }
 
 static void PokestarSelectScreen_FreeNewMarkResource(PokestarSelectScreenWork *wk) {
-    ClActSys_FreePltt(wk->newResource.palette);
-    ClActSys_FreeChars(wk->newResource.chars);
-    ClActSys_FreeCellAnims(wk->newResource.cellAnims);
+    CellActorSystem_FreePltt(wk->newResource.palette);
+    CellActorSystem_FreeChars(wk->newResource.chars);
+    CellActorSystem_FreeCellAnims(wk->newResource.cellAnims);
 }
 
 static void PokestarSelectScreen_CreateNewMarks(PokestarSelectScreenWork *wk) {
-    ClActorSetup setup;
+    CellActorSetup setup;
     s32 i;
 
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     for (i = 0; i < PAGE_SIZE; i++) {
         setup.x = sPokestarSelectScreenNewMarkPosition[i].x;
         setup.y = sPokestarSelectScreenNewMarkPosition[i].y;
         setup.sequence = 1;
         setup.bgPriority = 2;
-        wk->newMarks[i] =
-            ClActor_Create(PokestarSelectScreenGraphic_GetCellActorUnit(wk->graphic), wk->newResource.chars,
-                           wk->newResource.palette, wk->newResource.cellAnims, &setup, 0, HEAPID_POKESTAR_SELECTSCREEN);
-        ClActor_SetAutoAnim(wk->newMarks[i], TRUE);
+        wk->newMarks[i] = CellActor_Create(PokestarSelectScreenGraphic_GetCellActorUnit(wk->graphic),
+                                           wk->newResource.chars, wk->newResource.palette, wk->newResource.cellAnims,
+                                           &setup, 0, HEAPID_POKESTAR_SELECTSCREEN);
+        CellActor_SetAutoAnim(wk->newMarks[i], TRUE);
     }
 }
 
@@ -718,10 +718,10 @@ static void PokestarSelectScreen_ShowNewMarks(PokestarSelectScreenWork *wk, u32 
     for (i = 0; i < PAGE_SIZE; i++) {
         s32 screen = i + page * PAGE_SIZE;
 
-        if (!PokewoodSave_IsSlotWatched(wk->param->save, screen)) {
-            ClActor_SetVisible(wk->newMarks[i], wk->sorted[screen]->loaded);
+        if (!PokestarSave_IsSlotWatched(wk->param->save, screen)) {
+            CellActor_SetVisible(wk->newMarks[i], wk->sorted[screen]->loaded);
         } else {
-            ClActor_SetVisible(wk->newMarks[i], FALSE);
+            CellActor_SetVisible(wk->newMarks[i], FALSE);
         }
     }
 }
@@ -730,39 +730,39 @@ static void PokestarSelectScreen_FreeNewMarks(PokestarSelectScreenWork *wk) {
     s32 i;
 
     for (i = 0; i < PAGE_SIZE; i++) {
-        ClActor_Delete(wk->newMarks[i]);
+        CellActor_Delete(wk->newMarks[i]);
     }
 }
 
 static void PokestarSelectScreen_LoadMarkResource(PokestarSelectScreenWork *wk) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_PKWD, HEAPID_POKESTAR_SELECTSCREEN);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_PKWD, HEAPID_POKESTAR_SELECTSCREEN);
 
-    wk->markRes.chars = ClActSys_LoadChars(arc, 21, FALSE, 1, HEAPID_POKESTAR_SELECTSCREEN);
-    wk->markRes.palette = ClActSys_LoadPlttRange(arc, 2, 1, 0, 0, 3, HEAPID_POKESTAR_SELECTSCREEN);
-    wk->markRes.cellAnims = ClActSys_LoadCellAnims(arc, 27, 39, HEAPID_POKESTAR_SELECTSCREEN);
+    wk->markResource.chars = CellActorSystem_LoadChars(arc, 21, FALSE, 1, HEAPID_POKESTAR_SELECTSCREEN);
+    wk->markResource.palette = CellActorSystem_LoadPlttRange(arc, 2, 1, 0, 0, 3, HEAPID_POKESTAR_SELECTSCREEN);
+    wk->markResource.cellAnims = CellActorSystem_LoadCellAnims(arc, 27, 39, HEAPID_POKESTAR_SELECTSCREEN);
     GFL_ArcToolFree(arc);
 }
 
 static void PokestarSelectScreen_FreeMarkResource(PokestarSelectScreenWork *wk) {
-    ClActSys_FreePltt(wk->markRes.palette);
-    ClActSys_FreeChars(wk->markRes.chars);
-    ClActSys_FreeCellAnims(wk->markRes.cellAnims);
+    CellActorSystem_FreePltt(wk->markResource.palette);
+    CellActorSystem_FreeChars(wk->markResource.chars);
+    CellActorSystem_FreeCellAnims(wk->markResource.cellAnims);
 }
 
 static void PokestarSelectScreen_CreateMarks(PokestarSelectScreenWork *wk) {
-    ClActorSetup setup;
+    CellActorSetup setup;
     s32 i;
 
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     for (i = 0; i < MARK_COUNT; i++) {
         setup.x = sPokestarSelectScreenMarkPosition[i].x;
         setup.y = sPokestarSelectScreenMarkPosition[i].y;
         setup.sequence = 10;
         setup.bgPriority = 1;
-        wk->marks[i] =
-            ClActor_Create(PokestarSelectScreenGraphic_GetCellActorUnit(wk->graphic), wk->markRes.chars,
-                           wk->markRes.palette, wk->markRes.cellAnims, &setup, 1, HEAPID_POKESTAR_SELECTSCREEN);
-        ClActor_SetAutoAnim(wk->marks[i], TRUE);
+        wk->marks[i] = CellActor_Create(PokestarSelectScreenGraphic_GetCellActorUnit(wk->graphic),
+                                        wk->markResource.chars, wk->markResource.palette, wk->markResource.cellAnims,
+                                        &setup, 1, HEAPID_POKESTAR_SELECTSCREEN);
+        CellActor_SetAutoAnim(wk->marks[i], TRUE);
     }
 }
 
@@ -770,17 +770,17 @@ static void PokestarSelectScreen_FreeMarks(PokestarSelectScreenWork *wk) {
     s32 i;
 
     for (i = 0; i < MARK_COUNT; i++) {
-        ClActor_Delete(wk->marks[i]);
+        CellActor_Delete(wk->marks[i]);
     }
 }
 
 static void PokestarSelectScreen_SetMarkVisible(PokestarSelectScreenWork *wk, u32 mark, BOOL visible) {
-    ClActor_SetVisible(wk->marks[mark], visible);
+    CellActor_SetVisible(wk->marks[mark], visible);
 }
 
 static void PokestarSelectScreen_SetMarkSequence(PokestarSelectScreenWork *wk, u32 mark, s32 sequence) {
-    ClActor_SetSequence(wk->marks[mark], sequence);
-    ClActor_SetAutoAnim(wk->marks[mark], TRUE);
+    CellActor_SetSequence(wk->marks[mark], sequence);
+    CellActor_SetAutoAnim(wk->marks[mark], TRUE);
 }
 
 // Sends the windows whose text is printed to VRAM
@@ -800,24 +800,24 @@ static void PokestarSelectScreen_CreateWindows(PokestarSelectScreenWork *wk) {
         const PokestarSelectScreenWindowSetup *setup = &sPokestarSelectScreenWindows[i];
 
         wk->windows[i].window =
-            BmpWin_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, TRUE);
+            BmpWindow_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, TRUE);
     }
-    LoadSysMsgBoxPalette(0, 14, 0, HEAPID_POKESTAR_SELECTSCREEN);
-    LoadSysMsgBox(0, 0x20, 14, 0, HEAPID_POKESTAR_SELECTSCREEN);
+    LoadSystemMessageBoxPalette(0, 14, 0, HEAPID_POKESTAR_SELECTSCREEN);
+    LoadSystemMessageBox(0, 0x20, 14, 0, HEAPID_POKESTAR_SELECTSCREEN);
 }
 
 static void PokestarSelectScreen_FreeWindows(PokestarSelectScreenWork *wk) {
     s32 i;
 
     for (i = 0; i < WINDOW_STATIC_COUNT; i++) {
-        BmpWin_Free(wk->windows[i].window);
+        BmpWindow_Free(wk->windows[i].window);
     }
 }
 
 // Puts a window on its BG, to be sent to VRAM once its text is printed
 static void PokestarSelectScreen_ShowWindow(PokestarSelectScreenWork *wk, u32 window) {
-    BmpWin_FlushMap(wk->windows[window].window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(wk->windows[window].window));
+    BmpWindow_FlushMap(wk->windows[window].window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(wk->windows[window].window));
     wk->windows[window].flushPending = TRUE;
 }
 
@@ -828,27 +828,27 @@ static void PokestarSelectScreen_LoadMovies(PokestarSelectScreenWork *wk, Pokest
     s32 loadedCount = 0;
     s32 emptyIdx = SCREEN_COUNT - 1;
 
-    BattleRec_LoadToolOverlay();
-    allocatePokewoodBlk(HEAPID_POKESTAR_SELECTSCREEN);
+    BattleRecord_LoadToolOverlay();
+    allocatePokestarBlk(HEAPID_POKESTAR_SELECTSCREEN);
     for (i = 0; i < SCREEN_COUNT; i++) {
         wk->movies[i].screen = i;
-        wk->movies[i].loaded = Pokewood_LoadDownloadedMovie(param->saveControl, HEAPID_POKESTAR_SELECTSCREEN, i);
+        wk->movies[i].loaded = Pokestar_LoadDownloadedMovie(param->saveControl, HEAPID_POKESTAR_SELECTSCREEN, i);
         if (wk->movies[i].loaded == 1) {
-            PartyPkm *pkm = GFL_HeapAllocate(HEAPID_POKESTAR_SELECTSCREEN, PokeParty_GetPkmRawSize(), FALSE,
+            PartyPkm *pkm = GFL_HeapAllocate(HEAPID_POKESTAR_SELECTSCREEN, PokemonParty_GetPkmRawSize(), FALSE,
                                              "pkwd_selectscreen.c", 1570);
 
-            wk->movies[i].movie = Pokewood_GetLoadedMovieField(POKEWOOD_BLOCK_FIELD_MOVIE, 0);
-            wk->movies[i].gross = Pokewood_GetLoadedMovieField(POKEWOOD_BLOCK_FIELD_SCORE, 0);
-            wk->movies[i].rank = Pokewood_GetLoadedMovieField(POKEWOOD_BLOCK_FIELD_ENDING, 0);
-            wk->movies[i].date = Pokewood_GetLoadedMovieField(POKEWOOD_BLOCK_FIELD_DATE, 0);
-            wk->movies[i].time = Pokewood_GetLoadedMovieField(POKEWOOD_BLOCK_FIELD_TIME, 0);
-            wk->movies[i].watched = PokewoodSave_IsSlotWatched(param->save, i);
+            wk->movies[i].movie = Pokestar_GetLoadedMovieField(POKESTAR_BLOCK_FIELD_MOVIE, 0);
+            wk->movies[i].gross = Pokestar_GetLoadedMovieField(POKESTAR_BLOCK_FIELD_SCORE, 0);
+            wk->movies[i].rank = Pokestar_GetLoadedMovieField(POKESTAR_BLOCK_FIELD_ENDING, 0);
+            wk->movies[i].date = Pokestar_GetLoadedMovieField(POKESTAR_BLOCK_FIELD_DATE, 0);
+            wk->movies[i].time = Pokestar_GetLoadedMovieField(POKESTAR_BLOCK_FIELD_TIME, 0);
+            wk->movies[i].watched = PokestarSave_IsSlotWatched(param->save, i);
             for (j = 0; j < CAST_COUNT; j++) {
-                Pokewood_GetLoadedMovieField(POKEWOOD_BLOCK_FIELD_PKM_0 + j, pkm);
-                wk->movies[i].cast[j] = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+                Pokestar_GetLoadedMovieField(POKESTAR_BLOCK_FIELD_PKM_0 + j, pkm);
+                wk->movies[i].cast[j] = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
             }
-            Pokewood_GetLoadedMovieField(POKEWOOD_BLOCK_FIELD_PKM_0, pkm);
-            setPartyPokemonSpeciesNameToStrbuf(wk->movies[i].wordSet, 0, pkm);
+            Pokestar_GetLoadedMovieField(POKESTAR_BLOCK_FIELD_PKM_0, pkm);
+            setPartyPokemonSpeciesNameToStringBuffer(wk->movies[i].wordSet, 0, pkm);
             GFL_HeapFree(pkm);
         } else {
             wk->movies[i].movie = MOVIE_NONE;
@@ -863,8 +863,8 @@ static void PokestarSelectScreen_LoadMovies(PokestarSelectScreenWork *wk, Pokest
             emptyIdx--;
         }
     }
-    freeAndClearPokewoodBlk();
-    BattleRec_UnloadToolOverlay();
+    freeAndClearPokestarBlk();
+    BattleRecord_UnloadToolOverlay();
 }
 
 // The row with a movie that was touched this frame, which takes the cursor, or CURSOR_NONE
@@ -890,12 +890,12 @@ static s32 PokestarSelectScreen_ReadKeys(PokestarSelectScreenWork *wk) {
         wk->cursor = 0;
     } else if (GCTX_HIDGetPressedKeys() & PAD_KEY_UP) {
         if (wk->cursor != 0 && wk->sorted[PokestarSelectScreen_GetScreen(wk, wk->cursor) - 1]->loaded) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             wk->cursor--;
         }
     } else if (GCTX_HIDGetPressedKeys() & PAD_KEY_DOWN) {
         if (wk->cursor < PAGE_SIZE - 1 && wk->sorted[PokestarSelectScreen_GetScreen(wk, wk->cursor) + 1]->loaded) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             wk->cursor++;
         }
     } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
@@ -908,22 +908,22 @@ static void PokestarSelectScreen_InitText(PokestarSelectScreenWork *wk) {
     s32 i;
 
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, wk->heapId);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 15 * 0x20, 0x20, HEAPID_POKESTAR_SELECTSCREEN);
-    wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_LINES, wk->heapId);
-    wk->stringBuffer = GFL_StrBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 15 * 0x20, 0x20, HEAPID_POKESTAR_SELECTSCREEN);
+    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_LINES, wk->heapId);
+    wk->stringBuffer = GFL_StringBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN);
     for (i = 0; i < SCREEN_COUNT; i++) {
         wk->movies[i].wordSet = GFL_WordSetSystemCreateDefault(HEAPID_POKESTAR_SELECTSCREEN);
     }
     wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_POKESTAR_SELECTSCREEN);
     wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
-    wk->tcbManager = GFL_TCBExMgrCreate(wk->heapId, wk->heapId, 32, 32);
+    wk->tcbManager = GFL_TCBExManagerCreate(wk->heapId, wk->heapId, 32, 32);
 }
 
 static void PokestarSelectScreen_FreeText(PokestarSelectScreenWork *wk) {
     s32 i;
 
-    GFL_TCBExMgrFree(wk->tcbManager);
-    GFL_MsgDataFree(wk->msgData);
+    GFL_TCBExManagerFree(wk->tcbManager);
+    GFL_MessageDataFree(wk->msgData);
     PrintQueue_Free(wk->printQueue);
     GFL_FontFree(wk->font);
     for (i = 0; i < SCREEN_COUNT; i++) {
@@ -934,38 +934,39 @@ static void PokestarSelectScreen_FreeText(PokestarSelectScreenWork *wk) {
 
 // Prints the page's rows: the screen's name and the title of its movie
 static void PokestarSelectScreen_PrintScreens(PokestarSelectScreenWork *wk) {
-    StrBuf *stringBuffer = GFL_StrBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN | HEAPID_TAIL_BIT);
+    StrBuf *stringBuffer = GFL_StringBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN | HEAPID_TAIL_BIT);
     s32 i;
 
     for (i = 0; i < PAGE_SIZE; i++) {
         s32 screen = i + wk->page * PAGE_SIZE;
 
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[WINDOW_SCREEN + i].window), 0);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[WINDOW_SCREEN + i].window), 0);
         if (wk->sorted[screen]->loaded) {
-            GFL_MsgDataLoadStrbuf(wk->msgData, PokewoodLines_Text_Screen1 + screen, stringBuffer);
+            GFL_MessageDataLoadStringBuffer(wk->msgData, PokewoodLines_Text_Screen1 + screen, stringBuffer);
             PrintWindow_Print(&wk->windows[WINDOW_SCREEN + i], wk->printQueue, 0, 4, stringBuffer, wk->font,
                               PRINT_COLOR(1, 2, 0));
-            GFL_MsgDataLoadStrbuf(wk->msgData, PokewoodLines_Text_BrycenMan + wk->sorted[screen]->movie, stringBuffer);
+            GFL_MessageDataLoadStringBuffer(wk->msgData, PokewoodLines_Text_BrycenMan + wk->sorted[screen]->movie,
+                                            stringBuffer);
             PrintWindow_Print(&wk->windows[WINDOW_SCREEN + i], wk->printQueue, 0, 20, stringBuffer, wk->font,
                               PRINT_COLOR(1, 2, 0));
         }
         PokestarSelectScreen_ShowWindow(wk, WINDOW_SCREEN + i);
     }
-    GFL_StrBufFree(stringBuffer);
+    GFL_StringBufFree(stringBuffer);
 }
 
 static void PokestarSelectScreen_PrintCentered(PrintWindow *window, PrintQueue *queue, StrBuf *stringBuffer, s32 y,
                                                Font *font, u16 color) {
     s32 textWidth = GFL_FontGetBlockWidth(stringBuffer, font, 0);
-    s32 width = BmpWin_GetSizeX(window->window) * 8;
+    s32 width = BmpWindow_GetSizeX(window->window) * 8;
 
     PrintWindow_Print(window, queue, width / 2 - textWidth / 2, y, stringBuffer, font, color);
 }
 
 // Prints the upper screen's text for the movie of a screen: its title, tagline and release date
 static void PokestarSelectScreen_PrintMovie(PokestarSelectScreenWork *wk, s32 screen) {
-    StrBuf *stringBuffer = GFL_StrBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN | HEAPID_TAIL_BIT);
-    StrBuf *formatted = GFL_StrBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN | HEAPID_TAIL_BIT);
+    StrBuf *stringBuffer = GFL_StringBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN | HEAPID_TAIL_BIT);
+    StrBuf *formatted = GFL_StringBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN | HEAPID_TAIL_BIT);
     u32 gender = getTrainerGender(wk->param->playerInfo);
     BOOL empty = FALSE;
 
@@ -975,37 +976,38 @@ static void PokestarSelectScreen_PrintMovie(PokestarSelectScreenWork *wk, s32 sc
         empty = TRUE;
     }
     if (empty) {
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[WINDOW_TITLE].window), 0);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[WINDOW_TAGLINE].window), 0);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[WINDOW_RELEASE].window), 0);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[WINDOW_TITLE].window), 0);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[WINDOW_TAGLINE].window), 0);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[WINDOW_RELEASE].window), 0);
         PokestarSelectScreen_SetMarkVisible(wk, 0, FALSE);
         wk->posterDirty = TRUE;
     } else {
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[WINDOW_TITLE].window), 0);
-        GFL_MsgDataLoadStrbuf(wk->msgData, PokewoodLines_Text_BrycenMan + wk->sorted[screen]->movie, stringBuffer);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[WINDOW_TITLE].window), 0);
+        GFL_MessageDataLoadStringBuffer(wk->msgData, PokewoodLines_Text_BrycenMan + wk->sorted[screen]->movie,
+                                        stringBuffer);
         PokestarSelectScreen_PrintCentered(&wk->windows[WINDOW_TITLE], wk->printQueue, stringBuffer, 8, wk->font,
                                            PRINT_COLOR(13, 12, 0));
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[WINDOW_TAGLINE].window), 0);
-        GFL_MsgDataLoadStrbuf(wk->msgData, sPokestarSelectScreenTaglines[wk->sorted[screen]->movie][gender],
-                              stringBuffer);
-        GFL_WordSetFormatStrbuf(wk->sorted[screen]->wordSet, formatted, stringBuffer);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[WINDOW_TAGLINE].window), 0);
+        GFL_MessageDataLoadStringBuffer(wk->msgData, sPokestarSelectScreenTaglines[wk->sorted[screen]->movie][gender],
+                                        stringBuffer);
+        GFL_WordSetFormatStringBuffer(wk->sorted[screen]->wordSet, formatted, stringBuffer);
         PokestarSelectScreen_PrintCentered(&wk->windows[WINDOW_TAGLINE], wk->printQueue, formatted, 6, wk->font,
                                            PRINT_COLOR(13, 12, 0));
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[WINDOW_RELEASE].window), 0);
-        GFL_MsgDataLoadStrbuf(wk->msgData, sPokestarSelectScreenReleaseMessages[2], stringBuffer);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[WINDOW_RELEASE].window), 0);
+        GFL_MessageDataLoadStringBuffer(wk->msgData, sPokestarSelectScreenReleaseMessages[2], stringBuffer);
         PrintWindow_Print(&wk->windows[WINDOW_RELEASE], wk->printQueue, 0, 0, stringBuffer, wk->font,
                           PRINT_COLOR(15, 14, 0));
-        GFL_MsgDataLoadStrbuf(wk->msgData, sPokestarSelectScreenReleaseMessages[0], stringBuffer);
+        GFL_MessageDataLoadStringBuffer(wk->msgData, sPokestarSelectScreenReleaseMessages[0], stringBuffer);
         WordSetNumber(wk->wordSet, 0, 2000 + (u8)(wk->sorted[screen]->date >> 24), 4, 0, TRUE);
         WordSetNumber(wk->wordSet, 1, (u8)(wk->sorted[screen]->date >> 16), 2, 2, TRUE);
         WordSetNumber(wk->wordSet, 2, (u8)(wk->sorted[screen]->date >> 8), 2, 2, TRUE);
-        GFL_WordSetFormatStrbuf(wk->wordSet, formatted, stringBuffer);
+        GFL_WordSetFormatStringBuffer(wk->wordSet, formatted, stringBuffer);
         PrintWindow_Print(&wk->windows[WINDOW_RELEASE], wk->printQueue, 96, 0, formatted, wk->font,
                           PRINT_COLOR(15, 14, 0));
-        GFL_MsgDataLoadStrbuf(wk->msgData, sPokestarSelectScreenReleaseMessages[1], stringBuffer);
+        GFL_MessageDataLoadStringBuffer(wk->msgData, sPokestarSelectScreenReleaseMessages[1], stringBuffer);
         WordSetNumber(wk->wordSet, 0, (u8)(wk->sorted[screen]->time >> 16), 2, 2, TRUE);
         WordSetNumber(wk->wordSet, 1, (u8)(wk->sorted[screen]->time >> 8), 2, 2, TRUE);
-        GFL_WordSetFormatStrbuf(wk->wordSet, formatted, stringBuffer);
+        GFL_WordSetFormatStringBuffer(wk->wordSet, formatted, stringBuffer);
         PrintWindow_Print(&wk->windows[WINDOW_RELEASE], wk->printQueue, 184, 0, formatted, wk->font,
                           PRINT_COLOR(15, 14, 0));
         PokestarSelectScreen_SetMarkSequence(wk, 0, sPokestarSelectScreenRankSequences[wk->sorted[screen]->rank]);
@@ -1016,8 +1018,8 @@ static void PokestarSelectScreen_PrintMovie(PokestarSelectScreenWork *wk, s32 sc
         }
         wk->posterDirty = TRUE;
     }
-    GFL_StrBufFree(formatted);
-    GFL_StrBufFree(stringBuffer);
+    GFL_StringBufFree(formatted);
+    GFL_StringBufFree(stringBuffer);
     PokestarSelectScreen_ShowWindow(wk, WINDOW_TITLE);
     PokestarSelectScreen_ShowWindow(wk, WINDOW_TAGLINE);
     PokestarSelectScreen_ShowWindow(wk, WINDOW_RELEASE);
@@ -1029,10 +1031,10 @@ static void PokestarSelectScreen_SetBlink(PokestarSelectScreenWork *wk, s32 curs
 
     for (i = 0; i < PAGE_SIZE; i++) {
         if (i == cursor) {
-            BlinkPalAnm_InitAnime(wk->blinks[cursor]);
+            BlinkPaletteAnim_InitAnim(wk->blinks[cursor]);
         } else {
-            BlinkPalAnm_SetAnimeCount(wk->blinks[i], 0x4000);
-            BlinkPalAnm_Main(wk->blinks[i]);
+            BlinkPaletteAnim_SetAnimCount(wk->blinks[i], 0x4000);
+            BlinkPaletteAnim_Main(wk->blinks[i]);
         }
     }
 }
@@ -1051,22 +1053,22 @@ static void PokestarSelectScreen_UpdateCursor(PokestarSelectScreenWork *wk) {
 static void PokestarSelectScreen_PrintMessage(PokestarSelectScreenWork *wk, u32 messageId) {
     const PokestarSelectScreenWindowSetup *setup = &sPokestarSelectScreenWindows[WINDOW_MESSAGE];
     BmpWin *window =
-        BmpWin_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, TRUE);
+        BmpWindow_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, TRUE);
 
     wk->windows[WINDOW_MESSAGE].window = window;
-    BmpWin_DrawFrame(window, 2, 0x20, 14);
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 0xff);
-    GFL_MsgDataLoadStrbuf(wk->msgData, messageId, wk->stringBuffer);
+    BmpWindow_DrawFrame(window, 2, 0x20, 14);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 0xff);
+    GFL_MessageDataLoadStringBuffer(wk->msgData, messageId, wk->stringBuffer);
     wk->stream = PrintStream_Create(window, 0, 0, wk->stringBuffer, wk->font, TextSpeed_GetCurrentWait(),
                                     wk->tcbManager, 4, HEAPID_POKESTAR_SELECTSCREEN, 15);
-    BmpWin_TransferNow(window);
+    BmpWindow_TransferNow(window);
 }
 
 // Opens the details of a screen's movie: its cast, its box office gross and its summary
 static void PokestarSelectScreen_PrintDetails(PokestarSelectScreenWork *wk, int screen) {
     const PokestarSelectScreenWindowSetup *setup = &sPokestarSelectScreenWindows[WINDOW_DETAILS];
     BmpWin *window =
-        BmpWin_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, TRUE);
+        BmpWindow_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, TRUE);
     StrBuf *featuring;
     StrBuf *grosses;
     StrBuf *summary;
@@ -1076,21 +1078,21 @@ static void PokestarSelectScreen_PrintDetails(PokestarSelectScreenWork *wk, int 
     s32 i;
 
     wk->windows[WINDOW_DETAILS].window = window;
-    BmpWin_DrawFrame(window, 2, 0x20, 14);
-    GFL_BitmapFill(BmpWin_GetBitmap(window), 0xff);
-    featuring = GFL_MsgDataLoadStrbufNew(wk->msgData, PokewoodLines_Text_Featuring);
+    BmpWindow_DrawFrame(window, 2, 0x20, 14);
+    GFL_BitmapFill(BmpWindow_GetBitmap(window), 0xff);
+    featuring = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokewoodLines_Text_Featuring);
     PrintWindow_PrintNoColor(&wk->windows[WINDOW_DETAILS], wk->printQueue, 4, 0, featuring, wk->font);
-    grosses = GFL_MsgDataLoadStrbufNew(wk->msgData, PokewoodLines_Text_BoxOfficeGrosses);
+    grosses = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokewoodLines_Text_BoxOfficeGrosses);
     PrintWindow_PrintNoColor(&wk->windows[WINDOW_DETAILS], wk->printQueue, 4, 56, grosses, wk->font);
-    summary = GFL_MsgDataLoadStrbufNew(wk->msgData, PokewoodLines_Text_Summary);
+    summary = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokewoodLines_Text_Summary);
     PrintWindow_PrintNoColor(&wk->windows[WINDOW_DETAILS], wk->printQueue, 4, 80, summary, wk->font);
-    summaryText = GFL_MsgDataLoadStrbufNew(wk->msgData, wk->sorted[screen]->movie);
+    summaryText = GFL_MessageDataLoadStringBufferNew(wk->msgData, wk->sorted[screen]->movie);
     PrintWindow_PrintNoColor(&wk->windows[WINDOW_DETAILS], wk->printQueue, 8, 96, summaryText, wk->font);
     if (wk->sorted[screen]->watched) {
         s32 amount = wk->sorted[screen]->gross;
         s32 tenths;
 
-        gross = GFL_MsgDataLoadStrbufNew(wk->msgData, PokewoodLines_Text_Billion);
+        gross = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokewoodLines_Text_Billion);
         WordSetNumber(wk->sorted[screen]->wordSet, 3, amount / 10, 3, 0, TRUE);
         if (amount >= 0) {
             tenths = amount % 10;
@@ -1099,29 +1101,29 @@ static void PokestarSelectScreen_PrintDetails(PokestarSelectScreenWork *wk, int 
         }
         WordSetNumber(wk->sorted[screen]->wordSet, 4, tenths, 1, 2, TRUE);
         WordSetNumber(wk->sorted[screen]->wordSet, 2, amount, 4, 0, TRUE);
-        GFL_WordSetFormatStrbuf(wk->sorted[screen]->wordSet, wk->stringBuffer, gross);
+        GFL_WordSetFormatStringBuffer(wk->sorted[screen]->wordSet, wk->stringBuffer, gross);
     } else {
-        gross = GFL_MsgDataLoadStrbufNew(wk->msgData, PokewoodLines_Text_Billion_2);
-        GFL_StrBufCopy(wk->stringBuffer, gross);
+        gross = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokewoodLines_Text_Billion_2);
+        GFL_StringBufCopy(wk->stringBuffer, gross);
     }
     width = GFL_FontGetBlockWidth(wk->stringBuffer, wk->font, 0);
     PrintWindow_PrintNoColor(&wk->windows[WINDOW_DETAILS], wk->printQueue, 216 - width, 56, wk->stringBuffer, wk->font);
     for (i = 0; i < CAST_COUNT; i++) {
         if (wk->sorted[screen]->cast[i] != 0) {
-            StrBuf *name = GFL_MsgDataLoadStrbufNew(g_PMLSpeciesNamesResident, wk->sorted[screen]->cast[i]);
+            StrBuf *name = GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, wk->sorted[screen]->cast[i]);
 
             PrintWindow_PrintNoColor(&wk->windows[WINDOW_DETAILS], wk->printQueue,
                                      sPokestarSelectScreenCastPosition[i].x, sPokestarSelectScreenCastPosition[i].y,
                                      name, wk->font);
-            GFL_StrBufFree(name);
+            GFL_StringBufFree(name);
         }
     }
-    GFL_StrBufFree(gross);
-    GFL_StrBufFree(summaryText);
-    GFL_StrBufFree(summary);
-    GFL_StrBufFree(grosses);
-    GFL_StrBufFree(featuring);
-    BmpWin_TransferNow(window);
+    GFL_StringBufFree(gross);
+    GFL_StringBufFree(summaryText);
+    GFL_StringBufFree(summary);
+    GFL_StringBufFree(grosses);
+    GFL_StringBufFree(featuring);
+    BmpWindow_TransferNow(window);
 }
 
 // Runs the state. Returns TRUE once the screen is done
@@ -1176,8 +1178,8 @@ static BOOL PokestarSelectScreen_Input(PokestarSelectScreenWork *wk) {
     }
     PokestarSelectScreen_UpdateCursor(wk);
     if (picked != CURSOR_NONE) {
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
-        BlinkPalAnm_StartBlink(wk->blinks[wk->cursor]);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
+        BlinkPaletteAnim_StartBlink(wk->blinks[wk->cursor]);
         TouchBar_SetActive(wk->touchBar, FALSE);
         wk->state = STATE_WAIT_BLINK;
     } else if (TouchBar_GetDecided(wk->touchBar) == TOUCHBAR_ICON_RETURN) {
@@ -1199,7 +1201,7 @@ static BOOL PokestarSelectScreen_Input(PokestarSelectScreenWork *wk) {
 
 // Once the picked row has blinked, asks what to do with its movie
 static BOOL PokestarSelectScreen_WaitBlink(PokestarSelectScreenWork *wk) {
-    if (BlinkPalAnm_IsBlinkEnd(wk->blinks[wk->cursor])) {
+    if (BlinkPaletteAnim_IsBlinkEnd(wk->blinks[wk->cursor])) {
         if (wk->param->mode == POKESTAR_SELECTSCREEN_MODE_WATCH) {
             PokestarSelectScreen_PrintMessage(wk, PokewoodLines_Text_WatchMovie);
             wk->state = STATE_WAIT_MESSAGE;
@@ -1240,18 +1242,18 @@ static s32 PokestarSelectScreen_GetMenuResult(PokestarSelectScreenWork *wk) {
     s32 result = -1;
 
     if (AppTaskMenu_IsFlashFinished(wk->menu)) {
-        result = AppTaskMenu_GetCursorPos(wk->menu);
+        result = AppTaskMenu_GetCursorPosition(wk->menu);
         PokestarSelectScreen_FreeMenu(wk->menu);
         wk->menu = NULL;
-        BmpWin_ClearFrame(wk->windows[WINDOW_MESSAGE].window, 2);
-        BmpWin_ClearScreenNow(wk->windows[WINDOW_MESSAGE].window);
-        BmpWin_Free(wk->windows[WINDOW_MESSAGE].window);
+        BmpWindow_ClearFrame(wk->windows[WINDOW_MESSAGE].window, 2);
+        BmpWindow_ClearScreenNow(wk->windows[WINDOW_MESSAGE].window);
+        BmpWindow_Free(wk->windows[WINDOW_MESSAGE].window);
     }
     return result;
 }
 
 static BOOL PokestarSelectScreen_OpenWatchMenu(PokestarSelectScreenWork *wk) {
-    wk->menu = PokestarSelectScreen_CreateMenu(wk->menuRes, wk->msgData, wk->heapId, MENU_WATCH);
+    wk->menu = PokestarSelectScreen_CreateMenu(wk->menuResource, wk->msgData, wk->heapId, MENU_WATCH);
     wk->state = STATE_WATCH_MENU;
     return FALSE;
 }
@@ -1276,7 +1278,7 @@ static BOOL PokestarSelectScreen_WatchMenu(PokestarSelectScreenWork *wk) {
 }
 
 static BOOL PokestarSelectScreen_OpenRemoveMenu(PokestarSelectScreenWork *wk) {
-    wk->menu = PokestarSelectScreen_CreateMenu(wk->menuRes, wk->msgData, wk->heapId, MENU_REMOVE);
+    wk->menu = PokestarSelectScreen_CreateMenu(wk->menuResource, wk->msgData, wk->heapId, MENU_REMOVE);
     wk->state = STATE_REMOVE_MENU;
     return FALSE;
 }
@@ -1300,7 +1302,7 @@ static BOOL PokestarSelectScreen_RemoveMenu(PokestarSelectScreenWork *wk) {
 }
 
 static BOOL PokestarSelectScreen_OpenYesNoMenu(PokestarSelectScreenWork *wk) {
-    wk->menu = PokestarSelectScreen_CreateMenu(wk->menuRes, wk->msgData, wk->heapId, MENU_YES_NO);
+    wk->menu = PokestarSelectScreen_CreateMenu(wk->menuResource, wk->msgData, wk->heapId, MENU_YES_NUMBER);
     wk->state = STATE_YES_NO_MENU;
     return FALSE;
 }
@@ -1345,9 +1347,9 @@ static BOOL PokestarSelectScreen_OpenDetails(PokestarSelectScreenWork *wk) {
 // Closes the details when the return button is picked
 static BOOL PokestarSelectScreen_Details(PokestarSelectScreenWork *wk) {
     if (TouchBar_GetDecided(wk->touchBar) == TOUCHBAR_ICON_RETURN) {
-        BmpWin_ClearFrame(wk->windows[WINDOW_DETAILS].window, 2);
-        BmpWin_ClearScreenNow(wk->windows[WINDOW_DETAILS].window);
-        BmpWin_Free(wk->windows[WINDOW_DETAILS].window);
+        BmpWindow_ClearFrame(wk->windows[WINDOW_DETAILS].window, 2);
+        BmpWindow_ClearScreenNow(wk->windows[WINDOW_DETAILS].window);
+        BmpWindow_Free(wk->windows[WINDOW_DETAILS].window);
         PokestarSelectScreen_ShowPageIcons(wk, TRUE);
         PokestarSelectScreen_SetBlink(wk, wk->cursor);
         wk->state = STATE_START_INPUT;

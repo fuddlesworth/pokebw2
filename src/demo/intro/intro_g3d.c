@@ -81,7 +81,7 @@ IntroG3d *IntroG3d_Create(IntroGraphic *graphic, u32 mode, HeapID heapId) {
 
     g3d->heapId = heapId;
     g3d->graphic = graphic;
-    g3d->manager = GFL_G3DMgrCreate(10, 16, heapId);
+    g3d->manager = GFL_G3DManagerCreate(10, 16, heapId);
     position = sPosition;
     upVector = sUpVector;
     target = sTarget;
@@ -89,13 +89,13 @@ IntroG3d *IntroG3d_Create(IntroGraphic *graphic, u32 mode, HeapID heapId) {
         GFL_G3DCameraCreate(G3DCAM_PROJECTION_ORTHO, FX32_CONST(6), -FX32_CONST(6), -FX32_CONST(8), FX32_CONST(8),
                             FX32_ONE, FX32_CONST(1024), FX32_ONE, &position, &upVector, &target, heapId);
     if (mode != INTRO_MODE_PLAYER_NAMED && mode != INTRO_MODE_RIVAL_NAMED) {
-        g3d->scene = GFL_G3DMgrNewScene(g3d->manager, &sSceneSetup);
-        actor = GFL_G3DMgrGetActor(g3d->manager, g3d->scene);
-        GFL_G3DActorBindAnm(actor, INTRO_G3D_ANIM_OPEN_JOINT);
-        GFL_G3DActorBindAnm(actor, INTRO_G3D_ANIM_OPEN_MATERIAL);
-        GFL_G3DActorUnbindAnm(actor, INTRO_G3D_ANIM_GENDER_JOINT);
-        GFL_G3DActorUnbindAnm(actor, INTRO_G3D_ANIM_GENDER_MATERIAL);
-        GFL_G3DActorUnbindAnm(actor, INTRO_G3D_ANIM_GENDER_TEXTURE_PATTERN);
+        g3d->scene = GFL_G3DManagerNewScene(g3d->manager, &sSceneSetup);
+        actor = GFL_G3DManagerGetActor(g3d->manager, g3d->scene);
+        GFL_G3DActorBindAnim(actor, INTRO_G3D_ANIM_OPEN_JOINT);
+        GFL_G3DActorBindAnim(actor, INTRO_G3D_ANIM_OPEN_MATERIAL);
+        GFL_G3DActorUnbindAnim(actor, INTRO_G3D_ANIM_GENDER_JOINT);
+        GFL_G3DActorUnbindAnim(actor, INTRO_G3D_ANIM_GENDER_MATERIAL);
+        GFL_G3DActorUnbindAnim(actor, INTRO_G3D_ANIM_GENDER_TEXTURE_PATTERN);
     } else {
         g3d->scene = SCENE_NONE;
     }
@@ -106,9 +106,9 @@ IntroG3d *IntroG3d_Create(IntroGraphic *graphic, u32 mode, HeapID heapId) {
 void IntroG3d_Free(IntroG3d *g3d) {
     GFL_G3DCameraFree(g3d->camera);
     if (g3d->scene != SCENE_NONE) {
-        GFL_G3DMgrDeleteScene(g3d->manager, g3d->scene);
+        GFL_G3DManagerDeleteScene(g3d->manager, g3d->scene);
     }
-    GFL_G3DMgrFree(g3d->manager);
+    GFL_G3DManagerFree(g3d->manager);
     GFL_HeapFree(g3d);
 }
 
@@ -124,7 +124,7 @@ void IntroG3d_Draw(IntroG3d *g3d) {
         transform.scale.y = FX32_ONE;
         transform.scale.z = FX32_ONE;
         MTX_Identity33_(&transform.rotation);
-        GFL_G3DSysDrawObj(GFL_G3DMgrGetActor(g3d->manager, g3d->scene), &transform);
+        GFL_G3DSystemDrawObj(GFL_G3DManagerGetActor(g3d->manager, g3d->scene), &transform);
     }
 }
 
@@ -143,18 +143,18 @@ BOOL IntroG3d_Open(IntroG3d *g3d) {
     case STEP_G3D_OPEN_START:
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG0, (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG3),
                            0, 0);
-        GFL_SndSEPlay(SEQ_SE_OPEN2);
+        GFL_SoundSEPlay(SEQ_SE_OPEN2);
         g3d->state++;
     case STEP_G3D_OPEN_ANIM:
-        actor = GFL_G3DMgrGetActor(g3d->manager, g3d->scene);
-        playingOpenJoint = GFL_G3DActorStepAnmFrame(actor, INTRO_G3D_ANIM_OPEN_JOINT, FX32_ONE);
-        playingOpenMaterial = GFL_G3DActorStepAnmFrame(actor, INTRO_G3D_ANIM_OPEN_MATERIAL, FX32_ONE);
+        actor = GFL_G3DManagerGetActor(g3d->manager, g3d->scene);
+        playingOpenJoint = GFL_G3DActorStepAnimFrame(actor, INTRO_G3D_ANIM_OPEN_JOINT, FX32_ONE);
+        playingOpenMaterial = GFL_G3DActorStepAnimFrame(actor, INTRO_G3D_ANIM_OPEN_MATERIAL, FX32_ONE);
         if (!playingOpenJoint && !playingOpenMaterial) {
-            GFL_G3DActorUnbindAnm(actor, INTRO_G3D_ANIM_OPEN_JOINT);
-            GFL_G3DActorUnbindAnm(actor, INTRO_G3D_ANIM_OPEN_MATERIAL);
-            GFL_G3DActorBindAnm(actor, INTRO_G3D_ANIM_GENDER_JOINT);
-            GFL_G3DActorBindAnm(actor, INTRO_G3D_ANIM_GENDER_MATERIAL);
-            GFL_G3DActorBindAnm(actor, INTRO_G3D_ANIM_GENDER_TEXTURE_PATTERN);
+            GFL_G3DActorUnbindAnim(actor, INTRO_G3D_ANIM_OPEN_JOINT);
+            GFL_G3DActorUnbindAnim(actor, INTRO_G3D_ANIM_OPEN_MATERIAL);
+            GFL_G3DActorBindAnim(actor, INTRO_G3D_ANIM_GENDER_JOINT);
+            GFL_G3DActorBindAnim(actor, INTRO_G3D_ANIM_GENDER_MATERIAL);
+            GFL_G3DActorBindAnim(actor, INTRO_G3D_ANIM_GENDER_TEXTURE_PATTERN);
             IntroG3d_SetFrame(g3d, 60);
             g3d->state++;
         }
@@ -241,10 +241,10 @@ BOOL IntroG3d_AnimateBack(IntroG3d *g3d) {
 }
 
 void IntroG3d_SetFrame(IntroG3d *g3d, u32 frame) {
-    G3DActor *actor = GFL_G3DMgrGetActor(g3d->manager, g3d->scene);
+    G3DActor *actor = GFL_G3DManagerGetActor(g3d->manager, g3d->scene);
     fx32 value = FX32_CONST(frame);
 
-    GFL_G3DActorSetAnmFrame(actor, INTRO_G3D_ANIM_GENDER_JOINT, &value);
-    GFL_G3DActorSetAnmFrame(actor, INTRO_G3D_ANIM_GENDER_MATERIAL, &value);
-    GFL_G3DActorSetAnmFrame(actor, INTRO_G3D_ANIM_GENDER_TEXTURE_PATTERN, &value);
+    GFL_G3DActorSetAnimFrame(actor, INTRO_G3D_ANIM_GENDER_JOINT, &value);
+    GFL_G3DActorSetAnimFrame(actor, INTRO_G3D_ANIM_GENDER_MATERIAL, &value);
+    GFL_G3DActorSetAnimFrame(actor, INTRO_G3D_ANIM_GENDER_TEXTURE_PATTERN, &value);
 }

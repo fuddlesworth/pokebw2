@@ -132,7 +132,7 @@ typedef struct {
 
 // What an actor of the Pokédex's screens is created from: where it starts, its resources and its surface
 typedef struct {
-    ClActorSetup setup;
+    CellActorSetup setup;
     u32 chars;
     u32 palette;
     u32 cells;

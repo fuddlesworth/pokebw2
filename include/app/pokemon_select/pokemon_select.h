@@ -7,7 +7,7 @@
 #include "struct_decls.h"
 
 // The choice of a starter Pokémon, overlay 316 (psel.c)
-#define OVERLAY_PSEL OVERLAY_ID(316)
+#define OVERLAY_POKEMON_SELECT OVERLAY_ID(316)
 
 // The screen's heap. Our name, not swan's
 #define HEAPID_POKEMON_SELECT 0x87
@@ -17,8 +17,8 @@
 typedef struct {
     u16 *result;
     s32 choice;
-} PselParam;
+} PokemonSelectParam;
 
-extern const GameProcFunctions PselProcFunctions;
+extern const GameProcFunctions PokemonSelectProcFunctions;
 
 #endif // POKEBW2_APP_POKEMON_SELECT_POKEMON_SELECT_H

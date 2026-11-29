@@ -33,7 +33,7 @@ struct GdsProfile {
     u8 introductionIsText;
     u8 padding1F;
     union {
-        PMSData pms;
+        PMSData easyChat;
         u16 text[GDS_PROFILE_INTRODUCTION_LENGTH];
     } introduction;
     u8 padding70[0xc];
@@ -48,7 +48,7 @@ void GdsProfile_Free(GdsProfile *profile);
 // Fills the profile from the player's game data
 void GdsProfile_SetFromGameData(GdsProfile *profile, GameData *gameData);
 // A new string with the player's name
-StrBuf *GdsProfile_CreateNameStrBuf(GdsProfile *profile, u32 heapId);
+StrBuf *GdsProfile_CreateNameStringBuf(GdsProfile *profile, u32 heapId);
 // The player's sex, or 0 if it isn't valid
 u32 GdsProfile_GetSex(GdsProfile *profile);
 // The Pokémon shown with the profile: its species, form, gender and whether it is an egg
@@ -60,7 +60,7 @@ BOOL GdsProfile_IsEgg(GdsProfile *profile);
 u32 GdsProfile_GetCountry(GdsProfile *profile);
 u32 GdsProfile_GetRegion(GdsProfile *profile);
 // The player's introduction: a new string if it is free text, or NULL with the sentence written to pms
-StrBuf *GdsProfile_GetIntroduction(GdsProfile *profile, PMSData *pms, u32 heapId);
+StrBuf *GdsProfile_GetIntroduction(GdsProfile *profile, PMSData *easyChat, u32 heapId);
 // The month of the player's birthday
 u32 GdsProfile_GetBirthMonth(GdsProfile *profile);
 // The trainer's appearance in the Union Room

@@ -19,6 +19,6 @@ typedef struct {
 MusicalDressUpParam *MusicalDressUpParam_Create(HeapID heapId, MusicalPoke *poke, SaveControl *save);
 void MusicalDressUpParam_Free(MusicalDressUpParam *param);
 
-extern GameProcFunctions MUSICAL_DRESSUP_PROC_FUNCTIONS;
+extern GameProcFunctions MUSICAL_DRESS_UP_PROC_FUNCTIONS;
 
 #endif // POKEBW2_MUSICAL_MUSICAL_DRESS_UP_SYSTEM_H

@@ -202,7 +202,7 @@ static BOOL LocalXtransceiverSupport_Happiness(LocalTvtPerson *person, const Loc
     case LOCAL_XTRANSCEIVER_SUPPORT_EXPLAIN_EXPLAIN: {
         MsgData *msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
         PartyPkm *pkm = LocalXtransceiverPokemonSelect_GetPkm(support->select);
-        u32 happiness = PokeParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL);
+        u32 happiness = PokemonParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL);
 
         if (happiness == 0) {
             messageId = 31;
@@ -295,7 +295,7 @@ static BOOL LocalXtransceiverSupport_EffortValues(LocalTvtPerson *person, const 
 
         // Whether it can still get effort values
         for (i = 0; i < EV_STAT_COUNT; i++) {
-            count += PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + i, NULL);
+            count += PokemonParty_GetParam(pkm, PKM_PARAM_EV_HP + i, NULL);
         }
         if (count == EV_TOTAL_MAX) {
             count = 40;
@@ -321,7 +321,7 @@ static BOOL LocalXtransceiverSupport_EffortValues(LocalTvtPerson *person, const 
 
         // The stats that are full, of which there can be two
         for (i = 0; i < EV_STAT_COUNT; i++) {
-            u32 value = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + i, NULL);
+            u32 value = PokemonParty_GetParam(pkm, PKM_PARAM_EV_HP + i, NULL);
             int statMessage = 43 + i;
 
             total += value;

@@ -11,7 +11,7 @@
 #include "system/system_aeabi.h"
 #include "system/ui/ui_word_set.h"
 
-void Scrcmd_FillPartnerCandidates(GameSystem *gsys, s32 floor, u32 value) {
+void ScriptCommand_FillPartnerCandidates(GameSystem *gsys, s32 floor, u32 value) {
     GameData *gameData;
     UnityTowerFloor *unityTowerSave;
     SaveControl *saveControl;
@@ -20,14 +20,15 @@ void Scrcmd_FillPartnerCandidates(GameSystem *gsys, s32 floor, u32 value) {
     unityTowerSave = GameData_GetUnityTowerSave(gameData);
     if (floor < 0xe9) {
         saveControl = GameData_GetSaveControl(gameData);
-        Scrcmd_CollectPartnersByLanguage(getUnityTower_SurveySaveBlkAddrress(saveControl), unityTowerSave, floor,
-                                         value);
+        ScriptCommand_CollectPartnersByLanguage(getUnityTower_SurveySaveBlkAddrress(saveControl), unityTowerSave, floor,
+                                                value);
     } else {
         UnityTowerSave_Init(unityTowerSave);
     }
 }
 
-void Scrcmd_CollectPartnersByLanguage(UnityTowerSurveySave *survey, UnityTowerFloor *output, s32 floor, u32 value) {
+void ScriptCommand_CollectPartnersByLanguage(UnityTowerSurveySave *survey, UnityTowerFloor *output, s32 floor,
+                                             u32 value) {
     PlayerInfo *visitor;
     u32 visitorValue;
     s32 country;
@@ -60,7 +61,7 @@ void Scrcmd_CollectPartnersByLanguage(UnityTowerSurveySave *survey, UnityTowerFl
     }
 }
 
-u32 Scrcmd_GetPartnerCandidateHistoryIndex(UnityTowerFloor *output, u32 index) {
+u32 ScriptCommand_GetPartnerCandidateHistoryIndex(UnityTowerFloor *output, u32 index) {
     u32 result;
 
     result = UNITY_TOWER_HISTORY_INDEX_NONE;
@@ -70,8 +71,8 @@ u32 Scrcmd_GetPartnerCandidateHistoryIndex(UnityTowerFloor *output, u32 index) {
     return result;
 }
 
-u32 Scrcmd_GetPartnerGreetingMessage(WordSet *wordSet, GameSystem *gsys, UnityTowerFloor *save, s32 index,
-                                     u32 useBaseGreeting) {
+u32 ScriptCommand_GetPartnerGreetingMessage(WordSet *wordSet, GameSystem *gsys, UnityTowerFloor *save, s32 index,
+                                            u32 useBaseGreeting) {
     GameData *gameData;
     UnityTowerSurveySave *surveySave;
     PlayerInfo *visitor;
@@ -96,10 +97,11 @@ u32 Scrcmd_GetPartnerGreetingMessage(WordSet *wordSet, GameSystem *gsys, UnityTo
     if (CountryHasProvinces(GameData_GetUnityTowerSave(gameData)->floor) != 0) {
         hasProvince = 1;
     }
-    return Scrcmd_CalcPartnerGreetingIndex(gender, id, ratingLevel, useBaseGreeting, hasProvince);
+    return ScriptCommand_CalculationPartnerGreetingIndex(gender, id, ratingLevel, useBaseGreeting, hasProvince);
 }
 
-u32 Scrcmd_CalcPartnerGreetingIndex(u32 gender, u32 id, u32 ratingLevel, u32 useBaseGreeting, u32 hasProvince) {
+u32 ScriptCommand_CalculationPartnerGreetingIndex(u32 gender, u32 id, u32 ratingLevel, u32 useBaseGreeting,
+                                                  u32 hasProvince) {
     u32 messageId;
 
     if (hasProvince != 0) {
@@ -134,14 +136,14 @@ void LoadUnityTowerVisitorWordSet(WordSet *wordSet, GameData *gameData, u32 inde
     towerSave = GameData_GetUnityTowerSave(gameData);
     country = towerSave->floor;
     visitor = UnityTower_GetVisitor(survey, index);
-    loadCountryToStrbuf(wordSet, 0, country);
+    loadCountryToStringBuffer(wordSet, 0, country);
     if (CountryHasProvinces(country)) {
-        loadCountryAreaToStrbuf(wordSet, 1, country, UnityTowerVisitor_GetProvince(visitor));
+        loadCountryAreaToStringBuffer(wordSet, 1, country, UnityTowerVisitor_GetProvince(visitor));
     }
     copyVarForText(wordSet, 3, GetGameDataPlayerInfo(gameData));
     WordSet_LoadSpeciesName(wordSet, 5,
                             (u16)UnityTower_GetVisitorParam(survey, index, UNITY_TOWER_VISITOR_PARAM_SENT_SPECIES));
-    loadHobbyNameToStrbuf(wordSet, 6, getPlayerSurveys(survey));
+    loadHobbyNameToStringBuffer(wordSet, 6, getPlayerSurveys(survey));
     copyVarForText(wordSet, 7, visitor);
     value = UnityTower_GetVisitorParam(survey, index, UNITY_TOWER_VISITOR_PARAM_COUNTRY_COUNT);
     if (value == 0) {
@@ -151,5 +153,5 @@ void LoadUnityTowerVisitorWordSet(WordSet *wordSet, GameData *gameData, u32 inde
     WordSet_LoadSpeciesName(wordSet, 9,
                             (u16)UnityTower_GetVisitorParam(survey, index, UNITY_TOWER_VISITOR_PARAM_RECEIVED_SPECIES));
     hobby = UnityTower_GetVisitorParam(survey, index, UNITY_TOWER_VISITOR_PARAM_HOBBY);
-    loadHobbyNameToStrbuf(wordSet, 10, hobby);
+    loadHobbyNameToStringBuffer(wordSet, 10, hobby);
 }

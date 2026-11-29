@@ -33,7 +33,7 @@
 #include "system/ui/ui_time_icon.h"
 
 // The sprite of the Chatot
-static const ClActorSetup sSpriteSetup = { 128, 72, 0, 0, 0 };
+static const CellActorSetup sSpriteSetup = { 128, 72, 0, 0, 0 };
 
 GameEvent *EventChatotRecord_Create(GameSystem *gsys, Field *field, u8 partyIndex) {
     GameEvent *event;
@@ -49,8 +49,8 @@ GameEvent *EventChatotRecord_Create(GameSystem *gsys, Field *field, u8 partyInde
     work->field = field;
     work->player = Field_GetPlayer(field);
     party = GameData_GetParty(work->gameData);
-    work->pkm = PokeParty_GetPkm(party, partyIndex);
-    work->messageBGSystem = Field_GetMsgBGSys(work->field);
+    work->pkm = PokemonParty_GetPkm(party, partyIndex);
+    work->messageBGSystem = Field_GetMessageBGSystem(work->field);
     work->partyIndex = partyIndex;
     work->recorded = 0;
     return event;
@@ -78,7 +78,7 @@ enum {
 GameEventReturnCode EventChatotRecord_Main(GameEvent *event, u32 *state, void *data) {
     ChatotEventWork *work = data;
     StrBuf *message;
-    PokeVoiceChatterInfo chatterInfo;
+    PokemonVoiceChatterInfo chatterInfo;
 
     switch (*state) {
     case CHATOT_RECORD_STEP_PAUSE_ACTORS:
@@ -86,69 +86,69 @@ GameEventReturnCode EventChatotRecord_Main(GameEvent *event, u32 *state, void *d
         *state = CHATOT_RECORD_STEP_OPEN_PROMPT;
         break;
     case CHATOT_RECORD_STEP_OPEN_PROMPT:
-        work->msgData = MsgBGPrinter_CreateMsgData(work->messageBGSystem, 0x6c);
-        work->talkWindow = MsgBGPrinter_CreateBottomSysWin(work->messageBGSystem, work->msgData);
+        work->msgData = MessageBGPrinter_CreateMessageData(work->messageBGSystem, 0x6c);
+        work->talkWindow = MessageBGPrinter_CreateBottomSystemWindow(work->messageBGSystem, work->msgData);
         work->wordSet = GFL_WordSetSystemCreateDefault(21);
-        work->stringBuffer = GFL_StrBufCreate(0x400, 21);
+        work->stringBuffer = GFL_StringBufCreate(0x400, 21);
         EventChatotRecord_SetupWindow(work);
         if (doesChatotExist(work->chatter) == TRUE) {
-            MsgBGPrinter_SysWinPrintMsg(work->talkWindow, 0, 0, 0);
+            MessageBGPrinter_SystemWindowPrintMessage(work->talkWindow, 0, 0, 0);
             *state = CHATOT_RECORD_STEP_WAIT_OVERWRITE_PROMPT;
         } else {
-            MsgBGPrinter_SysWinPrintMsg(work->talkWindow, 0, 0, 6);
+            MessageBGPrinter_SystemWindowPrintMessage(work->talkWindow, 0, 0, 6);
             *state = CHATOT_RECORD_STEP_WAIT_RECORD_PROMPT;
         }
         break;
     case CHATOT_RECORD_STEP_WAIT_OVERWRITE_PROMPT:
-        if (MsgBGPrinter_SysWinMain(work->talkWindow) == TRUE) {
-            work->yesNo = MsgBGPrinter_CreateYesNoMenu(work->messageBGSystem, 0);
+        if (MessageBGPrinter_SystemWindowMain(work->talkWindow) == TRUE) {
+            work->yesNumber = MessageBGPrinter_CreateYesNoMenu(work->messageBGSystem, 0);
             *state = CHATOT_RECORD_STEP_CHECK_OVERWRITE_ANSWER;
         }
         break;
     case CHATOT_RECORD_STEP_CHECK_OVERWRITE_ANSWER:
-        switch (MsgBGPrinter_YesNoMenuMain(work->yesNo)) {
-        case MSGBG_YES_NO_YES:
-            MsgBGPrinter_DeleteMenuFunc(work->yesNo);
-            MsgBGPrinter_ClearSysWin(work->talkWindow);
-            MsgBGPrinter_SysWinPrintMsg(work->talkWindow, 0, 0, 6);
+        switch (MessageBGPrinter_YesNoMenuMain(work->yesNumber)) {
+        case MESSAGE_BG_YES_NO_YES:
+            MessageBGPrinter_DeleteMenuFunction(work->yesNumber);
+            MessageBGPrinter_ClearSystemWindow(work->talkWindow);
+            MessageBGPrinter_SystemWindowPrintMessage(work->talkWindow, 0, 0, 6);
             *state = CHATOT_RECORD_STEP_WAIT_RECORD_PROMPT;
             break;
-        case MSGBG_YES_NO_NO:
-            MsgBGPrinter_DeleteMenuFunc(work->yesNo);
+        case MESSAGE_BG_YES_NO_NUMBER:
+            MessageBGPrinter_DeleteMenuFunction(work->yesNumber);
             *state = CHATOT_RECORD_STEP_CLEANUP;
             break;
         }
         break;
     case CHATOT_RECORD_STEP_WAIT_RECORD_PROMPT:
-        if (MsgBGPrinter_SysWinMain(work->talkWindow) == TRUE) {
+        if (MessageBGPrinter_SystemWindowMain(work->talkWindow) == TRUE) {
             GCTX_HIDBlockSleep(8);
-            setupMic(21);
-            work->waitIcon = WaitIcon_Create(GFL_VBlankGetTCBMgr(),
+            setupMicrophone(21);
+            work->waitIcon = WaitIcon_Create(GFL_VBlankGetTCBManager(),
                                              MessageBGPrinter_GetSystemWindowBmpWindow(work->talkWindow), 15, 16, 21);
             *state = CHATOT_RECORD_STEP_WAIT_MICROPHONE_READY;
         }
         break;
     case CHATOT_RECORD_STEP_WAIT_MICROPHONE_READY:
-        SndMic_AddCount(2);
-        if (SndMic_IsOverLimit() == TRUE) {
+        SoundMicrophone_AddCount(2);
+        if (SoundMicrophone_IsOverLimit() == TRUE) {
             WaitIcon_Free(work->waitIcon);
-            MsgBGPrinter_ClearSysWin(work->talkWindow);
-            MsgBGPrinter_SysWinPrintMsg(work->talkWindow, 0, 0, 1);
+            MessageBGPrinter_ClearSystemWindow(work->talkWindow);
+            MessageBGPrinter_SystemWindowPrintMessage(work->talkWindow, 0, 0, 1);
             GameEvent_ChainNext(event, EventBGMPushWait_Create(work->gsys, 6));
             *state = CHATOT_RECORD_STEP_START_RECORDING;
         }
         break;
     case CHATOT_RECORD_STEP_START_RECORDING:
-        if (MsgBGPrinter_SysWinMain(work->talkWindow) == TRUE) {
-            if (SndMic_StartRecording(EventChatotRecord_OnRecorded, &work->recorded) == 0) {
+        if (MessageBGPrinter_SystemWindowMain(work->talkWindow) == TRUE) {
+            if (SoundMicrophone_StartRecording(EventChatotRecord_OnRecorded, &work->recorded) == 0) {
                 *state = CHATOT_RECORD_STEP_WAIT_RECORDING;
             } else {
-                message = GFL_MsgDataLoadStrbufNew(work->msgData, 3);
-                loadPokemonNicknameToStrbuf(work->wordSet, 0, work->pkm);
-                GFL_WordSetFormatStrbuf(work->wordSet, work->stringBuffer, message);
-                GFL_StrBufFree(message);
-                MsgBGPrinter_ClearSysWin(work->talkWindow);
-                MsgBGPrinter_SysWinPrintStr(work->talkWindow, 0, 0, work->stringBuffer);
+                message = GFL_MessageDataLoadStringBufferNew(work->msgData, 3);
+                loadPokemonNicknameToStringBuffer(work->wordSet, 0, work->pkm);
+                GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuffer, message);
+                GFL_StringBufFree(message);
+                MessageBGPrinter_ClearSystemWindow(work->talkWindow);
+                MessageBGPrinter_SystemWindowPrintString(work->talkWindow, 0, 0, work->stringBuffer);
                 ampOffFreeBlocks();
                 GCTX_HIDUnblockSleep(8);
                 GameEvent_ChainNext(event, EventPushBGMFinish_Create(work->gsys, 0, 30));
@@ -158,7 +158,7 @@ GameEventReturnCode EventChatotRecord_Main(GameEvent *event, u32 *state, void *d
         break;
     case CHATOT_RECORD_STEP_WAIT_RECORDING:
         if (work->recorded == TRUE) {
-            SndMic_EncodeChatter(work->chatter);
+            SoundMicrophone_EncodeChatter(work->chatter);
             ampOffFreeBlocks();
             GCTX_HIDUnblockSleep(8);
             GameEvent_ChainNext(event, EventPushBGMFinish_Create(work->gsys, 0, 30));
@@ -167,41 +167,41 @@ GameEventReturnCode EventChatotRecord_Main(GameEvent *event, u32 *state, void *d
         break;
     case CHATOT_RECORD_STEP_ANIMATE_ICON:
         if (!EventChatotRecord_HopPokemonIcon(work)) {
-            message = GFL_MsgDataLoadStrbufNew(work->msgData, 2);
-            loadPokemonNicknameToStrbuf(work->wordSet, 0, work->pkm);
-            GFL_WordSetFormatStrbuf(work->wordSet, work->stringBuffer, message);
-            GFL_StrBufFree(message);
-            MsgBGPrinter_ClearSysWin(work->talkWindow);
-            MsgBGPrinter_SysWinPrintStr(work->talkWindow, 0, 0, work->stringBuffer);
+            message = GFL_MessageDataLoadStringBufferNew(work->msgData, 2);
+            loadPokemonNicknameToStringBuffer(work->wordSet, 0, work->pkm);
+            GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuffer, message);
+            GFL_StringBufFree(message);
+            MessageBGPrinter_ClearSystemWindow(work->talkWindow);
+            MessageBGPrinter_SystemWindowPrintString(work->talkWindow, 0, 0, work->stringBuffer);
             *state = CHATOT_RECORD_STEP_WAIT_RECORDED_MESSAGE;
         }
         break;
     case CHATOT_RECORD_STEP_WAIT_RECORDED_MESSAGE:
-        if (MsgBGPrinter_SysWinMain(work->talkWindow) == TRUE) {
+        if (MessageBGPrinter_SystemWindowMain(work->talkWindow) == TRUE) {
             *state = CHATOT_RECORD_STEP_PLAY_RECORDING;
         }
         break;
     case CHATOT_RECORD_STEP_PLAY_RECORDING:
-        PokeVoice_CreateChatterInfo(&chatterInfo);
-        work->voice = PokeVoice_Play(SPECIES_CHATOT, 0, 64, 0, 0, 0, 0, &chatterInfo);
+        PokemonVoice_CreateChatterInfo(&chatterInfo);
+        work->voice = PokemonVoice_Play(SPECIES_CHATOT, 0, 64, 0, 0, 0, 0, &chatterInfo);
         *state = CHATOT_RECORD_STEP_WAIT_PLAYBACK;
         break;
     case CHATOT_RECORD_STEP_WAIT_PLAYBACK:
-        if (!PokeVoice_IsPlaying(work->voice)) {
+        if (!PokemonVoice_IsPlaying(work->voice)) {
             *state = CHATOT_RECORD_STEP_CLEANUP;
         }
         break;
     case CHATOT_RECORD_STEP_WAIT_ERROR_MESSAGE:
-        if (MsgBGPrinter_SysWinMain(work->talkWindow) == TRUE) {
+        if (MessageBGPrinter_SystemWindowMain(work->talkWindow) == TRUE) {
             *state = CHATOT_RECORD_STEP_CLEANUP;
         }
         break;
     case CHATOT_RECORD_STEP_CLEANUP:
         EventChatotRecord_Cleanup(work);
-        GFL_StrBufFree(work->stringBuffer);
+        GFL_StringBufFree(work->stringBuffer);
         GFL_WordSetSystemFree(work->wordSet);
-        MsgBGPrinter_DeleteSysWin(work->talkWindow);
-        MsgBGPrinter_DeleteMsgData(work->msgData);
+        MessageBGPrinter_DeleteSystemWindow(work->talkWindow);
+        MessageBGPrinter_DeleteMessageData(work->msgData);
         *state = CHATOT_RECORD_STEP_RESUME_ACTORS;
         break;
     case CHATOT_RECORD_STEP_RESUME_ACTORS:
@@ -227,31 +227,32 @@ void EventChatotRecord_CreatePokemonIcon(ChatotEventWork *work) {
     BoxPkm *pkm;
     ArcTool *arc;
     BOOL encrypted;
-    ClActorSetup setup;
+    CellActorSetup setup;
 
-    work->unit = ClActUnit_Create(1, 0, 21);
-    pkm = PokeParty_GetBoxPkm(work->pkm);
-    arc = MakePokeGraArcHandle(21);
+    work->unit = CellActorUnit_Create(1, 0, 21);
+    pkm = PokemonParty_GetBoxPkm(work->pkm);
+    arc = MakePokemonGraphicArcHandle(21);
     encrypted = PML_PkmDecrypt(pkm);
-    work->chars = PokeGra_LoadClActCharsByBoxData(arc, pkm, POKEGRA_DIR_FRONT, 0, 21);
-    work->palette = PokeGra_LoadClActPaletteByBoxData(arc, pkm, POKEGRA_DIR_FRONT, 0, 0xc0, 21);
-    work->cellAnims = PokeGra_LoadClActCellAnimsByBoxData(pkm, POKEGRA_DIR_FRONT, 1, 0, 21);
+    work->chars = PokemonGraphic_LoadCellActorCharsByBoxData(arc, pkm, POKEMON_GRAPHIC_DIRECTION_FRONT, 0, 21);
+    work->palette =
+        PokemonGraphic_LoadCellActorPaletteByBoxData(arc, pkm, POKEMON_GRAPHIC_DIRECTION_FRONT, 0, 0xc0, 21);
+    work->cellAnims = PokemonGraphic_LoadCellActorCellAnimsByBoxData(pkm, POKEMON_GRAPHIC_DIRECTION_FRONT, 1, 0, 21);
     PML_PkmReEncrypt(pkm, encrypted);
     GFL_ArcToolFree(arc);
     setup = sSpriteSetup;
-    work->sprite = ClActor_Create(work->unit, work->chars, work->palette, work->cellAnims, &setup, 0, 21);
+    work->sprite = CellActor_Create(work->unit, work->chars, work->palette, work->cellAnims, &setup, 0, 21);
 }
 
 void EventChatotRecord_DeletePokemonIcon(ChatotEventWork *work) {
-    ClActor_Delete(work->sprite);
-    ClActSys_FreeChars(work->chars);
-    ClActSys_FreePltt(work->palette);
-    ClActSys_FreeCellAnims(work->cellAnims);
-    ClActUnit_Delete(work->unit);
+    CellActor_Delete(work->sprite);
+    CellActorSystem_FreeChars(work->chars);
+    CellActorSystem_FreePltt(work->palette);
+    CellActorSystem_FreeCellAnims(work->cellAnims);
+    CellActorUnit_Delete(work->unit);
 }
 
 u32 EventChatotRecord_HopPokemonIcon(ChatotEventWork *work) {
-    ClActorPos position;
+    CellActorPosition position;
 
     if (work->animFrame == 0) {
         work->animOffset = -4;
@@ -263,9 +264,9 @@ u32 EventChatotRecord_HopPokemonIcon(ChatotEventWork *work) {
             return 0;
         }
     }
-    ClActor_GetSurfacePos(work->sprite, &position, 0);
+    CellActor_GetSurfacePosition(work->sprite, &position, 0);
     position.y -= work->animOffset;
-    ClActor_SetSurfacePos(work->sprite, &position, 0);
+    CellActor_SetSurfacePosition(work->sprite, &position, 0);
     work->animOffset--;
     return 1;
 }
@@ -274,19 +275,19 @@ void EventChatotRecord_SetupWindow(ChatotEventWork *work) {
     u32 paletteId;
     GFLBitmap *bitmap;
 
-    paletteId = GetSysMsgBoxPaletteDatID(0);
+    paletteId = GetSystemMessageBoxPaletteDataID(0);
     GFL_G2DIOLoadNCLR(ARCID_WINFRAME, paletteId, 0, 0, 0, 32, 21);
-    work->window = BmpWin_CreateDynamic(1, 10, 3, 12, 12, 0, 1);
-    bitmap = BmpWin_GetBitmap(work->window);
+    work->window = BmpWindow_CreateDynamic(1, 10, 3, 12, 12, 0, 1);
+    bitmap = BmpWindow_GetBitmap(work->window);
     GFL_BitmapFill(bitmap, 17);
-    BmpWin_FlushChar(work->window);
-    BmpWin_FlushMap(work->window);
-    BmpWin_DrawFrame(work->window, WINFRAME_TRANSFER_VBLANK, 1, 0);
+    BmpWindow_FlushChar(work->window);
+    BmpWindow_FlushMap(work->window);
+    BmpWindow_DrawFrame(work->window, WINFRAME_TRANSFER_VBLANK, 1, 0);
     EventChatotRecord_CreatePokemonIcon(work);
 }
 
 void EventChatotRecord_Cleanup(ChatotEventWork *work) {
     EventChatotRecord_DeletePokemonIcon(work);
-    BmpWin_ClearFrame(work->window, WINFRAME_TRANSFER_VBLANK);
-    BmpWin_Free(work->window);
+    BmpWindow_ClearFrame(work->window, WINFRAME_TRANSFER_VBLANK);
+    BmpWindow_Free(work->window);
 }

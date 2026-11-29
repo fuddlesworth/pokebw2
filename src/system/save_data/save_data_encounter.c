@@ -11,7 +11,7 @@ u32 EncounterSave_GetBlockSize(void) {
     return sizeof(EncountSave);
 }
 
-EncountSave *SaveControl_GetEncountSave(SaveControl *save) {
+EncountSave *SaveControl_GetEncounterSave(SaveControl *save) {
     return SaveControl_GetBlockPtr(save, SAVE_BLOCK_ENCOUNTER);
 }
 
@@ -22,33 +22,33 @@ void EncounterSave_Init(EncountSave *save) {
     save->repelItem = 0;
 }
 
-void EncountSave_RerollSwarmLocation(SaveControl *save) {
-    EncountSave *encount = SaveControl_GetEncountSave(save);
+void EncounterSave_RerollSwarmLocation(SaveControl *save) {
+    EncountSave *encount = SaveControl_GetEncounterSave(save);
 
-    encount->swarmLocation = GFL_RandomLCAlt(ENCOUNT_SAVE_SWARM_LOCATION_COUNT);
+    encount->swarmLocation = GFL_RandomLCAlt(ENCOUNTER_SAVE_SWARM_LOCATION_COUNT);
 }
 
-u8 EncountSave_GetSwarmLocation(EncountSave *save) {
+u8 EncounterSave_GetSwarmLocation(EncountSave *save) {
     return save->swarmLocation;
 }
 
-u8 EncountSave_GetEntryState(EncountSave *save, u8 index) {
+u8 EncounterSave_GetEntryState(EncountSave *save, u8 index) {
     return save->entryState[index];
 }
 
-u8 EncountSave_GetRoamingPkmZoneClock(EncountSave *save, u8 slot) {
+u8 EncounterSave_GetRoamingPkmZoneClock(EncountSave *save, u8 slot) {
     return save->roamingZoneClocks[slot];
 }
 
-BOOL EncountSave_GetRoamingPkmStatus(EncountSave *save, u8 slot) {
+BOOL EncounterSave_GetRoamingPkmStatus(EncountSave *save, u8 slot) {
     return save->roamingPkm[slot].active;
 }
 
-RoamingPkm *EncountSave_GetRoamingPkm(EncountSave *save, u8 slot) {
+RoamingPkm *EncounterSave_GetRoamingPkm(EncountSave *save, u8 slot) {
     return &save->roamingPkm[slot];
 }
 
-u32 EncountSave_GetRoamingPkmParam(const RoamingPkm *roamingPkm, u32 param) {
+u32 EncounterSave_GetRoamingPkmParam(const RoamingPkm *roamingPkm, u32 param) {
     switch (param) {
     case ROAMING_PKM_PARAM_ZONE:
         return roamingPkm->zone;
@@ -74,11 +74,11 @@ u32 EncountSave_GetRoamingPkmParam(const RoamingPkm *roamingPkm, u32 param) {
     return 0;
 }
 
-void EncountSave_SetRepelSteps(EncountSave *save, u8 steps) {
+void EncounterSave_SetRepelSteps(EncountSave *save, u8 steps) {
     save->repelSteps = steps;
 }
 
-BOOL EncountSave_DecrementRepelSteps(EncountSave *save) {
+BOOL EncounterSave_DecrementRepelSteps(EncountSave *save) {
     if (save->repelSteps != 0) {
         save->repelSteps--;
         if (save->repelSteps == 0) {
@@ -88,29 +88,29 @@ BOOL EncountSave_DecrementRepelSteps(EncountSave *save) {
     return FALSE;
 }
 
-BOOL EncountSave_IsRepelDepleted(EncountSave *save) {
+BOOL EncounterSave_IsRepelDepleted(EncountSave *save) {
     if (save->repelSteps == 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-void EncountSave_SetUsedRepelItemID(EncountSave *save, u16 item) {
+void EncounterSave_SetUsedRepelItemID(EncountSave *save, u16 item) {
     save->repelItem = item;
 }
 
-u16 EncountSave_GetUsedRepelItemID(EncountSave *save) {
+u16 EncounterSave_GetUsedRepelItemID(EncountSave *save) {
     return save->repelItem;
 }
 
 // BUG: adds up the bits of the special Pokémon that were caught instead of counting them, so the count is far too
 // high once any but the first was caught
-int GetAlreadyCaughtNPokeCount(EncountSave *save) {
+int GetAlreadyCaughtNPokemonCount(EncountSave *save) {
     int i;
     int count = 0;
     u16 flags = save->caughtFlags;
 
-    for (i = 0; i < ENCOUNT_SAVE_N_POKE_COUNT; i++) {
+    for (i = 0; i < ENCOUNTER_SAVE_N_POKEMON_COUNT; i++) {
 #ifdef BUGFIX
         if (flags & (1 << i)) {
             count++;
@@ -122,10 +122,10 @@ int GetAlreadyCaughtNPokeCount(EncountSave *save) {
     return count;
 }
 
-BOOL IsNPokeAlreadyCaught(EncountSave *save, u8 index) {
+BOOL IsNPokemonAlreadyCaught(EncountSave *save, u8 index) {
     return save->caughtFlags & (1 << index);
 }
 
-void SetNPokeCaught(EncountSave *save, u8 index) {
+void SetNPokemonCaught(EncountSave *save, u8 index) {
     save->caughtFlags |= 1 << index;
 }

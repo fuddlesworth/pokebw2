@@ -30,10 +30,10 @@ BOOL XtransceiverCommBeacon_IsFriendInvite(CtvtCommBeacon *beacon, WifiList *wif
     return FALSE;
 }
 
-u16 *CtvtBeacon_GetPlayerName(CtvtCommBeacon *beacon) {
+u16 *XtransceiverCommBeacon_GetPlayerName(CtvtCommBeacon *beacon) {
     return GetPlayerName(&beacon->player);
 }
 
-u16 CtvtBeacon_GetTrainerID(CtvtCommBeacon *beacon) {
+u16 XtransceiverCommBeacon_GetTrainerID(CtvtCommBeacon *beacon) {
     return getTrainerID(&beacon->player);
 }

@@ -45,7 +45,7 @@ typedef struct {
     BOOL effectOn;
 } FunfestLevelsWork;
 
-// What GameCommSys_GetWork returns while the Entralink is running
+// What GameCommSystem_GetWork returns while the Entralink is running
 typedef struct {
     u8 unk00[0x8a];
     u16 netId : 3;
@@ -153,7 +153,7 @@ void GimmickFunfestLevels_Update(Field *field) {
         if (IsAtEffectStart(work) == TRUE) {
             work->effectOn = TRUE;
             GimmickFunfestLevels_PlayEffect1(work);
-            GFL_SndSEPlay(SEQ_SE_SW_FES_14);
+            GFL_SoundSEPlay(SEQ_SE_SW_FES_14);
         }
     } else if (IsAtEffectEnd(work) == TRUE) {
         work->effectOn = FALSE;
@@ -165,14 +165,14 @@ void GimmickFunfestLevels_PlayStartEffect(GameSystem *gsys) {
     FunfestLevelsWork *work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), GIMMICK_WORK_ID);
 
     GimmickFunfestLevels_ShowStartEffect(work);
-    GFL_SndSEPlay(SEQ_SE_SW_FES_15);
+    GFL_SoundSEPlay(SEQ_SE_SW_FES_15);
 }
 
 void GimmickFunfestLevels_PlayLeaveEffect(GameSystem *gsys) {
     FunfestLevelsWork *work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), GIMMICK_WORK_ID);
 
     GimmickFunfestLevels_ShowLeaveEffect(work);
-    GFL_SndSEPlay(SEQ_SE_SW_FES_16);
+    GFL_SoundSEPlay(SEQ_SE_SW_FES_16);
 }
 
 // Places the models, hidden, with the effects' animations set and paused
@@ -201,10 +201,10 @@ static void GimmickFunfestLevels_InitModels(FunfestLevelsWork *work) {
         FieldExpObj_SetActorCulling(work->expObj, 0, model, TRUE);
         FieldExpObj_SetActorHidden(work->expObj, 0, model, TRUE);
         for (i = 0; i < count; i++) {
-            anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, i);
-            FieldExpObjAnm_SetLooped(anm, FALSE);
-            FieldExpObjAnm_SetPaused(anm, TRUE);
-            FieldExpObj_SetAnm(work->expObj, 0, model, i, FALSE);
+            anm = FieldExpObj_GetAnimInfo(work->expObj, 0, model, i);
+            FieldExpObjAnim_SetLooped(anm, FALSE);
+            FieldExpObjAnim_SetPaused(anm, TRUE);
+            FieldExpObj_SetAnim(work->expObj, 0, model, i, FALSE);
         }
     }
 }
@@ -219,12 +219,12 @@ static void GimmickFunfestLevels_StepAnimations(FunfestLevelsWork *work) {
 
 // Plays the animation of the model from its start
 static void GimmickFunfestLevels_PlayAnimation(FieldExpObjSystem *expObj, u16 model, u16 anm, BOOL looped) {
-    FieldExpObjAnm *info = FieldExpObj_GetAnmInfo(expObj, 0, model, anm);
+    FieldExpObjAnm *info = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
-    FieldExpObjAnm_SetPaused(info, FALSE);
-    FieldExpObjAnm_SetLooped(info, looped);
-    FieldExpObj_SetAnm(expObj, 0, model, anm, TRUE);
-    FieldExpObj_SetAnmFrame(expObj, 0, model, anm, 0);
+    FieldExpObjAnim_SetPaused(info, FALSE);
+    FieldExpObjAnim_SetLooped(info, looped);
+    FieldExpObj_SetAnim(expObj, 0, model, anm, TRUE);
+    FieldExpObj_SetAnimFrame(expObj, 0, model, anm, 0);
 }
 
 static void GimmickFunfestLevels_InitState(FunfestLevelsWork *work, Field *field, GameData *gameData,
@@ -292,8 +292,8 @@ static u8 GimmickFunfestLevels_ShowLevels(GameData *gameData, FieldExpObjSystem 
 }
 
 static EntralinkCommWork *GetCommWork(GameCommSys *comm) {
-    if (GameCommSys_BootCheck(comm) == GAME_COMM_NO_INTRUDE) {
-        return GameCommSys_GetWork(comm);
+    if (GameCommSystem_BootCheck(comm) == GAME_COMM_NO_INTRUDE) {
+        return GameCommSystem_GetWork(comm);
     }
     return NULL;
 }
@@ -331,7 +331,7 @@ static void GimmickFunfestLevels_ShowLeaveEffect(FunfestLevelsWork *work) {
 static BOOL IsAtEffectStart(FunfestLevelsWork *work) {
     VecFx32 pos;
 
-    FieldPlayer_GetWPos(Field_GetPlayer(work->field), &pos);
+    FieldPlayer_GetWPosition(Field_GetPlayer(work->field), &pos);
     if (pos.x == TRIGGER_X && pos.z >= START_Z_MIN && pos.z <= START_Z_MAX) {
         return TRUE;
     }
@@ -341,7 +341,7 @@ static BOOL IsAtEffectStart(FunfestLevelsWork *work) {
 static BOOL IsAtEffectEnd(FunfestLevelsWork *work) {
     VecFx32 pos;
 
-    FieldPlayer_GetWPos(Field_GetPlayer(work->field), &pos);
+    FieldPlayer_GetWPosition(Field_GetPlayer(work->field), &pos);
     if (pos.x == TRIGGER_X && pos.z == END_Z) {
         return TRUE;
     }

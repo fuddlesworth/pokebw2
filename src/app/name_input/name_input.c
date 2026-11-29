@@ -219,7 +219,7 @@ typedef struct KeyHighlight {
     u32 qwertyPage;
     u32 type;
     CellActor *actors[2];
-    ClActorPos pos[2];
+    CellActorPosition pos[2];
 } KeyHighlight;
 
 typedef struct NameBox {
@@ -547,7 +547,7 @@ BOOL NameEntry_ProcInit(GameProc *proc, u32 *state, void *arg, void *unused) {
 
     work->font = GFL_FontCreate(ARCID_FONT, 0, 1, FALSE, HEAPID_NAME_INPUT);
     work->queue = PrintQueue_Create(0x1000, HEAPID_NAME_INPUT);
-    work->msgData = GFL_MsgSysLoadData(TRUE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, HEAPID_NAME_INPUT);
+    work->msgData = GFL_MessageSystemLoadData(TRUE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, HEAPID_NAME_INPUT);
     work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_NAME_INPUT);
     work->graphic = NameInputGraphic_Create(GX_DISP_SELECT_SUB_MAIN, HEAPID_NAME_INPUT);
     work->bmpOam = BmpOam_Init(HEAPID_NAME_INPUT, NameInputGraphic_GetCellActorUnit(work->graphic));
@@ -558,11 +558,11 @@ BOOL NameEntry_ProcInit(GameProc *proc, u32 *state, void *arg, void *unused) {
     NameEntryIcon_Init(&work->icon, NameEntry_GetIconType(param->mode, species), species, param->sexAndForm, unit,
                        work->font, work->queue, work->msgData, work->bmpOam, HEAPID_NAME_INPUT);
     work->keyboards = NameInputData_LoadKeyboards(HEAPID_NAME_INPUT);
-    work->name = GFL_StrBufClone(param->name, HEAPID_NAME_INPUT);
-    if (GFL_StrBufGetCharCount(work->name) != 0) {
-        if (GFL_StrBufGetCharCount(work->name) > param->maxLength ||
-            !NameInputData_IsNameValid(GFL_StrBufGetStringPtr(work->name), HEAPID_NAME_INPUT)) {
-            GFL_StrBufClear(work->name);
+    work->name = GFL_StringBufClone(param->name, HEAPID_NAME_INPUT);
+    if (GFL_StringBufGetCharCount(work->name) != 0) {
+        if (GFL_StringBufGetCharCount(work->name) > param->maxLength ||
+            !NameInputData_IsNameValid(GFL_StringBufGetStringPtr(work->name), HEAPID_NAME_INPUT)) {
+            GFL_StringBufClear(work->name);
         }
     }
     NameEntryTask_Init(&work->task, work, NameEntryTask_WaitDraw);
@@ -590,7 +590,7 @@ BOOL NameEntry_ProcInit(GameProc *proc, u32 *state, void *arg, void *unused) {
         GFL_NetSetIconScreen(TRUE, HEAPID_NAME_INPUT);
     }
     if (work->param->saveTask != NULL) {
-        SaveControlIntr_Resume(work->param->saveTask);
+        SaveControlInterrupt_Resume(work->param->saveTask);
     }
     return TRUE;
 }
@@ -602,7 +602,7 @@ BOOL NameEntry_ProcExit(GameProc *proc, u32 *state, void *param, void *arg) {
     NameEntryTalk_Free(&work->talk);
     NameEntryMessage_Free(&work->message);
     Keyboard_Free(&work->keyboard);
-    GFL_StrBufFree(work->name);
+    GFL_StringBufFree(work->name);
     NameInputData_FreeKeyboards(work->keyboards);
     NameBox_Free(&work->box);
     NameEntryTask_Clear(&work->task);
@@ -612,7 +612,7 @@ BOOL NameEntry_ProcExit(GameProc *proc, u32 *state, void *param, void *arg) {
     BmpOam_Exit(work->bmpOam);
     NameInputGraphic_Delete(work->graphic);
     GFL_WordSetSystemFree(work->wordSet);
-    GFL_MsgDataFree(work->msgData);
+    GFL_MessageDataFree(work->msgData);
     PrintQueue_Clear(work->queue);
     PrintQueue_Free(work->queue);
     GFL_FontFree(work->font);
@@ -637,58 +637,58 @@ BOOL NameEntry_ProcMain(GameProc *proc, u32 *state, void *param, void *arg) {
 
 // Nothing is read from the first argument of the BG graphics' functions
 static void NameEntry_LoadBgGraphics(u32 *bgs, HeapID heapId) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_NAME_INPUT_GRAPHIC, heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_NAME_INPUT_GRAPHIC, heapId);
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 2, 4, 0, 0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 1, 5, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 3, 5, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 1, 5, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 3, 5, 0, 0, FALSE, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 2, 0, 0, 0, heapId);
     GFL_G2DIOLoadArcNCLR(arc, 2, 0, 0x40, 0x60, 0x20, heapId);
     GFL_G2DIOLoadArcNCLR(arc, 2, 0, 0x40, 0x80, 0x20, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 1, 0, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 0, 0, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 4, 2, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 1, 0, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 0, 0, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 4, 2, 0, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_FONT, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_FONT, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 6, 4, 0x1e0, 0x20, heapId);
     GFL_ArcToolFree(arc);
 
-    GFL_BGSysFillChar(4, 0, 1, 0);
-    LoadSysMsgBox(4, 1, 14, 0, heapId);
+    GFL_BGSystemFillChar(4, 0, 1, 0);
+    LoadSystemMessageBox(4, 1, 14, 0, heapId);
 }
 
 static void NameEntry_FreeBgGraphics(u32 *bgs) {
-    GFL_BGSysFreeFilledChar(4, 1, 0);
+    GFL_BGSystemFreeFilledChar(4, 1, 0);
 }
 
 static void NameEntryObjs_Init(NameEntryObjs *objs, CellActorUnit *unit, HeapID heapId) {
     ArcTool *arc;
-    ClActorSetup setup;
+    CellActorSetup setup;
     int i;
 
-    arc = GFL_ArcSysCreateFileHandle(ARCID_NAME_INPUT_GRAPHIC, heapId);
-    objs->palette = ClActSys_LoadPltt(arc, 9, 0, 0, heapId);
-    objs->cellAnims = ClActSys_LoadCellAnims(arc, 7, 6, heapId);
-    objs->chars = ClActSys_LoadChars(arc, 8, FALSE, 0, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_NAME_INPUT_GRAPHIC, heapId);
+    objs->palette = CellActorSystem_LoadPltt(arc, 9, 0, 0, heapId);
+    objs->cellAnims = CellActorSystem_LoadCellAnims(arc, 7, 6, heapId);
+    objs->chars = CellActorSystem_LoadChars(arc, 8, FALSE, 0, heapId);
     GFL_ArcToolFree(arc);
 
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     setup.sequence = 0;
     for (i = 0; i < NAME_SLOT_COUNT; i++) {
-        objs->actors[i] = ClActor_Create(unit, objs->chars, objs->palette, objs->cellAnims, &setup, 0, heapId);
+        objs->actors[i] = CellActor_Create(unit, objs->chars, objs->palette, objs->cellAnims, &setup, 0, heapId);
     }
     setup.sequence = 1;
-    objs->actors[OBJ_HIDDEN] = ClActor_Create(unit, objs->chars, objs->palette, objs->cellAnims, &setup, 0, heapId);
-    ClActor_SetVisible(objs->actors[OBJ_HIDDEN], FALSE);
+    objs->actors[OBJ_HIDDEN] = CellActor_Create(unit, objs->chars, objs->palette, objs->cellAnims, &setup, 0, heapId);
+    CellActor_SetVisible(objs->actors[OBJ_HIDDEN], FALSE);
 
     for (i = OBJ_HIGHLIGHT; i < OBJ_HIGHLIGHT + 2; i++) {
         setup.x = -32;
         setup.y = -32;
         setup.sequence = i - 15;
-        objs->actors[i] = ClActor_Create(unit, objs->chars, objs->palette, objs->cellAnims, &setup, 0, heapId);
-        ClActor_SetAutoAnim(objs->actors[i], TRUE);
-        ClActor_SetVisible(objs->actors[i], FALSE);
+        objs->actors[i] = CellActor_Create(unit, objs->chars, objs->palette, objs->cellAnims, &setup, 0, heapId);
+        CellActor_SetAutoAnim(objs->actors[i], TRUE);
+        CellActor_SetVisible(objs->actors[i], FALSE);
     }
 
     for (i = OBJ_SELECTOR_GREETING; i <= OBJ_SELECTOR_CGEAR; i++) {
@@ -696,8 +696,8 @@ static void NameEntryObjs_Init(NameEntryObjs *objs, CellActorUnit *unit, HeapID 
         setup.x += i - OBJ_SELECTOR_GREETING;
         setup.y = 20;
         setup.sequence = i - 15;
-        objs->actors[i] = ClActor_Create(unit, objs->chars, objs->palette, objs->cellAnims, &setup, 0, heapId);
-        ClActor_SetVisible(objs->actors[i], FALSE);
+        objs->actors[i] = CellActor_Create(unit, objs->chars, objs->palette, objs->cellAnims, &setup, 0, heapId);
+        CellActor_SetVisible(objs->actors[i], FALSE);
     }
 }
 
@@ -706,12 +706,12 @@ static void NameEntryObjs_Free(NameEntryObjs *objs) {
 
     for (i = 0; i < OBJ_COUNT; i++) {
         if (objs->actors[i] != NULL) {
-            ClActor_Delete(objs->actors[i]);
+            CellActor_Delete(objs->actors[i]);
         }
     }
-    ClActSys_FreePltt(objs->palette);
-    ClActSys_FreeChars(objs->chars);
-    ClActSys_FreeCellAnims(objs->cellAnims);
+    CellActorSystem_FreePltt(objs->palette);
+    CellActorSystem_FreeChars(objs->chars);
+    CellActorSystem_FreeCellAnims(objs->cellAnims);
 }
 
 static CellActor *NameEntryObjs_Get(NameEntryObjs *objs, u32 index) {
@@ -753,22 +753,22 @@ static void KeyHighlight_Set(KeyHighlight *highlight, u32 mode, const KeyRect *r
     highlight->mode = mode;
     highlight->qwertyPage = qwertyPage;
     highlight->type = type;
-    GFL_BGSysSetScrPaletteNo(2, 0, 0, 32, 24, 1);
-    GFL_BGSysSetScrPaletteNo(1, 0, 0, 32, 24, 1);
+    GFL_BGSystemSetScriptPaletteNumber(2, 0, 0, 32, 24, 1);
+    GFL_BGSystemSetScriptPaletteNumber(1, 0, 0, 32, 24, 1);
     if (qwertyPage && type == KEYBOARD_TYPE_QWERTY) {
-        GFL_BGSysSetScrPaletteNo(1, 3, 16, 4, 3, 4);
-        GFL_BGSysSetScrPaletteNo(1, 23, 16, 4, 3, 4);
+        GFL_BGSystemSetScriptPaletteNumber(1, 3, 16, 4, 3, 4);
+        GFL_BGSystemSetScriptPaletteNumber(1, 23, 16, 4, 3, 4);
     }
     palette = (type + 1) * 3;
-    GFL_BGSysSetScrPaletteNo(1, palette, 20, 3, 3, 4);
-    GFL_BGSysSetScrPaletteNo(2, palette, 20, 3, 3, 4);
+    GFL_BGSystemSetScriptPaletteNumber(1, palette, 20, 3, 3, 4);
+    GFL_BGSystemSetScriptPaletteNumber(2, palette, 20, 3, 3, 4);
     if (rect != NULL && mode != HIGHLIGHT_OFF) {
         highlight->rect = *rect;
         if (mode == HIGHLIGHT_PRESSED) {
-            GFL_BGSysSetScrPaletteNo(2, rect->left, rect->top, rect->right - rect->left, rect->bottom - rect->top,
-                                     mode + 1);
-            GFL_BGSysSetScrPaletteNo(1, rect->left, rect->top, rect->right - rect->left, rect->bottom - rect->top,
-                                     mode + 1);
+            GFL_BGSystemSetScriptPaletteNumber(2, rect->left, rect->top, rect->right - rect->left,
+                                               rect->bottom - rect->top, mode + 1);
+            GFL_BGSystemSetScriptPaletteNumber(1, rect->left, rect->top, rect->right - rect->left,
+                                               rect->bottom - rect->top, mode + 1);
         }
         if (!GCTX_HIDIsUsingTouch()) {
             highlight->pos[0].x = rect->left * 8 + 7;
@@ -776,18 +776,18 @@ static void KeyHighlight_Set(KeyHighlight *highlight, u32 mode, const KeyRect *r
             highlight->pos[0].y = y;
             highlight->pos[1].x = rect->right * 8 - 7;
             highlight->pos[1].y = y;
-            ClActor_RestartAnim(highlight->actors[0]);
-            ClActor_RestartAnim(highlight->actors[1]);
-            ClActor_SetVisible(highlight->actors[0], TRUE);
-            ClActor_SetVisible(highlight->actors[1], TRUE);
+            CellActor_RestartAnim(highlight->actors[0]);
+            CellActor_RestartAnim(highlight->actors[1]);
+            CellActor_SetVisible(highlight->actors[0], TRUE);
+            CellActor_SetVisible(highlight->actors[1], TRUE);
         }
     }
     if (mode == HIGHLIGHT_OFF || GCTX_HIDIsUsingTouch() == TRUE) {
-        ClActor_SetVisible(highlight->actors[0], FALSE);
-        ClActor_SetVisible(highlight->actors[1], FALSE);
+        CellActor_SetVisible(highlight->actors[0], FALSE);
+        CellActor_SetVisible(highlight->actors[1], FALSE);
     }
-    GFL_BGSysLoadScr(2);
-    GFL_BGSysLoadScr(1);
+    GFL_BGSystemLoadScript(2);
+    GFL_BGSystemLoadScript(1);
     if (mode != HIGHLIGHT_OFF) {
         MI_CpuFill8(highlight->phase, 0, sizeof(highlight->phase));
         highlight->timer = 0;
@@ -796,7 +796,7 @@ static void KeyHighlight_Set(KeyHighlight *highlight, u32 mode, const KeyRect *r
 }
 
 static void KeyHighlight_Update(KeyHighlight *highlight, u32 type, const KeyRect *rect) {
-    ClActorPos pos;
+    CellActorPosition pos;
     u32 palette;
     u16 step;
     int i;
@@ -828,11 +828,11 @@ static void KeyHighlight_Update(KeyHighlight *highlight, u32 type, const KeyRect
     }
 
     pos = highlight->pos[0];
-    pos.y -= GFL_BGSysGetBGOffsetY(2) * 8;
-    ClActor_SetSurfacePos(highlight->actors[0], &pos, 0);
+    pos.y -= GFL_BGSystemGetBGOffsetY(2) * 8;
+    CellActor_SetSurfacePosition(highlight->actors[0], &pos, 0);
     pos = highlight->pos[1];
-    pos.y -= GFL_BGSysGetBGOffsetY(2) * 8;
-    ClActor_SetSurfacePos(highlight->actors[1], &pos, 0);
+    pos.y -= GFL_BGSystemGetBGOffsetY(2) * 8;
+    CellActor_SetSurfacePosition(highlight->actors[1], &pos, 0);
     if (highlight->type != type) {
         if (!GCTX_HIDIsUsingTouch()) {
             KeyHighlight_Set(highlight, HIGHLIGHT_BLINK, &highlight->rect, highlight->qwertyPage, type);
@@ -883,7 +883,7 @@ static BOOL KeyHighlight_BlendColor(u16 *color, u16 *phase, u16 step, u32 palett
 static void NameBox_Init(NameBox *box, StrBuf *name, u8 maxLength, Font *font, PrintQueue *queue, NameEntryObjs *objs,
                          HeapID heapId) {
     BmpWin *window;
-    ClActorPos pos;
+    CellActorPosition pos;
     int offset;
     int i;
 
@@ -896,14 +896,14 @@ static void NameBox_Init(NameBox *box, StrBuf *name, u8 maxLength, Font *font, P
     } else {
         box->centered = TRUE;
     }
-    window = BmpWin_CreateDynamic(0, 8, 2, 24, 2, 15, TRUE);
+    window = BmpWindow_CreateDynamic(0, 8, 2, 24, 2, 15, TRUE);
     box->window = window;
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
     box->printWindow = box->window;
     box->printing = FALSE;
-    box->buf = GFL_StrBufCreate(14, heapId);
+    box->buf = GFL_StringBufCreate(14, heapId);
     for (i = 0; i < NAME_INPUT_WORD_TABLE_MAX; i++) {
         box->words[i] = NameInputData_LoadWordTable(i, heapId);
     }
@@ -912,11 +912,11 @@ static void NameBox_Init(NameBox *box, StrBuf *name, u8 maxLength, Font *font, P
         box->slots[i] = NameEntryObjs_Get(objs, i);
     }
 
-    if (GFL_StrBufGetCharCount(name) == 0) {
-        box->text[0] = GFL_StrBufGetTerminator();
+    if (GFL_StringBufGetCharCount(name) == 0) {
+        box->text[0] = GFL_StringBufGetTerminator();
     } else {
-        GFL_StrBufStoreString(name, box->text, maxLength + 1);
-        box->length = GFL_StrBufGetCharCount(name);
+        GFL_StringBufStoreString(name, box->text, maxLength + 1);
+        box->length = GFL_StringBufGetCharCount(name);
     }
 
     pos.y = 37;
@@ -931,15 +931,15 @@ static void NameBox_Init(NameBox *box, StrBuf *name, u8 maxLength, Font *font, P
     offset += 64;
     for (i = 0; i < NAME_SLOT_COUNT; i++) {
         pos.x = offset + i * 14;
-        ClActor_SetSequence(box->slots[i], 1);
-        ClActor_SetAutoAnim(box->slots[i], TRUE);
-        ClActor_SetSurfacePos(box->slots[i], &pos, 0);
-        ClActor_SetVisible(box->slots[i], TRUE);
+        CellActor_SetSequence(box->slots[i], 1);
+        CellActor_SetAutoAnim(box->slots[i], TRUE);
+        CellActor_SetSurfacePosition(box->slots[i], &pos, 0);
+        CellActor_SetVisible(box->slots[i], TRUE);
     }
     for (i = box->maxLength; i < NAME_SLOT_COUNT; i++) {
-        ClActor_SetVisible(box->slots[i], FALSE);
+        CellActor_SetVisible(box->slots[i], FALSE);
     }
-    ClActor_StartAnim(box->slots[box->length]);
+    CellActor_StartAnim(box->slots[box->length]);
     box->dirty = TRUE;
     NameBox_Update(box);
 }
@@ -951,8 +951,8 @@ static void NameBox_Free(NameBox *box) {
     for (i = 0; i < NAME_INPUT_WORD_TABLE_MAX; i++) {
         NameInputData_FreeWordTable(box->words[i]);
     }
-    GFL_StrBufFree(box->buf);
-    BmpWin_Free(box->window);
+    GFL_StringBufFree(box->buf);
+    BmpWindow_Free(box->window);
     MI_CpuFill8(box, 0, sizeof(NameBox));
 }
 
@@ -974,11 +974,11 @@ static BOOL NameBox_Update(NameBox *box) {
             wcharsncpy(box->pending, &chars[box->length], box->pendingLength + 1);
         }
         if (box->length + box->pendingLength > 0) {
-            GFL_BitmapFill(BmpWin_GetBitmap(box->window), 0);
+            GFL_BitmapFill(BmpWindow_GetBitmap(box->window), 0);
             for (i = 0; i < box->length + box->pendingLength; i++) {
                 ch[0] = chars[i];
-                ch[1] = GFL_StrBufGetTerminator();
-                GFL_StrBufLoadFixedString(box->buf, ch, 2);
+                ch[1] = GFL_StringBufGetTerminator();
+                GFL_StringBufLoadFixedString(box->buf, ch, 2);
                 if (box->centered) {
                     x = 64 - box->maxLength * 14 / 2;
                     if (x < left) {
@@ -993,33 +993,33 @@ static BOOL NameBox_Update(NameBox *box) {
                 }
                 if (i >= box->length) {
                     queue = box->queue;
-                    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(box->printWindow), x, top, box->buf, box->font,
+                    PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(box->printWindow), x, top, box->buf, box->font,
                                           0xc80);
                 } else {
                     queue = box->queue;
-                    PrintQueue_Print(queue, BmpWin_GetBitmap(box->printWindow), x, top, box->buf, box->font);
+                    PrintQueue_Print(queue, BmpWindow_GetBitmap(box->printWindow), x, top, box->buf, box->font);
                 }
                 box->printing = TRUE;
             }
         } else {
-            GFL_BitmapFill(BmpWin_GetBitmap(box->window), 0);
-            BmpWin_FlushChar(box->window);
+            GFL_BitmapFill(BmpWindow_GetBitmap(box->window), 0);
+            BmpWindow_FlushChar(box->window);
         }
 
         for (i = 0; i < box->maxLength; i++) {
-            ClActor_SetAnimTime(box->slots[i], 0);
-            ClActor_SetSequence(box->slots[i], 1);
-            ClActor_SetVisible(box->slots[i], TRUE);
+            CellActor_SetAnimTime(box->slots[i], 0);
+            CellActor_SetSequence(box->slots[i], 1);
+            CellActor_SetVisible(box->slots[i], TRUE);
         }
         for (; i < NAME_SLOT_COUNT; i++) {
-            ClActor_SetAnimTime(box->slots[i], 0);
-            ClActor_SetSequence(box->slots[i], 1);
-            ClActor_SetVisible(box->slots[i], FALSE);
+            CellActor_SetAnimTime(box->slots[i], 0);
+            CellActor_SetSequence(box->slots[i], 1);
+            CellActor_SetVisible(box->slots[i], FALSE);
         }
         for (i = 0; i <= box->length && i < box->maxLength; i++) {
-            ClActor_SetVisible(box->slots[i], TRUE);
+            CellActor_SetVisible(box->slots[i], TRUE);
         }
-        ClActor_SetSequence(box->slots[box->length], 0);
+        CellActor_SetSequence(box->slots[box->length], 0);
         box->dirty = FALSE;
     }
     return NameBox_IsPrintDone(box);
@@ -1028,13 +1028,13 @@ static BOOL NameBox_Update(NameBox *box) {
 static BOOL NameBox_DeleteChar(NameBox *box) {
     if (box->pendingLength != 0) {
         box->pendingLength--;
-        box->pending[box->pendingLength] = GFL_StrBufGetTerminator();
+        box->pending[box->pendingLength] = GFL_StringBufGetTerminator();
         box->dirty = TRUE;
         return TRUE;
     }
     if (box->length != 0) {
         box->length--;
-        box->text[box->length] = GFL_StrBufGetTerminator();
+        box->text[box->length] = GFL_StringBufGetTerminator();
         box->dirty = TRUE;
         return TRUE;
     }
@@ -1045,7 +1045,7 @@ static BOOL NameBox_AddChar(NameBox *box, u16 c) {
     if (box->length < box->maxLength) {
         box->text[box->length] = c;
         box->length++;
-        box->text[box->length] = GFL_StrBufGetTerminator();
+        box->text[box->length] = GFL_StringBufGetTerminator();
         box->dirty = TRUE;
         return TRUE;
     }
@@ -1057,7 +1057,7 @@ static BOOL NameBox_AddComposeChar(NameBox *box, u16 c, int set) {
     if (box->length < box->maxLength && box->pendingLength < 3) {
         box->pending[box->pendingLength] = c;
         box->pendingLength++;
-        box->pending[box->pendingLength] = GFL_StrBufGetTerminator();
+        box->pending[box->pendingLength] = GFL_StringBufGetTerminator();
         NameBox_ComposeAll(box, set);
         box->dirty = TRUE;
         return TRUE;
@@ -1120,8 +1120,8 @@ static BOOL NameBox_IsPrintDone(NameBox *box) {
     PrintQueue *queue = box->queue;
 
     if (box->printing) {
-        if (!PrintQueue_IsBitmapPending(queue, BmpWin_GetBitmap(box->printWindow))) {
-            BmpWin_FlushChar(box->printWindow);
+        if (!PrintQueue_IsBitmapPending(queue, BmpWindow_GetBitmap(box->printWindow))) {
+            BmpWindow_FlushChar(box->printWindow);
             box->printing = FALSE;
         }
     }
@@ -1132,13 +1132,13 @@ static BOOL NameBox_IsPrintDone(NameBox *box) {
 }
 
 static void NameBox_GetString(NameBox *box, StrBuf *dest) {
-    GFL_StrBufLoadFixedString(dest, box->text, box->length + 1);
+    GFL_StringBufLoadFixedString(dest, box->text, box->length + 1);
 }
 
 static void NameBox_ClearCompose(NameBox *box) {
     if (box->pendingLength != 0) {
         box->pendingLength = 0;
-        box->pending[box->pendingLength] = GFL_StrBufGetTerminator();
+        box->pending[box->pendingLength] = GFL_StringBufGetTerminator();
         box->dirty = TRUE;
     }
 }
@@ -1150,14 +1150,14 @@ static void NameBox_CommitCompose(NameBox *box) {
         NameBox_AddChar(box, box->pending[i]);
     }
     box->pendingLength = 0;
-    box->pending[box->pendingLength] = GFL_StrBufGetTerminator();
+    box->pending[box->pendingLength] = GFL_StringBufGetTerminator();
     box->dirty = TRUE;
 }
 
 static void NameBox_Clear(NameBox *box) {
     if (box->length != 0) {
         box->length = 0;
-        box->text[box->length] = GFL_StrBufGetTerminator();
+        box->text[box->length] = GFL_StringBufGetTerminator();
         box->dirty = TRUE;
     }
     NameBox_ClearCompose(box);
@@ -1166,7 +1166,7 @@ static void NameBox_Clear(NameBox *box) {
 static void NameBox_SetString(NameBox *box, const u16 *str) {
     u16 c = *str;
 
-    while (c != GFL_StrBufGetTerminator()) {
+    while (c != GFL_StringBufGetTerminator()) {
         if (!NameBox_AddChar(box, c)) {
             break;
         }
@@ -1223,7 +1223,7 @@ static BOOL NameBox_ComposeAll(NameBox *box, int set) {
                 for (i = 0; i < count; i++) {
                     box->pending[box->pendingLength] = chars[i];
                     box->pendingLength++;
-                    box->pending[box->pendingLength] = GFL_StrBufGetTerminator();
+                    box->pending[box->pendingLength] = GFL_StringBufGetTerminator();
                 }
                 return TRUE;
             }
@@ -1270,7 +1270,7 @@ static BOOL NameEntry_IsGameSyncIdChar(u16 c) {
     };
     u32 i;
 
-    c = GFL_StrCharToUpperCase(c);
+    c = GFL_StringCharToUpperCase(c);
     for (i = 0; i < GAME_SYNC_ID_CHAR_COUNT; i++) {
         if (c == sGameSyncIdChars[i]) {
             return TRUE;
@@ -1364,7 +1364,7 @@ static void KeyLayout_Move(KeyLayout *layout, KeyPosition *pos, const KeyPositio
 
 // Prints the characters of the keys into the window
 static void KeyLayout_PrintKeys(KeyLayout *layout, KeyPrint *print, PrintQueue *queue, Font *font, u16 heapId) {
-    StrBuf *buf = GFL_StrBufCreate(2, heapId);
+    StrBuf *buf = GFL_StringBufCreate(2, heapId);
     KeyPosition pos;
     KeyRect rect;
     u16 c;
@@ -1379,8 +1379,8 @@ static void KeyLayout_PrintKeys(KeyLayout *layout, KeyPrint *print, PrintQueue *
                 kind = KeyLayout_GetChar(layout, &pos, &c);
                 if (kind == KEY_KIND_CHAR || kind == KEY_KIND_DAKUTEN || kind == KEY_KIND_HANDAKUTEN) {
                     str[0] = c;
-                    str[1] = GFL_StrBufGetTerminator();
-                    GFL_StrBufLoadFixedString(buf, str, 2);
+                    str[1] = GFL_StringBufGetTerminator();
+                    GFL_StringBufLoadFixedString(buf, str, 2);
                     rect.left *= 8;
                     rect.top *= 8;
                     rect.right *= 8;
@@ -1389,13 +1389,13 @@ static void KeyLayout_PrintKeys(KeyLayout *layout, KeyPrint *print, PrintQueue *
                     y = rect.top + (rect.bottom - rect.top) / 2 - 5 * 8;
                     x -= GFL_FontGetBlockWidth(buf, font, 0) / 2;
                     y -= GFL_FontGetBlockHeight(buf, font) / 2;
-                    PrintQueue_Print(queue, BmpWin_GetBitmap(print->window), x - 1, y, buf, font);
+                    PrintQueue_Print(queue, BmpWindow_GetBitmap(print->window), x - 1, y, buf, font);
                     print->printing = TRUE;
                 }
             }
         }
     }
-    GFL_StrBufFree(buf);
+    GFL_StringBufFree(buf);
 }
 
 static BOOL KeyLayout_GetRect(const KeyLayout *layout, const KeyPosition *pos, KeyRect *rect) {
@@ -2075,21 +2075,21 @@ static void Keyboard_Init(Keyboard *kb, u32 type, Font *font, PrintQueue *queue,
     kb->screenData[0] = GFL_G2DIOReadNSCR(ARCID_NAME_INPUT_GRAPHIC, 10, FALSE, &kb->screens[0], heapId);
     kb->screenData[1] = GFL_G2DIOReadNSCR(ARCID_NAME_INPUT_GRAPHIC, 5, FALSE, &kb->screens[1], heapId);
     if (type == KEYBOARD_TYPE_QWERTY) {
-        GFL_BGSysBufferScrDefault(1, kb->screens[0]->rawData, 0x800);
-        GFL_BGSysSetBGEnabled(2, FALSE);
+        GFL_BGSystemBufferScriptDefault(1, kb->screens[0]->rawData, 0x800);
+        GFL_BGSystemSetBGEnabled(2, FALSE);
     } else {
-        GFL_BGSysBufferScrDefault(1, kb->screens[1]->rawData, 0x800);
-        GFL_BGSysSetBGEnabled(2, TRUE);
+        GFL_BGSystemBufferScriptDefault(1, kb->screens[1]->rawData, 0x800);
+        GFL_BGSystemSetBGEnabled(2, TRUE);
     }
-    GFL_BGSysLoadScr(1);
+    GFL_BGSystemLoadScript(1);
     KeyHighlight_Init(&kb->highlight, type, objs, heapId);
     KeyLayout_Init(&kb->layout, type, NameEntry_GetLayoutIndex(kb->type, kb->qwertyPage, kb->qwertyGroup),
                    kb->keyboards, heapId);
-    window = BmpWin_CreateDynamic(3, 3, 5, 26, 15, 15, TRUE);
+    window = BmpWindow_CreateDynamic(3, 3, 5, 26, 15, 15, TRUE);
     kb->window = window;
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
     kb->print.window = kb->window;
     kb->print.printing = FALSE;
     KeyLayout_PrintKeys(&kb->layout, &kb->print, queue, font, heapId);
@@ -2105,7 +2105,7 @@ static void Keyboard_Init(Keyboard *kb, u32 type, Font *font, PrintQueue *queue,
 }
 
 static void Keyboard_Free(Keyboard *kb) {
-    BmpWin_Free(kb->window);
+    BmpWindow_Free(kb->window);
     KeyLayout_Clear(&kb->layout);
     KeyHighlight_Clear(&kb->highlight);
     GFL_HeapFree(kb->screenData[0]);
@@ -2183,8 +2183,8 @@ static BOOL Keyboard_IsPrintDone(Keyboard *kb) {
     PrintQueue *queue = kb->queue;
 
     if (kb->print.printing) {
-        if (!PrintQueue_IsBitmapPending(queue, BmpWin_GetBitmap(kb->print.window))) {
-            BmpWin_FlushChar(kb->print.window);
+        if (!PrintQueue_IsBitmapPending(queue, BmpWindow_GetBitmap(kb->print.window))) {
+            BmpWindow_FlushChar(kb->print.window);
             kb->print.printing = FALSE;
         }
     }
@@ -2254,24 +2254,24 @@ static BOOL Keyboard_UpdateSlide(Keyboard *kb) {
     if (kb->sliding) {
         switch (kb->slideStage) {
         case SLIDE_STAGE_OUT:
-            GFL_BGSysGetBGOffsetY(keyBg);
+            GFL_BGSystemGetBGOffsetY(keyBg);
             frame = kb->slideFrame;
             alpha = -(frame * 16) / slideFrames + 16;
             reg_G2_BLDALPHA = alpha | (1 << 12);
             offset = -48 * frame / slideFrames;
-            GFL_BGSysMoveBG(keyBg, BG_MOVE_SET_Y, offset);
-            GFL_BGSysMoveBG(labelBg, BG_MOVE_SET_Y, offset);
+            GFL_BGSystemMoveBG(keyBg, BG_MOVE_SET_Y, offset);
+            GFL_BGSystemMoveBG(labelBg, BG_MOVE_SET_Y, offset);
             if (kb->hasUpperLayer) {
-                GFL_BGSysMoveBG(upperBg, BG_MOVE_SET_Y, offset);
+                GFL_BGSystemMoveBG(upperBg, BG_MOVE_SET_Y, offset);
             }
             if (kb->slideFrame++ > slideFrames) {
                 if (kb->hasUpperLayer) {
-                    GFL_BGSysSetBGEnabled(keyBg, FALSE);
-                    GFL_BGSysSetBGEnabled(upperBg, FALSE);
-                    GFL_BGSysSetBGEnabled(labelBg, FALSE);
+                    GFL_BGSystemSetBGEnabled(keyBg, FALSE);
+                    GFL_BGSystemSetBGEnabled(upperBg, FALSE);
+                    GFL_BGSystemSetBGEnabled(labelBg, FALSE);
                 } else {
-                    GFL_BGSysSetBGEnabled(keyBg, FALSE);
-                    GFL_BGSysSetBGEnabled(labelBg, FALSE);
+                    GFL_BGSystemSetBGEnabled(keyBg, FALSE);
+                    GFL_BGSystemSetBGEnabled(labelBg, FALSE);
                 }
                 kb->slideFrame = 0;
                 kb->slideStage = SLIDE_STAGE_SWITCH;
@@ -2279,10 +2279,10 @@ static BOOL Keyboard_UpdateSlide(Keyboard *kb) {
             break;
         case SLIDE_STAGE_SWITCH:
             offset = -48;
-            GFL_BGSysMoveBG(keyBg, BG_MOVE_SET_Y, offset);
-            GFL_BGSysMoveBG(labelBg, BG_MOVE_SET_Y, offset);
+            GFL_BGSystemMoveBG(keyBg, BG_MOVE_SET_Y, offset);
+            GFL_BGSystemMoveBG(labelBg, BG_MOVE_SET_Y, offset);
             if (kb->hasUpperLayer) {
-                GFL_BGSysMoveBG(upperBg, BG_MOVE_SET_Y, offset);
+                GFL_BGSystemMoveBG(upperBg, BG_MOVE_SET_Y, offset);
             }
             Keyboard_ApplyType(kb, kb->nextType);
             kb->slideStage = SLIDE_STAGE_SHOW;
@@ -2290,10 +2290,10 @@ static BOOL Keyboard_UpdateSlide(Keyboard *kb) {
         case SLIDE_STAGE_SHOW:
             kb->slideFrame = slideFrames;
             kb->slideStage = SLIDE_STAGE_IN;
-            GFL_BGSysSetBGEnabled(keyBg, TRUE);
-            GFL_BGSysSetBGEnabled(labelBg, TRUE);
+            GFL_BGSystemSetBGEnabled(keyBg, TRUE);
+            GFL_BGSystemSetBGEnabled(labelBg, TRUE);
             if (kb->type != KEYBOARD_TYPE_QWERTY) {
-                GFL_BGSysSetBGEnabled(upperBg, TRUE);
+                GFL_BGSystemSetBGEnabled(upperBg, TRUE);
             }
             reg_G2_BLDALPHA = 1 << 12;
             break;
@@ -2302,19 +2302,19 @@ static BOOL Keyboard_UpdateSlide(Keyboard *kb) {
             alpha = -(frame * 16) / slideFrames + 16;
             reg_G2_BLDALPHA = alpha | (1 << 12);
             offset = -48 * frame / slideFrames;
-            GFL_BGSysMoveBG(keyBg, BG_MOVE_SET_Y, offset);
-            GFL_BGSysMoveBG(labelBg, BG_MOVE_SET_Y, offset);
+            GFL_BGSystemMoveBG(keyBg, BG_MOVE_SET_Y, offset);
+            GFL_BGSystemMoveBG(labelBg, BG_MOVE_SET_Y, offset);
             if (kb->hasUpperLayer) {
-                GFL_BGSysMoveBG(upperBg, BG_MOVE_SET_Y, offset);
+                GFL_BGSystemMoveBG(upperBg, BG_MOVE_SET_Y, offset);
             }
             if (kb->slideFrame-- == 0) {
                 kb->slideStage = SLIDE_STAGE_END;
             }
             break;
         case SLIDE_STAGE_END:
-            GFL_BGSysMoveBG(keyBg, BG_MOVE_SET_Y, 0);
-            GFL_BGSysMoveBG(labelBg, BG_MOVE_SET_Y, 0);
-            GFL_BGSysMoveBG(upperBg, BG_MOVE_SET_Y, 0);
+            GFL_BGSystemMoveBG(keyBg, BG_MOVE_SET_Y, 0);
+            GFL_BGSystemMoveBG(labelBg, BG_MOVE_SET_Y, 0);
+            GFL_BGSystemMoveBG(upperBg, BG_MOVE_SET_Y, 0);
             kb->hasUpperLayer = FALSE;
             reg_G2_BLDCNT = 0;
             kb->sliding = FALSE;
@@ -2329,15 +2329,15 @@ static void Keyboard_ApplyType(Keyboard *kb, u32 type) {
         KeyLayout_Clear(&kb->layout);
         KeyLayout_Init(&kb->layout, type, NameEntry_GetLayoutIndex(type, kb->qwertyPage, kb->qwertyGroup),
                        kb->keyboards, kb->heapId);
-        GFL_BitmapFill(BmpWin_GetBitmap(kb->window), 0);
+        GFL_BitmapFill(BmpWindow_GetBitmap(kb->window), 0);
         KeyLayout_PrintKeys(&kb->layout, &kb->print, kb->queue, kb->font, kb->heapId);
         if (type == KEYBOARD_TYPE_QWERTY) {
-            GFL_BGSysBufferScrDefault(1, kb->screens[0]->rawData, 0x800);
-            GFL_BGSysSetBGEnabled(2, FALSE);
+            GFL_BGSystemBufferScriptDefault(1, kb->screens[0]->rawData, 0x800);
+            GFL_BGSystemSetBGEnabled(2, FALSE);
         } else {
-            GFL_BGSysBufferScrDefault(1, kb->screens[1]->rawData, 0x800);
+            GFL_BGSystemBufferScriptDefault(1, kb->screens[1]->rawData, 0x800);
         }
-        GFL_BGSysLoadScr(1);
+        GFL_BGSystemLoadScript(1);
         if (type == KEYBOARD_TYPE_QWERTY || kb->type == KEYBOARD_TYPE_QWERTY) {
             KeyLayout_ConvertPosition(&kb->pos, kb->type, type);
         }
@@ -2355,7 +2355,7 @@ static void Keyboard_SetQwertyPage(Keyboard *kb, u32 page, u32 group) {
             return;
         }
         KeyLayout_SetKeyboard(&kb->layout, NameEntry_GetLayoutIndex(kb->type, page, group), kb->keyboards);
-        GFL_BitmapFill(BmpWin_GetBitmap(kb->window), 0);
+        GFL_BitmapFill(BmpWindow_GetBitmap(kb->window), 0);
         KeyLayout_PrintKeys(&kb->layout, &kb->print, kb->queue, kb->font, kb->heapId);
         kb->qwertyPage = page;
         kb->qwertyGroup = group;
@@ -2395,12 +2395,12 @@ static BOOL Keyboard_HandleKeys(Keyboard *kb, KeyInput *input) {
             if (KeyLayout_GetRect(&kb->layout, &kb->pos, &rect)) {
                 GCTX_HIDSetUsingTouch(FALSE);
                 KeyHighlight_Set(&kb->highlight, HIGHLIGHT_BLINK, &rect, kb->qwertyPage, kb->type);
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
         } else {
             KeyLayout_Move(&kb->layout, &kb->pos, &delta);
             if (KeyLayout_GetRect(&kb->layout, &kb->pos, &rect)) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
                 KeyHighlight_Set(&kb->highlight, HIGHLIGHT_BLINK, &rect, kb->qwertyPage, kb->type);
             }
         }
@@ -2437,7 +2437,7 @@ static BOOL Keyboard_HandleButtons(Keyboard *kb, KeyInput *input) {
     }
     if (acted && GCTX_HIDIsUsingTouch() == TRUE) {
         if (KeyLayout_GetRect(&kb->layout, &kb->pos, &rect)) {
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             GCTX_HIDSetUsingTouch(FALSE);
             KeyHighlight_Set(&kb->highlight, HIGHLIGHT_BLINK, &rect, kb->qwertyPage, kb->type);
             return FALSE;
@@ -2492,11 +2492,11 @@ static void Keyboard_Select(Keyboard *kb, KeyInput *input) {
     case KEY_KIND_TYPE_SYMBOLS:
     case KEY_KIND_TYPE_QWERTY:
         if (kb->locked) {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
             break;
         }
         if (Keyboard_StartSwitch(kb, kind - KEY_KIND_TYPE_UPPERCASE)) {
-            GFL_SndSEPlay(SEQ_SE_SYS_12);
+            GFL_SoundSEPlay(SEQ_SE_SYS_12);
             kb->state = KEYBOARD_STATE_SLIDE;
             kb->result = KEY_RESULT_CLEAR_COMPOSE;
         }
@@ -2508,7 +2508,7 @@ static void Keyboard_Select(Keyboard *kb, KeyInput *input) {
         kb->result = KEY_RESULT_OK;
         break;
     case KEY_KIND_SWITCH_PAGE:
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         kb->result = KEY_RESULT_SWITCH_PAGE;
         Keyboard_SetQwertyPage(kb, kb->qwertyPage ^ 1, kb->qwertyGroup);
         break;
@@ -2558,14 +2558,14 @@ static BOOL Keyboard_HandleKeysSlide(Keyboard *kb, KeyInput *input) {
             kind == KEY_KIND_TYPE_QWERTY) {
             if (GCTX_HIDIsUsingTouch() == TRUE) {
                 if (KeyLayout_GetRect(&kb->layout, &kb->pos, &rect)) {
-                    GFL_SndSEPlay(SEQ_SE_SELECT1);
+                    GFL_SoundSEPlay(SEQ_SE_SELECT1);
                     GCTX_HIDSetUsingTouch(FALSE);
                     KeyHighlight_Set(&kb->highlight, HIGHLIGHT_BLINK, &rect, kb->qwertyPage, kb->type);
                 }
             } else {
                 KeyLayout_Move(&kb->layout, &kb->pos, &delta);
                 if (KeyLayout_GetRect(&kb->layout, &kb->pos, &rect)) {
-                    GFL_SndSEPlay(SEQ_SE_SELECT1);
+                    GFL_SoundSEPlay(SEQ_SE_SELECT1);
                     KeyHighlight_Set(&kb->highlight, HIGHLIGHT_BLINK, &rect, kb->qwertyPage, kb->type);
                 }
             }
@@ -2595,7 +2595,7 @@ static BOOL Keyboard_HandleButtonsSlide(Keyboard *kb, KeyInput *input) {
         }
         if (acted && GCTX_HIDIsUsingTouch() == TRUE) {
             if (KeyLayout_GetRect(&kb->layout, &kb->pos, &rect)) {
-                GFL_SndSEPlay(SEQ_SE_SELECT1);
+                GFL_SoundSEPlay(SEQ_SE_SELECT1);
                 GCTX_HIDSetUsingTouch(FALSE);
                 KeyHighlight_Set(&kb->highlight, HIGHLIGHT_BLINK, &rect, kb->qwertyPage, kb->type);
                 return FALSE;
@@ -2650,7 +2650,7 @@ static void Keyboard_SelectSlide(Keyboard *kb, KeyInput *input) {
     case KEY_KIND_TYPE_SYMBOLS:
     case KEY_KIND_TYPE_QWERTY:
         if (Keyboard_StartSwitch(kb, kind - KEY_KIND_TYPE_UPPERCASE)) {
-            GFL_SndSEPlay(SEQ_SE_SYS_12);
+            GFL_SoundSEPlay(SEQ_SE_SYS_12);
             kb->state = KEYBOARD_STATE_SLIDE;
             kb->result = KEY_RESULT_CLEAR_COMPOSE;
         }
@@ -2671,42 +2671,42 @@ static void NameEntryMessage_Init(NameEntryMessage *message, Font *font, MsgData
     message->wordSet = wordSet;
     message->msgData = msgData;
     message->queue = queue;
-    message->buf = GFL_StrBufCreate(255, heapId);
-    message->window = BmpWin_CreateDynamic(4, 1, 19, 30, 4, 15, TRUE);
-    BmpWin_DrawFrame(message->window, 2, 1, 14);
+    message->buf = GFL_StringBufCreate(255, heapId);
+    message->window = BmpWindow_CreateDynamic(4, 1, 19, 30, 4, 15, TRUE);
+    BmpWindow_DrawFrame(message->window, 2, 1, 14);
     message->printWindow = message->window;
     message->printing = FALSE;
-    GFL_BitmapFill(BmpWin_GetBitmap(message->window), message->fillColor);
+    GFL_BitmapFill(BmpWindow_GetBitmap(message->window), message->fillColor);
     window = message->window;
-    BmpWin_FlushChar(window);
-    BmpWin_FlushMap(window);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
+    BmpWindow_FlushChar(window);
+    BmpWindow_FlushMap(window);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
 }
 
 static void NameEntryMessage_Free(NameEntryMessage *message) {
-    BmpWin_Free(message->window);
-    GFL_StrBufFree(message->buf);
+    BmpWindow_Free(message->window);
+    GFL_StringBufFree(message->buf);
     MI_CpuFill8(message, 0, sizeof(NameEntryMessage));
 }
 
 static void NameEntryMessage_Print(NameEntryMessage *message, u32 messageId) {
     PrintQueue *queue;
 
-    while (PrintQueue_IsBitmapPending(message->queue, BmpWin_GetBitmap(message->window))) {
+    while (PrintQueue_IsBitmapPending(message->queue, BmpWindow_GetBitmap(message->window))) {
         PrintQueue_Main(message->queue);
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(message->window), message->fillColor);
-    GFL_MsgDataLoadStrbuf(message->msgData, messageId, message->buf);
+    GFL_BitmapFill(BmpWindow_GetBitmap(message->window), message->fillColor);
+    GFL_MessageDataLoadStringBuffer(message->msgData, messageId, message->buf);
     queue = message->queue;
-    PrintQueue_Print(queue, BmpWin_GetBitmap(message->printWindow), 0, 0, message->buf, message->font);
+    PrintQueue_Print(queue, BmpWindow_GetBitmap(message->printWindow), 0, 0, message->buf, message->font);
     message->printing = TRUE;
 }
 
 static void NameEntryMessage_PrintSpecies(NameEntryMessage *message, u32 messageId, u16 species, u32 form,
                                           HeapID heapId) {
-    PartyPkm *pkm = PokeParty_NewTempPkm(species, 1, 0, heapId);
+    PartyPkm *pkm = PokemonParty_NewTempPkm(species, 1, 0, heapId);
 
-    PokeParty_SetParam(pkm, PKM_PARAM_FORM, form);
+    PokemonParty_SetParam(pkm, PKM_PARAM_FORM, form);
     NameEntryMessage_PrintPokemon(message, messageId, pkm);
     GFL_HeapFree(pkm);
 }
@@ -2715,22 +2715,22 @@ static void NameEntryMessage_PrintPokemon(NameEntryMessage *message, u32 message
     StrBuf *format;
     PrintQueue *queue;
 
-    setPartyPokemonSpeciesNameToStrbuf(message->wordSet, 0, pkm);
-    GFL_BitmapFill(BmpWin_GetBitmap(message->window), message->fillColor);
-    format = GFL_MsgDataLoadStrbufNew(message->msgData, messageId);
-    GFL_WordSetFormatStrbuf(message->wordSet, message->buf, format);
+    setPartyPokemonSpeciesNameToStringBuffer(message->wordSet, 0, pkm);
+    GFL_BitmapFill(BmpWindow_GetBitmap(message->window), message->fillColor);
+    format = GFL_MessageDataLoadStringBufferNew(message->msgData, messageId);
+    GFL_WordSetFormatStringBuffer(message->wordSet, message->buf, format);
     queue = message->queue;
-    PrintQueue_Print(queue, BmpWin_GetBitmap(message->printWindow), 0, 0, message->buf, message->font);
+    PrintQueue_Print(queue, BmpWindow_GetBitmap(message->printWindow), 0, 0, message->buf, message->font);
     message->printing = TRUE;
-    GFL_StrBufFree(format);
+    GFL_StringBufFree(format);
 }
 
 static BOOL NameEntryMessage_IsPrintDone(NameEntryMessage *message) {
     PrintQueue *queue = message->queue;
 
     if (message->printing) {
-        if (!PrintQueue_IsBitmapPending(queue, BmpWin_GetBitmap(message->printWindow))) {
-            BmpWin_FlushChar(message->printWindow);
+        if (!PrintQueue_IsBitmapPending(queue, BmpWindow_GetBitmap(message->printWindow))) {
+            BmpWindow_FlushChar(message->printWindow);
             message->printing = FALSE;
         }
     }
@@ -2742,14 +2742,14 @@ static BOOL NameEntryMessage_IsPrintDone(NameEntryMessage *message) {
 
 static void NameEntryTalk_Init(NameEntryTalk *talk, HeapID heapId) {
     MI_CpuFill8(talk, 0, sizeof(NameEntryTalk));
-    talk->tcbManager = GFL_TCBExMgrCreate(heapId, heapId, 1, 0);
+    talk->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 1, 0);
 }
 
 static void NameEntryTalk_Free(NameEntryTalk *talk) {
     if (talk->stream != NULL) {
         PrintStream_Delete(talk->stream);
     }
-    GFL_TCBExMgrFree(talk->tcbManager);
+    GFL_TCBExManagerFree(talk->tcbManager);
     MI_CpuFill8(talk, 0, sizeof(NameEntryTalk));
 }
 
@@ -2759,20 +2759,20 @@ static void NameEntryTalk_Start(NameEntryTalk *talk, NameEntryMessage *message, 
     StrBuf *name;
 
     if (NameEntryParam_IsCanceled(param)) {
-        loadPokemonNicknameToStrbuf(wordSet, 0, param->pkm);
+        loadPokemonNicknameToStringBuffer(wordSet, 0, param->pkm);
     } else {
-        name = GFL_StrBufClone(param->name, heapId);
+        name = GFL_StringBufClone(param->name, heapId);
         NameEntryParam_GetName(param, name);
-        GFL_WordSetSetStrbuf(wordSet, 0, name, 0, 0, 0);
-        GFL_StrBufFree(name);
+        GFL_WordSetSetStringBuffer(wordSet, 0, name, 0, 0, 0);
+        GFL_StringBufFree(name);
     }
     loadBoxNameForDisplay(wordSet, 1, param->boxes, param->box);
     if (talk->stream != NULL) {
         PrintStream_Delete(talk->stream);
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(message->window), message->fillColor);
-    GFL_StrBufClear(message->buf);
-    GFL_WordSetFormatStrbuf(wordSet, message->buf, param->boxMessage);
+    GFL_BitmapFill(BmpWindow_GetBitmap(message->window), message->fillColor);
+    GFL_StringBufClear(message->buf);
+    GFL_WordSetFormatStringBuffer(wordSet, message->buf, param->boxMessage);
     talk->stream = PrintStream_Create(message->window, 0, 0, message->buf, message->font, TextSpeed_GetCurrentWait(),
                                       talk->tcbManager, 2, heapId, message->fillColor);
     talk->frame = 0;
@@ -2784,7 +2784,7 @@ static void NameEntryTalk_Start(NameEntryTalk *talk, NameEntryMessage *message, 
 static void NameEntryIcon_Init(NameEntryIcon *icon, u32 type, u32 species, u32 form, CellActorUnit *unit, Font *font,
                                PrintQueue *queue, MsgData *msgData, BmpOamSys *bmpOam, HeapID heapId) {
     BmpOamActorSetup labelSetup;
-    ClActorSetup setup;
+    CellActorSetup setup;
     BOOL hasLabel = FALSE;
     int arcId;
     u32 paletteFile;
@@ -2832,9 +2832,9 @@ static void NameEntryIcon_Init(NameEntryIcon *icon, u32 type, u32 species, u32 f
             hasLabel = FALSE;
         }
         arcId = ARCID_POKEICON;
-        paletteFile = PokeIcon_GetPaletteFile();
-        charsFile = PokeParty_GetIconIndex(species, (u8)form, sex, FALSE);
-        cellFile = PokeIcon_GetCellFile_Main();
+        paletteFile = PokemonIcon_GetPaletteFile();
+        charsFile = PokemonParty_GetIconIndex(species, (u8)form, sex, FALSE);
+        cellFile = PokemonIcon_GetCellFile_Main();
         animFile = getOBJTileMapping_MainEng();
         x = 30;
         y = 20;
@@ -2859,58 +2859,59 @@ static void NameEntryIcon_Init(NameEntryIcon *icon, u32 type, u32 species, u32 f
         break;
     }
 
-    arc = GFL_ArcSysCreateFileHandle(arcId, heapId);
+    arc = GFL_ArcSystemCreateFileHandle(arcId, heapId);
     if (ownPalette) {
-        icon->palette = ClActSys_LoadPlttEx(arc, paletteFile, 0, 128, heapId);
+        icon->palette = CellActorSystem_LoadPlttEx(arc, paletteFile, 0, 128, heapId);
     } else {
-        icon->palette = ClActSys_LoadPlttRange(arc, paletteFile, 0, 128, paletteStart, 1, heapId);
+        icon->palette = CellActorSystem_LoadPlttRange(arc, paletteFile, 0, 128, paletteStart, 1, heapId);
     }
-    icon->cellAnims = ClActSys_LoadCellAnims(arc, cellFile, animFile, heapId);
-    icon->chars = ClActSys_LoadChars(arc, charsFile, FALSE, 0, heapId);
+    icon->cellAnims = CellActorSystem_LoadCellAnims(arc, cellFile, animFile, heapId);
+    icon->chars = CellActorSystem_LoadChars(arc, charsFile, FALSE, 0, heapId);
     GFL_ArcToolFree(arc);
 
     icon->baseY = y;
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     setup.x = x;
     setup.y = y;
-    icon->actor = ClActor_Create(unit, icon->chars, icon->palette, icon->cellAnims, &setup, 0, heapId);
-    ClActor_SetAutoAnim(icon->actor, TRUE);
+    icon->actor = CellActor_Create(unit, icon->chars, icon->palette, icon->cellAnims, &setup, 0, heapId);
+    CellActor_SetAutoAnim(icon->actor, TRUE);
     switch (type) {
     case ICON_TYPE_PLAYER:
         if (species == GENDER_MALE) {
-            NsbtxToClwk_LoadTexture(icon->actor, 48, 209, 3, 4, 4, 0, 0, heapId);
+            NsbtxToCellActorWork_LoadTexture(icon->actor, 48, 209, 3, 4, 4, 0, 0, heapId);
         } else {
-            NsbtxToClwk_LoadTexture(icon->actor, 48, 218, 3, 4, 4, 0, 0, heapId);
+            NsbtxToCellActorWork_LoadTexture(icon->actor, 48, 218, 3, 4, 4, 0, 0, heapId);
         }
         break;
     case ICON_TYPE_RIVAL:
-        NsbtxToClwk_LoadTexture(icon->actor, 48, 48 + 221, 3, 4, 4, 0, 0, heapId);
+        NsbtxToCellActorWork_LoadTexture(icon->actor, 48, 48 + 221, 3, 4, 4, 0, 0, heapId);
         break;
     case ICON_TYPE_FRIEND:
-        ClActor_SetPalette(icon->actor, 0, TRUE);
+        CellActor_SetPalette(icon->actor, 0, TRUE);
         break;
     case ICON_TYPE_POKEMON:
     case ICON_TYPE_POKEMON_NO_LABEL:
-        ClActor_SetSequence(icon->actor, 1);
-        ClActor_SetPalette(icon->actor, PokeIcon_GetPalette(species, (u8)form, (form & 0xff00) >> 8, FALSE), FALSE);
+        CellActor_SetSequence(icon->actor, 1);
+        CellActor_SetPalette(icon->actor, PokemonIcon_GetPalette(species, (u8)form, (form & 0xff00) >> 8, FALSE),
+                             FALSE);
         break;
     case ICON_TYPE_KEY:
-        ClActor_SetSequence(icon->actor, 5);
-        ClActor_SetPalette(icon->actor, 0, TRUE);
+        CellActor_SetSequence(icon->actor, 5);
+        CellActor_SetPalette(icon->actor, 0, TRUE);
         break;
     case ICON_TYPE_BOX:
-        ClActor_SetSequence(icon->actor, 2);
-        ClActor_SetPalette(icon->actor, 0, TRUE);
+        CellActor_SetSequence(icon->actor, 2);
+        CellActor_SetPalette(icon->actor, 0, TRUE);
         break;
     case ICON_TYPE_AVENUE:
-        ClActor_SetPalette(icon->actor, 0, TRUE);
+        CellActor_SetPalette(icon->actor, 0, TRUE);
         break;
     }
 
     if (hasLabel) {
-        arc = GFL_ArcSysCreateFileHandle(ARCID_FONT, heapId);
+        arc = GFL_ArcSystemCreateFileHandle(ARCID_FONT, heapId);
         icon->labelBitmap = GFL_BitmapCreate(2, 2, 32, heapId);
-        icon->labelPalette = ClActSys_LoadPlttEx(arc, 5, 0, 224, heapId);
+        icon->labelPalette = CellActorSystem_LoadPlttEx(arc, 5, 0, 224, heapId);
         GFL_ArcToolFree(arc);
         MI_CpuFill8(&labelSetup, 0, sizeof(BmpOamActorSetup));
         labelSetup.bitmap = icon->labelBitmap;
@@ -2930,7 +2931,7 @@ static void NameEntryIcon_Init(NameEntryIcon *icon, u32 type, u32 species, u32 f
             messageId = NameInput_Text_Empty_5;
             color = 83 << 6;
         }
-        icon->label = GFL_MsgDataLoadStrbufNew(msgData, messageId);
+        icon->label = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
         GFL_BitmapFill(icon->labelBitmap, 0);
         PrintQueue_PrintColor(queue, icon->labelBitmap, 0, 0, icon->label, font, color);
         icon->labelQueue = queue;
@@ -2940,15 +2941,15 @@ static void NameEntryIcon_Init(NameEntryIcon *icon, u32 type, u32 species, u32 f
 
 static void NameEntryIcon_Free(NameEntryIcon *icon) {
     if (icon->labelActor != NULL) {
-        ClActSys_FreePltt(icon->labelPalette);
-        GFL_StrBufFree(icon->label);
+        CellActorSystem_FreePltt(icon->labelPalette);
+        GFL_StringBufFree(icon->label);
         BmpOam_ActorDel(icon->labelActor);
         GFL_BitmapFree(icon->labelBitmap);
     }
-    ClActSys_FreePltt(icon->palette);
-    ClActSys_FreeChars(icon->chars);
-    ClActSys_FreeCellAnims(icon->cellAnims);
-    ClActor_Delete(icon->actor);
+    CellActorSystem_FreePltt(icon->palette);
+    CellActorSystem_FreeChars(icon->chars);
+    CellActorSystem_FreeCellAnims(icon->cellAnims);
+    CellActor_Delete(icon->actor);
     MI_CpuFill8(icon, 0, sizeof(NameEntryIcon));
 }
 
@@ -2956,12 +2957,12 @@ static void NameEntryIcon_Update(NameEntryIcon *icon) {
     KeyRect rect;
     u32 x;
     u32 y;
-    ClActorPos pos;
+    CellActorPosition pos;
     TouchPosition touch;
 
     switch (icon->state) {
     case ICON_STATE_WAIT:
-        ClActor_GetSurfacePos(icon->actor, &pos, 0);
+        CellActor_GetSurfacePosition(icon->actor, &pos, 0);
         icon->touched = FALSE;
         if (GFL_HIDGetTouchPressedPoint(&x, &y)) {
             rect.left = pos.x - 16;
@@ -3005,16 +3006,16 @@ static void NameEntryIcon_StartBounce(NameEntryIcon *icon) {
 
 // Makes the icon hop; returns TRUE once it is not hopping
 static BOOL NameEntryIcon_Bounce(NameEntryIcon *icon) {
-    ClActorPos pos;
+    CellActorPosition pos;
     u16 frame;
     u16 angle;
 
     if (icon->bouncing) {
         frame = icon->frame++;
-        ClActor_GetSurfacePos(icon->actor, &pos, 0);
+        CellActor_GetSurfacePosition(icon->actor, &pos, 0);
         angle = frame * 0x7fff / 8;
         pos.y = icon->baseY - (12 * FX_SinIdx(angle) >> 12);
-        ClActor_SetSurfacePos(icon->actor, &pos, 0);
+        CellActor_SetSurfacePosition(icon->actor, &pos, 0);
         if (icon->frame > 8) {
             icon->bouncing = FALSE;
         }
@@ -3064,7 +3065,7 @@ static void NameEntryObjs_ShowSelectors(NameEntryObjs *objs, BOOL show) {
 
     if (show == TRUE) {
         for (i = OBJ_SELECTOR_GREETING; i <= OBJ_SELECTOR_CGEAR; i++) {
-            ClActor_SetVisible(NameEntryObjs_Get(objs, i), TRUE);
+            CellActor_SetVisible(NameEntryObjs_Get(objs, i), TRUE);
         }
     }
 }
@@ -3074,12 +3075,12 @@ static int NameEntryObjs_UpdateSelectors(NameEntryObjs *objs) {
     KeyRect rect;
     u32 x;
     u32 y;
-    ClActorPos pos;
+    CellActorPosition pos;
     TouchPosition touch;
     int i;
 
     for (i = OBJ_SELECTOR_GREETING; i <= OBJ_SELECTOR_CGEAR; i++) {
-        ClActor_GetSurfacePos(NameEntryObjs_Get(objs, i), &pos, 0);
+        CellActor_GetSurfacePosition(NameEntryObjs_Get(objs, i), &pos, 0);
         if (GFL_HIDGetTouchPressedPoint(&x, &y)) {
             rect.left = pos.x - 8;
             rect.top = pos.y - 12;
@@ -3088,9 +3089,9 @@ static int NameEntryObjs_UpdateSelectors(NameEntryObjs *objs) {
             touch.x = x;
             touch.y = y;
             if (NameEntry_PointInRect(&rect, &touch)) {
-                ClActor_SetAutoAnim(NameEntryObjs_Get(objs, i), TRUE);
-                ClActor_SetAnimTime(NameEntryObjs_Get(objs, i), 0);
-                ClActor_RestartAnim(NameEntryObjs_Get(objs, i));
+                CellActor_SetAutoAnim(NameEntryObjs_Get(objs, i), TRUE);
+                CellActor_SetAnimTime(NameEntryObjs_Get(objs, i), 0);
+                CellActor_RestartAnim(NameEntryObjs_Get(objs, i));
                 return i - OBJ_SELECTOR_GREETING;
             }
         }
@@ -3100,17 +3101,17 @@ static int NameEntryObjs_UpdateSelectors(NameEntryObjs *objs) {
 
 // The name that the trainer card, or the avenue, already has
 static StrBuf *NameEntry_LoadPresetName(NameEntryParam *param, u32 which, HeapID heapId) {
-    StrBuf *buf = GFL_StrBufCreate(9, heapId);
+    StrBuf *buf = GFL_StringBufCreate(9, heapId);
 
     switch (which) {
     case PRESET_NAME_GREETING:
-        GFL_StrBufLoadString(buf, TrainerGameInfo_GetGreeting(param->gameInfo));
+        GFL_StringBufLoadString(buf, TrainerGameInfo_GetGreeting(param->gameInfo));
         break;
     case PRESET_NAME_THANKS:
-        GFL_StrBufLoadString(buf, TrainerGameInfo_GetThanks(param->gameInfo));
+        GFL_StringBufLoadString(buf, TrainerGameInfo_GetThanks(param->gameInfo));
         break;
     case PRESET_NAME_CGEAR:
-        GFL_StrBufLoadString(buf, CGearName_Get(param->presetNameSave));
+        GFL_StringBufLoadString(buf, CGearName_Get(param->presetNameSave));
         break;
     default:
         return NULL;
@@ -3128,27 +3129,27 @@ static StrBuf *NameEntry_GetPresetName(NameEntryWork *work, u32 mode, HeapID hea
     case NAME_ENTRY_PLAYER:
         return NULL;
     case NAME_ENTRY_POKEMON:
-        if (GFL_StrBufGetCharCount(work->name) == 0) {
-            return GFL_MsgDataLoadStrbufNew(g_PMLSpeciesNamesResident, work->param->gender);
+        if (GFL_StringBufGetCharCount(work->name) == 0) {
+            return GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, work->param->gender);
         }
-        return GFL_StrBufClone(work->name, heapId);
+        return GFL_StringBufClone(work->name, heapId);
     case NAME_ENTRY_BOX:
-        return GFL_StrBufClone(work->name, heapId);
+        return GFL_StringBufClone(work->name, heapId);
     case NAME_ENTRY_RIVAL:
-        return GFL_StrBufClone(work->name, heapId);
+        return GFL_StringBufClone(work->name, heapId);
     case NAME_ENTRY_FRIEND:
-        return GFL_StrBufClone(work->name, heapId);
+        return GFL_StringBufClone(work->name, heapId);
     case NAME_ENTRY_GREETING:
-        return GFL_StrBufClone(work->name, heapId);
+        return GFL_StringBufClone(work->name, heapId);
     case NAME_ENTRY_THANKS:
-        return GFL_StrBufClone(work->name, heapId);
+        return GFL_StringBufClone(work->name, heapId);
     case NAME_ENTRY_HAPPY_MESSAGE:
-        return GFL_StrBufClone(work->name, heapId);
+        return GFL_StringBufClone(work->name, heapId);
     case NAME_ENTRY_PASSERBY_MESSAGE:
     case NAME_ENTRY_TRAINER_MESSAGE:
-        return GFL_StrBufClone(work->name, heapId);
+        return GFL_StringBufClone(work->name, heapId);
     case NAME_ENTRY_PLASMA_PASSWORD:
-        return GFL_StrBufClone(work->name, heapId);
+        return GFL_StringBufClone(work->name, heapId);
     default:
         return NULL;
     }
@@ -3161,42 +3162,42 @@ static void NameEntry_CheckChanged(NameEntryWork *work) {
     int i;
 
     work->param->canceled = FALSE;
-    previous = GFL_StrBufClone(work->param->name, HEAPID_NAME_INPUT);
+    previous = GFL_StringBufClone(work->param->name, HEAPID_NAME_INPUT);
     NameBox_GetString(&work->box, work->param->name);
     if (work->param->mode == NAME_ENTRY_GAME_SYNC_ID) {
         NameEntry_UpperCaseName(work->param->name);
     }
-    if (GFL_StrBufCmp(previous, work->param->name)) {
+    if (GFL_StringBufCmp(previous, work->param->name)) {
         work->param->canceled = TRUE;
     }
     if (!NameBox_HasVisibleChar(&work->box)) {
-        GFL_StrBufCopy(work->param->name, previous);
+        GFL_StringBufCopy(work->param->name, previous);
         work->param->canceled = TRUE;
     }
-    GFL_StrBufFree(previous);
+    GFL_StringBufFree(previous);
 
     if (work->usesPresetNames == TRUE && work->presetNameFilled) {
-        preset = GFL_StrBufCreate(9, HEAPID_NAME_INPUT);
+        preset = GFL_StringBufCreate(9, HEAPID_NAME_INPUT);
         for (i = PRESET_NAME_GREETING; i <= PRESET_NAME_CGEAR; i++) {
             switch (i) {
             case PRESET_NAME_GREETING:
-                GFL_StrBufLoadString(preset, TrainerGameInfo_GetGreeting(work->param->gameInfo));
+                GFL_StringBufLoadString(preset, TrainerGameInfo_GetGreeting(work->param->gameInfo));
                 break;
             case PRESET_NAME_THANKS:
-                GFL_StrBufLoadString(preset, TrainerGameInfo_GetThanks(work->param->gameInfo));
+                GFL_StringBufLoadString(preset, TrainerGameInfo_GetThanks(work->param->gameInfo));
                 break;
             case PRESET_NAME_CGEAR:
-                GFL_StrBufLoadString(preset, CGearName_Get(work->param->presetNameSave));
+                GFL_StringBufLoadString(preset, CGearName_Get(work->param->presetNameSave));
                 break;
             }
-            if (GFL_StrBufCmp(preset, work->param->name)) {
+            if (GFL_StringBufCmp(preset, work->param->name)) {
                 work->param->presetIndex = i + 1;
                 break;
             }
         }
-        GFL_StrBufFree(preset);
+        GFL_StringBufFree(preset);
     }
-    if (GFL_StrBufGetCharCount(work->param->name) == 0 && work->param->mode != NAME_ENTRY_PLAYER &&
+    if (GFL_StringBufGetCharCount(work->param->name) == 0 && work->param->mode != NAME_ENTRY_PLAYER &&
         work->param->mode != NAME_ENTRY_RIVAL) {
         work->param->canceled = TRUE;
     }
@@ -3228,13 +3229,13 @@ static void NameEntry_UpperCaseName(StrBuf *name) {
     u16 chars[12];
     int i;
 
-    GFL_StrBufStoreString(name, chars, 11);
+    GFL_StringBufStoreString(name, chars, 11);
     i = 0;
-    while (chars[i] != GFL_StrBufGetTerminator()) {
-        chars[i] = GFL_StrCharToUpperCase(chars[i]);
+    while (chars[i] != GFL_StringBufGetTerminator()) {
+        chars[i] = GFL_StringCharToUpperCase(chars[i]);
         i++;
     }
-    GFL_StrBufLoadString(name, chars);
+    GFL_StringBufLoadString(name, chars);
 }
 
 static void NameEntryTask_Init(NameEntryTask *task, NameEntryWork *work, NameEntryTaskFunction func) {
@@ -3325,7 +3326,7 @@ static void NameEntryTask_Talk(NameEntryTask *task, u32 *state, NameEntryWork *w
 
     switch (*state) {
     case TALK_SEQUENCE_PRINT:
-        GFL_TCBExMgrUpdate(talk->tcbManager);
+        GFL_TCBExManagerUpdate(talk->tcbManager);
         switch (PrintStream_GetState(talk->stream)) {
         case PRINT_STREAM_RUNNING:
             if ((GCTX_HIDGetHeldKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchHeld()) {
@@ -3395,16 +3396,16 @@ static void NameEntryTask_Input(NameEntryTask *task, u32 *state, NameEntryWork *
     switch (result) {
     case KEY_RESULT_CHAR:
         if (NameBox_AddChar(&work->box, c)) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         } else {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         }
         break;
     case KEY_RESULT_COMPOSE_CHAR:
         if (NameBox_AddComposeChar(&work->box, c, page)) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         } else {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         }
         break;
     case KEY_RESULT_DAKUTEN:
@@ -3413,9 +3414,9 @@ static void NameEntryTask_Input(NameEntryTask *task, u32 *state, NameEntryWork *
             success = FALSE;
         }
         if (success) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         } else {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         }
         break;
     case KEY_RESULT_HANDAKUTEN:
@@ -3424,23 +3425,23 @@ static void NameEntryTask_Input(NameEntryTask *task, u32 *state, NameEntryWork *
             success = FALSE;
         }
         if (success) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         } else {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         }
         break;
     case KEY_RESULT_CYCLE:
         if (NameBox_CycleLast(&work->box)) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         } else {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         }
         break;
     case KEY_RESULT_BACKSPACE:
         if (NameBox_DeleteChar(&work->box)) {
-            GFL_SndSEPlay(SEQ_SE_CANCEL3);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL3);
         } else {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         }
         break;
     case KEY_RESULT_CLEAR_COMPOSE:
@@ -3452,7 +3453,7 @@ static void NameEntryTask_Input(NameEntryTask *task, u32 *state, NameEntryWork *
     case KEY_RESULT_OK:
         if (NameBox_GetComposeLength(&work->box) == 0) {
             if (!NameEntry_IsNameAcceptable(work)) {
-                GFL_SndSEPlay(SEQ_SE_BEEP);
+                GFL_SoundSEPlay(SEQ_SE_BEEP);
                 if (work->param->mode == NAME_ENTRY_PLAYER || work->param->mode == NAME_ENTRY_RIVAL) {
                     NameEntryMessage_Print(&work->message, NameInput_Text_PleaseEnterName);
                 } else {
@@ -3462,24 +3463,24 @@ static void NameEntryTask_Input(NameEntryTask *task, u32 *state, NameEntryWork *
                 break;
             }
             if (work->param->mode == NAME_ENTRY_GAME_SYNC_ID && !NameEntry_IsGameSyncIdValid(work)) {
-                GFL_SndSEPlay(SEQ_SE_BEEP);
+                GFL_SoundSEPlay(SEQ_SE_BEEP);
                 NameEntryMessage_Print(&work->message, NameInput_Text_GameSyncIdWrong);
                 work->messagePending = TRUE;
                 break;
             }
             if (!(work->param->skipChecks & NAME_ENTRY_SKIP_PROFANITY_CHECK) &&
                 ProfWord_Check(work->profWord, work->box.text, HEAPID_NAME_INPUT)) {
-                GFL_SndSEPlay(SEQ_SE_BEEP);
+                GFL_SoundSEPlay(SEQ_SE_BEEP);
                 break;
             }
             if (!(work->param->skipChecks & NAME_ENTRY_SKIP_DIGIT_LIMIT) &&
                 ProfWord_HasManyDigits(work->box.text, work->box.length, HEAPID_NAME_INPUT)) {
-                GFL_SndSEPlay(SEQ_SE_BEEP);
+                GFL_SoundSEPlay(SEQ_SE_BEEP);
                 NameEntryMessage_Print(&work->message, NameInput_Text_NumbersMayContainOnly);
                 work->messagePending = TRUE;
                 break;
             }
-            GFL_SndSEPlay(SEQ_SE_DECIDE2);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE2);
             NameEntry_CheckChanged(work);
             if (work->param->mode == NAME_ENTRY_POKEMON && work->param->boxMessage != NULL) {
                 NameEntryTalk_Start(&work->talk, &work->message, work->param, HEAPID_NAME_INPUT);
@@ -3489,7 +3490,7 @@ static void NameEntryTask_Input(NameEntryTask *task, u32 *state, NameEntryWork *
             }
         } else {
             NameBox_CommitCompose(&work->box);
-            GFL_SndSEPlay(SEQ_SE_DECIDE2);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE2);
         }
         break;
     case KEY_RESULT_NONE:
@@ -3497,10 +3498,10 @@ static void NameEntryTask_Input(NameEntryTask *task, u32 *state, NameEntryWork *
             name = NameEntry_GetPresetName(work, work->param->mode, HEAPID_NAME_INPUT);
             NameBox_Clear(&work->box);
             if (name != NULL) {
-                NameBox_SetString(&work->box, GFL_StrBufGetStringPtr(name));
-                GFL_StrBufFree(name);
+                NameBox_SetString(&work->box, GFL_StringBufGetStringPtr(name));
+                GFL_StringBufFree(name);
             }
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         }
         if (work->usesPresetNames == TRUE) {
             which = NameEntryObjs_UpdateSelectors(&work->objs);
@@ -3509,19 +3510,19 @@ static void NameEntryTask_Input(NameEntryTask *task, u32 *state, NameEntryWork *
                 NameBox_Clear(&work->box);
                 if (name != NULL) {
                     work->presetNameFilled = TRUE;
-                    NameBox_SetString(&work->box, GFL_StrBufGetStringPtr(name));
-                    GFL_StrBufFree(name);
+                    NameBox_SetString(&work->box, GFL_StringBufGetStringPtr(name));
+                    GFL_StringBufFree(name);
                 }
-                GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             }
         }
         break;
     case KEY_RESULT_SPACE:
         NameBox_CommitCompose(&work->box);
         if (NameBox_AddChar(&work->box, c)) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         } else {
-            GFL_SndSEPlay(SEQ_SE_BEEP);
+            GFL_SoundSEPlay(SEQ_SE_BEEP);
         }
         break;
     }
@@ -3561,11 +3562,11 @@ static void NameEntryTask_SaveKeyboardType(NameEntryTask *task, u32 *state, Name
 static void NameEntryTask_PauseSave(NameEntryTask *task, u32 *state, NameEntryWork *work) {
     switch (*state) {
     case PAUSE_SEQUENCE_START:
-        SaveControlIntr_Pause(work->param->saveTask);
+        SaveControlInterrupt_Pause(work->param->saveTask);
         *state = PAUSE_SEQUENCE_WAIT;
         break;
     case PAUSE_SEQUENCE_WAIT:
-        if (SaveControlIntr_IsPausedOrDone(work->param->saveTask) == TRUE) {
+        if (SaveControlInterrupt_IsPausedOrDone(work->param->saveTask) == TRUE) {
             NameEntryTask_Finish(task);
         }
         break;

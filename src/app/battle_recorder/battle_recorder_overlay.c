@@ -17,52 +17,55 @@ enum {
 };
 
 // The key that a body is encrypted with, of its CRC
-#define BATTLE_REC_KEY(body) ((body)->crc + (((body)->crc ^ 0xffff) << 16))
+#define BATTLE_RECORD_KEY(body) ((body)->crc + (((body)->crc ^ 0xffff) << 16))
 
-u32 BattleRecordOv_SaveVideo(GameData *gameData, u32 slot, BOOL secure, u16 *seq, u16 *saveSeq, HeapID heapId) {
+u32 BattleRecordOv_SaveVideo(GameData *gameData, u32 slot, BOOL secure, u16 *seq, u16 *saveSequence, HeapID heapId) {
     switch (*seq) {
     case SAVE_STEP_PREPARE:
         if (secure == TRUE) {
-            gBattleRecVideo->header.secure = secure;
-            gBattleRecVideo->header.magic = BATTLE_REC_MAGIC;
-            gBattleRecVideo->header.crc = getCRC16(&gBattleRecVideo->header, BATTLE_REC_HEADER_CRC_SIZE);
+            gBattleRecordVideo->header.secure = secure;
+            gBattleRecordVideo->header.magic = BATTLE_RECORD_MAGIC;
+            gBattleRecordVideo->header.crc = getCRC16(&gBattleRecordVideo->header, BATTLE_RECORD_HEADER_CRC_SIZE);
         }
-        decryptVSPlayer(&gBattleRecVideo->body, BATTLE_REC_BODY_CRC_SIZE, BATTLE_REC_KEY(&gBattleRecVideo->body));
+        decryptVSPlayer(&gBattleRecordVideo->body, BATTLE_RECORD_BODY_CRC_SIZE,
+                        BATTLE_RECORD_KEY(&gBattleRecordVideo->body));
         (*seq)++;
         break;
     case SAVE_STEP_WRITE:
-        return BattleRec_SaveSlot(gameData, gBattleRecVideo, slot, saveSeq, heapId);
+        return BattleRecord_SaveSlot(gameData, gBattleRecordVideo, slot, saveSequence, heapId);
     }
     return 0;
 }
 
 void BattleRecordOv_EncryptBody(SaveControl *save) {
-    decryptVSPlayer(&gBattleRecVideo->body, BATTLE_REC_BODY_CRC_SIZE, BATTLE_REC_KEY(&gBattleRecVideo->body));
+    decryptVSPlayer(&gBattleRecordVideo->body, BATTLE_RECORD_BODY_CRC_SIZE,
+                    BATTLE_RECORD_KEY(&gBattleRecordVideo->body));
 }
 
-u32 BattleRecordOv_SaveDataNumber(GameData *gameData, u64 dataNumber, u16 *seq, u16 *saveSeq, HeapID heapId) {
+u32 BattleRecordOv_SaveDataNumber(GameData *gameData, u64 dataNumber, u16 *seq, u16 *saveSequence, HeapID heapId) {
     switch (*seq) {
     case SAVE_STEP_PREPARE:
-        gBattleRecVideo->header.dataNumber = dataNumber;
+        gBattleRecordVideo->header.dataNumber = dataNumber;
         (*seq)++;
         break;
     case SAVE_STEP_WRITE:
-        return BattleRec_SaveSlot(gameData, gBattleRecVideo, 0, saveSeq, heapId);
+        return BattleRecord_SaveSlot(gameData, gBattleRecordVideo, 0, saveSequence, heapId);
     }
     return 0;
 }
 
-u32 BattleRecordOv_SaveSecureVideo(GameData *gameData, u32 slot, u16 *seq, u16 *saveSeq, HeapID heapId) {
+u32 BattleRecordOv_SaveSecureVideo(GameData *gameData, u32 slot, u16 *seq, u16 *saveSequence, HeapID heapId) {
     switch (*seq) {
     case SAVE_STEP_PREPARE:
-        gBattleRecVideo->header.secure = TRUE;
-        gBattleRecVideo->header.magic = BATTLE_REC_MAGIC;
-        gBattleRecVideo->header.crc = getCRC16(&gBattleRecVideo->header, BATTLE_REC_HEADER_CRC_SIZE);
-        decryptVSPlayer(&gBattleRecVideo->body, BATTLE_REC_BODY_CRC_SIZE, BATTLE_REC_KEY(&gBattleRecVideo->body));
+        gBattleRecordVideo->header.secure = TRUE;
+        gBattleRecordVideo->header.magic = BATTLE_RECORD_MAGIC;
+        gBattleRecordVideo->header.crc = getCRC16(&gBattleRecordVideo->header, BATTLE_RECORD_HEADER_CRC_SIZE);
+        decryptVSPlayer(&gBattleRecordVideo->body, BATTLE_RECORD_BODY_CRC_SIZE,
+                        BATTLE_RECORD_KEY(&gBattleRecordVideo->body));
         (*seq)++;
         break;
     case SAVE_STEP_WRITE:
-        return BattleRec_SaveSlot(gameData, gBattleRecVideo, slot, saveSeq, heapId);
+        return BattleRecord_SaveSlot(gameData, gBattleRecordVideo, slot, saveSequence, heapId);
     }
     return 0;
 }
@@ -86,5 +89,5 @@ u32 BattleRecordOv_DeleteVideoMain(GameData *gameData, u32 block) {
 }
 
 BattleRecVideo *BattleRecordOv_GetVideo(void) {
-    return gBattleRecVideo;
+    return gBattleRecordVideo;
 }

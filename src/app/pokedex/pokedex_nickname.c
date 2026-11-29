@@ -105,8 +105,9 @@ static const TouchRect sPokedexNicknameButtonRects[3] = {
     { 80, 128, 0, 255 },
     { TOUCH_RECT_END, 0, 0, 0 },
 };
-static const BtlvInputButtonSet sPokedexNicknameButtonSet = { sPokedexNicknameButtonRects, sPokedexNicknameButtonFlags,
-                                                              sPokedexNicknameButtonFlashRows };
+static const BattleViewInputButtonSet sPokedexNicknameButtonSet = { sPokedexNicknameButtonRects,
+                                                                    sPokedexNicknameButtonFlags,
+                                                                    sPokedexNicknameButtonFlashRows };
 
 static const BtlvInputKeyStop sPokedexNicknameKeyStops[2] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, 1 },
@@ -135,27 +136,28 @@ PokedexNickname *PokedexNickname_Create(HeapID heapId, PartyPkm *pkm, StrBuf *bo
     nickname->step = STEP_IDLE;
     nickname->answer = POKEDEX_NICKNAME_UNANSWERED;
     nickname->timer = 0;
-    nickname->isNPokemon = PokeParty_GetParam(pkm, PKM_PARAM_N_POKEMON, NULL);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 0x120, 0x20, nickname->heapId);
+    nickname->isNPokemon = PokemonParty_GetParam(pkm, PKM_PARAM_N_POKEMON, NULL);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x120, 0x20, nickname->heapId);
 
     wordSet = GFL_WordSetSystemCreateDefault(nickname->heapId);
-    setPartyPokemonSpeciesNameToStrbuf(wordSet, 0, nickname->pkm);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL, nickname->heapId);
-    template = GFL_MsgDataLoadStrbufNew(msgData, PokedexDetail_Text_GiveNicknameCaught + nickname->isNPokemon);
-    nickname->message = GFL_StrBufCreate(0x60, nickname->heapId);
-    GFL_WordSetFormatStrbuf(wordSet, nickname->message, template);
-    GFL_StrBufFree(template);
-    GFL_MsgDataFree(msgData);
+    setPartyPokemonSpeciesNameToStringBuffer(wordSet, 0, nickname->pkm);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL, nickname->heapId);
+    template =
+        GFL_MessageDataLoadStringBufferNew(msgData, PokedexDetail_Text_GiveNicknameCaught + nickname->isNPokemon);
+    nickname->message = GFL_StringBufCreate(0x60, nickname->heapId);
+    GFL_WordSetFormatStringBuffer(wordSet, nickname->message, template);
+    GFL_StringBufFree(template);
+    GFL_MessageDataFree(msgData);
     GFL_WordSetSystemFree(wordSet);
 
-    nickname->blankWindow = BmpWin_CreateDynamic(BG_TEXT, 0, 0, 1, 1, PALETTE_FONT, FALSE);
-    GFL_BitmapFill(BmpWin_GetBitmap(nickname->blankWindow), 0);
-    BmpWin_FlushChar(nickname->blankWindow);
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(nickname->blankWindow));
-    nickname->tcbManager = GFL_TCBExMgrCreate(nickname->heapId, nickname->heapId, 1, 0);
+    nickname->blankWindow = BmpWindow_CreateDynamic(BG_TEXT, 0, 0, 1, 1, PALETTE_FONT, FALSE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(nickname->blankWindow), 0);
+    BmpWindow_FlushChar(nickname->blankWindow);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(nickname->blankWindow));
+    nickname->tcbManager = GFL_TCBExManagerCreate(nickname->heapId, nickname->heapId, 1, 0);
 
-    nickname->messageWindow = BmpWin_CreateDynamic(BG_TEXT, 1, 19, 30, 4, PALETTE_FONT, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(nickname->messageWindow), COLOR_BACKGROUND);
+    nickname->messageWindow = BmpWindow_CreateDynamic(BG_TEXT, 1, 19, 30, 4, PALETTE_FONT, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(nickname->messageWindow), COLOR_BACKGROUND);
     GFL_TextRndUpdateColorIndexLUT(COLOR_LETTER, COLOR_SHADOW, COLOR_BACKGROUND);
     nickname->stream =
         PrintStream_Create(nickname->messageWindow, 0, 0, nickname->message, nickname->font, TextSpeed_GetCurrentWait(),
@@ -175,11 +177,11 @@ void PokedexNickname_Free(PokedexNickname *nickname) {
     PokedexNickname_FreeInput(nickname);
     GFL_TCBRemove(nickname->vblankTask);
     PrintStream_Delete(nickname->stream);
-    GFL_BGSysFreeCharMemory(BG_TEXT, CHAR_POS(nickname->frameChars), CHAR_SIZE(nickname->frameChars));
-    BmpWin_Free(nickname->messageWindow);
-    GFL_StrBufFree(nickname->message);
-    GFL_TCBExMgrFree(nickname->tcbManager);
-    BmpWin_Free(nickname->blankWindow);
+    GFL_BGSystemFreeCharMemory(BG_TEXT, CHAR_POSITION(nickname->frameChars), CHAR_SIZE(nickname->frameChars));
+    BmpWindow_Free(nickname->messageWindow);
+    GFL_StringBufFree(nickname->message);
+    GFL_TCBExManagerFree(nickname->tcbManager);
+    BmpWindow_Free(nickname->blankWindow);
     GFL_HeapFree(nickname);
 }
 
@@ -193,7 +195,7 @@ BOOL PokedexNickname_Update(PokedexNickname *nickname) {
     case STEP_IDLE:
         break;
     case STEP_ASK:
-        GFL_TCBExMgrUpdate(nickname->tcbManager);
+        GFL_TCBExManagerUpdate(nickname->tcbManager);
         state = PrintStream_GetState(nickname->stream);
         if (state == PRINT_STREAM_DONE) {
             nickname->step = STEP_ANSWER;
@@ -229,7 +231,7 @@ BOOL PokedexNickname_Update(PokedexNickname *nickname) {
             }
             if (pressed) {
                 PrintStream_Continue(nickname->stream);
-                GFL_SndSEPlay(SEQ_SE_MESSAGE);
+                GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             }
             break;
         }
@@ -243,14 +245,14 @@ BOOL PokedexNickname_Update(PokedexNickname *nickname) {
                 nickname->step = STEP_DONE;
                 break;
             }
-            GFL_BitmapFill(BmpWin_GetBitmap(nickname->messageWindow), COLOR_BACKGROUND);
+            GFL_BitmapFill(BmpWindow_GetBitmap(nickname->messageWindow), COLOR_BACKGROUND);
             PrintStream_Delete(nickname->stream);
-            GFL_StrBufFree(nickname->message);
+            GFL_StringBufFree(nickname->message);
             wordSet = GFL_WordSetSystemCreateDefault(nickname->heapId);
-            loadPokemonNicknameToStrbuf(wordSet, 0, nickname->pkm);
+            loadPokemonNicknameToStringBuffer(wordSet, 0, nickname->pkm);
             loadBoxNameForDisplay(wordSet, 1, nickname->boxes, nickname->box);
-            nickname->message = GFL_StrBufCreate(0x60, nickname->heapId);
-            GFL_WordSetFormatStrbuf(wordSet, nickname->message, nickname->boxMessage);
+            nickname->message = GFL_StringBufCreate(0x60, nickname->heapId);
+            GFL_WordSetFormatStringBuffer(wordSet, nickname->message, nickname->boxMessage);
             GFL_WordSetSystemFree(wordSet);
             nickname->stream = PrintStream_Create(nickname->messageWindow, 0, 0, nickname->message, nickname->font,
                                                   TextSpeed_GetCurrentWait(), nickname->tcbManager, 2, nickname->heapId,
@@ -261,7 +263,7 @@ BOOL PokedexNickname_Update(PokedexNickname *nickname) {
         }
         break;
     case STEP_BOX_MESSAGE:
-        GFL_TCBExMgrUpdate(nickname->tcbManager);
+        GFL_TCBExManagerUpdate(nickname->tcbManager);
         state = PrintStream_GetState(nickname->stream);
         if (state == PRINT_STREAM_DONE) {
             nickname->step = STEP_BOX_MESSAGE_WAIT;
@@ -292,7 +294,7 @@ BOOL PokedexNickname_Update(PokedexNickname *nickname) {
             }
             if (pressed) {
                 PrintStream_Continue(nickname->stream);
-                GFL_SndSEPlay(SEQ_SE_MESSAGE);
+                GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             }
             break;
         }
@@ -315,11 +317,11 @@ void PokedexNickname_Start(PokedexNickname *nickname) {
     if (nickname->step == STEP_IDLE) {
         BmpWin *window;
 
-        BmpWin_DrawFrame(nickname->messageWindow, 1, CHAR_POS(nickname->frameChars), PALETTE_FRAME);
+        BmpWindow_DrawFrame(nickname->messageWindow, 1, CHAR_POSITION(nickname->frameChars), PALETTE_FRAME);
         window = nickname->messageWindow;
-        BmpWin_FlushChar(window);
-        BmpWin_FlushMap(window);
-        GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
+        BmpWindow_FlushChar(window);
+        BmpWindow_FlushMap(window);
+        GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
         nickname->step = STEP_ASK;
     }
 }
@@ -342,13 +344,13 @@ static void PokedexNickname_InitInput(PokedexNickname *nickname) {
     PaletteFade_SetTransferAll(nickname->paletteFade, TRUE);
     PaletteFade_AllocBuffer(nickname->paletteFade, 1, 0x1e0, nickname->heapId);
     PaletteFade_AllocBuffer(nickname->paletteFade, 3, 0x1e0, nickname->heapId);
-    nickname->input = BtlvInput_CreateSimple(nickname->gameData, 0, nickname->paletteFade, nickname->font,
-                                             &nickname->keyCursorFlag, nickname->heapId);
+    nickname->input = BattleViewInput_CreateSimple(nickname->gameData, 0, nickname->paletteFade, nickname->font,
+                                                   &nickname->keyCursorFlag, nickname->heapId);
     nickname->inputStep = INPUT_IDLE;
 }
 
 static void PokedexNickname_FreeInput(PokedexNickname *nickname) {
-    BtlvInput_Delete(nickname->input);
+    BattleViewInput_Delete(nickname->input);
     PaletteFade_FreeBuffer(nickname->paletteFade, 1);
     PaletteFade_FreeBuffer(nickname->paletteFade, 3);
     PaletteFade_Free(nickname->paletteFade);
@@ -371,7 +373,7 @@ static void PokedexNickname_UpdateInput(PokedexNickname *nickname) {
             GCTX_HIDSetUsingTouch(TRUE);
         }
         if (pressed) {
-            GFL_SndSEPlay(SEQ_SE_MESSAGE);
+            GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             nickname->answer = POKEDEX_NICKNAME_NUMBER;
             nickname->inputStep = INPUT_ANSWERED;
         }
@@ -379,24 +381,24 @@ static void PokedexNickname_UpdateInput(PokedexNickname *nickname) {
     }
     case INPUT_SHOW: {
         MsgData *msgData;
-        BtlvInputYesNoParam param;
+        BattleViewInputYesNoParam param;
         nickname->keyCursorFlag = GCTX_HIDIsUsingTouch() ? FALSE : TRUE;
-        msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_YES_NO, nickname->heapId);
-        param.strs[0] = GFL_MsgDataLoadStrbufNew(msgData, YesNo_Text_Yes);
-        param.strs[1] = GFL_MsgDataLoadStrbufNew(msgData, YesNo_Text_No);
+        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_YES_NO, nickname->heapId);
+        param.strs[0] = GFL_MessageDataLoadStringBufferNew(msgData, YesNo_Text_Yes);
+        param.strs[1] = GFL_MessageDataLoadStringBufferNew(msgData, YesNo_Text_No);
         param.canCancel = TRUE;
-        BtlvInput_SetScreen(nickname->input, BTLV_INPUT_SCREEN_YES_NO, &param);
-        GFL_StrBufFree(param.strs[0]);
-        GFL_StrBufFree(param.strs[1]);
-        GFL_MsgDataFree(msgData);
+        BattleViewInput_SetScreen(nickname->input, BATTLE_VIEW_INPUT_SCREEN_YES_NUMBER, &param);
+        GFL_StringBufFree(param.strs[0]);
+        GFL_StringBufFree(param.strs[1]);
+        GFL_MessageDataFree(msgData);
         nickname->inputStep = INPUT_ASK;
         break;
     }
     case INPUT_ASK: {
-        s32 button = BtlvInput_CheckInput(nickname->input, &sPokedexNicknameButtonSet, sPokedexNicknameKeyStops);
+        s32 button = BattleViewInput_CheckInput(nickname->input, &sPokedexNicknameButtonSet, sPokedexNicknameKeyStops);
 
         if (button != -1) {
-            BtlvInput_SetScreen(nickname->input, BTLV_INPUT_SCREEN_STANDBY, NULL);
+            BattleViewInput_SetScreen(nickname->input, BATTLE_VIEW_INPUT_SCREEN_STANDBY, NULL);
             nickname->inputStep = INPUT_ANSWERED;
             if (button == 0) {
                 nickname->answer = POKEDEX_NICKNAME_YES;
@@ -410,5 +412,5 @@ static void PokedexNickname_UpdateInput(PokedexNickname *nickname) {
     case INPUT_ANSWERED:
         break;
     }
-    BtlvInput_Update(nickname->input);
+    BattleViewInput_Update(nickname->input);
 }

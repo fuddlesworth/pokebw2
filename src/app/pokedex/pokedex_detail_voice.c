@@ -76,7 +76,7 @@ enum {
     RESOURCE_SUB_CHARS,
     RESOURCE_SUB_PALETTE,
     RESOURCE_SUB_CELL_ANIMS,
-    RES_COUNT,
+    RESOURCE_COUNT,
 };
 
 // The four digits of the time the cry has played, its point and its unit, and an animated icon on the top screen
@@ -154,7 +154,7 @@ typedef struct {
     u32 bgChars;
     PokedexDetailBackground *backgroundMain;
     PokedexDetailBackground *backgroundSub;
-    u32 resources[RES_COUNT];
+    u32 resources[RESOURCE_COUNT];
     CellActor *actors[ACTOR_COUNT];
     int bgm;
     TCB *vblankTcb;
@@ -254,13 +254,19 @@ const PokedexDetailProcFuncs POKEDEX_DETAIL_VOICE_PROC_FUNCS = {
 };
 
 static const ActorData sPokedexDetailVoiceActors[ACTOR_COUNT] = {
-    { 200, 120, 28, 0, 1, RESOURCE_MAIN_CHARS, RESOURCE_MAIN_PALETTE, RESOURCE_MAIN_CELL_ANIMS, CLACT_SURFACE_MAIN },
-    { 208, 120, 28, 0, 1, RESOURCE_MAIN_CHARS, RESOURCE_MAIN_PALETTE, RESOURCE_MAIN_CELL_ANIMS, CLACT_SURFACE_MAIN },
-    { 224, 120, 28, 0, 1, RESOURCE_MAIN_CHARS, RESOURCE_MAIN_PALETTE, RESOURCE_MAIN_CELL_ANIMS, CLACT_SURFACE_MAIN },
-    { 232, 120, 28, 0, 1, RESOURCE_MAIN_CHARS, RESOURCE_MAIN_PALETTE, RESOURCE_MAIN_CELL_ANIMS, CLACT_SURFACE_MAIN },
-    { 216, 120, 29, 0, 1, RESOURCE_MAIN_CHARS, RESOURCE_MAIN_PALETTE, RESOURCE_MAIN_CELL_ANIMS, CLACT_SURFACE_MAIN },
-    { 240, 120, 30, 0, 1, RESOURCE_MAIN_CHARS, RESOURCE_MAIN_PALETTE, RESOURCE_MAIN_CELL_ANIMS, CLACT_SURFACE_MAIN },
-    { 128, 96, 0, 0, 3, RESOURCE_SUB_CHARS, RESOURCE_SUB_PALETTE, RESOURCE_SUB_CELL_ANIMS, CLACT_SURFACE_SUB },
+    { 200, 120, 28, 0, 1, RESOURCE_MAIN_CHARS, RESOURCE_MAIN_PALETTE, RESOURCE_MAIN_CELL_ANIMS,
+      CELL_ACTOR_SURFACE_MAIN },
+    { 208, 120, 28, 0, 1, RESOURCE_MAIN_CHARS, RESOURCE_MAIN_PALETTE, RESOURCE_MAIN_CELL_ANIMS,
+      CELL_ACTOR_SURFACE_MAIN },
+    { 224, 120, 28, 0, 1, RESOURCE_MAIN_CHARS, RESOURCE_MAIN_PALETTE, RESOURCE_MAIN_CELL_ANIMS,
+      CELL_ACTOR_SURFACE_MAIN },
+    { 232, 120, 28, 0, 1, RESOURCE_MAIN_CHARS, RESOURCE_MAIN_PALETTE, RESOURCE_MAIN_CELL_ANIMS,
+      CELL_ACTOR_SURFACE_MAIN },
+    { 216, 120, 29, 0, 1, RESOURCE_MAIN_CHARS, RESOURCE_MAIN_PALETTE, RESOURCE_MAIN_CELL_ANIMS,
+      CELL_ACTOR_SURFACE_MAIN },
+    { 240, 120, 30, 0, 1, RESOURCE_MAIN_CHARS, RESOURCE_MAIN_PALETTE, RESOURCE_MAIN_CELL_ANIMS,
+      CELL_ACTOR_SURFACE_MAIN },
+    { 128, 96, 0, 0, 3, RESOURCE_SUB_CHARS, RESOURCE_SUB_PALETTE, RESOURCE_SUB_CELL_ANIMS, CELL_ACTOR_SURFACE_SUB },
 };
 
 const PokedexDetailVoiceUnkData POKEDEX_DETAIL_VOICE_UNK_DATA = {
@@ -320,8 +326,8 @@ static BOOL PokedexDetailVoice_Exit(PokedexDetailProcSystem *sys, int *seq, void
     PokedexDetailVoiceWork *wk = work;
     u8 i;
 
-    if (PokeVoice_IsPlayingAny()) {
-        PokeVoice_ReleaseAll();
+    if (PokemonVoice_IsPlayingAny()) {
+        PokemonVoice_ReleaseAll();
     }
     PokedexDetailVoice_FreeWave(param, wk, common);
     PokedexDetailBackground_Free(wk->backgroundSub);
@@ -360,19 +366,19 @@ static BOOL PokedexDetailVoice_Main(PokedexDetailProcSystem *sys, int *seq, void
         *seq = VOICE_SEQUENCE_FADE_IN;
         for (bg = 0; bg <= 7; bg++) {
             if (bg != 1 && bg != 5) {
-                GFL_BGSysMoveBG(bg, BG_MOVE_SET_X, 0);
-                GFL_BGSysMoveBG(bg, BG_MOVE_SET_Y, 0);
-                GFL_BGSysClearBG(bg);
+                GFL_BGSystemMoveBG(bg, BG_MOVE_SET_X, 0);
+                GFL_BGSystemMoveBG(bg, BG_MOVE_SET_Y, 0);
+                GFL_BGSystemClearBG(bg);
             }
         }
-        GFL_BGSysSetBGPriority(2, 1);
-        GFL_BGSysSetBGPriority(WAVE_BG, 2);
-        GFL_BGSysSetBGPriority(0, 3);
-        GFL_BGSysSetBGPriority(6, 1);
-        GFL_BGSysSetBGPriority(4, 3);
+        GFL_BGSystemSetBGPriority(2, 1);
+        GFL_BGSystemSetBGPriority(WAVE_BG, 2);
+        GFL_BGSystemSetBGPriority(0, 3);
+        GFL_BGSystemSetBGPriority(6, 1);
+        GFL_BGSystemSetBGPriority(4, 3);
         PokedexDetailVoice_CreateActors(param, wk, common);
         PokedexDetailVoice_CreatePokemon(param, wk, common, wk->pokemon);
-        ClActor_SetObjMode(wk->pokemonActors[wk->pokemon], 1);
+        CellActor_SetObjMode(wk->pokemonActors[wk->pokemon], 1);
         PokedexDetailVoice_CreateName(param, wk, common);
         PokedexDetailVoice_PrintName(param, wk, common);
         PokedexDetailVoice_CreateTime(param, wk, common);
@@ -569,9 +575,9 @@ static void PokedexDetailVoice_VBlank(TCB *tcb, void *data) {
     PokedexDetailVoiceWork *wk = data;
 
     if (wk->waveScreenPending) {
-        GFL_BGSysMoveBG(WAVE_BG, BG_MOVE_SET_X, wk->waveScroll - 1);
-        GFL_BGSysMoveBG(WAVE_BG, BG_MOVE_SET_Y, 0);
-        GFL_BGSysLoadScr(WAVE_BG);
+        GFL_BGSystemMoveBG(WAVE_BG, BG_MOVE_SET_X, wk->waveScroll - 1);
+        GFL_BGSystemMoveBG(WAVE_BG, BG_MOVE_SET_Y, 0);
+        GFL_BGSystemLoadScript(WAVE_BG);
         wk->waveScreenPending = FALSE;
     }
     PokedexDetailPaletteFade_VBlank(wk->palFade);
@@ -579,59 +585,61 @@ static void PokedexDetailVoice_VBlank(TCB *tcb, void *data) {
 
 static void PokedexDetailVoice_FadeOutBGM(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *wk,
                                           PokedexDetailCommon *common) {
-    GFL_SndBGMFadeOut(30);
+    GFL_SoundBGMFadeOut(30);
     wk->bgm = BGM_FADING_OUT;
 }
 
 static void PokedexDetailVoice_RestoreBGM(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *wk,
                                           PokedexDetailCommon *common) {
     if (wk->bgm == BGM_PAUSED) {
-        GFL_SndBGMPop();
-        GFL_SndBGMSetPaused(FALSE);
+        GFL_SoundBGMPop();
+        GFL_SoundBGMSetPaused(FALSE);
     }
-    GFL_SndBGMFadeIn(60);
+    GFL_SoundBGMFadeIn(60);
     wk->bgm = BGM_RESTORED;
 }
 
 // Pauses the music once it has faded out
 static void PokedexDetailVoice_UpdateBGM(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *wk,
                                          PokedexDetailCommon *common) {
-    if (wk->bgm == BGM_FADING_OUT && !GFL_SndBGMIsFading()) {
-        GFL_SndBGMSetPaused(TRUE);
-        GFL_SndBGMPush();
+    if (wk->bgm == BGM_FADING_OUT && !GFL_SoundBGMIsFading()) {
+        GFL_SoundBGMSetPaused(TRUE);
+        GFL_SoundBGMPush();
         wk->bgm = BGM_PAUSED;
     }
 }
 
 static void PokedexDetailVoice_CreateActors(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *wk,
                                             PokedexDetailCommon *common) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, param->heapId);
-    ClActorSetup setup;
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, param->heapId);
+    CellActorSetup setup;
     u8 i;
 
-    wk->resources[RESOURCE_MAIN_PALETTE] = ClActSys_LoadPlttRange(arc, 3, CLACT_VRAM_MAIN, 0, 0, 4, param->heapId);
-    wk->resources[RESOURCE_MAIN_CHARS] = ClActSys_LoadChars(arc, 13, FALSE, CLACT_VRAM_MAIN, param->heapId);
-    wk->resources[RESOURCE_MAIN_CELL_ANIMS] = ClActSys_LoadCellAnims(arc, 28, 45, param->heapId);
-    wk->resources[RESOURCE_SUB_PALETTE] = ClActSys_LoadPlttRange(arc, 8, CLACT_VRAM_SUB, 2 * 32, 0, 1, param->heapId);
-    wk->resources[RESOURCE_SUB_CHARS] = ClActSys_LoadChars(arc, 25, FALSE, CLACT_VRAM_SUB, param->heapId);
-    wk->resources[RESOURCE_SUB_CELL_ANIMS] = ClActSys_LoadCellAnims(arc, 31, 48, param->heapId);
+    wk->resources[RESOURCE_MAIN_PALETTE] =
+        CellActorSystem_LoadPlttRange(arc, 3, CELL_ACTOR_VRAM_MAIN, 0, 0, 4, param->heapId);
+    wk->resources[RESOURCE_MAIN_CHARS] = CellActorSystem_LoadChars(arc, 13, FALSE, CELL_ACTOR_VRAM_MAIN, param->heapId);
+    wk->resources[RESOURCE_MAIN_CELL_ANIMS] = CellActorSystem_LoadCellAnims(arc, 28, 45, param->heapId);
+    wk->resources[RESOURCE_SUB_PALETTE] =
+        CellActorSystem_LoadPlttRange(arc, 8, CELL_ACTOR_VRAM_SUB, 2 * 32, 0, 1, param->heapId);
+    wk->resources[RESOURCE_SUB_CHARS] = CellActorSystem_LoadChars(arc, 25, FALSE, CELL_ACTOR_VRAM_SUB, param->heapId);
+    wk->resources[RESOURCE_SUB_CELL_ANIMS] = CellActorSystem_LoadCellAnims(arc, 31, 48, param->heapId);
     GFL_ArcToolFree(arc);
 
     for (i = 0; i < ACTOR_COUNT; i++) {
-        MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+        MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
         setup.x = sPokedexDetailVoiceActors[i].x;
         setup.y = sPokedexDetailVoiceActors[i].y;
         setup.sequence = sPokedexDetailVoiceActors[i].anim;
         setup.priority = sPokedexDetailVoiceActors[i].priority;
         setup.bgPriority = sPokedexDetailVoiceActors[i].bgPriority;
-        wk->actors[i] = ClActor_Create(wk->unit, wk->resources[sPokedexDetailVoiceActors[i].chars],
-                                       wk->resources[sPokedexDetailVoiceActors[i].palette],
-                                       wk->resources[sPokedexDetailVoiceActors[i].cellAnims], &setup,
-                                       sPokedexDetailVoiceActors[i].surface, param->heapId);
-        ClActor_SetVisible(wk->actors[i], TRUE);
-        ClActor_SetObjMode(wk->actors[i], 1);
+        wk->actors[i] = CellActor_Create(wk->unit, wk->resources[sPokedexDetailVoiceActors[i].chars],
+                                         wk->resources[sPokedexDetailVoiceActors[i].palette],
+                                         wk->resources[sPokedexDetailVoiceActors[i].cellAnims], &setup,
+                                         sPokedexDetailVoiceActors[i].surface, param->heapId);
+        CellActor_SetVisible(wk->actors[i], TRUE);
+        CellActor_SetObjMode(wk->actors[i], 1);
     }
-    ClActor_SetAutoAnim(wk->actors[ACTOR_ICON], TRUE);
+    CellActor_SetAutoAnim(wk->actors[ACTOR_ICON], TRUE);
 }
 
 static void PokedexDetailVoice_FreeActors(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *wk,
@@ -639,14 +647,14 @@ static void PokedexDetailVoice_FreeActors(PokedexDetailVoiceParam *param, Pokede
     u8 i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
-        ClActor_Delete(wk->actors[i]);
+        CellActor_Delete(wk->actors[i]);
     }
-    ClActSys_FreePltt(wk->resources[RESOURCE_MAIN_PALETTE]);
-    ClActSys_FreeChars(wk->resources[RESOURCE_MAIN_CHARS]);
-    ClActSys_FreeCellAnims(wk->resources[RESOURCE_MAIN_CELL_ANIMS]);
-    ClActSys_FreePltt(wk->resources[RESOURCE_SUB_PALETTE]);
-    ClActSys_FreeChars(wk->resources[RESOURCE_SUB_CHARS]);
-    ClActSys_FreeCellAnims(wk->resources[RESOURCE_SUB_CELL_ANIMS]);
+    CellActorSystem_FreePltt(wk->resources[RESOURCE_MAIN_PALETTE]);
+    CellActorSystem_FreeChars(wk->resources[RESOURCE_MAIN_CHARS]);
+    CellActorSystem_FreeCellAnims(wk->resources[RESOURCE_MAIN_CELL_ANIMS]);
+    CellActorSystem_FreePltt(wk->resources[RESOURCE_SUB_PALETTE]);
+    CellActorSystem_FreeChars(wk->resources[RESOURCE_SUB_CHARS]);
+    CellActorSystem_FreeCellAnims(wk->resources[RESOURCE_SUB_CELL_ANIMS]);
 }
 
 // Shows the time on the digits' frames, up to 99.99
@@ -667,7 +675,7 @@ static void PokedexDetailVoice_SetTimeDigits(PokedexDetailVoiceParam *param, Pok
     }
     digits[3] = hundredths % 10;
     for (i = 0; i < DIGIT_COUNT; i++) {
-        ClActor_SetAnimFrame(wk->actors[actors[i]], digits[i]);
+        CellActor_SetAnimFrame(wk->actors[actors[i]], digits[i]);
     }
 }
 
@@ -681,25 +689,25 @@ static void PokedexDetailVoice_CreatePokemon(PokedexDetailVoiceParam *param, Pok
     u32 rare;
     u32 form;
     ArcTool *arc;
-    ClActorSetupEx setup;
+    CellActorSetupEx setup;
 
-    PokeDex_GetShownSexRareForm(pokedex, species, &sex, &rare, &form, param->heapId);
+    PokemonDex_GetShownSexRareForm(pokedex, species, &sex, &rare, &form, param->heapId);
     if (species == SPECIES_SPINDA) {
-        personality = PokeDex_GetSpindaPersonality(pokedex, personality);
+        personality = PokemonDex_GetSpindaPersonality(pokedex, personality);
     }
-    arc = MakePokeGraArcHandle(param->heapId);
-    wk->pokemonChars[index] =
-        PokeGra_LoadClActChars(arc, species, form, sex, rare, 0, 0, personality, CLACT_VRAM_SUB, param->heapId);
-    wk->pokemonPalettes[index] =
-        PokeGra_LoadClActPalette(arc, species, form, sex, rare, 0, 0, CLACT_VRAM_SUB, index * 32, param->heapId);
+    arc = MakePokemonGraphicArcHandle(param->heapId);
+    wk->pokemonChars[index] = PokemonGraphic_LoadCellActorChars(arc, species, form, sex, rare, 0, 0, personality,
+                                                                CELL_ACTOR_VRAM_SUB, param->heapId);
+    wk->pokemonPalettes[index] = PokemonGraphic_LoadCellActorPalette(arc, species, form, sex, rare, 0, 0,
+                                                                     CELL_ACTOR_VRAM_SUB, index * 32, param->heapId);
     wk->pokemonCellAnims[index] =
-        PokeGra_LoadClActCellAnims(species, form, sex, rare, 0, 0, 2, CLACT_VRAM_SUB, param->heapId);
+        PokemonGraphic_LoadCellActorCellAnims(species, form, sex, rare, 0, 0, 2, CELL_ACTOR_VRAM_SUB, param->heapId);
     PokedexDetailPaletteFade_LoadPalette(
-        wk->palFade, arc, GetPokemonPaletteDataNo(GetPokemonGraphicsARCID(), species, form, sex, rare, 0, 0),
+        wk->palFade, arc, GetPokemonPaletteDataNumber(GetPokemonGraphicsARCID(), species, form, sex, rare, 0, 0),
         param->heapId, 3, 32, index * 16, 0);
     GFL_ArcToolFree(arc);
 
-    MI_CpuFill8(&setup, 0, sizeof(ClActorSetupEx));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetupEx));
     setup.base.x = 128;
     setup.base.y = 128;
     setup.base.sequence = 0;
@@ -711,36 +719,37 @@ static void PokedexDetailVoice_CreatePokemon(PokedexDetailVoiceParam *param, Pok
     setup.scaleY = FX32_ONE;
     setup.rotation = 0;
     setup.affineMode = 2;
-    wk->pokemonActors[index] = ClActor_CreateEx(wk->unit, wk->pokemonChars[index], wk->pokemonPalettes[index],
-                                                wk->pokemonCellAnims[index], &setup, CLACT_SURFACE_SUB, param->heapId);
-    ClActor_SetObjMode(wk->pokemonActors[index], 0);
+    wk->pokemonActors[index] =
+        CellActor_CreateEx(wk->unit, wk->pokemonChars[index], wk->pokemonPalettes[index], wk->pokemonCellAnims[index],
+                           &setup, CELL_ACTOR_SURFACE_SUB, param->heapId);
+    CellActor_SetObjMode(wk->pokemonActors[index], 0);
     wk->stretch = STRETCH_NONE;
 }
 
 static void PokedexDetailVoice_FreePokemon(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *wk,
                                            PokedexDetailCommon *common, int index) {
     if (wk->pokemonActors[index] != NULL) {
-        ClActor_Delete(wk->pokemonActors[index]);
+        CellActor_Delete(wk->pokemonActors[index]);
         wk->pokemonActors[index] = NULL;
-        ClActSys_FreePltt(wk->pokemonPalettes[index]);
-        ClActSys_FreeChars(wk->pokemonChars[index]);
-        ClActSys_FreeCellAnims(wk->pokemonCellAnims[index]);
+        CellActorSystem_FreePltt(wk->pokemonPalettes[index]);
+        CellActorSystem_FreeChars(wk->pokemonChars[index]);
+        CellActorSystem_FreeCellAnims(wk->pokemonCellAnims[index]);
     }
 }
 
 // Stretches the Pokémon up by a hundredth a frame to 1.1 times its height, or back down, keeping its feet in place
 static void PokedexDetailVoice_UpdateStretch(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *wk,
                                              PokedexDetailCommon *common) {
-    ClActorPos pos;
-    ClActorScale scale;
+    CellActorPosition pos;
+    CellActorScale scale;
     f32 scaleY;
 
     switch (wk->stretch) {
     case STRETCH_NONE:
         break;
     case STRETCH_GROWING:
-        ClActor_GetSurfacePos(wk->pokemonActors[wk->pokemon], &pos, CLACT_SURFACE_SUB);
-        ClActor_GetScale(wk->pokemonActors[wk->pokemon], &scale);
+        CellActor_GetSurfacePosition(wk->pokemonActors[wk->pokemon], &pos, CELL_ACTOR_SURFACE_SUB);
+        CellActor_GetScale(wk->pokemonActors[wk->pokemon], &scale);
         scaleY = scale.y / (f32)FX32_ONE;
         scaleY += 0.01f;
         if (scaleY >= 1.1f) {
@@ -749,14 +758,14 @@ static void PokedexDetailVoice_UpdateStretch(PokedexDetailVoiceParam *param, Pok
         }
         pos.y = 128 - (int)((scaleY - 1.0f) * 96.0f / 2.0f);
         scale.y = FX32_CONST(scaleY);
-        ClActor_SetSurfacePos(wk->pokemonActors[wk->pokemon], &pos, CLACT_SURFACE_SUB);
-        ClActor_SetScale(wk->pokemonActors[wk->pokemon], &scale);
+        CellActor_SetSurfacePosition(wk->pokemonActors[wk->pokemon], &pos, CELL_ACTOR_SURFACE_SUB);
+        CellActor_SetScale(wk->pokemonActors[wk->pokemon], &scale);
         break;
     case STRETCH_GROWN:
         break;
     case STRETCH_SHRINKING:
-        ClActor_GetSurfacePos(wk->pokemonActors[wk->pokemon], &pos, CLACT_SURFACE_SUB);
-        ClActor_GetScale(wk->pokemonActors[wk->pokemon], &scale);
+        CellActor_GetSurfacePosition(wk->pokemonActors[wk->pokemon], &pos, CELL_ACTOR_SURFACE_SUB);
+        CellActor_GetScale(wk->pokemonActors[wk->pokemon], &scale);
         scaleY = scale.y / (f32)FX32_ONE;
         scaleY -= 0.01f;
         if (scaleY <= 1.0f) {
@@ -767,23 +776,23 @@ static void PokedexDetailVoice_UpdateStretch(PokedexDetailVoiceParam *param, Pok
             pos.y = 128 - (int)((scaleY - 1.0f) * 96.0f / 2.0f);
         }
         scale.y = FX32_CONST(scaleY);
-        ClActor_SetSurfacePos(wk->pokemonActors[wk->pokemon], &pos, CLACT_SURFACE_SUB);
-        ClActor_SetScale(wk->pokemonActors[wk->pokemon], &scale);
+        CellActor_SetSurfacePosition(wk->pokemonActors[wk->pokemon], &pos, CELL_ACTOR_SURFACE_SUB);
+        CellActor_SetScale(wk->pokemonActors[wk->pokemon], &scale);
         break;
     }
 }
 
 static void PokedexDetailVoice_StartStretch(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *wk,
                                             PokedexDetailCommon *common) {
-    ClActorPos pos;
-    ClActorScale scale;
+    CellActorPosition pos;
+    CellActorScale scale;
 
     pos.x = 128;
     pos.y = 128;
     scale.x = FX32_ONE;
     scale.y = FX32_ONE;
-    ClActor_SetSurfacePos(wk->pokemonActors[wk->pokemon], &pos, CLACT_SURFACE_SUB);
-    ClActor_SetScale(wk->pokemonActors[wk->pokemon], &scale);
+    CellActor_SetSurfacePosition(wk->pokemonActors[wk->pokemon], &pos, CELL_ACTOR_SURFACE_SUB);
+    CellActor_SetScale(wk->pokemonActors[wk->pokemon], &scale);
     wk->stretch = STRETCH_GROWING;
 }
 
@@ -797,29 +806,30 @@ static void PokedexDetailVoice_EndStretch(PokedexDetailVoiceParam *param, Pokede
 static void PokedexDetailVoice_CreateName(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *wk,
                                           PokedexDetailCommon *common) {
     GFL_G2DIOLoadNCLR(ARCID_FONT, 5, PALTYPE_SUB_BG, 0, 0, 0x20, param->heapId);
-    wk->nameWindow = BmpWin_CreateDynamic(6, 10, 5, 12, 4, 0, 1);
+    wk->nameWindow = BmpWindow_CreateDynamic(6, 10, 5, 12, 4, 0, 1);
     wk->nameFlushPending = FALSE;
     PokedexDetailVoice_ClearName(param, wk, common);
-    BmpWin_FlushChar(wk->nameWindow);
+    BmpWindow_FlushChar(wk->nameWindow);
 }
 
 static void PokedexDetailVoice_FreeName(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *wk,
                                         PokedexDetailCommon *common) {
     wk->nameFlushPending = FALSE;
     PrintQueue_Clear(wk->printQueue);
-    BmpWin_Free(wk->nameWindow);
+    BmpWindow_Free(wk->nameWindow);
 }
 
 static void PokedexDetailVoice_PrintName(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *wk,
                                          PokedexDetailCommon *common) {
-    StrBuf *name = GFL_MsgDataLoadStrbufNew(g_PMLSpeciesNamesResident, PokedexDetailCommon_GetSpecies(common));
+    StrBuf *name =
+        GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, PokedexDetailCommon_GetSpecies(common));
     u16 width = GFL_FontGetBlockWidth(name, wk->font, 0);
-    int windowWidth = GFL_BitmapGetWidth(BmpWin_GetBitmap(wk->nameWindow));
+    int windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(wk->nameWindow));
     u16 x = (windowWidth - width) / 2;
 
-    PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(wk->nameWindow), x, 1, name, wk->font,
+    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(wk->nameWindow), x, 1, name, wk->font,
                           PRINT_COLOR(15, 2, 0));
-    GFL_StrBufFree(name);
+    GFL_StringBufFree(name);
     wk->nameFlushPending = TRUE;
     PokedexDetailVoice_FlushName(param, wk, common);
 }
@@ -828,13 +838,13 @@ static void PokedexDetailVoice_ClearName(PokedexDetailVoiceParam *param, Pokedex
                                          PokedexDetailCommon *common) {
     wk->nameFlushPending = FALSE;
     PrintQueue_Clear(wk->printQueue);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->nameWindow), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->nameWindow), 0);
 }
 
 static void PokedexDetailVoice_FlushName(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *wk,
                                          PokedexDetailCommon *common) {
-    if (wk->nameFlushPending && !PrintQueue_IsBitmapPending(wk->printQueue, BmpWin_GetBitmap(wk->nameWindow))) {
-        BmpWin_Transfer(wk->nameWindow);
+    if (wk->nameFlushPending && !PrintQueue_IsBitmapPending(wk->printQueue, BmpWindow_GetBitmap(wk->nameWindow))) {
+        BmpWindow_Transfer(wk->nameWindow);
         wk->nameFlushPending = FALSE;
     }
 }
@@ -897,8 +907,8 @@ static void PokedexDetailVoice_UpdateTime(PokedexDetailVoiceParam *param, Pokede
 static void PokedexDetailVoice_StopVoice(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *wk,
                                          PokedexDetailCommon *common) {
     if (wk->playing) {
-        if (PokeVoice_IsPlayingAny()) {
-            PokeVoice_ReleaseAll();
+        if (PokemonVoice_IsPlayingAny()) {
+            PokemonVoice_ReleaseAll();
         }
         wk->playing = FALSE;
     }
@@ -909,7 +919,7 @@ static void PokedexDetailVoice_StopVoice(PokedexDetailVoiceParam *param, Pokedex
 static void PokedexDetailVoice_ChangePokemon(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *wk,
                                              PokedexDetailCommon *common) {
     if (wk->pokemonActors[wk->pokemon] != NULL) {
-        ClActor_SetVisible(wk->pokemonActors[wk->pokemon], FALSE);
+        CellActor_SetVisible(wk->pokemonActors[wk->pokemon], FALSE);
     }
     wk->pokemon = (wk->pokemon + 1) % 2;
     PokedexDetailVoice_ClearName(param, wk, common);
@@ -947,8 +957,8 @@ static void PokedexDetailVoice_CheckInput(PokedexDetailVoiceParam *param, Pokede
         u32 sex;
         u32 rare;
 
-        PokeDex_GetShownSexRareForm(pokedex, species, &sex, &rare, &form, param->heapId);
-        wk->voice = PokeVoice_Play(species, form, 64, 0, 0, 0, 0, NULL);
+        PokemonDex_GetShownSexRareForm(pokedex, species, &sex, &rare, &form, param->heapId);
+        wk->voice = PokemonVoice_Play(species, form, 64, 0, 0, 0, 0, NULL);
         wk->time = 0;
         wk->startTime = OS_GetTick();
         wk->playing = TRUE;
@@ -961,7 +971,7 @@ static void PokedexDetailVoice_CreateWave(PokedexDetailVoiceParam *param, Pokede
                                           PokedexDetailCommon *common) {
     wk->waveScreen = GFL_HeapAllocate(param->heapId, WAVE_WINDOW_WIDTH * WAVE_WINDOW_HEIGHT * sizeof(u16), TRUE,
                                       "zukan_detail_voice.c", 2209);
-    wk->waveWindow = BmpWin_CreateDynamic(WAVE_BG, 1, 2, WAVE_WINDOW_WIDTH, WAVE_WINDOW_HEIGHT, 1, 1);
+    wk->waveWindow = BmpWindow_CreateDynamic(WAVE_BG, 1, 2, WAVE_WINDOW_WIDTH, WAVE_WINDOW_HEIGHT, 1, 1);
     PokedexDetailVoice_ResetWave(param, wk, common);
     wk->waveBitmap = GFL_BitmapCreate(WAVE_COLUMNS / 8 + 1, WAVE_WINDOW_HEIGHT, 0x20, param->heapId);
 }
@@ -969,7 +979,7 @@ static void PokedexDetailVoice_CreateWave(PokedexDetailVoiceParam *param, Pokede
 static void PokedexDetailVoice_FreeWave(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *wk,
                                         PokedexDetailCommon *common) {
     GFL_BitmapFree(wk->waveBitmap);
-    BmpWin_Free(wk->waveWindow);
+    BmpWindow_Free(wk->waveWindow);
     GFL_HeapFree(wk->waveScreen);
 }
 
@@ -996,7 +1006,7 @@ static void PokedexDetailVoice_ResetWave(PokedexDetailVoiceParam *param, Pokedex
     wk->waveWidth = 0;
     wk->waveShown = wk->waveWidth;
     wk->duration = 0;
-    bitmap = BmpWin_GetBitmap(wk->waveWindow);
+    bitmap = BmpWindow_GetBitmap(wk->waveWindow);
     GFL_BitmapFill(bitmap, 0);
     GFL_BitmapFillArea(bitmap, 0, WAVE_CENTER, WAVE_SHOWN_WIDTH, 1, WAVE_COLOR);
     PokedexDetailVoice_LoadWaveScreen(param, wk, common);
@@ -1006,7 +1016,7 @@ static void PokedexDetailVoice_ResetWave(PokedexDetailVoiceParam *param, Pokedex
 // the wave has been shown.
 static void PokedexDetailVoice_ScrollWave(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *wk,
                                           PokedexDetailCommon *common) {
-    GFLBitmap *bitmap = BmpWin_GetBitmap(wk->waveWindow);
+    GFLBitmap *bitmap = BmpWindow_GetBitmap(wk->waveWindow);
     s16 left = wk->waveScroll + wk->waveColumn * 8;
     s16 x = (left + WAVE_SHOWN_WIDTH) % WAVE_WIDTH;
     s16 drawn = 0;
@@ -1068,7 +1078,7 @@ static void PokedexDetailVoice_DrawWave(PokedexDetailVoiceParam *param, PokedexD
     u32 end;
     u32 i;
 
-    wk->samples = PokeVoice_GetSamples(wk->voice);
+    wk->samples = PokemonVoice_GetSamples(wk->voice);
     wk->waveShown = 0;
     if (species == wk->waveSpecies && form == wk->waveForm) {
         return;
@@ -1076,29 +1086,29 @@ static void PokedexDetailVoice_DrawWave(PokedexDetailVoiceParam *param, PokedexD
     wk->waveSpecies = species;
     wk->waveForm = form;
     {
-        int rate = PokeVoice_GetSampleRate(wk->voice);
-        int speed = PokeVoice_GetSpeed(wk->voice);
+        int rate = PokemonVoice_GetSampleRate(wk->voice);
+        int speed = PokemonVoice_GetSpeed(wk->voice);
 
-        wk->duration = PokeVoice_GetSampleCount(wk->voice) * 32768.0f / rate / speed * 1000.0f + 0.5f;
+        wk->duration = PokemonVoice_GetSampleCount(wk->voice) * 32768.0f / rate / speed * 1000.0f + 0.5f;
     }
 
     GFL_BitmapFill(wk->waveBitmap, 0);
     column = 0;
     i = 0;
-    while (i < PokeVoice_GetSampleCount(wk->voice)) {
-        int speed = PokeVoice_GetSpeed(wk->voice);
-        int rate = PokeVoice_GetSampleRate(wk->voice);
+    while (i < PokemonVoice_GetSampleCount(wk->voice)) {
+        int speed = PokemonVoice_GetSpeed(wk->voice);
+        int rate = PokemonVoice_GetSampleRate(wk->voice);
 
         end = (column + 1) * ((f32)rate * speed / 32768.0f / 60.0f / 2.0f);
-        if (end > PokeVoice_GetSampleCount(wk->voice)) {
-            end = PokeVoice_GetSampleCount(wk->voice);
+        if (end > PokemonVoice_GetSampleCount(wk->voice)) {
+            end = PokemonVoice_GetSampleCount(wk->voice);
         }
         if (column < WAVE_COLUMNS) {
             s16 min = 500;
             s16 max = -500;
 
             for (; i < end; i++) {
-                s16 sample = wk->samples[i] * 47 * PokeVoice_GetVolume(wk->voice) / 128 / 128;
+                s16 sample = wk->samples[i] * 47 * PokemonVoice_GetVolume(wk->voice) / 128 / 128;
 
                 sample = MATH_CLAMP(sample, -500, 500);
                 if (sample < min) {
@@ -1130,7 +1140,7 @@ static void PokedexDetailVoice_DrawWave(PokedexDetailVoiceParam *param, PokedexD
 // Points the window's screen at its characters from the column at its left edge on, with BG 3 scrolled at VBlank
 static void PokedexDetailVoice_LoadWaveScreen(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *wk,
                                               PokedexDetailCommon *common) {
-    u16 chars = BmpWin_GetCharPos(wk->waveWindow);
+    u16 chars = BmpWindow_GetCharPosition(wk->waveWindow);
     u16 n = 0;
     u16 y;
     u16 x;
@@ -1142,9 +1152,9 @@ static void PokedexDetailVoice_LoadWaveScreen(PokedexDetailVoiceParam *param, Po
             n++;
         }
     }
-    GFL_BGSysLoadScrAreaAll(WAVE_BG, wk->waveScreen, 1, 2, WAVE_WINDOW_WIDTH, WAVE_WINDOW_HEIGHT);
+    GFL_BGSystemLoadScriptAreaAll(WAVE_BG, wk->waveScreen, 1, 2, WAVE_WINDOW_WIDTH, WAVE_WINDOW_HEIGHT);
     wk->waveScreenPending = TRUE;
-    BmpWin_FlushChar(wk->waveWindow);
+    BmpWindow_FlushChar(wk->waveWindow);
 }
 
 static void PokedexDetailVoice_SetActorsOpaque(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *wk,
@@ -1153,11 +1163,11 @@ static void PokedexDetailVoice_SetActorsOpaque(PokedexDetailVoiceParam *param, P
 
     for (i = 0; i < 2; i++) {
         if (wk->pokemonActors[i] != NULL) {
-            ClActor_SetObjMode(wk->pokemonActors[i], 0);
+            CellActor_SetObjMode(wk->pokemonActors[i], 0);
         }
     }
     for (i = 0; i < ACTOR_ICON; i++) {
-        ClActor_SetObjMode(wk->actors[i], 0);
+        CellActor_SetObjMode(wk->actors[i], 0);
     }
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2,
                        GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 |
@@ -1175,11 +1185,11 @@ static void PokedexDetailVoice_SetActorsBlended(PokedexDetailVoiceParam *param, 
 
     for (i = 0; i < 2; i++) {
         if (wk->pokemonActors[i] != NULL) {
-            ClActor_SetObjMode(wk->pokemonActors[i], 1);
+            CellActor_SetObjMode(wk->pokemonActors[i], 1);
         }
     }
     for (i = 0; i < ACTOR_ICON; i++) {
-        ClActor_SetObjMode(wk->actors[i], 1);
+        CellActor_SetObjMode(wk->actors[i], 1);
     }
     PokedexDetailBlend_InitPlanes(wk->blendMain);
     PokedexDetailBlend_InitPlanes(wk->blendSub);

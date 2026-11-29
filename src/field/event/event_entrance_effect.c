@@ -221,7 +221,7 @@ static GameEventReturnCode EntranceEffect_ArrivalCallback(GameEvent *event, u32 
         break;
     case ARRIVAL_STEP_TRANSITION:
         EntranceCamera_Configure(work->camera, &work->cameraParam);
-        FieldSnd_FadeInImmediate(fieldSound, gameData);
+        FieldSound_FadeInImmediate(fieldSound, gameData);
         EntranceEffect_ChainArrivalTransition(event, work);
         *state = EntranceEffect_GetNextStep(work);
         EntranceEffect_AdvanceStep(work);
@@ -410,14 +410,14 @@ static GameEventReturnCode EntranceEffect_DepartureCallback(GameEvent *event, u3
         }
         break;
     case DEPARTURE_STEP_BGM:
-        FieldSnd_SetZoneBGM(fieldSound, gameData, warp->spawn.zoneId, warp->endSeason);
+        FieldSound_SetZoneBGM(fieldSound, gameData, warp->spawn.zoneId, warp->endSeason);
         warp->zoneBGMChanged = TRUE;
         *state = EntranceEffect_GetNextStep(work);
         EntranceEffect_AdvanceStep(work);
         break;
     case DEPARTURE_STEP_TRANSITION:
         if (EntranceEffect_ShouldPlayStairsSound(work)) {
-            GFL_SndSEPlay(SEQ_SE_KAIDAN);
+            GFL_SoundSEPlay(SEQ_SE_KAIDAN);
         }
         EntranceEffect_ChainDepartureTransition(event, work);
         *state = EntranceEffect_GetNextStep(work);
@@ -433,11 +433,11 @@ static GameEventReturnCode EntranceEffect_DepartureCallback(GameEvent *event, u3
 }
 
 static u8 Field_GetPlayerDirection(Field *field) {
-    return FieldPlayer_GetFaceDir(Field_GetPlayer(field));
+    return FieldPlayer_GetFaceDirection(Field_GetPlayer(field));
 }
 
 static void EntranceEffect_GetPlayerPosition(Field *field, VecFx32 *pos) {
-    FieldPlayer_GetWPos(Field_GetPlayer(field), pos);
+    FieldPlayer_GetWPosition(Field_GetPlayer(field), pos);
 }
 
 static void EntranceEffect_GetFrontPosition(Field *field, VecFx32 *pos) {
@@ -451,13 +451,13 @@ static void EntranceEffect_GetFrontPosition(Field *field, VecFx32 *pos) {
 // On the grid: a tile in front of the player, at the map's height there
 static void EntranceEffect_GetGridFrontPosition(Field *field, VecFx32 *pos) {
     FieldPlayer *player = Field_GetPlayer(field);
-    u16 dir = FieldPlayer_GetFaceDir(player);
+    u16 dir = FieldPlayer_GetFaceDirection(player);
     VecFx32 playerPos;
     VecFx32 directionVec;
     VecFx32 front;
     fx32 height;
 
-    FieldPlayer_GetWPos(player, &playerPos);
+    FieldPlayer_GetWPosition(player, &playerPos);
     FieldPlayer_GetMoveOffsetInDirection(player, dir, &directionVec);
     VEC_MultAdd(FX32_CONST(16), &directionVec, &playerPos, &front);
     GetHeightFromMap(FieldPlayer_GetActor(player), &front, &height);
@@ -468,13 +468,13 @@ static void EntranceEffect_GetGridFrontPosition(Field *field, VecFx32 *pos) {
 // On rails: a step in front of the player on its rail
 static void EntranceEffect_GetRailFrontPosition(Field *field, VecFx32 *pos) {
     FieldPlayer *player = Field_GetPlayer(field);
-    u16 dir = FieldPlayer_GetFaceDir(player);
+    u16 dir = FieldPlayer_GetFaceDirection(player);
     FieldRailSystem *rail = FieldNoGridMapper_GetRailSystem(Field_GetNoGridMapper(field));
     VecFx32 front;
     RailPosition railPos;
 
     FieldPlayer_GetNoGridLocationByDirection(player, dir, &railPos);
-    FieldRailSystem_GetLocationPos(rail, &railPos, &front);
+    FieldRailSystem_GetLocationPosition(rail, &railPos, &front);
     *pos = front;
 }
 
@@ -527,7 +527,7 @@ static void EntranceEffect_OpenDoor(EntranceEffectWork *work) {
     if (EntranceEffect_HasDoor(work)) {
         FieldPropHandle_CallAnimCommand(work->door, 0, 0);
         if (FieldPropHandle_GetAnimSoundID(work->door, &soundId)) {
-            GFL_SndSEPlay(soundId);
+            GFL_SoundSEPlay(soundId);
         }
     }
 }
@@ -538,7 +538,7 @@ static void EntranceEffect_CloseDoor(EntranceEffectWork *work) {
     if (EntranceEffect_HasDoor(work)) {
         FieldPropHandle_CallAnimCommand(work->door, 1, 0);
         if (FieldPropHandle_GetAnimSoundID(work->door, &soundId)) {
-            GFL_SndSEPlay(soundId);
+            GFL_SoundSEPlay(soundId);
         }
     }
 }

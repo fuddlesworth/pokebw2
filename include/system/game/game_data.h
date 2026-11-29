@@ -61,7 +61,7 @@ FieldStatus *GameData_GetFieldStatus(GameData *gameData);
 GimmickState *GameData_GetGimmickState(GameData *gameData);
 JoinAvenuePersonList **GameData_GetJoinAvenuePersonListPtr(GameData *gameData);
 u32 GameData_GetLastSubscreen(GameData *gameData);
-MMSys *GameData_GetMMSys(GameData *gameData);
+MMSys *GameData_GetMMSystem(GameData *gameData);
 CityState *GameData_GetMyCityState(GameData *gameData);
 // Adds seconds to the play time
 void GameData_UpdateTime(GameData *gameData, u32 seconds);
@@ -75,7 +75,7 @@ void GameData_SetCGearPowerRequest(GameData *gameData, u8 value);
 u8 GameData_GetFieldMenuItem(GameData *gameData);
 // Save block 0x39, the Battle Subway's scores
 BSubwayScoreData *GameData_GetBSubwayScoreData(GameData *gameData);
-BSubwayScrWork *GameData_GetBSubwayScrWork(GameData *gameData);
+BSubwayScrWork *GameData_GetBSubwayScriptWork(GameData *gameData);
 u8 GameData_GetCounter(GameData *gameData);
 // Adds one to a counter of the game data, to at most 99
 void GameData_IncCounter(GameData *gameData);
@@ -92,7 +92,7 @@ PlayerState *GameData_GetPlayerState(GameData *gameData);
 TimeSigSave *getTimeSigSaveBlock(GameData *gameData);
 PlayerState *GameData_GetPlayerStateByNetID(GameData *gameData, s32 index);
 PokeDexSave *GameData_GetPokedex(GameData *gameData);
-PalPadFriendList *GameData_GetPalPadFriendList(GameData *gameData);
+PalPadFriendList *GameData_GetPalettePadFriendList(GameData *gameData);
 // Whether the key item is registered to Y, and registers it or not
 BOOL GameData_IsShortcutRegistered(GameData *gameData, u32 item);
 void GameData_SetKeyItemRegistration(GameData *gameData, u32 item, BOOL registered);
@@ -103,7 +103,7 @@ PartyPkm *GameData_MakeBoxPkm(GameData *gameData, BoxPkmCreateParams *params);
 // Whether a full day has passed since the last check
 BOOL checkForMidnight(GameData *gameData);
 SaveControl *GameData_GetSaveControl(GameData *gameData);
-ShortcutMenuPos *GameData_GetShortcutMenuPos(GameData *gameData);
+ShortcutMenuPosition *GameData_GetShortcutMenuPosition(GameData *gameData);
 // The support another player gave over communication (system/net/net_comm_player_support.h)
 CommPlayerSupport *GameData_GetCommPlayerSupport(GameData *gameData);
 // Save block 0x41, the Pokémon traded in game, which system/save_data/save_data_traded_pokemon.h reads
@@ -123,8 +123,8 @@ u32 getCurrentDayOfWeek(GameData *gameData);
 u32 getCurrentHour(GameData *gameData);
 u32 getCurrentMinute(GameData *gameData);
 WifiList *GameData_GetWifiList(GameData *gameData);
-void GameData_InitEncountTerrain(GameData *gameData, Field *field);
-EncountState *GameData_GetEncountState(GameData *gameData);
+void GameData_InitEncounterTerrain(GameData *gameData, Field *field);
+EncountState *GameData_GetEncounterState(GameData *gameData);
 BOOL GameData_IsForceSeasonSync(GameData *gameData);
 BOOL GameData_IsLensFlareRequested(GameData *gameData);
 void GameData_RestoreCGearPowerRequest(GameData *gameData);
@@ -133,8 +133,8 @@ void GameData_SetEntralinkParentSpawnInfo(GameData *gameData, ZoneSpawnInfo *spa
 void GameData_SetEscapeRopeZone(GameData *gameData, ZoneSpawnInfo *spawn);
 void GameData_SetForceSeasonSync(GameData *gameData, BOOL force);
 void GameData_SetLastSubscreen(GameData *gameData, u8 subscreen);
-void GameData_SetLastBtlResult(GameData *gameData, u32 result);
-u32 GameData_GetLastBtlResult(GameData *gameData);
+void GameData_SetLastBattleResult(GameData *gameData, u32 result);
+u32 GameData_GetLastBattleResult(GameData *gameData);
 void GameData_SetLensFlareRequested(GameData *gameData, BOOL requested);
 // Whether a Funfest mission is running, which plays its BGM everywhere (a guess from that use)
 BOOL GameData_IsFunfestMission(GameData *gameData);
@@ -168,19 +168,19 @@ void GameData_SetBeaconNetID(GameData *gameData, u32 netId);
 BOOL GameData_IsCGearOn(GameData *gameData);
 void GameData_StartSaveBlock(GameData *gameData, u32 block);
 u32 GameData_UpdateSaveBlock(GameData *gameData, u32 block);
-void GameData_SetBSubwayScrWork(GameData *gameData, BSubwayScrWork *bsw);
+void GameData_SetBSubwayScriptWork(GameData *gameData, BSubwayScrWork *bsw);
 // Where Pokéstar Studios keeps its PokewoodSystem while the player makes a movie
-PokewoodSystem **GameData_GetPokewoodSystemPtr(GameData *gameData);
+PokewoodSystem **GameData_GetPokestarSystemPtr(GameData *gameData);
 // Where the Pokémon World Tournament keeps its WbtSystem while the player is at the tournament
-WbtSystem **GameData_GetWbtSystemPtr(GameData *gameData);
+WbtSystem **GameData_GetWorldTournamentSystemPtr(GameData *gameData);
 // The Pokémon World Tournament's save data
-WbtSave *GameData_GetWbtSave(GameData *gameData);
+WbtSave *GameData_GetWorldTournamentSave(GameData *gameData);
 // The save's play time
 PlayTime *GameData_GetPlayTime(GameData *gameData);
 void GameData_SetJoinAvenueSeason(GameData *gameData, u8 season);
-ResortWork *GameData_GetResortWork(GameData *gameData);
-u32 GetScrPluginNo(GameData *gameData);
-void SetScrPluginNo(GameData *gameData, u32 pluginNo);
+ResortWork *GameData_GetJoinAvenueWork(GameData *gameData);
+u32 GetScriptPluginNumber(GameData *gameData);
+void SetScriptPluginNumber(GameData *gameData, u32 pluginNumber);
 
 Calendar *GetCalendar(GameData *gameData);
 void SetNowWeather(GameData *gameData, u8 weather);
@@ -189,7 +189,7 @@ BOOL GameData_CheckEventsPaused(GameData *gameData);
 // The Battle Subway's save data
 BSubwayWifiData *GameData_GetBSubwayWifiData(GameData *gameData);
 // Where the Trial House work is kept
-TrialHouseWork **GetTrialHouseWkPPtr(GameData *gameData);
+TrialHouseWork **GetTrialHouseWorkPPtr(GameData *gameData);
 // The follower of field/pair_sys.h
 FieldFollowWk *GetFieldFollowerCfg(GameData *gameData);
 void GameData_ResetSkipFrame(GameData *gameData);

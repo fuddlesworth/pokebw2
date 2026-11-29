@@ -73,36 +73,36 @@ static void BmpMenu_Exit(BmpMenu *menu, u8 *cursorPos) {
 static s32 shopDecision(BmpMenu *menu) {
     u32 keys = GCTX_HIDGetPressedKeys();
 
-    menu->moveDir = 0;
+    menu->moveDirection = 0;
     if (keys & PAD_BUTTON_A) {
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         return menu->header.options[menu->cursorPos].value;
     }
     if (keys & menu->cancelKeys) {
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return BMPMENU_CANCEL;
     }
     if (keys & PAD_KEY_UP) {
         if (BmpMenu_MoveCursor(menu, BMPMENU_MOVE_UP, SEQ_SE_SELECT1) == TRUE) {
-            menu->moveDir = BMPMENU_MOVE_UP + 1;
+            menu->moveDirection = BMPMENU_MOVE_UP + 1;
         }
         return BMPMENU_NULL;
     }
     if (keys & PAD_KEY_DOWN) {
         if (BmpMenu_MoveCursor(menu, BMPMENU_MOVE_DOWN, SEQ_SE_SELECT1) == TRUE) {
-            menu->moveDir = BMPMENU_MOVE_DOWN + 1;
+            menu->moveDirection = BMPMENU_MOVE_DOWN + 1;
         }
         return BMPMENU_NULL;
     }
     if (keys & PAD_KEY_LEFT) {
         if (BmpMenu_MoveCursor(menu, BMPMENU_MOVE_LEFT, SEQ_SE_SELECT1) == TRUE) {
-            menu->moveDir = BMPMENU_MOVE_LEFT + 1;
+            menu->moveDirection = BMPMENU_MOVE_LEFT + 1;
         }
         return BMPMENU_NULL;
     }
     if (keys & PAD_KEY_RIGHT) {
         if (BmpMenu_MoveCursor(menu, BMPMENU_MOVE_RIGHT, SEQ_SE_SELECT1) == TRUE) {
-            menu->moveDir = BMPMENU_MOVE_RIGHT + 1;
+            menu->moveDirection = BMPMENU_MOVE_RIGHT + 1;
         }
         return BMPMENU_NULL;
     }
@@ -111,17 +111,17 @@ static s32 shopDecision(BmpMenu *menu) {
 
 // Moves the cursor a step in dir, erasing it where it was and drawing it again; FALSE if it can't move
 static BOOL BmpMenu_MoveCursor(BmpMenu *menu, u8 dir, u16 se) {
-    u8 oldPos = menu->cursorPos;
+    u8 oldPosition = menu->cursorPos;
     u8 x, y;
 
     if (BmpMenu_NextCursorPosition(menu, dir) == FALSE) {
         return FALSE;
     }
-    BmpMenu_GetCursorXY(menu, &x, &y, oldPos);
-    GFL_BitmapFillArea(BmpWin_GetBitmap(menu->header.printWindow->window), x, y, menu->fontSizeX, menu->fontSizeY,
+    BmpMenu_GetCursorXY(menu, &x, &y, oldPosition);
+    GFL_BitmapFillArea(BmpWindow_GetBitmap(menu->header.printWindow->window), x, y, menu->fontSizeX, menu->fontSizeY,
                        0xff);
     BmpMenu_DrawCursor(menu);
-    GFL_SndSEPlay(se);
+    GFL_SoundSEPlay(se);
     return TRUE;
 }
 
@@ -203,7 +203,7 @@ static u8 BmpMenu_GetMaxWidth(BmpMenu *menu) {
 static void BmpMenu_PrintOptions(BmpMenu *menu) {
     u8 x, column, row, columnWidth;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(menu->header.printWindow->window), 0xff);
+    GFL_BitmapFill(BmpWindow_GetBitmap(menu->header.printWindow->window), 0xff);
     x = menu->x;
     columnWidth = menu->maxWidth + menu->fontSizeX * 2;
     for (column = 0; column < menu->header.xCount; column++) {
@@ -212,7 +212,7 @@ static void BmpMenu_PrintOptions(BmpMenu *menu) {
             PrintQueue *queue = menu->header.queue;
             u8 y = menu->y + (menu->fontSizeY + menu->header.lineSpacing) * row;
 
-            PrintQueue_Print(queue, BmpWin_GetBitmap(printWindow->window), x, y,
+            PrintQueue_Print(queue, BmpWindow_GetBitmap(printWindow->window), x, y,
                              menu->header.options[row + column * menu->header.yCount].text, menu->header.font);
             printWindow->flushPending = TRUE;
         }
@@ -242,15 +242,15 @@ BmpMenu *ShopUI_CreateConfirmDialog(const ConfirmDialogSetup *setup, u16 frameCh
     BmpWin *window;
     BmpMenu *menu;
 
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_YESNO, heapId);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_YESNO, heapId);
     options = ListMenuCore_CreateOptionList(2, heapId);
-    ListMenuCore_AppendMsgOption(options, msgData, MESSAGE_YESNO_YES, CONFIRM_DIALOG_RESULT_YES, heapId);
-    ListMenuCore_AppendMsgOption(options, msgData, MESSAGE_YESNO_NUMBER, BMPMENU_CANCEL, heapId);
-    GFL_MsgDataFree(msgData);
+    ListMenuCore_AppendMessageOption(options, msgData, MESSAGE_YESNO_YES, CONFIRM_DIALOG_RESULT_YES, heapId);
+    ListMenuCore_AppendMessageOption(options, msgData, MESSAGE_YESNO_NUMBER, BMPMENU_CANCEL, heapId);
+    GFL_MessageDataFree(msgData);
 
     MI_CpuFill8(&header, 0, sizeof(header));
     header.options = options;
-    window = BmpWin_CreateDynamic(setup->bg, setup->x, setup->y, 7, 4, setup->palette, TRUE);
+    window = BmpWindow_CreateDynamic(setup->bg, setup->x, setup->y, 7, 4, setup->palette, TRUE);
     header.xCount = 1;
     header.yCount = 2;
     header.lineSpacing = 1;
@@ -274,10 +274,10 @@ BmpMenu *ShopUI_CreateConfirmDialog(const ConfirmDialogSetup *setup, u16 frameCh
             menu->wait /= 2;
         }
     }
-    BmpWin_FlushMap(header.printWindow->window);
-    BmpWin_DrawFrame(header.printWindow->window, WINFRAME_TRANSFER_NOW, frameChar, framePalette);
-    GFL_BGSysLoadScr(BmpWin_GetBGIndex(header.printWindow->window));
-    BmpWin_FlushChar(header.printWindow->window);
+    BmpWindow_FlushMap(header.printWindow->window);
+    BmpWindow_DrawFrame(header.printWindow->window, WINFRAME_TRANSFER_NOW, frameChar, framePalette);
+    GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(header.printWindow->window));
+    BmpWindow_FlushChar(header.printWindow->window);
     return menu;
 }
 
@@ -288,7 +288,7 @@ u32 ConfirmDialog_Update(BmpMenu *menu) {
         menu->wait--;
         if (menu->wait == 0) {
             BmpMenu_DrawCursor(menu);
-            BmpWin_FlushChar(menu->header.printWindow->window);
+            BmpWindow_FlushChar(menu->header.printWindow->window);
         }
         result = BMPMENU_NULL;
     } else {
@@ -305,7 +305,7 @@ BOOL ConfirmDialog_IsPrinted(BmpMenu *menu) {
     BOOL done = PrintQueue_Main(menu->header.queue);
 
     if (!menu->header.printed && done) {
-        BmpWin_FlushChar(menu->header.printWindow->window);
+        BmpWindow_FlushChar(menu->header.printWindow->window);
         menu->header.printed = TRUE;
     }
     return menu->header.printed;
@@ -317,9 +317,9 @@ void ConfirmDialog_Free(BmpMenu *menu) {
     PrintQueue_Clear(menu->header.queue);
     PrintQueue_Free(menu->header.queue);
     GFL_HeapFree(menu->header.printWindow);
-    BmpWin_ClearFrame(window, WINFRAME_TRANSFER_NOW);
+    BmpWindow_ClearFrame(window, WINFRAME_TRANSFER_NOW);
     GFL_FontFree(menu->header.font);
     ListMenuCore_FreeOptionList(menu->header.options);
-    BmpWin_Free(window);
+    BmpWindow_Free(window);
     BmpMenu_Exit(menu, NULL);
 }

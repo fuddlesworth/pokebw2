@@ -140,7 +140,7 @@ void MultibootParent_Init(HeapID heapId, u32 ggid, u32 tgid) {
     multibootParentState = (const MultibootParentState){ MULTIBOOT_PARENT_STATE_STOP, 0, 0, 0, 0, 0, 0 };
     sCWork = allocConfigDSSoftwareFeature(sHeapId, MB_SYSTEM_BUF_SIZE, "mbp.c", 160);
     if (MB_Init(sCWork, &myUser, ggid, tgid, MULTIBOOT_PARENT_DMA_NUMBER) != MB_ERRCODE_SUCCESS) {
-        GFL_ASSERT_MSG(0, "ERROR in MB_Init\n");
+        GFL_ASSERT_MESSAGE(0, "ERROR in MB_Init\n");
     }
     MB_SetParentCommParam(MB_COMM_PARENT_SEND_MIN, MULTIBOOT_PARENT_CHILD_MAX);
     MB_CommSetParentStateCallback(MultibootParent_ParentStateCallback);
@@ -155,7 +155,7 @@ void MultibootParent_Start(const MBGameRegistry *gameInfo, u16 channel) {
     }
     multibootParentState.started = TRUE;
     if (!MultibootParent_RegistFile(gameInfo)) {
-        GFL_ASSERT_MSG(0, "Illegal multiboot gameInfo\n");
+        GFL_ASSERT_MESSAGE(0, "Illegal multiboot gameInfo\n");
     }
 }
 
@@ -386,7 +386,7 @@ static void MultibootParent_ParentStateCallback(u16 childAid, u32 status, void *
         break;
     }
     default:
-        GFL_ASSERT_MSG(0, "Get illegal parent state.\n");
+        GFL_ASSERT_MESSAGE(0, "Get illegal parent state.\n");
     }
 }
 

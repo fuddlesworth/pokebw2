@@ -392,7 +392,7 @@ typedef struct {
 // A Pokestar Studios movie
 typedef struct {
     u8 seq;
-    u8 nextSeq;
+    u8 nextSequence;
     // The steps of Studio_UpdateStaging, which runs the staging effects until the scene's step reaches its state
     u8 stagingSequence;
     u8 stagingNextSequence;
@@ -459,7 +459,7 @@ struct BtlClient {
     const void *returnData;
     u32 returnDataSize;
     u32 dummyReturnData;
-    u16 cmdLimitTime;
+    u16 commandLimitTime;
     u16 gameLimitTime;
     u16 aiItems[4];
     VM *aiVM;
@@ -475,7 +475,7 @@ struct BtlClient {
     u8 unk129; // Written with the client's ID, never read
     BattleAction actions[3];
     u8 shooterCost[3];
-    BtlServerCmdQueue *cmdQueue;
+    BtlServerCmdQueue *commandQueue;
     u32 commandArgs[16];
     u32 serverCommand;
     BattleClientServerCommandProc serverCommandProc;
@@ -488,7 +488,7 @@ struct BtlClient {
     u16 reservedItems[3];
     u8 clientId;
     u8 clientType;
-    u8 mainSeq;
+    u8 mainSequence;
     u8 waitMessageShown;
     // The bag's BBAG_MODE_*: the Wonder Launcher in a link battle
     u8 bagMode;
@@ -553,7 +553,7 @@ static void Studio_SetLastChoiceResult(BtlClient *client, u32 value);
 static BOOL BattleClient_PlayerSelectActionNormal(BtlClient *client, s32 *seq);
 static BOOL BattleClient_PlayerSelectActionStudio(BtlClient *client, s32 *seq);
 static BOOL BattleClient_PlayerSelectAction(BtlClient *client, s32 *seq);
-static void Studio_SetSequence(BattleClientStudioWork *studio, u8 seq, u8 nextSeq);
+static void Studio_SetSequence(BattleClientStudioWork *studio, u8 seq, u8 nextSequence);
 static BOOL Studio_PlayTurnMessages(BtlClient *client);
 static s32 Studio_FindScene(const BattleScriptedRules *rules, BattleClientStudioWork *studio, s32 turn, s32 outcome);
 static BOOL Studio_HasChoiceScene(const BattleScriptedRules *rules, BattleClientStudioWork *studio, s32 turn);
@@ -572,7 +572,7 @@ static void Studio_FreeChoiceStringBufs(BattleClientStudioWork *studio);
 static BOOL Studio_PlayScene(BtlClient *client);
 static void Studio_RecordChoice(const BattleScriptedRules *rules, BattleClientStudioWork *studio, s32 scene, u32 value);
 static s32 Studio_GetNextState(BattleClientStudioWork *studio, s32 event);
-static void Studio_SetStagingWait(BattleClientStudioWork *studio, u8 nextSeq);
+static void Studio_SetStagingWait(BattleClientStudioWork *studio, u8 nextSequence);
 static BOOL Studio_UpdateStaging(const BattleScriptedRules *rules, BtlClient *client);
 static s16 StudioRules_GetTurnEvent(const BattleScriptedRules *rules, u8 turn);
 static BOOL Studio_ChangeField(BtlClient *client);
@@ -905,7 +905,7 @@ static const u8 sAIItemMaxMons[4] = { 6, 4, 2, 1 };
 // The points a movie scores for its star's fame
 // The messages of an escape, by its kind
 BtlClient *BattleClient_Create(BtlMainModule *mainModule, BtlPokeCon *pokemonCon, u8 commMode, NetHandle *netHandle,
-                               u16 clientId, u16 numberCoverPosition, u8 isAI, u32 commCompetitor, BOOL recPlay,
+                               u16 clientId, u16 numberCoverPosition, u8 isAI, u32 commCompetitor, BOOL recordPlay,
                                MATHRandContext32 *rand, HeapID heapId) {
     BtlClient *client = GFL_HeapAllocate(heapId, sizeof(BtlClient), TRUE, "btl_client.c", 0x281);
     BOOL netFlag = TRUE;
@@ -928,15 +928,15 @@ BtlClient *BattleClient_Create(BtlMainModule *mainModule, BtlPokeCon *pokemonCon
     client->rotationDirection = 0;
     client->viewCore = NULL;
     client->savedHp = 0;
-    client->cmdQueue = GFL_HeapAllocate(heapId, sizeof(BtlServerCmdQueue), TRUE, "btl_client.c", 0x292);
+    client->commandQueue = GFL_HeapAllocate(heapId, sizeof(BtlServerCmdQueue), TRUE, "btl_client.c", 0x292);
     client->mainProc = BattleClient_MainProcNormal;
-    client->mainSeq = 0;
+    client->mainSequence = 0;
     client->commandCheckServer = NULL;
     client->commandCheckEnable = FALSE;
     client->commandCheckRequest = 0;
     client->waitMessageShown = 0;
     client->shooterEnergy = 0;
-    client->cmdLimitTime = 0;
+    client->commandLimitTime = 0;
     client->gameLimitTime = 0;
     client->commandLimitOver = 0;
     client->superiorBgmPlayed = 0;
@@ -950,7 +950,7 @@ BtlClient *BattleClient_Create(BtlMainModule *mainModule, BtlPokeCon *pokemonCon
     RecordPlayer_Init(&client->recordPlayer);
     BattleClient_LoadAIItems(client);
     client->aiRand = *rand;
-    if (client->clientType == BATTLE_CLIENT_TYPE_AI && recPlay == 0) {
+    if (client->clientType == BATTLE_CLIENT_TYPE_AI && recordPlay == 0) {
         u32 aiFlags = GetClientAIFlags(client->mainModule, client->clientId);
 
         client->aiVM = TrainerAI_CreateVM(client->mainModule, GetServerFlow(client->mainModule), client->pokemonCon,
@@ -982,7 +982,7 @@ void BattleClient_Delete(BtlClient *client) {
     if (client->aiVM != NULL) {
         TrainerAI_DeleteVM(client->aiVM);
     }
-    GFL_HeapFree(client->cmdQueue);
+    GFL_HeapFree(client->commandQueue);
     BattleAdapter_Delete(client->adapter);
     GFL_HeapFree(client);
 }
@@ -1064,12 +1064,12 @@ void BattleClient_AddShooterEnergy(BtlClient *client, u8 value) {
 
 static void BattleClient_SetMainProc(BtlClient *client, BOOL (*mainProc)(BtlClient *client)) {
     client->mainProc = mainProc;
-    client->mainSeq = 0;
+    client->mainSequence = 0;
 }
 
 static BOOL BattleClient_MainProcNormal(BtlClient *client) {
     RecordPlayer_Update(client, &client->recordPlayer);
-    switch (client->mainSeq) {
+    switch (client->mainSequence) {
     case CLIENT_MAIN_SEQUENCE_RECV_COMMAND: {
         u32 cmd = BattleAdapter_GetRecvCommand(client->adapter);
 
@@ -1084,25 +1084,25 @@ static BOOL BattleClient_MainProcNormal(BtlClient *client) {
             BattleAdapter_GetRecvData(client->adapter, (const void **)&list);
             client->clientIdList = *list;
             client->commandSequence = 0;
-            client->mainSeq = CLIENT_MAIN_SEQUENCE_RETURN_LAST;
+            client->mainSequence = CLIENT_MAIN_SEQUENCE_RETURN_LAST;
         } else if (cmd != 0) {
             u32 locksRecordPlay;
 
             client->commandProc = BattleClient_GetCommandProc(client, cmd, &locksRecordPlay);
             if (locksRecordPlay) {
                 if (!RecordPlayer_TryLock(&client->recordPlayer)) {
-                    client->mainSeq = CLIENT_MAIN_SEQUENCE_WAIT_RECORD_QUIT;
+                    client->mainSequence = CLIENT_MAIN_SEQUENCE_WAIT_RECORD_QUIT;
                     break;
                 }
             } else {
                 RecordPlayer_Unlock(&client->recordPlayer);
             }
             if (client->commandProc != NULL) {
-                client->mainSeq = CLIENT_MAIN_SEQUENCE_RUN_COMMAND;
+                client->mainSequence = CLIENT_MAIN_SEQUENCE_RUN_COMMAND;
                 client->commandSequence = 0;
             } else {
                 client->commandSequence = 0;
-                client->mainSeq = CLIENT_MAIN_SEQUENCE_RETURN;
+                client->mainSequence = CLIENT_MAIN_SEQUENCE_RETURN;
             }
         } else if (client->forceQuit) {
             return TRUE;
@@ -1115,15 +1115,15 @@ static BOOL BattleClient_MainProcNormal(BtlClient *client) {
                 return TRUE;
             }
             if (RecordPlayer_IsQuitDone(&client->recordPlayer)) {
-                client->mainSeq = CLIENT_MAIN_SEQUENCE_RECORD_QUIT;
+                client->mainSequence = CLIENT_MAIN_SEQUENCE_RECORD_QUIT;
             } else {
-                client->mainSeq = CLIENT_MAIN_SEQUENCE_RETURN;
+                client->mainSequence = CLIENT_MAIN_SEQUENCE_RETURN;
             }
         }
         break;
     case CLIENT_MAIN_SEQUENCE_RETURN:
         if (BattleAdapter_SetReturnData(client->adapter, client->returnData, client->returnDataSize)) {
-            client->mainSeq = CLIENT_MAIN_SEQUENCE_RECV_COMMAND;
+            client->mainSequence = CLIENT_MAIN_SEQUENCE_RECV_COMMAND;
         }
         if (client->forceQuit) {
             return TRUE;
@@ -1131,7 +1131,7 @@ static BOOL BattleClient_MainProcNormal(BtlClient *client) {
         break;
     case CLIENT_MAIN_SEQUENCE_RETURN_LAST:
         if (BattleAdapter_SetReturnData(client->adapter, client->returnData, client->returnDataSize)) {
-            client->mainSeq = CLIENT_MAIN_SEQUENCE_END;
+            client->mainSequence = CLIENT_MAIN_SEQUENCE_END;
         }
         if (client->forceQuit) {
             return TRUE;
@@ -1139,27 +1139,27 @@ static BOOL BattleClient_MainProcNormal(BtlClient *client) {
         break;
     case CLIENT_MAIN_SEQUENCE_WAIT_RECORD_QUIT:
         if (RecordPlayer_IsQuitDone(&client->recordPlayer)) {
-            client->mainSeq = CLIENT_MAIN_SEQUENCE_RECORD_QUIT;
+            client->mainSequence = CLIENT_MAIN_SEQUENCE_RECORD_QUIT;
         }
         break;
     case CLIENT_MAIN_SEQUENCE_RECORD_QUIT:
         if (RecordPlayer_GetResult(&client->recordPlayer) == RECORD_PLAYER_RESULT_QUIT) {
-            client->mainSeq = CLIENT_MAIN_SEQUENCE_END;
+            client->mainSequence = CLIENT_MAIN_SEQUENCE_END;
             break;
         }
         if (client->viewCore != NULL) {
-            GFL_SndPlayerSetMuteStateEx(1, 0x3e);
-            PokeVoice_ResetMasterVolume();
+            GFL_SoundPlayerSetMuteStateEx(1, 0x3e);
+            PokemonVoice_ResetMasterVolume();
         }
-        client->mainSeq = CLIENT_MAIN_SEQUENCE_RECORD_SKIP;
+        client->mainSequence = CLIENT_MAIN_SEQUENCE_RECORD_SKIP;
         break;
     case CLIENT_MAIN_SEQUENCE_RECORD_SKIP:
-        if (!GFL_SndBGMIsFading()) {
+        if (!GFL_SoundBGMIsFading()) {
             u32 chapter = RecordPlayer_GetSkipTarget(&client->recordPlayer);
 
-            GFL_SndPlayerSetMuteStateEx(0, 1);
+            GFL_SoundPlayerSetMuteStateEx(0, 1);
             BattleMain_StartRecordSkip(client->mainModule, chapter);
-            PokeVoice_SetMasterVolume(0);
+            PokemonVoice_SetMasterVolume(0);
         }
         break;
     case CLIENT_MAIN_SEQUENCE_END:
@@ -1171,9 +1171,9 @@ static BOOL BattleClient_MainProcNormal(BtlClient *client) {
 
 static BOOL BattleClient_MainProcRecordPlay(BtlClient *client) {
     RecordPlayer_Update(client, &client->recordPlayer);
-    switch (client->mainSeq) {
+    switch (client->mainSequence) {
     case CLIENT_SKIP_SEQUENCE_INIT:
-        client->mainSeq = CLIENT_SKIP_SEQUENCE_RECV_COMMAND;
+        client->mainSequence = CLIENT_SKIP_SEQUENCE_RECV_COMMAND;
     case CLIENT_SKIP_SEQUENCE_RECV_COMMAND:
         if (!RecordPlayer_IsSkipDone(&client->recordPlayer)) {
             u32 cmd = BattleAdapter_GetRecvCommand(client->adapter);
@@ -1181,41 +1181,41 @@ static BOOL BattleClient_MainProcRecordPlay(BtlClient *client) {
             if (cmd != 0) {
                 client->commandProc = BattleClient_GetCommandProc(client, cmd, NULL);
                 if (client->commandProc != NULL) {
-                    client->mainSeq = CLIENT_SKIP_SEQUENCE_RUN_COMMAND;
+                    client->mainSequence = CLIENT_SKIP_SEQUENCE_RUN_COMMAND;
                     client->commandSequence = 0;
                 } else {
                     BattleClient_SetDummyReturnData(client);
-                    client->mainSeq = CLIENT_SKIP_SEQUENCE_RETURN;
+                    client->mainSequence = CLIENT_SKIP_SEQUENCE_RETURN;
                     client->commandSequence = 0;
                 }
             }
         } else {
             if (client->viewCore != NULL) {
-                GFL_SndPlayerSetMuteStateEx(1, 1);
+                GFL_SoundPlayerSetMuteStateEx(1, 1);
                 BattleViewCore_StartFadeIn(client->viewCore);
-                GFL_SndBGMFadeIn(30);
-                BtlvEffect_SetMuteSE(0);
-                PokeVoice_ResetMasterVolume();
+                GFL_SoundBGMFadeIn(30);
+                BattleViewEffect_SetMuteSE(0);
+                PokemonVoice_ResetMasterVolume();
             }
-            client->mainSeq = CLIENT_SKIP_SEQUENCE_FADE_IN;
+            client->mainSequence = CLIENT_SKIP_SEQUENCE_FADE_IN;
         }
         break;
     case CLIENT_SKIP_SEQUENCE_RUN_COMMAND:
         if (client->commandProc(client, &client->commandSequence)) {
-            client->mainSeq = CLIENT_SKIP_SEQUENCE_RETURN;
+            client->mainSequence = CLIENT_SKIP_SEQUENCE_RETURN;
             client->commandSequence = 0;
-            if (BtlvEffect_GetWork()) {
-                BtlvEffect_SetMuteSE(1);
+            if (BattleViewEffect_GetWork()) {
+                BattleViewEffect_SetMuteSE(1);
             }
         }
         break;
     case CLIENT_SKIP_SEQUENCE_RETURN:
         if (BattleAdapter_SetReturnData(client->adapter, client->returnData, client->returnDataSize)) {
-            client->mainSeq = CLIENT_SKIP_SEQUENCE_RECV_COMMAND;
+            client->mainSequence = CLIENT_SKIP_SEQUENCE_RECV_COMMAND;
         }
         break;
     case CLIENT_SKIP_SEQUENCE_FADE_IN:
-        if (client->viewCore != NULL && BattleViewCore_WaitFadeIn(client->viewCore) && !GFL_SndBGMIsFading()) {
+        if (client->viewCore != NULL && BattleViewCore_WaitFadeIn(client->viewCore) && !GFL_SoundBGMIsFading()) {
             u16 chapter = RecordPlayer_GetSkipTarget(&client->recordPlayer);
 
             BattleViewCore_ShowRecorderChapter(client->viewCore, chapter, chapter);
@@ -1255,7 +1255,7 @@ void BattleClient_GetClientIDList(BtlClient *client, BattleClientIDList *list) {
 BOOL BattleClient_IsGameTimeUp(BtlClient *client) {
     if (client->clientType != BATTLE_CLIENT_TYPE_RECORD_PLAY) {
         if (client->gameLimitTime != 0) {
-            return BtlvEffect_IsTimeUp(BATTLE_VIEW_TIMER_BATTLE);
+            return BattleViewEffect_IsTimeUp(BATTLE_VIEW_TIMER_BATTLE);
         }
         return FALSE;
     }
@@ -1285,7 +1285,7 @@ enum {
 static BOOL BattleClient_SetupView(BtlClient *client, s32 *seq) {
     switch (*seq) {
     case SETUP_VIEW_SEQUENCE_START:
-        if (BtlSetup_GetBattleType(client->mainModule) != BTL_TYPE_CAPTURE_DEMO) {
+        if (BattleSetup_GetBattleType(client->mainModule) != BTL_TYPE_CAPTURE_DEMO) {
             BattleViewCore_StartCommand(client->viewCore, BATTLE_VIEW_COMMAND_BATTLE_START);
         } else {
             BattleViewCore_StartCommand(client->viewCore, BATTLE_VIEW_COMMAND_CAPTURE_DEMO);
@@ -1294,12 +1294,12 @@ static BOOL BattleClient_SetupView(BtlClient *client, s32 *seq) {
         break;
     case SETUP_VIEW_SEQUENCE_WAIT_START:
         if (BattleViewCore_WaitCommand(client->viewCore)) {
-            client->cmdLimitTime = GetCommandTimeLimit(client->mainModule);
+            client->commandLimitTime = GetCommandTimeLimit(client->mainModule);
             client->gameLimitTime = GetGameTimeLimit(client->mainModule);
-            if (client->cmdLimitTime != 0 || client->gameLimitTime != 0) {
-                BtlvEffect_CreateTimer(client->gameLimitTime, client->cmdLimitTime);
+            if (client->commandLimitTime != 0 || client->gameLimitTime != 0) {
+                BattleViewEffect_CreateTimer(client->gameLimitTime, client->commandLimitTime);
                 if (client->gameLimitTime != 0) {
-                    BtlvEffect_SetTimerVisible(BATTLE_VIEW_TIMER_BATTLE, 1, 1);
+                    BattleViewEffect_SetTimerVisible(BATTLE_VIEW_TIMER_BATTLE, 1, 1);
                 }
             }
             BattleClient_SaveFrontMonHp(client);
@@ -1353,7 +1353,7 @@ static u32 BattleClient_GetFrontMonHpLossRatio(BtlClient *client) {
 }
 
 static BattleMon *BattleClient_GetSingleBattleFrontMon(BtlClient *client) {
-    if (BtlSetup_GetBattleStyle(client->mainModule) == 0 && !GetCommMode(client->mainModule)) {
+    if (BattleSetup_GetBattleStyle(client->mainModule) == 0 && !GetCommMode(client->mainModule)) {
         u8 pos = GetOpponentClientID(client->mainModule, client->clientId, 0);
 
         return GetClientMonData(client->pokemonCon, pos, 0);
@@ -1410,25 +1410,25 @@ static u8 BattleClient_PickRotation(u8 dir) {
 
     if (dir == 0) {
         if (rand < 30) {
-            dir = BTLV_EFFECT_ROTATE_THIRD;
+            dir = BATTLE_VIEW_EFFECT_ROTATE_THIRD;
         } else if (rand < 60) {
-            dir = BTLV_EFFECT_ROTATE_SECOND;
+            dir = BATTLE_VIEW_EFFECT_ROTATE_SECOND;
         } else {
-            dir = BTLV_EFFECT_ROTATE_NONE;
+            dir = BATTLE_VIEW_EFFECT_ROTATE_NONE;
         }
     } else {
         // The rotation picked so far, a BTLV_EFFECT_ROTATE_*: the next pick keeps the front or brings the second or
         // third up, never the same one
         switch (dir) {
-        case BTLV_EFFECT_ROTATE_NONE:
+        case BATTLE_VIEW_EFFECT_ROTATE_NONE:
         default:
-            dir = rand < 50 ? BTLV_EFFECT_ROTATE_SECOND : BTLV_EFFECT_ROTATE_THIRD;
+            dir = rand < 50 ? BATTLE_VIEW_EFFECT_ROTATE_SECOND : BATTLE_VIEW_EFFECT_ROTATE_THIRD;
             break;
-        case BTLV_EFFECT_ROTATE_THIRD:
-            dir = rand < 40 ? BTLV_EFFECT_ROTATE_SECOND : BTLV_EFFECT_ROTATE_NONE;
+        case BATTLE_VIEW_EFFECT_ROTATE_THIRD:
+            dir = rand < 40 ? BATTLE_VIEW_EFFECT_ROTATE_SECOND : BATTLE_VIEW_EFFECT_ROTATE_NONE;
             break;
-        case BTLV_EFFECT_ROTATE_SECOND:
-            dir = rand < 40 ? BTLV_EFFECT_ROTATE_THIRD : BTLV_EFFECT_ROTATE_NONE;
+        case BATTLE_VIEW_EFFECT_ROTATE_SECOND:
+            dir = rand < 40 ? BATTLE_VIEW_EFFECT_ROTATE_THIRD : BATTLE_VIEW_EFFECT_ROTATE_NONE;
             break;
         }
     }
@@ -1447,15 +1447,15 @@ static BOOL BattleClient_AISelectRotation(BtlClient *client, s32 *seq) {
 }
 
 static void BattleClient_StartCommandLimitTimer(BtlClient *client) {
-    if (client->cmdLimitTime != 0) {
-        BtlvEffect_SetTimerVisible(BATTLE_VIEW_TIMER_COMMAND, 1, 1);
+    if (client->commandLimitTime != 0) {
+        BattleViewEffect_SetTimerVisible(BATTLE_VIEW_TIMER_COMMAND, 1, 1);
         client->commandLimitOver = FALSE;
     }
 }
 
 static BOOL CheckIfOverCommandLimit(BtlClient *client) {
-    if (client->cmdLimitTime != 0) {
-        if (!client->commandLimitOver && BtlvEffect_IsTimeUp(BATTLE_VIEW_TIMER_COMMAND)) {
+    if (client->commandLimitTime != 0) {
+        if (!client->commandLimitOver && BattleViewEffect_IsTimeUp(BATTLE_VIEW_TIMER_COMMAND)) {
             client->commandLimitOver = TRUE;
         }
         return client->commandLimitOver;
@@ -1474,13 +1474,13 @@ static BOOL CheckActionSelectForceQuit(BtlClient *client, BattleClientCommandPro
 }
 
 static void BattleClient_HideCommandLimitTimer(BtlClient *client) {
-    if (client->cmdLimitTime != 0) {
-        BtlvEffect_SetTimerVisible(BATTLE_VIEW_TIMER_COMMAND, 0, 0);
+    if (client->commandLimitTime != 0) {
+        BattleViewEffect_SetTimerVisible(BATTLE_VIEW_TIMER_COMMAND, 0, 0);
     }
 }
 
 static void BattleClient_SetActionPromptMessage(BtlClient *client, BattleMon *mon, BtlvStringParam *param) {
-    if (BtlSetup_GetBattleStyle(client->mainModule) != BTL_STYLE_ROTATION) {
+    if (BattleSetup_GetBattleStyle(client->mainModule) != BTL_STYLE_ROTATION) {
         BattleView_StringParam_Setup(param, BATTLE_VIEW_STRING_STD, 0x45);
         BattleView_StringParam_AddArg(param, GetMonID(mon));
         BattleView_StringParam_SetWait(param, 0);
@@ -1634,9 +1634,9 @@ static BOOL BattleClient_PlayerSelectAction(BtlClient *client, s32 *seq) {
     return BattleClient_PlayerSelectActionNormal(client, seq);
 }
 
-static void Studio_SetSequence(BattleClientStudioWork *studio, u8 seq, u8 nextSeq) {
+static void Studio_SetSequence(BattleClientStudioWork *studio, u8 seq, u8 nextSequence) {
     studio->seq = seq;
-    studio->nextSeq = nextSeq;
+    studio->nextSequence = nextSequence;
 }
 
 static BOOL Studio_PlayTurnMessages(BtlClient *client) {
@@ -1654,14 +1654,14 @@ static BOOL Studio_PlayTurnMessages(BtlClient *client) {
         }
         break;
     case STUDIO_TURN_SEQUENCE_START_EFFECT_1:
-        BtlvEffect_SetTrainer(
+        BattleViewEffect_SetTrainer(
             GetClientTrainerClass(client->mainModule, GetPlayerOpponentClientID(client->mainModule, 1)), 9, 0, 0, 0);
-        BtlvMcss_SetAnimation(BtlvEffect_GetMcss(), 9, 1);
-        BtlvEffect_Start(0x298);
+        BattleViewMultiCellSprite_SetAnimation(BattleViewEffect_GetMultiCellSprite(), 9, 1);
+        BattleViewEffect_Start(0x298);
         Studio_SetSequence(&client->studio, STUDIO_TURN_SEQUENCE_WAIT_EFFECT, STUDIO_TURN_SEQUENCE_START_EFFECT_2);
         break;
     case STUDIO_TURN_SEQUENCE_START_EFFECT_2:
-        BtlvEffect_Start(0x294);
+        BattleViewEffect_Start(0x294);
         Studio_SetSequence(&client->studio, STUDIO_TURN_SEQUENCE_WAIT_EFFECT, STUDIO_TURN_SEQUENCE_MESSAGE_1);
         break;
     case STUDIO_TURN_SEQUENCE_MESSAGE_1:
@@ -1695,18 +1695,18 @@ static BOOL Studio_PlayTurnMessages(BtlClient *client) {
         }
         break;
     case STUDIO_TURN_SEQUENCE_END_EFFECT_1:
-        BtlvEffect_Start(0x299);
+        BattleViewEffect_Start(0x299);
         Studio_SetSequence(&client->studio, STUDIO_TURN_SEQUENCE_WAIT_EFFECT, STUDIO_TURN_SEQUENCE_END_EFFECT_2);
         break;
     case STUDIO_TURN_SEQUENCE_END_EFFECT_2:
-        BtlvEffect_Start(0x295);
+        BattleViewEffect_Start(0x295);
         Studio_SetSequence(&client->studio, STUDIO_TURN_SEQUENCE_WAIT_EFFECT, STUDIO_TURN_SEQUENCE_END);
         break;
     case STUDIO_TURN_SEQUENCE_END:
         return TRUE;
     case STUDIO_TURN_SEQUENCE_WAIT_EFFECT:
-        if (!BtlvEffect_IsBusy()) {
-            client->studio.seq = client->studio.nextSeq;
+        if (!BattleViewEffect_IsBusy()) {
+            client->studio.seq = client->studio.nextSequence;
         }
         break;
     }
@@ -1853,7 +1853,7 @@ static void Studio_StartChoiceSelect(BtlClient *client, const BattleScriptedRule
     }
     BattleViewCore_SetupChoice(client->viewCore, count, &studio->choice);
     for (i = 0; i < count; i++) {
-        studio->stringBufs[i] = GFL_StrBufCreate(0x28, client->heapId);
+        studio->stringBufs[i] = GFL_StringBufCreate(0x28, client->heapId);
         BattleString_FormatMovieScriptMessage(studio->stringBufs[i], rules->scenes[studio->scene].choices[i].msgId);
         BattleViewCore_SetChoiceString(client->viewCore, i, studio->stringBufs[i]);
     }
@@ -1865,7 +1865,7 @@ static void Studio_FreeChoiceStringBufs(BattleClientStudioWork *studio) {
 
     for (i = 0; i < 4; i++) {
         if (studio->stringBufs[i] != NULL) {
-            GFL_StrBufFree(studio->stringBufs[i]);
+            GFL_StringBufFree(studio->stringBufs[i]);
             studio->stringBufs[i] = NULL;
         }
     }
@@ -1942,11 +1942,11 @@ static BOOL Studio_PlayScene(BtlClient *client) {
         client->studio.messageStep++;
         break;
     case STUDIO_SCENE_SEQUENCE_END_EFFECT_1:
-        BtlvEffect_Start(0x299);
+        BattleViewEffect_Start(0x299);
         Studio_SetSequence(&client->studio, STUDIO_SCENE_SEQUENCE_WAIT_EFFECT, STUDIO_SCENE_SEQUENCE_END_EFFECT_2);
         break;
     case STUDIO_SCENE_SEQUENCE_END_EFFECT_2:
-        BtlvEffect_Start(0x295);
+        BattleViewEffect_Start(0x295);
         Studio_SetSequence(&client->studio, STUDIO_SCENE_SEQUENCE_WAIT_EFFECT, STUDIO_SCENE_SEQUENCE_END);
         client->studio.stagingState = 0;
         break;
@@ -2008,22 +2008,22 @@ static BOOL Studio_PlayScene(BtlClient *client) {
         Studio_ClearSceneTriggers(&client->studio);
         return TRUE;
     case STUDIO_SCENE_SEQUENCE_WAIT_EFFECT:
-        if (!BtlvEffect_IsBusy()) {
-            client->studio.seq = client->studio.nextSeq;
+        if (!BattleViewEffect_IsBusy()) {
+            client->studio.seq = client->studio.nextSequence;
         }
         break;
     case STUDIO_SCENE_SEQUENCE_WAIT_MESSAGE:
         if (BattleViewCore_WaitMessage(client->viewCore)) {
-            client->studio.seq = client->studio.nextSeq;
+            client->studio.seq = client->studio.nextSequence;
         }
         break;
     case STUDIO_SCENE_SEQUENCE_CUTIN_START_EFFECT_1:
-        BtlvEffect_Start(0x29e);
+        BattleViewEffect_Start(0x29e);
         Studio_SetSequence(&client->studio, STUDIO_SCENE_SEQUENCE_WAIT_EFFECT,
                            STUDIO_SCENE_SEQUENCE_CUTIN_START_EFFECT_2);
         break;
     case STUDIO_SCENE_SEQUENCE_CUTIN_START_EFFECT_2:
-        BtlvEffect_Start(0x29f);
+        BattleViewEffect_Start(0x29f);
         Studio_SetSequence(&client->studio, STUDIO_SCENE_SEQUENCE_WAIT_EFFECT, STUDIO_SCENE_SEQUENCE_CUTIN_START);
         break;
     case STUDIO_SCENE_SEQUENCE_CUTIN_START: {
@@ -2046,12 +2046,12 @@ static BOOL Studio_PlayScene(BtlClient *client) {
         }
         break;
     case STUDIO_SCENE_SEQUENCE_CUTIN_END_EFFECT_1:
-        BtlvEffect_Start(0x2a0);
+        BattleViewEffect_Start(0x2a0);
         Studio_SetSequence(&client->studio, STUDIO_SCENE_SEQUENCE_WAIT_EFFECT,
                            STUDIO_SCENE_SEQUENCE_CUTIN_END_EFFECT_2);
         break;
     case STUDIO_SCENE_SEQUENCE_CUTIN_END_EFFECT_2:
-        BtlvEffect_Start(0x2a1);
+        BattleViewEffect_Start(0x2a1);
         Studio_SetSequence(&client->studio, STUDIO_SCENE_SEQUENCE_WAIT_EFFECT, STUDIO_SCENE_SEQUENCE_END);
         break;
     }
@@ -2113,9 +2113,9 @@ static s32 Studio_GetNextState(BattleClientStudioWork *studio, s32 event) {
     return next;
 }
 
-static void Studio_SetStagingWait(BattleClientStudioWork *studio, u8 nextSeq) {
+static void Studio_SetStagingWait(BattleClientStudioWork *studio, u8 nextSequence) {
     studio->stagingSequence = 9;
-    studio->stagingNextSequence = nextSeq;
+    studio->stagingNextSequence = nextSequence;
 }
 
 // The staging's steps, the transition table's next values: each starts a staging effect (an effect ID that no
@@ -2131,54 +2131,54 @@ static BOOL Studio_UpdateStaging(const BattleScriptedRules *rules, BtlClient *cl
         }
         break;
     case 1:
-        BtlvEffect_SetTrainer(
+        BattleViewEffect_SetTrainer(
             GetClientTrainerClass(client->mainModule, GetPlayerOpponentClientID(client->mainModule, 1)), 9, 0, 0, 0);
-        BtlvMcss_SetAnimation(BtlvEffect_GetMcss(), 9, 1);
-        BtlvEffect_Start(0x298);
+        BattleViewMultiCellSprite_SetAnimation(BattleViewEffect_GetMultiCellSprite(), 9, 1);
+        BattleViewEffect_Start(0x298);
         Studio_SetStagingWait(&client->studio, 0);
         client->studio.stagingState = (client->studio.stagingState & 0xf) | 0x10;
         break;
     case 2:
-        BtlvEffect_Start(0x294);
+        BattleViewEffect_Start(0x294);
         Studio_SetStagingWait(&client->studio, 0);
         client->studio.stagingState = (client->studio.stagingState & 0xf0) | 0x01;
         break;
     case 3:
-        BtlvEffect_Start(0x299);
+        BattleViewEffect_Start(0x299);
         Studio_SetStagingWait(&client->studio, 0);
         client->studio.stagingState = client->studio.stagingState & 0xf;
         break;
     case 4:
-        BtlvEffect_Start(0x295);
+        BattleViewEffect_Start(0x295);
         Studio_SetStagingWait(&client->studio, 0);
         client->studio.stagingState = client->studio.stagingState & 0xf0;
         break;
     case 5:
-        BtlvEffect_Start(0x29a);
+        BattleViewEffect_Start(0x29a);
         Studio_SetStagingWait(&client->studio, 0);
         client->studio.stagingState = (client->studio.stagingState & 0xf) | 0x20;
         break;
     case 6:
-        BtlvEffect_Start(0x29b);
+        BattleViewEffect_Start(0x29b);
         Studio_SetStagingWait(&client->studio, 0);
         client->studio.stagingState = (client->studio.stagingState & 0xf0) | 0x02;
         break;
     case 7:
-        BtlvEffect_SetTrainer(
+        BattleViewEffect_SetTrainer(
             GetClientTrainerClass(client->mainModule, GetPlayerOpponentClientID(client->mainModule, 1)), 9, 0, 0, 0);
-        BtlvMcss_SetAnimation(BtlvEffect_GetMcss(), 9, 1);
-        BtlvEffect_Start(0x298);
-        BtlvEffect_Start(0x29c);
+        BattleViewMultiCellSprite_SetAnimation(BattleViewEffect_GetMultiCellSprite(), 9, 1);
+        BattleViewEffect_Start(0x298);
+        BattleViewEffect_Start(0x29c);
         Studio_SetStagingWait(&client->studio, 0);
         client->studio.stagingState = (client->studio.stagingState & 0xf) | 0x10;
         break;
     case 8:
-        BtlvEffect_Start(0x29d);
+        BattleViewEffect_Start(0x29d);
         Studio_SetStagingWait(&client->studio, 0);
         client->studio.stagingState = (client->studio.stagingState & 0xf0) | 0x01;
         break;
     case 9:
-        if (!BtlvEffect_IsBusy()) {
+        if (!BattleViewEffect_IsBusy()) {
             client->studio.stagingSequence = client->studio.stagingNextSequence;
         }
         break;
@@ -2225,26 +2225,26 @@ static BOOL Studio_ChangeField(BtlClient *client) {
             }
         }
         if (client->studio.newField > 0) {
-            BtlvEffect_StartPaletteFade(BTLV_EFFECT_FADE_FIELD, 0, 0x10, 0, 0);
+            BattleViewEffect_StartPaletteFade(BATTLE_VIEW_EFFECT_FADE_FIELD, 0, 0x10, 0, 0);
             client->studio.seq++;
         } else {
             return TRUE;
         }
         break;
     case FIELD_SEQUENCE_FADE_OUT:
-        if (!BtlvEffect_IsPaletteFading(BTLV_EFFECT_FADE_FIELD)) {
-            BtlvEffect_SetVanish(BTLV_EFFECT_VANISH_FIELD, TRUE);
+        if (!BattleViewEffect_IsPaletteFading(BATTLE_VIEW_EFFECT_FADE_FIELD)) {
+            BattleViewEffect_SetVanish(BATTLE_VIEW_EFFECT_VANISH_FIELD, TRUE);
             client->studio.seq++;
         }
         break;
     case FIELD_SEQUENCE_RELOAD:
-        BtlvEffect_ReloadField(client->studio.newField);
-        BtlvEffect_StartPaletteFade(BTLV_EFFECT_FADE_FIELD, 0x10, 0, 0, 0);
+        BattleViewEffect_ReloadField(client->studio.newField);
+        BattleViewEffect_StartPaletteFade(BATTLE_VIEW_EFFECT_FADE_FIELD, 0x10, 0, 0, 0);
         client->studio.seq++;
         break;
     case FIELD_SEQUENCE_FADE_IN:
-        BtlvEffect_SetVanish(BTLV_EFFECT_VANISH_FIELD, FALSE);
-        if (!BtlvEffect_IsPaletteFading(BTLV_EFFECT_FADE_FIELD)) {
+        BattleViewEffect_SetVanish(BATTLE_VIEW_EFFECT_VANISH_FIELD, FALSE);
+        if (!BattleViewEffect_IsPaletteFading(BATTLE_VIEW_EFFECT_FADE_FIELD)) {
             client->studio.seq++;
         }
         break;
@@ -2280,7 +2280,7 @@ static BOOL Studio_ShowResult(BtlClient *client) {
     case STUDIO_RESULT_SEQUENCE_INIT:
         setup = GetBattleSetupParam(client->mainModule);
         rules = GetStudioRules(client->mainModule);
-        if (GetBattleResultForClient(client) == BTL_RESULT_VICTORY) {
+        if (GetBattleResultForClient(client) == BATTLE_RESULT_VICTORY) {
             client->turnCount = STUDIO_TURN_WINDOW;
         } else {
             client->turnCount = STUDIO_TURN_LOSE;
@@ -2289,18 +2289,18 @@ static BOOL Studio_ShowResult(BtlClient *client) {
         client->studio.seq = STUDIO_RESULT_SEQUENCE_RESULT_EFFECT;
         break;
     case STUDIO_RESULT_SEQUENCE_RESULT_EFFECT:
-        BtlvEffect_Start(0x2a2);
+        BattleViewEffect_Start(0x2a2);
         Studio_SetSequence(&client->studio, STUDIO_RESULT_SEQUENCE_WAIT_EFFECT, STUDIO_RESULT_SEQUENCE_START_EFFECT_1);
         break;
     case STUDIO_RESULT_SEQUENCE_START_EFFECT_1:
-        BtlvEffect_SetTrainer(
+        BattleViewEffect_SetTrainer(
             GetClientTrainerClass(client->mainModule, GetPlayerOpponentClientID(client->mainModule, 1)), 9, 0, 0, 0);
-        BtlvMcss_SetAnimation(BtlvEffect_GetMcss(), 9, 1);
-        BtlvEffect_Start(0x298);
+        BattleViewMultiCellSprite_SetAnimation(BattleViewEffect_GetMultiCellSprite(), 9, 1);
+        BattleViewEffect_Start(0x298);
         Studio_SetSequence(&client->studio, STUDIO_RESULT_SEQUENCE_WAIT_EFFECT, STUDIO_RESULT_SEQUENCE_START_EFFECT_2);
         break;
     case STUDIO_RESULT_SEQUENCE_START_EFFECT_2:
-        BtlvEffect_Start(0x294);
+        BattleViewEffect_Start(0x294);
         Studio_SetSequence(&client->studio, STUDIO_RESULT_SEQUENCE_WAIT_EFFECT, STUDIO_RESULT_SEQUENCE_MESSAGE_1);
         break;
     case STUDIO_RESULT_SEQUENCE_MESSAGE_1:
@@ -2324,12 +2324,12 @@ static BOOL Studio_ShowResult(BtlClient *client) {
         break;
     case STUDIO_RESULT_SEQUENCE_WAIT_MESSAGE:
         if (BattleViewCore_WaitMessage(client->viewCore)) {
-            client->studio.seq = client->studio.nextSeq;
+            client->studio.seq = client->studio.nextSequence;
         }
         break;
     case STUDIO_RESULT_SEQUENCE_WAIT_EFFECT:
-        if (!BtlvEffect_IsBusy()) {
-            client->studio.seq = client->studio.nextSeq;
+        if (!BattleViewEffect_IsBusy()) {
+            client->studio.seq = client->studio.nextSequence;
         }
         break;
     case STUDIO_RESULT_SEQUENCE_END:
@@ -2662,16 +2662,16 @@ static BOOL BattleClient_ActionTrainerHint(BtlClient *client, s32 *seq) {
     case TRAINER_HINT_SEQUENCE_START: {
         u8 clientId = GetPlayerOpponentClientID(client->mainModule, 0);
         u16 trainerId = GetClientTrainerID(client->mainModule, clientId);
-        BtlvEffect_SetTrainer(GetClientTrainerClass(client->mainModule, clientId), 9, 0, 0, 0);
-        BtlvEffect_Start(0x270);
+        BattleViewEffect_SetTrainer(GetClientTrainerClass(client->mainModule, clientId), 9, 0, 0, 0);
+        BattleViewEffect_Start(0x270);
         BattleViewCore_StartMessageTrainer(client->viewCore, trainerId, client->hintMessageId);
         // The last-mon hints, 0x13 and 0x14 of sTrainerHintMsgs, are the ones that start the superior BGM
         if ((client->hintMessageId == 0x13 || client->hintMessageId == 0x14) &&
             BattleCalculation_IsGymLeaderClass(GetClientTrainerClass(client->mainModule, clientId)) &&
             !client->superiorBgmPlayed) {
-            BtlvEffect_ReserveBgm(SEQ_BGM_BATTLESUPERIOR);
-            if (!BtlvEffect_IsPinchBgm()) {
-                GFL_SndBGMFadeOut(8);
+            BattleViewEffect_ReserveBgm(SEQ_BGM_BATTLESUPERIOR);
+            if (!BattleViewEffect_IsPinchBgm()) {
+                GFL_SoundBGMFadeOut(8);
                 *seq = TRAINER_HINT_SEQUENCE_WAIT_BGM_FADE;
                 break;
             }
@@ -2680,20 +2680,20 @@ static BOOL BattleClient_ActionTrainerHint(BtlClient *client, s32 *seq) {
         break;
     }
     case TRAINER_HINT_SEQUENCE_WAIT_BGM_FADE:
-        if (!GFL_SndBGMIsFading()) {
-            GFL_SndBGMPlay(SEQ_BGM_BATTLESUPERIOR, 0xffff);
+        if (!GFL_SoundBGMIsFading()) {
+            GFL_SoundBGMPlay(SEQ_BGM_BATTLESUPERIOR, 0xffff);
             client->superiorBgmPlayed = TRUE;
             (*seq)++;
         }
         break;
     case TRAINER_HINT_SEQUENCE_WAIT_EFFECT:
-        if (!BtlvEffect_IsBusy() && BattleViewCore_WaitMessage(client->viewCore)) {
-            BtlvEffect_Start(0x271);
+        if (!BattleViewEffect_IsBusy() && BattleViewCore_WaitMessage(client->viewCore)) {
+            BattleViewEffect_Start(0x271);
             (*seq)++;
         }
         break;
     case TRAINER_HINT_SEQUENCE_END:
-        if (!BtlvEffect_IsBusy()) {
+        if (!BattleViewEffect_IsBusy()) {
             BattleClient_SetSelectActorProc(client, BattleClient_ActionSelectRoot);
         }
         break;
@@ -2712,7 +2712,7 @@ static BOOL CheckTrainerHintMessage(BtlClient *client, u16 *msgId) {
     int trainerId;
     u32 msg;
 
-    if (BtlSetup_GetBattleType(client->mainModule) == 1) {
+    if (BattleSetup_GetBattleType(client->mainModule) == 1) {
         i = 0;
         clientId = GetPlayerOpponentClientID(client->mainModule, 0);
         trainerId = GetClientTrainerID(client->mainModule, clientId);
@@ -2734,7 +2734,7 @@ static BOOL CheckTrainerHintMessage(BtlClient *client, u16 *msgId) {
             for (i = 0; i < 4; i++) {
                 if (client->hintShown[i] == 0) {
                     msg = sTrainerHintMsgs[i];
-                    if (TrainerMsg_CheckExists(trainerId, msg, client->heapId)) {
+                    if (TrainerMessage_CheckExists(trainerId, msg, client->heapId)) {
                         // The trainer hint messages' IDs, which sTrainerHintMsgs holds
                         switch (msg) {
                         case 0x12:
@@ -2780,7 +2780,7 @@ static BOOL CheckTrainerHintMessage(BtlClient *client, u16 *msgId) {
 static BOOL BattleClient_ActionSelectFight(BtlClient *client, s32 *seq) {
     switch (*seq) {
     case FIGHT_SEQUENCE_INIT:
-        if (BtlSetup_GetBattleStyle(client->mainModule) != BTL_STYLE_ROTATION) {
+        if (BattleSetup_GetBattleStyle(client->mainModule) != BTL_STYLE_ROTATION) {
             if (CheckForSelectableMove(client, client->procMon, client->procAction)) {
                 BattleClient_SetSelectActorProc(client, BattleClient_ActionSelectAutoRest);
             } else {
@@ -2816,7 +2816,7 @@ static BOOL BattleClient_ActionSelectFight(BtlClient *client, s32 *seq) {
                 u8 rotatePosition = 0;
                 u32 pos = client->procActionIdx;
 
-                if (BtlSetup_GetBattleStyle(client->mainModule) == BTL_STYLE_ROTATION) {
+                if (BattleSetup_GetBattleStyle(client->mainModule) == BTL_STYLE_ROTATION) {
                     rotatePosition = client->rotationParam.rotateAction.bits.target;
                     pos = GetRotationInSlot(rotatePosition);
                     mon = client->rotationParam.mons[pos].mon;
@@ -2834,7 +2834,7 @@ static BOOL BattleClient_ActionSelectFight(BtlClient *client, s32 *seq) {
                     BattleClient_ShowSelectMessage(client, &client->stringParam);
                     *seq = FIGHT_SEQUENCE_WAIT_UNSELECTABLE_MESSAGE;
                 } else {
-                    if (BtlSetup_GetBattleStyle(client->mainModule) == BTL_STYLE_ROTATION && rotatePosition != 0 &&
+                    if (BattleSetup_GetBattleStyle(client->mainModule) == BTL_STYLE_ROTATION && rotatePosition != 0 &&
                         rotatePosition != 1 && !IsFainted(mon)) {
                         u16 move = BattleAction_GetFightMove(&client->rotationParam.action);
                         BattleAction_SetRotationParam(client->procAction++, rotatePosition);
@@ -2847,7 +2847,7 @@ static BOOL BattleClient_ActionSelectFight(BtlClient *client, s32 *seq) {
         }
         break;
     case FIGHT_SEQUENCE_CHECK_TARGET:
-        if (BattleCalculation_IsDoubleOrTripleStyle(BtlSetup_GetBattleStyle(client->mainModule))) {
+        if (BattleCalculation_IsDoubleOrTripleStyle(BattleSetup_GetBattleStyle(client->mainModule))) {
             *seq = FIGHT_SEQUENCE_START_TARGET_SELECT;
         } else {
             BattleClient_SetSelectActorProc(client, BattleClient_ActionSelectAutoRest);
@@ -3097,7 +3097,7 @@ static BOOL BattleClient_ActionSelectStudioChoice(BtlClient *client, s32 *seq) {
 }
 
 static BOOL IsPokemonBallTargetHiding(BtlClient *client) {
-    if (BtlSetup_GetBattleType(client->mainModule) == 0) {
+    if (BattleSetup_GetBattleType(client->mainModule) == 0) {
         BattleParty *party = GetClientParty(client->pokemonCon, 1);
         u32 numberMons = GetNumberMonsInParty(party);
         u32 numberFront = GetActivePositionCount(client->mainModule);
@@ -3276,7 +3276,7 @@ static BOOL BattleClient_ActionSelectFinish(BtlClient *client, s32 *seq) {
         }
         break;
     case FINISH_SEQUENCE_WAIT_EFFECT:
-        if (!BtlvEffect_IsBusy()) {
+        if (!BattleViewEffect_IsBusy()) {
             BattleClient_HideCommandLimitTimer(client);
             (*seq)++;
             return TRUE;
@@ -3739,7 +3739,7 @@ static BOOL ShouldSwitchIfPerishSongLastTurn(BtlClient *client, BattleMon *mon) 
 }
 
 static BOOL ShouldSwitchIfWonderGuard(BtlClient *client, BattleMon *mon, BattleMon *target) {
-    if (BtlSetup_GetBattleStyle(client->mainModule) != BTL_STYLE_SINGLE) {
+    if (BattleSetup_GetBattleStyle(client->mainModule) != BTL_STYLE_SINGLE) {
         return FALSE;
     }
     if (GetBattleMonStat(target, BATTLEMON_EFFECTIVE_ABILITY) == ABILITY_WONDER_GUARD &&
@@ -3883,7 +3883,7 @@ static BOOL FinalSwitchChecks(BtlClient *client, BattleMon *mon, BattleMon *targ
     }
     if (GetDamageReceived(mon, 1, 0, &record)) {
         numberMons = GetNumberMonsInParty(client->party);
-        for (i = GetNumberMonsOnField(BtlSetup_GetBattleStyle(client->mainModule), client->numberCoverPosition);
+        for (i = GetNumberMonsOnField(BattleSetup_GetBattleStyle(client->mainModule), client->numberCoverPosition);
              i < numberMons; i++) {
             if (!IsAISwitchReserved(client, i)) {
                 BattleMon *candidate = GetBattleMonFromParty(client->party, i);
@@ -3911,7 +3911,7 @@ static BOOL FinalSwitchChecks(BtlClient *client, BattleMon *mon, BattleMon *targ
 static BOOL CheckMonsForTypeAbsorbingAbility(BtlClient *client, u16 ability, u8 *slot) {
     u32 numberMons = GetNumberMonsInParty(client->party);
     u32 i;
-    for (i = GetNumberMonsOnField(BtlSetup_GetBattleStyle(client->mainModule), client->numberCoverPosition);
+    for (i = GetNumberMonsOnField(BattleSetup_GetBattleStyle(client->mainModule), client->numberCoverPosition);
          i < numberMons; i++) {
         if (!IsAISwitchReserved(client, i)) {
             BattleMon *candidate = GetBattleMonFromParty(client->party, i);
@@ -3927,7 +3927,7 @@ static BOOL CheckMonsForTypeAbsorbingAbility(BtlClient *client, u16 ability, u8 
 static BOOL CheckIfMonToSwitchToWithSEMove(BtlClient *client, BattleMon *target, s32 minEffectiveness) {
     u32 numberMons = GetNumberMonsInParty(client->party);
     u32 i;
-    for (i = GetNumberMonsOnField(BtlSetup_GetBattleStyle(client->mainModule), client->numberCoverPosition);
+    for (i = GetNumberMonsOnField(BattleSetup_GetBattleStyle(client->mainModule), client->numberCoverPosition);
          i < numberMons; i++) {
         if (!IsAISwitchReserved(client, i) &&
             DoesMonHaveSuperEffectiveMove(client, GetBattleMonFromParty(client->party, i), target, minEffectiveness)) {
@@ -3953,8 +3953,8 @@ static BOOL FindPartyMonResistingType(BtlClient *client, u8 moveType, s32 maxEff
     u32 i;
     BattleMon *mon;
 
-    for (i = GetNumberMonsOnField(BtlSetup_GetBattleStyle(client->mainModule), client->numberCoverPosition); i < count;
-         i++) {
+    for (i = GetNumberMonsOnField(BattleSetup_GetBattleStyle(client->mainModule), client->numberCoverPosition);
+         i < count; i++) {
         if (!IsAISwitchReserved(client, i)) {
             mon = GetBattleMonFromParty(client->party, i);
             if (CanPokemonBattle(mon) &&
@@ -4011,7 +4011,7 @@ static BOOL AISelectAction(BtlClient *client, s32 *seq) {
     u8 partyIdx;
     u16 item;
     u8 rotatePosition;
-    u8 partyPos;
+    u8 partyPosition;
     u16 move;
     u8 moveIdx;
     u8 target;
@@ -4054,18 +4054,18 @@ static BOOL AISelectAction(BtlClient *client, s32 *seq) {
             *seq = AI_SELECT_SEQUENCE_NEXT;
             break;
         }
-        if (BtlSetup_GetBattleType(client->mainModule) != 0 &&
+        if (BattleSetup_GetBattleType(client->mainModule) != 0 &&
             AISwitchChecks(client, client->procMon, client->procActionIdx, &partyIdx)) {
             BattleAction_SetChangeParam(client->procAction, client->procActionIdx, partyIdx);
             *seq = AI_SELECT_SEQUENCE_NEXT;
             break;
         }
-        if (BtlSetup_GetBattleStyle(client->mainModule) == BTL_STYLE_ROTATION) {
+        if (BattleSetup_GetBattleStyle(client->mainModule) == BTL_STYLE_ROTATION) {
             rotatePosition = AIPickRotationPosition(client);
             if (rotatePosition != 1) {
-                partyPos = GetRotationInSlot(rotatePosition);
+                partyPosition = GetRotationInSlot(rotatePosition);
                 BattleAction_SetRotationParam(client->procAction, rotatePosition);
-                client->procMon = GetBattleMonFromParty(client->party, partyPos);
+                client->procMon = GetBattleMonFromParty(client->party, partyPosition);
                 client->extraActionCount = 1;
                 client->procAction++;
             }
@@ -4126,7 +4126,7 @@ static BOOL AISelectAction(BtlClient *client, s32 *seq) {
 static u8 GetNumberBattleReadyPartyMons(BtlClient *client, u8 *list) {
     u8 num;
     u8 count = GetNumberMonsInParty(client->party);
-    u8 i = GetNumberMonsOnField(BtlSetup_GetBattleStyle(client->mainModule), client->numberCoverPosition);
+    u8 i = GetNumberMonsOnField(BattleSetup_GetBattleStyle(client->mainModule), client->numberCoverPosition);
 
     num = 0;
     for (; i < count; i++) {
@@ -4327,7 +4327,7 @@ static BOOL AISelectChangePokemon(BtlClient *client, s32 *seq) {
                 PickBestMonToSwitchInto(client, list, num, defender);
             }
             if (count > num) {
-                if (BtlSetup_GetBattleStyle(client->mainModule) == BTL_STYLE_ROTATION) {
+                if (BattleSetup_GetBattleStyle(client->mainModule) == BTL_STYLE_ROTATION) {
                     size = RotateToLivingMon(client, client->actions);
                     if (size != 0) {
                         client->returnDataSize = size;
@@ -4467,7 +4467,7 @@ static BOOL PlayerSelectChangePokemon(BtlClient *client, s32 *seq, u8 mode) {
 }
 
 static BOOL IsRotationFrontFainted(BtlClient *client) {
-    if (BtlSetup_GetBattleStyle(client->mainModule) == BTL_STYLE_ROTATION &&
+    if (BattleSetup_GetBattleStyle(client->mainModule) == BTL_STYLE_ROTATION &&
         IsFainted(GetBattleMonFromParty(client->party, 0))) {
         return TRUE;
     }
@@ -4597,13 +4597,13 @@ static BOOL BattleClient_ExitCommBattle(BtlClient *client, s32 *seq) {
         isMulti = IsMultiMode(client->mainModule);
         SetBattleResult(client->mainModule, result);
         switch (result) {
-        case BTL_RESULT_VICTORY:
+        case BATTLE_RESULT_VICTORY:
             msg = isMulti ? 0x31 : 0x30;
             break;
-        case BTL_RESULT_DEFEAT:
+        case BATTLE_RESULT_DEFEAT:
             msg = isMulti ? 0x33 : 0x32;
             break;
-        case BTL_RESULT_DRAW:
+        case BATTLE_RESULT_DRAW:
             msg = isMulti ? 0x35 : 0x34;
             break;
         default:
@@ -4615,11 +4615,11 @@ static BOOL BattleClient_ExitCommBattle(BtlClient *client, s32 *seq) {
             BattleView_StringParam_AddArg(&client->stringParam, GetPlayerOpponentClientID(client->mainModule, 1));
         }
         BattleViewCore_StartMessage(client->viewCore, &client->stringParam);
-        if (result == BTL_RESULT_VICTORY) {
-            GFL_SndBGMPlay(GetWindowBGM(client->mainModule), 0xffff);
+        if (result == BATTLE_RESULT_VICTORY) {
+            GFL_SoundBGMPlay(GetWindowBGM(client->mainModule), 0xffff);
             (*seq)++;
         } else {
-            GFL_SndBGMFadeOut(30);
+            GFL_SoundBGMFadeOut(30);
             *seq += 2;
         }
         break;
@@ -4634,8 +4634,8 @@ static BOOL BattleClient_ExitCommBattle(BtlClient *client, s32 *seq) {
         }
         break;
     case EXIT_COMM_SEQUENCE_WAIT_BGM_FADE:
-        if (!GFL_SndBGMIsFading()) {
-            GFL_SndBGMStopImmediate();
+        if (!GFL_SoundBGMIsFading()) {
+            GFL_SoundBGMStopImmediate();
             return TRUE;
         }
         break;
@@ -4649,14 +4649,14 @@ static u32 GetBattleResultForClient(BtlClient *client) {
 
     BattleAdapter_GetRecvData(client->adapter, (const void **)&data);
     switch (data[1]) {
-    case BTL_RESULT_DEFEAT:
+    case BATTLE_RESULT_DEFEAT:
         if (!IsAllyClientID(data[0], client->clientId)) {
-            return BTL_RESULT_VICTORY;
+            return BATTLE_RESULT_VICTORY;
         }
         break;
-    case BTL_RESULT_VICTORY:
+    case BATTLE_RESULT_VICTORY:
         if (!IsAllyClientID(data[0], client->clientId)) {
-            return BTL_RESULT_DEFEAT;
+            return BATTLE_RESULT_DEFEAT;
         }
         break;
     }
@@ -4682,8 +4682,8 @@ static BOOL BattleClient_ExitTrainerBattle(BtlClient *client, s32 *seq) {
     switch (*seq) {
     case EXIT_TRAINER_SEQUENCE_INIT:
         if (GetStudioMode(client->mainModule) == BTL_STUDIO_MODE_NONE) {
-            if (GetBattleResultForClient(client) == BTL_RESULT_VICTORY) {
-                BtlvEffect_PlayBgm(GetWindowBGM(client->mainModule));
+            if (GetBattleResultForClient(client) == BATTLE_RESULT_VICTORY) {
+                BattleViewEffect_PlayBgm(GetWindowBGM(client->mainModule));
                 name1 = GetPlayerOpponentClientID(client->mainModule, 0);
                 name2 = GetPlayerOpponentClientID(client->mainModule, 1);
                 if (name1 == name2) {
@@ -4696,7 +4696,7 @@ static BOOL BattleClient_ExitTrainerBattle(BtlClient *client, s32 *seq) {
                 }
                 BattleViewCore_StartMessage(client->viewCore, &client->stringParam);
                 *seq = EXIT_TRAINER_SEQUENCE_TRAINER_1_IN;
-            } else if (!BtlSetup_IsBattleType(client->mainModule, BTL_SETUP_FLAG_NO_BLACKOUT)) {
+            } else if (!BattleSetup_IsBattleType(client->mainModule, BATTLE_SETUP_FLAG_NO_BLACKOUT)) {
                 name1 = GetPlayerClientID(client->mainModule);
                 BattleView_StringParam_Setup(&client->stringParam, BATTLE_VIEW_STRING_STD, 0x36);
                 BattleView_StringParam_AddArg(&client->stringParam, name1);
@@ -4709,7 +4709,7 @@ static BOOL BattleClient_ExitTrainerBattle(BtlClient *client, s32 *seq) {
         } else if (GetStudioMode(client->mainModule) == BTL_STUDIO_MODE_PLAYBACK) {
             result = GetBattleResultForClient(client);
             StudioScore_SetTurnPoints(client, &client->studio.score);
-            if (result == BTL_RESULT_VICTORY) {
+            if (result == BATTLE_RESULT_VICTORY) {
                 client->studio.seq = 0;
                 client->turnCount = STUDIO_TURN_WINDOW;
             } else {
@@ -4726,16 +4726,16 @@ static BOOL BattleClient_ExitTrainerBattle(BtlClient *client, s32 *seq) {
         break;
     case EXIT_TRAINER_SEQUENCE_TRAINER_1_IN:
         if (BattleViewCore_WaitMessage(client->viewCore)) {
-            BtlvEffect_SetTrainer(
+            BattleViewEffect_SetTrainer(
                 GetClientTrainerClass(client->mainModule, GetPlayerOpponentClientID(client->mainModule, 0)), 9, 0, 0,
                 0);
-            BtlvMcss_SetAnimation(BtlvEffect_GetMcss(), 9, 1);
-            BtlvEffect_Start(0x270);
+            BattleViewMultiCellSprite_SetAnimation(BattleViewEffect_GetMultiCellSprite(), 9, 1);
+            BattleViewEffect_Start(0x270);
             *seq = EXIT_TRAINER_SEQUENCE_TRAINER_1_MESSAGE;
         }
         break;
     case EXIT_TRAINER_SEQUENCE_TRAINER_1_MESSAGE:
-        if (!BtlvEffect_IsBusy()) {
+        if (!BattleViewEffect_IsBusy()) {
             BattleViewCore_StartMessageTrainer(
                 client->viewCore,
                 GetClientTrainerID(client->mainModule, GetPlayerOpponentClientID(client->mainModule, 0)), 1);
@@ -4746,7 +4746,7 @@ static BOOL BattleClient_ExitTrainerBattle(BtlClient *client, s32 *seq) {
         if (BattleViewCore_WaitMessage(client->viewCore)) {
             name1 = GetPlayerOpponentClientID(client->mainModule, 0);
             if (name1 != GetPlayerOpponentClientID(client->mainModule, 1)) {
-                BtlvEffect_Start(0x271);
+                BattleViewEffect_Start(0x271);
                 *seq = EXIT_TRAINER_SEQUENCE_TRAINER_2_IN;
             } else {
                 *seq = EXIT_TRAINER_SEQUENCE_PRIZE_MONEY;
@@ -4754,17 +4754,17 @@ static BOOL BattleClient_ExitTrainerBattle(BtlClient *client, s32 *seq) {
         }
         break;
     case EXIT_TRAINER_SEQUENCE_TRAINER_2_IN:
-        if (!BtlvEffect_IsBusy()) {
-            BtlvEffect_SetTrainer(
+        if (!BattleViewEffect_IsBusy()) {
+            BattleViewEffect_SetTrainer(
                 GetClientTrainerClass(client->mainModule, GetPlayerOpponentClientID(client->mainModule, 1)), 9, 0, 0,
                 0);
-            BtlvMcss_SetAnimation(BtlvEffect_GetMcss(), 9, 1);
-            BtlvEffect_Start(0x270);
+            BattleViewMultiCellSprite_SetAnimation(BattleViewEffect_GetMultiCellSprite(), 9, 1);
+            BattleViewEffect_Start(0x270);
             *seq = EXIT_TRAINER_SEQUENCE_TRAINER_2_MESSAGE;
         }
         break;
     case EXIT_TRAINER_SEQUENCE_TRAINER_2_MESSAGE:
-        if (!BtlvEffect_IsBusy()) {
+        if (!BattleViewEffect_IsBusy()) {
             BattleViewCore_StartMessageTrainer(
                 client->viewCore,
                 GetClientTrainerID(client->mainModule, GetPlayerOpponentClientID(client->mainModule, 1)), 1);
@@ -4881,22 +4881,22 @@ static BOOL BattleClient_ExitFacilityBattle(BtlClient *client, s32 *seq) {
         }
         result = GetBattleResultForClient(client);
         SetBattleResult(client->mainModule, result);
-        if (result == BTL_RESULT_VICTORY) {
-            BtlvEffect_PlayBgm(GetWindowBGM(client->mainModule));
+        if (result == BATTLE_RESULT_VICTORY) {
+            BattleViewEffect_PlayBgm(GetWindowBGM(client->mainModule));
         }
-        if (result <= BTL_RESULT_VICTORY) {
-            BtlvEffect_SetTrainer(
+        if (result <= BATTLE_RESULT_VICTORY) {
+            BattleViewEffect_SetTrainer(
                 GetClientTrainerClass(client->mainModule, GetPlayerOpponentClientID(client->mainModule, 0)), 9, 0, 0,
                 0);
-            BtlvMcss_SetAnimation(BtlvEffect_GetMcss(), 9, 1);
-            BtlvEffect_Start(0x270);
+            BattleViewMultiCellSprite_SetAnimation(BattleViewEffect_GetMultiCellSprite(), 9, 1);
+            BattleViewEffect_Start(0x270);
             ShowTrainerWinLoseMessage(client, result, 0);
             *seq = EXIT_FACILITY_SEQUENCE_FIRST_MESSAGE;
             break;
         }
         return TRUE;
     case EXIT_FACILITY_SEQUENCE_FIRST_MESSAGE:
-        if (!BtlvEffect_IsBusy()) {
+        if (!BattleViewEffect_IsBusy()) {
             BattleViewCore_StartMadeMessage(client->viewCore);
             *seq = EXIT_FACILITY_SEQUENCE_WAIT_FIRST_MESSAGE;
         }
@@ -4906,24 +4906,24 @@ static BOOL BattleClient_ExitFacilityBattle(BtlClient *client, s32 *seq) {
             if (GetPlayerOpponentClientID(client->mainModule, 0) == GetPlayerOpponentClientID(client->mainModule, 1)) {
                 return TRUE;
             }
-            BtlvEffect_Start(0x271);
+            BattleViewEffect_Start(0x271);
             *seq = EXIT_FACILITY_SEQUENCE_SECOND_TRAINER;
         }
         break;
     case EXIT_FACILITY_SEQUENCE_SECOND_TRAINER:
-        if (!BtlvEffect_IsBusy()) {
+        if (!BattleViewEffect_IsBusy()) {
             result = GetBattleResultForClient(client);
-            BtlvEffect_SetTrainer(
+            BattleViewEffect_SetTrainer(
                 GetClientTrainerClass(client->mainModule, GetPlayerOpponentClientID(client->mainModule, 1)), 9, 0, 0,
                 0);
-            BtlvMcss_SetAnimation(BtlvEffect_GetMcss(), 9, 1);
-            BtlvEffect_Start(0x270);
+            BattleViewMultiCellSprite_SetAnimation(BattleViewEffect_GetMultiCellSprite(), 9, 1);
+            BattleViewEffect_Start(0x270);
             ShowTrainerWinLoseMessage(client, result, 1);
             *seq = EXIT_FACILITY_SEQUENCE_SECOND_MESSAGE;
         }
         break;
     case EXIT_FACILITY_SEQUENCE_SECOND_MESSAGE:
-        if (!BtlvEffect_IsBusy()) {
+        if (!BattleViewEffect_IsBusy()) {
             BattleViewCore_StartMadeMessage(client->viewCore);
             *seq = EXIT_FACILITY_SEQUENCE_WAIT_SECOND_MESSAGE;
         }
@@ -4944,10 +4944,10 @@ static void ShowTrainerWinLoseMessage(BtlClient *client, u32 result, u8 which) {
     StrBuf *str;
     u16 trainerId;
 
-    if (sentence != NULL && PMSData_IsNotEmpty(sentence)) {
-        str = PMSData_ToString(sentence, HEAPID_TAIL(client->heapId));
+    if (sentence != NULL && EasyChatData_IsNotEmpty(sentence)) {
+        str = EasyChatData_ToString(sentence, HEAPID_TAIL(client->heapId));
         BattleViewCore_CopyMessageString(client->viewCore, str);
-        GFL_StrBufFree(str);
+        GFL_StringBufFree(str);
     } else {
         trainerId = GetClientTrainerID(client->mainModule, clientId);
         if (trainerId != 0) {
@@ -4971,7 +4971,7 @@ static BOOL BattleClient_ExitWildBattleWin(BtlClient *client, s32 *seq) {
 
     switch (*seq) {
     case WILD_WIN_SEQUENCE_BONUS_MONEY:
-        if (!BtlSetup_IsBattleType(client->mainModule, BTL_SETUP_FLAG_200)) {
+        if (!BattleSetup_IsBattleType(client->mainModule, BATTLE_SETUP_FLAG_200)) {
             value = GetBonusMoney(client->mainModule);
             if (value != 0) {
                 playerId = GetPlayerClientID(client->mainModule);
@@ -5204,7 +5204,7 @@ static BOOL BattleClient_ServerCommandLoop(BtlClient *client, s32 *seq) {
                 }
                 client->commandCheckRequest = 0;
             }
-            BattleServerCommandQueue_Setup(client->cmdQueue, data, size);
+            BattleServerCommandQueue_Setup(client->commandQueue, data, size);
             if (client->waitMessageShown) {
                 client->waitMessageShown = FALSE;
                 BattleViewCore_EndWaitMessage(client->viewCore);
@@ -5212,7 +5212,7 @@ static BOOL BattleClient_ServerCommandLoop(BtlClient *client, s32 *seq) {
             (*seq)++;
         }
         case SERVER_COMMAND_SEQUENCE_CHECK:
-            if (BattleServerCommandQueue_IsEmpty(client->cmdQueue)) {
+            if (BattleServerCommandQueue_IsEmpty(client->commandQueue)) {
                 *seq = SERVER_COMMAND_SEQUENCE_END;
                 return TRUE;
             }
@@ -5223,7 +5223,7 @@ static BOOL BattleClient_ServerCommandLoop(BtlClient *client, s32 *seq) {
         case SERVER_COMMAND_SEQUENCE_READ: {
             u32 i;
 
-            client->serverCommand = BattleServerCommandQueue_Read(client->cmdQueue, client->commandArgs);
+            client->serverCommand = BattleServerCommandQueue_Read(client->commandQueue, client->commandArgs);
             if (client->serverCommand == SC_NONE) {
                 return TRUE;
             }
@@ -5285,7 +5285,7 @@ static BOOL BattleClient_ScRecallMessage(BtlClient *client, s32 *seq, const u32 
 static u16 BattleClient_GetRecallMessage(BtlClient *client, u8 clientId, BOOL *withName) {
     if (clientId == client->clientId) {
         *withName = FALSE;
-        if (BtlSetup_GetBattleStyle(client->mainModule) == 0 && !GetCommMode(client->mainModule)) {
+        if (BattleSetup_GetBattleStyle(client->mainModule) == 0 && !GetCommMode(client->mainModule)) {
             u32 ratio = BattleClient_GetFrontMonHpLossRatio(client);
 
             if (ratio >= 75) {
@@ -5399,7 +5399,7 @@ static BOOL BattleClient_ScSendOut(BtlClient *client, s32 *seq, const u32 *args)
 }
 
 static u16 BattleClient_GetPlayerSendOutMessage(BtlClient *client) {
-    if (BtlSetup_GetBattleStyle(client->mainModule) == 0) {
+    if (BattleSetup_GetBattleStyle(client->mainModule) == 0) {
         u8 clientId = GetOpponentClientID(client->mainModule, client->clientId, 0);
         BattleMon *mon = GetClientMonData(client->pokemonCon, clientId, 0);
         fx32 ratio;
@@ -5466,7 +5466,7 @@ static BOOL BattleClient_ScMessageStdSE(BtlClient *client, s32 *seq, const u32 *
         break;
     case MESSAGE_STD_SE_SEQUENCE_WAIT:
         if (BattleViewCore_IsMessageJustDone(client->viewCore)) {
-            GFL_SndSEPlay(args[1]);
+            GFL_SoundSEPlay(args[1]);
         }
         if (BattleViewCore_WaitMessage(client->viewCore)) {
             return TRUE;
@@ -5517,7 +5517,7 @@ static BOOL BattleClient_ScMessageSetSE(BtlClient *client, s32 *seq, const u32 *
         break;
     case MESSAGE_SET_SE_SEQUENCE_WAIT:
         if (BattleViewCore_IsMessageJustDone(client->viewCore)) {
-            GFL_SndSEPlay(args[1]);
+            GFL_SoundSEPlay(args[1]);
         }
         if (BattleViewCore_WaitMessage(client->viewCore)) {
             return TRUE;
@@ -5578,17 +5578,17 @@ static BOOL BattleClient_ScMoveAnim(BtlClient *client, s32 *seq, const u32 *args
         }
         if (IsBattleSceneOff(client->mainModule)) {
             u16 move;
-            u8 attackerPos;
+            u8 attackerPosition;
             u8 targetPos;
             u8 variant;
             s32 animType;
 
-            attackerPos = args[0];
+            attackerPosition = args[0];
             targetPos = args[1];
             move = args[2];
             variant = args[3];
-            animType = BattleClient_GetMoveAnimType(client, move, attackerPos);
-            BattleViewCore_StartMoveEffect(client->viewCore, attackerPos, targetPos, move, animType, variant, 0);
+            animType = BattleClient_GetMoveAnimType(client, move, attackerPosition);
+            BattleViewCore_StartMoveEffect(client->viewCore, attackerPosition, targetPos, move, animType, variant, 0);
             (*seq)++;
             break;
         }
@@ -5618,7 +5618,7 @@ static BOOL BattleClient_ScSetMonVisible(BtlClient *client, s32 *seq, const u32 
         break;
     }
     case MON_VISIBLE_SEQUENCE_WAIT:
-        return !BtlvEffect_IsBusy();
+        return !BattleViewEffect_IsBusy();
     }
     return FALSE;
 }
@@ -5661,7 +5661,7 @@ static BOOL BattleClient_ScDamagePlural(BtlClient *client, s32 *seq, const u32 *
         u8 i;
 
         for (i = 0; i < count; i++) {
-            monIds[i] = BattleServerCommandQueue_ReadByte(client->cmdQueue);
+            monIds[i] = BattleServerCommandQueue_ReadByte(client->commandQueue);
         }
         BattleViewCore_StartMultiDamage(client->viewCore, count, type, monIds, move);
         (*seq)++;
@@ -5714,7 +5714,7 @@ enum {
 static BOOL BattleClient_ScSetGaugeStatus(BtlClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case GAUGE_STATUS_SEQUENCE_START:
-        BtlvEffect_SetGaugeStatus(
+        BattleViewEffect_SetGaugeStatus(
             args[1], BattlePositionToViewPosition(
                          client->mainModule, MonIDToBattlePosition(client->mainModule, client->pokemonCon, args[0])));
         (*seq)++;
@@ -5747,7 +5747,7 @@ static BOOL BattleClient_ScConfusionDamage(BtlClient *client, s32 *seq, const u3
         if (BattleViewCore_WaitMoveEffect(client->viewCore)) {
             pos = MonIDToBattlePosition(client->mainModule, client->pokemonCon, args[0]);
             if (!BattleClient_IsChapterSkipping(client)) {
-                GFL_SndSEPlay(SEQ_SE_KOUKA_M);
+                GFL_SoundSEPlay(SEQ_SE_KOUKA_M);
             }
             BattleViewCore_StartDamage(client->viewCore, 1, pos, 1);
             (*seq)++;
@@ -5886,12 +5886,12 @@ static BOOL BattleClient_ScWeatherStart(BtlClient *client, s32 *seq, const u32 *
             return TRUE;
         }
         if (weather < NELEMS(sWeatherStartTable)) {
-            BtlvEffect_Start(sWeatherStartTable[weather].se);
+            BattleViewEffect_Start(sWeatherStartTable[weather].se);
         }
         (*seq)++;
         break;
     case WEATHER_START_SEQUENCE_EFFECT:
-        if (!BtlvEffect_IsBusy()) {
+        if (!BattleViewEffect_IsBusy()) {
             BattleViewCore_StartMessageStd(client->viewCore, sWeatherStartTable[weather].msg, NULL);
             (*seq)++;
         }
@@ -6033,11 +6033,11 @@ static BOOL BattleClient_ScSwapPosition(BtlClient *client, s32 *seq, const u32 *
     switch (*seq) {
     case SWAP_POSITION_SEQUENCE_START: {
         u8 clientId = args[0];
-        u8 pos1 = args[1];
+        u8 position1 = args[1];
         u8 pos2 = args[2];
-        u8 slot1 = GetPositionIndexInClient(client->mainModule, pos1);
+        u8 slot1 = GetPositionIndexInClient(client->mainModule, position1);
         u8 slot2 = GetPositionIndexInClient(client->mainModule, pos2);
-        u8 viewPosition1 = BattlePositionToViewPosition(client->mainModule, pos1);
+        u8 viewPosition1 = BattlePositionToViewPosition(client->mainModule, position1);
         u8 viewPosition2 = BattlePositionToViewPosition(client->mainModule, pos2);
 
         BattleParty_Swap(GetPartyData(client->pokemonCon, clientId), slot1, slot2);
@@ -6066,16 +6066,16 @@ enum {
 static BOOL BattleClient_ScMoveToCenter(BtlClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case MOVE_CENTER_SEQUENCE_EFFECT:
-        BtlvEffect_Start(0x281);
+        BattleViewEffect_Start(0x281);
         (*seq)++;
         break;
     case MOVE_CENTER_SEQUENCE_FIRST_SWAP:
-        if (!BtlvEffect_IsBusy()) {
+        if (!BattleViewEffect_IsBusy()) {
             u8 clientId = args[0];
             u8 slot = args[1];
-            u8 pos1 = GetClientBattlePosition(client->mainModule, clientId, slot);
+            u8 position1 = GetClientBattlePosition(client->mainModule, clientId, slot);
             u8 pos2 = GetClientBattlePosition(client->mainModule, clientId, 1);
-            u8 viewPosition1 = BattlePositionToViewPosition(client->mainModule, pos1);
+            u8 viewPosition1 = BattlePositionToViewPosition(client->mainModule, position1);
             u8 viewPosition2 = BattlePositionToViewPosition(client->mainModule, pos2);
 
             BattleParty_Swap(GetPartyData(client->pokemonCon, clientId), slot, 1);
@@ -6087,9 +6087,9 @@ static BOOL BattleClient_ScMoveToCenter(BtlClient *client, s32 *seq, const u32 *
         if (BattleViewCore_WaitSwapPokemon(client->viewCore)) {
             u8 clientId = args[2];
             u8 slot = args[3];
-            u8 pos1 = GetClientBattlePosition(client->mainModule, clientId, slot);
+            u8 position1 = GetClientBattlePosition(client->mainModule, clientId, slot);
             u8 pos2 = GetClientBattlePosition(client->mainModule, clientId, 1);
-            u8 viewPosition1 = BattlePositionToViewPosition(client->mainModule, pos1);
+            u8 viewPosition1 = BattlePositionToViewPosition(client->mainModule, position1);
             u8 viewPosition2 = BattlePositionToViewPosition(client->mainModule, pos2);
 
             BattleParty_Swap(GetPartyData(client->pokemonCon, clientId), slot, 1);
@@ -6115,11 +6115,11 @@ enum {
 static BOOL BattleClient_ScSubstituteCreate(BtlClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case SUBSTITUTE_SEQUENCE_START:
-        BtlvEffect_StartEffect26E(BattlePositionToViewPosition(client->mainModule, args[0]));
+        BattleViewEffect_StartEffect26E(BattlePositionToViewPosition(client->mainModule, args[0]));
         (*seq)++;
         break;
     case SUBSTITUTE_SEQUENCE_WAIT:
-        if (!BtlvEffect_IsBusy()) {
+        if (!BattleViewEffect_IsBusy()) {
             return TRUE;
         }
         break;
@@ -6139,16 +6139,16 @@ static BOOL BattleClient_ScSubstituteDelete(BtlClient *client, s32 *seq, const u
         u8 viewPosition = BattlePositionToViewPosition(client->mainModule, args[0]);
 
         if (BattleClient_IsChapterSkipping(client)) {
-            BtlvEffect_SetMuteSE(TRUE);
+            BattleViewEffect_SetMuteSE(TRUE);
         }
-        BtlvEffect_StartEffect26F(viewPosition);
+        BattleViewEffect_StartEffect26F(viewPosition);
         (*seq)++;
         break;
     }
     case SUBSTITUTE_DELETE_SEQUENCE_WAIT:
-        if (!BtlvEffect_IsBusy()) {
+        if (!BattleViewEffect_IsBusy()) {
             if (BattleClient_IsChapterSkipping(client)) {
-                BtlvEffect_SetMuteSE(FALSE);
+                BattleViewEffect_SetMuteSE(FALSE);
             }
             return TRUE;
         }
@@ -6213,7 +6213,7 @@ static BOOL BattleClient_ScDamageEffect(BtlClient *client, s32 *seq, const u32 *
 }
 
 static BOOL BattleClient_ScPlayBgm(BtlClient *client, s32 *seq, const u32 *args) {
-    BtlvEffect_PlayBgm(args[0]);
+    BattleViewEffect_PlayBgm(args[0]);
     return TRUE;
 }
 
@@ -6249,12 +6249,12 @@ static BOOL BattleClient_ScAddEVs(BtlClient *client, s32 *seq, const u32 *args) 
     for (i = 0; i < NELEMS(sEVParams); i++) {
         if (args[1 + i] != 0) {
             u16 param = sEVParams[i];
-            u32 value = args[1 + i] + PokeParty_GetParam(pkm, param, NULL);
+            u32 value = args[1 + i] + PokemonParty_GetParam(pkm, param, NULL);
 
             if (value > 255) {
                 value = 255;
             }
-            PokeParty_SetParam(pkm, param, value);
+            PokemonParty_SetParam(pkm, param, value);
         }
     }
     return TRUE;
@@ -6266,7 +6266,7 @@ static BOOL BattleClient_ScExpGain(BtlClient *client, s32 *seq, const u32 *args)
     u32 pos = MonIDToViewPosition(client->mainModule, client->pokemonCon, monId);
     BOOL visible = FALSE;
 
-    if (pos != BTLV_MCSS_POS_NONE && BtlvEffect_CheckGaugeExist(pos)) {
+    if (pos != BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_NONE && BattleViewEffect_CheckGaugeExist(pos)) {
         visible = TRUE;
     }
 
@@ -6283,7 +6283,7 @@ static BOOL BattleClient_ScExpGain(BtlClient *client, s32 *seq, const u32 *args)
                 *seq = EXP_SEQUENCE_LEVEL_UP;
             } else {
                 if (visible) {
-                    BtlvEffect_CalcGaugeExp(pos, sExpLeft, mon);
+                    BattleViewEffect_CalculationGaugeExp(pos, sExpLeft, mon);
                     *seq = EXP_SEQUENCE_WAIT_GAUGE;
                 } else {
                     *seq = EXP_SEQUENCE_END;
@@ -6296,7 +6296,7 @@ static BOOL BattleClient_ScExpGain(BtlClient *client, s32 *seq, const u32 *args)
         }
         break;
     case EXP_SEQUENCE_WAIT_GAUGE:
-        if (!BtlvEffect_CheckExecuteGauge()) {
+        if (!BattleViewEffect_CheckExecuteGauge()) {
             *seq = EXP_SEQUENCE_END;
         }
         break;
@@ -6306,14 +6306,14 @@ static BOOL BattleClient_ScExpGain(BtlClient *client, s32 *seq, const u32 *args)
         BattleMon_ReloadSrcData(mon);
         BattleMon_IsHp41(mon);
         if (visible) {
-            BtlvEffect_CalcGaugeExpLevelUp(pos, mon);
+            BattleViewEffect_CalculationGaugeExpLevelUp(pos, mon);
             *seq = EXP_SEQUENCE_WAIT_GAUGE_LEVEL_UP;
         } else {
             *seq = EXP_SEQUENCE_LEVEL_UP_MESSAGE;
         }
         break;
     case EXP_SEQUENCE_WAIT_GAUGE_LEVEL_UP:
-        if (!BtlvEffect_CheckExecuteGauge() && !GFL_SndPlayerIsActiveAny()) {
+        if (!BattleViewEffect_CheckExecuteGauge() && !GFL_SoundPlayerIsActiveAny()) {
             BattleViewCore_StartPositionEffect(client->viewCore, pos, 0x25d);
             *seq = EXP_SEQUENCE_WAIT_LEVEL_UP_EFFECT;
         }
@@ -6332,13 +6332,13 @@ static BOOL BattleClient_ScExpGain(BtlClient *client, s32 *seq, const u32 *args)
         break;
     case EXP_SEQUENCE_WAIT_LEVEL_UP_MESSAGE:
         if (BattleViewCore_IsMessageJustDone(client->viewCore)) {
-            GFL_SndBGMSetPaused(TRUE);
-            GFL_SndBGMPush();
-            GFL_SndBGMPlay(SEQ_ME_LVUP, 0xffff);
+            GFL_SoundBGMSetPaused(TRUE);
+            GFL_SoundBGMPush();
+            GFL_SoundBGMPlay(SEQ_ME_LVUP, 0xffff);
         }
-        if (BattleViewCore_WaitMessage(client->viewCore) && !GFL_SndBGMIsPlaying()) {
-            GFL_SndBGMPop();
-            GFL_SndBGMSetPaused(FALSE);
+        if (BattleViewCore_WaitMessage(client->viewCore) && !GFL_SoundBGMIsPlaying()) {
+            GFL_SoundBGMPop();
+            GFL_SoundBGMSetPaused(FALSE);
             sExpSequence = 0;
             *seq = EXP_SEQUENCE_WAIT_INPUT;
         }
@@ -6395,10 +6395,10 @@ enum {
 static BOOL BattleClient_ForgetMoveSECallback(u32 event) {
     switch (event) {
     case FORGET_MOVE_STREAM_PLAY_SE:
-        GFL_SndSEPlay(SEQ_SE_KON);
+        GFL_SoundSEPlay(SEQ_SE_KON);
         break;
     case FORGET_MOVE_STREAM_WAIT_SE:
-        if (GFL_SndIsPlaying(SEQ_SE_KON)) {
+        if (GFL_SoundIsPlaying(SEQ_SE_KON)) {
             return TRUE;
         }
         break;
@@ -6415,7 +6415,7 @@ static BOOL BattleClient_LearnMoveSequence(BtlClient *client, s32 *seq, BattleMo
         sLearnMove = 0;
         *seq = LEARN_SEQUENCE_NEXT_MOVE;
     case LEARN_SEQUENCE_NEXT_MOVE:
-        sLearnMove = PokeParty_LearnNextLevelMove(GetSrcData(mon), &sLearnIdx, client->heapId);
+        sLearnMove = PokemonParty_LearnNextLevelMove(GetSrcData(mon), &sLearnIdx, client->heapId);
         if (sLearnMove == 0) {
             return TRUE;
         }
@@ -6442,18 +6442,18 @@ static BOOL BattleClient_LearnMoveSequence(BtlClient *client, s32 *seq, BattleMo
     }
     case LEARN_SEQUENCE_WAIT_LEARNED_MESSAGE:
         if (BattleViewCore_IsMessageJustDone(client->viewCore)) {
-            GFL_SndBGMSetPaused(TRUE);
-            GFL_SndBGMPush();
-            GFL_SndBGMPlay(SEQ_ME_LVUP, 0xffff);
+            GFL_SoundBGMSetPaused(TRUE);
+            GFL_SoundBGMPush();
+            GFL_SoundBGMPlay(SEQ_ME_LVUP, 0xffff);
         }
         if (BattleViewCore_WaitMessage(client->viewCore)) {
             *seq = LEARN_SEQUENCE_WAIT_FANFARE;
         }
         break;
     case LEARN_SEQUENCE_WAIT_FANFARE:
-        if (!GFL_SndBGMIsPlaying()) {
-            GFL_SndBGMPop();
-            GFL_SndBGMSetPaused(FALSE);
+        if (!GFL_SoundBGMIsPlaying()) {
+            GFL_SoundBGMPop();
+            GFL_SoundBGMSetPaused(FALSE);
             *seq = LEARN_SEQUENCE_NEXT_MOVE;
         }
         break;
@@ -6500,9 +6500,9 @@ static BOOL BattleClient_LearnMoveSequence(BtlClient *client, s32 *seq, BattleMo
                 *seq = LEARN_SEQUENCE_ASK_FORGET;
             } else {
                 PartyPkm *pkm = GetSrcData(GetPokemonParam(client->pokemonCon, monId));
-                u16 oldMove = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + slot, NULL);
+                u16 oldMove = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + slot, NULL);
 
-                PokeParty_SetMove(pkm, sLearnMove, slot);
+                PokemonParty_SetMove(pkm, sLearnMove, slot);
                 BattleView_StringParam_Setup(&client->stringParam, BATTLE_VIEW_STRING_LEARN, 5);
                 BattleView_StringParam_AddArg(&client->stringParam, monId);
                 BattleView_StringParam_AddArg(&client->stringParam, oldMove);
@@ -6583,17 +6583,17 @@ static BOOL BattleClient_ScBallThrow(BtlClient *client, s32 *seq, const u32 *arg
 
     switch (*seq) {
     case BALL_THROW_SEQUENCE_START:
-        BtlvEffect_StartBallThrow(BattlePositionToViewPosition(client->mainModule, args[0]), args[5], args[1], args[2],
-                                  args[4]);
+        BattleViewEffect_StartBallThrow(BattlePositionToViewPosition(client->mainModule, args[0]), args[5], args[1],
+                                        args[2], args[4]);
         (*seq)++;
         break;
     case BALL_THROW_SEQUENCE_MESSAGE:
-        if (!BtlvEffect_IsBusy()) {
+        if (!BattleViewEffect_IsBusy()) {
             if (args[2]) {
                 mon = PokemonCon_GetPositionMonInner(client->pokemonCon, args[0]);
                 BattleView_StringParam_Setup(&client->stringParam, BATTLE_VIEW_STRING_STD, 0x41);
                 BattleView_StringParam_AddArg(&client->stringParam, GetMonID(mon));
-                BtlvEffect_PlayBgmNoPinch(0x518);
+                BattleViewEffect_PlayBgmNoPinch(0x518);
             } else {
                 if (args[1] < 4) {
                     message = sEscapeMessages[args[1]];
@@ -6618,9 +6618,9 @@ static BOOL BattleClient_ScBallThrow(BtlClient *client, s32 *seq, const u32 *arg
         }
         break;
     case BALL_THROW_SEQUENCE_CAUGHT_MESSAGE:
-        if (!GFL_SndBGMIsPlaying()) {
-            BtlvEffect_Resume();
-            GFL_SndBGMPlay(SEQ_BGM_WIN1, 0xffff);
+        if (!GFL_SoundBGMIsPlaying()) {
+            BattleViewEffect_Resume();
+            GFL_SoundBGMPlay(SEQ_BGM_WIN1, 0xffff);
             SkipExitBGMFadeOut(client->mainModule);
             if (args[3]) {
                 mon = PokemonCon_GetPositionMonInner(client->pokemonCon, args[0]);
@@ -6654,11 +6654,11 @@ enum {
 static BOOL BattleClient_ScBallThrowTrainer(BtlClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case BALL_TRAINER_SEQUENCE_START:
-        BtlvEffect_StartEffect23D(BattlePositionToViewPosition(client->mainModule, args[0]), args[1]);
+        BattleViewEffect_StartEffect23D(BattlePositionToViewPosition(client->mainModule, args[0]), args[1]);
         (*seq)++;
         break;
     case BALL_TRAINER_SEQUENCE_MESSAGE:
-        if (!BtlvEffect_IsBusy()) {
+        if (!BattleViewEffect_IsBusy()) {
             BattleView_StringParam_Setup(&client->stringParam, BATTLE_VIEW_STRING_STD, 0x43);
             BattleViewCore_StartMessage(client->viewCore, &client->stringParam);
             (*seq)++;
@@ -6698,11 +6698,11 @@ static BOOL BattleClient_ScRotation(BtlClient *client, s32 *seq, const u32 *args
             u8 isNpc;
             u16 message;
 
-            if (result == BTLV_EFFECT_ROTATE_NONE) {
+            if (result == BATTLE_VIEW_EFFECT_ROTATE_NONE) {
                 return TRUE;
             }
             isNpc = IsClientNPCTrainer(client->mainModule, args[0]);
-            if (result == BTLV_EFFECT_ROTATE_THIRD) {
+            if (result == BATTLE_VIEW_EFFECT_ROTATE_THIRD) {
                 message = isNpc ? 0x26 : 0x27;
             } else {
                 message = isNpc ? 0x28 : 0x29;
@@ -6775,7 +6775,7 @@ static BOOL BattleClient_ScSwapAbility(BtlClient *client, s32 *seq, const u32 *a
     u8 monId2 = args[1];
     u16 ability1 = args[2];
     u16 ability2 = args[3];
-    u8 pos1 = MonIDToBattlePosition(client->mainModule, client->pokemonCon, monId1);
+    u8 position1 = MonIDToBattlePosition(client->mainModule, client->pokemonCon, monId1);
     u8 pos2 = MonIDToBattlePosition(client->mainModule, client->pokemonCon, monId2);
     BattleMon *mon1 = GetPokemonParam(client->pokemonCon, monId1);
     BattleMon *mon2 = GetPokemonParam(client->pokemonCon, monId2);
@@ -6792,12 +6792,12 @@ static BOOL BattleClient_ScSwapAbility(BtlClient *client, s32 *seq, const u32 *a
             ChangeAbility(mon2, ability2);
             return TRUE;
         }
-        BattleViewCore_ShowAbilityWindow(client->viewCore, pos1, 0);
+        BattleViewCore_ShowAbilityWindow(client->viewCore, position1, 0);
         sSwapTimer = 8;
         (*seq)++;
         break;
     case SWAP_ABILITY_SEQUENCE_SHOW_SECOND:
-        BattleViewCore_WaitShowAbilityWindow(client->viewCore, pos1);
+        BattleViewCore_WaitShowAbilityWindow(client->viewCore, position1);
         if (sSwapTimer != 0) {
             sSwapTimer--;
         } else {
@@ -6806,7 +6806,7 @@ static BOOL BattleClient_ScSwapAbility(BtlClient *client, s32 *seq, const u32 *a
         }
         break;
     case SWAP_ABILITY_SEQUENCE_WAIT_SHOW: {
-        u8 done1 = BattleViewCore_WaitShowAbilityWindow(client->viewCore, pos1);
+        u8 done1 = BattleViewCore_WaitShowAbilityWindow(client->viewCore, position1);
         u8 done2 = BattleViewCore_WaitShowAbilityWindow(client->viewCore, pos2);
 
         if (done1 && done2) {
@@ -6822,12 +6822,12 @@ static BOOL BattleClient_ScSwapAbility(BtlClient *client, s32 *seq, const u32 *a
         break;
     case SWAP_ABILITY_SEQUENCE_UPDATE_FIRST:
         if (++sSwapTimer > 8) {
-            BattleViewCore_UpdateAbilityWindow(client->viewCore, pos1);
+            BattleViewCore_UpdateAbilityWindow(client->viewCore, position1);
             (*seq)++;
         }
         break;
     case SWAP_ABILITY_SEQUENCE_UPDATE_SECOND:
-        if (BattleViewCore_WaitUpdateAbilityWindow(client->viewCore, pos1)) {
+        if (BattleViewCore_WaitUpdateAbilityWindow(client->viewCore, position1)) {
             BattleViewCore_UpdateAbilityWindow(client->viewCore, pos2);
             (*seq)++;
         }
@@ -6878,9 +6878,9 @@ static BOOL BattleClient_ScEffect(BtlClient *client, s32 *seq, const u32 *args) 
         if (BattleClient_IsChapterSkipping(client)) {
             return TRUE;
         }
-        BtlvEffect_Start(args[0]);
+        BattleViewEffect_Start(args[0]);
         (*seq)++;
-    } else if (!BtlvEffect_IsBusy()) {
+    } else if (!BattleViewEffect_IsBusy()) {
         return TRUE;
     }
     return FALSE;
@@ -6906,13 +6906,13 @@ static BOOL BattleClient_ScEffectByPosition(BtlClient *client, s32 *seq, const u
 
 static BOOL BattleClient_ScEffectBetweenPosition(BtlClient *client, s32 *seq, const u32 *args) {
     if (*seq == 0) {
-        u8 pos1;
+        u8 position1;
 
         if (BattleClient_IsChapterSkipping(client)) {
             return TRUE;
         }
-        pos1 = BattlePositionToViewPosition(client->mainModule, args[0]);
-        BattleViewCore_StartAtkDefEffect(client->viewCore, pos1,
+        position1 = BattlePositionToViewPosition(client->mainModule, args[0]);
+        BattleViewCore_StartAtkDefEffect(client->viewCore, position1,
                                          BattlePositionToViewPosition(client->mainModule, args[1]), args[2]);
         (*seq)++;
     } else if (BattleViewCore_WaitAtkDefEffect(client->viewCore)) {
@@ -7109,15 +7109,15 @@ static BOOL BattleClient_ScOpCureMoveCondition(BtlClient *client, s32 *seq, cons
 }
 
 static BOOL BattleClient_ScOpSendIn(BtlClient *client, s32 *seq, const u32 *args) {
-    u8 pos1 = client->commandArgs[1];
+    u8 position1 = client->commandArgs[1];
     u8 pos2 = client->commandArgs[2];
     BattleParty *party = GetPartyData(client->pokemonCon, (u8)client->commandArgs[0]);
     BattleMon *mon;
 
-    if (pos1 != pos2) {
-        BattleParty_Swap(party, pos1, pos2);
+    if (position1 != pos2) {
+        BattleParty_Swap(party, position1, pos2);
     }
-    mon = BattleParty_GetMon(party, pos1);
+    mon = BattleParty_GetMon(party, position1);
     BattleMon_SetAppearTurn(mon, args[3]);
     BattleMon_ClearForSwitchIn(mon);
     return TRUE;
@@ -7384,8 +7384,8 @@ static u16 AICheckItemUse(BtlClient *client, BattleMon *mon, BattleParty *party)
 static const BattleClientItemStat sXItems[6] = {
     { ITEM_PARAM_ATTACK_STAGES, BATTLEMON_ATTACK_STAGE },
     { ITEM_PARAM_DEFENSE_STAGES, BATTLEMON_DEFENSE_STAGE },
-    { ITEM_PARAM_SP_ATTACK_STAGES, BATTLEMON_SP_ATTACK_STAGE },
-    { ITEM_PARAM_SP_DEFENSE_STAGES, BATTLEMON_SP_DEFENSE_STAGE },
+    { ITEM_PARAM_SPECIAL_ATTACK_STAGES, BATTLEMON_SP_ATTACK_STAGE },
+    { ITEM_PARAM_SPECIAL_DEFENSE_STAGES, BATTLEMON_SP_DEFENSE_STAGE },
     { ITEM_PARAM_SPEED_STAGES, BATTLEMON_SPEED_STAGE },
     { ITEM_PARAM_ACCURACY_STAGES, BATTLEMON_ACCURACY_STAGE },
 };
@@ -7540,10 +7540,10 @@ static void RecordPlayer_Update(BtlClient *client, BattleClientRecordPlayer *rec
                                                        BATTLE_VIEW_RECORDER_MESSAGE_PAUSED);
                     SetRecordPlayQuit(client->mainModule);
                     SetFastestTextSpeed(client->mainModule);
-                    GFL_SndBGMFadeOut(30);
-                    GFL_SndPlayerSetMuteStateEx(0, 0x3e);
-                    PokeVoice_SetMasterVolume(0);
-                    BtlvEffect_ReleaseVoices();
+                    GFL_SoundBGMFadeOut(30);
+                    GFL_SoundPlayerSetMuteStateEx(0, 0x3e);
+                    PokemonVoice_SetMasterVolume(0);
+                    BattleViewEffect_ReleaseVoices();
                     SkipExitBGMFadeOut(client->mainModule);
                     break;
                 case BATTLE_VIEW_RECORDER_PREVIOUS:
@@ -7572,10 +7572,10 @@ static void RecordPlayer_Update(BtlClient *client, BattleClientRecordPlayer *rec
                         BattleViewCore_StartFadeOut(client->viewCore);
                         recordPlayer->quitStarted = TRUE;
                         recordPlayer->seq = RECORD_PLAYER_SEQUENCE_FADE_OUT;
-                        GFL_SndBGMFadeOut(30);
-                        GFL_SndPlayerSetMuteStateEx(0, 0x3e);
-                        PokeVoice_SetMasterVolume(0);
-                        BtlvEffect_ReleaseVoices();
+                        GFL_SoundBGMFadeOut(30);
+                        GFL_SoundPlayerSetMuteStateEx(0, 0x3e);
+                        PokemonVoice_SetMasterVolume(0);
+                        BattleViewEffect_ReleaseVoices();
                     }
                 }
                 break;
@@ -7601,11 +7601,11 @@ static void Studio_PlayAudienceSE(BattleClientStudioWork *studio, u32 reaction) 
 
     if (studio->audienceCount < 12) {
         if (sAudienceSE[reaction].se != 0) {
-            GFL_SndSEPlay(sAudienceSE[reaction].se);
+            GFL_SoundSEPlay(sAudienceSE[reaction].se);
         }
     } else {
         if (sAudienceSE[reaction].seLate != 0) {
-            GFL_SndSEPlay(sAudienceSE[reaction].seLate);
+            GFL_SoundSEPlay(sAudienceSE[reaction].seLate);
         }
     }
 }
@@ -7682,8 +7682,8 @@ static void Studio_AddFamePoints(BtlClient *client, BattleClientStudioWork *stud
     PartyPkm *pkm = GetSrcData(GetBattleMonFromParty(party, 0));
     int fame;
 
-    PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    fame = PML_GetPokestarFameLevel(PokeParty_GetParam(pkm, PKM_PARAM_POKESTAR_FAME, NULL));
+    PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    fame = PML_GetPokestarFameLevel(PokemonParty_GetParam(pkm, PKM_PARAM_POKESTAR_FAME, NULL));
     studio->score.points[STUDIO_SCORE_FAME] += sFameBonus[fame];
     studio->score.counts[STUDIO_SCORE_FAME]++;
     Studio_ReactToFame(client->viewCore, &client->studio, fame);
@@ -7775,10 +7775,10 @@ static void Studio_PlayEndingBgm(BtlMainModule *mainModule) {
     BtlSetup *setup = GetBattleSetupParam(mainModule);
 
     if (setup->studioEnding == STUDIO_ENDING_FLOP) {
-        BtlvEffect_PlayBgm(GetStudioEndingBGM0(mainModule));
+        BattleViewEffect_PlayBgm(GetStudioEndingBGM0(mainModule));
     } else if (setup->studioEnding == STUDIO_ENDING_HIT) {
-        BtlvEffect_PlayBgm(GetWindowBGM(mainModule));
+        BattleViewEffect_PlayBgm(GetWindowBGM(mainModule));
     } else if (setup->studioEnding == STUDIO_ENDING_STRANGE) {
-        BtlvEffect_PlayBgm(GetStudioEndingBGM2(mainModule));
+        BattleViewEffect_PlayBgm(GetStudioEndingBGM2(mainModule));
     }
 }

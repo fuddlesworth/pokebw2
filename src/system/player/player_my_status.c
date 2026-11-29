@@ -46,8 +46,8 @@ void copyTrainerName(PlayerInfo *info, const u16 *name) {
     wcharsncpy(name, info->name, 8);
 }
 
-void copyTrainerNameFromStrbuf(PlayerInfo *info, const StrBuf *name) {
-    GFL_StrBufStoreString(name, info->name, 8);
+void copyTrainerNameFromStringBuffer(PlayerInfo *info, const StrBuf *name) {
+    GFL_StringBufStoreString(name, info->name, 8);
 }
 
 u16 *GetPlayerName(PlayerInfo *info) {
@@ -59,11 +59,11 @@ void copyName(const u16 *src, u16 *dest, u32 n) {
 }
 
 void textCopy(const u16 *src, StrBuf *dest) {
-    GFL_StrBufLoadString(dest, src);
+    GFL_StringBufLoadString(dest, src);
 }
 
-StrBuf *copyTrainerNameToNewStrbuf(const u16 *name, u32 heapId) {
-    StrBuf *buf = GFL_StrBufCreate(8, heapId);
+StrBuf *copyTrainerNameToNewStringBuffer(const u16 *name, u32 heapId) {
+    StrBuf *buf = GFL_StringBufCreate(8, heapId);
     textCopy(name, buf);
     return buf;
 }

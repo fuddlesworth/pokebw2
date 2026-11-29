@@ -137,11 +137,11 @@ FieldEffects *FieldEffects_Create(Field *field, int count, HeapID heapId) {
     effects->count = count;
     effects->heapId = heapId;
     effects->field = field;
-    effects->arc = GFL_ArcSysCreateFileHandle(ARCID_FIELD_EFFECT, heapId);
+    effects->arc = GFL_ArcSystemCreateFileHandle(ARCID_FIELD_EFFECT, heapId);
     effects->season = GameSystem_GetSeason(Field_GetGameSystem(field));
     effects->isExterior = AreaData_IsExterior(Field_GetAreaData(field));
     FieldEffects_InitEffectBuffer(effects);
-    scene = BillboardActorSys_GetScene(Field_GetEffectBillboardActor(effects->field));
+    scene = BillboardActorSystem_GetScene(Field_GetEffectBillboardActor(effects->field));
     BillboardActorScene_SetGeomOrigin(scene, 0);
     scale = FIELD_EFFECT_SCALE;
     BillboardActorScene_SetScale(scene, &scale);
@@ -274,8 +274,8 @@ static const FieldEffectVTable *FieldEffects_GetVTable(u32 id) {
 void FieldEffects_TCBManagerInit(FieldEffects *effects, u32 count) {
     effects->taskCount = count;
     effects->tcbManagerWork =
-        GFL_HeapAllocate(effects->heapId, GFL_TCBMgrCalcAllocSize(count), FALSE, "field_effect.c", 476);
-    effects->tcbMgr = GFL_TCBMgrCreate(count, effects->tcbManagerWork);
+        GFL_HeapAllocate(effects->heapId, GFL_TCBManagerCalculationAllocSize(count), FALSE, "field_effect.c", 476);
+    effects->tcbMgr = GFL_TCBManagerCreate(count, effects->tcbManagerWork);
     effects->taskStore = FieldEffectTCBStore_Create(effects->heapId, effects->tcbMgr, count, effects);
 }
 
@@ -287,14 +287,14 @@ FieldEffectTask *FieldEffects_TCBCreate(FieldEffects *effects, const FieldEffect
 static void FieldEffects_ExitObjectSystem(FieldEffects *effects) {
     if (effects->taskStore != NULL) {
         FieldEffects_DeleteObjectManager(effects->taskStore);
-        GFL_TCBMgrDelete(effects->tcbMgr);
+        GFL_TCBManagerDelete(effects->tcbMgr);
         GFL_HeapFree(effects->tcbManagerWork);
     }
 }
 
 static void FieldEffects_TCBManagerUpdate(FieldEffects *effects) {
     if (effects->tcbMgr != NULL) {
-        GFL_TCBMgrUpdate(effects->tcbMgr);
+        GFL_TCBManagerUpdate(effects->tcbMgr);
     }
 }
 
@@ -355,7 +355,7 @@ static FieldEffectTask *FieldTerrainEffectTCB_Create(FieldEffectTaskStore *store
                 task->pos = *pos;
             }
             task->store = store;
-            task->tcb = GFL_TCBMgrAddTask(store->tcbMgr, FieldEffects_ObjectTask, task, priority);
+            task->tcb = GFL_TCBManagerAddTask(store->tcbMgr, FieldEffects_ObjectTask, task, priority);
             break;
         }
         i++;
@@ -440,7 +440,7 @@ void FieldEffects_ApplyLuminanceTable(FieldEffects *effects, G3DResource *resour
     NNSG3dResTex *tex;
 
     if (effects->luminanceTable != NULL) {
-        tex = NNS_G3dGetTex(GFL_G3DResGetResData(resource));
+        tex = NNS_G3dGetTex(GFL_G3DResourceGetResourceData(resource));
         ColorFilter_ApplyLUT((u16 *)((u8 *)tex + tex->plttInfo.ofsPlttData),
                              (tex->plttInfo.sizePltt << 3) / sizeof(u16), effects->luminanceTable);
     }

@@ -29,17 +29,17 @@ void TrainerGameInfo_Init(TrainerGameInfoSave *info) {
 
     MI_CpuFill8(info, 0, sizeof(TrainerGameInfoSave));
     TrainerGameInfo_ClearKeyboardTypes(info);
-    info->palParkHighScore = 0;
+    info->paletteParkHighScore = 0;
 
-    msgData =
-        GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_CASTELIA_CITY_13, HEAPID_TAIL(HEAPID_SAVEDATA));
-    str = GFL_MsgDataLoadStrbufNew(msgData, CasteliaCity13_Text_Hello);
-    GFL_StrBufStoreString(str, info->greeting, TRAINER_GAME_INFO_MESSAGE_LENGTH);
-    GFL_StrBufFree(str);
-    str = GFL_MsgDataLoadStrbufNew(msgData, CasteliaCity13_Text_Thanks);
-    GFL_StrBufStoreString(str, info->thanks, TRAINER_GAME_INFO_MESSAGE_LENGTH);
-    GFL_StrBufFree(str);
-    GFL_MsgDataFree(msgData);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_CASTELIA_CITY_13,
+                                        HEAPID_TAIL(HEAPID_SAVEDATA));
+    str = GFL_MessageDataLoadStringBufferNew(msgData, CasteliaCity13_Text_Hello);
+    GFL_StringBufStoreString(str, info->greeting, TRAINER_GAME_INFO_MESSAGE_LENGTH);
+    GFL_StringBufFree(str);
+    str = GFL_MessageDataLoadStringBufferNew(msgData, CasteliaCity13_Text_Thanks);
+    GFL_StringBufStoreString(str, info->thanks, TRAINER_GAME_INFO_MESSAGE_LENGTH);
+    GFL_StringBufFree(str);
+    GFL_MessageDataFree(msgData);
 
     info->surveyRank = 0;
     info->surveyQuestion = 0;
@@ -82,19 +82,19 @@ void GetFavePokemonData(const TrainerGameInfoSave *info, int *species, int *form
     *isFemale = info->faveIsFemale;
 }
 
-u32 TrainerGameInfo_GetPalParkHighScore(TrainerGameInfoSave *info) {
-    return info->palParkHighScore;
+u32 TrainerGameInfo_GetPaletteParkHighScore(TrainerGameInfoSave *info) {
+    return info->paletteParkHighScore;
 }
 
-void TrainerGameInfo_SetPalParkHighScore(TrainerGameInfoSave *info, u32 score) {
-    info->palParkHighScore = score;
+void TrainerGameInfo_SetPaletteParkHighScore(TrainerGameInfoSave *info, u32 score) {
+    info->paletteParkHighScore = score;
 }
 
-u8 TrainerGameInfo_GetPalParkResult(TrainerGameInfoSave *info) {
+u8 TrainerGameInfo_GetPaletteParkResult(TrainerGameInfoSave *info) {
     return info->paletteParkResult;
 }
 
-void TrainerGameInfo_SetPalParkResult(TrainerGameInfoSave *info, u8 result) {
+void TrainerGameInfo_SetPaletteParkResult(TrainerGameInfoSave *info, u8 result) {
     info->paletteParkResult = result;
 }
 
@@ -125,7 +125,7 @@ const u16 *TrainerGameInfo_GetGreeting(TrainerGameInfoSave *info) {
 }
 
 void TrainerGameInfo_SetGreeting(TrainerGameInfoSave *info, StrBuf *name) {
-    GFL_StrBufStoreString(name, info->greeting, TRAINER_GAME_INFO_MESSAGE_LENGTH);
+    GFL_StringBufStoreString(name, info->greeting, TRAINER_GAME_INFO_MESSAGE_LENGTH);
 }
 
 const u16 *TrainerGameInfo_GetThanks(TrainerGameInfoSave *info) {
@@ -133,7 +133,7 @@ const u16 *TrainerGameInfo_GetThanks(TrainerGameInfoSave *info) {
 }
 
 void TrainerGameInfo_SetThanks(TrainerGameInfoSave *info, StrBuf *name) {
-    GFL_StrBufStoreString(name, info->thanks, TRAINER_GAME_INFO_MESSAGE_LENGTH);
+    GFL_StringBufStoreString(name, info->thanks, TRAINER_GAME_INFO_MESSAGE_LENGTH);
 }
 
 u16 TrainerGameInfo_GetSurveyRank(TrainerGameInfoSave *info) {

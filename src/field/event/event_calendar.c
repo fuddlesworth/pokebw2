@@ -46,7 +46,7 @@ static void Calendar_Reset(Calendar *calendar) {
 }
 
 static void Calendar_BindArc(Calendar *calendar) {
-    calendar->arc = GFL_ArcSysCreateFileHandle(96, calendar->heapId);
+    calendar->arc = GFL_ArcSystemCreateFileHandle(96, calendar->heapId);
 }
 
 static void Calendar_ReleaseArc(Calendar *calendar) {

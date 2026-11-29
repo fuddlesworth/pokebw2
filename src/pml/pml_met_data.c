@@ -13,7 +13,7 @@
 #include "system/zone/zone_data.h"
 
 // Where, when and by whom a Pokémon was met. The file's name is a guess, from swan's PML_PkmSetMetParams and
-// PokeParty_SetupMetData: the ROM has no string for it
+// PokemonParty_SetupMetData: the ROM has no string for it
 
 // The message file of the memo texts in ARCID_SYSTEM_MESSAGE, and N's name in it
 #define MESSAGE_FILE_MEMO TEXT_BANK_MEMO
@@ -35,8 +35,8 @@ static void PML_PkmSyncMetLevel(BoxPkm *pkm);
 static void PML_PkmSyncOriginGame(BoxPkm *pkm);
 static void PML_PkmSetSpecialTransferUsed(BoxPkm *pkm, u32 kind, PlayerInfo *playerInfo);
 
-void PokeParty_SetupMetData(PartyPkm *pkm, u32 kind, PlayerInfo *playerInfo, u32 placeName, HeapID heapId) {
-    PML_UtilSetupMetData(PokeParty_GetBoxPkm(pkm), kind, playerInfo, placeName, heapId);
+void PokemonParty_SetupMetData(PartyPkm *pkm, u32 kind, PlayerInfo *playerInfo, u32 placeName, HeapID heapId) {
+    PML_UtilSetupMetData(PokemonParty_GetBoxPkm(pkm), kind, playerInfo, placeName, heapId);
 }
 
 void PML_UtilSetupMetData(BoxPkm *pkm, u32 kind, PlayerInfo *playerInfo, u32 placeName, HeapID heapId) {
@@ -101,7 +101,7 @@ void setFatefulEncounterPkmData(BoxPkm *pkm, u16 location, u32 year, u32 month, 
     PML_PkmSetParam(pkm, PKM_PARAM_FATEFUL_ENCOUNTER, TRUE);
 }
 
-void setDreamRadarPokeMetInfo(BoxPkm *pkm) {
+void setDreamRadarPokemonMetInfo(BoxPkm *pkm) {
     PML_PkmClearMetParams(pkm, FALSE);
     PML_PkmSetMetParams(pkm, LOCATION_DREAM_RADAR, TRUE);
     PML_PkmSyncMetLevel(pkm);
@@ -116,13 +116,13 @@ static void PML_UtilSetNPokemonMetData(BoxPkm *pkm, u32 placeName, HeapID heapId
     PML_PkmSetMetParams(pkm, placeName, TRUE);
     PML_PkmSyncMetLevel(pkm);
     PML_PkmSyncOriginGame(pkm);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_FILE_MEMO, heapId);
-    name = GFL_MsgDataLoadStrbufNew(msgData, MEMO_N_NAME);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_FILE_MEMO, heapId);
+    name = GFL_MessageDataLoadStringBufferNew(msgData, MEMO_N_NAME);
     PML_PkmSetParam(pkm, PKM_PARAM_OT_NAME, (u32)name);
     PML_PkmSetParam(pkm, PKM_PARAM_OT_GENDER, GENDER_MALE);
     PML_PkmSetParam(pkm, PKM_PARAM_ID, N_TRAINER_ID);
-    GFL_StrBufFree(name);
-    GFL_MsgDataFree(msgData);
+    GFL_StringBufFree(name);
+    GFL_MessageDataFree(msgData);
 }
 
 static void PML_PkmClearMetParams(BoxPkm *pkm, BOOL isMet) {
@@ -167,14 +167,14 @@ static void PML_UtilSyncHatchAndMetParams(BoxPkm *pkm, BOOL fromMet) {
 }
 
 static void PML_PkmSetOT(BoxPkm *pkm, PlayerInfo *playerInfo, HeapID heapId) {
-    StrBuf *name = copyTrainerNameToNewStrbuf(playerInfo->name, heapId);
+    StrBuf *name = copyTrainerNameToNewStringBuffer(playerInfo->name, heapId);
     u32 id = getIDAsUInt(playerInfo);
     u32 gender = getTrainerGender(playerInfo);
 
     PML_PkmSetParam(pkm, PKM_PARAM_OT_NAME, (u32)name);
     PML_PkmSetParam(pkm, PKM_PARAM_OT_GENDER, gender);
     PML_PkmSetParam(pkm, PKM_PARAM_ID, id);
-    GFL_StrBufFree(name);
+    GFL_StringBufFree(name);
 }
 
 static void PML_PkmSyncMetLevel(BoxPkm *pkm) {
@@ -185,8 +185,8 @@ static void PML_PkmSyncOriginGame(BoxPkm *pkm) {
     PML_PkmSetParam(pkm, PKM_PARAM_ORIGIN_GAME, GAME_VERSION);
 }
 
-BOOL PokeParty_IsSpecialTransfer(PartyPkm *pkm, u32 kind, PlayerInfo *playerInfo) {
-    return special_transfers(PokeParty_GetBoxPkm(pkm), kind, playerInfo);
+BOOL PokemonParty_IsSpecialTransfer(PartyPkm *pkm, u32 kind, PlayerInfo *playerInfo) {
+    return special_transfers(PokemonParty_GetBoxPkm(pkm), kind, playerInfo);
 }
 
 BOOL special_transfers(BoxPkm *pkm, u32 kind, PlayerInfo *playerInfo) {
@@ -267,8 +267,8 @@ BOOL special_transfers(BoxPkm *pkm, u32 kind, PlayerInfo *playerInfo) {
     return FALSE;
 }
 
-void PokeParty_SetSpecialTransferUsed(PartyPkm *pkm, u32 kind, PlayerInfo *playerInfo) {
-    PML_PkmSetSpecialTransferUsed(PokeParty_GetBoxPkm(pkm), kind, playerInfo);
+void PokemonParty_SetSpecialTransferUsed(PartyPkm *pkm, u32 kind, PlayerInfo *playerInfo) {
+    PML_PkmSetSpecialTransferUsed(PokemonParty_GetBoxPkm(pkm), kind, playerInfo);
 }
 
 static void PML_PkmSetSpecialTransferUsed(BoxPkm *pkm, u32 kind, PlayerInfo *playerInfo) {

@@ -46,191 +46,195 @@ const BillboardScale BILLBOARD_SCALES[3] = { { 0x2000, 0x2000 }, { 0x1000, 0x100
 
 // Animation set 1
 static const BillboardActorAnimStep sBillboardSet1Anim0[] = { { 0, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet1Anim1[] = { { 3, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet1Anim2[] = { { 6, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet1Anim3[] = { { 9, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet1Anim4[] = {
-    { 1, 0, 0, 16 }, { 0, 0, 0, 16 }, { 2, 0, 0, 16 }, { 0, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 16 }, { 0, 0, 0, 16 }, { 2, 0, 0, 16 }, { 0, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim5[] = {
-    { 4, 0, 0, 16 }, { 3, 0, 0, 16 }, { 5, 0, 0, 16 }, { 3, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 16 }, { 3, 0, 0, 16 }, { 5, 0, 0, 16 }, { 3, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim6[] = {
-    { 7, 0, 0, 16 }, { 6, 0, 0, 16 }, { 8, 0, 0, 16 }, { 6, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 16 }, { 6, 0, 0, 16 }, { 8, 0, 0, 16 }, { 6, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim7[] = {
-    { 10, 0, 0, 16 }, { 9, 0, 0, 16 }, { 11, 0, 0, 16 }, { 9, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 16 },
+    { 9, 0, 0, 16 },
+    { 11, 0, 0, 16 },
+    { 9, 0, 0, 16 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim8[] = {
-    { 1, 0, 0, 8 }, { 0, 0, 0, 8 }, { 2, 0, 0, 8 }, { 0, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 8 }, { 0, 0, 0, 8 }, { 2, 0, 0, 8 }, { 0, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim9[] = {
-    { 4, 0, 0, 8 }, { 3, 0, 0, 8 }, { 5, 0, 0, 8 }, { 3, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 8 }, { 3, 0, 0, 8 }, { 5, 0, 0, 8 }, { 3, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim10[] = {
-    { 7, 0, 0, 8 }, { 6, 0, 0, 8 }, { 8, 0, 0, 8 }, { 6, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 8 }, { 6, 0, 0, 8 }, { 8, 0, 0, 8 }, { 6, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim11[] = {
-    { 10, 0, 0, 8 }, { 9, 0, 0, 8 }, { 11, 0, 0, 8 }, { 9, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 8 }, { 9, 0, 0, 8 }, { 11, 0, 0, 8 }, { 9, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim12[] = {
-    { 1, 0, 0, 4 }, { 0, 0, 0, 4 }, { 2, 0, 0, 4 }, { 0, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 4 }, { 0, 0, 0, 4 }, { 2, 0, 0, 4 }, { 0, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim13[] = {
-    { 4, 0, 0, 4 }, { 3, 0, 0, 4 }, { 5, 0, 0, 4 }, { 3, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 4 }, { 3, 0, 0, 4 }, { 5, 0, 0, 4 }, { 3, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim14[] = {
-    { 7, 0, 0, 4 }, { 6, 0, 0, 4 }, { 8, 0, 0, 4 }, { 6, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 4 }, { 6, 0, 0, 4 }, { 8, 0, 0, 4 }, { 6, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim15[] = {
-    { 10, 0, 0, 4 }, { 9, 0, 0, 4 }, { 11, 0, 0, 4 }, { 9, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 4 }, { 9, 0, 0, 4 }, { 11, 0, 0, 4 }, { 9, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim16[] = {
-    { 1, 0, 0, 2 }, { 0, 0, 0, 2 }, { 2, 0, 0, 2 }, { 0, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 2 }, { 0, 0, 0, 2 }, { 2, 0, 0, 2 }, { 0, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim17[] = {
-    { 4, 0, 0, 2 }, { 3, 0, 0, 2 }, { 5, 0, 0, 2 }, { 3, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 2 }, { 3, 0, 0, 2 }, { 5, 0, 0, 2 }, { 3, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim18[] = {
-    { 7, 0, 0, 2 }, { 6, 0, 0, 2 }, { 8, 0, 0, 2 }, { 6, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 2 }, { 6, 0, 0, 2 }, { 8, 0, 0, 2 }, { 6, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim19[] = {
-    { 10, 0, 0, 2 }, { 9, 0, 0, 2 }, { 11, 0, 0, 2 }, { 9, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 2 }, { 9, 0, 0, 2 }, { 11, 0, 0, 2 }, { 9, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim20[] = {
-    { 1, 0, 0, 1 }, { 0, 0, 0, 1 }, { 2, 0, 0, 1 }, { 0, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 1 }, { 0, 0, 0, 1 }, { 2, 0, 0, 1 }, { 0, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim21[] = {
-    { 4, 0, 0, 1 }, { 3, 0, 0, 1 }, { 5, 0, 0, 1 }, { 3, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 1 }, { 3, 0, 0, 1 }, { 5, 0, 0, 1 }, { 3, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim22[] = {
-    { 7, 0, 0, 1 }, { 6, 0, 0, 1 }, { 8, 0, 0, 1 }, { 6, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 1 }, { 6, 0, 0, 1 }, { 8, 0, 0, 1 }, { 6, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim23[] = {
-    { 10, 0, 0, 1 }, { 9, 0, 0, 1 }, { 11, 0, 0, 1 }, { 9, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 1 }, { 9, 0, 0, 1 }, { 11, 0, 0, 1 }, { 9, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim24[] = {
-    { 1, 0, 0, 3 }, { 0, 0, 0, 3 }, { 2, 0, 0, 3 }, { 0, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 3 }, { 0, 0, 0, 3 }, { 2, 0, 0, 3 }, { 0, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim25[] = {
-    { 4, 0, 0, 3 }, { 3, 0, 0, 3 }, { 5, 0, 0, 3 }, { 3, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 3 }, { 3, 0, 0, 3 }, { 5, 0, 0, 3 }, { 3, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim26[] = {
-    { 7, 0, 0, 3 }, { 6, 0, 0, 3 }, { 8, 0, 0, 3 }, { 6, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 3 }, { 6, 0, 0, 3 }, { 8, 0, 0, 3 }, { 6, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim27[] = {
-    { 10, 0, 0, 3 }, { 9, 0, 0, 3 }, { 11, 0, 0, 3 }, { 9, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 3 }, { 9, 0, 0, 3 }, { 11, 0, 0, 3 }, { 9, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim28[] = {
-    { 1, 0, 0, 2 }, { 0, 0, 0, 1 }, { 2, 0, 0, 2 }, { 0, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 2 }, { 0, 0, 0, 1 }, { 2, 0, 0, 2 }, { 0, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim29[] = {
-    { 4, 0, 0, 2 }, { 3, 0, 0, 1 }, { 5, 0, 0, 2 }, { 3, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 2 }, { 3, 0, 0, 1 }, { 5, 0, 0, 2 }, { 3, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim30[] = {
-    { 7, 0, 0, 2 }, { 6, 0, 0, 1 }, { 8, 0, 0, 2 }, { 6, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 2 }, { 6, 0, 0, 1 }, { 8, 0, 0, 2 }, { 6, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim31[] = {
-    { 10, 0, 0, 2 }, { 9, 0, 0, 1 }, { 11, 0, 0, 2 }, { 9, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 2 }, { 9, 0, 0, 1 }, { 11, 0, 0, 2 }, { 9, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim32[] = {
-    { 1, 0, 0, 4 }, { 0, 0, 0, 3 }, { 2, 0, 0, 4 }, { 0, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 4 }, { 0, 0, 0, 3 }, { 2, 0, 0, 4 }, { 0, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim33[] = {
-    { 4, 0, 0, 4 }, { 3, 0, 0, 3 }, { 5, 0, 0, 4 }, { 3, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 4 }, { 3, 0, 0, 3 }, { 5, 0, 0, 4 }, { 3, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim34[] = {
-    { 7, 0, 0, 4 }, { 6, 0, 0, 3 }, { 8, 0, 0, 4 }, { 6, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 4 }, { 6, 0, 0, 3 }, { 8, 0, 0, 4 }, { 6, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim35[] = {
-    { 10, 0, 0, 4 }, { 9, 0, 0, 3 }, { 11, 0, 0, 4 }, { 9, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 4 }, { 9, 0, 0, 3 }, { 11, 0, 0, 4 }, { 9, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim36[] = {
-    { 1, 0, 0, 6 }, { 0, 0, 0, 6 }, { 2, 0, 0, 6 }, { 0, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 6 }, { 0, 0, 0, 6 }, { 2, 0, 0, 6 }, { 0, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim37[] = {
-    { 4, 0, 0, 6 }, { 3, 0, 0, 6 }, { 5, 0, 0, 6 }, { 3, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 6 }, { 3, 0, 0, 6 }, { 5, 0, 0, 6 }, { 3, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim38[] = {
-    { 7, 0, 0, 6 }, { 6, 0, 0, 6 }, { 8, 0, 0, 6 }, { 6, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 6 }, { 6, 0, 0, 6 }, { 8, 0, 0, 6 }, { 6, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim39[] = {
-    { 10, 0, 0, 6 }, { 9, 0, 0, 6 }, { 11, 0, 0, 6 }, { 9, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 6 }, { 9, 0, 0, 6 }, { 11, 0, 0, 6 }, { 9, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim40[] = {
-    { 13, 0, 0, 4 }, { 12, 0, 0, 4 }, { 14, 0, 0, 4 }, { 12, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 13, 0, 0, 4 }, { 12, 0, 0, 4 }, { 14, 0, 0, 4 }, { 12, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim41[] = {
-    { 16, 0, 0, 4 }, { 15, 0, 0, 4 }, { 17, 0, 0, 4 }, { 15, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 16, 0, 0, 4 }, { 15, 0, 0, 4 }, { 17, 0, 0, 4 }, { 15, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim42[] = {
-    { 19, 0, 0, 4 }, { 18, 0, 0, 4 }, { 20, 0, 0, 4 }, { 18, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 19, 0, 0, 4 }, { 18, 0, 0, 4 }, { 20, 0, 0, 4 }, { 18, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim43[] = {
-    { 22, 0, 0, 4 }, { 21, 0, 0, 4 }, { 23, 0, 0, 4 }, { 21, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 22, 0, 0, 4 }, { 21, 0, 0, 4 }, { 23, 0, 0, 4 }, { 21, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim44[] = {
-    { 13, 0, 0, 4 }, { 12, 0, 0, 4 }, { 14, 0, 0, 4 }, { 12, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 13, 0, 0, 4 }, { 12, 0, 0, 4 }, { 14, 0, 0, 4 }, { 12, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim45[] = {
-    { 16, 0, 0, 4 }, { 15, 0, 0, 4 }, { 17, 0, 0, 4 }, { 15, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 16, 0, 0, 4 }, { 15, 0, 0, 4 }, { 17, 0, 0, 4 }, { 15, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim46[] = {
-    { 19, 0, 0, 4 }, { 18, 0, 0, 4 }, { 20, 0, 0, 4 }, { 18, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 19, 0, 0, 4 }, { 18, 0, 0, 4 }, { 20, 0, 0, 4 }, { 18, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet1Anim47[] = {
-    { 22, 0, 0, 4 }, { 21, 0, 0, 4 }, { 23, 0, 0, 4 }, { 21, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 22, 0, 0, 4 }, { 21, 0, 0, 4 }, { 23, 0, 0, 4 }, { 21, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet1Animations[] = {
@@ -248,159 +252,159 @@ static const BillboardActorAnimStep *const sBillboardSet1Animations[] = {
 
 // Animation set 2
 static const BillboardActorAnimStep sBillboardSet2Anim0[] = { { 0, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet2Anim1[] = { { 2, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet2Anim2[] = { { 4, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet2Anim3[] = { { 4, 1, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet2Anim4[] = {
-    { 1, 0, 0, 16 }, { 0, 0, 0, 16 }, { 1, 1, 0, 16 }, { 0, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 16 }, { 0, 0, 0, 16 }, { 1, 1, 0, 16 }, { 0, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim5[] = {
-    { 3, 0, 0, 16 }, { 2, 0, 0, 16 }, { 3, 1, 0, 16 }, { 2, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 3, 0, 0, 16 }, { 2, 0, 0, 16 }, { 3, 1, 0, 16 }, { 2, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim6[] = {
-    { 5, 0, 0, 16 }, { 4, 0, 0, 16 }, { 6, 0, 0, 16 }, { 4, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 5, 0, 0, 16 }, { 4, 0, 0, 16 }, { 6, 0, 0, 16 }, { 4, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim7[] = {
-    { 5, 1, 0, 16 }, { 4, 1, 0, 16 }, { 6, 1, 0, 16 }, { 4, 1, 0, 16 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 5, 1, 0, 16 }, { 4, 1, 0, 16 }, { 6, 1, 0, 16 }, { 4, 1, 0, 16 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim8[] = {
-    { 1, 0, 0, 8 }, { 0, 0, 0, 8 }, { 1, 1, 0, 8 }, { 0, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 8 }, { 0, 0, 0, 8 }, { 1, 1, 0, 8 }, { 0, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim9[] = {
-    { 3, 0, 0, 8 }, { 2, 0, 0, 8 }, { 3, 1, 0, 8 }, { 2, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 3, 0, 0, 8 }, { 2, 0, 0, 8 }, { 3, 1, 0, 8 }, { 2, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim10[] = {
-    { 5, 0, 0, 8 }, { 4, 0, 0, 8 }, { 6, 0, 0, 8 }, { 4, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 5, 0, 0, 8 }, { 4, 0, 0, 8 }, { 6, 0, 0, 8 }, { 4, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim11[] = {
-    { 5, 1, 0, 8 }, { 4, 1, 0, 8 }, { 6, 1, 0, 8 }, { 4, 1, 0, 8 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 5, 1, 0, 8 }, { 4, 1, 0, 8 }, { 6, 1, 0, 8 }, { 4, 1, 0, 8 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim12[] = {
-    { 1, 0, 0, 4 }, { 0, 0, 0, 4 }, { 1, 1, 0, 4 }, { 0, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 4 }, { 0, 0, 0, 4 }, { 1, 1, 0, 4 }, { 0, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim13[] = {
-    { 3, 0, 0, 4 }, { 2, 0, 0, 4 }, { 3, 1, 0, 4 }, { 2, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 3, 0, 0, 4 }, { 2, 0, 0, 4 }, { 3, 1, 0, 4 }, { 2, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim14[] = {
-    { 5, 0, 0, 4 }, { 4, 0, 0, 4 }, { 6, 0, 0, 4 }, { 4, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 5, 0, 0, 4 }, { 4, 0, 0, 4 }, { 6, 0, 0, 4 }, { 4, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim15[] = {
-    { 5, 1, 0, 4 }, { 4, 1, 0, 4 }, { 6, 1, 0, 4 }, { 4, 1, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 5, 1, 0, 4 }, { 4, 1, 0, 4 }, { 6, 1, 0, 4 }, { 4, 1, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim16[] = {
-    { 1, 0, 0, 2 }, { 0, 0, 0, 2 }, { 1, 1, 0, 2 }, { 0, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 2 }, { 0, 0, 0, 2 }, { 1, 1, 0, 2 }, { 0, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim17[] = {
-    { 3, 0, 0, 2 }, { 2, 0, 0, 2 }, { 3, 1, 0, 2 }, { 2, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 3, 0, 0, 2 }, { 2, 0, 0, 2 }, { 3, 1, 0, 2 }, { 2, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim18[] = {
-    { 5, 0, 0, 2 }, { 4, 0, 0, 2 }, { 6, 0, 0, 2 }, { 4, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 5, 0, 0, 2 }, { 4, 0, 0, 2 }, { 6, 0, 0, 2 }, { 4, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim19[] = {
-    { 5, 1, 0, 2 }, { 4, 1, 0, 2 }, { 6, 1, 0, 2 }, { 4, 1, 0, 2 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 5, 1, 0, 2 }, { 4, 1, 0, 2 }, { 6, 1, 0, 2 }, { 4, 1, 0, 2 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim20[] = {
-    { 1, 0, 0, 1 }, { 0, 0, 0, 1 }, { 1, 1, 0, 1 }, { 0, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 1 }, { 0, 0, 0, 1 }, { 1, 1, 0, 1 }, { 0, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim21[] = {
-    { 3, 0, 0, 1 }, { 2, 0, 0, 1 }, { 3, 1, 0, 1 }, { 2, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 3, 0, 0, 1 }, { 2, 0, 0, 1 }, { 3, 1, 0, 1 }, { 2, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim22[] = {
-    { 5, 0, 0, 1 }, { 4, 0, 0, 1 }, { 6, 0, 0, 1 }, { 4, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 5, 0, 0, 1 }, { 4, 0, 0, 1 }, { 6, 0, 0, 1 }, { 4, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim23[] = {
-    { 5, 1, 0, 1 }, { 4, 1, 0, 1 }, { 6, 1, 0, 1 }, { 4, 1, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 5, 1, 0, 1 }, { 4, 1, 0, 1 }, { 6, 1, 0, 1 }, { 4, 1, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim24[] = {
-    { 1, 0, 0, 3 }, { 0, 0, 0, 3 }, { 1, 1, 0, 3 }, { 0, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 3 }, { 0, 0, 0, 3 }, { 1, 1, 0, 3 }, { 0, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim25[] = {
-    { 3, 0, 0, 3 }, { 2, 0, 0, 3 }, { 3, 1, 0, 3 }, { 2, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 3, 0, 0, 3 }, { 2, 0, 0, 3 }, { 3, 1, 0, 3 }, { 2, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim26[] = {
-    { 5, 0, 0, 3 }, { 4, 0, 0, 3 }, { 6, 0, 0, 3 }, { 4, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 5, 0, 0, 3 }, { 4, 0, 0, 3 }, { 6, 0, 0, 3 }, { 4, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim27[] = {
-    { 5, 1, 0, 3 }, { 4, 1, 0, 3 }, { 6, 1, 0, 3 }, { 4, 1, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 5, 1, 0, 3 }, { 4, 1, 0, 3 }, { 6, 1, 0, 3 }, { 4, 1, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim28[] = {
-    { 1, 0, 0, 2 }, { 0, 0, 0, 1 }, { 1, 1, 0, 2 }, { 0, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 2 }, { 0, 0, 0, 1 }, { 1, 1, 0, 2 }, { 0, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim29[] = {
-    { 3, 0, 0, 2 }, { 2, 0, 0, 1 }, { 3, 1, 0, 2 }, { 2, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 3, 0, 0, 2 }, { 2, 0, 0, 1 }, { 3, 1, 0, 2 }, { 2, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim30[] = {
-    { 5, 0, 0, 2 }, { 4, 0, 0, 1 }, { 6, 0, 0, 2 }, { 4, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 5, 0, 0, 2 }, { 4, 0, 0, 1 }, { 6, 0, 0, 2 }, { 4, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim31[] = {
-    { 5, 1, 0, 2 }, { 4, 1, 0, 1 }, { 6, 1, 0, 2 }, { 4, 1, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 5, 1, 0, 2 }, { 4, 1, 0, 1 }, { 6, 1, 0, 2 }, { 4, 1, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim32[] = {
-    { 1, 0, 0, 4 }, { 0, 0, 0, 3 }, { 1, 1, 0, 4 }, { 0, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 4 }, { 0, 0, 0, 3 }, { 1, 1, 0, 4 }, { 0, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim33[] = {
-    { 3, 0, 0, 4 }, { 2, 0, 0, 3 }, { 3, 1, 0, 4 }, { 2, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 3, 0, 0, 4 }, { 2, 0, 0, 3 }, { 3, 1, 0, 4 }, { 2, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim34[] = {
-    { 5, 0, 0, 4 }, { 4, 0, 0, 3 }, { 6, 0, 0, 4 }, { 4, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 5, 0, 0, 4 }, { 4, 0, 0, 3 }, { 6, 0, 0, 4 }, { 4, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim35[] = {
-    { 5, 1, 0, 4 }, { 4, 1, 0, 3 }, { 6, 1, 0, 4 }, { 4, 1, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 5, 1, 0, 4 }, { 4, 1, 0, 3 }, { 6, 1, 0, 4 }, { 4, 1, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim36[] = {
-    { 1, 0, 0, 6 }, { 0, 0, 0, 6 }, { 1, 1, 0, 6 }, { 0, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 6 }, { 0, 0, 0, 6 }, { 1, 1, 0, 6 }, { 0, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim37[] = {
-    { 3, 0, 0, 6 }, { 2, 0, 0, 6 }, { 3, 1, 0, 6 }, { 2, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 3, 0, 0, 6 }, { 2, 0, 0, 6 }, { 3, 1, 0, 6 }, { 2, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim38[] = {
-    { 5, 0, 0, 6 }, { 4, 0, 0, 6 }, { 6, 0, 0, 6 }, { 4, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 5, 0, 0, 6 }, { 4, 0, 0, 6 }, { 6, 0, 0, 6 }, { 4, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet2Anim39[] = {
-    { 5, 1, 0, 6 }, { 4, 1, 0, 6 }, { 6, 1, 0, 6 }, { 4, 1, 0, 6 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 5, 1, 0, 6 }, { 4, 1, 0, 6 }, { 6, 1, 0, 6 }, { 4, 1, 0, 6 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet2Animations[] = {
@@ -416,159 +420,163 @@ static const BillboardActorAnimStep *const sBillboardSet2Animations[] = {
 
 // Animation set 3
 static const BillboardActorAnimStep sBillboardSet3Anim0[] = { { 0, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet3Anim1[] = { { 3, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet3Anim2[] = { { 6, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet3Anim3[] = { { 9, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet3Anim4[] = {
-    { 1, 0, 0, 16 }, { 0, 0, 0, 16 }, { 2, 0, 0, 16 }, { 0, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 16 }, { 0, 0, 0, 16 }, { 2, 0, 0, 16 }, { 0, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim5[] = {
-    { 4, 0, 0, 16 }, { 3, 0, 0, 16 }, { 5, 0, 0, 16 }, { 3, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 16 }, { 3, 0, 0, 16 }, { 5, 0, 0, 16 }, { 3, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim6[] = {
-    { 7, 0, 0, 16 }, { 6, 0, 0, 16 }, { 8, 0, 0, 16 }, { 6, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 16 }, { 6, 0, 0, 16 }, { 8, 0, 0, 16 }, { 6, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim7[] = {
-    { 10, 0, 0, 16 }, { 9, 0, 0, 16 }, { 11, 0, 0, 16 }, { 9, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 16 },
+    { 9, 0, 0, 16 },
+    { 11, 0, 0, 16 },
+    { 9, 0, 0, 16 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim8[] = {
-    { 1, 0, 0, 8 }, { 0, 0, 0, 8 }, { 2, 0, 0, 8 }, { 0, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 8 }, { 0, 0, 0, 8 }, { 2, 0, 0, 8 }, { 0, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim9[] = {
-    { 4, 0, 0, 8 }, { 3, 0, 0, 8 }, { 5, 0, 0, 8 }, { 3, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 8 }, { 3, 0, 0, 8 }, { 5, 0, 0, 8 }, { 3, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim10[] = {
-    { 7, 0, 0, 8 }, { 6, 0, 0, 8 }, { 8, 0, 0, 8 }, { 6, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 8 }, { 6, 0, 0, 8 }, { 8, 0, 0, 8 }, { 6, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim11[] = {
-    { 10, 0, 0, 8 }, { 9, 0, 0, 8 }, { 11, 0, 0, 8 }, { 9, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 8 }, { 9, 0, 0, 8 }, { 11, 0, 0, 8 }, { 9, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim12[] = {
-    { 1, 0, 0, 4 }, { 0, 0, 0, 4 }, { 2, 0, 0, 4 }, { 0, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 4 }, { 0, 0, 0, 4 }, { 2, 0, 0, 4 }, { 0, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim13[] = {
-    { 4, 0, 0, 4 }, { 3, 0, 0, 4 }, { 5, 0, 0, 4 }, { 3, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 4 }, { 3, 0, 0, 4 }, { 5, 0, 0, 4 }, { 3, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim14[] = {
-    { 7, 0, 0, 4 }, { 6, 0, 0, 4 }, { 8, 0, 0, 4 }, { 6, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 4 }, { 6, 0, 0, 4 }, { 8, 0, 0, 4 }, { 6, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim15[] = {
-    { 10, 0, 0, 4 }, { 9, 0, 0, 4 }, { 11, 0, 0, 4 }, { 9, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 4 }, { 9, 0, 0, 4 }, { 11, 0, 0, 4 }, { 9, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim16[] = {
-    { 1, 0, 0, 2 }, { 0, 0, 0, 2 }, { 2, 0, 0, 2 }, { 0, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 2 }, { 0, 0, 0, 2 }, { 2, 0, 0, 2 }, { 0, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim17[] = {
-    { 4, 0, 0, 2 }, { 3, 0, 0, 2 }, { 5, 0, 0, 2 }, { 3, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 2 }, { 3, 0, 0, 2 }, { 5, 0, 0, 2 }, { 3, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim18[] = {
-    { 7, 0, 0, 2 }, { 6, 0, 0, 2 }, { 8, 0, 0, 2 }, { 6, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 2 }, { 6, 0, 0, 2 }, { 8, 0, 0, 2 }, { 6, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim19[] = {
-    { 10, 0, 0, 2 }, { 9, 0, 0, 2 }, { 11, 0, 0, 2 }, { 9, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 2 }, { 9, 0, 0, 2 }, { 11, 0, 0, 2 }, { 9, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim20[] = {
-    { 1, 0, 0, 1 }, { 0, 0, 0, 1 }, { 2, 0, 0, 1 }, { 0, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 1 }, { 0, 0, 0, 1 }, { 2, 0, 0, 1 }, { 0, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim21[] = {
-    { 4, 0, 0, 1 }, { 3, 0, 0, 1 }, { 5, 0, 0, 1 }, { 3, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 1 }, { 3, 0, 0, 1 }, { 5, 0, 0, 1 }, { 3, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim22[] = {
-    { 7, 0, 0, 1 }, { 6, 0, 0, 1 }, { 8, 0, 0, 1 }, { 6, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 1 }, { 6, 0, 0, 1 }, { 8, 0, 0, 1 }, { 6, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim23[] = {
-    { 10, 0, 0, 1 }, { 9, 0, 0, 1 }, { 11, 0, 0, 1 }, { 9, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 1 }, { 9, 0, 0, 1 }, { 11, 0, 0, 1 }, { 9, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim24[] = {
-    { 1, 0, 0, 3 }, { 0, 0, 0, 3 }, { 2, 0, 0, 3 }, { 0, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 3 }, { 0, 0, 0, 3 }, { 2, 0, 0, 3 }, { 0, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim25[] = {
-    { 4, 0, 0, 3 }, { 3, 0, 0, 3 }, { 5, 0, 0, 3 }, { 3, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 3 }, { 3, 0, 0, 3 }, { 5, 0, 0, 3 }, { 3, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim26[] = {
-    { 7, 0, 0, 3 }, { 6, 0, 0, 3 }, { 8, 0, 0, 3 }, { 6, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 3 }, { 6, 0, 0, 3 }, { 8, 0, 0, 3 }, { 6, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim27[] = {
-    { 10, 0, 0, 3 }, { 9, 0, 0, 3 }, { 11, 0, 0, 3 }, { 9, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 3 }, { 9, 0, 0, 3 }, { 11, 0, 0, 3 }, { 9, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim28[] = {
-    { 1, 0, 0, 2 }, { 0, 0, 0, 1 }, { 2, 0, 0, 2 }, { 0, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 2 }, { 0, 0, 0, 1 }, { 2, 0, 0, 2 }, { 0, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim29[] = {
-    { 4, 0, 0, 2 }, { 3, 0, 0, 1 }, { 5, 0, 0, 2 }, { 3, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 2 }, { 3, 0, 0, 1 }, { 5, 0, 0, 2 }, { 3, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim30[] = {
-    { 7, 0, 0, 2 }, { 6, 0, 0, 1 }, { 8, 0, 0, 2 }, { 6, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 2 }, { 6, 0, 0, 1 }, { 8, 0, 0, 2 }, { 6, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim31[] = {
-    { 10, 0, 0, 2 }, { 9, 0, 0, 1 }, { 11, 0, 0, 2 }, { 9, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 2 }, { 9, 0, 0, 1 }, { 11, 0, 0, 2 }, { 9, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim32[] = {
-    { 1, 0, 0, 4 }, { 0, 0, 0, 3 }, { 2, 0, 0, 4 }, { 0, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 4 }, { 0, 0, 0, 3 }, { 2, 0, 0, 4 }, { 0, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim33[] = {
-    { 4, 0, 0, 4 }, { 3, 0, 0, 3 }, { 5, 0, 0, 4 }, { 3, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 4 }, { 3, 0, 0, 3 }, { 5, 0, 0, 4 }, { 3, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim34[] = {
-    { 7, 0, 0, 4 }, { 6, 0, 0, 3 }, { 8, 0, 0, 4 }, { 6, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 4 }, { 6, 0, 0, 3 }, { 8, 0, 0, 4 }, { 6, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim35[] = {
-    { 10, 0, 0, 4 }, { 9, 0, 0, 3 }, { 11, 0, 0, 4 }, { 9, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 4 }, { 9, 0, 0, 3 }, { 11, 0, 0, 4 }, { 9, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim36[] = {
-    { 1, 0, 0, 6 }, { 0, 0, 0, 6 }, { 2, 0, 0, 6 }, { 0, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 6 }, { 0, 0, 0, 6 }, { 2, 0, 0, 6 }, { 0, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim37[] = {
-    { 4, 0, 0, 6 }, { 3, 0, 0, 6 }, { 5, 0, 0, 6 }, { 3, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 6 }, { 3, 0, 0, 6 }, { 5, 0, 0, 6 }, { 3, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim38[] = {
-    { 7, 0, 0, 6 }, { 6, 0, 0, 6 }, { 8, 0, 0, 6 }, { 6, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 6 }, { 6, 0, 0, 6 }, { 8, 0, 0, 6 }, { 6, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet3Anim39[] = {
-    { 10, 0, 0, 6 }, { 9, 0, 0, 6 }, { 11, 0, 0, 6 }, { 9, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 6 }, { 9, 0, 0, 6 }, { 11, 0, 0, 6 }, { 9, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet3Animations[] = {
@@ -584,7 +592,7 @@ static const BillboardActorAnimStep *const sBillboardSet3Animations[] = {
 
 // Animation set 4
 static const BillboardActorAnimStep sBillboardSet4Anim0[] = { { 0, 0, 0, 4 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 } };
 
 static const BillboardActorAnimStep *const sBillboardSet4Animations[] = {
     sBillboardSet4Anim0, sBillboardSet4Anim0, sBillboardSet4Anim0, sBillboardSet4Anim0, sBillboardSet4Anim0,
@@ -599,16 +607,16 @@ static const BillboardActorAnimStep *const sBillboardSet4Animations[] = {
 
 // Animation set 5
 static const BillboardActorAnimStep sBillboardSet5Anim0[] = { { 0, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet5Anim1[] = { { 1, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet5Anim2[] = { { 2, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet5Anim3[] = { { 3, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep *const sBillboardSet5Animations[] = {
     sBillboardSet5Anim0,
@@ -619,159 +627,163 @@ static const BillboardActorAnimStep *const sBillboardSet5Animations[] = {
 
 // Animation set 6
 static const BillboardActorAnimStep sBillboardSet6Anim0[] = { { 12, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet6Anim1[] = { { 13, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet6Anim2[] = { { 14, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet6Anim3[] = { { 15, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet6Anim4[] = {
-    { 1, 0, 0, 16 }, { 0, 0, 0, 16 }, { 2, 0, 0, 16 }, { 0, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 16 }, { 0, 0, 0, 16 }, { 2, 0, 0, 16 }, { 0, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim5[] = {
-    { 4, 0, 0, 16 }, { 3, 0, 0, 16 }, { 5, 0, 0, 16 }, { 3, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 16 }, { 3, 0, 0, 16 }, { 5, 0, 0, 16 }, { 3, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim6[] = {
-    { 7, 0, 0, 16 }, { 6, 0, 0, 16 }, { 8, 0, 0, 16 }, { 6, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 16 }, { 6, 0, 0, 16 }, { 8, 0, 0, 16 }, { 6, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim7[] = {
-    { 10, 0, 0, 16 }, { 9, 0, 0, 16 }, { 11, 0, 0, 16 }, { 9, 0, 0, 16 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 16 },
+    { 9, 0, 0, 16 },
+    { 11, 0, 0, 16 },
+    { 9, 0, 0, 16 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim8[] = {
-    { 1, 0, 0, 8 }, { 0, 0, 0, 8 }, { 2, 0, 0, 8 }, { 0, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 8 }, { 0, 0, 0, 8 }, { 2, 0, 0, 8 }, { 0, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim9[] = {
-    { 4, 0, 0, 8 }, { 3, 0, 0, 8 }, { 5, 0, 0, 8 }, { 3, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 8 }, { 3, 0, 0, 8 }, { 5, 0, 0, 8 }, { 3, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim10[] = {
-    { 7, 0, 0, 8 }, { 6, 0, 0, 8 }, { 8, 0, 0, 8 }, { 6, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 8 }, { 6, 0, 0, 8 }, { 8, 0, 0, 8 }, { 6, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim11[] = {
-    { 10, 0, 0, 8 }, { 9, 0, 0, 8 }, { 11, 0, 0, 8 }, { 9, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 8 }, { 9, 0, 0, 8 }, { 11, 0, 0, 8 }, { 9, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim12[] = {
-    { 1, 0, 0, 4 }, { 0, 0, 0, 4 }, { 2, 0, 0, 4 }, { 0, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 4 }, { 0, 0, 0, 4 }, { 2, 0, 0, 4 }, { 0, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim13[] = {
-    { 4, 0, 0, 4 }, { 3, 0, 0, 4 }, { 5, 0, 0, 4 }, { 3, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 4 }, { 3, 0, 0, 4 }, { 5, 0, 0, 4 }, { 3, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim14[] = {
-    { 7, 0, 0, 4 }, { 6, 0, 0, 4 }, { 8, 0, 0, 4 }, { 6, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 4 }, { 6, 0, 0, 4 }, { 8, 0, 0, 4 }, { 6, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim15[] = {
-    { 10, 0, 0, 4 }, { 9, 0, 0, 4 }, { 11, 0, 0, 4 }, { 9, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 4 }, { 9, 0, 0, 4 }, { 11, 0, 0, 4 }, { 9, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim16[] = {
-    { 1, 0, 0, 2 }, { 0, 0, 0, 2 }, { 2, 0, 0, 2 }, { 0, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 2 }, { 0, 0, 0, 2 }, { 2, 0, 0, 2 }, { 0, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim17[] = {
-    { 4, 0, 0, 2 }, { 3, 0, 0, 2 }, { 5, 0, 0, 2 }, { 3, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 2 }, { 3, 0, 0, 2 }, { 5, 0, 0, 2 }, { 3, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim18[] = {
-    { 7, 0, 0, 2 }, { 6, 0, 0, 2 }, { 8, 0, 0, 2 }, { 6, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 2 }, { 6, 0, 0, 2 }, { 8, 0, 0, 2 }, { 6, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim19[] = {
-    { 10, 0, 0, 2 }, { 9, 0, 0, 2 }, { 11, 0, 0, 2 }, { 9, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 2 }, { 9, 0, 0, 2 }, { 11, 0, 0, 2 }, { 9, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim20[] = {
-    { 1, 0, 0, 4 }, { 0, 0, 0, 4 }, { 2, 0, 0, 4 }, { 0, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 4 }, { 0, 0, 0, 4 }, { 2, 0, 0, 4 }, { 0, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim21[] = {
-    { 4, 0, 0, 4 }, { 3, 0, 0, 4 }, { 5, 0, 0, 4 }, { 3, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 4 }, { 3, 0, 0, 4 }, { 5, 0, 0, 4 }, { 3, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim22[] = {
-    { 7, 0, 0, 4 }, { 6, 0, 0, 4 }, { 8, 0, 0, 4 }, { 6, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 4 }, { 6, 0, 0, 4 }, { 8, 0, 0, 4 }, { 6, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim23[] = {
-    { 10, 0, 0, 4 }, { 9, 0, 0, 4 }, { 11, 0, 0, 4 }, { 9, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 4 }, { 9, 0, 0, 4 }, { 11, 0, 0, 4 }, { 9, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim24[] = {
-    { 1, 0, 0, 3 }, { 0, 0, 0, 3 }, { 2, 0, 0, 3 }, { 0, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 3 }, { 0, 0, 0, 3 }, { 2, 0, 0, 3 }, { 0, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim25[] = {
-    { 4, 0, 0, 3 }, { 3, 0, 0, 3 }, { 5, 0, 0, 3 }, { 3, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 3 }, { 3, 0, 0, 3 }, { 5, 0, 0, 3 }, { 3, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim26[] = {
-    { 7, 0, 0, 3 }, { 6, 0, 0, 3 }, { 8, 0, 0, 3 }, { 6, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 3 }, { 6, 0, 0, 3 }, { 8, 0, 0, 3 }, { 6, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim27[] = {
-    { 10, 0, 0, 3 }, { 9, 0, 0, 3 }, { 11, 0, 0, 3 }, { 9, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 3 }, { 9, 0, 0, 3 }, { 11, 0, 0, 3 }, { 9, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim28[] = {
-    { 1, 0, 0, 2 }, { 0, 0, 0, 1 }, { 2, 0, 0, 2 }, { 0, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 2 }, { 0, 0, 0, 1 }, { 2, 0, 0, 2 }, { 0, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim29[] = {
-    { 4, 0, 0, 2 }, { 3, 0, 0, 1 }, { 5, 0, 0, 2 }, { 3, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 2 }, { 3, 0, 0, 1 }, { 5, 0, 0, 2 }, { 3, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim30[] = {
-    { 7, 0, 0, 2 }, { 6, 0, 0, 1 }, { 8, 0, 0, 2 }, { 6, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 2 }, { 6, 0, 0, 1 }, { 8, 0, 0, 2 }, { 6, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim31[] = {
-    { 10, 0, 0, 2 }, { 9, 0, 0, 1 }, { 11, 0, 0, 2 }, { 9, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 2 }, { 9, 0, 0, 1 }, { 11, 0, 0, 2 }, { 9, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim32[] = {
-    { 1, 0, 0, 4 }, { 0, 0, 0, 3 }, { 2, 0, 0, 4 }, { 0, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 4 }, { 0, 0, 0, 3 }, { 2, 0, 0, 4 }, { 0, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim33[] = {
-    { 4, 0, 0, 4 }, { 3, 0, 0, 3 }, { 5, 0, 0, 4 }, { 3, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 4 }, { 3, 0, 0, 3 }, { 5, 0, 0, 4 }, { 3, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim34[] = {
-    { 7, 0, 0, 4 }, { 6, 0, 0, 3 }, { 8, 0, 0, 4 }, { 6, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 4 }, { 6, 0, 0, 3 }, { 8, 0, 0, 4 }, { 6, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim35[] = {
-    { 10, 0, 0, 4 }, { 9, 0, 0, 3 }, { 11, 0, 0, 4 }, { 9, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 4 }, { 9, 0, 0, 3 }, { 11, 0, 0, 4 }, { 9, 0, 0, 3 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim36[] = {
-    { 1, 0, 0, 6 }, { 0, 0, 0, 6 }, { 2, 0, 0, 6 }, { 0, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 1, 0, 0, 6 }, { 0, 0, 0, 6 }, { 2, 0, 0, 6 }, { 0, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim37[] = {
-    { 4, 0, 0, 6 }, { 3, 0, 0, 6 }, { 5, 0, 0, 6 }, { 3, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 4, 0, 0, 6 }, { 3, 0, 0, 6 }, { 5, 0, 0, 6 }, { 3, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim38[] = {
-    { 7, 0, 0, 6 }, { 6, 0, 0, 6 }, { 8, 0, 0, 6 }, { 6, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 6 }, { 6, 0, 0, 6 }, { 8, 0, 0, 6 }, { 6, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet6Anim39[] = {
-    { 10, 0, 0, 6 }, { 9, 0, 0, 6 }, { 11, 0, 0, 6 }, { 9, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 10, 0, 0, 6 }, { 9, 0, 0, 6 }, { 11, 0, 0, 6 }, { 9, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet6Animations[] = {
@@ -787,27 +799,27 @@ static const BillboardActorAnimStep *const sBillboardSet6Animations[] = {
 
 // Animation set 7
 static const BillboardActorAnimStep sBillboardSet7Anim0[] = { { 0, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet7Anim1[] = { { 0, 0, 0, 5 },
                                                               { 1, 0, 0, 4 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep *const sBillboardSet7Animations[] = { sBillboardSet7Anim0, sBillboardSet7Anim1 };
 
 // Animation set 8
 static const BillboardActorAnimStep sBillboardSet8Anim0[] = { { 4, 0, 0, 1 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet8Anim1[] = {
     { 0, 0, 0, 5 },  { 1, 0, 0, 5 }, { 0, 0, 0, 5 }, { 1, 0, 0, 5 },
-    { 2, 0, 0, 10 }, { 3, 0, 0, 5 }, { 4, 0, 0, 5 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 2, 0, 0, 10 }, { 3, 0, 0, 5 }, { 4, 0, 0, 5 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet8Anim2[] = {
     { 4, 0, 0, 5 }, { 3, 0, 0, 5 }, { 2, 0, 0, 10 },
     { 1, 0, 0, 5 }, { 0, 0, 0, 5 }, { 1, 0, 0, 5 },
-    { 0, 0, 0, 5 }, { 4, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 0, 0, 0, 5 }, { 4, 0, 0, 1 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet8Animations[] = {
@@ -819,101 +831,101 @@ static const BillboardActorAnimStep *const sBillboardSet8Animations[] = {
 // Animation set 9
 static const BillboardActorAnimStep sBillboardSet9Anim0[] = { { 0, 0, 0, 4 },
                                                               { 1, 0, 0, 4 },
-                                                              { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                              { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep *const sBillboardSet9Animations[] = { sBillboardSet9Anim0 };
 
 // Animation set 10
 static const BillboardActorAnimStep sBillboardSet10Anim0[] = {
-    { 0, 0, 0, 4 }, { 1, 0, 0, 4 }, { 2, 0, 0, 4 }, { 3, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 0, 0, 0, 4 }, { 1, 0, 0, 4 }, { 2, 0, 0, 4 }, { 3, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet10Anim1[] = {
-    { 4, 0, 0, 4 }, { 5, 0, 0, 4 }, { 6, 0, 0, 4 }, { 7, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 4, 0, 0, 4 }, { 5, 0, 0, 4 }, { 6, 0, 0, 4 }, { 7, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet10Anim2[] = {
-    { 8, 0, 0, 4 }, { 9, 0, 0, 4 }, { 10, 0, 0, 4 }, { 11, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 8, 0, 0, 4 }, { 9, 0, 0, 4 }, { 10, 0, 0, 4 }, { 11, 0, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet10Anim3[] = {
-    { 8, 1, 0, 4 }, { 9, 1, 0, 4 }, { 10, 1, 0, 4 }, { 11, 1, 0, 4 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 8, 1, 0, 4 }, { 9, 1, 0, 4 }, { 10, 1, 0, 4 }, { 11, 1, 0, 4 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet10Anim4[] = {
     { 2, 0, 0, 4 },
     { 1, 0, 0, 4 },
     { 0, 0, 0, 4 },
-    { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet10Anim5[] = {
     { 6, 0, 0, 4 },
     { 5, 0, 0, 4 },
     { 4, 0, 0, 4 },
-    { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet10Anim6[] = {
     { 10, 0, 0, 4 },
     { 9, 0, 0, 4 },
     { 8, 0, 0, 4 },
-    { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet10Anim7[] = {
     { 10, 1, 0, 4 },
     { 9, 1, 0, 4 },
     { 8, 1, 0, 4 },
-    { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet10Anim8[] = { { 1, 0, 0, 4 },
                                                                { 2, 0, 0, 4 },
-                                                               { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 } };
+                                                               { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet10Anim9[] = { { 5, 0, 0, 4 },
                                                                { 6, 0, 0, 4 },
-                                                               { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 } };
+                                                               { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet10Anim10[] = {
     { 9, 0, 0, 4 },
     { 10, 0, 0, 4 },
-    { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet10Anim11[] = {
     { 9, 1, 0, 4 },
     { 10, 1, 0, 4 },
-    { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet10Anim12[] = {
     { 2, 0, 0, 4 },
     { 1, 0, 0, 4 },
     { 0, 0, 0, 4 },
-    { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet10Anim13[] = {
     { 6, 0, 0, 4 },
     { 5, 0, 0, 4 },
     { 4, 0, 0, 4 },
-    { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet10Anim14[] = {
     { 10, 0, 0, 4 },
     { 9, 0, 0, 4 },
     { 8, 0, 0, 4 },
-    { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet10Anim15[] = {
     { 10, 1, 0, 4 },
     { 9, 1, 0, 4 },
     { 8, 1, 0, 4 },
-    { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet10Animations[] = {
@@ -925,7 +937,7 @@ static const BillboardActorAnimStep *const sBillboardSet10Animations[] = {
 
 // Animation set 11
 static const BillboardActorAnimStep sBillboardSet11Anim0[] = {
-    { 0, 0, 0, 2 }, { 1, 0, 0, 2 }, { 2, 0, 0, 2 }, { 3, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 0, 0, 0, 2 }, { 1, 0, 0, 2 }, { 2, 0, 0, 2 }, { 3, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet11Animations[] = { sBillboardSet11Anim0 };
@@ -950,7 +962,7 @@ static const BillboardActorAnimStep sBillboardSet12Anim0[] = {
     { 2, 0, 0, 2 },
     { 3, 0, 0, 2 },
     { 2, 0, 0, 2 },
-    { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 12 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 12 },
 };
 
 static const BillboardActorAnimStep sBillboardSet12Anim1[] = {
@@ -972,7 +984,7 @@ static const BillboardActorAnimStep sBillboardSet12Anim1[] = {
     { 6, 0, 0, 2 },
     { 7, 0, 0, 2 },
     { 6, 0, 0, 2 },
-    { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 12 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 12 },
 };
 
 static const BillboardActorAnimStep sBillboardSet12Anim2[] = {
@@ -994,7 +1006,7 @@ static const BillboardActorAnimStep sBillboardSet12Anim2[] = {
     { 10, 0, 0, 2 },
     { 11, 0, 0, 2 },
     { 10, 0, 0, 2 },
-    { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 12 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 12 },
 };
 
 static const BillboardActorAnimStep sBillboardSet12Anim3[] = {
@@ -1016,7 +1028,7 @@ static const BillboardActorAnimStep sBillboardSet12Anim3[] = {
     { 14, 0, 0, 2 },
     { 15, 0, 0, 2 },
     { 14, 0, 0, 2 },
-    { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 12 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 12 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet12Animations[] = {
@@ -1030,26 +1042,26 @@ static const BillboardActorAnimStep *const sBillboardSet12Animations[] = {
 static const BillboardActorAnimStep sBillboardSet13Anim0[] = {
     { 0, 0, 0, 10 },
     { 1, 0, 0, 10 },
-    { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet13Anim1[] = {
     { 2, 0, 0, 5 },
     { 3, 0, 0, 10 },
     { 2, 0, 0, 5 },
-    { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet13Anim2[] = {
     { 4, 0, 0, 10 },
     { 5, 0, 0, 10 },
-    { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet13Anim3[] = {
     { 4, 1, 0, 10 },
     { 5, 1, 0, 10 },
-    { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet13Animations[] = {
@@ -1063,26 +1075,26 @@ static const BillboardActorAnimStep *const sBillboardSet13Animations[] = {
 static const BillboardActorAnimStep sBillboardSet14Anim0[] = {
     { 0, 0, 0, 10 },
     { 1, 0, 0, 10 },
-    { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet14Anim1[] = {
     { 2, 0, 0, 5 },
     { 3, 0, 0, 10 },
     { 2, 0, 0, 5 },
-    { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet14Anim2[] = {
     { 4, 0, 0, 10 },
     { 5, 0, 0, 10 },
-    { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet14Anim3[] = {
     { 6, 0, 0, 10 },
     { 7, 0, 0, 10 },
-    { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet14Animations[] = {
@@ -1095,7 +1107,7 @@ static const BillboardActorAnimStep *const sBillboardSet14Animations[] = {
 // Animation set 15
 static const BillboardActorAnimStep sBillboardSet15Anim0[] = {
     { 2, 0, 0, 2 }, { 7, 0, 0, 4 }, { 8, 0, 0, 6 },
-    { 7, 0, 0, 4 }, { 2, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 7, 0, 0, 4 }, { 2, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet15Animations[] = {
@@ -1114,7 +1126,7 @@ static const BillboardActorAnimStep *const sBillboardSet15Animations[] = {
 static const BillboardActorAnimStep sBillboardSet16Anim0[] = {
     { 12, 0, 0, 16 },
     { 13, 0, 0, 8 },
-    { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet16Animations[] = {
@@ -1132,7 +1144,7 @@ static const BillboardActorAnimStep *const sBillboardSet16Animations[] = {
 // Animation set 17
 static const BillboardActorAnimStep sBillboardSet17Anim0[] = {
     { 3, 0, 0, 10 }, { 12, 0, 0, 8 }, { 13, 0, 0, 25 },
-    { 14, 0, 0, 3 }, { 3, 0, 0, 10 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 14, 0, 0, 3 }, { 3, 0, 0, 10 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet17Animations[] = {
@@ -1150,16 +1162,16 @@ static const BillboardActorAnimStep *const sBillboardSet17Animations[] = {
 // Animation set 18
 static const BillboardActorAnimStep sBillboardSet18Anim0[] = {
     { 3, 0, 0, 10 },  { 12, 0, 0, 5 }, { 13, 0, 0, 2 }, { 15, 0, 0, 10 },
-    { 14, 0, 0, 10 }, { 13, 0, 0, 1 }, { 3, 0, 0, 10 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 14, 0, 0, 10 }, { 13, 0, 0, 1 }, { 3, 0, 0, 10 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet18Anim1[] = {
     { 3, 0, 0, 4 },  { 16, 0, 0, 4 }, { 17, 0, 0, 4 }, { 16, 0, 0, 4 }, { 18, 0, 0, 4 },
-    { 16, 0, 0, 4 }, { 17, 0, 0, 4 }, { 16, 0, 0, 4 }, { 3, 0, 0, 4 },  { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 16, 0, 0, 4 }, { 17, 0, 0, 4 }, { 16, 0, 0, 4 }, { 3, 0, 0, 4 },  { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet18Anim2[] = {
-    { 3, 0, 0, 10 }, { 21, 0, 0, 5 }, { 19, 0, 0, 2 }, { 20, 0, 0, 10 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 3, 0, 0, 10 }, { 21, 0, 0, 5 }, { 19, 0, 0, 2 }, { 20, 0, 0, 10 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet18Animations[] = {
@@ -1177,7 +1189,7 @@ static const BillboardActorAnimStep *const sBillboardSet18Animations[] = {
 // Animation set 19
 static const BillboardActorAnimStep sBillboardSet19Anim0[] = {
     { 3, 0, 0, 10 }, { 12, 0, 0, 5 }, { 13, 0, 0, 2 }, { 15, 0, 0, 10 },
-    { 14, 0, 0, 5 }, { 13, 0, 0, 2 }, { 3, 0, 0, 10 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 14, 0, 0, 5 }, { 13, 0, 0, 2 }, { 3, 0, 0, 10 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet19Animations[] = {
@@ -1197,14 +1209,14 @@ static const BillboardActorAnimStep sBillboardSet20Anim0[] = {
     { 14, 0, 0, 2 },
     { 13, 0, 0, 2 },
     { 12, 0, 0, 2 },
-    { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet20Anim1[] = {
     { 12, 0, 0, 2 },
     { 13, 0, 0, 2 },
     { 14, 0, 0, 2 },
-    { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet20Animations[] = {
@@ -1222,7 +1234,7 @@ static const BillboardActorAnimStep *const sBillboardSet20Animations[] = {
 // Animation set 21
 static const BillboardActorAnimStep sBillboardSet21Anim0[] = {
     { 3, 0, 0, 2 }, { 12, 0, 0, 4 }, { 13, 0, 0, 4 }, { 12, 0, 0, 2 },
-    { 3, 0, 0, 2 }, { 13, 0, 0, 4 }, { 3, 0, 0, 2 },  { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 3, 0, 0, 2 }, { 13, 0, 0, 4 }, { 3, 0, 0, 2 },  { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet21Animations[] = {
@@ -1239,32 +1251,32 @@ static const BillboardActorAnimStep *const sBillboardSet21Animations[] = {
 
 // Animation set 22
 static const BillboardActorAnimStep sBillboardSet22Anim0[] = { { 0, 0, 0, 2 },
-                                                               { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                               { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet22Anim1[] = {
-    { 0, 0, 0, 4 }, { 1, 0, 0, 6 }, { 2, 0, 0, 6 }, { 3, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 0, 0, 0, 4 }, { 1, 0, 0, 6 }, { 2, 0, 0, 6 }, { 3, 0, 0, 6 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet22Animations[] = { sBillboardSet22Anim0, sBillboardSet22Anim1 };
 
 // Animation set 23
 static const BillboardActorAnimStep sBillboardSet23Anim0[] = { { 0, 0, 0, 1 },
-                                                               { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                               { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep sBillboardSet23Anim1[] = {
     { 0, 0, 0, 5 }, { 1, 0, 0, 5 }, { 2, 0, 0, 5 },
     { 3, 0, 0, 5 }, { 4, 0, 0, 5 }, { 5, 0, 0, 5 },
-    { 6, 0, 0, 5 }, { 7, 0, 0, 5 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 6, 0, 0, 5 }, { 7, 0, 0, 5 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet23Anim2[] = {
     { 8, 0, 0, 5 },  { 9, 0, 0, 5 },  { 10, 0, 0, 5 },
     { 11, 0, 0, 5 }, { 12, 0, 0, 5 }, { 13, 0, 0, 5 },
-    { 14, 0, 0, 5 }, { 15, 0, 0, 5 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 14, 0, 0, 5 }, { 15, 0, 0, 5 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet23Anim3[] = {
-    { 16, 0, 0, 8 }, { 17, 0, 0, 8 }, { 18, 0, 0, 8 }, { 19, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 16, 0, 0, 8 }, { 17, 0, 0, 8 }, { 18, 0, 0, 8 }, { 19, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet23Anim4[] = {
@@ -1274,7 +1286,7 @@ static const BillboardActorAnimStep sBillboardSet23Anim4[] = {
     { 3, 0, 0, 4 },
     { 4, 0, 0, 4 },
     { 5, 0, 0, 4 },
-    { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet23Animations[] = {
@@ -1284,7 +1296,7 @@ static const BillboardActorAnimStep *const sBillboardSet23Animations[] = {
 // Animation set 24
 static const BillboardActorAnimStep sBillboardSet24Anim0[] = {
     { 0, 0, 0, 7 }, { 1, 0, 0, 7 }, { 2, 0, 0, 7 },
-    { 3, 0, 0, 7 }, { 1, 0, 0, 7 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 3, 0, 0, 7 }, { 1, 0, 0, 7 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet24Anim1[] = {
@@ -1294,7 +1306,7 @@ static const BillboardActorAnimStep sBillboardSet24Anim1[] = {
     { 14, 0, 0, 10 },
     { 6, 0, 0, 10 },
     { 5, 0, 0, 10 },
-    { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet24Anim2[] = {
@@ -1320,11 +1332,11 @@ static const BillboardActorAnimStep sBillboardSet24Anim2[] = {
     { 10, 0, 0, 5 },
     { 11, 0, 0, 5 },
     { 7, 0, 0, 5 },
-    { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 17 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 17 },
 };
 
 static const BillboardActorAnimStep sBillboardSet24Anim3[] = { { 12, 0, 0, 1 },
-                                                               { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 } };
+                                                               { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 } };
 
 static const BillboardActorAnimStep *const sBillboardSet24Animations[] = {
     sBillboardSet24Anim0,
@@ -1336,12 +1348,12 @@ static const BillboardActorAnimStep *const sBillboardSet24Animations[] = {
 // Animation set 25
 static const BillboardActorAnimStep sBillboardSet25Anim0[] = {
     { 4, 0, 0, 7 }, { 5, 0, 0, 7 }, { 6, 0, 0, 7 },
-    { 5, 0, 0, 7 }, { 7, 0, 0, 7 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 5, 0, 0, 7 }, { 7, 0, 0, 7 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet25Anim1[] = {
     { 0, 0, 0, 7 }, { 1, 0, 0, 7 }, { 2, 0, 0, 7 },
-    { 3, 0, 0, 7 }, { 1, 0, 0, 7 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 3, 0, 0, 7 }, { 1, 0, 0, 7 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet25Anim2[] = {
@@ -1351,12 +1363,12 @@ static const BillboardActorAnimStep sBillboardSet25Anim2[] = {
     { 14, 0, 0, 2 },
     { 13, 0, 0, 2 },
     { 14, 0, 0, 2 },
-    { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 4 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 4 },
 };
 
 static const BillboardActorAnimStep sBillboardSet25Anim3[] = {
     { 4, 0, 0, 7 },  { 10, 0, 0, 6 }, { 11, 0, 0, 13 },
-    { 12, 0, 0, 6 }, { 0, 0, 0, 4 },  { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 12, 0, 0, 6 }, { 0, 0, 0, 4 },  { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet25Animations[] = {
@@ -1369,7 +1381,7 @@ static const BillboardActorAnimStep *const sBillboardSet25Animations[] = {
 // Animation set 26
 static const BillboardActorAnimStep sBillboardSet26Anim0[] = {
     { 8, 0, 0, 5 },  { 9, 0, 0, 5 }, { 10, 0, 0, 5 },
-    { 11, 0, 0, 5 }, { 7, 0, 0, 5 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 11, 0, 0, 5 }, { 7, 0, 0, 5 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet26Animations[] = { sBillboardSet26Anim0 };
@@ -1379,7 +1391,7 @@ static const BillboardActorAnimStep sBillboardSet27Anim0[] = {
     { 3, 0, 0, 10 },  { 12, 0, 0, 2 }, { 13, 0, 0, 10 }, { 14, 0, 0, 2 },
     { 16, 0, 0, 20 }, { 15, 0, 0, 2 }, { 16, 0, 0, 2 },  { 15, 0, 0, 2 },
     { 16, 0, 0, 2 },  { 15, 0, 0, 2 }, { 16, 0, 0, 2 },  { 15, 0, 0, 2 },
-    { 16, 0, 0, 30 }, { 17, 0, 0, 3 }, { 3, 0, 0, 10 },  { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 16, 0, 0, 30 }, { 17, 0, 0, 3 }, { 3, 0, 0, 10 },  { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet27Animations[] = {
@@ -1399,7 +1411,7 @@ static const BillboardActorAnimStep sBillboardSet28Anim0[] = {
     { 12, 0, 0, 3 },
     { 13, 0, 0, 3 },
     { 3, 0, 0, 3 },
-    { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet28Animations[] = {
@@ -1426,13 +1438,13 @@ static const BillboardActorAnimStep sBillboardSet29Anim0[] = {
     { 16, 0, 0, 3 },
     { 17, 0, 0, 30 },
     { 18, 0, 0, 1 },
-    { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet29Anim1[] = {
     { 13, 0, 0, 10 }, { 14, 0, 0, 10 }, { 13, 0, 0, 10 },
     { 14, 0, 0, 10 }, { 13, 0, 0, 3 },  { 15, 0, 0, 2 },
-    { 16, 0, 0, 3 },  { 17, 0, 0, 30 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 16, 0, 0, 3 },  { 17, 0, 0, 30 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet29Animations[] = {
@@ -1450,7 +1462,7 @@ static const BillboardActorAnimStep *const sBillboardSet29Animations[] = {
 // Animation set 30
 static const BillboardActorAnimStep sBillboardSet30Anim0[] = {
     { 12, 0, 0, 3 }, { 13, 0, 0, 5 }, { 14, 0, 0, 3 },
-    { 15, 0, 0, 8 }, { 16, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 15, 0, 0, 8 }, { 16, 0, 0, 2 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet30Animations[] = {
@@ -1468,12 +1480,12 @@ static const BillboardActorAnimStep *const sBillboardSet30Animations[] = {
 // Animation set 31
 static const BillboardActorAnimStep sBillboardSet31Anim0[] = {
     { 3, 0, 0, 5 },  { 12, 0, 0, 4 }, { 13, 0, 0, 11 }, { 14, 0, 0, 5 }, { 13, 0, 0, 8 },
-    { 14, 0, 0, 5 }, { 13, 0, 0, 8 }, { 12, 0, 0, 4 },  { 3, 0, 0, 5 },  { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 14, 0, 0, 5 }, { 13, 0, 0, 8 }, { 12, 0, 0, 4 },  { 3, 0, 0, 5 },  { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet31Anim1[] = {
     { 3, 0, 0, 2 },  { 12, 0, 0, 6 }, { 15, 0, 0, 3 },
-    { 16, 0, 0, 4 }, { 17, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 16, 0, 0, 4 }, { 17, 0, 0, 8 }, { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet31Animations[] = {
@@ -1491,21 +1503,21 @@ static const BillboardActorAnimStep *const sBillboardSet31Animations[] = {
 // Animation set 32
 static const BillboardActorAnimStep sBillboardSet32Anim0[] = {
     { 9, 0, 0, 9 },   { 10, 0, 0, 33 }, { 9, 0, 0, 3 }, { 11, 0, 0, 44 }, { 4, 1, 0, 4 },
-    { 12, 0, 0, 40 }, { 4, 1, 0, 20 },  { 3, 0, 0, 3 }, { 2, 0, 0, 2 },   { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { 12, 0, 0, 40 }, { 4, 1, 0, 20 },  { 3, 0, 0, 3 }, { 2, 0, 0, 2 },   { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet32Anim1[] = {
     { 2, 0, 0, 2 },
     { 7, 0, 0, 3 },
     { 8, 0, 0, 2 },
-    { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 2 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 2 },
 };
 
 static const BillboardActorAnimStep sBillboardSet32Anim2[] = {
     { 8, 0, 0, 2 },
     { 7, 0, 0, 3 },
     { 2, 0, 0, 2 },
-    { BILLBOARD_ACTOR_ANIM_CMD_END, 0, 0, 0 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_END, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet32Animations[] = {
@@ -1523,12 +1535,12 @@ static const BillboardActorAnimStep *const sBillboardSet32Animations[] = {
 // Animation set 33
 static const BillboardActorAnimStep sBillboardSet33Anim0[] = {
     { 0, 0, 0, 7 }, { 1, 0, 0, 7 }, { 2, 0, 0, 7 },
-    { 3, 0, 0, 7 }, { 1, 0, 0, 7 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 3, 0, 0, 7 }, { 1, 0, 0, 7 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet33Anim1[] = {
     { 4, 0, 0, 7 }, { 5, 0, 0, 7 }, { 6, 0, 0, 7 },
-    { 7, 0, 0, 7 }, { 5, 0, 0, 7 }, { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 0 },
+    { 7, 0, 0, 7 }, { 5, 0, 0, 7 }, { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 0 },
 };
 
 static const BillboardActorAnimStep sBillboardSet33Anim2[] = {
@@ -1538,7 +1550,7 @@ static const BillboardActorAnimStep sBillboardSet33Anim2[] = {
     { 11, 0, 0, 2 },
     { 10, 0, 0, 2 },
     { 11, 0, 0, 2 },
-    { BILLBOARD_ACTOR_ANIM_CMD_GOTO, 0, 0, 4 },
+    { BILLBOARD_ACTOR_ANIM_COMMAND_GOTO, 0, 0, 4 },
 };
 
 static const BillboardActorAnimStep *const sBillboardSet33Animations[] = {

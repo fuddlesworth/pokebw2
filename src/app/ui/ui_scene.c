@@ -105,35 +105,37 @@ void UIScene_IncCounter(UIScene *scene) {
     scene->counter++;
 }
 
-void UIObjRes_Load(UIObjRes *res, UIObjResSetup *setup, CellActorUnit *unit, HeapID heapId) {
+void UIObjResource_Load(UIObjResource *res, UIObjResourceSetup *setup, CellActorUnit *unit, HeapID heapId) {
     u32 compressed = setup->flags & 2;
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(setup->arcId, heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(setup->arcId, heapId);
 
     if (setup->flags & 1) {
-        res->palette = ClActSys_LoadPlttEx(arc, setup->paletteFile, setup->vramType, setup->paletteOffset << 5, heapId);
+        res->palette =
+            CellActorSystem_LoadPlttEx(arc, setup->paletteFile, setup->vramType, setup->paletteOffset << 5, heapId);
     } else {
-        res->palette = ClActSys_LoadPlttRange(arc, setup->paletteFile, setup->vramType, setup->paletteOffset << 5,
-                                              setup->paletteStart, setup->paletteCount, heapId);
+        res->palette =
+            CellActorSystem_LoadPlttRange(arc, setup->paletteFile, setup->vramType, setup->paletteOffset << 5,
+                                          setup->paletteStart, setup->paletteCount, heapId);
     }
-    res->chars = ClActSys_LoadChars(arc, setup->charFile, compressed, setup->vramType, heapId);
-    res->cellAnims = ClActSys_LoadCellAnims(arc, setup->cellFile, setup->animFile, heapId);
+    res->chars = CellActorSystem_LoadChars(arc, setup->charFile, compressed, setup->vramType, heapId);
+    res->cellAnims = CellActorSystem_LoadCellAnims(arc, setup->cellFile, setup->animFile, heapId);
     res->vramType = setup->vramType;
     GFL_ArcToolFree(arc);
 }
 
-void UIObjRes_Free(UIObjRes *res) {
-    ClActSys_FreePltt(res->palette);
-    ClActSys_FreeChars(res->chars);
-    ClActSys_FreeCellAnims(res->cellAnims);
+void UIObjResource_Free(UIObjResource *res) {
+    CellActorSystem_FreePltt(res->palette);
+    CellActorSystem_FreeChars(res->chars);
+    CellActorSystem_FreeCellAnims(res->cellAnims);
 }
 
-CellActor *UIObjRes_CreateActor(UIObjRes *res, CellActorUnit *unit, u8 x, u8 y, u8 anim, HeapID heapId) {
-    ClActorSetup setup = { 0 };
+CellActor *UIObjResource_CreateActor(UIObjResource *res, CellActorUnit *unit, u8 x, u8 y, u8 anim, HeapID heapId) {
+    CellActorSetup setup = { 0 };
     CellActor *actor;
 
     setup.x = x;
     setup.y = y;
-    actor = ClActor_Create(unit, res->chars, res->palette, res->cellAnims, &setup, res->vramType, heapId);
-    ClActor_SetSequence(actor, anim);
+    actor = CellActor_Create(unit, res->chars, res->palette, res->cellAnims, &setup, res->vramType, heapId);
+    CellActor_SetSequence(actor, anim);
     return actor;
 }

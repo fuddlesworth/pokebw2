@@ -13,7 +13,7 @@
 void initTableArea(HeapID heapId);
 // Compares size bytes, returning the difference of the first that differ
 s32 GFL_STD_MemCmp(const void *a, const void *b, u32 size);
-int GFL_STD_StrLen(const char *str);
+int GFL_STD_StringLen(const char *str);
 // Compares two strings with STD_CompareString, whatever swan's name says
 int _STD_CompareNString(const char *a, const char *b);
 // Seeds the Mersenne Twister of GFL_RandomMT
@@ -63,7 +63,7 @@ void GFL_DebugAssertFailEx(const char *file, u32 line, const char *format, ...);
         }                                                                                                              \
     } while (0)
 
-#define GFL_ASSERT_MSG(expression, ...)                                                                                \
+#define GFL_ASSERT_MESSAGE(expression, ...)                                                                            \
     do {                                                                                                               \
         if (!(expression)) {                                                                                           \
             GFL_DebugAssertFailEx("", 0, __VA_ARGS__);                                                                 \

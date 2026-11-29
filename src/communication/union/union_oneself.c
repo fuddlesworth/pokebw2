@@ -213,7 +213,7 @@ static void UnionOneself_CheckParentEntry(UnionSystem *unisys, UnionBeaconEntry 
 }
 
 GameEvent *UnionOneself_CreateCommandEvent(GameSystem *gsys, Field *field) {
-    UnionSystem *unisys = GameCommSys_GetWork(GSYS_GetGameCommSystem(gsys));
+    UnionSystem *unisys = GameCommSystem_GetWork(GSYS_GetGameCommSystem(gsys));
     GameEvent *event = NULL;
     UnionSubproc *subproc;
 
@@ -252,7 +252,7 @@ u8 UnionOneself_RunStep(UnionSystem *unisys, Field *field) {
         situ->phase++;
         if (situ->phase > UNION_PHASE_END) {
             situ->phase = UNION_PHASE_BEGIN;
-            situ->prevStep = situ->step;
+            situ->previousStep = situ->step;
             situ->step = situ->nextStep;
             situ->nextStep = 0;
         }
@@ -341,7 +341,7 @@ static PokeParty *UnionOneself_CreateBoxParty(UnionSystem *unisys) {
     if (BattleBoxSave_HasPkm(battleBox) == FALSE) {
         return NULL;
     }
-    return convertBoxedPokeSetToParty(battleBox, HEAPID_UNION);
+    return convertBoxedPokemonSetToParty(battleBox, HEAPID_UNION);
 }
 
 static void UnionOneself_FreeBoxParty(PokeParty *party) {
@@ -350,7 +350,7 @@ static void UnionOneself_FreeBoxParty(PokeParty *party) {
 }
 
 static void UnionOneself_SetRegulation(UnionSystem *unisys, u32 activity) {
-    PokeRegulation_Load(UnionOneself_GetRegulationFile(activity), unisys->alloc.regulation);
+    PokemonRegulation_Load(UnionOneself_GetRegulationFile(activity), unisys->alloc.regulation);
     if (UnionOneself_HasWonderLauncher(activity) == TRUE) {
         Regulation_SetParam(unisys->alloc.regulation, REGULATION_PARAM_LAUNCHER, 1);
     } else {
@@ -360,7 +360,7 @@ static void UnionOneself_SetRegulation(UnionSystem *unisys, u32 activity) {
 
 static u32 UnionOneself_CheckPartyRegulation(UnionSystem *unisys, u32 *result) {
     *result = 0;
-    return PokeRegulation_CheckParty(unisys->alloc.regulation, GameData_GetParty(unisys->param->gameData), result);
+    return PokemonRegulation_CheckParty(unisys->alloc.regulation, GameData_GetParty(unisys->param->gameData), result);
 }
 
 static u32 UnionOneself_CheckBoxRegulation(UnionSystem *unisys, u32 *result) {
@@ -369,7 +369,7 @@ static u32 UnionOneself_CheckBoxRegulation(UnionSystem *unisys, u32 *result) {
 
     *result = 0;
     if (party != NULL) {
-        ret = PokeRegulation_CheckParty(unisys->alloc.regulation, party, result);
+        ret = PokemonRegulation_CheckParty(unisys->alloc.regulation, party, result);
         UnionOneself_FreeBoxParty(party);
     } else {
         *result = -1;
@@ -398,7 +398,7 @@ static BOOL UnionOneself_CheckRegulation(UnionSystem *unisys, u32 activity, u32 
 
 void UnionOneself_SetUpdateDisabled(UnionSystem *unisys, Field *field, u8 disable) {
     unisys->updateDisabled = disable;
-    FieldmapCtrlGrid_SetUpdateDisable(field, disable);
+    FieldMapControlGrid_SetUpdateDisable(field, disable);
 }
 
 static BOOL UnionOneself_CheckNetError(UnionSystem *unisys) {
@@ -449,8 +449,8 @@ static BOOL UnionOneself_StepIdleRun(UnionSystem *unisys, UnionSelf *situ, Field
         u16 id;
         u16 entryIndex;
 
-        FieldPlayer_GetGPosInFront(player, &x, &y, &z);
-        actor = GetFirstActorOnGPos(actorSystem, x, z, FALSE);
+        FieldPlayer_GetGPositionInFront(player, &x, &y, &z);
+        actor = GetFirstActorOnGPosition(actorSystem, x, z, FALSE);
         if (actor == NULL) {
             return FALSE;
         }
@@ -563,7 +563,7 @@ enum {
 };
 
 static BOOL UnionOneself_StepGreeting(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    PMSSelectParam *param;
+    EasyChatSelectParam *param;
     PMSData *result;
 
     switch (*seq) {
@@ -572,8 +572,8 @@ static BOOL UnionOneself_StepGreeting(UnionSystem *unisys, UnionSelf *situ, Fiel
             return TRUE;
         }
         unisys->greetingRequested = 0;
-        GFL_SndSEPlay(SEQ_SE_SELECT4);
-        param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PMSSelectParam), TRUE, "union_oneself.c", 1050);
+        GFL_SoundSEPlay(SEQ_SE_SELECT4);
+        param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(EasyChatSelectParam), TRUE, "union_oneself.c", 1050);
         param->save = GameData_GetSaveControl(unisys->param->gameData);
         unisys->commandArg = param;
         UnionCommand_Set(unisys, 29, param);
@@ -598,7 +598,7 @@ static BOOL UnionOneself_StepGreeting(UnionSystem *unisys, UnionSelf *situ, Fiel
 }
 
 static BOOL UnionOneself_StepAskBegin(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    GFL_SndSEPlay(SEQ_SE_MESSAGE);
+    GFL_SoundSEPlay(SEQ_SE_MESSAGE);
     UnionMessage_CreateAndPrint(unisys, field, 0xe2);
     return TRUE;
 }
@@ -672,7 +672,7 @@ static BOOL UnionOneself_StepAskRun(UnionSystem *unisys, UnionSelf *situ, Field 
                     *seq = UNION_ONESELF_ASK_SEQUENCE_WAIT_DISCONNECT;
                 }
             } else if (UnionMain_SendConnectReply(1) == TRUE) {
-                GFL_SndSEPlay(SEQ_SE_SYS_101);
+                GFL_SoundSEPlay(SEQ_SE_SYS_101);
                 UnionOneself_SetNextStep(unisys, UNION_STEP_PARENT);
                 UnionComm_SetSelf(unisys, UNION_SELF_PARENT, (u32)situ->mycomm.asked);
                 UnionComm_SetSelf(unisys, UNION_SELF_ASKED, 0);
@@ -732,7 +732,7 @@ static BOOL UnionOneself_StepAskEnd(UnionSystem *unisys, UnionSelf *situ, Field 
 }
 
 static BOOL UnionOneself_StepAskedBegin(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    GFL_SndSEPlay(SEQ_SE_SYS_101);
+    GFL_SoundSEPlay(SEQ_SE_SYS_101);
     UnionMessage_CreateAndPrint(unisys, field, 7);
     UnionOneself_SetUpdateDisabled(unisys, field, TRUE);
     return TRUE;
@@ -851,7 +851,7 @@ static BOOL UnionOneself_StepParentBegin(UnionSystem *unisys, UnionSelf *situ, F
     if (UnionOneself_CheckNetError(unisys) == TRUE) {
         return TRUE;
     }
-    if (situ->prevStep == UNION_STEP_RULE_SELECT) {
+    if (situ->previousStep == UNION_STEP_RULE_SELECT) {
         situ->result = 1;
         return TRUE;
     }
@@ -1842,7 +1842,7 @@ static BOOL UnionOneself_StepTradeRun(UnionSystem *unisys, UnionSelf *situ, Fiel
         EvolutionDemoParam *evolution;
 
         param->gameData = GSYS_GetGameData(unisys->param->gsys);
-        param->party = PokeParty_Create(HEAPID_UNION);
+        param->party = PokemonParty_Create(HEAPID_UNION);
         evolution = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(EvolutionDemoParam), FALSE, "union_oneself.c", 2773);
         evolution->gameData = param->gameData;
         evolution->party = param->party;
@@ -2577,7 +2577,7 @@ static BOOL UnionOneself_StepIdleColosseumRun(UnionSystem *unisys, UnionSelf *si
             u32 dir = 0;
             s16 x, y, z;
 
-            FieldPlayer_GetGPosInFront(player, &x, &y, &z);
+            FieldPlayer_GetGPositionInFront(player, &x, &y, &z);
             if (CommPlayer_FindActor(clsys->commPlayer, x, y, z, &out, &dir) == TRUE) {
                 clsys->talkTarget = out;
                 UnionOneself_SetNextStep(unisys, UNION_STEP_COLOSSEUM_CARD);
@@ -2630,16 +2630,16 @@ static BOOL UnionOneself_StepColosseumSeatRun(UnionSystem *unisys, UnionSelf *si
         break;
     case UNION_ONESELF_COLOSSEUM_SIT_SEQUENCE_SIT:
         actor = FieldPlayer_GetActor(Field_GetPlayer(field));
-        if (IsAllActorAcmdFinished(actor) == TRUE) {
+        if (IsAllActorActionCommandFinished(actor) == TRUE) {
             UnionEffect_GetEntrySpot(field, UnionMessage_GetActivityPlayerCount(situ->mycomm.chosenActivity), &pos);
-            FldAct_SetAcmd(actor, (pos & 1) ? 2 : 3);
+            FieldActor_SetActionCommand(actor, (pos & 1) ? 2 : 3);
             (*seq)++;
         }
         break;
     case UNION_ONESELF_COLOSSEUM_SIT_SEQUENCE_WAIT_SIT:
         actor = FieldPlayer_GetActor(Field_GetPlayer(field));
-        if (FldAct_CheckAcmdEnd(actor) == TRUE) {
-            FldAct_EndAcmd(actor);
+        if (FieldActor_CheckActionCommandEnd(actor) == TRUE) {
+            FieldActor_EndActionCommand(actor);
             UnionOneself_SetNextStep(unisys, UNION_STEP_PARTY_SELECT);
             return TRUE;
         }
@@ -2687,15 +2687,15 @@ static BOOL UnionOneself_StepColosseumLeaveRun(UnionSystem *unisys, UnionSelf *s
         (*seq)++;
         break;
     case UNION_ONESELF_COLOSSEUM_STAND_SEQUENCE_STAND:
-        if (IsAllActorAcmdFinished(actor) == TRUE) {
+        if (IsAllActorActionCommandFinished(actor) == TRUE) {
             UnionEffect_GetEntrySpot(field, UnionMessage_GetActivityPlayerCount(situ->mycomm.chosenActivity), &pos);
-            FldAct_SetAcmd(actor, (pos & 1) ? 0xb : 0xa);
+            FieldActor_SetActionCommand(actor, (pos & 1) ? 0xb : 0xa);
             (*seq)++;
         }
         break;
     case UNION_ONESELF_COLOSSEUM_STAND_SEQUENCE_WAIT_STAND:
-        if (FldAct_CheckAcmdEnd(actor) == TRUE) {
-            FldAct_EndAcmd(actor);
+        if (FieldActor_CheckActionCommandEnd(actor) == TRUE) {
+            FieldActor_EndActionCommand(actor);
             UnionOneself_SetNextStep(unisys, UNION_STEP_COLOSSEUM_IDLE);
             return TRUE;
         }
@@ -2905,17 +2905,17 @@ static BOOL UnionOneself_StepPartySendRun(UnionSystem *unisys, UnionSelf *situ, 
         switch (clsys->partySource) {
         case 0:
         default:
-            PokeParty_Copy(GameData_GetParty(unisys->param->gameData), clsys->party[netId]);
+            PokemonParty_Copy(GameData_GetParty(unisys->param->gameData), clsys->party[netId]);
             break;
         case 1: {
             PokeParty *boxParty = UnionOneself_CreateBoxParty(unisys);
 
-            PokeParty_Copy(boxParty, clsys->party[netId]);
+            PokemonParty_Copy(boxParty, clsys->party[netId]);
             UnionOneself_FreeBoxParty(boxParty);
             break;
         }
         }
-        PokeRegulation_ApplyLevelToParty(unisys->alloc.regulation, clsys->party[netId]);
+        PokemonRegulation_ApplyLevelToParty(unisys->alloc.regulation, clsys->party[netId]);
         (*seq)++;
         break;
     case UNION_ONESELF_PARTY_SEND_SEQUENCE_RESET:
@@ -3038,7 +3038,8 @@ static BOOL UnionOneself_StepBattleListRun(UnionSystem *unisys, UnionSelf *situ,
 
         param = GFL_HeapAllocate(HEAPID_UNION, sizeof(UnionColosseumParam), TRUE, "union_oneself.c", 4426);
 
-        PokeListParam_Setup(&param->list, unisys->param->gameData, POKELIST_MODE_NETWORK_TEAM, clsys->party[netId]);
+        PokemonListParam_Setup(&param->list, unisys->param->gameData, PARTY_LIST_MODE_NETWORK_TEAM,
+                               clsys->party[netId]);
         param->list.regulation = unisys->alloc.regulation;
         param->battle = GFL_HeapAllocate(HEAPID_UNION, sizeof(ColosseumBattleParam), TRUE, "union_oneself.c", 4433);
         count = 0;
@@ -3061,10 +3062,10 @@ static BOOL UnionOneself_StepBattleListRun(UnionSystem *unisys, UnionSelf *situ,
         case UNION_ACTIVITY_MULTI_NO_LAUNCHER:
         case UNION_ACTIVITY_MULTI_FLAT:
         case UNION_ACTIVITY_MULTI_FLAT_NO_LAUNCHER:
-            param->list.partnerLayout = POKELIST_PARTNER_LAYOUT_THREE_TEAMS;
+            param->list.partnerLayout = PARTY_LIST_PARTNER_LAYOUT_THREE_TEAMS;
             break;
         default:
-            param->list.partnerLayout = POKELIST_PARTNER_LAYOUT_ONE_TEAM;
+            param->list.partnerLayout = PARTY_LIST_PARTNER_LAYOUT_ONE_TEAM;
             break;
         }
         param->list.showPartners = TRUE;
@@ -3129,14 +3130,14 @@ static BOOL UnionOneself_StepQuitRun(UnionSystem *unisys, UnionSelf *situ, Field
         }
         break;
     case UNION_ONESELF_QUIT_SEQUENCE_LEAVE_SEAT:
-        if (IsAllActorAcmdFinished(actor) == TRUE) {
-            FldAct_SetAcmd(actor, 8);
+        if (IsAllActorActionCommandFinished(actor) == TRUE) {
+            FieldActor_SetActionCommand(actor, 8);
             (*seq)++;
         }
         break;
     case UNION_ONESELF_QUIT_SEQUENCE_WAIT_LEAVE:
-        if (FldAct_CheckAcmdEnd(actor) == TRUE) {
-            FldAct_EndAcmd(actor);
+        if (FieldActor_CheckActionCommandEnd(actor) == TRUE) {
+            FieldActor_EndActionCommand(actor);
             UnionOneself_SetNextStep(unisys, UNION_STEP_COLOSSEUM_IDLE);
             return TRUE;
         }

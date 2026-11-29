@@ -76,7 +76,7 @@ static BOOL isLocked(WMBssDesc *bss);
 static WifiConfig *_localcfg;
 static WihDwcWork *_localWork;
 
-WihDwcWork *WihDwc_Create(int num, HeapID heapId) {
+WihDwcWork *WirelessScanDwc_Create(int num, HeapID heapId) {
     WihDwcWork *work;
 
     GFL_ASSERT(num <= _ALLBEACON_MAX);
@@ -93,7 +93,7 @@ WihDwcWork *WihDwc_Create(int num, HeapID heapId) {
     return work;
 }
 
-void WihDwc_Destroy(WihDwcWork *wk) {
+void WirelessScanDwc_Destroy(WihDwcWork *wk) {
     GFL_ASSERT(_localWork);
     WH_SetScanInfoCallback(NULL);
     GFL_NetFreeAligned32(wk->parseWork);
@@ -121,7 +121,7 @@ static void scanInfoCallback(const void *beacon, void *work, u16 linkLevel) {
     }
 }
 
-void WihDwc_TickTimers(void) {
+void WirelessScanDwc_TickTimers(void) {
     if (_localWork != NULL && _localWork->paused) {
         return;
     }
@@ -151,18 +151,18 @@ static BOOL isConfiguredAP(WMBssDesc *bss) {
     for (i = 0; i < WIFI_SLOT_COUNT; i++) {
         for (j = 0; j < WIFI_SLOT_SSID_COUNT; j++) {
             MI_CpuCopy8(_localWork->config->slots[i].ssid[j], ssid, 0x20);
-            length = GFL_STD_StrLen(ssid);
+            length = GFL_STD_StringLen(ssid);
             if (length > 0 && GFL_STD_MemCmp(ssid, bss->ssid, length) == 0) {
                 return TRUE;
             }
             MI_CpuCopy8(_localWork->config->slotsEx[i].base.ssid[j], ssid, 0x20);
-            length = GFL_STD_StrLen(ssid);
+            length = GFL_STD_StringLen(ssid);
             if (length > 0 && GFL_STD_MemCmp(ssid, bss->ssid, length) == 0) {
                 return TRUE;
             }
             if (_localWork->config->slotsEx[i].base.type == 0x11) {
                 MI_CpuCopy8(_localWork->config->slotsEx[i].ex.ssid[j], ssid, 0x20);
-                length = GFL_STD_StrLen(ssid);
+                length = GFL_STD_StringLen(ssid);
                 if (length > 0 && GFL_STD_MemCmp(ssid, bss->ssid, length) == 0) {
                     return TRUE;
                 }
@@ -196,7 +196,7 @@ static BOOL isLocked(WMBssDesc *bss) {
     return FALSE;
 }
 
-u32 WihDwc_GetStatus(WifiList *wifiList) {
+u32 WirelessScanDwc_GetStatus(WifiList *wifiList) {
     u32 status = 0;
     GFLNetInitData *init = GFL_NetGetInitData();
     int i;
@@ -205,7 +205,7 @@ u32 WihDwc_GetStatus(WifiList *wifiList) {
     if (_localWork == NULL) {
         return status;
     }
-    if (WihDwc_FindFriendInvite(wifiList) != -1) {
+    if (WirelessScanDwc_FindFriendInvite(wifiList) != -1) {
         status |= WIHDWC_STATUS_FRIEND_INVITE;
     }
     if (init->gameCommandBase == 0x35 && GFL_NetGetNegotiatedCount() > 1) {
@@ -294,7 +294,7 @@ void downloadPlayConfigForWifi(void) {
     NCFG_ReadConfigEx(_localcfg, 0);
 }
 
-int WihDwc_FindFriendInvite(WifiList *wifiList) {
+int WirelessScanDwc_FindFriendInvite(WifiList *wifiList) {
     int i;
     u8 mac[6];
 
@@ -311,18 +311,18 @@ int WihDwc_FindFriendInvite(WifiList *wifiList) {
     return -1;
 }
 
-u16 WihDwc_GetLinkLevel(void) {
+u16 WirelessScanDwc_GetLinkLevel(void) {
     if (_localWork != NULL) {
         return _localWork->linkLevel;
     }
     return 0;
 }
 
-void WihDwc_SetBestLinkLevel(u8 linkLevel) {
+void WirelessScanDwc_SetBestLinkLevel(u8 linkLevel) {
     if (_localWork != NULL && _localWork->bestLinkLevel < linkLevel && linkLevel < LINK_LEVEL_MAX) {
         _localWork->bestLinkLevel = linkLevel;
     }
 }
 
-void WihDwc_OnParentNotFound(void) {
+void WirelessScanDwc_OnParentNotFound(void) {
 }

@@ -56,16 +56,16 @@ static void NsbtxToCellActorWork_CopyTile(const u8 *src, u8 *dest, int *srcOffse
     }
 }
 
-void NsbtxToClwk_LoadTexture(CellActor *actor, u32 arcId, u32 fileId, u8 texture, u16 width, u16 height, u32 offset,
-                             u32 vramType, HeapID heapId) {
-    NsbtxToClwk_LoadTextureEx(actor, arcId, fileId, texture, width, height, offset, vramType, NULL, 0, heapId);
+void NsbtxToCellActorWork_LoadTexture(CellActor *actor, u32 arcId, u32 fileId, u8 texture, u16 width, u16 height,
+                                      u32 offset, u32 vramType, HeapID heapId) {
+    NsbtxToCellActorWork_LoadTextureEx(actor, arcId, fileId, texture, width, height, offset, vramType, NULL, 0, heapId);
 }
 
-void NsbtxToClwk_LoadTextureEx(CellActor *actor, u32 arcId, u32 fileId, u8 texture, u16 width, u16 height, u32 offset,
-                               u32 vramType, PaletteFade *fade, u8 palette, HeapID heapId) {
+void NsbtxToCellActorWork_LoadTextureEx(CellActor *actor, u32 arcId, u32 fileId, u8 texture, u16 width, u16 height,
+                                        u32 offset, u32 vramType, PaletteFade *fade, u8 palette, HeapID heapId) {
     NNSG2dImagePaletteProxy proxy;
     u32 size = width * height * 32;
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(arcId, heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(arcId, heapId);
     void *file = GFL_ArcToolReadHeapNew(arc, fileId, heapId);
     NNSG3dResTex *tex = NNS_G3dGetTex(file);
     u8 *bitmap;
@@ -77,21 +77,21 @@ void NsbtxToClwk_LoadTextureEx(CellActor *actor, u32 arcId, u32 fileId, u8 textu
     bitmap = (u8 *)tex + tex->texInfo.ofsTex;
     chars = GFL_HeapAllocate(HEAPID_TAIL(heapId), size, FALSE, "nsbtx_to_clwk.c", 119);
     NsbtxToCellActorWork_ConvertTiles(bitmap + texOffset, width, 0, 0, width, height, chars);
-    ClActSys_WriteCharData(ClActor_GetCharIdx(actor), chars, size, offset, vramType);
+    CellActorSystem_WriteCharData(CellActor_GetCharIdx(actor), chars, size, offset, vramType);
     GFL_HeapFree(chars);
 
     colors = (u8 *)tex + tex->plttInfo.ofsPlttData;
     DC_FlushRange(colors, 32);
-    ClActor_GetPlttProxy(actor, &proxy);
+    CellActor_GetPlttProxy(actor, &proxy);
 
-    if (vramType == CLACT_VRAM_MAIN || vramType == CLACT_VRAM_BOTH) {
+    if (vramType == CELL_ACTOR_VRAM_MAIN || vramType == CELL_ACTOR_VRAM_BOTH) {
         if (fade == NULL) {
             GX_LoadOBJPltt(colors, NNS_G2dGetImagePaletteLocation(&proxy, NNS_G2D_VRAM_TYPE_2DMAIN), 32);
         } else {
             PaletteFade_LoadData(fade, colors, PALFADE_BUFFER_MAIN_OBJ, palette * 16, 32);
         }
     }
-    if (vramType == CLACT_VRAM_SUB || vramType == CLACT_VRAM_BOTH) {
+    if (vramType == CELL_ACTOR_VRAM_SUB || vramType == CELL_ACTOR_VRAM_BOTH) {
         if (fade == NULL) {
             GXS_LoadOBJPltt(colors, NNS_G2dGetImagePaletteLocation(&proxy, NNS_G2D_VRAM_TYPE_2DSUB), 32);
         } else {

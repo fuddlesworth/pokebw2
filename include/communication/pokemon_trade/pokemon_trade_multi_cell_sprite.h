@@ -9,7 +9,7 @@
 
 // A Pokémon's sprite moving to a place over some frames, straight, bouncing or along a path of offsets
 struct TradeMcssMove {
-    MULTI_CELL_SPRITE *mcss;
+    MULTI_CELL_SPRITE *multiCellSprite;
     int duration;
     int frame;
     u32 unkC;
@@ -26,10 +26,10 @@ struct TradeMcssMove {
 void PokemonTradeNegotiation_PlaySeByKeyA(int frame);
 void PokemonTradeNegotiation_PlaySeByKeyB(int frame);
 void TradeMultiCellSpriteMove_Start(TradeMcssMove *move, int duration, const VecFx32 *end);
-TradeMcssMove *TradeMultiCellSpriteMove_Create(MULTI_CELL_SPRITE *mcss, int duration, const VecFx32 *end,
+TradeMcssMove *TradeMultiCellSpriteMove_Create(MULTI_CELL_SPRITE *multiCellSprite, int duration, const VecFx32 *end,
                                                HeapID heapId);
-TradeMcssMove *TradeMultiCellSpriteMove_CreateWithPath(MULTI_CELL_SPRITE *mcss, int duration, const VecFx32 *end,
-                                                       const VecFx32 *path, HeapID heapId);
+TradeMcssMove *TradeMultiCellSpriteMove_CreateWithPath(MULTI_CELL_SPRITE *multiCellSprite, int duration,
+                                                       const VecFx32 *end, const VecFx32 *path, HeapID heapId);
 void TradeMultiCellSpriteMove_Update(TradeMcssMove *move, PokemonTradeWork *wk);
 void TradeMultiCellSpriteMove_StopAnimation(PokemonTradeWork *wk);
 void TradeMultiCellSpriteMove_Free(TradeMcssMove *move);

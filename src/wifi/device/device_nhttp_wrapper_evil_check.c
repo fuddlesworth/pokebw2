@@ -52,10 +52,10 @@ void NHttpRapEvilCheck_SetElement(void *array, const void *element, u32 size, u3
 static void *NHttpRapEvilCheck_Alloc(u32 size) {
     void *ptr;
 
-    GFL_ASSERT_MSG(sHeapId != HEAPID_NONE,
-                   "heapID\x82\xf0\x90\xdd\x92\xe8\x82\xb5\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\n");
+    GFL_ASSERT_MESSAGE(sHeapId != HEAPID_NONE,
+                       "heapID\x82\xf0\x90\xdd\x92\xe8\x82\xb5\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\n");
     ptr = GFL_HeapAllocate(sHeapId, size, FALSE, "nhttp_rap_evilcheck.c", 0xe9);
-    GFL_ASSERT_MSG(ptr != NULL, "CRYPT alloc failed!! size=%d =restHeap%d \n", size, GFL_HeapGetFreeSize(sHeapId));
+    GFL_ASSERT_MESSAGE(ptr != NULL, "CRYPT alloc failed!! size=%d =restHeap%d \n", size, GFL_HeapGetFreeSize(sHeapId));
     return ptr;
 }
 

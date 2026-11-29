@@ -148,7 +148,7 @@ enum {
 // wifibattlematch_net.c, named by its embedded string, in overlay 260: the net part of the Wi-Fi battle competitions.
 // It matches two players through the Wi-Fi Connection, keeps their stats and teams in the Sake database through the
 // Gdb client that follows it in the overlay (dwc/gdb.h), sends the teams from one to the other and downloads the
-// competitions' files. The work is called p_wk, as its assertions' texts show
+// competitions' files. The work is called p_work, as its assertions' texts show
 
 // The most fields that a request on a table can have
 #define WBM_GDB_FIELD_TABLE_MAX 0x26
@@ -411,7 +411,7 @@ struct WifiBattleMatchNet {
     u32 matchState;
     char matchQuery[0x80];
     WifiBattleMatchNetKey matchKeys[WBM_MATCH_KEY_MAX];
-    HeapID msgHeapId;
+    HeapID messageHeapId;
     u32 phase;
     u32 state;
     u32 resumeState;
@@ -471,14 +471,14 @@ struct WifiBattleMatchNet {
 };
 
 static void WifiBattleMatchNet_GetLoginDate(u8 *dest);
-static void WifiBattleMatchNet_SetMatchKey(WifiBattleMatchNet *p_wk, u32 index, s32 value);
+static void WifiBattleMatchNet_SetMatchKey(WifiBattleMatchNet *p_work, u32 index, s32 value);
 static int WifiBattleMatchNet_EvalAlias(int index, void *work);
 static int WifiBattleMatchNet_EvalAny(int index, void *work);
 static int WifiBattleMatchNet_Eval(int index, void *work);
 static void WifiBattleMatchNet_OnRequestDone(int error, void *work);
 static void WifiBattleMatchNet_OnRequestDoneWithData(int error, void *work);
 static void WifiBattleMatchNet_OnRequestDone2(int error, void *work);
-static void WifiBattleMatchNet_EndRequests(WifiBattleMatchNet *p_wk);
+static void WifiBattleMatchNet_EndRequests(WifiBattleMatchNet *p_work);
 static int WifiBattleMatchNet_SendBattleResult(WifiBattleMatchNetInfo *info, WifiBattleMatchNetInfo *theirs,
                                                WifiBattleMatchNetParam *param, int authoritativeReport,
                                                WifiBattleMatchNetResultFunction func, int partialReport, int mode,
@@ -507,8 +507,8 @@ static void WifiBattleMatchNet_OnValidationErrorsReceived(int netId, int size, c
 static void WifiBattleMatchNet_OnCommandCheckErrorReceived(int netId, int size, const void *data, void *work,
                                                            NetHandle *handle);
 static void WifiBattleMatchNet_OnPersonReceived(int netId, int size, const void *data, void *work, NetHandle *handle);
-static void WifiBattleMatchNet_EndGdb(WifiBattleMatchNet *p_wk);
-static void WifiBattleMatchNet_BuildProfileRecord(WifiBattleMatchNet *p_wk);
+static void WifiBattleMatchNet_EndGdb(WifiBattleMatchNet *p_work);
+static void WifiBattleMatchNet_BuildProfileRecord(WifiBattleMatchNet *p_work);
 static void WifiBattleMatchNet_OnRecords(int recordNum, GdbField **records, void *work, int fieldNum);
 static void WifiBattleMatchNet_ReadArena(int recordNum, GdbField **records, void *work, int fieldNum);
 static void WifiBattleMatchNet_ReadWifiCup(int recordNum, GdbField **records, void *work, int fieldNum);
@@ -519,9 +519,9 @@ static BOOL WifiBattleMatchNet_IsAllZero(const u32 *data, u32 size);
 static void WifiBattleMatchNet_OnDwcError(void *work, int code, int type, int error);
 static u32 WifiBattleMatchNet_OnDwcEvent(void *work, int code, int type, int error);
 static u32 WifiBattleMatchNet_GetHttpResultMessage(u32 result);
-static void WifiBattleMatchNet_StartDownloadWait(WifiBattleMatchNet *p_wk, u32 nextState);
-static void WifiBattleMatchNet_StartDownloadEnd(WifiBattleMatchNet *p_wk, u32 nextState);
-static void WifiBattleMatchNet_StartDownloadCancel(WifiBattleMatchNet *p_wk, u32 nextState);
+static void WifiBattleMatchNet_StartDownloadWait(WifiBattleMatchNet *p_work, u32 nextState);
+static void WifiBattleMatchNet_StartDownloadEnd(WifiBattleMatchNet *p_work, u32 nextState);
+static void WifiBattleMatchNet_StartDownloadCancel(WifiBattleMatchNet *p_work, u32 nextState);
 static void WifiBattleMatchNet_OnDownload(DWCNdCallbackReason reason, DWCNdError error, int serverError);
 static u32 WifiBattleMatchNet_GetDwcResult(u32 code);
 static u32 WifiBattleMatchNet_GetGdbResult(u32 code, u32 subCode1, u32 subCode2);
@@ -575,61 +575,61 @@ static WifiBattleMatchNetDownload sDownload;
 
 WifiBattleMatchNet *WifiBattleMatchNet_Create(WifiBattleMatchNetData *data, GameData *gameData, void *loginBuffer,
                                               HeapID heapId) {
-    WifiBattleMatchNet *p_wk;
+    WifiBattleMatchNet *p_work;
 
-    p_wk = GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchNet), FALSE, "wifibattlematch_net.c", 700);
-    MI_CpuFill8(p_wk, 0, sizeof(WifiBattleMatchNet));
-    p_wk->wifiList = GameData_GetWifiList(gameData);
-    p_wk->userData = WifiList_GetMyUserData(p_wk->wifiList);
-    p_wk->profileId = PlayerInfo_GetProfileId(GetGameDataPlayerInfo(gameData));
-    p_wk->gameData = gameData;
-    p_wk->loginBuffer = loginBuffer;
-    p_wk->p_data = data;
-    p_wk->initWord = 0x573;
-    p_wk->record =
+    p_work = GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchNet), FALSE, "wifibattlematch_net.c", 700);
+    MI_CpuFill8(p_work, 0, sizeof(WifiBattleMatchNet));
+    p_work->wifiList = GameData_GetWifiList(gameData);
+    p_work->userData = WifiList_GetMyUserData(p_work->wifiList);
+    p_work->profileId = PlayerInfo_GetProfileId(GetGameDataPlayerInfo(gameData));
+    p_work->gameData = gameData;
+    p_work->loginBuffer = loginBuffer;
+    p_work->p_data = data;
+    p_work->initWord = 0x573;
+    p_work->record =
         GFL_HeapAllocate(heapId, sizeof(GdbField) * WBM_GDB_FIELD_TABLE_MAX, FALSE, "wifibattlematch_net.c", 716);
-    MI_CpuFill8(p_wk->record, 0, sizeof(GdbField) * WBM_GDB_FIELD_TABLE_MAX);
+    MI_CpuFill8(p_work->record, 0, sizeof(GdbField) * WBM_GDB_FIELD_TABLE_MAX);
     if (!GFL_NetIsInitialized()) {
         GFL_ASSERT(0);
     }
-    NetCommand_AddTable(WBM_NET_COMMAND_INFO, sNetCommands, NELEMS(sNetCommands), p_wk);
+    NetCommand_AddTable(WBM_NET_COMMAND_INFO, sNetCommands, NELEMS(sNetCommands), p_work);
     GFL_NetSetMPSendEnabled(0);
-    DWCRap_SetErrorFunc(WifiBattleMatchNet_OnDwcError, p_wk);
-    DWCRap_SetEventFunc(WifiBattleMatchNet_OnDwcEvent, p_wk);
-    return p_wk;
+    DWCRap_SetErrorFunc(WifiBattleMatchNet_OnDwcError, p_work);
+    DWCRap_SetEventFunc(WifiBattleMatchNet_OnDwcEvent, p_work);
+    return p_work;
 }
 
-void WifiBattleMatchNet_Delete(WifiBattleMatchNet *p_wk) {
+void WifiBattleMatchNet_Delete(WifiBattleMatchNet *p_work) {
     DWCRap_SetEventFunc(NULL, NULL);
     DWCRap_SetErrorFunc(NULL, NULL);
     NetCommand_RemoveTable(WBM_NET_COMMAND_INFO);
-    GFL_HeapFree(p_wk->record);
-    GFL_HeapFree(p_wk);
+    GFL_HeapFree(p_work->record);
+    GFL_HeapFree(p_work);
 }
 
-void WifiBattleMatchNet_Nop(WifiBattleMatchNet *p_wk) {
+void WifiBattleMatchNet_Nop(WifiBattleMatchNet *p_work) {
 }
 
-void WifiBattleMatchNet_StartSync(WifiBattleMatchNet *p_wk, u32 syncId) {
-    p_wk->syncId = syncId;
-    NetHandle_SendTimingPair(NetHandle_GetOwn(), (u8)p_wk->syncId, WBM_SYNC_TIMING_HIGH);
+void WifiBattleMatchNet_StartSync(WifiBattleMatchNet *p_work, u32 syncId) {
+    p_work->syncId = syncId;
+    NetHandle_SendTimingPair(NetHandle_GetOwn(), (u8)p_work->syncId, WBM_SYNC_TIMING_HIGH);
 }
 
-BOOL WifiBattleMatchNet_CheckSync(WifiBattleMatchNet *p_wk) {
-    return NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), (u8)p_wk->syncId, WBM_SYNC_TIMING_HIGH);
+BOOL WifiBattleMatchNet_CheckSync(WifiBattleMatchNet *p_work) {
+    return NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), (u8)p_work->syncId, WBM_SYNC_TIMING_HIGH);
 }
 
-u32 WifiBattleMatchNet_CheckError(WifiBattleMatchNet *p_wk, u32 deferErrorScreen, u32 reportPeerDisconnect) {
-    WifiBattleMatchNetError *error = &p_wk->error;
+u32 WifiBattleMatchNet_CheckError(WifiBattleMatchNet *p_work, u32 deferErrorScreen, u32 reportPeerDisconnect) {
+    WifiBattleMatchNetError *error = &p_work->error;
     WifiBattleMatchNetResult result = WBM_RESULT_OK;
 
     if (GFL_NetIsInitialized()) {
         if (GFL_NetErrCheck()) {
             GflNet_SetAutoExit(0);
             GFL_NetSetDisconnectError(0);
-            GFL_SndStop();
-            if (GameData_CheckEventsPaused(p_wk->gameData)) {
-                GameData_CancelSave(p_wk->gameData);
+            GFL_SoundStop();
+            if (GameData_CheckEventsPaused(p_work->gameData)) {
+                GameData_CancelSave(p_work->gameData);
                 GFL_NetErrShowWifi(0x29);
             }
         }
@@ -677,9 +677,9 @@ u32 WifiBattleMatchNet_CheckError(WifiBattleMatchNet *p_wk, u32 deferErrorScreen
         if (result != WBM_RESULT_OK) {
             GflNet_SetAutoExit(0);
             GFL_NetSetDisconnectError(0);
-            GFL_SndStop();
-            if (GameData_CheckEventsPaused(p_wk->gameData)) {
-                GameData_CancelSave(p_wk->gameData);
+            GFL_SoundStop();
+            if (GameData_CheckEventsPaused(p_work->gameData)) {
+                GameData_CancelSave(p_work->gameData);
                 GFL_NetErrShowWifi(0x29);
             }
         }
@@ -708,25 +708,25 @@ u32 WifiBattleMatchNet_CheckError(WifiBattleMatchNet *p_wk, u32 deferErrorScreen
     return result;
 }
 
-void WifiBattleMatchNet_ResetLogin(WifiBattleMatchNet *p_wk) {
-    p_wk->state = 0;
-    p_wk->phase = WBM_LOGIN_SEQUENCE_READ_RECORD_ID;
+void WifiBattleMatchNet_ResetLogin(WifiBattleMatchNet *p_work) {
+    p_work->state = 0;
+    p_work->phase = WBM_LOGIN_SEQUENCE_READ_RECORD_ID;
 }
 
-u32 WifiBattleMatchNet_LoginMain(WifiBattleMatchNet *p_wk) {
-    switch (p_wk->phase) {
+u32 WifiBattleMatchNet_LoginMain(WifiBattleMatchNet *p_work) {
+    switch (p_work->phase) {
     case WBM_LOGIN_SEQUENCE_READ_RECORD_ID:
-        WifiBattleMatchNet_StartRead(p_wk, -1, WBM_READ_RECORD_ID, p_wk->p_data);
-        p_wk->phase = WBM_LOGIN_SEQUENCE_WAIT_READ;
+        WifiBattleMatchNet_StartRead(p_work, -1, WBM_READ_RECORD_ID, p_work->p_data);
+        p_work->phase = WBM_LOGIN_SEQUENCE_WAIT_READ;
         break;
     case WBM_LOGIN_SEQUENCE_WAIT_READ: {
-        u32 result = WifiBattleMatchNet_ReadMain(p_wk);
+        u32 result = WifiBattleMatchNet_ReadMain(p_work);
 
         if (result == WBM_NET_SUCCESS) {
-            if (p_wk->p_data->sake_recordID != 0) {
-                p_wk->phase = WBM_LOGIN_SEQUENCE_DONE;
+            if (p_work->p_data->sake_recordID != 0) {
+                p_work->phase = WBM_LOGIN_SEQUENCE_DONE;
             } else {
-                p_wk->phase = WBM_LOGIN_SEQUENCE_CREATE_RECORD;
+                p_work->phase = WBM_LOGIN_SEQUENCE_CREATE_RECORD;
             }
         } else if (result == WBM_NET_FAILED) {
             return WBM_NET_FAILED;
@@ -734,14 +734,14 @@ u32 WifiBattleMatchNet_LoginMain(WifiBattleMatchNet *p_wk) {
         break;
     }
     case WBM_LOGIN_SEQUENCE_CREATE_RECORD:
-        WifiBattleMatchNet_StartCreateRecord(p_wk);
-        p_wk->phase = WBM_LOGIN_SEQUENCE_WAIT_CREATE;
+        WifiBattleMatchNet_StartCreateRecord(p_work);
+        p_work->phase = WBM_LOGIN_SEQUENCE_WAIT_CREATE;
         break;
     case WBM_LOGIN_SEQUENCE_WAIT_CREATE: {
-        u32 result = WifiBattleMatchNet_CreateRecordMain(p_wk);
+        u32 result = WifiBattleMatchNet_CreateRecordMain(p_work);
 
         if (result == WBM_NET_SUCCESS) {
-            p_wk->phase = WBM_LOGIN_SEQUENCE_DONE;
+            p_work->phase = WBM_LOGIN_SEQUENCE_DONE;
         } else if (result == WBM_NET_FAILED) {
             return WBM_NET_FAILED;
         }
@@ -753,7 +753,7 @@ u32 WifiBattleMatchNet_LoginMain(WifiBattleMatchNet *p_wk) {
     return WBM_NET_RUNNING;
 }
 
-void WifiBattleMatchNet_StartMatch(WifiBattleMatchNet *p_wk, u32 mode, u32 modeOffset, u32 rule,
+void WifiBattleMatchNet_StartMatch(WifiBattleMatchNet *p_work, u32 mode, u32 modeOffset, u32 rule,
                                    const WifiBattleMatchNetKeys *keys) {
     u32 modValue = mode;
 
@@ -764,31 +764,31 @@ void WifiBattleMatchNet_StartMatch(WifiBattleMatchNet *p_wk, u32 mode, u32 modeO
         GFL_NetErrAbort();
     }
     DWC_CloseAllConnectionsHard();
-    WifiBattleMatchNet_SetMatchKey(p_wk, WBM_MATCH_KEY_MOD, modValue);
-    WifiBattleMatchNet_SetMatchKey(p_wk, WBM_MATCH_KEY_RUL, rule);
-    WifiBattleMatchNet_SetMatchKey(p_wk, WBM_MATCH_KEY_DEB, 1);
-    WifiBattleMatchNet_SetMatchKey(p_wk, WBM_MATCH_KEY_RAT, keys->rating);
-    WifiBattleMatchNet_SetMatchKey(p_wk, WBM_MATCH_KEY_DIS, keys->disconnects);
-    WifiBattleMatchNet_SetMatchKey(p_wk, WBM_MATCH_KEY_CUP, keys->cup);
-    WifiBattleMatchNet_SetMatchKey(p_wk, WBM_MATCH_KEY_COUNT, keys->matches);
-    WifiBattleMatchNet_SetMatchKey(p_wk, WBM_MATCH_KEY_VER, WBM_MATCH_VERSION);
-    STD_TSPrintf(p_wk->matchQuery, "mod=%d And rul=%d And deb=%d", modValue, rule, 1);
-    p_wk->matchState = WBM_MATCH_SEQUENCE_START_QUERY;
-    p_wk->timer = 0;
-    p_wk->matchTimer = 0;
-    MI_CpuFill8(&p_wk->flagInfoReceived, 0, 7 * sizeof(u32));
+    WifiBattleMatchNet_SetMatchKey(p_work, WBM_MATCH_KEY_MOD, modValue);
+    WifiBattleMatchNet_SetMatchKey(p_work, WBM_MATCH_KEY_RUL, rule);
+    WifiBattleMatchNet_SetMatchKey(p_work, WBM_MATCH_KEY_DEB, 1);
+    WifiBattleMatchNet_SetMatchKey(p_work, WBM_MATCH_KEY_RAT, keys->rating);
+    WifiBattleMatchNet_SetMatchKey(p_work, WBM_MATCH_KEY_DIS, keys->disconnects);
+    WifiBattleMatchNet_SetMatchKey(p_work, WBM_MATCH_KEY_CUP, keys->cup);
+    WifiBattleMatchNet_SetMatchKey(p_work, WBM_MATCH_KEY_COUNT, keys->matches);
+    WifiBattleMatchNet_SetMatchKey(p_work, WBM_MATCH_KEY_VER, WBM_MATCH_VERSION);
+    STD_TSPrintf(p_work->matchQuery, "mod=%d And rul=%d And deb=%d", modValue, rule, 1);
+    p_work->matchState = WBM_MATCH_SEQUENCE_START_QUERY;
+    p_work->timer = 0;
+    p_work->matchTimer = 0;
+    MI_CpuFill8(&p_work->flagInfoReceived, 0, 7 * sizeof(u32));
     switch (mode) {
     case WBM_MATCH_MODE_COMPETITION:
-        p_wk->evalFunction = WifiBattleMatchNet_Eval;
+        p_work->evalFunction = WifiBattleMatchNet_Eval;
         break;
     case WBM_MATCH_MODE_UNUSED:
         GFL_ASSERT(0);
         break;
     case WBM_MATCH_MODE_RATING:
-        p_wk->evalFunction = WifiBattleMatchNet_EvalAlias;
+        p_work->evalFunction = WifiBattleMatchNet_EvalAlias;
         break;
     case WBM_MATCH_MODE_FREE:
-        p_wk->evalFunction = WifiBattleMatchNet_EvalAny;
+        p_work->evalFunction = WifiBattleMatchNet_EvalAny;
         break;
     default:
         GFL_ASSERT(0);
@@ -796,20 +796,20 @@ void WifiBattleMatchNet_StartMatch(WifiBattleMatchNet *p_wk, u32 mode, u32 modeO
     }
 }
 
-u32 WifiBattleMatchNet_MatchMain(WifiBattleMatchNet *p_wk) {
-    switch (p_wk->matchState) {
+u32 WifiBattleMatchNet_MatchMain(WifiBattleMatchNet *p_work) {
+    switch (p_work->matchState) {
     case WBM_MATCH_SEQUENCE_START_QUERY:
-        if (DWCRap_StartMatchQuery(p_wk->matchQuery, 2, p_wk->evalFunction, p_wk)) {
+        if (DWCRap_StartMatchQuery(p_work->matchQuery, 2, p_work->evalFunction, p_work)) {
             NetState_WaitWifiMatch();
             DWCRap_SetVoiceChatEnabled(0);
-            p_wk->matchState = WBM_MATCH_SEQUENCE_QUERY_STARTED;
+            p_work->matchState = WBM_MATCH_SEQUENCE_QUERY_STARTED;
         } else {
             NetState_WifiDisconnect(TRUE);
             return WBM_NET_FAILED;
         }
         break;
     case WBM_MATCH_SEQUENCE_QUERY_STARTED:
-        p_wk->matchState = WBM_MATCH_SEQUENCE_WAIT_MATCH;
+        p_work->matchState = WBM_MATCH_SEQUENCE_WAIT_MATCH;
         break;
     case WBM_MATCH_SEQUENCE_WAIT_MATCH:
         switch (NetState_GetWifiStatus()) {
@@ -817,62 +817,62 @@ u32 WifiBattleMatchNet_MatchMain(WifiBattleMatchNet *p_wk) {
             GFLNetErrorInfo *info = NetState_GetErrorInfo();
 
             if ((u32)(info->type - 0x3f0) <= 1) {
-                WifiBattleMatchNet_ResetEnd(p_wk);
-                p_wk->matchState = WBM_MATCH_SEQUENCE_END;
+                WifiBattleMatchNet_ResetEnd(p_work);
+                p_work->matchState = WBM_MATCH_SEQUENCE_END;
             }
             break;
         }
         case WBM_WIFI_STATUS_CONNECTED:
-            p_wk->matchTimer = 0;
-            p_wk->matchState = WBM_MATCH_SEQUENCE_NEGOTIATE;
+            p_work->matchTimer = 0;
+            p_work->matchState = WBM_MATCH_SEQUENCE_NEGOTIATE;
             GflNet_SetAutoExit(1);
             GFL_NetSetDisconnectError(1);
             break;
         default:
-            WifiBattleMatchNet_ResetEnd(p_wk);
-            p_wk->matchState = WBM_MATCH_SEQUENCE_END;
+            WifiBattleMatchNet_ResetEnd(p_work);
+            p_work->matchState = WBM_MATCH_SEQUENCE_END;
             break;
         }
         break;
     case WBM_MATCH_SEQUENCE_NEGOTIATE:
         if (NetSystem_GetNetId()) {
             if (NetHandle_SendNegotiation()) {
-                p_wk->matchState = WBM_MATCH_SEQUENCE_SYNC;
+                p_work->matchState = WBM_MATCH_SEQUENCE_SYNC;
             }
-            if (p_wk->matchTimer++ > 3600) {
-                WifiBattleMatchNet_ResetEnd(p_wk);
-                p_wk->matchState = WBM_MATCH_SEQUENCE_END;
+            if (p_work->matchTimer++ > 3600) {
+                WifiBattleMatchNet_ResetEnd(p_work);
+                p_work->matchState = WBM_MATCH_SEQUENCE_END;
             }
         } else {
-            p_wk->matchTimer = 0;
-            p_wk->matchState = WBM_MATCH_SEQUENCE_WAIT_NEGOTIATION;
+            p_work->matchTimer = 0;
+            p_work->matchState = WBM_MATCH_SEQUENCE_WAIT_NEGOTIATION;
         }
         break;
     case WBM_MATCH_SEQUENCE_SYNC:
         NetHandle_SendTimingPair(NetHandle_GetOwn(), WBM_SYNC_MATCH_NEGOTIATED, WBM_SYNC_TIMING_HIGH);
-        p_wk->matchTimer = 0;
-        p_wk->matchState = WBM_MATCH_SEQUENCE_WAIT_SYNC;
+        p_work->matchTimer = 0;
+        p_work->matchState = WBM_MATCH_SEQUENCE_WAIT_SYNC;
         break;
     case WBM_MATCH_SEQUENCE_WAIT_NEGOTIATION:
-        if (p_wk->matchTimer++ > 3600) {
-            WifiBattleMatchNet_ResetEnd(p_wk);
-            p_wk->matchState = WBM_MATCH_SEQUENCE_END;
+        if (p_work->matchTimer++ > 3600) {
+            WifiBattleMatchNet_ResetEnd(p_work);
+            p_work->matchState = WBM_MATCH_SEQUENCE_END;
         } else if (NetHandle_CountNegotiated() && NetHandle_SendNegotiation()) {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), WBM_SYNC_MATCH_NEGOTIATED, WBM_SYNC_TIMING_HIGH);
-            p_wk->matchTimer = 0;
-            p_wk->matchState = WBM_MATCH_SEQUENCE_WAIT_SYNC;
+            p_work->matchTimer = 0;
+            p_work->matchState = WBM_MATCH_SEQUENCE_WAIT_SYNC;
         }
         break;
     case WBM_MATCH_SEQUENCE_WAIT_SYNC:
-        if (p_wk->matchTimer++ > 3600) {
-            WifiBattleMatchNet_ResetEnd(p_wk);
-            p_wk->matchState = WBM_MATCH_SEQUENCE_END;
+        if (p_work->matchTimer++ > 3600) {
+            WifiBattleMatchNet_ResetEnd(p_work);
+            p_work->matchState = WBM_MATCH_SEQUENCE_END;
         } else if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), WBM_SYNC_MATCH_NEGOTIATED, WBM_SYNC_TIMING_HIGH)) {
-            p_wk->matchState = WBM_MATCH_SEQUENCE_DONE;
+            p_work->matchState = WBM_MATCH_SEQUENCE_DONE;
         }
         break;
     case WBM_MATCH_SEQUENCE_END:
-        if (WifiBattleMatchNet_EndMain(p_wk)) {
+        if (WifiBattleMatchNet_EndMain(p_work)) {
             GFLNetErrorInfo *info = NetState_GetErrorInfo();
 
             if ((u32)(info->type - 0x3f0) <= 1) {
@@ -891,44 +891,44 @@ u32 WifiBattleMatchNet_MatchMain(WifiBattleMatchNet *p_wk) {
     return WBM_NET_RUNNING;
 }
 
-void WifiBattleMatchNet_CancelMatch(WifiBattleMatchNet *p_wk) {
+void WifiBattleMatchNet_CancelMatch(WifiBattleMatchNet *p_work) {
     GflNet_SetAutoExit(0);
     GFL_NetSetDisconnectError(0);
     NetState_WifiDisconnect(TRUE);
 }
 
-void WifiBattleMatchNet_ResetEnd(WifiBattleMatchNet *p_wk) {
-    p_wk->phaseB = WBM_END_SEQUENCE_SYNC;
+void WifiBattleMatchNet_ResetEnd(WifiBattleMatchNet *p_work) {
+    p_work->phaseB = WBM_END_SEQUENCE_SYNC;
 }
 
-BOOL WifiBattleMatchNet_EndMain(WifiBattleMatchNet *p_wk) {
-    switch (p_wk->phaseB) {
+BOOL WifiBattleMatchNet_EndMain(WifiBattleMatchNet *p_work) {
+    switch (p_work->phaseB) {
     case WBM_END_SEQUENCE_SYNC:
-        WifiBattleMatchNet_StartSync(p_wk, WBM_SYNC_DISCONNECT);
-        p_wk->timer = 0;
-        p_wk->phaseB++;
+        WifiBattleMatchNet_StartSync(p_work, WBM_SYNC_DISCONNECT);
+        p_work->timer = 0;
+        p_work->phaseB++;
         break;
     case WBM_END_SEQUENCE_WAIT_SYNC:
-        if (WifiBattleMatchNet_CheckSync(p_wk)) {
-            p_wk->phaseB++;
-        } else if (p_wk->timer++ > 600) {
-            p_wk->phaseB++;
+        if (WifiBattleMatchNet_CheckSync(p_work)) {
+            p_work->phaseB++;
+        } else if (p_work->timer++ > 600) {
+            p_work->phaseB++;
         }
         break;
     case WBM_END_SEQUENCE_STOP_ERRORS:
         GflNet_SetAutoExit(0);
         GFL_NetSetDisconnectError(0);
-        p_wk->counter = 0;
-        p_wk->phaseB++;
+        p_work->counter = 0;
+        p_work->phaseB++;
         break;
     case WBM_END_SEQUENCE_WAIT:
-        if (p_wk->counter++ > 30) {
-            p_wk->phaseB++;
+        if (p_work->counter++ > 30) {
+            p_work->phaseB++;
         }
         break;
     case WBM_END_SEQUENCE_DISCONNECT:
         NetState_WifiDisconnect(TRUE);
-        p_wk->phaseB++;
+        p_work->phaseB++;
         break;
     case WBM_END_SEQUENCE_DONE:
         return TRUE;
@@ -936,41 +936,41 @@ BOOL WifiBattleMatchNet_EndMain(WifiBattleMatchNet *p_wk) {
     return FALSE;
 }
 
-BOOL WifiBattleMatchNet_SendCancelSearch(WifiBattleMatchNet *p_wk) {
+BOOL WifiBattleMatchNet_SendCancelSearch(WifiBattleMatchNet *p_work) {
     if (DWCRap_IsConnected()) {
         return GFL_NetSendCommand(NetHandle_GetOwn(), WBM_NET_COMMAND_CANCEL_SEARCH, 4, &sCancelSearchData);
     }
     return TRUE;
 }
 
-BOOL WifiBattleMatchNet_TakeCancelSearch(WifiBattleMatchNet *p_wk) {
-    u32 flag = p_wk->cancelSearchReceived;
+BOOL WifiBattleMatchNet_TakeCancelSearch(WifiBattleMatchNet *p_work) {
+    u32 flag = p_work->cancelSearchReceived;
 
     if (flag != 0) {
-        p_wk->cancelSearchReceived = 0;
+        p_work->cancelSearchReceived = 0;
     }
     return flag;
 }
 
-BOOL WifiBattleMatchNet_SendPerson(WifiBattleMatchNet *p_wk) {
+BOOL WifiBattleMatchNet_SendPerson(WifiBattleMatchNet *p_work) {
     BOOL toServer = GFL_NetGetHandleNetId(NetHandle_GetOwn()) == 0;
 
-    JoinAvenuePerson_InitPlayer(&p_wk->person, p_wk->gameData);
-    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), toServer, WBM_NET_COMMAND_PERSON, 0xc4, &p_wk->person, TRUE,
-                                       FALSE, TRUE);
+    JoinAvenuePerson_InitPlayer(&p_work->person, p_work->gameData);
+    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), toServer, WBM_NET_COMMAND_PERSON, 0xc4, &p_work->person,
+                                       TRUE, FALSE, TRUE);
 }
 
-BOOL WifiBattleMatchNet_TakePerson(WifiBattleMatchNet *p_wk) {
-    u32 flag = p_wk->flagPersonReceived;
+BOOL WifiBattleMatchNet_TakePerson(WifiBattleMatchNet *p_work) {
+    u32 flag = p_work->flagPersonReceived;
 
     if (flag != 0) {
-        p_wk->flagPersonReceived = 0;
+        p_work->flagPersonReceived = 0;
     }
     return flag;
 }
 
-void WifiBattleMatchNet_SetOpponentNameRejected(WifiBattleMatchNet *p_wk, u32 rejected) {
-    p_wk->opponentNameRejected = rejected;
+void WifiBattleMatchNet_SetOpponentNameRejected(WifiBattleMatchNet *p_work, u32 rejected) {
+    p_work->opponentNameRejected = rejected;
 }
 
 static void WifiBattleMatchNet_GetLoginDate(u8 *dest) {
@@ -992,11 +992,11 @@ static void WifiBattleMatchNet_GetLoginDate(u8 *dest) {
     dest[5] = time.second;
 }
 
-static void WifiBattleMatchNet_SetMatchKey(WifiBattleMatchNet *p_wk, u32 index, s32 value) {
+static void WifiBattleMatchNet_SetMatchKey(WifiBattleMatchNet *p_work, u32 index, s32 value) {
     WifiBattleMatchNetKey *key;
 
-    p_wk->matchKeys[index].value = value;
-    key = &p_wk->matchKeys[index];
+    p_work->matchKeys[index].value = value;
+    key = &p_work->matchKeys[index];
     MI_CpuCopy8(sMatchKeyNames[index], key->name, 3);
     key->name[3] = '\0';
     key->keyId = DWC_AddMatchKeyInt(key->keyId, key->name, &key->value);
@@ -1011,7 +1011,7 @@ static int WifiBattleMatchNet_EvalAny(int index, void *work) {
 }
 
 static int WifiBattleMatchNet_Eval(int index, void *work) {
-    WifiBattleMatchNet *p_wk = work;
+    WifiBattleMatchNet *p_work = work;
     int disconnects;
     int rating;
     int matches;
@@ -1022,18 +1022,18 @@ static int WifiBattleMatchNet_Eval(int index, void *work) {
     int ratioGap;
     int score;
 
-    rating = DWC_GetMatchIntValue(index, p_wk->matchKeys[WBM_MATCH_KEY_RAT].name, -1);
-    disconnects = DWC_GetMatchIntValue(index, p_wk->matchKeys[WBM_MATCH_KEY_DIS].name, -1);
-    matches = DWC_GetMatchIntValue(index, p_wk->matchKeys[WBM_MATCH_KEY_COUNT].name, -1);
-    cup = DWC_GetMatchIntValue(index, p_wk->matchKeys[WBM_MATCH_KEY_CUP].name, -1);
+    rating = DWC_GetMatchIntValue(index, p_work->matchKeys[WBM_MATCH_KEY_RAT].name, -1);
+    disconnects = DWC_GetMatchIntValue(index, p_work->matchKeys[WBM_MATCH_KEY_DIS].name, -1);
+    matches = DWC_GetMatchIntValue(index, p_work->matchKeys[WBM_MATCH_KEY_COUNT].name, -1);
+    cup = DWC_GetMatchIntValue(index, p_work->matchKeys[WBM_MATCH_KEY_CUP].name, -1);
 
     if (rating == -1 && disconnects == -1 && cup == -1 && matches == -1) {
         return 0;
     }
-    if (cup == p_wk->matchKeys[WBM_MATCH_KEY_CUP].value) {
+    if (cup == p_work->matchKeys[WBM_MATCH_KEY_CUP].value) {
         ratio = disconnects * 50 / (matches + 5);
-        myRatio = p_wk->matchKeys[WBM_MATCH_KEY_DIS].value * 50 / (p_wk->matchKeys[WBM_MATCH_KEY_COUNT].value + 5);
-        ratingGap = MATH_ABS(rating - p_wk->matchKeys[WBM_MATCH_KEY_RAT].value);
+        myRatio = p_work->matchKeys[WBM_MATCH_KEY_DIS].value * 50 / (p_work->matchKeys[WBM_MATCH_KEY_COUNT].value + 5);
+        ratingGap = MATH_ABS(rating - p_work->matchKeys[WBM_MATCH_KEY_RAT].value);
         ratioGap = MATH_ABS(ratio - myRatio);
         score = 1000 - ratingGap - ratioGap * 32;
         if (score < 0) {
@@ -1044,25 +1044,25 @@ static int WifiBattleMatchNet_Eval(int index, void *work) {
     return 0;
 }
 
-void WifiBattleMatchNet_StartReport(WifiBattleMatchNet *p_wk, u32 mode, u32 kind, u32 rule,
+void WifiBattleMatchNet_StartReport(WifiBattleMatchNet *p_work, u32 mode, u32 kind, u32 rule,
                                     const WifiBattleMatchBattleResult *battleResult, u32 partialReport) {
-    p_wk->reportFlag = 0;
-    p_wk->state = WBM_REPORT_SEQUENCE_SYNC;
-    p_wk->authoritativeReport = 1;
-    p_wk->commandCheckErrorReceived = 0;
-    p_wk->flagInfoReceived = 0;
-    p_wk->mode = mode;
-    p_wk->partialReport = partialReport;
-    p_wk->requestSent = 0;
-    p_wk->hasPeerReportInfo = 0;
-    p_wk->reportSubmitted = 0;
+    p_work->reportFlag = 0;
+    p_work->state = WBM_REPORT_SEQUENCE_SYNC;
+    p_work->authoritativeReport = 1;
+    p_work->commandCheckErrorReceived = 0;
+    p_work->flagInfoReceived = 0;
+    p_work->mode = mode;
+    p_work->partialReport = partialReport;
+    p_work->requestSent = 0;
+    p_work->hasPeerReportInfo = 0;
+    p_work->reportSubmitted = 0;
     if (mode == WBM_REPORT_MODE_START) {
         switch (kind) {
         case WBM_MATCH_MODE_COMPETITION:
-            p_wk->resultFunction = WifiBattleMatchNet_SetCompetitionStart;
+            p_work->resultFunction = WifiBattleMatchNet_SetCompetitionStart;
             break;
         case WBM_MATCH_MODE_RATING:
-            p_wk->resultFunction = WifiBattleMatchNet_SetRatingStart;
+            p_work->resultFunction = WifiBattleMatchNet_SetRatingStart;
             break;
         default:
             GFL_ASSERT(0);
@@ -1072,10 +1072,10 @@ void WifiBattleMatchNet_StartReport(WifiBattleMatchNet *p_wk, u32 mode, u32 kind
         if (partialReport != 0) {
             switch (kind) {
             case WBM_MATCH_MODE_COMPETITION:
-                p_wk->resultFunction = WifiBattleMatchNet_SetNoRating1C;
+                p_work->resultFunction = WifiBattleMatchNet_SetNoRating1C;
                 break;
             case WBM_MATCH_MODE_RATING:
-                p_wk->resultFunction = WifiBattleMatchNet_SetNoRating1B;
+                p_work->resultFunction = WifiBattleMatchNet_SetNoRating1B;
                 break;
             default:
                 GFL_ASSERT(0);
@@ -1083,15 +1083,15 @@ void WifiBattleMatchNet_StartReport(WifiBattleMatchNet *p_wk, u32 mode, u32 kind
             }
         } else {
             GFL_NetIsParent();
-            p_wk->param.format = rule;
-            p_wk->param.outcome = battleResult->result;
-            p_wk->param.ownCommandCheckError = battleResult->ownCommandCheckError;
+            p_work->param.format = rule;
+            p_work->param.outcome = battleResult->result;
+            p_work->param.ownCommandCheckError = battleResult->ownCommandCheckError;
             switch (kind) {
             case WBM_MATCH_MODE_COMPETITION:
-                p_wk->resultFunction = WifiBattleMatchNet_SetCupBattleResult;
+                p_work->resultFunction = WifiBattleMatchNet_SetCupBattleResult;
                 break;
             case WBM_MATCH_MODE_RATING:
-                p_wk->resultFunction = WifiBattleMatchNet_SetBattleResult;
+                p_work->resultFunction = WifiBattleMatchNet_SetBattleResult;
                 break;
             default:
                 GFL_ASSERT(0);
@@ -1113,284 +1113,284 @@ static inline void WifiBattleMatchNet_CopyConnectionId(u8 *dest) {
     MI_CpuCopy8(src, dest, 0x28);
 }
 
-u32 WifiBattleMatchNet_ReportMain(WifiBattleMatchNet *p_wk, u32 *out) {
+u32 WifiBattleMatchNet_ReportMain(WifiBattleMatchNet *p_work, u32 *out) {
     GFLNetErrorInfo *netError;
     int err;
 
     if (out != NULL) {
-        *out = p_wk->reportSubmitted;
+        *out = p_work->reportSubmitted;
     }
     netError = NetState_GetErrorInfo();
     if ((u32)(netError->type - 0x3f0) <= 1) {
-        p_wk->partialReport = TRUE;
+        p_work->partialReport = TRUE;
     }
     if (GFL_NetErrCheck() == 1) {
         if (netError->errorType == DWC_ETYPE_DISCONNECT || netError->errorType == DWC_ETYPE_SHUTDOWN_FM) {
-            WifiBattleMatchNet_EndRequests(p_wk);
+            WifiBattleMatchNet_EndRequests(p_work);
             return WBM_NET_FAILED;
         }
-    } else if (p_wk->partialReport == 0 && GFL_NetErrCheck() == WBM_NET_ERROR_END_CONNECTION) {
-        WifiBattleMatchNet_EndRequests(p_wk);
+    } else if (p_work->partialReport == 0 && GFL_NetErrCheck() == WBM_NET_ERROR_END_CONNECTION) {
+        WifiBattleMatchNet_EndRequests(p_work);
         return WBM_NET_FAILED;
     }
-    if (p_wk->partialReport != 0 && p_wk->mode != WBM_REPORT_MODE_START && p_wk->requestSent == 0 &&
-        p_wk->state > WBM_REPORT_SEQUENCE_WAIT_SESSION && p_wk->state < WBM_REPORT_SEQUENCE_SHARE_SESSION) {
-        p_wk->hasPeerReportInfo = 0;
-        p_wk->state = WBM_REPORT_SEQUENCE_CREATE_SESSION;
+    if (p_work->partialReport != 0 && p_work->mode != WBM_REPORT_MODE_START && p_work->requestSent == 0 &&
+        p_work->state > WBM_REPORT_SEQUENCE_WAIT_SESSION && p_work->state < WBM_REPORT_SEQUENCE_SHARE_SESSION) {
+        p_work->hasPeerReportInfo = 0;
+        p_work->state = WBM_REPORT_SEQUENCE_CREATE_SESSION;
     }
-    switch (p_wk->state) {
+    switch (p_work->state) {
     case WBM_REPORT_SEQUENCE_SYNC:
-        if (p_wk->partialReport != 0) {
-            p_wk->state = WBM_REPORT_SEQUENCE_STARTUP;
+        if (p_work->partialReport != 0) {
+            p_work->state = WBM_REPORT_SEQUENCE_STARTUP;
         } else {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), WBM_SYNC_REPORT_START, WBM_SYNC_TIMING_HIGH);
-            p_wk->state = WBM_REPORT_SEQUENCE_WAIT_SYNC;
+            p_work->state = WBM_REPORT_SEQUENCE_WAIT_SYNC;
         }
         break;
     case WBM_REPORT_SEQUENCE_WAIT_SYNC:
-        if (p_wk->partialReport != 0) {
-            p_wk->state = WBM_REPORT_SEQUENCE_STARTUP;
+        if (p_work->partialReport != 0) {
+            p_work->state = WBM_REPORT_SEQUENCE_STARTUP;
         } else if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), WBM_SYNC_REPORT_START, WBM_SYNC_TIMING_HIGH) ||
-                   p_wk->partialReport != 0) {
-            p_wk->state = WBM_REPORT_SEQUENCE_SEND_VALUE;
+                   p_work->partialReport != 0) {
+            p_work->state = WBM_REPORT_SEQUENCE_SEND_VALUE;
         }
         break;
     case WBM_REPORT_SEQUENCE_SEND_VALUE:
-        if (p_wk->partialReport != 0) {
-            p_wk->state = WBM_REPORT_SEQUENCE_STARTUP;
-        } else if (WifiBattleMatchNet_SendCommandCheckError(p_wk, &p_wk->param.ownCommandCheckError) ||
-                   p_wk->partialReport != 0) {
-            p_wk->state = WBM_REPORT_SEQUENCE_TAKE_VALUE;
+        if (p_work->partialReport != 0) {
+            p_work->state = WBM_REPORT_SEQUENCE_STARTUP;
+        } else if (WifiBattleMatchNet_SendCommandCheckError(p_work, &p_work->param.ownCommandCheckError) ||
+                   p_work->partialReport != 0) {
+            p_work->state = WBM_REPORT_SEQUENCE_TAKE_VALUE;
         }
         break;
     case WBM_REPORT_SEQUENCE_TAKE_VALUE:
-        if (p_wk->partialReport != 0) {
-            p_wk->state = WBM_REPORT_SEQUENCE_STARTUP;
-        } else if (WifiBattleMatchNet_TakeCommandCheckError(p_wk, &p_wk->param.otherCommandCheckError) ||
-                   p_wk->partialReport != 0) {
-            p_wk->state = WBM_REPORT_SEQUENCE_STARTUP;
+        if (p_work->partialReport != 0) {
+            p_work->state = WBM_REPORT_SEQUENCE_STARTUP;
+        } else if (WifiBattleMatchNet_TakeCommandCheckError(p_work, &p_work->param.otherCommandCheckError) ||
+                   p_work->partialReport != 0) {
+            p_work->state = WBM_REPORT_SEQUENCE_STARTUP;
         }
         break;
     case WBM_REPORT_SEQUENCE_STARTUP:
-        p_wk->counter = 0;
-        p_wk->competitionServiceOpen = TRUE;
+        p_work->counter = 0;
+        p_work->competitionServiceOpen = TRUE;
         err = Sc_Startup(0xb5f, 0);
         if (err != 0) {
-            WifiBattleMatchNet_SetDwcError(&p_wk->error, err, 1937);
-            WifiBattleMatchNet_EndRequests(p_wk);
+            WifiBattleMatchNet_SetDwcError(&p_work->error, err, 1937);
+            WifiBattleMatchNet_EndRequests(p_work);
             return WBM_NET_FAILED;
         }
-        p_wk->state = WBM_REPORT_SEQUENCE_GET_CERTIFICATE;
+        p_work->state = WBM_REPORT_SEQUENCE_GET_CERTIFICATE;
         break;
     case WBM_REPORT_SEQUENCE_GET_CERTIFICATE:
-        err = Sc_GetCertificate(&p_wk->p_data->mine.certificate);
+        err = Sc_GetCertificate(&p_work->p_data->mine.certificate);
         if (err != 0) {
-            WifiBattleMatchNet_SetDwcError(&p_wk->error, err, 1953);
-            WifiBattleMatchNet_EndRequests(p_wk);
+            WifiBattleMatchNet_SetDwcError(&p_work->error, err, 1953);
+            WifiBattleMatchNet_EndRequests(p_work);
             return WBM_NET_FAILED;
         }
-        p_wk->state = WBM_REPORT_SEQUENCE_CREATE_SESSION;
+        p_work->state = WBM_REPORT_SEQUENCE_CREATE_SESSION;
         break;
     case WBM_REPORT_SEQUENCE_CREATE_SESSION:
-        if (GFL_NetIsParent() || p_wk->partialReport != 0) {
-            p_wk->counter++;
-            err = Sc_CreateSession(WifiBattleMatchNet_OnRequestDone, 100, p_wk);
-            p_wk->requestSent = TRUE;
+        if (GFL_NetIsParent() || p_work->partialReport != 0) {
+            p_work->counter++;
+            err = Sc_CreateSession(WifiBattleMatchNet_OnRequestDone, 100, p_work);
+            p_work->requestSent = TRUE;
             if (err != 0) {
-                WifiBattleMatchNet_SetDwcError(&p_wk->error, err, 1971);
-                WifiBattleMatchNet_EndRequests(p_wk);
+                WifiBattleMatchNet_SetDwcError(&p_work->error, err, 1971);
+                WifiBattleMatchNet_EndRequests(p_work);
                 return WBM_NET_FAILED;
             }
-            p_wk->timer = 0;
-            p_wk->state = WBM_REPORT_SEQUENCE_WAIT_SESSION;
+            p_work->timer = 0;
+            p_work->state = WBM_REPORT_SEQUENCE_WAIT_SESSION;
         } else {
-            p_wk->state = WBM_REPORT_SEQUENCE_SYNC_SESSION;
+            p_work->state = WBM_REPORT_SEQUENCE_SYNC_SESSION;
         }
         break;
     case WBM_REPORT_SEQUENCE_WAIT_SESSION:
-        if (p_wk->counter == 0) {
-            WifiBattleMatchNet_CopySessionId(p_wk->p_data->mine.sessionId);
-            p_wk->state = WBM_REPORT_SEQUENCE_SYNC_SESSION;
+        if (p_work->counter == 0) {
+            WifiBattleMatchNet_CopySessionId(p_work->p_data->mine.sessionId);
+            p_work->state = WBM_REPORT_SEQUENCE_SYNC_SESSION;
         } else {
-            if (p_wk->timer++ > 3600) {
-                WifiBattleMatchNet_SetTimeoutError(&p_wk->error, 1, 1999);
-                WifiBattleMatchNet_EndRequests(p_wk);
+            if (p_work->timer++ > 3600) {
+                WifiBattleMatchNet_SetTimeoutError(&p_work->error, 1, 1999);
+                WifiBattleMatchNet_EndRequests(p_work);
                 return WBM_NET_FAILED;
             }
             Sc_Update();
-            if (p_wk->errorCode != 0) {
-                WifiBattleMatchNet_SetDwcError(&p_wk->error, p_wk->errorCode, 2007);
-                WifiBattleMatchNet_EndRequests(p_wk);
+            if (p_work->errorCode != 0) {
+                WifiBattleMatchNet_SetDwcError(&p_work->error, p_work->errorCode, 2007);
+                WifiBattleMatchNet_EndRequests(p_work);
                 return WBM_NET_FAILED;
             }
         }
         break;
     case WBM_REPORT_SEQUENCE_SYNC_SESSION:
-        if (p_wk->partialReport != 0) {
-            p_wk->state = WBM_REPORT_SEQUENCE_SET_INTENTION;
+        if (p_work->partialReport != 0) {
+            p_work->state = WBM_REPORT_SEQUENCE_SET_INTENTION;
         } else {
-            WifiBattleMatchNet_CopyConnectionId(p_wk->p_data->mine.connectionId);
+            WifiBattleMatchNet_CopyConnectionId(p_work->p_data->mine.connectionId);
             NetHandle_SendTimingPair(NetHandle_GetOwn(), WBM_SYNC_REPORT_SESSION, WBM_SYNC_TIMING_HIGH);
-            p_wk->state = WBM_REPORT_SEQUENCE_WAIT_SYNC_SESSION;
+            p_work->state = WBM_REPORT_SEQUENCE_WAIT_SYNC_SESSION;
         }
         break;
     case WBM_REPORT_SEQUENCE_WAIT_SYNC_SESSION:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), WBM_SYNC_REPORT_SESSION, WBM_SYNC_TIMING_HIGH) ||
-            p_wk->partialReport != 0) {
-            p_wk->state = WBM_REPORT_SEQUENCE_SHARE_SESSION;
+            p_work->partialReport != 0) {
+            p_work->state = WBM_REPORT_SEQUENCE_SHARE_SESSION;
         }
         break;
     case WBM_REPORT_SEQUENCE_SHARE_SESSION:
-        if (GFL_NetIsParent() || p_wk->partialReport != 0) {
-            if (GFL_NetSendCommand(NetHandle_GetOwn(), WBM_NET_COMMAND_INFO, 0x68, &p_wk->p_data->mine) ||
-                p_wk->partialReport != 0) {
-                p_wk->state = WBM_REPORT_SEQUENCE_SET_INTENTION;
+        if (GFL_NetIsParent() || p_work->partialReport != 0) {
+            if (GFL_NetSendCommand(NetHandle_GetOwn(), WBM_NET_COMMAND_INFO, 0x68, &p_work->p_data->mine) ||
+                p_work->partialReport != 0) {
+                p_work->state = WBM_REPORT_SEQUENCE_SET_INTENTION;
             }
-        } else if (p_wk->flagInfoReceived != 0 || p_wk->partialReport != 0) {
-            p_wk->flagInfoReceived = 0;
-            err = Sc_SetSessionId(p_wk->p_data->theirs.sessionId);
-            WifiBattleMatchNet_CopySessionId(p_wk->p_data->mine.sessionId);
+        } else if (p_work->flagInfoReceived != 0 || p_work->partialReport != 0) {
+            p_work->flagInfoReceived = 0;
+            err = Sc_SetSessionId(p_work->p_data->theirs.sessionId);
+            WifiBattleMatchNet_CopySessionId(p_work->p_data->mine.sessionId);
             if (err != 0) {
-                WifiBattleMatchNet_SetDwcError(&p_wk->error, err, 2061);
-                WifiBattleMatchNet_EndRequests(p_wk);
+                WifiBattleMatchNet_SetDwcError(&p_work->error, err, 2061);
+                WifiBattleMatchNet_EndRequests(p_work);
                 return WBM_NET_FAILED;
             }
-            p_wk->state = WBM_REPORT_SEQUENCE_SET_INTENTION;
+            p_work->state = WBM_REPORT_SEQUENCE_SET_INTENTION;
         }
         break;
     case WBM_REPORT_SEQUENCE_SET_INTENTION:
-        p_wk->counter++;
-        err = Sc_SetReportIntention(p_wk->authoritativeReport, WifiBattleMatchNet_OnRequestDoneWithData, 100, p_wk);
+        p_work->counter++;
+        err = Sc_SetReportIntention(p_work->authoritativeReport, WifiBattleMatchNet_OnRequestDoneWithData, 100, p_work);
         if (err != 0) {
-            WifiBattleMatchNet_SetDwcError(&p_wk->error, err, 2077);
-            WifiBattleMatchNet_EndRequests(p_wk);
+            WifiBattleMatchNet_SetDwcError(&p_work->error, err, 2077);
+            WifiBattleMatchNet_EndRequests(p_work);
             return WBM_NET_FAILED;
         }
-        p_wk->timer = 0;
-        p_wk->state = WBM_REPORT_SEQUENCE_WAIT_INTENTION;
+        p_work->timer = 0;
+        p_work->state = WBM_REPORT_SEQUENCE_WAIT_INTENTION;
         break;
     case WBM_REPORT_SEQUENCE_WAIT_INTENTION:
-        if (p_wk->counter == 0) {
-            p_wk->state = WBM_REPORT_SEQUENCE_SYNC_INTENTION;
+        if (p_work->counter == 0) {
+            p_work->state = WBM_REPORT_SEQUENCE_SYNC_INTENTION;
         } else {
-            if (p_wk->timer++ > 3600) {
-                WifiBattleMatchNet_SetTimeoutError(&p_wk->error, 1, 2098);
-                WifiBattleMatchNet_EndRequests(p_wk);
+            if (p_work->timer++ > 3600) {
+                WifiBattleMatchNet_SetTimeoutError(&p_work->error, 1, 2098);
+                WifiBattleMatchNet_EndRequests(p_work);
                 return WBM_NET_FAILED;
             }
             Sc_Update();
-            if (p_wk->errorCode != 0) {
-                WifiBattleMatchNet_SetDwcError(&p_wk->error, p_wk->errorCode, 2106);
-                WifiBattleMatchNet_EndRequests(p_wk);
+            if (p_work->errorCode != 0) {
+                WifiBattleMatchNet_SetDwcError(&p_work->error, p_work->errorCode, 2106);
+                WifiBattleMatchNet_EndRequests(p_work);
                 return WBM_NET_FAILED;
             }
         }
         break;
     case WBM_REPORT_SEQUENCE_SYNC_INTENTION:
-        if (p_wk->partialReport != 0) {
-            p_wk->state = WBM_REPORT_SEQUENCE_BUILD_REPORT;
+        if (p_work->partialReport != 0) {
+            p_work->state = WBM_REPORT_SEQUENCE_BUILD_REPORT;
         } else {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), WBM_SYNC_REPORT_INTENTION, WBM_SYNC_TIMING_HIGH);
-            p_wk->state = WBM_REPORT_SEQUENCE_WAIT_SYNC_INTENTION;
+            p_work->state = WBM_REPORT_SEQUENCE_WAIT_SYNC_INTENTION;
         }
         break;
     case WBM_REPORT_SEQUENCE_WAIT_SYNC_INTENTION:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), WBM_SYNC_REPORT_INTENTION, WBM_SYNC_TIMING_HIGH) ||
-            p_wk->partialReport != 0) {
-            p_wk->state = WBM_REPORT_SEQUENCE_SEND_INFO_PARENT;
+            p_work->partialReport != 0) {
+            p_work->state = WBM_REPORT_SEQUENCE_SEND_INFO_PARENT;
         }
         break;
     case WBM_REPORT_SEQUENCE_SEND_INFO_PARENT:
         if (GFL_NetIsParent()) {
-            if (GFL_NetSendCommand(NetHandle_GetOwn(), WBM_NET_COMMAND_INFO, 0x68, &p_wk->p_data->mine) ||
-                p_wk->partialReport != 0) {
-                p_wk->state = WBM_REPORT_SEQUENCE_SEND_INFO_CHILD;
+            if (GFL_NetSendCommand(NetHandle_GetOwn(), WBM_NET_COMMAND_INFO, 0x68, &p_work->p_data->mine) ||
+                p_work->partialReport != 0) {
+                p_work->state = WBM_REPORT_SEQUENCE_SEND_INFO_CHILD;
             }
-        } else if (p_wk->flagInfoReceived != 0 || p_wk->partialReport != 0) {
-            if (p_wk->partialReport == 0) {
-                p_wk->hasPeerReportInfo = TRUE;
+        } else if (p_work->flagInfoReceived != 0 || p_work->partialReport != 0) {
+            if (p_work->partialReport == 0) {
+                p_work->hasPeerReportInfo = TRUE;
             }
-            p_wk->flagInfoReceived = 0;
-            p_wk->state = WBM_REPORT_SEQUENCE_SEND_INFO_CHILD;
+            p_work->flagInfoReceived = 0;
+            p_work->state = WBM_REPORT_SEQUENCE_SEND_INFO_CHILD;
         }
         break;
     case WBM_REPORT_SEQUENCE_SEND_INFO_CHILD:
         if (!GFL_NetIsParent()) {
-            if (GFL_NetSendCommand(NetHandle_GetOwn(), WBM_NET_COMMAND_INFO, 0x68, &p_wk->p_data->mine) ||
-                p_wk->partialReport != 0) {
-                p_wk->state = WBM_REPORT_SEQUENCE_SYNC_INFO;
+            if (GFL_NetSendCommand(NetHandle_GetOwn(), WBM_NET_COMMAND_INFO, 0x68, &p_work->p_data->mine) ||
+                p_work->partialReport != 0) {
+                p_work->state = WBM_REPORT_SEQUENCE_SYNC_INFO;
             }
-        } else if (p_wk->flagInfoReceived != 0 || p_wk->partialReport != 0) {
-            if (p_wk->partialReport == 0) {
-                p_wk->hasPeerReportInfo = TRUE;
+        } else if (p_work->flagInfoReceived != 0 || p_work->partialReport != 0) {
+            if (p_work->partialReport == 0) {
+                p_work->hasPeerReportInfo = TRUE;
             }
-            p_wk->flagInfoReceived = 0;
-            p_wk->state = WBM_REPORT_SEQUENCE_SYNC_INFO;
+            p_work->flagInfoReceived = 0;
+            p_work->state = WBM_REPORT_SEQUENCE_SYNC_INFO;
         }
         break;
     case WBM_REPORT_SEQUENCE_SYNC_INFO:
         NetHandle_SendTimingPair(NetHandle_GetOwn(), WBM_SYNC_REPORT_INFO, WBM_SYNC_TIMING_HIGH);
-        p_wk->state = WBM_REPORT_SEQUENCE_WAIT_SYNC_INFO;
+        p_work->state = WBM_REPORT_SEQUENCE_WAIT_SYNC_INFO;
         break;
     case WBM_REPORT_SEQUENCE_WAIT_SYNC_INFO:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), WBM_SYNC_REPORT_INFO, WBM_SYNC_TIMING_HIGH) ||
-            p_wk->partialReport != 0) {
-            p_wk->state = WBM_REPORT_SEQUENCE_BUILD_REPORT;
+            p_work->partialReport != 0) {
+            p_work->state = WBM_REPORT_SEQUENCE_BUILD_REPORT;
         }
         break;
     case WBM_REPORT_SEQUENCE_BUILD_REPORT:
-        err = WifiBattleMatchNet_SendBattleResult(&p_wk->p_data->mine, &p_wk->p_data->theirs, &p_wk->param,
-                                                  p_wk->authoritativeReport, p_wk->resultFunction, p_wk->partialReport,
-                                                  p_wk->mode, p_wk->hasPeerReportInfo);
+        err = WifiBattleMatchNet_SendBattleResult(&p_work->p_data->mine, &p_work->p_data->theirs, &p_work->param,
+                                                  p_work->authoritativeReport, p_work->resultFunction,
+                                                  p_work->partialReport, p_work->mode, p_work->hasPeerReportInfo);
         if (err != 0) {
-            WifiBattleMatchNet_SetDwcError(&p_wk->error, err, 2221);
-            WifiBattleMatchNet_EndRequests(p_wk);
+            WifiBattleMatchNet_SetDwcError(&p_work->error, err, 2221);
+            WifiBattleMatchNet_EndRequests(p_work);
             return WBM_NET_FAILED;
         }
-        p_wk->state = WBM_REPORT_SEQUENCE_SUBMIT_REPORT;
+        p_work->state = WBM_REPORT_SEQUENCE_SUBMIT_REPORT;
         break;
     case WBM_REPORT_SEQUENCE_SUBMIT_REPORT:
-        p_wk->counter++;
-        err = Sc_SubmitReport(p_wk->p_data->mine.connection, p_wk->authoritativeReport,
-                              WifiBattleMatchNet_OnRequestDone2, 100, p_wk);
+        p_work->counter++;
+        err = Sc_SubmitReport(p_work->p_data->mine.connection, p_work->authoritativeReport,
+                              WifiBattleMatchNet_OnRequestDone2, 100, p_work);
         if (err != 0) {
-            WifiBattleMatchNet_SetDwcError(&p_wk->error, err, 2236);
-            WifiBattleMatchNet_EndRequests(p_wk);
+            WifiBattleMatchNet_SetDwcError(&p_work->error, err, 2236);
+            WifiBattleMatchNet_EndRequests(p_work);
             return WBM_NET_FAILED;
         }
-        p_wk->timer = 0;
-        p_wk->state = WBM_REPORT_SEQUENCE_WAIT_SUBMIT;
+        p_work->timer = 0;
+        p_work->state = WBM_REPORT_SEQUENCE_WAIT_SUBMIT;
         break;
     case WBM_REPORT_SEQUENCE_WAIT_SUBMIT:
-        if (p_wk->counter == 0) {
-            p_wk->state = WBM_REPORT_SEQUENCE_END;
+        if (p_work->counter == 0) {
+            p_work->state = WBM_REPORT_SEQUENCE_END;
         } else {
-            if (p_wk->timer++ > 3600) {
-                WifiBattleMatchNet_SetTimeoutError(&p_wk->error, 1, 2256);
-                WifiBattleMatchNet_EndRequests(p_wk);
+            if (p_work->timer++ > 3600) {
+                WifiBattleMatchNet_SetTimeoutError(&p_work->error, 1, 2256);
+                WifiBattleMatchNet_EndRequests(p_work);
                 return WBM_NET_FAILED;
             }
             Sc_Update();
-            if (p_wk->errorCode != 0) {
-                WifiBattleMatchNet_SetDwcError(&p_wk->error, p_wk->errorCode, 2264);
-                WifiBattleMatchNet_EndRequests(p_wk);
+            if (p_work->errorCode != 0) {
+                WifiBattleMatchNet_SetDwcError(&p_work->error, p_work->errorCode, 2264);
+                WifiBattleMatchNet_EndRequests(p_work);
                 return WBM_NET_FAILED;
             }
         }
         break;
     case WBM_REPORT_SEQUENCE_END:
-        p_wk->reportSubmitted = TRUE;
-        WifiBattleMatchNet_EndRequests(p_wk);
-        p_wk->state = WBM_REPORT_SEQUENCE_SYNC_END;
+        p_work->reportSubmitted = TRUE;
+        WifiBattleMatchNet_EndRequests(p_work);
+        p_work->state = WBM_REPORT_SEQUENCE_SYNC_END;
         break;
     case WBM_REPORT_SEQUENCE_SYNC_END:
         NetHandle_SendTimingPair(NetHandle_GetOwn(), WBM_SYNC_REPORT_END, WBM_SYNC_TIMING_HIGH);
-        p_wk->state = WBM_REPORT_SEQUENCE_WAIT_SYNC_END;
+        p_work->state = WBM_REPORT_SEQUENCE_WAIT_SYNC_END;
         break;
     case WBM_REPORT_SEQUENCE_WAIT_SYNC_END:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), WBM_SYNC_REPORT_END, WBM_SYNC_TIMING_HIGH) ||
-            p_wk->partialReport != 0) {
-            p_wk->state = WBM_REPORT_SEQUENCE_DONE;
+            p_work->partialReport != 0) {
+            p_work->state = WBM_REPORT_SEQUENCE_DONE;
         }
         break;
     case WBM_REPORT_SEQUENCE_DONE:
@@ -1399,49 +1399,49 @@ u32 WifiBattleMatchNet_ReportMain(WifiBattleMatchNet *p_wk, u32 *out) {
     return WBM_NET_RUNNING;
 }
 
-u32 WifiBattleMatchNet_GetPeerCommandCheckError(WifiBattleMatchNet *p_wk) {
-    return p_wk->receivedCommandCheckError;
+u32 WifiBattleMatchNet_GetPeerCommandCheckError(WifiBattleMatchNet *p_work) {
+    return p_work->receivedCommandCheckError;
 }
 
 static void WifiBattleMatchNet_OnRequestDone(int error, void *work) {
-    WifiBattleMatchNet *p_wk = work;
+    WifiBattleMatchNet *p_work = work;
 
     if (error != 0) {
-        p_wk->errorCode = error;
+        p_work->errorCode = error;
     }
-    p_wk->counter--;
+    p_work->counter--;
 }
 
 static void WifiBattleMatchNet_OnRequestDoneWithData(int error, void *work) {
-    WifiBattleMatchNet *p_wk = work;
-    WifiBattleMatchNetInfo *mine = &p_wk->p_data->mine;
+    WifiBattleMatchNet *p_work = work;
+    WifiBattleMatchNetInfo *mine = &p_work->p_data->mine;
 
     if (error == 0) {
         MI_CpuCopy8(Sc_GetConnectionId(), mine->connectionId, 0x28);
     } else {
-        p_wk->errorCode = error;
+        p_work->errorCode = error;
     }
-    p_wk->counter--;
+    p_work->counter--;
 }
 
 static void WifiBattleMatchNet_OnRequestDone2(int error, void *work) {
-    WifiBattleMatchNet *p_wk = work;
+    WifiBattleMatchNet *p_work = work;
 
     if (error != 0) {
-        p_wk->errorCode = error;
+        p_work->errorCode = error;
     }
-    p_wk->counter--;
+    p_work->counter--;
 }
 
-static void WifiBattleMatchNet_EndRequests(WifiBattleMatchNet *p_wk) {
-    if (p_wk->competitionServiceOpen == 1) {
-        if (p_wk->state > WBM_REPORT_SEQUENCE_BUILD_REPORT) {
-            Sc_FreeReport(p_wk->p_data->mine.connection);
+static void WifiBattleMatchNet_EndRequests(WifiBattleMatchNet *p_work) {
+    if (p_work->competitionServiceOpen == 1) {
+        if (p_work->state > WBM_REPORT_SEQUENCE_BUILD_REPORT) {
+            Sc_FreeReport(p_work->p_data->mine.connection);
         }
-        if (p_wk->state >= WBM_REPORT_SEQUENCE_STARTUP) {
+        if (p_work->state >= WBM_REPORT_SEQUENCE_STARTUP) {
             Sc_Shutdown();
         }
-        p_wk->competitionServiceOpen = 0;
+        p_work->competitionServiceOpen = 0;
     }
 }
 
@@ -1472,19 +1472,20 @@ static int WifiBattleMatchNet_SendBattleResult(WifiBattleMatchNetInfo *info, Wif
         resultMode = SCGameResult_NONE;
     } else {
         switch (param->outcome) {
-        case BTL_RESULT_VICTORY:
-        case BTL_RESULT_FLEE_FOE:
+        case BATTLE_RESULT_VICTORY:
+        case BATTLE_RESULT_FLEE_FOE:
             resultMode = SCGameResult_WIN;
             break;
-        case BTL_RESULT_DEFEAT:
-        case BTL_RESULT_FLEE:
+        case BATTLE_RESULT_DEFEAT:
+        case BATTLE_RESULT_FLEE:
             resultMode = SCGameResult_LOSS;
             break;
-        case BTL_RESULT_DRAW:
+        case BATTLE_RESULT_DRAW:
             resultMode = SCGameResult_DRAW;
             break;
         default:
-            GFL_ASSERT_MSG(0, "\x83\x6f\x83\x67\x83\x8b\x8c\x8b\x89\xca\x95\x73\x90\xb3\x92\x6c %d\n", param->outcome);
+            GFL_ASSERT_MESSAGE(0, "\x83\x6f\x83\x67\x83\x8b\x8c\x8b\x89\xca\x95\x73\x90\xb3\x92\x6c %d\n",
+                               param->outcome);
             break;
         }
     }
@@ -1510,20 +1511,20 @@ static int WifiBattleMatchNet_SendBattleResult(WifiBattleMatchNetInfo *info, Wif
             theirsMode = SCGameResult_DISCONNECT;
         } else {
             switch (param->outcome) {
-            case BTL_RESULT_VICTORY:
-            case BTL_RESULT_FLEE_FOE:
+            case BATTLE_RESULT_VICTORY:
+            case BATTLE_RESULT_FLEE_FOE:
                 theirsMode = SCGameResult_LOSS;
                 break;
-            case BTL_RESULT_DEFEAT:
-            case BTL_RESULT_FLEE:
+            case BATTLE_RESULT_DEFEAT:
+            case BATTLE_RESULT_FLEE:
                 theirsMode = SCGameResult_WIN;
                 break;
-            case BTL_RESULT_DRAW:
+            case BATTLE_RESULT_DRAW:
                 theirsMode = SCGameResult_DRAW;
                 break;
             default:
                 // clang-format off
-                GFL_ASSERT_MSG(0, "\x83\x6f\x83\x67\x83\x8b\x8c\x8b\x89\xca\x95\x73\x90\xb3\x92\x6c %d\n", param->outcome);
+                GFL_ASSERT_MESSAGE(0, "\x83\x6f\x83\x67\x83\x8b\x8c\x8b\x89\xca\x95\x73\x90\xb3\x92\x6c %d\n", param->outcome);
                 // clang-format on
                 break;
             }
@@ -1564,25 +1565,25 @@ static int WifiBattleMatchNet_SetBattleResult(WifiBattleMatchNetInfo *info, Wifi
         commandCheckError = 0;
     }
     switch (param->outcome) {
-    case BTL_RESULT_DEFEAT:
-    case BTL_RESULT_FLEE:
+    case BATTLE_RESULT_DEFEAT:
+    case BATTLE_RESULT_FLEE:
         win = 0;
         loss = 1;
         hasWinner = 1;
         break;
-    case BTL_RESULT_VICTORY:
-    case BTL_RESULT_FLEE_FOE:
+    case BATTLE_RESULT_VICTORY:
+    case BATTLE_RESULT_FLEE_FOE:
         win = 1;
         loss = 0;
         hasWinner = 1;
         break;
-    case BTL_RESULT_DRAW:
+    case BATTLE_RESULT_DRAW:
         win = 0;
         loss = 0;
         skipMatchCount = 1;
         break;
-    case BTL_RESULT_CAPTURE:
-    case BTL_RESULT_6:
+    case BATTLE_RESULT_CAPTURE:
+    case BATTLE_RESULT_6:
     default:
         win = 0;
         loss = 0;
@@ -1700,25 +1701,25 @@ static int WifiBattleMatchNet_SetCupBattleResult(WifiBattleMatchNetInfo *info, W
         commandCheckError = 0;
     }
     switch (param->outcome) {
-    case BTL_RESULT_DEFEAT:
-    case BTL_RESULT_FLEE:
+    case BATTLE_RESULT_DEFEAT:
+    case BATTLE_RESULT_FLEE:
         win = 0;
         loss = 1;
         hasWinner = 1;
         break;
-    case BTL_RESULT_VICTORY:
-    case BTL_RESULT_FLEE_FOE:
+    case BATTLE_RESULT_VICTORY:
+    case BATTLE_RESULT_FLEE_FOE:
         win = 1;
         loss = 0;
         hasWinner = 1;
         break;
-    case BTL_RESULT_DRAW:
+    case BATTLE_RESULT_DRAW:
         win = 0;
         loss = 0;
         skipMatchCount = 1;
         break;
-    case BTL_RESULT_CAPTURE:
-    case BTL_RESULT_6:
+    case BATTLE_RESULT_CAPTURE:
+    case BATTLE_RESULT_6:
     default:
         win = 0;
         loss = 0;
@@ -1770,265 +1771,266 @@ static int WifiBattleMatchNet_SetNoRating1C(WifiBattleMatchNetInfo *info, WifiBa
 }
 
 static void WifiBattleMatchNet_OnInfoReceived(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    WifiBattleMatchNet *p_wk = work;
+    WifiBattleMatchNet *p_work = work;
 
     if (handle == NetHandle_GetOwn() && netId != GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
-        MI_CpuCopy8(data, &p_wk->p_data->theirs, 0x68);
-        p_wk->flagInfoReceived = 1;
+        MI_CpuCopy8(data, &p_work->p_data->theirs, 0x68);
+        p_work->flagInfoReceived = 1;
     }
 }
 
 static void WifiBattleMatchNet_OnPlayerInfoReceived(int netId, int size, const void *data, void *work,
                                                     NetHandle *handle) {
-    WifiBattleMatchNet *p_wk = work;
-    PlayerInfo *info = GameData_GetPlayerInfoByNetID(p_wk->gameData, netId);
+    WifiBattleMatchNet *p_work = work;
+    PlayerInfo *info = GameData_GetPlayerInfoByNetID(p_work->gameData, netId);
 
     MI_CpuCopy8(data, info, PlayerInfo_GetSize());
     if (handle == NetHandle_GetOwn() && netId != GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
-        p_wk->flagPlayerInfoReceived = 1;
+        p_work->flagPlayerInfoReceived = 1;
     }
 }
 
 static void *WifiBattleMatchNet_GetRecvBuffer(int netId, void *work, int size) {
-    WifiBattleMatchNet *p_wk = work;
+    WifiBattleMatchNet *p_work = work;
 
     if (netId == GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
         GFL_ASSERT(0);
         return NULL;
     }
-    return p_wk->recvBuffer;
+    return p_work->recvBuffer;
 }
 
 static void WifiBattleMatchNet_OnCancelSearchReceived(int netId, int size, const void *data, void *work,
                                                       NetHandle *handle) {
-    WifiBattleMatchNet *p_wk = work;
+    WifiBattleMatchNet *p_work = work;
 
     if (handle == NetHandle_GetOwn() && netId != GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
-        p_wk->cancelSearchReceived = 1;
+        p_work->cancelSearchReceived = 1;
     }
 }
 
 static void WifiBattleMatchNet_OnPartyReceived(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    WifiBattleMatchNet *p_wk = work;
+    WifiBattleMatchNet *p_work = work;
 
     if (handle == NetHandle_GetOwn() && netId != GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
-        p_wk->flagPartyReceived = 1;
+        p_work->flagPartyReceived = 1;
     }
 }
 
 static void WifiBattleMatchNet_OnValidationErrorsReceived(int netId, int size, const void *data, void *work,
                                                           NetHandle *handle) {
-    WifiBattleMatchNet *p_wk = work;
+    WifiBattleMatchNet *p_work = work;
 
     if (handle == NetHandle_GetOwn() && netId != GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
-        p_wk->validationErrorsReceived = 1;
+        p_work->validationErrorsReceived = 1;
     }
 }
 
 static void WifiBattleMatchNet_OnCommandCheckErrorReceived(int netId, int size, const void *data, void *work,
                                                            NetHandle *handle) {
-    WifiBattleMatchNet *p_wk = work;
+    WifiBattleMatchNet *p_work = work;
     u32 value = *(const u32 *)data;
 
     if (handle == NetHandle_GetOwn() && netId != GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
-        p_wk->receivedCommandCheckError = value;
-        p_wk->commandCheckErrorReceived = 1;
+        p_work->receivedCommandCheckError = value;
+        p_work->commandCheckErrorReceived = 1;
     }
 }
 
 static void WifiBattleMatchNet_OnPersonReceived(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    WifiBattleMatchNet *p_wk = work;
-    JoinAvenueSave *joinAvenue = SaveControl_GetJoinAvenue(GameData_GetSaveControl(p_wk->gameData));
+    WifiBattleMatchNet *p_work = work;
+    JoinAvenueSave *joinAvenue = SaveControl_GetJoinAvenue(GameData_GetSaveControl(p_work->gameData));
 
     if (handle == NetHandle_GetOwn() && netId != GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
         JoinAvenuePerson *person = (JoinAvenuePerson *)data;
 
         JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_ARRIVAL_METHOD, JOIN_AVE_ARRIVAL_RANDOM_MATCHUP);
-        if (p_wk->opponentNameRejected != 0) {
-            MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, p_wk->msgHeapId);
-            StrBuf *name = GFL_MsgDataLoadStrbufNew(msgData, WBM_DEFAULT_NAME);
+        if (p_work->opponentNameRejected != 0) {
+            MsgData *msgData =
+                GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, p_work->messageHeapId);
+            StrBuf *name = GFL_MessageDataLoadStringBufferNew(msgData, WBM_DEFAULT_NAME);
 
-            GFL_MsgDataFree(msgData);
-            JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_NAME, (u32)GFL_StrBufGetStringPtr(name));
-            GFL_StrBufFree(name);
+            GFL_MessageDataFree(msgData);
+            JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_NAME, (u32)GFL_StringBufGetStringPtr(name));
+            GFL_StringBufFree(name);
         }
-        JoinAvenue_Add(joinAvenue, p_wk->gameData, person, 1);
-        p_wk->flagPersonReceived = 1;
+        JoinAvenue_Add(joinAvenue, p_work->gameData, person, 1);
+        p_work->flagPersonReceived = 1;
     }
 }
 
-void WifiBattleMatchNet_StartRead(WifiBattleMatchNet *p_wk, int recordId, int kind, void *out) {
-    p_wk->state = WBM_GDB_SEQUENCE_STARTUP;
-    p_wk->recordOutput = out;
-    p_wk->recordIdArg = recordId;
+void WifiBattleMatchNet_StartRead(WifiBattleMatchNet *p_work, int recordId, int kind, void *out) {
+    p_work->state = WBM_GDB_SEQUENCE_STARTUP;
+    p_work->recordOutput = out;
+    p_work->recordIdArg = recordId;
     switch (kind) {
     case WBM_READ_ARENA:
-        p_wk->tableNames = WifiBattleMatchNet_GetArenaFieldNames();
-        p_wk->table_name_number = WifiBattleMatchNet_GetArenaFieldCount();
-        p_wk->recordsFunction = WifiBattleMatchNet_ReadArena;
+        p_work->tableNames = WifiBattleMatchNet_GetArenaFieldNames();
+        p_work->table_name_number = WifiBattleMatchNet_GetArenaFieldCount();
+        p_work->recordsFunction = WifiBattleMatchNet_ReadArena;
         break;
     case WBM_READ_WIFICUP:
-        p_wk->tableNames = WifiBattleMatchNet_GetWifiCupFieldNames();
-        p_wk->table_name_number = WifiBattleMatchNet_GetWifiCupFieldCount();
-        p_wk->recordsFunction = WifiBattleMatchNet_ReadWifiCup;
+        p_work->tableNames = WifiBattleMatchNet_GetWifiCupFieldNames();
+        p_work->table_name_number = WifiBattleMatchNet_GetWifiCupFieldCount();
+        p_work->recordsFunction = WifiBattleMatchNet_ReadWifiCup;
         break;
     case WBM_READ_RECORD_ID:
-        p_wk->tableNames = &sRecordIdTable;
-        p_wk->table_name_number = 1;
-        p_wk->recordsFunction = WifiBattleMatchNet_ReadRecordId;
+        p_work->tableNames = &sRecordIdTable;
+        p_work->table_name_number = 1;
+        p_work->recordsFunction = WifiBattleMatchNet_ReadRecordId;
         break;
     case WBM_READ_WIFICUP_PARTY:
-        p_wk->tableNames = &sWifiCupPartyTable;
-        p_wk->table_name_number = 1;
-        p_wk->recordsFunction = WifiBattleMatchNet_ReadWifiCupParty;
+        p_work->tableNames = &sWifiCupPartyTable;
+        p_work->table_name_number = 1;
+        p_work->recordsFunction = WifiBattleMatchNet_ReadWifiCupParty;
         break;
     case WBM_READ_LAST_LOGIN:
-        p_wk->tableNames = &sLastLoginTable;
-        p_wk->table_name_number = 1;
-        p_wk->recordsFunction = WifiBattleMatchNet_ReadLastLogin;
+        p_work->tableNames = &sLastLoginTable;
+        p_work->table_name_number = 1;
+        p_work->recordsFunction = WifiBattleMatchNet_ReadLastLogin;
         break;
     }
 }
 
-u32 WifiBattleMatchNet_ReadMain(WifiBattleMatchNet *p_wk) {
+u32 WifiBattleMatchNet_ReadMain(WifiBattleMatchNet *p_work) {
     int err;
 
-    switch (p_wk->state) {
+    switch (p_work->state) {
     case WBM_GDB_SEQUENCE_STARTUP:
-        err = Gdb_Startup(WBM_GAMESPY_GAME_ID, p_wk->userData, 0);
+        err = Gdb_Startup(WBM_GAMESPY_GAME_ID, p_work->userData, 0);
         if (err != 0) {
-            WifiBattleMatchNet_SetGdbError(&p_wk->error, err, 3674);
-            WifiBattleMatchNet_EndGdb(p_wk);
+            WifiBattleMatchNet_SetGdbError(&p_work->error, err, 3674);
+            WifiBattleMatchNet_EndGdb(p_work);
             return WBM_NET_FAILED;
         }
-        p_wk->state = WBM_GDB_SEQUENCE_REQUEST;
+        p_work->state = WBM_GDB_SEQUENCE_REQUEST;
         break;
     case WBM_GDB_SEQUENCE_REQUEST:
         // GFL_ASSERT written out: the game prints the names this code had before, for table_name_number
         // (table_name_num)
-        if (!(p_wk->table_name_number < WBM_GDB_FIELD_TABLE_MAX)) {
+        if (!(p_work->table_name_number < WBM_GDB_FIELD_TABLE_MAX)) {
             GFL_DebugAssertFail("", 0, "p_wk->table_name_num < WBM_GDB_FIELD_TABLE_MAX");
         }
-        if (p_wk->recordIdArg == -1) {
-            err = Gdb_GetMyRecords(WBM_GDB_TABLE_NAME, p_wk->tableNames, p_wk->table_name_number,
-                                   WifiBattleMatchNet_OnRecords, p_wk);
+        if (p_work->recordIdArg == -1) {
+            err = Gdb_GetMyRecords(WBM_GDB_TABLE_NAME, p_work->tableNames, p_work->table_name_number,
+                                   WifiBattleMatchNet_OnRecords, p_work);
         } else {
-            err = Gdb_GetSpecificRecords(WBM_GDB_TABLE_NAME, &p_wk->recordIdArg, 1, p_wk->tableNames,
-                                         p_wk->table_name_number, WifiBattleMatchNet_OnRecords, p_wk);
+            err = Gdb_GetSpecificRecords(WBM_GDB_TABLE_NAME, &p_work->recordIdArg, 1, p_work->tableNames,
+                                         p_work->table_name_number, WifiBattleMatchNet_OnRecords, p_work);
         }
         if (err != 0) {
-            WifiBattleMatchNet_SetGdbError(&p_wk->error, err, 3701);
-            WifiBattleMatchNet_EndGdb(p_wk);
+            WifiBattleMatchNet_SetGdbError(&p_work->error, err, 3701);
+            WifiBattleMatchNet_EndGdb(p_work);
             return WBM_NET_FAILED;
         }
-        p_wk->state = WBM_GDB_SEQUENCE_WAIT;
-        p_wk->timer = 0;
+        p_work->state = WBM_GDB_SEQUENCE_WAIT;
+        p_work->timer = 0;
         break;
     case WBM_GDB_SEQUENCE_WAIT:
-        if (p_wk->timer++ > 3600) {
-            WifiBattleMatchNet_SetTimeoutError(&p_wk->error, 1, 3714);
-            p_wk->state = WBM_GDB_SEQUENCE_CANCEL;
+        if (p_work->timer++ > 3600) {
+            WifiBattleMatchNet_SetTimeoutError(&p_work->error, 1, 3714);
+            p_work->state = WBM_GDB_SEQUENCE_CANCEL;
         } else {
             Gdb_Update();
             err = Gdb_GetState();
             if (err == GDB_STATE_OFF || err == WBM_GDB_STATE_ERROR) {
-                WifiBattleMatchNet_SetGdbSubError1(&p_wk->error, err, 3729);
-                p_wk->state = WBM_GDB_SEQUENCE_CANCEL;
+                WifiBattleMatchNet_SetGdbSubError1(&p_work->error, err, 3729);
+                p_work->state = WBM_GDB_SEQUENCE_CANCEL;
             } else if (err == GDB_STATE_IDLE) {
-                p_wk->state = WBM_GDB_SEQUENCE_RESULT;
+                p_work->state = WBM_GDB_SEQUENCE_RESULT;
             }
         }
         break;
     case WBM_GDB_SEQUENCE_RESULT:
         err = Gdb_GetResult();
         if (err == WBM_GDB_RESULT_PENDING) {
-            WifiBattleMatchNet_SetGdbSubError2(&p_wk->error, err, 3748);
-            p_wk->state = WBM_GDB_SEQUENCE_CANCEL;
+            WifiBattleMatchNet_SetGdbSubError2(&p_work->error, err, 3748);
+            p_work->state = WBM_GDB_SEQUENCE_CANCEL;
         } else if (err != WBM_GDB_RESULT_SUCCESS) {
-            WifiBattleMatchNet_SetGdbSubError2(&p_wk->error, err, 3754);
-            WifiBattleMatchNet_EndGdb(p_wk);
+            WifiBattleMatchNet_SetGdbSubError2(&p_work->error, err, 3754);
+            WifiBattleMatchNet_EndGdb(p_work);
             return WBM_NET_FAILED;
         } else {
-            p_wk->state = WBM_GDB_SEQUENCE_END;
+            p_work->state = WBM_GDB_SEQUENCE_END;
         }
         break;
     case WBM_GDB_SEQUENCE_END:
-        WifiBattleMatchNet_EndGdb(p_wk);
-        p_wk->state = WBM_GDB_SEQUENCE_DONE;
+        WifiBattleMatchNet_EndGdb(p_work);
+        p_work->state = WBM_GDB_SEQUENCE_DONE;
         break;
     case WBM_GDB_SEQUENCE_DONE:
         return WBM_NET_SUCCESS;
     case WBM_GDB_SEQUENCE_CANCEL:
         err = Gdb_Cancel();
         if (err == 0) {
-            p_wk->timer = 0;
-            p_wk->state = WBM_GDB_SEQUENCE_WAIT_CANCEL;
+            p_work->timer = 0;
+            p_work->state = WBM_GDB_SEQUENCE_WAIT_CANCEL;
         } else {
-            WifiBattleMatchNet_SetGdbError(&p_wk->error, err, 3785);
-            WifiBattleMatchNet_EndGdb(p_wk);
+            WifiBattleMatchNet_SetGdbError(&p_work->error, err, 3785);
+            WifiBattleMatchNet_EndGdb(p_work);
             return WBM_NET_FAILED;
         }
         break;
     case WBM_GDB_SEQUENCE_WAIT_CANCEL:
-        if (p_wk->timer++ > 3600) {
-            WifiBattleMatchNet_SetTimeoutError(&p_wk->error, 1, 3797);
-            WifiBattleMatchNet_EndGdb(p_wk);
+        if (p_work->timer++ > 3600) {
+            WifiBattleMatchNet_SetTimeoutError(&p_work->error, 1, 3797);
+            WifiBattleMatchNet_EndGdb(p_work);
             return WBM_NET_FAILED;
         }
         Gdb_Update();
         err = Gdb_GetState();
         if (err == GDB_STATE_OFF || err == WBM_GDB_STATE_ERROR) {
-            WifiBattleMatchNet_EndGdb(p_wk);
+            WifiBattleMatchNet_EndGdb(p_work);
             return WBM_NET_FAILED;
         } else if (err == GDB_STATE_IDLE) {
-            p_wk->state = WBM_GDB_SEQUENCE_FAILED;
+            p_work->state = WBM_GDB_SEQUENCE_FAILED;
         }
         break;
     case WBM_GDB_SEQUENCE_FAILED:
-        WifiBattleMatchNet_EndGdb(p_wk);
+        WifiBattleMatchNet_EndGdb(p_work);
         return WBM_NET_FAILED;
     }
     return WBM_NET_RUNNING;
 }
 
-static void WifiBattleMatchNet_EndGdb(WifiBattleMatchNet *p_wk) {
+static void WifiBattleMatchNet_EndGdb(WifiBattleMatchNet *p_work) {
     Gdb_Shutdown();
 }
 
-static void WifiBattleMatchNet_BuildProfileRecord(WifiBattleMatchNet *p_wk) {
-    PlayerInfo *info = GetGameDataPlayerInfo(p_wk->gameData);
+static void WifiBattleMatchNet_BuildProfileRecord(WifiBattleMatchNet *p_work) {
+    PlayerInfo *info = GetGameDataPlayerInfo(p_work->gameData);
 
-    p_wk->record[0].name = "MYSTATUS";
-    p_wk->record[0].type = GDB_FIELD_BINARY;
-    p_wk->record[0].value.binaryData.data = info;
-    p_wk->record[0].value.binaryData.size = 0x20;
-    WifiBattleMatchNet_GetLoginDate(p_wk->loginDate);
-    p_wk->record[1].name = "LAST_LOGIN_DATETIME";
-    p_wk->record[1].type = GDB_FIELD_BINARY;
-    p_wk->record[1].value.binaryData.data = p_wk->loginDate;
-    p_wk->record[1].value.binaryData.size = 6;
-    p_wk->record[2].name = "INITIAL_PROFILE_ID";
-    p_wk->record[2].type = GDB_FIELD_INT;
-    p_wk->record[2].value.intValue = p_wk->profileId;
-    p_wk->record[3].name = "NOW_PROFILE_ID";
-    p_wk->record[3].type = GDB_FIELD_INT;
-    p_wk->record[3].value.intValue = WifiBattleMatchNet_GetGSID(p_wk);
-    p_wk->table_name_number = 4;
+    p_work->record[0].name = "MYSTATUS";
+    p_work->record[0].type = GDB_FIELD_BINARY;
+    p_work->record[0].value.binaryData.data = info;
+    p_work->record[0].value.binaryData.size = 0x20;
+    WifiBattleMatchNet_GetLoginDate(p_work->loginDate);
+    p_work->record[1].name = "LAST_LOGIN_DATETIME";
+    p_work->record[1].type = GDB_FIELD_BINARY;
+    p_work->record[1].value.binaryData.data = p_work->loginDate;
+    p_work->record[1].value.binaryData.size = 6;
+    p_work->record[2].name = "INITIAL_PROFILE_ID";
+    p_work->record[2].type = GDB_FIELD_INT;
+    p_work->record[2].value.intValue = p_work->profileId;
+    p_work->record[3].name = "NOW_PROFILE_ID";
+    p_work->record[3].type = GDB_FIELD_INT;
+    p_work->record[3].value.intValue = WifiBattleMatchNet_GetGSID(p_work);
+    p_work->table_name_number = 4;
 }
 
 static void WifiBattleMatchNet_OnRecords(int recordNum, GdbField **records, void *work, int fieldNum) {
-    WifiBattleMatchNet *p_wk = work;
+    WifiBattleMatchNet *p_work = work;
     int i;
     int j;
 
-    p_wk->recordsFunction(recordNum, records, p_wk->recordOutput, p_wk->table_name_number);
-    if (p_wk->recordIdArg == -1) {
+    p_work->recordsFunction(recordNum, records, p_work->recordOutput, p_work->table_name_number);
+    if (p_work->recordIdArg == -1) {
         for (i = 0; i < recordNum; i++) {
-            for (j = 0; j < p_wk->table_name_number; j++) {
+            for (j = 0; j < p_work->table_name_number; j++) {
                 GdbField *field = &records[i][j];
 
                 if (_STD_CompareNString(field->name, "recordid") == 0) {
-                    p_wk->p_data->sake_recordID = field->value.intValue;
+                    p_work->p_data->sake_recordID = field->value.intValue;
                 }
             }
         }
@@ -2185,422 +2187,428 @@ static void WifiBattleMatchNet_ReadLastLogin(int recordNum, GdbField **records, 
     }
 }
 
-void WifiBattleMatchNet_StartWrite(WifiBattleMatchNet *p_wk, int kind, void *data) {
-    p_wk->state = WBM_GDB_SEQUENCE_STARTUP;
-    GFL_ASSERT(p_wk->p_data->sake_recordID != 0);
+void WifiBattleMatchNet_StartWrite(WifiBattleMatchNet *p_work, int kind, void *data) {
+    p_work->state = WBM_GDB_SEQUENCE_STARTUP;
+    // GFL_ASSERT written out: the game prints the names this code had before, for p_work (p_wk)
+    if (!(p_work->p_data->sake_recordID != 0)) {
+        GFL_DebugAssertFail("", 0, "p_wk->p_data->sake_recordID != 0");
+    }
     switch (kind) {
     case WBM_WRITE_WIFICUP:
-        p_wk->record[0].name = WifiBattleMatchNet_GetArenaFieldName(ARENA_ELO_RATING_1V1_WIFICUP);
-        p_wk->record[0].type = GDB_FIELD_INT;
-        p_wk->record[0].value.intValue = 1500;
-        p_wk->record[1].name = WifiBattleMatchNet_GetArenaFieldName(ARENA_CHEATS_WIFICUP_COUNTER);
-        p_wk->record[1].type = GDB_FIELD_INT;
-        p_wk->record[1].value.intValue = 0;
-        p_wk->record[2].name = WifiBattleMatchNet_GetArenaFieldName(ARENA_DISCONNECTS_WIFICUP_COUNTER);
-        p_wk->record[2].type = GDB_FIELD_INT;
-        p_wk->record[2].value.intValue = 0;
-        p_wk->record[3].name = WifiBattleMatchNet_GetArenaFieldName(ARENA_NUMBER_WIFICUP_LOSE);
-        p_wk->record[3].type = GDB_FIELD_INT;
-        p_wk->record[3].value.intValue = 0;
-        p_wk->record[4].name = WifiBattleMatchNet_GetArenaFieldName(ARENA_NUMBER_WIFICUP_WIN);
-        p_wk->record[4].type = GDB_FIELD_INT;
-        p_wk->record[4].value.intValue = 0;
-        p_wk->record[5].name = "WIFICUP_POKEMON_PARTY";
-        p_wk->record[5].type = GDB_FIELD_BINARY;
-        p_wk->record[5].value.binaryData.data = data;
-        p_wk->record[5].value.binaryData.size = 1332;
-        p_wk->table_name_number = 6;
+        p_work->record[0].name = WifiBattleMatchNet_GetArenaFieldName(ARENA_ELO_RATING_1V1_WIFICUP);
+        p_work->record[0].type = GDB_FIELD_INT;
+        p_work->record[0].value.intValue = 1500;
+        p_work->record[1].name = WifiBattleMatchNet_GetArenaFieldName(ARENA_CHEATS_WIFICUP_COUNTER);
+        p_work->record[1].type = GDB_FIELD_INT;
+        p_work->record[1].value.intValue = 0;
+        p_work->record[2].name = WifiBattleMatchNet_GetArenaFieldName(ARENA_DISCONNECTS_WIFICUP_COUNTER);
+        p_work->record[2].type = GDB_FIELD_INT;
+        p_work->record[2].value.intValue = 0;
+        p_work->record[3].name = WifiBattleMatchNet_GetArenaFieldName(ARENA_NUMBER_WIFICUP_LOSE);
+        p_work->record[3].type = GDB_FIELD_INT;
+        p_work->record[3].value.intValue = 0;
+        p_work->record[4].name = WifiBattleMatchNet_GetArenaFieldName(ARENA_NUMBER_WIFICUP_WIN);
+        p_work->record[4].type = GDB_FIELD_INT;
+        p_work->record[4].value.intValue = 0;
+        p_work->record[5].name = "WIFICUP_POKEMON_PARTY";
+        p_work->record[5].type = GDB_FIELD_BINARY;
+        p_work->record[5].value.binaryData.data = data;
+        p_work->record[5].value.binaryData.size = 1332;
+        p_work->table_name_number = 6;
         break;
     case WBM_WRITE_LAST_LOGIN:
-        WifiBattleMatchNet_GetLoginDate(p_wk->loginDate);
-        p_wk->table_name_number = 1;
-        p_wk->record[0].name = "LAST_LOGIN_DATETIME";
-        p_wk->record[0].type = GDB_FIELD_BINARY;
-        p_wk->record[0].value.binaryData.data = p_wk->loginDate;
-        p_wk->record[0].value.binaryData.size = 6;
+        WifiBattleMatchNet_GetLoginDate(p_work->loginDate);
+        p_work->table_name_number = 1;
+        p_work->record[0].name = "LAST_LOGIN_DATETIME";
+        p_work->record[0].type = GDB_FIELD_BINARY;
+        p_work->record[0].value.binaryData.data = p_work->loginDate;
+        p_work->record[0].value.binaryData.size = 6;
         break;
     case WBM_WRITE_PROFILE:
-        WifiBattleMatchNet_BuildProfileRecord(p_wk);
+        WifiBattleMatchNet_BuildProfileRecord(p_work);
         break;
     case WBM_WRITE_RECORD_DATA:
-        p_wk->recordData = *(WifiBattleMatchNetRecordData *)data;
-        p_wk->table_name_number = 2;
-        p_wk->record[0].name = sRecordDataTables[p_wk->recordData.slot];
-        p_wk->record[0].type = GDB_FIELD_BINARY;
-        p_wk->record[0].value.binaryData.data = p_wk->recordData.data;
-        p_wk->record[0].value.binaryData.size = 0x50;
-        p_wk->record[1].name = "RECORD_SAVE_IDX";
-        p_wk->record[1].type = GDB_FIELD_BYTE;
-        p_wk->record[1].value.byteValue = (p_wk->recordData.slot + 1) % 6;
+        p_work->recordData = *(WifiBattleMatchNetRecordData *)data;
+        p_work->table_name_number = 2;
+        p_work->record[0].name = sRecordDataTables[p_work->recordData.slot];
+        p_work->record[0].type = GDB_FIELD_BINARY;
+        p_work->record[0].value.binaryData.data = p_work->recordData.data;
+        p_work->record[0].value.binaryData.size = 0x50;
+        p_work->record[1].name = "RECORD_SAVE_IDX";
+        p_work->record[1].type = GDB_FIELD_BYTE;
+        p_work->record[1].value.byteValue = (p_work->recordData.slot + 1) % 6;
         break;
     }
 }
 
-u32 WifiBattleMatchNet_WriteMain(WifiBattleMatchNet *p_wk) {
+u32 WifiBattleMatchNet_WriteMain(WifiBattleMatchNet *p_work) {
     int err;
 
-    switch (p_wk->state) {
+    switch (p_work->state) {
     case WBM_GDB_SEQUENCE_STARTUP:
-        err = Gdb_Startup(WBM_GAMESPY_GAME_ID, p_wk->userData, 0);
+        err = Gdb_Startup(WBM_GAMESPY_GAME_ID, p_work->userData, 0);
         if (err != 0) {
-            WifiBattleMatchNet_SetGdbError(&p_wk->error, err, 4556);
-            WifiBattleMatchNet_EndGdb(p_wk);
+            WifiBattleMatchNet_SetGdbError(&p_work->error, err, 4556);
+            WifiBattleMatchNet_EndGdb(p_work);
             return WBM_NET_FAILED;
         }
-        p_wk->state = WBM_GDB_SEQUENCE_REQUEST;
+        p_work->state = WBM_GDB_SEQUENCE_REQUEST;
         break;
     case WBM_GDB_SEQUENCE_REQUEST:
         // GFL_ASSERT written out: the game prints the names this code had before, for table_name_number
         // (table_name_num)
-        if (!(p_wk->table_name_number < WBM_GDB_FIELD_TABLE_MAX)) {
+        if (!(p_work->table_name_number < WBM_GDB_FIELD_TABLE_MAX)) {
             GFL_DebugAssertFail("", 0, "p_wk->table_name_num < WBM_GDB_FIELD_TABLE_MAX");
         }
-        err = Gdb_UpdateRecord(WBM_GDB_TABLE_NAME, p_wk->p_data->sake_recordID, p_wk->record, p_wk->table_name_number);
+        err = Gdb_UpdateRecord(WBM_GDB_TABLE_NAME, p_work->p_data->sake_recordID, p_work->record,
+                               p_work->table_name_number);
         if (err != 0) {
-            WifiBattleMatchNet_SetGdbError(&p_wk->error, err, 4569);
-            WifiBattleMatchNet_EndGdb(p_wk);
+            WifiBattleMatchNet_SetGdbError(&p_work->error, err, 4569);
+            WifiBattleMatchNet_EndGdb(p_work);
             return WBM_NET_FAILED;
         }
-        p_wk->timer = 0;
-        p_wk->state = WBM_GDB_SEQUENCE_WAIT;
+        p_work->timer = 0;
+        p_work->state = WBM_GDB_SEQUENCE_WAIT;
         break;
     case WBM_GDB_SEQUENCE_WAIT:
-        if (p_wk->timer++ > 3600) {
-            WifiBattleMatchNet_SetTimeoutError(&p_wk->error, 1, 4582);
-            p_wk->state = WBM_GDB_SEQUENCE_CANCEL;
+        if (p_work->timer++ > 3600) {
+            WifiBattleMatchNet_SetTimeoutError(&p_work->error, 1, 4582);
+            p_work->state = WBM_GDB_SEQUENCE_CANCEL;
         } else {
             Gdb_Update();
             err = Gdb_GetState();
             if (err == GDB_STATE_OFF || err == WBM_GDB_STATE_ERROR) {
-                WifiBattleMatchNet_SetGdbSubError1(&p_wk->error, err, 4593);
-                p_wk->state = WBM_GDB_SEQUENCE_CANCEL;
+                WifiBattleMatchNet_SetGdbSubError1(&p_work->error, err, 4593);
+                p_work->state = WBM_GDB_SEQUENCE_CANCEL;
             } else if (err == GDB_STATE_IDLE) {
-                p_wk->state = WBM_GDB_SEQUENCE_RESULT;
+                p_work->state = WBM_GDB_SEQUENCE_RESULT;
             }
         }
         break;
     case WBM_GDB_SEQUENCE_RESULT:
         err = Gdb_GetResult();
         if (err == WBM_GDB_RESULT_PENDING) {
-            WifiBattleMatchNet_SetGdbSubError2(&p_wk->error, err, 4612);
-            p_wk->state = WBM_GDB_SEQUENCE_CANCEL;
+            WifiBattleMatchNet_SetGdbSubError2(&p_work->error, err, 4612);
+            p_work->state = WBM_GDB_SEQUENCE_CANCEL;
         } else if (err != WBM_GDB_RESULT_SUCCESS) {
-            WifiBattleMatchNet_EndGdb(p_wk);
-            WifiBattleMatchNet_SetGdbSubError2(&p_wk->error, err, 4619);
+            WifiBattleMatchNet_EndGdb(p_work);
+            WifiBattleMatchNet_SetGdbSubError2(&p_work->error, err, 4619);
             return WBM_NET_FAILED;
         } else {
-            p_wk->state = WBM_GDB_SEQUENCE_END;
+            p_work->state = WBM_GDB_SEQUENCE_END;
         }
         break;
     case WBM_GDB_SEQUENCE_END:
-        WifiBattleMatchNet_EndGdb(p_wk);
-        p_wk->state = WBM_GDB_SEQUENCE_DONE;
+        WifiBattleMatchNet_EndGdb(p_work);
+        p_work->state = WBM_GDB_SEQUENCE_DONE;
         // fall through
     case WBM_GDB_SEQUENCE_DONE:
         return WBM_NET_SUCCESS;
     case WBM_GDB_SEQUENCE_CANCEL:
         err = Gdb_Cancel();
         if (err == 0) {
-            p_wk->timer = 0;
-            p_wk->state = WBM_GDB_SEQUENCE_WAIT_CANCEL;
+            p_work->timer = 0;
+            p_work->state = WBM_GDB_SEQUENCE_WAIT_CANCEL;
         } else {
-            WifiBattleMatchNet_SetGdbError(&p_wk->error, err, 4649);
-            WifiBattleMatchNet_EndGdb(p_wk);
+            WifiBattleMatchNet_SetGdbError(&p_work->error, err, 4649);
+            WifiBattleMatchNet_EndGdb(p_work);
             return WBM_NET_FAILED;
         }
         break;
     case WBM_GDB_SEQUENCE_WAIT_CANCEL:
-        if (p_wk->timer++ > 3600) {
-            WifiBattleMatchNet_SetTimeoutError(&p_wk->error, 1, 4661);
-            WifiBattleMatchNet_EndGdb(p_wk);
+        if (p_work->timer++ > 3600) {
+            WifiBattleMatchNet_SetTimeoutError(&p_work->error, 1, 4661);
+            WifiBattleMatchNet_EndGdb(p_work);
             return WBM_NET_FAILED;
         }
         Gdb_Update();
         err = Gdb_GetState();
         if (err == GDB_STATE_OFF || err == WBM_GDB_STATE_ERROR) {
-            WifiBattleMatchNet_EndGdb(p_wk);
+            WifiBattleMatchNet_EndGdb(p_work);
             return WBM_NET_FAILED;
         } else if (err == GDB_STATE_IDLE) {
-            p_wk->state = WBM_GDB_SEQUENCE_FAILED;
+            p_work->state = WBM_GDB_SEQUENCE_FAILED;
         }
         break;
     case WBM_GDB_SEQUENCE_FAILED:
-        WifiBattleMatchNet_EndGdb(p_wk);
+        WifiBattleMatchNet_EndGdb(p_work);
         return WBM_NET_FAILED;
     }
     return WBM_NET_RUNNING;
 }
 
-void WifiBattleMatchNet_StartCreateRecord(WifiBattleMatchNet *p_wk) {
-    p_wk->state = WBM_CREATE_SEQUENCE_STARTUP;
-    WifiBattleMatchNet_BuildProfileRecord(p_wk);
+void WifiBattleMatchNet_StartCreateRecord(WifiBattleMatchNet *p_work) {
+    p_work->state = WBM_CREATE_SEQUENCE_STARTUP;
+    WifiBattleMatchNet_BuildProfileRecord(p_work);
 }
 
-u32 WifiBattleMatchNet_CreateRecordMain(WifiBattleMatchNet *p_wk) {
+u32 WifiBattleMatchNet_CreateRecordMain(WifiBattleMatchNet *p_work) {
     int err;
 
-    switch (p_wk->state) {
+    switch (p_work->state) {
     case WBM_CREATE_SEQUENCE_STARTUP:
-        err = Gdb_Startup(WBM_GAMESPY_GAME_ID, p_wk->userData, 0);
+        err = Gdb_Startup(WBM_GAMESPY_GAME_ID, p_work->userData, 0);
         if (err != 0) {
-            WifiBattleMatchNet_SetGdbError(&p_wk->error, err, 4736);
+            WifiBattleMatchNet_SetGdbError(&p_work->error, err, 4736);
             return WBM_NET_FAILED;
         }
-        p_wk->state = WBM_CREATE_SEQUENCE_REQUEST;
+        p_work->state = WBM_CREATE_SEQUENCE_REQUEST;
         break;
     case WBM_CREATE_SEQUENCE_REQUEST:
-        err = Gdb_CreateRecord(WBM_GDB_TABLE_NAME, p_wk->record, p_wk->table_name_number, &p_wk->p_data->sake_recordID);
+        err = Gdb_CreateRecord(WBM_GDB_TABLE_NAME, p_work->record, p_work->table_name_number,
+                               &p_work->p_data->sake_recordID);
         if (err != 0) {
-            WifiBattleMatchNet_SetGdbError(&p_wk->error, err, 4750);
+            WifiBattleMatchNet_SetGdbError(&p_work->error, err, 4750);
             return WBM_NET_FAILED;
         }
-        p_wk->timer = 0;
-        p_wk->state = WBM_CREATE_SEQUENCE_WAIT;
+        p_work->timer = 0;
+        p_work->state = WBM_CREATE_SEQUENCE_WAIT;
         break;
     case WBM_CREATE_SEQUENCE_WAIT:
-        if (p_wk->timer++ > 3600) {
-            WifiBattleMatchNet_SetTimeoutError(&p_wk->error, 1, 4762);
-            p_wk->state = WBM_CREATE_SEQUENCE_CANCEL;
+        if (p_work->timer++ > 3600) {
+            WifiBattleMatchNet_SetTimeoutError(&p_work->error, 1, 4762);
+            p_work->state = WBM_CREATE_SEQUENCE_CANCEL;
         } else {
             Gdb_Update();
             err = Gdb_GetState();
             if (err == GDB_STATE_OFF || err == WBM_GDB_STATE_ERROR) {
-                WifiBattleMatchNet_SetGdbSubError1(&p_wk->error, err, 4774);
-                p_wk->state = WBM_CREATE_SEQUENCE_CANCEL;
+                WifiBattleMatchNet_SetGdbSubError1(&p_work->error, err, 4774);
+                p_work->state = WBM_CREATE_SEQUENCE_CANCEL;
             } else if (err == GDB_STATE_IDLE) {
-                p_wk->state = WBM_CREATE_SEQUENCE_RESULT;
+                p_work->state = WBM_CREATE_SEQUENCE_RESULT;
             }
         }
         break;
     case WBM_CREATE_SEQUENCE_RESULT:
         err = Gdb_GetResult();
         if (err == WBM_GDB_RESULT_PENDING) {
-            WifiBattleMatchNet_SetGdbSubError2(&p_wk->error, err, 4794);
-            p_wk->state = WBM_CREATE_SEQUENCE_CANCEL;
+            WifiBattleMatchNet_SetGdbSubError2(&p_work->error, err, 4794);
+            p_work->state = WBM_CREATE_SEQUENCE_CANCEL;
         } else if (err != WBM_GDB_RESULT_SUCCESS) {
-            WifiBattleMatchNet_EndGdb(p_wk);
-            WifiBattleMatchNet_SetGdbSubError2(&p_wk->error, err, 4801);
+            WifiBattleMatchNet_EndGdb(p_work);
+            WifiBattleMatchNet_SetGdbSubError2(&p_work->error, err, 4801);
             return WBM_NET_FAILED;
         } else {
-            if (p_wk->p_data->sake_recordID == 0) {
-                WifiBattleMatchNet_SetTimeoutError(&p_wk->error, 2, 4807);
+            if (p_work->p_data->sake_recordID == 0) {
+                WifiBattleMatchNet_SetTimeoutError(&p_work->error, 2, 4807);
             }
-            WifiBattleMatchNet_EndGdb(p_wk);
+            WifiBattleMatchNet_EndGdb(p_work);
             return WBM_NET_SUCCESS;
         }
         break;
     case WBM_CREATE_SEQUENCE_CANCEL:
         err = Gdb_Cancel();
         if (err == 0) {
-            p_wk->timer = 0;
-            p_wk->state = WBM_CREATE_SEQUENCE_WAIT_CANCEL;
+            p_work->timer = 0;
+            p_work->state = WBM_CREATE_SEQUENCE_WAIT_CANCEL;
         } else {
-            WifiBattleMatchNet_SetGdbError(&p_wk->error, err, 4826);
-            WifiBattleMatchNet_EndGdb(p_wk);
+            WifiBattleMatchNet_SetGdbError(&p_work->error, err, 4826);
+            WifiBattleMatchNet_EndGdb(p_work);
             return WBM_NET_FAILED;
         }
         break;
     case WBM_CREATE_SEQUENCE_WAIT_CANCEL:
-        if (p_wk->timer++ > 3600) {
-            WifiBattleMatchNet_SetTimeoutError(&p_wk->error, 1, 4838);
-            WifiBattleMatchNet_EndGdb(p_wk);
+        if (p_work->timer++ > 3600) {
+            WifiBattleMatchNet_SetTimeoutError(&p_work->error, 1, 4838);
+            WifiBattleMatchNet_EndGdb(p_work);
             return WBM_NET_FAILED;
         }
         Gdb_Update();
         err = Gdb_GetState();
         if (err == GDB_STATE_OFF || err == WBM_GDB_STATE_ERROR) {
-            WifiBattleMatchNet_EndGdb(p_wk);
+            WifiBattleMatchNet_EndGdb(p_work);
             return WBM_NET_FAILED;
         } else if (err == GDB_STATE_IDLE) {
-            p_wk->state = WBM_CREATE_SEQUENCE_FAILED;
+            p_work->state = WBM_CREATE_SEQUENCE_FAILED;
         }
         break;
     case WBM_CREATE_SEQUENCE_FAILED:
-        WifiBattleMatchNet_EndGdb(p_wk);
+        WifiBattleMatchNet_EndGdb(p_work);
         return WBM_NET_FAILED;
     }
     return WBM_NET_RUNNING;
 }
 
-u32 WifiBattleMatchNet_GetRecordId(WifiBattleMatchNet *p_wk) {
-    return p_wk->p_data->sake_recordID;
+u32 WifiBattleMatchNet_GetRecordId(WifiBattleMatchNet *p_work) {
+    return p_work->p_data->sake_recordID;
 }
 
-BOOL WifiBattleMatchNet_SendPlayerInfo(WifiBattleMatchNet *p_wk, const WifiBattleMatchPlayer *data) {
+BOOL WifiBattleMatchNet_SendPlayerInfo(WifiBattleMatchNet *p_work, const WifiBattleMatchPlayer *data) {
     BOOL toServer = GFL_NetGetHandleNetId(NetHandle_GetOwn()) == 0;
     NetHandle *handle = NetHandle_GetOwn();
 
     return GFL_NetSendCommandToMachine(handle, toServer, WBM_NET_COMMAND_PLAYER_INFO,
-                                       PokeParty_GetSaveDataSize() + 0xd4, data, TRUE, TRUE, TRUE);
+                                       PokemonParty_GetSaveDataSize() + 0xd4, data, TRUE, TRUE, TRUE);
 }
 
-BOOL WifiBattleMatchNet_TakePlayerInfo(WifiBattleMatchNet *p_wk, void **out) {
-    u32 flag = p_wk->flagPlayerInfoReceived;
+BOOL WifiBattleMatchNet_TakePlayerInfo(WifiBattleMatchNet *p_work, void **out) {
+    u32 flag = p_work->flagPlayerInfoReceived;
 
     if (flag != 0) {
-        p_wk->flagPlayerInfoReceived = 0;
-        *out = p_wk->recvBuffer;
+        p_work->flagPlayerInfoReceived = 0;
+        *out = p_work->recvBuffer;
     }
     return flag;
 }
 
-BOOL WifiBattleMatchNet_SendParty(WifiBattleMatchNet *p_wk, PokeParty *party) {
+BOOL WifiBattleMatchNet_SendParty(WifiBattleMatchNet *p_work, PokeParty *party) {
     BOOL toServer = GFL_NetGetHandleNetId(NetHandle_GetOwn()) == 0;
     NetHandle *handle = NetHandle_GetOwn();
 
-    return GFL_NetSendCommandToMachine(handle, toServer, WBM_NET_COMMAND_PARTY, PokeParty_GetSaveDataSize(), party,
+    return GFL_NetSendCommandToMachine(handle, toServer, WBM_NET_COMMAND_PARTY, PokemonParty_GetSaveDataSize(), party,
                                        TRUE, TRUE, TRUE);
 }
 
-BOOL WifiBattleMatchNet_TakeParty(WifiBattleMatchNet *p_wk, PokeParty *party) {
-    u32 flag = p_wk->flagPartyReceived;
+BOOL WifiBattleMatchNet_TakeParty(WifiBattleMatchNet *p_work, PokeParty *party) {
+    u32 flag = p_work->flagPartyReceived;
 
     if (flag != 0) {
-        p_wk->flagPartyReceived = 0;
-        MI_CpuCopy8(p_wk->recvBuffer, party, PokeParty_GetSaveDataSize());
+        p_work->flagPartyReceived = 0;
+        MI_CpuCopy8(p_work->recvBuffer, party, PokemonParty_GetSaveDataSize());
     }
     return flag;
 }
 
-BOOL WifiBattleMatchNet_SendValidationErrors(WifiBattleMatchNet *p_wk, const u32 *data) {
+BOOL WifiBattleMatchNet_SendValidationErrors(WifiBattleMatchNet *p_work, const u32 *data) {
     BOOL toServer = GFL_NetGetHandleNetId(NetHandle_GetOwn()) == 0;
 
     return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), toServer, WBM_NET_COMMAND_VALIDATION_ERRORS, 4, data, TRUE,
                                        TRUE, TRUE);
 }
 
-BOOL WifiBattleMatchNet_TakeValidationErrors(WifiBattleMatchNet *p_wk, u32 *out) {
-    u32 flag = p_wk->validationErrorsReceived;
+BOOL WifiBattleMatchNet_TakeValidationErrors(WifiBattleMatchNet *p_work, u32 *out) {
+    u32 flag = p_work->validationErrorsReceived;
 
     if (flag != 0) {
-        p_wk->validationErrorsReceived = 0;
-        MI_CpuCopy8(p_wk->recvBuffer, out, 4);
+        p_work->validationErrorsReceived = 0;
+        MI_CpuCopy8(p_work->recvBuffer, out, 4);
     }
     return flag;
 }
 
-BOOL WifiBattleMatchNet_SendCommandCheckError(WifiBattleMatchNet *p_wk, const void *data) {
+BOOL WifiBattleMatchNet_SendCommandCheckError(WifiBattleMatchNet *p_work, const void *data) {
     return GFL_NetSendCommand(NetHandle_GetOwn(), WBM_NET_COMMAND_COMMAND_CHECK_ERROR, 4, data);
 }
 
-BOOL WifiBattleMatchNet_TakeCommandCheckError(WifiBattleMatchNet *p_wk, u32 *out) {
-    u32 flag = p_wk->commandCheckErrorReceived;
+BOOL WifiBattleMatchNet_TakeCommandCheckError(WifiBattleMatchNet *p_work, u32 *out) {
+    u32 flag = p_work->commandCheckErrorReceived;
 
     if (flag != 0) {
-        p_wk->commandCheckErrorReceived = 0;
-        *out = p_wk->receivedCommandCheckError;
+        p_work->commandCheckErrorReceived = 0;
+        *out = p_work->receivedCommandCheckError;
     }
     return flag;
 }
 
-void WifiBattleMatchNet_InitDownload(WifiBattleMatchNet *p_wk, s32 profileId) {
-    p_wk->state = WBM_DOWNLOAD_SEQUENCE_INIT;
-    p_wk->downloading = 0;
-    MI_CpuFill8(p_wk->downloadAttribute, 0, 10);
-    MI_CpuFill8(&p_wk->downloadFile, 0, sizeof(DWCNdFileInfo));
-    STD_TSPrintf(p_wk->downloadAttribute, "%d", profileId);
+void WifiBattleMatchNet_InitDownload(WifiBattleMatchNet *p_work, s32 profileId) {
+    p_work->state = WBM_DOWNLOAD_SEQUENCE_INIT;
+    p_work->downloading = 0;
+    MI_CpuFill8(p_work->downloadAttribute, 0, 10);
+    MI_CpuFill8(&p_work->downloadFile, 0, sizeof(DWCNdFileInfo));
+    STD_TSPrintf(p_work->downloadAttribute, "%d", profileId);
 }
 
-u32 WifiBattleMatchNet_DownloadMain(WifiBattleMatchNet *p_wk) {
-    switch (p_wk->state) {
+u32 WifiBattleMatchNet_DownloadMain(WifiBattleMatchNet *p_work) {
+    switch (p_work->state) {
     case WBM_DOWNLOAD_SEQUENCE_INIT:
         if (!DWC_NdInitAsync(WifiBattleMatchNet_OnDownload, "IRAO", "WX9x7Zh6J3aBC4zQ")) {
             return WBM_DOWNLOAD_ERROR;
         }
-        p_wk->downloading = TRUE;
-        WifiBattleMatchNet_StartDownloadWait(p_wk, WBM_DOWNLOAD_SEQUENCE_SET_ATTRIBUTE);
+        p_work->downloading = TRUE;
+        WifiBattleMatchNet_StartDownloadWait(p_work, WBM_DOWNLOAD_SEQUENCE_SET_ATTRIBUTE);
         break;
     case WBM_DOWNLOAD_SEQUENCE_SET_ATTRIBUTE:
-        if (!DWC_NdSetAttr("REGCARD_E", p_wk->downloadAttribute, "")) {
-            WifiBattleMatchNet_StartDownloadEnd(p_wk, WBM_DOWNLOAD_SEQUENCE_ERROR);
+        if (!DWC_NdSetAttr("REGCARD_E", p_work->downloadAttribute, "")) {
+            WifiBattleMatchNet_StartDownloadEnd(p_work, WBM_DOWNLOAD_SEQUENCE_ERROR);
         } else {
-            p_wk->state = WBM_DOWNLOAD_SEQUENCE_GET_FILE_LIST;
+            p_work->state = WBM_DOWNLOAD_SEQUENCE_GET_FILE_LIST;
         }
         break;
     case WBM_DOWNLOAD_SEQUENCE_GET_FILE_LIST:
-        if (!DWC_NdGetFileListAsync(&p_wk->downloadFile, 0, 1)) {
-            WifiBattleMatchNet_StartDownloadEnd(p_wk, WBM_DOWNLOAD_SEQUENCE_ERROR);
+        if (!DWC_NdGetFileListAsync(&p_work->downloadFile, 0, 1)) {
+            WifiBattleMatchNet_StartDownloadEnd(p_work, WBM_DOWNLOAD_SEQUENCE_ERROR);
         } else {
-            WifiBattleMatchNet_StartDownloadWait(p_wk, WBM_DOWNLOAD_SEQUENCE_GET_FILE);
+            WifiBattleMatchNet_StartDownloadWait(p_work, WBM_DOWNLOAD_SEQUENCE_GET_FILE);
         }
         break;
     case WBM_DOWNLOAD_SEQUENCE_GET_FILE:
-        if (!WifiBattleMatchNet_IsAllZero((const u32 *)&p_wk->downloadFile, sizeof(DWCNdFileInfo))) {
-            if (!DWC_NdGetFileAsync(&p_wk->downloadFile, (char *)&p_wk->downloadBuffer, sizeof(p_wk->downloadBuffer))) {
-                WifiBattleMatchNet_StartDownloadEnd(p_wk, WBM_DOWNLOAD_SEQUENCE_ERROR);
+        if (!WifiBattleMatchNet_IsAllZero((const u32 *)&p_work->downloadFile, sizeof(DWCNdFileInfo))) {
+            if (!DWC_NdGetFileAsync(&p_work->downloadFile, (char *)&p_work->downloadBuffer,
+                                    sizeof(p_work->downloadBuffer))) {
+                WifiBattleMatchNet_StartDownloadEnd(p_work, WBM_DOWNLOAD_SEQUENCE_ERROR);
             } else {
                 sDownload.done = 0;
                 sDownload.code = 0;
-                p_wk->state = WBM_DOWNLOAD_SEQUENCE_RECEIVE;
+                p_work->state = WBM_DOWNLOAD_SEQUENCE_RECEIVE;
             }
         } else if (!DWC_NdCleanupAsync()) {
-            p_wk->downloading = FALSE;
+            p_work->downloading = FALSE;
             return WBM_DOWNLOAD_NO_FILE;
         } else {
-            WifiBattleMatchNet_StartDownloadWait(p_wk, WBM_DOWNLOAD_SEQUENCE_NO_FILE);
+            WifiBattleMatchNet_StartDownloadWait(p_work, WBM_DOWNLOAD_SEQUENCE_NO_FILE);
         }
         break;
     case WBM_DOWNLOAD_SEQUENCE_RECEIVE:
         NdReportResults();
-        if (p_wk->timer++ > 7200) {
+        if (p_work->timer++ > 7200) {
             NetState_RecordError(0, 0, 0, 0x3f7);
-            WifiBattleMatchNet_StartDownloadCancel(p_wk, WBM_DOWNLOAD_SEQUENCE_ERROR);
+            WifiBattleMatchNet_StartDownloadCancel(p_work, WBM_DOWNLOAD_SEQUENCE_ERROR);
         }
         if (sDownload.done == 0) {
-            if (DWC_NdGetProgress(&p_wk->downloadReceived, &p_wk->downloadSize) == 1) {
-                u32 percent = p_wk->downloadReceived * 100 / p_wk->downloadSize;
+            if (DWC_NdGetProgress(&p_work->downloadReceived, &p_work->downloadSize) == 1) {
+                u32 percent = p_work->downloadReceived * 100 / p_work->downloadSize;
 
-                if (p_wk->downloadPercent != percent) {
-                    p_wk->downloadPercent = percent;
+                if (p_work->downloadPercent != percent) {
+                    p_work->downloadPercent = percent;
                 }
             }
         } else if (sDownload.code != 0) {
             if (sDownload.code == DWC_ND_ERROR_FATAL) {
                 GFL_NetErrAbort();
             } else {
-                WifiBattleMatchNet_StartDownloadEnd(p_wk, WBM_DOWNLOAD_SEQUENCE_ERROR);
+                WifiBattleMatchNet_StartDownloadEnd(p_work, WBM_DOWNLOAD_SEQUENCE_ERROR);
             }
         } else {
             if (!DWC_NdCleanupAsync()) {
-                p_wk->downloading = FALSE;
+                p_work->downloading = FALSE;
                 return WBM_DOWNLOAD_ERROR;
             }
-            WifiBattleMatchNet_StartDownloadWait(p_wk, WBM_DOWNLOAD_SEQUENCE_RECEIVED);
+            WifiBattleMatchNet_StartDownloadWait(p_work, WBM_DOWNLOAD_SEQUENCE_RECEIVED);
         }
         break;
     case WBM_DOWNLOAD_SEQUENCE_RECEIVED:
-        p_wk->state = WBM_DOWNLOAD_SEQUENCE_CHECK;
+        p_work->state = WBM_DOWNLOAD_SEQUENCE_CHECK;
         break;
     case WBM_DOWNLOAD_SEQUENCE_CHECK:
-        if (TournamentEntry_CheckCRC(&p_wk->downloadBuffer)) {
-            p_wk->downloading = FALSE;
+        if (TournamentEntry_CheckCRC(&p_work->downloadBuffer)) {
+            p_work->downloading = FALSE;
             return WBM_DOWNLOAD_SUCCESS;
         }
-        p_wk->downloading = FALSE;
+        p_work->downloading = FALSE;
         return WBM_DOWNLOAD_NO_FILE;
     case WBM_DOWNLOAD_SEQUENCE_NO_FILE:
-        p_wk->downloading = FALSE;
+        p_work->downloading = FALSE;
         return WBM_DOWNLOAD_NO_FILE;
     case WBM_DOWNLOAD_SEQUENCE_ERROR:
-        p_wk->downloading = FALSE;
+        p_work->downloading = FALSE;
         return WBM_DOWNLOAD_ERROR;
     case WBM_DOWNLOAD_SEQUENCE_WAIT:
         NdReportResults();
-        if (p_wk->timer++ > 7200) {
+        if (p_work->timer++ > 7200) {
             NetState_RecordError(0, 0, 0, 0x3f7);
-            WifiBattleMatchNet_StartDownloadCancel(p_wk, WBM_DOWNLOAD_SEQUENCE_ERROR);
+            WifiBattleMatchNet_StartDownloadCancel(p_work, WBM_DOWNLOAD_SEQUENCE_ERROR);
         }
         if (sDownload.code != 0) {
             if (sDownload.code == DWC_ND_ERROR_FATAL) {
                 GFL_NetErrAbort();
             } else {
-                WifiBattleMatchNet_StartDownloadEnd(p_wk, WBM_DOWNLOAD_SEQUENCE_ERROR);
+                WifiBattleMatchNet_StartDownloadEnd(p_work, WBM_DOWNLOAD_SEQUENCE_ERROR);
             }
         }
         if (sDownload.done != 0) {
             sDownload.done = 0;
             if (sDownload.code == 0) {
-                p_wk->state = p_wk->resumeState;
+                p_work->state = p_work->resumeState;
             }
         }
         break;
@@ -2608,14 +2616,14 @@ u32 WifiBattleMatchNet_DownloadMain(WifiBattleMatchNet *p_wk) {
         NdReportResults();
         if (sDownload.done2 != 0) {
             sDownload.done2 = 0;
-            p_wk->state = p_wk->resumeState;
+            p_work->state = p_work->resumeState;
         }
         break;
     case WBM_DOWNLOAD_SEQUENCE_WAIT_CANCEL:
         NdReportResults();
         if (sDownload.done != 0) {
             sDownload.done = 0;
-            WifiBattleMatchNet_StartDownloadEnd(p_wk, p_wk->resumeState);
+            WifiBattleMatchNet_StartDownloadEnd(p_work, p_work->resumeState);
         }
         break;
     }
@@ -2634,23 +2642,23 @@ static BOOL WifiBattleMatchNet_IsAllZero(const u32 *data, u32 size) {
 }
 
 static void WifiBattleMatchNet_OnDwcError(void *work, int code, int type, int error) {
-    WifiBattleMatchNet *p_wk = work;
+    WifiBattleMatchNet *p_work = work;
 
     if (type == DWC_ETYPE_SHUTDOWN_FM || type == DWC_ETYPE_DISCONNECT) {
-        if (p_wk->p_nhttp != NULL) {
-            NHttpRap_EndRequest(p_wk->p_nhttp);
-            NHttpRap_Destroy(p_wk->p_nhttp);
-            p_wk->p_nhttp = NULL;
+        if (p_work->p_nhttp != NULL) {
+            NHttpRap_EndRequest(p_work->p_nhttp);
+            NHttpRap_Destroy(p_work->p_nhttp);
+            p_work->p_nhttp = NULL;
         }
-        WifiBattleMatchNet_EndRequests(p_wk);
+        WifiBattleMatchNet_EndRequests(p_work);
     }
 }
 
 static u32 WifiBattleMatchNet_OnDwcEvent(void *work, int code, int type, int error) {
-    WifiBattleMatchNet *p_wk = work;
+    WifiBattleMatchNet *p_work = work;
 
     if (type == DWC_ETYPE_SHUTDOWN_FM || type == DWC_ETYPE_DISCONNECT) {
-        return p_wk->downloading;
+        return p_work->downloading;
     }
     return 0;
 }
@@ -2684,35 +2692,35 @@ static u32 WifiBattleMatchNet_GetHttpResultMessage(u32 result) {
     }
 }
 
-void WifiBattleMatchNet_GetDownload(WifiBattleMatchNet *p_wk, TournamentEntry *dest) {
-    MI_CpuCopy8(&p_wk->downloadBuffer, dest, sizeof(p_wk->downloadBuffer));
+void WifiBattleMatchNet_GetDownload(WifiBattleMatchNet *p_work, TournamentEntry *dest) {
+    MI_CpuCopy8(&p_work->downloadBuffer, dest, sizeof(p_work->downloadBuffer));
 }
 
-static void WifiBattleMatchNet_StartDownloadWait(WifiBattleMatchNet *p_wk, u32 nextState) {
+static void WifiBattleMatchNet_StartDownloadWait(WifiBattleMatchNet *p_work, u32 nextState) {
     sDownload.done = 0;
     sDownload.code = 0;
-    p_wk->resumeState = nextState;
-    p_wk->state = WBM_DOWNLOAD_SEQUENCE_WAIT;
-    p_wk->timer = 0;
+    p_work->resumeState = nextState;
+    p_work->state = WBM_DOWNLOAD_SEQUENCE_WAIT;
+    p_work->timer = 0;
 }
 
-static void WifiBattleMatchNet_StartDownloadEnd(WifiBattleMatchNet *p_wk, u32 nextState) {
+static void WifiBattleMatchNet_StartDownloadEnd(WifiBattleMatchNet *p_work, u32 nextState) {
     sDownload.done = 0;
     sDownload.code = 0;
-    p_wk->resumeState = nextState;
-    p_wk->state = WBM_DOWNLOAD_SEQUENCE_WAIT_CLEANUP;
+    p_work->resumeState = nextState;
+    p_work->state = WBM_DOWNLOAD_SEQUENCE_WAIT_CLEANUP;
     if (!DWC_NdCleanupAsync()) {
-        p_wk->resumeState = nextState;
+        p_work->resumeState = nextState;
     }
 }
 
-static void WifiBattleMatchNet_StartDownloadCancel(WifiBattleMatchNet *p_wk, u32 nextState) {
+static void WifiBattleMatchNet_StartDownloadCancel(WifiBattleMatchNet *p_work, u32 nextState) {
     sDownload.done = 0;
     sDownload.code = 0;
-    p_wk->resumeState = nextState;
-    p_wk->state = WBM_DOWNLOAD_SEQUENCE_WAIT_CANCEL;
+    p_work->resumeState = nextState;
+    p_work->state = WBM_DOWNLOAD_SEQUENCE_WAIT_CANCEL;
     if (!DWC_NdCancelAsync()) {
-        p_wk->resumeState = nextState;
+        p_work->resumeState = nextState;
     }
 }
 
@@ -2736,155 +2744,161 @@ static void WifiBattleMatchNet_OnDownload(DWCNdCallbackReason reason, DWCNdError
     sDownload.done2 = 1;
 }
 
-void WifiBattleMatchNet_StartAccountRequest(WifiBattleMatchNet *p_wk, HeapID heapId) {
-    GFL_ASSERT(p_wk->p_nhttp == NULL);
-    p_wk->state = WBM_ACCOUNT_SEQUENCE_SEND;
-    p_wk->p_nhttp =
-        NHttpRap_Create(heapId, PlayerInfo_GetProfileId(GetGameDataPlayerInfo(p_wk->gameData)), p_wk->loginBuffer);
+void WifiBattleMatchNet_StartAccountRequest(WifiBattleMatchNet *p_work, HeapID heapId) {
+    // GFL_ASSERT written out: the game prints the names this code had before, for p_work (p_wk)
+    if (!(p_work->p_nhttp == NULL)) {
+        GFL_DebugAssertFail("", 0, "p_wk->p_nhttp == NULL");
+    }
+    p_work->state = WBM_ACCOUNT_SEQUENCE_SEND;
+    p_work->p_nhttp =
+        NHttpRap_Create(heapId, PlayerInfo_GetProfileId(GetGameDataPlayerInfo(p_work->gameData)), p_work->loginBuffer);
 }
 
-u32 WifiBattleMatchNet_AccountRequestMain(WifiBattleMatchNet *p_wk) {
-    NHttpRap *p_nhttp = p_wk->p_nhttp;
+u32 WifiBattleMatchNet_AccountRequestMain(WifiBattleMatchNet *p_work) {
+    NHttpRap *p_nhttp = p_work->p_nhttp;
 
     if (p_nhttp == NULL) {
         return WBM_NET_FAILED;
     }
-    switch (p_wk->state) {
+    switch (p_work->state) {
     case WBM_ACCOUNT_SEQUENCE_SEND:
         if (NHttpRap_SendRequest(NHTTP_RAP_REQUEST_WORLDBATTLE_DOWNLOAD, p_nhttp)) {
-            p_wk->state = WBM_ACCOUNT_SEQUENCE_START;
+            p_work->state = WBM_ACCOUNT_SEQUENCE_START;
         }
         break;
     case WBM_ACCOUNT_SEQUENCE_START:
         if (NHttpRap_StartRequest(p_nhttp) == 0) {
-            p_wk->state = WBM_ACCOUNT_SEQUENCE_POLL;
+            p_work->state = WBM_ACCOUNT_SEQUENCE_POLL;
         } else {
-            if (p_wk->p_nhttp != NULL) {
-                NHttpRap_Destroy(p_wk->p_nhttp);
-                p_wk->p_nhttp = NULL;
+            if (p_work->p_nhttp != NULL) {
+                NHttpRap_Destroy(p_work->p_nhttp);
+                p_work->p_nhttp = NULL;
             }
             return WBM_NET_FAILED;
         }
         break;
     case WBM_ACCOUNT_SEQUENCE_POLL: {
         int status = NHttpRap_GetStatus(p_nhttp);
-        int result = NHttpRap_Poll(p_wk->p_nhttp);
+        int result = NHttpRap_Poll(p_work->p_nhttp);
 
         if (result == 0) {
-            WifiBattleMatchNetAnswer *answer = NHttpRap_GetAnswer(p_wk->p_nhttp);
+            WifiBattleMatchNetAnswer *answer = NHttpRap_GetAnswer(p_work->p_nhttp);
 
             switch (status) {
             case WBM_HTTP_STATUS_SERVICE_UNAVAILABLE:
-                p_wk->state = WBM_ACCOUNT_SEQUENCE_SERVER_ERROR;
+                p_work->state = WBM_ACCOUNT_SEQUENCE_SERVER_ERROR;
                 GFL_NetErrRecordWifi(WifiError_Text_ServerExperiencingHighTraffic);
                 return WBM_NET_RUNNING;
             case WBM_HTTP_STATUS_BAD_GATEWAY:
-                p_wk->state = WBM_ACCOUNT_SEQUENCE_SERVER_ERROR;
+                p_work->state = WBM_ACCOUNT_SEQUENCE_SERVER_ERROR;
                 GFL_NetErrRecordWifi(WifiError_Text_ServerUndergoingMaintenanceCan);
                 return WBM_NET_RUNNING;
             }
-            p_wk->httpValues = answer->values;
+            p_work->httpValues = answer->values;
             if (answer->result == WBM_HTTP_RESULT_OK) {
-                p_wk->state = WBM_ACCOUNT_SEQUENCE_SUCCESS;
+                p_work->state = WBM_ACCOUNT_SEQUENCE_SUCCESS;
             } else {
                 GFL_NetErrRecordWifi(WifiBattleMatchNet_GetHttpResultMessage(answer->result));
-                p_wk->state = WBM_ACCOUNT_SEQUENCE_SERVER_ERROR;
+                p_work->state = WBM_ACCOUNT_SEQUENCE_SERVER_ERROR;
             }
         } else if (result != NHTTP_STATUS_RUNNING) {
-            if (p_wk->p_nhttp != NULL) {
-                NHttpRap_Destroy(p_wk->p_nhttp);
-                p_wk->p_nhttp = NULL;
+            if (p_work->p_nhttp != NULL) {
+                NHttpRap_Destroy(p_work->p_nhttp);
+                p_work->p_nhttp = NULL;
             }
             return WBM_NET_FAILED;
         }
         break;
     }
     case WBM_ACCOUNT_SEQUENCE_SERVER_ERROR:
-        MI_CpuFill8(&p_wk->httpValues, 0, sizeof(p_wk->httpValues));
-        if (p_wk->p_nhttp != NULL) {
-            NHttpRap_EndRequest(p_wk->p_nhttp);
-            NHttpRap_Destroy(p_wk->p_nhttp);
-            p_wk->p_nhttp = NULL;
+        MI_CpuFill8(&p_work->httpValues, 0, sizeof(p_work->httpValues));
+        if (p_work->p_nhttp != NULL) {
+            NHttpRap_EndRequest(p_work->p_nhttp);
+            NHttpRap_Destroy(p_work->p_nhttp);
+            p_work->p_nhttp = NULL;
         }
         return WBM_NET_SERVER_ERROR;
     case WBM_ACCOUNT_SEQUENCE_SUCCESS:
         if (p_nhttp != NULL) {
             NHttpRap_Destroy(p_nhttp);
-            p_wk->p_nhttp = NULL;
+            p_work->p_nhttp = NULL;
         }
         return WBM_NET_SUCCESS;
     }
     return WBM_NET_RUNNING;
 }
 
-void WifiBattleMatchNet_GetAccountValues(WifiBattleMatchNet *p_wk, void *out) {
+void WifiBattleMatchNet_GetAccountValues(WifiBattleMatchNet *p_work, void *out) {
     WifiBattleMatchNetValues *values = out;
 
-    *values = p_wk->httpValues;
+    *values = p_work->httpValues;
 }
 
-void WifiBattleMatchNet_StartPostRequest(WifiBattleMatchNet *p_wk, const void *in, HeapID heapId) {
+void WifiBattleMatchNet_StartPostRequest(WifiBattleMatchNet *p_work, const void *in, HeapID heapId) {
     const WifiBattleMatchNetValues *values = in;
 
-    GFL_ASSERT(p_wk->p_nhttp == NULL);
-    p_wk->p_nhttp =
-        NHttpRap_Create(heapId, PlayerInfo_GetProfileId(GetGameDataPlayerInfo(p_wk->gameData)), p_wk->loginBuffer);
-    p_wk->postData = *values;
-    p_wk->state = WBM_POST_SEQUENCE_SEND;
+    // GFL_ASSERT written out: the game prints the names this code had before, for p_work (p_wk)
+    if (!(p_work->p_nhttp == NULL)) {
+        GFL_DebugAssertFail("", 0, "p_wk->p_nhttp == NULL");
+    }
+    p_work->p_nhttp =
+        NHttpRap_Create(heapId, PlayerInfo_GetProfileId(GetGameDataPlayerInfo(p_work->gameData)), p_work->loginBuffer);
+    p_work->postData = *values;
+    p_work->state = WBM_POST_SEQUENCE_SEND;
 }
 
-u32 WifiBattleMatchNet_PostRequestMain(WifiBattleMatchNet *p_wk) {
-    NHttpRap *p_nhttp = p_wk->p_nhttp;
+u32 WifiBattleMatchNet_PostRequestMain(WifiBattleMatchNet *p_work) {
+    NHttpRap *p_nhttp = p_work->p_nhttp;
 
     if (p_nhttp == NULL) {
         return WBM_NET_FAILED;
     }
-    switch (p_wk->state) {
+    switch (p_work->state) {
     case WBM_POST_SEQUENCE_SEND:
         if (NHttpRap_SendRequest(NHTTP_RAP_REQUEST_WORLDBATTLE_UPLOAD, p_nhttp)) {
-            NHTTPSetPostDataRaw(NHttpRap_GetConnection(p_wk->p_nhttp), &p_wk->postData, sizeof(p_wk->postData));
-            p_wk->state = WBM_POST_SEQUENCE_START;
+            NHTTPSetPostDataRaw(NHttpRap_GetConnection(p_work->p_nhttp), &p_work->postData, sizeof(p_work->postData));
+            p_work->state = WBM_POST_SEQUENCE_START;
         }
         break;
     case WBM_POST_SEQUENCE_START:
         if (NHttpRap_StartRequest(p_nhttp) == 0) {
-            p_wk->state = WBM_POST_SEQUENCE_POLL;
+            p_work->state = WBM_POST_SEQUENCE_POLL;
         } else {
-            if (p_wk->p_nhttp != NULL) {
-                NHttpRap_Destroy(p_wk->p_nhttp);
-                p_wk->p_nhttp = NULL;
+            if (p_work->p_nhttp != NULL) {
+                NHttpRap_Destroy(p_work->p_nhttp);
+                p_work->p_nhttp = NULL;
             }
             return WBM_NET_FAILED;
         }
         break;
     case WBM_POST_SEQUENCE_POLL: {
         int status = NHttpRap_GetStatus(p_nhttp);
-        int result = NHttpRap_Poll(p_wk->p_nhttp);
+        int result = NHttpRap_Poll(p_work->p_nhttp);
 
         if (result == 0) {
-            WifiBattleMatchNetAnswer *answer = NHttpRap_GetAnswer(p_wk->p_nhttp);
+            WifiBattleMatchNetAnswer *answer = NHttpRap_GetAnswer(p_work->p_nhttp);
 
             switch (status) {
             case WBM_HTTP_STATUS_SERVICE_UNAVAILABLE:
-                p_wk->state = WBM_POST_SEQUENCE_SERVER_ERROR;
+                p_work->state = WBM_POST_SEQUENCE_SERVER_ERROR;
                 GFL_NetErrRecordWifi(WifiError_Text_ServerExperiencingHighTraffic);
                 return WBM_NET_RUNNING;
             case WBM_HTTP_STATUS_BAD_GATEWAY:
-                p_wk->state = WBM_POST_SEQUENCE_SERVER_ERROR;
+                p_work->state = WBM_POST_SEQUENCE_SERVER_ERROR;
                 GFL_NetErrRecordWifi(WifiError_Text_ServerUndergoingMaintenanceCan);
                 return WBM_NET_RUNNING;
             }
             if (answer->result == WBM_HTTP_RESULT_OK) {
-                p_wk->state = WBM_POST_SEQUENCE_SUCCESS;
+                p_work->state = WBM_POST_SEQUENCE_SUCCESS;
             } else {
                 GFL_NetErrRecordWifi(WifiBattleMatchNet_GetHttpResultMessage(answer->result));
-                p_wk->state = WBM_POST_SEQUENCE_SERVER_ERROR;
+                p_work->state = WBM_POST_SEQUENCE_SERVER_ERROR;
             }
         } else if (result != NHTTP_STATUS_RUNNING) {
-            WifiBattleMatchNet_SetHttpError(&p_wk->error, result, 5899);
-            if (p_wk->p_nhttp != NULL) {
-                NHttpRap_Destroy(p_wk->p_nhttp);
-                p_wk->p_nhttp = NULL;
+            WifiBattleMatchNet_SetHttpError(&p_work->error, result, 5899);
+            if (p_work->p_nhttp != NULL) {
+                NHttpRap_Destroy(p_work->p_nhttp);
+                p_work->p_nhttp = NULL;
             }
             return WBM_NET_FAILED;
         }
@@ -2893,188 +2907,189 @@ u32 WifiBattleMatchNet_PostRequestMain(WifiBattleMatchNet *p_wk) {
     case WBM_POST_SEQUENCE_SERVER_ERROR:
         if (p_nhttp != NULL) {
             NHttpRap_EndRequest(p_nhttp);
-            NHttpRap_Destroy(p_wk->p_nhttp);
-            p_wk->p_nhttp = NULL;
+            NHttpRap_Destroy(p_work->p_nhttp);
+            p_work->p_nhttp = NULL;
         }
         return WBM_NET_SERVER_ERROR;
     case WBM_POST_SEQUENCE_SUCCESS:
         if (p_nhttp != NULL) {
             NHttpRap_Destroy(p_nhttp);
-            p_wk->p_nhttp = NULL;
+            p_work->p_nhttp = NULL;
         }
         return WBM_NET_SUCCESS;
     }
     return WBM_NET_RUNNING;
 }
 
-void WifiBattleMatchNet_StartNameCheck(WifiBattleMatchNet *p_wk, PlayerInfo *info, u16 heapId) {
+void WifiBattleMatchNet_StartNameCheck(WifiBattleMatchNet *p_work, PlayerInfo *info, u16 heapId) {
     StrBuf *name;
     const u16 *chars;
     u32 i;
 
-    p_wk->namePlayerInfo = info;
-    name = copyTrainerNameToNewStrbuf(info->name, p_wk->msgHeapId);
-    MI_CpuFill8(&p_wk->nameCheck, 0, sizeof(p_wk->nameCheck));
-    p_wk->nameCheck.heapId = heapId;
-    chars = GFL_StrBufGetStringPtr(name);
-    for (i = 0; i < GFL_StrBufGetCharCount(name) + 1; i++) {
-        if (chars[i] == GFL_StrBufGetTerminator()) {
-            p_wk->nameCheck.name[i] = 0;
+    p_work->namePlayerInfo = info;
+    name = copyTrainerNameToNewStringBuffer(info->name, p_work->messageHeapId);
+    MI_CpuFill8(&p_work->nameCheck, 0, sizeof(p_work->nameCheck));
+    p_work->nameCheck.heapId = heapId;
+    chars = GFL_StringBufGetStringPtr(name);
+    for (i = 0; i < GFL_StringBufGetCharCount(name) + 1; i++) {
+        if (chars[i] == GFL_StringBufGetTerminator()) {
+            p_work->nameCheck.name[i] = 0;
         } else {
-            p_wk->nameCheck.name[i] = chars[i];
+            p_work->nameCheck.name[i] = chars[i];
         }
     }
-    p_wk->nameCheck.words = p_wk->nameCheck.name;
-    p_wk->nameCheck.badWordCount = 0;
-    DWC_CheckProfanityExAsync(&p_wk->nameCheck.words, 1, NULL, 0, &p_wk->nameCheck.result,
-                              &p_wk->nameCheck.badWordCount, 0x80);
-    GFL_StrBufFree(name);
+    p_work->nameCheck.words = p_work->nameCheck.name;
+    p_work->nameCheck.badWordCount = 0;
+    DWC_CheckProfanityExAsync(&p_work->nameCheck.words, 1, NULL, 0, &p_work->nameCheck.result,
+                              &p_work->nameCheck.badWordCount, 0x80);
+    GFL_StringBufFree(name);
 }
 
-BOOL WifiBattleMatchNet_NameCheckMain(WifiBattleMatchNet *p_wk, u32 *out) {
+BOOL WifiBattleMatchNet_NameCheckMain(WifiBattleMatchNet *p_work, u32 *out) {
     BOOL done = DWC_CheckProfanityProcess() == DWC_PROF_STATE_SUCCESS;
 
     if (done) {
-        *out = p_wk->nameCheck.badWordCount > 0;
+        *out = p_work->nameCheck.badWordCount > 0;
     }
     if (done == 1 && *out == 1) {
-        MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, p_wk->msgHeapId);
-        StrBuf *name = GFL_MsgDataLoadStrbufNew(msgData, WBM_DEFAULT_NAME);
+        MsgData *msgData =
+            GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, p_work->messageHeapId);
+        StrBuf *name = GFL_MessageDataLoadStringBufferNew(msgData, WBM_DEFAULT_NAME);
 
-        GFL_MsgDataFree(msgData);
-        copyTrainerNameFromStrbuf(p_wk->namePlayerInfo, name);
-        GFL_StrBufFree(name);
+        GFL_MessageDataFree(msgData);
+        copyTrainerNameFromStringBuffer(p_work->namePlayerInfo, name);
+        GFL_StringBufFree(name);
     }
     return done;
 }
 
-void WifiBattleMatchNet_StartPokemonCheck(WifiBattleMatchNet *p_wk, void *data, int kind) {
-    p_wk->state = WBM_CHECK_SEQUENCE_SEND;
-    p_wk->p_nhttp = NHttpRap_Create(p_wk->msgHeapId, PlayerInfo_GetProfileId(GetGameDataPlayerInfo(p_wk->gameData)),
-                                    p_wk->loginBuffer);
+void WifiBattleMatchNet_StartPokemonCheck(WifiBattleMatchNet *p_work, void *data, int kind) {
+    p_work->state = WBM_CHECK_SEQUENCE_SEND;
+    p_work->p_nhttp = NHttpRap_Create(
+        p_work->messageHeapId, PlayerInfo_GetProfileId(GetGameDataPlayerInfo(p_work->gameData)), p_work->loginBuffer);
     switch (kind) {
     case WBM_POKEMON_CHECK_ONE:
-        NHttpRap_BeginPost(p_wk->p_nhttp, p_wk->msgHeapId, PokeParty_GetPkmRawSize(), 0);
-        NHttpRap_AddPostData(p_wk->p_nhttp, data, PokeParty_GetPkmRawSize());
-        p_wk->checkPokemonCount = 1;
+        NHttpRap_BeginPost(p_work->p_nhttp, p_work->messageHeapId, PokemonParty_GetPkmRawSize(), 0);
+        NHttpRap_AddPostData(p_work->p_nhttp, data, PokemonParty_GetPkmRawSize());
+        p_work->checkPokemonCount = 1;
         break;
     case WBM_POKEMON_CHECK_PARTY: {
         PokeParty *party = data;
-        u32 size = PokeParty_GetPkmRawSize();
+        u32 size = PokemonParty_GetPkmRawSize();
         int i;
 
-        NHttpRap_BeginPost(p_wk->p_nhttp, p_wk->msgHeapId, PokeParty_GetPkmCount(party) * size, 0);
-        for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-            PartyPkm *pkm = PokeParty_GetPkm(party, i);
+        NHttpRap_BeginPost(p_work->p_nhttp, p_work->messageHeapId, PokemonParty_GetPkmCount(party) * size, 0);
+        for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
+            PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-            NHttpRap_AddPostData(p_wk->p_nhttp, pkm, PokeParty_GetPkmRawSize());
+            NHttpRap_AddPostData(p_work->p_nhttp, pkm, PokemonParty_GetPkmRawSize());
         }
-        p_wk->checkPokemonCount = PokeParty_GetPkmCount(party);
+        p_work->checkPokemonCount = PokemonParty_GetPkmCount(party);
         break;
     }
     }
 }
 
-u32 WifiBattleMatchNet_PokemonCheckMain(WifiBattleMatchNet *p_wk, WifiBattleMatchNetCheck *out) {
-    switch (p_wk->state) {
+u32 WifiBattleMatchNet_PokemonCheckMain(WifiBattleMatchNet *p_work, WifiBattleMatchNetCheck *out) {
+    switch (p_work->state) {
     case WBM_CHECK_SEQUENCE_SEND:
-        if (NHttpRap_SendValidate(p_wk->p_nhttp)) {
-            if (NHttpRap_StartRequest(p_wk->p_nhttp) == 0) {
-                p_wk->state++;
+        if (NHttpRap_SendValidate(p_work->p_nhttp)) {
+            if (NHttpRap_StartRequest(p_work->p_nhttp) == 0) {
+                p_work->state++;
             } else {
-                if (p_wk->p_nhttp != NULL) {
-                    NHttpRap_Destroy(p_wk->p_nhttp);
-                    p_wk->p_nhttp = NULL;
-                    p_wk->state = WBM_CHECK_SEQUENCE_SEND;
+                if (p_work->p_nhttp != NULL) {
+                    NHttpRap_Destroy(p_work->p_nhttp);
+                    p_work->p_nhttp = NULL;
+                    p_work->state = WBM_CHECK_SEQUENCE_SEND;
                 }
                 return WBM_NET_FAILED;
             }
         } else {
-            if (p_wk->p_nhttp != NULL) {
-                NHttpRap_Destroy(p_wk->p_nhttp);
-                p_wk->p_nhttp = NULL;
-                p_wk->state = WBM_CHECK_SEQUENCE_SEND;
+            if (p_work->p_nhttp != NULL) {
+                NHttpRap_Destroy(p_work->p_nhttp);
+                p_work->p_nhttp = NULL;
+                p_work->state = WBM_CHECK_SEQUENCE_SEND;
             }
             return WBM_NET_FAILED;
         }
         break;
     case WBM_CHECK_SEQUENCE_POLL: {
-        int status = NHttpRap_GetStatus(p_wk->p_nhttp);
-        int result = NHttpRap_Poll(p_wk->p_nhttp);
+        int status = NHttpRap_GetStatus(p_work->p_nhttp);
+        int result = NHttpRap_Poll(p_work->p_nhttp);
 
         if (result == 0) {
             switch (status) {
             case WBM_HTTP_STATUS_BAD_REQUEST:
                 GFL_NetErrRecordWifi(WifiError_Text_CommunicationErrorHelpVisit_2);
-                if (p_wk->p_nhttp != NULL) {
-                    NHttpRap_FreePostData(p_wk->p_nhttp);
-                    NHttpRap_Destroy(p_wk->p_nhttp);
-                    NHttpRap_EndRequest(p_wk->p_nhttp);
-                    p_wk->p_nhttp = NULL;
-                    p_wk->state = WBM_CHECK_SEQUENCE_SEND;
+                if (p_work->p_nhttp != NULL) {
+                    NHttpRap_FreePostData(p_work->p_nhttp);
+                    NHttpRap_Destroy(p_work->p_nhttp);
+                    NHttpRap_EndRequest(p_work->p_nhttp);
+                    p_work->p_nhttp = NULL;
+                    p_work->state = WBM_CHECK_SEQUENCE_SEND;
                 }
                 return WBM_NET_SERVER_ERROR;
             case WBM_HTTP_STATUS_UNAUTHORIZED:
                 GFL_NetErrRecordWifi(WifiError_Text_CommunicationErrorHelpVisit_3);
-                if (p_wk->p_nhttp != NULL) {
-                    NHttpRap_FreePostData(p_wk->p_nhttp);
-                    NHttpRap_Destroy(p_wk->p_nhttp);
-                    NHttpRap_EndRequest(p_wk->p_nhttp);
-                    p_wk->p_nhttp = NULL;
-                    p_wk->state = WBM_CHECK_SEQUENCE_SEND;
+                if (p_work->p_nhttp != NULL) {
+                    NHttpRap_FreePostData(p_work->p_nhttp);
+                    NHttpRap_Destroy(p_work->p_nhttp);
+                    NHttpRap_EndRequest(p_work->p_nhttp);
+                    p_work->p_nhttp = NULL;
+                    p_work->state = WBM_CHECK_SEQUENCE_SEND;
                 }
                 return WBM_NET_SERVER_ERROR;
             case WBM_HTTP_STATUS_REQUEST_TIMEOUT:
                 GFL_NetErrRecordWifi(WifiError_Text_CommunicationErrorHelpVisit_5);
-                if (p_wk->p_nhttp != NULL) {
-                    NHttpRap_FreePostData(p_wk->p_nhttp);
-                    NHttpRap_Destroy(p_wk->p_nhttp);
-                    NHttpRap_EndRequest(p_wk->p_nhttp);
-                    p_wk->p_nhttp = NULL;
-                    p_wk->state = WBM_CHECK_SEQUENCE_SEND;
+                if (p_work->p_nhttp != NULL) {
+                    NHttpRap_FreePostData(p_work->p_nhttp);
+                    NHttpRap_Destroy(p_work->p_nhttp);
+                    NHttpRap_EndRequest(p_work->p_nhttp);
+                    p_work->p_nhttp = NULL;
+                    p_work->state = WBM_CHECK_SEQUENCE_SEND;
                 }
                 return WBM_NET_SERVER_ERROR;
             default:
                 GFL_NetErrRecordWifi(WifiError_Text_CommunicationErrorHelpVisit_4);
-                if (p_wk->p_nhttp != NULL) {
-                    NHttpRap_FreePostData(p_wk->p_nhttp);
-                    NHttpRap_Destroy(p_wk->p_nhttp);
-                    NHttpRap_EndRequest(p_wk->p_nhttp);
-                    p_wk->p_nhttp = NULL;
-                    p_wk->state = WBM_CHECK_SEQUENCE_SEND;
+                if (p_work->p_nhttp != NULL) {
+                    NHttpRap_FreePostData(p_work->p_nhttp);
+                    NHttpRap_Destroy(p_work->p_nhttp);
+                    NHttpRap_EndRequest(p_work->p_nhttp);
+                    p_work->p_nhttp = NULL;
+                    p_work->state = WBM_CHECK_SEQUENCE_SEND;
                 }
                 return WBM_NET_SERVER_ERROR;
             case WBM_HTTP_STATUS_OK:
-                p_wk->state++;
+                p_work->state++;
                 break;
             }
         } else if (result != NHTTP_STATUS_RUNNING) {
-            WifiBattleMatchNet_SetHttpError(&p_wk->error, result, 6159);
-            NHttpRap_FreePostData(p_wk->p_nhttp);
-            if (p_wk->p_nhttp != NULL) {
-                NHttpRap_Destroy(p_wk->p_nhttp);
-                p_wk->p_nhttp = NULL;
-                p_wk->state = WBM_CHECK_SEQUENCE_SEND;
+            WifiBattleMatchNet_SetHttpError(&p_work->error, result, 6159);
+            NHttpRap_FreePostData(p_work->p_nhttp);
+            if (p_work->p_nhttp != NULL) {
+                NHttpRap_Destroy(p_work->p_nhttp);
+                p_work->p_nhttp = NULL;
+                p_work->state = WBM_CHECK_SEQUENCE_SEND;
             }
             return WBM_NET_FAILED;
         }
         break;
     }
     case WBM_CHECK_SEQUENCE_ANSWER: {
-        void *answer = NHttpRap_GetAnswer(p_wk->p_nhttp);
+        void *answer = NHttpRap_GetAnswer(p_work->p_nhttp);
         u32 i;
 
         out->status = NHttpRap_GetCheckStatus(answer);
-        for (i = 0; i < p_wk->checkPokemonCount; i++) {
+        for (i = 0; i < p_work->checkPokemonCount; i++) {
             out->result[i] = NHttpRap_GetCheckResult(answer, i);
         }
         if (out->status == 0) {
-            MI_CpuCopy8(NHttpRap_GetCheckSignature(answer, p_wk->checkPokemonCount), out->signature, 0x80);
+            MI_CpuCopy8(NHttpRap_GetCheckSignature(answer, p_work->checkPokemonCount), out->signature, 0x80);
         }
-        NHttpRap_FreePostData(p_wk->p_nhttp);
-        if (p_wk->p_nhttp != NULL) {
-            NHttpRap_Destroy(p_wk->p_nhttp);
-            p_wk->p_nhttp = NULL;
+        NHttpRap_FreePostData(p_work->p_nhttp);
+        if (p_work->p_nhttp != NULL) {
+            NHttpRap_Destroy(p_work->p_nhttp);
+            p_work->p_nhttp = NULL;
         }
         return WBM_NET_SUCCESS;
     }
@@ -3258,12 +3273,12 @@ static void WifiBattleMatchNet_ClearError(WifiBattleMatchNetError *error) {
     MI_CpuFill8(error, 0, sizeof(WifiBattleMatchNetError));
 }
 
-void WifiBattleMatchNet_ShowIcon(WifiBattleMatchNet *p_wk, int show) {
+void WifiBattleMatchNet_ShowIcon(WifiBattleMatchNet *p_work, int show) {
     if (show != 0) {
-        GFL_NetSetIconScreen(TRUE, p_wk->msgHeapId);
+        GFL_NetSetIconScreen(TRUE, p_work->messageHeapId);
     }
 }
 
-s32 WifiBattleMatchNet_GetGSID(WifiBattleMatchNet *p_wk) {
-    return WifiList_GetMyGSID(p_wk->wifiList);
+s32 WifiBattleMatchNet_GetGSID(WifiBattleMatchNet *p_work) {
+    return WifiList_GetMyGSID(p_work->wifiList);
 }

@@ -793,7 +793,7 @@ data_ov257_021b2674 kind:data(any) addr:0x021b26b4
 data_ov257_021b2680 kind:data(any) addr:0x021b26c0
 data_ov257_021b2694 kind:data(any) addr:0x021b26d4
 data_ov257_021b26a4 kind:data(any) addr:0x021b26e4
-COMM_TVT_PROC_FUNCTIONS kind:data(any) addr:0x021b26fc ambiguous
+COMM_XTRANSCEIVER_PROC_FUNCTIONS kind:data(any) addr:0x021b26fc ambiguous
 data_ov257_021b26c8 kind:data(any) addr:0x021b2708
 sDerivedTblOffsets kind:data(any) addr:0x021b2718
 sZigzag kind:data(any) addr:0x021b2728

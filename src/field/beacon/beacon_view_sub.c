@@ -386,7 +386,7 @@ int BeaconView_HitTestButton(BeaconViewWork *work, BeaconViewTouch *touch) {
 
     rects[1].top = TOUCH_RECT_END;
     for (i = 0; i < BEACON_VIEW_ACTOR_UP; i++) {
-        u8 state = ClActor_GetSequence(work->actors[i]) - (i * 3 + 1);
+        u8 state = CellActor_GetSequence(work->actors[i]) - (i * 3 + 1);
 
         if (state % 3 < BEACON_VIEW_BUTTON_OFF) {
             rects[0].top = 172;
@@ -403,13 +403,13 @@ int BeaconView_HitTestButton(BeaconViewWork *work, BeaconViewTouch *touch) {
 }
 
 static void BeaconView_ExpandMessage(BeaconViewWork *work, u8 messageId) {
-    GFL_MsgDataLoadStrbuf(work->msgData, messageId, work->stringTemplate);
-    GFL_WordSetFormatStrbuf(work->wordSet, work->stringExpand, work->stringTemplate);
+    GFL_MessageDataLoadStringBuffer(work->msgData, messageId, work->stringTemplate);
+    GFL_WordSetFormatStringBuffer(work->wordSet, work->stringExpand, work->stringTemplate);
 }
 
 static void BeaconView_PrintMessage(BeaconViewWork *work, const StrBuf *stringBuffer, int *pending) {
-    BeaconViewWin_Print(&work->wins[BEACON_VIEW_WINDOW_MESSAGE].win, stringBuffer, 0, 0, 9, 0x449, pending,
-                        work->printNow);
+    BeaconViewWindow_Print(&work->wins[BEACON_VIEW_WINDOW_MESSAGE].win, stringBuffer, 0, 0, 9, 0x449, pending,
+                           work->printNow);
 }
 
 void BeaconView_PrintCount(BeaconViewWork *work) {
@@ -421,32 +421,32 @@ void BeaconView_PrintCount(BeaconViewWork *work) {
 void BeaconView_PrintTotal(BeaconViewWork *work, u8 messageId, int *pending) {
     WordSetNumber(work->wordSet, 0, work->passerbyCount, 5, 0, TRUE);
     BeaconView_ExpandMessage(work, messageId);
-    BeaconViewWin_Print(&work->wins[BEACON_VIEW_WIN_TOTAL].win, work->stringExpand, 0, 4, 0, 0x3c40, pending,
-                        work->printNow);
+    BeaconViewWindow_Print(&work->wins[BEACON_VIEW_WIN_TOTAL].win, work->stringExpand, 0, 4, 0, 0x3c40, pending,
+                           work->printNow);
 }
 
 static void BeaconView_ClearTotal(BeaconViewWork *work) {
     GFL_BitmapFill(work->wins[BEACON_VIEW_WIN_TOTAL].win.bitmap, 0x40);
-    BmpWin_FlushChar(work->wins[BEACON_VIEW_WIN_TOTAL].win.window);
+    BmpWindow_FlushChar(work->wins[BEACON_VIEW_WIN_TOTAL].win.window);
 }
 
 static void BeaconView_SetButtonsVisible(BeaconViewWork *work, BOOL visible) {
-    ClActor_SetVisible(work->actors[BEACON_VIEW_ACTOR_PASS_POWER], visible);
-    ClActor_SetVisible(work->actors[BEACON_VIEW_ACTOR_GREETING], visible);
-    ClActor_SetVisible(work->actors[BEACON_VIEW_ACTOR_RETURN], visible);
-    ClActor_SetVisible(work->actors[BEACON_VIEW_ACTOR_THANKS], visible);
+    CellActor_SetVisible(work->actors[BEACON_VIEW_ACTOR_PASS_POWER], visible);
+    CellActor_SetVisible(work->actors[BEACON_VIEW_ACTOR_GREETING], visible);
+    CellActor_SetVisible(work->actors[BEACON_VIEW_ACTOR_RETURN], visible);
+    CellActor_SetVisible(work->actors[BEACON_VIEW_ACTOR_THANKS], visible);
 }
 
 void BeaconView_UpdateArrows(BeaconViewWork *work) {
     if (work->top == 0) {
-        ClActor_SetSequence(work->actors[BEACON_VIEW_ACTOR_UP], 16);
+        CellActor_SetSequence(work->actors[BEACON_VIEW_ACTOR_UP], 16);
     } else {
-        ClActor_SetSequence(work->actors[BEACON_VIEW_ACTOR_UP], 13);
+        CellActor_SetSequence(work->actors[BEACON_VIEW_ACTOR_UP], 13);
     }
     if (work->top + work->viewCount < work->logCount) {
-        ClActor_SetSequence(work->actors[BEACON_VIEW_ACTOR_DOWN], 17);
+        CellActor_SetSequence(work->actors[BEACON_VIEW_ACTOR_DOWN], 17);
     } else {
-        ClActor_SetSequence(work->actors[BEACON_VIEW_ACTOR_DOWN], 20);
+        CellActor_SetSequence(work->actors[BEACON_VIEW_ACTOR_DOWN], 20);
     }
 }
 
@@ -456,26 +456,26 @@ static void BeaconView_SetBarPosition(BeaconViewWork *work, int y) {
     } else if (y > BAR_BOTTOM) {
         y = BAR_BOTTOM;
     }
-    BeaconView_SetActorPos(work->actors[BEACON_VIEW_ACTOR_BAR], BAR_X, y);
+    BeaconView_SetActorPosition(work->actors[BEACON_VIEW_ACTOR_BAR], BAR_X, y);
 }
 
 void BeaconView_UpdateBar(BeaconViewWork *work) {
     BeaconView_SetBarPosition(
-        work, ScrollBar_GetPos(work->logCount - BEACON_VIEW_LINE_MAX, work->top, BAR_TOP, BAR_BOTTOM, 0));
+        work, ScrollBar_GetPosition(work->logCount - BEACON_VIEW_LINE_MAX, work->top, BAR_TOP, BAR_BOTTOM, 0));
 }
 
 void BeaconView_UpdateThanksButton(BeaconViewWork *work) {
     if (work->logCount == 0) {
-        ClActor_SetSequence(work->actors[BEACON_VIEW_ACTOR_THANKS], 9);
+        CellActor_SetSequence(work->actors[BEACON_VIEW_ACTOR_THANKS], 9);
     } else {
-        ClActor_SetSequence(work->actors[BEACON_VIEW_ACTOR_THANKS], 7);
+        CellActor_SetSequence(work->actors[BEACON_VIEW_ACTOR_THANKS], 7);
     }
 }
 
 void BeaconViewPanel_SetVisible(BeaconViewPanel *panel, BOOL visible) {
     BmpOam_ActorSetDrawEnable(panel->oam.actor, visible);
-    ClActor_SetVisible(panel->trainer, visible);
-    ClActor_SetVisible(panel->base, visible);
+    CellActor_SetVisible(panel->trainer, visible);
+    CellActor_SetVisible(panel->base, visible);
     if (!visible || panel->favoriteMedal != BEACON_VIEW_MEDAL_UNSUPPORTED) {
         BeaconViewPanel_SetMedalVisible(panel, visible);
     }
@@ -485,15 +485,15 @@ void BeaconViewPanel_SetVisible(BeaconViewPanel *panel, BOOL visible) {
 }
 
 static void BeaconViewPanel_SetIconVisible(BeaconViewPanel *panel, BOOL visible) {
-    ClActor_SetVisible(panel->icon, visible);
+    CellActor_SetVisible(panel->icon, visible);
 }
 
 static void BeaconViewPanel_SetMedalVisible(BeaconViewPanel *panel, BOOL visible) {
     int i;
 
-    ClActor_SetVisible(panel->medal, visible);
+    CellActor_SetVisible(panel->medal, visible);
     for (i = 0; i < BEACON_VIEW_PANEL_DIGITS; i++) {
-        ClActor_SetVisible(panel->digits[i], visible);
+        CellActor_SetVisible(panel->digits[i], visible);
     }
 }
 
@@ -502,8 +502,8 @@ static void BeaconViewPanel_Clear(BeaconViewPanel *panel) {
     BeaconViewPanel_SetIconVisible(panel, FALSE);
     GFL_BitmapFill(panel->oam.bitmap, 0);
     BmpOam_ActorBmpTrans(panel->oam.actor);
-    GFL_StrBufClear(panel->name);
-    GFL_StrBufClear(panel->greeting);
+    GFL_StringBufClear(panel->name);
+    GFL_StringBufClear(panel->greeting);
     panel->dataIndex = BEACON_VIEW_PANEL_UNASSIGNED;
     panel->line = 0;
     panel->rank = 0;
@@ -552,15 +552,17 @@ BeaconViewPanel *BeaconView_FindPanel(BeaconViewWork *work, u8 dataIndex) {
 static void BeaconViewPanel_SetTrainer(BeaconViewWork *work, BeaconViewPanel *panel, const GameBeacon *beacon) {
     u8 view = GameBeacon_GetTrainerViewWithGender(beacon);
 
-    ClActSys_ReplaceCharData(work->res[BEACON_VIEW_RESOURCE_TRAINER].lists[BEACON_VIEW_RESOURCE_CHARS].ids[panel->id],
-                             work->trainerChars[view].data);
+    CellActorSystem_ReplaceCharData(
+        work->res[BEACON_VIEW_RESOURCE_TRAINER].lists[BEACON_VIEW_RESOURCE_CHARS].ids[panel->id],
+        work->trainerChars[view].data);
     PaletteFade_LoadData(work->paletteFade, &work->trainerPalette.colors[(u8)(sBeaconViewTrainerPalettes[view] * 16)],
                          3, (panel->id + 9) * 16, 0x20);
 }
 
 static void BeaconViewPanel_SetIcon(BeaconViewWork *work, BeaconViewPanel *panel, u8 icon) {
-    ClActSys_ReplaceCharData(work->res[BEACON_VIEW_RESOURCE_ICON].lists[BEACON_VIEW_RESOURCE_CHARS].ids[panel->id],
-                             work->iconChars[icon].data);
+    CellActorSystem_ReplaceCharData(
+        work->res[BEACON_VIEW_RESOURCE_ICON].lists[BEACON_VIEW_RESOURCE_CHARS].ids[panel->id],
+        work->iconChars[icon].data);
 }
 
 static u8 BeaconViewPanel_GetColorSet(BeaconViewPanel *panel) {
@@ -594,7 +596,7 @@ static void BeaconViewPanel_PrintText(BeaconViewWork *work, BeaconViewPanel *pan
 static void BeaconViewPanel_PrintName(BeaconViewWork *work, BeaconViewPanel *panel, BOOL force, int *pending) {
     u8 old;
 
-    if (GameBeaconSys_GetAge(panel->trainerId) >= BEACON_FRESH_SECONDS) {
+    if (GameBeaconSystem_GetAge(panel->trainerId) >= BEACON_FRESH_SECONDS) {
         old = TRUE;
     } else {
         old = FALSE;
@@ -656,8 +658,8 @@ static void BeaconViewPanel_SetMedals(BeaconViewWork *work, BeaconViewPanel *pan
         BeaconView_SetActorAnim(panel->medal, 22);
     }
     for (i = 0; i < BEACON_VIEW_PANEL_DIGITS; i++) {
-        ClActor_SetAnimFrame(panel->digits[i],
-                             panel->medalCount % sBeaconViewDigitDivisors[i + 1] / sBeaconViewDigitDivisors[i]);
+        CellActor_SetAnimFrame(panel->digits[i],
+                               panel->medalCount % sBeaconViewDigitDivisors[i + 1] / sBeaconViewDigitDivisors[i]);
     }
 }
 
@@ -670,7 +672,7 @@ void BeaconViewPanel_SetBeacon(BeaconViewWork *work, BeaconViewPanel *panel, con
     panel->version = GameBeacon_GetVersion(beacon);
     panel->colorSet = BeaconViewPanel_GetColorSet(panel);
     GameBeacon_GetName(beacon, panel->name);
-    GFL_StrBufClear(panel->greeting);
+    GFL_StringBufClear(panel->greeting);
     GameBeacon_GetGreeting(beacon, panel->greeting);
     BeaconViewPanel_SetRank(work, panel, beacon);
     BeaconViewPanel_SetMedals(work, panel, beacon);
@@ -708,16 +710,16 @@ static void BeaconViewPanel_SetPosition(BeaconViewPanel *panel, s16 x, s16 y) {
 
     panel->x = x;
     panel->y = y;
-    BeaconView_SetActorPos(panel->base, x, y);
-    BeaconView_SetActorPos(panel->trainer, x + 24, y + 24);
-    BeaconView_SetActorPos(panel->icon, x + 52, y + 24);
-    BeaconView_SetActorPos(panel->medal, x + 188, y + 12);
+    BeaconView_SetActorPosition(panel->base, x, y);
+    BeaconView_SetActorPosition(panel->trainer, x + 24, y + 24);
+    BeaconView_SetActorPosition(panel->icon, x + 52, y + 24);
+    BeaconView_SetActorPosition(panel->medal, x + 188, y + 12);
     for (i = 0; i < BEACON_VIEW_PANEL_DIGITS; i++) {
-        BeaconView_SetActorPos(panel->digits[i], x + 200 - i * 8, y + 28);
+        BeaconView_SetActorPosition(panel->digits[i], x + 200 - i * 8, y + 28);
     }
     x += 72;
     y += 16;
-    BmpOam_ActorSetPos(panel->oam.actor, x, y);
+    BmpOam_ActorSetPosition(panel->oam.actor, x, y);
 }
 
 // Prints the names of the lines again where their beacons have become old
@@ -753,14 +755,14 @@ void BeaconView_ScrollLine(BeaconViewWork *work, int dir, u8 frames) {
     BeaconView_AddLine(work, work->beacon, dataIndex, dir, frames, BEACON_VIEW_PANEL_NAME);
 }
 
-void BeaconView_StartScroll(BeaconViewWork *work, int dir, u8 returnSeq) {
+void BeaconView_StartScroll(BeaconViewWork *work, int dir, u8 returnSequence) {
     work->scrolling = TRUE;
     work->scrollEnd = FALSE;
-    work->scrollDir = dir;
-    work->scrollReturnSequence = returnSeq;
+    work->scrollDirection = dir;
+    work->scrollReturnSequence = returnSequence;
     work->scrollFrames = 0;
     BeaconView_SetPrintTimeLimit(work->printQueue, TRUE);
-    if (work->scrollDir == BEACON_VIEW_MOVE_OLDER) {
+    if (work->scrollDirection == BEACON_VIEW_MOVE_OLDER) {
         BeaconView_SetActorAnim(work->actors[BEACON_VIEW_ACTOR_DOWN], 19);
     } else {
         BeaconView_SetActorAnim(work->actors[BEACON_VIEW_ACTOR_UP], 15);
@@ -794,7 +796,7 @@ void BeaconView_AddLine(BeaconViewWork *work, const GameBeacon *beacon, u8 dataI
         return;
     }
     data = GFL_TCBExGetData(
-        GFL_TCBExMgrAddTask(work->tcbManager, BeaconView_AddLineTask, sizeof(BeaconViewAddLineTask), 0));
+        GFL_TCBExManagerAddTask(work->tcbManager, BeaconView_AddLineTask, sizeof(BeaconViewAddLineTask), 0));
     MI_CpuFill8(data, 0, sizeof(BeaconViewAddLineTask));
     data->work = work;
     data->dir = dir;
@@ -876,7 +878,7 @@ static void BeaconView_SlideInLine(BeaconViewWork *work, BeaconViewPanel *panel,
 static void BeaconViewPanel_StartMove(BeaconViewWork *work, BeaconViewPanel *panel, u8 dir, u8 delay, u8 frames,
                                       int *pending) {
     BeaconViewMoveTask *data = GFL_TCBExGetData(
-        GFL_TCBExMgrAddTask(work->tcbManager, BeaconViewPanel_MoveTask, sizeof(BeaconViewMoveTask), 0));
+        GFL_TCBExManagerAddTask(work->tcbManager, BeaconViewPanel_MoveTask, sizeof(BeaconViewMoveTask), 0));
 
     MI_CpuFill8(data, 0, sizeof(BeaconViewMoveTask));
     data->dir = dir;
@@ -942,7 +944,7 @@ static void BeaconViewPanel_MoveTask(TCBEx *task, void *data) {
 void BeaconView_StartJump(BeaconViewWork *work, u8 top) {
     int i;
     BeaconViewJumpTask *data =
-        GFL_TCBExGetData(GFL_TCBExMgrAddTask(work->tcbManager, BeaconView_JumpTask, sizeof(BeaconViewJumpTask), 0));
+        GFL_TCBExGetData(GFL_TCBExManagerAddTask(work->tcbManager, BeaconView_JumpTask, sizeof(BeaconViewJumpTask), 0));
 
     MI_CpuFill8(data, 0, sizeof(BeaconViewJumpTask));
     data->work = work;
@@ -1046,10 +1048,10 @@ void BeaconView_ShowMessage(BeaconViewWork *work, u8 messageId) {
 // Slides the message window in with a string, and out again after a while or a touch
 static void BeaconView_StartMessage(BeaconViewWork *work, const StrBuf *stringBuffer, int *pending) {
     BeaconViewMessageTask *data = GFL_TCBExGetData(
-        GFL_TCBExMgrAddTask(work->tcbManager, BeaconView_MessageTask, sizeof(BeaconViewMessageTask), 0));
+        GFL_TCBExManagerAddTask(work->tcbManager, BeaconView_MessageTask, sizeof(BeaconViewMessageTask), 0));
 
     MI_CpuFill8(data, 0, sizeof(BeaconViewMessageTask));
-    GFL_StrBufCopy(work->stringMessage, stringBuffer);
+    GFL_StringBufCopy(work->stringMessage, stringBuffer);
     data->work = work;
     data->timer = 90;
     BeaconView_SetButtonAnim(work, BEACON_VIEW_BUTTON_ALL, BEACON_VIEW_BUTTON_OFF);
@@ -1058,7 +1060,7 @@ static void BeaconView_StartMessage(BeaconViewWork *work, const StrBuf *stringBu
 }
 
 enum {
-    STEP_MSG_PRINT,
+    STEP_MESSAGE_PRINT,
     STEP_MESSAGE_SLIDE_IN,
     STEP_MESSAGE_WAIT_TOUCH,
 };
@@ -1070,7 +1072,7 @@ static void BeaconView_MessageTask(TCBEx *task, void *data) {
         return;
     }
     switch (message->seq) {
-    case STEP_MSG_PRINT:
+    case STEP_MESSAGE_PRINT:
         BeaconView_PrintMessage(message->work, message->work->stringMessage, &message->printing);
         message->seq++;
         return;
@@ -1119,7 +1121,7 @@ void BeaconView_OfferRecordPassPower(BeaconViewWork *work, u32 passPower) {
 // Asks whether to use a Pass Power, with buttons to see the running ones, to use it and to decline
 void BeaconView_OfferPassPower(BeaconViewWork *work, u32 passPower, u8 record, int *pending) {
     BeaconViewPassPowerTask *data = GFL_TCBExGetData(
-        GFL_TCBExMgrAddTask(work->tcbManager, BeaconView_PassPowerTask, sizeof(BeaconViewPassPowerTask), 0));
+        GFL_TCBExManagerAddTask(work->tcbManager, BeaconView_PassPowerTask, sizeof(BeaconViewPassPowerTask), 0));
 
     MI_CpuFill8(data, 0, sizeof(BeaconViewPassPowerTask));
     work->usePassPower = PASS_POWER_NONE;
@@ -1127,7 +1129,7 @@ void BeaconView_OfferPassPower(BeaconViewWork *work, u32 passPower, u8 record, i
     data->timer = 90;
     data->passPower = passPower;
     data->record = record;
-    loadPassPowerToStrbuf(work->wordSet, 1, passPower);
+    loadPassPowerToStringBuffer(work->wordSet, 1, passPower);
     BeaconView_SetButtonAnim(work, BEACON_VIEW_BUTTON_ALL, BEACON_VIEW_BUTTON_OFF);
     data->pending = pending;
     (*data->pending)++;
@@ -1163,7 +1165,7 @@ static void BeaconView_PassPowerTask(TCBEx *task, void *data) {
         return;
     case STEP_PASS_OPEN_MENU:
         BeaconView_SetPrintTimeLimit(work->printQueue, TRUE);
-        BeaconViewMenu_Open(work->menu, BEACON_VIEW_MENU_CHECK_YES_NO);
+        BeaconViewMenu_Open(work->menu, BEACON_VIEW_MENU_CHECK_YES_NUMBER);
         BeaconView_ClearTotal(work);
         BeaconView_SetButtonsVisible(work, FALSE);
         offer->seq++;
@@ -1228,10 +1230,10 @@ static void BeaconView_PassPowerTask(TCBEx *task, void *data) {
 // Asks whether to join a Funfest mission, with buttons to see it, to join and to decline
 void BeaconView_OfferMission(BeaconViewWork *work, const FestMissionConfig *config, int *pending) {
     BeaconViewMissionTask *data = GFL_TCBExGetData(
-        GFL_TCBExMgrAddTask(work->tcbManager, BeaconView_MissionTask, sizeof(BeaconViewMissionTask), 0));
+        GFL_TCBExManagerAddTask(work->tcbManager, BeaconView_MissionTask, sizeof(BeaconViewMissionTask), 0));
 
     MI_CpuFill8(data, 0, sizeof(BeaconViewMissionTask));
-    ClearFesMissionCfg(&work->mission);
+    ClearFunfestMissionCfg(&work->mission);
     work->missionRefusal = BEACON_VIEW_MISSION_REFUSAL_NONE;
     data->work = work;
     data->timer = 90;
@@ -1275,7 +1277,7 @@ static void BeaconView_MissionTask(TCBEx *task, void *data) {
         return;
     case STEP_MISSION_OPEN_MENU:
         BeaconView_SetPrintTimeLimit(work->printQueue, TRUE);
-        BeaconViewMenu_Open(work->menu, BEACON_VIEW_MENU_CHECK_YES_NO);
+        BeaconViewMenu_Open(work->menu, BEACON_VIEW_MENU_CHECK_YES_NUMBER);
         BeaconView_ClearTotal(work);
         BeaconView_SetButtonsVisible(work, FALSE);
         offer->seq++;
@@ -1320,8 +1322,8 @@ static void BeaconView_MissionTask(TCBEx *task, void *data) {
         return;
     case STEP_MISSION_CHECK_CANCEL:
         // The event was called off: ask again
-        if (work->mission.info.index != FEST_MISSION_NONE) {
-            ClearFesMissionCfg(&work->mission);
+        if (work->mission.info.index != FUNFEST_MISSION_NONE) {
+            ClearFunfestMissionCfg(&work->mission);
             offer->seq = STEP_MISSION_WAIT_MENU;
             return;
         }
@@ -1353,7 +1355,7 @@ static void BeaconView_MissionTask(TCBEx *task, void *data) {
 static u32 BeaconView_CheckMissionRefusal(BeaconViewWork *work, FestMissionConfig *config, int button) {
     EventWork *eventWork = GameData_GetEventWork(work->gameData);
 
-    if (!FestMissionConfig_HasTimeLeft(config)) {
+    if (!FunfestMissionConfig_HasTimeLeft(config)) {
         if (button == BEACON_VIEW_MISSION_CHECK) {
             return BEACON_VIEW_MISSION_CHECK_TOO_LATE;
         }
@@ -1368,7 +1370,7 @@ static u32 BeaconView_CheckMissionRefusal(BeaconViewWork *work, FestMissionConfi
 // Shows the icon of the beacon's type on the line for a while, after which the line shows the name again
 static void BeaconViewPanel_StartIcon(BeaconViewWork *work, BeaconViewPanel *panel, const GameBeacon *beacon,
                                       BOOL greeting) {
-    TCBEx *task = GFL_TCBExMgrAddTask(work->tcbManager, BeaconViewPanel_IconTask, sizeof(BeaconViewIconTask), 0);
+    TCBEx *task = GFL_TCBExManagerAddTask(work->tcbManager, BeaconViewPanel_IconTask, sizeof(BeaconViewIconTask), 0);
     BeaconViewIconTask *data = GFL_TCBExGetData(task);
 
     MI_CpuFill8(data, 0, sizeof(BeaconViewIconTask));
@@ -1417,7 +1419,7 @@ void BeaconView_FlashSelected(BeaconViewWork *work, u8 offset) {
 
 static void BeaconViewPanel_StartFlash(BeaconViewWork *work, BeaconViewPanel *panel, int *pending) {
     BeaconViewFlashTask *data = GFL_TCBExGetData(
-        GFL_TCBExMgrAddTask(work->tcbManager, BeaconViewPanel_FlashTask, sizeof(BeaconViewFlashTask), 0));
+        GFL_TCBExManagerAddTask(work->tcbManager, BeaconViewPanel_FlashTask, sizeof(BeaconViewFlashTask), 0));
 
     MI_CpuFill8(data, 0, sizeof(BeaconViewFlashTask));
     data->work = work;
@@ -1466,7 +1468,7 @@ static void BeaconViewPanel_Print(BeaconViewWork *work, BeaconViewPanel *panel, 
 }
 
 static void BeaconViewPanel_StartPrintTask(BeaconViewWork *work, BeaconViewPanel *panel, int *pending) {
-    TCBEx *task = GFL_TCBExMgrAddTask(work->tcbManager, BeaconViewPanel_PrintTask, sizeof(BeaconViewPrintTask), 0);
+    TCBEx *task = GFL_TCBExManagerAddTask(work->tcbManager, BeaconViewPanel_PrintTask, sizeof(BeaconViewPrintTask), 0);
     BeaconViewPrintTask *data = GFL_TCBExGetData(task);
 
     MI_CpuFill8(data, 0, sizeof(BeaconViewPrintTask));

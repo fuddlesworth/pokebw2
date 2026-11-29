@@ -544,7 +544,7 @@ static void HandlerSideSeaOfFire(BattleEventItem *item, BtlServerFlow *flow, u8 
         mon = GetBattleMon(flow, monId);
         if (!DoesMonHaveType(mon, TYPE_FIRE)) {
             effect = BattleHandler_PushWork(flow, BATTLE_HANDLER_EFFECT_AT_POSITION, monId);
-            effect->pos1 = BattleServerFlow_MonIDToPosition(flow, monId);
+            effect->position1 = BattleServerFlow_MonIDToPosition(flow, monId);
             effect->pos2 = 6;
             effect->effect = 0x28e;
             BattleHandler_PopWork(flow, effect);

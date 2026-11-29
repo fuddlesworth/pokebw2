@@ -13,7 +13,7 @@
 #define SPRITE_COUNT 8
 
 typedef struct {
-    MULTI_CELL_SPRITE *mcss;
+    MULTI_CELL_SPRITE *multiCellSprite;
     BOOL animationEnded;
     // Whether the animation goes back to its first frame when it ends
     BOOL restartAtEnd;
@@ -34,102 +34,110 @@ static const VecFx32 sScale = { FX32_CONST(16), FX32_CONST(16), FX32_ONE };
 static const VecFx32 sPokemonScale = { -FX32_CONST(16), FX32_CONST(16), FX32_ONE };
 
 IntroMultiCellSprite *IntroMultiCellSprite_Create(HeapID heapId, u32 mode) {
-    IntroMultiCellSprite *mcss = GFL_HeapAllocate(heapId, sizeof(IntroMultiCellSprite), TRUE, "intro_mcss.c", 98);
+    IntroMultiCellSprite *multiCellSprite =
+        GFL_HeapAllocate(heapId, sizeof(IntroMultiCellSprite), TRUE, "intro_mcss.c", 98);
 
-    mcss->system = MCSSSys_Create(SPRITE_COUNT, heapId);
-    mcss->heapId = heapId;
+    multiCellSprite->system = MultiCellSpriteSystem_Create(SPRITE_COUNT, heapId);
+    multiCellSprite->heapId = heapId;
     if (mode != INTRO_MODE_PLAYER_NAMED && mode != INTRO_MODE_RIVAL_NAMED) {
-        MCSSSys_SetTexBase(mcss->system, 0x70000);
+        MultiCellSpriteSystem_SetTexBase(multiCellSprite->system, 0x70000);
     }
-    MCSSSys_SetPlttBase(mcss->system, 0x4000);
-    MCSSSys_EnableOrtho(mcss->system);
-    return mcss;
+    MultiCellSpriteSystem_SetPlttBase(multiCellSprite->system, 0x4000);
+    MultiCellSpriteSystem_EnableOrtho(multiCellSprite->system);
+    return multiCellSprite;
 }
 
-void IntroMultiCellSprite_Free(IntroMultiCellSprite *mcss) {
+void IntroMultiCellSprite_Free(IntroMultiCellSprite *multiCellSprite) {
     int i;
 
     for (i = 0; i < SPRITE_COUNT; i++) {
-        if (mcss->sprites[i].mcss != NULL) {
-            MCSSSys_Remove(mcss->system, mcss->sprites[i].mcss);
+        if (multiCellSprite->sprites[i].multiCellSprite != NULL) {
+            MultiCellSpriteSystem_Remove(multiCellSprite->system, multiCellSprite->sprites[i].multiCellSprite);
         }
     }
-    MCSSSys_Free(mcss->system);
-    GFL_HeapFree(mcss);
+    MultiCellSpriteSystem_Free(multiCellSprite->system);
+    GFL_HeapFree(multiCellSprite);
 }
 
-void IntroMultiCellSprite_Draw(IntroMultiCellSprite *mcss) {
-    MCSSSys_Update(mcss->system);
-    MCSSSys_Draw(mcss->system);
+void IntroMultiCellSprite_Draw(IntroMultiCellSprite *multiCellSprite) {
+    MultiCellSpriteSystem_Update(multiCellSprite->system);
+    MultiCellSpriteSystem_Draw(multiCellSprite->system);
 }
 
-void IntroMultiCellSprite_Add(IntroMultiCellSprite *mcss, fx32 x, fx32 y, fx32 z, const MCSSLoadInfo *info, u8 index) {
+void IntroMultiCellSprite_Add(IntroMultiCellSprite *multiCellSprite, fx32 x, fx32 y, fx32 z,
+                              const MultiCellSpriteLoadInfo *info, u8 index) {
     VecFx32 scale = sScale;
 
-    mcss->sprites[index].mcss = MCSSSys_Add(mcss->system, x, y, z, info);
-    MCSS_SetScale(mcss->sprites[index].mcss, &scale);
-    mcss->sprites[index].animationEnded = FALSE;
-    mcss->sprites[index].restartAtEnd = TRUE;
-    MCSS_SetAnimationEndCallback(mcss->sprites[index].mcss, (u32)&mcss->sprites[index],
-                                 IntroMultiCellSprite_OnAnimationEnd, 0);
+    multiCellSprite->sprites[index].multiCellSprite = MultiCellSpriteSystem_Add(multiCellSprite->system, x, y, z, info);
+    MultiCellSprite_SetScale(multiCellSprite->sprites[index].multiCellSprite, &scale);
+    multiCellSprite->sprites[index].animationEnded = FALSE;
+    multiCellSprite->sprites[index].restartAtEnd = TRUE;
+    MultiCellSprite_SetAnimationEndCallback(multiCellSprite->sprites[index].multiCellSprite,
+                                            (u32)&multiCellSprite->sprites[index], IntroMultiCellSprite_OnAnimationEnd,
+                                            0);
 }
 
-void IntroMultiCellSprite_AddPokemon(IntroMultiCellSprite *mcss, fx32 x, fx32 y, fx32 z, u32 species, u8 index) {
-    MCSSLoadInfo info;
+void IntroMultiCellSprite_AddPokemon(IntroMultiCellSprite *multiCellSprite, fx32 x, fx32 y, fx32 z, u32 species,
+                                     u8 index) {
+    MultiCellSpriteLoadInfo info;
     VecFx32 scale = sPokemonScale;
-    PartyPkm *pkm = PokeParty_NewTempPkm(species, 0, 0, mcss->heapId);
+    PartyPkm *pkm = PokemonParty_NewTempPkm(species, 0, 0, multiCellSprite->heapId);
 
     SetupPokemonLoaderByPartyPkm(pkm, &info, 0);
     GFL_HeapFree(pkm);
-    mcss->sprites[index].mcss = MCSSSys_Add(mcss->system, x, y, z, &info);
-    MCSS_SetScale(mcss->sprites[index].mcss, &scale);
-    MCSS_PauseAnimation(mcss->sprites[index].mcss);
-    mcss->sprites[index].animationEnded = FALSE;
-    mcss->sprites[index].restartAtEnd = TRUE;
-    mcss->idleTimer = GFL_RandomMTRange(5) * 20 + 200;
-    MCSS_SetAnimationEndCallback(mcss->sprites[index].mcss, (u32)&mcss->sprites[index],
-                                 IntroMultiCellSprite_OnAnimationEnd, 0);
+    multiCellSprite->sprites[index].multiCellSprite =
+        MultiCellSpriteSystem_Add(multiCellSprite->system, x, y, z, &info);
+    MultiCellSprite_SetScale(multiCellSprite->sprites[index].multiCellSprite, &scale);
+    MultiCellSprite_PauseAnimation(multiCellSprite->sprites[index].multiCellSprite);
+    multiCellSprite->sprites[index].animationEnded = FALSE;
+    multiCellSprite->sprites[index].restartAtEnd = TRUE;
+    multiCellSprite->idleTimer = GFL_RandomMTRange(5) * 20 + 200;
+    MultiCellSprite_SetAnimationEndCallback(multiCellSprite->sprites[index].multiCellSprite,
+                                            (u32)&multiCellSprite->sprites[index], IntroMultiCellSprite_OnAnimationEnd,
+                                            0);
 }
 
-void IntroMultiCellSprite_SetVisible(IntroMultiCellSprite *mcss, BOOL visible, u8 index) {
+void IntroMultiCellSprite_SetVisible(IntroMultiCellSprite *multiCellSprite, BOOL visible, u8 index) {
     if (visible == TRUE) {
-        MCSS_Show(mcss->sprites[index].mcss);
+        MultiCellSprite_Show(multiCellSprite->sprites[index].multiCellSprite);
     } else {
-        MCSS_Hide(mcss->sprites[index].mcss);
+        MultiCellSprite_Hide(multiCellSprite->sprites[index].multiCellSprite);
     }
 }
 
-void IntroMultiCellSprite_SetAnimation(IntroMultiCellSprite *mcss, u8 index, u32 animation, BOOL restartAtEnd) {
-    MCSS_SetAnimation(mcss->sprites[index].mcss, animation);
-    MCSS_ResumeAnimation(mcss->sprites[index].mcss);
-    mcss->sprites[index].animationEnded = FALSE;
-    mcss->sprites[index].restartAtEnd = restartAtEnd;
-    MCSS_SetAnimationEndCallback(mcss->sprites[index].mcss, (u32)&mcss->sprites[index],
-                                 IntroMultiCellSprite_OnAnimationEnd, 0);
+void IntroMultiCellSprite_SetAnimation(IntroMultiCellSprite *multiCellSprite, u8 index, u32 animation,
+                                       BOOL restartAtEnd) {
+    MultiCellSprite_SetAnimation(multiCellSprite->sprites[index].multiCellSprite, animation);
+    MultiCellSprite_ResumeAnimation(multiCellSprite->sprites[index].multiCellSprite);
+    multiCellSprite->sprites[index].animationEnded = FALSE;
+    multiCellSprite->sprites[index].restartAtEnd = restartAtEnd;
+    MultiCellSprite_SetAnimationEndCallback(multiCellSprite->sprites[index].multiCellSprite,
+                                            (u32)&multiCellSprite->sprites[index], IntroMultiCellSprite_OnAnimationEnd,
+                                            0);
 }
 
-BOOL IntroMultiCellSprite_IsAnimationEnded(IntroMultiCellSprite *mcss, u8 index) {
-    return mcss->sprites[index].animationEnded;
+BOOL IntroMultiCellSprite_IsAnimationEnded(IntroMultiCellSprite *multiCellSprite, u8 index) {
+    return multiCellSprite->sprites[index].animationEnded;
 }
 
-void IntroMultiCellSprite_ClearAnimationEnded(IntroMultiCellSprite *mcss, u8 index) {
-    mcss->sprites[index].animationEnded = FALSE;
+void IntroMultiCellSprite_ClearAnimationEnded(IntroMultiCellSprite *multiCellSprite, u8 index) {
+    multiCellSprite->sprites[index].animationEnded = FALSE;
 }
 
-void IntroMultiCellSprite_SetAlpha(IntroMultiCellSprite *mcss, u8 index, u32 alpha) {
+void IntroMultiCellSprite_SetAlpha(IntroMultiCellSprite *multiCellSprite, u8 index, u32 alpha) {
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG0, (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG3), 0,
                        0);
     if (alpha > 31) {
         alpha = 31;
     }
-    MCSS_SetAlpha(mcss->sprites[index].mcss, alpha);
+    MultiCellSprite_SetAlpha(multiCellSprite->sprites[index].multiCellSprite, alpha);
 }
 
-void IntroMultiCellSprite_SetFlipV(IntroMultiCellSprite *mcss, u8 index, BOOL enable) {
+void IntroMultiCellSprite_SetFlipV(IntroMultiCellSprite *multiCellSprite, u8 index, BOOL enable) {
     if (enable) {
-        MCSS_EnableFlipV(mcss->sprites[index].mcss);
+        MultiCellSprite_EnableFlipV(multiCellSprite->sprites[index].multiCellSprite);
     } else {
-        MCSS_DisableFlipV(mcss->sprites[index].mcss);
+        MultiCellSprite_DisableFlipV(multiCellSprite->sprites[index].multiCellSprite);
     }
 }
 
@@ -138,16 +146,16 @@ static void IntroMultiCellSprite_OnAnimationEnd(u32 param, fx32 frame) {
 
     sprite->animationEnded = TRUE;
     if (sprite->restartAtEnd == TRUE) {
-        MCSS_RestartAnimation(sprite->mcss);
+        MultiCellSprite_RestartAnimation(sprite->multiCellSprite);
     }
 }
 
 // Moves a sprite along x by step, and returns TRUE once it has reached target
-BOOL IntroMultiCellSprite_MoveX(IntroMultiCellSprite *mcss, u8 index, fx32 step, fx32 target) {
+BOOL IntroMultiCellSprite_MoveX(IntroMultiCellSprite *multiCellSprite, u8 index, fx32 step, fx32 target) {
     VecFx32 position;
     BOOL reached;
 
-    MCSS_GetPosition(mcss->sprites[index].mcss, &position);
+    MultiCellSprite_GetPosition(multiCellSprite->sprites[index].multiCellSprite, &position);
     reached = TRUE;
     position.x += step;
     if (position.x != target) {
@@ -157,19 +165,19 @@ BOOL IntroMultiCellSprite_MoveX(IntroMultiCellSprite *mcss, u8 index, fx32 step,
             reached = FALSE;
         }
     }
-    MCSS_SetPosition(mcss->sprites[index].mcss, &position);
-    if (mcss->sprites[index].animationEnded == TRUE) {
-        MCSS_PauseAnimation(mcss->sprites[index].mcss);
+    MultiCellSprite_SetPosition(multiCellSprite->sprites[index].multiCellSprite, &position);
+    if (multiCellSprite->sprites[index].animationEnded == TRUE) {
+        MultiCellSprite_PauseAnimation(multiCellSprite->sprites[index].multiCellSprite);
     }
     return reached;
 }
 
 // Moves sprite 1 down y by step, and returns TRUE once it has reached min
-BOOL IntroMultiCellSprite_DecreaseY(IntroMultiCellSprite *mcss, fx32 step, fx32 min) {
+BOOL IntroMultiCellSprite_DecreaseY(IntroMultiCellSprite *multiCellSprite, fx32 step, fx32 min) {
     VecFx32 position;
     BOOL reached;
 
-    MCSS_GetPosition(mcss->sprites[INTRO_SPRITE_POKEMON].mcss, &position);
+    MultiCellSprite_GetPosition(multiCellSprite->sprites[INTRO_SPRITE_POKEMON].multiCellSprite, &position);
     position.y -= step;
     if (position.y <= min) {
         position.y = min;
@@ -177,19 +185,19 @@ BOOL IntroMultiCellSprite_DecreaseY(IntroMultiCellSprite *mcss, fx32 step, fx32 
     } else {
         reached = FALSE;
     }
-    MCSS_SetPosition(mcss->sprites[INTRO_SPRITE_POKEMON].mcss, &position);
+    MultiCellSprite_SetPosition(multiCellSprite->sprites[INTRO_SPRITE_POKEMON].multiCellSprite, &position);
     return reached;
 }
 
 // Plays the animation of sprite 1 again every 200 to 280 frames, keeping it still in between
-void IntroMultiCellSprite_Update(IntroMultiCellSprite *mcss) {
-    if (mcss->sprites[INTRO_SPRITE_POKEMON].animationEnded) {
-        if (mcss->idleTimer == 0) {
-            mcss->idleTimer = GFL_RandomMTRange(5) * 20 + 200;
-            IntroMultiCellSprite_SetAnimation(mcss, INTRO_SPRITE_POKEMON, 0, TRUE);
+void IntroMultiCellSprite_Update(IntroMultiCellSprite *multiCellSprite) {
+    if (multiCellSprite->sprites[INTRO_SPRITE_POKEMON].animationEnded) {
+        if (multiCellSprite->idleTimer == 0) {
+            multiCellSprite->idleTimer = GFL_RandomMTRange(5) * 20 + 200;
+            IntroMultiCellSprite_SetAnimation(multiCellSprite, INTRO_SPRITE_POKEMON, 0, TRUE);
         } else {
-            MCSS_PauseAnimation(mcss->sprites[INTRO_SPRITE_POKEMON].mcss);
-            mcss->idleTimer--;
+            MultiCellSprite_PauseAnimation(multiCellSprite->sprites[INTRO_SPRITE_POKEMON].multiCellSprite);
+            multiCellSprite->idleTimer--;
         }
     }
 }

@@ -58,11 +58,11 @@ GameEvent *EventFieldMenu_Create(GameSystem *gsys, Field *field, u16 param) {
     work->appCall.appParam = -1;
     screenId = FieldSubscreen_GetScreenID(subscreen);
     switch (screenId) {
-    case FLD_SUBSCREEN_ID_ENTRALINK:
-        work->screenId = FLD_SUBSCREEN_ID_ENTRALINK;
+    case FIELD_SUBSCREEN_ID_ENTRALINK:
+        work->screenId = FIELD_SUBSCREEN_ID_ENTRALINK;
         break;
-    case FLD_SUBSCREEN_ID_FUNFEST:
-        work->screenId = FLD_SUBSCREEN_ID_FUNFEST;
+    case FIELD_SUBSCREEN_ID_FUNFEST:
+        work->screenId = FIELD_SUBSCREEN_ID_FUNFEST;
         break;
     default:
         work->screenId = FieldSubscreen_GetIDForChange(Field_GetSubscreen(work->field), 0);
@@ -103,7 +103,7 @@ GameEventReturnCode EventFieldMenu_Callback(GameEvent *event, u32 *state, void *
             gameData = GSYS_GetGameData(GameEvent_GetGameSystem(event));
             DisableAllActorsMovement(actorSystem);
             GameData_SetFieldMenuItem(gameData, FIELD_MENU_ITEM_POKEMON);
-            FieldSubscreen_ReqChange(Field_GetSubscreen(work->field), 1);
+            FieldSubscreen_RequestChange(Field_GetSubscreen(work->field), 1);
             work->state = FIELD_MENU_EVENT_STATE_WAIT_SELECTION;
         }
         break;

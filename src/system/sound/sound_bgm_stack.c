@@ -29,7 +29,7 @@ typedef struct {
     NNSSndHeapHandle *heap;
 } BGMStack;
 
-// What GFL_SndBGMStack_Preload preloads: the count of sequences, and the level to go back to
+// What GFL_SoundBGMStack_Preload preloads: the count of sequences, and the level to go back to
 typedef struct {
     u32 count;
     s32 level;
@@ -184,7 +184,7 @@ BOOL GFL_SoundBGMStack_Pop(void) {
     return TRUE;
 }
 
-u32 GFL_SndBGMStack_Preload(const u32 *seqs, u32 count) {
+u32 GFL_SoundBGMStack_Preload(const u32 *seqs, u32 count) {
     BGMStackEntry *entry = &sBGMStackEntries[sBGMStack.depth];
     BGMStackPreload *preload;
     s32 level = entry->baseLevel;
@@ -201,7 +201,7 @@ u32 GFL_SndBGMStack_Preload(const u32 *seqs, u32 count) {
     return (u32)preload;
 }
 
-void GFL_SndBGMStack_Unload(u32 handle) {
+void GFL_SoundBGMStack_Unload(u32 handle) {
     s32 level = ((BGMStackPreload *)handle)->level;
 
     BGMStack_FreeEntry();

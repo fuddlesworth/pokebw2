@@ -7,7 +7,7 @@
 #include "struct_decls.h"
 
 // Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except ItemData, ItemParams, the ITEM_PARAM_*,
-// ITEM_FILE_* and ITEM_WORK_* constants, PML_ItemGetIconArcID, PML_ItemGetIconCellDatID, PML_ItemGetIconAnimDatID,
+// ITEM_FILE_* and ITEM_WORK_* constants, PML_ItemGetIconArcID, PML_ItemGetIconCellDataID, PML_ItemGetIconAnimDataID,
 // PML_ItemIsUnholdable, PML_ItemIsDummy and PML_ItemIsB2W2Only
 
 // Item data (item.c): each item's file in ARCID_ITEMINFO, its icon's files in ARCID_ITEMGRA, and
@@ -19,9 +19,9 @@ enum {
     ITEM_WORK_PARAMS,
 };
 
-// ITEM_PARAM_BATTLE_FUNC for items that end a wild battle
+// ITEM_PARAM_BATTLE_FUNCTION for items that end a wild battle
 enum {
-    ITEM_BATTLE_FUNC_ESCAPE = 3,
+    ITEM_BATTLE_FUNCTION_ESCAPE = 3,
 };
 
 // The effects of an item used on a Pokémon
@@ -120,8 +120,8 @@ enum {
     ITEM_PARAM_IMPORTANT,
     ITEM_PARAM_REGISTRABLE,
     ITEM_PARAM_FIELD_POCKET,
-    ITEM_PARAM_FIELD_FUNC,
-    ITEM_PARAM_BATTLE_FUNC,
+    ITEM_PARAM_FIELD_FUNCTION,
+    ITEM_PARAM_BATTLE_FUNCTION,
     ITEM_PARAM_PLUCK_EFFECT,
     ITEM_PARAM_FLING_EFFECT,
     ITEM_PARAM_FLING_POWER,
@@ -146,8 +146,8 @@ enum {
     ITEM_PARAM_EVOLVE,
     ITEM_PARAM_ATTACK_STAGES,
     ITEM_PARAM_DEFENSE_STAGES,
-    ITEM_PARAM_SP_ATTACK_STAGES,
-    ITEM_PARAM_SP_DEFENSE_STAGES,
+    ITEM_PARAM_SPECIAL_ATTACK_STAGES,
+    ITEM_PARAM_SPECIAL_DEFENSE_STAGES,
     ITEM_PARAM_SPEED_STAGES,
     ITEM_PARAM_ACCURACY_STAGES,
     ITEM_PARAM_CRIT_STAGES,
@@ -160,8 +160,8 @@ enum {
     ITEM_PARAM_ATTACK_EV_UP,
     ITEM_PARAM_DEFENSE_EV_UP,
     ITEM_PARAM_SPEED_EV_UP,
-    ITEM_PARAM_SP_ATTACK_EV_UP,
-    ITEM_PARAM_SP_DEFENSE_EV_UP,
+    ITEM_PARAM_SPECIAL_ATTACK_EV_UP,
+    ITEM_PARAM_SPECIAL_DEFENSE_EV_UP,
     ITEM_PARAM_FRIENDSHIP_UP_1,
     ITEM_PARAM_FRIENDSHIP_UP_2,
     ITEM_PARAM_FRIENDSHIP_UP_3,
@@ -170,8 +170,8 @@ enum {
     ITEM_PARAM_ATTACK_EV,
     ITEM_PARAM_DEFENSE_EV,
     ITEM_PARAM_SPEED_EV,
-    ITEM_PARAM_SP_ATTACK_EV,
-    ITEM_PARAM_SP_DEFENSE_EV,
+    ITEM_PARAM_SPECIAL_ATTACK_EV,
+    ITEM_PARAM_SPECIAL_DEFENSE_EV,
     ITEM_PARAM_HP_RESTORE_AMOUNT,
     ITEM_PARAM_PP_RESTORE_AMOUNT,
     ITEM_PARAM_FRIENDSHIP_1,
@@ -179,7 +179,7 @@ enum {
     ITEM_PARAM_FRIENDSHIP_3,
 };
 
-// The files of an item that GetItemGraphicsDatID and PML_ItemReadDataFile give: its data in ARCID_ITEMINFO, its icon's
+// The files of an item that GetItemGraphicsDataID and PML_ItemReadDataFile give: its data in ARCID_ITEMINFO, its icon's
 // characters and palette in ARCID_ITEMGRA, and the characters and palette of the icon of the Wonder Launcher's
 // items, in ShooterItem_GetIndex's order
 enum {
@@ -190,17 +190,17 @@ enum {
     ITEM_FILE_LIST_ICON_PLTT,
 };
 
-u16 GetItemGraphicsDatID(u16 item, u32 type);
+u16 GetItemGraphicsDataID(u16 item, u32 type);
 // ARCID_ITEMGRA, and the files of the item icons' cells and animations in it
 u32 PML_ItemGetIconArcID(void);
-u32 PML_ItemGetIconCellDatID(void);
-u32 PML_ItemGetIconAnimDatID(void);
+u32 PML_ItemGetIconCellDataID(void);
+u32 PML_ItemGetIconAnimDataID(void);
 ArcTool *PML_ItemArcHandleCreate(HeapID heapId);
 ItemData *PML_ItemArcHandleReadFile(ArcTool *handle, u16 item, HeapID heapId);
 // Reads one of an item's ITEM_FILE_* files into a new allocation
 void *PML_ItemReadDataFile(u16 item, u32 type, HeapID heapId);
-void setItemNameToStrbuf(StrBuf *stringBuffer, u16 item, HeapID heapId);
-void setItemDescriptionTextToStrbuf(StrBuf *stringBuffer, u16 item, HeapID heapId);
+void setItemNameToStringBuffer(StrBuf *stringBuffer, u16 item, HeapID heapId);
+void setItemDescriptionTextToStringBuffer(StrBuf *stringBuffer, u16 item, HeapID heapId);
 // An ITEM_PARAM_* of an item, read from its file
 s32 GetItemParam(u16 item, u32 param, HeapID heapId);
 s32 PML_ItemGetParam(ItemData *data, u32 param);

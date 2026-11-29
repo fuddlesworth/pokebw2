@@ -102,11 +102,11 @@ static void PassingVehicles_PlayPassSound(FieldSound *sound, const VecFx32 *play
     if (vehicle->soundPlayed != FALSE) {
         return;
     }
-    if (GFL_SndPlayerIsActive(GFL_SndSeqGetPlayerIndex(se))) {
+    if (GFL_SoundPlayerIsActive(GFL_SoundSequenceGetPlayerIndex(se))) {
         return;
     }
     vehicle->soundPlayed = TRUE;
-    FieldSnd_PlayAmbience(sound, se);
+    FieldSound_PlayAmbience(sound, se);
 }
 
 void PassingVehicles_Update(Field *field) {
@@ -126,7 +126,7 @@ void PassingVehicles_Update(Field *field) {
     expObj = Field_GetExpObjSystem(field);
     work = Field_GetGimmickWorkBlock(field, GIMMICK_WORK_ID);
     sound = GameData_GetFieldSoundSystem(gameData);
-    FieldPlayer_GetWPos(Field_GetPlayer(field), &playerPos);
+    FieldPlayer_GetWPosition(Field_GetPlayer(field), &playerPos);
 
     vehicle = &work->vehicles[0];
     if (vehicle->wait != 0) {

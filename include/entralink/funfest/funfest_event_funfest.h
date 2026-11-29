@@ -16,17 +16,17 @@ struct FestMissionEventArgs {
     FestMissionConfig config;
     // Nonzero when the player joins another's mission, 0 when the player hosts it
     u32 joined;
-    // Which message EventFestMissionMessage_Create shows, from message 4
+    // Which message EventFunfestMissionMessage_Create shows, from message 4
     u32 messageType;
 };
 
 // GameEventProviders. args is a FestMissionEventArgs for the start, the message and the mission's window
-GameEvent *EventFestMissionStart_Create(GameSystem *gsys, void *args);
-GameEvent *EventFestMissionMessage_Create(GameSystem *gsys, void *args);
+GameEvent *EventFunfestMissionStart_Create(GameSystem *gsys, void *args);
+GameEvent *EventFunfestMissionMessage_Create(GameSystem *gsys, void *args);
 // args is the field
-GameEvent *EventFestMissionMenu_Create(GameSystem *gsys, void *args);
-GameEvent *EventFestMissionInfo_Create(GameSystem *gsys, void *args);
+GameEvent *EventFunfestMissionMenu_Create(GameSystem *gsys, void *args);
+GameEvent *EventFunfestMissionInfo_Create(GameSystem *gsys, void *args);
 GameEvent *EventFunfestMissionRetire_Create(GameSystem *gsys, void *args);
-GameEvent *EventFestMissionDisconnect_Create(GameSystem *gsys, void *args);
+GameEvent *EventFunfestMissionDisconnect_Create(GameSystem *gsys, void *args);
 
 #endif // POKEBW2_ENTRALINK_FUNFEST_FUNFEST_EVENT_FUNFEST_H

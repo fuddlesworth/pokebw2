@@ -177,7 +177,7 @@ static void FieldTerrainAnimator_LoadSRT(FieldTerrainSRTAnimator *animator, u16 
     void *resAnm;
     u32 i;
 
-    animator->nsbtaData = GFL_ArcSysReadHeapNewLZ(arcId, fileId, FALSE, heapId);
+    animator->nsbtaData = GFL_ArcSystemReadHeapNewLZ(arcId, fileId, FALSE, heapId);
     resAnm = NNS_G3dGetAnmByIdx(animator->nsbtaData, 0);
     animator->chunkStates = GFL_HeapAllocate(heapId, sizeof(FieldTerrainSRTAnimatorChunkState) * chunkCapacity, TRUE,
                                              "field_ground_anime.c", 406);
@@ -248,11 +248,12 @@ static inline NNSG3dResMdl *FieldTerrainSRTAnimatorChunkState_GetFirstMdl(const 
 
 static void FieldTerrainSRTAnimatorChunkState_BindCore(FieldTerrainSRTAnimatorChunkState *state, G3DResource *model,
                                                        G3DResource *textures, NNSG3dRenderObj *renderObj) {
-    NNSG3dResMdl *mdl = FieldTerrainSRTAnimatorChunkState_GetFirstMdl(NNS_G3dGetMdlSet(GFL_G3DResGetResData(model)));
+    NNSG3dResMdl *mdl =
+        FieldTerrainSRTAnimatorChunkState_GetFirstMdl(NNS_G3dGetMdlSet(GFL_G3DResourceGetResourceData(model)));
     NNSG3dResTex *tex;
 
     if (textures != NULL) {
-        tex = GFL_G3DResGetTexData(textures);
+        tex = GFL_G3DResourceGetTexData(textures);
     } else {
         tex = NULL;
     }
@@ -280,7 +281,7 @@ static void FieldTerrainAnimator_LoadTexPat(FieldTerrainTexPatAnimator *animator
                                             G3DResource *worldTextures, HeapID heapId) {
     u32 i;
 
-    animator->animationPack = GFL_ArcSysReadHeapNewLZ(arcId, fileId, FALSE, heapId);
+    animator->animationPack = GFL_ArcSystemReadHeapNewLZ(arcId, fileId, FALSE, heapId);
     for (i = 0; i < animator->animationPack->dataCount; i++) {
         FieldTerrainTexPatAnimation_Init(&animator->animations[i], animator->animationPack, i, worldTextures, heapId);
     }
@@ -318,8 +319,9 @@ static void FieldTerrainTexPatAnimation_Init(FieldTerrainTexPatAnimation *animat
     animation->worldTextures = worldTextures;
     animation->gfbtpData = FieldTerrainTexPatAnimationPack_GetGFBTP(pack, index);
     GFBTPController_LoadFile(animation->gfbtpData, &animation->gfbtpController);
-    animation->privateTextures = GFL_HeapAllocate(heapId, GFL_G3DResGetAllocSize(), TRUE, "field_ground_anime.c", 713);
-    GFL_G3DResSetup(animation->privateTextures, FieldTerrainTexPatAnimationPack_GetNSBTX(pack, index));
+    animation->privateTextures =
+        GFL_HeapAllocate(heapId, GFL_G3DResourceGetAllocSize(), TRUE, "field_ground_anime.c", 713);
+    GFL_G3DResourceSetup(animation->privateTextures, FieldTerrainTexPatAnimationPack_GetNSBTX(pack, index));
     animation->targetCount = GFBTPController_GetTargetCount(&animation->gfbtpController);
     animation->currentValues =
         GFL_HeapAllocate(heapId, animation->targetCount * sizeof(GFBTPValue), TRUE, "field_ground_anime.c", 724);
@@ -401,8 +403,8 @@ static BOOL FieldTerrainTexPatAnimation_HasData(FieldTerrainTexPatAnimation *ani
 
 static int FieldTerrainTexPatAnimation_MatchTextureVRAMAddress(G3DResource *worldTextures, G3DResource *textures,
                                                                u32 textureIndex) {
-    NNSG3dResTex *worldTex = GFL_G3DResGetTexData(worldTextures);
-    NNSG3dResTex *tex = GFL_G3DResGetTexData(textures);
+    NNSG3dResTex *worldTex = GFL_G3DResourceGetTexData(worldTextures);
+    NNSG3dResTex *tex = GFL_G3DResourceGetTexData(textures);
     const NNSG3dResName *name;
     const NNSG3dResDictTexData *data;
     int index;
@@ -417,7 +419,7 @@ static int FieldTerrainTexPatAnimation_MatchTextureVRAMAddress(G3DResource *worl
 }
 
 static int FieldTerrainTexPatAnimation_GetTextureSize(G3DResource *textures, u32 textureIndex) {
-    NNSG3dResTex *tex = GFL_G3DResGetTexData(textures);
+    NNSG3dResTex *tex = GFL_G3DResourceGetTexData(textures);
     const NNSG3dResDictTexData *data = tex != NULL ? NNS_G3dGetResDataByIdx(&tex->dict, textureIndex) : NULL;
     u32 param = data->texImageParam;
 
@@ -431,7 +433,7 @@ static int FieldTerrainTexPatAnimation_GetTextureSize(G3DResource *textures, u32
 }
 
 static void *FieldTerrainTexPatAnimation_GetTextureAddress(G3DResource *textures, u32 textureIndex) {
-    NNSG3dResTex *tex = GFL_G3DResGetTexData(textures);
+    NNSG3dResTex *tex = GFL_G3DResourceGetTexData(textures);
     const NNSG3dResDictTexData *data = tex != NULL ? NNS_G3dGetResDataByIdx(&tex->dict, textureIndex) : NULL;
 
     return (u8 *)tex + tex->texInfo.ofsTex + ((data->texImageParam & 0xffff) << 3);

@@ -124,7 +124,7 @@ static BOOL BattleRecorderMusicalLook_ProcInit(GameProc *proc, u32 *state, void 
         wk->ballEffect[i] = BattleRecorderBallEffect_Init(unit, p->res, i, wk->heapId);
     }
     BattleRecorderResource_LoadOBJ(p->res, BATTLE_RECORDER_RESOURCE_OBJ_MUSICAL_LOOK_BUTTON, wk->heapId);
-    GFL_BGSysSetBGEnabled(0, TRUE);
+    GFL_BGSystemSetBGEnabled(0, TRUE);
 
     BattleRecorderMusicalLook_CreateSearch(wk, p);
 
@@ -185,7 +185,7 @@ static BOOL BattleRecorderMusicalLook_ProcMain(GameProc *proc, u32 *state, void 
         BattleRecorderText_Main(wk->text);
     }
     if (wk->photo != NULL) {
-        MusShotPhoto_Main(wk->photo);
+        MusicalShotPhoto_Main(wk->photo);
     }
     return FALSE;
 }
@@ -223,7 +223,7 @@ static void BattleRecorderMusicalLook_SequenceReturn(BrSeq *p_seqwk, u32 *p_sequ
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
-        SEQ_END,
+        SEQUENCE_END,
     };
     BattleRecorderMusicalLookWork *wk = p_work_adrs;
 
@@ -235,10 +235,10 @@ static void BattleRecorderMusicalLook_SequenceReturn(BrSeq *p_seqwk, u32 *p_sequ
         break;
     case SEQUENCE_FADEOUT_WAIT:
         if (BattleRecorderFade_IsEnd(wk->param->fade)) {
-            *p_sequence = SEQ_END;
+            *p_sequence = SEQUENCE_END;
         }
         break;
-    case SEQ_END:
+    case SEQUENCE_END:
         BattleRecorderSequence_End(wk->seq);
         BattleRecorderProcSystem_Pop(wk->param->procSystem);
         break;
@@ -278,7 +278,8 @@ static void BattleRecorderMusicalLook_SequenceTouch(BrSeq *p_seqwk, u32 *p_seque
 
             pos.x = x;
             pos.y = y;
-            BattleRecorderBallEffect_Start(wk->ballEffect[CLACT_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
+            BattleRecorderBallEffect_Start(wk->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
+                                           &pos);
             BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderMusicalLook_SequenceReturnSearch);
         }
         if (BattleRecorderMusicalLook_GetTrgChange(wk, x, y)) {
@@ -325,7 +326,8 @@ static void BattleRecorderMusicalLook_SequenceDownload(BrSeq *p_seqwk, u32 *p_se
         // The balls turn for at least 96 frames
         wk->cnt++;
         if (BattleRecorderNet_IsRequestEnd(wk->param->net) && wk->cnt > 96) {
-            BattleRecorderBallEffect_Start(wk->ballEffect[CLACT_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_NONE, NULL);
+            BattleRecorderBallEffect_Start(wk->ballEffect[CELL_ACTOR_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_NONE,
+                                           NULL);
             *p_sequence = SEQUENCE_RESULT;
         }
         break;
@@ -357,8 +359,9 @@ static void BattleRecorderMusicalLook_SequenceDownload(BrSeq *p_seqwk, u32 *p_se
             GFL_HIDGetTouchPressedPoint(&x, &y);
             pos.x = x;
             pos.y = y;
-            BattleRecorderBallEffect_Start(wk->ballEffect[CLACT_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
-            GFL_SndSEPlay(SEQ_SE_BREC_06);
+            BattleRecorderBallEffect_Start(wk->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
+                                           &pos);
+            GFL_SoundSEPlay(SEQ_SE_BREC_06);
             BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderMusicalLook_SequenceDownloadEnd);
         }
         break;
@@ -543,7 +546,7 @@ static void BattleRecorderMusicalLook_SequenceStartDownload(BrSeq *p_seqwk, u32 
         BattleRecorderMusicalLook_CreateText(wk, wk->param);
         pos.x = 0x80;
         pos.y = 0x60;
-        BattleRecorderBallEffect_Start(wk->ballEffect[CLACT_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_ROT, &pos);
+        BattleRecorderBallEffect_Start(wk->ballEffect[CELL_ACTOR_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_ROT, &pos);
         *p_sequence = SEQUENCE_FADEIN_START;
         break;
     }
@@ -694,23 +697,23 @@ static void BattleRecorderMusicalLook_SequenceChangeView(BrSeq *p_seqwk, u32 *p_
 static void BattleRecorderMusicalLook_CreatePhoto(BattleRecorderMusicalLookWork *wk,
                                                   BattleRecorderMusicalLookProcParam *param) {
     if (wk->photo == NULL) {
-        BattleRecorderSidebar_SetVisible(param->sidebar, CLACT_SURFACE_MAIN, FALSE);
+        BattleRecorderSidebar_SetVisible(param->sidebar, CELL_ACTOR_SURFACE_MAIN, FALSE);
         BattleRecorderResource_UnloadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_COMMON_M);
-        BattleRecorderResource_UnloadCommonPltt(param->res, CLACT_VRAM_MAIN);
+        BattleRecorderResource_UnloadCommonPltt(param->res, CELL_ACTOR_VRAM_MAIN);
         BattleRecorderGraphic_StartMain3D(param->graphic, wk->heapId);
-        wk->photo = MusShotPhoto_Create(&wk->recv[wk->idx]->shot, wk->heapId);
+        wk->photo = MusicalShotPhoto_Create(&wk->recv[wk->idx]->shot, wk->heapId);
     }
 }
 
 static void BattleRecorderMusicalLook_DeletePhoto(BattleRecorderMusicalLookWork *wk,
                                                   BattleRecorderMusicalLookProcParam *param) {
     if (wk->photo != NULL) {
-        MusShotPhoto_Delete(wk->photo);
+        MusicalShotPhoto_Delete(wk->photo);
         wk->photo = NULL;
         BattleRecorderGraphic_EndMain3D(param->graphic, wk->heapId);
-        BattleRecorderResource_LoadCommonPltt(param->res, CLACT_VRAM_MAIN, wk->heapId);
+        BattleRecorderResource_LoadCommonPltt(param->res, CELL_ACTOR_VRAM_MAIN, wk->heapId);
         BattleRecorderResource_LoadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_COMMON_M, wk->heapId);
-        BattleRecorderSidebar_SetVisible(param->sidebar, CLACT_SURFACE_MAIN, TRUE);
+        BattleRecorderSidebar_SetVisible(param->sidebar, CELL_ACTOR_SURFACE_MAIN, TRUE);
     }
 }
 
@@ -721,7 +724,7 @@ static void BattleRecorderMusicalLook_CreateButton(BattleRecorderMusicalLookWork
     Font *font;
     MsgData *msg;
     BOOL ret;
-    ClActorSetup setup;
+    CellActorSetup setup;
     BattleRecorderResourceObjData obj;
 
     if (wk->msgWin == NULL) {
@@ -729,7 +732,7 @@ static void BattleRecorderMusicalLook_CreateButton(BattleRecorderMusicalLookWork
         msg = BattleRecorderResource_GetMessageData(param->res);
         unit = BattleRecorderGraphic_GetClunit(param->graphic);
 
-        MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
+        MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
         setup.x = 80;
         setup.y = 168;
         setup.sequence = 0;
@@ -737,7 +740,7 @@ static void BattleRecorderMusicalLook_CreateButton(BattleRecorderMusicalLookWork
         unit = BattleRecorderGraphic_GetClunit(param->graphic);
         ret = BattleRecorderResource_GetObjData(param->res, BATTLE_RECORDER_RESOURCE_OBJ_MUSICAL_LOOK_BUTTON, &obj);
         GFL_ASSERT(ret);
-        wk->btn = BattleRecorderButton_InitEx(&setup, 4, 96, CLACT_SURFACE_SUB, unit, wk->bmpoam, font, msg, &obj,
+        wk->btn = BattleRecorderButton_InitEx(&setup, 4, 96, CELL_ACTOR_SURFACE_SUB, unit, wk->bmpoam, font, msg, &obj,
                                               wk->heapId);
 
         wk->msgWin = BattleRecorderMessageWindow_Init(4, 8, 3, 16, 2, 14, wk->que, wk->heapId);
@@ -794,8 +797,8 @@ static void BattleRecorderMusicalLook_CreateSearch(BattleRecorderMusicalLookWork
         }
         BattleRecorderText_Print(wk->text, param->res, 0x2c);
         wk->search = BattleRecorderPokemonSearch_Init(GameData_GetPokedex(param->gameData), param->res, unit,
-                                                      wk->bmpoam, param->fade, wk->ballEffect[CLACT_SURFACE_MAIN],
-                                                      wk->ballEffect[CLACT_SURFACE_SUB], wk->heapId);
+                                                      wk->bmpoam, param->fade, wk->ballEffect[CELL_ACTOR_SURFACE_MAIN],
+                                                      wk->ballEffect[CELL_ACTOR_SURFACE_SUB], wk->heapId);
         BattleRecorderPokemonSearch_StartUp(wk->search);
     }
 }
@@ -806,7 +809,7 @@ static void BattleRecorderMusicalLook_DeleteSearch(BattleRecorderMusicalLookWork
         BattleRecorderPokemonSearch_CleanUp(wk->search);
         BattleRecorderPokemonSearch_Exit(wk->search);
         wk->search = NULL;
-        GFL_BGSysLoadScr(4);
+        GFL_BGSystemLoadScript(4);
         if (wk->text != NULL) {
             BattleRecorderText_Exit(wk->text, param->res);
             wk->text = NULL;
@@ -840,8 +843,9 @@ static BOOL BattleRecorderMusicalLook_GetTrgChange(BattleRecorderMusicalLookWork
 
         pos.x = x;
         pos.y = y;
-        BattleRecorderBallEffect_Start(wk->ballEffect[CLACT_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
-        GFL_SndSEPlay(SEQ_SE_BREC_06);
+        BattleRecorderBallEffect_Start(wk->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
+                                       &pos);
+        GFL_SoundSEPlay(SEQ_SE_BREC_06);
     }
     return ret;
 }
@@ -854,8 +858,9 @@ static BOOL BattleRecorderMusicalLook_GetTrgLeft(BattleRecorderMusicalLookWork *
 
         pos.x = x;
         pos.y = y;
-        BattleRecorderBallEffect_Start(wk->ballEffect[CLACT_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
-        GFL_SndSEPlay(SEQ_SE_BREC_06);
+        BattleRecorderBallEffect_Start(wk->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
+                                       &pos);
+        GFL_SoundSEPlay(SEQ_SE_BREC_06);
     }
     return ret;
 }
@@ -868,8 +873,9 @@ static BOOL BattleRecorderMusicalLook_GetTrgRight(BattleRecorderMusicalLookWork 
 
         pos.x = x;
         pos.y = y;
-        BattleRecorderBallEffect_Start(wk->ballEffect[CLACT_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
-        GFL_SndSEPlay(SEQ_SE_BREC_06);
+        BattleRecorderBallEffect_Start(wk->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
+                                       &pos);
+        GFL_SoundSEPlay(SEQ_SE_BREC_06);
     }
     return ret;
 }

@@ -108,7 +108,7 @@ static void PokemonStatusSkill_DrawPlate(PStatusWork *wk, PStaSkillWork *skill, 
 static void PokemonStatusSkill_UnloadPlate(PStatusWork *wk, PStaSkillWork *skill, SkillPlate *plate);
 static void PokemonStatusSkill_HidePlate(PStatusWork *wk, PStaSkillWork *skill, SkillPlate *plate);
 static void PokemonStatusSkill_GetPlateRect(SkillPlate *plate, TouchRect *rect);
-static void PokemonStatusSkill_GetPlatePosition(SkillPlate *plate, ClActorPos *pos);
+static void PokemonStatusSkill_GetPlatePosition(SkillPlate *plate, CellActorPosition *pos);
 static void PokemonStatusSkill_SetPlateAnim(SkillPlate *plate, u32 anim);
 
 // The Pokémon's move in a slot
@@ -165,7 +165,7 @@ void PokemonStatusSkill_Main(PStatusWork *wk, PStaSkillWork *skill) {
     if (skill->redrawStats == TRUE) {
         done = TRUE;
         for (i = 0; i <= 7; i++) {
-            if (PrintQueue_IsBitmapPending(wk->printQueue, BmpWin_GetBitmap(skill->windows[i])) == TRUE) {
+            if (PrintQueue_IsBitmapPending(wk->printQueue, BmpWindow_GetBitmap(skill->windows[i])) == TRUE) {
                 done = FALSE;
                 break;
             }
@@ -173,9 +173,9 @@ void PokemonStatusSkill_Main(PStatusWork *wk, PStaSkillWork *skill) {
         if (done == TRUE) {
             for (i = 0; i <= 7; i++) {
                 window = skill->windows[i];
-                BmpWin_FlushChar(window);
-                BmpWin_FlushMap(window);
-                GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
+                BmpWindow_FlushChar(window);
+                BmpWindow_FlushMap(window);
+                GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
             }
             PokemonStatusSkill_DrawStats(wk, skill);
             skill->redrawStats = FALSE;
@@ -184,7 +184,7 @@ void PokemonStatusSkill_Main(PStatusWork *wk, PStaSkillWork *skill) {
     if (skill->redrawDetail == TRUE) {
         done = TRUE;
         for (i = 8; i <= 11; i++) {
-            if (PrintQueue_IsBitmapPending(wk->printQueue, BmpWin_GetBitmap(skill->windows[i])) == TRUE) {
+            if (PrintQueue_IsBitmapPending(wk->printQueue, BmpWindow_GetBitmap(skill->windows[i])) == TRUE) {
                 done = FALSE;
                 break;
             }
@@ -192,20 +192,20 @@ void PokemonStatusSkill_Main(PStatusWork *wk, PStaSkillWork *skill) {
         if (done == TRUE) {
             for (i = 8; i <= 11; i++) {
                 window = skill->windows[i];
-                BmpWin_FlushChar(window);
-                BmpWin_FlushMap(window);
-                GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
+                BmpWindow_FlushChar(window);
+                BmpWindow_FlushMap(window);
+                GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
             }
             PokemonStatusSkill_DrawDetail(wk, skill);
             skill->redrawDetail = FALSE;
         }
     }
     if (skill->redrawMessage == TRUE &&
-        PrintQueue_IsBitmapPending(wk->printQueue, BmpWin_GetBitmap(skill->windows[12])) == FALSE) {
+        PrintQueue_IsBitmapPending(wk->printQueue, BmpWindow_GetBitmap(skill->windows[12])) == FALSE) {
         window = skill->windows[12];
-        BmpWin_FlushChar(window);
-        BmpWin_FlushMap(window);
-        GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
+        BmpWindow_FlushChar(window);
+        BmpWindow_FlushMap(window);
+        GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
         skill->redrawMessage = FALSE;
     }
     if (skill->isSwapPending == TRUE && PrintQueue_IsEmpty(wk->printQueue) == TRUE) {
@@ -213,7 +213,7 @@ void PokemonStatusSkill_Main(PStatusWork *wk, PStaSkillWork *skill) {
         PokemonStatusSkill_SetPlateAnim(&skill->plates[skill->swapSrc], PLATE_ANIM_NORMAL);
         skill->swapSrc = SLOT_NONE;
         PokemonStatusSkill_SelectMove(wk, skill, skill->cursor, FALSE);
-        ClActor_SetVisible(skill->actors[3], FALSE);
+        CellActor_SetVisible(skill->actors[3], FALSE);
         skill->isSwapPending = FALSE;
     }
     for (i = 0; i < PLATE_COUNT; i++) {
@@ -223,12 +223,12 @@ void PokemonStatusSkill_Main(PStatusWork *wk, PStaSkillWork *skill) {
         skill->exitTimer++;
         if (skill->exitTimer % 8 < 4) {
             if (skill->forgetConfirmed == TRUE) {
-                ClActor_SetSequence(skill->plates[skill->cursor].plate, 15);
+                CellActor_SetSequence(skill->plates[skill->cursor].plate, 15);
             } else {
                 PokemonStatusSkill_SetPlateAnim(&skill->plates[skill->cursor], PLATE_ANIM_NORMAL);
             }
         } else if (skill->forgetConfirmed == TRUE) {
-            ClActor_SetSequence(skill->plates[skill->cursor].plate, 16);
+            CellActor_SetSequence(skill->plates[skill->cursor].plate, 16);
         } else {
             PokemonStatusSkill_SetPlateAnim(&skill->plates[skill->cursor], PLATE_ANIM_SELECTED);
         }
@@ -264,7 +264,7 @@ void PokemonStatusSkill_FreeResources(PStatusWork *wk, PStaSkillWork *skill) {
 }
 
 void PokemonStatusSkill_CreateActors(PStatusWork *wk, PStaSkillWork *skill) {
-    ClActorSetup setup;
+    CellActorSetup setup;
     u8 i;
 
     setup.x = 159;
@@ -273,35 +273,35 @@ void PokemonStatusSkill_CreateActors(PStatusWork *wk, PStaSkillWork *skill) {
     setup.bgPriority = 1;
     setup.sequence = 0;
     skill->actors[0] =
-        ClActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(7)], wk->clResources[PSTA_RESOURCE_PLTT(5)],
-                       wk->clResources[PSTA_RESOURCE_CELL(6)], &setup, 1, wk->heapId);
-    ClActor_SetVisible(skill->actors[0], FALSE);
+        CellActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(7)], wk->clResources[PSTA_RESOURCE_PLTT(5)],
+                         wk->clResources[PSTA_RESOURCE_CELL(6)], &setup, 1, wk->heapId);
+    CellActor_SetVisible(skill->actors[0], FALSE);
     setup.x = 172;
     setup.y = 56;
     skill->actors[1] =
-        ClActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(4)], wk->clResources[PSTA_RESOURCE_PLTT(4)],
-                       wk->clResources[PSTA_RESOURCE_CELL(4)], &setup, 1, wk->heapId);
-    ClActor_SetVisible(skill->actors[1], FALSE);
+        CellActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(4)], wk->clResources[PSTA_RESOURCE_PLTT(4)],
+                         wk->clResources[PSTA_RESOURCE_CELL(4)], &setup, 1, wk->heapId);
+    CellActor_SetVisible(skill->actors[1], FALSE);
     setup.bgPriority = 0;
     skill->actors[2] =
-        ClActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(9)], wk->clResources[PSTA_RESOURCE_PLTT(11)],
-                       wk->clResources[PSTA_RESOURCE_CELL(8)], &setup, 0, wk->heapId);
-    ClActor_SetVisible(skill->actors[2], FALSE);
+        CellActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(9)], wk->clResources[PSTA_RESOURCE_PLTT(11)],
+                         wk->clResources[PSTA_RESOURCE_CELL(8)], &setup, 0, wk->heapId);
+    CellActor_SetVisible(skill->actors[2], FALSE);
     setup.sequence = 5;
     setup.priority = 8;
     skill->actors[3] =
-        ClActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(9)], wk->clResources[PSTA_RESOURCE_PLTT(11)],
-                       wk->clResources[PSTA_RESOURCE_CELL(8)], &setup, 0, wk->heapId);
-    ClActor_SetVisible(skill->actors[3], FALSE);
-    ClActor_SetAutoAnim(skill->actors[3], TRUE);
+        CellActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(9)], wk->clResources[PSTA_RESOURCE_PLTT(11)],
+                         wk->clResources[PSTA_RESOURCE_CELL(8)], &setup, 0, wk->heapId);
+    CellActor_SetVisible(skill->actors[3], FALSE);
+    CellActor_SetAutoAnim(skill->actors[3], TRUE);
     setup.sequence = 2;
     setup.priority = 4;
     setup.bgPriority = 0;
     skill->actors[4] =
-        ClActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(9)], wk->clResources[PSTA_RESOURCE_PLTT(11)],
-                       wk->clResources[PSTA_RESOURCE_CELL(8)], &setup, 0, wk->heapId);
-    ClActor_SetVisible(skill->actors[4], FALSE);
-    ClActor_SetAutoAnim(skill->actors[4], TRUE);
+        CellActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(9)], wk->clResources[PSTA_RESOURCE_PLTT(11)],
+                         wk->clResources[PSTA_RESOURCE_CELL(8)], &setup, 0, wk->heapId);
+    CellActor_SetVisible(skill->actors[4], FALSE);
+    CellActor_SetAutoAnim(skill->actors[4], TRUE);
     for (i = 0; i < skill->moveCount; i++) {
         PokemonStatusSkill_CreatePlate(wk, skill, &skill->plates[i], i);
     }
@@ -313,21 +313,21 @@ void PokemonStatusSkill_FreeActors(PStatusWork *wk, PStaSkillWork *skill) {
     for (i = 0; i < skill->moveCount; i++) {
         PokemonStatusSkill_FreePlate(wk, skill, &skill->plates[i]);
     }
-    ClActor_Delete(skill->actors[0]);
-    ClActor_Delete(skill->actors[1]);
-    ClActor_Delete(skill->actors[2]);
-    ClActor_Delete(skill->actors[3]);
-    ClActor_Delete(skill->actors[4]);
+    CellActor_Delete(skill->actors[0]);
+    CellActor_Delete(skill->actors[1]);
+    CellActor_Delete(skill->actors[2]);
+    CellActor_Delete(skill->actors[3]);
+    CellActor_Delete(skill->actors[4]);
 }
 
 void PokemonStatusSkill_Load(PStatusWork *wk, PStaSkillWork *skill) {
     u8 i;
 
     for (i = 0; i < SKILL_WINDOW_COUNT; i++) {
-        skill->windows[i] = BmpWin_CreateDynamic(4, sSkillWindows[i].x, sSkillWindows[i].y, sSkillWindows[i].width,
-                                                 sSkillWindows[i].height, 14, 1);
+        skill->windows[i] = BmpWindow_CreateDynamic(4, sSkillWindows[i].x, sSkillWindows[i].y, sSkillWindows[i].width,
+                                                    sSkillWindows[i].height, 14, 1);
     }
-    BmpWin_SetPalette(skill->windows[1], 13);
+    BmpWindow_SetPalette(skill->windows[1], 13);
     PokemonStatusSkill_PrintStats(wk, skill);
     for (i = 0; i < skill->moveCount; i++) {
         PokemonStatusSkill_LoadPlate(wk, skill, &skill->plates[i]);
@@ -341,13 +341,13 @@ void PokemonStatusSkill_Load(PStatusWork *wk, PStaSkillWork *skill) {
 void PokemonStatusSkill_Draw(PStatusWork *wk, PStaSkillWork *skill) {
     u8 i;
 
-    GFL_BGSysLoadScrArea(2, 0, 0, 32, 24, skill->screens[0].screen->rawData, 0, 0, 32, 32);
-    GFL_BGSysQueueScrLoad(2);
+    GFL_BGSystemLoadScriptArea(2, 0, 0, 32, 24, skill->screens[0].screen->rawData, 0, 0, 32, 32);
+    GFL_BGSystemQueueScriptLoad(2);
     PokemonStatusSkill_DrawStats(wk, skill);
     for (i = 0; i < skill->moveCount; i++) {
         PokemonStatusSkill_DrawPlate(wk, skill, &skill->plates[i]);
     }
-    ClActor_SetSequence(wk->buttons[PSTA_BUTTON_SKILL], 4);
+    CellActor_SetSequence(wk->buttons[PSTA_BUTTON_SKILL], 4);
 }
 
 void PokemonStatusSkill_Unload(PStatusWork *wk, PStaSkillWork *skill) {
@@ -357,7 +357,7 @@ void PokemonStatusSkill_Unload(PStatusWork *wk, PStaSkillWork *skill) {
         PokemonStatusSkill_UnloadPlate(wk, skill, &skill->plates[i]);
     }
     for (i = 0; i < SKILL_WINDOW_COUNT; i++) {
-        BmpWin_Free(skill->windows[i]);
+        BmpWindow_Free(skill->windows[i]);
     }
     skill->isShown = FALSE;
 }
@@ -368,15 +368,15 @@ void PokemonStatusSkill_Clear(PStatusWork *wk, PStaSkillWork *skill) {
     for (i = 0; i < skill->moveCount; i++) {
         PokemonStatusSkill_HidePlate(wk, skill, &skill->plates[i]);
     }
-    GFL_BGSysFillScrArea(1, 0, 0, 0, 19, 21, 16);
-    GFL_BGSysLoadScr(1);
-    GFL_BGSysFillScrAsync(4, 0);
-    GFL_BGSysQueueScrLoad(4);
-    ClActor_SetVisible(skill->actors[0], FALSE);
-    ClActor_SetVisible(skill->actors[1], FALSE);
-    ClActor_SetVisible(wk->typeIcons[0], FALSE);
-    ClActor_SetVisible(wk->typeIcons[1], FALSE);
-    ClActor_SetSequence(wk->buttons[PSTA_BUTTON_SKILL], 1);
+    GFL_BGSystemFillScriptArea(1, 0, 0, 0, 19, 21, 16);
+    GFL_BGSystemLoadScript(1);
+    GFL_BGSystemFillScriptAsync(4, 0);
+    GFL_BGSystemQueueScriptLoad(4);
+    CellActor_SetVisible(skill->actors[0], FALSE);
+    CellActor_SetVisible(skill->actors[1], FALSE);
+    CellActor_SetVisible(wk->typeIcons[0], FALSE);
+    CellActor_SetVisible(wk->typeIcons[1], FALSE);
+    CellActor_SetSequence(wk->buttons[PSTA_BUTTON_SKILL], 1);
 }
 
 static void PokemonStatusSkill_PrintStats(PStatusWork *wk, PStaSkillWork *skill) {
@@ -388,21 +388,21 @@ static void PokemonStatusSkill_DrawStats(PStatusWork *wk, PStaSkillWork *skill) 
     u8 i;
     BmpWin *window;
 
-    GFL_BGSysFillScrAsync(4, 0);
+    GFL_BGSystemFillScriptAsync(4, 0);
     for (i = 0; i <= 7; i++) {
         window = skill->windows[i];
-        BmpWin_FlushChar(window);
-        BmpWin_FlushMap(window);
-        GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
+        BmpWindow_FlushChar(window);
+        BmpWindow_FlushMap(window);
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
     }
-    GFL_BGSysBufferScrDefault(6, skill->screens[1].screen->rawData, skill->screens[1].screen->szByte);
-    GFL_BGSysQueueScrLoad(6);
-    GFL_BGSysLoadScrArea(5, 0, 0, 32, 3, skill->screens[3].screen->rawData, 0, 0, 32, 32);
-    GFL_BGSysQueueScrLoad(5);
-    ClActor_SetVisible(skill->actors[0], TRUE);
-    ClActor_SetVisible(skill->actors[1], FALSE);
-    ClActor_SetVisible(wk->typeIcons[0], FALSE);
-    ClActor_SetVisible(wk->typeIcons[1], FALSE);
+    GFL_BGSystemBufferScriptDefault(6, skill->screens[1].screen->rawData, skill->screens[1].screen->szByte);
+    GFL_BGSystemQueueScriptLoad(6);
+    GFL_BGSystemLoadScriptArea(5, 0, 0, 32, 3, skill->screens[3].screen->rawData, 0, 0, 32, 32);
+    GFL_BGSystemQueueScriptLoad(5);
+    CellActor_SetVisible(skill->actors[0], TRUE);
+    CellActor_SetVisible(skill->actors[1], FALSE);
+    CellActor_SetVisible(wk->typeIcons[0], FALSE);
+    CellActor_SetVisible(wk->typeIcons[1], FALSE);
 }
 
 static void PokemonStatusSkill_PrintDetail(PStatusWork *wk, PStaSkillWork *skill) {
@@ -415,55 +415,55 @@ static void PokemonStatusSkill_DrawDetail(PStatusWork *wk, PStaSkillWork *skill)
     BoxPkm *pkm;
     u32 type1;
     u32 type2;
-    ClActorPos pos;
+    CellActorPosition pos;
     NNSG2dImageProxy proxy1;
     NNSG2dImageProxy proxy2;
 
-    GFL_BGSysFillScrAsync(4, 0);
+    GFL_BGSystemFillScriptAsync(4, 0);
     for (i = 8; i <= 11; i++) {
         window = skill->windows[i];
-        BmpWin_FlushChar(window);
-        BmpWin_FlushMap(window);
-        GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
+        BmpWindow_FlushChar(window);
+        BmpWindow_FlushMap(window);
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
     }
-    GFL_BGSysLoadScrCore(6, skill->screens[2].screen->rawData, skill->screens[2].screen->szByte, 0);
-    GFL_BGSysBufferScrDefault(6, skill->screens[2].screen->rawData, skill->screens[2].screen->szByte);
-    GFL_BGSysQueueScrLoad(6);
-    GFL_BGSysLoadScrArea(5, 0, 0, 32, 3, skill->screens[4].screen->rawData, 0, 0, 32, 32);
-    GFL_BGSysQueueScrLoad(5);
-    ClActor_SetVisible(skill->actors[0], FALSE);
-    ClActor_SetVisible(skill->actors[1], TRUE);
+    GFL_BGSystemLoadScriptCore(6, skill->screens[2].screen->rawData, skill->screens[2].screen->szByte, 0);
+    GFL_BGSystemBufferScriptDefault(6, skill->screens[2].screen->rawData, skill->screens[2].screen->szByte);
+    GFL_BGSystemQueueScriptLoad(6);
+    GFL_BGSystemLoadScriptArea(5, 0, 0, 32, 3, skill->screens[4].screen->rawData, 0, 0, 32, 32);
+    GFL_BGSystemQueueScriptLoad(5);
+    CellActor_SetVisible(skill->actors[0], FALSE);
+    CellActor_SetVisible(skill->actors[1], TRUE);
     for (i = 0; i < skill->moveCount; i++) {
         PokemonStatusSkill_DrawPlate(wk, skill, &skill->plates[i]);
     }
     pkm = PokemonStatus_GetBoxPkm(wk);
     type1 = PML_PkmGetParam(pkm, PKM_PARAM_TYPE1, NULL);
     type2 = PML_PkmGetParam(pkm, PKM_PARAM_TYPE2, NULL);
-    ClActSys_GetCharProxy(wk->typeIconChars[type1], &proxy1);
-    ClActor_SetImageProxy(wk->typeIcons[0], &proxy1);
-    ClActor_SetPalette(wk->typeIcons[0], AppMenuCommon_GetTypeIconPaletteIndex(type1), 1);
+    CellActorSystem_GetCharProxy(wk->typeIconChars[type1], &proxy1);
+    CellActor_SetImageProxy(wk->typeIcons[0], &proxy1);
+    CellActor_SetPalette(wk->typeIcons[0], AppMenuCommon_GetTypeIconPaletteIndex(type1), 1);
     pos.x = 208;
     pos.y = 120;
-    ClActor_SetSurfacePos(wk->typeIcons[0], &pos, 0);
-    ClActor_SetVisible(wk->typeIcons[0], TRUE);
-    ClActor_SetBgPriority(wk->typeIcons[0], 0);
+    CellActor_SetSurfacePosition(wk->typeIcons[0], &pos, 0);
+    CellActor_SetVisible(wk->typeIcons[0], TRUE);
+    CellActor_SetBgPriority(wk->typeIcons[0], 0);
     if (type1 != type2) {
-        ClActSys_GetCharProxy(wk->typeIconChars[type2], &proxy2);
-        ClActor_SetImageProxy(wk->typeIcons[1], &proxy2);
-        ClActor_SetPalette(wk->typeIcons[1], AppMenuCommon_GetTypeIconPaletteIndex(type2), 1);
+        CellActorSystem_GetCharProxy(wk->typeIconChars[type2], &proxy2);
+        CellActor_SetImageProxy(wk->typeIcons[1], &proxy2);
+        CellActor_SetPalette(wk->typeIcons[1], AppMenuCommon_GetTypeIconPaletteIndex(type2), 1);
         pos.x = 240;
         pos.y = 120;
-        ClActor_SetSurfacePos(wk->typeIcons[1], &pos, 0);
-        ClActor_SetVisible(wk->typeIcons[1], TRUE);
-        ClActor_SetBgPriority(wk->typeIcons[1], 0);
+        CellActor_SetSurfacePosition(wk->typeIcons[1], &pos, 0);
+        CellActor_SetVisible(wk->typeIcons[1], TRUE);
+        CellActor_SetBgPriority(wk->typeIcons[1], 0);
     } else {
-        ClActor_SetVisible(wk->typeIcons[1], FALSE);
+        CellActor_SetVisible(wk->typeIcons[1], FALSE);
     }
 }
 
 static void PokemonStatusSkill_PrintStatValues(PStatusWork *wk, PStaSkillWork *skill) {
     PartyPkm *pkm = PokemonStatus_GetPartyPkm(wk);
-    u32 nature = PokeParty_GetParam(pkm, PKM_PARAM_NATURE, NULL);
+    u32 nature = PokemonParty_GetParam(pkm, PKM_PARAM_NATURE, NULL);
     WordSet *wordSet;
     u32 ability;
     MsgData *msgData;
@@ -471,70 +471,70 @@ static void PokemonStatusSkill_PrintStatValues(PStatusWork *wk, PStaSkillWork *s
 
     PokemonStatus_PrintToWindow(wk, skill->windows[0], 0x6e, 25, 1, PRINT_COLOR(15, 2, 0));
     wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
-    WordSetNumber(wordSet, 0, PokeParty_GetParam(pkm, PKM_PARAM_HP, NULL), 3, 1, 1);
+    WordSetNumber(wordSet, 0, PokemonParty_GetParam(pkm, PKM_PARAM_HP, NULL), 3, 1, 1);
     PokemonStatus_PrintFormattedRightToWindow(wk, skill->windows[0], wordSet, 0x77, 89, 1, PRINT_COLOR(1, 2, 0));
     GFL_WordSetSystemFree(wordSet);
     PokemonStatus_PrintToWindow(wk, skill->windows[0], 0x75, 93, 1, PRINT_COLOR(1, 2, 0));
     wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
-    WordSetNumber(wordSet, 0, PokeParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL), 3, 1, 1);
+    WordSetNumber(wordSet, 0, PokemonParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL), 3, 1, 1);
     PokemonStatus_PrintFormattedRightToWindow(wk, skill->windows[0], wordSet, 0x76, 121, 1, PRINT_COLOR(1, 2, 0));
     GFL_WordSetSystemFree(wordSet);
 
     PokemonStatus_PrintToWindow(wk, skill->windows[2], 0x6f, 1, 1,
                                 PokemonStatusSkill_GetStatColor(wk, skill, nature, 1));
     wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
-    WordSetNumber(wordSet, 0, PokeParty_GetParam(pkm, PKM_PARAM_ATTACK, NULL), 3, 1, 1);
+    WordSetNumber(wordSet, 0, PokemonParty_GetParam(pkm, PKM_PARAM_ATTACK, NULL), 3, 1, 1);
     PokemonStatus_PrintFormattedRightToWindow(wk, skill->windows[2], wordSet, 0x78, 105, 1, PRINT_COLOR(1, 2, 0));
     GFL_WordSetSystemFree(wordSet);
     PokemonStatus_PrintToWindow(wk, skill->windows[3], 0x70, 1, 1,
                                 PokemonStatusSkill_GetStatColor(wk, skill, nature, 2));
     wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
-    WordSetNumber(wordSet, 0, PokeParty_GetParam(pkm, PKM_PARAM_DEFENSE, NULL), 3, 1, 1);
+    WordSetNumber(wordSet, 0, PokemonParty_GetParam(pkm, PKM_PARAM_DEFENSE, NULL), 3, 1, 1);
     PokemonStatus_PrintFormattedRightToWindow(wk, skill->windows[3], wordSet, 0x79, 105, 1, PRINT_COLOR(1, 2, 0));
     GFL_WordSetSystemFree(wordSet);
     PokemonStatus_PrintToWindow(wk, skill->windows[4], 0x71, 1, 1,
                                 PokemonStatusSkill_GetStatColor(wk, skill, nature, 3));
     wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
-    WordSetNumber(wordSet, 0, PokeParty_GetParam(pkm, PKM_PARAM_SP_ATTACK, NULL), 3, 1, 1);
+    WordSetNumber(wordSet, 0, PokemonParty_GetParam(pkm, PKM_PARAM_SP_ATTACK, NULL), 3, 1, 1);
     PokemonStatus_PrintFormattedRightToWindow(wk, skill->windows[4], wordSet, 0x7a, 105, 1, PRINT_COLOR(1, 2, 0));
     GFL_WordSetSystemFree(wordSet);
     PokemonStatus_PrintToWindow(wk, skill->windows[5], 0x72, 1, 1,
                                 PokemonStatusSkill_GetStatColor(wk, skill, nature, 4));
     wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
-    WordSetNumber(wordSet, 0, PokeParty_GetParam(pkm, PKM_PARAM_SP_DEFENSE, NULL), 3, 1, 1);
+    WordSetNumber(wordSet, 0, PokemonParty_GetParam(pkm, PKM_PARAM_SP_DEFENSE, NULL), 3, 1, 1);
     PokemonStatus_PrintFormattedRightToWindow(wk, skill->windows[5], wordSet, 0x7b, 105, 1, PRINT_COLOR(1, 2, 0));
     GFL_WordSetSystemFree(wordSet);
     PokemonStatus_PrintToWindow(wk, skill->windows[6], 0x73, 1, 1,
                                 PokemonStatusSkill_GetStatColor(wk, skill, nature, 5));
     wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
-    WordSetNumber(wordSet, 0, PokeParty_GetParam(pkm, PKM_PARAM_SPEED, NULL), 3, 1, 1);
+    WordSetNumber(wordSet, 0, PokemonParty_GetParam(pkm, PKM_PARAM_SPEED, NULL), 3, 1, 1);
     PokemonStatus_PrintFormattedRightToWindow(wk, skill->windows[6], wordSet, 0x7c, 105, 1, PRINT_COLOR(1, 2, 0));
     GFL_WordSetSystemFree(wordSet);
 
     PokemonStatus_PrintToWindow(wk, skill->windows[7], 0x74, 5, 1, PRINT_COLOR(15, 2, 0));
-    ability = PokeParty_GetParam(pkm, PKM_PARAM_ABILITY, NULL);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ABILITY_DESCRIPTIONS, wk->heapId);
-    str = GFL_MsgDataLoadStrbufNew(msgData, ability);
-    PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(skill->windows[7]), 5, 17, str, wk->font,
+    ability = PokemonParty_GetParam(pkm, PKM_PARAM_ABILITY, NULL);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ABILITY_DESCRIPTIONS, wk->heapId);
+    str = GFL_MessageDataLoadStringBufferNew(msgData, ability);
+    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(skill->windows[7]), 5, 17, str, wk->font,
                           PRINT_COLOR(1, 2, 0));
-    GFL_StrBufFree(str);
-    GFL_MsgDataFree(msgData);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ABILITY_NAMES, wk->heapId);
-    str = GFL_MsgDataLoadStrbufNew(msgData, ability);
-    PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(skill->windows[7]), 65, 1, str, wk->font,
+    GFL_StringBufFree(str);
+    GFL_MessageDataFree(msgData);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ABILITY_NAMES, wk->heapId);
+    str = GFL_MessageDataLoadStringBufferNew(msgData, ability);
+    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(skill->windows[7]), 65, 1, str, wk->font,
                           PRINT_COLOR(1, 2, 0));
-    GFL_StrBufFree(str);
-    GFL_MsgDataFree(msgData);
+    GFL_StringBufFree(str);
+    GFL_MessageDataFree(msgData);
     skill->redrawStats = TRUE;
 }
 
 static void PokemonStatusSkill_DrawHpBar(PStatusWork *wk, PStaSkillWork *skill) {
     PartyPkm *pkm = PokemonStatus_GetPartyPkm(wk);
-    u16 maxHp = PokeParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL);
-    u16 hp = PokeParty_GetParam(pkm, PKM_PARAM_HP, NULL);
+    u16 maxHp = PokemonParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL);
+    u16 hp = PokemonParty_GetParam(pkm, PKM_PARAM_HP, NULL);
     u8 color = HPGauge_GetColor(hp, maxHp);
     u8 width = HPGauge_GetFill(hp, maxHp, 48);
-    GFLBitmap *bitmap = BmpWin_GetBitmap(skill->windows[1]);
+    GFLBitmap *bitmap = BmpWindow_GetBitmap(skill->windows[1]);
     u8 top;
     u8 bottom;
 
@@ -565,7 +565,7 @@ static void PokemonStatusSkill_PrintMoveDetail(PStatusWork *wk, PStaSkillWork *s
     NNSG2dImageProxy proxy;
 
     for (i = 8; i <= 11; i++) {
-        GFL_BitmapFill(BmpWin_GetBitmap(skill->windows[i]), 0);
+        GFL_BitmapFill(BmpWindow_GetBitmap(skill->windows[i]), 0);
     }
     if (skill->cursor < PLATE_NEW) {
         move = PML_PkmGetParam(pkm, PKM_PARAM_MOVE1 + skill->cursor, NULL);
@@ -580,9 +580,9 @@ static void PokemonStatusSkill_PrintMoveDetail(PStatusWork *wk, PStaSkillWork *s
     }
     PokemonStatus_PrintToWindow(wk, skill->windows[8], 0x95, 1, 1, PRINT_COLOR(15, 2, 0));
     category = PML_MoveGetCategory(move);
-    ClActSys_GetCharProxy(wk->clResources[PSTA_RESOURCE_CHAR(4) + category], &proxy);
-    ClActor_SetImageProxy(skill->actors[1], &proxy);
-    ClActor_SetPalette(skill->actors[1], AppMenuCommon_GetCategoryIconPaletteIndex(category), 1);
+    CellActorSystem_GetCharProxy(wk->clResources[PSTA_RESOURCE_CHAR(4) + category], &proxy);
+    CellActor_SetImageProxy(skill->actors[1], &proxy);
+    CellActor_SetPalette(skill->actors[1], AppMenuCommon_GetCategoryIconPaletteIndex(category), 1);
     PokemonStatus_PrintToWindow(wk, skill->windows[9], 0x93, 1, 1, PRINT_COLOR(15, 2, 0));
     power = PML_MoveGetBasePower(move);
     if (power <= 1) {
@@ -603,12 +603,12 @@ static void PokemonStatusSkill_PrintMoveDetail(PStatusWork *wk, PStaSkillWork *s
         PokemonStatus_PrintFormattedToWindow(wk, skill->windows[10], wordSet, 0x97, 81, 1, PRINT_COLOR(1, 2, 0));
         GFL_WordSetSystemFree(wordSet);
     }
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_DESCRIPTIONS, wk->heapId);
-    str = GFL_MsgDataLoadStrbufNew(msgData, move);
-    PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(skill->windows[11]), 1, 1, str, wk->font,
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_DESCRIPTIONS, wk->heapId);
+    str = GFL_MessageDataLoadStringBufferNew(msgData, move);
+    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(skill->windows[11]), 1, 1, str, wk->font,
                           PRINT_COLOR(1, 2, 0));
-    GFL_StrBufFree(str);
-    GFL_MsgDataFree(msgData);
+    GFL_StringBufFree(str);
+    GFL_MessageDataFree(msgData);
     skill->redrawMessage = FALSE;
     skill->redrawDetail = TRUE;
 }
@@ -618,10 +618,10 @@ void PokemonStatusSkill_LoadForget(PStatusWork *wk, PStaSkillWork *skill) {
     PokemonStatusOamSetup setup;
 
     for (i = 0; i < SKILL_WINDOW_COUNT; i++) {
-        skill->windows[i] = BmpWin_CreateDynamic(4, sSkillWindows[i].x, sSkillWindows[i].y, sSkillWindows[i].width,
-                                                 sSkillWindows[i].height, 14, 1);
+        skill->windows[i] = BmpWindow_CreateDynamic(4, sSkillWindows[i].x, sSkillWindows[i].y, sSkillWindows[i].width,
+                                                    sSkillWindows[i].height, 14, 1);
     }
-    BmpWin_SetPalette(skill->windows[1], 13);
+    BmpWindow_SetPalette(skill->windows[1], 13);
     PokemonStatusSkill_PrintDetail(wk, skill);
     for (i = 0; i < skill->moveCount; i++) {
         PokemonStatusSkill_LoadPlate(wk, skill, &skill->plates[i]);
@@ -650,13 +650,13 @@ void PokemonStatusSkill_LoadForget(PStatusWork *wk, PStaSkillWork *skill) {
 void PokemonStatusSkill_DrawForget(PStatusWork *wk, PStaSkillWork *skill) {
     u8 i;
 
-    GFL_BGSysLoadScrArea(2, 0, 0, 32, 24, skill->screens[0].screen->rawData, 0, 0, 32, 32);
-    GFL_BGSysQueueScrLoad(2);
+    GFL_BGSystemLoadScriptArea(2, 0, 0, 32, 24, skill->screens[0].screen->rawData, 0, 0, 32, 32);
+    GFL_BGSystemQueueScriptLoad(2);
     PokemonStatusSkill_DrawDetail(wk, skill);
     for (i = 0; i < skill->moveCount; i++) {
         PokemonStatusSkill_DrawPlate(wk, skill, &skill->plates[i]);
     }
-    ClActor_SetSequence(wk->buttons[PSTA_BUTTON_SKILL], 4);
+    CellActor_SetSequence(wk->buttons[PSTA_BUTTON_SKILL], 4);
     if (skill->moveCount == PLATE_COUNT) {
         skill->cursor = PLATE_NEW;
     } else {
@@ -677,7 +677,7 @@ void PokemonStatusSkill_UnloadForget(PStatusWork *wk, PStaSkillWork *skill) {
         PokemonStatusSkill_UnloadPlate(wk, skill, &skill->plates[i]);
     }
     for (i = 0; i < SKILL_WINDOW_COUNT; i++) {
-        BmpWin_Free(skill->windows[i]);
+        BmpWindow_Free(skill->windows[i]);
     }
     skill->isShown = FALSE;
 }
@@ -688,15 +688,15 @@ void PokemonStatusSkill_ClearForget(PStatusWork *wk, PStaSkillWork *skill) {
     for (i = 0; i < skill->moveCount; i++) {
         PokemonStatusSkill_HidePlate(wk, skill, &skill->plates[i]);
     }
-    GFL_BGSysFillScrArea(1, 0, 0, 0, 19, 21, 16);
-    GFL_BGSysLoadScr(1);
-    GFL_BGSysFillScrAsync(4, 0);
-    GFL_BGSysQueueScrLoad(4);
-    ClActor_SetVisible(skill->actors[0], FALSE);
-    ClActor_SetVisible(skill->actors[1], FALSE);
-    ClActor_SetVisible(wk->typeIcons[0], FALSE);
-    ClActor_SetVisible(wk->typeIcons[1], FALSE);
-    ClActor_SetSequence(wk->buttons[PSTA_BUTTON_SKILL], 1);
+    GFL_BGSystemFillScriptArea(1, 0, 0, 0, 19, 21, 16);
+    GFL_BGSystemLoadScript(1);
+    GFL_BGSystemFillScriptAsync(4, 0);
+    GFL_BGSystemQueueScriptLoad(4);
+    CellActor_SetVisible(skill->actors[0], FALSE);
+    CellActor_SetVisible(skill->actors[1], FALSE);
+    CellActor_SetVisible(wk->typeIcons[0], FALSE);
+    CellActor_SetVisible(wk->typeIcons[1], FALSE);
+    CellActor_SetSequence(wk->buttons[PSTA_BUTTON_SKILL], 1);
 }
 
 static void PokemonStatusSkill_HandleInput(PStatusWork *wk, PStaSkillWork *skill) {
@@ -713,7 +713,7 @@ static void PokemonStatusSkill_HandleInput(PStatusWork *wk, PStaSkillWork *skill
 }
 
 static BOOL PokemonStatusSkill_HandleKeys(PStatusWork *wk, PStaSkillWork *skill) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
     if (skill->isDragging == TRUE) {
         return FALSE;
@@ -725,24 +725,24 @@ static BOOL PokemonStatusSkill_HandleKeys(PStatusWork *wk, PStaSkillWork *skill)
             PokemonStatus_EnableInput(wk, FALSE);
             PokemonStatusSkill_SelectMove(wk, skill, skill->cursor, FALSE);
             PokemonStatusSkill_PrintDetail(wk, skill);
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             return TRUE;
         }
     } else if (GCTX_HIDGetPressedKeys() == PAD_BUTTON_B && skill->isSwapping == FALSE) {
         PokemonStatus_EnableInput(wk, TRUE);
-        ClActor_SetSequence(wk->buttons[PSTA_BUTTON_BACK], 9);
+        CellActor_SetSequence(wk->buttons[PSTA_BUTTON_BACK], 9);
         PokemonStatusSkill_SetPlateAnim(&skill->plates[skill->cursor], PLATE_ANIM_NORMAL);
-        ClActor_SetVisible(skill->actors[2], FALSE);
+        CellActor_SetVisible(skill->actors[2], FALSE);
         PokemonStatusSkill_PrintStats(wk, skill);
         wk->isTouch = FALSE;
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return TRUE;
     } else if (wk->isTouch == TRUE) {
         if (GCTX_HIDGetPressedKeys() != 0) {
             wk->isTouch = FALSE;
             skill->swapSrc = SLOT_NONE;
             PokemonStatusSkill_SelectMove(wk, skill, skill->cursor, FALSE);
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             return TRUE;
         }
     } else if (GCTX_HIDGetPressedKeys() == PAD_BUTTON_A) {
@@ -752,29 +752,29 @@ static BOOL PokemonStatusSkill_HandleKeys(PStatusWork *wk, PStaSkillWork *skill)
                 skill->swapSrc = skill->cursor;
                 PokemonStatusSkill_SetPlateAnim(&skill->plates[skill->cursor], PLATE_ANIM_HELD);
                 PokemonStatusSkill_GetPlatePosition(&skill->plates[skill->swapSrc], &pos);
-                ClActor_SetSurfacePos(skill->actors[3], &pos, 0);
-                ClActor_SetVisible(skill->actors[3], TRUE);
-                ClActor_RestartAnim(skill->actors[3]);
-                GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                CellActor_SetSurfacePosition(skill->actors[3], &pos, 0);
+                CellActor_SetVisible(skill->actors[3], TRUE);
+                CellActor_RestartAnim(skill->actors[3]);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             } else if (skill->swapSrc != skill->cursor) {
                 PokemonStatusSkill_SwapMoves(wk, skill, skill->swapSrc, skill->cursor);
-                GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE2);
             } else {
                 skill->isSwapping = FALSE;
                 PokemonStatusSkill_SelectMove(wk, skill, skill->cursor, FALSE);
-                ClActor_SetVisible(skill->actors[3], FALSE);
-                GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                CellActor_SetVisible(skill->actors[3], FALSE);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             }
             return TRUE;
         }
     } else if (GCTX_HIDGetPressedKeys() == PAD_BUTTON_B && skill->isSwapping == TRUE) {
         PokemonStatusSkill_SetPlateAnim(&skill->plates[skill->swapSrc], PLATE_ANIM_NORMAL);
         PokemonStatusSkill_SelectMove(wk, skill, skill->cursor, FALSE);
-        ClActor_SetSequence(wk->buttons[PSTA_BUTTON_BACK], 9);
-        ClActor_SetVisible(skill->actors[3], FALSE);
+        CellActor_SetSequence(wk->buttons[PSTA_BUTTON_BACK], 9);
+        CellActor_SetVisible(skill->actors[3], FALSE);
         skill->isSwapping = FALSE;
         skill->swapSrc = SLOT_NONE;
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return TRUE;
     } else if (GCTX_HIDGetPressedKeys() == PAD_KEY_UP || GCTX_HIDGetPressedKeys() == PAD_KEY_DOWN) {
         PokemonStatusSkill_MoveCursor(wk, skill);
@@ -784,26 +784,26 @@ static BOOL PokemonStatusSkill_HandleKeys(PStatusWork *wk, PStaSkillWork *skill)
 }
 
 static void PokemonStatusSkill_HandleTouch(PStatusWork *wk, PStaSkillWork *skill) {
-    ClActorPos touchPosition;
-    ClActorPos heldPos;
+    CellActorPosition touchPosition;
+    CellActorPosition heldPosition;
     TouchRect rects[PLATE_COUNT + 1];
     u8 i;
     s32 hit;
 
     if (wk->touchHit == PSTA_BUTTON_BACK && wk->isInputEnabled == FALSE) {
         PokemonStatus_EnableInput(wk, TRUE);
-        ClActor_SetSequence(wk->buttons[PSTA_BUTTON_BACK], 9);
+        CellActor_SetSequence(wk->buttons[PSTA_BUTTON_BACK], 9);
         PokemonStatusSkill_SetPlateAnim(&skill->plates[skill->cursor], PLATE_ANIM_NORMAL);
-        ClActor_SetVisible(skill->actors[2], FALSE);
+        CellActor_SetVisible(skill->actors[2], FALSE);
         PokemonStatusSkill_PrintStats(wk, skill);
         if (skill->isSwapping == TRUE) {
             PokemonStatusSkill_SetPlateAnim(&skill->plates[skill->swapSrc], PLATE_ANIM_NORMAL);
-            ClActor_SetVisible(skill->actors[3], FALSE);
+            CellActor_SetVisible(skill->actors[3], FALSE);
             skill->isSwapping = FALSE;
             skill->swapSrc = SLOT_NONE;
         }
         wk->isTouch = TRUE;
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return;
     }
     for (i = 0; i < PLATE_COUNT; i++) {
@@ -825,27 +825,27 @@ static void PokemonStatusSkill_HandleTouch(PStatusWork *wk, PStaSkillWork *skill
             skill->isDragging = TRUE;
             if (skill->isSwapping != TRUE) {
                 skill->swapSrc = hit;
-                PokemonStatusSkill_GetPlatePosition(&skill->plates[hit], &heldPos);
-                ClActor_SetSurfacePos(skill->actors[4], &heldPos, 0);
-                ClActor_SetVisible(skill->actors[4], TRUE);
+                PokemonStatusSkill_GetPlatePosition(&skill->plates[hit], &heldPosition);
+                CellActor_SetSurfacePosition(skill->actors[4], &heldPosition, 0);
+                CellActor_SetVisible(skill->actors[4], TRUE);
                 if (hit == 0) {
-                    ClActor_SetSequence(skill->actors[4], 3);
+                    CellActor_SetSequence(skill->actors[4], 3);
                 } else if (hit == PLATE_NEW - 1) {
-                    ClActor_SetSequence(skill->actors[4], 4);
+                    CellActor_SetSequence(skill->actors[4], 4);
                 } else {
-                    ClActor_SetSequence(skill->actors[4], 2);
+                    CellActor_SetSequence(skill->actors[4], 2);
                 }
             }
             skill->dragStartX = wk->touchX;
             skill->dragStartY = wk->touchY;
             PokemonStatusSkill_GetPlatePosition(&skill->plates[hit], &touchPosition);
-            ClActor_SetSurfacePos(skill->actors[3], &touchPosition, 0);
-            ClActor_SetVisible(skill->actors[3], TRUE);
-            ClActor_RestartAnim(skill->actors[3]);
+            CellActor_SetSurfacePosition(skill->actors[3], &touchPosition, 0);
+            CellActor_SetVisible(skill->actors[3], TRUE);
+            CellActor_RestartAnim(skill->actors[3]);
         }
         wk->isTouch = TRUE;
         PokemonStatusSkill_SelectMove(wk, skill, hit, TRUE);
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
     } else if (GFL_HIDIsTouchHeld() == TRUE) {
         if (skill->isDragging != TRUE) {
             return;
@@ -854,12 +854,12 @@ static void PokemonStatusSkill_HandleTouch(PStatusWork *wk, PStaSkillWork *skill
         if (skill->isSwapping == FALSE) {
             if (hit == TOUCH_RECT_NONE) {
                 skill->isDragging = FALSE;
-                ClActor_SetVisible(skill->actors[4], FALSE);
-                ClActor_SetVisible(skill->actors[3], FALSE);
+                CellActor_SetVisible(skill->actors[4], FALSE);
+                CellActor_SetVisible(skill->actors[3], FALSE);
             } else if (MATH_ABS((int)(skill->dragStartY - wk->touchY)) > 8) {
                 PokemonStatusSkill_SetPlateAnim(&skill->plates[skill->swapSrc], PLATE_ANIM_HELD);
                 skill->isSwapping = TRUE;
-                ClActor_SetVisible(skill->actors[4], FALSE);
+                CellActor_SetVisible(skill->actors[4], FALSE);
             }
         }
         if (skill->isSwapping == TRUE) {
@@ -871,20 +871,20 @@ static void PokemonStatusSkill_HandleTouch(PStatusWork *wk, PStaSkillWork *skill
                 return;
             }
             PokemonStatusSkill_SetPlateAnim(&skill->plates[skill->swapSrc], PLATE_ANIM_NORMAL);
-            ClActor_SetVisible(skill->actors[4], FALSE);
-            ClActor_SetVisible(skill->actors[3], FALSE);
+            CellActor_SetVisible(skill->actors[4], FALSE);
+            CellActor_SetVisible(skill->actors[3], FALSE);
             skill->isSwapping = FALSE;
             skill->isDragging = FALSE;
             PokemonStatusSkill_SelectMove(wk, skill, skill->cursor, FALSE);
             skill->swapSrc = SLOT_NONE;
         }
     } else if (skill->isDragging == TRUE) {
-        ClActor_SetVisible(skill->actors[4], FALSE);
-        ClActor_SetVisible(skill->actors[3], FALSE);
+        CellActor_SetVisible(skill->actors[4], FALSE);
+        CellActor_SetVisible(skill->actors[3], FALSE);
         if (skill->isSwapping == TRUE) {
             if (skill->swapSrc != skill->cursor) {
                 PokemonStatusSkill_SwapMoves(wk, skill, skill->swapSrc, skill->cursor);
-                GFL_SndSEPlay(SEQ_SE_DECIDE2);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE2);
                 return;
             }
             skill->isSwapping = FALSE;
@@ -895,7 +895,7 @@ static void PokemonStatusSkill_HandleTouch(PStatusWork *wk, PStaSkillWork *skill
 
 static BOOL PokemonStatusSkill_HandleForgetKeys(PStatusWork *wk, PStaSkillWork *skill) {
     BOOL isHm;
-    ClActorPos pos;
+    CellActorPosition pos;
 
     if (wk->isTouch == TRUE && GCTX_HIDGetPressedKeys() != 0) {
         wk->isTouch = FALSE;
@@ -910,22 +910,22 @@ static BOOL PokemonStatusSkill_HandleForgetKeys(PStatusWork *wk, PStaSkillWork *
             wk->exitResult = PSTATUS_RESULT_BACK;
             wk->param->result = PSTATUS_RESULT_BACK;
             wk->seq = PSTA_SEQUENCE_EXIT;
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_BACK], 9);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_BACK], 9);
             wk->pressedButton = wk->buttons[PSTA_BUTTON_BACK];
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             return TRUE;
         }
         wk->isTouch = FALSE;
         PokemonStatusSkill_SetPlateAnim(&skill->plates[skill->swapSrc], PLATE_ANIM_NORMAL);
         PokemonStatusSkill_SelectMove(wk, skill, skill->cursor, FALSE);
-        ClActor_SetVisible(skill->actors[3], FALSE);
+        CellActor_SetVisible(skill->actors[3], FALSE);
         skill->cursor = skill->swapSrc;
         skill->swapSrc = SLOT_NONE;
         skill->isConfirming = FALSE;
         PokemonStatusSkill_SelectMove(wk, skill, skill->cursor, FALSE);
-        ClActor_SetSequence(wk->buttons[PSTA_BUTTON_BACK], 9);
+        CellActor_SetSequence(wk->buttons[PSTA_BUTTON_BACK], 9);
         PokemonStatusSkill_ShowForgetPrompt(wk, skill, FALSE);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
     } else if (skill->isConfirming) {
         if (GCTX_HIDGetPressedKeys() == PAD_BUTTON_A) {
             wk->isTouch = FALSE;
@@ -935,7 +935,7 @@ static BOOL PokemonStatusSkill_HandleForgetKeys(PStatusWork *wk, PStaSkillWork *
             skill->isExiting = TRUE;
             skill->forgetConfirmed = TRUE;
             wk->pressedButton = NULL;
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         }
     } else if (GCTX_HIDGetPressedKeys() == PAD_BUTTON_A) {
         wk->isTouch = FALSE;
@@ -951,7 +951,7 @@ static BOOL PokemonStatusSkill_HandleForgetKeys(PStatusWork *wk, PStaSkillWork *
                     wk->param->slot = skill->cursor;
                     skill->isExiting = TRUE;
                     wk->pressedButton = NULL;
-                    GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                    GFL_SoundSEPlay(SEQ_SE_DECIDE1);
                 } else {
                     skill->isConfirming = TRUE;
                     skill->swapSrc = skill->cursor;
@@ -959,11 +959,11 @@ static BOOL PokemonStatusSkill_HandleForgetKeys(PStatusWork *wk, PStaSkillWork *
                     skill->cursor = PLATE_NEW;
                     PokemonStatusSkill_SelectMove(wk, skill, skill->cursor, FALSE);
                     PokemonStatusSkill_GetPlatePosition(&skill->plates[skill->swapSrc], &pos);
-                    ClActor_SetSurfacePos(skill->actors[3], &pos, 0);
-                    ClActor_SetVisible(skill->actors[3], TRUE);
-                    ClActor_RestartAnim(skill->actors[3]);
+                    CellActor_SetSurfacePosition(skill->actors[3], &pos, 0);
+                    CellActor_SetVisible(skill->actors[3], TRUE);
+                    CellActor_RestartAnim(skill->actors[3]);
                     PokemonStatusSkill_ShowForgetPrompt(wk, skill, TRUE);
-                    GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                    GFL_SoundSEPlay(SEQ_SE_DECIDE1);
                 }
             } else {
                 PokemonStatusSkill_ShowHmMessage(wk, skill, isHm);
@@ -973,7 +973,7 @@ static BOOL PokemonStatusSkill_HandleForgetKeys(PStatusWork *wk, PStaSkillWork *
             wk->param->result = PSTATUS_RESULT_BACK;
             skill->isExiting = TRUE;
             wk->pressedButton = NULL;
-            GFL_SndSEPlay(SEQ_SE_DECIDE1);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         }
         return TRUE;
     } else if (GCTX_HIDGetPressedKeys() == PAD_KEY_UP || GCTX_HIDGetPressedKeys() == PAD_KEY_DOWN) {
@@ -984,7 +984,7 @@ static BOOL PokemonStatusSkill_HandleForgetKeys(PStatusWork *wk, PStaSkillWork *
 }
 
 static void PokemonStatusSkill_HandleForgetTouch(PStatusWork *wk, PStaSkillWork *skill) {
-    ClActorPos pos;
+    CellActorPosition pos;
     TouchRect rects[PLATE_COUNT + 1];
     u8 i;
     s32 hit;
@@ -995,15 +995,15 @@ static void PokemonStatusSkill_HandleForgetTouch(PStatusWork *wk, PStaSkillWork 
             wk->exitResult = PSTATUS_RESULT_BACK;
             wk->param->result = PSTATUS_RESULT_BACK;
             wk->seq = PSTA_SEQUENCE_EXIT;
-            ClActor_SetSequence(wk->buttons[PSTA_BUTTON_BACK], 9);
+            CellActor_SetSequence(wk->buttons[PSTA_BUTTON_BACK], 9);
             wk->pressedButton = wk->buttons[PSTA_BUTTON_BACK];
-            GFL_SndSEPlay(SEQ_SE_CANCEL1);
+            GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             return;
         }
         wk->isTouch = TRUE;
         PokemonStatusSkill_SetPlateAnim(&skill->plates[skill->swapSrc], PLATE_ANIM_NORMAL);
         PokemonStatusSkill_SelectMove(wk, skill, skill->cursor, FALSE);
-        ClActor_SetVisible(skill->actors[3], FALSE);
+        CellActor_SetVisible(skill->actors[3], FALSE);
         skill->swapSrc = SLOT_NONE;
         skill->isConfirming = FALSE;
         if (skill->moveCount == PLATE_COUNT) {
@@ -1014,7 +1014,7 @@ static void PokemonStatusSkill_HandleForgetTouch(PStatusWork *wk, PStaSkillWork 
             PokemonStatusSkill_SelectMove(wk, skill, CURSOR_NONE, FALSE);
         }
         PokemonStatusSkill_ShowForgetPrompt(wk, skill, FALSE);
-        GFL_SndSEPlay(SEQ_SE_CANCEL1);
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return;
     }
     for (i = 0; i < PLATE_COUNT; i++) {
@@ -1040,7 +1040,7 @@ static void PokemonStatusSkill_HandleForgetTouch(PStatusWork *wk, PStaSkillWork 
                     wk->param->slot = hit;
                     skill->isExiting = TRUE;
                     wk->pressedButton = NULL;
-                    GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                    GFL_SoundSEPlay(SEQ_SE_DECIDE1);
                     PokemonStatusSkill_SelectMove(wk, skill, hit, FALSE);
                     PokemonStatusSkill_SetPlateAnim(&skill->plates[hit], PLATE_ANIM_HELD);
                     return;
@@ -1053,11 +1053,11 @@ static void PokemonStatusSkill_HandleForgetTouch(PStatusWork *wk, PStaSkillWork 
                 skill->cursor = PLATE_NEW;
                 PokemonStatusSkill_SelectMove(wk, skill, skill->cursor, FALSE);
                 PokemonStatusSkill_GetPlatePosition(&skill->plates[skill->swapSrc], &pos);
-                ClActor_SetSurfacePos(skill->actors[3], &pos, 0);
-                ClActor_SetVisible(skill->actors[3], TRUE);
-                ClActor_RestartAnim(skill->actors[3]);
+                CellActor_SetSurfacePosition(skill->actors[3], &pos, 0);
+                CellActor_SetVisible(skill->actors[3], TRUE);
+                CellActor_RestartAnim(skill->actors[3]);
                 PokemonStatusSkill_ShowForgetPrompt(wk, skill, TRUE);
-                GFL_SndSEPlay(SEQ_SE_DECIDE1);
+                GFL_SoundSEPlay(SEQ_SE_DECIDE1);
                 return;
             }
             PokemonStatusSkill_SelectMove(wk, skill, hit, FALSE);
@@ -1072,7 +1072,7 @@ static void PokemonStatusSkill_HandleForgetTouch(PStatusWork *wk, PStaSkillWork 
         wk->param->result = PSTATUS_RESULT_BACK;
         skill->isExiting = TRUE;
         wk->pressedButton = NULL;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
     } else if (hit == PLATE_NEW) {
         wk->isTouch = TRUE;
         wk->exitResult = PSTATUS_RESULT_BACK;
@@ -1081,7 +1081,7 @@ static void PokemonStatusSkill_HandleForgetTouch(PStatusWork *wk, PStaSkillWork 
         skill->isExiting = TRUE;
         skill->forgetConfirmed = TRUE;
         wk->pressedButton = NULL;
-        GFL_SndSEPlay(SEQ_SE_DECIDE1);
+        GFL_SoundSEPlay(SEQ_SE_DECIDE1);
     }
 }
 
@@ -1096,7 +1096,7 @@ static void PokemonStatusSkill_MoveCursor(PStatusWork *wk, PStaSkillWork *skill)
     } else {
         dir = 1;
     }
-    GFL_SndSEPlay(SEQ_SE_SELECT1);
+    GFL_SoundSEPlay(SEQ_SE_SELECT1);
     do {
         cursor += dir;
         if (cursor < 0) {
@@ -1114,14 +1114,14 @@ static void PokemonStatusSkill_MoveCursor(PStatusWork *wk, PStaSkillWork *skill)
 }
 
 static void PokemonStatusSkill_SelectMove(PStatusWork *wk, PStaSkillWork *skill, u8 slot, BOOL force) {
-    ClActorPos pos;
+    CellActorPosition pos;
 
     if (wk->isTouch == FALSE) {
         PokemonStatusSkill_GetPlatePosition(&skill->plates[slot], &pos);
-        ClActor_SetSurfacePos(skill->actors[2], &pos, 0);
-        ClActor_SetVisible(skill->actors[2], FALSE);
+        CellActor_SetSurfacePosition(skill->actors[2], &pos, 0);
+        CellActor_SetVisible(skill->actors[2], FALSE);
     } else {
-        ClActor_SetVisible(skill->actors[2], FALSE);
+        CellActor_SetVisible(skill->actors[2], FALSE);
     }
     if (skill->cursor != skill->swapSrc || skill->isSwapping == FALSE) {
         if (skill->cursor != CURSOR_NONE) {
@@ -1171,14 +1171,14 @@ static void PokemonStatusSkill_ShowForgetPrompt(PStatusWork *wk, PStaSkillWork *
     SkillPlate *plate = &skill->plates[PLATE_NEW];
 
     if (show == TRUE) {
-        ClActor_SetSequence(plate->plate, 16);
+        CellActor_SetSequence(plate->plate, 16);
         PokemonStatusOam_SetVisible(plate->oam, FALSE);
-        ClActor_SetVisible(plate->typeIcon, FALSE);
+        CellActor_SetVisible(plate->typeIcon, FALSE);
         PokemonStatusOam_Upload(skill->forgetOam);
         PokemonStatusOam_SetVisible(skill->forgetOam, TRUE);
     } else {
         PokemonStatusOam_SetVisible(skill->forgetOam, FALSE);
-        ClActor_SetVisible(plate->typeIcon, TRUE);
+        CellActor_SetVisible(plate->typeIcon, TRUE);
         if (skill->cursor == PLATE_NEW) {
             PokemonStatusSkill_SetPlateAnim(plate, PLATE_ANIM_SELECTED);
         } else {
@@ -1190,11 +1190,11 @@ static void PokemonStatusSkill_ShowForgetPrompt(PStatusWork *wk, PStaSkillWork *
 
 static void PokemonStatusSkill_ShowHmMessage(PStatusWork *wk, PStaSkillWork *skill, BOOL isHm) {
     skill->redrawMessage = TRUE;
-    GFL_BitmapFill(BmpWin_GetBitmap(skill->windows[12]), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(skill->windows[12]), 0);
     if (isHm == TRUE) {
         PokemonStatus_PrintToWindow(wk, skill->windows[12], 0x9c, 0, 0, PRINT_COLOR(15, 2, 0));
     }
-    GFL_SndSEPlay(SEQ_SE_BEEP);
+    GFL_SoundSEPlay(SEQ_SE_BEEP);
 }
 
 static u16 PokemonStatusSkill_GetStatColor(PStatusWork *wk, PStaSkillWork *skill, u8 nature, u32 stat) {
@@ -1210,7 +1210,7 @@ static u16 PokemonStatusSkill_GetStatColor(PStatusWork *wk, PStaSkillWork *skill
 }
 
 static void PokemonStatusSkill_CreatePlate(PStatusWork *wk, PStaSkillWork *skill, SkillPlate *plate, u8 slot) {
-    ClActorSetup setup;
+    CellActorSetup setup;
 
     plate->isDirty = FALSE;
     plate->slot = slot;
@@ -1220,22 +1220,22 @@ static void PokemonStatusSkill_CreatePlate(PStatusWork *wk, PStaSkillWork *skill
     setup.bgPriority = 0;
     setup.sequence = plate->slot;
     plate->plate =
-        ClActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(8)], wk->clResources[PSTA_RESOURCE_PLTT(6)],
-                       wk->clResources[PSTA_RESOURCE_CELL(7)], &setup, 0, wk->heapId);
-    ClActor_SetVisible(plate->plate, FALSE);
+        CellActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(8)], wk->clResources[PSTA_RESOURCE_PLTT(6)],
+                         wk->clResources[PSTA_RESOURCE_CELL(7)], &setup, 0, wk->heapId);
+    CellActor_SetVisible(plate->plate, FALSE);
     setup.x = sPlatePosition[plate->slot].x * 8 + 26;
     setup.y = sPlatePosition[plate->slot].y * 8 + 9;
     setup.priority = 8;
     setup.bgPriority = 0;
     setup.sequence = 0;
-    plate->typeIcon = ClActor_Create(wk->actorUnit, wk->typeIconChars[0], wk->clResources[PSTA_RESOURCE_PLTT(3)],
-                                     wk->clResources[PSTA_RESOURCE_CELL(4)], &setup, 0, wk->heapId);
-    ClActor_SetVisible(plate->typeIcon, FALSE);
+    plate->typeIcon = CellActor_Create(wk->actorUnit, wk->typeIconChars[0], wk->clResources[PSTA_RESOURCE_PLTT(3)],
+                                       wk->clResources[PSTA_RESOURCE_CELL(4)], &setup, 0, wk->heapId);
+    CellActor_SetVisible(plate->typeIcon, FALSE);
 }
 
 static void PokemonStatusSkill_FreePlate(PStatusWork *wk, PStaSkillWork *skill, SkillPlate *plate) {
-    ClActor_Delete(plate->plate);
-    ClActor_Delete(plate->typeIcon);
+    CellActor_Delete(plate->plate);
+    CellActor_Delete(plate->typeIcon);
     plate->slot = CURSOR_NONE;
 }
 
@@ -1262,11 +1262,11 @@ static void PokemonStatusSkill_LoadPlate(PStatusWork *wk, PStaSkillWork *skill, 
         maxPp = pp = PML_MoveGetParam(move, MOVE_PARAM_PP);
     }
     plate->bitmap = GFL_BitmapCreate(11, 4, 32, wk->heapId);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_NAMES, wk->heapId);
-    str = GFL_MsgDataLoadStrbufNew(msgData, move);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_NAMES, wk->heapId);
+    str = GFL_MessageDataLoadStringBufferNew(msgData, move);
     PrintQueue_PrintColor(wk->printQueue, plate->bitmap, 3, 2, str, wk->font, PRINT_COLOR(1, 2, 0));
-    GFL_StrBufFree(str);
-    GFL_MsgDataFree(msgData);
+    GFL_StringBufFree(str);
+    GFL_MessageDataFree(msgData);
     if (move != MOVE_NONE) {
         PokemonStatus_Print(wk, plate->bitmap, 0x87, 13, 17, PRINT_COLOR(1, 2, 0));
         ppWordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
@@ -1308,15 +1308,15 @@ static void PokemonStatusSkill_DrawPlate(PStatusWork *wk, PStaSkillWork *skill, 
     if (plate->isDirty == TRUE) {
         if (move != MOVE_NONE) {
             type = PML_MoveGetType(move);
-            ClActSys_GetCharProxy(wk->typeIconChars[type], &proxy);
-            ClActor_SetImageProxy(plate->typeIcon, &proxy);
-            ClActor_SetPalette(plate->typeIcon, AppMenuCommon_GetTypeIconPaletteIndex(type), 1);
-            ClActor_SetVisible(plate->typeIcon, TRUE);
+            CellActorSystem_GetCharProxy(wk->typeIconChars[type], &proxy);
+            CellActor_SetImageProxy(plate->typeIcon, &proxy);
+            CellActor_SetPalette(plate->typeIcon, AppMenuCommon_GetTypeIconPaletteIndex(type), 1);
+            CellActor_SetVisible(plate->typeIcon, TRUE);
         } else {
-            ClActor_SetVisible(plate->typeIcon, FALSE);
+            CellActor_SetVisible(plate->typeIcon, FALSE);
         }
         PokemonStatusOam_Upload(plate->oam);
-        ClActor_SetVisible(plate->plate, TRUE);
+        CellActor_SetVisible(plate->plate, TRUE);
         plate->isDirty = FALSE;
     }
 }
@@ -1327,8 +1327,8 @@ static void PokemonStatusSkill_UnloadPlate(PStatusWork *wk, PStaSkillWork *skill
 }
 
 static void PokemonStatusSkill_HidePlate(PStatusWork *wk, PStaSkillWork *skill, SkillPlate *plate) {
-    ClActor_SetVisible(plate->plate, FALSE);
-    ClActor_SetVisible(plate->typeIcon, FALSE);
+    CellActor_SetVisible(plate->plate, FALSE);
+    CellActor_SetVisible(plate->typeIcon, FALSE);
 }
 
 static void PokemonStatusSkill_GetPlateRect(SkillPlate *plate, TouchRect *rect) {
@@ -1345,11 +1345,11 @@ static void PokemonStatusSkill_GetPlateRect(SkillPlate *plate, TouchRect *rect) 
     }
 }
 
-static void PokemonStatusSkill_GetPlatePosition(SkillPlate *plate, ClActorPos *pos) {
+static void PokemonStatusSkill_GetPlatePosition(SkillPlate *plate, CellActorPosition *pos) {
     pos->x = sPlatePosition[plate->slot].x * 8;
     pos->y = sPlatePosition[plate->slot].y * 8;
 }
 
 static void PokemonStatusSkill_SetPlateAnim(SkillPlate *plate, u32 anim) {
-    ClActor_SetSequence(plate->plate, plate->slot + anim * PLATE_COUNT);
+    CellActor_SetSequence(plate->plate, plate->slot + anim * PLATE_COUNT);
 }

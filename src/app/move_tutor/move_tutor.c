@@ -1,5 +1,5 @@
 // The ROM names this file waza_oshie.c.
-// The move reminder's parameters and the moves a Pokémon can remember. PokeParty_GetRememberableMoves and
+// The move reminder's parameters and the moves a Pokémon can remember. PokemonParty_GetRememberableMoves and
 // doesPkmHaveLevelMoveToLearn are swan's names (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 #include "types.h"
 #include "constants/pokemon.h"
@@ -21,7 +21,7 @@ void MoveReminderProcessData_Free(MoveReminderProcessData *data) {
     GFL_HeapFree(data);
 }
 
-u16 *PokeParty_GetRememberableMoves(PartyPkm *pkm, HeapID heapId) {
+u16 *PokemonParty_GetRememberableMoves(PartyPkm *pkm, HeapID heapId) {
     LearnsetEntry *learnset;
     u16 *moves;
     u16 species;
@@ -32,11 +32,11 @@ u16 *PokeParty_GetRememberableMoves(PartyPkm *pkm, HeapID heapId) {
     u8 i;
     u8 j;
 
-    species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-    level = PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
+    species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    level = PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
     for (i = 0; i < 4; i++) {
-        known[i] = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL);
+        known[i] = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL);
     }
     learnset = GFL_HeapAllocate(heapId, LEARNSET_MAX * sizeof(LearnsetEntry), FALSE, "waza_oshie.c", 85);
     moves = GFL_HeapAllocate(heapId, LEARNSET_MAX * sizeof(u16), FALSE, "waza_oshie.c", 86);

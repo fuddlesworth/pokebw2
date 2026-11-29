@@ -36,7 +36,7 @@ void GFL_BitmapFree(GFLBitmap *bitmap);
 u8 *GFL_BitmapGetPixelData(GFLBitmap *bitmap);
 u16 GFL_BitmapGetWidth(GFLBitmap *bitmap);
 u16 GFL_BitmapGetHeight(GFLBitmap *bitmap);
-u32 GFL_BitmapCalcPixelDataSize(const GFLBitmap *bitmap);
+u32 GFL_BitmapCalculationPixelDataSize(const GFLBitmap *bitmap);
 // Copies as many pixels as both hold
 void GFL_BitmapCopy(const GFLBitmap *src, GFLBitmap *dest);
 // A bitmap of a character file of an archive

@@ -271,10 +271,10 @@ typedef struct {
 typedef struct {
     MMSys *mmSystem;
     u32 unk4;
-    // The index of the avenue's zone, for ResortLayout_GetZoneId
+    // The index of the avenue's zone, for JoinAvenueLayout_GetZoneId
     u32 zone;
     JoinAvenueInfo *info;
-    // The NPCs' table, of ResortBinary_Load
+    // The NPCs' table, of JoinAvenueBinary_Load
     ResortBinary *table;
 } JoinAvenueNPCSetup;
 
@@ -398,7 +398,8 @@ u16 JoinAvenueNPC_GetTextEntry(JoinAvenueNPC *npc, u32 row, u32 column);
 u16 JoinAvenueNPC_GetTextRow(JoinAvenueNPC *npc, u32 row);
 
 // resort_sys.c
-JoinAvenueSystem *JoinAvenueSystem_Create(const JoinAvenueSystemSetup *setup, ResortWork *resortWork, HeapID heapId);
+JoinAvenueSystem *JoinAvenueSystem_Create(const JoinAvenueSystemSetup *setup, ResortWork *joinAvenueWork,
+                                          HeapID heapId);
 void JoinAvenueSystem_Free(JoinAvenueSystem *sys);
 // The Join Avenue's tables of the system: the shops, and the binaries of its ranks, texts and the like
 ResortShopData *JoinAvenueSystem_GetShopData(JoinAvenueSystem *sys);

@@ -47,7 +47,7 @@ typedef struct {
 struct IntroCommand {
     HeapID heapId;
     IntroParam *param;
-    IntroMultiCellSprite *mcss;
+    IntroMultiCellSprite *multiCellSprite;
     IntroG3d *g3d;
     IntroParticle *particle;
     IntroGraphic *graphic;
@@ -140,18 +140,18 @@ static BOOL IntroCommand_Start(IntroCommand *cmd, const IntroCommandEntry *entry
 static BOOL IntroCommand_RunCommands(IntroCommand *cmd);
 static void IntroCommand_End(IntroCommand *cmd, u8 slot);
 
-static const ClActorSetup sObjSetup = { 128, 72, 0, 0, 1 };
+static const CellActorSetup sObjSetup = { 128, 72, 0, 0, 1 };
 
 // Professor Juniper's sprite
-static const MCSSLoadInfo sProfessorLoadInfo = { ARCID_INTRO,
-                                                 NARC_INTRO_PROFESSOR_NCGR,
-                                                 NARC_INTRO_PROFESSOR_NCLR,
-                                                 NARC_INTRO_PROFESSOR_NCER,
-                                                 NARC_INTRO_PROFESSOR_NANR,
-                                                 NARC_INTRO_PROFESSOR_NMCR,
-                                                 NARC_INTRO_PROFESSOR_NMAR,
-                                                 NARC_INTRO_PROFESSOR_BIN,
-                                                 0 };
+static const MultiCellSpriteLoadInfo sProfessorLoadInfo = { ARCID_INTRO,
+                                                            NARC_INTRO_PROFESSOR_NCGR,
+                                                            NARC_INTRO_PROFESSOR_NCLR,
+                                                            NARC_INTRO_PROFESSOR_NCER,
+                                                            NARC_INTRO_PROFESSOR_NANR,
+                                                            NARC_INTRO_PROFESSOR_NMCR,
+                                                            NARC_INTRO_PROFESSOR_NMAR,
+                                                            NARC_INTRO_PROFESSOR_BIN,
+                                                            0 };
 
 // INTRO_COND_*
 static IntroCondFunction sConditions[] = {
@@ -306,18 +306,18 @@ static BOOL IntroCommand_If(IntroCommand *cmd, IntroCommandWork *work, s32 *args
 
 static BOOL IntroCommand_LoadGraphics(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     HeapID heapId = cmd->heapId;
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_INTRO, heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_INTRO, heapId);
     NNSG2dScreenData *screen;
     void *file;
 
     GFL_G2DIOLoadArcNCLRDefault(arc, BG_PALETTE_FILE, 0, 0, 0x40, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, BG_PALETTE_FILE, 4, 0, 0x20, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 0, 6, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 3, 6, 0, 0, FALSE, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 0, 3, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 4, 3, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 0, 6, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 3, 6, 0, 0, FALSE, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 0, 3, 0, 0, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 4, 3, 0, 0, FALSE, heapId);
     if (args[0] == TRUE) {
-        GFL_BGSysLoadArcNCGRStatic(arc, 5, 2, 0, 0, FALSE, heapId);
+        GFL_BGSystemLoadArcNCGRStatic(arc, 5, 2, 0, 0, FALSE, heapId);
         file = GFL_G2DIOReadNSCRArc(arc, 7, FALSE, &screen, heapId);
         MIi_CpuCopy16(screen->rawData, cmd->bandScreen, sizeof(cmd->bandScreen));
         GFL_HeapFree(file);
@@ -375,43 +375,43 @@ static BOOL IntroCommand_CheckBrightness(IntroCommand *cmd, IntroCommandWork *wo
 }
 
 static BOOL IntroCommand_BGMPlay(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
-    GFL_SndBGMPlay(args[0], SND_CHANNEL_MASK_ALL);
+    GFL_SoundBGMPlay(args[0], SND_CHANNEL_MASK_ALL);
     return TRUE;
 }
 
 static BOOL IntroCommand_WaitBGMPlaying(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
-    if (GFL_SndBGMIsPlaying()) {
+    if (GFL_SoundBGMIsPlaying()) {
         return TRUE;
     }
     return FALSE;
 }
 
 static BOOL IntroCommand_BGMFadeOut(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
-    GFL_SndBGMFadeOut(args[0]);
+    GFL_SoundBGMFadeOut(args[0]);
     return TRUE;
 }
 
 static BOOL IntroCommand_BGMFadeIn(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
-    GFL_SndBGMFadeIn(args[0]);
+    GFL_SoundBGMFadeIn(args[0]);
     return TRUE;
 }
 
 static BOOL IntroCommand_SEPlay(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     s32 player;
 
-    GFL_SndSEPlay(args[0]);
-    player = GFL_SndSeqGetPlayerIndex(args[0]);
+    GFL_SoundSEPlay(args[0]);
+    player = GFL_SoundSequenceGetPlayerIndex(args[0]);
     if (args[1] != 0) {
-        GFL_SndPlayerSetVolume(player, args[1]);
+        GFL_SoundPlayerSetVolume(player, args[1]);
     }
     if (args[2] != 0) {
-        GFL_SndPlayerSetParams(player, -1, -1, args[2]);
+        GFL_SoundPlayerSetParams(player, -1, -1, args[2]);
     }
     return TRUE;
 }
 
 static BOOL IntroCommand_SEStop(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
-    GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(args[0]));
+    GFL_SoundPlayerStop(GFL_SoundSequenceGetPlayerIndex(args[0]));
     return TRUE;
 }
 
@@ -433,13 +433,13 @@ static BOOL IntroCommand_SetWord(IntroCommand *cmd, IntroCommandWork *work, s32 
 }
 
 enum {
-    STEP_MSG_PRINT,
+    STEP_MESSAGE_PRINT,
     STEP_MESSAGE_WAIT,
 };
 
 static BOOL IntroCommand_Message(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     switch (work->state) {
-    case STEP_MSG_PRINT:
+    case STEP_MESSAGE_PRINT:
         IntroMessage_Print(cmd->msg, args[0], args[1]);
         work->state++;
         break;
@@ -459,34 +459,34 @@ static BOOL IntroCommand_ClearMessage(IntroCommand *cmd, IntroCommandWork *work,
 
 static BOOL IntroCommand_AddSprite(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     if (args[1] == SPECIES_NONE) {
-        IntroMultiCellSprite_Add(cmd->mcss, args[2], args[3], 0, &sProfessorLoadInfo, args[0]);
+        IntroMultiCellSprite_Add(cmd->multiCellSprite, args[2], args[3], 0, &sProfessorLoadInfo, args[0]);
     } else {
-        IntroMultiCellSprite_AddPokemon(cmd->mcss, args[2], args[3], FX32_ONE, args[1], args[0]);
+        IntroMultiCellSprite_AddPokemon(cmd->multiCellSprite, args[2], args[3], FX32_ONE, args[1], args[0]);
     }
     return TRUE;
 }
 
 static BOOL IntroCommand_SetSpriteVisible(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
-    IntroMultiCellSprite_SetVisible(cmd->mcss, args[1], args[0]);
+    IntroMultiCellSprite_SetVisible(cmd->multiCellSprite, args[1], args[0]);
     return TRUE;
 }
 
 static BOOL IntroCommand_SetSpriteAnimation(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
-    IntroMultiCellSprite_SetAnimation(cmd->mcss, args[0], args[1], args[2]);
+    IntroMultiCellSprite_SetAnimation(cmd->multiCellSprite, args[0], args[1], args[2]);
     return TRUE;
 }
 
 static BOOL IntroCommand_WaitSpriteAnimation(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
-    return IntroMultiCellSprite_IsAnimationEnded(cmd->mcss, args[0]);
+    return IntroMultiCellSprite_IsAnimationEnded(cmd->multiCellSprite, args[0]);
 }
 
 static BOOL IntroCommand_ClearSpriteAnimationEnded(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
-    IntroMultiCellSprite_ClearAnimationEnded(cmd->mcss, args[0]);
+    IntroMultiCellSprite_ClearAnimationEnded(cmd->multiCellSprite, args[0]);
     return TRUE;
 }
 
 static BOOL IntroCommand_MoveSpriteX(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
-    return IntroMultiCellSprite_MoveX(cmd->mcss, args[0], args[1], args[2]);
+    return IntroMultiCellSprite_MoveX(cmd->multiCellSprite, args[0], args[1], args[2]);
 }
 
 enum {
@@ -498,25 +498,25 @@ static BOOL IntroCommand_FadeSprite(IntroCommand *cmd, IntroCommandWork *work, s
     switch (work->state) {
     case STEP_SPRITE_SET_ALPHA:
         if (args[1]) {
-            IntroMultiCellSprite_SetAlpha(cmd->mcss, args[0], 1);
+            IntroMultiCellSprite_SetAlpha(cmd->multiCellSprite, args[0], 1);
         } else {
-            IntroMultiCellSprite_SetAlpha(cmd->mcss, args[0], 31);
+            IntroMultiCellSprite_SetAlpha(cmd->multiCellSprite, args[0], 31);
         }
-        IntroMultiCellSprite_SetVisible(cmd->mcss, TRUE, args[0]);
+        IntroMultiCellSprite_SetVisible(cmd->multiCellSprite, TRUE, args[0]);
         work->counter = 31;
         work->state++;
         break;
     case STEP_SPRITE_FADE:
         work->counter -= 2;
         if (work->counter <= 0) {
-            IntroMultiCellSprite_SetAlpha(cmd->mcss, args[0], 31);
-            IntroMultiCellSprite_SetVisible(cmd->mcss, args[1], args[0]);
+            IntroMultiCellSprite_SetAlpha(cmd->multiCellSprite, args[0], 31);
+            IntroMultiCellSprite_SetVisible(cmd->multiCellSprite, args[1], args[0]);
             return TRUE;
         }
         if (args[1] == TRUE) {
-            IntroMultiCellSprite_SetAlpha(cmd->mcss, args[0], (u8)(31 - work->counter));
+            IntroMultiCellSprite_SetAlpha(cmd->multiCellSprite, args[0], (u8)(31 - work->counter));
         } else if (args[1] == FALSE) {
-            IntroMultiCellSprite_SetAlpha(cmd->mcss, args[0], (u8)work->counter);
+            IntroMultiCellSprite_SetAlpha(cmd->multiCellSprite, args[0], (u8)work->counter);
         }
         break;
     }
@@ -539,16 +539,16 @@ static BOOL IntroCommand_Talk(IntroCommand *cmd, IntroCommandWork *work, s32 *ar
         break;
     case STEP_TALK_WAIT:
         if (IntroMessage_UpdatePrint(cmd->msg)) {
-            IntroMultiCellSprite_SetFlipV(cmd->mcss, sprite, TRUE);
+            IntroMultiCellSprite_SetFlipV(cmd->multiCellSprite, sprite, TRUE);
             return TRUE;
         }
         switch (IntroMessage_GetPrintState(cmd->msg)) {
         case PRINT_STREAM_PAUSED:
-            IntroMultiCellSprite_SetFlipV(cmd->mcss, sprite, TRUE);
+            IntroMultiCellSprite_SetFlipV(cmd->multiCellSprite, sprite, TRUE);
             work->counter = 0;
             break;
         case PRINT_STREAM_RUNNING:
-            IntroMultiCellSprite_SetFlipV(cmd->mcss, sprite, work->counter % 12 < 6 ? TRUE : FALSE);
+            IntroMultiCellSprite_SetFlipV(cmd->multiCellSprite, sprite, work->counter % 12 < 6 ? TRUE : FALSE);
             work->counter++;
             break;
         case PRINT_STREAM_DONE:
@@ -572,11 +572,11 @@ enum {
 static BOOL IntroCommand_SavePause(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     switch (work->state) {
     case STEP_PAUSE_SAVE:
-        SaveControlIntr_Pause(cmd->saveTask);
+        SaveControlInterrupt_Pause(cmd->saveTask);
         work->state++;
         break;
     case STEP_WAIT_SAVE_PAUSE:
-        if (SaveControlIntr_IsPausedOrDone(cmd->saveTask) == TRUE) {
+        if (SaveControlInterrupt_IsPausedOrDone(cmd->saveTask) == TRUE) {
             return TRUE;
         }
         break;
@@ -585,7 +585,7 @@ static BOOL IntroCommand_SavePause(IntroCommand *cmd, IntroCommandWork *work, s3
 }
 
 static BOOL IntroCommand_SaveResume(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
-    SaveControlIntr_Resume(cmd->saveTask);
+    SaveControlInterrupt_Resume(cmd->saveTask);
     return TRUE;
 }
 
@@ -667,20 +667,20 @@ static BOOL IntroCommand_PokemonAppear(IntroCommand *cmd, IntroCommandWork *work
         }
         break;
     case STEP_POKEMON_DROP:
-        if (IntroMultiCellSprite_DecreaseY(cmd->mcss, FX32_ONE, FX32_CONST(-11.5)) == TRUE) {
-            GFL_SndSEPlay(SEQ_SE_TOUJOU_INTRO);
+        if (IntroMultiCellSprite_DecreaseY(cmd->multiCellSprite, FX32_ONE, FX32_CONST(-11.5)) == TRUE) {
+            GFL_SoundSEPlay(SEQ_SE_TOUJOU_INTRO);
             work->state++;
         }
         break;
     case STEP_POKEMON_ANIMATE:
-        if (!GFL_SndPlayerIsActiveAny()) {
-            IntroMultiCellSprite_SetAnimation(cmd->mcss, INTRO_SPRITE_POKEMON, 0, TRUE);
-            PokeVoice_StartPlayback(cmd->param->pokemonVoice);
+        if (!GFL_SoundPlayerIsActiveAny()) {
+            IntroMultiCellSprite_SetAnimation(cmd->multiCellSprite, INTRO_SPRITE_POKEMON, 0, TRUE);
+            PokemonVoice_StartPlayback(cmd->param->pokemonVoice);
             work->state++;
         }
         break;
     case STEP_POKEMON_WAIT_VOICE:
-        if (!PokeVoice_IsPlaying(cmd->param->pokemonVoice)) {
+        if (!PokemonVoice_IsPlaying(cmd->param->pokemonVoice)) {
             work->state = STEP_POKEMON_WAIT_COUNT;
             return TRUE;
         }
@@ -733,7 +733,7 @@ static BOOL IntroCommand_ChooseGender(IntroCommand *cmd, IntroCommandWork *work,
             if (work->counter == GENDER_FEMALE) {
                 break;
             }
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             IntroG3d_SetMode(cmd->g3d, INTRO_G3D_MODE_PREVIEW_FEMALE);
             work->counter = GENDER_FEMALE;
             work->state = STEP_GENDER_ANIM_BACK;
@@ -741,12 +741,12 @@ static BOOL IntroCommand_ChooseGender(IntroCommand *cmd, IntroCommandWork *work,
             if (work->counter == GENDER_MALE) {
                 break;
             }
-            GFL_SndSEPlay(SEQ_SE_SELECT1);
+            GFL_SoundSEPlay(SEQ_SE_SELECT1);
             IntroG3d_SetMode(cmd->g3d, INTRO_G3D_MODE_PREVIEW_MALE);
             work->counter = GENDER_MALE;
             work->state = STEP_GENDER_ANIM_BACK;
         } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
-            GFL_SndSEPlay(SEQ_SE_DECIDE2);
+            GFL_SoundSEPlay(SEQ_SE_DECIDE2);
             work->state++;
         }
         break;
@@ -788,33 +788,33 @@ static BOOL IntroCommand_ModelBack(IntroCommand *cmd, IntroCommandWork *work, s3
 static BOOL IntroCommand_OpenBand(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     switch (work->state) {
     case 0:
-        GFL_BGSysSetBGEnabled(2, TRUE);
-        GFL_BGSysLoadScrAreaLarge(2, 0, 8, 64, 2, cmd->bandScreen, 0, 8, 64, 32);
-        GFL_BGSysQueueScrLoad(2);
+        GFL_BGSystemSetBGEnabled(2, TRUE);
+        GFL_BGSystemLoadScriptAreaLarge(2, 0, 8, 64, 2, cmd->bandScreen, 0, 8, 64, 32);
+        GFL_BGSystemQueueScriptLoad(2);
         work->state++;
         break;
     case 1:
-        GFL_BGSysLoadScrAreaLarge(2, 0, 7, 64, 1, cmd->bandScreen, 0, 7, 64, 32);
-        GFL_BGSysLoadScrAreaLarge(2, 0, 10, 64, 1, cmd->bandScreen, 0, 10, 64, 32);
-        GFL_BGSysQueueScrLoad(2);
+        GFL_BGSystemLoadScriptAreaLarge(2, 0, 7, 64, 1, cmd->bandScreen, 0, 7, 64, 32);
+        GFL_BGSystemLoadScriptAreaLarge(2, 0, 10, 64, 1, cmd->bandScreen, 0, 10, 64, 32);
+        GFL_BGSystemQueueScriptLoad(2);
         work->state++;
         break;
     case 2:
-        GFL_BGSysLoadScrAreaLarge(2, 0, 6, 64, 1, cmd->bandScreen, 0, 6, 64, 32);
-        GFL_BGSysLoadScrAreaLarge(2, 0, 11, 64, 1, cmd->bandScreen, 0, 11, 64, 32);
-        GFL_BGSysQueueScrLoad(2);
+        GFL_BGSystemLoadScriptAreaLarge(2, 0, 6, 64, 1, cmd->bandScreen, 0, 6, 64, 32);
+        GFL_BGSystemLoadScriptAreaLarge(2, 0, 11, 64, 1, cmd->bandScreen, 0, 11, 64, 32);
+        GFL_BGSystemQueueScriptLoad(2);
         work->state++;
         break;
     case 3:
-        GFL_BGSysLoadScrAreaLarge(2, 0, 5, 64, 1, cmd->bandScreen, 0, 5, 64, 32);
-        GFL_BGSysLoadScrAreaLarge(2, 0, 12, 64, 1, cmd->bandScreen, 0, 12, 64, 32);
-        GFL_BGSysQueueScrLoad(2);
+        GFL_BGSystemLoadScriptAreaLarge(2, 0, 5, 64, 1, cmd->bandScreen, 0, 5, 64, 32);
+        GFL_BGSystemLoadScriptAreaLarge(2, 0, 12, 64, 1, cmd->bandScreen, 0, 12, 64, 32);
+        GFL_BGSystemQueueScriptLoad(2);
         work->state++;
         break;
     case 4:
-        GFL_BGSysLoadScrAreaLarge(2, 0, 4, 64, 1, cmd->bandScreen, 0, 4, 64, 32);
-        GFL_BGSysLoadScrAreaLarge(2, 0, 13, 64, 1, cmd->bandScreen, 0, 13, 64, 32);
-        GFL_BGSysQueueScrLoad(2);
+        GFL_BGSystemLoadScriptAreaLarge(2, 0, 4, 64, 1, cmd->bandScreen, 0, 4, 64, 32);
+        GFL_BGSystemLoadScriptAreaLarge(2, 0, 13, 64, 1, cmd->bandScreen, 0, 13, 64, 32);
+        GFL_BGSystemQueueScriptLoad(2);
         work->state = 0;
         return TRUE;
     }
@@ -825,31 +825,31 @@ static BOOL IntroCommand_OpenBand(IntroCommand *cmd, IntroCommandWork *work, s32
 static BOOL IntroCommand_CloseBand(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     switch (work->state) {
     case 0:
-        GFL_BGSysFillScrArea(2, 0, 0, 7, 64, 1, 0);
-        GFL_BGSysFillScrArea(2, 0, 0, 16, 64, 1, 0);
-        GFL_BGSysQueueScrLoad(2);
+        GFL_BGSystemFillScriptArea(2, 0, 0, 7, 64, 1, 0);
+        GFL_BGSystemFillScriptArea(2, 0, 0, 16, 64, 1, 0);
+        GFL_BGSystemQueueScriptLoad(2);
         work->state++;
         break;
     case 1:
-        GFL_BGSysFillScrArea(2, 0, 0, 8, 64, 1, 0);
-        GFL_BGSysFillScrArea(2, 0, 0, 15, 64, 1, 0);
-        GFL_BGSysQueueScrLoad(2);
+        GFL_BGSystemFillScriptArea(2, 0, 0, 8, 64, 1, 0);
+        GFL_BGSystemFillScriptArea(2, 0, 0, 15, 64, 1, 0);
+        GFL_BGSystemQueueScriptLoad(2);
         work->state++;
         break;
     case 2:
-        GFL_BGSysFillScrArea(2, 0, 0, 6, 64, 1, 0);
-        GFL_BGSysFillScrArea(2, 0, 0, 14, 64, 1, 0);
-        GFL_BGSysQueueScrLoad(2);
+        GFL_BGSystemFillScriptArea(2, 0, 0, 6, 64, 1, 0);
+        GFL_BGSystemFillScriptArea(2, 0, 0, 14, 64, 1, 0);
+        GFL_BGSystemQueueScriptLoad(2);
         work->state++;
         break;
     case 3:
-        GFL_BGSysFillScrArea(2, 0, 0, 5, 64, 1, 0);
-        GFL_BGSysFillScrArea(2, 0, 0, 13, 64, 1, 0);
-        GFL_BGSysQueueScrLoad(2);
+        GFL_BGSystemFillScriptArea(2, 0, 0, 5, 64, 1, 0);
+        GFL_BGSystemFillScriptArea(2, 0, 0, 13, 64, 1, 0);
+        GFL_BGSystemQueueScriptLoad(2);
         work->state++;
         break;
     case 4:
-        GFL_BGSysSetBGEnabled(2, FALSE);
+        GFL_BGSystemSetBGEnabled(2, FALSE);
         work->state = 0;
         return TRUE;
     }
@@ -857,25 +857,25 @@ static BOOL IntroCommand_CloseBand(IntroCommand *cmd, IntroCommandWork *work, s3
 }
 
 static BOOL IntroCommand_CreateObj(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_INTRO, cmd->heapId);
-    ClActorSetup setup;
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_INTRO, cmd->heapId);
+    CellActorSetup setup;
 
-    cmd->objChars = ClActSys_LoadChars(arc, 10, 0, 0, cmd->heapId);
-    cmd->objPalette = ClActSys_LoadPltt(arc, 11, 0, 0x20, cmd->heapId);
-    cmd->objCellAnims = ClActSys_LoadCellAnims(arc, 9, 8, cmd->heapId);
+    cmd->objChars = CellActorSystem_LoadChars(arc, 10, 0, 0, cmd->heapId);
+    cmd->objPalette = CellActorSystem_LoadPltt(arc, 11, 0, 0x20, cmd->heapId);
+    cmd->objCellAnims = CellActorSystem_LoadCellAnims(arc, 9, 8, cmd->heapId);
     GFL_ArcToolFree(arc);
     setup = sObjSetup;
-    cmd->obj = ClActor_Create(IntroGraphic_GetCellActorUnit(cmd->graphic), cmd->objChars, cmd->objPalette,
-                              cmd->objCellAnims, &setup, 0, cmd->heapId);
-    ClActor_SetVisible(cmd->obj, FALSE);
+    cmd->obj = CellActor_Create(IntroGraphic_GetCellActorUnit(cmd->graphic), cmd->objChars, cmd->objPalette,
+                                cmd->objCellAnims, &setup, 0, cmd->heapId);
+    CellActor_SetVisible(cmd->obj, FALSE);
     return TRUE;
 }
 
 static BOOL IntroCommand_FreeObj(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
-    ClActSys_FreeChars(cmd->objChars);
-    ClActSys_FreePltt(cmd->objPalette);
-    ClActSys_FreeCellAnims(cmd->objCellAnims);
-    ClActor_Delete(cmd->obj);
+    CellActorSystem_FreeChars(cmd->objChars);
+    CellActorSystem_FreePltt(cmd->objPalette);
+    CellActorSystem_FreeCellAnims(cmd->objCellAnims);
+    CellActor_Delete(cmd->obj);
     return TRUE;
 }
 
@@ -892,14 +892,14 @@ static BOOL IntroCommand_ObjFadeIn(IntroCommand *cmd, IntroCommandWork *work, s3
     case STEP_OBJ_IN_START:
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_NONE, (GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3),
                            0, 16);
-        ClActor_SetObjMode(cmd->obj, GX_OAM_MODE_XLU);
-        ClActor_SetVisible(cmd->obj, TRUE);
+        CellActor_SetObjMode(cmd->obj, GX_OAM_MODE_XLU);
+        CellActor_SetVisible(cmd->obj, TRUE);
         work->state++;
         break;
     case STEP_OBJ_IN_DONE:
         for (i = 0; i < 3; i++) {
-            if (ClActor_GetObjMode(cmd->obj) == GX_OAM_MODE_XLU) {
-                ClActor_SetObjMode(cmd->obj, GX_OAM_MODE_NORMAL);
+            if (CellActor_GetObjMode(cmd->obj) == GX_OAM_MODE_XLU) {
+                CellActor_SetObjMode(cmd->obj, GX_OAM_MODE_NORMAL);
             }
         }
         work->state = STEP_OBJ_IN_START;
@@ -925,14 +925,14 @@ static BOOL IntroCommand_ObjFadeOut(IntroCommand *cmd, IntroCommandWork *work, s
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_NONE, (GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3),
                            16, 0);
         for (i = 0; i < 3; i++) {
-            ClActor_SetObjMode(cmd->obj, GX_OAM_MODE_XLU);
+            CellActor_SetObjMode(cmd->obj, GX_OAM_MODE_XLU);
         }
         work->state++;
         break;
     case STEP_OBJ_OUT_DONE:
         for (i = 0; i < 3; i++) {
-            ClActor_SetObjMode(cmd->obj, GX_OAM_MODE_NORMAL);
-            ClActor_SetVisible(cmd->obj, FALSE);
+            CellActor_SetObjMode(cmd->obj, GX_OAM_MODE_NORMAL);
+            CellActor_SetVisible(cmd->obj, FALSE);
         }
         work->state = STEP_OBJ_OUT_START;
         return TRUE;
@@ -956,16 +956,16 @@ static void IntroWord_PlayerName(IntroCommand *cmd, u32 slot) {
 }
 
 static void IntroWord_RivalName(IntroCommand *cmd, u32 slot) {
-    GFL_WordSetLoadStr(IntroMessage_GetWordSet(cmd->msg), slot, cmd->param->rivalName);
+    GFL_WordSetLoadString(IntroMessage_GetWordSet(cmd->msg), slot, cmd->param->rivalName);
 }
 
-IntroCommand *IntroCommand_Create(IntroG3d *g3d, IntroParticle *particle, IntroMultiCellSprite *mcss, IntroParam *param,
-                                  IntroGraphic *graphic, HeapID heapId) {
+IntroCommand *IntroCommand_Create(IntroG3d *g3d, IntroParticle *particle, IntroMultiCellSprite *multiCellSprite,
+                                  IntroParam *param, IntroGraphic *graphic, HeapID heapId) {
     IntroCommand *cmd = GFL_HeapAllocate(heapId, sizeof(IntroCommand), TRUE, "intro_cmd.c", 1804);
 
     cmd->heapId = heapId;
     cmd->param = param;
-    cmd->mcss = mcss;
+    cmd->multiCellSprite = multiCellSprite;
     cmd->g3d = g3d;
     cmd->particle = particle;
     cmd->graphic = graphic;
